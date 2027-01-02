@@ -22,19 +22,19 @@ class AutoEvaluationParticipantSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEvaluationParticipantSelection) -> dict:
+def _serialize_json(value: AutoEvaluationParticipantSelection) -> dict:
     out: dict = {}
     import capo_connect.types.auto_evaluation_participant_type
 
     out["ParticipantType"] = (
-        capo_connect.types.auto_evaluation_participant_type.serialize_json(
+        capo_connect.types.auto_evaluation_participant_type._serialize_json(
             value["participant_type"]
         )
     )
     import capo_connect.types.auto_evaluation_participant_selection_mode
 
     out["SelectionMode"] = (
-        capo_connect.types.auto_evaluation_participant_selection_mode.serialize_json(
+        capo_connect.types.auto_evaluation_participant_selection_mode._serialize_json(
             value["selection_mode"]
         )
     )
@@ -42,20 +42,20 @@ def serialize_json(value: AutoEvaluationParticipantSelection) -> dict:
         import capo_connect.types.auto_evaluation_participant_identifier_list
 
         out["ParticipantIdentifiers"] = (
-            capo_connect.types.auto_evaluation_participant_identifier_list.serialize_json(
+            capo_connect.types.auto_evaluation_participant_identifier_list._serialize_json(
                 value["participant_identifiers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutoEvaluationParticipantSelection:
+def _deserialize_json(data: dict) -> AutoEvaluationParticipantSelection:
     out: AutoEvaluationParticipantSelection = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantType") is not None:
         import capo_connect.types.auto_evaluation_participant_type
 
         out["participant_type"] = (
-            capo_connect.types.auto_evaluation_participant_type.deserialize_json(
+            capo_connect.types.auto_evaluation_participant_type._deserialize_json(
                 data["ParticipantType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AutoEvaluationParticipantSelection:
         import capo_connect.types.auto_evaluation_participant_selection_mode
 
         out["selection_mode"] = (
-            capo_connect.types.auto_evaluation_participant_selection_mode.deserialize_json(
+            capo_connect.types.auto_evaluation_participant_selection_mode._deserialize_json(
                 data["SelectionMode"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AutoEvaluationParticipantSelection:
         import capo_connect.types.auto_evaluation_participant_identifier_list
 
         out["participant_identifiers"] = (
-            capo_connect.types.auto_evaluation_participant_identifier_list.deserialize_json(
+            capo_connect.types.auto_evaluation_participant_identifier_list._deserialize_json(
                 data["ParticipantIdentifiers"]
             )
         )

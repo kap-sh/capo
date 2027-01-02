@@ -11,7 +11,7 @@ SecurityConfigSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SecurityConfigSummaries:
+def _deserialize_aws_json_1_0(data: list) -> SecurityConfigSummaries:
     import capo_opensearchserverless.types.security_config_summary
 
     out: SecurityConfigSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SecurityConfigSummaries:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.security_config_summary.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_config_summary._deserialize_aws_json_1_0(
                 item
             )
         )

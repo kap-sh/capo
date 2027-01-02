@@ -11,12 +11,12 @@ DatasetSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetSummaries:
+def _deserialize_json(data: list) -> DatasetSummaries:
     import capo_iotsitewise.types.dataset_summary
 
     out: DatasetSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.dataset_summary.deserialize_json(item))
+        out.append(capo_iotsitewise.types.dataset_summary._deserialize_json(item))
     return out

@@ -27,27 +27,27 @@ class GetArchiveMessageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageResponse:
     out: GetArchiveMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageDownloadLink") is not None:
         out["message_download_link"] = data["MessageDownloadLink"]
     if data.get("Metadata") is not None:
         import capo_mailmanager.types.metadata
 
-        out["metadata"] = capo_mailmanager.types.metadata.deserialize_aws_json_1_0(
+        out["metadata"] = capo_mailmanager.types.metadata._deserialize_aws_json_1_0(
             data["Metadata"]
         )
     if data.get("Envelope") is not None:
         import capo_mailmanager.types.envelope
 
-        out["envelope"] = capo_mailmanager.types.envelope.deserialize_aws_json_1_0(
+        out["envelope"] = capo_mailmanager.types.envelope._deserialize_aws_json_1_0(
             data["Envelope"]
         )
     if data.get("Thread") is not None:
         import capo_mailmanager.types.archive_message_thread
 
         out["thread"] = (
-            capo_mailmanager.types.archive_message_thread.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_message_thread._deserialize_aws_json_1_0(
                 data["Thread"]
             )
         )
@@ -55,37 +55,37 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetArchiveMessageResponse:
+def _deserialize_cbor(data: dict) -> GetArchiveMessageResponse:
     out: GetArchiveMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageDownloadLink") is not None:
         out["message_download_link"] = data["MessageDownloadLink"]
     if data.get("Metadata") is not None:
         import capo_mailmanager.types.metadata
 
-        out["metadata"] = capo_mailmanager.types.metadata.deserialize_cbor(
+        out["metadata"] = capo_mailmanager.types.metadata._deserialize_cbor(
             data["Metadata"]
         )
     if data.get("Envelope") is not None:
         import capo_mailmanager.types.envelope
 
-        out["envelope"] = capo_mailmanager.types.envelope.deserialize_cbor(
+        out["envelope"] = capo_mailmanager.types.envelope._deserialize_cbor(
             data["Envelope"]
         )
     if data.get("Thread") is not None:
         import capo_mailmanager.types.archive_message_thread
 
-        out["thread"] = capo_mailmanager.types.archive_message_thread.deserialize_cbor(
+        out["thread"] = capo_mailmanager.types.archive_message_thread._deserialize_cbor(
             data["Thread"]
         )
     return out
 
 
-def redact_sensitive(value: GetArchiveMessageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetArchiveMessageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_mailmanager.types.metadata
 
-        out["metadata"] = capo_mailmanager.types.metadata.redact_sensitive(
+        out["metadata"] = capo_mailmanager.types.metadata._redact_sensitive(
             value["metadata"]
         )
     return out

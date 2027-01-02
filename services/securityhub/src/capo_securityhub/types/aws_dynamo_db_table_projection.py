@@ -19,12 +19,12 @@ class AwsDynamoDbTableProjection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableProjection) -> dict:
+def _serialize_json(value: AwsDynamoDbTableProjection) -> dict:
     out: dict = {}
     if "non_key_attributes" in value:
         import capo_securityhub.types.string_list
 
-        out["NonKeyAttributes"] = capo_securityhub.types.string_list.serialize_json(
+        out["NonKeyAttributes"] = capo_securityhub.types.string_list._serialize_json(
             value["non_key_attributes"]
         )
     if "projection_type" in value:
@@ -32,13 +32,15 @@ def serialize_json(value: AwsDynamoDbTableProjection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableProjection:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableProjection:
     out: AwsDynamoDbTableProjection = {}  # type: ignore[typeddict-item]
     if data.get("NonKeyAttributes") is not None:
         import capo_securityhub.types.string_list
 
-        out["non_key_attributes"] = capo_securityhub.types.string_list.deserialize_json(
-            data["NonKeyAttributes"]
+        out["non_key_attributes"] = (
+            capo_securityhub.types.string_list._deserialize_json(
+                data["NonKeyAttributes"]
+            )
         )
     if data.get("ProjectionType") is not None:
         out["projection_type"] = data["ProjectionType"]

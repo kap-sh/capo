@@ -29,22 +29,22 @@ class UpdateActRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateActRequest) -> dict:
+def _serialize_json(value: UpdateActRequest) -> dict:
     out: dict = {}
     import capo_nova_act.types.act_status
 
-    out["status"] = capo_nova_act.types.act_status.serialize_json(value["status"])
+    out["status"] = capo_nova_act.types.act_status._serialize_json(value["status"])
     if "error" in value:
         import capo_nova_act.types.act_error
 
-        out["error"] = capo_nova_act.types.act_error.serialize_json(value["error"])
+        out["error"] = capo_nova_act.types.act_error._serialize_json(value["error"])
     return out
 
 
-def redact_sensitive(value: UpdateActRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateActRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_nova_act.types.act_error
 
-        out["error"] = capo_nova_act.types.act_error.redact_sensitive(value["error"])
+        out["error"] = capo_nova_act.types.act_error._redact_sensitive(value["error"])
     return out

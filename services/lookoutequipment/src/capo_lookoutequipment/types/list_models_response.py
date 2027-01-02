@@ -19,7 +19,7 @@ class ListModelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListModelsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListModelsResponse:
     out: ListModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListModelsResponse:
         import capo_lookoutequipment.types.model_summaries
 
         out["model_summaries"] = (
-            capo_lookoutequipment.types.model_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_summaries._deserialize_aws_json_1_0(
                 data["ModelSummaries"]
             )
         )

@@ -19,13 +19,13 @@ class ListEventLogConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventLogConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListEventLogConfigurationsResponse:
     out: ListEventLogConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventLogConfigurationList") is not None:
         import capo_iot_managed_integrations.types.event_log_configuration_list_definition
 
         out["event_log_configuration_list"] = (
-            capo_iot_managed_integrations.types.event_log_configuration_list_definition.deserialize_json(
+            capo_iot_managed_integrations.types.event_log_configuration_list_definition._deserialize_json(
                 data["EventLogConfigurationList"]
             )
         )

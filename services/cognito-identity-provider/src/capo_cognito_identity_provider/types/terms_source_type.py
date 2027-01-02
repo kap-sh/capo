@@ -6,9 +6,9 @@ TermsSourceType: TypeAlias = Literal["LINK",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TermsSourceType) -> str:
+def _serialize_aws_json_1_1(value: TermsSourceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TermsSourceType:
+def _deserialize_aws_json_1_1(data: str) -> TermsSourceType:
     return cast(TermsSourceType, data)

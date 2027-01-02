@@ -44,32 +44,32 @@ class ContainerTaskConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerTaskConfiguration) -> dict:
+def _serialize_json(value: ContainerTaskConfiguration) -> dict:
     out: dict = {}
     out["ecrUri"] = value["ecr_uri"]
     out["taskExecutionRole"] = value["task_execution_role"]
     import capo_iotsitewise.types.processing_type
 
-    out["processingType"] = capo_iotsitewise.types.processing_type.serialize_json(
+    out["processingType"] = capo_iotsitewise.types.processing_type._serialize_json(
         value["processing_type"]
     )
     import capo_iotsitewise.types.processing_unit
 
-    out["processingUnit"] = capo_iotsitewise.types.processing_unit.serialize_json(
+    out["processingUnit"] = capo_iotsitewise.types.processing_unit._serialize_json(
         value["processing_unit"]
     )
     if "ephemeral_storage_configuration" in value:
         import capo_iotsitewise.types.ephemeral_storage_configuration
 
         out["ephemeralStorageConfiguration"] = (
-            capo_iotsitewise.types.ephemeral_storage_configuration.serialize_json(
+            capo_iotsitewise.types.ephemeral_storage_configuration._serialize_json(
                 value["ephemeral_storage_configuration"]
             )
         )
     if "command" in value:
         import capo_iotsitewise.types.command_list
 
-        out["command"] = capo_iotsitewise.types.command_list.serialize_json(
+        out["command"] = capo_iotsitewise.types.command_list._serialize_json(
             value["command"]
         )
     if "timeout_seconds" in value:
@@ -78,20 +78,20 @@ def serialize_json(value: ContainerTaskConfiguration) -> dict:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environmentVariables"] = (
-            capo_iotsitewise.types.environment_variables_map.serialize_json(
+            capo_iotsitewise.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )
     if "mounts" in value:
         import capo_iotsitewise.types.mount_list
 
-        out["mounts"] = capo_iotsitewise.types.mount_list.serialize_json(
+        out["mounts"] = capo_iotsitewise.types.mount_list._serialize_json(
             value["mounts"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerTaskConfiguration:
+def _deserialize_json(data: dict) -> ContainerTaskConfiguration:
     out: ContainerTaskConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ecrUri") is not None:
         out["ecr_uri"] = data["ecrUri"]
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ContainerTaskConfiguration:
         import capo_iotsitewise.types.processing_type
 
         out["processing_type"] = (
-            capo_iotsitewise.types.processing_type.deserialize_json(
+            capo_iotsitewise.types.processing_type._deserialize_json(
                 data["processingType"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> ContainerTaskConfiguration:
         import capo_iotsitewise.types.processing_unit
 
         out["processing_unit"] = (
-            capo_iotsitewise.types.processing_unit.deserialize_json(
+            capo_iotsitewise.types.processing_unit._deserialize_json(
                 data["processingUnit"]
             )
         )
@@ -133,14 +133,14 @@ def deserialize_json(data: dict) -> ContainerTaskConfiguration:
         import capo_iotsitewise.types.ephemeral_storage_configuration
 
         out["ephemeral_storage_configuration"] = (
-            capo_iotsitewise.types.ephemeral_storage_configuration.deserialize_json(
+            capo_iotsitewise.types.ephemeral_storage_configuration._deserialize_json(
                 data["ephemeralStorageConfiguration"]
             )
         )
     if data.get("command") is not None:
         import capo_iotsitewise.types.command_list
 
-        out["command"] = capo_iotsitewise.types.command_list.deserialize_json(
+        out["command"] = capo_iotsitewise.types.command_list._deserialize_json(
             data["command"]
         )
     if data.get("timeoutSeconds") is not None:
@@ -149,20 +149,20 @@ def deserialize_json(data: dict) -> ContainerTaskConfiguration:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_iotsitewise.types.environment_variables_map.deserialize_json(
+            capo_iotsitewise.types.environment_variables_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
     if data.get("mounts") is not None:
         import capo_iotsitewise.types.mount_list
 
-        out["mounts"] = capo_iotsitewise.types.mount_list.deserialize_json(
+        out["mounts"] = capo_iotsitewise.types.mount_list._deserialize_json(
             data["mounts"]
         )
     return out
 
 
-def redact_sensitive(value: ContainerTaskConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerTaskConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ecr_uri" in value:
         out["ecr_uri"] = "*** Sensitive Data Redacted ***"

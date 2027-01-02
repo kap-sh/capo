@@ -19,7 +19,7 @@ MemberId: TypeAlias = MemberIdUserIdMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemberId) -> dict:
+def _serialize_aws_json_1_1(value: MemberId) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemberId: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: MemberId) -> dict:
         raise SerializationError("MemberId: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> MemberId:
+def _deserialize_aws_json_1_1(data: dict) -> MemberId:
     if data.get("UserId") is not None:
         return {"UserId": data["UserId"]}
     else:

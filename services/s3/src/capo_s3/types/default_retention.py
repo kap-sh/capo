@@ -29,12 +29,12 @@ class DefaultRetention(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DefaultRetention, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DefaultRetention, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "mode" in value:
         import capo_s3.types.object_lock_retention_mode
 
-        capo_s3.types.object_lock_retention_mode.serialize_xml(
+        capo_s3.types.object_lock_retention_mode._serialize_xml(
             value["mode"], el, "Mode"
         )
     if "days" in value:
@@ -44,18 +44,18 @@ def serialize_xml(value: DefaultRetention, parent: Element, tag: str) -> None:
     if "default_event_hold" in value:
         import capo_s3.types.event_hold_duration
 
-        capo_s3.types.event_hold_duration.serialize_xml(
+        capo_s3.types.event_hold_duration._serialize_xml(
             value["default_event_hold"], el, "DefaultEventHold"
         )
 
 
-def deserialize_xml(el: Element) -> DefaultRetention:
+def _deserialize_xml(el: Element) -> DefaultRetention:
     out: DefaultRetention = {}  # type: ignore[typeddict-item]
     child_mode = el.find("Mode")
     if child_mode is not None:
         import capo_s3.types.object_lock_retention_mode
 
-        out["mode"] = capo_s3.types.object_lock_retention_mode.deserialize_xml(
+        out["mode"] = capo_s3.types.object_lock_retention_mode._deserialize_xml(
             child_mode
         )
     child_days = el.find("Days")
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> DefaultRetention:
     if child_default_event_hold is not None:
         import capo_s3.types.event_hold_duration
 
-        out["default_event_hold"] = capo_s3.types.event_hold_duration.deserialize_xml(
+        out["default_event_hold"] = capo_s3.types.event_hold_duration._deserialize_xml(
             child_default_event_hold
         )
     return out

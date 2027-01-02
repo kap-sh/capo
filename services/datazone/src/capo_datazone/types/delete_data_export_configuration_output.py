@@ -8,6 +8,6 @@ class DeleteDataExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataExportConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteDataExportConfigurationOutput:
     out: DeleteDataExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

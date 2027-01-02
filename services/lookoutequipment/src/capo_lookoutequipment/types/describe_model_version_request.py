@@ -17,7 +17,7 @@ class DescribeModelVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeModelVersionRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeModelVersionRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     out["ModelVersion"] = value["model_version"]

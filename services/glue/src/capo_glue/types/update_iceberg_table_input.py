@@ -14,11 +14,11 @@ class UpdateIcebergTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIcebergTableInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIcebergTableInput) -> dict:
     out: dict = {}
     import capo_glue.types.iceberg_table_update_list
 
-    out["Updates"] = capo_glue.types.iceberg_table_update_list.serialize_aws_json_1_1(
+    out["Updates"] = capo_glue.types.iceberg_table_update_list._serialize_aws_json_1_1(
         value["updates"]
     )
     return out

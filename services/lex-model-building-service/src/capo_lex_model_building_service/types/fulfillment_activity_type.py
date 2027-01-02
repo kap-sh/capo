@@ -9,9 +9,9 @@ FulfillmentActivityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentActivityType) -> str:
+def _serialize_json(value: FulfillmentActivityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FulfillmentActivityType:
+def _deserialize_json(data: str) -> FulfillmentActivityType:
     return cast(FulfillmentActivityType, data)

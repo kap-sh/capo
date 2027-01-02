@@ -40,7 +40,7 @@ AgentTracesConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentTracesConfig) -> dict:
+def _serialize_json(value: AgentTracesConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgentTracesConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: AgentTracesConfig) -> dict:
         import capo_bedrock_agentcore.types.spans
 
         return {
-            "sessionSpans": capo_bedrock_agentcore.types.spans.serialize_json(
+            "sessionSpans": capo_bedrock_agentcore.types.spans._serialize_json(
                 value["sessionSpans"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: AgentTracesConfig) -> dict:
         import capo_bedrock_agentcore.types.cloud_watch_logs_trace_config
 
         return {
-            "cloudwatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_trace_config.serialize_json(
+            "cloudwatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_trace_config._serialize_json(
                 value["cloudwatchLogs"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: AgentTracesConfig) -> dict:
         import capo_bedrock_agentcore.types.batch_evaluation_trace_config
 
         return {
-            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_trace_config.serialize_json(
+            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_trace_config._serialize_json(
                 value["batchEvaluation"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: AgentTracesConfig) -> dict:
         import capo_bedrock_agentcore.types.online_evaluation_trace_config
 
         return {
-            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_trace_config.serialize_json(
+            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_trace_config._serialize_json(
                 value["onlineEvaluation"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: AgentTracesConfig) -> dict:
         raise SerializationError("AgentTracesConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> AgentTracesConfig:
+def _deserialize_json(data: dict) -> AgentTracesConfig:
     if data.get("sessionSpans") is not None:
         import capo_bedrock_agentcore.types.spans
 
         return {
-            "sessionSpans": capo_bedrock_agentcore.types.spans.deserialize_json(
+            "sessionSpans": capo_bedrock_agentcore.types.spans._deserialize_json(
                 data["sessionSpans"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AgentTracesConfig:
         import capo_bedrock_agentcore.types.cloud_watch_logs_trace_config
 
         return {
-            "cloudwatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_trace_config.deserialize_json(
+            "cloudwatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_trace_config._deserialize_json(
                 data["cloudwatchLogs"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AgentTracesConfig:
         import capo_bedrock_agentcore.types.batch_evaluation_trace_config
 
         return {
-            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_trace_config.deserialize_json(
+            "batchEvaluation": capo_bedrock_agentcore.types.batch_evaluation_trace_config._deserialize_json(
                 data["batchEvaluation"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> AgentTracesConfig:
         import capo_bedrock_agentcore.types.online_evaluation_trace_config
 
         return {
-            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_trace_config.deserialize_json(
+            "onlineEvaluation": capo_bedrock_agentcore.types.online_evaluation_trace_config._deserialize_json(
                 data["onlineEvaluation"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> AgentTracesConfig:
         raise DeserializationError("AgentTracesConfig: no recognized variant key")
 
 
-def redact_sensitive(value: AgentTracesConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AgentTracesConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sessionSpans" in value:
         out["sessionSpans"] = "*** Sensitive Data Redacted ***"

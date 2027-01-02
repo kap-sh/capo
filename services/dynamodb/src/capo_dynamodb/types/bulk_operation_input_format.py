@@ -9,9 +9,9 @@ BulkOperationInputFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkOperationInputFormat) -> str:
+def _serialize_aws_json_1_0(value: BulkOperationInputFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BulkOperationInputFormat:
+def _deserialize_aws_json_1_0(data: str) -> BulkOperationInputFormat:
     return cast(BulkOperationInputFormat, data)

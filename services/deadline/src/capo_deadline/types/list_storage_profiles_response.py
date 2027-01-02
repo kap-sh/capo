@@ -19,13 +19,13 @@ class ListStorageProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStorageProfilesResponse:
+def _deserialize_json(data: dict) -> ListStorageProfilesResponse:
     out: ListStorageProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfiles") is not None:
         import capo_deadline.types.storage_profile_summaries
 
         out["storage_profiles"] = (
-            capo_deadline.types.storage_profile_summaries.deserialize_json(
+            capo_deadline.types.storage_profile_summaries._deserialize_json(
                 data["storageProfiles"]
             )
         )

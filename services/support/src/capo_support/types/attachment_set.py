@@ -11,12 +11,14 @@ AttachmentSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AttachmentSet:
+def _deserialize_aws_json_1_1(data: list) -> AttachmentSet:
     import capo_support.types.attachment_details
 
     out: AttachmentSet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_support.types.attachment_details.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_support.types.attachment_details._deserialize_aws_json_1_1(item)
+        )
     return out

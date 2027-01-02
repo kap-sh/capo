@@ -26,93 +26,93 @@ class BarChartAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BarChartAggregatedFieldWells) -> dict:
+def _serialize_json(value: BarChartAggregatedFieldWells) -> dict:
     out: dict = {}
     if "category" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Category"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Category"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["category"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Values"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["values"]
         )
     if "colors" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Colors"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Colors"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["colors"]
         )
     if "small_multiples" in value:
         import capo_quicksight.types.small_multiples_dimension_field_list
 
         out["SmallMultiples"] = (
-            capo_quicksight.types.small_multiples_dimension_field_list.serialize_json(
+            capo_quicksight.types.small_multiples_dimension_field_list._serialize_json(
                 value["small_multiples"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BarChartAggregatedFieldWells:
+def _deserialize_json(data: dict) -> BarChartAggregatedFieldWells:
     out: BarChartAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["category"] = capo_quicksight.types.dimension_field_list.deserialize_json(
+        out["category"] = capo_quicksight.types.dimension_field_list._deserialize_json(
             data["Category"]
         )
     if data.get("Values") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["values"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Values"]
         )
     if data.get("Colors") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["colors"] = capo_quicksight.types.dimension_field_list.deserialize_json(
+        out["colors"] = capo_quicksight.types.dimension_field_list._deserialize_json(
             data["Colors"]
         )
     if data.get("SmallMultiples") is not None:
         import capo_quicksight.types.small_multiples_dimension_field_list
 
         out["small_multiples"] = (
-            capo_quicksight.types.small_multiples_dimension_field_list.deserialize_json(
+            capo_quicksight.types.small_multiples_dimension_field_list._deserialize_json(
                 data["SmallMultiples"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BarChartAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: BarChartAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "category" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["category"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
+        out["category"] = capo_quicksight.types.dimension_field_list._redact_sensitive(
             value["category"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["values"]
         )
     if "colors" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["colors"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
+        out["colors"] = capo_quicksight.types.dimension_field_list._redact_sensitive(
             value["colors"]
         )
     if "small_multiples" in value:
         import capo_quicksight.types.small_multiples_dimension_field_list
 
         out["small_multiples"] = (
-            capo_quicksight.types.small_multiples_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.small_multiples_dimension_field_list._redact_sensitive(
                 value["small_multiples"]
             )
         )

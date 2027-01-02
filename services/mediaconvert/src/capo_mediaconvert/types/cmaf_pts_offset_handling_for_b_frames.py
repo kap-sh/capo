@@ -10,9 +10,9 @@ CmafPtsOffsetHandlingForBFrames: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafPtsOffsetHandlingForBFrames) -> str:
+def _serialize_json(value: CmafPtsOffsetHandlingForBFrames) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafPtsOffsetHandlingForBFrames:
+def _deserialize_json(data: str) -> CmafPtsOffsetHandlingForBFrames:
     return cast(CmafPtsOffsetHandlingForBFrames, data)

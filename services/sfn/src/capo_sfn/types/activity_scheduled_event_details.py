@@ -31,7 +31,7 @@ class ActivityScheduledEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityScheduledEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityScheduledEventDetails:
     out: ActivityScheduledEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         out["resource"] = data["resource"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityScheduledEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["input_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["inputDetails"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityScheduledEventDetails:
     return out
 
 
-def redact_sensitive(value: ActivityScheduledEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ActivityScheduledEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

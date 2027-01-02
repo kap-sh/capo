@@ -26,7 +26,7 @@ class GetUserPoolSessionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUserPoolSessionConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUserPoolSessionConfigurationResponse:
     out: GetUserPoolSessionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolSessionConfigurationRespo
         import capo_cognito_identity_provider.types.user_session_tracking_type
 
         out["user_session_tracking"] = (
-            capo_cognito_identity_provider.types.user_session_tracking_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_session_tracking_type._deserialize_aws_json_1_1(
                 data["UserSessionTracking"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserPoolSessionConfigurationRespo
         import capo_cognito_identity_provider.types.user_pool_token_session_config_type
 
         out["token_session"] = (
-            capo_cognito_identity_provider.types.user_pool_token_session_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_token_session_config_type._deserialize_aws_json_1_1(
                 data["TokenSession"]
             )
         )

@@ -17,7 +17,7 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> S3Object:
+def _deserialize_aws_json_1_0(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

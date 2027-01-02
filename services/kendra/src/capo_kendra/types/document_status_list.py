@@ -9,12 +9,12 @@ DocumentStatusList: TypeAlias = list["capo_kendra.types.status.Status"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DocumentStatusList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentStatusList:
     import capo_kendra.types.status
 
     out: DocumentStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.status.deserialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.status._deserialize_aws_json_1_1(item))
     return out

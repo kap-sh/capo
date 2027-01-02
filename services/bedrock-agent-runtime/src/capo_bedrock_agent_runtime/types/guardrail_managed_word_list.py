@@ -11,7 +11,7 @@ GuardrailManagedWordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailManagedWordList:
+def _deserialize_json(data: list) -> GuardrailManagedWordList:
     import capo_bedrock_agent_runtime.types.guardrail_managed_word
 
     out: GuardrailManagedWordList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailManagedWordList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.guardrail_managed_word.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_managed_word._deserialize_json(
                 item
             )
         )

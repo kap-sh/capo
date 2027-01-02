@@ -28,7 +28,7 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceSummary:
+def _deserialize_json(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -39,19 +39,19 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("Type") is not None:
         import capo_quicksight.types.data_source_type
 
-        out["type"] = capo_quicksight.types.data_source_type.deserialize_json(
+        out["type"] = capo_quicksight.types.data_source_type._deserialize_json(
             data["Type"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     return out

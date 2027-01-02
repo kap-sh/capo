@@ -18,25 +18,25 @@ class SseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SseConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SseConfiguration) -> dict:
     out: dict = {}
     import capo_healthlake.types.kms_encryption_config
 
     out["KmsEncryptionConfig"] = (
-        capo_healthlake.types.kms_encryption_config.serialize_aws_json_1_0(
+        capo_healthlake.types.kms_encryption_config._serialize_aws_json_1_0(
             value["kms_encryption_config"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SseConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SseConfiguration:
     out: SseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsEncryptionConfig") is not None:
         import capo_healthlake.types.kms_encryption_config
 
         out["kms_encryption_config"] = (
-            capo_healthlake.types.kms_encryption_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.kms_encryption_config._deserialize_aws_json_1_0(
                 data["KmsEncryptionConfig"]
             )
         )

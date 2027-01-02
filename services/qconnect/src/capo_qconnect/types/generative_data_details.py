@@ -22,7 +22,7 @@ class GenerativeDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerativeDataDetails:
+def _deserialize_json(data: dict) -> GenerativeDataDetails:
     out: GenerativeDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:
         out["completion"] = data["completion"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GenerativeDataDetails:
     if data.get("references") is not None:
         import capo_qconnect.types.data_summary_list
 
-        out["references"] = capo_qconnect.types.data_summary_list.deserialize_json(
+        out["references"] = capo_qconnect.types.data_summary_list._deserialize_json(
             data["references"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GenerativeDataDetails:
     if data.get("rankingData") is not None:
         import capo_qconnect.types.ranking_data
 
-        out["ranking_data"] = capo_qconnect.types.ranking_data.deserialize_json(
+        out["ranking_data"] = capo_qconnect.types.ranking_data._deserialize_json(
             data["rankingData"]
         )
     else:
@@ -47,14 +47,14 @@ def deserialize_json(data: dict) -> GenerativeDataDetails:
     return out
 
 
-def redact_sensitive(value: GenerativeDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: GenerativeDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Sensitive Data Redacted ***"
     if "references" in value:
         import capo_qconnect.types.data_summary_list
 
-        out["references"] = capo_qconnect.types.data_summary_list.redact_sensitive(
+        out["references"] = capo_qconnect.types.data_summary_list._redact_sensitive(
             value["references"]
         )
     return out

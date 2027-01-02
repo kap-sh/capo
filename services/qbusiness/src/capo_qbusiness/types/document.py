@@ -43,25 +43,25 @@ class Document(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Document) -> dict:
+def _serialize_json(value: Document) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "attributes" in value:
         import capo_qbusiness.types.document_attributes
 
-        out["attributes"] = capo_qbusiness.types.document_attributes.serialize_json(
+        out["attributes"] = capo_qbusiness.types.document_attributes._serialize_json(
             value["attributes"]
         )
     if "content" in value:
         import capo_qbusiness.types.document_content
 
-        out["content"] = capo_qbusiness.types.document_content.serialize_json(
+        out["content"] = capo_qbusiness.types.document_content._serialize_json(
             value["content"]
         )
     if "content_type" in value:
         import capo_qbusiness.types.content_type
 
-        out["contentType"] = capo_qbusiness.types.content_type.serialize_json(
+        out["contentType"] = capo_qbusiness.types.content_type._serialize_json(
             value["content_type"]
         )
     if "title" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: Document) -> dict:
         import capo_qbusiness.types.access_configuration
 
         out["accessConfiguration"] = (
-            capo_qbusiness.types.access_configuration.serialize_json(
+            capo_qbusiness.types.access_configuration._serialize_json(
                 value["access_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: Document) -> dict:
         import capo_qbusiness.types.document_enrichment_configuration
 
         out["documentEnrichmentConfiguration"] = (
-            capo_qbusiness.types.document_enrichment_configuration.serialize_json(
+            capo_qbusiness.types.document_enrichment_configuration._serialize_json(
                 value["document_enrichment_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: Document) -> dict:
         import capo_qbusiness.types.media_extraction_configuration
 
         out["mediaExtractionConfiguration"] = (
-            capo_qbusiness.types.media_extraction_configuration.serialize_json(
+            capo_qbusiness.types.media_extraction_configuration._serialize_json(
                 value["media_extraction_configuration"]
             )
         )

@@ -16,26 +16,26 @@ class AssetBundleResourceLinkSharingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleResourceLinkSharingConfiguration) -> dict:
+def _serialize_json(value: AssetBundleResourceLinkSharingConfiguration) -> dict:
     out: dict = {}
     if "permissions" in value:
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["Permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
                 value["permissions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleResourceLinkSharingConfiguration:
+def _deserialize_json(data: dict) -> AssetBundleResourceLinkSharingConfiguration:
     out: AssetBundleResourceLinkSharingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

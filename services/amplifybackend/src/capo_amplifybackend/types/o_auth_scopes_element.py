@@ -12,9 +12,9 @@ OAuthScopesElement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthScopesElement) -> str:
+def _serialize_json(value: OAuthScopesElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OAuthScopesElement:
+def _deserialize_json(data: str) -> OAuthScopesElement:
     return cast(OAuthScopesElement, data)

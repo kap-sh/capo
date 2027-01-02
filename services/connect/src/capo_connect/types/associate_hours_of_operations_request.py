@@ -20,12 +20,12 @@ class AssociateHoursOfOperationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateHoursOfOperationsRequest) -> dict:
+def _serialize_json(value: AssociateHoursOfOperationsRequest) -> dict:
     out: dict = {}
     import capo_connect.types.parent_hours_of_operation_config_list
 
     out["ParentHoursOfOperationConfigs"] = (
-        capo_connect.types.parent_hours_of_operation_config_list.serialize_json(
+        capo_connect.types.parent_hours_of_operation_config_list._serialize_json(
             value["parent_hours_of_operation_configs"]
         )
     )

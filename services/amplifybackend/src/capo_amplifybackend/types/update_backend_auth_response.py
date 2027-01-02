@@ -24,7 +24,7 @@ class UpdateBackendAuthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBackendAuthResponse:
+def _deserialize_json(data: dict) -> UpdateBackendAuthResponse:
     out: UpdateBackendAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

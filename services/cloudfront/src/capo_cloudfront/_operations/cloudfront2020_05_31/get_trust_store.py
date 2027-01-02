@@ -50,15 +50,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.get_trust_store_result.GetTrustStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+        out["trust_store"] = capo_cloudfront.types.trust_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -85,7 +85,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.get_trust_store_result.GetTrustStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+        out["trust_store"] = capo_cloudfront.types.trust_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:

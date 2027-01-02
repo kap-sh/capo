@@ -27,7 +27,7 @@ class ChannelFlowCallbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelFlowCallbackRequest) -> dict:
+def _serialize_json(value: ChannelFlowCallbackRequest) -> dict:
     out: dict = {}
     out["CallbackId"] = value["callback_id"]
     if "delete_resource" in value:
@@ -35,20 +35,20 @@ def serialize_json(value: ChannelFlowCallbackRequest) -> dict:
     import capo_chime_sdk_messaging.types.channel_message_callback
 
     out["ChannelMessage"] = (
-        capo_chime_sdk_messaging.types.channel_message_callback.serialize_json(
+        capo_chime_sdk_messaging.types.channel_message_callback._serialize_json(
             value["channel_message"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ChannelFlowCallbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelFlowCallbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_message" in value:
         import capo_chime_sdk_messaging.types.channel_message_callback
 
         out["channel_message"] = (
-            capo_chime_sdk_messaging.types.channel_message_callback.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_message_callback._redact_sensitive(
                 value["channel_message"]
             )
         )

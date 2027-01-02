@@ -16,12 +16,12 @@ class GetJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobRunResponse:
+def _deserialize_json(data: dict) -> GetJobRunResponse:
     out: GetJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobRun") is not None:
         import capo_emr_serverless.types.job_run
 
-        out["job_run"] = capo_emr_serverless.types.job_run.deserialize_json(
+        out["job_run"] = capo_emr_serverless.types.job_run._deserialize_json(
             data["jobRun"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetJobRunResponse:
     return out
 
 
-def redact_sensitive(value: GetJobRunResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetJobRunResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_run" in value:
         import capo_emr_serverless.types.job_run
 
-        out["job_run"] = capo_emr_serverless.types.job_run.redact_sensitive(
+        out["job_run"] = capo_emr_serverless.types.job_run._redact_sensitive(
             value["job_run"]
         )
     return out

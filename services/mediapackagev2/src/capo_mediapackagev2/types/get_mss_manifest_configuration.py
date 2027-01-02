@@ -27,7 +27,7 @@ class GetMssManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMssManifestConfiguration:
+def _deserialize_json(data: dict) -> GetMssManifestConfiguration:
     out: GetMssManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetMssManifestConfiguration:
         import capo_mediapackagev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_mediapackagev2.types.filter_configuration.deserialize_json(
+            capo_mediapackagev2.types.filter_configuration._deserialize_json(
                 data["FilterConfiguration"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetMssManifestConfiguration:
         import capo_mediapackagev2.types.mss_manifest_layout
 
         out["manifest_layout"] = (
-            capo_mediapackagev2.types.mss_manifest_layout.deserialize_json(
+            capo_mediapackagev2.types.mss_manifest_layout._deserialize_json(
                 data["ManifestLayout"]
             )
         )

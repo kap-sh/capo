@@ -21,14 +21,14 @@ class SearchTransitGatewayMulticastGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SearchTransitGatewayMulticastGroupsResult:
+def _deserialize_ec2_query(el: Element) -> SearchTransitGatewayMulticastGroupsResult:
     out: SearchTransitGatewayMulticastGroupsResult = {}  # type: ignore[typeddict-item]
     child_multicast_groups = el.find("multicastGroups")
     if child_multicast_groups is not None:
         import capo_ec2.types.transit_gateway_multicast_group_list
 
         out["multicast_groups"] = (
-            capo_ec2.types.transit_gateway_multicast_group_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_group_list._deserialize_ec2_query(
                 child_multicast_groups
             )
         )

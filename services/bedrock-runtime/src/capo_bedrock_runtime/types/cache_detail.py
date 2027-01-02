@@ -16,12 +16,12 @@ class CacheDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CacheDetail:
+def _deserialize_json(data: dict) -> CacheDetail:
     out: CacheDetail = {}  # type: ignore[typeddict-item]
     if data.get("ttl") is not None:
         import capo_bedrock_runtime.types.cache_ttl
 
-        out["ttl"] = capo_bedrock_runtime.types.cache_ttl.deserialize_json(data["ttl"])
+        out["ttl"] = capo_bedrock_runtime.types.cache_ttl._deserialize_json(data["ttl"])
     else:
         import typing
 

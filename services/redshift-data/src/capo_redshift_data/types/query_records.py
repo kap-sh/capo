@@ -19,7 +19,7 @@ QueryRecords: TypeAlias = QueryRecordsCSVRecordsMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryRecords:
+def _deserialize_aws_json_1_1(data: dict) -> QueryRecords:
     if data.get("CSVRecords") is not None:
         return {"CSVRecords": data["CSVRecords"]}
     else:

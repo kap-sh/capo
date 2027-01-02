@@ -19,7 +19,7 @@ class Call(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Call:
+def _deserialize_json(data: dict) -> Call:
     out: Call = {}  # type: ignore[typeddict-item]
     if data.get("callId") is not None:
         out["call_id"] = data["callId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Call:
     return out
 
 
-def redact_sensitive(value: Call) -> dict[str, Any]:
+def _redact_sensitive(value: Call) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

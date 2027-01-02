@@ -20,7 +20,7 @@ class ListInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
     if "region_scope" in value:
         import capo_sso_admin.types.region_scope
 
-        out["RegionScope"] = capo_sso_admin.types.region_scope.serialize_aws_json_1_1(
+        out["RegionScope"] = capo_sso_admin.types.region_scope._serialize_aws_json_1_1(
             value["region_scope"]
         )
     return out

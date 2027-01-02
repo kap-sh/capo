@@ -19,13 +19,13 @@ class GithubOAuthConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GithubOAuthConfigurationOutput:
+def _deserialize_json(data: dict) -> GithubOAuthConfigurationOutput:
     out: GithubOAuthConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("oauthDiscovery") is not None:
         import capo_credentialbroker_control.types.o_auth_discovery
 
         out["oauth_discovery"] = (
-            capo_credentialbroker_control.types.o_auth_discovery.deserialize_json(
+            capo_credentialbroker_control.types.o_auth_discovery._deserialize_json(
                 data["oauthDiscovery"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GithubOAuthConfigurationOutput:
         import capo_credentialbroker_control.types.client_authentication_configuration_output
 
         out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.client_authentication_configuration_output._deserialize_json(
                 data["clientAuthenticationConfiguration"]
             )
         )

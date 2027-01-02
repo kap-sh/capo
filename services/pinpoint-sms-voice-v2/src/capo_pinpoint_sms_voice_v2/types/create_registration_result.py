@@ -40,7 +40,7 @@ class CreateRegistrationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationResult:
+def _deserialize_aws_json_1_0(data: dict) -> CreateRegistrationResult:
     out: CreateRegistrationResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:
         out["registration_arn"] = data["RegistrationArn"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationResult:
         import capo_pinpoint_sms_voice_v2.types.string_map
 
         out["additional_attributes"] = (
-            capo_pinpoint_sms_voice_v2.types.string_map.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.string_map._deserialize_aws_json_1_0(
                 data["AdditionalAttributes"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationResult:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
         out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

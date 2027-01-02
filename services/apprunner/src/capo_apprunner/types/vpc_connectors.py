@@ -9,12 +9,12 @@ VpcConnectors: TypeAlias = list["capo_apprunner.types.vpc_connector.VpcConnector
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VpcConnectors:
+def _deserialize_aws_json_1_0(data: list) -> VpcConnectors:
     import capo_apprunner.types.vpc_connector
 
     out: VpcConnectors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apprunner.types.vpc_connector.deserialize_aws_json_1_0(item))
+        out.append(capo_apprunner.types.vpc_connector._deserialize_aws_json_1_0(item))
     return out

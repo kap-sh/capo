@@ -11,7 +11,7 @@ TemplateVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateVersionSummaryList:
+def _deserialize_json(data: list) -> TemplateVersionSummaryList:
     import capo_quicksight.types.template_version_summary
 
     out: TemplateVersionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TemplateVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.template_version_summary.deserialize_json(item)
+            capo_quicksight.types.template_version_summary._deserialize_json(item)
         )
     return out

@@ -13,7 +13,7 @@ AcceleratorNames: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AcceleratorNames, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.accelerator_name
@@ -22,21 +22,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.accelerator_name.serialize_query(
+        capo_auto_scaling.types.accelerator_name._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> AcceleratorNames:
+def _deserialize_query(el: Element) -> AcceleratorNames:
     import capo_auto_scaling.types.accelerator_name
 
     out: AcceleratorNames = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.accelerator_name.deserialize_query(child))
+        out.append(capo_auto_scaling.types.accelerator_name._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: AcceleratorNames, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.accelerator_name
@@ -45,15 +45,15 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.accelerator_name.serialize_query(
+        capo_auto_scaling.types.accelerator_name._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AcceleratorNames:
+def _deserialize_query_flat(parent: Element, tag: str) -> AcceleratorNames:
     import capo_auto_scaling.types.accelerator_name
 
     out: AcceleratorNames = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.accelerator_name.deserialize_query(child))
+        out.append(capo_auto_scaling.types.accelerator_name._deserialize_query(child))
     return out

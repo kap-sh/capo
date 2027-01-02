@@ -14,7 +14,7 @@ class UploadEntityDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UploadEntityDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UploadEntityDefinitionsResponse:
     out: UploadEntityDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:
         out["upload_id"] = data["uploadId"]

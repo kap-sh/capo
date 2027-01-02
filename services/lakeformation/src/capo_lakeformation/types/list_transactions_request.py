@@ -27,7 +27,7 @@ class ListTransactionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTransactionsRequest) -> dict:
+def _serialize_json(value: ListTransactionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: ListTransactionsRequest) -> dict:
         import capo_lakeformation.types.transaction_status_filter
 
         out["StatusFilter"] = (
-            capo_lakeformation.types.transaction_status_filter.serialize_json(
+            capo_lakeformation.types.transaction_status_filter._serialize_json(
                 value["status_filter"]
             )
         )

@@ -19,14 +19,14 @@ class PolicyInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyInformation) -> dict:
+def _serialize_aws_json_1_1(value: PolicyInformation) -> dict:
     out: dict = {}
     out["CertPolicyId"] = value["cert_policy_id"]
     if "policy_qualifiers" in value:
         import capo_acm_pca.types.policy_qualifier_info_list
 
         out["PolicyQualifiers"] = (
-            capo_acm_pca.types.policy_qualifier_info_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.policy_qualifier_info_list._serialize_aws_json_1_1(
                 value["policy_qualifiers"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: PolicyInformation) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyInformation) -> dict:
+def _serialize_cbor(value: PolicyInformation) -> dict:
     out: dict = {}
     out["CertPolicyId"] = value["cert_policy_id"]
     if "policy_qualifiers" in value:
         import capo_acm_pca.types.policy_qualifier_info_list
 
         out["PolicyQualifiers"] = (
-            capo_acm_pca.types.policy_qualifier_info_list.serialize_cbor(
+            capo_acm_pca.types.policy_qualifier_info_list._serialize_cbor(
                 value["policy_qualifiers"]
             )
         )

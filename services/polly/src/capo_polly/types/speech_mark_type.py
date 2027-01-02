@@ -11,9 +11,9 @@ SpeechMarkType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeechMarkType) -> str:
+def _serialize_json(value: SpeechMarkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpeechMarkType:
+def _deserialize_json(data: str) -> SpeechMarkType:
     return cast(SpeechMarkType, data)

@@ -23,13 +23,13 @@ class DocumentEnrichmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentEnrichmentConfiguration) -> dict:
+def _serialize_json(value: DocumentEnrichmentConfiguration) -> dict:
     out: dict = {}
     if "inline_configurations" in value:
         import capo_qbusiness.types.inline_document_enrichment_configurations
 
         out["inlineConfigurations"] = (
-            capo_qbusiness.types.inline_document_enrichment_configurations.serialize_json(
+            capo_qbusiness.types.inline_document_enrichment_configurations._serialize_json(
                 value["inline_configurations"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: DocumentEnrichmentConfiguration) -> dict:
         import capo_qbusiness.types.hook_configuration
 
         out["preExtractionHookConfiguration"] = (
-            capo_qbusiness.types.hook_configuration.serialize_json(
+            capo_qbusiness.types.hook_configuration._serialize_json(
                 value["pre_extraction_hook_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: DocumentEnrichmentConfiguration) -> dict:
         import capo_qbusiness.types.hook_configuration
 
         out["postExtractionHookConfiguration"] = (
-            capo_qbusiness.types.hook_configuration.serialize_json(
+            capo_qbusiness.types.hook_configuration._serialize_json(
                 value["post_extraction_hook_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentEnrichmentConfiguration:
+def _deserialize_json(data: dict) -> DocumentEnrichmentConfiguration:
     out: DocumentEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inlineConfigurations") is not None:
         import capo_qbusiness.types.inline_document_enrichment_configurations
 
         out["inline_configurations"] = (
-            capo_qbusiness.types.inline_document_enrichment_configurations.deserialize_json(
+            capo_qbusiness.types.inline_document_enrichment_configurations._deserialize_json(
                 data["inlineConfigurations"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DocumentEnrichmentConfiguration:
         import capo_qbusiness.types.hook_configuration
 
         out["pre_extraction_hook_configuration"] = (
-            capo_qbusiness.types.hook_configuration.deserialize_json(
+            capo_qbusiness.types.hook_configuration._deserialize_json(
                 data["preExtractionHookConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DocumentEnrichmentConfiguration:
         import capo_qbusiness.types.hook_configuration
 
         out["post_extraction_hook_configuration"] = (
-            capo_qbusiness.types.hook_configuration.deserialize_json(
+            capo_qbusiness.types.hook_configuration._deserialize_json(
                 data["postExtractionHookConfiguration"]
             )
         )

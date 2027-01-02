@@ -26,7 +26,7 @@ class ListBotRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotRecommendationsRequest) -> dict:
+def _serialize_json(value: ListBotRecommendationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

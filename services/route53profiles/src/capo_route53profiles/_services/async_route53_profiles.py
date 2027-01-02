@@ -166,7 +166,7 @@ class AsyncRoute53ProfilesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRoute53ProfilesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -251,7 +251,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateProfile")
         )
         input_: capo_route53profiles.types.associate_profile_request.AssociateProfileRequest = {
@@ -318,7 +318,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResourceToProfile")
         )
         input_: capo_route53profiles.types.associate_resource_to_profile_request.AssociateResourceToProfileRequest = {
@@ -378,7 +378,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfile")
         )
         input_: capo_route53profiles.types.create_profile_request.CreateProfileRequest = {
@@ -433,7 +433,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_route53profiles.types.delete_profile_request.DeleteProfileRequest = {
@@ -486,7 +486,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateProfile")
         )
         input_: capo_route53profiles.types.disassociate_profile_request.DisassociateProfileRequest = {
@@ -542,7 +542,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResourceFromProfile")
         )
         input_: capo_route53profiles.types.disassociate_resource_from_profile_request.DisassociateResourceFromProfileRequest = {
@@ -592,7 +592,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_route53profiles.types.get_profile_request.GetProfileRequest = {
@@ -641,7 +641,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfileAssociation")
         )
         input_: capo_route53profiles.types.get_profile_association_request.GetProfileAssociationRequest = {
@@ -691,7 +691,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfileResourceAssociation")
         )
         input_: capo_route53profiles.types.get_profile_resource_association_request.GetProfileResourceAssociationRequest = {
@@ -753,7 +753,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileAssociations")
         )
         input_: capo_route53profiles.types.list_profile_associations_request.ListProfileAssociationsRequest = {}
@@ -853,7 +853,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileResourceAssociations")
         )
         input_: capo_route53profiles.types.list_profile_resource_associations_request.ListProfileResourceAssociationsRequest = {
@@ -945,7 +945,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_route53profiles.types.list_profiles_request.ListProfilesRequest = {}
@@ -1021,7 +1021,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_route53profiles.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1072,7 +1072,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_route53profiles.types.tag_resource_request.TagResourceRequest = {
@@ -1125,7 +1125,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_route53profiles.types.untag_resource_request.UntagResourceRequest = {
@@ -1183,7 +1183,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfileAssociation")
         )
         input_: capo_route53profiles.types.update_profile_association_request.UpdateProfileAssociationRequest = {
@@ -1246,7 +1246,7 @@ class AsyncRoute53ProfilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfileResourceAssociation")
         )
         input_: capo_route53profiles.types.update_profile_resource_association_request.UpdateProfileResourceAssociationRequest = {

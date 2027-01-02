@@ -18,9 +18,9 @@ ProcessorParameterName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessorParameterName) -> str:
+def _serialize_aws_json_1_1(value: ProcessorParameterName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProcessorParameterName:
+def _deserialize_aws_json_1_1(data: str) -> ProcessorParameterName:
     return cast(ProcessorParameterName, data)

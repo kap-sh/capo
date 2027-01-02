@@ -14,12 +14,12 @@ class UpdateWorkforceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkforceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateWorkforceResponse:
     out: UpdateWorkforceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Workforce") is not None:
         import capo_sagemaker.types.workforce
 
-        out["workforce"] = capo_sagemaker.types.workforce.deserialize_aws_json_1_1(
+        out["workforce"] = capo_sagemaker.types.workforce._deserialize_aws_json_1_1(
             data["Workforce"]
         )
     return out

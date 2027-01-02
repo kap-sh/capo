@@ -22,7 +22,7 @@ class UpdateCoreNetworkEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCoreNetworkEndpointInput) -> dict:
+def _serialize_json(value: UpdateCoreNetworkEndpointInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateCoreNetworkEndpointInput) -> dict:
         import capo_route53globalresolver.types.update_ip_address_list
 
         out["updateIpAddresses"] = (
-            capo_route53globalresolver.types.update_ip_address_list.serialize_json(
+            capo_route53globalresolver.types.update_ip_address_list._serialize_json(
                 value["update_ip_addresses"]
             )
         )

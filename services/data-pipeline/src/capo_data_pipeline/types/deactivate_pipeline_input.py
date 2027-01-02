@@ -17,7 +17,7 @@ class DeactivatePipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeactivatePipelineInput) -> dict:
+def _serialize_aws_json_1_1(value: DeactivatePipelineInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     if "cancel_active" in value:

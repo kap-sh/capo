@@ -15,26 +15,26 @@ class KeyProviderSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyProviderSettings) -> dict:
+def _serialize_json(value: KeyProviderSettings) -> dict:
     out: dict = {}
     if "static_key_settings" in value:
         import capo_medialive.types.static_key_settings
 
         out["staticKeySettings"] = (
-            capo_medialive.types.static_key_settings.serialize_json(
+            capo_medialive.types.static_key_settings._serialize_json(
                 value["static_key_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KeyProviderSettings:
+def _deserialize_json(data: dict) -> KeyProviderSettings:
     out: KeyProviderSettings = {}  # type: ignore[typeddict-item]
     if data.get("staticKeySettings") is not None:
         import capo_medialive.types.static_key_settings
 
         out["static_key_settings"] = (
-            capo_medialive.types.static_key_settings.deserialize_json(
+            capo_medialive.types.static_key_settings._deserialize_json(
                 data["staticKeySettings"]
             )
         )

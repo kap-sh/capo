@@ -38,33 +38,33 @@ class StartOAuthSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOAuthSessionRequest) -> dict:
+def _serialize_json(value: StartOAuthSessionRequest) -> dict:
     out: dict = {}
     out["credentialProviderArn"] = value["credential_provider_arn"]
     if "scopes" in value:
         import capo_credentialbroker.types.scopes
 
-        out["scopes"] = capo_credentialbroker.types.scopes.serialize_json(
+        out["scopes"] = capo_credentialbroker.types.scopes._serialize_json(
             value["scopes"]
         )
     out["sessionBindingUrl"] = value["session_binding_url"]
     if "resources" in value:
         import capo_credentialbroker.types.resources
 
-        out["resources"] = capo_credentialbroker.types.resources.serialize_json(
+        out["resources"] = capo_credentialbroker.types.resources._serialize_json(
             value["resources"]
         )
     if "audiences" in value:
         import capo_credentialbroker.types.audiences
 
-        out["audiences"] = capo_credentialbroker.types.audiences.serialize_json(
+        out["audiences"] = capo_credentialbroker.types.audiences._serialize_json(
             value["audiences"]
         )
     if "custom_parameters" in value:
         import capo_credentialbroker.types.custom_parameters
 
         out["customParameters"] = (
-            capo_credentialbroker.types.custom_parameters.serialize_json(
+            capo_credentialbroker.types.custom_parameters._serialize_json(
                 value["custom_parameters"]
             )
         )
@@ -73,13 +73,13 @@ def serialize_json(value: StartOAuthSessionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartOAuthSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartOAuthSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:
         import capo_credentialbroker.types.custom_parameters
 
         out["custom_parameters"] = (
-            capo_credentialbroker.types.custom_parameters.redact_sensitive(
+            capo_credentialbroker.types.custom_parameters._redact_sensitive(
                 value["custom_parameters"]
             )
         )

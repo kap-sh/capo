@@ -19,13 +19,13 @@ class ListManagedThingSchemasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedThingSchemasResponse:
+def _deserialize_json(data: dict) -> ListManagedThingSchemasResponse:
     out: ListManagedThingSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.managed_thing_schema_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.managed_thing_schema_list_definition.deserialize_json(
+            capo_iot_managed_integrations.types.managed_thing_schema_list_definition._deserialize_json(
                 data["Items"]
             )
         )

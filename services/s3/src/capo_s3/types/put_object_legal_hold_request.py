@@ -38,11 +38,11 @@ class PutObjectLegalHoldRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectLegalHoldRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutObjectLegalHoldRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "legal_hold" in value:
         import capo_s3.types.object_lock_legal_hold
 
-        capo_s3.types.object_lock_legal_hold.serialize_xml(
+        capo_s3.types.object_lock_legal_hold._serialize_xml(
             value["legal_hold"], el, "LegalHold"
         )

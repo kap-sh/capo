@@ -29,7 +29,7 @@ class EmailContact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailContact:
+def _deserialize_json(data: dict) -> EmailContact:
     out: EmailContact = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> EmailContact:
         import capo_notificationscontacts.types.creation_time
 
         out["creation_time"] = (
-            capo_notificationscontacts.types.creation_time.deserialize_json(
+            capo_notificationscontacts.types.creation_time._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EmailContact:
         import capo_notificationscontacts.types.update_time
 
         out["update_time"] = (
-            capo_notificationscontacts.types.update_time.deserialize_json(
+            capo_notificationscontacts.types.update_time._deserialize_json(
                 data["updateTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> EmailContact:
     return out
 
 
-def redact_sensitive(value: EmailContact) -> dict[str, Any]:
+def _redact_sensitive(value: EmailContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

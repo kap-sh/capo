@@ -20,11 +20,11 @@ class UpdateThingShadowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThingShadowRequest) -> dict:
+def _serialize_json(value: UpdateThingShadowRequest) -> dict:
     out: dict = {}
     import capo_iot_data_plane.types.json_document
 
-    out["payload"] = capo_iot_data_plane.types.json_document.serialize_json(
+    out["payload"] = capo_iot_data_plane.types.json_document._serialize_json(
         value["payload"]
     )
     return out

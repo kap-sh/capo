@@ -16,26 +16,26 @@ class SpaceStorageSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceStorageSettings) -> dict:
+def _serialize_aws_json_1_1(value: SpaceStorageSettings) -> dict:
     out: dict = {}
     if "ebs_storage_settings" in value:
         import capo_sagemaker.types.ebs_storage_settings
 
         out["EbsStorageSettings"] = (
-            capo_sagemaker.types.ebs_storage_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.ebs_storage_settings._serialize_aws_json_1_1(
                 value["ebs_storage_settings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpaceStorageSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceStorageSettings:
     out: SpaceStorageSettings = {}  # type: ignore[typeddict-item]
     if data.get("EbsStorageSettings") is not None:
         import capo_sagemaker.types.ebs_storage_settings
 
         out["ebs_storage_settings"] = (
-            capo_sagemaker.types.ebs_storage_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ebs_storage_settings._deserialize_aws_json_1_1(
                 data["EbsStorageSettings"]
             )
         )

@@ -201,7 +201,7 @@ class LambdaMicrovmsClient:
         self.microvm = Microvm(self)
         self.microvm_image = MicrovmImage(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -322,7 +322,7 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_image_request
 
-            return capo_lambda_microvms.types.create_microvm_image_request.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_image_request._redact_sensitive(
                 input_
             )
 
@@ -331,11 +331,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_image_response
 
-            return capo_lambda_microvms.types.create_microvm_image_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_image_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMicrovmImage",
@@ -418,7 +418,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedMicrovmImages")
         )
         input_: capo_lambda_microvms.types.list_managed_microvm_images_input.ListManagedMicrovmImagesInput = {}
@@ -494,7 +494,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_lambda_microvms.types.list_tags_request.ListTagsRequest = {
@@ -547,7 +547,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lambda_microvms.types.tag_resource_request.TagResourceRequest = {
@@ -601,7 +601,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lambda_microvms.types.untag_resource_request.UntagResourceRequest = {
@@ -691,11 +691,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.run_microvm_request
 
-            return capo_lambda_microvms.types.run_microvm_request.redact_sensitive(
+            return capo_lambda_microvms.types.run_microvm_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RunMicrovm", redact_input=_redact_input)
         )
         input_: capo_lambda_microvms.types.run_microvm_request.RunMicrovmRequest = {
@@ -765,7 +765,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMicrovm")
         )
         input_: capo_lambda_microvms.types.get_microvm_request.GetMicrovmRequest = {
@@ -817,7 +817,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateMicrovm")
         )
         input_: capo_lambda_microvms.types.terminate_microvm_request.TerminateMicrovmRequest = {
@@ -874,7 +874,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMicrovms")
         )
         input_: capo_lambda_microvms.types.list_microvms_request.ListMicrovmsRequest = {}
@@ -967,11 +967,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMicrovmAuthToken", redact_output=_redact_output),
         )
@@ -1031,11 +1031,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_shell_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMicrovmShellAuthToken", redact_output=_redact_output
@@ -1089,7 +1089,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeMicrovm")
         )
         input_: capo_lambda_microvms.types.resume_microvm_request.ResumeMicrovmRequest = {
@@ -1139,7 +1139,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SuspendMicrovm")
         )
         input_: capo_lambda_microvms.types.suspend_microvm_request.SuspendMicrovmRequest = {
@@ -1188,7 +1188,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMicrovmImage")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_input.GetMicrovmImageInput = {
@@ -1238,7 +1238,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImage")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_input.DeleteMicrovmImageInput = {
@@ -1292,7 +1292,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMicrovmImages")
         )
         input_: capo_lambda_microvms.types.list_microvm_images_request.ListMicrovmImagesRequest = {}
@@ -1376,7 +1376,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImageVersion")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_version_input.DeleteMicrovmImageVersionInput = {
@@ -1430,7 +1430,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMicrovmImageBuild")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_build_input.GetMicrovmImageBuildInput = {
@@ -1488,11 +1488,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.get_microvm_image_version_output
 
-            return capo_lambda_microvms.types.get_microvm_image_version_output.redact_sensitive(
+            return capo_lambda_microvms.types.get_microvm_image_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMicrovmImageVersion", redact_output=_redact_output),
         )
@@ -1547,7 +1547,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedMicrovmImageVersions")
         )
         input_: capo_lambda_microvms.types.list_managed_microvm_image_versions_input.ListManagedMicrovmImageVersionsInput = {
@@ -1640,7 +1640,7 @@ class LambdaMicrovmsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMicrovmImageBuilds")
         )
         input_: capo_lambda_microvms.types.list_microvm_image_builds_input.ListMicrovmImageBuildsInput = {
@@ -1745,11 +1745,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.list_microvm_image_versions_output
 
-            return capo_lambda_microvms.types.list_microvm_image_versions_output.redact_sensitive(
+            return capo_lambda_microvms.types.list_microvm_image_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMicrovmImageVersions", redact_output=_redact_output),
         )
@@ -1875,7 +1875,7 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_request
 
-            return capo_lambda_microvms.types.update_microvm_image_request.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_request._redact_sensitive(
                 input_
             )
 
@@ -1884,11 +1884,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_response
 
-            return capo_lambda_microvms.types.update_microvm_image_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMicrovmImage",
@@ -1978,11 +1978,11 @@ class LambdaMicrovmsClient:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_version_response
 
-            return capo_lambda_microvms.types.update_microvm_image_version_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateMicrovmImageVersion", redact_output=_redact_output),
         )

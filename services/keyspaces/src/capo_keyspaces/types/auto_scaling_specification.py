@@ -20,13 +20,13 @@ class AutoScalingSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutoScalingSpecification) -> dict:
+def _serialize_aws_json_1_0(value: AutoScalingSpecification) -> dict:
     out: dict = {}
     if "write_capacity_auto_scaling" in value:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["writeCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_settings._serialize_aws_json_1_0(
                 value["write_capacity_auto_scaling"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: AutoScalingSpecification) -> dict:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["readCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_settings._serialize_aws_json_1_0(
                 value["read_capacity_auto_scaling"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingSpecification:
     out: AutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("writeCapacityAutoScaling") is not None:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["write_capacity_auto_scaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.deserialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_settings._deserialize_aws_json_1_0(
                 data["writeCapacityAutoScaling"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingSpecification:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["read_capacity_auto_scaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.deserialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_settings._deserialize_aws_json_1_0(
                 data["readCapacityAutoScaling"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingSpecification:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoScalingSpecification) -> dict:
+def _serialize_cbor(value: AutoScalingSpecification) -> dict:
     out: dict = {}
     if "write_capacity_auto_scaling" in value:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["writeCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_cbor(
+            capo_keyspaces.types.auto_scaling_settings._serialize_cbor(
                 value["write_capacity_auto_scaling"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_cbor(value: AutoScalingSpecification) -> dict:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["readCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_cbor(
+            capo_keyspaces.types.auto_scaling_settings._serialize_cbor(
                 value["read_capacity_auto_scaling"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AutoScalingSpecification:
+def _deserialize_cbor(data: dict) -> AutoScalingSpecification:
     out: AutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("writeCapacityAutoScaling") is not None:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["write_capacity_auto_scaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.deserialize_cbor(
+            capo_keyspaces.types.auto_scaling_settings._deserialize_cbor(
                 data["writeCapacityAutoScaling"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> AutoScalingSpecification:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["read_capacity_auto_scaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.deserialize_cbor(
+            capo_keyspaces.types.auto_scaling_settings._deserialize_cbor(
                 data["readCapacityAutoScaling"]
             )
         )

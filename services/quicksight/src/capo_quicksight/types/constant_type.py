@@ -10,9 +10,9 @@ ConstantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConstantType) -> str:
+def _serialize_json(value: ConstantType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConstantType:
+def _deserialize_json(data: str) -> ConstantType:
     return cast(ConstantType, data)

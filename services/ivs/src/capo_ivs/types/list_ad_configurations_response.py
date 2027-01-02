@@ -17,13 +17,13 @@ class ListAdConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAdConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListAdConfigurationsResponse:
     out: ListAdConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("adConfigurations") is not None:
         import capo_ivs.types.ad_configuration_list
 
         out["ad_configurations"] = (
-            capo_ivs.types.ad_configuration_list.deserialize_json(
+            capo_ivs.types.ad_configuration_list._deserialize_json(
                 data["adConfigurations"]
             )
         )

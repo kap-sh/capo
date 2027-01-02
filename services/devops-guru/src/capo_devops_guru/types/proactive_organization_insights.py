@@ -11,7 +11,7 @@ ProactiveOrganizationInsights: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProactiveOrganizationInsights:
+def _deserialize_json(data: list) -> ProactiveOrganizationInsights:
     import capo_devops_guru.types.proactive_organization_insight_summary
 
     out: ProactiveOrganizationInsights = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProactiveOrganizationInsights:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.proactive_organization_insight_summary.deserialize_json(
+            capo_devops_guru.types.proactive_organization_insight_summary._deserialize_json(
                 item
             )
         )

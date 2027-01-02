@@ -33,13 +33,13 @@ class DatastoreBackupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
+def _deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
     out: DatastoreBackupStatus = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_healthlake.types.backup_configuration
 
         out["configuration"] = (
-            capo_healthlake.types.backup_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.backup_configuration._deserialize_aws_json_1_0(
                 data["Configuration"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
         import capo_healthlake.types.health_lake_timestamp
 
         out["backup_enabled_at"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["BackupEnabledAt"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
         import capo_healthlake.types.health_lake_timestamp
 
         out["earliest_restore_point"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["EarliestRestorePoint"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
         import capo_healthlake.types.health_lake_timestamp
 
         out["latest_restore_point"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["LatestRestorePoint"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
         import capo_healthlake.types.health_lake_timestamp
 
         out["scheduled_permanent_deletion_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["ScheduledPermanentDeletionTime"]
             )
         )

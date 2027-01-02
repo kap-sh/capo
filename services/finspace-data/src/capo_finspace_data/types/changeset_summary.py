@@ -56,7 +56,7 @@ class ChangesetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangesetSummary:
+def _deserialize_json(data: dict) -> ChangesetSummary:
     out: ChangesetSummary = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:
         out["changeset_id"] = data["changesetId"]
@@ -67,19 +67,19 @@ def deserialize_json(data: dict) -> ChangesetSummary:
     if data.get("changeType") is not None:
         import capo_finspace_data.types.change_type
 
-        out["change_type"] = capo_finspace_data.types.change_type.deserialize_json(
+        out["change_type"] = capo_finspace_data.types.change_type._deserialize_json(
             data["changeType"]
         )
     if data.get("sourceParams") is not None:
         import capo_finspace_data.types.source_params
 
-        out["source_params"] = capo_finspace_data.types.source_params.deserialize_json(
+        out["source_params"] = capo_finspace_data.types.source_params._deserialize_json(
             data["sourceParams"]
         )
     if data.get("formatParams") is not None:
         import capo_finspace_data.types.format_params
 
-        out["format_params"] = capo_finspace_data.types.format_params.deserialize_json(
+        out["format_params"] = capo_finspace_data.types.format_params._deserialize_json(
             data["formatParams"]
         )
     if data.get("createTime") is not None:
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> ChangesetSummary:
     if data.get("status") is not None:
         import capo_finspace_data.types.ingestion_status
 
-        out["status"] = capo_finspace_data.types.ingestion_status.deserialize_json(
+        out["status"] = capo_finspace_data.types.ingestion_status._deserialize_json(
             data["status"]
         )
     if data.get("errorInfo") is not None:
         import capo_finspace_data.types.changeset_error_info
 
         out["error_info"] = (
-            capo_finspace_data.types.changeset_error_info.deserialize_json(
+            capo_finspace_data.types.changeset_error_info._deserialize_json(
                 data["errorInfo"]
             )
         )

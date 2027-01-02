@@ -17,12 +17,12 @@ class AccessRules(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessRules) -> dict:
+def _serialize_aws_json_1_1(value: AccessRules) -> dict:
     out: dict = {}
     if "get_object" in value:
         import capo_lightsail.types.access_type
 
-        out["getObject"] = capo_lightsail.types.access_type.serialize_aws_json_1_1(
+        out["getObject"] = capo_lightsail.types.access_type._serialize_aws_json_1_1(
             value["get_object"]
         )
     if "allow_public_overrides" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: AccessRules) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessRules:
+def _deserialize_aws_json_1_1(data: dict) -> AccessRules:
     out: AccessRules = {}  # type: ignore[typeddict-item]
     if data.get("getObject") is not None:
         import capo_lightsail.types.access_type
 
-        out["get_object"] = capo_lightsail.types.access_type.deserialize_aws_json_1_1(
+        out["get_object"] = capo_lightsail.types.access_type._deserialize_aws_json_1_1(
             data["getObject"]
         )
     if data.get("allowPublicOverrides") is not None:

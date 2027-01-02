@@ -20,35 +20,35 @@ class SelectiveContentGuarding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectiveContentGuarding) -> dict:
+def _serialize_json(value: SelectiveContentGuarding) -> dict:
     out: dict = {}
     if "system" in value:
         import capo_bedrock.types.selective_guarding_mode
 
-        out["system"] = capo_bedrock.types.selective_guarding_mode.serialize_json(
+        out["system"] = capo_bedrock.types.selective_guarding_mode._serialize_json(
             value["system"]
         )
     if "messages" in value:
         import capo_bedrock.types.selective_guarding_mode
 
-        out["messages"] = capo_bedrock.types.selective_guarding_mode.serialize_json(
+        out["messages"] = capo_bedrock.types.selective_guarding_mode._serialize_json(
             value["messages"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelectiveContentGuarding:
+def _deserialize_json(data: dict) -> SelectiveContentGuarding:
     out: SelectiveContentGuarding = {}  # type: ignore[typeddict-item]
     if data.get("system") is not None:
         import capo_bedrock.types.selective_guarding_mode
 
-        out["system"] = capo_bedrock.types.selective_guarding_mode.deserialize_json(
+        out["system"] = capo_bedrock.types.selective_guarding_mode._deserialize_json(
             data["system"]
         )
     if data.get("messages") is not None:
         import capo_bedrock.types.selective_guarding_mode
 
-        out["messages"] = capo_bedrock.types.selective_guarding_mode.deserialize_json(
+        out["messages"] = capo_bedrock.types.selective_guarding_mode._deserialize_json(
             data["messages"]
         )
     return out

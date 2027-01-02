@@ -11,12 +11,14 @@ ThreatModelSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThreatModelSummaryList:
+def _deserialize_json(data: list) -> ThreatModelSummaryList:
     import capo_securityagent.types.threat_model_summary
 
     out: ThreatModelSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.threat_model_summary.deserialize_json(item))
+        out.append(
+            capo_securityagent.types.threat_model_summary._deserialize_json(item)
+        )
     return out

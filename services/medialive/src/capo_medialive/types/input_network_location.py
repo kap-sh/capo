@@ -10,9 +10,9 @@ InputNetworkLocation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputNetworkLocation) -> str:
+def _serialize_json(value: InputNetworkLocation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputNetworkLocation:
+def _deserialize_json(data: str) -> InputNetworkLocation:
     return cast(InputNetworkLocation, data)

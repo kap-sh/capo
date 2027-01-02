@@ -13,9 +13,9 @@ MacModificationTaskState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> MacModificationTaskState:
+def _from_ec2_query_text(text: str) -> MacModificationTaskState:
     return cast(MacModificationTaskState, text)
 
 
-def deserialize_ec2_query(el: Element) -> MacModificationTaskState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> MacModificationTaskState:
+    return _from_ec2_query_text(el.text or "")

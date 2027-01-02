@@ -54,7 +54,7 @@ class CreateContainerGroupDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_aws_json_1_1(
+            capo_gamelift.types.container_group_type._serialize_aws_json_1_1(
                 value["container_group_type"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["GameServerContainerDefinition"] = (
-            capo_gamelift.types.game_server_container_definition_input.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_container_definition_input._serialize_aws_json_1_1(
                 value["game_server_container_definition"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.support_container_definition_input_list
 
         out["SupportContainerDefinitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.serialize_aws_json_1_1(
+            capo_gamelift.types.support_container_definition_input_list._serialize_aws_json_1_1(
                 value["support_container_definitions"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_operating_system
 
         out["OperatingSystem"] = (
-            capo_gamelift.types.container_operating_system.serialize_aws_json_1_1(
+            capo_gamelift.types.container_operating_system._serialize_aws_json_1_1(
                 value["operating_system"]
             )
         )
@@ -107,12 +107,14 @@ def serialize_aws_json_1_1(value: CreateContainerGroupDefinitionInput) -> dict:
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
+def _serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -120,7 +122,7 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_group_type
 
         out["ContainerGroupType"] = (
-            capo_gamelift.types.container_group_type.serialize_cbor(
+            capo_gamelift.types.container_group_type._serialize_cbor(
                 value["container_group_type"]
             )
         )
@@ -132,7 +134,7 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["GameServerContainerDefinition"] = (
-            capo_gamelift.types.game_server_container_definition_input.serialize_cbor(
+            capo_gamelift.types.game_server_container_definition_input._serialize_cbor(
                 value["game_server_container_definition"]
             )
         )
@@ -140,7 +142,7 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.support_container_definition_input_list
 
         out["SupportContainerDefinitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.serialize_cbor(
+            capo_gamelift.types.support_container_definition_input_list._serialize_cbor(
                 value["support_container_definitions"]
             )
         )
@@ -148,7 +150,7 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_operating_system
 
         out["OperatingSystem"] = (
-            capo_gamelift.types.container_operating_system.serialize_cbor(
+            capo_gamelift.types.container_operating_system._serialize_cbor(
                 value["operating_system"]
             )
         )
@@ -157,17 +159,17 @@ def serialize_cbor(value: CreateContainerGroupDefinitionInput) -> dict:
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateContainerGroupDefinitionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateContainerGroupDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_container_definition" in value:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition_input.redact_sensitive(
+            capo_gamelift.types.game_server_container_definition_input._redact_sensitive(
                 value["game_server_container_definition"]
             )
         )
@@ -175,7 +177,7 @@ def redact_sensitive(value: CreateContainerGroupDefinitionInput) -> dict[str, An
         import capo_gamelift.types.support_container_definition_input_list
 
         out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.redact_sensitive(
+            capo_gamelift.types.support_container_definition_input_list._redact_sensitive(
                 value["support_container_definitions"]
             )
         )

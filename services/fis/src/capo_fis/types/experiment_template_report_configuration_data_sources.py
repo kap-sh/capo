@@ -16,13 +16,13 @@ class ExperimentTemplateReportConfigurationDataSources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateReportConfigurationDataSources:
+def _deserialize_json(data: dict) -> ExperimentTemplateReportConfigurationDataSources:
     out: ExperimentTemplateReportConfigurationDataSources = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchDashboards") is not None:
         import capo_fis.types.experiment_template_report_configuration_cloud_watch_dashboard_list
 
         out["cloud_watch_dashboards"] = (
-            capo_fis.types.experiment_template_report_configuration_cloud_watch_dashboard_list.deserialize_json(
+            capo_fis.types.experiment_template_report_configuration_cloud_watch_dashboard_list._deserialize_json(
                 data["cloudWatchDashboards"]
             )
         )

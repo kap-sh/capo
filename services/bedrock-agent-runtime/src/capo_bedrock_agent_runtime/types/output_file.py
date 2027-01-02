@@ -19,7 +19,7 @@ class OutputFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputFile:
+def _deserialize_json(data: dict) -> OutputFile:
     out: OutputFile = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> OutputFile:
     if data.get("bytes") is not None:
         import capo_bedrock_agent_runtime.types.file_body
 
-        out["bytes"] = capo_bedrock_agent_runtime.types.file_body.deserialize_json(
+        out["bytes"] = capo_bedrock_agent_runtime.types.file_body._deserialize_json(
             data["bytes"]
         )
     return out

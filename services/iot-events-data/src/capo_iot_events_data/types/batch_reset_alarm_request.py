@@ -14,12 +14,12 @@ class BatchResetAlarmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchResetAlarmRequest) -> dict:
+def _serialize_json(value: BatchResetAlarmRequest) -> dict:
     out: dict = {}
     import capo_iot_events_data.types.reset_alarm_action_requests
 
     out["resetActionRequests"] = (
-        capo_iot_events_data.types.reset_alarm_action_requests.serialize_json(
+        capo_iot_events_data.types.reset_alarm_action_requests._serialize_json(
             value["reset_action_requests"]
         )
     )

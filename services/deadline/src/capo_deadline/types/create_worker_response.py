@@ -14,7 +14,7 @@ class CreateWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkerResponse:
+def _deserialize_json(data: dict) -> CreateWorkerResponse:
     out: CreateWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("workerId") is not None:
         out["worker_id"] = data["workerId"]

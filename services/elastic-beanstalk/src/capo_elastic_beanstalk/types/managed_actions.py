@@ -13,19 +13,23 @@ ManagedActions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedActions:
+def _deserialize_query(el: Element) -> ManagedActions:
     import capo_elastic_beanstalk.types.managed_action
 
     out: ManagedActions = []
     for child in el.findall("member"):
-        out.append(capo_elastic_beanstalk.types.managed_action.deserialize_query(child))
+        out.append(
+            capo_elastic_beanstalk.types.managed_action._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ManagedActions:
+def _deserialize_query_flat(parent: Element, tag: str) -> ManagedActions:
     import capo_elastic_beanstalk.types.managed_action
 
     out: ManagedActions = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_beanstalk.types.managed_action.deserialize_query(child))
+        out.append(
+            capo_elastic_beanstalk.types.managed_action._deserialize_query(child)
+        )
     return out

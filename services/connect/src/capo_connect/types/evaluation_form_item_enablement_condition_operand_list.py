@@ -11,20 +11,20 @@ EvaluationFormItemEnablementConditionOperandList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementConditionOperandList) -> list:
+def _serialize_json(value: EvaluationFormItemEnablementConditionOperandList) -> list:
     import capo_connect.types.evaluation_form_item_enablement_condition_operand
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_form_item_enablement_condition_operand.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_condition_operand._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormItemEnablementConditionOperandList:
+def _deserialize_json(data: list) -> EvaluationFormItemEnablementConditionOperandList:
     import capo_connect.types.evaluation_form_item_enablement_condition_operand
 
     out: EvaluationFormItemEnablementConditionOperandList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluationFormItemEnablementConditionOperand
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_item_enablement_condition_operand.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_condition_operand._deserialize_json(
                 item
             )
         )

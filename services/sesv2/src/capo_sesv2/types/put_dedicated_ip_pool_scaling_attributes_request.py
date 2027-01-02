@@ -17,11 +17,11 @@ class PutDedicatedIpPoolScalingAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDedicatedIpPoolScalingAttributesRequest) -> dict:
+def _serialize_json(value: PutDedicatedIpPoolScalingAttributesRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.scaling_mode
 
-    out["ScalingMode"] = capo_sesv2.types.scaling_mode.serialize_json(
+    out["ScalingMode"] = capo_sesv2.types.scaling_mode._serialize_json(
         value["scaling_mode"]
     )
     return out

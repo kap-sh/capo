@@ -27,13 +27,13 @@ class AudioSelectorSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSelectorSettings) -> dict:
+def _serialize_json(value: AudioSelectorSettings) -> dict:
     out: dict = {}
     if "audio_hls_rendition_selection" in value:
         import capo_medialive.types.audio_hls_rendition_selection
 
         out["audioHlsRenditionSelection"] = (
-            capo_medialive.types.audio_hls_rendition_selection.serialize_json(
+            capo_medialive.types.audio_hls_rendition_selection._serialize_json(
                 value["audio_hls_rendition_selection"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: AudioSelectorSettings) -> dict:
         import capo_medialive.types.audio_language_selection
 
         out["audioLanguageSelection"] = (
-            capo_medialive.types.audio_language_selection.serialize_json(
+            capo_medialive.types.audio_language_selection._serialize_json(
                 value["audio_language_selection"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: AudioSelectorSettings) -> dict:
         import capo_medialive.types.audio_pid_selection
 
         out["audioPidSelection"] = (
-            capo_medialive.types.audio_pid_selection.serialize_json(
+            capo_medialive.types.audio_pid_selection._serialize_json(
                 value["audio_pid_selection"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_json(value: AudioSelectorSettings) -> dict:
         import capo_medialive.types.audio_track_selection
 
         out["audioTrackSelection"] = (
-            capo_medialive.types.audio_track_selection.serialize_json(
+            capo_medialive.types.audio_track_selection._serialize_json(
                 value["audio_track_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioSelectorSettings:
+def _deserialize_json(data: dict) -> AudioSelectorSettings:
     out: AudioSelectorSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioHlsRenditionSelection") is not None:
         import capo_medialive.types.audio_hls_rendition_selection
 
         out["audio_hls_rendition_selection"] = (
-            capo_medialive.types.audio_hls_rendition_selection.deserialize_json(
+            capo_medialive.types.audio_hls_rendition_selection._deserialize_json(
                 data["audioHlsRenditionSelection"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AudioSelectorSettings:
         import capo_medialive.types.audio_language_selection
 
         out["audio_language_selection"] = (
-            capo_medialive.types.audio_language_selection.deserialize_json(
+            capo_medialive.types.audio_language_selection._deserialize_json(
                 data["audioLanguageSelection"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> AudioSelectorSettings:
         import capo_medialive.types.audio_pid_selection
 
         out["audio_pid_selection"] = (
-            capo_medialive.types.audio_pid_selection.deserialize_json(
+            capo_medialive.types.audio_pid_selection._deserialize_json(
                 data["audioPidSelection"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AudioSelectorSettings:
         import capo_medialive.types.audio_track_selection
 
         out["audio_track_selection"] = (
-            capo_medialive.types.audio_track_selection.deserialize_json(
+            capo_medialive.types.audio_track_selection._deserialize_json(
                 data["audioTrackSelection"]
             )
         )

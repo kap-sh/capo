@@ -16,14 +16,14 @@ class ModifyIpPoolsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyIpPoolsOutput:
+def _deserialize_query(el: Element) -> ModifyIpPoolsOutput:
     out: ModifyIpPoolsOutput = {}  # type: ignore[typeddict-item]
     child_ipam_pools = el.find("IpamPools")
     if child_ipam_pools is not None:
         import capo_elastic_load_balancing_v2.types.ipam_pools
 
         out["ipam_pools"] = (
-            capo_elastic_load_balancing_v2.types.ipam_pools.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ipam_pools._deserialize_query(
                 child_ipam_pools
             )
         )

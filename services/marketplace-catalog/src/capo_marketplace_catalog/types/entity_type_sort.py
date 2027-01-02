@@ -86,7 +86,7 @@ EntityTypeSort: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityTypeSort) -> dict:
+def _serialize_json(value: EntityTypeSort) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EntityTypeSort: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -95,7 +95,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.data_product_sort
 
         return {
-            "DataProductSort": capo_marketplace_catalog.types.data_product_sort.serialize_json(
+            "DataProductSort": capo_marketplace_catalog.types.data_product_sort._serialize_json(
                 value["DataProductSort"]
             )
         }
@@ -103,7 +103,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.saa_s_product_sort
 
         return {
-            "SaaSProductSort": capo_marketplace_catalog.types.saa_s_product_sort.serialize_json(
+            "SaaSProductSort": capo_marketplace_catalog.types.saa_s_product_sort._serialize_json(
                 value["SaaSProductSort"]
             )
         }
@@ -111,7 +111,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.ami_product_sort
 
         return {
-            "AmiProductSort": capo_marketplace_catalog.types.ami_product_sort.serialize_json(
+            "AmiProductSort": capo_marketplace_catalog.types.ami_product_sort._serialize_json(
                 value["AmiProductSort"]
             )
         }
@@ -119,7 +119,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.offer_sort
 
         return {
-            "OfferSort": capo_marketplace_catalog.types.offer_sort.serialize_json(
+            "OfferSort": capo_marketplace_catalog.types.offer_sort._serialize_json(
                 value["OfferSort"]
             )
         }
@@ -127,7 +127,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.principal_offer_sort
 
         return {
-            "PrincipalOfferSort": capo_marketplace_catalog.types.principal_offer_sort.serialize_json(
+            "PrincipalOfferSort": capo_marketplace_catalog.types.principal_offer_sort._serialize_json(
                 value["PrincipalOfferSort"]
             )
         }
@@ -135,7 +135,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.container_product_sort
 
         return {
-            "ContainerProductSort": capo_marketplace_catalog.types.container_product_sort.serialize_json(
+            "ContainerProductSort": capo_marketplace_catalog.types.container_product_sort._serialize_json(
                 value["ContainerProductSort"]
             )
         }
@@ -143,7 +143,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_sort
 
         return {
-            "ResaleAuthorizationSort": capo_marketplace_catalog.types.resale_authorization_sort.serialize_json(
+            "ResaleAuthorizationSort": capo_marketplace_catalog.types.resale_authorization_sort._serialize_json(
                 value["ResaleAuthorizationSort"]
             )
         }
@@ -151,7 +151,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.machine_learning_product_sort
 
         return {
-            "MachineLearningProductSort": capo_marketplace_catalog.types.machine_learning_product_sort.serialize_json(
+            "MachineLearningProductSort": capo_marketplace_catalog.types.machine_learning_product_sort._serialize_json(
                 value["MachineLearningProductSort"]
             )
         }
@@ -159,7 +159,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.offer_set_sort
 
         return {
-            "OfferSetSort": capo_marketplace_catalog.types.offer_set_sort.serialize_json(
+            "OfferSetSort": capo_marketplace_catalog.types.offer_set_sort._serialize_json(
                 value["OfferSetSort"]
             )
         }
@@ -167,7 +167,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.express_private_offer_configuration_sort
 
         return {
-            "ExpressPrivateOfferConfigurationSort": capo_marketplace_catalog.types.express_private_offer_configuration_sort.serialize_json(
+            "ExpressPrivateOfferConfigurationSort": capo_marketplace_catalog.types.express_private_offer_configuration_sort._serialize_json(
                 value["ExpressPrivateOfferConfigurationSort"]
             )
         }
@@ -175,7 +175,7 @@ def serialize_json(value: EntityTypeSort) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_sort
 
         return {
-            "SubsidiaryAuthorizationSort": capo_marketplace_catalog.types.subsidiary_authorization_sort.serialize_json(
+            "SubsidiaryAuthorizationSort": capo_marketplace_catalog.types.subsidiary_authorization_sort._serialize_json(
                 value["SubsidiaryAuthorizationSort"]
             )
         }

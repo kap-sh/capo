@@ -11,12 +11,12 @@ ProfileMetadataList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProfileMetadataList:
+def _deserialize_cbor(data: list) -> ProfileMetadataList:
     import capo_cloudwatchomni.types.profile_metadata
 
     out: ProfileMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.profile_metadata.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.profile_metadata._deserialize_cbor(item))
     return out

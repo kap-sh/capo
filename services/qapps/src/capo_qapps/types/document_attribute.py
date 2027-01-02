@@ -17,18 +17,18 @@ class DocumentAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttribute) -> dict:
+def _serialize_json(value: DocumentAttribute) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_qapps.types.document_attribute_value
 
-    out["value"] = capo_qapps.types.document_attribute_value.serialize_json(
+    out["value"] = capo_qapps.types.document_attribute_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentAttribute:
+def _deserialize_json(data: dict) -> DocumentAttribute:
     out: DocumentAttribute = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DocumentAttribute:
     if data.get("value") is not None:
         import capo_qapps.types.document_attribute_value
 
-        out["value"] = capo_qapps.types.document_attribute_value.deserialize_json(
+        out["value"] = capo_qapps.types.document_attribute_value._deserialize_json(
             data["value"]
         )
     else:

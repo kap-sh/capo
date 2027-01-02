@@ -11,7 +11,7 @@ EnabledFrameworkSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EnabledFrameworkSummaryList:
+def _deserialize_cbor(data: list) -> EnabledFrameworkSummaryList:
     import capo_assurance.types.enabled_framework_summary
 
     out: EnabledFrameworkSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> EnabledFrameworkSummaryList:
         if item is None:
             continue
         out.append(
-            capo_assurance.types.enabled_framework_summary.deserialize_cbor(item)
+            capo_assurance.types.enabled_framework_summary._deserialize_cbor(item)
         )
     return out

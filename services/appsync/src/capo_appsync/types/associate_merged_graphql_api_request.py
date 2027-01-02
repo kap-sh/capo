@@ -23,7 +23,7 @@ class AssociateMergedGraphqlApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateMergedGraphqlApiRequest) -> dict:
+def _serialize_json(value: AssociateMergedGraphqlApiRequest) -> dict:
     out: dict = {}
     out["mergedApiIdentifier"] = value["merged_api_identifier"]
     if "description" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: AssociateMergedGraphqlApiRequest) -> dict:
         import capo_appsync.types.source_api_association_config
 
         out["sourceApiAssociationConfig"] = (
-            capo_appsync.types.source_api_association_config.serialize_json(
+            capo_appsync.types.source_api_association_config._serialize_json(
                 value["source_api_association_config"]
             )
         )

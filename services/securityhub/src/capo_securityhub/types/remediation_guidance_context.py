@@ -29,7 +29,7 @@ class RemediationGuidanceContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationGuidanceContext:
+def _deserialize_json(data: dict) -> RemediationGuidanceContext:
     out: RemediationGuidanceContext = {}  # type: ignore[typeddict-item]
     if data.get("ProblemStatement") is not None:
         out["problem_statement"] = data["ProblemStatement"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RemediationGuidanceContext:
         import capo_securityhub.types.remediation_string_list
 
         out["prerequisites"] = (
-            capo_securityhub.types.remediation_string_list.deserialize_json(
+            capo_securityhub.types.remediation_string_list._deserialize_json(
                 data["Prerequisites"]
             )
         )

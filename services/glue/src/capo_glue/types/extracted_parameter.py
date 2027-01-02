@@ -25,7 +25,7 @@ class ExtractedParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtractedParameter) -> dict:
+def _serialize_aws_json_1_1(value: ExtractedParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ExtractedParameter) -> dict:
         import capo_glue.types.property_location
 
         out["PropertyLocation"] = (
-            capo_glue.types.property_location.serialize_aws_json_1_1(
+            capo_glue.types.property_location._serialize_aws_json_1_1(
                 value["property_location"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ExtractedParameter) -> dict:
         import capo_glue.types.response_extraction_mapping
 
         out["Value"] = (
-            capo_glue.types.response_extraction_mapping.serialize_aws_json_1_1(
+            capo_glue.types.response_extraction_mapping._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExtractedParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ExtractedParameter:
     out: ExtractedParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractedParameter:
         import capo_glue.types.property_location
 
         out["property_location"] = (
-            capo_glue.types.property_location.deserialize_aws_json_1_1(
+            capo_glue.types.property_location._deserialize_aws_json_1_1(
                 data["PropertyLocation"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtractedParameter:
         import capo_glue.types.response_extraction_mapping
 
         out["value"] = (
-            capo_glue.types.response_extraction_mapping.deserialize_aws_json_1_1(
+            capo_glue.types.response_extraction_mapping._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

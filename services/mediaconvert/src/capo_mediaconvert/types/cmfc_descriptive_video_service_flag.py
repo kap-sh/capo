@@ -10,9 +10,9 @@ CmfcDescriptiveVideoServiceFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcDescriptiveVideoServiceFlag) -> str:
+def _serialize_json(value: CmfcDescriptiveVideoServiceFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcDescriptiveVideoServiceFlag:
+def _deserialize_json(data: str) -> CmfcDescriptiveVideoServiceFlag:
     return cast(CmfcDescriptiveVideoServiceFlag, data)

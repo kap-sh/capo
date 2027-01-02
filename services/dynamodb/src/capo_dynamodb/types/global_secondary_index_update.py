@@ -26,13 +26,13 @@ class GlobalSecondaryIndexUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdate) -> dict:
+def _serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdate) -> dict:
     out: dict = {}
     if "update" in value:
         import capo_dynamodb.types.update_global_secondary_index_action
 
         out["Update"] = (
-            capo_dynamodb.types.update_global_secondary_index_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.update_global_secondary_index_action._serialize_aws_json_1_0(
                 value["update"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdate) -> dict:
         import capo_dynamodb.types.create_global_secondary_index_action
 
         out["Create"] = (
-            capo_dynamodb.types.create_global_secondary_index_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.create_global_secondary_index_action._serialize_aws_json_1_0(
                 value["create"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdate) -> dict:
         import capo_dynamodb.types.delete_global_secondary_index_action
 
         out["Delete"] = (
-            capo_dynamodb.types.delete_global_secondary_index_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.delete_global_secondary_index_action._serialize_aws_json_1_0(
                 value["delete"]
             )
         )

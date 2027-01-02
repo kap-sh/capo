@@ -11,9 +11,9 @@ HlsDefault: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsDefault) -> str:
+def _serialize_json(value: HlsDefault) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsDefault:
+def _deserialize_json(data: str) -> HlsDefault:
     return cast(HlsDefault, data)

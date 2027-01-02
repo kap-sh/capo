@@ -14,7 +14,7 @@ class DeleteCustomVerificationEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteCustomVerificationEmailTemplateRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

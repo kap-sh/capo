@@ -28,13 +28,13 @@ class FinalAutoMLJobObjectiveMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FinalAutoMLJobObjectiveMetric:
+def _deserialize_aws_json_1_1(data: dict) -> FinalAutoMLJobObjectiveMetric:
     out: FinalAutoMLJobObjectiveMetric = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.auto_ml_job_objective_type
 
         out["type"] = (
-            capo_sagemaker.types.auto_ml_job_objective_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_objective_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> FinalAutoMLJobObjectiveMetric:
         import capo_sagemaker.types.auto_ml_metric_enum
 
         out["metric_name"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_enum._deserialize_aws_json_1_1(
                 data["MetricName"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> FinalAutoMLJobObjectiveMetric:
         import capo_sagemaker.types.auto_ml_metric_enum
 
         out["standard_metric_name"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_enum._deserialize_aws_json_1_1(
                 data["StandardMetricName"]
             )
         )

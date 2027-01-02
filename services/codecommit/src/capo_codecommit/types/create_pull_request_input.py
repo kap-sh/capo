@@ -25,14 +25,14 @@ class CreatePullRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePullRequestInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePullRequestInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_codecommit.types.target_list
 
-    out["targets"] = capo_codecommit.types.target_list.serialize_aws_json_1_1(
+    out["targets"] = capo_codecommit.types.target_list._serialize_aws_json_1_1(
         value["targets"]
     )
     if "client_request_token" in value:

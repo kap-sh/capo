@@ -31,13 +31,13 @@ class PresetSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresetSettings) -> dict:
+def _serialize_json(value: PresetSettings) -> dict:
     out: dict = {}
     if "audio_descriptions" in value:
         import capo_mediaconvert.types.__list_of_audio_description
 
         out["audioDescriptions"] = (
-            capo_mediaconvert.types.__list_of_audio_description.serialize_json(
+            capo_mediaconvert.types.__list_of_audio_description._serialize_json(
                 value["audio_descriptions"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PresetSettings) -> dict:
         import capo_mediaconvert.types.__list_of_caption_description_preset
 
         out["captionDescriptions"] = (
-            capo_mediaconvert.types.__list_of_caption_description_preset.serialize_json(
+            capo_mediaconvert.types.__list_of_caption_description_preset._serialize_json(
                 value["caption_descriptions"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PresetSettings) -> dict:
         import capo_mediaconvert.types.container_settings
 
         out["containerSettings"] = (
-            capo_mediaconvert.types.container_settings.serialize_json(
+            capo_mediaconvert.types.container_settings._serialize_json(
                 value["container_settings"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: PresetSettings) -> dict:
         import capo_mediaconvert.types.video_description
 
         out["videoDescription"] = (
-            capo_mediaconvert.types.video_description.serialize_json(
+            capo_mediaconvert.types.video_description._serialize_json(
                 value["video_description"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PresetSettings:
+def _deserialize_json(data: dict) -> PresetSettings:
     out: PresetSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptions") is not None:
         import capo_mediaconvert.types.__list_of_audio_description
 
         out["audio_descriptions"] = (
-            capo_mediaconvert.types.__list_of_audio_description.deserialize_json(
+            capo_mediaconvert.types.__list_of_audio_description._deserialize_json(
                 data["audioDescriptions"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> PresetSettings:
         import capo_mediaconvert.types.__list_of_caption_description_preset
 
         out["caption_descriptions"] = (
-            capo_mediaconvert.types.__list_of_caption_description_preset.deserialize_json(
+            capo_mediaconvert.types.__list_of_caption_description_preset._deserialize_json(
                 data["captionDescriptions"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PresetSettings:
         import capo_mediaconvert.types.container_settings
 
         out["container_settings"] = (
-            capo_mediaconvert.types.container_settings.deserialize_json(
+            capo_mediaconvert.types.container_settings._deserialize_json(
                 data["containerSettings"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> PresetSettings:
         import capo_mediaconvert.types.video_description
 
         out["video_description"] = (
-            capo_mediaconvert.types.video_description.deserialize_json(
+            capo_mediaconvert.types.video_description._deserialize_json(
                 data["videoDescription"]
             )
         )

@@ -9,18 +9,18 @@ AWSRegionList: TypeAlias = list["capo_fms.types.aws_region.AWSRegion"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSRegionList) -> list:
+def _serialize_aws_json_1_1(value: AWSRegionList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AWSRegionList:
+def _deserialize_aws_json_1_1(data: list) -> AWSRegionList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AWSRegionList) -> list:
+def _serialize_cbor(value: AWSRegionList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> AWSRegionList:
+def _deserialize_cbor(data: list) -> AWSRegionList:
     return [item for item in data if item is not None]

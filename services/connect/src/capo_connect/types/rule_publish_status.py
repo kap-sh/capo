@@ -9,9 +9,9 @@ RulePublishStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulePublishStatus) -> str:
+def _serialize_json(value: RulePublishStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RulePublishStatus:
+def _deserialize_json(data: str) -> RulePublishStatus:
     return cast(RulePublishStatus, data)

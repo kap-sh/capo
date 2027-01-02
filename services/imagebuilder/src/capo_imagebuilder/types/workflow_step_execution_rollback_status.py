@@ -11,5 +11,5 @@ WorkflowStepExecutionRollbackStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WorkflowStepExecutionRollbackStatus:
+def _deserialize_json(data: str) -> WorkflowStepExecutionRollbackStatus:
     return cast(WorkflowStepExecutionRollbackStatus, data)

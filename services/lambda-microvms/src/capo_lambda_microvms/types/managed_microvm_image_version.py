@@ -32,7 +32,7 @@ class ManagedMicrovmImageVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
+def _deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
     out: ManagedMicrovmImageVersion = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:
         out["image_arn"] = data["imageArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
         import capo_lambda_microvms.types.managed_microvm_image_version_status
 
         out["status"] = (
-            capo_lambda_microvms.types.managed_microvm_image_version_status.deserialize_json(
+            capo_lambda_microvms.types.managed_microvm_image_version_status._deserialize_json(
                 data["status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
         import capo_lambda_microvms.types.cpu_configuration_list
 
         out["supported_cpu_configurations"] = (
-            capo_lambda_microvms.types.cpu_configuration_list.deserialize_json(
+            capo_lambda_microvms.types.cpu_configuration_list._deserialize_json(
                 data["supportedCpuConfigurations"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ManagedMicrovmImageVersion:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

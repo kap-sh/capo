@@ -19,7 +19,7 @@ class DescribeFleetAdvisorLsaAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetAdvisorLsaAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFleetAdvisorLsaAnalysisRequest) -> dict:
     out: dict = {}
     if "max_records" in value:
         out["MaxRecords"] = value["max_records"]

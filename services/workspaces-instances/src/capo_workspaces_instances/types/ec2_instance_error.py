@@ -13,7 +13,7 @@ class EC2InstanceError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EC2InstanceError:
+def _deserialize_aws_json_1_0(data: dict) -> EC2InstanceError:
     out: EC2InstanceError = {}  # type: ignore[typeddict-item]
     if data.get("EC2ErrorCode") is not None:
         out["ec2_error_code"] = data["EC2ErrorCode"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> EC2InstanceError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EC2InstanceError:
+def _deserialize_cbor(data: dict) -> EC2InstanceError:
     out: EC2InstanceError = {}  # type: ignore[typeddict-item]
     if data.get("EC2ErrorCode") is not None:
         out["ec2_error_code"] = data["EC2ErrorCode"]

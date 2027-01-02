@@ -22,7 +22,7 @@ class CreateSubnetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSubnetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSubnetGroupRequest) -> dict:
     out: dict = {}
     out["SubnetGroupName"] = value["subnet_group_name"]
     if "description" in value:
@@ -30,30 +30,32 @@ def serialize_aws_json_1_1(value: CreateSubnetGroupRequest) -> dict:
     import capo_memorydb.types.subnet_identifier_list
 
     out["SubnetIds"] = (
-        capo_memorydb.types.subnet_identifier_list.serialize_aws_json_1_1(
+        capo_memorydb.types.subnet_identifier_list._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     )
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSubnetGroupRequest) -> dict:
+def _serialize_cbor(value: CreateSubnetGroupRequest) -> dict:
     out: dict = {}
     out["SubnetGroupName"] = value["subnet_group_name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_memorydb.types.subnet_identifier_list
 
-    out["SubnetIds"] = capo_memorydb.types.subnet_identifier_list.serialize_cbor(
+    out["SubnetIds"] = capo_memorydb.types.subnet_identifier_list._serialize_cbor(
         value["subnet_ids"]
     )
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     return out

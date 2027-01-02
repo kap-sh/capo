@@ -20,7 +20,7 @@ class ListExadbVmClustersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListExadbVmClustersInput) -> dict:
+def _serialize_aws_json_1_0(value: ListExadbVmClustersInput) -> dict:
     out: dict = {}
     if "exascale_db_storage_vault_id" in value:
         out["exascaleDbStorageVaultId"] = value["exascale_db_storage_vault_id"]

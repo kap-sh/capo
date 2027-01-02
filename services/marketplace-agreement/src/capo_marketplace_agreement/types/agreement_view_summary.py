@@ -74,7 +74,7 @@ class AgreementViewSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
     out: AgreementViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["acceptance_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["acceptanceTime"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["start_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["startTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["end_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["endTime"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["last_update_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdateTime"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.acceptor
 
         out["acceptor"] = (
-            capo_marketplace_agreement.types.acceptor.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.acceptor._deserialize_aws_json_1_0(
                 data["acceptor"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.proposer
 
         out["proposer"] = (
-            capo_marketplace_agreement.types.proposer.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.proposer._deserialize_aws_json_1_0(
                 data["proposer"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.proposal_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.proposal_summary._deserialize_aws_json_1_0(
                 data["proposalSummary"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.agreement_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.entitlement_list
 
         out["entitlements"] = (
-            capo_marketplace_agreement.types.entitlement_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.entitlement_list._deserialize_aws_json_1_0(
                 data["entitlements"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.end_time_behavior_type
 
         out["end_time_behavior_type"] = (
-            capo_marketplace_agreement.types.end_time_behavior_type.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.end_time_behavior_type._deserialize_aws_json_1_0(
                 data["endTimeBehaviorType"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.end_time_behavior_reason_code
 
         out["end_time_behavior_reason_code"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.end_time_behavior_reason_code._deserialize_aws_json_1_0(
                 data["endTimeBehaviorReasonCode"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["free_trial_end_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["freeTrialEndTime"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.contact_type_list
 
         out["includes_contact_of_type"] = (
-            capo_marketplace_agreement.types.contact_type_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.contact_type_list._deserialize_aws_json_1_0(
                 data["includesContactOfType"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementViewSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementViewSummary:
+def _deserialize_cbor(data: dict) -> AgreementViewSummary:
     out: AgreementViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
@@ -198,27 +198,29 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["acceptance_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["acceptanceTime"]
             )
         )
     if data.get("startTime") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["start_time"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["startTime"]
+        out["start_time"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["startTime"]
+            )
         )
     if data.get("endTime") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["end_time"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_marketplace_agreement.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["last_update_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["lastUpdateTime"]
             )
         )
@@ -227,20 +229,20 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
     if data.get("acceptor") is not None:
         import capo_marketplace_agreement.types.acceptor
 
-        out["acceptor"] = capo_marketplace_agreement.types.acceptor.deserialize_cbor(
+        out["acceptor"] = capo_marketplace_agreement.types.acceptor._deserialize_cbor(
             data["acceptor"]
         )
     if data.get("proposer") is not None:
         import capo_marketplace_agreement.types.proposer
 
-        out["proposer"] = capo_marketplace_agreement.types.proposer.deserialize_cbor(
+        out["proposer"] = capo_marketplace_agreement.types.proposer._deserialize_cbor(
             data["proposer"]
         )
     if data.get("proposalSummary") is not None:
         import capo_marketplace_agreement.types.proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.proposal_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.proposal_summary._deserialize_cbor(
                 data["proposalSummary"]
             )
         )
@@ -248,7 +250,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.agreement_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -256,7 +258,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.entitlement_list
 
         out["entitlements"] = (
-            capo_marketplace_agreement.types.entitlement_list.deserialize_cbor(
+            capo_marketplace_agreement.types.entitlement_list._deserialize_cbor(
                 data["entitlements"]
             )
         )
@@ -266,7 +268,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.end_time_behavior_type
 
         out["end_time_behavior_type"] = (
-            capo_marketplace_agreement.types.end_time_behavior_type.deserialize_cbor(
+            capo_marketplace_agreement.types.end_time_behavior_type._deserialize_cbor(
                 data["endTimeBehaviorType"]
             )
         )
@@ -274,7 +276,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.end_time_behavior_reason_code
 
         out["end_time_behavior_reason_code"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.deserialize_cbor(
+            capo_marketplace_agreement.types.end_time_behavior_reason_code._deserialize_cbor(
                 data["endTimeBehaviorReasonCode"]
             )
         )
@@ -282,7 +284,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["free_trial_end_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["freeTrialEndTime"]
             )
         )
@@ -290,7 +292,7 @@ def deserialize_cbor(data: dict) -> AgreementViewSummary:
         import capo_marketplace_agreement.types.contact_type_list
 
         out["includes_contact_of_type"] = (
-            capo_marketplace_agreement.types.contact_type_list.deserialize_cbor(
+            capo_marketplace_agreement.types.contact_type_list._deserialize_cbor(
                 data["includesContactOfType"]
             )
         )

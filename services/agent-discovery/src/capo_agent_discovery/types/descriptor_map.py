@@ -13,12 +13,12 @@ DescriptorMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescriptorMap:
+def _deserialize_json(data: dict) -> DescriptorMap:
     out: DescriptorMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_agent_discovery.types.descriptor_entry
 
-        out[key] = capo_agent_discovery.types.descriptor_entry.deserialize_json(value)
+        out[key] = capo_agent_discovery.types.descriptor_entry._deserialize_json(value)
     return out

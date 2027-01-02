@@ -11,5 +11,5 @@ FargateProfileIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FargateProfileIssueCode:
+def _deserialize_json(data: str) -> FargateProfileIssueCode:
     return cast(FargateProfileIssueCode, data)

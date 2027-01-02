@@ -26,7 +26,7 @@ class WorkloadIdentityJwtOutboundSignerDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityJwtOutboundSignerDetail:
+def _deserialize_query(el: Element) -> WorkloadIdentityJwtOutboundSignerDetail:
     out: WorkloadIdentityJwtOutboundSignerDetail = {}  # type: ignore[typeddict-item]
     child_signing_algorithm = el.find("SigningAlgorithm")
     if child_signing_algorithm is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityJwtOutboundSignerDetail:
         import capo_iam.types.workload_identity_jwt_signer_configuration
 
         out["configuration"] = (
-            capo_iam.types.workload_identity_jwt_signer_configuration.deserialize_query(
+            capo_iam.types.workload_identity_jwt_signer_configuration._deserialize_query(
                 child_configuration
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityJwtOutboundSignerDetail:
     if child_start_signing_time is not None:
         import capo_iam.types.date_type
 
-        out["start_signing_time"] = capo_iam.types.date_type.deserialize_query(
+        out["start_signing_time"] = capo_iam.types.date_type._deserialize_query(
             child_start_signing_time
         )
     return out

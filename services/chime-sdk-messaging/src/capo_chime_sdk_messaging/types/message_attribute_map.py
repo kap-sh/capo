@@ -13,18 +13,20 @@ MessageAttributeMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MessageAttributeMap) -> dict:
+def _serialize_json(input_to_serialize: MessageAttributeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_chime_sdk_messaging.types.message_attribute_value
 
         out[key] = (
-            capo_chime_sdk_messaging.types.message_attribute_value.serialize_json(value)
+            capo_chime_sdk_messaging.types.message_attribute_value._serialize_json(
+                value
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageAttributeMap:
+def _deserialize_json(data: dict) -> MessageAttributeMap:
     out: MessageAttributeMap = {}
     for key, value in data.items():
         if value is None:
@@ -32,7 +34,7 @@ def deserialize_json(data: dict) -> MessageAttributeMap:
         import capo_chime_sdk_messaging.types.message_attribute_value
 
         out[key] = (
-            capo_chime_sdk_messaging.types.message_attribute_value.deserialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_value._deserialize_json(
                 value
             )
         )

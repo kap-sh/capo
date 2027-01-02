@@ -28,26 +28,26 @@ class ListConformancePackComplianceScoresRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConformancePackComplianceScoresRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListConformancePackComplianceScoresRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_config_service.types.conformance_pack_compliance_scores_filters
 
         out["Filters"] = (
-            capo_config_service.types.conformance_pack_compliance_scores_filters.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_scores_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
     if "sort_order" in value:
         import capo_config_service.types.sort_order
 
-        out["SortOrder"] = capo_config_service.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_config_service.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_config_service.types.sort_by
 
-        out["SortBy"] = capo_config_service.types.sort_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_config_service.types.sort_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "limit" in value:

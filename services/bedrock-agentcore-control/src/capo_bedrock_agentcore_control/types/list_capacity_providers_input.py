@@ -19,6 +19,6 @@ class ListCapacityProvidersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCapacityProvidersInput) -> dict:
+def _serialize_json(value: ListCapacityProvidersInput) -> dict:
     out: dict = {}
     return out

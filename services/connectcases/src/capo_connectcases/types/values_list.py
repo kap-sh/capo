@@ -9,5 +9,5 @@ ValuesList: TypeAlias = list["capo_connectcases.types.value.Value"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValuesList) -> list:
+def _serialize_json(value: ValuesList) -> list:
     return list(value)

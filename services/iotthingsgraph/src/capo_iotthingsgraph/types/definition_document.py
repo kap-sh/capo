@@ -17,12 +17,12 @@ class DefinitionDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefinitionDocument) -> dict:
+def _serialize_aws_json_1_1(value: DefinitionDocument) -> dict:
     out: dict = {}
     import capo_iotthingsgraph.types.definition_language
 
     out["language"] = (
-        capo_iotthingsgraph.types.definition_language.serialize_aws_json_1_1(
+        capo_iotthingsgraph.types.definition_language._serialize_aws_json_1_1(
             value["language"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: DefinitionDocument) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DefinitionDocument:
+def _deserialize_aws_json_1_1(data: dict) -> DefinitionDocument:
     out: DefinitionDocument = {}  # type: ignore[typeddict-item]
     if data.get("language") is not None:
         import capo_iotthingsgraph.types.definition_language
 
         out["language"] = (
-            capo_iotthingsgraph.types.definition_language.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.definition_language._deserialize_aws_json_1_1(
                 data["language"]
             )
         )

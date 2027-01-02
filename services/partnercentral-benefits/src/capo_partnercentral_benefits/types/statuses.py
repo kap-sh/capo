@@ -11,13 +11,13 @@ Statuses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Statuses) -> list:
+def _serialize_aws_json_1_0(value: Statuses) -> list:
     import capo_partnercentral_benefits.types.benefit_application_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_benefits.types.benefit_application_status.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_application_status._serialize_aws_json_1_0(
                 item
             )
         )

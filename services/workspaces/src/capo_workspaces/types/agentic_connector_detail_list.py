@@ -11,7 +11,7 @@ AgenticConnectorDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgenticConnectorDetailList:
+def _deserialize_aws_json_1_1(data: list) -> AgenticConnectorDetailList:
     import capo_workspaces.types.agentic_connector
 
     out: AgenticConnectorDetailList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> AgenticConnectorDetailList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.agentic_connector.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.agentic_connector._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticConnectorDetailList:
+def _deserialize_cbor(data: list) -> AgenticConnectorDetailList:
     import capo_workspaces.types.agentic_connector
 
     out: AgenticConnectorDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.agentic_connector.deserialize_cbor(item))
+        out.append(capo_workspaces.types.agentic_connector._deserialize_cbor(item))
     return out

@@ -29,14 +29,14 @@ class StripeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripeConfigurationInput) -> dict:
+def _serialize_json(value: StripeConfigurationInput) -> dict:
     out: dict = {}
     out["restrictedKey"] = value.get("restricted_key", "")
     if "restricted_key_source" in value:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["restrictedKeySource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["restricted_key_source"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: StripeConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["restrictedKeyConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["restricted_key_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: StripeConfigurationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StripeConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: StripeConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restricted_key" in value:
         out["restricted_key"] = "*** Sensitive Data Redacted ***"

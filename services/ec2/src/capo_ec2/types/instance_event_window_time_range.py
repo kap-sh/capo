@@ -23,13 +23,13 @@ class InstanceEventWindowTimeRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceEventWindowTimeRange:
+def _deserialize_ec2_query(el: Element) -> InstanceEventWindowTimeRange:
     out: InstanceEventWindowTimeRange = {}  # type: ignore[typeddict-item]
     child_start_week_day = el.find("startWeekDay")
     if child_start_week_day is not None:
         import capo_ec2.types.week_day
 
-        out["start_week_day"] = capo_ec2.types.week_day.deserialize_ec2_query(
+        out["start_week_day"] = capo_ec2.types.week_day._deserialize_ec2_query(
             child_start_week_day
         )
     child_start_hour = el.find("startHour")
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> InstanceEventWindowTimeRange:
     if child_end_week_day is not None:
         import capo_ec2.types.week_day
 
-        out["end_week_day"] = capo_ec2.types.week_day.deserialize_ec2_query(
+        out["end_week_day"] = capo_ec2.types.week_day._deserialize_ec2_query(
             child_end_week_day
         )
     child_end_hour = el.find("endHour")

@@ -25,7 +25,7 @@ class StartReferenceImportJobSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReferenceImportJobSourceItem) -> dict:
+def _serialize_json(value: StartReferenceImportJobSourceItem) -> dict:
     out: dict = {}
     out["sourceFile"] = value["source_file"]
     out["name"] = value["name"]
@@ -34,5 +34,5 @@ def serialize_json(value: StartReferenceImportJobSourceItem) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     return out

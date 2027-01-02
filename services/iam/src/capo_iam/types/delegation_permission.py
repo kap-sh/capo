@@ -21,7 +21,7 @@ class DelegationPermission(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DelegationPermission, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,12 +32,12 @@ def serialize_query(
     if "parameters" in value:
         import capo_iam.types.policy_parameter_list_type
 
-        capo_iam.types.policy_parameter_list_type.serialize_query(
+        capo_iam.types.policy_parameter_list_type._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
 
 
-def deserialize_query(el: Element) -> DelegationPermission:
+def _deserialize_query(el: Element) -> DelegationPermission:
     out: DelegationPermission = {}  # type: ignore[typeddict-item]
     child_policy_template_arn = el.find("PolicyTemplateArn")
     if child_policy_template_arn is not None:
@@ -46,7 +46,9 @@ def deserialize_query(el: Element) -> DelegationPermission:
     if child_parameters is not None:
         import capo_iam.types.policy_parameter_list_type
 
-        out["parameters"] = capo_iam.types.policy_parameter_list_type.deserialize_query(
-            child_parameters
+        out["parameters"] = (
+            capo_iam.types.policy_parameter_list_type._deserialize_query(
+                child_parameters
+            )
         )
     return out

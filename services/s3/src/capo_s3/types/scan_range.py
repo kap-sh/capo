@@ -19,7 +19,7 @@ class ScanRange(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ScanRange, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ScanRange, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "start" in value:
         SubElement(el, "Start").text = str(value["start"])

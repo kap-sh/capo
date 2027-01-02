@@ -38,13 +38,13 @@ class RDSMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RDSMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> RDSMetadata:
     out: RDSMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         import capo_machine_learning.types.rds_database
 
         out["database"] = (
-            capo_machine_learning.types.rds_database.deserialize_aws_json_1_1(
+            capo_machine_learning.types.rds_database._deserialize_aws_json_1_1(
                 data["Database"]
             )
         )

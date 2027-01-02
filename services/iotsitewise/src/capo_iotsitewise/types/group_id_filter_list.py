@@ -9,5 +9,5 @@ GroupIdFilterList: TypeAlias = list["capo_iotsitewise.types.group_id.GroupId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupIdFilterList) -> list:
+def _serialize_json(value: GroupIdFilterList) -> list:
     return list(value)

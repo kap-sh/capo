@@ -21,7 +21,7 @@ class SelectiveExecutionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectiveExecutionConfig) -> dict:
+def _serialize_aws_json_1_1(value: SelectiveExecutionConfig) -> dict:
     out: dict = {}
     if "source_pipeline_execution_arn" in value:
         out["SourcePipelineExecutionArn"] = value["source_pipeline_execution_arn"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: SelectiveExecutionConfig) -> dict:
         import capo_sagemaker.types.selected_step_list
 
         out["SelectedSteps"] = (
-            capo_sagemaker.types.selected_step_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.selected_step_list._serialize_aws_json_1_1(
                 value["selected_steps"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SelectiveExecutionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SelectiveExecutionConfig:
     out: SelectiveExecutionConfig = {}  # type: ignore[typeddict-item]
     if data.get("SourcePipelineExecutionArn") is not None:
         out["source_pipeline_execution_arn"] = data["SourcePipelineExecutionArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelectiveExecutionConfig:
         import capo_sagemaker.types.selected_step_list
 
         out["selected_steps"] = (
-            capo_sagemaker.types.selected_step_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.selected_step_list._deserialize_aws_json_1_1(
                 data["SelectedSteps"]
             )
         )

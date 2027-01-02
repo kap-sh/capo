@@ -22,6 +22,6 @@ class DeleteConfigurationProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfigurationProfileRequest) -> dict:
+def _serialize_json(value: DeleteConfigurationProfileRequest) -> dict:
     out: dict = {}
     return out

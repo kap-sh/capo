@@ -9,9 +9,9 @@ AdMarkupType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdMarkupType) -> str:
+def _serialize_json(value: AdMarkupType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AdMarkupType:
+def _deserialize_json(data: str) -> AdMarkupType:
     return cast(AdMarkupType, data)

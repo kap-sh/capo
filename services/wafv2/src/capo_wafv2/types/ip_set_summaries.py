@@ -9,12 +9,12 @@ IPSetSummaries: TypeAlias = list["capo_wafv2.types.ip_set_summary.IPSetSummary"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IPSetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> IPSetSummaries:
     import capo_wafv2.types.ip_set_summary
 
     out: IPSetSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.ip_set_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.ip_set_summary._deserialize_aws_json_1_1(item))
     return out

@@ -19,12 +19,12 @@ class ImportAssetsFromRedshiftDataSharesRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetsFromRedshiftDataSharesRequestDetails) -> dict:
+def _serialize_json(value: ImportAssetsFromRedshiftDataSharesRequestDetails) -> dict:
     out: dict = {}
     import capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry
 
     out["AssetSources"] = (
-        capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry.serialize_json(
+        capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry._serialize_json(
             value["asset_sources"]
         )
     )

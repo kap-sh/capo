@@ -22,7 +22,7 @@ class UpdateProvisionedModelThroughputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProvisionedModelThroughputRequest) -> dict:
+def _serialize_json(value: UpdateProvisionedModelThroughputRequest) -> dict:
     out: dict = {}
     if "desired_provisioned_model_name" in value:
         out["desiredProvisionedModelName"] = value["desired_provisioned_model_name"]

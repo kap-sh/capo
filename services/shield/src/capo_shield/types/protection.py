@@ -30,7 +30,7 @@ class Protection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Protection:
+def _deserialize_aws_json_1_1(data: dict) -> Protection:
     out: Protection = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Protection:
         import capo_shield.types.health_check_ids
 
         out["health_check_ids"] = (
-            capo_shield.types.health_check_ids.deserialize_aws_json_1_1(
+            capo_shield.types.health_check_ids._deserialize_aws_json_1_1(
                 data["HealthCheckIds"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> Protection:
         import capo_shield.types.application_layer_automatic_response_configuration
 
         out["application_layer_automatic_response_configuration"] = (
-            capo_shield.types.application_layer_automatic_response_configuration.deserialize_aws_json_1_1(
+            capo_shield.types.application_layer_automatic_response_configuration._deserialize_aws_json_1_1(
                 data["ApplicationLayerAutomaticResponseConfiguration"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Protection:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Protection:
+def _deserialize_cbor(data: dict) -> Protection:
     out: Protection = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> Protection:
     if data.get("HealthCheckIds") is not None:
         import capo_shield.types.health_check_ids
 
-        out["health_check_ids"] = capo_shield.types.health_check_ids.deserialize_cbor(
+        out["health_check_ids"] = capo_shield.types.health_check_ids._deserialize_cbor(
             data["HealthCheckIds"]
         )
     if data.get("ProtectionArn") is not None:
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> Protection:
         import capo_shield.types.application_layer_automatic_response_configuration
 
         out["application_layer_automatic_response_configuration"] = (
-            capo_shield.types.application_layer_automatic_response_configuration.deserialize_cbor(
+            capo_shield.types.application_layer_automatic_response_configuration._deserialize_cbor(
                 data["ApplicationLayerAutomaticResponseConfiguration"]
             )
         )

@@ -19,7 +19,7 @@ class ParametricCloudWatchMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParametricCloudWatchMonitoringConfiguration) -> dict:
+def _serialize_json(value: ParametricCloudWatchMonitoringConfiguration) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: ParametricCloudWatchMonitoringConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ParametricCloudWatchMonitoringConfiguration:
+def _deserialize_json(data: dict) -> ParametricCloudWatchMonitoringConfiguration:
     out: ParametricCloudWatchMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]

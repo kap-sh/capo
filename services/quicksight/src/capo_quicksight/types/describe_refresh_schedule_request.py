@@ -20,6 +20,6 @@ class DescribeRefreshScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRefreshScheduleRequest) -> dict:
+def _serialize_json(value: DescribeRefreshScheduleRequest) -> dict:
     out: dict = {}
     return out

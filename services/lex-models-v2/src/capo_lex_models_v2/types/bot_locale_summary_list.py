@@ -11,12 +11,12 @@ BotLocaleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotLocaleSummaryList:
+def _deserialize_json(data: list) -> BotLocaleSummaryList:
     import capo_lex_models_v2.types.bot_locale_summary
 
     out: BotLocaleSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.bot_locale_summary.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.bot_locale_summary._deserialize_json(item))
     return out

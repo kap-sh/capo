@@ -85,7 +85,7 @@ class DescribeAIRecommendationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
     out: DescribeAIRecommendationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIRecommendationJobName") is not None:
         out["ai_recommendation_job_name"] = data["AIRecommendationJobName"]
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_job_status
 
         out["ai_recommendation_job_status"] = (
-            capo_sagemaker.types.ai_recommendation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_job_status._deserialize_aws_json_1_1(
                 data["AIRecommendationJobStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_model_source
 
         out["model_source"] = (
-            capo_sagemaker.types.ai_model_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_model_source._deserialize_aws_json_1_1(
                 data["ModelSource"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_output_result
 
         out["output_config"] = (
-            capo_sagemaker.types.ai_recommendation_output_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_output_result._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_inference_specification
 
         out["inference_specification"] = (
-            capo_sagemaker.types.ai_recommendation_inference_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_inference_specification._deserialize_aws_json_1_1(
                 data["InferenceSpecification"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_performance_target
 
         out["performance_target"] = (
-            capo_sagemaker.types.ai_recommendation_performance_target.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_performance_target._deserialize_aws_json_1_1(
                 data["PerformanceTarget"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_list
 
         out["recommendations"] = (
-            capo_sagemaker.types.ai_recommendation_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_list._deserialize_aws_json_1_1(
                 data["Recommendations"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_recommendation_compute_spec
 
         out["compute_spec"] = (
-            capo_sagemaker.types.ai_recommendation_compute_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_compute_spec._deserialize_aws_json_1_1(
                 data["ComputeSpec"]
             )
         )
@@ -159,32 +159,32 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIRecommendationJobResponse:
         import capo_sagemaker.types.ai_adapter_source
 
         out["adapter_source"] = (
-            capo_sagemaker.types.ai_adapter_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_adapter_source._deserialize_aws_json_1_1(
                 data["AdapterSource"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

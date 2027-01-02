@@ -22,7 +22,7 @@ class ThingGroupMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThingGroupMetadata:
+def _deserialize_json(data: dict) -> ThingGroupMetadata:
     out: ThingGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("parentGroupName") is not None:
         out["parent_group_name"] = data["parentGroupName"]
@@ -30,14 +30,14 @@ def deserialize_json(data: dict) -> ThingGroupMetadata:
         import capo_iot.types.thing_group_name_and_arn_list
 
         out["root_to_parent_thing_groups"] = (
-            capo_iot.types.thing_group_name_and_arn_list.deserialize_json(
+            capo_iot.types.thing_group_name_and_arn_list._deserialize_json(
                 data["rootToParentThingGroups"]
             )
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     return out

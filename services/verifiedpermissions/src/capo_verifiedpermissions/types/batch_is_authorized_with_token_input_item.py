@@ -26,13 +26,13 @@ class BatchIsAuthorizedWithTokenInputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInputItem) -> dict:
+def _serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInputItem) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier._serialize_aws_json_1_0(
                 value["action"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInputItem) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["resource"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenInputItem) -> dict:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.context_definition._serialize_aws_json_1_0(
                 value["context"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenInputItem:
+def _deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenInputItem:
     out: BatchIsAuthorizedWithTokenInputItem = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier._deserialize_aws_json_1_0(
                 data["action"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenInputItem:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["resource"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenInputItem:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.context_definition._deserialize_aws_json_1_0(
                 data["context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchIsAuthorizedWithTokenInputItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchIsAuthorizedWithTokenInputItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.action_identifier._redact_sensitive(
                 value["action"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: BatchIsAuthorizedWithTokenInputItem) -> dict[str, An
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: BatchIsAuthorizedWithTokenInputItem) -> dict[str, An
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.redact_sensitive(
+            capo_verifiedpermissions.types.context_definition._redact_sensitive(
                 value["context"]
             )
         )

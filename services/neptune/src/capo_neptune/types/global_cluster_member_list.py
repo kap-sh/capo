@@ -13,19 +13,19 @@ GlobalClusterMemberList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalClusterMemberList:
+def _deserialize_query(el: Element) -> GlobalClusterMemberList:
     import capo_neptune.types.global_cluster_member
 
     out: GlobalClusterMemberList = []
     for child in el.findall("GlobalClusterMember"):
-        out.append(capo_neptune.types.global_cluster_member.deserialize_query(child))
+        out.append(capo_neptune.types.global_cluster_member._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> GlobalClusterMemberList:
+def _deserialize_query_flat(parent: Element, tag: str) -> GlobalClusterMemberList:
     import capo_neptune.types.global_cluster_member
 
     out: GlobalClusterMemberList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.global_cluster_member.deserialize_query(child))
+        out.append(capo_neptune.types.global_cluster_member._deserialize_query(child))
     return out

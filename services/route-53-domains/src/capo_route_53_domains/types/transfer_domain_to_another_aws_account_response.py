@@ -17,7 +17,7 @@ class TransferDomainToAnotherAwsAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TransferDomainToAnotherAwsAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TransferDomainToAnotherAwsAccountResponse:
     out: TransferDomainToAnotherAwsAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransferDomainToAnotherAwsAccountRes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TransferDomainToAnotherAwsAccountResponse:
+def _deserialize_cbor(data: dict) -> TransferDomainToAnotherAwsAccountResponse:
     out: TransferDomainToAnotherAwsAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -36,7 +36,7 @@ def deserialize_cbor(data: dict) -> TransferDomainToAnotherAwsAccountResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: TransferDomainToAnotherAwsAccountResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

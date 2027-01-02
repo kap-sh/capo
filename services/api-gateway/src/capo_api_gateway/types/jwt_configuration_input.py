@@ -19,17 +19,17 @@ class JwtConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwtConfigurationInput) -> dict:
+def _serialize_json(value: JwtConfigurationInput) -> dict:
     out: dict = {}
     import capo_api_gateway.types.list_of_jwt_issuer_input
 
-    out["issuers"] = capo_api_gateway.types.list_of_jwt_issuer_input.serialize_json(
+    out["issuers"] = capo_api_gateway.types.list_of_jwt_issuer_input._serialize_json(
         value["issuers"]
     )
     import capo_api_gateway.types.list_of_jwt_signing_algorithm
 
     out["defaultAlgorithms"] = (
-        capo_api_gateway.types.list_of_jwt_signing_algorithm.serialize_json(
+        capo_api_gateway.types.list_of_jwt_signing_algorithm._serialize_json(
             value["default_algorithms"]
         )
     )

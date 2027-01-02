@@ -19,12 +19,12 @@ class DataIntegrationFlowTransformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowTransformation) -> dict:
+def _serialize_json(value: DataIntegrationFlowTransformation) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_flow_transformation_type
 
     out["transformationType"] = (
-        capo_supplychain.types.data_integration_flow_transformation_type.serialize_json(
+        capo_supplychain.types.data_integration_flow_transformation_type._serialize_json(
             value["transformation_type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: DataIntegrationFlowTransformation) -> dict:
         import capo_supplychain.types.data_integration_flow_sql_transformation_configuration
 
         out["sqlTransformation"] = (
-            capo_supplychain.types.data_integration_flow_sql_transformation_configuration.serialize_json(
+            capo_supplychain.types.data_integration_flow_sql_transformation_configuration._serialize_json(
                 value["sql_transformation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowTransformation:
+def _deserialize_json(data: dict) -> DataIntegrationFlowTransformation:
     out: DataIntegrationFlowTransformation = {}  # type: ignore[typeddict-item]
     if data.get("transformationType") is not None:
         import capo_supplychain.types.data_integration_flow_transformation_type
 
         out["transformation_type"] = (
-            capo_supplychain.types.data_integration_flow_transformation_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_transformation_type._deserialize_json(
                 data["transformationType"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> DataIntegrationFlowTransformation:
         import capo_supplychain.types.data_integration_flow_sql_transformation_configuration
 
         out["sql_transformation"] = (
-            capo_supplychain.types.data_integration_flow_sql_transformation_configuration.deserialize_json(
+            capo_supplychain.types.data_integration_flow_sql_transformation_configuration._deserialize_json(
                 data["sqlTransformation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataIntegrationFlowTransformation) -> dict[str, Any]:
+def _redact_sensitive(value: DataIntegrationFlowTransformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_transformation" in value:
         import capo_supplychain.types.data_integration_flow_sql_transformation_configuration
 
         out["sql_transformation"] = (
-            capo_supplychain.types.data_integration_flow_sql_transformation_configuration.redact_sensitive(
+            capo_supplychain.types.data_integration_flow_sql_transformation_configuration._redact_sensitive(
                 value["sql_transformation"]
             )
         )

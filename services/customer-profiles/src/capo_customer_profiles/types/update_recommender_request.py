@@ -31,7 +31,7 @@ class UpdateRecommenderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommenderRequest) -> dict:
+def _serialize_json(value: UpdateRecommenderRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateRecommenderRequest) -> dict:
         import capo_customer_profiles.types.recommender_config
 
         out["RecommenderConfig"] = (
-            capo_customer_profiles.types.recommender_config.serialize_json(
+            capo_customer_profiles.types.recommender_config._serialize_json(
                 value["recommender_config"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateRecommenderRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateRecommenderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRecommenderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

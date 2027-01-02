@@ -20,7 +20,7 @@ class ListDirectoriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDirectoriesRequest) -> dict:
+def _serialize_json(value: ListDirectoriesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -29,7 +29,7 @@ def serialize_json(value: ListDirectoriesRequest) -> dict:
     if "state" in value:
         import capo_clouddirectory.types.directory_state
 
-        out["state"] = capo_clouddirectory.types.directory_state.serialize_json(
+        out["state"] = capo_clouddirectory.types.directory_state._serialize_json(
             value["state"]
         )
     return out

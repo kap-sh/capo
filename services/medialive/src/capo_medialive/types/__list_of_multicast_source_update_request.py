@@ -11,12 +11,12 @@ __listOfMulticastSourceUpdateRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMulticastSourceUpdateRequest) -> list:
+def _serialize_json(value: __listOfMulticastSourceUpdateRequest) -> list:
     import capo_medialive.types.multicast_source_update_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.multicast_source_update_request.serialize_json(item)
+            capo_medialive.types.multicast_source_update_request._serialize_json(item)
         )
     return out

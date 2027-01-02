@@ -49,7 +49,7 @@ class UpdateRegistryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRequest) -> dict:
+def _serialize_json(value: UpdateRegistryRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.updated_description
 
         out["description"] = (
-            capo_agent_registry_control.types.updated_description.serialize_json(
+            capo_agent_registry_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.updated_discovery_configuration
 
         out["discoveryConfiguration"] = (
-            capo_agent_registry_control.types.updated_discovery_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_discovery_configuration._serialize_json(
                 value["discovery_configuration"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.updated_approval_configuration
 
         out["approvalConfiguration"] = (
-            capo_agent_registry_control.types.updated_approval_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_approval_configuration._serialize_json(
                 value["approval_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.updated_custom_metadata_schema_configuration
 
         out["customMetadataSchemaConfiguration"] = (
-            capo_agent_registry_control.types.updated_custom_metadata_schema_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_custom_metadata_schema_configuration._serialize_json(
                 value["custom_metadata_schema_configuration"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.updated_auto_detection_configuration
 
         out["autoDetectionConfiguration"] = (
-            capo_agent_registry_control.types.updated_auto_detection_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_auto_detection_configuration._serialize_json(
                 value["auto_detection_configuration"]
             )
         )
@@ -97,20 +97,20 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.record_visibility_configuration_update
 
         out["recordVisibilityConfiguration"] = (
-            capo_agent_registry_control.types.record_visibility_configuration_update.serialize_json(
+            capo_agent_registry_control.types.record_visibility_configuration_update._serialize_json(
                 value["record_visibility_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_agent_registry_control.types.updated_description
 
         out["description"] = (
-            capo_agent_registry_control.types.updated_description.redact_sensitive(
+            capo_agent_registry_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.updated_custom_metadata_schema_configuration
 
         out["custom_metadata_schema_configuration"] = (
-            capo_agent_registry_control.types.updated_custom_metadata_schema_configuration.redact_sensitive(
+            capo_agent_registry_control.types.updated_custom_metadata_schema_configuration._redact_sensitive(
                 value["custom_metadata_schema_configuration"]
             )
         )
@@ -126,7 +126,7 @@ def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.record_visibility_configuration_update
 
         out["record_visibility_configuration"] = (
-            capo_agent_registry_control.types.record_visibility_configuration_update.redact_sensitive(
+            capo_agent_registry_control.types.record_visibility_configuration_update._redact_sensitive(
                 value["record_visibility_configuration"]
             )
         )

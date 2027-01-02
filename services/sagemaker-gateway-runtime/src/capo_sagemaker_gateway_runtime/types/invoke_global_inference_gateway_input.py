@@ -29,19 +29,19 @@ class InvokeGlobalInferenceGatewayInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeGlobalInferenceGatewayInput) -> dict:
+def _serialize_json(value: InvokeGlobalInferenceGatewayInput) -> dict:
     out: dict = {}
     import capo_sagemaker_gateway_runtime.types.request_payload_blob
 
     out["Body"] = (
-        capo_sagemaker_gateway_runtime.types.request_payload_blob.serialize_json(
+        capo_sagemaker_gateway_runtime.types.request_payload_blob._serialize_json(
             value["body"]
         )
     )
     return out
 
 
-def redact_sensitive(value: InvokeGlobalInferenceGatewayInput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeGlobalInferenceGatewayInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_identity_token" in value:
         out["customer_identity_token"] = "*** Sensitive Data Redacted ***"

@@ -11,18 +11,18 @@ PreferredResourceValues: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreferredResourceValues) -> list:
+def _serialize_aws_json_1_0(value: PreferredResourceValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> PreferredResourceValues:
+def _deserialize_aws_json_1_0(data: list) -> PreferredResourceValues:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PreferredResourceValues) -> list:
+def _serialize_cbor(value: PreferredResourceValues) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> PreferredResourceValues:
+def _deserialize_cbor(data: list) -> PreferredResourceValues:
     return [item for item in data if item is not None]

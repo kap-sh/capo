@@ -17,7 +17,7 @@ class DescribeCertificateAuthorityAuditReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeCertificateAuthorityAuditReportRequest,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCertificateAuthorityAuditReportRequest) -> dict:
+def _serialize_cbor(value: DescribeCertificateAuthorityAuditReportRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["AuditReportId"] = value["audit_report_id"]

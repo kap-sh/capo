@@ -11,18 +11,18 @@ DelegationAcknowledgmentList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationAcknowledgmentList) -> list:
+def _serialize_aws_json_1_0(value: DelegationAcknowledgmentList) -> list:
     import capo_coda.types.delegation_acknowledgment
 
     out: list = []
     for item in value:
         out.append(
-            capo_coda.types.delegation_acknowledgment.serialize_aws_json_1_0(item)
+            capo_coda.types.delegation_acknowledgment._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> DelegationAcknowledgmentList:
+def _deserialize_aws_json_1_0(data: list) -> DelegationAcknowledgmentList:
     import capo_coda.types.delegation_acknowledgment
 
     out: DelegationAcknowledgmentList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> DelegationAcknowledgmentList:
         if item is None:
             continue
         out.append(
-            capo_coda.types.delegation_acknowledgment.deserialize_aws_json_1_0(item)
+            capo_coda.types.delegation_acknowledgment._deserialize_aws_json_1_0(item)
         )
     return out

@@ -61,7 +61,7 @@ class UpdateProvisionedProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.serialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_parameters._serialize_aws_json_1_1(
                 value["provisioning_parameters"]
             )
         )
@@ -93,14 +93,14 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
         import capo_service_catalog.types.update_provisioning_preferences
 
         out["ProvisioningPreferences"] = (
-            capo_service_catalog.types.update_provisioning_preferences.serialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_preferences._serialize_aws_json_1_1(
                 value["provisioning_preferences"]
             )
         )
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_service_catalog.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     out["UpdateToken"] = value["update_token"]
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
+def _serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -132,7 +132,7 @@ def serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.serialize_cbor(
+            capo_service_catalog.types.update_provisioning_parameters._serialize_cbor(
                 value["provisioning_parameters"]
             )
         )
@@ -140,13 +140,13 @@ def serialize_cbor(value: UpdateProvisionedProductInput) -> dict:
         import capo_service_catalog.types.update_provisioning_preferences
 
         out["ProvisioningPreferences"] = (
-            capo_service_catalog.types.update_provisioning_preferences.serialize_cbor(
+            capo_service_catalog.types.update_provisioning_preferences._serialize_cbor(
                 value["provisioning_preferences"]
             )
         )
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_service_catalog.types.tags._serialize_cbor(value["tags"])
     out["UpdateToken"] = value["update_token"]
     return out

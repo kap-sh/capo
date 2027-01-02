@@ -11,7 +11,7 @@ SecurityGroupRemediationActions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecurityGroupRemediationActions:
+def _deserialize_aws_json_1_1(data: list) -> SecurityGroupRemediationActions:
     import capo_fms.types.security_group_remediation_action
 
     out: SecurityGroupRemediationActions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SecurityGroupRemediationActions:
         if item is None:
             continue
         out.append(
-            capo_fms.types.security_group_remediation_action.deserialize_aws_json_1_1(
+            capo_fms.types.security_group_remediation_action._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> SecurityGroupRemediationActions:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SecurityGroupRemediationActions:
+def _deserialize_cbor(data: list) -> SecurityGroupRemediationActions:
     import capo_fms.types.security_group_remediation_action
 
     out: SecurityGroupRemediationActions = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> SecurityGroupRemediationActions:
         if item is None:
             continue
         out.append(
-            capo_fms.types.security_group_remediation_action.deserialize_cbor(item)
+            capo_fms.types.security_group_remediation_action._deserialize_cbor(item)
         )
     return out

@@ -16,7 +16,7 @@ class Transcript(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Transcript:
+def _deserialize_aws_json_1_1(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFileUri") is not None:
         out["transcript_file_uri"] = data["TranscriptFileUri"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> Transcript:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Transcript:
+def _deserialize_cbor(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFileUri") is not None:
         out["transcript_file_uri"] = data["TranscriptFileUri"]

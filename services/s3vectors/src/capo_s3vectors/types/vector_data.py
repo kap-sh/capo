@@ -19,7 +19,7 @@ VectorData: TypeAlias = VectorDataFloat32Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorData) -> dict:
+def _serialize_json(value: VectorData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VectorData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: VectorData) -> dict:
         import capo_s3vectors.types.float32_vector_data
 
         return {
-            "float32": capo_s3vectors.types.float32_vector_data.serialize_json(
+            "float32": capo_s3vectors.types.float32_vector_data._serialize_json(
                 value["float32"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: VectorData) -> dict:
         raise SerializationError("VectorData: no variant present")
 
 
-def deserialize_json(data: dict) -> VectorData:
+def _deserialize_json(data: dict) -> VectorData:
     if data.get("float32") is not None:
         import capo_s3vectors.types.float32_vector_data
 
         return {
-            "float32": capo_s3vectors.types.float32_vector_data.deserialize_json(
+            "float32": capo_s3vectors.types.float32_vector_data._deserialize_json(
                 data["float32"]
             )
         }

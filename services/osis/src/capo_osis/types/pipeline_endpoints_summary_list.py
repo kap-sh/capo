@@ -11,12 +11,12 @@ PipelineEndpointsSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PipelineEndpointsSummaryList:
+def _deserialize_json(data: list) -> PipelineEndpointsSummaryList:
     import capo_osis.types.pipeline_endpoint
 
     out: PipelineEndpointsSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_osis.types.pipeline_endpoint.deserialize_json(item))
+        out.append(capo_osis.types.pipeline_endpoint._deserialize_json(item))
     return out

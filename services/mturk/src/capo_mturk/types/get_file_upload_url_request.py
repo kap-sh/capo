@@ -17,7 +17,7 @@ class GetFileUploadURLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFileUploadURLRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFileUploadURLRequest) -> dict:
     out: dict = {}
     out["AssignmentId"] = value["assignment_id"]
     out["QuestionIdentifier"] = value["question_identifier"]

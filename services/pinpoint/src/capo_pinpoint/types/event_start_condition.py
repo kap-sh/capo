@@ -15,12 +15,12 @@ class EventStartCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStartCondition) -> dict:
+def _serialize_json(value: EventStartCondition) -> dict:
     out: dict = {}
     if "event_filter" in value:
         import capo_pinpoint.types.event_filter
 
-        out["EventFilter"] = capo_pinpoint.types.event_filter.serialize_json(
+        out["EventFilter"] = capo_pinpoint.types.event_filter._serialize_json(
             value["event_filter"]
         )
     if "segment_id" in value:
@@ -28,12 +28,12 @@ def serialize_json(value: EventStartCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventStartCondition:
+def _deserialize_json(data: dict) -> EventStartCondition:
     out: EventStartCondition = {}  # type: ignore[typeddict-item]
     if data.get("EventFilter") is not None:
         import capo_pinpoint.types.event_filter
 
-        out["event_filter"] = capo_pinpoint.types.event_filter.deserialize_json(
+        out["event_filter"] = capo_pinpoint.types.event_filter._deserialize_json(
             data["EventFilter"]
         )
     if data.get("SegmentId") is not None:

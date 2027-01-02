@@ -20,7 +20,7 @@ class ApiGatewayToolOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayToolOverride) -> dict:
+def _serialize_json(value: ApiGatewayToolOverride) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -28,13 +28,15 @@ def serialize_json(value: ApiGatewayToolOverride) -> dict:
     out["path"] = value["path"]
     import capo_bedrock_agentcore_control.types.rest_api_method
 
-    out["method"] = capo_bedrock_agentcore_control.types.rest_api_method.serialize_json(
-        value["method"]
+    out["method"] = (
+        capo_bedrock_agentcore_control.types.rest_api_method._serialize_json(
+            value["method"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ApiGatewayToolOverride:
+def _deserialize_json(data: dict) -> ApiGatewayToolOverride:
     out: ApiGatewayToolOverride = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -50,7 +52,7 @@ def deserialize_json(data: dict) -> ApiGatewayToolOverride:
         import capo_bedrock_agentcore_control.types.rest_api_method
 
         out["method"] = (
-            capo_bedrock_agentcore_control.types.rest_api_method.deserialize_json(
+            capo_bedrock_agentcore_control.types.rest_api_method._deserialize_json(
                 data["method"]
             )
         )

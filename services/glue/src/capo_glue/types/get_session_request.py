@@ -19,7 +19,7 @@ class GetSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSessionRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "request_origin" in value:

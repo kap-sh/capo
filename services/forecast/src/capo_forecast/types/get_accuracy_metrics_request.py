@@ -14,7 +14,7 @@ class GetAccuracyMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccuracyMetricsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAccuracyMetricsRequest) -> dict:
     out: dict = {}
     out["PredictorArn"] = value["predictor_arn"]
     return out

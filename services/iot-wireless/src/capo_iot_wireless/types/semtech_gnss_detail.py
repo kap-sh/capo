@@ -29,27 +29,27 @@ class SemtechGnssDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SemtechGnssDetail:
+def _deserialize_json(data: dict) -> SemtechGnssDetail:
     out: SemtechGnssDetail = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:
         import capo_iot_wireless.types.position_solver_provider
 
         out["provider"] = (
-            capo_iot_wireless.types.position_solver_provider.deserialize_json(
+            capo_iot_wireless.types.position_solver_provider._deserialize_json(
                 data["Provider"]
             )
         )
     if data.get("Type") is not None:
         import capo_iot_wireless.types.position_solver_type
 
-        out["type"] = capo_iot_wireless.types.position_solver_type.deserialize_json(
+        out["type"] = capo_iot_wireless.types.position_solver_type._deserialize_json(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_iot_wireless.types.position_configuration_status
 
         out["status"] = (
-            capo_iot_wireless.types.position_configuration_status.deserialize_json(
+            capo_iot_wireless.types.position_configuration_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SemtechGnssDetail:
         import capo_iot_wireless.types.position_configuration_fec
 
         out["fec"] = (
-            capo_iot_wireless.types.position_configuration_fec.deserialize_json(
+            capo_iot_wireless.types.position_configuration_fec._deserialize_json(
                 data["Fec"]
             )
         )

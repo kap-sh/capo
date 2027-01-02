@@ -14,6 +14,6 @@ class BatchGetRouterInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRouterInputRequest) -> dict:
+def _serialize_json(value: BatchGetRouterInputRequest) -> dict:
     out: dict = {}
     return out

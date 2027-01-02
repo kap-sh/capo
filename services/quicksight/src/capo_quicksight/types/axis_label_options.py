@@ -24,13 +24,13 @@ class AxisLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisLabelOptions) -> dict:
+def _serialize_json(value: AxisLabelOptions) -> dict:
     out: dict = {}
     if "font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["FontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["font_configuration"]
             )
         )
@@ -40,20 +40,20 @@ def serialize_json(value: AxisLabelOptions) -> dict:
         import capo_quicksight.types.axis_label_reference_options
 
         out["ApplyTo"] = (
-            capo_quicksight.types.axis_label_reference_options.serialize_json(
+            capo_quicksight.types.axis_label_reference_options._serialize_json(
                 value["apply_to"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AxisLabelOptions:
+def _deserialize_json(data: dict) -> AxisLabelOptions:
     out: AxisLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("FontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AxisLabelOptions:
         import capo_quicksight.types.axis_label_reference_options
 
         out["apply_to"] = (
-            capo_quicksight.types.axis_label_reference_options.deserialize_json(
+            capo_quicksight.types.axis_label_reference_options._deserialize_json(
                 data["ApplyTo"]
             )
         )

@@ -20,20 +20,20 @@ class ResetDistributionCacheResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResetDistributionCacheResult:
+def _deserialize_aws_json_1_1(data: dict) -> ResetDistributionCacheResult:
     out: ResetDistributionCacheResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
     if data.get("createTime") is not None:
         import capo_lightsail.types.iso_date
 
-        out["create_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["create_time"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createTime"]
         )
     if data.get("operation") is not None:
         import capo_lightsail.types.operation
 
-        out["operation"] = capo_lightsail.types.operation.deserialize_aws_json_1_1(
+        out["operation"] = capo_lightsail.types.operation._deserialize_aws_json_1_1(
             data["operation"]
         )
     return out

@@ -9,18 +9,18 @@ ObjectTags: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObjectTags) -> str:
+def _serialize_aws_json_1_1(value: ObjectTags) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ObjectTags:
+def _deserialize_aws_json_1_1(data: str) -> ObjectTags:
     return cast(ObjectTags, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObjectTags) -> str:
+def _serialize_cbor(value: ObjectTags) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ObjectTags:
+def _deserialize_cbor(data: str) -> ObjectTags:
     return cast(ObjectTags, data)

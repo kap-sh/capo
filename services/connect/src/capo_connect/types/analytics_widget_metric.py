@@ -33,12 +33,12 @@ class AnalyticsWidgetMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetMetric) -> dict:
+def _serialize_json(value: AnalyticsWidgetMetric) -> dict:
     out: dict = {}
     import capo_connect.types.analytics_metric_definition
 
     out["MetricDefinition"] = (
-        capo_connect.types.analytics_metric_definition.serialize_json(
+        capo_connect.types.analytics_metric_definition._serialize_json(
             value["metric_definition"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_json(value: AnalyticsWidgetMetric) -> dict:
         import capo_connect.types.analytics_widget_metric_overrides
 
         out["Overrides"] = (
-            capo_connect.types.analytics_widget_metric_overrides.serialize_json(
+            capo_connect.types.analytics_widget_metric_overrides._serialize_json(
                 value["overrides"]
             )
         )
@@ -57,13 +57,13 @@ def serialize_json(value: AnalyticsWidgetMetric) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsWidgetMetric:
+def _deserialize_json(data: dict) -> AnalyticsWidgetMetric:
     out: AnalyticsWidgetMetric = {}  # type: ignore[typeddict-item]
     if data.get("MetricDefinition") is not None:
         import capo_connect.types.analytics_metric_definition
 
         out["metric_definition"] = (
-            capo_connect.types.analytics_metric_definition.deserialize_json(
+            capo_connect.types.analytics_metric_definition._deserialize_json(
                 data["MetricDefinition"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetMetric:
         import capo_connect.types.analytics_widget_metric_overrides
 
         out["overrides"] = (
-            capo_connect.types.analytics_widget_metric_overrides.deserialize_json(
+            capo_connect.types.analytics_widget_metric_overrides._deserialize_json(
                 data["Overrides"]
             )
         )

@@ -18,7 +18,7 @@ class AttachedPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AttachedPolicy:
+def _deserialize_query(el: Element) -> AttachedPolicy:
     out: AttachedPolicy = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:

@@ -11,14 +11,14 @@ class ManualRtmpPushNamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManualRtmpPushNamingConfiguration) -> dict:
+def _serialize_json(value: ManualRtmpPushNamingConfiguration) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     out["streamName"] = value["stream_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ManualRtmpPushNamingConfiguration:
+def _deserialize_json(data: dict) -> ManualRtmpPushNamingConfiguration:
     out: ManualRtmpPushNamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]

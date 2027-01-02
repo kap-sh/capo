@@ -27,7 +27,7 @@ class VpcEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcEndpointSummary:
+def _deserialize_json(data: dict) -> VpcEndpointSummary:
     out: VpcEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> VpcEndpointSummary:
         import capo_elasticsearch_service.types.vpc_endpoint_status
 
         out["status"] = (
-            capo_elasticsearch_service.types.vpc_endpoint_status.deserialize_json(
+            capo_elasticsearch_service.types.vpc_endpoint_status._deserialize_json(
                 data["Status"]
             )
         )

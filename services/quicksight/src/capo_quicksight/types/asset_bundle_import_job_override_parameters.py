@@ -61,13 +61,13 @@ class AssetBundleImportJobOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
     out: dict = {}
     if "resource_id_override_configuration" in value:
         import capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration
 
         out["ResourceIdOverrideConfiguration"] = (
-            capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration._serialize_json(
                 value["resource_id_override_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list
 
         out["VPCConnections"] = (
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list._serialize_json(
                 value["vpc_connections"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list
 
         out["RefreshSchedules"] = (
-            capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list._serialize_json(
                 value["refresh_schedules"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list
 
         out["DataSources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list._serialize_json(
                 value["data_sources"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list
 
         out["DataSets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list._serialize_json(
                 value["data_sets"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list
 
         out["Themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list._serialize_json(
                 value["themes"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list
 
         out["Analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list._serialize_json(
                 value["analyses"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list
 
         out["Dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list._serialize_json(
                 value["dashboards"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list
 
         out["Folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list._serialize_json(
                 value["folders"]
             )
         )
@@ -139,20 +139,20 @@ def serialize_json(value: AssetBundleImportJobOverrideParameters) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list
 
         out["TopicsV2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list._serialize_json(
                 value["topics_v2"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
     out: AssetBundleImportJobOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdOverrideConfiguration") is not None:
         import capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration
 
         out["resource_id_override_configuration"] = (
-            capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_resource_id_override_configuration._deserialize_json(
                 data["ResourceIdOverrideConfiguration"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list
 
         out["vpc_connections"] = (
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_parameters_list._deserialize_json(
                 data["VPCConnections"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list
 
         out["refresh_schedules"] = (
-            capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_refresh_schedule_override_parameters_list._deserialize_json(
                 data["RefreshSchedules"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list
 
         out["data_sources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list._deserialize_json(
                 data["DataSources"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list
 
         out["data_sets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_parameters_list._deserialize_json(
                 data["DataSets"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list
 
         out["themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_parameters_list._deserialize_json(
                 data["Themes"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list
 
         out["analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_parameters_list._deserialize_json(
                 data["Analyses"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list
 
         out["dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_parameters_list._deserialize_json(
                 data["Dashboards"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list
 
         out["folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_parameters_list._deserialize_json(
                 data["Folders"]
             )
         )
@@ -224,20 +224,20 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverrideParameters:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list
 
         out["topics_v2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_parameters_list._deserialize_json(
                 data["TopicsV2"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AssetBundleImportJobOverrideParameters) -> dict[str, Any]:
+def _redact_sensitive(value: AssetBundleImportJobOverrideParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_sources" in value:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list
 
         out["data_sources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list.redact_sensitive(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_parameters_list._redact_sensitive(
                 value["data_sources"]
             )
         )

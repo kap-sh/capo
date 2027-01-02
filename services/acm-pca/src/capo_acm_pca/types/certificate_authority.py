@@ -74,7 +74,7 @@ class CertificateAuthority(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
     out: CertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -83,14 +83,14 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("LastStateChangeAt") is not None:
         import capo_acm_pca.types.t_stamp
 
         out["last_state_change_at"] = (
-            capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+            capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
                 data["LastStateChangeAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_type
 
         out["type"] = (
-            capo_acm_pca.types.certificate_authority_type.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -108,27 +108,27 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_status
 
         out["status"] = (
-            capo_acm_pca.types.certificate_authority_status.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("NotBefore") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["not_before"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["not_before"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["NotBefore"]
         )
     if data.get("NotAfter") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["not_after"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     if data.get("FailureReason") is not None:
         import capo_acm_pca.types.failure_reason
 
         out["failure_reason"] = (
-            capo_acm_pca.types.failure_reason.deserialize_aws_json_1_1(
+            capo_acm_pca.types.failure_reason._deserialize_aws_json_1_1(
                 data["FailureReason"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_configuration
 
         out["certificate_authority_configuration"] = (
-            capo_acm_pca.types.certificate_authority_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_configuration._deserialize_aws_json_1_1(
                 data["CertificateAuthorityConfiguration"]
             )
         )
@@ -144,21 +144,21 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.revocation_configuration
 
         out["revocation_configuration"] = (
-            capo_acm_pca.types.revocation_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.revocation_configuration._deserialize_aws_json_1_1(
                 data["RevocationConfiguration"]
             )
         )
     if data.get("RestorableUntil") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["restorable_until"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["restorable_until"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["RestorableUntil"]
         )
     if data.get("KeyStorageSecurityStandard") is not None:
         import capo_acm_pca.types.key_storage_security_standard
 
         out["key_storage_security_standard"] = (
-            capo_acm_pca.types.key_storage_security_standard.deserialize_aws_json_1_1(
+            capo_acm_pca.types.key_storage_security_standard._deserialize_aws_json_1_1(
                 data["KeyStorageSecurityStandard"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_usage_mode
 
         out["usage_mode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_usage_mode._deserialize_aws_json_1_1(
                 data["UsageMode"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.service_affiliation
 
         out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_aws_json_1_1(
+            capo_acm_pca.types.service_affiliation._deserialize_aws_json_1_1(
                 data["ServiceAffiliation"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.multi_region_configuration
 
         out["multi_region_configuration"] = (
-            capo_acm_pca.types.multi_region_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.multi_region_configuration._deserialize_aws_json_1_1(
                 data["MultiRegionConfiguration"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CertificateAuthority:
+def _deserialize_cbor(data: dict) -> CertificateAuthority:
     out: CertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -199,19 +199,19 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("LastStateChangeAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["last_state_change_at"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["last_state_change_at"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["LastStateChangeAt"]
         )
     if data.get("Type") is not None:
         import capo_acm_pca.types.certificate_authority_type
 
-        out["type"] = capo_acm_pca.types.certificate_authority_type.deserialize_cbor(
+        out["type"] = capo_acm_pca.types.certificate_authority_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Serial") is not None:
@@ -220,31 +220,33 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_status
 
         out["status"] = (
-            capo_acm_pca.types.certificate_authority_status.deserialize_cbor(
+            capo_acm_pca.types.certificate_authority_status._deserialize_cbor(
                 data["Status"]
             )
         )
     if data.get("NotBefore") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["not_before"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["not_before"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["NotBefore"]
         )
     if data.get("NotAfter") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["not_after"] = capo_acm_pca.types.t_stamp.deserialize_cbor(data["NotAfter"])
+        out["not_after"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
+            data["NotAfter"]
+        )
     if data.get("FailureReason") is not None:
         import capo_acm_pca.types.failure_reason
 
-        out["failure_reason"] = capo_acm_pca.types.failure_reason.deserialize_cbor(
+        out["failure_reason"] = capo_acm_pca.types.failure_reason._deserialize_cbor(
             data["FailureReason"]
         )
     if data.get("CertificateAuthorityConfiguration") is not None:
         import capo_acm_pca.types.certificate_authority_configuration
 
         out["certificate_authority_configuration"] = (
-            capo_acm_pca.types.certificate_authority_configuration.deserialize_cbor(
+            capo_acm_pca.types.certificate_authority_configuration._deserialize_cbor(
                 data["CertificateAuthorityConfiguration"]
             )
         )
@@ -252,21 +254,21 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.revocation_configuration
 
         out["revocation_configuration"] = (
-            capo_acm_pca.types.revocation_configuration.deserialize_cbor(
+            capo_acm_pca.types.revocation_configuration._deserialize_cbor(
                 data["RevocationConfiguration"]
             )
         )
     if data.get("RestorableUntil") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["restorable_until"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["restorable_until"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["RestorableUntil"]
         )
     if data.get("KeyStorageSecurityStandard") is not None:
         import capo_acm_pca.types.key_storage_security_standard
 
         out["key_storage_security_standard"] = (
-            capo_acm_pca.types.key_storage_security_standard.deserialize_cbor(
+            capo_acm_pca.types.key_storage_security_standard._deserialize_cbor(
                 data["KeyStorageSecurityStandard"]
             )
         )
@@ -274,7 +276,7 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.certificate_authority_usage_mode
 
         out["usage_mode"] = (
-            capo_acm_pca.types.certificate_authority_usage_mode.deserialize_cbor(
+            capo_acm_pca.types.certificate_authority_usage_mode._deserialize_cbor(
                 data["UsageMode"]
             )
         )
@@ -282,7 +284,7 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.service_affiliation
 
         out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_cbor(
+            capo_acm_pca.types.service_affiliation._deserialize_cbor(
                 data["ServiceAffiliation"]
             )
         )
@@ -290,7 +292,7 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         import capo_acm_pca.types.multi_region_configuration
 
         out["multi_region_configuration"] = (
-            capo_acm_pca.types.multi_region_configuration.deserialize_cbor(
+            capo_acm_pca.types.multi_region_configuration._deserialize_cbor(
                 data["MultiRegionConfiguration"]
             )
         )

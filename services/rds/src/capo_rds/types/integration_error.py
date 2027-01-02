@@ -18,7 +18,7 @@ class IntegrationError(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IntegrationError:
+def _deserialize_query(el: Element) -> IntegrationError:
     out: IntegrationError = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")
     if child_error_code is not None:

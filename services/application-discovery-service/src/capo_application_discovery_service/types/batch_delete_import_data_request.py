@@ -19,12 +19,12 @@ class BatchDeleteImportDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteImportDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteImportDataRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.to_delete_identifier_list
 
     out["importTaskIds"] = (
-        capo_application_discovery_service.types.to_delete_identifier_list.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.to_delete_identifier_list._serialize_aws_json_1_1(
             value["import_task_ids"]
         )
     )

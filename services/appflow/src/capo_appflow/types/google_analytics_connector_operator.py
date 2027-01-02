@@ -9,9 +9,9 @@ GoogleAnalyticsConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoogleAnalyticsConnectorOperator) -> str:
+def _serialize_json(value: GoogleAnalyticsConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GoogleAnalyticsConnectorOperator:
+def _deserialize_json(data: str) -> GoogleAnalyticsConnectorOperator:
     return cast(GoogleAnalyticsConnectorOperator, data)

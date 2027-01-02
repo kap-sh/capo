@@ -11,12 +11,12 @@ GuardrailContentQualifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentQualifierList) -> list:
+def _serialize_json(value: GuardrailContentQualifierList) -> list:
     import capo_bedrock_runtime.types.guardrail_content_qualifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.guardrail_content_qualifier.serialize_json(item)
+            capo_bedrock_runtime.types.guardrail_content_qualifier._serialize_json(item)
         )
     return out

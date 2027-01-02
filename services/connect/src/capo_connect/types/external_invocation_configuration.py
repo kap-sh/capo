@@ -14,13 +14,13 @@ class ExternalInvocationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalInvocationConfiguration) -> dict:
+def _serialize_json(value: ExternalInvocationConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> ExternalInvocationConfiguration:
+def _deserialize_json(data: dict) -> ExternalInvocationConfiguration:
     out: ExternalInvocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

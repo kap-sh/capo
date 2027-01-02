@@ -9,5 +9,5 @@ ChannelArnList: TypeAlias = list["capo_ivs.types.channel_arn.ChannelArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelArnList) -> list:
+def _serialize_json(value: ChannelArnList) -> list:
     return list(value)

@@ -16,7 +16,7 @@ class InstanceRequirementsEniConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsEniConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsEniConfiguration:
     out: InstanceRequirementsEniConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CustomerEni") is not None:
         out["customer_eni"] = data["CustomerEni"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsEniConfiguration
         import capo_sagemaker.types.additional_enis
 
         out["additional_enis"] = (
-            capo_sagemaker.types.additional_enis.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_enis._deserialize_aws_json_1_1(
                 data["AdditionalEnis"]
             )
         )

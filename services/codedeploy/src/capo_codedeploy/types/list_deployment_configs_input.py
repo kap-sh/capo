@@ -14,7 +14,7 @@ class ListDeploymentConfigsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeploymentConfigsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListDeploymentConfigsInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: ListDeploymentConfigsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDeploymentConfigsInput) -> dict:
+def _serialize_cbor(value: ListDeploymentConfigsInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

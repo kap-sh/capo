@@ -25,12 +25,12 @@ class UpdateOneTimePriceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOneTimePriceRequest) -> dict:
+def _serialize_json(value: UpdateOneTimePriceRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.one_time_price_definition
 
     out["definition"] = (
-        capo_appmonetization.types.one_time_price_definition.serialize_json(
+        capo_appmonetization.types.one_time_price_definition._serialize_json(
             value["definition"]
         )
     )

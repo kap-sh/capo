@@ -9,12 +9,12 @@ QueryStages: TypeAlias = list["capo_athena.types.query_stage.QueryStage"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryStages:
+def _deserialize_json(data: list) -> QueryStages:
     import capo_athena.types.query_stage
 
     out: QueryStages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.query_stage.deserialize_json(item))
+        out.append(capo_athena.types.query_stage._deserialize_json(item))
     return out

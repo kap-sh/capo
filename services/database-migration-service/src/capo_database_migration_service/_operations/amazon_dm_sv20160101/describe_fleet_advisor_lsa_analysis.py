@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidResourceStateFault":
-            raise capo_database_migration_service.errors.invalid_resource_state_fault.InvalidResourceStateFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.invalid_resource_state_fault.InvalidResourceStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse:
-    out: capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse = capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse = capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -52,7 +52,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse:
-    out: capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse = capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response.DescribeFleetAdvisorLsaAnalysisResponse = capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonDMSv20160101.DescribeFleetAdvisorLsaAnalysis"
     body: bytes | None = json.dumps(
-        capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_request.serialize_aws_json_1_1(
+        capo_database_migration_service.types.describe_fleet_advisor_lsa_analysis_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

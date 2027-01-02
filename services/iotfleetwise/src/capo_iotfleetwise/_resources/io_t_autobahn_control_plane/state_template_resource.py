@@ -102,7 +102,7 @@ class StateTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStateTemplate")
         )
         input_: capo_iotfleetwise.types.create_state_template_request.CreateStateTemplateRequest = {
@@ -161,7 +161,7 @@ class StateTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStateTemplate")
         )
         input_: capo_iotfleetwise.types.get_state_template_request.GetStateTemplateRequest = {
@@ -230,7 +230,7 @@ class StateTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateStateTemplate")
         )
         input_: capo_iotfleetwise.types.update_state_template_request.UpdateStateTemplateRequest = {
@@ -292,7 +292,7 @@ class StateTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStateTemplate")
         )
         input_: capo_iotfleetwise.types.delete_state_template_request.DeleteStateTemplateRequest = {
@@ -346,7 +346,7 @@ class StateTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStateTemplates")
         )
         input_: capo_iotfleetwise.types.list_state_templates_request.ListStateTemplatesRequest = {}
@@ -424,7 +424,7 @@ class AsyncStateTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStateTemplate")
         )
         input_: capo_iotfleetwise.types.create_state_template_request.CreateStateTemplateRequest = {
@@ -484,7 +484,7 @@ class AsyncStateTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStateTemplate")
         )
         input_: capo_iotfleetwise.types.get_state_template_request.GetStateTemplateRequest = {
@@ -554,7 +554,7 @@ class AsyncStateTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateStateTemplate")
         )
         input_: capo_iotfleetwise.types.update_state_template_request.UpdateStateTemplateRequest = {
@@ -617,7 +617,7 @@ class AsyncStateTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStateTemplate")
         )
         input_: capo_iotfleetwise.types.delete_state_template_request.DeleteStateTemplateRequest = {
@@ -672,7 +672,7 @@ class AsyncStateTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStateTemplates")
         )
         input_: capo_iotfleetwise.types.list_state_templates_request.ListStateTemplatesRequest = {}

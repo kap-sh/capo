@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_snowball.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_snowball.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidJobStateException":
-            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
-    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_aws_json_1_1(
+    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
-    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_aws_json_1_1(
+    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
         "AWSIESnowballJobManagementService.DescribeReturnShippingLabel"
     )
     body: bytes | None = json.dumps(
-        capo_snowball.types.describe_return_shipping_label_request.serialize_aws_json_1_1(
+        capo_snowball.types.describe_return_shipping_label_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

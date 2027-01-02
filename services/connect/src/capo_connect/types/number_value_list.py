@@ -9,7 +9,7 @@ NumberValueList: TypeAlias = list["capo_connect.types.double.Double"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberValueList) -> list:
+def _serialize_json(value: NumberValueList) -> list:
     return [
         (
             "NaN"
@@ -24,5 +24,5 @@ def serialize_json(value: NumberValueList) -> list:
     ]
 
 
-def deserialize_json(data: list) -> NumberValueList:
+def _deserialize_json(data: list) -> NumberValueList:
     return [float(item) for item in data if item is not None]

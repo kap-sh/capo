@@ -11,20 +11,20 @@ AgreementApprovalPurchaseOrders: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalPurchaseOrders) -> list:
+def _serialize_aws_json_1_0(value: AgreementApprovalPurchaseOrders) -> list:
     import capo_marketplace_agreement.types.agreement_approval_purchase_order
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_purchase_order.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_purchase_order._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPurchaseOrders:
+def _deserialize_aws_json_1_0(data: list) -> AgreementApprovalPurchaseOrders:
     import capo_marketplace_agreement.types.agreement_approval_purchase_order
 
     out: AgreementApprovalPurchaseOrders = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPurchaseOrders:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_purchase_order.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_purchase_order._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPurchaseOrders:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalPurchaseOrders) -> list:
+def _serialize_cbor(value: AgreementApprovalPurchaseOrders) -> list:
     import capo_marketplace_agreement.types.agreement_approval_purchase_order
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_purchase_order.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_purchase_order._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> AgreementApprovalPurchaseOrders:
+def _deserialize_cbor(data: list) -> AgreementApprovalPurchaseOrders:
     import capo_marketplace_agreement.types.agreement_approval_purchase_order
 
     out: AgreementApprovalPurchaseOrders = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> AgreementApprovalPurchaseOrders:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_purchase_order.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_purchase_order._deserialize_cbor(
                 item
             )
         )

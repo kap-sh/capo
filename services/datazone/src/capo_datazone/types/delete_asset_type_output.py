@@ -8,6 +8,6 @@ class DeleteAssetTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssetTypeOutput:
+def _deserialize_json(data: dict) -> DeleteAssetTypeOutput:
     out: DeleteAssetTypeOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -16,7 +16,7 @@ class ExtendTransactionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtendTransactionRequest) -> dict:
+def _serialize_json(value: ExtendTransactionRequest) -> dict:
     out: dict = {}
     if "transaction_id" in value:
         out["TransactionId"] = value["transaction_id"]

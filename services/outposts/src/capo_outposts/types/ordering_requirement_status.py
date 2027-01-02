@@ -10,5 +10,5 @@ OrderingRequirementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OrderingRequirementStatus:
+def _deserialize_json(data: str) -> OrderingRequirementStatus:
     return cast(OrderingRequirementStatus, data)

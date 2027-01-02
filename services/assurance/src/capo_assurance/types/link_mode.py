@@ -11,9 +11,9 @@ LinkMode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LinkMode) -> str:
+def _serialize_cbor(value: LinkMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> LinkMode:
+def _deserialize_cbor(data: str) -> LinkMode:
     return cast(LinkMode, data)

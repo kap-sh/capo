@@ -19,7 +19,7 @@ class LoadPermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LoadPermission:
+def _deserialize_ec2_query(el: Element) -> LoadPermission:
     out: LoadPermission = {}  # type: ignore[typeddict-item]
     child_user_id = el.find("userId")
     if child_user_id is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> LoadPermission:
     if child_group is not None:
         import capo_ec2.types.permission_group
 
-        out["group"] = capo_ec2.types.permission_group.deserialize_ec2_query(
+        out["group"] = capo_ec2.types.permission_group._deserialize_ec2_query(
             child_group
         )
     return out

@@ -11,7 +11,7 @@ class IdempotentParameterMismatchException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdempotentParameterMismatchException_:
+def _deserialize_cbor(data: dict) -> IdempotentParameterMismatchException_:
     out: IdempotentParameterMismatchException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -41,7 +41,7 @@ class IdempotentParameterMismatchException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "IdempotentParameterMismatchException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

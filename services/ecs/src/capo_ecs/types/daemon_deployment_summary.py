@@ -36,7 +36,7 @@ class DaemonDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentSummary:
     out: DaemonDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("daemonDeploymentArn") is not None:
         out["daemon_deployment_arn"] = data["daemonDeploymentArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentSummary:
         import capo_ecs.types.daemon_deployment_status
 
         out["status"] = (
-            capo_ecs.types.daemon_deployment_status.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -59,25 +59,25 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentSummary:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("stoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stopped_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stoppedAt"]
         )
     if data.get("finishedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["finished_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["finished_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["finishedAt"]
         )
     return out

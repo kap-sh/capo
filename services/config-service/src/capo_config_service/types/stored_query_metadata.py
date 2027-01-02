@@ -25,7 +25,7 @@ class StoredQueryMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StoredQueryMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> StoredQueryMetadata:
     out: StoredQueryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]

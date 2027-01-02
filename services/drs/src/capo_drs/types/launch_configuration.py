@@ -47,7 +47,7 @@ class LaunchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchConfiguration:
+def _deserialize_json(data: dict) -> LaunchConfiguration:
     out: LaunchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> LaunchConfiguration:
     if data.get("licensing") is not None:
         import capo_drs.types.licensing
 
-        out["licensing"] = capo_drs.types.licensing.deserialize_json(data["licensing"])
+        out["licensing"] = capo_drs.types.licensing._deserialize_json(data["licensing"])
     if data.get("postLaunchEnabled") is not None:
         out["post_launch_enabled"] = data["postLaunchEnabled"]
     if data.get("launchIntoInstanceProperties") is not None:
         import capo_drs.types.launch_into_instance_properties
 
         out["launch_into_instance_properties"] = (
-            capo_drs.types.launch_into_instance_properties.deserialize_json(
+            capo_drs.types.launch_into_instance_properties._deserialize_json(
                 data["launchIntoInstanceProperties"]
             )
         )

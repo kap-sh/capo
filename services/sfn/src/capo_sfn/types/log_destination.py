@@ -16,26 +16,26 @@ class LogDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LogDestination) -> dict:
+def _serialize_aws_json_1_0(value: LogDestination) -> dict:
     out: dict = {}
     if "cloud_watch_logs_log_group" in value:
         import capo_sfn.types.cloud_watch_logs_log_group
 
         out["cloudWatchLogsLogGroup"] = (
-            capo_sfn.types.cloud_watch_logs_log_group.serialize_aws_json_1_0(
+            capo_sfn.types.cloud_watch_logs_log_group._serialize_aws_json_1_0(
                 value["cloud_watch_logs_log_group"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LogDestination:
+def _deserialize_aws_json_1_0(data: dict) -> LogDestination:
     out: LogDestination = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogsLogGroup") is not None:
         import capo_sfn.types.cloud_watch_logs_log_group
 
         out["cloud_watch_logs_log_group"] = (
-            capo_sfn.types.cloud_watch_logs_log_group.deserialize_aws_json_1_0(
+            capo_sfn.types.cloud_watch_logs_log_group._deserialize_aws_json_1_0(
                 data["cloudWatchLogsLogGroup"]
             )
         )

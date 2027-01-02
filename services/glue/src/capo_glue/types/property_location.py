@@ -11,9 +11,9 @@ PropertyLocation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PropertyLocation) -> str:
+def _serialize_aws_json_1_1(value: PropertyLocation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PropertyLocation:
+def _deserialize_aws_json_1_1(data: str) -> PropertyLocation:
     return cast(PropertyLocation, data)

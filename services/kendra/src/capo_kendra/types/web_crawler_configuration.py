@@ -53,11 +53,11 @@ class WebCrawlerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.urls
 
-    out["Urls"] = capo_kendra.types.urls.serialize_aws_json_1_1(value["urls"])
+    out["Urls"] = capo_kendra.types.urls._serialize_aws_json_1_1(value["urls"])
     if "crawl_depth" in value:
         out["CrawlDepth"] = value["crawl_depth"]
     if "max_links_per_page" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["UrlInclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["url_inclusion_patterns"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["UrlExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["url_exclusion_patterns"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
         import capo_kendra.types.proxy_configuration
 
         out["ProxyConfiguration"] = (
-            capo_kendra.types.proxy_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.proxy_configuration._serialize_aws_json_1_1(
                 value["proxy_configuration"]
             )
         )
@@ -103,19 +103,19 @@ def serialize_aws_json_1_1(value: WebCrawlerConfiguration) -> dict:
         import capo_kendra.types.authentication_configuration
 
         out["AuthenticationConfiguration"] = (
-            capo_kendra.types.authentication_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.authentication_configuration._serialize_aws_json_1_1(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
     out: WebCrawlerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Urls") is not None:
         import capo_kendra.types.urls
 
-        out["urls"] = capo_kendra.types.urls.deserialize_aws_json_1_1(data["Urls"])
+        out["urls"] = capo_kendra.types.urls._deserialize_aws_json_1_1(data["Urls"])
     else:
         raise DeserializationError("WebCrawlerConfiguration.urls required")
     if data.get("CrawlDepth") is not None:
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["url_inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["UrlInclusionPatterns"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["url_exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["UrlExclusionPatterns"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
         import capo_kendra.types.proxy_configuration
 
         out["proxy_configuration"] = (
-            capo_kendra.types.proxy_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.proxy_configuration._deserialize_aws_json_1_1(
                 data["ProxyConfiguration"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebCrawlerConfiguration:
         import capo_kendra.types.authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_kendra.types.authentication_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.authentication_configuration._deserialize_aws_json_1_1(
                 data["AuthenticationConfiguration"]
             )
         )

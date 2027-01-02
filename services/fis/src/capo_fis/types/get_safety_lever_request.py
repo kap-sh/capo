@@ -14,6 +14,6 @@ class GetSafetyLeverRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSafetyLeverRequest) -> dict:
+def _serialize_json(value: GetSafetyLeverRequest) -> dict:
     out: dict = {}
     return out

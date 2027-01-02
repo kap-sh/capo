@@ -19,30 +19,32 @@ class UpdateWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkerResponse:
+def _deserialize_json(data: dict) -> UpdateWorkerResponse:
     out: UpdateWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("log") is not None:
         import capo_deadline.types.log_configuration
 
-        out["log"] = capo_deadline.types.log_configuration.deserialize_json(data["log"])
+        out["log"] = capo_deadline.types.log_configuration._deserialize_json(
+            data["log"]
+        )
     if data.get("hostConfiguration") is not None:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.deserialize_json(
+            capo_deadline.types.host_configuration._deserialize_json(
                 data["hostConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWorkerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "host_configuration" in value:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.redact_sensitive(
+            capo_deadline.types.host_configuration._redact_sensitive(
                 value["host_configuration"]
             )
         )

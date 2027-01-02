@@ -11,7 +11,7 @@ TopkPromptLogprobsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TopkPromptLogprobsList:
+def _deserialize_json(data: list) -> TopkPromptLogprobsList:
     import capo_sagemakertrainingsessionruntime.types.token_logprob_list
 
     out: TopkPromptLogprobsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TopkPromptLogprobsList:
         if item is None:
             continue
         out.append(
-            capo_sagemakertrainingsessionruntime.types.token_logprob_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.token_logprob_list._deserialize_json(
                 item
             )
         )

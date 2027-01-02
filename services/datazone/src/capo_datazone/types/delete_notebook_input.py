@@ -17,6 +17,6 @@ class DeleteNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNotebookInput) -> dict:
+def _serialize_json(value: DeleteNotebookInput) -> dict:
     out: dict = {}
     return out

@@ -10,6 +10,6 @@ class DeleteHealthCheckResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteHealthCheckResponse:
+def _deserialize_xml(el: Element) -> DeleteHealthCheckResponse:
     out: DeleteHealthCheckResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -28,9 +28,9 @@ SalesforceConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceConnectorOperator) -> str:
+def _serialize_json(value: SalesforceConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SalesforceConnectorOperator:
+def _deserialize_json(data: str) -> SalesforceConnectorOperator:
     return cast(SalesforceConnectorOperator, data)

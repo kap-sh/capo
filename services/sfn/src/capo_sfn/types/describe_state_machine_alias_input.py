@@ -14,7 +14,7 @@ class DescribeStateMachineAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStateMachineAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeStateMachineAliasInput) -> dict:
     out: dict = {}
     out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
     return out

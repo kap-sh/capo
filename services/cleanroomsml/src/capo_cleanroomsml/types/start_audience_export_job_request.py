@@ -26,13 +26,13 @@ class StartAudienceExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAudienceExportJobRequest) -> dict:
+def _serialize_json(value: StartAudienceExportJobRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["audienceGenerationJobArn"] = value["audience_generation_job_arn"]
     import capo_cleanroomsml.types.audience_size
 
-    out["audienceSize"] = capo_cleanroomsml.types.audience_size.serialize_json(
+    out["audienceSize"] = capo_cleanroomsml.types.audience_size._serialize_json(
         value["audience_size"]
     )
     if "description" in value:

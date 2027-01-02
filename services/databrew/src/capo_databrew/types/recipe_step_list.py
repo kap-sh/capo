@@ -9,21 +9,21 @@ RecipeStepList: TypeAlias = list["capo_databrew.types.recipe_step.RecipeStep"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeStepList) -> list:
+def _serialize_json(value: RecipeStepList) -> list:
     import capo_databrew.types.recipe_step
 
     out: list = []
     for item in value:
-        out.append(capo_databrew.types.recipe_step.serialize_json(item))
+        out.append(capo_databrew.types.recipe_step._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RecipeStepList:
+def _deserialize_json(data: list) -> RecipeStepList:
     import capo_databrew.types.recipe_step
 
     out: RecipeStepList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.recipe_step.deserialize_json(item))
+        out.append(capo_databrew.types.recipe_step._deserialize_json(item))
     return out

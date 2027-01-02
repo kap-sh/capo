@@ -22,18 +22,18 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfig) -> dict:
+def _serialize_json(value: VpcConfig) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_omics.types.security_group_ids
 
-        out["securityGroupIds"] = capo_omics.types.security_group_ids.serialize_json(
+        out["securityGroupIds"] = capo_omics.types.security_group_ids._serialize_json(
             value["security_group_ids"]
         )
     if "subnet_ids" in value:
         import capo_omics.types.subnet_ids
 
-        out["subnetIds"] = capo_omics.types.subnet_ids.serialize_json(
+        out["subnetIds"] = capo_omics.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "vpc_owner_account_id" in value:

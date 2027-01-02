@@ -17,7 +17,7 @@ class PutWorkloadIdentityTemplateAttestationPolicyRequest(TypedDict, closed=True
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutWorkloadIdentityTemplateAttestationPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

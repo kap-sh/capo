@@ -9,9 +9,9 @@ Term: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Term) -> str:
+def _serialize_aws_json_1_0(value: Term) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> Term:
+def _deserialize_aws_json_1_0(data: str) -> Term:
     return cast(Term, data)

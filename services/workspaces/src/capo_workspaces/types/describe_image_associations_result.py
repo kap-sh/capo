@@ -16,13 +16,13 @@ class DescribeImageAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageAssociationsResult:
     out: DescribeImageAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.image_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.image_resource_association_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.image_resource_association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeImageAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeImageAssociationsResult:
     out: DescribeImageAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.image_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.image_resource_association_list.deserialize_cbor(
+            capo_workspaces.types.image_resource_association_list._deserialize_cbor(
                 data["Associations"]
             )
         )

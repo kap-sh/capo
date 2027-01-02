@@ -21,7 +21,7 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceNotFoundException_:
+def _deserialize_query(el: Element) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
     if child_resource_type is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> ResourceNotFoundException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
+def _deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -82,19 +82,19 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

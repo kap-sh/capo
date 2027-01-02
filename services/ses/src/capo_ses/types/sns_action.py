@@ -19,7 +19,7 @@ class SNSAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SNSAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,12 +27,12 @@ def serialize_query(
     if "encoding" in value:
         import capo_ses.types.sns_action_encoding
 
-        capo_ses.types.sns_action_encoding.serialize_query(
+        capo_ses.types.sns_action_encoding._serialize_query(
             value["encoding"], pairs, f"{key_prefix}Encoding"
         )
 
 
-def deserialize_query(el: Element) -> SNSAction:
+def _deserialize_query(el: Element) -> SNSAction:
     out: SNSAction = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")
     if child_topic_arn is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> SNSAction:
     if child_encoding is not None:
         import capo_ses.types.sns_action_encoding
 
-        out["encoding"] = capo_ses.types.sns_action_encoding.deserialize_query(
+        out["encoding"] = capo_ses.types.sns_action_encoding._deserialize_query(
             child_encoding
         )
     return out

@@ -16,14 +16,14 @@ class DeleteDocumentClassifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDocumentClassifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierArn"] = value["document_classifier_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDocumentClassifierRequest) -> dict:
+def _serialize_cbor(value: DeleteDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierArn"] = value["document_classifier_arn"]
     return out

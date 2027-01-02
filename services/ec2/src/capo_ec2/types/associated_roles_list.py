@@ -11,19 +11,19 @@ AssociatedRolesList: TypeAlias = list["capo_ec2.types.associated_role.Associated
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociatedRolesList:
+def _deserialize_ec2_query(el: Element) -> AssociatedRolesList:
     import capo_ec2.types.associated_role
 
     out: AssociatedRolesList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.associated_role.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.associated_role._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedRolesList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedRolesList:
     import capo_ec2.types.associated_role
 
     out: AssociatedRolesList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.associated_role.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.associated_role._deserialize_ec2_query(child))
     return out

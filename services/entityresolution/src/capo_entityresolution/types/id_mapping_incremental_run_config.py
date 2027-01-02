@@ -16,26 +16,26 @@ class IdMappingIncrementalRunConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingIncrementalRunConfig) -> dict:
+def _serialize_json(value: IdMappingIncrementalRunConfig) -> dict:
     out: dict = {}
     if "incremental_run_type" in value:
         import capo_entityresolution.types.id_mapping_incremental_run_type
 
         out["incrementalRunType"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_type.serialize_json(
+            capo_entityresolution.types.id_mapping_incremental_run_type._serialize_json(
                 value["incremental_run_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingIncrementalRunConfig:
+def _deserialize_json(data: dict) -> IdMappingIncrementalRunConfig:
     out: IdMappingIncrementalRunConfig = {}  # type: ignore[typeddict-item]
     if data.get("incrementalRunType") is not None:
         import capo_entityresolution.types.id_mapping_incremental_run_type
 
         out["incremental_run_type"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_type.deserialize_json(
+            capo_entityresolution.types.id_mapping_incremental_run_type._deserialize_json(
                 data["incrementalRunType"]
             )
         )

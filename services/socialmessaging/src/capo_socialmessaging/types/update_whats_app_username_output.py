@@ -16,7 +16,7 @@ class UpdateWhatsAppUsernameOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWhatsAppUsernameOutput:
+def _deserialize_json(data: dict) -> UpdateWhatsAppUsernameOutput:
     out: UpdateWhatsAppUsernameOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

@@ -21,14 +21,14 @@ class DescribeImportSnapshotTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeImportSnapshotTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeImportSnapshotTasksResult:
     out: DescribeImportSnapshotTasksResult = {}  # type: ignore[typeddict-item]
     child_import_snapshot_tasks = el.find("importSnapshotTaskSet")
     if child_import_snapshot_tasks is not None:
         import capo_ec2.types.import_snapshot_task_list
 
         out["import_snapshot_tasks"] = (
-            capo_ec2.types.import_snapshot_task_list.deserialize_ec2_query(
+            capo_ec2.types.import_snapshot_task_list._deserialize_ec2_query(
                 child_import_snapshot_tasks
             )
         )
@@ -38,13 +38,13 @@ def deserialize_ec2_query(el: Element) -> DescribeImportSnapshotTasksResult:
     return out
 
 
-def redact_sensitive(value: DescribeImportSnapshotTasksResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeImportSnapshotTasksResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_snapshot_tasks" in value:
         import capo_ec2.types.import_snapshot_task_list
 
         out["import_snapshot_tasks"] = (
-            capo_ec2.types.import_snapshot_task_list.redact_sensitive(
+            capo_ec2.types.import_snapshot_task_list._redact_sensitive(
                 value["import_snapshot_tasks"]
             )
         )

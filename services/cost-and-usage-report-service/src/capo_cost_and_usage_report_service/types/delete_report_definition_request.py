@@ -14,7 +14,7 @@ class DeleteReportDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReportDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReportDefinitionRequest) -> dict:
     out: dict = {}
     out["ReportName"] = value["report_name"]
     return out

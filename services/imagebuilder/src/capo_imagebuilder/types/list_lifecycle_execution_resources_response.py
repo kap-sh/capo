@@ -29,7 +29,7 @@ class ListLifecycleExecutionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLifecycleExecutionResourcesResponse:
+def _deserialize_json(data: dict) -> ListLifecycleExecutionResourcesResponse:
     out: ListLifecycleExecutionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutionId") is not None:
         out["lifecycle_execution_id"] = data["lifecycleExecutionId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListLifecycleExecutionResourcesResponse:
         import capo_imagebuilder.types.lifecycle_execution_state
 
         out["lifecycle_execution_state"] = (
-            capo_imagebuilder.types.lifecycle_execution_state.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_state._deserialize_json(
                 data["lifecycleExecutionState"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ListLifecycleExecutionResourcesResponse:
         import capo_imagebuilder.types.lifecycle_execution_resource_list
 
         out["resources"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_list.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_resource_list._deserialize_json(
                 data["resources"]
             )
         )

@@ -19,7 +19,7 @@ class JobExecutionSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobExecutionSettings) -> dict:
+def _serialize_aws_json_1_1(value: JobExecutionSettings) -> dict:
     out: dict = {}
     if "allow_deferred_execution" in value:
         out["AllowDeferredExecution"] = value["allow_deferred_execution"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: JobExecutionSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JobExecutionSettings:
+def _deserialize_aws_json_1_1(data: dict) -> JobExecutionSettings:
     out: JobExecutionSettings = {}  # type: ignore[typeddict-item]
     if data.get("AllowDeferredExecution") is not None:
         out["allow_deferred_execution"] = data["AllowDeferredExecution"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobExecutionSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobExecutionSettings) -> dict:
+def _serialize_cbor(value: JobExecutionSettings) -> dict:
     out: dict = {}
     if "allow_deferred_execution" in value:
         out["AllowDeferredExecution"] = value["allow_deferred_execution"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: JobExecutionSettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> JobExecutionSettings:
+def _deserialize_cbor(data: dict) -> JobExecutionSettings:
     out: JobExecutionSettings = {}  # type: ignore[typeddict-item]
     if data.get("AllowDeferredExecution") is not None:
         out["allow_deferred_execution"] = data["AllowDeferredExecution"]

@@ -12,9 +12,9 @@ InsightFeedbackOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedbackOption) -> str:
+def _serialize_json(value: InsightFeedbackOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InsightFeedbackOption:
+def _deserialize_json(data: str) -> InsightFeedbackOption:
     return cast(InsightFeedbackOption, data)

@@ -34,12 +34,12 @@ SourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceDetails:
+def _deserialize_json(data: dict) -> SourceDetails:
     if data.get("imageSourceDetails") is not None:
         import capo_qbusiness.types.image_source_details
 
         return {
-            "imageSourceDetails": capo_qbusiness.types.image_source_details.deserialize_json(
+            "imageSourceDetails": capo_qbusiness.types.image_source_details._deserialize_json(
                 data["imageSourceDetails"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_qbusiness.types.audio_source_details
 
         return {
-            "audioSourceDetails": capo_qbusiness.types.audio_source_details.deserialize_json(
+            "audioSourceDetails": capo_qbusiness.types.audio_source_details._deserialize_json(
                 data["audioSourceDetails"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_qbusiness.types.video_source_details
 
         return {
-            "videoSourceDetails": capo_qbusiness.types.video_source_details.deserialize_json(
+            "videoSourceDetails": capo_qbusiness.types.video_source_details._deserialize_json(
                 data["videoSourceDetails"]
             )
         }

@@ -17,7 +17,7 @@ class S3ContentBaseLocationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3ContentBaseLocationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> S3ContentBaseLocationDescription:
     out: S3ContentBaseLocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]

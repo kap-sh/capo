@@ -20,7 +20,7 @@ class ListCertificateAuthorityReplicasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificateAuthorityReplicasRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCertificateAuthorityReplicasRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListCertificateAuthorityReplicasRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCertificateAuthorityReplicasRequest) -> dict:
+def _serialize_cbor(value: ListCertificateAuthorityReplicasRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

@@ -59,7 +59,7 @@ class StartBrowserSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBrowserSessionRequest) -> dict:
+def _serialize_json(value: StartBrowserSessionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -68,14 +68,14 @@ def serialize_json(value: StartBrowserSessionRequest) -> dict:
     if "view_port" in value:
         import capo_bedrock_agentcore.types.view_port
 
-        out["viewPort"] = capo_bedrock_agentcore.types.view_port.serialize_json(
+        out["viewPort"] = capo_bedrock_agentcore.types.view_port._serialize_json(
             value["view_port"]
         )
     if "extensions" in value:
         import capo_bedrock_agentcore.types.browser_extensions
 
         out["extensions"] = (
-            capo_bedrock_agentcore.types.browser_extensions.serialize_json(
+            capo_bedrock_agentcore.types.browser_extensions._serialize_json(
                 value["extensions"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: StartBrowserSessionRequest) -> dict:
         import capo_bedrock_agentcore.types.browser_profile_configuration
 
         out["profileConfiguration"] = (
-            capo_bedrock_agentcore.types.browser_profile_configuration.serialize_json(
+            capo_bedrock_agentcore.types.browser_profile_configuration._serialize_json(
                 value["profile_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: StartBrowserSessionRequest) -> dict:
         import capo_bedrock_agentcore.types.proxy_configuration
 
         out["proxyConfiguration"] = (
-            capo_bedrock_agentcore.types.proxy_configuration.serialize_json(
+            capo_bedrock_agentcore.types.proxy_configuration._serialize_json(
                 value["proxy_configuration"]
             )
         )
@@ -99,21 +99,21 @@ def serialize_json(value: StartBrowserSessionRequest) -> dict:
         import capo_bedrock_agentcore.types.browser_enterprise_policies
 
         out["enterprisePolicies"] = (
-            capo_bedrock_agentcore.types.browser_enterprise_policies.serialize_json(
+            capo_bedrock_agentcore.types.browser_enterprise_policies._serialize_json(
                 value["enterprise_policies"]
             )
         )
     if "certificates" in value:
         import capo_bedrock_agentcore.types.certificates
 
-        out["certificates"] = capo_bedrock_agentcore.types.certificates.serialize_json(
+        out["certificates"] = capo_bedrock_agentcore.types.certificates._serialize_json(
             value["certificates"]
         )
     if "filesystem_configurations" in value:
         import capo_bedrock_agentcore.types.tools_file_system_configurations
 
         out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.serialize_json(
+            capo_bedrock_agentcore.types.tools_file_system_configurations._serialize_json(
                 value["filesystem_configurations"]
             )
         )

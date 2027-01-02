@@ -14,7 +14,7 @@ class GetCloudAutonomousVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCloudAutonomousVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: GetCloudAutonomousVmClusterInput) -> dict:
     out: dict = {}
     out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
     return out

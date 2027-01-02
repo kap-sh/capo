@@ -11,9 +11,9 @@ UtcTiming: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtcTiming) -> str:
+def _serialize_json(value: UtcTiming) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UtcTiming:
+def _deserialize_json(data: str) -> UtcTiming:
     return cast(UtcTiming, data)

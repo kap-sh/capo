@@ -28,7 +28,7 @@ class PolicyGenerationAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyGenerationAsset:
+def _deserialize_json(data: dict) -> PolicyGenerationAsset:
     out: PolicyGenerationAsset = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerationAssetId") is not None:
         out["policy_generation_asset_id"] = data["policyGenerationAssetId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> PolicyGenerationAsset:
         import capo_bedrock_agentcore_control.types.policy_definition
 
         out["definition"] = (
-            capo_bedrock_agentcore_control.types.policy_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_definition._deserialize_json(
                 data["definition"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PolicyGenerationAsset:
         import capo_bedrock_agentcore_control.types.findings
 
         out["findings"] = (
-            capo_bedrock_agentcore_control.types.findings.deserialize_json(
+            capo_bedrock_agentcore_control.types.findings._deserialize_json(
                 data["findings"]
             )
         )

@@ -16,13 +16,13 @@ class UserIntentClusteringResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIntentClusteringResultContent:
+def _deserialize_json(data: dict) -> UserIntentClusteringResultContent:
     out: UserIntentClusteringResultContent = {}  # type: ignore[typeddict-item]
     if data.get("userIntents") is not None:
         import capo_bedrock_agentcore.types.user_intent_cluster_list
 
         out["user_intents"] = (
-            capo_bedrock_agentcore.types.user_intent_cluster_list.deserialize_json(
+            capo_bedrock_agentcore.types.user_intent_cluster_list._deserialize_json(
                 data["userIntents"]
             )
         )

@@ -31,7 +31,7 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
+def _deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         out["action"] = data["Action"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
         import capo_database_migration_service.types.t_stamp
 
         out["auto_applied_after_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["AutoAppliedAfterDate"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
         import capo_database_migration_service.types.t_stamp
 
         out["forced_apply_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ForcedApplyDate"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
         import capo_database_migration_service.types.t_stamp
 
         out["current_apply_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["CurrentApplyDate"]
             )
         )

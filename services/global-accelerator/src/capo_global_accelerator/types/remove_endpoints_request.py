@@ -19,12 +19,12 @@ class RemoveEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveEndpointsRequest) -> dict:
     out: dict = {}
     import capo_global_accelerator.types.endpoint_identifiers
 
     out["EndpointIdentifiers"] = (
-        capo_global_accelerator.types.endpoint_identifiers.serialize_aws_json_1_1(
+        capo_global_accelerator.types.endpoint_identifiers._serialize_aws_json_1_1(
             value["endpoint_identifiers"]
         )
     )

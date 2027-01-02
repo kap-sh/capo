@@ -32,14 +32,14 @@ class ContextProvider(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ContextProvider, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "key_definition_list" in value:
         import capo_iam.types.key_definition_list_type
 
-        capo_iam.types.key_definition_list_type.serialize_query(
+        capo_iam.types.key_definition_list_type._serialize_query(
             value["key_definition_list"], pairs, f"{key_prefix}KeyDefinitionList"
         )
     pairs.append((f"{key_prefix}SubjectSourceKey", str(value["subject_source_key"])))
@@ -53,14 +53,14 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ContextProvider:
+def _deserialize_query(el: Element) -> ContextProvider:
     out: ContextProvider = {}  # type: ignore[typeddict-item]
     child_key_definition_list = el.find("KeyDefinitionList")
     if child_key_definition_list is not None:
         import capo_iam.types.key_definition_list_type
 
         out["key_definition_list"] = (
-            capo_iam.types.key_definition_list_type.deserialize_query(
+            capo_iam.types.key_definition_list_type._deserialize_query(
                 child_key_definition_list
             )
         )

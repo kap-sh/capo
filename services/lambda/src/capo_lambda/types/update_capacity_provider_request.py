@@ -28,27 +28,27 @@ class UpdateCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapacityProviderRequest) -> dict:
+def _serialize_json(value: UpdateCapacityProviderRequest) -> dict:
     out: dict = {}
     if "capacity_provider_scaling_config" in value:
         import capo_lambda.types.capacity_provider_scaling_config
 
         out["CapacityProviderScalingConfig"] = (
-            capo_lambda.types.capacity_provider_scaling_config.serialize_json(
+            capo_lambda.types.capacity_provider_scaling_config._serialize_json(
                 value["capacity_provider_scaling_config"]
             )
         )
     if "propagate_tags" in value:
         import capo_lambda.types.propagate_tags
 
-        out["PropagateTags"] = capo_lambda.types.propagate_tags.serialize_json(
+        out["PropagateTags"] = capo_lambda.types.propagate_tags._serialize_json(
             value["propagate_tags"]
         )
     if "telemetry_config" in value:
         import capo_lambda.types.capacity_provider_telemetry_config
 
         out["TelemetryConfig"] = (
-            capo_lambda.types.capacity_provider_telemetry_config.serialize_json(
+            capo_lambda.types.capacity_provider_telemetry_config._serialize_json(
                 value["telemetry_config"]
             )
         )

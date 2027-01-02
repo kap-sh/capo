@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchQueryLoggingConfig":
-            raise capo_route_53.errors.no_such_query_logging_config.NoSuchQueryLoggingConfig.from_xml(
+            raise capo_route_53.errors.no_such_query_logging_config.NoSuchQueryLoggingConfig._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> (
     capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse
 ):
-    out: capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse = capo_route_53.types.get_query_logging_config_response.deserialize_xml(
+    out: capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse = capo_route_53.types.get_query_logging_config_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> (
     capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse
 ):
-    out: capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse = capo_route_53.types.get_query_logging_config_response.deserialize_xml(
+    out: capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse = capo_route_53.types.get_query_logging_config_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

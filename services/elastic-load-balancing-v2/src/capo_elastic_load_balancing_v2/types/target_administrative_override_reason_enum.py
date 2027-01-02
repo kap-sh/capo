@@ -13,9 +13,9 @@ TargetAdministrativeOverrideReasonEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> TargetAdministrativeOverrideReasonEnum:
+def _from_query_text(text: str) -> TargetAdministrativeOverrideReasonEnum:
     return cast(TargetAdministrativeOverrideReasonEnum, text)
 
 
-def deserialize_query(el: Element) -> TargetAdministrativeOverrideReasonEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TargetAdministrativeOverrideReasonEnum:
+    return _from_query_text(el.text or "")

@@ -10,9 +10,9 @@ AudioOnlyHlsSegmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioOnlyHlsSegmentType) -> str:
+def _serialize_json(value: AudioOnlyHlsSegmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioOnlyHlsSegmentType:
+def _deserialize_json(data: str) -> AudioOnlyHlsSegmentType:
     return cast(AudioOnlyHlsSegmentType, data)

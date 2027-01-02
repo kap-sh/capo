@@ -29,7 +29,7 @@ class CapabilitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapabilitySummary:
+def _deserialize_json(data: dict) -> CapabilitySummary:
     out: CapabilitySummary = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:
         out["capability_name"] = data["capabilityName"]
@@ -38,11 +38,11 @@ def deserialize_json(data: dict) -> CapabilitySummary:
     if data.get("type") is not None:
         import capo_eks.types.capability_type
 
-        out["type"] = capo_eks.types.capability_type.deserialize_json(data["type"])
+        out["type"] = capo_eks.types.capability_type._deserialize_json(data["type"])
     if data.get("status") is not None:
         import capo_eks.types.capability_status
 
-        out["status"] = capo_eks.types.capability_status.deserialize_json(
+        out["status"] = capo_eks.types.capability_status._deserialize_json(
             data["status"]
         )
     if data.get("version") is not None:
@@ -50,11 +50,13 @@ def deserialize_json(data: dict) -> CapabilitySummary:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     return out

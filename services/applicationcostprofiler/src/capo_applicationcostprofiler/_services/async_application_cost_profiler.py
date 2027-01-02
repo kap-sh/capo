@@ -137,7 +137,7 @@ class AsyncApplicationCostProfilerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -208,7 +208,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReportDefinition")
         )
         input_: capo_applicationcostprofiler.types.delete_report_definition_request.DeleteReportDefinitionRequest = {
@@ -257,7 +257,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReportDefinition")
         )
         input_: capo_applicationcostprofiler.types.get_report_definition_request.GetReportDefinitionRequest = {
@@ -306,7 +306,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportApplicationUsage")
         )
         input_: capo_applicationcostprofiler.types.import_application_usage_request.ImportApplicationUsageRequest = {
@@ -359,7 +359,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportDefinitions")
         )
         input_: capo_applicationcostprofiler.types.list_report_definitions_request.ListReportDefinitionsRequest = {}
@@ -443,7 +443,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutReportDefinition")
         )
         input_: capo_applicationcostprofiler.types.put_report_definition_request.PutReportDefinitionRequest = {
@@ -504,7 +504,7 @@ class AsyncApplicationCostProfilerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReportDefinition")
         )
         input_: capo_applicationcostprofiler.types.update_report_definition_request.UpdateReportDefinitionRequest = {

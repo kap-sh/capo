@@ -59,12 +59,12 @@ class MediaInsightsPipelineConfigurationElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
+def _serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type
 
     out["Type"] = (
-        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type._serialize_json(
             value["type"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration
 
         out["AmazonTranscribeCallAnalyticsProcessorConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration._serialize_json(
                 value["amazon_transcribe_call_analytics_processor_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration
 
         out["AmazonTranscribeProcessorConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration._serialize_json(
                 value["amazon_transcribe_processor_configuration"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration
 
         out["KinesisDataStreamSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration._serialize_json(
                 value["kinesis_data_stream_sink_configuration"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration
 
         out["S3RecordingSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration._serialize_json(
                 value["s3_recording_sink_configuration"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration
 
         out["VoiceAnalyticsProcessorConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration._serialize_json(
                 value["voice_analytics_processor_configuration"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration
 
         out["LambdaFunctionSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration._serialize_json(
                 value["lambda_function_sink_configuration"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration
 
         out["SqsQueueSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration._serialize_json(
                 value["sqs_queue_sink_configuration"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration
 
         out["SnsTopicSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration._serialize_json(
                 value["sns_topic_sink_configuration"]
             )
         )
@@ -136,20 +136,20 @@ def serialize_json(value: MediaInsightsPipelineConfigurationElement) -> dict:
         import capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration
 
         out["VoiceEnhancementSinkConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration._serialize_json(
                 value["voice_enhancement_sink_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
+def _deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
     out: MediaInsightsPipelineConfigurationElement = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type
 
         out["type"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration
 
         out["amazon_transcribe_call_analytics_processor_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.amazon_transcribe_call_analytics_processor_configuration._deserialize_json(
                 data["AmazonTranscribeCallAnalyticsProcessorConfiguration"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration
 
         out["amazon_transcribe_processor_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.amazon_transcribe_processor_configuration._deserialize_json(
                 data["AmazonTranscribeProcessorConfiguration"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration
 
         out["kinesis_data_stream_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration._deserialize_json(
                 data["KinesisDataStreamSinkConfiguration"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration
 
         out["s3_recording_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration._deserialize_json(
                 data["S3RecordingSinkConfiguration"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration
 
         out["voice_analytics_processor_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_analytics_processor_configuration._deserialize_json(
                 data["VoiceAnalyticsProcessorConfiguration"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration
 
         out["lambda_function_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration._deserialize_json(
                 data["LambdaFunctionSinkConfiguration"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration
 
         out["sqs_queue_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration._deserialize_json(
                 data["SqsQueueSinkConfiguration"]
             )
         )
@@ -220,7 +220,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration
 
         out["sns_topic_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration._deserialize_json(
                 data["SnsTopicSinkConfiguration"]
             )
         )
@@ -228,14 +228,14 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationElement:
         import capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration
 
         out["voice_enhancement_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.voice_enhancement_sink_configuration._deserialize_json(
                 data["VoiceEnhancementSinkConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: MediaInsightsPipelineConfigurationElement,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -243,7 +243,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration
 
         out["kinesis_data_stream_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.kinesis_data_stream_sink_configuration._redact_sensitive(
                 value["kinesis_data_stream_sink_configuration"]
             )
         )
@@ -251,7 +251,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration
 
         out["s3_recording_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_configuration._redact_sensitive(
                 value["s3_recording_sink_configuration"]
             )
         )
@@ -259,7 +259,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration
 
         out["lambda_function_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.lambda_function_sink_configuration._redact_sensitive(
                 value["lambda_function_sink_configuration"]
             )
         )
@@ -267,7 +267,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration
 
         out["sqs_queue_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.sqs_queue_sink_configuration._redact_sensitive(
                 value["sqs_queue_sink_configuration"]
             )
         )
@@ -275,7 +275,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration
 
         out["sns_topic_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.sns_topic_sink_configuration._redact_sensitive(
                 value["sns_topic_sink_configuration"]
             )
         )

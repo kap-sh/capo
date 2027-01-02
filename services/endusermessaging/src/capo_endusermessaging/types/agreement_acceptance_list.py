@@ -11,7 +11,7 @@ AgreementAcceptanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgreementAcceptanceList:
+def _deserialize_json(data: list) -> AgreementAcceptanceList:
     import capo_endusermessaging.types.agreement_acceptance
 
     out: AgreementAcceptanceList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AgreementAcceptanceList:
         if item is None:
             continue
         out.append(
-            capo_endusermessaging.types.agreement_acceptance.deserialize_json(item)
+            capo_endusermessaging.types.agreement_acceptance._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AgreementAcceptanceList) -> list[Any]:
+def _redact_sensitive(value: AgreementAcceptanceList) -> list[Any]:
     import capo_endusermessaging.types.agreement_acceptance
 
     return [
-        capo_endusermessaging.types.agreement_acceptance.redact_sensitive(item)
+        capo_endusermessaging.types.agreement_acceptance._redact_sensitive(item)
         for item in value
     ]

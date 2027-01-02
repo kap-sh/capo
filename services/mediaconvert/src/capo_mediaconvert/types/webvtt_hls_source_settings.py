@@ -21,7 +21,7 @@ class WebvttHlsSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebvttHlsSourceSettings) -> dict:
+def _serialize_json(value: WebvttHlsSourceSettings) -> dict:
     out: dict = {}
     if "rendition_group_id" in value:
         out["renditionGroupId"] = value["rendition_group_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: WebvttHlsSourceSettings) -> dict:
         import capo_mediaconvert.types.language_code
 
         out["renditionLanguageCode"] = (
-            capo_mediaconvert.types.language_code.serialize_json(
+            capo_mediaconvert.types.language_code._serialize_json(
                 value["rendition_language_code"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: WebvttHlsSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebvttHlsSourceSettings:
+def _deserialize_json(data: dict) -> WebvttHlsSourceSettings:
     out: WebvttHlsSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("renditionGroupId") is not None:
         out["rendition_group_id"] = data["renditionGroupId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> WebvttHlsSourceSettings:
         import capo_mediaconvert.types.language_code
 
         out["rendition_language_code"] = (
-            capo_mediaconvert.types.language_code.deserialize_json(
+            capo_mediaconvert.types.language_code._deserialize_json(
                 data["renditionLanguageCode"]
             )
         )

@@ -21,14 +21,14 @@ class DescribeSecondaryInterfacesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSecondaryInterfacesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSecondaryInterfacesResult:
     out: DescribeSecondaryInterfacesResult = {}  # type: ignore[typeddict-item]
     child_secondary_interfaces = el.find("secondaryInterfaceSet")
     if child_secondary_interfaces is not None:
         import capo_ec2.types.secondary_interface_list
 
         out["secondary_interfaces"] = (
-            capo_ec2.types.secondary_interface_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_list._deserialize_ec2_query(
                 child_secondary_interfaces
             )
         )

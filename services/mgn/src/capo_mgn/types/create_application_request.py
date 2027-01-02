@@ -25,7 +25,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -33,13 +33,13 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
 
 
-def redact_sensitive(value: CreateApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

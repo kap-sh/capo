@@ -21,13 +21,13 @@ class RegisteredDomainDelegationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisteredDomainDelegationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RegisteredDomainDelegationInfo:
     out: RegisteredDomainDelegationInfo = {}  # type: ignore[typeddict-item]
     if data.get("nameServersUpdateState") is not None:
         import capo_lightsail.types.name_servers_update_state
 
         out["name_servers_update_state"] = (
-            capo_lightsail.types.name_servers_update_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.name_servers_update_state._deserialize_aws_json_1_1(
                 data["nameServersUpdateState"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegisteredDomainDelegationInfo:
         import capo_lightsail.types.r53_hosted_zone_deletion_state
 
         out["r53_hosted_zone_deletion_state"] = (
-            capo_lightsail.types.r53_hosted_zone_deletion_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.r53_hosted_zone_deletion_state._deserialize_aws_json_1_1(
                 data["r53HostedZoneDeletionState"]
             )
         )

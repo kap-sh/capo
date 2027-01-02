@@ -22,14 +22,14 @@ class ProductAttributeValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductAttributeValues) -> dict:
+def _serialize_aws_json_1_1(value: ProductAttributeValues) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "values" in value:
         import capo_cost_explorer.types.product_attribute_value_list
 
         out["Values"] = (
-            capo_cost_explorer.types.product_attribute_value_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.product_attribute_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: ProductAttributeValues) -> dict:
         import capo_cost_explorer.types.match_options
 
         out["MatchOptions"] = (
-            capo_cost_explorer.types.match_options.serialize_aws_json_1_1(
+            capo_cost_explorer.types.match_options._serialize_aws_json_1_1(
                 value["match_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductAttributeValues:
+def _deserialize_aws_json_1_1(data: dict) -> ProductAttributeValues:
     out: ProductAttributeValues = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductAttributeValues:
         import capo_cost_explorer.types.product_attribute_value_list
 
         out["values"] = (
-            capo_cost_explorer.types.product_attribute_value_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.product_attribute_value_list._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductAttributeValues:
         import capo_cost_explorer.types.match_options
 
         out["match_options"] = (
-            capo_cost_explorer.types.match_options.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.match_options._deserialize_aws_json_1_1(
                 data["MatchOptions"]
             )
         )

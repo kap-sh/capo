@@ -32,13 +32,13 @@ class ImageScanFindings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
+def _deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
     out: ImageScanFindings = {}  # type: ignore[typeddict-item]
     if data.get("imageScanCompletedAt") is not None:
         import capo_ecr.types.scan_timestamp
 
         out["image_scan_completed_at"] = (
-            capo_ecr.types.scan_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.scan_timestamp._deserialize_aws_json_1_1(
                 data["imageScanCompletedAt"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
         import capo_ecr.types.vulnerability_source_update_timestamp
 
         out["vulnerability_source_updated_at"] = (
-            capo_ecr.types.vulnerability_source_update_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.vulnerability_source_update_timestamp._deserialize_aws_json_1_1(
                 data["vulnerabilitySourceUpdatedAt"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
         import capo_ecr.types.finding_severity_counts
 
         out["finding_severity_counts"] = (
-            capo_ecr.types.finding_severity_counts.deserialize_aws_json_1_1(
+            capo_ecr.types.finding_severity_counts._deserialize_aws_json_1_1(
                 data["findingSeverityCounts"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
         import capo_ecr.types.image_scan_finding_list
 
         out["findings"] = (
-            capo_ecr.types.image_scan_finding_list.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scan_finding_list._deserialize_aws_json_1_1(
                 data["findings"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
         import capo_ecr.types.enhanced_image_scan_finding_list
 
         out["enhanced_findings"] = (
-            capo_ecr.types.enhanced_image_scan_finding_list.deserialize_aws_json_1_1(
+            capo_ecr.types.enhanced_image_scan_finding_list._deserialize_aws_json_1_1(
                 data["enhancedFindings"]
             )
         )

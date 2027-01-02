@@ -24,21 +24,21 @@ class DeleteOrganizationEnrollmentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: DeleteOrganizationEnrollmentConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.organization_target
 
     out["target"] = (
-        capo_compute_optimizer_automation.types.organization_target.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.organization_target._serialize_aws_json_1_0(
             value["target"]
         )
     )
     import capo_compute_optimizer_automation.types.organization_enrollment_configuration_types
 
     out["configurationTypes"] = (
-        capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.organization_enrollment_configuration_types._serialize_aws_json_1_0(
             value["configuration_types"]
         )
     )
@@ -48,19 +48,19 @@ def serialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOrganizationEnrollmentConfigurationRequest) -> dict:
+def _serialize_cbor(value: DeleteOrganizationEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.organization_target
 
     out["target"] = (
-        capo_compute_optimizer_automation.types.organization_target.serialize_cbor(
+        capo_compute_optimizer_automation.types.organization_target._serialize_cbor(
             value["target"]
         )
     )
     import capo_compute_optimizer_automation.types.organization_enrollment_configuration_types
 
     out["configurationTypes"] = (
-        capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.serialize_cbor(
+        capo_compute_optimizer_automation.types.organization_enrollment_configuration_types._serialize_cbor(
             value["configuration_types"]
         )
     )

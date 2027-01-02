@@ -26,7 +26,7 @@ class WiFiSimpleSetupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WiFiSimpleSetupConfiguration) -> dict:
+def _serialize_json(value: WiFiSimpleSetupConfiguration) -> dict:
     out: dict = {}
     if "enable_as_provisioner" in value:
         out["EnableAsProvisioner"] = value["enable_as_provisioner"]
@@ -37,7 +37,7 @@ def serialize_json(value: WiFiSimpleSetupConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WiFiSimpleSetupConfiguration:
+def _deserialize_json(data: dict) -> WiFiSimpleSetupConfiguration:
     out: WiFiSimpleSetupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableAsProvisioner") is not None:
         out["enable_as_provisioner"] = data["EnableAsProvisioner"]

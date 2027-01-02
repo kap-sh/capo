@@ -53,12 +53,12 @@ class InventoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
     out: InventoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RegionalScope") is not None:
         import capo_acm.types.regional_scope
 
-        out["regional_scope"] = capo_acm.types.regional_scope.deserialize_aws_json_1_1(
+        out["regional_scope"] = capo_acm.types.regional_scope._deserialize_aws_json_1_1(
             data["RegionalScope"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
     if data.get("AccountScope") is not None:
         import capo_acm.types.account_scope
 
-        out["account_scope"] = capo_acm.types.account_scope.deserialize_aws_json_1_1(
+        out["account_scope"] = capo_acm.types.account_scope._deserialize_aws_json_1_1(
             data["AccountScope"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
     if data.get("Status") is not None:
         import capo_acm.types.inventory_status
 
-        out["status"] = capo_acm.types.inventory_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.inventory_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.provisioning_status
 
         out["provisioning_status"] = (
-            capo_acm.types.provisioning_status.deserialize_aws_json_1_1(
+            capo_acm.types.provisioning_status._deserialize_aws_json_1_1(
                 data["ProvisioningStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.provisioning_status_reason
 
         out["provisioning_status_reason"] = (
-            capo_acm.types.provisioning_status_reason.deserialize_aws_json_1_1(
+            capo_acm.types.provisioning_status_reason._deserialize_aws_json_1_1(
                 data["ProvisioningStatusReason"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.lifecycle_management_configuration
 
         out["lifecycle_management"] = (
-            capo_acm.types.lifecycle_management_configuration.deserialize_aws_json_1_1(
+            capo_acm.types.lifecycle_management_configuration._deserialize_aws_json_1_1(
                 data["LifecycleManagement"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.inventory_expiry_notification
 
         out["expiry_notification"] = (
-            capo_acm.types.inventory_expiry_notification.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_expiry_notification._deserialize_aws_json_1_1(
                 data["ExpiryNotification"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.inventory_notification_delivery_status
 
         out["last_delivery_status"] = (
-            capo_acm.types.inventory_notification_delivery_status.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_delivery_status._deserialize_aws_json_1_1(
                 data["LastDeliveryStatus"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryConfiguration:
         import capo_acm.types.inventory_tier_configuration
 
         out["inventory_tier_configuration"] = (
-            capo_acm.types.inventory_tier_configuration.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_tier_configuration._deserialize_aws_json_1_1(
                 data["InventoryTierConfiguration"]
             )
         )

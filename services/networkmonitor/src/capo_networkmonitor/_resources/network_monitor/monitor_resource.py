@@ -94,7 +94,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_networkmonitor.types.create_monitor_input.CreateMonitorInput = {
@@ -152,7 +152,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_networkmonitor.types.get_monitor_input.GetMonitorInput = {
@@ -204,7 +204,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_networkmonitor.types.update_monitor_input.UpdateMonitorInput = {
@@ -254,7 +254,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_networkmonitor.types.delete_monitor_input.DeleteMonitorInput = {
@@ -310,7 +310,7 @@ class MonitorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_networkmonitor.types.list_monitors_input.ListMonitorsInput = {}
@@ -382,7 +382,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_networkmonitor.types.create_monitor_input.CreateMonitorInput = {
@@ -441,7 +441,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_networkmonitor.types.get_monitor_input.GetMonitorInput = {
@@ -494,7 +494,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_networkmonitor.types.update_monitor_input.UpdateMonitorInput = {
@@ -545,7 +545,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_networkmonitor.types.delete_monitor_input.DeleteMonitorInput = {
@@ -602,7 +602,7 @@ class AsyncMonitorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_networkmonitor.types.list_monitors_input.ListMonitorsInput = {}

@@ -21,13 +21,13 @@ class InstanceNetworking(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceNetworking:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceNetworking:
     out: InstanceNetworking = {}  # type: ignore[typeddict-item]
     if data.get("monthlyTransfer") is not None:
         import capo_lightsail.types.monthly_transfer
 
         out["monthly_transfer"] = (
-            capo_lightsail.types.monthly_transfer.deserialize_aws_json_1_1(
+            capo_lightsail.types.monthly_transfer._deserialize_aws_json_1_1(
                 data["monthlyTransfer"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceNetworking:
         import capo_lightsail.types.instance_port_info_list
 
         out["ports"] = (
-            capo_lightsail.types.instance_port_info_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_port_info_list._deserialize_aws_json_1_1(
                 data["ports"]
             )
         )

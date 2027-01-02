@@ -20,7 +20,7 @@ class PendingChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PendingChange:
+def _deserialize_json(data: dict) -> PendingChange:
     out: PendingChange = {}  # type: ignore[typeddict-item]
     if data.get("planId") is not None:
         out["plan_id"] = data["planId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> PendingChange:
     if data.get("effectiveAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["effective_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["effective_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["effectiveAt"]
         )
     else:

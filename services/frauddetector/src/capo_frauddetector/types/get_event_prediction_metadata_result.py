@@ -61,7 +61,7 @@ class GetEventPredictionMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
     out: GetEventPredictionMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.list_of_event_variable_summaries
 
         out["event_variables"] = (
-            capo_frauddetector.types.list_of_event_variable_summaries.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_event_variable_summaries._deserialize_aws_json_1_1(
                 data["eventVariables"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.evaluated_rule_list
 
         out["rules"] = (
-            capo_frauddetector.types.evaluated_rule_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.evaluated_rule_list._deserialize_aws_json_1_1(
                 data["rules"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.rule_execution_mode
 
         out["rule_execution_mode"] = (
-            capo_frauddetector.types.rule_execution_mode.deserialize_aws_json_1_1(
+            capo_frauddetector.types.rule_execution_mode._deserialize_aws_json_1_1(
                 data["ruleExecutionMode"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.list_of_strings
 
         out["outcomes"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["outcomes"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.list_of_evaluated_model_versions
 
         out["evaluated_model_versions"] = (
-            capo_frauddetector.types.list_of_evaluated_model_versions.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_evaluated_model_versions._deserialize_aws_json_1_1(
                 data["evaluatedModelVersions"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
         import capo_frauddetector.types.list_of_evaluated_external_models
 
         out["evaluated_external_models"] = (
-            capo_frauddetector.types.list_of_evaluated_external_models.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_evaluated_external_models._deserialize_aws_json_1_1(
                 data["evaluatedExternalModels"]
             )
         )
@@ -132,27 +132,27 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataResult:
     return out
 
 
-def redact_sensitive(value: GetEventPredictionMetadataResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetEventPredictionMetadataResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_variables" in value:
         import capo_frauddetector.types.list_of_event_variable_summaries
 
         out["event_variables"] = (
-            capo_frauddetector.types.list_of_event_variable_summaries.redact_sensitive(
+            capo_frauddetector.types.list_of_event_variable_summaries._redact_sensitive(
                 value["event_variables"]
             )
         )
     if "rules" in value:
         import capo_frauddetector.types.evaluated_rule_list
 
-        out["rules"] = capo_frauddetector.types.evaluated_rule_list.redact_sensitive(
+        out["rules"] = capo_frauddetector.types.evaluated_rule_list._redact_sensitive(
             value["rules"]
         )
     if "evaluated_external_models" in value:
         import capo_frauddetector.types.list_of_evaluated_external_models
 
         out["evaluated_external_models"] = (
-            capo_frauddetector.types.list_of_evaluated_external_models.redact_sensitive(
+            capo_frauddetector.types.list_of_evaluated_external_models._redact_sensitive(
                 value["evaluated_external_models"]
             )
         )

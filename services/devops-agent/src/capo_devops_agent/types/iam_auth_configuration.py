@@ -18,7 +18,7 @@ class IamAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamAuthConfiguration:
+def _deserialize_json(data: dict) -> IamAuthConfiguration:
     out: IamAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("operatorAppRoleArn") is not None:
         out["operator_app_role_arn"] = data["operatorAppRoleArn"]

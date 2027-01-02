@@ -27,7 +27,7 @@ class RootCause(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RootCause:
+def _deserialize_aws_json_1_1(data: dict) -> RootCause:
     out: RootCause = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         out["service"] = data["Service"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RootCause:
         import capo_cost_explorer.types.root_cause_impact
 
         out["impact"] = (
-            capo_cost_explorer.types.root_cause_impact.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.root_cause_impact._deserialize_aws_json_1_1(
                 data["Impact"]
             )
         )

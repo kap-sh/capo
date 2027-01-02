@@ -12,5 +12,5 @@ ScoringErrorCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScoringErrorCode) -> str:
+def _serialize_cbor(value: ScoringErrorCode) -> str:
     return value

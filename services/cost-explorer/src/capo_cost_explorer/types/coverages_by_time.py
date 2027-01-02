@@ -11,7 +11,7 @@ CoveragesByTime: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CoveragesByTime:
+def _deserialize_aws_json_1_1(data: list) -> CoveragesByTime:
     import capo_cost_explorer.types.coverage_by_time
 
     out: CoveragesByTime = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CoveragesByTime:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.coverage_by_time.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.coverage_by_time._deserialize_aws_json_1_1(item)
         )
     return out

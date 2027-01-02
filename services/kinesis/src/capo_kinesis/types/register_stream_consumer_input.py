@@ -23,7 +23,7 @@ class RegisterStreamConsumerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterStreamConsumerInput) -> dict:
+def _serialize_aws_json_1_1(value: RegisterStreamConsumerInput) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     out["ConsumerName"] = value["consumer_name"]
@@ -32,5 +32,5 @@ def serialize_aws_json_1_1(value: RegisterStreamConsumerInput) -> dict:
     if "tags" in value:
         import capo_kinesis.types.tag_map
 
-        out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out

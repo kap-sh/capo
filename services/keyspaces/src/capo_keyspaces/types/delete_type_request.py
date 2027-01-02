@@ -17,7 +17,7 @@ class DeleteTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteTypeRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: DeleteTypeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteTypeRequest) -> dict:
+def _serialize_cbor(value: DeleteTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]

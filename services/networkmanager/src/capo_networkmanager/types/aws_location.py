@@ -17,7 +17,7 @@ class AWSLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSLocation) -> dict:
+def _serialize_json(value: AWSLocation) -> dict:
     out: dict = {}
     if "zone" in value:
         out["Zone"] = value["zone"]
@@ -26,7 +26,7 @@ def serialize_json(value: AWSLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AWSLocation:
+def _deserialize_json(data: dict) -> AWSLocation:
     out: AWSLocation = {}  # type: ignore[typeddict-item]
     if data.get("Zone") is not None:
         out["zone"] = data["Zone"]

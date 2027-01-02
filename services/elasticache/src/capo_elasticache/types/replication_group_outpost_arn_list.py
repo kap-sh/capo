@@ -11,14 +11,16 @@ ReplicationGroupOutpostArnList: TypeAlias = list["capo_elasticache.types.string.
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReplicationGroupOutpostArnList:
+def _deserialize_query(el: Element) -> ReplicationGroupOutpostArnList:
     out: ReplicationGroupOutpostArnList = []
     for child in el.findall("ReplicationGroupOutpostArn"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReplicationGroupOutpostArnList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> ReplicationGroupOutpostArnList:
     out: ReplicationGroupOutpostArnList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

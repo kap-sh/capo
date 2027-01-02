@@ -79,7 +79,7 @@ class InvoiceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
     out: InvoiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types._prelude.timestamp
 
         out["issued_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["IssuedDate"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types._prelude.timestamp
 
         out["due_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DueDate"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.bill_source_account_list
 
         out["bill_source_accounts"] = (
-            capo_invoicing.types.bill_source_account_list.deserialize_aws_json_1_0(
+            capo_invoicing.types.bill_source_account_list._deserialize_aws_json_1_0(
                 data["BillSourceAccounts"]
             )
         )
@@ -115,21 +115,21 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.receiver_role
 
         out["receiver_role"] = (
-            capo_invoicing.types.receiver_role.deserialize_aws_json_1_0(
+            capo_invoicing.types.receiver_role._deserialize_aws_json_1_0(
                 data["ReceiverRole"]
             )
         )
     if data.get("Entity") is not None:
         import capo_invoicing.types.entity
 
-        out["entity"] = capo_invoicing.types.entity.deserialize_aws_json_1_0(
+        out["entity"] = capo_invoicing.types.entity._deserialize_aws_json_1_0(
             data["Entity"]
         )
     if data.get("BillingPeriod") is not None:
         import capo_invoicing.types.billing_period
 
         out["billing_period"] = (
-            capo_invoicing.types.billing_period.deserialize_aws_json_1_0(
+            capo_invoicing.types.billing_period._deserialize_aws_json_1_0(
                 data["BillingPeriod"]
             )
         )
@@ -137,21 +137,21 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.invoice_frequency
 
         out["invoice_frequency"] = (
-            capo_invoicing.types.invoice_frequency.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_frequency._deserialize_aws_json_1_0(
                 data["InvoiceFrequency"]
             )
         )
     if data.get("BillType") is not None:
         import capo_invoicing.types.bill_type
 
-        out["bill_type"] = capo_invoicing.types.bill_type.deserialize_aws_json_1_0(
+        out["bill_type"] = capo_invoicing.types.bill_type._deserialize_aws_json_1_0(
             data["BillType"]
         )
     if data.get("InvoiceType") is not None:
         import capo_invoicing.types.invoice_type
 
         out["invoice_type"] = (
-            capo_invoicing.types.invoice_type.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_type._deserialize_aws_json_1_0(
                 data["InvoiceType"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.einvoice_delivery_status
 
         out["einvoice_delivery_status"] = (
-            capo_invoicing.types.einvoice_delivery_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_status._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryStatus"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.tax_authority_status
 
         out["tax_authority_status"] = (
-            capo_invoicing.types.tax_authority_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.tax_authority_status._deserialize_aws_json_1_0(
                 data["TaxAuthorityStatus"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.invoice_currency_amount
 
         out["base_currency_amount"] = (
-            capo_invoicing.types.invoice_currency_amount.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_currency_amount._deserialize_aws_json_1_0(
                 data["BaseCurrencyAmount"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.invoice_currency_amount
 
         out["tax_currency_amount"] = (
-            capo_invoicing.types.invoice_currency_amount.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_currency_amount._deserialize_aws_json_1_0(
                 data["TaxCurrencyAmount"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceSummary:
         import capo_invoicing.types.invoice_currency_amount
 
         out["payment_currency_amount"] = (
-            capo_invoicing.types.invoice_currency_amount.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_currency_amount._deserialize_aws_json_1_0(
                 data["PaymentCurrencyAmount"]
             )
         )

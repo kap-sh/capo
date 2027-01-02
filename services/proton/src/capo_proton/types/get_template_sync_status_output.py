@@ -23,13 +23,13 @@ class GetTemplateSyncStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTemplateSyncStatusOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetTemplateSyncStatusOutput:
     out: GetTemplateSyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("latestSync") is not None:
         import capo_proton.types.resource_sync_attempt
 
         out["latest_sync"] = (
-            capo_proton.types.resource_sync_attempt.deserialize_aws_json_1_0(
+            capo_proton.types.resource_sync_attempt._deserialize_aws_json_1_0(
                 data["latestSync"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetTemplateSyncStatusOutput:
         import capo_proton.types.resource_sync_attempt
 
         out["latest_successful_sync"] = (
-            capo_proton.types.resource_sync_attempt.deserialize_aws_json_1_0(
+            capo_proton.types.resource_sync_attempt._deserialize_aws_json_1_0(
                 data["latestSuccessfulSync"]
             )
         )
     if data.get("desiredState") is not None:
         import capo_proton.types.revision
 
-        out["desired_state"] = capo_proton.types.revision.deserialize_aws_json_1_0(
+        out["desired_state"] = capo_proton.types.revision._deserialize_aws_json_1_0(
             data["desiredState"]
         )
     return out

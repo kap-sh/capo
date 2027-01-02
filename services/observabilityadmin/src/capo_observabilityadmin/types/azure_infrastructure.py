@@ -26,7 +26,7 @@ class AzureInfrastructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureInfrastructure) -> dict:
+def _serialize_json(value: AzureInfrastructure) -> dict:
     out: dict = {}
     if "subscription_id" in value:
         out["SubscriptionId"] = value["subscription_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: AzureInfrastructure) -> dict:
         import capo_observabilityadmin.types.azure_event_hub_configuration_list
 
         out["EventHubs"] = (
-            capo_observabilityadmin.types.azure_event_hub_configuration_list.serialize_json(
+            capo_observabilityadmin.types.azure_event_hub_configuration_list._serialize_json(
                 value["event_hubs"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: AzureInfrastructure) -> dict:
         import capo_observabilityadmin.types.azure_flow_logs_infrastructure
 
         out["FlowLogs"] = (
-            capo_observabilityadmin.types.azure_flow_logs_infrastructure.serialize_json(
+            capo_observabilityadmin.types.azure_flow_logs_infrastructure._serialize_json(
                 value["flow_logs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AzureInfrastructure:
+def _deserialize_json(data: dict) -> AzureInfrastructure:
     out: AzureInfrastructure = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionId") is not None:
         out["subscription_id"] = data["SubscriptionId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AzureInfrastructure:
         import capo_observabilityadmin.types.azure_event_hub_configuration_list
 
         out["event_hubs"] = (
-            capo_observabilityadmin.types.azure_event_hub_configuration_list.deserialize_json(
+            capo_observabilityadmin.types.azure_event_hub_configuration_list._deserialize_json(
                 data["EventHubs"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AzureInfrastructure:
         import capo_observabilityadmin.types.azure_flow_logs_infrastructure
 
         out["flow_logs"] = (
-            capo_observabilityadmin.types.azure_flow_logs_infrastructure.deserialize_json(
+            capo_observabilityadmin.types.azure_flow_logs_infrastructure._deserialize_json(
                 data["FlowLogs"]
             )
         )

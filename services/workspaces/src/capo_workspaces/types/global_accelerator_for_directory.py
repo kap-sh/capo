@@ -19,12 +19,12 @@ class GlobalAcceleratorForDirectory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalAcceleratorForDirectory) -> dict:
+def _serialize_aws_json_1_1(value: GlobalAcceleratorForDirectory) -> dict:
     out: dict = {}
     import capo_workspaces.types.aga_mode_for_directory_enum
 
     out["Mode"] = (
-        capo_workspaces.types.aga_mode_for_directory_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.aga_mode_for_directory_enum._serialize_aws_json_1_1(
             value["mode"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: GlobalAcceleratorForDirectory) -> dict:
         import capo_workspaces.types.aga_preferred_protocol_for_directory
 
         out["PreferredProtocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_directory.serialize_aws_json_1_1(
+            capo_workspaces.types.aga_preferred_protocol_for_directory._serialize_aws_json_1_1(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForDirectory:
+def _deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForDirectory:
     out: GlobalAcceleratorForDirectory = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_workspaces.types.aga_mode_for_directory_enum
 
         out["mode"] = (
-            capo_workspaces.types.aga_mode_for_directory_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.aga_mode_for_directory_enum._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForDirectory:
         import capo_workspaces.types.aga_preferred_protocol_for_directory
 
         out["preferred_protocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_directory.deserialize_aws_json_1_1(
+            capo_workspaces.types.aga_preferred_protocol_for_directory._deserialize_aws_json_1_1(
                 data["PreferredProtocol"]
             )
         )
@@ -68,31 +68,31 @@ def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForDirectory:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GlobalAcceleratorForDirectory) -> dict:
+def _serialize_cbor(value: GlobalAcceleratorForDirectory) -> dict:
     out: dict = {}
     import capo_workspaces.types.aga_mode_for_directory_enum
 
-    out["Mode"] = capo_workspaces.types.aga_mode_for_directory_enum.serialize_cbor(
+    out["Mode"] = capo_workspaces.types.aga_mode_for_directory_enum._serialize_cbor(
         value["mode"]
     )
     if "preferred_protocol" in value:
         import capo_workspaces.types.aga_preferred_protocol_for_directory
 
         out["PreferredProtocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_directory.serialize_cbor(
+            capo_workspaces.types.aga_preferred_protocol_for_directory._serialize_cbor(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GlobalAcceleratorForDirectory:
+def _deserialize_cbor(data: dict) -> GlobalAcceleratorForDirectory:
     out: GlobalAcceleratorForDirectory = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_workspaces.types.aga_mode_for_directory_enum
 
         out["mode"] = (
-            capo_workspaces.types.aga_mode_for_directory_enum.deserialize_cbor(
+            capo_workspaces.types.aga_mode_for_directory_enum._deserialize_cbor(
                 data["Mode"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> GlobalAcceleratorForDirectory:
         import capo_workspaces.types.aga_preferred_protocol_for_directory
 
         out["preferred_protocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_directory.deserialize_cbor(
+            capo_workspaces.types.aga_preferred_protocol_for_directory._deserialize_cbor(
                 data["PreferredProtocol"]
             )
         )

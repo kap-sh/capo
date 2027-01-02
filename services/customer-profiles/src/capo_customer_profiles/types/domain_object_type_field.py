@@ -22,26 +22,26 @@ class DomainObjectTypeField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainObjectTypeField) -> dict:
+def _serialize_json(value: DomainObjectTypeField) -> dict:
     out: dict = {}
     out["Source"] = value["source"]
     out["Target"] = value["target"]
     if "content_type" in value:
         import capo_customer_profiles.types.content_type
 
-        out["ContentType"] = capo_customer_profiles.types.content_type.serialize_json(
+        out["ContentType"] = capo_customer_profiles.types.content_type._serialize_json(
             value["content_type"]
         )
     if "feature_type" in value:
         import capo_customer_profiles.types.feature_type
 
-        out["FeatureType"] = capo_customer_profiles.types.feature_type.serialize_json(
+        out["FeatureType"] = capo_customer_profiles.types.feature_type._serialize_json(
             value["feature_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainObjectTypeField:
+def _deserialize_json(data: dict) -> DomainObjectTypeField:
     out: DomainObjectTypeField = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DomainObjectTypeField:
         import capo_customer_profiles.types.content_type
 
         out["content_type"] = (
-            capo_customer_profiles.types.content_type.deserialize_json(
+            capo_customer_profiles.types.content_type._deserialize_json(
                 data["ContentType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DomainObjectTypeField:
         import capo_customer_profiles.types.feature_type
 
         out["feature_type"] = (
-            capo_customer_profiles.types.feature_type.deserialize_json(
+            capo_customer_profiles.types.feature_type._deserialize_json(
                 data["FeatureType"]
             )
         )

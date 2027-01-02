@@ -11,7 +11,7 @@ HelmOperatingSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HelmOperatingSystemList:
+def _deserialize_json(data: list) -> HelmOperatingSystemList:
     import capo_marketplace_discovery.types.helm_operating_system
 
     out: HelmOperatingSystemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> HelmOperatingSystemList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.helm_operating_system.deserialize_json(
+            capo_marketplace_discovery.types.helm_operating_system._deserialize_json(
                 item
             )
         )

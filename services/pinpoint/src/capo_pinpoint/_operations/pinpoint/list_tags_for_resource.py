@@ -39,7 +39,7 @@ def handle_response(
     payload = response.read()
     out: capo_pinpoint.types.list_tags_for_resource_response.ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["tags_model"] = capo_pinpoint.types.tags_model.deserialize_json(
+        out["tags_model"] = capo_pinpoint.types.tags_model._deserialize_json(
             json.loads(payload)
         )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_pinpoint.types.list_tags_for_resource_response.ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["tags_model"] = capo_pinpoint.types.tags_model.deserialize_json(
+        out["tags_model"] = capo_pinpoint.types.tags_model._deserialize_json(
             json.loads(payload)
         )
     return out

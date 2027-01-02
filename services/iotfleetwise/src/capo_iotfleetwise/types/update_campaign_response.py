@@ -20,7 +20,7 @@ class UpdateCampaignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateCampaignResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateCampaignResponse:
     out: UpdateCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateCampaignResponse:
         import capo_iotfleetwise.types.campaign_status
 
         out["status"] = (
-            capo_iotfleetwise.types.campaign_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.campaign_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

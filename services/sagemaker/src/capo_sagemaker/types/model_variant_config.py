@@ -24,7 +24,7 @@ class ModelVariantConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelVariantConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelVariantConfig) -> dict:
     out: dict = {}
     if "model_name" in value:
         out["ModelName"] = value["model_name"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ModelVariantConfig) -> dict:
         import capo_sagemaker.types.model_infrastructure_config
 
         out["InfrastructureConfig"] = (
-            capo_sagemaker.types.model_infrastructure_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_infrastructure_config._serialize_aws_json_1_1(
                 value["infrastructure_config"]
             )
         )

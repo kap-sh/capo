@@ -17,17 +17,17 @@ class GrantStatusFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GrantStatusFilter) -> dict:
+def _serialize_aws_json_1_0(value: GrantStatusFilter) -> dict:
     out: dict = {}
     import capo_coda.types.filter_comparison
 
-    out["Comparison"] = capo_coda.types.filter_comparison.serialize_aws_json_1_0(
+    out["Comparison"] = capo_coda.types.filter_comparison._serialize_aws_json_1_0(
         value["comparison"]
     )
     if "value" in value:
         import capo_coda.types.grant_status
 
-        out["Value"] = capo_coda.types.grant_status.serialize_aws_json_1_0(
+        out["Value"] = capo_coda.types.grant_status._serialize_aws_json_1_0(
             value["value"]
         )
     return out

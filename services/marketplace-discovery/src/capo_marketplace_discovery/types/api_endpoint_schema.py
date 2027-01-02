@@ -17,13 +17,13 @@ class ApiEndpointSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiEndpointSchema:
+def _deserialize_json(data: dict) -> ApiEndpointSchema:
     out: ApiEndpointSchema = {}  # type: ignore[typeddict-item]
     if data.get("endpointSchemaType") is not None:
         import capo_marketplace_discovery.types.api_endpoint_schema_type
 
         out["endpoint_schema_type"] = (
-            capo_marketplace_discovery.types.api_endpoint_schema_type.deserialize_json(
+            capo_marketplace_discovery.types.api_endpoint_schema_type._deserialize_json(
                 data["endpointSchemaType"]
             )
         )

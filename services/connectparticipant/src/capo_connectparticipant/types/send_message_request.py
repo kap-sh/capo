@@ -23,7 +23,7 @@ class SendMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageRequest) -> dict:
+def _serialize_json(value: SendMessageRequest) -> dict:
     out: dict = {}
     out["ContentType"] = value["content_type"]
     out["Content"] = value["content"]

@@ -17,14 +17,14 @@ class GeoMatchParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoMatchParams) -> dict:
+def _serialize_json(value: GeoMatchParams) -> dict:
     out: dict = {}
     out["Country"] = value["country"]
     out["AreaCode"] = value["area_code"]
     return out
 
 
-def deserialize_json(data: dict) -> GeoMatchParams:
+def _deserialize_json(data: dict) -> GeoMatchParams:
     out: GeoMatchParams = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]

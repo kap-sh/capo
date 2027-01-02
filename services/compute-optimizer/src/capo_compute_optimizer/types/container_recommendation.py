@@ -24,7 +24,7 @@ class ContainerRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContainerRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> ContainerRecommendation:
     out: ContainerRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
         out["container_name"] = data["containerName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerRecommendation:
         import capo_compute_optimizer.types.memory_size_configuration
 
         out["memory_size_configuration"] = (
-            capo_compute_optimizer.types.memory_size_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.memory_size_configuration._deserialize_aws_json_1_0(
                 data["memorySizeConfiguration"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerRecommendation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerRecommendation:
+def _deserialize_cbor(data: dict) -> ContainerRecommendation:
     out: ContainerRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
         out["container_name"] = data["containerName"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> ContainerRecommendation:
         import capo_compute_optimizer.types.memory_size_configuration
 
         out["memory_size_configuration"] = (
-            capo_compute_optimizer.types.memory_size_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.memory_size_configuration._deserialize_cbor(
                 data["memorySizeConfiguration"]
             )
         )

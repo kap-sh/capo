@@ -24,14 +24,14 @@ class PutDataExportConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDataExportConfigurationInput) -> dict:
+def _serialize_json(value: PutDataExportConfigurationInput) -> dict:
     out: dict = {}
     out["enableExport"] = value["enable_export"]
     if "encryption_configuration" in value:
         import capo_datazone.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_datazone.types.encryption_configuration.serialize_json(
+            capo_datazone.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )

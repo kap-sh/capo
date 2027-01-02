@@ -52,7 +52,7 @@ class ModifyDataMigrationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
     out: dict = {}
     out["DataMigrationIdentifier"] = value["data_migration_identifier"]
     if "data_migration_name" in value:
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.migration_type_value
 
         out["DataMigrationType"] = (
-            capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
                 value["data_migration_type"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.source_data_settings
 
         out["SourceDataSettings"] = (
-            capo_database_migration_service.types.source_data_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.source_data_settings._serialize_aws_json_1_1(
                 value["source_data_settings"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.target_data_settings
 
         out["TargetDataSettings"] = (
-            capo_database_migration_service.types.target_data_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.target_data_settings._serialize_aws_json_1_1(
                 value["target_data_settings"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
     return out
 
 
-def redact_sensitive(value: ModifyDataMigrationMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyDataMigrationMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "selection_rules" in value:
         out["selection_rules"] = "*** Sensitive Data Redacted ***"

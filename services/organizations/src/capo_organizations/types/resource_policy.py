@@ -21,13 +21,13 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicySummary") is not None:
         import capo_organizations.types.resource_policy_summary
 
         out["resource_policy_summary"] = (
-            capo_organizations.types.resource_policy_summary.deserialize_aws_json_1_1(
+            capo_organizations.types.resource_policy_summary._deserialize_aws_json_1_1(
                 data["ResourcePolicySummary"]
             )
         )

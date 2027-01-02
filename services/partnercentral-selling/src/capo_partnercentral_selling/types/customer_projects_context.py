@@ -21,13 +21,13 @@ class CustomerProjectsContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerProjectsContext) -> dict:
+def _serialize_aws_json_1_0(value: CustomerProjectsContext) -> dict:
     out: dict = {}
     if "customer" in value:
         import capo_partnercentral_selling.types.engagement_customer
 
         out["Customer"] = (
-            capo_partnercentral_selling.types.engagement_customer.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_customer._serialize_aws_json_1_0(
                 value["customer"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: CustomerProjectsContext) -> dict:
         import capo_partnercentral_selling.types.engagement_customer_project_details
 
         out["Project"] = (
-            capo_partnercentral_selling.types.engagement_customer_project_details.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_customer_project_details._serialize_aws_json_1_0(
                 value["project"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomerProjectsContext:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerProjectsContext:
     out: CustomerProjectsContext = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:
         import capo_partnercentral_selling.types.engagement_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.engagement_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerProjectsContext:
         import capo_partnercentral_selling.types.engagement_customer_project_details
 
         out["project"] = (
-            capo_partnercentral_selling.types.engagement_customer_project_details.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_customer_project_details._deserialize_aws_json_1_0(
                 data["Project"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerProjectsContext) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerProjectsContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.engagement_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.engagement_customer.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: CustomerProjectsContext) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_customer_project_details
 
         out["project"] = (
-            capo_partnercentral_selling.types.engagement_customer_project_details.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_customer_project_details._redact_sensitive(
                 value["project"]
             )
         )

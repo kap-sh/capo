@@ -11,12 +11,12 @@ ConnectorRuntimeSettingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorRuntimeSettingList:
+def _deserialize_json(data: list) -> ConnectorRuntimeSettingList:
     import capo_appflow.types.connector_runtime_setting
 
     out: ConnectorRuntimeSettingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.connector_runtime_setting.deserialize_json(item))
+        out.append(capo_appflow.types.connector_runtime_setting._deserialize_json(item))
     return out

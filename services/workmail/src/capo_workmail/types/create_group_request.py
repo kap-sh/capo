@@ -20,7 +20,7 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["Name"] = value["name"]

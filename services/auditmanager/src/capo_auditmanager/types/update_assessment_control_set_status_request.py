@@ -23,18 +23,18 @@ class UpdateAssessmentControlSetStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentControlSetStatusRequest) -> dict:
+def _serialize_json(value: UpdateAssessmentControlSetStatusRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.control_set_status
 
-    out["status"] = capo_auditmanager.types.control_set_status.serialize_json(
+    out["status"] = capo_auditmanager.types.control_set_status._serialize_json(
         value["status"]
     )
     out["comment"] = value["comment"]
     return out
 
 
-def redact_sensitive(value: UpdateAssessmentControlSetStatusRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAssessmentControlSetStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         out["comment"] = "*** Sensitive Data Redacted ***"

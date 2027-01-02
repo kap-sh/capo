@@ -19,13 +19,13 @@ class ListIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListIdentitiesResponse:
+def _deserialize_query(el: Element) -> ListIdentitiesResponse:
     out: ListIdentitiesResponse = {}  # type: ignore[typeddict-item]
     child_identities = el.find("Identities")
     if child_identities is not None:
         import capo_ses.types.identity_list
 
-        out["identities"] = capo_ses.types.identity_list.deserialize_query(
+        out["identities"] = capo_ses.types.identity_list._deserialize_query(
             child_identities
         )
     else:

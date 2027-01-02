@@ -37,13 +37,13 @@ class BrandProfileAttributeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandProfileAttributeInput) -> dict:
+def _serialize_json(value: BrandProfileAttributeInput) -> dict:
     out: dict = {}
     out["attributeName"] = value["attribute_name"]
     import capo_endusermessaging.types.brand_profile_attribute_type
 
     out["attributeType"] = (
-        capo_endusermessaging.types.brand_profile_attribute_type.serialize_json(
+        capo_endusermessaging.types.brand_profile_attribute_type._serialize_json(
             value["attribute_type"]
         )
     )
@@ -53,7 +53,7 @@ def serialize_json(value: BrandProfileAttributeInput) -> dict:
         import capo_endusermessaging.types.attachment_body
 
         out["attachmentBody"] = (
-            capo_endusermessaging.types.attachment_body.serialize_json(
+            capo_endusermessaging.types.attachment_body._serialize_json(
                 value["attachment_body"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: BrandProfileAttributeInput) -> dict:
     return out
 
 
-def redact_sensitive(value: BrandProfileAttributeInput) -> dict[str, Any]:
+def _redact_sensitive(value: BrandProfileAttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

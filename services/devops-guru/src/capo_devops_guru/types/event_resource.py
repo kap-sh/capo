@@ -20,7 +20,7 @@ class EventResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventResource:
+def _deserialize_json(data: dict) -> EventResource:
     out: EventResource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

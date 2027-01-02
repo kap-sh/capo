@@ -19,7 +19,7 @@ class DescribeMaintenanceWindowExecutionTaskInvocationsResult(TypedDict, closed=
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeMaintenanceWindowExecutionTaskInvocationsResult:
     out: DescribeMaintenanceWindowExecutionTaskInvocationsResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_execution_task_invocation_identity_list
 
         out["window_execution_task_invocation_identities"] = (
-            capo_ssm.types.maintenance_window_execution_task_invocation_identity_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_task_invocation_identity_list._deserialize_aws_json_1_1(
                 data["WindowExecutionTaskInvocationIdentities"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DescribeMaintenanceWindowExecutionTaskInvocationsResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -44,7 +44,7 @@ def redact_sensitive(
         import capo_ssm.types.maintenance_window_execution_task_invocation_identity_list
 
         out["window_execution_task_invocation_identities"] = (
-            capo_ssm.types.maintenance_window_execution_task_invocation_identity_list.redact_sensitive(
+            capo_ssm.types.maintenance_window_execution_task_invocation_identity_list._redact_sensitive(
                 value["window_execution_task_invocation_identities"]
             )
         )

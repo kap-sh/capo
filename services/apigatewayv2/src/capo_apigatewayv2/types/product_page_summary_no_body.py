@@ -31,13 +31,13 @@ class ProductPageSummaryNoBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductPageSummaryNoBody:
+def _deserialize_json(data: dict) -> ProductPageSummaryNoBody:
     out: ProductPageSummaryNoBody = {}  # type: ignore[typeddict-item]
     if data.get("lastModified") is not None:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_modified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastModified"]
             )
         )

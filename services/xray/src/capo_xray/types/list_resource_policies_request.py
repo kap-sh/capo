@@ -16,7 +16,7 @@ class ListResourcePoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcePoliciesRequest) -> dict:
+def _serialize_json(value: ListResourcePoliciesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

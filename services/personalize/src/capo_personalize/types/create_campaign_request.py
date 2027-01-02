@@ -30,7 +30,7 @@ class CreateCampaignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCampaignRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCampaignRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["solutionVersionArn"] = value["solution_version_arn"]
@@ -40,21 +40,21 @@ def serialize_aws_json_1_1(value: CreateCampaignRequest) -> dict:
         import capo_personalize.types.campaign_config
 
         out["campaignConfig"] = (
-            capo_personalize.types.campaign_config.serialize_aws_json_1_1(
+            capo_personalize.types.campaign_config._serialize_aws_json_1_1(
                 value["campaign_config"]
             )
         )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

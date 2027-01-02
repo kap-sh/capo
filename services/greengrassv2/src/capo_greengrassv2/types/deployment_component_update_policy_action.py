@@ -9,9 +9,9 @@ DeploymentComponentUpdatePolicyAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentComponentUpdatePolicyAction) -> str:
+def _serialize_json(value: DeploymentComponentUpdatePolicyAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeploymentComponentUpdatePolicyAction:
+def _deserialize_json(data: str) -> DeploymentComponentUpdatePolicyAction:
     return cast(DeploymentComponentUpdatePolicyAction, data)

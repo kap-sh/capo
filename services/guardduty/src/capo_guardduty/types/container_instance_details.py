@@ -16,7 +16,7 @@ class ContainerInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerInstanceDetails:
+def _deserialize_json(data: dict) -> ContainerInstanceDetails:
     out: ContainerInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("coveredContainerInstances") is not None:
         out["covered_container_instances"] = data["coveredContainerInstances"]

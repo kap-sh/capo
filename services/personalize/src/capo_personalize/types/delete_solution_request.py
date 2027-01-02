@@ -14,7 +14,7 @@ class DeleteSolutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSolutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSolutionRequest) -> dict:
     out: dict = {}
     out["solutionArn"] = value["solution_arn"]
     return out

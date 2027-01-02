@@ -21,21 +21,21 @@ class StreamChannelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamChannelDefinition) -> dict:
+def _serialize_json(value: StreamChannelDefinition) -> dict:
     out: dict = {}
     out["NumberOfChannels"] = value["number_of_channels"]
     if "channel_definitions" in value:
         import capo_chime_sdk_media_pipelines.types.channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_chime_sdk_media_pipelines.types.channel_definitions.serialize_json(
+            capo_chime_sdk_media_pipelines.types.channel_definitions._serialize_json(
                 value["channel_definitions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StreamChannelDefinition:
+def _deserialize_json(data: dict) -> StreamChannelDefinition:
     out: StreamChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfChannels") is not None:
         out["number_of_channels"] = data["NumberOfChannels"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> StreamChannelDefinition:
         import capo_chime_sdk_media_pipelines.types.channel_definitions
 
         out["channel_definitions"] = (
-            capo_chime_sdk_media_pipelines.types.channel_definitions.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.channel_definitions._deserialize_json(
                 data["ChannelDefinitions"]
             )
         )

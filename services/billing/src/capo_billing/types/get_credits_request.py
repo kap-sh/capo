@@ -20,18 +20,18 @@ class GetCreditsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCreditsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetCreditsRequest) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_billing.types._prelude.timestamp
 
-    out["startDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+    out["startDate"] = capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
         value["start_date"]
     )
     if "end_date" in value:
         import capo_billing.types._prelude.timestamp
 
-        out["endDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+        out["endDate"] = capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
             value["end_date"]
         )
     if "payer_account_flag" in value:

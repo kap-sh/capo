@@ -31,13 +31,13 @@ class UnprocessedStatusEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedStatusEvent:
+def _deserialize_json(data: dict) -> UnprocessedStatusEvent:
     out: UnprocessedStatusEvent = {}  # type: ignore[typeddict-item]
     if data.get("InstrumentationType") is not None:
         import capo_application_signals.types.instrumentation_type
 
         out["instrumentation_type"] = (
-            capo_application_signals.types.instrumentation_type.deserialize_json(
+            capo_application_signals.types.instrumentation_type._deserialize_json(
                 data["InstrumentationType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UnprocessedStatusEvent:
         import capo_application_signals.types.dynamic_instrumentation_signal_type
 
         out["signal_type"] = (
-            capo_application_signals.types.dynamic_instrumentation_signal_type.deserialize_json(
+            capo_application_signals.types.dynamic_instrumentation_signal_type._deserialize_json(
                 data["SignalType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> UnprocessedStatusEvent:
         import capo_application_signals.types.instrumentation_configuration_status
 
         out["status"] = (
-            capo_application_signals.types.instrumentation_configuration_status.deserialize_json(
+            capo_application_signals.types.instrumentation_configuration_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UnprocessedStatusEvent:
         import capo_application_signals.types._prelude.timestamp
 
         out["time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["Time"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> UnprocessedStatusEvent:
         import capo_application_signals.types.unprocessed_status_event_failure_reason
 
         out["failed_reason"] = (
-            capo_application_signals.types.unprocessed_status_event_failure_reason.deserialize_json(
+            capo_application_signals.types.unprocessed_status_event_failure_reason._deserialize_json(
                 data["FailedReason"]
             )
         )

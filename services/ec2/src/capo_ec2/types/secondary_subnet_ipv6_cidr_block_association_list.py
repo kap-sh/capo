@@ -13,20 +13,20 @@ SecondarySubnetIpv6CidrBlockAssociationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondarySubnetIpv6CidrBlockAssociationList:
+def _deserialize_ec2_query(el: Element) -> SecondarySubnetIpv6CidrBlockAssociationList:
     import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association
 
     out: SecondarySubnetIpv6CidrBlockAssociationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association.deserialize_ec2_query(
+            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> SecondarySubnetIpv6CidrBlockAssociationList:
     import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: SecondarySubnetIpv6CidrBlockAssociationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association.deserialize_ec2_query(
+            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association._deserialize_ec2_query(
                 child
             )
         )

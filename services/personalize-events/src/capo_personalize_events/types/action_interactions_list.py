@@ -11,21 +11,21 @@ ActionInteractionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionInteractionsList) -> list:
+def _serialize_json(value: ActionInteractionsList) -> list:
     import capo_personalize_events.types.action_interaction
 
     out: list = []
     for item in value:
         out.append(
-            capo_personalize_events.types.action_interaction.serialize_json(item)
+            capo_personalize_events.types.action_interaction._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ActionInteractionsList) -> list[Any]:
+def _redact_sensitive(value: ActionInteractionsList) -> list[Any]:
     import capo_personalize_events.types.action_interaction
 
     return [
-        capo_personalize_events.types.action_interaction.redact_sensitive(item)
+        capo_personalize_events.types.action_interaction._redact_sensitive(item)
         for item in value
     ]

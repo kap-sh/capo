@@ -18,33 +18,33 @@ class AttendeeCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttendeeCapabilities) -> dict:
+def _serialize_json(value: AttendeeCapabilities) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.media_capabilities
 
-    out["Audio"] = capo_chime_sdk_meetings.types.media_capabilities.serialize_json(
+    out["Audio"] = capo_chime_sdk_meetings.types.media_capabilities._serialize_json(
         value["audio"]
     )
     import capo_chime_sdk_meetings.types.media_capabilities
 
-    out["Video"] = capo_chime_sdk_meetings.types.media_capabilities.serialize_json(
+    out["Video"] = capo_chime_sdk_meetings.types.media_capabilities._serialize_json(
         value["video"]
     )
     import capo_chime_sdk_meetings.types.media_capabilities
 
-    out["Content"] = capo_chime_sdk_meetings.types.media_capabilities.serialize_json(
+    out["Content"] = capo_chime_sdk_meetings.types.media_capabilities._serialize_json(
         value["content"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AttendeeCapabilities:
+def _deserialize_json(data: dict) -> AttendeeCapabilities:
     out: AttendeeCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_chime_sdk_meetings.types.media_capabilities
 
         out["audio"] = (
-            capo_chime_sdk_meetings.types.media_capabilities.deserialize_json(
+            capo_chime_sdk_meetings.types.media_capabilities._deserialize_json(
                 data["Audio"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AttendeeCapabilities:
         import capo_chime_sdk_meetings.types.media_capabilities
 
         out["video"] = (
-            capo_chime_sdk_meetings.types.media_capabilities.deserialize_json(
+            capo_chime_sdk_meetings.types.media_capabilities._deserialize_json(
                 data["Video"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AttendeeCapabilities:
         import capo_chime_sdk_meetings.types.media_capabilities
 
         out["content"] = (
-            capo_chime_sdk_meetings.types.media_capabilities.deserialize_json(
+            capo_chime_sdk_meetings.types.media_capabilities._deserialize_json(
                 data["Content"]
             )
         )

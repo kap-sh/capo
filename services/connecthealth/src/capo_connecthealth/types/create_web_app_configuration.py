@@ -13,7 +13,7 @@ class CreateWebAppConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebAppConfiguration) -> dict:
+def _serialize_json(value: CreateWebAppConfiguration) -> dict:
     out: dict = {}
     out["ehrRole"] = value["ehr_role"]
     out["idcInstanceId"] = value["idc_instance_id"]

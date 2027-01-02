@@ -315,7 +315,7 @@ class DataSyncClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DataSyncClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -399,7 +399,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTaskExecution")
         )
         input_: capo_datasync.types.cancel_task_execution_request.CancelTaskExecutionRequest = {
@@ -472,7 +472,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgent")
         )
         input_: capo_datasync.types.create_agent_request.CreateAgentRequest = {
@@ -576,13 +576,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.create_location_azure_blob_request
 
-            return (
-                capo_datasync.types.create_location_azure_blob_request.redact_sensitive(
-                    input_
-                )
+            return capo_datasync.types.create_location_azure_blob_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationAzureBlob", redact_input=_redact_input),
         )
@@ -679,7 +677,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocationEfs")
         )
         input_: capo_datasync.types.create_location_efs_request.CreateLocationEfsRequest = {
@@ -755,7 +753,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocationFsxLustre")
         )
         input_: capo_datasync.types.create_location_fsx_lustre_request.CreateLocationFsxLustreRequest = {
@@ -832,12 +830,12 @@ class DataSyncClient:
             import capo_datasync.types.create_location_fsx_ontap_request
 
             return (
-                capo_datasync.types.create_location_fsx_ontap_request.redact_sensitive(
+                capo_datasync.types.create_location_fsx_ontap_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationFsxOntap", redact_input=_redact_input),
         )
@@ -916,11 +914,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.create_location_fsx_open_zfs_request
 
-            return capo_datasync.types.create_location_fsx_open_zfs_request.redact_sensitive(
+            return capo_datasync.types.create_location_fsx_open_zfs_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationFsxOpenZfs", redact_input=_redact_input),
         )
@@ -1011,11 +1009,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.create_location_fsx_windows_request
 
-            return capo_datasync.types.create_location_fsx_windows_request.redact_sensitive(
+            return capo_datasync.types.create_location_fsx_windows_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationFsxWindows", redact_input=_redact_input),
         )
@@ -1135,7 +1133,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocationHdfs")
         )
         input_: capo_datasync.types.create_location_hdfs_request.CreateLocationHdfsRequest = {
@@ -1228,7 +1226,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocationNfs")
         )
         input_: capo_datasync.types.create_location_nfs_request.CreateLocationNfsRequest = {
@@ -1338,11 +1336,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.create_location_object_storage_request
 
-            return capo_datasync.types.create_location_object_storage_request.redact_sensitive(
+            return capo_datasync.types.create_location_object_storage_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationObjectStorage", redact_input=_redact_input),
         )
@@ -1436,7 +1434,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocationS3")
         )
         input_: capo_datasync.types.create_location_s3_request.CreateLocationS3Request = {
@@ -1549,11 +1547,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.create_location_smb_request
 
-            return capo_datasync.types.create_location_smb_request.redact_sensitive(
+            return capo_datasync.types.create_location_smb_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocationSmb", redact_input=_redact_input),
         )
@@ -1665,7 +1663,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTask")
         )
         input_: capo_datasync.types.create_task_request.CreateTaskRequest = {
@@ -1743,7 +1741,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgent")
         )
         input_: capo_datasync.types.delete_agent_request.DeleteAgentRequest = {
@@ -1800,7 +1798,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLocation")
         )
         input_: capo_datasync.types.delete_location_request.DeleteLocationRequest = {
@@ -1857,7 +1855,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTask")
         )
         input_: capo_datasync.types.delete_task_request.DeleteTaskRequest = {
@@ -1914,7 +1912,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAgent")
         )
         input_: capo_datasync.types.describe_agent_request.DescribeAgentRequest = {
@@ -1971,7 +1969,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationAzureBlob")
         )
         input_: capo_datasync.types.describe_location_azure_blob_request.DescribeLocationAzureBlobRequest = {
@@ -2030,7 +2028,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationEfs")
         )
         input_: capo_datasync.types.describe_location_efs_request.DescribeLocationEfsRequest = {
@@ -2087,7 +2085,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationFsxLustre")
         )
         input_: capo_datasync.types.describe_location_fsx_lustre_request.DescribeLocationFsxLustreRequest = {
@@ -2149,11 +2147,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.describe_location_fsx_ontap_response
 
-            return capo_datasync.types.describe_location_fsx_ontap_response.redact_sensitive(
+            return capo_datasync.types.describe_location_fsx_ontap_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeLocationFsxOntap", redact_output=_redact_output),
         )
@@ -2216,11 +2214,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.describe_location_fsx_open_zfs_response
 
-            return capo_datasync.types.describe_location_fsx_open_zfs_response.redact_sensitive(
+            return capo_datasync.types.describe_location_fsx_open_zfs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLocationFsxOpenZfs", redact_output=_redact_output
@@ -2280,7 +2278,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationFsxWindows")
         )
         input_: capo_datasync.types.describe_location_fsx_windows_request.DescribeLocationFsxWindowsRequest = {
@@ -2337,7 +2335,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationHdfs")
         )
         input_: capo_datasync.types.describe_location_hdfs_request.DescribeLocationHdfsRequest = {
@@ -2396,7 +2394,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationNfs")
         )
         input_: capo_datasync.types.describe_location_nfs_request.DescribeLocationNfsRequest = {
@@ -2453,7 +2451,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationObjectStorage")
         )
         input_: capo_datasync.types.describe_location_object_storage_request.DescribeLocationObjectStorageRequest = {
@@ -2510,7 +2508,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationS3")
         )
         input_: capo_datasync.types.describe_location_s3_request.DescribeLocationS3Request = {
@@ -2569,7 +2567,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocationSmb")
         )
         input_: capo_datasync.types.describe_location_smb_request.DescribeLocationSmbRequest = {
@@ -2626,7 +2624,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTask")
         )
         input_: capo_datasync.types.describe_task_request.DescribeTaskRequest = {
@@ -2683,7 +2681,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTaskExecution")
         )
         input_: capo_datasync.types.describe_task_execution_request.DescribeTaskExecutionRequest = {
@@ -2742,7 +2740,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgents")
         )
         input_: capo_datasync.types.list_agents_request.ListAgentsRequest = {}
@@ -2829,7 +2827,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLocations")
         )
         input_: capo_datasync.types.list_locations_request.ListLocationsRequest = {}
@@ -2920,7 +2918,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_datasync.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3009,7 +3007,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTaskExecutions")
         )
         input_: capo_datasync.types.list_task_executions_request.ListTaskExecutionsRequest = {}
@@ -3100,7 +3098,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_datasync.types.list_tasks_request.ListTasksRequest = {}
@@ -3200,7 +3198,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTaskExecution")
         )
         input_: capo_datasync.types.start_task_execution_request.StartTaskExecutionRequest = {
@@ -3271,7 +3269,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_datasync.types.tag_resource_request.TagResourceRequest = {
@@ -3331,7 +3329,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_datasync.types.untag_resource_request.UntagResourceRequest = {
@@ -3391,7 +3389,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgent")
         )
         input_: capo_datasync.types.update_agent_request.UpdateAgentRequest = {
@@ -3487,13 +3485,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.update_location_azure_blob_request
 
-            return (
-                capo_datasync.types.update_location_azure_blob_request.redact_sensitive(
-                    input_
-                )
+            return capo_datasync.types.update_location_azure_blob_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationAzureBlob", redact_input=_redact_input),
         )
@@ -3585,7 +3581,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLocationEfs")
         )
         input_: capo_datasync.types.update_location_efs_request.UpdateLocationEfsRequest = {
@@ -3654,7 +3650,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLocationFsxLustre")
         )
         input_: capo_datasync.types.update_location_fsx_lustre_request.UpdateLocationFsxLustreRequest = {
@@ -3727,12 +3723,12 @@ class DataSyncClient:
             import capo_datasync.types.update_location_fsx_ontap_request
 
             return (
-                capo_datasync.types.update_location_fsx_ontap_request.redact_sensitive(
+                capo_datasync.types.update_location_fsx_ontap_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationFsxOntap", redact_input=_redact_input),
         )
@@ -3804,11 +3800,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.update_location_fsx_open_zfs_request
 
-            return capo_datasync.types.update_location_fsx_open_zfs_request.redact_sensitive(
+            return capo_datasync.types.update_location_fsx_open_zfs_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationFsxOpenZfs", redact_input=_redact_input),
         )
@@ -3895,11 +3891,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.update_location_fsx_windows_request
 
-            return capo_datasync.types.update_location_fsx_windows_request.redact_sensitive(
+            return capo_datasync.types.update_location_fsx_windows_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationFsxWindows", redact_input=_redact_input),
         )
@@ -4021,7 +4017,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLocationHdfs")
         )
         input_: capo_datasync.types.update_location_hdfs_request.UpdateLocationHdfsRequest = {
@@ -4120,7 +4116,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLocationNfs")
         )
         input_: capo_datasync.types.update_location_nfs_request.UpdateLocationNfsRequest = {
@@ -4232,11 +4228,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.update_location_object_storage_request
 
-            return capo_datasync.types.update_location_object_storage_request.redact_sensitive(
+            return capo_datasync.types.update_location_object_storage_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationObjectStorage", redact_input=_redact_input),
         )
@@ -4325,7 +4321,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLocationS3")
         )
         input_: capo_datasync.types.update_location_s3_request.UpdateLocationS3Request = {
@@ -4438,11 +4434,11 @@ class DataSyncClient:
         ) -> dict[str, Any]:
             import capo_datasync.types.update_location_smb_request
 
-            return capo_datasync.types.update_location_smb_request.redact_sensitive(
+            return capo_datasync.types.update_location_smb_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLocationSmb", redact_input=_redact_input),
         )
@@ -4549,7 +4545,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTask")
         )
         input_: capo_datasync.types.update_task_request.UpdateTaskRequest = {
@@ -4625,7 +4621,7 @@ class DataSyncClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTaskExecution")
         )
         input_: capo_datasync.types.update_task_execution_request.UpdateTaskExecutionRequest = {

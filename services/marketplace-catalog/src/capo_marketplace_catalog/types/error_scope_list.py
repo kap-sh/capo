@@ -11,12 +11,12 @@ ErrorScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ErrorScopeList:
+def _deserialize_json(data: list) -> ErrorScopeList:
     import capo_marketplace_catalog.types.error_scope
 
     out: ErrorScopeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_catalog.types.error_scope.deserialize_json(item))
+        out.append(capo_marketplace_catalog.types.error_scope._deserialize_json(item))
     return out

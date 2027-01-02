@@ -31,7 +31,7 @@ class TriggerUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TriggerUpdate) -> dict:
+def _serialize_aws_json_1_1(value: TriggerUpdate) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -42,20 +42,20 @@ def serialize_aws_json_1_1(value: TriggerUpdate) -> dict:
     if "actions" in value:
         import capo_glue.types.action_list
 
-        out["Actions"] = capo_glue.types.action_list.serialize_aws_json_1_1(
+        out["Actions"] = capo_glue.types.action_list._serialize_aws_json_1_1(
             value["actions"]
         )
     if "predicate" in value:
         import capo_glue.types.predicate
 
-        out["Predicate"] = capo_glue.types.predicate.serialize_aws_json_1_1(
+        out["Predicate"] = capo_glue.types.predicate._serialize_aws_json_1_1(
             value["predicate"]
         )
     if "event_batching_condition" in value:
         import capo_glue.types.event_batching_condition
 
         out["EventBatchingCondition"] = (
-            capo_glue.types.event_batching_condition.serialize_aws_json_1_1(
+            capo_glue.types.event_batching_condition._serialize_aws_json_1_1(
                 value["event_batching_condition"]
             )
         )

@@ -17,12 +17,12 @@ class ListHapgsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHapgsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHapgsResponse:
     out: ListHapgsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HapgList") is not None:
         import capo_cloudhsm.types.hapg_list
 
-        out["hapg_list"] = capo_cloudhsm.types.hapg_list.deserialize_aws_json_1_1(
+        out["hapg_list"] = capo_cloudhsm.types.hapg_list._deserialize_aws_json_1_1(
             data["HapgList"]
         )
     else:

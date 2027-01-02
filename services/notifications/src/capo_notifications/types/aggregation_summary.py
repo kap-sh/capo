@@ -32,7 +32,7 @@ class AggregationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregationSummary:
+def _deserialize_json(data: dict) -> AggregationSummary:
     out: AggregationSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventCount") is not None:
         out["event_count"] = data["eventCount"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AggregationSummary:
         import capo_notifications.types.aggregation_keys
 
         out["aggregated_by"] = (
-            capo_notifications.types.aggregation_keys.deserialize_json(
+            capo_notifications.types.aggregation_keys._deserialize_json(
                 data["aggregatedBy"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AggregationSummary:
         import capo_notifications.types.summarization_dimension_overview
 
         out["aggregated_accounts"] = (
-            capo_notifications.types.summarization_dimension_overview.deserialize_json(
+            capo_notifications.types.summarization_dimension_overview._deserialize_json(
                 data["aggregatedAccounts"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AggregationSummary:
         import capo_notifications.types.summarization_dimension_overview
 
         out["aggregated_regions"] = (
-            capo_notifications.types.summarization_dimension_overview.deserialize_json(
+            capo_notifications.types.summarization_dimension_overview._deserialize_json(
                 data["aggregatedRegions"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AggregationSummary:
         import capo_notifications.types.summarization_dimension_overview
 
         out["aggregated_organizational_units"] = (
-            capo_notifications.types.summarization_dimension_overview.deserialize_json(
+            capo_notifications.types.summarization_dimension_overview._deserialize_json(
                 data["aggregatedOrganizationalUnits"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AggregationSummary:
         import capo_notifications.types.summarization_dimension_overviews
 
         out["additional_summarization_dimensions"] = (
-            capo_notifications.types.summarization_dimension_overviews.deserialize_json(
+            capo_notifications.types.summarization_dimension_overviews._deserialize_json(
                 data["additionalSummarizationDimensions"]
             )
         )

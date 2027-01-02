@@ -11,7 +11,7 @@ StateEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StateEndpoints:
+def _deserialize_json(data: list) -> StateEndpoints:
     import capo_iot_managed_integrations.types.state_endpoint
 
     out: StateEndpoints = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> StateEndpoints:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.state_endpoint.deserialize_json(item)
+            capo_iot_managed_integrations.types.state_endpoint._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: StateEndpoints) -> list[Any]:
+def _redact_sensitive(value: StateEndpoints) -> list[Any]:
     import capo_iot_managed_integrations.types.state_endpoint
 
     return [
-        capo_iot_managed_integrations.types.state_endpoint.redact_sensitive(item)
+        capo_iot_managed_integrations.types.state_endpoint._redact_sensitive(item)
         for item in value
     ]

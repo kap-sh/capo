@@ -13,14 +13,14 @@ RowLevelPermissionDataSetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RowLevelPermissionDataSetMap:
+def _deserialize_json(data: dict) -> RowLevelPermissionDataSetMap:
     out: RowLevelPermissionDataSetMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_quicksight.types.row_level_permission_data_set
 
-        out[key] = capo_quicksight.types.row_level_permission_data_set.deserialize_json(
-            value
+        out[key] = (
+            capo_quicksight.types.row_level_permission_data_set._deserialize_json(value)
         )
     return out

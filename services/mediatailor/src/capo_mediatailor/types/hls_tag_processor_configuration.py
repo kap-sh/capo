@@ -23,22 +23,22 @@ class HlsTagProcessorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsTagProcessorConfiguration) -> dict:
+def _serialize_json(value: HlsTagProcessorConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.runtime_type
 
-    out["Runtime"] = capo_mediatailor.types.runtime_type.serialize_json(
+    out["Runtime"] = capo_mediatailor.types.runtime_type._serialize_json(
         value["runtime"]
     )
     if "output" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["Output"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["Output"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["output"]
         )
     import capo_mediatailor.types.tag_filter_list
 
-    out["TagFilter"] = capo_mediatailor.types.tag_filter_list.serialize_json(
+    out["TagFilter"] = capo_mediatailor.types.tag_filter_list._serialize_json(
         value["tag_filter"]
     )
     if "run_condition" in value:
@@ -46,12 +46,12 @@ def serialize_json(value: HlsTagProcessorConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsTagProcessorConfiguration:
+def _deserialize_json(data: dict) -> HlsTagProcessorConfiguration:
     out: HlsTagProcessorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Runtime") is not None:
         import capo_mediatailor.types.runtime_type
 
-        out["runtime"] = capo_mediatailor.types.runtime_type.deserialize_json(
+        out["runtime"] = capo_mediatailor.types.runtime_type._deserialize_json(
             data["Runtime"]
         )
     else:
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> HlsTagProcessorConfiguration:
     if data.get("Output") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["output"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["output"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["Output"]
         )
     if data.get("TagFilter") is not None:
         import capo_mediatailor.types.tag_filter_list
 
-        out["tag_filter"] = capo_mediatailor.types.tag_filter_list.deserialize_json(
+        out["tag_filter"] = capo_mediatailor.types.tag_filter_list._deserialize_json(
             data["TagFilter"]
         )
     else:

@@ -52,7 +52,7 @@ class DiscoveredDeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
+def _deserialize_json(data: dict) -> DiscoveredDeviceSummary:
     out: DiscoveredDeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorDeviceId") is not None:
         out["connector_device_id"] = data["ConnectorDeviceId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
         import capo_iot_managed_integrations.types.device_type_list
 
         out["device_types"] = (
-            capo_iot_managed_integrations.types.device_type_list.deserialize_json(
+            capo_iot_managed_integrations.types.device_type_list._deserialize_json(
                 data["DeviceTypes"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
         import capo_iot_managed_integrations.types.discovery_modification
 
         out["modification"] = (
-            capo_iot_managed_integrations.types.discovery_modification.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_modification._deserialize_json(
                 data["Modification"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
         import capo_iot_managed_integrations.types.discovered_at
 
         out["discovered_at"] = (
-            capo_iot_managed_integrations.types.discovered_at.deserialize_json(
+            capo_iot_managed_integrations.types.discovered_at._deserialize_json(
                 data["DiscoveredAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
     return out
 
 
-def redact_sensitive(value: DiscoveredDeviceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DiscoveredDeviceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_device_id" in value:
         out["connector_device_id"] = "*** Sensitive Data Redacted ***"

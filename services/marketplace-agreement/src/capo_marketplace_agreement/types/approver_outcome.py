@@ -36,12 +36,12 @@ ApproverOutcome: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ApproverOutcome:
+def _deserialize_aws_json_1_0(data: dict) -> ApproverOutcome:
     if data.get("emailApproverOutcome") is not None:
         import capo_marketplace_agreement.types.email_approver_outcome
 
         return {
-            "emailApproverOutcome": capo_marketplace_agreement.types.email_approver_outcome.deserialize_aws_json_1_0(
+            "emailApproverOutcome": capo_marketplace_agreement.types.email_approver_outcome._deserialize_aws_json_1_0(
                 data["emailApproverOutcome"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ApproverOutcome:
         import capo_marketplace_agreement.types.procurement_tool_approver_outcome
 
         return {
-            "procurementToolApproverOutcome": capo_marketplace_agreement.types.procurement_tool_approver_outcome.deserialize_aws_json_1_0(
+            "procurementToolApproverOutcome": capo_marketplace_agreement.types.procurement_tool_approver_outcome._deserialize_aws_json_1_0(
                 data["procurementToolApproverOutcome"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> ApproverOutcome:
         import capo_marketplace_agreement.types.aws_organization_approver_outcome
 
         return {
-            "awsOrganizationApproverOutcome": capo_marketplace_agreement.types.aws_organization_approver_outcome.deserialize_aws_json_1_0(
+            "awsOrganizationApproverOutcome": capo_marketplace_agreement.types.aws_organization_approver_outcome._deserialize_aws_json_1_0(
                 data["awsOrganizationApproverOutcome"]
             )
         }
@@ -71,12 +71,12 @@ def deserialize_aws_json_1_0(data: dict) -> ApproverOutcome:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApproverOutcome:
+def _deserialize_cbor(data: dict) -> ApproverOutcome:
     if data.get("emailApproverOutcome") is not None:
         import capo_marketplace_agreement.types.email_approver_outcome
 
         return {
-            "emailApproverOutcome": capo_marketplace_agreement.types.email_approver_outcome.deserialize_cbor(
+            "emailApproverOutcome": capo_marketplace_agreement.types.email_approver_outcome._deserialize_cbor(
                 data["emailApproverOutcome"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> ApproverOutcome:
         import capo_marketplace_agreement.types.procurement_tool_approver_outcome
 
         return {
-            "procurementToolApproverOutcome": capo_marketplace_agreement.types.procurement_tool_approver_outcome.deserialize_cbor(
+            "procurementToolApproverOutcome": capo_marketplace_agreement.types.procurement_tool_approver_outcome._deserialize_cbor(
                 data["procurementToolApproverOutcome"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> ApproverOutcome:
         import capo_marketplace_agreement.types.aws_organization_approver_outcome
 
         return {
-            "awsOrganizationApproverOutcome": capo_marketplace_agreement.types.aws_organization_approver_outcome.deserialize_cbor(
+            "awsOrganizationApproverOutcome": capo_marketplace_agreement.types.aws_organization_approver_outcome._deserialize_cbor(
                 data["awsOrganizationApproverOutcome"]
             )
         }
@@ -105,13 +105,13 @@ def deserialize_cbor(data: dict) -> ApproverOutcome:
         raise DeserializationError("ApproverOutcome: no recognized variant key")
 
 
-def redact_sensitive(value: ApproverOutcome) -> dict[str, Any]:
+def _redact_sensitive(value: ApproverOutcome) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "emailApproverOutcome" in value:
         import capo_marketplace_agreement.types.email_approver_outcome
 
         out["emailApproverOutcome"] = (
-            capo_marketplace_agreement.types.email_approver_outcome.redact_sensitive(
+            capo_marketplace_agreement.types.email_approver_outcome._redact_sensitive(
                 value["emailApproverOutcome"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: ApproverOutcome) -> dict[str, Any]:
         import capo_marketplace_agreement.types.procurement_tool_approver_outcome
 
         out["procurementToolApproverOutcome"] = (
-            capo_marketplace_agreement.types.procurement_tool_approver_outcome.redact_sensitive(
+            capo_marketplace_agreement.types.procurement_tool_approver_outcome._redact_sensitive(
                 value["procurementToolApproverOutcome"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: ApproverOutcome) -> dict[str, Any]:
         import capo_marketplace_agreement.types.aws_organization_approver_outcome
 
         out["awsOrganizationApproverOutcome"] = (
-            capo_marketplace_agreement.types.aws_organization_approver_outcome.redact_sensitive(
+            capo_marketplace_agreement.types.aws_organization_approver_outcome._redact_sensitive(
                 value["awsOrganizationApproverOutcome"]
             )
         )

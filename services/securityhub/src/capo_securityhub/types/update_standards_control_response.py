@@ -8,6 +8,6 @@ class UpdateStandardsControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateStandardsControlResponse:
+def _deserialize_json(data: dict) -> UpdateStandardsControlResponse:
     out: UpdateStandardsControlResponse = {}  # type: ignore[typeddict-item]
     return out

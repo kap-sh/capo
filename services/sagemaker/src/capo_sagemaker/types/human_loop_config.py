@@ -53,7 +53,7 @@ class HumanLoopConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
     out: dict = {}
     if "workteam_arn" in value:
         out["WorkteamArn"] = value["workteam_arn"]
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
         import capo_sagemaker.types.flow_definition_task_keywords
 
         out["TaskKeywords"] = (
-            capo_sagemaker.types.flow_definition_task_keywords.serialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_task_keywords._serialize_aws_json_1_1(
                 value["task_keywords"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
         import capo_sagemaker.types.public_workforce_task_price
 
         out["PublicWorkforceTaskPrice"] = (
-            capo_sagemaker.types.public_workforce_task_price.serialize_aws_json_1_1(
+            capo_sagemaker.types.public_workforce_task_price._serialize_aws_json_1_1(
                 value["public_workforce_task_price"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HumanLoopConfig:
     out: HumanLoopConfig = {}  # type: ignore[typeddict-item]
     if data.get("WorkteamArn") is not None:
         out["workteam_arn"] = data["WorkteamArn"]
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanLoopConfig:
         import capo_sagemaker.types.flow_definition_task_keywords
 
         out["task_keywords"] = (
-            capo_sagemaker.types.flow_definition_task_keywords.deserialize_aws_json_1_1(
+            capo_sagemaker.types.flow_definition_task_keywords._deserialize_aws_json_1_1(
                 data["TaskKeywords"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanLoopConfig:
         import capo_sagemaker.types.public_workforce_task_price
 
         out["public_workforce_task_price"] = (
-            capo_sagemaker.types.public_workforce_task_price.deserialize_aws_json_1_1(
+            capo_sagemaker.types.public_workforce_task_price._deserialize_aws_json_1_1(
                 data["PublicWorkforceTaskPrice"]
             )
         )

@@ -22,12 +22,12 @@ class CreateSystemTableConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSystemTableConfigurationOutput:
+def _deserialize_json(data: dict) -> CreateSystemTableConfigurationOutput:
     out: CreateSystemTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         import capo_athena.types.system_table_name
 
-        out["table_name"] = capo_athena.types.system_table_name.deserialize_json(
+        out["table_name"] = capo_athena.types.system_table_name._deserialize_json(
             data["TableName"]
         )
     if data.get("KmsKeyArn") is not None:
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> CreateSystemTableConfigurationOutput:
     if data.get("CreatedAt") is not None:
         import capo_athena.types.timestamp
 
-        out["created_at"] = capo_athena.types.timestamp.deserialize_json(
+        out["created_at"] = capo_athena.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastModifiedAt") is not None:
         import capo_athena.types.timestamp
 
-        out["last_modified_at"] = capo_athena.types.timestamp.deserialize_json(
+        out["last_modified_at"] = capo_athena.types.timestamp._deserialize_json(
             data["LastModifiedAt"]
         )
     return out

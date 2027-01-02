@@ -19,7 +19,7 @@ class PlainTextMessageType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlainTextMessageType) -> dict:
+def _serialize_json(value: PlainTextMessageType) -> dict:
     out: dict = {}
     if "language_code" in value:
         out["LanguageCode"] = value["language_code"]

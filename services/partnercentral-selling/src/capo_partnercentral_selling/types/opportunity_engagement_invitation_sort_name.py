@@ -7,5 +7,5 @@ OpportunityEngagementInvitationSortName: TypeAlias = Literal["InvitationDate",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunityEngagementInvitationSortName) -> str:
+def _serialize_aws_json_1_0(value: OpportunityEngagementInvitationSortName) -> str:
     return value

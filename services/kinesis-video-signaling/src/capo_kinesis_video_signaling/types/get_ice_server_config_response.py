@@ -16,13 +16,13 @@ class GetIceServerConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIceServerConfigResponse:
+def _deserialize_json(data: dict) -> GetIceServerConfigResponse:
     out: GetIceServerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("IceServerList") is not None:
         import capo_kinesis_video_signaling.types.ice_server_list
 
         out["ice_server_list"] = (
-            capo_kinesis_video_signaling.types.ice_server_list.deserialize_json(
+            capo_kinesis_video_signaling.types.ice_server_list._deserialize_json(
                 data["IceServerList"]
             )
         )

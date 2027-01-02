@@ -30,7 +30,7 @@ class CacheSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSubnetGroup:
+def _deserialize_query(el: Element) -> CacheSubnetGroup:
     out: CacheSubnetGroup = {}  # type: ignore[typeddict-item]
     child_cache_subnet_group_name = el.find("CacheSubnetGroupName")
     if child_cache_subnet_group_name is not None:
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> CacheSubnetGroup:
     if child_subnets is not None:
         import capo_elasticache.types.subnet_list
 
-        out["subnets"] = capo_elasticache.types.subnet_list.deserialize_query(
+        out["subnets"] = capo_elasticache.types.subnet_list._deserialize_query(
             child_subnets
         )
     child_arn = el.find("ARN")
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> CacheSubnetGroup:
         import capo_elasticache.types.network_type_list
 
         out["supported_network_types"] = (
-            capo_elasticache.types.network_type_list.deserialize_query(
+            capo_elasticache.types.network_type_list._deserialize_query(
                 child_supported_network_types
             )
         )

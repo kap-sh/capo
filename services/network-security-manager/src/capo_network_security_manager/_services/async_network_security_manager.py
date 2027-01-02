@@ -277,7 +277,7 @@ class AsyncNetworkSecurityManagerClient:
         self.scope = AsyncScope(self)
         self.template = AsyncTemplate(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -349,7 +349,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAdminAccount")
         )
         input_: capo_network_security_manager.types.delete_admin_account_request.DeleteAdminAccountRequest = {
@@ -423,11 +423,11 @@ class AsyncNetworkSecurityManagerClient:
         ) -> dict[str, Any]:
             import capo_network_security_manager.types.generate_rule_configuration_request
 
-            return capo_network_security_manager.types.generate_rule_configuration_request.redact_sensitive(
+            return capo_network_security_manager.types.generate_rule_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateRuleConfiguration", redact_input=_redact_input),
         )
@@ -498,11 +498,11 @@ class AsyncNetworkSecurityManagerClient:
         ) -> dict[str, Any]:
             import capo_network_security_manager.types.get_admin_account_response
 
-            return capo_network_security_manager.types.get_admin_account_response.redact_sensitive(
+            return capo_network_security_manager.types.get_admin_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAdminAccount", redact_output=_redact_output),
         )
@@ -569,11 +569,11 @@ class AsyncNetworkSecurityManagerClient:
         ) -> dict[str, Any]:
             import capo_network_security_manager.types.list_admin_accounts_response
 
-            return capo_network_security_manager.types.list_admin_accounts_response.redact_sensitive(
+            return capo_network_security_manager.types.list_admin_accounts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAdminAccounts", redact_output=_redact_output),
         )
@@ -667,7 +667,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAggregateResourceSynchronizationStatuses"),
         )
@@ -763,7 +763,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntityCoverages")
         )
         input_: capo_network_security_manager.types.list_entity_coverages_input.ListEntityCoveragesInput = {
@@ -862,7 +862,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectedResourceCoverages")
         )
         input_: capo_network_security_manager.types.list_protected_resource_coverages_input.ListProtectedResourceCoveragesInput = {
@@ -963,7 +963,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceAssociations")
         )
         input_: capo_network_security_manager.types.list_resource_associations_input.ListResourceAssociationsInput = {
@@ -1051,7 +1051,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_network_security_manager.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1120,11 +1120,11 @@ class AsyncNetworkSecurityManagerClient:
         ) -> dict[str, Any]:
             import capo_network_security_manager.types.put_admin_account_response
 
-            return capo_network_security_manager.types.put_admin_account_response.redact_sensitive(
+            return capo_network_security_manager.types.put_admin_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutAdminAccount", redact_output=_redact_output),
         )
@@ -1187,7 +1187,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_network_security_manager.types.tag_resource_input.TagResourceInput = {
@@ -1249,7 +1249,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_network_security_manager.types.untag_resource_input.UntagResourceInput = {
@@ -1329,7 +1329,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_network_security_manager.types.create_deployment_input.CreateDeploymentInput = {
@@ -1399,7 +1399,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_network_security_manager.types.get_deployment_input.GetDeploymentInput = {
@@ -1481,7 +1481,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeployment")
         )
         input_: capo_network_security_manager.types.update_deployment_input.UpdateDeploymentInput = {
@@ -1548,7 +1548,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_network_security_manager.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -1613,7 +1613,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_network_security_manager.types.list_deployments_input.ListDeploymentsInput = {}
@@ -1712,7 +1712,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeploymentSnapshot")
         )
         input_: capo_network_security_manager.types.create_deployment_snapshot_input.CreateDeploymentSnapshotInput = {
@@ -1781,7 +1781,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentSnapshots")
         )
         input_: capo_network_security_manager.types.list_deployment_snapshots_input.ListDeploymentSnapshotsInput = {
@@ -1881,7 +1881,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceSynchronizationStatuses")
         )
         input_: capo_network_security_manager.types.list_resource_synchronization_statuses_input.ListResourceSynchronizationStatusesInput = {
@@ -2002,7 +2002,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicy")
         )
         input_: capo_network_security_manager.types.create_policy_input.CreatePolicyInput = {
@@ -2074,7 +2074,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_network_security_manager.types.get_policy_input.GetPolicyInput = {
@@ -2156,7 +2156,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePolicy")
         )
         input_: capo_network_security_manager.types.update_policy_input.UpdatePolicyInput = {
@@ -2225,7 +2225,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_network_security_manager.types.delete_policy_input.DeletePolicyInput = {
@@ -2290,7 +2290,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_network_security_manager.types.list_policies_input.ListPoliciesInput = {}
@@ -2389,7 +2389,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicySnapshot")
         )
         input_: capo_network_security_manager.types.create_policy_snapshot_input.CreatePolicySnapshotInput = {
@@ -2458,7 +2458,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicySnapshots")
         )
         input_: capo_network_security_manager.types.list_policy_snapshots_input.ListPolicySnapshotsInput = {
@@ -2569,7 +2569,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_network_security_manager.types.create_rule_input.CreateRuleInput = {
@@ -2641,7 +2641,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_network_security_manager.types.get_rule_input.GetRuleInput = {
@@ -2719,7 +2719,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_network_security_manager.types.update_rule_input.UpdateRuleInput = {
@@ -2784,7 +2784,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_network_security_manager.types.delete_rule_input.DeleteRuleInput = {
@@ -2849,7 +2849,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_network_security_manager.types.list_rules_input.ListRulesInput = {}
@@ -2948,7 +2948,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleSnapshot")
         )
         input_: capo_network_security_manager.types.create_rule_snapshot_input.CreateRuleSnapshotInput = {
@@ -3017,7 +3017,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleSnapshots")
         )
         input_: capo_network_security_manager.types.list_rule_snapshots_input.ListRuleSnapshotsInput = {
@@ -3128,7 +3128,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScope")
         )
         input_: capo_network_security_manager.types.create_scope_input.CreateScopeInput = {
@@ -3196,7 +3196,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScope")
         )
         input_: capo_network_security_manager.types.get_scope_input.GetScopeInput = {
@@ -3270,7 +3270,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScope")
         )
         input_: capo_network_security_manager.types.update_scope_input.UpdateScopeInput = {
@@ -3333,7 +3333,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScope")
         )
         input_: capo_network_security_manager.types.delete_scope_input.DeleteScopeInput = {
@@ -3398,7 +3398,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScopes")
         )
         input_: capo_network_security_manager.types.list_scopes_input.ListScopesInput = {}
@@ -3499,7 +3499,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScopeSnapshot")
         )
         input_: capo_network_security_manager.types.create_scope_snapshot_input.CreateScopeSnapshotInput = {
@@ -3568,7 +3568,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScopeSnapshots")
         )
         input_: capo_network_security_manager.types.list_scope_snapshots_input.ListScopeSnapshotsInput = {
@@ -3679,7 +3679,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_network_security_manager.types.create_template_input.CreateTemplateInput = {
@@ -3746,7 +3746,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_network_security_manager.types.get_template_input.GetTemplateInput = {
@@ -3820,7 +3820,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_network_security_manager.types.update_template_input.UpdateTemplateInput = {
@@ -3883,7 +3883,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_network_security_manager.types.delete_template_input.DeleteTemplateInput = {
@@ -3954,7 +3954,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_network_security_manager.types.list_templates_input.ListTemplatesInput = {}
@@ -4059,7 +4059,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplateSnapshot")
         )
         input_: capo_network_security_manager.types.create_template_snapshot_input.CreateTemplateSnapshotInput = {
@@ -4128,7 +4128,7 @@ class AsyncNetworkSecurityManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateSnapshots")
         )
         input_: capo_network_security_manager.types.list_template_snapshots_input.ListTemplateSnapshotsInput = {

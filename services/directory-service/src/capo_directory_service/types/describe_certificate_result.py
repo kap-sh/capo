@@ -14,13 +14,13 @@ class DescribeCertificateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResult:
     out: DescribeCertificateResult = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         import capo_directory_service.types.certificate
 
         out["certificate"] = (
-            capo_directory_service.types.certificate.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificate._deserialize_aws_json_1_1(
                 data["Certificate"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCertificateResult:
+def _deserialize_cbor(data: dict) -> DescribeCertificateResult:
     out: DescribeCertificateResult = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         import capo_directory_service.types.certificate
 
-        out["certificate"] = capo_directory_service.types.certificate.deserialize_cbor(
+        out["certificate"] = capo_directory_service.types.certificate._deserialize_cbor(
             data["Certificate"]
         )
     return out

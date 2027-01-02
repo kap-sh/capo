@@ -6,5 +6,5 @@ SortByProvisionedModels: TypeAlias = Literal["CreationTime",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortByProvisionedModels) -> str:
+def _serialize_json(value: SortByProvisionedModels) -> str:
     return value

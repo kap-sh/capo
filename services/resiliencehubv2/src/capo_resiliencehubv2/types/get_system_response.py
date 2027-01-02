@@ -16,12 +16,12 @@ class GetSystemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSystemResponse:
+def _deserialize_json(data: dict) -> GetSystemResponse:
     out: GetSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("system") is not None:
         import capo_resiliencehubv2.types.system
 
-        out["system"] = capo_resiliencehubv2.types.system.deserialize_json(
+        out["system"] = capo_resiliencehubv2.types.system._deserialize_json(
             data["system"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetSystemResponse:
     return out
 
 
-def redact_sensitive(value: GetSystemResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSystemResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "system" in value:
         import capo_resiliencehubv2.types.system
 
-        out["system"] = capo_resiliencehubv2.types.system.redact_sensitive(
+        out["system"] = capo_resiliencehubv2.types.system._redact_sensitive(
             value["system"]
         )
     return out

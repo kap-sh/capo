@@ -23,7 +23,7 @@ class ModifyDBProxyEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBProxyEndpointRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,6 +41,6 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )

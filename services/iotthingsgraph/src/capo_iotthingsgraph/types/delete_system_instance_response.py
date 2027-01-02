@@ -8,6 +8,6 @@ class DeleteSystemInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSystemInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSystemInstanceResponse:
     out: DeleteSystemInstanceResponse = {}  # type: ignore[typeddict-item]
     return out

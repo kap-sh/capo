@@ -11,18 +11,18 @@ MissingDataConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingDataConfigurationList) -> list:
+def _serialize_json(value: MissingDataConfigurationList) -> list:
     import capo_quicksight.types.missing_data_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.missing_data_configuration.serialize_json(item)
+            capo_quicksight.types.missing_data_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MissingDataConfigurationList:
+def _deserialize_json(data: list) -> MissingDataConfigurationList:
     import capo_quicksight.types.missing_data_configuration
 
     out: MissingDataConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MissingDataConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.missing_data_configuration.deserialize_json(item)
+            capo_quicksight.types.missing_data_configuration._deserialize_json(item)
         )
     return out

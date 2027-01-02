@@ -10,5 +10,5 @@ Mode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mode) -> str:
+def _serialize_json(value: Mode) -> str:
     return value

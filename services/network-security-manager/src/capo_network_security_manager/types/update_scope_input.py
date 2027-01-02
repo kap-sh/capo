@@ -37,7 +37,7 @@ class UpdateScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScopeInput) -> dict:
+def _serialize_json(value: UpdateScopeInput) -> dict:
     out: dict = {}
     out["updateToken"] = value["update_token"]
     if "scope_description" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateScopeInput) -> dict:
         import capo_network_security_manager.types.scope_configuration
 
         out["scopeConfiguration"] = (
-            capo_network_security_manager.types.scope_configuration.serialize_json(
+            capo_network_security_manager.types.scope_configuration._serialize_json(
                 value["scope_configuration"]
             )
         )

@@ -17,7 +17,7 @@ class RejectCertificateTransferRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectCertificateTransferRequest) -> dict:
+def _serialize_json(value: RejectCertificateTransferRequest) -> dict:
     out: dict = {}
     if "reject_reason" in value:
         out["rejectReason"] = value["reject_reason"]

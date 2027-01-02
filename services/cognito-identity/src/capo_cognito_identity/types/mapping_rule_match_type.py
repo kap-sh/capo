@@ -11,9 +11,9 @@ MappingRuleMatchType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MappingRuleMatchType) -> str:
+def _serialize_aws_json_1_1(value: MappingRuleMatchType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MappingRuleMatchType:
+def _deserialize_aws_json_1_1(data: str) -> MappingRuleMatchType:
     return cast(MappingRuleMatchType, data)

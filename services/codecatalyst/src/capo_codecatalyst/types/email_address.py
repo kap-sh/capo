@@ -11,7 +11,7 @@ class EmailAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailAddress:
+def _deserialize_json(data: dict) -> EmailAddress:
     out: EmailAddress = {}  # type: ignore[typeddict-item]
     if data.get("email") is not None:
         out["email"] = data["email"]

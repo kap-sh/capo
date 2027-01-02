@@ -9,9 +9,9 @@ SmallMultiplesAxisScale: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmallMultiplesAxisScale) -> str:
+def _serialize_json(value: SmallMultiplesAxisScale) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmallMultiplesAxisScale:
+def _deserialize_json(data: str) -> SmallMultiplesAxisScale:
     return cast(SmallMultiplesAxisScale, data)

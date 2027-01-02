@@ -21,19 +21,19 @@ class GetParametersForImportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetParametersForImportInput) -> dict:
+def _serialize_aws_json_1_0(value: GetParametersForImportInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.key_material_type
 
     out["KeyMaterialType"] = (
-        capo_payment_cryptography.types.key_material_type.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_material_type._serialize_aws_json_1_0(
             value["key_material_type"]
         )
     )
     import capo_payment_cryptography.types.key_algorithm
 
     out["WrappingKeyAlgorithm"] = (
-        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_algorithm._serialize_aws_json_1_0(
             value["wrapping_key_algorithm"]
         )
     )

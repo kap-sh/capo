@@ -21,30 +21,30 @@ class OutputFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputFormat) -> dict:
+def _serialize_aws_json_1_1(value: OutputFormat) -> dict:
     out: dict = {}
     import capo_textract.types.output_additional_file_format
 
     out["AdditionalFileFormat"] = (
-        capo_textract.types.output_additional_file_format.serialize_aws_json_1_1(
+        capo_textract.types.output_additional_file_format._serialize_aws_json_1_1(
             value["additional_file_format"]
         )
     )
     import capo_textract.types.output_text_format
 
-    out["TextFormat"] = capo_textract.types.output_text_format.serialize_aws_json_1_1(
+    out["TextFormat"] = capo_textract.types.output_text_format._serialize_aws_json_1_1(
         value["text_format"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputFormat:
+def _deserialize_aws_json_1_1(data: dict) -> OutputFormat:
     out: OutputFormat = {}  # type: ignore[typeddict-item]
     if data.get("AdditionalFileFormat") is not None:
         import capo_textract.types.output_additional_file_format
 
         out["additional_file_format"] = (
-            capo_textract.types.output_additional_file_format.deserialize_aws_json_1_1(
+            capo_textract.types.output_additional_file_format._deserialize_aws_json_1_1(
                 data["AdditionalFileFormat"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputFormat:
         import capo_textract.types.output_text_format
 
         out["text_format"] = (
-            capo_textract.types.output_text_format.deserialize_aws_json_1_1(
+            capo_textract.types.output_text_format._deserialize_aws_json_1_1(
                 data["TextFormat"]
             )
         )
@@ -64,30 +64,30 @@ def deserialize_aws_json_1_1(data: dict) -> OutputFormat:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OutputFormat) -> dict:
+def _serialize_cbor(value: OutputFormat) -> dict:
     out: dict = {}
     import capo_textract.types.output_additional_file_format
 
     out["AdditionalFileFormat"] = (
-        capo_textract.types.output_additional_file_format.serialize_cbor(
+        capo_textract.types.output_additional_file_format._serialize_cbor(
             value["additional_file_format"]
         )
     )
     import capo_textract.types.output_text_format
 
-    out["TextFormat"] = capo_textract.types.output_text_format.serialize_cbor(
+    out["TextFormat"] = capo_textract.types.output_text_format._serialize_cbor(
         value["text_format"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> OutputFormat:
+def _deserialize_cbor(data: dict) -> OutputFormat:
     out: OutputFormat = {}  # type: ignore[typeddict-item]
     if data.get("AdditionalFileFormat") is not None:
         import capo_textract.types.output_additional_file_format
 
         out["additional_file_format"] = (
-            capo_textract.types.output_additional_file_format.deserialize_cbor(
+            capo_textract.types.output_additional_file_format._deserialize_cbor(
                 data["AdditionalFileFormat"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> OutputFormat:
     if data.get("TextFormat") is not None:
         import capo_textract.types.output_text_format
 
-        out["text_format"] = capo_textract.types.output_text_format.deserialize_cbor(
+        out["text_format"] = capo_textract.types.output_text_format._deserialize_cbor(
             data["TextFormat"]
         )
     else:

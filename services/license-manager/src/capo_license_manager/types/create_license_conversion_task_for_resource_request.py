@@ -23,7 +23,7 @@ class CreateLicenseConversionTaskForResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: CreateLicenseConversionTaskForResourceRequest,
 ) -> dict:
     out: dict = {}
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(
     import capo_license_manager.types.license_conversion_context
 
     out["SourceLicenseContext"] = (
-        capo_license_manager.types.license_conversion_context.serialize_aws_json_1_1(
+        capo_license_manager.types.license_conversion_context._serialize_aws_json_1_1(
             value["source_license_context"]
         )
     )
     import capo_license_manager.types.license_conversion_context
 
     out["DestinationLicenseContext"] = (
-        capo_license_manager.types.license_conversion_context.serialize_aws_json_1_1(
+        capo_license_manager.types.license_conversion_context._serialize_aws_json_1_1(
             value["destination_license_context"]
         )
     )

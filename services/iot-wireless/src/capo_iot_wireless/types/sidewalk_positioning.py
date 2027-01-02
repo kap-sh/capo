@@ -16,14 +16,14 @@ class SidewalkPositioning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkPositioning) -> dict:
+def _serialize_json(value: SidewalkPositioning) -> dict:
     out: dict = {}
     if "destination_name" in value:
         out["DestinationName"] = value["destination_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SidewalkPositioning:
+def _deserialize_json(data: dict) -> SidewalkPositioning:
     out: SidewalkPositioning = {}  # type: ignore[typeddict-item]
     if data.get("DestinationName") is not None:
         out["destination_name"] = data["DestinationName"]

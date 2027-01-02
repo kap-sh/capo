@@ -8,6 +8,6 @@ class UpdateWorkspaceVisibilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkspaceVisibilityResponse:
+def _deserialize_json(data: dict) -> UpdateWorkspaceVisibilityResponse:
     out: UpdateWorkspaceVisibilityResponse = {}  # type: ignore[typeddict-item]
     return out

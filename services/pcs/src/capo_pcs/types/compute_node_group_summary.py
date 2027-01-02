@@ -29,7 +29,7 @@ class ComputeNodeGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroupSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroupSummary:
     out: ComputeNodeGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroupSummary:
         import capo_pcs.types.compute_node_group_status
 
         out["status"] = (
-            capo_pcs.types.compute_node_group_status.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

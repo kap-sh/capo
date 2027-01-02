@@ -14,13 +14,13 @@ class RecurrenceRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurrenceRule) -> dict:
+def _serialize_json(value: RecurrenceRule) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> RecurrenceRule:
+def _deserialize_json(data: dict) -> RecurrenceRule:
     out: RecurrenceRule = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]

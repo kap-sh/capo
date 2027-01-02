@@ -46,19 +46,19 @@ class SearchNearbyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchNearbyFilter) -> dict:
+def _serialize_json(value: SearchNearbyFilter) -> dict:
     out: dict = {}
     if "bounding_box" in value:
         import capo_geo_places.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_places.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_places.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     if "include_countries" in value:
         import capo_geo_places.types.country_code_list
 
         out["IncludeCountries"] = (
-            capo_geo_places.types.country_code_list.serialize_json(
+            capo_geo_places.types.country_code_list._serialize_json(
                 value["include_countries"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_category_list
 
         out["IncludeCategories"] = (
-            capo_geo_places.types.filter_category_list.serialize_json(
+            capo_geo_places.types.filter_category_list._serialize_json(
                 value["include_categories"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_category_list
 
         out["ExcludeCategories"] = (
-            capo_geo_places.types.filter_category_list.serialize_json(
+            capo_geo_places.types.filter_category_list._serialize_json(
                 value["exclude_categories"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_business_chain_list
 
         out["IncludeBusinessChains"] = (
-            capo_geo_places.types.filter_business_chain_list.serialize_json(
+            capo_geo_places.types.filter_business_chain_list._serialize_json(
                 value["include_business_chains"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_business_chain_list
 
         out["ExcludeBusinessChains"] = (
-            capo_geo_places.types.filter_business_chain_list.serialize_json(
+            capo_geo_places.types.filter_business_chain_list._serialize_json(
                 value["exclude_business_chains"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_food_type_list
 
         out["IncludeFoodTypes"] = (
-            capo_geo_places.types.filter_food_type_list.serialize_json(
+            capo_geo_places.types.filter_food_type_list._serialize_json(
                 value["include_food_types"]
             )
         )
@@ -106,14 +106,14 @@ def serialize_json(value: SearchNearbyFilter) -> dict:
         import capo_geo_places.types.filter_food_type_list
 
         out["ExcludeFoodTypes"] = (
-            capo_geo_places.types.filter_food_type_list.serialize_json(
+            capo_geo_places.types.filter_food_type_list._serialize_json(
                 value["exclude_food_types"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
+def _redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:
         out["bounding_box"] = "*** Sensitive Data Redacted ***"
@@ -121,7 +121,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.country_code_list
 
         out["include_countries"] = (
-            capo_geo_places.types.country_code_list.redact_sensitive(
+            capo_geo_places.types.country_code_list._redact_sensitive(
                 value["include_countries"]
             )
         )
@@ -129,7 +129,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_category_list
 
         out["include_categories"] = (
-            capo_geo_places.types.filter_category_list.redact_sensitive(
+            capo_geo_places.types.filter_category_list._redact_sensitive(
                 value["include_categories"]
             )
         )
@@ -137,7 +137,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_category_list
 
         out["exclude_categories"] = (
-            capo_geo_places.types.filter_category_list.redact_sensitive(
+            capo_geo_places.types.filter_category_list._redact_sensitive(
                 value["exclude_categories"]
             )
         )
@@ -145,7 +145,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_business_chain_list
 
         out["include_business_chains"] = (
-            capo_geo_places.types.filter_business_chain_list.redact_sensitive(
+            capo_geo_places.types.filter_business_chain_list._redact_sensitive(
                 value["include_business_chains"]
             )
         )
@@ -153,7 +153,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_business_chain_list
 
         out["exclude_business_chains"] = (
-            capo_geo_places.types.filter_business_chain_list.redact_sensitive(
+            capo_geo_places.types.filter_business_chain_list._redact_sensitive(
                 value["exclude_business_chains"]
             )
         )
@@ -161,7 +161,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_food_type_list
 
         out["include_food_types"] = (
-            capo_geo_places.types.filter_food_type_list.redact_sensitive(
+            capo_geo_places.types.filter_food_type_list._redact_sensitive(
                 value["include_food_types"]
             )
         )
@@ -169,7 +169,7 @@ def redact_sensitive(value: SearchNearbyFilter) -> dict[str, Any]:
         import capo_geo_places.types.filter_food_type_list
 
         out["exclude_food_types"] = (
-            capo_geo_places.types.filter_food_type_list.redact_sensitive(
+            capo_geo_places.types.filter_food_type_list._redact_sensitive(
                 value["exclude_food_types"]
             )
         )

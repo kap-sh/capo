@@ -22,13 +22,13 @@ class UpdateSelfUpgradeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSelfUpgradeResponse:
+def _deserialize_json(data: dict) -> UpdateSelfUpgradeResponse:
     out: UpdateSelfUpgradeResponse = {}  # type: ignore[typeddict-item]
     if data.get("SelfUpgradeRequestDetail") is not None:
         import capo_quicksight.types.self_upgrade_request_detail
 
         out["self_upgrade_request_detail"] = (
-            capo_quicksight.types.self_upgrade_request_detail.deserialize_json(
+            capo_quicksight.types.self_upgrade_request_detail._deserialize_json(
                 data["SelfUpgradeRequestDetail"]
             )
         )

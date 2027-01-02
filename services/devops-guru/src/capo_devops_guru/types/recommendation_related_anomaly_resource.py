@@ -21,7 +21,7 @@ class RecommendationRelatedAnomalyResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationRelatedAnomalyResource:
+def _deserialize_json(data: dict) -> RecommendationRelatedAnomalyResource:
     out: RecommendationRelatedAnomalyResource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

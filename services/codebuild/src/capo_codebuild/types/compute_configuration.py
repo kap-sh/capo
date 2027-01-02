@@ -24,7 +24,7 @@ class ComputeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ComputeConfiguration) -> dict:
     out: dict = {}
     if "v_cpu" in value:
         out["vCpu"] = value["v_cpu"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ComputeConfiguration) -> dict:
     if "machine_type" in value:
         import capo_codebuild.types.machine_type
 
-        out["machineType"] = capo_codebuild.types.machine_type.serialize_aws_json_1_1(
+        out["machineType"] = capo_codebuild.types.machine_type._serialize_aws_json_1_1(
             value["machine_type"]
         )
     if "instance_type" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ComputeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeConfiguration:
     out: ComputeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vCpu") is not None:
         out["v_cpu"] = data["vCpu"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeConfiguration:
         import capo_codebuild.types.machine_type
 
         out["machine_type"] = (
-            capo_codebuild.types.machine_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.machine_type._deserialize_aws_json_1_1(
                 data["machineType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComputeConfiguration) -> dict:
+def _serialize_cbor(value: ComputeConfiguration) -> dict:
     out: dict = {}
     if "v_cpu" in value:
         out["vCpu"] = value["v_cpu"]
@@ -76,7 +76,7 @@ def serialize_cbor(value: ComputeConfiguration) -> dict:
     if "machine_type" in value:
         import capo_codebuild.types.machine_type
 
-        out["machineType"] = capo_codebuild.types.machine_type.serialize_cbor(
+        out["machineType"] = capo_codebuild.types.machine_type._serialize_cbor(
             value["machine_type"]
         )
     if "instance_type" in value:
@@ -84,7 +84,7 @@ def serialize_cbor(value: ComputeConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ComputeConfiguration:
+def _deserialize_cbor(data: dict) -> ComputeConfiguration:
     out: ComputeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vCpu") is not None:
         out["v_cpu"] = data["vCpu"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> ComputeConfiguration:
     if data.get("machineType") is not None:
         import capo_codebuild.types.machine_type
 
-        out["machine_type"] = capo_codebuild.types.machine_type.deserialize_cbor(
+        out["machine_type"] = capo_codebuild.types.machine_type._deserialize_cbor(
             data["machineType"]
         )
     if data.get("instanceType") is not None:

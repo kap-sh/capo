@@ -27,7 +27,7 @@ class GetMFADeviceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetMFADeviceResponse:
+def _deserialize_query(el: Element) -> GetMFADeviceResponse:
     out: GetMFADeviceResponse = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -41,14 +41,16 @@ def deserialize_query(el: Element) -> GetMFADeviceResponse:
     if child_enable_date is not None:
         import capo_iam.types.date_type
 
-        out["enable_date"] = capo_iam.types.date_type.deserialize_query(
+        out["enable_date"] = capo_iam.types.date_type._deserialize_query(
             child_enable_date
         )
     child_certifications = el.find("Certifications")
     if child_certifications is not None:
         import capo_iam.types.certification_map_type
 
-        out["certifications"] = capo_iam.types.certification_map_type.deserialize_query(
-            child_certifications
+        out["certifications"] = (
+            capo_iam.types.certification_map_type._deserialize_query(
+                child_certifications
+            )
         )
     return out

@@ -11,7 +11,7 @@ ResourceEndpointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceEndpointList:
+def _deserialize_json(data: list) -> ResourceEndpointList:
     import capo_kinesis_video.types.resource_endpoint_list_item
 
     out: ResourceEndpointList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResourceEndpointList:
         if item is None:
             continue
         out.append(
-            capo_kinesis_video.types.resource_endpoint_list_item.deserialize_json(item)
+            capo_kinesis_video.types.resource_endpoint_list_item._deserialize_json(item)
         )
     return out

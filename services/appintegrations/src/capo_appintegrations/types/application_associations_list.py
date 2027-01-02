@@ -11,7 +11,7 @@ ApplicationAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationAssociationsList:
+def _deserialize_json(data: list) -> ApplicationAssociationsList:
     import capo_appintegrations.types.application_association_summary
 
     out: ApplicationAssociationsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApplicationAssociationsList:
         if item is None:
             continue
         out.append(
-            capo_appintegrations.types.application_association_summary.deserialize_json(
+            capo_appintegrations.types.application_association_summary._deserialize_json(
                 item
             )
         )

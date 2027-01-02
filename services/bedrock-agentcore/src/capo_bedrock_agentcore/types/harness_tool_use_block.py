@@ -27,7 +27,7 @@ class HarnessToolUseBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolUseBlock) -> dict:
+def _serialize_json(value: HarnessToolUseBlock) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["toolUseId"] = value["tool_use_id"]
@@ -35,15 +35,17 @@ def serialize_json(value: HarnessToolUseBlock) -> dict:
     if "type" in value:
         import capo_bedrock_agentcore.types.harness_tool_use_type
 
-        out["type"] = capo_bedrock_agentcore.types.harness_tool_use_type.serialize_json(
-            value["type"]
+        out["type"] = (
+            capo_bedrock_agentcore.types.harness_tool_use_type._serialize_json(
+                value["type"]
+            )
         )
     if "server_name" in value:
         out["serverName"] = value["server_name"]
     return out
 
 
-def redact_sensitive(value: HarnessToolUseBlock) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolUseBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

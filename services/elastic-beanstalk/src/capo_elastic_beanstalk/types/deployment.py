@@ -28,7 +28,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Deployment:
+def _deserialize_query(el: Element) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     child_version_label = el.find("VersionLabel")
     if child_version_label is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> Deployment:
         import capo_elastic_beanstalk.types.deployment_timestamp
 
         out["deployment_time"] = (
-            capo_elastic_beanstalk.types.deployment_timestamp.deserialize_query(
+            capo_elastic_beanstalk.types.deployment_timestamp._deserialize_query(
                 child_deployment_time
             )
         )

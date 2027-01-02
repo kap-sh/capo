@@ -24,7 +24,7 @@ class RuntimeTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeTargetConfiguration) -> dict:
+def _serialize_json(value: RuntimeTargetConfiguration) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "qualifier" in value:
@@ -33,14 +33,14 @@ def serialize_json(value: RuntimeTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._serialize_json(
                 value["schema"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeTargetConfiguration:
+def _deserialize_json(data: dict) -> RuntimeTargetConfiguration:
     out: RuntimeTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -52,20 +52,20 @@ def deserialize_json(data: dict) -> RuntimeTargetConfiguration:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._deserialize_json(
                 data["schema"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RuntimeTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RuntimeTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:
         import capo_bedrock_agentcore_control.types.http_api_schema_configuration
 
         out["schema"] = (
-            capo_bedrock_agentcore_control.types.http_api_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.http_api_schema_configuration._redact_sensitive(
                 value["schema"]
             )
         )

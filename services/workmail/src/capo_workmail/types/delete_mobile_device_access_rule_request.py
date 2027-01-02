@@ -19,7 +19,7 @@ class DeleteMobileDeviceAccessRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMobileDeviceAccessRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMobileDeviceAccessRuleRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["MobileDeviceAccessRuleId"] = value["mobile_device_access_rule_id"]

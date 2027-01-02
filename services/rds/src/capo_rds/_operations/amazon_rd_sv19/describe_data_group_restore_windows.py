@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DataGroupRestoreWindowNotFoundFault":
-            raise capo_rds.errors.data_group_restore_window_not_found_fault.DataGroupRestoreWindowNotFoundFault.from_query(
+            raise capo_rds.errors.data_group_restore_window_not_found_fault.DataGroupRestoreWindowNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterAutomatedBackupNotFoundFault":
-            raise capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDataGroupRestoreWindowsResult")
-    out: capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse = capo_rds.types.describe_data_group_restore_windows_response.deserialize_query(
+    out: capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse = capo_rds.types.describe_data_group_restore_windows_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDataGroupRestoreWindowsResult")
-    out: capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse = capo_rds.types.describe_data_group_restore_windows_response.deserialize_query(
+    out: capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse = capo_rds.types.describe_data_group_restore_windows_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDataGroupRestoreWindows"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_data_group_restore_windows_message.serialize_query(
+    capo_rds.types.describe_data_group_restore_windows_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -17,18 +17,18 @@ class UpdateOutputStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutputStatus) -> dict:
+def _serialize_json(value: UpdateOutputStatus) -> dict:
     out: dict = {}
     out["outputName"] = value["output_name"]
     import capo_elementalinference.types.output_status
 
-    out["status"] = capo_elementalinference.types.output_status.serialize_json(
+    out["status"] = capo_elementalinference.types.output_status._serialize_json(
         value["status"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UpdateOutputStatus:
+def _deserialize_json(data: dict) -> UpdateOutputStatus:
     out: UpdateOutputStatus = {}  # type: ignore[typeddict-item]
     if data.get("outputName") is not None:
         out["output_name"] = data["outputName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> UpdateOutputStatus:
     if data.get("status") is not None:
         import capo_elementalinference.types.output_status
 
-        out["status"] = capo_elementalinference.types.output_status.deserialize_json(
+        out["status"] = capo_elementalinference.types.output_status._deserialize_json(
             data["status"]
         )
     else:

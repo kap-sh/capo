@@ -26,14 +26,14 @@ class CreateServiceLinkedAnalyzerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceLinkedAnalyzerRequest) -> dict:
+def _serialize_json(value: CreateServiceLinkedAnalyzerRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "archive_rules" in value:
         import capo_accessanalyzer.types.inline_archive_rules_list
 
         out["archiveRules"] = (
-            capo_accessanalyzer.types.inline_archive_rules_list.serialize_json(
+            capo_accessanalyzer.types.inline_archive_rules_list._serialize_json(
                 value["archive_rules"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: CreateServiceLinkedAnalyzerRequest) -> dict:
         import capo_accessanalyzer.types.analyzer_configuration
 
         out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.serialize_json(
+            capo_accessanalyzer.types.analyzer_configuration._serialize_json(
                 value["configuration"]
             )
         )

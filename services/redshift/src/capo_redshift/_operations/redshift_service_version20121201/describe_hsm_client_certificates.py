@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmClientCertificateNotFoundFault":
-            raise capo_redshift.errors.hsm_client_certificate_not_found_fault.HsmClientCertificateNotFoundFault.from_query(
+            raise capo_redshift.errors.hsm_client_certificate_not_found_fault.HsmClientCertificateNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage:
     root = fromstring(response.read())
     result = root.find("DescribeHsmClientCertificatesResult")
-    out: capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage = capo_redshift.types.hsm_client_certificate_message.deserialize_query(
+    out: capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage = capo_redshift.types.hsm_client_certificate_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeHsmClientCertificatesResult")
-    out: capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage = capo_redshift.types.hsm_client_certificate_message.deserialize_query(
+    out: capo_redshift.types.hsm_client_certificate_message.HsmClientCertificateMessage = capo_redshift.types.hsm_client_certificate_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeHsmClientCertificates"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_hsm_client_certificates_message.serialize_query(
+    capo_redshift.types.describe_hsm_client_certificates_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

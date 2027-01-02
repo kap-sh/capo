@@ -21,7 +21,7 @@ class CreateRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateRuleGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateRuleGroupResponse:
     out: CreateRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRuleGroupResponse:
         import capo_network_firewall.types.rule_group_response
 
         out["rule_group_response"] = (
-            capo_network_firewall.types.rule_group_response.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_response._deserialize_aws_json_1_0(
                 data["RuleGroupResponse"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRuleGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateRuleGroupResponse:
+def _deserialize_cbor(data: dict) -> CreateRuleGroupResponse:
     out: CreateRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> CreateRuleGroupResponse:
         import capo_network_firewall.types.rule_group_response
 
         out["rule_group_response"] = (
-            capo_network_firewall.types.rule_group_response.deserialize_cbor(
+            capo_network_firewall.types.rule_group_response._deserialize_cbor(
                 data["RuleGroupResponse"]
             )
         )

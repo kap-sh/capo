@@ -11,7 +11,7 @@ ElasticsearchInstanceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ElasticsearchInstanceTypeList:
+def _deserialize_json(data: list) -> ElasticsearchInstanceTypeList:
     import capo_elasticsearch_service.types.es_partition_instance_type
 
     out: ElasticsearchInstanceTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ElasticsearchInstanceTypeList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._deserialize_json(
                 item
             )
         )

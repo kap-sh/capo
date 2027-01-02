@@ -17,13 +17,13 @@ class ListRegistrationsFromBrandProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRegistrationsFromBrandProfileOutput:
+def _deserialize_json(data: dict) -> ListRegistrationsFromBrandProfileOutput:
     out: ListRegistrationsFromBrandProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("registrationAssociations") is not None:
         import capo_endusermessaging.types.registration_association_summary_list
 
         out["registration_associations"] = (
-            capo_endusermessaging.types.registration_association_summary_list.deserialize_json(
+            capo_endusermessaging.types.registration_association_summary_list._deserialize_json(
                 data["registrationAssociations"]
             )
         )

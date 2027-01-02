@@ -9,12 +9,12 @@ JobResults: TypeAlias = list["capo_endusermessaging.types.job_result.JobResult"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobResults:
+def _deserialize_json(data: list) -> JobResults:
     import capo_endusermessaging.types.job_result
 
     out: JobResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_endusermessaging.types.job_result.deserialize_json(item))
+        out.append(capo_endusermessaging.types.job_result._deserialize_json(item))
     return out

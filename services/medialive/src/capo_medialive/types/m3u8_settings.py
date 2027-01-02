@@ -77,7 +77,7 @@ class M3u8Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8Settings) -> dict:
+def _serialize_json(value: M3u8Settings) -> dict:
     out: dict = {}
     if "audio_frames_per_pes" in value:
         out["audioFramesPerPes"] = value["audio_frames_per_pes"]
@@ -89,7 +89,7 @@ def serialize_json(value: M3u8Settings) -> dict:
         import capo_medialive.types.m3u8_nielsen_id3_behavior
 
         out["nielsenId3Behavior"] = (
-            capo_medialive.types.m3u8_nielsen_id3_behavior.serialize_json(
+            capo_medialive.types.m3u8_nielsen_id3_behavior._serialize_json(
                 value["nielsen_id3_behavior"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "pcr_control" in value:
         import capo_medialive.types.m3u8_pcr_control
 
-        out["pcrControl"] = capo_medialive.types.m3u8_pcr_control.serialize_json(
+        out["pcrControl"] = capo_medialive.types.m3u8_pcr_control._serialize_json(
             value["pcr_control"]
         )
     if "pcr_period" in value:
@@ -115,7 +115,7 @@ def serialize_json(value: M3u8Settings) -> dict:
         import capo_medialive.types.m3u8_scte35_behavior
 
         out["scte35Behavior"] = (
-            capo_medialive.types.m3u8_scte35_behavior.serialize_json(
+            capo_medialive.types.m3u8_scte35_behavior._serialize_json(
                 value["scte35_behavior"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: M3u8Settings) -> dict:
         import capo_medialive.types.m3u8_timed_metadata_behavior
 
         out["timedMetadataBehavior"] = (
-            capo_medialive.types.m3u8_timed_metadata_behavior.serialize_json(
+            capo_medialive.types.m3u8_timed_metadata_behavior._serialize_json(
                 value["timed_metadata_behavior"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "klv_behavior" in value:
         import capo_medialive.types.m3u8_klv_behavior
 
-        out["klvBehavior"] = capo_medialive.types.m3u8_klv_behavior.serialize_json(
+        out["klvBehavior"] = capo_medialive.types.m3u8_klv_behavior._serialize_json(
             value["klv_behavior"]
         )
     if "klv_data_pids" in value:
@@ -146,7 +146,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> M3u8Settings:
+def _deserialize_json(data: dict) -> M3u8Settings:
     out: M3u8Settings = {}  # type: ignore[typeddict-item]
     if data.get("audioFramesPerPes") is not None:
         out["audio_frames_per_pes"] = data["audioFramesPerPes"]
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_medialive.types.m3u8_nielsen_id3_behavior
 
         out["nielsen_id3_behavior"] = (
-            capo_medialive.types.m3u8_nielsen_id3_behavior.deserialize_json(
+            capo_medialive.types.m3u8_nielsen_id3_behavior._deserialize_json(
                 data["nielsenId3Behavior"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
     if data.get("pcrControl") is not None:
         import capo_medialive.types.m3u8_pcr_control
 
-        out["pcr_control"] = capo_medialive.types.m3u8_pcr_control.deserialize_json(
+        out["pcr_control"] = capo_medialive.types.m3u8_pcr_control._deserialize_json(
             data["pcrControl"]
         )
     if data.get("pcrPeriod") is not None:
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_medialive.types.m3u8_scte35_behavior
 
         out["scte35_behavior"] = (
-            capo_medialive.types.m3u8_scte35_behavior.deserialize_json(
+            capo_medialive.types.m3u8_scte35_behavior._deserialize_json(
                 data["scte35Behavior"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_medialive.types.m3u8_timed_metadata_behavior
 
         out["timed_metadata_behavior"] = (
-            capo_medialive.types.m3u8_timed_metadata_behavior.deserialize_json(
+            capo_medialive.types.m3u8_timed_metadata_behavior._deserialize_json(
                 data["timedMetadataBehavior"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
     if data.get("klvBehavior") is not None:
         import capo_medialive.types.m3u8_klv_behavior
 
-        out["klv_behavior"] = capo_medialive.types.m3u8_klv_behavior.deserialize_json(
+        out["klv_behavior"] = capo_medialive.types.m3u8_klv_behavior._deserialize_json(
             data["klvBehavior"]
         )
     if data.get("klvDataPids") is not None:

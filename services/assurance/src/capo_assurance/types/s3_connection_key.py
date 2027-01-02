@@ -14,7 +14,7 @@ class S3ConnectionKey(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ConnectionKey) -> dict:
+def _serialize_cbor(value: S3ConnectionKey) -> dict:
     out: dict = {}
     out["sourceUri"] = value["source_uri"]
     return out

@@ -35,7 +35,7 @@ class ListTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTasksRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -54,13 +54,13 @@ def serialize_aws_json_1_1(value: ListTasksRequest) -> dict:
     if "desired_status" in value:
         import capo_ecs.types.desired_status
 
-        out["desiredStatus"] = capo_ecs.types.desired_status.serialize_aws_json_1_1(
+        out["desiredStatus"] = capo_ecs.types.desired_status._serialize_aws_json_1_1(
             value["desired_status"]
         )
     if "launch_type" in value:
         import capo_ecs.types.launch_type
 
-        out["launchType"] = capo_ecs.types.launch_type.serialize_aws_json_1_1(
+        out["launchType"] = capo_ecs.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "daemon_name" in value:

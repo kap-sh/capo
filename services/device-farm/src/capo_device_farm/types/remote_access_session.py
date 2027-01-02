@@ -73,7 +73,7 @@ class RemoteAccessSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
+def _deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
     out: RemoteAccessSession = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -82,14 +82,14 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("status") is not None:
         import capo_device_farm.types.execution_status
 
         out["status"] = (
-            capo_device_farm.types.execution_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
         import capo_device_farm.types.execution_result
 
         out["result"] = (
-            capo_device_farm.types.execution_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result._deserialize_aws_json_1_1(
                 data["result"]
             )
         )
@@ -106,19 +106,19 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
     if data.get("started") is not None:
         import capo_device_farm.types.date_time
 
-        out["started"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["started"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["started"]
         )
     if data.get("stopped") is not None:
         import capo_device_farm.types.date_time
 
-        out["stopped"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["stopped"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["stopped"]
         )
     if data.get("device") is not None:
         import capo_device_farm.types.device
 
-        out["device"] = capo_device_farm.types.device.deserialize_aws_json_1_1(
+        out["device"] = capo_device_farm.types.device._deserialize_aws_json_1_1(
             data["device"]
         )
     if data.get("instanceArn") is not None:
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
         import capo_device_farm.types.billing_method
 
         out["billing_method"] = (
-            capo_device_farm.types.billing_method.deserialize_aws_json_1_1(
+            capo_device_farm.types.billing_method._deserialize_aws_json_1_1(
                 data["billingMethod"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
         import capo_device_farm.types.device_minutes
 
         out["device_minutes"] = (
-            capo_device_farm.types.device_minutes.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_minutes._deserialize_aws_json_1_1(
                 data["deviceMinutes"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
         import capo_device_farm.types.interaction_mode
 
         out["interaction_mode"] = (
-            capo_device_farm.types.interaction_mode.deserialize_aws_json_1_1(
+            capo_device_farm.types.interaction_mode._deserialize_aws_json_1_1(
                 data["interactionMode"]
             )
         )
@@ -156,14 +156,14 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
     if data.get("vpcConfig") is not None:
         import capo_device_farm.types.vpc_config
 
-        out["vpc_config"] = capo_device_farm.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_device_farm.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("deviceProxy") is not None:
         import capo_device_farm.types.device_proxy
 
         out["device_proxy"] = (
-            capo_device_farm.types.device_proxy.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_proxy._deserialize_aws_json_1_1(
                 data["deviceProxy"]
             )
         )
@@ -173,20 +173,20 @@ def deserialize_aws_json_1_1(data: dict) -> RemoteAccessSession:
         import capo_device_farm.types.remote_access_endpoints
 
         out["endpoints"] = (
-            capo_device_farm.types.remote_access_endpoints.deserialize_aws_json_1_1(
+            capo_device_farm.types.remote_access_endpoints._deserialize_aws_json_1_1(
                 data["endpoints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RemoteAccessSession) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAccessSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_device_farm.types.remote_access_endpoints
 
         out["endpoints"] = (
-            capo_device_farm.types.remote_access_endpoints.redact_sensitive(
+            capo_device_farm.types.remote_access_endpoints._redact_sensitive(
                 value["endpoints"]
             )
         )

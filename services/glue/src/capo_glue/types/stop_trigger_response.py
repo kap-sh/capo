@@ -14,7 +14,7 @@ class StopTriggerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopTriggerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopTriggerResponse:
     out: StopTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

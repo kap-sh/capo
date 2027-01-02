@@ -14,7 +14,7 @@ class GetRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRepositoryInput) -> dict:
+def _serialize_aws_json_1_1(value: GetRepositoryInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     return out

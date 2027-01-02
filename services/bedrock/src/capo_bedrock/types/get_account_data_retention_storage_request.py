@@ -14,6 +14,6 @@ class GetAccountDataRetentionStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountDataRetentionStorageRequest) -> dict:
+def _serialize_json(value: GetAccountDataRetentionStorageRequest) -> dict:
     out: dict = {}
     return out

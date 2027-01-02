@@ -11,9 +11,9 @@ Eac3AtmosCodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosCodingMode) -> str:
+def _serialize_json(value: Eac3AtmosCodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosCodingMode:
+def _deserialize_json(data: str) -> Eac3AtmosCodingMode:
     return cast(Eac3AtmosCodingMode, data)

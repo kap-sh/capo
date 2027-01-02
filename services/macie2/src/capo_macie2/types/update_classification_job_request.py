@@ -17,12 +17,12 @@ class UpdateClassificationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClassificationJobRequest) -> dict:
+def _serialize_json(value: UpdateClassificationJobRequest) -> dict:
     out: dict = {}
     if "job_status" in value:
         import capo_macie2.types.job_status
 
-        out["jobStatus"] = capo_macie2.types.job_status.serialize_json(
+        out["jobStatus"] = capo_macie2.types.job_status._serialize_json(
             value["job_status"]
         )
     return out

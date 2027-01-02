@@ -19,12 +19,12 @@ class Severity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Severity:
+def _deserialize_json(data: dict) -> Severity:
     out: Severity = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         import capo_macie2.types.severity_description
 
-        out["description"] = capo_macie2.types.severity_description.deserialize_json(
+        out["description"] = capo_macie2.types.severity_description._deserialize_json(
             data["description"]
         )
     if data.get("score") is not None:

@@ -56,7 +56,7 @@ class UpdateAppPaymentRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
+def _serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
     out: dict = {}
     if "payment_registration_id" in value:
         out["paymentRegistrationId"] = value["payment_registration_id"]
@@ -66,7 +66,7 @@ def serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
         import capo_appmonetization.types.developer_address
 
         out["developerAddress"] = (
-            capo_appmonetization.types.developer_address.serialize_json(
+            capo_appmonetization.types.developer_address._serialize_json(
                 value["developer_address"]
             )
         )
@@ -83,21 +83,21 @@ def serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
     if "invoice_logo" in value:
         import capo_appmonetization.types.invoice_logo
 
-        out["invoiceLogo"] = capo_appmonetization.types.invoice_logo.serialize_json(
+        out["invoiceLogo"] = capo_appmonetization.types.invoice_logo._serialize_json(
             value["invoice_logo"]
         )
     if "tax_registrations" in value:
         import capo_appmonetization.types.tax_registration_list
 
         out["taxRegistrations"] = (
-            capo_appmonetization.types.tax_registration_list.serialize_json(
+            capo_appmonetization.types.tax_registration_list._serialize_json(
                 value["tax_registrations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAppPaymentRegistrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAppPaymentRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"
@@ -105,7 +105,7 @@ def redact_sensitive(value: UpdateAppPaymentRegistrationRequest) -> dict[str, An
         import capo_appmonetization.types.developer_address
 
         out["developer_address"] = (
-            capo_appmonetization.types.developer_address.redact_sensitive(
+            capo_appmonetization.types.developer_address._redact_sensitive(
                 value["developer_address"]
             )
         )
@@ -125,7 +125,7 @@ def redact_sensitive(value: UpdateAppPaymentRegistrationRequest) -> dict[str, An
         import capo_appmonetization.types.tax_registration_list
 
         out["tax_registrations"] = (
-            capo_appmonetization.types.tax_registration_list.redact_sensitive(
+            capo_appmonetization.types.tax_registration_list._redact_sensitive(
                 value["tax_registrations"]
             )
         )

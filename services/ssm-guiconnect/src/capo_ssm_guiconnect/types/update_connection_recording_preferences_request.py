@@ -17,12 +17,12 @@ class UpdateConnectionRecordingPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectionRecordingPreferencesRequest) -> dict:
+def _serialize_json(value: UpdateConnectionRecordingPreferencesRequest) -> dict:
     out: dict = {}
     import capo_ssm_guiconnect.types.connection_recording_preferences
 
     out["ConnectionRecordingPreferences"] = (
-        capo_ssm_guiconnect.types.connection_recording_preferences.serialize_json(
+        capo_ssm_guiconnect.types.connection_recording_preferences._serialize_json(
             value["connection_recording_preferences"]
         )
     )

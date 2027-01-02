@@ -19,7 +19,7 @@ class UpdateRuntimeConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRuntimeConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRuntimeConfigurationInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: UpdateRuntimeConfigurationInput) -> dict:
         import capo_gamelift.types.runtime_configuration
 
         out["RuntimeConfiguration"] = (
-            capo_gamelift.types.runtime_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.runtime_configuration._serialize_aws_json_1_1(
                 value["runtime_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateRuntimeConfigurationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRuntimeConfigurationInput) -> dict:
+def _serialize_cbor(value: UpdateRuntimeConfigurationInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: UpdateRuntimeConfigurationInput) -> dict:
         import capo_gamelift.types.runtime_configuration
 
         out["RuntimeConfiguration"] = (
-            capo_gamelift.types.runtime_configuration.serialize_cbor(
+            capo_gamelift.types.runtime_configuration._serialize_cbor(
                 value["runtime_configuration"]
             )
         )

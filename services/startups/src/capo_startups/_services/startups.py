@@ -111,7 +111,7 @@ class StartupsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[StartupsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -180,7 +180,7 @@ class StartupsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpendSummary")
         )
 

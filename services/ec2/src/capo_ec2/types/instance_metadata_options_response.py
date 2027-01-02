@@ -39,14 +39,14 @@ class InstanceMetadataOptionsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
+def _deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
     out: InstanceMetadataOptionsResponse = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.instance_metadata_options_state
 
         out["state"] = (
-            capo_ec2.types.instance_metadata_options_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_options_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
     if child_http_tokens is not None:
         import capo_ec2.types.http_tokens_state
 
-        out["http_tokens"] = capo_ec2.types.http_tokens_state.deserialize_ec2_query(
+        out["http_tokens"] = capo_ec2.types.http_tokens_state._deserialize_ec2_query(
             child_http_tokens
         )
     child_http_put_response_hop_limit = el.find("httpPutResponseHopLimit")
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
         import capo_ec2.types.instance_metadata_endpoint_state
 
         out["http_endpoint"] = (
-            capo_ec2.types.instance_metadata_endpoint_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_endpoint_state._deserialize_ec2_query(
                 child_http_endpoint
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
         import capo_ec2.types.instance_metadata_protocol_state
 
         out["http_protocol_ipv6"] = (
-            capo_ec2.types.instance_metadata_protocol_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_protocol_state._deserialize_ec2_query(
                 child_http_protocol_ipv6
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataOptionsResponse:
         import capo_ec2.types.instance_metadata_tags_state
 
         out["instance_metadata_tags"] = (
-            capo_ec2.types.instance_metadata_tags_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_tags_state._deserialize_ec2_query(
                 child_instance_metadata_tags
             )
         )

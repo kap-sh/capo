@@ -37,7 +37,7 @@ class CreateOdbPeeringConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateOdbPeeringConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateOdbPeeringConnectionInput) -> dict:
     out: dict = {}
     out["odbNetworkId"] = value["odb_network_id"]
     out["peerNetworkId"] = value["peer_network_id"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: CreateOdbPeeringConnectionInput) -> dict:
         import capo_odb.types.peered_cidr_list
 
         out["peerNetworkCidrsToBeAdded"] = (
-            capo_odb.types.peered_cidr_list.serialize_aws_json_1_0(
+            capo_odb.types.peered_cidr_list._serialize_aws_json_1_0(
                 value["peer_network_cidrs_to_be_added"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: CreateOdbPeeringConnectionInput) -> dict:
         import capo_odb.types.peer_network_route_table_id_list
 
         out["peerNetworkRouteTableIds"] = (
-            capo_odb.types.peer_network_route_table_id_list.serialize_aws_json_1_0(
+            capo_odb.types.peer_network_route_table_id_list._serialize_aws_json_1_0(
                 value["peer_network_route_table_ids"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: CreateOdbPeeringConnectionInput) -> dict:
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

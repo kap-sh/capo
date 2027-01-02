@@ -33,32 +33,32 @@ class ModelMonitorExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorExecutionSummary:
     out: ModelMonitorExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["scheduled_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["scheduled_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["ScheduledAt"]
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.model_monitor_execution_status
 
         out["status"] = (
-            capo_sagemaker.types.model_monitor_execution_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["started_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["ended_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["ended_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndedAt"]
         )
     if data.get("TracesSampled") is not None:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelMonitorExecutionSummary:
         import capo_sagemaker.types.model_monitor_execution_reason_code
 
         out["reason_code"] = (
-            capo_sagemaker.types.model_monitor_execution_reason_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_execution_reason_code._deserialize_aws_json_1_1(
                 data["ReasonCode"]
             )
         )

@@ -16,7 +16,7 @@ class ResourceDependencyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDependencyException_:
+def _deserialize_json(data: dict) -> ResourceDependencyException_:
     out: ResourceDependencyException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -46,7 +46,7 @@ class ResourceDependencyException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceDependencyException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

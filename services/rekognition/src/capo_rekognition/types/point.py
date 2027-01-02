@@ -16,7 +16,7 @@ class Point(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Point) -> dict:
+def _serialize_aws_json_1_1(value: Point) -> dict:
     out: dict = {}
     if "x" in value:
         out["X"] = (
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: Point) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Point:
+def _deserialize_aws_json_1_1(data: dict) -> Point:
     out: Point = {}  # type: ignore[typeddict-item]
     if data.get("X") is not None:
         out["x"] = float(data["X"])

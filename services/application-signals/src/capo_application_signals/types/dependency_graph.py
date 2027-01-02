@@ -17,18 +17,18 @@ class DependencyGraph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DependencyGraph:
+def _deserialize_json(data: dict) -> DependencyGraph:
     out: DependencyGraph = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:
         import capo_application_signals.types.nodes
 
-        out["nodes"] = capo_application_signals.types.nodes.deserialize_json(
+        out["nodes"] = capo_application_signals.types.nodes._deserialize_json(
             data["Nodes"]
         )
     if data.get("Edges") is not None:
         import capo_application_signals.types.edges
 
-        out["edges"] = capo_application_signals.types.edges.deserialize_json(
+        out["edges"] = capo_application_signals.types.edges._deserialize_json(
             data["Edges"]
         )
     return out

@@ -21,13 +21,13 @@ class MaintenanceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceSettings) -> dict:
+def _serialize_json(value: MaintenanceSettings) -> dict:
     out: dict = {}
     if "iceberg_compaction" in value:
         import capo_s3tables.types.migration_compaction_settings
 
         out["icebergCompaction"] = (
-            capo_s3tables.types.migration_compaction_settings.serialize_json(
+            capo_s3tables.types.migration_compaction_settings._serialize_json(
                 value["iceberg_compaction"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: MaintenanceSettings) -> dict:
         import capo_s3tables.types.migration_snapshot_management_settings
 
         out["icebergSnapshotManagement"] = (
-            capo_s3tables.types.migration_snapshot_management_settings.serialize_json(
+            capo_s3tables.types.migration_snapshot_management_settings._serialize_json(
                 value["iceberg_snapshot_management"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MaintenanceSettings:
+def _deserialize_json(data: dict) -> MaintenanceSettings:
     out: MaintenanceSettings = {}  # type: ignore[typeddict-item]
     if data.get("icebergCompaction") is not None:
         import capo_s3tables.types.migration_compaction_settings
 
         out["iceberg_compaction"] = (
-            capo_s3tables.types.migration_compaction_settings.deserialize_json(
+            capo_s3tables.types.migration_compaction_settings._deserialize_json(
                 data["icebergCompaction"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> MaintenanceSettings:
         import capo_s3tables.types.migration_snapshot_management_settings
 
         out["iceberg_snapshot_management"] = (
-            capo_s3tables.types.migration_snapshot_management_settings.deserialize_json(
+            capo_s3tables.types.migration_snapshot_management_settings._deserialize_json(
                 data["icebergSnapshotManagement"]
             )
         )

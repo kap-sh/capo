@@ -18,13 +18,13 @@ class DisassociateMpaTeamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateMpaTeamOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateMpaTeamOutput:
     out: DisassociateMpaTeamOutput = {}  # type: ignore[typeddict-item]
     if data.get("MpaTeamAssociation") is not None:
         import capo_payment_cryptography.types.mpa_team_association
 
         out["mpa_team_association"] = (
-            capo_payment_cryptography.types.mpa_team_association.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.mpa_team_association._deserialize_aws_json_1_0(
                 data["MpaTeamAssociation"]
             )
         )

@@ -9,9 +9,9 @@ S3DeliveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DeliveryStatus) -> str:
+def _serialize_json(value: S3DeliveryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3DeliveryStatus:
+def _deserialize_json(data: str) -> S3DeliveryStatus:
     return cast(S3DeliveryStatus, data)

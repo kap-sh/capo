@@ -14,14 +14,14 @@ class AutoTerminationPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoTerminationPolicy) -> dict:
+def _serialize_aws_json_1_1(value: AutoTerminationPolicy) -> dict:
     out: dict = {}
     if "idle_timeout" in value:
         out["IdleTimeout"] = value["idle_timeout"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoTerminationPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> AutoTerminationPolicy:
     out: AutoTerminationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("IdleTimeout") is not None:
         out["idle_timeout"] = data["IdleTimeout"]

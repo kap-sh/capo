@@ -24,7 +24,7 @@ class SuspendedState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuspendedState) -> dict:
+def _serialize_aws_json_1_1(value: SuspendedState) -> dict:
     out: dict = {}
     if "dynamic_scaling_in_suspended" in value:
         out["DynamicScalingInSuspended"] = value["dynamic_scaling_in_suspended"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SuspendedState) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SuspendedState:
+def _deserialize_aws_json_1_1(data: dict) -> SuspendedState:
     out: SuspendedState = {}  # type: ignore[typeddict-item]
     if data.get("DynamicScalingInSuspended") is not None:
         out["dynamic_scaling_in_suspended"] = data["DynamicScalingInSuspended"]

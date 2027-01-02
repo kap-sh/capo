@@ -19,13 +19,13 @@ class GetObjectTypeAttributeStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsResponse:
+def _deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsResponse:
     out: GetObjectTypeAttributeStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statistics") is not None:
         import capo_customer_profiles.types.get_object_type_attribute_statistics_stats
 
         out["statistics"] = (
-            capo_customer_profiles.types.get_object_type_attribute_statistics_stats.deserialize_json(
+            capo_customer_profiles.types.get_object_type_attribute_statistics_stats._deserialize_json(
                 data["Statistics"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsResponse:
     if data.get("CalculatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["calculated_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["calculated_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CalculatedAt"]
         )
     else:

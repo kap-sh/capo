@@ -33,13 +33,13 @@ class GetAutoScalingGroupRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAutoScalingGroupRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAutoScalingGroupRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: GetAutoScalingGroupRecommendationsRequest) -> 
         import capo_compute_optimizer.types.auto_scaling_group_arns
 
         out["autoScalingGroupArns"] = (
-            capo_compute_optimizer.types.auto_scaling_group_arns.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_arns._serialize_aws_json_1_0(
                 value["auto_scaling_group_arns"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_0(value: GetAutoScalingGroupRecommendationsRequest) -> 
     if "filters" in value:
         import capo_compute_optimizer.types.filters
 
-        out["filters"] = capo_compute_optimizer.types.filters.serialize_aws_json_1_0(
+        out["filters"] = capo_compute_optimizer.types.filters._serialize_aws_json_1_0(
             value["filters"]
         )
     if "recommendation_preferences" in value:
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_aws_json_1_0(
                 value["recommendation_preferences"]
             )
         )
@@ -73,19 +73,19 @@ def serialize_aws_json_1_0(value: GetAutoScalingGroupRecommendationsRequest) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAutoScalingGroupRecommendationsRequest) -> dict:
+def _serialize_cbor(value: GetAutoScalingGroupRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "auto_scaling_group_arns" in value:
         import capo_compute_optimizer.types.auto_scaling_group_arns
 
         out["autoScalingGroupArns"] = (
-            capo_compute_optimizer.types.auto_scaling_group_arns.serialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_arns._serialize_cbor(
                 value["auto_scaling_group_arns"]
             )
         )
@@ -96,14 +96,14 @@ def serialize_cbor(value: GetAutoScalingGroupRecommendationsRequest) -> dict:
     if "filters" in value:
         import capo_compute_optimizer.types.filters
 
-        out["filters"] = capo_compute_optimizer.types.filters.serialize_cbor(
+        out["filters"] = capo_compute_optimizer.types.filters._serialize_cbor(
             value["filters"]
         )
     if "recommendation_preferences" in value:
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_cbor(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_cbor(
                 value["recommendation_preferences"]
             )
         )

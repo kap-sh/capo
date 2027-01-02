@@ -12,5 +12,5 @@ UnprocessedErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UnprocessedErrorCode:
+def _deserialize_json(data: str) -> UnprocessedErrorCode:
     return cast(UnprocessedErrorCode, data)

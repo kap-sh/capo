@@ -25,7 +25,7 @@ class OpenSearchManagedClusterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchManagedClusterConfiguration) -> dict:
+def _serialize_json(value: OpenSearchManagedClusterConfiguration) -> dict:
     out: dict = {}
     out["domainEndpoint"] = value["domain_endpoint"]
     out["domainArn"] = value["domain_arn"]
@@ -33,14 +33,14 @@ def serialize_json(value: OpenSearchManagedClusterConfiguration) -> dict:
     import capo_bedrock_agent.types.open_search_managed_cluster_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.open_search_managed_cluster_field_mapping.serialize_json(
+        capo_bedrock_agent.types.open_search_managed_cluster_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OpenSearchManagedClusterConfiguration:
+def _deserialize_json(data: dict) -> OpenSearchManagedClusterConfiguration:
     out: OpenSearchManagedClusterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("domainEndpoint") is not None:
         out["domain_endpoint"] = data["domainEndpoint"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> OpenSearchManagedClusterConfiguration:
         import capo_bedrock_agent.types.open_search_managed_cluster_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.open_search_managed_cluster_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.open_search_managed_cluster_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> OpenSearchManagedClusterConfiguration:
     return out
 
 
-def redact_sensitive(value: OpenSearchManagedClusterConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OpenSearchManagedClusterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vector_index_name" in value:
         out["vector_index_name"] = "*** Sensitive Data Redacted ***"

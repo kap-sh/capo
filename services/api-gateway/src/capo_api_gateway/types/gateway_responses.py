@@ -19,13 +19,15 @@ class GatewayResponses(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GatewayResponses:
+def _deserialize_json(data: dict) -> GatewayResponses:
     out: GatewayResponses = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_gateway_response
 
-        out["items"] = capo_api_gateway.types.list_of_gateway_response.deserialize_json(
-            data["item"]
+        out["items"] = (
+            capo_api_gateway.types.list_of_gateway_response._deserialize_json(
+                data["item"]
+            )
         )
     if data.get("position") is not None:
         out["position"] = data["position"]

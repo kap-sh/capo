@@ -35,35 +35,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_interconnect.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_interconnect.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_interconnect.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_interconnect.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InterconnectClientException":
-            raise capo_interconnect.errors.interconnect_client_exception.InterconnectClientException.from_cbor(
+            raise capo_interconnect.errors.interconnect_client_exception.InterconnectClientException._from_cbor(
                 data, message, response=response
             )
         case "InterconnectServerException":
-            raise capo_interconnect.errors.interconnect_server_exception.InterconnectServerException.from_cbor(
+            raise capo_interconnect.errors.interconnect_server_exception.InterconnectServerException._from_cbor(
                 data, message, response=response
             )
         case "InterconnectValidationException":
-            raise capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException.from_cbor(
+            raise capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_interconnect.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_interconnect.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_interconnect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_cbor(
+            raise capo_interconnect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_interconnect.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_interconnect.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
 ) -> (
     capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse
 ):
-    out: capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_interconnect.types.list_tags_for_resource_response.deserialize_cbor(
+    out: capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_interconnect.types.list_tags_for_resource_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -86,7 +86,7 @@ async def async_handle_response(
 ) -> (
     capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse
 ):
-    out: capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_interconnect.types.list_tags_for_resource_response.deserialize_cbor(
+    out: capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_interconnect.types.list_tags_for_resource_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_interconnect.types.list_tags_for_resource_request.serialize_cbor(input_)
+        capo_interconnect.types.list_tags_for_resource_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

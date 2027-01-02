@@ -11,7 +11,7 @@ DeployActionExecutionTargetList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeployActionExecutionTargetList:
+def _deserialize_aws_json_1_1(data: list) -> DeployActionExecutionTargetList:
     import capo_codepipeline.types.deploy_action_execution_target
 
     out: DeployActionExecutionTargetList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeployActionExecutionTargetList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.deploy_action_execution_target.deserialize_aws_json_1_1(
+            capo_codepipeline.types.deploy_action_execution_target._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> DeployActionExecutionTargetList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DeployActionExecutionTargetList:
+def _deserialize_cbor(data: list) -> DeployActionExecutionTargetList:
     import capo_codepipeline.types.deploy_action_execution_target
 
     out: DeployActionExecutionTargetList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> DeployActionExecutionTargetList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.deploy_action_execution_target.deserialize_cbor(
+            capo_codepipeline.types.deploy_action_execution_target._deserialize_cbor(
                 item
             )
         )

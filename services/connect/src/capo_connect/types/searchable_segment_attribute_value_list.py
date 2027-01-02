@@ -11,5 +11,5 @@ SearchableSegmentAttributeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableSegmentAttributeValueList) -> list:
+def _serialize_json(value: SearchableSegmentAttributeValueList) -> list:
     return list(value)

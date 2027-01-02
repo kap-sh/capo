@@ -13,14 +13,14 @@ AttributeMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AttributeMap:
+def _deserialize_aws_json_1_0(data: dict) -> AttributeMap:
     out: AttributeMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_dynamodb_streams.types.attribute_value
 
-        out[key] = capo_dynamodb_streams.types.attribute_value.deserialize_aws_json_1_0(
-            value
+        out[key] = (
+            capo_dynamodb_streams.types.attribute_value._deserialize_aws_json_1_0(value)
         )
     return out

@@ -25,7 +25,7 @@ class GrantContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GrantContext:
+def _deserialize_aws_json_1_0(data: dict) -> GrantContext:
     out: GrantContext = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> GrantContext:
         import capo_coda_access.types.provided_context
 
         out["provided_context"] = (
-            capo_coda_access.types.provided_context.deserialize_aws_json_1_0(
+            capo_coda_access.types.provided_context._deserialize_aws_json_1_0(
                 data["ProvidedContext"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> GrantContext:
     if data.get("ExpiresAt") is not None:
         import capo_coda_access.types.timestamp
 
-        out["expires_at"] = capo_coda_access.types.timestamp.deserialize_aws_json_1_0(
+        out["expires_at"] = capo_coda_access.types.timestamp._deserialize_aws_json_1_0(
             data["ExpiresAt"]
         )
     else:
@@ -58,13 +58,13 @@ def deserialize_aws_json_1_0(data: dict) -> GrantContext:
     return out
 
 
-def redact_sensitive(value: GrantContext) -> dict[str, Any]:
+def _redact_sensitive(value: GrantContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provided_context" in value:
         import capo_coda_access.types.provided_context
 
         out["provided_context"] = (
-            capo_coda_access.types.provided_context.redact_sensitive(
+            capo_coda_access.types.provided_context._redact_sensitive(
                 value["provided_context"]
             )
         )

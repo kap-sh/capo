@@ -22,7 +22,7 @@ class NodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeConfig) -> dict:
+def _serialize_json(value: NodeConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -30,7 +30,7 @@ def serialize_json(value: NodeConfig) -> dict:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["Type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.serialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._serialize_json(
                 value["type"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: NodeConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NodeConfig:
+def _deserialize_json(data: dict) -> NodeConfig:
     out: NodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> NodeConfig:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["Type"]
             )
         )

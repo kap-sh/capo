@@ -18,13 +18,13 @@ class UpdateSyncConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSyncConfigurationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSyncConfigurationOutput:
     out: UpdateSyncConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfiguration") is not None:
         import capo_codestar_connections.types.sync_configuration
 
         out["sync_configuration"] = (
-            capo_codestar_connections.types.sync_configuration.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_configuration._deserialize_aws_json_1_0(
                 data["SyncConfiguration"]
             )
         )

@@ -17,13 +17,13 @@ class SearchContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchContentResponse:
+def _deserialize_json(data: dict) -> SearchContentResponse:
     out: SearchContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentSummaries") is not None:
         import capo_qconnect.types.content_summary_list
 
         out["content_summaries"] = (
-            capo_qconnect.types.content_summary_list.deserialize_json(
+            capo_qconnect.types.content_summary_list._deserialize_json(
                 data["contentSummaries"]
             )
         )

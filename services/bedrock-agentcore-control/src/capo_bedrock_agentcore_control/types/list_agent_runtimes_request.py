@@ -19,6 +19,6 @@ class ListAgentRuntimesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentRuntimesRequest) -> dict:
+def _serialize_json(value: ListAgentRuntimesRequest) -> dict:
     out: dict = {}
     return out

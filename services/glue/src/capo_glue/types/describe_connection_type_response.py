@@ -56,7 +56,7 @@ class DescribeConnectionTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
     out: DescribeConnectionTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionType") is not None:
         out["connection_type"] = data["ConnectionType"]
@@ -65,14 +65,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
     if data.get("Capabilities") is not None:
         import capo_glue.types.capabilities
 
-        out["capabilities"] = capo_glue.types.capabilities.deserialize_aws_json_1_1(
+        out["capabilities"] = capo_glue.types.capabilities._deserialize_aws_json_1_1(
             data["Capabilities"]
         )
     if data.get("ConnectionProperties") is not None:
         import capo_glue.types.properties_map
 
         out["connection_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["ConnectionProperties"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.properties_map
 
         out["connection_options"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["ConnectionOptions"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.auth_configuration
 
         out["authentication_configuration"] = (
-            capo_glue.types.auth_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.auth_configuration._deserialize_aws_json_1_1(
                 data["AuthenticationConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.compute_environment_configuration_map
 
         out["compute_environment_configurations"] = (
-            capo_glue.types.compute_environment_configuration_map.deserialize_aws_json_1_1(
+            capo_glue.types.compute_environment_configuration_map._deserialize_aws_json_1_1(
                 data["ComputeEnvironmentConfigurations"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.properties_map
 
         out["physical_connection_requirements"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["PhysicalConnectionRequirements"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.properties_map
 
         out["athena_connection_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["AthenaConnectionProperties"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.properties_map
 
         out["python_connection_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["PythonConnectionProperties"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.properties_map
 
         out["spark_connection_properties"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["SparkConnectionProperties"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionTypeResponse:
         import capo_glue.types.rest_configuration
 
         out["rest_configuration"] = (
-            capo_glue.types.rest_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.rest_configuration._deserialize_aws_json_1_1(
                 data["RestConfiguration"]
             )
         )

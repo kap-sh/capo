@@ -44,7 +44,7 @@ class LineageNodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageNodeSummary:
+def _deserialize_json(data: dict) -> LineageNodeSummary:
     out: LineageNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> LineageNodeSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> LineageNodeSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> LineageNodeSummary:
         import capo_datazone.types._prelude.timestamp
 
         out["event_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["eventTimestamp"]
             )
         )

@@ -17,11 +17,11 @@ class CreateStreamKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamKeyRequest) -> dict:
+def _serialize_json(value: CreateStreamKeyRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     if "tags" in value:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs.types.tags._serialize_json(value["tags"])
     return out

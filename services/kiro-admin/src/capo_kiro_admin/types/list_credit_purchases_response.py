@@ -19,13 +19,13 @@ class ListCreditPurchasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCreditPurchasesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListCreditPurchasesResponse:
     out: ListCreditPurchasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("creditPurchases") is not None:
         import capo_kiro_admin.types.credit_purchase_list
 
         out["credit_purchases"] = (
-            capo_kiro_admin.types.credit_purchase_list.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.credit_purchase_list._deserialize_aws_json_1_0(
                 data["creditPurchases"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListCreditPurchasesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCreditPurchasesResponse:
+def _deserialize_cbor(data: dict) -> ListCreditPurchasesResponse:
     out: ListCreditPurchasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("creditPurchases") is not None:
         import capo_kiro_admin.types.credit_purchase_list
 
         out["credit_purchases"] = (
-            capo_kiro_admin.types.credit_purchase_list.deserialize_cbor(
+            capo_kiro_admin.types.credit_purchase_list._deserialize_cbor(
                 data["creditPurchases"]
             )
         )

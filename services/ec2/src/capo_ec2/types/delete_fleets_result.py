@@ -23,14 +23,14 @@ class DeleteFleetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteFleetsResult:
+def _deserialize_ec2_query(el: Element) -> DeleteFleetsResult:
     out: DeleteFleetsResult = {}  # type: ignore[typeddict-item]
     child_successful_fleet_deletions = el.find("successfulFleetDeletionSet")
     if child_successful_fleet_deletions is not None:
         import capo_ec2.types.delete_fleet_success_set
 
         out["successful_fleet_deletions"] = (
-            capo_ec2.types.delete_fleet_success_set.deserialize_ec2_query(
+            capo_ec2.types.delete_fleet_success_set._deserialize_ec2_query(
                 child_successful_fleet_deletions
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> DeleteFleetsResult:
         import capo_ec2.types.delete_fleet_error_set
 
         out["unsuccessful_fleet_deletions"] = (
-            capo_ec2.types.delete_fleet_error_set.deserialize_ec2_query(
+            capo_ec2.types.delete_fleet_error_set._deserialize_ec2_query(
                 child_unsuccessful_fleet_deletions
             )
         )

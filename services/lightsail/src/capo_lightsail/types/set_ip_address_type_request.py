@@ -23,17 +23,17 @@ class SetIpAddressTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetIpAddressTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetIpAddressTypeRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.resource_type
 
-    out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
+    out["resourceType"] = capo_lightsail.types.resource_type._serialize_aws_json_1_1(
         value["resource_type"]
     )
     out["resourceName"] = value["resource_name"]
     import capo_lightsail.types.ip_address_type
 
-    out["ipAddressType"] = capo_lightsail.types.ip_address_type.serialize_aws_json_1_1(
+    out["ipAddressType"] = capo_lightsail.types.ip_address_type._serialize_aws_json_1_1(
         value["ip_address_type"]
     )
     if "accept_bundle_update" in value:

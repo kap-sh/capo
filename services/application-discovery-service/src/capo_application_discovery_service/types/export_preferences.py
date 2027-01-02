@@ -23,7 +23,7 @@ ExportPreferences: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportPreferences) -> dict:
+def _serialize_aws_json_1_1(value: ExportPreferences) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportPreferences: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ExportPreferences) -> dict:
         import capo_application_discovery_service.types.ec2_recommendations_export_preferences
 
         return {
-            "ec2RecommendationsPreferences": capo_application_discovery_service.types.ec2_recommendations_export_preferences.serialize_aws_json_1_1(
+            "ec2RecommendationsPreferences": capo_application_discovery_service.types.ec2_recommendations_export_preferences._serialize_aws_json_1_1(
                 value["ec2RecommendationsPreferences"]
             )
         }

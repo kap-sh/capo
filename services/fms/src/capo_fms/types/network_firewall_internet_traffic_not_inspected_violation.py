@@ -56,7 +56,7 @@ class NetworkFirewallInternetTrafficNotInspectedViolation(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> NetworkFirewallInternetTrafficNotInspectedViolation:
     out: NetworkFirewallInternetTrafficNotInspectedViolation = {}  # type: ignore[typeddict-item]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(
     if data.get("ViolatingRoutes") is not None:
         import capo_fms.types.routes
 
-        out["violating_routes"] = capo_fms.types.routes.deserialize_aws_json_1_1(
+        out["violating_routes"] = capo_fms.types.routes._deserialize_aws_json_1_1(
             data["ViolatingRoutes"]
         )
     if data.get("IsRouteTableUsedInDifferentAZ") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.expected_routes
 
         out["expected_firewall_subnet_routes"] = (
-            capo_fms.types.expected_routes.deserialize_aws_json_1_1(
+            capo_fms.types.expected_routes._deserialize_aws_json_1_1(
                 data["ExpectedFirewallSubnetRoutes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.routes
 
         out["actual_firewall_subnet_routes"] = (
-            capo_fms.types.routes.deserialize_aws_json_1_1(
+            capo_fms.types.routes._deserialize_aws_json_1_1(
                 data["ActualFirewallSubnetRoutes"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.expected_routes
 
         out["expected_internet_gateway_routes"] = (
-            capo_fms.types.expected_routes.deserialize_aws_json_1_1(
+            capo_fms.types.expected_routes._deserialize_aws_json_1_1(
                 data["ExpectedInternetGatewayRoutes"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.routes
 
         out["actual_internet_gateway_routes"] = (
-            capo_fms.types.routes.deserialize_aws_json_1_1(
+            capo_fms.types.routes._deserialize_aws_json_1_1(
                 data["ActualInternetGatewayRoutes"]
             )
         )
@@ -130,7 +130,9 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkFirewallInternetTrafficNotInspectedViolation:
+def _deserialize_cbor(
+    data: dict,
+) -> NetworkFirewallInternetTrafficNotInspectedViolation:
     out: NetworkFirewallInternetTrafficNotInspectedViolation = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -141,7 +143,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallInternetTrafficNotInspectedVi
     if data.get("ViolatingRoutes") is not None:
         import capo_fms.types.routes
 
-        out["violating_routes"] = capo_fms.types.routes.deserialize_cbor(
+        out["violating_routes"] = capo_fms.types.routes._deserialize_cbor(
             data["ViolatingRoutes"]
         )
     if data.get("IsRouteTableUsedInDifferentAZ") is not None:
@@ -162,14 +164,14 @@ def deserialize_cbor(data: dict) -> NetworkFirewallInternetTrafficNotInspectedVi
         import capo_fms.types.expected_routes
 
         out["expected_firewall_subnet_routes"] = (
-            capo_fms.types.expected_routes.deserialize_cbor(
+            capo_fms.types.expected_routes._deserialize_cbor(
                 data["ExpectedFirewallSubnetRoutes"]
             )
         )
     if data.get("ActualFirewallSubnetRoutes") is not None:
         import capo_fms.types.routes
 
-        out["actual_firewall_subnet_routes"] = capo_fms.types.routes.deserialize_cbor(
+        out["actual_firewall_subnet_routes"] = capo_fms.types.routes._deserialize_cbor(
             data["ActualFirewallSubnetRoutes"]
         )
     if data.get("InternetGatewayId") is not None:
@@ -182,14 +184,14 @@ def deserialize_cbor(data: dict) -> NetworkFirewallInternetTrafficNotInspectedVi
         import capo_fms.types.expected_routes
 
         out["expected_internet_gateway_routes"] = (
-            capo_fms.types.expected_routes.deserialize_cbor(
+            capo_fms.types.expected_routes._deserialize_cbor(
                 data["ExpectedInternetGatewayRoutes"]
             )
         )
     if data.get("ActualInternetGatewayRoutes") is not None:
         import capo_fms.types.routes
 
-        out["actual_internet_gateway_routes"] = capo_fms.types.routes.deserialize_cbor(
+        out["actual_internet_gateway_routes"] = capo_fms.types.routes._deserialize_cbor(
             data["ActualInternetGatewayRoutes"]
         )
     if data.get("VpcId") is not None:

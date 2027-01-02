@@ -17,7 +17,7 @@ class GetCommitInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommitInput) -> dict:
+def _serialize_aws_json_1_1(value: GetCommitInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["commitId"] = value["commit_id"]

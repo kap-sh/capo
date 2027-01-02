@@ -11,19 +11,19 @@ OriginGroupSelectionCriteria: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: OriginGroupSelectionCriteria) -> str:
+def _to_xml_text(value: OriginGroupSelectionCriteria) -> str:
     return value
 
 
-def from_xml_text(text: str) -> OriginGroupSelectionCriteria:
+def _from_xml_text(text: str) -> OriginGroupSelectionCriteria:
     return cast(OriginGroupSelectionCriteria, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: OriginGroupSelectionCriteria, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> OriginGroupSelectionCriteria:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> OriginGroupSelectionCriteria:
+    return _from_xml_text(el.text or "")

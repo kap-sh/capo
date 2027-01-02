@@ -11,7 +11,7 @@ MobileDeviceAccessRulesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessRulesList:
+def _deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessRulesList:
     import capo_workmail.types.mobile_device_access_rule
 
     out: MobileDeviceAccessRulesList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> MobileDeviceAccessRulesList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.mobile_device_access_rule.deserialize_aws_json_1_1(item)
+            capo_workmail.types.mobile_device_access_rule._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

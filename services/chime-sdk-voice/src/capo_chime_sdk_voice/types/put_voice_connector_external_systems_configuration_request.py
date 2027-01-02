@@ -24,13 +24,15 @@ class PutVoiceConnectorExternalSystemsConfigurationRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorExternalSystemsConfigurationRequest) -> dict:
+def _serialize_json(
+    value: PutVoiceConnectorExternalSystemsConfigurationRequest,
+) -> dict:
     out: dict = {}
     if "session_border_controller_types" in value:
         import capo_chime_sdk_voice.types.session_border_controller_type_list
 
         out["SessionBorderControllerTypes"] = (
-            capo_chime_sdk_voice.types.session_border_controller_type_list.serialize_json(
+            capo_chime_sdk_voice.types.session_border_controller_type_list._serialize_json(
                 value["session_border_controller_types"]
             )
         )
@@ -38,7 +40,7 @@ def serialize_json(value: PutVoiceConnectorExternalSystemsConfigurationRequest) 
         import capo_chime_sdk_voice.types.contact_center_system_type_list
 
         out["ContactCenterSystemTypes"] = (
-            capo_chime_sdk_voice.types.contact_center_system_type_list.serialize_json(
+            capo_chime_sdk_voice.types.contact_center_system_type_list._serialize_json(
                 value["contact_center_system_types"]
             )
         )

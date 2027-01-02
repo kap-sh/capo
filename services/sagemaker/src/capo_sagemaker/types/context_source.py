@@ -19,7 +19,7 @@ class ContextSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContextSource) -> dict:
+def _serialize_aws_json_1_1(value: ContextSource) -> dict:
     out: dict = {}
     if "source_uri" in value:
         out["SourceUri"] = value["source_uri"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ContextSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContextSource:
+def _deserialize_aws_json_1_1(data: dict) -> ContextSource:
     out: ContextSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceUri") is not None:
         out["source_uri"] = data["SourceUri"]

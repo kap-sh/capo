@@ -67,7 +67,7 @@ class Subject:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSubject")
         )
         input_: capo_rolesanywhere.types.scalar_subject_request.ScalarSubjectRequest = {
@@ -116,7 +116,7 @@ class Subject:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSubjects")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -171,7 +171,7 @@ class AsyncSubject:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSubject")
         )
         input_: capo_rolesanywhere.types.scalar_subject_request.ScalarSubjectRequest = {
@@ -221,7 +221,7 @@ class AsyncSubject:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSubjects")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}

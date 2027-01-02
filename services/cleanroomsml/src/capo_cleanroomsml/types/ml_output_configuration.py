@@ -17,24 +17,24 @@ class MLOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MLOutputConfiguration) -> dict:
+def _serialize_json(value: MLOutputConfiguration) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_cleanroomsml.types.destination
 
-        out["destination"] = capo_cleanroomsml.types.destination.serialize_json(
+        out["destination"] = capo_cleanroomsml.types.destination._serialize_json(
             value["destination"]
         )
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> MLOutputConfiguration:
+def _deserialize_json(data: dict) -> MLOutputConfiguration:
     out: MLOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_cleanroomsml.types.destination
 
-        out["destination"] = capo_cleanroomsml.types.destination.deserialize_json(
+        out["destination"] = capo_cleanroomsml.types.destination._deserialize_json(
             data["destination"]
         )
     if data.get("roleArn") is not None:

@@ -16,13 +16,13 @@ class ProcessesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ProcessesType:
+def _deserialize_query(el: Element) -> ProcessesType:
     out: ProcessesType = {}  # type: ignore[typeddict-item]
     child_processes = el.find("Processes")
     if child_processes is not None:
         import capo_auto_scaling.types.processes
 
-        out["processes"] = capo_auto_scaling.types.processes.deserialize_query(
+        out["processes"] = capo_auto_scaling.types.processes._deserialize_query(
             child_processes
         )
     return out

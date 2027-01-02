@@ -17,12 +17,12 @@ class Subscriber(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subscriber) -> dict:
+def _serialize_aws_json_1_1(value: Subscriber) -> dict:
     out: dict = {}
     import capo_budgets.types.subscription_type
 
     out["SubscriptionType"] = (
-        capo_budgets.types.subscription_type.serialize_aws_json_1_1(
+        capo_budgets.types.subscription_type._serialize_aws_json_1_1(
             value["subscription_type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: Subscriber) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Subscriber:
+def _deserialize_aws_json_1_1(data: dict) -> Subscriber:
     out: Subscriber = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionType") is not None:
         import capo_budgets.types.subscription_type
 
         out["subscription_type"] = (
-            capo_budgets.types.subscription_type.deserialize_aws_json_1_1(
+            capo_budgets.types.subscription_type._deserialize_aws_json_1_1(
                 data["SubscriptionType"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subscriber:
     return out
 
 
-def redact_sensitive(value: Subscriber) -> dict[str, Any]:
+def _redact_sensitive(value: Subscriber) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

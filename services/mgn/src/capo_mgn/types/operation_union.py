@@ -52,7 +52,7 @@ OperationUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationUnion) -> dict:
+def _serialize_json(value: OperationUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OperationUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -60,28 +60,28 @@ def serialize_json(value: OperationUnion) -> dict:
     elif "merge" in value:
         import capo_mgn.types.merge_operation
 
-        return {"merge": capo_mgn.types.merge_operation.serialize_json(value["merge"])}
+        return {"merge": capo_mgn.types.merge_operation._serialize_json(value["merge"])}
     elif "split" in value:
         import capo_mgn.types.split_operation
 
-        return {"split": capo_mgn.types.split_operation.serialize_json(value["split"])}
+        return {"split": capo_mgn.types.split_operation._serialize_json(value["split"])}
     elif "delete" in value:
         import capo_mgn.types.delete_operation
 
         return {
-            "delete": capo_mgn.types.delete_operation.serialize_json(value["delete"])
+            "delete": capo_mgn.types.delete_operation._serialize_json(value["delete"])
         }
     elif "update" in value:
         import capo_mgn.types.update_operation
 
         return {
-            "update": capo_mgn.types.update_operation.serialize_json(value["update"])
+            "update": capo_mgn.types.update_operation._serialize_json(value["update"])
         }
     elif "updateV2" in value:
         import capo_mgn.types.update_operation_v2
 
         return {
-            "updateV2": capo_mgn.types.update_operation_v2.serialize_json(
+            "updateV2": capo_mgn.types.update_operation_v2._serialize_json(
                 value["updateV2"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: OperationUnion) -> dict:
         import capo_mgn.types.create_operation
 
         return {
-            "create": capo_mgn.types.create_operation.serialize_json(value["create"])
+            "create": capo_mgn.types.create_operation._serialize_json(value["create"])
         }
     else:
         raise SerializationError("OperationUnion: no variant present")

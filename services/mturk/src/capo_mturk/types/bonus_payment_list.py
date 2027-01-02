@@ -9,12 +9,12 @@ BonusPaymentList: TypeAlias = list["capo_mturk.types.bonus_payment.BonusPayment"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BonusPaymentList:
+def _deserialize_aws_json_1_1(data: list) -> BonusPaymentList:
     import capo_mturk.types.bonus_payment
 
     out: BonusPaymentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mturk.types.bonus_payment.deserialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.bonus_payment._deserialize_aws_json_1_1(item))
     return out

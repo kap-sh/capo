@@ -31,13 +31,13 @@ class InboundConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InboundConnection:
+def _deserialize_json(data: dict) -> InboundConnection:
     out: InboundConnection = {}  # type: ignore[typeddict-item]
     if data.get("LocalDomainInfo") is not None:
         import capo_opensearch.types.domain_information_container
 
         out["local_domain_info"] = (
-            capo_opensearch.types.domain_information_container.deserialize_json(
+            capo_opensearch.types.domain_information_container._deserialize_json(
                 data["LocalDomainInfo"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> InboundConnection:
         import capo_opensearch.types.domain_information_container
 
         out["remote_domain_info"] = (
-            capo_opensearch.types.domain_information_container.deserialize_json(
+            capo_opensearch.types.domain_information_container._deserialize_json(
                 data["RemoteDomainInfo"]
             )
         )
@@ -55,14 +55,16 @@ def deserialize_json(data: dict) -> InboundConnection:
         import capo_opensearch.types.inbound_connection_status
 
         out["connection_status"] = (
-            capo_opensearch.types.inbound_connection_status.deserialize_json(
+            capo_opensearch.types.inbound_connection_status._deserialize_json(
                 data["ConnectionStatus"]
             )
         )
     if data.get("ConnectionMode") is not None:
         import capo_opensearch.types.connection_mode
 
-        out["connection_mode"] = capo_opensearch.types.connection_mode.deserialize_json(
-            data["ConnectionMode"]
+        out["connection_mode"] = (
+            capo_opensearch.types.connection_mode._deserialize_json(
+                data["ConnectionMode"]
+            )
         )
     return out

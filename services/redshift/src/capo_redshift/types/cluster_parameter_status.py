@@ -20,7 +20,7 @@ class ClusterParameterStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterParameterStatus:
+def _deserialize_query(el: Element) -> ClusterParameterStatus:
     out: ClusterParameterStatus = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")
     if child_parameter_name is not None:

@@ -13,47 +13,47 @@ ObjectLambdaAllowedFeaturesList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ObjectLambdaAllowedFeaturesList, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_s3_control.types.object_lambda_allowed_feature
 
-        capo_s3_control.types.object_lambda_allowed_feature.serialize_xml(
+        capo_s3_control.types.object_lambda_allowed_feature._serialize_xml(
             item, el, "AllowedFeature"
         )
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaAllowedFeaturesList:
+def _deserialize_xml(el: Element) -> ObjectLambdaAllowedFeaturesList:
     import capo_s3_control.types.object_lambda_allowed_feature
 
     out: ObjectLambdaAllowedFeaturesList = []
     for child in el.findall("AllowedFeature"):
         out.append(
-            capo_s3_control.types.object_lambda_allowed_feature.deserialize_xml(child)
+            capo_s3_control.types.object_lambda_allowed_feature._deserialize_xml(child)
         )
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: ObjectLambdaAllowedFeaturesList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3_control.types.object_lambda_allowed_feature
 
-        capo_s3_control.types.object_lambda_allowed_feature.serialize_xml(
+        capo_s3_control.types.object_lambda_allowed_feature._serialize_xml(
             item, parent, tag
         )
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ObjectLambdaAllowedFeaturesList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ObjectLambdaAllowedFeaturesList:
     import capo_s3_control.types.object_lambda_allowed_feature
 
     out: ObjectLambdaAllowedFeaturesList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.object_lambda_allowed_feature.deserialize_xml(child)
+            capo_s3_control.types.object_lambda_allowed_feature._deserialize_xml(child)
         )
     return out

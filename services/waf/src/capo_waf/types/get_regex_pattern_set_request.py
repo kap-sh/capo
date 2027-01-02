@@ -14,7 +14,7 @@ class GetRegexPatternSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegexPatternSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRegexPatternSetRequest) -> dict:
     out: dict = {}
     out["RegexPatternSetId"] = value["regex_pattern_set_id"]
     return out

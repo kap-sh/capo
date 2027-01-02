@@ -14,12 +14,12 @@ class GetSafetyLeverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSafetyLeverResponse:
+def _deserialize_json(data: dict) -> GetSafetyLeverResponse:
     out: GetSafetyLeverResponse = {}  # type: ignore[typeddict-item]
     if data.get("safetyLever") is not None:
         import capo_fis.types.safety_lever
 
-        out["safety_lever"] = capo_fis.types.safety_lever.deserialize_json(
+        out["safety_lever"] = capo_fis.types.safety_lever._deserialize_json(
             data["safetyLever"]
         )
     return out

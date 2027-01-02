@@ -24,18 +24,18 @@ class DescribeSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
     out: dict = {}
     if "snapshot_ids" in value:
         import capo_fsx.types.snapshot_ids
 
-        out["SnapshotIds"] = capo_fsx.types.snapshot_ids.serialize_aws_json_1_1(
+        out["SnapshotIds"] = capo_fsx.types.snapshot_ids._serialize_aws_json_1_1(
             value["snapshot_ids"]
         )
     if "filters" in value:
         import capo_fsx.types.snapshot_filters
 
-        out["Filters"] = capo_fsx.types.snapshot_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_fsx.types.snapshot_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:

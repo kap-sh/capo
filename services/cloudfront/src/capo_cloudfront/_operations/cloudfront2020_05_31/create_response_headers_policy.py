@@ -52,35 +52,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "ResponseHeadersPolicyAlreadyExists":
-            raise capo_cloudfront.errors.response_headers_policy_already_exists.ResponseHeadersPolicyAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.response_headers_policy_already_exists.ResponseHeadersPolicyAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooLongCSPInResponseHeadersPolicy":
-            raise capo_cloudfront.errors.too_long_csp_in_response_headers_policy.TooLongCSPInResponseHeadersPolicy.from_xml(
+            raise capo_cloudfront.errors.too_long_csp_in_response_headers_policy.TooLongCSPInResponseHeadersPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCustomHeadersInResponseHeadersPolicy":
-            raise capo_cloudfront.errors.too_many_custom_headers_in_response_headers_policy.TooManyCustomHeadersInResponseHeadersPolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_custom_headers_in_response_headers_policy.TooManyCustomHeadersInResponseHeadersPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRemoveHeadersInResponseHeadersPolicy":
-            raise capo_cloudfront.errors.too_many_remove_headers_in_response_headers_policy.TooManyRemoveHeadersInResponseHeadersPolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_remove_headers_in_response_headers_policy.TooManyRemoveHeadersInResponseHeadersPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyResponseHeadersPolicies":
-            raise capo_cloudfront.errors.too_many_response_headers_policies.TooManyResponseHeadersPolicies.from_xml(
+            raise capo_cloudfront.errors.too_many_response_headers_policies.TooManyResponseHeadersPolicies._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def handle_response(
     out: capo_cloudfront.types.create_response_headers_policy_result.CreateResponseHeadersPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["response_headers_policy"] = (
-            capo_cloudfront.types.response_headers_policy.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -112,7 +112,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_response_headers_policy_result.CreateResponseHeadersPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["response_headers_policy"] = (
-            capo_cloudfront.types.response_headers_policy.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -167,7 +167,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.response_headers_policy_config.serialize_xml(
+    capo_cloudfront.types.response_headers_policy_config._serialize_xml(
         input_["response_headers_policy_config"],
         payload_root,
         "ResponseHeadersPolicyConfig",

@@ -9,5 +9,5 @@ IntegrationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IntegrationStatus:
+def _deserialize_json(data: str) -> IntegrationStatus:
     return cast(IntegrationStatus, data)

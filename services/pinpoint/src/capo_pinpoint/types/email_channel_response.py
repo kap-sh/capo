@@ -46,7 +46,7 @@ class EmailChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailChannelResponse:
+def _deserialize_json(data: dict) -> EmailChannelResponse:
     out: EmailChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

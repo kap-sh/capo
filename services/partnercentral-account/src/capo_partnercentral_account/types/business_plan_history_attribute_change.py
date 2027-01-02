@@ -23,7 +23,7 @@ class BusinessPlanHistoryAttributeChange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryAttributeChange:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryAttributeChange:
     out: BusinessPlanHistoryAttributeChange = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryAttributeChange:
     return out
 
 
-def redact_sensitive(value: BusinessPlanHistoryAttributeChange) -> dict[str, Any]:
+def _redact_sensitive(value: BusinessPlanHistoryAttributeChange) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "old_value" in value:
         out["old_value"] = "*** Sensitive Data Redacted ***"

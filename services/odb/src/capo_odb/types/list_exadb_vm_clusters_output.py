@@ -16,7 +16,7 @@ class ListExadbVmClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListExadbVmClustersOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListExadbVmClustersOutput:
     out: ListExadbVmClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListExadbVmClustersOutput:
         import capo_odb.types.exadb_vm_cluster_list
 
         out["exadb_vm_clusters"] = (
-            capo_odb.types.exadb_vm_cluster_list.deserialize_aws_json_1_0(
+            capo_odb.types.exadb_vm_cluster_list._deserialize_aws_json_1_0(
                 data["exadbVmClusters"]
             )
         )

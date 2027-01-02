@@ -20,7 +20,7 @@ class TargetFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetFailure:
+def _deserialize_json(data: dict) -> TargetFailure:
     out: TargetFailure = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

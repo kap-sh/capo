@@ -32,7 +32,7 @@ class MetricFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilter) -> dict:
+def _serialize_json(value: MetricFilter) -> dict:
     out: dict = {}
     out["MetricFilterKey"] = value["metric_filter_key"]
     out["Negate"] = value.get("negate", False)
@@ -40,7 +40,7 @@ def serialize_json(value: MetricFilter) -> dict:
         import capo_connect.types.metric_filter_number_condition
 
         out["NumberCondition"] = (
-            capo_connect.types.metric_filter_number_condition.serialize_json(
+            capo_connect.types.metric_filter_number_condition._serialize_json(
                 value["number_condition"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: MetricFilter) -> dict:
         import capo_connect.types.metric_filter_string_condition
 
         out["StringCondition"] = (
-            capo_connect.types.metric_filter_string_condition.serialize_json(
+            capo_connect.types.metric_filter_string_condition._serialize_json(
                 value["string_condition"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: MetricFilter) -> dict:
         import capo_connect.types.metric_filter_boolean_condition
 
         out["BooleanCondition"] = (
-            capo_connect.types.metric_filter_boolean_condition.serialize_json(
+            capo_connect.types.metric_filter_boolean_condition._serialize_json(
                 value["boolean_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricFilter:
+def _deserialize_json(data: dict) -> MetricFilter:
     out: MetricFilter = {}  # type: ignore[typeddict-item]
     if data.get("MetricFilterKey") is not None:
         out["metric_filter_key"] = data["MetricFilterKey"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MetricFilter:
         import capo_connect.types.metric_filter_number_condition
 
         out["number_condition"] = (
-            capo_connect.types.metric_filter_number_condition.deserialize_json(
+            capo_connect.types.metric_filter_number_condition._deserialize_json(
                 data["NumberCondition"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> MetricFilter:
         import capo_connect.types.metric_filter_string_condition
 
         out["string_condition"] = (
-            capo_connect.types.metric_filter_string_condition.deserialize_json(
+            capo_connect.types.metric_filter_string_condition._deserialize_json(
                 data["StringCondition"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> MetricFilter:
         import capo_connect.types.metric_filter_boolean_condition
 
         out["boolean_condition"] = (
-            capo_connect.types.metric_filter_boolean_condition.deserialize_json(
+            capo_connect.types.metric_filter_boolean_condition._deserialize_json(
                 data["BooleanCondition"]
             )
         )

@@ -22,7 +22,7 @@ class DeleteEnvironmentConnectionInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEnvironmentConnectionInput) -> dict:
+def _serialize_cbor(value: DeleteEnvironmentConnectionInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "connection_id" in value:
@@ -31,7 +31,7 @@ def serialize_cbor(value: DeleteEnvironmentConnectionInput) -> dict:
         import capo_assurance.types.connection_provider_key
 
         out["providerConfig"] = (
-            capo_assurance.types.connection_provider_key.serialize_cbor(
+            capo_assurance.types.connection_provider_key._serialize_cbor(
                 value["provider_config"]
             )
         )

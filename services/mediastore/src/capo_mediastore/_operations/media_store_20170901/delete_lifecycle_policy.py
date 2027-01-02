@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ContainerInUseException":
-            raise capo_mediastore.errors.container_in_use_exception.ContainerInUseException.from_aws_json_1_1(
+            raise capo_mediastore.errors.container_in_use_exception.ContainerInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ContainerNotFoundException":
-            raise capo_mediastore.errors.container_not_found_exception.ContainerNotFoundException.from_aws_json_1_1(
+            raise capo_mediastore.errors.container_not_found_exception.ContainerNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_mediastore.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_mediastore.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PolicyNotFoundException":
-            raise capo_mediastore.errors.policy_not_found_exception.PolicyNotFoundException.from_aws_json_1_1(
+            raise capo_mediastore.errors.policy_not_found_exception.PolicyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "MediaStore_20170901.DeleteLifecyclePolicy"
     body: bytes | None = json.dumps(
-        capo_mediastore.types.delete_lifecycle_policy_input.serialize_aws_json_1_1(
+        capo_mediastore.types.delete_lifecycle_policy_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

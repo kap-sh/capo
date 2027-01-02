@@ -19,13 +19,13 @@ class ListImpersonationRolesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListImpersonationRolesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListImpersonationRolesResponse:
     out: ListImpersonationRolesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Roles") is not None:
         import capo_workmail.types.impersonation_role_list
 
         out["roles"] = (
-            capo_workmail.types.impersonation_role_list.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_list._deserialize_aws_json_1_1(
                 data["Roles"]
             )
         )

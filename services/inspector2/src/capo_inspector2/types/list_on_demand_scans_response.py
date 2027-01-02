@@ -19,12 +19,12 @@ class ListOnDemandScansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOnDemandScansResponse:
+def _deserialize_json(data: dict) -> ListOnDemandScansResponse:
     out: ListOnDemandScansResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_inspector2.types.on_demand_scan_list
 
-        out["items"] = capo_inspector2.types.on_demand_scan_list.deserialize_json(
+        out["items"] = capo_inspector2.types.on_demand_scan_list._deserialize_json(
             data["items"]
         )
     else:

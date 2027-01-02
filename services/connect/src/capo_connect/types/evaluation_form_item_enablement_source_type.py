@@ -12,9 +12,9 @@ EvaluationFormItemEnablementSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementSourceType) -> str:
+def _serialize_json(value: EvaluationFormItemEnablementSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormItemEnablementSourceType:
+def _deserialize_json(data: str) -> EvaluationFormItemEnablementSourceType:
     return cast(EvaluationFormItemEnablementSourceType, data)

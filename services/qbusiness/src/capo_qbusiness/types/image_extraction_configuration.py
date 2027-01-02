@@ -16,25 +16,25 @@ class ImageExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageExtractionConfiguration) -> dict:
+def _serialize_json(value: ImageExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.image_extraction_status
 
     out["imageExtractionStatus"] = (
-        capo_qbusiness.types.image_extraction_status.serialize_json(
+        capo_qbusiness.types.image_extraction_status._serialize_json(
             value["image_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageExtractionConfiguration:
+def _deserialize_json(data: dict) -> ImageExtractionConfiguration:
     out: ImageExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageExtractionStatus") is not None:
         import capo_qbusiness.types.image_extraction_status
 
         out["image_extraction_status"] = (
-            capo_qbusiness.types.image_extraction_status.deserialize_json(
+            capo_qbusiness.types.image_extraction_status._deserialize_json(
                 data["imageExtractionStatus"]
             )
         )

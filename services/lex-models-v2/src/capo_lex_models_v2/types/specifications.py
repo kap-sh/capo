@@ -19,20 +19,20 @@ class Specifications(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Specifications) -> dict:
+def _serialize_json(value: Specifications) -> dict:
     out: dict = {}
     out["slotTypeId"] = value["slot_type_id"]
     import capo_lex_models_v2.types.sub_slot_value_elicitation_setting
 
     out["valueElicitationSetting"] = (
-        capo_lex_models_v2.types.sub_slot_value_elicitation_setting.serialize_json(
+        capo_lex_models_v2.types.sub_slot_value_elicitation_setting._serialize_json(
             value["value_elicitation_setting"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Specifications:
+def _deserialize_json(data: dict) -> Specifications:
     out: Specifications = {}  # type: ignore[typeddict-item]
     if data.get("slotTypeId") is not None:
         out["slot_type_id"] = data["slotTypeId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Specifications:
         import capo_lex_models_v2.types.sub_slot_value_elicitation_setting
 
         out["value_elicitation_setting"] = (
-            capo_lex_models_v2.types.sub_slot_value_elicitation_setting.deserialize_json(
+            capo_lex_models_v2.types.sub_slot_value_elicitation_setting._deserialize_json(
                 data["valueElicitationSetting"]
             )
         )

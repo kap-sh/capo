@@ -45,12 +45,12 @@ class Network(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Network) -> dict:
+def _serialize_json(value: Network) -> dict:
     out: dict = {}
     if "direction" in value:
         import capo_securityhub.types.network_direction
 
-        out["Direction"] = capo_securityhub.types.network_direction.serialize_json(
+        out["Direction"] = capo_securityhub.types.network_direction._serialize_json(
             value["direction"]
         )
     if "protocol" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: Network) -> dict:
     if "open_port_range" in value:
         import capo_securityhub.types.port_range
 
-        out["OpenPortRange"] = capo_securityhub.types.port_range.serialize_json(
+        out["OpenPortRange"] = capo_securityhub.types.port_range._serialize_json(
             value["open_port_range"]
         )
     if "source_ip_v4" in value:
@@ -82,12 +82,12 @@ def serialize_json(value: Network) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Network:
+def _deserialize_json(data: dict) -> Network:
     out: Network = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:
         import capo_securityhub.types.network_direction
 
-        out["direction"] = capo_securityhub.types.network_direction.deserialize_json(
+        out["direction"] = capo_securityhub.types.network_direction._deserialize_json(
             data["Direction"]
         )
     if data.get("Protocol") is not None:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Network:
     if data.get("OpenPortRange") is not None:
         import capo_securityhub.types.port_range
 
-        out["open_port_range"] = capo_securityhub.types.port_range.deserialize_json(
+        out["open_port_range"] = capo_securityhub.types.port_range._deserialize_json(
             data["OpenPortRange"]
         )
     if data.get("SourceIpV4") is not None:

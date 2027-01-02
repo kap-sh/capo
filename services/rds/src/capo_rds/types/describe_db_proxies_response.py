@@ -19,13 +19,13 @@ class DescribeDBProxiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBProxiesResponse:
+def _deserialize_query(el: Element) -> DescribeDBProxiesResponse:
     out: DescribeDBProxiesResponse = {}  # type: ignore[typeddict-item]
     child_db_proxies = el.find("DBProxies")
     if child_db_proxies is not None:
         import capo_rds.types.db_proxy_list
 
-        out["db_proxies"] = capo_rds.types.db_proxy_list.deserialize_query(
+        out["db_proxies"] = capo_rds.types.db_proxy_list._deserialize_query(
             child_db_proxies
         )
     child_marker = el.find("Marker")

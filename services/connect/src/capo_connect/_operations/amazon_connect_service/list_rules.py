@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connect.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connect.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_connect.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_connect.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_rules_response.ListRulesResponse:
     out: capo_connect.types.list_rules_response.ListRulesResponse = (
-        capo_connect.types.list_rules_response.deserialize_json(
+        capo_connect.types.list_rules_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_rules_response.ListRulesResponse:
     out: capo_connect.types.list_rules_response.ListRulesResponse = (
-        capo_connect.types.list_rules_response.deserialize_json(
+        capo_connect.types.list_rules_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -132,7 +132,7 @@ def build_request(
         params.append(
             (
                 "publishStatus",
-                capo_connect.types.rule_publish_status.serialize_json(
+                capo_connect.types.rule_publish_status._serialize_json(
                     input_["publish_status"]
                 ),
             )
@@ -141,7 +141,7 @@ def build_request(
         params.append(
             (
                 "eventSourceName",
-                capo_connect.types.event_source_name.serialize_json(
+                capo_connect.types.event_source_name._serialize_json(
                     input_["event_source_name"]
                 ),
             )

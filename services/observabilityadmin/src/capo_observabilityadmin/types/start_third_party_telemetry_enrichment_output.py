@@ -31,7 +31,7 @@ class StartThirdPartyTelemetryEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentOutput:
+def _deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentOutput:
     out: StartThirdPartyTelemetryEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentOutput:
         import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
 
         out["status"] = (
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_status.deserialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_enrichment_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentOutput:
         import capo_observabilityadmin.types.telemetry_source_configuration_output
 
         out["telemetry_source_configuration"] = (
-            capo_observabilityadmin.types.telemetry_source_configuration_output.deserialize_json(
+            capo_observabilityadmin.types.telemetry_source_configuration_output._deserialize_json(
                 data["TelemetrySourceConfiguration"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentOutput:
     if data.get("Tags") is not None:
         import capo_observabilityadmin.types.tag_map_output
 
-        out["tags"] = capo_observabilityadmin.types.tag_map_output.deserialize_json(
+        out["tags"] = capo_observabilityadmin.types.tag_map_output._deserialize_json(
             data["Tags"]
         )
     return out

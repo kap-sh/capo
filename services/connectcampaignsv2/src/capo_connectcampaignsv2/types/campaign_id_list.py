@@ -9,5 +9,5 @@ CampaignIdList: TypeAlias = list["capo_connectcampaignsv2.types.campaign_id.Camp
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignIdList) -> list:
+def _serialize_json(value: CampaignIdList) -> list:
     return list(value)

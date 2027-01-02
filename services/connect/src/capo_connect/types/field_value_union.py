@@ -23,7 +23,7 @@ class FieldValueUnion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValueUnion) -> dict:
+def _serialize_json(value: FieldValueUnion) -> dict:
     out: dict = {}
     out["BooleanValue"] = value.get("boolean_value", False)
     if "double_value" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: FieldValueUnion) -> dict:
     if "empty_value" in value:
         import capo_connect.types.empty_field_value
 
-        out["EmptyValue"] = capo_connect.types.empty_field_value.serialize_json(
+        out["EmptyValue"] = capo_connect.types.empty_field_value._serialize_json(
             value["empty_value"]
         )
     if "string_value" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: FieldValueUnion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldValueUnion:
+def _deserialize_json(data: dict) -> FieldValueUnion:
     out: FieldValueUnion = {}  # type: ignore[typeddict-item]
     if data.get("BooleanValue") is not None:
         out["boolean_value"] = data["BooleanValue"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> FieldValueUnion:
     if data.get("EmptyValue") is not None:
         import capo_connect.types.empty_field_value
 
-        out["empty_value"] = capo_connect.types.empty_field_value.deserialize_json(
+        out["empty_value"] = capo_connect.types.empty_field_value._deserialize_json(
             data["EmptyValue"]
         )
     if data.get("StringValue") is not None:

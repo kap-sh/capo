@@ -20,7 +20,7 @@ class DisconnectUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectUserRequest) -> dict:
+def _serialize_json(value: DisconnectUserRequest) -> dict:
     out: dict = {}
     out["roomIdentifier"] = value["room_identifier"]
     out["userId"] = value["user_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: DisconnectUserRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: DisconnectUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DisconnectUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:
         out["user_id"] = "*** Sensitive Data Redacted ***"

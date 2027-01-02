@@ -31,7 +31,7 @@ class CreditPurchase(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
+def _deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
     out: CreditPurchase = {}  # type: ignore[typeddict-item]
     if data.get("entitlementId") is not None:
         out["entitlement_id"] = data["entitlementId"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
         import capo_kiro_admin.types.credit_purchase_status
 
         out["status"] = (
-            capo_kiro_admin.types.credit_purchase_status.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.credit_purchase_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
         import capo_kiro_admin.types.credit_purchase_source
 
         out["source"] = (
-            capo_kiro_admin.types.credit_purchase_source.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.credit_purchase_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["expiresAt"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPurchase:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreditPurchase:
+def _deserialize_cbor(data: dict) -> CreditPurchase:
     out: CreditPurchase = {}  # type: ignore[typeddict-item]
     if data.get("entitlementId") is not None:
         out["entitlement_id"] = data["entitlementId"]
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> CreditPurchase:
     if data.get("status") is not None:
         import capo_kiro_admin.types.credit_purchase_status
 
-        out["status"] = capo_kiro_admin.types.credit_purchase_status.deserialize_cbor(
+        out["status"] = capo_kiro_admin.types.credit_purchase_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -108,19 +108,19 @@ def deserialize_cbor(data: dict) -> CreditPurchase:
     if data.get("source") is not None:
         import capo_kiro_admin.types.credit_purchase_source
 
-        out["source"] = capo_kiro_admin.types.credit_purchase_source.deserialize_cbor(
+        out["source"] = capo_kiro_admin.types.credit_purchase_source._deserialize_cbor(
             data["source"]
         )
     if data.get("createdAt") is not None:
         import capo_kiro_admin.types._prelude.timestamp
 
-        out["created_at"] = capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("expiresAt") is not None:
         import capo_kiro_admin.types._prelude.timestamp
 
-        out["expires_at"] = capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+        out["expires_at"] = capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
             data["expiresAt"]
         )
     return out

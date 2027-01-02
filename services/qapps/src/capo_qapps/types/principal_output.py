@@ -18,14 +18,16 @@ class PrincipalOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalOutput:
+def _deserialize_json(data: dict) -> PrincipalOutput:
     out: PrincipalOutput = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
     if data.get("userType") is not None:
         import capo_qapps.types.user_type
 
-        out["user_type"] = capo_qapps.types.user_type.deserialize_json(data["userType"])
+        out["user_type"] = capo_qapps.types.user_type._deserialize_json(
+            data["userType"]
+        )
     if data.get("email") is not None:
         out["email"] = data["email"]
     return out

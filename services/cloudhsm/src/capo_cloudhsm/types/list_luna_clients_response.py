@@ -17,12 +17,12 @@ class ListLunaClientsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLunaClientsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLunaClientsResponse:
     out: ListLunaClientsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientList") is not None:
         import capo_cloudhsm.types.client_list
 
-        out["client_list"] = capo_cloudhsm.types.client_list.deserialize_aws_json_1_1(
+        out["client_list"] = capo_cloudhsm.types.client_list._deserialize_aws_json_1_1(
             data["ClientList"]
         )
     else:

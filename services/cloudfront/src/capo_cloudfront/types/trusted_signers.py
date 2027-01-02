@@ -24,19 +24,19 @@ class TrustedSigners(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrustedSigners, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TrustedSigners, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.aws_account_number_list
 
-        capo_cloudfront.types.aws_account_number_list.serialize_xml(
+        capo_cloudfront.types.aws_account_number_list._serialize_xml(
             value["items"], el, "Items"
         )
 
 
-def deserialize_xml(el: Element) -> TrustedSigners:
+def _deserialize_xml(el: Element) -> TrustedSigners:
     out: TrustedSigners = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> TrustedSigners:
     if child_items is not None:
         import capo_cloudfront.types.aws_account_number_list
 
-        out["items"] = capo_cloudfront.types.aws_account_number_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.aws_account_number_list._deserialize_xml(
             child_items
         )
     return out

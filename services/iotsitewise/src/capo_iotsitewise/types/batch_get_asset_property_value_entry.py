@@ -24,7 +24,7 @@ class BatchGetAssetPropertyValueEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyValueEntry) -> dict:
+def _serialize_json(value: BatchGetAssetPropertyValueEntry) -> dict:
     out: dict = {}
     out["entryId"] = value["entry_id"]
     if "asset_id" in value:

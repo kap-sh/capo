@@ -23,12 +23,12 @@ class ListWebFunctionEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWebFunctionEndpointsRequest) -> dict:
+def _serialize_json(value: ListWebFunctionEndpointsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_lambda_web.types.filter_list
 
-        out["filters"] = capo_lambda_web.types.filter_list.serialize_json(
+        out["filters"] = capo_lambda_web.types.filter_list._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

@@ -13,20 +13,20 @@ CapacityReservationBillingRequestSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequestSet:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequestSet:
     import capo_ec2.types.capacity_reservation_billing_request
 
     out: CapacityReservationBillingRequestSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.capacity_reservation_billing_request.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_billing_request._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> CapacityReservationBillingRequestSet:
     import capo_ec2.types.capacity_reservation_billing_request
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: CapacityReservationBillingRequestSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.capacity_reservation_billing_request.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_billing_request._deserialize_ec2_query(
                 child
             )
         )

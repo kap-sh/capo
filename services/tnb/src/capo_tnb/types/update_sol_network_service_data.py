@@ -16,7 +16,7 @@ class UpdateSolNetworkServiceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkServiceData) -> dict:
+def _serialize_json(value: UpdateSolNetworkServiceData) -> dict:
     out: dict = {}
     out["nsdInfoId"] = value["nsd_info_id"]
     if "additional_params_for_ns" in value:

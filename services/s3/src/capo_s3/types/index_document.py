@@ -16,12 +16,12 @@ class IndexDocument(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: IndexDocument, parent: Element, tag: str) -> None:
+def _serialize_xml(value: IndexDocument, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Suffix").text = str(value["suffix"])
 
 
-def deserialize_xml(el: Element) -> IndexDocument:
+def _deserialize_xml(el: Element) -> IndexDocument:
     out: IndexDocument = {}  # type: ignore[typeddict-item]
     child_suffix = el.find("Suffix")
     if child_suffix is not None:

@@ -10,9 +10,9 @@ ResponderErrorMaskingLoggingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponderErrorMaskingLoggingType) -> str:
+def _serialize_json(value: ResponderErrorMaskingLoggingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponderErrorMaskingLoggingType:
+def _deserialize_json(data: str) -> ResponderErrorMaskingLoggingType:
     return cast(ResponderErrorMaskingLoggingType, data)

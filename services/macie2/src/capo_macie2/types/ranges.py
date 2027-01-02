@@ -9,12 +9,12 @@ Ranges: TypeAlias = list["capo_macie2.types.range.Range"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Ranges:
+def _deserialize_json(data: list) -> Ranges:
     import capo_macie2.types.range
 
     out: Ranges = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.range.deserialize_json(item))
+        out.append(capo_macie2.types.range._deserialize_json(item))
     return out

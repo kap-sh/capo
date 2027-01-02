@@ -16,6 +16,6 @@ class DescribeInsightRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInsightRequest) -> dict:
+def _serialize_json(value: DescribeInsightRequest) -> dict:
     out: dict = {}
     return out

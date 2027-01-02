@@ -21,13 +21,13 @@ class ListDatasetExamplesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetExamplesFilter) -> dict:
+def _serialize_json(value: ListDatasetExamplesFilter) -> dict:
     out: dict = {}
     if "generation_ids" in value:
         import capo_bedrock_agentcore_control.types.dataset_generation_id_list
 
         out["generationIds"] = (
-            capo_bedrock_agentcore_control.types.dataset_generation_id_list.serialize_json(
+            capo_bedrock_agentcore_control.types.dataset_generation_id_list._serialize_json(
                 value["generation_ids"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: ListDatasetExamplesFilter) -> dict:
         import capo_bedrock_agentcore_control.types.example_field_condition_list
 
         out["exampleFields"] = (
-            capo_bedrock_agentcore_control.types.example_field_condition_list.serialize_json(
+            capo_bedrock_agentcore_control.types.example_field_condition_list._serialize_json(
                 value["example_fields"]
             )
         )

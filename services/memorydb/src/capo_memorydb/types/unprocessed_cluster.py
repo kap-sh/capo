@@ -18,7 +18,7 @@ class UnprocessedCluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnprocessedCluster:
+def _deserialize_aws_json_1_1(data: dict) -> UnprocessedCluster:
     out: UnprocessedCluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:
         out["cluster_name"] = data["ClusterName"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> UnprocessedCluster:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UnprocessedCluster:
+def _deserialize_cbor(data: dict) -> UnprocessedCluster:
     out: UnprocessedCluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:
         out["cluster_name"] = data["ClusterName"]

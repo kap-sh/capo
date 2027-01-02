@@ -16,7 +16,7 @@ class Range(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Range:
+def _deserialize_json(data: dict) -> Range:
     out: Range = {}  # type: ignore[typeddict-item]
     if data.get("maximum") is not None:
         out["maximum"] = float(data["maximum"])

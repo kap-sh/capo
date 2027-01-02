@@ -11,7 +11,7 @@ AcmeDomainValidationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcmeDomainValidationList:
+def _deserialize_aws_json_1_1(data: list) -> AcmeDomainValidationList:
     import capo_acm.types.acme_domain_validation_summary
 
     out: AcmeDomainValidationList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> AcmeDomainValidationList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.acme_domain_validation_summary.deserialize_aws_json_1_1(item)
+            capo_acm.types.acme_domain_validation_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

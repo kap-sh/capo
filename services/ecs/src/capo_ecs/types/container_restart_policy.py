@@ -20,13 +20,13 @@ class ContainerRestartPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerRestartPolicy) -> dict:
+def _serialize_aws_json_1_1(value: ContainerRestartPolicy) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "ignored_exit_codes" in value:
         import capo_ecs.types.integer_list
 
-        out["ignoredExitCodes"] = capo_ecs.types.integer_list.serialize_aws_json_1_1(
+        out["ignoredExitCodes"] = capo_ecs.types.integer_list._serialize_aws_json_1_1(
             value["ignored_exit_codes"]
         )
     if "restart_attempt_period" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ContainerRestartPolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerRestartPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerRestartPolicy:
     out: ContainerRestartPolicy = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerRestartPolicy:
         import capo_ecs.types.integer_list
 
         out["ignored_exit_codes"] = (
-            capo_ecs.types.integer_list.deserialize_aws_json_1_1(
+            capo_ecs.types.integer_list._deserialize_aws_json_1_1(
                 data["ignoredExitCodes"]
             )
         )

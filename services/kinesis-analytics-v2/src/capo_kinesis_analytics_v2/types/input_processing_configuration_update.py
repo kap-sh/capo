@@ -14,12 +14,12 @@ class InputProcessingConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputProcessingConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: InputProcessingConfigurationUpdate) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.input_lambda_processor_update
 
     out["InputLambdaProcessorUpdate"] = (
-        capo_kinesis_analytics_v2.types.input_lambda_processor_update.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.input_lambda_processor_update._serialize_aws_json_1_1(
             value["input_lambda_processor_update"]
         )
     )

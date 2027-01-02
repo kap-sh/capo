@@ -17,17 +17,17 @@ class UpdateNodeLifecycleActionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateNodeLifecycleActionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateNodeLifecycleActionsRequest) -> dict:
     out: dict = {}
     import capo_pcs.types.node_lifecycle_stages
 
-    out["stages"] = capo_pcs.types.node_lifecycle_stages.serialize_aws_json_1_0(
+    out["stages"] = capo_pcs.types.node_lifecycle_stages._serialize_aws_json_1_0(
         value["stages"]
     )
     import capo_pcs.types.script_caching_policy
 
     out["scriptCachingPolicy"] = (
-        capo_pcs.types.script_caching_policy.serialize_aws_json_1_0(
+        capo_pcs.types.script_caching_policy._serialize_aws_json_1_0(
             value.get("script_caching_policy", "CACHE_ONCE")
         )
     )

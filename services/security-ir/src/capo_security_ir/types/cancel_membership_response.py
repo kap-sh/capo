@@ -14,7 +14,7 @@ class CancelMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelMembershipResponse:
+def _deserialize_json(data: dict) -> CancelMembershipResponse:
     out: CancelMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:
         out["membership_id"] = data["membershipId"]

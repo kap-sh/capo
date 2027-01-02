@@ -11,9 +11,9 @@ DashUtcTimingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashUtcTimingMode) -> str:
+def _serialize_json(value: DashUtcTimingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashUtcTimingMode:
+def _deserialize_json(data: str) -> DashUtcTimingMode:
     return cast(DashUtcTimingMode, data)

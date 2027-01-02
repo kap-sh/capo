@@ -9,7 +9,7 @@ class DeleteSnapshotCopyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSnapshotCopyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSnapshotCopyConfigurationRequest) -> dict:
     out: dict = {}
     out["snapshotCopyConfigurationId"] = value["snapshot_copy_configuration_id"]
     return out

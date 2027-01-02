@@ -30,7 +30,7 @@ class StartCompositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCompositionRequest) -> dict:
+def _serialize_json(value: StartCompositionRequest) -> dict:
     out: dict = {}
     out["stageArn"] = value["stage_arn"]
     if "idempotency_token" in value:
@@ -38,18 +38,18 @@ def serialize_json(value: StartCompositionRequest) -> dict:
     if "layout" in value:
         import capo_ivs_realtime.types.layout_configuration
 
-        out["layout"] = capo_ivs_realtime.types.layout_configuration.serialize_json(
+        out["layout"] = capo_ivs_realtime.types.layout_configuration._serialize_json(
             value["layout"]
         )
     import capo_ivs_realtime.types.destination_configuration_list
 
     out["destinations"] = (
-        capo_ivs_realtime.types.destination_configuration_list.serialize_json(
+        capo_ivs_realtime.types.destination_configuration_list._serialize_json(
             value["destinations"]
         )
     )
     if "tags" in value:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._serialize_json(value["tags"])
     return out

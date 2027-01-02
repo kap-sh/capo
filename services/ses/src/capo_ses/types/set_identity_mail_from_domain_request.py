@@ -24,7 +24,7 @@ class SetIdentityMailFromDomainRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetIdentityMailFromDomainRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,6 +34,6 @@ def serialize_query(
     if "behavior_on_mx_failure" in value:
         import capo_ses.types.behavior_on_mx_failure
 
-        capo_ses.types.behavior_on_mx_failure.serialize_query(
+        capo_ses.types.behavior_on_mx_failure._serialize_query(
             value["behavior_on_mx_failure"], pairs, f"{key_prefix}BehaviorOnMXFailure"
         )

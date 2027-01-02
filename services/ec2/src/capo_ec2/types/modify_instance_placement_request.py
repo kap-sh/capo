@@ -35,7 +35,7 @@ class ModifyInstancePlacementRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyInstancePlacementRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,13 +54,13 @@ def serialize_ec2_query(
     if "tenancy" in value:
         import capo_ec2.types.host_tenancy
 
-        capo_ec2.types.host_tenancy.serialize_ec2_query(
+        capo_ec2.types.host_tenancy._serialize_ec2_query(
             value["tenancy"], pairs, f"{key_prefix}Tenancy"
         )
     if "affinity" in value:
         import capo_ec2.types.affinity
 
-        capo_ec2.types.affinity.serialize_ec2_query(
+        capo_ec2.types.affinity._serialize_ec2_query(
             value["affinity"], pairs, f"{key_prefix}Affinity"
         )
     if "host_id" in value:

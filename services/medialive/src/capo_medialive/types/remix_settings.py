@@ -26,13 +26,13 @@ class RemixSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemixSettings) -> dict:
+def _serialize_json(value: RemixSettings) -> dict:
     out: dict = {}
     if "channel_mappings" in value:
         import capo_medialive.types.__list_of_audio_channel_mapping
 
         out["channelMappings"] = (
-            capo_medialive.types.__list_of_audio_channel_mapping.serialize_json(
+            capo_medialive.types.__list_of_audio_channel_mapping._serialize_json(
                 value["channel_mappings"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_json(value: RemixSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RemixSettings:
+def _deserialize_json(data: dict) -> RemixSettings:
     out: RemixSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelMappings") is not None:
         import capo_medialive.types.__list_of_audio_channel_mapping
 
         out["channel_mappings"] = (
-            capo_medialive.types.__list_of_audio_channel_mapping.deserialize_json(
+            capo_medialive.types.__list_of_audio_channel_mapping._deserialize_json(
                 data["channelMappings"]
             )
         )

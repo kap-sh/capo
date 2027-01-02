@@ -22,20 +22,20 @@ class GetQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueryResultsResponse:
+def _deserialize_json(data: dict) -> GetQueryResultsResponse:
     out: GetQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("columnInfo") is not None:
         import capo_iotsitewise.types.column_information_list
 
         out["column_info"] = (
-            capo_iotsitewise.types.column_information_list.deserialize_json(
+            capo_iotsitewise.types.column_information_list._deserialize_json(
                 data["columnInfo"]
             )
         )
     if data.get("rows") is not None:
         import capo_iotsitewise.types.row_list
 
-        out["rows"] = capo_iotsitewise.types.row_list.deserialize_json(data["rows"])
+        out["rows"] = capo_iotsitewise.types.row_list._deserialize_json(data["rows"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

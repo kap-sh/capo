@@ -86,27 +86,27 @@ class OfferFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferFilters) -> dict:
+def _serialize_json(value: OfferFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.offer_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.offer_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
     if "name" in value:
         import capo_marketplace_catalog.types.offer_name_filter
 
-        out["Name"] = capo_marketplace_catalog.types.offer_name_filter.serialize_json(
+        out["Name"] = capo_marketplace_catalog.types.offer_name_filter._serialize_json(
             value["name"]
         )
     if "product_id" in value:
         import capo_marketplace_catalog.types.offer_product_id_filter
 
         out["ProductId"] = (
-            capo_marketplace_catalog.types.offer_product_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_product_id_filter._serialize_json(
                 value["product_id"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_resale_authorization_id_filter
 
         out["ResaleAuthorizationId"] = (
-            capo_marketplace_catalog.types.offer_resale_authorization_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_resale_authorization_id_filter._serialize_json(
                 value["resale_authorization_id"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter
 
         out["SubsidiaryAuthorizationId"] = (
-            capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter._serialize_json(
                 value["subsidiary_authorization_id"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_release_date_filter
 
         out["ReleaseDate"] = (
-            capo_marketplace_catalog.types.offer_release_date_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_release_date_filter._serialize_json(
                 value["release_date"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_availability_end_date_filter
 
         out["AvailabilityEndDate"] = (
-            capo_marketplace_catalog.types.offer_availability_end_date_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_availability_end_date_filter._serialize_json(
                 value["availability_end_date"]
             )
         )
@@ -146,21 +146,23 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_buyer_accounts_filter
 
         out["BuyerAccounts"] = (
-            capo_marketplace_catalog.types.offer_buyer_accounts_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_buyer_accounts_filter._serialize_json(
                 value["buyer_accounts"]
             )
         )
     if "state" in value:
         import capo_marketplace_catalog.types.offer_state_filter
 
-        out["State"] = capo_marketplace_catalog.types.offer_state_filter.serialize_json(
-            value["state"]
+        out["State"] = (
+            capo_marketplace_catalog.types.offer_state_filter._serialize_json(
+                value["state"]
+            )
         )
     if "targeting" in value:
         import capo_marketplace_catalog.types.offer_targeting_filter
 
         out["Targeting"] = (
-            capo_marketplace_catalog.types.offer_targeting_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_targeting_filter._serialize_json(
                 value["targeting"]
             )
         )
@@ -168,7 +170,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_last_modified_date_filter
 
         out["LastModifiedDate"] = (
-            capo_marketplace_catalog.types.offer_last_modified_date_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_last_modified_date_filter._serialize_json(
                 value["last_modified_date"]
             )
         )
@@ -176,7 +178,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_set_id_filter
 
         out["OfferSetId"] = (
-            capo_marketplace_catalog.types.offer_set_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_set_id_filter._serialize_json(
                 value["offer_set_id"]
             )
         )
@@ -184,7 +186,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_target_agreement_id_filter
 
         out["TargetAgreementId"] = (
-            capo_marketplace_catalog.types.offer_target_agreement_id_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_target_agreement_id_filter._serialize_json(
                 value["target_agreement_id"]
             )
         )
@@ -192,7 +194,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_target_agreement_intent_filter
 
         out["TargetAgreementIntent"] = (
-            capo_marketplace_catalog.types.offer_target_agreement_intent_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_target_agreement_intent_filter._serialize_json(
                 value["target_agreement_intent"]
             )
         )
@@ -200,7 +202,7 @@ def serialize_json(value: OfferFilters) -> dict:
         import capo_marketplace_catalog.types.offer_created_by_source_filter
 
         out["CreatedBySource"] = (
-            capo_marketplace_catalog.types.offer_created_by_source_filter.serialize_json(
+            capo_marketplace_catalog.types.offer_created_by_source_filter._serialize_json(
                 value["created_by_source"]
             )
         )

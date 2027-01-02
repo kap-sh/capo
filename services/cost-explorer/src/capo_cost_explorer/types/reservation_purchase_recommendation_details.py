@@ -11,7 +11,7 @@ ReservationPurchaseRecommendationDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReservationPurchaseRecommendationDetails:
+def _deserialize_aws_json_1_1(data: list) -> ReservationPurchaseRecommendationDetails:
     import capo_cost_explorer.types.reservation_purchase_recommendation_detail
 
     out: ReservationPurchaseRecommendationDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReservationPurchaseRecommendationDet
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.reservation_purchase_recommendation_detail.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_purchase_recommendation_detail._deserialize_aws_json_1_1(
                 item
             )
         )

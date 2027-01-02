@@ -19,7 +19,7 @@ class ListQuotaSharesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuotaSharesRequest) -> dict:
+def _serialize_json(value: ListQuotaSharesRequest) -> dict:
     out: dict = {}
     if "job_queue" in value:
         out["jobQueue"] = value["job_queue"]

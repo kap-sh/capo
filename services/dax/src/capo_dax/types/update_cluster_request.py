@@ -29,7 +29,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     if "description" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_dax.types.security_group_identifier_list
 
         out["SecurityGroupIds"] = (
-            capo_dax.types.security_group_identifier_list.serialize_aws_json_1_1(
+            capo_dax.types.security_group_identifier_list._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )

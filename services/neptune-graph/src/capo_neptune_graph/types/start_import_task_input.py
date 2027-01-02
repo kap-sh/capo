@@ -35,12 +35,12 @@ class StartImportTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportTaskInput) -> dict:
+def _serialize_json(value: StartImportTaskInput) -> dict:
     out: dict = {}
     if "import_options" in value:
         import capo_neptune_graph.types.import_options
 
-        out["importOptions"] = capo_neptune_graph.types.import_options.serialize_json(
+        out["importOptions"] = capo_neptune_graph.types.import_options._serialize_json(
             value["import_options"]
         )
     if "fail_on_error" in value:
@@ -49,18 +49,18 @@ def serialize_json(value: StartImportTaskInput) -> dict:
     if "format" in value:
         import capo_neptune_graph.types.format
 
-        out["format"] = capo_neptune_graph.types.format.serialize_json(value["format"])
+        out["format"] = capo_neptune_graph.types.format._serialize_json(value["format"])
     if "parquet_type" in value:
         import capo_neptune_graph.types.parquet_type
 
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
+        out["parquetType"] = capo_neptune_graph.types.parquet_type._serialize_json(
             value["parquet_type"]
         )
     if "blank_node_handling" in value:
         import capo_neptune_graph.types.blank_node_handling
 
         out["blankNodeHandling"] = (
-            capo_neptune_graph.types.blank_node_handling.serialize_json(
+            capo_neptune_graph.types.blank_node_handling._serialize_json(
                 value["blank_node_handling"]
             )
         )

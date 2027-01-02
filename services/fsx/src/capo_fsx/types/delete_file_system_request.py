@@ -32,7 +32,7 @@ class DeleteFileSystemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
         import capo_fsx.types.delete_file_system_windows_configuration
 
         out["WindowsConfiguration"] = (
-            capo_fsx.types.delete_file_system_windows_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_windows_configuration._serialize_aws_json_1_1(
                 value["windows_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
         import capo_fsx.types.delete_file_system_lustre_configuration
 
         out["LustreConfiguration"] = (
-            capo_fsx.types.delete_file_system_lustre_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_lustre_configuration._serialize_aws_json_1_1(
                 value["lustre_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
         import capo_fsx.types.delete_file_system_open_zfs_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.delete_file_system_open_zfs_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_open_zfs_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )

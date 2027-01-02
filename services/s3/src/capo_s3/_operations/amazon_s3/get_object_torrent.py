@@ -49,7 +49,7 @@ def handle_response(
         "body": _iter
     }  # type: ignore[reportAssignmentType]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
         "body": _iter
     }  # type: ignore[reportAssignmentType]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -137,7 +137,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

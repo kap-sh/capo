@@ -53,7 +53,7 @@ class GetDataProductOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataProductOutput:
+def _deserialize_json(data: dict) -> GetDataProductOutput:
     out: GetDataProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetDataProductOutput:
     if data.get("status") is not None:
         import capo_datazone.types.data_product_status
 
-        out["status"] = capo_datazone.types.data_product_status.deserialize_json(
+        out["status"] = capo_datazone.types.data_product_status._deserialize_json(
             data["status"]
         )
     else:
@@ -88,25 +88,25 @@ def deserialize_json(data: dict) -> GetDataProductOutput:
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("items") is not None:
         import capo_datazone.types.data_product_items
 
-        out["items"] = capo_datazone.types.data_product_items.deserialize_json(
+        out["items"] = capo_datazone.types.data_product_items._deserialize_json(
             data["items"]
         )
     if data.get("formsOutput") is not None:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.deserialize_json(
+        out["forms_output"] = capo_datazone.types.form_output_list._deserialize_json(
             data["formsOutput"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetDataProductOutput:
         import capo_datazone.types.created_at
 
         out["first_revision_created_at"] = (
-            capo_datazone.types.created_at.deserialize_json(
+            capo_datazone.types.created_at._deserialize_json(
                 data["firstRevisionCreatedAt"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetDataProductOutput:
     return out
 
 
-def redact_sensitive(value: GetDataProductOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDataProductOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -133,7 +133,7 @@ def redact_sensitive(value: GetDataProductOutput) -> dict[str, Any]:
     if "forms_output" in value:
         import capo_datazone.types.form_output_list
 
-        out["forms_output"] = capo_datazone.types.form_output_list.redact_sensitive(
+        out["forms_output"] = capo_datazone.types.form_output_list._redact_sensitive(
             value["forms_output"]
         )
     return out

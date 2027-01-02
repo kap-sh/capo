@@ -53,13 +53,13 @@ class WorkspaceAccessProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
+def _serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
     out: dict = {}
     if "device_type_windows" in value:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWindows"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_windows"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeOsx"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_osx"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWeb"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_web"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeIos"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_ios"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_android"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeChromeOs"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_chrome_os"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeZeroClient"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_zero_client"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeLinux"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_linux"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWorkSpacesThinClient"] = (
-            capo_workspaces.types.access_property_value.serialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._serialize_aws_json_1_1(
                 value["device_type_work_spaces_thin_client"]
             )
         )
@@ -131,20 +131,20 @@ def serialize_aws_json_1_1(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_endpoint_config
 
         out["AccessEndpointConfig"] = (
-            capo_workspaces.types.access_endpoint_config.serialize_aws_json_1_1(
+            capo_workspaces.types.access_endpoint_config._serialize_aws_json_1_1(
                 value["access_endpoint_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
     out: WorkspaceAccessProperties = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:
         import capo_workspaces.types.access_property_value
 
         out["device_type_windows"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeWindows"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_osx"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeOsx"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_web"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeWeb"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_ios"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeIos"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_android"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeAndroid"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_chrome_os"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeChromeOs"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_zero_client"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeZeroClient"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_linux"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeLinux"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_work_spaces_thin_client"] = (
-            capo_workspaces.types.access_property_value.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_property_value._deserialize_aws_json_1_1(
                 data["DeviceTypeWorkSpacesThinClient"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_endpoint_config
 
         out["access_endpoint_config"] = (
-            capo_workspaces.types.access_endpoint_config.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_endpoint_config._deserialize_aws_json_1_1(
                 data["AccessEndpointConfig"]
             )
         )
@@ -224,13 +224,13 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAccessProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
+def _serialize_cbor(value: WorkspaceAccessProperties) -> dict:
     out: dict = {}
     if "device_type_windows" in value:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWindows"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_windows"]
             )
         )
@@ -238,7 +238,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeOsx"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_osx"]
             )
         )
@@ -246,7 +246,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWeb"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_web"]
             )
         )
@@ -254,7 +254,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeIos"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_ios"]
             )
         )
@@ -262,7 +262,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeAndroid"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_android"]
             )
         )
@@ -270,7 +270,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeChromeOs"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_chrome_os"]
             )
         )
@@ -278,7 +278,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeZeroClient"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_zero_client"]
             )
         )
@@ -286,7 +286,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeLinux"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_linux"]
             )
         )
@@ -294,7 +294,7 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_property_value
 
         out["DeviceTypeWorkSpacesThinClient"] = (
-            capo_workspaces.types.access_property_value.serialize_cbor(
+            capo_workspaces.types.access_property_value._serialize_cbor(
                 value["device_type_work_spaces_thin_client"]
             )
         )
@@ -302,20 +302,20 @@ def serialize_cbor(value: WorkspaceAccessProperties) -> dict:
         import capo_workspaces.types.access_endpoint_config
 
         out["AccessEndpointConfig"] = (
-            capo_workspaces.types.access_endpoint_config.serialize_cbor(
+            capo_workspaces.types.access_endpoint_config._serialize_cbor(
                 value["access_endpoint_config"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
+def _deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
     out: WorkspaceAccessProperties = {}  # type: ignore[typeddict-item]
     if data.get("DeviceTypeWindows") is not None:
         import capo_workspaces.types.access_property_value
 
         out["device_type_windows"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeWindows"]
             )
         )
@@ -323,7 +323,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_osx"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeOsx"]
             )
         )
@@ -331,7 +331,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_web"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeWeb"]
             )
         )
@@ -339,7 +339,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_ios"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeIos"]
             )
         )
@@ -347,7 +347,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_android"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeAndroid"]
             )
         )
@@ -355,7 +355,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_chrome_os"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeChromeOs"]
             )
         )
@@ -363,7 +363,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_zero_client"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeZeroClient"]
             )
         )
@@ -371,7 +371,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_linux"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeLinux"]
             )
         )
@@ -379,7 +379,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_property_value
 
         out["device_type_work_spaces_thin_client"] = (
-            capo_workspaces.types.access_property_value.deserialize_cbor(
+            capo_workspaces.types.access_property_value._deserialize_cbor(
                 data["DeviceTypeWorkSpacesThinClient"]
             )
         )
@@ -387,7 +387,7 @@ def deserialize_cbor(data: dict) -> WorkspaceAccessProperties:
         import capo_workspaces.types.access_endpoint_config
 
         out["access_endpoint_config"] = (
-            capo_workspaces.types.access_endpoint_config.deserialize_cbor(
+            capo_workspaces.types.access_endpoint_config._deserialize_cbor(
                 data["AccessEndpointConfig"]
             )
         )

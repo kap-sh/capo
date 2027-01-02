@@ -20,19 +20,19 @@ class PatchSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchSource) -> dict:
+def _serialize_aws_json_1_1(value: PatchSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_ssm.types.patch_source_product_list
 
-    out["Products"] = capo_ssm.types.patch_source_product_list.serialize_aws_json_1_1(
+    out["Products"] = capo_ssm.types.patch_source_product_list._serialize_aws_json_1_1(
         value["products"]
     )
     out["Configuration"] = value["configuration"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PatchSource:
+def _deserialize_aws_json_1_1(data: dict) -> PatchSource:
     out: PatchSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PatchSource:
         import capo_ssm.types.patch_source_product_list
 
         out["products"] = (
-            capo_ssm.types.patch_source_product_list.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_source_product_list._deserialize_aws_json_1_1(
                 data["Products"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> PatchSource:
     return out
 
 
-def redact_sensitive(value: PatchSource) -> dict[str, Any]:
+def _redact_sensitive(value: PatchSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         out["configuration"] = "*** Sensitive Data Redacted ***"

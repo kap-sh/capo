@@ -40,7 +40,7 @@ class KubernetesApiCall(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesApiCall:
+def _deserialize_json(data: dict) -> KubernetesApiCall:
     out: KubernetesApiCall = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]

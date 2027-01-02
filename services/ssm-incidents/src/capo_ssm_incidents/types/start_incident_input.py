@@ -33,7 +33,7 @@ class StartIncidentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartIncidentInput) -> dict:
+def _serialize_json(value: StartIncidentInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -45,13 +45,17 @@ def serialize_json(value: StartIncidentInput) -> dict:
     if "trigger_details" in value:
         import capo_ssm_incidents.types.trigger_details
 
-        out["triggerDetails"] = capo_ssm_incidents.types.trigger_details.serialize_json(
-            value["trigger_details"]
+        out["triggerDetails"] = (
+            capo_ssm_incidents.types.trigger_details._serialize_json(
+                value["trigger_details"]
+            )
         )
     if "related_items" in value:
         import capo_ssm_incidents.types.related_item_list
 
-        out["relatedItems"] = capo_ssm_incidents.types.related_item_list.serialize_json(
-            value["related_items"]
+        out["relatedItems"] = (
+            capo_ssm_incidents.types.related_item_list._serialize_json(
+                value["related_items"]
+            )
         )
     return out

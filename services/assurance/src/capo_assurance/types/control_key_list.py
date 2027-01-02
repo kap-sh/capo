@@ -9,10 +9,10 @@ ControlKeyList: TypeAlias = list["capo_assurance.types.control_key.ControlKey"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlKeyList) -> list:
+def _serialize_cbor(value: ControlKeyList) -> list:
     import capo_assurance.types.control_key
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.control_key.serialize_cbor(item))
+        out.append(capo_assurance.types.control_key._serialize_cbor(item))
     return out

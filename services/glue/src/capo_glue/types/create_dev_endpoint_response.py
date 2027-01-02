@@ -61,7 +61,7 @@ class CreateDevEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
     out: CreateDevEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
         import capo_glue.types.string_list
 
         out["security_group_ids"] = (
-            capo_glue.types.string_list.deserialize_aws_json_1_1(
+            capo_glue.types.string_list._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
     if data.get("WorkerType") is not None:
         import capo_glue.types.worker_type
 
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
+        out["worker_type"] = capo_glue.types.worker_type._deserialize_aws_json_1_1(
             data["WorkerType"]
         )
     if data.get("GlueVersion") is not None:
@@ -117,14 +117,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
         import capo_glue.types.timestamp_value
 
         out["created_timestamp"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["CreatedTimestamp"]
             )
         )
     if data.get("Arguments") is not None:
         import capo_glue.types.map_value
 
-        out["arguments"] = capo_glue.types.map_value.deserialize_aws_json_1_1(
+        out["arguments"] = capo_glue.types.map_value._deserialize_aws_json_1_1(
             data["Arguments"]
         )
     return out

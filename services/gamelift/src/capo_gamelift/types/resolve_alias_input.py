@@ -14,7 +14,7 @@ class ResolveAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolveAliasInput) -> dict:
+def _serialize_aws_json_1_1(value: ResolveAliasInput) -> dict:
     out: dict = {}
     if "alias_id" in value:
         out["AliasId"] = value["alias_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: ResolveAliasInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResolveAliasInput) -> dict:
+def _serialize_cbor(value: ResolveAliasInput) -> dict:
     out: dict = {}
     if "alias_id" in value:
         out["AliasId"] = value["alias_id"]

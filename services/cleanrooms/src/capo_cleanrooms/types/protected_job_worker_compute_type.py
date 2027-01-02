@@ -10,9 +10,9 @@ ProtectedJobWorkerComputeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobWorkerComputeType) -> str:
+def _serialize_json(value: ProtectedJobWorkerComputeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProtectedJobWorkerComputeType:
+def _deserialize_json(data: str) -> ProtectedJobWorkerComputeType:
     return cast(ProtectedJobWorkerComputeType, data)

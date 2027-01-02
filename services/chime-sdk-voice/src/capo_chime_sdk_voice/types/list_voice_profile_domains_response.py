@@ -19,13 +19,13 @@ class ListVoiceProfileDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVoiceProfileDomainsResponse:
+def _deserialize_json(data: dict) -> ListVoiceProfileDomainsResponse:
     out: ListVoiceProfileDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileDomains") is not None:
         import capo_chime_sdk_voice.types.voice_profile_domain_summary_list
 
         out["voice_profile_domains"] = (
-            capo_chime_sdk_voice.types.voice_profile_domain_summary_list.deserialize_json(
+            capo_chime_sdk_voice.types.voice_profile_domain_summary_list._deserialize_json(
                 data["VoiceProfileDomains"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListVoiceProfileDomainsResponse:
     return out
 
 
-def redact_sensitive(value: ListVoiceProfileDomainsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListVoiceProfileDomainsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domains" in value:
         import capo_chime_sdk_voice.types.voice_profile_domain_summary_list
 
         out["voice_profile_domains"] = (
-            capo_chime_sdk_voice.types.voice_profile_domain_summary_list.redact_sensitive(
+            capo_chime_sdk_voice.types.voice_profile_domain_summary_list._redact_sensitive(
                 value["voice_profile_domains"]
             )
         )

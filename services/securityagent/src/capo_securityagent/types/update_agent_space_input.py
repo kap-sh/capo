@@ -32,7 +32,7 @@ class UpdateAgentSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentSpaceInput) -> dict:
+def _serialize_json(value: UpdateAgentSpaceInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "name" in value:
@@ -42,14 +42,14 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
     if "aws_resources" in value:
         import capo_securityagent.types.aws_resources
 
-        out["awsResources"] = capo_securityagent.types.aws_resources.serialize_json(
+        out["awsResources"] = capo_securityagent.types.aws_resources._serialize_json(
             value["aws_resources"]
         )
     if "target_domain_ids" in value:
         import capo_securityagent.types.target_domain_id_list
 
         out["targetDomainIds"] = (
-            capo_securityagent.types.target_domain_id_list.serialize_json(
+            capo_securityagent.types.target_domain_id_list._serialize_json(
                 value["target_domain_ids"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
         import capo_securityagent.types.code_review_settings
 
         out["codeReviewSettings"] = (
-            capo_securityagent.types.code_review_settings.serialize_json(
+            capo_securityagent.types.code_review_settings._serialize_json(
                 value["code_review_settings"]
             )
         )

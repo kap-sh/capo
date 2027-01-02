@@ -9,9 +9,9 @@ GeoArnList: TypeAlias = list["capo_location.types.geo_arn_v2.GeoArnV2"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoArnList) -> list:
+def _serialize_json(value: GeoArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GeoArnList:
+def _deserialize_json(data: list) -> GeoArnList:
     return [item for item in data if item is not None]

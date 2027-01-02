@@ -14,13 +14,13 @@ class LinkedAccountSms(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedAccountSms) -> dict:
+def _serialize_json(value: LinkedAccountSms) -> dict:
     out: dict = {}
     out["phoneNumber"] = value["phone_number"]
     return out
 
 
-def deserialize_json(data: dict) -> LinkedAccountSms:
+def _deserialize_json(data: dict) -> LinkedAccountSms:
     out: LinkedAccountSms = {}  # type: ignore[typeddict-item]
     if data.get("phoneNumber") is not None:
         out["phone_number"] = data["phoneNumber"]

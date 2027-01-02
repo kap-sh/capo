@@ -16,7 +16,7 @@ class DeleteLogAnomalyDetectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLogAnomalyDetectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLogAnomalyDetectorRequest) -> dict:
     out: dict = {}
     out["anomalyDetectorArn"] = value["anomaly_detector_arn"]
     return out

@@ -19,43 +19,43 @@ class NetworkPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkPayload) -> dict:
+def _serialize_json(value: NetworkPayload) -> dict:
     out: dict = {}
     if "ethernet0" in value:
         import capo_panorama.types.ethernet_payload
 
-        out["Ethernet0"] = capo_panorama.types.ethernet_payload.serialize_json(
+        out["Ethernet0"] = capo_panorama.types.ethernet_payload._serialize_json(
             value["ethernet0"]
         )
     if "ethernet1" in value:
         import capo_panorama.types.ethernet_payload
 
-        out["Ethernet1"] = capo_panorama.types.ethernet_payload.serialize_json(
+        out["Ethernet1"] = capo_panorama.types.ethernet_payload._serialize_json(
             value["ethernet1"]
         )
     if "ntp" in value:
         import capo_panorama.types.ntp_payload
 
-        out["Ntp"] = capo_panorama.types.ntp_payload.serialize_json(value["ntp"])
+        out["Ntp"] = capo_panorama.types.ntp_payload._serialize_json(value["ntp"])
     return out
 
 
-def deserialize_json(data: dict) -> NetworkPayload:
+def _deserialize_json(data: dict) -> NetworkPayload:
     out: NetworkPayload = {}  # type: ignore[typeddict-item]
     if data.get("Ethernet0") is not None:
         import capo_panorama.types.ethernet_payload
 
-        out["ethernet0"] = capo_panorama.types.ethernet_payload.deserialize_json(
+        out["ethernet0"] = capo_panorama.types.ethernet_payload._deserialize_json(
             data["Ethernet0"]
         )
     if data.get("Ethernet1") is not None:
         import capo_panorama.types.ethernet_payload
 
-        out["ethernet1"] = capo_panorama.types.ethernet_payload.deserialize_json(
+        out["ethernet1"] = capo_panorama.types.ethernet_payload._deserialize_json(
             data["Ethernet1"]
         )
     if data.get("Ntp") is not None:
         import capo_panorama.types.ntp_payload
 
-        out["ntp"] = capo_panorama.types.ntp_payload.deserialize_json(data["Ntp"])
+        out["ntp"] = capo_panorama.types.ntp_payload._deserialize_json(data["Ntp"])
     return out

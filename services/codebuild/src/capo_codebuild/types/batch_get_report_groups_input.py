@@ -14,12 +14,12 @@ class BatchGetReportGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetReportGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetReportGroupsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.report_group_arns
 
     out["reportGroupArns"] = (
-        capo_codebuild.types.report_group_arns.serialize_aws_json_1_1(
+        capo_codebuild.types.report_group_arns._serialize_aws_json_1_1(
             value["report_group_arns"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: BatchGetReportGroupsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetReportGroupsInput) -> dict:
+def _serialize_cbor(value: BatchGetReportGroupsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.report_group_arns
 
-    out["reportGroupArns"] = capo_codebuild.types.report_group_arns.serialize_cbor(
+    out["reportGroupArns"] = capo_codebuild.types.report_group_arns._serialize_cbor(
         value["report_group_arns"]
     )
     return out

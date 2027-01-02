@@ -37,7 +37,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceId") is not None:
         out["network_interface_id"] = data["networkInterfaceId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
         import capo_inspector.types.private_ip_addresses
 
         out["private_ip_addresses"] = (
-            capo_inspector.types.private_ip_addresses.deserialize_aws_json_1_1(
+            capo_inspector.types.private_ip_addresses._deserialize_aws_json_1_1(
                 data["privateIpAddresses"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
         import capo_inspector.types.ipv6_addresses
 
         out["ipv6_addresses"] = (
-            capo_inspector.types.ipv6_addresses.deserialize_aws_json_1_1(
+            capo_inspector.types.ipv6_addresses._deserialize_aws_json_1_1(
                 data["ipv6Addresses"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
         import capo_inspector.types.security_groups
 
         out["security_groups"] = (
-            capo_inspector.types.security_groups.deserialize_aws_json_1_1(
+            capo_inspector.types.security_groups._deserialize_aws_json_1_1(
                 data["securityGroups"]
             )
         )

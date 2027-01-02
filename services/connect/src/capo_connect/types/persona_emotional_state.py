@@ -13,9 +13,9 @@ PersonaEmotionalState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonaEmotionalState) -> str:
+def _serialize_json(value: PersonaEmotionalState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PersonaEmotionalState:
+def _deserialize_json(data: str) -> PersonaEmotionalState:
     return cast(PersonaEmotionalState, data)

@@ -21,7 +21,7 @@ class ApplicationVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationVersionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationVersionSummary:
     out: ApplicationVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationVersionId") is not None:
         out["application_version_id"] = data["ApplicationVersionId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationVersionSummary:
         import capo_kinesis_analytics_v2.types.application_status
 
         out["application_status"] = (
-            capo_kinesis_analytics_v2.types.application_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_status._deserialize_aws_json_1_1(
                 data["ApplicationStatus"]
             )
         )

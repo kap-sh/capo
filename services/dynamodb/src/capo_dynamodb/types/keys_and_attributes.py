@@ -32,16 +32,16 @@ class KeysAndAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeysAndAttributes) -> dict:
+def _serialize_aws_json_1_0(value: KeysAndAttributes) -> dict:
     out: dict = {}
     import capo_dynamodb.types.key_list
 
-    out["Keys"] = capo_dynamodb.types.key_list.serialize_aws_json_1_0(value["keys"])
+    out["Keys"] = capo_dynamodb.types.key_list._serialize_aws_json_1_0(value["keys"])
     if "attributes_to_get" in value:
         import capo_dynamodb.types.attribute_name_list
 
         out["AttributesToGet"] = (
-            capo_dynamodb.types.attribute_name_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_name_list._serialize_aws_json_1_0(
                 value["attributes_to_get"]
             )
         )
@@ -53,19 +53,19 @@ def serialize_aws_json_1_0(value: KeysAndAttributes) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KeysAndAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> KeysAndAttributes:
     out: KeysAndAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_dynamodb.types.key_list
 
-        out["keys"] = capo_dynamodb.types.key_list.deserialize_aws_json_1_0(
+        out["keys"] = capo_dynamodb.types.key_list._deserialize_aws_json_1_0(
             data["Keys"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeysAndAttributes:
         import capo_dynamodb.types.attribute_name_list
 
         out["attributes_to_get"] = (
-            capo_dynamodb.types.attribute_name_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_name_list._deserialize_aws_json_1_0(
                 data["AttributesToGet"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeysAndAttributes:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["expression_attribute_names"] = (
-            capo_dynamodb.types.expression_attribute_name_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._deserialize_aws_json_1_0(
                 data["ExpressionAttributeNames"]
             )
         )

@@ -14,5 +14,5 @@ ContentPolicyFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContentPolicyFilterType:
+def _deserialize_json(data: str) -> ContentPolicyFilterType:
     return cast(ContentPolicyFilterType, data)

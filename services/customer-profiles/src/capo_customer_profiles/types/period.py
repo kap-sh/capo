@@ -25,11 +25,13 @@ class Period(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Period) -> dict:
+def _serialize_json(value: Period) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.period_unit
 
-    out["Unit"] = capo_customer_profiles.types.period_unit.serialize_json(value["unit"])
+    out["Unit"] = capo_customer_profiles.types.period_unit._serialize_json(
+        value["unit"]
+    )
     out["Value"] = value["value"]
     if "max_invocations_per_profile" in value:
         out["MaxInvocationsPerProfile"] = value["max_invocations_per_profile"]
@@ -37,12 +39,12 @@ def serialize_json(value: Period) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Period:
+def _deserialize_json(data: dict) -> Period:
     out: Period = {}  # type: ignore[typeddict-item]
     if data.get("Unit") is not None:
         import capo_customer_profiles.types.period_unit
 
-        out["unit"] = capo_customer_profiles.types.period_unit.deserialize_json(
+        out["unit"] = capo_customer_profiles.types.period_unit._deserialize_json(
             data["Unit"]
         )
     else:

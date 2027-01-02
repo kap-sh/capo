@@ -17,31 +17,33 @@ class VpcConnectivitySasl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnectivitySasl) -> dict:
+def _serialize_json(value: VpcConnectivitySasl) -> dict:
     out: dict = {}
     if "scram" in value:
         import capo_kafka.types.vpc_connectivity_scram
 
-        out["scram"] = capo_kafka.types.vpc_connectivity_scram.serialize_json(
+        out["scram"] = capo_kafka.types.vpc_connectivity_scram._serialize_json(
             value["scram"]
         )
     if "iam" in value:
         import capo_kafka.types.vpc_connectivity_iam
 
-        out["iam"] = capo_kafka.types.vpc_connectivity_iam.serialize_json(value["iam"])
+        out["iam"] = capo_kafka.types.vpc_connectivity_iam._serialize_json(value["iam"])
     return out
 
 
-def deserialize_json(data: dict) -> VpcConnectivitySasl:
+def _deserialize_json(data: dict) -> VpcConnectivitySasl:
     out: VpcConnectivitySasl = {}  # type: ignore[typeddict-item]
     if data.get("scram") is not None:
         import capo_kafka.types.vpc_connectivity_scram
 
-        out["scram"] = capo_kafka.types.vpc_connectivity_scram.deserialize_json(
+        out["scram"] = capo_kafka.types.vpc_connectivity_scram._deserialize_json(
             data["scram"]
         )
     if data.get("iam") is not None:
         import capo_kafka.types.vpc_connectivity_iam
 
-        out["iam"] = capo_kafka.types.vpc_connectivity_iam.deserialize_json(data["iam"])
+        out["iam"] = capo_kafka.types.vpc_connectivity_iam._deserialize_json(
+            data["iam"]
+        )
     return out

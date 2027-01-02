@@ -29,14 +29,14 @@ class InputTamsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputTamsSettings) -> dict:
+def _serialize_json(value: InputTamsSettings) -> dict:
     out: dict = {}
     if "auth_connection_arn" in value:
         out["authConnectionArn"] = value["auth_connection_arn"]
     if "gap_handling" in value:
         import capo_mediaconvert.types.tams_gap_handling
 
-        out["gapHandling"] = capo_mediaconvert.types.tams_gap_handling.serialize_json(
+        out["gapHandling"] = capo_mediaconvert.types.tams_gap_handling._serialize_json(
             value["gap_handling"]
         )
     if "source_id" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: InputTamsSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputTamsSettings:
+def _deserialize_json(data: dict) -> InputTamsSettings:
     out: InputTamsSettings = {}  # type: ignore[typeddict-item]
     if data.get("authConnectionArn") is not None:
         out["auth_connection_arn"] = data["authConnectionArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> InputTamsSettings:
         import capo_mediaconvert.types.tams_gap_handling
 
         out["gap_handling"] = (
-            capo_mediaconvert.types.tams_gap_handling.deserialize_json(
+            capo_mediaconvert.types.tams_gap_handling._deserialize_json(
                 data["gapHandling"]
             )
         )

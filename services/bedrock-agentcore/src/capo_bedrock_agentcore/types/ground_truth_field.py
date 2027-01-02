@@ -10,9 +10,9 @@ GroundTruthField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthField) -> str:
+def _serialize_json(value: GroundTruthField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GroundTruthField:
+def _deserialize_json(data: str) -> GroundTruthField:
     return cast(GroundTruthField, data)

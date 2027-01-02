@@ -22,37 +22,39 @@ class ClientSideAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientSideAction) -> dict:
+def _serialize_aws_json_1_1(value: ClientSideAction) -> dict:
     out: dict = {}
     import capo_wafv2.types.usage_of_action
 
-    out["UsageOfAction"] = capo_wafv2.types.usage_of_action.serialize_aws_json_1_1(
+    out["UsageOfAction"] = capo_wafv2.types.usage_of_action._serialize_aws_json_1_1(
         value["usage_of_action"]
     )
     if "sensitivity" in value:
         import capo_wafv2.types.sensitivity_to_act
 
-        out["Sensitivity"] = capo_wafv2.types.sensitivity_to_act.serialize_aws_json_1_1(
-            value["sensitivity"]
+        out["Sensitivity"] = (
+            capo_wafv2.types.sensitivity_to_act._serialize_aws_json_1_1(
+                value["sensitivity"]
+            )
         )
     if "exempt_uri_regular_expressions" in value:
         import capo_wafv2.types.regular_expression_list
 
         out["ExemptUriRegularExpressions"] = (
-            capo_wafv2.types.regular_expression_list.serialize_aws_json_1_1(
+            capo_wafv2.types.regular_expression_list._serialize_aws_json_1_1(
                 value["exempt_uri_regular_expressions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClientSideAction:
+def _deserialize_aws_json_1_1(data: dict) -> ClientSideAction:
     out: ClientSideAction = {}  # type: ignore[typeddict-item]
     if data.get("UsageOfAction") is not None:
         import capo_wafv2.types.usage_of_action
 
         out["usage_of_action"] = (
-            capo_wafv2.types.usage_of_action.deserialize_aws_json_1_1(
+            capo_wafv2.types.usage_of_action._deserialize_aws_json_1_1(
                 data["UsageOfAction"]
             )
         )
@@ -66,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientSideAction:
         import capo_wafv2.types.sensitivity_to_act
 
         out["sensitivity"] = (
-            capo_wafv2.types.sensitivity_to_act.deserialize_aws_json_1_1(
+            capo_wafv2.types.sensitivity_to_act._deserialize_aws_json_1_1(
                 data["Sensitivity"]
             )
         )
@@ -74,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientSideAction:
         import capo_wafv2.types.regular_expression_list
 
         out["exempt_uri_regular_expressions"] = (
-            capo_wafv2.types.regular_expression_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.regular_expression_list._deserialize_aws_json_1_1(
                 data["ExemptUriRegularExpressions"]
             )
         )

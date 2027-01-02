@@ -20,7 +20,7 @@ class CustomerManagedAwsSecretConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CustomerManagedAwsSecretConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerManagedAwsSecretConfiguration:
     out: CustomerManagedAwsSecretConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("iamRoleArn") is not None:
         out["iam_role_arn"] = data["iamRoleArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerManagedAwsSecretConfiguratio
         import capo_odb.types.external_id_type
 
         out["external_id_type"] = (
-            capo_odb.types.external_id_type.deserialize_aws_json_1_0(
+            capo_odb.types.external_id_type._deserialize_aws_json_1_0(
                 data["externalIdType"]
             )
         )

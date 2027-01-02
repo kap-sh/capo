@@ -19,7 +19,7 @@ class MetricStreamStatisticsMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamStatisticsMetric) -> dict:
+def _serialize_aws_json_1_0(value: MetricStreamStatisticsMetric) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: MetricStreamStatisticsMetric) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsMetric:
+def _deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsMetric:
     out: MetricStreamStatisticsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsMetric:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStreamStatisticsMetric, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,7 +48,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}MetricName", str(value["metric_name"])))
 
 
-def deserialize_query(el: Element) -> MetricStreamStatisticsMetric:
+def _deserialize_query(el: Element) -> MetricStreamStatisticsMetric:
     out: MetricStreamStatisticsMetric = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> MetricStreamStatisticsMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStreamStatisticsMetric) -> dict:
+def _serialize_cbor(value: MetricStreamStatisticsMetric) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -69,7 +69,7 @@ def serialize_cbor(value: MetricStreamStatisticsMetric) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricStreamStatisticsMetric:
+def _deserialize_cbor(data: dict) -> MetricStreamStatisticsMetric:
     out: MetricStreamStatisticsMetric = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]

@@ -23,7 +23,7 @@ class CreateResolverQueryLogConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResolverQueryLogConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResolverQueryLogConfigRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["DestinationArn"] = value["destination_arn"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: CreateResolverQueryLogConfigRequest) -> dict:
     if "tags" in value:
         import capo_route53resolver.types.tag_list
 
-        out["Tags"] = capo_route53resolver.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_route53resolver.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

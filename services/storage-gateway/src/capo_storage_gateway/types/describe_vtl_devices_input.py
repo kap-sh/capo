@@ -26,14 +26,14 @@ class DescribeVTLDevicesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeVTLDevicesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeVTLDevicesInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     if "vtl_device_ar_ns" in value:
         import capo_storage_gateway.types.vtl_device_ar_ns
 
         out["VTLDeviceARNs"] = (
-            capo_storage_gateway.types.vtl_device_ar_ns.serialize_aws_json_1_1(
+            capo_storage_gateway.types.vtl_device_ar_ns._serialize_aws_json_1_1(
                 value["vtl_device_ar_ns"]
             )
         )

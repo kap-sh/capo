@@ -9,5 +9,5 @@ fleets: TypeAlias = list["capo_iotfleetwise.types.fleet_id.fleetId"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> fleets:
+def _deserialize_aws_json_1_0(data: list) -> fleets:
     return [item for item in data if item is not None]

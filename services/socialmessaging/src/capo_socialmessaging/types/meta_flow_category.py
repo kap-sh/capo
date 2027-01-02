@@ -17,9 +17,9 @@ MetaFlowCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowCategory) -> str:
+def _serialize_json(value: MetaFlowCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetaFlowCategory:
+def _deserialize_json(data: str) -> MetaFlowCategory:
     return cast(MetaFlowCategory, data)

@@ -25,13 +25,13 @@ class KeyspacesRow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspacesRow:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspacesRow:
     out: KeyspacesRow = {}  # type: ignore[typeddict-item]
     if data.get("valueCells") is not None:
         import capo_keyspacesstreams.types.keyspaces_cells
 
         out["value_cells"] = (
-            capo_keyspacesstreams.types.keyspaces_cells.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cells._deserialize_aws_json_1_0(
                 data["valueCells"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesRow:
         import capo_keyspacesstreams.types.keyspaces_cells
 
         out["static_cells"] = (
-            capo_keyspacesstreams.types.keyspaces_cells.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cells._deserialize_aws_json_1_0(
                 data["staticCells"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesRow:
         import capo_keyspacesstreams.types.keyspaces_metadata
 
         out["row_metadata"] = (
-            capo_keyspacesstreams.types.keyspaces_metadata.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_metadata._deserialize_aws_json_1_0(
                 data["rowMetadata"]
             )
         )

@@ -31,7 +31,7 @@ class QueueMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueMember:
+def _deserialize_json(data: dict) -> QueueMember:
     out: QueueMember = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> QueueMember:
         import capo_deadline.types.deadline_principal_type
 
         out["principal_type"] = (
-            capo_deadline.types.deadline_principal_type.deserialize_json(
+            capo_deadline.types.deadline_principal_type._deserialize_json(
                 data["principalType"]
             )
         )
@@ -66,8 +66,10 @@ def deserialize_json(data: dict) -> QueueMember:
     if data.get("membershipLevel") is not None:
         import capo_deadline.types.membership_level
 
-        out["membership_level"] = capo_deadline.types.membership_level.deserialize_json(
-            data["membershipLevel"]
+        out["membership_level"] = (
+            capo_deadline.types.membership_level._deserialize_json(
+                data["membershipLevel"]
+            )
         )
     else:
         import typing

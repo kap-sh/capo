@@ -41,7 +41,7 @@ class UpdateSlackChannelConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSlackChannelConfigurationResult:
+def _deserialize_json(data: dict) -> UpdateSlackChannelConfigurationResult:
     out: UpdateSlackChannelConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("teamId") is not None:
         out["team_id"] = data["teamId"]

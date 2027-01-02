@@ -9,14 +9,14 @@ class JobLevelCostAllocationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobLevelCostAllocationConfiguration) -> dict:
+def _serialize_json(value: JobLevelCostAllocationConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> JobLevelCostAllocationConfiguration:
+def _deserialize_json(data: dict) -> JobLevelCostAllocationConfiguration:
     out: JobLevelCostAllocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

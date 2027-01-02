@@ -16,11 +16,11 @@ class GetBucketRequestPaymentOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketRequestPaymentOutput:
+def _deserialize_xml(el: Element) -> GetBucketRequestPaymentOutput:
     out: GetBucketRequestPaymentOutput = {}  # type: ignore[typeddict-item]
     child_payer = el.find("Payer")
     if child_payer is not None:
         import capo_s3.types.payer
 
-        out["payer"] = capo_s3.types.payer.deserialize_xml(child_payer)
+        out["payer"] = capo_s3.types.payer._deserialize_xml(child_payer)
     return out

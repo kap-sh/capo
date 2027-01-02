@@ -8,6 +8,6 @@ class DeleteTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTieringConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteTieringConfigurationOutput:
     out: DeleteTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

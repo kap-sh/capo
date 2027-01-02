@@ -10,9 +10,9 @@ NetworkInputServerValidation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInputServerValidation) -> str:
+def _serialize_json(value: NetworkInputServerValidation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkInputServerValidation:
+def _deserialize_json(data: str) -> NetworkInputServerValidation:
     return cast(NetworkInputServerValidation, data)

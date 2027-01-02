@@ -19,13 +19,13 @@ class ListCompilationJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCompilationJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCompilationJobsResponse:
     out: ListCompilationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompilationJobSummaries") is not None:
         import capo_sagemaker.types.compilation_job_summaries
 
         out["compilation_job_summaries"] = (
-            capo_sagemaker.types.compilation_job_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compilation_job_summaries._deserialize_aws_json_1_1(
                 data["CompilationJobSummaries"]
             )
         )

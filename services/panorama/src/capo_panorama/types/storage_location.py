@@ -23,7 +23,7 @@ class StorageLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StorageLocation:
+def _deserialize_json(data: dict) -> StorageLocation:
     out: StorageLocation = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

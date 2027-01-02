@@ -32,7 +32,7 @@ class ModifyVpcEndpointPayerResponsibilityRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcEndpointPayerResponsibilityRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -47,12 +47,12 @@ def serialize_ec2_query(
     if "payer_responsibility" in value:
         import capo_ec2.types.payer_responsibility_type
 
-        capo_ec2.types.payer_responsibility_type.serialize_ec2_query(
+        capo_ec2.types.payer_responsibility_type._serialize_ec2_query(
             value["payer_responsibility"], pairs, f"{key_prefix}PayerResponsibility"
         )
     if "scope" in value:
         import capo_ec2.types.payer_responsibility_scope
 
-        capo_ec2.types.payer_responsibility_scope.serialize_ec2_query(
+        capo_ec2.types.payer_responsibility_scope._serialize_ec2_query(
             value["scope"], pairs, f"{key_prefix}Scope"
         )

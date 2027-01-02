@@ -22,7 +22,7 @@ class StageExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StageExecution:
+def _deserialize_aws_json_1_1(data: dict) -> StageExecution:
     out: StageExecution = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageExecution:
         import capo_codepipeline.types.stage_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.stage_execution_status.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -45,14 +45,14 @@ def deserialize_aws_json_1_1(data: dict) -> StageExecution:
     if data.get("type") is not None:
         import capo_codepipeline.types.execution_type
 
-        out["type"] = capo_codepipeline.types.execution_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codepipeline.types.execution_type._deserialize_aws_json_1_1(
             data["type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StageExecution:
+def _deserialize_cbor(data: dict) -> StageExecution:
     out: StageExecution = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -61,8 +61,10 @@ def deserialize_cbor(data: dict) -> StageExecution:
     if data.get("status") is not None:
         import capo_codepipeline.types.stage_execution_status
 
-        out["status"] = capo_codepipeline.types.stage_execution_status.deserialize_cbor(
-            data["status"]
+        out["status"] = (
+            capo_codepipeline.types.stage_execution_status._deserialize_cbor(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -73,7 +75,7 @@ def deserialize_cbor(data: dict) -> StageExecution:
     if data.get("type") is not None:
         import capo_codepipeline.types.execution_type
 
-        out["type"] = capo_codepipeline.types.execution_type.deserialize_cbor(
+        out["type"] = capo_codepipeline.types.execution_type._deserialize_cbor(
             data["type"]
         )
     return out

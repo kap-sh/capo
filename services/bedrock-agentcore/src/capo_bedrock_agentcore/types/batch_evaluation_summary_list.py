@@ -11,7 +11,7 @@ BatchEvaluationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchEvaluationSummaryList:
+def _deserialize_json(data: list) -> BatchEvaluationSummaryList:
     import capo_bedrock_agentcore.types.batch_evaluation_summary
 
     out: BatchEvaluationSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> BatchEvaluationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.batch_evaluation_summary.deserialize_json(item)
+            capo_bedrock_agentcore.types.batch_evaluation_summary._deserialize_json(
+                item
+            )
         )
     return out

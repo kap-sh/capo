@@ -47,7 +47,7 @@ class UpdateClusterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterInput) -> dict:
+def _serialize_json(value: UpdateClusterInput) -> dict:
     out: dict = {}
     if "deletion_protection_enabled" in value:
         out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
@@ -59,7 +59,7 @@ def serialize_json(value: UpdateClusterInput) -> dict:
         import capo_dsql.types.multi_region_properties
 
         out["multiRegionProperties"] = (
-            capo_dsql.types.multi_region_properties.serialize_json(
+            capo_dsql.types.multi_region_properties._serialize_json(
                 value["multi_region_properties"]
             )
         )
@@ -68,13 +68,13 @@ def serialize_json(value: UpdateClusterInput) -> dict:
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_request_list
 
-        out["metricGroups"] = capo_dsql.types.metric_group_request_list.serialize_json(
+        out["metricGroups"] = capo_dsql.types.metric_group_request_list._serialize_json(
             value["metric_groups"]
         )
     if "versions" in value:
         import capo_dsql.types.version_entry_request_list
 
-        out["versions"] = capo_dsql.types.version_entry_request_list.serialize_json(
+        out["versions"] = capo_dsql.types.version_entry_request_list._serialize_json(
             value["versions"]
         )
     return out

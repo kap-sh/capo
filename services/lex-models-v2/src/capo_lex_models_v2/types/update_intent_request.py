@@ -98,7 +98,7 @@ class UpdateIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntentRequest) -> dict:
+def _serialize_json(value: UpdateIntentRequest) -> dict:
     out: dict = {}
     out["intentName"] = value["intent_name"]
     if "intent_display_name" in value:
@@ -111,7 +111,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sampleUtterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.serialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._serialize_json(
                 value["sample_utterances"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.dialog_code_hook_settings
 
         out["dialogCodeHook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_settings.serialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_settings._serialize_json(
                 value["dialog_code_hook"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.fulfillment_code_hook_settings
 
         out["fulfillmentCodeHook"] = (
-            capo_lex_models_v2.types.fulfillment_code_hook_settings.serialize_json(
+            capo_lex_models_v2.types.fulfillment_code_hook_settings._serialize_json(
                 value["fulfillment_code_hook"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.slot_priorities_list
 
         out["slotPriorities"] = (
-            capo_lex_models_v2.types.slot_priorities_list.serialize_json(
+            capo_lex_models_v2.types.slot_priorities_list._serialize_json(
                 value["slot_priorities"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.intent_confirmation_setting
 
         out["intentConfirmationSetting"] = (
-            capo_lex_models_v2.types.intent_confirmation_setting.serialize_json(
+            capo_lex_models_v2.types.intent_confirmation_setting._serialize_json(
                 value["intent_confirmation_setting"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.intent_closing_setting
 
         out["intentClosingSetting"] = (
-            capo_lex_models_v2.types.intent_closing_setting.serialize_json(
+            capo_lex_models_v2.types.intent_closing_setting._serialize_json(
                 value["intent_closing_setting"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.input_contexts_list
 
         out["inputContexts"] = (
-            capo_lex_models_v2.types.input_contexts_list.serialize_json(
+            capo_lex_models_v2.types.input_contexts_list._serialize_json(
                 value["input_contexts"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.output_contexts_list
 
         out["outputContexts"] = (
-            capo_lex_models_v2.types.output_contexts_list.serialize_json(
+            capo_lex_models_v2.types.output_contexts_list._serialize_json(
                 value["output_contexts"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.kendra_configuration
 
         out["kendraConfiguration"] = (
-            capo_lex_models_v2.types.kendra_configuration.serialize_json(
+            capo_lex_models_v2.types.kendra_configuration._serialize_json(
                 value["kendra_configuration"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.initial_response_setting
 
         out["initialResponseSetting"] = (
-            capo_lex_models_v2.types.initial_response_setting.serialize_json(
+            capo_lex_models_v2.types.initial_response_setting._serialize_json(
                 value["initial_response_setting"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.qn_a_intent_configuration
 
         out["qnAIntentConfiguration"] = (
-            capo_lex_models_v2.types.qn_a_intent_configuration.serialize_json(
+            capo_lex_models_v2.types.qn_a_intent_configuration._serialize_json(
                 value["qn_a_intent_configuration"]
             )
         )
@@ -199,7 +199,7 @@ def serialize_json(value: UpdateIntentRequest) -> dict:
         import capo_lex_models_v2.types.q_in_connect_intent_configuration
 
         out["qInConnectIntentConfiguration"] = (
-            capo_lex_models_v2.types.q_in_connect_intent_configuration.serialize_json(
+            capo_lex_models_v2.types.q_in_connect_intent_configuration._serialize_json(
                 value["q_in_connect_intent_configuration"]
             )
         )

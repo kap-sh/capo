@@ -25,12 +25,14 @@ class ListDiscoveredResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
     out: dict = {}
     import capo_fms.types.aws_account_id_list
 
-    out["MemberAccountIds"] = capo_fms.types.aws_account_id_list.serialize_aws_json_1_1(
-        value["member_account_ids"]
+    out["MemberAccountIds"] = (
+        capo_fms.types.aws_account_id_list._serialize_aws_json_1_1(
+            value["member_account_ids"]
+        )
     )
     out["ResourceType"] = value["resource_type"]
     if "max_results" in value:
@@ -41,11 +43,11 @@ def serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDiscoveredResourcesRequest) -> dict:
+def _serialize_cbor(value: ListDiscoveredResourcesRequest) -> dict:
     out: dict = {}
     import capo_fms.types.aws_account_id_list
 
-    out["MemberAccountIds"] = capo_fms.types.aws_account_id_list.serialize_cbor(
+    out["MemberAccountIds"] = capo_fms.types.aws_account_id_list._serialize_cbor(
         value["member_account_ids"]
     )
     out["ResourceType"] = value["resource_type"]

@@ -20,6 +20,6 @@ class GetVolumeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVolumeRequest) -> dict:
+def _serialize_json(value: GetVolumeRequest) -> dict:
     out: dict = {}
     return out

@@ -19,35 +19,37 @@ class JobScopeTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobScopeTerm) -> dict:
+def _serialize_json(value: JobScopeTerm) -> dict:
     out: dict = {}
     if "simple_scope_term" in value:
         import capo_macie2.types.simple_scope_term
 
-        out["simpleScopeTerm"] = capo_macie2.types.simple_scope_term.serialize_json(
+        out["simpleScopeTerm"] = capo_macie2.types.simple_scope_term._serialize_json(
             value["simple_scope_term"]
         )
     if "tag_scope_term" in value:
         import capo_macie2.types.tag_scope_term
 
-        out["tagScopeTerm"] = capo_macie2.types.tag_scope_term.serialize_json(
+        out["tagScopeTerm"] = capo_macie2.types.tag_scope_term._serialize_json(
             value["tag_scope_term"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobScopeTerm:
+def _deserialize_json(data: dict) -> JobScopeTerm:
     out: JobScopeTerm = {}  # type: ignore[typeddict-item]
     if data.get("simpleScopeTerm") is not None:
         import capo_macie2.types.simple_scope_term
 
-        out["simple_scope_term"] = capo_macie2.types.simple_scope_term.deserialize_json(
-            data["simpleScopeTerm"]
+        out["simple_scope_term"] = (
+            capo_macie2.types.simple_scope_term._deserialize_json(
+                data["simpleScopeTerm"]
+            )
         )
     if data.get("tagScopeTerm") is not None:
         import capo_macie2.types.tag_scope_term
 
-        out["tag_scope_term"] = capo_macie2.types.tag_scope_term.deserialize_json(
+        out["tag_scope_term"] = capo_macie2.types.tag_scope_term._deserialize_json(
             data["tagScopeTerm"]
         )
     return out

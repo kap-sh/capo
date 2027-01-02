@@ -50,7 +50,7 @@ class TaskManagedEBSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskManagedEBSVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TaskManagedEBSVolumeConfiguration) -> dict:
     out: dict = {}
     if "encrypted" in value:
         out["encrypted"] = value["encrypted"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: TaskManagedEBSVolumeConfiguration) -> dict:
         import capo_ecs.types.ebs_tag_specifications
 
         out["tagSpecifications"] = (
-            capo_ecs.types.ebs_tag_specifications.serialize_aws_json_1_1(
+            capo_ecs.types.ebs_tag_specifications._serialize_aws_json_1_1(
                 value["tag_specifications"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: TaskManagedEBSVolumeConfiguration) -> dict:
         import capo_ecs.types.task_managed_ebs_volume_termination_policy
 
         out["terminationPolicy"] = (
-            capo_ecs.types.task_managed_ebs_volume_termination_policy.serialize_aws_json_1_1(
+            capo_ecs.types.task_managed_ebs_volume_termination_policy._serialize_aws_json_1_1(
                 value["termination_policy"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: TaskManagedEBSVolumeConfiguration) -> dict:
         import capo_ecs.types.task_filesystem_type
 
         out["filesystemType"] = (
-            capo_ecs.types.task_filesystem_type.serialize_aws_json_1_1(
+            capo_ecs.types.task_filesystem_type._serialize_aws_json_1_1(
                 value["filesystem_type"]
             )
         )

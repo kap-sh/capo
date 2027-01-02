@@ -17,13 +17,13 @@ class ListAssetModelCompositeModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetModelCompositeModelsResponse:
+def _deserialize_json(data: dict) -> ListAssetModelCompositeModelsResponse:
     out: ListAssetModelCompositeModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelCompositeModelSummaries") is not None:
         import capo_iotsitewise.types.asset_model_composite_model_summaries
 
         out["asset_model_composite_model_summaries"] = (
-            capo_iotsitewise.types.asset_model_composite_model_summaries.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_summaries._deserialize_json(
                 data["assetModelCompositeModelSummaries"]
             )
         )

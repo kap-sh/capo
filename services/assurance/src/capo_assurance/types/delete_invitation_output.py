@@ -8,6 +8,6 @@ class DeleteInvitationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteInvitationOutput:
+def _deserialize_cbor(data: dict) -> DeleteInvitationOutput:
     out: DeleteInvitationOutput = {}  # type: ignore[typeddict-item]
     return out

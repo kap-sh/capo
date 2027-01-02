@@ -47,14 +47,14 @@ class EbsInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsInfo:
+def _deserialize_ec2_query(el: Element) -> EbsInfo:
     out: EbsInfo = {}  # type: ignore[typeddict-item]
     child_ebs_optimized_support = el.find("ebsOptimizedSupport")
     if child_ebs_optimized_support is not None:
         import capo_ec2.types.ebs_optimized_support
 
         out["ebs_optimized_support"] = (
-            capo_ec2.types.ebs_optimized_support.deserialize_ec2_query(
+            capo_ec2.types.ebs_optimized_support._deserialize_ec2_query(
                 child_ebs_optimized_support
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> EbsInfo:
         import capo_ec2.types.ebs_encryption_support
 
         out["encryption_support"] = (
-            capo_ec2.types.ebs_encryption_support.deserialize_ec2_query(
+            capo_ec2.types.ebs_encryption_support._deserialize_ec2_query(
                 child_encryption_support
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> EbsInfo:
         import capo_ec2.types.ebs_optimized_info
 
         out["ebs_optimized_info"] = (
-            capo_ec2.types.ebs_optimized_info.deserialize_ec2_query(
+            capo_ec2.types.ebs_optimized_info._deserialize_ec2_query(
                 child_ebs_optimized_info
             )
         )
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> EbsInfo:
     if child_nvme_support is not None:
         import capo_ec2.types.ebs_nvme_support
 
-        out["nvme_support"] = capo_ec2.types.ebs_nvme_support.deserialize_ec2_query(
+        out["nvme_support"] = capo_ec2.types.ebs_nvme_support._deserialize_ec2_query(
             child_nvme_support
         )
     child_maximum_ebs_attachments = el.find("maximumEbsAttachments")
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> EbsInfo:
         import capo_ec2.types.attachment_limit_type
 
         out["attachment_limit_type"] = (
-            capo_ec2.types.attachment_limit_type.deserialize_ec2_query(
+            capo_ec2.types.attachment_limit_type._deserialize_ec2_query(
                 child_attachment_limit_type
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> EbsInfo:
     if child_ebs_cards is not None:
         import capo_ec2.types.ebs_card_info_list
 
-        out["ebs_cards"] = capo_ec2.types.ebs_card_info_list.deserialize_ec2_query(
+        out["ebs_cards"] = capo_ec2.types.ebs_card_info_list._deserialize_ec2_query(
             child_ebs_cards
         )
     return out

@@ -27,7 +27,7 @@ class CreateVpcLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcLinkRequest) -> dict:
+def _serialize_json(value: CreateVpcLinkRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -35,18 +35,18 @@ def serialize_json(value: CreateVpcLinkRequest) -> dict:
         import capo_apigatewayv2.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_apigatewayv2.types.security_group_id_list.serialize_json(
+            capo_apigatewayv2.types.security_group_id_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_apigatewayv2.types.subnet_id_list
 
-        out["subnetIds"] = capo_apigatewayv2.types.subnet_id_list.serialize_json(
+        out["subnetIds"] = capo_apigatewayv2.types.subnet_id_list._serialize_json(
             value["subnet_ids"]
         )
     if "tags" in value:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._serialize_json(value["tags"])
     return out

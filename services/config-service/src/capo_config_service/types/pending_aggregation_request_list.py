@@ -11,7 +11,7 @@ PendingAggregationRequestList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PendingAggregationRequestList:
+def _deserialize_aws_json_1_1(data: list) -> PendingAggregationRequestList:
     import capo_config_service.types.pending_aggregation_request
 
     out: PendingAggregationRequestList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PendingAggregationRequestList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.pending_aggregation_request.deserialize_aws_json_1_1(
+            capo_config_service.types.pending_aggregation_request._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -100,16 +100,16 @@ class Glossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_input
 
-            return capo_datazone.types.create_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.create_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_glossary_output.CreateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_output
 
-            return capo_datazone.types.create_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.create_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGlossary",
@@ -182,9 +182,9 @@ class Glossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_glossary_output
 
-            return capo_datazone.types.get_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.get_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGlossary", redact_output=_redact_output),
         )
@@ -254,16 +254,16 @@ class Glossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_input
 
-            return capo_datazone.types.update_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.update_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_glossary_output.UpdateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_output
 
-            return capo_datazone.types.update_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.update_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGlossary",
@@ -331,7 +331,7 @@ class Glossary:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGlossary")
         )
         input_: capo_datazone.types.delete_glossary_input.DeleteGlossaryInput = {
@@ -410,16 +410,16 @@ class AsyncGlossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_input
 
-            return capo_datazone.types.create_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.create_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_glossary_output.CreateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_glossary_output
 
-            return capo_datazone.types.create_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.create_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGlossary",
@@ -493,9 +493,9 @@ class AsyncGlossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_glossary_output
 
-            return capo_datazone.types.get_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.get_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGlossary", redact_output=_redact_output),
         )
@@ -566,16 +566,16 @@ class AsyncGlossary:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_input
 
-            return capo_datazone.types.update_glossary_input.redact_sensitive(input_)
+            return capo_datazone.types.update_glossary_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_glossary_output.UpdateGlossaryOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_glossary_output
 
-            return capo_datazone.types.update_glossary_output.redact_sensitive(output)
+            return capo_datazone.types.update_glossary_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGlossary",
@@ -644,7 +644,7 @@ class AsyncGlossary:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGlossary")
         )
         input_: capo_datazone.types.delete_glossary_input.DeleteGlossaryInput = {

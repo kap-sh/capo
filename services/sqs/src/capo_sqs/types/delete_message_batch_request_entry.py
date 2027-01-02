@@ -16,7 +16,7 @@ class DeleteMessageBatchRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMessageBatchRequestEntry) -> dict:
+def _serialize_aws_json_1_0(value: DeleteMessageBatchRequestEntry) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["ReceiptHandle"] = value["receipt_handle"]

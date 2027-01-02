@@ -14,13 +14,13 @@ class ActionPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionPayload) -> dict:
+def _serialize_json(value: ActionPayload) -> dict:
     out: dict = {}
     out["stringValue"] = value["string_value"]
     return out
 
 
-def deserialize_json(data: dict) -> ActionPayload:
+def _deserialize_json(data: dict) -> ActionPayload:
     out: ActionPayload = {}  # type: ignore[typeddict-item]
     if data.get("stringValue") is not None:
         out["string_value"] = data["stringValue"]

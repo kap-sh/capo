@@ -10,9 +10,9 @@ ResourceLocationValues: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLocationValues) -> str:
+def _serialize_json(value: ResourceLocationValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourceLocationValues:
+def _deserialize_json(data: str) -> ResourceLocationValues:
     return cast(ResourceLocationValues, data)

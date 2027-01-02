@@ -16,12 +16,12 @@ class BatchGetDiscoverableRegistryRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDiscoverableRegistryRecordRequest) -> dict:
+def _serialize_json(value: BatchGetDiscoverableRegistryRecordRequest) -> dict:
     out: dict = {}
     import capo_agent_registry.types.registry_records_entry_list
 
     out["entries"] = (
-        capo_agent_registry.types.registry_records_entry_list.serialize_json(
+        capo_agent_registry.types.registry_records_entry_list._serialize_json(
             value["entries"]
         )
     )

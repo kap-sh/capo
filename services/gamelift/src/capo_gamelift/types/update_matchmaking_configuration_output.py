@@ -16,13 +16,13 @@ class UpdateMatchmakingConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateMatchmakingConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateMatchmakingConfigurationOutput:
     out: UpdateMatchmakingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_gamelift.types.matchmaking_configuration
 
         out["configuration"] = (
-            capo_gamelift.types.matchmaking_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateMatchmakingConfigurationOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateMatchmakingConfigurationOutput:
+def _deserialize_cbor(data: dict) -> UpdateMatchmakingConfigurationOutput:
     out: UpdateMatchmakingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_gamelift.types.matchmaking_configuration
 
         out["configuration"] = (
-            capo_gamelift.types.matchmaking_configuration.deserialize_cbor(
+            capo_gamelift.types.matchmaking_configuration._deserialize_cbor(
                 data["Configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMatchmakingConfigurationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMatchmakingConfigurationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_gamelift.types.matchmaking_configuration
 
         out["configuration"] = (
-            capo_gamelift.types.matchmaking_configuration.redact_sensitive(
+            capo_gamelift.types.matchmaking_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

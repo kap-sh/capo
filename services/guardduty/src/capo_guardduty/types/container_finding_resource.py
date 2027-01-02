@@ -17,7 +17,7 @@ class ContainerFindingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerFindingResource:
+def _deserialize_json(data: dict) -> ContainerFindingResource:
     out: ContainerFindingResource = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         out["image"] = data["image"]

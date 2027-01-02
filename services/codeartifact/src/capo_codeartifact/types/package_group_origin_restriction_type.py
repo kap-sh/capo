@@ -10,9 +10,9 @@ PackageGroupOriginRestrictionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupOriginRestrictionType) -> str:
+def _serialize_json(value: PackageGroupOriginRestrictionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageGroupOriginRestrictionType:
+def _deserialize_json(data: str) -> PackageGroupOriginRestrictionType:
     return cast(PackageGroupOriginRestrictionType, data)

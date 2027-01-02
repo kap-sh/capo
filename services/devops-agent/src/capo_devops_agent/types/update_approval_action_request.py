@@ -34,17 +34,17 @@ class UpdateApprovalActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApprovalActionRequest) -> dict:
+def _serialize_json(value: UpdateApprovalActionRequest) -> dict:
     out: dict = {}
     import capo_devops_agent.types.approval_action_type
 
-    out["action"] = capo_devops_agent.types.approval_action_type.serialize_json(
+    out["action"] = capo_devops_agent.types.approval_action_type._serialize_json(
         value["action"]
     )
     if "final_pattern" in value:
         import capo_devops_agent.types.approval_pattern
 
-        out["finalPattern"] = capo_devops_agent.types.approval_pattern.serialize_json(
+        out["finalPattern"] = capo_devops_agent.types.approval_pattern._serialize_json(
             value["final_pattern"]
         )
     if "reason" in value:

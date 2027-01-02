@@ -40,13 +40,13 @@ class EnabledBaselineFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineFilter) -> dict:
+def _serialize_json(value: EnabledBaselineFilter) -> dict:
     out: dict = {}
     if "target_identifiers" in value:
         import capo_controltower.types.enabled_baseline_target_identifiers
 
         out["targetIdentifiers"] = (
-            capo_controltower.types.enabled_baseline_target_identifiers.serialize_json(
+            capo_controltower.types.enabled_baseline_target_identifiers._serialize_json(
                 value["target_identifiers"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: EnabledBaselineFilter) -> dict:
         import capo_controltower.types.enabled_baseline_baseline_identifiers
 
         out["baselineIdentifiers"] = (
-            capo_controltower.types.enabled_baseline_baseline_identifiers.serialize_json(
+            capo_controltower.types.enabled_baseline_baseline_identifiers._serialize_json(
                 value["baseline_identifiers"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: EnabledBaselineFilter) -> dict:
         import capo_controltower.types.enabled_baseline_parent_identifiers
 
         out["parentIdentifiers"] = (
-            capo_controltower.types.enabled_baseline_parent_identifiers.serialize_json(
+            capo_controltower.types.enabled_baseline_parent_identifiers._serialize_json(
                 value["parent_identifiers"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: EnabledBaselineFilter) -> dict:
         import capo_controltower.types.enabled_baseline_enablement_statuses
 
         out["statuses"] = (
-            capo_controltower.types.enabled_baseline_enablement_statuses.serialize_json(
+            capo_controltower.types.enabled_baseline_enablement_statuses._serialize_json(
                 value["statuses"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: EnabledBaselineFilter) -> dict:
         import capo_controltower.types.enabled_baseline_drift_statuses
 
         out["inheritanceDriftStatuses"] = (
-            capo_controltower.types.enabled_baseline_drift_statuses.serialize_json(
+            capo_controltower.types.enabled_baseline_drift_statuses._serialize_json(
                 value["inheritance_drift_statuses"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: EnabledBaselineFilter) -> dict:
         import capo_controltower.types.enabled_baseline_drift_statuses
 
         out["sourceDriftStatuses"] = (
-            capo_controltower.types.enabled_baseline_drift_statuses.serialize_json(
+            capo_controltower.types.enabled_baseline_drift_statuses._serialize_json(
                 value["source_drift_statuses"]
             )
         )

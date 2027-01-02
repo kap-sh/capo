@@ -16,13 +16,13 @@ class TestMetricFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestMetricFilterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TestMetricFilterResponse:
     out: TestMetricFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("matches") is not None:
         import capo_cloudwatch_logs.types.metric_filter_matches
 
         out["matches"] = (
-            capo_cloudwatch_logs.types.metric_filter_matches.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.metric_filter_matches._deserialize_aws_json_1_1(
                 data["matches"]
             )
         )

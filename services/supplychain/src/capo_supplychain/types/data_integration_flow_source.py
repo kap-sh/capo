@@ -27,12 +27,12 @@ class DataIntegrationFlowSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowSource) -> dict:
+def _serialize_json(value: DataIntegrationFlowSource) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_flow_source_type
 
     out["sourceType"] = (
-        capo_supplychain.types.data_integration_flow_source_type.serialize_json(
+        capo_supplychain.types.data_integration_flow_source_type._serialize_json(
             value["source_type"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_json(value: DataIntegrationFlowSource) -> dict:
         import capo_supplychain.types.data_integration_flow_s3_source_configuration
 
         out["s3Source"] = (
-            capo_supplychain.types.data_integration_flow_s3_source_configuration.serialize_json(
+            capo_supplychain.types.data_integration_flow_s3_source_configuration._serialize_json(
                 value["s3_source"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_json(value: DataIntegrationFlowSource) -> dict:
         import capo_supplychain.types.data_integration_flow_dataset_source_configuration
 
         out["datasetSource"] = (
-            capo_supplychain.types.data_integration_flow_dataset_source_configuration.serialize_json(
+            capo_supplychain.types.data_integration_flow_dataset_source_configuration._serialize_json(
                 value["dataset_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowSource:
+def _deserialize_json(data: dict) -> DataIntegrationFlowSource:
     out: DataIntegrationFlowSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_supplychain.types.data_integration_flow_source_type
 
         out["source_type"] = (
-            capo_supplychain.types.data_integration_flow_source_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_source_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowSource:
         import capo_supplychain.types.data_integration_flow_s3_source_configuration
 
         out["s3_source"] = (
-            capo_supplychain.types.data_integration_flow_s3_source_configuration.deserialize_json(
+            capo_supplychain.types.data_integration_flow_s3_source_configuration._deserialize_json(
                 data["s3Source"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowSource:
         import capo_supplychain.types.data_integration_flow_dataset_source_configuration
 
         out["dataset_source"] = (
-            capo_supplychain.types.data_integration_flow_dataset_source_configuration.deserialize_json(
+            capo_supplychain.types.data_integration_flow_dataset_source_configuration._deserialize_json(
                 data["datasetSource"]
             )
         )

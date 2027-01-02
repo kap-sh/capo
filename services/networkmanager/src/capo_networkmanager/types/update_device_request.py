@@ -42,12 +42,12 @@ class UpdateDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeviceRequest) -> dict:
+def _serialize_json(value: UpdateDeviceRequest) -> dict:
     out: dict = {}
     if "aws_location" in value:
         import capo_networkmanager.types.aws_location
 
-        out["AWSLocation"] = capo_networkmanager.types.aws_location.serialize_json(
+        out["AWSLocation"] = capo_networkmanager.types.aws_location._serialize_json(
             value["aws_location"]
         )
     if "description" in value:
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
     if "location" in value:
         import capo_networkmanager.types.location
 
-        out["Location"] = capo_networkmanager.types.location.serialize_json(
+        out["Location"] = capo_networkmanager.types.location._serialize_json(
             value["location"]
         )
     if "site_id" in value:
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "location" in value:
         out["location"] = "*** Sensitive Data Redacted ***"

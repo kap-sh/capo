@@ -21,13 +21,13 @@ class BridgeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BridgeSource:
+def _deserialize_json(data: dict) -> BridgeSource:
     out: BridgeSource = {}  # type: ignore[typeddict-item]
     if data.get("flowSource") is not None:
         import capo_mediaconnect.types.bridge_flow_source
 
         out["flow_source"] = (
-            capo_mediaconnect.types.bridge_flow_source.deserialize_json(
+            capo_mediaconnect.types.bridge_flow_source._deserialize_json(
                 data["flowSource"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BridgeSource:
         import capo_mediaconnect.types.bridge_network_source
 
         out["network_source"] = (
-            capo_mediaconnect.types.bridge_network_source.deserialize_json(
+            capo_mediaconnect.types.bridge_network_source._deserialize_json(
                 data["networkSource"]
             )
         )

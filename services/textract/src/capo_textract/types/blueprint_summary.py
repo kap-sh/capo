@@ -30,7 +30,7 @@ class BlueprintSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
+def _deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
         out["blueprint_arn"] = data["BlueprintArn"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
         import capo_textract.types.resource_owner
 
         out["resource_owner"] = (
-            capo_textract.types.resource_owner.deserialize_aws_json_1_1(
+            capo_textract.types.resource_owner._deserialize_aws_json_1_1(
                 data["ResourceOwner"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
         import capo_textract.types.date_time
 
         out["last_modified_time"] = (
-            capo_textract.types.date_time.deserialize_aws_json_1_1(
+            capo_textract.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BlueprintSummary:
+def _deserialize_cbor(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
         out["blueprint_arn"] = data["BlueprintArn"]
@@ -85,13 +85,13 @@ def deserialize_cbor(data: dict) -> BlueprintSummary:
     if data.get("ResourceOwner") is not None:
         import capo_textract.types.resource_owner
 
-        out["resource_owner"] = capo_textract.types.resource_owner.deserialize_cbor(
+        out["resource_owner"] = capo_textract.types.resource_owner._deserialize_cbor(
             data["ResourceOwner"]
         )
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> BlueprintSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_textract.types.date_time
 
-        out["last_modified_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     return out

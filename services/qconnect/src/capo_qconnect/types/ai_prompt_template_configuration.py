@@ -24,7 +24,7 @@ AIPromptTemplateConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIPromptTemplateConfiguration) -> dict:
+def _serialize_json(value: AIPromptTemplateConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AIPromptTemplateConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: AIPromptTemplateConfiguration) -> dict:
         import capo_qconnect.types.text_full_ai_prompt_edit_template_configuration
 
         return {
-            "textFullAIPromptEditTemplateConfiguration": capo_qconnect.types.text_full_ai_prompt_edit_template_configuration.serialize_json(
+            "textFullAIPromptEditTemplateConfiguration": capo_qconnect.types.text_full_ai_prompt_edit_template_configuration._serialize_json(
                 value["textFullAIPromptEditTemplateConfiguration"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: AIPromptTemplateConfiguration) -> dict:
         raise SerializationError("AIPromptTemplateConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AIPromptTemplateConfiguration:
+def _deserialize_json(data: dict) -> AIPromptTemplateConfiguration:
     if data.get("textFullAIPromptEditTemplateConfiguration") is not None:
         import capo_qconnect.types.text_full_ai_prompt_edit_template_configuration
 
         return {
-            "textFullAIPromptEditTemplateConfiguration": capo_qconnect.types.text_full_ai_prompt_edit_template_configuration.deserialize_json(
+            "textFullAIPromptEditTemplateConfiguration": capo_qconnect.types.text_full_ai_prompt_edit_template_configuration._deserialize_json(
                 data["textFullAIPromptEditTemplateConfiguration"]
             )
         }
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> AIPromptTemplateConfiguration:
         )
 
 
-def redact_sensitive(value: AIPromptTemplateConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AIPromptTemplateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "textFullAIPromptEditTemplateConfiguration" in value:
         import capo_qconnect.types.text_full_ai_prompt_edit_template_configuration
 
         out["textFullAIPromptEditTemplateConfiguration"] = (
-            capo_qconnect.types.text_full_ai_prompt_edit_template_configuration.redact_sensitive(
+            capo_qconnect.types.text_full_ai_prompt_edit_template_configuration._redact_sensitive(
                 value["textFullAIPromptEditTemplateConfiguration"]
             )
         )

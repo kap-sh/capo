@@ -24,7 +24,7 @@ APISchema: TypeAlias = APISchemaS3Member | APISchemaPayloadMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APISchema) -> dict:
+def _serialize_json(value: APISchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"APISchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: APISchema) -> dict:
         import capo_bedrock_agent_runtime.types.s3_identifier
 
         return {
-            "s3": capo_bedrock_agent_runtime.types.s3_identifier.serialize_json(
+            "s3": capo_bedrock_agent_runtime.types.s3_identifier._serialize_json(
                 value["s3"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: APISchema) -> dict:
         raise SerializationError("APISchema: no variant present")
 
 
-def redact_sensitive(value: APISchema) -> dict[str, Any]:
+def _redact_sensitive(value: APISchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

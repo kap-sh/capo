@@ -11,5 +11,5 @@ CurationPolicyIdentifierList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurationPolicyIdentifierList) -> list:
+def _serialize_cbor(value: CurationPolicyIdentifierList) -> list:
     return list(value)

@@ -14,12 +14,12 @@ class WaypointOptimizationTrafficOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationTrafficOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationTrafficOptions) -> dict:
     out: dict = {}
     if "usage" in value:
         import capo_geo_routes.types.traffic_usage
 
-        out["Usage"] = capo_geo_routes.types.traffic_usage.serialize_json(
+        out["Usage"] = capo_geo_routes.types.traffic_usage._serialize_json(
             value["usage"]
         )
     return out

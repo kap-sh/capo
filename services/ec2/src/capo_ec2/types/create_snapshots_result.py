@@ -16,13 +16,13 @@ class CreateSnapshotsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateSnapshotsResult:
+def _deserialize_ec2_query(el: Element) -> CreateSnapshotsResult:
     out: CreateSnapshotsResult = {}  # type: ignore[typeddict-item]
     child_snapshots = el.find("snapshotSet")
     if child_snapshots is not None:
         import capo_ec2.types.snapshot_set
 
-        out["snapshots"] = capo_ec2.types.snapshot_set.deserialize_ec2_query(
+        out["snapshots"] = capo_ec2.types.snapshot_set._deserialize_ec2_query(
             child_snapshots
         )
     return out

@@ -20,7 +20,7 @@ class CodeFilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeFilePath:
+def _deserialize_json(data: dict) -> CodeFilePath:
     out: CodeFilePath = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]

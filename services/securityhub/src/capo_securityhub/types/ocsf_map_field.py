@@ -11,9 +11,9 @@ OcsfMapField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfMapField) -> str:
+def _serialize_json(value: OcsfMapField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OcsfMapField:
+def _deserialize_json(data: str) -> OcsfMapField:
     return cast(OcsfMapField, data)

@@ -11,12 +11,14 @@ ListingAttributeTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingAttributeTypeList) -> list:
+def _serialize_json(value: ListingAttributeTypeList) -> list:
     import capo_marketplace_discovery.types.listing_attribute_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_discovery.types.listing_attribute_type.serialize_json(item)
+            capo_marketplace_discovery.types.listing_attribute_type._serialize_json(
+                item
+            )
         )
     return out

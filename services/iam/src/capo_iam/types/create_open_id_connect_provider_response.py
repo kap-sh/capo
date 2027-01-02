@@ -19,7 +19,7 @@ class CreateOpenIDConnectProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateOpenIDConnectProviderResponse:
+def _deserialize_query(el: Element) -> CreateOpenIDConnectProviderResponse:
     out: CreateOpenIDConnectProviderResponse = {}  # type: ignore[typeddict-item]
     child_open_id_connect_provider_arn = el.find("OpenIDConnectProviderArn")
     if child_open_id_connect_provider_arn is not None:
@@ -30,5 +30,5 @@ def deserialize_query(el: Element) -> CreateOpenIDConnectProviderResponse:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

@@ -21,7 +21,7 @@ class DescribeVirtualEdgeNetworkRouteServerPeersResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeVirtualEdgeNetworkRouteServerPeersResult:
     out: DescribeVirtualEdgeNetworkRouteServerPeersResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.virtual_edge_network_route_server_peer_list
 
         out["virtual_edge_network_route_server_peers"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_list._deserialize_ec2_query(
                 child_virtual_edge_network_route_server_peers
             )
         )

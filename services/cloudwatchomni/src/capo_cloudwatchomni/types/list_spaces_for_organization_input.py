@@ -16,7 +16,7 @@ class ListSpacesForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSpacesForOrganizationInput) -> dict:
+def _serialize_cbor(value: ListSpacesForOrganizationInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

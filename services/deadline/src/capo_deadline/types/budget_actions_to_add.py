@@ -11,19 +11,19 @@ BudgetActionsToAdd: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetActionsToAdd) -> list:
+def _serialize_json(value: BudgetActionsToAdd) -> list:
     import capo_deadline.types.budget_action_to_add
 
     out: list = []
     for item in value:
-        out.append(capo_deadline.types.budget_action_to_add.serialize_json(item))
+        out.append(capo_deadline.types.budget_action_to_add._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: BudgetActionsToAdd) -> list[Any]:
+def _redact_sensitive(value: BudgetActionsToAdd) -> list[Any]:
     import capo_deadline.types.budget_action_to_add
 
     return [
-        capo_deadline.types.budget_action_to_add.redact_sensitive(item)
+        capo_deadline.types.budget_action_to_add._redact_sensitive(item)
         for item in value
     ]

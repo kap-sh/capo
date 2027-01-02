@@ -20,7 +20,7 @@ class TestSetDiscrepancyReportBotAliasTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetDiscrepancyReportBotAliasTarget) -> dict:
+def _serialize_json(value: TestSetDiscrepancyReportBotAliasTarget) -> dict:
     out: dict = {}
     out["botId"] = value["bot_id"]
     out["botAliasId"] = value["bot_alias_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: TestSetDiscrepancyReportBotAliasTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TestSetDiscrepancyReportBotAliasTarget:
+def _deserialize_json(data: dict) -> TestSetDiscrepancyReportBotAliasTarget:
     out: TestSetDiscrepancyReportBotAliasTarget = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]

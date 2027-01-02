@@ -14,14 +14,14 @@ class DeleteLanguageModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLanguageModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLanguageModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteLanguageModelRequest) -> dict:
+def _serialize_cbor(value: DeleteLanguageModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     return out

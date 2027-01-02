@@ -44,7 +44,7 @@ class UpdateResourceProviderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceProviderInput) -> dict:
+def _serialize_json(value: UpdateResourceProviderInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_provider_configuration
 
         out["ProviderConfiguration"] = (
-            capo_backup_external.types.resource_provider_configuration.serialize_json(
+            capo_backup_external.types.resource_provider_configuration._serialize_json(
                 value["provider_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_target_configurations
 
         out["TargetConfiguration"] = (
-            capo_backup_external.types.resource_target_configurations.serialize_json(
+            capo_backup_external.types.resource_target_configurations._serialize_json(
                 value["target_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_target_tags_on_create
 
         out["TargetTagsOnCreate"] = (
-            capo_backup_external.types.resource_target_tags_on_create.serialize_json(
+            capo_backup_external.types.resource_target_tags_on_create._serialize_json(
                 value["target_tags_on_create"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_target_tag_key_to_sync_list
 
         out["TargetTagKeysToSync"] = (
-            capo_backup_external.types.resource_target_tag_key_to_sync_list.serialize_json(
+            capo_backup_external.types.resource_target_tag_key_to_sync_list._serialize_json(
                 value["target_tag_keys_to_sync"]
             )
         )
@@ -89,13 +89,13 @@ def serialize_json(value: UpdateResourceProviderInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateResourceProviderInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResourceProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:
         import capo_backup_external.types.resource_target_configurations
 
         out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.redact_sensitive(
+            capo_backup_external.types.resource_target_configurations._redact_sensitive(
                 value["target_configuration"]
             )
         )

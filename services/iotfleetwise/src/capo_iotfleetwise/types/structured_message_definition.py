@@ -11,20 +11,20 @@ StructuredMessageDefinition: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredMessageDefinition) -> list:
+def _serialize_aws_json_1_0(value: StructuredMessageDefinition) -> list:
     import capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> StructuredMessageDefinition:
+def _deserialize_aws_json_1_0(data: list) -> StructuredMessageDefinition:
     import capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair
 
     out: StructuredMessageDefinition = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> StructuredMessageDefinition:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message_field_name_and_data_type_pair._deserialize_aws_json_1_0(
                 item
             )
         )

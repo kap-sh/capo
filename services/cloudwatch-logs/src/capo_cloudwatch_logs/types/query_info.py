@@ -46,13 +46,13 @@ class QueryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryInfo:
+def _deserialize_aws_json_1_1(data: dict) -> QueryInfo:
     out: QueryInfo = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:
         import capo_cloudwatch_logs.types.query_language
 
         out["query_language"] = (
-            capo_cloudwatch_logs.types.query_language.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._deserialize_aws_json_1_1(
                 data["queryLanguage"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryInfo:
         import capo_cloudwatch_logs.types.query_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.query_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

@@ -9,21 +9,21 @@ SkillTypeList: TypeAlias = list["capo_securityagent.types.skill_type.SkillType"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SkillTypeList) -> list:
+def _serialize_json(value: SkillTypeList) -> list:
     import capo_securityagent.types.skill_type
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.skill_type.serialize_json(item))
+        out.append(capo_securityagent.types.skill_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SkillTypeList:
+def _deserialize_json(data: list) -> SkillTypeList:
     import capo_securityagent.types.skill_type
 
     out: SkillTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.skill_type.deserialize_json(item))
+        out.append(capo_securityagent.types.skill_type._deserialize_json(item))
     return out

@@ -42,27 +42,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheSubnetGroupAlreadyExists":
-            raise capo_elasticache.errors.cache_subnet_group_already_exists_fault.CacheSubnetGroupAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_already_exists_fault.CacheSubnetGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSubnetGroupQuotaExceeded":
-            raise capo_elasticache.errors.cache_subnet_group_quota_exceeded_fault.CacheSubnetGroupQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_quota_exceeded_fault.CacheSubnetGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSubnetQuotaExceededFault":
-            raise capo_elasticache.errors.cache_subnet_quota_exceeded_fault.CacheSubnetQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_quota_exceeded_fault.CacheSubnetQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_elasticache.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_elasticache.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "SubnetNotAllowedFault":
-            raise capo_elasticache.errors.subnet_not_allowed_fault.SubnetNotAllowedFault.from_query(
+            raise capo_elasticache.errors.subnet_not_allowed_fault.SubnetNotAllowedFault._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("CreateCacheSubnetGroupResult")
-    out: capo_elasticache.types.create_cache_subnet_group_result.CreateCacheSubnetGroupResult = capo_elasticache.types.create_cache_subnet_group_result.deserialize_query(
+    out: capo_elasticache.types.create_cache_subnet_group_result.CreateCacheSubnetGroupResult = capo_elasticache.types.create_cache_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("CreateCacheSubnetGroupResult")
-    out: capo_elasticache.types.create_cache_subnet_group_result.CreateCacheSubnetGroupResult = capo_elasticache.types.create_cache_subnet_group_result.deserialize_query(
+    out: capo_elasticache.types.create_cache_subnet_group_result.CreateCacheSubnetGroupResult = capo_elasticache.types.create_cache_subnet_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateCacheSubnetGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.create_cache_subnet_group_message.serialize_query(
+    capo_elasticache.types.create_cache_subnet_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

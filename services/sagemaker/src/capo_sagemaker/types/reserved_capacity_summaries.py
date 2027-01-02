@@ -11,7 +11,7 @@ ReservedCapacitySummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReservedCapacitySummaries:
+def _deserialize_aws_json_1_1(data: list) -> ReservedCapacitySummaries:
     import capo_sagemaker.types.reserved_capacity_summary
 
     out: ReservedCapacitySummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReservedCapacitySummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.reserved_capacity_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_summary._deserialize_aws_json_1_1(
                 item
             )
         )

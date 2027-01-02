@@ -27,7 +27,7 @@ class ClusterOperationScalingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
     out: ClusterOperationScalingDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:
         out["instance_group_name"] = data["InstanceGroupName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
         import capo_sagemaker.types.cluster_operation_status
 
         out["status"] = (
-            capo_sagemaker.types.cluster_operation_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
         import capo_sagemaker.types.cluster_operation_scaling_configuration
 
         out["original"] = (
-            capo_sagemaker.types.cluster_operation_scaling_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_scaling_configuration._deserialize_aws_json_1_1(
                 data["Original"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
         import capo_sagemaker.types.cluster_operation_scaling_configuration
 
         out["desired"] = (
-            capo_sagemaker.types.cluster_operation_scaling_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_scaling_configuration._deserialize_aws_json_1_1(
                 data["Desired"]
             )
         )

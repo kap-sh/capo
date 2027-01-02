@@ -6,5 +6,5 @@ DisconnectOnCustomerExitParticipantType: TypeAlias = Literal["AGENT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectOnCustomerExitParticipantType) -> str:
+def _serialize_json(value: DisconnectOnCustomerExitParticipantType) -> str:
     return value

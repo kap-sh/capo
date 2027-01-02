@@ -26,13 +26,13 @@ class DestinationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DestinationResult:
+def _deserialize_xml(el: Element) -> DestinationResult:
     out: DestinationResult = {}  # type: ignore[typeddict-item]
     child_table_bucket_type = el.find("TableBucketType")
     if child_table_bucket_type is not None:
         import capo_s3.types.s3_tables_bucket_type
 
-        out["table_bucket_type"] = capo_s3.types.s3_tables_bucket_type.deserialize_xml(
+        out["table_bucket_type"] = capo_s3.types.s3_tables_bucket_type._deserialize_xml(
             child_table_bucket_type
         )
     child_table_bucket_arn = el.find("TableBucketArn")

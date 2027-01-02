@@ -24,13 +24,13 @@ class ImageScanFindingsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageScanFindingsSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ImageScanFindingsSummary:
     out: ImageScanFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("imageScanCompletedAt") is not None:
         import capo_ecr.types.scan_timestamp
 
         out["image_scan_completed_at"] = (
-            capo_ecr.types.scan_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.scan_timestamp._deserialize_aws_json_1_1(
                 data["imageScanCompletedAt"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindingsSummary:
         import capo_ecr.types.vulnerability_source_update_timestamp
 
         out["vulnerability_source_updated_at"] = (
-            capo_ecr.types.vulnerability_source_update_timestamp.deserialize_aws_json_1_1(
+            capo_ecr.types.vulnerability_source_update_timestamp._deserialize_aws_json_1_1(
                 data["vulnerabilitySourceUpdatedAt"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageScanFindingsSummary:
         import capo_ecr.types.finding_severity_counts
 
         out["finding_severity_counts"] = (
-            capo_ecr.types.finding_severity_counts.deserialize_aws_json_1_1(
+            capo_ecr.types.finding_severity_counts._deserialize_aws_json_1_1(
                 data["findingSeverityCounts"]
             )
         )

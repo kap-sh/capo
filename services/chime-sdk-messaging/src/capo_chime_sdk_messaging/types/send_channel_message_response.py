@@ -27,7 +27,7 @@ class SendChannelMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendChannelMessageResponse:
+def _deserialize_json(data: dict) -> SendChannelMessageResponse:
     out: SendChannelMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SendChannelMessageResponse:
         import capo_chime_sdk_messaging.types.channel_message_status_structure
 
         out["status"] = (
-            capo_chime_sdk_messaging.types.channel_message_status_structure.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_message_status_structure._deserialize_json(
                 data["Status"]
             )
         )

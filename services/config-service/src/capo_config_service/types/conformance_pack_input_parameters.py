@@ -11,20 +11,20 @@ ConformancePackInputParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackInputParameters) -> list:
+def _serialize_aws_json_1_1(value: ConformancePackInputParameters) -> list:
     import capo_config_service.types.conformance_pack_input_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.conformance_pack_input_parameter.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameter._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConformancePackInputParameters:
+def _deserialize_aws_json_1_1(data: list) -> ConformancePackInputParameters:
     import capo_config_service.types.conformance_pack_input_parameter
 
     out: ConformancePackInputParameters = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ConformancePackInputParameters:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.conformance_pack_input_parameter.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameter._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -38,25 +38,27 @@ Expression = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Expression) -> dict:
+def _serialize_aws_json_1_1(value: Expression) -> dict:
     out: dict = {}
     if "or" in value:
         import capo_budgets.types.expressions
 
-        out["Or"] = capo_budgets.types.expressions.serialize_aws_json_1_1(value["or"])
+        out["Or"] = capo_budgets.types.expressions._serialize_aws_json_1_1(value["or"])
     if "and" in value:
         import capo_budgets.types.expressions
 
-        out["And"] = capo_budgets.types.expressions.serialize_aws_json_1_1(value["and"])
+        out["And"] = capo_budgets.types.expressions._serialize_aws_json_1_1(
+            value["and"]
+        )
     if "not" in value:
         import capo_budgets.types.expression
 
-        out["Not"] = capo_budgets.types.expression.serialize_aws_json_1_1(value["not"])
+        out["Not"] = capo_budgets.types.expression._serialize_aws_json_1_1(value["not"])
     if "dimensions" in value:
         import capo_budgets.types.expression_dimension_values
 
         out["Dimensions"] = (
-            capo_budgets.types.expression_dimension_values.serialize_aws_json_1_1(
+            capo_budgets.types.expression_dimension_values._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
@@ -64,21 +66,21 @@ def serialize_aws_json_1_1(value: Expression) -> dict:
         import capo_budgets.types.identity_center_attribute_values
 
         out["IdentityCenterAttributes"] = (
-            capo_budgets.types.identity_center_attribute_values.serialize_aws_json_1_1(
+            capo_budgets.types.identity_center_attribute_values._serialize_aws_json_1_1(
                 value["identity_center_attributes"]
             )
         )
     if "tags" in value:
         import capo_budgets.types.tag_values
 
-        out["Tags"] = capo_budgets.types.tag_values.serialize_aws_json_1_1(
+        out["Tags"] = capo_budgets.types.tag_values._serialize_aws_json_1_1(
             value["tags"]
         )
     if "cost_categories" in value:
         import capo_budgets.types.cost_category_values
 
         out["CostCategories"] = (
-            capo_budgets.types.cost_category_values.serialize_aws_json_1_1(
+            capo_budgets.types.cost_category_values._serialize_aws_json_1_1(
                 value["cost_categories"]
             )
         )
@@ -86,34 +88,36 @@ def serialize_aws_json_1_1(value: Expression) -> dict:
         import capo_budgets.types.product_attribute_values
 
         out["ProductAttributes"] = (
-            capo_budgets.types.product_attribute_values.serialize_aws_json_1_1(
+            capo_budgets.types.product_attribute_values._serialize_aws_json_1_1(
                 value["product_attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Expression:
+def _deserialize_aws_json_1_1(data: dict) -> Expression:
     out: Expression = {}  # type: ignore[typeddict-item]
     if data.get("Or") is not None:
         import capo_budgets.types.expressions
 
-        out["or"] = capo_budgets.types.expressions.deserialize_aws_json_1_1(data["Or"])
+        out["or"] = capo_budgets.types.expressions._deserialize_aws_json_1_1(data["Or"])
     if data.get("And") is not None:
         import capo_budgets.types.expressions
 
-        out["and"] = capo_budgets.types.expressions.deserialize_aws_json_1_1(
+        out["and"] = capo_budgets.types.expressions._deserialize_aws_json_1_1(
             data["And"]
         )
     if data.get("Not") is not None:
         import capo_budgets.types.expression
 
-        out["not"] = capo_budgets.types.expression.deserialize_aws_json_1_1(data["Not"])
+        out["not"] = capo_budgets.types.expression._deserialize_aws_json_1_1(
+            data["Not"]
+        )
     if data.get("Dimensions") is not None:
         import capo_budgets.types.expression_dimension_values
 
         out["dimensions"] = (
-            capo_budgets.types.expression_dimension_values.deserialize_aws_json_1_1(
+            capo_budgets.types.expression_dimension_values._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )
@@ -121,21 +125,21 @@ def deserialize_aws_json_1_1(data: dict) -> Expression:
         import capo_budgets.types.identity_center_attribute_values
 
         out["identity_center_attributes"] = (
-            capo_budgets.types.identity_center_attribute_values.deserialize_aws_json_1_1(
+            capo_budgets.types.identity_center_attribute_values._deserialize_aws_json_1_1(
                 data["IdentityCenterAttributes"]
             )
         )
     if data.get("Tags") is not None:
         import capo_budgets.types.tag_values
 
-        out["tags"] = capo_budgets.types.tag_values.deserialize_aws_json_1_1(
+        out["tags"] = capo_budgets.types.tag_values._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("CostCategories") is not None:
         import capo_budgets.types.cost_category_values
 
         out["cost_categories"] = (
-            capo_budgets.types.cost_category_values.deserialize_aws_json_1_1(
+            capo_budgets.types.cost_category_values._deserialize_aws_json_1_1(
                 data["CostCategories"]
             )
         )
@@ -143,32 +147,32 @@ def deserialize_aws_json_1_1(data: dict) -> Expression:
         import capo_budgets.types.product_attribute_values
 
         out["product_attributes"] = (
-            capo_budgets.types.product_attribute_values.deserialize_aws_json_1_1(
+            capo_budgets.types.product_attribute_values._deserialize_aws_json_1_1(
                 data["ProductAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Expression) -> dict[str, Any]:
+def _redact_sensitive(value: Expression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "or" in value:
         import capo_budgets.types.expressions
 
-        out["or"] = capo_budgets.types.expressions.redact_sensitive(value["or"])
+        out["or"] = capo_budgets.types.expressions._redact_sensitive(value["or"])
     if "and" in value:
         import capo_budgets.types.expressions
 
-        out["and"] = capo_budgets.types.expressions.redact_sensitive(value["and"])
+        out["and"] = capo_budgets.types.expressions._redact_sensitive(value["and"])
     if "not" in value:
         import capo_budgets.types.expression
 
-        out["not"] = capo_budgets.types.expression.redact_sensitive(value["not"])
+        out["not"] = capo_budgets.types.expression._redact_sensitive(value["not"])
     if "identity_center_attributes" in value:
         import capo_budgets.types.identity_center_attribute_values
 
         out["identity_center_attributes"] = (
-            capo_budgets.types.identity_center_attribute_values.redact_sensitive(
+            capo_budgets.types.identity_center_attribute_values._redact_sensitive(
                 value["identity_center_attributes"]
             )
         )

@@ -143,7 +143,7 @@ class ModelPackage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackage:
     out: ModelPackage = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageName") is not None:
         out["model_package_name"] = data["ModelPackageName"]
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_registration_type
 
         out["model_package_registration_type"] = (
-            capo_sagemaker.types.model_package_registration_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_registration_type._deserialize_aws_json_1_1(
                 data["ModelPackageRegistrationType"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.inference_specification
 
         out["inference_specification"] = (
-            capo_sagemaker.types.inference_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._deserialize_aws_json_1_1(
                 data["InferenceSpecification"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.source_algorithm_specification
 
         out["source_algorithm_specification"] = (
-            capo_sagemaker.types.source_algorithm_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.source_algorithm_specification._deserialize_aws_json_1_1(
                 data["SourceAlgorithmSpecification"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_validation_specification
 
         out["validation_specification"] = (
-            capo_sagemaker.types.model_package_validation_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_validation_specification._deserialize_aws_json_1_1(
                 data["ValidationSpecification"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_status
 
         out["model_package_status"] = (
-            capo_sagemaker.types.model_package_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_status._deserialize_aws_json_1_1(
                 data["ModelPackageStatus"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_status_details
 
         out["model_package_status_details"] = (
-            capo_sagemaker.types.model_package_status_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_status_details._deserialize_aws_json_1_1(
                 data["ModelPackageStatusDetails"]
             )
         )
@@ -217,21 +217,21 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_approval_status
 
         out["model_approval_status"] = (
-            capo_sagemaker.types.model_approval_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_approval_status._deserialize_aws_json_1_1(
                 data["ModelApprovalStatus"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("MetadataProperties") is not None:
         import capo_sagemaker.types.metadata_properties
 
         out["metadata_properties"] = (
-            capo_sagemaker.types.metadata_properties.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._deserialize_aws_json_1_1(
                 data["MetadataProperties"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_metrics
 
         out["model_metrics"] = (
-            capo_sagemaker.types.model_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_metrics._deserialize_aws_json_1_1(
                 data["ModelMetrics"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -255,7 +255,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -271,7 +271,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.additional_inference_specifications
 
         out["additional_inference_specifications"] = (
-            capo_sagemaker.types.additional_inference_specifications.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_inference_specifications._deserialize_aws_json_1_1(
                 data["AdditionalInferenceSpecifications"]
             )
         )
@@ -281,7 +281,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_security_config
 
         out["security_config"] = (
-            capo_sagemaker.types.model_package_security_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_security_config._deserialize_aws_json_1_1(
                 data["SecurityConfig"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_package_model_card
 
         out["model_card"] = (
-            capo_sagemaker.types.model_package_model_card.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_model_card._deserialize_aws_json_1_1(
                 data["ModelCard"]
             )
         )
@@ -297,21 +297,21 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.model_life_cycle
 
         out["model_life_cycle"] = (
-            capo_sagemaker.types.model_life_cycle.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_life_cycle._deserialize_aws_json_1_1(
                 data["ModelLifeCycle"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("CustomerMetadataProperties") is not None:
         import capo_sagemaker.types.customer_metadata_map
 
         out["customer_metadata_properties"] = (
-            capo_sagemaker.types.customer_metadata_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.customer_metadata_map._deserialize_aws_json_1_1(
                 data["CustomerMetadataProperties"]
             )
         )
@@ -319,7 +319,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.drift_check_baselines
 
         out["drift_check_baselines"] = (
-            capo_sagemaker.types.drift_check_baselines.deserialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_baselines._deserialize_aws_json_1_1(
                 data["DriftCheckBaselines"]
             )
         )
@@ -327,20 +327,20 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackage:
         import capo_sagemaker.types.skip_model_validation
 
         out["skip_model_validation"] = (
-            capo_sagemaker.types.skip_model_validation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.skip_model_validation._deserialize_aws_json_1_1(
                 data["SkipModelValidation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ModelPackage) -> dict[str, Any]:
+def _redact_sensitive(value: ModelPackage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_card" in value:
         import capo_sagemaker.types.model_package_model_card
 
         out["model_card"] = (
-            capo_sagemaker.types.model_package_model_card.redact_sensitive(
+            capo_sagemaker.types.model_package_model_card._redact_sensitive(
                 value["model_card"]
             )
         )

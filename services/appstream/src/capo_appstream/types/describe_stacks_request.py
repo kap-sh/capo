@@ -17,12 +17,12 @@ class DescribeStacksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStacksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStacksRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_aws_json_1_1(
+        out["Names"] = capo_appstream.types.string_list._serialize_aws_json_1_1(
             value["names"]
         )
     if "next_token" in value:
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DescribeStacksRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeStacksRequest) -> dict:
+def _serialize_cbor(value: DescribeStacksRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_cbor(value["names"])
+        out["Names"] = capo_appstream.types.string_list._serialize_cbor(value["names"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out

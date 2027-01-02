@@ -11,12 +11,12 @@ ContactVersionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactVersionsList:
+def _deserialize_json(data: list) -> ContactVersionsList:
     import capo_groundstation.types.contact_version
 
     out: ContactVersionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_groundstation.types.contact_version.deserialize_json(item))
+        out.append(capo_groundstation.types.contact_version._deserialize_json(item))
     return out

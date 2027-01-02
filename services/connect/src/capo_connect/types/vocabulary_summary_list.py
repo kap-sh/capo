@@ -11,12 +11,12 @@ VocabularySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VocabularySummaryList:
+def _deserialize_json(data: list) -> VocabularySummaryList:
     import capo_connect.types.vocabulary_summary
 
     out: VocabularySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.vocabulary_summary.deserialize_json(item))
+        out.append(capo_connect.types.vocabulary_summary._deserialize_json(item))
     return out

@@ -14,14 +14,14 @@ class AcceptSharedDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptSharedDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: AcceptSharedDirectoryRequest) -> dict:
     out: dict = {}
     out["SharedDirectoryId"] = value["shared_directory_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptSharedDirectoryRequest) -> dict:
+def _serialize_cbor(value: AcceptSharedDirectoryRequest) -> dict:
     out: dict = {}
     out["SharedDirectoryId"] = value["shared_directory_id"]
     return out

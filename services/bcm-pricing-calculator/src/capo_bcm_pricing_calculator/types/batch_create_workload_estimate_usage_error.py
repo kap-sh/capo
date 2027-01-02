@@ -21,7 +21,7 @@ class BatchCreateWorkloadEstimateUsageError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchCreateWorkloadEstimateUsageError:
+def _deserialize_aws_json_1_0(data: dict) -> BatchCreateWorkloadEstimateUsageError:
     out: BatchCreateWorkloadEstimateUsageError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateWorkloadEstimateUsageErro
         import capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_code
 
         out["error_code"] = (
-            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_code._deserialize_aws_json_1_0(
                 data["errorCode"]
             )
         )

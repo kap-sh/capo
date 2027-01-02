@@ -11,7 +11,7 @@ PredictorMonitorEvaluations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PredictorMonitorEvaluations:
+def _deserialize_aws_json_1_1(data: list) -> PredictorMonitorEvaluations:
     import capo_forecast.types.predictor_monitor_evaluation
 
     out: PredictorMonitorEvaluations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PredictorMonitorEvaluations:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.predictor_monitor_evaluation.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_monitor_evaluation._deserialize_aws_json_1_1(
                 item
             )
         )

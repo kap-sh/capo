@@ -16,26 +16,26 @@ class TerminateResponsibilityTransferResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TerminateResponsibilityTransferResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TerminateResponsibilityTransferResponse:
     out: TerminateResponsibilityTransferResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransfer") is not None:
         import capo_organizations.types.responsibility_transfer
 
         out["responsibility_transfer"] = (
-            capo_organizations.types.responsibility_transfer.deserialize_aws_json_1_1(
+            capo_organizations.types.responsibility_transfer._deserialize_aws_json_1_1(
                 data["ResponsibilityTransfer"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TerminateResponsibilityTransferResponse) -> dict[str, Any]:
+def _redact_sensitive(value: TerminateResponsibilityTransferResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "responsibility_transfer" in value:
         import capo_organizations.types.responsibility_transfer
 
         out["responsibility_transfer"] = (
-            capo_organizations.types.responsibility_transfer.redact_sensitive(
+            capo_organizations.types.responsibility_transfer._redact_sensitive(
                 value["responsibility_transfer"]
             )
         )

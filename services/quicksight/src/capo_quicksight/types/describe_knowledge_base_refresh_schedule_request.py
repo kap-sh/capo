@@ -20,6 +20,6 @@ class DescribeKnowledgeBaseRefreshScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeKnowledgeBaseRefreshScheduleRequest) -> dict:
+def _serialize_json(value: DescribeKnowledgeBaseRefreshScheduleRequest) -> dict:
     out: dict = {}
     return out

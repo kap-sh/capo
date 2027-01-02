@@ -6,9 +6,9 @@ LiveConnectorSinkType: TypeAlias = Literal["RTMP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorSinkType) -> str:
+def _serialize_json(value: LiveConnectorSinkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LiveConnectorSinkType:
+def _deserialize_json(data: str) -> LiveConnectorSinkType:
     return cast(LiveConnectorSinkType, data)

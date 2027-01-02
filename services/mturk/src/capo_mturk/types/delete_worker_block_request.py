@@ -17,7 +17,7 @@ class DeleteWorkerBlockRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWorkerBlockRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWorkerBlockRequest) -> dict:
     out: dict = {}
     out["WorkerId"] = value["worker_id"]
     if "reason" in value:

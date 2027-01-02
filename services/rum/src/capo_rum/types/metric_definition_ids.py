@@ -11,9 +11,9 @@ MetricDefinitionIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinitionIds) -> list:
+def _serialize_json(value: MetricDefinitionIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MetricDefinitionIds:
+def _deserialize_json(data: list) -> MetricDefinitionIds:
     return [item for item in data if item is not None]

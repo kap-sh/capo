@@ -27,13 +27,13 @@ class AssociateRoutingProfileQueuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateRoutingProfileQueuesRequest) -> dict:
+def _serialize_json(value: AssociateRoutingProfileQueuesRequest) -> dict:
     out: dict = {}
     if "queue_configs" in value:
         import capo_connect.types.routing_profile_queue_config_list
 
         out["QueueConfigs"] = (
-            capo_connect.types.routing_profile_queue_config_list.serialize_json(
+            capo_connect.types.routing_profile_queue_config_list._serialize_json(
                 value["queue_configs"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: AssociateRoutingProfileQueuesRequest) -> dict:
         import capo_connect.types.routing_profile_manual_assignment_queue_config_list
 
         out["ManualAssignmentQueueConfigs"] = (
-            capo_connect.types.routing_profile_manual_assignment_queue_config_list.serialize_json(
+            capo_connect.types.routing_profile_manual_assignment_queue_config_list._serialize_json(
                 value["manual_assignment_queue_configs"]
             )
         )

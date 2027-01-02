@@ -43,14 +43,14 @@ class CreateChannelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateChannelInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateChannelInput) -> dict:
     out: dict = {}
     out["ChannelName"] = value["channel_name"]
     out["ServiceExecutionRoleARN"] = value["service_execution_role_arn"]
     import capo_kinesis.types.channel_stream_configuration_list
 
     out["StreamConfigurationList"] = (
-        capo_kinesis.types.channel_stream_configuration_list.serialize_aws_json_1_1(
+        capo_kinesis.types.channel_stream_configuration_list._serialize_aws_json_1_1(
             value["stream_configuration_list"]
         )
     )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateChannelInput) -> dict:
         import capo_kinesis.types.s3_destination_configuration
 
         out["S3DestinationConfiguration"] = (
-            capo_kinesis.types.s3_destination_configuration.serialize_aws_json_1_1(
+            capo_kinesis.types.s3_destination_configuration._serialize_aws_json_1_1(
                 value["s3_destination_configuration"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateChannelInput) -> dict:
         import capo_kinesis.types.s3_tables_destination_configuration
 
         out["S3TablesDestinationConfiguration"] = (
-            capo_kinesis.types.s3_tables_destination_configuration.serialize_aws_json_1_1(
+            capo_kinesis.types.s3_tables_destination_configuration._serialize_aws_json_1_1(
                 value["s3_tables_destination_configuration"]
             )
         )
@@ -74,19 +74,19 @@ def serialize_aws_json_1_1(value: CreateChannelInput) -> dict:
         import capo_kinesis.types.channel_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_kinesis.types.channel_encryption_configuration.serialize_aws_json_1_1(
+            capo_kinesis.types.channel_encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_kinesis.types.tag_map
 
-        out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kinesis.types.tag_map._serialize_aws_json_1_1(value["tags"])
     if "logging_configuration" in value:
         import capo_kinesis.types.channel_logging_configuration
 
         out["LoggingConfiguration"] = (
-            capo_kinesis.types.channel_logging_configuration.serialize_aws_json_1_1(
+            capo_kinesis.types.channel_logging_configuration._serialize_aws_json_1_1(
                 value["logging_configuration"]
             )
         )

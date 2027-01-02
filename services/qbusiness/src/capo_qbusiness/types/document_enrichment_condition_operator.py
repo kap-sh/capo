@@ -18,9 +18,9 @@ DocumentEnrichmentConditionOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentEnrichmentConditionOperator) -> str:
+def _serialize_json(value: DocumentEnrichmentConditionOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DocumentEnrichmentConditionOperator:
+def _deserialize_json(data: str) -> DocumentEnrichmentConditionOperator:
     return cast(DocumentEnrichmentConditionOperator, data)

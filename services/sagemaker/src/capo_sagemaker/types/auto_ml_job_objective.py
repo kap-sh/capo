@@ -16,26 +16,26 @@ class AutoMLJobObjective(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobObjective) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLJobObjective) -> dict:
     out: dict = {}
     if "metric_name" in value:
         import capo_sagemaker.types.auto_ml_metric_enum
 
         out["MetricName"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_enum._serialize_aws_json_1_1(
                 value["metric_name"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLJobObjective:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLJobObjective:
     out: AutoMLJobObjective = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         import capo_sagemaker.types.auto_ml_metric_enum
 
         out["metric_name"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_enum._deserialize_aws_json_1_1(
                 data["MetricName"]
             )
         )

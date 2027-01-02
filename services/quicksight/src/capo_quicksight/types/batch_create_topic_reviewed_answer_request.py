@@ -22,23 +22,25 @@ class BatchCreateTopicReviewedAnswerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateTopicReviewedAnswerRequest) -> dict:
+def _serialize_json(value: BatchCreateTopicReviewedAnswerRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.create_topic_reviewed_answers
 
-    out["Answers"] = capo_quicksight.types.create_topic_reviewed_answers.serialize_json(
-        value["answers"]
+    out["Answers"] = (
+        capo_quicksight.types.create_topic_reviewed_answers._serialize_json(
+            value["answers"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: BatchCreateTopicReviewedAnswerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateTopicReviewedAnswerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "answers" in value:
         import capo_quicksight.types.create_topic_reviewed_answers
 
         out["answers"] = (
-            capo_quicksight.types.create_topic_reviewed_answers.redact_sensitive(
+            capo_quicksight.types.create_topic_reviewed_answers._redact_sensitive(
                 value["answers"]
             )
         )

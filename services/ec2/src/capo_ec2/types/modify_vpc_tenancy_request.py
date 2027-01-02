@@ -20,7 +20,7 @@ class ModifyVpcTenancyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcTenancyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_ec2_query(
     if "instance_tenancy" in value:
         import capo_ec2.types.vpc_tenancy
 
-        capo_ec2.types.vpc_tenancy.serialize_ec2_query(
+        capo_ec2.types.vpc_tenancy._serialize_ec2_query(
             value["instance_tenancy"], pairs, f"{key_prefix}InstanceTenancy"
         )
     if "dry_run" in value:

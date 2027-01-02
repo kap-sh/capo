@@ -24,6 +24,6 @@ class GetChannelMessageStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelMessageStatusRequest) -> dict:
+def _serialize_json(value: GetChannelMessageStatusRequest) -> dict:
     out: dict = {}
     return out

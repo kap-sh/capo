@@ -10,9 +10,9 @@ SubscriptionSummaryDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionSummaryDimension) -> str:
+def _serialize_json(value: SubscriptionSummaryDimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SubscriptionSummaryDimension:
+def _deserialize_json(data: str) -> SubscriptionSummaryDimension:
     return cast(SubscriptionSummaryDimension, data)

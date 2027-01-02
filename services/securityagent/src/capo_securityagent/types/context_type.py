@@ -12,5 +12,5 @@ ContextType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContextType:
+def _deserialize_json(data: str) -> ContextType:
     return cast(ContextType, data)

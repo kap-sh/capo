@@ -21,12 +21,12 @@ class AccountGrouping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountGrouping) -> dict:
+def _serialize_json(value: AccountGrouping) -> dict:
     out: dict = {}
     import capo_billingconductor.types.account_id_list
 
     out["LinkedAccountIds"] = (
-        capo_billingconductor.types.account_id_list.serialize_json(
+        capo_billingconductor.types.account_id_list._serialize_json(
             value.get("linked_account_ids", [])
         )
     )

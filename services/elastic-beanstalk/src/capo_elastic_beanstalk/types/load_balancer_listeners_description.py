@@ -13,21 +13,21 @@ LoadBalancerListenersDescription: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerListenersDescription:
+def _deserialize_query(el: Element) -> LoadBalancerListenersDescription:
     import capo_elastic_beanstalk.types.listener
 
     out: LoadBalancerListenersDescription = []
     for child in el.findall("member"):
-        out.append(capo_elastic_beanstalk.types.listener.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.listener._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> LoadBalancerListenersDescription:
     import capo_elastic_beanstalk.types.listener
 
     out: LoadBalancerListenersDescription = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_beanstalk.types.listener.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.listener._deserialize_query(child))
     return out

@@ -223,7 +223,7 @@ class AsyncMediaPackageV2Client:
         # resources
         self.channel_group_resource = AsyncChannelGroupResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -296,7 +296,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediapackagev2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -347,7 +347,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediapackagev2.types.tag_resource_request.TagResourceRequest = {
@@ -399,7 +399,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediapackagev2.types.untag_resource_request.UntagResourceRequest = {
@@ -467,7 +467,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannelGroup")
         )
         input_: capo_mediapackagev2.types.create_channel_group_request.CreateChannelGroupRequest = {
@@ -529,7 +529,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelGroup")
         )
         input_: capo_mediapackagev2.types.get_channel_group_request.GetChannelGroupRequest = {
@@ -591,7 +591,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannelGroup")
         )
         input_: capo_mediapackagev2.types.update_channel_group_request.UpdateChannelGroupRequest = {
@@ -650,7 +650,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelGroup")
         )
         input_: capo_mediapackagev2.types.delete_channel_group_request.DeleteChannelGroupRequest = {
@@ -708,7 +708,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannelGroups")
         )
         input_: capo_mediapackagev2.types.list_channel_groups_request.ListChannelGroupsRequest = {}
@@ -824,7 +824,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediapackagev2.types.create_channel_request.CreateChannelRequest = {
@@ -902,7 +902,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannel")
         )
         input_: capo_mediapackagev2.types.get_channel_request.GetChannelRequest = {
@@ -982,7 +982,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_mediapackagev2.types.update_channel_request.UpdateChannelRequest = {
@@ -1050,7 +1050,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_mediapackagev2.types.delete_channel_request.DeleteChannelRequest = {
@@ -1112,7 +1112,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_mediapackagev2.types.list_channels_request.ListChannelsRequest = {
@@ -1200,7 +1200,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetChannelState")
         )
         input_: capo_mediapackagev2.types.reset_channel_state_request.ResetChannelStateRequest = {
@@ -1263,7 +1263,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutChannelPolicy")
         )
         input_: capo_mediapackagev2.types.put_channel_policy_request.PutChannelPolicyRequest = {
@@ -1324,7 +1324,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelPolicy")
         )
         input_: capo_mediapackagev2.types.get_channel_policy_request.GetChannelPolicyRequest = {
@@ -1382,7 +1382,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelPolicy")
         )
         input_: capo_mediapackagev2.types.delete_channel_policy_request.DeleteChannelPolicyRequest = {
@@ -1494,7 +1494,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOriginEndpoint")
         )
         input_: capo_mediapackagev2.types.create_origin_endpoint_request.CreateOriginEndpointRequest = {
@@ -1586,7 +1586,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginEndpoint")
         )
         input_: capo_mediapackagev2.types.get_origin_endpoint_request.GetOriginEndpointRequest = {
@@ -1692,7 +1692,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOriginEndpoint")
         )
         input_: capo_mediapackagev2.types.update_origin_endpoint_request.UpdateOriginEndpointRequest = {
@@ -1777,7 +1777,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOriginEndpoint")
         )
         input_: capo_mediapackagev2.types.delete_origin_endpoint_request.DeleteOriginEndpointRequest = {
@@ -1842,7 +1842,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOriginEndpoints")
         )
         input_: capo_mediapackagev2.types.list_origin_endpoints_request.ListOriginEndpointsRequest = {
@@ -1935,7 +1935,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetOriginEndpointState")
         )
         input_: capo_mediapackagev2.types.reset_origin_endpoint_state_request.ResetOriginEndpointStateRequest = {
@@ -2003,7 +2003,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOriginEndpointPolicy")
         )
         input_: capo_mediapackagev2.types.put_origin_endpoint_policy_request.PutOriginEndpointPolicyRequest = {
@@ -2067,7 +2067,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginEndpointPolicy")
         )
         input_: capo_mediapackagev2.types.get_origin_endpoint_policy_request.GetOriginEndpointPolicyRequest = {
@@ -2128,7 +2128,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOriginEndpointPolicy")
         )
         input_: capo_mediapackagev2.types.delete_origin_endpoint_policy_request.DeleteOriginEndpointPolicyRequest = {
@@ -2213,7 +2213,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHarvestJob")
         )
         input_: capo_mediapackagev2.types.create_harvest_job_request.CreateHarvestJobRequest = {
@@ -2288,7 +2288,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHarvestJob")
         )
         input_: capo_mediapackagev2.types.get_harvest_job_request.GetHarvestJobRequest = {
@@ -2431,7 +2431,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelHarvestJob")
         )
         input_: capo_mediapackagev2.types.cancel_harvest_job_request.CancelHarvestJobRequest = {
@@ -2521,7 +2521,7 @@ class AsyncMediaPackageV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHarvestJobs")
         )
         input_: capo_mediapackagev2.types.list_harvest_jobs_request.ListHarvestJobsRequest = {

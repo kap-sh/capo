@@ -10,9 +10,9 @@ FallbackError: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackError) -> str:
+def _serialize_json(value: FallbackError) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FallbackError:
+def _deserialize_json(data: str) -> FallbackError:
     return cast(FallbackError, data)

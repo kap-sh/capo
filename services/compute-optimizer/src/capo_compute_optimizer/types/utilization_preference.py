@@ -21,13 +21,13 @@ class UtilizationPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UtilizationPreference) -> dict:
+def _serialize_aws_json_1_0(value: UtilizationPreference) -> dict:
     out: dict = {}
     if "metric_name" in value:
         import capo_compute_optimizer.types.customizable_metric_name
 
         out["metricName"] = (
-            capo_compute_optimizer.types.customizable_metric_name.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_name._serialize_aws_json_1_0(
                 value["metric_name"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: UtilizationPreference) -> dict:
         import capo_compute_optimizer.types.customizable_metric_parameters
 
         out["metricParameters"] = (
-            capo_compute_optimizer.types.customizable_metric_parameters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_parameters._serialize_aws_json_1_0(
                 value["metric_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UtilizationPreference:
+def _deserialize_aws_json_1_0(data: dict) -> UtilizationPreference:
     out: UtilizationPreference = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         import capo_compute_optimizer.types.customizable_metric_name
 
         out["metric_name"] = (
-            capo_compute_optimizer.types.customizable_metric_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_name._deserialize_aws_json_1_0(
                 data["metricName"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> UtilizationPreference:
         import capo_compute_optimizer.types.customizable_metric_parameters
 
         out["metric_parameters"] = (
-            capo_compute_optimizer.types.customizable_metric_parameters.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.customizable_metric_parameters._deserialize_aws_json_1_0(
                 data["metricParameters"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_0(data: dict) -> UtilizationPreference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UtilizationPreference) -> dict:
+def _serialize_cbor(value: UtilizationPreference) -> dict:
     out: dict = {}
     if "metric_name" in value:
         import capo_compute_optimizer.types.customizable_metric_name
 
         out["metricName"] = (
-            capo_compute_optimizer.types.customizable_metric_name.serialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_name._serialize_cbor(
                 value["metric_name"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_cbor(value: UtilizationPreference) -> dict:
         import capo_compute_optimizer.types.customizable_metric_parameters
 
         out["metricParameters"] = (
-            capo_compute_optimizer.types.customizable_metric_parameters.serialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_parameters._serialize_cbor(
                 value["metric_parameters"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> UtilizationPreference:
+def _deserialize_cbor(data: dict) -> UtilizationPreference:
     out: UtilizationPreference = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         import capo_compute_optimizer.types.customizable_metric_name
 
         out["metric_name"] = (
-            capo_compute_optimizer.types.customizable_metric_name.deserialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_name._deserialize_cbor(
                 data["metricName"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> UtilizationPreference:
         import capo_compute_optimizer.types.customizable_metric_parameters
 
         out["metric_parameters"] = (
-            capo_compute_optimizer.types.customizable_metric_parameters.deserialize_cbor(
+            capo_compute_optimizer.types.customizable_metric_parameters._deserialize_cbor(
                 data["metricParameters"]
             )
         )

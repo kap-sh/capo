@@ -32,7 +32,7 @@ class CreateMigrationWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMigrationWorkflowRequest) -> dict:
+def _serialize_json(value: CreateMigrationWorkflowRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateMigrationWorkflowRequest) -> dict:
     import capo_migrationhuborchestrator.types.step_input_parameters
 
     out["inputParameters"] = (
-        capo_migrationhuborchestrator.types.step_input_parameters.serialize_json(
+        capo_migrationhuborchestrator.types.step_input_parameters._serialize_json(
             value["input_parameters"]
         )
     )
@@ -51,20 +51,20 @@ def serialize_json(value: CreateMigrationWorkflowRequest) -> dict:
         import capo_migrationhuborchestrator.types.string_list
 
         out["stepTargets"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
+            capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["step_targets"]
             )
         )
     if "tags" in value:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.serialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMigrationWorkflowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMigrationWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_parameters" in value:
         out["input_parameters"] = "*** Sensitive Data Redacted ***"

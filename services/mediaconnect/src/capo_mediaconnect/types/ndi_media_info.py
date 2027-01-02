@@ -16,13 +16,13 @@ class NdiMediaInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NdiMediaInfo:
+def _deserialize_json(data: dict) -> NdiMediaInfo:
     out: NdiMediaInfo = {}  # type: ignore[typeddict-item]
     if data.get("streams") is not None:
         import capo_mediaconnect.types.__list_of_ndi_media_stream_info
 
         out["streams"] = (
-            capo_mediaconnect.types.__list_of_ndi_media_stream_info.deserialize_json(
+            capo_mediaconnect.types.__list_of_ndi_media_stream_info._deserialize_json(
                 data["streams"]
             )
         )

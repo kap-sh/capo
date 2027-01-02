@@ -38,7 +38,7 @@ SubjectTokenSourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectTokenSourceConfiguration) -> dict:
+def _serialize_json(value: SubjectTokenSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SubjectTokenSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: SubjectTokenSourceConfiguration) -> dict:
         import capo_credentialbroker_control.types.credential_broker_self_subject_token_source
 
         return {
-            "credentialProviderSelf": capo_credentialbroker_control.types.credential_broker_self_subject_token_source.serialize_json(
+            "credentialProviderSelf": capo_credentialbroker_control.types.credential_broker_self_subject_token_source._serialize_json(
                 value["credentialProviderSelf"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: SubjectTokenSourceConfiguration) -> dict:
         raise SerializationError("SubjectTokenSourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> SubjectTokenSourceConfiguration:
+def _deserialize_json(data: dict) -> SubjectTokenSourceConfiguration:
     if data.get("iamIdentityCenter") is not None:
         return {"iamIdentityCenter": None}
     elif data.get("credentialProvider") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SubjectTokenSourceConfiguration:
         import capo_credentialbroker_control.types.credential_broker_self_subject_token_source
 
         return {
-            "credentialProviderSelf": capo_credentialbroker_control.types.credential_broker_self_subject_token_source.deserialize_json(
+            "credentialProviderSelf": capo_credentialbroker_control.types.credential_broker_self_subject_token_source._deserialize_json(
                 data["credentialProviderSelf"]
             )
         }

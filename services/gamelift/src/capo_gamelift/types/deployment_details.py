@@ -14,7 +14,7 @@ class DeploymentDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentDetails:
     out: DeploymentDetails = {}  # type: ignore[typeddict-item]
     if data.get("LatestDeploymentId") is not None:
         out["latest_deployment_id"] = data["LatestDeploymentId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentDetails:
+def _deserialize_cbor(data: dict) -> DeploymentDetails:
     out: DeploymentDetails = {}  # type: ignore[typeddict-item]
     if data.get("LatestDeploymentId") is not None:
         out["latest_deployment_id"] = data["LatestDeploymentId"]

@@ -28,7 +28,7 @@ class DescribeAccessControlConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAccessControlConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAccessControlConfigurationResponse:
     out: DescribeAccessControlConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccessControlConfigurationRe
         import capo_kendra.types.principal_list
 
         out["access_control_list"] = (
-            capo_kendra.types.principal_list.deserialize_aws_json_1_1(
+            capo_kendra.types.principal_list._deserialize_aws_json_1_1(
                 data["AccessControlList"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccessControlConfigurationRe
         import capo_kendra.types.hierarchical_principal_list
 
         out["hierarchical_access_control_list"] = (
-            capo_kendra.types.hierarchical_principal_list.deserialize_aws_json_1_1(
+            capo_kendra.types.hierarchical_principal_list._deserialize_aws_json_1_1(
                 data["HierarchicalAccessControlList"]
             )
         )

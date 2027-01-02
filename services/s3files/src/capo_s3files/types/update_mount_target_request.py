@@ -17,11 +17,11 @@ class UpdateMountTargetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMountTargetRequest) -> dict:
+def _serialize_json(value: UpdateMountTargetRequest) -> dict:
     out: dict = {}
     import capo_s3files.types.security_groups
 
-    out["securityGroups"] = capo_s3files.types.security_groups.serialize_json(
+    out["securityGroups"] = capo_s3files.types.security_groups._serialize_json(
         value["security_groups"]
     )
     return out

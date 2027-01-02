@@ -34,7 +34,7 @@ RelatedItemUpdateContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemUpdateContent) -> dict:
+def _serialize_json(value: RelatedItemUpdateContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelatedItemUpdateContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: RelatedItemUpdateContent) -> dict:
         import capo_connectcases.types.comment_update_content
 
         return {
-            "comment": capo_connectcases.types.comment_update_content.serialize_json(
+            "comment": capo_connectcases.types.comment_update_content._serialize_json(
                 value["comment"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: RelatedItemUpdateContent) -> dict:
         import capo_connectcases.types.custom_update_content
 
         return {
-            "custom": capo_connectcases.types.custom_update_content.serialize_json(
+            "custom": capo_connectcases.types.custom_update_content._serialize_json(
                 value["custom"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: RelatedItemUpdateContent) -> dict:
         import capo_connectcases.types.sla_update_content
 
         return {
-            "sla": capo_connectcases.types.sla_update_content.serialize_json(
+            "sla": capo_connectcases.types.sla_update_content._serialize_json(
                 value["sla"]
             )
         }

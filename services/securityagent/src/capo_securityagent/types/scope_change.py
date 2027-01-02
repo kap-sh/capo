@@ -17,7 +17,7 @@ class ScopeChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeChange) -> dict:
+def _serialize_json(value: ScopeChange) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     out["providerResourceId"] = value["provider_resource_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: ScopeChange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ScopeChange:
+def _deserialize_json(data: dict) -> ScopeChange:
     out: ScopeChange = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]

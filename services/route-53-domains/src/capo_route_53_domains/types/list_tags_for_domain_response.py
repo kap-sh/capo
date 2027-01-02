@@ -14,24 +14,26 @@ class ListTagsForDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForDomainResponse:
     out: ListTagsForDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
         import capo_route_53_domains.types.tag_list
 
-        out["tag_list"] = capo_route_53_domains.types.tag_list.deserialize_aws_json_1_1(
-            data["TagList"]
+        out["tag_list"] = (
+            capo_route_53_domains.types.tag_list._deserialize_aws_json_1_1(
+                data["TagList"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForDomainResponse:
+def _deserialize_cbor(data: dict) -> ListTagsForDomainResponse:
     out: ListTagsForDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
         import capo_route_53_domains.types.tag_list
 
-        out["tag_list"] = capo_route_53_domains.types.tag_list.deserialize_cbor(
+        out["tag_list"] = capo_route_53_domains.types.tag_list._deserialize_cbor(
             data["TagList"]
         )
     return out

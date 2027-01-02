@@ -16,13 +16,13 @@ class CreateCustomRoutingAcceleratorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingAcceleratorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingAcceleratorResponse:
     out: CreateCustomRoutingAcceleratorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accelerator") is not None:
         import capo_global_accelerator.types.custom_routing_accelerator
 
         out["accelerator"] = (
-            capo_global_accelerator.types.custom_routing_accelerator.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_accelerator._deserialize_aws_json_1_1(
                 data["Accelerator"]
             )
         )

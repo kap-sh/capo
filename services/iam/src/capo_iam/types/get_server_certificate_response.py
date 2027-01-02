@@ -17,14 +17,16 @@ class GetServerCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetServerCertificateResponse:
+def _deserialize_query(el: Element) -> GetServerCertificateResponse:
     out: GetServerCertificateResponse = {}  # type: ignore[typeddict-item]
     child_server_certificate = el.find("ServerCertificate")
     if child_server_certificate is not None:
         import capo_iam.types.server_certificate
 
-        out["server_certificate"] = capo_iam.types.server_certificate.deserialize_query(
-            child_server_certificate
+        out["server_certificate"] = (
+            capo_iam.types.server_certificate._deserialize_query(
+                child_server_certificate
+            )
         )
     else:
         raise DeserializationError(

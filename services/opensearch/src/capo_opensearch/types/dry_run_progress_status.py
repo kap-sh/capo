@@ -31,7 +31,7 @@ class DryRunProgressStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DryRunProgressStatus:
+def _deserialize_json(data: dict) -> DryRunProgressStatus:
     out: DryRunProgressStatus = {}  # type: ignore[typeddict-item]
     if data.get("DryRunId") is not None:
         out["dry_run_id"] = data["DryRunId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DryRunProgressStatus:
         import capo_opensearch.types.validation_failures
 
         out["validation_failures"] = (
-            capo_opensearch.types.validation_failures.deserialize_json(
+            capo_opensearch.types.validation_failures._deserialize_json(
                 data["ValidationFailures"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DryRunProgressStatus:
         import capo_opensearch.types.accepted_warnings_list
 
         out["accepted_warnings"] = (
-            capo_opensearch.types.accepted_warnings_list.deserialize_json(
+            capo_opensearch.types.accepted_warnings_list._deserialize_json(
                 data["AcceptedWarnings"]
             )
         )

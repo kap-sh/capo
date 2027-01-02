@@ -22,6 +22,6 @@ class GetProductRestEndpointPageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProductRestEndpointPageRequest) -> dict:
+def _serialize_json(value: GetProductRestEndpointPageRequest) -> dict:
     out: dict = {}
     return out

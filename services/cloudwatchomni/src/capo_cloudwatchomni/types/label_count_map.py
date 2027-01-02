@@ -6,7 +6,7 @@ LabelCountMap: TypeAlias = dict["str", "int"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LabelCountMap:
+def _deserialize_cbor(data: dict) -> LabelCountMap:
     out: LabelCountMap = {}
     for key, value in data.items():
         if value is None:

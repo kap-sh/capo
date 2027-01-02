@@ -19,13 +19,13 @@ class UpdateDirectConnectGatewayAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDirectConnectGatewayAttachmentRequest) -> dict:
+def _serialize_json(value: UpdateDirectConnectGatewayAttachmentRequest) -> dict:
     out: dict = {}
     if "edge_locations" in value:
         import capo_networkmanager.types.external_region_code_list
 
         out["EdgeLocations"] = (
-            capo_networkmanager.types.external_region_code_list.serialize_json(
+            capo_networkmanager.types.external_region_code_list._serialize_json(
                 value["edge_locations"]
             )
         )

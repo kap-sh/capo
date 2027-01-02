@@ -17,14 +17,14 @@ class ModifyClusterSubnetGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyClusterSubnetGroupResult:
+def _deserialize_query(el: Element) -> ModifyClusterSubnetGroupResult:
     out: ModifyClusterSubnetGroupResult = {}  # type: ignore[typeddict-item]
     child_cluster_subnet_group = el.find("ClusterSubnetGroup")
     if child_cluster_subnet_group is not None:
         import capo_redshift.types.cluster_subnet_group
 
         out["cluster_subnet_group"] = (
-            capo_redshift.types.cluster_subnet_group.deserialize_query(
+            capo_redshift.types.cluster_subnet_group._deserialize_query(
                 child_cluster_subnet_group
             )
         )

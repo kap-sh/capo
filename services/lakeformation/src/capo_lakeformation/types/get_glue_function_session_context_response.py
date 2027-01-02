@@ -21,7 +21,7 @@ class GetGlueFunctionSessionContextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGlueFunctionSessionContextResponse:
+def _deserialize_json(data: dict) -> GetGlueFunctionSessionContextResponse:
     out: GetGlueFunctionSessionContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionContextId") is not None:
         out["session_context_id"] = data["SessionContextId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetGlueFunctionSessionContextResponse:
         import capo_lakeformation.types.expiration_timestamp
 
         out["expiration"] = (
-            capo_lakeformation.types.expiration_timestamp.deserialize_json(
+            capo_lakeformation.types.expiration_timestamp._deserialize_json(
                 data["Expiration"]
             )
         )

@@ -10,5 +10,5 @@ SloSortField: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloSortField) -> str:
+def _serialize_cbor(value: SloSortField) -> str:
     return value

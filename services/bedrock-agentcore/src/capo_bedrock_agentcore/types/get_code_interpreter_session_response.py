@@ -40,7 +40,7 @@ class GetCodeInterpreterSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
+def _deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
     out: GetCodeInterpreterSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterIdentifier") is not None:
         out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
         import capo_bedrock_agentcore.types.code_interpreter_session_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.code_interpreter_session_status.deserialize_json(
+            capo_bedrock_agentcore.types.code_interpreter_session_status._deserialize_json(
                 data["status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
         import capo_bedrock_agentcore.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore.types.certificates.deserialize_json(
+            capo_bedrock_agentcore.types.certificates._deserialize_json(
                 data["certificates"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
         import capo_bedrock_agentcore.types.tools_file_system_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.deserialize_json(
+            capo_bedrock_agentcore.types.tools_file_system_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )

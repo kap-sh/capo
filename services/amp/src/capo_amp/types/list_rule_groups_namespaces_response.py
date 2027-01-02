@@ -17,13 +17,13 @@ class ListRuleGroupsNamespacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRuleGroupsNamespacesResponse:
+def _deserialize_json(data: dict) -> ListRuleGroupsNamespacesResponse:
     out: ListRuleGroupsNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleGroupsNamespaces") is not None:
         import capo_amp.types.rule_groups_namespace_summary_list
 
         out["rule_groups_namespaces"] = (
-            capo_amp.types.rule_groups_namespace_summary_list.deserialize_json(
+            capo_amp.types.rule_groups_namespace_summary_list._deserialize_json(
                 data["ruleGroupsNamespaces"]
             )
         )

@@ -9,9 +9,9 @@ TraceFormatType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceFormatType) -> str:
+def _serialize_json(value: TraceFormatType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TraceFormatType:
+def _deserialize_json(data: str) -> TraceFormatType:
     return cast(TraceFormatType, data)

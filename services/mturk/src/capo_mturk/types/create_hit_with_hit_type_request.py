@@ -42,7 +42,7 @@ class CreateHITWithHITTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHITWithHITTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHITWithHITTypeRequest) -> dict:
     out: dict = {}
     out["HITTypeId"] = value["hit_type_id"]
     if "max_assignments" in value:
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: CreateHITWithHITTypeRequest) -> dict:
         import capo_mturk.types.review_policy
 
         out["AssignmentReviewPolicy"] = (
-            capo_mturk.types.review_policy.serialize_aws_json_1_1(
+            capo_mturk.types.review_policy._serialize_aws_json_1_1(
                 value["assignment_review_policy"]
             )
         )
     if "hit_review_policy" in value:
         import capo_mturk.types.review_policy
 
-        out["HITReviewPolicy"] = capo_mturk.types.review_policy.serialize_aws_json_1_1(
+        out["HITReviewPolicy"] = capo_mturk.types.review_policy._serialize_aws_json_1_1(
             value["hit_review_policy"]
         )
     if "hit_layout_id" in value:
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateHITWithHITTypeRequest) -> dict:
         import capo_mturk.types.hit_layout_parameter_list
 
         out["HITLayoutParameters"] = (
-            capo_mturk.types.hit_layout_parameter_list.serialize_aws_json_1_1(
+            capo_mturk.types.hit_layout_parameter_list._serialize_aws_json_1_1(
                 value["hit_layout_parameters"]
             )
         )

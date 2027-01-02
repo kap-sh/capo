@@ -16,7 +16,7 @@ class WorkspaceConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceConfigurationInput) -> dict:
+def _serialize_json(value: WorkspaceConfigurationInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["workspaceType"] = value["workspace_type"]

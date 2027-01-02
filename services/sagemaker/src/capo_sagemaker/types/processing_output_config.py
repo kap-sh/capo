@@ -17,26 +17,28 @@ class ProcessingOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingOutputConfig) -> dict:
     out: dict = {}
     if "outputs" in value:
         import capo_sagemaker.types.processing_outputs
 
-        out["Outputs"] = capo_sagemaker.types.processing_outputs.serialize_aws_json_1_1(
-            value["outputs"]
+        out["Outputs"] = (
+            capo_sagemaker.types.processing_outputs._serialize_aws_json_1_1(
+                value["outputs"]
+            )
         )
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingOutputConfig:
     out: ProcessingOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("Outputs") is not None:
         import capo_sagemaker.types.processing_outputs
 
         out["outputs"] = (
-            capo_sagemaker.types.processing_outputs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_outputs._deserialize_aws_json_1_1(
                 data["Outputs"]
             )
         )

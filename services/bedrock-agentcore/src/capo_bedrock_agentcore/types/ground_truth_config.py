@@ -19,31 +19,33 @@ class GroundTruthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthConfig) -> dict:
+def _serialize_json(value: GroundTruthConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.ground_truth_field_list
 
-    out["fields"] = capo_bedrock_agentcore.types.ground_truth_field_list.serialize_json(
-        value["fields"]
+    out["fields"] = (
+        capo_bedrock_agentcore.types.ground_truth_field_list._serialize_json(
+            value["fields"]
+        )
     )
     if "quality_filters" in value:
         import capo_bedrock_agentcore.types.evaluator_filter_list
 
         out["qualityFilters"] = (
-            capo_bedrock_agentcore.types.evaluator_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.evaluator_filter_list._serialize_json(
                 value["quality_filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GroundTruthConfig:
+def _deserialize_json(data: dict) -> GroundTruthConfig:
     out: GroundTruthConfig = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_bedrock_agentcore.types.ground_truth_field_list
 
         out["fields"] = (
-            capo_bedrock_agentcore.types.ground_truth_field_list.deserialize_json(
+            capo_bedrock_agentcore.types.ground_truth_field_list._deserialize_json(
                 data["fields"]
             )
         )
@@ -53,7 +55,7 @@ def deserialize_json(data: dict) -> GroundTruthConfig:
         import capo_bedrock_agentcore.types.evaluator_filter_list
 
         out["quality_filters"] = (
-            capo_bedrock_agentcore.types.evaluator_filter_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_filter_list._deserialize_json(
                 data["qualityFilters"]
             )
         )

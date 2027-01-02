@@ -14,7 +14,7 @@ class DescribeDraftAppVersionResourcesImportStatusRequest(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDraftAppVersionResourcesImportStatusRequest) -> dict:
+def _serialize_json(value: DescribeDraftAppVersionResourcesImportStatusRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     return out

@@ -29,7 +29,7 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Record:
+def _deserialize_aws_json_1_0(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("eventID") is not None:
         out["event_id"] = data["eventID"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_dynamodb_streams.types.operation_type
 
         out["event_name"] = (
-            capo_dynamodb_streams.types.operation_type.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.operation_type._deserialize_aws_json_1_0(
                 data["eventName"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_dynamodb_streams.types.stream_record
 
         out["dynamodb"] = (
-            capo_dynamodb_streams.types.stream_record.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.stream_record._deserialize_aws_json_1_0(
                 data["dynamodb"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_dynamodb_streams.types.identity
 
         out["user_identity"] = (
-            capo_dynamodb_streams.types.identity.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.identity._deserialize_aws_json_1_0(
                 data["userIdentity"]
             )
         )

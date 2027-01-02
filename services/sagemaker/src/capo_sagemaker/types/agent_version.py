@@ -17,7 +17,7 @@ class AgentVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentVersion:
+def _deserialize_aws_json_1_1(data: dict) -> AgentVersion:
     out: AgentVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]

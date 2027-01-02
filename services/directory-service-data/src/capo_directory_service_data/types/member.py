@@ -20,7 +20,7 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Member:
+def _deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:
         out["sid"] = data["SID"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Member:
         import capo_directory_service_data.types.member_type
 
         out["member_type"] = (
-            capo_directory_service_data.types.member_type.deserialize_json(
+            capo_directory_service_data.types.member_type._deserialize_json(
                 data["MemberType"]
             )
         )

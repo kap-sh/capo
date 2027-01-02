@@ -19,7 +19,7 @@ class JobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobError:
+def _deserialize_json(data: dict) -> JobError:
     out: JobError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> JobError:
     if data.get("Messages") is not None:
         import capo_location.types.job_error_messages_list
 
-        out["messages"] = capo_location.types.job_error_messages_list.deserialize_json(
+        out["messages"] = capo_location.types.job_error_messages_list._deserialize_json(
             data["Messages"]
         )
     return out

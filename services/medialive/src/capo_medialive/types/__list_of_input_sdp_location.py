@@ -11,21 +11,21 @@ __listOfInputSdpLocation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputSdpLocation) -> list:
+def _serialize_json(value: __listOfInputSdpLocation) -> list:
     import capo_medialive.types.input_sdp_location
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.input_sdp_location.serialize_json(item))
+        out.append(capo_medialive.types.input_sdp_location._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfInputSdpLocation:
+def _deserialize_json(data: list) -> __listOfInputSdpLocation:
     import capo_medialive.types.input_sdp_location
 
     out: __listOfInputSdpLocation = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.input_sdp_location.deserialize_json(item))
+        out.append(capo_medialive.types.input_sdp_location._deserialize_json(item))
     return out

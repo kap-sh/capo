@@ -16,16 +16,16 @@ class Batch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Batch) -> dict:
+def _serialize_json(value: Batch) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.timestamp
 
-    out["StartTime"] = capo_customer_profiles.types.timestamp.serialize_json(
+    out["StartTime"] = capo_customer_profiles.types.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_customer_profiles.types.timestamp
 
-    out["EndTime"] = capo_customer_profiles.types.timestamp.serialize_json(
+    out["EndTime"] = capo_customer_profiles.types.timestamp._serialize_json(
         value["end_time"]
     )
     return out

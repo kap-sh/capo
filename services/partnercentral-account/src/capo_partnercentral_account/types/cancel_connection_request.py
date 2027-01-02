@@ -25,14 +25,14 @@ class CancelConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: CancelConnectionRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_account.types.connection_type
 
     out["ConnectionType"] = (
-        capo_partnercentral_account.types.connection_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.connection_type._serialize_aws_json_1_0(
             value["connection_type"]
         )
     )

@@ -21,13 +21,13 @@ class DescribeExportConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeExportConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeExportConfigurationsResponse:
     out: DescribeExportConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportsInfo") is not None:
         import capo_application_discovery_service.types.exports_info
 
         out["exports_info"] = (
-            capo_application_discovery_service.types.exports_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.exports_info._deserialize_aws_json_1_1(
                 data["exportsInfo"]
             )
         )

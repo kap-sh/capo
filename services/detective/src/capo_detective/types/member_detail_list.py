@@ -9,18 +9,20 @@ MemberDetailList: TypeAlias = list["capo_detective.types.member_detail.MemberDet
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberDetailList:
+def _deserialize_json(data: list) -> MemberDetailList:
     import capo_detective.types.member_detail
 
     out: MemberDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_detective.types.member_detail.deserialize_json(item))
+        out.append(capo_detective.types.member_detail._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: MemberDetailList) -> list[Any]:
+def _redact_sensitive(value: MemberDetailList) -> list[Any]:
     import capo_detective.types.member_detail
 
-    return [capo_detective.types.member_detail.redact_sensitive(item) for item in value]
+    return [
+        capo_detective.types.member_detail._redact_sensitive(item) for item in value
+    ]

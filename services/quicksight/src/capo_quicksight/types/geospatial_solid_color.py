@@ -19,19 +19,19 @@ class GeospatialSolidColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialSolidColor) -> dict:
+def _serialize_json(value: GeospatialSolidColor) -> dict:
     out: dict = {}
     out["Color"] = value["color"]
     if "state" in value:
         import capo_quicksight.types.geospatial_color_state
 
-        out["State"] = capo_quicksight.types.geospatial_color_state.serialize_json(
+        out["State"] = capo_quicksight.types.geospatial_color_state._serialize_json(
             value["state"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialSolidColor:
+def _deserialize_json(data: dict) -> GeospatialSolidColor:
     out: GeospatialSolidColor = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GeospatialSolidColor:
     if data.get("State") is not None:
         import capo_quicksight.types.geospatial_color_state
 
-        out["state"] = capo_quicksight.types.geospatial_color_state.deserialize_json(
+        out["state"] = capo_quicksight.types.geospatial_color_state._deserialize_json(
             data["State"]
         )
     return out

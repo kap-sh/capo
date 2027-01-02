@@ -24,19 +24,21 @@ class TrafficRoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codedeploy.types.traffic_routing_type
 
-        out["type"] = capo_codedeploy.types.traffic_routing_type.serialize_aws_json_1_1(
-            value["type"]
+        out["type"] = (
+            capo_codedeploy.types.traffic_routing_type._serialize_aws_json_1_1(
+                value["type"]
+            )
         )
     if "time_based_canary" in value:
         import capo_codedeploy.types.time_based_canary
 
         out["timeBasedCanary"] = (
-            capo_codedeploy.types.time_based_canary.serialize_aws_json_1_1(
+            capo_codedeploy.types.time_based_canary._serialize_aws_json_1_1(
                 value["time_based_canary"]
             )
         )
@@ -44,20 +46,20 @@ def serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
         import capo_codedeploy.types.time_based_linear
 
         out["timeBasedLinear"] = (
-            capo_codedeploy.types.time_based_linear.serialize_aws_json_1_1(
+            capo_codedeploy.types.time_based_linear._serialize_aws_json_1_1(
                 value["time_based_linear"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
     out: TrafficRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codedeploy.types.traffic_routing_type
 
         out["type"] = (
-            capo_codedeploy.types.traffic_routing_type.deserialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_routing_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
         import capo_codedeploy.types.time_based_canary
 
         out["time_based_canary"] = (
-            capo_codedeploy.types.time_based_canary.deserialize_aws_json_1_1(
+            capo_codedeploy.types.time_based_canary._deserialize_aws_json_1_1(
                 data["timeBasedCanary"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
         import capo_codedeploy.types.time_based_linear
 
         out["time_based_linear"] = (
-            capo_codedeploy.types.time_based_linear.deserialize_aws_json_1_1(
+            capo_codedeploy.types.time_based_linear._deserialize_aws_json_1_1(
                 data["timeBasedLinear"]
             )
         )
@@ -81,42 +83,46 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrafficRoutingConfig) -> dict:
+def _serialize_cbor(value: TrafficRoutingConfig) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codedeploy.types.traffic_routing_type
 
-        out["type"] = capo_codedeploy.types.traffic_routing_type.serialize_cbor(
+        out["type"] = capo_codedeploy.types.traffic_routing_type._serialize_cbor(
             value["type"]
         )
     if "time_based_canary" in value:
         import capo_codedeploy.types.time_based_canary
 
-        out["timeBasedCanary"] = capo_codedeploy.types.time_based_canary.serialize_cbor(
-            value["time_based_canary"]
+        out["timeBasedCanary"] = (
+            capo_codedeploy.types.time_based_canary._serialize_cbor(
+                value["time_based_canary"]
+            )
         )
     if "time_based_linear" in value:
         import capo_codedeploy.types.time_based_linear
 
-        out["timeBasedLinear"] = capo_codedeploy.types.time_based_linear.serialize_cbor(
-            value["time_based_linear"]
+        out["timeBasedLinear"] = (
+            capo_codedeploy.types.time_based_linear._serialize_cbor(
+                value["time_based_linear"]
+            )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TrafficRoutingConfig:
+def _deserialize_cbor(data: dict) -> TrafficRoutingConfig:
     out: TrafficRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codedeploy.types.traffic_routing_type
 
-        out["type"] = capo_codedeploy.types.traffic_routing_type.deserialize_cbor(
+        out["type"] = capo_codedeploy.types.traffic_routing_type._deserialize_cbor(
             data["type"]
         )
     if data.get("timeBasedCanary") is not None:
         import capo_codedeploy.types.time_based_canary
 
         out["time_based_canary"] = (
-            capo_codedeploy.types.time_based_canary.deserialize_cbor(
+            capo_codedeploy.types.time_based_canary._deserialize_cbor(
                 data["timeBasedCanary"]
             )
         )
@@ -124,7 +130,7 @@ def deserialize_cbor(data: dict) -> TrafficRoutingConfig:
         import capo_codedeploy.types.time_based_linear
 
         out["time_based_linear"] = (
-            capo_codedeploy.types.time_based_linear.deserialize_cbor(
+            capo_codedeploy.types.time_based_linear._deserialize_cbor(
                 data["timeBasedLinear"]
             )
         )

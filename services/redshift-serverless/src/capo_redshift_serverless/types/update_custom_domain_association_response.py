@@ -30,7 +30,7 @@ class UpdateCustomDomainAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCustomDomainAssociationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCustomDomainAssociationResponse:
     out: UpdateCustomDomainAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("customDomainName") is not None:
         out["custom_domain_name"] = data["customDomainName"]

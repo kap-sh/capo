@@ -18,7 +18,9 @@ class CreateLocalGatewayVirtualInterfaceGroupResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateLocalGatewayVirtualInterfaceGroupResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> CreateLocalGatewayVirtualInterfaceGroupResult:
     out: CreateLocalGatewayVirtualInterfaceGroupResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_virtual_interface_group = el.find(
         "localGatewayVirtualInterfaceGroup"
@@ -27,7 +29,7 @@ def deserialize_ec2_query(el: Element) -> CreateLocalGatewayVirtualInterfaceGrou
         import capo_ec2.types.local_gateway_virtual_interface_group
 
         out["local_gateway_virtual_interface_group"] = (
-            capo_ec2.types.local_gateway_virtual_interface_group.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_virtual_interface_group._deserialize_ec2_query(
                 child_local_gateway_virtual_interface_group
             )
         )

@@ -9,10 +9,10 @@ ClusterStateList: TypeAlias = list["capo_emr.types.cluster_state.ClusterState"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterStateList) -> list:
+def _serialize_aws_json_1_1(value: ClusterStateList) -> list:
     import capo_emr.types.cluster_state
 
     out: list = []
     for item in value:
-        out.append(capo_emr.types.cluster_state.serialize_aws_json_1_1(item))
+        out.append(capo_emr.types.cluster_state._serialize_aws_json_1_1(item))
     return out

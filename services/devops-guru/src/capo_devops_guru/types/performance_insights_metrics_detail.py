@@ -40,7 +40,7 @@ class PerformanceInsightsMetricsDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
+def _deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
     out: PerformanceInsightsMetricsDetail = {}  # type: ignore[typeddict-item]
     if data.get("MetricDisplayName") is not None:
         out["metric_display_name"] = data["MetricDisplayName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
         import capo_devops_guru.types.performance_insights_metric_query
 
         out["metric_query"] = (
-            capo_devops_guru.types.performance_insights_metric_query.deserialize_json(
+            capo_devops_guru.types.performance_insights_metric_query._deserialize_json(
                 data["MetricQuery"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
         import capo_devops_guru.types.performance_insights_reference_data_list
 
         out["reference_data"] = (
-            capo_devops_guru.types.performance_insights_reference_data_list.deserialize_json(
+            capo_devops_guru.types.performance_insights_reference_data_list._deserialize_json(
                 data["ReferenceData"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
         import capo_devops_guru.types.performance_insights_stats
 
         out["stats_at_anomaly"] = (
-            capo_devops_guru.types.performance_insights_stats.deserialize_json(
+            capo_devops_guru.types.performance_insights_stats._deserialize_json(
                 data["StatsAtAnomaly"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricsDetail:
         import capo_devops_guru.types.performance_insights_stats
 
         out["stats_at_baseline"] = (
-            capo_devops_guru.types.performance_insights_stats.deserialize_json(
+            capo_devops_guru.types.performance_insights_stats._deserialize_json(
                 data["StatsAtBaseline"]
             )
         )

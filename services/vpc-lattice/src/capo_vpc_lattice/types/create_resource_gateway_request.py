@@ -46,7 +46,7 @@ class CreateResourceGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceGatewayRequest) -> dict:
+def _serialize_json(value: CreateResourceGatewayRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -56,14 +56,14 @@ def serialize_json(value: CreateResourceGatewayRequest) -> dict:
     if "subnet_ids" in value:
         import capo_vpc_lattice.types.subnet_list
 
-        out["subnetIds"] = capo_vpc_lattice.types.subnet_list.serialize_json(
+        out["subnetIds"] = capo_vpc_lattice.types.subnet_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_vpc_lattice.types.security_group_list
 
         out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
+            capo_vpc_lattice.types.security_group_list._serialize_json(
                 value["security_group_ids"]
             )
         )
@@ -76,5 +76,5 @@ def serialize_json(value: CreateResourceGatewayRequest) -> dict:
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     return out

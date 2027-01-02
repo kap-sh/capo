@@ -11,7 +11,7 @@ CustomerAccountBulkJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CustomerAccountBulkJobSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> CustomerAccountBulkJobSummaryList:
     import capo_partnercentral_selling.types.customer_account_bulk_job_summary
 
     out: CustomerAccountBulkJobSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CustomerAccountBulkJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.customer_account_bulk_job_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_bulk_job_summary._deserialize_aws_json_1_0(
                 item
             )
         )

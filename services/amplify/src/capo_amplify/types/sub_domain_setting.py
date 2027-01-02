@@ -17,14 +17,14 @@ class SubDomainSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubDomainSetting) -> dict:
+def _serialize_json(value: SubDomainSetting) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     out["branchName"] = value["branch_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SubDomainSetting:
+def _deserialize_json(data: dict) -> SubDomainSetting:
     out: SubDomainSetting = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         out["prefix"] = data["prefix"]

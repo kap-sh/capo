@@ -41,7 +41,7 @@ class ListProblemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
         import capo_application_insights.types.start_time
 
         out["StartTime"] = (
-            capo_application_insights.types.start_time.serialize_aws_json_1_1(
+            capo_application_insights.types.start_time._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
         import capo_application_insights.types.end_time
 
         out["EndTime"] = (
-            capo_application_insights.types.end_time.serialize_aws_json_1_1(
+            capo_application_insights.types.end_time._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
         import capo_application_insights.types.visibility
 
         out["Visibility"] = (
-            capo_application_insights.types.visibility.serialize_aws_json_1_1(
+            capo_application_insights.types.visibility._serialize_aws_json_1_1(
                 value["visibility"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: ListProblemsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProblemsRequest) -> dict:
+def _serialize_cbor(value: ListProblemsRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -90,13 +90,13 @@ def serialize_cbor(value: ListProblemsRequest) -> dict:
     if "start_time" in value:
         import capo_application_insights.types.start_time
 
-        out["StartTime"] = capo_application_insights.types.start_time.serialize_cbor(
+        out["StartTime"] = capo_application_insights.types.start_time._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_application_insights.types.end_time
 
-        out["EndTime"] = capo_application_insights.types.end_time.serialize_cbor(
+        out["EndTime"] = capo_application_insights.types.end_time._serialize_cbor(
             value["end_time"]
         )
     if "max_results" in value:
@@ -108,7 +108,7 @@ def serialize_cbor(value: ListProblemsRequest) -> dict:
     if "visibility" in value:
         import capo_application_insights.types.visibility
 
-        out["Visibility"] = capo_application_insights.types.visibility.serialize_cbor(
+        out["Visibility"] = capo_application_insights.types.visibility._serialize_cbor(
             value["visibility"]
         )
     return out

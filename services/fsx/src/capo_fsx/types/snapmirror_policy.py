@@ -68,7 +68,7 @@ class SnapmirrorPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
     out: SnapmirrorPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
         import capo_fsx.types.snapmirror_policy_snapshot_copy_mode
 
         out["snapshot_copy_mode"] = (
-            capo_fsx.types.snapmirror_policy_snapshot_copy_mode.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_snapshot_copy_mode._deserialize_aws_json_1_1(
                 data["SnapshotCopyMode"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
         import capo_fsx.types.snapmirror_policy_retention_rules
 
         out["retention_rules"] = (
-            capo_fsx.types.snapmirror_policy_retention_rules.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_retention_rules._deserialize_aws_json_1_1(
                 data["RetentionRules"]
             )
         )
@@ -105,14 +105,14 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
     if data.get("Scope") is not None:
         import capo_fsx.types.snapmirror_policy_scope
 
-        out["scope"] = capo_fsx.types.snapmirror_policy_scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_fsx.types.snapmirror_policy_scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.snapmirror_policy_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.snapmirror_policy_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -122,12 +122,12 @@ def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicy:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     return out

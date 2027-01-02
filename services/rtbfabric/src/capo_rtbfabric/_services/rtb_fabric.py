@@ -256,7 +256,7 @@ class RTBFabricClient:
         self.requester_gateway = RequesterGateway(self)
         self.responder_gateway = ResponderGateway(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -335,7 +335,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAvailableModule")
         )
         input_: capo_rtbfabric.types.get_available_module_request.GetAvailableModuleRequest = {
@@ -392,7 +392,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAvailableModuleVersion")
         )
         input_: capo_rtbfabric.types.get_available_module_version_request.GetAvailableModuleVersionRequest = {
@@ -453,7 +453,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableModules")
         )
         input_: capo_rtbfabric.types.list_available_modules_request.ListAvailableModulesRequest = {}
@@ -548,7 +548,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableModuleVersions")
         )
         input_: capo_rtbfabric.types.list_available_module_versions_request.ListAvailableModuleVersionsRequest = {
@@ -640,7 +640,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRequesterGateways")
         )
         input_: capo_rtbfabric.types.list_requester_gateways_request.ListRequesterGatewaysRequest = {}
@@ -722,7 +722,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResponderGateways")
         )
         input_: capo_rtbfabric.types.list_responder_gateways_request.ListResponderGatewaysRequest = {}
@@ -801,7 +801,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_rtbfabric.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -858,7 +858,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_rtbfabric.types.tag_resource_request.TagResourceRequest = {
@@ -916,7 +916,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_rtbfabric.types.untag_resource_request.UntagResourceRequest = {
@@ -990,7 +990,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLink")
         )
         input_: capo_rtbfabric.types.create_link_request.CreateLinkRequest = {
@@ -1058,7 +1058,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLink")
         )
         input_: capo_rtbfabric.types.get_link_request.GetLinkRequest = {
@@ -1336,7 +1336,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLink")
         )
         input_: capo_rtbfabric.types.delete_link_request.DeleteLinkRequest = {
@@ -1396,7 +1396,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinks")
         )
         input_: capo_rtbfabric.types.list_links_request.ListLinksRequest = {
@@ -1492,7 +1492,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptLink")
         )
         input_: capo_rtbfabric.types.accept_link_request.AcceptLinkRequest = {
@@ -1570,7 +1570,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLinkFlows")
         )
         input_: capo_rtbfabric.types.put_link_flows_request.PutLinkFlowsRequest = {
@@ -1634,7 +1634,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectLink")
         )
         input_: capo_rtbfabric.types.reject_link_request.RejectLinkRequest = {
@@ -1703,7 +1703,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLink")
         )
         input_: capo_rtbfabric.types.update_link_request.UpdateLinkRequest = {
@@ -1774,7 +1774,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLinkModuleFlow")
         )
         input_: capo_rtbfabric.types.update_link_module_flow_request.UpdateLinkModuleFlowRequest = {
@@ -1846,7 +1846,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLinkRoutingRule")
         )
         input_: capo_rtbfabric.types.create_link_routing_rule_request.CreateLinkRoutingRuleRequest = {
@@ -1915,7 +1915,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinkRoutingRule")
         )
         input_: capo_rtbfabric.types.get_link_routing_rule_request.GetLinkRoutingRuleRequest = {
@@ -2126,7 +2126,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLinkRoutingRule")
         )
         input_: capo_rtbfabric.types.update_link_routing_rule_request.UpdateLinkRoutingRuleRequest = {
@@ -2193,7 +2193,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLinkRoutingRule")
         )
         input_: capo_rtbfabric.types.delete_link_routing_rule_request.DeleteLinkRoutingRuleRequest = {
@@ -2256,7 +2256,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinkRoutingRules")
         )
         input_: capo_rtbfabric.types.list_link_routing_rules_request.ListLinkRoutingRulesRequest = {
@@ -2349,9 +2349,9 @@ class RTBFabricClient:
         ) -> dict[str, Any]:
             import capo_rtbfabric.types.get_update_response
 
-            return capo_rtbfabric.types.get_update_response.redact_sensitive(output)
+            return capo_rtbfabric.types.get_update_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetUpdate", redact_output=_redact_output),
         )
@@ -2420,7 +2420,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUpdates")
         )
         input_: capo_rtbfabric.types.list_updates_request.ListUpdatesRequest = {
@@ -2530,7 +2530,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRequesterGateway")
         )
         input_: capo_rtbfabric.types.create_requester_gateway_request.CreateRequesterGatewayRequest = {
@@ -2594,7 +2594,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequesterGateway")
         )
         input_: capo_rtbfabric.types.get_requester_gateway_request.GetRequesterGatewayRequest = {
@@ -2777,7 +2777,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRequesterGateway")
         )
         input_: capo_rtbfabric.types.delete_requester_gateway_request.DeleteRequesterGatewayRequest = {
@@ -2837,7 +2837,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {
@@ -2911,7 +2911,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOutboundExternalLink")
         )
         input_: capo_rtbfabric.types.create_outbound_external_link_request.CreateOutboundExternalLinkRequest = {
@@ -2978,7 +2978,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOutboundExternalLink")
         )
         input_: capo_rtbfabric.types.delete_outbound_external_link_request.DeleteOutboundExternalLinkRequest = {
@@ -3036,7 +3036,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOutboundExternalLink")
         )
         input_: capo_rtbfabric.types.get_outbound_external_link_request.GetOutboundExternalLinkRequest = {
@@ -3288,12 +3288,12 @@ class RTBFabricClient:
             import capo_rtbfabric.types.create_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.create_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.create_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateResponderGateway", redact_input=_redact_input),
         )
@@ -3377,11 +3377,13 @@ class RTBFabricClient:
         ) -> dict[str, Any]:
             import capo_rtbfabric.types.get_responder_gateway_response
 
-            return capo_rtbfabric.types.get_responder_gateway_response.redact_sensitive(
-                output
+            return (
+                capo_rtbfabric.types.get_responder_gateway_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResponderGateway", redact_output=_redact_output),
         )
@@ -3565,7 +3567,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResponderGateway")
         )
         input_: capo_rtbfabric.types.delete_responder_gateway_request.DeleteResponderGatewayRequest = {
@@ -3626,7 +3628,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCertificate")
         )
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
@@ -3689,7 +3691,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCertificate")
         )
         input_: capo_rtbfabric.types.disassociate_certificate_request.DisassociateCertificateRequest = {
@@ -3747,7 +3749,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificateAssociation")
         )
         input_: capo_rtbfabric.types.get_certificate_association_request.GetCertificateAssociationRequest = {
@@ -3951,7 +3953,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAssociations")
         )
         input_: capo_rtbfabric.types.list_certificate_associations_request.ListCertificateAssociationsRequest = {
@@ -4067,12 +4069,12 @@ class RTBFabricClient:
             import capo_rtbfabric.types.update_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.update_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.update_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateResponderGateway", redact_input=_redact_input),
         )
@@ -4157,7 +4159,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInboundExternalLink")
         )
         input_: capo_rtbfabric.types.create_inbound_external_link_request.CreateInboundExternalLinkRequest = {
@@ -4223,7 +4225,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInboundExternalLink")
         )
         input_: capo_rtbfabric.types.delete_inbound_external_link_request.DeleteInboundExternalLinkRequest = {
@@ -4281,7 +4283,7 @@ class RTBFabricClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInboundExternalLink")
         )
         input_: capo_rtbfabric.types.get_inbound_external_link_request.GetInboundExternalLinkRequest = {

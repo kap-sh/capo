@@ -17,7 +17,7 @@ class RespondActivityTaskCompletedInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RespondActivityTaskCompletedInput) -> dict:
+def _serialize_aws_json_1_0(value: RespondActivityTaskCompletedInput) -> dict:
     out: dict = {}
     out["taskToken"] = value["task_token"]
     if "result" in value:

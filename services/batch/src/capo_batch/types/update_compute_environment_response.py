@@ -16,7 +16,7 @@ class UpdateComputeEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateComputeEnvironmentResponse:
+def _deserialize_json(data: dict) -> UpdateComputeEnvironmentResponse:
     out: UpdateComputeEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeEnvironmentName") is not None:
         out["compute_environment_name"] = data["computeEnvironmentName"]

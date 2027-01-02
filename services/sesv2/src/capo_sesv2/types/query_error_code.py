@@ -9,5 +9,5 @@ QueryErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QueryErrorCode:
+def _deserialize_json(data: str) -> QueryErrorCode:
     return cast(QueryErrorCode, data)

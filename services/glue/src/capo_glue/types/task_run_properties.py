@@ -34,19 +34,19 @@ class TaskRunProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
+def _deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
     out: TaskRunProperties = {}  # type: ignore[typeddict-item]
     if data.get("TaskType") is not None:
         import capo_glue.types.task_type
 
-        out["task_type"] = capo_glue.types.task_type.deserialize_aws_json_1_1(
+        out["task_type"] = capo_glue.types.task_type._deserialize_aws_json_1_1(
             data["TaskType"]
         )
     if data.get("ImportLabelsTaskRunProperties") is not None:
         import capo_glue.types.import_labels_task_run_properties
 
         out["import_labels_task_run_properties"] = (
-            capo_glue.types.import_labels_task_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.import_labels_task_run_properties._deserialize_aws_json_1_1(
                 data["ImportLabelsTaskRunProperties"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
         import capo_glue.types.export_labels_task_run_properties
 
         out["export_labels_task_run_properties"] = (
-            capo_glue.types.export_labels_task_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.export_labels_task_run_properties._deserialize_aws_json_1_1(
                 data["ExportLabelsTaskRunProperties"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
         import capo_glue.types.labeling_set_generation_task_run_properties
 
         out["labeling_set_generation_task_run_properties"] = (
-            capo_glue.types.labeling_set_generation_task_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.labeling_set_generation_task_run_properties._deserialize_aws_json_1_1(
                 data["LabelingSetGenerationTaskRunProperties"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskRunProperties:
         import capo_glue.types.find_matches_task_run_properties
 
         out["find_matches_task_run_properties"] = (
-            capo_glue.types.find_matches_task_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.find_matches_task_run_properties._deserialize_aws_json_1_1(
                 data["FindMatchesTaskRunProperties"]
             )
         )

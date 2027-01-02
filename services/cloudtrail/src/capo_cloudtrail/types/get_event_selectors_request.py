@@ -14,7 +14,7 @@ class GetEventSelectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventSelectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventSelectorsRequest) -> dict:
     out: dict = {}
     out["TrailName"] = value["trail_name"]
     return out

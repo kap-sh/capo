@@ -33,7 +33,7 @@ class EnabledBaselineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledBaselineSummary:
+def _deserialize_json(data: dict) -> EnabledBaselineSummary:
     out: EnabledBaselineSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> EnabledBaselineSummary:
         import capo_controltower.types.enabled_baseline_drift_status_summary
 
         out["drift_status_summary"] = (
-            capo_controltower.types.enabled_baseline_drift_status_summary.deserialize_json(
+            capo_controltower.types.enabled_baseline_drift_status_summary._deserialize_json(
                 data["driftStatusSummary"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> EnabledBaselineSummary:
         import capo_controltower.types.enablement_status_summary
 
         out["status_summary"] = (
-            capo_controltower.types.enablement_status_summary.deserialize_json(
+            capo_controltower.types.enablement_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )

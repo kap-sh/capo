@@ -38,7 +38,7 @@ class TimestreamConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
     import capo_timestream_query.types.dimension_mapping_list
 
     out["DimensionMappings"] = (
-        capo_timestream_query.types.dimension_mapping_list.serialize_aws_json_1_0(
+        capo_timestream_query.types.dimension_mapping_list._serialize_aws_json_1_0(
             value["dimension_mappings"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
         import capo_timestream_query.types.multi_measure_mappings
 
         out["MultiMeasureMappings"] = (
-            capo_timestream_query.types.multi_measure_mappings.serialize_aws_json_1_0(
+            capo_timestream_query.types.multi_measure_mappings._serialize_aws_json_1_0(
                 value["multi_measure_mappings"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
         import capo_timestream_query.types.mixed_measure_mapping_list
 
         out["MixedMeasureMappings"] = (
-            capo_timestream_query.types.mixed_measure_mapping_list.serialize_aws_json_1_0(
+            capo_timestream_query.types.mixed_measure_mapping_list._serialize_aws_json_1_0(
                 value["mixed_measure_mappings"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: TimestreamConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimestreamConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> TimestreamConfiguration:
     out: TimestreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimestreamConfiguration:
         import capo_timestream_query.types.dimension_mapping_list
 
         out["dimension_mappings"] = (
-            capo_timestream_query.types.dimension_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.dimension_mapping_list._deserialize_aws_json_1_0(
                 data["DimensionMappings"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimestreamConfiguration:
         import capo_timestream_query.types.multi_measure_mappings
 
         out["multi_measure_mappings"] = (
-            capo_timestream_query.types.multi_measure_mappings.deserialize_aws_json_1_0(
+            capo_timestream_query.types.multi_measure_mappings._deserialize_aws_json_1_0(
                 data["MultiMeasureMappings"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimestreamConfiguration:
         import capo_timestream_query.types.mixed_measure_mapping_list
 
         out["mixed_measure_mappings"] = (
-            capo_timestream_query.types.mixed_measure_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.mixed_measure_mapping_list._deserialize_aws_json_1_0(
                 data["MixedMeasureMappings"]
             )
         )

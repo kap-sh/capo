@@ -6,9 +6,9 @@ AbortAction: TypeAlias = Literal["CANCEL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortAction) -> str:
+def _serialize_json(value: AbortAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AbortAction:
+def _deserialize_json(data: str) -> AbortAction:
     return cast(AbortAction, data)

@@ -16,7 +16,7 @@ class ListNamespacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
     out: ListNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
         import capo_redshift_serverless.types.namespace_list
 
         out["namespaces"] = (
-            capo_redshift_serverless.types.namespace_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.namespace_list._deserialize_aws_json_1_1(
                 data["namespaces"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
     return out
 
 
-def redact_sensitive(value: ListNamespacesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListNamespacesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "namespaces" in value:
         import capo_redshift_serverless.types.namespace_list
 
         out["namespaces"] = (
-            capo_redshift_serverless.types.namespace_list.redact_sensitive(
+            capo_redshift_serverless.types.namespace_list._redact_sensitive(
                 value["namespaces"]
             )
         )

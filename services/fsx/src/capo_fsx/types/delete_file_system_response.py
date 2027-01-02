@@ -30,7 +30,7 @@ class DeleteFileSystemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
     out: DeleteFileSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
         import capo_fsx.types.file_system_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.file_system_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
         import capo_fsx.types.delete_file_system_windows_response
 
         out["windows_response"] = (
-            capo_fsx.types.delete_file_system_windows_response.deserialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_windows_response._deserialize_aws_json_1_1(
                 data["WindowsResponse"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
         import capo_fsx.types.delete_file_system_lustre_response
 
         out["lustre_response"] = (
-            capo_fsx.types.delete_file_system_lustre_response.deserialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_lustre_response._deserialize_aws_json_1_1(
                 data["LustreResponse"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemResponse:
         import capo_fsx.types.delete_file_system_open_zfs_response
 
         out["open_zfs_response"] = (
-            capo_fsx.types.delete_file_system_open_zfs_response.deserialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_open_zfs_response._deserialize_aws_json_1_1(
                 data["OpenZFSResponse"]
             )
         )

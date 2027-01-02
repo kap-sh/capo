@@ -17,19 +17,19 @@ class FilterCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterCondition) -> dict:
+def _serialize_aws_json_1_0(value: FilterCondition) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.filterable_field
 
     out["Key"] = (
-        capo_partnercentral_selling.types.filterable_field.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.filterable_field._serialize_aws_json_1_0(
             value["key"]
         )
     )
     import capo_partnercentral_selling.types.filter_value
 
     out["Value"] = (
-        capo_partnercentral_selling.types.filter_value.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.filter_value._serialize_aws_json_1_0(
             value["value"]
         )
     )

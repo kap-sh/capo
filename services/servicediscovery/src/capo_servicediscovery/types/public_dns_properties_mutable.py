@@ -14,18 +14,18 @@ class PublicDnsPropertiesMutable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicDnsPropertiesMutable) -> dict:
+def _serialize_aws_json_1_1(value: PublicDnsPropertiesMutable) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.soa
 
-    out["SOA"] = capo_servicediscovery.types.soa.serialize_aws_json_1_1(value["soa"])
+    out["SOA"] = capo_servicediscovery.types.soa._serialize_aws_json_1_1(value["soa"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PublicDnsPropertiesMutable) -> dict:
+def _serialize_cbor(value: PublicDnsPropertiesMutable) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.soa
 
-    out["SOA"] = capo_servicediscovery.types.soa.serialize_cbor(value["soa"])
+    out["SOA"] = capo_servicediscovery.types.soa._serialize_cbor(value["soa"])
     return out

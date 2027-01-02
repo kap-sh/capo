@@ -14,7 +14,7 @@ class DeregisterOrganizationAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterOrganizationAdminAccountRequest) -> dict:
+def _serialize_json(value: DeregisterOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     if "admin_account_id" in value:
         out["adminAccountId"] = value["admin_account_id"]

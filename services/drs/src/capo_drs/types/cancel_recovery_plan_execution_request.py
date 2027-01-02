@@ -14,7 +14,7 @@ class CancelRecoveryPlanExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelRecoveryPlanExecutionRequest) -> dict:
+def _serialize_json(value: CancelRecoveryPlanExecutionRequest) -> dict:
     out: dict = {}
     out["recoveryPlanExecutionArn"] = value["recovery_plan_execution_arn"]
     return out

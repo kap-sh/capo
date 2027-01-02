@@ -49,7 +49,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Service:
+def _deserialize_aws_json_1_0(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
     if data.get("pipeline") is not None:
         import capo_proton.types.service_pipeline
 
-        out["pipeline"] = capo_proton.types.service_pipeline.deserialize_aws_json_1_0(
+        out["pipeline"] = capo_proton.types.service_pipeline._deserialize_aws_json_1_0(
             data["pipeline"]
         )
     if data.get("repositoryConnectionArn") is not None:
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
     return out
 
 
-def redact_sensitive(value: Service) -> dict[str, Any]:
+def _redact_sensitive(value: Service) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -127,7 +127,7 @@ def redact_sensitive(value: Service) -> dict[str, Any]:
     if "pipeline" in value:
         import capo_proton.types.service_pipeline
 
-        out["pipeline"] = capo_proton.types.service_pipeline.redact_sensitive(
+        out["pipeline"] = capo_proton.types.service_pipeline._redact_sensitive(
             value["pipeline"]
         )
     return out

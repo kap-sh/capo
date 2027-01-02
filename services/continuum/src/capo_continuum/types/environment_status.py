@@ -7,5 +7,5 @@ EnvironmentStatus: TypeAlias = Literal["ACTIVE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EnvironmentStatus:
+def _deserialize_json(data: str) -> EnvironmentStatus:
     return cast(EnvironmentStatus, data)

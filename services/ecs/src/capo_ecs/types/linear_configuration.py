@@ -17,7 +17,7 @@ class LinearConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LinearConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LinearConfiguration) -> dict:
     out: dict = {}
     if "step_percent" in value:
         out["stepPercent"] = (
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: LinearConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LinearConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LinearConfiguration:
     out: LinearConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("stepPercent") is not None:
         out["step_percent"] = float(data["stepPercent"])

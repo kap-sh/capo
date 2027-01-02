@@ -30,16 +30,16 @@ class CreateTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTaskInput) -> dict:
+def _serialize_json(value: CreateTaskInput) -> dict:
     out: dict = {}
     import capo_snow_device_management.types.target_list
 
-    out["targets"] = capo_snow_device_management.types.target_list.serialize_json(
+    out["targets"] = capo_snow_device_management.types.target_list._serialize_json(
         value["targets"]
     )
     import capo_snow_device_management.types.command
 
-    out["command"] = capo_snow_device_management.types.command.serialize_json(
+    out["command"] = capo_snow_device_management.types.command._serialize_json(
         value["command"]
     )
     if "description" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: CreateTaskInput) -> dict:
     if "tags" in value:
         import capo_snow_device_management.types.tag_map
 
-        out["tags"] = capo_snow_device_management.types.tag_map.serialize_json(
+        out["tags"] = capo_snow_device_management.types.tag_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:

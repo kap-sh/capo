@@ -11,5 +11,5 @@ ProgramManagementAccountDisplayNameList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProgramManagementAccountDisplayNameList) -> list:
+def _serialize_aws_json_1_0(value: ProgramManagementAccountDisplayNameList) -> list:
     return list(value)

@@ -9,12 +9,12 @@ SecurityKeysList: TypeAlias = list["capo_connect.types.security_key.SecurityKey"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityKeysList:
+def _deserialize_json(data: list) -> SecurityKeysList:
     import capo_connect.types.security_key
 
     out: SecurityKeysList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.security_key.deserialize_json(item))
+        out.append(capo_connect.types.security_key._deserialize_json(item))
     return out

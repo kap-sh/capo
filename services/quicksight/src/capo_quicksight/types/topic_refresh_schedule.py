@@ -30,14 +30,14 @@ class TopicRefreshSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRefreshSchedule) -> dict:
+def _serialize_json(value: TopicRefreshSchedule) -> dict:
     out: dict = {}
     out["IsEnabled"] = value["is_enabled"]
     out["BasedOnSpiceSchedule"] = value.get("based_on_spice_schedule", False)
     if "starting_at" in value:
         import capo_quicksight.types.timestamp
 
-        out["StartingAt"] = capo_quicksight.types.timestamp.serialize_json(
+        out["StartingAt"] = capo_quicksight.types.timestamp._serialize_json(
             value["starting_at"]
         )
     if "timezone" in value:
@@ -48,14 +48,14 @@ def serialize_json(value: TopicRefreshSchedule) -> dict:
         import capo_quicksight.types.topic_schedule_type
 
         out["TopicScheduleType"] = (
-            capo_quicksight.types.topic_schedule_type.serialize_json(
+            capo_quicksight.types.topic_schedule_type._serialize_json(
                 value["topic_schedule_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicRefreshSchedule:
+def _deserialize_json(data: dict) -> TopicRefreshSchedule:
     out: TopicRefreshSchedule = {}  # type: ignore[typeddict-item]
     if data.get("IsEnabled") is not None:
         out["is_enabled"] = data["IsEnabled"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TopicRefreshSchedule:
     if data.get("StartingAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["starting_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["starting_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["StartingAt"]
         )
     if data.get("Timezone") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> TopicRefreshSchedule:
         import capo_quicksight.types.topic_schedule_type
 
         out["topic_schedule_type"] = (
-            capo_quicksight.types.topic_schedule_type.deserialize_json(
+            capo_quicksight.types.topic_schedule_type._deserialize_json(
                 data["TopicScheduleType"]
             )
         )

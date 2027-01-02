@@ -11,13 +11,13 @@ ContextFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContextFilterList) -> list:
+def _serialize_cbor(value: ContextFilterList) -> list:
     import capo_partnercentral_revenue_measurement.types.context_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_revenue_measurement.types.context_filter.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.context_filter._serialize_cbor(
                 item
             )
         )

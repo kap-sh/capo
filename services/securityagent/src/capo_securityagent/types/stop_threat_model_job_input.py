@@ -11,7 +11,7 @@ class StopThreatModelJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopThreatModelJobInput) -> dict:
+def _serialize_json(value: StopThreatModelJobInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["threatModelJobId"] = value["threat_model_job_id"]

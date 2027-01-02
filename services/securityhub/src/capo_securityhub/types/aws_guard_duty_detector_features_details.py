@@ -16,7 +16,7 @@ class AwsGuardDutyDetectorFeaturesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorFeaturesDetails) -> dict:
+def _serialize_json(value: AwsGuardDutyDetectorFeaturesDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsGuardDutyDetectorFeaturesDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsGuardDutyDetectorFeaturesDetails:
+def _deserialize_json(data: dict) -> AwsGuardDutyDetectorFeaturesDetails:
     out: AwsGuardDutyDetectorFeaturesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -17,22 +17,24 @@ class PathMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathMatch) -> dict:
+def _serialize_json(value: PathMatch) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.path_match_type
 
-    out["match"] = capo_vpc_lattice.types.path_match_type.serialize_json(value["match"])
+    out["match"] = capo_vpc_lattice.types.path_match_type._serialize_json(
+        value["match"]
+    )
     if "case_sensitive" in value:
         out["caseSensitive"] = value["case_sensitive"]
     return out
 
 
-def deserialize_json(data: dict) -> PathMatch:
+def _deserialize_json(data: dict) -> PathMatch:
     out: PathMatch = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:
         import capo_vpc_lattice.types.path_match_type
 
-        out["match"] = capo_vpc_lattice.types.path_match_type.deserialize_json(
+        out["match"] = capo_vpc_lattice.types.path_match_type._deserialize_json(
             data["match"]
         )
     else:

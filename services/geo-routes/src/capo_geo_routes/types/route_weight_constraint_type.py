@@ -10,5 +10,5 @@ RouteWeightConstraintType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteWeightConstraintType:
+def _deserialize_json(data: str) -> RouteWeightConstraintType:
     return cast(RouteWeightConstraintType, data)

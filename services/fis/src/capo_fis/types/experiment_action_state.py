@@ -21,12 +21,12 @@ class ExperimentActionState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentActionState:
+def _deserialize_json(data: dict) -> ExperimentActionState:
     out: ExperimentActionState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_fis.types.experiment_action_status
 
-        out["status"] = capo_fis.types.experiment_action_status.deserialize_json(
+        out["status"] = capo_fis.types.experiment_action_status._deserialize_json(
             data["status"]
         )
     if data.get("reason") is not None:

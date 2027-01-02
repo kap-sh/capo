@@ -14,22 +14,22 @@ class DescribeClientPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClientPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClientPropertiesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.resource_id_list
 
-    out["ResourceIds"] = capo_workspaces.types.resource_id_list.serialize_aws_json_1_1(
+    out["ResourceIds"] = capo_workspaces.types.resource_id_list._serialize_aws_json_1_1(
         value["resource_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClientPropertiesRequest) -> dict:
+def _serialize_cbor(value: DescribeClientPropertiesRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.resource_id_list
 
-    out["ResourceIds"] = capo_workspaces.types.resource_id_list.serialize_cbor(
+    out["ResourceIds"] = capo_workspaces.types.resource_id_list._serialize_cbor(
         value["resource_ids"]
     )
     return out

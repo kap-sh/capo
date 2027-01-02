@@ -52,7 +52,7 @@ class UpdatePatchBaselineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
     out: dict = {}
     out["BaselineId"] = value["baseline_id"]
     if "name" in value:
@@ -60,26 +60,28 @@ def serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
     if "global_filters" in value:
         import capo_ssm.types.patch_filter_group
 
-        out["GlobalFilters"] = capo_ssm.types.patch_filter_group.serialize_aws_json_1_1(
-            value["global_filters"]
+        out["GlobalFilters"] = (
+            capo_ssm.types.patch_filter_group._serialize_aws_json_1_1(
+                value["global_filters"]
+            )
         )
     if "approval_rules" in value:
         import capo_ssm.types.patch_rule_group
 
-        out["ApprovalRules"] = capo_ssm.types.patch_rule_group.serialize_aws_json_1_1(
+        out["ApprovalRules"] = capo_ssm.types.patch_rule_group._serialize_aws_json_1_1(
             value["approval_rules"]
         )
     if "approved_patches" in value:
         import capo_ssm.types.patch_id_list
 
-        out["ApprovedPatches"] = capo_ssm.types.patch_id_list.serialize_aws_json_1_1(
+        out["ApprovedPatches"] = capo_ssm.types.patch_id_list._serialize_aws_json_1_1(
             value["approved_patches"]
         )
     if "approved_patches_compliance_level" in value:
         import capo_ssm.types.patch_compliance_level
 
         out["ApprovedPatchesComplianceLevel"] = (
-            capo_ssm.types.patch_compliance_level.serialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_level._serialize_aws_json_1_1(
                 value["approved_patches_compliance_level"]
             )
         )
@@ -90,14 +92,14 @@ def serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
     if "rejected_patches" in value:
         import capo_ssm.types.patch_id_list
 
-        out["RejectedPatches"] = capo_ssm.types.patch_id_list.serialize_aws_json_1_1(
+        out["RejectedPatches"] = capo_ssm.types.patch_id_list._serialize_aws_json_1_1(
             value["rejected_patches"]
         )
     if "rejected_patches_action" in value:
         import capo_ssm.types.patch_action
 
         out["RejectedPatchesAction"] = (
-            capo_ssm.types.patch_action.serialize_aws_json_1_1(
+            capo_ssm.types.patch_action._serialize_aws_json_1_1(
                 value["rejected_patches_action"]
             )
         )
@@ -106,14 +108,14 @@ def serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
     if "sources" in value:
         import capo_ssm.types.patch_source_list
 
-        out["Sources"] = capo_ssm.types.patch_source_list.serialize_aws_json_1_1(
+        out["Sources"] = capo_ssm.types.patch_source_list._serialize_aws_json_1_1(
             value["sources"]
         )
     if "available_security_updates_compliance_status" in value:
         import capo_ssm.types.patch_compliance_status
 
         out["AvailableSecurityUpdatesComplianceStatus"] = (
-            capo_ssm.types.patch_compliance_status.serialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_status._serialize_aws_json_1_1(
                 value["available_security_updates_compliance_status"]
             )
         )
@@ -122,12 +124,12 @@ def serialize_aws_json_1_1(value: UpdatePatchBaselineRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePatchBaselineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePatchBaselineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:
         import capo_ssm.types.patch_source_list
 
-        out["sources"] = capo_ssm.types.patch_source_list.redact_sensitive(
+        out["sources"] = capo_ssm.types.patch_source_list._redact_sensitive(
             value["sources"]
         )
     return out

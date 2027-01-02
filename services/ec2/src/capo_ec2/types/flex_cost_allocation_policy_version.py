@@ -54,7 +54,7 @@ class FlexCostAllocationPolicyVersion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
     out: FlexCostAllocationPolicyVersion = {}  # type: ignore[typeddict-item]
     child_fca_policy_id = el.find("fcaPolicyId")
     if child_fca_policy_id is not None:
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
         import capo_ec2.types.flex_cost_allocation_network_resource_type
 
         out["network_resource_type"] = (
-            capo_ec2.types.flex_cost_allocation_network_resource_type.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_network_resource_type._deserialize_ec2_query(
                 child_network_resource_type
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
         import capo_ec2.types.nat_flex_cost_allocation_policy_document
 
         out["nat_fca_policy_document"] = (
-            capo_ec2.types.nat_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.nat_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_nat_fca_policy_document
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
         import capo_ec2.types.instance_flex_cost_allocation_policy_document
 
         out["instance_fca_policy_document"] = (
-            capo_ec2.types.instance_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.instance_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_instance_fca_policy_document
             )
         )
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
         import capo_ec2.types.pcx_flex_cost_allocation_policy_document
 
         out["pcx_fca_policy_document"] = (
-            capo_ec2.types.pcx_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.pcx_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_pcx_fca_policy_document
             )
         )
@@ -110,14 +110,14 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
     if child_expected_effective_at is not None:
         import capo_ec2.types.date_time
 
-        out["expected_effective_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["expected_effective_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_expected_effective_at
         )
     child_created_at = el.find("createdAt")
     if child_created_at is not None:
         import capo_ec2.types.date_time
 
-        out["created_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["created_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_created_at
         )
     return out

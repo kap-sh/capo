@@ -64,14 +64,14 @@ class DBClusterSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshot:
+def _deserialize_query(el: Element) -> DBClusterSnapshot:
     out: DBClusterSnapshot = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")
     if child_availability_zones is not None:
         import capo_neptune.types.availability_zones
 
         out["availability_zones"] = (
-            capo_neptune.types.availability_zones.deserialize_query(
+            capo_neptune.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     if child_snapshot_create_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["snapshot_create_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     child_engine = el.find("Engine")
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     if child_cluster_create_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["cluster_create_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_master_username = el.find("MasterUsername")

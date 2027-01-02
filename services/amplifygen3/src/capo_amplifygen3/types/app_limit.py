@@ -20,7 +20,7 @@ class AppLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppLimit:
+def _deserialize_json(data: dict) -> AppLimit:
     out: AppLimit = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

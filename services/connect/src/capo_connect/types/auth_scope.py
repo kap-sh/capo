@@ -27,19 +27,19 @@ class AuthScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthScope) -> dict:
+def _serialize_json(value: AuthScope) -> dict:
     out: dict = {}
     if "security_profile_ids" in value:
         import capo_connect.types.security_profile_ids
 
         out["SecurityProfileIds"] = (
-            capo_connect.types.security_profile_ids.serialize_json(
+            capo_connect.types.security_profile_ids._serialize_json(
                 value["security_profile_ids"]
             )
         )
     import capo_connect.types.auth_code_entity_type
 
-    out["EntityType"] = capo_connect.types.auth_code_entity_type.serialize_json(
+    out["EntityType"] = capo_connect.types.auth_code_entity_type._serialize_json(
         value["entity_type"]
     )
     if "entity_id" in value:

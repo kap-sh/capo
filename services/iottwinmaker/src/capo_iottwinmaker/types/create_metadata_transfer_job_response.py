@@ -27,7 +27,7 @@ class CreateMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMetadataTransferJobResponse:
+def _deserialize_json(data: dict) -> CreateMetadataTransferJobResponse:
     out: CreateMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:
         out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CreateMetadataTransferJobResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CreateMetadataTransferJobResponse:
         import capo_iottwinmaker.types.metadata_transfer_job_status
 
         out["status"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_status.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_status._deserialize_json(
                 data["status"]
             )
         )

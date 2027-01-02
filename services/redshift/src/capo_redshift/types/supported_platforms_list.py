@@ -13,19 +13,19 @@ SupportedPlatformsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedPlatformsList:
+def _deserialize_query(el: Element) -> SupportedPlatformsList:
     import capo_redshift.types.supported_platform
 
     out: SupportedPlatformsList = []
     for child in el.findall("SupportedPlatform"):
-        out.append(capo_redshift.types.supported_platform.deserialize_query(child))
+        out.append(capo_redshift.types.supported_platform._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedPlatformsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedPlatformsList:
     import capo_redshift.types.supported_platform
 
     out: SupportedPlatformsList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.supported_platform.deserialize_query(child))
+        out.append(capo_redshift.types.supported_platform._deserialize_query(child))
     return out

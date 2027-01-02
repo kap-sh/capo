@@ -19,7 +19,7 @@ class CapacityTaskFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityTaskFailure:
+def _deserialize_json(data: dict) -> CapacityTaskFailure:
     out: CapacityTaskFailure = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         out["reason"] = data["Reason"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CapacityTaskFailure:
     if data.get("Type") is not None:
         import capo_outposts.types.capacity_task_failure_type
 
-        out["type"] = capo_outposts.types.capacity_task_failure_type.deserialize_json(
+        out["type"] = capo_outposts.types.capacity_task_failure_type._deserialize_json(
             data["Type"]
         )
     return out

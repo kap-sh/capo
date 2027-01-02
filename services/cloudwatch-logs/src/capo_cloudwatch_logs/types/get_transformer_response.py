@@ -24,7 +24,7 @@ class GetTransformerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTransformerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTransformerResponse:
     out: GetTransformerResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:
         out["log_group_identifier"] = data["logGroupIdentifier"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetTransformerResponse:
         import capo_cloudwatch_logs.types.processors
 
         out["transformer_config"] = (
-            capo_cloudwatch_logs.types.processors.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.processors._deserialize_aws_json_1_1(
                 data["transformerConfig"]
             )
         )

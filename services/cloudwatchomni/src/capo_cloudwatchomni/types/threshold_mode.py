@@ -10,9 +10,9 @@ ThresholdMode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThresholdMode) -> str:
+def _serialize_cbor(value: ThresholdMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ThresholdMode:
+def _deserialize_cbor(data: str) -> ThresholdMode:
     return cast(ThresholdMode, data)

@@ -27,7 +27,7 @@ class DynamoDBCatalogSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamoDBCatalogSource) -> dict:
+def _serialize_aws_json_1_1(value: DynamoDBCatalogSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: DynamoDBCatalogSource) -> dict:
         import capo_glue.types.ddbelt_catalog_additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.ddbelt_catalog_additional_options.serialize_aws_json_1_1(
+            capo_glue.types.ddbelt_catalog_additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamoDBCatalogSource:
+def _deserialize_aws_json_1_1(data: dict) -> DynamoDBCatalogSource:
     out: DynamoDBCatalogSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DynamoDBCatalogSource:
         import capo_glue.types.ddbelt_catalog_additional_options
 
         out["additional_options"] = (
-            capo_glue.types.ddbelt_catalog_additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.ddbelt_catalog_additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )

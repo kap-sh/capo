@@ -14,14 +14,14 @@ class HttpGatewayRoutePathRewrite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpGatewayRoutePathRewrite) -> dict:
+def _serialize_json(value: HttpGatewayRoutePathRewrite) -> dict:
     out: dict = {}
     if "exact" in value:
         out["exact"] = value["exact"]
     return out
 
 
-def deserialize_json(data: dict) -> HttpGatewayRoutePathRewrite:
+def _deserialize_json(data: dict) -> HttpGatewayRoutePathRewrite:
     out: HttpGatewayRoutePathRewrite = {}  # type: ignore[typeddict-item]
     if data.get("exact") is not None:
         out["exact"] = data["exact"]

@@ -16,27 +16,27 @@ class KernelCapabilities(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KernelCapabilities) -> dict:
+def _serialize_aws_json_1_1(value: KernelCapabilities) -> dict:
     out: dict = {}
     if "add" in value:
         import capo_ecs.types.string_list
 
-        out["add"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["add"])
+        out["add"] = capo_ecs.types.string_list._serialize_aws_json_1_1(value["add"])
     if "drop" in value:
         import capo_ecs.types.string_list
 
-        out["drop"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["drop"])
+        out["drop"] = capo_ecs.types.string_list._serialize_aws_json_1_1(value["drop"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KernelCapabilities:
+def _deserialize_aws_json_1_1(data: dict) -> KernelCapabilities:
     out: KernelCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("add") is not None:
         import capo_ecs.types.string_list
 
-        out["add"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(data["add"])
+        out["add"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(data["add"])
     if data.get("drop") is not None:
         import capo_ecs.types.string_list
 
-        out["drop"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(data["drop"])
+        out["drop"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(data["drop"])
     return out

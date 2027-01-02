@@ -14,12 +14,12 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation_runtime.types.event_bridge_configuration
 
     out["eventBridgeConfiguration"] = (
-        capo_bedrock_data_automation_runtime.types.event_bridge_configuration.serialize_aws_json_1_1(
+        capo_bedrock_data_automation_runtime.types.event_bridge_configuration._serialize_aws_json_1_1(
             value["event_bridge_configuration"]
         )
     )

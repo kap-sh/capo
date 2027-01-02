@@ -40,7 +40,7 @@ class UpdateServiceNetworkVpcAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationResponse:
+def _deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationResponse:
     out: UpdateServiceNetworkVpcAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationResponse:
         import capo_vpc_lattice.types.security_group_list
 
         out["security_group_ids"] = (
-            capo_vpc_lattice.types.security_group_list.deserialize_json(
+            capo_vpc_lattice.types.security_group_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationResponse:
     if data.get("dnsOptions") is not None:
         import capo_vpc_lattice.types.dns_options
 
-        out["dns_options"] = capo_vpc_lattice.types.dns_options.deserialize_json(
+        out["dns_options"] = capo_vpc_lattice.types.dns_options._deserialize_json(
             data["dnsOptions"]
         )
     return out

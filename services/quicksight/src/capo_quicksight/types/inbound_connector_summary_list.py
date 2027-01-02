@@ -11,7 +11,7 @@ InboundConnectorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InboundConnectorSummaryList:
+def _deserialize_json(data: list) -> InboundConnectorSummaryList:
     import capo_quicksight.types.inbound_connector_summary
 
     out: InboundConnectorSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InboundConnectorSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.inbound_connector_summary.deserialize_json(item)
+            capo_quicksight.types.inbound_connector_summary._deserialize_json(item)
         )
     return out

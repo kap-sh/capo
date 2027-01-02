@@ -34,7 +34,7 @@ class DiscoverInputSchemaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
+def _serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
         import capo_kinesis_analytics_v2.types.input_starting_position_configuration
 
         out["InputStartingPositionConfiguration"] = (
-            capo_kinesis_analytics_v2.types.input_starting_position_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.input_starting_position_configuration._serialize_aws_json_1_1(
                 value["input_starting_position_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
         import capo_kinesis_analytics_v2.types.s3_configuration
 
         out["S3Configuration"] = (
-            capo_kinesis_analytics_v2.types.s3_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_configuration._serialize_aws_json_1_1(
                 value["s3_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: DiscoverInputSchemaRequest) -> dict:
         import capo_kinesis_analytics_v2.types.input_processing_configuration
 
         out["InputProcessingConfiguration"] = (
-            capo_kinesis_analytics_v2.types.input_processing_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.input_processing_configuration._serialize_aws_json_1_1(
                 value["input_processing_configuration"]
             )
         )

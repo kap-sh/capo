@@ -23,7 +23,7 @@ class ReplicateInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicateInstanceRequest) -> dict:
+def _serialize_json(value: ReplicateInstanceRequest) -> dict:
     out: dict = {}
     out["ReplicaRegion"] = value["replica_region"]
     if "client_token" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: ReplicateInstanceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ReplicateInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ReplicateInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "replica_alias" in value:
         out["replica_alias"] = "*** Sensitive Data Redacted ***"

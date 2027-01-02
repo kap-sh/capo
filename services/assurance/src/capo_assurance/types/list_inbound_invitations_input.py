@@ -20,12 +20,12 @@ class ListInboundInvitationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListInboundInvitationsInput) -> dict:
+def _serialize_cbor(value: ListInboundInvitationsInput) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_assurance.types.invitation_status
 
-        out["status"] = capo_assurance.types.invitation_status.serialize_cbor(
+        out["status"] = capo_assurance.types.invitation_status._serialize_cbor(
             value["status"]
         )
     if "max_results" in value:

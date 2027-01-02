@@ -25,7 +25,7 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConflictException_:
+def _deserialize_json(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ConflictException_:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["retry_after"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["retryAfter"]
             )
         )
@@ -69,7 +69,7 @@ class ConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ConflictException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

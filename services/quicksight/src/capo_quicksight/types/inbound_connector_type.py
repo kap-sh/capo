@@ -7,9 +7,9 @@ InboundConnectorType: TypeAlias = Literal["QUICK_DESKTOP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnectorType) -> str:
+def _serialize_json(value: InboundConnectorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InboundConnectorType:
+def _deserialize_json(data: str) -> InboundConnectorType:
     return cast(InboundConnectorType, data)

@@ -11,12 +11,12 @@ EvaluatorMetricList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EvaluatorMetricList:
+def _deserialize_cbor(data: list) -> EvaluatorMetricList:
     import capo_cloudwatchomni.types.evaluator_metric
 
     out: EvaluatorMetricList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.evaluator_metric.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.evaluator_metric._deserialize_cbor(item))
     return out

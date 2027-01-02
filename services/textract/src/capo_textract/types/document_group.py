@@ -29,7 +29,7 @@ class DocumentGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
     out: DocumentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
         import capo_textract.types.split_document_list
 
         out["split_documents"] = (
-            capo_textract.types.split_document_list.deserialize_aws_json_1_1(
+            capo_textract.types.split_document_list._deserialize_aws_json_1_1(
                 data["SplitDocuments"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
         import capo_textract.types.detected_signature_list
 
         out["detected_signatures"] = (
-            capo_textract.types.detected_signature_list.deserialize_aws_json_1_1(
+            capo_textract.types.detected_signature_list._deserialize_aws_json_1_1(
                 data["DetectedSignatures"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
         import capo_textract.types.undetected_signature_list
 
         out["undetected_signatures"] = (
-            capo_textract.types.undetected_signature_list.deserialize_aws_json_1_1(
+            capo_textract.types.undetected_signature_list._deserialize_aws_json_1_1(
                 data["UndetectedSignatures"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentGroup:
+def _deserialize_cbor(data: dict) -> DocumentGroup:
     out: DocumentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> DocumentGroup:
         import capo_textract.types.split_document_list
 
         out["split_documents"] = (
-            capo_textract.types.split_document_list.deserialize_cbor(
+            capo_textract.types.split_document_list._deserialize_cbor(
                 data["SplitDocuments"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> DocumentGroup:
         import capo_textract.types.detected_signature_list
 
         out["detected_signatures"] = (
-            capo_textract.types.detected_signature_list.deserialize_cbor(
+            capo_textract.types.detected_signature_list._deserialize_cbor(
                 data["DetectedSignatures"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> DocumentGroup:
         import capo_textract.types.undetected_signature_list
 
         out["undetected_signatures"] = (
-            capo_textract.types.undetected_signature_list.deserialize_cbor(
+            capo_textract.types.undetected_signature_list._deserialize_cbor(
                 data["UndetectedSignatures"]
             )
         )

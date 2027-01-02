@@ -14,7 +14,7 @@ class ImageFrameInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageFrameInformation) -> dict:
+def _serialize_json(value: ImageFrameInformation) -> dict:
     out: dict = {}
     out["imageFrameId"] = value["image_frame_id"]
     return out

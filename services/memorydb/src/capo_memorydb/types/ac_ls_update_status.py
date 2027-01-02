@@ -14,7 +14,7 @@ class ACLsUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ACLsUpdateStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ACLsUpdateStatus:
     out: ACLsUpdateStatus = {}  # type: ignore[typeddict-item]
     if data.get("ACLToApply") is not None:
         out["acl_to_apply"] = data["ACLToApply"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ACLsUpdateStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ACLsUpdateStatus:
+def _deserialize_cbor(data: dict) -> ACLsUpdateStatus:
     out: ACLsUpdateStatus = {}  # type: ignore[typeddict-item]
     if data.get("ACLToApply") is not None:
         out["acl_to_apply"] = data["ACLToApply"]

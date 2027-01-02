@@ -10,6 +10,6 @@ class DetachLoadBalancerTargetGroupsResultType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetachLoadBalancerTargetGroupsResultType:
+def _deserialize_query(el: Element) -> DetachLoadBalancerTargetGroupsResultType:
     out: DetachLoadBalancerTargetGroupsResultType = {}  # type: ignore[typeddict-item]
     return out

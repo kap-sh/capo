@@ -24,7 +24,7 @@ class JWTOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JWTOptionsOutput:
+def _deserialize_json(data: dict) -> JWTOptionsOutput:
     out: JWTOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

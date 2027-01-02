@@ -39,7 +39,7 @@ SyncResourceFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncResourceFilter) -> dict:
+def _serialize_json(value: SyncResourceFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyncResourceFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -37,14 +37,14 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Parameter:
+def _deserialize_aws_json_1_1(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_ssm.types.parameter_type
 
-        out["type"] = capo_ssm.types.parameter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm.types.parameter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Value") is not None:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Parameter:
     if data.get("LastModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedDate"]
         )
     if data.get("ARN") is not None:
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Parameter:
     return out
 
 
-def redact_sensitive(value: Parameter) -> dict[str, Any]:
+def _redact_sensitive(value: Parameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

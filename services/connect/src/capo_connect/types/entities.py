@@ -9,5 +9,5 @@ Entities: TypeAlias = list["capo_connect.types.entity.Entity"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Entities) -> list:
+def _serialize_json(value: Entities) -> list:
     return list(value)

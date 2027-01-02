@@ -24,13 +24,13 @@ class ContactListDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactListDestination) -> dict:
+def _serialize_json(value: ContactListDestination) -> dict:
     out: dict = {}
     out["ContactListName"] = value["contact_list_name"]
     import capo_sesv2.types.contact_list_import_action
 
     out["ContactListImportAction"] = (
-        capo_sesv2.types.contact_list_import_action.serialize_json(
+        capo_sesv2.types.contact_list_import_action._serialize_json(
             value["contact_list_import_action"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: ContactListDestination) -> dict:
         import capo_sesv2.types.email_address_validation
 
         out["EmailAddressValidation"] = (
-            capo_sesv2.types.email_address_validation.serialize_json(
+            capo_sesv2.types.email_address_validation._serialize_json(
                 value["email_address_validation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContactListDestination:
+def _deserialize_json(data: dict) -> ContactListDestination:
     out: ContactListDestination = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:
         out["contact_list_name"] = data["ContactListName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ContactListDestination:
         import capo_sesv2.types.contact_list_import_action
 
         out["contact_list_import_action"] = (
-            capo_sesv2.types.contact_list_import_action.deserialize_json(
+            capo_sesv2.types.contact_list_import_action._deserialize_json(
                 data["ContactListImportAction"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ContactListDestination:
         import capo_sesv2.types.email_address_validation
 
         out["email_address_validation"] = (
-            capo_sesv2.types.email_address_validation.deserialize_json(
+            capo_sesv2.types.email_address_validation._deserialize_json(
                 data["EmailAddressValidation"]
             )
         )

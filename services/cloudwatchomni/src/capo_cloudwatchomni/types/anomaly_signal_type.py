@@ -11,9 +11,9 @@ AnomalySignalType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnomalySignalType) -> str:
+def _serialize_cbor(value: AnomalySignalType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AnomalySignalType:
+def _deserialize_cbor(data: str) -> AnomalySignalType:
     return cast(AnomalySignalType, data)

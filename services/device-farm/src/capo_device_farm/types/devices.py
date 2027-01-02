@@ -9,12 +9,12 @@ Devices: TypeAlias = list["capo_device_farm.types.device.Device"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Devices:
+def _deserialize_aws_json_1_1(data: list) -> Devices:
     import capo_device_farm.types.device
 
     out: Devices = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.device.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.device._deserialize_aws_json_1_1(item))
     return out

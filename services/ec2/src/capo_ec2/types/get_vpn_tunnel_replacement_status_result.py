@@ -37,7 +37,7 @@ class GetVpnTunnelReplacementStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetVpnTunnelReplacementStatusResult:
+def _deserialize_ec2_query(el: Element) -> GetVpnTunnelReplacementStatusResult:
     out: GetVpnTunnelReplacementStatusResult = {}  # type: ignore[typeddict-item]
     child_vpn_connection_id = el.find("vpnConnectionId")
     if child_vpn_connection_id is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> GetVpnTunnelReplacementStatusResult:
         import capo_ec2.types.maintenance_details
 
         out["maintenance_details"] = (
-            capo_ec2.types.maintenance_details.deserialize_ec2_query(
+            capo_ec2.types.maintenance_details._deserialize_ec2_query(
                 child_maintenance_details
             )
         )

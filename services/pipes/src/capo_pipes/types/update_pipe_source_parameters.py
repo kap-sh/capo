@@ -49,19 +49,19 @@ class UpdatePipeSourceParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceParameters) -> dict:
     out: dict = {}
     if "filter_criteria" in value:
         import capo_pipes.types.filter_criteria
 
-        out["FilterCriteria"] = capo_pipes.types.filter_criteria.serialize_json(
+        out["FilterCriteria"] = capo_pipes.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     if "kinesis_stream_parameters" in value:
         import capo_pipes.types.update_pipe_source_kinesis_stream_parameters
 
         out["KinesisStreamParameters"] = (
-            capo_pipes.types.update_pipe_source_kinesis_stream_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_kinesis_stream_parameters._serialize_json(
                 value["kinesis_stream_parameters"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_dynamo_db_stream_parameters
 
         out["DynamoDBStreamParameters"] = (
-            capo_pipes.types.update_pipe_source_dynamo_db_stream_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_dynamo_db_stream_parameters._serialize_json(
                 value["dynamo_db_stream_parameters"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_sqs_queue_parameters
 
         out["SqsQueueParameters"] = (
-            capo_pipes.types.update_pipe_source_sqs_queue_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_sqs_queue_parameters._serialize_json(
                 value["sqs_queue_parameters"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_active_mq_broker_parameters
 
         out["ActiveMQBrokerParameters"] = (
-            capo_pipes.types.update_pipe_source_active_mq_broker_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_active_mq_broker_parameters._serialize_json(
                 value["active_mq_broker_parameters"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_rabbit_mq_broker_parameters
 
         out["RabbitMQBrokerParameters"] = (
-            capo_pipes.types.update_pipe_source_rabbit_mq_broker_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_rabbit_mq_broker_parameters._serialize_json(
                 value["rabbit_mq_broker_parameters"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_managed_streaming_kafka_parameters
 
         out["ManagedStreamingKafkaParameters"] = (
-            capo_pipes.types.update_pipe_source_managed_streaming_kafka_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_managed_streaming_kafka_parameters._serialize_json(
                 value["managed_streaming_kafka_parameters"]
             )
         )
@@ -109,26 +109,26 @@ def serialize_json(value: UpdatePipeSourceParameters) -> dict:
         import capo_pipes.types.update_pipe_source_self_managed_kafka_parameters
 
         out["SelfManagedKafkaParameters"] = (
-            capo_pipes.types.update_pipe_source_self_managed_kafka_parameters.serialize_json(
+            capo_pipes.types.update_pipe_source_self_managed_kafka_parameters._serialize_json(
                 value["self_managed_kafka_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePipeSourceParameters) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePipeSourceParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_criteria" in value:
         import capo_pipes.types.filter_criteria
 
-        out["filter_criteria"] = capo_pipes.types.filter_criteria.redact_sensitive(
+        out["filter_criteria"] = capo_pipes.types.filter_criteria._redact_sensitive(
             value["filter_criteria"]
         )
     if "self_managed_kafka_parameters" in value:
         import capo_pipes.types.update_pipe_source_self_managed_kafka_parameters
 
         out["self_managed_kafka_parameters"] = (
-            capo_pipes.types.update_pipe_source_self_managed_kafka_parameters.redact_sensitive(
+            capo_pipes.types.update_pipe_source_self_managed_kafka_parameters._redact_sensitive(
                 value["self_managed_kafka_parameters"]
             )
         )

@@ -10,9 +10,9 @@ AvcIntraFramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraFramerateControl) -> str:
+def _serialize_json(value: AvcIntraFramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraFramerateControl:
+def _deserialize_json(data: str) -> AvcIntraFramerateControl:
     return cast(AvcIntraFramerateControl, data)

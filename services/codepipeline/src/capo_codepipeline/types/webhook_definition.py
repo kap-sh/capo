@@ -35,34 +35,34 @@ class WebhookDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebhookDefinition) -> dict:
+def _serialize_aws_json_1_1(value: WebhookDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["targetPipeline"] = value["target_pipeline"]
     out["targetAction"] = value["target_action"]
     import capo_codepipeline.types.webhook_filters
 
-    out["filters"] = capo_codepipeline.types.webhook_filters.serialize_aws_json_1_1(
+    out["filters"] = capo_codepipeline.types.webhook_filters._serialize_aws_json_1_1(
         value["filters"]
     )
     import capo_codepipeline.types.webhook_authentication_type
 
     out["authentication"] = (
-        capo_codepipeline.types.webhook_authentication_type.serialize_aws_json_1_1(
+        capo_codepipeline.types.webhook_authentication_type._serialize_aws_json_1_1(
             value["authentication"]
         )
     )
     import capo_codepipeline.types.webhook_auth_configuration
 
     out["authenticationConfiguration"] = (
-        capo_codepipeline.types.webhook_auth_configuration.serialize_aws_json_1_1(
+        capo_codepipeline.types.webhook_auth_configuration._serialize_aws_json_1_1(
             value["authentication_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
     out: WebhookDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
         import capo_codepipeline.types.webhook_filters
 
         out["filters"] = (
-            capo_codepipeline.types.webhook_filters.deserialize_aws_json_1_1(
+            capo_codepipeline.types.webhook_filters._deserialize_aws_json_1_1(
                 data["filters"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
         import capo_codepipeline.types.webhook_authentication_type
 
         out["authentication"] = (
-            capo_codepipeline.types.webhook_authentication_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.webhook_authentication_type._deserialize_aws_json_1_1(
                 data["authentication"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
         import capo_codepipeline.types.webhook_auth_configuration
 
         out["authentication_configuration"] = (
-            capo_codepipeline.types.webhook_auth_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.webhook_auth_configuration._deserialize_aws_json_1_1(
                 data["authenticationConfiguration"]
             )
         )
@@ -117,34 +117,34 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookDefinition) -> dict:
+def _serialize_cbor(value: WebhookDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["targetPipeline"] = value["target_pipeline"]
     out["targetAction"] = value["target_action"]
     import capo_codepipeline.types.webhook_filters
 
-    out["filters"] = capo_codepipeline.types.webhook_filters.serialize_cbor(
+    out["filters"] = capo_codepipeline.types.webhook_filters._serialize_cbor(
         value["filters"]
     )
     import capo_codepipeline.types.webhook_authentication_type
 
     out["authentication"] = (
-        capo_codepipeline.types.webhook_authentication_type.serialize_cbor(
+        capo_codepipeline.types.webhook_authentication_type._serialize_cbor(
             value["authentication"]
         )
     )
     import capo_codepipeline.types.webhook_auth_configuration
 
     out["authenticationConfiguration"] = (
-        capo_codepipeline.types.webhook_auth_configuration.serialize_cbor(
+        capo_codepipeline.types.webhook_auth_configuration._serialize_cbor(
             value["authentication_configuration"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookDefinition:
+def _deserialize_cbor(data: dict) -> WebhookDefinition:
     out: WebhookDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> WebhookDefinition:
     if data.get("filters") is not None:
         import capo_codepipeline.types.webhook_filters
 
-        out["filters"] = capo_codepipeline.types.webhook_filters.deserialize_cbor(
+        out["filters"] = capo_codepipeline.types.webhook_filters._deserialize_cbor(
             data["filters"]
         )
     else:
@@ -170,7 +170,7 @@ def deserialize_cbor(data: dict) -> WebhookDefinition:
         import capo_codepipeline.types.webhook_authentication_type
 
         out["authentication"] = (
-            capo_codepipeline.types.webhook_authentication_type.deserialize_cbor(
+            capo_codepipeline.types.webhook_authentication_type._deserialize_cbor(
                 data["authentication"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_cbor(data: dict) -> WebhookDefinition:
         import capo_codepipeline.types.webhook_auth_configuration
 
         out["authentication_configuration"] = (
-            capo_codepipeline.types.webhook_auth_configuration.deserialize_cbor(
+            capo_codepipeline.types.webhook_auth_configuration._deserialize_cbor(
                 data["authenticationConfiguration"]
             )
         )

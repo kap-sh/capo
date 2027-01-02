@@ -23,14 +23,14 @@ class PutConfigurationSetTrackingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetTrackingOptionsRequest) -> dict:
     out: dict = {}
     if "custom_redirect_domain" in value:
         out["CustomRedirectDomain"] = value["custom_redirect_domain"]
     if "https_policy" in value:
         import capo_sesv2.types.https_policy
 
-        out["HttpsPolicy"] = capo_sesv2.types.https_policy.serialize_json(
+        out["HttpsPolicy"] = capo_sesv2.types.https_policy._serialize_json(
             value["https_policy"]
         )
     return out

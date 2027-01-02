@@ -49,21 +49,21 @@ class CreateScheduledQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["QueryString"] = value["query_string"]
     import capo_timestream_query.types.schedule_configuration
 
     out["ScheduleConfiguration"] = (
-        capo_timestream_query.types.schedule_configuration.serialize_aws_json_1_0(
+        capo_timestream_query.types.schedule_configuration._serialize_aws_json_1_0(
             value["schedule_configuration"]
         )
     )
     import capo_timestream_query.types.notification_configuration
 
     out["NotificationConfiguration"] = (
-        capo_timestream_query.types.notification_configuration.serialize_aws_json_1_0(
+        capo_timestream_query.types.notification_configuration._serialize_aws_json_1_0(
             value["notification_configuration"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
         import capo_timestream_query.types.target_configuration
 
         out["TargetConfiguration"] = (
-            capo_timestream_query.types.target_configuration.serialize_aws_json_1_0(
+            capo_timestream_query.types.target_configuration._serialize_aws_json_1_0(
                 value["target_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
     if "tags" in value:
         import capo_timestream_query.types.tag_list
 
-        out["Tags"] = capo_timestream_query.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_timestream_query.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "kms_key_id" in value:
@@ -89,14 +89,14 @@ def serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
     import capo_timestream_query.types.error_report_configuration
 
     out["ErrorReportConfiguration"] = (
-        capo_timestream_query.types.error_report_configuration.serialize_aws_json_1_0(
+        capo_timestream_query.types.error_report_configuration._serialize_aws_json_1_0(
             value["error_report_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateScheduledQueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateScheduledQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

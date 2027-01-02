@@ -18,6 +18,6 @@ class GetIntegrationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationsRequest) -> dict:
+def _serialize_json(value: GetIntegrationsRequest) -> dict:
     out: dict = {}
     return out

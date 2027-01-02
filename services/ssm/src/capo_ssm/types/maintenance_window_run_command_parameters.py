@@ -49,7 +49,7 @@ class MaintenanceWindowRunCommandParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict:
+def _serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict:
     out: dict = {}
     if "comment" in value:
         out["Comment"] = value["comment"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict
         import capo_ssm.types.cloud_watch_output_config
 
         out["CloudWatchOutputConfig"] = (
-            capo_ssm.types.cloud_watch_output_config.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._serialize_aws_json_1_1(
                 value["cloud_watch_output_config"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict
         import capo_ssm.types.document_hash_type
 
         out["DocumentHashType"] = (
-            capo_ssm.types.document_hash_type.serialize_aws_json_1_1(
+            capo_ssm.types.document_hash_type._serialize_aws_json_1_1(
                 value["document_hash_type"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict
         import capo_ssm.types.notification_config
 
         out["NotificationConfig"] = (
-            capo_ssm.types.notification_config.serialize_aws_json_1_1(
+            capo_ssm.types.notification_config._serialize_aws_json_1_1(
                 value["notification_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict
     if "parameters" in value:
         import capo_ssm.types.parameters
 
-        out["Parameters"] = capo_ssm.types.parameters.serialize_aws_json_1_1(
+        out["Parameters"] = capo_ssm.types.parameters._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "service_role_arn" in value:
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowRunCommandParameters) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameters:
     out: MaintenanceWindowRunCommandParameters = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:
         out["comment"] = data["Comment"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameter
         import capo_ssm.types.cloud_watch_output_config
 
         out["cloud_watch_output_config"] = (
-            capo_ssm.types.cloud_watch_output_config.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._deserialize_aws_json_1_1(
                 data["CloudWatchOutputConfig"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameter
         import capo_ssm.types.document_hash_type
 
         out["document_hash_type"] = (
-            capo_ssm.types.document_hash_type.deserialize_aws_json_1_1(
+            capo_ssm.types.document_hash_type._deserialize_aws_json_1_1(
                 data["DocumentHashType"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameter
         import capo_ssm.types.notification_config
 
         out["notification_config"] = (
-            capo_ssm.types.notification_config.deserialize_aws_json_1_1(
+            capo_ssm.types.notification_config._deserialize_aws_json_1_1(
                 data["NotificationConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameter
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameters
 
-        out["parameters"] = capo_ssm.types.parameters.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameters._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("ServiceRoleArn") is not None:
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowRunCommandParameter
     return out
 
 
-def redact_sensitive(value: MaintenanceWindowRunCommandParameters) -> dict[str, Any]:
+def _redact_sensitive(value: MaintenanceWindowRunCommandParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

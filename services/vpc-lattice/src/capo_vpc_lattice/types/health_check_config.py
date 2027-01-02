@@ -53,7 +53,7 @@ class HealthCheckConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthCheckConfig) -> dict:
+def _serialize_json(value: HealthCheckConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -76,11 +76,13 @@ def serialize_json(value: HealthCheckConfig) -> dict:
     if "matcher" in value:
         import capo_vpc_lattice.types.matcher
 
-        out["matcher"] = capo_vpc_lattice.types.matcher.serialize_json(value["matcher"])
+        out["matcher"] = capo_vpc_lattice.types.matcher._serialize_json(
+            value["matcher"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> HealthCheckConfig:
+def _deserialize_json(data: dict) -> HealthCheckConfig:
     out: HealthCheckConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -103,7 +105,7 @@ def deserialize_json(data: dict) -> HealthCheckConfig:
     if data.get("matcher") is not None:
         import capo_vpc_lattice.types.matcher
 
-        out["matcher"] = capo_vpc_lattice.types.matcher.deserialize_json(
+        out["matcher"] = capo_vpc_lattice.types.matcher._deserialize_json(
             data["matcher"]
         )
     return out

@@ -17,14 +17,14 @@ class AssociateContractRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateContractRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateContractRequest) -> dict:
     out: dict = {}
     out["contractArn"] = value["contract_arn"]
     out["contractDocumentId"] = value["contract_document_id"]
     return out
 
 
-def redact_sensitive(value: AssociateContractRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateContractRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contract_document_id" in value:
         out["contract_document_id"] = "*** Sensitive Data Redacted ***"

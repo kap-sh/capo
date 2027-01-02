@@ -41,7 +41,7 @@ Validation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Validation) -> dict:
+def _serialize_json(value: Validation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Validation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -50,7 +50,7 @@ def serialize_json(value: Validation) -> dict:
         import capo_bedrock_agentcore_control.types.string_validation
 
         return {
-            "stringValidation": capo_bedrock_agentcore_control.types.string_validation.serialize_json(
+            "stringValidation": capo_bedrock_agentcore_control.types.string_validation._serialize_json(
                 value["stringValidation"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_json(value: Validation) -> dict:
         import capo_bedrock_agentcore_control.types.string_list_validation
 
         return {
-            "stringListValidation": capo_bedrock_agentcore_control.types.string_list_validation.serialize_json(
+            "stringListValidation": capo_bedrock_agentcore_control.types.string_list_validation._serialize_json(
                 value["stringListValidation"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: Validation) -> dict:
         import capo_bedrock_agentcore_control.types.number_validation
 
         return {
-            "numberValidation": capo_bedrock_agentcore_control.types.number_validation.serialize_json(
+            "numberValidation": capo_bedrock_agentcore_control.types.number_validation._serialize_json(
                 value["numberValidation"]
             )
         }
@@ -74,12 +74,12 @@ def serialize_json(value: Validation) -> dict:
         raise SerializationError("Validation: no variant present")
 
 
-def deserialize_json(data: dict) -> Validation:
+def _deserialize_json(data: dict) -> Validation:
     if data.get("stringValidation") is not None:
         import capo_bedrock_agentcore_control.types.string_validation
 
         return {
-            "stringValidation": capo_bedrock_agentcore_control.types.string_validation.deserialize_json(
+            "stringValidation": capo_bedrock_agentcore_control.types.string_validation._deserialize_json(
                 data["stringValidation"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Validation:
         import capo_bedrock_agentcore_control.types.string_list_validation
 
         return {
-            "stringListValidation": capo_bedrock_agentcore_control.types.string_list_validation.deserialize_json(
+            "stringListValidation": capo_bedrock_agentcore_control.types.string_list_validation._deserialize_json(
                 data["stringListValidation"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> Validation:
         import capo_bedrock_agentcore_control.types.number_validation
 
         return {
-            "numberValidation": capo_bedrock_agentcore_control.types.number_validation.deserialize_json(
+            "numberValidation": capo_bedrock_agentcore_control.types.number_validation._deserialize_json(
                 data["numberValidation"]
             )
         }

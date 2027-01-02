@@ -11,9 +11,9 @@ GoalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoalStatus) -> str:
+def _serialize_json(value: GoalStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GoalStatus:
+def _deserialize_json(data: str) -> GoalStatus:
     return cast(GoalStatus, data)

@@ -17,23 +17,23 @@ class UpdateBudgetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBudgetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBudgetRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     import capo_budgets.types.budget
 
-    out["NewBudget"] = capo_budgets.types.budget.serialize_aws_json_1_1(
+    out["NewBudget"] = capo_budgets.types.budget._serialize_aws_json_1_1(
         value["new_budget"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_budget" in value:
         import capo_budgets.types.budget
 
-        out["new_budget"] = capo_budgets.types.budget.redact_sensitive(
+        out["new_budget"] = capo_budgets.types.budget._redact_sensitive(
             value["new_budget"]
         )
     return out

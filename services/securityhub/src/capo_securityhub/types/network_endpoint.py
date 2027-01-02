@@ -36,7 +36,7 @@ class NetworkEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkEndpoint) -> dict:
+def _serialize_json(value: NetworkEndpoint) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -49,27 +49,27 @@ def serialize_json(value: NetworkEndpoint) -> dict:
     if "location" in value:
         import capo_securityhub.types.network_geo_location
 
-        out["Location"] = capo_securityhub.types.network_geo_location.serialize_json(
+        out["Location"] = capo_securityhub.types.network_geo_location._serialize_json(
             value["location"]
         )
     if "autonomous_system" in value:
         import capo_securityhub.types.network_autonomous_system
 
         out["AutonomousSystem"] = (
-            capo_securityhub.types.network_autonomous_system.serialize_json(
+            capo_securityhub.types.network_autonomous_system._serialize_json(
                 value["autonomous_system"]
             )
         )
     if "connection" in value:
         import capo_securityhub.types.network_connection
 
-        out["Connection"] = capo_securityhub.types.network_connection.serialize_json(
+        out["Connection"] = capo_securityhub.types.network_connection._serialize_json(
             value["connection"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkEndpoint:
+def _deserialize_json(data: dict) -> NetworkEndpoint:
     out: NetworkEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -82,21 +82,21 @@ def deserialize_json(data: dict) -> NetworkEndpoint:
     if data.get("Location") is not None:
         import capo_securityhub.types.network_geo_location
 
-        out["location"] = capo_securityhub.types.network_geo_location.deserialize_json(
+        out["location"] = capo_securityhub.types.network_geo_location._deserialize_json(
             data["Location"]
         )
     if data.get("AutonomousSystem") is not None:
         import capo_securityhub.types.network_autonomous_system
 
         out["autonomous_system"] = (
-            capo_securityhub.types.network_autonomous_system.deserialize_json(
+            capo_securityhub.types.network_autonomous_system._deserialize_json(
                 data["AutonomousSystem"]
             )
         )
     if data.get("Connection") is not None:
         import capo_securityhub.types.network_connection
 
-        out["connection"] = capo_securityhub.types.network_connection.deserialize_json(
+        out["connection"] = capo_securityhub.types.network_connection._deserialize_json(
             data["Connection"]
         )
     return out

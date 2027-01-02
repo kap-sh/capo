@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_cloudwatchomni.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_cloudwatchomni.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_cloudwatchomni.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_cloudwatchomni.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudwatchomni.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_cloudwatchomni.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatchomni.types.get_context_graph_output.GetContextGraphOutput:
     out: capo_cloudwatchomni.types.get_context_graph_output.GetContextGraphOutput = (
-        capo_cloudwatchomni.types.get_context_graph_output.deserialize_cbor(
+        capo_cloudwatchomni.types.get_context_graph_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatchomni.types.get_context_graph_output.GetContextGraphOutput:
     out: capo_cloudwatchomni.types.get_context_graph_output.GetContextGraphOutput = (
-        capo_cloudwatchomni.types.get_context_graph_output.deserialize_cbor(
+        capo_cloudwatchomni.types.get_context_graph_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatchomni.types.get_context_graph_input.serialize_cbor(input_)
+        capo_cloudwatchomni.types.get_context_graph_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

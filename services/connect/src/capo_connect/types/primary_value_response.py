@@ -20,7 +20,7 @@ class PrimaryValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrimaryValueResponse:
+def _deserialize_json(data: dict) -> PrimaryValueResponse:
     out: PrimaryValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]

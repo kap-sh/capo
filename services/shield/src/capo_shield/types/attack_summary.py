@@ -26,7 +26,7 @@ class AttackSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttackSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AttackSummary:
     out: AttackSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
         out["attack_id"] = data["AttackId"]
@@ -35,20 +35,22 @@ def deserialize_aws_json_1_1(data: dict) -> AttackSummary:
     if data.get("StartTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["start_time"] = capo_shield.types.attack_timestamp.deserialize_aws_json_1_1(
-            data["StartTime"]
+        out["start_time"] = (
+            capo_shield.types.attack_timestamp._deserialize_aws_json_1_1(
+                data["StartTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["end_time"] = capo_shield.types.attack_timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_shield.types.attack_timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("AttackVectors") is not None:
         import capo_shield.types.attack_vector_description_list
 
         out["attack_vectors"] = (
-            capo_shield.types.attack_vector_description_list.deserialize_aws_json_1_1(
+            capo_shield.types.attack_vector_description_list._deserialize_aws_json_1_1(
                 data["AttackVectors"]
             )
         )
@@ -56,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttackSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttackSummary:
+def _deserialize_cbor(data: dict) -> AttackSummary:
     out: AttackSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
         out["attack_id"] = data["AttackId"]
@@ -65,20 +67,20 @@ def deserialize_cbor(data: dict) -> AttackSummary:
     if data.get("StartTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["start_time"] = capo_shield.types.attack_timestamp.deserialize_cbor(
+        out["start_time"] = capo_shield.types.attack_timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["end_time"] = capo_shield.types.attack_timestamp.deserialize_cbor(
+        out["end_time"] = capo_shield.types.attack_timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("AttackVectors") is not None:
         import capo_shield.types.attack_vector_description_list
 
         out["attack_vectors"] = (
-            capo_shield.types.attack_vector_description_list.deserialize_cbor(
+            capo_shield.types.attack_vector_description_list._deserialize_cbor(
                 data["AttackVectors"]
             )
         )

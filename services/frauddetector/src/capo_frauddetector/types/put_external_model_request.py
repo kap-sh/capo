@@ -38,40 +38,40 @@ class PutExternalModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutExternalModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutExternalModelRequest) -> dict:
     out: dict = {}
     out["modelEndpoint"] = value["model_endpoint"]
     import capo_frauddetector.types.model_source
 
-    out["modelSource"] = capo_frauddetector.types.model_source.serialize_aws_json_1_1(
+    out["modelSource"] = capo_frauddetector.types.model_source._serialize_aws_json_1_1(
         value["model_source"]
     )
     out["invokeModelEndpointRoleArn"] = value["invoke_model_endpoint_role_arn"]
     import capo_frauddetector.types.model_input_configuration
 
     out["inputConfiguration"] = (
-        capo_frauddetector.types.model_input_configuration.serialize_aws_json_1_1(
+        capo_frauddetector.types.model_input_configuration._serialize_aws_json_1_1(
             value["input_configuration"]
         )
     )
     import capo_frauddetector.types.model_output_configuration
 
     out["outputConfiguration"] = (
-        capo_frauddetector.types.model_output_configuration.serialize_aws_json_1_1(
+        capo_frauddetector.types.model_output_configuration._serialize_aws_json_1_1(
             value["output_configuration"]
         )
     )
     import capo_frauddetector.types.model_endpoint_status
 
     out["modelEndpointStatus"] = (
-        capo_frauddetector.types.model_endpoint_status.serialize_aws_json_1_1(
+        capo_frauddetector.types.model_endpoint_status._serialize_aws_json_1_1(
             value["model_endpoint_status"]
         )
     )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

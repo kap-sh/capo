@@ -31,13 +31,13 @@ class MoveClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
     out: MoveClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_sagemaker.types.move_cluster_node_ids
 
         out["successful"] = (
-            capo_sagemaker.types.move_cluster_node_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_node_ids._deserialize_aws_json_1_1(
                 data["Successful"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
         import capo_sagemaker.types.move_cluster_nodes_error_list
 
         out["failed"] = (
-            capo_sagemaker.types.move_cluster_nodes_error_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_nodes_error_list._deserialize_aws_json_1_1(
                 data["Failed"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
         import capo_sagemaker.types.move_cluster_node_logical_ids
 
         out["successful_node_logical_ids"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_node_logical_ids._deserialize_aws_json_1_1(
                 data["SuccessfulNodeLogicalIds"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
         import capo_sagemaker.types.move_cluster_node_logical_ids_error_list
 
         out["failed_node_logical_ids"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids_error_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_node_logical_ids_error_list._deserialize_aws_json_1_1(
                 data["FailedNodeLogicalIds"]
             )
         )

@@ -6,9 +6,9 @@ CryptoProvidersList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptoProvidersList) -> list:
+def _serialize_json(value: CryptoProvidersList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CryptoProvidersList:
+def _deserialize_json(data: list) -> CryptoProvidersList:
     return [item for item in data if item is not None]

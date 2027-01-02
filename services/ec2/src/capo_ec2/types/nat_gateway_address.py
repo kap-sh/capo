@@ -44,7 +44,7 @@ class NatGatewayAddress(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NatGatewayAddress:
+def _deserialize_ec2_query(el: Element) -> NatGatewayAddress:
     out: NatGatewayAddress = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:
@@ -71,8 +71,10 @@ def deserialize_ec2_query(el: Element) -> NatGatewayAddress:
     if child_status is not None:
         import capo_ec2.types.nat_gateway_address_status
 
-        out["status"] = capo_ec2.types.nat_gateway_address_status.deserialize_ec2_query(
-            child_status
+        out["status"] = (
+            capo_ec2.types.nat_gateway_address_status._deserialize_ec2_query(
+                child_status
+            )
         )
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:

@@ -66,7 +66,7 @@ class DescribePortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePortalResponse:
+def _deserialize_json(data: dict) -> DescribePortalResponse:
     out: DescribePortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalId") is not None:
         out["portal_id"] = data["portalId"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
     if data.get("portalStatus") is not None:
         import capo_iotsitewise.types.portal_status
 
-        out["portal_status"] = capo_iotsitewise.types.portal_status.deserialize_json(
+        out["portal_status"] = capo_iotsitewise.types.portal_status._deserialize_json(
             data["portalStatus"]
         )
     else:
@@ -105,8 +105,10 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
     if data.get("portalCreationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["portal_creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
-            data["portalCreationDate"]
+        out["portal_creation_date"] = (
+            capo_iotsitewise.types.timestamp._deserialize_json(
+                data["portalCreationDate"]
+            )
         )
     else:
         import datetime
@@ -118,7 +120,7 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
         import capo_iotsitewise.types.timestamp
 
         out["portal_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["portalLastUpdateDate"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
         import capo_iotsitewise.types.image_location
 
         out["portal_logo_image_location"] = (
-            capo_iotsitewise.types.image_location.deserialize_json(
+            capo_iotsitewise.types.image_location._deserialize_json(
                 data["portalLogoImageLocation"]
             )
         )
@@ -141,7 +143,7 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
     if data.get("portalAuthMode") is not None:
         import capo_iotsitewise.types.auth_mode
 
-        out["portal_auth_mode"] = capo_iotsitewise.types.auth_mode.deserialize_json(
+        out["portal_auth_mode"] = capo_iotsitewise.types.auth_mode._deserialize_json(
             data["portalAuthMode"]
         )
     if data.get("notificationSenderEmail") is not None:
@@ -149,25 +151,25 @@ def deserialize_json(data: dict) -> DescribePortalResponse:
     if data.get("alarms") is not None:
         import capo_iotsitewise.types.alarms
 
-        out["alarms"] = capo_iotsitewise.types.alarms.deserialize_json(data["alarms"])
+        out["alarms"] = capo_iotsitewise.types.alarms._deserialize_json(data["alarms"])
     if data.get("portalType") is not None:
         import capo_iotsitewise.types.portal_type
 
-        out["portal_type"] = capo_iotsitewise.types.portal_type.deserialize_json(
+        out["portal_type"] = capo_iotsitewise.types.portal_type._deserialize_json(
             data["portalType"]
         )
     if data.get("portalTypeConfiguration") is not None:
         import capo_iotsitewise.types.portal_type_configuration
 
         out["portal_type_configuration"] = (
-            capo_iotsitewise.types.portal_type_configuration.deserialize_json(
+            capo_iotsitewise.types.portal_type_configuration._deserialize_json(
                 data["portalTypeConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribePortalResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribePortalResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal_contact_email" in value:
         out["portal_contact_email"] = "*** Sensitive Data Redacted ***"

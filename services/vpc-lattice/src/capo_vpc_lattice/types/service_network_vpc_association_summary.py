@@ -58,7 +58,7 @@ class ServiceNetworkVpcAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
+def _deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
     out: ServiceNetworkVpcAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("serviceNetworkId") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
     if data.get("dnsOptions") is not None:
         import capo_vpc_lattice.types.dns_options
 
-        out["dns_options"] = capo_vpc_lattice.types.dns_options.deserialize_json(
+        out["dns_options"] = capo_vpc_lattice.types.dns_options._deserialize_json(
             data["dnsOptions"]
         )
     if data.get("vpcId") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ServiceNetworkVpcAssociationSummary:
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

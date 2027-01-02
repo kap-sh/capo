@@ -26,7 +26,7 @@ class AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -37,19 +37,21 @@ def serialize_json(
     if "driver_opts" in value:
         import capo_securityhub.types.field_map
 
-        out["DriverOpts"] = capo_securityhub.types.field_map.serialize_json(
+        out["DriverOpts"] = capo_securityhub.types.field_map._serialize_json(
             value["driver_opts"]
         )
     if "labels" in value:
         import capo_securityhub.types.field_map
 
-        out["Labels"] = capo_securityhub.types.field_map.serialize_json(value["labels"])
+        out["Labels"] = capo_securityhub.types.field_map._serialize_json(
+            value["labels"]
+        )
     if "scope" in value:
         out["Scope"] = value["scope"]
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails:
     out: AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -60,13 +62,13 @@ def deserialize_json(
     if data.get("DriverOpts") is not None:
         import capo_securityhub.types.field_map
 
-        out["driver_opts"] = capo_securityhub.types.field_map.deserialize_json(
+        out["driver_opts"] = capo_securityhub.types.field_map._deserialize_json(
             data["DriverOpts"]
         )
     if data.get("Labels") is not None:
         import capo_securityhub.types.field_map
 
-        out["labels"] = capo_securityhub.types.field_map.deserialize_json(
+        out["labels"] = capo_securityhub.types.field_map._deserialize_json(
             data["Labels"]
         )
     if data.get("Scope") is not None:

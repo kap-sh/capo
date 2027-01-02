@@ -11,9 +11,9 @@ EmbeddingDomains: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddingDomains) -> list:
+def _serialize_json(value: EmbeddingDomains) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EmbeddingDomains:
+def _deserialize_json(data: list) -> EmbeddingDomains:
     return [item for item in data if item is not None]

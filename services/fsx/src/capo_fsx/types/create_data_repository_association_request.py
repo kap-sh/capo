@@ -38,7 +38,7 @@ class CreateDataRepositoryAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataRepositoryAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataRepositoryAssociationRequest) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreateDataRepositoryAssociationRequest) -> dic
         import capo_fsx.types.s3_data_repository_configuration
 
         out["S3"] = (
-            capo_fsx.types.s3_data_repository_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.s3_data_repository_configuration._serialize_aws_json_1_1(
                 value["s3"]
             )
         )
@@ -63,5 +63,5 @@ def serialize_aws_json_1_1(value: CreateDataRepositoryAssociationRequest) -> dic
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

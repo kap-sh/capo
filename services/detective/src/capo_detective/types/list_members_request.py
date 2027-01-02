@@ -22,7 +22,7 @@ class ListMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMembersRequest) -> dict:
+def _serialize_json(value: ListMembersRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     if "next_token" in value:

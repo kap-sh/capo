@@ -37,7 +37,7 @@ class CreateTokenWithIAMResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTokenWithIAMResponse:
+def _deserialize_json(data: dict) -> CreateTokenWithIAMResponse:
     out: CreateTokenWithIAMResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:
         out["access_token"] = data["accessToken"]
@@ -56,19 +56,19 @@ def deserialize_json(data: dict) -> CreateTokenWithIAMResponse:
     if data.get("scope") is not None:
         import capo_sso_oidc.types.scopes
 
-        out["scope"] = capo_sso_oidc.types.scopes.deserialize_json(data["scope"])
+        out["scope"] = capo_sso_oidc.types.scopes._deserialize_json(data["scope"])
     if data.get("awsAdditionalDetails") is not None:
         import capo_sso_oidc.types.aws_additional_details
 
         out["aws_additional_details"] = (
-            capo_sso_oidc.types.aws_additional_details.deserialize_json(
+            capo_sso_oidc.types.aws_additional_details._deserialize_json(
                 data["awsAdditionalDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateTokenWithIAMResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTokenWithIAMResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

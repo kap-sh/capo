@@ -19,7 +19,7 @@ class IncompatibleParameterError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IncompatibleParameterError_:
+def _deserialize_aws_json_1_1(data: dict) -> IncompatibleParameterError_:
     out: IncompatibleParameterError_ = {}  # type: ignore[typeddict-item]
     if data.get("Parameter") is not None:
         out["parameter"] = data["Parameter"]
@@ -51,7 +51,7 @@ class IncompatibleParameterError(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "IncompatibleParameterError":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

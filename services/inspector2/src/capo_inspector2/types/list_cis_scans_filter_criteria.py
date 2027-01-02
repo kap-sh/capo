@@ -61,13 +61,13 @@ class ListCisScansFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScansFilterCriteria) -> dict:
+def _serialize_json(value: ListCisScansFilterCriteria) -> dict:
     out: dict = {}
     if "scan_name_filters" in value:
         import capo_inspector2.types.cis_scan_name_filter_list
 
         out["scanNameFilters"] = (
-            capo_inspector2.types.cis_scan_name_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_name_filter_list._serialize_json(
                 value["scan_name_filters"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.resource_tag_filter_list
 
         out["targetResourceTagFilters"] = (
-            capo_inspector2.types.resource_tag_filter_list.serialize_json(
+            capo_inspector2.types.resource_tag_filter_list._serialize_json(
                 value["target_resource_tag_filters"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.resource_id_filter_list
 
         out["targetResourceIdFilters"] = (
-            capo_inspector2.types.resource_id_filter_list.serialize_json(
+            capo_inspector2.types.resource_id_filter_list._serialize_json(
                 value["target_resource_id_filters"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scan_status_filter_list
 
         out["scanStatusFilters"] = (
-            capo_inspector2.types.cis_scan_status_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_status_filter_list._serialize_json(
                 value["scan_status_filters"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scan_date_filter_list
 
         out["scanAtFilters"] = (
-            capo_inspector2.types.cis_scan_date_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_date_filter_list._serialize_json(
                 value["scan_at_filters"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scan_configuration_arn_filter_list
 
         out["scanConfigurationArnFilters"] = (
-            capo_inspector2.types.cis_scan_configuration_arn_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_configuration_arn_filter_list._serialize_json(
                 value["scan_configuration_arn_filters"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scan_arn_filter_list
 
         out["scanArnFilters"] = (
-            capo_inspector2.types.cis_scan_arn_filter_list.serialize_json(
+            capo_inspector2.types.cis_scan_arn_filter_list._serialize_json(
                 value["scan_arn_filters"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_scheduled_by_filter_list
 
         out["scheduledByFilters"] = (
-            capo_inspector2.types.cis_scheduled_by_filter_list.serialize_json(
+            capo_inspector2.types.cis_scheduled_by_filter_list._serialize_json(
                 value["scheduled_by_filters"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.cis_number_filter_list
 
         out["failedChecksFilters"] = (
-            capo_inspector2.types.cis_number_filter_list.serialize_json(
+            capo_inspector2.types.cis_number_filter_list._serialize_json(
                 value["failed_checks_filters"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: ListCisScansFilterCriteria) -> dict:
         import capo_inspector2.types.account_id_filter_list
 
         out["targetAccountIdFilters"] = (
-            capo_inspector2.types.account_id_filter_list.serialize_json(
+            capo_inspector2.types.account_id_filter_list._serialize_json(
                 value["target_account_id_filters"]
             )
         )

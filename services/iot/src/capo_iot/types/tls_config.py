@@ -14,14 +14,14 @@ class TlsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsConfig) -> dict:
+def _serialize_json(value: TlsConfig) -> dict:
     out: dict = {}
     if "security_policy" in value:
         out["securityPolicy"] = value["security_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> TlsConfig:
+def _deserialize_json(data: dict) -> TlsConfig:
     out: TlsConfig = {}  # type: ignore[typeddict-item]
     if data.get("securityPolicy") is not None:
         out["security_policy"] = data["securityPolicy"]

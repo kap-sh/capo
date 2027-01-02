@@ -19,13 +19,13 @@ class DescribeDBProxyTargetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBProxyTargetGroupsResponse:
+def _deserialize_query(el: Element) -> DescribeDBProxyTargetGroupsResponse:
     out: DescribeDBProxyTargetGroupsResponse = {}  # type: ignore[typeddict-item]
     child_target_groups = el.find("TargetGroups")
     if child_target_groups is not None:
         import capo_rds.types.target_group_list
 
-        out["target_groups"] = capo_rds.types.target_group_list.deserialize_query(
+        out["target_groups"] = capo_rds.types.target_group_list._deserialize_query(
             child_target_groups
         )
     child_marker = el.find("Marker")
@@ -34,12 +34,12 @@ def deserialize_query(el: Element) -> DescribeDBProxyTargetGroupsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDBProxyTargetGroupsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDBProxyTargetGroupsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_groups" in value:
         import capo_rds.types.target_group_list
 
-        out["target_groups"] = capo_rds.types.target_group_list.redact_sensitive(
+        out["target_groups"] = capo_rds.types.target_group_list._redact_sensitive(
             value["target_groups"]
         )
     return out

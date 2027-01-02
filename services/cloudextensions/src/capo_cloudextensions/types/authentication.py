@@ -35,7 +35,7 @@ Authentication: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authentication) -> dict:
+def _serialize_json(value: Authentication) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Authentication: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: Authentication) -> dict:
         import capo_cloudextensions.types.runtime_credentials
 
         return {
-            "runtimeCredentials": capo_cloudextensions.types.runtime_credentials.serialize_json(
+            "runtimeCredentials": capo_cloudextensions.types.runtime_credentials._serialize_json(
                 value["runtimeCredentials"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: Authentication) -> dict:
         import capo_cloudextensions.types.extension_key
 
         return {
-            "extensionKey": capo_cloudextensions.types.extension_key.serialize_json(
+            "extensionKey": capo_cloudextensions.types.extension_key._serialize_json(
                 value["extensionKey"]
             )
         }
@@ -62,14 +62,14 @@ def serialize_json(value: Authentication) -> dict:
         raise SerializationError("Authentication: no variant present")
 
 
-def deserialize_json(data: dict) -> Authentication:
+def _deserialize_json(data: dict) -> Authentication:
     if data.get("none") is not None:
         return {"none": data["none"]}
     elif data.get("runtimeCredentials") is not None:
         import capo_cloudextensions.types.runtime_credentials
 
         return {
-            "runtimeCredentials": capo_cloudextensions.types.runtime_credentials.deserialize_json(
+            "runtimeCredentials": capo_cloudextensions.types.runtime_credentials._deserialize_json(
                 data["runtimeCredentials"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Authentication:
         import capo_cloudextensions.types.extension_key
 
         return {
-            "extensionKey": capo_cloudextensions.types.extension_key.deserialize_json(
+            "extensionKey": capo_cloudextensions.types.extension_key._deserialize_json(
                 data["extensionKey"]
             )
         }
@@ -90,12 +90,14 @@ def deserialize_json(data: dict) -> Authentication:
         raise DeserializationError("Authentication: no recognized variant key")
 
 
-def redact_sensitive(value: Authentication) -> dict[str, Any]:
+def _redact_sensitive(value: Authentication) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extensionKey" in value:
         import capo_cloudextensions.types.extension_key
 
-        out["extensionKey"] = capo_cloudextensions.types.extension_key.redact_sensitive(
-            value["extensionKey"]
+        out["extensionKey"] = (
+            capo_cloudextensions.types.extension_key._redact_sensitive(
+                value["extensionKey"]
+            )
         )
     return out

@@ -19,7 +19,7 @@ class ProviderParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderParameter) -> dict:
+def _serialize_json(value: ProviderParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -28,7 +28,7 @@ def serialize_json(value: ProviderParameter) -> dict:
     return out
 
 
-def redact_sensitive(value: ProviderParameter) -> dict[str, Any]:
+def _redact_sensitive(value: ProviderParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

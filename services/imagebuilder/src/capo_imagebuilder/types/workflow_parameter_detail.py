@@ -27,7 +27,7 @@ class WorkflowParameterDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowParameterDetail:
+def _deserialize_json(data: dict) -> WorkflowParameterDetail:
     out: WorkflowParameterDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> WorkflowParameterDetail:
         import capo_imagebuilder.types.workflow_parameter_value_list
 
         out["default_value"] = (
-            capo_imagebuilder.types.workflow_parameter_value_list.deserialize_json(
+            capo_imagebuilder.types.workflow_parameter_value_list._deserialize_json(
                 data["defaultValue"]
             )
         )

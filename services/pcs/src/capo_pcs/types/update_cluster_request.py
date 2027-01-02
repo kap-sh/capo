@@ -27,7 +27,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     if "client_token" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdateClusterRequest) -> dict:
         import capo_pcs.types.update_cluster_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.update_cluster_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_cluster_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdateClusterRequest) -> dict:
         import capo_pcs.types.update_scheduler_request
 
         out["scheduler"] = (
-            capo_pcs.types.update_scheduler_request.serialize_aws_json_1_0(
+            capo_pcs.types.update_scheduler_request._serialize_aws_json_1_0(
                 value["scheduler"]
             )
         )

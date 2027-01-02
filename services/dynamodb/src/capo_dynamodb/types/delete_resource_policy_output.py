@@ -14,7 +14,7 @@ class DeleteResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteResourcePolicyOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteResourcePolicyOutput:
     out: DeleteResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("RevisionId") is not None:
         out["revision_id"] = data["RevisionId"]

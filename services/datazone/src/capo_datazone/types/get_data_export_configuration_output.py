@@ -29,21 +29,21 @@ class GetDataExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataExportConfigurationOutput:
+def _deserialize_json(data: dict) -> GetDataExportConfigurationOutput:
     out: GetDataExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("isExportEnabled") is not None:
         out["is_export_enabled"] = data["isExportEnabled"]
     if data.get("status") is not None:
         import capo_datazone.types.configuration_status
 
-        out["status"] = capo_datazone.types.configuration_status.deserialize_json(
+        out["status"] = capo_datazone.types.configuration_status._deserialize_json(
             data["status"]
         )
     if data.get("encryptionConfiguration") is not None:
         import capo_datazone.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_datazone.types.encryption_configuration.deserialize_json(
+            capo_datazone.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_json(data: dict) -> GetDataExportConfigurationOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     return out

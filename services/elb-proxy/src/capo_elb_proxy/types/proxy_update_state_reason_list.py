@@ -11,5 +11,5 @@ ProxyUpdateStateReasonList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProxyUpdateStateReasonList:
+def _deserialize_cbor(data: list) -> ProxyUpdateStateReasonList:
     return [item for item in data if item is not None]

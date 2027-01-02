@@ -23,39 +23,39 @@ class GetSegmentMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSegmentMembershipResponse:
+def _deserialize_json(data: dict) -> GetSegmentMembershipResponse:
     out: GetSegmentMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDefinitionName") is not None:
         out["segment_definition_name"] = data["SegmentDefinitionName"]
     if data.get("Profiles") is not None:
         import capo_customer_profiles.types.profiles
 
-        out["profiles"] = capo_customer_profiles.types.profiles.deserialize_json(
+        out["profiles"] = capo_customer_profiles.types.profiles._deserialize_json(
             data["Profiles"]
         )
     if data.get("Failures") is not None:
         import capo_customer_profiles.types.failures
 
-        out["failures"] = capo_customer_profiles.types.failures.deserialize_json(
+        out["failures"] = capo_customer_profiles.types.failures._deserialize_json(
             data["Failures"]
         )
     if data.get("LastComputedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_computed_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastComputedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetSegmentMembershipResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSegmentMembershipResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profiles" in value:
         import capo_customer_profiles.types.profiles
 
-        out["profiles"] = capo_customer_profiles.types.profiles.redact_sensitive(
+        out["profiles"] = capo_customer_profiles.types.profiles._redact_sensitive(
             value["profiles"]
         )
     return out

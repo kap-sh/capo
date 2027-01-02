@@ -44,23 +44,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "JWTPayloadSizeExceededException":
-            raise capo_sts.errors.jwt_payload_size_exceeded_exception.JWTPayloadSizeExceededException.from_query(
+            raise capo_sts.errors.jwt_payload_size_exceeded_exception.JWTPayloadSizeExceededException._from_query(
                 error_el, message, response=response
             )
         case "OutboundWebIdentityFederationDisabledException":
-            raise capo_sts.errors.outbound_web_identity_federation_disabled_exception.OutboundWebIdentityFederationDisabledException.from_query(
+            raise capo_sts.errors.outbound_web_identity_federation_disabled_exception.OutboundWebIdentityFederationDisabledException._from_query(
                 error_el, message, response=response
             )
         case "RegionalSignerUnavailableException":
-            raise capo_sts.errors.regional_signer_unavailable_exception.RegionalSignerUnavailableException.from_query(
+            raise capo_sts.errors.regional_signer_unavailable_exception.RegionalSignerUnavailableException._from_query(
                 error_el, message, response=response
             )
         case "SessionDurationEscalationException":
-            raise capo_sts.errors.session_duration_escalation_exception.SessionDurationEscalationException.from_query(
+            raise capo_sts.errors.session_duration_escalation_exception.SessionDurationEscalationException._from_query(
                 error_el, message, response=response
             )
         case "SignerNotConfiguredException":
-            raise capo_sts.errors.signer_not_configured_exception.SignerNotConfiguredException.from_query(
+            raise capo_sts.errors.signer_not_configured_exception.SignerNotConfiguredException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetWebIdentityTokenResult")
     out: capo_sts.types.get_web_identity_token_response.GetWebIdentityTokenResponse = (
-        capo_sts.types.get_web_identity_token_response.deserialize_query(
+        capo_sts.types.get_web_identity_token_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetWebIdentityTokenResult")
     out: capo_sts.types.get_web_identity_token_response.GetWebIdentityTokenResponse = (
-        capo_sts.types.get_web_identity_token_response.deserialize_query(
+        capo_sts.types.get_web_identity_token_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetWebIdentityToken"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_web_identity_token_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_web_identity_token_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

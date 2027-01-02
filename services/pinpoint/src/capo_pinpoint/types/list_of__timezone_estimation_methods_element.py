@@ -11,20 +11,20 @@ ListOf__TimezoneEstimationMethodsElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOf__TimezoneEstimationMethodsElement) -> list:
+def _serialize_json(value: ListOf__TimezoneEstimationMethodsElement) -> list:
     import capo_pinpoint.types.__timezone_estimation_methods_element
 
     out: list = []
     for item in value:
         out.append(
-            capo_pinpoint.types.__timezone_estimation_methods_element.serialize_json(
+            capo_pinpoint.types.__timezone_estimation_methods_element._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ListOf__TimezoneEstimationMethodsElement:
+def _deserialize_json(data: list) -> ListOf__TimezoneEstimationMethodsElement:
     import capo_pinpoint.types.__timezone_estimation_methods_element
 
     out: ListOf__TimezoneEstimationMethodsElement = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ListOf__TimezoneEstimationMethodsElement:
         if item is None:
             continue
         out.append(
-            capo_pinpoint.types.__timezone_estimation_methods_element.deserialize_json(
+            capo_pinpoint.types.__timezone_estimation_methods_element._deserialize_json(
                 item
             )
         )

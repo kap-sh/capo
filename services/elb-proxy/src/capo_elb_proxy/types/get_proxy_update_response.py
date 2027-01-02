@@ -33,7 +33,7 @@ class GetProxyUpdateResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
+def _deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     out: GetProxyUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("proxyArn") is not None:
         out["proxy_arn"] = data["proxyArn"]
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     if data.get("state") is not None:
         import capo_elb_proxy.types.proxy_update_state
 
-        out["state"] = capo_elb_proxy.types.proxy_update_state.deserialize_cbor(
+        out["state"] = capo_elb_proxy.types.proxy_update_state._deserialize_cbor(
             data["state"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     if data.get("details") is not None:
         import capo_elb_proxy.types.proxy_update_details
 
-        out["details"] = capo_elb_proxy.types.proxy_update_details.deserialize_cbor(
+        out["details"] = capo_elb_proxy.types.proxy_update_details._deserialize_cbor(
             data["details"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     if data.get("submittedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["submitted_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["submitted_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["submittedAt"]
         )
     else:
@@ -74,13 +74,13 @@ def deserialize_cbor(data: dict) -> GetProxyUpdateResponse:
     if data.get("validatedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["validated_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["validated_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["validatedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["completed_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["completed_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["completedAt"]
         )
     return out

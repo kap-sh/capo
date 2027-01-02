@@ -10,9 +10,9 @@ CspmConnectorProviderName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CspmConnectorProviderName) -> str:
+def _serialize_json(value: CspmConnectorProviderName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CspmConnectorProviderName:
+def _deserialize_json(data: str) -> CspmConnectorProviderName:
     return cast(CspmConnectorProviderName, data)

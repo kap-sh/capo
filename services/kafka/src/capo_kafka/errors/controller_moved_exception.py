@@ -19,7 +19,7 @@ class ControllerMovedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControllerMovedException_:
+def _deserialize_json(data: dict) -> ControllerMovedException_:
     out: ControllerMovedException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidParameter") is not None:
         out["invalid_parameter"] = data["invalidParameter"]
@@ -51,7 +51,7 @@ class ControllerMovedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ControllerMovedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

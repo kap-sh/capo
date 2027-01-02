@@ -56,7 +56,7 @@ class EvaluationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationSummary:
+def _deserialize_json(data: dict) -> EvaluationSummary:
     out: EvaluationSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.evaluation_job_status
 
-        out["status"] = capo_bedrock.types.evaluation_job_status.deserialize_json(
+        out["status"] = capo_bedrock.types.evaluation_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("jobType") is not None:
         import capo_bedrock.types.evaluation_job_type
 
-        out["job_type"] = capo_bedrock.types.evaluation_job_type.deserialize_json(
+        out["job_type"] = capo_bedrock.types.evaluation_job_type._deserialize_json(
             data["jobType"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluation_task_types
 
         out["evaluation_task_types"] = (
-            capo_bedrock.types.evaluation_task_types.deserialize_json(
+            capo_bedrock.types.evaluation_task_types._deserialize_json(
                 data["evaluationTaskTypes"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluation_bedrock_model_identifiers
 
         out["model_identifiers"] = (
-            capo_bedrock.types.evaluation_bedrock_model_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_bedrock_model_identifiers._deserialize_json(
                 data["modelIdentifiers"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers
 
         out["rag_identifiers"] = (
-            capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers.deserialize_json(
+            capo_bedrock.types.evaluation_bedrock_knowledge_base_identifiers._deserialize_json(
                 data["ragIdentifiers"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluator_model_identifiers
 
         out["evaluator_model_identifiers"] = (
-            capo_bedrock.types.evaluator_model_identifiers.deserialize_json(
+            capo_bedrock.types.evaluator_model_identifiers._deserialize_json(
                 data["evaluatorModelIdentifiers"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluator_model_identifiers
 
         out["custom_metrics_evaluator_model_identifiers"] = (
-            capo_bedrock.types.evaluator_model_identifiers.deserialize_json(
+            capo_bedrock.types.evaluator_model_identifiers._deserialize_json(
                 data["customMetricsEvaluatorModelIdentifiers"]
             )
         )
@@ -150,14 +150,14 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_bedrock.types.evaluation_inference_config_summary
 
         out["inference_config_summary"] = (
-            capo_bedrock.types.evaluation_inference_config_summary.deserialize_json(
+            capo_bedrock.types.evaluation_inference_config_summary._deserialize_json(
                 data["inferenceConfigSummary"]
             )
         )
     if data.get("applicationType") is not None:
         import capo_bedrock.types.application_type
 
-        out["application_type"] = capo_bedrock.types.application_type.deserialize_json(
+        out["application_type"] = capo_bedrock.types.application_type._deserialize_json(
             data["applicationType"]
         )
     return out

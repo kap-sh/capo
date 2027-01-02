@@ -17,12 +17,12 @@ class FontSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FontSize) -> dict:
+def _serialize_json(value: FontSize) -> dict:
     out: dict = {}
     if "relative" in value:
         import capo_quicksight.types.relative_font_size
 
-        out["Relative"] = capo_quicksight.types.relative_font_size.serialize_json(
+        out["Relative"] = capo_quicksight.types.relative_font_size._serialize_json(
             value["relative"]
         )
     if "absolute" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: FontSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FontSize:
+def _deserialize_json(data: dict) -> FontSize:
     out: FontSize = {}  # type: ignore[typeddict-item]
     if data.get("Relative") is not None:
         import capo_quicksight.types.relative_font_size
 
-        out["relative"] = capo_quicksight.types.relative_font_size.deserialize_json(
+        out["relative"] = capo_quicksight.types.relative_font_size._deserialize_json(
             data["Relative"]
         )
     if data.get("Absolute") is not None:

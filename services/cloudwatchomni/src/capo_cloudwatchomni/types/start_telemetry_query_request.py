@@ -11,7 +11,7 @@ class StartTelemetryQueryRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTelemetryQueryRequest) -> dict:
+def _serialize_cbor(value: StartTelemetryQueryRequest) -> dict:
     out: dict = {}
     out["queryString"] = value["query_string"]
     out["sessionId"] = value["session_id"]

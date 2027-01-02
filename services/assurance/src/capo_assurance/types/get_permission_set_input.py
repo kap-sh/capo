@@ -17,7 +17,7 @@ class GetPermissionSetInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPermissionSetInput) -> dict:
+def _serialize_cbor(value: GetPermissionSetInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["permissionSetId"] = value["permission_set_id"]

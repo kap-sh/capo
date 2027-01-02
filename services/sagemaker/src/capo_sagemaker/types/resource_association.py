@@ -21,13 +21,13 @@ class ResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceAssociation:
     out: ResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("TargetResource") is not None:
         import capo_sagemaker.types.sage_maker_resource_name
 
         out["target_resource"] = (
-            capo_sagemaker.types.sage_maker_resource_name.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_name._deserialize_aws_json_1_1(
                 data["TargetResource"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceAssociation:
         import capo_sagemaker.types.resource_association_status
 
         out["status"] = (
-            capo_sagemaker.types.resource_association_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_association_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

@@ -22,7 +22,7 @@ class UpdateContactChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContactChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContactChannelRequest) -> dict:
     out: dict = {}
     out["ContactChannelId"] = value["contact_channel_id"]
     if "name" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UpdateContactChannelRequest) -> dict:
         import capo_ssm_contacts.types.contact_channel_address
 
         out["DeliveryAddress"] = (
-            capo_ssm_contacts.types.contact_channel_address.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.contact_channel_address._serialize_aws_json_1_1(
                 value["delivery_address"]
             )
         )

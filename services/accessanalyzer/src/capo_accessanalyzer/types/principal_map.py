@@ -6,7 +6,7 @@ PrincipalMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalMap:
+def _deserialize_json(data: dict) -> PrincipalMap:
     out: PrincipalMap = {}
     for key, value in data.items():
         if value is None:

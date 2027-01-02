@@ -25,20 +25,20 @@ class DescribeAvailabilityZonesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeAvailabilityZonesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "zone_names" in value:
         import capo_ec2.types.zone_name_string_list
 
-        capo_ec2.types.zone_name_string_list.serialize_ec2_query(
+        capo_ec2.types.zone_name_string_list._serialize_ec2_query(
             value["zone_names"], pairs, f"{key_prefix}ZoneName"
         )
     if "zone_ids" in value:
         import capo_ec2.types.zone_id_string_list
 
-        capo_ec2.types.zone_id_string_list.serialize_ec2_query(
+        capo_ec2.types.zone_id_string_list._serialize_ec2_query(
             value["zone_ids"], pairs, f"{key_prefix}ZoneId"
         )
     if "all_availability_zones" in value:
@@ -53,6 +53,6 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )

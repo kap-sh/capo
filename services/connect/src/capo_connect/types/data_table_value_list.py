@@ -11,10 +11,10 @@ DataTableValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValueList) -> list:
+def _serialize_json(value: DataTableValueList) -> list:
     import capo_connect.types.data_table_value
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.data_table_value.serialize_json(item))
+        out.append(capo_connect.types.data_table_value._serialize_json(item))
     return out

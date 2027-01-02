@@ -69,7 +69,7 @@ class OpenZFSFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
     out: OpenZFSFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticBackupRetentionDays") is not None:
         out["automatic_backup_retention_days"] = data["AutomaticBackupRetentionDays"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
         import capo_fsx.types.open_zfs_deployment_type
 
         out["deployment_type"] = (
-            capo_fsx.types.open_zfs_deployment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_deployment_type._deserialize_aws_json_1_1(
                 data["DeploymentType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
         import capo_fsx.types.disk_iops_configuration
 
         out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._deserialize_aws_json_1_1(
                 data["DiskIopsConfiguration"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
         import capo_fsx.types.route_table_ids
 
         out["route_table_ids"] = (
-            capo_fsx.types.route_table_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.route_table_ids._deserialize_aws_json_1_1(
                 data["RouteTableIds"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
         import capo_fsx.types.open_zfs_read_cache_configuration
 
         out["read_cache_configuration"] = (
-            capo_fsx.types.open_zfs_read_cache_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_read_cache_configuration._deserialize_aws_json_1_1(
                 data["ReadCacheConfiguration"]
             )
         )

@@ -26,13 +26,13 @@ class BedrockGuardrails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BedrockGuardrails) -> dict:
+def _serialize_aws_json_1_1(value: BedrockGuardrails) -> dict:
     out: dict = {}
     if "disable" in value:
         import capo_wafv2.types.disable_bedrock_guardrails
 
         out["Disable"] = (
-            capo_wafv2.types.disable_bedrock_guardrails.serialize_aws_json_1_1(
+            capo_wafv2.types.disable_bedrock_guardrails._serialize_aws_json_1_1(
                 value["disable"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: BedrockGuardrails) -> dict:
         import capo_wafv2.types.bedrock_guardrails_request_only
 
         out["ProtectRequestOnly"] = (
-            capo_wafv2.types.bedrock_guardrails_request_only.serialize_aws_json_1_1(
+            capo_wafv2.types.bedrock_guardrails_request_only._serialize_aws_json_1_1(
                 value["protect_request_only"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: BedrockGuardrails) -> dict:
         import capo_wafv2.types.bedrock_guardrails_request_and_response
 
         out["ProtectRequestAndResponse"] = (
-            capo_wafv2.types.bedrock_guardrails_request_and_response.serialize_aws_json_1_1(
+            capo_wafv2.types.bedrock_guardrails_request_and_response._serialize_aws_json_1_1(
                 value["protect_request_and_response"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BedrockGuardrails:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockGuardrails:
     out: BedrockGuardrails = {}  # type: ignore[typeddict-item]
     if data.get("Disable") is not None:
         import capo_wafv2.types.disable_bedrock_guardrails
 
         out["disable"] = (
-            capo_wafv2.types.disable_bedrock_guardrails.deserialize_aws_json_1_1(
+            capo_wafv2.types.disable_bedrock_guardrails._deserialize_aws_json_1_1(
                 data["Disable"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> BedrockGuardrails:
         import capo_wafv2.types.bedrock_guardrails_request_only
 
         out["protect_request_only"] = (
-            capo_wafv2.types.bedrock_guardrails_request_only.deserialize_aws_json_1_1(
+            capo_wafv2.types.bedrock_guardrails_request_only._deserialize_aws_json_1_1(
                 data["ProtectRequestOnly"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> BedrockGuardrails:
         import capo_wafv2.types.bedrock_guardrails_request_and_response
 
         out["protect_request_and_response"] = (
-            capo_wafv2.types.bedrock_guardrails_request_and_response.deserialize_aws_json_1_1(
+            capo_wafv2.types.bedrock_guardrails_request_and_response._deserialize_aws_json_1_1(
                 data["ProtectRequestAndResponse"]
             )
         )

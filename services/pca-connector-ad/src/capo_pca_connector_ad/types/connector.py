@@ -43,7 +43,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Connector:
+def _deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -59,21 +59,21 @@ def deserialize_json(data: dict) -> Connector:
         import capo_pca_connector_ad.types.vpc_information
 
         out["vpc_information"] = (
-            capo_pca_connector_ad.types.vpc_information.deserialize_json(
+            capo_pca_connector_ad.types.vpc_information._deserialize_json(
                 data["VpcInformation"]
             )
         )
     if data.get("Status") is not None:
         import capo_pca_connector_ad.types.connector_status
 
-        out["status"] = capo_pca_connector_ad.types.connector_status.deserialize_json(
+        out["status"] = capo_pca_connector_ad.types.connector_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_pca_connector_ad.types.connector_status_reason
 
         out["status_reason"] = (
-            capo_pca_connector_ad.types.connector_status_reason.deserialize_json(
+            capo_pca_connector_ad.types.connector_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

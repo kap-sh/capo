@@ -13,9 +13,9 @@ IntervalPeriod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntervalPeriod) -> str:
+def _serialize_json(value: IntervalPeriod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IntervalPeriod:
+def _deserialize_json(data: str) -> IntervalPeriod:
     return cast(IntervalPeriod, data)

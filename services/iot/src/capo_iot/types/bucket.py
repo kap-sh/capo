@@ -17,7 +17,7 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Bucket:
+def _deserialize_json(data: dict) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     if data.get("keyValue") is not None:
         out["key_value"] = data["keyValue"]

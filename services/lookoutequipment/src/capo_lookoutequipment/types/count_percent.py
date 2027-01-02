@@ -17,7 +17,7 @@ class CountPercent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CountPercent:
+def _deserialize_aws_json_1_0(data: dict) -> CountPercent:
     out: CountPercent = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]

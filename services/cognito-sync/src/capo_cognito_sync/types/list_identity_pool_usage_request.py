@@ -17,6 +17,6 @@ class ListIdentityPoolUsageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityPoolUsageRequest) -> dict:
+def _serialize_json(value: ListIdentityPoolUsageRequest) -> dict:
     out: dict = {}
     return out

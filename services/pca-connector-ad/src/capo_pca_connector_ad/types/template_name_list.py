@@ -11,9 +11,9 @@ TemplateNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateNameList) -> list:
+def _serialize_json(value: TemplateNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TemplateNameList:
+def _deserialize_json(data: list) -> TemplateNameList:
     return [item for item in data if item is not None]

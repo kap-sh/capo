@@ -54,7 +54,7 @@ class UpdateProbeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProbeOutput:
+def _deserialize_json(data: dict) -> UpdateProbeOutput:
     out: UpdateProbeOutput = {}  # type: ignore[typeddict-item]
     if data.get("probeId") is not None:
         out["probe_id"] = data["probeId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> UpdateProbeOutput:
     if data.get("protocol") is not None:
         import capo_networkmonitor.types.protocol
 
-        out["protocol"] = capo_networkmonitor.types.protocol.deserialize_json(
+        out["protocol"] = capo_networkmonitor.types.protocol._deserialize_json(
             data["protocol"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UpdateProbeOutput:
         import capo_networkmonitor.types.address_family
 
         out["address_family"] = (
-            capo_networkmonitor.types.address_family.deserialize_json(
+            capo_networkmonitor.types.address_family._deserialize_json(
                 data["addressFamily"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> UpdateProbeOutput:
     if data.get("state") is not None:
         import capo_networkmonitor.types.probe_state
 
-        out["state"] = capo_networkmonitor.types.probe_state.deserialize_json(
+        out["state"] = capo_networkmonitor.types.probe_state._deserialize_json(
             data["state"]
         )
     if data.get("createdAt") is not None:
         import capo_networkmonitor.types.iso8601_timestamp
 
         out["created_at"] = (
-            capo_networkmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkmonitor.types.iso8601_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -110,12 +110,12 @@ def deserialize_json(data: dict) -> UpdateProbeOutput:
         import capo_networkmonitor.types.iso8601_timestamp
 
         out["modified_at"] = (
-            capo_networkmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkmonitor.types.iso8601_timestamp._deserialize_json(
                 data["modifiedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_networkmonitor.types.tag_map
 
-        out["tags"] = capo_networkmonitor.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_networkmonitor.types.tag_map._deserialize_json(data["tags"])
     return out

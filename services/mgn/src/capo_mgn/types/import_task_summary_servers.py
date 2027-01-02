@@ -16,7 +16,7 @@ class ImportTaskSummaryServers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportTaskSummaryServers:
+def _deserialize_json(data: dict) -> ImportTaskSummaryServers:
     out: ImportTaskSummaryServers = {}  # type: ignore[typeddict-item]
     if data.get("createdCount") is not None:
         out["created_count"] = data["createdCount"]

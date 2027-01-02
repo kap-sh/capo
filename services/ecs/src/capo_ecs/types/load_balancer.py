@@ -26,7 +26,7 @@ class LoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadBalancer) -> dict:
+def _serialize_aws_json_1_1(value: LoadBalancer) -> dict:
     out: dict = {}
     if "target_group_arn" in value:
         out["targetGroupArn"] = value["target_group_arn"]
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: LoadBalancer) -> dict:
         import capo_ecs.types.advanced_configuration
 
         out["advancedConfiguration"] = (
-            capo_ecs.types.advanced_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.advanced_configuration._serialize_aws_json_1_1(
                 value["advanced_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
+def _deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
     out: LoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("targetGroupArn") is not None:
         out["target_group_arn"] = data["targetGroupArn"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_ecs.types.advanced_configuration
 
         out["advanced_configuration"] = (
-            capo_ecs.types.advanced_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.advanced_configuration._deserialize_aws_json_1_1(
                 data["advancedConfiguration"]
             )
         )

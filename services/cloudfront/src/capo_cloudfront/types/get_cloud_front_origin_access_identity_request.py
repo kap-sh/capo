@@ -16,7 +16,7 @@ class GetCloudFrontOriginAccessIdentityRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: GetCloudFrontOriginAccessIdentityRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

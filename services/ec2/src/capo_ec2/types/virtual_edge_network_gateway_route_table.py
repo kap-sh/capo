@@ -49,7 +49,7 @@ class VirtualEdgeNetworkGatewayRouteTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
     out: VirtualEdgeNetworkGatewayRouteTable = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_route_table_id = el.find(
         "virtualEdgeNetworkGatewayRouteTableId"
@@ -78,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
         import capo_ec2.types.virtual_edge_network_gateway_route_table_address_type
 
         out["address_type"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_table_address_type.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_table_address_type._deserialize_ec2_query(
                 child_address_type
             )
         )
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
         import capo_ec2.types.virtual_edge_network_gateway_route_table_state
 
         out["state"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_table_state.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_table_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -104,5 +104,5 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

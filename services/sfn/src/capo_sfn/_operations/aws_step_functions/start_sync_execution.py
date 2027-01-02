@@ -43,39 +43,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArn":
-            raise capo_sfn.errors.invalid_arn.InvalidArn.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_arn.InvalidArn._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidExecutionInput":
-            raise capo_sfn.errors.invalid_execution_input.InvalidExecutionInput.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_execution_input.InvalidExecutionInput._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidName":
-            raise capo_sfn.errors.invalid_name.InvalidName.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_name.InvalidName._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsAccessDeniedException":
-            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsInvalidStateException":
-            raise capo_sfn.errors.kms_invalid_state_exception.KmsInvalidStateException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_invalid_state_exception.KmsInvalidStateException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsThrottlingException":
-            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "StateMachineDeleting":
-            raise capo_sfn.errors.state_machine_deleting.StateMachineDeleting.from_aws_json_1_0(
+            raise capo_sfn.errors.state_machine_deleting.StateMachineDeleting._from_aws_json_1_0(
                 data, message, response=response
             )
         case "StateMachineDoesNotExist":
-            raise capo_sfn.errors.state_machine_does_not_exist.StateMachineDoesNotExist.from_aws_json_1_0(
+            raise capo_sfn.errors.state_machine_does_not_exist.StateMachineDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "StateMachineTypeNotSupported":
-            raise capo_sfn.errors.state_machine_type_not_supported.StateMachineTypeNotSupported.from_aws_json_1_0(
+            raise capo_sfn.errors.state_machine_type_not_supported.StateMachineTypeNotSupported._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.start_sync_execution_output.StartSyncExecutionOutput:
     out: capo_sfn.types.start_sync_execution_output.StartSyncExecutionOutput = (
-        capo_sfn.types.start_sync_execution_output.deserialize_aws_json_1_0(
+        capo_sfn.types.start_sync_execution_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -97,7 +97,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.start_sync_execution_output.StartSyncExecutionOutput:
     out: capo_sfn.types.start_sync_execution_output.StartSyncExecutionOutput = (
-        capo_sfn.types.start_sync_execution_output.deserialize_aws_json_1_0(
+        capo_sfn.types.start_sync_execution_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -150,7 +150,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.StartSyncExecution"
     body: bytes | None = json.dumps(
-        capo_sfn.types.start_sync_execution_input.serialize_aws_json_1_0(input_),
+        capo_sfn.types.start_sync_execution_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

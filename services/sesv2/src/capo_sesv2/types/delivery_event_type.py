@@ -14,9 +14,9 @@ DeliveryEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeliveryEventType) -> str:
+def _serialize_json(value: DeliveryEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeliveryEventType:
+def _deserialize_json(data: str) -> DeliveryEventType:
     return cast(DeliveryEventType, data)

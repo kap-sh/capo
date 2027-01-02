@@ -14,7 +14,7 @@ class DeleteTapePoolInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTapePoolInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTapePoolInput) -> dict:
     out: dict = {}
     out["PoolARN"] = value["pool_arn"]
     return out

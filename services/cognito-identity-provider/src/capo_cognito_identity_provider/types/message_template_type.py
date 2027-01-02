@@ -26,7 +26,7 @@ class MessageTemplateType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MessageTemplateType) -> dict:
+def _serialize_aws_json_1_1(value: MessageTemplateType) -> dict:
     out: dict = {}
     if "sms_message" in value:
         out["SMSMessage"] = value["sms_message"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: MessageTemplateType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MessageTemplateType:
+def _deserialize_aws_json_1_1(data: dict) -> MessageTemplateType:
     out: MessageTemplateType = {}  # type: ignore[typeddict-item]
     if data.get("SMSMessage") is not None:
         out["sms_message"] = data["SMSMessage"]

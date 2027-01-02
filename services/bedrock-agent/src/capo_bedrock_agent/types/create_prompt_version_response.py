@@ -48,7 +48,7 @@ class CreatePromptVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePromptVersionResponse:
+def _deserialize_json(data: dict) -> CreatePromptVersionResponse:
     out: CreatePromptVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -63,8 +63,10 @@ def deserialize_json(data: dict) -> CreatePromptVersionResponse:
     if data.get("variants") is not None:
         import capo_bedrock_agent.types.prompt_variant_list
 
-        out["variants"] = capo_bedrock_agent.types.prompt_variant_list.deserialize_json(
-            data["variants"]
+        out["variants"] = (
+            capo_bedrock_agent.types.prompt_variant_list._deserialize_json(
+                data["variants"]
+            )
         )
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -81,7 +83,7 @@ def deserialize_json(data: dict) -> CreatePromptVersionResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -91,7 +93,7 @@ def deserialize_json(data: dict) -> CreatePromptVersionResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> CreatePromptVersionResponse:
     return out
 
 
-def redact_sensitive(value: CreatePromptVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePromptVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variants" in value:
         out["variants"] = "*** Sensitive Data Redacted ***"

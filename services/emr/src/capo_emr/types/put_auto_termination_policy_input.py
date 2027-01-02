@@ -19,7 +19,7 @@ class PutAutoTerminationPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAutoTerminationPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutAutoTerminationPolicyInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: PutAutoTerminationPolicyInput) -> dict:
         import capo_emr.types.auto_termination_policy
 
         out["AutoTerminationPolicy"] = (
-            capo_emr.types.auto_termination_policy.serialize_aws_json_1_1(
+            capo_emr.types.auto_termination_policy._serialize_aws_json_1_1(
                 value["auto_termination_policy"]
             )
         )

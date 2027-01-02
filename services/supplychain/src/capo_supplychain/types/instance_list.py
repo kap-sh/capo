@@ -9,12 +9,12 @@ InstanceList: TypeAlias = list["capo_supplychain.types.instance.Instance"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceList:
+def _deserialize_json(data: list) -> InstanceList:
     import capo_supplychain.types.instance
 
     out: InstanceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_supplychain.types.instance.deserialize_json(item))
+        out.append(capo_supplychain.types.instance._deserialize_json(item))
     return out

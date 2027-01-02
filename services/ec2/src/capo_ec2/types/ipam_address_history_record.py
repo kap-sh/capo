@@ -50,7 +50,7 @@ class IpamAddressHistoryRecord(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
+def _deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
     out: IpamAddressHistoryRecord = {}  # type: ignore[typeddict-item]
     child_resource_owner_id = el.find("resourceOwnerId")
     if child_resource_owner_id is not None:
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
         import capo_ec2.types.ipam_address_history_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.ipam_address_history_resource_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_address_history_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
         import capo_ec2.types.ipam_compliance_status
 
         out["resource_compliance_status"] = (
-            capo_ec2.types.ipam_compliance_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_compliance_status._deserialize_ec2_query(
                 child_resource_compliance_status
             )
         )
@@ -90,7 +90,7 @@ def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
         import capo_ec2.types.ipam_overlap_status
 
         out["resource_overlap_status"] = (
-            capo_ec2.types.ipam_overlap_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_overlap_status._deserialize_ec2_query(
                 child_resource_overlap_status
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
         import capo_ec2.types.millisecond_date_time
 
         out["sampled_start_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_sampled_start_time
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecord:
         import capo_ec2.types.millisecond_date_time
 
         out["sampled_end_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_sampled_end_time
             )
         )

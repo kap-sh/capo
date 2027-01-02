@@ -11,21 +11,21 @@ SubscribedPrincipals: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscribedPrincipals:
+def _deserialize_json(data: list) -> SubscribedPrincipals:
     import capo_datazone.types.subscribed_principal
 
     out: SubscribedPrincipals = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.subscribed_principal.deserialize_json(item))
+        out.append(capo_datazone.types.subscribed_principal._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SubscribedPrincipals) -> list[Any]:
+def _redact_sensitive(value: SubscribedPrincipals) -> list[Any]:
     import capo_datazone.types.subscribed_principal
 
     return [
-        capo_datazone.types.subscribed_principal.redact_sensitive(item)
+        capo_datazone.types.subscribed_principal._redact_sensitive(item)
         for item in value
     ]

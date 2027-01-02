@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_bedrock.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_bedrock.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_bedrock.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_bedrock.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_bedrock.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_bedrock.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_bedrock.errors.validation_exception.ValidationException.from_json(
+            raise capo_bedrock.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.list_evaluation_jobs_response.ListEvaluationJobsResponse:
     out: capo_bedrock.types.list_evaluation_jobs_response.ListEvaluationJobsResponse = (
-        capo_bedrock.types.list_evaluation_jobs_response.deserialize_json(
+        capo_bedrock.types.list_evaluation_jobs_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bedrock.types.list_evaluation_jobs_response.ListEvaluationJobsResponse:
     out: capo_bedrock.types.list_evaluation_jobs_response.ListEvaluationJobsResponse = (
-        capo_bedrock.types.list_evaluation_jobs_response.deserialize_json(
+        capo_bedrock.types.list_evaluation_jobs_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -151,7 +151,7 @@ def build_request(
         params.append(
             (
                 "statusEquals",
-                capo_bedrock.types.evaluation_job_status.serialize_json(
+                capo_bedrock.types.evaluation_job_status._serialize_json(
                     input_["status_equals"]
                 ),
             )
@@ -160,7 +160,7 @@ def build_request(
         params.append(
             (
                 "applicationTypeEquals",
-                capo_bedrock.types.application_type.serialize_json(
+                capo_bedrock.types.application_type._serialize_json(
                     input_["application_type_equals"]
                 ),
             )
@@ -175,14 +175,14 @@ def build_request(
         params.append(
             (
                 "sortBy",
-                capo_bedrock.types.sort_jobs_by.serialize_json(input_["sort_by"]),
+                capo_bedrock.types.sort_jobs_by._serialize_json(input_["sort_by"]),
             )
         )
     if "sort_order" in input_:
         params.append(
             (
                 "sortOrder",
-                capo_bedrock.types.sort_order.serialize_json(input_["sort_order"]),
+                capo_bedrock.types.sort_order._serialize_json(input_["sort_order"]),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

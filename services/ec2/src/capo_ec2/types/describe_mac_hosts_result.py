@@ -19,13 +19,13 @@ class DescribeMacHostsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeMacHostsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeMacHostsResult:
     out: DescribeMacHostsResult = {}  # type: ignore[typeddict-item]
     child_mac_hosts = el.find("macHostSet")
     if child_mac_hosts is not None:
         import capo_ec2.types.mac_host_list
 
-        out["mac_hosts"] = capo_ec2.types.mac_host_list.deserialize_ec2_query(
+        out["mac_hosts"] = capo_ec2.types.mac_host_list._deserialize_ec2_query(
             child_mac_hosts
         )
     child_next_token = el.find("nextToken")

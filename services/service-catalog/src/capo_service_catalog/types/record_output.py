@@ -20,7 +20,7 @@ class RecordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordOutput) -> dict:
+def _serialize_aws_json_1_1(value: RecordOutput) -> dict:
     out: dict = {}
     if "output_key" in value:
         out["OutputKey"] = value["output_key"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: RecordOutput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RecordOutput:
     out: RecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("OutputKey") is not None:
         out["output_key"] = data["OutputKey"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecordOutput) -> dict:
+def _serialize_cbor(value: RecordOutput) -> dict:
     out: dict = {}
     if "output_key" in value:
         out["OutputKey"] = value["output_key"]
@@ -54,7 +54,7 @@ def serialize_cbor(value: RecordOutput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RecordOutput:
+def _deserialize_cbor(data: dict) -> RecordOutput:
     out: RecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("OutputKey") is not None:
         out["output_key"] = data["OutputKey"]

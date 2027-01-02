@@ -23,13 +23,15 @@ class EmailMessageActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailMessageActivity) -> dict:
+def _serialize_json(value: EmailMessageActivity) -> dict:
     out: dict = {}
     if "message_config" in value:
         import capo_pinpoint.types.journey_email_message
 
-        out["MessageConfig"] = capo_pinpoint.types.journey_email_message.serialize_json(
-            value["message_config"]
+        out["MessageConfig"] = (
+            capo_pinpoint.types.journey_email_message._serialize_json(
+                value["message_config"]
+            )
         )
     if "next_activity" in value:
         out["NextActivity"] = value["next_activity"]
@@ -40,13 +42,13 @@ def serialize_json(value: EmailMessageActivity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailMessageActivity:
+def _deserialize_json(data: dict) -> EmailMessageActivity:
     out: EmailMessageActivity = {}  # type: ignore[typeddict-item]
     if data.get("MessageConfig") is not None:
         import capo_pinpoint.types.journey_email_message
 
         out["message_config"] = (
-            capo_pinpoint.types.journey_email_message.deserialize_json(
+            capo_pinpoint.types.journey_email_message._deserialize_json(
                 data["MessageConfig"]
             )
         )

@@ -17,12 +17,12 @@ class AcceptedAssetScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptedAssetScope) -> dict:
+def _serialize_json(value: AcceptedAssetScope) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     import capo_datazone.types.filter_ids
 
-    out["filterIds"] = capo_datazone.types.filter_ids.serialize_json(
+    out["filterIds"] = capo_datazone.types.filter_ids._serialize_json(
         value["filter_ids"]
     )
     return out

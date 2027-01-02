@@ -11,7 +11,7 @@ RepositoryArtifactTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RepositoryArtifactTypeList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryArtifactTypeList:
     import capo_ecr_public.types.repository_artifact_type
 
     out: RepositoryArtifactTypeList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryArtifactTypeList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.repository_artifact_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_artifact_type._deserialize_aws_json_1_1(
                 item
             )
         )

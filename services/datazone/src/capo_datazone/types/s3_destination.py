@@ -14,14 +14,14 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Destination:
+def _deserialize_json(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]
     return out
 
 
-def redact_sensitive(value: S3Destination) -> dict[str, Any]:
+def _redact_sensitive(value: S3Destination) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "uri" in value:
         out["uri"] = "*** Sensitive Data Redacted ***"

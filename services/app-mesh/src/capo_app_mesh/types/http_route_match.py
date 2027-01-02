@@ -33,19 +33,19 @@ class HttpRouteMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRouteMatch) -> dict:
+def _serialize_json(value: HttpRouteMatch) -> dict:
     out: dict = {}
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     if "path" in value:
         import capo_app_mesh.types.http_path_match
 
-        out["path"] = capo_app_mesh.types.http_path_match.serialize_json(value["path"])
+        out["path"] = capo_app_mesh.types.http_path_match._serialize_json(value["path"])
     if "query_parameters" in value:
         import capo_app_mesh.types.http_query_parameters
 
         out["queryParameters"] = (
-            capo_app_mesh.types.http_query_parameters.serialize_json(
+            capo_app_mesh.types.http_query_parameters._serialize_json(
                 value["query_parameters"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: HttpRouteMatch) -> dict:
     if "headers" in value:
         import capo_app_mesh.types.http_route_headers
 
-        out["headers"] = capo_app_mesh.types.http_route_headers.serialize_json(
+        out["headers"] = capo_app_mesh.types.http_route_headers._serialize_json(
             value["headers"]
         )
     if "port" in value:
@@ -64,19 +64,21 @@ def serialize_json(value: HttpRouteMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpRouteMatch:
+def _deserialize_json(data: dict) -> HttpRouteMatch:
     out: HttpRouteMatch = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         out["prefix"] = data["prefix"]
     if data.get("path") is not None:
         import capo_app_mesh.types.http_path_match
 
-        out["path"] = capo_app_mesh.types.http_path_match.deserialize_json(data["path"])
+        out["path"] = capo_app_mesh.types.http_path_match._deserialize_json(
+            data["path"]
+        )
     if data.get("queryParameters") is not None:
         import capo_app_mesh.types.http_query_parameters
 
         out["query_parameters"] = (
-            capo_app_mesh.types.http_query_parameters.deserialize_json(
+            capo_app_mesh.types.http_query_parameters._deserialize_json(
                 data["queryParameters"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> HttpRouteMatch:
     if data.get("headers") is not None:
         import capo_app_mesh.types.http_route_headers
 
-        out["headers"] = capo_app_mesh.types.http_route_headers.deserialize_json(
+        out["headers"] = capo_app_mesh.types.http_route_headers._deserialize_json(
             data["headers"]
         )
     if data.get("port") is not None:

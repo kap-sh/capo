@@ -33,7 +33,7 @@ class UserIndexCapacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIndexCapacity:
+def _deserialize_json(data: dict) -> UserIndexCapacity:
     out: UserIndexCapacity = {}  # type: ignore[typeddict-item]
     if data.get("userArn") is not None:
         out["user_arn"] = data["userArn"]

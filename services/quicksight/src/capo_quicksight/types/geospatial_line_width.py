@@ -14,7 +14,7 @@ class GeospatialLineWidth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialLineWidth) -> dict:
+def _serialize_json(value: GeospatialLineWidth) -> dict:
     out: dict = {}
     if "line_width" in value:
         out["LineWidth"] = (
@@ -29,7 +29,7 @@ def serialize_json(value: GeospatialLineWidth) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialLineWidth:
+def _deserialize_json(data: dict) -> GeospatialLineWidth:
     out: GeospatialLineWidth = {}  # type: ignore[typeddict-item]
     if data.get("LineWidth") is not None:
         out["line_width"] = float(data["LineWidth"])

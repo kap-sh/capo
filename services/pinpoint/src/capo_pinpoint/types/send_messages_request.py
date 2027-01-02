@@ -16,12 +16,12 @@ class SendMessagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessagesRequest) -> dict:
+def _serialize_json(value: SendMessagesRequest) -> dict:
     out: dict = {}
     if "message_request" in value:
         import capo_pinpoint.types.message_request
 
-        out["MessageRequest"] = capo_pinpoint.types.message_request.serialize_json(
+        out["MessageRequest"] = capo_pinpoint.types.message_request._serialize_json(
             value["message_request"]
         )
     return out

@@ -9,5 +9,5 @@ CostEstimationServiceResourceState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CostEstimationServiceResourceState:
+def _deserialize_json(data: str) -> CostEstimationServiceResourceState:
     return cast(CostEstimationServiceResourceState, data)

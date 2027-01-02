@@ -9,5 +9,5 @@ ScheduledBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScheduledBy:
+def _deserialize_json(data: str) -> ScheduledBy:
     return cast(ScheduledBy, data)

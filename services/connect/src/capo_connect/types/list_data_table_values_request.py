@@ -31,19 +31,19 @@ class ListDataTableValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataTableValuesRequest) -> dict:
+def _serialize_json(value: ListDataTableValuesRequest) -> dict:
     out: dict = {}
     if "record_ids" in value:
         import capo_connect.types.record_ids
 
-        out["RecordIds"] = capo_connect.types.record_ids.serialize_json(
+        out["RecordIds"] = capo_connect.types.record_ids._serialize_json(
             value["record_ids"]
         )
     if "primary_attribute_values" in value:
         import capo_connect.types.primary_attribute_value_filters
 
         out["PrimaryAttributeValues"] = (
-            capo_connect.types.primary_attribute_value_filters.serialize_json(
+            capo_connect.types.primary_attribute_value_filters._serialize_json(
                 value["primary_attribute_values"]
             )
         )

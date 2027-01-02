@@ -16,5 +16,5 @@ ErrorCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ErrorCategory:
+def _deserialize_json(data: str) -> ErrorCategory:
     return cast(ErrorCategory, data)

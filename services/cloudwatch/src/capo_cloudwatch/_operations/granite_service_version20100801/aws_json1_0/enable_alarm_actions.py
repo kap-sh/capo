@@ -76,7 +76,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.EnableAlarmActions"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.enable_alarm_actions_input.serialize_aws_json_1_0(input_),
+        capo_cloudwatch.types.enable_alarm_actions_input._serialize_aws_json_1_0(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

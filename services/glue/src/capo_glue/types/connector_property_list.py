@@ -11,21 +11,21 @@ ConnectorPropertyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorPropertyList) -> list:
+def _serialize_aws_json_1_1(value: ConnectorPropertyList) -> list:
     import capo_glue.types.connector_property
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.connector_property.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.connector_property._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConnectorPropertyList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectorPropertyList:
     import capo_glue.types.connector_property
 
     out: ConnectorPropertyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.connector_property.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.connector_property._deserialize_aws_json_1_1(item))
     return out

@@ -17,7 +17,7 @@ class DeleteLicenseServerEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLicenseServerEndpointRequest) -> dict:
+def _serialize_json(value: DeleteLicenseServerEndpointRequest) -> dict:
     out: dict = {}
     out["LicenseServerEndpointArn"] = value["license_server_endpoint_arn"]
     out["ServerType"] = value["server_type"]

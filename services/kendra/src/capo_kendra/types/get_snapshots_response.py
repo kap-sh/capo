@@ -27,13 +27,13 @@ class GetSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSnapshotsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSnapshotsResponse:
     out: GetSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapShotTimeFilter") is not None:
         import capo_kendra.types.time_range
 
         out["snap_shot_time_filter"] = (
-            capo_kendra.types.time_range.deserialize_aws_json_1_1(
+            capo_kendra.types.time_range._deserialize_aws_json_1_1(
                 data["SnapShotTimeFilter"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSnapshotsResponse:
         import capo_kendra.types.snapshots_data_header_fields
 
         out["snapshots_data_header"] = (
-            capo_kendra.types.snapshots_data_header_fields.deserialize_aws_json_1_1(
+            capo_kendra.types.snapshots_data_header_fields._deserialize_aws_json_1_1(
                 data["SnapshotsDataHeader"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSnapshotsResponse:
         import capo_kendra.types.snapshots_data_records
 
         out["snapshots_data"] = (
-            capo_kendra.types.snapshots_data_records.deserialize_aws_json_1_1(
+            capo_kendra.types.snapshots_data_records._deserialize_aws_json_1_1(
                 data["SnapshotsData"]
             )
         )

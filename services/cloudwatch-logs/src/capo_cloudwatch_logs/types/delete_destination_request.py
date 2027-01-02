@@ -14,7 +14,7 @@ class DeleteDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDestinationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDestinationRequest) -> dict:
     out: dict = {}
     out["destinationName"] = value["destination_name"]
     return out

@@ -294,7 +294,7 @@ class AsyncACMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -372,7 +372,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToCertificate")
         )
         input_: capo_acm.types.add_tags_to_certificate_request.AddTagsToCertificateRequest = {
@@ -433,7 +433,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAcmeDomainValidation")
         )
         input_: capo_acm.types.create_acme_domain_validation_request.CreateAcmeDomainValidationRequest = {
@@ -501,7 +501,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAcmeEndpoint")
         )
         input_: capo_acm.types.create_acme_endpoint_request.CreateAcmeEndpointRequest = {
@@ -571,7 +571,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAcmeExternalAccountBinding")
         )
         input_: capo_acm.types.create_acme_external_account_binding_request.CreateAcmeExternalAccountBindingRequest = {
@@ -627,7 +627,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAcmeDomainValidation")
         )
         input_: capo_acm.types.delete_acme_domain_validation_request.DeleteAcmeDomainValidationRequest = {
@@ -675,7 +675,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAcmeEndpoint")
         )
         input_: capo_acm.types.delete_acme_endpoint_request.DeleteAcmeEndpointRequest = {
@@ -722,7 +722,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAcmeExternalAccountBinding")
         )
         input_: capo_acm.types.delete_acme_external_account_binding_request.DeleteAcmeExternalAccountBindingRequest = {
@@ -772,7 +772,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificate")
         )
         input_: capo_acm.types.delete_certificate_request.DeleteCertificateRequest = {
@@ -835,7 +835,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMemberCertificate")
         )
         input_: capo_acm.types.delete_member_certificate_input.DeleteMemberCertificateInput = {
@@ -898,7 +898,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMemberCertificateAuthority")
         )
         input_: capo_acm.types.delete_member_certificate_authority_input.DeleteMemberCertificateAuthorityInput = {
@@ -957,11 +957,11 @@ class AsyncACMClient:
         ) -> dict[str, Any]:
             import capo_acm.types.describe_acme_account_response
 
-            return capo_acm.types.describe_acme_account_response.redact_sensitive(
+            return capo_acm.types.describe_acme_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAcmeAccount", redact_output=_redact_output),
         )
@@ -1013,7 +1013,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAcmeDomainValidation")
         )
         input_: capo_acm.types.describe_acme_domain_validation_request.DescribeAcmeDomainValidationRequest = {
@@ -1180,7 +1180,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAcmeEndpoint")
         )
         input_: capo_acm.types.describe_acme_endpoint_request.DescribeAcmeEndpointRequest = {
@@ -1343,7 +1343,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAcmeExternalAccountBinding")
         )
         input_: capo_acm.types.describe_acme_external_account_binding_request.DescribeAcmeExternalAccountBindingRequest = {
@@ -1391,7 +1391,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificate")
         )
         input_: capo_acm.types.describe_certificate_request.DescribeCertificateRequest = {
@@ -1521,16 +1521,16 @@ class AsyncACMClient:
         ) -> dict[str, Any]:
             import capo_acm.types.export_certificate_request
 
-            return capo_acm.types.export_certificate_request.redact_sensitive(input_)
+            return capo_acm.types.export_certificate_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_acm.types.export_certificate_response.ExportCertificateResponse",
         ) -> dict[str, Any]:
             import capo_acm.types.export_certificate_response
 
-            return capo_acm.types.export_certificate_response.redact_sensitive(output)
+            return capo_acm.types.export_certificate_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportCertificate",
@@ -1577,7 +1577,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountConfiguration")
         )
 
@@ -1629,11 +1629,11 @@ class AsyncACMClient:
         ) -> dict[str, Any]:
             import capo_acm.types.get_acme_external_account_binding_credentials_response
 
-            return capo_acm.types.get_acme_external_account_binding_credentials_response.redact_sensitive(
+            return capo_acm.types.get_acme_external_account_binding_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAcmeExternalAccountBindingCredentials", redact_output=_redact_output
@@ -1685,7 +1685,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCertificate")
         )
         input_: capo_acm.types.get_certificate_request.GetCertificateRequest = {
@@ -1746,7 +1746,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInventoryConfiguration")
         )
         input_: capo_acm.types.get_inventory_configuration_input.GetInventoryConfigurationInput = {}
@@ -1815,7 +1815,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInventoryInsights")
         )
         input_: capo_acm.types.get_inventory_insights_input.GetInventoryInsightsInput = {
@@ -1884,9 +1884,9 @@ class AsyncACMClient:
         ) -> dict[str, Any]:
             import capo_acm.types.import_certificate_request
 
-            return capo_acm.types.import_certificate_request.redact_sensitive(input_)
+            return capo_acm.types.import_certificate_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportCertificate", redact_input=_redact_input),
         )
@@ -1953,9 +1953,9 @@ class AsyncACMClient:
         ) -> dict[str, Any]:
             import capo_acm.types.list_acme_accounts_response
 
-            return capo_acm.types.list_acme_accounts_response.redact_sensitive(output)
+            return capo_acm.types.list_acme_accounts_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAcmeAccounts", redact_output=_redact_output),
         )
@@ -2038,7 +2038,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAcmeDomainValidations")
         )
         input_: capo_acm.types.list_acme_domain_validations_request.ListAcmeDomainValidationsRequest = {
@@ -2117,7 +2117,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAcmeEndpoints")
         )
         input_: capo_acm.types.list_acme_endpoints_request.ListAcmeEndpointsRequest = {}
@@ -2195,7 +2195,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAcmeExternalAccountBindings")
         )
         input_: capo_acm.types.list_acme_external_account_bindings_request.ListAcmeExternalAccountBindingsRequest = {
@@ -2276,7 +2276,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateDomainValidations")
         )
         input_: capo_acm.types.list_certificate_domain_validations_request.ListCertificateDomainValidationsRequest = {
@@ -2371,7 +2371,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificates")
         )
         input_: capo_acm.types.list_certificates_request.ListCertificatesRequest = {}
@@ -2499,7 +2499,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInventoryFindings")
         )
         input_: capo_acm.types.list_inventory_findings_input.ListInventoryFindingsInput = {
@@ -2595,7 +2595,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInventoryRelatedResources")
         )
         input_: capo_acm.types.list_inventory_related_resources_input.ListInventoryRelatedResourcesInput = {
@@ -2687,7 +2687,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInventoryUsages")
         )
         input_: capo_acm.types.list_inventory_usages_input.ListInventoryUsagesInput = {
@@ -2763,7 +2763,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForCertificate")
         )
         input_: capo_acm.types.list_tags_for_certificate_request.ListTagsForCertificateRequest = {
@@ -2810,7 +2810,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_acm.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2861,7 +2861,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountConfiguration")
         )
         input_: capo_acm.types.put_account_configuration_request.PutAccountConfigurationRequest = {
@@ -2967,7 +2967,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInventoryConfiguration")
         )
         input_: capo_acm.types.put_inventory_configuration_input.PutInventoryConfigurationInput = {
@@ -3029,7 +3029,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromCertificate")
         )
         input_: capo_acm.types.remove_tags_from_certificate_request.RemoveTagsFromCertificateRequest = {
@@ -3077,7 +3077,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RenewCertificate")
         )
         input_: capo_acm.types.renew_certificate_request.RenewCertificateRequest = {
@@ -3138,7 +3138,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RenewMemberCertificate")
         )
         input_: capo_acm.types.renew_member_certificate_input.RenewMemberCertificateInput = {
@@ -3228,7 +3228,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestCertificate")
         )
         input_: capo_acm.types.request_certificate_request.RequestCertificateRequest = {
@@ -3302,7 +3302,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResendValidationEmail")
         )
         input_: capo_acm.types.resend_validation_email_request.ResendValidationEmailRequest = {
@@ -3365,7 +3365,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreMemberCertificateAuthority")
         )
         input_: capo_acm.types.restore_member_certificate_authority_input.RestoreMemberCertificateAuthorityInput = {
@@ -3416,7 +3416,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeAcmeAccount")
         )
         input_: capo_acm.types.revoke_acme_account_request.RevokeAcmeAccountRequest = {
@@ -3466,7 +3466,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeAcmeExternalAccountBinding")
         )
         input_: capo_acm.types.revoke_acme_external_account_binding_request.RevokeAcmeExternalAccountBindingRequest = {
@@ -3520,7 +3520,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeCertificate")
         )
         input_: capo_acm.types.revoke_certificate_request.RevokeCertificateRequest = {
@@ -3586,7 +3586,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeMemberCertificate")
         )
         input_: capo_acm.types.revoke_member_certificate_input.RevokeMemberCertificateInput = {
@@ -3652,7 +3652,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeMemberIssuedCertificate")
         )
         input_: capo_acm.types.revoke_member_issued_certificate_input.RevokeMemberIssuedCertificateInput = {
@@ -3718,7 +3718,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchCertificates")
         )
         input_: capo_acm.types.search_certificates_request.SearchCertificatesRequest = {}
@@ -3834,7 +3834,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchInventory")
         )
         input_: capo_acm.types.search_inventory_input.SearchInventoryInput = {}
@@ -3922,7 +3922,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_acm.types.tag_resource_request.TagResourceRequest = {
@@ -3970,7 +3970,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_acm.types.untag_resource_request.UntagResourceRequest = {
@@ -4024,7 +4024,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAcmeDomainValidation")
         )
         input_: capo_acm.types.update_acme_domain_validation_request.UpdateAcmeDomainValidationRequest = {
@@ -4085,7 +4085,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAcmeEndpoint")
         )
         input_: capo_acm.types.update_acme_endpoint_request.UpdateAcmeEndpointRequest = {
@@ -4142,7 +4142,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCertificateOptions")
         )
         input_: capo_acm.types.update_certificate_options_request.UpdateCertificateOptionsRequest = {
@@ -4212,7 +4212,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMemberCertificateAuthority")
         )
         input_: capo_acm.types.update_member_certificate_authority_input.UpdateMemberCertificateAuthorityInput = {
@@ -4279,7 +4279,7 @@ class AsyncACMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMemberCertificateOptions")
         )
         input_: capo_acm.types.update_member_certificate_options_input.UpdateMemberCertificateOptionsInput = {

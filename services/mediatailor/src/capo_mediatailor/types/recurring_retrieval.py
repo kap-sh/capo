@@ -36,13 +36,13 @@ class RecurringRetrieval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurringRetrieval) -> dict:
+def _serialize_json(value: RecurringRetrieval) -> dict:
     out: dict = {}
     if "dynamic_variables" in value:
         import capo_mediatailor.types.__map_of__string
 
         out["DynamicVariables"] = (
-            capo_mediatailor.types.__map_of__string.serialize_json(
+            capo_mediatailor.types.__map_of__string._serialize_json(
                 value["dynamic_variables"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: RecurringRetrieval) -> dict:
         import capo_mediatailor.types.traffic_shaping_type
 
         out["TrafficShapingType"] = (
-            capo_mediatailor.types.traffic_shaping_type.serialize_json(
+            capo_mediatailor.types.traffic_shaping_type._serialize_json(
                 value["traffic_shaping_type"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: RecurringRetrieval) -> dict:
         import capo_mediatailor.types.traffic_shaping_retrieval_window
 
         out["TrafficShapingRetrievalWindow"] = (
-            capo_mediatailor.types.traffic_shaping_retrieval_window.serialize_json(
+            capo_mediatailor.types.traffic_shaping_retrieval_window._serialize_json(
                 value["traffic_shaping_retrieval_window"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: RecurringRetrieval) -> dict:
         import capo_mediatailor.types.traffic_shaping_tps_configuration
 
         out["TrafficShapingTpsConfiguration"] = (
-            capo_mediatailor.types.traffic_shaping_tps_configuration.serialize_json(
+            capo_mediatailor.types.traffic_shaping_tps_configuration._serialize_json(
                 value["traffic_shaping_tps_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecurringRetrieval:
+def _deserialize_json(data: dict) -> RecurringRetrieval:
     out: RecurringRetrieval = {}  # type: ignore[typeddict-item]
     if data.get("DynamicVariables") is not None:
         import capo_mediatailor.types.__map_of__string
 
         out["dynamic_variables"] = (
-            capo_mediatailor.types.__map_of__string.deserialize_json(
+            capo_mediatailor.types.__map_of__string._deserialize_json(
                 data["DynamicVariables"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RecurringRetrieval:
         import capo_mediatailor.types.traffic_shaping_type
 
         out["traffic_shaping_type"] = (
-            capo_mediatailor.types.traffic_shaping_type.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_type._deserialize_json(
                 data["TrafficShapingType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> RecurringRetrieval:
         import capo_mediatailor.types.traffic_shaping_retrieval_window
 
         out["traffic_shaping_retrieval_window"] = (
-            capo_mediatailor.types.traffic_shaping_retrieval_window.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_retrieval_window._deserialize_json(
                 data["TrafficShapingRetrievalWindow"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> RecurringRetrieval:
         import capo_mediatailor.types.traffic_shaping_tps_configuration
 
         out["traffic_shaping_tps_configuration"] = (
-            capo_mediatailor.types.traffic_shaping_tps_configuration.deserialize_json(
+            capo_mediatailor.types.traffic_shaping_tps_configuration._deserialize_json(
                 data["TrafficShapingTpsConfiguration"]
             )
         )

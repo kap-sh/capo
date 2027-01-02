@@ -19,7 +19,7 @@ class PutMultiRegionAccessPointPolicyInput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutMultiRegionAccessPointPolicyInput, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -27,7 +27,7 @@ def serialize_xml(
     SubElement(el, "Policy").text = str(value["policy"])
 
 
-def deserialize_xml(el: Element) -> PutMultiRegionAccessPointPolicyInput:
+def _deserialize_xml(el: Element) -> PutMultiRegionAccessPointPolicyInput:
     out: PutMultiRegionAccessPointPolicyInput = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

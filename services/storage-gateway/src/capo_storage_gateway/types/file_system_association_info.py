@@ -50,7 +50,7 @@ class FileSystemAssociationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
     out: FileSystemAssociationInfo = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemAssociationARN") is not None:
         out["file_system_association_arn"] = data["FileSystemAssociationARN"]
@@ -65,14 +65,14 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("CacheAttributes") is not None:
         import capo_storage_gateway.types.cache_attributes
 
         out["cache_attributes"] = (
-            capo_storage_gateway.types.cache_attributes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._deserialize_aws_json_1_1(
                 data["CacheAttributes"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
         import capo_storage_gateway.types.endpoint_network_configuration
 
         out["endpoint_network_configuration"] = (
-            capo_storage_gateway.types.endpoint_network_configuration.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.endpoint_network_configuration._deserialize_aws_json_1_1(
                 data["EndpointNetworkConfiguration"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
         import capo_storage_gateway.types.file_system_association_status_details
 
         out["file_system_association_status_details"] = (
-            capo_storage_gateway.types.file_system_association_status_details.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_system_association_status_details._deserialize_aws_json_1_1(
                 data["FileSystemAssociationStatusDetails"]
             )
         )

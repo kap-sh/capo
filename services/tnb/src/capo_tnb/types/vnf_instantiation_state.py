@@ -9,5 +9,5 @@ VnfInstantiationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VnfInstantiationState:
+def _deserialize_json(data: str) -> VnfInstantiationState:
     return cast(VnfInstantiationState, data)

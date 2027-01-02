@@ -34,13 +34,13 @@ class AwsEc2VpcPeeringConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcPeeringConnectionDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcPeeringConnectionDetails) -> dict:
     out: dict = {}
     if "accepter_vpc_info" in value:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details
 
         out["AccepterVpcInfo"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details._serialize_json(
                 value["accepter_vpc_info"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details
 
         out["RequesterVpcInfo"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details._serialize_json(
                 value["requester_vpc_info"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details
 
         out["Status"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details._serialize_json(
                 value["status"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionDetails:
     out: AwsEc2VpcPeeringConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("AccepterVpcInfo") is not None:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details
 
         out["accepter_vpc_info"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details._deserialize_json(
                 data["AccepterVpcInfo"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionDetails:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details
 
         out["requester_vpc_info"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_vpc_info_details._deserialize_json(
                 data["RequesterVpcInfo"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionDetails:
         import capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details
 
         out["status"] = (
-            capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpc_peering_connection_status_details._deserialize_json(
                 data["Status"]
             )
         )

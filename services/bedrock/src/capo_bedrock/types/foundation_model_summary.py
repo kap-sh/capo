@@ -48,7 +48,7 @@ class FoundationModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FoundationModelSummary:
+def _deserialize_json(data: dict) -> FoundationModelSummary:
     out: FoundationModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FoundationModelSummary:
         import capo_bedrock.types.model_modality_list
 
         out["input_modalities"] = (
-            capo_bedrock.types.model_modality_list.deserialize_json(
+            capo_bedrock.types.model_modality_list._deserialize_json(
                 data["inputModalities"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> FoundationModelSummary:
         import capo_bedrock.types.model_modality_list
 
         out["output_modalities"] = (
-            capo_bedrock.types.model_modality_list.deserialize_json(
+            capo_bedrock.types.model_modality_list._deserialize_json(
                 data["outputModalities"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> FoundationModelSummary:
         import capo_bedrock.types.model_customization_list
 
         out["customizations_supported"] = (
-            capo_bedrock.types.model_customization_list.deserialize_json(
+            capo_bedrock.types.model_customization_list._deserialize_json(
                 data["customizationsSupported"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> FoundationModelSummary:
         import capo_bedrock.types.inference_type_list
 
         out["inference_types_supported"] = (
-            capo_bedrock.types.inference_type_list.deserialize_json(
+            capo_bedrock.types.inference_type_list._deserialize_json(
                 data["inferenceTypesSupported"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> FoundationModelSummary:
         import capo_bedrock.types.foundation_model_lifecycle
 
         out["model_lifecycle"] = (
-            capo_bedrock.types.foundation_model_lifecycle.deserialize_json(
+            capo_bedrock.types.foundation_model_lifecycle._deserialize_json(
                 data["modelLifecycle"]
             )
         )

@@ -9,9 +9,9 @@ CPUArchitecture: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CPUArchitecture) -> str:
+def _serialize_aws_json_1_1(value: CPUArchitecture) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CPUArchitecture:
+def _deserialize_aws_json_1_1(data: str) -> CPUArchitecture:
     return cast(CPUArchitecture, data)

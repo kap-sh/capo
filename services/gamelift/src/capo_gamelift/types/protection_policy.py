@@ -9,18 +9,18 @@ ProtectionPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectionPolicy) -> str:
+def _serialize_aws_json_1_1(value: ProtectionPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProtectionPolicy:
+def _deserialize_aws_json_1_1(data: str) -> ProtectionPolicy:
     return cast(ProtectionPolicy, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProtectionPolicy) -> str:
+def _serialize_cbor(value: ProtectionPolicy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ProtectionPolicy:
+def _deserialize_cbor(data: str) -> ProtectionPolicy:
     return cast(ProtectionPolicy, data)

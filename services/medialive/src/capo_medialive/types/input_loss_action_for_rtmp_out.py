@@ -10,9 +10,9 @@ InputLossActionForRtmpOut: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputLossActionForRtmpOut) -> str:
+def _serialize_json(value: InputLossActionForRtmpOut) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputLossActionForRtmpOut:
+def _deserialize_json(data: str) -> InputLossActionForRtmpOut:
     return cast(InputLossActionForRtmpOut, data)

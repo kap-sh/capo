@@ -23,7 +23,7 @@ class DBClusterStatusInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterStatusInfo:
+def _deserialize_query(el: Element) -> DBClusterStatusInfo:
     out: DBClusterStatusInfo = {}  # type: ignore[typeddict-item]
     child_status_type = el.find("StatusType")
     if child_status_type is not None:

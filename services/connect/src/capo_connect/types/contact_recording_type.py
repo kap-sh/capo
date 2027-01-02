@@ -10,5 +10,5 @@ ContactRecordingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactRecordingType) -> str:
+def _serialize_json(value: ContactRecordingType) -> str:
     return value

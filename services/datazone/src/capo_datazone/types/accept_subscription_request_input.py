@@ -32,26 +32,26 @@ class AcceptSubscriptionRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptSubscriptionRequestInput) -> dict:
+def _serialize_json(value: AcceptSubscriptionRequestInput) -> dict:
     out: dict = {}
     if "decision_comment" in value:
         out["decisionComment"] = value["decision_comment"]
     if "asset_scopes" in value:
         import capo_datazone.types.accepted_asset_scopes
 
-        out["assetScopes"] = capo_datazone.types.accepted_asset_scopes.serialize_json(
+        out["assetScopes"] = capo_datazone.types.accepted_asset_scopes._serialize_json(
             value["asset_scopes"]
         )
     if "asset_permissions" in value:
         import capo_datazone.types.asset_permissions
 
-        out["assetPermissions"] = capo_datazone.types.asset_permissions.serialize_json(
+        out["assetPermissions"] = capo_datazone.types.asset_permissions._serialize_json(
             value["asset_permissions"]
         )
     return out
 
 
-def redact_sensitive(value: AcceptSubscriptionRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "decision_comment" in value:
         out["decision_comment"] = "*** Sensitive Data Redacted ***"

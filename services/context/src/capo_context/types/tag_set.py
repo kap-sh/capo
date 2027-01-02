@@ -9,9 +9,9 @@ TagSet: TypeAlias = list["capo_context.types.tag_string.TagString"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagSet) -> list:
+def _serialize_cbor(value: TagSet) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> TagSet:
+def _deserialize_cbor(data: list) -> TagSet:
     return [item for item in data if item is not None]

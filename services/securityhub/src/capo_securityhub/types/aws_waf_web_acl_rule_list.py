@@ -11,21 +11,21 @@ AwsWafWebAclRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafWebAclRuleList) -> list:
+def _serialize_json(value: AwsWafWebAclRuleList) -> list:
     import capo_securityhub.types.aws_waf_web_acl_rule
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.aws_waf_web_acl_rule.serialize_json(item))
+        out.append(capo_securityhub.types.aws_waf_web_acl_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AwsWafWebAclRuleList:
+def _deserialize_json(data: list) -> AwsWafWebAclRuleList:
     import capo_securityhub.types.aws_waf_web_acl_rule
 
     out: AwsWafWebAclRuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.aws_waf_web_acl_rule.deserialize_json(item))
+        out.append(capo_securityhub.types.aws_waf_web_acl_rule._deserialize_json(item))
     return out

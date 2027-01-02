@@ -16,7 +16,7 @@ class AwsEcsServicePlacementConstraintsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServicePlacementConstraintsDetails) -> dict:
+def _serialize_json(value: AwsEcsServicePlacementConstraintsDetails) -> dict:
     out: dict = {}
     if "expression" in value:
         out["Expression"] = value["expression"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEcsServicePlacementConstraintsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServicePlacementConstraintsDetails:
+def _deserialize_json(data: dict) -> AwsEcsServicePlacementConstraintsDetails:
     out: AwsEcsServicePlacementConstraintsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]

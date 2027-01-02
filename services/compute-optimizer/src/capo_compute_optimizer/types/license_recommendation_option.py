@@ -33,7 +33,7 @@ class LicenseRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
+def _deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
     out: LicenseRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("rank") is not None:
         out["rank"] = data["rank"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.license_edition
 
         out["license_edition"] = (
-            capo_compute_optimizer.types.license_edition.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_edition._deserialize_aws_json_1_0(
                 data["licenseEdition"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.license_model
 
         out["license_model"] = (
-            capo_compute_optimizer.types.license_model.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_model._deserialize_aws_json_1_0(
                 data["licenseModel"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LicenseRecommendationOption:
+def _deserialize_cbor(data: dict) -> LicenseRecommendationOption:
     out: LicenseRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("rank") is not None:
         out["rank"] = data["rank"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.license_edition
 
         out["license_edition"] = (
-            capo_compute_optimizer.types.license_edition.deserialize_cbor(
+            capo_compute_optimizer.types.license_edition._deserialize_cbor(
                 data["licenseEdition"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.license_model
 
         out["license_model"] = (
-            capo_compute_optimizer.types.license_model.deserialize_cbor(
+            capo_compute_optimizer.types.license_model._deserialize_cbor(
                 data["licenseModel"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> LicenseRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )

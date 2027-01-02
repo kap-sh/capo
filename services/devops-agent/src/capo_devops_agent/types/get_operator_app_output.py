@@ -28,26 +28,26 @@ class GetOperatorAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOperatorAppOutput:
+def _deserialize_json(data: dict) -> GetOperatorAppOutput:
     out: GetOperatorAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("operatorAppUrl") is not None:
         out["operator_app_url"] = data["operatorAppUrl"]
     if data.get("iam") is not None:
         import capo_devops_agent.types.iam_auth_configuration
 
-        out["iam"] = capo_devops_agent.types.iam_auth_configuration.deserialize_json(
+        out["iam"] = capo_devops_agent.types.iam_auth_configuration._deserialize_json(
             data["iam"]
         )
     if data.get("idc") is not None:
         import capo_devops_agent.types.idc_auth_configuration
 
-        out["idc"] = capo_devops_agent.types.idc_auth_configuration.deserialize_json(
+        out["idc"] = capo_devops_agent.types.idc_auth_configuration._deserialize_json(
             data["idc"]
         )
     if data.get("idp") is not None:
         import capo_devops_agent.types.idp_auth_configuration
 
-        out["idp"] = capo_devops_agent.types.idp_auth_configuration.deserialize_json(
+        out["idp"] = capo_devops_agent.types.idp_auth_configuration._deserialize_json(
             data["idp"]
         )
     return out

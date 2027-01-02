@@ -19,13 +19,13 @@ class UpdateParameterGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateParameterGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     import capo_memorydb.types.parameter_name_value_list
 
     out["ParameterNameValues"] = (
-        capo_memorydb.types.parameter_name_value_list.serialize_aws_json_1_1(
+        capo_memorydb.types.parameter_name_value_list._serialize_aws_json_1_1(
             value["parameter_name_values"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: UpdateParameterGroupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateParameterGroupRequest) -> dict:
+def _serialize_cbor(value: UpdateParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     import capo_memorydb.types.parameter_name_value_list
 
     out["ParameterNameValues"] = (
-        capo_memorydb.types.parameter_name_value_list.serialize_cbor(
+        capo_memorydb.types.parameter_name_value_list._serialize_cbor(
             value["parameter_name_values"]
         )
     )

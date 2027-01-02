@@ -11,21 +11,21 @@ Records: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Records:
+def _deserialize_json(data: list) -> Records:
     import capo_guardduty.types.investigation_record
 
     out: Records = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.investigation_record.deserialize_json(item))
+        out.append(capo_guardduty.types.investigation_record._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Records) -> list[Any]:
+def _redact_sensitive(value: Records) -> list[Any]:
     import capo_guardduty.types.investigation_record
 
     return [
-        capo_guardduty.types.investigation_record.redact_sensitive(item)
+        capo_guardduty.types.investigation_record._redact_sensitive(item)
         for item in value
     ]

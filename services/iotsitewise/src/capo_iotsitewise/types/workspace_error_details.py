@@ -17,12 +17,12 @@ class WorkspaceErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceErrorDetails:
+def _deserialize_json(data: dict) -> WorkspaceErrorDetails:
     out: WorkspaceErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_iotsitewise.types.error_code
 
-        out["code"] = capo_iotsitewise.types.error_code.deserialize_json(data["code"])
+        out["code"] = capo_iotsitewise.types.error_code._deserialize_json(data["code"])
     else:
         import typing
 

@@ -18,13 +18,13 @@ class PutDashboardOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutDashboardOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardValidationMessages") is not None:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_aws_json_1_0(
                 data["DashboardValidationMessages"]
             )
         )
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_0(data: dict) -> PutDashboardOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutDashboardOutput:
+def _deserialize_query(el: Element) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     child_dashboard_validation_messages = el.find("DashboardValidationMessages")
     if child_dashboard_validation_messages is not None:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_query(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_query(
                 child_dashboard_validation_messages
             )
         )
@@ -47,13 +47,13 @@ def deserialize_query(el: Element) -> PutDashboardOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutDashboardOutput:
+def _deserialize_cbor(data: dict) -> PutDashboardOutput:
     out: PutDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardValidationMessages") is not None:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_cbor(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_cbor(
                 data["DashboardValidationMessages"]
             )
         )

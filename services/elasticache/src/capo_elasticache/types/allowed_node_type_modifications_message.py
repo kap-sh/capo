@@ -22,14 +22,14 @@ class AllowedNodeTypeModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AllowedNodeTypeModificationsMessage:
+def _deserialize_query(el: Element) -> AllowedNodeTypeModificationsMessage:
     out: AllowedNodeTypeModificationsMessage = {}  # type: ignore[typeddict-item]
     child_scale_up_modifications = el.find("ScaleUpModifications")
     if child_scale_up_modifications is not None:
         import capo_elasticache.types.node_type_list
 
         out["scale_up_modifications"] = (
-            capo_elasticache.types.node_type_list.deserialize_query(
+            capo_elasticache.types.node_type_list._deserialize_query(
                 child_scale_up_modifications
             )
         )
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> AllowedNodeTypeModificationsMessage:
         import capo_elasticache.types.node_type_list
 
         out["scale_down_modifications"] = (
-            capo_elasticache.types.node_type_list.deserialize_query(
+            capo_elasticache.types.node_type_list._deserialize_query(
                 child_scale_down_modifications
             )
         )

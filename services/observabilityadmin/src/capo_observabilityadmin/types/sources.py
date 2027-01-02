@@ -9,12 +9,12 @@ Sources: TypeAlias = list["capo_observabilityadmin.types.source.Source"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Sources:
+def _deserialize_json(data: list) -> Sources:
     import capo_observabilityadmin.types.source
 
     out: Sources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.source.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.source._deserialize_json(item))
     return out

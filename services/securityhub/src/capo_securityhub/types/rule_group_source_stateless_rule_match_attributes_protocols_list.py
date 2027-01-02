@@ -11,13 +11,13 @@ RuleGroupSourceStatelessRuleMatchAttributesProtocolsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: RuleGroupSourceStatelessRuleMatchAttributesProtocolsList,
 ) -> list:
     return list(value)
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> RuleGroupSourceStatelessRuleMatchAttributesProtocolsList:
     return [item for item in data if item is not None]

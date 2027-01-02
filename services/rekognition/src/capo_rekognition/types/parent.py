@@ -14,7 +14,7 @@ class Parent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Parent:
+def _deserialize_aws_json_1_1(data: dict) -> Parent:
     out: Parent = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

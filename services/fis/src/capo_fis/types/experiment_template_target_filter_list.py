@@ -11,7 +11,7 @@ ExperimentTemplateTargetFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentTemplateTargetFilterList:
+def _deserialize_json(data: list) -> ExperimentTemplateTargetFilterList:
     import capo_fis.types.experiment_template_target_filter
 
     out: ExperimentTemplateTargetFilterList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ExperimentTemplateTargetFilterList:
         if item is None:
             continue
         out.append(
-            capo_fis.types.experiment_template_target_filter.deserialize_json(item)
+            capo_fis.types.experiment_template_target_filter._deserialize_json(item)
         )
     return out

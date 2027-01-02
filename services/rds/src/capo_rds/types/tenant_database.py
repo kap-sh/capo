@@ -49,13 +49,13 @@ class TenantDatabase(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TenantDatabase:
+def _deserialize_query(el: Element) -> TenantDatabase:
     out: TenantDatabase = {}  # type: ignore[typeddict-item]
     child_tenant_database_create_time = el.find("TenantDatabaseCreateTime")
     if child_tenant_database_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["tenant_database_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["tenant_database_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_tenant_database_create_time
         )
     child_db_instance_identifier = el.find("DBInstanceIdentifier")
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> TenantDatabase:
         import capo_rds.types.tenant_database_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.tenant_database_pending_modified_values.deserialize_query(
+            capo_rds.types.tenant_database_pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -105,24 +105,26 @@ def deserialize_query(el: Element) -> TenantDatabase:
     if child_master_user_secret is not None:
         import capo_rds.types.master_user_secret
 
-        out["master_user_secret"] = capo_rds.types.master_user_secret.deserialize_query(
-            child_master_user_secret
+        out["master_user_secret"] = (
+            capo_rds.types.master_user_secret._deserialize_query(
+                child_master_user_secret
+            )
         )
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out
 
 
-def redact_sensitive(value: TenantDatabase) -> dict[str, Any]:
+def _redact_sensitive(value: TenantDatabase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pending_modified_values" in value:
         import capo_rds.types.tenant_database_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.tenant_database_pending_modified_values.redact_sensitive(
+            capo_rds.types.tenant_database_pending_modified_values._redact_sensitive(
                 value["pending_modified_values"]
             )
         )

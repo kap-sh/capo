@@ -36,7 +36,7 @@ class GetDataflowEndpointGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataflowEndpointGroupResponse:
+def _deserialize_json(data: dict) -> GetDataflowEndpointGroupResponse:
     out: GetDataflowEndpointGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataflowEndpointGroupId") is not None:
         out["dataflow_endpoint_group_id"] = data["dataflowEndpointGroupId"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> GetDataflowEndpointGroupResponse:
         import capo_groundstation.types.endpoint_details_list
 
         out["endpoints_details"] = (
-            capo_groundstation.types.endpoint_details_list.deserialize_json(
+            capo_groundstation.types.endpoint_details_list._deserialize_json(
                 data["endpointsDetails"]
             )
         )
     if data.get("tags") is not None:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._deserialize_json(data["tags"])
     if data.get("contactPrePassDurationSeconds") is not None:
         out["contact_pre_pass_duration_seconds"] = data["contactPrePassDurationSeconds"]
     if data.get("contactPostPassDurationSeconds") is not None:

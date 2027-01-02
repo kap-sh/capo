@@ -49,7 +49,7 @@ class TrafficMirrorFilterRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
     out: TrafficMirrorFilterRule = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rule_id = el.find("trafficMirrorFilterRuleId")
     if child_traffic_mirror_filter_rule_id is not None:
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
         import capo_ec2.types.traffic_direction
 
         out["traffic_direction"] = (
-            capo_ec2.types.traffic_direction.deserialize_ec2_query(
+            capo_ec2.types.traffic_direction._deserialize_ec2_query(
                 child_traffic_direction
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
         import capo_ec2.types.traffic_mirror_rule_action
 
         out["rule_action"] = (
-            capo_ec2.types.traffic_mirror_rule_action.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_rule_action._deserialize_ec2_query(
                 child_rule_action
             )
         )
@@ -88,7 +88,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
         import capo_ec2.types.traffic_mirror_port_range
 
         out["destination_port_range"] = (
-            capo_ec2.types.traffic_mirror_port_range.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_port_range._deserialize_ec2_query(
                 child_destination_port_range
             )
         )
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
         import capo_ec2.types.traffic_mirror_port_range
 
         out["source_port_range"] = (
-            capo_ec2.types.traffic_mirror_port_range.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_port_range._deserialize_ec2_query(
                 child_source_port_range
             )
         )
@@ -114,5 +114,5 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorFilterRule:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

@@ -19,7 +19,7 @@ class OpenIdConnectGroupConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectGroupConfigurationItem:
+def _deserialize_aws_json_1_0(data: dict) -> OpenIdConnectGroupConfigurationItem:
     out: OpenIdConnectGroupConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("groupClaim") is not None:
         out["group_claim"] = data["groupClaim"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectGroupConfigurationItem:
     return out
 
 
-def redact_sensitive(value: OpenIdConnectGroupConfigurationItem) -> dict[str, Any]:
+def _redact_sensitive(value: OpenIdConnectGroupConfigurationItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_claim" in value:
         out["group_claim"] = "*** Sensitive Data Redacted ***"

@@ -17,13 +17,13 @@ class BatchGetAgentEnforcedPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
     out: BatchGetAgentEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:
         import capo_workspaces.types.agent_enforced_policy_list
 
         out["policies"] = (
-            capo_workspaces.types.agent_enforced_policy_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agent_enforced_policy_list._deserialize_aws_json_1_1(
                 data["Policies"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
         import capo_workspaces.types.agent_enforced_policy_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agent_enforced_policy_error_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agent_enforced_policy_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyResult:
+def _deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyResult:
     out: BatchGetAgentEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:
         import capo_workspaces.types.agent_enforced_policy_list
 
         out["policies"] = (
-            capo_workspaces.types.agent_enforced_policy_list.deserialize_cbor(
+            capo_workspaces.types.agent_enforced_policy_list._deserialize_cbor(
                 data["Policies"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyResult:
         import capo_workspaces.types.agent_enforced_policy_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agent_enforced_policy_error_list.deserialize_cbor(
+            capo_workspaces.types.agent_enforced_policy_error_list._deserialize_cbor(
                 data["Errors"]
             )
         )
@@ -68,13 +68,13 @@ def deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyResult:
     return out
 
 
-def redact_sensitive(value: BatchGetAgentEnforcedPolicyResult) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetAgentEnforcedPolicyResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policies" in value:
         import capo_workspaces.types.agent_enforced_policy_list
 
         out["policies"] = (
-            capo_workspaces.types.agent_enforced_policy_list.redact_sensitive(
+            capo_workspaces.types.agent_enforced_policy_list._redact_sensitive(
                 value["policies"]
             )
         )

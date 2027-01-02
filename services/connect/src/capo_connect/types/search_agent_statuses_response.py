@@ -22,12 +22,12 @@ class SearchAgentStatusesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchAgentStatusesResponse:
+def _deserialize_json(data: dict) -> SearchAgentStatusesResponse:
     out: SearchAgentStatusesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentStatuses") is not None:
         import capo_connect.types.agent_status_list
 
-        out["agent_statuses"] = capo_connect.types.agent_status_list.deserialize_json(
+        out["agent_statuses"] = capo_connect.types.agent_status_list._deserialize_json(
             data["AgentStatuses"]
         )
     if data.get("NextToken") is not None:

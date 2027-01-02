@@ -42,7 +42,7 @@ class StartCacheReportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCacheReportInput) -> dict:
+def _serialize_aws_json_1_1(value: StartCacheReportInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     out["Role"] = value["role"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: StartCacheReportInput) -> dict:
         import capo_storage_gateway.types.cache_report_filter_list
 
         out["InclusionFilters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_list._serialize_aws_json_1_1(
                 value["inclusion_filters"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: StartCacheReportInput) -> dict:
         import capo_storage_gateway.types.cache_report_filter_list
 
         out["ExclusionFilters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_list._serialize_aws_json_1_1(
                 value["exclusion_filters"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: StartCacheReportInput) -> dict:
     if "tags" in value:
         import capo_storage_gateway.types.tags
 
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_storage_gateway.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

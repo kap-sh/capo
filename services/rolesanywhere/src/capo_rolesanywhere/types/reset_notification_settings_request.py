@@ -19,13 +19,13 @@ class ResetNotificationSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetNotificationSettingsRequest) -> dict:
+def _serialize_json(value: ResetNotificationSettingsRequest) -> dict:
     out: dict = {}
     out["trustAnchorId"] = value["trust_anchor_id"]
     import capo_rolesanywhere.types.notification_setting_keys
 
     out["notificationSettingKeys"] = (
-        capo_rolesanywhere.types.notification_setting_keys.serialize_json(
+        capo_rolesanywhere.types.notification_setting_keys._serialize_json(
             value["notification_setting_keys"]
         )
     )

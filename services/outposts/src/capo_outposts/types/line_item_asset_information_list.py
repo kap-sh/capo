@@ -11,7 +11,7 @@ LineItemAssetInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LineItemAssetInformationList:
+def _deserialize_json(data: list) -> LineItemAssetInformationList:
     import capo_outposts.types.line_item_asset_information
 
     out: LineItemAssetInformationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> LineItemAssetInformationList:
         if item is None:
             continue
         out.append(
-            capo_outposts.types.line_item_asset_information.deserialize_json(item)
+            capo_outposts.types.line_item_asset_information._deserialize_json(item)
         )
     return out

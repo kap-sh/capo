@@ -11,7 +11,7 @@ RecommendationSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RecommendationSummaries:
+def _deserialize_aws_json_1_0(data: list) -> RecommendationSummaries:
     import capo_compute_optimizer.types.recommendation_summary
 
     out: RecommendationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationSummaries:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_summary.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecommendationSummaries:
+def _deserialize_cbor(data: list) -> RecommendationSummaries:
     import capo_compute_optimizer.types.recommendation_summary
 
     out: RecommendationSummaries = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RecommendationSummaries:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_summary.deserialize_cbor(item)
+            capo_compute_optimizer.types.recommendation_summary._deserialize_cbor(item)
         )
     return out

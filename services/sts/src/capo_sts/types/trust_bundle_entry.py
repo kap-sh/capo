@@ -19,7 +19,7 @@ class TrustBundleEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustBundleEntry:
+def _deserialize_query(el: Element) -> TrustBundleEntry:
     out: TrustBundleEntry = {}  # type: ignore[typeddict-item]
     child_trust_domain = el.find("TrustDomain")
     if child_trust_domain is not None:

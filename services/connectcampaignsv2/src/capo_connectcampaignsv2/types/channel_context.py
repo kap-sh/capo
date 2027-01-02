@@ -15,13 +15,13 @@ class ChannelContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelContext) -> dict:
+def _serialize_json(value: ChannelContext) -> dict:
     out: dict = {}
     if "web_notification_context" in value:
         import capo_connectcampaignsv2.types.web_notification_context
 
         out["webNotificationContext"] = (
-            capo_connectcampaignsv2.types.web_notification_context.serialize_json(
+            capo_connectcampaignsv2.types.web_notification_context._serialize_json(
                 value["web_notification_context"]
             )
         )

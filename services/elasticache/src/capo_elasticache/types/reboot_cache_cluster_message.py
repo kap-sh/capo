@@ -19,7 +19,7 @@ class RebootCacheClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RebootCacheClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_query(
     if "cache_node_ids_to_reboot" in value:
         import capo_elasticache.types.cache_node_ids_list
 
-        capo_elasticache.types.cache_node_ids_list.serialize_query(
+        capo_elasticache.types.cache_node_ids_list._serialize_query(
             value["cache_node_ids_to_reboot"],
             pairs,
             f"{key_prefix}CacheNodeIdsToReboot",

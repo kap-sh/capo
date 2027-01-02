@@ -11,29 +11,29 @@ ToolConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolConfigurationList) -> list:
+def _serialize_json(value: ToolConfigurationList) -> list:
     import capo_qconnect.types.tool_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.tool_configuration.serialize_json(item))
+        out.append(capo_qconnect.types.tool_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ToolConfigurationList:
+def _deserialize_json(data: list) -> ToolConfigurationList:
     import capo_qconnect.types.tool_configuration
 
     out: ToolConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.tool_configuration.deserialize_json(item))
+        out.append(capo_qconnect.types.tool_configuration._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ToolConfigurationList) -> list[Any]:
+def _redact_sensitive(value: ToolConfigurationList) -> list[Any]:
     import capo_qconnect.types.tool_configuration
 
     return [
-        capo_qconnect.types.tool_configuration.redact_sensitive(item) for item in value
+        capo_qconnect.types.tool_configuration._redact_sensitive(item) for item in value
     ]

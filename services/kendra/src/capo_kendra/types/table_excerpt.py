@@ -17,12 +17,12 @@ class TableExcerpt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableExcerpt:
+def _deserialize_aws_json_1_1(data: dict) -> TableExcerpt:
     out: TableExcerpt = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_kendra.types.table_row_list
 
-        out["rows"] = capo_kendra.types.table_row_list.deserialize_aws_json_1_1(
+        out["rows"] = capo_kendra.types.table_row_list._deserialize_aws_json_1_1(
             data["Rows"]
         )
     if data.get("TotalNumberOfRows") is not None:

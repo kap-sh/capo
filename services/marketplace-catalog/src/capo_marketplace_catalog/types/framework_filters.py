@@ -30,7 +30,7 @@ FrameworkFilters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkFilters) -> dict:
+def _serialize_json(value: FrameworkFilters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FrameworkFilters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: FrameworkFilters) -> dict:
         import capo_marketplace_catalog.types.ami_security_filters
 
         return {
-            "AMISecurityFilters": capo_marketplace_catalog.types.ami_security_filters.serialize_json(
+            "AMISecurityFilters": capo_marketplace_catalog.types.ami_security_filters._serialize_json(
                 value["AMISecurityFilters"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: FrameworkFilters) -> dict:
         import capo_marketplace_catalog.types.container_security_filters
 
         return {
-            "ContainerSecurityFilters": capo_marketplace_catalog.types.container_security_filters.serialize_json(
+            "ContainerSecurityFilters": capo_marketplace_catalog.types.container_security_filters._serialize_json(
                 value["ContainerSecurityFilters"]
             )
         }

@@ -19,7 +19,7 @@ class ListThirdPartyFirewallFirewallPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListThirdPartyFirewallFirewallPoliciesResponse:
     out: ListThirdPartyFirewallFirewallPoliciesResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.third_party_firewall_firewall_policies
 
         out["third_party_firewall_firewall_policies"] = (
-            capo_fms.types.third_party_firewall_firewall_policies.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_firewall_policies._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallFirewallPolicies"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListThirdPartyFirewallFirewallPoliciesResponse:
+def _deserialize_cbor(data: dict) -> ListThirdPartyFirewallFirewallPoliciesResponse:
     out: ListThirdPartyFirewallFirewallPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThirdPartyFirewallFirewallPolicies") is not None:
         import capo_fms.types.third_party_firewall_firewall_policies
 
         out["third_party_firewall_firewall_policies"] = (
-            capo_fms.types.third_party_firewall_firewall_policies.deserialize_cbor(
+            capo_fms.types.third_party_firewall_firewall_policies._deserialize_cbor(
                 data["ThirdPartyFirewallFirewallPolicies"]
             )
         )

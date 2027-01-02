@@ -20,18 +20,18 @@ SigningAlgorithm: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SigningAlgorithm) -> str:
+def _serialize_aws_json_1_1(value: SigningAlgorithm) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SigningAlgorithm:
+def _deserialize_aws_json_1_1(data: str) -> SigningAlgorithm:
     return cast(SigningAlgorithm, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SigningAlgorithm) -> str:
+def _serialize_cbor(value: SigningAlgorithm) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SigningAlgorithm:
+def _deserialize_cbor(data: str) -> SigningAlgorithm:
     return cast(SigningAlgorithm, data)

@@ -13,19 +13,19 @@ MetricsConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MetricsConfigurationList:
+def _deserialize_xml(el: Element) -> MetricsConfigurationList:
     import capo_s3.types.metrics_configuration
 
     out: MetricsConfigurationList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.metrics_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.metrics_configuration._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> MetricsConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> MetricsConfigurationList:
     import capo_s3.types.metrics_configuration
 
     out: MetricsConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.metrics_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.metrics_configuration._deserialize_xml(child))
     return out

@@ -8,7 +8,7 @@ class EnableOrganizationLevelResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EnableOrganizationLevelResourcesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

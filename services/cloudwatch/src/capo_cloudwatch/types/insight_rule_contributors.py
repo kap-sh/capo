@@ -13,7 +13,7 @@ InsightRuleContributors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InsightRuleContributors:
+def _deserialize_aws_json_1_0(data: list) -> InsightRuleContributors:
     import capo_cloudwatch.types.insight_rule_contributor
 
     out: InsightRuleContributors = []
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> InsightRuleContributors:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.insight_rule_contributor.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_contributor._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -29,30 +29,30 @@ def deserialize_aws_json_1_0(data: list) -> InsightRuleContributors:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleContributors:
+def _deserialize_query(el: Element) -> InsightRuleContributors:
     import capo_cloudwatch.types.insight_rule_contributor
 
     out: InsightRuleContributors = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.insight_rule_contributor.deserialize_query(child)
+            capo_cloudwatch.types.insight_rule_contributor._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InsightRuleContributors:
+def _deserialize_query_flat(parent: Element, tag: str) -> InsightRuleContributors:
     import capo_cloudwatch.types.insight_rule_contributor
 
     out: InsightRuleContributors = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.insight_rule_contributor.deserialize_query(child)
+            capo_cloudwatch.types.insight_rule_contributor._deserialize_query(child)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InsightRuleContributors:
+def _deserialize_cbor(data: list) -> InsightRuleContributors:
     import capo_cloudwatch.types.insight_rule_contributor
 
     out: InsightRuleContributors = []
@@ -60,6 +60,6 @@ def deserialize_cbor(data: list) -> InsightRuleContributors:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.insight_rule_contributor.deserialize_cbor(item)
+            capo_cloudwatch.types.insight_rule_contributor._deserialize_cbor(item)
         )
     return out

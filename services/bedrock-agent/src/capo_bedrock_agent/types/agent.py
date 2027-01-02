@@ -98,7 +98,7 @@ class Agent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Agent:
+def _deserialize_json(data: dict) -> Agent:
     out: Agent = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("agentStatus") is not None:
         import capo_bedrock_agent.types.agent_status
 
-        out["agent_status"] = capo_bedrock_agent.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_bedrock_agent.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     else:
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.orchestration_type
 
         out["orchestration_type"] = (
-            capo_bedrock_agent.types.orchestration_type.deserialize_json(
+            capo_bedrock_agent.types.orchestration_type._deserialize_json(
                 data["orchestrationType"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.custom_orchestration
 
         out["custom_orchestration"] = (
-            capo_bedrock_agent.types.custom_orchestration.deserialize_json(
+            capo_bedrock_agent.types.custom_orchestration._deserialize_json(
                 data["customOrchestration"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -185,14 +185,14 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("preparedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["prepared_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["prepared_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["preparedAt"]
         )
     if data.get("failureReasons") is not None:
         import capo_bedrock_agent.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_bedrock_agent.types.failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.recommended_actions
 
         out["recommended_actions"] = (
-            capo_bedrock_agent.types.recommended_actions.deserialize_json(
+            capo_bedrock_agent.types.recommended_actions._deserialize_json(
                 data["recommendedActions"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.prompt_override_configuration
 
         out["prompt_override_configuration"] = (
-            capo_bedrock_agent.types.prompt_override_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_override_configuration._deserialize_json(
                 data["promptOverrideConfiguration"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.deserialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.memory_configuration
 
         out["memory_configuration"] = (
-            capo_bedrock_agent.types.memory_configuration.deserialize_json(
+            capo_bedrock_agent.types.memory_configuration._deserialize_json(
                 data["memoryConfiguration"]
             )
         )
@@ -232,14 +232,14 @@ def deserialize_json(data: dict) -> Agent:
         import capo_bedrock_agent.types.agent_collaboration
 
         out["agent_collaboration"] = (
-            capo_bedrock_agent.types.agent_collaboration.deserialize_json(
+            capo_bedrock_agent.types.agent_collaboration._deserialize_json(
                 data["agentCollaboration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Agent) -> dict[str, Any]:
+def _redact_sensitive(value: Agent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction" in value:
         out["instruction"] = "*** Sensitive Data Redacted ***"

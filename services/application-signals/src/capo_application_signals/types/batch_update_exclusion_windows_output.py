@@ -17,13 +17,13 @@ class BatchUpdateExclusionWindowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateExclusionWindowsOutput:
+def _deserialize_json(data: dict) -> BatchUpdateExclusionWindowsOutput:
     out: BatchUpdateExclusionWindowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SloIds") is not None:
         import capo_application_signals.types.service_level_objective_ids
 
         out["slo_ids"] = (
-            capo_application_signals.types.service_level_objective_ids.deserialize_json(
+            capo_application_signals.types.service_level_objective_ids._deserialize_json(
                 data["SloIds"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchUpdateExclusionWindowsOutput:
         import capo_application_signals.types.batch_update_exclusion_windows_errors
 
         out["errors"] = (
-            capo_application_signals.types.batch_update_exclusion_windows_errors.deserialize_json(
+            capo_application_signals.types.batch_update_exclusion_windows_errors._deserialize_json(
                 data["Errors"]
             )
         )

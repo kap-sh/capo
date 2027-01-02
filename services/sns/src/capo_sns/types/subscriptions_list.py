@@ -11,19 +11,19 @@ SubscriptionsList: TypeAlias = list["capo_sns.types.subscription.Subscription"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SubscriptionsList:
+def _deserialize_query(el: Element) -> SubscriptionsList:
     import capo_sns.types.subscription
 
     out: SubscriptionsList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.subscription.deserialize_query(child))
+        out.append(capo_sns.types.subscription._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SubscriptionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SubscriptionsList:
     import capo_sns.types.subscription
 
     out: SubscriptionsList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.subscription.deserialize_query(child))
+        out.append(capo_sns.types.subscription._deserialize_query(child))
     return out

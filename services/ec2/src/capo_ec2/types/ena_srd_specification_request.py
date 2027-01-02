@@ -21,7 +21,7 @@ class EnaSrdSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnaSrdSpecificationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,14 +35,14 @@ def serialize_ec2_query(
     if "ena_srd_udp_specification" in value:
         import capo_ec2.types.ena_srd_udp_specification_request
 
-        capo_ec2.types.ena_srd_udp_specification_request.serialize_ec2_query(
+        capo_ec2.types.ena_srd_udp_specification_request._serialize_ec2_query(
             value["ena_srd_udp_specification"],
             pairs,
             f"{key_prefix}EnaSrdUdpSpecification",
         )
 
 
-def deserialize_ec2_query(el: Element) -> EnaSrdSpecificationRequest:
+def _deserialize_ec2_query(el: Element) -> EnaSrdSpecificationRequest:
     out: EnaSrdSpecificationRequest = {}  # type: ignore[typeddict-item]
     child_ena_srd_enabled = el.find("EnaSrdEnabled")
     if child_ena_srd_enabled is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> EnaSrdSpecificationRequest:
         import capo_ec2.types.ena_srd_udp_specification_request
 
         out["ena_srd_udp_specification"] = (
-            capo_ec2.types.ena_srd_udp_specification_request.deserialize_ec2_query(
+            capo_ec2.types.ena_srd_udp_specification_request._deserialize_ec2_query(
                 child_ena_srd_udp_specification
             )
         )

@@ -17,23 +17,23 @@ class ConditionalFormattingCustomIconOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalFormattingCustomIconOptions) -> dict:
+def _serialize_json(value: ConditionalFormattingCustomIconOptions) -> dict:
     out: dict = {}
     if "icon" in value:
         import capo_quicksight.types.icon
 
-        out["Icon"] = capo_quicksight.types.icon.serialize_json(value["icon"])
+        out["Icon"] = capo_quicksight.types.icon._serialize_json(value["icon"])
     if "unicode_icon" in value:
         out["UnicodeIcon"] = value["unicode_icon"]
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalFormattingCustomIconOptions:
+def _deserialize_json(data: dict) -> ConditionalFormattingCustomIconOptions:
     out: ConditionalFormattingCustomIconOptions = {}  # type: ignore[typeddict-item]
     if data.get("Icon") is not None:
         import capo_quicksight.types.icon
 
-        out["icon"] = capo_quicksight.types.icon.deserialize_json(data["Icon"])
+        out["icon"] = capo_quicksight.types.icon._deserialize_json(data["Icon"])
     if data.get("UnicodeIcon") is not None:
         out["unicode_icon"] = data["UnicodeIcon"]
     return out

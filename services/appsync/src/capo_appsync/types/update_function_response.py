@@ -16,13 +16,13 @@ class UpdateFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFunctionResponse:
+def _deserialize_json(data: dict) -> UpdateFunctionResponse:
     out: UpdateFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionConfiguration") is not None:
         import capo_appsync.types.function_configuration
 
         out["function_configuration"] = (
-            capo_appsync.types.function_configuration.deserialize_json(
+            capo_appsync.types.function_configuration._deserialize_json(
                 data["functionConfiguration"]
             )
         )

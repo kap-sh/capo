@@ -19,13 +19,13 @@ class ListOperationEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOperationEventsOutput:
+def _deserialize_json(data: dict) -> ListOperationEventsOutput:
     out: ListOperationEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("OperationEvents") is not None:
         import capo_ssm_sap.types.operation_event_list
 
         out["operation_events"] = (
-            capo_ssm_sap.types.operation_event_list.deserialize_json(
+            capo_ssm_sap.types.operation_event_list._deserialize_json(
                 data["OperationEvents"]
             )
         )

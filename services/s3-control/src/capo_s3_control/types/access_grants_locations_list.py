@@ -13,26 +13,26 @@ AccessGrantsLocationsList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AccessGrantsLocationsList:
+def _deserialize_xml(el: Element) -> AccessGrantsLocationsList:
     import capo_s3_control.types.list_access_grants_locations_entry
 
     out: AccessGrantsLocationsList = []
     for child in el.findall("AccessGrantsLocation"):
         out.append(
-            capo_s3_control.types.list_access_grants_locations_entry.deserialize_xml(
+            capo_s3_control.types.list_access_grants_locations_entry._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AccessGrantsLocationsList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AccessGrantsLocationsList:
     import capo_s3_control.types.list_access_grants_locations_entry
 
     out: AccessGrantsLocationsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.list_access_grants_locations_entry.deserialize_xml(
+            capo_s3_control.types.list_access_grants_locations_entry._deserialize_xml(
                 child
             )
         )

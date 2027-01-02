@@ -19,13 +19,13 @@ class AddFlowOutputsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddFlowOutputsRequest) -> dict:
+def _serialize_json(value: AddFlowOutputsRequest) -> dict:
     out: dict = {}
     if "outputs" in value:
         import capo_mediaconnect.types.__list_of_add_output_request
 
         out["outputs"] = (
-            capo_mediaconnect.types.__list_of_add_output_request.serialize_json(
+            capo_mediaconnect.types.__list_of_add_output_request._serialize_json(
                 value["outputs"]
             )
         )

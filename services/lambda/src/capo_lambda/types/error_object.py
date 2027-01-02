@@ -23,7 +23,7 @@ class ErrorObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorObject) -> dict:
+def _serialize_json(value: ErrorObject) -> dict:
     out: dict = {}
     if "error_message" in value:
         out["ErrorMessage"] = value["error_message"]
@@ -34,13 +34,13 @@ def serialize_json(value: ErrorObject) -> dict:
     if "stack_trace" in value:
         import capo_lambda.types.stack_trace_entries
 
-        out["StackTrace"] = capo_lambda.types.stack_trace_entries.serialize_json(
+        out["StackTrace"] = capo_lambda.types.stack_trace_entries._serialize_json(
             value["stack_trace"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ErrorObject:
+def _deserialize_json(data: dict) -> ErrorObject:
     out: ErrorObject = {}  # type: ignore[typeddict-item]
     if data.get("ErrorMessage") is not None:
         out["error_message"] = data["ErrorMessage"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> ErrorObject:
     if data.get("StackTrace") is not None:
         import capo_lambda.types.stack_trace_entries
 
-        out["stack_trace"] = capo_lambda.types.stack_trace_entries.deserialize_json(
+        out["stack_trace"] = capo_lambda.types.stack_trace_entries._deserialize_json(
             data["StackTrace"]
         )
     return out
 
 
-def redact_sensitive(value: ErrorObject) -> dict[str, Any]:
+def _redact_sensitive(value: ErrorObject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error_message" in value:
         out["error_message"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: ErrorObject) -> dict[str, Any]:
     if "stack_trace" in value:
         import capo_lambda.types.stack_trace_entries
 
-        out["stack_trace"] = capo_lambda.types.stack_trace_entries.redact_sensitive(
+        out["stack_trace"] = capo_lambda.types.stack_trace_entries._redact_sensitive(
             value["stack_trace"]
         )
     return out

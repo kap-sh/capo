@@ -17,12 +17,12 @@ class ListGraphqlApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGraphqlApisResponse:
+def _deserialize_json(data: dict) -> ListGraphqlApisResponse:
     out: ListGraphqlApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("graphqlApis") is not None:
         import capo_appsync.types.graphql_apis
 
-        out["graphql_apis"] = capo_appsync.types.graphql_apis.deserialize_json(
+        out["graphql_apis"] = capo_appsync.types.graphql_apis._deserialize_json(
             data["graphqlApis"]
         )
     if data.get("nextToken") is not None:

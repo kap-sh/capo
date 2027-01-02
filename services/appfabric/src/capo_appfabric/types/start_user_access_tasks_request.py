@@ -17,14 +17,14 @@ class StartUserAccessTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartUserAccessTasksRequest) -> dict:
+def _serialize_json(value: StartUserAccessTasksRequest) -> dict:
     out: dict = {}
     out["appBundleIdentifier"] = value["app_bundle_identifier"]
     out["email"] = value["email"]
     return out
 
 
-def redact_sensitive(value: StartUserAccessTasksRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartUserAccessTasksRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

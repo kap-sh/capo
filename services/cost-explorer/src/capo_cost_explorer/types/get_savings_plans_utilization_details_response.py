@@ -27,13 +27,13 @@ class GetSavingsPlansUtilizationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsResponse:
     out: GetSavingsPlansUtilizationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansUtilizationDetails") is not None:
         import capo_cost_explorer.types.savings_plans_utilization_details
 
         out["savings_plans_utilization_details"] = (
-            capo_cost_explorer.types.savings_plans_utilization_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization_details._deserialize_aws_json_1_1(
                 data["SavingsPlansUtilizationDetails"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsRes
         import capo_cost_explorer.types.savings_plans_utilization_aggregates
 
         out["total"] = (
-            capo_cost_explorer.types.savings_plans_utilization_aggregates.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization_aggregates._deserialize_aws_json_1_1(
                 data["Total"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsRes
         import capo_cost_explorer.types.date_interval
 
         out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.date_interval._deserialize_aws_json_1_1(
                 data["TimePeriod"]
             )
         )

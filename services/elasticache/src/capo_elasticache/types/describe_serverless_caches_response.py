@@ -21,7 +21,7 @@ class DescribeServerlessCachesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeServerlessCachesResponse:
+def _deserialize_query(el: Element) -> DescribeServerlessCachesResponse:
     out: DescribeServerlessCachesResponse = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DescribeServerlessCachesResponse:
         import capo_elasticache.types.serverless_cache_list
 
         out["serverless_caches"] = (
-            capo_elasticache.types.serverless_cache_list.deserialize_query(
+            capo_elasticache.types.serverless_cache_list._deserialize_query(
                 child_serverless_caches
             )
         )

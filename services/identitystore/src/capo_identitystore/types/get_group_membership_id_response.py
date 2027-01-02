@@ -20,7 +20,7 @@ class GetGroupMembershipIdResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetGroupMembershipIdResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetGroupMembershipIdResponse:
     out: GetGroupMembershipIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:
         out["identity_store_id"] = data["IdentityStoreId"]

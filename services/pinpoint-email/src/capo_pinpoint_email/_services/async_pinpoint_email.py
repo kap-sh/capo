@@ -234,7 +234,7 @@ class AsyncPinpointEmailClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPinpointEmailClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -325,7 +325,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSet")
         )
         input_: capo_pinpoint_email.types.create_configuration_set_request.CreateConfigurationSetRequest = {
@@ -389,7 +389,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSetEventDestination")
         )
         input_: capo_pinpoint_email.types.create_configuration_set_event_destination_request.CreateConfigurationSetEventDestinationRequest = {
@@ -443,7 +443,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDedicatedIpPool")
         )
         input_: capo_pinpoint_email.types.create_dedicated_ip_pool_request.CreateDedicatedIpPoolRequest = {
@@ -507,7 +507,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeliverabilityTestReport")
         )
         input_: capo_pinpoint_email.types.create_deliverability_test_report_request.CreateDeliverabilityTestReportRequest = {
@@ -563,7 +563,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEmailIdentity")
         )
         input_: capo_pinpoint_email.types.create_email_identity_request.CreateEmailIdentityRequest = {
@@ -614,7 +614,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSet")
         )
         input_: capo_pinpoint_email.types.delete_configuration_set_request.DeleteConfigurationSetRequest = {
@@ -664,7 +664,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSetEventDestination")
         )
         input_: capo_pinpoint_email.types.delete_configuration_set_event_destination_request.DeleteConfigurationSetEventDestinationRequest = {
@@ -714,7 +714,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDedicatedIpPool")
         )
         input_: capo_pinpoint_email.types.delete_dedicated_ip_pool_request.DeleteDedicatedIpPoolRequest = {
@@ -763,7 +763,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailIdentity")
         )
         input_: capo_pinpoint_email.types.delete_email_identity_request.DeleteEmailIdentityRequest = {
@@ -804,7 +804,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccount")
         )
         input_: capo_pinpoint_email.types.get_account_request.GetAccountRequest = {}
@@ -850,7 +850,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlacklistReports")
         )
         input_: capo_pinpoint_email.types.get_blacklist_reports_request.GetBlacklistReportsRequest = {
@@ -898,7 +898,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationSet")
         )
         input_: capo_pinpoint_email.types.get_configuration_set_request.GetConfigurationSetRequest = {
@@ -946,7 +946,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationSetEventDestinations")
         )
         input_: capo_pinpoint_email.types.get_configuration_set_event_destinations_request.GetConfigurationSetEventDestinationsRequest = {
@@ -994,7 +994,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDedicatedIp")
         )
         input_: capo_pinpoint_email.types.get_dedicated_ip_request.GetDedicatedIpRequest = {
@@ -1046,7 +1046,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDedicatedIps")
         )
         input_: capo_pinpoint_email.types.get_dedicated_ips_request.GetDedicatedIpsRequest = {}
@@ -1114,7 +1114,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliverabilityDashboardOptions")
         )
         input_: capo_pinpoint_email.types.get_deliverability_dashboard_options_request.GetDeliverabilityDashboardOptionsRequest = {}
@@ -1160,7 +1160,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliverabilityTestReport")
         )
         input_: capo_pinpoint_email.types.get_deliverability_test_report_request.GetDeliverabilityTestReportRequest = {
@@ -1208,7 +1208,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainDeliverabilityCampaign")
         )
         input_: capo_pinpoint_email.types.get_domain_deliverability_campaign_request.GetDomainDeliverabilityCampaignRequest = {
@@ -1260,7 +1260,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainStatisticsReport")
         )
         input_: capo_pinpoint_email.types.get_domain_statistics_report_request.GetDomainStatisticsReportRequest = {
@@ -1312,7 +1312,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailIdentity")
         )
         input_: capo_pinpoint_email.types.get_email_identity_request.GetEmailIdentityRequest = {
@@ -1361,7 +1361,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationSets")
         )
         input_: capo_pinpoint_email.types.list_configuration_sets_request.ListConfigurationSetsRequest = {}
@@ -1432,7 +1432,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDedicatedIpPools")
         )
         input_: capo_pinpoint_email.types.list_dedicated_ip_pools_request.ListDedicatedIpPoolsRequest = {}
@@ -1504,7 +1504,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeliverabilityTestReports")
         )
         input_: capo_pinpoint_email.types.list_deliverability_test_reports_request.ListDeliverabilityTestReportsRequest = {}
@@ -1582,7 +1582,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainDeliverabilityCampaigns")
         )
         input_: capo_pinpoint_email.types.list_domain_deliverability_campaigns_request.ListDomainDeliverabilityCampaignsRequest = {
@@ -1663,7 +1663,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEmailIdentities")
         )
         input_: capo_pinpoint_email.types.list_email_identities_request.ListEmailIdentitiesRequest = {}
@@ -1733,7 +1733,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pinpoint_email.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1782,7 +1782,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountDedicatedIpWarmupAttributes")
         )
         input_: capo_pinpoint_email.types.put_account_dedicated_ip_warmup_attributes_request.PutAccountDedicatedIpWarmupAttributesRequest = {}
@@ -1829,7 +1829,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSendingAttributes")
         )
         input_: capo_pinpoint_email.types.put_account_sending_attributes_request.PutAccountSendingAttributesRequest = {}
@@ -1883,7 +1883,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetDeliveryOptions")
         )
         input_: capo_pinpoint_email.types.put_configuration_set_delivery_options_request.PutConfigurationSetDeliveryOptionsRequest = {
@@ -1939,7 +1939,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetReputationOptions")
         )
         input_: capo_pinpoint_email.types.put_configuration_set_reputation_options_request.PutConfigurationSetReputationOptionsRequest = {
@@ -1991,7 +1991,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetSendingOptions")
         )
         input_: capo_pinpoint_email.types.put_configuration_set_sending_options_request.PutConfigurationSetSendingOptionsRequest = {
@@ -2045,7 +2045,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetTrackingOptions")
         )
         input_: capo_pinpoint_email.types.put_configuration_set_tracking_options_request.PutConfigurationSetTrackingOptionsRequest = {
@@ -2097,7 +2097,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDedicatedIpInPool")
         )
         input_: capo_pinpoint_email.types.put_dedicated_ip_in_pool_request.PutDedicatedIpInPoolRequest = {
@@ -2148,7 +2148,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDedicatedIpWarmupAttributes")
         )
         input_: capo_pinpoint_email.types.put_dedicated_ip_warmup_attributes_request.PutDedicatedIpWarmupAttributesRequest = {
@@ -2203,7 +2203,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliverabilityDashboardOption")
         )
         input_: capo_pinpoint_email.types.put_deliverability_dashboard_option_request.PutDeliverabilityDashboardOptionRequest = {
@@ -2255,7 +2255,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityDkimAttributes")
         )
         input_: capo_pinpoint_email.types.put_email_identity_dkim_attributes_request.PutEmailIdentityDkimAttributesRequest = {
@@ -2309,7 +2309,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityFeedbackAttributes")
         )
         input_: capo_pinpoint_email.types.put_email_identity_feedback_attributes_request.PutEmailIdentityFeedbackAttributesRequest = {
@@ -2367,7 +2367,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityMailFromAttributes")
         )
         input_: capo_pinpoint_email.types.put_email_identity_mail_from_attributes_request.PutEmailIdentityMailFromAttributesRequest = {
@@ -2446,7 +2446,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEmail")
         )
         input_: capo_pinpoint_email.types.send_email_request.SendEmailRequest = {
@@ -2510,7 +2510,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pinpoint_email.types.tag_resource_request.TagResourceRequest = {
@@ -2562,7 +2562,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pinpoint_email.types.untag_resource_request.UntagResourceRequest = {
@@ -2615,7 +2615,7 @@ class AsyncPinpointEmailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSetEventDestination")
         )
         input_: capo_pinpoint_email.types.update_configuration_set_event_destination_request.UpdateConfigurationSetEventDestinationRequest = {

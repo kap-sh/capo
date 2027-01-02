@@ -23,15 +23,17 @@ class ListSessionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSessionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSessionsInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     if "session_states" in value:
         import capo_emr.types.session_state_list
 
-        out["SessionStates"] = capo_emr.types.session_state_list.serialize_aws_json_1_1(
-            value["session_states"]
+        out["SessionStates"] = (
+            capo_emr.types.session_state_list._serialize_aws_json_1_1(
+                value["session_states"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

@@ -26,7 +26,7 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NotificationConfiguration:
+def _deserialize_query(el: Element) -> NotificationConfiguration:
     out: NotificationConfiguration = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")
     if child_auto_scaling_group_name is not None:

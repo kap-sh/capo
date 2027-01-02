@@ -18,7 +18,7 @@ class ServerlessV2FeaturesSupport(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessV2FeaturesSupport:
+def _deserialize_query(el: Element) -> ServerlessV2FeaturesSupport:
     out: ServerlessV2FeaturesSupport = {}  # type: ignore[typeddict-item]
     child_min_capacity = el.find("MinCapacity")
     if child_min_capacity is not None:

@@ -17,7 +17,7 @@ class StartQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartQueryResponse:
+def _deserialize_json(data: dict) -> StartQueryResponse:
     out: StartQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> StartQueryResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.query_status
 
-        out["status"] = capo_iotsitewise.types.query_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.query_status._deserialize_json(
             data["status"]
         )
     else:

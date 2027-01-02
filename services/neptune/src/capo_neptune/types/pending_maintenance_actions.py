@@ -13,26 +13,26 @@ PendingMaintenanceActions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingMaintenanceActions:
+def _deserialize_query(el: Element) -> PendingMaintenanceActions:
     import capo_neptune.types.resource_pending_maintenance_actions
 
     out: PendingMaintenanceActions = []
     for child in el.findall("ResourcePendingMaintenanceActions"):
         out.append(
-            capo_neptune.types.resource_pending_maintenance_actions.deserialize_query(
+            capo_neptune.types.resource_pending_maintenance_actions._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PendingMaintenanceActions:
+def _deserialize_query_flat(parent: Element, tag: str) -> PendingMaintenanceActions:
     import capo_neptune.types.resource_pending_maintenance_actions
 
     out: PendingMaintenanceActions = []
     for child in parent.findall(tag):
         out.append(
-            capo_neptune.types.resource_pending_maintenance_actions.deserialize_query(
+            capo_neptune.types.resource_pending_maintenance_actions._deserialize_query(
                 child
             )
         )

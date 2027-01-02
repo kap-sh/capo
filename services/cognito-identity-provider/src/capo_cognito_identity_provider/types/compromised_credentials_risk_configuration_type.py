@@ -21,33 +21,35 @@ class CompromisedCredentialsRiskConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompromisedCredentialsRiskConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: CompromisedCredentialsRiskConfigurationType) -> dict:
     out: dict = {}
     if "event_filter" in value:
         import capo_cognito_identity_provider.types.event_filters_type
 
         out["EventFilter"] = (
-            capo_cognito_identity_provider.types.event_filters_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_filters_type._serialize_aws_json_1_1(
                 value["event_filter"]
             )
         )
     import capo_cognito_identity_provider.types.compromised_credentials_actions_type
 
     out["Actions"] = (
-        capo_cognito_identity_provider.types.compromised_credentials_actions_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.compromised_credentials_actions_type._serialize_aws_json_1_1(
             value["actions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CompromisedCredentialsRiskConfigurationType:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> CompromisedCredentialsRiskConfigurationType:
     out: CompromisedCredentialsRiskConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("EventFilter") is not None:
         import capo_cognito_identity_provider.types.event_filters_type
 
         out["event_filter"] = (
-            capo_cognito_identity_provider.types.event_filters_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_filters_type._deserialize_aws_json_1_1(
                 data["EventFilter"]
             )
         )
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompromisedCredentialsRiskConfigurat
         import capo_cognito_identity_provider.types.compromised_credentials_actions_type
 
         out["actions"] = (
-            capo_cognito_identity_provider.types.compromised_credentials_actions_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.compromised_credentials_actions_type._deserialize_aws_json_1_1(
                 data["Actions"]
             )
         )

@@ -9,12 +9,12 @@ CompetitorList: TypeAlias = list["capo_elementalinference.types.competitor.Compe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CompetitorList:
+def _deserialize_json(data: list) -> CompetitorList:
     import capo_elementalinference.types.competitor
 
     out: CompetitorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.competitor.deserialize_json(item))
+        out.append(capo_elementalinference.types.competitor._deserialize_json(item))
     return out

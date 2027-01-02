@@ -14,7 +14,7 @@ class DeleteExperimentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteExperimentInput) -> dict:
+def _serialize_cbor(value: DeleteExperimentInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     return out

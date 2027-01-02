@@ -52,7 +52,7 @@ class CreateTeamsChannelConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTeamsChannelConfigurationRequest) -> dict:
+def _serialize_json(value: CreateTeamsChannelConfigurationRequest) -> dict:
     out: dict = {}
     out["ChannelId"] = value["channel_id"]
     if "channel_name" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateTeamsChannelConfigurationRequest) -> dict:
     if "sns_topic_arns" in value:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list.serialize_json(
+        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list._serialize_json(
             value["sns_topic_arns"]
         )
     out["IamRoleArn"] = value["iam_role_arn"]
@@ -75,7 +75,7 @@ def serialize_json(value: CreateTeamsChannelConfigurationRequest) -> dict:
         import capo_chatbot.types.guardrail_policy_arn_list
 
         out["GuardrailPolicyArns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.serialize_json(
+            capo_chatbot.types.guardrail_policy_arn_list._serialize_json(
                 value["guardrail_policy_arns"]
             )
         )
@@ -84,11 +84,11 @@ def serialize_json(value: CreateTeamsChannelConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_chatbot.types.tags
 
-        out["Tags"] = capo_chatbot.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_chatbot.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateTeamsChannelConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTeamsChannelConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_name" in value:
         out["channel_name"] = "*** Sensitive Data Redacted ***"

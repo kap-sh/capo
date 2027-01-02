@@ -16,13 +16,13 @@ class GetDeploymentTargetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeploymentTargetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeploymentTargetOutput:
     out: GetDeploymentTargetOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTarget") is not None:
         import capo_codedeploy.types.deployment_target
 
         out["deployment_target"] = (
-            capo_codedeploy.types.deployment_target.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_target._deserialize_aws_json_1_1(
                 data["deploymentTarget"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeploymentTargetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDeploymentTargetOutput:
+def _deserialize_cbor(data: dict) -> GetDeploymentTargetOutput:
     out: GetDeploymentTargetOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentTarget") is not None:
         import capo_codedeploy.types.deployment_target
 
         out["deployment_target"] = (
-            capo_codedeploy.types.deployment_target.deserialize_cbor(
+            capo_codedeploy.types.deployment_target._deserialize_cbor(
                 data["deploymentTarget"]
             )
         )

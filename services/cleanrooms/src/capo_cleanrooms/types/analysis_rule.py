@@ -40,7 +40,7 @@ class AnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisRule:
+def _deserialize_json(data: dict) -> AnalysisRule:
     out: AnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("collaborationId") is not None:
         out["collaboration_id"] = data["collaborationId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
     if data.get("type") is not None:
         import capo_cleanrooms.types.analysis_rule_type
 
-        out["type"] = capo_cleanrooms.types.analysis_rule_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.analysis_rule_type._deserialize_json(
             data["type"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
     if data.get("policy") is not None:
         import capo_cleanrooms.types.analysis_rule_policy
 
-        out["policy"] = capo_cleanrooms.types.analysis_rule_policy.deserialize_json(
+        out["policy"] = capo_cleanrooms.types.analysis_rule_policy._deserialize_json(
             data["policy"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
         import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
 
         out["collaboration_policy"] = (
-            capo_cleanrooms.types.configured_table_association_analysis_rule_policy.deserialize_json(
+            capo_cleanrooms.types.configured_table_association_analysis_rule_policy._deserialize_json(
                 data["collaborationPolicy"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> AnalysisRule:
         import capo_cleanrooms.types.consolidated_policy
 
         out["consolidated_policy"] = (
-            capo_cleanrooms.types.consolidated_policy.deserialize_json(
+            capo_cleanrooms.types.consolidated_policy._deserialize_json(
                 data["consolidatedPolicy"]
             )
         )

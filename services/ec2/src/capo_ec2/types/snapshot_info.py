@@ -46,7 +46,7 @@ class SnapshotInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotInfo:
+def _deserialize_ec2_query(el: Element) -> SnapshotInfo:
     out: SnapshotInfo = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotInfo:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_encrypted = el.find("encrypted")
     if child_encrypted is not None:
         out["encrypted"] = (child_encrypted.text or "").lower() == "true"
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotInfo:
     if child_state is not None:
         import capo_ec2.types.snapshot_state
 
-        out["state"] = capo_ec2.types.snapshot_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.snapshot_state._deserialize_ec2_query(child_state)
     child_volume_size = el.find("volumeSize")
     if child_volume_size is not None:
         out["volume_size"] = int(child_volume_size.text or "")
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotInfo:
     if child_start_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_time
         )
     child_progress = el.find("progress")
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotInfo:
     if child_sse_type is not None:
         import capo_ec2.types.sse_type
 
-        out["sse_type"] = capo_ec2.types.sse_type.deserialize_ec2_query(child_sse_type)
+        out["sse_type"] = capo_ec2.types.sse_type._deserialize_ec2_query(child_sse_type)
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
         out["availability_zone"] = str(child_availability_zone.text or "")

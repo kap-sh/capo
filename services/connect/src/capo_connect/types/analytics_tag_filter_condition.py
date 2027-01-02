@@ -19,21 +19,21 @@ class AnalyticsTagFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsTagFilterCondition) -> dict:
+def _serialize_json(value: AnalyticsTagFilterCondition) -> dict:
     out: dict = {}
     out["ResourceType"] = value["resource_type"]
     if "values" in value:
         import capo_connect.types.analytics_tag_filter_value_list
 
         out["Values"] = (
-            capo_connect.types.analytics_tag_filter_value_list.serialize_json(
+            capo_connect.types.analytics_tag_filter_value_list._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsTagFilterCondition:
+def _deserialize_json(data: dict) -> AnalyticsTagFilterCondition:
     out: AnalyticsTagFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AnalyticsTagFilterCondition:
         import capo_connect.types.analytics_tag_filter_value_list
 
         out["values"] = (
-            capo_connect.types.analytics_tag_filter_value_list.deserialize_json(
+            capo_connect.types.analytics_tag_filter_value_list._deserialize_json(
                 data["Values"]
             )
         )

@@ -22,7 +22,7 @@ class ListStateTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStateTemplatesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListStateTemplatesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListStateTemplatesRequest) -> dict:
         import capo_iotfleetwise.types.list_response_scope
 
         out["listResponseScope"] = (
-            capo_iotfleetwise.types.list_response_scope.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.list_response_scope._serialize_aws_json_1_0(
                 value["list_response_scope"]
             )
         )

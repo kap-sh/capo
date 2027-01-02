@@ -11,7 +11,7 @@ GroupSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupSummaryList:
+def _deserialize_json(data: list) -> GroupSummaryList:
     import capo_directory_service_data.types.group_summary
 
     out: GroupSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> GroupSummaryList:
         if item is None:
             continue
         out.append(
-            capo_directory_service_data.types.group_summary.deserialize_json(item)
+            capo_directory_service_data.types.group_summary._deserialize_json(item)
         )
     return out

@@ -20,7 +20,7 @@ class ClusterMasterUserSecret(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterMasterUserSecret:
+def _deserialize_query(el: Element) -> ClusterMasterUserSecret:
     out: ClusterMasterUserSecret = {}  # type: ignore[typeddict-item]
     child_secret_arn = el.find("SecretArn")
     if child_secret_arn is not None:

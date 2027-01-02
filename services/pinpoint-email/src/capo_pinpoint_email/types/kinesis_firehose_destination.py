@@ -18,14 +18,14 @@ class KinesisFirehoseDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisFirehoseDestination) -> dict:
+def _serialize_json(value: KinesisFirehoseDestination) -> dict:
     out: dict = {}
     out["IamRoleArn"] = value["iam_role_arn"]
     out["DeliveryStreamArn"] = value["delivery_stream_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisFirehoseDestination:
+def _deserialize_json(data: dict) -> KinesisFirehoseDestination:
     out: KinesisFirehoseDestination = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:
         out["iam_role_arn"] = data["IamRoleArn"]

@@ -158,7 +158,7 @@ class MarketplaceReportingClient:
         self.data_subscription = DataSubscription(self)
         self.seller_dataset = SellerDataset(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MarketplaceReportingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -236,7 +236,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_marketplace_reporting.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -294,7 +294,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_marketplace_reporting.types.tag_resource_input.TagResourceInput = {
@@ -353,7 +353,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_marketplace_reporting.types.untag_resource_input.UntagResourceInput = {
@@ -414,7 +414,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuyerDashboard")
         )
         input_: capo_marketplace_reporting.types.get_buyer_dashboard_input.GetBuyerDashboardInput = {
@@ -491,7 +491,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSubscription")
         )
         input_: capo_marketplace_reporting.types.create_data_subscription_input.CreateDataSubscriptionInput = {
@@ -554,7 +554,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSubscription")
         )
         input_: capo_marketplace_reporting.types.get_data_subscription_input.GetDataSubscriptionInput = {
@@ -610,7 +610,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSubscription")
         )
         input_: capo_marketplace_reporting.types.delete_data_subscription_input.DeleteDataSubscriptionInput = {
@@ -669,7 +669,7 @@ class MarketplaceReportingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSubscriptions")
         )
         input_: capo_marketplace_reporting.types.list_data_subscriptions_input.ListDataSubscriptionsInput = {}

@@ -34,7 +34,7 @@ ControlSource: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlSource) -> dict:
+def _serialize_cbor(value: ControlSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ControlSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_cbor(value: ControlSource) -> dict:
         import capo_cloudwatchomni.types.target_config
 
         return {
-            "target": capo_cloudwatchomni.types.target_config.serialize_cbor(
+            "target": capo_cloudwatchomni.types.target_config._serialize_cbor(
                 value["target"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: ControlSource) -> dict:
         import capo_cloudwatchomni.types.latest_passed_filter
 
         return {
-            "latestPassed": capo_cloudwatchomni.types.latest_passed_filter.serialize_cbor(
+            "latestPassed": capo_cloudwatchomni.types.latest_passed_filter._serialize_cbor(
                 value["latestPassed"]
             )
         }
@@ -61,12 +61,12 @@ def serialize_cbor(value: ControlSource) -> dict:
         raise SerializationError("ControlSource: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ControlSource:
+def _deserialize_cbor(data: dict) -> ControlSource:
     if data.get("target") is not None:
         import capo_cloudwatchomni.types.target_config
 
         return {
-            "target": capo_cloudwatchomni.types.target_config.deserialize_cbor(
+            "target": capo_cloudwatchomni.types.target_config._deserialize_cbor(
                 data["target"]
             )
         }
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> ControlSource:
         import capo_cloudwatchomni.types.latest_passed_filter
 
         return {
-            "latestPassed": capo_cloudwatchomni.types.latest_passed_filter.deserialize_cbor(
+            "latestPassed": capo_cloudwatchomni.types.latest_passed_filter._deserialize_cbor(
                 data["latestPassed"]
             )
         }
@@ -89,12 +89,12 @@ def deserialize_cbor(data: dict) -> ControlSource:
         raise DeserializationError("ControlSource: no recognized variant key")
 
 
-def redact_sensitive(value: ControlSource) -> dict[str, Any]:
+def _redact_sensitive(value: ControlSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target" in value:
         import capo_cloudwatchomni.types.target_config
 
-        out["target"] = capo_cloudwatchomni.types.target_config.redact_sensitive(
+        out["target"] = capo_cloudwatchomni.types.target_config._redact_sensitive(
             value["target"]
         )
     return out

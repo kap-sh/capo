@@ -103,7 +103,7 @@ class DescribeHubContentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
     out: DescribeHubContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubContentName") is not None:
         out["hub_content_name"] = data["HubContentName"]
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
         import capo_sagemaker.types.hub_content_type
 
         out["hub_content_type"] = (
-            capo_sagemaker.types.hub_content_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_type._deserialize_aws_json_1_1(
                 data["HubContentType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
         import capo_sagemaker.types.hub_content_support_status
 
         out["support_status"] = (
-            capo_sagemaker.types.hub_content_support_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_support_status._deserialize_aws_json_1_1(
                 data["SupportStatus"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
         import capo_sagemaker.types.hub_content_search_keyword_list
 
         out["hub_content_search_keywords"] = (
-            capo_sagemaker.types.hub_content_search_keyword_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_search_keyword_list._deserialize_aws_json_1_1(
                 data["HubContentSearchKeywords"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
         import capo_sagemaker.types.hub_content_dependency_list
 
         out["hub_content_dependencies"] = (
-            capo_sagemaker.types.hub_content_dependency_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_dependency_list._deserialize_aws_json_1_1(
                 data["HubContentDependencies"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
         import capo_sagemaker.types.hub_content_status
 
         out["hub_content_status"] = (
-            capo_sagemaker.types.hub_content_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_status._deserialize_aws_json_1_1(
                 data["HubContentStatus"]
             )
         )
@@ -174,28 +174,28 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubContentResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedBy") is not None:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )

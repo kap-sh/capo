@@ -17,7 +17,7 @@ class Language(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Language:
+def _deserialize_aws_json_1_1(data: dict) -> Language:
     out: Language = {}  # type: ignore[typeddict-item]
     if data.get("LanguageName") is not None:
         out["language_name"] = data["LanguageName"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> Language:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Language:
+def _deserialize_cbor(data: dict) -> Language:
     out: Language = {}  # type: ignore[typeddict-item]
     if data.get("LanguageName") is not None:
         out["language_name"] = data["LanguageName"]

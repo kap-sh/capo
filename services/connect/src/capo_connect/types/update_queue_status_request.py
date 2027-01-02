@@ -20,9 +20,9 @@ class UpdateQueueStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueStatusRequest) -> dict:
+def _serialize_json(value: UpdateQueueStatusRequest) -> dict:
     out: dict = {}
     import capo_connect.types.queue_status
 
-    out["Status"] = capo_connect.types.queue_status.serialize_json(value["status"])
+    out["Status"] = capo_connect.types.queue_status._serialize_json(value["status"])
     return out

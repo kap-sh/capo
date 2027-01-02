@@ -21,12 +21,12 @@ class SkewProtectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SkewProtectionConfig) -> dict:
+def _serialize_json(value: SkewProtectionConfig) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_amplifygen3.types.skew_protection_status
 
-        out["Status"] = capo_amplifygen3.types.skew_protection_status.serialize_json(
+        out["Status"] = capo_amplifygen3.types.skew_protection_status._serialize_json(
             value["status"]
         )
     if "cookie_max_age_seconds" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: SkewProtectionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SkewProtectionConfig:
+def _deserialize_json(data: dict) -> SkewProtectionConfig:
     out: SkewProtectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.skew_protection_status
 
-        out["status"] = capo_amplifygen3.types.skew_protection_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.skew_protection_status._deserialize_json(
             data["Status"]
         )
     if data.get("CookieMaxAgeSeconds") is not None:

@@ -19,24 +19,24 @@ class OutputFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputFormat) -> dict:
+def _serialize_json(value: OutputFormat) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.output_format_type
 
-    out["type"] = capo_bedrock_runtime.types.output_format_type.serialize_json(
+    out["type"] = capo_bedrock_runtime.types.output_format_type._serialize_json(
         value["type"]
     )
     import capo_bedrock_runtime.types.output_format_structure
 
     out["structure"] = (
-        capo_bedrock_runtime.types.output_format_structure.serialize_json(
+        capo_bedrock_runtime.types.output_format_structure._serialize_json(
             value["structure"]
         )
     )
     return out
 
 
-def redact_sensitive(value: OutputFormat) -> dict[str, Any]:
+def _redact_sensitive(value: OutputFormat) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "structure" in value:
         out["structure"] = "*** Sensitive Data Redacted ***"

@@ -21,7 +21,7 @@ class InstanceCapacity(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceCapacity:
+def _deserialize_ec2_query(el: Element) -> InstanceCapacity:
     out: InstanceCapacity = {}  # type: ignore[typeddict-item]
     child_available_capacity = el.find("availableCapacity")
     if child_available_capacity is not None:

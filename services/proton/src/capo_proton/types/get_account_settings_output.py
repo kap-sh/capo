@@ -14,13 +14,13 @@ class GetAccountSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAccountSettingsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAccountSettingsOutput:
     out: GetAccountSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountSettings") is not None:
         import capo_proton.types.account_settings
 
         out["account_settings"] = (
-            capo_proton.types.account_settings.deserialize_aws_json_1_0(
+            capo_proton.types.account_settings._deserialize_aws_json_1_0(
                 data["accountSettings"]
             )
         )

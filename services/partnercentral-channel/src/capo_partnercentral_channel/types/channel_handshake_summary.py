@@ -65,7 +65,7 @@ class ChannelHandshakeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
     out: ChannelHandshakeSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
         import capo_partnercentral_channel.types.handshake_type
 
         out["handshake_type"] = (
-            capo_partnercentral_channel.types.handshake_type.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.handshake_type._deserialize_aws_json_1_0(
                 data["handshakeType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
         import capo_partnercentral_channel.types.handshake_detail
 
         out["detail"] = (
-            capo_partnercentral_channel.types.handshake_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.handshake_detail._deserialize_aws_json_1_0(
                 data["detail"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
         import capo_partnercentral_channel.types.handshake_status
 
         out["status"] = (
-            capo_partnercentral_channel.types.handshake_status.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.handshake_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

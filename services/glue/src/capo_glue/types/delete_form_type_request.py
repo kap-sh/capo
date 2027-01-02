@@ -14,7 +14,7 @@ class DeleteFormTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFormTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFormTypeRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out

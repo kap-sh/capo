@@ -17,7 +17,7 @@ class CreateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataSourceResponse:
+def _deserialize_json(data: dict) -> CreateDataSourceResponse:
     out: CreateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceId") is not None:
         out["data_source_id"] = data["dataSourceId"]

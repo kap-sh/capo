@@ -106,7 +106,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuestionSet")
         )
         input_: capo_elementalinference.types.create_question_set_request.CreateQuestionSetRequest = {
@@ -169,7 +169,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQuestionSet")
         )
         input_: capo_elementalinference.types.get_question_set_request.GetQuestionSetRequest = {
@@ -237,7 +237,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateQuestionSet")
         )
         input_: capo_elementalinference.types.update_question_set_request.UpdateQuestionSetRequest = {
@@ -295,7 +295,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSet")
         )
         input_: capo_elementalinference.types.delete_question_set_request.DeleteQuestionSetRequest = {
@@ -345,7 +345,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListQuestionSets")
         )
         input_: capo_elementalinference.types.list_question_sets_request.ListQuestionSetsRequest = {}
@@ -406,7 +406,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuestionSetVersion")
         )
         input_: capo_elementalinference.types.create_question_set_version_request.CreateQuestionSetVersionRequest = {
@@ -462,7 +462,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSetVersion")
         )
         input_: capo_elementalinference.types.delete_question_set_version_request.DeleteQuestionSetVersionRequest = {
@@ -516,7 +516,7 @@ class QuestionSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListQuestionSetVersions")
         )
         input_: capo_elementalinference.types.list_question_set_versions_request.ListQuestionSetVersionsRequest = {
@@ -590,7 +590,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuestionSet")
         )
         input_: capo_elementalinference.types.create_question_set_request.CreateQuestionSetRequest = {
@@ -654,7 +654,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQuestionSet")
         )
         input_: capo_elementalinference.types.get_question_set_request.GetQuestionSetRequest = {
@@ -723,7 +723,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateQuestionSet")
         )
         input_: capo_elementalinference.types.update_question_set_request.UpdateQuestionSetRequest = {
@@ -782,7 +782,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSet")
         )
         input_: capo_elementalinference.types.delete_question_set_request.DeleteQuestionSetRequest = {
@@ -833,7 +833,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListQuestionSets")
         )
         input_: capo_elementalinference.types.list_question_sets_request.ListQuestionSetsRequest = {}
@@ -895,7 +895,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuestionSetVersion")
         )
         input_: capo_elementalinference.types.create_question_set_version_request.CreateQuestionSetVersionRequest = {
@@ -952,7 +952,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSetVersion")
         )
         input_: capo_elementalinference.types.delete_question_set_version_request.DeleteQuestionSetVersionRequest = {
@@ -1007,7 +1007,7 @@ class AsyncQuestionSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListQuestionSetVersions")
         )
         input_: capo_elementalinference.types.list_question_set_versions_request.ListQuestionSetVersionsRequest = {

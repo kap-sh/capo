@@ -19,7 +19,7 @@ class RestApiServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestApiServerException_:
+def _deserialize_json(data: dict) -> RestApiServerException_:
     out: RestApiServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("RestApiStatusCode") is not None:
         out["rest_api_status_code"] = data["RestApiStatusCode"]
@@ -51,13 +51,13 @@ class RestApiServerException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "RestApiServerException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)
 
 
-def redact_sensitive(value: RestApiServerException_) -> dict[str, Any]:
+def _redact_sensitive(value: RestApiServerException_) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_api_response" in value:
         out["rest_api_response"] = "*** Sensitive Data Redacted ***"

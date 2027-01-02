@@ -18,7 +18,7 @@ class SseAwsKeyManagementParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseAwsKeyManagementParams) -> dict:
+def _serialize_json(value: SseAwsKeyManagementParams) -> dict:
     out: dict = {}
     out["AwsKmsKeyId"] = value["aws_kms_key_id"]
     if "aws_kms_encryption_context" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: SseAwsKeyManagementParams) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SseAwsKeyManagementParams:
+def _deserialize_json(data: dict) -> SseAwsKeyManagementParams:
     out: SseAwsKeyManagementParams = {}  # type: ignore[typeddict-item]
     if data.get("AwsKmsKeyId") is not None:
         out["aws_kms_key_id"] = data["AwsKmsKeyId"]

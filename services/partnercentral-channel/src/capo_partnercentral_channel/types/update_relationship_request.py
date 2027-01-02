@@ -33,7 +33,7 @@ class UpdateRelationshipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRelationshipRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRelationshipRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     out["identifier"] = value["identifier"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: UpdateRelationshipRequest) -> dict:
         import capo_partnercentral_channel.types.support_plan
 
         out["requestedSupportPlan"] = (
-            capo_partnercentral_channel.types.support_plan.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.support_plan._serialize_aws_json_1_0(
                 value["requested_support_plan"]
             )
         )

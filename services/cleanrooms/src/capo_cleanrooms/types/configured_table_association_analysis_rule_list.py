@@ -21,13 +21,13 @@ class ConfiguredTableAssociationAnalysisRuleList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAssociationAnalysisRuleList) -> dict:
+def _serialize_json(value: ConfiguredTableAssociationAnalysisRuleList) -> dict:
     out: dict = {}
     if "allowed_result_receivers" in value:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowedResultReceivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.serialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._serialize_json(
                 value["allowed_result_receivers"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ConfiguredTableAssociationAnalysisRuleList) -> dict:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowedAdditionalAnalyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.serialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._serialize_json(
                 value["allowed_additional_analyses"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConfiguredTableAssociationAnalysisRuleList:
+def _deserialize_json(data: dict) -> ConfiguredTableAssociationAnalysisRuleList:
     out: ConfiguredTableAssociationAnalysisRuleList = {}  # type: ignore[typeddict-item]
     if data.get("allowedResultReceivers") is not None:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowed_result_receivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.deserialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._deserialize_json(
                 data["allowedResultReceivers"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAssociationAnalysisRuleList:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowed_additional_analyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._deserialize_json(
                 data["allowedAdditionalAnalyses"]
             )
         )

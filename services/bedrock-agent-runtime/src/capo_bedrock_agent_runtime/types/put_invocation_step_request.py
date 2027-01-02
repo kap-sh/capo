@@ -34,20 +34,20 @@ class PutInvocationStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutInvocationStepRequest) -> dict:
+def _serialize_json(value: PutInvocationStepRequest) -> dict:
     out: dict = {}
     out["invocationIdentifier"] = value["invocation_identifier"]
     import capo_bedrock_agent_runtime.types.date_timestamp
 
     out["invocationStepTime"] = (
-        capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
+        capo_bedrock_agent_runtime.types.date_timestamp._serialize_json(
             value["invocation_step_time"]
         )
     )
     import capo_bedrock_agent_runtime.types.invocation_step_payload
 
     out["payload"] = (
-        capo_bedrock_agent_runtime.types.invocation_step_payload.serialize_json(
+        capo_bedrock_agent_runtime.types.invocation_step_payload._serialize_json(
             value["payload"]
         )
     )
@@ -56,13 +56,13 @@ def serialize_json(value: PutInvocationStepRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutInvocationStepRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutInvocationStepRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_bedrock_agent_runtime.types.invocation_step_payload
 
         out["payload"] = (
-            capo_bedrock_agent_runtime.types.invocation_step_payload.redact_sensitive(
+            capo_bedrock_agent_runtime.types.invocation_step_payload._redact_sensitive(
                 value["payload"]
             )
         )

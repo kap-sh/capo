@@ -28,7 +28,7 @@ class NetworkInterfaceAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfaceAssociation:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfaceAssociation:
     out: NetworkInterfaceAssociation = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:

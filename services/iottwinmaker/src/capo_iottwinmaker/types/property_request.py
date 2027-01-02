@@ -24,20 +24,22 @@ class PropertyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyRequest) -> dict:
+def _serialize_json(value: PropertyRequest) -> dict:
     out: dict = {}
     if "definition" in value:
         import capo_iottwinmaker.types.property_definition_request
 
         out["definition"] = (
-            capo_iottwinmaker.types.property_definition_request.serialize_json(
+            capo_iottwinmaker.types.property_definition_request._serialize_json(
                 value["definition"]
             )
         )
     if "value" in value:
         import capo_iottwinmaker.types.data_value
 
-        out["value"] = capo_iottwinmaker.types.data_value.serialize_json(value["value"])
+        out["value"] = capo_iottwinmaker.types.data_value._serialize_json(
+            value["value"]
+        )
     if "update_type" in value:
         out["updateType"] = value["update_type"]
     return out

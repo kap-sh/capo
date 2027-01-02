@@ -17,13 +17,13 @@ class AutoTuneOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutoTuneOptionsOutput:
+def _deserialize_json(data: dict) -> AutoTuneOptionsOutput:
     out: AutoTuneOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_elasticsearch_service.types.auto_tune_state
 
         out["state"] = (
-            capo_elasticsearch_service.types.auto_tune_state.deserialize_json(
+            capo_elasticsearch_service.types.auto_tune_state._deserialize_json(
                 data["State"]
             )
         )

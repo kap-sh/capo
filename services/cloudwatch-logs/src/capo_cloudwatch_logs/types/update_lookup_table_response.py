@@ -17,7 +17,7 @@ class UpdateLookupTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateLookupTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateLookupTableResponse:
     out: UpdateLookupTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:
         out["lookup_table_arn"] = data["lookupTableArn"]

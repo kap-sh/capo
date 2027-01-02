@@ -18,14 +18,14 @@ class GetIdentityNotificationAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityNotificationAttributesResponse:
+def _deserialize_query(el: Element) -> GetIdentityNotificationAttributesResponse:
     out: GetIdentityNotificationAttributesResponse = {}  # type: ignore[typeddict-item]
     child_notification_attributes = el.find("NotificationAttributes")
     if child_notification_attributes is not None:
         import capo_ses.types.notification_attributes
 
         out["notification_attributes"] = (
-            capo_ses.types.notification_attributes.deserialize_query(
+            capo_ses.types.notification_attributes._deserialize_query(
                 child_notification_attributes
             )
         )

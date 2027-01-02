@@ -11,7 +11,7 @@ ResponseTimeRootCauseEntityPath: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResponseTimeRootCauseEntityPath:
+def _deserialize_json(data: list) -> ResponseTimeRootCauseEntityPath:
     import capo_xray.types.response_time_root_cause_entity
 
     out: ResponseTimeRootCauseEntityPath = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResponseTimeRootCauseEntityPath:
         if item is None:
             continue
         out.append(
-            capo_xray.types.response_time_root_cause_entity.deserialize_json(item)
+            capo_xray.types.response_time_root_cause_entity._deserialize_json(item)
         )
     return out

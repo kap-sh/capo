@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse:
     root = fromstring(response.read())
     result = root.find("GetAccessKeyLastUsedResult")
-    out: capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse = capo_iam.types.get_access_key_last_used_response.deserialize_query(
+    out: capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse = capo_iam.types.get_access_key_last_used_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse:
     root = fromstring(await response.aread())
     result = root.find("GetAccessKeyLastUsedResult")
-    out: capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse = capo_iam.types.get_access_key_last_used_response.deserialize_query(
+    out: capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse = capo_iam.types.get_access_key_last_used_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetAccessKeyLastUsed"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.get_access_key_last_used_request.serialize_query(input_, pairs, "")
+    capo_iam.types.get_access_key_last_used_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

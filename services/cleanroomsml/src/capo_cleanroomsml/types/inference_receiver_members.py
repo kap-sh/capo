@@ -11,18 +11,18 @@ InferenceReceiverMembers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceReceiverMembers) -> list:
+def _serialize_json(value: InferenceReceiverMembers) -> list:
     import capo_cleanroomsml.types.inference_receiver_member
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanroomsml.types.inference_receiver_member.serialize_json(item)
+            capo_cleanroomsml.types.inference_receiver_member._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> InferenceReceiverMembers:
+def _deserialize_json(data: list) -> InferenceReceiverMembers:
     import capo_cleanroomsml.types.inference_receiver_member
 
     out: InferenceReceiverMembers = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> InferenceReceiverMembers:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.inference_receiver_member.deserialize_json(item)
+            capo_cleanroomsml.types.inference_receiver_member._deserialize_json(item)
         )
     return out

@@ -19,16 +19,16 @@ class WhatIfRangeScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatIfRangeScenario) -> dict:
+def _serialize_json(value: WhatIfRangeScenario) -> dict:
     out: dict = {}
     import capo_quicksight.types.timestamp
 
-    out["StartDate"] = capo_quicksight.types.timestamp.serialize_json(
+    out["StartDate"] = capo_quicksight.types.timestamp._serialize_json(
         value["start_date"]
     )
     import capo_quicksight.types.timestamp
 
-    out["EndDate"] = capo_quicksight.types.timestamp.serialize_json(value["end_date"])
+    out["EndDate"] = capo_quicksight.types.timestamp._serialize_json(value["end_date"])
     out["Value"] = (
         "NaN"
         if value.get("value", 0) != value.get("value", 0)
@@ -41,12 +41,12 @@ def serialize_json(value: WhatIfRangeScenario) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatIfRangeScenario:
+def _deserialize_json(data: dict) -> WhatIfRangeScenario:
     out: WhatIfRangeScenario = {}  # type: ignore[typeddict-item]
     if data.get("StartDate") is not None:
         import capo_quicksight.types.timestamp
 
-        out["start_date"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["start_date"] = capo_quicksight.types.timestamp._deserialize_json(
             data["StartDate"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> WhatIfRangeScenario:
     if data.get("EndDate") is not None:
         import capo_quicksight.types.timestamp
 
-        out["end_date"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["end_date"] = capo_quicksight.types.timestamp._deserialize_json(
             data["EndDate"]
         )
     else:

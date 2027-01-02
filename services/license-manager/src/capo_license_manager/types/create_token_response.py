@@ -20,7 +20,7 @@ class CreateTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateTokenResponse:
     out: CreateTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:
         out["token_id"] = data["TokenId"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTokenResponse:
         import capo_license_manager.types.token_type
 
         out["token_type"] = (
-            capo_license_manager.types.token_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.token_type._deserialize_aws_json_1_1(
                 data["TokenType"]
             )
         )

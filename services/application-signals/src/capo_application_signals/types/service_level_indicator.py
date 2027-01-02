@@ -22,13 +22,13 @@ class ServiceLevelIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceLevelIndicator:
+def _deserialize_json(data: dict) -> ServiceLevelIndicator:
     out: ServiceLevelIndicator = {}  # type: ignore[typeddict-item]
     if data.get("SliMetric") is not None:
         import capo_application_signals.types.service_level_indicator_metric
 
         out["sli_metric"] = (
-            capo_application_signals.types.service_level_indicator_metric.deserialize_json(
+            capo_application_signals.types.service_level_indicator_metric._deserialize_json(
                 data["SliMetric"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ServiceLevelIndicator:
         import capo_application_signals.types.service_level_indicator_comparison_operator
 
         out["comparison_operator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.deserialize_json(
+            capo_application_signals.types.service_level_indicator_comparison_operator._deserialize_json(
                 data["ComparisonOperator"]
             )
         )

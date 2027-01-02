@@ -254,7 +254,7 @@ class WisdomClient:
         self.assistant = Assistant(self)
         self.knowledge_base = KnowledgeBase(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[WisdomClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -323,7 +323,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_wisdom.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -371,7 +371,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_wisdom.types.tag_resource_request.TagResourceRequest = {
@@ -419,7 +419,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_wisdom.types.untag_resource_request.UntagResourceRequest = {
@@ -480,7 +480,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_wisdom.types.create_assistant_request.CreateAssistantRequest = {
@@ -539,7 +539,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_wisdom.types.get_assistant_request.GetAssistantRequest = {
@@ -586,7 +586,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_wisdom.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -634,7 +634,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_wisdom.types.list_assistants_request.ListAssistantsRequest = {}
@@ -718,11 +718,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_recommendations_response
 
-            return capo_wisdom.types.get_recommendations_response.redact_sensitive(
+            return capo_wisdom.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -779,7 +779,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_wisdom.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -840,16 +840,16 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_request
 
-            return capo_wisdom.types.query_assistant_request.redact_sensitive(input_)
+            return capo_wisdom.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_wisdom.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_wisdom.types.query_assistant_response
 
-            return capo_wisdom.types.query_assistant_response.redact_sensitive(output)
+            return capo_wisdom.types.query_assistant_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -938,7 +938,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_wisdom.types.search_sessions_request.SearchSessionsRequest = {
@@ -1026,7 +1026,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssistantAssociation")
         )
         input_: capo_wisdom.types.create_assistant_association_request.CreateAssistantAssociationRequest = {
@@ -1082,7 +1082,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssistantAssociation")
         )
         input_: capo_wisdom.types.get_assistant_association_request.GetAssistantAssociationRequest = {
@@ -1132,7 +1132,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssistantAssociation")
         )
         input_: capo_wisdom.types.delete_assistant_association_request.DeleteAssistantAssociationRequest = {
@@ -1184,7 +1184,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssistantAssociations")
         )
         input_: capo_wisdom.types.list_assistant_associations_request.ListAssistantAssociationsRequest = {
@@ -1267,7 +1267,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_wisdom.types.create_session_request.CreateSessionRequest = {
@@ -1324,7 +1324,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_wisdom.types.get_session_request.GetSessionRequest = {
@@ -1395,7 +1395,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKnowledgeBase")
         )
         input_: capo_wisdom.types.create_knowledge_base_request.CreateKnowledgeBaseRequest = {
@@ -1458,7 +1458,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKnowledgeBase")
         )
         input_: capo_wisdom.types.get_knowledge_base_request.GetKnowledgeBaseRequest = {
@@ -1506,7 +1506,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBase")
         )
         input_: capo_wisdom.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
@@ -1556,7 +1556,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBases")
         )
         input_: capo_wisdom.types.list_knowledge_bases_request.ListKnowledgeBasesRequest = {}
@@ -1632,7 +1632,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImportJob")
         )
         input_: capo_wisdom.types.delete_import_job_request.DeleteImportJobRequest = {
@@ -1687,9 +1687,9 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_import_job_response
 
-            return capo_wisdom.types.get_import_job_response.redact_sensitive(output)
+            return capo_wisdom.types.get_import_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetImportJob", redact_output=_redact_output),
         )
@@ -1743,7 +1743,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportJobs")
         )
         input_: capo_wisdom.types.list_import_jobs_request.ListImportJobsRequest = {
@@ -1820,7 +1820,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveKnowledgeBaseTemplateUri")
         )
         input_: capo_wisdom.types.remove_knowledge_base_template_uri_request.RemoveKnowledgeBaseTemplateUriRequest = {
@@ -1873,7 +1873,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchContent")
         )
         input_: capo_wisdom.types.search_content_request.SearchContentRequest = {
@@ -1971,7 +1971,7 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.search_quick_responses_request
 
-            return capo_wisdom.types.search_quick_responses_request.redact_sensitive(
+            return capo_wisdom.types.search_quick_responses_request._redact_sensitive(
                 input_
             )
 
@@ -1980,11 +1980,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.search_quick_responses_response
 
-            return capo_wisdom.types.search_quick_responses_response.redact_sensitive(
+            return capo_wisdom.types.search_quick_responses_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchQuickResponses",
@@ -2086,11 +2086,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.start_content_upload_response
 
-            return capo_wisdom.types.start_content_upload_response.redact_sensitive(
+            return capo_wisdom.types.start_content_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartContentUpload", redact_output=_redact_output),
         )
@@ -2162,9 +2162,9 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.start_import_job_response
 
-            return capo_wisdom.types.start_import_job_response.redact_sensitive(output)
+            return capo_wisdom.types.start_import_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartImportJob", redact_output=_redact_output),
         )
@@ -2223,7 +2223,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKnowledgeBaseTemplateUri")
         )
         input_: capo_wisdom.types.update_knowledge_base_template_uri_request.UpdateKnowledgeBaseTemplateUriRequest = {
@@ -2294,9 +2294,9 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.create_content_response
 
-            return capo_wisdom.types.create_content_response.redact_sensitive(output)
+            return capo_wisdom.types.create_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateContent", redact_output=_redact_output),
         )
@@ -2364,9 +2364,9 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_content_response
 
-            return capo_wisdom.types.get_content_response.redact_sensitive(output)
+            return capo_wisdom.types.get_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetContent", redact_output=_redact_output),
         )
@@ -2437,9 +2437,9 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.update_content_response
 
-            return capo_wisdom.types.update_content_response.redact_sensitive(output)
+            return capo_wisdom.types.update_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateContent", redact_output=_redact_output),
         )
@@ -2502,7 +2502,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContent")
         )
         input_: capo_wisdom.types.delete_content_request.DeleteContentRequest = {
@@ -2554,7 +2554,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContents")
         )
         input_: capo_wisdom.types.list_contents_request.ListContentsRequest = {
@@ -2631,7 +2631,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContentSummary")
         )
         input_: capo_wisdom.types.get_content_summary_request.GetContentSummaryRequest = {
@@ -2716,7 +2716,7 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.create_quick_response_request
 
-            return capo_wisdom.types.create_quick_response_request.redact_sensitive(
+            return capo_wisdom.types.create_quick_response_request._redact_sensitive(
                 input_
             )
 
@@ -2725,11 +2725,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.create_quick_response_response
 
-            return capo_wisdom.types.create_quick_response_response.redact_sensitive(
+            return capo_wisdom.types.create_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateQuickResponse",
@@ -2809,11 +2809,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.get_quick_response_response
 
-            return capo_wisdom.types.get_quick_response_response.redact_sensitive(
+            return capo_wisdom.types.get_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetQuickResponse", redact_output=_redact_output),
         )
@@ -2905,7 +2905,7 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.update_quick_response_request
 
-            return capo_wisdom.types.update_quick_response_request.redact_sensitive(
+            return capo_wisdom.types.update_quick_response_request._redact_sensitive(
                 input_
             )
 
@@ -2914,11 +2914,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.update_quick_response_response
 
-            return capo_wisdom.types.update_quick_response_response.redact_sensitive(
+            return capo_wisdom.types.update_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateQuickResponse",
@@ -2997,7 +2997,7 @@ class WisdomClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuickResponse")
         )
         input_: capo_wisdom.types.delete_quick_response_request.DeleteQuickResponseRequest = {
@@ -3056,11 +3056,11 @@ class WisdomClient:
         ) -> dict[str, Any]:
             import capo_wisdom.types.list_quick_responses_response
 
-            return capo_wisdom.types.list_quick_responses_response.redact_sensitive(
+            return capo_wisdom.types.list_quick_responses_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListQuickResponses", redact_output=_redact_output),
         )

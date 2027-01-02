@@ -22,7 +22,7 @@ class ClusterListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterListEntry:
     out: ClusterListEntry = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
@@ -30,14 +30,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterListEntry:
         import capo_snowball.types.cluster_state
 
         out["cluster_state"] = (
-            capo_snowball.types.cluster_state.deserialize_aws_json_1_1(
+            capo_snowball.types.cluster_state._deserialize_aws_json_1_1(
                 data["ClusterState"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("Description") is not None:
@@ -46,20 +46,20 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClusterListEntry:
+def _deserialize_cbor(data: dict) -> ClusterListEntry:
     out: ClusterListEntry = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
     if data.get("ClusterState") is not None:
         import capo_snowball.types.cluster_state
 
-        out["cluster_state"] = capo_snowball.types.cluster_state.deserialize_cbor(
+        out["cluster_state"] = capo_snowball.types.cluster_state._deserialize_cbor(
             data["ClusterState"]
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("Description") is not None:

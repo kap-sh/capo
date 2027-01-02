@@ -49,7 +49,7 @@ class CreateEvaluationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEvaluationJobRequest) -> dict:
+def _serialize_json(value: CreateEvaluationJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     if "job_description" in value:
@@ -62,36 +62,36 @@ def serialize_json(value: CreateEvaluationJobRequest) -> dict:
     if "job_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["jobTags"] = capo_bedrock.types.tag_list.serialize_json(value["job_tags"])
+        out["jobTags"] = capo_bedrock.types.tag_list._serialize_json(value["job_tags"])
     if "application_type" in value:
         import capo_bedrock.types.application_type
 
-        out["applicationType"] = capo_bedrock.types.application_type.serialize_json(
+        out["applicationType"] = capo_bedrock.types.application_type._serialize_json(
             value["application_type"]
         )
     import capo_bedrock.types.evaluation_config
 
-    out["evaluationConfig"] = capo_bedrock.types.evaluation_config.serialize_json(
+    out["evaluationConfig"] = capo_bedrock.types.evaluation_config._serialize_json(
         value["evaluation_config"]
     )
     import capo_bedrock.types.evaluation_inference_config
 
     out["inferenceConfig"] = (
-        capo_bedrock.types.evaluation_inference_config.serialize_json(
+        capo_bedrock.types.evaluation_inference_config._serialize_json(
             value["inference_config"]
         )
     )
     import capo_bedrock.types.evaluation_output_data_config
 
     out["outputDataConfig"] = (
-        capo_bedrock.types.evaluation_output_data_config.serialize_json(
+        capo_bedrock.types.evaluation_output_data_config._serialize_json(
             value["output_data_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateEvaluationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEvaluationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_description" in value:
         out["job_description"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +99,7 @@ def redact_sensitive(value: CreateEvaluationJobRequest) -> dict[str, Any]:
         import capo_bedrock.types.evaluation_config
 
         out["evaluation_config"] = (
-            capo_bedrock.types.evaluation_config.redact_sensitive(
+            capo_bedrock.types.evaluation_config._redact_sensitive(
                 value["evaluation_config"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: CreateEvaluationJobRequest) -> dict[str, Any]:
         import capo_bedrock.types.evaluation_inference_config
 
         out["inference_config"] = (
-            capo_bedrock.types.evaluation_inference_config.redact_sensitive(
+            capo_bedrock.types.evaluation_inference_config._redact_sensitive(
                 value["inference_config"]
             )
         )

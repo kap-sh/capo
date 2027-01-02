@@ -18,7 +18,7 @@ class ModifyVerifiedAccessInstanceLoggingConfigurationResult(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ModifyVerifiedAccessInstanceLoggingConfigurationResult:
     out: ModifyVerifiedAccessInstanceLoggingConfigurationResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.verified_access_instance_logging_configuration
 
         out["logging_configuration"] = (
-            capo_ec2.types.verified_access_instance_logging_configuration.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_logging_configuration._deserialize_ec2_query(
                 child_logging_configuration
             )
         )

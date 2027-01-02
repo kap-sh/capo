@@ -28,7 +28,7 @@ class ListStreamConsumersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStreamConsumersInput) -> dict:
+def _serialize_aws_json_1_1(value: ListStreamConsumersInput) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     if "next_token" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ListStreamConsumersInput) -> dict:
         import capo_kinesis.types.timestamp
 
         out["StreamCreationTimestamp"] = (
-            capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._serialize_aws_json_1_1(
                 value["stream_creation_timestamp"]
             )
         )

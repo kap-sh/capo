@@ -42,18 +42,18 @@ class DisposePackageVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisposePackageVersionsRequest) -> dict:
+def _serialize_json(value: DisposePackageVersionsRequest) -> dict:
     out: dict = {}
     import capo_codeartifact.types.package_version_list
 
-    out["versions"] = capo_codeartifact.types.package_version_list.serialize_json(
+    out["versions"] = capo_codeartifact.types.package_version_list._serialize_json(
         value["versions"]
     )
     if "version_revisions" in value:
         import capo_codeartifact.types.package_version_revision_map
 
         out["versionRevisions"] = (
-            capo_codeartifact.types.package_version_revision_map.serialize_json(
+            capo_codeartifact.types.package_version_revision_map._serialize_json(
                 value["version_revisions"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: DisposePackageVersionsRequest) -> dict:
         import capo_codeartifact.types.package_version_status
 
         out["expectedStatus"] = (
-            capo_codeartifact.types.package_version_status.serialize_json(
+            capo_codeartifact.types.package_version_status._serialize_json(
                 value["expected_status"]
             )
         )

@@ -6,9 +6,9 @@ ContainerRepositoryService: TypeAlias = Literal["ECR",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerRepositoryService) -> str:
+def _serialize_json(value: ContainerRepositoryService) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContainerRepositoryService:
+def _deserialize_json(data: str) -> ContainerRepositoryService:
     return cast(ContainerRepositoryService, data)

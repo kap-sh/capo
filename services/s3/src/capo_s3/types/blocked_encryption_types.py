@@ -18,23 +18,23 @@ class BlockedEncryptionTypes(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: BlockedEncryptionTypes, parent: Element, tag: str) -> None:
+def _serialize_xml(value: BlockedEncryptionTypes, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "encryption_type" in value:
         import capo_s3.types.encryption_type_list
 
-        capo_s3.types.encryption_type_list.serialize_xml_flat(
+        capo_s3.types.encryption_type_list._serialize_xml_flat(
             value["encryption_type"], el, "EncryptionType"
         )
 
 
-def deserialize_xml(el: Element) -> BlockedEncryptionTypes:
+def _deserialize_xml(el: Element) -> BlockedEncryptionTypes:
     out: BlockedEncryptionTypes = {}  # type: ignore[typeddict-item]
     if el.find("EncryptionType") is not None:
         import capo_s3.types.encryption_type_list
 
         out["encryption_type"] = (
-            capo_s3.types.encryption_type_list.deserialize_xml_flat(
+            capo_s3.types.encryption_type_list._deserialize_xml_flat(
                 el, "EncryptionType"
             )
         )

@@ -17,11 +17,11 @@ class FieldSortExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSortExpression) -> dict:
+def _serialize_json(value: FieldSortExpression) -> dict:
     out: dict = {}
     import capo_deadline.types.sort_order
 
-    out["sortOrder"] = capo_deadline.types.sort_order.serialize_json(
+    out["sortOrder"] = capo_deadline.types.sort_order._serialize_json(
         value["sort_order"]
     )
     out["name"] = value["name"]

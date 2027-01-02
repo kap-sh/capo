@@ -29,32 +29,32 @@ class StopExperimentRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopExperimentRunRequest) -> dict:
+def _serialize_json(value: StopExperimentRunRequest) -> dict:
     out: dict = {}
     if "result" in value:
         import capo_appconfig.types.experiment_run_result
 
-        out["Result"] = capo_appconfig.types.experiment_run_result.serialize_json(
+        out["Result"] = capo_appconfig.types.experiment_run_result._serialize_json(
             value["result"]
         )
     if "deployment_parameters" in value:
         import capo_appconfig.types.deployment_parameters
 
         out["DeploymentParameters"] = (
-            capo_appconfig.types.deployment_parameters.serialize_json(
+            capo_appconfig.types.deployment_parameters._serialize_json(
                 value["deployment_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StopExperimentRunRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StopExperimentRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_parameters" in value:
         import capo_appconfig.types.deployment_parameters
 
         out["deployment_parameters"] = (
-            capo_appconfig.types.deployment_parameters.redact_sensitive(
+            capo_appconfig.types.deployment_parameters._redact_sensitive(
                 value["deployment_parameters"]
             )
         )

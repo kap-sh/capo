@@ -19,7 +19,7 @@ class DeleteBucketMetadataConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteBucketMetadataConfigurationRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

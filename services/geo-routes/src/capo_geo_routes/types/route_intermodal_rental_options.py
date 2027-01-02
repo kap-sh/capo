@@ -25,13 +25,13 @@ class RouteIntermodalRentalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteIntermodalRentalOptions) -> dict:
+def _serialize_json(value: RouteIntermodalRentalOptions) -> dict:
     out: dict = {}
     if "allowed_modes" in value:
         import capo_geo_routes.types.route_rental_mode_list
 
         out["AllowedModes"] = (
-            capo_geo_routes.types.route_rental_mode_list.serialize_json(
+            capo_geo_routes.types.route_rental_mode_list._serialize_json(
                 value["allowed_modes"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: RouteIntermodalRentalOptions) -> dict:
         import capo_geo_routes.types.route_intermodal_enabled_legs_list
 
         out["EnabledFor"] = (
-            capo_geo_routes.types.route_intermodal_enabled_legs_list.serialize_json(
+            capo_geo_routes.types.route_intermodal_enabled_legs_list._serialize_json(
                 value["enabled_for"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: RouteIntermodalRentalOptions) -> dict:
         import capo_geo_routes.types.route_rental_mode_list
 
         out["ExcludedModes"] = (
-            capo_geo_routes.types.route_rental_mode_list.serialize_json(
+            capo_geo_routes.types.route_rental_mode_list._serialize_json(
                 value["excluded_modes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteIntermodalRentalOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteIntermodalRentalOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allowed_modes" in value:
         import capo_geo_routes.types.route_rental_mode_list
 
         out["allowed_modes"] = (
-            capo_geo_routes.types.route_rental_mode_list.redact_sensitive(
+            capo_geo_routes.types.route_rental_mode_list._redact_sensitive(
                 value["allowed_modes"]
             )
         )
@@ -68,7 +68,7 @@ def redact_sensitive(value: RouteIntermodalRentalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_intermodal_enabled_legs_list
 
         out["enabled_for"] = (
-            capo_geo_routes.types.route_intermodal_enabled_legs_list.redact_sensitive(
+            capo_geo_routes.types.route_intermodal_enabled_legs_list._redact_sensitive(
                 value["enabled_for"]
             )
         )
@@ -76,7 +76,7 @@ def redact_sensitive(value: RouteIntermodalRentalOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_rental_mode_list
 
         out["excluded_modes"] = (
-            capo_geo_routes.types.route_rental_mode_list.redact_sensitive(
+            capo_geo_routes.types.route_rental_mode_list._redact_sensitive(
                 value["excluded_modes"]
             )
         )

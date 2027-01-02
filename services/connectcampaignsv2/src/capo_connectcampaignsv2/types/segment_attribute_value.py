@@ -20,7 +20,7 @@ class SegmentAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentAttributeValue) -> dict:
+def _serialize_json(value: SegmentAttributeValue) -> dict:
     out: dict = {}
     if "value_string" in value:
         out["valueString"] = value["value_string"]
@@ -30,7 +30,7 @@ def serialize_json(value: SegmentAttributeValue) -> dict:
         import capo_connectcampaignsv2.types.segment_attributes
 
         out["valueMap"] = (
-            capo_connectcampaignsv2.types.segment_attributes.serialize_json(
+            capo_connectcampaignsv2.types.segment_attributes._serialize_json(
                 value["value_map"]
             )
         )

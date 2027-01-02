@@ -23,18 +23,18 @@ class GetTraceSummariesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTraceSummariesResult:
+def _deserialize_json(data: dict) -> GetTraceSummariesResult:
     out: GetTraceSummariesResult = {}  # type: ignore[typeddict-item]
     if data.get("TraceSummaries") is not None:
         import capo_xray.types.trace_summary_list
 
-        out["trace_summaries"] = capo_xray.types.trace_summary_list.deserialize_json(
+        out["trace_summaries"] = capo_xray.types.trace_summary_list._deserialize_json(
             data["TraceSummaries"]
         )
     if data.get("ApproximateTime") is not None:
         import capo_xray.types.timestamp
 
-        out["approximate_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["approximate_time"] = capo_xray.types.timestamp._deserialize_json(
             data["ApproximateTime"]
         )
     if data.get("TracesProcessedCount") is not None:

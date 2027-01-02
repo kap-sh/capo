@@ -43,63 +43,63 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EncryptionIntegrityChecksFailedException":
-            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyAccessDeniedException":
-            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyDisabledException":
-            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyNotFoundException":
-            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyUnavailableException":
-            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidOverrideStatusException":
-            raise capo_codecommit.errors.invalid_override_status_exception.InvalidOverrideStatusException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_override_status_exception.InvalidOverrideStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPullRequestIdException":
-            raise capo_codecommit.errors.invalid_pull_request_id_exception.InvalidPullRequestIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_pull_request_id_exception.InvalidPullRequestIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRevisionIdException":
-            raise capo_codecommit.errors.invalid_revision_id_exception.InvalidRevisionIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_revision_id_exception.InvalidRevisionIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OverrideAlreadySetException":
-            raise capo_codecommit.errors.override_already_set_exception.OverrideAlreadySetException.from_aws_json_1_1(
+            raise capo_codecommit.errors.override_already_set_exception.OverrideAlreadySetException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OverrideStatusRequiredException":
-            raise capo_codecommit.errors.override_status_required_exception.OverrideStatusRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.override_status_required_exception.OverrideStatusRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestAlreadyClosedException":
-            raise capo_codecommit.errors.pull_request_already_closed_exception.PullRequestAlreadyClosedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_already_closed_exception.PullRequestAlreadyClosedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestDoesNotExistException":
-            raise capo_codecommit.errors.pull_request_does_not_exist_exception.PullRequestDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_does_not_exist_exception.PullRequestDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestIdRequiredException":
-            raise capo_codecommit.errors.pull_request_id_required_exception.PullRequestIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_id_required_exception.PullRequestIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RevisionIdRequiredException":
-            raise capo_codecommit.errors.revision_id_required_exception.RevisionIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.revision_id_required_exception.RevisionIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RevisionNotCurrentException":
-            raise capo_codecommit.errors.revision_not_current_exception.RevisionNotCurrentException.from_aws_json_1_1(
+            raise capo_codecommit.errors.revision_not_current_exception.RevisionNotCurrentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -151,7 +151,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.OverridePullRequestApprovalRules"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.override_pull_request_approval_rules_input.serialize_aws_json_1_1(
+        capo_codecommit.types.override_pull_request_approval_rules_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -11,5 +11,5 @@ UserDataHierarchyGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDataHierarchyGroups) -> list:
+def _serialize_json(value: UserDataHierarchyGroups) -> list:
     return list(value)

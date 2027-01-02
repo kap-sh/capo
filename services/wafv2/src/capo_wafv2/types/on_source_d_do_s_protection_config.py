@@ -14,25 +14,25 @@ class OnSourceDDoSProtectionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnSourceDDoSProtectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: OnSourceDDoSProtectionConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.low_reputation_mode
 
     out["ALBLowReputationMode"] = (
-        capo_wafv2.types.low_reputation_mode.serialize_aws_json_1_1(
+        capo_wafv2.types.low_reputation_mode._serialize_aws_json_1_1(
             value["alb_low_reputation_mode"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnSourceDDoSProtectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OnSourceDDoSProtectionConfig:
     out: OnSourceDDoSProtectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("ALBLowReputationMode") is not None:
         import capo_wafv2.types.low_reputation_mode
 
         out["alb_low_reputation_mode"] = (
-            capo_wafv2.types.low_reputation_mode.deserialize_aws_json_1_1(
+            capo_wafv2.types.low_reputation_mode._deserialize_aws_json_1_1(
                 data["ALBLowReputationMode"]
             )
         )

@@ -17,19 +17,19 @@ class EncodedTextChunk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodedTextChunk) -> dict:
+def _serialize_json(value: EncodedTextChunk) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.integer_list
 
     out["tokens"] = (
-        capo_sagemakertrainingsessionruntime.types.integer_list.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.integer_list._serialize_json(
             value["tokens"]
         )
     )
     import capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_type
 
     out["type"] = (
-        capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_type.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_type._serialize_json(
             value["type"]
         )
     )

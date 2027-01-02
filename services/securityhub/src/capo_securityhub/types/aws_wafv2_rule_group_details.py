@@ -33,7 +33,7 @@ class AwsWafv2RuleGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2RuleGroupDetails) -> dict:
+def _serialize_json(value: AwsWafv2RuleGroupDetails) -> dict:
     out: dict = {}
     if "capacity" in value:
         out["Capacity"] = value["capacity"]
@@ -48,7 +48,7 @@ def serialize_json(value: AwsWafv2RuleGroupDetails) -> dict:
     if "rules" in value:
         import capo_securityhub.types.aws_wafv2_rules_list
 
-        out["Rules"] = capo_securityhub.types.aws_wafv2_rules_list.serialize_json(
+        out["Rules"] = capo_securityhub.types.aws_wafv2_rules_list._serialize_json(
             value["rules"]
         )
     if "scope" in value:
@@ -57,14 +57,14 @@ def serialize_json(value: AwsWafv2RuleGroupDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["VisibilityConfig"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._serialize_json(
                 value["visibility_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2RuleGroupDetails:
+def _deserialize_json(data: dict) -> AwsWafv2RuleGroupDetails:
     out: AwsWafv2RuleGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("Capacity") is not None:
         out["capacity"] = data["Capacity"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AwsWafv2RuleGroupDetails:
     if data.get("Rules") is not None:
         import capo_securityhub.types.aws_wafv2_rules_list
 
-        out["rules"] = capo_securityhub.types.aws_wafv2_rules_list.deserialize_json(
+        out["rules"] = capo_securityhub.types.aws_wafv2_rules_list._deserialize_json(
             data["Rules"]
         )
     if data.get("Scope") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> AwsWafv2RuleGroupDetails:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["visibility_config"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._deserialize_json(
                 data["VisibilityConfig"]
             )
         )

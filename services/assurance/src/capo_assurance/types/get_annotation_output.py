@@ -40,7 +40,7 @@ class GetAnnotationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAnnotationOutput:
+def _deserialize_cbor(data: dict) -> GetAnnotationOutput:
     out: GetAnnotationOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:
         out["environment_arn"] = data["environmentArn"]
@@ -79,13 +79,13 @@ def deserialize_cbor(data: dict) -> GetAnnotationOutput:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetAnnotationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAnnotationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "notes" in value:
         out["notes"] = "*** Sensitive Data Redacted ***"

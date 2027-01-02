@@ -19,18 +19,20 @@ class JobsQueryFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobsQueryFilter) -> dict:
+def _serialize_json(value: JobsQueryFilter) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_mediaconvert.types.jobs_query_filter_key
 
-        out["key"] = capo_mediaconvert.types.jobs_query_filter_key.serialize_json(
+        out["key"] = capo_mediaconvert.types.jobs_query_filter_key._serialize_json(
             value["key"]
         )
     if "values" in value:
         import capo_mediaconvert.types.__list_of__string_max100
 
-        out["values"] = capo_mediaconvert.types.__list_of__string_max100.serialize_json(
-            value["values"]
+        out["values"] = (
+            capo_mediaconvert.types.__list_of__string_max100._serialize_json(
+                value["values"]
+            )
         )
     return out

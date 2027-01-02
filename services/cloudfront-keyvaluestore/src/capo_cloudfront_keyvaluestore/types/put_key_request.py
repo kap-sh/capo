@@ -23,13 +23,13 @@ class PutKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutKeyRequest) -> dict:
+def _serialize_json(value: PutKeyRequest) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     return out
 
 
-def redact_sensitive(value: PutKeyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

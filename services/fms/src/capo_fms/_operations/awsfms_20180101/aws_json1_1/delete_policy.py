@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_fms.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_fms.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_fms.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_fms.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidOperationException":
-            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException.from_aws_json_1_1(
+            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_fms.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_fms.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSFMS_20180101.DeletePolicy"
     body: bytes | None = json.dumps(
-        capo_fms.types.delete_policy_request.serialize_aws_json_1_1(input_),
+        capo_fms.types.delete_policy_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

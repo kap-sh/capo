@@ -14,25 +14,25 @@ class DeleteKeys(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteKeys) -> dict:
+def _serialize_aws_json_1_1(value: DeleteKeys) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.delete_with_keys
 
     out["withKeys"] = (
-        capo_cloudwatch_logs.types.delete_with_keys.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.delete_with_keys._serialize_aws_json_1_1(
             value["with_keys"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteKeys:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteKeys:
     out: DeleteKeys = {}  # type: ignore[typeddict-item]
     if data.get("withKeys") is not None:
         import capo_cloudwatch_logs.types.delete_with_keys
 
         out["with_keys"] = (
-            capo_cloudwatch_logs.types.delete_with_keys.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delete_with_keys._deserialize_aws_json_1_1(
                 data["withKeys"]
             )
         )

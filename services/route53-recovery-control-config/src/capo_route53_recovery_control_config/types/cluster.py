@@ -39,7 +39,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cluster:
+def _deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_route53_recovery_control_config.types.__list_of_cluster_endpoint
 
         out["cluster_endpoints"] = (
-            capo_route53_recovery_control_config.types.__list_of_cluster_endpoint.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of_cluster_endpoint._deserialize_json(
                 data["ClusterEndpoints"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_route53_recovery_control_config.types.status
 
         out["status"] = (
-            capo_route53_recovery_control_config.types.status.deserialize_json(
+            capo_route53_recovery_control_config.types.status._deserialize_json(
                 data["Status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_route53_recovery_control_config.types.network_type
 
         out["network_type"] = (
-            capo_route53_recovery_control_config.types.network_type.deserialize_json(
+            capo_route53_recovery_control_config.types.network_type._deserialize_json(
                 data["NetworkType"]
             )
         )

@@ -21,13 +21,13 @@ class KubeControllerManagerVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubeControllerManagerVersionConfig:
+def _deserialize_json(data: dict) -> KubeControllerManagerVersionConfig:
     out: KubeControllerManagerVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("podGcControllerConfig") is not None:
         import capo_eks.types.pod_gc_controller_version_config
 
         out["pod_gc_controller_config"] = (
-            capo_eks.types.pod_gc_controller_version_config.deserialize_json(
+            capo_eks.types.pod_gc_controller_version_config._deserialize_json(
                 data["podGcControllerConfig"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> KubeControllerManagerVersionConfig:
         import capo_eks.types.horizontal_pod_autoscaler_controller_version_config
 
         out["horizontal_pod_autoscaler_controller_config"] = (
-            capo_eks.types.horizontal_pod_autoscaler_controller_version_config.deserialize_json(
+            capo_eks.types.horizontal_pod_autoscaler_controller_version_config._deserialize_json(
                 data["horizontalPodAutoscalerControllerConfig"]
             )
         )

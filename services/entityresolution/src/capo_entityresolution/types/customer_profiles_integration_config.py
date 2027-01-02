@@ -17,14 +17,14 @@ class CustomerProfilesIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerProfilesIntegrationConfig) -> dict:
+def _serialize_json(value: CustomerProfilesIntegrationConfig) -> dict:
     out: dict = {}
     out["domainArn"] = value["domain_arn"]
     out["objectTypeArn"] = value["object_type_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomerProfilesIntegrationConfig:
+def _deserialize_json(data: dict) -> CustomerProfilesIntegrationConfig:
     out: CustomerProfilesIntegrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("domainArn") is not None:
         out["domain_arn"] = data["domainArn"]

@@ -14,7 +14,7 @@ class Upi(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Upi:
+def _deserialize_aws_json_1_0(data: dict) -> Upi:
     out: Upi = {}  # type: ignore[typeddict-item]
     if data.get("appName") is not None:
         out["app_name"] = data["appName"]

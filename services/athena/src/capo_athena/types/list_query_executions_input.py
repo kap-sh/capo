@@ -22,6 +22,6 @@ class ListQueryExecutionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueryExecutionsInput) -> dict:
+def _serialize_json(value: ListQueryExecutionsInput) -> dict:
     out: dict = {}
     return out

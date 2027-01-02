@@ -26,6 +26,6 @@ class ListFieldOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFieldOptionsRequest) -> dict:
+def _serialize_json(value: ListFieldOptionsRequest) -> dict:
     out: dict = {}
     return out

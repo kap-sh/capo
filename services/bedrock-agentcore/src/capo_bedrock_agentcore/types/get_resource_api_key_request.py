@@ -19,14 +19,14 @@ class GetResourceApiKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceApiKeyRequest) -> dict:
+def _serialize_json(value: GetResourceApiKeyRequest) -> dict:
     out: dict = {}
     out["workloadIdentityToken"] = value["workload_identity_token"]
     out["resourceCredentialProviderName"] = value["resource_credential_provider_name"]
     return out
 
 
-def redact_sensitive(value: GetResourceApiKeyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceApiKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_identity_token" in value:
         out["workload_identity_token"] = "*** Sensitive Data Redacted ***"

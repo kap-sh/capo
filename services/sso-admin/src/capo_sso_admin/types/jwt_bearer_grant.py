@@ -16,26 +16,26 @@ class JwtBearerGrant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JwtBearerGrant) -> dict:
+def _serialize_aws_json_1_1(value: JwtBearerGrant) -> dict:
     out: dict = {}
     if "authorized_token_issuers" in value:
         import capo_sso_admin.types.authorized_token_issuers
 
         out["AuthorizedTokenIssuers"] = (
-            capo_sso_admin.types.authorized_token_issuers.serialize_aws_json_1_1(
+            capo_sso_admin.types.authorized_token_issuers._serialize_aws_json_1_1(
                 value["authorized_token_issuers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JwtBearerGrant:
+def _deserialize_aws_json_1_1(data: dict) -> JwtBearerGrant:
     out: JwtBearerGrant = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedTokenIssuers") is not None:
         import capo_sso_admin.types.authorized_token_issuers
 
         out["authorized_token_issuers"] = (
-            capo_sso_admin.types.authorized_token_issuers.deserialize_aws_json_1_1(
+            capo_sso_admin.types.authorized_token_issuers._deserialize_aws_json_1_1(
                 data["AuthorizedTokenIssuers"]
             )
         )

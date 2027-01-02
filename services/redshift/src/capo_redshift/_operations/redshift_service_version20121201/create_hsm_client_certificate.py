@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmClientCertificateAlreadyExistsFault":
-            raise capo_redshift.errors.hsm_client_certificate_already_exists_fault.HsmClientCertificateAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.hsm_client_certificate_already_exists_fault.HsmClientCertificateAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "HsmClientCertificateQuotaExceededFault":
-            raise capo_redshift.errors.hsm_client_certificate_quota_exceeded_fault.HsmClientCertificateQuotaExceededFault.from_query(
+            raise capo_redshift.errors.hsm_client_certificate_quota_exceeded_fault.HsmClientCertificateQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult:
     root = fromstring(response.read())
     result = root.find("CreateHsmClientCertificateResult")
-    out: capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult = capo_redshift.types.create_hsm_client_certificate_result.deserialize_query(
+    out: capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult = capo_redshift.types.create_hsm_client_certificate_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult:
     root = fromstring(await response.aread())
     result = root.find("CreateHsmClientCertificateResult")
-    out: capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult = capo_redshift.types.create_hsm_client_certificate_result.deserialize_query(
+    out: capo_redshift.types.create_hsm_client_certificate_result.CreateHsmClientCertificateResult = capo_redshift.types.create_hsm_client_certificate_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateHsmClientCertificate"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_hsm_client_certificate_message.serialize_query(
+    capo_redshift.types.create_hsm_client_certificate_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -16,6 +16,6 @@ class GetDeviceDiscoveryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeviceDiscoveryRequest) -> dict:
+def _serialize_json(value: GetDeviceDiscoveryRequest) -> dict:
     out: dict = {}
     return out

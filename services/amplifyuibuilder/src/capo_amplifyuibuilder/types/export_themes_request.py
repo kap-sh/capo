@@ -13,6 +13,6 @@ class ExportThemesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportThemesRequest) -> dict:
+def _serialize_json(value: ExportThemesRequest) -> dict:
     out: dict = {}
     return out

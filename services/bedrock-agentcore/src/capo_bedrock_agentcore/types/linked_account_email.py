@@ -14,13 +14,13 @@ class LinkedAccountEmail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedAccountEmail) -> dict:
+def _serialize_json(value: LinkedAccountEmail) -> dict:
     out: dict = {}
     out["emailAddress"] = value["email_address"]
     return out
 
 
-def deserialize_json(data: dict) -> LinkedAccountEmail:
+def _deserialize_json(data: dict) -> LinkedAccountEmail:
     out: LinkedAccountEmail = {}  # type: ignore[typeddict-item]
     if data.get("emailAddress") is not None:
         out["email_address"] = data["emailAddress"]

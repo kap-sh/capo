@@ -11,12 +11,12 @@ SatelliteList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SatelliteList:
+def _deserialize_json(data: list) -> SatelliteList:
     import capo_groundstation.types.satellite_list_item
 
     out: SatelliteList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_groundstation.types.satellite_list_item.deserialize_json(item))
+        out.append(capo_groundstation.types.satellite_list_item._deserialize_json(item))
     return out

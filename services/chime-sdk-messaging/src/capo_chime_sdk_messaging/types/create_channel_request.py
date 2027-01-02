@@ -61,20 +61,20 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelRequest) -> dict:
+def _serialize_json(value: CreateChannelRequest) -> dict:
     out: dict = {}
     out["AppInstanceArn"] = value["app_instance_arn"]
     out["Name"] = value["name"]
     if "mode" in value:
         import capo_chime_sdk_messaging.types.channel_mode
 
-        out["Mode"] = capo_chime_sdk_messaging.types.channel_mode.serialize_json(
+        out["Mode"] = capo_chime_sdk_messaging.types.channel_mode._serialize_json(
             value["mode"]
         )
     if "privacy" in value:
         import capo_chime_sdk_messaging.types.channel_privacy
 
-        out["Privacy"] = capo_chime_sdk_messaging.types.channel_privacy.serialize_json(
+        out["Privacy"] = capo_chime_sdk_messaging.types.channel_privacy._serialize_json(
             value["privacy"]
         )
     if "metadata" in value:
@@ -83,7 +83,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_messaging.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_messaging.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_messaging.types.tag_list._serialize_json(
             value["tags"]
         )
     if "channel_id" in value:
@@ -92,7 +92,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_chime_sdk_messaging.types.channel_member_arns
 
         out["MemberArns"] = (
-            capo_chime_sdk_messaging.types.channel_member_arns.serialize_json(
+            capo_chime_sdk_messaging.types.channel_member_arns._serialize_json(
                 value["member_arns"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_chime_sdk_messaging.types.channel_moderator_arns
 
         out["ModeratorArns"] = (
-            capo_chime_sdk_messaging.types.channel_moderator_arns.serialize_json(
+            capo_chime_sdk_messaging.types.channel_moderator_arns._serialize_json(
                 value["moderator_arns"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_chime_sdk_messaging.types.elastic_channel_configuration
 
         out["ElasticChannelConfiguration"] = (
-            capo_chime_sdk_messaging.types.elastic_channel_configuration.serialize_json(
+            capo_chime_sdk_messaging.types.elastic_channel_configuration._serialize_json(
                 value["elastic_channel_configuration"]
             )
         )
@@ -116,14 +116,14 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_chime_sdk_messaging.types.expiration_settings
 
         out["ExpirationSettings"] = (
-            capo_chime_sdk_messaging.types.expiration_settings.serialize_json(
+            capo_chime_sdk_messaging.types.expiration_settings._serialize_json(
                 value["expiration_settings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateChannelRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -134,7 +134,7 @@ def redact_sensitive(value: CreateChannelRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_chime_sdk_messaging.types.tag_list
 
-        out["tags"] = capo_chime_sdk_messaging.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_messaging.types.tag_list._redact_sensitive(
             value["tags"]
         )
     if "channel_id" in value:

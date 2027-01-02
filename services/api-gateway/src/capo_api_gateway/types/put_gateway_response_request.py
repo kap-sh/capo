@@ -29,7 +29,7 @@ class PutGatewayResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGatewayResponseRequest) -> dict:
+def _serialize_json(value: PutGatewayResponseRequest) -> dict:
     out: dict = {}
     if "status_code" in value:
         out["statusCode"] = value["status_code"]
@@ -37,7 +37,7 @@ def serialize_json(value: PutGatewayResponseRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["responseParameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["response_parameters"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PutGatewayResponseRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["responseTemplates"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["response_templates"]
             )
         )

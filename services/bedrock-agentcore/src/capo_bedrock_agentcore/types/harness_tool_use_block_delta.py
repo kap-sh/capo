@@ -14,7 +14,7 @@ class HarnessToolUseBlockDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessToolUseBlockDelta:
+def _deserialize_json(data: dict) -> HarnessToolUseBlockDelta:
     out: HarnessToolUseBlockDelta = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> HarnessToolUseBlockDelta:
     return out
 
 
-def redact_sensitive(value: HarnessToolUseBlockDelta) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolUseBlockDelta) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

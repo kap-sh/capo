@@ -25,7 +25,7 @@ class UpdateProvisionedProductPropertiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisionedProductPropertiesInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProvisionedProductPropertiesInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductPropertiesInput) -> di
     import capo_service_catalog.types.provisioned_product_properties
 
     out["ProvisionedProductProperties"] = (
-        capo_service_catalog.types.provisioned_product_properties.serialize_aws_json_1_1(
+        capo_service_catalog.types.provisioned_product_properties._serialize_aws_json_1_1(
             value["provisioned_product_properties"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: UpdateProvisionedProductPropertiesInput) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisionedProductPropertiesInput) -> dict:
+def _serialize_cbor(value: UpdateProvisionedProductPropertiesInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: UpdateProvisionedProductPropertiesInput) -> dict:
     import capo_service_catalog.types.provisioned_product_properties
 
     out["ProvisionedProductProperties"] = (
-        capo_service_catalog.types.provisioned_product_properties.serialize_cbor(
+        capo_service_catalog.types.provisioned_product_properties._serialize_cbor(
             value["provisioned_product_properties"]
         )
     )

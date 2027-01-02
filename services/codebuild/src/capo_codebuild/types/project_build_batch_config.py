@@ -32,7 +32,7 @@ class ProjectBuildBatchConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectBuildBatchConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProjectBuildBatchConfig) -> dict:
     out: dict = {}
     if "service_role" in value:
         out["serviceRole"] = value["service_role"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ProjectBuildBatchConfig) -> dict:
         import capo_codebuild.types.batch_restrictions
 
         out["restrictions"] = (
-            capo_codebuild.types.batch_restrictions.serialize_aws_json_1_1(
+            capo_codebuild.types.batch_restrictions._serialize_aws_json_1_1(
                 value["restrictions"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: ProjectBuildBatchConfig) -> dict:
         import capo_codebuild.types.batch_report_mode_type
 
         out["batchReportMode"] = (
-            capo_codebuild.types.batch_report_mode_type.serialize_aws_json_1_1(
+            capo_codebuild.types.batch_report_mode_type._serialize_aws_json_1_1(
                 value["batch_report_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectBuildBatchConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectBuildBatchConfig:
     out: ProjectBuildBatchConfig = {}  # type: ignore[typeddict-item]
     if data.get("serviceRole") is not None:
         out["service_role"] = data["serviceRole"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectBuildBatchConfig:
         import capo_codebuild.types.batch_restrictions
 
         out["restrictions"] = (
-            capo_codebuild.types.batch_restrictions.deserialize_aws_json_1_1(
+            capo_codebuild.types.batch_restrictions._deserialize_aws_json_1_1(
                 data["restrictions"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectBuildBatchConfig:
         import capo_codebuild.types.batch_report_mode_type
 
         out["batch_report_mode"] = (
-            capo_codebuild.types.batch_report_mode_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.batch_report_mode_type._deserialize_aws_json_1_1(
                 data["batchReportMode"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectBuildBatchConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectBuildBatchConfig) -> dict:
+def _serialize_cbor(value: ProjectBuildBatchConfig) -> dict:
     out: dict = {}
     if "service_role" in value:
         out["serviceRole"] = value["service_role"]
@@ -96,7 +96,7 @@ def serialize_cbor(value: ProjectBuildBatchConfig) -> dict:
     if "restrictions" in value:
         import capo_codebuild.types.batch_restrictions
 
-        out["restrictions"] = capo_codebuild.types.batch_restrictions.serialize_cbor(
+        out["restrictions"] = capo_codebuild.types.batch_restrictions._serialize_cbor(
             value["restrictions"]
         )
     if "timeout_in_mins" in value:
@@ -105,14 +105,14 @@ def serialize_cbor(value: ProjectBuildBatchConfig) -> dict:
         import capo_codebuild.types.batch_report_mode_type
 
         out["batchReportMode"] = (
-            capo_codebuild.types.batch_report_mode_type.serialize_cbor(
+            capo_codebuild.types.batch_report_mode_type._serialize_cbor(
                 value["batch_report_mode"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectBuildBatchConfig:
+def _deserialize_cbor(data: dict) -> ProjectBuildBatchConfig:
     out: ProjectBuildBatchConfig = {}  # type: ignore[typeddict-item]
     if data.get("serviceRole") is not None:
         out["service_role"] = data["serviceRole"]
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> ProjectBuildBatchConfig:
     if data.get("restrictions") is not None:
         import capo_codebuild.types.batch_restrictions
 
-        out["restrictions"] = capo_codebuild.types.batch_restrictions.deserialize_cbor(
+        out["restrictions"] = capo_codebuild.types.batch_restrictions._deserialize_cbor(
             data["restrictions"]
         )
     if data.get("timeoutInMins") is not None:
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> ProjectBuildBatchConfig:
         import capo_codebuild.types.batch_report_mode_type
 
         out["batch_report_mode"] = (
-            capo_codebuild.types.batch_report_mode_type.deserialize_cbor(
+            capo_codebuild.types.batch_report_mode_type._deserialize_cbor(
                 data["batchReportMode"]
             )
         )

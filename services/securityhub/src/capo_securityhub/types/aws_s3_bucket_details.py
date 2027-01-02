@@ -68,7 +68,7 @@ class AwsS3BucketDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketDetails) -> dict:
+def _serialize_json(value: AwsS3BucketDetails) -> dict:
     out: dict = {}
     if "owner_id" in value:
         out["OwnerId"] = value["owner_id"]
@@ -82,7 +82,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration
 
         out["ServerSideEncryptionConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details
 
         out["BucketLifecycleConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details._serialize_json(
                 value["bucket_lifecycle_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_account_public_access_block_details
 
         out["PublicAccessBlockConfiguration"] = (
-            capo_securityhub.types.aws_s3_account_public_access_block_details.serialize_json(
+            capo_securityhub.types.aws_s3_account_public_access_block_details._serialize_json(
                 value["public_access_block_configuration"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_logging_configuration
 
         out["BucketLoggingConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_logging_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_logging_configuration._serialize_json(
                 value["bucket_logging_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_website_configuration
 
         out["BucketWebsiteConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration._serialize_json(
                 value["bucket_website_configuration"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration
 
         out["BucketNotificationConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration._serialize_json(
                 value["bucket_notification_configuration"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration
 
         out["BucketVersioningConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration._serialize_json(
                 value["bucket_versioning_configuration"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
         import capo_securityhub.types.aws_s3_bucket_object_lock_configuration
 
         out["ObjectLockConfiguration"] = (
-            capo_securityhub.types.aws_s3_bucket_object_lock_configuration.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_object_lock_configuration._serialize_json(
                 value["object_lock_configuration"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: AwsS3BucketDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketDetails:
+def _deserialize_json(data: dict) -> AwsS3BucketDetails:
     out: AwsS3BucketDetails = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_configuration._deserialize_json(
                 data["ServerSideEncryptionConfiguration"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details
 
         out["bucket_lifecycle_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_details._deserialize_json(
                 data["BucketLifecycleConfiguration"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_account_public_access_block_details
 
         out["public_access_block_configuration"] = (
-            capo_securityhub.types.aws_s3_account_public_access_block_details.deserialize_json(
+            capo_securityhub.types.aws_s3_account_public_access_block_details._deserialize_json(
                 data["PublicAccessBlockConfiguration"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_logging_configuration
 
         out["bucket_logging_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_logging_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_logging_configuration._deserialize_json(
                 data["BucketLoggingConfiguration"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_website_configuration
 
         out["bucket_website_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration._deserialize_json(
                 data["BucketWebsiteConfiguration"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration
 
         out["bucket_notification_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration._deserialize_json(
                 data["BucketNotificationConfiguration"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration
 
         out["bucket_versioning_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_versioning_configuration._deserialize_json(
                 data["BucketVersioningConfiguration"]
             )
         )
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> AwsS3BucketDetails:
         import capo_securityhub.types.aws_s3_bucket_object_lock_configuration
 
         out["object_lock_configuration"] = (
-            capo_securityhub.types.aws_s3_bucket_object_lock_configuration.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_object_lock_configuration._deserialize_json(
                 data["ObjectLockConfiguration"]
             )
         )

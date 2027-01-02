@@ -19,12 +19,12 @@ class ListNotificationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotificationsOutput:
+def _deserialize_json(data: dict) -> ListNotificationsOutput:
     out: ListNotificationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("notifications") is not None:
         import capo_datazone.types.notifications_list
 
-        out["notifications"] = capo_datazone.types.notifications_list.deserialize_json(
+        out["notifications"] = capo_datazone.types.notifications_list._deserialize_json(
             data["notifications"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListNotificationsOutput:
     return out
 
 
-def redact_sensitive(value: ListNotificationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListNotificationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "notifications" in value:
         import capo_datazone.types.notifications_list
 
-        out["notifications"] = capo_datazone.types.notifications_list.redact_sensitive(
+        out["notifications"] = capo_datazone.types.notifications_list._redact_sensitive(
             value["notifications"]
         )
     return out

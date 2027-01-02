@@ -10,9 +10,9 @@ SampleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleType) -> str:
+def _serialize_json(value: SampleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SampleType:
+def _deserialize_json(data: str) -> SampleType:
     return cast(SampleType, data)

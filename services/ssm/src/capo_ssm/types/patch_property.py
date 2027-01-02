@@ -13,5 +13,5 @@ PatchProperty: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchProperty) -> str:
+def _serialize_aws_json_1_1(value: PatchProperty) -> str:
     return value

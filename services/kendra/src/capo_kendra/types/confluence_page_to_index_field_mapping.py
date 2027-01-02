@@ -24,13 +24,13 @@ class ConfluencePageToIndexFieldMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluencePageToIndexFieldMapping) -> dict:
+def _serialize_aws_json_1_1(value: ConfluencePageToIndexFieldMapping) -> dict:
     out: dict = {}
     if "data_source_field_name" in value:
         import capo_kendra.types.confluence_page_field_name
 
         out["DataSourceFieldName"] = (
-            capo_kendra.types.confluence_page_field_name.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_field_name._serialize_aws_json_1_1(
                 value["data_source_field_name"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: ConfluencePageToIndexFieldMapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluencePageToIndexFieldMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluencePageToIndexFieldMapping:
     out: ConfluencePageToIndexFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceFieldName") is not None:
         import capo_kendra.types.confluence_page_field_name
 
         out["data_source_field_name"] = (
-            capo_kendra.types.confluence_page_field_name.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_field_name._deserialize_aws_json_1_1(
                 data["DataSourceFieldName"]
             )
         )

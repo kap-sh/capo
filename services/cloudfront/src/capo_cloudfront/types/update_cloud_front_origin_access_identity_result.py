@@ -21,14 +21,14 @@ class UpdateCloudFrontOriginAccessIdentityResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateCloudFrontOriginAccessIdentityResult:
+def _deserialize_xml(el: Element) -> UpdateCloudFrontOriginAccessIdentityResult:
     out: UpdateCloudFrontOriginAccessIdentityResult = {}  # type: ignore[typeddict-item]
     child_cloud_front_origin_access_identity = el.find("CloudFrontOriginAccessIdentity")
     if child_cloud_front_origin_access_identity is not None:
         import capo_cloudfront.types.cloud_front_origin_access_identity
 
         out["cloud_front_origin_access_identity"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity._deserialize_xml(
                 child_cloud_front_origin_access_identity
             )
         )

@@ -41,12 +41,12 @@ class CreateLaunchConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLaunchConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: CreateLaunchConfigurationTemplateRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     if "launch_disposition" in value:
         out["launchDisposition"] = value["launch_disposition"]
     if "target_instance_type_right_sizing_method" in value:
@@ -60,7 +60,7 @@ def serialize_json(value: CreateLaunchConfigurationTemplateRequest) -> dict:
     if "licensing" in value:
         import capo_drs.types.licensing
 
-        out["licensing"] = capo_drs.types.licensing.serialize_json(value["licensing"])
+        out["licensing"] = capo_drs.types.licensing._serialize_json(value["licensing"])
     if "export_bucket_arn" in value:
         out["exportBucketArn"] = value["export_bucket_arn"]
     if "post_launch_enabled" in value:
@@ -72,7 +72,9 @@ def serialize_json(value: CreateLaunchConfigurationTemplateRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateLaunchConfigurationTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateLaunchConfigurationTemplateRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

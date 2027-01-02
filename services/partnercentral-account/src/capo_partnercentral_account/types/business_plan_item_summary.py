@@ -64,7 +64,7 @@ class BusinessPlanItemSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
     out: BusinessPlanItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanItemId") is not None:
         out["plan_item_id"] = data["PlanItemId"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
         import capo_partnercentral_account.types.business_plan_item_type
 
         out["type"] = (
-            capo_partnercentral_account.types.business_plan_item_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
         import capo_partnercentral_account.types.business_plan_item_status
 
         out["status"] = (
-            capo_partnercentral_account.types.business_plan_item_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
         import capo_partnercentral_account.types.business_plan_item_stage
 
         out["stage"] = (
-            capo_partnercentral_account.types.business_plan_item_stage.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_stage._deserialize_aws_json_1_0(
                 data["Stage"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
         import capo_partnercentral_account.types.business_plan_location
 
         out["location"] = (
-            capo_partnercentral_account.types.business_plan_location.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_location._deserialize_aws_json_1_0(
                 data["Location"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
     return out
 
 
-def redact_sensitive(value: BusinessPlanItemSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BusinessPlanItemSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner" in value:
         out["owner"] = "*** Sensitive Data Redacted ***"

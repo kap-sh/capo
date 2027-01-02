@@ -11,17 +11,17 @@ HostedZoneLimitType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: HostedZoneLimitType) -> str:
+def _to_xml_text(value: HostedZoneLimitType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> HostedZoneLimitType:
+def _from_xml_text(text: str) -> HostedZoneLimitType:
     return cast(HostedZoneLimitType, text)
 
 
-def serialize_xml(value: HostedZoneLimitType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: HostedZoneLimitType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> HostedZoneLimitType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> HostedZoneLimitType:
+    return _from_xml_text(el.text or "")

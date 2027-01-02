@@ -26,13 +26,13 @@ class AgenticAccountSetup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticAccountSetup:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticAccountSetup:
     out: AgenticAccountSetup = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.agentic_account_setup_status
 
         out["status"] = (
-            capo_workspaces.types.agentic_account_setup_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_account_setup_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticAccountSetup:
         import capo_workspaces.types.agentic_account_setup_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_account_setup_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_account_setup_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticAccountSetup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticAccountSetup:
+def _deserialize_cbor(data: dict) -> AgenticAccountSetup:
     out: AgenticAccountSetup = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.agentic_account_setup_status
 
         out["status"] = (
-            capo_workspaces.types.agentic_account_setup_status.deserialize_cbor(
+            capo_workspaces.types.agentic_account_setup_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> AgenticAccountSetup:
         import capo_workspaces.types.agentic_account_setup_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_account_setup_error_code.deserialize_cbor(
+            capo_workspaces.types.agentic_account_setup_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

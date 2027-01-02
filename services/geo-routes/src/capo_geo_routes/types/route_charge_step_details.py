@@ -25,7 +25,7 @@ class RouteChargeStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteChargeStepDetails:
+def _deserialize_json(data: dict) -> RouteChargeStepDetails:
     out: RouteChargeStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalCharge") is not None:
         out["arrival_charge"] = float(data["ArrivalCharge"])
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> RouteChargeStepDetails:
     return out
 
 
-def redact_sensitive(value: RouteChargeStepDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteChargeStepDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arrival_charge" in value:
         out["arrival_charge"] = "*** Sensitive Data Redacted ***"

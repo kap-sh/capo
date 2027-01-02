@@ -18,9 +18,9 @@ ReservedCapacityInstanceType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedCapacityInstanceType) -> str:
+def _serialize_aws_json_1_1(value: ReservedCapacityInstanceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ReservedCapacityInstanceType:
+def _deserialize_aws_json_1_1(data: str) -> ReservedCapacityInstanceType:
     return cast(ReservedCapacityInstanceType, data)

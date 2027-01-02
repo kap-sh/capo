@@ -33,7 +33,7 @@ class RemixSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemixSettings) -> dict:
+def _serialize_json(value: RemixSettings) -> dict:
     out: dict = {}
     if "audio_description_audio_channel" in value:
         out["audioDescriptionAudioChannel"] = value["audio_description_audio_channel"]
@@ -42,7 +42,7 @@ def serialize_json(value: RemixSettings) -> dict:
     if "channel_mapping" in value:
         import capo_mediaconvert.types.channel_mapping
 
-        out["channelMapping"] = capo_mediaconvert.types.channel_mapping.serialize_json(
+        out["channelMapping"] = capo_mediaconvert.types.channel_mapping._serialize_json(
             value["channel_mapping"]
         )
     if "channels_in" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: RemixSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RemixSettings:
+def _deserialize_json(data: dict) -> RemixSettings:
     out: RemixSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptionAudioChannel") is not None:
         out["audio_description_audio_channel"] = data["audioDescriptionAudioChannel"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> RemixSettings:
         import capo_mediaconvert.types.channel_mapping
 
         out["channel_mapping"] = (
-            capo_mediaconvert.types.channel_mapping.deserialize_json(
+            capo_mediaconvert.types.channel_mapping._deserialize_json(
                 data["channelMapping"]
             )
         )

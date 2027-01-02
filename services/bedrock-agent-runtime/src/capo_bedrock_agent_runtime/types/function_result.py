@@ -32,14 +32,14 @@ class FunctionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionResult) -> dict:
+def _serialize_json(value: FunctionResult) -> dict:
     out: dict = {}
     out["actionGroup"] = value["action_group"]
     if "confirmation_state" in value:
         import capo_bedrock_agent_runtime.types.confirmation_state
 
         out["confirmationState"] = (
-            capo_bedrock_agent_runtime.types.confirmation_state.serialize_json(
+            capo_bedrock_agent_runtime.types.confirmation_state._serialize_json(
                 value["confirmation_state"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: FunctionResult) -> dict:
         import capo_bedrock_agent_runtime.types.response_body
 
         out["responseBody"] = (
-            capo_bedrock_agent_runtime.types.response_body.serialize_json(
+            capo_bedrock_agent_runtime.types.response_body._serialize_json(
                 value["response_body"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: FunctionResult) -> dict:
         import capo_bedrock_agent_runtime.types.response_state
 
         out["responseState"] = (
-            capo_bedrock_agent_runtime.types.response_state.serialize_json(
+            capo_bedrock_agent_runtime.types.response_state._serialize_json(
                 value["response_state"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: FunctionResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionResult:
+def _deserialize_json(data: dict) -> FunctionResult:
     out: FunctionResult = {}  # type: ignore[typeddict-item]
     if data.get("actionGroup") is not None:
         out["action_group"] = data["actionGroup"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> FunctionResult:
         import capo_bedrock_agent_runtime.types.confirmation_state
 
         out["confirmation_state"] = (
-            capo_bedrock_agent_runtime.types.confirmation_state.deserialize_json(
+            capo_bedrock_agent_runtime.types.confirmation_state._deserialize_json(
                 data["confirmationState"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> FunctionResult:
         import capo_bedrock_agent_runtime.types.response_body
 
         out["response_body"] = (
-            capo_bedrock_agent_runtime.types.response_body.deserialize_json(
+            capo_bedrock_agent_runtime.types.response_body._deserialize_json(
                 data["responseBody"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> FunctionResult:
         import capo_bedrock_agent_runtime.types.response_state
 
         out["response_state"] = (
-            capo_bedrock_agent_runtime.types.response_state.deserialize_json(
+            capo_bedrock_agent_runtime.types.response_state._deserialize_json(
                 data["responseState"]
             )
         )

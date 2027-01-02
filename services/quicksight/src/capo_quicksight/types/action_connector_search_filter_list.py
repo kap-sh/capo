@@ -11,12 +11,12 @@ ActionConnectorSearchFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConnectorSearchFilterList) -> list:
+def _serialize_json(value: ActionConnectorSearchFilterList) -> list:
     import capo_quicksight.types.action_connector_search_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.action_connector_search_filter.serialize_json(item)
+            capo_quicksight.types.action_connector_search_filter._serialize_json(item)
         )
     return out

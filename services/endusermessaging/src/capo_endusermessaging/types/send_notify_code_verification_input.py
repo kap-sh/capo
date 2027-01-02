@@ -50,11 +50,11 @@ class SendNotifyCodeVerificationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
+def _serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
     out: dict = {}
     import capo_endusermessaging.types.notify_channel
 
-    out["channel"] = capo_endusermessaging.types.notify_channel.serialize_json(
+    out["channel"] = capo_endusermessaging.types.notify_channel._serialize_json(
         value["channel"]
     )
     out["destinationIdentity"] = value["destination_identity"]
@@ -65,7 +65,7 @@ def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
         import capo_endusermessaging.types.channel_parameters
 
         out["overrideChannelParameters"] = (
-            capo_endusermessaging.types.channel_parameters.serialize_json(
+            capo_endusermessaging.types.channel_parameters._serialize_json(
                 value["override_channel_parameters"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
         import capo_endusermessaging.types.code_configuration_parameters
 
         out["overrideCodeConfigurationParameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.serialize_json(
+            capo_endusermessaging.types.code_configuration_parameters._serialize_json(
                 value["override_code_configuration_parameters"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
     if "context" in value:
         import capo_endusermessaging.types.context_map
 
-        out["context"] = capo_endusermessaging.types.context_map.serialize_json(
+        out["context"] = capo_endusermessaging.types.context_map._serialize_json(
             value["context"]
         )
     if "reference_id" in value:
@@ -90,7 +90,7 @@ def serialize_json(value: SendNotifyCodeVerificationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SendNotifyCodeVerificationInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendNotifyCodeVerificationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_identity" in value:
         out["destination_identity"] = "*** Sensitive Data Redacted ***"
@@ -98,7 +98,7 @@ def redact_sensitive(value: SendNotifyCodeVerificationInput) -> dict[str, Any]:
         import capo_endusermessaging.types.channel_parameters
 
         out["override_channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.redact_sensitive(
+            capo_endusermessaging.types.channel_parameters._redact_sensitive(
                 value["override_channel_parameters"]
             )
         )

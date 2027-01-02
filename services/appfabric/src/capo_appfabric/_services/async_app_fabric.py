@@ -191,7 +191,7 @@ class AsyncAppFabricClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAppFabricClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -270,11 +270,11 @@ class AsyncAppFabricClient:
         ) -> dict[str, Any]:
             import capo_appfabric.types.batch_get_user_access_tasks_response
 
-            return capo_appfabric.types.batch_get_user_access_tasks_response.redact_sensitive(
+            return capo_appfabric.types.batch_get_user_access_tasks_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetUserAccessTasks", redact_output=_redact_output),
         )
@@ -335,13 +335,11 @@ class AsyncAppFabricClient:
         ) -> dict[str, Any]:
             import capo_appfabric.types.connect_app_authorization_request
 
-            return (
-                capo_appfabric.types.connect_app_authorization_request.redact_sensitive(
-                    input_
-                )
+            return capo_appfabric.types.connect_app_authorization_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ConnectAppAuthorization", redact_input=_redact_input),
         )
@@ -415,12 +413,12 @@ class AsyncAppFabricClient:
             import capo_appfabric.types.create_app_authorization_request
 
             return (
-                capo_appfabric.types.create_app_authorization_request.redact_sensitive(
+                capo_appfabric.types.create_app_authorization_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppAuthorization", redact_input=_redact_input),
         )
@@ -487,7 +485,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAppBundle")
         )
         input_: capo_appfabric.types.create_app_bundle_request.CreateAppBundleRequest = {}
@@ -553,7 +551,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestion")
         )
         input_: capo_appfabric.types.create_ingestion_request.CreateIngestionRequest = {
@@ -622,7 +620,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionDestination")
         )
         input_: capo_appfabric.types.create_ingestion_destination_request.CreateIngestionDestinationRequest = {
@@ -682,7 +680,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppAuthorization")
         )
         input_: capo_appfabric.types.delete_app_authorization_request.DeleteAppAuthorizationRequest = {
@@ -733,7 +731,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppBundle")
         )
         input_: capo_appfabric.types.delete_app_bundle_request.DeleteAppBundleRequest = {
@@ -785,7 +783,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestion")
         )
         input_: capo_appfabric.types.delete_ingestion_request.DeleteIngestionRequest = {
@@ -840,7 +838,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestionDestination")
         )
         input_: capo_appfabric.types.delete_ingestion_destination_request.DeleteIngestionDestinationRequest = {
@@ -894,7 +892,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppAuthorization")
         )
         input_: capo_appfabric.types.get_app_authorization_request.GetAppAuthorizationRequest = {
@@ -945,7 +943,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppBundle")
         )
         input_: capo_appfabric.types.get_app_bundle_request.GetAppBundleRequest = {
@@ -997,7 +995,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestion")
         )
         input_: capo_appfabric.types.get_ingestion_request.GetIngestionRequest = {
@@ -1052,7 +1050,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionDestination")
         )
         input_: capo_appfabric.types.get_ingestion_destination_request.GetIngestionDestinationRequest = {
@@ -1108,7 +1106,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppAuthorizations")
         )
         input_: capo_appfabric.types.list_app_authorizations_request.ListAppAuthorizationsRequest = {
@@ -1187,7 +1185,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppBundles")
         )
         input_: capo_appfabric.types.list_app_bundles_request.ListAppBundlesRequest = {}
@@ -1267,7 +1265,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionDestinations")
         )
         input_: capo_appfabric.types.list_ingestion_destinations_request.ListIngestionDestinationsRequest = {
@@ -1352,7 +1350,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestions")
         )
         input_: capo_appfabric.types.list_ingestions_request.ListIngestionsRequest = {
@@ -1430,7 +1428,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appfabric.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1483,7 +1481,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartIngestion")
         )
         input_: capo_appfabric.types.start_ingestion_request.StartIngestionRequest = {
@@ -1542,12 +1540,12 @@ class AsyncAppFabricClient:
             import capo_appfabric.types.start_user_access_tasks_request
 
             return (
-                capo_appfabric.types.start_user_access_tasks_request.redact_sensitive(
+                capo_appfabric.types.start_user_access_tasks_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartUserAccessTasks", redact_input=_redact_input),
         )
@@ -1602,7 +1600,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopIngestion")
         )
         input_: capo_appfabric.types.stop_ingestion_request.StopIngestionRequest = {
@@ -1655,7 +1653,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appfabric.types.tag_resource_request.TagResourceRequest = {
@@ -1708,7 +1706,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appfabric.types.untag_resource_request.UntagResourceRequest = {
@@ -1771,12 +1769,12 @@ class AsyncAppFabricClient:
             import capo_appfabric.types.update_app_authorization_request
 
             return (
-                capo_appfabric.types.update_app_authorization_request.redact_sensitive(
+                capo_appfabric.types.update_app_authorization_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAppAuthorization", redact_input=_redact_input),
         )
@@ -1840,7 +1838,7 @@ class AsyncAppFabricClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIngestionDestination")
         )
         input_: capo_appfabric.types.update_ingestion_destination_request.UpdateIngestionDestinationRequest = {

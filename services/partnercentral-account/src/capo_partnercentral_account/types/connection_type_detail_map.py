@@ -13,7 +13,7 @@ ConnectionTypeDetailMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetailMap:
+def _deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetailMap:
     out: ConnectionTypeDetailMap = {}
     for key, value in data.items():
         import capo_partnercentral_account.types.connection_type
@@ -23,20 +23,20 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetailMap:
         import capo_partnercentral_account.types.connection_type_detail
 
         out[
-            capo_partnercentral_account.types.connection_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type._deserialize_aws_json_1_0(
                 key
             )
-        ] = capo_partnercentral_account.types.connection_type_detail.deserialize_aws_json_1_0(
+        ] = capo_partnercentral_account.types.connection_type_detail._deserialize_aws_json_1_0(
             value
         )
     return out
 
 
-def redact_sensitive(value: ConnectionTypeDetailMap) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionTypeDetailMap) -> dict[str, Any]:
     import capo_partnercentral_account.types.connection_type_detail
 
     return {
-        key: capo_partnercentral_account.types.connection_type_detail.redact_sensitive(
+        key: capo_partnercentral_account.types.connection_type_detail._redact_sensitive(
             item
         )
         for key, item in value.items()

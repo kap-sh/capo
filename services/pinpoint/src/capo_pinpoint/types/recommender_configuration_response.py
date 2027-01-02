@@ -42,12 +42,12 @@ class RecommenderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommenderConfigurationResponse:
+def _deserialize_json(data: dict) -> RecommenderConfigurationResponse:
     out: RecommenderConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["attributes"] = capo_pinpoint.types.map_of__string.deserialize_json(
+        out["attributes"] = capo_pinpoint.types.map_of__string._deserialize_json(
             data["Attributes"]
         )
     if data.get("CreationDate") is not None:

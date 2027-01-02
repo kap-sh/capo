@@ -23,7 +23,7 @@ class GetMemoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMemoryInput) -> dict:
+def _serialize_aws_json_1_0(value: GetMemoryInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["memoryId"] = value["memory_id"]

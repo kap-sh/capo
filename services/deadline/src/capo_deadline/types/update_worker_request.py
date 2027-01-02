@@ -33,25 +33,25 @@ class UpdateWorkerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkerRequest) -> dict:
+def _serialize_json(value: UpdateWorkerRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_deadline.types.updated_worker_status
 
-        out["status"] = capo_deadline.types.updated_worker_status.serialize_json(
+        out["status"] = capo_deadline.types.updated_worker_status._serialize_json(
             value["status"]
         )
     if "capabilities" in value:
         import capo_deadline.types.worker_capabilities
 
-        out["capabilities"] = capo_deadline.types.worker_capabilities.serialize_json(
+        out["capabilities"] = capo_deadline.types.worker_capabilities._serialize_json(
             value["capabilities"]
         )
     if "host_properties" in value:
         import capo_deadline.types.host_properties_request
 
         out["hostProperties"] = (
-            capo_deadline.types.host_properties_request.serialize_json(
+            capo_deadline.types.host_properties_request._serialize_json(
                 value["host_properties"]
             )
         )

@@ -18,7 +18,7 @@ class LifecyclePolicyDetailActionIncludeResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailActionIncludeResources) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailActionIncludeResources) -> dict:
     out: dict = {}
     out["amis"] = value.get("amis", False)
     out["snapshots"] = value.get("snapshots", False)
@@ -26,7 +26,7 @@ def serialize_json(value: LifecyclePolicyDetailActionIncludeResources) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailActionIncludeResources:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetailActionIncludeResources:
     out: LifecyclePolicyDetailActionIncludeResources = {}  # type: ignore[typeddict-item]
     if data.get("amis") is not None:
         out["amis"] = data["amis"]

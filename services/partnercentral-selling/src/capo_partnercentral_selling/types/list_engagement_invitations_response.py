@@ -18,13 +18,13 @@ class ListEngagementInvitationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEngagementInvitationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEngagementInvitationsResponse:
     out: ListEngagementInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EngagementInvitationSummaries") is not None:
         import capo_partnercentral_selling.types.engagement_invitation_summaries
 
         out["engagement_invitation_summaries"] = (
-            capo_partnercentral_selling.types.engagement_invitation_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_invitation_summaries._deserialize_aws_json_1_0(
                 data["EngagementInvitationSummaries"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListEngagementInvitationsResponse:
     return out
 
 
-def redact_sensitive(value: ListEngagementInvitationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEngagementInvitationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "engagement_invitation_summaries" in value:
         import capo_partnercentral_selling.types.engagement_invitation_summaries
 
         out["engagement_invitation_summaries"] = (
-            capo_partnercentral_selling.types.engagement_invitation_summaries.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_invitation_summaries._redact_sensitive(
                 value["engagement_invitation_summaries"]
             )
         )

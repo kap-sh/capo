@@ -17,7 +17,7 @@ class AutomatedReasoningPolicyStatementReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyStatementReference:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyStatementReference:
     out: AutomatedReasoningPolicyStatementReference = {}  # type: ignore[typeddict-item]
     if data.get("documentId") is not None:
         out["document_id"] = data["documentId"]

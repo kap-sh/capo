@@ -11,18 +11,18 @@ FallbackBlueprintItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackBlueprintItems) -> list:
+def _serialize_json(value: FallbackBlueprintItems) -> list:
     import capo_bedrock_data_automation.types.blueprint_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.blueprint_item.serialize_json(item)
+            capo_bedrock_data_automation.types.blueprint_item._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FallbackBlueprintItems:
+def _deserialize_json(data: list) -> FallbackBlueprintItems:
     import capo_bedrock_data_automation.types.blueprint_item
 
     out: FallbackBlueprintItems = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> FallbackBlueprintItems:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.blueprint_item.deserialize_json(item)
+            capo_bedrock_data_automation.types.blueprint_item._deserialize_json(item)
         )
     return out

@@ -11,5 +11,5 @@ ImplementationTypeFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImplementationTypeFilterList) -> list:
+def _serialize_json(value: ImplementationTypeFilterList) -> list:
     return list(value)

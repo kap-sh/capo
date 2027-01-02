@@ -14,5 +14,5 @@ ComponentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ComponentStatus:
+def _deserialize_json(data: str) -> ComponentStatus:
     return cast(ComponentStatus, data)

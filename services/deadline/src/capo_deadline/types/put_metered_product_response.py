@@ -8,6 +8,6 @@ class PutMeteredProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutMeteredProductResponse:
+def _deserialize_json(data: dict) -> PutMeteredProductResponse:
     out: PutMeteredProductResponse = {}  # type: ignore[typeddict-item]
     return out

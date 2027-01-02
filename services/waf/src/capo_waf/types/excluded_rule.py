@@ -14,13 +14,13 @@ class ExcludedRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExcludedRule) -> dict:
+def _serialize_aws_json_1_1(value: ExcludedRule) -> dict:
     out: dict = {}
     out["RuleId"] = value["rule_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExcludedRule:
+def _deserialize_aws_json_1_1(data: dict) -> ExcludedRule:
     out: ExcludedRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:
         out["rule_id"] = data["RuleId"]

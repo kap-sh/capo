@@ -19,7 +19,7 @@ ModifyFleetResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyFleetResult:
+def _deserialize_ec2_query(el: Element) -> ModifyFleetResult:
     out: ModifyFleetResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

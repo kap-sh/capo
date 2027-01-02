@@ -30,7 +30,7 @@ class CreateEnvironmentAccountConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentAccountConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentAccountConnectionInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: CreateEnvironmentAccountConnectionInput) -> di
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     if "component_role_arn" in value:
         out["componentRoleArn"] = value["component_role_arn"]
     if "codebuild_role_arn" in value:

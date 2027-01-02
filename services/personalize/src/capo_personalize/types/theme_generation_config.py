@@ -18,25 +18,25 @@ class ThemeGenerationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThemeGenerationConfig) -> dict:
+def _serialize_aws_json_1_1(value: ThemeGenerationConfig) -> dict:
     out: dict = {}
     import capo_personalize.types.fields_for_theme_generation
 
     out["fieldsForThemeGeneration"] = (
-        capo_personalize.types.fields_for_theme_generation.serialize_aws_json_1_1(
+        capo_personalize.types.fields_for_theme_generation._serialize_aws_json_1_1(
             value["fields_for_theme_generation"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ThemeGenerationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ThemeGenerationConfig:
     out: ThemeGenerationConfig = {}  # type: ignore[typeddict-item]
     if data.get("fieldsForThemeGeneration") is not None:
         import capo_personalize.types.fields_for_theme_generation
 
         out["fields_for_theme_generation"] = (
-            capo_personalize.types.fields_for_theme_generation.deserialize_aws_json_1_1(
+            capo_personalize.types.fields_for_theme_generation._deserialize_aws_json_1_1(
                 data["fieldsForThemeGeneration"]
             )
         )

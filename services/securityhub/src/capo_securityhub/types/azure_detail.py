@@ -26,7 +26,7 @@ class AzureDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AzureDetail:
+def _deserialize_json(data: dict) -> AzureDetail:
     out: AzureDetail = {}  # type: ignore[typeddict-item]
     if data.get("AWSConfigConnectorArn") is not None:
         out["aws_config_connector_arn"] = data["AWSConfigConnectorArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AzureDetail:
         import capo_securityhub.types.azure_scope_configuration
 
         out["scope_configuration"] = (
-            capo_securityhub.types.azure_scope_configuration.deserialize_json(
+            capo_securityhub.types.azure_scope_configuration._deserialize_json(
                 data["ScopeConfiguration"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AzureDetail:
         import capo_securityhub.types.azure_region_list
 
         out["azure_regions"] = (
-            capo_securityhub.types.azure_region_list.deserialize_json(
+            capo_securityhub.types.azure_region_list._deserialize_json(
                 data["AzureRegions"]
             )
         )

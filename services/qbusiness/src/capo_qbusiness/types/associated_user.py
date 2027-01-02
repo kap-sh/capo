@@ -17,14 +17,14 @@ class AssociatedUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedUser:
+def _deserialize_json(data: dict) -> AssociatedUser:
     out: AssociatedUser = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("type") is not None:
         import capo_qbusiness.types.membership_type
 
-        out["type"] = capo_qbusiness.types.membership_type.deserialize_json(
+        out["type"] = capo_qbusiness.types.membership_type._deserialize_json(
             data["type"]
         )
     return out

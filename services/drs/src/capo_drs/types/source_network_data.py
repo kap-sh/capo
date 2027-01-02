@@ -22,7 +22,7 @@ class SourceNetworkData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceNetworkData:
+def _deserialize_json(data: dict) -> SourceNetworkData:
     out: SourceNetworkData = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetworkID") is not None:
         out["source_network_id"] = data["sourceNetworkID"]

@@ -44,12 +44,12 @@ GetJobEntityError: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobEntityError:
+def _deserialize_json(data: dict) -> GetJobEntityError:
     if data.get("jobDetails") is not None:
         import capo_deadline.types.job_details_error
 
         return {
-            "jobDetails": capo_deadline.types.job_details_error.deserialize_json(
+            "jobDetails": capo_deadline.types.job_details_error._deserialize_json(
                 data["jobDetails"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetJobEntityError:
         import capo_deadline.types.job_attachment_details_error
 
         return {
-            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_error.deserialize_json(
+            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_error._deserialize_json(
                 data["jobAttachmentDetails"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetJobEntityError:
         import capo_deadline.types.step_details_error
 
         return {
-            "stepDetails": capo_deadline.types.step_details_error.deserialize_json(
+            "stepDetails": capo_deadline.types.step_details_error._deserialize_json(
                 data["stepDetails"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetJobEntityError:
         import capo_deadline.types.environment_details_error
 
         return {
-            "environmentDetails": capo_deadline.types.environment_details_error.deserialize_json(
+            "environmentDetails": capo_deadline.types.environment_details_error._deserialize_json(
                 data["environmentDetails"]
             )
         }

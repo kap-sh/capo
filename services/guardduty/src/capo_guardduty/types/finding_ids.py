@@ -9,9 +9,9 @@ FindingIds: TypeAlias = list["capo_guardduty.types.finding_id.FindingId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingIds) -> list:
+def _serialize_json(value: FindingIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FindingIds:
+def _deserialize_json(data: list) -> FindingIds:
     return [item for item in data if item is not None]

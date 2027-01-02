@@ -13,21 +13,25 @@ PendingMaintenanceActionDetails: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingMaintenanceActionDetails:
+def _deserialize_query(el: Element) -> PendingMaintenanceActionDetails:
     import capo_docdb.types.pending_maintenance_action
 
     out: PendingMaintenanceActionDetails = []
     for child in el.findall("PendingMaintenanceAction"):
-        out.append(capo_docdb.types.pending_maintenance_action.deserialize_query(child))
+        out.append(
+            capo_docdb.types.pending_maintenance_action._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> PendingMaintenanceActionDetails:
     import capo_docdb.types.pending_maintenance_action
 
     out: PendingMaintenanceActionDetails = []
     for child in parent.findall(tag):
-        out.append(capo_docdb.types.pending_maintenance_action.deserialize_query(child))
+        out.append(
+            capo_docdb.types.pending_maintenance_action._deserialize_query(child)
+        )
     return out

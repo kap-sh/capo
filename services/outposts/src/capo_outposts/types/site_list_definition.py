@@ -9,12 +9,12 @@ siteListDefinition: TypeAlias = list["capo_outposts.types.site.Site"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> siteListDefinition:
+def _deserialize_json(data: list) -> siteListDefinition:
     import capo_outposts.types.site
 
     out: siteListDefinition = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.site.deserialize_json(item))
+        out.append(capo_outposts.types.site._deserialize_json(item))
     return out

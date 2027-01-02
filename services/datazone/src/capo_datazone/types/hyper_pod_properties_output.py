@@ -20,7 +20,7 @@ class HyperPodPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HyperPodPropertiesOutput:
+def _deserialize_json(data: dict) -> HyperPodPropertiesOutput:
     out: HyperPodPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> HyperPodPropertiesOutput:
         import capo_datazone.types.hyper_pod_orchestrator
 
         out["orchestrator"] = (
-            capo_datazone.types.hyper_pod_orchestrator.deserialize_json(
+            capo_datazone.types.hyper_pod_orchestrator._deserialize_json(
                 data["orchestrator"]
             )
         )

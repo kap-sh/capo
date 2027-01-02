@@ -35,7 +35,7 @@ class UpdateProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
     if "vpc_config" in value:
         import capo_device_farm.types.vpc_config
 
-        out["vpcConfig"] = capo_device_farm.types.vpc_config.serialize_aws_json_1_1(
+        out["vpcConfig"] = capo_device_farm.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "environment_variables" in value:
         import capo_device_farm.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_device_farm.types.environment_variables.serialize_aws_json_1_1(
+            capo_device_farm.types.environment_variables._serialize_aws_json_1_1(
                 value["environment_variables"]
             )
         )

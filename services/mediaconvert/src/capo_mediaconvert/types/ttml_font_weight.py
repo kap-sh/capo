@@ -10,9 +10,9 @@ TtmlFontWeight: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlFontWeight) -> str:
+def _serialize_json(value: TtmlFontWeight) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TtmlFontWeight:
+def _deserialize_json(data: str) -> TtmlFontWeight:
     return cast(TtmlFontWeight, data)

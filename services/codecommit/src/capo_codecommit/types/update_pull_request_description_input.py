@@ -17,7 +17,7 @@ class UpdatePullRequestDescriptionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePullRequestDescriptionInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePullRequestDescriptionInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["description"] = value["description"]

@@ -11,18 +11,18 @@ UnmaterializedCalculatedColumnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnmaterializedCalculatedColumnList) -> list:
+def _serialize_json(value: UnmaterializedCalculatedColumnList) -> list:
     import capo_quicksight.types.unmaterialized_calculated_column
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.unmaterialized_calculated_column.serialize_json(item)
+            capo_quicksight.types.unmaterialized_calculated_column._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> UnmaterializedCalculatedColumnList:
+def _deserialize_json(data: list) -> UnmaterializedCalculatedColumnList:
     import capo_quicksight.types.unmaterialized_calculated_column
 
     out: UnmaterializedCalculatedColumnList = []
@@ -30,17 +30,17 @@ def deserialize_json(data: list) -> UnmaterializedCalculatedColumnList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.unmaterialized_calculated_column.deserialize_json(
+            capo_quicksight.types.unmaterialized_calculated_column._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: UnmaterializedCalculatedColumnList) -> list[Any]:
+def _redact_sensitive(value: UnmaterializedCalculatedColumnList) -> list[Any]:
     import capo_quicksight.types.unmaterialized_calculated_column
 
     return [
-        capo_quicksight.types.unmaterialized_calculated_column.redact_sensitive(item)
+        capo_quicksight.types.unmaterialized_calculated_column._redact_sensitive(item)
         for item in value
     ]

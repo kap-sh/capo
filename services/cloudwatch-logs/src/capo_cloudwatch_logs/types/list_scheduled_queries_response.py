@@ -18,7 +18,7 @@ class ListScheduledQueriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListScheduledQueriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListScheduledQueriesResponse:
     out: ListScheduledQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListScheduledQueriesResponse:
         import capo_cloudwatch_logs.types.scheduled_query_summary_list
 
         out["scheduled_queries"] = (
-            capo_cloudwatch_logs.types.scheduled_query_summary_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_summary_list._deserialize_aws_json_1_1(
                 data["scheduledQueries"]
             )
         )

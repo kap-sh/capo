@@ -14,7 +14,7 @@ class DeleteFirewallManagerRuleGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFirewallManagerRuleGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFirewallManagerRuleGroupsResponse:
     out: DeleteFirewallManagerRuleGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextWebACLLockToken") is not None:
         out["next_web_acl_lock_token"] = data["NextWebACLLockToken"]

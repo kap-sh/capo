@@ -34,14 +34,14 @@ class ListTestGridSessionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTestGridSessionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTestGridSessionsRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     if "status" in value:
         import capo_device_farm.types.test_grid_session_status
 
         out["status"] = (
-            capo_device_farm.types.test_grid_session_status.serialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ListTestGridSessionsRequest) -> dict:
         import capo_device_farm.types.date_time
 
         out["creationTimeAfter"] = (
-            capo_device_farm.types.date_time.serialize_aws_json_1_1(
+            capo_device_farm.types.date_time._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_aws_json_1_1(value: ListTestGridSessionsRequest) -> dict:
         import capo_device_farm.types.date_time
 
         out["creationTimeBefore"] = (
-            capo_device_farm.types.date_time.serialize_aws_json_1_1(
+            capo_device_farm.types.date_time._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
     if "end_time_after" in value:
         import capo_device_farm.types.date_time
 
-        out["endTimeAfter"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
+        out["endTimeAfter"] = capo_device_farm.types.date_time._serialize_aws_json_1_1(
             value["end_time_after"]
         )
     if "end_time_before" in value:
         import capo_device_farm.types.date_time
 
-        out["endTimeBefore"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
+        out["endTimeBefore"] = capo_device_farm.types.date_time._serialize_aws_json_1_1(
             value["end_time_before"]
         )
     if "max_result" in value:

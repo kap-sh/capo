@@ -19,13 +19,13 @@ class ListPrincipalsForPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPrincipalsForPolicyResponse:
+def _deserialize_json(data: dict) -> ListPrincipalsForPolicyResponse:
     out: ListPrincipalsForPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Principals") is not None:
         import capo_quicksight.types.policy_principal_list
 
         out["principals"] = (
-            capo_quicksight.types.policy_principal_list.deserialize_json(
+            capo_quicksight.types.policy_principal_list._deserialize_json(
                 data["Principals"]
             )
         )

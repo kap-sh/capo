@@ -7,5 +7,5 @@ EventType: TypeAlias = Literal["WAF_API_SECURITY",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EventType:
+def _deserialize_json(data: str) -> EventType:
     return cast(EventType, data)

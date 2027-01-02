@@ -11,9 +11,9 @@ GrantType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GrantType) -> str:
+def _serialize_aws_json_1_1(value: GrantType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GrantType:
+def _deserialize_aws_json_1_1(data: str) -> GrantType:
     return cast(GrantType, data)

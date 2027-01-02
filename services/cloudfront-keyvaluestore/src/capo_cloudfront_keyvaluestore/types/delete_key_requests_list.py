@@ -11,13 +11,13 @@ DeleteKeyRequestsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKeyRequestsList) -> list:
+def _serialize_json(value: DeleteKeyRequestsList) -> list:
     import capo_cloudfront_keyvaluestore.types.delete_key_request_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudfront_keyvaluestore.types.delete_key_request_list_item.serialize_json(
+            capo_cloudfront_keyvaluestore.types.delete_key_request_list_item._serialize_json(
                 item
             )
         )

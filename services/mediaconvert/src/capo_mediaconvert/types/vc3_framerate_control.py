@@ -10,9 +10,9 @@ Vc3FramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3FramerateControl) -> str:
+def _serialize_json(value: Vc3FramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3FramerateControl:
+def _deserialize_json(data: str) -> Vc3FramerateControl:
     return cast(Vc3FramerateControl, data)

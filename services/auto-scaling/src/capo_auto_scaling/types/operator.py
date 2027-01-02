@@ -18,13 +18,15 @@ class Operator(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Operator, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(
+    value: Operator, pairs: list[tuple[str, str]], prefix: str
+) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "principal" in value:
         pairs.append((f"{key_prefix}Principal", str(value["principal"])))
 
 
-def deserialize_query(el: Element) -> Operator:
+def _deserialize_query(el: Element) -> Operator:
     out: Operator = {}  # type: ignore[typeddict-item]
     child_principal = el.find("Principal")
     if child_principal is not None:

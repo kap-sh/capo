@@ -18,7 +18,7 @@ class CreateProjectFromProjectProfilePolicyGrantDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectFromProjectProfilePolicyGrantDetail) -> dict:
+def _serialize_json(value: CreateProjectFromProjectProfilePolicyGrantDetail) -> dict:
     out: dict = {}
     if "include_child_domain_units" in value:
         out["includeChildDomainUnits"] = value["include_child_domain_units"]
@@ -26,14 +26,14 @@ def serialize_json(value: CreateProjectFromProjectProfilePolicyGrantDetail) -> d
         import capo_datazone.types.project_profile_list
 
         out["projectProfiles"] = (
-            capo_datazone.types.project_profile_list.serialize_json(
+            capo_datazone.types.project_profile_list._serialize_json(
                 value["project_profiles"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateProjectFromProjectProfilePolicyGrantDetail:
+def _deserialize_json(data: dict) -> CreateProjectFromProjectProfilePolicyGrantDetail:
     out: CreateProjectFromProjectProfilePolicyGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("includeChildDomainUnits") is not None:
         out["include_child_domain_units"] = data["includeChildDomainUnits"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CreateProjectFromProjectProfilePolicyGrantDe
         import capo_datazone.types.project_profile_list
 
         out["project_profiles"] = (
-            capo_datazone.types.project_profile_list.deserialize_json(
+            capo_datazone.types.project_profile_list._deserialize_json(
                 data["projectProfiles"]
             )
         )

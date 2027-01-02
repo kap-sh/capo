@@ -9,9 +9,9 @@ PivotTableMetricPlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableMetricPlacement) -> str:
+def _serialize_json(value: PivotTableMetricPlacement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableMetricPlacement:
+def _deserialize_json(data: str) -> PivotTableMetricPlacement:
     return cast(PivotTableMetricPlacement, data)

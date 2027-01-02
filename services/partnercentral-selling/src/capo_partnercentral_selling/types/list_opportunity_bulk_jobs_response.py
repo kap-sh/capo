@@ -16,13 +16,13 @@ class ListOpportunityBulkJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListOpportunityBulkJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListOpportunityBulkJobsResponse:
     out: ListOpportunityBulkJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpportunityBulkJobSummaries") is not None:
         import capo_partnercentral_selling.types.opportunity_bulk_job_summary_list
 
         out["opportunity_bulk_job_summaries"] = (
-            capo_partnercentral_selling.types.opportunity_bulk_job_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_bulk_job_summary_list._deserialize_aws_json_1_0(
                 data["OpportunityBulkJobSummaries"]
             )
         )

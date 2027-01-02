@@ -17,27 +17,27 @@ class RootDirectory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RootDirectory) -> dict:
+def _serialize_json(value: RootDirectory) -> dict:
     out: dict = {}
     if "path" in value:
         out["Path"] = value["path"]
     if "creation_info" in value:
         import capo_efs.types.creation_info
 
-        out["CreationInfo"] = capo_efs.types.creation_info.serialize_json(
+        out["CreationInfo"] = capo_efs.types.creation_info._serialize_json(
             value["creation_info"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RootDirectory:
+def _deserialize_json(data: dict) -> RootDirectory:
     out: RootDirectory = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]
     if data.get("CreationInfo") is not None:
         import capo_efs.types.creation_info
 
-        out["creation_info"] = capo_efs.types.creation_info.deserialize_json(
+        out["creation_info"] = capo_efs.types.creation_info._deserialize_json(
             data["CreationInfo"]
         )
     return out

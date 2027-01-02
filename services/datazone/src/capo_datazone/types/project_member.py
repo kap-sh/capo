@@ -22,12 +22,12 @@ class ProjectMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProjectMember:
+def _deserialize_json(data: dict) -> ProjectMember:
     out: ProjectMember = {}  # type: ignore[typeddict-item]
     if data.get("memberDetails") is not None:
         import capo_datazone.types.member_details
 
-        out["member_details"] = capo_datazone.types.member_details.deserialize_json(
+        out["member_details"] = capo_datazone.types.member_details._deserialize_json(
             data["memberDetails"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ProjectMember:
     if data.get("designation") is not None:
         import capo_datazone.types.user_designation
 
-        out["designation"] = capo_datazone.types.user_designation.deserialize_json(
+        out["designation"] = capo_datazone.types.user_designation._deserialize_json(
             data["designation"]
         )
     else:

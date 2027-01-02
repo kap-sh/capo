@@ -16,13 +16,13 @@ class ResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceIdentifier:
     out: ResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_acm.types.usage_target_resource_type
 
         out["resource_type"] = (
-            capo_acm.types.usage_target_resource_type.deserialize_aws_json_1_1(
+            capo_acm.types.usage_target_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )

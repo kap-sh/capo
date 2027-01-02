@@ -10,9 +10,9 @@ AmazonPayRegionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonPayRegionType) -> str:
+def _serialize_json(value: AmazonPayRegionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AmazonPayRegionType:
+def _deserialize_json(data: str) -> AmazonPayRegionType:
     return cast(AmazonPayRegionType, data)

@@ -21,13 +21,13 @@ class BatchGetRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRecordRequest) -> dict:
+def _serialize_json(value: BatchGetRecordRequest) -> dict:
     out: dict = {}
     if "identifiers" in value:
         import capo_sagemaker_featurestore_runtime.types.batch_get_record_identifiers
 
         out["Identifiers"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifiers.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifiers._serialize_json(
                 value["identifiers"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: BatchGetRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.expiration_time_response
 
         out["ExpirationTimeResponse"] = (
-            capo_sagemaker_featurestore_runtime.types.expiration_time_response.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.expiration_time_response._serialize_json(
                 value["expiration_time_response"]
             )
         )

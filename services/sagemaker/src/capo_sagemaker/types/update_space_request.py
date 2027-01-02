@@ -25,7 +25,7 @@ class UpdateSpaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSpaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSpaceRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateSpaceRequest) -> dict:
         import capo_sagemaker.types.space_settings
 
         out["SpaceSettings"] = (
-            capo_sagemaker.types.space_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_settings._serialize_aws_json_1_1(
                 value["space_settings"]
             )
         )

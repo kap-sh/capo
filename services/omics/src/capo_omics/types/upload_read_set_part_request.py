@@ -24,7 +24,7 @@ class UploadReadSetPartRequest(TypedDict, closed=True):
     """<p>The read set data to upload for a part.</p>"""
 
 
-def redact_sensitive(value: UploadReadSetPartRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UploadReadSetPartRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

@@ -11,9 +11,9 @@ MalaysiaServiceTaxCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MalaysiaServiceTaxCode) -> str:
+def _serialize_json(value: MalaysiaServiceTaxCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MalaysiaServiceTaxCode:
+def _deserialize_json(data: str) -> MalaysiaServiceTaxCode:
     return cast(MalaysiaServiceTaxCode, data)

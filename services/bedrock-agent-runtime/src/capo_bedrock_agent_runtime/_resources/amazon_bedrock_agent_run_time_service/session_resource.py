@@ -93,7 +93,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_bedrock_agent_runtime.types.create_session_request.CreateSessionRequest = {}
@@ -146,7 +146,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_bedrock_agent_runtime.types.get_session_request.GetSessionRequest = {
@@ -202,7 +202,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSession")
         )
         input_: capo_bedrock_agent_runtime.types.update_session_request.UpdateSessionRequest = {
@@ -256,7 +256,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_bedrock_agent_runtime.types.delete_session_request.DeleteSessionRequest = {
@@ -310,7 +310,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_bedrock_agent_runtime.types.list_sessions_request.ListSessionsRequest = {}
@@ -362,7 +362,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EndSession")
         )
         input_: capo_bedrock_agent_runtime.types.end_session_request.EndSessionRequest = {
@@ -428,7 +428,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_bedrock_agent_runtime.types.create_session_request.CreateSessionRequest = {}
@@ -482,7 +482,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_bedrock_agent_runtime.types.get_session_request.GetSessionRequest = {
@@ -539,7 +539,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSession")
         )
         input_: capo_bedrock_agent_runtime.types.update_session_request.UpdateSessionRequest = {
@@ -594,7 +594,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_bedrock_agent_runtime.types.delete_session_request.DeleteSessionRequest = {
@@ -649,7 +649,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_bedrock_agent_runtime.types.list_sessions_request.ListSessionsRequest = {}
@@ -702,7 +702,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EndSession")
         )
         input_: capo_bedrock_agent_runtime.types.end_session_request.EndSessionRequest = {

@@ -25,7 +25,7 @@ class UpdateProtectConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateProtectConfigurationResult:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateProtectConfigurationResult:
     out: UpdateProtectConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("ProtectConfigurationArn") is not None:
         out["protect_configuration_arn"] = data["ProtectConfigurationArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateProtectConfigurationResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

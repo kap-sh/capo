@@ -16,25 +16,25 @@ class WebhookDeduplicationConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookDeduplicationConfiguration) -> dict:
+def _serialize_cbor(value: WebhookDeduplicationConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.webhook_deduplication_type
 
     out["DeduplicationType"] = (
-        capo_eventbridgev2.types.webhook_deduplication_type.serialize_cbor(
+        capo_eventbridgev2.types.webhook_deduplication_type._serialize_cbor(
             value["deduplication_type"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookDeduplicationConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookDeduplicationConfiguration:
     out: WebhookDeduplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DeduplicationType") is not None:
         import capo_eventbridgev2.types.webhook_deduplication_type
 
         out["deduplication_type"] = (
-            capo_eventbridgev2.types.webhook_deduplication_type.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_deduplication_type._deserialize_cbor(
                 data["DeduplicationType"]
             )
         )

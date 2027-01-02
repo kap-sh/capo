@@ -16,7 +16,7 @@ class AwsEc2LaunchTemplateDataCpuOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataCpuOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataCpuOptionsDetails) -> dict:
     out: dict = {}
     if "core_count" in value:
         out["CoreCount"] = value["core_count"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataCpuOptionsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataCpuOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataCpuOptionsDetails:
     out: AwsEc2LaunchTemplateDataCpuOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("CoreCount") is not None:
         out["core_count"] = data["CoreCount"]

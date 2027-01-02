@@ -16,13 +16,13 @@ class AmazonMachineImageEbsVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AmazonMachineImageEbsVolume:
+def _deserialize_json(data: dict) -> AmazonMachineImageEbsVolume:
     out: AmazonMachineImageEbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("volumeTypes") is not None:
         import capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list
 
         out["volume_types"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list._deserialize_json(
                 data["volumeTypes"]
             )
         )

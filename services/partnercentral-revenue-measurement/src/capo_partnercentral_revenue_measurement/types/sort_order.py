@@ -9,5 +9,5 @@ SortOrder: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SortOrder) -> str:
+def _serialize_cbor(value: SortOrder) -> str:
     return value

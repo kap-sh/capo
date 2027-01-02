@@ -14,7 +14,7 @@ class SearchInItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInItem) -> dict:
+def _serialize_json(value: SearchInItem) -> dict:
     out: dict = {}
     out["attribute"] = value["attribute"]
     return out

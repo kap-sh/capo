@@ -24,18 +24,18 @@ class RefreshFrequency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshFrequency) -> dict:
+def _serialize_json(value: RefreshFrequency) -> dict:
     out: dict = {}
     import capo_quicksight.types.refresh_interval
 
-    out["Interval"] = capo_quicksight.types.refresh_interval.serialize_json(
+    out["Interval"] = capo_quicksight.types.refresh_interval._serialize_json(
         value["interval"]
     )
     if "refresh_on_day" in value:
         import capo_quicksight.types.schedule_refresh_on_entity
 
         out["RefreshOnDay"] = (
-            capo_quicksight.types.schedule_refresh_on_entity.serialize_json(
+            capo_quicksight.types.schedule_refresh_on_entity._serialize_json(
                 value["refresh_on_day"]
             )
         )
@@ -46,12 +46,12 @@ def serialize_json(value: RefreshFrequency) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RefreshFrequency:
+def _deserialize_json(data: dict) -> RefreshFrequency:
     out: RefreshFrequency = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         import capo_quicksight.types.refresh_interval
 
-        out["interval"] = capo_quicksight.types.refresh_interval.deserialize_json(
+        out["interval"] = capo_quicksight.types.refresh_interval._deserialize_json(
             data["Interval"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> RefreshFrequency:
         import capo_quicksight.types.schedule_refresh_on_entity
 
         out["refresh_on_day"] = (
-            capo_quicksight.types.schedule_refresh_on_entity.deserialize_json(
+            capo_quicksight.types.schedule_refresh_on_entity._deserialize_json(
                 data["RefreshOnDay"]
             )
         )

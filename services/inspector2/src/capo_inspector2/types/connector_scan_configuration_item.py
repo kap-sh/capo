@@ -26,7 +26,7 @@ class ConnectorScanConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorScanConfigurationItem:
+def _deserialize_json(data: dict) -> ConnectorScanConfigurationItem:
     out: ConnectorScanConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("awsConfigConnectorArn") is not None:
         out["aws_config_connector_arn"] = data["awsConfigConnectorArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ConnectorScanConfigurationItem:
         import capo_inspector2.types.connector_arn_list
 
         out["connector_arns"] = (
-            capo_inspector2.types.connector_arn_list.deserialize_json(
+            capo_inspector2.types.connector_arn_list._deserialize_json(
                 data["connectorArns"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ConnectorScanConfigurationItem:
         import capo_inspector2.types.connector_scan_configuration
 
         out["scan_configuration"] = (
-            capo_inspector2.types.connector_scan_configuration.deserialize_json(
+            capo_inspector2.types.connector_scan_configuration._deserialize_json(
                 data["scanConfiguration"]
             )
         )

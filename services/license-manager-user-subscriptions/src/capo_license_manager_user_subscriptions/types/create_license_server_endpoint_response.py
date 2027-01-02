@@ -20,7 +20,7 @@ class CreateLicenseServerEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLicenseServerEndpointResponse:
+def _deserialize_json(data: dict) -> CreateLicenseServerEndpointResponse:
     out: CreateLicenseServerEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderArn") is not None:
         out["identity_provider_arn"] = data["IdentityProviderArn"]

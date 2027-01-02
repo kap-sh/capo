@@ -22,7 +22,7 @@ class RDFGraphSummaryValueMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RDFGraphSummaryValueMap:
+def _deserialize_json(data: dict) -> RDFGraphSummaryValueMap:
     out: RDFGraphSummaryValueMap = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> RDFGraphSummaryValueMap:
         import capo_neptunedata.types.rdf_graph_summary
 
         out["graph_summary"] = (
-            capo_neptunedata.types.rdf_graph_summary.deserialize_json(
+            capo_neptunedata.types.rdf_graph_summary._deserialize_json(
                 data["graphSummary"]
             )
         )

@@ -9,16 +9,16 @@ MessageList: TypeAlias = list["capo_context.types.message.Message"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MessageList) -> list:
+def _serialize_cbor(value: MessageList) -> list:
     import capo_context.types.message
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.message.serialize_cbor(item))
+        out.append(capo_context.types.message._serialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: MessageList) -> list[Any]:
+def _redact_sensitive(value: MessageList) -> list[Any]:
     import capo_context.types.message
 
-    return [capo_context.types.message.redact_sensitive(item) for item in value]
+    return [capo_context.types.message._redact_sensitive(item) for item in value]

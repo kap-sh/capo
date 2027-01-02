@@ -26,7 +26,7 @@ class LteNetworkMeasurements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LteNetworkMeasurements) -> dict:
+def _serialize_json(value: LteNetworkMeasurements) -> dict:
     out: dict = {}
     out["Earfcn"] = value.get("earfcn", 0)
     out["CellId"] = value.get("cell_id", 0)

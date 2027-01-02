@@ -26,14 +26,14 @@ class InfluxDBDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InfluxDBDestinationSummary:
+def _deserialize_json(data: dict) -> InfluxDBDestinationSummary:
     out: InfluxDBDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
     if data.get("influxDBVersion") is not None:
         import capo_iot.types.influx_db_version
 
-        out["influx_db_version"] = capo_iot.types.influx_db_version.deserialize_json(
+        out["influx_db_version"] = capo_iot.types.influx_db_version._deserialize_json(
             data["influxDBVersion"]
         )
     if data.get("secretId") is not None:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> InfluxDBDestinationSummary:
     if data.get("secretType") is not None:
         import capo_iot.types.influx_db_secret_type
 
-        out["secret_type"] = capo_iot.types.influx_db_secret_type.deserialize_json(
+        out["secret_type"] = capo_iot.types.influx_db_secret_type._deserialize_json(
             data["secretType"]
         )
     if data.get("secretKey") is not None:

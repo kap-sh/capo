@@ -88,16 +88,18 @@ class AssetType:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_input
 
-            return capo_datazone.types.create_asset_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_output
 
-            return capo_datazone.types.create_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_type_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetType",
@@ -160,7 +162,7 @@ class AssetType:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssetType")
         )
         input_: capo_datazone.types.delete_asset_type_input.DeleteAssetTypeInput = {
@@ -220,9 +222,9 @@ class AssetType:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_type_output
 
-            return capo_datazone.types.get_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAssetType", redact_output=_redact_output),
         )
@@ -296,16 +298,18 @@ class AsyncAssetType:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_input
 
-            return capo_datazone.types.create_asset_type_input.redact_sensitive(input_)
+            return capo_datazone.types.create_asset_type_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_asset_type_output
 
-            return capo_datazone.types.create_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.create_asset_type_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssetType",
@@ -369,7 +373,7 @@ class AsyncAssetType:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssetType")
         )
         input_: capo_datazone.types.delete_asset_type_input.DeleteAssetTypeInput = {
@@ -430,9 +434,9 @@ class AsyncAssetType:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_asset_type_output
 
-            return capo_datazone.types.get_asset_type_output.redact_sensitive(output)
+            return capo_datazone.types.get_asset_type_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAssetType", redact_output=_redact_output),
         )

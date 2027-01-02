@@ -20,7 +20,7 @@ class DataProductLastModifiedDateFilterDateRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductLastModifiedDateFilterDateRange) -> dict:
+def _serialize_json(value: DataProductLastModifiedDateFilterDateRange) -> dict:
     out: dict = {}
     if "after_value" in value:
         out["AfterValue"] = value["after_value"]

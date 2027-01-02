@@ -29,14 +29,14 @@ class UpdateSpaceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSpaceInput) -> dict:
+def _serialize_cbor(value: UpdateSpaceInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "identity_center_configuration" in value:
         import capo_cloudwatchomni.types.space_identity_center_configuration
 
         out["identityCenterConfiguration"] = (
-            capo_cloudwatchomni.types.space_identity_center_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.space_identity_center_configuration._serialize_cbor(
                 value["identity_center_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_cbor(value: UpdateSpaceInput) -> dict:
         import capo_cloudwatchomni.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_cloudwatchomni.types.encryption_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

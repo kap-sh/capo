@@ -14,23 +14,23 @@ class InlineMemoryContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineMemoryContent) -> dict:
+def _serialize_json(value: InlineMemoryContent) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.ingest_payload_list
 
-    out["payload"] = capo_bedrock_agentcore.types.ingest_payload_list.serialize_json(
+    out["payload"] = capo_bedrock_agentcore.types.ingest_payload_list._serialize_json(
         value["payload"]
     )
     return out
 
 
-def redact_sensitive(value: InlineMemoryContent) -> dict[str, Any]:
+def _redact_sensitive(value: InlineMemoryContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_bedrock_agentcore.types.ingest_payload_list
 
         out["payload"] = (
-            capo_bedrock_agentcore.types.ingest_payload_list.redact_sensitive(
+            capo_bedrock_agentcore.types.ingest_payload_list._redact_sensitive(
                 value["payload"]
             )
         )

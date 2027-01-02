@@ -19,7 +19,7 @@ class GetTestGridSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTestGridSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTestGridSessionRequest) -> dict:
     out: dict = {}
     if "project_arn" in value:
         out["projectArn"] = value["project_arn"]

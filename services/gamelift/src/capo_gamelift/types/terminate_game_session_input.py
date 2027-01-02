@@ -19,7 +19,7 @@ class TerminateGameSessionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminateGameSessionInput) -> dict:
+def _serialize_aws_json_1_1(value: TerminateGameSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: TerminateGameSessionInput) -> dict:
         import capo_gamelift.types.termination_mode
 
         out["TerminationMode"] = (
-            capo_gamelift.types.termination_mode.serialize_aws_json_1_1(
+            capo_gamelift.types.termination_mode._serialize_aws_json_1_1(
                 value["termination_mode"]
             )
         )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: TerminateGameSessionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TerminateGameSessionInput) -> dict:
+def _serialize_cbor(value: TerminateGameSessionInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
     if "termination_mode" in value:
         import capo_gamelift.types.termination_mode
 
-        out["TerminationMode"] = capo_gamelift.types.termination_mode.serialize_cbor(
+        out["TerminationMode"] = capo_gamelift.types.termination_mode._serialize_cbor(
             value["termination_mode"]
         )
     return out

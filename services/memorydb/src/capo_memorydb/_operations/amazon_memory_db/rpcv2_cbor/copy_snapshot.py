@@ -36,35 +36,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "InvalidSnapshotStateFault":
-            raise capo_memorydb.errors.invalid_snapshot_state_fault.InvalidSnapshotStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_snapshot_state_fault.InvalidSnapshotStateFault._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SnapshotAlreadyExistsFault":
-            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault.from_cbor(
+            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault._from_cbor(
                 data, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SnapshotQuotaExceededFault":
-            raise capo_memorydb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault.from_cbor(
+            raise capo_memorydb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault._from_cbor(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_cbor(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse:
     out: capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse = (
-        capo_memorydb.types.copy_snapshot_response.deserialize_cbor(
+        capo_memorydb.types.copy_snapshot_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse:
     out: capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse = (
-        capo_memorydb.types.copy_snapshot_response.deserialize_cbor(
+        capo_memorydb.types.copy_snapshot_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -139,7 +139,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.copy_snapshot_request.serialize_cbor(input_)
+        capo_memorydb.types.copy_snapshot_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

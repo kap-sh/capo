@@ -23,7 +23,7 @@ class UpdateFleetPortSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetPortSettingsInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFleetPortSettingsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UpdateFleetPortSettingsInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InboundPermissionAuthorizations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["inbound_permission_authorizations"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateFleetPortSettingsInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InboundPermissionRevocations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["inbound_permission_revocations"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateFleetPortSettingsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetPortSettingsInput) -> dict:
+def _serialize_cbor(value: UpdateFleetPortSettingsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -55,7 +55,7 @@ def serialize_cbor(value: UpdateFleetPortSettingsInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InboundPermissionAuthorizations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["inbound_permission_authorizations"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_cbor(value: UpdateFleetPortSettingsInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["InboundPermissionRevocations"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["inbound_permission_revocations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateFleetPortSettingsInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFleetPortSettingsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inbound_permission_authorizations" in value:
         import capo_gamelift.types.ip_permissions_list
 
         out["inbound_permission_authorizations"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["inbound_permission_authorizations"]
             )
         )
@@ -84,7 +84,7 @@ def redact_sensitive(value: UpdateFleetPortSettingsInput) -> dict[str, Any]:
         import capo_gamelift.types.ip_permissions_list
 
         out["inbound_permission_revocations"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["inbound_permission_revocations"]
             )
         )

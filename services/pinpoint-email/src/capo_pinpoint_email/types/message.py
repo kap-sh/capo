@@ -17,12 +17,12 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     import capo_pinpoint_email.types.content
 
-    out["Subject"] = capo_pinpoint_email.types.content.serialize_json(value["subject"])
+    out["Subject"] = capo_pinpoint_email.types.content._serialize_json(value["subject"])
     import capo_pinpoint_email.types.body
 
-    out["Body"] = capo_pinpoint_email.types.body.serialize_json(value["body"])
+    out["Body"] = capo_pinpoint_email.types.body._serialize_json(value["body"])
     return out

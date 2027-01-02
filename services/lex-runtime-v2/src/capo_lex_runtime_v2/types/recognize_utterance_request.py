@@ -41,7 +41,7 @@ class RecognizeUtteranceRequest(TypedDict, closed=True):
     """<p>User input in PCM or Opus audio format or text format as described in the <code>requestContentType</code> parameter.</p>"""
 
 
-def redact_sensitive(value: RecognizeUtteranceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RecognizeUtteranceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_state" in value:
         out["session_state"] = "*** Sensitive Data Redacted ***"

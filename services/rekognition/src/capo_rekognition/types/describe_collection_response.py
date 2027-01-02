@@ -24,7 +24,7 @@ class DescribeCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCollectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCollectionResponse:
     out: DescribeCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FaceCount") is not None:
         out["face_count"] = data["FaceCount"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCollectionResponse:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )

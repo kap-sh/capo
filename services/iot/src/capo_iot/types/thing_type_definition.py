@@ -27,7 +27,7 @@ class ThingTypeDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThingTypeDefinition:
+def _deserialize_json(data: dict) -> ThingTypeDefinition:
     out: ThingTypeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("thingTypeName") is not None:
         out["thing_type_name"] = data["thingTypeName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ThingTypeDefinition:
         import capo_iot.types.thing_type_properties
 
         out["thing_type_properties"] = (
-            capo_iot.types.thing_type_properties.deserialize_json(
+            capo_iot.types.thing_type_properties._deserialize_json(
                 data["thingTypeProperties"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ThingTypeDefinition:
         import capo_iot.types.thing_type_metadata
 
         out["thing_type_metadata"] = (
-            capo_iot.types.thing_type_metadata.deserialize_json(
+            capo_iot.types.thing_type_metadata._deserialize_json(
                 data["thingTypeMetadata"]
             )
         )

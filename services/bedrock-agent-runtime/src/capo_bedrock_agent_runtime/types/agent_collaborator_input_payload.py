@@ -24,12 +24,12 @@ class AgentCollaboratorInputPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentCollaboratorInputPayload:
+def _deserialize_json(data: dict) -> AgentCollaboratorInputPayload:
     out: AgentCollaboratorInputPayload = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.payload_type
 
-        out["type"] = capo_bedrock_agent_runtime.types.payload_type.deserialize_json(
+        out["type"] = capo_bedrock_agent_runtime.types.payload_type._deserialize_json(
             data["type"]
         )
     if data.get("text") is not None:
@@ -38,14 +38,14 @@ def deserialize_json(data: dict) -> AgentCollaboratorInputPayload:
         import capo_bedrock_agent_runtime.types.return_control_results
 
         out["return_control_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_results.deserialize_json(
+            capo_bedrock_agent_runtime.types.return_control_results._deserialize_json(
                 data["returnControlResults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentCollaboratorInputPayload) -> dict[str, Any]:
+def _redact_sensitive(value: AgentCollaboratorInputPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -53,7 +53,7 @@ def redact_sensitive(value: AgentCollaboratorInputPayload) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.return_control_results
 
         out["return_control_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_results.redact_sensitive(
+            capo_bedrock_agent_runtime.types.return_control_results._redact_sensitive(
                 value["return_control_results"]
             )
         )

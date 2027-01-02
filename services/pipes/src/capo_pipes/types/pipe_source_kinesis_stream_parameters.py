@@ -50,14 +50,14 @@ class PipeSourceKinesisStreamParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeSourceKinesisStreamParameters) -> dict:
+def _serialize_json(value: PipeSourceKinesisStreamParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]
     if "dead_letter_config" in value:
         import capo_pipes.types.dead_letter_config
 
-        out["DeadLetterConfig"] = capo_pipes.types.dead_letter_config.serialize_json(
+        out["DeadLetterConfig"] = capo_pipes.types.dead_letter_config._serialize_json(
             value["dead_letter_config"]
         )
     if "on_partial_batch_item_failure" in value:
@@ -76,13 +76,13 @@ def serialize_json(value: PipeSourceKinesisStreamParameters) -> dict:
     if "starting_position_timestamp" in value:
         import capo_pipes.types.timestamp
 
-        out["StartingPositionTimestamp"] = capo_pipes.types.timestamp.serialize_json(
+        out["StartingPositionTimestamp"] = capo_pipes.types.timestamp._serialize_json(
             value["starting_position_timestamp"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeSourceKinesisStreamParameters:
+def _deserialize_json(data: dict) -> PipeSourceKinesisStreamParameters:
     out: PipeSourceKinesisStreamParameters = {}  # type: ignore[typeddict-item]
     if data.get("BatchSize") is not None:
         out["batch_size"] = data["BatchSize"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PipeSourceKinesisStreamParameters:
         import capo_pipes.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_pipes.types.dead_letter_config.deserialize_json(
+            capo_pipes.types.dead_letter_config._deserialize_json(
                 data["DeadLetterConfig"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> PipeSourceKinesisStreamParameters:
         import capo_pipes.types.timestamp
 
         out["starting_position_timestamp"] = (
-            capo_pipes.types.timestamp.deserialize_json(
+            capo_pipes.types.timestamp._deserialize_json(
                 data["StartingPositionTimestamp"]
             )
         )

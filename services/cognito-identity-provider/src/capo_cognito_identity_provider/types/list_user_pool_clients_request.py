@@ -31,7 +31,7 @@ class ListUserPoolClientsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUserPoolClientsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUserPoolClientsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "max_results" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ListUserPoolClientsRequest) -> dict:
         import capo_cognito_identity_provider.types.client_type_type
 
         out["ClientType"] = (
-            capo_cognito_identity_provider.types.client_type_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_type_type._serialize_aws_json_1_1(
                 value["client_type"]
             )
         )

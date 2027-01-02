@@ -29,7 +29,7 @@ class CreateInferenceSchedulerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateInferenceSchedulerResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateInferenceSchedulerResponse:
     out: CreateInferenceSchedulerResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferenceSchedulerArn") is not None:
         out["inference_scheduler_arn"] = data["InferenceSchedulerArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateInferenceSchedulerResponse:
         import capo_lookoutequipment.types.inference_scheduler_status
 
         out["status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_scheduler_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateInferenceSchedulerResponse:
         import capo_lookoutequipment.types.model_quality
 
         out["model_quality"] = (
-            capo_lookoutequipment.types.model_quality.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_quality._deserialize_aws_json_1_0(
                 data["ModelQuality"]
             )
         )

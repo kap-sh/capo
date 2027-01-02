@@ -25,13 +25,13 @@ class StartDevEnvironmentSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDevEnvironmentSessionResponse:
+def _deserialize_json(data: dict) -> StartDevEnvironmentSessionResponse:
     out: StartDevEnvironmentSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessDetails") is not None:
         import capo_codecatalyst.types.dev_environment_access_details
 
         out["access_details"] = (
-            capo_codecatalyst.types.dev_environment_access_details.deserialize_json(
+            capo_codecatalyst.types.dev_environment_access_details._deserialize_json(
                 data["accessDetails"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StartDevEnvironmentSessionResponse:
     return out
 
 
-def redact_sensitive(value: StartDevEnvironmentSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartDevEnvironmentSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_details" in value:
         out["access_details"] = "*** Sensitive Data Redacted ***"

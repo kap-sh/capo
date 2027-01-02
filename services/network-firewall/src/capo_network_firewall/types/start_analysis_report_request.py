@@ -22,7 +22,7 @@ class StartAnalysisReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAnalysisReportRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartAnalysisReportRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: StartAnalysisReportRequest) -> dict:
     import capo_network_firewall.types.enabled_analysis_type
 
     out["AnalysisType"] = (
-        capo_network_firewall.types.enabled_analysis_type.serialize_aws_json_1_0(
+        capo_network_firewall.types.enabled_analysis_type._serialize_aws_json_1_0(
             value["analysis_type"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: StartAnalysisReportRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAnalysisReportRequest) -> dict:
+def _serialize_cbor(value: StartAnalysisReportRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
@@ -48,7 +48,7 @@ def serialize_cbor(value: StartAnalysisReportRequest) -> dict:
     import capo_network_firewall.types.enabled_analysis_type
 
     out["AnalysisType"] = (
-        capo_network_firewall.types.enabled_analysis_type.serialize_cbor(
+        capo_network_firewall.types.enabled_analysis_type._serialize_cbor(
             value["analysis_type"]
         )
     )

@@ -33,7 +33,7 @@ EdgeFilters = TypedDict(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdgeFilters) -> dict:
+def _serialize_cbor(value: EdgeFilters) -> dict:
     out: dict = {}
     if "edge_id" in value:
         out["edgeId"] = value["edge_id"]
@@ -44,27 +44,27 @@ def serialize_cbor(value: EdgeFilters) -> dict:
     if "edge_type" in value:
         import capo_cloudwatchomni.types.edge_type
 
-        out["edgeType"] = capo_cloudwatchomni.types.edge_type.serialize_cbor(
+        out["edgeType"] = capo_cloudwatchomni.types.edge_type._serialize_cbor(
             value["edge_type"]
         )
     if "operations" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["operations"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["operations"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["operations"]
         )
     if "telemetry_attributes" in value:
         import capo_cloudwatchomni.types.key_filter_list
 
         out["telemetryAttributes"] = (
-            capo_cloudwatchomni.types.key_filter_list.serialize_cbor(
+            capo_cloudwatchomni.types.key_filter_list._serialize_cbor(
                 value["telemetry_attributes"]
             )
         )
     if "sources" in value:
         import capo_cloudwatchomni.types.source_set
 
-        out["sources"] = capo_cloudwatchomni.types.source_set.serialize_cbor(
+        out["sources"] = capo_cloudwatchomni.types.source_set._serialize_cbor(
             value["sources"]
         )
     return out

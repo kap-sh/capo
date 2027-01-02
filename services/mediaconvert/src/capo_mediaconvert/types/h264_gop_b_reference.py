@@ -10,9 +10,9 @@ H264GopBReference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264GopBReference) -> str:
+def _serialize_json(value: H264GopBReference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264GopBReference:
+def _deserialize_json(data: str) -> H264GopBReference:
     return cast(H264GopBReference, data)

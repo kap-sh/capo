@@ -9,10 +9,10 @@ TopicNames: TypeAlias = list["capo_directory_service.types.topic_name.TopicName"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TopicNames) -> list:
+def _serialize_aws_json_1_1(value: TopicNames) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TopicNames) -> list:
+def _serialize_cbor(value: TopicNames) -> list:
     return list(value)

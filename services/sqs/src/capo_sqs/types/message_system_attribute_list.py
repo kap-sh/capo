@@ -11,12 +11,12 @@ MessageSystemAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageSystemAttributeList) -> list:
+def _serialize_aws_json_1_0(value: MessageSystemAttributeList) -> list:
     import capo_sqs.types.message_system_attribute_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_sqs.types.message_system_attribute_name.serialize_aws_json_1_0(item)
+            capo_sqs.types.message_system_attribute_name._serialize_aws_json_1_0(item)
         )
     return out

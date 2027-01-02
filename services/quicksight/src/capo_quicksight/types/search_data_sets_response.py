@@ -24,13 +24,13 @@ class SearchDataSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchDataSetsResponse:
+def _deserialize_json(data: dict) -> SearchDataSetsResponse:
     out: SearchDataSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSetSummaries") is not None:
         import capo_quicksight.types.data_set_summary_list
 
         out["data_set_summaries"] = (
-            capo_quicksight.types.data_set_summary_list.deserialize_json(
+            capo_quicksight.types.data_set_summary_list._deserialize_json(
                 data["DataSetSummaries"]
             )
         )

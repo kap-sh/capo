@@ -10,5 +10,5 @@ ApprovalMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalMode) -> str:
+def _serialize_json(value: ApprovalMode) -> str:
     return value

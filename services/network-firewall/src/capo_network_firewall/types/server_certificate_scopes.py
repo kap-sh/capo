@@ -11,20 +11,20 @@ ServerCertificateScopes: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerCertificateScopes) -> list:
+def _serialize_aws_json_1_0(value: ServerCertificateScopes) -> list:
     import capo_network_firewall.types.server_certificate_scope
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.server_certificate_scope.serialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_scope._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ServerCertificateScopes:
+def _deserialize_aws_json_1_0(data: list) -> ServerCertificateScopes:
     import capo_network_firewall.types.server_certificate_scope
 
     out: ServerCertificateScopes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ServerCertificateScopes:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.server_certificate_scope.deserialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_scope._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> ServerCertificateScopes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerCertificateScopes) -> list:
+def _serialize_cbor(value: ServerCertificateScopes) -> list:
     import capo_network_firewall.types.server_certificate_scope
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.server_certificate_scope.serialize_cbor(item)
+            capo_network_firewall.types.server_certificate_scope._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ServerCertificateScopes:
+def _deserialize_cbor(data: list) -> ServerCertificateScopes:
     import capo_network_firewall.types.server_certificate_scope
 
     out: ServerCertificateScopes = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> ServerCertificateScopes:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.server_certificate_scope.deserialize_cbor(item)
+            capo_network_firewall.types.server_certificate_scope._deserialize_cbor(item)
         )
     return out

@@ -11,7 +11,7 @@ LimitationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LimitationList:
+def _deserialize_aws_json_1_1(data: list) -> LimitationList:
     import capo_database_migration_service.types.limitation
 
     out: LimitationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LimitationList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.limitation.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.limitation._deserialize_aws_json_1_1(
                 item
             )
         )

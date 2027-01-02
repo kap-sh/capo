@@ -99,7 +99,7 @@ _ConverseStreamOutput: TypeAlias = (
 ConverseStreamOutput: TypeAlias = AnyIterator[_ConverseStreamOutput]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ConverseStreamOutput:
     headers = message.headers
@@ -110,7 +110,7 @@ def deserialize_event_json(
             case "internalServerException":
                 import capo_bedrock_runtime.errors.internal_server_exception
 
-                data = capo_bedrock_runtime.errors.internal_server_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.internal_server_exception.InternalServerException(
@@ -119,7 +119,7 @@ def deserialize_event_json(
             case "modelStreamErrorException":
                 import capo_bedrock_runtime.errors.model_stream_error_exception
 
-                data = capo_bedrock_runtime.errors.model_stream_error_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.model_stream_error_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.model_stream_error_exception.ModelStreamErrorException(
@@ -128,7 +128,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_bedrock_runtime.errors.validation_exception
 
-                data = capo_bedrock_runtime.errors.validation_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.validation_exception.ValidationException(
@@ -137,7 +137,7 @@ def deserialize_event_json(
             case "throttlingException":
                 import capo_bedrock_runtime.errors.throttling_exception
 
-                data = capo_bedrock_runtime.errors.throttling_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.throttling_exception.ThrottlingException(
@@ -146,7 +146,7 @@ def deserialize_event_json(
             case "serviceUnavailableException":
                 import capo_bedrock_runtime.errors.service_unavailable_exception
 
-                data = capo_bedrock_runtime.errors.service_unavailable_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.service_unavailable_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.service_unavailable_exception.ServiceUnavailableException(
@@ -169,7 +169,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.message_start_event
 
             return {
-                "messageStart": capo_bedrock_runtime.types.message_start_event.deserialize_event_json(
+                "messageStart": capo_bedrock_runtime.types.message_start_event._deserialize_event_json(
                     message
                 )
             }
@@ -177,7 +177,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.content_block_start_event
 
             return {
-                "contentBlockStart": capo_bedrock_runtime.types.content_block_start_event.deserialize_event_json(
+                "contentBlockStart": capo_bedrock_runtime.types.content_block_start_event._deserialize_event_json(
                     message
                 )
             }
@@ -185,7 +185,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.content_block_delta_event
 
             return {
-                "contentBlockDelta": capo_bedrock_runtime.types.content_block_delta_event.deserialize_event_json(
+                "contentBlockDelta": capo_bedrock_runtime.types.content_block_delta_event._deserialize_event_json(
                     message
                 )
             }
@@ -193,7 +193,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.content_block_stop_event
 
             return {
-                "contentBlockStop": capo_bedrock_runtime.types.content_block_stop_event.deserialize_event_json(
+                "contentBlockStop": capo_bedrock_runtime.types.content_block_stop_event._deserialize_event_json(
                     message
                 )
             }
@@ -201,7 +201,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.message_stop_event
 
             return {
-                "messageStop": capo_bedrock_runtime.types.message_stop_event.deserialize_event_json(
+                "messageStop": capo_bedrock_runtime.types.message_stop_event._deserialize_event_json(
                     message
                 )
             }
@@ -209,7 +209,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.converse_stream_metadata_event
 
             return {
-                "metadata": capo_bedrock_runtime.types.converse_stream_metadata_event.deserialize_event_json(
+                "metadata": capo_bedrock_runtime.types.converse_stream_metadata_event._deserialize_event_json(
                     message
                 )
             }

@@ -13,7 +13,7 @@ Feedback: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Feedback:
+def _deserialize_aws_json_1_1(data: dict) -> Feedback:
     out: Feedback = {}
     for key, value in data.items():
         import capo_application_insights.types.feedback_key
@@ -23,15 +23,15 @@ def deserialize_aws_json_1_1(data: dict) -> Feedback:
         import capo_application_insights.types.feedback_value
 
         out[
-            capo_application_insights.types.feedback_key.deserialize_aws_json_1_1(key)
-        ] = capo_application_insights.types.feedback_value.deserialize_aws_json_1_1(
+            capo_application_insights.types.feedback_key._deserialize_aws_json_1_1(key)
+        ] = capo_application_insights.types.feedback_value._deserialize_aws_json_1_1(
             value
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Feedback:
+def _deserialize_cbor(data: dict) -> Feedback:
     out: Feedback = {}
     for key, value in data.items():
         import capo_application_insights.types.feedback_key
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> Feedback:
             continue
         import capo_application_insights.types.feedback_value
 
-        out[capo_application_insights.types.feedback_key.deserialize_cbor(key)] = (
-            capo_application_insights.types.feedback_value.deserialize_cbor(value)
+        out[capo_application_insights.types.feedback_key._deserialize_cbor(key)] = (
+            capo_application_insights.types.feedback_value._deserialize_cbor(value)
         )
     return out

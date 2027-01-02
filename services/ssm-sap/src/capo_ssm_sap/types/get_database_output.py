@@ -17,25 +17,27 @@ class GetDatabaseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatabaseOutput:
+def _deserialize_json(data: dict) -> GetDatabaseOutput:
     out: GetDatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         import capo_ssm_sap.types.database
 
-        out["database"] = capo_ssm_sap.types.database.deserialize_json(data["Database"])
+        out["database"] = capo_ssm_sap.types.database._deserialize_json(
+            data["Database"]
+        )
     if data.get("Tags") is not None:
         import capo_ssm_sap.types.tag_map
 
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_sap.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: GetDatabaseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDatabaseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "database" in value:
         import capo_ssm_sap.types.database
 
-        out["database"] = capo_ssm_sap.types.database.redact_sensitive(
+        out["database"] = capo_ssm_sap.types.database._redact_sensitive(
             value["database"]
         )
     return out

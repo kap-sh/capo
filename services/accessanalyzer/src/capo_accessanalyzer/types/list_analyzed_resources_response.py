@@ -19,13 +19,13 @@ class ListAnalyzedResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnalyzedResourcesResponse:
+def _deserialize_json(data: dict) -> ListAnalyzedResourcesResponse:
     out: ListAnalyzedResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("analyzedResources") is not None:
         import capo_accessanalyzer.types.analyzed_resources_list
 
         out["analyzed_resources"] = (
-            capo_accessanalyzer.types.analyzed_resources_list.deserialize_json(
+            capo_accessanalyzer.types.analyzed_resources_list._deserialize_json(
                 data["analyzedResources"]
             )
         )

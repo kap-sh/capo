@@ -13,19 +13,19 @@ certificateListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> certificateListType:
+def _deserialize_query(el: Element) -> certificateListType:
     import capo_iam.types.signing_certificate
 
     out: certificateListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.signing_certificate.deserialize_query(child))
+        out.append(capo_iam.types.signing_certificate._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> certificateListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> certificateListType:
     import capo_iam.types.signing_certificate
 
     out: certificateListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.signing_certificate.deserialize_query(child))
+        out.append(capo_iam.types.signing_certificate._deserialize_query(child))
     return out

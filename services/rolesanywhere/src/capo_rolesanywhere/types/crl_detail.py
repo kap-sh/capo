@@ -42,7 +42,7 @@ class CrlDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CrlDetail:
+def _deserialize_json(data: dict) -> CrlDetail:
     out: CrlDetail = {}  # type: ignore[typeddict-item]
     if data.get("crlId") is not None:
         out["crl_id"] = data["crlId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CrlDetail:
     if data.get("crlData") is not None:
         import capo_rolesanywhere.types._prelude.blob
 
-        out["crl_data"] = capo_rolesanywhere.types._prelude.blob.deserialize_json(
+        out["crl_data"] = capo_rolesanywhere.types._prelude.blob._deserialize_json(
             data["crlData"]
         )
     if data.get("trustAnchorArn") is not None:

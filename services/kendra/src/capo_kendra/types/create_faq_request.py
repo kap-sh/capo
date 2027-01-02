@@ -38,7 +38,7 @@ class CreateFaqRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFaqRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFaqRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["Name"] = value["name"]
@@ -46,16 +46,16 @@ def serialize_aws_json_1_1(value: CreateFaqRequest) -> dict:
         out["Description"] = value["description"]
     import capo_kendra.types.s3_path
 
-    out["S3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(value["s3_path"])
+    out["S3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(value["s3_path"])
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_kendra.types.tag_list
 
-        out["Tags"] = capo_kendra.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kendra.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "file_format" in value:
         import capo_kendra.types.faq_file_format
 
-        out["FileFormat"] = capo_kendra.types.faq_file_format.serialize_aws_json_1_1(
+        out["FileFormat"] = capo_kendra.types.faq_file_format._serialize_aws_json_1_1(
             value["file_format"]
         )
     if "client_token" in value:

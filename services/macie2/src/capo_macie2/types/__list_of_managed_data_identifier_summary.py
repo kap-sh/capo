@@ -11,7 +11,7 @@ __listOfManagedDataIdentifierSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfManagedDataIdentifierSummary:
+def _deserialize_json(data: list) -> __listOfManagedDataIdentifierSummary:
     import capo_macie2.types.managed_data_identifier_summary
 
     out: __listOfManagedDataIdentifierSummary = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfManagedDataIdentifierSummary:
         if item is None:
             continue
         out.append(
-            capo_macie2.types.managed_data_identifier_summary.deserialize_json(item)
+            capo_macie2.types.managed_data_identifier_summary._deserialize_json(item)
         )
     return out

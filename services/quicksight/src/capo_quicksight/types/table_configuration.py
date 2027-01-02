@@ -52,45 +52,45 @@ class TableConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableConfiguration) -> dict:
+def _serialize_json(value: TableConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.table_field_wells
 
-        out["FieldWells"] = capo_quicksight.types.table_field_wells.serialize_json(
+        out["FieldWells"] = capo_quicksight.types.table_field_wells._serialize_json(
             value["field_wells"]
         )
     if "sort_configuration" in value:
         import capo_quicksight.types.table_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.table_sort_configuration.serialize_json(
+            capo_quicksight.types.table_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
     if "table_options" in value:
         import capo_quicksight.types.table_options
 
-        out["TableOptions"] = capo_quicksight.types.table_options.serialize_json(
+        out["TableOptions"] = capo_quicksight.types.table_options._serialize_json(
             value["table_options"]
         )
     if "total_options" in value:
         import capo_quicksight.types.total_options
 
-        out["TotalOptions"] = capo_quicksight.types.total_options.serialize_json(
+        out["TotalOptions"] = capo_quicksight.types.total_options._serialize_json(
             value["total_options"]
         )
     if "field_options" in value:
         import capo_quicksight.types.table_field_options
 
-        out["FieldOptions"] = capo_quicksight.types.table_field_options.serialize_json(
+        out["FieldOptions"] = capo_quicksight.types.table_field_options._serialize_json(
             value["field_options"]
         )
     if "paginated_report_options" in value:
         import capo_quicksight.types.table_paginated_report_options
 
         out["PaginatedReportOptions"] = (
-            capo_quicksight.types.table_paginated_report_options.serialize_json(
+            capo_quicksight.types.table_paginated_report_options._serialize_json(
                 value["paginated_report_options"]
             )
         )
@@ -98,21 +98,21 @@ def serialize_json(value: TableConfiguration) -> dict:
         import capo_quicksight.types.table_inline_visualization_list
 
         out["TableInlineVisualizations"] = (
-            capo_quicksight.types.table_inline_visualization_list.serialize_json(
+            capo_quicksight.types.table_inline_visualization_list._serialize_json(
                 value["table_inline_visualizations"]
             )
         )
     if "tooltip" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["Tooltip"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["Tooltip"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip"]
         )
     if "dashboard_customization_visual_options" in value:
         import capo_quicksight.types.dashboard_customization_visual_options
 
         out["DashboardCustomizationVisualOptions"] = (
-            capo_quicksight.types.dashboard_customization_visual_options.serialize_json(
+            capo_quicksight.types.dashboard_customization_visual_options._serialize_json(
                 value["dashboard_customization_visual_options"]
             )
         )
@@ -120,46 +120,46 @@ def serialize_json(value: TableConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableConfiguration:
+def _deserialize_json(data: dict) -> TableConfiguration:
     out: TableConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.table_field_wells
 
-        out["field_wells"] = capo_quicksight.types.table_field_wells.deserialize_json(
+        out["field_wells"] = capo_quicksight.types.table_field_wells._deserialize_json(
             data["FieldWells"]
         )
     if data.get("SortConfiguration") is not None:
         import capo_quicksight.types.table_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.table_sort_configuration.deserialize_json(
+            capo_quicksight.types.table_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
     if data.get("TableOptions") is not None:
         import capo_quicksight.types.table_options
 
-        out["table_options"] = capo_quicksight.types.table_options.deserialize_json(
+        out["table_options"] = capo_quicksight.types.table_options._deserialize_json(
             data["TableOptions"]
         )
     if data.get("TotalOptions") is not None:
         import capo_quicksight.types.total_options
 
-        out["total_options"] = capo_quicksight.types.total_options.deserialize_json(
+        out["total_options"] = capo_quicksight.types.total_options._deserialize_json(
             data["TotalOptions"]
         )
     if data.get("FieldOptions") is not None:
         import capo_quicksight.types.table_field_options
 
         out["field_options"] = (
-            capo_quicksight.types.table_field_options.deserialize_json(
+            capo_quicksight.types.table_field_options._deserialize_json(
                 data["FieldOptions"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> TableConfiguration:
         import capo_quicksight.types.table_paginated_report_options
 
         out["paginated_report_options"] = (
-            capo_quicksight.types.table_paginated_report_options.deserialize_json(
+            capo_quicksight.types.table_paginated_report_options._deserialize_json(
                 data["PaginatedReportOptions"]
             )
         )
@@ -175,21 +175,21 @@ def deserialize_json(data: dict) -> TableConfiguration:
         import capo_quicksight.types.table_inline_visualization_list
 
         out["table_inline_visualizations"] = (
-            capo_quicksight.types.table_inline_visualization_list.deserialize_json(
+            capo_quicksight.types.table_inline_visualization_list._deserialize_json(
                 data["TableInlineVisualizations"]
             )
         )
     if data.get("Tooltip") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip"] = capo_quicksight.types.tooltip_options.deserialize_json(
+        out["tooltip"] = capo_quicksight.types.tooltip_options._deserialize_json(
             data["Tooltip"]
         )
     if data.get("DashboardCustomizationVisualOptions") is not None:
         import capo_quicksight.types.dashboard_customization_visual_options
 
         out["dashboard_customization_visual_options"] = (
-            capo_quicksight.types.dashboard_customization_visual_options.deserialize_json(
+            capo_quicksight.types.dashboard_customization_visual_options._deserialize_json(
                 data["DashboardCustomizationVisualOptions"]
             )
         )
@@ -197,26 +197,26 @@ def deserialize_json(data: dict) -> TableConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TableConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TableConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.table_field_wells
 
-        out["field_wells"] = capo_quicksight.types.table_field_wells.redact_sensitive(
+        out["field_wells"] = capo_quicksight.types.table_field_wells._redact_sensitive(
             value["field_wells"]
         )
     if "table_inline_visualizations" in value:
         import capo_quicksight.types.table_inline_visualization_list
 
         out["table_inline_visualizations"] = (
-            capo_quicksight.types.table_inline_visualization_list.redact_sensitive(
+            capo_quicksight.types.table_inline_visualization_list._redact_sensitive(
                 value["table_inline_visualizations"]
             )
         )

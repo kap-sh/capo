@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AutomationExecutionNotFoundException":
-            raise capo_ssm.errors.automation_execution_not_found_exception.AutomationExecutionNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.automation_execution_not_found_exception.AutomationExecutionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidFilterKey":
-            raise capo_ssm.errors.invalid_filter_key.InvalidFilterKey.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_filter_key.InvalidFilterKey._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidFilterValue":
-            raise capo_ssm.errors.invalid_filter_value.InvalidFilterValue.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_filter_value.InvalidFilterValue._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextToken":
-            raise capo_ssm.errors.invalid_next_token.InvalidNextToken.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_next_token.InvalidNextToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult:
-    out: capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult = capo_ssm.types.describe_automation_step_executions_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult = capo_ssm.types.describe_automation_step_executions_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult:
-    out: capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult = capo_ssm.types.describe_automation_step_executions_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_automation_step_executions_result.DescribeAutomationStepExecutionsResult = capo_ssm.types.describe_automation_step_executions_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.DescribeAutomationStepExecutions"
     body: bytes | None = json.dumps(
-        capo_ssm.types.describe_automation_step_executions_request.serialize_aws_json_1_1(
+        capo_ssm.types.describe_automation_step_executions_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

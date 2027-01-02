@@ -16,14 +16,14 @@ class SNSDestination(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SNSDestination, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TopicARN", str(value["topic_arn"])))
 
 
-def deserialize_query(el: Element) -> SNSDestination:
+def _deserialize_query(el: Element) -> SNSDestination:
     out: SNSDestination = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicARN")
     if child_topic_arn is not None:

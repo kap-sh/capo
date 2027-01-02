@@ -71,7 +71,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -123,7 +123,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock.types.tag_resource_request.TagResourceRequest = {
@@ -175,7 +175,7 @@ class TaggingResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock.types.untag_resource_request.UntagResourceRequest = {
@@ -233,7 +233,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -286,7 +286,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock.types.tag_resource_request.TagResourceRequest = {
@@ -339,7 +339,7 @@ class AsyncTaggingResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock.types.untag_resource_request.UntagResourceRequest = {

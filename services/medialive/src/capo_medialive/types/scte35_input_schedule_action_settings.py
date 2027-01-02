@@ -19,27 +19,27 @@ class Scte35InputScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35InputScheduleActionSettings) -> dict:
+def _serialize_json(value: Scte35InputScheduleActionSettings) -> dict:
     out: dict = {}
     if "input_attachment_name_reference" in value:
         out["inputAttachmentNameReference"] = value["input_attachment_name_reference"]
     if "mode" in value:
         import capo_medialive.types.scte35_input_mode
 
-        out["mode"] = capo_medialive.types.scte35_input_mode.serialize_json(
+        out["mode"] = capo_medialive.types.scte35_input_mode._serialize_json(
             value["mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35InputScheduleActionSettings:
+def _deserialize_json(data: dict) -> Scte35InputScheduleActionSettings:
     out: Scte35InputScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("inputAttachmentNameReference") is not None:
         out["input_attachment_name_reference"] = data["inputAttachmentNameReference"]
     if data.get("mode") is not None:
         import capo_medialive.types.scte35_input_mode
 
-        out["mode"] = capo_medialive.types.scte35_input_mode.deserialize_json(
+        out["mode"] = capo_medialive.types.scte35_input_mode._deserialize_json(
             data["mode"]
         )
     return out

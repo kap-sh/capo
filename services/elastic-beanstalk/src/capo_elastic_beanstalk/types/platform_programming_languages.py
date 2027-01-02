@@ -13,26 +13,26 @@ PlatformProgrammingLanguages: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformProgrammingLanguages:
+def _deserialize_query(el: Element) -> PlatformProgrammingLanguages:
     import capo_elastic_beanstalk.types.platform_programming_language
 
     out: PlatformProgrammingLanguages = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.platform_programming_language.deserialize_query(
+            capo_elastic_beanstalk.types.platform_programming_language._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PlatformProgrammingLanguages:
+def _deserialize_query_flat(parent: Element, tag: str) -> PlatformProgrammingLanguages:
     import capo_elastic_beanstalk.types.platform_programming_language
 
     out: PlatformProgrammingLanguages = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.platform_programming_language.deserialize_query(
+            capo_elastic_beanstalk.types.platform_programming_language._deserialize_query(
                 child
             )
         )

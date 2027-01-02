@@ -19,13 +19,13 @@ class ListNamespacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
     out: ListNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Namespaces") is not None:
         import capo_servicediscovery.types.namespace_summaries_list
 
         out["namespaces"] = (
-            capo_servicediscovery.types.namespace_summaries_list.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.namespace_summaries_list._deserialize_aws_json_1_1(
                 data["Namespaces"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListNamespacesResponse:
+def _deserialize_cbor(data: dict) -> ListNamespacesResponse:
     out: ListNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Namespaces") is not None:
         import capo_servicediscovery.types.namespace_summaries_list
 
         out["namespaces"] = (
-            capo_servicediscovery.types.namespace_summaries_list.deserialize_cbor(
+            capo_servicediscovery.types.namespace_summaries_list._deserialize_cbor(
                 data["Namespaces"]
             )
         )

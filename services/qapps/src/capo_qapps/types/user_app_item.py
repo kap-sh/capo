@@ -32,7 +32,7 @@ class UserAppItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserAppItem:
+def _deserialize_json(data: dict) -> UserAppItem:
     out: UserAppItem = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> UserAppItem:
     if data.get("createdAt") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["created_at"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["created_at"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:

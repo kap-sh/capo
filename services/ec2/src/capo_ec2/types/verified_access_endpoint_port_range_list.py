@@ -13,20 +13,20 @@ VerifiedAccessEndpointPortRangeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointPortRangeList:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointPortRangeList:
     import capo_ec2.types.verified_access_endpoint_port_range
 
     out: VerifiedAccessEndpointPortRangeList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.verified_access_endpoint_port_range.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_port_range._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VerifiedAccessEndpointPortRangeList:
     import capo_ec2.types.verified_access_endpoint_port_range
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: VerifiedAccessEndpointPortRangeList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.verified_access_endpoint_port_range.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_port_range._deserialize_ec2_query(
                 child
             )
         )

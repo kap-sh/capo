@@ -39,7 +39,7 @@ class RightsizingRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
+def _deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
     out: RightsizingRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
         import capo_cost_explorer.types.current_instance
 
         out["current_instance"] = (
-            capo_cost_explorer.types.current_instance.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.current_instance._deserialize_aws_json_1_1(
                 data["CurrentInstance"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
         import capo_cost_explorer.types.rightsizing_type
 
         out["rightsizing_type"] = (
-            capo_cost_explorer.types.rightsizing_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_type._deserialize_aws_json_1_1(
                 data["RightsizingType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
         import capo_cost_explorer.types.modify_recommendation_detail
 
         out["modify_recommendation_detail"] = (
-            capo_cost_explorer.types.modify_recommendation_detail.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.modify_recommendation_detail._deserialize_aws_json_1_1(
                 data["ModifyRecommendationDetail"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
         import capo_cost_explorer.types.terminate_recommendation_detail
 
         out["terminate_recommendation_detail"] = (
-            capo_cost_explorer.types.terminate_recommendation_detail.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.terminate_recommendation_detail._deserialize_aws_json_1_1(
                 data["TerminateRecommendationDetail"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendation:
         import capo_cost_explorer.types.finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_cost_explorer.types.finding_reason_codes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.finding_reason_codes._deserialize_aws_json_1_1(
                 data["FindingReasonCodes"]
             )
         )

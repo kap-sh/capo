@@ -19,7 +19,7 @@ class LambdaStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LambdaStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaStepMetadata:
     out: LambdaStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaStepMetadata:
         import capo_sagemaker.types.output_parameter_list
 
         out["output_parameters"] = (
-            capo_sagemaker.types.output_parameter_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.output_parameter_list._deserialize_aws_json_1_1(
                 data["OutputParameters"]
             )
         )

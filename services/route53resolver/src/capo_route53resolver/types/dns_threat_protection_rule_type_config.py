@@ -19,20 +19,20 @@ class DnsThreatProtectionRuleTypeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsThreatProtectionRuleTypeConfig) -> dict:
+def _serialize_aws_json_1_1(value: DnsThreatProtectionRuleTypeConfig) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_route53resolver.types.confidence_threshold
 
     out["ConfidenceThreshold"] = (
-        capo_route53resolver.types.confidence_threshold.serialize_aws_json_1_1(
+        capo_route53resolver.types.confidence_threshold._serialize_aws_json_1_1(
             value["confidence_threshold"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DnsThreatProtectionRuleTypeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DnsThreatProtectionRuleTypeConfig:
     out: DnsThreatProtectionRuleTypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsThreatProtectionRuleTypeConfig:
         import capo_route53resolver.types.confidence_threshold
 
         out["confidence_threshold"] = (
-            capo_route53resolver.types.confidence_threshold.deserialize_aws_json_1_1(
+            capo_route53resolver.types.confidence_threshold._deserialize_aws_json_1_1(
                 data["ConfidenceThreshold"]
             )
         )

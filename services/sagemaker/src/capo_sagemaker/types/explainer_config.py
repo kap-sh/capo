@@ -16,26 +16,26 @@ class ExplainerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExplainerConfig) -> dict:
+def _serialize_aws_json_1_1(value: ExplainerConfig) -> dict:
     out: dict = {}
     if "clarify_explainer_config" in value:
         import capo_sagemaker.types.clarify_explainer_config
 
         out["ClarifyExplainerConfig"] = (
-            capo_sagemaker.types.clarify_explainer_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_explainer_config._serialize_aws_json_1_1(
                 value["clarify_explainer_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExplainerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ExplainerConfig:
     out: ExplainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClarifyExplainerConfig") is not None:
         import capo_sagemaker.types.clarify_explainer_config
 
         out["clarify_explainer_config"] = (
-            capo_sagemaker.types.clarify_explainer_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_explainer_config._deserialize_aws_json_1_1(
                 data["ClarifyExplainerConfig"]
             )
         )

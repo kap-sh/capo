@@ -11,7 +11,7 @@ RegistrationSectionDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RegistrationSectionDefinitionList:
+def _deserialize_aws_json_1_0(data: list) -> RegistrationSectionDefinitionList:
     import capo_pinpoint_sms_voice_v2.types.registration_section_definition
 
     out: RegistrationSectionDefinitionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RegistrationSectionDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.registration_section_definition.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_section_definition._deserialize_aws_json_1_0(
                 item
             )
         )

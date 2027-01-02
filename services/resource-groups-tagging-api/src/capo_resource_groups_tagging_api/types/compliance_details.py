@@ -29,13 +29,13 @@ class ComplianceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
     out: ComplianceDetails = {}  # type: ignore[typeddict-item]
     if data.get("NoncompliantKeys") is not None:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["noncompliant_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_aws_json_1_1(
                 data["NoncompliantKeys"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["keys_with_noncompliant_values"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_aws_json_1_1(
                 data["KeysWithNoncompliantValues"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["missing_tag_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_aws_json_1_1(
                 data["MissingTagKeys"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ComplianceDetails:
+def _deserialize_cbor(data: dict) -> ComplianceDetails:
     out: ComplianceDetails = {}  # type: ignore[typeddict-item]
     if data.get("NoncompliantKeys") is not None:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["noncompliant_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_cbor(
                 data["NoncompliantKeys"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> ComplianceDetails:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["keys_with_noncompliant_values"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_cbor(
                 data["KeysWithNoncompliantValues"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> ComplianceDetails:
         import capo_resource_groups_tagging_api.types.tag_key_list
 
         out["missing_tag_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_key_list._deserialize_cbor(
                 data["MissingTagKeys"]
             )
         )

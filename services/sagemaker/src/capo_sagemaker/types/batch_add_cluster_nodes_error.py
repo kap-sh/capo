@@ -33,7 +33,7 @@ class BatchAddClusterNodesError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesError:
     out: BatchAddClusterNodesError = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:
         out["instance_group_name"] = data["InstanceGroupName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesError:
         import capo_sagemaker.types.batch_add_cluster_nodes_error_code
 
         out["error_code"] = (
-            capo_sagemaker.types.batch_add_cluster_nodes_error_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_add_cluster_nodes_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesError:
         import capo_sagemaker.types.cluster_availability_zones
 
         out["availability_zones"] = (
-            capo_sagemaker.types.cluster_availability_zones.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_availability_zones._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesError:
         import capo_sagemaker.types.cluster_instance_types
 
         out["instance_types"] = (
-            capo_sagemaker.types.cluster_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_types._deserialize_aws_json_1_1(
                 data["InstanceTypes"]
             )
         )

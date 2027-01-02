@@ -9,12 +9,12 @@ ReportPlanList: TypeAlias = list["capo_backup.types.report_plan.ReportPlan"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReportPlanList:
+def _deserialize_json(data: list) -> ReportPlanList:
     import capo_backup.types.report_plan
 
     out: ReportPlanList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.report_plan.deserialize_json(item))
+        out.append(capo_backup.types.report_plan._deserialize_json(item))
     return out

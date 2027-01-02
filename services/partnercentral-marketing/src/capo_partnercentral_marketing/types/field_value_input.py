@@ -19,27 +19,27 @@ class FieldValueInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FieldValueInput) -> dict:
+def _serialize_cbor(value: FieldValueInput) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "value" in value:
         import capo_partnercentral_marketing.types.template_field_value
 
         out["Value"] = (
-            capo_partnercentral_marketing.types.template_field_value.serialize_cbor(
+            capo_partnercentral_marketing.types.template_field_value._serialize_cbor(
                 value["value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FieldValueInput) -> dict[str, Any]:
+def _redact_sensitive(value: FieldValueInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_partnercentral_marketing.types.template_field_value
 
         out["value"] = (
-            capo_partnercentral_marketing.types.template_field_value.redact_sensitive(
+            capo_partnercentral_marketing.types.template_field_value._redact_sensitive(
                 value["value"]
             )
         )

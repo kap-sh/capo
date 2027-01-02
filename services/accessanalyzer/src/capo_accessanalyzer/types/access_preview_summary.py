@@ -27,7 +27,7 @@ class AccessPreviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessPreviewSummary:
+def _deserialize_json(data: dict) -> AccessPreviewSummary:
     out: AccessPreviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AccessPreviewSummary:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AccessPreviewSummary:
         import capo_accessanalyzer.types.access_preview_status_reason
 
         out["status_reason"] = (
-            capo_accessanalyzer.types.access_preview_status_reason.deserialize_json(
+            capo_accessanalyzer.types.access_preview_status_reason._deserialize_json(
                 data["statusReason"]
             )
         )

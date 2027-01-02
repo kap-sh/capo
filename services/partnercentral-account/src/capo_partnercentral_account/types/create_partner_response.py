@@ -41,7 +41,7 @@ class CreatePartnerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
     out: CreatePartnerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
         import capo_partnercentral_account.types.partner_profile
 
         out["profile"] = (
-            capo_partnercentral_account.types.partner_profile.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.partner_profile._deserialize_aws_json_1_0(
                 data["Profile"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
         import capo_partnercentral_account.types.partner_domain_list
 
         out["aws_training_certification_email_domains"] = (
-            capo_partnercentral_account.types.partner_domain_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.partner_domain_list._deserialize_aws_json_1_0(
                 data["AwsTrainingCertificationEmailDomains"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.alliance_lead_contact._deserialize_aws_json_1_0(
                 data["AllianceLeadContact"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreatePartnerResponse:
     return out
 
 
-def redact_sensitive(value: CreatePartnerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePartnerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"
@@ -112,7 +112,7 @@ def redact_sensitive(value: CreatePartnerResponse) -> dict[str, Any]:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.redact_sensitive(
+            capo_partnercentral_account.types.alliance_lead_contact._redact_sensitive(
                 value["alliance_lead_contact"]
             )
         )

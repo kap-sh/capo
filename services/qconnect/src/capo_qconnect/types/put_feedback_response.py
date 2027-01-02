@@ -25,7 +25,7 @@ class PutFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutFeedbackResponse:
+def _deserialize_json(data: dict) -> PutFeedbackResponse:
     out: PutFeedbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:
         out["assistant_id"] = data["assistantId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PutFeedbackResponse:
         import capo_qconnect.types.content_feedback_data
 
         out["content_feedback"] = (
-            capo_qconnect.types.content_feedback_data.deserialize_json(
+            capo_qconnect.types.content_feedback_data._deserialize_json(
                 data["contentFeedback"]
             )
         )

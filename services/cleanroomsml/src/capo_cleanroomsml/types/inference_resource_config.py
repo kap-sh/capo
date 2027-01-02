@@ -18,12 +18,12 @@ class InferenceResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceResourceConfig) -> dict:
+def _serialize_json(value: InferenceResourceConfig) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.inference_instance_type
 
     out["instanceType"] = (
-        capo_cleanroomsml.types.inference_instance_type.serialize_json(
+        capo_cleanroomsml.types.inference_instance_type._serialize_json(
             value["instance_type"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_json(value: InferenceResourceConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InferenceResourceConfig:
+def _deserialize_json(data: dict) -> InferenceResourceConfig:
     out: InferenceResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("instanceType") is not None:
         import capo_cleanroomsml.types.inference_instance_type
 
         out["instance_type"] = (
-            capo_cleanroomsml.types.inference_instance_type.deserialize_json(
+            capo_cleanroomsml.types.inference_instance_type._deserialize_json(
                 data["instanceType"]
             )
         )

@@ -11,12 +11,12 @@ TargetDomainList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetDomainList:
+def _deserialize_json(data: list) -> TargetDomainList:
     import capo_securityagent.types.target_domain
 
     out: TargetDomainList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.target_domain.deserialize_json(item))
+        out.append(capo_securityagent.types.target_domain._deserialize_json(item))
     return out

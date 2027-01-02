@@ -21,7 +21,7 @@ MembershipProtectedJobOutputConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipProtectedJobOutputConfiguration) -> dict:
+def _serialize_json(value: MembershipProtectedJobOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MembershipProtectedJobOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MembershipProtectedJobOutputConfiguration) -> dict:
         import capo_cleanrooms.types.protected_job_s3_output_configuration_input
 
         return {
-            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_input.serialize_json(
+            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_input._serialize_json(
                 value["s3"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: MembershipProtectedJobOutputConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> MembershipProtectedJobOutputConfiguration:
+def _deserialize_json(data: dict) -> MembershipProtectedJobOutputConfiguration:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_job_s3_output_configuration_input
 
         return {
-            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_input.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_input._deserialize_json(
                 data["s3"]
             )
         }

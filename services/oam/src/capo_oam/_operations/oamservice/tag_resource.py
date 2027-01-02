@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_oam.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_oam.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_oam.errors.too_many_tags_exception.TooManyTagsException.from_json(
+            raise capo_oam.errors.too_many_tags_exception.TooManyTagsException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_oam.errors.validation_exception.ValidationException.from_json(
+            raise capo_oam.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_oam.types.tag_resource_input.serialize_json(input_), allow_nan=False
+        capo_oam.types.tag_resource_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

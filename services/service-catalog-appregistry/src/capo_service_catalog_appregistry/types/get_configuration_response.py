@@ -16,13 +16,13 @@ class GetConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationResponse:
+def _deserialize_json(data: dict) -> GetConfigurationResponse:
     out: GetConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_service_catalog_appregistry.types.app_registry_configuration
 
         out["configuration"] = (
-            capo_service_catalog_appregistry.types.app_registry_configuration.deserialize_json(
+            capo_service_catalog_appregistry.types.app_registry_configuration._deserialize_json(
                 data["configuration"]
             )
         )

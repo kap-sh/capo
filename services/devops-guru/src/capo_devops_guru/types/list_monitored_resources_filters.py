@@ -19,19 +19,19 @@ class ListMonitoredResourcesFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMonitoredResourcesFilters) -> dict:
+def _serialize_json(value: ListMonitoredResourcesFilters) -> dict:
     out: dict = {}
     import capo_devops_guru.types.resource_permission
 
     out["ResourcePermission"] = (
-        capo_devops_guru.types.resource_permission.serialize_json(
+        capo_devops_guru.types.resource_permission._serialize_json(
             value["resource_permission"]
         )
     )
     import capo_devops_guru.types.resource_type_filters
 
     out["ResourceTypeFilters"] = (
-        capo_devops_guru.types.resource_type_filters.serialize_json(
+        capo_devops_guru.types.resource_type_filters._serialize_json(
             value["resource_type_filters"]
         )
     )

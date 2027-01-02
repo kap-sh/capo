@@ -61,13 +61,13 @@ class DBClusterGroupAutomatedBackup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackup:
+def _deserialize_query(el: Element) -> DBClusterGroupAutomatedBackup:
     out: DBClusterGroupAutomatedBackup = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
         import capo_rds.types.db_cluster_group_engine
 
-        out["engine"] = capo_rds.types.db_cluster_group_engine.deserialize_query(
+        out["engine"] = capo_rds.types.db_cluster_group_engine._deserialize_query(
             child_engine
         )
     child_db_cluster_group_automated_backup_arn = el.find(
@@ -94,7 +94,7 @@ def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackup:
     if child_restore_window is not None:
         import capo_rds.types.restore_window
 
-        out["restore_window"] = capo_rds.types.restore_window.deserialize_query(
+        out["restore_window"] = capo_rds.types.restore_window._deserialize_query(
             child_restore_window
         )
     child_region = el.find("Region")
@@ -105,7 +105,7 @@ def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackup:
         import capo_rds.types.db_cluster_group_automated_backup_status
 
         out["status"] = (
-            capo_rds.types.db_cluster_group_automated_backup_status.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup_status._deserialize_query(
                 child_status
             )
         )
@@ -119,12 +119,12 @@ def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackup:
     if child_db_cluster_group_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["db_cluster_group_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["db_cluster_group_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_db_cluster_group_create_time
         )
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

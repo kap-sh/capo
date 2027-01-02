@@ -9,9 +9,9 @@ SoftwareSetUpdateSchedule: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareSetUpdateSchedule) -> str:
+def _serialize_json(value: SoftwareSetUpdateSchedule) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SoftwareSetUpdateSchedule:
+def _deserialize_json(data: str) -> SoftwareSetUpdateSchedule:
     return cast(SoftwareSetUpdateSchedule, data)

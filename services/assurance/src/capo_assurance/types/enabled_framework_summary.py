@@ -34,7 +34,7 @@ class EnabledFrameworkSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EnabledFrameworkSummary:
+def _deserialize_cbor(data: dict) -> EnabledFrameworkSummary:
     out: EnabledFrameworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         out["framework"] = data["framework"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> EnabledFrameworkSummary:
     if data.get("assessmentMode") is not None:
         import capo_assurance.types.assessment_mode
 
-        out["assessment_mode"] = capo_assurance.types.assessment_mode.deserialize_cbor(
+        out["assessment_mode"] = capo_assurance.types.assessment_mode._deserialize_cbor(
             data["assessmentMode"]
         )
     if data.get("project") is not None:
@@ -51,17 +51,19 @@ def deserialize_cbor(data: dict) -> EnabledFrameworkSummary:
     if data.get("type") is not None:
         import capo_assurance.types.framework_type
 
-        out["type"] = capo_assurance.types.framework_type.deserialize_cbor(data["type"])
+        out["type"] = capo_assurance.types.framework_type._deserialize_cbor(
+            data["type"]
+        )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out

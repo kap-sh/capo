@@ -22,7 +22,7 @@ class VpnConnectionDeviceType(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnConnectionDeviceType:
+def _deserialize_ec2_query(el: Element) -> VpnConnectionDeviceType:
     out: VpnConnectionDeviceType = {}  # type: ignore[typeddict-item]
     child_vpn_connection_device_type_id = el.find("vpnConnectionDeviceTypeId")
     if child_vpn_connection_device_type_id is not None:

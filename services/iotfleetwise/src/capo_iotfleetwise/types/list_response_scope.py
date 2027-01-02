@@ -6,5 +6,5 @@ ListResponseScope: TypeAlias = Literal["METADATA_ONLY",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResponseScope) -> str:
+def _serialize_aws_json_1_0(value: ListResponseScope) -> str:
     return value

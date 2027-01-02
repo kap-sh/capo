@@ -8,6 +8,6 @@ class TransferInputDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransferInputDeviceResponse:
+def _deserialize_json(data: dict) -> TransferInputDeviceResponse:
     out: TransferInputDeviceResponse = {}  # type: ignore[typeddict-item]
     return out

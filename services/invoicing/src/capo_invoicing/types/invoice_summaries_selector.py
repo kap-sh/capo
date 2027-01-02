@@ -17,12 +17,12 @@ class InvoiceSummariesSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceSummariesSelector) -> dict:
+def _serialize_aws_json_1_0(value: InvoiceSummariesSelector) -> dict:
     out: dict = {}
     import capo_invoicing.types.list_invoice_summaries_resource_type
 
     out["ResourceType"] = (
-        capo_invoicing.types.list_invoice_summaries_resource_type.serialize_aws_json_1_0(
+        capo_invoicing.types.list_invoice_summaries_resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )

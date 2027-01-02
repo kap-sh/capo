@@ -59,13 +59,13 @@ class InputDeviceUhdSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputDeviceUhdSettings:
+def _deserialize_json(data: dict) -> InputDeviceUhdSettings:
     out: InputDeviceUhdSettings = {}  # type: ignore[typeddict-item]
     if data.get("activeInput") is not None:
         import capo_medialive.types.input_device_active_input
 
         out["active_input"] = (
-            capo_medialive.types.input_device_active_input.deserialize_json(
+            capo_medialive.types.input_device_active_input._deserialize_json(
                 data["activeInput"]
             )
         )
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> InputDeviceUhdSettings:
         import capo_medialive.types.input_device_configured_input
 
         out["configured_input"] = (
-            capo_medialive.types.input_device_configured_input.deserialize_json(
+            capo_medialive.types.input_device_configured_input._deserialize_json(
                 data["configuredInput"]
             )
         )
     if data.get("deviceState") is not None:
         import capo_medialive.types.input_device_state
 
-        out["device_state"] = capo_medialive.types.input_device_state.deserialize_json(
+        out["device_state"] = capo_medialive.types.input_device_state._deserialize_json(
             data["deviceState"]
         )
     if data.get("framerate") is not None:
@@ -92,8 +92,10 @@ def deserialize_json(data: dict) -> InputDeviceUhdSettings:
     if data.get("scanType") is not None:
         import capo_medialive.types.input_device_scan_type
 
-        out["scan_type"] = capo_medialive.types.input_device_scan_type.deserialize_json(
-            data["scanType"]
+        out["scan_type"] = (
+            capo_medialive.types.input_device_scan_type._deserialize_json(
+                data["scanType"]
+            )
         )
     if data.get("width") is not None:
         out["width"] = data["width"]
@@ -102,14 +104,14 @@ def deserialize_json(data: dict) -> InputDeviceUhdSettings:
     if data.get("codec") is not None:
         import capo_medialive.types.input_device_codec
 
-        out["codec"] = capo_medialive.types.input_device_codec.deserialize_json(
+        out["codec"] = capo_medialive.types.input_device_codec._deserialize_json(
             data["codec"]
         )
     if data.get("mediaconnectSettings") is not None:
         import capo_medialive.types.input_device_media_connect_settings
 
         out["mediaconnect_settings"] = (
-            capo_medialive.types.input_device_media_connect_settings.deserialize_json(
+            capo_medialive.types.input_device_media_connect_settings._deserialize_json(
                 data["mediaconnectSettings"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> InputDeviceUhdSettings:
         import capo_medialive.types.__list_of_input_device_uhd_audio_channel_pair_config
 
         out["audio_channel_pairs"] = (
-            capo_medialive.types.__list_of_input_device_uhd_audio_channel_pair_config.deserialize_json(
+            capo_medialive.types.__list_of_input_device_uhd_audio_channel_pair_config._deserialize_json(
                 data["audioChannelPairs"]
             )
         )

@@ -14,24 +14,24 @@ class CreateLocationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLocationOutput:
     out: CreateLocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         import capo_gamelift.types.location_model
 
-        out["location"] = capo_gamelift.types.location_model.deserialize_aws_json_1_1(
+        out["location"] = capo_gamelift.types.location_model._deserialize_aws_json_1_1(
             data["Location"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLocationOutput:
+def _deserialize_cbor(data: dict) -> CreateLocationOutput:
     out: CreateLocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         import capo_gamelift.types.location_model
 
-        out["location"] = capo_gamelift.types.location_model.deserialize_cbor(
+        out["location"] = capo_gamelift.types.location_model._deserialize_cbor(
             data["Location"]
         )
     return out

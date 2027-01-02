@@ -47,7 +47,7 @@ class GetReservationPurchaseRecommendationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -55,14 +55,14 @@ def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "account_scope" in value:
         import capo_cost_explorer.types.account_scope
 
         out["AccountScope"] = (
-            capo_cost_explorer.types.account_scope.serialize_aws_json_1_1(
+            capo_cost_explorer.types.account_scope._serialize_aws_json_1_1(
                 value["account_scope"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -
         import capo_cost_explorer.types.lookback_period_in_days
 
         out["LookbackPeriodInDays"] = (
-            capo_cost_explorer.types.lookback_period_in_days.serialize_aws_json_1_1(
+            capo_cost_explorer.types.lookback_period_in_days._serialize_aws_json_1_1(
                 value["lookback_period_in_days"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -
         import capo_cost_explorer.types.term_in_years
 
         out["TermInYears"] = (
-            capo_cost_explorer.types.term_in_years.serialize_aws_json_1_1(
+            capo_cost_explorer.types.term_in_years._serialize_aws_json_1_1(
                 value["term_in_years"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -
         import capo_cost_explorer.types.payment_option
 
         out["PaymentOption"] = (
-            capo_cost_explorer.types.payment_option.serialize_aws_json_1_1(
+            capo_cost_explorer.types.payment_option._serialize_aws_json_1_1(
                 value["payment_option"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationRequest) -
         import capo_cost_explorer.types.service_specification
 
         out["ServiceSpecification"] = (
-            capo_cost_explorer.types.service_specification.serialize_aws_json_1_1(
+            capo_cost_explorer.types.service_specification._serialize_aws_json_1_1(
                 value["service_specification"]
             )
         )

@@ -16,7 +16,7 @@ class DescribeNotebookInstanceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeNotebookInstanceInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeNotebookInstanceInput) -> dict:
     out: dict = {}
     if "notebook_instance_name" in value:
         out["NotebookInstanceName"] = value["notebook_instance_name"]

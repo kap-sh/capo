@@ -49,7 +49,7 @@ class Model(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Model:
+def _deserialize_aws_json_1_1(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
         import capo_sagemaker.types.container_definition
 
         out["primary_container"] = (
-            capo_sagemaker.types.container_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_definition._deserialize_aws_json_1_1(
                 data["PrimaryContainer"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
         import capo_sagemaker.types.container_definition_list
 
         out["containers"] = (
-            capo_sagemaker.types.container_definition_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_definition_list._deserialize_aws_json_1_1(
                 data["Containers"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
         import capo_sagemaker.types.inference_execution_config
 
         out["inference_execution_config"] = (
-            capo_sagemaker.types.inference_execution_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_execution_config._deserialize_aws_json_1_1(
                 data["InferenceExecutionConfig"]
             )
         )
@@ -82,13 +82,13 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ModelArn") is not None:
@@ -98,14 +98,14 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("DeploymentRecommendation") is not None:
         import capo_sagemaker.types.deployment_recommendation
 
         out["deployment_recommendation"] = (
-            capo_sagemaker.types.deployment_recommendation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_recommendation._deserialize_aws_json_1_1(
                 data["DeploymentRecommendation"]
             )
         )

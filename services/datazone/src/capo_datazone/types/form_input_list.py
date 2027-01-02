@@ -9,10 +9,10 @@ FormInputList: TypeAlias = list["capo_datazone.types.form_input.FormInput"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputList) -> list:
+def _serialize_json(value: FormInputList) -> list:
     import capo_datazone.types.form_input
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.form_input.serialize_json(item))
+        out.append(capo_datazone.types.form_input._serialize_json(item))
     return out

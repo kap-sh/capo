@@ -16,13 +16,13 @@ class GetAgentActionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentActionGroupResponse:
+def _deserialize_json(data: dict) -> GetAgentActionGroupResponse:
     out: GetAgentActionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentActionGroup") is not None:
         import capo_bedrock_agent.types.agent_action_group
 
         out["agent_action_group"] = (
-            capo_bedrock_agent.types.agent_action_group.deserialize_json(
+            capo_bedrock_agent.types.agent_action_group._deserialize_json(
                 data["agentActionGroup"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> GetAgentActionGroupResponse:
     return out
 
 
-def redact_sensitive(value: GetAgentActionGroupResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentActionGroupResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_action_group" in value:
         import capo_bedrock_agent.types.agent_action_group
 
         out["agent_action_group"] = (
-            capo_bedrock_agent.types.agent_action_group.redact_sensitive(
+            capo_bedrock_agent.types.agent_action_group._redact_sensitive(
                 value["agent_action_group"]
             )
         )

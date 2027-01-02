@@ -19,20 +19,20 @@ class CascadingControlSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CascadingControlSource) -> dict:
+def _serialize_json(value: CascadingControlSource) -> dict:
     out: dict = {}
     if "source_sheet_control_id" in value:
         out["SourceSheetControlId"] = value["source_sheet_control_id"]
     if "column_to_match" in value:
         import capo_quicksight.types.column_identifier
 
-        out["ColumnToMatch"] = capo_quicksight.types.column_identifier.serialize_json(
+        out["ColumnToMatch"] = capo_quicksight.types.column_identifier._serialize_json(
             value["column_to_match"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CascadingControlSource:
+def _deserialize_json(data: dict) -> CascadingControlSource:
     out: CascadingControlSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceSheetControlId") is not None:
         out["source_sheet_control_id"] = data["SourceSheetControlId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CascadingControlSource:
         import capo_quicksight.types.column_identifier
 
         out["column_to_match"] = (
-            capo_quicksight.types.column_identifier.deserialize_json(
+            capo_quicksight.types.column_identifier._deserialize_json(
                 data["ColumnToMatch"]
             )
         )

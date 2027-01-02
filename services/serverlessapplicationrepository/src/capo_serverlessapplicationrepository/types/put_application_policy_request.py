@@ -19,13 +19,13 @@ class PutApplicationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutApplicationPolicyRequest) -> dict:
+def _serialize_json(value: PutApplicationPolicyRequest) -> dict:
     out: dict = {}
     if "statements" in value:
         import capo_serverlessapplicationrepository.types.__list_of_application_policy_statement
 
         out["statements"] = (
-            capo_serverlessapplicationrepository.types.__list_of_application_policy_statement.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_application_policy_statement._serialize_json(
                 value["statements"]
             )
         )

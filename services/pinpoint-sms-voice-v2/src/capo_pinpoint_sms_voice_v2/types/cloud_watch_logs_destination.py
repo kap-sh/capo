@@ -17,14 +17,14 @@ class CloudWatchLogsDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CloudWatchLogsDestination) -> dict:
+def _serialize_aws_json_1_0(value: CloudWatchLogsDestination) -> dict:
     out: dict = {}
     out["IamRoleArn"] = value["iam_role_arn"]
     out["LogGroupArn"] = value["log_group_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CloudWatchLogsDestination:
+def _deserialize_aws_json_1_0(data: dict) -> CloudWatchLogsDestination:
     out: CloudWatchLogsDestination = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:
         out["iam_role_arn"] = data["IamRoleArn"]

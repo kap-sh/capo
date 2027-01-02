@@ -20,7 +20,7 @@ class ResourceGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceGroup:
     out: ResourceGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -29,15 +29,17 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceGroup:
     if data.get("tags") is not None:
         import capo_inspector.types.resource_group_tags
 
-        out["tags"] = capo_inspector.types.resource_group_tags.deserialize_aws_json_1_1(
-            data["tags"]
+        out["tags"] = (
+            capo_inspector.types.resource_group_tags._deserialize_aws_json_1_1(
+                data["tags"]
+            )
         )
     else:
         out["tags"] = []
     if data.get("createdAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["created_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     else:

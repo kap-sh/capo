@@ -11,12 +11,12 @@ InstanceProperties: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceProperties:
+def _deserialize_json(data: list) -> InstanceProperties:
     import capo_rolesanywhere.types.instance_property
 
     out: InstanceProperties = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rolesanywhere.types.instance_property.deserialize_json(item))
+        out.append(capo_rolesanywhere.types.instance_property._deserialize_json(item))
     return out

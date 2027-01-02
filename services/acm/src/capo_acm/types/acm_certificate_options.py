@@ -19,19 +19,19 @@ class AcmCertificateOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmCertificateOptions) -> dict:
+def _serialize_aws_json_1_1(value: AcmCertificateOptions) -> dict:
     out: dict = {}
     if "export" in value:
         import capo_acm.types.acm_certificate_export
 
-        out["Export"] = capo_acm.types.acm_certificate_export.serialize_aws_json_1_1(
+        out["Export"] = capo_acm.types.acm_certificate_export._serialize_aws_json_1_1(
             value["export"]
         )
     if "validation_method" in value:
         import capo_acm.types.acm_validation_method
 
         out["ValidationMethod"] = (
-            capo_acm.types.acm_validation_method.serialize_aws_json_1_1(
+            capo_acm.types.acm_validation_method._serialize_aws_json_1_1(
                 value["validation_method"]
             )
         )

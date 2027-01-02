@@ -17,7 +17,7 @@ class GetMailboxDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMailboxDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMailboxDetailsRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]

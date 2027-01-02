@@ -14,21 +14,21 @@ class DescribeFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFilterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFilterResponse:
     out: DescribeFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("filter") is not None:
         import capo_personalize.types.filter
 
-        out["filter"] = capo_personalize.types.filter.deserialize_aws_json_1_1(
+        out["filter"] = capo_personalize.types.filter._deserialize_aws_json_1_1(
             data["filter"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeFilterResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFilterResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         import capo_personalize.types.filter
 
-        out["filter"] = capo_personalize.types.filter.redact_sensitive(value["filter"])
+        out["filter"] = capo_personalize.types.filter._redact_sensitive(value["filter"])
     return out

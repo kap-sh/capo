@@ -21,12 +21,12 @@ class InvalidNodeException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvalidNodeException_:
+def _deserialize_aws_json_1_0(data: dict) -> InvalidNodeException_:
     out: InvalidNodeException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidNodes") is not None:
         import capo_iotfleetwise.types.nodes
 
-        out["invalid_nodes"] = capo_iotfleetwise.types.nodes.deserialize_aws_json_1_0(
+        out["invalid_nodes"] = capo_iotfleetwise.types.nodes._deserialize_aws_json_1_0(
             data["invalidNodes"]
         )
     if data.get("reason") is not None:
@@ -59,7 +59,7 @@ class InvalidNodeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidNodeException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

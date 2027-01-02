@@ -13,7 +13,7 @@ PlayerDataMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: PlayerDataMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: PlayerDataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
@@ -21,12 +21,12 @@ def serialize_aws_json_1_1(input_to_serialize: PlayerDataMap) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: PlayerDataMap) -> dict:
+def _serialize_cbor(input_to_serialize: PlayerDataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def redact_sensitive(value: PlayerDataMap) -> dict[str, Any]:
+def _redact_sensitive(value: PlayerDataMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

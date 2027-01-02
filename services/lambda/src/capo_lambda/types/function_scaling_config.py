@@ -20,7 +20,7 @@ class FunctionScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionScalingConfig) -> dict:
+def _serialize_json(value: FunctionScalingConfig) -> dict:
     out: dict = {}
     if "min_execution_environments" in value:
         out["MinExecutionEnvironments"] = value["min_execution_environments"]
@@ -29,7 +29,7 @@ def serialize_json(value: FunctionScalingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionScalingConfig:
+def _deserialize_json(data: dict) -> FunctionScalingConfig:
     out: FunctionScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("MinExecutionEnvironments") is not None:
         out["min_execution_environments"] = data["MinExecutionEnvironments"]

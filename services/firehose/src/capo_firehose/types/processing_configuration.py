@@ -17,27 +17,29 @@ class ProcessingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     if "processors" in value:
         import capo_firehose.types.processor_list
 
-        out["Processors"] = capo_firehose.types.processor_list.serialize_aws_json_1_1(
+        out["Processors"] = capo_firehose.types.processor_list._serialize_aws_json_1_1(
             value["processors"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingConfiguration:
     out: ProcessingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("Processors") is not None:
         import capo_firehose.types.processor_list
 
-        out["processors"] = capo_firehose.types.processor_list.deserialize_aws_json_1_1(
-            data["Processors"]
+        out["processors"] = (
+            capo_firehose.types.processor_list._deserialize_aws_json_1_1(
+                data["Processors"]
+            )
         )
     return out

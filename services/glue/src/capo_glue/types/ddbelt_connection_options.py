@@ -38,12 +38,12 @@ class DDBELTConnectionOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DDBELTConnectionOptions) -> dict:
+def _serialize_aws_json_1_1(value: DDBELTConnectionOptions) -> dict:
     out: dict = {}
     if "dynamodb_export" in value:
         import capo_glue.types.ddb_export_type
 
-        out["DynamodbExport"] = capo_glue.types.ddb_export_type.serialize_aws_json_1_1(
+        out["DynamodbExport"] = capo_glue.types.ddb_export_type._serialize_aws_json_1_1(
             value["dynamodb_export"]
         )
     out["DynamodbUnnestDDBJson"] = value.get("dynamodb_unnest_ddb_json", False)
@@ -59,13 +59,13 @@ def serialize_aws_json_1_1(value: DDBELTConnectionOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DDBELTConnectionOptions:
+def _deserialize_aws_json_1_1(data: dict) -> DDBELTConnectionOptions:
     out: DDBELTConnectionOptions = {}  # type: ignore[typeddict-item]
     if data.get("DynamodbExport") is not None:
         import capo_glue.types.ddb_export_type
 
         out["dynamodb_export"] = (
-            capo_glue.types.ddb_export_type.deserialize_aws_json_1_1(
+            capo_glue.types.ddb_export_type._deserialize_aws_json_1_1(
                 data["DynamodbExport"]
             )
         )

@@ -20,35 +20,35 @@ class TsvVersionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TsvVersionOptions) -> dict:
+def _serialize_json(value: TsvVersionOptions) -> dict:
     out: dict = {}
     if "annotation_type" in value:
         out["annotationType"] = value["annotation_type"]
     if "format_to_header" in value:
         import capo_omics.types.format_to_header
 
-        out["formatToHeader"] = capo_omics.types.format_to_header.serialize_json(
+        out["formatToHeader"] = capo_omics.types.format_to_header._serialize_json(
             value["format_to_header"]
         )
     if "schema" in value:
         import capo_omics.types.schema
 
-        out["schema"] = capo_omics.types.schema.serialize_json(value["schema"])
+        out["schema"] = capo_omics.types.schema._serialize_json(value["schema"])
     return out
 
 
-def deserialize_json(data: dict) -> TsvVersionOptions:
+def _deserialize_json(data: dict) -> TsvVersionOptions:
     out: TsvVersionOptions = {}  # type: ignore[typeddict-item]
     if data.get("annotationType") is not None:
         out["annotation_type"] = data["annotationType"]
     if data.get("formatToHeader") is not None:
         import capo_omics.types.format_to_header
 
-        out["format_to_header"] = capo_omics.types.format_to_header.deserialize_json(
+        out["format_to_header"] = capo_omics.types.format_to_header._deserialize_json(
             data["formatToHeader"]
         )
     if data.get("schema") is not None:
         import capo_omics.types.schema
 
-        out["schema"] = capo_omics.types.schema.deserialize_json(data["schema"])
+        out["schema"] = capo_omics.types.schema._deserialize_json(data["schema"])
     return out

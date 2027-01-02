@@ -26,7 +26,7 @@ class GitHubDocumentCrawlProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitHubDocumentCrawlProperties) -> dict:
+def _serialize_aws_json_1_1(value: GitHubDocumentCrawlProperties) -> dict:
     out: dict = {}
     out["CrawlRepositoryDocuments"] = value.get("crawl_repository_documents", False)
     out["CrawlIssue"] = value.get("crawl_issue", False)
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: GitHubDocumentCrawlProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitHubDocumentCrawlProperties:
+def _deserialize_aws_json_1_1(data: dict) -> GitHubDocumentCrawlProperties:
     out: GitHubDocumentCrawlProperties = {}  # type: ignore[typeddict-item]
     if data.get("CrawlRepositoryDocuments") is not None:
         out["crawl_repository_documents"] = data["CrawlRepositoryDocuments"]

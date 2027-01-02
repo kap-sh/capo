@@ -29,12 +29,12 @@ class ListPriceListsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPriceListsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPriceListsRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     import capo_pricing.types.effective_date
 
-    out["EffectiveDate"] = capo_pricing.types.effective_date.serialize_aws_json_1_1(
+    out["EffectiveDate"] = capo_pricing.types.effective_date._serialize_aws_json_1_1(
         value["effective_date"]
     )
     if "region_code" in value:

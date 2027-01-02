@@ -16,26 +16,26 @@ class AwsGuardDutyDetectorDataSourcesKubernetesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorDataSourcesKubernetesDetails) -> dict:
+def _serialize_json(value: AwsGuardDutyDetectorDataSourcesKubernetesDetails) -> dict:
     out: dict = {}
     if "audit_logs" in value:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details
 
         out["AuditLogs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details._serialize_json(
                 value["audit_logs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesKubernetesDetails:
+def _deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesKubernetesDetails:
     out: AwsGuardDutyDetectorDataSourcesKubernetesDetails = {}  # type: ignore[typeddict-item]
     if data.get("AuditLogs") is not None:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details
 
         out["audit_logs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_audit_logs_details._deserialize_json(
                 data["AuditLogs"]
             )
         )

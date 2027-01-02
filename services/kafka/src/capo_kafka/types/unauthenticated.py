@@ -14,14 +14,14 @@ class Unauthenticated(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Unauthenticated) -> dict:
+def _serialize_json(value: Unauthenticated) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> Unauthenticated:
+def _deserialize_json(data: dict) -> Unauthenticated:
     out: Unauthenticated = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

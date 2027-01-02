@@ -17,12 +17,12 @@ class LambdaEventSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEventSource) -> dict:
+def _serialize_json(value: LambdaEventSource) -> dict:
     out: dict = {}
     out["topic"] = value["topic"]
     import capo_greengrassv2.types.lambda_event_source_type
 
-    out["type"] = capo_greengrassv2.types.lambda_event_source_type.serialize_json(
+    out["type"] = capo_greengrassv2.types.lambda_event_source_type._serialize_json(
         value["type"]
     )
     return out

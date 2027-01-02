@@ -9,5 +9,5 @@ TagKeys: TypeAlias = list["capo_mwaa_serverless.types.tag_key.TagKey"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagKeys) -> list:
+def _serialize_aws_json_1_0(value: TagKeys) -> list:
     return list(value)

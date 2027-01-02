@@ -11,7 +11,7 @@ TrustCenterSourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrustCenterSourceSummaryList:
+def _deserialize_json(data: list) -> TrustCenterSourceSummaryList:
     import capo_marketplace_discovery.types.trust_center_source_summary
 
     out: TrustCenterSourceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TrustCenterSourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.trust_center_source_summary.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_source_summary._deserialize_json(
                 item
             )
         )

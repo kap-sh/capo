@@ -17,10 +17,10 @@ class UpdateRuleMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRuleMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRuleMetadataRequest) -> dict:
     out: dict = {}
     import capo_frauddetector.types.rule
 
-    out["rule"] = capo_frauddetector.types.rule.serialize_aws_json_1_1(value["rule"])
+    out["rule"] = capo_frauddetector.types.rule._serialize_aws_json_1_1(value["rule"])
     out["description"] = value["description"]
     return out

@@ -25,7 +25,7 @@ class StartProfileUpdateTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartProfileUpdateTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartProfileUpdateTaskRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: StartProfileUpdateTaskRequest) -> dict:
     import capo_partnercentral_account.types.task_details
 
     out["TaskDetails"] = (
-        capo_partnercentral_account.types.task_details.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.task_details._serialize_aws_json_1_0(
             value["task_details"]
         )
     )

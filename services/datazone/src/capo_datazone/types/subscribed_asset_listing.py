@@ -34,7 +34,7 @@ class SubscribedAssetListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedAssetListing:
+def _deserialize_json(data: dict) -> SubscribedAssetListing:
     out: SubscribedAssetListing = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -48,32 +48,32 @@ def deserialize_json(data: dict) -> SubscribedAssetListing:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.deserialize_json(
+            capo_datazone.types.detailed_glossary_terms._deserialize_json(
                 data["glossaryTerms"]
             )
         )
     if data.get("assetScope") is not None:
         import capo_datazone.types.asset_scope
 
-        out["asset_scope"] = capo_datazone.types.asset_scope.deserialize_json(
+        out["asset_scope"] = capo_datazone.types.asset_scope._deserialize_json(
             data["assetScope"]
         )
     if data.get("permissions") is not None:
         import capo_datazone.types.permissions
 
-        out["permissions"] = capo_datazone.types.permissions.deserialize_json(
+        out["permissions"] = capo_datazone.types.permissions._deserialize_json(
             data["permissions"]
         )
     return out
 
 
-def redact_sensitive(value: SubscribedAssetListing) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedAssetListing) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glossary_terms" in value:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.redact_sensitive(
+            capo_datazone.types.detailed_glossary_terms._redact_sensitive(
                 value["glossary_terms"]
             )
         )

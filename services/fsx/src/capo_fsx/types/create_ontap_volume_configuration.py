@@ -65,14 +65,14 @@ class CreateOntapVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOntapVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateOntapVolumeConfiguration) -> dict:
     out: dict = {}
     if "junction_path" in value:
         out["JunctionPath"] = value["junction_path"]
     if "security_style" in value:
         import capo_fsx.types.security_style
 
-        out["SecurityStyle"] = capo_fsx.types.security_style.serialize_aws_json_1_1(
+        out["SecurityStyle"] = capo_fsx.types.security_style._serialize_aws_json_1_1(
             value["security_style"]
         )
     if "size_in_megabytes" in value:
@@ -84,14 +84,14 @@ def serialize_aws_json_1_1(value: CreateOntapVolumeConfiguration) -> dict:
     if "tiering_policy" in value:
         import capo_fsx.types.tiering_policy
 
-        out["TieringPolicy"] = capo_fsx.types.tiering_policy.serialize_aws_json_1_1(
+        out["TieringPolicy"] = capo_fsx.types.tiering_policy._serialize_aws_json_1_1(
             value["tiering_policy"]
         )
     if "ontap_volume_type" in value:
         import capo_fsx.types.input_ontap_volume_type
 
         out["OntapVolumeType"] = (
-            capo_fsx.types.input_ontap_volume_type.serialize_aws_json_1_1(
+            capo_fsx.types.input_ontap_volume_type._serialize_aws_json_1_1(
                 value["ontap_volume_type"]
             )
         )
@@ -103,21 +103,21 @@ def serialize_aws_json_1_1(value: CreateOntapVolumeConfiguration) -> dict:
         import capo_fsx.types.create_snaplock_configuration
 
         out["SnaplockConfiguration"] = (
-            capo_fsx.types.create_snaplock_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_snaplock_configuration._serialize_aws_json_1_1(
                 value["snaplock_configuration"]
             )
         )
     if "volume_style" in value:
         import capo_fsx.types.volume_style
 
-        out["VolumeStyle"] = capo_fsx.types.volume_style.serialize_aws_json_1_1(
+        out["VolumeStyle"] = capo_fsx.types.volume_style._serialize_aws_json_1_1(
             value["volume_style"]
         )
     if "aggregate_configuration" in value:
         import capo_fsx.types.create_aggregate_configuration
 
         out["AggregateConfiguration"] = (
-            capo_fsx.types.create_aggregate_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_aggregate_configuration._serialize_aws_json_1_1(
                 value["aggregate_configuration"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_1(value: CreateOntapVolumeConfiguration) -> dict:
         import capo_fsx.types.create_clone_configuration
 
         out["CloneConfiguration"] = (
-            capo_fsx.types.create_clone_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_clone_configuration._serialize_aws_json_1_1(
                 value["clone_configuration"]
             )
         )

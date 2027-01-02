@@ -11,7 +11,7 @@ RegexMatchSetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegexMatchSetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> RegexMatchSetSummaries:
     import capo_waf_regional.types.regex_match_set_summary
 
     out: RegexMatchSetSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RegexMatchSetSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.regex_match_set_summary.deserialize_aws_json_1_1(
+            capo_waf_regional.types.regex_match_set_summary._deserialize_aws_json_1_1(
                 item
             )
         )

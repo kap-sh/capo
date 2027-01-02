@@ -24,7 +24,7 @@ class CoverageEc2InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageEc2InstanceDetails:
+def _deserialize_json(data: dict) -> CoverageEc2InstanceDetails:
     out: CoverageEc2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> CoverageEc2InstanceDetails:
     if data.get("agentDetails") is not None:
         import capo_guardduty.types.agent_details
 
-        out["agent_details"] = capo_guardduty.types.agent_details.deserialize_json(
+        out["agent_details"] = capo_guardduty.types.agent_details._deserialize_json(
             data["agentDetails"]
         )
     if data.get("managementType") is not None:
         import capo_guardduty.types.management_type
 
-        out["management_type"] = capo_guardduty.types.management_type.deserialize_json(
+        out["management_type"] = capo_guardduty.types.management_type._deserialize_json(
             data["managementType"]
         )
     return out

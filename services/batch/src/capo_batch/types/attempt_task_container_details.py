@@ -26,7 +26,7 @@ class AttemptTaskContainerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttemptTaskContainerDetails:
+def _deserialize_json(data: dict) -> AttemptTaskContainerDetails:
     out: AttemptTaskContainerDetails = {}  # type: ignore[typeddict-item]
     if data.get("exitCode") is not None:
         out["exit_code"] = data["exitCode"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AttemptTaskContainerDetails:
         import capo_batch.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_batch.types.network_interface_list.deserialize_json(
+            capo_batch.types.network_interface_list._deserialize_json(
                 data["networkInterfaces"]
             )
         )

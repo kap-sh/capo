@@ -16,7 +16,7 @@ class DeleteEvaluationResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEvaluationResultsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEvaluationResultsRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     return out

@@ -39,7 +39,7 @@ class ListSolFunctionPackageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
+def _deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
     out: ListSolFunctionPackageInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
     if data.get("onboardingState") is not None:
         import capo_tnb.types.onboarding_state
 
-        out["onboarding_state"] = capo_tnb.types.onboarding_state.deserialize_json(
+        out["onboarding_state"] = capo_tnb.types.onboarding_state._deserialize_json(
             data["onboardingState"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
     if data.get("operationalState") is not None:
         import capo_tnb.types.operational_state
 
-        out["operational_state"] = capo_tnb.types.operational_state.deserialize_json(
+        out["operational_state"] = capo_tnb.types.operational_state._deserialize_json(
             data["operationalState"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
     if data.get("usageState") is not None:
         import capo_tnb.types.usage_state
 
-        out["usage_state"] = capo_tnb.types.usage_state.deserialize_json(
+        out["usage_state"] = capo_tnb.types.usage_state._deserialize_json(
             data["usageState"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ListSolFunctionPackageInfo:
         import capo_tnb.types.list_sol_function_package_metadata
 
         out["metadata"] = (
-            capo_tnb.types.list_sol_function_package_metadata.deserialize_json(
+            capo_tnb.types.list_sol_function_package_metadata._deserialize_json(
                 data["metadata"]
             )
         )

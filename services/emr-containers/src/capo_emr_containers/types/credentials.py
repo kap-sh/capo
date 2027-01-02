@@ -19,7 +19,7 @@ Credentials: TypeAlias = CredentialsTokenMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Credentials:
+def _deserialize_json(data: dict) -> Credentials:
     if data.get("token") is not None:
         return {"token": data["token"]}
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> Credentials:
         raise DeserializationError("Credentials: no recognized variant key")
 
 
-def redact_sensitive(value: Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

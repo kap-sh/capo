@@ -44,7 +44,7 @@ class CreateAgentRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAgentRuntimeResponse:
+def _deserialize_json(data: dict) -> CreateAgentRuntimeResponse:
     out: CreateAgentRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:
         out["agent_runtime_arn"] = data["agentRuntimeArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.workload_identity_details
 
         out["workload_identity_details"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_details.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_details._deserialize_json(
                 data["workloadIdentityDetails"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeResponse:
         import capo_bedrock_agentcore_control.types.agent_runtime_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_status._deserialize_json(
                 data["status"]
             )
         )

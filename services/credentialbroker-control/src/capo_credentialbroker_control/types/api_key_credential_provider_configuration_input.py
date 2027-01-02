@@ -16,20 +16,20 @@ class ApiKeyCredentialProviderConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyCredentialProviderConfigurationInput) -> dict:
+def _serialize_json(value: ApiKeyCredentialProviderConfigurationInput) -> dict:
     out: dict = {}
     if "api_key_secret_input" in value:
         import capo_credentialbroker_control.types.api_key_secret_input
 
         out["apiKeySecretInput"] = (
-            capo_credentialbroker_control.types.api_key_secret_input.serialize_json(
+            capo_credentialbroker_control.types.api_key_secret_input._serialize_json(
                 value["api_key_secret_input"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ApiKeyCredentialProviderConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_credentialbroker_control.types.api_key_secret_input
 
         out["api_key_secret_input"] = (
-            capo_credentialbroker_control.types.api_key_secret_input.redact_sensitive(
+            capo_credentialbroker_control.types.api_key_secret_input._redact_sensitive(
                 value["api_key_secret_input"]
             )
         )

@@ -26,13 +26,13 @@ class UpdateGlobalSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
+def _serialize_json(value: UpdateGlobalSettingsInput) -> dict:
     out: dict = {}
     if "organization_sharing_status" in value:
         import capo_wellarchitected.types.organization_sharing_status
 
         out["OrganizationSharingStatus"] = (
-            capo_wellarchitected.types.organization_sharing_status.serialize_json(
+            capo_wellarchitected.types.organization_sharing_status._serialize_json(
                 value["organization_sharing_status"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
         import capo_wellarchitected.types.discovery_integration_status
 
         out["DiscoveryIntegrationStatus"] = (
-            capo_wellarchitected.types.discovery_integration_status.serialize_json(
+            capo_wellarchitected.types.discovery_integration_status._serialize_json(
                 value["discovery_integration_status"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
         import capo_wellarchitected.types.account_jira_configuration_input
 
         out["JiraConfiguration"] = (
-            capo_wellarchitected.types.account_jira_configuration_input.serialize_json(
+            capo_wellarchitected.types.account_jira_configuration_input._serialize_json(
                 value["jira_configuration"]
             )
         )

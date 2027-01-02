@@ -26,13 +26,13 @@ class TargetDomainVerificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetDomainVerificationDetails:
+def _deserialize_json(data: dict) -> TargetDomainVerificationDetails:
     out: TargetDomainVerificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:
         import capo_continuum.types.domain_verification_method
 
         out["method"] = (
-            capo_continuum.types.domain_verification_method.deserialize_json(
+            capo_continuum.types.domain_verification_method._deserialize_json(
                 data["method"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> TargetDomainVerificationDetails:
         import capo_continuum.types.target_domain_dns_verification
 
         out["dns_txt"] = (
-            capo_continuum.types.target_domain_dns_verification.deserialize_json(
+            capo_continuum.types.target_domain_dns_verification._deserialize_json(
                 data["dnsTxt"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TargetDomainVerificationDetails:
         import capo_continuum.types.target_domain_http_verification
 
         out["http_route"] = (
-            capo_continuum.types.target_domain_http_verification.deserialize_json(
+            capo_continuum.types.target_domain_http_verification._deserialize_json(
                 data["httpRoute"]
             )
         )

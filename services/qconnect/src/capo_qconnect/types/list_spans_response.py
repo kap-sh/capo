@@ -17,12 +17,12 @@ class ListSpansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSpansResponse:
+def _deserialize_json(data: dict) -> ListSpansResponse:
     out: ListSpansResponse = {}  # type: ignore[typeddict-item]
     if data.get("spans") is not None:
         import capo_qconnect.types.span_list
 
-        out["spans"] = capo_qconnect.types.span_list.deserialize_json(data["spans"])
+        out["spans"] = capo_qconnect.types.span_list._deserialize_json(data["spans"])
     else:
         out["spans"] = []
     if data.get("nextToken") is not None:
@@ -30,10 +30,10 @@ def deserialize_json(data: dict) -> ListSpansResponse:
     return out
 
 
-def redact_sensitive(value: ListSpansResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSpansResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spans" in value:
         import capo_qconnect.types.span_list
 
-        out["spans"] = capo_qconnect.types.span_list.redact_sensitive(value["spans"])
+        out["spans"] = capo_qconnect.types.span_list._redact_sensitive(value["spans"])
     return out

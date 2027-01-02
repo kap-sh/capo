@@ -17,31 +17,31 @@ class AccessScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessScope) -> dict:
+def _serialize_json(value: AccessScope) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_eks.types.access_scope_type
 
-        out["type"] = capo_eks.types.access_scope_type.serialize_json(value["type"])
+        out["type"] = capo_eks.types.access_scope_type._serialize_json(value["type"])
     if "namespaces" in value:
         import capo_eks.types.string_list
 
-        out["namespaces"] = capo_eks.types.string_list.serialize_json(
+        out["namespaces"] = capo_eks.types.string_list._serialize_json(
             value["namespaces"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AccessScope:
+def _deserialize_json(data: dict) -> AccessScope:
     out: AccessScope = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_eks.types.access_scope_type
 
-        out["type"] = capo_eks.types.access_scope_type.deserialize_json(data["type"])
+        out["type"] = capo_eks.types.access_scope_type._deserialize_json(data["type"])
     if data.get("namespaces") is not None:
         import capo_eks.types.string_list
 
-        out["namespaces"] = capo_eks.types.string_list.deserialize_json(
+        out["namespaces"] = capo_eks.types.string_list._deserialize_json(
             data["namespaces"]
         )
     return out

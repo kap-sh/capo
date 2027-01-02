@@ -17,38 +17,38 @@ class AsPathSegment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AsPathSegment:
+def _deserialize_aws_json_1_1(data: dict) -> AsPathSegment:
     out: AsPathSegment = {}  # type: ignore[typeddict-item]
     if data.get("pathType") is not None:
         import capo_direct_connect.types.as_path_type
 
         out["path_type"] = (
-            capo_direct_connect.types.as_path_type.deserialize_aws_json_1_1(
+            capo_direct_connect.types.as_path_type._deserialize_aws_json_1_1(
                 data["pathType"]
             )
         )
     if data.get("path") is not None:
         import capo_direct_connect.types.as_path_list
 
-        out["path"] = capo_direct_connect.types.as_path_list.deserialize_aws_json_1_1(
+        out["path"] = capo_direct_connect.types.as_path_list._deserialize_aws_json_1_1(
             data["path"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AsPathSegment:
+def _deserialize_cbor(data: dict) -> AsPathSegment:
     out: AsPathSegment = {}  # type: ignore[typeddict-item]
     if data.get("pathType") is not None:
         import capo_direct_connect.types.as_path_type
 
-        out["path_type"] = capo_direct_connect.types.as_path_type.deserialize_cbor(
+        out["path_type"] = capo_direct_connect.types.as_path_type._deserialize_cbor(
             data["pathType"]
         )
     if data.get("path") is not None:
         import capo_direct_connect.types.as_path_list
 
-        out["path"] = capo_direct_connect.types.as_path_list.deserialize_cbor(
+        out["path"] = capo_direct_connect.types.as_path_list._deserialize_cbor(
             data["path"]
         )
     return out

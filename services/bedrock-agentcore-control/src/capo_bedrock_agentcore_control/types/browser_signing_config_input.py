@@ -9,7 +9,7 @@ class BrowserSigningConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSigningConfigInput) -> dict:
+def _serialize_json(value: BrowserSigningConfigInput) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out

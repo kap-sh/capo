@@ -22,7 +22,7 @@ class GetCallerIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetCallerIdentityResponse:
+def _deserialize_query(el: Element) -> GetCallerIdentityResponse:
     out: GetCallerIdentityResponse = {}  # type: ignore[typeddict-item]
     child_user_id = el.find("UserId")
     if child_user_id is not None:

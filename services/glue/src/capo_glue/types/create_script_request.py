@@ -20,24 +20,24 @@ class CreateScriptRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateScriptRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateScriptRequest) -> dict:
     out: dict = {}
     if "dag_nodes" in value:
         import capo_glue.types.dag_nodes
 
-        out["DagNodes"] = capo_glue.types.dag_nodes.serialize_aws_json_1_1(
+        out["DagNodes"] = capo_glue.types.dag_nodes._serialize_aws_json_1_1(
             value["dag_nodes"]
         )
     if "dag_edges" in value:
         import capo_glue.types.dag_edges
 
-        out["DagEdges"] = capo_glue.types.dag_edges.serialize_aws_json_1_1(
+        out["DagEdges"] = capo_glue.types.dag_edges._serialize_aws_json_1_1(
             value["dag_edges"]
         )
     if "language" in value:
         import capo_glue.types.language
 
-        out["Language"] = capo_glue.types.language.serialize_aws_json_1_1(
+        out["Language"] = capo_glue.types.language._serialize_aws_json_1_1(
             value["language"]
         )
     return out

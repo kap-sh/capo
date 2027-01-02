@@ -12,5 +12,5 @@ ComputationModelState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ComputationModelState:
+def _deserialize_json(data: str) -> ComputationModelState:
     return cast(ComputationModelState, data)

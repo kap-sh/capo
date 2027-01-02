@@ -28,19 +28,19 @@ class ListNodesSummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNodesSummaryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListNodesSummaryRequest) -> dict:
     out: dict = {}
     if "sync_name" in value:
         out["SyncName"] = value["sync_name"]
     if "filters" in value:
         import capo_ssm.types.node_filter_list
 
-        out["Filters"] = capo_ssm.types.node_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.node_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     import capo_ssm.types.node_aggregator_list
 
-    out["Aggregators"] = capo_ssm.types.node_aggregator_list.serialize_aws_json_1_1(
+    out["Aggregators"] = capo_ssm.types.node_aggregator_list._serialize_aws_json_1_1(
         value["aggregators"]
     )
     if "next_token" in value:

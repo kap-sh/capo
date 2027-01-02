@@ -41,7 +41,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetCallerIdentityResult")
     out: capo_sts.types.get_caller_identity_response.GetCallerIdentityResponse = (
-        capo_sts.types.get_caller_identity_response.deserialize_query(
+        capo_sts.types.get_caller_identity_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetCallerIdentityResult")
     out: capo_sts.types.get_caller_identity_response.GetCallerIdentityResponse = (
-        capo_sts.types.get_caller_identity_response.deserialize_query(
+        capo_sts.types.get_caller_identity_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetCallerIdentity"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_caller_identity_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_caller_identity_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

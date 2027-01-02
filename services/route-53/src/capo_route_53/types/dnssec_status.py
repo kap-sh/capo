@@ -21,7 +21,7 @@ class DNSSECStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DNSSECStatus:
+def _deserialize_xml(el: Element) -> DNSSECStatus:
     out: DNSSECStatus = {}  # type: ignore[typeddict-item]
     child_serve_signature = el.find("ServeSignature")
     if child_serve_signature is not None:

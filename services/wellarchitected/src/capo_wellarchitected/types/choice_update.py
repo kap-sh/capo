@@ -20,18 +20,18 @@ class ChoiceUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceUpdate) -> dict:
+def _serialize_json(value: ChoiceUpdate) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_wellarchitected.types.choice_status
 
-        out["Status"] = capo_wellarchitected.types.choice_status.serialize_json(
+        out["Status"] = capo_wellarchitected.types.choice_status._serialize_json(
             value["status"]
         )
     if "reason" in value:
         import capo_wellarchitected.types.choice_reason
 
-        out["Reason"] = capo_wellarchitected.types.choice_reason.serialize_json(
+        out["Reason"] = capo_wellarchitected.types.choice_reason._serialize_json(
             value["reason"]
         )
     if "notes" in value:

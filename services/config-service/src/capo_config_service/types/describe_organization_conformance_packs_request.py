@@ -22,13 +22,13 @@ class DescribeOrganizationConformancePacksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOrganizationConformancePacksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeOrganizationConformancePacksRequest) -> dict:
     out: dict = {}
     if "organization_conformance_pack_names" in value:
         import capo_config_service.types.organization_conformance_pack_names
 
         out["OrganizationConformancePackNames"] = (
-            capo_config_service.types.organization_conformance_pack_names.serialize_aws_json_1_1(
+            capo_config_service.types.organization_conformance_pack_names._serialize_aws_json_1_1(
                 value["organization_conformance_pack_names"]
             )
         )

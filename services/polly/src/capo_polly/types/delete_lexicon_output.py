@@ -8,6 +8,6 @@ class DeleteLexiconOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLexiconOutput:
+def _deserialize_json(data: dict) -> DeleteLexiconOutput:
     out: DeleteLexiconOutput = {}  # type: ignore[typeddict-item]
     return out

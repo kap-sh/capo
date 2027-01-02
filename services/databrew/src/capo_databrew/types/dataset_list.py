@@ -9,12 +9,12 @@ DatasetList: TypeAlias = list["capo_databrew.types.dataset.Dataset"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetList:
+def _deserialize_json(data: list) -> DatasetList:
     import capo_databrew.types.dataset
 
     out: DatasetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.dataset.deserialize_json(item))
+        out.append(capo_databrew.types.dataset._deserialize_json(item))
     return out

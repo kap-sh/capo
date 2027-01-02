@@ -27,7 +27,7 @@ class IntelligentTieringConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: IntelligentTieringConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -35,20 +35,20 @@ def serialize_xml(
     if "filter" in value:
         import capo_s3.types.intelligent_tiering_filter
 
-        capo_s3.types.intelligent_tiering_filter.serialize_xml(
+        capo_s3.types.intelligent_tiering_filter._serialize_xml(
             value["filter"], el, "Filter"
         )
     import capo_s3.types.intelligent_tiering_status
 
-    capo_s3.types.intelligent_tiering_status.serialize_xml(
+    capo_s3.types.intelligent_tiering_status._serialize_xml(
         value["status"], el, "Status"
     )
     import capo_s3.types.tiering_list
 
-    capo_s3.types.tiering_list.serialize_xml_flat(value["tierings"], el, "Tiering")
+    capo_s3.types.tiering_list._serialize_xml_flat(value["tierings"], el, "Tiering")
 
 
-def deserialize_xml(el: Element) -> IntelligentTieringConfiguration:
+def _deserialize_xml(el: Element) -> IntelligentTieringConfiguration:
     out: IntelligentTieringConfiguration = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -59,14 +59,14 @@ def deserialize_xml(el: Element) -> IntelligentTieringConfiguration:
     if child_filter is not None:
         import capo_s3.types.intelligent_tiering_filter
 
-        out["filter"] = capo_s3.types.intelligent_tiering_filter.deserialize_xml(
+        out["filter"] = capo_s3.types.intelligent_tiering_filter._deserialize_xml(
             child_filter
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3.types.intelligent_tiering_status
 
-        out["status"] = capo_s3.types.intelligent_tiering_status.deserialize_xml(
+        out["status"] = capo_s3.types.intelligent_tiering_status._deserialize_xml(
             child_status
         )
     else:
@@ -78,7 +78,9 @@ def deserialize_xml(el: Element) -> IntelligentTieringConfiguration:
     if el.find("Tiering") is not None:
         import capo_s3.types.tiering_list
 
-        out["tierings"] = capo_s3.types.tiering_list.deserialize_xml_flat(el, "Tiering")
+        out["tierings"] = capo_s3.types.tiering_list._deserialize_xml_flat(
+            el, "Tiering"
+        )
     else:
         out["tierings"] = []
     return out

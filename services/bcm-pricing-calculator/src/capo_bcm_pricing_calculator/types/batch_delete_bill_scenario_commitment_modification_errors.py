@@ -11,7 +11,7 @@ BatchDeleteBillScenarioCommitmentModificationErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: list,
 ) -> BatchDeleteBillScenarioCommitmentModificationErrors:
     import capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_error
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_error.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_error._deserialize_aws_json_1_0(
                 item
             )
         )

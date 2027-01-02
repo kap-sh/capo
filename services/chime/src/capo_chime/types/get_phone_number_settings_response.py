@@ -19,7 +19,7 @@ class GetPhoneNumberSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPhoneNumberSettingsResponse:
+def _deserialize_json(data: dict) -> GetPhoneNumberSettingsResponse:
     out: GetPhoneNumberSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallingName") is not None:
         out["calling_name"] = data["CallingName"]
@@ -27,14 +27,14 @@ def deserialize_json(data: dict) -> GetPhoneNumberSettingsResponse:
         import capo_chime.types.iso8601_timestamp
 
         out["calling_name_updated_timestamp"] = (
-            capo_chime.types.iso8601_timestamp.deserialize_json(
+            capo_chime.types.iso8601_timestamp._deserialize_json(
                 data["CallingNameUpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetPhoneNumberSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPhoneNumberSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "calling_name" in value:
         out["calling_name"] = "*** Sensitive Data Redacted ***"

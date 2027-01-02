@@ -9,5 +9,5 @@ ResourceTypes: TypeAlias = list["capo_cloudwatch_logs.types.resource_type.Resour
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceTypes) -> list:
+def _serialize_aws_json_1_1(value: ResourceTypes) -> list:
     return list(value)

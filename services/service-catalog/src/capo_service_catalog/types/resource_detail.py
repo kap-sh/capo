@@ -32,7 +32,7 @@ class ResourceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDetail:
     out: ResourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDetail:
         import capo_service_catalog.types.resource_detail_created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.resource_detail_created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_detail_created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceDetail:
+def _deserialize_cbor(data: dict) -> ResourceDetail:
     out: ResourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> ResourceDetail:
         import capo_service_catalog.types.resource_detail_created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.resource_detail_created_time.deserialize_cbor(
+            capo_service_catalog.types.resource_detail_created_time._deserialize_cbor(
                 data["CreatedTime"]
             )
         )

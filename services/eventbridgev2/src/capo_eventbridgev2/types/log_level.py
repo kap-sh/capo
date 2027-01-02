@@ -10,9 +10,9 @@ LogLevel: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogLevel) -> str:
+def _serialize_cbor(value: LogLevel) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> LogLevel:
+def _deserialize_cbor(data: str) -> LogLevel:
     return cast(LogLevel, data)

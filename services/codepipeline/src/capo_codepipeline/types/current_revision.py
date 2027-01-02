@@ -27,14 +27,14 @@ class CurrentRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CurrentRevision) -> dict:
+def _serialize_aws_json_1_1(value: CurrentRevision) -> dict:
     out: dict = {}
     out["revision"] = value["revision"]
     out["changeIdentifier"] = value["change_identifier"]
     if "created" in value:
         import capo_codepipeline.types.time
 
-        out["created"] = capo_codepipeline.types.time.serialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.time._serialize_aws_json_1_1(
             value["created"]
         )
     if "revision_summary" in value:
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: CurrentRevision) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurrentRevision) -> dict:
+def _serialize_cbor(value: CurrentRevision) -> dict:
     out: dict = {}
     out["revision"] = value["revision"]
     out["changeIdentifier"] = value["change_identifier"]
     if "created" in value:
         import capo_codepipeline.types.time
 
-        out["created"] = capo_codepipeline.types.time.serialize_cbor(value["created"])
+        out["created"] = capo_codepipeline.types.time._serialize_cbor(value["created"])
     if "revision_summary" in value:
         out["revisionSummary"] = value["revision_summary"]
     return out

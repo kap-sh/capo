@@ -16,13 +16,13 @@ class DescribeSolutionVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSolutionVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSolutionVersionResponse:
     out: DescribeSolutionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersion") is not None:
         import capo_personalize.types.solution_version
 
         out["solution_version"] = (
-            capo_personalize.types.solution_version.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_version._deserialize_aws_json_1_1(
                 data["solutionVersion"]
             )
         )

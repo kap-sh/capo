@@ -35,7 +35,7 @@ AccountFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountFilter) -> dict:
+def _serialize_json(value: AccountFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AccountFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: AccountFilter) -> dict:
         import capo_network_security_manager.types.account_set
 
         return {
-            "include": capo_network_security_manager.types.account_set.serialize_json(
+            "include": capo_network_security_manager.types.account_set._serialize_json(
                 value["include"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: AccountFilter) -> dict:
         import capo_network_security_manager.types.account_set
 
         return {
-            "exclude": capo_network_security_manager.types.account_set.serialize_json(
+            "exclude": capo_network_security_manager.types.account_set._serialize_json(
                 value["exclude"]
             )
         }
@@ -62,14 +62,14 @@ def serialize_json(value: AccountFilter) -> dict:
         raise SerializationError("AccountFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> AccountFilter:
+def _deserialize_json(data: dict) -> AccountFilter:
     if data.get("includeAll") is not None:
         return {"includeAll": None}
     elif data.get("include") is not None:
         import capo_network_security_manager.types.account_set
 
         return {
-            "include": capo_network_security_manager.types.account_set.deserialize_json(
+            "include": capo_network_security_manager.types.account_set._deserialize_json(
                 data["include"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AccountFilter:
         import capo_network_security_manager.types.account_set
 
         return {
-            "exclude": capo_network_security_manager.types.account_set.deserialize_json(
+            "exclude": capo_network_security_manager.types.account_set._deserialize_json(
                 data["exclude"]
             )
         }

@@ -14,23 +14,23 @@ class MultiViewSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiViewSettings) -> dict:
+def _serialize_json(value: MultiViewSettings) -> dict:
     out: dict = {}
     if "input" in value:
         import capo_mediaconvert.types.multi_view_input
 
-        out["input"] = capo_mediaconvert.types.multi_view_input.serialize_json(
+        out["input"] = capo_mediaconvert.types.multi_view_input._serialize_json(
             value["input"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiViewSettings:
+def _deserialize_json(data: dict) -> MultiViewSettings:
     out: MultiViewSettings = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         import capo_mediaconvert.types.multi_view_input
 
-        out["input"] = capo_mediaconvert.types.multi_view_input.deserialize_json(
+        out["input"] = capo_mediaconvert.types.multi_view_input._deserialize_json(
             data["input"]
         )
     return out

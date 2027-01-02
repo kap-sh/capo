@@ -18,7 +18,7 @@ class EncodingParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EncodingParameters:
+def _deserialize_json(data: dict) -> EncodingParameters:
     out: EncodingParameters = {}  # type: ignore[typeddict-item]
     if data.get("compressionFactor") is not None:
         out["compression_factor"] = float(data["compressionFactor"])
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> EncodingParameters:
         import capo_mediaconnect.types.encoder_profile
 
         out["encoder_profile"] = (
-            capo_mediaconnect.types.encoder_profile.deserialize_json(
+            capo_mediaconnect.types.encoder_profile._deserialize_json(
                 data["encoderProfile"]
             )
         )

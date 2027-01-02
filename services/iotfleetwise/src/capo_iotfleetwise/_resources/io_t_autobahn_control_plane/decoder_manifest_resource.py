@@ -115,7 +115,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.create_decoder_manifest_request.CreateDecoderManifestRequest = {
@@ -175,7 +175,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDecoderManifest")
         )
         input_: capo_iotfleetwise.types.get_decoder_manifest_request.GetDecoderManifestRequest = {
@@ -259,7 +259,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.update_decoder_manifest_request.UpdateDecoderManifestRequest = {
@@ -326,7 +326,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDecoderManifest")
         )
         input_: capo_iotfleetwise.types.delete_decoder_manifest_request.DeleteDecoderManifestRequest = {
@@ -382,7 +382,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifests")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifests_request.ListDecoderManifestsRequest = {}
@@ -442,7 +442,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportDecoderManifest")
         )
         input_: capo_iotfleetwise.types.import_decoder_manifest_request.ImportDecoderManifestRequest = {
@@ -496,7 +496,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestNetworkInterfaces")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_network_interfaces_request.ListDecoderManifestNetworkInterfacesRequest = {
@@ -553,7 +553,7 @@ class DecoderManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestSignals")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_signals_request.ListDecoderManifestSignalsRequest = {
@@ -633,7 +633,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.create_decoder_manifest_request.CreateDecoderManifestRequest = {
@@ -694,7 +694,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDecoderManifest")
         )
         input_: capo_iotfleetwise.types.get_decoder_manifest_request.GetDecoderManifestRequest = {
@@ -779,7 +779,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.update_decoder_manifest_request.UpdateDecoderManifestRequest = {
@@ -847,7 +847,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDecoderManifest")
         )
         input_: capo_iotfleetwise.types.delete_decoder_manifest_request.DeleteDecoderManifestRequest = {
@@ -904,7 +904,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifests")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifests_request.ListDecoderManifestsRequest = {}
@@ -965,7 +965,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportDecoderManifest")
         )
         input_: capo_iotfleetwise.types.import_decoder_manifest_request.ImportDecoderManifestRequest = {
@@ -1020,7 +1020,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestNetworkInterfaces")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_network_interfaces_request.ListDecoderManifestNetworkInterfacesRequest = {
@@ -1078,7 +1078,7 @@ class AsyncDecoderManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestSignals")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_signals_request.ListDecoderManifestSignalsRequest = {

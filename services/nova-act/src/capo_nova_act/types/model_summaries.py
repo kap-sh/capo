@@ -9,12 +9,12 @@ ModelSummaries: TypeAlias = list["capo_nova_act.types.model_summary.ModelSummary
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelSummaries:
+def _deserialize_json(data: list) -> ModelSummaries:
     import capo_nova_act.types.model_summary
 
     out: ModelSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_nova_act.types.model_summary.deserialize_json(item))
+        out.append(capo_nova_act.types.model_summary._deserialize_json(item))
     return out

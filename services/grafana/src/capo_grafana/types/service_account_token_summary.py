@@ -22,7 +22,7 @@ class ServiceAccountTokenSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceAccountTokenSummary:
+def _deserialize_json(data: dict) -> ServiceAccountTokenSummary:
     out: ServiceAccountTokenSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ServiceAccountTokenSummary:
     if data.get("createdAt") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["created_at"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ServiceAccountTokenSummary:
     if data.get("expiresAt") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["expires_at"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["expires_at"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["expiresAt"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ServiceAccountTokenSummary:
     if data.get("lastUsedAt") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["last_used_at"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["last_used_at"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["lastUsedAt"]
         )
     return out

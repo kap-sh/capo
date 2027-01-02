@@ -37,7 +37,7 @@ class ReservedCacheNodesOffering(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedCacheNodesOffering:
+def _deserialize_query(el: Element) -> ReservedCacheNodesOffering:
     out: ReservedCacheNodesOffering = {}  # type: ignore[typeddict-item]
     child_reserved_cache_nodes_offering_id = el.find("ReservedCacheNodesOfferingId")
     if child_reserved_cache_nodes_offering_id is not None:
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> ReservedCacheNodesOffering:
         import capo_elasticache.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_elasticache.types.recurring_charge_list.deserialize_query(
+            capo_elasticache.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )

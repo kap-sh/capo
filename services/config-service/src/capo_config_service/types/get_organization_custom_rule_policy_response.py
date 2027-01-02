@@ -14,7 +14,7 @@ class GetOrganizationCustomRulePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOrganizationCustomRulePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetOrganizationCustomRulePolicyResponse:
     out: GetOrganizationCustomRulePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyText") is not None:
         out["policy_text"] = data["PolicyText"]

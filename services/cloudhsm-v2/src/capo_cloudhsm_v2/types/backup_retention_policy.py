@@ -21,13 +21,13 @@ class BackupRetentionPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BackupRetentionPolicy) -> dict:
+def _serialize_aws_json_1_1(value: BackupRetentionPolicy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_cloudhsm_v2.types.backup_retention_type
 
         out["Type"] = (
-            capo_cloudhsm_v2.types.backup_retention_type.serialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_retention_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: BackupRetentionPolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BackupRetentionPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> BackupRetentionPolicy:
     out: BackupRetentionPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_cloudhsm_v2.types.backup_retention_type
 
         out["type"] = (
-            capo_cloudhsm_v2.types.backup_retention_type.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_retention_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -52,12 +52,12 @@ def deserialize_aws_json_1_1(data: dict) -> BackupRetentionPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BackupRetentionPolicy) -> dict:
+def _serialize_cbor(value: BackupRetentionPolicy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_cloudhsm_v2.types.backup_retention_type
 
-        out["Type"] = capo_cloudhsm_v2.types.backup_retention_type.serialize_cbor(
+        out["Type"] = capo_cloudhsm_v2.types.backup_retention_type._serialize_cbor(
             value["type"]
         )
     if "value" in value:
@@ -65,12 +65,12 @@ def serialize_cbor(value: BackupRetentionPolicy) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BackupRetentionPolicy:
+def _deserialize_cbor(data: dict) -> BackupRetentionPolicy:
     out: BackupRetentionPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_cloudhsm_v2.types.backup_retention_type
 
-        out["type"] = capo_cloudhsm_v2.types.backup_retention_type.deserialize_cbor(
+        out["type"] = capo_cloudhsm_v2.types.backup_retention_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Value") is not None:

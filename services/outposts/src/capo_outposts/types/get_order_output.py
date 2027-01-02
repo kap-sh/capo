@@ -13,10 +13,10 @@ class GetOrderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOrderOutput:
+def _deserialize_json(data: dict) -> GetOrderOutput:
     out: GetOrderOutput = {}  # type: ignore[typeddict-item]
     if data.get("Order") is not None:
         import capo_outposts.types.order
 
-        out["order"] = capo_outposts.types.order.deserialize_json(data["Order"])
+        out["order"] = capo_outposts.types.order._deserialize_json(data["Order"])
     return out

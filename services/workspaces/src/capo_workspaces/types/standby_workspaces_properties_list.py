@@ -11,7 +11,7 @@ StandbyWorkspacesPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StandbyWorkspacesPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> StandbyWorkspacesPropertiesList:
     import capo_workspaces.types.standby_workspaces_properties
 
     out: StandbyWorkspacesPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> StandbyWorkspacesPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.standby_workspaces_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.standby_workspaces_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> StandbyWorkspacesPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> StandbyWorkspacesPropertiesList:
+def _deserialize_cbor(data: list) -> StandbyWorkspacesPropertiesList:
     import capo_workspaces.types.standby_workspaces_properties
 
     out: StandbyWorkspacesPropertiesList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> StandbyWorkspacesPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.standby_workspaces_properties.deserialize_cbor(item)
+            capo_workspaces.types.standby_workspaces_properties._deserialize_cbor(item)
         )
     return out

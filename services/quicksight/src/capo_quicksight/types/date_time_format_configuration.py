@@ -26,7 +26,7 @@ class DateTimeFormatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeFormatConfiguration) -> dict:
+def _serialize_json(value: DateTimeFormatConfiguration) -> dict:
     out: dict = {}
     if "date_time_format" in value:
         out["DateTimeFormat"] = value["date_time_format"]
@@ -34,7 +34,7 @@ def serialize_json(value: DateTimeFormatConfiguration) -> dict:
         import capo_quicksight.types.null_value_format_configuration
 
         out["NullValueFormatConfiguration"] = (
-            capo_quicksight.types.null_value_format_configuration.serialize_json(
+            capo_quicksight.types.null_value_format_configuration._serialize_json(
                 value["null_value_format_configuration"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: DateTimeFormatConfiguration) -> dict:
         import capo_quicksight.types.numeric_format_configuration
 
         out["NumericFormatConfiguration"] = (
-            capo_quicksight.types.numeric_format_configuration.serialize_json(
+            capo_quicksight.types.numeric_format_configuration._serialize_json(
                 value["numeric_format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeFormatConfiguration:
+def _deserialize_json(data: dict) -> DateTimeFormatConfiguration:
     out: DateTimeFormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DateTimeFormat") is not None:
         out["date_time_format"] = data["DateTimeFormat"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DateTimeFormatConfiguration:
         import capo_quicksight.types.null_value_format_configuration
 
         out["null_value_format_configuration"] = (
-            capo_quicksight.types.null_value_format_configuration.deserialize_json(
+            capo_quicksight.types.null_value_format_configuration._deserialize_json(
                 data["NullValueFormatConfiguration"]
             )
         )
@@ -65,20 +65,20 @@ def deserialize_json(data: dict) -> DateTimeFormatConfiguration:
         import capo_quicksight.types.numeric_format_configuration
 
         out["numeric_format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.deserialize_json(
+            capo_quicksight.types.numeric_format_configuration._deserialize_json(
                 data["NumericFormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DateTimeFormatConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DateTimeFormatConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "null_value_format_configuration" in value:
         import capo_quicksight.types.null_value_format_configuration
 
         out["null_value_format_configuration"] = (
-            capo_quicksight.types.null_value_format_configuration.redact_sensitive(
+            capo_quicksight.types.null_value_format_configuration._redact_sensitive(
                 value["null_value_format_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def redact_sensitive(value: DateTimeFormatConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.numeric_format_configuration
 
         out["numeric_format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.redact_sensitive(
+            capo_quicksight.types.numeric_format_configuration._redact_sensitive(
                 value["numeric_format_configuration"]
             )
         )

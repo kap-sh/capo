@@ -24,7 +24,7 @@ ListChannelContractsTypeSort: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListChannelContractsTypeSort) -> dict:
+def _serialize_aws_json_1_0(value: ListChannelContractsTypeSort) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListChannelContractsTypeSort: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: ListChannelContractsTypeSort) -> dict:
         import capo_partnercentral_channel.types.managed_services_attestation_type_sort
 
         return {
-            "managedServicesAttestationTypeSort": capo_partnercentral_channel.types.managed_services_attestation_type_sort.serialize_aws_json_1_0(
+            "managedServicesAttestationTypeSort": capo_partnercentral_channel.types.managed_services_attestation_type_sort._serialize_aws_json_1_0(
                 value["managedServicesAttestationTypeSort"]
             )
         }

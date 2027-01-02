@@ -24,14 +24,14 @@ class SimulatePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SimulatePolicyResponse:
+def _deserialize_query(el: Element) -> SimulatePolicyResponse:
     out: SimulatePolicyResponse = {}  # type: ignore[typeddict-item]
     child_evaluation_results = el.find("EvaluationResults")
     if child_evaluation_results is not None:
         import capo_iam.types.evaluation_results_list_type
 
         out["evaluation_results"] = (
-            capo_iam.types.evaluation_results_list_type.deserialize_query(
+            capo_iam.types.evaluation_results_list_type._deserialize_query(
                 child_evaluation_results
             )
         )

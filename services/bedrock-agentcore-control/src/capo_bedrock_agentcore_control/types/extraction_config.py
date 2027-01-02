@@ -26,7 +26,7 @@ ExtractionConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionConfig) -> dict:
+def _serialize_json(value: ExtractionConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExtractionConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ExtractionConfig) -> dict:
         import capo_bedrock_agentcore_control.types.llm_extraction_config
 
         return {
-            "llmExtractionConfig": capo_bedrock_agentcore_control.types.llm_extraction_config.serialize_json(
+            "llmExtractionConfig": capo_bedrock_agentcore_control.types.llm_extraction_config._serialize_json(
                 value["llmExtractionConfig"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: ExtractionConfig) -> dict:
         raise SerializationError("ExtractionConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> ExtractionConfig:
+def _deserialize_json(data: dict) -> ExtractionConfig:
     if data.get("llmExtractionConfig") is not None:
         import capo_bedrock_agentcore_control.types.llm_extraction_config
 
         return {
-            "llmExtractionConfig": capo_bedrock_agentcore_control.types.llm_extraction_config.deserialize_json(
+            "llmExtractionConfig": capo_bedrock_agentcore_control.types.llm_extraction_config._deserialize_json(
                 data["llmExtractionConfig"]
             )
         }
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> ExtractionConfig:
         raise DeserializationError("ExtractionConfig: no recognized variant key")
 
 
-def redact_sensitive(value: ExtractionConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ExtractionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "llmExtractionConfig" in value:
         import capo_bedrock_agentcore_control.types.llm_extraction_config
 
         out["llmExtractionConfig"] = (
-            capo_bedrock_agentcore_control.types.llm_extraction_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.llm_extraction_config._redact_sensitive(
                 value["llmExtractionConfig"]
             )
         )

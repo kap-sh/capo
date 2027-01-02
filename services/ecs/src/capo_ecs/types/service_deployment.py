@@ -73,7 +73,7 @@ class ServiceDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
     out: ServiceDeployment = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeploymentArn") is not None:
         out["service_deployment_arn"] = data["serviceDeploymentArn"]
@@ -84,38 +84,38 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("finishedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["finished_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["finished_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["finishedAt"]
         )
     if data.get("stoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stopped_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stoppedAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     if data.get("sourceServiceRevisions") is not None:
         import capo_ecs.types.service_revisions_summary_list
 
         out["source_service_revisions"] = (
-            capo_ecs.types.service_revisions_summary_list.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revisions_summary_list._deserialize_aws_json_1_1(
                 data["sourceServiceRevisions"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.service_revision_summary
 
         out["target_service_revision"] = (
-            capo_ecs.types.service_revision_summary.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_summary._deserialize_aws_json_1_1(
                 data["targetServiceRevision"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.service_deployment_status
 
         out["status"] = (
-            capo_ecs.types.service_deployment_status.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.service_deployment_lifecycle_stage
 
         out["lifecycle_stage"] = (
-            capo_ecs.types.service_deployment_lifecycle_stage.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_lifecycle_stage._deserialize_aws_json_1_1(
                 data["lifecycleStage"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.deployment_lifecycle_hook_detail_list
 
         out["lifecycle_hook_details"] = (
-            capo_ecs.types.deployment_lifecycle_hook_detail_list.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_detail_list._deserialize_aws_json_1_1(
                 data["lifecycleHookDetails"]
             )
         )
@@ -157,21 +157,21 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_ecs.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["deploymentConfiguration"]
             )
         )
     if data.get("rollback") is not None:
         import capo_ecs.types.rollback
 
-        out["rollback"] = capo_ecs.types.rollback.deserialize_aws_json_1_1(
+        out["rollback"] = capo_ecs.types.rollback._deserialize_aws_json_1_1(
             data["rollback"]
         )
     if data.get("deploymentCircuitBreaker") is not None:
         import capo_ecs.types.service_deployment_circuit_breaker
 
         out["deployment_circuit_breaker"] = (
-            capo_ecs.types.service_deployment_circuit_breaker.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_circuit_breaker._deserialize_aws_json_1_1(
                 data["deploymentCircuitBreaker"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeployment:
         import capo_ecs.types.service_deployment_alarms
 
         out["alarms"] = (
-            capo_ecs.types.service_deployment_alarms.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_alarms._deserialize_aws_json_1_1(
                 data["alarms"]
             )
         )

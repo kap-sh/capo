@@ -18,14 +18,14 @@ class EnvironmentResourcesDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentResourcesDescription:
+def _deserialize_query(el: Element) -> EnvironmentResourcesDescription:
     out: EnvironmentResourcesDescription = {}  # type: ignore[typeddict-item]
     child_load_balancer = el.find("LoadBalancer")
     if child_load_balancer is not None:
         import capo_elastic_beanstalk.types.load_balancer_description
 
         out["load_balancer"] = (
-            capo_elastic_beanstalk.types.load_balancer_description.deserialize_query(
+            capo_elastic_beanstalk.types.load_balancer_description._deserialize_query(
                 child_load_balancer
             )
         )

@@ -35,7 +35,7 @@ class DescribeBillingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBillingGroupResponse:
+def _deserialize_json(data: dict) -> DescribeBillingGroupResponse:
     out: DescribeBillingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingGroupName") is not None:
         out["billing_group_name"] = data["billingGroupName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DescribeBillingGroupResponse:
         import capo_iot.types.billing_group_properties
 
         out["billing_group_properties"] = (
-            capo_iot.types.billing_group_properties.deserialize_json(
+            capo_iot.types.billing_group_properties._deserialize_json(
                 data["billingGroupProperties"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DescribeBillingGroupResponse:
         import capo_iot.types.billing_group_metadata
 
         out["billing_group_metadata"] = (
-            capo_iot.types.billing_group_metadata.deserialize_json(
+            capo_iot.types.billing_group_metadata._deserialize_json(
                 data["billingGroupMetadata"]
             )
         )

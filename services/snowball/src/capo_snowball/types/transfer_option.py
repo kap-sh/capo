@@ -10,18 +10,18 @@ TransferOption: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransferOption) -> str:
+def _serialize_aws_json_1_1(value: TransferOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TransferOption:
+def _deserialize_aws_json_1_1(data: str) -> TransferOption:
     return cast(TransferOption, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TransferOption) -> str:
+def _serialize_cbor(value: TransferOption) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> TransferOption:
+def _deserialize_cbor(data: str) -> TransferOption:
     return cast(TransferOption, data)

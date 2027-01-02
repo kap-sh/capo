@@ -19,13 +19,13 @@ class AddInstanceGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddInstanceGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddInstanceGroupsInput) -> dict:
     out: dict = {}
     if "instance_groups" in value:
         import capo_emr.types.instance_group_config_list
 
         out["InstanceGroups"] = (
-            capo_emr.types.instance_group_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_group_config_list._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )

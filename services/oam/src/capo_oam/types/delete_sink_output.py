@@ -8,6 +8,6 @@ class DeleteSinkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSinkOutput:
+def _deserialize_json(data: dict) -> DeleteSinkOutput:
     out: DeleteSinkOutput = {}  # type: ignore[typeddict-item]
     return out

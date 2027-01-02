@@ -42,27 +42,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "EndpointAuthorizationAlreadyExists":
-            raise capo_redshift.errors.endpoint_authorization_already_exists_fault.EndpointAuthorizationAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.endpoint_authorization_already_exists_fault.EndpointAuthorizationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "EndpointAuthorizationsPerClusterLimitExceeded":
-            raise capo_redshift.errors.endpoint_authorizations_per_cluster_limit_exceeded_fault.EndpointAuthorizationsPerClusterLimitExceededFault.from_query(
+            raise capo_redshift.errors.endpoint_authorizations_per_cluster_limit_exceeded_fault.EndpointAuthorizationsPerClusterLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidAuthorizationState":
-            raise capo_redshift.errors.invalid_authorization_state_fault.InvalidAuthorizationStateFault.from_query(
+            raise capo_redshift.errors.invalid_authorization_state_fault.InvalidAuthorizationStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("AuthorizeEndpointAccessResult")
     out: capo_redshift.types.endpoint_authorization.EndpointAuthorization = (
-        capo_redshift.types.endpoint_authorization.deserialize_query(
+        capo_redshift.types.endpoint_authorization._deserialize_query(
             result if result is not None else root
         )
     )
@@ -88,7 +88,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("AuthorizeEndpointAccessResult")
     out: capo_redshift.types.endpoint_authorization.EndpointAuthorization = (
-        capo_redshift.types.endpoint_authorization.deserialize_query(
+        capo_redshift.types.endpoint_authorization._deserialize_query(
             result if result is not None else root
         )
     )
@@ -141,7 +141,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AuthorizeEndpointAccess"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.authorize_endpoint_access_message.serialize_query(
+    capo_redshift.types.authorize_endpoint_access_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

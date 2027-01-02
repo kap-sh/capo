@@ -16,26 +16,26 @@ class AwsCloudFrontDistributionOrigins(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOrigins) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOrigins) -> dict:
     out: dict = {}
     if "items" in value:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_item_list
 
         out["Items"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_item_list.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_item_list._serialize_json(
                 value["items"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOrigins:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOrigins:
     out: AwsCloudFrontDistributionOrigins = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_securityhub.types.aws_cloud_front_distribution_origin_item_list
 
         out["items"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_item_list.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_item_list._deserialize_json(
                 data["Items"]
             )
         )

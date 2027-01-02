@@ -11,7 +11,7 @@ InvalidResourceIssueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvalidResourceIssueList:
+def _deserialize_json(data: list) -> InvalidResourceIssueList:
     import capo_network_security_manager.types.invalid_resource_issue
 
     out: InvalidResourceIssueList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InvalidResourceIssueList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.invalid_resource_issue.deserialize_json(
+            capo_network_security_manager.types.invalid_resource_issue._deserialize_json(
                 item
             )
         )

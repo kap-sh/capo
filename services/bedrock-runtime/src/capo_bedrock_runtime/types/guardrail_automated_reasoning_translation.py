@@ -34,13 +34,13 @@ class GuardrailAutomatedReasoningTranslation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
     out: GuardrailAutomatedReasoningTranslation = {}  # type: ignore[typeddict-item]
     if data.get("premises") is not None:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._deserialize_json(
                 data["premises"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._deserialize_json(
                 data["claims"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
 
         out["untranslated_premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list._deserialize_json(
                 data["untranslatedPremises"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
 
         out["untranslated_claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list._deserialize_json(
                 data["untranslatedClaims"]
             )
         )
@@ -73,13 +73,13 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningTranslation:
     return out
 
 
-def redact_sensitive(value: GuardrailAutomatedReasoningTranslation) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailAutomatedReasoningTranslation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "premises" in value:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._redact_sensitive(
                 value["premises"]
             )
         )
@@ -87,7 +87,7 @@ def redact_sensitive(value: GuardrailAutomatedReasoningTranslation) -> dict[str,
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._redact_sensitive(
                 value["claims"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: GuardrailAutomatedReasoningTranslation) -> dict[str,
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
 
         out["untranslated_premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list._redact_sensitive(
                 value["untranslated_premises"]
             )
         )
@@ -103,7 +103,7 @@ def redact_sensitive(value: GuardrailAutomatedReasoningTranslation) -> dict[str,
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list
 
         out["untranslated_claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference_list._redact_sensitive(
                 value["untranslated_claims"]
             )
         )

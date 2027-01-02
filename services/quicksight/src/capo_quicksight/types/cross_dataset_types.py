@@ -9,9 +9,9 @@ CrossDatasetTypes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossDatasetTypes) -> str:
+def _serialize_json(value: CrossDatasetTypes) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CrossDatasetTypes:
+def _deserialize_json(data: str) -> CrossDatasetTypes:
     return cast(CrossDatasetTypes, data)

@@ -19,20 +19,20 @@ class AdditionalResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalResources:
+def _deserialize_json(data: dict) -> AdditionalResources:
     out: AdditionalResources = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_wellarchitected.types.additional_resource_type
 
         out["type"] = (
-            capo_wellarchitected.types.additional_resource_type.deserialize_json(
+            capo_wellarchitected.types.additional_resource_type._deserialize_json(
                 data["Type"]
             )
         )
     if data.get("Content") is not None:
         import capo_wellarchitected.types.urls
 
-        out["content"] = capo_wellarchitected.types.urls.deserialize_json(
+        out["content"] = capo_wellarchitected.types.urls._deserialize_json(
             data["Content"]
         )
     return out

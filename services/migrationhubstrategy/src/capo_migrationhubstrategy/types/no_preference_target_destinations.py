@@ -11,9 +11,9 @@ NoPreferenceTargetDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoPreferenceTargetDestinations) -> list:
+def _serialize_json(value: NoPreferenceTargetDestinations) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NoPreferenceTargetDestinations:
+def _deserialize_json(data: list) -> NoPreferenceTargetDestinations:
     return [item for item in data if item is not None]

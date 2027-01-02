@@ -14,6 +14,6 @@ class CancelSolNetworkOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSolNetworkOperationInput) -> dict:
+def _serialize_json(value: CancelSolNetworkOperationInput) -> dict:
     out: dict = {}
     return out

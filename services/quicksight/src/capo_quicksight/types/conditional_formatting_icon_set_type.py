@@ -18,9 +18,9 @@ ConditionalFormattingIconSetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalFormattingIconSetType) -> str:
+def _serialize_json(value: ConditionalFormattingIconSetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConditionalFormattingIconSetType:
+def _deserialize_json(data: str) -> ConditionalFormattingIconSetType:
     return cast(ConditionalFormattingIconSetType, data)

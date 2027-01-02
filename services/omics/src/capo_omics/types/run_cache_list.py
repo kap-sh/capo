@@ -9,12 +9,12 @@ RunCacheList: TypeAlias = list["capo_omics.types.run_cache_list_item.RunCacheLis
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RunCacheList:
+def _deserialize_json(data: list) -> RunCacheList:
     import capo_omics.types.run_cache_list_item
 
     out: RunCacheList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.run_cache_list_item.deserialize_json(item))
+        out.append(capo_omics.types.run_cache_list_item._deserialize_json(item))
     return out

@@ -21,7 +21,7 @@ class NetworkGeoLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkGeoLocation) -> dict:
+def _serialize_json(value: NetworkGeoLocation) -> dict:
     out: dict = {}
     if "city" in value:
         out["City"] = value["city"]
@@ -50,7 +50,7 @@ def serialize_json(value: NetworkGeoLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NetworkGeoLocation:
+def _deserialize_json(data: dict) -> NetworkGeoLocation:
     out: NetworkGeoLocation = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]

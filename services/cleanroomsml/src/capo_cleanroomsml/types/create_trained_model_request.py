@@ -67,7 +67,7 @@ class CreateTrainedModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrainedModelRequest) -> dict:
+def _serialize_json(value: CreateTrainedModelRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["configuredModelAlgorithmAssociationArn"] = value[
@@ -77,26 +77,26 @@ def serialize_json(value: CreateTrainedModelRequest) -> dict:
         import capo_cleanroomsml.types.hyper_parameters
 
         out["hyperparameters"] = (
-            capo_cleanroomsml.types.hyper_parameters.serialize_json(
+            capo_cleanroomsml.types.hyper_parameters._serialize_json(
                 value["hyperparameters"]
             )
         )
     if "environment" in value:
         import capo_cleanroomsml.types.environment
 
-        out["environment"] = capo_cleanroomsml.types.environment.serialize_json(
+        out["environment"] = capo_cleanroomsml.types.environment._serialize_json(
             value["environment"]
         )
     import capo_cleanroomsml.types.resource_config
 
-    out["resourceConfig"] = capo_cleanroomsml.types.resource_config.serialize_json(
+    out["resourceConfig"] = capo_cleanroomsml.types.resource_config._serialize_json(
         value["resource_config"]
     )
     if "stopping_condition" in value:
         import capo_cleanroomsml.types.stopping_condition
 
         out["stoppingCondition"] = (
-            capo_cleanroomsml.types.stopping_condition.serialize_json(
+            capo_cleanroomsml.types.stopping_condition._serialize_json(
                 value["stopping_condition"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_json(value: CreateTrainedModelRequest) -> dict:
         import capo_cleanroomsml.types.incremental_training_data_channels
 
         out["incrementalTrainingDataChannels"] = (
-            capo_cleanroomsml.types.incremental_training_data_channels.serialize_json(
+            capo_cleanroomsml.types.incremental_training_data_channels._serialize_json(
                 value["incremental_training_data_channels"]
             )
         )
     import capo_cleanroomsml.types.model_training_data_channels
 
     out["dataChannels"] = (
-        capo_cleanroomsml.types.model_training_data_channels.serialize_json(
+        capo_cleanroomsml.types.model_training_data_channels._serialize_json(
             value["data_channels"]
         )
     )
@@ -119,7 +119,7 @@ def serialize_json(value: CreateTrainedModelRequest) -> dict:
         import capo_cleanroomsml.types.training_input_mode
 
         out["trainingInputMode"] = (
-            capo_cleanroomsml.types.training_input_mode.serialize_json(
+            capo_cleanroomsml.types.training_input_mode._serialize_json(
                 value["training_input_mode"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: CreateTrainedModelRequest) -> dict:
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "ml_model_training_payer_account_id" in value:
         out["mlModelTrainingPayerAccountId"] = value[
             "ml_model_training_payer_account_id"

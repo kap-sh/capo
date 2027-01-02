@@ -47,13 +47,13 @@ class CaptionSelectorSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSelectorSettings) -> dict:
+def _serialize_json(value: CaptionSelectorSettings) -> dict:
     out: dict = {}
     if "ancillary_source_settings" in value:
         import capo_medialive.types.ancillary_source_settings
 
         out["ancillarySourceSettings"] = (
-            capo_medialive.types.ancillary_source_settings.serialize_json(
+            capo_medialive.types.ancillary_source_settings._serialize_json(
                 value["ancillary_source_settings"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.arib_source_settings
 
         out["aribSourceSettings"] = (
-            capo_medialive.types.arib_source_settings.serialize_json(
+            capo_medialive.types.arib_source_settings._serialize_json(
                 value["arib_source_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.dvb_sub_source_settings
 
         out["dvbSubSourceSettings"] = (
-            capo_medialive.types.dvb_sub_source_settings.serialize_json(
+            capo_medialive.types.dvb_sub_source_settings._serialize_json(
                 value["dvb_sub_source_settings"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.embedded_source_settings
 
         out["embeddedSourceSettings"] = (
-            capo_medialive.types.embedded_source_settings.serialize_json(
+            capo_medialive.types.embedded_source_settings._serialize_json(
                 value["embedded_source_settings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.scte20_source_settings
 
         out["scte20SourceSettings"] = (
-            capo_medialive.types.scte20_source_settings.serialize_json(
+            capo_medialive.types.scte20_source_settings._serialize_json(
                 value["scte20_source_settings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.scte27_source_settings
 
         out["scte27SourceSettings"] = (
-            capo_medialive.types.scte27_source_settings.serialize_json(
+            capo_medialive.types.scte27_source_settings._serialize_json(
                 value["scte27_source_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.teletext_source_settings
 
         out["teletextSourceSettings"] = (
-            capo_medialive.types.teletext_source_settings.serialize_json(
+            capo_medialive.types.teletext_source_settings._serialize_json(
                 value["teletext_source_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.smart_subtitle_source_settings
 
         out["smartSubtitleSourceSettings"] = (
-            capo_medialive.types.smart_subtitle_source_settings.serialize_json(
+            capo_medialive.types.smart_subtitle_source_settings._serialize_json(
                 value["smart_subtitle_source_settings"]
             )
         )
@@ -117,20 +117,20 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
         import capo_medialive.types.webvtt_source_settings
 
         out["webvttSourceSettings"] = (
-            capo_medialive.types.webvtt_source_settings.serialize_json(
+            capo_medialive.types.webvtt_source_settings._serialize_json(
                 value["webvtt_source_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionSelectorSettings:
+def _deserialize_json(data: dict) -> CaptionSelectorSettings:
     out: CaptionSelectorSettings = {}  # type: ignore[typeddict-item]
     if data.get("ancillarySourceSettings") is not None:
         import capo_medialive.types.ancillary_source_settings
 
         out["ancillary_source_settings"] = (
-            capo_medialive.types.ancillary_source_settings.deserialize_json(
+            capo_medialive.types.ancillary_source_settings._deserialize_json(
                 data["ancillarySourceSettings"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.arib_source_settings
 
         out["arib_source_settings"] = (
-            capo_medialive.types.arib_source_settings.deserialize_json(
+            capo_medialive.types.arib_source_settings._deserialize_json(
                 data["aribSourceSettings"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.dvb_sub_source_settings
 
         out["dvb_sub_source_settings"] = (
-            capo_medialive.types.dvb_sub_source_settings.deserialize_json(
+            capo_medialive.types.dvb_sub_source_settings._deserialize_json(
                 data["dvbSubSourceSettings"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.embedded_source_settings
 
         out["embedded_source_settings"] = (
-            capo_medialive.types.embedded_source_settings.deserialize_json(
+            capo_medialive.types.embedded_source_settings._deserialize_json(
                 data["embeddedSourceSettings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.scte20_source_settings
 
         out["scte20_source_settings"] = (
-            capo_medialive.types.scte20_source_settings.deserialize_json(
+            capo_medialive.types.scte20_source_settings._deserialize_json(
                 data["scte20SourceSettings"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.scte27_source_settings
 
         out["scte27_source_settings"] = (
-            capo_medialive.types.scte27_source_settings.deserialize_json(
+            capo_medialive.types.scte27_source_settings._deserialize_json(
                 data["scte27SourceSettings"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.teletext_source_settings
 
         out["teletext_source_settings"] = (
-            capo_medialive.types.teletext_source_settings.deserialize_json(
+            capo_medialive.types.teletext_source_settings._deserialize_json(
                 data["teletextSourceSettings"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.smart_subtitle_source_settings
 
         out["smart_subtitle_source_settings"] = (
-            capo_medialive.types.smart_subtitle_source_settings.deserialize_json(
+            capo_medialive.types.smart_subtitle_source_settings._deserialize_json(
                 data["smartSubtitleSourceSettings"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         import capo_medialive.types.webvtt_source_settings
 
         out["webvtt_source_settings"] = (
-            capo_medialive.types.webvtt_source_settings.deserialize_json(
+            capo_medialive.types.webvtt_source_settings._deserialize_json(
                 data["webvttSourceSettings"]
             )
         )

@@ -13,7 +13,7 @@ class FailureModeFindingSeverityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureModeFindingSeverityDetails:
+def _deserialize_json(data: dict) -> FailureModeFindingSeverityDetails:
     out: FailureModeFindingSeverityDetails = {}  # type: ignore[typeddict-item]
     if data.get("openHighFindingCount") is not None:
         out["open_high_finding_count"] = data["openHighFindingCount"]

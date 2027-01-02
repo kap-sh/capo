@@ -21,13 +21,13 @@ class BatchGetPreparedStatementOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetPreparedStatementOutput:
+def _deserialize_json(data: dict) -> BatchGetPreparedStatementOutput:
     out: BatchGetPreparedStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatements") is not None:
         import capo_athena.types.prepared_statement_details_list
 
         out["prepared_statements"] = (
-            capo_athena.types.prepared_statement_details_list.deserialize_json(
+            capo_athena.types.prepared_statement_details_list._deserialize_json(
                 data["PreparedStatements"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetPreparedStatementOutput:
         import capo_athena.types.unprocessed_prepared_statement_name_list
 
         out["unprocessed_prepared_statement_names"] = (
-            capo_athena.types.unprocessed_prepared_statement_name_list.deserialize_json(
+            capo_athena.types.unprocessed_prepared_statement_name_list._deserialize_json(
                 data["UnprocessedPreparedStatementNames"]
             )
         )

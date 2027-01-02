@@ -34,7 +34,7 @@ MessageData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageData) -> dict:
+def _serialize_json(value: MessageData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MessageData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,12 +42,12 @@ def serialize_json(value: MessageData) -> dict:
     elif "text" in value:
         import capo_qconnect.types.text_message
 
-        return {"text": capo_qconnect.types.text_message.serialize_json(value["text"])}
+        return {"text": capo_qconnect.types.text_message._serialize_json(value["text"])}
     elif "toolUseResult" in value:
         import capo_qconnect.types.tool_use_result_data
 
         return {
-            "toolUseResult": capo_qconnect.types.tool_use_result_data.serialize_json(
+            "toolUseResult": capo_qconnect.types.tool_use_result_data._serialize_json(
                 value["toolUseResult"]
             )
         }
@@ -57,16 +57,18 @@ def serialize_json(value: MessageData) -> dict:
         raise SerializationError("MessageData: no variant present")
 
 
-def deserialize_json(data: dict) -> MessageData:
+def _deserialize_json(data: dict) -> MessageData:
     if data.get("text") is not None:
         import capo_qconnect.types.text_message
 
-        return {"text": capo_qconnect.types.text_message.deserialize_json(data["text"])}
+        return {
+            "text": capo_qconnect.types.text_message._deserialize_json(data["text"])
+        }
     elif data.get("toolUseResult") is not None:
         import capo_qconnect.types.tool_use_result_data
 
         return {
-            "toolUseResult": capo_qconnect.types.tool_use_result_data.deserialize_json(
+            "toolUseResult": capo_qconnect.types.tool_use_result_data._deserialize_json(
                 data["toolUseResult"]
             )
         }
@@ -81,17 +83,17 @@ def deserialize_json(data: dict) -> MessageData:
         raise DeserializationError("MessageData: no recognized variant key")
 
 
-def redact_sensitive(value: MessageData) -> dict[str, Any]:
+def _redact_sensitive(value: MessageData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         import capo_qconnect.types.text_message
 
-        out["text"] = capo_qconnect.types.text_message.redact_sensitive(value["text"])
+        out["text"] = capo_qconnect.types.text_message._redact_sensitive(value["text"])
     if "toolUseResult" in value:
         import capo_qconnect.types.tool_use_result_data
 
         out["toolUseResult"] = (
-            capo_qconnect.types.tool_use_result_data.redact_sensitive(
+            capo_qconnect.types.tool_use_result_data._redact_sensitive(
                 value["toolUseResult"]
             )
         )

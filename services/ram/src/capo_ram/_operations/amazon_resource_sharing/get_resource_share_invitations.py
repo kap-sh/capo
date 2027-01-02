@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidMaxResultsException":
-            raise capo_ram.errors.invalid_max_results_exception.InvalidMaxResultsException.from_json(
+            raise capo_ram.errors.invalid_max_results_exception.InvalidMaxResultsException._from_json(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_ram.errors.invalid_next_token_exception.InvalidNextTokenException.from_json(
+            raise capo_ram.errors.invalid_next_token_exception.InvalidNextTokenException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MalformedArnException":
-            raise capo_ram.errors.malformed_arn_exception.MalformedArnException.from_json(
+            raise capo_ram.errors.malformed_arn_exception.MalformedArnException._from_json(
                 data, message, response=response
             )
         case "ResourceShareInvitationArnNotFoundException":
-            raise capo_ram.errors.resource_share_invitation_arn_not_found_exception.ResourceShareInvitationArnNotFoundException.from_json(
+            raise capo_ram.errors.resource_share_invitation_arn_not_found_exception.ResourceShareInvitationArnNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_ram.errors.server_internal_exception.ServerInternalException.from_json(
+            raise capo_ram.errors.server_internal_exception.ServerInternalException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnknownResourceException":
-            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException.from_json(
+            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException._from_json(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse:
-    out: capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse = capo_ram.types.get_resource_share_invitations_response.deserialize_json(
+    out: capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse = capo_ram.types.get_resource_share_invitations_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -86,7 +86,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse:
-    out: capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse = capo_ram.types.get_resource_share_invitations_response.deserialize_json(
+    out: capo_ram.types.get_resource_share_invitations_response.GetResourceShareInvitationsResponse = capo_ram.types.get_resource_share_invitations_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ram.types.get_resource_share_invitations_request.serialize_json(input_),
+        capo_ram.types.get_resource_share_invitations_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

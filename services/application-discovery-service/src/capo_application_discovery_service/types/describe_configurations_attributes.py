@@ -11,7 +11,7 @@ DescribeConfigurationsAttributes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DescribeConfigurationsAttributes:
+def _deserialize_aws_json_1_1(data: list) -> DescribeConfigurationsAttributes:
     import capo_application_discovery_service.types.describe_configurations_attribute
 
     out: DescribeConfigurationsAttributes = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DescribeConfigurationsAttributes:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.describe_configurations_attribute.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.describe_configurations_attribute._deserialize_aws_json_1_1(
                 item
             )
         )

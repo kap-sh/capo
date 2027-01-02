@@ -15,7 +15,7 @@ class SizingProjection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SizingProjection:
+def _deserialize_json(data: dict) -> SizingProjection:
     out: SizingProjection = {}  # type: ignore[typeddict-item]
     if data.get("Year") is not None:
         out["year"] = data["Year"]

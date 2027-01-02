@@ -23,13 +23,13 @@ class GetHostedZoneResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetHostedZoneResponse:
+def _deserialize_xml(el: Element) -> GetHostedZoneResponse:
     out: GetHostedZoneResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone = el.find("HostedZone")
     if child_hosted_zone is not None:
         import capo_route_53.types.hosted_zone
 
-        out["hosted_zone"] = capo_route_53.types.hosted_zone.deserialize_xml(
+        out["hosted_zone"] = capo_route_53.types.hosted_zone._deserialize_xml(
             child_hosted_zone
         )
     else:
@@ -38,12 +38,12 @@ def deserialize_xml(el: Element) -> GetHostedZoneResponse:
     if child_delegation_set is not None:
         import capo_route_53.types.delegation_set
 
-        out["delegation_set"] = capo_route_53.types.delegation_set.deserialize_xml(
+        out["delegation_set"] = capo_route_53.types.delegation_set._deserialize_xml(
             child_delegation_set
         )
     child_vp_cs = el.find("VPCs")
     if child_vp_cs is not None:
         import capo_route_53.types.vp_cs
 
-        out["vp_cs"] = capo_route_53.types.vp_cs.deserialize_xml(child_vp_cs)
+        out["vp_cs"] = capo_route_53.types.vp_cs._deserialize_xml(child_vp_cs)
     return out

@@ -13,19 +13,21 @@ ResourceSpecificResultListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceSpecificResultListType:
+def _deserialize_query(el: Element) -> ResourceSpecificResultListType:
     import capo_iam.types.resource_specific_result
 
     out: ResourceSpecificResultListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.resource_specific_result.deserialize_query(child))
+        out.append(capo_iam.types.resource_specific_result._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ResourceSpecificResultListType:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> ResourceSpecificResultListType:
     import capo_iam.types.resource_specific_result
 
     out: ResourceSpecificResultListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.resource_specific_result.deserialize_query(child))
+        out.append(capo_iam.types.resource_specific_result._deserialize_query(child))
     return out

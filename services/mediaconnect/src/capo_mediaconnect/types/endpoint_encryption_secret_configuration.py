@@ -14,13 +14,13 @@ class EndpointEncryptionSecretConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointEncryptionSecretConfiguration) -> dict:
+def _serialize_json(value: EndpointEncryptionSecretConfiguration) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EndpointEncryptionSecretConfiguration:
+def _deserialize_json(data: dict) -> EndpointEncryptionSecretConfiguration:
     out: EndpointEncryptionSecretConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

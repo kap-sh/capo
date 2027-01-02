@@ -14,5 +14,5 @@ FindingSeverityAdjustment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingSeverityAdjustment:
+def _deserialize_json(data: str) -> FindingSeverityAdjustment:
     return cast(FindingSeverityAdjustment, data)

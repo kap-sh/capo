@@ -19,13 +19,13 @@ class ModelScores(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelScores:
+def _deserialize_aws_json_1_1(data: dict) -> ModelScores:
     out: ModelScores = {}  # type: ignore[typeddict-item]
     if data.get("modelVersion") is not None:
         import capo_frauddetector.types.model_version
 
         out["model_version"] = (
-            capo_frauddetector.types.model_version.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_version._deserialize_aws_json_1_1(
                 data["modelVersion"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelScores:
         import capo_frauddetector.types.model_prediction_map
 
         out["scores"] = (
-            capo_frauddetector.types.model_prediction_map.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_prediction_map._deserialize_aws_json_1_1(
                 data["scores"]
             )
         )

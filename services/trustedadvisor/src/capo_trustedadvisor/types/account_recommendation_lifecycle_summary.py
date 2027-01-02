@@ -42,7 +42,7 @@ class AccountRecommendationLifecycleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
+def _deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
     out: AccountRecommendationLifecycleSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
         import capo_trustedadvisor.types.recommendation_lifecycle_stage
 
         out["lifecycle_stage"] = (
-            capo_trustedadvisor.types.recommendation_lifecycle_stage.deserialize_json(
+            capo_trustedadvisor.types.recommendation_lifecycle_stage._deserialize_json(
                 data["lifecycleStage"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
         import capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code
 
         out["update_reason_code"] = (
-            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.deserialize_json(
+            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code._deserialize_json(
                 data["updateReasonCode"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
     return out
 
 
-def redact_sensitive(value: AccountRecommendationLifecycleSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AccountRecommendationLifecycleSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_reason" in value:
         out["update_reason"] = "*** Sensitive Data Redacted ***"

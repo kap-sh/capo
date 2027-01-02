@@ -19,7 +19,7 @@ class GetPlayerConnectionDetailsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
     out: GetPlayerConnectionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:
         out["game_session_id"] = data["GameSessionId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
         import capo_gamelift.types.player_connection_detail_list
 
         out["player_connection_details"] = (
-            capo_gamelift.types.player_connection_detail_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_connection_detail_list._deserialize_aws_json_1_1(
                 data["PlayerConnectionDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPlayerConnectionDetailsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPlayerConnectionDetailsOutput:
+def _deserialize_cbor(data: dict) -> GetPlayerConnectionDetailsOutput:
     out: GetPlayerConnectionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:
         out["game_session_id"] = data["GameSessionId"]
@@ -43,20 +43,20 @@ def deserialize_cbor(data: dict) -> GetPlayerConnectionDetailsOutput:
         import capo_gamelift.types.player_connection_detail_list
 
         out["player_connection_details"] = (
-            capo_gamelift.types.player_connection_detail_list.deserialize_cbor(
+            capo_gamelift.types.player_connection_detail_list._deserialize_cbor(
                 data["PlayerConnectionDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetPlayerConnectionDetailsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlayerConnectionDetailsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_connection_details" in value:
         import capo_gamelift.types.player_connection_detail_list
 
         out["player_connection_details"] = (
-            capo_gamelift.types.player_connection_detail_list.redact_sensitive(
+            capo_gamelift.types.player_connection_detail_list._redact_sensitive(
                 value["player_connection_details"]
             )
         )

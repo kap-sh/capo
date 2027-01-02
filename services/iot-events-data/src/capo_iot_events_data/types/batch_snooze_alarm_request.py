@@ -14,12 +14,12 @@ class BatchSnoozeAlarmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchSnoozeAlarmRequest) -> dict:
+def _serialize_json(value: BatchSnoozeAlarmRequest) -> dict:
     out: dict = {}
     import capo_iot_events_data.types.snooze_alarm_action_requests
 
     out["snoozeActionRequests"] = (
-        capo_iot_events_data.types.snooze_alarm_action_requests.serialize_json(
+        capo_iot_events_data.types.snooze_alarm_action_requests._serialize_json(
             value["snooze_action_requests"]
         )
     )

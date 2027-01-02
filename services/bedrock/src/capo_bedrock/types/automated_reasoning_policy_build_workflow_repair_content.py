@@ -14,19 +14,19 @@ class AutomatedReasoningPolicyBuildWorkflowRepairContent(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowRepairContent) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyBuildWorkflowRepairContent) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_reasoning_policy_annotation_list
 
     out["annotations"] = (
-        capo_bedrock.types.automated_reasoning_policy_annotation_list.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_annotation_list._serialize_json(
             value["annotations"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildWorkflowRepairContent,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -34,7 +34,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_annotation_list
 
         out["annotations"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotation_list._redact_sensitive(
                 value["annotations"]
             )
         )

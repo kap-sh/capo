@@ -18,14 +18,14 @@ class ThroughResourcesStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ThroughResourcesStatement:
+def _deserialize_ec2_query(el: Element) -> ThroughResourcesStatement:
     out: ThroughResourcesStatement = {}  # type: ignore[typeddict-item]
     child_resource_statement = el.find("resourceStatement")
     if child_resource_statement is not None:
         import capo_ec2.types.resource_statement
 
         out["resource_statement"] = (
-            capo_ec2.types.resource_statement.deserialize_ec2_query(
+            capo_ec2.types.resource_statement._deserialize_ec2_query(
                 child_resource_statement
             )
         )

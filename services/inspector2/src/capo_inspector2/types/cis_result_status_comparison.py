@@ -6,5 +6,5 @@ CisResultStatusComparison: TypeAlias = Literal["EQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisResultStatusComparison) -> str:
+def _serialize_json(value: CisResultStatusComparison) -> str:
     return value

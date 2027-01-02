@@ -13,9 +13,9 @@ PaymentCredentialProviderVendorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentCredentialProviderVendorType) -> str:
+def _serialize_json(value: PaymentCredentialProviderVendorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentCredentialProviderVendorType:
+def _deserialize_json(data: str) -> PaymentCredentialProviderVendorType:
     return cast(PaymentCredentialProviderVendorType, data)

@@ -21,7 +21,7 @@ class OutputGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputGroup) -> dict:
+def _serialize_json(value: OutputGroup) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -29,20 +29,20 @@ def serialize_json(value: OutputGroup) -> dict:
         import capo_medialive.types.output_group_settings
 
         out["outputGroupSettings"] = (
-            capo_medialive.types.output_group_settings.serialize_json(
+            capo_medialive.types.output_group_settings._serialize_json(
                 value["output_group_settings"]
             )
         )
     if "outputs" in value:
         import capo_medialive.types.__list_of_output
 
-        out["outputs"] = capo_medialive.types.__list_of_output.serialize_json(
+        out["outputs"] = capo_medialive.types.__list_of_output._serialize_json(
             value["outputs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputGroup:
+def _deserialize_json(data: dict) -> OutputGroup:
     out: OutputGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -50,14 +50,14 @@ def deserialize_json(data: dict) -> OutputGroup:
         import capo_medialive.types.output_group_settings
 
         out["output_group_settings"] = (
-            capo_medialive.types.output_group_settings.deserialize_json(
+            capo_medialive.types.output_group_settings._deserialize_json(
                 data["outputGroupSettings"]
             )
         )
     if data.get("outputs") is not None:
         import capo_medialive.types.__list_of_output
 
-        out["outputs"] = capo_medialive.types.__list_of_output.deserialize_json(
+        out["outputs"] = capo_medialive.types.__list_of_output._deserialize_json(
             data["outputs"]
         )
     return out

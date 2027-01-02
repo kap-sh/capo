@@ -10,9 +10,9 @@ AudioLanguageSelectionPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioLanguageSelectionPolicy) -> str:
+def _serialize_json(value: AudioLanguageSelectionPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioLanguageSelectionPolicy:
+def _deserialize_json(data: str) -> AudioLanguageSelectionPolicy:
     return cast(AudioLanguageSelectionPolicy, data)

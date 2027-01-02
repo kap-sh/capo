@@ -21,6 +21,6 @@ class DeleteRetrievalInstructionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRetrievalInstructionRequest) -> dict:
+def _serialize_json(value: DeleteRetrievalInstructionRequest) -> dict:
     out: dict = {}
     return out

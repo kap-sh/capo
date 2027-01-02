@@ -42,7 +42,7 @@ class PostContentRequest(TypedDict, closed=True):
     """<p>A list of contexts active for the request. A context can be activated when a previous intent is fulfilled, or by including the context in the request,</p> <p>If you don't specify a list of contexts, Amazon Lex will use the current list of contexts for the session. If you specify an empty list, all contexts for the session are cleared.</p>"""
 
 
-def redact_sensitive(value: PostContentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PostContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_attributes" in value:
         out["session_attributes"] = "*** Sensitive Data Redacted ***"

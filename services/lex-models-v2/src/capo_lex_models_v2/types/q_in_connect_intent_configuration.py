@@ -16,26 +16,26 @@ class QInConnectIntentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QInConnectIntentConfiguration) -> dict:
+def _serialize_json(value: QInConnectIntentConfiguration) -> dict:
     out: dict = {}
     if "q_in_connect_assistant_configuration" in value:
         import capo_lex_models_v2.types.q_in_connect_assistant_configuration
 
         out["qInConnectAssistantConfiguration"] = (
-            capo_lex_models_v2.types.q_in_connect_assistant_configuration.serialize_json(
+            capo_lex_models_v2.types.q_in_connect_assistant_configuration._serialize_json(
                 value["q_in_connect_assistant_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QInConnectIntentConfiguration:
+def _deserialize_json(data: dict) -> QInConnectIntentConfiguration:
     out: QInConnectIntentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("qInConnectAssistantConfiguration") is not None:
         import capo_lex_models_v2.types.q_in_connect_assistant_configuration
 
         out["q_in_connect_assistant_configuration"] = (
-            capo_lex_models_v2.types.q_in_connect_assistant_configuration.deserialize_json(
+            capo_lex_models_v2.types.q_in_connect_assistant_configuration._deserialize_json(
                 data["qInConnectAssistantConfiguration"]
             )
         )

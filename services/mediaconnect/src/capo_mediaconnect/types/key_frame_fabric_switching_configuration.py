@@ -9,14 +9,14 @@ class KeyFrameFabricSwitchingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyFrameFabricSwitchingConfiguration) -> dict:
+def _serialize_json(value: KeyFrameFabricSwitchingConfiguration) -> dict:
     out: dict = {}
     if "key_frame_wait_milliseconds" in value:
         out["keyFrameWaitMilliseconds"] = value["key_frame_wait_milliseconds"]
     return out
 
 
-def deserialize_json(data: dict) -> KeyFrameFabricSwitchingConfiguration:
+def _deserialize_json(data: dict) -> KeyFrameFabricSwitchingConfiguration:
     out: KeyFrameFabricSwitchingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("keyFrameWaitMilliseconds") is not None:
         out["key_frame_wait_milliseconds"] = data["keyFrameWaitMilliseconds"]

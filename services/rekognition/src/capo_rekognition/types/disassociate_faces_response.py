@@ -24,13 +24,13 @@ class DisassociateFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateFacesResponse:
     out: DisassociateFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DisassociatedFaces") is not None:
         import capo_rekognition.types.disassociated_faces_list
 
         out["disassociated_faces"] = (
-            capo_rekognition.types.disassociated_faces_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.disassociated_faces_list._deserialize_aws_json_1_1(
                 data["DisassociatedFaces"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DisassociateFacesResponse:
         import capo_rekognition.types.unsuccessful_face_disassociation_list
 
         out["unsuccessful_face_disassociations"] = (
-            capo_rekognition.types.unsuccessful_face_disassociation_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.unsuccessful_face_disassociation_list._deserialize_aws_json_1_1(
                 data["UnsuccessfulFaceDisassociations"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DisassociateFacesResponse:
         import capo_rekognition.types.user_status
 
         out["user_status"] = (
-            capo_rekognition.types.user_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.user_status._deserialize_aws_json_1_1(
                 data["UserStatus"]
             )
         )

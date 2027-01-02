@@ -41,7 +41,7 @@ class NetworkMigrationCodeGenerationArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationCodeGenerationArtifact:
+def _deserialize_json(data: dict) -> NetworkMigrationCodeGenerationArtifact:
     out: NetworkMigrationCodeGenerationArtifact = {}  # type: ignore[typeddict-item]
     if data.get("artifactID") is not None:
         out["artifact_id"] = data["artifactID"]
@@ -55,18 +55,18 @@ def deserialize_json(data: dict) -> NetworkMigrationCodeGenerationArtifact:
         import capo_mgn.types.s3_configuration
 
         out["output_s3_configuration"] = (
-            capo_mgn.types.s3_configuration.deserialize_json(
+            capo_mgn.types.s3_configuration._deserialize_json(
                 data["outputS3Configuration"]
             )
         )
     if data.get("checksum") is not None:
         import capo_mgn.types.checksum
 
-        out["checksum"] = capo_mgn.types.checksum.deserialize_json(data["checksum"])
+        out["checksum"] = capo_mgn.types.checksum._deserialize_json(data["checksum"])
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     return out

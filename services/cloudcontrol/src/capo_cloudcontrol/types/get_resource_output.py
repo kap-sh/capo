@@ -18,7 +18,7 @@ class GetResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetResourceOutput:
     out: GetResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -26,20 +26,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceOutput:
         import capo_cloudcontrol.types.resource_description
 
         out["resource_description"] = (
-            capo_cloudcontrol.types.resource_description.deserialize_aws_json_1_0(
+            capo_cloudcontrol.types.resource_description._deserialize_aws_json_1_0(
                 data["ResourceDescription"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResourceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_description" in value:
         import capo_cloudcontrol.types.resource_description
 
         out["resource_description"] = (
-            capo_cloudcontrol.types.resource_description.redact_sensitive(
+            capo_cloudcontrol.types.resource_description._redact_sensitive(
                 value["resource_description"]
             )
         )

@@ -16,11 +16,11 @@ class AddNotificationChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddNotificationChannelRequest) -> dict:
+def _serialize_json(value: AddNotificationChannelRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.notification_channel_config
 
-    out["Config"] = capo_devops_guru.types.notification_channel_config.serialize_json(
+    out["Config"] = capo_devops_guru.types.notification_channel_config._serialize_json(
         value["config"]
     )
     return out

@@ -43,7 +43,7 @@ class JDBCConnectorSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JDBCConnectorSource) -> dict:
+def _serialize_aws_json_1_1(value: JDBCConnectorSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ConnectionName"] = value["connection_name"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: JDBCConnectorSource) -> dict:
         import capo_glue.types.jdbc_connector_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.jdbc_connector_options.serialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
@@ -64,13 +64,13 @@ def serialize_aws_json_1_1(value: JDBCConnectorSource) -> dict:
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorSource:
+def _deserialize_aws_json_1_1(data: dict) -> JDBCConnectorSource:
     out: JDBCConnectorSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorSource:
         import capo_glue.types.jdbc_connector_options
 
         out["additional_options"] = (
-            capo_glue.types.jdbc_connector_options.deserialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorSource:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

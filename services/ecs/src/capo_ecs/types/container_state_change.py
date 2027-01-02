@@ -28,7 +28,7 @@ class ContainerStateChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerStateChange) -> dict:
+def _serialize_aws_json_1_1(value: ContainerStateChange) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["containerName"] = value["container_name"]
@@ -41,8 +41,10 @@ def serialize_aws_json_1_1(value: ContainerStateChange) -> dict:
     if "network_bindings" in value:
         import capo_ecs.types.network_bindings
 
-        out["networkBindings"] = capo_ecs.types.network_bindings.serialize_aws_json_1_1(
-            value["network_bindings"]
+        out["networkBindings"] = (
+            capo_ecs.types.network_bindings._serialize_aws_json_1_1(
+                value["network_bindings"]
+            )
         )
     if "reason" in value:
         out["reason"] = value["reason"]

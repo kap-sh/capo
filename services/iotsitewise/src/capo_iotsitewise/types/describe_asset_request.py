@@ -19,6 +19,6 @@ class DescribeAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAssetRequest) -> dict:
+def _serialize_json(value: DescribeAssetRequest) -> dict:
     out: dict = {}
     return out

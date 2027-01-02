@@ -11,9 +11,9 @@ AwsRoute53HostedZoneNameServersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRoute53HostedZoneNameServersList) -> list:
+def _serialize_json(value: AwsRoute53HostedZoneNameServersList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AwsRoute53HostedZoneNameServersList:
+def _deserialize_json(data: list) -> AwsRoute53HostedZoneNameServersList:
     return [item for item in data if item is not None]

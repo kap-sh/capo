@@ -13,7 +13,7 @@ class ExecutionSummaryAffectedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionSummaryAffectedSession:
+def _deserialize_json(data: dict) -> ExecutionSummaryAffectedSession:
     out: ExecutionSummaryAffectedSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]

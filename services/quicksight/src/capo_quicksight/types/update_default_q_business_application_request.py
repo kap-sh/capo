@@ -20,7 +20,7 @@ class UpdateDefaultQBusinessApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDefaultQBusinessApplicationRequest) -> dict:
+def _serialize_json(value: UpdateDefaultQBusinessApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     return out

@@ -23,7 +23,7 @@ class NoteTakingAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoteTakingAIAgentConfiguration) -> dict:
+def _serialize_json(value: NoteTakingAIAgentConfiguration) -> dict:
     out: dict = {}
     if "note_taking_ai_prompt_id" in value:
         out["noteTakingAIPromptId"] = value["note_taking_ai_prompt_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: NoteTakingAIAgentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NoteTakingAIAgentConfiguration:
+def _deserialize_json(data: dict) -> NoteTakingAIAgentConfiguration:
     out: NoteTakingAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("noteTakingAIPromptId") is not None:
         out["note_taking_ai_prompt_id"] = data["noteTakingAIPromptId"]

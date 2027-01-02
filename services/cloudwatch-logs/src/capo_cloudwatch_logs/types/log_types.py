@@ -9,5 +9,5 @@ LogTypes: TypeAlias = list["capo_cloudwatch_logs.types.log_type.LogType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogTypes) -> list:
+def _serialize_aws_json_1_1(value: LogTypes) -> list:
     return list(value)

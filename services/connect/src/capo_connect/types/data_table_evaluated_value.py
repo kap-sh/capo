@@ -33,7 +33,7 @@ class DataTableEvaluatedValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataTableEvaluatedValue:
+def _deserialize_json(data: dict) -> DataTableEvaluatedValue:
     out: DataTableEvaluatedValue = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DataTableEvaluatedValue:
     if data.get("PrimaryValues") is not None:
         import capo_connect.types.primary_values_set
 
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
+        out["primary_values"] = capo_connect.types.primary_values_set._deserialize_json(
             data["PrimaryValues"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataTableEvaluatedValue:
         import capo_connect.types.data_table_attribute_value_type
 
         out["value_type"] = (
-            capo_connect.types.data_table_attribute_value_type.deserialize_json(
+            capo_connect.types.data_table_attribute_value_type._deserialize_json(
                 data["ValueType"]
             )
         )

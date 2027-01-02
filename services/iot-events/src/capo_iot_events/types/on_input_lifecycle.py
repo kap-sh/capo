@@ -19,34 +19,34 @@ class OnInputLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnInputLifecycle) -> dict:
+def _serialize_json(value: OnInputLifecycle) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_iot_events.types.events
 
-        out["events"] = capo_iot_events.types.events.serialize_json(value["events"])
+        out["events"] = capo_iot_events.types.events._serialize_json(value["events"])
     if "transition_events" in value:
         import capo_iot_events.types.transition_events
 
         out["transitionEvents"] = (
-            capo_iot_events.types.transition_events.serialize_json(
+            capo_iot_events.types.transition_events._serialize_json(
                 value["transition_events"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OnInputLifecycle:
+def _deserialize_json(data: dict) -> OnInputLifecycle:
     out: OnInputLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_iot_events.types.events
 
-        out["events"] = capo_iot_events.types.events.deserialize_json(data["events"])
+        out["events"] = capo_iot_events.types.events._deserialize_json(data["events"])
     if data.get("transitionEvents") is not None:
         import capo_iot_events.types.transition_events
 
         out["transition_events"] = (
-            capo_iot_events.types.transition_events.deserialize_json(
+            capo_iot_events.types.transition_events._deserialize_json(
                 data["transitionEvents"]
             )
         )

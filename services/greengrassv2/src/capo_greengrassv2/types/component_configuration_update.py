@@ -21,7 +21,7 @@ class ComponentConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentConfigurationUpdate) -> dict:
+def _serialize_json(value: ComponentConfigurationUpdate) -> dict:
     out: dict = {}
     if "merge" in value:
         out["merge"] = value["merge"]
@@ -29,14 +29,14 @@ def serialize_json(value: ComponentConfigurationUpdate) -> dict:
         import capo_greengrassv2.types.component_configuration_path_list
 
         out["reset"] = (
-            capo_greengrassv2.types.component_configuration_path_list.serialize_json(
+            capo_greengrassv2.types.component_configuration_path_list._serialize_json(
                 value["reset"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConfigurationUpdate:
+def _deserialize_json(data: dict) -> ComponentConfigurationUpdate:
     out: ComponentConfigurationUpdate = {}  # type: ignore[typeddict-item]
     if data.get("merge") is not None:
         out["merge"] = data["merge"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ComponentConfigurationUpdate:
         import capo_greengrassv2.types.component_configuration_path_list
 
         out["reset"] = (
-            capo_greengrassv2.types.component_configuration_path_list.deserialize_json(
+            capo_greengrassv2.types.component_configuration_path_list._deserialize_json(
                 data["reset"]
             )
         )

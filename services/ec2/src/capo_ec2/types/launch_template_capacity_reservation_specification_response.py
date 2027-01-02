@@ -23,7 +23,7 @@ class LaunchTemplateCapacityReservationSpecificationResponse(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateCapacityReservationSpecificationResponse:
     out: LaunchTemplateCapacityReservationSpecificationResponse = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_ec2.types.capacity_reservation_preference.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_preference._deserialize_ec2_query(
                 child_capacity_reservation_preference
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.capacity_reservation_target_response
 
         out["capacity_reservation_target"] = (
-            capo_ec2.types.capacity_reservation_target_response.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_target_response._deserialize_ec2_query(
                 child_capacity_reservation_target
             )
         )

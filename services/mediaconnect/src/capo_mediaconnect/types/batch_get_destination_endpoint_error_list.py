@@ -11,7 +11,7 @@ BatchGetDestinationEndpointErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetDestinationEndpointErrorList:
+def _deserialize_json(data: list) -> BatchGetDestinationEndpointErrorList:
     import capo_mediaconnect.types.batch_get_destination_endpoint_error
 
     out: BatchGetDestinationEndpointErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetDestinationEndpointErrorList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.batch_get_destination_endpoint_error.deserialize_json(
+            capo_mediaconnect.types.batch_get_destination_endpoint_error._deserialize_json(
                 item
             )
         )

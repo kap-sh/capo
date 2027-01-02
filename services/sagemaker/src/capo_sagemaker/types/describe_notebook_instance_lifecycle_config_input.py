@@ -16,7 +16,9 @@ class DescribeNotebookInstanceLifecycleConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeNotebookInstanceLifecycleConfigInput) -> dict:
+def _serialize_aws_json_1_1(
+    value: DescribeNotebookInstanceLifecycleConfigInput,
+) -> dict:
     out: dict = {}
     if "notebook_instance_lifecycle_config_name" in value:
         out["NotebookInstanceLifecycleConfigName"] = value[

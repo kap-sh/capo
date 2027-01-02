@@ -9,5 +9,5 @@ LayerList: TypeAlias = list["capo_inspector2.types.lambda_layer_arn.LambdaLayerA
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LayerList:
+def _deserialize_json(data: list) -> LayerList:
     return [item for item in data if item is not None]

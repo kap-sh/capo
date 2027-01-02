@@ -6,5 +6,5 @@ ChecksumType: TypeAlias = Literal["SHA1",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChecksumType:
+def _deserialize_json(data: str) -> ChecksumType:
     return cast(ChecksumType, data)

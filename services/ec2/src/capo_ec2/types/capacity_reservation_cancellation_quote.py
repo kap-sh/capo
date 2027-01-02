@@ -48,7 +48,7 @@ class CapacityReservationCancellationQuote(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
     out: CapacityReservationCancellationQuote = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_cancellation_quote_id = el.find(
         "capacityReservationCancellationQuoteId"
@@ -64,15 +64,17 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
     if child_create_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_time
+        out["create_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_time
+            )
         )
     child_expiration_time = el.find("expirationTime")
     if child_expiration_time is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["expiration_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_expiration_time
             )
         )
@@ -81,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
         import capo_ec2.types.capacity_reservation_cancellation_quote_state
 
         out["quote_state"] = (
-            capo_ec2.types.capacity_reservation_cancellation_quote_state.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_cancellation_quote_state._deserialize_ec2_query(
                 child_quote_state
             )
         )
@@ -90,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
         import capo_ec2.types.capacity_reservation_configuration
 
         out["current_configuration"] = (
-            capo_ec2.types.capacity_reservation_configuration.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_configuration._deserialize_ec2_query(
                 child_current_configuration
             )
         )
@@ -99,7 +101,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
         import capo_ec2.types.cancellation_terms_set
 
         out["cancellation_terms"] = (
-            capo_ec2.types.cancellation_terms_set.deserialize_ec2_query(
+            capo_ec2.types.cancellation_terms_set._deserialize_ec2_query(
                 child_cancellation_terms
             )
         )
@@ -107,5 +109,5 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

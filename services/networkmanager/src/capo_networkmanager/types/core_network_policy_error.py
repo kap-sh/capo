@@ -18,7 +18,7 @@ class CoreNetworkPolicyError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkPolicyError:
+def _deserialize_json(data: dict) -> CoreNetworkPolicyError:
     out: CoreNetworkPolicyError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

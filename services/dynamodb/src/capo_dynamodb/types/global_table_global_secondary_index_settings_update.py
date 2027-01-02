@@ -24,7 +24,7 @@ class GlobalTableGlobalSecondaryIndexSettingsUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: GlobalTableGlobalSecondaryIndexSettingsUpdate,
 ) -> dict:
     out: dict = {}
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(
         import capo_dynamodb.types.auto_scaling_settings_update
 
         out["ProvisionedWriteCapacityAutoScalingSettingsUpdate"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_update._serialize_aws_json_1_0(
                 value["provisioned_write_capacity_auto_scaling_settings_update"]
             )
         )

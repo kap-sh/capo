@@ -8,6 +8,6 @@ class TagResourceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TagResourceOutput:
+def _deserialize_cbor(data: dict) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     return out

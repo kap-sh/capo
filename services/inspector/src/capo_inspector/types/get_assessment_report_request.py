@@ -20,19 +20,19 @@ class GetAssessmentReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAssessmentReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAssessmentReportRequest) -> dict:
     out: dict = {}
     out["assessmentRunArn"] = value["assessment_run_arn"]
     import capo_inspector.types.report_file_format
 
     out["reportFileFormat"] = (
-        capo_inspector.types.report_file_format.serialize_aws_json_1_1(
+        capo_inspector.types.report_file_format._serialize_aws_json_1_1(
             value["report_file_format"]
         )
     )
     import capo_inspector.types.report_type
 
-    out["reportType"] = capo_inspector.types.report_type.serialize_aws_json_1_1(
+    out["reportType"] = capo_inspector.types.report_type._serialize_aws_json_1_1(
         value["report_type"]
     )
     return out

@@ -17,14 +17,14 @@ class MemberFabricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFabricConfiguration) -> dict:
+def _serialize_json(value: MemberFabricConfiguration) -> dict:
     out: dict = {}
     out["AdminUsername"] = value["admin_username"]
     out["AdminPassword"] = value["admin_password"]
     return out
 
 
-def redact_sensitive(value: MemberFabricConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MemberFabricConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_password" in value:
         out["admin_password"] = "*** Sensitive Data Redacted ***"

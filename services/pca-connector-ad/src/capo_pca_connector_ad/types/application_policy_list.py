@@ -11,16 +11,16 @@ ApplicationPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPolicyList) -> list:
+def _serialize_json(value: ApplicationPolicyList) -> list:
     import capo_pca_connector_ad.types.application_policy
 
     out: list = []
     for item in value:
-        out.append(capo_pca_connector_ad.types.application_policy.serialize_json(item))
+        out.append(capo_pca_connector_ad.types.application_policy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ApplicationPolicyList:
+def _deserialize_json(data: list) -> ApplicationPolicyList:
     import capo_pca_connector_ad.types.application_policy
 
     out: ApplicationPolicyList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> ApplicationPolicyList:
         if item is None:
             continue
         out.append(
-            capo_pca_connector_ad.types.application_policy.deserialize_json(item)
+            capo_pca_connector_ad.types.application_policy._deserialize_json(item)
         )
     return out

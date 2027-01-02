@@ -29,7 +29,7 @@ class AllocateHostedConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllocateHostedConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: AllocateHostedConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: AllocateHostedConnectionRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocateHostedConnectionRequest) -> dict:
+def _serialize_cbor(value: AllocateHostedConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
@@ -56,5 +56,5 @@ def serialize_cbor(value: AllocateHostedConnectionRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     return out

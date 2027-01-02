@@ -11,10 +11,12 @@ ResourceActivitiesFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceActivitiesFilterList) -> list:
+def _serialize_cbor(value: ResourceActivitiesFilterList) -> list:
     import capo_assurance.types.resource_activities_filter
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.resource_activities_filter.serialize_cbor(item))
+        out.append(
+            capo_assurance.types.resource_activities_filter._serialize_cbor(item)
+        )
     return out

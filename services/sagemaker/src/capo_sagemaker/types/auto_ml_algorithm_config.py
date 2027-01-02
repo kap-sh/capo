@@ -16,26 +16,26 @@ class AutoMLAlgorithmConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLAlgorithmConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLAlgorithmConfig) -> dict:
     out: dict = {}
     if "auto_ml_algorithms" in value:
         import capo_sagemaker.types.auto_ml_algorithms
 
         out["AutoMLAlgorithms"] = (
-            capo_sagemaker.types.auto_ml_algorithms.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms._serialize_aws_json_1_1(
                 value["auto_ml_algorithms"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLAlgorithmConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLAlgorithmConfig:
     out: AutoMLAlgorithmConfig = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLAlgorithms") is not None:
         import capo_sagemaker.types.auto_ml_algorithms
 
         out["auto_ml_algorithms"] = (
-            capo_sagemaker.types.auto_ml_algorithms.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms._deserialize_aws_json_1_1(
                 data["AutoMLAlgorithms"]
             )
         )

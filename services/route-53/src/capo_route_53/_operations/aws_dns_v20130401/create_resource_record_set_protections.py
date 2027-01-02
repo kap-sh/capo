@@ -50,27 +50,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidResourceRecordSetProtectionBatch":
-            raise capo_route_53.errors.invalid_resource_record_set_protection_batch.InvalidResourceRecordSetProtectionBatch.from_xml(
+            raise capo_route_53.errors.invalid_resource_record_set_protection_batch.InvalidResourceRecordSetProtectionBatch._from_xml(
                 error_el, message, response=response
             )
         case "LimitsExceeded":
-            raise capo_route_53.errors.limits_exceeded.LimitsExceeded.from_xml(
+            raise capo_route_53.errors.limits_exceeded.LimitsExceeded._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case "ProtectionAlreadyExists":
-            raise capo_route_53.errors.protection_already_exists.ProtectionAlreadyExists.from_xml(
+            raise capo_route_53.errors.protection_already_exists.ProtectionAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -145,7 +145,7 @@ def build_request(
 
     root = Element("CreateResourceRecordSetProtectionsRequest")
     if "protections" in input_:
-        capo_route_53.types.resource_record_set_protection_config_batch.serialize_xml(
+        capo_route_53.types.resource_record_set_protection_config_batch._serialize_xml(
             input_["protections"], root, "Protections"
         )
     body: bytes | None = tostring(root)

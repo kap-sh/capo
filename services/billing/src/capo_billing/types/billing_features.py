@@ -9,10 +9,10 @@ BillingFeatures: TypeAlias = list["capo_billing.types.billing_feature.BillingFea
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingFeatures) -> list:
+def _serialize_aws_json_1_0(value: BillingFeatures) -> list:
     import capo_billing.types.billing_feature
 
     out: list = []
     for item in value:
-        out.append(capo_billing.types.billing_feature.serialize_aws_json_1_0(item))
+        out.append(capo_billing.types.billing_feature._serialize_aws_json_1_0(item))
     return out

@@ -19,13 +19,13 @@ class ListVirtualClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVirtualClustersResponse:
+def _deserialize_json(data: dict) -> ListVirtualClustersResponse:
     out: ListVirtualClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualClusters") is not None:
         import capo_emr_containers.types.virtual_clusters
 
         out["virtual_clusters"] = (
-            capo_emr_containers.types.virtual_clusters.deserialize_json(
+            capo_emr_containers.types.virtual_clusters._deserialize_json(
                 data["virtualClusters"]
             )
         )

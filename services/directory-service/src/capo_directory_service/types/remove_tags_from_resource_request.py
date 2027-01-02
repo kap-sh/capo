@@ -17,24 +17,24 @@ class RemoveTagsFromResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromResourceRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_directory_service.types.tag_keys
 
-    out["TagKeys"] = capo_directory_service.types.tag_keys.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_directory_service.types.tag_keys._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RemoveTagsFromResourceRequest) -> dict:
+def _serialize_cbor(value: RemoveTagsFromResourceRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_directory_service.types.tag_keys
 
-    out["TagKeys"] = capo_directory_service.types.tag_keys.serialize_cbor(
+    out["TagKeys"] = capo_directory_service.types.tag_keys._serialize_cbor(
         value["tag_keys"]
     )
     return out

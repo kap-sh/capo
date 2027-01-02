@@ -14,7 +14,7 @@ class CreateStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStreamOutput:
+def _deserialize_json(data: dict) -> CreateStreamOutput:
     out: CreateStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]

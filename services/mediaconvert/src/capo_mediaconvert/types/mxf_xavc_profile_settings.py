@@ -21,13 +21,13 @@ class MxfXavcProfileSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfXavcProfileSettings) -> dict:
+def _serialize_json(value: MxfXavcProfileSettings) -> dict:
     out: dict = {}
     if "duration_mode" in value:
         import capo_mediaconvert.types.mxf_xavc_duration_mode
 
         out["durationMode"] = (
-            capo_mediaconvert.types.mxf_xavc_duration_mode.serialize_json(
+            capo_mediaconvert.types.mxf_xavc_duration_mode._serialize_json(
                 value["duration_mode"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: MxfXavcProfileSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MxfXavcProfileSettings:
+def _deserialize_json(data: dict) -> MxfXavcProfileSettings:
     out: MxfXavcProfileSettings = {}  # type: ignore[typeddict-item]
     if data.get("durationMode") is not None:
         import capo_mediaconvert.types.mxf_xavc_duration_mode
 
         out["duration_mode"] = (
-            capo_mediaconvert.types.mxf_xavc_duration_mode.deserialize_json(
+            capo_mediaconvert.types.mxf_xavc_duration_mode._deserialize_json(
                 data["durationMode"]
             )
         )

@@ -9,9 +9,9 @@ GrowthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrowthType) -> str:
+def _serialize_json(value: GrowthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GrowthType:
+def _deserialize_json(data: str) -> GrowthType:
     return cast(GrowthType, data)

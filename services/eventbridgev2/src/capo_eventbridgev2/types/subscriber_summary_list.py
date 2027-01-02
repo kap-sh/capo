@@ -11,12 +11,12 @@ SubscriberSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SubscriberSummaryList:
+def _deserialize_cbor(data: list) -> SubscriberSummaryList:
     import capo_eventbridgev2.types.subscriber_summary
 
     out: SubscriberSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eventbridgev2.types.subscriber_summary.deserialize_cbor(item))
+        out.append(capo_eventbridgev2.types.subscriber_summary._deserialize_cbor(item))
     return out

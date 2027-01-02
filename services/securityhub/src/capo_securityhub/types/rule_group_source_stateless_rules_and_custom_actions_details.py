@@ -21,13 +21,15 @@ class RuleGroupSourceStatelessRulesAndCustomActionsDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRulesAndCustomActionsDetails) -> dict:
+def _serialize_json(
+    value: RuleGroupSourceStatelessRulesAndCustomActionsDetails,
+) -> dict:
     out: dict = {}
     if "custom_actions" in value:
         import capo_securityhub.types.rule_group_source_custom_actions_list
 
         out["CustomActions"] = (
-            capo_securityhub.types.rule_group_source_custom_actions_list.serialize_json(
+            capo_securityhub.types.rule_group_source_custom_actions_list._serialize_json(
                 value["custom_actions"]
             )
         )
@@ -35,14 +37,14 @@ def serialize_json(value: RuleGroupSourceStatelessRulesAndCustomActionsDetails) 
         import capo_securityhub.types.rule_group_source_stateless_rules_list
 
         out["StatelessRules"] = (
-            capo_securityhub.types.rule_group_source_stateless_rules_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rules_list._serialize_json(
                 value["stateless_rules"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> RuleGroupSourceStatelessRulesAndCustomActionsDetails:
     out: RuleGroupSourceStatelessRulesAndCustomActionsDetails = {}  # type: ignore[typeddict-item]
@@ -50,7 +52,7 @@ def deserialize_json(
         import capo_securityhub.types.rule_group_source_custom_actions_list
 
         out["custom_actions"] = (
-            capo_securityhub.types.rule_group_source_custom_actions_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_custom_actions_list._deserialize_json(
                 data["CustomActions"]
             )
         )
@@ -58,7 +60,7 @@ def deserialize_json(
         import capo_securityhub.types.rule_group_source_stateless_rules_list
 
         out["stateless_rules"] = (
-            capo_securityhub.types.rule_group_source_stateless_rules_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rules_list._deserialize_json(
                 data["StatelessRules"]
             )
         )

@@ -55,7 +55,7 @@ class ResourceEndpointAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceEndpointAssociationSummary:
+def _deserialize_json(data: dict) -> ResourceEndpointAssociationSummary:
     out: ResourceEndpointAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> ResourceEndpointAssociationSummary:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("payerResponsibility") is not None:
         import capo_vpc_lattice.types.payer_responsibility_list
 
         out["payer_responsibility"] = (
-            capo_vpc_lattice.types.payer_responsibility_list.deserialize_json(
+            capo_vpc_lattice.types.payer_responsibility_list._deserialize_json(
                 data["payerResponsibility"]
             )
         )

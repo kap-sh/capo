@@ -41,7 +41,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeClusterVersionsResult")
     out: capo_redshift.types.cluster_versions_message.ClusterVersionsMessage = (
-        capo_redshift.types.cluster_versions_message.deserialize_query(
+        capo_redshift.types.cluster_versions_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeClusterVersionsResult")
     out: capo_redshift.types.cluster_versions_message.ClusterVersionsMessage = (
-        capo_redshift.types.cluster_versions_message.deserialize_query(
+        capo_redshift.types.cluster_versions_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeClusterVersions"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_cluster_versions_message.serialize_query(
+    capo_redshift.types.describe_cluster_versions_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

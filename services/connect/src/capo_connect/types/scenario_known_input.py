@@ -17,14 +17,14 @@ class ScenarioKnownInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScenarioKnownInput) -> dict:
+def _serialize_json(value: ScenarioKnownInput) -> dict:
     out: dict = {}
     out["InputName"] = value["input_name"]
     out["InputValue"] = value["input_value"]
     return out
 
 
-def deserialize_json(data: dict) -> ScenarioKnownInput:
+def _deserialize_json(data: dict) -> ScenarioKnownInput:
     out: ScenarioKnownInput = {}  # type: ignore[typeddict-item]
     if data.get("InputName") is not None:
         out["input_name"] = data["InputName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ScenarioKnownInput:
     return out
 
 
-def redact_sensitive(value: ScenarioKnownInput) -> dict[str, Any]:
+def _redact_sensitive(value: ScenarioKnownInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_name" in value:
         out["input_name"] = "*** Sensitive Data Redacted ***"

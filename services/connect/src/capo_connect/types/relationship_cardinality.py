@@ -10,9 +10,9 @@ RelationshipCardinality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationshipCardinality) -> str:
+def _serialize_json(value: RelationshipCardinality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RelationshipCardinality:
+def _deserialize_json(data: str) -> RelationshipCardinality:
     return cast(RelationshipCardinality, data)

@@ -32,7 +32,7 @@ class InstanceFleetModifyConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceFleetModifyConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstanceFleetModifyConfig) -> dict:
     out: dict = {}
     if "instance_fleet_id" in value:
         out["InstanceFleetId"] = value["instance_fleet_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: InstanceFleetModifyConfig) -> dict:
         import capo_emr.types.instance_fleet_resizing_specifications
 
         out["ResizeSpecifications"] = (
-            capo_emr.types.instance_fleet_resizing_specifications.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_resizing_specifications._serialize_aws_json_1_1(
                 value["resize_specifications"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: InstanceFleetModifyConfig) -> dict:
         import capo_emr.types.instance_type_config_list
 
         out["InstanceTypeConfigs"] = (
-            capo_emr.types.instance_type_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_type_config_list._serialize_aws_json_1_1(
                 value["instance_type_configs"]
             )
         )

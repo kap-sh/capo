@@ -29,7 +29,7 @@ class Standard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Standard:
+def _deserialize_json(data: dict) -> Standard:
     out: Standard = {}  # type: ignore[typeddict-item]
     if data.get("StandardsArn") is not None:
         out["standards_arn"] = data["StandardsArn"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> Standard:
     if data.get("Provider") is not None:
         import capo_securityhub.types.standards_provider
 
-        out["provider"] = capo_securityhub.types.standards_provider.deserialize_json(
+        out["provider"] = capo_securityhub.types.standards_provider._deserialize_json(
             data["Provider"]
         )
     if data.get("StandardsManagedBy") is not None:
         import capo_securityhub.types.standards_managed_by
 
         out["standards_managed_by"] = (
-            capo_securityhub.types.standards_managed_by.deserialize_json(
+            capo_securityhub.types.standards_managed_by._deserialize_json(
                 data["StandardsManagedBy"]
             )
         )

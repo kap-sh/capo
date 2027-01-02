@@ -24,21 +24,23 @@ class GetPredictiveScalingForecastAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetPredictiveScalingForecastAnswer:
+def _deserialize_query(el: Element) -> GetPredictiveScalingForecastAnswer:
     out: GetPredictiveScalingForecastAnswer = {}  # type: ignore[typeddict-item]
     child_load_forecast = el.find("LoadForecast")
     if child_load_forecast is not None:
         import capo_auto_scaling.types.load_forecasts
 
-        out["load_forecast"] = capo_auto_scaling.types.load_forecasts.deserialize_query(
-            child_load_forecast
+        out["load_forecast"] = (
+            capo_auto_scaling.types.load_forecasts._deserialize_query(
+                child_load_forecast
+            )
         )
     child_capacity_forecast = el.find("CapacityForecast")
     if child_capacity_forecast is not None:
         import capo_auto_scaling.types.capacity_forecast
 
         out["capacity_forecast"] = (
-            capo_auto_scaling.types.capacity_forecast.deserialize_query(
+            capo_auto_scaling.types.capacity_forecast._deserialize_query(
                 child_capacity_forecast
             )
         )
@@ -46,7 +48,7 @@ def deserialize_query(el: Element) -> GetPredictiveScalingForecastAnswer:
     if child_update_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["update_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["update_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_update_time
         )
     return out

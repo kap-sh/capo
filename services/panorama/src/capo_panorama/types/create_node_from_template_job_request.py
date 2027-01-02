@@ -36,7 +36,7 @@ class CreateNodeFromTemplateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeFromTemplateJobRequest) -> dict:
+def _serialize_json(value: CreateNodeFromTemplateJobRequest) -> dict:
     out: dict = {}
     out["TemplateType"] = value["template_type"]
     out["OutputPackageName"] = value["output_package_name"]
@@ -47,26 +47,26 @@ def serialize_json(value: CreateNodeFromTemplateJobRequest) -> dict:
     import capo_panorama.types.template_parameters_map
 
     out["TemplateParameters"] = (
-        capo_panorama.types.template_parameters_map.serialize_json(
+        capo_panorama.types.template_parameters_map._serialize_json(
             value["template_parameters"]
         )
     )
     if "job_tags" in value:
         import capo_panorama.types.job_tags_list
 
-        out["JobTags"] = capo_panorama.types.job_tags_list.serialize_json(
+        out["JobTags"] = capo_panorama.types.job_tags_list._serialize_json(
             value["job_tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateNodeFromTemplateJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNodeFromTemplateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_parameters" in value:
         import capo_panorama.types.template_parameters_map
 
         out["template_parameters"] = (
-            capo_panorama.types.template_parameters_map.redact_sensitive(
+            capo_panorama.types.template_parameters_map._redact_sensitive(
                 value["template_parameters"]
             )
         )

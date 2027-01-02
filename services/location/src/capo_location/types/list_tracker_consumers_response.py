@@ -17,12 +17,12 @@ class ListTrackerConsumersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTrackerConsumersResponse:
+def _deserialize_json(data: dict) -> ListTrackerConsumersResponse:
     out: ListTrackerConsumersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConsumerArns") is not None:
         import capo_location.types.arn_list
 
-        out["consumer_arns"] = capo_location.types.arn_list.deserialize_json(
+        out["consumer_arns"] = capo_location.types.arn_list._deserialize_json(
             data["ConsumerArns"]
         )
     else:

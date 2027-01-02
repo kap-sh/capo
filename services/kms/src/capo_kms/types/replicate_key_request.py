@@ -31,7 +31,7 @@ class ReplicateKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicateKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: ReplicateKeyRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     out["ReplicaRegion"] = value["replica_region"]
@@ -46,5 +46,5 @@ def serialize_aws_json_1_1(value: ReplicateKeyRequest) -> dict:
     if "tags" in value:
         import capo_kms.types.tag_list
 
-        out["Tags"] = capo_kms.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kms.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

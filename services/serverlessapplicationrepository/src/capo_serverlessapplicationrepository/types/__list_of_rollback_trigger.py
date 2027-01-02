@@ -11,13 +11,13 @@ __listOfRollbackTrigger: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRollbackTrigger) -> list:
+def _serialize_json(value: __listOfRollbackTrigger) -> list:
     import capo_serverlessapplicationrepository.types.rollback_trigger
 
     out: list = []
     for item in value:
         out.append(
-            capo_serverlessapplicationrepository.types.rollback_trigger.serialize_json(
+            capo_serverlessapplicationrepository.types.rollback_trigger._serialize_json(
                 item
             )
         )

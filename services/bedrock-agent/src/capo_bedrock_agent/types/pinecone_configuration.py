@@ -31,7 +31,7 @@ class PineconeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PineconeConfiguration) -> dict:
+def _serialize_json(value: PineconeConfiguration) -> dict:
     out: dict = {}
     out["connectionString"] = value["connection_string"]
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
@@ -40,14 +40,14 @@ def serialize_json(value: PineconeConfiguration) -> dict:
     import capo_bedrock_agent.types.pinecone_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.pinecone_field_mapping.serialize_json(
+        capo_bedrock_agent.types.pinecone_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PineconeConfiguration:
+def _deserialize_json(data: dict) -> PineconeConfiguration:
     out: PineconeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("connectionString") is not None:
         out["connection_string"] = data["connectionString"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> PineconeConfiguration:
         import capo_bedrock_agent.types.pinecone_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.pinecone_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.pinecone_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )

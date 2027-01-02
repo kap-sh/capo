@@ -32,13 +32,13 @@ class IdentityProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityProviderSummary:
+def _deserialize_json(data: dict) -> IdentityProviderSummary:
     out: IdentityProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProvider") is not None:
         import capo_license_manager_user_subscriptions.types.identity_provider
 
         out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
+            capo_license_manager_user_subscriptions.types.identity_provider._deserialize_json(
                 data["IdentityProvider"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> IdentityProviderSummary:
         import capo_license_manager_user_subscriptions.types.settings
 
         out["settings"] = (
-            capo_license_manager_user_subscriptions.types.settings.deserialize_json(
+            capo_license_manager_user_subscriptions.types.settings._deserialize_json(
                 data["Settings"]
             )
         )

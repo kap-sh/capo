@@ -18,14 +18,14 @@ class GetBucketIntelligentTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketIntelligentTieringConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketIntelligentTieringConfigurationOutput:
     out: GetBucketIntelligentTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_intelligent_tiering_configuration = el.find("IntelligentTieringConfiguration")
     if child_intelligent_tiering_configuration is not None:
         import capo_s3.types.intelligent_tiering_configuration
 
         out["intelligent_tiering_configuration"] = (
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(
+            capo_s3.types.intelligent_tiering_configuration._deserialize_xml(
                 child_intelligent_tiering_configuration
             )
         )

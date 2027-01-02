@@ -58,14 +58,14 @@ class CreateOAuthClientApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuthClientApplicationRequest) -> dict:
+def _serialize_json(value: CreateOAuthClientApplicationRequest) -> dict:
     out: dict = {}
     out["OAuthClientApplicationId"] = value["o_auth_client_application_id"]
     out["Name"] = value["name"]
     import capo_quicksight.types.o_auth_client_authentication_type
 
     out["OAuthClientAuthenticationType"] = (
-        capo_quicksight.types.o_auth_client_authentication_type.serialize_json(
+        capo_quicksight.types.o_auth_client_authentication_type._serialize_json(
             value["o_auth_client_authentication_type"]
         )
     )
@@ -81,25 +81,25 @@ def serialize_json(value: CreateOAuthClientApplicationRequest) -> dict:
     if "data_source_type" in value:
         import capo_quicksight.types.data_source_type
 
-        out["DataSourceType"] = capo_quicksight.types.data_source_type.serialize_json(
+        out["DataSourceType"] = capo_quicksight.types.data_source_type._serialize_json(
             value["data_source_type"]
         )
     if "identity_provider_vpc_connection_properties" in value:
         import capo_quicksight.types.vpc_connection_properties
 
         out["IdentityProviderVpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["identity_provider_vpc_connection_properties"]
             )
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateOAuthClientApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOAuthClientApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

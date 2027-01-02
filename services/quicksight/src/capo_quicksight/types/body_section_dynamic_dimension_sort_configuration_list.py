@@ -11,21 +11,21 @@ BodySectionDynamicDimensionSortConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionDynamicDimensionSortConfigurationList) -> list:
+def _serialize_json(value: BodySectionDynamicDimensionSortConfigurationList) -> list:
     import capo_quicksight.types.column_sort
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_sort.serialize_json(item))
+        out.append(capo_quicksight.types.column_sort._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> BodySectionDynamicDimensionSortConfigurationList:
+def _deserialize_json(data: list) -> BodySectionDynamicDimensionSortConfigurationList:
     import capo_quicksight.types.column_sort
 
     out: BodySectionDynamicDimensionSortConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.column_sort.deserialize_json(item))
+        out.append(capo_quicksight.types.column_sort._deserialize_json(item))
     return out

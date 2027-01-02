@@ -13,19 +13,19 @@ TrafficPolicySummaries: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TrafficPolicySummaries:
+def _deserialize_xml(el: Element) -> TrafficPolicySummaries:
     import capo_route_53.types.traffic_policy_summary
 
     out: TrafficPolicySummaries = []
     for child in el.findall("TrafficPolicySummary"):
-        out.append(capo_route_53.types.traffic_policy_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.traffic_policy_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> TrafficPolicySummaries:
+def _deserialize_xml_flat(parent: Element, tag: str) -> TrafficPolicySummaries:
     import capo_route_53.types.traffic_policy_summary
 
     out: TrafficPolicySummaries = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.traffic_policy_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.traffic_policy_summary._deserialize_xml(child))
     return out

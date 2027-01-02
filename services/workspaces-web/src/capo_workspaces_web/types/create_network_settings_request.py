@@ -28,34 +28,36 @@ class CreateNetworkSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkSettingsRequest) -> dict:
+def _serialize_json(value: CreateNetworkSettingsRequest) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     import capo_workspaces_web.types.subnet_id_list
 
-    out["subnetIds"] = capo_workspaces_web.types.subnet_id_list.serialize_json(
+    out["subnetIds"] = capo_workspaces_web.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_workspaces_web.types.security_group_id_list
 
     out["securityGroupIds"] = (
-        capo_workspaces_web.types.security_group_id_list.serialize_json(
+        capo_workspaces_web.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateNetworkSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNetworkSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     return out

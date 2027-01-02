@@ -23,16 +23,16 @@ class BatchAddChannelRoleToAccessorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAddChannelRoleToAccessorsInput) -> dict:
+def _serialize_json(value: BatchAddChannelRoleToAccessorsInput) -> dict:
     out: dict = {}
     import capo_repostspace.types.accessor_id_list
 
-    out["accessorIds"] = capo_repostspace.types.accessor_id_list.serialize_json(
+    out["accessorIds"] = capo_repostspace.types.accessor_id_list._serialize_json(
         value["accessor_ids"]
     )
     import capo_repostspace.types.channel_role
 
-    out["channelRole"] = capo_repostspace.types.channel_role.serialize_json(
+    out["channelRole"] = capo_repostspace.types.channel_role._serialize_json(
         value["channel_role"]
     )
     return out

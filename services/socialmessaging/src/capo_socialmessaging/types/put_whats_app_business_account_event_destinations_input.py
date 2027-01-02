@@ -17,13 +17,13 @@ class PutWhatsAppBusinessAccountEventDestinationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutWhatsAppBusinessAccountEventDestinationsInput) -> dict:
+def _serialize_json(value: PutWhatsAppBusinessAccountEventDestinationsInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_socialmessaging.types.whats_app_business_account_event_destinations
 
     out["eventDestinations"] = (
-        capo_socialmessaging.types.whats_app_business_account_event_destinations.serialize_json(
+        capo_socialmessaging.types.whats_app_business_account_event_destinations._serialize_json(
             value["event_destinations"]
         )
     )

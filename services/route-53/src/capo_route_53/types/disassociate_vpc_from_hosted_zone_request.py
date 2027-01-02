@@ -24,12 +24,12 @@ class DisassociateVPCFromHostedZoneRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DisassociateVPCFromHostedZoneRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.vpc
 
-    capo_route_53.types.vpc.serialize_xml(value["vpc"], el, "VPC")
+    capo_route_53.types.vpc._serialize_xml(value["vpc"], el, "VPC")
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])

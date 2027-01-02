@@ -14,6 +14,6 @@ class GetSiteToSiteVpnAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSiteToSiteVpnAttachmentRequest) -> dict:
+def _serialize_json(value: GetSiteToSiteVpnAttachmentRequest) -> dict:
     out: dict = {}
     return out

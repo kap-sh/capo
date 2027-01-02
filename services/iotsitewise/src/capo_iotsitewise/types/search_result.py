@@ -34,7 +34,7 @@ class SearchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchResult:
+def _deserialize_json(data: dict) -> SearchResult:
     out: SearchResult = {}  # type: ignore[typeddict-item]
     if data.get("searchId") is not None:
         out["search_id"] = data["searchId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SearchResult:
     if data.get("startTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTimestamp"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SearchResult:
     if data.get("endTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTimestamp"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SearchResult:
     if data.get("topTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["top_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["top_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["topTimestamp"]
         )
     else:

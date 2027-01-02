@@ -14,13 +14,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_timestream_influxdb.types.response_tag_map
 
         out["tags"] = (
-            capo_timestream_influxdb.types.response_tag_map.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.response_tag_map._deserialize_aws_json_1_0(
                 data["tags"]
             )
         )

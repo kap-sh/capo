@@ -29,7 +29,7 @@ class ListMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetricsRequest) -> dict:
+def _serialize_json(value: ListMetricsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -38,7 +38,7 @@ def serialize_json(value: ListMetricsRequest) -> dict:
     if "fields" in value:
         import capo_resiliencehub.types.field_list
 
-        out["fields"] = capo_resiliencehub.types.field_list.serialize_json(
+        out["fields"] = capo_resiliencehub.types.field_list._serialize_json(
             value["fields"]
         )
     if "data_source" in value:
@@ -46,11 +46,13 @@ def serialize_json(value: ListMetricsRequest) -> dict:
     if "conditions" in value:
         import capo_resiliencehub.types.condition_list
 
-        out["conditions"] = capo_resiliencehub.types.condition_list.serialize_json(
+        out["conditions"] = capo_resiliencehub.types.condition_list._serialize_json(
             value["conditions"]
         )
     if "sorts" in value:
         import capo_resiliencehub.types.sort_list
 
-        out["sorts"] = capo_resiliencehub.types.sort_list.serialize_json(value["sorts"])
+        out["sorts"] = capo_resiliencehub.types.sort_list._serialize_json(
+            value["sorts"]
+        )
     return out

@@ -14,19 +14,21 @@ class ClientPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientPolicy) -> dict:
+def _serialize_json(value: ClientPolicy) -> dict:
     out: dict = {}
     if "tls" in value:
         import capo_app_mesh.types.client_policy_tls
 
-        out["tls"] = capo_app_mesh.types.client_policy_tls.serialize_json(value["tls"])
+        out["tls"] = capo_app_mesh.types.client_policy_tls._serialize_json(value["tls"])
     return out
 
 
-def deserialize_json(data: dict) -> ClientPolicy:
+def _deserialize_json(data: dict) -> ClientPolicy:
     out: ClientPolicy = {}  # type: ignore[typeddict-item]
     if data.get("tls") is not None:
         import capo_app_mesh.types.client_policy_tls
 
-        out["tls"] = capo_app_mesh.types.client_policy_tls.deserialize_json(data["tls"])
+        out["tls"] = capo_app_mesh.types.client_policy_tls._deserialize_json(
+            data["tls"]
+        )
     return out

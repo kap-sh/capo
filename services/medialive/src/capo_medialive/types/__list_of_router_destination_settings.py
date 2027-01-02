@@ -11,12 +11,12 @@ __listOfRouterDestinationSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRouterDestinationSettings) -> list:
+def _serialize_json(value: __listOfRouterDestinationSettings) -> list:
     import capo_medialive.types.router_destination_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.router_destination_settings.serialize_json(item)
+            capo_medialive.types.router_destination_settings._serialize_json(item)
         )
     return out

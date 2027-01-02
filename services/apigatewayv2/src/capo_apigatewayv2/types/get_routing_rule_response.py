@@ -32,13 +32,13 @@ class GetRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRoutingRuleResponse:
+def _deserialize_json(data: dict) -> GetRoutingRuleResponse:
     out: GetRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("actions") is not None:
         import capo_apigatewayv2.types.__list_of_routing_rule_action
 
         out["actions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_action.deserialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_action._deserialize_json(
                 data["actions"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetRoutingRuleResponse:
         import capo_apigatewayv2.types.__list_of_routing_rule_condition
 
         out["conditions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_condition.deserialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_condition._deserialize_json(
                 data["conditions"]
             )
         )

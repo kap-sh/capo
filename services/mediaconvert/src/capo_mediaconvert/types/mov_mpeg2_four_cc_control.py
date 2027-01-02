@@ -10,9 +10,9 @@ MovMpeg2FourCCControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MovMpeg2FourCCControl) -> str:
+def _serialize_json(value: MovMpeg2FourCCControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MovMpeg2FourCCControl:
+def _deserialize_json(data: str) -> MovMpeg2FourCCControl:
     return cast(MovMpeg2FourCCControl, data)

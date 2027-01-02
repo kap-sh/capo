@@ -27,7 +27,7 @@ class VoiceParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceParameters) -> dict:
+def _serialize_json(value: VoiceParameters) -> dict:
     out: dict = {}
     if "inline_template_body" in value:
         out["inlineTemplateBody"] = value["inline_template_body"]
@@ -39,14 +39,14 @@ def serialize_json(value: VoiceParameters) -> dict:
         import capo_endusermessaging.types.voice_message_body_text_type
 
         out["voiceMessageBodyTextType"] = (
-            capo_endusermessaging.types.voice_message_body_text_type.serialize_json(
+            capo_endusermessaging.types.voice_message_body_text_type._serialize_json(
                 value["voice_message_body_text_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VoiceParameters:
+def _deserialize_json(data: dict) -> VoiceParameters:
     out: VoiceParameters = {}  # type: ignore[typeddict-item]
     if data.get("inlineTemplateBody") is not None:
         out["inline_template_body"] = data["inlineTemplateBody"]
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> VoiceParameters:
         import capo_endusermessaging.types.voice_message_body_text_type
 
         out["voice_message_body_text_type"] = (
-            capo_endusermessaging.types.voice_message_body_text_type.deserialize_json(
+            capo_endusermessaging.types.voice_message_body_text_type._deserialize_json(
                 data["voiceMessageBodyTextType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VoiceParameters) -> dict[str, Any]:
+def _redact_sensitive(value: VoiceParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_template_body" in value:
         out["inline_template_body"] = "*** Sensitive Data Redacted ***"

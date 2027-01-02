@@ -34,7 +34,7 @@ class InputSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSourceSummary:
+def _deserialize_json(data: dict) -> InputSourceSummary:
     out: InputSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceId") is not None:
         out["input_source_id"] = data["inputSourceId"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> InputSourceSummary:
     if data.get("type") is not None:
         import capo_resiliencehubv2.types.input_source_type
 
-        out["type"] = capo_resiliencehubv2.types.input_source_type.deserialize_json(
+        out["type"] = capo_resiliencehubv2.types.input_source_type._deserialize_json(
             data["type"]
         )
     if data.get("resourceTags") is not None:
         import capo_resiliencehubv2.types.resource_tag_list
 
         out["resource_tags"] = (
-            capo_resiliencehubv2.types.resource_tag_list.deserialize_json(
+            capo_resiliencehubv2.types.resource_tag_list._deserialize_json(
                 data["resourceTags"]
             )
         )
@@ -61,26 +61,28 @@ def deserialize_json(data: dict) -> InputSourceSummary:
     if data.get("eks") is not None:
         import capo_resiliencehubv2.types.eks_source
 
-        out["eks"] = capo_resiliencehubv2.types.eks_source.deserialize_json(data["eks"])
+        out["eks"] = capo_resiliencehubv2.types.eks_source._deserialize_json(
+            data["eks"]
+        )
     if data.get("designFileS3Url") is not None:
         out["design_file_s3_url"] = data["designFileS3Url"]
     if data.get("createdAt") is not None:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InputSourceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: InputSourceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "eks" in value:
         import capo_resiliencehubv2.types.eks_source
 
-        out["eks"] = capo_resiliencehubv2.types.eks_source.redact_sensitive(
+        out["eks"] = capo_resiliencehubv2.types.eks_source._redact_sensitive(
             value["eks"]
         )
     return out

@@ -23,14 +23,14 @@ class LaunchTemplateConfig(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_template_specification" in value:
         import capo_ec2.types.fleet_launch_template_specification
 
-        capo_ec2.types.fleet_launch_template_specification.serialize_ec2_query(
+        capo_ec2.types.fleet_launch_template_specification._serialize_ec2_query(
             value["launch_template_specification"],
             pairs,
             f"{key_prefix}LaunchTemplateSpecification",
@@ -38,19 +38,19 @@ def serialize_ec2_query(
     if "overrides" in value:
         import capo_ec2.types.launch_template_overrides_list
 
-        capo_ec2.types.launch_template_overrides_list.serialize_ec2_query(
+        capo_ec2.types.launch_template_overrides_list._serialize_ec2_query(
             value["overrides"], pairs, f"{key_prefix}Overrides"
         )
 
 
-def deserialize_ec2_query(el: Element) -> LaunchTemplateConfig:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateConfig:
     out: LaunchTemplateConfig = {}  # type: ignore[typeddict-item]
     child_launch_template_specification = el.find("launchTemplateSpecification")
     if child_launch_template_specification is not None:
         import capo_ec2.types.fleet_launch_template_specification
 
         out["launch_template_specification"] = (
-            capo_ec2.types.fleet_launch_template_specification.deserialize_ec2_query(
+            capo_ec2.types.fleet_launch_template_specification._deserialize_ec2_query(
                 child_launch_template_specification
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateConfig:
         import capo_ec2.types.launch_template_overrides_list
 
         out["overrides"] = (
-            capo_ec2.types.launch_template_overrides_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_overrides_list._deserialize_ec2_query(
                 child_overrides
             )
         )

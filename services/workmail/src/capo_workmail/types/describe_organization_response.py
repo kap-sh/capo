@@ -42,7 +42,7 @@ class DescribeOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
     out: DescribeOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
     if data.get("CompletedDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["completed_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["CompletedDate"]
         )
     if data.get("ErrorMessage") is not None:

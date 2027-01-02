@@ -19,6 +19,6 @@ class GetMonitorScopeSuggestionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMonitorScopeSuggestionsInput) -> dict:
+def _serialize_json(value: GetMonitorScopeSuggestionsInput) -> dict:
     out: dict = {}
     return out

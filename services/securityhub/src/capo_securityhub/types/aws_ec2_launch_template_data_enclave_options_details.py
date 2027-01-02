@@ -14,14 +14,14 @@ class AwsEc2LaunchTemplateDataEnclaveOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataEnclaveOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataEnclaveOptionsDetails) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataEnclaveOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataEnclaveOptionsDetails:
     out: AwsEc2LaunchTemplateDataEnclaveOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

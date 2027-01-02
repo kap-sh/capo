@@ -31,13 +31,13 @@ class VideoSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelector) -> dict:
+def _serialize_json(value: VideoSelector) -> dict:
     out: dict = {}
     if "color_space" in value:
         import capo_medialive.types.video_selector_color_space
 
         out["colorSpace"] = (
-            capo_medialive.types.video_selector_color_space.serialize_json(
+            capo_medialive.types.video_selector_color_space._serialize_json(
                 value["color_space"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: VideoSelector) -> dict:
         import capo_medialive.types.video_selector_color_space_settings
 
         out["colorSpaceSettings"] = (
-            capo_medialive.types.video_selector_color_space_settings.serialize_json(
+            capo_medialive.types.video_selector_color_space_settings._serialize_json(
                 value["color_space_settings"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: VideoSelector) -> dict:
         import capo_medialive.types.video_selector_color_space_usage
 
         out["colorSpaceUsage"] = (
-            capo_medialive.types.video_selector_color_space_usage.serialize_json(
+            capo_medialive.types.video_selector_color_space_usage._serialize_json(
                 value["color_space_usage"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: VideoSelector) -> dict:
         import capo_medialive.types.video_selector_settings
 
         out["selectorSettings"] = (
-            capo_medialive.types.video_selector_settings.serialize_json(
+            capo_medialive.types.video_selector_settings._serialize_json(
                 value["selector_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelector:
+def _deserialize_json(data: dict) -> VideoSelector:
     out: VideoSelector = {}  # type: ignore[typeddict-item]
     if data.get("colorSpace") is not None:
         import capo_medialive.types.video_selector_color_space
 
         out["color_space"] = (
-            capo_medialive.types.video_selector_color_space.deserialize_json(
+            capo_medialive.types.video_selector_color_space._deserialize_json(
                 data["colorSpace"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_medialive.types.video_selector_color_space_settings
 
         out["color_space_settings"] = (
-            capo_medialive.types.video_selector_color_space_settings.deserialize_json(
+            capo_medialive.types.video_selector_color_space_settings._deserialize_json(
                 data["colorSpaceSettings"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_medialive.types.video_selector_color_space_usage
 
         out["color_space_usage"] = (
-            capo_medialive.types.video_selector_color_space_usage.deserialize_json(
+            capo_medialive.types.video_selector_color_space_usage._deserialize_json(
                 data["colorSpaceUsage"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_medialive.types.video_selector_settings
 
         out["selector_settings"] = (
-            capo_medialive.types.video_selector_settings.deserialize_json(
+            capo_medialive.types.video_selector_settings._deserialize_json(
                 data["selectorSettings"]
             )
         )

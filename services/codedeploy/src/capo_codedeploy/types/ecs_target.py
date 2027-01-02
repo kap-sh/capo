@@ -36,7 +36,7 @@ class ECSTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ECSTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ECSTarget:
     out: ECSTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -47,28 +47,28 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTarget:
     if data.get("lastUpdatedAt") is not None:
         import capo_codedeploy.types.time
 
-        out["last_updated_at"] = capo_codedeploy.types.time.deserialize_aws_json_1_1(
+        out["last_updated_at"] = capo_codedeploy.types.time._deserialize_aws_json_1_1(
             data["lastUpdatedAt"]
         )
     if data.get("lifecycleEvents") is not None:
         import capo_codedeploy.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_codedeploy.types.lifecycle_event_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lifecycle_event_list._deserialize_aws_json_1_1(
                 data["lifecycleEvents"]
             )
         )
     if data.get("status") is not None:
         import capo_codedeploy.types.target_status
 
-        out["status"] = capo_codedeploy.types.target_status.deserialize_aws_json_1_1(
+        out["status"] = capo_codedeploy.types.target_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("taskSetsInfo") is not None:
         import capo_codedeploy.types.ecs_task_set_list
 
         out["task_sets_info"] = (
-            capo_codedeploy.types.ecs_task_set_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.ecs_task_set_list._deserialize_aws_json_1_1(
                 data["taskSetsInfo"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ECSTarget:
+def _deserialize_cbor(data: dict) -> ECSTarget:
     out: ECSTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -87,28 +87,28 @@ def deserialize_cbor(data: dict) -> ECSTarget:
     if data.get("lastUpdatedAt") is not None:
         import capo_codedeploy.types.time
 
-        out["last_updated_at"] = capo_codedeploy.types.time.deserialize_cbor(
+        out["last_updated_at"] = capo_codedeploy.types.time._deserialize_cbor(
             data["lastUpdatedAt"]
         )
     if data.get("lifecycleEvents") is not None:
         import capo_codedeploy.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_codedeploy.types.lifecycle_event_list.deserialize_cbor(
+            capo_codedeploy.types.lifecycle_event_list._deserialize_cbor(
                 data["lifecycleEvents"]
             )
         )
     if data.get("status") is not None:
         import capo_codedeploy.types.target_status
 
-        out["status"] = capo_codedeploy.types.target_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.target_status._deserialize_cbor(
             data["status"]
         )
     if data.get("taskSetsInfo") is not None:
         import capo_codedeploy.types.ecs_task_set_list
 
         out["task_sets_info"] = (
-            capo_codedeploy.types.ecs_task_set_list.deserialize_cbor(
+            capo_codedeploy.types.ecs_task_set_list._deserialize_cbor(
                 data["taskSetsInfo"]
             )
         )

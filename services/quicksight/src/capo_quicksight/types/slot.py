@@ -16,7 +16,7 @@ class Slot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Slot) -> dict:
+def _serialize_json(value: Slot) -> dict:
     out: dict = {}
     if "slot_id" in value:
         out["SlotId"] = value["slot_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: Slot) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Slot:
+def _deserialize_json(data: dict) -> Slot:
     out: Slot = {}  # type: ignore[typeddict-item]
     if data.get("SlotId") is not None:
         out["slot_id"] = data["SlotId"]

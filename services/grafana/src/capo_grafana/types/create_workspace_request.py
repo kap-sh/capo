@@ -84,7 +84,7 @@ class CreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceRequest) -> dict:
+def _serialize_json(value: CreateWorkspaceRequest) -> dict:
     out: dict = {}
     out["accountAccessType"] = value["account_access_type"]
     if "client_token" in value:
@@ -98,7 +98,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
         import capo_grafana.types.data_source_types_list
 
         out["workspaceDataSources"] = (
-            capo_grafana.types.data_source_types_list.serialize_json(
+            capo_grafana.types.data_source_types_list._serialize_json(
                 value["workspace_data_sources"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
         import capo_grafana.types.notification_destinations_list
 
         out["workspaceNotificationDestinations"] = (
-            capo_grafana.types.notification_destinations_list.serialize_json(
+            capo_grafana.types.notification_destinations_list._serialize_json(
                 value["workspace_notification_destinations"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
         import capo_grafana.types.organizational_unit_list
 
         out["workspaceOrganizationalUnits"] = (
-            capo_grafana.types.organizational_unit_list.serialize_json(
+            capo_grafana.types.organizational_unit_list._serialize_json(
                 value["workspace_organizational_units"]
             )
         )
@@ -127,18 +127,18 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
     import capo_grafana.types.authentication_providers
 
     out["authenticationProviders"] = (
-        capo_grafana.types.authentication_providers.serialize_json(
+        capo_grafana.types.authentication_providers._serialize_json(
             value["authentication_providers"]
         )
     )
     if "tags" in value:
         import capo_grafana.types.tag_map
 
-        out["tags"] = capo_grafana.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_grafana.types.tag_map._serialize_json(value["tags"])
     if "vpc_configuration" in value:
         import capo_grafana.types.vpc_configuration
 
-        out["vpcConfiguration"] = capo_grafana.types.vpc_configuration.serialize_json(
+        out["vpcConfiguration"] = capo_grafana.types.vpc_configuration._serialize_json(
             value["vpc_configuration"]
         )
     if "configuration" in value:
@@ -147,7 +147,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
         import capo_grafana.types.network_access_configuration
 
         out["networkAccessControl"] = (
-            capo_grafana.types.network_access_configuration.serialize_json(
+            capo_grafana.types.network_access_configuration._serialize_json(
                 value["network_access_control"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateWorkspaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkspaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "organization_role_name" in value:
         out["organization_role_name"] = "*** Sensitive Data Redacted ***"

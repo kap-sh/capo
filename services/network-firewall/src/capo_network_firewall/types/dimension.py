@@ -14,13 +14,13 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Dimension) -> dict:
+def _serialize_aws_json_1_0(value: Dimension) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Dimension:
+def _deserialize_aws_json_1_0(data: dict) -> Dimension:
     out: Dimension = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> Dimension:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Dimension) -> dict:
+def _serialize_cbor(value: Dimension) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> Dimension:
+def _deserialize_cbor(data: dict) -> Dimension:
     out: Dimension = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

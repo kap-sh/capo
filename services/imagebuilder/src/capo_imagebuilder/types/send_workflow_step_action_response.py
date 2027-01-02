@@ -24,7 +24,7 @@ class SendWorkflowStepActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendWorkflowStepActionResponse:
+def _deserialize_json(data: dict) -> SendWorkflowStepActionResponse:
     out: SendWorkflowStepActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("stepExecutionId") is not None:
         out["step_execution_id"] = data["stepExecutionId"]

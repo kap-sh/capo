@@ -17,13 +17,13 @@ class FleetError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetError:
+def _deserialize_aws_json_1_1(data: dict) -> FleetError:
     out: FleetError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.fleet_error_code
 
         out["error_code"] = (
-            capo_appstream.types.fleet_error_code.deserialize_aws_json_1_1(
+            capo_appstream.types.fleet_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> FleetError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FleetError:
+def _deserialize_cbor(data: dict) -> FleetError:
     out: FleetError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.fleet_error_code
 
-        out["error_code"] = capo_appstream.types.fleet_error_code.deserialize_cbor(
+        out["error_code"] = capo_appstream.types.fleet_error_code._deserialize_cbor(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:

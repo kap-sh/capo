@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidEndpointException":
-            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_dynamodb.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput:
-    out: capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput = capo_dynamodb.types.describe_bulk_operation_output.deserialize_aws_json_1_0(
+    out: capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput = capo_dynamodb.types.describe_bulk_operation_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput:
-    out: capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput = capo_dynamodb.types.describe_bulk_operation_output.deserialize_aws_json_1_0(
+    out: capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput = capo_dynamodb.types.describe_bulk_operation_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DynamoDB_20120810.DescribeBulkOperation"
     body: bytes | None = json.dumps(
-        capo_dynamodb.types.describe_bulk_operation_input.serialize_aws_json_1_0(
+        capo_dynamodb.types.describe_bulk_operation_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

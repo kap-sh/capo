@@ -14,13 +14,13 @@ class ServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerSideEncryptionConfiguration) -> dict:
+def _serialize_json(value: ServerSideEncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
+def _deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
     out: ServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
     return out
 
 
-def redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:
         out["kms_key_arn"] = "*** Sensitive Data Redacted ***"

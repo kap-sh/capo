@@ -16,14 +16,14 @@ class SqsParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqsParameters) -> dict:
+def _serialize_aws_json_1_1(value: SqsParameters) -> dict:
     out: dict = {}
     if "message_group_id" in value:
         out["MessageGroupId"] = value["message_group_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqsParameters:
+def _deserialize_aws_json_1_1(data: dict) -> SqsParameters:
     out: SqsParameters = {}  # type: ignore[typeddict-item]
     if data.get("MessageGroupId") is not None:
         out["message_group_id"] = data["MessageGroupId"]

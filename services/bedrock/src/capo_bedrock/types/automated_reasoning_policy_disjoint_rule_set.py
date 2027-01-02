@@ -17,13 +17,13 @@ class AutomatedReasoningPolicyDisjointRuleSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDisjointRuleSet:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDisjointRuleSet:
     out: AutomatedReasoningPolicyDisjointRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("variables") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
 
         out["variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list._deserialize_json(
                 data["variables"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDisjointRuleSet:
         import capo_bedrock.types.automated_reasoning_policy_disjointed_rule_id_list
 
         out["rules"] = (
-            capo_bedrock.types.automated_reasoning_policy_disjointed_rule_id_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_disjointed_rule_id_list._deserialize_json(
                 data["rules"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDisjointRuleSet:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyDisjointRuleSet) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyDisjointRuleSet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variables" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
 
         out["variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list._redact_sensitive(
                 value["variables"]
             )
         )

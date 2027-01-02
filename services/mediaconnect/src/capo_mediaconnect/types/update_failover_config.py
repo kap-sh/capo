@@ -24,12 +24,12 @@ class UpdateFailoverConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFailoverConfig) -> dict:
+def _serialize_json(value: UpdateFailoverConfig) -> dict:
     out: dict = {}
     if "failover_mode" in value:
         import capo_mediaconnect.types.failover_mode
 
-        out["failoverMode"] = capo_mediaconnect.types.failover_mode.serialize_json(
+        out["failoverMode"] = capo_mediaconnect.types.failover_mode._serialize_json(
             value["failover_mode"]
         )
     if "recovery_window" in value:
@@ -37,11 +37,11 @@ def serialize_json(value: UpdateFailoverConfig) -> dict:
     if "source_priority" in value:
         import capo_mediaconnect.types.source_priority
 
-        out["sourcePriority"] = capo_mediaconnect.types.source_priority.serialize_json(
+        out["sourcePriority"] = capo_mediaconnect.types.source_priority._serialize_json(
             value["source_priority"]
         )
     if "state" in value:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.serialize_json(value["state"])
+        out["state"] = capo_mediaconnect.types.state._serialize_json(value["state"])
     return out

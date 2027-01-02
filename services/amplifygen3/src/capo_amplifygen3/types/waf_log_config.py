@@ -21,13 +21,13 @@ class WafLogConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WafLogConfig:
+def _deserialize_json(data: dict) -> WafLogConfig:
     out: WafLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsConfig") is not None:
         import capo_amplifygen3.types.waf_cloud_watch_logs_delivery_config
 
         out["cloud_watch_logs_config"] = (
-            capo_amplifygen3.types.waf_cloud_watch_logs_delivery_config.deserialize_json(
+            capo_amplifygen3.types.waf_cloud_watch_logs_delivery_config._deserialize_json(
                 data["CloudWatchLogsConfig"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> WafLogConfig:
         import capo_amplifygen3.types.waf_s3_delivery_config
 
         out["s3_config"] = (
-            capo_amplifygen3.types.waf_s3_delivery_config.deserialize_json(
+            capo_amplifygen3.types.waf_s3_delivery_config._deserialize_json(
                 data["S3Config"]
             )
         )

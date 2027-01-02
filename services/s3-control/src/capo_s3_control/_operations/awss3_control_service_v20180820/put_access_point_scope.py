@@ -97,7 +97,7 @@ def build_request(
 
     root = Element("PutAccessPointScopeRequest")
     if "scope" in input_:
-        capo_s3_control.types.scope.serialize_xml(input_["scope"], root, "Scope")
+        capo_s3_control.types.scope._serialize_xml(input_["scope"], root, "Scope")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

@@ -20,18 +20,20 @@ class Issue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Issue:
+def _deserialize_json(data: dict) -> Issue:
     out: Issue = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_eks.types.nodegroup_issue_code
 
-        out["code"] = capo_eks.types.nodegroup_issue_code.deserialize_json(data["code"])
+        out["code"] = capo_eks.types.nodegroup_issue_code._deserialize_json(
+            data["code"]
+        )
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("resourceIds") is not None:
         import capo_eks.types.string_list
 
-        out["resource_ids"] = capo_eks.types.string_list.deserialize_json(
+        out["resource_ids"] = capo_eks.types.string_list._deserialize_json(
             data["resourceIds"]
         )
     return out

@@ -8,6 +8,6 @@ class UpdatePreparedStatementOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePreparedStatementOutput:
+def _deserialize_json(data: dict) -> UpdatePreparedStatementOutput:
     out: UpdatePreparedStatementOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -17,12 +17,12 @@ class ListAccessEntriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessEntriesResponse:
+def _deserialize_json(data: dict) -> ListAccessEntriesResponse:
     out: ListAccessEntriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessEntries") is not None:
         import capo_eks.types.string_list
 
-        out["access_entries"] = capo_eks.types.string_list.deserialize_json(
+        out["access_entries"] = capo_eks.types.string_list._deserialize_json(
             data["accessEntries"]
         )
     if data.get("nextToken") is not None:

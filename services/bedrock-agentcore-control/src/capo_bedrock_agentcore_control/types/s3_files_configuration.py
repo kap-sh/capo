@@ -20,7 +20,7 @@ class S3FilesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3FilesConfiguration) -> dict:
+def _serialize_json(value: S3FilesConfiguration) -> dict:
     out: dict = {}
     out["accessPointArn"] = value["access_point_arn"]
     out["mountPath"] = value["mount_path"]
@@ -28,7 +28,7 @@ def serialize_json(value: S3FilesConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3FilesConfiguration:
+def _deserialize_json(data: dict) -> S3FilesConfiguration:
     out: S3FilesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:
         out["access_point_arn"] = data["accessPointArn"]

@@ -21,39 +21,41 @@ class RuleGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupDetails) -> dict:
+def _serialize_json(value: RuleGroupDetails) -> dict:
     out: dict = {}
     if "rule_variables" in value:
         import capo_securityhub.types.rule_group_variables
 
         out["RuleVariables"] = (
-            capo_securityhub.types.rule_group_variables.serialize_json(
+            capo_securityhub.types.rule_group_variables._serialize_json(
                 value["rule_variables"]
             )
         )
     if "rules_source" in value:
         import capo_securityhub.types.rule_group_source
 
-        out["RulesSource"] = capo_securityhub.types.rule_group_source.serialize_json(
+        out["RulesSource"] = capo_securityhub.types.rule_group_source._serialize_json(
             value["rules_source"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupDetails:
+def _deserialize_json(data: dict) -> RuleGroupDetails:
     out: RuleGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("RuleVariables") is not None:
         import capo_securityhub.types.rule_group_variables
 
         out["rule_variables"] = (
-            capo_securityhub.types.rule_group_variables.deserialize_json(
+            capo_securityhub.types.rule_group_variables._deserialize_json(
                 data["RuleVariables"]
             )
         )
     if data.get("RulesSource") is not None:
         import capo_securityhub.types.rule_group_source
 
-        out["rules_source"] = capo_securityhub.types.rule_group_source.deserialize_json(
-            data["RulesSource"]
+        out["rules_source"] = (
+            capo_securityhub.types.rule_group_source._deserialize_json(
+                data["RulesSource"]
+            )
         )
     return out

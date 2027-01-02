@@ -14,7 +14,7 @@ class GenerateAccessLogsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateAccessLogsResult:
+def _deserialize_json(data: dict) -> GenerateAccessLogsResult:
     out: GenerateAccessLogsResult = {}  # type: ignore[typeddict-item]
     if data.get("logUrl") is not None:
         out["log_url"] = data["logUrl"]

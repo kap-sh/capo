@@ -11,7 +11,7 @@ BatchDescribeUserLimitsErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDescribeUserLimitsErrorList:
+def _deserialize_json(data: list) -> BatchDescribeUserLimitsErrorList:
     import capo_quicksight.types.batch_describe_user_limits_error
 
     out: BatchDescribeUserLimitsErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDescribeUserLimitsErrorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.batch_describe_user_limits_error.deserialize_json(
+            capo_quicksight.types.batch_describe_user_limits_error._deserialize_json(
                 item
             )
         )

@@ -17,12 +17,12 @@ class DescribeCommentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCommentsResponse:
+def _deserialize_json(data: dict) -> DescribeCommentsResponse:
     out: DescribeCommentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Comments") is not None:
         import capo_workdocs.types.comment_list
 
-        out["comments"] = capo_workdocs.types.comment_list.deserialize_json(
+        out["comments"] = capo_workdocs.types.comment_list._deserialize_json(
             data["Comments"]
         )
     if data.get("Marker") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> DescribeCommentsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeCommentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeCommentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:
         import capo_workdocs.types.comment_list
 
-        out["comments"] = capo_workdocs.types.comment_list.redact_sensitive(
+        out["comments"] = capo_workdocs.types.comment_list._redact_sensitive(
             value["comments"]
         )
     return out

@@ -92,7 +92,7 @@ def build_request(
     if "account_id" in input_:
         headers["x-amz-account-id"] = input_["account_id"]
     payload_root = Element("_")
-    capo_s3_control.types.public_access_block_configuration.serialize_xml(
+    capo_s3_control.types.public_access_block_configuration._serialize_xml(
         input_["public_access_block_configuration"],
         payload_root,
         "PublicAccessBlockConfiguration",

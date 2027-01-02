@@ -28,7 +28,7 @@ class CreateRulesetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRulesetRequest) -> dict:
+def _serialize_json(value: CreateRulesetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,9 +36,9 @@ def serialize_json(value: CreateRulesetRequest) -> dict:
     out["TargetArn"] = value["target_arn"]
     import capo_databrew.types.rule_list
 
-    out["Rules"] = capo_databrew.types.rule_list.serialize_json(value["rules"])
+    out["Rules"] = capo_databrew.types.rule_list._serialize_json(value["rules"])
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     return out

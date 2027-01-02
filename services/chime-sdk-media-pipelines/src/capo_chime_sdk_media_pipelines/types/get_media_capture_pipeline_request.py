@@ -14,6 +14,6 @@ class GetMediaCapturePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMediaCapturePipelineRequest) -> dict:
+def _serialize_json(value: GetMediaCapturePipelineRequest) -> dict:
     out: dict = {}
     return out

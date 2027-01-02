@@ -37,7 +37,7 @@ class MemberClusterProvisioningConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MemberClusterProvisioningConfiguration,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -73,12 +73,12 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )

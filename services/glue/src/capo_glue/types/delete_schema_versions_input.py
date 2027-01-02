@@ -17,11 +17,11 @@ class DeleteSchemaVersionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSchemaVersionsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSchemaVersionsInput) -> dict:
     out: dict = {}
     import capo_glue.types.schema_id
 
-    out["SchemaId"] = capo_glue.types.schema_id.serialize_aws_json_1_1(
+    out["SchemaId"] = capo_glue.types.schema_id._serialize_aws_json_1_1(
         value["schema_id"]
     )
     out["Versions"] = value["versions"]

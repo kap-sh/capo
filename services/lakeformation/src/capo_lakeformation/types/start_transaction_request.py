@@ -16,13 +16,13 @@ class StartTransactionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTransactionRequest) -> dict:
+def _serialize_json(value: StartTransactionRequest) -> dict:
     out: dict = {}
     if "transaction_type" in value:
         import capo_lakeformation.types.transaction_type
 
         out["TransactionType"] = (
-            capo_lakeformation.types.transaction_type.serialize_json(
+            capo_lakeformation.types.transaction_type._serialize_json(
                 value["transaction_type"]
             )
         )

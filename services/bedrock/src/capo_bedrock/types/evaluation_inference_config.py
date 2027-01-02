@@ -28,7 +28,7 @@ EvaluationInferenceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationInferenceConfig) -> dict:
+def _serialize_json(value: EvaluationInferenceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationInferenceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: EvaluationInferenceConfig) -> dict:
         import capo_bedrock.types.evaluation_model_configs
 
         return {
-            "models": capo_bedrock.types.evaluation_model_configs.serialize_json(
+            "models": capo_bedrock.types.evaluation_model_configs._serialize_json(
                 value["models"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: EvaluationInferenceConfig) -> dict:
         import capo_bedrock.types.rag_configs
 
         return {
-            "ragConfigs": capo_bedrock.types.rag_configs.serialize_json(
+            "ragConfigs": capo_bedrock.types.rag_configs._serialize_json(
                 value["ragConfigs"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: EvaluationInferenceConfig) -> dict:
         raise SerializationError("EvaluationInferenceConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationInferenceConfig:
+def _deserialize_json(data: dict) -> EvaluationInferenceConfig:
     if data.get("models") is not None:
         import capo_bedrock.types.evaluation_model_configs
 
         return {
-            "models": capo_bedrock.types.evaluation_model_configs.deserialize_json(
+            "models": capo_bedrock.types.evaluation_model_configs._deserialize_json(
                 data["models"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationInferenceConfig:
         import capo_bedrock.types.rag_configs
 
         return {
-            "ragConfigs": capo_bedrock.types.rag_configs.deserialize_json(
+            "ragConfigs": capo_bedrock.types.rag_configs._deserialize_json(
                 data["ragConfigs"]
             )
         }
@@ -81,18 +81,18 @@ def deserialize_json(data: dict) -> EvaluationInferenceConfig:
         )
 
 
-def redact_sensitive(value: EvaluationInferenceConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationInferenceConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "models" in value:
         import capo_bedrock.types.evaluation_model_configs
 
-        out["models"] = capo_bedrock.types.evaluation_model_configs.redact_sensitive(
+        out["models"] = capo_bedrock.types.evaluation_model_configs._redact_sensitive(
             value["models"]
         )
     if "ragConfigs" in value:
         import capo_bedrock.types.rag_configs
 
-        out["ragConfigs"] = capo_bedrock.types.rag_configs.redact_sensitive(
+        out["ragConfigs"] = capo_bedrock.types.rag_configs._redact_sensitive(
             value["ragConfigs"]
         )
     return out

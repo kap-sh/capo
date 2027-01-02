@@ -32,32 +32,32 @@ class SamlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamlConfiguration) -> dict:
+def _serialize_json(value: SamlConfiguration) -> dict:
     out: dict = {}
     import capo_grafana.types.idp_metadata
 
-    out["idpMetadata"] = capo_grafana.types.idp_metadata.serialize_json(
+    out["idpMetadata"] = capo_grafana.types.idp_metadata._serialize_json(
         value["idp_metadata"]
     )
     if "assertion_attributes" in value:
         import capo_grafana.types.assertion_attributes
 
         out["assertionAttributes"] = (
-            capo_grafana.types.assertion_attributes.serialize_json(
+            capo_grafana.types.assertion_attributes._serialize_json(
                 value["assertion_attributes"]
             )
         )
     if "role_values" in value:
         import capo_grafana.types.role_values
 
-        out["roleValues"] = capo_grafana.types.role_values.serialize_json(
+        out["roleValues"] = capo_grafana.types.role_values._serialize_json(
             value["role_values"]
         )
     if "allowed_organizations" in value:
         import capo_grafana.types.allowed_organizations
 
         out["allowedOrganizations"] = (
-            capo_grafana.types.allowed_organizations.serialize_json(
+            capo_grafana.types.allowed_organizations._serialize_json(
                 value["allowed_organizations"]
             )
         )
@@ -65,12 +65,12 @@ def serialize_json(value: SamlConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SamlConfiguration:
+def _deserialize_json(data: dict) -> SamlConfiguration:
     out: SamlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idpMetadata") is not None:
         import capo_grafana.types.idp_metadata
 
-        out["idp_metadata"] = capo_grafana.types.idp_metadata.deserialize_json(
+        out["idp_metadata"] = capo_grafana.types.idp_metadata._deserialize_json(
             data["idpMetadata"]
         )
     else:
@@ -79,21 +79,21 @@ def deserialize_json(data: dict) -> SamlConfiguration:
         import capo_grafana.types.assertion_attributes
 
         out["assertion_attributes"] = (
-            capo_grafana.types.assertion_attributes.deserialize_json(
+            capo_grafana.types.assertion_attributes._deserialize_json(
                 data["assertionAttributes"]
             )
         )
     if data.get("roleValues") is not None:
         import capo_grafana.types.role_values
 
-        out["role_values"] = capo_grafana.types.role_values.deserialize_json(
+        out["role_values"] = capo_grafana.types.role_values._deserialize_json(
             data["roleValues"]
         )
     if data.get("allowedOrganizations") is not None:
         import capo_grafana.types.allowed_organizations
 
         out["allowed_organizations"] = (
-            capo_grafana.types.allowed_organizations.deserialize_json(
+            capo_grafana.types.allowed_organizations._deserialize_json(
                 data["allowedOrganizations"]
             )
         )
@@ -104,12 +104,12 @@ def deserialize_json(data: dict) -> SamlConfiguration:
     return out
 
 
-def redact_sensitive(value: SamlConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SamlConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "role_values" in value:
         import capo_grafana.types.role_values
 
-        out["role_values"] = capo_grafana.types.role_values.redact_sensitive(
+        out["role_values"] = capo_grafana.types.role_values._redact_sensitive(
             value["role_values"]
         )
     return out

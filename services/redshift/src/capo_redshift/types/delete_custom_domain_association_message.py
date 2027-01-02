@@ -19,7 +19,7 @@ class DeleteCustomDomainAssociationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteCustomDomainAssociationMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

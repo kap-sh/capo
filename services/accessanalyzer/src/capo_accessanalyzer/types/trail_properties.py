@@ -19,7 +19,7 @@ class TrailProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrailProperties:
+def _deserialize_json(data: dict) -> TrailProperties:
     out: TrailProperties = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrailArn") is not None:
         out["cloud_trail_arn"] = data["cloudTrailArn"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> TrailProperties:
     if data.get("regions") is not None:
         import capo_accessanalyzer.types.region_list
 
-        out["regions"] = capo_accessanalyzer.types.region_list.deserialize_json(
+        out["regions"] = capo_accessanalyzer.types.region_list._deserialize_json(
             data["regions"]
         )
     if data.get("allRegions") is not None:

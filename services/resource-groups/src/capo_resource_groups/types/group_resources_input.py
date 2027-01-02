@@ -17,12 +17,12 @@ class GroupResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupResourcesInput) -> dict:
+def _serialize_json(value: GroupResourcesInput) -> dict:
     out: dict = {}
     out["Group"] = value["group"]
     import capo_resource_groups.types.resource_arn_list
 
-    out["ResourceArns"] = capo_resource_groups.types.resource_arn_list.serialize_json(
+    out["ResourceArns"] = capo_resource_groups.types.resource_arn_list._serialize_json(
         value["resource_arns"]
     )
     return out

@@ -11,10 +11,10 @@ ObservationStatusList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationStatusList) -> list:
+def _serialize_cbor(value: ObservationStatusList) -> list:
     import capo_cloudwatchomni.types.observation_status
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.observation_status.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.observation_status._serialize_cbor(item))
     return out

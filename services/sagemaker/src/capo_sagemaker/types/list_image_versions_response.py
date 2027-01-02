@@ -17,13 +17,13 @@ class ListImageVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListImageVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListImageVersionsResponse:
     out: ListImageVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageVersions") is not None:
         import capo_sagemaker.types.image_versions
 
         out["image_versions"] = (
-            capo_sagemaker.types.image_versions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.image_versions._deserialize_aws_json_1_1(
                 data["ImageVersions"]
             )
         )

@@ -16,13 +16,15 @@ class PutThirdPartyCostResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutThirdPartyCostResponse:
+def _deserialize_json(data: dict) -> PutThirdPartyCostResponse:
     out: PutThirdPartyCostResponse = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_appmonetization.types.third_party_cost_item
 
-        out["item"] = capo_appmonetization.types.third_party_cost_item.deserialize_json(
-            data["item"]
+        out["item"] = (
+            capo_appmonetization.types.third_party_cost_item._deserialize_json(
+                data["item"]
+            )
         )
     else:
         raise DeserializationError("PutThirdPartyCostResponse.item required")

@@ -13,14 +13,14 @@ EnvironmentVariablesMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: EnvironmentVariablesMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: EnvironmentVariablesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentVariablesMap:
+def _deserialize_aws_json_1_0(data: dict) -> EnvironmentVariablesMap:
     out: EnvironmentVariablesMap = {}
     for key, value in data.items():
         if value is None:
@@ -29,5 +29,5 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentVariablesMap:
     return out
 
 
-def redact_sensitive(value: EnvironmentVariablesMap) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentVariablesMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

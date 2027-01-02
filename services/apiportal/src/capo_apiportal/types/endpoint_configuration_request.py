@@ -28,7 +28,7 @@ EndpointConfigurationRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfigurationRequest) -> dict:
+def _serialize_json(value: EndpointConfigurationRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EndpointConfigurationRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,12 +36,12 @@ def serialize_json(value: EndpointConfigurationRequest) -> dict:
     elif "none" in value:
         import capo_apiportal.types.none
 
-        return {"none": capo_apiportal.types.none.serialize_json(value["none"])}
+        return {"none": capo_apiportal.types.none._serialize_json(value["none"])}
     elif "acmManaged" in value:
         import capo_apiportal.types.acm_managed
 
         return {
-            "acmManaged": capo_apiportal.types.acm_managed.serialize_json(
+            "acmManaged": capo_apiportal.types.acm_managed._serialize_json(
                 value["acmManaged"]
             )
         }

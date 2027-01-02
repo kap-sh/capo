@@ -17,14 +17,14 @@ class ContactList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactList:
+def _deserialize_json(data: dict) -> ContactList:
     out: ContactList = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:
         out["contact_list_name"] = data["ContactListName"]
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     return out

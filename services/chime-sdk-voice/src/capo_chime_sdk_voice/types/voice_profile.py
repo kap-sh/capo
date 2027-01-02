@@ -36,7 +36,7 @@ class VoiceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceProfile:
+def _deserialize_json(data: dict) -> VoiceProfile:
     out: VoiceProfile = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileId") is not None:
         out["voice_profile_id"] = data["VoiceProfileId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> VoiceProfile:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VoiceProfile:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> VoiceProfile:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["expiration_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["ExpirationTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VoiceProfile) -> dict[str, Any]:
+def _redact_sensitive(value: VoiceProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_arn" in value:
         out["voice_profile_arn"] = "*** Sensitive Data Redacted ***"

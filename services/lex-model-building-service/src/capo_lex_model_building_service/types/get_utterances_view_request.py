@@ -20,6 +20,6 @@ class GetUtterancesViewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUtterancesViewRequest) -> dict:
+def _serialize_json(value: GetUtterancesViewRequest) -> dict:
     out: dict = {}
     return out

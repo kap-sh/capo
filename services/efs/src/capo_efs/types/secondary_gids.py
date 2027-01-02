@@ -9,9 +9,9 @@ SecondaryGids: TypeAlias = list["capo_efs.types.gid.Gid"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecondaryGids) -> list:
+def _serialize_json(value: SecondaryGids) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SecondaryGids:
+def _deserialize_json(data: list) -> SecondaryGids:
     return [item for item in data if item is not None]

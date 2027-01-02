@@ -47,7 +47,7 @@ class LicenseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
     out: LicenseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("numberOfCores") is not None:
         out["number_of_cores"] = data["numberOfCores"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_edition
 
         out["license_edition"] = (
-            capo_compute_optimizer.types.license_edition.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_edition._deserialize_aws_json_1_0(
                 data["licenseEdition"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_name
 
         out["license_name"] = (
-            capo_compute_optimizer.types.license_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_name._deserialize_aws_json_1_0(
                 data["licenseName"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_model
 
         out["license_model"] = (
-            capo_compute_optimizer.types.license_model.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_model._deserialize_aws_json_1_0(
                 data["licenseModel"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.metrics_source
 
         out["metrics_source"] = (
-            capo_compute_optimizer.types.metrics_source.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.metrics_source._deserialize_aws_json_1_0(
                 data["metricsSource"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LicenseConfiguration:
+def _deserialize_cbor(data: dict) -> LicenseConfiguration:
     out: LicenseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("numberOfCores") is not None:
         out["number_of_cores"] = data["numberOfCores"]
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_edition
 
         out["license_edition"] = (
-            capo_compute_optimizer.types.license_edition.deserialize_cbor(
+            capo_compute_optimizer.types.license_edition._deserialize_cbor(
                 data["licenseEdition"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_name
 
         out["license_name"] = (
-            capo_compute_optimizer.types.license_name.deserialize_cbor(
+            capo_compute_optimizer.types.license_name._deserialize_cbor(
                 data["licenseName"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.license_model
 
         out["license_model"] = (
-            capo_compute_optimizer.types.license_model.deserialize_cbor(
+            capo_compute_optimizer.types.license_model._deserialize_cbor(
                 data["licenseModel"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> LicenseConfiguration:
         import capo_compute_optimizer.types.metrics_source
 
         out["metrics_source"] = (
-            capo_compute_optimizer.types.metrics_source.deserialize_cbor(
+            capo_compute_optimizer.types.metrics_source._deserialize_cbor(
                 data["metricsSource"]
             )
         )

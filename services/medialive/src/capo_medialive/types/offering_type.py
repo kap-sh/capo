@@ -7,5 +7,5 @@ OfferingType: TypeAlias = Literal["NO_UPFRONT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OfferingType:
+def _deserialize_json(data: str) -> OfferingType:
     return cast(OfferingType, data)

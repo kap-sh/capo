@@ -14,6 +14,6 @@ class GetLinkedWhatsAppBusinessAccountInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkedWhatsAppBusinessAccountInput) -> dict:
+def _serialize_json(value: GetLinkedWhatsAppBusinessAccountInput) -> dict:
     out: dict = {}
     return out

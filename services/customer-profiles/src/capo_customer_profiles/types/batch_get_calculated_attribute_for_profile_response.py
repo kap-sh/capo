@@ -26,13 +26,13 @@ class BatchGetCalculatedAttributeForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileResponse:
+def _deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileResponse:
     out: BatchGetCalculatedAttributeForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error_list
 
         out["errors"] = (
-            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error_list.deserialize_json(
+            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileRespons
         import capo_customer_profiles.types.calculated_attribute_value_list
 
         out["calculated_attribute_values"] = (
-            capo_customer_profiles.types.calculated_attribute_value_list.deserialize_json(
+            capo_customer_profiles.types.calculated_attribute_value_list._deserialize_json(
                 data["CalculatedAttributeValues"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileRespons
         import capo_customer_profiles.types.condition_overrides
 
         out["condition_overrides"] = (
-            capo_customer_profiles.types.condition_overrides.deserialize_json(
+            capo_customer_profiles.types.condition_overrides._deserialize_json(
                 data["ConditionOverrides"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchGetCalculatedAttributeForProfileResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

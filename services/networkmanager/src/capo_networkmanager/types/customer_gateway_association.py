@@ -32,7 +32,7 @@ class CustomerGatewayAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerGatewayAssociation:
+def _deserialize_json(data: dict) -> CustomerGatewayAssociation:
     out: CustomerGatewayAssociation = {}  # type: ignore[typeddict-item]
     if data.get("CustomerGatewayArn") is not None:
         out["customer_gateway_arn"] = data["CustomerGatewayArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CustomerGatewayAssociation:
         import capo_networkmanager.types.customer_gateway_association_state
 
         out["state"] = (
-            capo_networkmanager.types.customer_gateway_association_state.deserialize_json(
+            capo_networkmanager.types.customer_gateway_association_state._deserialize_json(
                 data["State"]
             )
         )

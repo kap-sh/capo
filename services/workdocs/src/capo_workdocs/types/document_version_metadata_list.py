@@ -11,21 +11,23 @@ DocumentVersionMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentVersionMetadataList:
+def _deserialize_json(data: list) -> DocumentVersionMetadataList:
     import capo_workdocs.types.document_version_metadata
 
     out: DocumentVersionMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workdocs.types.document_version_metadata.deserialize_json(item))
+        out.append(
+            capo_workdocs.types.document_version_metadata._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: DocumentVersionMetadataList) -> list[Any]:
+def _redact_sensitive(value: DocumentVersionMetadataList) -> list[Any]:
     import capo_workdocs.types.document_version_metadata
 
     return [
-        capo_workdocs.types.document_version_metadata.redact_sensitive(item)
+        capo_workdocs.types.document_version_metadata._redact_sensitive(item)
         for item in value
     ]

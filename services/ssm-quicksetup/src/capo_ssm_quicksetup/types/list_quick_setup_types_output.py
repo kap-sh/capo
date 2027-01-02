@@ -16,13 +16,13 @@ class ListQuickSetupTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuickSetupTypesOutput:
+def _deserialize_json(data: dict) -> ListQuickSetupTypesOutput:
     out: ListQuickSetupTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("QuickSetupTypeList") is not None:
         import capo_ssm_quicksetup.types.quick_setup_type_list
 
         out["quick_setup_type_list"] = (
-            capo_ssm_quicksetup.types.quick_setup_type_list.deserialize_json(
+            capo_ssm_quicksetup.types.quick_setup_type_list._deserialize_json(
                 data["QuickSetupTypeList"]
             )
         )

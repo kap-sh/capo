@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutAccountSetting"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.put_account_setting_type.serialize_query(input_, pairs, "")
+    capo_auto_scaling.types.put_account_setting_type._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

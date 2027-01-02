@@ -7,5 +7,5 @@ ServiceQuotaResourceType: TypeAlias = Literal["ACCOUNT",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceQuotaResourceType:
+def _deserialize_json(data: str) -> ServiceQuotaResourceType:
     return cast(ServiceQuotaResourceType, data)

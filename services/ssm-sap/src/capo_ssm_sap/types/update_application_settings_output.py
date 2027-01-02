@@ -16,14 +16,14 @@ class UpdateApplicationSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplicationSettingsOutput:
+def _deserialize_json(data: dict) -> UpdateApplicationSettingsOutput:
     out: UpdateApplicationSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("OperationIds") is not None:
         import capo_ssm_sap.types.operation_id_list
 
-        out["operation_ids"] = capo_ssm_sap.types.operation_id_list.deserialize_json(
+        out["operation_ids"] = capo_ssm_sap.types.operation_id_list._deserialize_json(
             data["OperationIds"]
         )
     return out

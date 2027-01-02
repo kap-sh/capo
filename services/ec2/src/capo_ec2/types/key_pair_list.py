@@ -11,19 +11,19 @@ KeyPairList: TypeAlias = list["capo_ec2.types.key_pair_info.KeyPairInfo"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> KeyPairList:
+def _deserialize_ec2_query(el: Element) -> KeyPairList:
     import capo_ec2.types.key_pair_info
 
     out: KeyPairList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.key_pair_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.key_pair_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> KeyPairList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> KeyPairList:
     import capo_ec2.types.key_pair_info
 
     out: KeyPairList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.key_pair_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.key_pair_info._deserialize_ec2_query(child))
     return out

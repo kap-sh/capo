@@ -16,12 +16,12 @@ class UpdateDataIntegrationFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataIntegrationFlowResponse:
+def _deserialize_json(data: dict) -> UpdateDataIntegrationFlowResponse:
     out: UpdateDataIntegrationFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("flow") is not None:
         import capo_supplychain.types.data_integration_flow
 
-        out["flow"] = capo_supplychain.types.data_integration_flow.deserialize_json(
+        out["flow"] = capo_supplychain.types.data_integration_flow._deserialize_json(
             data["flow"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> UpdateDataIntegrationFlowResponse:
     return out
 
 
-def redact_sensitive(value: UpdateDataIntegrationFlowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataIntegrationFlowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow" in value:
         import capo_supplychain.types.data_integration_flow
 
-        out["flow"] = capo_supplychain.types.data_integration_flow.redact_sensitive(
+        out["flow"] = capo_supplychain.types.data_integration_flow._redact_sensitive(
             value["flow"]
         )
     return out

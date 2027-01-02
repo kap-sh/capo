@@ -14,7 +14,7 @@ class ReferenceLineStaticDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineStaticDataConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineStaticDataConfiguration) -> dict:
     out: dict = {}
     out["Value"] = (
         "NaN"
@@ -28,7 +28,7 @@ def serialize_json(value: ReferenceLineStaticDataConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineStaticDataConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineStaticDataConfiguration:
     out: ReferenceLineStaticDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ReferenceLineStaticDataConfiguration:
     return out
 
 
-def redact_sensitive(value: ReferenceLineStaticDataConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ReferenceLineStaticDataConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

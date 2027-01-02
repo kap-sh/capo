@@ -20,21 +20,21 @@ class ChooseOneQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChooseOneQuestion) -> dict:
+def _serialize_json(value: ChooseOneQuestion) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["question"] = value["question"]
     import capo_elementalinference.types.choose_one_option_list
 
     out["options"] = (
-        capo_elementalinference.types.choose_one_option_list.serialize_json(
+        capo_elementalinference.types.choose_one_option_list._serialize_json(
             value["options"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ChooseOneQuestion:
+def _deserialize_json(data: dict) -> ChooseOneQuestion:
     out: ChooseOneQuestion = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ChooseOneQuestion:
         import capo_elementalinference.types.choose_one_option_list
 
         out["options"] = (
-            capo_elementalinference.types.choose_one_option_list.deserialize_json(
+            capo_elementalinference.types.choose_one_option_list._deserialize_json(
                 data["options"]
             )
         )

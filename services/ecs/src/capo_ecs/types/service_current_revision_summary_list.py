@@ -11,7 +11,7 @@ ServiceCurrentRevisionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceCurrentRevisionSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceCurrentRevisionSummaryList:
     import capo_ecs.types.service_current_revision_summary
 
     out: ServiceCurrentRevisionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ServiceCurrentRevisionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_current_revision_summary.deserialize_aws_json_1_1(
+            capo_ecs.types.service_current_revision_summary._deserialize_aws_json_1_1(
                 item
             )
         )

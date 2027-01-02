@@ -32,14 +32,14 @@ class AnnotationTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnnotationTableConfigurationResult:
+def _deserialize_xml(el: Element) -> AnnotationTableConfigurationResult:
     out: AnnotationTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_configuration_state = el.find("ConfigurationState")
     if child_configuration_state is not None:
         import capo_s3.types.annotation_configuration_state
 
         out["configuration_state"] = (
-            capo_s3.types.annotation_configuration_state.deserialize_xml(
+            capo_s3.types.annotation_configuration_state._deserialize_xml(
                 child_configuration_state
             )
         )
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> AnnotationTableConfigurationResult:
     if child_error is not None:
         import capo_s3.types.error_details
 
-        out["error"] = capo_s3.types.error_details.deserialize_xml(child_error)
+        out["error"] = capo_s3.types.error_details._deserialize_xml(child_error)
     child_table_name = el.find("TableName")
     if child_table_name is not None:
         out["table_name"] = str(child_table_name.text or "")

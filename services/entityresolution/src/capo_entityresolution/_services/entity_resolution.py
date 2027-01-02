@@ -235,7 +235,7 @@ class EntityResolutionClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -319,7 +319,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPolicyStatement")
         )
         input_: capo_entityresolution.types.add_policy_statement_input.AddPolicyStatementInput = {
@@ -376,7 +376,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteUniqueId")
         )
         input_: capo_entityresolution.types.batch_delete_unique_id_input.BatchDeleteUniqueIdInput = {
@@ -451,7 +451,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdMappingWorkflow")
         )
         input_: capo_entityresolution.types.create_id_mapping_workflow_input.CreateIdMappingWorkflowInput = {
@@ -533,7 +533,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdNamespace")
         )
         input_: capo_entityresolution.types.create_id_namespace_input.CreateIdNamespaceInput = {
@@ -612,7 +612,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMatchingWorkflow")
         )
         input_: capo_entityresolution.types.create_matching_workflow_input.CreateMatchingWorkflowInput = {
@@ -680,7 +680,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchemaMapping")
         )
         input_: capo_entityresolution.types.create_schema_mapping_input.CreateSchemaMappingInput = {
@@ -735,7 +735,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdMappingWorkflow")
         )
         input_: capo_entityresolution.types.delete_id_mapping_workflow_input.DeleteIdMappingWorkflowInput = {
@@ -786,7 +786,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdNamespace")
         )
         input_: capo_entityresolution.types.delete_id_namespace_input.DeleteIdNamespaceInput = {
@@ -836,7 +836,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMatchingWorkflow")
         )
         input_: capo_entityresolution.types.delete_matching_workflow_input.DeleteMatchingWorkflowInput = {
@@ -888,7 +888,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyStatement")
         )
         input_: capo_entityresolution.types.delete_policy_statement_input.DeletePolicyStatementInput = {
@@ -939,7 +939,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchemaMapping")
         )
         input_: capo_entityresolution.types.delete_schema_mapping_input.DeleteSchemaMappingInput = {
@@ -999,11 +999,13 @@ class EntityResolutionClient:
         ) -> dict[str, Any]:
             import capo_entityresolution.types.generate_match_id_input
 
-            return capo_entityresolution.types.generate_match_id_input.redact_sensitive(
-                input_
+            return (
+                capo_entityresolution.types.generate_match_id_input._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GenerateMatchId", redact_input=_redact_input),
         )
@@ -1058,7 +1060,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdMappingJob")
         )
         input_: capo_entityresolution.types.get_id_mapping_job_input.GetIdMappingJobInput = {
@@ -1108,7 +1110,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdMappingWorkflow")
         )
         input_: capo_entityresolution.types.get_id_mapping_workflow_input.GetIdMappingWorkflowInput = {
@@ -1157,7 +1159,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdNamespace")
         )
         input_: capo_entityresolution.types.get_id_namespace_input.GetIdNamespaceInput = {
@@ -1215,11 +1217,11 @@ class EntityResolutionClient:
         ) -> dict[str, Any]:
             import capo_entityresolution.types.get_match_id_input
 
-            return capo_entityresolution.types.get_match_id_input.redact_sensitive(
+            return capo_entityresolution.types.get_match_id_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMatchId", redact_input=_redact_input)
         )
         input_: capo_entityresolution.types.get_match_id_input.GetMatchIdInput = {
@@ -1273,7 +1275,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMatchingJob")
         )
         input_: capo_entityresolution.types.get_matching_job_input.GetMatchingJobInput = {
@@ -1323,7 +1325,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMatchingWorkflow")
         )
         input_: capo_entityresolution.types.get_matching_workflow_input.GetMatchingWorkflowInput = {
@@ -1372,7 +1374,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_entityresolution.types.get_policy_input.GetPolicyInput = {
@@ -1423,7 +1425,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProviderService")
         )
         input_: capo_entityresolution.types.get_provider_service_input.GetProviderServiceInput = {
@@ -1473,7 +1475,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaMapping")
         )
         input_: capo_entityresolution.types.get_schema_mapping_input.GetSchemaMappingInput = {
@@ -1526,7 +1528,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdMappingJobs")
         )
         input_: capo_entityresolution.types.list_id_mapping_jobs_input.ListIdMappingJobsInput = {
@@ -1604,7 +1606,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdMappingWorkflows")
         )
         input_: capo_entityresolution.types.list_id_mapping_workflows_input.ListIdMappingWorkflowsInput = {}
@@ -1678,7 +1680,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdNamespaces")
         )
         input_: capo_entityresolution.types.list_id_namespaces_input.ListIdNamespacesInput = {}
@@ -1757,7 +1759,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMatchingJobs")
         )
         input_: capo_entityresolution.types.list_matching_jobs_input.ListMatchingJobsInput = {
@@ -1835,7 +1837,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMatchingWorkflows")
         )
         input_: capo_entityresolution.types.list_matching_workflows_input.ListMatchingWorkflowsInput = {}
@@ -1913,7 +1915,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProviderServices")
         )
         input_: capo_entityresolution.types.list_provider_services_input.ListProviderServicesInput = {}
@@ -1993,7 +1995,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemaMappings")
         )
         input_: capo_entityresolution.types.list_schema_mappings_input.ListSchemaMappingsInput = {}
@@ -2064,7 +2066,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_entityresolution.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2118,7 +2120,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPolicy")
         )
         input_: capo_entityresolution.types.put_policy_input.PutPolicyInput = {
@@ -2178,7 +2180,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartIdMappingJob")
         )
         input_: capo_entityresolution.types.start_id_mapping_job_input.StartIdMappingJobInput = {
@@ -2233,7 +2235,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMatchingJob")
         )
         input_: capo_entityresolution.types.start_matching_job_input.StartMatchingJobInput = {
@@ -2282,7 +2284,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_entityresolution.types.tag_resource_input.TagResourceInput = {
@@ -2331,7 +2333,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_entityresolution.types.untag_resource_input.UntagResourceInput = {
@@ -2401,7 +2403,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdMappingWorkflow")
         )
         input_: capo_entityresolution.types.update_id_mapping_workflow_input.UpdateIdMappingWorkflowInput = {
@@ -2476,7 +2478,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdNamespace")
         )
         input_: capo_entityresolution.types.update_id_namespace_input.UpdateIdNamespaceInput = {
@@ -2549,7 +2551,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMatchingWorkflow")
         )
         input_: capo_entityresolution.types.update_matching_workflow_input.UpdateMatchingWorkflowInput = {
@@ -2613,7 +2615,7 @@ class EntityResolutionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchemaMapping")
         )
         input_: capo_entityresolution.types.update_schema_mapping_input.UpdateSchemaMappingInput = {

@@ -33,14 +33,14 @@ class WorkGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkGroupSummary:
+def _deserialize_json(data: dict) -> WorkGroupSummary:
     out: WorkGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("State") is not None:
         import capo_athena.types.work_group_state
 
-        out["state"] = capo_athena.types.work_group_state.deserialize_json(
+        out["state"] = capo_athena.types.work_group_state._deserialize_json(
             data["State"]
         )
     if data.get("Description") is not None:
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> WorkGroupSummary:
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_json(
+        out["creation_time"] = capo_athena.types.date._deserialize_json(
             data["CreationTime"]
         )
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+        out["engine_version"] = capo_athena.types.engine_version._deserialize_json(
             data["EngineVersion"]
         )
     if data.get("IdentityCenterApplicationArn") is not None:

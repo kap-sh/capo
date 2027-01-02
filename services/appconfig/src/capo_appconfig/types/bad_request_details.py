@@ -21,12 +21,12 @@ BadRequestDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BadRequestDetails:
+def _deserialize_json(data: dict) -> BadRequestDetails:
     if data.get("InvalidConfiguration") is not None:
         import capo_appconfig.types.invalid_configuration_detail_list
 
         return {
-            "InvalidConfiguration": capo_appconfig.types.invalid_configuration_detail_list.deserialize_json(
+            "InvalidConfiguration": capo_appconfig.types.invalid_configuration_detail_list._deserialize_json(
                 data["InvalidConfiguration"]
             )
         }

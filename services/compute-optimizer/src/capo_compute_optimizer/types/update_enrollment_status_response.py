@@ -19,12 +19,12 @@ class UpdateEnrollmentStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentStatusResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentStatusResponse:
     out: UpdateEnrollmentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer.types.status
 
-        out["status"] = capo_compute_optimizer.types.status.deserialize_aws_json_1_0(
+        out["status"] = capo_compute_optimizer.types.status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEnrollmentStatusResponse:
+def _deserialize_cbor(data: dict) -> UpdateEnrollmentStatusResponse:
     out: UpdateEnrollmentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer.types.status
 
-        out["status"] = capo_compute_optimizer.types.status.deserialize_cbor(
+        out["status"] = capo_compute_optimizer.types.status._deserialize_cbor(
             data["status"]
         )
     if data.get("statusReason") is not None:

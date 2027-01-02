@@ -9,9 +9,9 @@ TopicNumericSeparatorSymbol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicNumericSeparatorSymbol) -> str:
+def _serialize_json(value: TopicNumericSeparatorSymbol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicNumericSeparatorSymbol:
+def _deserialize_json(data: str) -> TopicNumericSeparatorSymbol:
     return cast(TopicNumericSeparatorSymbol, data)

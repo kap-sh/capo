@@ -24,13 +24,13 @@ class DetectMitigationActionsTaskTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectMitigationActionsTaskTarget) -> dict:
+def _serialize_json(value: DetectMitigationActionsTaskTarget) -> dict:
     out: dict = {}
     if "violation_ids" in value:
         import capo_iot.types.target_violation_ids_for_detect_mitigation_actions
 
         out["violationIds"] = (
-            capo_iot.types.target_violation_ids_for_detect_mitigation_actions.serialize_json(
+            capo_iot.types.target_violation_ids_for_detect_mitigation_actions._serialize_json(
                 value["violation_ids"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_json(value: DetectMitigationActionsTaskTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DetectMitigationActionsTaskTarget:
+def _deserialize_json(data: dict) -> DetectMitigationActionsTaskTarget:
     out: DetectMitigationActionsTaskTarget = {}  # type: ignore[typeddict-item]
     if data.get("violationIds") is not None:
         import capo_iot.types.target_violation_ids_for_detect_mitigation_actions
 
         out["violation_ids"] = (
-            capo_iot.types.target_violation_ids_for_detect_mitigation_actions.deserialize_json(
+            capo_iot.types.target_violation_ids_for_detect_mitigation_actions._deserialize_json(
                 data["violationIds"]
             )
         )

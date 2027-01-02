@@ -14,7 +14,7 @@ class CreateExclusionsPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExclusionsPreviewResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExclusionsPreviewResponse:
     out: CreateExclusionsPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewToken") is not None:
         out["preview_token"] = data["previewToken"]

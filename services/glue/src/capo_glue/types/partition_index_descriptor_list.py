@@ -11,7 +11,7 @@ PartitionIndexDescriptorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PartitionIndexDescriptorList:
+def _deserialize_aws_json_1_1(data: list) -> PartitionIndexDescriptorList:
     import capo_glue.types.partition_index_descriptor
 
     out: PartitionIndexDescriptorList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PartitionIndexDescriptorList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.partition_index_descriptor.deserialize_aws_json_1_1(item)
+            capo_glue.types.partition_index_descriptor._deserialize_aws_json_1_1(item)
         )
     return out

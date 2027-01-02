@@ -25,7 +25,7 @@ class RuleTypeSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleTypeSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RuleTypeSettings:
     out: RuleTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:
         out["third_party_configuration_url"] = data["thirdPartyConfigurationUrl"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleTypeSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleTypeSettings:
+def _deserialize_cbor(data: dict) -> RuleTypeSettings:
     out: RuleTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:
         out["third_party_configuration_url"] = data["thirdPartyConfigurationUrl"]

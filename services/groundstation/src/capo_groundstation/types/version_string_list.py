@@ -11,5 +11,5 @@ VersionStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionStringList) -> list:
+def _serialize_json(value: VersionStringList) -> list:
     return list(value)

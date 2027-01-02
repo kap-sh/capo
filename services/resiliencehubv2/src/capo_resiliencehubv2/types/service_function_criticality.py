@@ -9,9 +9,9 @@ ServiceFunctionCriticality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceFunctionCriticality) -> str:
+def _serialize_json(value: ServiceFunctionCriticality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceFunctionCriticality:
+def _deserialize_json(data: str) -> ServiceFunctionCriticality:
     return cast(ServiceFunctionCriticality, data)

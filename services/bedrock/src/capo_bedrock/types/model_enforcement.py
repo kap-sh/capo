@@ -17,28 +17,28 @@ class ModelEnforcement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelEnforcement) -> dict:
+def _serialize_json(value: ModelEnforcement) -> dict:
     out: dict = {}
     import capo_bedrock.types.included_models_list
 
-    out["includedModels"] = capo_bedrock.types.included_models_list.serialize_json(
+    out["includedModels"] = capo_bedrock.types.included_models_list._serialize_json(
         value["included_models"]
     )
     import capo_bedrock.types.excluded_models_list
 
-    out["excludedModels"] = capo_bedrock.types.excluded_models_list.serialize_json(
+    out["excludedModels"] = capo_bedrock.types.excluded_models_list._serialize_json(
         value["excluded_models"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ModelEnforcement:
+def _deserialize_json(data: dict) -> ModelEnforcement:
     out: ModelEnforcement = {}  # type: ignore[typeddict-item]
     if data.get("includedModels") is not None:
         import capo_bedrock.types.included_models_list
 
         out["included_models"] = (
-            capo_bedrock.types.included_models_list.deserialize_json(
+            capo_bedrock.types.included_models_list._deserialize_json(
                 data["includedModels"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ModelEnforcement:
         import capo_bedrock.types.excluded_models_list
 
         out["excluded_models"] = (
-            capo_bedrock.types.excluded_models_list.deserialize_json(
+            capo_bedrock.types.excluded_models_list._deserialize_json(
                 data["excludedModels"]
             )
         )

@@ -22,7 +22,7 @@ class StartMetadataModelCreationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMetadataModelCreationMessage) -> dict:
+def _serialize_aws_json_1_1(value: StartMetadataModelCreationMessage) -> dict:
     out: dict = {}
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["SelectionRules"] = value["selection_rules"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: StartMetadataModelCreationMessage) -> dict:
     import capo_database_migration_service.types.metadata_model_properties
 
     out["Properties"] = (
-        capo_database_migration_service.types.metadata_model_properties.serialize_aws_json_1_1(
+        capo_database_migration_service.types.metadata_model_properties._serialize_aws_json_1_1(
             value["properties"]
         )
     )

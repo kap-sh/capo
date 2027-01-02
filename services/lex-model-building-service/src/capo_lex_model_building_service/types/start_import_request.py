@@ -23,31 +23,31 @@ class StartImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportRequest) -> dict:
+def _serialize_json(value: StartImportRequest) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.blob
 
-    out["payload"] = capo_lex_model_building_service.types.blob.serialize_json(
+    out["payload"] = capo_lex_model_building_service.types.blob._serialize_json(
         value["payload"]
     )
     import capo_lex_model_building_service.types.resource_type
 
     out["resourceType"] = (
-        capo_lex_model_building_service.types.resource_type.serialize_json(
+        capo_lex_model_building_service.types.resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_lex_model_building_service.types.merge_strategy
 
     out["mergeStrategy"] = (
-        capo_lex_model_building_service.types.merge_strategy.serialize_json(
+        capo_lex_model_building_service.types.merge_strategy._serialize_json(
             value["merge_strategy"]
         )
     )
     if "tags" in value:
         import capo_lex_model_building_service.types.tag_list
 
-        out["tags"] = capo_lex_model_building_service.types.tag_list.serialize_json(
+        out["tags"] = capo_lex_model_building_service.types.tag_list._serialize_json(
             value["tags"]
         )
     return out

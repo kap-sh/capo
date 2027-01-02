@@ -16,7 +16,7 @@ class RemoteDebugConfigForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoteDebugConfigForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RemoteDebugConfigForUpdate) -> dict:
     out: dict = {}
     if "enable_remote_debug" in value:
         out["EnableRemoteDebug"] = value["enable_remote_debug"]

@@ -38,7 +38,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "application_description" in value:
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "inputs" in value:
         import capo_kinesis_analytics.types.inputs
 
-        out["Inputs"] = capo_kinesis_analytics.types.inputs.serialize_aws_json_1_1(
+        out["Inputs"] = capo_kinesis_analytics.types.inputs._serialize_aws_json_1_1(
             value["inputs"]
         )
     if "outputs" in value:
         import capo_kinesis_analytics.types.outputs
 
-        out["Outputs"] = capo_kinesis_analytics.types.outputs.serialize_aws_json_1_1(
+        out["Outputs"] = capo_kinesis_analytics.types.outputs._serialize_aws_json_1_1(
             value["outputs"]
         )
     if "cloud_watch_logging_options" in value:
         import capo_kinesis_analytics.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_kinesis_analytics.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_kinesis_analytics.types.tags
 
-        out["Tags"] = capo_kinesis_analytics.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_kinesis_analytics.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

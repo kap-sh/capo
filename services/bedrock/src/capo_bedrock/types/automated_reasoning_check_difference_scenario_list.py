@@ -11,7 +11,7 @@ AutomatedReasoningCheckDifferenceScenarioList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningCheckDifferenceScenarioList:
+def _deserialize_json(data: list) -> AutomatedReasoningCheckDifferenceScenarioList:
     import capo_bedrock.types.automated_reasoning_check_scenario
 
     out: AutomatedReasoningCheckDifferenceScenarioList = []
@@ -19,15 +19,19 @@ def deserialize_json(data: list) -> AutomatedReasoningCheckDifferenceScenarioLis
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_check_scenario.deserialize_json(item)
+            capo_bedrock.types.automated_reasoning_check_scenario._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckDifferenceScenarioList) -> list[Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningCheckDifferenceScenarioList,
+) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_check_scenario
 
     return [
-        capo_bedrock.types.automated_reasoning_check_scenario.redact_sensitive(item)
+        capo_bedrock.types.automated_reasoning_check_scenario._redact_sensitive(item)
         for item in value
     ]

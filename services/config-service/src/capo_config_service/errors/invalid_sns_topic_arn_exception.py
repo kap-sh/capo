@@ -17,7 +17,7 @@ class InvalidSNSTopicARNException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidSNSTopicARNException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidSNSTopicARNException_:
     out: InvalidSNSTopicARNException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -47,7 +47,7 @@ class InvalidSNSTopicARNException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidSNSTopicARNException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

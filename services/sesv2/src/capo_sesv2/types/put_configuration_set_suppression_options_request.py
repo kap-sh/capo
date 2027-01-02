@@ -31,13 +31,13 @@ class PutConfigurationSetSuppressionOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetSuppressionOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetSuppressionOptionsRequest) -> dict:
     out: dict = {}
     if "suppression_scope" in value:
         import capo_sesv2.types.suppression_list_scope
 
         out["SuppressionScope"] = (
-            capo_sesv2.types.suppression_list_scope.serialize_json(
+            capo_sesv2.types.suppression_list_scope._serialize_json(
                 value["suppression_scope"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PutConfigurationSetSuppressionOptionsRequest) -> dict:
         import capo_sesv2.types.suppression_list_reasons
 
         out["SuppressedReasons"] = (
-            capo_sesv2.types.suppression_list_reasons.serialize_json(
+            capo_sesv2.types.suppression_list_reasons._serialize_json(
                 value["suppressed_reasons"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PutConfigurationSetSuppressionOptionsRequest) -> dict:
         import capo_sesv2.types.suppression_validation_options
 
         out["ValidationOptions"] = (
-            capo_sesv2.types.suppression_validation_options.serialize_json(
+            capo_sesv2.types.suppression_validation_options._serialize_json(
                 value["validation_options"]
             )
         )

@@ -11,10 +11,10 @@ SearchContentCategoryTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContentCategoryTypeList) -> list:
+def _serialize_json(value: SearchContentCategoryTypeList) -> list:
     import capo_workdocs.types.content_category_type
 
     out: list = []
     for item in value:
-        out.append(capo_workdocs.types.content_category_type.serialize_json(item))
+        out.append(capo_workdocs.types.content_category_type._serialize_json(item))
     return out

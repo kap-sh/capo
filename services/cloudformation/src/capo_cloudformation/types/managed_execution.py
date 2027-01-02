@@ -18,7 +18,7 @@ class ManagedExecution(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ManagedExecution, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,7 +26,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Active", "true" if value["active"] else "false"))
 
 
-def deserialize_query(el: Element) -> ManagedExecution:
+def _deserialize_query(el: Element) -> ManagedExecution:
     out: ManagedExecution = {}  # type: ignore[typeddict-item]
     child_active = el.find("Active")
     if child_active is not None:

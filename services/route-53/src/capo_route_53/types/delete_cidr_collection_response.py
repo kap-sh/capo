@@ -10,6 +10,6 @@ class DeleteCidrCollectionResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteCidrCollectionResponse:
+def _deserialize_xml(el: Element) -> DeleteCidrCollectionResponse:
     out: DeleteCidrCollectionResponse = {}  # type: ignore[typeddict-item]
     return out

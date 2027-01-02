@@ -17,14 +17,14 @@ class StatelessRuleGroupReference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatelessRuleGroupReference) -> dict:
+def _serialize_aws_json_1_0(value: StatelessRuleGroupReference) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Priority"] = value["priority"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StatelessRuleGroupReference:
+def _deserialize_aws_json_1_0(data: dict) -> StatelessRuleGroupReference:
     out: StatelessRuleGroupReference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> StatelessRuleGroupReference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatelessRuleGroupReference) -> dict:
+def _serialize_cbor(value: StatelessRuleGroupReference) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Priority"] = value["priority"]
     return out
 
 
-def deserialize_cbor(data: dict) -> StatelessRuleGroupReference:
+def _deserialize_cbor(data: dict) -> StatelessRuleGroupReference:
     out: StatelessRuleGroupReference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

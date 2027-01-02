@@ -17,26 +17,26 @@ class CachePointBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CachePointBlock) -> dict:
+def _serialize_json(value: CachePointBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.cache_point_type
 
-    out["type"] = capo_bedrock_runtime.types.cache_point_type.serialize_json(
+    out["type"] = capo_bedrock_runtime.types.cache_point_type._serialize_json(
         value["type"]
     )
     if "ttl" in value:
         import capo_bedrock_runtime.types.cache_ttl
 
-        out["ttl"] = capo_bedrock_runtime.types.cache_ttl.serialize_json(value["ttl"])
+        out["ttl"] = capo_bedrock_runtime.types.cache_ttl._serialize_json(value["ttl"])
     return out
 
 
-def deserialize_json(data: dict) -> CachePointBlock:
+def _deserialize_json(data: dict) -> CachePointBlock:
     out: CachePointBlock = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.cache_point_type
 
-        out["type"] = capo_bedrock_runtime.types.cache_point_type.deserialize_json(
+        out["type"] = capo_bedrock_runtime.types.cache_point_type._deserialize_json(
             data["type"]
         )
     else:
@@ -48,5 +48,5 @@ def deserialize_json(data: dict) -> CachePointBlock:
     if data.get("ttl") is not None:
         import capo_bedrock_runtime.types.cache_ttl
 
-        out["ttl"] = capo_bedrock_runtime.types.cache_ttl.deserialize_json(data["ttl"])
+        out["ttl"] = capo_bedrock_runtime.types.cache_ttl._deserialize_json(data["ttl"])
     return out

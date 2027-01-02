@@ -39,7 +39,7 @@ class UpdateCIMDPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCIMDPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCIMDPolicyRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["CIMDPolicyId"] = value["cimd_policy_id"]
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: UpdateCIMDPolicyRequest) -> dict:
     import capo_cognito_identity_provider.types.url_pattern_list_type
 
     out["URLPatterns"] = (
-        capo_cognito_identity_provider.types.url_pattern_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.url_pattern_list_type._serialize_aws_json_1_1(
             value["url_patterns"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateCIMDPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCIMDPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

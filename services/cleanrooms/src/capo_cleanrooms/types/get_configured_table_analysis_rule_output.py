@@ -16,13 +16,13 @@ class GetConfiguredTableAnalysisRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfiguredTableAnalysisRuleOutput:
+def _deserialize_json(data: dict) -> GetConfiguredTableAnalysisRuleOutput:
     out: GetConfiguredTableAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisRule") is not None:
         import capo_cleanrooms.types.configured_table_analysis_rule
 
         out["analysis_rule"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule.deserialize_json(
+            capo_cleanrooms.types.configured_table_analysis_rule._deserialize_json(
                 data["analysisRule"]
             )
         )

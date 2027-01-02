@@ -11,7 +11,7 @@ WorkflowStepExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowStepExecutionList:
+def _deserialize_json(data: list) -> WorkflowStepExecutionList:
     import capo_imagebuilder.types.workflow_step_execution
 
     out: WorkflowStepExecutionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WorkflowStepExecutionList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.workflow_step_execution.deserialize_json(item)
+            capo_imagebuilder.types.workflow_step_execution._deserialize_json(item)
         )
     return out

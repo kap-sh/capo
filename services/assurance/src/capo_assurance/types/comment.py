@@ -43,7 +43,7 @@ class Comment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Comment:
+def _deserialize_cbor(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]
@@ -80,19 +80,19 @@ def deserialize_cbor(data: dict) -> Comment:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: Comment) -> dict[str, Any]:
+def _redact_sensitive(value: Comment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

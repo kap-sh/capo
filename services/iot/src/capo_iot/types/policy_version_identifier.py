@@ -17,7 +17,7 @@ class PolicyVersionIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyVersionIdentifier) -> dict:
+def _serialize_json(value: PolicyVersionIdentifier) -> dict:
     out: dict = {}
     if "policy_name" in value:
         out["policyName"] = value["policy_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: PolicyVersionIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PolicyVersionIdentifier:
+def _deserialize_json(data: dict) -> PolicyVersionIdentifier:
     out: PolicyVersionIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]

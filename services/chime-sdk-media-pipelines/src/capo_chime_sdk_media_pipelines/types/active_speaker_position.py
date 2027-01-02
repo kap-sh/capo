@@ -11,9 +11,9 @@ ActiveSpeakerPosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveSpeakerPosition) -> str:
+def _serialize_json(value: ActiveSpeakerPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActiveSpeakerPosition:
+def _deserialize_json(data: str) -> ActiveSpeakerPosition:
     return cast(ActiveSpeakerPosition, data)

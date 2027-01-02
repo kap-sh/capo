@@ -14,6 +14,6 @@ class DescribeControlPanelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeControlPanelRequest) -> dict:
+def _serialize_json(value: DescribeControlPanelRequest) -> dict:
     out: dict = {}
     return out

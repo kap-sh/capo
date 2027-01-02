@@ -35,7 +35,7 @@ class UpdateTLSInspectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     if "tls_inspection_configuration_arn" in value:
         out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> di
     import capo_network_firewall.types.tls_inspection_configuration
 
     out["TLSInspectionConfiguration"] = (
-        capo_network_firewall.types.tls_inspection_configuration.serialize_aws_json_1_0(
+        capo_network_firewall.types.tls_inspection_configuration._serialize_aws_json_1_0(
             value["tls_inspection_configuration"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> di
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
+def _serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     if "tls_inspection_configuration_arn" in value:
         out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]
@@ -76,7 +76,7 @@ def serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
     import capo_network_firewall.types.tls_inspection_configuration
 
     out["TLSInspectionConfiguration"] = (
-        capo_network_firewall.types.tls_inspection_configuration.serialize_cbor(
+        capo_network_firewall.types.tls_inspection_configuration._serialize_cbor(
             value["tls_inspection_configuration"]
         )
     )
@@ -86,7 +86,7 @@ def serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

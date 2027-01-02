@@ -21,13 +21,13 @@ class InsightCategorySpecificSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightCategorySpecificSummary:
+def _deserialize_json(data: dict) -> InsightCategorySpecificSummary:
     out: InsightCategorySpecificSummary = {}  # type: ignore[typeddict-item]
     if data.get("deprecationDetails") is not None:
         import capo_eks.types.deprecation_details
 
         out["deprecation_details"] = (
-            capo_eks.types.deprecation_details.deserialize_json(
+            capo_eks.types.deprecation_details._deserialize_json(
                 data["deprecationDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> InsightCategorySpecificSummary:
         import capo_eks.types.addon_compatibility_details
 
         out["addon_compatibility_details"] = (
-            capo_eks.types.addon_compatibility_details.deserialize_json(
+            capo_eks.types.addon_compatibility_details._deserialize_json(
                 data["addonCompatibilityDetails"]
             )
         )

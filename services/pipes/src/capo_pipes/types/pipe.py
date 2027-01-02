@@ -42,7 +42,7 @@ class Pipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Pipe:
+def _deserialize_json(data: dict) -> Pipe:
     out: Pipe = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,13 +57,13 @@ def deserialize_json(data: dict) -> Pipe:
     if data.get("CreationTime") is not None:
         import capo_pipes.types.timestamp
 
-        out["creation_time"] = capo_pipes.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_pipes.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_pipes.types.timestamp
 
-        out["last_modified_time"] = capo_pipes.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_pipes.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("Source") is not None:

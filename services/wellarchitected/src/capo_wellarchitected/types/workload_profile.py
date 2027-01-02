@@ -19,7 +19,7 @@ class WorkloadProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadProfile:
+def _deserialize_json(data: dict) -> WorkloadProfile:
     out: WorkloadProfile = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:
         out["profile_arn"] = data["ProfileArn"]

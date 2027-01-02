@@ -18,9 +18,9 @@ EnvironmentHealthStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> EnvironmentHealthStatus:
+def _from_query_text(text: str) -> EnvironmentHealthStatus:
     return cast(EnvironmentHealthStatus, text)
 
 
-def deserialize_query(el: Element) -> EnvironmentHealthStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> EnvironmentHealthStatus:
+    return _from_query_text(el.text or "")

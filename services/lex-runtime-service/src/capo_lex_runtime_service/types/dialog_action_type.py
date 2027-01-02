@@ -12,9 +12,9 @@ DialogActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogActionType) -> str:
+def _serialize_json(value: DialogActionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DialogActionType:
+def _deserialize_json(data: str) -> DialogActionType:
     return cast(DialogActionType, data)

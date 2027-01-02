@@ -14,13 +14,13 @@ class GetLoadBalancerResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerResult:
     out: GetLoadBalancerResult = {}  # type: ignore[typeddict-item]
     if data.get("loadBalancer") is not None:
         import capo_lightsail.types.load_balancer
 
         out["load_balancer"] = (
-            capo_lightsail.types.load_balancer.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer._deserialize_aws_json_1_1(
                 data["loadBalancer"]
             )
         )

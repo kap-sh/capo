@@ -16,7 +16,7 @@ class StartActiveApprovalTeamDeletionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartActiveApprovalTeamDeletionRequest) -> dict:
+def _serialize_json(value: StartActiveApprovalTeamDeletionRequest) -> dict:
     out: dict = {}
     if "pending_window_days" in value:
         out["PendingWindowDays"] = value["pending_window_days"]

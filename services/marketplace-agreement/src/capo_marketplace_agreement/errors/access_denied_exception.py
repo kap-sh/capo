@@ -27,7 +27,7 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
+def _deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
         import capo_marketplace_agreement.types.access_denied_exception_reason
 
         out["reason"] = (
-            capo_marketplace_agreement.types.access_denied_exception_reason.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.access_denied_exception_reason._deserialize_aws_json_1_0(
                 data["reason"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccessDeniedException_:
+def _deserialize_cbor(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> AccessDeniedException_:
         import capo_marketplace_agreement.types.access_denied_exception_reason
 
         out["reason"] = (
-            capo_marketplace_agreement.types.access_denied_exception_reason.deserialize_cbor(
+            capo_marketplace_agreement.types.access_denied_exception_reason._deserialize_cbor(
                 data["reason"]
             )
         )
@@ -85,13 +85,13 @@ class AccessDeniedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

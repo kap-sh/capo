@@ -10,9 +10,9 @@ IncludeOptions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludeOptions) -> str:
+def _serialize_json(value: IncludeOptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IncludeOptions:
+def _deserialize_json(data: str) -> IncludeOptions:
     return cast(IncludeOptions, data)

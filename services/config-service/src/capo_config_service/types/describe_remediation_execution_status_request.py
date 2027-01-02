@@ -23,14 +23,14 @@ class DescribeRemediationExecutionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRemediationExecutionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRemediationExecutionStatusRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     if "resource_keys" in value:
         import capo_config_service.types.resource_keys
 
         out["ResourceKeys"] = (
-            capo_config_service.types.resource_keys.serialize_aws_json_1_1(
+            capo_config_service.types.resource_keys._serialize_aws_json_1_1(
                 value["resource_keys"]
             )
         )

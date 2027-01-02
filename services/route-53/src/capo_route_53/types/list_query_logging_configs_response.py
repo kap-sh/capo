@@ -21,14 +21,14 @@ class ListQueryLoggingConfigsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListQueryLoggingConfigsResponse:
+def _deserialize_xml(el: Element) -> ListQueryLoggingConfigsResponse:
     out: ListQueryLoggingConfigsResponse = {}  # type: ignore[typeddict-item]
     child_query_logging_configs = el.find("QueryLoggingConfigs")
     if child_query_logging_configs is not None:
         import capo_route_53.types.query_logging_configs
 
         out["query_logging_configs"] = (
-            capo_route_53.types.query_logging_configs.deserialize_xml(
+            capo_route_53.types.query_logging_configs._deserialize_xml(
                 child_query_logging_configs
             )
         )

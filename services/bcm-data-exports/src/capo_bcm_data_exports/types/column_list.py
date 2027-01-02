@@ -9,12 +9,12 @@ ColumnList: TypeAlias = list["capo_bcm_data_exports.types.column.Column"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ColumnList:
+def _deserialize_aws_json_1_1(data: list) -> ColumnList:
     import capo_bcm_data_exports.types.column
 
     out: ColumnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bcm_data_exports.types.column.deserialize_aws_json_1_1(item))
+        out.append(capo_bcm_data_exports.types.column._deserialize_aws_json_1_1(item))
     return out

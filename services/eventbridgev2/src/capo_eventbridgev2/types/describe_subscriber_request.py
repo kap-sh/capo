@@ -14,7 +14,7 @@ class DescribeSubscriberRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSubscriberRequest) -> dict:
+def _serialize_cbor(value: DescribeSubscriberRequest) -> dict:
     out: dict = {}
     out["SubscriberArn"] = value["subscriber_arn"]
     return out

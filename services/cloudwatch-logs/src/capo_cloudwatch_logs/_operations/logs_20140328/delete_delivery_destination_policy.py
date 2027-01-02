@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_cloudwatch_logs.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch_logs.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudwatch_logs.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Logs_20140328.DeleteDeliveryDestinationPolicy"
     body: bytes | None = json.dumps(
-        capo_cloudwatch_logs.types.delete_delivery_destination_policy_request.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.delete_delivery_destination_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

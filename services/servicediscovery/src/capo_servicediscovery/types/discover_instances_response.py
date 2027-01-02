@@ -19,13 +19,13 @@ class DiscoverInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesResponse:
     out: DiscoverInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_servicediscovery.types.http_instance_summary_list
 
         out["instances"] = (
-            capo_servicediscovery.types.http_instance_summary_list.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.http_instance_summary_list._deserialize_aws_json_1_1(
                 data["Instances"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DiscoverInstancesResponse:
+def _deserialize_cbor(data: dict) -> DiscoverInstancesResponse:
     out: DiscoverInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_servicediscovery.types.http_instance_summary_list
 
         out["instances"] = (
-            capo_servicediscovery.types.http_instance_summary_list.deserialize_cbor(
+            capo_servicediscovery.types.http_instance_summary_list._deserialize_cbor(
                 data["Instances"]
             )
         )

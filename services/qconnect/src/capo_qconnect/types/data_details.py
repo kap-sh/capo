@@ -102,12 +102,12 @@ DataDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataDetails:
+def _deserialize_json(data: dict) -> DataDetails:
     if data.get("contentData") is not None:
         import capo_qconnect.types.content_data_details
 
         return {
-            "contentData": capo_qconnect.types.content_data_details.deserialize_json(
+            "contentData": capo_qconnect.types.content_data_details._deserialize_json(
                 data["contentData"]
             )
         }
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.generative_data_details
 
         return {
-            "generativeData": capo_qconnect.types.generative_data_details.deserialize_json(
+            "generativeData": capo_qconnect.types.generative_data_details._deserialize_json(
                 data["generativeData"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.intent_detected_data_details
 
         return {
-            "intentDetectedData": capo_qconnect.types.intent_detected_data_details.deserialize_json(
+            "intentDetectedData": capo_qconnect.types.intent_detected_data_details._deserialize_json(
                 data["intentDetectedData"]
             )
         }
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.source_content_data_details
 
         return {
-            "sourceContentData": capo_qconnect.types.source_content_data_details.deserialize_json(
+            "sourceContentData": capo_qconnect.types.source_content_data_details._deserialize_json(
                 data["sourceContentData"]
             )
         }
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.generative_chunk_data_details
 
         return {
-            "generativeChunkData": capo_qconnect.types.generative_chunk_data_details.deserialize_json(
+            "generativeChunkData": capo_qconnect.types.generative_chunk_data_details._deserialize_json(
                 data["generativeChunkData"]
             )
         }
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.email_response_chunk_data_details
 
         return {
-            "emailResponseChunkData": capo_qconnect.types.email_response_chunk_data_details.deserialize_json(
+            "emailResponseChunkData": capo_qconnect.types.email_response_chunk_data_details._deserialize_json(
                 data["emailResponseChunkData"]
             )
         }
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.email_overview_chunk_data_details
 
         return {
-            "emailOverviewChunkData": capo_qconnect.types.email_overview_chunk_data_details.deserialize_json(
+            "emailOverviewChunkData": capo_qconnect.types.email_overview_chunk_data_details._deserialize_json(
                 data["emailOverviewChunkData"]
             )
         }
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.email_generative_answer_chunk_data_details
 
         return {
-            "emailGenerativeAnswerChunkData": capo_qconnect.types.email_generative_answer_chunk_data_details.deserialize_json(
+            "emailGenerativeAnswerChunkData": capo_qconnect.types.email_generative_answer_chunk_data_details._deserialize_json(
                 data["emailGenerativeAnswerChunkData"]
             )
         }
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.case_summarization_chunk_data_details
 
         return {
-            "caseSummarizationChunkData": capo_qconnect.types.case_summarization_chunk_data_details.deserialize_json(
+            "caseSummarizationChunkData": capo_qconnect.types.case_summarization_chunk_data_details._deserialize_json(
                 data["caseSummarizationChunkData"]
             )
         }
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.suggested_message_data_details
 
         return {
-            "suggestedMessageData": capo_qconnect.types.suggested_message_data_details.deserialize_json(
+            "suggestedMessageData": capo_qconnect.types.suggested_message_data_details._deserialize_json(
                 data["suggestedMessageData"]
             )
         }
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.notes_data_details
 
         return {
-            "notesData": capo_qconnect.types.notes_data_details.deserialize_json(
+            "notesData": capo_qconnect.types.notes_data_details._deserialize_json(
                 data["notesData"]
             )
         }
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.notes_chunk_data_details
 
         return {
-            "notesChunkData": capo_qconnect.types.notes_chunk_data_details.deserialize_json(
+            "notesChunkData": capo_qconnect.types.notes_chunk_data_details._deserialize_json(
                 data["notesChunkData"]
             )
         }
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> DataDetails:
         import capo_qconnect.types.proactive_recommendation_data_details
 
         return {
-            "proactiveRecommendationData": capo_qconnect.types.proactive_recommendation_data_details.deserialize_json(
+            "proactiveRecommendationData": capo_qconnect.types.proactive_recommendation_data_details._deserialize_json(
                 data["proactiveRecommendationData"]
             )
         }
@@ -216,19 +216,19 @@ def deserialize_json(data: dict) -> DataDetails:
         raise DeserializationError("DataDetails: no recognized variant key")
 
 
-def redact_sensitive(value: DataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: DataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contentData" in value:
         import capo_qconnect.types.content_data_details
 
-        out["contentData"] = capo_qconnect.types.content_data_details.redact_sensitive(
+        out["contentData"] = capo_qconnect.types.content_data_details._redact_sensitive(
             value["contentData"]
         )
     if "generativeData" in value:
         import capo_qconnect.types.generative_data_details
 
         out["generativeData"] = (
-            capo_qconnect.types.generative_data_details.redact_sensitive(
+            capo_qconnect.types.generative_data_details._redact_sensitive(
                 value["generativeData"]
             )
         )
@@ -236,7 +236,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.intent_detected_data_details
 
         out["intentDetectedData"] = (
-            capo_qconnect.types.intent_detected_data_details.redact_sensitive(
+            capo_qconnect.types.intent_detected_data_details._redact_sensitive(
                 value["intentDetectedData"]
             )
         )
@@ -244,7 +244,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.source_content_data_details
 
         out["sourceContentData"] = (
-            capo_qconnect.types.source_content_data_details.redact_sensitive(
+            capo_qconnect.types.source_content_data_details._redact_sensitive(
                 value["sourceContentData"]
             )
         )
@@ -252,7 +252,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.generative_chunk_data_details
 
         out["generativeChunkData"] = (
-            capo_qconnect.types.generative_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.generative_chunk_data_details._redact_sensitive(
                 value["generativeChunkData"]
             )
         )
@@ -260,7 +260,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.email_response_chunk_data_details
 
         out["emailResponseChunkData"] = (
-            capo_qconnect.types.email_response_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.email_response_chunk_data_details._redact_sensitive(
                 value["emailResponseChunkData"]
             )
         )
@@ -268,7 +268,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.email_overview_chunk_data_details
 
         out["emailOverviewChunkData"] = (
-            capo_qconnect.types.email_overview_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.email_overview_chunk_data_details._redact_sensitive(
                 value["emailOverviewChunkData"]
             )
         )
@@ -276,7 +276,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.email_generative_answer_chunk_data_details
 
         out["emailGenerativeAnswerChunkData"] = (
-            capo_qconnect.types.email_generative_answer_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.email_generative_answer_chunk_data_details._redact_sensitive(
                 value["emailGenerativeAnswerChunkData"]
             )
         )
@@ -284,7 +284,7 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.case_summarization_chunk_data_details
 
         out["caseSummarizationChunkData"] = (
-            capo_qconnect.types.case_summarization_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.case_summarization_chunk_data_details._redact_sensitive(
                 value["caseSummarizationChunkData"]
             )
         )
@@ -292,21 +292,21 @@ def redact_sensitive(value: DataDetails) -> dict[str, Any]:
         import capo_qconnect.types.suggested_message_data_details
 
         out["suggestedMessageData"] = (
-            capo_qconnect.types.suggested_message_data_details.redact_sensitive(
+            capo_qconnect.types.suggested_message_data_details._redact_sensitive(
                 value["suggestedMessageData"]
             )
         )
     if "notesData" in value:
         import capo_qconnect.types.notes_data_details
 
-        out["notesData"] = capo_qconnect.types.notes_data_details.redact_sensitive(
+        out["notesData"] = capo_qconnect.types.notes_data_details._redact_sensitive(
             value["notesData"]
         )
     if "notesChunkData" in value:
         import capo_qconnect.types.notes_chunk_data_details
 
         out["notesChunkData"] = (
-            capo_qconnect.types.notes_chunk_data_details.redact_sensitive(
+            capo_qconnect.types.notes_chunk_data_details._redact_sensitive(
                 value["notesChunkData"]
             )
         )

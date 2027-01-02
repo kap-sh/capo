@@ -16,7 +16,7 @@ class CreateMLInputChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMLInputChannelResponse:
+def _deserialize_json(data: dict) -> CreateMLInputChannelResponse:
     out: CreateMLInputChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("mlInputChannelArn") is not None:
         out["ml_input_channel_arn"] = data["mlInputChannelArn"]

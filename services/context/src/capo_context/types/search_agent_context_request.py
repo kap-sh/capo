@@ -29,7 +29,7 @@ class SearchAgentContextRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgentContextRequest) -> dict:
+def _serialize_cbor(value: SearchAgentContextRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -40,16 +40,18 @@ def serialize_cbor(value: SearchAgentContextRequest) -> dict:
     if "filter" in value:
         import capo_context.types.search_filter
 
-        out["filter"] = capo_context.types.search_filter.serialize_cbor(value["filter"])
+        out["filter"] = capo_context.types.search_filter._serialize_cbor(
+            value["filter"]
+        )
     import capo_context.types.search_agent_context_type
 
-    out["searchType"] = capo_context.types.search_agent_context_type.serialize_cbor(
+    out["searchType"] = capo_context.types.search_agent_context_type._serialize_cbor(
         value["search_type"]
     )
     return out
 
 
-def redact_sensitive(value: SearchAgentContextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchAgentContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         out["query"] = "*** Sensitive Data Redacted ***"

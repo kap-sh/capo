@@ -24,13 +24,13 @@ class DescribeTagsForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTagsForOrganizationRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.describe_tags_for_organization_filter
 
         out["filter"] = (
-            capo_health.types.describe_tags_for_organization_filter.serialize_aws_json_1_1(
+            capo_health.types.describe_tags_for_organization_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: DescribeTagsForOrganizationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagsForOrganizationRequest) -> dict:
+def _serialize_cbor(value: DescribeTagsForOrganizationRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_health.types.describe_tags_for_organization_filter
 
         out["filter"] = (
-            capo_health.types.describe_tags_for_organization_filter.serialize_cbor(
+            capo_health.types.describe_tags_for_organization_filter._serialize_cbor(
                 value["filter"]
             )
         )

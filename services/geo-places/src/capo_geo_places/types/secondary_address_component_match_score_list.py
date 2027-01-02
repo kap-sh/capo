@@ -11,7 +11,7 @@ SecondaryAddressComponentMatchScoreList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecondaryAddressComponentMatchScoreList:
+def _deserialize_json(data: list) -> SecondaryAddressComponentMatchScoreList:
     import capo_geo_places.types.secondary_address_component_match_score
 
     out: SecondaryAddressComponentMatchScoreList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SecondaryAddressComponentMatchScoreList:
         if item is None:
             continue
         out.append(
-            capo_geo_places.types.secondary_address_component_match_score.deserialize_json(
+            capo_geo_places.types.secondary_address_component_match_score._deserialize_json(
                 item
             )
         )

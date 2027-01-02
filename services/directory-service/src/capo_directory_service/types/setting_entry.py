@@ -65,7 +65,7 @@ class SettingEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
+def _deserialize_aws_json_1_1(data: dict) -> SettingEntry:
     out: SettingEntry = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_status
 
         out["request_status"] = (
-            capo_directory_service.types.directory_configuration_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_status._deserialize_aws_json_1_1(
                 data["RequestStatus"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_request_detailed_status
 
         out["request_detailed_status"] = (
-            capo_directory_service.types.directory_configuration_setting_request_detailed_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_setting_request_detailed_status._deserialize_aws_json_1_1(
                 data["RequestDetailedStatus"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.directory_configuration_setting_last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_setting_last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_last_requested_date_time
 
         out["last_requested_date_time"] = (
-            capo_directory_service.types.directory_configuration_setting_last_requested_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_setting_last_requested_date_time._deserialize_aws_json_1_1(
                 data["LastRequestedDateTime"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> SettingEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SettingEntry:
+def _deserialize_cbor(data: dict) -> SettingEntry:
     out: SettingEntry = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_status
 
         out["request_status"] = (
-            capo_directory_service.types.directory_configuration_status.deserialize_cbor(
+            capo_directory_service.types.directory_configuration_status._deserialize_cbor(
                 data["RequestStatus"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_request_detailed_status
 
         out["request_detailed_status"] = (
-            capo_directory_service.types.directory_configuration_setting_request_detailed_status.deserialize_cbor(
+            capo_directory_service.types.directory_configuration_setting_request_detailed_status._deserialize_cbor(
                 data["RequestDetailedStatus"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.directory_configuration_setting_last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.directory_configuration_setting_last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> SettingEntry:
         import capo_directory_service.types.directory_configuration_setting_last_requested_date_time
 
         out["last_requested_date_time"] = (
-            capo_directory_service.types.directory_configuration_setting_last_requested_date_time.deserialize_cbor(
+            capo_directory_service.types.directory_configuration_setting_last_requested_date_time._deserialize_cbor(
                 data["LastRequestedDateTime"]
             )
         )

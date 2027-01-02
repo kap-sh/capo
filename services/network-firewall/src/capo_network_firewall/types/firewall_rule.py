@@ -53,31 +53,31 @@ class FirewallRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallRule) -> dict:
+def _serialize_aws_json_1_0(value: FirewallRule) -> dict:
     out: dict = {}
     import capo_network_firewall.types.firewall_rule_action
 
     out["Action"] = (
-        capo_network_firewall.types.firewall_rule_action.serialize_aws_json_1_0(
+        capo_network_firewall.types.firewall_rule_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
     import capo_network_firewall.types.action_scope
 
     out["ActionScope"] = (
-        capo_network_firewall.types.action_scope.serialize_aws_json_1_0(
+        capo_network_firewall.types.action_scope._serialize_aws_json_1_0(
             value["action_scope"]
         )
     )
     import capo_network_firewall.types.hook_key
 
-    out["Hook"] = capo_network_firewall.types.hook_key.serialize_aws_json_1_0(
+    out["Hook"] = capo_network_firewall.types.hook_key._serialize_aws_json_1_0(
         value["hook"]
     )
     import capo_network_firewall.types.firewall_rule_protocol
 
     out["Protocol"] = (
-        capo_network_firewall.types.firewall_rule_protocol.serialize_aws_json_1_0(
+        capo_network_firewall.types.firewall_rule_protocol._serialize_aws_json_1_0(
             value["protocol"]
         )
     )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: FirewallRule) -> dict:
         import capo_network_firewall.types.rule_options
 
         out["RuleOptions"] = (
-            capo_network_firewall.types.rule_options.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_options._serialize_aws_json_1_0(
                 value["rule_options"]
             )
         )
@@ -107,20 +107,20 @@ def serialize_aws_json_1_0(value: FirewallRule) -> dict:
         import capo_network_firewall.types.rule_metadata
 
         out["RuleMetadata"] = (
-            capo_network_firewall.types.rule_metadata.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_metadata._serialize_aws_json_1_0(
                 value["rule_metadata"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallRule:
     out: FirewallRule = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.firewall_rule_action
 
         out["action"] = (
-            capo_network_firewall.types.firewall_rule_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_action._deserialize_aws_json_1_0(
                 data["Action"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
         import capo_network_firewall.types.action_scope
 
         out["action_scope"] = (
-            capo_network_firewall.types.action_scope.deserialize_aws_json_1_0(
+            capo_network_firewall.types.action_scope._deserialize_aws_json_1_0(
                 data["ActionScope"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
     if data.get("Hook") is not None:
         import capo_network_firewall.types.hook_key
 
-        out["hook"] = capo_network_firewall.types.hook_key.deserialize_aws_json_1_0(
+        out["hook"] = capo_network_firewall.types.hook_key._deserialize_aws_json_1_0(
             data["Hook"]
         )
     else:
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
         import capo_network_firewall.types.firewall_rule_protocol
 
         out["protocol"] = (
-            capo_network_firewall.types.firewall_rule_protocol.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_protocol._deserialize_aws_json_1_0(
                 data["Protocol"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
         import capo_network_firewall.types.rule_options
 
         out["rule_options"] = (
-            capo_network_firewall.types.rule_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_options._deserialize_aws_json_1_0(
                 data["RuleOptions"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
         import capo_network_firewall.types.rule_metadata
 
         out["rule_metadata"] = (
-            capo_network_firewall.types.rule_metadata.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_metadata._deserialize_aws_json_1_0(
                 data["RuleMetadata"]
             )
         )
@@ -203,25 +203,27 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallRule) -> dict:
+def _serialize_cbor(value: FirewallRule) -> dict:
     out: dict = {}
     import capo_network_firewall.types.firewall_rule_action
 
-    out["Action"] = capo_network_firewall.types.firewall_rule_action.serialize_cbor(
+    out["Action"] = capo_network_firewall.types.firewall_rule_action._serialize_cbor(
         value["action"]
     )
     import capo_network_firewall.types.action_scope
 
-    out["ActionScope"] = capo_network_firewall.types.action_scope.serialize_cbor(
+    out["ActionScope"] = capo_network_firewall.types.action_scope._serialize_cbor(
         value["action_scope"]
     )
     import capo_network_firewall.types.hook_key
 
-    out["Hook"] = capo_network_firewall.types.hook_key.serialize_cbor(value["hook"])
+    out["Hook"] = capo_network_firewall.types.hook_key._serialize_cbor(value["hook"])
     import capo_network_firewall.types.firewall_rule_protocol
 
-    out["Protocol"] = capo_network_firewall.types.firewall_rule_protocol.serialize_cbor(
-        value["protocol"]
+    out["Protocol"] = (
+        capo_network_firewall.types.firewall_rule_protocol._serialize_cbor(
+            value["protocol"]
+        )
     )
     if "source_i_ps" in value:
         out["SourceIPs"] = value["source_i_ps"]
@@ -234,7 +236,7 @@ def serialize_cbor(value: FirewallRule) -> dict:
     if "rule_options" in value:
         import capo_network_firewall.types.rule_options
 
-        out["RuleOptions"] = capo_network_firewall.types.rule_options.serialize_cbor(
+        out["RuleOptions"] = capo_network_firewall.types.rule_options._serialize_cbor(
             value["rule_options"]
         )
     if "accept_prior_hooks" in value:
@@ -246,19 +248,19 @@ def serialize_cbor(value: FirewallRule) -> dict:
     if "rule_metadata" in value:
         import capo_network_firewall.types.rule_metadata
 
-        out["RuleMetadata"] = capo_network_firewall.types.rule_metadata.serialize_cbor(
+        out["RuleMetadata"] = capo_network_firewall.types.rule_metadata._serialize_cbor(
             value["rule_metadata"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FirewallRule:
+def _deserialize_cbor(data: dict) -> FirewallRule:
     out: FirewallRule = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.firewall_rule_action
 
         out["action"] = (
-            capo_network_firewall.types.firewall_rule_action.deserialize_cbor(
+            capo_network_firewall.types.firewall_rule_action._deserialize_cbor(
                 data["Action"]
             )
         )
@@ -271,8 +273,10 @@ def deserialize_cbor(data: dict) -> FirewallRule:
     if data.get("ActionScope") is not None:
         import capo_network_firewall.types.action_scope
 
-        out["action_scope"] = capo_network_firewall.types.action_scope.deserialize_cbor(
-            data["ActionScope"]
+        out["action_scope"] = (
+            capo_network_firewall.types.action_scope._deserialize_cbor(
+                data["ActionScope"]
+            )
         )
     else:
         import typing
@@ -283,7 +287,7 @@ def deserialize_cbor(data: dict) -> FirewallRule:
     if data.get("Hook") is not None:
         import capo_network_firewall.types.hook_key
 
-        out["hook"] = capo_network_firewall.types.hook_key.deserialize_cbor(
+        out["hook"] = capo_network_firewall.types.hook_key._deserialize_cbor(
             data["Hook"]
         )
     else:
@@ -294,7 +298,7 @@ def deserialize_cbor(data: dict) -> FirewallRule:
         import capo_network_firewall.types.firewall_rule_protocol
 
         out["protocol"] = (
-            capo_network_firewall.types.firewall_rule_protocol.deserialize_cbor(
+            capo_network_firewall.types.firewall_rule_protocol._deserialize_cbor(
                 data["Protocol"]
             )
         )
@@ -316,8 +320,10 @@ def deserialize_cbor(data: dict) -> FirewallRule:
     if data.get("RuleOptions") is not None:
         import capo_network_firewall.types.rule_options
 
-        out["rule_options"] = capo_network_firewall.types.rule_options.deserialize_cbor(
-            data["RuleOptions"]
+        out["rule_options"] = (
+            capo_network_firewall.types.rule_options._deserialize_cbor(
+                data["RuleOptions"]
+            )
         )
     if data.get("AcceptPriorHooks") is not None:
         out["accept_prior_hooks"] = data["AcceptPriorHooks"]
@@ -329,7 +335,7 @@ def deserialize_cbor(data: dict) -> FirewallRule:
         import capo_network_firewall.types.rule_metadata
 
         out["rule_metadata"] = (
-            capo_network_firewall.types.rule_metadata.deserialize_cbor(
+            capo_network_firewall.types.rule_metadata._deserialize_cbor(
                 data["RuleMetadata"]
             )
         )

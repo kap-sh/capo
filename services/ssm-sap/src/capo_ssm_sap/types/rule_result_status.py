@@ -12,5 +12,5 @@ RuleResultStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleResultStatus:
+def _deserialize_json(data: str) -> RuleResultStatus:
     return cast(RuleResultStatus, data)

@@ -26,13 +26,13 @@ class CompositedVideoArtifactsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositedVideoArtifactsConfiguration) -> dict:
+def _serialize_json(value: CompositedVideoArtifactsConfiguration) -> dict:
     out: dict = {}
     if "layout" in value:
         import capo_chime_sdk_media_pipelines.types.layout_option
 
         out["Layout"] = (
-            capo_chime_sdk_media_pipelines.types.layout_option.serialize_json(
+            capo_chime_sdk_media_pipelines.types.layout_option._serialize_json(
                 value["layout"]
             )
         )
@@ -40,27 +40,27 @@ def serialize_json(value: CompositedVideoArtifactsConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.resolution_option
 
         out["Resolution"] = (
-            capo_chime_sdk_media_pipelines.types.resolution_option.serialize_json(
+            capo_chime_sdk_media_pipelines.types.resolution_option._serialize_json(
                 value["resolution"]
             )
         )
     import capo_chime_sdk_media_pipelines.types.grid_view_configuration
 
     out["GridViewConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.grid_view_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.grid_view_configuration._serialize_json(
             value["grid_view_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CompositedVideoArtifactsConfiguration:
+def _deserialize_json(data: dict) -> CompositedVideoArtifactsConfiguration:
     out: CompositedVideoArtifactsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Layout") is not None:
         import capo_chime_sdk_media_pipelines.types.layout_option
 
         out["layout"] = (
-            capo_chime_sdk_media_pipelines.types.layout_option.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.layout_option._deserialize_json(
                 data["Layout"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> CompositedVideoArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.resolution_option
 
         out["resolution"] = (
-            capo_chime_sdk_media_pipelines.types.resolution_option.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.resolution_option._deserialize_json(
                 data["Resolution"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> CompositedVideoArtifactsConfiguration:
         import capo_chime_sdk_media_pipelines.types.grid_view_configuration
 
         out["grid_view_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.grid_view_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.grid_view_configuration._deserialize_json(
                 data["GridViewConfiguration"]
             )
         )

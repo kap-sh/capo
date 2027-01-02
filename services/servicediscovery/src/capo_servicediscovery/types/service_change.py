@@ -26,7 +26,7 @@ class ServiceChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceChange) -> dict:
+def _serialize_aws_json_1_1(value: ServiceChange) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ServiceChange) -> dict:
         import capo_servicediscovery.types.dns_config_change
 
         out["DnsConfig"] = (
-            capo_servicediscovery.types.dns_config_change.serialize_aws_json_1_1(
+            capo_servicediscovery.types.dns_config_change._serialize_aws_json_1_1(
                 value["dns_config"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ServiceChange) -> dict:
         import capo_servicediscovery.types.health_check_config
 
         out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_aws_json_1_1(
+            capo_servicediscovery.types.health_check_config._serialize_aws_json_1_1(
                 value["health_check_config"]
             )
         )
@@ -50,21 +50,23 @@ def serialize_aws_json_1_1(value: ServiceChange) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceChange) -> dict:
+def _serialize_cbor(value: ServiceChange) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "dns_config" in value:
         import capo_servicediscovery.types.dns_config_change
 
-        out["DnsConfig"] = capo_servicediscovery.types.dns_config_change.serialize_cbor(
-            value["dns_config"]
+        out["DnsConfig"] = (
+            capo_servicediscovery.types.dns_config_change._serialize_cbor(
+                value["dns_config"]
+            )
         )
     if "health_check_config" in value:
         import capo_servicediscovery.types.health_check_config
 
         out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_cbor(
+            capo_servicediscovery.types.health_check_config._serialize_cbor(
                 value["health_check_config"]
             )
         )

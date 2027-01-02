@@ -17,13 +17,13 @@ class ListPartnerAvailabilitySearchesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPartnerAvailabilitySearchesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListPartnerAvailabilitySearchesResponse:
     out: ListPartnerAvailabilitySearchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_interconnect.types.partner_availability_search_summary_list
 
         out["items"] = (
-            capo_interconnect.types.partner_availability_search_summary_list.deserialize_aws_json_1_0(
+            capo_interconnect.types.partner_availability_search_summary_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListPartnerAvailabilitySearchesRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPartnerAvailabilitySearchesResponse:
+def _deserialize_cbor(data: dict) -> ListPartnerAvailabilitySearchesResponse:
     out: ListPartnerAvailabilitySearchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_interconnect.types.partner_availability_search_summary_list
 
         out["items"] = (
-            capo_interconnect.types.partner_availability_search_summary_list.deserialize_cbor(
+            capo_interconnect.types.partner_availability_search_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

@@ -14,13 +14,13 @@ class FreeTrialSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FreeTrialSummary:
+def _deserialize_aws_json_1_0(data: dict) -> FreeTrialSummary:
     out: FreeTrialSummary = {}  # type: ignore[typeddict-item]
     if data.get("trialEndTime") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["trial_end_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["trialEndTime"]
             )
         )
@@ -28,13 +28,13 @@ def deserialize_aws_json_1_0(data: dict) -> FreeTrialSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FreeTrialSummary:
+def _deserialize_cbor(data: dict) -> FreeTrialSummary:
     out: FreeTrialSummary = {}  # type: ignore[typeddict-item]
     if data.get("trialEndTime") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["trial_end_time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["trialEndTime"]
             )
         )

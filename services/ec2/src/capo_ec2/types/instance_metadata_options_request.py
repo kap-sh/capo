@@ -32,14 +32,14 @@ class InstanceMetadataOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceMetadataOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "http_tokens" in value:
         import capo_ec2.types.http_tokens_state
 
-        capo_ec2.types.http_tokens_state.serialize_ec2_query(
+        capo_ec2.types.http_tokens_state._serialize_ec2_query(
             value["http_tokens"], pairs, f"{key_prefix}HttpTokens"
         )
     if "http_put_response_hop_limit" in value:
@@ -52,18 +52,18 @@ def serialize_ec2_query(
     if "http_endpoint" in value:
         import capo_ec2.types.instance_metadata_endpoint_state
 
-        capo_ec2.types.instance_metadata_endpoint_state.serialize_ec2_query(
+        capo_ec2.types.instance_metadata_endpoint_state._serialize_ec2_query(
             value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
         )
     if "http_protocol_ipv6" in value:
         import capo_ec2.types.instance_metadata_protocol_state
 
-        capo_ec2.types.instance_metadata_protocol_state.serialize_ec2_query(
+        capo_ec2.types.instance_metadata_protocol_state._serialize_ec2_query(
             value["http_protocol_ipv6"], pairs, f"{key_prefix}HttpProtocolIpv6"
         )
     if "instance_metadata_tags" in value:
         import capo_ec2.types.instance_metadata_tags_state
 
-        capo_ec2.types.instance_metadata_tags_state.serialize_ec2_query(
+        capo_ec2.types.instance_metadata_tags_state._serialize_ec2_query(
             value["instance_metadata_tags"], pairs, f"{key_prefix}InstanceMetadataTags"
         )

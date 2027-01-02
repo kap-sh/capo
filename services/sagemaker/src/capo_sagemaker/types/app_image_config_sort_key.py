@@ -10,5 +10,5 @@ AppImageConfigSortKey: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppImageConfigSortKey) -> str:
+def _serialize_aws_json_1_1(value: AppImageConfigSortKey) -> str:
     return value

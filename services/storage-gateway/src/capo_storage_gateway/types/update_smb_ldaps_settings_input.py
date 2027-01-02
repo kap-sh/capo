@@ -22,20 +22,22 @@ class UpdateSMBLdapsSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBLdapsSettingsInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSMBLdapsSettingsInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     import capo_storage_gateway.types.ldap_transport
 
-    out["Transport"] = capo_storage_gateway.types.ldap_transport.serialize_aws_json_1_1(
-        value["transport"]
+    out["Transport"] = (
+        capo_storage_gateway.types.ldap_transport._serialize_aws_json_1_1(
+            value["transport"]
+        )
     )
     if "ldaps_ca_certificate_bundle" in value:
         out["LdapsCaCertificateBundle"] = value["ldaps_ca_certificate_bundle"]
     return out
 
 
-def redact_sensitive(value: UpdateSMBLdapsSettingsInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSMBLdapsSettingsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ldaps_ca_certificate_bundle" in value:
         out["ldaps_ca_certificate_bundle"] = "*** Sensitive Data Redacted ***"

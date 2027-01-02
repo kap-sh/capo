@@ -11,29 +11,29 @@ ContainerDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDefinitions) -> list:
+def _serialize_aws_json_1_1(value: ContainerDefinitions) -> list:
     import capo_ecs.types.container_definition
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.container_definition.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.container_definition._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ContainerDefinitions:
+def _deserialize_aws_json_1_1(data: list) -> ContainerDefinitions:
     import capo_ecs.types.container_definition
 
     out: ContainerDefinitions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.container_definition.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.container_definition._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: ContainerDefinitions) -> list[Any]:
+def _redact_sensitive(value: ContainerDefinitions) -> list[Any]:
     import capo_ecs.types.container_definition
 
     return [
-        capo_ecs.types.container_definition.redact_sensitive(item) for item in value
+        capo_ecs.types.container_definition._redact_sensitive(item) for item in value
     ]

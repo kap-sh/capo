@@ -81,7 +81,7 @@ class TopicCalculatedField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicCalculatedField) -> dict:
+def _serialize_json(value: TopicCalculatedField) -> dict:
     out: dict = {}
     out["CalculatedFieldName"] = value["calculated_field_name"]
     if "calculated_field_description" in value:
@@ -90,7 +90,7 @@ def serialize_json(value: TopicCalculatedField) -> dict:
     if "calculated_field_synonyms" in value:
         import capo_quicksight.types.synonyms
 
-        out["CalculatedFieldSynonyms"] = capo_quicksight.types.synonyms.serialize_json(
+        out["CalculatedFieldSynonyms"] = capo_quicksight.types.synonyms._serialize_json(
             value["calculated_field_synonyms"]
         )
     out["IsIncludedInTopic"] = value.get("is_included_in_topic", False)
@@ -99,14 +99,14 @@ def serialize_json(value: TopicCalculatedField) -> dict:
     if "column_data_role" in value:
         import capo_quicksight.types.column_data_role
 
-        out["ColumnDataRole"] = capo_quicksight.types.column_data_role.serialize_json(
+        out["ColumnDataRole"] = capo_quicksight.types.column_data_role._serialize_json(
             value["column_data_role"]
         )
     if "time_granularity" in value:
         import capo_quicksight.types.topic_time_granularity
 
         out["TimeGranularity"] = (
-            capo_quicksight.types.topic_time_granularity.serialize_json(
+            capo_quicksight.types.topic_time_granularity._serialize_json(
                 value["time_granularity"]
             )
         )
@@ -114,35 +114,35 @@ def serialize_json(value: TopicCalculatedField) -> dict:
         import capo_quicksight.types.default_formatting
 
         out["DefaultFormatting"] = (
-            capo_quicksight.types.default_formatting.serialize_json(
+            capo_quicksight.types.default_formatting._serialize_json(
                 value["default_formatting"]
             )
         )
     if "aggregation" in value:
         import capo_quicksight.types.default_aggregation
 
-        out["Aggregation"] = capo_quicksight.types.default_aggregation.serialize_json(
+        out["Aggregation"] = capo_quicksight.types.default_aggregation._serialize_json(
             value["aggregation"]
         )
     if "comparative_order" in value:
         import capo_quicksight.types.comparative_order
 
         out["ComparativeOrder"] = (
-            capo_quicksight.types.comparative_order.serialize_json(
+            capo_quicksight.types.comparative_order._serialize_json(
                 value["comparative_order"]
             )
         )
     if "semantic_type" in value:
         import capo_quicksight.types.semantic_type
 
-        out["SemanticType"] = capo_quicksight.types.semantic_type.serialize_json(
+        out["SemanticType"] = capo_quicksight.types.semantic_type._serialize_json(
             value["semantic_type"]
         )
     if "allowed_aggregations" in value:
         import capo_quicksight.types.author_specified_aggregations
 
         out["AllowedAggregations"] = (
-            capo_quicksight.types.author_specified_aggregations.serialize_json(
+            capo_quicksight.types.author_specified_aggregations._serialize_json(
                 value["allowed_aggregations"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: TopicCalculatedField) -> dict:
         import capo_quicksight.types.author_specified_aggregations
 
         out["NotAllowedAggregations"] = (
-            capo_quicksight.types.author_specified_aggregations.serialize_json(
+            capo_quicksight.types.author_specified_aggregations._serialize_json(
                 value["not_allowed_aggregations"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: TopicCalculatedField) -> dict:
         import capo_quicksight.types.cell_value_synonyms
 
         out["CellValueSynonyms"] = (
-            capo_quicksight.types.cell_value_synonyms.serialize_json(
+            capo_quicksight.types.cell_value_synonyms._serialize_json(
                 value["cell_value_synonyms"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_json(value: TopicCalculatedField) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicCalculatedField:
+def _deserialize_json(data: dict) -> TopicCalculatedField:
     out: TopicCalculatedField = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedFieldName") is not None:
         out["calculated_field_name"] = data["CalculatedFieldName"]
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.synonyms
 
         out["calculated_field_synonyms"] = (
-            capo_quicksight.types.synonyms.deserialize_json(
+            capo_quicksight.types.synonyms._deserialize_json(
                 data["CalculatedFieldSynonyms"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.column_data_role
 
         out["column_data_role"] = (
-            capo_quicksight.types.column_data_role.deserialize_json(
+            capo_quicksight.types.column_data_role._deserialize_json(
                 data["ColumnDataRole"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.topic_time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.topic_time_granularity.deserialize_json(
+            capo_quicksight.types.topic_time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -214,35 +214,37 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.default_formatting
 
         out["default_formatting"] = (
-            capo_quicksight.types.default_formatting.deserialize_json(
+            capo_quicksight.types.default_formatting._deserialize_json(
                 data["DefaultFormatting"]
             )
         )
     if data.get("Aggregation") is not None:
         import capo_quicksight.types.default_aggregation
 
-        out["aggregation"] = capo_quicksight.types.default_aggregation.deserialize_json(
-            data["Aggregation"]
+        out["aggregation"] = (
+            capo_quicksight.types.default_aggregation._deserialize_json(
+                data["Aggregation"]
+            )
         )
     if data.get("ComparativeOrder") is not None:
         import capo_quicksight.types.comparative_order
 
         out["comparative_order"] = (
-            capo_quicksight.types.comparative_order.deserialize_json(
+            capo_quicksight.types.comparative_order._deserialize_json(
                 data["ComparativeOrder"]
             )
         )
     if data.get("SemanticType") is not None:
         import capo_quicksight.types.semantic_type
 
-        out["semantic_type"] = capo_quicksight.types.semantic_type.deserialize_json(
+        out["semantic_type"] = capo_quicksight.types.semantic_type._deserialize_json(
             data["SemanticType"]
         )
     if data.get("AllowedAggregations") is not None:
         import capo_quicksight.types.author_specified_aggregations
 
         out["allowed_aggregations"] = (
-            capo_quicksight.types.author_specified_aggregations.deserialize_json(
+            capo_quicksight.types.author_specified_aggregations._deserialize_json(
                 data["AllowedAggregations"]
             )
         )
@@ -250,7 +252,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.author_specified_aggregations
 
         out["not_allowed_aggregations"] = (
-            capo_quicksight.types.author_specified_aggregations.deserialize_json(
+            capo_quicksight.types.author_specified_aggregations._deserialize_json(
                 data["NotAllowedAggregations"]
             )
         )
@@ -262,7 +264,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
         import capo_quicksight.types.cell_value_synonyms
 
         out["cell_value_synonyms"] = (
-            capo_quicksight.types.cell_value_synonyms.deserialize_json(
+            capo_quicksight.types.cell_value_synonyms._deserialize_json(
                 data["CellValueSynonyms"]
             )
         )
@@ -271,7 +273,7 @@ def deserialize_json(data: dict) -> TopicCalculatedField:
     return out
 
 
-def redact_sensitive(value: TopicCalculatedField) -> dict[str, Any]:
+def _redact_sensitive(value: TopicCalculatedField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "calculated_field_name" in value:
         out["calculated_field_name"] = "*** Sensitive Data Redacted ***"
@@ -283,21 +285,21 @@ def redact_sensitive(value: TopicCalculatedField) -> dict[str, Any]:
         import capo_quicksight.types.synonyms
 
         out["calculated_field_synonyms"] = (
-            capo_quicksight.types.synonyms.redact_sensitive(
+            capo_quicksight.types.synonyms._redact_sensitive(
                 value["calculated_field_synonyms"]
             )
         )
     if "semantic_type" in value:
         import capo_quicksight.types.semantic_type
 
-        out["semantic_type"] = capo_quicksight.types.semantic_type.redact_sensitive(
+        out["semantic_type"] = capo_quicksight.types.semantic_type._redact_sensitive(
             value["semantic_type"]
         )
     if "cell_value_synonyms" in value:
         import capo_quicksight.types.cell_value_synonyms
 
         out["cell_value_synonyms"] = (
-            capo_quicksight.types.cell_value_synonyms.redact_sensitive(
+            capo_quicksight.types.cell_value_synonyms._redact_sensitive(
                 value["cell_value_synonyms"]
             )
         )

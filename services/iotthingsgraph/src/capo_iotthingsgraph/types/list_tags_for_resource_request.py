@@ -20,7 +20,7 @@ class ListTagsForResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsForResourceRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

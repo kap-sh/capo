@@ -31,13 +31,13 @@ class RetrievalResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultContent:
+def _deserialize_json(data: dict) -> RetrievalResultContent:
     out: RetrievalResultContent = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_result_content_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_content_type._deserialize_json(
                 data["type"]
             )
         )
@@ -50,20 +50,20 @@ def deserialize_json(data: dict) -> RetrievalResultContent:
     if data.get("video") is not None:
         import capo_bedrock_agent_runtime.types.video_segment
 
-        out["video"] = capo_bedrock_agent_runtime.types.video_segment.deserialize_json(
+        out["video"] = capo_bedrock_agent_runtime.types.video_segment._deserialize_json(
             data["video"]
         )
     if data.get("audio") is not None:
         import capo_bedrock_agent_runtime.types.audio_segment
 
-        out["audio"] = capo_bedrock_agent_runtime.types.audio_segment.deserialize_json(
+        out["audio"] = capo_bedrock_agent_runtime.types.audio_segment._deserialize_json(
             data["audio"]
         )
     if data.get("row") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_result_content_row
 
         out["row"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content_row.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_content_row._deserialize_json(
                 data["row"]
             )
         )

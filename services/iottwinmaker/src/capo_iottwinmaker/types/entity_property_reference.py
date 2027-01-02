@@ -27,7 +27,7 @@ class EntityPropertyReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityPropertyReference) -> dict:
+def _serialize_json(value: EntityPropertyReference) -> dict:
     out: dict = {}
     if "component_name" in value:
         out["componentName"] = value["component_name"]
@@ -37,7 +37,7 @@ def serialize_json(value: EntityPropertyReference) -> dict:
         import capo_iottwinmaker.types.external_id_property
 
         out["externalIdProperty"] = (
-            capo_iottwinmaker.types.external_id_property.serialize_json(
+            capo_iottwinmaker.types.external_id_property._serialize_json(
                 value["external_id_property"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: EntityPropertyReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EntityPropertyReference:
+def _deserialize_json(data: dict) -> EntityPropertyReference:
     out: EntityPropertyReference = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:
         out["component_name"] = data["componentName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> EntityPropertyReference:
         import capo_iottwinmaker.types.external_id_property
 
         out["external_id_property"] = (
-            capo_iottwinmaker.types.external_id_property.deserialize_json(
+            capo_iottwinmaker.types.external_id_property._deserialize_json(
                 data["externalIdProperty"]
             )
         )

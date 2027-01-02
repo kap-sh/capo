@@ -38,7 +38,7 @@ class Host(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Host:
+def _deserialize_aws_json_1_0(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
         import capo_codestar_connections.types.provider_type
 
         out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
         import capo_codestar_connections.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_codestar_connections.types.vpc_configuration.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.vpc_configuration._deserialize_aws_json_1_0(
                 data["VpcConfiguration"]
             )
         )

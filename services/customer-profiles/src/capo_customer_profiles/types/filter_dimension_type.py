@@ -22,9 +22,9 @@ FilterDimensionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterDimensionType) -> str:
+def _serialize_json(value: FilterDimensionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterDimensionType:
+def _deserialize_json(data: str) -> FilterDimensionType:
     return cast(FilterDimensionType, data)

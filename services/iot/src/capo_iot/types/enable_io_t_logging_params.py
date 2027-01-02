@@ -17,16 +17,16 @@ class EnableIoTLoggingParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableIoTLoggingParams) -> dict:
+def _serialize_json(value: EnableIoTLoggingParams) -> dict:
     out: dict = {}
     out["roleArnForLogging"] = value["role_arn_for_logging"]
     import capo_iot.types.log_level
 
-    out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
+    out["logLevel"] = capo_iot.types.log_level._serialize_json(value["log_level"])
     return out
 
 
-def deserialize_json(data: dict) -> EnableIoTLoggingParams:
+def _deserialize_json(data: dict) -> EnableIoTLoggingParams:
     out: EnableIoTLoggingParams = {}  # type: ignore[typeddict-item]
     if data.get("roleArnForLogging") is not None:
         out["role_arn_for_logging"] = data["roleArnForLogging"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EnableIoTLoggingParams:
     if data.get("logLevel") is not None:
         import capo_iot.types.log_level
 
-        out["log_level"] = capo_iot.types.log_level.deserialize_json(data["logLevel"])
+        out["log_level"] = capo_iot.types.log_level._deserialize_json(data["logLevel"])
     else:
         import typing
 

@@ -19,7 +19,7 @@ class UserAccessLoggingSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserAccessLoggingSettingsSummary:
+def _deserialize_json(data: dict) -> UserAccessLoggingSettingsSummary:
     out: UserAccessLoggingSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettingsArn") is not None:
         out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]

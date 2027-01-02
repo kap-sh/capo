@@ -16,7 +16,7 @@ class DeleteTrafficMirrorFilterRuleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTrafficMirrorFilterRuleResult:
+def _deserialize_ec2_query(el: Element) -> DeleteTrafficMirrorFilterRuleResult:
     out: DeleteTrafficMirrorFilterRuleResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rule_id = el.find("trafficMirrorFilterRuleId")
     if child_traffic_mirror_filter_rule_id is not None:

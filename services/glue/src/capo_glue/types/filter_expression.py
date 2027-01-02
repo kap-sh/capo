@@ -20,29 +20,29 @@ class FilterExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterExpression) -> dict:
+def _serialize_aws_json_1_1(value: FilterExpression) -> dict:
     out: dict = {}
     import capo_glue.types.filter_operation
 
-    out["Operation"] = capo_glue.types.filter_operation.serialize_aws_json_1_1(
+    out["Operation"] = capo_glue.types.filter_operation._serialize_aws_json_1_1(
         value["operation"]
     )
     if "negated" in value:
         out["Negated"] = value["negated"]
     import capo_glue.types.filter_values
 
-    out["Values"] = capo_glue.types.filter_values.serialize_aws_json_1_1(
+    out["Values"] = capo_glue.types.filter_values._serialize_aws_json_1_1(
         value["values"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterExpression:
+def _deserialize_aws_json_1_1(data: dict) -> FilterExpression:
     out: FilterExpression = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
         import capo_glue.types.filter_operation
 
-        out["operation"] = capo_glue.types.filter_operation.deserialize_aws_json_1_1(
+        out["operation"] = capo_glue.types.filter_operation._deserialize_aws_json_1_1(
             data["Operation"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterExpression:
     if data.get("Values") is not None:
         import capo_glue.types.filter_values
 
-        out["values"] = capo_glue.types.filter_values.deserialize_aws_json_1_1(
+        out["values"] = capo_glue.types.filter_values._deserialize_aws_json_1_1(
             data["Values"]
         )
     else:

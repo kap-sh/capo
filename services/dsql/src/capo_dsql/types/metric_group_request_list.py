@@ -11,10 +11,10 @@ MetricGroupRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricGroupRequestList) -> list:
+def _serialize_json(value: MetricGroupRequestList) -> list:
     import capo_dsql.types.metric_group_request
 
     out: list = []
     for item in value:
-        out.append(capo_dsql.types.metric_group_request.serialize_json(item))
+        out.append(capo_dsql.types.metric_group_request._serialize_json(item))
     return out

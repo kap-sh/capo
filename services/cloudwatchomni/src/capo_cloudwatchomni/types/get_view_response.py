@@ -28,7 +28,7 @@ class GetViewResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetViewResponse:
+def _deserialize_cbor(data: dict) -> GetViewResponse:
     out: GetViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,9 @@ def deserialize_cbor(data: dict) -> GetViewResponse:
     if data.get("type") is not None:
         import capo_cloudwatchomni.types.view_type
 
-        out["type"] = capo_cloudwatchomni.types.view_type.deserialize_cbor(data["type"])
+        out["type"] = capo_cloudwatchomni.types.view_type._deserialize_cbor(
+            data["type"]
+        )
     else:
         import typing
 
@@ -52,7 +54,7 @@ def deserialize_cbor(data: dict) -> GetViewResponse:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_cbor(data: dict) -> GetViewResponse:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

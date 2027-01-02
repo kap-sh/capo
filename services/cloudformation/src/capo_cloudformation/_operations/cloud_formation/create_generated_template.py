@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AlreadyExistsException":
-            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "ConcurrentResourcesLimitExceeded":
-            raise capo_cloudformation.errors.concurrent_resources_limit_exceeded_exception.ConcurrentResourcesLimitExceededException.from_query(
+            raise capo_cloudformation.errors.concurrent_resources_limit_exceeded_exception.ConcurrentResourcesLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput:
     root = fromstring(response.read())
     result = root.find("CreateGeneratedTemplateResult")
-    out: capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput = capo_cloudformation.types.create_generated_template_output.deserialize_query(
+    out: capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput = capo_cloudformation.types.create_generated_template_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput:
     root = fromstring(await response.aread())
     result = root.find("CreateGeneratedTemplateResult")
-    out: capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput = capo_cloudformation.types.create_generated_template_output.deserialize_query(
+    out: capo_cloudformation.types.create_generated_template_output.CreateGeneratedTemplateOutput = capo_cloudformation.types.create_generated_template_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateGeneratedTemplate"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.create_generated_template_input.serialize_query(
+    capo_cloudformation.types.create_generated_template_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

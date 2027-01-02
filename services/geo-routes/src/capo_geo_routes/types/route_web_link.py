@@ -23,7 +23,7 @@ class RouteWebLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteWebLink:
+def _deserialize_json(data: dict) -> RouteWebLink:
     out: RouteWebLink = {}  # type: ignore[typeddict-item]
     if data.get("AnchorText") is not None:
         out["anchor_text"] = data["AnchorText"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> RouteWebLink:
         import capo_geo_routes.types.route_web_link_device_type
 
         out["device_type"] = (
-            capo_geo_routes.types.route_web_link_device_type.deserialize_json(
+            capo_geo_routes.types.route_web_link_device_type._deserialize_json(
                 data["DeviceType"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RouteWebLink:
     return out
 
 
-def redact_sensitive(value: RouteWebLink) -> dict[str, Any]:
+def _redact_sensitive(value: RouteWebLink) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "anchor_text" in value:
         out["anchor_text"] = "*** Sensitive Data Redacted ***"

@@ -26,13 +26,13 @@ class UngroupResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UngroupResourcesOutput:
+def _deserialize_json(data: dict) -> UngroupResourcesOutput:
     out: UngroupResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Succeeded") is not None:
         import capo_resource_groups.types.resource_arn_list
 
         out["succeeded"] = (
-            capo_resource_groups.types.resource_arn_list.deserialize_json(
+            capo_resource_groups.types.resource_arn_list._deserialize_json(
                 data["Succeeded"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UngroupResourcesOutput:
         import capo_resource_groups.types.failed_resource_list
 
         out["failed"] = (
-            capo_resource_groups.types.failed_resource_list.deserialize_json(
+            capo_resource_groups.types.failed_resource_list._deserialize_json(
                 data["Failed"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> UngroupResourcesOutput:
         import capo_resource_groups.types.pending_resource_list
 
         out["pending"] = (
-            capo_resource_groups.types.pending_resource_list.deserialize_json(
+            capo_resource_groups.types.pending_resource_list._deserialize_json(
                 data["Pending"]
             )
         )

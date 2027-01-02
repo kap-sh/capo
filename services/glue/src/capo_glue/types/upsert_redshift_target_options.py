@@ -25,7 +25,7 @@ class UpsertRedshiftTargetOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpsertRedshiftTargetOptions) -> dict:
+def _serialize_aws_json_1_1(value: UpsertRedshiftTargetOptions) -> dict:
     out: dict = {}
     if "table_location" in value:
         out["TableLocation"] = value["table_location"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: UpsertRedshiftTargetOptions) -> dict:
         import capo_glue.types.enclosed_in_string_properties_min_one
 
         out["UpsertKeys"] = (
-            capo_glue.types.enclosed_in_string_properties_min_one.serialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties_min_one._serialize_aws_json_1_1(
                 value["upsert_keys"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpsertRedshiftTargetOptions:
+def _deserialize_aws_json_1_1(data: dict) -> UpsertRedshiftTargetOptions:
     out: UpsertRedshiftTargetOptions = {}  # type: ignore[typeddict-item]
     if data.get("TableLocation") is not None:
         out["table_location"] = data["TableLocation"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpsertRedshiftTargetOptions:
         import capo_glue.types.enclosed_in_string_properties_min_one
 
         out["upsert_keys"] = (
-            capo_glue.types.enclosed_in_string_properties_min_one.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties_min_one._deserialize_aws_json_1_1(
                 data["UpsertKeys"]
             )
         )

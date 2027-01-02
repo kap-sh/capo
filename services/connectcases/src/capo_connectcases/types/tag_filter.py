@@ -19,7 +19,7 @@ TagFilter: TypeAlias = TagFilterEqualToMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilter) -> dict:
+def _serialize_json(value: TagFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TagFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TagFilter) -> dict:
         import capo_connectcases.types.tag_value
 
         return {
-            "equalTo": capo_connectcases.types.tag_value.serialize_json(
+            "equalTo": capo_connectcases.types.tag_value._serialize_json(
                 value["equalTo"]
             )
         }

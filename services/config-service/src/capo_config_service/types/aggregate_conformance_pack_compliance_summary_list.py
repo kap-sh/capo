@@ -11,7 +11,7 @@ AggregateConformancePackComplianceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> AggregateConformancePackComplianceSummaryList:
     import capo_config_service.types.aggregate_conformance_pack_compliance_summary
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregate_conformance_pack_compliance_summary._deserialize_aws_json_1_1(
                 item
             )
         )

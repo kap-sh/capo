@@ -31,7 +31,7 @@ class CreateSupplyChainPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSupplyChainPolicyResponse:
+def _deserialize_json(data: dict) -> CreateSupplyChainPolicyResponse:
     out: CreateSupplyChainPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CreateSupplyChainPolicyResponse:
     if data.get("policy") is not None:
         import capo_continuum.types.supply_chain_policy
 
-        out["policy"] = capo_continuum.types.supply_chain_policy.deserialize_json(
+        out["policy"] = capo_continuum.types.supply_chain_policy._deserialize_json(
             data["policy"]
         )
     else:
@@ -72,5 +72,5 @@ def deserialize_json(data: dict) -> CreateSupplyChainPolicyResponse:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

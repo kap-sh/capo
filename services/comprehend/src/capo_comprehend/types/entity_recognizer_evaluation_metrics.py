@@ -18,7 +18,7 @@ class EntityRecognizerEvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEvaluationMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEvaluationMetrics:
     out: EntityRecognizerEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Precision") is not None:
         out["precision"] = float(data["Precision"])
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerEvaluationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerEvaluationMetrics:
+def _deserialize_cbor(data: dict) -> EntityRecognizerEvaluationMetrics:
     out: EntityRecognizerEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Precision") is not None:
         out["precision"] = float(data["Precision"])

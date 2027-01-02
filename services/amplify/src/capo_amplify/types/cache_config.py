@@ -14,20 +14,20 @@ class CacheConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CacheConfig) -> dict:
+def _serialize_json(value: CacheConfig) -> dict:
     out: dict = {}
     import capo_amplify.types.cache_config_type
 
-    out["type"] = capo_amplify.types.cache_config_type.serialize_json(value["type"])
+    out["type"] = capo_amplify.types.cache_config_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> CacheConfig:
+def _deserialize_json(data: dict) -> CacheConfig:
     out: CacheConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_amplify.types.cache_config_type
 
-        out["type"] = capo_amplify.types.cache_config_type.deserialize_json(
+        out["type"] = capo_amplify.types.cache_config_type._deserialize_json(
             data["type"]
         )
     else:

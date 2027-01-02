@@ -29,27 +29,27 @@ class TableFieldOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldOptions) -> dict:
+def _serialize_json(value: TableFieldOptions) -> dict:
     out: dict = {}
     if "selected_field_options" in value:
         import capo_quicksight.types.table_field_option_list
 
         out["SelectedFieldOptions"] = (
-            capo_quicksight.types.table_field_option_list.serialize_json(
+            capo_quicksight.types.table_field_option_list._serialize_json(
                 value["selected_field_options"]
             )
         )
     if "order" in value:
         import capo_quicksight.types.field_order_list
 
-        out["Order"] = capo_quicksight.types.field_order_list.serialize_json(
+        out["Order"] = capo_quicksight.types.field_order_list._serialize_json(
             value["order"]
         )
     if "pinned_field_options" in value:
         import capo_quicksight.types.table_pinned_field_options
 
         out["PinnedFieldOptions"] = (
-            capo_quicksight.types.table_pinned_field_options.serialize_json(
+            capo_quicksight.types.table_pinned_field_options._serialize_json(
                 value["pinned_field_options"]
             )
         )
@@ -57,34 +57,34 @@ def serialize_json(value: TableFieldOptions) -> dict:
         import capo_quicksight.types.transposed_table_option_list
 
         out["TransposedTableOptions"] = (
-            capo_quicksight.types.transposed_table_option_list.serialize_json(
+            capo_quicksight.types.transposed_table_option_list._serialize_json(
                 value["transposed_table_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldOptions:
+def _deserialize_json(data: dict) -> TableFieldOptions:
     out: TableFieldOptions = {}  # type: ignore[typeddict-item]
     if data.get("SelectedFieldOptions") is not None:
         import capo_quicksight.types.table_field_option_list
 
         out["selected_field_options"] = (
-            capo_quicksight.types.table_field_option_list.deserialize_json(
+            capo_quicksight.types.table_field_option_list._deserialize_json(
                 data["SelectedFieldOptions"]
             )
         )
     if data.get("Order") is not None:
         import capo_quicksight.types.field_order_list
 
-        out["order"] = capo_quicksight.types.field_order_list.deserialize_json(
+        out["order"] = capo_quicksight.types.field_order_list._deserialize_json(
             data["Order"]
         )
     if data.get("PinnedFieldOptions") is not None:
         import capo_quicksight.types.table_pinned_field_options
 
         out["pinned_field_options"] = (
-            capo_quicksight.types.table_pinned_field_options.deserialize_json(
+            capo_quicksight.types.table_pinned_field_options._deserialize_json(
                 data["PinnedFieldOptions"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> TableFieldOptions:
         import capo_quicksight.types.transposed_table_option_list
 
         out["transposed_table_options"] = (
-            capo_quicksight.types.transposed_table_option_list.deserialize_json(
+            capo_quicksight.types.transposed_table_option_list._deserialize_json(
                 data["TransposedTableOptions"]
             )
         )

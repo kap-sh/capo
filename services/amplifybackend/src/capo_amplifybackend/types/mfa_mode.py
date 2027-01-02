@@ -10,9 +10,9 @@ MFAMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MFAMode) -> str:
+def _serialize_json(value: MFAMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MFAMode:
+def _deserialize_json(data: str) -> MFAMode:
     return cast(MFAMode, data)

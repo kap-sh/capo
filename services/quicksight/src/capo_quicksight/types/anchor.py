@@ -22,37 +22,37 @@ class Anchor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Anchor) -> dict:
+def _serialize_json(value: Anchor) -> dict:
     out: dict = {}
     if "anchor_type" in value:
         import capo_quicksight.types.anchor_type
 
-        out["AnchorType"] = capo_quicksight.types.anchor_type.serialize_json(
+        out["AnchorType"] = capo_quicksight.types.anchor_type._serialize_json(
             value["anchor_type"]
         )
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     out["Offset"] = value.get("offset", 0)
     return out
 
 
-def deserialize_json(data: dict) -> Anchor:
+def _deserialize_json(data: dict) -> Anchor:
     out: Anchor = {}  # type: ignore[typeddict-item]
     if data.get("AnchorType") is not None:
         import capo_quicksight.types.anchor_type
 
-        out["anchor_type"] = capo_quicksight.types.anchor_type.deserialize_json(
+        out["anchor_type"] = capo_quicksight.types.anchor_type._deserialize_json(
             data["AnchorType"]
         )
     if data.get("TimeGranularity") is not None:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )

@@ -8,11 +8,11 @@ class RtmpCaptionInfoDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpCaptionInfoDestinationSettings) -> dict:
+def _serialize_json(value: RtmpCaptionInfoDestinationSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> RtmpCaptionInfoDestinationSettings:
+def _deserialize_json(data: dict) -> RtmpCaptionInfoDestinationSettings:
     out: RtmpCaptionInfoDestinationSettings = {}  # type: ignore[typeddict-item]
     return out

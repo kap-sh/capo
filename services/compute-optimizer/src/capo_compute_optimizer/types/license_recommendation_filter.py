@@ -19,13 +19,13 @@ class LicenseRecommendationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LicenseRecommendationFilter) -> dict:
+def _serialize_aws_json_1_0(value: LicenseRecommendationFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.license_recommendation_filter_name
 
         out["name"] = (
-            capo_compute_optimizer.types.license_recommendation_filter_name.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_recommendation_filter_name._serialize_aws_json_1_0(
                 value["name"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: LicenseRecommendationFilter) -> dict:
         import capo_compute_optimizer.types.filter_values
 
         out["values"] = (
-            capo_compute_optimizer.types.filter_values.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.filter_values._serialize_aws_json_1_0(
                 value["values"]
             )
         )
@@ -41,20 +41,20 @@ def serialize_aws_json_1_0(value: LicenseRecommendationFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LicenseRecommendationFilter) -> dict:
+def _serialize_cbor(value: LicenseRecommendationFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.license_recommendation_filter_name
 
         out["name"] = (
-            capo_compute_optimizer.types.license_recommendation_filter_name.serialize_cbor(
+            capo_compute_optimizer.types.license_recommendation_filter_name._serialize_cbor(
                 value["name"]
             )
         )
     if "values" in value:
         import capo_compute_optimizer.types.filter_values
 
-        out["values"] = capo_compute_optimizer.types.filter_values.serialize_cbor(
+        out["values"] = capo_compute_optimizer.types.filter_values._serialize_cbor(
             value["values"]
         )
     return out

@@ -38,7 +38,7 @@ class InstanceCollection(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceCollection:
+def _deserialize_query(el: Element) -> InstanceCollection:
     out: InstanceCollection = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("InstanceType")
     if child_instance_type is not None:
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> InstanceCollection:
     if child_instance_ids is not None:
         import capo_auto_scaling.types.instance_ids
 
-        out["instance_ids"] = capo_auto_scaling.types.instance_ids.deserialize_query(
+        out["instance_ids"] = capo_auto_scaling.types.instance_ids._deserialize_query(
             child_instance_ids
         )
     return out

@@ -9,5 +9,5 @@ ImageError: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImageError:
+def _deserialize_json(data: str) -> ImageError:
     return cast(ImageError, data)

@@ -10,9 +10,9 @@ Mp4C2paManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp4C2paManifest) -> str:
+def _serialize_json(value: Mp4C2paManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp4C2paManifest:
+def _deserialize_json(data: str) -> Mp4C2paManifest:
     return cast(Mp4C2paManifest, data)

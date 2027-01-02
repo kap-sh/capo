@@ -27,18 +27,18 @@ class ChangeProgressStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressStatus:
+def _deserialize_json(data: dict) -> ChangeProgressStatus:
     out: ChangeProgressStatus = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_osis.types.timestamp
 
-        out["start_time"] = capo_osis.types.timestamp.deserialize_json(
+        out["start_time"] = capo_osis.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("Status") is not None:
         import capo_osis.types.change_progress_statuses
 
-        out["status"] = capo_osis.types.change_progress_statuses.deserialize_json(
+        out["status"] = capo_osis.types.change_progress_statuses._deserialize_json(
             data["Status"]
         )
     if data.get("TotalNumberOfStages") is not None:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ChangeProgressStatus:
         import capo_osis.types.change_progress_stage_list
 
         out["change_progress_stages"] = (
-            capo_osis.types.change_progress_stage_list.deserialize_json(
+            capo_osis.types.change_progress_stage_list._deserialize_json(
                 data["ChangeProgressStages"]
             )
         )

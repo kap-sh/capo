@@ -11,21 +11,21 @@ GuardrailChecksMessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksMessageList) -> list:
+def _serialize_json(value: GuardrailChecksMessageList) -> list:
     import capo_bedrock_runtime.types.guardrail_checks_message
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.guardrail_checks_message.serialize_json(item)
+            capo_bedrock_runtime.types.guardrail_checks_message._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailChecksMessageList) -> list[Any]:
+def _redact_sensitive(value: GuardrailChecksMessageList) -> list[Any]:
     import capo_bedrock_runtime.types.guardrail_checks_message
 
     return [
-        capo_bedrock_runtime.types.guardrail_checks_message.redact_sensitive(item)
+        capo_bedrock_runtime.types.guardrail_checks_message._redact_sensitive(item)
         for item in value
     ]

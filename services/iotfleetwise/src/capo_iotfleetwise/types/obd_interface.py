@@ -34,7 +34,7 @@ class ObdInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ObdInterface) -> dict:
+def _serialize_aws_json_1_0(value: ObdInterface) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["requestMessageId"] = value.get("request_message_id", 0)
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ObdInterface) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ObdInterface:
+def _deserialize_aws_json_1_0(data: dict) -> ObdInterface:
     out: ObdInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

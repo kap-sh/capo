@@ -14,11 +14,11 @@ class BatchGetCustomEntityTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCustomEntityTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetCustomEntityTypesRequest) -> dict:
     out: dict = {}
     import capo_glue.types.custom_entity_type_names
 
-    out["Names"] = capo_glue.types.custom_entity_type_names.serialize_aws_json_1_1(
+    out["Names"] = capo_glue.types.custom_entity_type_names._serialize_aws_json_1_1(
         value["names"]
     )
     return out

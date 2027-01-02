@@ -19,13 +19,13 @@ class ListGlobalTablesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListGlobalTablesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListGlobalTablesOutput:
     out: ListGlobalTablesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlobalTables") is not None:
         import capo_dynamodb.types.global_table_list
 
         out["global_tables"] = (
-            capo_dynamodb.types.global_table_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_list._deserialize_aws_json_1_0(
                 data["GlobalTables"]
             )
         )

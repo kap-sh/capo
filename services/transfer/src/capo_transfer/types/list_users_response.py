@@ -20,7 +20,7 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     if data.get("Users") is not None:
         import capo_transfer.types.listed_users
 
-        out["users"] = capo_transfer.types.listed_users.deserialize_aws_json_1_1(
+        out["users"] = capo_transfer.types.listed_users._deserialize_aws_json_1_1(
             data["Users"]
         )
     else:

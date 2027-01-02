@@ -9,10 +9,10 @@ TrailList: TypeAlias = list["capo_accessanalyzer.types.trail.Trail"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrailList) -> list:
+def _serialize_json(value: TrailList) -> list:
     import capo_accessanalyzer.types.trail
 
     out: list = []
     for item in value:
-        out.append(capo_accessanalyzer.types.trail.serialize_json(item))
+        out.append(capo_accessanalyzer.types.trail._serialize_json(item))
     return out

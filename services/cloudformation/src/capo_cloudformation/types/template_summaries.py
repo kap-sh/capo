@@ -13,19 +13,19 @@ TemplateSummaries: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TemplateSummaries:
+def _deserialize_query(el: Element) -> TemplateSummaries:
     import capo_cloudformation.types.template_summary
 
     out: TemplateSummaries = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.template_summary.deserialize_query(child))
+        out.append(capo_cloudformation.types.template_summary._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TemplateSummaries:
+def _deserialize_query_flat(parent: Element, tag: str) -> TemplateSummaries:
     import capo_cloudformation.types.template_summary
 
     out: TemplateSummaries = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.template_summary.deserialize_query(child))
+        out.append(capo_cloudformation.types.template_summary._deserialize_query(child))
     return out

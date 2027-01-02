@@ -27,7 +27,7 @@ class StartExportTaskMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StartExportTaskMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,6 +48,6 @@ def serialize_query(
     if "export_only" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["export_only"], pairs, f"{key_prefix}ExportOnly"
         )

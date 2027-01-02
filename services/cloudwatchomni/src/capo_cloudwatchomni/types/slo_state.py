@@ -12,9 +12,9 @@ SloState: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloState) -> str:
+def _serialize_cbor(value: SloState) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SloState:
+def _deserialize_cbor(data: str) -> SloState:
     return cast(SloState, data)

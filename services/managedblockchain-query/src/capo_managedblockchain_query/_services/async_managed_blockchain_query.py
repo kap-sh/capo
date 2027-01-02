@@ -157,7 +157,7 @@ class AsyncManagedBlockchainQueryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncManagedBlockchainQueryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -232,7 +232,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTokenBalance")
         )
         input_: capo_managedblockchain_query.types.batch_get_token_balance_input.BatchGetTokenBalanceInput = {}
@@ -283,7 +283,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssetContract")
         )
         input_: capo_managedblockchain_query.types.get_asset_contract_input.GetAssetContractInput = {
@@ -340,7 +340,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTokenBalance")
         )
         input_: capo_managedblockchain_query.types.get_token_balance_input.GetTokenBalanceInput = {
@@ -404,7 +404,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransaction")
         )
         input_: capo_managedblockchain_query.types.get_transaction_input.GetTransactionInput = {
@@ -464,7 +464,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetContracts")
         )
         input_: capo_managedblockchain_query.types.list_asset_contracts_input.ListAssetContractsInput = {
@@ -569,7 +569,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFilteredTransactionEvents")
         )
         input_: capo_managedblockchain_query.types.list_filtered_transaction_events_input.ListFilteredTransactionEventsInput = {
@@ -686,7 +686,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTokenBalances")
         )
         input_: capo_managedblockchain_query.types.list_token_balances_input.ListTokenBalancesInput = {
@@ -786,7 +786,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTransactionEvents")
         )
         input_: capo_managedblockchain_query.types.list_transaction_events_input.ListTransactionEventsInput = {
@@ -900,7 +900,7 @@ class AsyncManagedBlockchainQueryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTransactions")
         )
         input_: capo_managedblockchain_query.types.list_transactions_input.ListTransactionsInput = {

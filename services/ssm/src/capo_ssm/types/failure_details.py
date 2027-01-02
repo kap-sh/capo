@@ -21,7 +21,7 @@ class FailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> FailureDetails:
     out: FailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("FailureStage") is not None:
         out["failure_stage"] = data["FailureStage"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailureDetails:
         import capo_ssm.types.automation_parameter_map
 
         out["details"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["Details"]
             )
         )

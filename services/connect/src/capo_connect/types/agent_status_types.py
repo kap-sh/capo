@@ -11,10 +11,10 @@ AgentStatusTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentStatusTypes) -> list:
+def _serialize_json(value: AgentStatusTypes) -> list:
     import capo_connect.types.agent_status_type
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.agent_status_type.serialize_json(item))
+        out.append(capo_connect.types.agent_status_type._serialize_json(item))
     return out

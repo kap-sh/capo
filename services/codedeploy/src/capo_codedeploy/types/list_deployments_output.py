@@ -17,13 +17,13 @@ class ListDeploymentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDeploymentsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListDeploymentsOutput:
     out: ListDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployments") is not None:
         import capo_codedeploy.types.deployments_list
 
         out["deployments"] = (
-            capo_codedeploy.types.deployments_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployments_list._deserialize_aws_json_1_1(
                 data["deployments"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDeploymentsOutput:
+def _deserialize_cbor(data: dict) -> ListDeploymentsOutput:
     out: ListDeploymentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployments") is not None:
         import capo_codedeploy.types.deployments_list
 
-        out["deployments"] = capo_codedeploy.types.deployments_list.deserialize_cbor(
+        out["deployments"] = capo_codedeploy.types.deployments_list._deserialize_cbor(
             data["deployments"]
         )
     if data.get("nextToken") is not None:

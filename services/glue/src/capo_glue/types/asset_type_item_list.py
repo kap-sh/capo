@@ -9,12 +9,12 @@ AssetTypeItemList: TypeAlias = list["capo_glue.types.asset_type_item.AssetTypeIt
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssetTypeItemList:
+def _deserialize_aws_json_1_1(data: list) -> AssetTypeItemList:
     import capo_glue.types.asset_type_item
 
     out: AssetTypeItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.asset_type_item.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.asset_type_item._deserialize_aws_json_1_1(item))
     return out

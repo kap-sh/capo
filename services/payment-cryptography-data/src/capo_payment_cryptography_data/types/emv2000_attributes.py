@@ -27,12 +27,12 @@ class Emv2000Attributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Emv2000Attributes) -> dict:
+def _serialize_json(value: Emv2000Attributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: Emv2000Attributes) -> dict:
     return out
 
 
-def redact_sensitive(value: Emv2000Attributes) -> dict[str, Any]:
+def _redact_sensitive(value: Emv2000Attributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

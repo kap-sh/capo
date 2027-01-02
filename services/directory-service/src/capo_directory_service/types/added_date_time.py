@@ -7,10 +7,10 @@ AddedDateTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> AddedDateTime:
+def _deserialize_aws_json_1_1(data: float) -> AddedDateTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: AddedDateTime) -> AddedDateTime:
+def _deserialize_cbor(data: AddedDateTime) -> AddedDateTime:
     return data

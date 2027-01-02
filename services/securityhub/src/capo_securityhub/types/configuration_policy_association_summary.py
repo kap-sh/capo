@@ -38,7 +38,7 @@ class ConfigurationPolicyAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationPolicyAssociationSummary:
+def _deserialize_json(data: dict) -> ConfigurationPolicyAssociationSummary:
     out: ConfigurationPolicyAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyId") is not None:
         out["configuration_policy_id"] = data["ConfigurationPolicyId"]
@@ -47,28 +47,28 @@ def deserialize_json(data: dict) -> ConfigurationPolicyAssociationSummary:
     if data.get("TargetType") is not None:
         import capo_securityhub.types.target_type
 
-        out["target_type"] = capo_securityhub.types.target_type.deserialize_json(
+        out["target_type"] = capo_securityhub.types.target_type._deserialize_json(
             data["TargetType"]
         )
     if data.get("AssociationType") is not None:
         import capo_securityhub.types.association_type
 
         out["association_type"] = (
-            capo_securityhub.types.association_type.deserialize_json(
+            capo_securityhub.types.association_type._deserialize_json(
                 data["AssociationType"]
             )
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("AssociationStatus") is not None:
         import capo_securityhub.types.configuration_policy_association_status
 
         out["association_status"] = (
-            capo_securityhub.types.configuration_policy_association_status.deserialize_json(
+            capo_securityhub.types.configuration_policy_association_status._deserialize_json(
                 data["AssociationStatus"]
             )
         )

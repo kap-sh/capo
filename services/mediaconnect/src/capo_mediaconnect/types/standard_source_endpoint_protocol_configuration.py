@@ -44,7 +44,7 @@ StandardSourceEndpointProtocolConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
+def _serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StandardSourceEndpointProtocolConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,7 +53,7 @@ def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.rist_standard_source_endpoint_configuration
 
         return {
-            "rist": capo_mediaconnect.types.rist_standard_source_endpoint_configuration.serialize_json(
+            "rist": capo_mediaconnect.types.rist_standard_source_endpoint_configuration._serialize_json(
                 value["Rist"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration
 
         return {
-            "srtListener": capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration.serialize_json(
+            "srtListener": capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration._serialize_json(
                 value["SrtListener"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration
 
         return {
-            "srtCaller": capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration.serialize_json(
+            "srtCaller": capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration._serialize_json(
                 value["SrtCaller"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.rtp_standard_source_endpoint_configuration
 
         return {
-            "rtp": capo_mediaconnect.types.rtp_standard_source_endpoint_configuration.serialize_json(
+            "rtp": capo_mediaconnect.types.rtp_standard_source_endpoint_configuration._serialize_json(
                 value["Rtp"]
             )
         }
@@ -87,12 +87,12 @@ def serialize_json(value: StandardSourceEndpointProtocolConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> StandardSourceEndpointProtocolConfiguration:
+def _deserialize_json(data: dict) -> StandardSourceEndpointProtocolConfiguration:
     if data.get("rist") is not None:
         import capo_mediaconnect.types.rist_standard_source_endpoint_configuration
 
         return {
-            "Rist": capo_mediaconnect.types.rist_standard_source_endpoint_configuration.deserialize_json(
+            "Rist": capo_mediaconnect.types.rist_standard_source_endpoint_configuration._deserialize_json(
                 data["rist"]
             )
         }
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> StandardSourceEndpointProtocolConfiguration:
         import capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration
 
         return {
-            "SrtListener": capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration.deserialize_json(
+            "SrtListener": capo_mediaconnect.types.srt_listener_standard_source_endpoint_configuration._deserialize_json(
                 data["srtListener"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> StandardSourceEndpointProtocolConfiguration:
         import capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration
 
         return {
-            "SrtCaller": capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration.deserialize_json(
+            "SrtCaller": capo_mediaconnect.types.srt_caller_standard_source_endpoint_configuration._deserialize_json(
                 data["srtCaller"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> StandardSourceEndpointProtocolConfiguration:
         import capo_mediaconnect.types.rtp_standard_source_endpoint_configuration
 
         return {
-            "Rtp": capo_mediaconnect.types.rtp_standard_source_endpoint_configuration.deserialize_json(
+            "Rtp": capo_mediaconnect.types.rtp_standard_source_endpoint_configuration._deserialize_json(
                 data["rtp"]
             )
         }

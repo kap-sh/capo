@@ -16,7 +16,7 @@ class PolicyStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PolicyStatus:
+def _deserialize_xml(el: Element) -> PolicyStatus:
     out: PolicyStatus = {}  # type: ignore[typeddict-item]
     child_is_public = el.find("IsPublic")
     if child_is_public is not None:

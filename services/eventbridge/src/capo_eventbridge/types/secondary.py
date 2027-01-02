@@ -14,13 +14,13 @@ class Secondary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Secondary) -> dict:
+def _serialize_aws_json_1_1(value: Secondary) -> dict:
     out: dict = {}
     out["Route"] = value["route"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Secondary:
+def _deserialize_aws_json_1_1(data: dict) -> Secondary:
     out: Secondary = {}  # type: ignore[typeddict-item]
     if data.get("Route") is not None:
         out["route"] = data["Route"]

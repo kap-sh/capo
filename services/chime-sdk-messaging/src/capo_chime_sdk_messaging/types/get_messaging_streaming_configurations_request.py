@@ -14,6 +14,6 @@ class GetMessagingStreamingConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMessagingStreamingConfigurationsRequest) -> dict:
+def _serialize_json(value: GetMessagingStreamingConfigurationsRequest) -> dict:
     out: dict = {}
     return out

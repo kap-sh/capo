@@ -17,7 +17,7 @@ class Model(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Model:
+def _deserialize_aws_json_1_1(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
         out["model_id"] = data["ModelId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> Model:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Model:
+def _deserialize_cbor(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
         out["model_id"] = data["ModelId"]

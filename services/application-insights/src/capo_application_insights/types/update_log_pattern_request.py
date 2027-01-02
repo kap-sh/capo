@@ -32,7 +32,7 @@ class UpdateLogPatternRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLogPatternRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLogPatternRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["PatternSetName"] = value["pattern_set_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: UpdateLogPatternRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLogPatternRequest) -> dict:
+def _serialize_cbor(value: UpdateLogPatternRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["PatternSetName"] = value["pattern_set_name"]

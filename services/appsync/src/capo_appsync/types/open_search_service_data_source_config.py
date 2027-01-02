@@ -16,14 +16,14 @@ class OpenSearchServiceDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchServiceDataSourceConfig) -> dict:
+def _serialize_json(value: OpenSearchServiceDataSourceConfig) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     out["awsRegion"] = value["aws_region"]
     return out
 
 
-def deserialize_json(data: dict) -> OpenSearchServiceDataSourceConfig:
+def _deserialize_json(data: dict) -> OpenSearchServiceDataSourceConfig:
     out: OpenSearchServiceDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]

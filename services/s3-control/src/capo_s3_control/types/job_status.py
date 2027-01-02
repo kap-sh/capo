@@ -22,17 +22,17 @@ JobStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: JobStatus) -> str:
+def _to_xml_text(value: JobStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> JobStatus:
+def _from_xml_text(text: str) -> JobStatus:
     return cast(JobStatus, text)
 
 
-def serialize_xml(value: JobStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: JobStatus, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> JobStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> JobStatus:
+    return _from_xml_text(el.text or "")

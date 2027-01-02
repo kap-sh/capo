@@ -53,13 +53,13 @@ class StartAssetBundleExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
+def _serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
     out: dict = {}
     out["AssetBundleExportJobId"] = value["asset_bundle_export_job_id"]
     import capo_quicksight.types.asset_bundle_resource_arns
 
     out["ResourceArns"] = (
-        capo_quicksight.types.asset_bundle_resource_arns.serialize_json(
+        capo_quicksight.types.asset_bundle_resource_arns._serialize_json(
             value["resource_arns"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
     import capo_quicksight.types.asset_bundle_export_format
 
     out["ExportFormat"] = (
-        capo_quicksight.types.asset_bundle_export_format.serialize_json(
+        capo_quicksight.types.asset_bundle_export_format._serialize_json(
             value["export_format"]
         )
     )
@@ -76,7 +76,7 @@ def serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration
 
         out["CloudFormationOverridePropertyConfiguration"] = (
-            capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration.serialize_json(
+            capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration._serialize_json(
                 value["cloud_formation_override_property_configuration"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
         import capo_quicksight.types.asset_bundle_export_job_validation_strategy
 
         out["ValidationStrategy"] = (
-            capo_quicksight.types.asset_bundle_export_job_validation_strategy.serialize_json(
+            capo_quicksight.types.asset_bundle_export_job_validation_strategy._serialize_json(
                 value["validation_strategy"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: StartAssetBundleExportJobRequest) -> dict:
         import capo_quicksight.types.include_folder_members
 
         out["IncludeFolderMembers"] = (
-            capo_quicksight.types.include_folder_members.serialize_json(
+            capo_quicksight.types.include_folder_members._serialize_json(
                 value["include_folder_members"]
             )
         )

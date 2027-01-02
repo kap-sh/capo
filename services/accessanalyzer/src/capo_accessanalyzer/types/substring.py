@@ -11,7 +11,7 @@ class Substring(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Substring:
+def _deserialize_json(data: dict) -> Substring:
     out: Substring = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         out["start"] = data["start"]

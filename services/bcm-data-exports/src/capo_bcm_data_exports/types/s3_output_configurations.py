@@ -23,44 +23,44 @@ class S3OutputConfigurations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3OutputConfigurations) -> dict:
+def _serialize_aws_json_1_1(value: S3OutputConfigurations) -> dict:
     out: dict = {}
     import capo_bcm_data_exports.types.s3_output_type
 
     out["OutputType"] = (
-        capo_bcm_data_exports.types.s3_output_type.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.s3_output_type._serialize_aws_json_1_1(
             value["output_type"]
         )
     )
     import capo_bcm_data_exports.types.format_option
 
-    out["Format"] = capo_bcm_data_exports.types.format_option.serialize_aws_json_1_1(
+    out["Format"] = capo_bcm_data_exports.types.format_option._serialize_aws_json_1_1(
         value["format"]
     )
     import capo_bcm_data_exports.types.compression_option
 
     out["Compression"] = (
-        capo_bcm_data_exports.types.compression_option.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.compression_option._serialize_aws_json_1_1(
             value["compression"]
         )
     )
     import capo_bcm_data_exports.types.overwrite_option
 
     out["Overwrite"] = (
-        capo_bcm_data_exports.types.overwrite_option.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.overwrite_option._serialize_aws_json_1_1(
             value["overwrite"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3OutputConfigurations:
+def _deserialize_aws_json_1_1(data: dict) -> S3OutputConfigurations:
     out: S3OutputConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("OutputType") is not None:
         import capo_bcm_data_exports.types.s3_output_type
 
         out["output_type"] = (
-            capo_bcm_data_exports.types.s3_output_type.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.s3_output_type._deserialize_aws_json_1_1(
                 data["OutputType"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3OutputConfigurations:
         import capo_bcm_data_exports.types.format_option
 
         out["format"] = (
-            capo_bcm_data_exports.types.format_option.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.format_option._deserialize_aws_json_1_1(
                 data["Format"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3OutputConfigurations:
         import capo_bcm_data_exports.types.compression_option
 
         out["compression"] = (
-            capo_bcm_data_exports.types.compression_option.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.compression_option._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3OutputConfigurations:
         import capo_bcm_data_exports.types.overwrite_option
 
         out["overwrite"] = (
-            capo_bcm_data_exports.types.overwrite_option.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.overwrite_option._deserialize_aws_json_1_1(
                 data["Overwrite"]
             )
         )

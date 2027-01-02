@@ -19,7 +19,7 @@ class PolicyUser(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyUser:
+def _deserialize_query(el: Element) -> PolicyUser:
     out: PolicyUser = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:

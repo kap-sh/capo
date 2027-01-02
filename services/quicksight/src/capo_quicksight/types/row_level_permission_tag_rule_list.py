@@ -11,18 +11,18 @@ RowLevelPermissionTagRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionTagRuleList) -> list:
+def _serialize_json(value: RowLevelPermissionTagRuleList) -> list:
     import capo_quicksight.types.row_level_permission_tag_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.row_level_permission_tag_rule.serialize_json(item)
+            capo_quicksight.types.row_level_permission_tag_rule._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RowLevelPermissionTagRuleList:
+def _deserialize_json(data: list) -> RowLevelPermissionTagRuleList:
     import capo_quicksight.types.row_level_permission_tag_rule
 
     out: RowLevelPermissionTagRuleList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> RowLevelPermissionTagRuleList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.row_level_permission_tag_rule.deserialize_json(item)
+            capo_quicksight.types.row_level_permission_tag_rule._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RowLevelPermissionTagRuleList) -> list[Any]:
+def _redact_sensitive(value: RowLevelPermissionTagRuleList) -> list[Any]:
     import capo_quicksight.types.row_level_permission_tag_rule
 
     return [
-        capo_quicksight.types.row_level_permission_tag_rule.redact_sensitive(item)
+        capo_quicksight.types.row_level_permission_tag_rule._redact_sensitive(item)
         for item in value
     ]

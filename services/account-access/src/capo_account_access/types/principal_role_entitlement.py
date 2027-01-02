@@ -17,11 +17,11 @@ class PrincipalRoleEntitlement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalRoleEntitlement) -> dict:
+def _serialize_json(value: PrincipalRoleEntitlement) -> dict:
     out: dict = {}
     import capo_account_access.types.principal
 
-    out["principal"] = capo_account_access.types.principal.serialize_json(
+    out["principal"] = capo_account_access.types.principal._serialize_json(
         value["principal"]
     )
     out["roleArn"] = value["role_arn"]

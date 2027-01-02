@@ -86,7 +86,7 @@ class DeploymentConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDeploymentConfiguration")
         )
         input_: capo_marketplace_deployment.types.get_deployment_configuration_request.GetDeploymentConfigurationRequest = {
@@ -161,7 +161,7 @@ class AsyncDeploymentConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDeploymentConfiguration")
         )
         input_: capo_marketplace_deployment.types.get_deployment_configuration_request.GetDeploymentConfigurationRequest = {

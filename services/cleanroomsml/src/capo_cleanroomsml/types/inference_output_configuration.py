@@ -18,18 +18,18 @@ class InferenceOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceOutputConfiguration) -> dict:
+def _serialize_json(value: InferenceOutputConfiguration) -> dict:
     out: dict = {}
     out["accept"] = value.get("accept", "application/json")
     import capo_cleanroomsml.types.inference_receiver_members
 
-    out["members"] = capo_cleanroomsml.types.inference_receiver_members.serialize_json(
+    out["members"] = capo_cleanroomsml.types.inference_receiver_members._serialize_json(
         value["members"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> InferenceOutputConfiguration:
+def _deserialize_json(data: dict) -> InferenceOutputConfiguration:
     out: InferenceOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accept") is not None:
         out["accept"] = data["accept"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> InferenceOutputConfiguration:
         import capo_cleanroomsml.types.inference_receiver_members
 
         out["members"] = (
-            capo_cleanroomsml.types.inference_receiver_members.deserialize_json(
+            capo_cleanroomsml.types.inference_receiver_members._deserialize_json(
                 data["members"]
             )
         )

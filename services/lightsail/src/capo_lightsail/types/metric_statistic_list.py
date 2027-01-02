@@ -11,10 +11,10 @@ MetricStatisticList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricStatisticList) -> list:
+def _serialize_aws_json_1_1(value: MetricStatisticList) -> list:
     import capo_lightsail.types.metric_statistic
 
     out: list = []
     for item in value:
-        out.append(capo_lightsail.types.metric_statistic.serialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.metric_statistic._serialize_aws_json_1_1(item))
     return out

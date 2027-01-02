@@ -20,14 +20,14 @@ class AllocatePublicVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllocatePublicVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AllocatePublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
     import capo_direct_connect.types.new_public_virtual_interface_allocation
 
     out["newPublicVirtualInterfaceAllocation"] = (
-        capo_direct_connect.types.new_public_virtual_interface_allocation.serialize_aws_json_1_1(
+        capo_direct_connect.types.new_public_virtual_interface_allocation._serialize_aws_json_1_1(
             value["new_public_virtual_interface_allocation"]
         )
     )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: AllocatePublicVirtualInterfaceRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocatePublicVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: AllocatePublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["ownerAccount"] = value["owner_account"]
     import capo_direct_connect.types.new_public_virtual_interface_allocation
 
     out["newPublicVirtualInterfaceAllocation"] = (
-        capo_direct_connect.types.new_public_virtual_interface_allocation.serialize_cbor(
+        capo_direct_connect.types.new_public_virtual_interface_allocation._serialize_cbor(
             value["new_public_virtual_interface_allocation"]
         )
     )

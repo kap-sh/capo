@@ -41,26 +41,26 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetRequest) -> dict:
+def _serialize_json(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["datasetTitle"] = value["dataset_title"]
     import capo_finspace_data.types.dataset_kind
 
-    out["kind"] = capo_finspace_data.types.dataset_kind.serialize_json(value["kind"])
+    out["kind"] = capo_finspace_data.types.dataset_kind._serialize_json(value["kind"])
     if "dataset_description" in value:
         out["datasetDescription"] = value["dataset_description"]
     if "owner_info" in value:
         import capo_finspace_data.types.dataset_owner_info
 
-        out["ownerInfo"] = capo_finspace_data.types.dataset_owner_info.serialize_json(
+        out["ownerInfo"] = capo_finspace_data.types.dataset_owner_info._serialize_json(
             value["owner_info"]
         )
     import capo_finspace_data.types.permission_group_params
 
     out["permissionGroupParams"] = (
-        capo_finspace_data.types.permission_group_params.serialize_json(
+        capo_finspace_data.types.permission_group_params._serialize_json(
             value["permission_group_params"]
         )
     )
@@ -69,19 +69,19 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
     if "schema_definition" in value:
         import capo_finspace_data.types.schema_union
 
-        out["schemaDefinition"] = capo_finspace_data.types.schema_union.serialize_json(
+        out["schemaDefinition"] = capo_finspace_data.types.schema_union._serialize_json(
             value["schema_definition"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDatasetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_info" in value:
         import capo_finspace_data.types.dataset_owner_info
 
         out["owner_info"] = (
-            capo_finspace_data.types.dataset_owner_info.redact_sensitive(
+            capo_finspace_data.types.dataset_owner_info._redact_sensitive(
                 value["owner_info"]
             )
         )

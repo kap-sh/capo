@@ -23,12 +23,12 @@ class UpdateTaskProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTaskProtectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTaskProtectionRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["tasks"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["tasks"])
+    out["tasks"] = capo_ecs.types.string_list._serialize_aws_json_1_1(value["tasks"])
     out["protectionEnabled"] = value["protection_enabled"]
     if "expires_in_minutes" in value:
         out["expiresInMinutes"] = value["expires_in_minutes"]

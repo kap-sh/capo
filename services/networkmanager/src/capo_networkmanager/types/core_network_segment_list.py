@@ -11,7 +11,7 @@ CoreNetworkSegmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkSegmentList:
+def _deserialize_json(data: list) -> CoreNetworkSegmentList:
     import capo_networkmanager.types.core_network_segment
 
     out: CoreNetworkSegmentList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CoreNetworkSegmentList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.core_network_segment.deserialize_json(item)
+            capo_networkmanager.types.core_network_segment._deserialize_json(item)
         )
     return out

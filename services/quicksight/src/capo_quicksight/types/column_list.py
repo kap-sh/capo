@@ -9,9 +9,9 @@ ColumnList: TypeAlias = list["capo_quicksight.types.column_name.ColumnName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnList) -> list:
+def _serialize_json(value: ColumnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ColumnList:
+def _deserialize_json(data: list) -> ColumnList:
     return [item for item in data if item is not None]

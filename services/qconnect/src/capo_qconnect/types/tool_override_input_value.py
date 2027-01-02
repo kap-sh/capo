@@ -17,20 +17,20 @@ class ToolOverrideInputValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOverrideInputValue) -> dict:
+def _serialize_json(value: ToolOverrideInputValue) -> dict:
     out: dict = {}
     out["jsonPath"] = value["json_path"]
     import capo_qconnect.types.tool_override_input_value_configuration
 
     out["value"] = (
-        capo_qconnect.types.tool_override_input_value_configuration.serialize_json(
+        capo_qconnect.types.tool_override_input_value_configuration._serialize_json(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolOverrideInputValue:
+def _deserialize_json(data: dict) -> ToolOverrideInputValue:
     out: ToolOverrideInputValue = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:
         out["json_path"] = data["jsonPath"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ToolOverrideInputValue:
         import capo_qconnect.types.tool_override_input_value_configuration
 
         out["value"] = (
-            capo_qconnect.types.tool_override_input_value_configuration.deserialize_json(
+            capo_qconnect.types.tool_override_input_value_configuration._deserialize_json(
                 data["value"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> ToolOverrideInputValue:
     return out
 
 
-def redact_sensitive(value: ToolOverrideInputValue) -> dict[str, Any]:
+def _redact_sensitive(value: ToolOverrideInputValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_qconnect.types.tool_override_input_value_configuration
 
         out["value"] = (
-            capo_qconnect.types.tool_override_input_value_configuration.redact_sensitive(
+            capo_qconnect.types.tool_override_input_value_configuration._redact_sensitive(
                 value["value"]
             )
         )

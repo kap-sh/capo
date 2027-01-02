@@ -37,7 +37,7 @@ class UpdateMlflowTrackingServerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMlflowTrackingServerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMlflowTrackingServerRequest) -> dict:
     out: dict = {}
     if "tracking_server_name" in value:
         out["TrackingServerName"] = value["tracking_server_name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateMlflowTrackingServerRequest) -> dict:
         import capo_sagemaker.types.tracking_server_size
 
         out["TrackingServerSize"] = (
-            capo_sagemaker.types.tracking_server_size.serialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_size._serialize_aws_json_1_1(
                 value["tracking_server_size"]
             )
         )

@@ -20,7 +20,7 @@ class CreateLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: CreateLoggingConfigurationRequest) -> dict:
     out: dict = {}
     out["logGroupArn"] = value["log_group_arn"]
     if "client_token" in value:

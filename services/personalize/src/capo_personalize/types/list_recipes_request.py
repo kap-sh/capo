@@ -25,13 +25,13 @@ class ListRecipesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRecipesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRecipesRequest) -> dict:
     out: dict = {}
     if "recipe_provider" in value:
         import capo_personalize.types.recipe_provider
 
         out["recipeProvider"] = (
-            capo_personalize.types.recipe_provider.serialize_aws_json_1_1(
+            capo_personalize.types.recipe_provider._serialize_aws_json_1_1(
                 value["recipe_provider"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ListRecipesRequest) -> dict:
     if "domain" in value:
         import capo_personalize.types.domain
 
-        out["domain"] = capo_personalize.types.domain.serialize_aws_json_1_1(
+        out["domain"] = capo_personalize.types.domain._serialize_aws_json_1_1(
             value["domain"]
         )
     return out

@@ -28,7 +28,7 @@ class GetFileOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFileOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetFileOutput:
     out: GetFileOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:
         out["commit_id"] = data["commitId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFileOutput:
         import capo_codecommit.types.file_mode_type_enum
 
         out["file_mode"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["fileMode"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFileOutput:
         import capo_codecommit.types.file_content
 
         out["file_content"] = (
-            capo_codecommit.types.file_content.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_content._deserialize_aws_json_1_1(
                 data["fileContent"]
             )
         )

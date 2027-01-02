@@ -36,7 +36,7 @@ class ServerlessCacheSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessCacheSnapshot:
+def _deserialize_query(el: Element) -> ServerlessCacheSnapshot:
     out: ServerlessCacheSnapshot = {}  # type: ignore[typeddict-item]
     child_serverless_cache_snapshot_name = el.find("ServerlessCacheSnapshotName")
     if child_serverless_cache_snapshot_name is not None:
@@ -59,14 +59,14 @@ def deserialize_query(el: Element) -> ServerlessCacheSnapshot:
     if child_create_time is not None:
         import capo_elasticache.types.t_stamp
 
-        out["create_time"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["create_time"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_create_time
         )
     child_expiry_time = el.find("ExpiryTime")
     if child_expiry_time is not None:
         import capo_elasticache.types.t_stamp
 
-        out["expiry_time"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["expiry_time"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_expiry_time
         )
     child_bytes_used_for_cache = el.find("BytesUsedForCache")
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> ServerlessCacheSnapshot:
         import capo_elasticache.types.serverless_cache_configuration
 
         out["serverless_cache_configuration"] = (
-            capo_elasticache.types.serverless_cache_configuration.deserialize_query(
+            capo_elasticache.types.serverless_cache_configuration._deserialize_query(
                 child_serverless_cache_configuration
             )
         )

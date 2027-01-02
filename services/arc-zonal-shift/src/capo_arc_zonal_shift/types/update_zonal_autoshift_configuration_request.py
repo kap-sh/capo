@@ -21,12 +21,12 @@ class UpdateZonalAutoshiftConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateZonalAutoshiftConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateZonalAutoshiftConfigurationRequest) -> dict:
     out: dict = {}
     import capo_arc_zonal_shift.types.zonal_autoshift_status
 
     out["zonalAutoshiftStatus"] = (
-        capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
+        capo_arc_zonal_shift.types.zonal_autoshift_status._serialize_json(
             value["zonal_autoshift_status"]
         )
     )

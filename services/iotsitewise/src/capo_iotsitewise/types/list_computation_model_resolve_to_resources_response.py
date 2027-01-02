@@ -17,13 +17,13 @@ class ListComputationModelResolveToResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListComputationModelResolveToResourcesResponse:
+def _deserialize_json(data: dict) -> ListComputationModelResolveToResourcesResponse:
     out: ListComputationModelResolveToResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelResolveToResourceSummaries") is not None:
         import capo_iotsitewise.types.computation_model_resolve_to_resource_summaries
 
         out["computation_model_resolve_to_resource_summaries"] = (
-            capo_iotsitewise.types.computation_model_resolve_to_resource_summaries.deserialize_json(
+            capo_iotsitewise.types.computation_model_resolve_to_resource_summaries._deserialize_json(
                 data["computationModelResolveToResourceSummaries"]
             )
         )

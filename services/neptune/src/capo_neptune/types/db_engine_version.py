@@ -54,7 +54,7 @@ class DBEngineVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBEngineVersion:
+def _deserialize_query(el: Element) -> DBEngineVersion:
     out: DBEngineVersion = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_neptune.types.character_set
 
         out["default_character_set"] = (
-            capo_neptune.types.character_set.deserialize_query(
+            capo_neptune.types.character_set._deserialize_query(
                 child_default_character_set
             )
         )
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_neptune.types.supported_character_sets_list
 
         out["supported_character_sets"] = (
-            capo_neptune.types.supported_character_sets_list.deserialize_query(
+            capo_neptune.types.supported_character_sets_list._deserialize_query(
                 child_supported_character_sets
             )
         )
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_neptune.types.valid_upgrade_target_list
 
         out["valid_upgrade_target"] = (
-            capo_neptune.types.valid_upgrade_target_list.deserialize_query(
+            capo_neptune.types.valid_upgrade_target_list._deserialize_query(
                 child_valid_upgrade_target
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_neptune.types.supported_timezones_list
 
         out["supported_timezones"] = (
-            capo_neptune.types.supported_timezones_list.deserialize_query(
+            capo_neptune.types.supported_timezones_list._deserialize_query(
                 child_supported_timezones
             )
         )
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_neptune.types.log_type_list
 
         out["exportable_log_types"] = (
-            capo_neptune.types.log_type_list.deserialize_query(
+            capo_neptune.types.log_type_list._deserialize_query(
                 child_exportable_log_types
             )
         )

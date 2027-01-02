@@ -20,19 +20,19 @@ class ApplicationCredential(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationCredential) -> dict:
+def _serialize_json(value: ApplicationCredential) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     import capo_ssm_sap.types.credential_type
 
-    out["CredentialType"] = capo_ssm_sap.types.credential_type.serialize_json(
+    out["CredentialType"] = capo_ssm_sap.types.credential_type._serialize_json(
         value["credential_type"]
     )
     out["SecretId"] = value["secret_id"]
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationCredential:
+def _deserialize_json(data: dict) -> ApplicationCredential:
     out: ApplicationCredential = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ApplicationCredential:
     if data.get("CredentialType") is not None:
         import capo_ssm_sap.types.credential_type
 
-        out["credential_type"] = capo_ssm_sap.types.credential_type.deserialize_json(
+        out["credential_type"] = capo_ssm_sap.types.credential_type._deserialize_json(
             data["CredentialType"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ApplicationCredential:
     return out
 
 
-def redact_sensitive(value: ApplicationCredential) -> dict[str, Any]:
+def _redact_sensitive(value: ApplicationCredential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_id" in value:
         out["secret_id"] = "*** Sensitive Data Redacted ***"

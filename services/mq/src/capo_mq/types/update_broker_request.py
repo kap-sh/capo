@@ -55,13 +55,13 @@ class UpdateBrokerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrokerRequest) -> dict:
+def _serialize_json(value: UpdateBrokerRequest) -> dict:
     out: dict = {}
     if "authentication_strategy" in value:
         import capo_mq.types.authentication_strategy
 
         out["authenticationStrategy"] = (
-            capo_mq.types.authentication_strategy.serialize_json(
+            capo_mq.types.authentication_strategy._serialize_json(
                 value["authentication_strategy"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateBrokerRequest) -> dict:
     if "configuration" in value:
         import capo_mq.types.configuration_id
 
-        out["configuration"] = capo_mq.types.configuration_id.serialize_json(
+        out["configuration"] = capo_mq.types.configuration_id._serialize_json(
             value["configuration"]
         )
     if "engine_version" in value:
@@ -81,32 +81,32 @@ def serialize_json(value: UpdateBrokerRequest) -> dict:
         import capo_mq.types.ldap_server_metadata_input
 
         out["ldapServerMetadata"] = (
-            capo_mq.types.ldap_server_metadata_input.serialize_json(
+            capo_mq.types.ldap_server_metadata_input._serialize_json(
                 value["ldap_server_metadata"]
             )
         )
     if "logs" in value:
         import capo_mq.types.logs
 
-        out["logs"] = capo_mq.types.logs.serialize_json(value["logs"])
+        out["logs"] = capo_mq.types.logs._serialize_json(value["logs"])
     if "maintenance_window_start_time" in value:
         import capo_mq.types.weekly_start_time
 
         out["maintenanceWindowStartTime"] = (
-            capo_mq.types.weekly_start_time.serialize_json(
+            capo_mq.types.weekly_start_time._serialize_json(
                 value["maintenance_window_start_time"]
             )
         )
     if "resource_share_arns" in value:
         import capo_mq.types.__list_of__string
 
-        out["resourceShareArns"] = capo_mq.types.__list_of__string.serialize_json(
+        out["resourceShareArns"] = capo_mq.types.__list_of__string._serialize_json(
             value["resource_share_arns"]
         )
     if "security_groups" in value:
         import capo_mq.types.__list_of__string
 
-        out["securityGroups"] = capo_mq.types.__list_of__string.serialize_json(
+        out["securityGroups"] = capo_mq.types.__list_of__string._serialize_json(
             value["security_groups"]
         )
     if "storage_size" in value:
@@ -114,7 +114,9 @@ def serialize_json(value: UpdateBrokerRequest) -> dict:
     if "data_replication_mode" in value:
         import capo_mq.types.data_replication_mode
 
-        out["dataReplicationMode"] = capo_mq.types.data_replication_mode.serialize_json(
-            value["data_replication_mode"]
+        out["dataReplicationMode"] = (
+            capo_mq.types.data_replication_mode._serialize_json(
+                value["data_replication_mode"]
+            )
         )
     return out

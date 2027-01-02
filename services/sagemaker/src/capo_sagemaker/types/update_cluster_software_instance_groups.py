@@ -11,13 +11,13 @@ UpdateClusterSoftwareInstanceGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterSoftwareInstanceGroups) -> list:
+def _serialize_aws_json_1_1(value: UpdateClusterSoftwareInstanceGroups) -> list:
     import capo_sagemaker.types.update_cluster_software_instance_group_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.update_cluster_software_instance_group_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.update_cluster_software_instance_group_specification._serialize_aws_json_1_1(
                 item
             )
         )

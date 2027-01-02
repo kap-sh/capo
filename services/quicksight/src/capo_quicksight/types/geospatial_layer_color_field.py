@@ -21,13 +21,13 @@ class GeospatialLayerColorField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialLayerColorField) -> dict:
+def _serialize_json(value: GeospatialLayerColorField) -> dict:
     out: dict = {}
     if "color_dimensions_fields" in value:
         import capo_quicksight.types.geospatial_layer_dimension_field_list
 
         out["ColorDimensionsFields"] = (
-            capo_quicksight.types.geospatial_layer_dimension_field_list.serialize_json(
+            capo_quicksight.types.geospatial_layer_dimension_field_list._serialize_json(
                 value["color_dimensions_fields"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: GeospatialLayerColorField) -> dict:
         import capo_quicksight.types.geospatial_layer_measure_field_list
 
         out["ColorValuesFields"] = (
-            capo_quicksight.types.geospatial_layer_measure_field_list.serialize_json(
+            capo_quicksight.types.geospatial_layer_measure_field_list._serialize_json(
                 value["color_values_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialLayerColorField:
+def _deserialize_json(data: dict) -> GeospatialLayerColorField:
     out: GeospatialLayerColorField = {}  # type: ignore[typeddict-item]
     if data.get("ColorDimensionsFields") is not None:
         import capo_quicksight.types.geospatial_layer_dimension_field_list
 
         out["color_dimensions_fields"] = (
-            capo_quicksight.types.geospatial_layer_dimension_field_list.deserialize_json(
+            capo_quicksight.types.geospatial_layer_dimension_field_list._deserialize_json(
                 data["ColorDimensionsFields"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> GeospatialLayerColorField:
         import capo_quicksight.types.geospatial_layer_measure_field_list
 
         out["color_values_fields"] = (
-            capo_quicksight.types.geospatial_layer_measure_field_list.deserialize_json(
+            capo_quicksight.types.geospatial_layer_measure_field_list._deserialize_json(
                 data["ColorValuesFields"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeospatialLayerColorField) -> dict[str, Any]:
+def _redact_sensitive(value: GeospatialLayerColorField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "color_dimensions_fields" in value:
         import capo_quicksight.types.geospatial_layer_dimension_field_list
 
         out["color_dimensions_fields"] = (
-            capo_quicksight.types.geospatial_layer_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.geospatial_layer_dimension_field_list._redact_sensitive(
                 value["color_dimensions_fields"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: GeospatialLayerColorField) -> dict[str, Any]:
         import capo_quicksight.types.geospatial_layer_measure_field_list
 
         out["color_values_fields"] = (
-            capo_quicksight.types.geospatial_layer_measure_field_list.redact_sensitive(
+            capo_quicksight.types.geospatial_layer_measure_field_list._redact_sensitive(
                 value["color_values_fields"]
             )
         )

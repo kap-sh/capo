@@ -19,12 +19,12 @@ class SynchronizeGatewayTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynchronizeGatewayTargetsRequest) -> dict:
+def _serialize_json(value: SynchronizeGatewayTargetsRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.target_id_list
 
     out["targetIdList"] = (
-        capo_bedrock_agentcore_control.types.target_id_list.serialize_json(
+        capo_bedrock_agentcore_control.types.target_id_list._serialize_json(
             value["target_id_list"]
         )
     )

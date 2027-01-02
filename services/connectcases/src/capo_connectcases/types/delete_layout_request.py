@@ -22,6 +22,6 @@ class DeleteLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLayoutRequest) -> dict:
+def _serialize_json(value: DeleteLayoutRequest) -> dict:
     out: dict = {}
     return out

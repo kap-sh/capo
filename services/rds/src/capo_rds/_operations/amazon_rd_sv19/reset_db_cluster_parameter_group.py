@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupNotFound":
-            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBParameterGroupState":
-            raise capo_rds.errors.invalid_db_parameter_group_state_fault.InvalidDBParameterGroupStateFault.from_query(
+            raise capo_rds.errors.invalid_db_parameter_group_state_fault.InvalidDBParameterGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage:
     root = fromstring(response.read())
     result = root.find("ResetDBClusterParameterGroupResult")
-    out: capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage = capo_rds.types.db_cluster_parameter_group_name_message.deserialize_query(
+    out: capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage = capo_rds.types.db_cluster_parameter_group_name_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage:
     root = fromstring(await response.aread())
     result = root.find("ResetDBClusterParameterGroupResult")
-    out: capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage = capo_rds.types.db_cluster_parameter_group_name_message.deserialize_query(
+    out: capo_rds.types.db_cluster_parameter_group_name_message.DBClusterParameterGroupNameMessage = capo_rds.types.db_cluster_parameter_group_name_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ResetDBClusterParameterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.reset_db_cluster_parameter_group_message.serialize_query(
+    capo_rds.types.reset_db_cluster_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

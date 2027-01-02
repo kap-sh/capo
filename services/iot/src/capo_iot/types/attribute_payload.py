@@ -17,24 +17,24 @@ class AttributePayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributePayload) -> dict:
+def _serialize_json(value: AttributePayload) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_iot.types.attributes
 
-        out["attributes"] = capo_iot.types.attributes.serialize_json(
+        out["attributes"] = capo_iot.types.attributes._serialize_json(
             value["attributes"]
         )
     out["merge"] = value.get("merge", False)
     return out
 
 
-def deserialize_json(data: dict) -> AttributePayload:
+def _deserialize_json(data: dict) -> AttributePayload:
     out: AttributePayload = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_iot.types.attributes
 
-        out["attributes"] = capo_iot.types.attributes.deserialize_json(
+        out["attributes"] = capo_iot.types.attributes._deserialize_json(
             data["attributes"]
         )
     if data.get("merge") is not None:

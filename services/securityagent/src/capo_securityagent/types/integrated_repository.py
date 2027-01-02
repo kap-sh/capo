@@ -13,7 +13,7 @@ class IntegratedRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedRepository) -> dict:
+def _serialize_json(value: IntegratedRepository) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     out["providerResourceId"] = value["provider_resource_id"]
@@ -22,7 +22,7 @@ def serialize_json(value: IntegratedRepository) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntegratedRepository:
+def _deserialize_json(data: dict) -> IntegratedRepository:
     out: IntegratedRepository = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]

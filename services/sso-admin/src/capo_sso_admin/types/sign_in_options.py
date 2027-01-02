@@ -17,11 +17,11 @@ class SignInOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SignInOptions) -> dict:
+def _serialize_aws_json_1_1(value: SignInOptions) -> dict:
     out: dict = {}
     import capo_sso_admin.types.sign_in_origin
 
-    out["Origin"] = capo_sso_admin.types.sign_in_origin.serialize_aws_json_1_1(
+    out["Origin"] = capo_sso_admin.types.sign_in_origin._serialize_aws_json_1_1(
         value["origin"]
     )
     if "application_url" in value:
@@ -29,12 +29,12 @@ def serialize_aws_json_1_1(value: SignInOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SignInOptions:
+def _deserialize_aws_json_1_1(data: dict) -> SignInOptions:
     out: SignInOptions = {}  # type: ignore[typeddict-item]
     if data.get("Origin") is not None:
         import capo_sso_admin.types.sign_in_origin
 
-        out["origin"] = capo_sso_admin.types.sign_in_origin.deserialize_aws_json_1_1(
+        out["origin"] = capo_sso_admin.types.sign_in_origin._deserialize_aws_json_1_1(
             data["Origin"]
         )
     else:

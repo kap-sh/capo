@@ -9,9 +9,9 @@ Regions: TypeAlias = list["capo_observabilityadmin.types.region.Region"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Regions) -> list:
+def _serialize_json(value: Regions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Regions:
+def _deserialize_json(data: list) -> Regions:
     return [item for item in data if item is not None]

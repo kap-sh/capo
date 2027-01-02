@@ -41,27 +41,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "EventSubscriptionQuotaExceeded":
-            raise capo_neptune.errors.event_subscription_quota_exceeded_fault.EventSubscriptionQuotaExceededFault.from_query(
+            raise capo_neptune.errors.event_subscription_quota_exceeded_fault.EventSubscriptionQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "SNSInvalidTopic":
-            raise capo_neptune.errors.sns_invalid_topic_fault.SNSInvalidTopicFault.from_query(
+            raise capo_neptune.errors.sns_invalid_topic_fault.SNSInvalidTopicFault._from_query(
                 error_el, message, response=response
             )
         case "SNSNoAuthorization":
-            raise capo_neptune.errors.sns_no_authorization_fault.SNSNoAuthorizationFault.from_query(
+            raise capo_neptune.errors.sns_no_authorization_fault.SNSNoAuthorizationFault._from_query(
                 error_el, message, response=response
             )
         case "SNSTopicArnNotFound":
-            raise capo_neptune.errors.sns_topic_arn_not_found_fault.SNSTopicArnNotFoundFault.from_query(
+            raise capo_neptune.errors.sns_topic_arn_not_found_fault.SNSTopicArnNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionCategoryNotFound":
-            raise capo_neptune.errors.subscription_category_not_found_fault.SubscriptionCategoryNotFoundFault.from_query(
+            raise capo_neptune.errors.subscription_category_not_found_fault.SubscriptionCategoryNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionNotFound":
-            raise capo_neptune.errors.subscription_not_found_fault.SubscriptionNotFoundFault.from_query(
+            raise capo_neptune.errors.subscription_not_found_fault.SubscriptionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
 ) -> capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult:
     root = fromstring(response.read())
     result = root.find("ModifyEventSubscriptionResult")
-    out: capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_neptune.types.modify_event_subscription_result.deserialize_query(
+    out: capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_neptune.types.modify_event_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult:
     root = fromstring(await response.aread())
     result = root.find("ModifyEventSubscriptionResult")
-    out: capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_neptune.types.modify_event_subscription_result.deserialize_query(
+    out: capo_neptune.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_neptune.types.modify_event_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyEventSubscription"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.modify_event_subscription_message.serialize_query(
+    capo_neptune.types.modify_event_subscription_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

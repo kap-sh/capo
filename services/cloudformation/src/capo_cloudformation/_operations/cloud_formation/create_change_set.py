@@ -47,15 +47,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AlreadyExistsException":
-            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "InsufficientCapabilitiesException":
-            raise capo_cloudformation.errors.insufficient_capabilities_exception.InsufficientCapabilitiesException.from_query(
+            raise capo_cloudformation.errors.insufficient_capabilities_exception.InsufficientCapabilitiesException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateChangeSetResult")
     out: capo_cloudformation.types.create_change_set_output.CreateChangeSetOutput = (
-        capo_cloudformation.types.create_change_set_output.deserialize_query(
+        capo_cloudformation.types.create_change_set_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateChangeSetResult")
     out: capo_cloudformation.types.create_change_set_output.CreateChangeSetOutput = (
-        capo_cloudformation.types.create_change_set_output.deserialize_query(
+        capo_cloudformation.types.create_change_set_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateChangeSet"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.create_change_set_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.create_change_set_input._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

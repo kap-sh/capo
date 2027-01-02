@@ -40,7 +40,7 @@ class ScanResultConditionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScanResultConditionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_ec2_query(
     if "maximum_severity_label" in value:
         import capo_ec2.types.severity_label
 
-        capo_ec2.types.severity_label.serialize_ec2_query(
+        capo_ec2.types.severity_label._serialize_ec2_query(
             value["maximum_severity_label"], pairs, f"{key_prefix}MaximumSeverityLabel"
         )
     if "max_days_since_informational_fix_available" in value:

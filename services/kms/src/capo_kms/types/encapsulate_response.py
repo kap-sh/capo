@@ -27,21 +27,21 @@ class EncapsulateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EncapsulateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> EncapsulateResponse:
     out: EncapsulateResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("SharedSecret") is not None:
         import capo_kms.types.plaintext_type
 
-        out["shared_secret"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+        out["shared_secret"] = capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
             data["SharedSecret"]
         )
     if data.get("SharedSecretCiphertextBlob") is not None:
         import capo_kms.types.ciphertext_type
 
         out["shared_secret_ciphertext_blob"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["SharedSecretCiphertextBlob"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> EncapsulateResponse:
         import capo_kms.types.encapsulation_algorithm_spec
 
         out["encapsulation_algorithm"] = (
-            capo_kms.types.encapsulation_algorithm_spec.deserialize_aws_json_1_1(
+            capo_kms.types.encapsulation_algorithm_spec._deserialize_aws_json_1_1(
                 data["EncapsulationAlgorithm"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EncapsulateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: EncapsulateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shared_secret" in value:
         out["shared_secret"] = "*** Sensitive Data Redacted ***"

@@ -11,12 +11,12 @@ StepAmountCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StepAmountCapabilities:
+def _deserialize_json(data: list) -> StepAmountCapabilities:
     import capo_deadline.types.step_amount_capability
 
     out: StepAmountCapabilities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.step_amount_capability.deserialize_json(item))
+        out.append(capo_deadline.types.step_amount_capability._deserialize_json(item))
     return out

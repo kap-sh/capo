@@ -20,7 +20,7 @@ class DeactivateTypeInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeactivateTypeInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_query(
     if "type" in value:
         import capo_cloudformation.types.third_party_type
 
-        capo_cloudformation.types.third_party_type.serialize_query(
+        capo_cloudformation.types.third_party_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "arn" in value:

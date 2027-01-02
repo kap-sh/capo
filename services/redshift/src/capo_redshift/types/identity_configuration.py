@@ -23,34 +23,34 @@ class IdentityConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IdentityConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "identity_federation" in value:
         import capo_redshift.types.identity_federation_setting
 
-        capo_redshift.types.identity_federation_setting.serialize_query(
+        capo_redshift.types.identity_federation_setting._serialize_query(
             value["identity_federation"], pairs, f"{key_prefix}IdentityFederation"
         )
     if "system_roles_federation" in value:
         import capo_redshift.types.system_roles_federation_setting
 
-        capo_redshift.types.system_roles_federation_setting.serialize_query(
+        capo_redshift.types.system_roles_federation_setting._serialize_query(
             value["system_roles_federation"],
             pairs,
             f"{key_prefix}SystemRolesFederation",
         )
 
 
-def deserialize_query(el: Element) -> IdentityConfiguration:
+def _deserialize_query(el: Element) -> IdentityConfiguration:
     out: IdentityConfiguration = {}  # type: ignore[typeddict-item]
     child_identity_federation = el.find("IdentityFederation")
     if child_identity_federation is not None:
         import capo_redshift.types.identity_federation_setting
 
         out["identity_federation"] = (
-            capo_redshift.types.identity_federation_setting.deserialize_query(
+            capo_redshift.types.identity_federation_setting._deserialize_query(
                 child_identity_federation
             )
         )
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> IdentityConfiguration:
         import capo_redshift.types.system_roles_federation_setting
 
         out["system_roles_federation"] = (
-            capo_redshift.types.system_roles_federation_setting.deserialize_query(
+            capo_redshift.types.system_roles_federation_setting._deserialize_query(
                 child_system_roles_federation
             )
         )

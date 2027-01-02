@@ -14,22 +14,22 @@ class VoiceCreationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceCreationData) -> dict:
+def _serialize_json(value: VoiceCreationData) -> dict:
     out: dict = {}
     import capo_polly.types.recording_list
 
-    out["Recordings"] = capo_polly.types.recording_list.serialize_json(
+    out["Recordings"] = capo_polly.types.recording_list._serialize_json(
         value["recordings"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> VoiceCreationData:
+def _deserialize_json(data: dict) -> VoiceCreationData:
     out: VoiceCreationData = {}  # type: ignore[typeddict-item]
     if data.get("Recordings") is not None:
         import capo_polly.types.recording_list
 
-        out["recordings"] = capo_polly.types.recording_list.deserialize_json(
+        out["recordings"] = capo_polly.types.recording_list._deserialize_json(
             data["Recordings"]
         )
     else:
@@ -37,12 +37,12 @@ def deserialize_json(data: dict) -> VoiceCreationData:
     return out
 
 
-def redact_sensitive(value: VoiceCreationData) -> dict[str, Any]:
+def _redact_sensitive(value: VoiceCreationData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recordings" in value:
         import capo_polly.types.recording_list
 
-        out["recordings"] = capo_polly.types.recording_list.redact_sensitive(
+        out["recordings"] = capo_polly.types.recording_list._redact_sensitive(
             value["recordings"]
         )
     return out

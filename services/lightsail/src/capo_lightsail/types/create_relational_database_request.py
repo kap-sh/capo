@@ -40,7 +40,7 @@ class CreateRelationalDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRelationalDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRelationalDatabaseRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "availability_zone" in value:
@@ -60,13 +60,13 @@ def serialize_aws_json_1_1(value: CreateRelationalDatabaseRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateRelationalDatabaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRelationalDatabaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

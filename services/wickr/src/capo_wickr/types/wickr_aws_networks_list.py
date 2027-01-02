@@ -11,21 +11,21 @@ WickrAwsNetworksList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WickrAwsNetworksList) -> list:
+def _serialize_json(value: WickrAwsNetworksList) -> list:
     import capo_wickr.types.wickr_aws_networks
 
     out: list = []
     for item in value:
-        out.append(capo_wickr.types.wickr_aws_networks.serialize_json(item))
+        out.append(capo_wickr.types.wickr_aws_networks._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> WickrAwsNetworksList:
+def _deserialize_json(data: list) -> WickrAwsNetworksList:
     import capo_wickr.types.wickr_aws_networks
 
     out: WickrAwsNetworksList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wickr.types.wickr_aws_networks.deserialize_json(item))
+        out.append(capo_wickr.types.wickr_aws_networks._deserialize_json(item))
     return out

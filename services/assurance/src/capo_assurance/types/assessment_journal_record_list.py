@@ -11,7 +11,7 @@ AssessmentJournalRecordList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AssessmentJournalRecordList:
+def _deserialize_cbor(data: list) -> AssessmentJournalRecordList:
     import capo_assurance.types.assessment_journal_record
 
     out: AssessmentJournalRecordList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> AssessmentJournalRecordList:
         if item is None:
             continue
         out.append(
-            capo_assurance.types.assessment_journal_record.deserialize_cbor(item)
+            capo_assurance.types.assessment_journal_record._deserialize_cbor(item)
         )
     return out

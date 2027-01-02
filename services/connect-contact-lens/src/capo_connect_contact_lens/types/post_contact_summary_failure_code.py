@@ -13,5 +13,5 @@ PostContactSummaryFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PostContactSummaryFailureCode:
+def _deserialize_json(data: str) -> PostContactSummaryFailureCode:
     return cast(PostContactSummaryFailureCode, data)

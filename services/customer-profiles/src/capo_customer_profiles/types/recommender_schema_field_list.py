@@ -11,18 +11,18 @@ RecommenderSchemaFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderSchemaFieldList) -> list:
+def _serialize_json(value: RecommenderSchemaFieldList) -> list:
     import capo_customer_profiles.types.recommender_schema_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.recommender_schema_field.serialize_json(item)
+            capo_customer_profiles.types.recommender_schema_field._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RecommenderSchemaFieldList:
+def _deserialize_json(data: list) -> RecommenderSchemaFieldList:
     import capo_customer_profiles.types.recommender_schema_field
 
     out: RecommenderSchemaFieldList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> RecommenderSchemaFieldList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.recommender_schema_field.deserialize_json(item)
+            capo_customer_profiles.types.recommender_schema_field._deserialize_json(
+                item
+            )
         )
     return out

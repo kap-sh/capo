@@ -6,5 +6,5 @@ DurationUnits: TypeAlias = Literal["MONTHS",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DurationUnits:
+def _deserialize_json(data: str) -> DurationUnits:
     return cast(DurationUnits, data)

@@ -17,7 +17,7 @@ class CreateGuardrailVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGuardrailVersionResponse:
+def _deserialize_json(data: dict) -> CreateGuardrailVersionResponse:
     out: CreateGuardrailVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]

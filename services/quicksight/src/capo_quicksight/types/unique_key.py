@@ -16,25 +16,25 @@ class UniqueKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UniqueKey) -> dict:
+def _serialize_json(value: UniqueKey) -> dict:
     out: dict = {}
     import capo_quicksight.types.unique_key_column_name_list
 
     out["ColumnNames"] = (
-        capo_quicksight.types.unique_key_column_name_list.serialize_json(
+        capo_quicksight.types.unique_key_column_name_list._serialize_json(
             value["column_names"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> UniqueKey:
+def _deserialize_json(data: dict) -> UniqueKey:
     out: UniqueKey = {}  # type: ignore[typeddict-item]
     if data.get("ColumnNames") is not None:
         import capo_quicksight.types.unique_key_column_name_list
 
         out["column_names"] = (
-            capo_quicksight.types.unique_key_column_name_list.deserialize_json(
+            capo_quicksight.types.unique_key_column_name_list._deserialize_json(
                 data["ColumnNames"]
             )
         )

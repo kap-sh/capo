@@ -11,7 +11,7 @@ StatusReasonList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> StatusReasonList:
+def _deserialize_aws_json_1_0(data: list) -> StatusReasonList:
     import capo_bcm_dashboards.types.status_reason
 
     out: StatusReasonList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> StatusReasonList:
         if item is None:
             continue
         out.append(
-            capo_bcm_dashboards.types.status_reason.deserialize_aws_json_1_0(item)
+            capo_bcm_dashboards.types.status_reason._deserialize_aws_json_1_0(item)
         )
     return out

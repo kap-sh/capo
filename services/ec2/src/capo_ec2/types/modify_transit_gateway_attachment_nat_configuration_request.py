@@ -36,7 +36,7 @@ class ModifyTransitGatewayAttachmentNatConfigurationRequest(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTransitGatewayAttachmentNatConfigurationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -52,13 +52,13 @@ def serialize_ec2_query(
     if "nat_gateway_support" in value:
         import capo_ec2.types.transit_gateway_attachment_nat_gateway_support_value
 
-        capo_ec2.types.transit_gateway_attachment_nat_gateway_support_value.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_attachment_nat_gateway_support_value._serialize_ec2_query(
             value["nat_gateway_support"], pairs, f"{key_prefix}NatGatewaySupport"
         )
     if "nat_system_route_support" in value:
         import capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value
 
-        capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value._serialize_ec2_query(
             value["nat_system_route_support"],
             pairs,
             f"{key_prefix}NatSystemRouteSupport",
@@ -66,7 +66,7 @@ def serialize_ec2_query(
     if "nat_gateway_rules" in value:
         import capo_ec2.types.transit_gateway_nat_rule_request_list
 
-        capo_ec2.types.transit_gateway_nat_rule_request_list.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_nat_rule_request_list._serialize_ec2_query(
             value["nat_gateway_rules"], pairs, f"{key_prefix}NatGatewayRule"
         )
     if "reset_nat_gateway_rules" in value:

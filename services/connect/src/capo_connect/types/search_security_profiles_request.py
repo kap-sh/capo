@@ -30,7 +30,7 @@ class SearchSecurityProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSecurityProfilesRequest) -> dict:
+def _serialize_json(value: SearchSecurityProfilesRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "next_token" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: SearchSecurityProfilesRequest) -> dict:
         import capo_connect.types.security_profile_search_criteria
 
         out["SearchCriteria"] = (
-            capo_connect.types.security_profile_search_criteria.serialize_json(
+            capo_connect.types.security_profile_search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: SearchSecurityProfilesRequest) -> dict:
         import capo_connect.types.security_profiles_search_filter
 
         out["SearchFilter"] = (
-            capo_connect.types.security_profiles_search_filter.serialize_json(
+            capo_connect.types.security_profiles_search_filter._serialize_json(
                 value["search_filter"]
             )
         )

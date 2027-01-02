@@ -21,32 +21,32 @@ class ObjectLockConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectLockConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectLockConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "object_lock_enabled" in value:
         import capo_s3.types.object_lock_enabled
 
-        capo_s3.types.object_lock_enabled.serialize_xml(
+        capo_s3.types.object_lock_enabled._serialize_xml(
             value["object_lock_enabled"], el, "ObjectLockEnabled"
         )
     if "rule" in value:
         import capo_s3.types.object_lock_rule
 
-        capo_s3.types.object_lock_rule.serialize_xml(value["rule"], el, "Rule")
+        capo_s3.types.object_lock_rule._serialize_xml(value["rule"], el, "Rule")
 
 
-def deserialize_xml(el: Element) -> ObjectLockConfiguration:
+def _deserialize_xml(el: Element) -> ObjectLockConfiguration:
     out: ObjectLockConfiguration = {}  # type: ignore[typeddict-item]
     child_object_lock_enabled = el.find("ObjectLockEnabled")
     if child_object_lock_enabled is not None:
         import capo_s3.types.object_lock_enabled
 
-        out["object_lock_enabled"] = capo_s3.types.object_lock_enabled.deserialize_xml(
+        out["object_lock_enabled"] = capo_s3.types.object_lock_enabled._deserialize_xml(
             child_object_lock_enabled
         )
     child_rule = el.find("Rule")
     if child_rule is not None:
         import capo_s3.types.object_lock_rule
 
-        out["rule"] = capo_s3.types.object_lock_rule.deserialize_xml(child_rule)
+        out["rule"] = capo_s3.types.object_lock_rule._deserialize_xml(child_rule)
     return out

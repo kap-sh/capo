@@ -17,12 +17,12 @@ class ConfigureLogsForChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigureLogsForChannelRequest) -> dict:
+def _serialize_json(value: ConfigureLogsForChannelRequest) -> dict:
     out: dict = {}
     out["ChannelName"] = value["channel_name"]
     import capo_mediatailor.types.log_types
 
-    out["LogTypes"] = capo_mediatailor.types.log_types.serialize_json(
+    out["LogTypes"] = capo_mediatailor.types.log_types._serialize_json(
         value["log_types"]
     )
     return out

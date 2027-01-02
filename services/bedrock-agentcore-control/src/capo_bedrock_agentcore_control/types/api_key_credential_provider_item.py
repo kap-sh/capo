@@ -23,7 +23,7 @@ class ApiKeyCredentialProviderItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKeyCredentialProviderItem:
+def _deserialize_json(data: dict) -> ApiKeyCredentialProviderItem:
     out: ApiKeyCredentialProviderItem = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ApiKeyCredentialProviderItem:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ApiKeyCredentialProviderItem:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedTime"]
             )
         )

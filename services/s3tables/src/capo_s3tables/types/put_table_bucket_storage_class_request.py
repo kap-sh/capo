@@ -19,12 +19,12 @@ class PutTableBucketStorageClassRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableBucketStorageClassRequest) -> dict:
+def _serialize_json(value: PutTableBucketStorageClassRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.storage_class_configuration
 
     out["storageClassConfiguration"] = (
-        capo_s3tables.types.storage_class_configuration.serialize_json(
+        capo_s3tables.types.storage_class_configuration._serialize_json(
             value["storage_class_configuration"]
         )
     )

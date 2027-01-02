@@ -42,7 +42,7 @@ class CreateFeedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFeedResponse:
+def _deserialize_json(data: dict) -> CreateFeedResponse:
     out: CreateFeedResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CreateFeedResponse:
         import capo_elementalinference.types.string_list
 
         out["data_endpoints"] = (
-            capo_elementalinference.types.string_list.deserialize_json(
+            capo_elementalinference.types.string_list._deserialize_json(
                 data["dataEndpoints"]
             )
         )
@@ -69,8 +69,10 @@ def deserialize_json(data: dict) -> CreateFeedResponse:
     if data.get("outputs") is not None:
         import capo_elementalinference.types.get_output_list
 
-        out["outputs"] = capo_elementalinference.types.get_output_list.deserialize_json(
-            data["outputs"]
+        out["outputs"] = (
+            capo_elementalinference.types.get_output_list._deserialize_json(
+                data["outputs"]
+            )
         )
     else:
         out["outputs"] = []
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> CreateFeedResponse:
     if data.get("status") is not None:
         import capo_elementalinference.types.feed_status
 
-        out["status"] = capo_elementalinference.types.feed_status.deserialize_json(
+        out["status"] = capo_elementalinference.types.feed_status._deserialize_json(
             data["status"]
         )
     else:
@@ -92,14 +94,14 @@ def deserialize_json(data: dict) -> CreateFeedResponse:
         import capo_elementalinference.types.feed_association
 
         out["association"] = (
-            capo_elementalinference.types.feed_association.deserialize_json(
+            capo_elementalinference.types.feed_association._deserialize_json(
                 data["association"]
             )
         )
     if data.get("tags") is not None:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.deserialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

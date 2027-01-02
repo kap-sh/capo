@@ -14,13 +14,13 @@ class VirtualGatewayTlsValidationContextFileTrust(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayTlsValidationContextFileTrust) -> dict:
+def _serialize_json(value: VirtualGatewayTlsValidationContextFileTrust) -> dict:
     out: dict = {}
     out["certificateChain"] = value["certificate_chain"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayTlsValidationContextFileTrust:
+def _deserialize_json(data: dict) -> VirtualGatewayTlsValidationContextFileTrust:
     out: VirtualGatewayTlsValidationContextFileTrust = {}  # type: ignore[typeddict-item]
     if data.get("certificateChain") is not None:
         out["certificate_chain"] = data["certificateChain"]

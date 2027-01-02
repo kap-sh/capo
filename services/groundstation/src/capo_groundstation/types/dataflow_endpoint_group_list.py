@@ -11,7 +11,7 @@ DataflowEndpointGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataflowEndpointGroupList:
+def _deserialize_json(data: list) -> DataflowEndpointGroupList:
     import capo_groundstation.types.dataflow_endpoint_list_item
 
     out: DataflowEndpointGroupList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DataflowEndpointGroupList:
         if item is None:
             continue
         out.append(
-            capo_groundstation.types.dataflow_endpoint_list_item.deserialize_json(item)
+            capo_groundstation.types.dataflow_endpoint_list_item._deserialize_json(item)
         )
     return out

@@ -11,7 +11,7 @@ OperationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OperationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> OperationSummaryList:
     import capo_apprunner.types.operation_summary
 
     out: OperationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> OperationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_apprunner.types.operation_summary.deserialize_aws_json_1_0(item)
+            capo_apprunner.types.operation_summary._deserialize_aws_json_1_0(item)
         )
     return out

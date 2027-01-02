@@ -23,14 +23,14 @@ class CancelTimeOffRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelTimeOffRequest) -> dict:
+def _serialize_json(value: CancelTimeOffRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     return out
 
 
-def redact_sensitive(value: CancelTimeOffRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CancelTimeOffRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

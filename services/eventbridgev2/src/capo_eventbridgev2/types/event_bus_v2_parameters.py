@@ -26,13 +26,13 @@ class EventBusV2Parameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventBusV2Parameters) -> dict:
+def _serialize_cbor(value: EventBusV2Parameters) -> dict:
     out: dict = {}
     if "metadata" in value:
         import capo_eventbridgev2.types.event_bus_v2_metadata_map
 
         out["Metadata"] = (
-            capo_eventbridgev2.types.event_bus_v2_metadata_map.serialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_metadata_map._serialize_cbor(
                 value["metadata"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_cbor(value: EventBusV2Parameters) -> dict:
         import capo_eventbridgev2.types.event_bus_v2_system_metadata
 
         out["SystemMetadata"] = (
-            capo_eventbridgev2.types.event_bus_v2_system_metadata.serialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_system_metadata._serialize_cbor(
                 value["system_metadata"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_cbor(value: EventBusV2Parameters) -> dict:
         import capo_eventbridgev2.types.deduplication_configuration
 
         out["DeduplicationConfiguration"] = (
-            capo_eventbridgev2.types.deduplication_configuration.serialize_cbor(
+            capo_eventbridgev2.types.deduplication_configuration._serialize_cbor(
                 value["deduplication_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EventBusV2Parameters:
+def _deserialize_cbor(data: dict) -> EventBusV2Parameters:
     out: EventBusV2Parameters = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_eventbridgev2.types.event_bus_v2_metadata_map
 
         out["metadata"] = (
-            capo_eventbridgev2.types.event_bus_v2_metadata_map.deserialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_metadata_map._deserialize_cbor(
                 data["Metadata"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> EventBusV2Parameters:
         import capo_eventbridgev2.types.event_bus_v2_system_metadata
 
         out["system_metadata"] = (
-            capo_eventbridgev2.types.event_bus_v2_system_metadata.deserialize_cbor(
+            capo_eventbridgev2.types.event_bus_v2_system_metadata._deserialize_cbor(
                 data["SystemMetadata"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> EventBusV2Parameters:
         import capo_eventbridgev2.types.deduplication_configuration
 
         out["deduplication_configuration"] = (
-            capo_eventbridgev2.types.deduplication_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.deduplication_configuration._deserialize_cbor(
                 data["DeduplicationConfiguration"]
             )
         )

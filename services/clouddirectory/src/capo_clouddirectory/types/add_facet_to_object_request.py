@@ -25,24 +25,24 @@ class AddFacetToObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddFacetToObjectRequest) -> dict:
+def _serialize_json(value: AddFacetToObjectRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.schema_facet
 
-    out["SchemaFacet"] = capo_clouddirectory.types.schema_facet.serialize_json(
+    out["SchemaFacet"] = capo_clouddirectory.types.schema_facet._serialize_json(
         value["schema_facet"]
     )
     if "object_attribute_list" in value:
         import capo_clouddirectory.types.attribute_key_and_value_list
 
         out["ObjectAttributeList"] = (
-            capo_clouddirectory.types.attribute_key_and_value_list.serialize_json(
+            capo_clouddirectory.types.attribute_key_and_value_list._serialize_json(
                 value["object_attribute_list"]
             )
         )
     import capo_clouddirectory.types.object_reference
 
-    out["ObjectReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ObjectReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["object_reference"]
     )
     return out

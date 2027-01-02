@@ -19,13 +19,13 @@ class UpdateServiceAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServiceAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServiceAttributesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     import capo_servicediscovery.types.service_attributes_map
 
     out["Attributes"] = (
-        capo_servicediscovery.types.service_attributes_map.serialize_aws_json_1_1(
+        capo_servicediscovery.types.service_attributes_map._serialize_aws_json_1_1(
             value["attributes"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: UpdateServiceAttributesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateServiceAttributesRequest) -> dict:
+def _serialize_cbor(value: UpdateServiceAttributesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     import capo_servicediscovery.types.service_attributes_map
 
     out["Attributes"] = (
-        capo_servicediscovery.types.service_attributes_map.serialize_cbor(
+        capo_servicediscovery.types.service_attributes_map._serialize_cbor(
             value["attributes"]
         )
     )

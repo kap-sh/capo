@@ -28,36 +28,36 @@ class DnsSetupRecords(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DnsSetupRecords:
+def _deserialize_json(data: dict) -> DnsSetupRecords:
     out: DnsSetupRecords = {}  # type: ignore[typeddict-item]
     if data.get("Dkim") is not None:
         import capo_sesv2.types.dns_setup_records_result
 
-        out["dkim"] = capo_sesv2.types.dns_setup_records_result.deserialize_json(
+        out["dkim"] = capo_sesv2.types.dns_setup_records_result._deserialize_json(
             data["Dkim"]
         )
     if data.get("MailFrom") is not None:
         import capo_sesv2.types.dns_setup_records_result
 
-        out["mail_from"] = capo_sesv2.types.dns_setup_records_result.deserialize_json(
+        out["mail_from"] = capo_sesv2.types.dns_setup_records_result._deserialize_json(
             data["MailFrom"]
         )
     if data.get("Dmarc") is not None:
         import capo_sesv2.types.dns_setup_records_result
 
-        out["dmarc"] = capo_sesv2.types.dns_setup_records_result.deserialize_json(
+        out["dmarc"] = capo_sesv2.types.dns_setup_records_result._deserialize_json(
             data["Dmarc"]
         )
     if data.get("Tracking") is not None:
         import capo_sesv2.types.dns_setup_records_result
 
-        out["tracking"] = capo_sesv2.types.dns_setup_records_result.deserialize_json(
+        out["tracking"] = capo_sesv2.types.dns_setup_records_result._deserialize_json(
             data["Tracking"]
         )
     if data.get("Bimi") is not None:
         import capo_sesv2.types.dns_setup_records_result
 
-        out["bimi"] = capo_sesv2.types.dns_setup_records_result.deserialize_json(
+        out["bimi"] = capo_sesv2.types.dns_setup_records_result._deserialize_json(
             data["Bimi"]
         )
     return out

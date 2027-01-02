@@ -19,13 +19,13 @@ class ListFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingsOutput:
+def _deserialize_json(data: dict) -> ListFindingsOutput:
     out: ListFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummaries") is not None:
         import capo_securityagent.types.finding_summary_list
 
         out["findings_summaries"] = (
-            capo_securityagent.types.finding_summary_list.deserialize_json(
+            capo_securityagent.types.finding_summary_list._deserialize_json(
                 data["findingsSummaries"]
             )
         )

@@ -20,12 +20,12 @@ class SearchTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTasksResponse:
+def _deserialize_json(data: dict) -> SearchTasksResponse:
     out: SearchTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_deadline.types.task_search_summaries
 
-        out["tasks"] = capo_deadline.types.task_search_summaries.deserialize_json(
+        out["tasks"] = capo_deadline.types.task_search_summaries._deserialize_json(
             data["tasks"]
         )
     else:
@@ -39,12 +39,12 @@ def deserialize_json(data: dict) -> SearchTasksResponse:
     return out
 
 
-def redact_sensitive(value: SearchTasksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTasksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tasks" in value:
         import capo_deadline.types.task_search_summaries
 
-        out["tasks"] = capo_deadline.types.task_search_summaries.redact_sensitive(
+        out["tasks"] = capo_deadline.types.task_search_summaries._redact_sensitive(
             value["tasks"]
         )
     return out

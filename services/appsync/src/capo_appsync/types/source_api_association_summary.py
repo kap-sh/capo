@@ -26,7 +26,7 @@ class SourceApiAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceApiAssociationSummary:
+def _deserialize_json(data: dict) -> SourceApiAssociationSummary:
     out: SourceApiAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]

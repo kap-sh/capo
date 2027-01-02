@@ -27,7 +27,7 @@ class FieldLevelEncryptionProfileSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummary:
+def _deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummary:
     out: FieldLevelEncryptionProfileSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummary:
         import capo_cloudfront.types.encryption_entities
 
         out["encryption_entities"] = (
-            capo_cloudfront.types.encryption_entities.deserialize_xml(
+            capo_cloudfront.types.encryption_entities._deserialize_xml(
                 child_encryption_entities
             )
         )

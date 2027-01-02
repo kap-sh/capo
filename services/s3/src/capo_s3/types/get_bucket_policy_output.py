@@ -16,7 +16,7 @@ class GetBucketPolicyOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketPolicyOutput:
+def _deserialize_xml(el: Element) -> GetBucketPolicyOutput:
     out: GetBucketPolicyOutput = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:

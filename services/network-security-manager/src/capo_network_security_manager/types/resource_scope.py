@@ -18,7 +18,7 @@ class ResourceScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceScope) -> dict:
+def _serialize_json(value: ResourceScope) -> dict:
     out: dict = {}
     if "include_all" in value:
         out["includeAll"] = value["include_all"]
@@ -26,7 +26,7 @@ def serialize_json(value: ResourceScope) -> dict:
         import capo_network_security_manager.types.resource_set
 
         out["include"] = (
-            capo_network_security_manager.types.resource_set.serialize_json(
+            capo_network_security_manager.types.resource_set._serialize_json(
                 value["include"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_json(value: ResourceScope) -> dict:
         import capo_network_security_manager.types.resource_set
 
         out["exclude"] = (
-            capo_network_security_manager.types.resource_set.serialize_json(
+            capo_network_security_manager.types.resource_set._serialize_json(
                 value["exclude"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceScope:
+def _deserialize_json(data: dict) -> ResourceScope:
     out: ResourceScope = {}  # type: ignore[typeddict-item]
     if data.get("includeAll") is not None:
         out["include_all"] = data["includeAll"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ResourceScope:
         import capo_network_security_manager.types.resource_set
 
         out["include"] = (
-            capo_network_security_manager.types.resource_set.deserialize_json(
+            capo_network_security_manager.types.resource_set._deserialize_json(
                 data["include"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ResourceScope:
         import capo_network_security_manager.types.resource_set
 
         out["exclude"] = (
-            capo_network_security_manager.types.resource_set.deserialize_json(
+            capo_network_security_manager.types.resource_set._deserialize_json(
                 data["exclude"]
             )
         )

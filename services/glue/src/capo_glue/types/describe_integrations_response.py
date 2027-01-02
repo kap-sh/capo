@@ -17,13 +17,13 @@ class DescribeIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIntegrationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIntegrationsResponse:
     out: DescribeIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Integrations") is not None:
         import capo_glue.types.integrations_list
 
         out["integrations"] = (
-            capo_glue.types.integrations_list.deserialize_aws_json_1_1(
+            capo_glue.types.integrations_list._deserialize_aws_json_1_1(
                 data["Integrations"]
             )
         )

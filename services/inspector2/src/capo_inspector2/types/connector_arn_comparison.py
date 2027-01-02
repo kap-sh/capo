@@ -6,5 +6,5 @@ ConnectorArnComparison: TypeAlias = Literal["EQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorArnComparison) -> str:
+def _serialize_json(value: ConnectorArnComparison) -> str:
     return value

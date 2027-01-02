@@ -16,7 +16,7 @@ class PropagatingVgw(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PropagatingVgw:
+def _deserialize_ec2_query(el: Element) -> PropagatingVgw:
     out: PropagatingVgw = {}  # type: ignore[typeddict-item]
     child_gateway_id = el.find("gatewayId")
     if child_gateway_id is not None:

@@ -17,7 +17,7 @@ class PublishAppVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishAppVersionRequest) -> dict:
+def _serialize_json(value: PublishAppVersionRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "version_name" in value:

@@ -26,7 +26,7 @@ class ReplacePermissionAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacePermissionAssociationsRequest) -> dict:
+def _serialize_json(value: ReplacePermissionAssociationsRequest) -> dict:
     out: dict = {}
     out["fromPermissionArn"] = value["from_permission_arn"]
     if "from_permission_version" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: ReplacePermissionAssociationsRequest) -> dict:
         import capo_ram.types.permission_template_parameter_input_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.serialize_json(
+            capo_ram.types.permission_template_parameter_input_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )

@@ -28,7 +28,9 @@ class FieldLevelEncryptionConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: FieldLevelEncryptionConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: FieldLevelEncryptionConfig, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     if "comment" in value:
@@ -36,18 +38,18 @@ def serialize_xml(value: FieldLevelEncryptionConfig, parent: Element, tag: str) 
     if "query_arg_profile_config" in value:
         import capo_cloudfront.types.query_arg_profile_config
 
-        capo_cloudfront.types.query_arg_profile_config.serialize_xml(
+        capo_cloudfront.types.query_arg_profile_config._serialize_xml(
             value["query_arg_profile_config"], el, "QueryArgProfileConfig"
         )
     if "content_type_profile_config" in value:
         import capo_cloudfront.types.content_type_profile_config
 
-        capo_cloudfront.types.content_type_profile_config.serialize_xml(
+        capo_cloudfront.types.content_type_profile_config._serialize_xml(
             value["content_type_profile_config"], el, "ContentTypeProfileConfig"
         )
 
 
-def deserialize_xml(el: Element) -> FieldLevelEncryptionConfig:
+def _deserialize_xml(el: Element) -> FieldLevelEncryptionConfig:
     out: FieldLevelEncryptionConfig = {}  # type: ignore[typeddict-item]
     child_caller_reference = el.find("CallerReference")
     if child_caller_reference is not None:
@@ -62,7 +64,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionConfig:
         import capo_cloudfront.types.query_arg_profile_config
 
         out["query_arg_profile_config"] = (
-            capo_cloudfront.types.query_arg_profile_config.deserialize_xml(
+            capo_cloudfront.types.query_arg_profile_config._deserialize_xml(
                 child_query_arg_profile_config
             )
         )
@@ -71,7 +73,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionConfig:
         import capo_cloudfront.types.content_type_profile_config
 
         out["content_type_profile_config"] = (
-            capo_cloudfront.types.content_type_profile_config.deserialize_xml(
+            capo_cloudfront.types.content_type_profile_config._deserialize_xml(
                 child_content_type_profile_config
             )
         )

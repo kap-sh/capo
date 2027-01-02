@@ -6,9 +6,9 @@ ContainerProviderType: TypeAlias = Literal["EKS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerProviderType) -> str:
+def _serialize_json(value: ContainerProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContainerProviderType:
+def _deserialize_json(data: str) -> ContainerProviderType:
     return cast(ContainerProviderType, data)

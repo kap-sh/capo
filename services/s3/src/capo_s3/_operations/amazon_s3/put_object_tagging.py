@@ -136,16 +136,16 @@ def build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     payload_root = Element("_")
-    capo_s3.types.tagging.serialize_xml(input_["tagging"], payload_root, "Tagging")
+    capo_s3.types.tagging._serialize_xml(input_["tagging"], payload_root, "Tagging")
     body: bytes | None = tostring(payload_root[0])
     headers["content-type"] = "application/xml"
     capo_s3._checksums.set_request_checksum(

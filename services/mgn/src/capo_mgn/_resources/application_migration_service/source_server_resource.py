@@ -165,9 +165,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateSourceServer", redact_output=_redact_output),
         )
@@ -227,7 +227,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceServer")
         )
         input_: capo_mgn.types.delete_source_server_request.DeleteSourceServerRequest = {
@@ -290,11 +290,11 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_source_servers_response
 
-            return capo_mgn.types.describe_source_servers_response.redact_sensitive(
+            return capo_mgn.types.describe_source_servers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeSourceServers", redact_output=_redact_output),
         )
@@ -356,9 +356,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ChangeServerLifeCycleState", redact_output=_redact_output
@@ -416,9 +416,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisconnectFromService", redact_output=_redact_output),
         )
@@ -474,9 +474,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("FinalizeCutover", redact_output=_redact_output),
         )
@@ -527,7 +527,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLaunchConfiguration")
         )
         input_: capo_mgn.types.get_launch_configuration_request.GetLaunchConfigurationRequest = {
@@ -578,7 +578,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.get_launch_configuration_defaults_request.GetLaunchConfigurationDefaultsRequest = {
@@ -633,9 +633,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetReplicationConfiguration", redact_output=_redact_output
@@ -693,7 +693,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRemoteSourceActionInvocationResults"),
         )
@@ -756,7 +756,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceServerActions")
         )
         input_: capo_mgn.types.list_source_server_actions_request.ListSourceServerActionsRequest = {
@@ -816,9 +816,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("MarkAsArchived", redact_output=_redact_output),
         )
@@ -875,9 +875,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PauseReplication", redact_output=_redact_output),
         )
@@ -964,7 +964,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutSourceServerAction")
         )
         input_: capo_mgn.types.put_source_server_action_request.PutSourceServerActionRequest = {
@@ -1037,7 +1037,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveSourceServerAction")
         )
         input_: capo_mgn.types.remove_source_server_action_request.RemoveSourceServerActionRequest = {
@@ -1094,9 +1094,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ResumeReplication", redact_output=_redact_output),
         )
@@ -1151,9 +1151,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RetryDataReplication", redact_output=_redact_output),
         )
@@ -1210,9 +1210,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartReplication", redact_output=_redact_output),
         )
@@ -1269,9 +1269,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopReplication", redact_output=_redact_output),
         )
@@ -1351,7 +1351,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfiguration")
         )
         input_: capo_mgn.types.update_launch_configuration_request.UpdateLaunchConfigurationRequest = {
@@ -1438,7 +1438,7 @@ class SourceServerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.update_launch_configuration_defaults_request.UpdateLaunchConfigurationDefaultsRequest = {
@@ -1560,7 +1560,7 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_replication_configuration_request
 
-            return capo_mgn.types.update_replication_configuration_request.redact_sensitive(
+            return capo_mgn.types.update_replication_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -1569,9 +1569,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfiguration",
@@ -1679,9 +1679,9 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSourceServerReplicationType", redact_output=_redact_output
@@ -1743,16 +1743,16 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_request
 
-            return capo_mgn.types.start_cutover_request.redact_sensitive(input_)
+            return capo_mgn.types.start_cutover_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_cutover_response.StartCutoverResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_response
 
-            return capo_mgn.types.start_cutover_response.redact_sensitive(output)
+            return capo_mgn.types.start_cutover_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartCutover", redact_input=_redact_input, redact_output=_redact_output
@@ -1813,16 +1813,16 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_request
 
-            return capo_mgn.types.start_test_request.redact_sensitive(input_)
+            return capo_mgn.types.start_test_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_test_response.StartTestResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_response
 
-            return capo_mgn.types.start_test_response.redact_sensitive(output)
+            return capo_mgn.types.start_test_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTest", redact_input=_redact_input, redact_output=_redact_output
@@ -1885,7 +1885,7 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_request
 
-            return capo_mgn.types.terminate_target_instances_request.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_request._redact_sensitive(
                 input_
             )
 
@@ -1894,11 +1894,11 @@ class SourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_response
 
-            return capo_mgn.types.terminate_target_instances_response.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateTargetInstances",
@@ -1981,9 +1981,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateSourceServer", redact_output=_redact_output),
         )
@@ -2044,7 +2044,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceServer")
         )
         input_: capo_mgn.types.delete_source_server_request.DeleteSourceServerRequest = {
@@ -2108,11 +2108,11 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_source_servers_response
 
-            return capo_mgn.types.describe_source_servers_response.redact_sensitive(
+            return capo_mgn.types.describe_source_servers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeSourceServers", redact_output=_redact_output),
         )
@@ -2175,9 +2175,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ChangeServerLifeCycleState", redact_output=_redact_output
@@ -2236,9 +2236,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisconnectFromService", redact_output=_redact_output),
         )
@@ -2295,9 +2295,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("FinalizeCutover", redact_output=_redact_output),
         )
@@ -2349,7 +2349,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLaunchConfiguration")
         )
         input_: capo_mgn.types.get_launch_configuration_request.GetLaunchConfigurationRequest = {
@@ -2401,7 +2401,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.get_launch_configuration_defaults_request.GetLaunchConfigurationDefaultsRequest = {
@@ -2457,9 +2457,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetReplicationConfiguration", redact_output=_redact_output
@@ -2518,7 +2518,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRemoteSourceActionInvocationResults"),
         )
@@ -2582,7 +2582,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceServerActions")
         )
         input_: capo_mgn.types.list_source_server_actions_request.ListSourceServerActionsRequest = {
@@ -2643,9 +2643,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("MarkAsArchived", redact_output=_redact_output),
         )
@@ -2703,9 +2703,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PauseReplication", redact_output=_redact_output),
         )
@@ -2793,7 +2793,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutSourceServerAction")
         )
         input_: capo_mgn.types.put_source_server_action_request.PutSourceServerActionRequest = {
@@ -2867,7 +2867,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveSourceServerAction")
         )
         input_: capo_mgn.types.remove_source_server_action_request.RemoveSourceServerActionRequest = {
@@ -2925,9 +2925,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ResumeReplication", redact_output=_redact_output),
         )
@@ -2983,9 +2983,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RetryDataReplication", redact_output=_redact_output),
         )
@@ -3043,9 +3043,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartReplication", redact_output=_redact_output),
         )
@@ -3103,9 +3103,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopReplication", redact_output=_redact_output),
         )
@@ -3186,7 +3186,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfiguration")
         )
         input_: capo_mgn.types.update_launch_configuration_request.UpdateLaunchConfigurationRequest = {
@@ -3274,7 +3274,7 @@ class AsyncSourceServerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.update_launch_configuration_defaults_request.UpdateLaunchConfigurationDefaultsRequest = {
@@ -3397,7 +3397,7 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_replication_configuration_request
 
-            return capo_mgn.types.update_replication_configuration_request.redact_sensitive(
+            return capo_mgn.types.update_replication_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -3406,9 +3406,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfiguration",
@@ -3517,9 +3517,9 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSourceServerReplicationType", redact_output=_redact_output
@@ -3582,16 +3582,16 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_request
 
-            return capo_mgn.types.start_cutover_request.redact_sensitive(input_)
+            return capo_mgn.types.start_cutover_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_cutover_response.StartCutoverResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_response
 
-            return capo_mgn.types.start_cutover_response.redact_sensitive(output)
+            return capo_mgn.types.start_cutover_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartCutover", redact_input=_redact_input, redact_output=_redact_output
@@ -3655,16 +3655,16 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_request
 
-            return capo_mgn.types.start_test_request.redact_sensitive(input_)
+            return capo_mgn.types.start_test_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_test_response.StartTestResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_response
 
-            return capo_mgn.types.start_test_response.redact_sensitive(output)
+            return capo_mgn.types.start_test_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTest", redact_input=_redact_input, redact_output=_redact_output
@@ -3728,7 +3728,7 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_request
 
-            return capo_mgn.types.terminate_target_instances_request.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_request._redact_sensitive(
                 input_
             )
 
@@ -3737,11 +3737,11 @@ class AsyncSourceServerResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_response
 
-            return capo_mgn.types.terminate_target_instances_response.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateTargetInstances",

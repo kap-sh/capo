@@ -34,7 +34,7 @@ class WorkspaceAssociationSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceAssociationSearchSummary:
+def _deserialize_json(data: dict) -> WorkspaceAssociationSearchSummary:
     out: WorkspaceAssociationSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]

@@ -137,9 +137,9 @@ class PipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.create_pipe_request
 
-            return capo_pipes.types.create_pipe_request.redact_sensitive(input_)
+            return capo_pipes.types.create_pipe_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePipe", redact_input=_redact_input)
         )
         input_: capo_pipes.types.create_pipe_request.CreatePipeRequest = {
@@ -213,9 +213,9 @@ class PipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.describe_pipe_response
 
-            return capo_pipes.types.describe_pipe_response.redact_sensitive(output)
+            return capo_pipes.types.describe_pipe_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribePipe", redact_output=_redact_output),
         )
@@ -304,9 +304,9 @@ class PipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.update_pipe_request
 
-            return capo_pipes.types.update_pipe_request.redact_sensitive(input_)
+            return capo_pipes.types.update_pipe_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePipe", redact_input=_redact_input)
         )
         input_: capo_pipes.types.update_pipe_request.UpdatePipeRequest = {
@@ -374,7 +374,7 @@ class PipeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePipe")
         )
         input_: capo_pipes.types.delete_pipe_request.DeletePipeRequest = {"name": name}
@@ -436,16 +436,16 @@ class PipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.list_pipes_request
 
-            return capo_pipes.types.list_pipes_request.redact_sensitive(input_)
+            return capo_pipes.types.list_pipes_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_pipes.types.list_pipes_response.ListPipesResponse",
         ) -> dict[str, Any]:
             import capo_pipes.types.list_pipes_response
 
-            return capo_pipes.types.list_pipes_response.redact_sensitive(output)
+            return capo_pipes.types.list_pipes_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPipes", redact_input=_redact_input, redact_output=_redact_output
@@ -507,7 +507,7 @@ class PipeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartPipe")
         )
         input_: capo_pipes.types.start_pipe_request.StartPipeRequest = {"name": name}
@@ -550,7 +550,7 @@ class PipeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopPipe")
         )
         input_: capo_pipes.types.stop_pipe_request.StopPipeRequest = {"name": name}
@@ -647,9 +647,9 @@ class AsyncPipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.create_pipe_request
 
-            return capo_pipes.types.create_pipe_request.redact_sensitive(input_)
+            return capo_pipes.types.create_pipe_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePipe", redact_input=_redact_input)
         )
         input_: capo_pipes.types.create_pipe_request.CreatePipeRequest = {
@@ -724,9 +724,9 @@ class AsyncPipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.describe_pipe_response
 
-            return capo_pipes.types.describe_pipe_response.redact_sensitive(output)
+            return capo_pipes.types.describe_pipe_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribePipe", redact_output=_redact_output),
         )
@@ -816,9 +816,9 @@ class AsyncPipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.update_pipe_request
 
-            return capo_pipes.types.update_pipe_request.redact_sensitive(input_)
+            return capo_pipes.types.update_pipe_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePipe", redact_input=_redact_input)
         )
         input_: capo_pipes.types.update_pipe_request.UpdatePipeRequest = {
@@ -887,7 +887,7 @@ class AsyncPipeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePipe")
         )
         input_: capo_pipes.types.delete_pipe_request.DeletePipeRequest = {"name": name}
@@ -952,16 +952,16 @@ class AsyncPipeResource:
         ) -> dict[str, Any]:
             import capo_pipes.types.list_pipes_request
 
-            return capo_pipes.types.list_pipes_request.redact_sensitive(input_)
+            return capo_pipes.types.list_pipes_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_pipes.types.list_pipes_response.ListPipesResponse",
         ) -> dict[str, Any]:
             import capo_pipes.types.list_pipes_response
 
-            return capo_pipes.types.list_pipes_response.redact_sensitive(output)
+            return capo_pipes.types.list_pipes_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPipes", redact_input=_redact_input, redact_output=_redact_output
@@ -1026,7 +1026,7 @@ class AsyncPipeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartPipe")
         )
         input_: capo_pipes.types.start_pipe_request.StartPipeRequest = {"name": name}
@@ -1074,7 +1074,7 @@ class AsyncPipeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopPipe")
         )
         input_: capo_pipes.types.stop_pipe_request.StopPipeRequest = {"name": name}

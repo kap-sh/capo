@@ -17,7 +17,7 @@ class GetKeyPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetKeyPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetKeyPolicyRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "policy_name" in value:

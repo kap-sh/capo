@@ -39,7 +39,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotsecuretunneling.types.list_tunnels_response.ListTunnelsResponse:
     out: capo_iotsecuretunneling.types.list_tunnels_response.ListTunnelsResponse = (
-        capo_iotsecuretunneling.types.list_tunnels_response.deserialize_aws_json_1_1(
+        capo_iotsecuretunneling.types.list_tunnels_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -50,7 +50,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsecuretunneling.types.list_tunnels_response.ListTunnelsResponse:
     out: capo_iotsecuretunneling.types.list_tunnels_response.ListTunnelsResponse = (
-        capo_iotsecuretunneling.types.list_tunnels_response.deserialize_aws_json_1_1(
+        capo_iotsecuretunneling.types.list_tunnels_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -102,7 +102,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "IoTSecuredTunneling.ListTunnels"
     body: bytes | None = json.dumps(
-        capo_iotsecuretunneling.types.list_tunnels_request.serialize_aws_json_1_1(
+        capo_iotsecuretunneling.types.list_tunnels_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

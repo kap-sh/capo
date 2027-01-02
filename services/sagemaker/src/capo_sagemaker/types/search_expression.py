@@ -27,19 +27,19 @@ class SearchExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchExpression) -> dict:
+def _serialize_aws_json_1_1(value: SearchExpression) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_sagemaker.types.filter_list
 
-        out["Filters"] = capo_sagemaker.types.filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_sagemaker.types.filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "nested_filters" in value:
         import capo_sagemaker.types.nested_filters_list
 
         out["NestedFilters"] = (
-            capo_sagemaker.types.nested_filters_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.nested_filters_list._serialize_aws_json_1_1(
                 value["nested_filters"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: SearchExpression) -> dict:
         import capo_sagemaker.types.search_expression_list
 
         out["SubExpressions"] = (
-            capo_sagemaker.types.search_expression_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.search_expression_list._serialize_aws_json_1_1(
                 value["sub_expressions"]
             )
         )
     if "operator" in value:
         import capo_sagemaker.types.boolean_operator
 
-        out["Operator"] = capo_sagemaker.types.boolean_operator.serialize_aws_json_1_1(
+        out["Operator"] = capo_sagemaker.types.boolean_operator._serialize_aws_json_1_1(
             value["operator"]
         )
     return out

@@ -83,7 +83,7 @@ class GetJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobResponse:
+def _deserialize_json(data: dict) -> GetJobResponse:
     out: GetJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -106,20 +106,22 @@ def deserialize_json(data: dict) -> GetJobResponse:
     if data.get("hyperParameters") is not None:
         import capo_braket.types.hyper_parameters
 
-        out["hyper_parameters"] = capo_braket.types.hyper_parameters.deserialize_json(
+        out["hyper_parameters"] = capo_braket.types.hyper_parameters._deserialize_json(
             data["hyperParameters"]
         )
     if data.get("inputDataConfig") is not None:
         import capo_braket.types.input_config_list
 
-        out["input_data_config"] = capo_braket.types.input_config_list.deserialize_json(
-            data["inputDataConfig"]
+        out["input_data_config"] = (
+            capo_braket.types.input_config_list._deserialize_json(
+                data["inputDataConfig"]
+            )
         )
     if data.get("outputDataConfig") is not None:
         import capo_braket.types.job_output_data_config
 
         out["output_data_config"] = (
-            capo_braket.types.job_output_data_config.deserialize_json(
+            capo_braket.types.job_output_data_config._deserialize_json(
                 data["outputDataConfig"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> GetJobResponse:
         import capo_braket.types.job_stopping_condition
 
         out["stopping_condition"] = (
-            capo_braket.types.job_stopping_condition.deserialize_json(
+            capo_braket.types.job_stopping_condition._deserialize_json(
                 data["stoppingCondition"]
             )
         )
@@ -137,7 +139,7 @@ def deserialize_json(data: dict) -> GetJobResponse:
         import capo_braket.types.job_checkpoint_config
 
         out["checkpoint_config"] = (
-            capo_braket.types.job_checkpoint_config.deserialize_json(
+            capo_braket.types.job_checkpoint_config._deserialize_json(
                 data["checkpointConfig"]
             )
         )
@@ -145,7 +147,7 @@ def deserialize_json(data: dict) -> GetJobResponse:
         import capo_braket.types.algorithm_specification
 
         out["algorithm_specification"] = (
-            capo_braket.types.algorithm_specification.deserialize_json(
+            capo_braket.types.algorithm_specification._deserialize_json(
                 data["algorithmSpecification"]
             )
         )
@@ -154,7 +156,7 @@ def deserialize_json(data: dict) -> GetJobResponse:
     if data.get("instanceConfig") is not None:
         import capo_braket.types.instance_config
 
-        out["instance_config"] = capo_braket.types.instance_config.deserialize_json(
+        out["instance_config"] = capo_braket.types.instance_config._deserialize_json(
             data["instanceConfig"]
         )
     else:
@@ -186,27 +188,27 @@ def deserialize_json(data: dict) -> GetJobResponse:
     if data.get("deviceConfig") is not None:
         import capo_braket.types.device_config
 
-        out["device_config"] = capo_braket.types.device_config.deserialize_json(
+        out["device_config"] = capo_braket.types.device_config._deserialize_json(
             data["deviceConfig"]
         )
     if data.get("events") is not None:
         import capo_braket.types.job_events
 
-        out["events"] = capo_braket.types.job_events.deserialize_json(data["events"])
+        out["events"] = capo_braket.types.job_events._deserialize_json(data["events"])
     if data.get("tags") is not None:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_braket.types.tags_map._deserialize_json(data["tags"])
     if data.get("queueInfo") is not None:
         import capo_braket.types.hybrid_job_queue_info
 
-        out["queue_info"] = capo_braket.types.hybrid_job_queue_info.deserialize_json(
+        out["queue_info"] = capo_braket.types.hybrid_job_queue_info._deserialize_json(
             data["queueInfo"]
         )
     if data.get("associations") is not None:
         import capo_braket.types.associations
 
-        out["associations"] = capo_braket.types.associations.deserialize_json(
+        out["associations"] = capo_braket.types.associations._deserialize_json(
             data["associations"]
         )
     return out

@@ -14,7 +14,7 @@ class UpdateRegexPatternSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRegexPatternSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRegexPatternSetResponse:
     out: UpdateRegexPatternSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:
         out["change_token"] = data["ChangeToken"]

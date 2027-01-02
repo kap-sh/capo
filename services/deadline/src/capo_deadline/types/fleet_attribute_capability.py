@@ -17,18 +17,20 @@ class FleetAttributeCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetAttributeCapability) -> dict:
+def _serialize_json(value: FleetAttributeCapability) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_deadline.types.attribute_capability_values_list
 
-    out["values"] = capo_deadline.types.attribute_capability_values_list.serialize_json(
-        value["values"]
+    out["values"] = (
+        capo_deadline.types.attribute_capability_values_list._serialize_json(
+            value["values"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FleetAttributeCapability:
+def _deserialize_json(data: dict) -> FleetAttributeCapability:
     out: FleetAttributeCapability = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +40,7 @@ def deserialize_json(data: dict) -> FleetAttributeCapability:
         import capo_deadline.types.attribute_capability_values_list
 
         out["values"] = (
-            capo_deadline.types.attribute_capability_values_list.deserialize_json(
+            capo_deadline.types.attribute_capability_values_list._deserialize_json(
                 data["values"]
             )
         )

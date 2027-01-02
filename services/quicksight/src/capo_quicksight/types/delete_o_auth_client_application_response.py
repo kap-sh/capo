@@ -25,7 +25,7 @@ class DeleteOAuthClientApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOAuthClientApplicationResponse:
+def _deserialize_json(data: dict) -> DeleteOAuthClientApplicationResponse:
     out: DeleteOAuthClientApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

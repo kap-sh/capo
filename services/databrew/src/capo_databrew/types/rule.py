@@ -31,7 +31,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Disabled"] = value.get("disabled", False)
@@ -39,27 +39,27 @@ def serialize_json(value: Rule) -> dict:
     if "substitution_map" in value:
         import capo_databrew.types.values_map
 
-        out["SubstitutionMap"] = capo_databrew.types.values_map.serialize_json(
+        out["SubstitutionMap"] = capo_databrew.types.values_map._serialize_json(
             value["substitution_map"]
         )
     if "threshold" in value:
         import capo_databrew.types.threshold
 
-        out["Threshold"] = capo_databrew.types.threshold.serialize_json(
+        out["Threshold"] = capo_databrew.types.threshold._serialize_json(
             value["threshold"]
         )
     if "column_selectors" in value:
         import capo_databrew.types.column_selector_list
 
         out["ColumnSelectors"] = (
-            capo_databrew.types.column_selector_list.serialize_json(
+            capo_databrew.types.column_selector_list._serialize_json(
                 value["column_selectors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -76,20 +76,20 @@ def deserialize_json(data: dict) -> Rule:
     if data.get("SubstitutionMap") is not None:
         import capo_databrew.types.values_map
 
-        out["substitution_map"] = capo_databrew.types.values_map.deserialize_json(
+        out["substitution_map"] = capo_databrew.types.values_map._deserialize_json(
             data["SubstitutionMap"]
         )
     if data.get("Threshold") is not None:
         import capo_databrew.types.threshold
 
-        out["threshold"] = capo_databrew.types.threshold.deserialize_json(
+        out["threshold"] = capo_databrew.types.threshold._deserialize_json(
             data["Threshold"]
         )
     if data.get("ColumnSelectors") is not None:
         import capo_databrew.types.column_selector_list
 
         out["column_selectors"] = (
-            capo_databrew.types.column_selector_list.deserialize_json(
+            capo_databrew.types.column_selector_list._deserialize_json(
                 data["ColumnSelectors"]
             )
         )

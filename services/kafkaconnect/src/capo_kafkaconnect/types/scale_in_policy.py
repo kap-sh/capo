@@ -16,7 +16,7 @@ class ScaleInPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScaleInPolicy) -> dict:
+def _serialize_json(value: ScaleInPolicy) -> dict:
     out: dict = {}
     out["cpuUtilizationPercentage"] = value.get("cpu_utilization_percentage", 0)
     return out

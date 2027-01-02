@@ -19,12 +19,12 @@ class ListExtensibleSourceServersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExtensibleSourceServersResponse:
+def _deserialize_json(data: dict) -> ListExtensibleSourceServersResponse:
     out: ListExtensibleSourceServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_drs.types.staging_source_servers_list
 
-        out["items"] = capo_drs.types.staging_source_servers_list.deserialize_json(
+        out["items"] = capo_drs.types.staging_source_servers_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListExtensibleSourceServersResponse:
     return out
 
 
-def redact_sensitive(value: ListExtensibleSourceServersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListExtensibleSourceServersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_drs.types.staging_source_servers_list
 
-        out["items"] = capo_drs.types.staging_source_servers_list.redact_sensitive(
+        out["items"] = capo_drs.types.staging_source_servers_list._redact_sensitive(
             value["items"]
         )
     return out

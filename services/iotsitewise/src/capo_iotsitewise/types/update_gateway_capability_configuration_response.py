@@ -21,7 +21,7 @@ class UpdateGatewayCapabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayCapabilityConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateGatewayCapabilityConfigurationResponse:
     out: UpdateGatewayCapabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityNamespace") is not None:
         out["capability_namespace"] = data["capabilityNamespace"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UpdateGatewayCapabilityConfigurationResponse
         import capo_iotsitewise.types.capability_sync_status
 
         out["capability_sync_status"] = (
-            capo_iotsitewise.types.capability_sync_status.deserialize_json(
+            capo_iotsitewise.types.capability_sync_status._deserialize_json(
                 data["capabilitySyncStatus"]
             )
         )

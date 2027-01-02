@@ -19,7 +19,7 @@ class GetRecommendationPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecommendationPreferencesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecommendationPreferencesResponse:
     out: GetRecommendationPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationPreferencesResponse
         import capo_compute_optimizer.types.recommendation_preferences_details
 
         out["recommendation_preferences_details"] = (
-            capo_compute_optimizer.types.recommendation_preferences_details.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preferences_details._deserialize_aws_json_1_0(
                 data["recommendationPreferencesDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationPreferencesResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRecommendationPreferencesResponse:
+def _deserialize_cbor(data: dict) -> GetRecommendationPreferencesResponse:
     out: GetRecommendationPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetRecommendationPreferencesResponse:
         import capo_compute_optimizer.types.recommendation_preferences_details
 
         out["recommendation_preferences_details"] = (
-            capo_compute_optimizer.types.recommendation_preferences_details.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_preferences_details._deserialize_cbor(
                 data["recommendationPreferencesDetails"]
             )
         )

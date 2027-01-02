@@ -30,7 +30,7 @@ class GetAggregateConformancePackComplianceSummaryRequest(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: GetAggregateConformancePackComplianceSummaryRequest,
 ) -> dict:
     out: dict = {}
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(
         import capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters
 
         out["Filters"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters.serialize_aws_json_1_1(
+            capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(
         import capo_config_service.types.aggregate_conformance_pack_compliance_summary_group_key
 
         out["GroupByKey"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary_group_key.serialize_aws_json_1_1(
+            capo_config_service.types.aggregate_conformance_pack_compliance_summary_group_key._serialize_aws_json_1_1(
                 value["group_by_key"]
             )
         )

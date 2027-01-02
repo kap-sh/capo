@@ -14,24 +14,24 @@ class ReplicationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationConfig) -> dict:
+def _serialize_aws_json_1_1(value: ReplicationConfig) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_eventbridge.types.replication_state
 
-        out["State"] = capo_eventbridge.types.replication_state.serialize_aws_json_1_1(
+        out["State"] = capo_eventbridge.types.replication_state._serialize_aws_json_1_1(
             value["state"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationConfig:
     out: ReplicationConfig = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_eventbridge.types.replication_state
 
         out["state"] = (
-            capo_eventbridge.types.replication_state.deserialize_aws_json_1_1(
+            capo_eventbridge.types.replication_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )

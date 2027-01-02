@@ -20,7 +20,7 @@ class SpanToolUseValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanToolUseValue:
+def _deserialize_json(data: dict) -> SpanToolUseValue:
     out: SpanToolUseValue = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SpanToolUseValue:
     return out
 
 
-def redact_sensitive(value: SpanToolUseValue) -> dict[str, Any]:
+def _redact_sensitive(value: SpanToolUseValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arguments" in value:
         out["arguments"] = "*** Sensitive Data Redacted ***"

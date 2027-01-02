@@ -74,7 +74,7 @@ class OpsItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsItem:
+def _deserialize_aws_json_1_1(data: dict) -> OpsItem:
     out: OpsItem = {}  # type: ignore[typeddict-item]
     if data.get("CreatedBy") is not None:
         out["created_by"] = data["CreatedBy"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItem:
     if data.get("CreatedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["created_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("Description") is not None:
@@ -93,14 +93,14 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItem:
     if data.get("LastModifiedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedTime"]
         )
     if data.get("Notifications") is not None:
         import capo_ssm.types.ops_item_notifications
 
         out["notifications"] = (
-            capo_ssm.types.ops_item_notifications.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_notifications._deserialize_aws_json_1_1(
                 data["Notifications"]
             )
         )
@@ -110,14 +110,14 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItem:
         import capo_ssm.types.related_ops_items
 
         out["related_ops_items"] = (
-            capo_ssm.types.related_ops_items.deserialize_aws_json_1_1(
+            capo_ssm.types.related_ops_items._deserialize_aws_json_1_1(
                 data["RelatedOpsItems"]
             )
         )
     if data.get("Status") is not None:
         import capo_ssm.types.ops_item_status
 
-        out["status"] = capo_ssm.types.ops_item_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.ops_item_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("OpsItemId") is not None:
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItem:
         import capo_ssm.types.ops_item_operational_data
 
         out["operational_data"] = (
-            capo_ssm.types.ops_item_operational_data.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_operational_data._deserialize_aws_json_1_1(
                 data["OperationalData"]
             )
         )
@@ -143,25 +143,25 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItem:
     if data.get("ActualStartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["actual_start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["actual_start_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ActualStartTime"]
         )
     if data.get("ActualEndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["actual_end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["actual_end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ActualEndTime"]
         )
     if data.get("PlannedStartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["planned_start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["planned_start_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["PlannedStartTime"]
         )
     if data.get("PlannedEndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["planned_end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["planned_end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["PlannedEndTime"]
         )
     if data.get("OpsItemArn") is not None:

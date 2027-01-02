@@ -29,7 +29,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSIESnowballJobManagementService.UpdateLongTermPricing"
     body: bytes | None = json.dumps(
-        capo_snowball.types.update_long_term_pricing_request.serialize_aws_json_1_1(
+        capo_snowball.types.update_long_term_pricing_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

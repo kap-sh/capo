@@ -23,13 +23,13 @@ class ThroughputConfigDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThroughputConfigDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ThroughputConfigDescription:
     out: ThroughputConfigDescription = {}  # type: ignore[typeddict-item]
     if data.get("ThroughputMode") is not None:
         import capo_sagemaker.types.throughput_mode
 
         out["throughput_mode"] = (
-            capo_sagemaker.types.throughput_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.throughput_mode._deserialize_aws_json_1_1(
                 data["ThroughputMode"]
             )
         )

@@ -20,23 +20,23 @@ class UpdatePartnerAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePartnerAccountRequest) -> dict:
+def _serialize_json(value: UpdatePartnerAccountRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.sidewalk_update_account
 
-    out["Sidewalk"] = capo_iot_wireless.types.sidewalk_update_account.serialize_json(
+    out["Sidewalk"] = capo_iot_wireless.types.sidewalk_update_account._serialize_json(
         value["sidewalk"]
     )
     return out
 
 
-def redact_sensitive(value: UpdatePartnerAccountRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePartnerAccountRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sidewalk" in value:
         import capo_iot_wireless.types.sidewalk_update_account
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_update_account.redact_sensitive(
+            capo_iot_wireless.types.sidewalk_update_account._redact_sensitive(
                 value["sidewalk"]
             )
         )

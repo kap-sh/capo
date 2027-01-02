@@ -17,7 +17,7 @@ class GetSystemLogsForJobRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemLogsForJobRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSystemLogsForJobRunRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     out["RunId"] = value["run_id"]

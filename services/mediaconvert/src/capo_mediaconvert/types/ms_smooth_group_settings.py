@@ -51,13 +51,13 @@ class MsSmoothGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothGroupSettings) -> dict:
+def _serialize_json(value: MsSmoothGroupSettings) -> dict:
     out: dict = {}
     if "additional_manifests" in value:
         import capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest
 
         out["additionalManifests"] = (
-            capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest.serialize_json(
+            capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest._serialize_json(
                 value["additional_manifests"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_mediaconvert.types.ms_smooth_audio_deduplication
 
         out["audioDeduplication"] = (
-            capo_mediaconvert.types.ms_smooth_audio_deduplication.serialize_json(
+            capo_mediaconvert.types.ms_smooth_audio_deduplication._serialize_json(
                 value["audio_deduplication"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_mediaconvert.types.destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.destination_settings.serialize_json(
+            capo_mediaconvert.types.destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_mediaconvert.types.ms_smooth_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.ms_smooth_encryption_settings.serialize_json(
+            capo_mediaconvert.types.ms_smooth_encryption_settings._serialize_json(
                 value["encryption"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_mediaconvert.types.ms_smooth_fragment_length_control
 
         out["fragmentLengthControl"] = (
-            capo_mediaconvert.types.ms_smooth_fragment_length_control.serialize_json(
+            capo_mediaconvert.types.ms_smooth_fragment_length_control._serialize_json(
                 value["fragment_length_control"]
             )
         )
@@ -101,20 +101,20 @@ def serialize_json(value: MsSmoothGroupSettings) -> dict:
         import capo_mediaconvert.types.ms_smooth_manifest_encoding
 
         out["manifestEncoding"] = (
-            capo_mediaconvert.types.ms_smooth_manifest_encoding.serialize_json(
+            capo_mediaconvert.types.ms_smooth_manifest_encoding._serialize_json(
                 value["manifest_encoding"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MsSmoothGroupSettings:
+def _deserialize_json(data: dict) -> MsSmoothGroupSettings:
     out: MsSmoothGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("additionalManifests") is not None:
         import capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest
 
         out["additional_manifests"] = (
-            capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest.deserialize_json(
+            capo_mediaconvert.types.__list_of_ms_smooth_additional_manifest._deserialize_json(
                 data["additionalManifests"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_mediaconvert.types.ms_smooth_audio_deduplication
 
         out["audio_deduplication"] = (
-            capo_mediaconvert.types.ms_smooth_audio_deduplication.deserialize_json(
+            capo_mediaconvert.types.ms_smooth_audio_deduplication._deserialize_json(
                 data["audioDeduplication"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_mediaconvert.types.destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.destination_settings.deserialize_json(
+            capo_mediaconvert.types.destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_mediaconvert.types.ms_smooth_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.ms_smooth_encryption_settings.deserialize_json(
+            capo_mediaconvert.types.ms_smooth_encryption_settings._deserialize_json(
                 data["encryption"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_mediaconvert.types.ms_smooth_fragment_length_control
 
         out["fragment_length_control"] = (
-            capo_mediaconvert.types.ms_smooth_fragment_length_control.deserialize_json(
+            capo_mediaconvert.types.ms_smooth_fragment_length_control._deserialize_json(
                 data["fragmentLengthControl"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> MsSmoothGroupSettings:
         import capo_mediaconvert.types.ms_smooth_manifest_encoding
 
         out["manifest_encoding"] = (
-            capo_mediaconvert.types.ms_smooth_manifest_encoding.deserialize_json(
+            capo_mediaconvert.types.ms_smooth_manifest_encoding._deserialize_json(
                 data["manifestEncoding"]
             )
         )

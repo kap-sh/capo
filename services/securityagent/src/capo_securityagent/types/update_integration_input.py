@@ -17,12 +17,12 @@ class UpdateIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationInput) -> dict:
+def _serialize_json(value: UpdateIntegrationInput) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     import capo_securityagent.types.webhook_action
 
-    out["webhookAction"] = capo_securityagent.types.webhook_action.serialize_json(
+    out["webhookAction"] = capo_securityagent.types.webhook_action._serialize_json(
         value["webhook_action"]
     )
     return out

@@ -11,12 +11,14 @@ AnalyticsBinByList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsBinByList) -> list:
+def _serialize_json(value: AnalyticsBinByList) -> list:
     import capo_lex_models_v2.types.analytics_bin_by_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.analytics_bin_by_specification.serialize_json(item)
+            capo_lex_models_v2.types.analytics_bin_by_specification._serialize_json(
+                item
+            )
         )
     return out

@@ -11,7 +11,7 @@ MigrationProjectList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MigrationProjectList:
+def _deserialize_aws_json_1_1(data: list) -> MigrationProjectList:
     import capo_database_migration_service.types.migration_project
 
     out: MigrationProjectList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MigrationProjectList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.migration_project.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_project._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -23,7 +23,7 @@ class AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails,
 ) -> dict:
     out: dict = {}
@@ -35,14 +35,14 @@ def serialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_master_user_options_details
 
         out["MasterUserOptions"] = (
-            capo_securityhub.types.aws_open_search_service_domain_master_user_options_details.serialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_master_user_options_details._serialize_json(
                 value["master_user_options"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails:
     out: AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails = {}  # type: ignore[typeddict-item]
@@ -54,7 +54,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_open_search_service_domain_master_user_options_details
 
         out["master_user_options"] = (
-            capo_securityhub.types.aws_open_search_service_domain_master_user_options_details.deserialize_json(
+            capo_securityhub.types.aws_open_search_service_domain_master_user_options_details._deserialize_json(
                 data["MasterUserOptions"]
             )
         )

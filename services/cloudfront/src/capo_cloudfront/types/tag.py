@@ -19,14 +19,14 @@ class Tag(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Tag, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Tag, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Key").text = str(value["key"])
     if "value" in value:
         SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> Tag:
+def _deserialize_xml(el: Element) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

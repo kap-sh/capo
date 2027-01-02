@@ -43,7 +43,7 @@ class ImportAssetFromApiGatewayApiResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAssetFromApiGatewayApiResponseDetails:
+def _deserialize_json(data: dict) -> ImportAssetFromApiGatewayApiResponseDetails:
     out: ImportAssetFromApiGatewayApiResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApiDescription") is not None:
         out["api_description"] = data["ApiDescription"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ImportAssetFromApiGatewayApiResponseDetails:
         import capo_dataexchange.types.timestamp
 
         out["api_specification_upload_url_expires_at"] = (
-            capo_dataexchange.types.timestamp.deserialize_json(
+            capo_dataexchange.types.timestamp._deserialize_json(
                 data["ApiSpecificationUploadUrlExpiresAt"]
             )
         )

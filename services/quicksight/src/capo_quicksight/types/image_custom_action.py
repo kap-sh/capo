@@ -30,32 +30,32 @@ class ImageCustomAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageCustomAction) -> dict:
+def _serialize_json(value: ImageCustomAction) -> dict:
     out: dict = {}
     out["CustomActionId"] = value["custom_action_id"]
     out["Name"] = value["name"]
     if "status" in value:
         import capo_quicksight.types.widget_status
 
-        out["Status"] = capo_quicksight.types.widget_status.serialize_json(
+        out["Status"] = capo_quicksight.types.widget_status._serialize_json(
             value["status"]
         )
     import capo_quicksight.types.image_custom_action_trigger
 
-    out["Trigger"] = capo_quicksight.types.image_custom_action_trigger.serialize_json(
+    out["Trigger"] = capo_quicksight.types.image_custom_action_trigger._serialize_json(
         value["trigger"]
     )
     import capo_quicksight.types.image_custom_action_operation_list
 
     out["ActionOperations"] = (
-        capo_quicksight.types.image_custom_action_operation_list.serialize_json(
+        capo_quicksight.types.image_custom_action_operation_list._serialize_json(
             value["action_operations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageCustomAction:
+def _deserialize_json(data: dict) -> ImageCustomAction:
     out: ImageCustomAction = {}  # type: ignore[typeddict-item]
     if data.get("CustomActionId") is not None:
         out["custom_action_id"] = data["CustomActionId"]
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> ImageCustomAction:
     if data.get("Status") is not None:
         import capo_quicksight.types.widget_status
 
-        out["status"] = capo_quicksight.types.widget_status.deserialize_json(
+        out["status"] = capo_quicksight.types.widget_status._deserialize_json(
             data["Status"]
         )
     if data.get("Trigger") is not None:
         import capo_quicksight.types.image_custom_action_trigger
 
         out["trigger"] = (
-            capo_quicksight.types.image_custom_action_trigger.deserialize_json(
+            capo_quicksight.types.image_custom_action_trigger._deserialize_json(
                 data["Trigger"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ImageCustomAction:
         import capo_quicksight.types.image_custom_action_operation_list
 
         out["action_operations"] = (
-            capo_quicksight.types.image_custom_action_operation_list.deserialize_json(
+            capo_quicksight.types.image_custom_action_operation_list._deserialize_json(
                 data["ActionOperations"]
             )
         )
@@ -99,13 +99,13 @@ def deserialize_json(data: dict) -> ImageCustomAction:
     return out
 
 
-def redact_sensitive(value: ImageCustomAction) -> dict[str, Any]:
+def _redact_sensitive(value: ImageCustomAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_operations" in value:
         import capo_quicksight.types.image_custom_action_operation_list
 
         out["action_operations"] = (
-            capo_quicksight.types.image_custom_action_operation_list.redact_sensitive(
+            capo_quicksight.types.image_custom_action_operation_list._redact_sensitive(
                 value["action_operations"]
             )
         )

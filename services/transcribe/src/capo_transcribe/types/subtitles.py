@@ -19,12 +19,12 @@ class Subtitles(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subtitles) -> dict:
+def _serialize_aws_json_1_1(value: Subtitles) -> dict:
     out: dict = {}
     if "formats" in value:
         import capo_transcribe.types.subtitle_formats
 
-        out["Formats"] = capo_transcribe.types.subtitle_formats.serialize_aws_json_1_1(
+        out["Formats"] = capo_transcribe.types.subtitle_formats._serialize_aws_json_1_1(
             value["formats"]
         )
     if "output_start_index" in value:
@@ -33,12 +33,12 @@ def serialize_aws_json_1_1(value: Subtitles) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Subtitles) -> dict:
+def _serialize_cbor(value: Subtitles) -> dict:
     out: dict = {}
     if "formats" in value:
         import capo_transcribe.types.subtitle_formats
 
-        out["Formats"] = capo_transcribe.types.subtitle_formats.serialize_cbor(
+        out["Formats"] = capo_transcribe.types.subtitle_formats._serialize_cbor(
             value["formats"]
         )
     if "output_start_index" in value:

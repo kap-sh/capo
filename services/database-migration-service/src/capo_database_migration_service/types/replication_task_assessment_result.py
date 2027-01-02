@@ -42,7 +42,7 @@ class ReplicationTaskAssessmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentResult:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentResult:
     out: ReplicationTaskAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskIdentifier") is not None:
         out["replication_task_identifier"] = data["ReplicationTaskIdentifier"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentResult:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_task_last_assessment_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationTaskLastAssessmentDate"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentResult:
     return out
 
 
-def redact_sensitive(value: ReplicationTaskAssessmentResult) -> dict[str, Any]:
+def _redact_sensitive(value: ReplicationTaskAssessmentResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_object_url" in value:
         out["s3_object_url"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ ServiceDeploymentsBrief: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceDeploymentsBrief:
+def _deserialize_aws_json_1_1(data: list) -> ServiceDeploymentsBrief:
     import capo_ecs.types.service_deployment_brief
 
     out: ServiceDeploymentsBrief = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ServiceDeploymentsBrief:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.service_deployment_brief.deserialize_aws_json_1_1(item)
+            capo_ecs.types.service_deployment_brief._deserialize_aws_json_1_1(item)
         )
     return out

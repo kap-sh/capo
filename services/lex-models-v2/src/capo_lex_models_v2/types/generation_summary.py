@@ -24,7 +24,7 @@ class GenerationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerationSummary:
+def _deserialize_json(data: dict) -> GenerationSummary:
     out: GenerationSummary = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:
         out["generation_id"] = data["generationId"]
@@ -32,21 +32,23 @@ def deserialize_json(data: dict) -> GenerationSummary:
         import capo_lex_models_v2.types.generation_status
 
         out["generation_status"] = (
-            capo_lex_models_v2.types.generation_status.deserialize_json(
+            capo_lex_models_v2.types.generation_status._deserialize_json(
                 data["generationStatus"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

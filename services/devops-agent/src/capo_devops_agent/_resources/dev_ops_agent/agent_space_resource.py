@@ -123,7 +123,7 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_input
 
-            return capo_devops_agent.types.create_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -132,11 +132,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_output
 
-            return capo_devops_agent.types.create_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentSpace",
@@ -218,11 +218,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_agent_space_output
 
-            return capo_devops_agent.types.get_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.get_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentSpace", redact_output=_redact_output),
         )
@@ -299,7 +299,7 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_input
 
-            return capo_devops_agent.types.update_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -308,11 +308,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_output
 
-            return capo_devops_agent.types.update_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentSpace",
@@ -380,7 +380,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_devops_agent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -434,7 +434,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableOperatorApp")
         )
         input_: capo_devops_agent.types.disable_operator_app_input.DisableOperatorAppInput = {
@@ -513,11 +513,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.enable_operator_app_input
 
-            return capo_devops_agent.types.enable_operator_app_input.redact_sensitive(
+            return capo_devops_agent.types.enable_operator_app_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("EnableOperatorApp", redact_input=_redact_input),
         )
@@ -583,7 +583,7 @@ class AgentSpaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOperatorApp")
         )
         input_: capo_devops_agent.types.get_operator_app_input.GetOperatorAppInput = {
@@ -645,11 +645,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_operator_app_idp_config_input
 
-            return capo_devops_agent.types.update_operator_app_idp_config_input.redact_sensitive(
+            return capo_devops_agent.types.update_operator_app_idp_config_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateOperatorAppIdpConfig", redact_input=_redact_input),
         )
@@ -716,11 +716,11 @@ class AgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_agent_spaces_output
 
-            return capo_devops_agent.types.list_agent_spaces_output.redact_sensitive(
+            return capo_devops_agent.types.list_agent_spaces_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentSpaces", redact_output=_redact_output),
         )
@@ -807,7 +807,7 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_input
 
-            return capo_devops_agent.types.create_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -816,11 +816,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.create_agent_space_output
 
-            return capo_devops_agent.types.create_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.create_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentSpace",
@@ -903,11 +903,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.get_agent_space_output
 
-            return capo_devops_agent.types.get_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.get_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentSpace", redact_output=_redact_output),
         )
@@ -985,7 +985,7 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_input
 
-            return capo_devops_agent.types.update_agent_space_input.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_input._redact_sensitive(
                 input_
             )
 
@@ -994,11 +994,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_agent_space_output
 
-            return capo_devops_agent.types.update_agent_space_output.redact_sensitive(
+            return capo_devops_agent.types.update_agent_space_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentSpace",
@@ -1067,7 +1067,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentSpace")
         )
         input_: capo_devops_agent.types.delete_agent_space_input.DeleteAgentSpaceInput = {
@@ -1122,7 +1122,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableOperatorApp")
         )
         input_: capo_devops_agent.types.disable_operator_app_input.DisableOperatorAppInput = {
@@ -1202,11 +1202,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.enable_operator_app_input
 
-            return capo_devops_agent.types.enable_operator_app_input.redact_sensitive(
+            return capo_devops_agent.types.enable_operator_app_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("EnableOperatorApp", redact_input=_redact_input),
         )
@@ -1273,7 +1273,7 @@ class AsyncAgentSpaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOperatorApp")
         )
         input_: capo_devops_agent.types.get_operator_app_input.GetOperatorAppInput = {
@@ -1336,11 +1336,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.update_operator_app_idp_config_input
 
-            return capo_devops_agent.types.update_operator_app_idp_config_input.redact_sensitive(
+            return capo_devops_agent.types.update_operator_app_idp_config_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateOperatorAppIdpConfig", redact_input=_redact_input),
         )
@@ -1408,11 +1408,11 @@ class AsyncAgentSpaceResource:
         ) -> dict[str, Any]:
             import capo_devops_agent.types.list_agent_spaces_output
 
-            return capo_devops_agent.types.list_agent_spaces_output.redact_sensitive(
+            return capo_devops_agent.types.list_agent_spaces_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentSpaces", redact_output=_redact_output),
         )

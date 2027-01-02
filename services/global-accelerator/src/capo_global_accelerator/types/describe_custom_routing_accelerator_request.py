@@ -14,7 +14,7 @@ class DescribeCustomRoutingAcceleratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomRoutingAcceleratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCustomRoutingAcceleratorRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     return out

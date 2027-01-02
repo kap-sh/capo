@@ -19,12 +19,12 @@ AuthorizationData: TypeAlias = AuthorizationDataOauth2Member | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizationData:
+def _deserialize_json(data: dict) -> AuthorizationData:
     if data.get("oauth2") is not None:
         import capo_agent_registry_control.types.o_auth2_authorization_data
 
         return {
-            "oauth2": capo_agent_registry_control.types.o_auth2_authorization_data.deserialize_json(
+            "oauth2": capo_agent_registry_control.types.o_auth2_authorization_data._deserialize_json(
                 data["oauth2"]
             )
         }
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> AuthorizationData:
         raise DeserializationError("AuthorizationData: no recognized variant key")
 
 
-def redact_sensitive(value: AuthorizationData) -> dict[str, Any]:
+def _redact_sensitive(value: AuthorizationData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth2" in value:
         import capo_agent_registry_control.types.o_auth2_authorization_data
 
         out["oauth2"] = (
-            capo_agent_registry_control.types.o_auth2_authorization_data.redact_sensitive(
+            capo_agent_registry_control.types.o_auth2_authorization_data._redact_sensitive(
                 value["oauth2"]
             )
         )

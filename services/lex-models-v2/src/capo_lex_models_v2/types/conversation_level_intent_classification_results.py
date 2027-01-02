@@ -11,7 +11,7 @@ ConversationLevelIntentClassificationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConversationLevelIntentClassificationResults:
+def _deserialize_json(data: list) -> ConversationLevelIntentClassificationResults:
     import capo_lex_models_v2.types.conversation_level_intent_classification_result_item
 
     out: ConversationLevelIntentClassificationResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConversationLevelIntentClassificationResults
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.conversation_level_intent_classification_result_item.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_intent_classification_result_item._deserialize_json(
                 item
             )
         )

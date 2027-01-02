@@ -11,7 +11,7 @@ BuyerAgreementApprovalPolicyRules: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPolicyRules:
+def _deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPolicyRules:
     import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule
 
     out: BuyerAgreementApprovalPolicyRules = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPolicyRules:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPolicyRules:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuyerAgreementApprovalPolicyRules:
+def _deserialize_cbor(data: list) -> BuyerAgreementApprovalPolicyRules:
     import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule
 
     out: BuyerAgreementApprovalPolicyRules = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> BuyerAgreementApprovalPolicyRules:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rule._deserialize_cbor(
                 item
             )
         )

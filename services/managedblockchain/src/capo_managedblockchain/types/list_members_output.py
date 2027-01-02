@@ -21,13 +21,13 @@ class ListMembersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMembersOutput:
+def _deserialize_json(data: dict) -> ListMembersOutput:
     out: ListMembersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Members") is not None:
         import capo_managedblockchain.types.member_summary_list
 
         out["members"] = (
-            capo_managedblockchain.types.member_summary_list.deserialize_json(
+            capo_managedblockchain.types.member_summary_list._deserialize_json(
                 data["Members"]
             )
         )

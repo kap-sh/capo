@@ -9,9 +9,9 @@ FederationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FederationMode) -> str:
+def _serialize_json(value: FederationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FederationMode:
+def _deserialize_json(data: str) -> FederationMode:
     return cast(FederationMode, data)

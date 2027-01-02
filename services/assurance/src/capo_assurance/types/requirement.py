@@ -17,14 +17,14 @@ class Requirement(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Requirement) -> dict:
+def _serialize_cbor(value: Requirement) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["description"] = value["description"]
     return out
 
 
-def deserialize_cbor(data: dict) -> Requirement:
+def _deserialize_cbor(data: dict) -> Requirement:
     out: Requirement = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

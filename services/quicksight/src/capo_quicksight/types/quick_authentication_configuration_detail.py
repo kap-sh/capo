@@ -24,12 +24,12 @@ QuickAuthenticationConfigurationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickAuthenticationConfigurationDetail:
+def _deserialize_json(data: dict) -> QuickAuthenticationConfigurationDetail:
     if data.get("QuickManagedPublicAuthCode") is not None:
         import capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config
 
         return {
-            "QuickManagedPublicAuthCode": capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config.deserialize_json(
+            "QuickManagedPublicAuthCode": capo_quicksight.types.quick_managed_public_auth_code_quick_authentication_config._deserialize_json(
                 data["QuickManagedPublicAuthCode"]
             )
         }

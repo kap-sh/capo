@@ -18,7 +18,7 @@ class DeleteBackendAuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackendAuthRequest) -> dict:
+def _serialize_json(value: DeleteBackendAuthRequest) -> dict:
     out: dict = {}
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]

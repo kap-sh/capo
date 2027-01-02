@@ -17,13 +17,13 @@ class ListIntegratedResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntegratedResourcesOutput:
+def _deserialize_json(data: dict) -> ListIntegratedResourcesOutput:
     out: ListIntegratedResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("integratedResourceSummaries") is not None:
         import capo_securityagent.types.integrated_resource_summary_list
 
         out["integrated_resource_summaries"] = (
-            capo_securityagent.types.integrated_resource_summary_list.deserialize_json(
+            capo_securityagent.types.integrated_resource_summary_list._deserialize_json(
                 data["integratedResourceSummaries"]
             )
         )

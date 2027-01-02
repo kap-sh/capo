@@ -45,7 +45,7 @@ class GetExtensionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExtensionOutput:
+def _deserialize_json(data: dict) -> GetExtensionOutput:
     out: GetExtensionOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetExtensionOutput:
     if data.get("releasedAt") is not None:
         import capo_cloudextensions.types.iso_timestamp
 
-        out["released_at"] = capo_cloudextensions.types.iso_timestamp.deserialize_json(
+        out["released_at"] = capo_cloudextensions.types.iso_timestamp._deserialize_json(
             data["releasedAt"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetExtensionOutput:
         import capo_cloudextensions.types.extension_configuration
 
         out["configuration"] = (
-            capo_cloudextensions.types.extension_configuration.deserialize_json(
+            capo_cloudextensions.types.extension_configuration._deserialize_json(
                 data["configuration"]
             )
         )

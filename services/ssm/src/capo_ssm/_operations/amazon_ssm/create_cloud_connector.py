@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_ssm.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_ssm.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_ssm.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_cloud_connector_result.CreateCloudConnectorResult:
     out: capo_ssm.types.create_cloud_connector_result.CreateCloudConnectorResult = (
-        capo_ssm.types.create_cloud_connector_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_cloud_connector_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_cloud_connector_result.CreateCloudConnectorResult:
     out: capo_ssm.types.create_cloud_connector_result.CreateCloudConnectorResult = (
-        capo_ssm.types.create_cloud_connector_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_cloud_connector_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.CreateCloudConnector"
     body: bytes | None = json.dumps(
-        capo_ssm.types.create_cloud_connector_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.create_cloud_connector_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

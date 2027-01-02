@@ -16,21 +16,21 @@ class AdvancedEventSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedEventSelector) -> dict:
+def _serialize_json(value: AdvancedEventSelector) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     import capo_observabilityadmin.types.field_selectors
 
     out["FieldSelectors"] = (
-        capo_observabilityadmin.types.field_selectors.serialize_json(
+        capo_observabilityadmin.types.field_selectors._serialize_json(
             value["field_selectors"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedEventSelector:
+def _deserialize_json(data: dict) -> AdvancedEventSelector:
     out: AdvancedEventSelector = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AdvancedEventSelector:
         import capo_observabilityadmin.types.field_selectors
 
         out["field_selectors"] = (
-            capo_observabilityadmin.types.field_selectors.deserialize_json(
+            capo_observabilityadmin.types.field_selectors._deserialize_json(
                 data["FieldSelectors"]
             )
         )

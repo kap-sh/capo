@@ -16,26 +16,26 @@ class TrafficRoute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrafficRoute) -> dict:
+def _serialize_aws_json_1_1(value: TrafficRoute) -> dict:
     out: dict = {}
     if "listener_arns" in value:
         import capo_codedeploy.types.listener_arn_list
 
         out["listenerArns"] = (
-            capo_codedeploy.types.listener_arn_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.listener_arn_list._serialize_aws_json_1_1(
                 value["listener_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrafficRoute:
+def _deserialize_aws_json_1_1(data: dict) -> TrafficRoute:
     out: TrafficRoute = {}  # type: ignore[typeddict-item]
     if data.get("listenerArns") is not None:
         import capo_codedeploy.types.listener_arn_list
 
         out["listener_arns"] = (
-            capo_codedeploy.types.listener_arn_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.listener_arn_list._deserialize_aws_json_1_1(
                 data["listenerArns"]
             )
         )
@@ -43,23 +43,25 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrafficRoute) -> dict:
+def _serialize_cbor(value: TrafficRoute) -> dict:
     out: dict = {}
     if "listener_arns" in value:
         import capo_codedeploy.types.listener_arn_list
 
-        out["listenerArns"] = capo_codedeploy.types.listener_arn_list.serialize_cbor(
+        out["listenerArns"] = capo_codedeploy.types.listener_arn_list._serialize_cbor(
             value["listener_arns"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TrafficRoute:
+def _deserialize_cbor(data: dict) -> TrafficRoute:
     out: TrafficRoute = {}  # type: ignore[typeddict-item]
     if data.get("listenerArns") is not None:
         import capo_codedeploy.types.listener_arn_list
 
-        out["listener_arns"] = capo_codedeploy.types.listener_arn_list.deserialize_cbor(
-            data["listenerArns"]
+        out["listener_arns"] = (
+            capo_codedeploy.types.listener_arn_list._deserialize_cbor(
+                data["listenerArns"]
+            )
         )
     return out

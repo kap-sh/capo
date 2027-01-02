@@ -72,64 +72,66 @@ class PolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyDetails) -> dict:
+def _serialize_json(value: PolicyDetails) -> dict:
     out: dict = {}
     if "policy_type" in value:
         import capo_dlm.types.policy_type_values
 
-        out["PolicyType"] = capo_dlm.types.policy_type_values.serialize_json(
+        out["PolicyType"] = capo_dlm.types.policy_type_values._serialize_json(
             value["policy_type"]
         )
     if "resource_types" in value:
         import capo_dlm.types.resource_type_values_list
 
-        out["ResourceTypes"] = capo_dlm.types.resource_type_values_list.serialize_json(
+        out["ResourceTypes"] = capo_dlm.types.resource_type_values_list._serialize_json(
             value["resource_types"]
         )
     if "resource_locations" in value:
         import capo_dlm.types.resource_location_list
 
-        out["ResourceLocations"] = capo_dlm.types.resource_location_list.serialize_json(
-            value["resource_locations"]
+        out["ResourceLocations"] = (
+            capo_dlm.types.resource_location_list._serialize_json(
+                value["resource_locations"]
+            )
         )
     if "target_tags" in value:
         import capo_dlm.types.target_tag_list
 
-        out["TargetTags"] = capo_dlm.types.target_tag_list.serialize_json(
+        out["TargetTags"] = capo_dlm.types.target_tag_list._serialize_json(
             value["target_tags"]
         )
     if "schedules" in value:
         import capo_dlm.types.schedule_list
 
-        out["Schedules"] = capo_dlm.types.schedule_list.serialize_json(
+        out["Schedules"] = capo_dlm.types.schedule_list._serialize_json(
             value["schedules"]
         )
     if "parameters" in value:
         import capo_dlm.types.parameters
 
-        out["Parameters"] = capo_dlm.types.parameters.serialize_json(
+        out["Parameters"] = capo_dlm.types.parameters._serialize_json(
             value["parameters"]
         )
     if "event_source" in value:
         import capo_dlm.types.event_source
 
-        out["EventSource"] = capo_dlm.types.event_source.serialize_json(
+        out["EventSource"] = capo_dlm.types.event_source._serialize_json(
             value["event_source"]
         )
     if "actions" in value:
         import capo_dlm.types.action_list
 
-        out["Actions"] = capo_dlm.types.action_list.serialize_json(value["actions"])
+        out["Actions"] = capo_dlm.types.action_list._serialize_json(value["actions"])
     if "policy_language" in value:
         import capo_dlm.types.policy_language_values
 
-        out["PolicyLanguage"] = capo_dlm.types.policy_language_values.serialize_json(
+        out["PolicyLanguage"] = capo_dlm.types.policy_language_values._serialize_json(
             value["policy_language"]
         )
     if "resource_type" in value:
         import capo_dlm.types.resource_type_values
 
-        out["ResourceType"] = capo_dlm.types.resource_type_values.serialize_json(
+        out["ResourceType"] = capo_dlm.types.resource_type_values._serialize_json(
             value["resource_type"]
         )
     if "create_interval" in value:
@@ -142,7 +144,7 @@ def serialize_json(value: PolicyDetails) -> dict:
         import capo_dlm.types.cross_region_copy_target_list
 
         out["CrossRegionCopyTargets"] = (
-            capo_dlm.types.cross_region_copy_target_list.serialize_json(
+            capo_dlm.types.cross_region_copy_target_list._serialize_json(
                 value["cross_region_copy_targets"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_json(value: PolicyDetails) -> dict:
         import capo_dlm.types.cross_region_copy_configuration
 
         out["CrossRegionCopyConfiguration"] = (
-            capo_dlm.types.cross_region_copy_configuration.serialize_json(
+            capo_dlm.types.cross_region_copy_configuration._serialize_json(
                 value["cross_region_copy_configuration"]
             )
         )
@@ -159,25 +161,25 @@ def serialize_json(value: PolicyDetails) -> dict:
     if "exclusions" in value:
         import capo_dlm.types.exclusions
 
-        out["Exclusions"] = capo_dlm.types.exclusions.serialize_json(
+        out["Exclusions"] = capo_dlm.types.exclusions._serialize_json(
             value["exclusions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PolicyDetails:
+def _deserialize_json(data: dict) -> PolicyDetails:
     out: PolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("PolicyType") is not None:
         import capo_dlm.types.policy_type_values
 
-        out["policy_type"] = capo_dlm.types.policy_type_values.deserialize_json(
+        out["policy_type"] = capo_dlm.types.policy_type_values._deserialize_json(
             data["PolicyType"]
         )
     if data.get("ResourceTypes") is not None:
         import capo_dlm.types.resource_type_values_list
 
         out["resource_types"] = (
-            capo_dlm.types.resource_type_values_list.deserialize_json(
+            capo_dlm.types.resource_type_values_list._deserialize_json(
                 data["ResourceTypes"]
             )
         )
@@ -185,48 +187,50 @@ def deserialize_json(data: dict) -> PolicyDetails:
         import capo_dlm.types.resource_location_list
 
         out["resource_locations"] = (
-            capo_dlm.types.resource_location_list.deserialize_json(
+            capo_dlm.types.resource_location_list._deserialize_json(
                 data["ResourceLocations"]
             )
         )
     if data.get("TargetTags") is not None:
         import capo_dlm.types.target_tag_list
 
-        out["target_tags"] = capo_dlm.types.target_tag_list.deserialize_json(
+        out["target_tags"] = capo_dlm.types.target_tag_list._deserialize_json(
             data["TargetTags"]
         )
     if data.get("Schedules") is not None:
         import capo_dlm.types.schedule_list
 
-        out["schedules"] = capo_dlm.types.schedule_list.deserialize_json(
+        out["schedules"] = capo_dlm.types.schedule_list._deserialize_json(
             data["Schedules"]
         )
     if data.get("Parameters") is not None:
         import capo_dlm.types.parameters
 
-        out["parameters"] = capo_dlm.types.parameters.deserialize_json(
+        out["parameters"] = capo_dlm.types.parameters._deserialize_json(
             data["Parameters"]
         )
     if data.get("EventSource") is not None:
         import capo_dlm.types.event_source
 
-        out["event_source"] = capo_dlm.types.event_source.deserialize_json(
+        out["event_source"] = capo_dlm.types.event_source._deserialize_json(
             data["EventSource"]
         )
     if data.get("Actions") is not None:
         import capo_dlm.types.action_list
 
-        out["actions"] = capo_dlm.types.action_list.deserialize_json(data["Actions"])
+        out["actions"] = capo_dlm.types.action_list._deserialize_json(data["Actions"])
     if data.get("PolicyLanguage") is not None:
         import capo_dlm.types.policy_language_values
 
-        out["policy_language"] = capo_dlm.types.policy_language_values.deserialize_json(
-            data["PolicyLanguage"]
+        out["policy_language"] = (
+            capo_dlm.types.policy_language_values._deserialize_json(
+                data["PolicyLanguage"]
+            )
         )
     if data.get("ResourceType") is not None:
         import capo_dlm.types.resource_type_values
 
-        out["resource_type"] = capo_dlm.types.resource_type_values.deserialize_json(
+        out["resource_type"] = capo_dlm.types.resource_type_values._deserialize_json(
             data["ResourceType"]
         )
     if data.get("CreateInterval") is not None:
@@ -239,7 +243,7 @@ def deserialize_json(data: dict) -> PolicyDetails:
         import capo_dlm.types.cross_region_copy_target_list
 
         out["cross_region_copy_targets"] = (
-            capo_dlm.types.cross_region_copy_target_list.deserialize_json(
+            capo_dlm.types.cross_region_copy_target_list._deserialize_json(
                 data["CrossRegionCopyTargets"]
             )
         )
@@ -247,7 +251,7 @@ def deserialize_json(data: dict) -> PolicyDetails:
         import capo_dlm.types.cross_region_copy_configuration
 
         out["cross_region_copy_configuration"] = (
-            capo_dlm.types.cross_region_copy_configuration.deserialize_json(
+            capo_dlm.types.cross_region_copy_configuration._deserialize_json(
                 data["CrossRegionCopyConfiguration"]
             )
         )
@@ -256,7 +260,7 @@ def deserialize_json(data: dict) -> PolicyDetails:
     if data.get("Exclusions") is not None:
         import capo_dlm.types.exclusions
 
-        out["exclusions"] = capo_dlm.types.exclusions.deserialize_json(
+        out["exclusions"] = capo_dlm.types.exclusions._deserialize_json(
             data["Exclusions"]
         )
     return out

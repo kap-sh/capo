@@ -13,5 +13,5 @@ FuotaTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FuotaTaskStatus:
+def _deserialize_json(data: str) -> FuotaTaskStatus:
     return cast(FuotaTaskStatus, data)

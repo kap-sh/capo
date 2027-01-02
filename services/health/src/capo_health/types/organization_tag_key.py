@@ -20,7 +20,7 @@ class OrganizationTagKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationTagKey:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationTagKey:
     out: OrganizationTagKey = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationTagKey:
     if data.get("status") is not None:
         import capo_health.types.tag_key_status
 
-        out["status"] = capo_health.types.tag_key_status.deserialize_aws_json_1_1(
+        out["status"] = capo_health.types.tag_key_status._deserialize_aws_json_1_1(
             data["status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationTagKey:
+def _deserialize_cbor(data: dict) -> OrganizationTagKey:
     out: OrganizationTagKey = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> OrganizationTagKey:
     if data.get("status") is not None:
         import capo_health.types.tag_key_status
 
-        out["status"] = capo_health.types.tag_key_status.deserialize_cbor(
+        out["status"] = capo_health.types.tag_key_status._deserialize_cbor(
             data["status"]
         )
     return out

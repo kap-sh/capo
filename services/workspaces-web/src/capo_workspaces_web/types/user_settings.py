@@ -65,7 +65,7 @@ class UserSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserSettings:
+def _deserialize_json(data: dict) -> UserSettings:
     out: UserSettings = {}  # type: ignore[typeddict-item]
     if data.get("userSettingsArn") is not None:
         out["user_settings_arn"] = data["userSettingsArn"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> UserSettings:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> UserSettings:
         import capo_workspaces_web.types.cookie_synchronization_configuration
 
         out["cookie_synchronization_configuration"] = (
-            capo_workspaces_web.types.cookie_synchronization_configuration.deserialize_json(
+            capo_workspaces_web.types.cookie_synchronization_configuration._deserialize_json(
                 data["cookieSynchronizationConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> UserSettings:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
+            capo_workspaces_web.types.encryption_context_map._deserialize_json(
                 data["additionalEncryptionContext"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> UserSettings:
         import capo_workspaces_web.types.toolbar_configuration
 
         out["toolbar_configuration"] = (
-            capo_workspaces_web.types.toolbar_configuration.deserialize_json(
+            capo_workspaces_web.types.toolbar_configuration._deserialize_json(
                 data["toolbarConfiguration"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> UserSettings:
         import capo_workspaces_web.types.branding_configuration
 
         out["branding_configuration"] = (
-            capo_workspaces_web.types.branding_configuration.deserialize_json(
+            capo_workspaces_web.types.branding_configuration._deserialize_json(
                 data["brandingConfiguration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> UserSettings:
     return out
 
 
-def redact_sensitive(value: UserSettings) -> dict[str, Any]:
+def _redact_sensitive(value: UserSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cookie_synchronization_configuration" in value:
         out["cookie_synchronization_configuration"] = "*** Sensitive Data Redacted ***"
@@ -144,7 +144,7 @@ def redact_sensitive(value: UserSettings) -> dict[str, Any]:
         import capo_workspaces_web.types.branding_configuration
 
         out["branding_configuration"] = (
-            capo_workspaces_web.types.branding_configuration.redact_sensitive(
+            capo_workspaces_web.types.branding_configuration._redact_sensitive(
                 value["branding_configuration"]
             )
         )

@@ -16,13 +16,13 @@ class MedicalScribeContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeContext) -> dict:
+def _serialize_aws_json_1_1(value: MedicalScribeContext) -> dict:
     out: dict = {}
     if "patient_context" in value:
         import capo_transcribe.types.medical_scribe_patient_context
 
         out["PatientContext"] = (
-            capo_transcribe.types.medical_scribe_patient_context.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_patient_context._serialize_aws_json_1_1(
                 value["patient_context"]
             )
         )
@@ -30,26 +30,26 @@ def serialize_aws_json_1_1(value: MedicalScribeContext) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeContext) -> dict:
+def _serialize_cbor(value: MedicalScribeContext) -> dict:
     out: dict = {}
     if "patient_context" in value:
         import capo_transcribe.types.medical_scribe_patient_context
 
         out["PatientContext"] = (
-            capo_transcribe.types.medical_scribe_patient_context.serialize_cbor(
+            capo_transcribe.types.medical_scribe_patient_context._serialize_cbor(
                 value["patient_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MedicalScribeContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribeContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patient_context" in value:
         import capo_transcribe.types.medical_scribe_patient_context
 
         out["patient_context"] = (
-            capo_transcribe.types.medical_scribe_patient_context.redact_sensitive(
+            capo_transcribe.types.medical_scribe_patient_context._redact_sensitive(
                 value["patient_context"]
             )
         )

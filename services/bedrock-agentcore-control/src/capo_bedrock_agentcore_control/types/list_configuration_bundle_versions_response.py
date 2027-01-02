@@ -16,13 +16,13 @@ class ListConfigurationBundleVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationBundleVersionsResponse:
+def _deserialize_json(data: dict) -> ListConfigurationBundleVersionsResponse:
     out: ListConfigurationBundleVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("versions") is not None:
         import capo_bedrock_agentcore_control.types.configuration_bundle_version_summary_list
 
         out["versions"] = (
-            capo_bedrock_agentcore_control.types.configuration_bundle_version_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.configuration_bundle_version_summary_list._deserialize_json(
                 data["versions"]
             )
         )

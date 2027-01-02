@@ -11,9 +11,9 @@ BaseMapStyleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseMapStyleType) -> str:
+def _serialize_json(value: BaseMapStyleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BaseMapStyleType:
+def _deserialize_json(data: str) -> BaseMapStyleType:
     return cast(BaseMapStyleType, data)

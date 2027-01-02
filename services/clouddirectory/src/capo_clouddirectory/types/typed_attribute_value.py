@@ -50,7 +50,7 @@ TypedAttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedAttributeValue) -> dict:
+def _serialize_json(value: TypedAttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TypedAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: TypedAttributeValue) -> dict:
         import capo_clouddirectory.types.binary_attribute_value
 
         return {
-            "BinaryValue": capo_clouddirectory.types.binary_attribute_value.serialize_json(
+            "BinaryValue": capo_clouddirectory.types.binary_attribute_value._serialize_json(
                 value["BinaryValue"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: TypedAttributeValue) -> dict:
         import capo_clouddirectory.types.datetime_attribute_value
 
         return {
-            "DatetimeValue": capo_clouddirectory.types.datetime_attribute_value.serialize_json(
+            "DatetimeValue": capo_clouddirectory.types.datetime_attribute_value._serialize_json(
                 value["DatetimeValue"]
             )
         }
@@ -81,14 +81,14 @@ def serialize_json(value: TypedAttributeValue) -> dict:
         raise SerializationError("TypedAttributeValue: no variant present")
 
 
-def deserialize_json(data: dict) -> TypedAttributeValue:
+def _deserialize_json(data: dict) -> TypedAttributeValue:
     if data.get("StringValue") is not None:
         return {"StringValue": data["StringValue"]}
     elif data.get("BinaryValue") is not None:
         import capo_clouddirectory.types.binary_attribute_value
 
         return {
-            "BinaryValue": capo_clouddirectory.types.binary_attribute_value.deserialize_json(
+            "BinaryValue": capo_clouddirectory.types.binary_attribute_value._deserialize_json(
                 data["BinaryValue"]
             )
         }
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> TypedAttributeValue:
         import capo_clouddirectory.types.datetime_attribute_value
 
         return {
-            "DatetimeValue": capo_clouddirectory.types.datetime_attribute_value.deserialize_json(
+            "DatetimeValue": capo_clouddirectory.types.datetime_attribute_value._deserialize_json(
                 data["DatetimeValue"]
             )
         }

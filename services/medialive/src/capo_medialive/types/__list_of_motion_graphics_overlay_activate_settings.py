@@ -11,20 +11,20 @@ __listOfMotionGraphicsOverlayActivateSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMotionGraphicsOverlayActivateSettings) -> list:
+def _serialize_json(value: __listOfMotionGraphicsOverlayActivateSettings) -> list:
     import capo_medialive.types.motion_graphics_overlay_activate_settings
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.motion_graphics_overlay_activate_settings.serialize_json(
+            capo_medialive.types.motion_graphics_overlay_activate_settings._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfMotionGraphicsOverlayActivateSettings:
+def _deserialize_json(data: list) -> __listOfMotionGraphicsOverlayActivateSettings:
     import capo_medialive.types.motion_graphics_overlay_activate_settings
 
     out: __listOfMotionGraphicsOverlayActivateSettings = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __listOfMotionGraphicsOverlayActivateSetting
         if item is None:
             continue
         out.append(
-            capo_medialive.types.motion_graphics_overlay_activate_settings.deserialize_json(
+            capo_medialive.types.motion_graphics_overlay_activate_settings._deserialize_json(
                 item
             )
         )

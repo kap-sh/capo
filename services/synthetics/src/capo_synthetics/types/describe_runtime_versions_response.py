@@ -19,13 +19,13 @@ class DescribeRuntimeVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRuntimeVersionsResponse:
+def _deserialize_json(data: dict) -> DescribeRuntimeVersionsResponse:
     out: DescribeRuntimeVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeVersions") is not None:
         import capo_synthetics.types.runtime_version_list
 
         out["runtime_versions"] = (
-            capo_synthetics.types.runtime_version_list.deserialize_json(
+            capo_synthetics.types.runtime_version_list._deserialize_json(
                 data["RuntimeVersions"]
             )
         )

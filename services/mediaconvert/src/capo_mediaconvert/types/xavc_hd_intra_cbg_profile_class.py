@@ -11,9 +11,9 @@ XavcHdIntraCbgProfileClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcHdIntraCbgProfileClass) -> str:
+def _serialize_json(value: XavcHdIntraCbgProfileClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcHdIntraCbgProfileClass:
+def _deserialize_json(data: str) -> XavcHdIntraCbgProfileClass:
     return cast(XavcHdIntraCbgProfileClass, data)

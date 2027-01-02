@@ -17,7 +17,7 @@ class DeleteAccountSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccountSubscriptionResponse:
+def _deserialize_json(data: dict) -> DeleteAccountSubscriptionResponse:
     out: DeleteAccountSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

@@ -22,7 +22,7 @@ class AutomatedReasoningPolicyAtomicStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAtomicStatement:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAtomicStatement:
     out: AutomatedReasoningPolicyAtomicStatement = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAtomicStatement:
         import capo_bedrock.types.automated_reasoning_policy_statement_location
 
         out["location"] = (
-            capo_bedrock.types.automated_reasoning_policy_statement_location.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_statement_location._deserialize_json(
                 data["location"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAtomicStatement:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAtomicStatement) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAtomicStatement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

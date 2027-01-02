@@ -21,7 +21,7 @@ class DescribeLifecycleHooksType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeLifecycleHooksType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,6 +32,6 @@ def serialize_query(
     if "lifecycle_hook_names" in value:
         import capo_auto_scaling.types.lifecycle_hook_names
 
-        capo_auto_scaling.types.lifecycle_hook_names.serialize_query(
+        capo_auto_scaling.types.lifecycle_hook_names._serialize_query(
             value["lifecycle_hook_names"], pairs, f"{key_prefix}LifecycleHookNames"
         )

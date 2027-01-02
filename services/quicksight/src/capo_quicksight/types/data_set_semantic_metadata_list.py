@@ -11,18 +11,18 @@ DataSetSemanticMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSemanticMetadataList) -> list:
+def _serialize_json(value: DataSetSemanticMetadataList) -> list:
     import capo_quicksight.types.data_set_semantic_metadata
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.data_set_semantic_metadata.serialize_json(item)
+            capo_quicksight.types.data_set_semantic_metadata._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DataSetSemanticMetadataList:
+def _deserialize_json(data: list) -> DataSetSemanticMetadataList:
     import capo_quicksight.types.data_set_semantic_metadata
 
     out: DataSetSemanticMetadataList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> DataSetSemanticMetadataList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.data_set_semantic_metadata.deserialize_json(item)
+            capo_quicksight.types.data_set_semantic_metadata._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: DataSetSemanticMetadataList) -> list[Any]:
+def _redact_sensitive(value: DataSetSemanticMetadataList) -> list[Any]:
     import capo_quicksight.types.data_set_semantic_metadata
 
     return [
-        capo_quicksight.types.data_set_semantic_metadata.redact_sensitive(item)
+        capo_quicksight.types.data_set_semantic_metadata._redact_sensitive(item)
         for item in value
     ]

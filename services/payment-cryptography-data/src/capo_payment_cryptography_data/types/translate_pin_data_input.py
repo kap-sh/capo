@@ -57,21 +57,21 @@ class TranslatePinDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslatePinDataInput) -> dict:
+def _serialize_json(value: TranslatePinDataInput) -> dict:
     out: dict = {}
     out["IncomingKeyIdentifier"] = value["incoming_key_identifier"]
     out["OutgoingKeyIdentifier"] = value["outgoing_key_identifier"]
     import capo_payment_cryptography_data.types.translation_iso_formats
 
     out["IncomingTranslationAttributes"] = (
-        capo_payment_cryptography_data.types.translation_iso_formats.serialize_json(
+        capo_payment_cryptography_data.types.translation_iso_formats._serialize_json(
             value["incoming_translation_attributes"]
         )
     )
     import capo_payment_cryptography_data.types.translation_iso_formats
 
     out["OutgoingTranslationAttributes"] = (
-        capo_payment_cryptography_data.types.translation_iso_formats.serialize_json(
+        capo_payment_cryptography_data.types.translation_iso_formats._serialize_json(
             value["outgoing_translation_attributes"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.dukpt_derivation_attributes
 
         out["IncomingDukptAttributes"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_attributes.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_derivation_attributes._serialize_json(
                 value["incoming_dukpt_attributes"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.dukpt_derivation_attributes
 
         out["OutgoingDukptAttributes"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_attributes.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_derivation_attributes._serialize_json(
                 value["outgoing_dukpt_attributes"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["IncomingWrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["incoming_wrapped_key"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["OutgoingWrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["outgoing_wrapped_key"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.as2805_pek_derivation_attributes
 
         out["IncomingAs2805Attributes"] = (
-            capo_payment_cryptography_data.types.as2805_pek_derivation_attributes.serialize_json(
+            capo_payment_cryptography_data.types.as2805_pek_derivation_attributes._serialize_json(
                 value["incoming_as2805_attributes"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes
 
         out["IncomingZkaAttributes"] = (
-            capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes.serialize_json(
+            capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes._serialize_json(
                 value["incoming_zka_attributes"]
             )
         )
@@ -128,20 +128,20 @@ def serialize_json(value: TranslatePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes
 
         out["OutgoingZkaAttributes"] = (
-            capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes.serialize_json(
+            capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes._serialize_json(
                 value["outgoing_zka_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "incoming_translation_attributes" in value:
         import capo_payment_cryptography_data.types.translation_iso_formats
 
         out["incoming_translation_attributes"] = (
-            capo_payment_cryptography_data.types.translation_iso_formats.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_iso_formats._redact_sensitive(
                 value["incoming_translation_attributes"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.translation_iso_formats
 
         out["outgoing_translation_attributes"] = (
-            capo_payment_cryptography_data.types.translation_iso_formats.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_iso_formats._redact_sensitive(
                 value["outgoing_translation_attributes"]
             )
         )
@@ -159,7 +159,7 @@ def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["incoming_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["incoming_wrapped_key"]
             )
         )
@@ -167,7 +167,7 @@ def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["outgoing_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["outgoing_wrapped_key"]
             )
         )
@@ -175,7 +175,7 @@ def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes
 
         out["incoming_zka_attributes"] = (
-            capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.incoming_zka_pek_derivation_attributes._redact_sensitive(
                 value["incoming_zka_attributes"]
             )
         )
@@ -183,7 +183,7 @@ def redact_sensitive(value: TranslatePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes
 
         out["outgoing_zka_attributes"] = (
-            capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.outgoing_zka_pek_derivation_attributes._redact_sensitive(
                 value["outgoing_zka_attributes"]
             )
         )

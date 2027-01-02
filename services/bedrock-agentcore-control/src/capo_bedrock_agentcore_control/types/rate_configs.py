@@ -11,18 +11,18 @@ RateConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateConfigs) -> list:
+def _serialize_json(value: RateConfigs) -> list:
     import capo_bedrock_agentcore_control.types.rate_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.rate_config.serialize_json(item)
+            capo_bedrock_agentcore_control.types.rate_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RateConfigs:
+def _deserialize_json(data: list) -> RateConfigs:
     import capo_bedrock_agentcore_control.types.rate_config
 
     out: RateConfigs = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RateConfigs:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.rate_config.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.rate_config._deserialize_json(item)
         )
     return out

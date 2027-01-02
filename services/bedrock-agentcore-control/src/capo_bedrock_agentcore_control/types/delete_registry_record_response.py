@@ -8,6 +8,6 @@ class DeleteRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRegistryRecordResponse:
+def _deserialize_json(data: dict) -> DeleteRegistryRecordResponse:
     out: DeleteRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     return out

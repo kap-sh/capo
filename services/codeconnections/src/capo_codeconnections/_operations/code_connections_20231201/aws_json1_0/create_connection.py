@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInputException":
-            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnsupportedProviderTypeException":
-            raise capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.create_connection_output.CreateConnectionOutput:
     out: capo_codeconnections.types.create_connection_output.CreateConnectionOutput = (
-        capo_codeconnections.types.create_connection_output.deserialize_aws_json_1_0(
+        capo_codeconnections.types.create_connection_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.create_connection_output.CreateConnectionOutput:
     out: capo_codeconnections.types.create_connection_output.CreateConnectionOutput = (
-        capo_codeconnections.types.create_connection_output.deserialize_aws_json_1_0(
+        capo_codeconnections.types.create_connection_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeConnections_20231201.CreateConnection"
     body: bytes | None = json.dumps(
-        capo_codeconnections.types.create_connection_input.serialize_aws_json_1_0(
+        capo_codeconnections.types.create_connection_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

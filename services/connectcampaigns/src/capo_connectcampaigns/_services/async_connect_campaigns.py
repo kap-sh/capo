@@ -166,7 +166,7 @@ class AsyncConnectCampaignsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectCampaignsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -241,7 +241,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCampaign")
         )
         input_: capo_connectcampaigns.types.create_campaign_request.CreateCampaignRequest = {
@@ -290,7 +290,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_connectcampaigns.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -336,7 +336,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectInstanceConfig")
         )
         input_: capo_connectcampaigns.types.delete_connect_instance_config_request.DeleteConnectInstanceConfigRequest = {
@@ -381,7 +381,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceOnboardingJob")
         )
         input_: capo_connectcampaigns.types.delete_instance_onboarding_job_request.DeleteInstanceOnboardingJobRequest = {
@@ -427,7 +427,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCampaign")
         )
         input_: capo_connectcampaigns.types.describe_campaign_request.DescribeCampaignRequest = {
@@ -474,7 +474,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignState")
         )
         input_: capo_connectcampaigns.types.get_campaign_state_request.GetCampaignStateRequest = {
@@ -520,7 +520,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignStateBatch")
         )
         input_: capo_connectcampaigns.types.get_campaign_state_batch_request.GetCampaignStateBatchRequest = {
@@ -566,7 +566,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectInstanceConfig")
         )
         input_: capo_connectcampaigns.types.get_connect_instance_config_request.GetConnectInstanceConfigRequest = {
@@ -612,7 +612,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceOnboardingJobStatus")
         )
         input_: capo_connectcampaigns.types.get_instance_onboarding_job_status_request.GetInstanceOnboardingJobStatusRequest = {
@@ -663,7 +663,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_connectcampaigns.types.list_campaigns_request.ListCampaignsRequest = {}
@@ -742,7 +742,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_connectcampaigns.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -789,7 +789,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PauseCampaign")
         )
         input_: capo_connectcampaigns.types.pause_campaign_request.PauseCampaignRequest = {
@@ -844,11 +844,11 @@ class AsyncConnectCampaignsClient:
         ) -> dict[str, Any]:
             import capo_connectcampaigns.types.put_dial_request_batch_request
 
-            return capo_connectcampaigns.types.put_dial_request_batch_request.redact_sensitive(
+            return capo_connectcampaigns.types.put_dial_request_batch_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutDialRequestBatch", redact_input=_redact_input),
         )
@@ -897,7 +897,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeCampaign")
         )
         input_: capo_connectcampaigns.types.resume_campaign_request.ResumeCampaignRequest = {
@@ -944,7 +944,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCampaign")
         )
         input_: capo_connectcampaigns.types.start_campaign_request.StartCampaignRequest = {
@@ -993,7 +993,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInstanceOnboardingJob")
         )
         input_: capo_connectcampaigns.types.start_instance_onboarding_job_request.StartInstanceOnboardingJobRequest = {
@@ -1041,7 +1041,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCampaign")
         )
         input_: capo_connectcampaigns.types.stop_campaign_request.StopCampaignRequest = {
@@ -1087,7 +1087,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_connectcampaigns.types.tag_resource_request.TagResourceRequest = {
@@ -1134,7 +1134,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_connectcampaigns.types.untag_resource_request.UntagResourceRequest = {
@@ -1181,7 +1181,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignDialerConfig")
         )
         input_: capo_connectcampaigns.types.update_campaign_dialer_config_request.UpdateCampaignDialerConfigRequest = {
@@ -1228,7 +1228,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignName")
         )
         input_: capo_connectcampaigns.types.update_campaign_name_request.UpdateCampaignNameRequest = {
@@ -1284,7 +1284,7 @@ class AsyncConnectCampaignsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaignOutboundCallConfig")
         )
         input_: capo_connectcampaigns.types.update_campaign_outbound_call_config_request.UpdateCampaignOutboundCallConfigRequest = {

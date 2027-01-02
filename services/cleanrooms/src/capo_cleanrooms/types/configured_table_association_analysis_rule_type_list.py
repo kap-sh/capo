@@ -11,7 +11,7 @@ ConfiguredTableAssociationAnalysisRuleTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfiguredTableAssociationAnalysisRuleTypeList:
+def _deserialize_json(data: list) -> ConfiguredTableAssociationAnalysisRuleTypeList:
     import capo_cleanrooms.types.configured_table_association_analysis_rule_type
 
     out: ConfiguredTableAssociationAnalysisRuleTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfiguredTableAssociationAnalysisRuleTypeLi
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.configured_table_association_analysis_rule_type.deserialize_json(
+            capo_cleanrooms.types.configured_table_association_analysis_rule_type._deserialize_json(
                 item
             )
         )

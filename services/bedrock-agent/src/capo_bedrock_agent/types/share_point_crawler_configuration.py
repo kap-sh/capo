@@ -16,39 +16,39 @@ class SharePointCrawlerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointCrawlerConfiguration) -> dict:
+def _serialize_json(value: SharePointCrawlerConfiguration) -> dict:
     out: dict = {}
     if "filter_configuration" in value:
         import capo_bedrock_agent.types.crawl_filter_configuration
 
         out["filterConfiguration"] = (
-            capo_bedrock_agent.types.crawl_filter_configuration.serialize_json(
+            capo_bedrock_agent.types.crawl_filter_configuration._serialize_json(
                 value["filter_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SharePointCrawlerConfiguration:
+def _deserialize_json(data: dict) -> SharePointCrawlerConfiguration:
     out: SharePointCrawlerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("filterConfiguration") is not None:
         import capo_bedrock_agent.types.crawl_filter_configuration
 
         out["filter_configuration"] = (
-            capo_bedrock_agent.types.crawl_filter_configuration.deserialize_json(
+            capo_bedrock_agent.types.crawl_filter_configuration._deserialize_json(
                 data["filterConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SharePointCrawlerConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SharePointCrawlerConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_configuration" in value:
         import capo_bedrock_agent.types.crawl_filter_configuration
 
         out["filter_configuration"] = (
-            capo_bedrock_agent.types.crawl_filter_configuration.redact_sensitive(
+            capo_bedrock_agent.types.crawl_filter_configuration._redact_sensitive(
                 value["filter_configuration"]
             )
         )

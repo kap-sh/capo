@@ -16,7 +16,7 @@ class CreateAppInstanceAdminRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppInstanceAdminRequest) -> dict:
+def _serialize_json(value: CreateAppInstanceAdminRequest) -> dict:
     out: dict = {}
     out["AppInstanceAdminArn"] = value["app_instance_admin_arn"]
     return out

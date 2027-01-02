@@ -46,27 +46,29 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Evidence:
+def _deserialize_cbor(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["startedAt"]
             )
         )
     if data.get("endedAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
-        out["ended_at"] = capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-            data["endedAt"]
+        out["ended_at"] = (
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
+                data["endedAt"]
+            )
         )
     if data.get("measurement") is not None:
         import capo_cloudwatchomni.types.evidence_measurement
 
         out["measurement"] = (
-            capo_cloudwatchomni.types.evidence_measurement.deserialize_cbor(
+            capo_cloudwatchomni.types.evidence_measurement._deserialize_cbor(
                 data["measurement"]
             )
         )
@@ -80,7 +82,7 @@ def deserialize_cbor(data: dict) -> Evidence:
         import capo_cloudwatchomni.types.top_contributor_list
 
         out["top_contributors"] = (
-            capo_cloudwatchomni.types.top_contributor_list.deserialize_cbor(
+            capo_cloudwatchomni.types.top_contributor_list._deserialize_cbor(
                 data["topContributors"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_cbor(data: dict) -> Evidence:
         import capo_cloudwatchomni.types.telemetry_sample_list
 
         out["telemetry_samples"] = (
-            capo_cloudwatchomni.types.telemetry_sample_list.deserialize_cbor(
+            capo_cloudwatchomni.types.telemetry_sample_list._deserialize_cbor(
                 data["telemetrySamples"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_cbor(data: dict) -> Evidence:
         import capo_cloudwatchomni.types.evidence_details
 
         out["signal_details"] = (
-            capo_cloudwatchomni.types.evidence_details.deserialize_cbor(
+            capo_cloudwatchomni.types.evidence_details._deserialize_cbor(
                 data["signalDetails"]
             )
         )

@@ -22,7 +22,7 @@ class StepFunctionsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepFunctionsAction) -> dict:
+def _serialize_json(value: StepFunctionsAction) -> dict:
     out: dict = {}
     if "execution_name_prefix" in value:
         out["executionNamePrefix"] = value["execution_name_prefix"]
@@ -31,7 +31,7 @@ def serialize_json(value: StepFunctionsAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StepFunctionsAction:
+def _deserialize_json(data: dict) -> StepFunctionsAction:
     out: StepFunctionsAction = {}  # type: ignore[typeddict-item]
     if data.get("executionNamePrefix") is not None:
         out["execution_name_prefix"] = data["executionNamePrefix"]

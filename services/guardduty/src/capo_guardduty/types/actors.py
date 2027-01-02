@@ -9,12 +9,12 @@ Actors: TypeAlias = list["capo_guardduty.types.actor.Actor"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Actors:
+def _deserialize_json(data: list) -> Actors:
     import capo_guardduty.types.actor
 
     out: Actors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.actor.deserialize_json(item))
+        out.append(capo_guardduty.types.actor._deserialize_json(item))
     return out

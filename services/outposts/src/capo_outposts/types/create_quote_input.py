@@ -40,21 +40,23 @@ class CreateQuoteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuoteInput) -> dict:
+def _serialize_json(value: CreateQuoteInput) -> dict:
     out: dict = {}
     if "outpost_identifier" in value:
         out["OutpostIdentifier"] = value["outpost_identifier"]
     out["CountryCode"] = value["country_code"]
     import capo_outposts.types.quote_capacity_list
 
-    out["RequestedCapacities"] = capo_outposts.types.quote_capacity_list.serialize_json(
-        value["requested_capacities"]
+    out["RequestedCapacities"] = (
+        capo_outposts.types.quote_capacity_list._serialize_json(
+            value["requested_capacities"]
+        )
     )
     if "requested_constraints" in value:
         import capo_outposts.types.quote_constraint_list
 
         out["RequestedConstraints"] = (
-            capo_outposts.types.quote_constraint_list.serialize_json(
+            capo_outposts.types.quote_constraint_list._serialize_json(
                 value["requested_constraints"]
             )
         )
@@ -62,7 +64,7 @@ def serialize_json(value: CreateQuoteInput) -> dict:
         import capo_outposts.types.payment_option_list
 
         out["RequestedPaymentOptions"] = (
-            capo_outposts.types.payment_option_list.serialize_json(
+            capo_outposts.types.payment_option_list._serialize_json(
                 value["requested_payment_options"]
             )
         )
@@ -70,7 +72,7 @@ def serialize_json(value: CreateQuoteInput) -> dict:
         import capo_outposts.types.payment_term_list
 
         out["RequestedPaymentTerms"] = (
-            capo_outposts.types.payment_term_list.serialize_json(
+            capo_outposts.types.payment_term_list._serialize_json(
                 value["requested_payment_terms"]
             )
         )
@@ -79,7 +81,7 @@ def serialize_json(value: CreateQuoteInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateQuoteInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateQuoteInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

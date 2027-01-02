@@ -22,7 +22,7 @@ class DeleteSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSchemaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSchemaResponse:
     out: DeleteSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSchemaResponse:
     if data.get("Status") is not None:
         import capo_glue.types.schema_status
 
-        out["status"] = capo_glue.types.schema_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.schema_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

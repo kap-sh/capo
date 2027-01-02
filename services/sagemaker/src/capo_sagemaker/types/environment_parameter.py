@@ -18,7 +18,7 @@ class EnvironmentParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentParameter:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentParameter:
     out: EnvironmentParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

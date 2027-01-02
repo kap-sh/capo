@@ -35,7 +35,7 @@ class CreateNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotebookInput) -> dict:
+def _serialize_json(value: CreateNotebookInput) -> dict:
     out: dict = {}
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     out["name"] = value["name"]
@@ -44,15 +44,17 @@ def serialize_json(value: CreateNotebookInput) -> dict:
     if "type" in value:
         import capo_datazone.types.notebook_type
 
-        out["type"] = capo_datazone.types.notebook_type.serialize_json(value["type"])
+        out["type"] = capo_datazone.types.notebook_type._serialize_json(value["type"])
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.serialize_json(value["metadata"])
+        out["metadata"] = capo_datazone.types.metadata._serialize_json(
+            value["metadata"]
+        )
     if "parameters" in value:
         import capo_datazone.types.parameters
 
-        out["parameters"] = capo_datazone.types.parameters.serialize_json(
+        out["parameters"] = capo_datazone.types.parameters._serialize_json(
             value["parameters"]
         )
     if "client_token" in value:
@@ -60,7 +62,7 @@ def serialize_json(value: CreateNotebookInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateNotebookInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNotebookInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -69,7 +71,7 @@ def redact_sensitive(value: CreateNotebookInput) -> dict[str, Any]:
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.redact_sensitive(
+        out["metadata"] = capo_datazone.types.metadata._redact_sensitive(
             value["metadata"]
         )
     if "parameters" in value:

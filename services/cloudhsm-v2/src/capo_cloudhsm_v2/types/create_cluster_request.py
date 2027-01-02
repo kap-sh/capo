@@ -34,13 +34,13 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "backup_retention_policy" in value:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["BackupRetentionPolicy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.serialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_retention_policy._serialize_aws_json_1_1(
                 value["backup_retention_policy"]
             )
         )
@@ -49,38 +49,40 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         out["SourceBackupId"] = value["source_backup_id"]
     import capo_cloudhsm_v2.types.subnet_ids
 
-    out["SubnetIds"] = capo_cloudhsm_v2.types.subnet_ids.serialize_aws_json_1_1(
+    out["SubnetIds"] = capo_cloudhsm_v2.types.subnet_ids._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     if "network_type" in value:
         import capo_cloudhsm_v2.types.network_type
 
-        out["NetworkType"] = capo_cloudhsm_v2.types.network_type.serialize_aws_json_1_1(
-            value["network_type"]
+        out["NetworkType"] = (
+            capo_cloudhsm_v2.types.network_type._serialize_aws_json_1_1(
+                value["network_type"]
+            )
         )
     if "tag_list" in value:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_aws_json_1_1(
+        out["TagList"] = capo_cloudhsm_v2.types.tag_list._serialize_aws_json_1_1(
             value["tag_list"]
         )
     if "mode" in value:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateClusterRequest) -> dict:
+def _serialize_cbor(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "backup_retention_policy" in value:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["BackupRetentionPolicy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.serialize_cbor(
+            capo_cloudhsm_v2.types.backup_retention_policy._serialize_cbor(
                 value["backup_retention_policy"]
             )
         )
@@ -89,23 +91,23 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
         out["SourceBackupId"] = value["source_backup_id"]
     import capo_cloudhsm_v2.types.subnet_ids
 
-    out["SubnetIds"] = capo_cloudhsm_v2.types.subnet_ids.serialize_cbor(
+    out["SubnetIds"] = capo_cloudhsm_v2.types.subnet_ids._serialize_cbor(
         value["subnet_ids"]
     )
     if "network_type" in value:
         import capo_cloudhsm_v2.types.network_type
 
-        out["NetworkType"] = capo_cloudhsm_v2.types.network_type.serialize_cbor(
+        out["NetworkType"] = capo_cloudhsm_v2.types.network_type._serialize_cbor(
             value["network_type"]
         )
     if "tag_list" in value:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_cbor(
+        out["TagList"] = capo_cloudhsm_v2.types.tag_list._serialize_cbor(
             value["tag_list"]
         )
     if "mode" in value:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode.serialize_cbor(value["mode"])
+        out["Mode"] = capo_cloudhsm_v2.types.cluster_mode._serialize_cbor(value["mode"])
     return out

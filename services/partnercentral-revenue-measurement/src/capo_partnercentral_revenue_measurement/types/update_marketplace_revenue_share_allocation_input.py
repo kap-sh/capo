@@ -42,12 +42,12 @@ class UpdateMarketplaceRevenueShareAllocationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateMarketplaceRevenueShareAllocationInput) -> dict:
+def _serialize_cbor(value: UpdateMarketplaceRevenueShareAllocationInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -67,7 +67,7 @@ def serialize_cbor(value: UpdateMarketplaceRevenueShareAllocationInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["Status"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._serialize_cbor(
                 value["status"]
             )
         )

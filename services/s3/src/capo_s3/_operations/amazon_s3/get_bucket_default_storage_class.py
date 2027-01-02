@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_default_storage_class_output.GetBucketDefaultStorageClassOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["default_storage_class_configuration"] = (
-            capo_s3.types.default_storage_class_configuration.deserialize_xml(
+            capo_s3.types.default_storage_class_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_default_storage_class_output.GetBucketDefaultStorageClassOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["default_storage_class_configuration"] = (
-            capo_s3.types.default_storage_class_configuration.deserialize_xml(
+            capo_s3.types.default_storage_class_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )

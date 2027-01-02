@@ -24,7 +24,7 @@ class SavingsPlansAmortizedCommitment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansAmortizedCommitment:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansAmortizedCommitment:
     out: SavingsPlansAmortizedCommitment = {}  # type: ignore[typeddict-item]
     if data.get("AmortizedRecurringCommitment") is not None:
         out["amortized_recurring_commitment"] = data["AmortizedRecurringCommitment"]

@@ -33,7 +33,7 @@ class UpdateCustomLineItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomLineItemInput) -> dict:
+def _serialize_json(value: UpdateCustomLineItemInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "name" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateCustomLineItemInput) -> dict:
         import capo_billingconductor.types.update_custom_line_item_charge_details
 
         out["ChargeDetails"] = (
-            capo_billingconductor.types.update_custom_line_item_charge_details.serialize_json(
+            capo_billingconductor.types.update_custom_line_item_charge_details._serialize_json(
                 value["charge_details"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: UpdateCustomLineItemInput) -> dict:
         import capo_billingconductor.types.custom_line_item_billing_period_range
 
         out["BillingPeriodRange"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.serialize_json(
+            capo_billingconductor.types.custom_line_item_billing_period_range._serialize_json(
                 value["billing_period_range"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateCustomLineItemInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCustomLineItemInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

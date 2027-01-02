@@ -9,10 +9,10 @@ AnalyticsModes: TypeAlias = list["capo_connect.types.analytics_mode.AnalyticsMod
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsModes) -> list:
+def _serialize_json(value: AnalyticsModes) -> list:
     import capo_connect.types.analytics_mode
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.analytics_mode.serialize_json(item))
+        out.append(capo_connect.types.analytics_mode._serialize_json(item))
     return out

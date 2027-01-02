@@ -384,7 +384,7 @@ class AsyncWorkMailClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWorkMailClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -461,7 +461,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDelegateToResource")
         )
         input_: capo_workmail.types.associate_delegate_to_resource_request.AssociateDelegateToResourceRequest = {
@@ -520,7 +520,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMemberToGroup")
         )
         input_: capo_workmail.types.associate_member_to_group_request.AssociateMemberToGroupRequest = {
@@ -573,7 +573,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeImpersonationRole")
         )
         input_: capo_workmail.types.assume_impersonation_role_request.AssumeImpersonationRoleRequest = {
@@ -629,7 +629,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMailboxExportJob")
         )
         input_: capo_workmail.types.cancel_mailbox_export_job_request.CancelMailboxExportJobRequest = {
@@ -691,7 +691,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_workmail.types.create_alias_request.CreateAliasRequest = {
@@ -762,11 +762,11 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.create_availability_configuration_request
 
-            return capo_workmail.types.create_availability_configuration_request.redact_sensitive(
+            return capo_workmail.types.create_availability_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAvailabilityConfiguration", redact_input=_redact_input
@@ -836,7 +836,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_workmail.types.create_group_request.CreateGroupRequest = {
@@ -891,7 +891,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdentityCenterApplication")
         )
         input_: capo_workmail.types.create_identity_center_application_request.CreateIdentityCenterApplicationRequest = {
@@ -960,7 +960,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImpersonationRole")
         )
         input_: capo_workmail.types.create_impersonation_role_request.CreateImpersonationRoleRequest = {
@@ -1061,7 +1061,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMobileDeviceAccessRule")
         )
         input_: capo_workmail.types.create_mobile_device_access_rule_request.CreateMobileDeviceAccessRuleRequest = {
@@ -1146,7 +1146,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOrganization")
         )
         input_: capo_workmail.types.create_organization_request.CreateOrganizationRequest = {
@@ -1227,9 +1227,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.create_resource_request
 
-            return capo_workmail.types.create_resource_request.redact_sensitive(input_)
+            return capo_workmail.types.create_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateResource", redact_input=_redact_input),
         )
@@ -1315,9 +1315,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.create_user_request
 
-            return capo_workmail.types.create_user_request.redact_sensitive(input_)
+            return capo_workmail.types.create_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_workmail.types.create_user_request.CreateUserRequest = {
@@ -1380,7 +1380,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessControlRule")
         )
         input_: capo_workmail.types.delete_access_control_rule_request.DeleteAccessControlRuleRequest = {
@@ -1435,7 +1435,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_workmail.types.delete_alias_request.DeleteAliasRequest = {
@@ -1486,7 +1486,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAvailabilityConfiguration")
         )
         input_: capo_workmail.types.delete_availability_configuration_request.DeleteAvailabilityConfigurationRequest = {
@@ -1535,7 +1535,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailMonitoringConfiguration")
         )
         input_: capo_workmail.types.delete_email_monitoring_configuration_request.DeleteEmailMonitoringConfigurationRequest = {
@@ -1589,7 +1589,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_workmail.types.delete_group_request.DeleteGroupRequest = {
@@ -1637,7 +1637,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityCenterApplication")
         )
         input_: capo_workmail.types.delete_identity_center_application_request.DeleteIdentityCenterApplicationRequest = {
@@ -1685,7 +1685,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityProviderConfiguration")
         )
         input_: capo_workmail.types.delete_identity_provider_configuration_request.DeleteIdentityProviderConfigurationRequest = {
@@ -1735,7 +1735,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImpersonationRole")
         )
         input_: capo_workmail.types.delete_impersonation_role_request.DeleteImpersonationRoleRequest = {
@@ -1790,7 +1790,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMailboxPermissions")
         )
         input_: capo_workmail.types.delete_mailbox_permissions_request.DeleteMailboxPermissionsRequest = {
@@ -1845,7 +1845,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMobileDeviceAccessOverride")
         )
         input_: capo_workmail.types.delete_mobile_device_access_override_request.DeleteMobileDeviceAccessOverrideRequest = {
@@ -1897,7 +1897,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMobileDeviceAccessRule")
         )
         input_: capo_workmail.types.delete_mobile_device_access_rule_request.DeleteMobileDeviceAccessRuleRequest = {
@@ -1958,7 +1958,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganization")
         )
         input_: capo_workmail.types.delete_organization_request.DeleteOrganizationRequest = {
@@ -2018,7 +2018,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePersonalAccessToken")
         )
         input_: capo_workmail.types.delete_personal_access_token_request.DeletePersonalAccessTokenRequest = {
@@ -2071,7 +2071,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResource")
         )
         input_: capo_workmail.types.delete_resource_request.DeleteResourceRequest = {
@@ -2122,7 +2122,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRetentionPolicy")
         )
         input_: capo_workmail.types.delete_retention_policy_request.DeleteRetentionPolicyRequest = {
@@ -2177,7 +2177,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_workmail.types.delete_user_request.DeleteUserRequest = {
@@ -2230,7 +2230,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterFromWorkMail")
         )
         input_: capo_workmail.types.deregister_from_work_mail_request.DeregisterFromWorkMailRequest = {
@@ -2283,7 +2283,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterMailDomain")
         )
         input_: capo_workmail.types.deregister_mail_domain_request.DeregisterMailDomainRequest = {
@@ -2333,7 +2333,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEmailMonitoringConfiguration")
         )
         input_: capo_workmail.types.describe_email_monitoring_configuration_request.DescribeEmailMonitoringConfigurationRequest = {
@@ -2384,7 +2384,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntity")
         )
         input_: capo_workmail.types.describe_entity_request.DescribeEntityRequest = {
@@ -2436,7 +2436,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGroup")
         )
         input_: capo_workmail.types.describe_group_request.DescribeGroupRequest = {
@@ -2486,7 +2486,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityProviderConfiguration")
         )
         input_: capo_workmail.types.describe_identity_provider_configuration_request.DescribeIdentityProviderConfigurationRequest = {
@@ -2533,7 +2533,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInboundDmarcSettings")
         )
         input_: capo_workmail.types.describe_inbound_dmarc_settings_request.DescribeInboundDmarcSettingsRequest = {
@@ -2584,7 +2584,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMailboxExportJob")
         )
         input_: capo_workmail.types.describe_mailbox_export_job_request.DescribeMailboxExportJobRequest = {
@@ -2632,7 +2632,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganization")
         )
         input_: capo_workmail.types.describe_organization_request.DescribeOrganizationRequest = {
@@ -2689,11 +2689,11 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.describe_resource_response
 
-            return capo_workmail.types.describe_resource_response.redact_sensitive(
+            return capo_workmail.types.describe_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeResource", redact_output=_redact_output),
         )
@@ -2753,9 +2753,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.describe_user_response
 
-            return capo_workmail.types.describe_user_response.redact_sensitive(output)
+            return capo_workmail.types.describe_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -2812,7 +2812,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDelegateFromResource")
         )
         input_: capo_workmail.types.disassociate_delegate_from_resource_request.DisassociateDelegateFromResourceRequest = {
@@ -2871,7 +2871,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromGroup")
         )
         input_: capo_workmail.types.disassociate_member_from_group_request.DisassociateMemberFromGroupRequest = {
@@ -2935,7 +2935,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessControlEffect")
         )
         input_: capo_workmail.types.get_access_control_effect_request.GetAccessControlEffectRequest = {
@@ -2990,7 +2990,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultRetentionPolicy")
         )
         input_: capo_workmail.types.get_default_retention_policy_request.GetDefaultRetentionPolicyRequest = {
@@ -3041,7 +3041,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImpersonationRole")
         )
         input_: capo_workmail.types.get_impersonation_role_request.GetImpersonationRoleRequest = {
@@ -3097,7 +3097,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImpersonationRoleEffect")
         )
         input_: capo_workmail.types.get_impersonation_role_effect_request.GetImpersonationRoleEffectRequest = {
@@ -3150,7 +3150,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMailboxDetails")
         )
         input_: capo_workmail.types.get_mailbox_details_request.GetMailboxDetailsRequest = {
@@ -3202,7 +3202,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMailDomain")
         )
         input_: capo_workmail.types.get_mail_domain_request.GetMailDomainRequest = {
@@ -3263,7 +3263,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMobileDeviceAccessEffect")
         )
         input_: capo_workmail.types.get_mobile_device_access_effect_request.GetMobileDeviceAccessEffectRequest = {
@@ -3325,7 +3325,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMobileDeviceAccessOverride")
         )
         input_: capo_workmail.types.get_mobile_device_access_override_request.GetMobileDeviceAccessOverrideRequest = {
@@ -3378,7 +3378,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPersonalAccessTokenMetadata")
         )
         input_: capo_workmail.types.get_personal_access_token_metadata_request.GetPersonalAccessTokenMetadataRequest = {
@@ -3426,7 +3426,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessControlRules")
         )
         input_: capo_workmail.types.list_access_control_rules_request.ListAccessControlRulesRequest = {
@@ -3482,7 +3482,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_workmail.types.list_aliases_request.ListAliasesRequest = {
@@ -3563,7 +3563,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailabilityConfigurations")
         )
         input_: capo_workmail.types.list_availability_configurations_request.ListAvailabilityConfigurationsRequest = {
@@ -3647,7 +3647,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupMembers")
         )
         input_: capo_workmail.types.list_group_members_request.ListGroupMembersRequest = {
@@ -3733,7 +3733,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_workmail.types.list_groups_request.ListGroupsRequest = {
@@ -3825,7 +3825,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupsForEntity")
         )
         input_: capo_workmail.types.list_groups_for_entity_request.ListGroupsForEntityRequest = {
@@ -3912,7 +3912,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImpersonationRoles")
         )
         input_: capo_workmail.types.list_impersonation_roles_request.ListImpersonationRolesRequest = {
@@ -3990,7 +3990,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMailboxExportJobs")
         )
         input_: capo_workmail.types.list_mailbox_export_jobs_request.ListMailboxExportJobsRequest = {
@@ -4071,7 +4071,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMailboxPermissions")
         )
         input_: capo_workmail.types.list_mailbox_permissions_request.ListMailboxPermissionsRequest = {
@@ -4152,7 +4152,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMailDomains")
         )
         input_: capo_workmail.types.list_mail_domains_request.ListMailDomainsRequest = {
@@ -4237,7 +4237,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMobileDeviceAccessOverrides")
         )
         input_: capo_workmail.types.list_mobile_device_access_overrides_request.ListMobileDeviceAccessOverridesRequest = {
@@ -4321,7 +4321,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMobileDeviceAccessRules")
         )
         input_: capo_workmail.types.list_mobile_device_access_rules_request.ListMobileDeviceAccessRulesRequest = {
@@ -4369,7 +4369,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizations")
         )
         input_: capo_workmail.types.list_organizations_request.ListOrganizationsRequest = {}
@@ -4449,7 +4449,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPersonalAccessTokens")
         )
         input_: capo_workmail.types.list_personal_access_tokens_request.ListPersonalAccessTokensRequest = {
@@ -4540,7 +4540,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceDelegates")
         )
         input_: capo_workmail.types.list_resource_delegates_request.ListResourceDelegatesRequest = {
@@ -4631,9 +4631,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.list_resources_response
 
-            return capo_workmail.types.list_resources_response.redact_sensitive(output)
+            return capo_workmail.types.list_resources_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListResources", redact_output=_redact_output),
         )
@@ -4712,7 +4712,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_workmail.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4773,9 +4773,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.list_users_request
 
-            return capo_workmail.types.list_users_request.redact_sensitive(input_)
+            return capo_workmail.types.list_users_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers", redact_input=_redact_input)
         )
         input_: capo_workmail.types.list_users_request.ListUsersRequest = {
@@ -4884,7 +4884,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessControlRule")
         )
         input_: capo_workmail.types.put_access_control_rule_request.PutAccessControlRuleRequest = {
@@ -4956,7 +4956,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailMonitoringConfiguration")
         )
         input_: capo_workmail.types.put_email_monitoring_configuration_request.PutEmailMonitoringConfigurationRequest = {
@@ -5014,7 +5014,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIdentityProviderConfiguration")
         )
         input_: capo_workmail.types.put_identity_provider_configuration_request.PutIdentityProviderConfigurationRequest = {
@@ -5066,7 +5066,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInboundDmarcSettings")
         )
         input_: capo_workmail.types.put_inbound_dmarc_settings_request.PutInboundDmarcSettingsRequest = {
@@ -5123,7 +5123,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMailboxPermissions")
         )
         input_: capo_workmail.types.put_mailbox_permissions_request.PutMailboxPermissionsRequest = {
@@ -5186,7 +5186,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMobileDeviceAccessOverride")
         )
         input_: capo_workmail.types.put_mobile_device_access_override_request.PutMobileDeviceAccessOverrideRequest = {
@@ -5255,11 +5255,11 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.put_retention_policy_request
 
-            return capo_workmail.types.put_retention_policy_request.redact_sensitive(
+            return capo_workmail.types.put_retention_policy_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutRetentionPolicy", redact_input=_redact_input),
         )
@@ -5322,7 +5322,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterMailDomain")
         )
         input_: capo_workmail.types.register_mail_domain_request.RegisterMailDomainRequest = {
@@ -5389,7 +5389,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterToWorkMail")
         )
         input_: capo_workmail.types.register_to_work_mail_request.RegisterToWorkMailRequest = {
@@ -5454,9 +5454,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.reset_password_request
 
-            return capo_workmail.types.reset_password_request.redact_sensitive(input_)
+            return capo_workmail.types.reset_password_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResetPassword", redact_input=_redact_input),
         )
@@ -5525,7 +5525,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMailboxExportJob")
         )
         input_: capo_workmail.types.start_mailbox_export_job_request.StartMailboxExportJobRequest = {
@@ -5586,7 +5586,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_workmail.types.tag_resource_request.TagResourceRequest = {
@@ -5649,11 +5649,11 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.test_availability_configuration_request
 
-            return capo_workmail.types.test_availability_configuration_request.redact_sensitive(
+            return capo_workmail.types.test_availability_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TestAvailabilityConfiguration", redact_input=_redact_input
@@ -5710,7 +5710,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_workmail.types.untag_resource_request.UntagResourceRequest = {
@@ -5775,11 +5775,11 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.update_availability_configuration_request
 
-            return capo_workmail.types.update_availability_configuration_request.redact_sensitive(
+            return capo_workmail.types.update_availability_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAvailabilityConfiguration", redact_input=_redact_input
@@ -5839,7 +5839,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDefaultMailDomain")
         )
         input_: capo_workmail.types.update_default_mail_domain_request.UpdateDefaultMailDomainRequest = {
@@ -5897,7 +5897,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_workmail.types.update_group_request.UpdateGroupRequest = {
@@ -5964,7 +5964,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImpersonationRole")
         )
         input_: capo_workmail.types.update_impersonation_role_request.UpdateImpersonationRoleRequest = {
@@ -6024,7 +6024,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMailboxQuota")
         )
         input_: capo_workmail.types.update_mailbox_quota_request.UpdateMailboxQuotaRequest = {
@@ -6117,7 +6117,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMobileDeviceAccessRule")
         )
         input_: capo_workmail.types.update_mobile_device_access_rule_request.UpdateMobileDeviceAccessRuleRequest = {
@@ -6198,7 +6198,7 @@ class AsyncWorkMailClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrimaryEmailAddress")
         )
         input_: capo_workmail.types.update_primary_email_address_request.UpdatePrimaryEmailAddressRequest = {
@@ -6280,9 +6280,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.update_resource_request
 
-            return capo_workmail.types.update_resource_request.redact_sensitive(input_)
+            return capo_workmail.types.update_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateResource", redact_input=_redact_input),
         )
@@ -6392,9 +6392,9 @@ class AsyncWorkMailClient:
         ) -> dict[str, Any]:
             import capo_workmail.types.update_user_request
 
-            return capo_workmail.types.update_user_request.redact_sensitive(input_)
+            return capo_workmail.types.update_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser", redact_input=_redact_input)
         )
         input_: capo_workmail.types.update_user_request.UpdateUserRequest = {

@@ -19,12 +19,12 @@ class PutMLConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMLConfigurationRequest) -> dict:
+def _serialize_json(value: PutMLConfigurationRequest) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.ml_output_configuration
 
     out["defaultOutputLocation"] = (
-        capo_cleanroomsml.types.ml_output_configuration.serialize_json(
+        capo_cleanroomsml.types.ml_output_configuration._serialize_json(
             value["default_output_location"]
         )
     )

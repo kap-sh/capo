@@ -15,25 +15,25 @@ class ActionFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionFilterConfiguration) -> dict:
+def _serialize_json(value: ActionFilterConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.attribute_filter
 
     out["documentAttributeFilter"] = (
-        capo_qbusiness.types.attribute_filter.serialize_json(
+        capo_qbusiness.types.attribute_filter._serialize_json(
             value["document_attribute_filter"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ActionFilterConfiguration:
+def _deserialize_json(data: dict) -> ActionFilterConfiguration:
     out: ActionFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("documentAttributeFilter") is not None:
         import capo_qbusiness.types.attribute_filter
 
         out["document_attribute_filter"] = (
-            capo_qbusiness.types.attribute_filter.deserialize_json(
+            capo_qbusiness.types.attribute_filter._deserialize_json(
                 data["documentAttributeFilter"]
             )
         )

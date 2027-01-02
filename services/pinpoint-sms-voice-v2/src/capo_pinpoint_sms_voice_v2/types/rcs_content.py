@@ -40,7 +40,7 @@ RcsContent: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsContent) -> dict:
+def _serialize_aws_json_1_0(value: RcsContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RcsContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: RcsContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_text_message
 
         return {
-            "TextMessage": capo_pinpoint_sms_voice_v2.types.rcs_text_message.serialize_aws_json_1_0(
+            "TextMessage": capo_pinpoint_sms_voice_v2.types.rcs_text_message._serialize_aws_json_1_0(
                 value["TextMessage"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: RcsContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_file_message
 
         return {
-            "FileMessage": capo_pinpoint_sms_voice_v2.types.rcs_file_message.serialize_aws_json_1_0(
+            "FileMessage": capo_pinpoint_sms_voice_v2.types.rcs_file_message._serialize_aws_json_1_0(
                 value["FileMessage"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: RcsContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_standalone_card
 
         return {
-            "RichCard": capo_pinpoint_sms_voice_v2.types.rcs_standalone_card.serialize_aws_json_1_0(
+            "RichCard": capo_pinpoint_sms_voice_v2.types.rcs_standalone_card._serialize_aws_json_1_0(
                 value["RichCard"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: RcsContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_carousel
 
         return {
-            "Carousel": capo_pinpoint_sms_voice_v2.types.rcs_carousel.serialize_aws_json_1_0(
+            "Carousel": capo_pinpoint_sms_voice_v2.types.rcs_carousel._serialize_aws_json_1_0(
                 value["Carousel"]
             )
         }

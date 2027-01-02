@@ -41,7 +41,7 @@ class TestStateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestStateInput) -> dict:
+def _serialize_aws_json_1_0(value: TestStateInput) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     if "role_arn" in value:
@@ -51,8 +51,10 @@ def serialize_aws_json_1_0(value: TestStateInput) -> dict:
     if "inspection_level" in value:
         import capo_sfn.types.inspection_level
 
-        out["inspectionLevel"] = capo_sfn.types.inspection_level.serialize_aws_json_1_0(
-            value["inspection_level"]
+        out["inspectionLevel"] = (
+            capo_sfn.types.inspection_level._serialize_aws_json_1_0(
+                value["inspection_level"]
+            )
         )
     if "reveal_secrets" in value:
         out["revealSecrets"] = value["reveal_secrets"]
@@ -63,21 +65,21 @@ def serialize_aws_json_1_0(value: TestStateInput) -> dict:
     if "mock" in value:
         import capo_sfn.types.mock_input
 
-        out["mock"] = capo_sfn.types.mock_input.serialize_aws_json_1_0(value["mock"])
+        out["mock"] = capo_sfn.types.mock_input._serialize_aws_json_1_0(value["mock"])
     if "context" in value:
         out["context"] = value["context"]
     if "state_configuration" in value:
         import capo_sfn.types.test_state_configuration
 
         out["stateConfiguration"] = (
-            capo_sfn.types.test_state_configuration.serialize_aws_json_1_0(
+            capo_sfn.types.test_state_configuration._serialize_aws_json_1_0(
                 value["state_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TestStateInput) -> dict[str, Any]:
+def _redact_sensitive(value: TestStateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"
@@ -90,14 +92,14 @@ def redact_sensitive(value: TestStateInput) -> dict[str, Any]:
     if "mock" in value:
         import capo_sfn.types.mock_input
 
-        out["mock"] = capo_sfn.types.mock_input.redact_sensitive(value["mock"])
+        out["mock"] = capo_sfn.types.mock_input._redact_sensitive(value["mock"])
     if "context" in value:
         out["context"] = "*** Sensitive Data Redacted ***"
     if "state_configuration" in value:
         import capo_sfn.types.test_state_configuration
 
         out["state_configuration"] = (
-            capo_sfn.types.test_state_configuration.redact_sensitive(
+            capo_sfn.types.test_state_configuration._redact_sensitive(
                 value["state_configuration"]
             )
         )

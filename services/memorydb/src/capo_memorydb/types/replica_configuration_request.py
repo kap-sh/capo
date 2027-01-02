@@ -14,14 +14,14 @@ class ReplicaConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicaConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ReplicaConfigurationRequest) -> dict:
     out: dict = {}
     out["ReplicaCount"] = value.get("replica_count", 0)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicaConfigurationRequest) -> dict:
+def _serialize_cbor(value: ReplicaConfigurationRequest) -> dict:
     out: dict = {}
     out["ReplicaCount"] = value.get("replica_count", 0)
     return out

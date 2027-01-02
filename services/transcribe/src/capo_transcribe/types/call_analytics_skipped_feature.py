@@ -24,13 +24,13 @@ class CallAnalyticsSkippedFeature(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsSkippedFeature:
+def _deserialize_aws_json_1_1(data: dict) -> CallAnalyticsSkippedFeature:
     out: CallAnalyticsSkippedFeature = {}  # type: ignore[typeddict-item]
     if data.get("Feature") is not None:
         import capo_transcribe.types.call_analytics_feature
 
         out["feature"] = (
-            capo_transcribe.types.call_analytics_feature.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_feature._deserialize_aws_json_1_1(
                 data["Feature"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsSkippedFeature:
         import capo_transcribe.types.call_analytics_skipped_reason_code
 
         out["reason_code"] = (
-            capo_transcribe.types.call_analytics_skipped_reason_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_skipped_reason_code._deserialize_aws_json_1_1(
                 data["ReasonCode"]
             )
         )
@@ -48,19 +48,19 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsSkippedFeature:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CallAnalyticsSkippedFeature:
+def _deserialize_cbor(data: dict) -> CallAnalyticsSkippedFeature:
     out: CallAnalyticsSkippedFeature = {}  # type: ignore[typeddict-item]
     if data.get("Feature") is not None:
         import capo_transcribe.types.call_analytics_feature
 
-        out["feature"] = capo_transcribe.types.call_analytics_feature.deserialize_cbor(
+        out["feature"] = capo_transcribe.types.call_analytics_feature._deserialize_cbor(
             data["Feature"]
         )
     if data.get("ReasonCode") is not None:
         import capo_transcribe.types.call_analytics_skipped_reason_code
 
         out["reason_code"] = (
-            capo_transcribe.types.call_analytics_skipped_reason_code.deserialize_cbor(
+            capo_transcribe.types.call_analytics_skipped_reason_code._deserialize_cbor(
                 data["ReasonCode"]
             )
         )

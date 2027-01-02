@@ -17,7 +17,7 @@ class BotLocaleHistoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotLocaleHistoryEvent:
+def _deserialize_json(data: dict) -> BotLocaleHistoryEvent:
     out: BotLocaleHistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         out["event"] = data["event"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> BotLocaleHistoryEvent:
     if data.get("eventDate") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["event_date"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["event_date"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["eventDate"]
         )
     else:

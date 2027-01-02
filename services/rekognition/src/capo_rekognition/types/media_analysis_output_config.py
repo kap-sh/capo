@@ -19,7 +19,7 @@ class MediaAnalysisOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MediaAnalysisOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: MediaAnalysisOutputConfig) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     if "s3_key_prefix" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: MediaAnalysisOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisOutputConfig:
     out: MediaAnalysisOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

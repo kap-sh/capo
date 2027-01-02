@@ -26,13 +26,13 @@ class OpportunitySearchAwsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAwsSummary:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAwsSummary:
     out: OpportunitySearchAwsSummary = {}  # type: ignore[typeddict-item]
     if data.get("Origin") is not None:
         import capo_partnercentral_selling.types.opportunity_origin
 
         out["origin"] = (
-            capo_partnercentral_selling.types.opportunity_origin.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_origin._deserialize_aws_json_1_0(
                 data["Origin"]
             )
         )
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAwsSummary:
         import capo_partnercentral_selling.types.opportunity_search_insights
 
         out["insights"] = (
-            capo_partnercentral_selling.types.opportunity_search_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_insights._deserialize_aws_json_1_0(
                 data["Insights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchAwsSummary) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchAwsSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cosell_motion" in value:
         out["cosell_motion"] = "*** Sensitive Data Redacted ***"
@@ -57,7 +57,7 @@ def redact_sensitive(value: OpportunitySearchAwsSummary) -> dict[str, Any]:
         import capo_partnercentral_selling.types.opportunity_search_insights
 
         out["insights"] = (
-            capo_partnercentral_selling.types.opportunity_search_insights.redact_sensitive(
+            capo_partnercentral_selling.types.opportunity_search_insights._redact_sensitive(
                 value["insights"]
             )
         )

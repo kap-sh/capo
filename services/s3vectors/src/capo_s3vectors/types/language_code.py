@@ -18,9 +18,9 @@ LanguageCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LanguageCode) -> str:
+def _serialize_json(value: LanguageCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LanguageCode:
+def _deserialize_json(data: str) -> LanguageCode:
     return cast(LanguageCode, data)

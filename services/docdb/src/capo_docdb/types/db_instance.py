@@ -100,7 +100,7 @@ class DBInstance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstance:
+def _deserialize_query(el: Element) -> DBInstance:
     out: DBInstance = {}  # type: ignore[typeddict-item]
     child_db_instance_identifier = el.find("DBInstanceIdentifier")
     if child_db_instance_identifier is not None:
@@ -118,12 +118,12 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_endpoint is not None:
         import capo_docdb.types.endpoint
 
-        out["endpoint"] = capo_docdb.types.endpoint.deserialize_query(child_endpoint)
+        out["endpoint"] = capo_docdb.types.endpoint._deserialize_query(child_endpoint)
     child_instance_create_time = el.find("InstanceCreateTime")
     if child_instance_create_time is not None:
         import capo_docdb.types.t_stamp
 
-        out["instance_create_time"] = capo_docdb.types.t_stamp.deserialize_query(
+        out["instance_create_time"] = capo_docdb.types.t_stamp._deserialize_query(
             child_instance_create_time
         )
     child_preferred_backup_window = el.find("PreferredBackupWindow")
@@ -137,7 +137,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_docdb.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_docdb.types.vpc_security_group_membership_list.deserialize_query(
+            capo_docdb.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -148,7 +148,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_db_subnet_group is not None:
         import capo_docdb.types.db_subnet_group
 
-        out["db_subnet_group"] = capo_docdb.types.db_subnet_group.deserialize_query(
+        out["db_subnet_group"] = capo_docdb.types.db_subnet_group._deserialize_query(
             child_db_subnet_group
         )
     child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
@@ -161,7 +161,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_docdb.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_docdb.types.pending_modified_values.deserialize_query(
+            capo_docdb.types.pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -169,7 +169,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_latest_restorable_time is not None:
         import capo_docdb.types.t_stamp
 
-        out["latest_restorable_time"] = capo_docdb.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_docdb.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_engine_version = el.find("EngineVersion")
@@ -190,7 +190,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_docdb.types.db_instance_status_info_list
 
         out["status_infos"] = (
-            capo_docdb.types.db_instance_status_info_list.deserialize_query(
+            capo_docdb.types.db_instance_status_info_list._deserialize_query(
                 child_status_infos
             )
         )
@@ -229,7 +229,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_docdb.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_docdb.types.log_type_list.deserialize_query(
+            capo_docdb.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )
@@ -238,7 +238,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_docdb.types.certificate_details
 
         out["certificate_details"] = (
-            capo_docdb.types.certificate_details.deserialize_query(
+            capo_docdb.types.certificate_details._deserialize_query(
                 child_certificate_details
             )
         )

@@ -88,14 +88,14 @@ class Patch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Patch:
+def _deserialize_aws_json_1_1(data: dict) -> Patch:
     out: Patch = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("ReleaseDate") is not None:
         import capo_ssm.types.date_time
 
-        out["release_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["release_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ReleaseDate"]
         )
     if data.get("Title") is not None:
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> Patch:
         import capo_ssm.types.patch_advisory_id_list
 
         out["advisory_ids"] = (
-            capo_ssm.types.patch_advisory_id_list.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_advisory_id_list._deserialize_aws_json_1_1(
                 data["AdvisoryIds"]
             )
         )
@@ -132,14 +132,14 @@ def deserialize_aws_json_1_1(data: dict) -> Patch:
         import capo_ssm.types.patch_bugzilla_id_list
 
         out["bugzilla_ids"] = (
-            capo_ssm.types.patch_bugzilla_id_list.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_bugzilla_id_list._deserialize_aws_json_1_1(
                 data["BugzillaIds"]
             )
         )
     if data.get("CVEIds") is not None:
         import capo_ssm.types.patch_cve_id_list
 
-        out["cve_ids"] = capo_ssm.types.patch_cve_id_list.deserialize_aws_json_1_1(
+        out["cve_ids"] = capo_ssm.types.patch_cve_id_list._deserialize_aws_json_1_1(
             data["CVEIds"]
         )
     if data.get("Name") is not None:

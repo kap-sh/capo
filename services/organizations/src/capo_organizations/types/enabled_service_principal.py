@@ -19,7 +19,7 @@ class EnabledServicePrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnabledServicePrincipal:
+def _deserialize_aws_json_1_1(data: dict) -> EnabledServicePrincipal:
     out: EnabledServicePrincipal = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:
         out["service_principal"] = data["ServicePrincipal"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnabledServicePrincipal:
         import capo_organizations.types.timestamp
 
         out["date_enabled"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["DateEnabled"]
             )
         )

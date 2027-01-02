@@ -21,12 +21,12 @@ class CreateConnectorDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateConnectorDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "connectors" in value:
         import capo_greengrass.types.__list_of_connector
 
-        out["Connectors"] = capo_greengrass.types.__list_of_connector.serialize_json(
+        out["Connectors"] = capo_greengrass.types.__list_of_connector._serialize_json(
             value["connectors"]
         )
     return out

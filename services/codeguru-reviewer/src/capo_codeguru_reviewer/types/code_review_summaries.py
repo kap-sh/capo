@@ -11,7 +11,7 @@ CodeReviewSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeReviewSummaries:
+def _deserialize_json(data: list) -> CodeReviewSummaries:
     import capo_codeguru_reviewer.types.code_review_summary
 
     out: CodeReviewSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CodeReviewSummaries:
         if item is None:
             continue
         out.append(
-            capo_codeguru_reviewer.types.code_review_summary.deserialize_json(item)
+            capo_codeguru_reviewer.types.code_review_summary._deserialize_json(item)
         )
     return out

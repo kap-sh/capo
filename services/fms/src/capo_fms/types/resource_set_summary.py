@@ -28,7 +28,7 @@ class ResourceSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
     out: ResourceSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["LastUpdateTime"]
         )
     if data.get("ResourceSetStatus") is not None:
         import capo_fms.types.resource_set_status
 
         out["resource_set_status"] = (
-            capo_fms.types.resource_set_status.deserialize_aws_json_1_1(
+            capo_fms.types.resource_set_status._deserialize_aws_json_1_1(
                 data["ResourceSetStatus"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSetSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceSetSummary:
+def _deserialize_cbor(data: dict) -> ResourceSetSummary:
     out: ResourceSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -65,14 +65,14 @@ def deserialize_cbor(data: dict) -> ResourceSetSummary:
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["LastUpdateTime"]
         )
     if data.get("ResourceSetStatus") is not None:
         import capo_fms.types.resource_set_status
 
         out["resource_set_status"] = (
-            capo_fms.types.resource_set_status.deserialize_cbor(
+            capo_fms.types.resource_set_status._deserialize_cbor(
                 data["ResourceSetStatus"]
             )
         )

@@ -20,7 +20,7 @@ class ListOutpostResolversRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOutpostResolversRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOutpostResolversRequest) -> dict:
     out: dict = {}
     if "outpost_arn" in value:
         out["OutpostArn"] = value["outpost_arn"]

@@ -36,7 +36,7 @@ class ManagedView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedView:
+def _deserialize_json(data: dict) -> ManagedView:
     out: ManagedView = {}  # type: ignore[typeddict-item]
     if data.get("ManagedViewArn") is not None:
         out["managed_view_arn"] = data["ManagedViewArn"]
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> ManagedView:
         import capo_resource_explorer_2.types.included_property_list
 
         out["included_properties"] = (
-            capo_resource_explorer_2.types.included_property_list.deserialize_json(
+            capo_resource_explorer_2.types.included_property_list._deserialize_json(
                 data["IncludedProperties"]
             )
         )
     if data.get("Filters") is not None:
         import capo_resource_explorer_2.types.search_filter
 
-        out["filters"] = capo_resource_explorer_2.types.search_filter.deserialize_json(
+        out["filters"] = capo_resource_explorer_2.types.search_filter._deserialize_json(
             data["Filters"]
         )
     if data.get("ResourcePolicy") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ManagedView:
     return out
 
 
-def redact_sensitive(value: ManagedView) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedView) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

@@ -40,13 +40,13 @@ class ExportRDSDatabaseRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> di
         import capo_compute_optimizer.types.rdsdb_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.rdsdb_recommendation_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_recommendation_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> di
         import capo_compute_optimizer.types.exportable_rdsdb_fields
 
         out["fieldsToExport"] = (
-            capo_compute_optimizer.types.exportable_rdsdb_fields.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.exportable_rdsdb_fields._serialize_aws_json_1_0(
                 value["fields_to_export"]
             )
         )
     import capo_compute_optimizer.types.s3_destination_config
 
     out["s3DestinationConfig"] = (
-        capo_compute_optimizer.types.s3_destination_config.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.s3_destination_config._serialize_aws_json_1_0(
             value["s3_destination_config"]
         )
     )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> di
         import capo_compute_optimizer.types.file_format
 
         out["fileFormat"] = (
-            capo_compute_optimizer.types.file_format.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.file_format._serialize_aws_json_1_0(
                 value["file_format"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> di
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_aws_json_1_0(
                 value["recommendation_preferences"]
             )
         )
@@ -95,19 +95,19 @@ def serialize_aws_json_1_0(value: ExportRDSDatabaseRecommendationsRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
+def _serialize_cbor(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "filters" in value:
         import capo_compute_optimizer.types.rdsdb_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.rdsdb_recommendation_filters.serialize_cbor(
+            capo_compute_optimizer.types.rdsdb_recommendation_filters._serialize_cbor(
                 value["filters"]
             )
         )
@@ -115,21 +115,21 @@ def serialize_cbor(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.exportable_rdsdb_fields
 
         out["fieldsToExport"] = (
-            capo_compute_optimizer.types.exportable_rdsdb_fields.serialize_cbor(
+            capo_compute_optimizer.types.exportable_rdsdb_fields._serialize_cbor(
                 value["fields_to_export"]
             )
         )
     import capo_compute_optimizer.types.s3_destination_config
 
     out["s3DestinationConfig"] = (
-        capo_compute_optimizer.types.s3_destination_config.serialize_cbor(
+        capo_compute_optimizer.types.s3_destination_config._serialize_cbor(
             value["s3_destination_config"]
         )
     )
     if "file_format" in value:
         import capo_compute_optimizer.types.file_format
 
-        out["fileFormat"] = capo_compute_optimizer.types.file_format.serialize_cbor(
+        out["fileFormat"] = capo_compute_optimizer.types.file_format._serialize_cbor(
             value["file_format"]
         )
     if "include_member_accounts" in value:
@@ -138,7 +138,7 @@ def serialize_cbor(value: ExportRDSDatabaseRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_cbor(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_cbor(
                 value["recommendation_preferences"]
             )
         )

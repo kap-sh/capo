@@ -54,7 +54,7 @@ class ExperimentRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentRun:
+def _deserialize_json(data: dict) -> ExperimentRun:
     out: ExperimentRun = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ExperimentRun:
     if data.get("Status") is not None:
         import capo_appconfig.types.experiment_run_status
 
-        out["status"] = capo_appconfig.types.experiment_run_status.deserialize_json(
+        out["status"] = capo_appconfig.types.experiment_run_status._deserialize_json(
             data["Status"]
         )
     if data.get("ExposurePercentage") is not None:
@@ -78,39 +78,39 @@ def deserialize_json(data: dict) -> ExperimentRun:
         import capo_appconfig.types.treatment_overrides
 
         out["treatment_overrides"] = (
-            capo_appconfig.types.treatment_overrides.deserialize_json(
+            capo_appconfig.types.treatment_overrides._deserialize_json(
                 data["TreatmentOverrides"]
             )
         )
     if data.get("Result") is not None:
         import capo_appconfig.types.experiment_run_result
 
-        out["result"] = capo_appconfig.types.experiment_run_result.deserialize_json(
+        out["result"] = capo_appconfig.types.experiment_run_result._deserialize_json(
             data["Result"]
         )
     if data.get("StartedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["started_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["started_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["StartedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["updated_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["updated_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["ended_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["ended_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["EndedAt"]
         )
     if data.get("ExperimentDefinitionSnapshot") is not None:
         import capo_appconfig.types.experiment_definition_snapshot
 
         out["experiment_definition_snapshot"] = (
-            capo_appconfig.types.experiment_definition_snapshot.deserialize_json(
+            capo_appconfig.types.experiment_definition_snapshot._deserialize_json(
                 data["ExperimentDefinitionSnapshot"]
             )
         )

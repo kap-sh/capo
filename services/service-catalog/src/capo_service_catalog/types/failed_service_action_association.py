@@ -28,7 +28,7 @@ class FailedServiceActionAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
     out: FailedServiceActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionId") is not None:
         out["service_action_id"] = data["ServiceActionId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
         import capo_service_catalog.types.service_action_association_error_code
 
         out["error_code"] = (
-            capo_service_catalog.types.service_action_association_error_code.deserialize_aws_json_1_1(
+            capo_service_catalog.types.service_action_association_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailedServiceActionAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FailedServiceActionAssociation:
+def _deserialize_cbor(data: dict) -> FailedServiceActionAssociation:
     out: FailedServiceActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionId") is not None:
         out["service_action_id"] = data["ServiceActionId"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> FailedServiceActionAssociation:
         import capo_service_catalog.types.service_action_association_error_code
 
         out["error_code"] = (
-            capo_service_catalog.types.service_action_association_error_code.deserialize_cbor(
+            capo_service_catalog.types.service_action_association_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

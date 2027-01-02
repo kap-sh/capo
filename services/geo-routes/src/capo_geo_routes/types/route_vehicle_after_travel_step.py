@@ -25,13 +25,13 @@ class RouteVehicleAfterTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehicleAfterTravelStep:
+def _deserialize_json(data: dict) -> RouteVehicleAfterTravelStep:
     out: RouteVehicleAfterTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("ChargeStepDetails") is not None:
         import capo_geo_routes.types.route_charge_step_details
 
         out["charge_step_details"] = (
-            capo_geo_routes.types.route_charge_step_details.deserialize_json(
+            capo_geo_routes.types.route_charge_step_details._deserialize_json(
                 data["ChargeStepDetails"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RouteVehicleAfterTravelStep:
         import capo_geo_routes.types.route_vehicle_after_travel_step_type
 
         out["type"] = (
-            capo_geo_routes.types.route_vehicle_after_travel_step_type.deserialize_json(
+            capo_geo_routes.types.route_vehicle_after_travel_step_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> RouteVehicleAfterTravelStep:
     return out
 
 
-def redact_sensitive(value: RouteVehicleAfterTravelStep) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleAfterTravelStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "charge_step_details" in value:
         import capo_geo_routes.types.route_charge_step_details
 
         out["charge_step_details"] = (
-            capo_geo_routes.types.route_charge_step_details.redact_sensitive(
+            capo_geo_routes.types.route_charge_step_details._redact_sensitive(
                 value["charge_step_details"]
             )
         )

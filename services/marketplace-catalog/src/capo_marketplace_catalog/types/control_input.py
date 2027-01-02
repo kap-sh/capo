@@ -19,7 +19,7 @@ class ControlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlInput) -> dict:
+def _serialize_json(value: ControlInput) -> dict:
     out: dict = {}
     out["ControlId"] = value["control_id"]
     if "input" in value:

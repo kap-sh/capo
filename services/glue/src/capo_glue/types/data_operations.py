@@ -9,12 +9,12 @@ DataOperations: TypeAlias = list["capo_glue.types.data_operation.DataOperation"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataOperations:
+def _deserialize_aws_json_1_1(data: list) -> DataOperations:
     import capo_glue.types.data_operation
 
     out: DataOperations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.data_operation.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.data_operation._deserialize_aws_json_1_1(item))
     return out

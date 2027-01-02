@@ -19,7 +19,7 @@ class DescribeReservedNodeOfferingsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeReservedNodeOfferingsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

@@ -14,23 +14,23 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConfiguration) -> dict:
+def _serialize_json(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "assign_public_ip" in value:
         import capo_batch.types.assign_public_ip
 
-        out["assignPublicIp"] = capo_batch.types.assign_public_ip.serialize_json(
+        out["assignPublicIp"] = capo_batch.types.assign_public_ip._serialize_json(
             value["assign_public_ip"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConfiguration:
+def _deserialize_json(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("assignPublicIp") is not None:
         import capo_batch.types.assign_public_ip
 
-        out["assign_public_ip"] = capo_batch.types.assign_public_ip.deserialize_json(
+        out["assign_public_ip"] = capo_batch.types.assign_public_ip._deserialize_json(
             data["assignPublicIp"]
         )
     return out

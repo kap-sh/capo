@@ -21,7 +21,7 @@ class BuiltinSlotTypeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BuiltinSlotTypeMetadata:
+def _deserialize_json(data: dict) -> BuiltinSlotTypeMetadata:
     out: BuiltinSlotTypeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("signature") is not None:
         out["signature"] = data["signature"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> BuiltinSlotTypeMetadata:
         import capo_lex_model_building_service.types.locale_list
 
         out["supported_locales"] = (
-            capo_lex_model_building_service.types.locale_list.deserialize_json(
+            capo_lex_model_building_service.types.locale_list._deserialize_json(
                 data["supportedLocales"]
             )
         )

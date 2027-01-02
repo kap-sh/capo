@@ -16,39 +16,39 @@ class NumberFormatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberFormatConfiguration) -> dict:
+def _serialize_json(value: NumberFormatConfiguration) -> dict:
     out: dict = {}
     if "format_configuration" in value:
         import capo_quicksight.types.numeric_format_configuration
 
         out["FormatConfiguration"] = (
-            capo_quicksight.types.numeric_format_configuration.serialize_json(
+            capo_quicksight.types.numeric_format_configuration._serialize_json(
                 value["format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NumberFormatConfiguration:
+def _deserialize_json(data: dict) -> NumberFormatConfiguration:
     out: NumberFormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FormatConfiguration") is not None:
         import capo_quicksight.types.numeric_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.deserialize_json(
+            capo_quicksight.types.numeric_format_configuration._deserialize_json(
                 data["FormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: NumberFormatConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NumberFormatConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format_configuration" in value:
         import capo_quicksight.types.numeric_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.numeric_format_configuration.redact_sensitive(
+            capo_quicksight.types.numeric_format_configuration._redact_sensitive(
                 value["format_configuration"]
             )
         )

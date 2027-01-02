@@ -157,7 +157,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
@@ -234,7 +234,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterSubscriptionProvider")
         )
         input_: capo_license_manager_linux_subscriptions.types.deregister_subscription_provider_request.DeregisterSubscriptionProviderRequest = {
@@ -285,7 +285,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegisteredSubscriptionProvider")
         )
         input_: capo_license_manager_linux_subscriptions.types.get_registered_subscription_provider_request.GetRegisteredSubscriptionProviderRequest = {
@@ -331,7 +331,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSettings")
         )
         input_: capo_license_manager_linux_subscriptions.types.get_service_settings_request.GetServiceSettingsRequest = {}
@@ -387,7 +387,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinuxSubscriptionInstances")
         )
         input_: capo_license_manager_linux_subscriptions.types.list_linux_subscription_instances_request.ListLinuxSubscriptionInstancesRequest = {}
@@ -479,7 +479,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinuxSubscriptions")
         )
         input_: capo_license_manager_linux_subscriptions.types.list_linux_subscriptions_request.ListLinuxSubscriptionsRequest = {}
@@ -571,7 +571,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegisteredSubscriptionProviders")
         )
         input_: capo_license_manager_linux_subscriptions.types.list_registered_subscription_providers_request.ListRegisteredSubscriptionProvidersRequest = {}
@@ -660,11 +660,11 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_linux_subscriptions.types.list_tags_for_resource_response
 
-            return capo_license_manager_linux_subscriptions.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_license_manager_linux_subscriptions.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -726,11 +726,11 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_linux_subscriptions.types.register_subscription_provider_request
 
-            return capo_license_manager_linux_subscriptions.types.register_subscription_provider_request.redact_sensitive(
+            return capo_license_manager_linux_subscriptions.types.register_subscription_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterSubscriptionProvider", redact_input=_redact_input
@@ -793,11 +793,11 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_linux_subscriptions.types.tag_resource_request
 
-            return capo_license_manager_linux_subscriptions.types.tag_resource_request.redact_sensitive(
+            return capo_license_manager_linux_subscriptions.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -855,11 +855,11 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_linux_subscriptions.types.untag_resource_request
 
-            return capo_license_manager_linux_subscriptions.types.untag_resource_request.redact_sensitive(
+            return capo_license_manager_linux_subscriptions.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -915,7 +915,7 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSettings")
         )
         input_: capo_license_manager_linux_subscriptions.types.update_service_settings_request.UpdateServiceSettingsRequest = {

@@ -14,12 +14,12 @@ class UpdatePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePermissionsResponse:
+def _deserialize_json(data: dict) -> UpdatePermissionsResponse:
     out: UpdatePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_grafana.types.update_error_list
 
-        out["errors"] = capo_grafana.types.update_error_list.deserialize_json(
+        out["errors"] = capo_grafana.types.update_error_list._deserialize_json(
             data["errors"]
         )
     else:

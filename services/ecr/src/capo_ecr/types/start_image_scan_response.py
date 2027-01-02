@@ -22,7 +22,7 @@ class StartImageScanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartImageScanResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartImageScanResponse:
     out: StartImageScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> StartImageScanResponse:
     if data.get("imageId") is not None:
         import capo_ecr.types.image_identifier
 
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
+        out["image_id"] = capo_ecr.types.image_identifier._deserialize_aws_json_1_1(
             data["imageId"]
         )
     if data.get("imageScanStatus") is not None:
         import capo_ecr.types.image_scan_status
 
         out["image_scan_status"] = (
-            capo_ecr.types.image_scan_status.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scan_status._deserialize_aws_json_1_1(
                 data["imageScanStatus"]
             )
         )

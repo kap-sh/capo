@@ -21,13 +21,13 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfoList") is not None:
         import capo_application_insights.types.application_info_list
 
         out["application_info_list"] = (
-            capo_application_insights.types.application_info_list.deserialize_aws_json_1_1(
+            capo_application_insights.types.application_info_list._deserialize_aws_json_1_1(
                 data["ApplicationInfoList"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListApplicationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListApplicationsResponse:
+def _deserialize_cbor(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfoList") is not None:
         import capo_application_insights.types.application_info_list
 
         out["application_info_list"] = (
-            capo_application_insights.types.application_info_list.deserialize_cbor(
+            capo_application_insights.types.application_info_list._deserialize_cbor(
                 data["ApplicationInfoList"]
             )
         )

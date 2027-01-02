@@ -40,7 +40,7 @@ class S3BucketDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3BucketDetail:
+def _deserialize_json(data: dict) -> S3BucketDetail:
     out: S3BucketDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,36 +51,36 @@ def deserialize_json(data: dict) -> S3BucketDetail:
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("owner") is not None:
         import capo_guardduty.types.owner
 
-        out["owner"] = capo_guardduty.types.owner.deserialize_json(data["owner"])
+        out["owner"] = capo_guardduty.types.owner._deserialize_json(data["owner"])
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     if data.get("defaultServerSideEncryption") is not None:
         import capo_guardduty.types.default_server_side_encryption
 
         out["default_server_side_encryption"] = (
-            capo_guardduty.types.default_server_side_encryption.deserialize_json(
+            capo_guardduty.types.default_server_side_encryption._deserialize_json(
                 data["defaultServerSideEncryption"]
             )
         )
     if data.get("publicAccess") is not None:
         import capo_guardduty.types.public_access
 
-        out["public_access"] = capo_guardduty.types.public_access.deserialize_json(
+        out["public_access"] = capo_guardduty.types.public_access._deserialize_json(
             data["publicAccess"]
         )
     if data.get("s3ObjectDetails") is not None:
         import capo_guardduty.types.s3_object_details
 
         out["s3_object_details"] = (
-            capo_guardduty.types.s3_object_details.deserialize_json(
+            capo_guardduty.types.s3_object_details._deserialize_json(
                 data["s3ObjectDetails"]
             )
         )

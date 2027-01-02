@@ -14,13 +14,13 @@ class RenewalTermConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RenewalTermConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RenewalTermConfiguration) -> dict:
     out: dict = {}
     out["enableAutoRenew"] = value["enable_auto_renew"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RenewalTermConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> RenewalTermConfiguration:
     out: RenewalTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableAutoRenew") is not None:
         out["enable_auto_renew"] = data["enableAutoRenew"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTermConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RenewalTermConfiguration) -> dict:
+def _serialize_cbor(value: RenewalTermConfiguration) -> dict:
     out: dict = {}
     out["enableAutoRenew"] = value["enable_auto_renew"]
     return out
 
 
-def deserialize_cbor(data: dict) -> RenewalTermConfiguration:
+def _deserialize_cbor(data: dict) -> RenewalTermConfiguration:
     out: RenewalTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enableAutoRenew") is not None:
         out["enable_auto_renew"] = data["enableAutoRenew"]

@@ -19,20 +19,20 @@ class OrganizationAdditionalConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationAdditionalConfigurationResult:
+def _deserialize_json(data: dict) -> OrganizationAdditionalConfigurationResult:
     out: OrganizationAdditionalConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_guardduty.types.org_feature_additional_configuration
 
         out["name"] = (
-            capo_guardduty.types.org_feature_additional_configuration.deserialize_json(
+            capo_guardduty.types.org_feature_additional_configuration._deserialize_json(
                 data["name"]
             )
         )
     if data.get("autoEnable") is not None:
         import capo_guardduty.types.org_feature_status
 
-        out["auto_enable"] = capo_guardduty.types.org_feature_status.deserialize_json(
+        out["auto_enable"] = capo_guardduty.types.org_feature_status._deserialize_json(
             data["autoEnable"]
         )
     return out

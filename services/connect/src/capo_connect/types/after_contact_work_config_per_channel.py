@@ -25,15 +25,15 @@ class AfterContactWorkConfigPerChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AfterContactWorkConfigPerChannel) -> dict:
+def _serialize_json(value: AfterContactWorkConfigPerChannel) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     import capo_connect.types.after_contact_work_config
 
     out["AfterContactWorkConfig"] = (
-        capo_connect.types.after_contact_work_config.serialize_json(
+        capo_connect.types.after_contact_work_config._serialize_json(
             value["after_contact_work_config"]
         )
     )
@@ -41,19 +41,19 @@ def serialize_json(value: AfterContactWorkConfigPerChannel) -> dict:
         import capo_connect.types.after_contact_work_config
 
         out["AgentFirstCallbackAfterContactWorkConfig"] = (
-            capo_connect.types.after_contact_work_config.serialize_json(
+            capo_connect.types.after_contact_work_config._serialize_json(
                 value["agent_first_callback_after_contact_work_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AfterContactWorkConfigPerChannel:
+def _deserialize_json(data: dict) -> AfterContactWorkConfigPerChannel:
     out: AfterContactWorkConfigPerChannel = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AfterContactWorkConfigPerChannel:
         import capo_connect.types.after_contact_work_config
 
         out["after_contact_work_config"] = (
-            capo_connect.types.after_contact_work_config.deserialize_json(
+            capo_connect.types.after_contact_work_config._deserialize_json(
                 data["AfterContactWorkConfig"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AfterContactWorkConfigPerChannel:
         import capo_connect.types.after_contact_work_config
 
         out["agent_first_callback_after_contact_work_config"] = (
-            capo_connect.types.after_contact_work_config.deserialize_json(
+            capo_connect.types.after_contact_work_config._deserialize_json(
                 data["AgentFirstCallbackAfterContactWorkConfig"]
             )
         )

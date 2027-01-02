@@ -16,26 +16,26 @@ class ReportConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReportConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ReportConfiguration) -> dict:
     out: dict = {}
     if "report_s3_configuration" in value:
         import capo_timestream_write.types.report_s3_configuration
 
         out["ReportS3Configuration"] = (
-            capo_timestream_write.types.report_s3_configuration.serialize_aws_json_1_0(
+            capo_timestream_write.types.report_s3_configuration._serialize_aws_json_1_0(
                 value["report_s3_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReportConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ReportConfiguration:
     out: ReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ReportS3Configuration") is not None:
         import capo_timestream_write.types.report_s3_configuration
 
         out["report_s3_configuration"] = (
-            capo_timestream_write.types.report_s3_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.report_s3_configuration._deserialize_aws_json_1_0(
                 data["ReportS3Configuration"]
             )
         )

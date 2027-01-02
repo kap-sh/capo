@@ -31,7 +31,7 @@ class ImportedSidewalkDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportedSidewalkDevice:
+def _deserialize_json(data: dict) -> ImportedSidewalkDevice:
     out: ImportedSidewalkDevice = {}  # type: ignore[typeddict-item]
     if data.get("SidewalkManufacturingSn") is not None:
         out["sidewalk_manufacturing_sn"] = data["SidewalkManufacturingSn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ImportedSidewalkDevice:
         import capo_iot_wireless.types.onboard_status
 
         out["onboarding_status"] = (
-            capo_iot_wireless.types.onboard_status.deserialize_json(
+            capo_iot_wireless.types.onboard_status._deserialize_json(
                 data["OnboardingStatus"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ImportedSidewalkDevice:
         import capo_iot_wireless.types.last_update_time
 
         out["last_update_time"] = (
-            capo_iot_wireless.types.last_update_time.deserialize_json(
+            capo_iot_wireless.types.last_update_time._deserialize_json(
                 data["LastUpdateTime"]
             )
         )

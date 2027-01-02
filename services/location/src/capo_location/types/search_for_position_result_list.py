@@ -11,7 +11,7 @@ SearchForPositionResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SearchForPositionResultList:
+def _deserialize_json(data: list) -> SearchForPositionResultList:
     import capo_location.types.search_for_position_result
 
     out: SearchForPositionResultList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SearchForPositionResultList:
         if item is None:
             continue
         out.append(
-            capo_location.types.search_for_position_result.deserialize_json(item)
+            capo_location.types.search_for_position_result._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SearchForPositionResultList) -> list[Any]:
+def _redact_sensitive(value: SearchForPositionResultList) -> list[Any]:
     import capo_location.types.search_for_position_result
 
     return [
-        capo_location.types.search_for_position_result.redact_sensitive(item)
+        capo_location.types.search_for_position_result._redact_sensitive(item)
         for item in value
     ]

@@ -42,13 +42,13 @@ class AttributeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeFilter) -> dict:
+def _serialize_aws_json_1_1(value: AttributeFilter) -> dict:
     out: dict = {}
     if "and_all_filters" in value:
         import capo_kendra.types.attribute_filter_list
 
         out["AndAllFilters"] = (
-            capo_kendra.types.attribute_filter_list.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_filter_list._serialize_aws_json_1_1(
                 value["and_all_filters"]
             )
         )
@@ -56,27 +56,27 @@ def serialize_aws_json_1_1(value: AttributeFilter) -> dict:
         import capo_kendra.types.attribute_filter_list
 
         out["OrAllFilters"] = (
-            capo_kendra.types.attribute_filter_list.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_filter_list._serialize_aws_json_1_1(
                 value["or_all_filters"]
             )
         )
     if "not_filter" in value:
         import capo_kendra.types.attribute_filter
 
-        out["NotFilter"] = capo_kendra.types.attribute_filter.serialize_aws_json_1_1(
+        out["NotFilter"] = capo_kendra.types.attribute_filter._serialize_aws_json_1_1(
             value["not_filter"]
         )
     if "equals_to" in value:
         import capo_kendra.types.document_attribute
 
-        out["EqualsTo"] = capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+        out["EqualsTo"] = capo_kendra.types.document_attribute._serialize_aws_json_1_1(
             value["equals_to"]
         )
     if "contains_all" in value:
         import capo_kendra.types.document_attribute
 
         out["ContainsAll"] = (
-            capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._serialize_aws_json_1_1(
                 value["contains_all"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: AttributeFilter) -> dict:
         import capo_kendra.types.document_attribute
 
         out["ContainsAny"] = (
-            capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._serialize_aws_json_1_1(
                 value["contains_any"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: AttributeFilter) -> dict:
         import capo_kendra.types.document_attribute
 
         out["GreaterThan"] = (
-            capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._serialize_aws_json_1_1(
                 value["greater_than"]
             )
         )
@@ -100,21 +100,21 @@ def serialize_aws_json_1_1(value: AttributeFilter) -> dict:
         import capo_kendra.types.document_attribute
 
         out["GreaterThanOrEquals"] = (
-            capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._serialize_aws_json_1_1(
                 value["greater_than_or_equals"]
             )
         )
     if "less_than" in value:
         import capo_kendra.types.document_attribute
 
-        out["LessThan"] = capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+        out["LessThan"] = capo_kendra.types.document_attribute._serialize_aws_json_1_1(
             value["less_than"]
         )
     if "less_than_or_equals" in value:
         import capo_kendra.types.document_attribute
 
         out["LessThanOrEquals"] = (
-            capo_kendra.types.document_attribute.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute._serialize_aws_json_1_1(
                 value["less_than_or_equals"]
             )
         )

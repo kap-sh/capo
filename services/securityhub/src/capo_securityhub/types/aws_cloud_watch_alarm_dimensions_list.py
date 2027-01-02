@@ -11,20 +11,20 @@ AwsCloudWatchAlarmDimensionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudWatchAlarmDimensionsList) -> list:
+def _serialize_json(value: AwsCloudWatchAlarmDimensionsList) -> list:
     import capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details.serialize_json(
+            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsCloudWatchAlarmDimensionsList:
+def _deserialize_json(data: list) -> AwsCloudWatchAlarmDimensionsList:
     import capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details
 
     out: AwsCloudWatchAlarmDimensionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsCloudWatchAlarmDimensionsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details.deserialize_json(
+            capo_securityhub.types.aws_cloud_watch_alarm_dimensions_details._deserialize_json(
                 item
             )
         )

@@ -14,7 +14,7 @@ class DescribeResiliencyPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResiliencyPolicyRequest) -> dict:
+def _serialize_json(value: DescribeResiliencyPolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     return out

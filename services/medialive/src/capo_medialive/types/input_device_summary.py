@@ -70,7 +70,7 @@ class InputDeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputDeviceSummary:
+def _deserialize_json(data: dict) -> InputDeviceSummary:
     out: InputDeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.input_device_connection_state
 
         out["connection_state"] = (
-            capo_medialive.types.input_device_connection_state.deserialize_json(
+            capo_medialive.types.input_device_connection_state._deserialize_json(
                 data["connectionState"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.device_settings_sync_state
 
         out["device_settings_sync_state"] = (
-            capo_medialive.types.device_settings_sync_state.deserialize_json(
+            capo_medialive.types.device_settings_sync_state._deserialize_json(
                 data["deviceSettingsSyncState"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.device_update_status
 
         out["device_update_status"] = (
-            capo_medialive.types.device_update_status.deserialize_json(
+            capo_medialive.types.device_update_status._deserialize_json(
                 data["deviceUpdateStatus"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.input_device_hd_settings
 
         out["hd_device_settings"] = (
-            capo_medialive.types.input_device_hd_settings.deserialize_json(
+            capo_medialive.types.input_device_hd_settings._deserialize_json(
                 data["hdDeviceSettings"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.input_device_network_settings
 
         out["network_settings"] = (
-            capo_medialive.types.input_device_network_settings.deserialize_json(
+            capo_medialive.types.input_device_network_settings._deserialize_json(
                 data["networkSettings"]
             )
         )
@@ -125,28 +125,28 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
     if data.get("type") is not None:
         import capo_medialive.types.input_device_type
 
-        out["type"] = capo_medialive.types.input_device_type.deserialize_json(
+        out["type"] = capo_medialive.types.input_device_type._deserialize_json(
             data["type"]
         )
     if data.get("uhdDeviceSettings") is not None:
         import capo_medialive.types.input_device_uhd_settings
 
         out["uhd_device_settings"] = (
-            capo_medialive.types.input_device_uhd_settings.deserialize_json(
+            capo_medialive.types.input_device_uhd_settings._deserialize_json(
                 data["uhdDeviceSettings"]
             )
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
     if data.get("medialiveInputArns") is not None:
         import capo_medialive.types.__list_of__string
 
         out["medialive_input_arns"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["medialiveInputArns"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> InputDeviceSummary:
         import capo_medialive.types.input_device_output_type
 
         out["output_type"] = (
-            capo_medialive.types.input_device_output_type.deserialize_json(
+            capo_medialive.types.input_device_output_type._deserialize_json(
                 data["outputType"]
             )
         )

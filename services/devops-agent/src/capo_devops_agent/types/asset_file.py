@@ -27,7 +27,7 @@ class AssetFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetFile:
+def _deserialize_json(data: dict) -> AssetFile:
     out: AssetFile = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AssetFile:
     if data.get("content") is not None:
         import capo_devops_agent.types.asset_file_body
 
-        out["content"] = capo_devops_agent.types.asset_file_body.deserialize_json(
+        out["content"] = capo_devops_agent.types.asset_file_body._deserialize_json(
             data["content"]
         )
     else:
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> AssetFile:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["created_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -60,8 +62,10 @@ def deserialize_json(data: dict) -> AssetFile:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["updated_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

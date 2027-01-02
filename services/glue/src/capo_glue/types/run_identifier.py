@@ -16,7 +16,7 @@ class RunIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: RunIdentifier) -> dict:
     out: dict = {}
     if "run_id" in value:
         out["RunId"] = value["run_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: RunIdentifier) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RunIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> RunIdentifier:
     out: RunIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:
         out["run_id"] = data["RunId"]

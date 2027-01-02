@@ -17,7 +17,7 @@ class CreateLensVersionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLensVersionOutput:
+def _deserialize_json(data: dict) -> CreateLensVersionOutput:
     out: CreateLensVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:
         out["lens_arn"] = data["LensArn"]

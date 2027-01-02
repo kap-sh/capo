@@ -18,13 +18,13 @@ class ListMemoriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMemoriesOutput:
+def _deserialize_json(data: dict) -> ListMemoriesOutput:
     out: ListMemoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("memories") is not None:
         import capo_bedrock_agentcore_control.types.memory_summary_list
 
         out["memories"] = (
-            capo_bedrock_agentcore_control.types.memory_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_summary_list._deserialize_json(
                 data["memories"]
             )
         )

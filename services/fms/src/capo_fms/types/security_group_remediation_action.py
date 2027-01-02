@@ -29,13 +29,13 @@ class SecurityGroupRemediationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
+def _deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
     out: SecurityGroupRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("RemediationActionType") is not None:
         import capo_fms.types.remediation_action_type
 
         out["remediation_action_type"] = (
-            capo_fms.types.remediation_action_type.deserialize_aws_json_1_1(
+            capo_fms.types.remediation_action_type._deserialize_aws_json_1_1(
                 data["RemediationActionType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
         import capo_fms.types.security_group_rule_description
 
         out["remediation_result"] = (
-            capo_fms.types.security_group_rule_description.deserialize_aws_json_1_1(
+            capo_fms.types.security_group_rule_description._deserialize_aws_json_1_1(
                 data["RemediationResult"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SecurityGroupRemediationAction:
+def _deserialize_cbor(data: dict) -> SecurityGroupRemediationAction:
     out: SecurityGroupRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("RemediationActionType") is not None:
         import capo_fms.types.remediation_action_type
 
         out["remediation_action_type"] = (
-            capo_fms.types.remediation_action_type.deserialize_cbor(
+            capo_fms.types.remediation_action_type._deserialize_cbor(
                 data["RemediationActionType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> SecurityGroupRemediationAction:
         import capo_fms.types.security_group_rule_description
 
         out["remediation_result"] = (
-            capo_fms.types.security_group_rule_description.deserialize_cbor(
+            capo_fms.types.security_group_rule_description._deserialize_cbor(
                 data["RemediationResult"]
             )
         )

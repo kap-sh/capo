@@ -26,12 +26,12 @@ class MembershipPaymentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipPaymentConfiguration) -> dict:
+def _serialize_json(value: MembershipPaymentConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.membership_query_compute_payment_config
 
     out["queryCompute"] = (
-        capo_cleanrooms.types.membership_query_compute_payment_config.serialize_json(
+        capo_cleanrooms.types.membership_query_compute_payment_config._serialize_json(
             value["query_compute"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: MembershipPaymentConfiguration) -> dict:
         import capo_cleanrooms.types.membership_ml_payment_config
 
         out["machineLearning"] = (
-            capo_cleanrooms.types.membership_ml_payment_config.serialize_json(
+            capo_cleanrooms.types.membership_ml_payment_config._serialize_json(
                 value["machine_learning"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: MembershipPaymentConfiguration) -> dict:
         import capo_cleanrooms.types.membership_job_compute_payment_config
 
         out["jobCompute"] = (
-            capo_cleanrooms.types.membership_job_compute_payment_config.serialize_json(
+            capo_cleanrooms.types.membership_job_compute_payment_config._serialize_json(
                 value["job_compute"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MembershipPaymentConfiguration:
+def _deserialize_json(data: dict) -> MembershipPaymentConfiguration:
     out: MembershipPaymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("queryCompute") is not None:
         import capo_cleanrooms.types.membership_query_compute_payment_config
 
         out["query_compute"] = (
-            capo_cleanrooms.types.membership_query_compute_payment_config.deserialize_json(
+            capo_cleanrooms.types.membership_query_compute_payment_config._deserialize_json(
                 data["queryCompute"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MembershipPaymentConfiguration:
         import capo_cleanrooms.types.membership_ml_payment_config
 
         out["machine_learning"] = (
-            capo_cleanrooms.types.membership_ml_payment_config.deserialize_json(
+            capo_cleanrooms.types.membership_ml_payment_config._deserialize_json(
                 data["machineLearning"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> MembershipPaymentConfiguration:
         import capo_cleanrooms.types.membership_job_compute_payment_config
 
         out["job_compute"] = (
-            capo_cleanrooms.types.membership_job_compute_payment_config.deserialize_json(
+            capo_cleanrooms.types.membership_job_compute_payment_config._deserialize_json(
                 data["jobCompute"]
             )
         )

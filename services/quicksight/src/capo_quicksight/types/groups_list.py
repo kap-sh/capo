@@ -9,9 +9,9 @@ GroupsList: TypeAlias = list["capo_quicksight.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupsList) -> list:
+def _serialize_json(value: GroupsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GroupsList:
+def _deserialize_json(data: list) -> GroupsList:
     return [item for item in data if item is not None]

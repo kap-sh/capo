@@ -30,7 +30,7 @@ class CreateWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowRunRequest) -> dict:
+def _serialize_json(value: CreateWorkflowRunRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     if "client_token" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: CreateWorkflowRunRequest) -> dict:
         out["logGroupName"] = value["log_group_name"]
     import capo_nova_act.types.client_info
 
-    out["clientInfo"] = capo_nova_act.types.client_info.serialize_json(
+    out["clientInfo"] = capo_nova_act.types.client_info._serialize_json(
         value["client_info"]
     )
     return out

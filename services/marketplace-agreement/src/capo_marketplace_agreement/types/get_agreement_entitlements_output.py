@@ -19,13 +19,13 @@ class GetAgreementEntitlementsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAgreementEntitlementsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAgreementEntitlementsOutput:
     out: GetAgreementEntitlementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementEntitlements") is not None:
         import capo_marketplace_agreement.types.agreement_entitlement_list
 
         out["agreement_entitlements"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_entitlement_list._deserialize_aws_json_1_0(
                 data["agreementEntitlements"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementEntitlementsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAgreementEntitlementsOutput:
+def _deserialize_cbor(data: dict) -> GetAgreementEntitlementsOutput:
     out: GetAgreementEntitlementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementEntitlements") is not None:
         import capo_marketplace_agreement.types.agreement_entitlement_list
 
         out["agreement_entitlements"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_list.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_entitlement_list._deserialize_cbor(
                 data["agreementEntitlements"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> GetAgreementEntitlementsOutput:
     return out
 
 
-def redact_sensitive(value: GetAgreementEntitlementsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgreementEntitlementsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agreement_entitlements" in value:
         import capo_marketplace_agreement.types.agreement_entitlement_list
 
         out["agreement_entitlements"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_list.redact_sensitive(
+            capo_marketplace_agreement.types.agreement_entitlement_list._redact_sensitive(
                 value["agreement_entitlements"]
             )
         )

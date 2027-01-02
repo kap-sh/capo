@@ -39,7 +39,7 @@ class UpdateVehicleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
     out: dict = {}
     out["vehicleName"] = value["vehicle_name"]
     if "model_manifest_arn" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
         import capo_iotfleetwise.types.attributes_map
 
         out["attributes"] = (
-            capo_iotfleetwise.types.attributes_map.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.attributes_map._serialize_aws_json_1_0(
                 value["attributes"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
         import capo_iotfleetwise.types.update_mode
 
         out["attributeUpdateMode"] = (
-            capo_iotfleetwise.types.update_mode.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.update_mode._serialize_aws_json_1_0(
                 value["attribute_update_mode"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
         import capo_iotfleetwise.types.state_template_associations
 
         out["stateTemplatesToAdd"] = (
-            capo_iotfleetwise.types.state_template_associations.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_associations._serialize_aws_json_1_0(
                 value["state_templates_to_add"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
         import capo_iotfleetwise.types.state_template_association_identifiers
 
         out["stateTemplatesToRemove"] = (
-            capo_iotfleetwise.types.state_template_association_identifiers.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_association_identifiers._serialize_aws_json_1_0(
                 value["state_templates_to_remove"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: UpdateVehicleRequest) -> dict:
         import capo_iotfleetwise.types.state_template_associations
 
         out["stateTemplatesToUpdate"] = (
-            capo_iotfleetwise.types.state_template_associations.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_associations._serialize_aws_json_1_0(
                 value["state_templates_to_update"]
             )
         )

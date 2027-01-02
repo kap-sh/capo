@@ -8,6 +8,6 @@ class DeleteScheduledActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteScheduledActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteScheduledActionResponse:
     out: DeleteScheduledActionResponse = {}  # type: ignore[typeddict-item]
     return out

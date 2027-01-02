@@ -9,9 +9,9 @@ PermissionsList: TypeAlias = list["capo_assurance.types.permission.Permission"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionsList) -> list:
+def _serialize_cbor(value: PermissionsList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> PermissionsList:
+def _deserialize_cbor(data: list) -> PermissionsList:
     return [item for item in data if item is not None]

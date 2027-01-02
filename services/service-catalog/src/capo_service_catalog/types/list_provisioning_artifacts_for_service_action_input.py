@@ -25,7 +25,7 @@ class ListProvisioningArtifactsForServiceActionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListProvisioningArtifactsForServiceActionInput,
 ) -> dict:
     out: dict = {}
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProvisioningArtifactsForServiceActionInput) -> dict:
+def _serialize_cbor(value: ListProvisioningArtifactsForServiceActionInput) -> dict:
     out: dict = {}
     out["ServiceActionId"] = value["service_action_id"]
     if "page_size" in value:

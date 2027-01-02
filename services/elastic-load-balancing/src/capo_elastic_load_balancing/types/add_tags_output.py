@@ -10,6 +10,6 @@ class AddTagsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AddTagsOutput:
+def _deserialize_query(el: Element) -> AddTagsOutput:
     out: AddTagsOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -53,7 +53,7 @@ class AwsSnsTopicDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSnsTopicDetails) -> dict:
+def _serialize_json(value: AwsSnsTopicDetails) -> dict:
     out: dict = {}
     if "kms_master_key_id" in value:
         out["KmsMasterKeyId"] = value["kms_master_key_id"]
@@ -61,7 +61,7 @@ def serialize_json(value: AwsSnsTopicDetails) -> dict:
         import capo_securityhub.types.aws_sns_topic_subscription_list
 
         out["Subscription"] = (
-            capo_securityhub.types.aws_sns_topic_subscription_list.serialize_json(
+            capo_securityhub.types.aws_sns_topic_subscription_list._serialize_json(
                 value["subscription"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: AwsSnsTopicDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsSnsTopicDetails:
+def _deserialize_json(data: dict) -> AwsSnsTopicDetails:
     out: AwsSnsTopicDetails = {}  # type: ignore[typeddict-item]
     if data.get("KmsMasterKeyId") is not None:
         out["kms_master_key_id"] = data["KmsMasterKeyId"]
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> AwsSnsTopicDetails:
         import capo_securityhub.types.aws_sns_topic_subscription_list
 
         out["subscription"] = (
-            capo_securityhub.types.aws_sns_topic_subscription_list.deserialize_json(
+            capo_securityhub.types.aws_sns_topic_subscription_list._deserialize_json(
                 data["Subscription"]
             )
         )

@@ -191,7 +191,7 @@ class AsyncArtifactClient:
         self.report_resource = AsyncReportResource(self)
         self.term_resource = AsyncTermResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -263,7 +263,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_artifact.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -315,7 +315,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_artifact.types.tag_resource_request.TagResourceRequest = {
@@ -368,7 +368,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_artifact.types.untag_resource_request.UntagResourceRequest = {
@@ -421,7 +421,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_artifact.types.get_account_settings_request.GetAccountSettingsRequest = {}
@@ -479,7 +479,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSettings")
         )
         input_: capo_artifact.types.put_account_settings_request.PutAccountSettingsRequest = {}
@@ -555,12 +555,12 @@ class AsyncArtifactClient:
             import capo_artifact.types.create_compliance_inquiry_request
 
             return (
-                capo_artifact.types.create_compliance_inquiry_request.redact_sensitive(
+                capo_artifact.types.create_compliance_inquiry_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateComplianceInquiry", redact_input=_redact_input),
         )
@@ -636,13 +636,11 @@ class AsyncArtifactClient:
         ) -> dict[str, Any]:
             import capo_artifact.types.export_compliance_inquiry_response
 
-            return (
-                capo_artifact.types.export_compliance_inquiry_response.redact_sensitive(
-                    output
-                )
+            return capo_artifact.types.export_compliance_inquiry_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExportComplianceInquiry", redact_output=_redact_output),
         )
@@ -703,7 +701,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceInquiryMetadata")
         )
         input_: capo_artifact.types.get_compliance_inquiry_metadata_request.GetComplianceInquiryMetadataRequest = {
@@ -765,7 +763,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiries")
         )
         input_: capo_artifact.types.list_compliance_inquiries_request.ListComplianceInquiriesRequest = {}
@@ -857,7 +855,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiryQueries")
         )
         input_: capo_artifact.types.list_compliance_inquiry_queries_request.ListComplianceInquiryQueriesRequest = {
@@ -963,11 +961,11 @@ class AsyncArtifactClient:
         ) -> dict[str, Any]:
             import capo_artifact.types.put_compliance_inquiry_feedback_request
 
-            return capo_artifact.types.put_compliance_inquiry_feedback_request.redact_sensitive(
+            return capo_artifact.types.put_compliance_inquiry_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutComplianceInquiryFeedback", redact_input=_redact_input
@@ -1043,7 +1041,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomerAgreements")
         )
         input_: capo_artifact.types.list_customer_agreements_request.ListCustomerAgreementsRequest = {}
@@ -1133,7 +1131,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReportMetadata")
         )
         input_: capo_artifact.types.get_report_metadata_request.GetReportMetadataRequest = {
@@ -1198,7 +1196,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReports")
         )
         input_: capo_artifact.types.list_reports_request.ListReportsRequest = {}
@@ -1293,7 +1291,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReport")
         )
         input_: capo_artifact.types.get_report_request.GetReportRequest = {
@@ -1359,7 +1357,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTermForReport")
         )
         input_: capo_artifact.types.get_term_for_report_request.GetTermForReportRequest = {
@@ -1427,7 +1425,7 @@ class AsyncArtifactClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReportVersions")
         )
         input_: capo_artifact.types.list_report_versions_request.ListReportVersionsRequest = {

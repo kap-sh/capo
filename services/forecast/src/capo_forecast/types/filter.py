@@ -20,14 +20,14 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     import capo_forecast.types.filter_condition_string
 
     out["Condition"] = (
-        capo_forecast.types.filter_condition_string.serialize_aws_json_1_1(
+        capo_forecast.types.filter_condition_string._serialize_aws_json_1_1(
             value["condition"]
         )
     )

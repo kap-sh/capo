@@ -30,7 +30,7 @@ class AzureConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AzureConfiguration) -> dict:
     out: dict = {}
     out["TenantId"] = value["tenant_id"]
     if "tenant_display_name" in value:
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: AzureConfiguration) -> dict:
     if "targets" in value:
         import capo_ssm.types.configuration_targets
 
-        out["Targets"] = capo_ssm.types.configuration_targets.serialize_aws_json_1_1(
+        out["Targets"] = capo_ssm.types.configuration_targets._serialize_aws_json_1_1(
             value["targets"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AzureConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AzureConfiguration:
     out: AzureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> AzureConfiguration:
     if data.get("Targets") is not None:
         import capo_ssm.types.configuration_targets
 
-        out["targets"] = capo_ssm.types.configuration_targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.configuration_targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     return out

@@ -19,12 +19,12 @@ ConverseOutput: TypeAlias = ConverseOutputMessageMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConverseOutput:
+def _deserialize_json(data: dict) -> ConverseOutput:
     if data.get("message") is not None:
         import capo_bedrock_runtime.types.message
 
         return {
-            "message": capo_bedrock_runtime.types.message.deserialize_json(
+            "message": capo_bedrock_runtime.types.message._deserialize_json(
                 data["message"]
             )
         }
@@ -37,12 +37,12 @@ def deserialize_json(data: dict) -> ConverseOutput:
         raise DeserializationError("ConverseOutput: no recognized variant key")
 
 
-def redact_sensitive(value: ConverseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ConverseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         import capo_bedrock_runtime.types.message
 
-        out["message"] = capo_bedrock_runtime.types.message.redact_sensitive(
+        out["message"] = capo_bedrock_runtime.types.message._redact_sensitive(
             value["message"]
         )
     return out

@@ -22,6 +22,6 @@ class CompleteMultipartUploadInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteMultipartUploadInput) -> dict:
+def _serialize_json(value: CompleteMultipartUploadInput) -> dict:
     out: dict = {}
     return out

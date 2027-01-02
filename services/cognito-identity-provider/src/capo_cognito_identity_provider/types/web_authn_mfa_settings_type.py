@@ -14,7 +14,7 @@ class WebAuthnMfaSettingsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnMfaSettingsType) -> dict:
+def _serialize_aws_json_1_1(value: WebAuthnMfaSettingsType) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

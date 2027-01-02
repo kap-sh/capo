@@ -38,43 +38,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IllegalSessionStateException":
-            raise capo_glue.errors.illegal_session_state_exception.IllegalSessionStateException.from_aws_json_1_1(
+            raise capo_glue.errors.illegal_session_state_exception.IllegalSessionStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNumberLimitExceededException":
-            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException.from_aws_json_1_1(
+            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SessionBusyException":
-            raise capo_glue.errors.session_busy_exception.SessionBusyException.from_aws_json_1_1(
+            raise capo_glue.errors.session_busy_exception.SessionBusyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_glue.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_glue.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.run_statement_response.RunStatementResponse:
     out: capo_glue.types.run_statement_response.RunStatementResponse = (
-        capo_glue.types.run_statement_response.deserialize_aws_json_1_1(
+        capo_glue.types.run_statement_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.run_statement_response.RunStatementResponse:
     out: capo_glue.types.run_statement_response.RunStatementResponse = (
-        capo_glue.types.run_statement_response.deserialize_aws_json_1_1(
+        capo_glue.types.run_statement_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.RunStatement"
     body: bytes | None = json.dumps(
-        capo_glue.types.run_statement_request.serialize_aws_json_1_1(input_),
+        capo_glue.types.run_statement_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -40,7 +40,9 @@ class VirtualEdgeNetworkGatewayAllowedAdvertisement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayAllowedAdvertisement:
+def _deserialize_ec2_query(
+    el: Element,
+) -> VirtualEdgeNetworkGatewayAllowedAdvertisement:
     out: VirtualEdgeNetworkGatewayAllowedAdvertisement = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_id = el.find("virtualEdgeNetworkGatewayId")
     if child_virtual_edge_network_gateway_id is not None:
@@ -64,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayAllowedAdvert
         import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_state
 
         out["state"] = (
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_state.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -76,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayAllowedAdvert
         import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list
 
         out["types"] = (
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list._deserialize_ec2_query(
                 child_types
             )
         )

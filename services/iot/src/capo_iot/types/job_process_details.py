@@ -50,13 +50,13 @@ class JobProcessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobProcessDetails:
+def _deserialize_json(data: dict) -> JobProcessDetails:
     out: JobProcessDetails = {}  # type: ignore[typeddict-item]
     if data.get("processingTargets") is not None:
         import capo_iot.types.processing_target_name_list
 
         out["processing_targets"] = (
-            capo_iot.types.processing_target_name_list.deserialize_json(
+            capo_iot.types.processing_target_name_list._deserialize_json(
                 data["processingTargets"]
             )
         )

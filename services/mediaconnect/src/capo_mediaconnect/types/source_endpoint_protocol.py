@@ -11,9 +11,9 @@ SourceEndpointProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceEndpointProtocol) -> str:
+def _serialize_json(value: SourceEndpointProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SourceEndpointProtocol:
+def _deserialize_json(data: str) -> SourceEndpointProtocol:
     return cast(SourceEndpointProtocol, data)

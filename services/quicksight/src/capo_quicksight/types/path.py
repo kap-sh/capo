@@ -9,5 +9,5 @@ Path: TypeAlias = list["capo_quicksight.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Path:
+def _deserialize_json(data: list) -> Path:
     return [item for item in data if item is not None]

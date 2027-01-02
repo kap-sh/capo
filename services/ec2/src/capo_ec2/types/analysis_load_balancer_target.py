@@ -27,7 +27,7 @@ class AnalysisLoadBalancerTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisLoadBalancerTarget:
+def _deserialize_ec2_query(el: Element) -> AnalysisLoadBalancerTarget:
     out: AnalysisLoadBalancerTarget = {}  # type: ignore[typeddict-item]
     child_address = el.find("address")
     if child_address is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> AnalysisLoadBalancerTarget:
     if child_instance is not None:
         import capo_ec2.types.analysis_component
 
-        out["instance"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["instance"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_instance
         )
     child_port = el.find("port")

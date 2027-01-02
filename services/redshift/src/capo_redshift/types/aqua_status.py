@@ -12,9 +12,9 @@ AquaStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AquaStatus:
+def _from_query_text(text: str) -> AquaStatus:
     return cast(AquaStatus, text)
 
 
-def deserialize_query(el: Element) -> AquaStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AquaStatus:
+    return _from_query_text(el.text or "")

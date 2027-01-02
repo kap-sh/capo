@@ -43,7 +43,7 @@ class GetWebFunctionRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
+def _deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     out: GetWebFunctionRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     if data.get("buildConfig") is not None:
         import capo_lambda_web.types.build_config
 
-        out["build_config"] = capo_lambda_web.types.build_config.deserialize_json(
+        out["build_config"] = capo_lambda_web.types.build_config._deserialize_json(
             data["buildConfig"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     if data.get("serviceConfig") is not None:
         import capo_lambda_web.types.service_config
 
-        out["service_config"] = capo_lambda_web.types.service_config.deserialize_json(
+        out["service_config"] = capo_lambda_web.types.service_config._deserialize_json(
             data["serviceConfig"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     if data.get("state") is not None:
         import capo_lambda_web.types.revision_state
 
-        out["state"] = capo_lambda_web.types.revision_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.revision_state._deserialize_json(
             data["state"]
         )
     else:
@@ -100,13 +100,13 @@ def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     if data.get("errors") is not None:
         import capo_lambda_web.types.revision_errors
 
-        out["errors"] = capo_lambda_web.types.revision_errors.deserialize_json(
+        out["errors"] = capo_lambda_web.types.revision_errors._deserialize_json(
             data["errors"]
         )
     if data.get("createdAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["created_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["created_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -116,12 +116,12 @@ def deserialize_json(data: dict) -> GetWebFunctionRevisionResponse:
     return out
 
 
-def redact_sensitive(value: GetWebFunctionRevisionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetWebFunctionRevisionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_config" in value:
         import capo_lambda_web.types.service_config
 
-        out["service_config"] = capo_lambda_web.types.service_config.redact_sensitive(
+        out["service_config"] = capo_lambda_web.types.service_config._redact_sensitive(
             value["service_config"]
         )
     return out

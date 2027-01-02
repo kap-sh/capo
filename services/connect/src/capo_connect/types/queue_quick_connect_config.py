@@ -17,14 +17,14 @@ class QueueQuickConnectConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueQuickConnectConfig) -> dict:
+def _serialize_json(value: QueueQuickConnectConfig) -> dict:
     out: dict = {}
     out["QueueId"] = value["queue_id"]
     out["ContactFlowId"] = value["contact_flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> QueueQuickConnectConfig:
+def _deserialize_json(data: dict) -> QueueQuickConnectConfig:
     out: QueueQuickConnectConfig = {}  # type: ignore[typeddict-item]
     if data.get("QueueId") is not None:
         out["queue_id"] = data["QueueId"]

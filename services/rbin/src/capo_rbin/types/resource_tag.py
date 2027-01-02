@@ -19,7 +19,7 @@ class ResourceTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTag) -> dict:
+def _serialize_json(value: ResourceTag) -> dict:
     out: dict = {}
     out["ResourceTagKey"] = value["resource_tag_key"]
     if "resource_tag_value" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: ResourceTag) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTag:
+def _deserialize_json(data: dict) -> ResourceTag:
     out: ResourceTag = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTagKey") is not None:
         out["resource_tag_key"] = data["ResourceTagKey"]

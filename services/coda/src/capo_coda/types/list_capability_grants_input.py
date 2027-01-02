@@ -35,7 +35,7 @@ class ListCapabilityGrantsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["AccessGroupArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["access_group_arn"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["CapabilityArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["capability_arn"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["DelegationArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["delegation_arn"]
             )
         )
@@ -69,20 +69,22 @@ def serialize_aws_json_1_0(value: ListCapabilityGrantsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["LinkedAccountArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["linked_account_arn"]
             )
         )
     if "status" in value:
         import capo_coda.types.grant_status_filter_list
 
-        out["Status"] = capo_coda.types.grant_status_filter_list.serialize_aws_json_1_0(
-            value["status"]
+        out["Status"] = (
+            capo_coda.types.grant_status_filter_list._serialize_aws_json_1_0(
+                value["status"]
+            )
         )
     if "type" in value:
         import capo_coda.types.grant_type_filter_list
 
-        out["Type"] = capo_coda.types.grant_type_filter_list.serialize_aws_json_1_0(
+        out["Type"] = capo_coda.types.grant_type_filter_list._serialize_aws_json_1_0(
             value["type"]
         )
     return out

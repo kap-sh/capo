@@ -34,7 +34,7 @@ class UpdateFailoverSlateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFailoverSlateConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateFailoverSlateConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:

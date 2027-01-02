@@ -16,26 +16,26 @@ class FailoverCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverCondition) -> dict:
+def _serialize_json(value: FailoverCondition) -> dict:
     out: dict = {}
     if "failover_condition_settings" in value:
         import capo_medialive.types.failover_condition_settings
 
         out["failoverConditionSettings"] = (
-            capo_medialive.types.failover_condition_settings.serialize_json(
+            capo_medialive.types.failover_condition_settings._serialize_json(
                 value["failover_condition_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FailoverCondition:
+def _deserialize_json(data: dict) -> FailoverCondition:
     out: FailoverCondition = {}  # type: ignore[typeddict-item]
     if data.get("failoverConditionSettings") is not None:
         import capo_medialive.types.failover_condition_settings
 
         out["failover_condition_settings"] = (
-            capo_medialive.types.failover_condition_settings.deserialize_json(
+            capo_medialive.types.failover_condition_settings._deserialize_json(
                 data["failoverConditionSettings"]
             )
         )

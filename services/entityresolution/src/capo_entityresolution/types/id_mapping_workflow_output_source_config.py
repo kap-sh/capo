@@ -11,20 +11,20 @@ IdMappingWorkflowOutputSourceConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowOutputSourceConfig) -> list:
+def _serialize_json(value: IdMappingWorkflowOutputSourceConfig) -> list:
     import capo_entityresolution.types.id_mapping_workflow_output_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.id_mapping_workflow_output_source.serialize_json(
+            capo_entityresolution.types.id_mapping_workflow_output_source._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> IdMappingWorkflowOutputSourceConfig:
+def _deserialize_json(data: list) -> IdMappingWorkflowOutputSourceConfig:
     import capo_entityresolution.types.id_mapping_workflow_output_source
 
     out: IdMappingWorkflowOutputSourceConfig = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> IdMappingWorkflowOutputSourceConfig:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.id_mapping_workflow_output_source.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_output_source._deserialize_json(
                 item
             )
         )

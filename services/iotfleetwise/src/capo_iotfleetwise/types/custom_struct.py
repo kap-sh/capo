@@ -22,7 +22,7 @@ class CustomStruct(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomStruct) -> dict:
+def _serialize_aws_json_1_0(value: CustomStruct) -> dict:
     out: dict = {}
     out["fullyQualifiedName"] = value["fully_qualified_name"]
     if "description" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: CustomStruct) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomStruct:
+def _deserialize_aws_json_1_0(data: dict) -> CustomStruct:
     out: CustomStruct = {}  # type: ignore[typeddict-item]
     if data.get("fullyQualifiedName") is not None:
         out["fully_qualified_name"] = data["fullyQualifiedName"]

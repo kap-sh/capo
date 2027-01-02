@@ -24,7 +24,7 @@ class AssetFileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetFileSummary:
+def _deserialize_json(data: dict) -> AssetFileSummary:
     out: AssetFileSummary = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -39,8 +39,10 @@ def deserialize_json(data: dict) -> AssetFileSummary:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["created_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -49,8 +51,10 @@ def deserialize_json(data: dict) -> AssetFileSummary:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["updated_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

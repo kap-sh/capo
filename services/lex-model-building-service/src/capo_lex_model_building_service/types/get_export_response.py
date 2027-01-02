@@ -39,7 +39,7 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExportResponse:
+def _deserialize_json(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
         import capo_lex_model_building_service.types.resource_type
 
         out["resource_type"] = (
-            capo_lex_model_building_service.types.resource_type.deserialize_json(
+            capo_lex_model_building_service.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
         import capo_lex_model_building_service.types.export_type
 
         out["export_type"] = (
-            capo_lex_model_building_service.types.export_type.deserialize_json(
+            capo_lex_model_building_service.types.export_type._deserialize_json(
                 data["exportType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
         import capo_lex_model_building_service.types.export_status
 
         out["export_status"] = (
-            capo_lex_model_building_service.types.export_status.deserialize_json(
+            capo_lex_model_building_service.types.export_status._deserialize_json(
                 data["exportStatus"]
             )
         )

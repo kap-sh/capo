@@ -11,7 +11,7 @@ NodeGroupsToRemoveList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: NodeGroupsToRemoveList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,7 +21,7 @@ def serialize_query(
         pairs.append((f"{prefix}.NodeGroupToRemove.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: NodeGroupsToRemoveList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

@@ -21,7 +21,7 @@ class ModifyClusterSnapshotScheduleMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyClusterSnapshotScheduleMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

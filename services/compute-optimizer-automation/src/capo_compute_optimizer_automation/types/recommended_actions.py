@@ -11,7 +11,7 @@ RecommendedActions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RecommendedActions:
+def _deserialize_aws_json_1_0(data: list) -> RecommendedActions:
     import capo_compute_optimizer_automation.types.recommended_action
 
     out: RecommendedActions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendedActions:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.recommended_action.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendedActions:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecommendedActions:
+def _deserialize_cbor(data: list) -> RecommendedActions:
     import capo_compute_optimizer_automation.types.recommended_action
 
     out: RecommendedActions = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> RecommendedActions:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.recommended_action.deserialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action._deserialize_cbor(
                 item
             )
         )

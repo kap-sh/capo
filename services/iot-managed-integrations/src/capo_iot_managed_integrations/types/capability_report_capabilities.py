@@ -11,20 +11,20 @@ CapabilityReportCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityReportCapabilities) -> list:
+def _serialize_json(value: CapabilityReportCapabilities) -> list:
     import capo_iot_managed_integrations.types.capability_report_capability
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.capability_report_capability.serialize_json(
+            capo_iot_managed_integrations.types.capability_report_capability._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CapabilityReportCapabilities:
+def _deserialize_json(data: list) -> CapabilityReportCapabilities:
     import capo_iot_managed_integrations.types.capability_report_capability
 
     out: CapabilityReportCapabilities = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> CapabilityReportCapabilities:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.capability_report_capability.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_capability._deserialize_json(
                 item
             )
         )

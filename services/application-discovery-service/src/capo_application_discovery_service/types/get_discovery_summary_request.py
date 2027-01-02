@@ -8,6 +8,6 @@ class GetDiscoverySummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDiscoverySummaryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDiscoverySummaryRequest) -> dict:
     out: dict = {}
     return out

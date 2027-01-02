@@ -16,14 +16,14 @@ class AzureOidcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureOidcConfig) -> dict:
+def _serialize_aws_json_1_1(value: AzureOidcConfig) -> dict:
     out: dict = {}
     out["TenantId"] = value["tenant_id"]
     out["ClientId"] = value["client_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AzureOidcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AzureOidcConfig:
     out: AzureOidcConfig = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> AzureOidcConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AzureOidcConfig) -> dict:
+def _serialize_cbor(value: AzureOidcConfig) -> dict:
     out: dict = {}
     out["TenantId"] = value["tenant_id"]
     out["ClientId"] = value["client_id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AzureOidcConfig:
+def _deserialize_cbor(data: dict) -> AzureOidcConfig:
     out: AzureOidcConfig = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]

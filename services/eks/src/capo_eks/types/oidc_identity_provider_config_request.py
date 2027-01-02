@@ -29,7 +29,7 @@ class OidcIdentityProviderConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OidcIdentityProviderConfigRequest) -> dict:
+def _serialize_json(value: OidcIdentityProviderConfigRequest) -> dict:
     out: dict = {}
     out["identityProviderConfigName"] = value["identity_provider_config_name"]
     out["issuerUrl"] = value["issuer_url"]
@@ -45,7 +45,7 @@ def serialize_json(value: OidcIdentityProviderConfigRequest) -> dict:
     if "required_claims" in value:
         import capo_eks.types.required_claims_map
 
-        out["requiredClaims"] = capo_eks.types.required_claims_map.serialize_json(
+        out["requiredClaims"] = capo_eks.types.required_claims_map._serialize_json(
             value["required_claims"]
         )
     return out

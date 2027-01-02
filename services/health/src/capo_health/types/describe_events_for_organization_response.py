@@ -19,13 +19,13 @@ class DescribeEventsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventsForOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventsForOrganizationResponse:
     out: DescribeEventsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_health.types.organization_event_list
 
         out["events"] = (
-            capo_health.types.organization_event_list.deserialize_aws_json_1_1(
+            capo_health.types.organization_event_list._deserialize_aws_json_1_1(
                 data["events"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventsForOrganizationRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventsForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventsForOrganizationResponse:
     out: DescribeEventsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_health.types.organization_event_list
 
-        out["events"] = capo_health.types.organization_event_list.deserialize_cbor(
+        out["events"] = capo_health.types.organization_event_list._deserialize_cbor(
             data["events"]
         )
     if data.get("nextToken") is not None:

@@ -14,7 +14,7 @@ class StopReplicationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopReplicationMessage) -> dict:
+def _serialize_aws_json_1_1(value: StopReplicationMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigArn"] = value["replication_config_arn"]
     return out

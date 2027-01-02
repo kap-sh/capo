@@ -42,7 +42,7 @@ class CreateScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScopeInput) -> dict:
+def _serialize_json(value: CreateScopeInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -52,7 +52,7 @@ def serialize_json(value: CreateScopeInput) -> dict:
     import capo_network_security_manager.types.scope_configuration
 
     out["scopeConfiguration"] = (
-        capo_network_security_manager.types.scope_configuration.serialize_json(
+        capo_network_security_manager.types.scope_configuration._serialize_json(
             value["scope_configuration"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_json(value: CreateScopeInput) -> dict:
         import capo_network_security_manager.types.specialized_scope_type
 
         out["specializedScopeType"] = (
-            capo_network_security_manager.types.specialized_scope_type.serialize_json(
+            capo_network_security_manager.types.specialized_scope_type._serialize_json(
                 value["specialized_scope_type"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateScopeInput) -> dict:
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

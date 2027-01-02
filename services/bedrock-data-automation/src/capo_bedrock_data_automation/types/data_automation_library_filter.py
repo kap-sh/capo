@@ -13,7 +13,7 @@ class DataAutomationLibraryFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryFilter) -> dict:
+def _serialize_json(value: DataAutomationLibraryFilter) -> dict:
     out: dict = {}
     out["libraryArn"] = value["library_arn"]
     return out

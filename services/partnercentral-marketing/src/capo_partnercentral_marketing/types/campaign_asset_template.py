@@ -42,7 +42,7 @@ class CampaignAssetTemplate(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
+def _deserialize_cbor(data: dict) -> CampaignAssetTemplate:
     out: CampaignAssetTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
         import capo_partnercentral_marketing.types.campaign_asset_template_type
 
         out["type"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_type.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
         import capo_partnercentral_marketing.types.campaign_asset_template_field_list
 
         out["fields"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_field_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template_field_list._deserialize_cbor(
                 data["Fields"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
         import capo_partnercentral_marketing.types.layout_preview_list
 
         out["layout_previews"] = (
-            capo_partnercentral_marketing.types.layout_preview_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.layout_preview_list._deserialize_cbor(
                 data["LayoutPreviews"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
         import capo_partnercentral_marketing.types.campaign_asset_template_id_list
 
         out["prerequisite_asset_template_ids"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_id_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template_id_list._deserialize_cbor(
                 data["PrerequisiteAssetTemplateIds"]
             )
         )
@@ -97,20 +97,20 @@ def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
         import capo_partnercentral_marketing.types.platform
 
         out["social_platform"] = (
-            capo_partnercentral_marketing.types.platform.deserialize_cbor(
+            capo_partnercentral_marketing.types.platform._deserialize_cbor(
                 data["SocialPlatform"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CampaignAssetTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: CampaignAssetTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:
         import capo_partnercentral_marketing.types.campaign_asset_template_field_list
 
         out["fields"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_field_list.redact_sensitive(
+            capo_partnercentral_marketing.types.campaign_asset_template_field_list._redact_sensitive(
                 value["fields"]
             )
         )

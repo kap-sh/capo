@@ -13,7 +13,7 @@ class NdiDiscoveryServerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiDiscoveryServerConfig) -> dict:
+def _serialize_json(value: NdiDiscoveryServerConfig) -> dict:
     out: dict = {}
     if "discovery_server_address" in value:
         out["discoveryServerAddress"] = value["discovery_server_address"]
@@ -24,7 +24,7 @@ def serialize_json(value: NdiDiscoveryServerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NdiDiscoveryServerConfig:
+def _deserialize_json(data: dict) -> NdiDiscoveryServerConfig:
     out: NdiDiscoveryServerConfig = {}  # type: ignore[typeddict-item]
     if data.get("discoveryServerAddress") is not None:
         out["discovery_server_address"] = data["discoveryServerAddress"]

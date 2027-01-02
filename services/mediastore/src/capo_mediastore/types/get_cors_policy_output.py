@@ -14,13 +14,15 @@ class GetCorsPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCorsPolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetCorsPolicyOutput:
     out: GetCorsPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("CorsPolicy") is not None:
         import capo_mediastore.types.cors_policy
 
-        out["cors_policy"] = capo_mediastore.types.cors_policy.deserialize_aws_json_1_1(
-            data["CorsPolicy"]
+        out["cors_policy"] = (
+            capo_mediastore.types.cors_policy._deserialize_aws_json_1_1(
+                data["CorsPolicy"]
+            )
         )
     else:
         out["cors_policy"] = []

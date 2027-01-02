@@ -17,12 +17,12 @@ class ListRecommendationEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendationEventsResponse:
+def _deserialize_json(data: dict) -> ListRecommendationEventsResponse:
     out: ListRecommendationEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_sesv2.types.recommendation_event_list
 
-        out["events"] = capo_sesv2.types.recommendation_event_list.deserialize_json(
+        out["events"] = capo_sesv2.types.recommendation_event_list._deserialize_json(
             data["Events"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListRecommendationEventsResponse:
     return out
 
 
-def redact_sensitive(value: ListRecommendationEventsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRecommendationEventsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         import capo_sesv2.types.recommendation_event_list
 
-        out["events"] = capo_sesv2.types.recommendation_event_list.redact_sensitive(
+        out["events"] = capo_sesv2.types.recommendation_event_list._redact_sensitive(
             value["events"]
         )
     return out

@@ -11,7 +11,7 @@ LicenseConversionTasks: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LicenseConversionTasks:
+def _deserialize_aws_json_1_1(data: list) -> LicenseConversionTasks:
     import capo_license_manager.types.license_conversion_task
 
     out: LicenseConversionTasks = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LicenseConversionTasks:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.license_conversion_task.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_conversion_task._deserialize_aws_json_1_1(
                 item
             )
         )

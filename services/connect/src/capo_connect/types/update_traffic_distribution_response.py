@@ -8,6 +8,6 @@ class UpdateTrafficDistributionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTrafficDistributionResponse:
+def _deserialize_json(data: dict) -> UpdateTrafficDistributionResponse:
     out: UpdateTrafficDistributionResponse = {}  # type: ignore[typeddict-item]
     return out

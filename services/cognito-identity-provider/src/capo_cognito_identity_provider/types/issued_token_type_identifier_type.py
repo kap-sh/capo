@@ -9,9 +9,9 @@ IssuedTokenTypeIdentifierType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IssuedTokenTypeIdentifierType) -> str:
+def _serialize_aws_json_1_1(value: IssuedTokenTypeIdentifierType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IssuedTokenTypeIdentifierType:
+def _deserialize_aws_json_1_1(data: str) -> IssuedTokenTypeIdentifierType:
     return cast(IssuedTokenTypeIdentifierType, data)

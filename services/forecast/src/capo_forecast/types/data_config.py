@@ -24,14 +24,14 @@ class DataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataConfig) -> dict:
     out: dict = {}
     out["DatasetGroupArn"] = value["dataset_group_arn"]
     if "attribute_configs" in value:
         import capo_forecast.types.attribute_configs
 
         out["AttributeConfigs"] = (
-            capo_forecast.types.attribute_configs.serialize_aws_json_1_1(
+            capo_forecast.types.attribute_configs._serialize_aws_json_1_1(
                 value["attribute_configs"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: DataConfig) -> dict:
         import capo_forecast.types.additional_datasets
 
         out["AdditionalDatasets"] = (
-            capo_forecast.types.additional_datasets.serialize_aws_json_1_1(
+            capo_forecast.types.additional_datasets._serialize_aws_json_1_1(
                 value["additional_datasets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataConfig:
     out: DataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupArn") is not None:
         out["dataset_group_arn"] = data["DatasetGroupArn"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataConfig:
         import capo_forecast.types.attribute_configs
 
         out["attribute_configs"] = (
-            capo_forecast.types.attribute_configs.deserialize_aws_json_1_1(
+            capo_forecast.types.attribute_configs._deserialize_aws_json_1_1(
                 data["AttributeConfigs"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataConfig:
         import capo_forecast.types.additional_datasets
 
         out["additional_datasets"] = (
-            capo_forecast.types.additional_datasets.deserialize_aws_json_1_1(
+            capo_forecast.types.additional_datasets._deserialize_aws_json_1_1(
                 data["AdditionalDatasets"]
             )
         )

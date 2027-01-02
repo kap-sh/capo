@@ -45,31 +45,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DuplicateUserName":
-            raise capo_elasticache.errors.duplicate_user_name_fault.DuplicateUserNameFault.from_query(
+            raise capo_elasticache.errors.duplicate_user_name_fault.DuplicateUserNameFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case "UserAlreadyExists":
-            raise capo_elasticache.errors.user_already_exists_fault.UserAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.user_already_exists_fault.UserAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "UserQuotaExceeded":
-            raise capo_elasticache.errors.user_quota_exceeded_fault.UserQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.user_quota_exceeded_fault.UserQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_response(response: zapros.Response) -> capo_elasticache.types.user.Us
     root = fromstring(response.read())
     result = root.find("CreateUserResult")
     out: capo_elasticache.types.user.User = (
-        capo_elasticache.types.user.deserialize_query(
+        capo_elasticache.types.user._deserialize_query(
             result if result is not None else root
         )
     )
@@ -93,7 +93,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateUserResult")
     out: capo_elasticache.types.user.User = (
-        capo_elasticache.types.user.deserialize_query(
+        capo_elasticache.types.user._deserialize_query(
             result if result is not None else root
         )
     )
@@ -146,7 +146,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateUser"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.create_user_message.serialize_query(input_, pairs, "")
+    capo_elasticache.types.create_user_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

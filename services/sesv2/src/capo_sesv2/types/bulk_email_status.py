@@ -21,5 +21,5 @@ BulkEmailStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BulkEmailStatus:
+def _deserialize_json(data: str) -> BulkEmailStatus:
     return cast(BulkEmailStatus, data)

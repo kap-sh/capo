@@ -19,13 +19,13 @@ class ICD10CMTrait(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ICD10CMTrait:
+def _deserialize_aws_json_1_1(data: dict) -> ICD10CMTrait:
     out: ICD10CMTrait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehendmedical.types.icd10_cm_trait_name
 
         out["name"] = (
-            capo_comprehendmedical.types.icd10_cm_trait_name.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_trait_name._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )
@@ -35,13 +35,15 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMTrait:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ICD10CMTrait:
+def _deserialize_cbor(data: dict) -> ICD10CMTrait:
     out: ICD10CMTrait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehendmedical.types.icd10_cm_trait_name
 
-        out["name"] = capo_comprehendmedical.types.icd10_cm_trait_name.deserialize_cbor(
-            data["Name"]
+        out["name"] = (
+            capo_comprehendmedical.types.icd10_cm_trait_name._deserialize_cbor(
+                data["Name"]
+            )
         )
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])

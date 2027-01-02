@@ -16,7 +16,7 @@ class DescribeInferenceExperimentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInferenceExperimentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInferenceExperimentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

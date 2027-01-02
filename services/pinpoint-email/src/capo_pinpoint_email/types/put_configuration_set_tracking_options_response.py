@@ -8,6 +8,6 @@ class PutConfigurationSetTrackingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConfigurationSetTrackingOptionsResponse:
+def _deserialize_json(data: dict) -> PutConfigurationSetTrackingOptionsResponse:
     out: PutConfigurationSetTrackingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ IdentitySources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IdentitySources:
+def _deserialize_aws_json_1_0(data: list) -> IdentitySources:
     import capo_verifiedpermissions.types.identity_source_item
 
     out: IdentitySources = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> IdentitySources:
         if item is None:
             continue
         out.append(
-            capo_verifiedpermissions.types.identity_source_item.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.identity_source_item._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: IdentitySources) -> list[Any]:
+def _redact_sensitive(value: IdentitySources) -> list[Any]:
     import capo_verifiedpermissions.types.identity_source_item
 
     return [
-        capo_verifiedpermissions.types.identity_source_item.redact_sensitive(item)
+        capo_verifiedpermissions.types.identity_source_item._redact_sensitive(item)
         for item in value
     ]

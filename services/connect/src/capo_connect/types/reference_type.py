@@ -22,9 +22,9 @@ ReferenceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceType) -> str:
+def _serialize_json(value: ReferenceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReferenceType:
+def _deserialize_json(data: str) -> ReferenceType:
     return cast(ReferenceType, data)

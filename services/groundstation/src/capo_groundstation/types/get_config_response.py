@@ -29,7 +29,7 @@ class GetConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigResponse:
+def _deserialize_json(data: dict) -> GetConfigResponse:
     out: GetConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:
         out["config_id"] = data["configId"]
@@ -47,20 +47,22 @@ def deserialize_json(data: dict) -> GetConfigResponse:
         import capo_groundstation.types.config_capability_type
 
         out["config_type"] = (
-            capo_groundstation.types.config_capability_type.deserialize_json(
+            capo_groundstation.types.config_capability_type._deserialize_json(
                 data["configType"]
             )
         )
     if data.get("configData") is not None:
         import capo_groundstation.types.config_type_data
 
-        out["config_data"] = capo_groundstation.types.config_type_data.deserialize_json(
-            data["configData"]
+        out["config_data"] = (
+            capo_groundstation.types.config_type_data._deserialize_json(
+                data["configData"]
+            )
         )
     else:
         out["config_data"] = {"$unknown": {"name": ""}}
     if data.get("tags") is not None:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._deserialize_json(data["tags"])
     return out

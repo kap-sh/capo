@@ -44,7 +44,7 @@ class LoggingStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoggingStatus:
+def _deserialize_query(el: Element) -> LoggingStatus:
     out: LoggingStatus = {}  # type: ignore[typeddict-item]
     child_logging_enabled = el.find("LoggingEnabled")
     if child_logging_enabled is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> LoggingStatus:
         import capo_redshift.types.t_stamp
 
         out["last_successful_delivery_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_last_successful_delivery_time
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> LoggingStatus:
     if child_last_failure_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["last_failure_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["last_failure_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_last_failure_time
         )
     child_last_failure_message = el.find("LastFailureMessage")
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> LoggingStatus:
         import capo_redshift.types.log_destination_type
 
         out["log_destination_type"] = (
-            capo_redshift.types.log_destination_type.deserialize_query(
+            capo_redshift.types.log_destination_type._deserialize_query(
                 child_log_destination_type
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> LoggingStatus:
     if child_log_exports is not None:
         import capo_redshift.types.log_type_list
 
-        out["log_exports"] = capo_redshift.types.log_type_list.deserialize_query(
+        out["log_exports"] = capo_redshift.types.log_type_list._deserialize_query(
             child_log_exports
         )
     child_s3_tables = el.find("S3Tables")
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> LoggingStatus:
         import capo_redshift.types.s3_table_publish_status
 
         out["s3_tables"] = (
-            capo_redshift.types.s3_table_publish_status.deserialize_query(
+            capo_redshift.types.s3_table_publish_status._deserialize_query(
                 child_s3_tables
             )
         )

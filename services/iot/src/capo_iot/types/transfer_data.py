@@ -23,7 +23,7 @@ class TransferData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransferData:
+def _deserialize_json(data: dict) -> TransferData:
     out: TransferData = {}  # type: ignore[typeddict-item]
     if data.get("transferMessage") is not None:
         out["transfer_message"] = data["transferMessage"]
@@ -32,19 +32,19 @@ def deserialize_json(data: dict) -> TransferData:
     if data.get("transferDate") is not None:
         import capo_iot.types.date_type
 
-        out["transfer_date"] = capo_iot.types.date_type.deserialize_json(
+        out["transfer_date"] = capo_iot.types.date_type._deserialize_json(
             data["transferDate"]
         )
     if data.get("acceptDate") is not None:
         import capo_iot.types.date_type
 
-        out["accept_date"] = capo_iot.types.date_type.deserialize_json(
+        out["accept_date"] = capo_iot.types.date_type._deserialize_json(
             data["acceptDate"]
         )
     if data.get("rejectDate") is not None:
         import capo_iot.types.date_type
 
-        out["reject_date"] = capo_iot.types.date_type.deserialize_json(
+        out["reject_date"] = capo_iot.types.date_type._deserialize_json(
             data["rejectDate"]
         )
     return out

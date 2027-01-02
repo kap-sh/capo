@@ -8,6 +8,6 @@ class UpdateThingGroupsForThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateThingGroupsForThingResponse:
+def _deserialize_json(data: dict) -> UpdateThingGroupsForThingResponse:
     out: UpdateThingGroupsForThingResponse = {}  # type: ignore[typeddict-item]
     return out

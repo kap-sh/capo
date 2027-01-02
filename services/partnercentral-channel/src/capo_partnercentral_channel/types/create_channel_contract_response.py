@@ -16,13 +16,13 @@ class CreateChannelContractResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateChannelContractResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateChannelContractResponse:
     out: CreateChannelContractResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelContractDetail") is not None:
         import capo_partnercentral_channel.types.create_channel_contract_detail
 
         out["channel_contract_detail"] = (
-            capo_partnercentral_channel.types.create_channel_contract_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.create_channel_contract_detail._deserialize_aws_json_1_0(
                 data["channelContractDetail"]
             )
         )

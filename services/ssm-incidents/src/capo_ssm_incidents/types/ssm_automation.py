@@ -31,7 +31,7 @@ class SsmAutomation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsmAutomation) -> dict:
+def _serialize_json(value: SsmAutomation) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["documentName"] = value["document_name"]
@@ -42,21 +42,21 @@ def serialize_json(value: SsmAutomation) -> dict:
     if "parameters" in value:
         import capo_ssm_incidents.types.ssm_parameters
 
-        out["parameters"] = capo_ssm_incidents.types.ssm_parameters.serialize_json(
+        out["parameters"] = capo_ssm_incidents.types.ssm_parameters._serialize_json(
             value["parameters"]
         )
     if "dynamic_parameters" in value:
         import capo_ssm_incidents.types.dynamic_ssm_parameters
 
         out["dynamicParameters"] = (
-            capo_ssm_incidents.types.dynamic_ssm_parameters.serialize_json(
+            capo_ssm_incidents.types.dynamic_ssm_parameters._serialize_json(
                 value["dynamic_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SsmAutomation:
+def _deserialize_json(data: dict) -> SsmAutomation:
     out: SsmAutomation = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> SsmAutomation:
     if data.get("parameters") is not None:
         import capo_ssm_incidents.types.ssm_parameters
 
-        out["parameters"] = capo_ssm_incidents.types.ssm_parameters.deserialize_json(
+        out["parameters"] = capo_ssm_incidents.types.ssm_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("dynamicParameters") is not None:
         import capo_ssm_incidents.types.dynamic_ssm_parameters
 
         out["dynamic_parameters"] = (
-            capo_ssm_incidents.types.dynamic_ssm_parameters.deserialize_json(
+            capo_ssm_incidents.types.dynamic_ssm_parameters._deserialize_json(
                 data["dynamicParameters"]
             )
         )

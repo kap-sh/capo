@@ -19,20 +19,20 @@ class ExpirationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpirationSettings) -> dict:
+def _serialize_json(value: ExpirationSettings) -> dict:
     out: dict = {}
     out["ExpirationDays"] = value["expiration_days"]
     import capo_chime_sdk_identity.types.expiration_criterion
 
     out["ExpirationCriterion"] = (
-        capo_chime_sdk_identity.types.expiration_criterion.serialize_json(
+        capo_chime_sdk_identity.types.expiration_criterion._serialize_json(
             value["expiration_criterion"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExpirationSettings:
+def _deserialize_json(data: dict) -> ExpirationSettings:
     out: ExpirationSettings = {}  # type: ignore[typeddict-item]
     if data.get("ExpirationDays") is not None:
         out["expiration_days"] = data["ExpirationDays"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ExpirationSettings:
         import capo_chime_sdk_identity.types.expiration_criterion
 
         out["expiration_criterion"] = (
-            capo_chime_sdk_identity.types.expiration_criterion.deserialize_json(
+            capo_chime_sdk_identity.types.expiration_criterion._deserialize_json(
                 data["ExpirationCriterion"]
             )
         )

@@ -28,7 +28,7 @@ class ListEnvironmentAccountConnectionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentAccountConnectionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListEnvironmentAccountConnectionsInput) -> dict:
     out: dict = {}
     out["requestedBy"] = value["requested_by"]
     if "environment_name" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ListEnvironmentAccountConnectionsInput) -> dic
         import capo_proton.types.environment_account_connection_status_list
 
         out["statuses"] = (
-            capo_proton.types.environment_account_connection_status_list.serialize_aws_json_1_0(
+            capo_proton.types.environment_account_connection_status_list._serialize_aws_json_1_0(
                 value["statuses"]
             )
         )

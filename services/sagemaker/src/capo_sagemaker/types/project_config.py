@@ -19,13 +19,13 @@ class ProjectConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProjectConfig) -> dict:
     out: dict = {}
     if "repository_config" in value:
         import capo_sagemaker.types.repository_config
 
         out["RepositoryConfig"] = (
-            capo_sagemaker.types.repository_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.repository_config._serialize_aws_json_1_1(
                 value["repository_config"]
             )
         )

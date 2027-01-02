@@ -32,16 +32,18 @@ class SupplyChainPolicyException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplyChainPolicyException) -> dict:
+def _serialize_json(value: SupplyChainPolicyException) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["policyArn"] = value["policy_arn"]
     import capo_continuum.types.rule_id_list
 
-    out["ruleIds"] = capo_continuum.types.rule_id_list.serialize_json(value["rule_ids"])
+    out["ruleIds"] = capo_continuum.types.rule_id_list._serialize_json(
+        value["rule_ids"]
+    )
     import capo_continuum.types.package_identity
 
-    out["package"] = capo_continuum.types.package_identity.serialize_json(
+    out["package"] = capo_continuum.types.package_identity._serialize_json(
         value["package"]
     )
     out["justification"] = value["justification"]
@@ -53,7 +55,7 @@ def serialize_json(value: SupplyChainPolicyException) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SupplyChainPolicyException:
+def _deserialize_json(data: dict) -> SupplyChainPolicyException:
     out: SupplyChainPolicyException = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> SupplyChainPolicyException:
     if data.get("ruleIds") is not None:
         import capo_continuum.types.rule_id_list
 
-        out["rule_ids"] = capo_continuum.types.rule_id_list.deserialize_json(
+        out["rule_ids"] = capo_continuum.types.rule_id_list._deserialize_json(
             data["ruleIds"]
         )
     else:
@@ -74,7 +76,7 @@ def deserialize_json(data: dict) -> SupplyChainPolicyException:
     if data.get("package") is not None:
         import capo_continuum.types.package_identity
 
-        out["package"] = capo_continuum.types.package_identity.deserialize_json(
+        out["package"] = capo_continuum.types.package_identity._deserialize_json(
             data["package"]
         )
     else:

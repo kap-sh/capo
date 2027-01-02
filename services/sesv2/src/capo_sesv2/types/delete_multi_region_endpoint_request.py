@@ -14,6 +14,6 @@ class DeleteMultiRegionEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMultiRegionEndpointRequest) -> dict:
+def _serialize_json(value: DeleteMultiRegionEndpointRequest) -> dict:
     out: dict = {}
     return out

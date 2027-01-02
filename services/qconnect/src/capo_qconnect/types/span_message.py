@@ -24,7 +24,7 @@ class SpanMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanMessage:
+def _deserialize_json(data: dict) -> SpanMessage:
     out: SpanMessage = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:
         out["message_id"] = data["messageId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SpanMessage:
     if data.get("timestamp") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["timestamp"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["timestamp"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["timestamp"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SpanMessage:
     if data.get("values") is not None:
         import capo_qconnect.types.span_message_value_list
 
-        out["values"] = capo_qconnect.types.span_message_value_list.deserialize_json(
+        out["values"] = capo_qconnect.types.span_message_value_list._deserialize_json(
             data["values"]
         )
     else:
@@ -55,12 +55,12 @@ def deserialize_json(data: dict) -> SpanMessage:
     return out
 
 
-def redact_sensitive(value: SpanMessage) -> dict[str, Any]:
+def _redact_sensitive(value: SpanMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_qconnect.types.span_message_value_list
 
-        out["values"] = capo_qconnect.types.span_message_value_list.redact_sensitive(
+        out["values"] = capo_qconnect.types.span_message_value_list._redact_sensitive(
             value["values"]
         )
     return out

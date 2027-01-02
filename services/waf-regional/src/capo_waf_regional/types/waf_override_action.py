@@ -14,25 +14,25 @@ class WafOverrideAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafOverrideAction) -> dict:
+def _serialize_aws_json_1_1(value: WafOverrideAction) -> dict:
     out: dict = {}
     import capo_waf_regional.types.waf_override_action_type
 
     out["Type"] = (
-        capo_waf_regional.types.waf_override_action_type.serialize_aws_json_1_1(
+        capo_waf_regional.types.waf_override_action_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafOverrideAction:
+def _deserialize_aws_json_1_1(data: dict) -> WafOverrideAction:
     out: WafOverrideAction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_waf_regional.types.waf_override_action_type
 
         out["type"] = (
-            capo_waf_regional.types.waf_override_action_type.deserialize_aws_json_1_1(
+            capo_waf_regional.types.waf_override_action_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

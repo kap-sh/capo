@@ -13,19 +13,19 @@ InboundIntegrationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InboundIntegrationList:
+def _deserialize_query(el: Element) -> InboundIntegrationList:
     import capo_redshift.types.inbound_integration
 
     out: InboundIntegrationList = []
     for child in el.findall("InboundIntegration"):
-        out.append(capo_redshift.types.inbound_integration.deserialize_query(child))
+        out.append(capo_redshift.types.inbound_integration._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InboundIntegrationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> InboundIntegrationList:
     import capo_redshift.types.inbound_integration
 
     out: InboundIntegrationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.inbound_integration.deserialize_query(child))
+        out.append(capo_redshift.types.inbound_integration._deserialize_query(child))
     return out

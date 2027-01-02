@@ -14,22 +14,22 @@ class NotificationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationConfig) -> dict:
+def _serialize_json(value: NotificationConfig) -> dict:
     out: dict = {}
     import capo_datazone.types.notify_on_states
 
-    out["notifyOn"] = capo_datazone.types.notify_on_states.serialize_json(
+    out["notifyOn"] = capo_datazone.types.notify_on_states._serialize_json(
         value["notify_on"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationConfig:
+def _deserialize_json(data: dict) -> NotificationConfig:
     out: NotificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("notifyOn") is not None:
         import capo_datazone.types.notify_on_states
 
-        out["notify_on"] = capo_datazone.types.notify_on_states.deserialize_json(
+        out["notify_on"] = capo_datazone.types.notify_on_states._deserialize_json(
             data["notifyOn"]
         )
     else:

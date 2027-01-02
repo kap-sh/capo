@@ -28,7 +28,7 @@ ProgramMapTablePidConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgramMapTablePidConfiguration) -> dict:
+def _serialize_json(value: ProgramMapTablePidConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProgramMapTablePidConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: ProgramMapTablePidConfiguration) -> dict:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "passthrough": capo_mediaconnect.types.passthrough.serialize_json(
+            "passthrough": capo_mediaconnect.types.passthrough._serialize_json(
                 value["Passthrough"]
             )
         }
@@ -47,12 +47,12 @@ def serialize_json(value: ProgramMapTablePidConfiguration) -> dict:
         raise SerializationError("ProgramMapTablePidConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ProgramMapTablePidConfiguration:
+def _deserialize_json(data: dict) -> ProgramMapTablePidConfiguration:
     if data.get("passthrough") is not None:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "Passthrough": capo_mediaconnect.types.passthrough.deserialize_json(
+            "Passthrough": capo_mediaconnect.types.passthrough._deserialize_json(
                 data["passthrough"]
             )
         }

@@ -22,7 +22,7 @@ class DataFieldBarSeriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataFieldBarSeriesItem) -> dict:
+def _serialize_json(value: DataFieldBarSeriesItem) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "field_value" in value:
@@ -31,14 +31,14 @@ def serialize_json(value: DataFieldBarSeriesItem) -> dict:
         import capo_quicksight.types.bar_chart_series_settings
 
         out["Settings"] = (
-            capo_quicksight.types.bar_chart_series_settings.serialize_json(
+            capo_quicksight.types.bar_chart_series_settings._serialize_json(
                 value["settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataFieldBarSeriesItem:
+def _deserialize_json(data: dict) -> DataFieldBarSeriesItem:
     out: DataFieldBarSeriesItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -50,14 +50,14 @@ def deserialize_json(data: dict) -> DataFieldBarSeriesItem:
         import capo_quicksight.types.bar_chart_series_settings
 
         out["settings"] = (
-            capo_quicksight.types.bar_chart_series_settings.deserialize_json(
+            capo_quicksight.types.bar_chart_series_settings._deserialize_json(
                 data["Settings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataFieldBarSeriesItem) -> dict[str, Any]:
+def _redact_sensitive(value: DataFieldBarSeriesItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_value" in value:
         out["field_value"] = "*** Sensitive Data Redacted ***"

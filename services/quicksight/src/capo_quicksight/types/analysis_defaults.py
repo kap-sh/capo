@@ -16,25 +16,25 @@ class AnalysisDefaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisDefaults) -> dict:
+def _serialize_json(value: AnalysisDefaults) -> dict:
     out: dict = {}
     import capo_quicksight.types.default_new_sheet_configuration
 
     out["DefaultNewSheetConfiguration"] = (
-        capo_quicksight.types.default_new_sheet_configuration.serialize_json(
+        capo_quicksight.types.default_new_sheet_configuration._serialize_json(
             value["default_new_sheet_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisDefaults:
+def _deserialize_json(data: dict) -> AnalysisDefaults:
     out: AnalysisDefaults = {}  # type: ignore[typeddict-item]
     if data.get("DefaultNewSheetConfiguration") is not None:
         import capo_quicksight.types.default_new_sheet_configuration
 
         out["default_new_sheet_configuration"] = (
-            capo_quicksight.types.default_new_sheet_configuration.deserialize_json(
+            capo_quicksight.types.default_new_sheet_configuration._deserialize_json(
                 data["DefaultNewSheetConfiguration"]
             )
         )

@@ -40,13 +40,13 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Bucket:
+def _deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("allowsUnencryptedObjectUploads") is not None:
         import capo_macie2.types.allows_unencrypted_object_uploads
 
         out["allows_unencrypted_object_uploads"] = (
-            capo_macie2.types.allows_unencrypted_object_uploads.deserialize_json(
+            capo_macie2.types.allows_unencrypted_object_uploads._deserialize_json(
                 data["allowsUnencryptedObjectUploads"]
             )
         )
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> S3Bucket:
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("defaultServerSideEncryption") is not None:
         import capo_macie2.types.server_side_encryption
 
         out["default_server_side_encryption"] = (
-            capo_macie2.types.server_side_encryption.deserialize_json(
+            capo_macie2.types.server_side_encryption._deserialize_json(
                 data["defaultServerSideEncryption"]
             )
         )
@@ -71,17 +71,19 @@ def deserialize_json(data: dict) -> S3Bucket:
     if data.get("owner") is not None:
         import capo_macie2.types.s3_bucket_owner
 
-        out["owner"] = capo_macie2.types.s3_bucket_owner.deserialize_json(data["owner"])
+        out["owner"] = capo_macie2.types.s3_bucket_owner._deserialize_json(
+            data["owner"]
+        )
     if data.get("publicAccess") is not None:
         import capo_macie2.types.bucket_public_access
 
-        out["public_access"] = capo_macie2.types.bucket_public_access.deserialize_json(
+        out["public_access"] = capo_macie2.types.bucket_public_access._deserialize_json(
             data["publicAccess"]
         )
     if data.get("tags") is not None:
         import capo_macie2.types.key_value_pair_list
 
-        out["tags"] = capo_macie2.types.key_value_pair_list.deserialize_json(
+        out["tags"] = capo_macie2.types.key_value_pair_list._deserialize_json(
             data["tags"]
         )
     return out

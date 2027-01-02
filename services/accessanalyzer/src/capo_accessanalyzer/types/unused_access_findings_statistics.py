@@ -27,13 +27,13 @@ class UnusedAccessFindingsStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedAccessFindingsStatistics:
+def _deserialize_json(data: dict) -> UnusedAccessFindingsStatistics:
     out: UnusedAccessFindingsStatistics = {}  # type: ignore[typeddict-item]
     if data.get("unusedAccessTypeStatistics") is not None:
         import capo_accessanalyzer.types.unused_access_type_statistics_list
 
         out["unused_access_type_statistics"] = (
-            capo_accessanalyzer.types.unused_access_type_statistics_list.deserialize_json(
+            capo_accessanalyzer.types.unused_access_type_statistics_list._deserialize_json(
                 data["unusedAccessTypeStatistics"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> UnusedAccessFindingsStatistics:
         import capo_accessanalyzer.types.account_aggregations
 
         out["top_accounts"] = (
-            capo_accessanalyzer.types.account_aggregations.deserialize_json(
+            capo_accessanalyzer.types.account_aggregations._deserialize_json(
                 data["topAccounts"]
             )
         )

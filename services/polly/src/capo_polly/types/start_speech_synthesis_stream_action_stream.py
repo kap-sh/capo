@@ -32,7 +32,7 @@ StartSpeechSynthesisStreamActionStream: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _StartSpeechSynthesisStreamActionStream) -> bytes:
+def _serialize_event_json(value: _StartSpeechSynthesisStreamActionStream) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -41,11 +41,11 @@ def serialize_event_json(value: _StartSpeechSynthesisStreamActionStream) -> byte
         case {"TextEvent": payload}:
             import capo_polly.types.text_event
 
-            return capo_polly.types.text_event.serialize_event_json(payload)
+            return capo_polly.types.text_event._serialize_event_json(payload)
         case {"CloseStreamEvent": payload}:
             import capo_polly.types.close_stream_event
 
-            return capo_polly.types.close_stream_event.serialize_event_json(payload)
+            return capo_polly.types.close_stream_event._serialize_event_json(payload)
         case _:
             raise ValueError(
                 f"StartSpeechSynthesisStreamActionStream: unrecognized variant {value!r}"

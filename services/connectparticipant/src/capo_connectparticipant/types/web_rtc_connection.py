@@ -16,29 +16,31 @@ class WebRTCConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WebRTCConnection:
+def _deserialize_json(data: dict) -> WebRTCConnection:
     out: WebRTCConnection = {}  # type: ignore[typeddict-item]
     if data.get("Attendee") is not None:
         import capo_connectparticipant.types.attendee
 
-        out["attendee"] = capo_connectparticipant.types.attendee.deserialize_json(
+        out["attendee"] = capo_connectparticipant.types.attendee._deserialize_json(
             data["Attendee"]
         )
     if data.get("Meeting") is not None:
         import capo_connectparticipant.types.web_rtc_meeting
 
-        out["meeting"] = capo_connectparticipant.types.web_rtc_meeting.deserialize_json(
-            data["Meeting"]
+        out["meeting"] = (
+            capo_connectparticipant.types.web_rtc_meeting._deserialize_json(
+                data["Meeting"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: WebRTCConnection) -> dict[str, Any]:
+def _redact_sensitive(value: WebRTCConnection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attendee" in value:
         import capo_connectparticipant.types.attendee
 
-        out["attendee"] = capo_connectparticipant.types.attendee.redact_sensitive(
+        out["attendee"] = capo_connectparticipant.types.attendee._redact_sensitive(
             value["attendee"]
         )
     return out

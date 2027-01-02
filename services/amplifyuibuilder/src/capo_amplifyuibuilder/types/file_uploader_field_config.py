@@ -25,18 +25,18 @@ class FileUploaderFieldConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileUploaderFieldConfig) -> dict:
+def _serialize_json(value: FileUploaderFieldConfig) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.storage_access_level
 
     out["accessLevel"] = (
-        capo_amplifyuibuilder.types.storage_access_level.serialize_json(
+        capo_amplifyuibuilder.types.storage_access_level._serialize_json(
             value["access_level"]
         )
     )
     import capo_amplifyuibuilder.types.str_values
 
-    out["acceptedFileTypes"] = capo_amplifyuibuilder.types.str_values.serialize_json(
+    out["acceptedFileTypes"] = capo_amplifyuibuilder.types.str_values._serialize_json(
         value["accepted_file_types"]
     )
     if "show_thumbnails" in value:
@@ -50,13 +50,13 @@ def serialize_json(value: FileUploaderFieldConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FileUploaderFieldConfig:
+def _deserialize_json(data: dict) -> FileUploaderFieldConfig:
     out: FileUploaderFieldConfig = {}  # type: ignore[typeddict-item]
     if data.get("accessLevel") is not None:
         import capo_amplifyuibuilder.types.storage_access_level
 
         out["access_level"] = (
-            capo_amplifyuibuilder.types.storage_access_level.deserialize_json(
+            capo_amplifyuibuilder.types.storage_access_level._deserialize_json(
                 data["accessLevel"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> FileUploaderFieldConfig:
         import capo_amplifyuibuilder.types.str_values
 
         out["accepted_file_types"] = (
-            capo_amplifyuibuilder.types.str_values.deserialize_json(
+            capo_amplifyuibuilder.types.str_values._deserialize_json(
                 data["acceptedFileTypes"]
             )
         )

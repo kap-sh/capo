@@ -17,7 +17,7 @@ class DeprecateThingTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeprecateThingTypeRequest) -> dict:
+def _serialize_json(value: DeprecateThingTypeRequest) -> dict:
     out: dict = {}
     if "undo_deprecate" in value:
         out["undoDeprecate"] = value["undo_deprecate"]

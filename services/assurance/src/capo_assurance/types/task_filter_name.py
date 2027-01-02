@@ -15,5 +15,5 @@ TaskFilterName: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskFilterName) -> str:
+def _serialize_cbor(value: TaskFilterName) -> str:
     return value

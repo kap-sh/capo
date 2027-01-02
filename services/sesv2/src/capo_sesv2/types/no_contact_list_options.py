@@ -8,11 +8,11 @@ class NoContactListOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoContactListOptions) -> dict:
+def _serialize_json(value: NoContactListOptions) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> NoContactListOptions:
+def _deserialize_json(data: dict) -> NoContactListOptions:
     out: NoContactListOptions = {}  # type: ignore[typeddict-item]
     return out

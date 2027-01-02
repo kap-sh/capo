@@ -19,19 +19,19 @@ class StatusDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatusDetails:
+def _deserialize_aws_json_1_1(data: dict) -> StatusDetails:
     out: StatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("RequestedChange") is not None:
         import capo_glue.types.table
 
-        out["requested_change"] = capo_glue.types.table.deserialize_aws_json_1_1(
+        out["requested_change"] = capo_glue.types.table._deserialize_aws_json_1_1(
             data["RequestedChange"]
         )
     if data.get("ViewValidations") is not None:
         import capo_glue.types.view_validation_list
 
         out["view_validations"] = (
-            capo_glue.types.view_validation_list.deserialize_aws_json_1_1(
+            capo_glue.types.view_validation_list._deserialize_aws_json_1_1(
                 data["ViewValidations"]
             )
         )

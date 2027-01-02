@@ -11,5 +11,5 @@ MetaIndustries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetaIndustries:
+def _deserialize_json(data: list) -> MetaIndustries:
     return [item for item in data if item is not None]

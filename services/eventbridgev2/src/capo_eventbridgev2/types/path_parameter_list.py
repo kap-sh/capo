@@ -11,9 +11,9 @@ PathParameterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PathParameterList) -> list:
+def _serialize_cbor(value: PathParameterList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> PathParameterList:
+def _deserialize_cbor(data: list) -> PathParameterList:
     return [item for item in data if item is not None]

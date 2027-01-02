@@ -16,7 +16,7 @@ class MultiplexProgramServiceDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramServiceDescriptor) -> dict:
+def _serialize_json(value: MultiplexProgramServiceDescriptor) -> dict:
     out: dict = {}
     if "provider_name" in value:
         out["providerName"] = value["provider_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: MultiplexProgramServiceDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexProgramServiceDescriptor:
+def _deserialize_json(data: dict) -> MultiplexProgramServiceDescriptor:
     out: MultiplexProgramServiceDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("providerName") is not None:
         out["provider_name"] = data["providerName"]

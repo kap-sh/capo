@@ -16,13 +16,13 @@ class DetectPiiEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectPiiEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectPiiEntitiesResponse:
     out: DetectPiiEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_pii_entities
 
         out["entities"] = (
-            capo_comprehend.types.list_of_pii_entities.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_pii_entities._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> DetectPiiEntitiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectPiiEntitiesResponse:
+def _deserialize_cbor(data: dict) -> DetectPiiEntitiesResponse:
     out: DetectPiiEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_pii_entities
 
-        out["entities"] = capo_comprehend.types.list_of_pii_entities.deserialize_cbor(
+        out["entities"] = capo_comprehend.types.list_of_pii_entities._deserialize_cbor(
             data["Entities"]
         )
     return out

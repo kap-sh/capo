@@ -14,12 +14,12 @@ class SSEDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SSEDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SSEDescription:
     out: SSEDescription = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_dax.types.sse_status
 
-        out["status"] = capo_dax.types.sse_status.deserialize_aws_json_1_1(
+        out["status"] = capo_dax.types.sse_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

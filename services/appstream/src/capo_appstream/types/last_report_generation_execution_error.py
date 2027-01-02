@@ -19,13 +19,13 @@ class LastReportGenerationExecutionError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LastReportGenerationExecutionError:
+def _deserialize_aws_json_1_1(data: dict) -> LastReportGenerationExecutionError:
     out: LastReportGenerationExecutionError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.usage_report_execution_error_code
 
         out["error_code"] = (
-            capo_appstream.types.usage_report_execution_error_code.deserialize_aws_json_1_1(
+            capo_appstream.types.usage_report_execution_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> LastReportGenerationExecutionError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LastReportGenerationExecutionError:
+def _deserialize_cbor(data: dict) -> LastReportGenerationExecutionError:
     out: LastReportGenerationExecutionError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.usage_report_execution_error_code
 
         out["error_code"] = (
-            capo_appstream.types.usage_report_execution_error_code.deserialize_cbor(
+            capo_appstream.types.usage_report_execution_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

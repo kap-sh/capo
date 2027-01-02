@@ -21,7 +21,7 @@ class ModifyListenerAttributesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyListenerAttributesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,6 +30,6 @@ def serialize_query(
     if "attributes" in value:
         import capo_elastic_load_balancing_v2.types.listener_attributes
 
-        capo_elastic_load_balancing_v2.types.listener_attributes.serialize_query(
+        capo_elastic_load_balancing_v2.types.listener_attributes._serialize_query(
             value["attributes"], pairs, f"{key_prefix}Attributes"
         )

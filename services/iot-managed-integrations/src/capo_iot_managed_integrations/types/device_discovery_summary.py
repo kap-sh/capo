@@ -26,7 +26,7 @@ class DeviceDiscoverySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeviceDiscoverySummary:
+def _deserialize_json(data: dict) -> DeviceDiscoverySummary:
     out: DeviceDiscoverySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DeviceDiscoverySummary:
         import capo_iot_managed_integrations.types.discovery_type
 
         out["discovery_type"] = (
-            capo_iot_managed_integrations.types.discovery_type.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_type._deserialize_json(
                 data["DiscoveryType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DeviceDiscoverySummary:
         import capo_iot_managed_integrations.types.device_discovery_status
 
         out["status"] = (
-            capo_iot_managed_integrations.types.device_discovery_status.deserialize_json(
+            capo_iot_managed_integrations.types.device_discovery_status._deserialize_json(
                 data["Status"]
             )
         )

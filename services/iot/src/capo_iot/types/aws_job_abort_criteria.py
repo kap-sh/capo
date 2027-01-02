@@ -23,18 +23,18 @@ class AwsJobAbortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJobAbortCriteria) -> dict:
+def _serialize_json(value: AwsJobAbortCriteria) -> dict:
     out: dict = {}
     import capo_iot.types.aws_job_abort_criteria_failure_type
 
     out["failureType"] = (
-        capo_iot.types.aws_job_abort_criteria_failure_type.serialize_json(
+        capo_iot.types.aws_job_abort_criteria_failure_type._serialize_json(
             value["failure_type"]
         )
     )
     import capo_iot.types.aws_job_abort_criteria_abort_action
 
-    out["action"] = capo_iot.types.aws_job_abort_criteria_abort_action.serialize_json(
+    out["action"] = capo_iot.types.aws_job_abort_criteria_abort_action._serialize_json(
         value["action"]
     )
     out["thresholdPercentage"] = (

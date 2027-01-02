@@ -22,23 +22,23 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Step:
+def _deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("Expiry") is not None:
         import capo_connect.types.expiry
 
-        out["expiry"] = capo_connect.types.expiry.deserialize_json(data["Expiry"])
+        out["expiry"] = capo_connect.types.expiry._deserialize_json(data["Expiry"])
     if data.get("Expression") is not None:
         import capo_connect.types.expression
 
-        out["expression"] = capo_connect.types.expression.deserialize_json(
+        out["expression"] = capo_connect.types.expression._deserialize_json(
             data["Expression"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.routing_criteria_step_status
 
         out["status"] = (
-            capo_connect.types.routing_criteria_step_status.deserialize_json(
+            capo_connect.types.routing_criteria_step_status._deserialize_json(
                 data["Status"]
             )
         )

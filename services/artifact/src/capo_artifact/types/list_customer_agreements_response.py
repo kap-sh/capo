@@ -21,13 +21,13 @@ class ListCustomerAgreementsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomerAgreementsResponse:
+def _deserialize_json(data: dict) -> ListCustomerAgreementsResponse:
     out: ListCustomerAgreementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("customerAgreements") is not None:
         import capo_artifact.types.customer_agreement_list
 
         out["customer_agreements"] = (
-            capo_artifact.types.customer_agreement_list.deserialize_json(
+            capo_artifact.types.customer_agreement_list._deserialize_json(
                 data["customerAgreements"]
             )
         )

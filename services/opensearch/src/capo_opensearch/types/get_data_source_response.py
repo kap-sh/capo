@@ -27,13 +27,13 @@ class GetDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataSourceResponse:
+def _deserialize_json(data: dict) -> GetDataSourceResponse:
     out: GetDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceType") is not None:
         import capo_opensearch.types.data_source_type
 
         out["data_source_type"] = (
-            capo_opensearch.types.data_source_type.deserialize_json(
+            capo_opensearch.types.data_source_type._deserialize_json(
                 data["DataSourceType"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetDataSourceResponse:
     if data.get("Status") is not None:
         import capo_opensearch.types.data_source_status
 
-        out["status"] = capo_opensearch.types.data_source_status.deserialize_json(
+        out["status"] = capo_opensearch.types.data_source_status._deserialize_json(
             data["Status"]
         )
     return out

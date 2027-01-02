@@ -32,13 +32,13 @@ class MetadataConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MetadataConfigurationResult:
+def _deserialize_xml(el: Element) -> MetadataConfigurationResult:
     out: MetadataConfigurationResult = {}  # type: ignore[typeddict-item]
     child_destination_result = el.find("DestinationResult")
     if child_destination_result is not None:
         import capo_s3.types.destination_result
 
-        out["destination_result"] = capo_s3.types.destination_result.deserialize_xml(
+        out["destination_result"] = capo_s3.types.destination_result._deserialize_xml(
             child_destination_result
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> MetadataConfigurationResult:
         import capo_s3.types.journal_table_configuration_result
 
         out["journal_table_configuration_result"] = (
-            capo_s3.types.journal_table_configuration_result.deserialize_xml(
+            capo_s3.types.journal_table_configuration_result._deserialize_xml(
                 child_journal_table_configuration_result
             )
         )
@@ -63,7 +63,7 @@ def deserialize_xml(el: Element) -> MetadataConfigurationResult:
         import capo_s3.types.inventory_table_configuration_result
 
         out["inventory_table_configuration_result"] = (
-            capo_s3.types.inventory_table_configuration_result.deserialize_xml(
+            capo_s3.types.inventory_table_configuration_result._deserialize_xml(
                 child_inventory_table_configuration_result
             )
         )
@@ -74,7 +74,7 @@ def deserialize_xml(el: Element) -> MetadataConfigurationResult:
         import capo_s3.types.annotation_table_configuration_result
 
         out["annotation_table_configuration_result"] = (
-            capo_s3.types.annotation_table_configuration_result.deserialize_xml(
+            capo_s3.types.annotation_table_configuration_result._deserialize_xml(
                 child_annotation_table_configuration_result
             )
         )

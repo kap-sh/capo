@@ -27,7 +27,7 @@ class ListAccessGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAccessGroupsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAccessGroupsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_0(value: ListAccessGroupsInput) -> dict:
     if "name" in value:
         import capo_coda.types.string_filter_list
 
-        out["Name"] = capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+        out["Name"] = capo_coda.types.string_filter_list._serialize_aws_json_1_0(
             value["name"]
         )
     if "capability_grant_arn" in value:
         import capo_coda.types.string_filter_list
 
         out["CapabilityGrantArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["capability_grant_arn"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ListAccessGroupsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["LinkedAccountArn"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["linked_account_arn"]
             )
         )

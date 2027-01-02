@@ -14,11 +14,11 @@ class Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Details) -> dict:
+def _serialize_json(value: Details) -> dict:
     out: dict = {}
     import capo_sesv2.types.routes_details
 
-    out["RoutesDetails"] = capo_sesv2.types.routes_details.serialize_json(
+    out["RoutesDetails"] = capo_sesv2.types.routes_details._serialize_json(
         value["routes_details"]
     )
     return out

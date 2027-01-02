@@ -14,7 +14,7 @@ class DeleteDirectoryConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDirectoryConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDirectoryConfigRequest) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: DeleteDirectoryConfigRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDirectoryConfigRequest) -> dict:
+def _serialize_cbor(value: DeleteDirectoryConfigRequest) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]

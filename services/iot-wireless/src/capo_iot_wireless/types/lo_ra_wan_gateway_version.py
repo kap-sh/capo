@@ -22,7 +22,7 @@ class LoRaWANGatewayVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANGatewayVersion) -> dict:
+def _serialize_json(value: LoRaWANGatewayVersion) -> dict:
     out: dict = {}
     if "package_version" in value:
         out["PackageVersion"] = value["package_version"]
@@ -33,7 +33,7 @@ def serialize_json(value: LoRaWANGatewayVersion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANGatewayVersion:
+def _deserialize_json(data: dict) -> LoRaWANGatewayVersion:
     out: LoRaWANGatewayVersion = {}  # type: ignore[typeddict-item]
     if data.get("PackageVersion") is not None:
         out["package_version"] = data["PackageVersion"]

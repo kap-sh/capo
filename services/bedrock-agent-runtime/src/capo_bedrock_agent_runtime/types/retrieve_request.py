@@ -37,12 +37,12 @@ class RetrieveRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveRequest) -> dict:
+def _serialize_json(value: RetrieveRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.knowledge_base_query
 
     out["retrievalQuery"] = (
-        capo_bedrock_agent_runtime.types.knowledge_base_query.serialize_json(
+        capo_bedrock_agent_runtime.types.knowledge_base_query._serialize_json(
             value["retrieval_query"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: RetrieveRequest) -> dict:
         import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
 
         out["retrievalConfiguration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration._serialize_json(
                 value["retrieval_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: RetrieveRequest) -> dict:
         import capo_bedrock_agent_runtime.types.guardrail_configuration
 
         out["guardrailConfiguration"] = (
-            capo_bedrock_agent_runtime.types.guardrail_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_configuration._serialize_json(
                 value["guardrail_configuration"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_json(value: RetrieveRequest) -> dict:
         import capo_bedrock_agent_runtime.types.user_context
 
         out["userContext"] = (
-            capo_bedrock_agent_runtime.types.user_context.serialize_json(
+            capo_bedrock_agent_runtime.types.user_context._serialize_json(
                 value["user_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrieveRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieval_query" in value:
         out["retrieval_query"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: RetrieveRequest) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
 
         out["retrieval_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration._redact_sensitive(
                 value["retrieval_configuration"]
             )
         )

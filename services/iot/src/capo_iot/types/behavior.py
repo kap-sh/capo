@@ -29,7 +29,7 @@ class Behavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Behavior) -> dict:
+def _serialize_json(value: Behavior) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "metric" in value:
@@ -37,13 +37,13 @@ def serialize_json(value: Behavior) -> dict:
     if "metric_dimension" in value:
         import capo_iot.types.metric_dimension
 
-        out["metricDimension"] = capo_iot.types.metric_dimension.serialize_json(
+        out["metricDimension"] = capo_iot.types.metric_dimension._serialize_json(
             value["metric_dimension"]
         )
     if "criteria" in value:
         import capo_iot.types.behavior_criteria
 
-        out["criteria"] = capo_iot.types.behavior_criteria.serialize_json(
+        out["criteria"] = capo_iot.types.behavior_criteria._serialize_json(
             value["criteria"]
         )
     if "suppress_alerts" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: Behavior) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Behavior:
+def _deserialize_json(data: dict) -> Behavior:
     out: Behavior = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> Behavior:
     if data.get("metricDimension") is not None:
         import capo_iot.types.metric_dimension
 
-        out["metric_dimension"] = capo_iot.types.metric_dimension.deserialize_json(
+        out["metric_dimension"] = capo_iot.types.metric_dimension._deserialize_json(
             data["metricDimension"]
         )
     if data.get("criteria") is not None:
         import capo_iot.types.behavior_criteria
 
-        out["criteria"] = capo_iot.types.behavior_criteria.deserialize_json(
+        out["criteria"] = capo_iot.types.behavior_criteria._deserialize_json(
             data["criteria"]
         )
     if data.get("suppressAlerts") is not None:

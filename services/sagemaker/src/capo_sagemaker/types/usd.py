@@ -22,7 +22,7 @@ class USD(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: USD) -> dict:
+def _serialize_aws_json_1_1(value: USD) -> dict:
     out: dict = {}
     if "dollars" in value:
         out["Dollars"] = value["dollars"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: USD) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> USD:
+def _deserialize_aws_json_1_1(data: dict) -> USD:
     out: USD = {}  # type: ignore[typeddict-item]
     if data.get("Dollars") is not None:
         out["dollars"] = data["Dollars"]

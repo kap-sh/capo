@@ -6,9 +6,9 @@ DeletionConfigurationItemType: TypeAlias = Literal["SERVER",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletionConfigurationItemType) -> str:
+def _serialize_aws_json_1_1(value: DeletionConfigurationItemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeletionConfigurationItemType:
+def _deserialize_aws_json_1_1(data: str) -> DeletionConfigurationItemType:
     return cast(DeletionConfigurationItemType, data)

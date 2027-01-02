@@ -22,7 +22,7 @@ class UpdateDeviceStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeviceStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDeviceStatusRequest) -> dict:
     out: dict = {}
     out["AccessToken"] = value["access_token"]
     out["DeviceKey"] = value["device_key"]
@@ -30,14 +30,14 @@ def serialize_aws_json_1_1(value: UpdateDeviceStatusRequest) -> dict:
         import capo_cognito_identity_provider.types.device_remembered_status_type
 
         out["DeviceRememberedStatus"] = (
-            capo_cognito_identity_provider.types.device_remembered_status_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.device_remembered_status_type._serialize_aws_json_1_1(
                 value["device_remembered_status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDeviceStatusRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDeviceStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

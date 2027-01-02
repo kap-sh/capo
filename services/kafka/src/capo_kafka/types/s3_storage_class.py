@@ -11,9 +11,9 @@ S3StorageClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3StorageClass) -> str:
+def _serialize_json(value: S3StorageClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3StorageClass:
+def _deserialize_json(data: str) -> S3StorageClass:
     return cast(S3StorageClass, data)

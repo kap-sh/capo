@@ -14,7 +14,7 @@ class GetConnectionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetConnectionRequest) -> dict:
+def _serialize_cbor(value: GetConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     return out

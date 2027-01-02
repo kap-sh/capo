@@ -31,7 +31,7 @@ class CreateDashboardRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDashboardRequest) -> dict:
+def _serialize_json(value: CreateDashboardRequest) -> dict:
     out: dict = {}
     out["projectId"] = value["project_id"]
     out["dashboardName"] = value["dashboard_name"]
@@ -43,5 +43,5 @@ def serialize_json(value: CreateDashboardRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

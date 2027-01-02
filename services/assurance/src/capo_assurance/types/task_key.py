@@ -23,7 +23,7 @@ class TaskKey(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskKey) -> dict:
+def _serialize_cbor(value: TaskKey) -> dict:
     out: dict = {}
     out["framework"] = value["framework"]
     out["frameworkVersion"] = value["framework_version"]
@@ -32,7 +32,7 @@ def serialize_cbor(value: TaskKey) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TaskKey:
+def _deserialize_cbor(data: dict) -> TaskKey:
     out: TaskKey = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         out["framework"] = data["framework"]

@@ -11,20 +11,21 @@ TaskSearchSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaskSearchSummaries:
+def _deserialize_json(data: list) -> TaskSearchSummaries:
     import capo_deadline.types.task_search_summary
 
     out: TaskSearchSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.task_search_summary.deserialize_json(item))
+        out.append(capo_deadline.types.task_search_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TaskSearchSummaries) -> list[Any]:
+def _redact_sensitive(value: TaskSearchSummaries) -> list[Any]:
     import capo_deadline.types.task_search_summary
 
     return [
-        capo_deadline.types.task_search_summary.redact_sensitive(item) for item in value
+        capo_deadline.types.task_search_summary._redact_sensitive(item)
+        for item in value
     ]

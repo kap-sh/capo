@@ -21,7 +21,7 @@ class ChatSessionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChatSessionSummary:
+def _deserialize_cbor(data: dict) -> ChatSessionSummary:
     out: ChatSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -31,7 +31,7 @@ def deserialize_cbor(data: dict) -> ChatSessionSummary:
         import capo_assurance.types._prelude.timestamp
 
         out["last_message_at"] = (
-            capo_assurance.types._prelude.timestamp.deserialize_cbor(
+            capo_assurance.types._prelude.timestamp._deserialize_cbor(
                 data["lastMessageAt"]
             )
         )

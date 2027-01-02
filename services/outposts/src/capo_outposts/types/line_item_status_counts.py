@@ -13,12 +13,12 @@ LineItemStatusCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineItemStatusCounts:
+def _deserialize_json(data: dict) -> LineItemStatusCounts:
     out: LineItemStatusCounts = {}
     for key, value in data.items():
         import capo_outposts.types.line_item_status
 
         if value is None:
             continue
-        out[capo_outposts.types.line_item_status.deserialize_json(key)] = value
+        out[capo_outposts.types.line_item_status._deserialize_json(key)] = value
     return out

@@ -40,18 +40,18 @@ SpanMessageValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanMessageValue:
+def _deserialize_json(data: dict) -> SpanMessageValue:
     if data.get("text") is not None:
         import capo_qconnect.types.span_text_value
 
         return {
-            "text": capo_qconnect.types.span_text_value.deserialize_json(data["text"])
+            "text": capo_qconnect.types.span_text_value._deserialize_json(data["text"])
         }
     elif data.get("toolUse") is not None:
         import capo_qconnect.types.span_tool_use_value
 
         return {
-            "toolUse": capo_qconnect.types.span_tool_use_value.deserialize_json(
+            "toolUse": capo_qconnect.types.span_tool_use_value._deserialize_json(
                 data["toolUse"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SpanMessageValue:
         import capo_qconnect.types.span_tool_result_value
 
         return {
-            "toolResult": capo_qconnect.types.span_tool_result_value.deserialize_json(
+            "toolResult": capo_qconnect.types.span_tool_result_value._deserialize_json(
                 data["toolResult"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SpanMessageValue:
         import capo_qconnect.types.span_reasoning_value
 
         return {
-            "reasoning": capo_qconnect.types.span_reasoning_value.deserialize_json(
+            "reasoning": capo_qconnect.types.span_reasoning_value._deserialize_json(
                 data["reasoning"]
             )
         }
@@ -80,30 +80,32 @@ def deserialize_json(data: dict) -> SpanMessageValue:
         raise DeserializationError("SpanMessageValue: no recognized variant key")
 
 
-def redact_sensitive(value: SpanMessageValue) -> dict[str, Any]:
+def _redact_sensitive(value: SpanMessageValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         import capo_qconnect.types.span_text_value
 
-        out["text"] = capo_qconnect.types.span_text_value.redact_sensitive(
+        out["text"] = capo_qconnect.types.span_text_value._redact_sensitive(
             value["text"]
         )
     if "toolUse" in value:
         import capo_qconnect.types.span_tool_use_value
 
-        out["toolUse"] = capo_qconnect.types.span_tool_use_value.redact_sensitive(
+        out["toolUse"] = capo_qconnect.types.span_tool_use_value._redact_sensitive(
             value["toolUse"]
         )
     if "toolResult" in value:
         import capo_qconnect.types.span_tool_result_value
 
-        out["toolResult"] = capo_qconnect.types.span_tool_result_value.redact_sensitive(
-            value["toolResult"]
+        out["toolResult"] = (
+            capo_qconnect.types.span_tool_result_value._redact_sensitive(
+                value["toolResult"]
+            )
         )
     if "reasoning" in value:
         import capo_qconnect.types.span_reasoning_value
 
-        out["reasoning"] = capo_qconnect.types.span_reasoning_value.redact_sensitive(
+        out["reasoning"] = capo_qconnect.types.span_reasoning_value._redact_sensitive(
             value["reasoning"]
         )
     return out

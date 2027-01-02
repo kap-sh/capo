@@ -13,13 +13,13 @@ RankingInfluence: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: RankingInfluence) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: RankingInfluence) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_personalize.types.ranking_influence_type
 
         out[
-            capo_personalize.types.ranking_influence_type.serialize_aws_json_1_1(key)
+            capo_personalize.types.ranking_influence_type._serialize_aws_json_1_1(key)
         ] = (
             "NaN"
             if value != value
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(input_to_serialize: RankingInfluence) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RankingInfluence:
+def _deserialize_aws_json_1_1(data: dict) -> RankingInfluence:
     out: RankingInfluence = {}
     for key, value in data.items():
         import capo_personalize.types.ranking_influence_type
@@ -40,6 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> RankingInfluence:
         if value is None:
             continue
         out[
-            capo_personalize.types.ranking_influence_type.deserialize_aws_json_1_1(key)
+            capo_personalize.types.ranking_influence_type._deserialize_aws_json_1_1(key)
         ] = float(value)
     return out

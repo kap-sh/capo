@@ -11,7 +11,7 @@ AutomatedReasoningPolicyDisjointRuleSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyDisjointRuleSetList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyDisjointRuleSetList:
     import capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set
 
     out: AutomatedReasoningPolicyDisjointRuleSetList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyDisjointRuleSetList:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyDisjointRuleSetList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyDisjointRuleSetList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set._redact_sensitive(
             item
         )
         for item in value

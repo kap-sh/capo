@@ -23,7 +23,7 @@ class AnalyticsTimeRangeSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsTimeRangeSegment) -> dict:
+def _serialize_json(value: AnalyticsTimeRangeSegment) -> dict:
     out: dict = {}
     out["Start"] = value["start"]
     if "end" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: AnalyticsTimeRangeSegment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsTimeRangeSegment:
+def _deserialize_json(data: dict) -> AnalyticsTimeRangeSegment:
     out: AnalyticsTimeRangeSegment = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]

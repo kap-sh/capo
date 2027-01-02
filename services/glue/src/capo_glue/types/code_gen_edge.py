@@ -19,7 +19,7 @@ class CodeGenEdge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeGenEdge) -> dict:
+def _serialize_aws_json_1_1(value: CodeGenEdge) -> dict:
     out: dict = {}
     out["Source"] = value["source"]
     out["Target"] = value["target"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CodeGenEdge) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeGenEdge:
+def _deserialize_aws_json_1_1(data: dict) -> CodeGenEdge:
     out: CodeGenEdge = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]

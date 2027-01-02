@@ -22,27 +22,27 @@ class InputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: InputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_aws_json_1_1(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_aws_json_1_1(
             value["input_format"]
         )
     if "document_reader_config" in value:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._serialize_aws_json_1_1(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
     out: InputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
         import capo_comprehend.types.input_format
 
         out["input_format"] = (
-            capo_comprehend.types.input_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.input_format._deserialize_aws_json_1_1(
                 data["InputFormat"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
         import capo_comprehend.types.document_reader_config
 
         out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._deserialize_aws_json_1_1(
                 data["DocumentReaderConfig"]
             )
         )
@@ -68,27 +68,27 @@ def deserialize_aws_json_1_1(data: dict) -> InputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InputDataConfig) -> dict:
+def _serialize_cbor(value: InputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_cbor(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_cbor(
             value["input_format"]
         )
     if "document_reader_config" in value:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_cbor(
+            capo_comprehend.types.document_reader_config._serialize_cbor(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> InputDataConfig:
+def _deserialize_cbor(data: dict) -> InputDataConfig:
     out: InputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -97,14 +97,14 @@ def deserialize_cbor(data: dict) -> InputDataConfig:
     if data.get("InputFormat") is not None:
         import capo_comprehend.types.input_format
 
-        out["input_format"] = capo_comprehend.types.input_format.deserialize_cbor(
+        out["input_format"] = capo_comprehend.types.input_format._deserialize_cbor(
             data["InputFormat"]
         )
     if data.get("DocumentReaderConfig") is not None:
         import capo_comprehend.types.document_reader_config
 
         out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_cbor(
+            capo_comprehend.types.document_reader_config._deserialize_cbor(
                 data["DocumentReaderConfig"]
             )
         )

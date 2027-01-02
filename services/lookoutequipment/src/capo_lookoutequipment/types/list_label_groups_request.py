@@ -22,7 +22,7 @@ class ListLabelGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLabelGroupsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListLabelGroupsRequest) -> dict:
     out: dict = {}
     if "label_group_name_begins_with" in value:
         out["LabelGroupNameBeginsWith"] = value["label_group_name_begins_with"]

@@ -19,7 +19,7 @@ class S3ExportDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ExportDestination) -> dict:
+def _serialize_json(value: S3ExportDestination) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["BucketArn"] = value["bucket_arn"]
@@ -30,7 +30,7 @@ def serialize_json(value: S3ExportDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3ExportDestination:
+def _deserialize_json(data: dict) -> S3ExportDestination:
     out: S3ExportDestination = {}  # type: ignore[typeddict-item]
     if data.get("BucketArn") is not None:
         out["bucket_arn"] = data["BucketArn"]

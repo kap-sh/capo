@@ -23,7 +23,7 @@ class SystemMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SystemMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> SystemMetadata:
     out: SystemMetadata = {}  # type: ignore[typeddict-item]
     if data.get("actorId") is not None:
         out["actor_id"] = data["actorId"]

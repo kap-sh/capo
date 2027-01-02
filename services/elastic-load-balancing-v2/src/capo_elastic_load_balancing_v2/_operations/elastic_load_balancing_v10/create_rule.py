@@ -56,63 +56,63 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "IncompatibleProtocols":
-            raise capo_elastic_load_balancing_v2.errors.incompatible_protocols_exception.IncompatibleProtocolsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.incompatible_protocols_exception.IncompatibleProtocolsException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "InvalidLoadBalancerAction":
-            raise capo_elastic_load_balancing_v2.errors.invalid_load_balancer_action_exception.InvalidLoadBalancerActionException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_load_balancer_action_exception.InvalidLoadBalancerActionException._from_query(
                 error_el, message, response=response
             )
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "PriorityInUse":
-            raise capo_elastic_load_balancing_v2.errors.priority_in_use_exception.PriorityInUseException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.priority_in_use_exception.PriorityInUseException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupAssociationLimit":
-            raise capo_elastic_load_balancing_v2.errors.target_group_association_limit_exception.TargetGroupAssociationLimitException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_association_limit_exception.TargetGroupAssociationLimitException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupNotFound":
-            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyActions":
-            raise capo_elastic_load_balancing_v2.errors.too_many_actions_exception.TooManyActionsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_actions_exception.TooManyActionsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyRegistrationsForTargetId":
-            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException._from_query(
                 error_el, message, response=response
             )
         case "TooManyRules":
-            raise capo_elastic_load_balancing_v2.errors.too_many_rules_exception.TooManyRulesException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_rules_exception.TooManyRulesException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTargetGroups":
-            raise capo_elastic_load_balancing_v2.errors.too_many_target_groups_exception.TooManyTargetGroupsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_target_groups_exception.TooManyTargetGroupsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTargets":
-            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyUniqueTargetGroupsPerLoadBalancer":
-            raise capo_elastic_load_balancing_v2.errors.too_many_unique_target_groups_per_load_balancer_exception.TooManyUniqueTargetGroupsPerLoadBalancerException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_unique_target_groups_per_load_balancer_exception.TooManyUniqueTargetGroupsPerLoadBalancerException._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedProtocol":
-            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -125,7 +125,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateRuleResult")
     out: capo_elastic_load_balancing_v2.types.create_rule_output.CreateRuleOutput = (
-        capo_elastic_load_balancing_v2.types.create_rule_output.deserialize_query(
+        capo_elastic_load_balancing_v2.types.create_rule_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -138,7 +138,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateRuleResult")
     out: capo_elastic_load_balancing_v2.types.create_rule_output.CreateRuleOutput = (
-        capo_elastic_load_balancing_v2.types.create_rule_output.deserialize_query(
+        capo_elastic_load_balancing_v2.types.create_rule_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -193,7 +193,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateRule"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.create_rule_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.create_rule_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

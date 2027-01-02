@@ -20,7 +20,7 @@ class ListConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]

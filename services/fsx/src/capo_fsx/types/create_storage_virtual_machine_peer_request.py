@@ -36,7 +36,7 @@ class CreateStorageVirtualMachinePeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStorageVirtualMachinePeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStorageVirtualMachinePeerRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateStorageVirtualMachinePeerRequest) -> dic
         import capo_fsx.types.storage_virtual_machine_peer_applications
 
         out["Applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_applications._serialize_aws_json_1_1(
                 value["applications"]
             )
         )
@@ -59,5 +59,5 @@ def serialize_aws_json_1_1(value: CreateStorageVirtualMachinePeerRequest) -> dic
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

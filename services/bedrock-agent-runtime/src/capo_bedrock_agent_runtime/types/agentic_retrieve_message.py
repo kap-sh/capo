@@ -17,24 +17,24 @@ class AgenticRetrieveMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMessage) -> dict:
+def _serialize_json(value: AgenticRetrieveMessage) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.agentic_retrieve_message_content
 
     out["content"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_message_content.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_message_content._serialize_json(
             value["content"]
         )
     )
     import capo_bedrock_agent_runtime.types.conversation_role
 
-    out["role"] = capo_bedrock_agent_runtime.types.conversation_role.serialize_json(
+    out["role"] = capo_bedrock_agent_runtime.types.conversation_role._serialize_json(
         value["role"]
     )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveMessage) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

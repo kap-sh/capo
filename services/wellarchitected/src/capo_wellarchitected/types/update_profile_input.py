@@ -24,7 +24,7 @@ class UpdateProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileInput) -> dict:
+def _serialize_json(value: UpdateProfileInput) -> dict:
     out: dict = {}
     if "profile_description" in value:
         out["ProfileDescription"] = value["profile_description"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateProfileInput) -> dict:
         import capo_wellarchitected.types.profile_question_updates
 
         out["ProfileQuestions"] = (
-            capo_wellarchitected.types.profile_question_updates.serialize_json(
+            capo_wellarchitected.types.profile_question_updates._serialize_json(
                 value["profile_questions"]
             )
         )

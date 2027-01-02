@@ -16,7 +16,7 @@ class PartListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PartListElement:
+def _deserialize_json(data: dict) -> PartListElement:
     out: PartListElement = {}  # type: ignore[typeddict-item]
     if data.get("RangeInBytes") is not None:
         out["range_in_bytes"] = data["RangeInBytes"]

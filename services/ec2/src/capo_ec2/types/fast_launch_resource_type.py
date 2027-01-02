@@ -8,9 +8,9 @@ FastLaunchResourceType: TypeAlias = Literal["snapshot",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> FastLaunchResourceType:
+def _from_ec2_query_text(text: str) -> FastLaunchResourceType:
     return cast(FastLaunchResourceType, text)
 
 
-def deserialize_ec2_query(el: Element) -> FastLaunchResourceType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> FastLaunchResourceType:
+    return _from_ec2_query_text(el.text or "")

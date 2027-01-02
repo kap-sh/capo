@@ -9,5 +9,5 @@ DeleteConnectionNameList: TypeAlias = list["capo_glue.types.name_string.NameStri
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConnectionNameList) -> list:
+def _serialize_aws_json_1_1(value: DeleteConnectionNameList) -> list:
     return list(value)

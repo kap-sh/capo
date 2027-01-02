@@ -20,7 +20,7 @@ class Stream(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Stream:
+def _deserialize_aws_json_1_0(data: dict) -> Stream:
     out: Stream = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]

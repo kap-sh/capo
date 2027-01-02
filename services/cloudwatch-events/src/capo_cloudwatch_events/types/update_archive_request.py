@@ -29,7 +29,7 @@ class UpdateArchiveRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateArchiveRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateArchiveRequest) -> dict:
     out: dict = {}
     out["ArchiveName"] = value["archive_name"]
     if "description" in value:

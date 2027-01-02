@@ -20,7 +20,7 @@ class ListProfilesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProfilesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProfilesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListProfilesRequest) -> dict:
     if "profile_type" in value:
         import capo_transfer.types.profile_type
 
-        out["ProfileType"] = capo_transfer.types.profile_type.serialize_aws_json_1_1(
+        out["ProfileType"] = capo_transfer.types.profile_type._serialize_aws_json_1_1(
             value["profile_type"]
         )
     return out

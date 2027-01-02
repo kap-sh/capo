@@ -20,7 +20,7 @@ class PrivateKeyFlagsV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeyFlagsV2) -> dict:
+def _serialize_json(value: PrivateKeyFlagsV2) -> dict:
     out: dict = {}
     if "exportable_key" in value:
         out["ExportableKey"] = value["exportable_key"]
@@ -29,14 +29,14 @@ def serialize_json(value: PrivateKeyFlagsV2) -> dict:
     import capo_pca_connector_ad.types.client_compatibility_v2
 
     out["ClientVersion"] = (
-        capo_pca_connector_ad.types.client_compatibility_v2.serialize_json(
+        capo_pca_connector_ad.types.client_compatibility_v2._serialize_json(
             value["client_version"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PrivateKeyFlagsV2:
+def _deserialize_json(data: dict) -> PrivateKeyFlagsV2:
     out: PrivateKeyFlagsV2 = {}  # type: ignore[typeddict-item]
     if data.get("ExportableKey") is not None:
         out["exportable_key"] = data["ExportableKey"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> PrivateKeyFlagsV2:
         import capo_pca_connector_ad.types.client_compatibility_v2
 
         out["client_version"] = (
-            capo_pca_connector_ad.types.client_compatibility_v2.deserialize_json(
+            capo_pca_connector_ad.types.client_compatibility_v2._deserialize_json(
                 data["ClientVersion"]
             )
         )

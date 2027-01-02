@@ -18,7 +18,7 @@ class FormButton(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormButton) -> dict:
+def _serialize_json(value: FormButton) -> dict:
     out: dict = {}
     if "excluded" in value:
         out["excluded"] = value["excluded"]
@@ -27,13 +27,13 @@ def serialize_json(value: FormButton) -> dict:
     if "position" in value:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.serialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._serialize_json(
             value["position"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FormButton:
+def _deserialize_json(data: dict) -> FormButton:
     out: FormButton = {}  # type: ignore[typeddict-item]
     if data.get("excluded") is not None:
         out["excluded"] = data["excluded"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FormButton:
     if data.get("position") is not None:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.deserialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._deserialize_json(
             data["position"]
         )
     return out

@@ -204,7 +204,7 @@ class AsyncidentitystoreClient:
         self.identity_store_resource = AsyncIdentityStoreResource(self)
         self.user_resource = AsyncUserResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -282,7 +282,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroupMembership")
         )
         input_: capo_identitystore.types.create_group_membership_request.CreateGroupMembershipRequest = {
@@ -336,7 +336,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGroupMembership")
         )
         input_: capo_identitystore.types.describe_group_membership_request.DescribeGroupMembershipRequest = {
@@ -390,7 +390,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroupMembership")
         )
         input_: capo_identitystore.types.delete_group_membership_request.DeleteGroupMembershipRequest = {
@@ -447,7 +447,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupMemberships")
         )
         input_: capo_identitystore.types.list_group_memberships_request.ListGroupMembershipsRequest = {
@@ -532,7 +532,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupMembershipId")
         )
         input_: capo_identitystore.types.get_group_membership_id_request.GetGroupMembershipIdRequest = {
@@ -590,7 +590,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IsMemberInGroups")
         )
         input_: capo_identitystore.types.is_member_in_groups_request.IsMemberInGroupsRequest = {
@@ -648,7 +648,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupMembershipsForMember")
         )
         input_: capo_identitystore.types.list_group_memberships_for_member_request.ListGroupMembershipsForMemberRequest = {
@@ -744,11 +744,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_group_request
 
-            return capo_identitystore.types.create_group_request.redact_sensitive(
+            return capo_identitystore.types.create_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGroup", redact_input=_redact_input),
         )
@@ -810,11 +810,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_group_response
 
-            return capo_identitystore.types.describe_group_response.redact_sensitive(
+            return capo_identitystore.types.describe_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGroup", redact_output=_redact_output),
         )
@@ -876,7 +876,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_identitystore.types.update_group_request.UpdateGroupRequest = {
@@ -937,7 +937,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_identitystore.types.delete_group_request.DeleteGroupRequest = {
@@ -1001,18 +1001,20 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_request
 
-            return capo_identitystore.types.list_groups_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_groups_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_identitystore.types.list_groups_response.ListGroupsResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_groups_response
 
-            return capo_identitystore.types.list_groups_response.redact_sensitive(
+            return capo_identitystore.types.list_groups_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListGroups", redact_input=_redact_input, redact_output=_redact_output
@@ -1104,11 +1106,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_group_id_request
 
-            return capo_identitystore.types.get_group_id_request.redact_sensitive(
+            return capo_identitystore.types.get_group_id_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_group_id_request.GetGroupIdRequest = {
@@ -1159,7 +1161,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityStore")
         )
         input_: capo_identitystore.types.describe_identity_store_request.DescribeIdentityStoreRequest = {
@@ -1214,7 +1216,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdentityStore")
         )
         input_: capo_identitystore.types.update_identity_store_request.UpdateIdentityStoreRequest = {
@@ -1267,7 +1269,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityStores")
         )
         input_: capo_identitystore.types.list_identity_stores_request.ListIdentityStoresRequest = {}
@@ -1406,9 +1408,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_user_request
 
-            return capo_identitystore.types.create_user_request.redact_sensitive(input_)
+            return capo_identitystore.types.create_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.create_user_request.CreateUserRequest = {
@@ -1505,11 +1509,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_user_response
 
-            return capo_identitystore.types.describe_user_response.redact_sensitive(
+            return capo_identitystore.types.describe_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -1573,7 +1577,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_identitystore.types.update_user_request.UpdateUserRequest = {
@@ -1634,7 +1638,7 @@ class AsyncidentitystoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_identitystore.types.delete_user_request.DeleteUserRequest = {
@@ -1702,16 +1706,18 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_request
 
-            return capo_identitystore.types.list_users_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_identitystore.types.list_users_response.ListUsersResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_response
 
-            return capo_identitystore.types.list_users_response.redact_sensitive(output)
+            return capo_identitystore.types.list_users_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -1809,9 +1815,11 @@ class AsyncidentitystoreClient:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_user_id_request
 
-            return capo_identitystore.types.get_user_id_request.redact_sensitive(input_)
+            return capo_identitystore.types.get_user_id_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_user_id_request.GetUserIdRequest = {

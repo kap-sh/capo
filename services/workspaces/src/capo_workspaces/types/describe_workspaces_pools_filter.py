@@ -20,26 +20,26 @@ class DescribeWorkspacesPoolsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilter) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilter) -> dict:
     out: dict = {}
     import capo_workspaces.types.describe_workspaces_pools_filter_name
 
     out["Name"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_name.serialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_pools_filter_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
     import capo_workspaces.types.describe_workspaces_pools_filter_values
 
     out["Values"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_values.serialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_pools_filter_values._serialize_aws_json_1_1(
             value["values"]
         )
     )
     import capo_workspaces.types.describe_workspaces_pools_filter_operator
 
     out["Operator"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_operator.serialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_pools_filter_operator._serialize_aws_json_1_1(
             value["operator"]
         )
     )
@@ -47,26 +47,26 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesPoolsFilter) -> dict:
+def _serialize_cbor(value: DescribeWorkspacesPoolsFilter) -> dict:
     out: dict = {}
     import capo_workspaces.types.describe_workspaces_pools_filter_name
 
     out["Name"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_name.serialize_cbor(
+        capo_workspaces.types.describe_workspaces_pools_filter_name._serialize_cbor(
             value["name"]
         )
     )
     import capo_workspaces.types.describe_workspaces_pools_filter_values
 
     out["Values"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_values.serialize_cbor(
+        capo_workspaces.types.describe_workspaces_pools_filter_values._serialize_cbor(
             value["values"]
         )
     )
     import capo_workspaces.types.describe_workspaces_pools_filter_operator
 
     out["Operator"] = (
-        capo_workspaces.types.describe_workspaces_pools_filter_operator.serialize_cbor(
+        capo_workspaces.types.describe_workspaces_pools_filter_operator._serialize_cbor(
             value["operator"]
         )
     )

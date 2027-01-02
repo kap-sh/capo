@@ -13,23 +13,23 @@ PartnerIntegrationInfoList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PartnerIntegrationInfoList:
+def _deserialize_query(el: Element) -> PartnerIntegrationInfoList:
     import capo_redshift.types.partner_integration_info
 
     out: PartnerIntegrationInfoList = []
     for child in el.findall("PartnerIntegrationInfo"):
         out.append(
-            capo_redshift.types.partner_integration_info.deserialize_query(child)
+            capo_redshift.types.partner_integration_info._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PartnerIntegrationInfoList:
+def _deserialize_query_flat(parent: Element, tag: str) -> PartnerIntegrationInfoList:
     import capo_redshift.types.partner_integration_info
 
     out: PartnerIntegrationInfoList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.partner_integration_info.deserialize_query(child)
+            capo_redshift.types.partner_integration_info._deserialize_query(child)
         )
     return out

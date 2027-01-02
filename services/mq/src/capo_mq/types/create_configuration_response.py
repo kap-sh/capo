@@ -31,7 +31,7 @@ class CreateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateConfigurationResponse:
     out: CreateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> CreateConfigurationResponse:
         import capo_mq.types.authentication_strategy
 
         out["authentication_strategy"] = (
-            capo_mq.types.authentication_strategy.deserialize_json(
+            capo_mq.types.authentication_strategy._deserialize_json(
                 data["authenticationStrategy"]
             )
         )
     if data.get("created") is not None:
         import capo_mq.types.__timestamp_iso8601
 
-        out["created"] = capo_mq.types.__timestamp_iso8601.deserialize_json(
+        out["created"] = capo_mq.types.__timestamp_iso8601._deserialize_json(
             data["created"]
         )
     if data.get("id") is not None:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateConfigurationResponse:
     if data.get("latestRevision") is not None:
         import capo_mq.types.configuration_revision
 
-        out["latest_revision"] = capo_mq.types.configuration_revision.deserialize_json(
+        out["latest_revision"] = capo_mq.types.configuration_revision._deserialize_json(
             data["latestRevision"]
         )
     if data.get("name") is not None:

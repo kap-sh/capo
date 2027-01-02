@@ -52,7 +52,7 @@ SqlValue: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SqlValue:
+def _deserialize_cbor(data: dict) -> SqlValue:
     if data.get("nullValue") is not None:
         return {"nullValue": data["nullValue"]}
     elif data.get("booleanValue") is not None:
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> SqlValue:
         import capo_context.types._prelude.blob
 
         return {
-            "blobValue": capo_context.types._prelude.blob.deserialize_cbor(
+            "blobValue": capo_context.types._prelude.blob._deserialize_cbor(
                 data["blobValue"]
             )
         }

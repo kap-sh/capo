@@ -24,26 +24,26 @@ class GetDataQualityModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataQualityModelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDataQualityModelResponse:
     out: GetDataQualityModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_glue.types.data_quality_model_status
 
         out["status"] = (
-            capo_glue.types.data_quality_model_status.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_model_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["started_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["completed_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("FailureReason") is not None:

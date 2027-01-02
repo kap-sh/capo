@@ -9,7 +9,7 @@ class DeleteViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteViewOutput:
+def _deserialize_json(data: dict) -> DeleteViewOutput:
     out: DeleteViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("ViewArn") is not None:
         out["view_arn"] = data["ViewArn"]

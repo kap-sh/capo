@@ -25,7 +25,7 @@ class CreateAgentEnforcedPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAgentEnforcedPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: CreateAgentEnforcedPolicyRequest) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAgentEnforcedPolicyRequest) -> dict:
+def _serialize_cbor(value: CreateAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -50,11 +50,11 @@ def serialize_cbor(value: CreateAgentEnforcedPolicyRequest) -> dict:
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAgentEnforcedPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentEnforcedPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_body" in value:
         out["policy_body"] = "*** Sensitive Data Redacted ***"

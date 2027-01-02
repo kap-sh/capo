@@ -17,6 +17,6 @@ class DeleteBackendEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBackendEnvironmentRequest) -> dict:
+def _serialize_json(value: DeleteBackendEnvironmentRequest) -> dict:
     out: dict = {}
     return out

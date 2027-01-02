@@ -20,7 +20,7 @@ class RevokeGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: RevokeGrantRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     out["GrantId"] = value["grant_id"]

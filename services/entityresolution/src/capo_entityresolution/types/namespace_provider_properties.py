@@ -18,7 +18,7 @@ class NamespaceProviderProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceProviderProperties) -> dict:
+def _serialize_json(value: NamespaceProviderProperties) -> dict:
     out: dict = {}
     out["providerServiceArn"] = value["provider_service_arn"]
     if "provider_configuration" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: NamespaceProviderProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NamespaceProviderProperties:
+def _deserialize_json(data: dict) -> NamespaceProviderProperties:
     out: NamespaceProviderProperties = {}  # type: ignore[typeddict-item]
     if data.get("providerServiceArn") is not None:
         out["provider_service_arn"] = data["providerServiceArn"]

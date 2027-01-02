@@ -19,19 +19,21 @@ class MatchingRuleStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchingRuleStatement) -> dict:
+def _serialize_aws_json_1_1(value: MatchingRuleStatement) -> dict:
     out: dict = {}
     out["KeyToMatch"] = value["key_to_match"]
     out["Constraint"] = value["constraint"]
     import capo_license_manager.types.string_list
 
-    out["ValueToMatch"] = capo_license_manager.types.string_list.serialize_aws_json_1_1(
-        value["value_to_match"]
+    out["ValueToMatch"] = (
+        capo_license_manager.types.string_list._serialize_aws_json_1_1(
+            value["value_to_match"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MatchingRuleStatement:
+def _deserialize_aws_json_1_1(data: dict) -> MatchingRuleStatement:
     out: MatchingRuleStatement = {}  # type: ignore[typeddict-item]
     if data.get("KeyToMatch") is not None:
         out["key_to_match"] = data["KeyToMatch"]
@@ -45,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchingRuleStatement:
         import capo_license_manager.types.string_list
 
         out["value_to_match"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.string_list._deserialize_aws_json_1_1(
                 data["ValueToMatch"]
             )
         )

@@ -11,9 +11,9 @@ FeatureEnablement: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> FeatureEnablement:
+def _from_xml_text(text: str) -> FeatureEnablement:
     return cast(FeatureEnablement, text)
 
 
-def deserialize_xml(el: Element) -> FeatureEnablement:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> FeatureEnablement:
+    return _from_xml_text(el.text or "")

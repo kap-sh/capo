@@ -17,12 +17,12 @@ class FollowModeScheduleActionStartSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FollowModeScheduleActionStartSettings) -> dict:
+def _serialize_json(value: FollowModeScheduleActionStartSettings) -> dict:
     out: dict = {}
     if "follow_point" in value:
         import capo_medialive.types.follow_point
 
-        out["followPoint"] = capo_medialive.types.follow_point.serialize_json(
+        out["followPoint"] = capo_medialive.types.follow_point._serialize_json(
             value["follow_point"]
         )
     if "reference_action_name" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: FollowModeScheduleActionStartSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FollowModeScheduleActionStartSettings:
+def _deserialize_json(data: dict) -> FollowModeScheduleActionStartSettings:
     out: FollowModeScheduleActionStartSettings = {}  # type: ignore[typeddict-item]
     if data.get("followPoint") is not None:
         import capo_medialive.types.follow_point
 
-        out["follow_point"] = capo_medialive.types.follow_point.deserialize_json(
+        out["follow_point"] = capo_medialive.types.follow_point._deserialize_json(
             data["followPoint"]
         )
     if data.get("referenceActionName") is not None:

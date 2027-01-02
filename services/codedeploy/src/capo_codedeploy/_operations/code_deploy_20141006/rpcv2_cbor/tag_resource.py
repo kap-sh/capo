@@ -35,35 +35,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "ArnNotSupportedException":
-            raise capo_codedeploy.errors.arn_not_supported_exception.ArnNotSupportedException.from_cbor(
+            raise capo_codedeploy.errors.arn_not_supported_exception.ArnNotSupportedException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentConfigDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_config_does_not_exist_exception.DeploymentConfigDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_does_not_exist_exception.DeploymentConfigDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentGroupDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_codedeploy.errors.invalid_arn_exception.InvalidArnException.from_cbor(
+            raise capo_codedeploy.errors.invalid_arn_exception.InvalidArnException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTagsToAddException":
-            raise capo_codedeploy.errors.invalid_tags_to_add_exception.InvalidTagsToAddException.from_cbor(
+            raise capo_codedeploy.errors.invalid_tags_to_add_exception.InvalidTagsToAddException._from_cbor(
                 data, message, response=response
             )
         case "ResourceArnRequiredException":
-            raise capo_codedeploy.errors.resource_arn_required_exception.ResourceArnRequiredException.from_cbor(
+            raise capo_codedeploy.errors.resource_arn_required_exception.ResourceArnRequiredException._from_cbor(
                 data, message, response=response
             )
         case "TagRequiredException":
-            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException.from_cbor(
+            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -132,7 +132,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.tag_resource_input.serialize_cbor(input_)
+        capo_codedeploy.types.tag_resource_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

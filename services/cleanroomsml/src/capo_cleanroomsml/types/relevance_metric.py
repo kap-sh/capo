@@ -17,12 +17,12 @@ class RelevanceMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelevanceMetric:
+def _deserialize_json(data: dict) -> RelevanceMetric:
     out: RelevanceMetric = {}  # type: ignore[typeddict-item]
     if data.get("audienceSize") is not None:
         import capo_cleanroomsml.types.audience_size
 
-        out["audience_size"] = capo_cleanroomsml.types.audience_size.deserialize_json(
+        out["audience_size"] = capo_cleanroomsml.types.audience_size._deserialize_json(
             data["audienceSize"]
         )
     else:

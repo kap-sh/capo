@@ -30,7 +30,7 @@ class UpdateCapabilityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCapabilityRequest) -> dict:
+def _serialize_json(value: UpdateCapabilityRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateCapabilityRequest) -> dict:
         import capo_eks.types.update_capability_configuration
 
         out["configuration"] = (
-            capo_eks.types.update_capability_configuration.serialize_json(
+            capo_eks.types.update_capability_configuration._serialize_json(
                 value["configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateCapabilityRequest) -> dict:
         import capo_eks.types.capability_delete_propagation_policy
 
         out["deletePropagationPolicy"] = (
-            capo_eks.types.capability_delete_propagation_policy.serialize_json(
+            capo_eks.types.capability_delete_propagation_policy._serialize_json(
                 value["delete_propagation_policy"]
             )
         )

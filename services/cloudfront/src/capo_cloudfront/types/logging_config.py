@@ -23,7 +23,7 @@ class LoggingConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LoggingConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LoggingConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Enabled").text = "true" if value.get("enabled", False) else "false"
     SubElement(el, "IncludeCookies").text = (
@@ -33,7 +33,7 @@ def serialize_xml(value: LoggingConfig, parent: Element, tag: str) -> None:
     SubElement(el, "Prefix").text = str(value.get("prefix", ""))
 
 
-def deserialize_xml(el: Element) -> LoggingConfig:
+def _deserialize_xml(el: Element) -> LoggingConfig:
     out: LoggingConfig = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

@@ -14,25 +14,25 @@ class GetBucketAccessKeysResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBucketAccessKeysResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetBucketAccessKeysResult:
     out: GetBucketAccessKeysResult = {}  # type: ignore[typeddict-item]
     if data.get("accessKeys") is not None:
         import capo_lightsail.types.access_key_list
 
         out["access_keys"] = (
-            capo_lightsail.types.access_key_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.access_key_list._deserialize_aws_json_1_1(
                 data["accessKeys"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBucketAccessKeysResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetBucketAccessKeysResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_keys" in value:
         import capo_lightsail.types.access_key_list
 
-        out["access_keys"] = capo_lightsail.types.access_key_list.redact_sensitive(
+        out["access_keys"] = capo_lightsail.types.access_key_list._redact_sensitive(
             value["access_keys"]
         )
     return out

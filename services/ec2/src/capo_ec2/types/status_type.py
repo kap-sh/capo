@@ -13,9 +13,9 @@ StatusType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> StatusType:
+def _from_ec2_query_text(text: str) -> StatusType:
     return cast(StatusType, text)
 
 
-def deserialize_ec2_query(el: Element) -> StatusType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> StatusType:
+    return _from_ec2_query_text(el.text or "")

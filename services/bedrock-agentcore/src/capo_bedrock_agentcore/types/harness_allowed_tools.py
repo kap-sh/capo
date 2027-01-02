@@ -11,5 +11,5 @@ HarnessAllowedTools: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAllowedTools) -> list:
+def _serialize_json(value: HarnessAllowedTools) -> list:
     return list(value)

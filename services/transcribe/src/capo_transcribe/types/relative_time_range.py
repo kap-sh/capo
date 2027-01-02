@@ -20,7 +20,7 @@ class RelativeTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelativeTimeRange) -> dict:
+def _serialize_aws_json_1_1(value: RelativeTimeRange) -> dict:
     out: dict = {}
     if "start_percentage" in value:
         out["StartPercentage"] = value["start_percentage"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: RelativeTimeRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RelativeTimeRange:
+def _deserialize_aws_json_1_1(data: dict) -> RelativeTimeRange:
     out: RelativeTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartPercentage") is not None:
         out["start_percentage"] = data["StartPercentage"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelativeTimeRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelativeTimeRange) -> dict:
+def _serialize_cbor(value: RelativeTimeRange) -> dict:
     out: dict = {}
     if "start_percentage" in value:
         out["StartPercentage"] = value["start_percentage"]
@@ -60,7 +60,7 @@ def serialize_cbor(value: RelativeTimeRange) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RelativeTimeRange:
+def _deserialize_cbor(data: dict) -> RelativeTimeRange:
     out: RelativeTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartPercentage") is not None:
         out["start_percentage"] = data["StartPercentage"]

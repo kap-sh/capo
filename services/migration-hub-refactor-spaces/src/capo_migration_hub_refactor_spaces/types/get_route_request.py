@@ -24,6 +24,6 @@ class GetRouteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRouteRequest) -> dict:
+def _serialize_json(value: GetRouteRequest) -> dict:
     out: dict = {}
     return out

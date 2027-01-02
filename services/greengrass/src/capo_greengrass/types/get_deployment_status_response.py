@@ -24,20 +24,22 @@ class GetDeploymentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentStatusResponse:
+def _deserialize_json(data: dict) -> GetDeploymentStatusResponse:
     out: GetDeploymentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStatus") is not None:
         out["deployment_status"] = data["DeploymentStatus"]
     if data.get("DeploymentType") is not None:
         import capo_greengrass.types.deployment_type
 
-        out["deployment_type"] = capo_greengrass.types.deployment_type.deserialize_json(
-            data["DeploymentType"]
+        out["deployment_type"] = (
+            capo_greengrass.types.deployment_type._deserialize_json(
+                data["DeploymentType"]
+            )
         )
     if data.get("ErrorDetails") is not None:
         import capo_greengrass.types.error_details
 
-        out["error_details"] = capo_greengrass.types.error_details.deserialize_json(
+        out["error_details"] = capo_greengrass.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("ErrorMessage") is not None:

@@ -11,7 +11,7 @@ BatchUpdateFirewallRuleErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchUpdateFirewallRuleErrors:
+def _deserialize_aws_json_1_1(data: list) -> BatchUpdateFirewallRuleErrors:
     import capo_route53resolver.types.batch_update_firewall_rule_error
 
     out: BatchUpdateFirewallRuleErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchUpdateFirewallRuleErrors:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.batch_update_firewall_rule_error.deserialize_aws_json_1_1(
+            capo_route53resolver.types.batch_update_firewall_rule_error._deserialize_aws_json_1_1(
                 item
             )
         )

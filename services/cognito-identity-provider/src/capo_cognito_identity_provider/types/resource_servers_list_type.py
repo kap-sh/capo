@@ -11,7 +11,7 @@ ResourceServersListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceServersListType:
+def _deserialize_aws_json_1_1(data: list) -> ResourceServersListType:
     import capo_cognito_identity_provider.types.resource_server_type
 
     out: ResourceServersListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResourceServersListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.resource_server_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_server_type._deserialize_aws_json_1_1(
                 item
             )
         )

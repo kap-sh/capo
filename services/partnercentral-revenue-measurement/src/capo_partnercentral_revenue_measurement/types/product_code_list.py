@@ -11,5 +11,5 @@ ProductCodeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProductCodeList) -> list:
+def _serialize_cbor(value: ProductCodeList) -> list:
     return list(value)

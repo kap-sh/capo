@@ -53,14 +53,14 @@ ContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlockDelta:
+def _deserialize_json(data: dict) -> ContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("toolUse") is not None:
         import capo_bedrock_runtime.types.tool_use_block_delta
 
         return {
-            "toolUse": capo_bedrock_runtime.types.tool_use_block_delta.deserialize_json(
+            "toolUse": capo_bedrock_runtime.types.tool_use_block_delta._deserialize_json(
                 data["toolUse"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ContentBlockDelta:
         import capo_bedrock_runtime.types.tool_result_blocks_delta
 
         return {
-            "toolResult": capo_bedrock_runtime.types.tool_result_blocks_delta.deserialize_json(
+            "toolResult": capo_bedrock_runtime.types.tool_result_blocks_delta._deserialize_json(
                 data["toolResult"]
             )
         }
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ContentBlockDelta:
         import capo_bedrock_runtime.types.reasoning_content_block_delta
 
         return {
-            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block_delta.deserialize_json(
+            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block_delta._deserialize_json(
                 data["reasoningContent"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ContentBlockDelta:
         import capo_bedrock_runtime.types.citations_delta
 
         return {
-            "citation": capo_bedrock_runtime.types.citations_delta.deserialize_json(
+            "citation": capo_bedrock_runtime.types.citations_delta._deserialize_json(
                 data["citation"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ContentBlockDelta:
         import capo_bedrock_runtime.types.image_block_delta
 
         return {
-            "image": capo_bedrock_runtime.types.image_block_delta.deserialize_json(
+            "image": capo_bedrock_runtime.types.image_block_delta._deserialize_json(
                 data["image"]
             )
         }
@@ -105,14 +105,14 @@ def deserialize_json(data: dict) -> ContentBlockDelta:
         raise DeserializationError("ContentBlockDelta: no recognized variant key")
 
 
-def redact_sensitive(value: ContentBlockDelta) -> dict[str, Any]:
+def _redact_sensitive(value: ContentBlockDelta) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reasoningContent" in value:
         out["reasoningContent"] = "*** Sensitive Data Redacted ***"
     if "image" in value:
         import capo_bedrock_runtime.types.image_block_delta
 
-        out["image"] = capo_bedrock_runtime.types.image_block_delta.redact_sensitive(
+        out["image"] = capo_bedrock_runtime.types.image_block_delta._redact_sensitive(
             value["image"]
         )
     return out

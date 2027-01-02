@@ -19,25 +19,29 @@ class ListDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicesResponse:
+def _deserialize_json(data: dict) -> ListDevicesResponse:
     out: ListDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("devices") is not None:
         import capo_workspaces_thin_client.types.device_list
 
-        out["devices"] = capo_workspaces_thin_client.types.device_list.deserialize_json(
-            data["devices"]
+        out["devices"] = (
+            capo_workspaces_thin_client.types.device_list._deserialize_json(
+                data["devices"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out
 
 
-def redact_sensitive(value: ListDevicesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDevicesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "devices" in value:
         import capo_workspaces_thin_client.types.device_list
 
-        out["devices"] = capo_workspaces_thin_client.types.device_list.redact_sensitive(
-            value["devices"]
+        out["devices"] = (
+            capo_workspaces_thin_client.types.device_list._redact_sensitive(
+                value["devices"]
+            )
         )
     return out

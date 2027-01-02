@@ -14,6 +14,6 @@ class DeleteAgreementAcceptanceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgreementAcceptanceInput) -> dict:
+def _serialize_json(value: DeleteAgreementAcceptanceInput) -> dict:
     out: dict = {}
     return out

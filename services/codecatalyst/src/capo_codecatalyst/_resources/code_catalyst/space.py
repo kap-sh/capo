@@ -78,7 +78,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSpace")
         )
         input_: capo_codecatalyst.types.get_space_request.GetSpaceRequest = {
@@ -132,7 +132,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSpace")
         )
         input_: capo_codecatalyst.types.update_space_request.UpdateSpaceRequest = {
@@ -184,7 +184,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_codecatalyst.types.delete_space_request.DeleteSpaceRequest = {
@@ -234,7 +234,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_codecatalyst.types.list_spaces_request.ListSpacesRequest = {}
@@ -292,7 +292,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDevEnvironments")
         )
         input_: capo_codecatalyst.types.list_dev_environments_request.ListDevEnvironmentsRequest = {
@@ -356,7 +356,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSpace")
         )
         input_: capo_codecatalyst.types.get_space_request.GetSpaceRequest = {
@@ -411,7 +411,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSpace")
         )
         input_: capo_codecatalyst.types.update_space_request.UpdateSpaceRequest = {
@@ -464,7 +464,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_codecatalyst.types.delete_space_request.DeleteSpaceRequest = {
@@ -515,7 +515,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_codecatalyst.types.list_spaces_request.ListSpacesRequest = {}
@@ -574,7 +574,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDevEnvironments")
         )
         input_: capo_codecatalyst.types.list_dev_environments_request.ListDevEnvironmentsRequest = {

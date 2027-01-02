@@ -21,27 +21,27 @@ class DataClassificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataClassificationDetails) -> dict:
+def _serialize_json(value: DataClassificationDetails) -> dict:
     out: dict = {}
     if "detailed_results_location" in value:
         out["DetailedResultsLocation"] = value["detailed_results_location"]
     if "result" in value:
         import capo_securityhub.types.classification_result
 
-        out["Result"] = capo_securityhub.types.classification_result.serialize_json(
+        out["Result"] = capo_securityhub.types.classification_result._serialize_json(
             value["result"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataClassificationDetails:
+def _deserialize_json(data: dict) -> DataClassificationDetails:
     out: DataClassificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("DetailedResultsLocation") is not None:
         out["detailed_results_location"] = data["DetailedResultsLocation"]
     if data.get("Result") is not None:
         import capo_securityhub.types.classification_result
 
-        out["result"] = capo_securityhub.types.classification_result.deserialize_json(
+        out["result"] = capo_securityhub.types.classification_result._deserialize_json(
             data["Result"]
         )
     return out

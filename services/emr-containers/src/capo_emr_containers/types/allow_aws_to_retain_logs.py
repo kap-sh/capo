@@ -9,9 +9,9 @@ AllowAWSToRetainLogs: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowAWSToRetainLogs) -> str:
+def _serialize_json(value: AllowAWSToRetainLogs) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AllowAWSToRetainLogs:
+def _deserialize_json(data: str) -> AllowAWSToRetainLogs:
     return cast(AllowAWSToRetainLogs, data)

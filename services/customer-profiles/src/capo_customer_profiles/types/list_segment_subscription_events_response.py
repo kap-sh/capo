@@ -19,13 +19,13 @@ class ListSegmentSubscriptionEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSegmentSubscriptionEventsResponse:
+def _deserialize_json(data: dict) -> ListSegmentSubscriptionEventsResponse:
     out: ListSegmentSubscriptionEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_customer_profiles.types.subscription_events_list
 
         out["events"] = (
-            capo_customer_profiles.types.subscription_events_list.deserialize_json(
+            capo_customer_profiles.types.subscription_events_list._deserialize_json(
                 data["Events"]
             )
         )

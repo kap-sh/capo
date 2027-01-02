@@ -19,13 +19,13 @@ class ListDocumentClassificationJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassificationJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDocumentClassificationJobsResponse:
     out: ListDocumentClassificationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassificationJobPropertiesList") is not None:
         import capo_comprehend.types.document_classification_job_properties_list
 
         out["document_classification_job_properties_list"] = (
-            capo_comprehend.types.document_classification_job_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classification_job_properties_list._deserialize_aws_json_1_1(
                 data["DocumentClassificationJobPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassificationJobsRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDocumentClassificationJobsResponse:
+def _deserialize_cbor(data: dict) -> ListDocumentClassificationJobsResponse:
     out: ListDocumentClassificationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassificationJobPropertiesList") is not None:
         import capo_comprehend.types.document_classification_job_properties_list
 
         out["document_classification_job_properties_list"] = (
-            capo_comprehend.types.document_classification_job_properties_list.deserialize_cbor(
+            capo_comprehend.types.document_classification_job_properties_list._deserialize_cbor(
                 data["DocumentClassificationJobPropertiesList"]
             )
         )

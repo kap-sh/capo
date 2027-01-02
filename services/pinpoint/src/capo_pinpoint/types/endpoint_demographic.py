@@ -28,7 +28,7 @@ class EndpointDemographic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointDemographic) -> dict:
+def _serialize_json(value: EndpointDemographic) -> dict:
     out: dict = {}
     if "app_version" in value:
         out["AppVersion"] = value["app_version"]
@@ -49,7 +49,7 @@ def serialize_json(value: EndpointDemographic) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EndpointDemographic:
+def _deserialize_json(data: dict) -> EndpointDemographic:
     out: EndpointDemographic = {}  # type: ignore[typeddict-item]
     if data.get("AppVersion") is not None:
         out["app_version"] = data["AppVersion"]

@@ -28,7 +28,7 @@ class AsyncInferenceOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsyncInferenceOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: AsyncInferenceOutputConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: AsyncInferenceOutputConfig) -> dict:
         import capo_sagemaker.types.async_inference_notification_config
 
         out["NotificationConfig"] = (
-            capo_sagemaker.types.async_inference_notification_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_notification_config._serialize_aws_json_1_1(
                 value["notification_config"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: AsyncInferenceOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AsyncInferenceOutputConfig:
     out: AsyncInferenceOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceOutputConfig:
         import capo_sagemaker.types.async_inference_notification_config
 
         out["notification_config"] = (
-            capo_sagemaker.types.async_inference_notification_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_notification_config._deserialize_aws_json_1_1(
                 data["NotificationConfig"]
             )
         )

@@ -29,13 +29,13 @@ class CheckoutLicenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckoutLicenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckoutLicenseRequest) -> dict:
     out: dict = {}
     out["ProductSKU"] = value["product_sku"]
     import capo_license_manager.types.checkout_type
 
     out["CheckoutType"] = (
-        capo_license_manager.types.checkout_type.serialize_aws_json_1_1(
+        capo_license_manager.types.checkout_type._serialize_aws_json_1_1(
             value["checkout_type"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CheckoutLicenseRequest) -> dict:
     import capo_license_manager.types.entitlement_data_list
 
     out["Entitlements"] = (
-        capo_license_manager.types.entitlement_data_list.serialize_aws_json_1_1(
+        capo_license_manager.types.entitlement_data_list._serialize_aws_json_1_1(
             value["entitlements"]
         )
     )

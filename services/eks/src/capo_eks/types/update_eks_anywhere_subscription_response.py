@@ -16,12 +16,14 @@ class UpdateEksAnywhereSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateEksAnywhereSubscriptionResponse:
+def _deserialize_json(data: dict) -> UpdateEksAnywhereSubscriptionResponse:
     out: UpdateEksAnywhereSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:
         import capo_eks.types.eks_anywhere_subscription
 
-        out["subscription"] = capo_eks.types.eks_anywhere_subscription.deserialize_json(
-            data["subscription"]
+        out["subscription"] = (
+            capo_eks.types.eks_anywhere_subscription._deserialize_json(
+                data["subscription"]
+            )
         )
     return out

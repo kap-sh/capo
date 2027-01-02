@@ -739,7 +739,7 @@ class SSMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -814,7 +814,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_ssm.types.add_tags_to_resource_request.AddTagsToResourceRequest = {
@@ -872,7 +872,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateOpsItemRelatedItem")
         )
         input_: capo_ssm.types.associate_ops_item_related_item_request.AssociateOpsItemRelatedItemRequest = {
@@ -925,7 +925,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCommand")
         )
         input_: capo_ssm.types.cancel_command_request.CancelCommandRequest = {
@@ -973,7 +973,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMaintenanceWindowExecution")
         )
         input_: capo_ssm.types.cancel_maintenance_window_execution_request.CancelMaintenanceWindowExecutionRequest = {
@@ -1041,7 +1041,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateActivation")
         )
         input_: capo_ssm.types.create_activation_request.CreateActivationRequest = {
@@ -1184,16 +1184,16 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.create_association_request
 
-            return capo_ssm.types.create_association_request.redact_sensitive(input_)
+            return capo_ssm.types.create_association_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ssm.types.create_association_result.CreateAssociationResult",
         ) -> dict[str, Any]:
             import capo_ssm.types.create_association_result
 
-            return capo_ssm.types.create_association_result.redact_sensitive(output)
+            return capo_ssm.types.create_association_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssociation",
@@ -1309,7 +1309,7 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.create_association_batch_request
 
-            return capo_ssm.types.create_association_batch_request.redact_sensitive(
+            return capo_ssm.types.create_association_batch_request._redact_sensitive(
                 input_
             )
 
@@ -1318,11 +1318,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.create_association_batch_result
 
-            return capo_ssm.types.create_association_batch_result.redact_sensitive(
+            return capo_ssm.types.create_association_batch_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssociationBatch",
@@ -1392,7 +1392,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudConnector")
         )
         input_: capo_ssm.types.create_cloud_connector_request.CreateCloudConnectorRequest = {
@@ -1484,7 +1484,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDocument")
         )
         input_: capo_ssm.types.create_document_request.CreateDocumentRequest = {
@@ -1589,11 +1589,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.create_maintenance_window_request
 
-            return capo_ssm.types.create_maintenance_window_request.redact_sensitive(
+            return capo_ssm.types.create_maintenance_window_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMaintenanceWindow", redact_input=_redact_input),
         )
@@ -1700,7 +1700,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOpsItem")
         )
         input_: capo_ssm.types.create_ops_item_request.CreateOpsItemRequest = {
@@ -1781,7 +1781,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOpsMetadata")
         )
         input_: capo_ssm.types.create_ops_metadata_request.CreateOpsMetadataRequest = {
@@ -1879,9 +1879,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.create_patch_baseline_request
 
-            return capo_ssm.types.create_patch_baseline_request.redact_sensitive(input_)
+            return capo_ssm.types.create_patch_baseline_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePatchBaseline", redact_input=_redact_input),
         )
@@ -1975,7 +1977,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceDataSync")
         )
         input_: capo_ssm.types.create_resource_data_sync_request.CreateResourceDataSyncRequest = {
@@ -2029,7 +2031,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteActivation")
         )
         input_: capo_ssm.types.delete_activation_request.DeleteActivationRequest = {
@@ -2082,7 +2084,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssociation")
         )
         input_: capo_ssm.types.delete_association_request.DeleteAssociationRequest = {}
@@ -2133,7 +2135,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudConnector")
         )
         input_: capo_ssm.types.delete_cloud_connector_request.DeleteCloudConnectorRequest = {
@@ -2192,7 +2194,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDocument")
         )
         input_: capo_ssm.types.delete_document_request.DeleteDocumentRequest = {
@@ -2255,7 +2257,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInventory")
         )
         input_: capo_ssm.types.delete_inventory_request.DeleteInventoryRequest = {
@@ -2309,7 +2311,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMaintenanceWindow")
         )
         input_: capo_ssm.types.delete_maintenance_window_request.DeleteMaintenanceWindowRequest = {
@@ -2355,7 +2357,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOpsItem")
         )
         input_: capo_ssm.types.delete_ops_item_request.DeleteOpsItemRequest = {
@@ -2402,7 +2404,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOpsMetadata")
         )
         input_: capo_ssm.types.delete_ops_metadata_request.DeleteOpsMetadataRequest = {
@@ -2448,7 +2450,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteParameter")
         )
         input_: capo_ssm.types.delete_parameter_request.DeleteParameterRequest = {
@@ -2493,7 +2495,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteParameters")
         )
         input_: capo_ssm.types.delete_parameters_request.DeleteParametersRequest = {
@@ -2539,7 +2541,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePatchBaseline")
         )
         input_: capo_ssm.types.delete_patch_baseline_request.DeletePatchBaselineRequest = {
@@ -2590,7 +2592,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceDataSync")
         )
         input_: capo_ssm.types.delete_resource_data_sync_request.DeleteResourceDataSyncRequest = {
@@ -2648,7 +2650,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_ssm.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -2691,7 +2693,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterDefaultHostManagementConfiguration"),
         )
@@ -2736,7 +2738,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterManagedInstance")
         )
         input_: capo_ssm.types.deregister_managed_instance_request.DeregisterManagedInstanceRequest = {
@@ -2784,7 +2786,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterPatchBaselineForPatchGroup")
         )
         input_: capo_ssm.types.deregister_patch_baseline_for_patch_group_request.DeregisterPatchBaselineForPatchGroupRequest = {
@@ -2836,7 +2838,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterTargetFromMaintenanceWindow")
         )
         input_: capo_ssm.types.deregister_target_from_maintenance_window_request.DeregisterTargetFromMaintenanceWindowRequest = {
@@ -2887,7 +2889,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterTaskFromMaintenanceWindow")
         )
         input_: capo_ssm.types.deregister_task_from_maintenance_window_request.DeregisterTaskFromMaintenanceWindowRequest = {
@@ -2941,7 +2943,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActivations")
         )
         input_: capo_ssm.types.describe_activations_request.DescribeActivationsRequest = {}
@@ -3033,9 +3035,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_association_result
 
-            return capo_ssm.types.describe_association_result.redact_sensitive(output)
+            return capo_ssm.types.describe_association_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAssociation", redact_output=_redact_output),
         )
@@ -3097,7 +3099,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssociationExecutions")
         )
         input_: capo_ssm.types.describe_association_executions_request.DescribeAssociationExecutionsRequest = {
@@ -3189,7 +3191,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssociationExecutionTargets")
         )
         input_: capo_ssm.types.describe_association_execution_targets_request.DescribeAssociationExecutionTargetsRequest = {
@@ -3280,7 +3282,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutomationExecutions")
         )
         input_: capo_ssm.types.describe_automation_executions_request.DescribeAutomationExecutionsRequest = {}
@@ -3369,7 +3371,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutomationStepExecutions")
         )
         input_: capo_ssm.types.describe_automation_step_executions_request.DescribeAutomationStepExecutionsRequest = {
@@ -3460,7 +3462,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAvailablePatches")
         )
         input_: capo_ssm.types.describe_available_patches_request.DescribeAvailablePatchesRequest = {}
@@ -3547,7 +3549,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDocument")
         )
         input_: capo_ssm.types.describe_document_request.DescribeDocumentRequest = {
@@ -3608,7 +3610,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDocumentPermission")
         )
         input_: capo_ssm.types.describe_document_permission_request.DescribeDocumentPermissionRequest = {
@@ -3666,7 +3668,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEffectiveInstanceAssociations")
         )
         input_: capo_ssm.types.describe_effective_instance_associations_request.DescribeEffectiveInstanceAssociationsRequest = {
@@ -3750,7 +3752,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEffectivePatchesForPatchBaseline"),
         )
@@ -3832,7 +3834,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceAssociationsStatus")
         )
         input_: capo_ssm.types.describe_instance_associations_status_request.DescribeInstanceAssociationsStatusRequest = {
@@ -3926,11 +3928,13 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_instance_information_result
 
-            return capo_ssm.types.describe_instance_information_result.redact_sensitive(
-                output
+            return (
+                capo_ssm.types.describe_instance_information_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeInstanceInformation", redact_output=_redact_output
@@ -4033,7 +4037,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstancePatches")
         )
         input_: capo_ssm.types.describe_instance_patches_request.DescribeInstancePatchesRequest = {
@@ -4127,12 +4131,12 @@ class SSMClient:
             import capo_ssm.types.describe_instance_patch_states_result
 
             return (
-                capo_ssm.types.describe_instance_patch_states_result.redact_sensitive(
+                capo_ssm.types.describe_instance_patch_states_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeInstancePatchStates", redact_output=_redact_output
@@ -4227,11 +4231,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_instance_patch_states_for_patch_group_result
 
-            return capo_ssm.types.describe_instance_patch_states_for_patch_group_result.redact_sensitive(
+            return capo_ssm.types.describe_instance_patch_states_for_patch_group_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeInstancePatchStatesForPatchGroup", redact_output=_redact_output
@@ -4338,11 +4342,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_instance_properties_result
 
-            return capo_ssm.types.describe_instance_properties_result.redact_sensitive(
+            return capo_ssm.types.describe_instance_properties_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeInstanceProperties", redact_output=_redact_output
@@ -4434,7 +4438,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInventoryDeletions")
         )
         input_: capo_ssm.types.describe_inventory_deletions_request.DescribeInventoryDeletionsRequest = {}
@@ -4517,7 +4521,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMaintenanceWindowExecutions")
         )
         input_: capo_ssm.types.describe_maintenance_window_executions_request.DescribeMaintenanceWindowExecutionsRequest = {
@@ -4616,11 +4620,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_maintenance_window_execution_task_invocations_result
 
-            return capo_ssm.types.describe_maintenance_window_execution_task_invocations_result.redact_sensitive(
+            return capo_ssm.types.describe_maintenance_window_execution_task_invocations_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeMaintenanceWindowExecutionTaskInvocations",
@@ -4721,7 +4725,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeMaintenanceWindowExecutionTasks"),
         )
@@ -4816,11 +4820,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_maintenance_windows_result
 
-            return capo_ssm.types.describe_maintenance_windows_result.redact_sensitive(
+            return capo_ssm.types.describe_maintenance_windows_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeMaintenanceWindows", redact_output=_redact_output
@@ -4921,7 +4925,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMaintenanceWindowSchedule")
         )
         input_: capo_ssm.types.describe_maintenance_window_schedule_request.DescribeMaintenanceWindowScheduleRequest = {}
@@ -5022,7 +5026,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMaintenanceWindowsForTarget")
         )
         input_: capo_ssm.types.describe_maintenance_windows_for_target_request.DescribeMaintenanceWindowsForTargetRequest = {
@@ -5116,11 +5120,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_maintenance_window_targets_result
 
-            return capo_ssm.types.describe_maintenance_window_targets_result.redact_sensitive(
+            return capo_ssm.types.describe_maintenance_window_targets_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeMaintenanceWindowTargets", redact_output=_redact_output
@@ -5220,11 +5224,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.describe_maintenance_window_tasks_result
 
-            return capo_ssm.types.describe_maintenance_window_tasks_result.redact_sensitive(
+            return capo_ssm.types.describe_maintenance_window_tasks_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeMaintenanceWindowTasks", redact_output=_redact_output
@@ -5316,7 +5320,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOpsItems")
         )
         input_: capo_ssm.types.describe_ops_items_request.DescribeOpsItemsRequest = {}
@@ -5409,7 +5413,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeParameters")
         )
         input_: capo_ssm.types.describe_parameters_request.DescribeParametersRequest = {}
@@ -5500,7 +5504,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePatchBaselines")
         )
         input_: capo_ssm.types.describe_patch_baselines_request.DescribePatchBaselinesRequest = {}
@@ -5585,7 +5589,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePatchGroups")
         )
         input_: capo_ssm.types.describe_patch_groups_request.DescribePatchGroupsRequest = {}
@@ -5665,7 +5669,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePatchGroupState")
         )
         input_: capo_ssm.types.describe_patch_group_state_request.DescribePatchGroupStateRequest = {
@@ -5720,7 +5724,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePatchProperties")
         )
         input_: capo_ssm.types.describe_patch_properties_request.DescribePatchPropertiesRequest = {
@@ -5812,7 +5816,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSessions")
         )
         input_: capo_ssm.types.describe_sessions_request.DescribeSessionsRequest = {
@@ -5899,7 +5903,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateOpsItemRelatedItem")
         )
         input_: capo_ssm.types.disassociate_ops_item_related_item_request.DisassociateOpsItemRelatedItemRequest = {
@@ -5954,9 +5958,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_access_token_response
 
-            return capo_ssm.types.get_access_token_response.redact_sensitive(output)
+            return capo_ssm.types.get_access_token_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccessToken", redact_output=_redact_output),
         )
@@ -6003,7 +6007,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutomationExecution")
         )
         input_: capo_ssm.types.get_automation_execution_request.GetAutomationExecutionRequest = {
@@ -6053,7 +6057,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCalendarState")
         )
         input_: capo_ssm.types.get_calendar_state_request.GetCalendarStateRequest = {
@@ -6101,7 +6105,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudConnector")
         )
         input_: capo_ssm.types.get_cloud_connector_request.GetCloudConnectorRequest = {
@@ -6156,7 +6160,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCommandInvocation")
         )
         input_: capo_ssm.types.get_command_invocation_request.GetCommandInvocationRequest = {
@@ -6300,7 +6304,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectionStatus")
         )
         input_: capo_ssm.types.get_connection_status_request.GetConnectionStatusRequest = {
@@ -6349,7 +6353,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultPatchBaseline")
         )
         input_: capo_ssm.types.get_default_patch_baseline_request.GetDefaultPatchBaselineRequest = {}
@@ -6409,11 +6413,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_deployable_patch_snapshot_for_instance_request
 
-            return capo_ssm.types.get_deployable_patch_snapshot_for_instance_request.redact_sensitive(
+            return capo_ssm.types.get_deployable_patch_snapshot_for_instance_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDeployablePatchSnapshotForInstance", redact_input=_redact_input
@@ -6478,7 +6482,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocument")
         )
         input_: capo_ssm.types.get_document_request.GetDocumentRequest = {"name": name}
@@ -6528,7 +6532,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExecutionPreview")
         )
         input_: capo_ssm.types.get_execution_preview_request.GetExecutionPreviewRequest = {
@@ -6593,7 +6597,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInventory")
         )
         input_: capo_ssm.types.get_inventory_request.GetInventoryRequest = {}
@@ -6696,7 +6700,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInventorySchema")
         )
         input_: capo_ssm.types.get_inventory_schema_request.GetInventorySchemaRequest = {}
@@ -6789,9 +6793,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_maintenance_window_result
 
-            return capo_ssm.types.get_maintenance_window_result.redact_sensitive(output)
+            return capo_ssm.types.get_maintenance_window_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMaintenanceWindow", redact_output=_redact_output),
         )
@@ -6838,7 +6844,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMaintenanceWindowExecution")
         )
         input_: capo_ssm.types.get_maintenance_window_execution_request.GetMaintenanceWindowExecutionRequest = {
@@ -6891,11 +6897,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_maintenance_window_execution_task_result
 
-            return capo_ssm.types.get_maintenance_window_execution_task_result.redact_sensitive(
+            return capo_ssm.types.get_maintenance_window_execution_task_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMaintenanceWindowExecutionTask", redact_output=_redact_output
@@ -6954,11 +6960,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_maintenance_window_execution_task_invocation_result
 
-            return capo_ssm.types.get_maintenance_window_execution_task_invocation_result.redact_sensitive(
+            return capo_ssm.types.get_maintenance_window_execution_task_invocation_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMaintenanceWindowExecutionTaskInvocation",
@@ -7017,11 +7023,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_maintenance_window_task_result
 
-            return capo_ssm.types.get_maintenance_window_task_result.redact_sensitive(
+            return capo_ssm.types.get_maintenance_window_task_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMaintenanceWindowTask", redact_output=_redact_output),
         )
@@ -7072,7 +7078,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOpsItem")
         )
         input_: capo_ssm.types.get_ops_item_request.GetOpsItemRequest = {
@@ -7127,7 +7133,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOpsMetadata")
         )
         input_: capo_ssm.types.get_ops_metadata_request.GetOpsMetadataRequest = {
@@ -7197,7 +7203,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOpsSummary")
         )
         input_: capo_ssm.types.get_ops_summary_request.GetOpsSummaryRequest = {}
@@ -7298,9 +7304,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_parameter_result
 
-            return capo_ssm.types.get_parameter_result.redact_sensitive(output)
+            return capo_ssm.types.get_parameter_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetParameter", redact_output=_redact_output),
         )
@@ -7362,9 +7368,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_parameter_history_result
 
-            return capo_ssm.types.get_parameter_history_result.redact_sensitive(output)
+            return capo_ssm.types.get_parameter_history_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetParameterHistory", redact_output=_redact_output),
         )
@@ -7448,9 +7454,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_parameters_result
 
-            return capo_ssm.types.get_parameters_result.redact_sensitive(output)
+            return capo_ssm.types.get_parameters_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetParameters", redact_output=_redact_output),
         )
@@ -7522,9 +7528,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_parameters_by_path_result
 
-            return capo_ssm.types.get_parameters_by_path_result.redact_sensitive(output)
+            return capo_ssm.types.get_parameters_by_path_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetParametersByPath", redact_output=_redact_output),
         )
@@ -7619,9 +7627,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.get_patch_baseline_result
 
-            return capo_ssm.types.get_patch_baseline_result.redact_sensitive(output)
+            return capo_ssm.types.get_patch_baseline_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPatchBaseline", redact_output=_redact_output),
         )
@@ -7671,7 +7679,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPatchBaselineForPatchGroup")
         )
         input_: capo_ssm.types.get_patch_baseline_for_patch_group_request.GetPatchBaselineForPatchGroupRequest = {
@@ -7726,7 +7734,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicies")
         )
         input_: capo_ssm.types.get_resource_policies_request.GetResourcePoliciesRequest = {
@@ -7802,7 +7810,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSetting")
         )
         input_: capo_ssm.types.get_service_setting_request.GetServiceSettingRequest = {
@@ -7857,7 +7865,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LabelParameterVersion")
         )
         input_: capo_ssm.types.label_parameter_version_request.LabelParameterVersionRequest = {
@@ -7912,7 +7920,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociations")
         )
         input_: capo_ssm.types.list_associations_request.ListAssociationsRequest = {}
@@ -8000,11 +8008,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.list_association_versions_result
 
-            return capo_ssm.types.list_association_versions_result.redact_sensitive(
+            return capo_ssm.types.list_association_versions_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssociationVersions", redact_output=_redact_output),
         )
@@ -8086,7 +8094,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudConnectors")
         )
         input_: capo_ssm.types.list_cloud_connectors_request.ListCloudConnectorsRequest = {}
@@ -8181,7 +8189,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCommandInvocations")
         )
         input_: capo_ssm.types.list_command_invocations_request.ListCommandInvocationsRequest = {}
@@ -8291,9 +8299,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.list_commands_result
 
-            return capo_ssm.types.list_commands_result.redact_sensitive(output)
+            return capo_ssm.types.list_commands_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCommands", redact_output=_redact_output),
         )
@@ -8397,7 +8405,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComplianceItems")
         )
         input_: capo_ssm.types.list_compliance_items_request.ListComplianceItemsRequest = {}
@@ -8494,7 +8502,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComplianceSummaries")
         )
         input_: capo_ssm.types.list_compliance_summaries_request.ListComplianceSummariesRequest = {}
@@ -8582,7 +8590,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocumentMetadataHistory")
         )
         input_: capo_ssm.types.list_document_metadata_history_request.ListDocumentMetadataHistoryRequest = {
@@ -8646,7 +8654,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocuments")
         )
         input_: capo_ssm.types.list_documents_request.ListDocumentsRequest = {}
@@ -8733,7 +8741,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocumentVersions")
         )
         input_: capo_ssm.types.list_document_versions_request.ListDocumentVersionsRequest = {
@@ -8820,7 +8828,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInventoryEntries")
         )
         input_: capo_ssm.types.list_inventory_entries_request.ListInventoryEntriesRequest = {
@@ -8887,9 +8895,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.list_nodes_result
 
-            return capo_ssm.types.list_nodes_result.redact_sensitive(output)
+            return capo_ssm.types.list_nodes_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNodes", redact_output=_redact_output),
         )
@@ -8990,7 +8998,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodesSummary")
         )
         input_: capo_ssm.types.list_nodes_summary_request.ListNodesSummaryRequest = {
@@ -9084,7 +9092,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpsItemEvents")
         )
         input_: capo_ssm.types.list_ops_item_events_request.ListOpsItemEventsRequest = {}
@@ -9172,7 +9180,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpsItemRelatedItems")
         )
         input_: capo_ssm.types.list_ops_item_related_items_request.ListOpsItemRelatedItemsRequest = {}
@@ -9262,7 +9270,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpsMetadata")
         )
         input_: capo_ssm.types.list_ops_metadata_request.ListOpsMetadataRequest = {}
@@ -9347,7 +9355,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceComplianceSummaries")
         )
         input_: capo_ssm.types.list_resource_compliance_summaries_request.ListResourceComplianceSummariesRequest = {}
@@ -9430,7 +9438,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceDataSync")
         )
         input_: capo_ssm.types.list_resource_data_sync_request.ListResourceDataSyncRequest = {}
@@ -9509,7 +9517,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ssm.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -9573,7 +9581,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDocumentPermission")
         )
         input_: capo_ssm.types.modify_document_permission_request.ModifyDocumentPermissionRequest = {
@@ -9647,7 +9655,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutComplianceItems")
         )
         input_: capo_ssm.types.put_compliance_items_request.PutComplianceItemsRequest = {
@@ -9713,7 +9721,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInventory")
         )
         input_: capo_ssm.types.put_inventory_request.PutInventoryRequest = {
@@ -9806,9 +9814,9 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.put_parameter_request
 
-            return capo_ssm.types.put_parameter_request.redact_sensitive(input_)
+            return capo_ssm.types.put_parameter_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutParameter", redact_input=_redact_input),
         )
@@ -9885,7 +9893,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_ssm.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -9939,7 +9947,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterDefaultHostManagementConfiguration"),
         )
@@ -9991,7 +9999,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDefaultPatchBaseline")
         )
         input_: capo_ssm.types.register_default_patch_baseline_request.RegisterDefaultPatchBaselineRequest = {
@@ -10042,7 +10050,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterPatchBaselineForPatchGroup")
         )
         input_: capo_ssm.types.register_patch_baseline_for_patch_group_request.RegisterPatchBaselineForPatchGroupRequest = {
@@ -10114,11 +10122,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.register_target_with_maintenance_window_request
 
-            return capo_ssm.types.register_target_with_maintenance_window_request.redact_sensitive(
+            return capo_ssm.types.register_target_with_maintenance_window_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterTargetWithMaintenanceWindow", redact_input=_redact_input
@@ -10232,11 +10240,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.register_task_with_maintenance_window_request
 
-            return capo_ssm.types.register_task_with_maintenance_window_request.redact_sensitive(
+            return capo_ssm.types.register_task_with_maintenance_window_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterTaskWithMaintenanceWindow", redact_input=_redact_input
@@ -10320,7 +10328,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_ssm.types.remove_tags_from_resource_request.RemoveTagsFromResourceRequest = {
@@ -10369,7 +10377,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetServiceSetting")
         )
         input_: capo_ssm.types.reset_service_setting_request.ResetServiceSettingRequest = {
@@ -10415,7 +10423,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeSession")
         )
         input_: capo_ssm.types.resume_session_request.ResumeSessionRequest = {
@@ -10469,7 +10477,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendAutomationSignal")
         )
         input_: capo_ssm.types.send_automation_signal_request.SendAutomationSignalRequest = {
@@ -10582,16 +10590,16 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.send_command_request
 
-            return capo_ssm.types.send_command_request.redact_sensitive(input_)
+            return capo_ssm.types.send_command_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ssm.types.send_command_result.SendCommandResult",
         ) -> dict[str, Any]:
             import capo_ssm.types.send_command_result
 
-            return capo_ssm.types.send_command_result.redact_sensitive(output)
+            return capo_ssm.types.send_command_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SendCommand", redact_input=_redact_input, redact_output=_redact_output
@@ -10682,7 +10690,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAccessRequest")
         )
         input_: capo_ssm.types.start_access_request_request.StartAccessRequestRequest = {
@@ -10731,7 +10739,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssociationsOnce")
         )
         input_: capo_ssm.types.start_associations_once_request.StartAssociationsOnceRequest = {
@@ -10824,7 +10832,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAutomationExecution")
         )
         input_: capo_ssm.types.start_automation_execution_request.StartAutomationExecutionRequest = {
@@ -10932,7 +10940,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartChangeRequestExecution")
         )
         input_: capo_ssm.types.start_change_request_execution_request.StartChangeRequestExecutionRequest = {
@@ -11013,7 +11021,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExecutionPreview")
         )
         input_: capo_ssm.types.start_execution_preview_request.StartExecutionPreviewRequest = {
@@ -11072,7 +11080,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSession")
         )
         input_: capo_ssm.types.start_session_request.StartSessionRequest = {
@@ -11129,7 +11137,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAutomationExecution")
         )
         input_: capo_ssm.types.stop_automation_execution_request.StopAutomationExecutionRequest = {
@@ -11176,7 +11184,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_ssm.types.terminate_session_request.TerminateSessionRequest = {
@@ -11230,7 +11238,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnlabelParameterVersion")
         )
         input_: capo_ssm.types.unlabel_parameter_version_request.UnlabelParameterVersionRequest = {
@@ -11365,16 +11373,16 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_association_request
 
-            return capo_ssm.types.update_association_request.redact_sensitive(input_)
+            return capo_ssm.types.update_association_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ssm.types.update_association_result.UpdateAssociationResult",
         ) -> dict[str, Any]:
             import capo_ssm.types.update_association_result
 
-            return capo_ssm.types.update_association_result.redact_sensitive(output)
+            return capo_ssm.types.update_association_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssociation",
@@ -11486,11 +11494,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_association_status_result
 
-            return capo_ssm.types.update_association_status_result.redact_sensitive(
+            return capo_ssm.types.update_association_status_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAssociationStatus", redact_output=_redact_output),
         )
@@ -11551,7 +11559,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudConnector")
         )
         input_: capo_ssm.types.update_cloud_connector_request.UpdateCloudConnectorRequest = {
@@ -11639,7 +11647,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDocument")
         )
         input_: capo_ssm.types.update_document_request.UpdateDocumentRequest = {
@@ -11704,7 +11712,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDocumentDefaultVersion")
         )
         input_: capo_ssm.types.update_document_default_version_request.UpdateDocumentDefaultVersionRequest = {
@@ -11760,7 +11768,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDocumentMetadata")
         )
         input_: capo_ssm.types.update_document_metadata_request.UpdateDocumentMetadataRequest = {
@@ -11862,7 +11870,7 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_maintenance_window_request
 
-            return capo_ssm.types.update_maintenance_window_request.redact_sensitive(
+            return capo_ssm.types.update_maintenance_window_request._redact_sensitive(
                 input_
             )
 
@@ -11871,11 +11879,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_maintenance_window_result
 
-            return capo_ssm.types.update_maintenance_window_result.redact_sensitive(
+            return capo_ssm.types.update_maintenance_window_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMaintenanceWindow",
@@ -11973,7 +11981,7 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_maintenance_window_target_request
 
-            return capo_ssm.types.update_maintenance_window_target_request.redact_sensitive(
+            return capo_ssm.types.update_maintenance_window_target_request._redact_sensitive(
                 input_
             )
 
@@ -11982,13 +11990,11 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_maintenance_window_target_result
 
-            return (
-                capo_ssm.types.update_maintenance_window_target_result.redact_sensitive(
-                    output
-                )
+            return capo_ssm.types.update_maintenance_window_target_result._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMaintenanceWindowTarget",
@@ -12104,7 +12110,7 @@ class SSMClient:
             import capo_ssm.types.update_maintenance_window_task_request
 
             return (
-                capo_ssm.types.update_maintenance_window_task_request.redact_sensitive(
+                capo_ssm.types.update_maintenance_window_task_request._redact_sensitive(
                     input_
                 )
             )
@@ -12115,12 +12121,12 @@ class SSMClient:
             import capo_ssm.types.update_maintenance_window_task_result
 
             return (
-                capo_ssm.types.update_maintenance_window_task_result.redact_sensitive(
+                capo_ssm.types.update_maintenance_window_task_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMaintenanceWindowTask",
@@ -12202,7 +12208,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateManagedInstanceRole")
         )
         input_: capo_ssm.types.update_managed_instance_role_request.UpdateManagedInstanceRoleRequest = {
@@ -12294,7 +12300,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOpsItem")
         )
         input_: capo_ssm.types.update_ops_item_request.UpdateOpsItemRequest = {
@@ -12379,7 +12385,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOpsMetadata")
         )
         input_: capo_ssm.types.update_ops_metadata_request.UpdateOpsMetadataRequest = {
@@ -12472,16 +12478,18 @@ class SSMClient:
         ) -> dict[str, Any]:
             import capo_ssm.types.update_patch_baseline_request
 
-            return capo_ssm.types.update_patch_baseline_request.redact_sensitive(input_)
+            return capo_ssm.types.update_patch_baseline_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_ssm.types.update_patch_baseline_result.UpdatePatchBaselineResult",
         ) -> dict[str, Any]:
             import capo_ssm.types.update_patch_baseline_result
 
-            return capo_ssm.types.update_patch_baseline_result.redact_sensitive(output)
+            return capo_ssm.types.update_patch_baseline_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePatchBaseline",
@@ -12568,7 +12576,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceDataSync")
         )
         input_: capo_ssm.types.update_resource_data_sync_request.UpdateResourceDataSyncRequest = {
@@ -12619,7 +12627,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSetting")
         )
         input_: capo_ssm.types.update_service_setting_request.UpdateServiceSettingRequest = {
@@ -12672,7 +12680,7 @@ class SSMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateCloudConnector")
         )
         input_: capo_ssm.types.validate_cloud_connector_request.ValidateCloudConnectorRequest = {

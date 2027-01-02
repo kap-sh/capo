@@ -14,7 +14,7 @@ class StartSourceNetworkReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSourceNetworkReplicationRequest) -> dict:
+def _serialize_json(value: StartSourceNetworkReplicationRequest) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     return out

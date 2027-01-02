@@ -30,12 +30,12 @@ class ViewRepresentation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ViewRepresentation:
+def _deserialize_aws_json_1_1(data: dict) -> ViewRepresentation:
     out: ViewRepresentation = {}  # type: ignore[typeddict-item]
     if data.get("Dialect") is not None:
         import capo_glue.types.view_dialect
 
-        out["dialect"] = capo_glue.types.view_dialect.deserialize_aws_json_1_1(
+        out["dialect"] = capo_glue.types.view_dialect._deserialize_aws_json_1_1(
             data["Dialect"]
         )
     if data.get("DialectVersion") is not None:

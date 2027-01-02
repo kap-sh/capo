@@ -23,7 +23,7 @@ class RestoreStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RestoreStatus:
+def _deserialize_xml(el: Element) -> RestoreStatus:
     out: RestoreStatus = {}  # type: ignore[typeddict-item]
     child_is_restore_in_progress = el.find("IsRestoreInProgress")
     if child_is_restore_in_progress is not None:
@@ -34,7 +34,7 @@ def deserialize_xml(el: Element) -> RestoreStatus:
     if child_restore_expiry_date is not None:
         import capo_s3.types.restore_expiry_date
 
-        out["restore_expiry_date"] = capo_s3.types.restore_expiry_date.deserialize_xml(
+        out["restore_expiry_date"] = capo_s3.types.restore_expiry_date._deserialize_xml(
             child_restore_expiry_date
         )
     return out

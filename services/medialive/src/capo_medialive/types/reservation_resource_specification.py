@@ -47,25 +47,25 @@ class ReservationResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservationResourceSpecification:
+def _deserialize_json(data: dict) -> ReservationResourceSpecification:
     out: ReservationResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("channelClass") is not None:
         import capo_medialive.types.channel_class
 
-        out["channel_class"] = capo_medialive.types.channel_class.deserialize_json(
+        out["channel_class"] = capo_medialive.types.channel_class._deserialize_json(
             data["channelClass"]
         )
     if data.get("codec") is not None:
         import capo_medialive.types.reservation_codec
 
-        out["codec"] = capo_medialive.types.reservation_codec.deserialize_json(
+        out["codec"] = capo_medialive.types.reservation_codec._deserialize_json(
             data["codec"]
         )
     if data.get("maximumBitrate") is not None:
         import capo_medialive.types.reservation_maximum_bitrate
 
         out["maximum_bitrate"] = (
-            capo_medialive.types.reservation_maximum_bitrate.deserialize_json(
+            capo_medialive.types.reservation_maximum_bitrate._deserialize_json(
                 data["maximumBitrate"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ReservationResourceSpecification:
         import capo_medialive.types.reservation_maximum_framerate
 
         out["maximum_framerate"] = (
-            capo_medialive.types.reservation_maximum_framerate.deserialize_json(
+            capo_medialive.types.reservation_maximum_framerate._deserialize_json(
                 data["maximumFramerate"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ReservationResourceSpecification:
         import capo_medialive.types.reservation_resolution
 
         out["resolution"] = (
-            capo_medialive.types.reservation_resolution.deserialize_json(
+            capo_medialive.types.reservation_resolution._deserialize_json(
                 data["resolution"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ReservationResourceSpecification:
         import capo_medialive.types.reservation_resource_type
 
         out["resource_type"] = (
-            capo_medialive.types.reservation_resource_type.deserialize_json(
+            capo_medialive.types.reservation_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ReservationResourceSpecification:
         import capo_medialive.types.reservation_special_feature
 
         out["special_feature"] = (
-            capo_medialive.types.reservation_special_feature.deserialize_json(
+            capo_medialive.types.reservation_special_feature._deserialize_json(
                 data["specialFeature"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ReservationResourceSpecification:
         import capo_medialive.types.reservation_video_quality
 
         out["video_quality"] = (
-            capo_medialive.types.reservation_video_quality.deserialize_json(
+            capo_medialive.types.reservation_video_quality._deserialize_json(
                 data["videoQuality"]
             )
         )

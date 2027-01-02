@@ -11,18 +11,18 @@ CompanySizeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CompanySizeList) -> list:
+def _serialize_cbor(value: CompanySizeList) -> list:
     import capo_partnercentral_marketing.types.company_size
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_marketing.types.company_size.serialize_cbor(item)
+            capo_partnercentral_marketing.types.company_size._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> CompanySizeList:
+def _deserialize_cbor(data: list) -> CompanySizeList:
     import capo_partnercentral_marketing.types.company_size
 
     out: CompanySizeList = []
@@ -30,6 +30,6 @@ def deserialize_cbor(data: list) -> CompanySizeList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.company_size.deserialize_cbor(item)
+            capo_partnercentral_marketing.types.company_size._deserialize_cbor(item)
         )
     return out

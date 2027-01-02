@@ -22,42 +22,44 @@ class Subscriber(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subscriber) -> dict:
+def _serialize_aws_json_1_1(value: Subscriber) -> dict:
     out: dict = {}
     if "address" in value:
         out["Address"] = value["address"]
     if "type" in value:
         import capo_cost_explorer.types.subscriber_type
 
-        out["Type"] = capo_cost_explorer.types.subscriber_type.serialize_aws_json_1_1(
+        out["Type"] = capo_cost_explorer.types.subscriber_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "status" in value:
         import capo_cost_explorer.types.subscriber_status
 
         out["Status"] = (
-            capo_cost_explorer.types.subscriber_status.serialize_aws_json_1_1(
+            capo_cost_explorer.types.subscriber_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Subscriber:
+def _deserialize_aws_json_1_1(data: dict) -> Subscriber:
     out: Subscriber = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
     if data.get("Type") is not None:
         import capo_cost_explorer.types.subscriber_type
 
-        out["type"] = capo_cost_explorer.types.subscriber_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_cost_explorer.types.subscriber_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     if data.get("Status") is not None:
         import capo_cost_explorer.types.subscriber_status
 
         out["status"] = (
-            capo_cost_explorer.types.subscriber_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.subscriber_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

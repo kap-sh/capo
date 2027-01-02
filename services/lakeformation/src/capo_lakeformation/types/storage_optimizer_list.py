@@ -11,12 +11,12 @@ StorageOptimizerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageOptimizerList:
+def _deserialize_json(data: list) -> StorageOptimizerList:
     import capo_lakeformation.types.storage_optimizer
 
     out: StorageOptimizerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.storage_optimizer.deserialize_json(item))
+        out.append(capo_lakeformation.types.storage_optimizer._deserialize_json(item))
     return out

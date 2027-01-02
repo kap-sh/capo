@@ -21,13 +21,13 @@ class ElementalInferenceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ElementalInferenceConfiguration:
+def _deserialize_json(data: dict) -> ElementalInferenceConfiguration:
     out: ElementalInferenceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("features") is not None:
         import capo_mediaconvert.types.__list_of_elemental_inference_feature
 
         out["features"] = (
-            capo_mediaconvert.types.__list_of_elemental_inference_feature.deserialize_json(
+            capo_mediaconvert.types.__list_of_elemental_inference_feature._deserialize_json(
                 data["features"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ElementalInferenceConfiguration:
         import capo_mediaconvert.types.__list_of_elemental_inference_feed
 
         out["feeds"] = (
-            capo_mediaconvert.types.__list_of_elemental_inference_feed.deserialize_json(
+            capo_mediaconvert.types.__list_of_elemental_inference_feed._deserialize_json(
                 data["feeds"]
             )
         )

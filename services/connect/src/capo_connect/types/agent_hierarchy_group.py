@@ -14,7 +14,7 @@ class AgentHierarchyGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentHierarchyGroup:
+def _deserialize_json(data: dict) -> AgentHierarchyGroup:
     out: AgentHierarchyGroup = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

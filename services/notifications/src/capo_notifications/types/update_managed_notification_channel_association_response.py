@@ -8,6 +8,8 @@ class UpdateManagedNotificationChannelAssociationResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateManagedNotificationChannelAssociationResponse:
+def _deserialize_json(
+    data: dict,
+) -> UpdateManagedNotificationChannelAssociationResponse:
     out: UpdateManagedNotificationChannelAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

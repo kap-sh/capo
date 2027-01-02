@@ -9,5 +9,5 @@ Paths: TypeAlias = list["capo_organizations.types.path.Path"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Paths:
+def _deserialize_aws_json_1_1(data: list) -> Paths:
     return [item for item in data if item is not None]

@@ -6,9 +6,9 @@ ApplicationConfigType: TypeAlias = Literal["SemtechGeolocation",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationConfigType) -> str:
+def _serialize_json(value: ApplicationConfigType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApplicationConfigType:
+def _deserialize_json(data: str) -> ApplicationConfigType:
     return cast(ApplicationConfigType, data)

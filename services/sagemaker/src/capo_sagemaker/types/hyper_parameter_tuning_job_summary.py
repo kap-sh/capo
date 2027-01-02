@@ -53,7 +53,7 @@ class HyperParameterTuningJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
     out: HyperParameterTuningJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("HyperParameterTuningJobName") is not None:
         out["hyper_parameter_tuning_job_name"] = data["HyperParameterTuningJobName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.hyper_parameter_tuning_job_status
 
         out["hyper_parameter_tuning_job_status"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_status._deserialize_aws_json_1_1(
                 data["HyperParameterTuningJobStatus"]
             )
         )
@@ -71,21 +71,21 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type
 
         out["strategy"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type._deserialize_aws_json_1_1(
                 data["Strategy"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("HyperParameterTuningEndTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["hyper_parameter_tuning_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["HyperParameterTuningEndTime"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.training_job_status_counters
 
         out["training_job_status_counters"] = (
-            capo_sagemaker.types.training_job_status_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_status_counters._deserialize_aws_json_1_1(
                 data["TrainingJobStatusCounters"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.objective_status_counters
 
         out["objective_status_counters"] = (
-            capo_sagemaker.types.objective_status_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.objective_status_counters._deserialize_aws_json_1_1(
                 data["ObjectiveStatusCounters"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobSummary:
         import capo_sagemaker.types.resource_limits
 
         out["resource_limits"] = (
-            capo_sagemaker.types.resource_limits.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_limits._deserialize_aws_json_1_1(
                 data["ResourceLimits"]
             )
         )

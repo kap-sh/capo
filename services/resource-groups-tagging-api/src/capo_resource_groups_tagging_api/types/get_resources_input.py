@@ -51,7 +51,7 @@ class GetResourcesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
+def _serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
     out: dict = {}
     if "pagination_token" in value:
         out["PaginationToken"] = value["pagination_token"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.tag_filter_list
 
         out["TagFilters"] = (
-            capo_resource_groups_tagging_api.types.tag_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_filter_list._serialize_aws_json_1_1(
                 value["tag_filters"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_type_filter_list
 
         out["ResourceTypeFilters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.resource_type_filter_list._serialize_aws_json_1_1(
                 value["resource_type_filters"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_arn_list_for_get
 
         out["ResourceARNList"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_get.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.resource_arn_list_for_get._serialize_aws_json_1_1(
                 value["resource_arn_list"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourcesInput) -> dict:
+def _serialize_cbor(value: GetResourcesInput) -> dict:
     out: dict = {}
     if "pagination_token" in value:
         out["PaginationToken"] = value["pagination_token"]
@@ -99,7 +99,7 @@ def serialize_cbor(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.tag_filter_list
 
         out["TagFilters"] = (
-            capo_resource_groups_tagging_api.types.tag_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_filter_list._serialize_cbor(
                 value["tag_filters"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_cbor(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_type_filter_list
 
         out["ResourceTypeFilters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.resource_type_filter_list._serialize_cbor(
                 value["resource_type_filters"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_cbor(value: GetResourcesInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_arn_list_for_get
 
         out["ResourceARNList"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_get.serialize_cbor(
+            capo_resource_groups_tagging_api.types.resource_arn_list_for_get._serialize_cbor(
                 value["resource_arn_list"]
             )
         )

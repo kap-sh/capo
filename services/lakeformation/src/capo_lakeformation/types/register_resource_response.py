@@ -8,6 +8,6 @@ class RegisterResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterResourceResponse:
+def _deserialize_json(data: dict) -> RegisterResourceResponse:
     out: RegisterResourceResponse = {}  # type: ignore[typeddict-item]
     return out

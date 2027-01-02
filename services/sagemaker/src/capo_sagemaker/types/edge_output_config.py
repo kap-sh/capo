@@ -25,7 +25,7 @@ class EdgeOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: EdgeOutputConfig) -> dict:
     out: dict = {}
     if "s3_output_location" in value:
         out["S3OutputLocation"] = value["s3_output_location"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: EdgeOutputConfig) -> dict:
         import capo_sagemaker.types.edge_preset_deployment_type
 
         out["PresetDeploymentType"] = (
-            capo_sagemaker.types.edge_preset_deployment_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_preset_deployment_type._serialize_aws_json_1_1(
                 value["preset_deployment_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: EdgeOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EdgeOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeOutputConfig:
     out: EdgeOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:
         out["s3_output_location"] = data["S3OutputLocation"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> EdgeOutputConfig:
         import capo_sagemaker.types.edge_preset_deployment_type
 
         out["preset_deployment_type"] = (
-            capo_sagemaker.types.edge_preset_deployment_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_preset_deployment_type._deserialize_aws_json_1_1(
                 data["PresetDeploymentType"]
             )
         )

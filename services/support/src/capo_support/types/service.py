@@ -20,7 +20,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Service:
+def _deserialize_aws_json_1_1(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
     if data.get("categories") is not None:
         import capo_support.types.category_list
 
-        out["categories"] = capo_support.types.category_list.deserialize_aws_json_1_1(
+        out["categories"] = capo_support.types.category_list._deserialize_aws_json_1_1(
             data["categories"]
         )
     return out

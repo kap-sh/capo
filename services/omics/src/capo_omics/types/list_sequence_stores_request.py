@@ -19,12 +19,12 @@ class ListSequenceStoresRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSequenceStoresRequest) -> dict:
+def _serialize_json(value: ListSequenceStoresRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_omics.types.sequence_store_filter
 
-        out["filter"] = capo_omics.types.sequence_store_filter.serialize_json(
+        out["filter"] = capo_omics.types.sequence_store_filter._serialize_json(
             value["filter"]
         )
     return out

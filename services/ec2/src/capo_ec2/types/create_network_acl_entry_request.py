@@ -38,7 +38,7 @@ class CreateNetworkAclEntryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNetworkAclEntryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -53,7 +53,7 @@ def serialize_ec2_query(
     if "rule_action" in value:
         import capo_ec2.types.rule_action
 
-        capo_ec2.types.rule_action.serialize_ec2_query(
+        capo_ec2.types.rule_action._serialize_ec2_query(
             value["rule_action"], pairs, f"{key_prefix}RuleAction"
         )
     if "egress" in value:
@@ -65,12 +65,12 @@ def serialize_ec2_query(
     if "icmp_type_code" in value:
         import capo_ec2.types.icmp_type_code
 
-        capo_ec2.types.icmp_type_code.serialize_ec2_query(
+        capo_ec2.types.icmp_type_code._serialize_ec2_query(
             value["icmp_type_code"], pairs, f"{key_prefix}Icmp"
         )
     if "port_range" in value:
         import capo_ec2.types.port_range
 
-        capo_ec2.types.port_range.serialize_ec2_query(
+        capo_ec2.types.port_range._serialize_ec2_query(
             value["port_range"], pairs, f"{key_prefix}PortRange"
         )

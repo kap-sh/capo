@@ -40,7 +40,7 @@ class UpdateGatewayRateLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
+def _deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
     out: UpdateGatewayRateLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateLimitId") is not None:
         out["rate_limit_id"] = data["rateLimitId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.dimension_keys
 
         out["dimension_keys"] = (
-            capo_bedrock_agentcore_control.types.dimension_keys.deserialize_json(
+            capo_bedrock_agentcore_control.types.dimension_keys._deserialize_json(
                 data["dimensionKeys"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.limit_entries
 
         out["entries"] = (
-            capo_bedrock_agentcore_control.types.limit_entries.deserialize_json(
+            capo_bedrock_agentcore_control.types.limit_entries._deserialize_json(
                 data["entries"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.gateway_rate_limit_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.gateway_rate_limit_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rate_limit_status._deserialize_json(
                 data["status"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

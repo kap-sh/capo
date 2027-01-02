@@ -11,18 +11,18 @@ EndpointEventBusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointEventBusList) -> list:
+def _serialize_aws_json_1_1(value: EndpointEventBusList) -> list:
     import capo_eventbridge.types.endpoint_event_bus
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridge.types.endpoint_event_bus.serialize_aws_json_1_1(item)
+            capo_eventbridge.types.endpoint_event_bus._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EndpointEventBusList:
+def _deserialize_aws_json_1_1(data: list) -> EndpointEventBusList:
     import capo_eventbridge.types.endpoint_event_bus
 
     out: EndpointEventBusList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> EndpointEventBusList:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.endpoint_event_bus.deserialize_aws_json_1_1(item)
+            capo_eventbridge.types.endpoint_event_bus._deserialize_aws_json_1_1(item)
         )
     return out

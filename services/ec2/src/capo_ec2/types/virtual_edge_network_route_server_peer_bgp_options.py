@@ -26,7 +26,7 @@ class VirtualEdgeNetworkRouteServerPeerBgpOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerBgpOptions:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerBgpOptions:
     out: VirtualEdgeNetworkRouteServerPeerBgpOptions = {}  # type: ignore[typeddict-item]
     child_peer_asn = el.find("peerAsn")
     if child_peer_asn is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerBgpOp
         import capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection
 
         out["peer_liveness_detection"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection._deserialize_ec2_query(
                 child_peer_liveness_detection
             )
         )
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeerBgpOp
         import capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration
 
         out["bfd_configuration"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration._deserialize_ec2_query(
                 child_bfd_configuration
             )
         )

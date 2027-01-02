@@ -15,11 +15,11 @@ class GetTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTemplateResponse:
+def _deserialize_query(el: Element) -> GetTemplateResponse:
     out: GetTemplateResponse = {}  # type: ignore[typeddict-item]
     child_template = el.find("Template")
     if child_template is not None:
         import capo_ses.types.template
 
-        out["template"] = capo_ses.types.template.deserialize_query(child_template)
+        out["template"] = capo_ses.types.template._deserialize_query(child_template)
     return out

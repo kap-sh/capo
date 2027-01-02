@@ -10,9 +10,9 @@ TimedMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimedMetadata) -> str:
+def _serialize_json(value: TimedMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimedMetadata:
+def _deserialize_json(data: str) -> TimedMetadata:
     return cast(TimedMetadata, data)

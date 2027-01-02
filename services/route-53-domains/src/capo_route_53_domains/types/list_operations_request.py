@@ -38,13 +38,13 @@ class ListOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
     out: dict = {}
     if "submitted_since" in value:
         import capo_route_53_domains.types.timestamp
 
         out["SubmittedSince"] = (
-            capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._serialize_aws_json_1_1(
                 value["submitted_since"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
         import capo_route_53_domains.types.operation_status_list
 
         out["Status"] = (
-            capo_route_53_domains.types.operation_status_list.serialize_aws_json_1_1(
+            capo_route_53_domains.types.operation_status_list._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
         import capo_route_53_domains.types.operation_type_list
 
         out["Type"] = (
-            capo_route_53_domains.types.operation_type_list.serialize_aws_json_1_1(
+            capo_route_53_domains.types.operation_type_list._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
         import capo_route_53_domains.types.list_operations_sort_attribute_name
 
         out["SortBy"] = (
-            capo_route_53_domains.types.list_operations_sort_attribute_name.serialize_aws_json_1_1(
+            capo_route_53_domains.types.list_operations_sort_attribute_name._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
         import capo_route_53_domains.types.sort_order
 
         out["SortOrder"] = (
-            capo_route_53_domains.types.sort_order.serialize_aws_json_1_1(
+            capo_route_53_domains.types.sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )
@@ -88,12 +88,12 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOperationsRequest) -> dict:
+def _serialize_cbor(value: ListOperationsRequest) -> dict:
     out: dict = {}
     if "submitted_since" in value:
         import capo_route_53_domains.types.timestamp
 
-        out["SubmittedSince"] = capo_route_53_domains.types.timestamp.serialize_cbor(
+        out["SubmittedSince"] = capo_route_53_domains.types.timestamp._serialize_cbor(
             value["submitted_since"]
         )
     if "marker" in value:
@@ -104,28 +104,28 @@ def serialize_cbor(value: ListOperationsRequest) -> dict:
         import capo_route_53_domains.types.operation_status_list
 
         out["Status"] = (
-            capo_route_53_domains.types.operation_status_list.serialize_cbor(
+            capo_route_53_domains.types.operation_status_list._serialize_cbor(
                 value["status"]
             )
         )
     if "type" in value:
         import capo_route_53_domains.types.operation_type_list
 
-        out["Type"] = capo_route_53_domains.types.operation_type_list.serialize_cbor(
+        out["Type"] = capo_route_53_domains.types.operation_type_list._serialize_cbor(
             value["type"]
         )
     if "sort_by" in value:
         import capo_route_53_domains.types.list_operations_sort_attribute_name
 
         out["SortBy"] = (
-            capo_route_53_domains.types.list_operations_sort_attribute_name.serialize_cbor(
+            capo_route_53_domains.types.list_operations_sort_attribute_name._serialize_cbor(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_route_53_domains.types.sort_order
 
-        out["SortOrder"] = capo_route_53_domains.types.sort_order.serialize_cbor(
+        out["SortOrder"] = capo_route_53_domains.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     return out

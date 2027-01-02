@@ -19,7 +19,7 @@ class DeleteDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataSourceResponse:
+def _deserialize_json(data: dict) -> DeleteDataSourceResponse:
     out: DeleteDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DeleteDataSourceResponse:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.data_source_status
 
-        out["status"] = capo_bedrock_agent.types.data_source_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.data_source_status._deserialize_json(
             data["status"]
         )
     else:

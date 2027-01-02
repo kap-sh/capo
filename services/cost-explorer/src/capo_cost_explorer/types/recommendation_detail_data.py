@@ -115,13 +115,13 @@ class RecommendationDetailData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
     out: RecommendationDetailData = {}  # type: ignore[typeddict-item]
     if data.get("AccountScope") is not None:
         import capo_cost_explorer.types.account_scope
 
         out["account_scope"] = (
-            capo_cost_explorer.types.account_scope.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.account_scope._deserialize_aws_json_1_1(
                 data["AccountScope"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
         import capo_cost_explorer.types.lookback_period_in_days
 
         out["lookback_period_in_days"] = (
-            capo_cost_explorer.types.lookback_period_in_days.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.lookback_period_in_days._deserialize_aws_json_1_1(
                 data["LookbackPeriodInDays"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
         import capo_cost_explorer.types.supported_savings_plans_type
 
         out["savings_plans_type"] = (
-            capo_cost_explorer.types.supported_savings_plans_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.supported_savings_plans_type._deserialize_aws_json_1_1(
                 data["SavingsPlansType"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
         import capo_cost_explorer.types.term_in_years
 
         out["term_in_years"] = (
-            capo_cost_explorer.types.term_in_years.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.term_in_years._deserialize_aws_json_1_1(
                 data["TermInYears"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
         import capo_cost_explorer.types.payment_option
 
         out["payment_option"] = (
-            capo_cost_explorer.types.payment_option.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.payment_option._deserialize_aws_json_1_1(
                 data["PaymentOption"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationDetailData:
         import capo_cost_explorer.types.metrics_over_lookback_period
 
         out["metrics_over_lookback_period"] = (
-            capo_cost_explorer.types.metrics_over_lookback_period.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.metrics_over_lookback_period._deserialize_aws_json_1_1(
                 data["MetricsOverLookbackPeriod"]
             )
         )

@@ -31,7 +31,7 @@ class ModifyClusterMaintenanceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyClusterMaintenanceMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -56,7 +56,7 @@ def serialize_query(
     if "defer_maintenance_start_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["defer_maintenance_start_time"],
             pairs,
             f"{key_prefix}DeferMaintenanceStartTime",
@@ -64,7 +64,7 @@ def serialize_query(
     if "defer_maintenance_end_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["defer_maintenance_end_time"],
             pairs,
             f"{key_prefix}DeferMaintenanceEndTime",

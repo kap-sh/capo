@@ -21,21 +21,21 @@ class DataLakeUpdateStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataLakeUpdateStatus:
+def _deserialize_json(data: dict) -> DataLakeUpdateStatus:
     out: DataLakeUpdateStatus = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
     if data.get("status") is not None:
         import capo_securitylake.types.data_lake_status
 
-        out["status"] = capo_securitylake.types.data_lake_status.deserialize_json(
+        out["status"] = capo_securitylake.types.data_lake_status._deserialize_json(
             data["status"]
         )
     if data.get("exception") is not None:
         import capo_securitylake.types.data_lake_update_exception
 
         out["exception"] = (
-            capo_securitylake.types.data_lake_update_exception.deserialize_json(
+            capo_securitylake.types.data_lake_update_exception._deserialize_json(
                 data["exception"]
             )
         )

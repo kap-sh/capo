@@ -13,7 +13,7 @@ ResponseTagMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResponseTagMap:
+def _deserialize_aws_json_1_0(data: dict) -> ResponseTagMap:
     out: ResponseTagMap = {}
     for key, value in data.items():
         if value is None:

@@ -9,5 +9,5 @@ TeamNameList: TypeAlias = list["capo_mwaa.types.team_name_string.TeamNameString"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeamNameList) -> list:
+def _serialize_json(value: TeamNameList) -> list:
     return list(value)

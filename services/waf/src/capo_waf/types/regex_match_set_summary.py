@@ -17,7 +17,7 @@ class RegexMatchSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegexMatchSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> RegexMatchSetSummary:
     out: RegexMatchSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("RegexMatchSetId") is not None:
         out["regex_match_set_id"] = data["RegexMatchSetId"]

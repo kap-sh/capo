@@ -19,6 +19,6 @@ class GetReportMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReportMetadataRequest) -> dict:
+def _serialize_json(value: GetReportMetadataRequest) -> dict:
     out: dict = {}
     return out

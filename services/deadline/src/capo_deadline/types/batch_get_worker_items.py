@@ -11,12 +11,12 @@ BatchGetWorkerItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetWorkerItems:
+def _deserialize_json(data: list) -> BatchGetWorkerItems:
     import capo_deadline.types.batch_get_worker_item
 
     out: BatchGetWorkerItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.batch_get_worker_item.deserialize_json(item))
+        out.append(capo_deadline.types.batch_get_worker_item._deserialize_json(item))
     return out

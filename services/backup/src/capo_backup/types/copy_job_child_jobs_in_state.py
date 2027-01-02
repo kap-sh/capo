@@ -12,12 +12,12 @@ CopyJobChildJobsInState: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyJobChildJobsInState:
+def _deserialize_json(data: dict) -> CopyJobChildJobsInState:
     out: CopyJobChildJobsInState = {}
     for key, value in data.items():
         import capo_backup.types.copy_job_state
 
         if value is None:
             continue
-        out[capo_backup.types.copy_job_state.deserialize_json(key)] = value
+        out[capo_backup.types.copy_job_state._deserialize_json(key)] = value
     return out

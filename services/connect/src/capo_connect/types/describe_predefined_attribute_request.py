@@ -17,6 +17,6 @@ class DescribePredefinedAttributeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePredefinedAttributeRequest) -> dict:
+def _serialize_json(value: DescribePredefinedAttributeRequest) -> dict:
     out: dict = {}
     return out

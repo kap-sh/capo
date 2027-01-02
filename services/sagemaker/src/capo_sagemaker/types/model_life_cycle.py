@@ -21,7 +21,7 @@ class ModelLifeCycle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelLifeCycle) -> dict:
+def _serialize_aws_json_1_1(value: ModelLifeCycle) -> dict:
     out: dict = {}
     if "stage" in value:
         out["Stage"] = value["stage"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ModelLifeCycle) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelLifeCycle:
+def _deserialize_aws_json_1_1(data: dict) -> ModelLifeCycle:
     out: ModelLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("Stage") is not None:
         out["stage"] = data["Stage"]

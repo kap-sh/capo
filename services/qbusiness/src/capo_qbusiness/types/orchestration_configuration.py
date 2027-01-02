@@ -14,11 +14,11 @@ class OrchestrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationConfiguration) -> dict:
+def _serialize_json(value: OrchestrationConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.orchestration_control
 
-    out["control"] = capo_qbusiness.types.orchestration_control.serialize_json(
+    out["control"] = capo_qbusiness.types.orchestration_control._serialize_json(
         value["control"]
     )
     return out

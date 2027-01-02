@@ -15,7 +15,7 @@ class CrossAccountRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossAccountRole) -> dict:
+def _serialize_json(value: CrossAccountRole) -> dict:
     out: dict = {}
     out["crossAccountRoleArn"] = value["cross_account_role_arn"]
     if "external_id" in value:
@@ -23,7 +23,7 @@ def serialize_json(value: CrossAccountRole) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CrossAccountRole:
+def _deserialize_json(data: dict) -> CrossAccountRole:
     out: CrossAccountRole = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRoleArn") is not None:
         out["cross_account_role_arn"] = data["crossAccountRoleArn"]

@@ -17,7 +17,7 @@ class CreateDataIntegrationAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataIntegrationAssociationResponse:
+def _deserialize_json(data: dict) -> CreateDataIntegrationAssociationResponse:
     out: CreateDataIntegrationAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataIntegrationAssociationId") is not None:
         out["data_integration_association_id"] = data["DataIntegrationAssociationId"]

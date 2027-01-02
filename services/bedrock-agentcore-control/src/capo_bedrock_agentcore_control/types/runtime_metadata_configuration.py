@@ -9,13 +9,13 @@ class RuntimeMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeMetadataConfiguration) -> dict:
+def _serialize_json(value: RuntimeMetadataConfiguration) -> dict:
     out: dict = {}
     out["requireMMDSV2"] = value["require_mmdsv2"]
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeMetadataConfiguration:
+def _deserialize_json(data: dict) -> RuntimeMetadataConfiguration:
     out: RuntimeMetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("requireMMDSV2") is not None:
         out["require_mmdsv2"] = data["requireMMDSV2"]

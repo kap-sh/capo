@@ -16,7 +16,7 @@ class ModifyReservedInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyReservedInstancesResult:
+def _deserialize_ec2_query(el: Element) -> ModifyReservedInstancesResult:
     out: ModifyReservedInstancesResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_modification_id = el.find(
         "reservedInstancesModificationId"

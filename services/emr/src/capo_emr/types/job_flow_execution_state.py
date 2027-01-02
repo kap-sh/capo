@@ -16,9 +16,9 @@ JobFlowExecutionState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobFlowExecutionState) -> str:
+def _serialize_aws_json_1_1(value: JobFlowExecutionState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> JobFlowExecutionState:
+def _deserialize_aws_json_1_1(data: str) -> JobFlowExecutionState:
     return cast(JobFlowExecutionState, data)

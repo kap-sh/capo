@@ -11,10 +11,10 @@ UpdateOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutputList) -> list:
+def _serialize_json(value: UpdateOutputList) -> list:
     import capo_elementalinference.types.update_output
 
     out: list = []
     for item in value:
-        out.append(capo_elementalinference.types.update_output.serialize_json(item))
+        out.append(capo_elementalinference.types.update_output._serialize_json(item))
     return out

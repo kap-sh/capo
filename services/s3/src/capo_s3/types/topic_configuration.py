@@ -25,23 +25,23 @@ class TopicConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TopicConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TopicConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "id" in value:
         SubElement(el, "Id").text = str(value["id"])
     SubElement(el, "Topic").text = str(value["topic_arn"])
     import capo_s3.types.event_list
 
-    capo_s3.types.event_list.serialize_xml_flat(value["events"], el, "Event")
+    capo_s3.types.event_list._serialize_xml_flat(value["events"], el, "Event")
     if "filter" in value:
         import capo_s3.types.notification_configuration_filter
 
-        capo_s3.types.notification_configuration_filter.serialize_xml(
+        capo_s3.types.notification_configuration_filter._serialize_xml(
             value["filter"], el, "Filter"
         )
 
 
-def deserialize_xml(el: Element) -> TopicConfiguration:
+def _deserialize_xml(el: Element) -> TopicConfiguration:
     out: TopicConfiguration = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -54,14 +54,16 @@ def deserialize_xml(el: Element) -> TopicConfiguration:
     if el.find("Event") is not None:
         import capo_s3.types.event_list
 
-        out["events"] = capo_s3.types.event_list.deserialize_xml_flat(el, "Event")
+        out["events"] = capo_s3.types.event_list._deserialize_xml_flat(el, "Event")
     else:
         out["events"] = []
     child_filter = el.find("Filter")
     if child_filter is not None:
         import capo_s3.types.notification_configuration_filter
 
-        out["filter"] = capo_s3.types.notification_configuration_filter.deserialize_xml(
-            child_filter
+        out["filter"] = (
+            capo_s3.types.notification_configuration_filter._deserialize_xml(
+                child_filter
+            )
         )
     return out

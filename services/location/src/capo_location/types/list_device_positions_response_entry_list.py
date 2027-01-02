@@ -11,7 +11,7 @@ ListDevicePositionsResponseEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListDevicePositionsResponseEntryList:
+def _deserialize_json(data: list) -> ListDevicePositionsResponseEntryList:
     import capo_location.types.list_device_positions_response_entry
 
     out: ListDevicePositionsResponseEntryList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> ListDevicePositionsResponseEntryList:
         if item is None:
             continue
         out.append(
-            capo_location.types.list_device_positions_response_entry.deserialize_json(
+            capo_location.types.list_device_positions_response_entry._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListDevicePositionsResponseEntryList) -> list[Any]:
+def _redact_sensitive(value: ListDevicePositionsResponseEntryList) -> list[Any]:
     import capo_location.types.list_device_positions_response_entry
 
     return [
-        capo_location.types.list_device_positions_response_entry.redact_sensitive(item)
+        capo_location.types.list_device_positions_response_entry._redact_sensitive(item)
         for item in value
     ]

@@ -9,9 +9,9 @@ TrainedModelExportFileType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelExportFileType) -> str:
+def _serialize_json(value: TrainedModelExportFileType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrainedModelExportFileType:
+def _deserialize_json(data: str) -> TrainedModelExportFileType:
     return cast(TrainedModelExportFileType, data)

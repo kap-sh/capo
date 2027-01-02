@@ -14,19 +14,19 @@ class UserConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserConfig) -> dict:
+def _serialize_json(value: UserConfig) -> dict:
     out: dict = {}
     if "role" in value:
         import capo_securityagent.types.user_role
 
-        out["role"] = capo_securityagent.types.user_role.serialize_json(value["role"])
+        out["role"] = capo_securityagent.types.user_role._serialize_json(value["role"])
     return out
 
 
-def deserialize_json(data: dict) -> UserConfig:
+def _deserialize_json(data: dict) -> UserConfig:
     out: UserConfig = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         import capo_securityagent.types.user_role
 
-        out["role"] = capo_securityagent.types.user_role.deserialize_json(data["role"])
+        out["role"] = capo_securityagent.types.user_role._deserialize_json(data["role"])
     return out

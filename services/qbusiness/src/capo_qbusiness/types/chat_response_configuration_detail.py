@@ -29,13 +29,13 @@ class ChatResponseConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChatResponseConfigurationDetail:
+def _deserialize_json(data: dict) -> ChatResponseConfigurationDetail:
     out: ChatResponseConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("responseConfigurations") is not None:
         import capo_qbusiness.types.response_configurations
 
         out["response_configurations"] = (
-            capo_qbusiness.types.response_configurations.deserialize_json(
+            capo_qbusiness.types.response_configurations._deserialize_json(
                 data["responseConfigurations"]
             )
         )
@@ -45,18 +45,20 @@ def deserialize_json(data: dict) -> ChatResponseConfigurationDetail:
         import capo_qbusiness.types.chat_response_configuration_status
 
         out["status"] = (
-            capo_qbusiness.types.chat_response_configuration_status.deserialize_json(
+            capo_qbusiness.types.chat_response_configuration_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

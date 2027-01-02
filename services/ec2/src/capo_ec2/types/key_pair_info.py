@@ -31,7 +31,7 @@ class KeyPairInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> KeyPairInfo:
+def _deserialize_ec2_query(el: Element) -> KeyPairInfo:
     out: KeyPairInfo = {}  # type: ignore[typeddict-item]
     child_key_pair_id = el.find("keyPairId")
     if child_key_pair_id is not None:
@@ -40,12 +40,12 @@ def deserialize_ec2_query(el: Element) -> KeyPairInfo:
     if child_key_type is not None:
         import capo_ec2.types.key_type
 
-        out["key_type"] = capo_ec2.types.key_type.deserialize_ec2_query(child_key_type)
+        out["key_type"] = capo_ec2.types.key_type._deserialize_ec2_query(child_key_type)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_public_key = el.find("publicKey")
     if child_public_key is not None:
         out["public_key"] = str(child_public_key.text or "")
@@ -53,8 +53,10 @@ def deserialize_ec2_query(el: Element) -> KeyPairInfo:
     if child_create_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_time
+        out["create_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_time
+            )
         )
     child_key_name = el.find("keyName")
     if child_key_name is not None:

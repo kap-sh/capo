@@ -11,5 +11,5 @@ TopologyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TopologyType:
+def _deserialize_json(data: str) -> TopologyType:
     return cast(TopologyType, data)

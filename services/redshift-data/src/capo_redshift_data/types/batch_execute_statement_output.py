@@ -52,7 +52,7 @@ class BatchExecuteStatementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchExecuteStatementOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchExecuteStatementOutput:
     out: BatchExecuteStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchExecuteStatementOutput:
         import capo_redshift_data.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchExecuteStatementOutput:
         import capo_redshift_data.types.db_group_list
 
         out["db_groups"] = (
-            capo_redshift_data.types.db_group_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.db_group_list._deserialize_aws_json_1_1(
                 data["DbGroups"]
             )
         )

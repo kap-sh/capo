@@ -26,15 +26,15 @@ class GetAppMonitorDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppMonitorDataRequest) -> dict:
+def _serialize_json(value: GetAppMonitorDataRequest) -> dict:
     out: dict = {}
     import capo_rum.types.time_range
 
-    out["TimeRange"] = capo_rum.types.time_range.serialize_json(value["time_range"])
+    out["TimeRange"] = capo_rum.types.time_range._serialize_json(value["time_range"])
     if "filters" in value:
         import capo_rum.types.query_filters
 
-        out["Filters"] = capo_rum.types.query_filters.serialize_json(value["filters"])
+        out["Filters"] = capo_rum.types.query_filters._serialize_json(value["filters"])
     out["MaxResults"] = value.get("max_results", 0)
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

@@ -14,7 +14,7 @@ class DeleteReplicationGroupMemberAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteReplicationGroupMemberAction) -> dict:
+def _serialize_aws_json_1_0(value: DeleteReplicationGroupMemberAction) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     return out

@@ -17,12 +17,12 @@ class ListBranchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBranchesResponse:
+def _deserialize_json(data: dict) -> ListBranchesResponse:
     out: ListBranchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Branches") is not None:
         import capo_amplifygen3.types.branch_list
 
-        out["branches"] = capo_amplifygen3.types.branch_list.deserialize_json(
+        out["branches"] = capo_amplifygen3.types.branch_list._deserialize_json(
             data["Branches"]
         )
     else:

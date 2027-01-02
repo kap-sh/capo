@@ -107,7 +107,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ReserveContact")
         )
         input_: capo_groundstation.types.reserve_contact_request.ReserveContactRequest = {
@@ -163,7 +163,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContact")
         )
         input_: capo_groundstation.types.describe_contact_request.DescribeContactRequest = {
@@ -222,7 +222,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContact")
         )
         input_: capo_groundstation.types.update_contact_request.UpdateContactRequest = {
@@ -276,7 +276,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelContact")
         )
         input_: capo_groundstation.types.cancel_contact_request.CancelContactRequest = {
@@ -351,7 +351,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContacts")
         )
         input_: capo_groundstation.types.list_contacts_request.ListContactsRequest = {
@@ -414,7 +414,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContactVersion")
         )
         input_: capo_groundstation.types.describe_contact_version_request.DescribeContactVersionRequest = {
@@ -470,7 +470,7 @@ class Contact:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContactVersions")
         )
         input_: capo_groundstation.types.list_contact_versions_request.ListContactVersionsRequest = {
@@ -544,7 +544,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ReserveContact")
         )
         input_: capo_groundstation.types.reserve_contact_request.ReserveContactRequest = {
@@ -601,7 +601,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContact")
         )
         input_: capo_groundstation.types.describe_contact_request.DescribeContactRequest = {
@@ -661,7 +661,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContact")
         )
         input_: capo_groundstation.types.update_contact_request.UpdateContactRequest = {
@@ -716,7 +716,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelContact")
         )
         input_: capo_groundstation.types.cancel_contact_request.CancelContactRequest = {
@@ -792,7 +792,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContacts")
         )
         input_: capo_groundstation.types.list_contacts_request.ListContactsRequest = {
@@ -856,7 +856,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContactVersion")
         )
         input_: capo_groundstation.types.describe_contact_version_request.DescribeContactVersionRequest = {
@@ -913,7 +913,7 @@ class AsyncContact:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContactVersions")
         )
         input_: capo_groundstation.types.list_contact_versions_request.ListContactVersionsRequest = {

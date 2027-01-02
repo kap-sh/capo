@@ -9,21 +9,21 @@ ColumnTagNames: TypeAlias = list["capo_quicksight.types.column_tag_name.ColumnTa
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnTagNames) -> list:
+def _serialize_json(value: ColumnTagNames) -> list:
     import capo_quicksight.types.column_tag_name
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_tag_name.serialize_json(item))
+        out.append(capo_quicksight.types.column_tag_name._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnTagNames:
+def _deserialize_json(data: list) -> ColumnTagNames:
     import capo_quicksight.types.column_tag_name
 
     out: ColumnTagNames = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.column_tag_name.deserialize_json(item))
+        out.append(capo_quicksight.types.column_tag_name._deserialize_json(item))
     return out

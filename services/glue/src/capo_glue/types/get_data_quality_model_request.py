@@ -16,7 +16,7 @@ class GetDataQualityModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataQualityModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataQualityModelRequest) -> dict:
     out: dict = {}
     if "statistic_id" in value:
         out["StatisticId"] = value["statistic_id"]

@@ -19,13 +19,13 @@ class ListAccountLinksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccountLinksResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccountLinksResult:
     out: ListAccountLinksResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinks") is not None:
         import capo_workspaces.types.account_link_list
 
         out["account_links"] = (
-            capo_workspaces.types.account_link_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.account_link_list._deserialize_aws_json_1_1(
                 data["AccountLinks"]
             )
         )
@@ -35,13 +35,15 @@ def deserialize_aws_json_1_1(data: dict) -> ListAccountLinksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAccountLinksResult:
+def _deserialize_cbor(data: dict) -> ListAccountLinksResult:
     out: ListAccountLinksResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinks") is not None:
         import capo_workspaces.types.account_link_list
 
-        out["account_links"] = capo_workspaces.types.account_link_list.deserialize_cbor(
-            data["AccountLinks"]
+        out["account_links"] = (
+            capo_workspaces.types.account_link_list._deserialize_cbor(
+                data["AccountLinks"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

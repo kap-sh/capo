@@ -15,9 +15,9 @@ KbDayOfWeek: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KbDayOfWeek) -> str:
+def _serialize_json(value: KbDayOfWeek) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KbDayOfWeek:
+def _deserialize_json(data: str) -> KbDayOfWeek:
     return cast(KbDayOfWeek, data)

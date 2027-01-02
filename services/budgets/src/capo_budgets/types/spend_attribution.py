@@ -10,9 +10,9 @@ SpendAttribution: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpendAttribution) -> str:
+def _serialize_aws_json_1_1(value: SpendAttribution) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SpendAttribution:
+def _deserialize_aws_json_1_1(data: str) -> SpendAttribution:
     return cast(SpendAttribution, data)

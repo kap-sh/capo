@@ -28,7 +28,7 @@ MetadataUpdates: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataUpdates) -> dict:
+def _serialize_json(value: MetadataUpdates) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MetadataUpdates: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: MetadataUpdates) -> dict:
         import capo_medical_imaging.types.dicom_updates
 
         return {
-            "DICOMUpdates": capo_medical_imaging.types.dicom_updates.serialize_json(
+            "DICOMUpdates": capo_medical_imaging.types.dicom_updates._serialize_json(
                 value["DICOMUpdates"]
             )
         }
@@ -47,12 +47,14 @@ def serialize_json(value: MetadataUpdates) -> dict:
         raise SerializationError("MetadataUpdates: no variant present")
 
 
-def redact_sensitive(value: MetadataUpdates) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataUpdates) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "DICOMUpdates" in value:
         import capo_medical_imaging.types.dicom_updates
 
-        out["DICOMUpdates"] = capo_medical_imaging.types.dicom_updates.redact_sensitive(
-            value["DICOMUpdates"]
+        out["DICOMUpdates"] = (
+            capo_medical_imaging.types.dicom_updates._redact_sensitive(
+                value["DICOMUpdates"]
+            )
         )
     return out

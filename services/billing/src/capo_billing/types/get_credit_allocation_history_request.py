@@ -27,19 +27,19 @@ class GetCreditAllocationHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCreditAllocationHistoryRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetCreditAllocationHistoryRequest) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     if "credit_id" in value:
         out["creditId"] = value["credit_id"]
     import capo_billing.types._prelude.timestamp
 
-    out["startDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+    out["startDate"] = capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
         value["start_date"]
     )
     import capo_billing.types._prelude.timestamp
 
-    out["endDate"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+    out["endDate"] = capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
         value["end_date"]
     )
     if "next_token" in value:

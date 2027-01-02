@@ -20,7 +20,7 @@ class OAuth2Authentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2Authentication) -> dict:
+def _serialize_json(value: OAuth2Authentication) -> dict:
     out: dict = {}
     out["sub"] = value["sub"]
     if "email_address" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: OAuth2Authentication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuth2Authentication:
+def _deserialize_json(data: dict) -> OAuth2Authentication:
     out: OAuth2Authentication = {}  # type: ignore[typeddict-item]
     if data.get("sub") is not None:
         out["sub"] = data["sub"]

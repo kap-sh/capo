@@ -11,13 +11,13 @@ InstrumentationConfigurationStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationConfigurationStatusList) -> list:
+def _serialize_json(value: InstrumentationConfigurationStatusList) -> list:
     import capo_application_signals.types.instrumentation_configuration_status_report
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_signals.types.instrumentation_configuration_status_report.serialize_json(
+            capo_application_signals.types.instrumentation_configuration_status_report._serialize_json(
                 item
             )
         )

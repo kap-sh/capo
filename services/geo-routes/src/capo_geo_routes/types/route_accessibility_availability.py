@@ -11,5 +11,5 @@ RouteAccessibilityAvailability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteAccessibilityAvailability:
+def _deserialize_json(data: str) -> RouteAccessibilityAvailability:
     return cast(RouteAccessibilityAvailability, data)

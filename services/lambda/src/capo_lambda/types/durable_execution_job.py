@@ -35,7 +35,7 @@ class DurableExecutionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DurableExecutionJob:
+def _deserialize_json(data: dict) -> DurableExecutionJob:
     out: DurableExecutionJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DurableExecutionJob:
         import capo_lambda.types.durable_execution_job_status
 
         out["job_status"] = (
-            capo_lambda.types.durable_execution_job_status.deserialize_json(
+            capo_lambda.types.durable_execution_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -59,8 +59,10 @@ def deserialize_json(data: dict) -> DurableExecutionJob:
     if data.get("JobType") is not None:
         import capo_lambda.types.durable_execution_job_type
 
-        out["job_type"] = capo_lambda.types.durable_execution_job_type.deserialize_json(
-            data["JobType"]
+        out["job_type"] = (
+            capo_lambda.types.durable_execution_job_type._deserialize_json(
+                data["JobType"]
+            )
         )
     else:
         import typing
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> DurableExecutionJob:
     if data.get("StartTimestamp") is not None:
         import capo_lambda.types.job_timestamp
 
-        out["start_timestamp"] = capo_lambda.types.job_timestamp.deserialize_json(
+        out["start_timestamp"] = capo_lambda.types.job_timestamp._deserialize_json(
             data["StartTimestamp"]
         )
     else:
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> DurableExecutionJob:
     if data.get("EndTimestamp") is not None:
         import capo_lambda.types.job_timestamp
 
-        out["end_timestamp"] = capo_lambda.types.job_timestamp.deserialize_json(
+        out["end_timestamp"] = capo_lambda.types.job_timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     if data.get("Qualifier") is not None:

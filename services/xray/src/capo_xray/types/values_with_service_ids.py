@@ -11,12 +11,12 @@ ValuesWithServiceIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValuesWithServiceIds:
+def _deserialize_json(data: list) -> ValuesWithServiceIds:
     import capo_xray.types.value_with_service_ids
 
     out: ValuesWithServiceIds = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.value_with_service_ids.deserialize_json(item))
+        out.append(capo_xray.types.value_with_service_ids._deserialize_json(item))
     return out

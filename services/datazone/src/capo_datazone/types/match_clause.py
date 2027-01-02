@@ -28,7 +28,7 @@ MatchClause: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchClause) -> dict:
+def _serialize_json(value: MatchClause) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MatchClause: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: MatchClause) -> dict:
         import capo_datazone.types.relation_pattern
 
         return {
-            "relationPattern": capo_datazone.types.relation_pattern.serialize_json(
+            "relationPattern": capo_datazone.types.relation_pattern._serialize_json(
                 value["relationPattern"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: MatchClause) -> dict:
         import capo_datazone.types.entity_pattern
 
         return {
-            "entityPattern": capo_datazone.types.entity_pattern.serialize_json(
+            "entityPattern": capo_datazone.types.entity_pattern._serialize_json(
                 value["entityPattern"]
             )
         }

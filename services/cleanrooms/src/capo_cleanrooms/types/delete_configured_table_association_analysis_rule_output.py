@@ -8,6 +8,6 @@ class DeleteConfiguredTableAssociationAnalysisRuleOutput(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfiguredTableAssociationAnalysisRuleOutput:
+def _deserialize_json(data: dict) -> DeleteConfiguredTableAssociationAnalysisRuleOutput:
     out: DeleteConfiguredTableAssociationAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -20,19 +20,19 @@ class FileSystemLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemLocation) -> dict:
+def _serialize_json(value: FileSystemLocation) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["path"] = value["path"]
     import capo_deadline.types.file_system_location_type
 
-    out["type"] = capo_deadline.types.file_system_location_type.serialize_json(
+    out["type"] = capo_deadline.types.file_system_location_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FileSystemLocation:
+def _deserialize_json(data: dict) -> FileSystemLocation:
     out: FileSystemLocation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FileSystemLocation:
     if data.get("type") is not None:
         import capo_deadline.types.file_system_location_type
 
-        out["type"] = capo_deadline.types.file_system_location_type.deserialize_json(
+        out["type"] = capo_deadline.types.file_system_location_type._deserialize_json(
             data["type"]
         )
     else:

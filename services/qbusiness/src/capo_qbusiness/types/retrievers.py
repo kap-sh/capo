@@ -9,12 +9,12 @@ Retrievers: TypeAlias = list["capo_qbusiness.types.retriever.Retriever"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Retrievers:
+def _deserialize_json(data: list) -> Retrievers:
     import capo_qbusiness.types.retriever
 
     out: Retrievers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.retriever.deserialize_json(item))
+        out.append(capo_qbusiness.types.retriever._deserialize_json(item))
     return out

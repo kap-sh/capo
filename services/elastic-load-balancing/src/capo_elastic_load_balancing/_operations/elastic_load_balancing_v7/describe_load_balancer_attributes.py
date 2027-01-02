@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "LoadBalancerAttributeNotFound":
-            raise capo_elastic_load_balancing.errors.load_balancer_attribute_not_found_exception.LoadBalancerAttributeNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.load_balancer_attribute_not_found_exception.LoadBalancerAttributeNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput:
     root = fromstring(response.read())
     result = root.find("DescribeLoadBalancerAttributesResult")
-    out: capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput = capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput = capo_elastic_load_balancing.types.describe_load_balancer_attributes_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeLoadBalancerAttributesResult")
-    out: capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput = capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput = capo_elastic_load_balancing.types.describe_load_balancer_attributes_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeLoadBalancerAttributes"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.describe_load_balancer_attributes_input.serialize_query(
+    capo_elastic_load_balancing.types.describe_load_balancer_attributes_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

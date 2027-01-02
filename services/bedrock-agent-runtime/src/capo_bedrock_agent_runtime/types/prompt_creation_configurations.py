@@ -11,7 +11,7 @@ class PromptCreationConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptCreationConfigurations) -> dict:
+def _serialize_json(value: PromptCreationConfigurations) -> dict:
     out: dict = {}
     if "previous_conversation_turns_to_include" in value:
         out["previousConversationTurnsToInclude"] = value[

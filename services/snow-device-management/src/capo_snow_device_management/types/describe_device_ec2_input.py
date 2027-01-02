@@ -19,12 +19,12 @@ class DescribeDeviceEc2Input(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDeviceEc2Input) -> dict:
+def _serialize_json(value: DescribeDeviceEc2Input) -> dict:
     out: dict = {}
     import capo_snow_device_management.types.instance_ids_list
 
     out["instanceIds"] = (
-        capo_snow_device_management.types.instance_ids_list.serialize_json(
+        capo_snow_device_management.types.instance_ids_list._serialize_json(
             value["instance_ids"]
         )
     )

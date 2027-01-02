@@ -61,7 +61,7 @@ class GetQuantumTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQuantumTaskResponse:
+def _deserialize_json(data: dict) -> GetQuantumTaskResponse:
     out: GetQuantumTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:
         out["quantum_task_arn"] = data["quantumTaskArn"]
@@ -112,19 +112,19 @@ def deserialize_json(data: dict) -> GetQuantumTaskResponse:
     if data.get("tags") is not None:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_braket.types.tags_map._deserialize_json(data["tags"])
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
     if data.get("queueInfo") is not None:
         import capo_braket.types.quantum_task_queue_info
 
-        out["queue_info"] = capo_braket.types.quantum_task_queue_info.deserialize_json(
+        out["queue_info"] = capo_braket.types.quantum_task_queue_info._deserialize_json(
             data["queueInfo"]
         )
     if data.get("associations") is not None:
         import capo_braket.types.associations
 
-        out["associations"] = capo_braket.types.associations.deserialize_json(
+        out["associations"] = capo_braket.types.associations._deserialize_json(
             data["associations"]
         )
     if data.get("numSuccessfulShots") is not None:
@@ -132,14 +132,14 @@ def deserialize_json(data: dict) -> GetQuantumTaskResponse:
     if data.get("actionMetadata") is not None:
         import capo_braket.types.action_metadata
 
-        out["action_metadata"] = capo_braket.types.action_metadata.deserialize_json(
+        out["action_metadata"] = capo_braket.types.action_metadata._deserialize_json(
             data["actionMetadata"]
         )
     if data.get("experimentalCapabilities") is not None:
         import capo_braket.types.experimental_capabilities
 
         out["experimental_capabilities"] = (
-            capo_braket.types.experimental_capabilities.deserialize_json(
+            capo_braket.types.experimental_capabilities._deserialize_json(
                 data["experimentalCapabilities"]
             )
         )

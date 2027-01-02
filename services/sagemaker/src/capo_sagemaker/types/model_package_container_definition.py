@@ -67,7 +67,7 @@ class ModelPackageContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
+def _serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
     out: dict = {}
     if "container_hostname" in value:
         out["ContainerHostname"] = value["container_hostname"]
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
         import capo_sagemaker.types.model_data_source
 
         out["ModelDataSource"] = (
-            capo_sagemaker.types.model_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._serialize_aws_json_1_1(
                 value["model_data_source"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
         import capo_sagemaker.types.environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
     if "model_input" in value:
         import capo_sagemaker.types.model_input
 
-        out["ModelInput"] = capo_sagemaker.types.model_input.serialize_aws_json_1_1(
+        out["ModelInput"] = capo_sagemaker.types.model_input._serialize_aws_json_1_1(
             value["model_input"]
         )
     if "framework" in value:
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
         import capo_sagemaker.types.additional_model_data_sources
 
         out["AdditionalModelDataSources"] = (
-            capo_sagemaker.types.additional_model_data_sources.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_sources._serialize_aws_json_1_1(
                 value["additional_model_data_sources"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
         import capo_sagemaker.types.additional_s3_data_source
 
         out["AdditionalS3DataSource"] = (
-            capo_sagemaker.types.additional_s3_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_s3_data_source._serialize_aws_json_1_1(
                 value["additional_s3_data_source"]
             )
         )
@@ -130,13 +130,13 @@ def serialize_aws_json_1_1(value: ModelPackageContainerDefinition) -> dict:
     if "base_model" in value:
         import capo_sagemaker.types.base_model
 
-        out["BaseModel"] = capo_sagemaker.types.base_model.serialize_aws_json_1_1(
+        out["BaseModel"] = capo_sagemaker.types.base_model._serialize_aws_json_1_1(
             value["base_model"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
     out: ModelPackageContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerHostname") is not None:
         out["container_hostname"] = data["ContainerHostname"]
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
         import capo_sagemaker.types.model_data_source
 
         out["model_data_source"] = (
-            capo_sagemaker.types.model_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._deserialize_aws_json_1_1(
                 data["ModelDataSource"]
             )
         )
@@ -160,14 +160,14 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
         import capo_sagemaker.types.environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
     if data.get("ModelInput") is not None:
         import capo_sagemaker.types.model_input
 
-        out["model_input"] = capo_sagemaker.types.model_input.deserialize_aws_json_1_1(
+        out["model_input"] = capo_sagemaker.types.model_input._deserialize_aws_json_1_1(
             data["ModelInput"]
         )
     if data.get("Framework") is not None:
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
         import capo_sagemaker.types.additional_model_data_sources
 
         out["additional_model_data_sources"] = (
-            capo_sagemaker.types.additional_model_data_sources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_sources._deserialize_aws_json_1_1(
                 data["AdditionalModelDataSources"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
         import capo_sagemaker.types.additional_s3_data_source
 
         out["additional_s3_data_source"] = (
-            capo_sagemaker.types.additional_s3_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_s3_data_source._deserialize_aws_json_1_1(
                 data["AdditionalS3DataSource"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageContainerDefinition:
     if data.get("BaseModel") is not None:
         import capo_sagemaker.types.base_model
 
-        out["base_model"] = capo_sagemaker.types.base_model.deserialize_aws_json_1_1(
+        out["base_model"] = capo_sagemaker.types.base_model._deserialize_aws_json_1_1(
             data["BaseModel"]
         )
     return out

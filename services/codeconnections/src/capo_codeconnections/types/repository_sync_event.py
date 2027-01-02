@@ -23,7 +23,7 @@ class RepositorySyncEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RepositorySyncEvent:
+def _deserialize_aws_json_1_0(data: dict) -> RepositorySyncEvent:
     out: RepositorySyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncEvent:
     if data.get("Time") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["time"] = capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+        out["time"] = capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
             data["Time"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> RepositorySyncEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RepositorySyncEvent:
+def _deserialize_cbor(data: dict) -> RepositorySyncEvent:
     out: RepositorySyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> RepositorySyncEvent:
     if data.get("Time") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["time"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["time"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["Time"]
         )
     else:

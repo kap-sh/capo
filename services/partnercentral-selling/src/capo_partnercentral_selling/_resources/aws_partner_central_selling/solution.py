@@ -97,7 +97,7 @@ class Solution:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSolutions")
         )
         input_: capo_partnercentral_selling.types.list_solutions_request.ListSolutionsRequest = {
@@ -192,7 +192,7 @@ class AsyncSolution:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSolutions")
         )
         input_: capo_partnercentral_selling.types.list_solutions_request.ListSolutionsRequest = {

@@ -27,19 +27,19 @@ class GetMacieSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMacieSessionResponse:
+def _deserialize_json(data: dict) -> GetMacieSessionResponse:
     out: GetMacieSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("findingPublishingFrequency") is not None:
         import capo_macie2.types.finding_publishing_frequency
 
         out["finding_publishing_frequency"] = (
-            capo_macie2.types.finding_publishing_frequency.deserialize_json(
+            capo_macie2.types.finding_publishing_frequency._deserialize_json(
                 data["findingPublishingFrequency"]
             )
         )
@@ -48,11 +48,11 @@ def deserialize_json(data: dict) -> GetMacieSessionResponse:
     if data.get("status") is not None:
         import capo_macie2.types.macie_status
 
-        out["status"] = capo_macie2.types.macie_status.deserialize_json(data["status"])
+        out["status"] = capo_macie2.types.macie_status._deserialize_json(data["status"])
     if data.get("updatedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["updated_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["updated_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["updatedAt"]
         )
     return out

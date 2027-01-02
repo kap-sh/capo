@@ -24,7 +24,7 @@ class AwsRedshiftClusterClusterParameterStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterParameterStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterClusterParameterStatus) -> dict:
     out: dict = {}
     if "parameter_name" in value:
         out["ParameterName"] = value["parameter_name"]
@@ -37,7 +37,7 @@ def serialize_json(value: AwsRedshiftClusterClusterParameterStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterClusterParameterStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterClusterParameterStatus:
     out: AwsRedshiftClusterClusterParameterStatus = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]

@@ -23,7 +23,7 @@ ChannelContractPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelContractPayload) -> dict:
+def _serialize_aws_json_1_0(value: ChannelContractPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ChannelContractPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ChannelContractPayload) -> dict:
         import capo_partnercentral_channel.types.managed_services_attestation_payload
 
         return {
-            "managedServicesAttestationPayload": capo_partnercentral_channel.types.managed_services_attestation_payload.serialize_aws_json_1_0(
+            "managedServicesAttestationPayload": capo_partnercentral_channel.types.managed_services_attestation_payload._serialize_aws_json_1_0(
                 value["managedServicesAttestationPayload"]
             )
         }
@@ -40,13 +40,13 @@ def serialize_aws_json_1_0(value: ChannelContractPayload) -> dict:
         raise SerializationError("ChannelContractPayload: no variant present")
 
 
-def redact_sensitive(value: ChannelContractPayload) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelContractPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "managedServicesAttestationPayload" in value:
         import capo_partnercentral_channel.types.managed_services_attestation_payload
 
         out["managedServicesAttestationPayload"] = (
-            capo_partnercentral_channel.types.managed_services_attestation_payload.redact_sensitive(
+            capo_partnercentral_channel.types.managed_services_attestation_payload._redact_sensitive(
                 value["managedServicesAttestationPayload"]
             )
         )

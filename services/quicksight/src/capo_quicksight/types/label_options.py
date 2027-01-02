@@ -22,19 +22,19 @@ class LabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LabelOptions) -> dict:
+def _serialize_json(value: LabelOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["FontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["font_configuration"]
             )
         )
@@ -43,19 +43,19 @@ def serialize_json(value: LabelOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LabelOptions:
+def _deserialize_json(data: dict) -> LabelOptions:
     out: LabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("FontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )

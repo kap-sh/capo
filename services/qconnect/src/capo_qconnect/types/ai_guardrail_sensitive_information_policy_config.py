@@ -21,13 +21,13 @@ class AIGuardrailSensitiveInformationPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailSensitiveInformationPolicyConfig) -> dict:
+def _serialize_json(value: AIGuardrailSensitiveInformationPolicyConfig) -> dict:
     out: dict = {}
     if "pii_entities_config" in value:
         import capo_qconnect.types.guardrail_pii_entities_config
 
         out["piiEntitiesConfig"] = (
-            capo_qconnect.types.guardrail_pii_entities_config.serialize_json(
+            capo_qconnect.types.guardrail_pii_entities_config._serialize_json(
                 value["pii_entities_config"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AIGuardrailSensitiveInformationPolicyConfig) -> dict:
         import capo_qconnect.types.guardrail_regexes_config
 
         out["regexesConfig"] = (
-            capo_qconnect.types.guardrail_regexes_config.serialize_json(
+            capo_qconnect.types.guardrail_regexes_config._serialize_json(
                 value["regexes_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AIGuardrailSensitiveInformationPolicyConfig:
+def _deserialize_json(data: dict) -> AIGuardrailSensitiveInformationPolicyConfig:
     out: AIGuardrailSensitiveInformationPolicyConfig = {}  # type: ignore[typeddict-item]
     if data.get("piiEntitiesConfig") is not None:
         import capo_qconnect.types.guardrail_pii_entities_config
 
         out["pii_entities_config"] = (
-            capo_qconnect.types.guardrail_pii_entities_config.deserialize_json(
+            capo_qconnect.types.guardrail_pii_entities_config._deserialize_json(
                 data["piiEntitiesConfig"]
             )
         )
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> AIGuardrailSensitiveInformationPolicyConfig:
         import capo_qconnect.types.guardrail_regexes_config
 
         out["regexes_config"] = (
-            capo_qconnect.types.guardrail_regexes_config.deserialize_json(
+            capo_qconnect.types.guardrail_regexes_config._deserialize_json(
                 data["regexesConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AIGuardrailSensitiveInformationPolicyConfig,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -71,7 +71,7 @@ def redact_sensitive(
         import capo_qconnect.types.guardrail_pii_entities_config
 
         out["pii_entities_config"] = (
-            capo_qconnect.types.guardrail_pii_entities_config.redact_sensitive(
+            capo_qconnect.types.guardrail_pii_entities_config._redact_sensitive(
                 value["pii_entities_config"]
             )
         )
@@ -79,7 +79,7 @@ def redact_sensitive(
         import capo_qconnect.types.guardrail_regexes_config
 
         out["regexes_config"] = (
-            capo_qconnect.types.guardrail_regexes_config.redact_sensitive(
+            capo_qconnect.types.guardrail_regexes_config._redact_sensitive(
                 value["regexes_config"]
             )
         )

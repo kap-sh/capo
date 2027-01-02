@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "GlobalClusterNotFoundFault":
-            raise capo_rds.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault.from_query(
+            raise capo_rds.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidGlobalClusterStateFault":
-            raise capo_rds.errors.invalid_global_cluster_state_fault.InvalidGlobalClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_global_cluster_state_fault.InvalidGlobalClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("FailoverGlobalClusterResult")
     out: capo_rds.types.failover_global_cluster_result.FailoverGlobalClusterResult = (
-        capo_rds.types.failover_global_cluster_result.deserialize_query(
+        capo_rds.types.failover_global_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("FailoverGlobalClusterResult")
     out: capo_rds.types.failover_global_cluster_result.FailoverGlobalClusterResult = (
-        capo_rds.types.failover_global_cluster_result.deserialize_query(
+        capo_rds.types.failover_global_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "FailoverGlobalCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.failover_global_cluster_message.serialize_query(input_, pairs, "")
+    capo_rds.types.failover_global_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

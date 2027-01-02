@@ -14,7 +14,7 @@ class GetDataQualityRuleRecommendationRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataQualityRuleRecommendationRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataQualityRuleRecommendationRunRequest) -> dict:
     out: dict = {}
     out["RunId"] = value["run_id"]
     return out

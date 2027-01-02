@@ -19,7 +19,7 @@ class GetInfrastructureConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInfrastructureConfigurationResponse:
+def _deserialize_json(data: dict) -> GetInfrastructureConfigurationResponse:
     out: GetInfrastructureConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetInfrastructureConfigurationResponse:
         import capo_imagebuilder.types.infrastructure_configuration
 
         out["infrastructure_configuration"] = (
-            capo_imagebuilder.types.infrastructure_configuration.deserialize_json(
+            capo_imagebuilder.types.infrastructure_configuration._deserialize_json(
                 data["infrastructureConfiguration"]
             )
         )

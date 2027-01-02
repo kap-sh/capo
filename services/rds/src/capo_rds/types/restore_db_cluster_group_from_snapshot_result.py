@@ -15,13 +15,13 @@ class RestoreDBClusterGroupFromSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RestoreDBClusterGroupFromSnapshotResult:
+def _deserialize_query(el: Element) -> RestoreDBClusterGroupFromSnapshotResult:
     out: RestoreDBClusterGroupFromSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_group = el.find("DBClusterGroup")
     if child_db_cluster_group is not None:
         import capo_rds.types.db_cluster_group
 
-        out["db_cluster_group"] = capo_rds.types.db_cluster_group.deserialize_query(
+        out["db_cluster_group"] = capo_rds.types.db_cluster_group._deserialize_query(
             child_db_cluster_group
         )
     return out

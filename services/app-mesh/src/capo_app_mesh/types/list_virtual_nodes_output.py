@@ -16,12 +16,12 @@ class ListVirtualNodesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVirtualNodesOutput:
+def _deserialize_json(data: dict) -> ListVirtualNodesOutput:
     out: ListVirtualNodesOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualNodes") is not None:
         import capo_app_mesh.types.virtual_node_list
 
-        out["virtual_nodes"] = capo_app_mesh.types.virtual_node_list.deserialize_json(
+        out["virtual_nodes"] = capo_app_mesh.types.virtual_node_list._deserialize_json(
             data["virtualNodes"]
         )
     else:

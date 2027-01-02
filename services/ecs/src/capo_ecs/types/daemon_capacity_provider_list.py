@@ -11,7 +11,7 @@ DaemonCapacityProviderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DaemonCapacityProviderList:
+def _deserialize_aws_json_1_1(data: list) -> DaemonCapacityProviderList:
     import capo_ecs.types.daemon_capacity_provider
 
     out: DaemonCapacityProviderList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DaemonCapacityProviderList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.daemon_capacity_provider.deserialize_aws_json_1_1(item)
+            capo_ecs.types.daemon_capacity_provider._deserialize_aws_json_1_1(item)
         )
     return out

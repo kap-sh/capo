@@ -30,13 +30,13 @@ class PrivateKeyJwtConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeyJwtConfig) -> dict:
+def _serialize_json(value: PrivateKeyJwtConfig) -> dict:
     out: dict = {}
     if "private_key_source" in value:
         import capo_bedrock_agentcore_control.types.private_key_source
 
         out["privateKeySource"] = (
-            capo_bedrock_agentcore_control.types.private_key_source.serialize_json(
+            capo_bedrock_agentcore_control.types.private_key_source._serialize_json(
                 value["private_key_source"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: PrivateKeyJwtConfig) -> dict:
         import capo_bedrock_agentcore_control.types.signing_algorithm
 
         out["signingAlgorithm"] = (
-            capo_bedrock_agentcore_control.types.signing_algorithm.serialize_json(
+            capo_bedrock_agentcore_control.types.signing_algorithm._serialize_json(
                 value["signing_algorithm"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: PrivateKeyJwtConfig) -> dict:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additionalHeaderClaims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.serialize_json(
+            capo_bedrock_agentcore_control.types.additional_claims._serialize_json(
                 value["additional_header_claims"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_json(value: PrivateKeyJwtConfig) -> dict:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additionalPayloadClaims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.serialize_json(
+            capo_bedrock_agentcore_control.types.additional_claims._serialize_json(
                 value["additional_payload_claims"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrivateKeyJwtConfig:
+def _deserialize_json(data: dict) -> PrivateKeyJwtConfig:
     out: PrivateKeyJwtConfig = {}  # type: ignore[typeddict-item]
     if data.get("privateKeySource") is not None:
         import capo_bedrock_agentcore_control.types.private_key_source
 
         out["private_key_source"] = (
-            capo_bedrock_agentcore_control.types.private_key_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_key_source._deserialize_json(
                 data["privateKeySource"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PrivateKeyJwtConfig:
         import capo_bedrock_agentcore_control.types.signing_algorithm
 
         out["signing_algorithm"] = (
-            capo_bedrock_agentcore_control.types.signing_algorithm.deserialize_json(
+            capo_bedrock_agentcore_control.types.signing_algorithm._deserialize_json(
                 data["signingAlgorithm"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PrivateKeyJwtConfig:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additional_header_claims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.deserialize_json(
+            capo_bedrock_agentcore_control.types.additional_claims._deserialize_json(
                 data["additionalHeaderClaims"]
             )
         )
@@ -97,20 +97,20 @@ def deserialize_json(data: dict) -> PrivateKeyJwtConfig:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additional_payload_claims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.deserialize_json(
+            capo_bedrock_agentcore_control.types.additional_claims._deserialize_json(
                 data["additionalPayloadClaims"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PrivateKeyJwtConfig) -> dict[str, Any]:
+def _redact_sensitive(value: PrivateKeyJwtConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "additional_header_claims" in value:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additional_header_claims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.redact_sensitive(
+            capo_bedrock_agentcore_control.types.additional_claims._redact_sensitive(
                 value["additional_header_claims"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: PrivateKeyJwtConfig) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.additional_claims
 
         out["additional_payload_claims"] = (
-            capo_bedrock_agentcore_control.types.additional_claims.redact_sensitive(
+            capo_bedrock_agentcore_control.types.additional_claims._redact_sensitive(
                 value["additional_payload_claims"]
             )
         )

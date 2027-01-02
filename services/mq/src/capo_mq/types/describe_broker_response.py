@@ -128,13 +128,13 @@ class DescribeBrokerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBrokerResponse:
+def _deserialize_json(data: dict) -> DescribeBrokerResponse:
     out: DescribeBrokerResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionsRequired") is not None:
         import capo_mq.types.__list_of_action_required
 
         out["actions_required"] = (
-            capo_mq.types.__list_of_action_required.deserialize_json(
+            capo_mq.types.__list_of_action_required._deserialize_json(
                 data["actionsRequired"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.authentication_strategy
 
         out["authentication_strategy"] = (
-            capo_mq.types.authentication_strategy.deserialize_json(
+            capo_mq.types.authentication_strategy._deserialize_json(
                 data["authenticationStrategy"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.__list_of_broker_instance
 
         out["broker_instances"] = (
-            capo_mq.types.__list_of_broker_instance.deserialize_json(
+            capo_mq.types.__list_of_broker_instance._deserialize_json(
                 data["brokerInstances"]
             )
         )
@@ -165,37 +165,37 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
     if data.get("brokerState") is not None:
         import capo_mq.types.broker_state
 
-        out["broker_state"] = capo_mq.types.broker_state.deserialize_json(
+        out["broker_state"] = capo_mq.types.broker_state._deserialize_json(
             data["brokerState"]
         )
     if data.get("configurations") is not None:
         import capo_mq.types.configurations
 
-        out["configurations"] = capo_mq.types.configurations.deserialize_json(
+        out["configurations"] = capo_mq.types.configurations._deserialize_json(
             data["configurations"]
         )
     if data.get("created") is not None:
         import capo_mq.types.__timestamp_iso8601
 
-        out["created"] = capo_mq.types.__timestamp_iso8601.deserialize_json(
+        out["created"] = capo_mq.types.__timestamp_iso8601._deserialize_json(
             data["created"]
         )
     if data.get("deploymentMode") is not None:
         import capo_mq.types.deployment_mode
 
-        out["deployment_mode"] = capo_mq.types.deployment_mode.deserialize_json(
+        out["deployment_mode"] = capo_mq.types.deployment_mode._deserialize_json(
             data["deploymentMode"]
         )
     if data.get("encryptionOptions") is not None:
         import capo_mq.types.encryption_options
 
-        out["encryption_options"] = capo_mq.types.encryption_options.deserialize_json(
+        out["encryption_options"] = capo_mq.types.encryption_options._deserialize_json(
             data["encryptionOptions"]
         )
     if data.get("engineType") is not None:
         import capo_mq.types.engine_type
 
-        out["engine_type"] = capo_mq.types.engine_type.deserialize_json(
+        out["engine_type"] = capo_mq.types.engine_type._deserialize_json(
             data["engineType"]
         )
     if data.get("engineVersion") is not None:
@@ -206,19 +206,19 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.ldap_server_metadata_output
 
         out["ldap_server_metadata"] = (
-            capo_mq.types.ldap_server_metadata_output.deserialize_json(
+            capo_mq.types.ldap_server_metadata_output._deserialize_json(
                 data["ldapServerMetadata"]
             )
         )
     if data.get("logs") is not None:
         import capo_mq.types.logs_summary
 
-        out["logs"] = capo_mq.types.logs_summary.deserialize_json(data["logs"])
+        out["logs"] = capo_mq.types.logs_summary._deserialize_json(data["logs"])
     if data.get("maintenanceWindowStartTime") is not None:
         import capo_mq.types.weekly_start_time
 
         out["maintenance_window_start_time"] = (
-            capo_mq.types.weekly_start_time.deserialize_json(
+            capo_mq.types.weekly_start_time._deserialize_json(
                 data["maintenanceWindowStartTime"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.authentication_strategy
 
         out["pending_authentication_strategy"] = (
-            capo_mq.types.authentication_strategy.deserialize_json(
+            capo_mq.types.authentication_strategy._deserialize_json(
                 data["pendingAuthenticationStrategy"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.ldap_server_metadata_output
 
         out["pending_ldap_server_metadata"] = (
-            capo_mq.types.ldap_server_metadata_output.deserialize_json(
+            capo_mq.types.ldap_server_metadata_output._deserialize_json(
                 data["pendingLdapServerMetadata"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.__list_of__string
 
         out["pending_security_groups"] = (
-            capo_mq.types.__list_of__string.deserialize_json(
+            capo_mq.types.__list_of__string._deserialize_json(
                 data["pendingSecurityGroups"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
     if data.get("securityGroups") is not None:
         import capo_mq.types.__list_of__string
 
-        out["security_groups"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["security_groups"] = capo_mq.types.__list_of__string._deserialize_json(
             data["securityGroups"]
         )
     if data.get("storageSize") is not None:
@@ -265,30 +265,30 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
     if data.get("storageType") is not None:
         import capo_mq.types.broker_storage_type
 
-        out["storage_type"] = capo_mq.types.broker_storage_type.deserialize_json(
+        out["storage_type"] = capo_mq.types.broker_storage_type._deserialize_json(
             data["storageType"]
         )
     if data.get("subnetIds") is not None:
         import capo_mq.types.__list_of__string
 
-        out["subnet_ids"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["subnet_ids"] = capo_mq.types.__list_of__string._deserialize_json(
             data["subnetIds"]
         )
     if data.get("tags") is not None:
         import capo_mq.types.__map_of__string
 
-        out["tags"] = capo_mq.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_mq.types.__map_of__string._deserialize_json(data["tags"])
     if data.get("users") is not None:
         import capo_mq.types.__list_of_user_summary
 
-        out["users"] = capo_mq.types.__list_of_user_summary.deserialize_json(
+        out["users"] = capo_mq.types.__list_of_user_summary._deserialize_json(
             data["users"]
         )
     if data.get("dataReplicationMetadata") is not None:
         import capo_mq.types.data_replication_metadata_output
 
         out["data_replication_metadata"] = (
-            capo_mq.types.data_replication_metadata_output.deserialize_json(
+            capo_mq.types.data_replication_metadata_output._deserialize_json(
                 data["dataReplicationMetadata"]
             )
         )
@@ -296,7 +296,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.data_replication_mode
 
         out["data_replication_mode"] = (
-            capo_mq.types.data_replication_mode.deserialize_json(
+            capo_mq.types.data_replication_mode._deserialize_json(
                 data["dataReplicationMode"]
             )
         )
@@ -304,7 +304,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.data_replication_metadata_output
 
         out["pending_data_replication_metadata"] = (
-            capo_mq.types.data_replication_metadata_output.deserialize_json(
+            capo_mq.types.data_replication_metadata_output._deserialize_json(
                 data["pendingDataReplicationMetadata"]
             )
         )
@@ -312,7 +312,7 @@ def deserialize_json(data: dict) -> DescribeBrokerResponse:
         import capo_mq.types.data_replication_mode
 
         out["pending_data_replication_mode"] = (
-            capo_mq.types.data_replication_mode.deserialize_json(
+            capo_mq.types.data_replication_mode._deserialize_json(
                 data["pendingDataReplicationMode"]
             )
         )

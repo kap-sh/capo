@@ -14,13 +14,13 @@ class GuardrailContentPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailContentPolicyAssessment:
+def _deserialize_json(data: dict) -> GuardrailContentPolicyAssessment:
     out: GuardrailContentPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_bedrock_runtime.types.guardrail_content_filter_list
 
         out["filters"] = (
-            capo_bedrock_runtime.types.guardrail_content_filter_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_filter_list._deserialize_json(
                 data["filters"]
             )
         )

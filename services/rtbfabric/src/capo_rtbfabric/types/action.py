@@ -24,7 +24,7 @@ Action: TypeAlias = ActionNoBidMember | ActionHeaderTagMember | UnknownUnionMemb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Action: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,13 +33,13 @@ def serialize_json(value: Action) -> dict:
         import capo_rtbfabric.types.no_bid_action
 
         return {
-            "noBid": capo_rtbfabric.types.no_bid_action.serialize_json(value["noBid"])
+            "noBid": capo_rtbfabric.types.no_bid_action._serialize_json(value["noBid"])
         }
     elif "headerTag" in value:
         import capo_rtbfabric.types.header_tag_action
 
         return {
-            "headerTag": capo_rtbfabric.types.header_tag_action.serialize_json(
+            "headerTag": capo_rtbfabric.types.header_tag_action._serialize_json(
                 value["headerTag"]
             )
         }
@@ -47,18 +47,18 @@ def serialize_json(value: Action) -> dict:
         raise SerializationError("Action: no variant present")
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     if data.get("noBid") is not None:
         import capo_rtbfabric.types.no_bid_action
 
         return {
-            "noBid": capo_rtbfabric.types.no_bid_action.deserialize_json(data["noBid"])
+            "noBid": capo_rtbfabric.types.no_bid_action._deserialize_json(data["noBid"])
         }
     elif data.get("headerTag") is not None:
         import capo_rtbfabric.types.header_tag_action
 
         return {
-            "headerTag": capo_rtbfabric.types.header_tag_action.deserialize_json(
+            "headerTag": capo_rtbfabric.types.header_tag_action._deserialize_json(
                 data["headerTag"]
             )
         }

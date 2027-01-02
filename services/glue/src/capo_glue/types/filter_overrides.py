@@ -25,7 +25,7 @@ class FilterOverrides(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterOverrides) -> dict:
+def _serialize_aws_json_1_1(value: FilterOverrides) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: FilterOverrides) -> dict:
         import capo_glue.types.connection_string_to_string_map
 
         out["OperatorMappings"] = (
-            capo_glue.types.connection_string_to_string_map.serialize_aws_json_1_1(
+            capo_glue.types.connection_string_to_string_map._serialize_aws_json_1_1(
                 value["operator_mappings"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: FilterOverrides) -> dict:
         import capo_glue.types.between_configuration
 
         out["BetweenConfiguration"] = (
-            capo_glue.types.between_configuration.serialize_aws_json_1_1(
+            capo_glue.types.between_configuration._serialize_aws_json_1_1(
                 value["between_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: FilterOverrides) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterOverrides:
+def _deserialize_aws_json_1_1(data: dict) -> FilterOverrides:
     out: FilterOverrides = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterOverrides:
         import capo_glue.types.connection_string_to_string_map
 
         out["operator_mappings"] = (
-            capo_glue.types.connection_string_to_string_map.deserialize_aws_json_1_1(
+            capo_glue.types.connection_string_to_string_map._deserialize_aws_json_1_1(
                 data["OperatorMappings"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterOverrides:
         import capo_glue.types.between_configuration
 
         out["between_configuration"] = (
-            capo_glue.types.between_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.between_configuration._deserialize_aws_json_1_1(
                 data["BetweenConfiguration"]
             )
         )

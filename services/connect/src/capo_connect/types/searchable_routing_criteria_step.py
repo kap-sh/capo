@@ -16,13 +16,13 @@ class SearchableRoutingCriteriaStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableRoutingCriteriaStep) -> dict:
+def _serialize_json(value: SearchableRoutingCriteriaStep) -> dict:
     out: dict = {}
     if "agent_criteria" in value:
         import capo_connect.types.searchable_agent_criteria_step
 
         out["AgentCriteria"] = (
-            capo_connect.types.searchable_agent_criteria_step.serialize_json(
+            capo_connect.types.searchable_agent_criteria_step._serialize_json(
                 value["agent_criteria"]
             )
         )

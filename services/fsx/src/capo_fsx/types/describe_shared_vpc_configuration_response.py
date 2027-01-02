@@ -16,7 +16,7 @@ class DescribeSharedVpcConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSharedVpcConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSharedVpcConfigurationResponse:
     out: DescribeSharedVpcConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnableFsxRouteTableUpdatesFromParticipantAccounts") is not None:
         out["enable_fsx_route_table_updates_from_participant_accounts"] = data[

@@ -41,7 +41,7 @@ class InstanceImageMetadata(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
+def _deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
     out: InstanceImageMetadata = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -50,15 +50,17 @@ def deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_launch_time = el.find("launchTime")
     if child_launch_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["launch_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_launch_time
+        out["launch_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_launch_time
+            )
         )
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -70,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
     if child_state is not None:
         import capo_ec2.types.instance_state
 
-        out["state"] = capo_ec2.types.instance_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.instance_state._deserialize_ec2_query(child_state)
     child_owner_id = el.find("instanceOwnerId")
     if child_owner_id is not None:
         out["owner_id"] = str(child_owner_id.text or "")
@@ -78,19 +80,19 @@ def deserialize_ec2_query(el: Element) -> InstanceImageMetadata:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_image_metadata = el.find("imageMetadata")
     if child_image_metadata is not None:
         import capo_ec2.types.image_metadata
 
-        out["image_metadata"] = capo_ec2.types.image_metadata.deserialize_ec2_query(
+        out["image_metadata"] = capo_ec2.types.image_metadata._deserialize_ec2_query(
             child_image_metadata
         )
     child_operator = el.find("operator")
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     return out

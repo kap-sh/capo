@@ -16,25 +16,25 @@ class ClinicalNoteGenerationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClinicalNoteGenerationSettings) -> dict:
+def _serialize_json(value: ClinicalNoteGenerationSettings) -> dict:
     out: dict = {}
     import capo_connecthealth.types.note_template_settings
 
     out["noteTemplateSettings"] = (
-        capo_connecthealth.types.note_template_settings.serialize_json(
+        capo_connecthealth.types.note_template_settings._serialize_json(
             value["note_template_settings"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ClinicalNoteGenerationSettings) -> dict[str, Any]:
+def _redact_sensitive(value: ClinicalNoteGenerationSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "note_template_settings" in value:
         import capo_connecthealth.types.note_template_settings
 
         out["note_template_settings"] = (
-            capo_connecthealth.types.note_template_settings.redact_sensitive(
+            capo_connecthealth.types.note_template_settings._redact_sensitive(
                 value["note_template_settings"]
             )
         )

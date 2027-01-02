@@ -12,5 +12,5 @@ DirectoryUnavailableReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DirectoryUnavailableReason:
+def _deserialize_json(data: str) -> DirectoryUnavailableReason:
     return cast(DirectoryUnavailableReason, data)

@@ -15,7 +15,7 @@ class MetricsByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MetricsByTime:
+def _deserialize_aws_json_1_0(data: dict) -> MetricsByTime:
     out: MetricsByTime = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])

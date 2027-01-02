@@ -29,7 +29,7 @@ class GrantItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GrantItem:
+def _deserialize_json(data: dict) -> GrantItem:
     out: GrantItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
         out["dimension_key"] = data["dimensionKey"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GrantItem:
         import capo_marketplace_discovery.types.dimension_label_list
 
         out["dimension_labels"] = (
-            capo_marketplace_discovery.types.dimension_label_list.deserialize_json(
+            capo_marketplace_discovery.types.dimension_label_list._deserialize_json(
                 data["dimensionLabels"]
             )
         )

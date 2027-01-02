@@ -28,18 +28,18 @@ class CreateQuickConnectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuickConnectRequest) -> dict:
+def _serialize_json(value: CreateQuickConnectRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connect.types.quick_connect_config
 
-    out["QuickConnectConfig"] = capo_connect.types.quick_connect_config.serialize_json(
+    out["QuickConnectConfig"] = capo_connect.types.quick_connect_config._serialize_json(
         value["quick_connect_config"]
     )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

@@ -17,15 +17,15 @@ class ToolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolConfiguration) -> dict:
+def _serialize_json(value: ToolConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.tools
 
-    out["tools"] = capo_bedrock_runtime.types.tools.serialize_json(value["tools"])
+    out["tools"] = capo_bedrock_runtime.types.tools._serialize_json(value["tools"])
     if "tool_choice" in value:
         import capo_bedrock_runtime.types.tool_choice
 
-        out["toolChoice"] = capo_bedrock_runtime.types.tool_choice.serialize_json(
+        out["toolChoice"] = capo_bedrock_runtime.types.tool_choice._serialize_json(
             value["tool_choice"]
         )
     return out

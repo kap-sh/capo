@@ -17,7 +17,7 @@ class CloseTunnelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloseTunnelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CloseTunnelRequest) -> dict:
     out: dict = {}
     out["tunnelId"] = value["tunnel_id"]
     if "delete" in value:

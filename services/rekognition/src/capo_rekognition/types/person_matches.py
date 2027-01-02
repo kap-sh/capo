@@ -9,12 +9,12 @@ PersonMatches: TypeAlias = list["capo_rekognition.types.person_match.PersonMatch
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PersonMatches:
+def _deserialize_aws_json_1_1(data: list) -> PersonMatches:
     import capo_rekognition.types.person_match
 
     out: PersonMatches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.person_match.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.person_match._deserialize_aws_json_1_1(item))
     return out

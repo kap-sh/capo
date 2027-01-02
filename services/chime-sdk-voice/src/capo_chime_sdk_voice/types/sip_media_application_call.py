@@ -14,7 +14,7 @@ class SipMediaApplicationCall(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SipMediaApplicationCall:
+def _deserialize_json(data: dict) -> SipMediaApplicationCall:
     out: SipMediaApplicationCall = {}  # type: ignore[typeddict-item]
     if data.get("TransactionId") is not None:
         out["transaction_id"] = data["TransactionId"]

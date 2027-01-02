@@ -19,19 +19,19 @@ class DriftStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DriftStatusSummary:
+def _deserialize_json(data: dict) -> DriftStatusSummary:
     out: DriftStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("driftStatus") is not None:
         import capo_controltower.types.drift_status
 
-        out["drift_status"] = capo_controltower.types.drift_status.deserialize_json(
+        out["drift_status"] = capo_controltower.types.drift_status._deserialize_json(
             data["driftStatus"]
         )
     if data.get("types") is not None:
         import capo_controltower.types.enabled_control_drift_types
 
         out["types"] = (
-            capo_controltower.types.enabled_control_drift_types.deserialize_json(
+            capo_controltower.types.enabled_control_drift_types._deserialize_json(
                 data["types"]
             )
         )

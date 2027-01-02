@@ -27,12 +27,12 @@ class CategoricalDimensionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoricalDimensionField) -> dict:
+def _serialize_json(value: CategoricalDimensionField) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "hierarchy_id" in value:
@@ -41,14 +41,14 @@ def serialize_json(value: CategoricalDimensionField) -> dict:
         import capo_quicksight.types.string_format_configuration
 
         out["FormatConfiguration"] = (
-            capo_quicksight.types.string_format_configuration.serialize_json(
+            capo_quicksight.types.string_format_configuration._serialize_json(
                 value["format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CategoricalDimensionField:
+def _deserialize_json(data: dict) -> CategoricalDimensionField:
     out: CategoricalDimensionField = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CategoricalDimensionField:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -68,20 +68,20 @@ def deserialize_json(data: dict) -> CategoricalDimensionField:
         import capo_quicksight.types.string_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.string_format_configuration.deserialize_json(
+            capo_quicksight.types.string_format_configuration._deserialize_json(
                 data["FormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CategoricalDimensionField) -> dict[str, Any]:
+def _redact_sensitive(value: CategoricalDimensionField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format_configuration" in value:
         import capo_quicksight.types.string_format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.string_format_configuration.redact_sensitive(
+            capo_quicksight.types.string_format_configuration._redact_sensitive(
                 value["format_configuration"]
             )
         )

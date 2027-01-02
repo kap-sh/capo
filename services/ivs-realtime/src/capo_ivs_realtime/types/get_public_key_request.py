@@ -14,7 +14,7 @@ class GetPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPublicKeyRequest) -> dict:
+def _serialize_json(value: GetPublicKeyRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

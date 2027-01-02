@@ -36,7 +36,7 @@ class IncidentRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IncidentRecordSummary:
+def _deserialize_json(data: dict) -> IncidentRecordSummary:
     out: IncidentRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> IncidentRecordSummary:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> IncidentRecordSummary:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["resolved_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["resolvedTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> IncidentRecordSummary:
         import capo_ssm_incidents.types.incident_record_source
 
         out["incident_record_source"] = (
-            capo_ssm_incidents.types.incident_record_source.deserialize_json(
+            capo_ssm_incidents.types.incident_record_source._deserialize_json(
                 data["incidentRecordSource"]
             )
         )

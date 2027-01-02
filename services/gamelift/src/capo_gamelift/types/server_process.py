@@ -26,7 +26,7 @@ class ServerProcess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServerProcess) -> dict:
+def _serialize_aws_json_1_1(value: ServerProcess) -> dict:
     out: dict = {}
     if "launch_path" in value:
         out["LaunchPath"] = value["launch_path"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ServerProcess) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServerProcess:
+def _deserialize_aws_json_1_1(data: dict) -> ServerProcess:
     out: ServerProcess = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPath") is not None:
         out["launch_path"] = data["LaunchPath"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServerProcess:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerProcess) -> dict:
+def _serialize_cbor(value: ServerProcess) -> dict:
     out: dict = {}
     if "launch_path" in value:
         out["LaunchPath"] = value["launch_path"]
@@ -60,7 +60,7 @@ def serialize_cbor(value: ServerProcess) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ServerProcess:
+def _deserialize_cbor(data: dict) -> ServerProcess:
     out: ServerProcess = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPath") is not None:
         out["launch_path"] = data["LaunchPath"]

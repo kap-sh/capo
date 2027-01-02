@@ -16,26 +16,26 @@ class TablePinnedFieldOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TablePinnedFieldOptions) -> dict:
+def _serialize_json(value: TablePinnedFieldOptions) -> dict:
     out: dict = {}
     if "pinned_left_fields" in value:
         import capo_quicksight.types.table_field_order_list
 
         out["PinnedLeftFields"] = (
-            capo_quicksight.types.table_field_order_list.serialize_json(
+            capo_quicksight.types.table_field_order_list._serialize_json(
                 value["pinned_left_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TablePinnedFieldOptions:
+def _deserialize_json(data: dict) -> TablePinnedFieldOptions:
     out: TablePinnedFieldOptions = {}  # type: ignore[typeddict-item]
     if data.get("PinnedLeftFields") is not None:
         import capo_quicksight.types.table_field_order_list
 
         out["pinned_left_fields"] = (
-            capo_quicksight.types.table_field_order_list.deserialize_json(
+            capo_quicksight.types.table_field_order_list._deserialize_json(
                 data["PinnedLeftFields"]
             )
         )

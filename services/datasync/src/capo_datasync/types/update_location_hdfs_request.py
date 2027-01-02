@@ -74,7 +74,7 @@ class UpdateLocationHdfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.hdfs_name_node_list
 
         out["NameNodes"] = (
-            capo_datasync.types.hdfs_name_node_list.serialize_aws_json_1_1(
+            capo_datasync.types.hdfs_name_node_list._serialize_aws_json_1_1(
                 value["name_nodes"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.qop_configuration
 
         out["QopConfiguration"] = (
-            capo_datasync.types.qop_configuration.serialize_aws_json_1_1(
+            capo_datasync.types.qop_configuration._serialize_aws_json_1_1(
                 value["qop_configuration"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.hdfs_authentication_type
 
         out["AuthenticationType"] = (
-            capo_datasync.types.hdfs_authentication_type.serialize_aws_json_1_1(
+            capo_datasync.types.hdfs_authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.kerberos_keytab_file
 
         out["KerberosKeytab"] = (
-            capo_datasync.types.kerberos_keytab_file.serialize_aws_json_1_1(
+            capo_datasync.types.kerberos_keytab_file._serialize_aws_json_1_1(
                 value["kerberos_keytab"]
             )
         )
@@ -125,21 +125,21 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.kerberos_krb5_conf_file
 
         out["KerberosKrb5Conf"] = (
-            capo_datasync.types.kerberos_krb5_conf_file.serialize_aws_json_1_1(
+            capo_datasync.types.kerberos_krb5_conf_file._serialize_aws_json_1_1(
                 value["kerberos_krb5_conf"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_aws_json_1_1(
             value["agent_arns"]
         )
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_aws_json_1_1(value: UpdateLocationHdfsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationHdfsRequest) -> dict:
+def _serialize_cbor(value: UpdateLocationHdfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -163,7 +163,7 @@ def serialize_cbor(value: UpdateLocationHdfsRequest) -> dict:
     if "name_nodes" in value:
         import capo_datasync.types.hdfs_name_node_list
 
-        out["NameNodes"] = capo_datasync.types.hdfs_name_node_list.serialize_cbor(
+        out["NameNodes"] = capo_datasync.types.hdfs_name_node_list._serialize_cbor(
             value["name_nodes"]
         )
     if "block_size" in value:
@@ -175,14 +175,14 @@ def serialize_cbor(value: UpdateLocationHdfsRequest) -> dict:
     if "qop_configuration" in value:
         import capo_datasync.types.qop_configuration
 
-        out["QopConfiguration"] = capo_datasync.types.qop_configuration.serialize_cbor(
+        out["QopConfiguration"] = capo_datasync.types.qop_configuration._serialize_cbor(
             value["qop_configuration"]
         )
     if "authentication_type" in value:
         import capo_datasync.types.hdfs_authentication_type
 
         out["AuthenticationType"] = (
-            capo_datasync.types.hdfs_authentication_type.serialize_cbor(
+            capo_datasync.types.hdfs_authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )
@@ -193,34 +193,36 @@ def serialize_cbor(value: UpdateLocationHdfsRequest) -> dict:
     if "kerberos_keytab" in value:
         import capo_datasync.types.kerberos_keytab_file
 
-        out["KerberosKeytab"] = capo_datasync.types.kerberos_keytab_file.serialize_cbor(
-            value["kerberos_keytab"]
+        out["KerberosKeytab"] = (
+            capo_datasync.types.kerberos_keytab_file._serialize_cbor(
+                value["kerberos_keytab"]
+            )
         )
     if "kerberos_krb5_conf" in value:
         import capo_datasync.types.kerberos_krb5_conf_file
 
         out["KerberosKrb5Conf"] = (
-            capo_datasync.types.kerberos_krb5_conf_file.serialize_cbor(
+            capo_datasync.types.kerberos_krb5_conf_file._serialize_cbor(
                 value["kerberos_krb5_conf"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_cbor(
             value["agent_arns"]
         )
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )

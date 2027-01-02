@@ -17,14 +17,14 @@ class ParameterValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ParameterValue) -> dict:
+def _serialize_aws_json_1_0(value: ParameterValue) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ParameterValue:
+def _deserialize_aws_json_1_0(data: dict) -> ParameterValue:
     out: ParameterValue = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ParameterValue:
     return out
 
 
-def redact_sensitive(value: ParameterValue) -> dict[str, Any]:
+def _redact_sensitive(value: ParameterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

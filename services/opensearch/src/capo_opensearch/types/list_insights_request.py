@@ -26,21 +26,23 @@ class ListInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsRequest) -> dict:
+def _serialize_json(value: ListInsightsRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.insight_entity
 
-    out["Entity"] = capo_opensearch.types.insight_entity.serialize_json(value["entity"])
+    out["Entity"] = capo_opensearch.types.insight_entity._serialize_json(
+        value["entity"]
+    )
     if "time_range" in value:
         import capo_opensearch.types.insight_time_range
 
-        out["TimeRange"] = capo_opensearch.types.insight_time_range.serialize_json(
+        out["TimeRange"] = capo_opensearch.types.insight_time_range._serialize_json(
             value["time_range"]
         )
     if "sort_order" in value:
         import capo_opensearch.types.insight_sort_order
 
-        out["SortOrder"] = capo_opensearch.types.insight_sort_order.serialize_json(
+        out["SortOrder"] = capo_opensearch.types.insight_sort_order._serialize_json(
             value["sort_order"]
         )
     if "max_results" in value:

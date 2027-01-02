@@ -16,12 +16,12 @@ class GetSpaceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSpaceOutput:
+def _deserialize_cbor(data: dict) -> GetSpaceOutput:
     out: GetSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("space") is not None:
         import capo_cloudwatchomni.types.space
 
-        out["space"] = capo_cloudwatchomni.types.space.deserialize_cbor(data["space"])
+        out["space"] = capo_cloudwatchomni.types.space._deserialize_cbor(data["space"])
     else:
         raise DeserializationError("GetSpaceOutput.space required")
     return out

@@ -11,20 +11,20 @@ ListOfAdditionalConstraintsElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfAdditionalConstraintsElement) -> list:
+def _serialize_json(value: ListOfAdditionalConstraintsElement) -> list:
     import capo_amplifybackend.types.additional_constraints_element
 
     out: list = []
     for item in value:
         out.append(
-            capo_amplifybackend.types.additional_constraints_element.serialize_json(
+            capo_amplifybackend.types.additional_constraints_element._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ListOfAdditionalConstraintsElement:
+def _deserialize_json(data: list) -> ListOfAdditionalConstraintsElement:
     import capo_amplifybackend.types.additional_constraints_element
 
     out: ListOfAdditionalConstraintsElement = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ListOfAdditionalConstraintsElement:
         if item is None:
             continue
         out.append(
-            capo_amplifybackend.types.additional_constraints_element.deserialize_json(
+            capo_amplifybackend.types.additional_constraints_element._deserialize_json(
                 item
             )
         )

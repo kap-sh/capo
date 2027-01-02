@@ -17,12 +17,12 @@ class DescribeJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeJobResponse:
+def _deserialize_json(data: dict) -> DescribeJobResponse:
     out: DescribeJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentSource") is not None:
         out["document_source"] = data["documentSource"]
     if data.get("job") is not None:
         import capo_iot.types.job
 
-        out["job"] = capo_iot.types.job.deserialize_json(data["job"])
+        out["job"] = capo_iot.types.job._deserialize_json(data["job"])
     return out

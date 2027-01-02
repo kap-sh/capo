@@ -9,21 +9,21 @@ ProxySessions: TypeAlias = list["capo_chime_sdk_voice.types.proxy_session.ProxyS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProxySessions:
+def _deserialize_json(data: list) -> ProxySessions:
     import capo_chime_sdk_voice.types.proxy_session
 
     out: ProxySessions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_voice.types.proxy_session.deserialize_json(item))
+        out.append(capo_chime_sdk_voice.types.proxy_session._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ProxySessions) -> list[Any]:
+def _redact_sensitive(value: ProxySessions) -> list[Any]:
     import capo_chime_sdk_voice.types.proxy_session
 
     return [
-        capo_chime_sdk_voice.types.proxy_session.redact_sensitive(item)
+        capo_chime_sdk_voice.types.proxy_session._redact_sensitive(item)
         for item in value
     ]

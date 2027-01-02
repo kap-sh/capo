@@ -9,21 +9,21 @@ __listOfConnector: TypeAlias = list["capo_greengrass.types.connector.Connector"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfConnector) -> list:
+def _serialize_json(value: __listOfConnector) -> list:
     import capo_greengrass.types.connector
 
     out: list = []
     for item in value:
-        out.append(capo_greengrass.types.connector.serialize_json(item))
+        out.append(capo_greengrass.types.connector._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfConnector:
+def _deserialize_json(data: list) -> __listOfConnector:
     import capo_greengrass.types.connector
 
     out: __listOfConnector = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.connector.deserialize_json(item))
+        out.append(capo_greengrass.types.connector._deserialize_json(item))
     return out

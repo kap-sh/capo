@@ -13,19 +13,19 @@ DBInstanceStatusInfoList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceStatusInfoList:
+def _deserialize_query(el: Element) -> DBInstanceStatusInfoList:
     import capo_rds.types.db_instance_status_info
 
     out: DBInstanceStatusInfoList = []
     for child in el.findall("DBInstanceStatusInfo"):
-        out.append(capo_rds.types.db_instance_status_info.deserialize_query(child))
+        out.append(capo_rds.types.db_instance_status_info._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBInstanceStatusInfoList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBInstanceStatusInfoList:
     import capo_rds.types.db_instance_status_info
 
     out: DBInstanceStatusInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_instance_status_info.deserialize_query(child))
+        out.append(capo_rds.types.db_instance_status_info._deserialize_query(child))
     return out

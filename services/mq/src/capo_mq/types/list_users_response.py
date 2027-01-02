@@ -22,7 +22,7 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUsersResponse:
+def _deserialize_json(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:
         out["broker_id"] = data["brokerId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListUsersResponse:
     if data.get("users") is not None:
         import capo_mq.types.__list_of_user_summary
 
-        out["users"] = capo_mq.types.__list_of_user_summary.deserialize_json(
+        out["users"] = capo_mq.types.__list_of_user_summary._deserialize_json(
             data["users"]
         )
     return out

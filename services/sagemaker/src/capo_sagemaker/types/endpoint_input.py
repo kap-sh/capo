@@ -55,7 +55,7 @@ class EndpointInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointInput) -> dict:
+def _serialize_aws_json_1_1(value: EndpointInput) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: EndpointInput) -> dict:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["S3InputMode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._serialize_aws_json_1_1(
                 value["s3_input_mode"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: EndpointInput) -> dict:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["S3DataDistributionType"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._serialize_aws_json_1_1(
                 value["s3_data_distribution_type"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: EndpointInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EndpointInput:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointInput:
     out: EndpointInput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointInput:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["s3_input_mode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._deserialize_aws_json_1_1(
                 data["S3InputMode"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointInput:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["s3_data_distribution_type"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._deserialize_aws_json_1_1(
                 data["S3DataDistributionType"]
             )
         )

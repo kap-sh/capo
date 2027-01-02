@@ -20,13 +20,13 @@ class ApplicationSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSettingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationSettingsResponse:
     out: ApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.application_settings_status_enum
 
         out["status"] = (
-            capo_workspaces.types.application_settings_status_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.application_settings_status_enum._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSettingsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApplicationSettingsResponse:
+def _deserialize_cbor(data: dict) -> ApplicationSettingsResponse:
     out: ApplicationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.application_settings_status_enum
 
         out["status"] = (
-            capo_workspaces.types.application_settings_status_enum.deserialize_cbor(
+            capo_workspaces.types.application_settings_status_enum._deserialize_cbor(
                 data["Status"]
             )
         )

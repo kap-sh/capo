@@ -15,7 +15,7 @@ class StartSpeechSynthesisStreamOutput(TypedDict, closed=True):
     """<p>The output event stream that contains synthesized audio events and stream status events.</p>"""
 
 
-def redact_sensitive(value: StartSpeechSynthesisStreamOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartSpeechSynthesisStreamOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_stream" in value:
         out["event_stream"] = "*** Streaming Data Redacted ***"

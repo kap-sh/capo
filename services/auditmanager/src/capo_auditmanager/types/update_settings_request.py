@@ -38,7 +38,7 @@ class UpdateSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSettingsRequest) -> dict:
+def _serialize_json(value: UpdateSettingsRequest) -> dict:
     out: dict = {}
     if "sns_topic" in value:
         out["snsTopic"] = value["sns_topic"]
@@ -46,14 +46,14 @@ def serialize_json(value: UpdateSettingsRequest) -> dict:
         import capo_auditmanager.types.assessment_reports_destination
 
         out["defaultAssessmentReportsDestination"] = (
-            capo_auditmanager.types.assessment_reports_destination.serialize_json(
+            capo_auditmanager.types.assessment_reports_destination._serialize_json(
                 value["default_assessment_reports_destination"]
             )
         )
     if "default_process_owners" in value:
         import capo_auditmanager.types.roles
 
-        out["defaultProcessOwners"] = capo_auditmanager.types.roles.serialize_json(
+        out["defaultProcessOwners"] = capo_auditmanager.types.roles._serialize_json(
             value["default_process_owners"]
         )
     if "kms_key" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateSettingsRequest) -> dict:
         import capo_auditmanager.types.deregistration_policy
 
         out["deregistrationPolicy"] = (
-            capo_auditmanager.types.deregistration_policy.serialize_json(
+            capo_auditmanager.types.deregistration_policy._serialize_json(
                 value["deregistration_policy"]
             )
         )
@@ -72,14 +72,14 @@ def serialize_json(value: UpdateSettingsRequest) -> dict:
         import capo_auditmanager.types.default_export_destination
 
         out["defaultExportDestination"] = (
-            capo_auditmanager.types.default_export_destination.serialize_json(
+            capo_auditmanager.types.default_export_destination._serialize_json(
                 value["default_export_destination"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "default_assessment_reports_destination" in value:
         out["default_assessment_reports_destination"] = (

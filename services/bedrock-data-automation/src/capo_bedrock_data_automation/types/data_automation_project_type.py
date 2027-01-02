@@ -10,9 +10,9 @@ DataAutomationProjectType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationProjectType) -> str:
+def _serialize_json(value: DataAutomationProjectType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataAutomationProjectType:
+def _deserialize_json(data: str) -> DataAutomationProjectType:
     return cast(DataAutomationProjectType, data)

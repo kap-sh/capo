@@ -19,7 +19,7 @@ class S3RepositoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3RepositoryDetails) -> dict:
+def _serialize_json(value: S3RepositoryDetails) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["BucketName"] = value["bucket_name"]
@@ -27,14 +27,14 @@ def serialize_json(value: S3RepositoryDetails) -> dict:
         import capo_codeguru_reviewer.types.code_artifacts
 
         out["CodeArtifacts"] = (
-            capo_codeguru_reviewer.types.code_artifacts.serialize_json(
+            capo_codeguru_reviewer.types.code_artifacts._serialize_json(
                 value["code_artifacts"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3RepositoryDetails:
+def _deserialize_json(data: dict) -> S3RepositoryDetails:
     out: S3RepositoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> S3RepositoryDetails:
         import capo_codeguru_reviewer.types.code_artifacts
 
         out["code_artifacts"] = (
-            capo_codeguru_reviewer.types.code_artifacts.deserialize_json(
+            capo_codeguru_reviewer.types.code_artifacts._deserialize_json(
                 data["CodeArtifacts"]
             )
         )

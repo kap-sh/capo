@@ -18,28 +18,28 @@ class AvailabilityZoneDistribution(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AvailabilityZoneDistribution, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "capacity_distribution_strategy" in value:
         import capo_auto_scaling.types.capacity_distribution_strategy
 
-        capo_auto_scaling.types.capacity_distribution_strategy.serialize_query(
+        capo_auto_scaling.types.capacity_distribution_strategy._serialize_query(
             value["capacity_distribution_strategy"],
             pairs,
             f"{key_prefix}CapacityDistributionStrategy",
         )
 
 
-def deserialize_query(el: Element) -> AvailabilityZoneDistribution:
+def _deserialize_query(el: Element) -> AvailabilityZoneDistribution:
     out: AvailabilityZoneDistribution = {}  # type: ignore[typeddict-item]
     child_capacity_distribution_strategy = el.find("CapacityDistributionStrategy")
     if child_capacity_distribution_strategy is not None:
         import capo_auto_scaling.types.capacity_distribution_strategy
 
         out["capacity_distribution_strategy"] = (
-            capo_auto_scaling.types.capacity_distribution_strategy.deserialize_query(
+            capo_auto_scaling.types.capacity_distribution_strategy._deserialize_query(
                 child_capacity_distribution_strategy
             )
         )

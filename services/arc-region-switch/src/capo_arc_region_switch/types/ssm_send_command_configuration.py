@@ -25,13 +25,13 @@ class SsmSendCommandConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SsmSendCommandConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SsmSendCommandConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.region_ssm_document_map
 
     out["regionDocuments"] = (
-        capo_arc_region_switch.types.region_ssm_document_map.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.region_ssm_document_map._serialize_aws_json_1_0(
             value["region_documents"]
         )
     )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_0(value: SsmSendCommandConfiguration) -> dict:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SsmSendCommandConfiguration:
     out: SsmSendCommandConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandConfiguration:
         import capo_arc_region_switch.types.region_ssm_document_map
 
         out["region_documents"] = (
-            capo_arc_region_switch.types.region_ssm_document_map.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_ssm_document_map._deserialize_aws_json_1_0(
                 data["regionDocuments"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandConfiguration:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -87,13 +87,13 @@ def deserialize_aws_json_1_0(data: dict) -> SsmSendCommandConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SsmSendCommandConfiguration) -> dict:
+def _serialize_cbor(value: SsmSendCommandConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.region_ssm_document_map
 
     out["regionDocuments"] = (
-        capo_arc_region_switch.types.region_ssm_document_map.serialize_cbor(
+        capo_arc_region_switch.types.region_ssm_document_map._serialize_cbor(
             value["region_documents"]
         )
     )
@@ -102,14 +102,14 @@ def serialize_cbor(value: SsmSendCommandConfiguration) -> dict:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SsmSendCommandConfiguration:
+def _deserialize_cbor(data: dict) -> SsmSendCommandConfiguration:
     out: SsmSendCommandConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> SsmSendCommandConfiguration:
         import capo_arc_region_switch.types.region_ssm_document_map
 
         out["region_documents"] = (
-            capo_arc_region_switch.types.region_ssm_document_map.deserialize_cbor(
+            capo_arc_region_switch.types.region_ssm_document_map._deserialize_cbor(
                 data["regionDocuments"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> SsmSendCommandConfiguration:
         import capo_arc_region_switch.types.ssm_send_command_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.ssm_send_command_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.ssm_send_command_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )

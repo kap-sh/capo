@@ -16,7 +16,7 @@ class EnableOutboundWebIdentityFederationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnableOutboundWebIdentityFederationResponse:
+def _deserialize_query(el: Element) -> EnableOutboundWebIdentityFederationResponse:
     out: EnableOutboundWebIdentityFederationResponse = {}  # type: ignore[typeddict-item]
     child_issuer_identifier = el.find("IssuerIdentifier")
     if child_issuer_identifier is not None:

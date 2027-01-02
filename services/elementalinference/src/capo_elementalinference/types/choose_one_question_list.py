@@ -11,18 +11,18 @@ ChooseOneQuestionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChooseOneQuestionList) -> list:
+def _serialize_json(value: ChooseOneQuestionList) -> list:
     import capo_elementalinference.types.choose_one_question
 
     out: list = []
     for item in value:
         out.append(
-            capo_elementalinference.types.choose_one_question.serialize_json(item)
+            capo_elementalinference.types.choose_one_question._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ChooseOneQuestionList:
+def _deserialize_json(data: list) -> ChooseOneQuestionList:
     import capo_elementalinference.types.choose_one_question
 
     out: ChooseOneQuestionList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ChooseOneQuestionList:
         if item is None:
             continue
         out.append(
-            capo_elementalinference.types.choose_one_question.deserialize_json(item)
+            capo_elementalinference.types.choose_one_question._deserialize_json(item)
         )
     return out

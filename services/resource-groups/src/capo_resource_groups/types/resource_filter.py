@@ -17,16 +17,16 @@ class ResourceFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceFilter) -> dict:
+def _serialize_json(value: ResourceFilter) -> dict:
     out: dict = {}
     import capo_resource_groups.types.resource_filter_name
 
-    out["Name"] = capo_resource_groups.types.resource_filter_name.serialize_json(
+    out["Name"] = capo_resource_groups.types.resource_filter_name._serialize_json(
         value["name"]
     )
     import capo_resource_groups.types.resource_filter_values
 
-    out["Values"] = capo_resource_groups.types.resource_filter_values.serialize_json(
+    out["Values"] = capo_resource_groups.types.resource_filter_values._serialize_json(
         value["values"]
     )
     return out

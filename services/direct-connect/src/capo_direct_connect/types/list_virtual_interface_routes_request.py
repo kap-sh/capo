@@ -29,15 +29,17 @@ class ListVirtualInterfaceRoutesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListVirtualInterfaceRoutesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListVirtualInterfaceRoutesRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "filters" in value:
         import capo_direct_connect.types.route_filters
 
-        out["filters"] = capo_direct_connect.types.route_filters.serialize_aws_json_1_1(
-            value["filters"]
+        out["filters"] = (
+            capo_direct_connect.types.route_filters._serialize_aws_json_1_1(
+                value["filters"]
+            )
         )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -47,14 +49,14 @@ def serialize_aws_json_1_1(value: ListVirtualInterfaceRoutesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVirtualInterfaceRoutesRequest) -> dict:
+def _serialize_cbor(value: ListVirtualInterfaceRoutesRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "filters" in value:
         import capo_direct_connect.types.route_filters
 
-        out["filters"] = capo_direct_connect.types.route_filters.serialize_cbor(
+        out["filters"] = capo_direct_connect.types.route_filters._serialize_cbor(
             value["filters"]
         )
     if "max_results" in value:

@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_managedblockchain.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_managedblockchain.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException.from_json(
+            raise capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_managedblockchain.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_managedblockchain.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_managedblockchain.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_managedblockchain.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_managedblockchain.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_managedblockchain.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain.types.get_network_output.GetNetworkOutput:
     out: capo_managedblockchain.types.get_network_output.GetNetworkOutput = (
-        capo_managedblockchain.types.get_network_output.deserialize_json(
+        capo_managedblockchain.types.get_network_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain.types.get_network_output.GetNetworkOutput:
     out: capo_managedblockchain.types.get_network_output.GetNetworkOutput = (
-        capo_managedblockchain.types.get_network_output.deserialize_json(
+        capo_managedblockchain.types.get_network_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

@@ -17,12 +17,12 @@ class FulfillmentActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentActivity) -> dict:
+def _serialize_json(value: FulfillmentActivity) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.fulfillment_activity_type
 
     out["type"] = (
-        capo_lex_model_building_service.types.fulfillment_activity_type.serialize_json(
+        capo_lex_model_building_service.types.fulfillment_activity_type._serialize_json(
             value["type"]
         )
     )
@@ -30,20 +30,20 @@ def serialize_json(value: FulfillmentActivity) -> dict:
         import capo_lex_model_building_service.types.code_hook
 
         out["codeHook"] = (
-            capo_lex_model_building_service.types.code_hook.serialize_json(
+            capo_lex_model_building_service.types.code_hook._serialize_json(
                 value["code_hook"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FulfillmentActivity:
+def _deserialize_json(data: dict) -> FulfillmentActivity:
     out: FulfillmentActivity = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_lex_model_building_service.types.fulfillment_activity_type
 
         out["type"] = (
-            capo_lex_model_building_service.types.fulfillment_activity_type.deserialize_json(
+            capo_lex_model_building_service.types.fulfillment_activity_type._deserialize_json(
                 data["type"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> FulfillmentActivity:
         import capo_lex_model_building_service.types.code_hook
 
         out["code_hook"] = (
-            capo_lex_model_building_service.types.code_hook.deserialize_json(
+            capo_lex_model_building_service.types.code_hook._deserialize_json(
                 data["codeHook"]
             )
         )

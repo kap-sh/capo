@@ -14,7 +14,7 @@ class CreateIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIdentityProviderResponse:
+def _deserialize_json(data: dict) -> CreateIdentityProviderResponse:
     out: CreateIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderArn") is not None:
         out["identity_provider_arn"] = data["identityProviderArn"]

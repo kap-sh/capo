@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_omics.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_omics.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_omics.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_omics.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "RequestTimeoutException":
-            raise capo_omics.errors.request_timeout_exception.RequestTimeoutException.from_json(
+            raise capo_omics.errors.request_timeout_exception.RequestTimeoutException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_omics.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_omics.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_omics.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_omics.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_omics.errors.validation_exception.ValidationException.from_json(
+            raise capo_omics.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_omics.types.list_read_sets_response.ListReadSetsResponse:
     out: capo_omics.types.list_read_sets_response.ListReadSetsResponse = (
-        capo_omics.types.list_read_sets_response.deserialize_json(
+        capo_omics.types.list_read_sets_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_omics.types.list_read_sets_response.ListReadSetsResponse:
     out: capo_omics.types.list_read_sets_response.ListReadSetsResponse = (
-        capo_omics.types.list_read_sets_response.deserialize_json(
+        capo_omics.types.list_read_sets_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,7 +137,7 @@ def build_request(
         params.append(("nextToken", input_["next_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_omics.types.list_read_sets_request.serialize_json(input_), allow_nan=False
+        capo_omics.types.list_read_sets_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

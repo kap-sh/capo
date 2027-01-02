@@ -20,7 +20,7 @@ class OptedOutNumberInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OptedOutNumberInformation:
+def _deserialize_aws_json_1_0(data: dict) -> OptedOutNumberInformation:
     out: OptedOutNumberInformation = {}  # type: ignore[typeddict-item]
     if data.get("OptedOutNumber") is not None:
         out["opted_out_number"] = data["OptedOutNumber"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> OptedOutNumberInformation:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["opted_out_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["OptedOutTimestamp"]
             )
         )

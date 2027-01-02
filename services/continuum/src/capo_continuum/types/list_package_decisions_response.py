@@ -19,13 +19,13 @@ class ListPackageDecisionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackageDecisionsResponse:
+def _deserialize_json(data: dict) -> ListPackageDecisionsResponse:
     out: ListPackageDecisionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("decisions") is not None:
         import capo_continuum.types.package_decision_summary_list
 
         out["decisions"] = (
-            capo_continuum.types.package_decision_summary_list.deserialize_json(
+            capo_continuum.types.package_decision_summary_list._deserialize_json(
                 data["decisions"]
             )
         )

@@ -16,13 +16,13 @@ class PutAggregationAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutAggregationAuthorizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutAggregationAuthorizationResponse:
     out: PutAggregationAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AggregationAuthorization") is not None:
         import capo_config_service.types.aggregation_authorization
 
         out["aggregation_authorization"] = (
-            capo_config_service.types.aggregation_authorization.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregation_authorization._deserialize_aws_json_1_1(
                 data["AggregationAuthorization"]
             )
         )

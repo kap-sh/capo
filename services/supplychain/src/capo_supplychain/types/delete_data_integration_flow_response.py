@@ -17,7 +17,7 @@ class DeleteDataIntegrationFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataIntegrationFlowResponse:
+def _deserialize_json(data: dict) -> DeleteDataIntegrationFlowResponse:
     out: DeleteDataIntegrationFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]

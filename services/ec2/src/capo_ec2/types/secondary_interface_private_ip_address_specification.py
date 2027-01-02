@@ -16,7 +16,7 @@ class SecondaryInterfacePrivateIpAddressSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> SecondaryInterfacePrivateIpAddressSpecification:
     out: SecondaryInterfacePrivateIpAddressSpecification = {}  # type: ignore[typeddict-item]

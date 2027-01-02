@@ -34,7 +34,7 @@ class DeploymentLifecycleHookDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookDetail:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookDetail:
     out: DeploymentLifecycleHookDetail = {}  # type: ignore[typeddict-item]
     if data.get("hookId") is not None:
         out["hook_id"] = data["hookId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookDetail:
         import capo_ecs.types.deployment_lifecycle_hook_target_type
 
         out["target_type"] = (
-            capo_ecs.types.deployment_lifecycle_hook_target_type.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_target_type._deserialize_aws_json_1_1(
                 data["targetType"]
             )
         )
@@ -52,21 +52,21 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookDetail:
         import capo_ecs.types.deployment_lifecycle_hook_status
 
         out["status"] = (
-            capo_ecs.types.deployment_lifecycle_hook_status.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("expiresAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["expires_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["expiresAt"]
         )
     if data.get("timeoutAction") is not None:
         import capo_ecs.types.deployment_lifecycle_hook_action
 
         out["timeout_action"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_action._deserialize_aws_json_1_1(
                 data["timeoutAction"]
             )
         )

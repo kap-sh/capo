@@ -6,5 +6,5 @@ DiffFieldPolicy: TypeAlias = Literal["redacted",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DiffFieldPolicy:
+def _deserialize_json(data: str) -> DiffFieldPolicy:
     return cast(DiffFieldPolicy, data)

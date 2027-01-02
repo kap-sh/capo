@@ -19,13 +19,13 @@ class ListOutpostResolversResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOutpostResolversResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListOutpostResolversResponse:
     out: ListOutpostResolversResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutpostResolvers") is not None:
         import capo_route53resolver.types.outpost_resolver_list
 
         out["outpost_resolvers"] = (
-            capo_route53resolver.types.outpost_resolver_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.outpost_resolver_list._deserialize_aws_json_1_1(
                 data["OutpostResolvers"]
             )
         )

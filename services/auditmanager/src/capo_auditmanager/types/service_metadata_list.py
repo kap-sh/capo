@@ -11,12 +11,12 @@ ServiceMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceMetadataList:
+def _deserialize_json(data: list) -> ServiceMetadataList:
     import capo_auditmanager.types.service_metadata
 
     out: ServiceMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.service_metadata.deserialize_json(item))
+        out.append(capo_auditmanager.types.service_metadata._deserialize_json(item))
     return out

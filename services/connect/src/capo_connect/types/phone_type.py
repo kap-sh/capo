@@ -9,9 +9,9 @@ PhoneType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneType) -> str:
+def _serialize_json(value: PhoneType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PhoneType:
+def _deserialize_json(data: str) -> PhoneType:
     return cast(PhoneType, data)

@@ -11,21 +11,21 @@ DataRetrievalRulesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetrievalRulesList) -> list:
+def _serialize_json(value: DataRetrievalRulesList) -> list:
     import capo_glacier.types.data_retrieval_rule
 
     out: list = []
     for item in value:
-        out.append(capo_glacier.types.data_retrieval_rule.serialize_json(item))
+        out.append(capo_glacier.types.data_retrieval_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DataRetrievalRulesList:
+def _deserialize_json(data: list) -> DataRetrievalRulesList:
     import capo_glacier.types.data_retrieval_rule
 
     out: DataRetrievalRulesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glacier.types.data_retrieval_rule.deserialize_json(item))
+        out.append(capo_glacier.types.data_retrieval_rule._deserialize_json(item))
     return out

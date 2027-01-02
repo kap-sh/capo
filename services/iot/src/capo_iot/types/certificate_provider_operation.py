@@ -6,9 +6,9 @@ CertificateProviderOperation: TypeAlias = Literal["CreateCertificateFromCsr",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateProviderOperation) -> str:
+def _serialize_json(value: CertificateProviderOperation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CertificateProviderOperation:
+def _deserialize_json(data: str) -> CertificateProviderOperation:
     return cast(CertificateProviderOperation, data)

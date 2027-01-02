@@ -17,12 +17,12 @@ class ListFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFunctionsResponse:
+def _deserialize_json(data: dict) -> ListFunctionsResponse:
     out: ListFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("functions") is not None:
         import capo_appsync.types.functions
 
-        out["functions"] = capo_appsync.types.functions.deserialize_json(
+        out["functions"] = capo_appsync.types.functions._deserialize_json(
             data["functions"]
         )
     if data.get("nextToken") is not None:

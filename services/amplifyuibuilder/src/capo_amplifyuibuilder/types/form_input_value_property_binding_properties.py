@@ -11,7 +11,7 @@ class FormInputValuePropertyBindingProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputValuePropertyBindingProperties) -> dict:
+def _serialize_json(value: FormInputValuePropertyBindingProperties) -> dict:
     out: dict = {}
     out["property"] = value["property"]
     if "field" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: FormInputValuePropertyBindingProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FormInputValuePropertyBindingProperties:
+def _deserialize_json(data: dict) -> FormInputValuePropertyBindingProperties:
     out: FormInputValuePropertyBindingProperties = {}  # type: ignore[typeddict-item]
     if data.get("property") is not None:
         out["property"] = data["property"]

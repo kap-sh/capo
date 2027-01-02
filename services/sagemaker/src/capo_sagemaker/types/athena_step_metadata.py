@@ -17,7 +17,7 @@ class AthenaStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AthenaStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> AthenaStepMetadata:
     out: AthenaStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:
         out["query_execution_id"] = data["QueryExecutionId"]

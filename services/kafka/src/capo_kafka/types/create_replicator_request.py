@@ -38,21 +38,21 @@ class CreateReplicatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReplicatorRequest) -> dict:
+def _serialize_json(value: CreateReplicatorRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "kafka_clusters" in value:
         import capo_kafka.types.__list_of_kafka_cluster
 
-        out["kafkaClusters"] = capo_kafka.types.__list_of_kafka_cluster.serialize_json(
+        out["kafkaClusters"] = capo_kafka.types.__list_of_kafka_cluster._serialize_json(
             value["kafka_clusters"]
         )
     if "replication_info_list" in value:
         import capo_kafka.types.__list_of_replication_info
 
         out["replicationInfoList"] = (
-            capo_kafka.types.__list_of_replication_info.serialize_json(
+            capo_kafka.types.__list_of_replication_info._serialize_json(
                 value["replication_info_list"]
             )
         )
@@ -63,11 +63,11 @@ def serialize_json(value: CreateReplicatorRequest) -> dict:
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     if "log_delivery" in value:
         import capo_kafka.types.log_delivery
 
-        out["logDelivery"] = capo_kafka.types.log_delivery.serialize_json(
+        out["logDelivery"] = capo_kafka.types.log_delivery._serialize_json(
             value["log_delivery"]
         )
     return out

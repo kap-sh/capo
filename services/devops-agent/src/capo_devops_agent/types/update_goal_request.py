@@ -25,13 +25,13 @@ class UpdateGoalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGoalRequest) -> dict:
+def _serialize_json(value: UpdateGoalRequest) -> dict:
     out: dict = {}
     if "evaluation_schedule" in value:
         import capo_devops_agent.types.goal_schedule_input
 
         out["evaluationSchedule"] = (
-            capo_devops_agent.types.goal_schedule_input.serialize_json(
+            capo_devops_agent.types.goal_schedule_input._serialize_json(
                 value["evaluation_schedule"]
             )
         )

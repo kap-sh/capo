@@ -11,5 +11,5 @@ ManagedMicrovmImageVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ManagedMicrovmImageVersionStatus:
+def _deserialize_json(data: str) -> ManagedMicrovmImageVersionStatus:
     return cast(ManagedMicrovmImageVersionStatus, data)

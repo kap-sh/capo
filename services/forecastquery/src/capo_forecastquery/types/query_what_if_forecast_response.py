@@ -13,12 +13,12 @@ class QueryWhatIfForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryWhatIfForecastResponse:
+def _deserialize_aws_json_1_1(data: dict) -> QueryWhatIfForecastResponse:
     out: QueryWhatIfForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("Forecast") is not None:
         import capo_forecastquery.types.forecast
 
-        out["forecast"] = capo_forecastquery.types.forecast.deserialize_aws_json_1_1(
+        out["forecast"] = capo_forecastquery.types.forecast._deserialize_aws_json_1_1(
             data["Forecast"]
         )
     return out

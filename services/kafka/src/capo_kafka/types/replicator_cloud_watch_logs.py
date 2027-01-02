@@ -17,7 +17,7 @@ class ReplicatorCloudWatchLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorCloudWatchLogs) -> dict:
+def _serialize_json(value: ReplicatorCloudWatchLogs) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: ReplicatorCloudWatchLogs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReplicatorCloudWatchLogs:
+def _deserialize_json(data: dict) -> ReplicatorCloudWatchLogs:
     out: ReplicatorCloudWatchLogs = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

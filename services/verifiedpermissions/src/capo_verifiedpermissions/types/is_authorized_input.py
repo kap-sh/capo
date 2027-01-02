@@ -38,14 +38,14 @@ class IsAuthorizedInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
+def _serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["principal"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.action_identifier._serialize_aws_json_1_0(
                 value["action"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["resource"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.context_definition._serialize_aws_json_1_0(
                 value["context"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_aws_json_1_0(value: IsAuthorizedInput) -> dict:
         import capo_verifiedpermissions.types.entities_definition
 
         out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entities_definition._serialize_aws_json_1_0(
                 value["entities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
+def _redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.action_identifier
 
         out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.action_identifier._redact_sensitive(
                 value["action"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )
@@ -114,7 +114,7 @@ def redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.context_definition
 
         out["context"] = (
-            capo_verifiedpermissions.types.context_definition.redact_sensitive(
+            capo_verifiedpermissions.types.context_definition._redact_sensitive(
                 value["context"]
             )
         )
@@ -122,7 +122,7 @@ def redact_sensitive(value: IsAuthorizedInput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entities_definition
 
         out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.redact_sensitive(
+            capo_verifiedpermissions.types.entities_definition._redact_sensitive(
                 value["entities"]
             )
         )

@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_appintegrations.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_appintegrations.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServiceError":
-            raise capo_appintegrations.errors.internal_service_error.InternalServiceError.from_json(
+            raise capo_appintegrations.errors.internal_service_error.InternalServiceError._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_appintegrations.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_appintegrations.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appintegrations.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_appintegrations.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_appintegrations.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_appintegrations.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse:
-    out: capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse = capo_appintegrations.types.get_event_integration_response.deserialize_json(
+    out: capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse = capo_appintegrations.types.get_event_integration_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -71,7 +71,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse:
-    out: capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse = capo_appintegrations.types.get_event_integration_response.deserialize_json(
+    out: capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse = capo_appintegrations.types.get_event_integration_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

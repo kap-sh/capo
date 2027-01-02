@@ -11,10 +11,10 @@ CustomFieldsFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomFieldsFilterList) -> list:
+def _serialize_json(value: CustomFieldsFilterList) -> list:
     import capo_connectcases.types.custom_fields_filter
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.custom_fields_filter.serialize_json(item))
+        out.append(capo_connectcases.types.custom_fields_filter._serialize_json(item))
     return out

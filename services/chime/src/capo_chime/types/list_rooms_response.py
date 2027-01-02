@@ -17,21 +17,21 @@ class ListRoomsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRoomsResponse:
+def _deserialize_json(data: dict) -> ListRoomsResponse:
     out: ListRoomsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rooms") is not None:
         import capo_chime.types.room_list
 
-        out["rooms"] = capo_chime.types.room_list.deserialize_json(data["Rooms"])
+        out["rooms"] = capo_chime.types.room_list._deserialize_json(data["Rooms"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: ListRoomsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRoomsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rooms" in value:
         import capo_chime.types.room_list
 
-        out["rooms"] = capo_chime.types.room_list.redact_sensitive(value["rooms"])
+        out["rooms"] = capo_chime.types.room_list._redact_sensitive(value["rooms"])
     return out

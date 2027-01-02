@@ -22,7 +22,7 @@ class CrossAccountResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrossAccountResource:
+def _deserialize_aws_json_1_1(data: dict) -> CrossAccountResource:
     out: CrossAccountResource = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:
         out["endpoint_id"] = data["EndpointId"]

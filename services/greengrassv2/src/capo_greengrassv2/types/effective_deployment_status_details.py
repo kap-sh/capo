@@ -21,13 +21,13 @@ class EffectiveDeploymentStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectiveDeploymentStatusDetails:
+def _deserialize_json(data: dict) -> EffectiveDeploymentStatusDetails:
     out: EffectiveDeploymentStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("errorStack") is not None:
         import capo_greengrassv2.types.effective_deployment_error_stack
 
         out["error_stack"] = (
-            capo_greengrassv2.types.effective_deployment_error_stack.deserialize_json(
+            capo_greengrassv2.types.effective_deployment_error_stack._deserialize_json(
                 data["errorStack"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EffectiveDeploymentStatusDetails:
         import capo_greengrassv2.types.effective_deployment_error_type_list
 
         out["error_types"] = (
-            capo_greengrassv2.types.effective_deployment_error_type_list.deserialize_json(
+            capo_greengrassv2.types.effective_deployment_error_type_list._deserialize_json(
                 data["errorTypes"]
             )
         )

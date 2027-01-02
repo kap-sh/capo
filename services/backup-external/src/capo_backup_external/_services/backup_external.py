@@ -224,7 +224,7 @@ class BackupExternalClient:
         self.resource_provider = ResourceProvider(self)
         self.resource_target = ResourceTarget(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -299,7 +299,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDisk")
         )
         input_: capo_backup_external.types.associate_disk_input.AssociateDiskInput = {
@@ -372,11 +372,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.create_appliance_output
 
-            return capo_backup_external.types.create_appliance_output.redact_sensitive(
+            return capo_backup_external.types.create_appliance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAppliance", redact_output=_redact_output),
         )
@@ -470,11 +470,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.create_resource_provider_input
 
-            return capo_backup_external.types.create_resource_provider_input.redact_sensitive(
+            return capo_backup_external.types.create_resource_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateResourceProvider", redact_input=_redact_input),
         )
@@ -547,7 +547,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppliance")
         )
         input_: capo_backup_external.types.delete_appliance_input.DeleteApplianceInput = {
@@ -601,7 +601,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNode")
         )
         input_: capo_backup_external.types.delete_node_input.DeleteNodeInput = {
@@ -652,7 +652,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceProvider")
         )
         input_: capo_backup_external.types.delete_resource_provider_input.DeleteResourceProviderInput = {
@@ -702,7 +702,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceTarget")
         )
         input_: capo_backup_external.types.delete_resource_target_input.DeleteResourceTargetInput = {
@@ -757,11 +757,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.get_activation_credentials_output
 
-            return capo_backup_external.types.get_activation_credentials_output.redact_sensitive(
+            return capo_backup_external.types.get_activation_credentials_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetActivationCredentials", redact_output=_redact_output),
         )
@@ -820,12 +820,12 @@ class BackupExternalClient:
             import capo_backup_external.types.get_agent_download_output
 
             return (
-                capo_backup_external.types.get_agent_download_output.redact_sensitive(
+                capo_backup_external.types.get_agent_download_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentDownload", redact_output=_redact_output),
         )
@@ -877,7 +877,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentUpgradeSettings")
         )
         input_: capo_backup_external.types.get_agent_upgrade_settings_input.GetAgentUpgradeSettingsInput = {
@@ -927,7 +927,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppliance")
         )
         input_: capo_backup_external.types.get_appliance_input.GetApplianceInput = {
@@ -983,7 +983,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplianceSizingRecommendation")
         )
         input_: capo_backup_external.types.get_appliance_sizing_recommendation_input.GetApplianceSizingRecommendationInput = {
@@ -1039,7 +1039,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNode")
         )
         input_: capo_backup_external.types.get_node_input.GetNodeInput = {
@@ -1095,11 +1095,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.get_resource_provider_output
 
-            return capo_backup_external.types.get_resource_provider_output.redact_sensitive(
+            return capo_backup_external.types.get_resource_provider_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResourceProvider", redact_output=_redact_output),
         )
@@ -1158,12 +1158,12 @@ class BackupExternalClient:
             import capo_backup_external.types.get_resource_target_output
 
             return (
-                capo_backup_external.types.get_resource_target_output.redact_sensitive(
+                capo_backup_external.types.get_resource_target_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResourceTarget", redact_output=_redact_output),
         )
@@ -1216,7 +1216,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppliances")
         )
         input_: capo_backup_external.types.list_appliances_input.ListAppliancesInput = {}
@@ -1298,7 +1298,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDisks")
         )
         input_: capo_backup_external.types.list_disks_input.ListDisksInput = {
@@ -1383,7 +1383,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodes")
         )
         input_: capo_backup_external.types.list_nodes_input.ListNodesInput = {
@@ -1471,7 +1471,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceProviders")
         )
         input_: capo_backup_external.types.list_resource_providers_input.ListResourceProvidersInput = {}
@@ -1567,7 +1567,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTargets")
         )
         input_: capo_backup_external.types.list_resource_targets_input.ListResourceTargetsInput = {}
@@ -1653,7 +1653,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_backup_external.types.list_tags_input.ListTagsInput = {
@@ -1711,7 +1711,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAgentUpgradeSettings")
         )
         input_: capo_backup_external.types.put_agent_upgrade_settings_input.PutAgentUpgradeSettingsInput = {
@@ -1766,7 +1766,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceProviderAgentUpgrade")
         )
         input_: capo_backup_external.types.start_resource_provider_agent_upgrade_input.StartResourceProviderAgentUpgradeInput = {
@@ -1818,7 +1818,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceProviderMigration")
         )
         input_: capo_backup_external.types.start_resource_provider_migration_input.StartResourceProviderMigrationInput = {
@@ -1869,7 +1869,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceProviderSync")
         )
         input_: capo_backup_external.types.start_resource_provider_sync_input.StartResourceProviderSyncInput = {
@@ -1922,7 +1922,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_backup_external.types.tag_resource_input.TagResourceInput = {
@@ -1975,7 +1975,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_backup_external.types.untag_resource_input.UntagResourceInput = {
@@ -2042,7 +2042,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppliance")
         )
         input_: capo_backup_external.types.update_appliance_input.UpdateApplianceInput = {
@@ -2131,11 +2131,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.update_resource_provider_input
 
-            return capo_backup_external.types.update_resource_provider_input.redact_sensitive(
+            return capo_backup_external.types.update_resource_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateResourceProvider", redact_input=_redact_input),
         )
@@ -2217,11 +2217,11 @@ class BackupExternalClient:
         ) -> dict[str, Any]:
             import capo_backup_external.types.update_resource_target_input
 
-            return capo_backup_external.types.update_resource_target_input.redact_sensitive(
+            return capo_backup_external.types.update_resource_target_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateResourceTarget", redact_input=_redact_input),
         )
@@ -2280,7 +2280,7 @@ class BackupExternalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyNodes")
         )
         input_: capo_backup_external.types.verify_nodes_input.VerifyNodesInput = {

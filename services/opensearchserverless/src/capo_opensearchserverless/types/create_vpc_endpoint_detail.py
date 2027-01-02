@@ -24,7 +24,7 @@ class CreateVpcEndpointDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateVpcEndpointDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CreateVpcEndpointDetail:
     out: CreateVpcEndpointDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

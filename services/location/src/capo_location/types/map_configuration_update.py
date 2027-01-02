@@ -19,20 +19,20 @@ class MapConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapConfigurationUpdate) -> dict:
+def _serialize_json(value: MapConfigurationUpdate) -> dict:
     out: dict = {}
     if "political_view" in value:
         out["PoliticalView"] = value["political_view"]
     if "custom_layers" in value:
         import capo_location.types.custom_layer_list
 
-        out["CustomLayers"] = capo_location.types.custom_layer_list.serialize_json(
+        out["CustomLayers"] = capo_location.types.custom_layer_list._serialize_json(
             value["custom_layers"]
         )
     return out
 
 
-def redact_sensitive(value: MapConfigurationUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: MapConfigurationUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "political_view" in value:
         out["political_view"] = "*** Sensitive Data Redacted ***"

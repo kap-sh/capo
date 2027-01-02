@@ -37,13 +37,13 @@ class StartProspectingFromEngagementTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskResponse:
     out: StartProspectingFromEngagementTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifiers") is not None:
         import capo_partnercentral_selling.types.engagement_identifier_list
 
         out["identifiers"] = (
-            capo_partnercentral_selling.types.engagement_identifier_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_identifier_list._deserialize_aws_json_1_0(
                 data["Identifiers"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskRe
         import capo_partnercentral_selling.types.date_time
 
         out["start_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskRe
         import capo_partnercentral_selling.types.prospecting_task_status
 
         out["task_status"] = (
-            capo_partnercentral_selling.types.prospecting_task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_task_status._deserialize_aws_json_1_0(
                 data["TaskStatus"]
             )
         )

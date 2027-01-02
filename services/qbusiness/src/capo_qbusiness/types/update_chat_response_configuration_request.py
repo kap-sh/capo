@@ -28,14 +28,14 @@ class UpdateChatResponseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChatResponseConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateChatResponseConfigurationRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     import capo_qbusiness.types.response_configurations
 
     out["responseConfigurations"] = (
-        capo_qbusiness.types.response_configurations.serialize_json(
+        capo_qbusiness.types.response_configurations._serialize_json(
             value["response_configurations"]
         )
     )

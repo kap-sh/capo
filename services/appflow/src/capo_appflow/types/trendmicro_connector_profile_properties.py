@@ -8,11 +8,11 @@ class TrendmicroConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrendmicroConnectorProfileProperties) -> dict:
+def _serialize_json(value: TrendmicroConnectorProfileProperties) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> TrendmicroConnectorProfileProperties:
+def _deserialize_json(data: dict) -> TrendmicroConnectorProfileProperties:
     out: TrendmicroConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     return out

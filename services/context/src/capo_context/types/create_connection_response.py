@@ -57,7 +57,7 @@ class CreateConnectionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateConnectionResponse:
+def _deserialize_cbor(data: dict) -> CreateConnectionResponse:
     out: CreateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> CreateConnectionResponse:
     if data.get("dataSource") is not None:
         import capo_context.types.data_source_reference
 
-        out["data_source"] = capo_context.types.data_source_reference.deserialize_cbor(
+        out["data_source"] = capo_context.types.data_source_reference._deserialize_cbor(
             data["dataSource"]
         )
     else:
@@ -82,39 +82,39 @@ def deserialize_cbor(data: dict) -> CreateConnectionResponse:
     if data.get("scope") is not None:
         import capo_context.types.data_source_scope
 
-        out["scope"] = capo_context.types.data_source_scope.deserialize_cbor(
+        out["scope"] = capo_context.types.data_source_scope._deserialize_cbor(
             data["scope"]
         )
     if data.get("accessConfig") is not None:
         import capo_context.types.access_config
 
-        out["access_config"] = capo_context.types.access_config.deserialize_cbor(
+        out["access_config"] = capo_context.types.access_config._deserialize_cbor(
             data["accessConfig"]
         )
     if data.get("syncSchedule") is not None:
         import capo_context.types.sync_schedule
 
-        out["sync_schedule"] = capo_context.types.sync_schedule.deserialize_cbor(
+        out["sync_schedule"] = capo_context.types.sync_schedule._deserialize_cbor(
             data["syncSchedule"]
         )
     if data.get("ingestionConfig") is not None:
         import capo_context.types.ingestion_config
 
-        out["ingestion_config"] = capo_context.types.ingestion_config.deserialize_cbor(
+        out["ingestion_config"] = capo_context.types.ingestion_config._deserialize_cbor(
             data["ingestionConfig"]
         )
     if data.get("glueConnectionMappings") is not None:
         import capo_context.types.glue_connection_mapping_list
 
         out["glue_connection_mappings"] = (
-            capo_context.types.glue_connection_mapping_list.deserialize_cbor(
+            capo_context.types.glue_connection_mapping_list._deserialize_cbor(
                 data["glueConnectionMappings"]
             )
         )
     if data.get("status") is not None:
         import capo_context.types.connection_status
 
-        out["status"] = capo_context.types.connection_status.deserialize_cbor(
+        out["status"] = capo_context.types.connection_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -126,19 +126,19 @@ def deserialize_cbor(data: dict) -> CreateConnectionResponse:
     if data.get("failure") is not None:
         import capo_context.types.connection_failure
 
-        out["failure"] = capo_context.types.connection_failure.deserialize_cbor(
+        out["failure"] = capo_context.types.connection_failure._deserialize_cbor(
             data["failure"]
         )
     if data.get("subStatus") is not None:
         import capo_context.types.resource_sub_status
 
-        out["sub_status"] = capo_context.types.resource_sub_status.deserialize_cbor(
+        out["sub_status"] = capo_context.types.resource_sub_status._deserialize_cbor(
             data["subStatus"]
         )
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -148,7 +148,7 @@ def deserialize_cbor(data: dict) -> CreateConnectionResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:

@@ -11,21 +11,21 @@ ReplicationDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationDestinations) -> list:
+def _serialize_json(value: ReplicationDestinations) -> list:
     import capo_s3tables.types.replication_destination
 
     out: list = []
     for item in value:
-        out.append(capo_s3tables.types.replication_destination.serialize_json(item))
+        out.append(capo_s3tables.types.replication_destination._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ReplicationDestinations:
+def _deserialize_json(data: list) -> ReplicationDestinations:
     import capo_s3tables.types.replication_destination
 
     out: ReplicationDestinations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3tables.types.replication_destination.deserialize_json(item))
+        out.append(capo_s3tables.types.replication_destination._deserialize_json(item))
     return out

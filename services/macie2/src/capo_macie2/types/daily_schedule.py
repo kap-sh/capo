@@ -8,11 +8,11 @@ class DailySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DailySchedule) -> dict:
+def _serialize_json(value: DailySchedule) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> DailySchedule:
+def _deserialize_json(data: dict) -> DailySchedule:
     out: DailySchedule = {}  # type: ignore[typeddict-item]
     return out

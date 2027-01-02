@@ -10,6 +10,6 @@ class DeleteStackSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteStackSetOutput:
+def _deserialize_query(el: Element) -> DeleteStackSetOutput:
     out: DeleteStackSetOutput = {}  # type: ignore[typeddict-item]
     return out

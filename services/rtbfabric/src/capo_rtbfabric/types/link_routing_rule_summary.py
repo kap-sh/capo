@@ -34,7 +34,7 @@ class LinkRoutingRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
+def _deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     out: LinkRoutingRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     if data.get("conditions") is not None:
         import capo_rtbfabric.types.rule_condition
 
-        out["conditions"] = capo_rtbfabric.types.rule_condition.deserialize_json(
+        out["conditions"] = capo_rtbfabric.types.rule_condition._deserialize_json(
             data["conditions"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     if data.get("status") is not None:
         import capo_rtbfabric.types.rule_status
 
-        out["status"] = capo_rtbfabric.types.rule_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.rule_status._deserialize_json(
             data["status"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> LinkRoutingRuleSummary:
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     return out

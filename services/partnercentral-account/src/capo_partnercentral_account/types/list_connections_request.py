@@ -30,7 +30,7 @@ class ListConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "next_token" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
         import capo_partnercentral_account.types.participant_identifier_list
 
         out["OtherParticipantIdentifiers"] = (
-            capo_partnercentral_account.types.participant_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_identifier_list._serialize_aws_json_1_0(
                 value["other_participant_identifiers"]
             )
         )

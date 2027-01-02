@@ -19,6 +19,6 @@ class PutSnapshotBlockResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSnapshotBlockResponse:
+def _deserialize_json(data: dict) -> PutSnapshotBlockResponse:
     out: PutSnapshotBlockResponse = {}  # type: ignore[typeddict-item]
     return out

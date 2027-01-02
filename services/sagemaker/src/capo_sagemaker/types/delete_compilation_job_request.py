@@ -14,7 +14,7 @@ class DeleteCompilationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCompilationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCompilationJobRequest) -> dict:
     out: dict = {}
     if "compilation_job_name" in value:
         out["CompilationJobName"] = value["compilation_job_name"]

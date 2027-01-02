@@ -13,9 +13,9 @@ MskCompression: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MskCompression) -> str:
+def _serialize_cbor(value: MskCompression) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> MskCompression:
+def _deserialize_cbor(data: str) -> MskCompression:
     return cast(MskCompression, data)

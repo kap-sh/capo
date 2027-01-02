@@ -52,7 +52,7 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateInstanceSecondaryInterfaceSpecification:
     out: LaunchTemplateInstanceSecondaryInterfaceSpecification = {}  # type: ignore[typeddict-item]
@@ -69,7 +69,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.secondary_interface_private_ip_address_specification_list
 
         out["private_ip_addresses"] = (
-            capo_ec2.types.secondary_interface_private_ip_address_specification_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_private_ip_address_specification_list._deserialize_ec2_query(
                 child_private_ip_addresses
             )
         )
@@ -84,7 +84,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.secondary_interface_type
 
         out["interface_type"] = (
-            capo_ec2.types.secondary_interface_type.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_type._deserialize_ec2_query(
                 child_interface_type
             )
         )
@@ -96,7 +96,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.launch_template_secondary_interface_ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.launch_template_secondary_interface_ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_secondary_interface_ipv6_address_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.secondary_interface_vlan_mode
 
         out["vlan_mode"] = (
-            capo_ec2.types.secondary_interface_vlan_mode.deserialize_ec2_query(
+            capo_ec2.types.secondary_interface_vlan_mode._deserialize_ec2_query(
                 child_vlan_mode
             )
         )

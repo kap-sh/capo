@@ -19,12 +19,12 @@ class IdpSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpSettings) -> dict:
+def _serialize_json(value: IdpSettings) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_lakeformation.types.idp_scope_list
 
-        out["Scope"] = capo_lakeformation.types.idp_scope_list.serialize_json(
+        out["Scope"] = capo_lakeformation.types.idp_scope_list._serialize_json(
             value["scope"]
         )
     if "use_iam_role_grants" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: IdpSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdpSettings:
+def _deserialize_json(data: dict) -> IdpSettings:
     out: IdpSettings = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:
         import capo_lakeformation.types.idp_scope_list
 
-        out["scope"] = capo_lakeformation.types.idp_scope_list.deserialize_json(
+        out["scope"] = capo_lakeformation.types.idp_scope_list._deserialize_json(
             data["Scope"]
         )
     if data.get("UseIAMRoleGrants") is not None:

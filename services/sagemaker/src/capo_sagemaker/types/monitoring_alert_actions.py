@@ -16,13 +16,13 @@ class MonitoringAlertActions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoringAlertActions:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringAlertActions:
     out: MonitoringAlertActions = {}  # type: ignore[typeddict-item]
     if data.get("ModelDashboardIndicator") is not None:
         import capo_sagemaker.types.model_dashboard_indicator_action
 
         out["model_dashboard_indicator"] = (
-            capo_sagemaker.types.model_dashboard_indicator_action.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_dashboard_indicator_action._deserialize_aws_json_1_1(
                 data["ModelDashboardIndicator"]
             )
         )

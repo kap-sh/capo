@@ -17,18 +17,18 @@ class DateTimeParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeParameter) -> dict:
+def _serialize_json(value: DateTimeParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.sensitive_timestamp_list
 
-    out["Values"] = capo_quicksight.types.sensitive_timestamp_list.serialize_json(
+    out["Values"] = capo_quicksight.types.sensitive_timestamp_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeParameter:
+def _deserialize_json(data: dict) -> DateTimeParameter:
     out: DateTimeParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,20 +37,24 @@ def deserialize_json(data: dict) -> DateTimeParameter:
     if data.get("Values") is not None:
         import capo_quicksight.types.sensitive_timestamp_list
 
-        out["values"] = capo_quicksight.types.sensitive_timestamp_list.deserialize_json(
-            data["Values"]
+        out["values"] = (
+            capo_quicksight.types.sensitive_timestamp_list._deserialize_json(
+                data["Values"]
+            )
         )
     else:
         out["values"] = []
     return out
 
 
-def redact_sensitive(value: DateTimeParameter) -> dict[str, Any]:
+def _redact_sensitive(value: DateTimeParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_quicksight.types.sensitive_timestamp_list
 
-        out["values"] = capo_quicksight.types.sensitive_timestamp_list.redact_sensitive(
-            value["values"]
+        out["values"] = (
+            capo_quicksight.types.sensitive_timestamp_list._redact_sensitive(
+                value["values"]
+            )
         )
     return out

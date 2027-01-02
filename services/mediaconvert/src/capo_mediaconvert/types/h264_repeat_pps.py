@@ -10,9 +10,9 @@ H264RepeatPps: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264RepeatPps) -> str:
+def _serialize_json(value: H264RepeatPps) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264RepeatPps:
+def _deserialize_json(data: str) -> H264RepeatPps:
     return cast(H264RepeatPps, data)

@@ -17,12 +17,12 @@ class SetTerminationProtectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetTerminationProtectionInput) -> dict:
+def _serialize_aws_json_1_1(value: SetTerminationProtectionInput) -> dict:
     out: dict = {}
     if "job_flow_ids" in value:
         import capo_emr.types.xml_string_list
 
-        out["JobFlowIds"] = capo_emr.types.xml_string_list.serialize_aws_json_1_1(
+        out["JobFlowIds"] = capo_emr.types.xml_string_list._serialize_aws_json_1_1(
             value["job_flow_ids"]
         )
     if "termination_protected" in value:

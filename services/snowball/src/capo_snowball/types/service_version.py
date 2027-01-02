@@ -14,14 +14,14 @@ class ServiceVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceVersion) -> dict:
+def _serialize_aws_json_1_1(value: ServiceVersion) -> dict:
     out: dict = {}
     if "version" in value:
         out["Version"] = value["version"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceVersion:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceVersion:
     out: ServiceVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceVersion:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceVersion) -> dict:
+def _serialize_cbor(value: ServiceVersion) -> dict:
     out: dict = {}
     if "version" in value:
         out["Version"] = value["version"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ServiceVersion:
+def _deserialize_cbor(data: dict) -> ServiceVersion:
     out: ServiceVersion = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]

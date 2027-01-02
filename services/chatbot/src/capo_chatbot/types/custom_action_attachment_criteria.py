@@ -18,12 +18,12 @@ class CustomActionAttachmentCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionAttachmentCriteria) -> dict:
+def _serialize_json(value: CustomActionAttachmentCriteria) -> dict:
     out: dict = {}
     import capo_chatbot.types.custom_action_attachment_criteria_operator
 
     out["Operator"] = (
-        capo_chatbot.types.custom_action_attachment_criteria_operator.serialize_json(
+        capo_chatbot.types.custom_action_attachment_criteria_operator._serialize_json(
             value["operator"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: CustomActionAttachmentCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionAttachmentCriteria:
+def _deserialize_json(data: dict) -> CustomActionAttachmentCriteria:
     out: CustomActionAttachmentCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Operator") is not None:
         import capo_chatbot.types.custom_action_attachment_criteria_operator
 
         out["operator"] = (
-            capo_chatbot.types.custom_action_attachment_criteria_operator.deserialize_json(
+            capo_chatbot.types.custom_action_attachment_criteria_operator._deserialize_json(
                 data["Operator"]
             )
         )

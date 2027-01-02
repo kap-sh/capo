@@ -20,7 +20,7 @@ class UserContextDataType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserContextDataType) -> dict:
+def _serialize_aws_json_1_1(value: UserContextDataType) -> dict:
     out: dict = {}
     if "ip_address" in value:
         out["IpAddress"] = value["ip_address"]

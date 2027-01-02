@@ -21,7 +21,7 @@ class StorageLensCostAndUsageReportsPrefixLevel(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensCostAndUsageReportsPrefixLevel, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -31,12 +31,12 @@ def serialize_xml(
     if "selection_criteria" in value:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria
 
-        capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria.serialize_xml(
+        capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria._serialize_xml(
             value["selection_criteria"], el, "SelectionCriteria"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsPrefixLevel:
+def _deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsPrefixLevel:
     out: StorageLensCostAndUsageReportsPrefixLevel = {}  # type: ignore[typeddict-item]
     child_is_enabled = el.find("IsEnabled")
     if child_is_enabled is not None:
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsPrefixLevel:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria
 
         out["selection_criteria"] = (
-            capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria.deserialize_xml(
+            capo_s3_control.types.storage_lens_cost_and_usage_reports_selection_criteria._deserialize_xml(
                 child_selection_criteria
             )
         )

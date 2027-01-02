@@ -39,13 +39,13 @@ class ExecutionEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
     out: ExecutionEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["timestamp"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
         import capo_arc_region_switch.types.execution_event_type
 
         out["type"] = (
-            capo_arc_region_switch.types.execution_event_type.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_event_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
         import capo_arc_region_switch.types.execution_block_type
 
         out["execution_block_type"] = (
-            capo_arc_region_switch.types.execution_block_type.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_block_type._deserialize_aws_json_1_0(
                 data["executionBlockType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
         import capo_arc_region_switch.types.resources
 
         out["resources"] = (
-            capo_arc_region_switch.types.resources.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.resources._deserialize_aws_json_1_0(
                 data["resources"]
             )
         )
@@ -89,13 +89,13 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExecutionEvent:
+def _deserialize_cbor(data: dict) -> ExecutionEvent:
     out: ExecutionEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["timestamp"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> ExecutionEvent:
         import capo_arc_region_switch.types.execution_event_type
 
         out["type"] = (
-            capo_arc_region_switch.types.execution_event_type.deserialize_cbor(
+            capo_arc_region_switch.types.execution_event_type._deserialize_cbor(
                 data["type"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_cbor(data: dict) -> ExecutionEvent:
         import capo_arc_region_switch.types.execution_block_type
 
         out["execution_block_type"] = (
-            capo_arc_region_switch.types.execution_block_type.deserialize_cbor(
+            capo_arc_region_switch.types.execution_block_type._deserialize_cbor(
                 data["executionBlockType"]
             )
         )
     if data.get("resources") is not None:
         import capo_arc_region_switch.types.resources
 
-        out["resources"] = capo_arc_region_switch.types.resources.deserialize_cbor(
+        out["resources"] = capo_arc_region_switch.types.resources._deserialize_cbor(
             data["resources"]
         )
     if data.get("error") is not None:

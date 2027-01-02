@@ -11,18 +11,18 @@ DifferentialPrivacyColumnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyColumnList) -> list:
+def _serialize_json(value: DifferentialPrivacyColumnList) -> list:
     import capo_cleanrooms.types.differential_privacy_column
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanrooms.types.differential_privacy_column.serialize_json(item)
+            capo_cleanrooms.types.differential_privacy_column._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DifferentialPrivacyColumnList:
+def _deserialize_json(data: list) -> DifferentialPrivacyColumnList:
     import capo_cleanrooms.types.differential_privacy_column
 
     out: DifferentialPrivacyColumnList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DifferentialPrivacyColumnList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.differential_privacy_column.deserialize_json(item)
+            capo_cleanrooms.types.differential_privacy_column._deserialize_json(item)
         )
     return out

@@ -18,13 +18,13 @@ class ListAssetInstancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetInstancesOutput:
+def _deserialize_json(data: dict) -> ListAssetInstancesOutput:
     out: ListAssetInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("AssetInstances") is not None:
         import capo_outposts.types.asset_instance_list
 
         out["asset_instances"] = (
-            capo_outposts.types.asset_instance_list.deserialize_json(
+            capo_outposts.types.asset_instance_list._deserialize_json(
                 data["AssetInstances"]
             )
         )

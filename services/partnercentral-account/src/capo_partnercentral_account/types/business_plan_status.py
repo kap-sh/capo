@@ -12,9 +12,9 @@ BusinessPlanStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanStatus) -> str:
+def _serialize_aws_json_1_0(value: BusinessPlanStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BusinessPlanStatus:
+def _deserialize_aws_json_1_0(data: str) -> BusinessPlanStatus:
     return cast(BusinessPlanStatus, data)

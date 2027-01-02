@@ -11,9 +11,9 @@ AgentSpaceRelationshipType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpaceRelationshipType) -> str:
+def _serialize_json(value: AgentSpaceRelationshipType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentSpaceRelationshipType:
+def _deserialize_json(data: str) -> AgentSpaceRelationshipType:
     return cast(AgentSpaceRelationshipType, data)

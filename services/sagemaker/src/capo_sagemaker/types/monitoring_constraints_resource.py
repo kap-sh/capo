@@ -14,14 +14,14 @@ class MonitoringConstraintsResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringConstraintsResource) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringConstraintsResource) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringConstraintsResource:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringConstraintsResource:
     out: MonitoringConstraintsResource = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

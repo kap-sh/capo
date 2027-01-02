@@ -11,7 +11,7 @@ KinesisDataStreamDestinations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> KinesisDataStreamDestinations:
+def _deserialize_aws_json_1_0(data: list) -> KinesisDataStreamDestinations:
     import capo_dynamodb.types.kinesis_data_stream_destination
 
     out: KinesisDataStreamDestinations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> KinesisDataStreamDestinations:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.kinesis_data_stream_destination.deserialize_aws_json_1_0(
+            capo_dynamodb.types.kinesis_data_stream_destination._deserialize_aws_json_1_0(
                 item
             )
         )

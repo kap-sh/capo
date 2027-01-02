@@ -17,14 +17,14 @@ class SupplementaryFeature(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupplementaryFeature) -> dict:
+def _serialize_aws_json_1_1(value: SupplementaryFeature) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SupplementaryFeature:
+def _deserialize_aws_json_1_1(data: dict) -> SupplementaryFeature:
     out: SupplementaryFeature = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

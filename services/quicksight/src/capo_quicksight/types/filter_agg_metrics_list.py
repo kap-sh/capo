@@ -11,21 +11,21 @@ FilterAggMetricsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterAggMetricsList) -> list:
+def _serialize_json(value: FilterAggMetricsList) -> list:
     import capo_quicksight.types.filter_agg_metrics
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.filter_agg_metrics.serialize_json(item))
+        out.append(capo_quicksight.types.filter_agg_metrics._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FilterAggMetricsList:
+def _deserialize_json(data: list) -> FilterAggMetricsList:
     import capo_quicksight.types.filter_agg_metrics
 
     out: FilterAggMetricsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.filter_agg_metrics.deserialize_json(item))
+        out.append(capo_quicksight.types.filter_agg_metrics._deserialize_json(item))
     return out

@@ -40,7 +40,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetSendStatisticsResult")
     out: capo_ses.types.get_send_statistics_response.GetSendStatisticsResponse = (
-        capo_ses.types.get_send_statistics_response.deserialize_query(
+        capo_ses.types.get_send_statistics_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetSendStatisticsResult")
     out: capo_ses.types.get_send_statistics_response.GetSendStatisticsResponse = (
-        capo_ses.types.get_send_statistics_response.deserialize_query(
+        capo_ses.types.get_send_statistics_response._deserialize_query(
             result if result is not None else root
         )
     )

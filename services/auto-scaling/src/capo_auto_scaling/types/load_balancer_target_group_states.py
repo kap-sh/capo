@@ -13,26 +13,26 @@ LoadBalancerTargetGroupStates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerTargetGroupStates:
+def _deserialize_query(el: Element) -> LoadBalancerTargetGroupStates:
     import capo_auto_scaling.types.load_balancer_target_group_state
 
     out: LoadBalancerTargetGroupStates = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.load_balancer_target_group_state.deserialize_query(
+            capo_auto_scaling.types.load_balancer_target_group_state._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LoadBalancerTargetGroupStates:
+def _deserialize_query_flat(parent: Element, tag: str) -> LoadBalancerTargetGroupStates:
     import capo_auto_scaling.types.load_balancer_target_group_state
 
     out: LoadBalancerTargetGroupStates = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.load_balancer_target_group_state.deserialize_query(
+            capo_auto_scaling.types.load_balancer_target_group_state._deserialize_query(
                 child
             )
         )

@@ -20,7 +20,7 @@ class CreateCurationPolicyVersionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCurationPolicyVersionRequest) -> dict:
+def _serialize_cbor(value: CreateCurationPolicyVersionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

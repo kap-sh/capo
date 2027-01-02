@@ -29,21 +29,21 @@ class AlarmMuteRuleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AlarmMuteRuleSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AlarmMuteRuleSummary:
     out: AlarmMuteRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("AlarmMuteRuleArn") is not None:
         out["alarm_mute_rule_arn"] = data["AlarmMuteRuleArn"]
     if data.get("ExpireDate") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["expire_date"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["ExpireDate"]
         )
     if data.get("Status") is not None:
         import capo_cloudwatch.types.alarm_mute_rule_status
 
         out["status"] = (
-            capo_cloudwatch.types.alarm_mute_rule_status.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_mute_rule_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmMuteRuleSummary:
         import capo_cloudwatch.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmMuteRuleSummary:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AlarmMuteRuleSummary:
+def _deserialize_query(el: Element) -> AlarmMuteRuleSummary:
     out: AlarmMuteRuleSummary = {}  # type: ignore[typeddict-item]
     child_alarm_mute_rule_arn = el.find("AlarmMuteRuleArn")
     if child_alarm_mute_rule_arn is not None:
@@ -70,14 +70,14 @@ def deserialize_query(el: Element) -> AlarmMuteRuleSummary:
     if child_expire_date is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["expire_date"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_expire_date
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudwatch.types.alarm_mute_rule_status
 
-        out["status"] = capo_cloudwatch.types.alarm_mute_rule_status.deserialize_query(
+        out["status"] = capo_cloudwatch.types.alarm_mute_rule_status._deserialize_query(
             child_status
         )
     child_mute_type = el.find("MuteType")
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> AlarmMuteRuleSummary:
         import capo_cloudwatch.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_last_updated_timestamp
             )
         )
@@ -96,20 +96,20 @@ def deserialize_query(el: Element) -> AlarmMuteRuleSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AlarmMuteRuleSummary:
+def _deserialize_cbor(data: dict) -> AlarmMuteRuleSummary:
     out: AlarmMuteRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("AlarmMuteRuleArn") is not None:
         out["alarm_mute_rule_arn"] = data["AlarmMuteRuleArn"]
     if data.get("ExpireDate") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["expire_date"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["ExpireDate"]
         )
     if data.get("Status") is not None:
         import capo_cloudwatch.types.alarm_mute_rule_status
 
-        out["status"] = capo_cloudwatch.types.alarm_mute_rule_status.deserialize_cbor(
+        out["status"] = capo_cloudwatch.types.alarm_mute_rule_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("MuteType") is not None:
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> AlarmMuteRuleSummary:
         import capo_cloudwatch.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["LastUpdatedTimestamp"]
             )
         )

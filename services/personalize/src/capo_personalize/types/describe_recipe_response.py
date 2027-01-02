@@ -14,12 +14,12 @@ class DescribeRecipeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRecipeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRecipeResponse:
     out: DescribeRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("recipe") is not None:
         import capo_personalize.types.recipe
 
-        out["recipe"] = capo_personalize.types.recipe.deserialize_aws_json_1_1(
+        out["recipe"] = capo_personalize.types.recipe._deserialize_aws_json_1_1(
             data["recipe"]
         )
     return out

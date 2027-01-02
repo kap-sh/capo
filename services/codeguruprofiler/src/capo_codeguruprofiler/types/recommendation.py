@@ -28,7 +28,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recommendation:
+def _deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("allMatchesCount") is not None:
         out["all_matches_count"] = data["allMatchesCount"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> Recommendation:
     if data.get("pattern") is not None:
         import capo_codeguruprofiler.types.pattern
 
-        out["pattern"] = capo_codeguruprofiler.types.pattern.deserialize_json(
+        out["pattern"] = capo_codeguruprofiler.types.pattern._deserialize_json(
             data["pattern"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Recommendation:
     if data.get("topMatches") is not None:
         import capo_codeguruprofiler.types.matches
 
-        out["top_matches"] = capo_codeguruprofiler.types.matches.deserialize_json(
+        out["top_matches"] = capo_codeguruprofiler.types.matches._deserialize_json(
             data["topMatches"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Recommendation:
     if data.get("startTime") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["start_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["start_time"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Recommendation:
     if data.get("endTime") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["end_time"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["end_time"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["endTime"]
         )
     else:

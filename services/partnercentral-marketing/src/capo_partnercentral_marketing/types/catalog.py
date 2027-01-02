@@ -10,5 +10,5 @@ Catalog: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Catalog) -> str:
+def _serialize_cbor(value: Catalog) -> str:
     return value

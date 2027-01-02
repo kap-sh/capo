@@ -11,9 +11,9 @@ AuthorizedSessionTagValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizedSessionTagValueList) -> list:
+def _serialize_json(value: AuthorizedSessionTagValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AuthorizedSessionTagValueList:
+def _deserialize_json(data: list) -> AuthorizedSessionTagValueList:
     return [item for item in data if item is not None]

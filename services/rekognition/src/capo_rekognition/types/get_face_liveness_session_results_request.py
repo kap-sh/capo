@@ -14,7 +14,7 @@ class GetFaceLivenessSessionResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFaceLivenessSessionResultsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFaceLivenessSessionResultsRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     return out

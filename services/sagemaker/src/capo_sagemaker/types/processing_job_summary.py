@@ -39,7 +39,7 @@ class ProcessingJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
     out: ProcessingJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProcessingJobName") is not None:
         out["processing_job_name"] = data["ProcessingJobName"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ProcessingEndTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["processing_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ProcessingEndTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
         import capo_sagemaker.types.processing_job_status
 
         out["processing_job_status"] = (
-            capo_sagemaker.types.processing_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_job_status._deserialize_aws_json_1_1(
                 data["ProcessingJobStatus"]
             )
         )

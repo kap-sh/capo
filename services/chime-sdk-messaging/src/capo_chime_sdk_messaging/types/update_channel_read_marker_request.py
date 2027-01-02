@@ -16,6 +16,6 @@ class UpdateChannelReadMarkerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelReadMarkerRequest) -> dict:
+def _serialize_json(value: UpdateChannelReadMarkerRequest) -> dict:
     out: dict = {}
     return out

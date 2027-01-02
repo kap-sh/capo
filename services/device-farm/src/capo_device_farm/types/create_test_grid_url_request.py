@@ -17,7 +17,7 @@ class CreateTestGridUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTestGridUrlRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTestGridUrlRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     out["expiresInSeconds"] = value["expires_in_seconds"]

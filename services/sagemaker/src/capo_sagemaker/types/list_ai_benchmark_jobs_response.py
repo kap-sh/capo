@@ -19,13 +19,13 @@ class ListAIBenchmarkJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAIBenchmarkJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAIBenchmarkJobsResponse:
     out: ListAIBenchmarkJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobs") is not None:
         import capo_sagemaker.types.ai_benchmark_job_summary_list
 
         out["ai_benchmark_jobs"] = (
-            capo_sagemaker.types.ai_benchmark_job_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_job_summary_list._deserialize_aws_json_1_1(
                 data["AIBenchmarkJobs"]
             )
         )

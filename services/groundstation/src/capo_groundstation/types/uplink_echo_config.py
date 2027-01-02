@@ -16,14 +16,14 @@ class UplinkEchoConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UplinkEchoConfig) -> dict:
+def _serialize_json(value: UplinkEchoConfig) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     out["antennaUplinkConfigArn"] = value["antenna_uplink_config_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> UplinkEchoConfig:
+def _deserialize_json(data: dict) -> UplinkEchoConfig:
     out: UplinkEchoConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

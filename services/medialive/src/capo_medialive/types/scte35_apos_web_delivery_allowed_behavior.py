@@ -10,9 +10,9 @@ Scte35AposWebDeliveryAllowedBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35AposWebDeliveryAllowedBehavior) -> str:
+def _serialize_json(value: Scte35AposWebDeliveryAllowedBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35AposWebDeliveryAllowedBehavior:
+def _deserialize_json(data: str) -> Scte35AposWebDeliveryAllowedBehavior:
     return cast(Scte35AposWebDeliveryAllowedBehavior, data)

@@ -15,7 +15,7 @@ class DataEncryptionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataEncryptionMetadata) -> dict:
+def _serialize_json(value: DataEncryptionMetadata) -> dict:
     out: dict = {}
     out["allowCleartext"] = value["allow_cleartext"]
     out["allowDuplicates"] = value["allow_duplicates"]
@@ -26,7 +26,7 @@ def serialize_json(value: DataEncryptionMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataEncryptionMetadata:
+def _deserialize_json(data: dict) -> DataEncryptionMetadata:
     out: DataEncryptionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("allowCleartext") is not None:
         out["allow_cleartext"] = data["allowCleartext"]

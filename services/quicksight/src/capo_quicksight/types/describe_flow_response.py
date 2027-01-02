@@ -21,12 +21,12 @@ class DescribeFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFlowResponse:
+def _deserialize_json(data: dict) -> DescribeFlowResponse:
     out: DescribeFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("Flow") is not None:
         import capo_quicksight.types.flow_detail
 
-        out["flow"] = capo_quicksight.types.flow_detail.deserialize_json(data["Flow"])
+        out["flow"] = capo_quicksight.types.flow_detail._deserialize_json(data["Flow"])
     else:
         raise DeserializationError("DescribeFlowResponse.flow required")
     if data.get("RequestId") is not None:
@@ -34,10 +34,10 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
     return out
 
 
-def redact_sensitive(value: DescribeFlowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFlowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow" in value:
         import capo_quicksight.types.flow_detail
 
-        out["flow"] = capo_quicksight.types.flow_detail.redact_sensitive(value["flow"])
+        out["flow"] = capo_quicksight.types.flow_detail._redact_sensitive(value["flow"])
     return out

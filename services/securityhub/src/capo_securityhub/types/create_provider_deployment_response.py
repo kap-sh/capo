@@ -91,7 +91,7 @@ class CreateProviderDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
+def _deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
     out: CreateProviderDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.deployment_targets
 
         out["deployment_targets"] = (
-            capo_securityhub.types.deployment_targets.deserialize_json(
+            capo_securityhub.types.deployment_targets._deserialize_json(
                 data["DeploymentTargets"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.auto_deployment_region_list
 
         out["target_regions"] = (
-            capo_securityhub.types.auto_deployment_region_list.deserialize_json(
+            capo_securityhub.types.auto_deployment_region_list._deserialize_json(
                 data["TargetRegions"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.deployment_parameter_list
 
         out["deployment_parameters"] = (
-            capo_securityhub.types.deployment_parameter_list.deserialize_json(
+            capo_securityhub.types.deployment_parameter_list._deserialize_json(
                 data["DeploymentParameters"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.auto_deployment_mode
 
         out["auto_deployment_mode"] = (
-            capo_securityhub.types.auto_deployment_mode.deserialize_json(
+            capo_securityhub.types.auto_deployment_mode._deserialize_json(
                 data["AutoDeploymentMode"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.cross_account_role_arn_list
 
         out["cross_account_role_arns"] = (
-            capo_securityhub.types.cross_account_role_arn_list.deserialize_json(
+            capo_securityhub.types.cross_account_role_arn_list._deserialize_json(
                 data["CrossAccountRoleArns"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
         import capo_securityhub.types.deployment_status
 
         out["deployment_status"] = (
-            capo_securityhub.types.deployment_status.deserialize_json(
+            capo_securityhub.types.deployment_status._deserialize_json(
                 data["DeploymentStatus"]
             )
         )
@@ -164,19 +164,19 @@ def deserialize_json(data: dict) -> CreateProviderDeploymentResponse:
     if data.get("StartedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["started_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["started_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

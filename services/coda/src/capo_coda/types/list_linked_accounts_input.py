@@ -19,7 +19,7 @@ class ListLinkedAccountsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListLinkedAccountsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListLinkedAccountsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: ListLinkedAccountsInput) -> dict:
     if "display_name" in value:
         import capo_coda.types.string_filter_list
 
-        out["DisplayName"] = capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+        out["DisplayName"] = capo_coda.types.string_filter_list._serialize_aws_json_1_0(
             value["display_name"]
         )
     return out

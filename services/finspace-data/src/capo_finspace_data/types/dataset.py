@@ -44,7 +44,7 @@ class Dataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Dataset:
+def _deserialize_json(data: dict) -> Dataset:
     out: Dataset = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Dataset:
     if data.get("kind") is not None:
         import capo_finspace_data.types.dataset_kind
 
-        out["kind"] = capo_finspace_data.types.dataset_kind.deserialize_json(
+        out["kind"] = capo_finspace_data.types.dataset_kind._deserialize_json(
             data["kind"]
         )
     if data.get("datasetDescription") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Dataset:
         import capo_finspace_data.types.dataset_owner_info
 
         out["owner_info"] = (
-            capo_finspace_data.types.dataset_owner_info.deserialize_json(
+            capo_finspace_data.types.dataset_owner_info._deserialize_json(
                 data["ownerInfo"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Dataset:
         import capo_finspace_data.types.schema_union
 
         out["schema_definition"] = (
-            capo_finspace_data.types.schema_union.deserialize_json(
+            capo_finspace_data.types.schema_union._deserialize_json(
                 data["schemaDefinition"]
             )
         )
@@ -89,13 +89,13 @@ def deserialize_json(data: dict) -> Dataset:
     return out
 
 
-def redact_sensitive(value: Dataset) -> dict[str, Any]:
+def _redact_sensitive(value: Dataset) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_info" in value:
         import capo_finspace_data.types.dataset_owner_info
 
         out["owner_info"] = (
-            capo_finspace_data.types.dataset_owner_info.redact_sensitive(
+            capo_finspace_data.types.dataset_owner_info._redact_sensitive(
                 value["owner_info"]
             )
         )

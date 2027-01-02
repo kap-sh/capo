@@ -54,7 +54,7 @@ class CodeReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReviewSummary:
+def _deserialize_json(data: dict) -> CodeReviewSummary:
     out: CodeReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -68,21 +68,21 @@ def deserialize_json(data: dict) -> CodeReviewSummary:
         import capo_codeguru_reviewer.types.provider_type
 
         out["provider_type"] = (
-            capo_codeguru_reviewer.types.provider_type.deserialize_json(
+            capo_codeguru_reviewer.types.provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
     if data.get("State") is not None:
         import capo_codeguru_reviewer.types.job_state
 
-        out["state"] = capo_codeguru_reviewer.types.job_state.deserialize_json(
+        out["state"] = capo_codeguru_reviewer.types.job_state._deserialize_json(
             data["State"]
         )
     if data.get("CreatedTimeStamp") is not None:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["created_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["CreatedTimeStamp"]
             )
         )
@@ -90,21 +90,21 @@ def deserialize_json(data: dict) -> CodeReviewSummary:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["last_updated_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["LastUpdatedTimeStamp"]
             )
         )
     if data.get("Type") is not None:
         import capo_codeguru_reviewer.types.type
 
-        out["type"] = capo_codeguru_reviewer.types.type.deserialize_json(data["Type"])
+        out["type"] = capo_codeguru_reviewer.types.type._deserialize_json(data["Type"])
     if data.get("PullRequestId") is not None:
         out["pull_request_id"] = data["PullRequestId"]
     if data.get("MetricsSummary") is not None:
         import capo_codeguru_reviewer.types.metrics_summary
 
         out["metrics_summary"] = (
-            capo_codeguru_reviewer.types.metrics_summary.deserialize_json(
+            capo_codeguru_reviewer.types.metrics_summary._deserialize_json(
                 data["MetricsSummary"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> CodeReviewSummary:
         import capo_codeguru_reviewer.types.source_code_type
 
         out["source_code_type"] = (
-            capo_codeguru_reviewer.types.source_code_type.deserialize_json(
+            capo_codeguru_reviewer.types.source_code_type._deserialize_json(
                 data["SourceCodeType"]
             )
         )

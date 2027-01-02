@@ -56,13 +56,13 @@ class CreateLocationAzureBlobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
     out: dict = {}
     out["ContainerUrl"] = value["container_url"]
     import capo_datasync.types.azure_blob_authentication_type
 
     out["AuthenticationType"] = (
-        capo_datasync.types.azure_blob_authentication_type.serialize_aws_json_1_1(
+        capo_datasync.types.azure_blob_authentication_type._serialize_aws_json_1_1(
             value["authentication_type"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
         import capo_datasync.types.azure_blob_sas_configuration
 
         out["SasConfiguration"] = (
-            capo_datasync.types.azure_blob_sas_configuration.serialize_aws_json_1_1(
+            capo_datasync.types.azure_blob_sas_configuration._serialize_aws_json_1_1(
                 value["sas_configuration"]
             )
         )
@@ -78,21 +78,21 @@ def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
         import capo_datasync.types.azure_federated_identity_config
 
         out["FederatedIdentity"] = (
-            capo_datasync.types.azure_federated_identity_config.serialize_aws_json_1_1(
+            capo_datasync.types.azure_federated_identity_config._serialize_aws_json_1_1(
                 value["federated_identity"]
             )
         )
     if "blob_type" in value:
         import capo_datasync.types.azure_blob_type
 
-        out["BlobType"] = capo_datasync.types.azure_blob_type.serialize_aws_json_1_1(
+        out["BlobType"] = capo_datasync.types.azure_blob_type._serialize_aws_json_1_1(
             value["blob_type"]
         )
     if "access_tier" in value:
         import capo_datasync.types.azure_access_tier
 
         out["AccessTier"] = (
-            capo_datasync.types.azure_access_tier.serialize_aws_json_1_1(
+            capo_datasync.types.azure_access_tier._serialize_aws_json_1_1(
                 value["access_tier"]
             )
         )
@@ -101,20 +101,20 @@ def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_aws_json_1_1(
             value["agent_arns"]
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
@@ -130,13 +130,13 @@ def serialize_aws_json_1_1(value: CreateLocationAzureBlobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationAzureBlobRequest) -> dict:
+def _serialize_cbor(value: CreateLocationAzureBlobRequest) -> dict:
     out: dict = {}
     out["ContainerUrl"] = value["container_url"]
     import capo_datasync.types.azure_blob_authentication_type
 
     out["AuthenticationType"] = (
-        capo_datasync.types.azure_blob_authentication_type.serialize_cbor(
+        capo_datasync.types.azure_blob_authentication_type._serialize_cbor(
             value["authentication_type"]
         )
     )
@@ -144,7 +144,7 @@ def serialize_cbor(value: CreateLocationAzureBlobRequest) -> dict:
         import capo_datasync.types.azure_blob_sas_configuration
 
         out["SasConfiguration"] = (
-            capo_datasync.types.azure_blob_sas_configuration.serialize_cbor(
+            capo_datasync.types.azure_blob_sas_configuration._serialize_cbor(
                 value["sas_configuration"]
             )
         )
@@ -152,20 +152,20 @@ def serialize_cbor(value: CreateLocationAzureBlobRequest) -> dict:
         import capo_datasync.types.azure_federated_identity_config
 
         out["FederatedIdentity"] = (
-            capo_datasync.types.azure_federated_identity_config.serialize_cbor(
+            capo_datasync.types.azure_federated_identity_config._serialize_cbor(
                 value["federated_identity"]
             )
         )
     if "blob_type" in value:
         import capo_datasync.types.azure_blob_type
 
-        out["BlobType"] = capo_datasync.types.azure_blob_type.serialize_cbor(
+        out["BlobType"] = capo_datasync.types.azure_blob_type._serialize_cbor(
             value["blob_type"]
         )
     if "access_tier" in value:
         import capo_datasync.types.azure_access_tier
 
-        out["AccessTier"] = capo_datasync.types.azure_access_tier.serialize_cbor(
+        out["AccessTier"] = capo_datasync.types.azure_access_tier._serialize_cbor(
             value["access_tier"]
         )
     if "subdirectory" in value:
@@ -173,37 +173,37 @@ def serialize_cbor(value: CreateLocationAzureBlobRequest) -> dict:
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_cbor(
             value["agent_arns"]
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateLocationAzureBlobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLocationAzureBlobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sas_configuration" in value:
         import capo_datasync.types.azure_blob_sas_configuration
 
         out["sas_configuration"] = (
-            capo_datasync.types.azure_blob_sas_configuration.redact_sensitive(
+            capo_datasync.types.azure_blob_sas_configuration._redact_sensitive(
                 value["sas_configuration"]
             )
         )

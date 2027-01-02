@@ -27,7 +27,7 @@ class CreateCodeFindingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCodeFindingOutput:
+def _deserialize_json(data: dict) -> CreateCodeFindingOutput:
     out: CreateCodeFindingOutput = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CreateCodeFindingOutput:
     if data.get("status") is not None:
         import capo_continuum.types.finding_status
 
-        out["status"] = capo_continuum.types.finding_status.deserialize_json(
+        out["status"] = capo_continuum.types.finding_status._deserialize_json(
             data["status"]
         )
     else:

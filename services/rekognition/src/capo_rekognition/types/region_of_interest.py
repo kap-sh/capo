@@ -17,37 +17,39 @@ class RegionOfInterest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionOfInterest) -> dict:
+def _serialize_aws_json_1_1(value: RegionOfInterest) -> dict:
     out: dict = {}
     if "bounding_box" in value:
         import capo_rekognition.types.bounding_box
 
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
+        out["BoundingBox"] = (
+            capo_rekognition.types.bounding_box._serialize_aws_json_1_1(
+                value["bounding_box"]
+            )
         )
     if "polygon" in value:
         import capo_rekognition.types.polygon
 
-        out["Polygon"] = capo_rekognition.types.polygon.serialize_aws_json_1_1(
+        out["Polygon"] = capo_rekognition.types.polygon._serialize_aws_json_1_1(
             value["polygon"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegionOfInterest:
+def _deserialize_aws_json_1_1(data: dict) -> RegionOfInterest:
     out: RegionOfInterest = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_rekognition.types.bounding_box
 
         out["bounding_box"] = (
-            capo_rekognition.types.bounding_box.deserialize_aws_json_1_1(
+            capo_rekognition.types.bounding_box._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
     if data.get("Polygon") is not None:
         import capo_rekognition.types.polygon
 
-        out["polygon"] = capo_rekognition.types.polygon.deserialize_aws_json_1_1(
+        out["polygon"] = capo_rekognition.types.polygon._deserialize_aws_json_1_1(
             data["Polygon"]
         )
     return out

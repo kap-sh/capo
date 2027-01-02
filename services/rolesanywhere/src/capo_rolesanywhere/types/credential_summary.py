@@ -24,7 +24,7 @@ class CredentialSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CredentialSummary:
+def _deserialize_json(data: dict) -> CredentialSummary:
     out: CredentialSummary = {}  # type: ignore[typeddict-item]
     if data.get("seenAt") is not None:
         import datetime

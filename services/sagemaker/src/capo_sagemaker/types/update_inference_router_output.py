@@ -16,7 +16,7 @@ class UpdateInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateInferenceRouterOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateInferenceRouterOutput:
     out: UpdateInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceRouterArn") is not None:
         out["inference_router_arn"] = data["InferenceRouterArn"]

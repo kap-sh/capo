@@ -11,9 +11,9 @@ PurchaseOption: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PurchaseOption) -> str:
+def _serialize_aws_json_1_0(value: PurchaseOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> PurchaseOption:
+def _deserialize_aws_json_1_0(data: str) -> PurchaseOption:
     return cast(PurchaseOption, data)

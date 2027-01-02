@@ -14,12 +14,14 @@ class GetServiceQuotaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetServiceQuotaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetServiceQuotaResponse:
     out: GetServiceQuotaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Quota") is not None:
         import capo_service_quotas.types.service_quota
 
-        out["quota"] = capo_service_quotas.types.service_quota.deserialize_aws_json_1_1(
-            data["Quota"]
+        out["quota"] = (
+            capo_service_quotas.types.service_quota._deserialize_aws_json_1_1(
+                data["Quota"]
+            )
         )
     return out

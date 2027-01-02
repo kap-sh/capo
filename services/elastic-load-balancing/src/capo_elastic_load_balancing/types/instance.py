@@ -16,13 +16,15 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Instance, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(
+    value: Instance, pairs: list[tuple[str, str]], prefix: str
+) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "instance_id" in value:
         pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
 
 
-def deserialize_query(el: Element) -> Instance:
+def _deserialize_query(el: Element) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")
     if child_instance_id is not None:

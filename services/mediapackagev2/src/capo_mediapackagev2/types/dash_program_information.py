@@ -17,7 +17,7 @@ class DashProgramInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashProgramInformation) -> dict:
+def _serialize_json(value: DashProgramInformation) -> dict:
     out: dict = {}
     if "title" in value:
         out["Title"] = value["title"]
@@ -32,7 +32,7 @@ def serialize_json(value: DashProgramInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashProgramInformation:
+def _deserialize_json(data: dict) -> DashProgramInformation:
     out: DashProgramInformation = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]

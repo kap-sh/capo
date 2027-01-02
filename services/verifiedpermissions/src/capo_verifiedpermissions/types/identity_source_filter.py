@@ -16,14 +16,14 @@ class IdentitySourceFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentitySourceFilter) -> dict:
+def _serialize_aws_json_1_0(value: IdentitySourceFilter) -> dict:
     out: dict = {}
     if "principal_entity_type" in value:
         out["principalEntityType"] = value["principal_entity_type"]
     return out
 
 
-def redact_sensitive(value: IdentitySourceFilter) -> dict[str, Any]:
+def _redact_sensitive(value: IdentitySourceFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal_entity_type" in value:
         out["principal_entity_type"] = "*** Sensitive Data Redacted ***"

@@ -25,7 +25,7 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Credentials:
+def _deserialize_query(el: Element) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     child_access_key_id = el.find("AccessKeyId")
     if child_access_key_id is not None:
@@ -46,7 +46,9 @@ def deserialize_query(el: Element) -> Credentials:
     if child_expiration is not None:
         import capo_sts.types.date_type
 
-        out["expiration"] = capo_sts.types.date_type.deserialize_query(child_expiration)
+        out["expiration"] = capo_sts.types.date_type._deserialize_query(
+            child_expiration
+        )
     else:
         import datetime
 
@@ -54,7 +56,7 @@ def deserialize_query(el: Element) -> Credentials:
     return out
 
 
-def redact_sensitive(value: Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_access_key" in value:
         out["secret_access_key"] = "*** Sensitive Data Redacted ***"

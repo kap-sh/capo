@@ -21,7 +21,7 @@ class SubnetAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetAssociation:
+def _deserialize_ec2_query(el: Element) -> SubnetAssociation:
     out: SubnetAssociation = {}  # type: ignore[typeddict-item]
     child_subnet_id = el.find("subnetId")
     if child_subnet_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> SubnetAssociation:
         import capo_ec2.types.transit_gateway_mulitcast_domain_association_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_mulitcast_domain_association_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_mulitcast_domain_association_state._deserialize_ec2_query(
                 child_state
             )
         )

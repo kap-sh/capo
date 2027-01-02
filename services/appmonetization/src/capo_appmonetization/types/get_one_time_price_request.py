@@ -20,6 +20,6 @@ class GetOneTimePriceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOneTimePriceRequest) -> dict:
+def _serialize_json(value: GetOneTimePriceRequest) -> dict:
     out: dict = {}
     return out

@@ -24,13 +24,13 @@ class ListOAuthClientApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOAuthClientApplicationsResponse:
+def _deserialize_json(data: dict) -> ListOAuthClientApplicationsResponse:
     out: ListOAuthClientApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthClientApplications") is not None:
         import capo_quicksight.types.o_auth_client_application_summary_list
 
         out["o_auth_client_applications"] = (
-            capo_quicksight.types.o_auth_client_application_summary_list.deserialize_json(
+            capo_quicksight.types.o_auth_client_application_summary_list._deserialize_json(
                 data["OAuthClientApplications"]
             )
         )

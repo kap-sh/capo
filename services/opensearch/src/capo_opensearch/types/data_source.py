@@ -21,7 +21,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSource) -> dict:
+def _serialize_json(value: DataSource) -> dict:
     out: dict = {}
     if "data_source_arn" in value:
         out["dataSourceArn"] = value["data_source_arn"]
@@ -32,7 +32,7 @@ def serialize_json(value: DataSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceArn") is not None:
         out["data_source_arn"] = data["dataSourceArn"]

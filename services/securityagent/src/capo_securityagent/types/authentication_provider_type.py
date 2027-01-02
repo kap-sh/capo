@@ -12,9 +12,9 @@ AuthenticationProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationProviderType) -> str:
+def _serialize_json(value: AuthenticationProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthenticationProviderType:
+def _deserialize_json(data: str) -> AuthenticationProviderType:
     return cast(AuthenticationProviderType, data)

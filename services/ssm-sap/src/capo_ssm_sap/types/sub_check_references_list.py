@@ -6,5 +6,5 @@ SubCheckReferencesList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubCheckReferencesList:
+def _deserialize_json(data: list) -> SubCheckReferencesList:
     return [item for item in data if item is not None]

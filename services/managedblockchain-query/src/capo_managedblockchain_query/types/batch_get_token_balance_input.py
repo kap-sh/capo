@@ -16,13 +16,13 @@ class BatchGetTokenBalanceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTokenBalanceInput) -> dict:
+def _serialize_json(value: BatchGetTokenBalanceInput) -> dict:
     out: dict = {}
     if "get_token_balance_inputs" in value:
         import capo_managedblockchain_query.types.get_token_balance_input_list
 
         out["getTokenBalanceInputs"] = (
-            capo_managedblockchain_query.types.get_token_balance_input_list.serialize_json(
+            capo_managedblockchain_query.types.get_token_balance_input_list._serialize_json(
                 value["get_token_balance_inputs"]
             )
         )

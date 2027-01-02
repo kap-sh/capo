@@ -24,22 +24,22 @@ class OutlierDetection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutlierDetection) -> dict:
+def _serialize_json(value: OutlierDetection) -> dict:
     out: dict = {}
     out["maxServerErrors"] = value["max_server_errors"]
     import capo_app_mesh.types.duration
 
-    out["interval"] = capo_app_mesh.types.duration.serialize_json(value["interval"])
+    out["interval"] = capo_app_mesh.types.duration._serialize_json(value["interval"])
     import capo_app_mesh.types.duration
 
-    out["baseEjectionDuration"] = capo_app_mesh.types.duration.serialize_json(
+    out["baseEjectionDuration"] = capo_app_mesh.types.duration._serialize_json(
         value["base_ejection_duration"]
     )
     out["maxEjectionPercent"] = value["max_ejection_percent"]
     return out
 
 
-def deserialize_json(data: dict) -> OutlierDetection:
+def _deserialize_json(data: dict) -> OutlierDetection:
     out: OutlierDetection = {}  # type: ignore[typeddict-item]
     if data.get("maxServerErrors") is not None:
         out["max_server_errors"] = data["maxServerErrors"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> OutlierDetection:
     if data.get("interval") is not None:
         import capo_app_mesh.types.duration
 
-        out["interval"] = capo_app_mesh.types.duration.deserialize_json(
+        out["interval"] = capo_app_mesh.types.duration._deserialize_json(
             data["interval"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> OutlierDetection:
     if data.get("baseEjectionDuration") is not None:
         import capo_app_mesh.types.duration
 
-        out["base_ejection_duration"] = capo_app_mesh.types.duration.deserialize_json(
+        out["base_ejection_duration"] = capo_app_mesh.types.duration._deserialize_json(
             data["baseEjectionDuration"]
         )
     else:

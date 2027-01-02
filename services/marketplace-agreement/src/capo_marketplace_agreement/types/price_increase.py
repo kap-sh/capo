@@ -28,12 +28,12 @@ PriceIncrease: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
+def _deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_agreement.types.fixed_percentage
 
         return {
-            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage.deserialize_aws_json_1_0(
+            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage._deserialize_aws_json_1_0(
                 data["fixedPercentage"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
         import capo_marketplace_agreement.types.percentage_range
 
         return {
-            "percentageRange": capo_marketplace_agreement.types.percentage_range.deserialize_aws_json_1_0(
+            "percentageRange": capo_marketplace_agreement.types.percentage_range._deserialize_aws_json_1_0(
                 data["percentageRange"]
             )
         }
@@ -55,12 +55,12 @@ def deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PriceIncrease:
+def _deserialize_cbor(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_agreement.types.fixed_percentage
 
         return {
-            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage.deserialize_cbor(
+            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage._deserialize_cbor(
                 data["fixedPercentage"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> PriceIncrease:
         import capo_marketplace_agreement.types.percentage_range
 
         return {
-            "percentageRange": capo_marketplace_agreement.types.percentage_range.deserialize_cbor(
+            "percentageRange": capo_marketplace_agreement.types.percentage_range._deserialize_cbor(
                 data["percentageRange"]
             )
         }

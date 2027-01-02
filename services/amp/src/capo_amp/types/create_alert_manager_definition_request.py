@@ -20,11 +20,11 @@ class CreateAlertManagerDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAlertManagerDefinitionRequest) -> dict:
+def _serialize_json(value: CreateAlertManagerDefinitionRequest) -> dict:
     out: dict = {}
     import capo_amp.types.alert_manager_definition_data
 
-    out["data"] = capo_amp.types.alert_manager_definition_data.serialize_json(
+    out["data"] = capo_amp.types.alert_manager_definition_data._serialize_json(
         value["data"]
     )
     if "client_token" in value:

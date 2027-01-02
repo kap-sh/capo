@@ -45,7 +45,7 @@ class Ingestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ingestion:
+def _deserialize_json(data: dict) -> Ingestion:
     out: Ingestion = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Ingestion:
         import capo_quicksight.types.ingestion_status
 
         out["ingestion_status"] = (
-            capo_quicksight.types.ingestion_status.deserialize_json(
+            capo_quicksight.types.ingestion_status._deserialize_json(
                 data["IngestionStatus"]
             )
         )
@@ -70,25 +70,25 @@ def deserialize_json(data: dict) -> Ingestion:
     if data.get("ErrorInfo") is not None:
         import capo_quicksight.types.error_info
 
-        out["error_info"] = capo_quicksight.types.error_info.deserialize_json(
+        out["error_info"] = capo_quicksight.types.error_info._deserialize_json(
             data["ErrorInfo"]
         )
     if data.get("RowInfo") is not None:
         import capo_quicksight.types.row_info
 
-        out["row_info"] = capo_quicksight.types.row_info.deserialize_json(
+        out["row_info"] = capo_quicksight.types.row_info._deserialize_json(
             data["RowInfo"]
         )
     if data.get("QueueInfo") is not None:
         import capo_quicksight.types.queue_info
 
-        out["queue_info"] = capo_quicksight.types.queue_info.deserialize_json(
+        out["queue_info"] = capo_quicksight.types.queue_info._deserialize_json(
             data["QueueInfo"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> Ingestion:
         import capo_quicksight.types.ingestion_request_source
 
         out["request_source"] = (
-            capo_quicksight.types.ingestion_request_source.deserialize_json(
+            capo_quicksight.types.ingestion_request_source._deserialize_json(
                 data["RequestSource"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> Ingestion:
         import capo_quicksight.types.ingestion_request_type
 
         out["request_type"] = (
-            capo_quicksight.types.ingestion_request_type.deserialize_json(
+            capo_quicksight.types.ingestion_request_type._deserialize_json(
                 data["RequestType"]
             )
         )

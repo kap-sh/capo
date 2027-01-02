@@ -19,12 +19,12 @@ OptimizedPrompt: TypeAlias = OptimizedPromptTextPromptMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OptimizedPrompt:
+def _deserialize_json(data: dict) -> OptimizedPrompt:
     if data.get("textPrompt") is not None:
         import capo_bedrock_agent_runtime.types.text_prompt
 
         return {
-            "textPrompt": capo_bedrock_agent_runtime.types.text_prompt.deserialize_json(
+            "textPrompt": capo_bedrock_agent_runtime.types.text_prompt._deserialize_json(
                 data["textPrompt"]
             )
         }
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> OptimizedPrompt:
         raise DeserializationError("OptimizedPrompt: no recognized variant key")
 
 
-def redact_sensitive(value: OptimizedPrompt) -> dict[str, Any]:
+def _redact_sensitive(value: OptimizedPrompt) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "textPrompt" in value:
         out["textPrompt"] = "*** Sensitive Data Redacted ***"

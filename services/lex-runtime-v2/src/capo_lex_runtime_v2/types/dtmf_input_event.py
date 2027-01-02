@@ -23,7 +23,7 @@ class DTMFInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DTMFInputEvent) -> dict:
+def _serialize_json(value: DTMFInputEvent) -> dict:
     out: dict = {}
     out["inputCharacter"] = value["input_character"]
     if "event_id" in value:
@@ -32,18 +32,18 @@ def serialize_json(value: DTMFInputEvent) -> dict:
     return out
 
 
-def serialize_event_json(value: DTMFInputEvent) -> bytes:
+def _serialize_event_json(value: DTMFInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "DTMFInputEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
 
 
-def redact_sensitive(value: DTMFInputEvent) -> dict[str, Any]:
+def _redact_sensitive(value: DTMFInputEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_character" in value:
         out["input_character"] = "*** Sensitive Data Redacted ***"

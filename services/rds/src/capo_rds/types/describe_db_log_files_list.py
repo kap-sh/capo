@@ -13,23 +13,23 @@ DescribeDBLogFilesList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBLogFilesList:
+def _deserialize_query(el: Element) -> DescribeDBLogFilesList:
     import capo_rds.types.describe_db_log_files_details
 
     out: DescribeDBLogFilesList = []
     for child in el.findall("DescribeDBLogFilesDetails"):
         out.append(
-            capo_rds.types.describe_db_log_files_details.deserialize_query(child)
+            capo_rds.types.describe_db_log_files_details._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DescribeDBLogFilesList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DescribeDBLogFilesList:
     import capo_rds.types.describe_db_log_files_details
 
     out: DescribeDBLogFilesList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.describe_db_log_files_details.deserialize_query(child)
+            capo_rds.types.describe_db_log_files_details._deserialize_query(child)
         )
     return out

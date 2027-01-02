@@ -14,7 +14,7 @@ class ClearQuerySuggestionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClearQuerySuggestionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ClearQuerySuggestionsRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     return out

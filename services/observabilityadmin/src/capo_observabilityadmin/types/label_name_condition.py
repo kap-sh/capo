@@ -9,14 +9,14 @@ class LabelNameCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LabelNameCondition) -> dict:
+def _serialize_json(value: LabelNameCondition) -> dict:
     out: dict = {}
     if "label_name" in value:
         out["LabelName"] = value["label_name"]
     return out
 
 
-def deserialize_json(data: dict) -> LabelNameCondition:
+def _deserialize_json(data: dict) -> LabelNameCondition:
     out: LabelNameCondition = {}  # type: ignore[typeddict-item]
     if data.get("LabelName") is not None:
         out["label_name"] = data["LabelName"]

@@ -16,7 +16,7 @@ class DescribeClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClusterRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]

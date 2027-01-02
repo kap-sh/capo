@@ -38,7 +38,7 @@ class CacheSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheSettings) -> dict:
+def _serialize_aws_json_1_1(value: CacheSettings) -> dict:
     out: dict = {}
     if "default_ttl" in value:
         out["defaultTTL"] = value["default_ttl"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CacheSettings) -> dict:
         import capo_lightsail.types.cookie_object
 
         out["forwardedCookies"] = (
-            capo_lightsail.types.cookie_object.serialize_aws_json_1_1(
+            capo_lightsail.types.cookie_object._serialize_aws_json_1_1(
                 value["forwarded_cookies"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CacheSettings) -> dict:
         import capo_lightsail.types.header_object
 
         out["forwardedHeaders"] = (
-            capo_lightsail.types.header_object.serialize_aws_json_1_1(
+            capo_lightsail.types.header_object._serialize_aws_json_1_1(
                 value["forwarded_headers"]
             )
         )
@@ -70,14 +70,14 @@ def serialize_aws_json_1_1(value: CacheSettings) -> dict:
         import capo_lightsail.types.query_string_object
 
         out["forwardedQueryStrings"] = (
-            capo_lightsail.types.query_string_object.serialize_aws_json_1_1(
+            capo_lightsail.types.query_string_object._serialize_aws_json_1_1(
                 value["forwarded_query_strings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CacheSettings:
+def _deserialize_aws_json_1_1(data: dict) -> CacheSettings:
     out: CacheSettings = {}  # type: ignore[typeddict-item]
     if data.get("defaultTTL") is not None:
         out["default_ttl"] = data["defaultTTL"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheSettings:
         import capo_lightsail.types.cookie_object
 
         out["forwarded_cookies"] = (
-            capo_lightsail.types.cookie_object.deserialize_aws_json_1_1(
+            capo_lightsail.types.cookie_object._deserialize_aws_json_1_1(
                 data["forwardedCookies"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheSettings:
         import capo_lightsail.types.header_object
 
         out["forwarded_headers"] = (
-            capo_lightsail.types.header_object.deserialize_aws_json_1_1(
+            capo_lightsail.types.header_object._deserialize_aws_json_1_1(
                 data["forwardedHeaders"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheSettings:
         import capo_lightsail.types.query_string_object
 
         out["forwarded_query_strings"] = (
-            capo_lightsail.types.query_string_object.deserialize_aws_json_1_1(
+            capo_lightsail.types.query_string_object._deserialize_aws_json_1_1(
                 data["forwardedQueryStrings"]
             )
         )

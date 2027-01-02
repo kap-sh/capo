@@ -17,14 +17,14 @@ class ColumnLFTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ColumnLFTag:
+def _deserialize_json(data: dict) -> ColumnLFTag:
     out: ColumnLFTag = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("LFTags") is not None:
         import capo_lakeformation.types.lf_tags_list
 
-        out["lf_tags"] = capo_lakeformation.types.lf_tags_list.deserialize_json(
+        out["lf_tags"] = capo_lakeformation.types.lf_tags_list._deserialize_json(
             data["LFTags"]
         )
     return out

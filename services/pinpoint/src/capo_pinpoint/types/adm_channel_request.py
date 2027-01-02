@@ -19,7 +19,7 @@ class ADMChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ADMChannelRequest) -> dict:
+def _serialize_json(value: ADMChannelRequest) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["ClientId"] = value["client_id"]

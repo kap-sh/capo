@@ -57,7 +57,7 @@ class CodegenJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodegenJob:
+def _deserialize_json(data: dict) -> CodegenJob:
     out: CodegenJob = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CodegenJob:
         import capo_amplifyuibuilder.types.codegen_job_render_config
 
         out["render_config"] = (
-            capo_amplifyuibuilder.types.codegen_job_render_config.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_job_render_config._deserialize_json(
                 data["renderConfig"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CodegenJob:
         import capo_amplifyuibuilder.types.codegen_job_generic_data_schema
 
         out["generic_data_schema"] = (
-            capo_amplifyuibuilder.types.codegen_job_generic_data_schema.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_job_generic_data_schema._deserialize_json(
                 data["genericDataSchema"]
             )
         )
@@ -93,28 +93,30 @@ def deserialize_json(data: dict) -> CodegenJob:
         import capo_amplifyuibuilder.types.codegen_feature_flags
 
         out["features"] = (
-            capo_amplifyuibuilder.types.codegen_feature_flags.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_feature_flags._deserialize_json(
                 data["features"]
             )
         )
     if data.get("status") is not None:
         import capo_amplifyuibuilder.types.codegen_job_status
 
-        out["status"] = capo_amplifyuibuilder.types.codegen_job_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_amplifyuibuilder.types.codegen_job_status._deserialize_json(
+                data["status"]
+            )
         )
     if data.get("statusMessage") is not None:
         out["status_message"] = data["statusMessage"]
     if data.get("asset") is not None:
         import capo_amplifyuibuilder.types.codegen_job_asset
 
-        out["asset"] = capo_amplifyuibuilder.types.codegen_job_asset.deserialize_json(
+        out["asset"] = capo_amplifyuibuilder.types.codegen_job_asset._deserialize_json(
             data["asset"]
         )
     if data.get("tags") is not None:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._deserialize_json(data["tags"])
     if data.get("createdAt") is not None:
         import datetime
 
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> CodegenJob:
         import capo_amplifyuibuilder.types.codegen_dependencies
 
         out["dependencies"] = (
-            capo_amplifyuibuilder.types.codegen_dependencies.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_dependencies._deserialize_json(
                 data["dependencies"]
             )
         )

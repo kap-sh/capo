@@ -11,9 +11,9 @@ FilterCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCategoryList) -> list:
+def _serialize_json(value: FilterCategoryList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: FilterCategoryList) -> list[Any]:
+def _redact_sensitive(value: FilterCategoryList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

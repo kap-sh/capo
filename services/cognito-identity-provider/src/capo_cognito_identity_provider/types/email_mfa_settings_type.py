@@ -16,7 +16,7 @@ class EmailMfaSettingsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmailMfaSettingsType) -> dict:
+def _serialize_aws_json_1_1(value: EmailMfaSettingsType) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     out["PreferredMfa"] = value.get("preferred_mfa", False)

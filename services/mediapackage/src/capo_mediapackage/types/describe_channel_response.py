@@ -32,7 +32,7 @@ class DescribeChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChannelResponse:
+def _deserialize_json(data: dict) -> DescribeChannelResponse:
     out: DescribeChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
         import capo_mediapackage.types.egress_access_logs
 
         out["egress_access_logs"] = (
-            capo_mediapackage.types.egress_access_logs.deserialize_json(
+            capo_mediapackage.types.egress_access_logs._deserialize_json(
                 data["egressAccessLogs"]
             )
         )
     if data.get("hlsIngest") is not None:
         import capo_mediapackage.types.hls_ingest
 
-        out["hls_ingest"] = capo_mediapackage.types.hls_ingest.deserialize_json(
+        out["hls_ingest"] = capo_mediapackage.types.hls_ingest._deserialize_json(
             data["hlsIngest"]
         )
     if data.get("id") is not None:
@@ -60,23 +60,23 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
         import capo_mediapackage.types.ingress_access_logs
 
         out["ingress_access_logs"] = (
-            capo_mediapackage.types.ingress_access_logs.deserialize_json(
+            capo_mediapackage.types.ingress_access_logs._deserialize_json(
                 data["ingressAccessLogs"]
             )
         )
     if data.get("tags") is not None:
         import capo_mediapackage.types.tags
 
-        out["tags"] = capo_mediapackage.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: DescribeChannelResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeChannelResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "hls_ingest" in value:
         import capo_mediapackage.types.hls_ingest
 
-        out["hls_ingest"] = capo_mediapackage.types.hls_ingest.redact_sensitive(
+        out["hls_ingest"] = capo_mediapackage.types.hls_ingest._redact_sensitive(
             value["hls_ingest"]
         )
     return out

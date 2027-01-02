@@ -14,7 +14,7 @@ class DeleteEmailMonitoringConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEmailMonitoringConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEmailMonitoringConfigurationRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     return out

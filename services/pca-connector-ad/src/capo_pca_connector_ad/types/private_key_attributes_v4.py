@@ -31,19 +31,19 @@ class PrivateKeyAttributesV4(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeyAttributesV4) -> dict:
+def _serialize_json(value: PrivateKeyAttributesV4) -> dict:
     out: dict = {}
     out["MinimalKeyLength"] = value["minimal_key_length"]
     import capo_pca_connector_ad.types.key_spec
 
-    out["KeySpec"] = capo_pca_connector_ad.types.key_spec.serialize_json(
+    out["KeySpec"] = capo_pca_connector_ad.types.key_spec._serialize_json(
         value["key_spec"]
     )
     if "crypto_providers" in value:
         import capo_pca_connector_ad.types.crypto_providers_list
 
         out["CryptoProviders"] = (
-            capo_pca_connector_ad.types.crypto_providers_list.serialize_json(
+            capo_pca_connector_ad.types.crypto_providers_list._serialize_json(
                 value["crypto_providers"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: PrivateKeyAttributesV4) -> dict:
         import capo_pca_connector_ad.types.key_usage_property
 
         out["KeyUsageProperty"] = (
-            capo_pca_connector_ad.types.key_usage_property.serialize_json(
+            capo_pca_connector_ad.types.key_usage_property._serialize_json(
                 value["key_usage_property"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_json(value: PrivateKeyAttributesV4) -> dict:
         import capo_pca_connector_ad.types.private_key_algorithm
 
         out["Algorithm"] = (
-            capo_pca_connector_ad.types.private_key_algorithm.serialize_json(
+            capo_pca_connector_ad.types.private_key_algorithm._serialize_json(
                 value["algorithm"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrivateKeyAttributesV4:
+def _deserialize_json(data: dict) -> PrivateKeyAttributesV4:
     out: PrivateKeyAttributesV4 = {}  # type: ignore[typeddict-item]
     if data.get("MinimalKeyLength") is not None:
         out["minimal_key_length"] = data["MinimalKeyLength"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> PrivateKeyAttributesV4:
     if data.get("KeySpec") is not None:
         import capo_pca_connector_ad.types.key_spec
 
-        out["key_spec"] = capo_pca_connector_ad.types.key_spec.deserialize_json(
+        out["key_spec"] = capo_pca_connector_ad.types.key_spec._deserialize_json(
             data["KeySpec"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PrivateKeyAttributesV4:
         import capo_pca_connector_ad.types.crypto_providers_list
 
         out["crypto_providers"] = (
-            capo_pca_connector_ad.types.crypto_providers_list.deserialize_json(
+            capo_pca_connector_ad.types.crypto_providers_list._deserialize_json(
                 data["CryptoProviders"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PrivateKeyAttributesV4:
         import capo_pca_connector_ad.types.key_usage_property
 
         out["key_usage_property"] = (
-            capo_pca_connector_ad.types.key_usage_property.deserialize_json(
+            capo_pca_connector_ad.types.key_usage_property._deserialize_json(
                 data["KeyUsageProperty"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> PrivateKeyAttributesV4:
         import capo_pca_connector_ad.types.private_key_algorithm
 
         out["algorithm"] = (
-            capo_pca_connector_ad.types.private_key_algorithm.deserialize_json(
+            capo_pca_connector_ad.types.private_key_algorithm._deserialize_json(
                 data["Algorithm"]
             )
         )

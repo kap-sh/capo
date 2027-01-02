@@ -16,13 +16,13 @@ class CopyBackupToRegionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CopyBackupToRegionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CopyBackupToRegionResponse:
     out: CopyBackupToRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DestinationBackup") is not None:
         import capo_cloudhsm_v2.types.destination_backup
 
         out["destination_backup"] = (
-            capo_cloudhsm_v2.types.destination_backup.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.destination_backup._deserialize_aws_json_1_1(
                 data["DestinationBackup"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> CopyBackupToRegionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CopyBackupToRegionResponse:
+def _deserialize_cbor(data: dict) -> CopyBackupToRegionResponse:
     out: CopyBackupToRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DestinationBackup") is not None:
         import capo_cloudhsm_v2.types.destination_backup
 
         out["destination_backup"] = (
-            capo_cloudhsm_v2.types.destination_backup.deserialize_cbor(
+            capo_cloudhsm_v2.types.destination_backup._deserialize_cbor(
                 data["DestinationBackup"]
             )
         )

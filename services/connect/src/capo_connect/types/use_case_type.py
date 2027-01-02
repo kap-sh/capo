@@ -9,9 +9,9 @@ UseCaseType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UseCaseType) -> str:
+def _serialize_json(value: UseCaseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UseCaseType:
+def _deserialize_json(data: str) -> UseCaseType:
     return cast(UseCaseType, data)

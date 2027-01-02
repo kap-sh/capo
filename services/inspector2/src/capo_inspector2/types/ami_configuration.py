@@ -25,7 +25,7 @@ class AmiConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiConfiguration) -> dict:
+def _serialize_json(value: AmiConfiguration) -> dict:
     out: dict = {}
     if "last_launched_within" in value:
         out["lastLaunchedWithin"] = value["last_launched_within"]
@@ -34,7 +34,7 @@ def serialize_json(value: AmiConfiguration) -> dict:
     import capo_inspector2.types.ami_scan_mode_configuration
 
     out["scanModeConfiguration"] = (
-        capo_inspector2.types.ami_scan_mode_configuration.serialize_json(
+        capo_inspector2.types.ami_scan_mode_configuration._serialize_json(
             value["scan_mode_configuration"]
         )
     )

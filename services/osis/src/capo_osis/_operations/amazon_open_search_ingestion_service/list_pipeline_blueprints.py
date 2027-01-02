@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_osis.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_osis.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "DisabledOperationException":
-            raise capo_osis.errors.disabled_operation_exception.DisabledOperationException.from_json(
+            raise capo_osis.errors.disabled_operation_exception.DisabledOperationException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_osis.errors.internal_exception.InternalException.from_json(
+            raise capo_osis.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidPaginationTokenException":
-            raise capo_osis.errors.invalid_pagination_token_exception.InvalidPaginationTokenException.from_json(
+            raise capo_osis.errors.invalid_pagination_token_exception.InvalidPaginationTokenException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_osis.errors.validation_exception.ValidationException.from_json(
+            raise capo_osis.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse:
-    out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response.deserialize_json(
+    out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse:
-    out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response.deserialize_json(
+    out: capo_osis.types.list_pipeline_blueprints_response.ListPipelineBlueprintsResponse = capo_osis.types.list_pipeline_blueprints_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

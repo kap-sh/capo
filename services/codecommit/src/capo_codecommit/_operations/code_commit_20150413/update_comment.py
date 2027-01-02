@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CommentContentRequiredException":
-            raise capo_codecommit.errors.comment_content_required_exception.CommentContentRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_content_required_exception.CommentContentRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentContentSizeLimitExceededException":
-            raise capo_codecommit.errors.comment_content_size_limit_exceeded_exception.CommentContentSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_content_size_limit_exceeded_exception.CommentContentSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentDeletedException":
-            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentDoesNotExistException":
-            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentIdRequiredException":
-            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentNotCreatedByCallerException":
-            raise capo_codecommit.errors.comment_not_created_by_caller_exception.CommentNotCreatedByCallerException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_not_created_by_caller_exception.CommentNotCreatedByCallerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCommentIdException":
-            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.update_comment_output.UpdateCommentOutput:
     out: capo_codecommit.types.update_comment_output.UpdateCommentOutput = (
-        capo_codecommit.types.update_comment_output.deserialize_aws_json_1_1(
+        capo_codecommit.types.update_comment_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.update_comment_output.UpdateCommentOutput:
     out: capo_codecommit.types.update_comment_output.UpdateCommentOutput = (
-        capo_codecommit.types.update_comment_output.deserialize_aws_json_1_1(
+        capo_codecommit.types.update_comment_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.UpdateComment"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.update_comment_input.serialize_aws_json_1_1(input_),
+        capo_codecommit.types.update_comment_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

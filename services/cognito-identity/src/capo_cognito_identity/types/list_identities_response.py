@@ -24,7 +24,7 @@ class ListIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIdentitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIdentitiesResponse:
     out: ListIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:
         out["identity_pool_id"] = data["IdentityPoolId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListIdentitiesResponse:
         import capo_cognito_identity.types.identities_list
 
         out["identities"] = (
-            capo_cognito_identity.types.identities_list.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.identities_list._deserialize_aws_json_1_1(
                 data["Identities"]
             )
         )

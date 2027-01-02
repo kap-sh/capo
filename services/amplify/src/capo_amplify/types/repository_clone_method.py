@@ -10,5 +10,5 @@ RepositoryCloneMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RepositoryCloneMethod:
+def _deserialize_json(data: str) -> RepositoryCloneMethod:
     return cast(RepositoryCloneMethod, data)

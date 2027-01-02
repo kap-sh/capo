@@ -33,7 +33,7 @@ class CreateAccessLogSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAccessLogSubscriptionResponse:
+def _deserialize_json(data: dict) -> CreateAccessLogSubscriptionResponse:
     out: CreateAccessLogSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

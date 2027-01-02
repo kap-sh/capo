@@ -26,7 +26,7 @@ class NetworkConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkConnectorSummary:
+def _deserialize_json(data: dict) -> NetworkConnectorSummary:
     out: NetworkConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectorName") is not None:
         out["network_connector_name"] = data["NetworkConnectorName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> NetworkConnectorSummary:
         import capo_amplifygen3.types.network_connector_status
 
         out["status"] = (
-            capo_amplifygen3.types.network_connector_status.deserialize_json(
+            capo_amplifygen3.types.network_connector_status._deserialize_json(
                 data["Status"]
             )
         )

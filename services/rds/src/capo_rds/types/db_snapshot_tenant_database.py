@@ -41,7 +41,7 @@ class DBSnapshotTenantDatabase(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSnapshotTenantDatabase:
+def _deserialize_query(el: Element) -> DBSnapshotTenantDatabase:
     out: DBSnapshotTenantDatabase = {}  # type: ignore[typeddict-item]
     child_db_snapshot_identifier = el.find("DBSnapshotIdentifier")
     if child_db_snapshot_identifier is not None:
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> DBSnapshotTenantDatabase:
     if child_tenant_database_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["tenant_database_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["tenant_database_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_tenant_database_create_time
         )
     child_tenant_db_name = el.find("TenantDBName")
@@ -91,5 +91,5 @@ def deserialize_query(el: Element) -> DBSnapshotTenantDatabase:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

@@ -9,10 +9,10 @@ TLEDataList: TypeAlias = list["capo_groundstation.types.tle_data.TLEData"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TLEDataList) -> list:
+def _serialize_json(value: TLEDataList) -> list:
     import capo_groundstation.types.tle_data
 
     out: list = []
     for item in value:
-        out.append(capo_groundstation.types.tle_data.serialize_json(item))
+        out.append(capo_groundstation.types.tle_data._serialize_json(item))
     return out

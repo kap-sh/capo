@@ -10,9 +10,9 @@ Pronouns: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Pronouns) -> str:
+def _serialize_json(value: Pronouns) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Pronouns:
+def _deserialize_json(data: str) -> Pronouns:
     return cast(Pronouns, data)

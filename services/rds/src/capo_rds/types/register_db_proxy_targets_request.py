@@ -24,7 +24,7 @@ class RegisterDBProxyTargetsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RegisterDBProxyTargetsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "db_instance_identifiers" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["db_instance_identifiers"],
             pairs,
             f"{key_prefix}DBInstanceIdentifiers",
@@ -43,6 +43,6 @@ def serialize_query(
     if "db_cluster_identifiers" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["db_cluster_identifiers"], pairs, f"{key_prefix}DBClusterIdentifiers"
         )

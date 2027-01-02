@@ -41,7 +41,7 @@ class UpdatePartnerStatusInputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdatePartnerStatusInputMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -58,7 +58,7 @@ def serialize_query(
     if "status" in value:
         import capo_redshift.types.partner_integration_status
 
-        capo_redshift.types.partner_integration_status.serialize_query(
+        capo_redshift.types.partner_integration_status._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )
     if "status_message" in value:

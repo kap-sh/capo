@@ -19,18 +19,18 @@ class KnowledgeBaseSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSortBy) -> dict:
+def _serialize_json(value: KnowledgeBaseSortBy) -> dict:
     out: dict = {}
     import capo_quicksight.types.knowledge_base_sort_by_field
 
     out["sortByField"] = (
-        capo_quicksight.types.knowledge_base_sort_by_field.serialize_json(
+        capo_quicksight.types.knowledge_base_sort_by_field._serialize_json(
             value["sort_by_field"]
         )
     )
     import capo_quicksight.types.sort_order
 
-    out["sortOrder"] = capo_quicksight.types.sort_order.serialize_json(
+    out["sortOrder"] = capo_quicksight.types.sort_order._serialize_json(
         value["sort_order"]
     )
     return out

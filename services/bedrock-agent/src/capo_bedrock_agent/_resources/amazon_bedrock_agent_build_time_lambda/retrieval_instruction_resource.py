@@ -114,7 +114,7 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_request
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_request._redact_sensitive(
                 input_
             )
 
@@ -123,11 +123,11 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRetrievalInstruction",
@@ -200,11 +200,11 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.get_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRetrievalInstruction", redact_output=_redact_output),
         )
@@ -268,7 +268,7 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_retrieval_instruction_request
 
-            return capo_bedrock_agent.types.update_retrieval_instruction_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_retrieval_instruction_request._redact_sensitive(
                 input_
             )
 
@@ -277,11 +277,11 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.update_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRetrievalInstruction",
@@ -343,7 +343,7 @@ class RetrievalInstructionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRetrievalInstruction")
         )
         input_: capo_bedrock_agent.types.delete_retrieval_instruction_request.DeleteRetrievalInstructionRequest = {
@@ -406,11 +406,11 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.list_retrieval_instructions_response
 
-            return capo_bedrock_agent.types.list_retrieval_instructions_response.redact_sensitive(
+            return capo_bedrock_agent.types.list_retrieval_instructions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRetrievalInstructions", redact_output=_redact_output),
         )
@@ -479,7 +479,7 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_version_request
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_version_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_version_request._redact_sensitive(
                 input_
             )
 
@@ -488,11 +488,11 @@ class RetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_version_response
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_version_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRetrievalInstructionVersion",
@@ -557,7 +557,7 @@ class RetrievalInstructionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRetrievalInstructionVersions")
         )
         input_: capo_bedrock_agent.types.list_retrieval_instruction_versions_request.ListRetrievalInstructionVersionsRequest = {
@@ -638,7 +638,7 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_request
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_request._redact_sensitive(
                 input_
             )
 
@@ -647,11 +647,11 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRetrievalInstruction",
@@ -725,11 +725,11 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.get_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRetrievalInstruction", redact_output=_redact_output),
         )
@@ -794,7 +794,7 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_retrieval_instruction_request
 
-            return capo_bedrock_agent.types.update_retrieval_instruction_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_retrieval_instruction_request._redact_sensitive(
                 input_
             )
 
@@ -803,11 +803,11 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_retrieval_instruction_response
 
-            return capo_bedrock_agent.types.update_retrieval_instruction_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_retrieval_instruction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRetrievalInstruction",
@@ -870,7 +870,7 @@ class AsyncRetrievalInstructionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRetrievalInstruction")
         )
         input_: capo_bedrock_agent.types.delete_retrieval_instruction_request.DeleteRetrievalInstructionRequest = {
@@ -934,11 +934,11 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.list_retrieval_instructions_response
 
-            return capo_bedrock_agent.types.list_retrieval_instructions_response.redact_sensitive(
+            return capo_bedrock_agent.types.list_retrieval_instructions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRetrievalInstructions", redact_output=_redact_output),
         )
@@ -1008,7 +1008,7 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_version_request
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_version_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_version_request._redact_sensitive(
                 input_
             )
 
@@ -1017,11 +1017,11 @@ class AsyncRetrievalInstructionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_retrieval_instruction_version_response
 
-            return capo_bedrock_agent.types.create_retrieval_instruction_version_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_retrieval_instruction_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRetrievalInstructionVersion",
@@ -1087,7 +1087,7 @@ class AsyncRetrievalInstructionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRetrievalInstructionVersions")
         )
         input_: capo_bedrock_agent.types.list_retrieval_instruction_versions_request.ListRetrievalInstructionVersionsRequest = {

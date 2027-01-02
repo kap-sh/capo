@@ -9,12 +9,12 @@ ErrorDetailList: TypeAlias = list["capo_resiliencehub.types.error_detail.ErrorDe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ErrorDetailList:
+def _deserialize_json(data: list) -> ErrorDetailList:
     import capo_resiliencehub.types.error_detail
 
     out: ErrorDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.error_detail.deserialize_json(item))
+        out.append(capo_resiliencehub.types.error_detail._deserialize_json(item))
     return out

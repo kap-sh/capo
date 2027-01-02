@@ -16,26 +16,26 @@ class SnapshotAnonymousUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotAnonymousUser) -> dict:
+def _serialize_json(value: SnapshotAnonymousUser) -> dict:
     out: dict = {}
     if "row_level_permission_tags" in value:
         import capo_quicksight.types.session_tag_list
 
         out["RowLevelPermissionTags"] = (
-            capo_quicksight.types.session_tag_list.serialize_json(
+            capo_quicksight.types.session_tag_list._serialize_json(
                 value["row_level_permission_tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapshotAnonymousUser) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotAnonymousUser) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "row_level_permission_tags" in value:
         import capo_quicksight.types.session_tag_list
 
         out["row_level_permission_tags"] = (
-            capo_quicksight.types.session_tag_list.redact_sensitive(
+            capo_quicksight.types.session_tag_list._redact_sensitive(
                 value["row_level_permission_tags"]
             )
         )

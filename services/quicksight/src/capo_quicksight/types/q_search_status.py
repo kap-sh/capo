@@ -9,9 +9,9 @@ QSearchStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QSearchStatus) -> str:
+def _serialize_json(value: QSearchStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QSearchStatus:
+def _deserialize_json(data: str) -> QSearchStatus:
     return cast(QSearchStatus, data)

@@ -17,12 +17,12 @@ class UpdateResolverDnssecConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResolverDnssecConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResolverDnssecConfigRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_route53resolver.types.validation
 
-    out["Validation"] = capo_route53resolver.types.validation.serialize_aws_json_1_1(
+    out["Validation"] = capo_route53resolver.types.validation._serialize_aws_json_1_1(
         value["validation"]
     )
     return out

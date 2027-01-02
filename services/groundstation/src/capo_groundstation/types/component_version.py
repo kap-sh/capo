@@ -17,12 +17,12 @@ class ComponentVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVersion) -> dict:
+def _serialize_json(value: ComponentVersion) -> dict:
     out: dict = {}
     out["componentType"] = value["component_type"]
     import capo_groundstation.types.version_string_list
 
-    out["versions"] = capo_groundstation.types.version_string_list.serialize_json(
+    out["versions"] = capo_groundstation.types.version_string_list._serialize_json(
         value["versions"]
     )
     return out

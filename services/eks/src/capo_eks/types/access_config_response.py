@@ -21,7 +21,7 @@ class AccessConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessConfigResponse:
+def _deserialize_json(data: dict) -> AccessConfigResponse:
     out: AccessConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("bootstrapClusterCreatorAdminPermissions") is not None:
         out["bootstrap_cluster_creator_admin_permissions"] = data[
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> AccessConfigResponse:
         import capo_eks.types.authentication_mode
 
         out["authentication_mode"] = (
-            capo_eks.types.authentication_mode.deserialize_json(
+            capo_eks.types.authentication_mode._deserialize_json(
                 data["authenticationMode"]
             )
         )

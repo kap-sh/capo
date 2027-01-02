@@ -24,13 +24,13 @@ class AutoMLResolvedAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLResolvedAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLResolvedAttributes:
     out: AutoMLResolvedAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobObjective") is not None:
         import capo_sagemaker.types.auto_ml_job_objective
 
         out["auto_ml_job_objective"] = (
-            capo_sagemaker.types.auto_ml_job_objective.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_objective._deserialize_aws_json_1_1(
                 data["AutoMLJobObjective"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLResolvedAttributes:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLResolvedAttributes:
         import capo_sagemaker.types.auto_ml_problem_type_resolved_attributes
 
         out["auto_ml_problem_type_resolved_attributes"] = (
-            capo_sagemaker.types.auto_ml_problem_type_resolved_attributes.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_problem_type_resolved_attributes._deserialize_aws_json_1_1(
                 data["AutoMLProblemTypeResolvedAttributes"]
             )
         )

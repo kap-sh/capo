@@ -11,7 +11,7 @@ PrivacyBudgetTemplateSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrivacyBudgetTemplateSummaryList:
+def _deserialize_json(data: list) -> PrivacyBudgetTemplateSummaryList:
     import capo_cleanrooms.types.privacy_budget_template_summary
 
     out: PrivacyBudgetTemplateSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> PrivacyBudgetTemplateSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.privacy_budget_template_summary.deserialize_json(item)
+            capo_cleanrooms.types.privacy_budget_template_summary._deserialize_json(
+                item
+            )
         )
     return out

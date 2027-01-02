@@ -22,7 +22,7 @@ class ListRegistriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegistriesRequest) -> dict:
+def _serialize_json(value: ListRegistriesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListRegistriesRequest) -> dict:
         import capo_agent_registry_control.types.registry_filter_list
 
         out["filters"] = (
-            capo_agent_registry_control.types.registry_filter_list.serialize_json(
+            capo_agent_registry_control.types.registry_filter_list._serialize_json(
                 value["filters"]
             )
         )

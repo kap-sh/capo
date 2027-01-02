@@ -25,50 +25,50 @@ class CreatePerformanceAnalysisReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePerformanceAnalysisReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePerformanceAnalysisReportRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
         value["start_time"]
     )
     if "end_time" in value:
         import capo_pi.types.iso_timestamp
 
-        out["EndTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "tags" in value:
         import capo_pi.types.tag_list
 
-        out["Tags"] = capo_pi.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_pi.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePerformanceAnalysisReportRequest) -> dict:
+def _serialize_cbor(value: CreatePerformanceAnalysisReportRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["start_time"])
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["start_time"])
     if "end_time" in value:
         import capo_pi.types.iso_timestamp
 
-        out["EndTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["end_time"])
+        out["EndTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["end_time"])
     if "tags" in value:
         import capo_pi.types.tag_list
 
-        out["Tags"] = capo_pi.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_pi.types.tag_list._serialize_cbor(value["tags"])
     return out

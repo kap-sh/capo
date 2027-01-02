@@ -14,13 +14,13 @@ class EgressFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EgressFilter) -> dict:
+def _serialize_json(value: EgressFilter) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> EgressFilter:
+def _deserialize_json(data: dict) -> EgressFilter:
     out: EgressFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

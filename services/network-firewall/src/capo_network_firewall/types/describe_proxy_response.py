@@ -19,13 +19,13 @@ class DescribeProxyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeProxyResponse:
     out: DescribeProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Proxy") is not None:
         import capo_network_firewall.types.describe_proxy_resource
 
         out["proxy"] = (
-            capo_network_firewall.types.describe_proxy_resource.deserialize_aws_json_1_0(
+            capo_network_firewall.types.describe_proxy_resource._deserialize_aws_json_1_0(
                 data["Proxy"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeProxyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProxyResponse:
+def _deserialize_cbor(data: dict) -> DescribeProxyResponse:
     out: DescribeProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Proxy") is not None:
         import capo_network_firewall.types.describe_proxy_resource
 
         out["proxy"] = (
-            capo_network_firewall.types.describe_proxy_resource.deserialize_cbor(
+            capo_network_firewall.types.describe_proxy_resource._deserialize_cbor(
                 data["Proxy"]
             )
         )

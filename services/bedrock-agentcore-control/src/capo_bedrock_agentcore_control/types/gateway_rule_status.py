@@ -11,5 +11,5 @@ GatewayRuleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GatewayRuleStatus:
+def _deserialize_json(data: str) -> GatewayRuleStatus:
     return cast(GatewayRuleStatus, data)

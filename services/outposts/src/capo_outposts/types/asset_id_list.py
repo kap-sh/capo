@@ -9,5 +9,5 @@ AssetIdList: TypeAlias = list["capo_outposts.types.asset_id.AssetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetIdList) -> list:
+def _serialize_json(value: AssetIdList) -> list:
     return list(value)

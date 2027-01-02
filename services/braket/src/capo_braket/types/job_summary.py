@@ -33,7 +33,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -76,5 +76,5 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("tags") is not None:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_braket.types.tags_map._deserialize_json(data["tags"])
     return out

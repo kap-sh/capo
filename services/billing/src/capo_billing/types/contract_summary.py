@@ -29,7 +29,7 @@ class ContractSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ContractSummary:
     out: ContractSummary = {}  # type: ignore[typeddict-item]
     if data.get("contractArn") is not None:
         out["contract_arn"] = data["contractArn"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
     if data.get("contractTerm") is not None:
         import capo_billing.types.interval
 
-        out["contract_term"] = capo_billing.types.interval.deserialize_aws_json_1_0(
+        out["contract_term"] = capo_billing.types.interval._deserialize_aws_json_1_0(
             data["contractTerm"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
         import capo_billing.types.contract_type
 
         out["contract_type"] = (
-            capo_billing.types.contract_type.deserialize_aws_json_1_0(
+            capo_billing.types.contract_type._deserialize_aws_json_1_0(
                 data["contractType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
         import capo_billing.types.association_status
 
         out["association_status"] = (
-            capo_billing.types.association_status.deserialize_aws_json_1_0(
+            capo_billing.types.association_status._deserialize_aws_json_1_0(
                 data["associationStatus"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
         import capo_billing.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedAt"]
             )
         )

@@ -20,7 +20,7 @@ class ListFiltersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFiltersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFiltersRequest) -> dict:
     out: dict = {}
     if "dataset_group_arn" in value:
         out["datasetGroupArn"] = value["dataset_group_arn"]

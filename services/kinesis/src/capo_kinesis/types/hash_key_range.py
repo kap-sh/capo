@@ -16,7 +16,7 @@ class HashKeyRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HashKeyRange:
+def _deserialize_aws_json_1_1(data: dict) -> HashKeyRange:
     out: HashKeyRange = {}  # type: ignore[typeddict-item]
     if data.get("StartingHashKey") is not None:
         out["starting_hash_key"] = data["StartingHashKey"]

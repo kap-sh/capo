@@ -17,7 +17,7 @@ class TumblingWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TumblingWindow) -> dict:
+def _serialize_json(value: TumblingWindow) -> dict:
     out: dict = {}
     out["interval"] = value["interval"]
     if "offset" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: TumblingWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TumblingWindow:
+def _deserialize_json(data: dict) -> TumblingWindow:
     out: TumblingWindow = {}  # type: ignore[typeddict-item]
     if data.get("interval") is not None:
         out["interval"] = data["interval"]

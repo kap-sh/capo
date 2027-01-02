@@ -17,7 +17,7 @@ class DeploymentParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentParameter) -> dict:
+def _serialize_json(value: DeploymentParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -26,7 +26,7 @@ def serialize_json(value: DeploymentParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentParameter:
+def _deserialize_json(data: dict) -> DeploymentParameter:
     out: DeploymentParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

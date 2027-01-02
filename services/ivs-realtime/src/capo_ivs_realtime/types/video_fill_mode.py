@@ -10,9 +10,9 @@ VideoFillMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoFillMode) -> str:
+def _serialize_json(value: VideoFillMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoFillMode:
+def _deserialize_json(data: str) -> VideoFillMode:
     return cast(VideoFillMode, data)

@@ -19,13 +19,13 @@ class ListRotationShiftsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRotationShiftsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListRotationShiftsResult:
     out: ListRotationShiftsResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationShifts") is not None:
         import capo_ssm_contacts.types.rotation_shifts
 
         out["rotation_shifts"] = (
-            capo_ssm_contacts.types.rotation_shifts.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.rotation_shifts._deserialize_aws_json_1_1(
                 data["RotationShifts"]
             )
         )

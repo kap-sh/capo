@@ -14,24 +14,24 @@ class EvaluationModeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationModeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EvaluationModeConfiguration) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_config_service.types.evaluation_mode
 
-        out["Mode"] = capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_config_service.types.evaluation_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluationModeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationModeConfiguration:
     out: EvaluationModeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_config_service.types.evaluation_mode
 
         out["mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )

@@ -18,7 +18,7 @@ class ExportTaskS3Location(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportTaskS3Location:
+def _deserialize_ec2_query(el: Element) -> ExportTaskS3Location:
     out: ExportTaskS3Location = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("s3Bucket")
     if child_s3_bucket is not None:

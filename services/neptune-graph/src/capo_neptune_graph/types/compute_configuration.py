@@ -30,7 +30,7 @@ ComputeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeConfiguration) -> dict:
+def _serialize_json(value: ComputeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ComputeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         import capo_neptune_graph.types.provisioned_graph_configuration
 
         return {
-            "provisionedGraph": capo_neptune_graph.types.provisioned_graph_configuration.serialize_json(
+            "provisionedGraph": capo_neptune_graph.types.provisioned_graph_configuration._serialize_json(
                 value["provisionedGraph"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         import capo_neptune_graph.types.graph_session_configuration
 
         return {
-            "graphSession": capo_neptune_graph.types.graph_session_configuration.serialize_json(
+            "graphSession": capo_neptune_graph.types.graph_session_configuration._serialize_json(
                 value["graphSession"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         raise SerializationError("ComputeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ComputeConfiguration:
+def _deserialize_json(data: dict) -> ComputeConfiguration:
     if data.get("provisionedGraph") is not None:
         import capo_neptune_graph.types.provisioned_graph_configuration
 
         return {
-            "provisionedGraph": capo_neptune_graph.types.provisioned_graph_configuration.deserialize_json(
+            "provisionedGraph": capo_neptune_graph.types.provisioned_graph_configuration._deserialize_json(
                 data["provisionedGraph"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ComputeConfiguration:
         import capo_neptune_graph.types.graph_session_configuration
 
         return {
-            "graphSession": capo_neptune_graph.types.graph_session_configuration.deserialize_json(
+            "graphSession": capo_neptune_graph.types.graph_session_configuration._deserialize_json(
                 data["graphSession"]
             )
         }

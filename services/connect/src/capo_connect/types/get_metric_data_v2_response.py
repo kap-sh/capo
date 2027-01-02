@@ -17,14 +17,14 @@ class GetMetricDataV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMetricDataV2Response:
+def _deserialize_json(data: dict) -> GetMetricDataV2Response:
     out: GetMetricDataV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("MetricResults") is not None:
         import capo_connect.types.metric_results_v2
 
-        out["metric_results"] = capo_connect.types.metric_results_v2.deserialize_json(
+        out["metric_results"] = capo_connect.types.metric_results_v2._deserialize_json(
             data["MetricResults"]
         )
     return out

@@ -11,7 +11,7 @@ NotifyWorkersFailureStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NotifyWorkersFailureStatusList:
+def _deserialize_aws_json_1_1(data: list) -> NotifyWorkersFailureStatusList:
     import capo_mturk.types.notify_workers_failure_status
 
     out: NotifyWorkersFailureStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NotifyWorkersFailureStatusList:
         if item is None:
             continue
         out.append(
-            capo_mturk.types.notify_workers_failure_status.deserialize_aws_json_1_1(
+            capo_mturk.types.notify_workers_failure_status._deserialize_aws_json_1_1(
                 item
             )
         )

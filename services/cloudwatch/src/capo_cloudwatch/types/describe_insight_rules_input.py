@@ -19,7 +19,7 @@ class DescribeInsightRulesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeInsightRulesInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeInsightRulesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: DescribeInsightRulesInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeInsightRulesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeInsightRulesInput) -> dict:
+def _serialize_cbor(value: DescribeInsightRulesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

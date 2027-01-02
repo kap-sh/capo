@@ -16,14 +16,14 @@ class S3ConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: S3ConfigurationType) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["BucketArn"] = value["bucket_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3ConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> S3ConfigurationType:
     out: S3ConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("BucketArn") is not None:
         out["bucket_arn"] = data["BucketArn"]

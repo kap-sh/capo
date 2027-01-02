@@ -21,13 +21,13 @@ class AnomalySourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnomalySourceDetails:
+def _deserialize_json(data: dict) -> AnomalySourceDetails:
     out: AnomalySourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchMetrics") is not None:
         import capo_devops_guru.types.cloud_watch_metrics_details
 
         out["cloud_watch_metrics"] = (
-            capo_devops_guru.types.cloud_watch_metrics_details.deserialize_json(
+            capo_devops_guru.types.cloud_watch_metrics_details._deserialize_json(
                 data["CloudWatchMetrics"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AnomalySourceDetails:
         import capo_devops_guru.types.performance_insights_metrics_details
 
         out["performance_insights_metrics"] = (
-            capo_devops_guru.types.performance_insights_metrics_details.deserialize_json(
+            capo_devops_guru.types.performance_insights_metrics_details._deserialize_json(
                 data["PerformanceInsightsMetrics"]
             )
         )

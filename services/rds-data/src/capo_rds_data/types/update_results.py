@@ -9,12 +9,12 @@ UpdateResults: TypeAlias = list["capo_rds_data.types.update_result.UpdateResult"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpdateResults:
+def _deserialize_json(data: list) -> UpdateResults:
     import capo_rds_data.types.update_result
 
     out: UpdateResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rds_data.types.update_result.deserialize_json(item))
+        out.append(capo_rds_data.types.update_result._deserialize_json(item))
     return out

@@ -16,26 +16,26 @@ class A2aDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: A2aDescriptor) -> dict:
+def _serialize_json(value: A2aDescriptor) -> dict:
     out: dict = {}
     if "agent_card" in value:
         import capo_bedrock_agentcore_control.types.agent_card_definition
 
         out["agentCard"] = (
-            capo_bedrock_agentcore_control.types.agent_card_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.agent_card_definition._serialize_json(
                 value["agent_card"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> A2aDescriptor:
+def _deserialize_json(data: dict) -> A2aDescriptor:
     out: A2aDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("agentCard") is not None:
         import capo_bedrock_agentcore_control.types.agent_card_definition
 
         out["agent_card"] = (
-            capo_bedrock_agentcore_control.types.agent_card_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_card_definition._deserialize_json(
                 data["agentCard"]
             )
         )

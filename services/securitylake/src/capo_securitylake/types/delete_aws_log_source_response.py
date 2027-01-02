@@ -14,12 +14,12 @@ class DeleteAwsLogSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAwsLogSourceResponse:
+def _deserialize_json(data: dict) -> DeleteAwsLogSourceResponse:
     out: DeleteAwsLogSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("failed") is not None:
         import capo_securitylake.types.account_list
 
-        out["failed"] = capo_securitylake.types.account_list.deserialize_json(
+        out["failed"] = capo_securitylake.types.account_list._deserialize_json(
             data["failed"]
         )
     return out

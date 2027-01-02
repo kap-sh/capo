@@ -28,18 +28,18 @@ class UpdateAliasRoutingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAliasRoutingRequest) -> dict:
+def _serialize_json(value: UpdateAliasRoutingRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.routing_config
 
-    out["RoutingConfig"] = capo_amplifygen3.types.routing_config.serialize_json(
+    out["RoutingConfig"] = capo_amplifygen3.types.routing_config._serialize_json(
         value["routing_config"]
     )
     if "gradual_rollout_config" in value:
         import capo_amplifygen3.types.gradual_rollout_config
 
         out["GradualRolloutConfig"] = (
-            capo_amplifygen3.types.gradual_rollout_config.serialize_json(
+            capo_amplifygen3.types.gradual_rollout_config._serialize_json(
                 value["gradual_rollout_config"]
             )
         )

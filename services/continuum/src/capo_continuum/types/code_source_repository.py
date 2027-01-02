@@ -33,7 +33,7 @@ class CodeSourceRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeSourceRepository:
+def _deserialize_json(data: dict) -> CodeSourceRepository:
     out: CodeSourceRepository = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CodeSourceRepository:
         import capo_continuum.types.code_source_repository_provider
 
         out["provider"] = (
-            capo_continuum.types.code_source_repository_provider.deserialize_json(
+            capo_continuum.types.code_source_repository_provider._deserialize_json(
                 data["provider"]
             )
         )

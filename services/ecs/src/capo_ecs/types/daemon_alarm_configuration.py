@@ -17,24 +17,24 @@ class DaemonAlarmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonAlarmConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DaemonAlarmConfiguration) -> dict:
     out: dict = {}
     if "alarm_names" in value:
         import capo_ecs.types.string_list
 
-        out["alarmNames"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["alarmNames"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["alarm_names"]
         )
     out["enable"] = value.get("enable", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DaemonAlarmConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonAlarmConfiguration:
     out: DaemonAlarmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("alarmNames") is not None:
         import capo_ecs.types.string_list
 
-        out["alarm_names"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["alarm_names"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["alarmNames"]
         )
     if data.get("enable") is not None:

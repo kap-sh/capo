@@ -37,7 +37,7 @@ class QQueryCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QQueryCard:
+def _deserialize_json(data: dict) -> QQueryCard:
     out: QQueryCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> QQueryCard:
     if data.get("dependencies") is not None:
         import capo_qapps.types.dependency_list
 
-        out["dependencies"] = capo_qapps.types.dependency_list.deserialize_json(
+        out["dependencies"] = capo_qapps.types.dependency_list._deserialize_json(
             data["dependencies"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> QQueryCard:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> QQueryCard:
     if data.get("outputSource") is not None:
         import capo_qapps.types.card_output_source
 
-        out["output_source"] = capo_qapps.types.card_output_source.deserialize_json(
+        out["output_source"] = capo_qapps.types.card_output_source._deserialize_json(
             data["outputSource"]
         )
     else:
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> QQueryCard:
     if data.get("attributeFilter") is not None:
         import capo_qapps.types.attribute_filter
 
-        out["attribute_filter"] = capo_qapps.types.attribute_filter.deserialize_json(
+        out["attribute_filter"] = capo_qapps.types.attribute_filter._deserialize_json(
             data["attributeFilter"]
         )
     if data.get("memoryReferences") is not None:
         import capo_qapps.types.memory_reference_list
 
         out["memory_references"] = (
-            capo_qapps.types.memory_reference_list.deserialize_json(
+            capo_qapps.types.memory_reference_list._deserialize_json(
                 data["memoryReferences"]
             )
         )

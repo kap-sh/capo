@@ -11,20 +11,20 @@ VerifiedAttributesListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifiedAttributesListType) -> list:
+def _serialize_aws_json_1_1(value: VerifiedAttributesListType) -> list:
     import capo_cognito_identity_provider.types.verified_attribute_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.verified_attribute_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.verified_attribute_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> VerifiedAttributesListType:
+def _deserialize_aws_json_1_1(data: list) -> VerifiedAttributesListType:
     import capo_cognito_identity_provider.types.verified_attribute_type
 
     out: VerifiedAttributesListType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> VerifiedAttributesListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.verified_attribute_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.verified_attribute_type._deserialize_aws_json_1_1(
                 item
             )
         )

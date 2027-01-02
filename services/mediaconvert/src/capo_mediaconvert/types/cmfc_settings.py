@@ -88,13 +88,13 @@ class CmfcSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcSettings) -> dict:
+def _serialize_json(value: CmfcSettings) -> dict:
     out: dict = {}
     if "audio_duration" in value:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audioDuration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.serialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._serialize_json(
                 value["audio_duration"]
             )
         )
@@ -106,15 +106,17 @@ def serialize_json(value: CmfcSettings) -> dict:
         import capo_mediaconvert.types.cmfc_audio_track_type
 
         out["audioTrackType"] = (
-            capo_mediaconvert.types.cmfc_audio_track_type.serialize_json(
+            capo_mediaconvert.types.cmfc_audio_track_type._serialize_json(
                 value["audio_track_type"]
             )
         )
     if "c2pa_manifest" in value:
         import capo_mediaconvert.types.cmfc_c2pa_manifest
 
-        out["c2paManifest"] = capo_mediaconvert.types.cmfc_c2pa_manifest.serialize_json(
-            value["c2pa_manifest"]
+        out["c2paManifest"] = (
+            capo_mediaconvert.types.cmfc_c2pa_manifest._serialize_json(
+                value["c2pa_manifest"]
+            )
         )
     if "certificate_secret" in value:
         out["certificateSecret"] = value["certificate_secret"]
@@ -122,7 +124,7 @@ def serialize_json(value: CmfcSettings) -> dict:
         import capo_mediaconvert.types.cmfc_descriptive_video_service_flag
 
         out["descriptiveVideoServiceFlag"] = (
-            capo_mediaconvert.types.cmfc_descriptive_video_service_flag.serialize_json(
+            capo_mediaconvert.types.cmfc_descriptive_video_service_flag._serialize_json(
                 value["descriptive_video_service_flag"]
             )
         )
@@ -130,35 +132,37 @@ def serialize_json(value: CmfcSettings) -> dict:
         import capo_mediaconvert.types.cmfc_i_frame_only_manifest
 
         out["iFrameOnlyManifest"] = (
-            capo_mediaconvert.types.cmfc_i_frame_only_manifest.serialize_json(
+            capo_mediaconvert.types.cmfc_i_frame_only_manifest._serialize_json(
                 value["i_frame_only_manifest"]
             )
         )
     if "klv_metadata" in value:
         import capo_mediaconvert.types.cmfc_klv_metadata
 
-        out["klvMetadata"] = capo_mediaconvert.types.cmfc_klv_metadata.serialize_json(
+        out["klvMetadata"] = capo_mediaconvert.types.cmfc_klv_metadata._serialize_json(
             value["klv_metadata"]
         )
     if "manifest_metadata_signaling" in value:
         import capo_mediaconvert.types.cmfc_manifest_metadata_signaling
 
         out["manifestMetadataSignaling"] = (
-            capo_mediaconvert.types.cmfc_manifest_metadata_signaling.serialize_json(
+            capo_mediaconvert.types.cmfc_manifest_metadata_signaling._serialize_json(
                 value["manifest_metadata_signaling"]
             )
         )
     if "scte35_esam" in value:
         import capo_mediaconvert.types.cmfc_scte35_esam
 
-        out["scte35Esam"] = capo_mediaconvert.types.cmfc_scte35_esam.serialize_json(
+        out["scte35Esam"] = capo_mediaconvert.types.cmfc_scte35_esam._serialize_json(
             value["scte35_esam"]
         )
     if "scte35_source" in value:
         import capo_mediaconvert.types.cmfc_scte35_source
 
-        out["scte35Source"] = capo_mediaconvert.types.cmfc_scte35_source.serialize_json(
-            value["scte35_source"]
+        out["scte35Source"] = (
+            capo_mediaconvert.types.cmfc_scte35_source._serialize_json(
+                value["scte35_source"]
+            )
         )
     if "signing_kms_key" in value:
         out["signingKmsKey"] = value["signing_kms_key"]
@@ -166,7 +170,7 @@ def serialize_json(value: CmfcSettings) -> dict:
         import capo_mediaconvert.types.cmfc_timed_metadata
 
         out["timedMetadata"] = (
-            capo_mediaconvert.types.cmfc_timed_metadata.serialize_json(
+            capo_mediaconvert.types.cmfc_timed_metadata._serialize_json(
                 value["timed_metadata"]
             )
         )
@@ -174,7 +178,7 @@ def serialize_json(value: CmfcSettings) -> dict:
         import capo_mediaconvert.types.cmfc_timed_metadata_box_version
 
         out["timedMetadataBoxVersion"] = (
-            capo_mediaconvert.types.cmfc_timed_metadata_box_version.serialize_json(
+            capo_mediaconvert.types.cmfc_timed_metadata_box_version._serialize_json(
                 value["timed_metadata_box_version"]
             )
         )
@@ -185,13 +189,13 @@ def serialize_json(value: CmfcSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CmfcSettings:
+def _deserialize_json(data: dict) -> CmfcSettings:
     out: CmfcSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioDuration") is not None:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audio_duration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.deserialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._deserialize_json(
                 data["audioDuration"]
             )
         )
@@ -203,7 +207,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_audio_track_type
 
         out["audio_track_type"] = (
-            capo_mediaconvert.types.cmfc_audio_track_type.deserialize_json(
+            capo_mediaconvert.types.cmfc_audio_track_type._deserialize_json(
                 data["audioTrackType"]
             )
         )
@@ -211,7 +215,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_c2pa_manifest
 
         out["c2pa_manifest"] = (
-            capo_mediaconvert.types.cmfc_c2pa_manifest.deserialize_json(
+            capo_mediaconvert.types.cmfc_c2pa_manifest._deserialize_json(
                 data["c2paManifest"]
             )
         )
@@ -221,7 +225,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_descriptive_video_service_flag
 
         out["descriptive_video_service_flag"] = (
-            capo_mediaconvert.types.cmfc_descriptive_video_service_flag.deserialize_json(
+            capo_mediaconvert.types.cmfc_descriptive_video_service_flag._deserialize_json(
                 data["descriptiveVideoServiceFlag"]
             )
         )
@@ -229,7 +233,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_i_frame_only_manifest
 
         out["i_frame_only_manifest"] = (
-            capo_mediaconvert.types.cmfc_i_frame_only_manifest.deserialize_json(
+            capo_mediaconvert.types.cmfc_i_frame_only_manifest._deserialize_json(
                 data["iFrameOnlyManifest"]
             )
         )
@@ -237,7 +241,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_klv_metadata
 
         out["klv_metadata"] = (
-            capo_mediaconvert.types.cmfc_klv_metadata.deserialize_json(
+            capo_mediaconvert.types.cmfc_klv_metadata._deserialize_json(
                 data["klvMetadata"]
             )
         )
@@ -245,21 +249,21 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_manifest_metadata_signaling
 
         out["manifest_metadata_signaling"] = (
-            capo_mediaconvert.types.cmfc_manifest_metadata_signaling.deserialize_json(
+            capo_mediaconvert.types.cmfc_manifest_metadata_signaling._deserialize_json(
                 data["manifestMetadataSignaling"]
             )
         )
     if data.get("scte35Esam") is not None:
         import capo_mediaconvert.types.cmfc_scte35_esam
 
-        out["scte35_esam"] = capo_mediaconvert.types.cmfc_scte35_esam.deserialize_json(
+        out["scte35_esam"] = capo_mediaconvert.types.cmfc_scte35_esam._deserialize_json(
             data["scte35Esam"]
         )
     if data.get("scte35Source") is not None:
         import capo_mediaconvert.types.cmfc_scte35_source
 
         out["scte35_source"] = (
-            capo_mediaconvert.types.cmfc_scte35_source.deserialize_json(
+            capo_mediaconvert.types.cmfc_scte35_source._deserialize_json(
                 data["scte35Source"]
             )
         )
@@ -269,7 +273,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_timed_metadata
 
         out["timed_metadata"] = (
-            capo_mediaconvert.types.cmfc_timed_metadata.deserialize_json(
+            capo_mediaconvert.types.cmfc_timed_metadata._deserialize_json(
                 data["timedMetadata"]
             )
         )
@@ -277,7 +281,7 @@ def deserialize_json(data: dict) -> CmfcSettings:
         import capo_mediaconvert.types.cmfc_timed_metadata_box_version
 
         out["timed_metadata_box_version"] = (
-            capo_mediaconvert.types.cmfc_timed_metadata_box_version.deserialize_json(
+            capo_mediaconvert.types.cmfc_timed_metadata_box_version._deserialize_json(
                 data["timedMetadataBoxVersion"]
             )
         )

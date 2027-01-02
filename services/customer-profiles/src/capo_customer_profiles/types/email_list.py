@@ -9,9 +9,9 @@ EmailList: TypeAlias = list["capo_customer_profiles.types.string1_to255.string1T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailList) -> list:
+def _serialize_json(value: EmailList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EmailList:
+def _deserialize_json(data: list) -> EmailList:
     return [item for item in data if item is not None]

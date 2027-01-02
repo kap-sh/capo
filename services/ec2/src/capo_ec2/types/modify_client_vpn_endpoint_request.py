@@ -81,7 +81,7 @@ class ModifyClientVpnEndpointRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyClientVpnEndpointRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -96,13 +96,13 @@ def serialize_ec2_query(
     if "connection_log_options" in value:
         import capo_ec2.types.connection_log_options
 
-        capo_ec2.types.connection_log_options.serialize_ec2_query(
+        capo_ec2.types.connection_log_options._serialize_ec2_query(
             value["connection_log_options"], pairs, f"{key_prefix}ConnectionLogOptions"
         )
     if "dns_servers" in value:
         import capo_ec2.types.dns_servers_options_modify_structure
 
-        capo_ec2.types.dns_servers_options_modify_structure.serialize_ec2_query(
+        capo_ec2.types.dns_servers_options_modify_structure._serialize_ec2_query(
             value["dns_servers"], pairs, f"{key_prefix}DnsServers"
         )
     if "vpn_port" in value:
@@ -118,7 +118,7 @@ def serialize_ec2_query(
     if "security_group_ids" in value:
         import capo_ec2.types.client_vpn_security_group_id_set
 
-        capo_ec2.types.client_vpn_security_group_id_set.serialize_ec2_query(
+        capo_ec2.types.client_vpn_security_group_id_set._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "vpc_id" in value:
@@ -126,13 +126,13 @@ def serialize_ec2_query(
     if "self_service_portal" in value:
         import capo_ec2.types.self_service_portal
 
-        capo_ec2.types.self_service_portal.serialize_ec2_query(
+        capo_ec2.types.self_service_portal._serialize_ec2_query(
             value["self_service_portal"], pairs, f"{key_prefix}SelfServicePortal"
         )
     if "client_connect_options" in value:
         import capo_ec2.types.client_connect_options
 
-        capo_ec2.types.client_connect_options.serialize_ec2_query(
+        capo_ec2.types.client_connect_options._serialize_ec2_query(
             value["client_connect_options"], pairs, f"{key_prefix}ClientConnectOptions"
         )
     if "session_timeout_hours" in value:
@@ -142,7 +142,7 @@ def serialize_ec2_query(
     if "client_login_banner_options" in value:
         import capo_ec2.types.client_login_banner_options
 
-        capo_ec2.types.client_login_banner_options.serialize_ec2_query(
+        capo_ec2.types.client_login_banner_options._serialize_ec2_query(
             value["client_login_banner_options"],
             pairs,
             f"{key_prefix}ClientLoginBannerOptions",
@@ -150,7 +150,7 @@ def serialize_ec2_query(
     if "client_route_enforcement_options" in value:
         import capo_ec2.types.client_route_enforcement_options
 
-        capo_ec2.types.client_route_enforcement_options.serialize_ec2_query(
+        capo_ec2.types.client_route_enforcement_options._serialize_ec2_query(
             value["client_route_enforcement_options"],
             pairs,
             f"{key_prefix}ClientRouteEnforcementOptions",
@@ -165,7 +165,7 @@ def serialize_ec2_query(
     if "transit_gateway_configuration" in value:
         import capo_ec2.types.transit_gateway_configuration_input_structure
 
-        capo_ec2.types.transit_gateway_configuration_input_structure.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_configuration_input_structure._serialize_ec2_query(
             value["transit_gateway_configuration"],
             pairs,
             f"{key_prefix}TransitGatewayConfiguration",
@@ -173,6 +173,6 @@ def serialize_ec2_query(
     if "device_posture_options" in value:
         import capo_ec2.types.device_posture_options
 
-        capo_ec2.types.device_posture_options.serialize_ec2_query(
+        capo_ec2.types.device_posture_options._serialize_ec2_query(
             value["device_posture_options"], pairs, f"{key_prefix}DevicePostureOptions"
         )

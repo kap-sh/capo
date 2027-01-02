@@ -21,7 +21,7 @@ class CfnStackParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CfnStackParameter:
+def _deserialize_aws_json_1_1(data: dict) -> CfnStackParameter:
     out: CfnStackParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

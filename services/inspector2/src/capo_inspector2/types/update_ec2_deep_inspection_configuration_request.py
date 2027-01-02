@@ -16,14 +16,14 @@ class UpdateEc2DeepInspectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEc2DeepInspectionConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateEc2DeepInspectionConfigurationRequest) -> dict:
     out: dict = {}
     if "activate_deep_inspection" in value:
         out["activateDeepInspection"] = value["activate_deep_inspection"]
     if "package_paths" in value:
         import capo_inspector2.types.path_list
 
-        out["packagePaths"] = capo_inspector2.types.path_list.serialize_json(
+        out["packagePaths"] = capo_inspector2.types.path_list._serialize_json(
             value["package_paths"]
         )
     return out

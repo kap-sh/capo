@@ -18,14 +18,14 @@ class CreateVpcPeeringConnectionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVpcPeeringConnectionResult:
+def _deserialize_ec2_query(el: Element) -> CreateVpcPeeringConnectionResult:
     out: CreateVpcPeeringConnectionResult = {}  # type: ignore[typeddict-item]
     child_vpc_peering_connection = el.find("vpcPeeringConnection")
     if child_vpc_peering_connection is not None:
         import capo_ec2.types.vpc_peering_connection
 
         out["vpc_peering_connection"] = (
-            capo_ec2.types.vpc_peering_connection.deserialize_ec2_query(
+            capo_ec2.types.vpc_peering_connection._deserialize_ec2_query(
                 child_vpc_peering_connection
             )
         )

@@ -12,9 +12,9 @@ ProvisionedControlPlaneTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedControlPlaneTier) -> str:
+def _serialize_json(value: ProvisionedControlPlaneTier) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProvisionedControlPlaneTier:
+def _deserialize_json(data: str) -> ProvisionedControlPlaneTier:
     return cast(ProvisionedControlPlaneTier, data)

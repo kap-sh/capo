@@ -41,7 +41,7 @@ class ProfileQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileQuestion:
+def _deserialize_json(data: dict) -> ProfileQuestion:
     out: ProfileQuestion = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ProfileQuestion:
         import capo_wellarchitected.types.profile_question_choices
 
         out["question_choices"] = (
-            capo_wellarchitected.types.profile_question_choices.deserialize_json(
+            capo_wellarchitected.types.profile_question_choices._deserialize_json(
                 data["QuestionChoices"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ProfileQuestion:
         import capo_wellarchitected.types.selected_choice_ids
 
         out["selected_choice_ids"] = (
-            capo_wellarchitected.types.selected_choice_ids.deserialize_json(
+            capo_wellarchitected.types.selected_choice_ids._deserialize_json(
                 data["SelectedChoiceIds"]
             )
         )

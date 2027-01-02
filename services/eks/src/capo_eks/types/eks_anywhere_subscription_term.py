@@ -19,19 +19,21 @@ class EksAnywhereSubscriptionTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAnywhereSubscriptionTerm) -> dict:
+def _serialize_json(value: EksAnywhereSubscriptionTerm) -> dict:
     out: dict = {}
     out["duration"] = value.get("duration", 0)
     if "unit" in value:
         import capo_eks.types.eks_anywhere_subscription_term_unit
 
-        out["unit"] = capo_eks.types.eks_anywhere_subscription_term_unit.serialize_json(
-            value["unit"]
+        out["unit"] = (
+            capo_eks.types.eks_anywhere_subscription_term_unit._serialize_json(
+                value["unit"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksAnywhereSubscriptionTerm:
+def _deserialize_json(data: dict) -> EksAnywhereSubscriptionTerm:
     out: EksAnywhereSubscriptionTerm = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]
@@ -41,7 +43,7 @@ def deserialize_json(data: dict) -> EksAnywhereSubscriptionTerm:
         import capo_eks.types.eks_anywhere_subscription_term_unit
 
         out["unit"] = (
-            capo_eks.types.eks_anywhere_subscription_term_unit.deserialize_json(
+            capo_eks.types.eks_anywhere_subscription_term_unit._deserialize_json(
                 data["unit"]
             )
         )

@@ -26,7 +26,7 @@ class AgentCollaboratorInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentCollaboratorInvocationOutput:
+def _deserialize_json(data: dict) -> AgentCollaboratorInvocationOutput:
     out: AgentCollaboratorInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentCollaboratorName") is not None:
         out["agent_collaborator_name"] = data["agentCollaboratorName"]
@@ -36,26 +36,26 @@ def deserialize_json(data: dict) -> AgentCollaboratorInvocationOutput:
         import capo_bedrock_agent_runtime.types.agent_collaborator_output_payload
 
         out["output"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_output_payload.deserialize_json(
+            capo_bedrock_agent_runtime.types.agent_collaborator_output_payload._deserialize_json(
                 data["output"]
             )
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: AgentCollaboratorInvocationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: AgentCollaboratorInvocationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         import capo_bedrock_agent_runtime.types.agent_collaborator_output_payload
 
         out["output"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_output_payload.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agent_collaborator_output_payload._redact_sensitive(
                 value["output"]
             )
         )

@@ -93,7 +93,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCapacityProvider")
         )
         input_: capo_ecs.types.create_capacity_provider_request.CreateCapacityProviderRequest = {
@@ -167,7 +167,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCapacityProvider")
         )
         input_: capo_ecs.types.update_capacity_provider_request.UpdateCapacityProviderRequest = {
@@ -232,7 +232,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_ecs.types.delete_capacity_provider_request.DeleteCapacityProviderRequest = {
@@ -304,7 +304,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeCapacityProviders")
         )
         input_: capo_ecs.types.describe_capacity_providers_request.DescribeCapacityProvidersRequest = {}
@@ -388,7 +388,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCapacityProvider")
         )
         input_: capo_ecs.types.create_capacity_provider_request.CreateCapacityProviderRequest = {
@@ -463,7 +463,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCapacityProvider")
         )
         input_: capo_ecs.types.update_capacity_provider_request.UpdateCapacityProviderRequest = {
@@ -529,7 +529,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_ecs.types.delete_capacity_provider_request.DeleteCapacityProviderRequest = {
@@ -602,7 +602,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeCapacityProviders")
         )
         input_: capo_ecs.types.describe_capacity_providers_request.DescribeCapacityProvidersRequest = {}

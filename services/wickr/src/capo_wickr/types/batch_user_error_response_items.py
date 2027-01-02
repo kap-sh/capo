@@ -11,7 +11,7 @@ BatchUserErrorResponseItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUserErrorResponseItems:
+def _deserialize_json(data: list) -> BatchUserErrorResponseItems:
     import capo_wickr.types.batch_user_error_response_item
 
     out: BatchUserErrorResponseItems = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchUserErrorResponseItems:
         if item is None:
             continue
         out.append(
-            capo_wickr.types.batch_user_error_response_item.deserialize_json(item)
+            capo_wickr.types.batch_user_error_response_item._deserialize_json(item)
         )
     return out

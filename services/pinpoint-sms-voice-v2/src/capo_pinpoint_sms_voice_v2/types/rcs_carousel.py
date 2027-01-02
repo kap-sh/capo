@@ -16,13 +16,13 @@ class RcsCarousel(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsCarousel) -> dict:
+def _serialize_aws_json_1_0(value: RcsCarousel) -> dict:
     out: dict = {}
     out["CardWidth"] = value["card_width"]
     import capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content_list
 
     out["CardContents"] = (
-        capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content_list._serialize_aws_json_1_0(
             value["card_contents"]
         )
     )

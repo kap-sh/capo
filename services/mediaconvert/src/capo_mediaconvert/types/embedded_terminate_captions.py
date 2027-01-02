@@ -10,9 +10,9 @@ EmbeddedTerminateCaptions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedTerminateCaptions) -> str:
+def _serialize_json(value: EmbeddedTerminateCaptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddedTerminateCaptions:
+def _deserialize_json(data: str) -> EmbeddedTerminateCaptions:
     return cast(EmbeddedTerminateCaptions, data)

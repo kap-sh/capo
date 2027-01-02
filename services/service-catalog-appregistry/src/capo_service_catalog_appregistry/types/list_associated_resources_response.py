@@ -19,13 +19,13 @@ class ListAssociatedResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssociatedResourcesResponse:
+def _deserialize_json(data: dict) -> ListAssociatedResourcesResponse:
     out: ListAssociatedResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_service_catalog_appregistry.types.resources
 
         out["resources"] = (
-            capo_service_catalog_appregistry.types.resources.deserialize_json(
+            capo_service_catalog_appregistry.types.resources._deserialize_json(
                 data["resources"]
             )
         )

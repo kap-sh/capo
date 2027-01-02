@@ -10,9 +10,9 @@ Mp2CodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp2CodingMode) -> str:
+def _serialize_json(value: Mp2CodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp2CodingMode:
+def _deserialize_json(data: str) -> Mp2CodingMode:
     return cast(Mp2CodingMode, data)

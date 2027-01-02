@@ -32,7 +32,7 @@ class ListFirewallRuleGroupAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRuleGroupAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFirewallRuleGroupAssociationsRequest) -> dict:
     out: dict = {}
     if "firewall_rule_group_id" in value:
         out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListFirewallRuleGroupAssociationsRequest) -> d
         import capo_route53resolver.types.firewall_rule_group_association_status
 
         out["Status"] = (
-            capo_route53resolver.types.firewall_rule_group_association_status.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_association_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )

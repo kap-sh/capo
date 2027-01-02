@@ -19,9 +19,11 @@ class DeregisterTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterTargetsRequest) -> dict:
+def _serialize_json(value: DeregisterTargetsRequest) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.target_list
 
-    out["targets"] = capo_vpc_lattice.types.target_list.serialize_json(value["targets"])
+    out["targets"] = capo_vpc_lattice.types.target_list._serialize_json(
+        value["targets"]
+    )
     return out

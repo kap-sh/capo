@@ -13,7 +13,7 @@ class S3Statistics(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> S3Statistics:
+def _deserialize_aws_json_1_0(data: dict) -> S3Statistics:
     out: S3Statistics = {}  # type: ignore[typeddict-item]
     if data.get("objectsDiscovered") is not None:
         out["objects_discovered"] = data["objectsDiscovered"]

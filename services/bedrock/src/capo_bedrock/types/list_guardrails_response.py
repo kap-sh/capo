@@ -17,12 +17,12 @@ class ListGuardrailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGuardrailsResponse:
+def _deserialize_json(data: dict) -> ListGuardrailsResponse:
     out: ListGuardrailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("guardrails") is not None:
         import capo_bedrock.types.guardrail_summaries
 
-        out["guardrails"] = capo_bedrock.types.guardrail_summaries.deserialize_json(
+        out["guardrails"] = capo_bedrock.types.guardrail_summaries._deserialize_json(
             data["guardrails"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListGuardrailsResponse:
     return out
 
 
-def redact_sensitive(value: ListGuardrailsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListGuardrailsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "guardrails" in value:
         import capo_bedrock.types.guardrail_summaries
 
-        out["guardrails"] = capo_bedrock.types.guardrail_summaries.redact_sensitive(
+        out["guardrails"] = capo_bedrock.types.guardrail_summaries._redact_sensitive(
             value["guardrails"]
         )
     return out

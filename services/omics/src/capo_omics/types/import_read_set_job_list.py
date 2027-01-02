@@ -11,12 +11,12 @@ ImportReadSetJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportReadSetJobList:
+def _deserialize_json(data: list) -> ImportReadSetJobList:
     import capo_omics.types.import_read_set_job_item
 
     out: ImportReadSetJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.import_read_set_job_item.deserialize_json(item))
+        out.append(capo_omics.types.import_read_set_job_item._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class ListIntegrationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntegrationsOutput:
+def _deserialize_json(data: dict) -> ListIntegrationsOutput:
     out: ListIntegrationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationSummaries") is not None:
         import capo_securityagent.types.integration_summary_list
 
         out["integration_summaries"] = (
-            capo_securityagent.types.integration_summary_list.deserialize_json(
+            capo_securityagent.types.integration_summary_list._deserialize_json(
                 data["integrationSummaries"]
             )
         )

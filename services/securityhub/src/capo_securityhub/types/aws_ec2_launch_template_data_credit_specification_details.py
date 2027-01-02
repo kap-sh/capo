@@ -14,14 +14,14 @@ class AwsEc2LaunchTemplateDataCreditSpecificationDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataCreditSpecificationDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataCreditSpecificationDetails) -> dict:
     out: dict = {}
     if "cpu_credits" in value:
         out["CpuCredits"] = value["cpu_credits"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataCreditSpecificationDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataCreditSpecificationDetails:
     out: AwsEc2LaunchTemplateDataCreditSpecificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("CpuCredits") is not None:
         out["cpu_credits"] = data["CpuCredits"]

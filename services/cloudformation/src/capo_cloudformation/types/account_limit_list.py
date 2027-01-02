@@ -13,19 +13,19 @@ AccountLimitList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountLimitList:
+def _deserialize_query(el: Element) -> AccountLimitList:
     import capo_cloudformation.types.account_limit
 
     out: AccountLimitList = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.account_limit.deserialize_query(child))
+        out.append(capo_cloudformation.types.account_limit._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AccountLimitList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AccountLimitList:
     import capo_cloudformation.types.account_limit
 
     out: AccountLimitList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.account_limit.deserialize_query(child))
+        out.append(capo_cloudformation.types.account_limit._deserialize_query(child))
     return out

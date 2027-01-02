@@ -17,7 +17,7 @@ class ValidatePullThroughCacheRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidatePullThroughCacheRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: ValidatePullThroughCacheRuleRequest) -> dict:
     out: dict = {}
     out["ecrRepositoryPrefix"] = value["ecr_repository_prefix"]
     if "registry_id" in value:

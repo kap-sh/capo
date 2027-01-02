@@ -30,7 +30,7 @@ class UpdateCustomMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomMetricResponse:
+def _deserialize_json(data: dict) -> UpdateCustomMetricResponse:
     out: UpdateCustomMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateCustomMetricResponse:
     if data.get("metricType") is not None:
         import capo_iot.types.custom_metric_type
 
-        out["metric_type"] = capo_iot.types.custom_metric_type.deserialize_json(
+        out["metric_type"] = capo_iot.types.custom_metric_type._deserialize_json(
             data["metricType"]
         )
     if data.get("displayName") is not None:
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> UpdateCustomMetricResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["creation_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iot.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.timestamp
 
-        out["last_modified_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.timestamp._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

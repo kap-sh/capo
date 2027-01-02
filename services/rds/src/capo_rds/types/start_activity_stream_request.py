@@ -26,7 +26,7 @@ class StartActivityStreamRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StartActivityStreamRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "mode" in value:
         import capo_rds.types.activity_stream_mode
 
-        capo_rds.types.activity_stream_mode.serialize_query(
+        capo_rds.types.activity_stream_mode._serialize_query(
             value["mode"], pairs, f"{key_prefix}Mode"
         )
     if "kms_key_id" in value:

@@ -17,15 +17,15 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     import capo_mpa.types.tag_key_list
 
-    out["TagKeys"] = capo_mpa.types.tag_key_list.serialize_json(value["tag_keys"])
+    out["TagKeys"] = capo_mpa.types.tag_key_list._serialize_json(value["tag_keys"])
     return out
 
 
-def redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_keys" in value:
         out["tag_keys"] = "*** Sensitive Data Redacted ***"

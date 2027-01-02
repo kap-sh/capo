@@ -20,7 +20,7 @@ class StartTestRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTestRunResponse:
+def _deserialize_json(data: dict) -> StartTestRunResponse:
     out: StartTestRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("testRunId") is not None:
         out["test_run_id"] = data["testRunId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartTestRunResponse:
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.test_run_status
 
-        out["status"] = capo_resiliencehubv2.types.test_run_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.test_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> StartTestRunResponse:
         import capo_resiliencehubv2.types.experiment_arn_list
 
         out["experiment_arns"] = (
-            capo_resiliencehubv2.types.experiment_arn_list.deserialize_json(
+            capo_resiliencehubv2.types.experiment_arn_list._deserialize_json(
                 data["experimentArns"]
             )
         )

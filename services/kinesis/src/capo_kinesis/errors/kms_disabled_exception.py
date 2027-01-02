@@ -19,7 +19,7 @@ class KMSDisabledException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KMSDisabledException_:
+def _deserialize_aws_json_1_1(data: dict) -> KMSDisabledException_:
     out: KMSDisabledException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -49,16 +49,16 @@ class KMSDisabledException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "KMSDisabledException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
 
-def deserialize_event_aws_json_1_1(message: Message) -> KMSDisabledException_:
+def _deserialize_event_aws_json_1_1(message: Message) -> KMSDisabledException_:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: KMSDisabledException_ = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_1(json.loads(payload))
+        out = _deserialize_aws_json_1_1(json.loads(payload))
     return out

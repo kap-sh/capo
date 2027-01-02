@@ -14,10 +14,10 @@ class ArgoCdNetworkAccessConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArgoCdNetworkAccessConfigResponse:
+def _deserialize_json(data: dict) -> ArgoCdNetworkAccessConfigResponse:
     out: ArgoCdNetworkAccessConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpceIds") is not None:
         import capo_eks.types.string_list
 
-        out["vpce_ids"] = capo_eks.types.string_list.deserialize_json(data["vpceIds"])
+        out["vpce_ids"] = capo_eks.types.string_list._deserialize_json(data["vpceIds"])
     return out

@@ -14,12 +14,12 @@ class TemplateActionsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateActionsRequestFilters) -> dict:
+def _serialize_json(value: TemplateActionsRequestFilters) -> dict:
     out: dict = {}
     if "action_i_ds" in value:
         import capo_mgn.types.action_i_ds
 
-        out["actionIDs"] = capo_mgn.types.action_i_ds.serialize_json(
+        out["actionIDs"] = capo_mgn.types.action_i_ds._serialize_json(
             value["action_i_ds"]
         )
     return out

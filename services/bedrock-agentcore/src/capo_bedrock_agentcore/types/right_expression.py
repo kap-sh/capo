@@ -19,7 +19,7 @@ RightExpression: TypeAlias = RightExpressionMetadataValueMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RightExpression) -> dict:
+def _serialize_json(value: RightExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RightExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: RightExpression) -> dict:
         import capo_bedrock_agentcore.types.metadata_value
 
         return {
-            "metadataValue": capo_bedrock_agentcore.types.metadata_value.serialize_json(
+            "metadataValue": capo_bedrock_agentcore.types.metadata_value._serialize_json(
                 value["metadataValue"]
             )
         }

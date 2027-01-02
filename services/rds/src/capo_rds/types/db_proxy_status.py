@@ -18,9 +18,9 @@ DBProxyStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DBProxyStatus:
+def _from_query_text(text: str) -> DBProxyStatus:
     return cast(DBProxyStatus, text)
 
 
-def deserialize_query(el: Element) -> DBProxyStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DBProxyStatus:
+    return _from_query_text(el.text or "")

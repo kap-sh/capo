@@ -30,7 +30,7 @@ class UpdateUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserDetails) -> dict:
+def _serialize_json(value: UpdateUserDetails) -> dict:
     out: dict = {}
     if "first_name" in value:
         out["firstName"] = value["first_name"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateUserDetails) -> dict:
         import capo_wickr.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_wickr.types.security_group_id_list.serialize_json(
+            capo_wickr.types.security_group_id_list._serialize_json(
                 value["security_group_ids"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateUserDetails) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateUserDetails) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

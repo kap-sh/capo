@@ -26,14 +26,14 @@ class QuickResponseFilterField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseFilterField) -> dict:
+def _serialize_json(value: QuickResponseFilterField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "values" in value:
         import capo_wisdom.types.quick_response_filter_value_list
 
         out["values"] = (
-            capo_wisdom.types.quick_response_filter_value_list.serialize_json(
+            capo_wisdom.types.quick_response_filter_value_list._serialize_json(
                 value["values"]
             )
         )

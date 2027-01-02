@@ -21,7 +21,7 @@ class PermissionGroupParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionGroupParams) -> dict:
+def _serialize_json(value: PermissionGroupParams) -> dict:
     out: dict = {}
     if "permission_group_id" in value:
         out["permissionGroupId"] = value["permission_group_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: PermissionGroupParams) -> dict:
         import capo_finspace_data.types.resource_permissions_list
 
         out["datasetPermissions"] = (
-            capo_finspace_data.types.resource_permissions_list.serialize_json(
+            capo_finspace_data.types.resource_permissions_list._serialize_json(
                 value["dataset_permissions"]
             )
         )

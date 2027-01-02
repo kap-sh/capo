@@ -32,7 +32,7 @@ class UpdateCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCapacityProviderOutput:
+def _deserialize_json(data: dict) -> UpdateCapacityProviderOutput:
     out: UpdateCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderId") is not None:
         out["capacity_provider_id"] = data["capacityProviderId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpdateCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.capacity_provider_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_status._deserialize_json(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> UpdateCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> UpdateCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

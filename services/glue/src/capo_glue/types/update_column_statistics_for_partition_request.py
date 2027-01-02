@@ -27,7 +27,7 @@ class UpdateColumnStatisticsForPartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateColumnStatisticsForPartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateColumnStatisticsForPartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: UpdateColumnStatisticsForPartitionRequest) -> 
     out["TableName"] = value["table_name"]
     import capo_glue.types.value_string_list
 
-    out["PartitionValues"] = capo_glue.types.value_string_list.serialize_aws_json_1_1(
+    out["PartitionValues"] = capo_glue.types.value_string_list._serialize_aws_json_1_1(
         value["partition_values"]
     )
     import capo_glue.types.update_column_statistics_list
 
     out["ColumnStatisticsList"] = (
-        capo_glue.types.update_column_statistics_list.serialize_aws_json_1_1(
+        capo_glue.types.update_column_statistics_list._serialize_aws_json_1_1(
             value["column_statistics_list"]
         )
     )

@@ -79,7 +79,7 @@ class DelegationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DelegationRequest:
+def _deserialize_query(el: Element) -> DelegationRequest:
     out: DelegationRequest = {}  # type: ignore[typeddict-item]
     child_delegation_request_id = el.find("DelegationRequestId")
     if child_delegation_request_id is not None:
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> DelegationRequest:
     if child_permissions is not None:
         import capo_iam.types.delegation_permission
 
-        out["permissions"] = capo_iam.types.delegation_permission.deserialize_query(
+        out["permissions"] = capo_iam.types.delegation_permission._deserialize_query(
             child_permissions
         )
     child_permission_policy = el.find("PermissionPolicy")
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> DelegationRequest:
         import capo_iam.types.role_permission_restriction_arn_list_type
 
         out["role_permission_restriction_arns"] = (
-            capo_iam.types.role_permission_restriction_arn_list_type.deserialize_query(
+            capo_iam.types.role_permission_restriction_arn_list_type._deserialize_query(
                 child_role_permission_restriction_arns
             )
         )
@@ -122,12 +122,12 @@ def deserialize_query(el: Element) -> DelegationRequest:
     if child_state is not None:
         import capo_iam.types.state_type
 
-        out["state"] = capo_iam.types.state_type.deserialize_query(child_state)
+        out["state"] = capo_iam.types.state_type._deserialize_query(child_state)
     child_expiration_time = el.find("ExpirationTime")
     if child_expiration_time is not None:
         import capo_iam.types.date_type
 
-        out["expiration_time"] = capo_iam.types.date_type.deserialize_query(
+        out["expiration_time"] = capo_iam.types.date_type._deserialize_query(
             child_expiration_time
         )
     child_requestor_id = el.find("RequestorId")
@@ -140,7 +140,7 @@ def deserialize_query(el: Element) -> DelegationRequest:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_session_duration = el.find("SessionDuration")
@@ -166,7 +166,7 @@ def deserialize_query(el: Element) -> DelegationRequest:
     if child_updated_time is not None:
         import capo_iam.types.date_type
 
-        out["updated_time"] = capo_iam.types.date_type.deserialize_query(
+        out["updated_time"] = capo_iam.types.date_type._deserialize_query(
             child_updated_time
         )
     return out

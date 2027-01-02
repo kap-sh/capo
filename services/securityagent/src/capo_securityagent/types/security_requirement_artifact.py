@@ -20,27 +20,27 @@ class SecurityRequirementArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityRequirementArtifact) -> dict:
+def _serialize_json(value: SecurityRequirementArtifact) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_securityagent.types.security_requirement_artifact_format
 
     out["format"] = (
-        capo_securityagent.types.security_requirement_artifact_format.serialize_json(
+        capo_securityagent.types.security_requirement_artifact_format._serialize_json(
             value["format"]
         )
     )
     import capo_securityagent.types.security_requirement_document_content
 
     out["content"] = (
-        capo_securityagent.types.security_requirement_document_content.serialize_json(
+        capo_securityagent.types.security_requirement_document_content._serialize_json(
             value["content"]
         )
     )
     return out
 
 
-def redact_sensitive(value: SecurityRequirementArtifact) -> dict[str, Any]:
+def _redact_sensitive(value: SecurityRequirementArtifact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

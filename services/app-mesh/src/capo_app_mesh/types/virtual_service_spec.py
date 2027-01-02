@@ -16,23 +16,25 @@ class VirtualServiceSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualServiceSpec) -> dict:
+def _serialize_json(value: VirtualServiceSpec) -> dict:
     out: dict = {}
     if "provider" in value:
         import capo_app_mesh.types.virtual_service_provider
 
-        out["provider"] = capo_app_mesh.types.virtual_service_provider.serialize_json(
+        out["provider"] = capo_app_mesh.types.virtual_service_provider._serialize_json(
             value["provider"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualServiceSpec:
+def _deserialize_json(data: dict) -> VirtualServiceSpec:
     out: VirtualServiceSpec = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
         import capo_app_mesh.types.virtual_service_provider
 
-        out["provider"] = capo_app_mesh.types.virtual_service_provider.deserialize_json(
-            data["provider"]
+        out["provider"] = (
+            capo_app_mesh.types.virtual_service_provider._deserialize_json(
+                data["provider"]
+            )
         )
     return out

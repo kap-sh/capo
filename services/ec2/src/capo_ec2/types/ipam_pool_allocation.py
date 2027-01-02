@@ -37,7 +37,7 @@ class IpamPoolAllocation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPoolAllocation:
+def _deserialize_ec2_query(el: Element) -> IpamPoolAllocation:
     out: IpamPoolAllocation = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> IpamPoolAllocation:
         import capo_ec2.types.ipam_pool_allocation_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.ipam_pool_allocation_resource_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_allocation_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -70,5 +70,5 @@ def deserialize_ec2_query(el: Element) -> IpamPoolAllocation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

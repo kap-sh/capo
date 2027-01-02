@@ -35,9 +35,9 @@ MIGProfileType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MIGProfileType) -> str:
+def _serialize_aws_json_1_1(value: MIGProfileType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MIGProfileType:
+def _deserialize_aws_json_1_1(data: str) -> MIGProfileType:
     return cast(MIGProfileType, data)

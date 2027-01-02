@@ -16,7 +16,7 @@ class DataSetUsageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetUsageConfiguration) -> dict:
+def _serialize_json(value: DataSetUsageConfiguration) -> dict:
     out: dict = {}
     out["DisableUseAsDirectQuerySource"] = value.get(
         "disable_use_as_direct_query_source", False
@@ -27,7 +27,7 @@ def serialize_json(value: DataSetUsageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataSetUsageConfiguration:
+def _deserialize_json(data: dict) -> DataSetUsageConfiguration:
     out: DataSetUsageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DisableUseAsDirectQuerySource") is not None:
         out["disable_use_as_direct_query_source"] = data[

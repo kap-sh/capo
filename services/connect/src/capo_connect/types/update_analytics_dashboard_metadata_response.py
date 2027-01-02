@@ -8,6 +8,6 @@ class UpdateAnalyticsDashboardMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAnalyticsDashboardMetadataResponse:
+def _deserialize_json(data: dict) -> UpdateAnalyticsDashboardMetadataResponse:
     out: UpdateAnalyticsDashboardMetadataResponse = {}  # type: ignore[typeddict-item]
     return out

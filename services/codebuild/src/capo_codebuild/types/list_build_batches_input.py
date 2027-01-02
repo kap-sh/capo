@@ -23,12 +23,12 @@ class ListBuildBatchesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildBatchesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListBuildBatchesInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_codebuild.types.build_batch_filter
 
-        out["filter"] = capo_codebuild.types.build_batch_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_codebuild.types.build_batch_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "max_results" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListBuildBatchesInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -45,12 +45,12 @@ def serialize_aws_json_1_1(value: ListBuildBatchesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildBatchesInput) -> dict:
+def _serialize_cbor(value: ListBuildBatchesInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_codebuild.types.build_batch_filter
 
-        out["filter"] = capo_codebuild.types.build_batch_filter.serialize_cbor(
+        out["filter"] = capo_codebuild.types.build_batch_filter._serialize_cbor(
             value["filter"]
         )
     if "max_results" in value:
@@ -58,7 +58,7 @@ def serialize_cbor(value: ListBuildBatchesInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "next_token" in value:

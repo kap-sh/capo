@@ -19,12 +19,12 @@ class ServiceConnectAccessLogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectAccessLogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectAccessLogConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.service_connect_access_logging_format
 
     out["format"] = (
-        capo_ecs.types.service_connect_access_logging_format.serialize_aws_json_1_1(
+        capo_ecs.types.service_connect_access_logging_format._serialize_aws_json_1_1(
             value["format"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: ServiceConnectAccessLogConfiguration) -> dict:
         import capo_ecs.types.service_connect_include_query_parameters
 
         out["includeQueryParameters"] = (
-            capo_ecs.types.service_connect_include_query_parameters.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_include_query_parameters._serialize_aws_json_1_1(
                 value["include_query_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectAccessLogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectAccessLogConfiguration:
     out: ServiceConnectAccessLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_ecs.types.service_connect_access_logging_format
 
         out["format"] = (
-            capo_ecs.types.service_connect_access_logging_format.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_access_logging_format._deserialize_aws_json_1_1(
                 data["format"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectAccessLogConfiguration
         import capo_ecs.types.service_connect_include_query_parameters
 
         out["include_query_parameters"] = (
-            capo_ecs.types.service_connect_include_query_parameters.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_include_query_parameters._deserialize_aws_json_1_1(
                 data["includeQueryParameters"]
             )
         )

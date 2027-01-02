@@ -10,9 +10,9 @@ ServiceRevisionCleanup: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceRevisionCleanup) -> str:
+def _serialize_aws_json_1_1(value: ServiceRevisionCleanup) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ServiceRevisionCleanup:
+def _deserialize_aws_json_1_1(data: str) -> ServiceRevisionCleanup:
     return cast(ServiceRevisionCleanup, data)

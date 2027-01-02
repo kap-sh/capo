@@ -11,7 +11,7 @@ AssetInstanceCapacityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetInstanceCapacityList:
+def _deserialize_json(data: list) -> AssetInstanceCapacityList:
     import capo_outposts.types.asset_instance_type_capacity
 
     out: AssetInstanceCapacityList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssetInstanceCapacityList:
         if item is None:
             continue
         out.append(
-            capo_outposts.types.asset_instance_type_capacity.deserialize_json(item)
+            capo_outposts.types.asset_instance_type_capacity._deserialize_json(item)
         )
     return out

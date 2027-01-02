@@ -47,7 +47,7 @@ class GetUnfilteredPartitionsMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataRequest) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]
@@ -59,13 +59,13 @@ def serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataRequest) -> dic
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     import capo_glue.types.permission_type_list
 
     out["SupportedPermissionTypes"] = (
-        capo_glue.types.permission_type_list.serialize_aws_json_1_1(
+        capo_glue.types.permission_type_list._serialize_aws_json_1_1(
             value["supported_permission_types"]
         )
     )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataRequest) -> dic
     if "segment" in value:
         import capo_glue.types.segment
 
-        out["Segment"] = capo_glue.types.segment.serialize_aws_json_1_1(
+        out["Segment"] = capo_glue.types.segment._serialize_aws_json_1_1(
             value["segment"]
         )
     if "max_results" in value:
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataRequest) -> dic
         import capo_glue.types.query_session_context
 
         out["QuerySessionContext"] = (
-            capo_glue.types.query_session_context.serialize_aws_json_1_1(
+            capo_glue.types.query_session_context._serialize_aws_json_1_1(
                 value["query_session_context"]
             )
         )

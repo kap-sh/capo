@@ -21,7 +21,7 @@ DestinationTypeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTypeConfiguration) -> dict:
+def _serialize_json(value: DestinationTypeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DestinationTypeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: DestinationTypeConfiguration) -> dict:
         import capo_qconnect.types.context_data_destination_configuration
 
         return {
-            "contextData": capo_qconnect.types.context_data_destination_configuration.serialize_json(
+            "contextData": capo_qconnect.types.context_data_destination_configuration._serialize_json(
                 value["contextData"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: DestinationTypeConfiguration) -> dict:
         raise SerializationError("DestinationTypeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> DestinationTypeConfiguration:
+def _deserialize_json(data: dict) -> DestinationTypeConfiguration:
     if data.get("contextData") is not None:
         import capo_qconnect.types.context_data_destination_configuration
 
         return {
-            "contextData": capo_qconnect.types.context_data_destination_configuration.deserialize_json(
+            "contextData": capo_qconnect.types.context_data_destination_configuration._deserialize_json(
                 data["contextData"]
             )
         }
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> DestinationTypeConfiguration:
         )
 
 
-def redact_sensitive(value: DestinationTypeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DestinationTypeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contextData" in value:
         import capo_qconnect.types.context_data_destination_configuration
 
         out["contextData"] = (
-            capo_qconnect.types.context_data_destination_configuration.redact_sensitive(
+            capo_qconnect.types.context_data_destination_configuration._redact_sensitive(
                 value["contextData"]
             )
         )

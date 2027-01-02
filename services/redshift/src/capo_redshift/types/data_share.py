@@ -33,7 +33,7 @@ class DataShare(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataShare:
+def _deserialize_query(el: Element) -> DataShare:
     out: DataShare = {}  # type: ignore[typeddict-item]
     child_data_share_arn = el.find("DataShareArn")
     if child_data_share_arn is not None:
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> DataShare:
         import capo_redshift.types.data_share_association_list
 
         out["data_share_associations"] = (
-            capo_redshift.types.data_share_association_list.deserialize_query(
+            capo_redshift.types.data_share_association_list._deserialize_query(
                 child_data_share_associations
             )
         )
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> DataShare:
     if child_data_share_type is not None:
         import capo_redshift.types.data_share_type
 
-        out["data_share_type"] = capo_redshift.types.data_share_type.deserialize_query(
+        out["data_share_type"] = capo_redshift.types.data_share_type._deserialize_query(
             child_data_share_type
         )
     return out

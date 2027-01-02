@@ -11,13 +11,13 @@ ImplementationEffortList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImplementationEffortList) -> list:
+def _serialize_aws_json_1_0(value: ImplementationEffortList) -> list:
     import capo_cost_optimization_hub.types.implementation_effort
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_optimization_hub.types.implementation_effort.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.implementation_effort._serialize_aws_json_1_0(
                 item
             )
         )

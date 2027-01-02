@@ -10,5 +10,5 @@ ExperimentRunSource: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ExperimentRunSource:
+def _deserialize_cbor(data: str) -> ExperimentRunSource:
     return cast(ExperimentRunSource, data)

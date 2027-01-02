@@ -20,7 +20,7 @@ class DataSecurityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSecurityConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataSecurityConfig) -> dict:
     out: dict = {}
     if "model_kms_key_id" in value:
         out["ModelKmsKeyId"] = value["model_kms_key_id"]
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: DataSecurityConfig) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSecurityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataSecurityConfig:
     out: DataSecurityConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelKmsKeyId") is not None:
         out["model_kms_key_id"] = data["ModelKmsKeyId"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> DataSecurityConfig:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataSecurityConfig) -> dict:
+def _serialize_cbor(value: DataSecurityConfig) -> dict:
     out: dict = {}
     if "model_kms_key_id" in value:
         out["ModelKmsKeyId"] = value["model_kms_key_id"]
@@ -66,13 +66,13 @@ def serialize_cbor(value: DataSecurityConfig) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DataSecurityConfig:
+def _deserialize_cbor(data: dict) -> DataSecurityConfig:
     out: DataSecurityConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelKmsKeyId") is not None:
         out["model_kms_key_id"] = data["ModelKmsKeyId"]
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> DataSecurityConfig:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     return out

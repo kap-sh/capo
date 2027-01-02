@@ -22,14 +22,14 @@ class DeleteDatasetExamplesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDatasetExamplesRequest) -> dict:
+def _serialize_json(value: DeleteDatasetExamplesRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_agentcore_control.types.example_id_list
 
     out["exampleIds"] = (
-        capo_bedrock_agentcore_control.types.example_id_list.serialize_json(
+        capo_bedrock_agentcore_control.types.example_id_list._serialize_json(
             value["example_ids"]
         )
     )

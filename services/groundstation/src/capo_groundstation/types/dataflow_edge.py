@@ -9,9 +9,9 @@ DataflowEdge: TypeAlias = list["capo_groundstation.types.config_arn.ConfigArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataflowEdge) -> list:
+def _serialize_json(value: DataflowEdge) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DataflowEdge:
+def _deserialize_json(data: list) -> DataflowEdge:
     return [item for item in data if item is not None]

@@ -11,12 +11,12 @@ SpaceResourceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpaceResourceSummaries:
+def _deserialize_json(data: list) -> SpaceResourceSummaries:
     import capo_quicksight.types.space_resource_summary
 
     out: SpaceResourceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.space_resource_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.space_resource_summary._deserialize_json(item))
     return out

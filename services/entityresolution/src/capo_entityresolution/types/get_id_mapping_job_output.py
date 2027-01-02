@@ -38,7 +38,7 @@ class GetIdMappingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdMappingJobOutput:
+def _deserialize_json(data: dict) -> GetIdMappingJobOutput:
     out: GetIdMappingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
     if data.get("status") is not None:
         import capo_entityresolution.types.job_status
 
-        out["status"] = capo_entityresolution.types.job_status.deserialize_json(
+        out["status"] = capo_entityresolution.types.job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["startTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["endTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
         import capo_entityresolution.types.id_mapping_job_metrics
 
         out["metrics"] = (
-            capo_entityresolution.types.id_mapping_job_metrics.deserialize_json(
+            capo_entityresolution.types.id_mapping_job_metrics._deserialize_json(
                 data["metrics"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
         import capo_entityresolution.types.error_details
 
         out["error_details"] = (
-            capo_entityresolution.types.error_details.deserialize_json(
+            capo_entityresolution.types.error_details._deserialize_json(
                 data["errorDetails"]
             )
         )
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> GetIdMappingJobOutput:
         import capo_entityresolution.types.id_mapping_job_output_source_config
 
         out["output_source_config"] = (
-            capo_entityresolution.types.id_mapping_job_output_source_config.deserialize_json(
+            capo_entityresolution.types.id_mapping_job_output_source_config._deserialize_json(
                 data["outputSourceConfig"]
             )
         )
     if data.get("jobType") is not None:
         import capo_entityresolution.types.job_type
 
-        out["job_type"] = capo_entityresolution.types.job_type.deserialize_json(
+        out["job_type"] = capo_entityresolution.types.job_type._deserialize_json(
             data["jobType"]
         )
     return out

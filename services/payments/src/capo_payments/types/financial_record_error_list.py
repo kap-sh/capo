@@ -11,7 +11,7 @@ FinancialRecordErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> FinancialRecordErrorList:
+def _deserialize_aws_json_1_0(data: list) -> FinancialRecordErrorList:
     import capo_payments.types.financial_record_error
 
     out: FinancialRecordErrorList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> FinancialRecordErrorList:
         if item is None:
             continue
         out.append(
-            capo_payments.types.financial_record_error.deserialize_aws_json_1_0(item)
+            capo_payments.types.financial_record_error._deserialize_aws_json_1_0(item)
         )
     return out

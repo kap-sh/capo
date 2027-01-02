@@ -14,7 +14,7 @@ class GranularityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GranularityConfiguration) -> dict:
+def _serialize_json(value: GranularityConfiguration) -> dict:
     out: dict = {}
     out["FiscalYearStartMonth"] = value.get("fiscal_year_start_month", 1)
     return out

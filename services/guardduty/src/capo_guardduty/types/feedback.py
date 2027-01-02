@@ -9,5 +9,5 @@ Feedback: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Feedback) -> str:
+def _serialize_json(value: Feedback) -> str:
     return value

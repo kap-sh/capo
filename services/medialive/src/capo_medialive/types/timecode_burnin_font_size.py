@@ -12,9 +12,9 @@ TimecodeBurninFontSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeBurninFontSize) -> str:
+def _serialize_json(value: TimecodeBurninFontSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimecodeBurninFontSize:
+def _deserialize_json(data: str) -> TimecodeBurninFontSize:
     return cast(TimecodeBurninFontSize, data)

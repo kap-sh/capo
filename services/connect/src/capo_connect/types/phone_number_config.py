@@ -22,25 +22,27 @@ class PhoneNumberConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberConfig) -> dict:
+def _serialize_json(value: PhoneNumberConfig) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     import capo_connect.types.phone_type
 
-    out["PhoneType"] = capo_connect.types.phone_type.serialize_json(value["phone_type"])
+    out["PhoneType"] = capo_connect.types.phone_type._serialize_json(
+        value["phone_type"]
+    )
     if "phone_number" in value:
         out["PhoneNumber"] = value["phone_number"]
     return out
 
 
-def deserialize_json(data: dict) -> PhoneNumberConfig:
+def _deserialize_json(data: dict) -> PhoneNumberConfig:
     out: PhoneNumberConfig = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 
@@ -48,7 +50,7 @@ def deserialize_json(data: dict) -> PhoneNumberConfig:
     if data.get("PhoneType") is not None:
         import capo_connect.types.phone_type
 
-        out["phone_type"] = capo_connect.types.phone_type.deserialize_json(
+        out["phone_type"] = capo_connect.types.phone_type._deserialize_json(
             data["PhoneType"]
         )
     else:
@@ -60,7 +62,7 @@ def deserialize_json(data: dict) -> PhoneNumberConfig:
     return out
 
 
-def redact_sensitive(value: PhoneNumberConfig) -> dict[str, Any]:
+def _redact_sensitive(value: PhoneNumberConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

@@ -20,13 +20,13 @@ class BatchPutAssetPropertyError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutAssetPropertyError:
+def _deserialize_json(data: dict) -> BatchPutAssetPropertyError:
     out: BatchPutAssetPropertyError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_iotsitewise.types.batch_put_asset_property_value_error_code
 
         out["error_code"] = (
-            capo_iotsitewise.types.batch_put_asset_property_value_error_code.deserialize_json(
+            capo_iotsitewise.types.batch_put_asset_property_value_error_code._deserialize_json(
                 data["errorCode"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> BatchPutAssetPropertyError:
     if data.get("timestamps") is not None:
         import capo_iotsitewise.types.timestamps
 
-        out["timestamps"] = capo_iotsitewise.types.timestamps.deserialize_json(
+        out["timestamps"] = capo_iotsitewise.types.timestamps._deserialize_json(
             data["timestamps"]
         )
     else:

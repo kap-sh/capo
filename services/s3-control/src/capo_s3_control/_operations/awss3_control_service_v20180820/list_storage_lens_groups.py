@@ -40,7 +40,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult:
-    out: capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult = capo_s3_control.types.list_storage_lens_groups_result.deserialize_xml(
+    out: capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult = capo_s3_control.types.list_storage_lens_groups_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -49,7 +49,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult:
-    out: capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult = capo_s3_control.types.list_storage_lens_groups_result.deserialize_xml(
+    out: capo_s3_control.types.list_storage_lens_groups_result.ListStorageLensGroupsResult = capo_s3_control.types.list_storage_lens_groups_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

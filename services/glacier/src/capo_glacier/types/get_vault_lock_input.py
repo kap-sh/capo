@@ -16,6 +16,6 @@ class GetVaultLockInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVaultLockInput) -> dict:
+def _serialize_json(value: GetVaultLockInput) -> dict:
     out: dict = {}
     return out

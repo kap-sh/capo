@@ -19,7 +19,7 @@ class EvaluateExpressionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluateExpressionInput) -> dict:
+def _serialize_aws_json_1_1(value: EvaluateExpressionInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     out["objectId"] = value["object_id"]

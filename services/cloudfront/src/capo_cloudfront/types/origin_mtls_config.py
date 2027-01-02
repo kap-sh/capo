@@ -16,12 +16,12 @@ class OriginMtlsConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginMtlsConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginMtlsConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ClientCertificateArn").text = str(value["client_certificate_arn"])
 
 
-def deserialize_xml(el: Element) -> OriginMtlsConfig:
+def _deserialize_xml(el: Element) -> OriginMtlsConfig:
     out: OriginMtlsConfig = {}  # type: ignore[typeddict-item]
     child_client_certificate_arn = el.find("ClientCertificateArn")
     if child_client_certificate_arn is not None:

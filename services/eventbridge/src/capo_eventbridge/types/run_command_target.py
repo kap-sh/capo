@@ -17,20 +17,20 @@ class RunCommandTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunCommandTarget) -> dict:
+def _serialize_aws_json_1_1(value: RunCommandTarget) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_eventbridge.types.run_command_target_values
 
     out["Values"] = (
-        capo_eventbridge.types.run_command_target_values.serialize_aws_json_1_1(
+        capo_eventbridge.types.run_command_target_values._serialize_aws_json_1_1(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RunCommandTarget:
+def _deserialize_aws_json_1_1(data: dict) -> RunCommandTarget:
     out: RunCommandTarget = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> RunCommandTarget:
         import capo_eventbridge.types.run_command_target_values
 
         out["values"] = (
-            capo_eventbridge.types.run_command_target_values.deserialize_aws_json_1_1(
+            capo_eventbridge.types.run_command_target_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

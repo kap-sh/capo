@@ -231,7 +231,7 @@ class AsyncHealthLakeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncHealthLakeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -324,11 +324,11 @@ class AsyncHealthLakeClient:
         ) -> dict[str, Any]:
             import capo_healthlake.types.create_data_transformation_profile_request
 
-            return capo_healthlake.types.create_data_transformation_profile_request.redact_sensitive(
+            return capo_healthlake.types.create_data_transformation_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataTransformationProfile", redact_input=_redact_input
@@ -429,7 +429,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFHIRDatastore")
         )
         input_: capo_healthlake.types.create_fhir_datastore_request.CreateFHIRDatastoreRequest = {
@@ -500,7 +500,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataTransformationProfile")
         )
         input_: capo_healthlake.types.delete_data_transformation_profile_request.DeleteDataTransformationProfileRequest = {
@@ -551,7 +551,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFHIRDatastore")
         )
         input_: capo_healthlake.types.delete_fhir_datastore_request.DeleteFHIRDatastoreRequest = {
@@ -601,7 +601,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataTransformationJob")
         )
         input_: capo_healthlake.types.describe_data_transformation_job_request.DescribeDataTransformationJobRequest = {
@@ -719,7 +719,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFHIRDatastore")
         )
         input_: capo_healthlake.types.describe_fhir_datastore_request.DescribeFHIRDatastoreRequest = {
@@ -882,7 +882,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFHIRExportJob")
         )
         input_: capo_healthlake.types.describe_fhir_export_job_request.DescribeFHIRExportJobRequest = {
@@ -1018,7 +1018,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFHIRImportJob")
         )
         input_: capo_healthlake.types.describe_fhir_import_job_request.DescribeFHIRImportJobRequest = {
@@ -1144,11 +1144,11 @@ class AsyncHealthLakeClient:
         ) -> dict[str, Any]:
             import capo_healthlake.types.get_data_transformation_profile_response
 
-            return capo_healthlake.types.get_data_transformation_profile_response.redact_sensitive(
+            return capo_healthlake.types.get_data_transformation_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDataTransformationProfile", redact_output=_redact_output
@@ -1218,7 +1218,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTransformationJobs")
         )
         input_: capo_healthlake.types.list_data_transformation_jobs_request.ListDataTransformationJobsRequest = {}
@@ -1319,7 +1319,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTransformationProfiles")
         )
         input_: capo_healthlake.types.list_data_transformation_profiles_request.ListDataTransformationProfilesRequest = {
@@ -1405,7 +1405,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataTransformationProfileVersions")
         )
         input_: capo_healthlake.types.list_data_transformation_profile_versions_request.ListDataTransformationProfileVersionsRequest = {
@@ -1493,7 +1493,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFHIRDatastores")
         )
         input_: capo_healthlake.types.list_fhir_datastores_request.ListFHIRDatastoresRequest = {}
@@ -1591,7 +1591,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFHIRExportJobs")
         )
         input_: capo_healthlake.types.list_fhir_export_jobs_request.ListFHIRExportJobsRequest = {
@@ -1707,7 +1707,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFHIRImportJobs")
         )
         input_: capo_healthlake.types.list_fhir_import_jobs_request.ListFHIRImportJobsRequest = {
@@ -1802,7 +1802,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_healthlake.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1863,7 +1863,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishDataTransformationProfile")
         )
         input_: capo_healthlake.types.publish_data_transformation_profile_request.PublishDataTransformationProfileRequest = {
@@ -1956,7 +1956,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreFHIRDatastore")
         )
         input_: capo_healthlake.types.restore_fhir_datastore_request.RestoreFHIRDatastoreRequest = {
@@ -2040,7 +2040,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataTransformationJob")
         )
         input_: capo_healthlake.types.start_data_transformation_job_request.StartDataTransformationJobRequest = {
@@ -2111,7 +2111,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFHIRExportJob")
         )
         input_: capo_healthlake.types.start_fhir_export_job_request.StartFHIRExportJobRequest = {
@@ -2200,7 +2200,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFHIRImportJob")
         )
         input_: capo_healthlake.types.start_fhir_import_job_request.StartFHIRImportJobRequest = {
@@ -2267,7 +2267,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_healthlake.types.tag_resource_request.TagResourceRequest = {
@@ -2317,7 +2317,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_healthlake.types.untag_resource_request.UntagResourceRequest = {
@@ -2379,11 +2379,11 @@ class AsyncHealthLakeClient:
         ) -> dict[str, Any]:
             import capo_healthlake.types.update_data_transformation_profile_request
 
-            return capo_healthlake.types.update_data_transformation_profile_request.redact_sensitive(
+            return capo_healthlake.types.update_data_transformation_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataTransformationProfile", redact_input=_redact_input
@@ -2469,7 +2469,7 @@ class AsyncHealthLakeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFHIRDatastore")
         )
         input_: capo_healthlake.types.update_fhir_datastore_request.UpdateFHIRDatastoreRequest = {
@@ -2544,7 +2544,7 @@ class AsyncHealthLakeClient:
         ) -> dict[str, Any]:
             import capo_healthlake.types.update_profile_with_agent_request
 
-            return capo_healthlake.types.update_profile_with_agent_request.redact_sensitive(
+            return capo_healthlake.types.update_profile_with_agent_request._redact_sensitive(
                 input_
             )
 
@@ -2553,11 +2553,11 @@ class AsyncHealthLakeClient:
         ) -> dict[str, Any]:
             import capo_healthlake.types.update_profile_with_agent_response
 
-            return capo_healthlake.types.update_profile_with_agent_response.redact_sensitive(
+            return capo_healthlake.types.update_profile_with_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProfileWithAgent",

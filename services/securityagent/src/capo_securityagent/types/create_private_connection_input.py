@@ -22,27 +22,29 @@ class CreatePrivateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateConnectionInput) -> dict:
+def _serialize_json(value: CreatePrivateConnectionInput) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     import capo_securityagent.types.private_connection_mode
 
-    out["mode"] = capo_securityagent.types.private_connection_mode.serialize_json(
+    out["mode"] = capo_securityagent.types.private_connection_mode._serialize_json(
         value["mode"]
     )
     if "tags" in value:
         import capo_securityagent.types.tag_map
 
-        out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_securityagent.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePrivateConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePrivateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mode" in value:
         import capo_securityagent.types.private_connection_mode
 
-        out["mode"] = capo_securityagent.types.private_connection_mode.redact_sensitive(
-            value["mode"]
+        out["mode"] = (
+            capo_securityagent.types.private_connection_mode._redact_sensitive(
+                value["mode"]
+            )
         )
     return out

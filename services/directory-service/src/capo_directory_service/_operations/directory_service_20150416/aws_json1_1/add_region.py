@@ -42,43 +42,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_directory_service.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryAlreadyInRegionException":
-            raise capo_directory_service.errors.directory_already_in_region_exception.DirectoryAlreadyInRegionException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_already_in_region_exception.DirectoryAlreadyInRegionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryDoesNotExistException":
-            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryUnavailableException":
-            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RegionLimitExceededException":
-            raise capo_directory_service.errors.region_limit_exceeded_exception.RegionLimitExceededException.from_aws_json_1_1(
+            raise capo_directory_service.errors.region_limit_exceeded_exception.RegionLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -144,7 +144,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DirectoryService_20150416.AddRegion"
     body: bytes | None = json.dumps(
-        capo_directory_service.types.add_region_request.serialize_aws_json_1_1(input_),
+        capo_directory_service.types.add_region_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

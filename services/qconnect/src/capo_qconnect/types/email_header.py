@@ -17,7 +17,7 @@ class EmailHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailHeader) -> dict:
+def _serialize_json(value: EmailHeader) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -26,7 +26,7 @@ def serialize_json(value: EmailHeader) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailHeader:
+def _deserialize_json(data: dict) -> EmailHeader:
     out: EmailHeader = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EmailHeader:
     return out
 
 
-def redact_sensitive(value: EmailHeader) -> dict[str, Any]:
+def _redact_sensitive(value: EmailHeader) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

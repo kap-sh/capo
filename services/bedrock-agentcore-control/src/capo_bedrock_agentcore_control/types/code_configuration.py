@@ -20,36 +20,36 @@ class CodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeConfiguration) -> dict:
+def _serialize_json(value: CodeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.code
 
-    out["code"] = capo_bedrock_agentcore_control.types.code.serialize_json(
+    out["code"] = capo_bedrock_agentcore_control.types.code._serialize_json(
         value["code"]
     )
     import capo_bedrock_agentcore_control.types.agent_managed_runtime_type
 
     out["runtime"] = (
-        capo_bedrock_agentcore_control.types.agent_managed_runtime_type.serialize_json(
+        capo_bedrock_agentcore_control.types.agent_managed_runtime_type._serialize_json(
             value["runtime"]
         )
     )
     import capo_bedrock_agentcore_control.types.entry_points
 
     out["entryPoint"] = (
-        capo_bedrock_agentcore_control.types.entry_points.serialize_json(
+        capo_bedrock_agentcore_control.types.entry_points._serialize_json(
             value["entry_point"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodeConfiguration:
+def _deserialize_json(data: dict) -> CodeConfiguration:
     out: CodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_bedrock_agentcore_control.types.code
 
-        out["code"] = capo_bedrock_agentcore_control.types.code.deserialize_json(
+        out["code"] = capo_bedrock_agentcore_control.types.code._deserialize_json(
             data["code"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CodeConfiguration:
         import capo_bedrock_agentcore_control.types.agent_managed_runtime_type
 
         out["runtime"] = (
-            capo_bedrock_agentcore_control.types.agent_managed_runtime_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_managed_runtime_type._deserialize_json(
                 data["runtime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> CodeConfiguration:
         import capo_bedrock_agentcore_control.types.entry_points
 
         out["entry_point"] = (
-            capo_bedrock_agentcore_control.types.entry_points.deserialize_json(
+            capo_bedrock_agentcore_control.types.entry_points._deserialize_json(
                 data["entryPoint"]
             )
         )

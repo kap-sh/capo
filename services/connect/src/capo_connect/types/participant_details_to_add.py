@@ -21,12 +21,12 @@ class ParticipantDetailsToAdd(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantDetailsToAdd) -> dict:
+def _serialize_json(value: ParticipantDetailsToAdd) -> dict:
     out: dict = {}
     if "participant_role" in value:
         import capo_connect.types.participant_role
 
-        out["ParticipantRole"] = capo_connect.types.participant_role.serialize_json(
+        out["ParticipantRole"] = capo_connect.types.participant_role._serialize_json(
             value["participant_role"]
         )
     if "display_name" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: ParticipantDetailsToAdd) -> dict:
         import capo_connect.types.participant_capabilities
 
         out["ParticipantCapabilities"] = (
-            capo_connect.types.participant_capabilities.serialize_json(
+            capo_connect.types.participant_capabilities._serialize_json(
                 value["participant_capabilities"]
             )
         )

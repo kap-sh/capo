@@ -26,13 +26,13 @@ class UpdateBridgeSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBridgeSourceRequest) -> dict:
+def _serialize_json(value: UpdateBridgeSourceRequest) -> dict:
     out: dict = {}
     if "flow_source" in value:
         import capo_mediaconnect.types.update_bridge_flow_source_request
 
         out["flowSource"] = (
-            capo_mediaconnect.types.update_bridge_flow_source_request.serialize_json(
+            capo_mediaconnect.types.update_bridge_flow_source_request._serialize_json(
                 value["flow_source"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateBridgeSourceRequest) -> dict:
         import capo_mediaconnect.types.update_bridge_network_source_request
 
         out["networkSource"] = (
-            capo_mediaconnect.types.update_bridge_network_source_request.serialize_json(
+            capo_mediaconnect.types.update_bridge_network_source_request._serialize_json(
                 value["network_source"]
             )
         )

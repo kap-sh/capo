@@ -11,7 +11,7 @@ ValidationExceptionFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ValidationExceptionFieldList:
+def _deserialize_aws_json_1_1(data: list) -> ValidationExceptionFieldList:
     import capo_ssm_contacts.types.validation_exception_field
 
     out: ValidationExceptionFieldList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ValidationExceptionFieldList:
         if item is None:
             continue
         out.append(
-            capo_ssm_contacts.types.validation_exception_field.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.validation_exception_field._deserialize_aws_json_1_1(
                 item
             )
         )

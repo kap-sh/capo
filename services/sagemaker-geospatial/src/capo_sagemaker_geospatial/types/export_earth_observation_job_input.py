@@ -28,7 +28,7 @@ class ExportEarthObservationJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportEarthObservationJobInput) -> dict:
+def _serialize_json(value: ExportEarthObservationJobInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "client_token" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: ExportEarthObservationJobInput) -> dict:
     import capo_sagemaker_geospatial.types.output_config_input
 
     out["OutputConfig"] = (
-        capo_sagemaker_geospatial.types.output_config_input.serialize_json(
+        capo_sagemaker_geospatial.types.output_config_input._serialize_json(
             value["output_config"]
         )
     )

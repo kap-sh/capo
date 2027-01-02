@@ -24,7 +24,7 @@ class TargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetSummary:
+def _deserialize_json(data: dict) -> TargetSummary:
     out: TargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("TargetAddress") is not None:
         out["target_address"] = data["TargetAddress"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_codestar_notifications.types.target_status
 
         out["target_status"] = (
-            capo_codestar_notifications.types.target_status.deserialize_json(
+            capo_codestar_notifications.types.target_status._deserialize_json(
                 data["TargetStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TargetSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TargetSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:
         out["target_address"] = "*** Sensitive Data Redacted ***"

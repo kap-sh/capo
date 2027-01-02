@@ -55,14 +55,14 @@ class UpdateLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
+def _serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
     out: dict = {}
     if "execution_role_arn" in value:
         out["ExecutionRoleArn"] = value["execution_role_arn"]
     if "state" in value:
         import capo_dlm.types.settable_policy_state_values
 
-        out["State"] = capo_dlm.types.settable_policy_state_values.serialize_json(
+        out["State"] = capo_dlm.types.settable_policy_state_values._serialize_json(
             value["state"]
         )
     if "description" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
     if "policy_details" in value:
         import capo_dlm.types.policy_details
 
-        out["PolicyDetails"] = capo_dlm.types.policy_details.serialize_json(
+        out["PolicyDetails"] = capo_dlm.types.policy_details._serialize_json(
             value["policy_details"]
         )
     if "create_interval" in value:
@@ -85,7 +85,7 @@ def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
         import capo_dlm.types.cross_region_copy_target_list
 
         out["CrossRegionCopyTargets"] = (
-            capo_dlm.types.cross_region_copy_target_list.serialize_json(
+            capo_dlm.types.cross_region_copy_target_list._serialize_json(
                 value["cross_region_copy_targets"]
             )
         )
@@ -93,14 +93,14 @@ def serialize_json(value: UpdateLifecyclePolicyRequest) -> dict:
         import capo_dlm.types.cross_region_copy_configuration
 
         out["CrossRegionCopyConfiguration"] = (
-            capo_dlm.types.cross_region_copy_configuration.serialize_json(
+            capo_dlm.types.cross_region_copy_configuration._serialize_json(
                 value["cross_region_copy_configuration"]
             )
         )
     if "exclusions" in value:
         import capo_dlm.types.exclusions
 
-        out["Exclusions"] = capo_dlm.types.exclusions.serialize_json(
+        out["Exclusions"] = capo_dlm.types.exclusions._serialize_json(
             value["exclusions"]
         )
     return out

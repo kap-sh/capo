@@ -21,7 +21,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSummary:
+def _deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
     if data.get("createdAt") is not None:
         import capo_account_access.types.date_time
 
-        out["created_at"] = capo_account_access.types.date_time.deserialize_json(
+        out["created_at"] = capo_account_access.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
     if data.get("updatedAt") is not None:
         import capo_account_access.types.date_time
 
-        out["updated_at"] = capo_account_access.types.date_time.deserialize_json(
+        out["updated_at"] = capo_account_access.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:

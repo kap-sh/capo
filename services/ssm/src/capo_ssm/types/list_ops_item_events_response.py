@@ -19,7 +19,7 @@ class ListOpsItemEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOpsItemEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListOpsItemEventsResponse:
     out: ListOpsItemEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListOpsItemEventsResponse:
         import capo_ssm.types.ops_item_event_summaries
 
         out["summaries"] = (
-            capo_ssm.types.ops_item_event_summaries.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_event_summaries._deserialize_aws_json_1_1(
                 data["Summaries"]
             )
         )

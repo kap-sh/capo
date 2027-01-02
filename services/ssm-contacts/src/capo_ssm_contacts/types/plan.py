@@ -19,38 +19,38 @@ class Plan(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Plan) -> dict:
+def _serialize_aws_json_1_1(value: Plan) -> dict:
     out: dict = {}
     if "stages" in value:
         import capo_ssm_contacts.types.stages_list
 
-        out["Stages"] = capo_ssm_contacts.types.stages_list.serialize_aws_json_1_1(
+        out["Stages"] = capo_ssm_contacts.types.stages_list._serialize_aws_json_1_1(
             value["stages"]
         )
     if "rotation_ids" in value:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["RotationIds"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._serialize_aws_json_1_1(
                 value["rotation_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Plan:
+def _deserialize_aws_json_1_1(data: dict) -> Plan:
     out: Plan = {}  # type: ignore[typeddict-item]
     if data.get("Stages") is not None:
         import capo_ssm_contacts.types.stages_list
 
-        out["stages"] = capo_ssm_contacts.types.stages_list.deserialize_aws_json_1_1(
+        out["stages"] = capo_ssm_contacts.types.stages_list._deserialize_aws_json_1_1(
             data["Stages"]
         )
     if data.get("RotationIds") is not None:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["rotation_ids"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._deserialize_aws_json_1_1(
                 data["RotationIds"]
             )
         )

@@ -13,20 +13,20 @@ NetworkInterfacePrivateIpAddressList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfacePrivateIpAddressList:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfacePrivateIpAddressList:
     import capo_ec2.types.network_interface_private_ip_address
 
     out: NetworkInterfacePrivateIpAddressList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.network_interface_private_ip_address.deserialize_ec2_query(
+            capo_ec2.types.network_interface_private_ip_address._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> NetworkInterfacePrivateIpAddressList:
     import capo_ec2.types.network_interface_private_ip_address
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: NetworkInterfacePrivateIpAddressList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.network_interface_private_ip_address.deserialize_ec2_query(
+            capo_ec2.types.network_interface_private_ip_address._deserialize_ec2_query(
                 child
             )
         )

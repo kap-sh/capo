@@ -10,9 +10,9 @@ AvcIntraSlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraSlowPal) -> str:
+def _serialize_json(value: AvcIntraSlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraSlowPal:
+def _deserialize_json(data: str) -> AvcIntraSlowPal:
     return cast(AvcIntraSlowPal, data)

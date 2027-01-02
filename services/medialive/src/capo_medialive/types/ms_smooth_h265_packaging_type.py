@@ -10,9 +10,9 @@ MsSmoothH265PackagingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothH265PackagingType) -> str:
+def _serialize_json(value: MsSmoothH265PackagingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MsSmoothH265PackagingType:
+def _deserialize_json(data: str) -> MsSmoothH265PackagingType:
     return cast(MsSmoothH265PackagingType, data)

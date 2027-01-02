@@ -10,9 +10,9 @@ Smpte2038DataPreference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Smpte2038DataPreference) -> str:
+def _serialize_json(value: Smpte2038DataPreference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Smpte2038DataPreference:
+def _deserialize_json(data: str) -> Smpte2038DataPreference:
     return cast(Smpte2038DataPreference, data)

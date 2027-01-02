@@ -34,7 +34,7 @@ class CreateDataGrantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataGrantRequest) -> dict:
+def _serialize_json(value: CreateDataGrantRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["GrantDistributionScope"] = value["grant_distribution_scope"]
@@ -43,7 +43,7 @@ def serialize_json(value: CreateDataGrantRequest) -> dict:
     if "ends_at" in value:
         import capo_dataexchange.types.timestamp
 
-        out["EndsAt"] = capo_dataexchange.types.timestamp.serialize_json(
+        out["EndsAt"] = capo_dataexchange.types.timestamp._serialize_json(
             value["ends_at"]
         )
     if "description" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: CreateDataGrantRequest) -> dict:
     if "tags" in value:
         import capo_dataexchange.types.map_of__string
 
-        out["Tags"] = capo_dataexchange.types.map_of__string.serialize_json(
+        out["Tags"] = capo_dataexchange.types.map_of__string._serialize_json(
             value["tags"]
         )
     return out

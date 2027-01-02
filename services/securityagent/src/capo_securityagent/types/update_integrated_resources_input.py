@@ -20,14 +20,14 @@ class UpdateIntegratedResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegratedResourcesInput) -> dict:
+def _serialize_json(value: UpdateIntegratedResourcesInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["integrationId"] = value["integration_id"]
     import capo_securityagent.types.integrated_resource_input_item_list
 
     out["items"] = (
-        capo_securityagent.types.integrated_resource_input_item_list.serialize_json(
+        capo_securityagent.types.integrated_resource_input_item_list._serialize_json(
             value["items"]
         )
     )

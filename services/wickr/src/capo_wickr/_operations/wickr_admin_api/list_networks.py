@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestError":
-            raise capo_wickr.errors.bad_request_error.BadRequestError.from_json(
+            raise capo_wickr.errors.bad_request_error.BadRequestError._from_json(
                 data, message, response=response
             )
         case "ForbiddenError":
-            raise capo_wickr.errors.forbidden_error.ForbiddenError.from_json(
+            raise capo_wickr.errors.forbidden_error.ForbiddenError._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_wickr.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_wickr.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "RateLimitError":
-            raise capo_wickr.errors.rate_limit_error.RateLimitError.from_json(
+            raise capo_wickr.errors.rate_limit_error.RateLimitError._from_json(
                 data, message, response=response
             )
         case "UnauthorizedError":
-            raise capo_wickr.errors.unauthorized_error.UnauthorizedError.from_json(
+            raise capo_wickr.errors.unauthorized_error.UnauthorizedError._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_wickr.errors.validation_error.ValidationError.from_json(
+            raise capo_wickr.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_wickr.types.list_networks_response.ListNetworksResponse:
     out: capo_wickr.types.list_networks_response.ListNetworksResponse = (
-        capo_wickr.types.list_networks_response.deserialize_json(
+        capo_wickr.types.list_networks_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wickr.types.list_networks_response.ListNetworksResponse:
     out: capo_wickr.types.list_networks_response.ListNetworksResponse = (
-        capo_wickr.types.list_networks_response.deserialize_json(
+        capo_wickr.types.list_networks_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,7 +137,7 @@ def build_request(
         params.append(
             (
                 "sortDirection",
-                capo_wickr.types.sort_direction.serialize_json(
+                capo_wickr.types.sort_direction._serialize_json(
                     input_["sort_direction"]
                 ),
             )

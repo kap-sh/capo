@@ -25,7 +25,7 @@ class GetServiceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceProfileResponse:
+def _deserialize_json(data: dict) -> GetServiceProfileResponse:
     out: GetServiceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetServiceProfileResponse:
         import capo_iot_wireless.types.lo_ra_wan_get_service_profile_info
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_get_service_profile_info.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_get_service_profile_info._deserialize_json(
                 data["LoRaWAN"]
             )
         )

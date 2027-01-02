@@ -24,14 +24,14 @@ class ExecutionEngineConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionEngineConfig) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionEngineConfig) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     if "type" in value:
         import capo_emr.types.execution_engine_type
 
-        out["Type"] = capo_emr.types.execution_engine_type.serialize_aws_json_1_1(
+        out["Type"] = capo_emr.types.execution_engine_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "master_instance_security_group_id" in value:
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ExecutionEngineConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecutionEngineConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutionEngineConfig:
     out: ExecutionEngineConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_emr.types.execution_engine_type
 
-        out["type"] = capo_emr.types.execution_engine_type.deserialize_aws_json_1_1(
+        out["type"] = capo_emr.types.execution_engine_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("MasterInstanceSecurityGroupId") is not None:

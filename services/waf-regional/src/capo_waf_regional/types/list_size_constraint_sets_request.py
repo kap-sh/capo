@@ -17,7 +17,7 @@ class ListSizeConstraintSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSizeConstraintSetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSizeConstraintSetsRequest) -> dict:
     out: dict = {}
     if "next_marker" in value:
         out["NextMarker"] = value["next_marker"]

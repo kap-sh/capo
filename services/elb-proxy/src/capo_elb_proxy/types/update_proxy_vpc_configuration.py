@@ -19,19 +19,19 @@ class UpdateProxyVpcConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProxyVpcConfiguration) -> dict:
+def _serialize_cbor(value: UpdateProxyVpcConfiguration) -> dict:
     out: dict = {}
     if "subnets" in value:
         import capo_elb_proxy.types.subnet_details_list
 
-        out["subnets"] = capo_elb_proxy.types.subnet_details_list.serialize_cbor(
+        out["subnets"] = capo_elb_proxy.types.subnet_details_list._serialize_cbor(
             value["subnets"]
         )
     if "security_groups" in value:
         import capo_elb_proxy.types.security_group_details_list
 
         out["securityGroups"] = (
-            capo_elb_proxy.types.security_group_details_list.serialize_cbor(
+            capo_elb_proxy.types.security_group_details_list._serialize_cbor(
                 value["security_groups"]
             )
         )

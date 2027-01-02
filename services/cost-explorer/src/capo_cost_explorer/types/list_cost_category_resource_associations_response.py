@@ -19,7 +19,7 @@ class ListCostCategoryResourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCostCategoryResourceAssociationsResponse:
     out: ListCostCategoryResourceAssociationsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_cost_explorer.types.cost_category_resource_associations
 
         out["cost_category_resource_associations"] = (
-            capo_cost_explorer.types.cost_category_resource_associations.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_resource_associations._deserialize_aws_json_1_1(
                 data["CostCategoryResourceAssociations"]
             )
         )

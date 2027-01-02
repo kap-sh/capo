@@ -14,7 +14,7 @@ class RemoveProfilePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveProfilePermissionResponse:
+def _deserialize_json(data: dict) -> RemoveProfilePermissionResponse:
     out: RemoveProfilePermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]

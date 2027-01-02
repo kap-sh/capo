@@ -23,7 +23,7 @@ class PartnerIntegrationOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PartnerIntegrationOutputMessage:
+def _deserialize_query(el: Element) -> PartnerIntegrationOutputMessage:
     out: PartnerIntegrationOutputMessage = {}  # type: ignore[typeddict-item]
     child_database_name = el.find("DatabaseName")
     if child_database_name is not None:

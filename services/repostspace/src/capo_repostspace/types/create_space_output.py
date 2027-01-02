@@ -14,7 +14,7 @@ class CreateSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSpaceOutput:
+def _deserialize_json(data: dict) -> CreateSpaceOutput:
     out: CreateSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]

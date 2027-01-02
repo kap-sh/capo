@@ -21,7 +21,7 @@ class StartMedicalCodingJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMedicalCodingJobResponse:
+def _deserialize_json(data: dict) -> StartMedicalCodingJobResponse:
     out: StartMedicalCodingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

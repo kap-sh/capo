@@ -28,7 +28,7 @@ class S3TablesConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3TablesConfiguration) -> dict:
     out: dict = {}
     out["TableBucketARN"] = value["table_bucket_arn"]
     out["Namespace"] = value["namespace"]
@@ -36,20 +36,22 @@ def serialize_aws_json_1_1(value: S3TablesConfiguration) -> dict:
     import capo_kinesis.types.s3_tables_compression_type
 
     out["CompressionType"] = (
-        capo_kinesis.types.s3_tables_compression_type.serialize_aws_json_1_1(
+        capo_kinesis.types.s3_tables_compression_type._serialize_aws_json_1_1(
             value["compression_type"]
         )
     )
     if "partition_spec" in value:
         import capo_kinesis.types.partition_spec
 
-        out["PartitionSpec"] = capo_kinesis.types.partition_spec.serialize_aws_json_1_1(
-            value["partition_spec"]
+        out["PartitionSpec"] = (
+            capo_kinesis.types.partition_spec._serialize_aws_json_1_1(
+                value["partition_spec"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3TablesConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3TablesConfiguration:
     out: S3TablesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TableBucketARN") is not None:
         out["table_bucket_arn"] = data["TableBucketARN"]
@@ -67,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3TablesConfiguration:
         import capo_kinesis.types.s3_tables_compression_type
 
         out["compression_type"] = (
-            capo_kinesis.types.s3_tables_compression_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.s3_tables_compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
@@ -81,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3TablesConfiguration:
         import capo_kinesis.types.partition_spec
 
         out["partition_spec"] = (
-            capo_kinesis.types.partition_spec.deserialize_aws_json_1_1(
+            capo_kinesis.types.partition_spec._deserialize_aws_json_1_1(
                 data["PartitionSpec"]
             )
         )

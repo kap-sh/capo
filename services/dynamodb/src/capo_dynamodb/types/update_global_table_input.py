@@ -17,13 +17,13 @@ class UpdateGlobalTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateGlobalTableInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateGlobalTableInput) -> dict:
     out: dict = {}
     out["GlobalTableName"] = value["global_table_name"]
     import capo_dynamodb.types.replica_update_list
 
     out["ReplicaUpdates"] = (
-        capo_dynamodb.types.replica_update_list.serialize_aws_json_1_0(
+        capo_dynamodb.types.replica_update_list._serialize_aws_json_1_0(
             value["replica_updates"]
         )
     )

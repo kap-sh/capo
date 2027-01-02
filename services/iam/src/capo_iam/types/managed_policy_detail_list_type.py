@@ -13,19 +13,19 @@ ManagedPolicyDetailListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedPolicyDetailListType:
+def _deserialize_query(el: Element) -> ManagedPolicyDetailListType:
     import capo_iam.types.managed_policy_detail
 
     out: ManagedPolicyDetailListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.managed_policy_detail.deserialize_query(child))
+        out.append(capo_iam.types.managed_policy_detail._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ManagedPolicyDetailListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> ManagedPolicyDetailListType:
     import capo_iam.types.managed_policy_detail
 
     out: ManagedPolicyDetailListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.managed_policy_detail.deserialize_query(child))
+        out.append(capo_iam.types.managed_policy_detail._deserialize_query(child))
     return out

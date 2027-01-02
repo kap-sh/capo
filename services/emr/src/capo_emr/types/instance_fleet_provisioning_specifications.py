@@ -21,13 +21,13 @@ class InstanceFleetProvisioningSpecifications(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceFleetProvisioningSpecifications) -> dict:
+def _serialize_aws_json_1_1(value: InstanceFleetProvisioningSpecifications) -> dict:
     out: dict = {}
     if "spot_specification" in value:
         import capo_emr.types.spot_provisioning_specification
 
         out["SpotSpecification"] = (
-            capo_emr.types.spot_provisioning_specification.serialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_specification._serialize_aws_json_1_1(
                 value["spot_specification"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: InstanceFleetProvisioningSpecifications) -> di
         import capo_emr.types.on_demand_provisioning_specification
 
         out["OnDemandSpecification"] = (
-            capo_emr.types.on_demand_provisioning_specification.serialize_aws_json_1_1(
+            capo_emr.types.on_demand_provisioning_specification._serialize_aws_json_1_1(
                 value["on_demand_specification"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceFleetProvisioningSpecifications:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceFleetProvisioningSpecifications:
     out: InstanceFleetProvisioningSpecifications = {}  # type: ignore[typeddict-item]
     if data.get("SpotSpecification") is not None:
         import capo_emr.types.spot_provisioning_specification
 
         out["spot_specification"] = (
-            capo_emr.types.spot_provisioning_specification.deserialize_aws_json_1_1(
+            capo_emr.types.spot_provisioning_specification._deserialize_aws_json_1_1(
                 data["SpotSpecification"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceFleetProvisioningSpecificati
         import capo_emr.types.on_demand_provisioning_specification
 
         out["on_demand_specification"] = (
-            capo_emr.types.on_demand_provisioning_specification.deserialize_aws_json_1_1(
+            capo_emr.types.on_demand_provisioning_specification._deserialize_aws_json_1_1(
                 data["OnDemandSpecification"]
             )
         )

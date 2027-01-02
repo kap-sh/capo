@@ -16,13 +16,13 @@ class UpdatedSynchronizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedSynchronizationConfiguration) -> dict:
+def _serialize_json(value: UpdatedSynchronizationConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.synchronization_configuration
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.synchronization_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.synchronization_configuration._serialize_json(
                 value["optional_value"]
             )
         )

@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_access_point_result.GetAccessPointResult:
     out: capo_s3_control.types.get_access_point_result.GetAccessPointResult = (
-        capo_s3_control.types.get_access_point_result.deserialize_xml(
+        capo_s3_control.types.get_access_point_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.get_access_point_result.GetAccessPointResult:
     out: capo_s3_control.types.get_access_point_result.GetAccessPointResult = (
-        capo_s3_control.types.get_access_point_result.deserialize_xml(
+        capo_s3_control.types.get_access_point_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )

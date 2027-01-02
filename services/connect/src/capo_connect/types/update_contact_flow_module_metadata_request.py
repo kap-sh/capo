@@ -34,7 +34,7 @@ class UpdateContactFlowModuleMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactFlowModuleMetadataRequest) -> dict:
+def _serialize_json(value: UpdateContactFlowModuleMetadataRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateContactFlowModuleMetadataRequest) -> dict:
     if "state" in value:
         import capo_connect.types.contact_flow_module_state
 
-        out["State"] = capo_connect.types.contact_flow_module_state.serialize_json(
+        out["State"] = capo_connect.types.contact_flow_module_state._serialize_json(
             value["state"]
         )
     return out

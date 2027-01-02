@@ -18,12 +18,14 @@ class PutEventStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventStreamRequest) -> dict:
+def _serialize_json(value: PutEventStreamRequest) -> dict:
     out: dict = {}
     if "write_event_stream" in value:
         import capo_pinpoint.types.write_event_stream
 
-        out["WriteEventStream"] = capo_pinpoint.types.write_event_stream.serialize_json(
-            value["write_event_stream"]
+        out["WriteEventStream"] = (
+            capo_pinpoint.types.write_event_stream._serialize_json(
+                value["write_event_stream"]
+            )
         )
     return out

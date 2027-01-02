@@ -16,7 +16,7 @@ class RequestProgress(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RequestProgress, parent: Element, tag: str) -> None:
+def _serialize_xml(value: RequestProgress, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "enabled" in value:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"

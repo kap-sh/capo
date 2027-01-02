@@ -22,25 +22,25 @@ class FiltersOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FiltersOperation) -> dict:
+def _serialize_json(value: FiltersOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
-    out["Source"] = capo_quicksight.types.transform_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.transform_operation_source._serialize_json(
         value["source"]
     )
     import capo_quicksight.types.filter_operation_list
 
     out["FilterOperations"] = (
-        capo_quicksight.types.filter_operation_list.serialize_json(
+        capo_quicksight.types.filter_operation_list._serialize_json(
             value["filter_operations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FiltersOperation:
+def _deserialize_json(data: dict) -> FiltersOperation:
     out: FiltersOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FiltersOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> FiltersOperation:
         import capo_quicksight.types.filter_operation_list
 
         out["filter_operations"] = (
-            capo_quicksight.types.filter_operation_list.deserialize_json(
+            capo_quicksight.types.filter_operation_list._deserialize_json(
                 data["FilterOperations"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_json(data: dict) -> FiltersOperation:
     return out
 
 
-def redact_sensitive(value: FiltersOperation) -> dict[str, Any]:
+def _redact_sensitive(value: FiltersOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_operations" in value:
         import capo_quicksight.types.filter_operation_list
 
         out["filter_operations"] = (
-            capo_quicksight.types.filter_operation_list.redact_sensitive(
+            capo_quicksight.types.filter_operation_list._redact_sensitive(
                 value["filter_operations"]
             )
         )

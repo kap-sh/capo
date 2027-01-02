@@ -21,7 +21,7 @@ class CreateEvaluationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEvaluationInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateEvaluationInput) -> dict:
     out: dict = {}
     out["EvaluationId"] = value["evaluation_id"]
     if "evaluation_name" in value:

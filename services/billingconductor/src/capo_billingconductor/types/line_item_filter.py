@@ -25,24 +25,24 @@ class LineItemFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineItemFilter) -> dict:
+def _serialize_json(value: LineItemFilter) -> dict:
     out: dict = {}
     import capo_billingconductor.types.line_item_filter_attribute_name
 
     out["Attribute"] = (
-        capo_billingconductor.types.line_item_filter_attribute_name.serialize_json(
+        capo_billingconductor.types.line_item_filter_attribute_name._serialize_json(
             value["attribute"]
         )
     )
     import capo_billingconductor.types.match_option
 
-    out["MatchOption"] = capo_billingconductor.types.match_option.serialize_json(
+    out["MatchOption"] = capo_billingconductor.types.match_option._serialize_json(
         value["match_option"]
     )
     import capo_billingconductor.types.line_item_filter_values_list
 
     out["Values"] = (
-        capo_billingconductor.types.line_item_filter_values_list.serialize_json(
+        capo_billingconductor.types.line_item_filter_values_list._serialize_json(
             value.get("values", [])
         )
     )
@@ -50,20 +50,20 @@ def serialize_json(value: LineItemFilter) -> dict:
         import capo_billingconductor.types.attribute_value_list
 
         out["AttributeValues"] = (
-            capo_billingconductor.types.attribute_value_list.serialize_json(
+            capo_billingconductor.types.attribute_value_list._serialize_json(
                 value["attribute_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LineItemFilter:
+def _deserialize_json(data: dict) -> LineItemFilter:
     out: LineItemFilter = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_billingconductor.types.line_item_filter_attribute_name
 
         out["attribute"] = (
-            capo_billingconductor.types.line_item_filter_attribute_name.deserialize_json(
+            capo_billingconductor.types.line_item_filter_attribute_name._deserialize_json(
                 data["Attribute"]
             )
         )
@@ -77,8 +77,10 @@ def deserialize_json(data: dict) -> LineItemFilter:
     if data.get("MatchOption") is not None:
         import capo_billingconductor.types.match_option
 
-        out["match_option"] = capo_billingconductor.types.match_option.deserialize_json(
-            data["MatchOption"]
+        out["match_option"] = (
+            capo_billingconductor.types.match_option._deserialize_json(
+                data["MatchOption"]
+            )
         )
     else:
         import typing
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> LineItemFilter:
         import capo_billingconductor.types.line_item_filter_values_list
 
         out["values"] = (
-            capo_billingconductor.types.line_item_filter_values_list.deserialize_json(
+            capo_billingconductor.types.line_item_filter_values_list._deserialize_json(
                 data["Values"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> LineItemFilter:
         import capo_billingconductor.types.attribute_value_list
 
         out["attribute_values"] = (
-            capo_billingconductor.types.attribute_value_list.deserialize_json(
+            capo_billingconductor.types.attribute_value_list._deserialize_json(
                 data["AttributeValues"]
             )
         )

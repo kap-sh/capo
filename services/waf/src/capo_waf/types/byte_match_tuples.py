@@ -9,12 +9,12 @@ ByteMatchTuples: TypeAlias = list["capo_waf.types.byte_match_tuple.ByteMatchTupl
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ByteMatchTuples:
+def _deserialize_aws_json_1_1(data: list) -> ByteMatchTuples:
     import capo_waf.types.byte_match_tuple
 
     out: ByteMatchTuples = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_waf.types.byte_match_tuple.deserialize_aws_json_1_1(item))
+        out.append(capo_waf.types.byte_match_tuple._deserialize_aws_json_1_1(item))
     return out

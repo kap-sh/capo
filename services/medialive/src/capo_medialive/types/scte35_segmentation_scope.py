@@ -10,9 +10,9 @@ Scte35SegmentationScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35SegmentationScope) -> str:
+def _serialize_json(value: Scte35SegmentationScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35SegmentationScope:
+def _deserialize_json(data: str) -> Scte35SegmentationScope:
     return cast(Scte35SegmentationScope, data)

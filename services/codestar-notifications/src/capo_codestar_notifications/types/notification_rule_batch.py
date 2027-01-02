@@ -11,7 +11,7 @@ NotificationRuleBatch: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationRuleBatch:
+def _deserialize_json(data: list) -> NotificationRuleBatch:
     import capo_codestar_notifications.types.notification_rule_summary
 
     out: NotificationRuleBatch = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NotificationRuleBatch:
         if item is None:
             continue
         out.append(
-            capo_codestar_notifications.types.notification_rule_summary.deserialize_json(
+            capo_codestar_notifications.types.notification_rule_summary._deserialize_json(
                 item
             )
         )

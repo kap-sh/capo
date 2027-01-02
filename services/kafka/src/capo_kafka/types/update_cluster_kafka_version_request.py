@@ -23,12 +23,12 @@ class UpdateClusterKafkaVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterKafkaVersionRequest) -> dict:
+def _serialize_json(value: UpdateClusterKafkaVersionRequest) -> dict:
     out: dict = {}
     if "configuration_info" in value:
         import capo_kafka.types.configuration_info
 
-        out["configurationInfo"] = capo_kafka.types.configuration_info.serialize_json(
+        out["configurationInfo"] = capo_kafka.types.configuration_info._serialize_json(
             value["configuration_info"]
         )
     if "current_version" in value:

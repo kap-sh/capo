@@ -20,7 +20,7 @@ class CustomerStorageMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomerStorageMessage:
+def _deserialize_query(el: Element) -> CustomerStorageMessage:
     out: CustomerStorageMessage = {}  # type: ignore[typeddict-item]
     child_total_backup_size_in_mega_bytes = el.find("TotalBackupSizeInMegaBytes")
     if child_total_backup_size_in_mega_bytes is not None:

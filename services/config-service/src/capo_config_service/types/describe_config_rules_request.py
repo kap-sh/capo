@@ -24,13 +24,13 @@ class DescribeConfigRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigRulesRequest) -> dict:
     out: dict = {}
     if "config_rule_names" in value:
         import capo_config_service.types.config_rule_names
 
         out["ConfigRuleNames"] = (
-            capo_config_service.types.config_rule_names.serialize_aws_json_1_1(
+            capo_config_service.types.config_rule_names._serialize_aws_json_1_1(
                 value["config_rule_names"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DescribeConfigRulesRequest) -> dict:
         import capo_config_service.types.describe_config_rules_filters
 
         out["Filters"] = (
-            capo_config_service.types.describe_config_rules_filters.serialize_aws_json_1_1(
+            capo_config_service.types.describe_config_rules_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

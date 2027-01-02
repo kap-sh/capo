@@ -16,13 +16,13 @@ class DescribeRemediationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRemediationConfigurationsResponse:
     out: DescribeRemediationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RemediationConfigurations") is not None:
         import capo_config_service.types.remediation_configurations
 
         out["remediation_configurations"] = (
-            capo_config_service.types.remediation_configurations.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_configurations._deserialize_aws_json_1_1(
                 data["RemediationConfigurations"]
             )
         )

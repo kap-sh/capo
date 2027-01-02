@@ -17,16 +17,16 @@ class ResourceIdPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceIdPreference:
+def _deserialize_json(data: dict) -> ResourceIdPreference:
     out: ResourceIdPreference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdType") is not None:
         import capo_efs.types.resource_id_type
 
-        out["resource_id_type"] = capo_efs.types.resource_id_type.deserialize_json(
+        out["resource_id_type"] = capo_efs.types.resource_id_type._deserialize_json(
             data["ResourceIdType"]
         )
     if data.get("Resources") is not None:
         import capo_efs.types.resources
 
-        out["resources"] = capo_efs.types.resources.deserialize_json(data["Resources"])
+        out["resources"] = capo_efs.types.resources._deserialize_json(data["Resources"])
     return out

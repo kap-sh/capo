@@ -21,7 +21,7 @@ class CreateEgressOnlyInternetGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateEgressOnlyInternetGatewayResult:
+def _deserialize_ec2_query(el: Element) -> CreateEgressOnlyInternetGatewayResult:
     out: CreateEgressOnlyInternetGatewayResult = {}  # type: ignore[typeddict-item]
     child_client_token = el.find("clientToken")
     if child_client_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> CreateEgressOnlyInternetGatewayResult:
         import capo_ec2.types.egress_only_internet_gateway
 
         out["egress_only_internet_gateway"] = (
-            capo_ec2.types.egress_only_internet_gateway.deserialize_ec2_query(
+            capo_ec2.types.egress_only_internet_gateway._deserialize_ec2_query(
                 child_egress_only_internet_gateway
             )
         )

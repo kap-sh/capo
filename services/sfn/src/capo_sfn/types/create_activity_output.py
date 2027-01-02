@@ -17,7 +17,7 @@ class CreateActivityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateActivityOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateActivityOutput:
     out: CreateActivityOutput = {}  # type: ignore[typeddict-item]
     if data.get("activityArn") is not None:
         out["activity_arn"] = data["activityArn"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateActivityOutput:
     if data.get("creationDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["creation_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     else:

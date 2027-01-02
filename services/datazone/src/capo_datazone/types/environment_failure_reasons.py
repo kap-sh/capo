@@ -12,18 +12,18 @@ EnvironmentFailureReasons: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EnvironmentFailureReasons) -> dict:
+def _serialize_json(input_to_serialize: EnvironmentFailureReasons) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_datazone.types.environment_failure_reasons_list
 
-        out[key] = capo_datazone.types.environment_failure_reasons_list.serialize_json(
+        out[key] = capo_datazone.types.environment_failure_reasons_list._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentFailureReasons:
+def _deserialize_json(data: dict) -> EnvironmentFailureReasons:
     out: EnvironmentFailureReasons = {}
     for key, value in data.items():
         if value is None:
@@ -31,6 +31,8 @@ def deserialize_json(data: dict) -> EnvironmentFailureReasons:
         import capo_datazone.types.environment_failure_reasons_list
 
         out[key] = (
-            capo_datazone.types.environment_failure_reasons_list.deserialize_json(value)
+            capo_datazone.types.environment_failure_reasons_list._deserialize_json(
+                value
+            )
         )
     return out

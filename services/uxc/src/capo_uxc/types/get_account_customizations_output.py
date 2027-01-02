@@ -20,24 +20,24 @@ class GetAccountCustomizationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountCustomizationsOutput:
+def _deserialize_json(data: dict) -> GetAccountCustomizationsOutput:
     out: GetAccountCustomizationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountColor") is not None:
         import capo_uxc.types.account_color
 
-        out["account_color"] = capo_uxc.types.account_color.deserialize_json(
+        out["account_color"] = capo_uxc.types.account_color._deserialize_json(
             data["accountColor"]
         )
     if data.get("visibleServices") is not None:
         import capo_uxc.types.service_list
 
-        out["visible_services"] = capo_uxc.types.service_list.deserialize_json(
+        out["visible_services"] = capo_uxc.types.service_list._deserialize_json(
             data["visibleServices"]
         )
     if data.get("visibleRegions") is not None:
         import capo_uxc.types.regions_list
 
-        out["visible_regions"] = capo_uxc.types.regions_list.deserialize_json(
+        out["visible_regions"] = capo_uxc.types.regions_list._deserialize_json(
             data["visibleRegions"]
         )
     return out

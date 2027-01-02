@@ -19,7 +19,7 @@ class ValidationWarning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidationWarning:
+def _deserialize_aws_json_1_1(data: dict) -> ValidationWarning:
     out: ValidationWarning = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidationWarning:
         import capo_data_pipeline.types.validation_messages
 
         out["warnings"] = (
-            capo_data_pipeline.types.validation_messages.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.validation_messages._deserialize_aws_json_1_1(
                 data["warnings"]
             )
         )

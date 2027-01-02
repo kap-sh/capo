@@ -18,13 +18,13 @@ class CreateResourceMetricsConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateResourceMetricsConfigurationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateResourceMetricsConfigurationOutput:
     out: CreateResourceMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceMetricsConfiguration") is not None:
         import capo_cloudwatch.types.resource_metrics_configuration
 
         out["resource_metrics_configuration"] = (
-            capo_cloudwatch.types.resource_metrics_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_metrics_configuration._deserialize_aws_json_1_0(
                 data["ResourceMetricsConfiguration"]
             )
         )
@@ -32,14 +32,14 @@ def deserialize_aws_json_1_0(data: dict) -> CreateResourceMetricsConfigurationOu
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateResourceMetricsConfigurationOutput:
+def _deserialize_query(el: Element) -> CreateResourceMetricsConfigurationOutput:
     out: CreateResourceMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_resource_metrics_configuration = el.find("ResourceMetricsConfiguration")
     if child_resource_metrics_configuration is not None:
         import capo_cloudwatch.types.resource_metrics_configuration
 
         out["resource_metrics_configuration"] = (
-            capo_cloudwatch.types.resource_metrics_configuration.deserialize_query(
+            capo_cloudwatch.types.resource_metrics_configuration._deserialize_query(
                 child_resource_metrics_configuration
             )
         )
@@ -47,13 +47,13 @@ def deserialize_query(el: Element) -> CreateResourceMetricsConfigurationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateResourceMetricsConfigurationOutput:
+def _deserialize_cbor(data: dict) -> CreateResourceMetricsConfigurationOutput:
     out: CreateResourceMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceMetricsConfiguration") is not None:
         import capo_cloudwatch.types.resource_metrics_configuration
 
         out["resource_metrics_configuration"] = (
-            capo_cloudwatch.types.resource_metrics_configuration.deserialize_cbor(
+            capo_cloudwatch.types.resource_metrics_configuration._deserialize_cbor(
                 data["ResourceMetricsConfiguration"]
             )
         )

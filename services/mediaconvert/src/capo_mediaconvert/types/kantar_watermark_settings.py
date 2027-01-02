@@ -69,7 +69,7 @@ class KantarWatermarkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KantarWatermarkSettings) -> dict:
+def _serialize_json(value: KantarWatermarkSettings) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["channelName"] = value["channel_name"]
@@ -108,7 +108,7 @@ def serialize_json(value: KantarWatermarkSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KantarWatermarkSettings:
+def _deserialize_json(data: dict) -> KantarWatermarkSettings:
     out: KantarWatermarkSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]

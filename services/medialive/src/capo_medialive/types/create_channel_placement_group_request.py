@@ -24,14 +24,14 @@ class CreateChannelPlacementGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelPlacementGroupRequest) -> dict:
+def _serialize_json(value: CreateChannelPlacementGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "nodes" in value:
         import capo_medialive.types.__list_of__string
 
-        out["nodes"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["nodes"] = capo_medialive.types.__list_of__string._serialize_json(
             value["nodes"]
         )
     if "request_id" in value:
@@ -39,5 +39,5 @@ def serialize_json(value: CreateChannelPlacementGroupRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

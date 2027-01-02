@@ -14,19 +14,19 @@ class TagsModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagsModel) -> dict:
+def _serialize_json(value: TagsModel) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> TagsModel:
+def _deserialize_json(data: dict) -> TagsModel:
     out: TagsModel = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     return out

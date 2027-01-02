@@ -9,12 +9,12 @@ ClusterList: TypeAlias = list["capo_pcs.types.cluster_summary.ClusterSummary"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ClusterList:
+def _deserialize_aws_json_1_0(data: list) -> ClusterList:
     import capo_pcs.types.cluster_summary
 
     out: ClusterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pcs.types.cluster_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.cluster_summary._deserialize_aws_json_1_0(item))
     return out

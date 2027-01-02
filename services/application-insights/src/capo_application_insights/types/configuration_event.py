@@ -49,7 +49,7 @@ class ConfigurationEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
     out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_status
 
         out["event_status"] = (
-            capo_application_insights.types.configuration_event_status.deserialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event_status._deserialize_aws_json_1_1(
                 data["EventStatus"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_resource_type
 
         out["event_resource_type"] = (
-            capo_application_insights.types.configuration_event_resource_type.deserialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event_resource_type._deserialize_aws_json_1_1(
                 data["EventResourceType"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_time
 
         out["event_time"] = (
-            capo_application_insights.types.configuration_event_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event_time._deserialize_aws_json_1_1(
                 data["EventTime"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfigurationEvent:
+def _deserialize_cbor(data: dict) -> ConfigurationEvent:
     out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_status
 
         out["event_status"] = (
-            capo_application_insights.types.configuration_event_status.deserialize_cbor(
+            capo_application_insights.types.configuration_event_status._deserialize_cbor(
                 data["EventStatus"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_resource_type
 
         out["event_resource_type"] = (
-            capo_application_insights.types.configuration_event_resource_type.deserialize_cbor(
+            capo_application_insights.types.configuration_event_resource_type._deserialize_cbor(
                 data["EventResourceType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> ConfigurationEvent:
         import capo_application_insights.types.configuration_event_time
 
         out["event_time"] = (
-            capo_application_insights.types.configuration_event_time.deserialize_cbor(
+            capo_application_insights.types.configuration_event_time._deserialize_cbor(
                 data["EventTime"]
             )
         )

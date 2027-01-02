@@ -20,7 +20,7 @@ class CreateBackendConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBackendConfigResponse:
+def _deserialize_json(data: dict) -> CreateBackendConfigResponse:
     out: CreateBackendConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

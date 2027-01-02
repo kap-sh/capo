@@ -57,7 +57,7 @@ class CreateDocumentClassifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierName"] = value["document_classifier_name"]
     if "version_name" in value:
@@ -66,13 +66,13 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     import capo_comprehend.types.document_classifier_input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehend.types.document_classifier_input_data_config.serialize_aws_json_1_1(
+        capo_comprehend.types.document_classifier_input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
         import capo_comprehend.types.document_classifier_output_data_config
 
         out["OutputDataConfig"] = (
-            capo_comprehend.types.document_classifier_output_data_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_output_data_config._serialize_aws_json_1_1(
                 value["output_data_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
         out["ClientRequestToken"] = value["client_request_token"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "volume_kms_key_id" in value:
@@ -96,14 +96,14 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "mode" in value:
         import capo_comprehend.types.document_classifier_mode
 
         out["Mode"] = (
-            capo_comprehend.types.document_classifier_mode.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_mode._serialize_aws_json_1_1(
                 value["mode"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: CreateDocumentClassifierRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
+def _serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierName"] = value["document_classifier_name"]
     if "version_name" in value:
@@ -124,11 +124,11 @@ def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     import capo_comprehend.types.document_classifier_input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehend.types.document_classifier_input_data_config.serialize_cbor(
+        capo_comprehend.types.document_classifier_input_data_config._serialize_cbor(
             value["input_data_config"]
         )
     )
@@ -136,7 +136,7 @@ def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
         import capo_comprehend.types.document_classifier_output_data_config
 
         out["OutputDataConfig"] = (
-            capo_comprehend.types.document_classifier_output_data_config.serialize_cbor(
+            capo_comprehend.types.document_classifier_output_data_config._serialize_cbor(
                 value["output_data_config"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
         out["ClientRequestToken"] = value["client_request_token"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "volume_kms_key_id" in value:
@@ -152,13 +152,13 @@ def serialize_cbor(value: CreateDocumentClassifierRequest) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "mode" in value:
         import capo_comprehend.types.document_classifier_mode
 
-        out["Mode"] = capo_comprehend.types.document_classifier_mode.serialize_cbor(
+        out["Mode"] = capo_comprehend.types.document_classifier_mode._serialize_cbor(
             value["mode"]
         )
     if "model_kms_key_id" in value:

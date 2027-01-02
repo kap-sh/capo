@@ -22,7 +22,7 @@ class ResetFpgaImageAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ResetFpgaImageAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,6 +33,6 @@ def serialize_ec2_query(
     if "attribute" in value:
         import capo_ec2.types.reset_fpga_image_attribute_name
 
-        capo_ec2.types.reset_fpga_image_attribute_name.serialize_ec2_query(
+        capo_ec2.types.reset_fpga_image_attribute_name._serialize_ec2_query(
             value["attribute"], pairs, f"{key_prefix}Attribute"
         )

@@ -19,5 +19,5 @@ class GetFunctionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetFunctionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GetFunctionRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

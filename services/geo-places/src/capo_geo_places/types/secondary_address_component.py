@@ -16,7 +16,7 @@ class SecondaryAddressComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecondaryAddressComponent:
+def _deserialize_json(data: dict) -> SecondaryAddressComponent:
     out: SecondaryAddressComponent = {}  # type: ignore[typeddict-item]
     if data.get("Number") is not None:
         out["number"] = data["Number"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SecondaryAddressComponent:
     return out
 
 
-def redact_sensitive(value: SecondaryAddressComponent) -> dict[str, Any]:
+def _redact_sensitive(value: SecondaryAddressComponent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "number" in value:
         out["number"] = "*** Sensitive Data Redacted ***"

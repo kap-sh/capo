@@ -7,5 +7,5 @@ FileBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileBlob) -> str:
+def _serialize_json(value: FileBlob) -> str:
     return base64.b64encode(value).decode("ascii")

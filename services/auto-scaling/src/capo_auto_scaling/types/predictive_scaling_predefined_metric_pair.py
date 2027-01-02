@@ -23,7 +23,7 @@ class PredictiveScalingPredefinedMetricPair(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PredictiveScalingPredefinedMetricPair,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -32,21 +32,21 @@ def serialize_query(
     if "predefined_metric_type" in value:
         import capo_auto_scaling.types.predefined_metric_pair_type
 
-        capo_auto_scaling.types.predefined_metric_pair_type.serialize_query(
+        capo_auto_scaling.types.predefined_metric_pair_type._serialize_query(
             value["predefined_metric_type"], pairs, f"{key_prefix}PredefinedMetricType"
         )
     if "resource_label" in value:
         pairs.append((f"{key_prefix}ResourceLabel", str(value["resource_label"])))
 
 
-def deserialize_query(el: Element) -> PredictiveScalingPredefinedMetricPair:
+def _deserialize_query(el: Element) -> PredictiveScalingPredefinedMetricPair:
     out: PredictiveScalingPredefinedMetricPair = {}  # type: ignore[typeddict-item]
     child_predefined_metric_type = el.find("PredefinedMetricType")
     if child_predefined_metric_type is not None:
         import capo_auto_scaling.types.predefined_metric_pair_type
 
         out["predefined_metric_type"] = (
-            capo_auto_scaling.types.predefined_metric_pair_type.deserialize_query(
+            capo_auto_scaling.types.predefined_metric_pair_type._deserialize_query(
                 child_predefined_metric_type
             )
         )

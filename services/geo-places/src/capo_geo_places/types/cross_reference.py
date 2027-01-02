@@ -19,7 +19,7 @@ class CrossReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CrossReference:
+def _deserialize_json(data: dict) -> CrossReference:
     out: CrossReference = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]
@@ -32,13 +32,15 @@ def deserialize_json(data: dict) -> CrossReference:
     if data.get("SourceCategories") is not None:
         import capo_geo_places.types.category_list
 
-        out["source_categories"] = capo_geo_places.types.category_list.deserialize_json(
-            data["SourceCategories"]
+        out["source_categories"] = (
+            capo_geo_places.types.category_list._deserialize_json(
+                data["SourceCategories"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CrossReference) -> dict[str, Any]:
+def _redact_sensitive(value: CrossReference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"
@@ -47,7 +49,9 @@ def redact_sensitive(value: CrossReference) -> dict[str, Any]:
     if "source_categories" in value:
         import capo_geo_places.types.category_list
 
-        out["source_categories"] = capo_geo_places.types.category_list.redact_sensitive(
-            value["source_categories"]
+        out["source_categories"] = (
+            capo_geo_places.types.category_list._redact_sensitive(
+                value["source_categories"]
+            )
         )
     return out

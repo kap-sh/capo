@@ -9,5 +9,5 @@ ArtifactIds: TypeAlias = list["capo_securityagent.types.artifact_id.ArtifactId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactIds) -> list:
+def _serialize_json(value: ArtifactIds) -> list:
     return list(value)

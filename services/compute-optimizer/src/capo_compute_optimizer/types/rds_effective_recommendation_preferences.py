@@ -31,13 +31,13 @@ class RDSEffectiveRecommendationPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreferences:
+def _deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreferences:
     out: RDSEffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("cpuVendorArchitectures") is not None:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpu_vendor_architectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.cpu_vendor_architectures._deserialize_aws_json_1_0(
                 data["cpuVendorArchitectures"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreference
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_aws_json_1_0(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreference
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_aws_json_1_0(
                 data["lookBackPeriod"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreference
         import capo_compute_optimizer.types.rds_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.rds_savings_estimation_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_savings_estimation_mode._deserialize_aws_json_1_0(
                 data["savingsEstimationMode"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_aws_json_1_0(data: dict) -> RDSEffectiveRecommendationPreference
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RDSEffectiveRecommendationPreferences:
+def _deserialize_cbor(data: dict) -> RDSEffectiveRecommendationPreferences:
     out: RDSEffectiveRecommendationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("cpuVendorArchitectures") is not None:
         import capo_compute_optimizer.types.cpu_vendor_architectures
 
         out["cpu_vendor_architectures"] = (
-            capo_compute_optimizer.types.cpu_vendor_architectures.deserialize_cbor(
+            capo_compute_optimizer.types.cpu_vendor_architectures._deserialize_cbor(
                 data["cpuVendorArchitectures"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> RDSEffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhanced_infrastructure_metrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._deserialize_cbor(
                 data["enhancedInfrastructureMetrics"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> RDSEffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["look_back_period"] = (
-            capo_compute_optimizer.types.look_back_period_preference.deserialize_cbor(
+            capo_compute_optimizer.types.look_back_period_preference._deserialize_cbor(
                 data["lookBackPeriod"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> RDSEffectiveRecommendationPreferences:
         import capo_compute_optimizer.types.rds_savings_estimation_mode
 
         out["savings_estimation_mode"] = (
-            capo_compute_optimizer.types.rds_savings_estimation_mode.deserialize_cbor(
+            capo_compute_optimizer.types.rds_savings_estimation_mode._deserialize_cbor(
                 data["savingsEstimationMode"]
             )
         )

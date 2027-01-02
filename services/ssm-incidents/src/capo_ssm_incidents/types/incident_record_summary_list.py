@@ -11,7 +11,7 @@ IncidentRecordSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IncidentRecordSummaryList:
+def _deserialize_json(data: list) -> IncidentRecordSummaryList:
     import capo_ssm_incidents.types.incident_record_summary
 
     out: IncidentRecordSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IncidentRecordSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ssm_incidents.types.incident_record_summary.deserialize_json(item)
+            capo_ssm_incidents.types.incident_record_summary._deserialize_json(item)
         )
     return out

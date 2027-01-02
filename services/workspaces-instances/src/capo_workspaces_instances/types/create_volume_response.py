@@ -14,7 +14,7 @@ class CreateVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateVolumeResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateVolumeResponse:
     out: CreateVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateVolumeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateVolumeResponse:
+def _deserialize_cbor(data: dict) -> CreateVolumeResponse:
     out: CreateVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]

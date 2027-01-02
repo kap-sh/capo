@@ -12,5 +12,5 @@ ReservationSpecialFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReservationSpecialFeature:
+def _deserialize_json(data: str) -> ReservationSpecialFeature:
     return cast(ReservationSpecialFeature, data)

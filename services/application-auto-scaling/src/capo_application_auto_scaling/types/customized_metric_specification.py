@@ -39,7 +39,7 @@ class CustomizedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
+def _serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.metric_dimensions
 
         out["Dimensions"] = (
-            capo_application_auto_scaling.types.metric_dimensions.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_dimensions._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.metric_statistic
 
         out["Statistic"] = (
-            capo_application_auto_scaling.types.metric_statistic.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_statistic._serialize_aws_json_1_1(
                 value["statistic"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.target_tracking_metric_data_queries
 
         out["Metrics"] = (
-            capo_application_auto_scaling.types.target_tracking_metric_data_queries.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_data_queries._serialize_aws_json_1_1(
                 value["metrics"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
     out: CustomizedMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
         import capo_application_auto_scaling.types.metric_dimensions
 
         out["dimensions"] = (
-            capo_application_auto_scaling.types.metric_dimensions.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_dimensions._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
         import capo_application_auto_scaling.types.metric_statistic
 
         out["statistic"] = (
-            capo_application_auto_scaling.types.metric_statistic.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_statistic._deserialize_aws_json_1_1(
                 data["Statistic"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
         import capo_application_auto_scaling.types.target_tracking_metric_data_queries
 
         out["metrics"] = (
-            capo_application_auto_scaling.types.target_tracking_metric_data_queries.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.target_tracking_metric_data_queries._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )

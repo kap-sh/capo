@@ -11,7 +11,7 @@ CoreNetworkPolicyVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkPolicyVersionList:
+def _deserialize_json(data: list) -> CoreNetworkPolicyVersionList:
     import capo_networkmanager.types.core_network_policy_version
 
     out: CoreNetworkPolicyVersionList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> CoreNetworkPolicyVersionList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.core_network_policy_version.deserialize_json(item)
+            capo_networkmanager.types.core_network_policy_version._deserialize_json(
+                item
+            )
         )
     return out

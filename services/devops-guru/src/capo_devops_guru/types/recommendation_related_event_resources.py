@@ -11,7 +11,7 @@ RecommendationRelatedEventResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationRelatedEventResources:
+def _deserialize_json(data: list) -> RecommendationRelatedEventResources:
     import capo_devops_guru.types.recommendation_related_event_resource
 
     out: RecommendationRelatedEventResources = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RecommendationRelatedEventResources:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.recommendation_related_event_resource.deserialize_json(
+            capo_devops_guru.types.recommendation_related_event_resource._deserialize_json(
                 item
             )
         )

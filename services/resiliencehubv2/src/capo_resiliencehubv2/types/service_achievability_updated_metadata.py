@@ -17,7 +17,7 @@ class ServiceAchievabilityUpdatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceAchievabilityUpdatedMetadata:
+def _deserialize_json(data: dict) -> ServiceAchievabilityUpdatedMetadata:
     out: ServiceAchievabilityUpdatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]

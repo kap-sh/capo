@@ -16,26 +16,26 @@ class Measurement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Measurement) -> dict:
+def _serialize_json(value: Measurement) -> dict:
     out: dict = {}
     if "processing_config" in value:
         import capo_iotsitewise.types.measurement_processing_config
 
         out["processingConfig"] = (
-            capo_iotsitewise.types.measurement_processing_config.serialize_json(
+            capo_iotsitewise.types.measurement_processing_config._serialize_json(
                 value["processing_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Measurement:
+def _deserialize_json(data: dict) -> Measurement:
     out: Measurement = {}  # type: ignore[typeddict-item]
     if data.get("processingConfig") is not None:
         import capo_iotsitewise.types.measurement_processing_config
 
         out["processing_config"] = (
-            capo_iotsitewise.types.measurement_processing_config.deserialize_json(
+            capo_iotsitewise.types.measurement_processing_config._deserialize_json(
                 data["processingConfig"]
             )
         )

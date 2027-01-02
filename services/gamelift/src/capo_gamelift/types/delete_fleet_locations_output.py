@@ -22,7 +22,7 @@ class DeleteFleetLocationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFleetLocationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFleetLocationsOutput:
     out: DeleteFleetLocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFleetLocationsOutput:
         import capo_gamelift.types.location_state_list
 
         out["location_states"] = (
-            capo_gamelift.types.location_state_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_state_list._deserialize_aws_json_1_1(
                 data["LocationStates"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFleetLocationsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteFleetLocationsOutput:
+def _deserialize_cbor(data: dict) -> DeleteFleetLocationsOutput:
     out: DeleteFleetLocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> DeleteFleetLocationsOutput:
         import capo_gamelift.types.location_state_list
 
         out["location_states"] = (
-            capo_gamelift.types.location_state_list.deserialize_cbor(
+            capo_gamelift.types.location_state_list._deserialize_cbor(
                 data["LocationStates"]
             )
         )

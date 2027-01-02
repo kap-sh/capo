@@ -36,7 +36,7 @@ class GetLeaderboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLeaderboardResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLeaderboardResponse:
     out: GetLeaderboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLeaderboardResponse:
     if data.get("Type") is not None:
         import capo_sagemaker.types.leaderboard_type
 
-        out["type"] = capo_sagemaker.types.leaderboard_type.deserialize_aws_json_1_1(
+        out["type"] = capo_sagemaker.types.leaderboard_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Description") is not None:
@@ -54,20 +54,20 @@ def deserialize_aws_json_1_1(data: dict) -> GetLeaderboardResponse:
         import capo_sagemaker.types.leaderboard_required_metric_list
 
         out["required_metrics"] = (
-            capo_sagemaker.types.leaderboard_required_metric_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_required_metric_list._deserialize_aws_json_1_1(
                 data["RequiredMetrics"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

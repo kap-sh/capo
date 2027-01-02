@@ -22,7 +22,7 @@ class ContactContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactContent:
+def _deserialize_json(data: dict) -> ContactContent:
     out: ContactContent = {}  # type: ignore[typeddict-item]
     if data.get("contactArn") is not None:
         out["contact_arn"] = data["contactArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ContactContent:
         import capo_connectcases.types.connected_to_system_time
 
         out["connected_to_system_time"] = (
-            capo_connectcases.types.connected_to_system_time.deserialize_json(
+            capo_connectcases.types.connected_to_system_time._deserialize_json(
                 data["connectedToSystemTime"]
             )
         )

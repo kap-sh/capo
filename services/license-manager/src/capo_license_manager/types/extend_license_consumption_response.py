@@ -19,7 +19,7 @@ class ExtendLicenseConsumptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtendLicenseConsumptionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExtendLicenseConsumptionResponse:
     out: ExtendLicenseConsumptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConsumptionToken") is not None:
         out["license_consumption_token"] = data["LicenseConsumptionToken"]

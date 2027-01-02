@@ -20,6 +20,6 @@ class ListAssessmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentsRequest) -> dict:
+def _serialize_json(value: ListAssessmentsRequest) -> dict:
     out: dict = {}
     return out

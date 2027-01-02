@@ -21,7 +21,7 @@ GenerationSource: TypeAlias = GenerationSourceTraceGenerationMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSource) -> dict:
+def _serialize_json(value: GenerationSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GenerationSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: GenerationSource) -> dict:
         import capo_bedrock_agentcore.types.trace_generation_source
 
         return {
-            "traceGeneration": capo_bedrock_agentcore.types.trace_generation_source.serialize_json(
+            "traceGeneration": capo_bedrock_agentcore.types.trace_generation_source._serialize_json(
                 value["traceGeneration"]
             )
         }

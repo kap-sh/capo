@@ -21,13 +21,13 @@ class ProtectedJobReceiverConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobReceiverConfiguration:
+def _deserialize_json(data: dict) -> ProtectedJobReceiverConfiguration:
     out: ProtectedJobReceiverConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:
         import capo_cleanrooms.types.protected_job_analysis_type
 
         out["analysis_type"] = (
-            capo_cleanrooms.types.protected_job_analysis_type.deserialize_json(
+            capo_cleanrooms.types.protected_job_analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ProtectedJobReceiverConfiguration:
         import capo_cleanrooms.types.protected_job_configuration_details
 
         out["configuration_details"] = (
-            capo_cleanrooms.types.protected_job_configuration_details.deserialize_json(
+            capo_cleanrooms.types.protected_job_configuration_details._deserialize_json(
                 data["configurationDetails"]
             )
         )

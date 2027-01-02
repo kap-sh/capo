@@ -19,7 +19,7 @@ InputPrompt: TypeAlias = InputPromptTextPromptMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputPrompt) -> dict:
+def _serialize_json(value: InputPrompt) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InputPrompt: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: InputPrompt) -> dict:
         import capo_bedrock_agent_runtime.types.text_prompt
 
         return {
-            "textPrompt": capo_bedrock_agent_runtime.types.text_prompt.serialize_json(
+            "textPrompt": capo_bedrock_agent_runtime.types.text_prompt._serialize_json(
                 value["textPrompt"]
             )
         }
@@ -36,7 +36,7 @@ def serialize_json(value: InputPrompt) -> dict:
         raise SerializationError("InputPrompt: no variant present")
 
 
-def redact_sensitive(value: InputPrompt) -> dict[str, Any]:
+def _redact_sensitive(value: InputPrompt) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "textPrompt" in value:
         out["textPrompt"] = "*** Sensitive Data Redacted ***"

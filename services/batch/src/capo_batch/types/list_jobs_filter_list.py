@@ -9,10 +9,10 @@ ListJobsFilterList: TypeAlias = list["capo_batch.types.key_values_pair.KeyValues
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsFilterList) -> list:
+def _serialize_json(value: ListJobsFilterList) -> list:
     import capo_batch.types.key_values_pair
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.key_values_pair.serialize_json(item))
+        out.append(capo_batch.types.key_values_pair._serialize_json(item))
     return out

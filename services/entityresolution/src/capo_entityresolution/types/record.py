@@ -20,21 +20,21 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> dict:
+def _serialize_json(value: Record) -> dict:
     out: dict = {}
     out["inputSourceARN"] = value["input_source_arn"]
     out["uniqueId"] = value["unique_id"]
     import capo_entityresolution.types.record_attribute_map_string255
 
     out["recordAttributeMap"] = (
-        capo_entityresolution.types.record_attribute_map_string255.serialize_json(
+        capo_entityresolution.types.record_attribute_map_string255._serialize_json(
             value["record_attribute_map"]
         )
     )
     return out
 
 
-def redact_sensitive(value: Record) -> dict[str, Any]:
+def _redact_sensitive(value: Record) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "record_attribute_map" in value:
         out["record_attribute_map"] = "*** Sensitive Data Redacted ***"

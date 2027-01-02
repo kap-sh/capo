@@ -20,19 +20,19 @@ class TimeSeriesCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesCondition) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesCondition) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     out["AttributeValue"] = value["attribute_value"]
     import capo_forecast.types.condition
 
-    out["Condition"] = capo_forecast.types.condition.serialize_aws_json_1_1(
+    out["Condition"] = capo_forecast.types.condition._serialize_aws_json_1_1(
         value["condition"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesCondition:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesCondition:
     out: TimeSeriesCondition = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesCondition:
     if data.get("Condition") is not None:
         import capo_forecast.types.condition
 
-        out["condition"] = capo_forecast.types.condition.deserialize_aws_json_1_1(
+        out["condition"] = capo_forecast.types.condition._deserialize_aws_json_1_1(
             data["Condition"]
         )
     else:

@@ -32,7 +32,7 @@ class RefreshSchemasStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RefreshSchemasStatus:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshSchemasStatus:
     out: RefreshSchemasStatus = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RefreshSchemasStatus:
         import capo_database_migration_service.types.refresh_schemas_status_type_value
 
         out["status"] = (
-            capo_database_migration_service.types.refresh_schemas_status_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.refresh_schemas_status_type_value._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RefreshSchemasStatus:
         import capo_database_migration_service.types.t_stamp
 
         out["last_refresh_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["LastRefreshDate"]
             )
         )

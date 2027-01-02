@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessPointNotFound":
-            raise capo_efs.errors.access_point_not_found.AccessPointNotFound.from_json(
+            raise capo_efs.errors.access_point_not_found.AccessPointNotFound._from_json(
                 data, message, response=response
             )
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "MountTargetNotFound":
-            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound.from_json(
+            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound._from_json(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse:
     out: capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse = (
-        capo_efs.types.describe_mount_targets_response.deserialize_json(
+        capo_efs.types.describe_mount_targets_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse:
     out: capo_efs.types.describe_mount_targets_response.DescribeMountTargetsResponse = (
-        capo_efs.types.describe_mount_targets_response.deserialize_json(
+        capo_efs.types.describe_mount_targets_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

@@ -29,7 +29,7 @@ class GetResourceOauth2TokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceOauth2TokenResponse:
+def _deserialize_json(data: dict) -> GetResourceOauth2TokenResponse:
     out: GetResourceOauth2TokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]
@@ -41,14 +41,14 @@ def deserialize_json(data: dict) -> GetResourceOauth2TokenResponse:
         import capo_bedrock_agentcore.types.session_status
 
         out["session_status"] = (
-            capo_bedrock_agentcore.types.session_status.deserialize_json(
+            capo_bedrock_agentcore.types.session_status._deserialize_json(
                 data["sessionStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResourceOauth2TokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceOauth2TokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"

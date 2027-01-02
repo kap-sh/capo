@@ -28,7 +28,7 @@ class ClientCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClientCertificate:
+def _deserialize_json(data: dict) -> ClientCertificate:
     out: ClientCertificate = {}  # type: ignore[typeddict-item]
     if data.get("clientCertificateId") is not None:
         out["client_certificate_id"] = data["clientCertificateId"]
@@ -39,19 +39,19 @@ def deserialize_json(data: dict) -> ClientCertificate:
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("expirationDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["expiration_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["expiration_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["expirationDate"]
         )
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     return out

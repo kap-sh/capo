@@ -7,5 +7,5 @@ IntegrationModel: TypeAlias = Literal["RuntimeAPI",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IntegrationModel:
+def _deserialize_json(data: str) -> IntegrationModel:
     return cast(IntegrationModel, data)

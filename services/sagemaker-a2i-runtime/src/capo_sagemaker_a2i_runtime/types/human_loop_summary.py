@@ -34,7 +34,7 @@ class HumanLoopSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HumanLoopSummary:
+def _deserialize_json(data: dict) -> HumanLoopSummary:
     out: HumanLoopSummary = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopName") is not None:
         out["human_loop_name"] = data["HumanLoopName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> HumanLoopSummary:
         import capo_sagemaker_a2i_runtime.types.human_loop_status
 
         out["human_loop_status"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_status.deserialize_json(
+            capo_sagemaker_a2i_runtime.types.human_loop_status._deserialize_json(
                 data["HumanLoopStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> HumanLoopSummary:
         import capo_sagemaker_a2i_runtime.types.timestamp
 
         out["creation_time"] = (
-            capo_sagemaker_a2i_runtime.types.timestamp.deserialize_json(
+            capo_sagemaker_a2i_runtime.types.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )

@@ -11,9 +11,9 @@ BlockedWindows: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockedWindows) -> list:
+def _serialize_json(value: BlockedWindows) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> BlockedWindows:
+def _deserialize_json(data: list) -> BlockedWindows:
     return [item for item in data if item is not None]

@@ -16,13 +16,13 @@ class UpdateOpenTableFormatInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOpenTableFormatInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateOpenTableFormatInput) -> dict:
     out: dict = {}
     if "update_iceberg_input" in value:
         import capo_glue.types.update_iceberg_input
 
         out["UpdateIcebergInput"] = (
-            capo_glue.types.update_iceberg_input.serialize_aws_json_1_1(
+            capo_glue.types.update_iceberg_input._serialize_aws_json_1_1(
                 value["update_iceberg_input"]
             )
         )

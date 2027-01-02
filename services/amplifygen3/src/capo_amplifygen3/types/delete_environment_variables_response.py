@@ -8,6 +8,6 @@ class DeleteEnvironmentVariablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEnvironmentVariablesResponse:
+def _deserialize_json(data: dict) -> DeleteEnvironmentVariablesResponse:
     out: DeleteEnvironmentVariablesResponse = {}  # type: ignore[typeddict-item]
     return out

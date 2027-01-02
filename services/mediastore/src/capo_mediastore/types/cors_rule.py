@@ -26,12 +26,12 @@ class CorsRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CorsRule) -> dict:
+def _serialize_aws_json_1_1(value: CorsRule) -> dict:
     out: dict = {}
     import capo_mediastore.types.allowed_origins
 
     out["AllowedOrigins"] = (
-        capo_mediastore.types.allowed_origins.serialize_aws_json_1_1(
+        capo_mediastore.types.allowed_origins._serialize_aws_json_1_1(
             value["allowed_origins"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: CorsRule) -> dict:
         import capo_mediastore.types.allowed_methods
 
         out["AllowedMethods"] = (
-            capo_mediastore.types.allowed_methods.serialize_aws_json_1_1(
+            capo_mediastore.types.allowed_methods._serialize_aws_json_1_1(
                 value["allowed_methods"]
             )
         )
     import capo_mediastore.types.allowed_headers
 
     out["AllowedHeaders"] = (
-        capo_mediastore.types.allowed_headers.serialize_aws_json_1_1(
+        capo_mediastore.types.allowed_headers._serialize_aws_json_1_1(
             value["allowed_headers"]
         )
     )
@@ -55,20 +55,20 @@ def serialize_aws_json_1_1(value: CorsRule) -> dict:
         import capo_mediastore.types.expose_headers
 
         out["ExposeHeaders"] = (
-            capo_mediastore.types.expose_headers.serialize_aws_json_1_1(
+            capo_mediastore.types.expose_headers._serialize_aws_json_1_1(
                 value["expose_headers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CorsRule:
+def _deserialize_aws_json_1_1(data: dict) -> CorsRule:
     out: CorsRule = {}  # type: ignore[typeddict-item]
     if data.get("AllowedOrigins") is not None:
         import capo_mediastore.types.allowed_origins
 
         out["allowed_origins"] = (
-            capo_mediastore.types.allowed_origins.deserialize_aws_json_1_1(
+            capo_mediastore.types.allowed_origins._deserialize_aws_json_1_1(
                 data["AllowedOrigins"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> CorsRule:
         import capo_mediastore.types.allowed_methods
 
         out["allowed_methods"] = (
-            capo_mediastore.types.allowed_methods.deserialize_aws_json_1_1(
+            capo_mediastore.types.allowed_methods._deserialize_aws_json_1_1(
                 data["AllowedMethods"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> CorsRule:
         import capo_mediastore.types.allowed_headers
 
         out["allowed_headers"] = (
-            capo_mediastore.types.allowed_headers.deserialize_aws_json_1_1(
+            capo_mediastore.types.allowed_headers._deserialize_aws_json_1_1(
                 data["AllowedHeaders"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> CorsRule:
         import capo_mediastore.types.expose_headers
 
         out["expose_headers"] = (
-            capo_mediastore.types.expose_headers.deserialize_aws_json_1_1(
+            capo_mediastore.types.expose_headers._deserialize_aws_json_1_1(
                 data["ExposeHeaders"]
             )
         )

@@ -9,9 +9,9 @@ ImportTrigger: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTrigger) -> str:
+def _serialize_json(value: ImportTrigger) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ImportTrigger:
+def _deserialize_json(data: str) -> ImportTrigger:
     return cast(ImportTrigger, data)

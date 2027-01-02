@@ -16,13 +16,13 @@ class ScheduledExecutions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduledExecutions:
+def _deserialize_json(data: dict) -> ScheduledExecutions:
     out: ScheduledExecutions = {}  # type: ignore[typeddict-item]
     if data.get("NextExecutedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["next_executed_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["NextExecutedAt"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ScheduledExecutions:
         import capo_customer_profiles.types.timestamp
 
         out["last_executed_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastExecutedAt"]
             )
         )

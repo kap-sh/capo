@@ -14,9 +14,9 @@ class ContactMetricInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactMetricInfo) -> dict:
+def _serialize_json(value: ContactMetricInfo) -> dict:
     out: dict = {}
     import capo_connect.types.contact_metric_name
 
-    out["Name"] = capo_connect.types.contact_metric_name.serialize_json(value["name"])
+    out["Name"] = capo_connect.types.contact_metric_name._serialize_json(value["name"])
     return out

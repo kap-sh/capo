@@ -41,18 +41,18 @@ class ListClusterSchedulerConfigsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterSchedulerConfigsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClusterSchedulerConfigsRequest) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "created_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "name_contains" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ListClusterSchedulerConfigsRequest) -> dict:
         import capo_sagemaker.types.scheduler_resource_status
 
         out["Status"] = (
-            capo_sagemaker.types.scheduler_resource_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.scheduler_resource_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: ListClusterSchedulerConfigsRequest) -> dict:
         import capo_sagemaker.types.sort_cluster_scheduler_config_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.sort_cluster_scheduler_config_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.sort_cluster_scheduler_config_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:

@@ -19,7 +19,7 @@ class CreateAndAttachS3AccessPointOntapConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: CreateAndAttachS3AccessPointOntapConfiguration,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(
         import capo_fsx.types.ontap_file_system_identity
 
         out["FileSystemIdentity"] = (
-            capo_fsx.types.ontap_file_system_identity.serialize_aws_json_1_1(
+            capo_fsx.types.ontap_file_system_identity._serialize_aws_json_1_1(
                 value["file_system_identity"]
             )
         )

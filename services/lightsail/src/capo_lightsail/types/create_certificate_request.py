@@ -25,7 +25,7 @@ class CreateCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCertificateRequest) -> dict:
     out: dict = {}
     out["certificateName"] = value["certificate_name"]
     out["domainName"] = value["domain_name"]
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: CreateCertificateRequest) -> dict:
         import capo_lightsail.types.subject_alternative_name_list
 
         out["subjectAlternativeNames"] = (
-            capo_lightsail.types.subject_alternative_name_list.serialize_aws_json_1_1(
+            capo_lightsail.types.subject_alternative_name_list._serialize_aws_json_1_1(
                 value["subject_alternative_names"]
             )
         )
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

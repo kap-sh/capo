@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchOriginAccessControl":
-            raise capo_cloudfront.errors.no_such_origin_access_control.NoSuchOriginAccessControl.from_xml(
+            raise capo_cloudfront.errors.no_such_origin_access_control.NoSuchOriginAccessControl._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_access_control"] = (
-            capo_cloudfront.types.origin_access_control.deserialize_xml(
+            capo_cloudfront.types.origin_access_control._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -83,7 +83,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_origin_access_control_result.GetOriginAccessControlResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_access_control"] = (
-            capo_cloudfront.types.origin_access_control.deserialize_xml(
+            capo_cloudfront.types.origin_access_control._deserialize_xml(
                 fromstring(payload)
             )
         )

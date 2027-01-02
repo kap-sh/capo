@@ -40,13 +40,13 @@ class ListWebhookItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
+def _deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
     out: ListWebhookItem = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         import capo_codepipeline.types.webhook_definition
 
         out["definition"] = (
-            capo_codepipeline.types.webhook_definition.deserialize_aws_json_1_1(
+            capo_codepipeline.types.webhook_definition._deserialize_aws_json_1_1(
                 data["definition"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
         import capo_codepipeline.types.webhook_last_triggered
 
         out["last_triggered"] = (
-            capo_codepipeline.types.webhook_last_triggered.deserialize_aws_json_1_1(
+            capo_codepipeline.types.webhook_last_triggered._deserialize_aws_json_1_1(
                 data["lastTriggered"]
             )
         )
@@ -73,20 +73,22 @@ def deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
     if data.get("tags") is not None:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codepipeline.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListWebhookItem:
+def _deserialize_cbor(data: dict) -> ListWebhookItem:
     out: ListWebhookItem = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         import capo_codepipeline.types.webhook_definition
 
-        out["definition"] = capo_codepipeline.types.webhook_definition.deserialize_cbor(
-            data["definition"]
+        out["definition"] = (
+            capo_codepipeline.types.webhook_definition._deserialize_cbor(
+                data["definition"]
+            )
         )
     else:
         raise DeserializationError("ListWebhookItem.definition required")
@@ -102,7 +104,7 @@ def deserialize_cbor(data: dict) -> ListWebhookItem:
         import capo_codepipeline.types.webhook_last_triggered
 
         out["last_triggered"] = (
-            capo_codepipeline.types.webhook_last_triggered.deserialize_cbor(
+            capo_codepipeline.types.webhook_last_triggered._deserialize_cbor(
                 data["lastTriggered"]
             )
         )
@@ -111,5 +113,5 @@ def deserialize_cbor(data: dict) -> ListWebhookItem:
     if data.get("tags") is not None:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_codepipeline.types.tag_list._deserialize_cbor(data["tags"])
     return out

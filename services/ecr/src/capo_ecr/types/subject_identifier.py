@@ -14,7 +14,7 @@ class SubjectIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubjectIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: SubjectIdentifier) -> dict:
     out: dict = {}
     out["imageDigest"] = value["image_digest"]
     return out

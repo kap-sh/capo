@@ -17,11 +17,11 @@ class PutFunctionRecursionConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFunctionRecursionConfigRequest) -> dict:
+def _serialize_json(value: PutFunctionRecursionConfigRequest) -> dict:
     out: dict = {}
     import capo_lambda.types.recursive_loop
 
-    out["RecursiveLoop"] = capo_lambda.types.recursive_loop.serialize_json(
+    out["RecursiveLoop"] = capo_lambda.types.recursive_loop._serialize_json(
         value["recursive_loop"]
     )
     return out

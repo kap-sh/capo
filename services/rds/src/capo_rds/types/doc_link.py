@@ -18,7 +18,7 @@ class DocLink(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DocLink:
+def _deserialize_query(el: Element) -> DocLink:
     out: DocLink = {}  # type: ignore[typeddict-item]
     child_text = el.find("Text")
     if child_text is not None:

@@ -11,20 +11,20 @@ DataLakeAutoEnableNewAccountConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeAutoEnableNewAccountConfigurationList) -> list:
+def _serialize_json(value: DataLakeAutoEnableNewAccountConfigurationList) -> list:
     import capo_securitylake.types.data_lake_auto_enable_new_account_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_securitylake.types.data_lake_auto_enable_new_account_configuration.serialize_json(
+            capo_securitylake.types.data_lake_auto_enable_new_account_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DataLakeAutoEnableNewAccountConfigurationList:
+def _deserialize_json(data: list) -> DataLakeAutoEnableNewAccountConfigurationList:
     import capo_securitylake.types.data_lake_auto_enable_new_account_configuration
 
     out: DataLakeAutoEnableNewAccountConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DataLakeAutoEnableNewAccountConfigurationLis
         if item is None:
             continue
         out.append(
-            capo_securitylake.types.data_lake_auto_enable_new_account_configuration.deserialize_json(
+            capo_securitylake.types.data_lake_auto_enable_new_account_configuration._deserialize_json(
                 item
             )
         )

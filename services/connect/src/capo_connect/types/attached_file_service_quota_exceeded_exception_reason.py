@@ -9,5 +9,5 @@ AttachedFileServiceQuotaExceededExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AttachedFileServiceQuotaExceededExceptionReason:
+def _deserialize_json(data: str) -> AttachedFileServiceQuotaExceededExceptionReason:
     return cast(AttachedFileServiceQuotaExceededExceptionReason, data)

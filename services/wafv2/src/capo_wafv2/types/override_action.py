@@ -17,33 +17,35 @@ class OverrideAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OverrideAction) -> dict:
+def _serialize_aws_json_1_1(value: OverrideAction) -> dict:
     out: dict = {}
     if "count" in value:
         import capo_wafv2.types.count_action
 
-        out["Count"] = capo_wafv2.types.count_action.serialize_aws_json_1_1(
+        out["Count"] = capo_wafv2.types.count_action._serialize_aws_json_1_1(
             value["count"]
         )
     if "none" in value:
         import capo_wafv2.types.none_action
 
-        out["None"] = capo_wafv2.types.none_action.serialize_aws_json_1_1(value["none"])
+        out["None"] = capo_wafv2.types.none_action._serialize_aws_json_1_1(
+            value["none"]
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OverrideAction:
+def _deserialize_aws_json_1_1(data: dict) -> OverrideAction:
     out: OverrideAction = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         import capo_wafv2.types.count_action
 
-        out["count"] = capo_wafv2.types.count_action.deserialize_aws_json_1_1(
+        out["count"] = capo_wafv2.types.count_action._deserialize_aws_json_1_1(
             data["Count"]
         )
     if data.get("None") is not None:
         import capo_wafv2.types.none_action
 
-        out["none"] = capo_wafv2.types.none_action.deserialize_aws_json_1_1(
+        out["none"] = capo_wafv2.types.none_action._deserialize_aws_json_1_1(
             data["None"]
         )
     return out

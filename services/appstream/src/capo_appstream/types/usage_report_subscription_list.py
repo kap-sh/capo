@@ -11,7 +11,7 @@ UsageReportSubscriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UsageReportSubscriptionList:
+def _deserialize_aws_json_1_1(data: list) -> UsageReportSubscriptionList:
     import capo_appstream.types.usage_report_subscription
 
     out: UsageReportSubscriptionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UsageReportSubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.usage_report_subscription.deserialize_aws_json_1_1(
+            capo_appstream.types.usage_report_subscription._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> UsageReportSubscriptionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> UsageReportSubscriptionList:
+def _deserialize_cbor(data: list) -> UsageReportSubscriptionList:
     import capo_appstream.types.usage_report_subscription
 
     out: UsageReportSubscriptionList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> UsageReportSubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.usage_report_subscription.deserialize_cbor(item)
+            capo_appstream.types.usage_report_subscription._deserialize_cbor(item)
         )
     return out

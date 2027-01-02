@@ -17,21 +17,21 @@ class ThresholdConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThresholdConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ThresholdConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.threshold_type
 
-    out["type"] = capo_ecs.types.threshold_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_ecs.types.threshold_type._serialize_aws_json_1_1(value["type"])
     out["value"] = value.get("value", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ThresholdConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ThresholdConfiguration:
     out: ThresholdConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.threshold_type
 
-        out["type"] = capo_ecs.types.threshold_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.threshold_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:

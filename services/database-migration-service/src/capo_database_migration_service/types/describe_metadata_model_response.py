@@ -27,7 +27,7 @@ class DescribeMetadataModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelResponse:
     out: DescribeMetadataModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetadataModelName") is not None:
         out["metadata_model_name"] = data["MetadataModelName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelResponse:
         import capo_database_migration_service.types.metadata_model_reference_list
 
         out["target_metadata_models"] = (
-            capo_database_migration_service.types.metadata_model_reference_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.metadata_model_reference_list._deserialize_aws_json_1_1(
                 data["TargetMetadataModels"]
             )
         )

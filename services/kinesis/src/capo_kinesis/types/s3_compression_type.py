@@ -10,9 +10,9 @@ S3CompressionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3CompressionType) -> str:
+def _serialize_aws_json_1_1(value: S3CompressionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> S3CompressionType:
+def _deserialize_aws_json_1_1(data: str) -> S3CompressionType:
     return cast(S3CompressionType, data)

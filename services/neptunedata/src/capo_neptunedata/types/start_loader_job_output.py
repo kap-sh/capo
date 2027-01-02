@@ -16,7 +16,7 @@ class StartLoaderJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartLoaderJobOutput:
+def _deserialize_json(data: dict) -> StartLoaderJobOutput:
     out: StartLoaderJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> StartLoaderJobOutput:
     if data.get("payload") is not None:
         import capo_neptunedata.types.string_valued_map
 
-        out["payload"] = capo_neptunedata.types.string_valued_map.deserialize_json(
+        out["payload"] = capo_neptunedata.types.string_valued_map._deserialize_json(
             data["payload"]
         )
     else:

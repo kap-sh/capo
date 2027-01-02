@@ -17,7 +17,7 @@ class DeleteResiliencyPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResiliencyPolicyRequest) -> dict:
+def _serialize_json(value: DeleteResiliencyPolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     if "client_token" in value:

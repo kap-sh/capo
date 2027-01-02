@@ -127,7 +127,7 @@ class PersonalizeEventsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PersonalizeEventsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -201,11 +201,11 @@ class PersonalizeEventsClient:
         ) -> dict[str, Any]:
             import capo_personalize_events.types.put_action_interactions_request
 
-            return capo_personalize_events.types.put_action_interactions_request.redact_sensitive(
+            return capo_personalize_events.types.put_action_interactions_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutActionInteractions", redact_input=_redact_input),
         )
@@ -259,11 +259,11 @@ class PersonalizeEventsClient:
         ) -> dict[str, Any]:
             import capo_personalize_events.types.put_actions_request
 
-            return capo_personalize_events.types.put_actions_request.redact_sensitive(
+            return capo_personalize_events.types.put_actions_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutActions", redact_input=_redact_input)
         )
         input_: capo_personalize_events.types.put_actions_request.PutActionsRequest = {
@@ -318,11 +318,11 @@ class PersonalizeEventsClient:
         ) -> dict[str, Any]:
             import capo_personalize_events.types.put_events_request
 
-            return capo_personalize_events.types.put_events_request.redact_sensitive(
+            return capo_personalize_events.types.put_events_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvents", redact_input=_redact_input)
         )
         input_: capo_personalize_events.types.put_events_request.PutEventsRequest = {
@@ -378,11 +378,11 @@ class PersonalizeEventsClient:
         ) -> dict[str, Any]:
             import capo_personalize_events.types.put_items_request
 
-            return capo_personalize_events.types.put_items_request.redact_sensitive(
+            return capo_personalize_events.types.put_items_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutItems", redact_input=_redact_input)
         )
         input_: capo_personalize_events.types.put_items_request.PutItemsRequest = {
@@ -435,11 +435,11 @@ class PersonalizeEventsClient:
         ) -> dict[str, Any]:
             import capo_personalize_events.types.put_users_request
 
-            return capo_personalize_events.types.put_users_request.redact_sensitive(
+            return capo_personalize_events.types.put_users_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutUsers", redact_input=_redact_input)
         )
         input_: capo_personalize_events.types.put_users_request.PutUsersRequest = {

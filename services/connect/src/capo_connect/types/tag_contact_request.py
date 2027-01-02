@@ -20,11 +20,11 @@ class TagContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagContactRequest) -> dict:
+def _serialize_json(value: TagContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.contact_tag_map
 
-    out["Tags"] = capo_connect.types.contact_tag_map.serialize_json(value["tags"])
+    out["Tags"] = capo_connect.types.contact_tag_map._serialize_json(value["tags"])
     return out

@@ -19,7 +19,7 @@ class DistributeImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DistributeImageResponse:
+def _deserialize_json(data: dict) -> DistributeImageResponse:
     out: DistributeImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]

@@ -13,7 +13,7 @@ FieldErrors: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldErrors:
+def _deserialize_json(data: dict) -> FieldErrors:
     out: FieldErrors = {}
     for key, value in data.items():
         if value is None:

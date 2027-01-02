@@ -92,7 +92,7 @@ class MigrationWorkflowTemplate:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.create_template_request.CreateTemplateRequest = {
@@ -148,7 +148,7 @@ class MigrationWorkflowTemplate:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_migrationhuborchestrator.types.get_migration_workflow_template_request.GetMigrationWorkflowTemplateRequest = {
@@ -205,7 +205,7 @@ class MigrationWorkflowTemplate:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.update_template_request.UpdateTemplateRequest = {
@@ -261,7 +261,7 @@ class MigrationWorkflowTemplate:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_migrationhuborchestrator.types.delete_template_request.DeleteTemplateRequest = {
@@ -318,7 +318,7 @@ class MigrationWorkflowTemplate:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflow_templates_request.ListMigrationWorkflowTemplatesRequest = {}
@@ -387,7 +387,7 @@ class AsyncMigrationWorkflowTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.create_template_request.CreateTemplateRequest = {
@@ -444,7 +444,7 @@ class AsyncMigrationWorkflowTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_migrationhuborchestrator.types.get_migration_workflow_template_request.GetMigrationWorkflowTemplateRequest = {
@@ -502,7 +502,7 @@ class AsyncMigrationWorkflowTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_migrationhuborchestrator.types.update_template_request.UpdateTemplateRequest = {
@@ -559,7 +559,7 @@ class AsyncMigrationWorkflowTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_migrationhuborchestrator.types.delete_template_request.DeleteTemplateRequest = {
@@ -617,7 +617,7 @@ class AsyncMigrationWorkflowTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_migrationhuborchestrator.types.list_migration_workflow_templates_request.ListMigrationWorkflowTemplatesRequest = {}

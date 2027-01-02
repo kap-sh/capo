@@ -14,13 +14,13 @@ class GlobalSignOutRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalSignOutRequest) -> dict:
+def _serialize_aws_json_1_1(value: GlobalSignOutRequest) -> dict:
     out: dict = {}
     out["AccessToken"] = value["access_token"]
     return out
 
 
-def redact_sensitive(value: GlobalSignOutRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GlobalSignOutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

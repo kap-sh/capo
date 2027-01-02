@@ -11,7 +11,7 @@ AppImageConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AppImageConfigList:
+def _deserialize_aws_json_1_1(data: list) -> AppImageConfigList:
     import capo_sagemaker.types.app_image_config_details
 
     out: AppImageConfigList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> AppImageConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.app_image_config_details.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.app_image_config_details._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

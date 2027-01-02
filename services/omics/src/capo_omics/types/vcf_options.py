@@ -11,7 +11,7 @@ class VcfOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VcfOptions) -> dict:
+def _serialize_json(value: VcfOptions) -> dict:
     out: dict = {}
     if "ignore_qual_field" in value:
         out["ignoreQualField"] = value["ignore_qual_field"]
@@ -20,7 +20,7 @@ def serialize_json(value: VcfOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VcfOptions:
+def _deserialize_json(data: dict) -> VcfOptions:
     out: VcfOptions = {}  # type: ignore[typeddict-item]
     if data.get("ignoreQualField") is not None:
         out["ignore_qual_field"] = data["ignoreQualField"]

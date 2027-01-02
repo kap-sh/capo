@@ -26,13 +26,13 @@ class ContextualMetadataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextualMetadataConfig) -> dict:
+def _serialize_json(value: ContextualMetadataConfig) -> dict:
     out: dict = {}
     if "summary_generation" in value:
         import capo_elementalinference.types.summary_generation_mode
 
         out["summaryGeneration"] = (
-            capo_elementalinference.types.summary_generation_mode.serialize_json(
+            capo_elementalinference.types.summary_generation_mode._serialize_json(
                 value["summary_generation"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ContextualMetadataConfig) -> dict:
         import capo_elementalinference.types.extended_analysis_mode
 
         out["extendedAnalysis"] = (
-            capo_elementalinference.types.extended_analysis_mode.serialize_json(
+            capo_elementalinference.types.extended_analysis_mode._serialize_json(
                 value["extended_analysis"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ContextualMetadataConfig) -> dict:
         import capo_elementalinference.types.custom_questions_config
 
         out["customQuestions"] = (
-            capo_elementalinference.types.custom_questions_config.serialize_json(
+            capo_elementalinference.types.custom_questions_config._serialize_json(
                 value["custom_questions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContextualMetadataConfig:
+def _deserialize_json(data: dict) -> ContextualMetadataConfig:
     out: ContextualMetadataConfig = {}  # type: ignore[typeddict-item]
     if data.get("summaryGeneration") is not None:
         import capo_elementalinference.types.summary_generation_mode
 
         out["summary_generation"] = (
-            capo_elementalinference.types.summary_generation_mode.deserialize_json(
+            capo_elementalinference.types.summary_generation_mode._deserialize_json(
                 data["summaryGeneration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ContextualMetadataConfig:
         import capo_elementalinference.types.extended_analysis_mode
 
         out["extended_analysis"] = (
-            capo_elementalinference.types.extended_analysis_mode.deserialize_json(
+            capo_elementalinference.types.extended_analysis_mode._deserialize_json(
                 data["extendedAnalysis"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ContextualMetadataConfig:
         import capo_elementalinference.types.custom_questions_config
 
         out["custom_questions"] = (
-            capo_elementalinference.types.custom_questions_config.deserialize_json(
+            capo_elementalinference.types.custom_questions_config._deserialize_json(
                 data["customQuestions"]
             )
         )

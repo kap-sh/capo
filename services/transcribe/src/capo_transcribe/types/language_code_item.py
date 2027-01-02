@@ -19,13 +19,13 @@ class LanguageCodeItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LanguageCodeItem:
+def _deserialize_aws_json_1_1(data: dict) -> LanguageCodeItem:
     out: LanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageCodeItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LanguageCodeItem:
+def _deserialize_cbor(data: dict) -> LanguageCodeItem:
     out: LanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("DurationInSeconds") is not None:

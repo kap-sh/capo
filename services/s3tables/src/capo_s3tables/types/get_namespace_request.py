@@ -17,6 +17,6 @@ class GetNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNamespaceRequest) -> dict:
+def _serialize_json(value: GetNamespaceRequest) -> dict:
     out: dict = {}
     return out

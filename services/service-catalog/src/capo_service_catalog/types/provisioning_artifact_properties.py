@@ -34,7 +34,7 @@ class ProvisioningArtifactProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
+def _serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["Info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_info._serialize_aws_json_1_1(
                 value["info"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
         import capo_service_catalog.types.provisioning_artifact_type
 
         out["Type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: ProvisioningArtifactProperties) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
+def _serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -71,7 +71,7 @@ def serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["Info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.serialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_info._serialize_cbor(
                 value["info"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_cbor(value: ProvisioningArtifactProperties) -> dict:
         import capo_service_catalog.types.provisioning_artifact_type
 
         out["Type"] = (
-            capo_service_catalog.types.provisioning_artifact_type.serialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_type._serialize_cbor(
                 value["type"]
             )
         )

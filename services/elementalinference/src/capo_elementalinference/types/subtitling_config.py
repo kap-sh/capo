@@ -27,19 +27,19 @@ class SubtitlingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubtitlingConfig) -> dict:
+def _serialize_json(value: SubtitlingConfig) -> dict:
     out: dict = {}
     import capo_elementalinference.types.transcription_language
 
     out["language"] = (
-        capo_elementalinference.types.transcription_language.serialize_json(
+        capo_elementalinference.types.transcription_language._serialize_json(
             value["language"]
         )
     )
     if "aspect_ratio" in value:
         import capo_elementalinference.types.aspect_ratio
 
-        out["aspectRatio"] = capo_elementalinference.types.aspect_ratio.serialize_json(
+        out["aspectRatio"] = capo_elementalinference.types.aspect_ratio._serialize_json(
             value["aspect_ratio"]
         )
     if "dictionary" in value:
@@ -48,20 +48,20 @@ def serialize_json(value: SubtitlingConfig) -> dict:
         import capo_elementalinference.types.profanity_filter_mode
 
         out["profanityFilter"] = (
-            capo_elementalinference.types.profanity_filter_mode.serialize_json(
+            capo_elementalinference.types.profanity_filter_mode._serialize_json(
                 value["profanity_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SubtitlingConfig:
+def _deserialize_json(data: dict) -> SubtitlingConfig:
     out: SubtitlingConfig = {}  # type: ignore[typeddict-item]
     if data.get("language") is not None:
         import capo_elementalinference.types.transcription_language
 
         out["language"] = (
-            capo_elementalinference.types.transcription_language.deserialize_json(
+            capo_elementalinference.types.transcription_language._deserialize_json(
                 data["language"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> SubtitlingConfig:
         import capo_elementalinference.types.aspect_ratio
 
         out["aspect_ratio"] = (
-            capo_elementalinference.types.aspect_ratio.deserialize_json(
+            capo_elementalinference.types.aspect_ratio._deserialize_json(
                 data["aspectRatio"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> SubtitlingConfig:
         import capo_elementalinference.types.profanity_filter_mode
 
         out["profanity_filter"] = (
-            capo_elementalinference.types.profanity_filter_mode.deserialize_json(
+            capo_elementalinference.types.profanity_filter_mode._deserialize_json(
                 data["profanityFilter"]
             )
         )

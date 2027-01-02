@@ -17,20 +17,20 @@ class TopicV2DataSetRelationEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2DataSetRelationEndpoint) -> dict:
+def _serialize_json(value: TopicV2DataSetRelationEndpoint) -> dict:
     out: dict = {}
     out["DataSetArn"] = value["data_set_arn"]
     import capo_quicksight.types.topic_v2_data_set_relation_column_names
 
     out["ColumnNames"] = (
-        capo_quicksight.types.topic_v2_data_set_relation_column_names.serialize_json(
+        capo_quicksight.types.topic_v2_data_set_relation_column_names._serialize_json(
             value["column_names"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TopicV2DataSetRelationEndpoint:
+def _deserialize_json(data: dict) -> TopicV2DataSetRelationEndpoint:
     out: TopicV2DataSetRelationEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("DataSetArn") is not None:
         out["data_set_arn"] = data["DataSetArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> TopicV2DataSetRelationEndpoint:
         import capo_quicksight.types.topic_v2_data_set_relation_column_names
 
         out["column_names"] = (
-            capo_quicksight.types.topic_v2_data_set_relation_column_names.deserialize_json(
+            capo_quicksight.types.topic_v2_data_set_relation_column_names._deserialize_json(
                 data["ColumnNames"]
             )
         )

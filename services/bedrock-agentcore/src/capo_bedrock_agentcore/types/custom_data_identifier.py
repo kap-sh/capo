@@ -11,14 +11,14 @@ class CustomDataIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDataIdentifier) -> dict:
+def _serialize_json(value: CustomDataIdentifier) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["regex"] = value["regex"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomDataIdentifier:
+def _deserialize_json(data: dict) -> CustomDataIdentifier:
     out: CustomDataIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

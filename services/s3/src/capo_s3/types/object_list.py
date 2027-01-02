@@ -11,19 +11,19 @@ ObjectList: TypeAlias = list["capo_s3.types.object.Object"]
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ObjectList:
+def _deserialize_xml(el: Element) -> ObjectList:
     import capo_s3.types.object
 
     out: ObjectList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.object.deserialize_xml(child))
+        out.append(capo_s3.types.object._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ObjectList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ObjectList:
     import capo_s3.types.object
 
     out: ObjectList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.object.deserialize_xml(child))
+        out.append(capo_s3.types.object._deserialize_xml(child))
     return out

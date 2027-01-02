@@ -11,7 +11,7 @@ ThirdPartyFirewallFirewallPolicies: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ThirdPartyFirewallFirewallPolicies:
+def _deserialize_aws_json_1_1(data: list) -> ThirdPartyFirewallFirewallPolicies:
     import capo_fms.types.third_party_firewall_firewall_policy
 
     out: ThirdPartyFirewallFirewallPolicies = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ThirdPartyFirewallFirewallPolicies:
         if item is None:
             continue
         out.append(
-            capo_fms.types.third_party_firewall_firewall_policy.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_firewall_policy._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ThirdPartyFirewallFirewallPolicies:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ThirdPartyFirewallFirewallPolicies:
+def _deserialize_cbor(data: list) -> ThirdPartyFirewallFirewallPolicies:
     import capo_fms.types.third_party_firewall_firewall_policy
 
     out: ThirdPartyFirewallFirewallPolicies = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ThirdPartyFirewallFirewallPolicies:
         if item is None:
             continue
         out.append(
-            capo_fms.types.third_party_firewall_firewall_policy.deserialize_cbor(item)
+            capo_fms.types.third_party_firewall_firewall_policy._deserialize_cbor(item)
         )
     return out

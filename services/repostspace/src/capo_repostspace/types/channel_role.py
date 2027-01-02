@@ -11,9 +11,9 @@ ChannelRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelRole) -> str:
+def _serialize_json(value: ChannelRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChannelRole:
+def _deserialize_json(data: str) -> ChannelRole:
     return cast(ChannelRole, data)

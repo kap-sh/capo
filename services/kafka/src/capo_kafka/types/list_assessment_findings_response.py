@@ -19,13 +19,13 @@ class ListAssessmentFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssessmentFindingsResponse:
+def _deserialize_json(data: dict) -> ListAssessmentFindingsResponse:
     out: ListAssessmentFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_kafka.types.__list_of_assessment_finding
 
         out["findings"] = (
-            capo_kafka.types.__list_of_assessment_finding.deserialize_json(
+            capo_kafka.types.__list_of_assessment_finding._deserialize_json(
                 data["findings"]
             )
         )

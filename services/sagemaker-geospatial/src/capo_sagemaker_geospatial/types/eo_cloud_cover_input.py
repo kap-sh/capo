@@ -11,7 +11,7 @@ class EoCloudCoverInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EoCloudCoverInput) -> dict:
+def _serialize_json(value: EoCloudCoverInput) -> dict:
     out: dict = {}
     out["LowerBound"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: EoCloudCoverInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EoCloudCoverInput:
+def _deserialize_json(data: dict) -> EoCloudCoverInput:
     out: EoCloudCoverInput = {}  # type: ignore[typeddict-item]
     if data.get("LowerBound") is not None:
         out["lower_bound"] = float(data["LowerBound"])

@@ -30,7 +30,7 @@ class RelationalTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationalTable) -> dict:
+def _serialize_json(value: RelationalTable) -> dict:
     out: dict = {}
     out["DataSourceArn"] = value["data_source_arn"]
     if "catalog" in value:
@@ -40,13 +40,13 @@ def serialize_json(value: RelationalTable) -> dict:
     out["Name"] = value["name"]
     import capo_quicksight.types.input_column_list
 
-    out["InputColumns"] = capo_quicksight.types.input_column_list.serialize_json(
+    out["InputColumns"] = capo_quicksight.types.input_column_list._serialize_json(
         value["input_columns"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RelationalTable:
+def _deserialize_json(data: dict) -> RelationalTable:
     out: RelationalTable = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]
@@ -63,8 +63,10 @@ def deserialize_json(data: dict) -> RelationalTable:
     if data.get("InputColumns") is not None:
         import capo_quicksight.types.input_column_list
 
-        out["input_columns"] = capo_quicksight.types.input_column_list.deserialize_json(
-            data["InputColumns"]
+        out["input_columns"] = (
+            capo_quicksight.types.input_column_list._deserialize_json(
+                data["InputColumns"]
+            )
         )
     else:
         out["input_columns"] = []

@@ -39,7 +39,7 @@ class CreateRegistryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistryRequest) -> dict:
+def _serialize_json(value: CreateRegistryRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.registry_authorizer_type
 
         out["authorizerType"] = (
-            capo_bedrock_agentcore_control.types.registry_authorizer_type.serialize_json(
+            capo_bedrock_agentcore_control.types.registry_authorizer_type._serialize_json(
                 value["authorizer_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.approval_configuration
 
         out["approvalConfiguration"] = (
-            capo_bedrock_agentcore_control.types.approval_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.approval_configuration._serialize_json(
                 value["approval_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

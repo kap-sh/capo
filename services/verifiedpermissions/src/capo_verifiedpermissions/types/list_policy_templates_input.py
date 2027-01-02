@@ -20,7 +20,7 @@ class ListPolicyTemplatesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPolicyTemplatesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListPolicyTemplatesInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     if "next_token" in value:

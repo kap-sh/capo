@@ -20,7 +20,7 @@ class EventAggregate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventAggregate) -> dict:
+def _serialize_json(value: EventAggregate) -> dict:
     out: dict = {}
     out["MetricName"] = value["metric_name"]
     out["Alias"] = value["alias"]
@@ -28,7 +28,7 @@ def serialize_json(value: EventAggregate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventAggregate:
+def _deserialize_json(data: dict) -> EventAggregate:
     out: EventAggregate = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]

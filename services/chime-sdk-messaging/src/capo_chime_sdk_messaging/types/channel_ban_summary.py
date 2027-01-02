@@ -14,23 +14,23 @@ class ChannelBanSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelBanSummary:
+def _deserialize_json(data: dict) -> ChannelBanSummary:
     out: ChannelBanSummary = {}  # type: ignore[typeddict-item]
     if data.get("Member") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["member"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["Member"]
         )
     return out
 
 
-def redact_sensitive(value: ChannelBanSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelBanSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["member"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["member"]
         )
     return out

@@ -21,7 +21,7 @@ class TrustStoreConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrustStoreConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TrustStoreConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "TrustStoreId").text = str(value["trust_store_id"])
     if "advertise_trust_store_ca_names" in value:
@@ -34,7 +34,7 @@ def serialize_xml(value: TrustStoreConfig, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> TrustStoreConfig:
+def _deserialize_xml(el: Element) -> TrustStoreConfig:
     out: TrustStoreConfig = {}  # type: ignore[typeddict-item]
     child_trust_store_id = el.find("TrustStoreId")
     if child_trust_store_id is not None:

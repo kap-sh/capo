@@ -55,7 +55,7 @@ class UpdateRcsAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRcsAgentRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRcsAgentRequest) -> dict:
     out: dict = {}
     out["RcsAgentId"] = value["rcs_agent_id"]
     if "deletion_protection_enabled" in value:
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: UpdateRcsAgentRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
 
         out["TwoWayRcsEventsEnabled"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list._serialize_aws_json_1_0(
                 value["two_way_rcs_events_enabled"]
             )
         )

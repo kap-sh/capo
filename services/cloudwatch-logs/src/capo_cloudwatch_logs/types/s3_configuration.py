@@ -23,7 +23,7 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Configuration) -> dict:
+def _serialize_aws_json_1_1(value: S3Configuration) -> dict:
     out: dict = {}
     out["destinationIdentifier"] = value["destination_identifier"]
     out["roleArn"] = value["role_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: S3Configuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Configuration:
+def _deserialize_aws_json_1_1(data: dict) -> S3Configuration:
     out: S3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("destinationIdentifier") is not None:
         out["destination_identifier"] = data["destinationIdentifier"]

@@ -23,7 +23,7 @@ class HttpsNotificationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpsNotificationConfiguration) -> dict:
+def _serialize_json(value: HttpsNotificationConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     if "authorization_api_key_name" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: HttpsNotificationConfiguration) -> dict:
     if "http_method" in value:
         import capo_securitylake.types.http_method
 
-        out["httpMethod"] = capo_securitylake.types.http_method.serialize_json(
+        out["httpMethod"] = capo_securitylake.types.http_method._serialize_json(
             value["http_method"]
         )
     out["targetRoleArn"] = value["target_role_arn"]

@@ -27,14 +27,14 @@ class UpdatePhoneNumberRequestItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePhoneNumberRequestItem) -> dict:
+def _serialize_json(value: UpdatePhoneNumberRequestItem) -> dict:
     out: dict = {}
     out["PhoneNumberId"] = value["phone_number_id"]
     if "product_type" in value:
         import capo_chime_sdk_voice.types.phone_number_product_type
 
         out["ProductType"] = (
-            capo_chime_sdk_voice.types.phone_number_product_type.serialize_json(
+            capo_chime_sdk_voice.types.phone_number_product_type._serialize_json(
                 value["product_type"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdatePhoneNumberRequestItem) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePhoneNumberRequestItem) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePhoneNumberRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_id" in value:
         out["phone_number_id"] = "*** Sensitive Data Redacted ***"

@@ -14,6 +14,6 @@ class GetCoreNetworkEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCoreNetworkEndpointInput) -> dict:
+def _serialize_json(value: GetCoreNetworkEndpointInput) -> dict:
     out: dict = {}
     return out

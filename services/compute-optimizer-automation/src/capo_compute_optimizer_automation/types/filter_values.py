@@ -11,10 +11,10 @@ FilterValues: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterValues) -> list:
+def _serialize_aws_json_1_0(value: FilterValues) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterValues) -> list:
+def _serialize_cbor(value: FilterValues) -> list:
     return list(value)

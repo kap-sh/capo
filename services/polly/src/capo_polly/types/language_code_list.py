@@ -9,12 +9,12 @@ LanguageCodeList: TypeAlias = list["capo_polly.types.language_code.LanguageCode"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LanguageCodeList:
+def _deserialize_json(data: list) -> LanguageCodeList:
     import capo_polly.types.language_code
 
     out: LanguageCodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_polly.types.language_code.deserialize_json(item))
+        out.append(capo_polly.types.language_code._deserialize_json(item))
     return out

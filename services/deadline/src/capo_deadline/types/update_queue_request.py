@@ -65,7 +65,7 @@ class UpdateQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueRequest) -> dict:
+def _serialize_json(value: UpdateQueueRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -75,7 +75,7 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.default_queue_budget_action
 
         out["defaultBudgetAction"] = (
-            capo_deadline.types.default_queue_budget_action.serialize_json(
+            capo_deadline.types.default_queue_budget_action._serialize_json(
                 value["default_budget_action"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.job_attachment_settings
 
         out["jobAttachmentSettings"] = (
-            capo_deadline.types.job_attachment_settings.serialize_json(
+            capo_deadline.types.job_attachment_settings._serialize_json(
                 value["job_attachment_settings"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
     if "job_run_as_user" in value:
         import capo_deadline.types.job_run_as_user
 
-        out["jobRunAsUser"] = capo_deadline.types.job_run_as_user.serialize_json(
+        out["jobRunAsUser"] = capo_deadline.types.job_run_as_user._serialize_json(
             value["job_run_as_user"]
         )
     if "required_file_system_location_names_to_add" in value:
         import capo_deadline.types.required_file_system_location_names
 
         out["requiredFileSystemLocationNamesToAdd"] = (
-            capo_deadline.types.required_file_system_location_names.serialize_json(
+            capo_deadline.types.required_file_system_location_names._serialize_json(
                 value["required_file_system_location_names_to_add"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.required_file_system_location_names
 
         out["requiredFileSystemLocationNamesToRemove"] = (
-            capo_deadline.types.required_file_system_location_names.serialize_json(
+            capo_deadline.types.required_file_system_location_names._serialize_json(
                 value["required_file_system_location_names_to_remove"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.allowed_storage_profile_ids
 
         out["allowedStorageProfileIdsToAdd"] = (
-            capo_deadline.types.allowed_storage_profile_ids.serialize_json(
+            capo_deadline.types.allowed_storage_profile_ids._serialize_json(
                 value["allowed_storage_profile_ids_to_add"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.allowed_storage_profile_ids
 
         out["allowedStorageProfileIdsToRemove"] = (
-            capo_deadline.types.allowed_storage_profile_ids.serialize_json(
+            capo_deadline.types.allowed_storage_profile_ids._serialize_json(
                 value["allowed_storage_profile_ids_to_remove"]
             )
         )
@@ -131,14 +131,14 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_deadline.types.scheduling_configuration
 
         out["schedulingConfiguration"] = (
-            capo_deadline.types.scheduling_configuration.serialize_json(
+            capo_deadline.types.scheduling_configuration._serialize_json(
                 value["scheduling_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateQueueRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateQueueRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

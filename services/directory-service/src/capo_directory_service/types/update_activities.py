@@ -11,7 +11,7 @@ UpdateActivities: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UpdateActivities:
+def _deserialize_aws_json_1_1(data: list) -> UpdateActivities:
     import capo_directory_service.types.update_info_entry
 
     out: UpdateActivities = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UpdateActivities:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.update_info_entry.deserialize_aws_json_1_1(
+            capo_directory_service.types.update_info_entry._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> UpdateActivities:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> UpdateActivities:
+def _deserialize_cbor(data: list) -> UpdateActivities:
     import capo_directory_service.types.update_info_entry
 
     out: UpdateActivities = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> UpdateActivities:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.update_info_entry.deserialize_cbor(item)
+            capo_directory_service.types.update_info_entry._deserialize_cbor(item)
         )
     return out

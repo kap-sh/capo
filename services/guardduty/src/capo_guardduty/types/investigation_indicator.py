@@ -19,7 +19,7 @@ class InvestigationIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationIndicator:
+def _deserialize_json(data: dict) -> InvestigationIndicator:
     out: InvestigationIndicator = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -27,14 +27,14 @@ def deserialize_json(data: dict) -> InvestigationIndicator:
         import capo_guardduty.types.investigation_indicator_type
 
         out["type"] = (
-            capo_guardduty.types.investigation_indicator_type.deserialize_json(
+            capo_guardduty.types.investigation_indicator_type._deserialize_json(
                 data["type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvestigationIndicator) -> dict[str, Any]:
+def _redact_sensitive(value: InvestigationIndicator) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

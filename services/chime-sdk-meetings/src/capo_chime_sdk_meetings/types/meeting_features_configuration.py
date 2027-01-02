@@ -27,56 +27,56 @@ class MeetingFeaturesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeetingFeaturesConfiguration) -> dict:
+def _serialize_json(value: MeetingFeaturesConfiguration) -> dict:
     out: dict = {}
     if "audio" in value:
         import capo_chime_sdk_meetings.types.audio_features
 
-        out["Audio"] = capo_chime_sdk_meetings.types.audio_features.serialize_json(
+        out["Audio"] = capo_chime_sdk_meetings.types.audio_features._serialize_json(
             value["audio"]
         )
     if "video" in value:
         import capo_chime_sdk_meetings.types.video_features
 
-        out["Video"] = capo_chime_sdk_meetings.types.video_features.serialize_json(
+        out["Video"] = capo_chime_sdk_meetings.types.video_features._serialize_json(
             value["video"]
         )
     if "content" in value:
         import capo_chime_sdk_meetings.types.content_features
 
-        out["Content"] = capo_chime_sdk_meetings.types.content_features.serialize_json(
+        out["Content"] = capo_chime_sdk_meetings.types.content_features._serialize_json(
             value["content"]
         )
     if "attendee" in value:
         import capo_chime_sdk_meetings.types.attendee_features
 
         out["Attendee"] = (
-            capo_chime_sdk_meetings.types.attendee_features.serialize_json(
+            capo_chime_sdk_meetings.types.attendee_features._serialize_json(
                 value["attendee"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
+def _deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
     out: MeetingFeaturesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:
         import capo_chime_sdk_meetings.types.audio_features
 
-        out["audio"] = capo_chime_sdk_meetings.types.audio_features.deserialize_json(
+        out["audio"] = capo_chime_sdk_meetings.types.audio_features._deserialize_json(
             data["Audio"]
         )
     if data.get("Video") is not None:
         import capo_chime_sdk_meetings.types.video_features
 
-        out["video"] = capo_chime_sdk_meetings.types.video_features.deserialize_json(
+        out["video"] = capo_chime_sdk_meetings.types.video_features._deserialize_json(
             data["Video"]
         )
     if data.get("Content") is not None:
         import capo_chime_sdk_meetings.types.content_features
 
         out["content"] = (
-            capo_chime_sdk_meetings.types.content_features.deserialize_json(
+            capo_chime_sdk_meetings.types.content_features._deserialize_json(
                 data["Content"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
         import capo_chime_sdk_meetings.types.attendee_features
 
         out["attendee"] = (
-            capo_chime_sdk_meetings.types.attendee_features.deserialize_json(
+            capo_chime_sdk_meetings.types.attendee_features._deserialize_json(
                 data["Attendee"]
             )
         )

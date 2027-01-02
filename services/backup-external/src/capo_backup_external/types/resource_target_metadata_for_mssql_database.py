@@ -34,7 +34,7 @@ class ResourceTargetMetadataForMssqlDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetMetadataForMssqlDatabase:
+def _deserialize_json(data: dict) -> ResourceTargetMetadataForMssqlDatabase:
     out: ResourceTargetMetadataForMssqlDatabase = {}  # type: ignore[typeddict-item]
     if data.get("CompatibilityLevel") is not None:
         out["compatibility_level"] = data["CompatibilityLevel"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ResourceTargetMetadataForMssqlDatabase:
         import capo_backup_external.types.mssql_database_recovery_model
 
         out["recovery_model"] = (
-            capo_backup_external.types.mssql_database_recovery_model.deserialize_json(
+            capo_backup_external.types.mssql_database_recovery_model._deserialize_json(
                 data["RecoveryModel"]
             )
         )

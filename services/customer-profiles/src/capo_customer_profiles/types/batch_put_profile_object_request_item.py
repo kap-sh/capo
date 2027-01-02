@@ -17,14 +17,14 @@ class BatchPutProfileObjectRequestItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutProfileObjectRequestItem) -> dict:
+def _serialize_json(value: BatchPutProfileObjectRequestItem) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Object"] = value["object"]
     return out
 
 
-def redact_sensitive(value: BatchPutProfileObjectRequestItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchPutProfileObjectRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object" in value:
         out["object"] = "*** Sensitive Data Redacted ***"

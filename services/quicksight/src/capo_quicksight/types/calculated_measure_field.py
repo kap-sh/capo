@@ -17,14 +17,14 @@ class CalculatedMeasureField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedMeasureField) -> dict:
+def _serialize_json(value: CalculatedMeasureField) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     out["Expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> CalculatedMeasureField:
+def _deserialize_json(data: dict) -> CalculatedMeasureField:
     out: CalculatedMeasureField = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CalculatedMeasureField:
     return out
 
 
-def redact_sensitive(value: CalculatedMeasureField) -> dict[str, Any]:
+def _redact_sensitive(value: CalculatedMeasureField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

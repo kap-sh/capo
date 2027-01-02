@@ -11,7 +11,7 @@ EnvironmentVpcs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentVpcs:
+def _deserialize_json(data: list) -> EnvironmentVpcs:
     import capo_migration_hub_refactor_spaces.types.environment_vpc
 
     out: EnvironmentVpcs = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EnvironmentVpcs:
         if item is None:
             continue
         out.append(
-            capo_migration_hub_refactor_spaces.types.environment_vpc.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.environment_vpc._deserialize_json(
                 item
             )
         )

@@ -16,26 +16,26 @@ class CustomIndicesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomIndicesInput) -> dict:
+def _serialize_json(value: CustomIndicesInput) -> dict:
     out: dict = {}
     if "operations" in value:
         import capo_sagemaker_geospatial.types.operations_list_input
 
         out["Operations"] = (
-            capo_sagemaker_geospatial.types.operations_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.operations_list_input._serialize_json(
                 value["operations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomIndicesInput:
+def _deserialize_json(data: dict) -> CustomIndicesInput:
     out: CustomIndicesInput = {}  # type: ignore[typeddict-item]
     if data.get("Operations") is not None:
         import capo_sagemaker_geospatial.types.operations_list_input
 
         out["operations"] = (
-            capo_sagemaker_geospatial.types.operations_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.operations_list_input._deserialize_json(
                 data["Operations"]
             )
         )

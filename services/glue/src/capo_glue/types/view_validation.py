@@ -31,12 +31,12 @@ class ViewValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ViewValidation:
+def _deserialize_aws_json_1_1(data: dict) -> ViewValidation:
     out: ViewValidation = {}  # type: ignore[typeddict-item]
     if data.get("Dialect") is not None:
         import capo_glue.types.view_dialect
 
-        out["dialect"] = capo_glue.types.view_dialect.deserialize_aws_json_1_1(
+        out["dialect"] = capo_glue.types.view_dialect._deserialize_aws_json_1_1(
             data["Dialect"]
         )
     if data.get("DialectVersion") is not None:
@@ -46,19 +46,19 @@ def deserialize_aws_json_1_1(data: dict) -> ViewValidation:
     if data.get("UpdateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["update_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["update_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["UpdateTime"]
         )
     if data.get("State") is not None:
         import capo_glue.types.resource_state
 
-        out["state"] = capo_glue.types.resource_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.resource_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Error") is not None:
         import capo_glue.types.error_detail
 
-        out["error"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["Error"]
         )
     return out

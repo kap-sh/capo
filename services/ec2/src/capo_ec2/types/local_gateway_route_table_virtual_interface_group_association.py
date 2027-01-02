@@ -43,7 +43,7 @@ class LocalGatewayRouteTableVirtualInterfaceGroupAssociation(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LocalGatewayRouteTableVirtualInterfaceGroupAssociation:
     out: LocalGatewayRouteTableVirtualInterfaceGroupAssociation = {}  # type: ignore[typeddict-item]
@@ -88,5 +88,5 @@ def deserialize_ec2_query(
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

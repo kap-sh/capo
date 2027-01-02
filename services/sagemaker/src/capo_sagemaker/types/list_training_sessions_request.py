@@ -30,7 +30,7 @@ class ListTrainingSessionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTrainingSessionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTrainingSessionsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListTrainingSessionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ListTrainingSessionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: ListTrainingSessionsRequest) -> dict:
         import capo_sagemaker.types.training_session_status
 
         out["StatusEquals"] = (
-            capo_sagemaker.types.training_session_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_session_status._serialize_aws_json_1_1(
                 value["status_equals"]
             )
         )

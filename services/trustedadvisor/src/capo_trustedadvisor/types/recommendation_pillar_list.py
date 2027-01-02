@@ -11,7 +11,7 @@ RecommendationPillarList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationPillarList:
+def _deserialize_json(data: list) -> RecommendationPillarList:
     import capo_trustedadvisor.types.recommendation_pillar
 
     out: RecommendationPillarList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecommendationPillarList:
         if item is None:
             continue
         out.append(
-            capo_trustedadvisor.types.recommendation_pillar.deserialize_json(item)
+            capo_trustedadvisor.types.recommendation_pillar._deserialize_json(item)
         )
     return out

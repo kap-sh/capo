@@ -27,7 +27,7 @@ class OpenIdConnectConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: OpenIdConnectConfiguration) -> dict:
     out: dict = {}
     out["issuer"] = value["issuer"]
     if "entity_id_prefix" in value:
@@ -36,21 +36,21 @@ def serialize_aws_json_1_0(value: OpenIdConnectConfiguration) -> dict:
         import capo_verifiedpermissions.types.open_id_connect_group_configuration
 
         out["groupConfiguration"] = (
-            capo_verifiedpermissions.types.open_id_connect_group_configuration.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.open_id_connect_group_configuration._serialize_aws_json_1_0(
                 value["group_configuration"]
             )
         )
     import capo_verifiedpermissions.types.open_id_connect_token_selection
 
     out["tokenSelection"] = (
-        capo_verifiedpermissions.types.open_id_connect_token_selection.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.open_id_connect_token_selection._serialize_aws_json_1_0(
             value["token_selection"]
         )
     )
     return out
 
 
-def redact_sensitive(value: OpenIdConnectConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OpenIdConnectConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity_id_prefix" in value:
         out["entity_id_prefix"] = "*** Sensitive Data Redacted ***"
@@ -58,7 +58,7 @@ def redact_sensitive(value: OpenIdConnectConfiguration) -> dict[str, Any]:
         import capo_verifiedpermissions.types.open_id_connect_group_configuration
 
         out["group_configuration"] = (
-            capo_verifiedpermissions.types.open_id_connect_group_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_group_configuration._redact_sensitive(
                 value["group_configuration"]
             )
         )
@@ -66,7 +66,7 @@ def redact_sensitive(value: OpenIdConnectConfiguration) -> dict[str, Any]:
         import capo_verifiedpermissions.types.open_id_connect_token_selection
 
         out["token_selection"] = (
-            capo_verifiedpermissions.types.open_id_connect_token_selection.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_token_selection._redact_sensitive(
                 value["token_selection"]
             )
         )

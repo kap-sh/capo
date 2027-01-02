@@ -11,7 +11,7 @@ FulfillmentOptionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FulfillmentOptionSummaryList:
+def _deserialize_json(data: list) -> FulfillmentOptionSummaryList:
     import capo_marketplace_discovery.types.fulfillment_option_summary
 
     out: FulfillmentOptionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FulfillmentOptionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.fulfillment_option_summary.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_summary._deserialize_json(
                 item
             )
         )

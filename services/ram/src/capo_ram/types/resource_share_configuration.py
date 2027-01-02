@@ -16,7 +16,7 @@ class ResourceShareConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareConfiguration) -> dict:
+def _serialize_json(value: ResourceShareConfiguration) -> dict:
     out: dict = {}
     if "retain_sharing_on_account_leave_organization" in value:
         out["retainSharingOnAccountLeaveOrganization"] = value[
@@ -25,7 +25,7 @@ def serialize_json(value: ResourceShareConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceShareConfiguration:
+def _deserialize_json(data: dict) -> ResourceShareConfiguration:
     out: ResourceShareConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("retainSharingOnAccountLeaveOrganization") is not None:
         out["retain_sharing_on_account_leave_organization"] = data[

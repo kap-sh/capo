@@ -17,19 +17,19 @@ class BatchGetCrawlersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetCrawlersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetCrawlersResponse:
     out: BatchGetCrawlersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Crawlers") is not None:
         import capo_glue.types.crawler_list
 
-        out["crawlers"] = capo_glue.types.crawler_list.deserialize_aws_json_1_1(
+        out["crawlers"] = capo_glue.types.crawler_list._deserialize_aws_json_1_1(
             data["Crawlers"]
         )
     if data.get("CrawlersNotFound") is not None:
         import capo_glue.types.crawler_name_list
 
         out["crawlers_not_found"] = (
-            capo_glue.types.crawler_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.crawler_name_list._deserialize_aws_json_1_1(
                 data["CrawlersNotFound"]
             )
         )

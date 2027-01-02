@@ -11,12 +11,12 @@ ChangeProgressStageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChangeProgressStageList:
+def _deserialize_json(data: list) -> ChangeProgressStageList:
     import capo_osis.types.change_progress_stage
 
     out: ChangeProgressStageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_osis.types.change_progress_stage.deserialize_json(item))
+        out.append(capo_osis.types.change_progress_stage._deserialize_json(item))
     return out

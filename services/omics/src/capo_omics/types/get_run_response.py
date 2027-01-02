@@ -159,7 +159,7 @@ class GetRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRunResponse:
+def _deserialize_json(data: dict) -> GetRunResponse:
     out: GetRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> GetRunResponse:
         import capo_omics.types.run_resource_digests
 
         out["resource_digests"] = (
-            capo_omics.types.run_resource_digests.deserialize_json(
+            capo_omics.types.run_resource_digests._deserialize_json(
                 data["resourceDigests"]
             )
         )
@@ -214,19 +214,19 @@ def deserialize_json(data: dict) -> GetRunResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["creation_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("startTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["start_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["start_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("stopTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["stop_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["stop_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["stopTime"]
         )
     if data.get("statusMessage") is not None:
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> GetRunResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("accelerators") is not None:
         out["accelerators"] = data["accelerators"]
     if data.get("retentionMode") is not None:
@@ -244,7 +244,7 @@ def deserialize_json(data: dict) -> GetRunResponse:
     if data.get("logLocation") is not None:
         import capo_omics.types.run_log_location
 
-        out["log_location"] = capo_omics.types.run_log_location.deserialize_json(
+        out["log_location"] = capo_omics.types.run_log_location._deserialize_json(
             data["logLocation"]
         )
     if data.get("uuid") is not None:
@@ -266,13 +266,13 @@ def deserialize_json(data: dict) -> GetRunResponse:
     if data.get("configuration") is not None:
         import capo_omics.types.configuration_details
 
-        out["configuration"] = capo_omics.types.configuration_details.deserialize_json(
+        out["configuration"] = capo_omics.types.configuration_details._deserialize_json(
             data["configuration"]
         )
     if data.get("vpcConfig") is not None:
         import capo_omics.types.vpc_config_response
 
-        out["vpc_config"] = capo_omics.types.vpc_config_response.deserialize_json(
+        out["vpc_config"] = capo_omics.types.vpc_config_response._deserialize_json(
             data["vpcConfig"]
         )
     if data.get("engineSettings") is not None:
@@ -290,7 +290,7 @@ def deserialize_json(data: dict) -> GetRunResponse:
     return out
 
 
-def redact_sensitive(value: GetRunResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRunResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_digests_uri" in value:
         out["resource_digests_uri"] = "*** Sensitive Data Redacted ***"

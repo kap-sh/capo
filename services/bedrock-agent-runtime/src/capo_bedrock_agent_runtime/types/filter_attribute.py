@@ -17,7 +17,7 @@ class FilterAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterAttribute) -> dict:
+def _serialize_json(value: FilterAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]

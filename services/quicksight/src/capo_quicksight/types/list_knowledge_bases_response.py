@@ -25,13 +25,13 @@ class ListKnowledgeBasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
+def _deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     out: ListKnowledgeBasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseSummaries") is not None:
         import capo_quicksight.types.knowledge_base_summaries
 
         out["knowledge_base_summaries"] = (
-            capo_quicksight.types.knowledge_base_summaries.deserialize_json(
+            capo_quicksight.types.knowledge_base_summaries._deserialize_json(
                 data["KnowledgeBaseSummaries"]
             )
         )
@@ -44,13 +44,13 @@ def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     return out
 
 
-def redact_sensitive(value: ListKnowledgeBasesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListKnowledgeBasesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_summaries" in value:
         import capo_quicksight.types.knowledge_base_summaries
 
         out["knowledge_base_summaries"] = (
-            capo_quicksight.types.knowledge_base_summaries.redact_sensitive(
+            capo_quicksight.types.knowledge_base_summaries._redact_sensitive(
                 value["knowledge_base_summaries"]
             )
         )

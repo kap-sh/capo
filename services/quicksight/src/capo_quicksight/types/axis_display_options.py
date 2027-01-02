@@ -32,39 +32,39 @@ class AxisDisplayOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisDisplayOptions) -> dict:
+def _serialize_json(value: AxisDisplayOptions) -> dict:
     out: dict = {}
     if "tick_label_options" in value:
         import capo_quicksight.types.axis_tick_label_options
 
         out["TickLabelOptions"] = (
-            capo_quicksight.types.axis_tick_label_options.serialize_json(
+            capo_quicksight.types.axis_tick_label_options._serialize_json(
                 value["tick_label_options"]
             )
         )
     if "axis_line_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["AxisLineVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["AxisLineVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["axis_line_visibility"]
         )
     if "grid_line_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["GridLineVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["GridLineVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["grid_line_visibility"]
         )
     if "data_options" in value:
         import capo_quicksight.types.axis_data_options
 
-        out["DataOptions"] = capo_quicksight.types.axis_data_options.serialize_json(
+        out["DataOptions"] = capo_quicksight.types.axis_data_options._serialize_json(
             value["data_options"]
         )
     if "scrollbar_options" in value:
         import capo_quicksight.types.scroll_bar_options
 
         out["ScrollbarOptions"] = (
-            capo_quicksight.types.scroll_bar_options.serialize_json(
+            capo_quicksight.types.scroll_bar_options._serialize_json(
                 value["scrollbar_options"]
             )
         )
@@ -73,39 +73,43 @@ def serialize_json(value: AxisDisplayOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AxisDisplayOptions:
+def _deserialize_json(data: dict) -> AxisDisplayOptions:
     out: AxisDisplayOptions = {}  # type: ignore[typeddict-item]
     if data.get("TickLabelOptions") is not None:
         import capo_quicksight.types.axis_tick_label_options
 
         out["tick_label_options"] = (
-            capo_quicksight.types.axis_tick_label_options.deserialize_json(
+            capo_quicksight.types.axis_tick_label_options._deserialize_json(
                 data["TickLabelOptions"]
             )
         )
     if data.get("AxisLineVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["axis_line_visibility"] = capo_quicksight.types.visibility.deserialize_json(
-            data["AxisLineVisibility"]
+        out["axis_line_visibility"] = (
+            capo_quicksight.types.visibility._deserialize_json(
+                data["AxisLineVisibility"]
+            )
         )
     if data.get("GridLineVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["grid_line_visibility"] = capo_quicksight.types.visibility.deserialize_json(
-            data["GridLineVisibility"]
+        out["grid_line_visibility"] = (
+            capo_quicksight.types.visibility._deserialize_json(
+                data["GridLineVisibility"]
+            )
         )
     if data.get("DataOptions") is not None:
         import capo_quicksight.types.axis_data_options
 
-        out["data_options"] = capo_quicksight.types.axis_data_options.deserialize_json(
+        out["data_options"] = capo_quicksight.types.axis_data_options._deserialize_json(
             data["DataOptions"]
         )
     if data.get("ScrollbarOptions") is not None:
         import capo_quicksight.types.scroll_bar_options
 
         out["scrollbar_options"] = (
-            capo_quicksight.types.scroll_bar_options.deserialize_json(
+            capo_quicksight.types.scroll_bar_options._deserialize_json(
                 data["ScrollbarOptions"]
             )
         )

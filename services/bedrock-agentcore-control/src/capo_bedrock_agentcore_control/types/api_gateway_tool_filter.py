@@ -16,20 +16,20 @@ class ApiGatewayToolFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayToolFilter) -> dict:
+def _serialize_json(value: ApiGatewayToolFilter) -> dict:
     out: dict = {}
     out["filterPath"] = value["filter_path"]
     import capo_bedrock_agentcore_control.types.rest_api_methods
 
     out["methods"] = (
-        capo_bedrock_agentcore_control.types.rest_api_methods.serialize_json(
+        capo_bedrock_agentcore_control.types.rest_api_methods._serialize_json(
             value["methods"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ApiGatewayToolFilter:
+def _deserialize_json(data: dict) -> ApiGatewayToolFilter:
     out: ApiGatewayToolFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterPath") is not None:
         out["filter_path"] = data["filterPath"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ApiGatewayToolFilter:
         import capo_bedrock_agentcore_control.types.rest_api_methods
 
         out["methods"] = (
-            capo_bedrock_agentcore_control.types.rest_api_methods.deserialize_json(
+            capo_bedrock_agentcore_control.types.rest_api_methods._deserialize_json(
                 data["methods"]
             )
         )

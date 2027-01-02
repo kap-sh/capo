@@ -47,7 +47,7 @@ class MemberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberSummary:
+def _deserialize_json(data: dict) -> MemberSummary:
     out: MemberSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> MemberSummary:
     if data.get("abilities") is not None:
         import capo_cleanrooms.types.member_abilities
 
-        out["abilities"] = capo_cleanrooms.types.member_abilities.deserialize_json(
+        out["abilities"] = capo_cleanrooms.types.member_abilities._deserialize_json(
             data["abilities"]
         )
     else:
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> MemberSummary:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["ml_abilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.deserialize_json(
+            capo_cleanrooms.types.ml_member_abilities._deserialize_json(
                 data["mlAbilities"]
             )
         )
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> MemberSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> MemberSummary:
         import capo_cleanrooms.types.payment_configuration
 
         out["payment_configuration"] = (
-            capo_cleanrooms.types.payment_configuration.deserialize_json(
+            capo_cleanrooms.types.payment_configuration._deserialize_json(
                 data["paymentConfiguration"]
             )
         )

@@ -42,7 +42,7 @@ class GetAssetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
     out: GetAssetOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -55,13 +55,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
     if data.get("CreatedAt") is not None:
         import capo_glue.types.created_at
 
-        out["created_at"] = capo_glue.types.created_at.deserialize_aws_json_1_1(
+        out["created_at"] = capo_glue.types.created_at._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_glue.types.updated_at
 
-        out["updated_at"] = capo_glue.types.updated_at.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_glue.types.updated_at._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("AssetTypeId") is not None:
@@ -72,27 +72,27 @@ def deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
         import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list._deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )
     if data.get("Forms") is not None:
         import capo_glue.types.asset_form_map
 
-        out["forms"] = capo_glue.types.asset_form_map.deserialize_aws_json_1_1(
+        out["forms"] = capo_glue.types.asset_form_map._deserialize_aws_json_1_1(
             data["Forms"]
         )
     if data.get("Attachments") is not None:
         import capo_glue.types.asset_form_map
 
-        out["attachments"] = capo_glue.types.asset_form_map.deserialize_aws_json_1_1(
+        out["attachments"] = capo_glue.types.asset_form_map._deserialize_aws_json_1_1(
             data["Attachments"]
         )
     if data.get("IterableForms") is not None:
         import capo_glue.types.iterable_form_map
 
         out["iterable_forms"] = (
-            capo_glue.types.iterable_form_map.deserialize_aws_json_1_1(
+            capo_glue.types.iterable_form_map._deserialize_aws_json_1_1(
                 data["IterableForms"]
             )
         )

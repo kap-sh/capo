@@ -26,6 +26,6 @@ class ListTemplateSharesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTemplateSharesInput) -> dict:
+def _serialize_json(value: ListTemplateSharesInput) -> dict:
     out: dict = {}
     return out

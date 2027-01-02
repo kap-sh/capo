@@ -19,7 +19,7 @@ class CancelAgreementPaymentRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelAgreementPaymentRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: CancelAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     out["paymentRequestId"] = value["payment_request_id"]
     out["agreementId"] = value["agreement_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: CancelAgreementPaymentRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelAgreementPaymentRequestInput) -> dict:
+def _serialize_cbor(value: CancelAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     out["paymentRequestId"] = value["payment_request_id"]
     out["agreementId"] = value["agreement_id"]

@@ -32,7 +32,7 @@ class ListServicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
     if "launch_type" in value:
         import capo_ecs.types.launch_type
 
-        out["launchType"] = capo_ecs.types.launch_type.serialize_aws_json_1_1(
+        out["launchType"] = capo_ecs.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "scheduling_strategy" in value:
         import capo_ecs.types.scheduling_strategy
 
         out["schedulingStrategy"] = (
-            capo_ecs.types.scheduling_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.scheduling_strategy._serialize_aws_json_1_1(
                 value["scheduling_strategy"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
         import capo_ecs.types.resource_management_type
 
         out["resourceManagementType"] = (
-            capo_ecs.types.resource_management_type.serialize_aws_json_1_1(
+            capo_ecs.types.resource_management_type._serialize_aws_json_1_1(
                 value["resource_management_type"]
             )
         )

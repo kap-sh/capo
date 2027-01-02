@@ -12,9 +12,9 @@ DataTableLockLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableLockLevel) -> str:
+def _serialize_json(value: DataTableLockLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataTableLockLevel:
+def _deserialize_json(data: str) -> DataTableLockLevel:
     return cast(DataTableLockLevel, data)

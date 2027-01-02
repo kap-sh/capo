@@ -11,20 +11,22 @@ WatchlistSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> WatchlistSummaries:
+def _deserialize_aws_json_1_0(data: list) -> WatchlistSummaries:
     import capo_voice_id.types.watchlist_summary
 
     out: WatchlistSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_voice_id.types.watchlist_summary.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_voice_id.types.watchlist_summary._deserialize_aws_json_1_0(item)
+        )
     return out
 
 
-def redact_sensitive(value: WatchlistSummaries) -> list[Any]:
+def _redact_sensitive(value: WatchlistSummaries) -> list[Any]:
     import capo_voice_id.types.watchlist_summary
 
     return [
-        capo_voice_id.types.watchlist_summary.redact_sensitive(item) for item in value
+        capo_voice_id.types.watchlist_summary._redact_sensitive(item) for item in value
     ]

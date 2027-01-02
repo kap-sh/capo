@@ -11,7 +11,7 @@ DocumentClassifierSummariesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DocumentClassifierSummariesList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentClassifierSummariesList:
     import capo_comprehend.types.document_classifier_summary
 
     out: DocumentClassifierSummariesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassifierSummariesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classifier_summary.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassifierSummariesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DocumentClassifierSummariesList:
+def _deserialize_cbor(data: list) -> DocumentClassifierSummariesList:
     import capo_comprehend.types.document_classifier_summary
 
     out: DocumentClassifierSummariesList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> DocumentClassifierSummariesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classifier_summary.deserialize_cbor(item)
+            capo_comprehend.types.document_classifier_summary._deserialize_cbor(item)
         )
     return out

@@ -24,12 +24,12 @@ class ExadataIormConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExadataIormConfig:
+def _deserialize_aws_json_1_0(data: dict) -> ExadataIormConfig:
     out: ExadataIormConfig = {}  # type: ignore[typeddict-item]
     if data.get("dbPlans") is not None:
         import capo_odb.types.db_iorm_config_list
 
-        out["db_plans"] = capo_odb.types.db_iorm_config_list.deserialize_aws_json_1_0(
+        out["db_plans"] = capo_odb.types.db_iorm_config_list._deserialize_aws_json_1_0(
             data["dbPlans"]
         )
     if data.get("lifecycleDetails") is not None:
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExadataIormConfig:
         import capo_odb.types.iorm_lifecycle_state
 
         out["lifecycle_state"] = (
-            capo_odb.types.iorm_lifecycle_state.deserialize_aws_json_1_0(
+            capo_odb.types.iorm_lifecycle_state._deserialize_aws_json_1_0(
                 data["lifecycleState"]
             )
         )
     if data.get("objective") is not None:
         import capo_odb.types.objective
 
-        out["objective"] = capo_odb.types.objective.deserialize_aws_json_1_0(
+        out["objective"] = capo_odb.types.objective._deserialize_aws_json_1_0(
             data["objective"]
         )
     return out

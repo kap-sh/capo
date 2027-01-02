@@ -14,7 +14,7 @@ class WiFiCellular(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WiFiCellular) -> dict:
+def _serialize_json(value: WiFiCellular) -> dict:
     out: dict = {}
     out["ConfidencePercent"] = value.get("confidence_percent", 68)
     return out

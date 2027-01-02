@@ -22,13 +22,13 @@ class SearchAnalyticsWidgetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchAnalyticsWidgetsResponse:
+def _deserialize_json(data: dict) -> SearchAnalyticsWidgetsResponse:
     out: SearchAnalyticsWidgetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Widgets") is not None:
         import capo_connect.types.analytics_widget_definition_list
 
         out["widgets"] = (
-            capo_connect.types.analytics_widget_definition_list.deserialize_json(
+            capo_connect.types.analytics_widget_definition_list._deserialize_json(
                 data["Widgets"]
             )
         )

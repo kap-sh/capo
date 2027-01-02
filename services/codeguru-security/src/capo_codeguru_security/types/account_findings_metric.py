@@ -32,19 +32,19 @@ class AccountFindingsMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountFindingsMetric:
+def _deserialize_json(data: dict) -> AccountFindingsMetric:
     out: AccountFindingsMetric = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:
         import capo_codeguru_security.types._prelude.timestamp
 
-        out["date"] = capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+        out["date"] = capo_codeguru_security.types._prelude.timestamp._deserialize_json(
             data["date"]
         )
     if data.get("newFindings") is not None:
         import capo_codeguru_security.types.finding_metrics_value_per_severity
 
         out["new_findings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.deserialize_json(
+            capo_codeguru_security.types.finding_metrics_value_per_severity._deserialize_json(
                 data["newFindings"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AccountFindingsMetric:
         import capo_codeguru_security.types.finding_metrics_value_per_severity
 
         out["closed_findings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.deserialize_json(
+            capo_codeguru_security.types.finding_metrics_value_per_severity._deserialize_json(
                 data["closedFindings"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AccountFindingsMetric:
         import capo_codeguru_security.types.finding_metrics_value_per_severity
 
         out["open_findings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.deserialize_json(
+            capo_codeguru_security.types.finding_metrics_value_per_severity._deserialize_json(
                 data["openFindings"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AccountFindingsMetric:
         import capo_codeguru_security.types.finding_metrics_value_per_severity
 
         out["mean_time_to_close"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.deserialize_json(
+            capo_codeguru_security.types.finding_metrics_value_per_severity._deserialize_json(
                 data["meanTimeToClose"]
             )
         )

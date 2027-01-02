@@ -35,12 +35,12 @@ class GeneralName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeneralName) -> dict:
+def _serialize_aws_json_1_1(value: GeneralName) -> dict:
     out: dict = {}
     if "other_name" in value:
         import capo_acm_pca.types.other_name
 
-        out["OtherName"] = capo_acm_pca.types.other_name.serialize_aws_json_1_1(
+        out["OtherName"] = capo_acm_pca.types.other_name._serialize_aws_json_1_1(
             value["other_name"]
         )
     if "rfc822_name" in value:
@@ -50,13 +50,13 @@ def serialize_aws_json_1_1(value: GeneralName) -> dict:
     if "directory_name" in value:
         import capo_acm_pca.types.asn1_subject
 
-        out["DirectoryName"] = capo_acm_pca.types.asn1_subject.serialize_aws_json_1_1(
+        out["DirectoryName"] = capo_acm_pca.types.asn1_subject._serialize_aws_json_1_1(
             value["directory_name"]
         )
     if "edi_party_name" in value:
         import capo_acm_pca.types.edi_party_name
 
-        out["EdiPartyName"] = capo_acm_pca.types.edi_party_name.serialize_aws_json_1_1(
+        out["EdiPartyName"] = capo_acm_pca.types.edi_party_name._serialize_aws_json_1_1(
             value["edi_party_name"]
         )
     if "uniform_resource_identifier" in value:
@@ -68,12 +68,12 @@ def serialize_aws_json_1_1(value: GeneralName) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GeneralName:
+def _deserialize_aws_json_1_1(data: dict) -> GeneralName:
     out: GeneralName = {}  # type: ignore[typeddict-item]
     if data.get("OtherName") is not None:
         import capo_acm_pca.types.other_name
 
-        out["other_name"] = capo_acm_pca.types.other_name.deserialize_aws_json_1_1(
+        out["other_name"] = capo_acm_pca.types.other_name._deserialize_aws_json_1_1(
             data["OtherName"]
         )
     if data.get("Rfc822Name") is not None:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> GeneralName:
         import capo_acm_pca.types.asn1_subject
 
         out["directory_name"] = (
-            capo_acm_pca.types.asn1_subject.deserialize_aws_json_1_1(
+            capo_acm_pca.types.asn1_subject._deserialize_aws_json_1_1(
                 data["DirectoryName"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> GeneralName:
         import capo_acm_pca.types.edi_party_name
 
         out["edi_party_name"] = (
-            capo_acm_pca.types.edi_party_name.deserialize_aws_json_1_1(
+            capo_acm_pca.types.edi_party_name._deserialize_aws_json_1_1(
                 data["EdiPartyName"]
             )
         )
@@ -106,12 +106,12 @@ def deserialize_aws_json_1_1(data: dict) -> GeneralName:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GeneralName) -> dict:
+def _serialize_cbor(value: GeneralName) -> dict:
     out: dict = {}
     if "other_name" in value:
         import capo_acm_pca.types.other_name
 
-        out["OtherName"] = capo_acm_pca.types.other_name.serialize_cbor(
+        out["OtherName"] = capo_acm_pca.types.other_name._serialize_cbor(
             value["other_name"]
         )
     if "rfc822_name" in value:
@@ -121,13 +121,13 @@ def serialize_cbor(value: GeneralName) -> dict:
     if "directory_name" in value:
         import capo_acm_pca.types.asn1_subject
 
-        out["DirectoryName"] = capo_acm_pca.types.asn1_subject.serialize_cbor(
+        out["DirectoryName"] = capo_acm_pca.types.asn1_subject._serialize_cbor(
             value["directory_name"]
         )
     if "edi_party_name" in value:
         import capo_acm_pca.types.edi_party_name
 
-        out["EdiPartyName"] = capo_acm_pca.types.edi_party_name.serialize_cbor(
+        out["EdiPartyName"] = capo_acm_pca.types.edi_party_name._serialize_cbor(
             value["edi_party_name"]
         )
     if "uniform_resource_identifier" in value:
@@ -139,12 +139,12 @@ def serialize_cbor(value: GeneralName) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> GeneralName:
+def _deserialize_cbor(data: dict) -> GeneralName:
     out: GeneralName = {}  # type: ignore[typeddict-item]
     if data.get("OtherName") is not None:
         import capo_acm_pca.types.other_name
 
-        out["other_name"] = capo_acm_pca.types.other_name.deserialize_cbor(
+        out["other_name"] = capo_acm_pca.types.other_name._deserialize_cbor(
             data["OtherName"]
         )
     if data.get("Rfc822Name") is not None:
@@ -154,13 +154,13 @@ def deserialize_cbor(data: dict) -> GeneralName:
     if data.get("DirectoryName") is not None:
         import capo_acm_pca.types.asn1_subject
 
-        out["directory_name"] = capo_acm_pca.types.asn1_subject.deserialize_cbor(
+        out["directory_name"] = capo_acm_pca.types.asn1_subject._deserialize_cbor(
             data["DirectoryName"]
         )
     if data.get("EdiPartyName") is not None:
         import capo_acm_pca.types.edi_party_name
 
-        out["edi_party_name"] = capo_acm_pca.types.edi_party_name.deserialize_cbor(
+        out["edi_party_name"] = capo_acm_pca.types.edi_party_name._deserialize_cbor(
             data["EdiPartyName"]
         )
     if data.get("UniformResourceIdentifier") is not None:

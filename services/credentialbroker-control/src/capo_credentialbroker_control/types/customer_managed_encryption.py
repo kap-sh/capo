@@ -16,13 +16,13 @@ class CustomerManagedEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedEncryption) -> dict:
+def _serialize_json(value: CustomerManagedEncryption) -> dict:
     out: dict = {}
     out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomerManagedEncryption:
+def _deserialize_json(data: dict) -> CustomerManagedEncryption:
     out: CustomerManagedEncryption = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyIdentifier") is not None:
         out["kms_key_identifier"] = data["kmsKeyIdentifier"]

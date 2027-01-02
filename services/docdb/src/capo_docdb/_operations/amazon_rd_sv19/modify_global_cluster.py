@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "GlobalClusterNotFoundFault":
-            raise capo_docdb.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidGlobalClusterStateFault":
-            raise capo_docdb.errors.invalid_global_cluster_state_fault.InvalidGlobalClusterStateFault.from_query(
+            raise capo_docdb.errors.invalid_global_cluster_state_fault.InvalidGlobalClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyGlobalClusterResult")
     out: capo_docdb.types.modify_global_cluster_result.ModifyGlobalClusterResult = (
-        capo_docdb.types.modify_global_cluster_result.deserialize_query(
+        capo_docdb.types.modify_global_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -66,7 +66,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyGlobalClusterResult")
     out: capo_docdb.types.modify_global_cluster_result.ModifyGlobalClusterResult = (
-        capo_docdb.types.modify_global_cluster_result.deserialize_query(
+        capo_docdb.types.modify_global_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyGlobalCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.modify_global_cluster_message.serialize_query(input_, pairs, "")
+    capo_docdb.types.modify_global_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

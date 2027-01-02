@@ -17,30 +17,30 @@ class TimeWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeWindow) -> dict:
+def _serialize_json(value: TimeWindow) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.open_hours
 
-    out["openHours"] = capo_connectcampaignsv2.types.open_hours.serialize_json(
+    out["openHours"] = capo_connectcampaignsv2.types.open_hours._serialize_json(
         value["open_hours"]
     )
     if "restricted_periods" in value:
         import capo_connectcampaignsv2.types.restricted_periods
 
         out["restrictedPeriods"] = (
-            capo_connectcampaignsv2.types.restricted_periods.serialize_json(
+            capo_connectcampaignsv2.types.restricted_periods._serialize_json(
                 value["restricted_periods"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimeWindow:
+def _deserialize_json(data: dict) -> TimeWindow:
     out: TimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("openHours") is not None:
         import capo_connectcampaignsv2.types.open_hours
 
-        out["open_hours"] = capo_connectcampaignsv2.types.open_hours.deserialize_json(
+        out["open_hours"] = capo_connectcampaignsv2.types.open_hours._deserialize_json(
             data["openHours"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TimeWindow:
         import capo_connectcampaignsv2.types.restricted_periods
 
         out["restricted_periods"] = (
-            capo_connectcampaignsv2.types.restricted_periods.deserialize_json(
+            capo_connectcampaignsv2.types.restricted_periods._deserialize_json(
                 data["restrictedPeriods"]
             )
         )

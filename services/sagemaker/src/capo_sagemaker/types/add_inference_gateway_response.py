@@ -36,7 +36,7 @@ class AddInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddInferenceGatewayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddInferenceGatewayResponse:
     out: AddInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddInferenceGatewayResponse:
         import capo_sagemaker.types.global_inference_gateway_member
 
         out["gateway"] = (
-            capo_sagemaker.types.global_inference_gateway_member.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member._deserialize_aws_json_1_1(
                 data["Gateway"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddInferenceGatewayResponse:
         import capo_sagemaker.types.global_inference_gateway_member_status
 
         out["status"] = (
-            capo_sagemaker.types.global_inference_gateway_member_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

@@ -14,14 +14,14 @@ class DeleteAppsListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAppsListRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAppsListRequest) -> dict:
     out: dict = {}
     out["ListId"] = value["list_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAppsListRequest) -> dict:
+def _serialize_cbor(value: DeleteAppsListRequest) -> dict:
     out: dict = {}
     out["ListId"] = value["list_id"]
     return out

@@ -16,7 +16,7 @@ class DeleteOdbNetworkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteOdbNetworkInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteOdbNetworkInput) -> dict:
     out: dict = {}
     out["odbNetworkId"] = value["odb_network_id"]
     out["deleteAssociatedResources"] = value["delete_associated_resources"]

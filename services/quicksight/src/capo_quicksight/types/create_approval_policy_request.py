@@ -34,7 +34,7 @@ class CreateApprovalPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApprovalPolicyRequest) -> dict:
+def _serialize_json(value: CreateApprovalPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     out["Name"] = value["name"]
@@ -42,22 +42,22 @@ def serialize_json(value: CreateApprovalPolicyRequest) -> dict:
         out["Description"] = value["description"]
     import capo_quicksight.types.governed_action_list
 
-    out["Actions"] = capo_quicksight.types.governed_action_list.serialize_json(
+    out["Actions"] = capo_quicksight.types.governed_action_list._serialize_json(
         value["actions"]
     )
     import capo_quicksight.types.asset_type_list
 
-    out["AssetTypes"] = capo_quicksight.types.asset_type_list.serialize_json(
+    out["AssetTypes"] = capo_quicksight.types.asset_type_list._serialize_json(
         value["asset_types"]
     )
     import capo_quicksight.types.applicable_to
 
-    out["ApplicableTo"] = capo_quicksight.types.applicable_to.serialize_json(
+    out["ApplicableTo"] = capo_quicksight.types.applicable_to._serialize_json(
         value["applicable_to"]
     )
     import capo_quicksight.types.approval_group_list
 
-    out["ApprovalGroups"] = capo_quicksight.types.approval_group_list.serialize_json(
+    out["ApprovalGroups"] = capo_quicksight.types.approval_group_list._serialize_json(
         value["approval_groups"]
     )
     return out

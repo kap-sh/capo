@@ -11,12 +11,12 @@ ReservedInstanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReservedInstanceList:
+def _deserialize_json(data: list) -> ReservedInstanceList:
     import capo_opensearch.types.reserved_instance
 
     out: ReservedInstanceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.reserved_instance.deserialize_json(item))
+        out.append(capo_opensearch.types.reserved_instance._deserialize_json(item))
     return out

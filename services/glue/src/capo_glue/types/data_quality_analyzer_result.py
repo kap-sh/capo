@@ -33,7 +33,7 @@ class DataQualityAnalyzerResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityAnalyzerResult) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityAnalyzerResult) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DataQualityAnalyzerResult) -> dict:
         import capo_glue.types.evaluated_metrics_map
 
         out["EvaluatedMetrics"] = (
-            capo_glue.types.evaluated_metrics_map.serialize_aws_json_1_1(
+            capo_glue.types.evaluated_metrics_map._serialize_aws_json_1_1(
                 value["evaluated_metrics"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_aws_json_1_1(value: DataQualityAnalyzerResult) -> dict:
         import capo_glue.types.evaluated_distributions_map
 
         out["EvaluatedDistributions"] = (
-            capo_glue.types.evaluated_distributions_map.serialize_aws_json_1_1(
+            capo_glue.types.evaluated_distributions_map._serialize_aws_json_1_1(
                 value["evaluated_distributions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityAnalyzerResult:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityAnalyzerResult:
     out: DataQualityAnalyzerResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityAnalyzerResult:
         import capo_glue.types.evaluated_metrics_map
 
         out["evaluated_metrics"] = (
-            capo_glue.types.evaluated_metrics_map.deserialize_aws_json_1_1(
+            capo_glue.types.evaluated_metrics_map._deserialize_aws_json_1_1(
                 data["EvaluatedMetrics"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityAnalyzerResult:
         import capo_glue.types.evaluated_distributions_map
 
         out["evaluated_distributions"] = (
-            capo_glue.types.evaluated_distributions_map.deserialize_aws_json_1_1(
+            capo_glue.types.evaluated_distributions_map._deserialize_aws_json_1_1(
                 data["EvaluatedDistributions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataQualityAnalyzerResult) -> dict[str, Any]:
+def _redact_sensitive(value: DataQualityAnalyzerResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

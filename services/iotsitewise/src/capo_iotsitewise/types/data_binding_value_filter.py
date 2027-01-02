@@ -31,19 +31,21 @@ class DataBindingValueFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataBindingValueFilter) -> dict:
+def _serialize_json(value: DataBindingValueFilter) -> dict:
     out: dict = {}
     if "asset" in value:
         import capo_iotsitewise.types.asset_binding_value_filter
 
-        out["asset"] = capo_iotsitewise.types.asset_binding_value_filter.serialize_json(
-            value["asset"]
+        out["asset"] = (
+            capo_iotsitewise.types.asset_binding_value_filter._serialize_json(
+                value["asset"]
+            )
         )
     if "asset_model" in value:
         import capo_iotsitewise.types.asset_model_binding_value_filter
 
         out["assetModel"] = (
-            capo_iotsitewise.types.asset_model_binding_value_filter.serialize_json(
+            capo_iotsitewise.types.asset_model_binding_value_filter._serialize_json(
                 value["asset_model"]
             )
         )
@@ -51,7 +53,7 @@ def serialize_json(value: DataBindingValueFilter) -> dict:
         import capo_iotsitewise.types.asset_property_binding_value_filter
 
         out["assetProperty"] = (
-            capo_iotsitewise.types.asset_property_binding_value_filter.serialize_json(
+            capo_iotsitewise.types.asset_property_binding_value_filter._serialize_json(
                 value["asset_property"]
             )
         )
@@ -59,7 +61,7 @@ def serialize_json(value: DataBindingValueFilter) -> dict:
         import capo_iotsitewise.types.asset_model_property_binding_value_filter
 
         out["assetModelProperty"] = (
-            capo_iotsitewise.types.asset_model_property_binding_value_filter.serialize_json(
+            capo_iotsitewise.types.asset_model_property_binding_value_filter._serialize_json(
                 value["asset_model_property"]
             )
         )

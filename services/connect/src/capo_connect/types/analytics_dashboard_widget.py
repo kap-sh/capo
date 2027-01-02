@@ -57,7 +57,7 @@ class AnalyticsDashboardWidget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDashboardWidget) -> dict:
+def _serialize_json(value: AnalyticsDashboardWidget) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -71,7 +71,7 @@ def serialize_json(value: AnalyticsDashboardWidget) -> dict:
         import capo_connect.types.analytics_filter_option_list
 
         out["FilterOptions"] = (
-            capo_connect.types.analytics_filter_option_list.serialize_json(
+            capo_connect.types.analytics_filter_option_list._serialize_json(
                 value["filter_options"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: AnalyticsDashboardWidget) -> dict:
         import capo_connect.types.analytics_dashboard_metric_configuration
 
         out["MetricConfiguration"] = (
-            capo_connect.types.analytics_dashboard_metric_configuration.serialize_json(
+            capo_connect.types.analytics_dashboard_metric_configuration._serialize_json(
                 value["metric_configuration"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: AnalyticsDashboardWidget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsDashboardWidget:
+def _deserialize_json(data: dict) -> AnalyticsDashboardWidget:
     out: AnalyticsDashboardWidget = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardWidget:
         import capo_connect.types.analytics_filter_option_list
 
         out["filter_options"] = (
-            capo_connect.types.analytics_filter_option_list.deserialize_json(
+            capo_connect.types.analytics_filter_option_list._deserialize_json(
                 data["FilterOptions"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardWidget:
         import capo_connect.types.analytics_dashboard_metric_configuration
 
         out["metric_configuration"] = (
-            capo_connect.types.analytics_dashboard_metric_configuration.deserialize_json(
+            capo_connect.types.analytics_dashboard_metric_configuration._deserialize_json(
                 data["MetricConfiguration"]
             )
         )

@@ -25,20 +25,20 @@ class SampleTrainingSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleTrainingSessionInput) -> dict:
+def _serialize_json(value: SampleTrainingSessionInput) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_sagemakertrainingsessionruntime.types.inference_body
 
         out["body"] = (
-            capo_sagemakertrainingsessionruntime.types.inference_body.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.inference_body._serialize_json(
                 value["body"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SampleTrainingSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: SampleTrainingSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

@@ -27,7 +27,7 @@ class ListCostCategoryDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostCategoryDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCostCategoryDefinitionsRequest) -> dict:
     out: dict = {}
     if "effective_on" in value:
         out["EffectiveOn"] = value["effective_on"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ListCostCategoryDefinitionsRequest) -> dict:
         import capo_cost_explorer.types.resource_types_filter_input
 
         out["SupportedResourceTypes"] = (
-            capo_cost_explorer.types.resource_types_filter_input.serialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_types_filter_input._serialize_aws_json_1_1(
                 value["supported_resource_types"]
             )
         )

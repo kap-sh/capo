@@ -11,20 +11,20 @@ RecoveryMechanismsType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecoveryMechanismsType) -> list:
+def _serialize_aws_json_1_1(value: RecoveryMechanismsType) -> list:
     import capo_cognito_identity_provider.types.recovery_option_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.recovery_option_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.recovery_option_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RecoveryMechanismsType:
+def _deserialize_aws_json_1_1(data: list) -> RecoveryMechanismsType:
     import capo_cognito_identity_provider.types.recovery_option_type
 
     out: RecoveryMechanismsType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> RecoveryMechanismsType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.recovery_option_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.recovery_option_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -22,25 +22,27 @@ class ListClustersInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClustersInput) -> dict:
+def _serialize_aws_json_1_1(value: ListClustersInput) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_emr.types.date
 
-        out["CreatedAfter"] = capo_emr.types.date.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_emr.types.date._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "created_before" in value:
         import capo_emr.types.date
 
-        out["CreatedBefore"] = capo_emr.types.date.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_emr.types.date._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "cluster_states" in value:
         import capo_emr.types.cluster_state_list
 
-        out["ClusterStates"] = capo_emr.types.cluster_state_list.serialize_aws_json_1_1(
-            value["cluster_states"]
+        out["ClusterStates"] = (
+            capo_emr.types.cluster_state_list._serialize_aws_json_1_1(
+                value["cluster_states"]
+            )
         )
     if "marker" in value:
         out["Marker"] = value["marker"]

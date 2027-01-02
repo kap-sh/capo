@@ -11,9 +11,9 @@ DomainStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> DomainStatus:
+def _from_xml_text(text: str) -> DomainStatus:
     return cast(DomainStatus, text)
 
 
-def deserialize_xml(el: Element) -> DomainStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> DomainStatus:
+    return _from_xml_text(el.text or "")

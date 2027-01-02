@@ -14,22 +14,22 @@ class YAxisOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YAxisOptions) -> dict:
+def _serialize_json(value: YAxisOptions) -> dict:
     out: dict = {}
     import capo_quicksight.types.single_y_axis_option
 
-    out["YAxis"] = capo_quicksight.types.single_y_axis_option.serialize_json(
+    out["YAxis"] = capo_quicksight.types.single_y_axis_option._serialize_json(
         value["y_axis"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> YAxisOptions:
+def _deserialize_json(data: dict) -> YAxisOptions:
     out: YAxisOptions = {}  # type: ignore[typeddict-item]
     if data.get("YAxis") is not None:
         import capo_quicksight.types.single_y_axis_option
 
-        out["y_axis"] = capo_quicksight.types.single_y_axis_option.deserialize_json(
+        out["y_axis"] = capo_quicksight.types.single_y_axis_option._deserialize_json(
             data["YAxis"]
         )
     else:

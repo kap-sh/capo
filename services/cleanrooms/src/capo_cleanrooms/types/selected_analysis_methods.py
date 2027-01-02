@@ -11,16 +11,16 @@ SelectedAnalysisMethods: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedAnalysisMethods) -> list:
+def _serialize_json(value: SelectedAnalysisMethods) -> list:
     import capo_cleanrooms.types.selected_analysis_method
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.selected_analysis_method.serialize_json(item))
+        out.append(capo_cleanrooms.types.selected_analysis_method._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SelectedAnalysisMethods:
+def _deserialize_json(data: list) -> SelectedAnalysisMethods:
     import capo_cleanrooms.types.selected_analysis_method
 
     out: SelectedAnalysisMethods = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> SelectedAnalysisMethods:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.selected_analysis_method.deserialize_json(item)
+            capo_cleanrooms.types.selected_analysis_method._deserialize_json(item)
         )
     return out

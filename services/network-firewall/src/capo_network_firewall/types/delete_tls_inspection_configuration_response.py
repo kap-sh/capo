@@ -16,13 +16,13 @@ class DeleteTLSInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteTLSInspectionConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteTLSInspectionConfigurationResponse:
     out: DeleteTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationResponse") is not None:
         import capo_network_firewall.types.tls_inspection_configuration_response
 
         out["tls_inspection_configuration_response"] = (
-            capo_network_firewall.types.tls_inspection_configuration_response.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_configuration_response._deserialize_aws_json_1_0(
                 data["TLSInspectionConfigurationResponse"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteTLSInspectionConfigurationResp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteTLSInspectionConfigurationResponse:
+def _deserialize_cbor(data: dict) -> DeleteTLSInspectionConfigurationResponse:
     out: DeleteTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationResponse") is not None:
         import capo_network_firewall.types.tls_inspection_configuration_response
 
         out["tls_inspection_configuration_response"] = (
-            capo_network_firewall.types.tls_inspection_configuration_response.deserialize_cbor(
+            capo_network_firewall.types.tls_inspection_configuration_response._deserialize_cbor(
                 data["TLSInspectionConfigurationResponse"]
             )
         )

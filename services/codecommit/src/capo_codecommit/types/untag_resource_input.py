@@ -17,12 +17,12 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: UntagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_codecommit.types.tag_keys_list
 
-    out["tagKeys"] = capo_codecommit.types.tag_keys_list.serialize_aws_json_1_1(
+    out["tagKeys"] = capo_codecommit.types.tag_keys_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out

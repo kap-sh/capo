@@ -11,7 +11,7 @@ RoutingPolicyAssociationDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoutingPolicyAssociationDetailsList:
+def _deserialize_json(data: list) -> RoutingPolicyAssociationDetailsList:
     import capo_networkmanager.types.routing_policy_association_detail
 
     out: RoutingPolicyAssociationDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RoutingPolicyAssociationDetailsList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.routing_policy_association_detail.deserialize_json(
+            capo_networkmanager.types.routing_policy_association_detail._deserialize_json(
                 item
             )
         )

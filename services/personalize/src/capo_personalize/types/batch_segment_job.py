@@ -48,7 +48,7 @@ class BatchSegmentJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
+def _deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
     out: BatchSegmentJob = {}  # type: ignore[typeddict-item]
     if data.get("jobName") is not None:
         out["job_name"] = data["jobName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
         import capo_personalize.types.batch_segment_job_input
 
         out["job_input"] = (
-            capo_personalize.types.batch_segment_job_input.deserialize_aws_json_1_1(
+            capo_personalize.types.batch_segment_job_input._deserialize_aws_json_1_1(
                 data["jobInput"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
         import capo_personalize.types.batch_segment_job_output
 
         out["job_output"] = (
-            capo_personalize.types.batch_segment_job_output.deserialize_aws_json_1_1(
+            capo_personalize.types.batch_segment_job_output._deserialize_aws_json_1_1(
                 data["jobOutput"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJob:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

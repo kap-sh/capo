@@ -86,7 +86,7 @@ class Stack(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Stack:
+def _deserialize_aws_json_1_1(data: dict) -> Stack:
     out: Stack = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -99,14 +99,14 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("StorageConnectors") is not None:
         import capo_appstream.types.storage_connector_list
 
         out["storage_connectors"] = (
-            capo_appstream.types.storage_connector_list.deserialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_list._deserialize_aws_json_1_1(
                 data["StorageConnectors"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.stack_errors
 
         out["stack_errors"] = (
-            capo_appstream.types.stack_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.stack_errors._deserialize_aws_json_1_1(
                 data["StackErrors"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.user_setting_list
 
         out["user_settings"] = (
-            capo_appstream.types.user_setting_list.deserialize_aws_json_1_1(
+            capo_appstream.types.user_setting_list._deserialize_aws_json_1_1(
                 data["UserSettings"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.application_settings_response
 
         out["application_settings"] = (
-            capo_appstream.types.application_settings_response.deserialize_aws_json_1_1(
+            capo_appstream.types.application_settings_response._deserialize_aws_json_1_1(
                 data["ApplicationSettings"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._deserialize_aws_json_1_1(
                 data["AccessEndpoints"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.embed_host_domains
 
         out["embed_host_domains"] = (
-            capo_appstream.types.embed_host_domains.deserialize_aws_json_1_1(
+            capo_appstream.types.embed_host_domains._deserialize_aws_json_1_1(
                 data["EmbedHostDomains"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.streaming_experience_settings
 
         out["streaming_experience_settings"] = (
-            capo_appstream.types.streaming_experience_settings.deserialize_aws_json_1_1(
+            capo_appstream.types.streaming_experience_settings._deserialize_aws_json_1_1(
                 data["StreamingExperienceSettings"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.content_redirection
 
         out["content_redirection"] = (
-            capo_appstream.types.content_redirection.deserialize_aws_json_1_1(
+            capo_appstream.types.content_redirection._deserialize_aws_json_1_1(
                 data["ContentRedirection"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.web_authn_redirection
 
         out["web_authn_redirection"] = (
-            capo_appstream.types.web_authn_redirection.deserialize_aws_json_1_1(
+            capo_appstream.types.web_authn_redirection._deserialize_aws_json_1_1(
                 data["WebAuthnRedirection"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.agent_access_config
 
         out["agent_access_config"] = (
-            capo_appstream.types.agent_access_config.deserialize_aws_json_1_1(
+            capo_appstream.types.agent_access_config._deserialize_aws_json_1_1(
                 data["AgentAccessConfig"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.storage_connector_authentication
 
         out["storage_connector_authentication"] = (
-            capo_appstream.types.storage_connector_authentication.deserialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_authentication._deserialize_aws_json_1_1(
                 data["StorageConnectorAuthentication"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
         import capo_appstream.types.network_optimizer_configuration
 
         out["network_optimizer_configuration"] = (
-            capo_appstream.types.network_optimizer_configuration.deserialize_aws_json_1_1(
+            capo_appstream.types.network_optimizer_configuration._deserialize_aws_json_1_1(
                 data["NetworkOptimizerConfiguration"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Stack:
+def _deserialize_cbor(data: dict) -> Stack:
     out: Stack = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -219,14 +219,14 @@ def deserialize_cbor(data: dict) -> Stack:
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("StorageConnectors") is not None:
         import capo_appstream.types.storage_connector_list
 
         out["storage_connectors"] = (
-            capo_appstream.types.storage_connector_list.deserialize_cbor(
+            capo_appstream.types.storage_connector_list._deserialize_cbor(
                 data["StorageConnectors"]
             )
         )
@@ -237,20 +237,20 @@ def deserialize_cbor(data: dict) -> Stack:
     if data.get("StackErrors") is not None:
         import capo_appstream.types.stack_errors
 
-        out["stack_errors"] = capo_appstream.types.stack_errors.deserialize_cbor(
+        out["stack_errors"] = capo_appstream.types.stack_errors._deserialize_cbor(
             data["StackErrors"]
         )
     if data.get("UserSettings") is not None:
         import capo_appstream.types.user_setting_list
 
-        out["user_settings"] = capo_appstream.types.user_setting_list.deserialize_cbor(
+        out["user_settings"] = capo_appstream.types.user_setting_list._deserialize_cbor(
             data["UserSettings"]
         )
     if data.get("ApplicationSettings") is not None:
         import capo_appstream.types.application_settings_response
 
         out["application_settings"] = (
-            capo_appstream.types.application_settings_response.deserialize_cbor(
+            capo_appstream.types.application_settings_response._deserialize_cbor(
                 data["ApplicationSettings"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_cbor(
+            capo_appstream.types.access_endpoint_list._deserialize_cbor(
                 data["AccessEndpoints"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.embed_host_domains
 
         out["embed_host_domains"] = (
-            capo_appstream.types.embed_host_domains.deserialize_cbor(
+            capo_appstream.types.embed_host_domains._deserialize_cbor(
                 data["EmbedHostDomains"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.streaming_experience_settings
 
         out["streaming_experience_settings"] = (
-            capo_appstream.types.streaming_experience_settings.deserialize_cbor(
+            capo_appstream.types.streaming_experience_settings._deserialize_cbor(
                 data["StreamingExperienceSettings"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.content_redirection
 
         out["content_redirection"] = (
-            capo_appstream.types.content_redirection.deserialize_cbor(
+            capo_appstream.types.content_redirection._deserialize_cbor(
                 data["ContentRedirection"]
             )
         )
@@ -290,7 +290,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.web_authn_redirection
 
         out["web_authn_redirection"] = (
-            capo_appstream.types.web_authn_redirection.deserialize_cbor(
+            capo_appstream.types.web_authn_redirection._deserialize_cbor(
                 data["WebAuthnRedirection"]
             )
         )
@@ -298,7 +298,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.agent_access_config
 
         out["agent_access_config"] = (
-            capo_appstream.types.agent_access_config.deserialize_cbor(
+            capo_appstream.types.agent_access_config._deserialize_cbor(
                 data["AgentAccessConfig"]
             )
         )
@@ -306,7 +306,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.storage_connector_authentication
 
         out["storage_connector_authentication"] = (
-            capo_appstream.types.storage_connector_authentication.deserialize_cbor(
+            capo_appstream.types.storage_connector_authentication._deserialize_cbor(
                 data["StorageConnectorAuthentication"]
             )
         )
@@ -314,7 +314,7 @@ def deserialize_cbor(data: dict) -> Stack:
         import capo_appstream.types.network_optimizer_configuration
 
         out["network_optimizer_configuration"] = (
-            capo_appstream.types.network_optimizer_configuration.deserialize_cbor(
+            capo_appstream.types.network_optimizer_configuration._deserialize_cbor(
                 data["NetworkOptimizerConfiguration"]
             )
         )

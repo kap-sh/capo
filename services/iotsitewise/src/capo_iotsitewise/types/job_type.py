@@ -7,9 +7,9 @@ JobType: TypeAlias = Literal["EVENT_DETECTION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobType) -> str:
+def _serialize_json(value: JobType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobType:
+def _deserialize_json(data: str) -> JobType:
     return cast(JobType, data)

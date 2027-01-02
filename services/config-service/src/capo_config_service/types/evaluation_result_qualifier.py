@@ -31,7 +31,7 @@ class EvaluationResultQualifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationResultQualifier:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationResultQualifier:
     out: EvaluationResultQualifier = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:
         out["config_rule_name"] = data["ConfigRuleName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResultQualifier:
         import capo_config_service.types.evaluation_mode
 
         out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._deserialize_aws_json_1_1(
                 data["EvaluationMode"]
             )
         )

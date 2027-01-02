@@ -19,11 +19,11 @@ class CreateBackupSelectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackupSelectionInput) -> dict:
+def _serialize_json(value: CreateBackupSelectionInput) -> dict:
     out: dict = {}
     import capo_backup.types.backup_selection
 
-    out["BackupSelection"] = capo_backup.types.backup_selection.serialize_json(
+    out["BackupSelection"] = capo_backup.types.backup_selection._serialize_json(
         value["backup_selection"]
     )
     if "creator_request_id" in value:

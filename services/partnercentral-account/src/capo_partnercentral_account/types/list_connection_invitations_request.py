@@ -40,7 +40,7 @@ class ListConnectionInvitationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "next_token" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
         import capo_partnercentral_account.types.connection_type
 
         out["ConnectionType"] = (
-            capo_partnercentral_account.types.connection_type.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_type._serialize_aws_json_1_0(
                 value["connection_type"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
         import capo_partnercentral_account.types.participant_identifier_list
 
         out["OtherParticipantIdentifiers"] = (
-            capo_partnercentral_account.types.participant_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_identifier_list._serialize_aws_json_1_0(
                 value["other_participant_identifiers"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
         import capo_partnercentral_account.types.participant_type
 
         out["ParticipantType"] = (
-            capo_partnercentral_account.types.participant_type.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.participant_type._serialize_aws_json_1_0(
                 value["participant_type"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: ListConnectionInvitationsRequest) -> dict:
         import capo_partnercentral_account.types.invitation_status
 
         out["Status"] = (
-            capo_partnercentral_account.types.invitation_status.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.invitation_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

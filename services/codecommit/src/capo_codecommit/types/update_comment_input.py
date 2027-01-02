@@ -17,7 +17,7 @@ class UpdateCommentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCommentInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCommentInput) -> dict:
     out: dict = {}
     out["commentId"] = value["comment_id"]
     out["content"] = value["content"]

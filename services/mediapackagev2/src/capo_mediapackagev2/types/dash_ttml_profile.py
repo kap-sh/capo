@@ -9,9 +9,9 @@ DashTtmlProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashTtmlProfile) -> str:
+def _serialize_json(value: DashTtmlProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashTtmlProfile:
+def _deserialize_json(data: str) -> DashTtmlProfile:
     return cast(DashTtmlProfile, data)

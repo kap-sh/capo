@@ -11,7 +11,7 @@ ResourceRequestStatusSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ResourceRequestStatusSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ResourceRequestStatusSummaries:
     import capo_cloudcontrol.types.progress_event
 
     out: ResourceRequestStatusSummaries = []
@@ -19,14 +19,14 @@ def deserialize_aws_json_1_0(data: list) -> ResourceRequestStatusSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudcontrol.types.progress_event.deserialize_aws_json_1_0(item)
+            capo_cloudcontrol.types.progress_event._deserialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: ResourceRequestStatusSummaries) -> list[Any]:
+def _redact_sensitive(value: ResourceRequestStatusSummaries) -> list[Any]:
     import capo_cloudcontrol.types.progress_event
 
     return [
-        capo_cloudcontrol.types.progress_event.redact_sensitive(item) for item in value
+        capo_cloudcontrol.types.progress_event._redact_sensitive(item) for item in value
     ]

@@ -23,24 +23,24 @@ class IcebergSortField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergSortField) -> dict:
+def _serialize_aws_json_1_1(value: IcebergSortField) -> dict:
     out: dict = {}
     out["SourceId"] = value.get("source_id", 0)
     out["Transform"] = value["transform"]
     import capo_glue.types.iceberg_sort_direction
 
-    out["Direction"] = capo_glue.types.iceberg_sort_direction.serialize_aws_json_1_1(
+    out["Direction"] = capo_glue.types.iceberg_sort_direction._serialize_aws_json_1_1(
         value["direction"]
     )
     import capo_glue.types.iceberg_null_order
 
-    out["NullOrder"] = capo_glue.types.iceberg_null_order.serialize_aws_json_1_1(
+    out["NullOrder"] = capo_glue.types.iceberg_null_order._serialize_aws_json_1_1(
         value["null_order"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergSortField:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergSortField:
     out: IcebergSortField = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:
         out["source_id"] = data["SourceId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergSortField:
         import capo_glue.types.iceberg_sort_direction
 
         out["direction"] = (
-            capo_glue.types.iceberg_sort_direction.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_sort_direction._deserialize_aws_json_1_1(
                 data["Direction"]
             )
         )
@@ -67,8 +67,10 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergSortField:
     if data.get("NullOrder") is not None:
         import capo_glue.types.iceberg_null_order
 
-        out["null_order"] = capo_glue.types.iceberg_null_order.deserialize_aws_json_1_1(
-            data["NullOrder"]
+        out["null_order"] = (
+            capo_glue.types.iceberg_null_order._deserialize_aws_json_1_1(
+                data["NullOrder"]
+            )
         )
     else:
         import typing

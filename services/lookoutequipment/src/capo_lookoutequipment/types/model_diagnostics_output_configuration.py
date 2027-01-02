@@ -19,12 +19,12 @@ class ModelDiagnosticsOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModelDiagnosticsOutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ModelDiagnosticsOutputConfiguration) -> dict:
     out: dict = {}
     import capo_lookoutequipment.types.model_diagnostics_s3_output_configuration
 
     out["S3OutputConfiguration"] = (
-        capo_lookoutequipment.types.model_diagnostics_s3_output_configuration.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.model_diagnostics_s3_output_configuration._serialize_aws_json_1_0(
             value["s3_output_configuration"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_0(value: ModelDiagnosticsOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ModelDiagnosticsOutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ModelDiagnosticsOutputConfiguration:
     out: ModelDiagnosticsOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputConfiguration") is not None:
         import capo_lookoutequipment.types.model_diagnostics_s3_output_configuration
 
         out["s3_output_configuration"] = (
-            capo_lookoutequipment.types.model_diagnostics_s3_output_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_diagnostics_s3_output_configuration._deserialize_aws_json_1_0(
                 data["S3OutputConfiguration"]
             )
         )

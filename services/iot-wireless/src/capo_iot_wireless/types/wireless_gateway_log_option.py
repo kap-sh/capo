@@ -19,35 +19,35 @@ class WirelessGatewayLogOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayLogOption) -> dict:
+def _serialize_json(value: WirelessGatewayLogOption) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.wireless_gateway_type
 
-    out["Type"] = capo_iot_wireless.types.wireless_gateway_type.serialize_json(
+    out["Type"] = capo_iot_wireless.types.wireless_gateway_type._serialize_json(
         value["type"]
     )
     import capo_iot_wireless.types.log_level
 
-    out["LogLevel"] = capo_iot_wireless.types.log_level.serialize_json(
+    out["LogLevel"] = capo_iot_wireless.types.log_level._serialize_json(
         value["log_level"]
     )
     if "events" in value:
         import capo_iot_wireless.types.wireless_gateway_event_log_option_list
 
         out["Events"] = (
-            capo_iot_wireless.types.wireless_gateway_event_log_option_list.serialize_json(
+            capo_iot_wireless.types.wireless_gateway_event_log_option_list._serialize_json(
                 value["events"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WirelessGatewayLogOption:
+def _deserialize_json(data: dict) -> WirelessGatewayLogOption:
     out: WirelessGatewayLogOption = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_iot_wireless.types.wireless_gateway_type
 
-        out["type"] = capo_iot_wireless.types.wireless_gateway_type.deserialize_json(
+        out["type"] = capo_iot_wireless.types.wireless_gateway_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> WirelessGatewayLogOption:
     if data.get("LogLevel") is not None:
         import capo_iot_wireless.types.log_level
 
-        out["log_level"] = capo_iot_wireless.types.log_level.deserialize_json(
+        out["log_level"] = capo_iot_wireless.types.log_level._deserialize_json(
             data["LogLevel"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> WirelessGatewayLogOption:
         import capo_iot_wireless.types.wireless_gateway_event_log_option_list
 
         out["events"] = (
-            capo_iot_wireless.types.wireless_gateway_event_log_option_list.deserialize_json(
+            capo_iot_wireless.types.wireless_gateway_event_log_option_list._deserialize_json(
                 data["Events"]
             )
         )

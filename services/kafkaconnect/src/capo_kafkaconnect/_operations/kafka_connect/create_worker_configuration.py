@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_kafkaconnect.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_kafkaconnect.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_kafkaconnect.errors.conflict_exception.ConflictException.from_json(
+            raise capo_kafkaconnect.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_kafkaconnect.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_kafkaconnect.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_kafkaconnect.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_kafkaconnect.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kafkaconnect.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_kafkaconnect.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_kafkaconnect.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_kafkaconnect.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_kafkaconnect.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_kafkaconnect.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_kafkaconnect.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_kafkaconnect.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse:
-    out: capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse = capo_kafkaconnect.types.create_worker_configuration_response.deserialize_json(
+    out: capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse = capo_kafkaconnect.types.create_worker_configuration_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -86,7 +86,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse:
-    out: capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse = capo_kafkaconnect.types.create_worker_configuration_response.deserialize_json(
+    out: capo_kafkaconnect.types.create_worker_configuration_response.CreateWorkerConfigurationResponse = capo_kafkaconnect.types.create_worker_configuration_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kafkaconnect.types.create_worker_configuration_request.serialize_json(
+        capo_kafkaconnect.types.create_worker_configuration_request._serialize_json(
             input_
         ),
         allow_nan=False,

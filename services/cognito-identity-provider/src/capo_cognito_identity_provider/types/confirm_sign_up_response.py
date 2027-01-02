@@ -16,14 +16,14 @@ class ConfirmSignUpResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfirmSignUpResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ConfirmSignUpResponse:
     out: ConfirmSignUpResponse = {}  # type: ignore[typeddict-item]
     if data.get("Session") is not None:
         out["session"] = data["Session"]
     return out
 
 
-def redact_sensitive(value: ConfirmSignUpResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ConfirmSignUpResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         out["session"] = "*** Sensitive Data Redacted ***"

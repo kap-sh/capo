@@ -17,14 +17,14 @@ class ListEnvironmentHostsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentHostsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnvironmentHostsResponse:
     out: ListEnvironmentHostsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("environmentHosts") is not None:
         import capo_evs.types.host_list
 
-        out["environment_hosts"] = capo_evs.types.host_list.deserialize_aws_json_1_0(
+        out["environment_hosts"] = capo_evs.types.host_list._deserialize_aws_json_1_0(
             data["environmentHosts"]
         )
     return out

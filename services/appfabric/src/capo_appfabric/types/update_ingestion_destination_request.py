@@ -23,12 +23,12 @@ class UpdateIngestionDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIngestionDestinationRequest) -> dict:
+def _serialize_json(value: UpdateIngestionDestinationRequest) -> dict:
     out: dict = {}
     import capo_appfabric.types.destination_configuration
 
     out["destinationConfiguration"] = (
-        capo_appfabric.types.destination_configuration.serialize_json(
+        capo_appfabric.types.destination_configuration._serialize_json(
             value["destination_configuration"]
         )
     )

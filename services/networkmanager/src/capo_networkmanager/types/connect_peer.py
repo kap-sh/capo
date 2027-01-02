@@ -53,7 +53,7 @@ class ConnectPeer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectPeer:
+def _deserialize_json(data: dict) -> ConnectPeer:
     out: ConnectPeer = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -66,34 +66,34 @@ def deserialize_json(data: dict) -> ConnectPeer:
     if data.get("State") is not None:
         import capo_networkmanager.types.connect_peer_state
 
-        out["state"] = capo_networkmanager.types.connect_peer_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.connect_peer_state._deserialize_json(
             data["State"]
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Configuration") is not None:
         import capo_networkmanager.types.connect_peer_configuration
 
         out["configuration"] = (
-            capo_networkmanager.types.connect_peer_configuration.deserialize_json(
+            capo_networkmanager.types.connect_peer_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("SubnetArn") is not None:
         out["subnet_arn"] = data["SubnetArn"]
     if data.get("LastModificationErrors") is not None:
         import capo_networkmanager.types.connect_peer_error_list
 
         out["last_modification_errors"] = (
-            capo_networkmanager.types.connect_peer_error_list.deserialize_json(
+            capo_networkmanager.types.connect_peer_error_list._deserialize_json(
                 data["LastModificationErrors"]
             )
         )

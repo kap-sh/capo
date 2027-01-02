@@ -24,7 +24,7 @@ class ExternalIdpConfidentialAuthCodeAuthorizingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExternalIdpConfidentialAuthCodeAuthorizingConfig:
+def _deserialize_json(data: dict) -> ExternalIdpConfidentialAuthCodeAuthorizingConfig:
     out: ExternalIdpConfidentialAuthCodeAuthorizingConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ExternalIdpConfidentialAuthCodeAuthorizingCo
         import capo_quicksight.types.external_idp_confidential_client_secret_list
 
         out["client_secrets"] = (
-            capo_quicksight.types.external_idp_confidential_client_secret_list.deserialize_json(
+            capo_quicksight.types.external_idp_confidential_client_secret_list._deserialize_json(
                 data["ClientSecrets"]
             )
         )

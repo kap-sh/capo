@@ -14,13 +14,13 @@ class BufferOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BufferOptions) -> dict:
+def _serialize_json(value: BufferOptions) -> dict:
     out: dict = {}
     out["PersistentBufferEnabled"] = value["persistent_buffer_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> BufferOptions:
+def _deserialize_json(data: dict) -> BufferOptions:
     out: BufferOptions = {}  # type: ignore[typeddict-item]
     if data.get("PersistentBufferEnabled") is not None:
         out["persistent_buffer_enabled"] = data["PersistentBufferEnabled"]

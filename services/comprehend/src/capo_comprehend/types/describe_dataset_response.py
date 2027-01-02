@@ -16,13 +16,13 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetProperties") is not None:
         import capo_comprehend.types.dataset_properties
 
         out["dataset_properties"] = (
-            capo_comprehend.types.dataset_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.dataset_properties._deserialize_aws_json_1_1(
                 data["DatasetProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDatasetResponse:
+def _deserialize_cbor(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetProperties") is not None:
         import capo_comprehend.types.dataset_properties
 
         out["dataset_properties"] = (
-            capo_comprehend.types.dataset_properties.deserialize_cbor(
+            capo_comprehend.types.dataset_properties._deserialize_cbor(
                 data["DatasetProperties"]
             )
         )

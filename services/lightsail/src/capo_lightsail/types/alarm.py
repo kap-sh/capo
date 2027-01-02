@@ -83,7 +83,7 @@ class Alarm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Alarm:
+def _deserialize_aws_json_1_1(data: dict) -> Alarm:
     out: Alarm = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -92,14 +92,14 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.monitored_resource_info
 
         out["monitored_resource_info"] = (
-            capo_lightsail.types.monitored_resource_info.deserialize_aws_json_1_1(
+            capo_lightsail.types.monitored_resource_info._deserialize_aws_json_1_1(
                 data["monitoredResourceInfo"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_lightsail.types.comparison_operator.deserialize_aws_json_1_1(
+            capo_lightsail.types.comparison_operator._deserialize_aws_json_1_1(
                 data["comparisonOperator"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.treat_missing_data
 
         out["treat_missing_data"] = (
-            capo_lightsail.types.treat_missing_data.deserialize_aws_json_1_1(
+            capo_lightsail.types.treat_missing_data._deserialize_aws_json_1_1(
                 data["treatMissingData"]
             )
         )
@@ -149,33 +149,33 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.metric_statistic
 
         out["statistic"] = (
-            capo_lightsail.types.metric_statistic.deserialize_aws_json_1_1(
+            capo_lightsail.types.metric_statistic._deserialize_aws_json_1_1(
                 data["statistic"]
             )
         )
     if data.get("metricName") is not None:
         import capo_lightsail.types.metric_name
 
-        out["metric_name"] = capo_lightsail.types.metric_name.deserialize_aws_json_1_1(
+        out["metric_name"] = capo_lightsail.types.metric_name._deserialize_aws_json_1_1(
             data["metricName"]
         )
     if data.get("state") is not None:
         import capo_lightsail.types.alarm_state
 
-        out["state"] = capo_lightsail.types.alarm_state.deserialize_aws_json_1_1(
+        out["state"] = capo_lightsail.types.alarm_state._deserialize_aws_json_1_1(
             data["state"]
         )
     if data.get("unit") is not None:
         import capo_lightsail.types.metric_unit
 
-        out["unit"] = capo_lightsail.types.metric_unit.deserialize_aws_json_1_1(
+        out["unit"] = capo_lightsail.types.metric_unit._deserialize_aws_json_1_1(
             data["unit"]
         )
     if data.get("contactProtocols") is not None:
         import capo_lightsail.types.contact_protocols_list
 
         out["contact_protocols"] = (
-            capo_lightsail.types.contact_protocols_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.contact_protocols_list._deserialize_aws_json_1_1(
                 data["contactProtocols"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
         import capo_lightsail.types.notification_trigger_list
 
         out["notification_triggers"] = (
-            capo_lightsail.types.notification_trigger_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.notification_trigger_list._deserialize_aws_json_1_1(
                 data["notificationTriggers"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> Alarm:
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

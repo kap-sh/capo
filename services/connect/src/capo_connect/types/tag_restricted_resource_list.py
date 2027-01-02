@@ -11,9 +11,9 @@ TagRestrictedResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagRestrictedResourceList) -> list:
+def _serialize_json(value: TagRestrictedResourceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TagRestrictedResourceList:
+def _deserialize_json(data: list) -> TagRestrictedResourceList:
     return [item for item in data if item is not None]

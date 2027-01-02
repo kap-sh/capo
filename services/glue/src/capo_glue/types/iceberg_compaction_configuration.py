@@ -21,12 +21,12 @@ class IcebergCompactionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergCompactionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: IcebergCompactionConfiguration) -> dict:
     out: dict = {}
     if "strategy" in value:
         import capo_glue.types.compaction_strategy
 
-        out["strategy"] = capo_glue.types.compaction_strategy.serialize_aws_json_1_1(
+        out["strategy"] = capo_glue.types.compaction_strategy._serialize_aws_json_1_1(
             value["strategy"]
         )
     if "min_input_files" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: IcebergCompactionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergCompactionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergCompactionConfiguration:
     out: IcebergCompactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("strategy") is not None:
         import capo_glue.types.compaction_strategy
 
-        out["strategy"] = capo_glue.types.compaction_strategy.deserialize_aws_json_1_1(
+        out["strategy"] = capo_glue.types.compaction_strategy._deserialize_aws_json_1_1(
             data["strategy"]
         )
     if data.get("minInputFiles") is not None:

@@ -13,12 +13,12 @@ ComponentsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentsMap:
+def _deserialize_json(data: dict) -> ComponentsMap:
     out: ComponentsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iottwinmaker.types.component_response
 
-        out[key] = capo_iottwinmaker.types.component_response.deserialize_json(value)
+        out[key] = capo_iottwinmaker.types.component_response._deserialize_json(value)
     return out

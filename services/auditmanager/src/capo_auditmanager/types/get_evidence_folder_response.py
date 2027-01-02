@@ -16,13 +16,13 @@ class GetEvidenceFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEvidenceFolderResponse:
+def _deserialize_json(data: dict) -> GetEvidenceFolderResponse:
     out: GetEvidenceFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidenceFolder") is not None:
         import capo_auditmanager.types.assessment_evidence_folder
 
         out["evidence_folder"] = (
-            capo_auditmanager.types.assessment_evidence_folder.deserialize_json(
+            capo_auditmanager.types.assessment_evidence_folder._deserialize_json(
                 data["evidenceFolder"]
             )
         )

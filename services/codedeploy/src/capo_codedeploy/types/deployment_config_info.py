@@ -42,7 +42,7 @@ class DeploymentConfigInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
     out: DeploymentConfigInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigId") is not None:
         out["deployment_config_id"] = data["deploymentConfigId"]
@@ -52,21 +52,21 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
         import capo_codedeploy.types.minimum_healthy_hosts
 
         out["minimum_healthy_hosts"] = (
-            capo_codedeploy.types.minimum_healthy_hosts.deserialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts._deserialize_aws_json_1_1(
                 data["minimumHealthyHosts"]
             )
         )
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["createTime"]
         )
     if data.get("computePlatform") is not None:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_aws_json_1_1(
+            capo_codedeploy.types.compute_platform._deserialize_aws_json_1_1(
                 data["computePlatform"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
         import capo_codedeploy.types.traffic_routing_config
 
         out["traffic_routing_config"] = (
-            capo_codedeploy.types.traffic_routing_config.deserialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_routing_config._deserialize_aws_json_1_1(
                 data["trafficRoutingConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
         import capo_codedeploy.types.zonal_config
 
         out["zonal_config"] = (
-            capo_codedeploy.types.zonal_config.deserialize_aws_json_1_1(
+            capo_codedeploy.types.zonal_config._deserialize_aws_json_1_1(
                 data["zonalConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentConfigInfo:
+def _deserialize_cbor(data: dict) -> DeploymentConfigInfo:
     out: DeploymentConfigInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigId") is not None:
         out["deployment_config_id"] = data["deploymentConfigId"]
@@ -100,21 +100,21 @@ def deserialize_cbor(data: dict) -> DeploymentConfigInfo:
         import capo_codedeploy.types.minimum_healthy_hosts
 
         out["minimum_healthy_hosts"] = (
-            capo_codedeploy.types.minimum_healthy_hosts.deserialize_cbor(
+            capo_codedeploy.types.minimum_healthy_hosts._deserialize_cbor(
                 data["minimumHealthyHosts"]
             )
         )
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["createTime"]
         )
     if data.get("computePlatform") is not None:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_cbor(
+            capo_codedeploy.types.compute_platform._deserialize_cbor(
                 data["computePlatform"]
             )
         )
@@ -122,14 +122,14 @@ def deserialize_cbor(data: dict) -> DeploymentConfigInfo:
         import capo_codedeploy.types.traffic_routing_config
 
         out["traffic_routing_config"] = (
-            capo_codedeploy.types.traffic_routing_config.deserialize_cbor(
+            capo_codedeploy.types.traffic_routing_config._deserialize_cbor(
                 data["trafficRoutingConfig"]
             )
         )
     if data.get("zonalConfig") is not None:
         import capo_codedeploy.types.zonal_config
 
-        out["zonal_config"] = capo_codedeploy.types.zonal_config.deserialize_cbor(
+        out["zonal_config"] = capo_codedeploy.types.zonal_config._deserialize_cbor(
             data["zonalConfig"]
         )
     return out

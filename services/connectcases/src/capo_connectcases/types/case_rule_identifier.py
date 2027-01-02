@@ -17,7 +17,7 @@ class CaseRuleIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseRuleIdentifier) -> dict:
+def _serialize_json(value: CaseRuleIdentifier) -> dict:
     out: dict = {}
     out["id"] = value.get("id", "NULL")
     if "name" in value:

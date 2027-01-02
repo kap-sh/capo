@@ -51,7 +51,7 @@ class SubmitServiceJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitServiceJobRequest) -> dict:
+def _serialize_json(value: SubmitServiceJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["jobName"] = value["job_name"]
@@ -61,7 +61,7 @@ def serialize_json(value: SubmitServiceJobRequest) -> dict:
         import capo_batch.types.service_job_retry_strategy
 
         out["retryStrategy"] = (
-            capo_batch.types.service_job_retry_strategy.serialize_json(
+            capo_batch.types.service_job_retry_strategy._serialize_json(
                 value["retry_strategy"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: SubmitServiceJobRequest) -> dict:
     if "service_job_type" in value:
         import capo_batch.types.service_job_type
 
-        out["serviceJobType"] = capo_batch.types.service_job_type.serialize_json(
+        out["serviceJobType"] = capo_batch.types.service_job_type._serialize_json(
             value["service_job_type"]
         )
     if "share_identifier" in value:
@@ -83,20 +83,20 @@ def serialize_json(value: SubmitServiceJobRequest) -> dict:
         import capo_batch.types.service_job_preemption_configuration
 
         out["preemptionConfiguration"] = (
-            capo_batch.types.service_job_preemption_configuration.serialize_json(
+            capo_batch.types.service_job_preemption_configuration._serialize_json(
                 value["preemption_configuration"]
             )
         )
     if "timeout_config" in value:
         import capo_batch.types.service_job_timeout
 
-        out["timeoutConfig"] = capo_batch.types.service_job_timeout.serialize_json(
+        out["timeoutConfig"] = capo_batch.types.service_job_timeout._serialize_json(
             value["timeout_config"]
         )
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

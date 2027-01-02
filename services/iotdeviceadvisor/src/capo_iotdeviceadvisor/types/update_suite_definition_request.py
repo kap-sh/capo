@@ -19,13 +19,13 @@ class UpdateSuiteDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSuiteDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateSuiteDefinitionRequest) -> dict:
     out: dict = {}
     if "suite_definition_configuration" in value:
         import capo_iotdeviceadvisor.types.suite_definition_configuration
 
         out["suiteDefinitionConfiguration"] = (
-            capo_iotdeviceadvisor.types.suite_definition_configuration.serialize_json(
+            capo_iotdeviceadvisor.types.suite_definition_configuration._serialize_json(
                 value["suite_definition_configuration"]
             )
         )

@@ -9,9 +9,9 @@ ChatbotSnsConfigurationSet: TypeAlias = list["capo_ssm_incidents.types.sns_arn.S
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatbotSnsConfigurationSet) -> list:
+def _serialize_json(value: ChatbotSnsConfigurationSet) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ChatbotSnsConfigurationSet:
+def _deserialize_json(data: list) -> ChatbotSnsConfigurationSet:
     return [item for item in data if item is not None]

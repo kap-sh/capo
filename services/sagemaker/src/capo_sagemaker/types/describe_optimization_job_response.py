@@ -92,7 +92,7 @@ class DescribeOptimizationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
     out: DescribeOptimizationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("OptimizationJobArn") is not None:
         out["optimization_job_arn"] = data["OptimizationJobArn"]
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_status
 
         out["optimization_job_status"] = (
-            capo_sagemaker.types.optimization_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_status._deserialize_aws_json_1_1(
                 data["OptimizationJobStatus"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.timestamp
 
         out["optimization_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["OptimizationStartTime"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.timestamp
 
         out["optimization_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["OptimizationEndTime"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_model_source
 
         out["model_source"] = (
-            capo_sagemaker.types.optimization_job_model_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_model_source._deserialize_aws_json_1_1(
                 data["ModelSource"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_environment_variables
 
         out["optimization_environment"] = (
-            capo_sagemaker.types.optimization_job_environment_variables.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_environment_variables._deserialize_aws_json_1_1(
                 data["OptimizationEnvironment"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_deployment_instance_type
 
         out["deployment_instance_type"] = (
-            capo_sagemaker.types.optimization_job_deployment_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_deployment_instance_type._deserialize_aws_json_1_1(
                 data["DeploymentInstanceType"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_configs
 
         out["optimization_configs"] = (
-            capo_sagemaker.types.optimization_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_configs._deserialize_aws_json_1_1(
                 data["OptimizationConfigs"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.optimization_job_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_output
 
         out["optimization_output"] = (
-            capo_sagemaker.types.optimization_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_output._deserialize_aws_json_1_1(
                 data["OptimizationOutput"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_vpc_config
 
         out["vpc_config"] = (
-            capo_sagemaker.types.optimization_vpc_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_vpc_config._deserialize_aws_json_1_1(
                 data["VpcConfig"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeOptimizationJobResponse:
         import capo_sagemaker.types.optimization_job_training_plan_arns
 
         out["training_plan_arns"] = (
-            capo_sagemaker.types.optimization_job_training_plan_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_training_plan_arns._deserialize_aws_json_1_1(
                 data["TrainingPlanArns"]
             )
         )

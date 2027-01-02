@@ -22,7 +22,7 @@ class UsageProfileDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UsageProfileDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> UsageProfileDefinition:
     out: UsageProfileDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> UsageProfileDefinition:
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["created_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )

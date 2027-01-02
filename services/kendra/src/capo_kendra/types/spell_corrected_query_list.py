@@ -11,7 +11,7 @@ SpellCorrectedQueryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SpellCorrectedQueryList:
+def _deserialize_aws_json_1_1(data: list) -> SpellCorrectedQueryList:
     import capo_kendra.types.spell_corrected_query
 
     out: SpellCorrectedQueryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SpellCorrectedQueryList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.spell_corrected_query.deserialize_aws_json_1_1(item)
+            capo_kendra.types.spell_corrected_query._deserialize_aws_json_1_1(item)
         )
     return out

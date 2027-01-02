@@ -26,7 +26,7 @@ class RootCauseCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RootCauseCluster:
+def _deserialize_json(data: dict) -> RootCauseCluster:
     out: RootCauseCluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterId") is not None:
         out["cluster_id"] = data["clusterId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> RootCauseCluster:
         import capo_bedrock_agentcore.types.affected_session_list
 
         out["affected_sessions"] = (
-            capo_bedrock_agentcore.types.affected_session_list.deserialize_json(
+            capo_bedrock_agentcore.types.affected_session_list._deserialize_json(
                 data["affectedSessions"]
             )
         )

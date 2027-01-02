@@ -34,7 +34,7 @@ TemplateDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateDefinition) -> dict:
+def _serialize_json(value: TemplateDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: TemplateDefinition) -> dict:
         import capo_pca_connector_ad.types.template_v2
 
         return {
-            "TemplateV2": capo_pca_connector_ad.types.template_v2.serialize_json(
+            "TemplateV2": capo_pca_connector_ad.types.template_v2._serialize_json(
                 value["TemplateV2"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: TemplateDefinition) -> dict:
         import capo_pca_connector_ad.types.template_v3
 
         return {
-            "TemplateV3": capo_pca_connector_ad.types.template_v3.serialize_json(
+            "TemplateV3": capo_pca_connector_ad.types.template_v3._serialize_json(
                 value["TemplateV3"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: TemplateDefinition) -> dict:
         import capo_pca_connector_ad.types.template_v4
 
         return {
-            "TemplateV4": capo_pca_connector_ad.types.template_v4.serialize_json(
+            "TemplateV4": capo_pca_connector_ad.types.template_v4._serialize_json(
                 value["TemplateV4"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: TemplateDefinition) -> dict:
         raise SerializationError("TemplateDefinition: no variant present")
 
 
-def deserialize_json(data: dict) -> TemplateDefinition:
+def _deserialize_json(data: dict) -> TemplateDefinition:
     if data.get("TemplateV2") is not None:
         import capo_pca_connector_ad.types.template_v2
 
         return {
-            "TemplateV2": capo_pca_connector_ad.types.template_v2.deserialize_json(
+            "TemplateV2": capo_pca_connector_ad.types.template_v2._deserialize_json(
                 data["TemplateV2"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TemplateDefinition:
         import capo_pca_connector_ad.types.template_v3
 
         return {
-            "TemplateV3": capo_pca_connector_ad.types.template_v3.deserialize_json(
+            "TemplateV3": capo_pca_connector_ad.types.template_v3._deserialize_json(
                 data["TemplateV3"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> TemplateDefinition:
         import capo_pca_connector_ad.types.template_v4
 
         return {
-            "TemplateV4": capo_pca_connector_ad.types.template_v4.deserialize_json(
+            "TemplateV4": capo_pca_connector_ad.types.template_v4._deserialize_json(
                 data["TemplateV4"]
             )
         }

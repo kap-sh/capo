@@ -19,13 +19,13 @@ class ListContributorInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListContributorInsightsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListContributorInsightsOutput:
     out: ListContributorInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContributorInsightsSummaries") is not None:
         import capo_dynamodb.types.contributor_insights_summaries
 
         out["contributor_insights_summaries"] = (
-            capo_dynamodb.types.contributor_insights_summaries.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_summaries._deserialize_aws_json_1_0(
                 data["ContributorInsightsSummaries"]
             )
         )

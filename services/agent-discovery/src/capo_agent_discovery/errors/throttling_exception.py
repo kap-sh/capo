@@ -18,14 +18,14 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThrottlingException_:
+def _deserialize_json(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("errorCode") is not None:
         import capo_agent_discovery.types.ard_error_code
 
-        out["error_code"] = capo_agent_discovery.types.ard_error_code.deserialize_json(
+        out["error_code"] = capo_agent_discovery.types.ard_error_code._deserialize_json(
             data["errorCode"]
         )
     return out
@@ -54,7 +54,7 @@ class ThrottlingException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ThrottlingException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

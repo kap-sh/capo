@@ -18,7 +18,7 @@ class Ipv6CidrAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipv6CidrAssociation:
+def _deserialize_ec2_query(el: Element) -> Ipv6CidrAssociation:
     out: Ipv6CidrAssociation = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr = el.find("ipv6Cidr")
     if child_ipv6_cidr is not None:

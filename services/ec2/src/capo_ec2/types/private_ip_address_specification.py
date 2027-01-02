@@ -19,7 +19,7 @@ class PrivateIpAddressSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PrivateIpAddressSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> PrivateIpAddressSpecification:
+def _deserialize_ec2_query(el: Element) -> PrivateIpAddressSpecification:
     out: PrivateIpAddressSpecification = {}  # type: ignore[typeddict-item]
     child_primary = el.find("primary")
     if child_primary is not None:

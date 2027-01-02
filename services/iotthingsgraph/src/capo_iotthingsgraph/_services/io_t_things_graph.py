@@ -221,7 +221,7 @@ class IoTThingsGraphClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -295,7 +295,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEntityToThing")
         )
         input_: capo_iotthingsgraph.types.associate_entity_to_thing_request.AssociateEntityToThingRequest = {
@@ -351,7 +351,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlowTemplate")
         )
         input_: capo_iotthingsgraph.types.create_flow_template_request.CreateFlowTemplateRequest = {
@@ -420,7 +420,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSystemInstance")
         )
         input_: capo_iotthingsgraph.types.create_system_instance_request.CreateSystemInstanceRequest = {
@@ -483,7 +483,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSystemTemplate")
         )
         input_: capo_iotthingsgraph.types.create_system_template_request.CreateSystemTemplateRequest = {
@@ -533,7 +533,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlowTemplate")
         )
         input_: capo_iotthingsgraph.types.delete_flow_template_request.DeleteFlowTemplateRequest = {
@@ -573,7 +573,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNamespace")
         )
         input_: capo_iotthingsgraph.types.delete_namespace_request.DeleteNamespaceRequest = {}
@@ -619,7 +619,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSystemInstance")
         )
         input_: capo_iotthingsgraph.types.delete_system_instance_request.DeleteSystemInstanceRequest = {}
@@ -667,7 +667,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSystemTemplate")
         )
         input_: capo_iotthingsgraph.types.delete_system_template_request.DeleteSystemTemplateRequest = {
@@ -716,7 +716,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeploySystemInstance")
         )
         input_: capo_iotthingsgraph.types.deploy_system_instance_request.DeploySystemInstanceRequest = {}
@@ -764,7 +764,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateFlowTemplate")
         )
         input_: capo_iotthingsgraph.types.deprecate_flow_template_request.DeprecateFlowTemplateRequest = {
@@ -812,7 +812,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateSystemTemplate")
         )
         input_: capo_iotthingsgraph.types.deprecate_system_template_request.DeprecateSystemTemplateRequest = {
@@ -862,7 +862,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNamespace")
         )
         input_: capo_iotthingsgraph.types.describe_namespace_request.DescribeNamespaceRequest = {}
@@ -912,7 +912,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DissociateEntityFromThing")
         )
         input_: capo_iotthingsgraph.types.dissociate_entity_from_thing_request.DissociateEntityFromThingRequest = {
@@ -963,7 +963,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntities")
         )
         input_: capo_iotthingsgraph.types.get_entities_request.GetEntitiesRequest = {
@@ -1015,7 +1015,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowTemplate")
         )
         input_: capo_iotthingsgraph.types.get_flow_template_request.GetFlowTemplateRequest = {
@@ -1071,7 +1071,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowTemplateRevisions")
         )
         input_: capo_iotthingsgraph.types.get_flow_template_revisions_request.GetFlowTemplateRevisionsRequest = {
@@ -1144,7 +1144,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNamespaceDeletionStatus")
         )
         input_: capo_iotthingsgraph.types.get_namespace_deletion_status_request.GetNamespaceDeletionStatusRequest = {}
@@ -1190,7 +1190,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemInstance")
         )
         input_: capo_iotthingsgraph.types.get_system_instance_request.GetSystemInstanceRequest = {
@@ -1240,7 +1240,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemTemplate")
         )
         input_: capo_iotthingsgraph.types.get_system_template_request.GetSystemTemplateRequest = {
@@ -1296,7 +1296,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemTemplateRevisions")
         )
         input_: capo_iotthingsgraph.types.get_system_template_revisions_request.GetSystemTemplateRevisionsRequest = {
@@ -1374,7 +1374,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUploadStatus")
         )
         input_: capo_iotthingsgraph.types.get_upload_status_request.GetUploadStatusRequest = {
@@ -1428,7 +1428,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowExecutionMessages")
         )
         input_: capo_iotthingsgraph.types.list_flow_execution_messages_request.ListFlowExecutionMessagesRequest = {
@@ -1512,7 +1512,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iotthingsgraph.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1601,7 +1601,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchEntities")
         )
         input_: capo_iotthingsgraph.types.search_entities_request.SearchEntitiesRequest = {
@@ -1703,7 +1703,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFlowExecutions")
         )
         input_: capo_iotthingsgraph.types.search_flow_executions_request.SearchFlowExecutionsRequest = {
@@ -1802,7 +1802,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFlowTemplates")
         )
         input_: capo_iotthingsgraph.types.search_flow_templates_request.SearchFlowTemplatesRequest = {}
@@ -1891,7 +1891,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSystemInstances")
         )
         input_: capo_iotthingsgraph.types.search_system_instances_request.SearchSystemInstancesRequest = {}
@@ -1978,7 +1978,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSystemTemplates")
         )
         input_: capo_iotthingsgraph.types.search_system_templates_request.SearchSystemTemplatesRequest = {}
@@ -2066,7 +2066,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchThings")
         )
         input_: capo_iotthingsgraph.types.search_things_request.SearchThingsRequest = {
@@ -2150,7 +2150,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iotthingsgraph.types.tag_resource_request.TagResourceRequest = {
@@ -2200,7 +2200,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UndeploySystemInstance")
         )
         input_: capo_iotthingsgraph.types.undeploy_system_instance_request.UndeploySystemInstanceRequest = {}
@@ -2250,7 +2250,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iotthingsgraph.types.untag_resource_request.UntagResourceRequest = {
@@ -2305,7 +2305,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowTemplate")
         )
         input_: capo_iotthingsgraph.types.update_flow_template_request.UpdateFlowTemplateRequest = {
@@ -2362,7 +2362,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSystemTemplate")
         )
         input_: capo_iotthingsgraph.types.update_system_template_request.UpdateSystemTemplateRequest = {
@@ -2422,7 +2422,7 @@ class IoTThingsGraphClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UploadEntityDefinitions")
         )
         input_: capo_iotthingsgraph.types.upload_entity_definitions_request.UploadEntityDefinitionsRequest = {}

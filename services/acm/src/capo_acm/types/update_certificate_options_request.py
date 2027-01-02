@@ -17,12 +17,12 @@ class UpdateCertificateOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCertificateOptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCertificateOptionsRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     import capo_acm.types.certificate_options
 
-    out["Options"] = capo_acm.types.certificate_options.serialize_aws_json_1_1(
+    out["Options"] = capo_acm.types.certificate_options._serialize_aws_json_1_1(
         value["options"]
     )
     return out

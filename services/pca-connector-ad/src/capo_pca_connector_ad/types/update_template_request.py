@@ -21,13 +21,13 @@ class UpdateTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateRequest) -> dict:
+def _serialize_json(value: UpdateTemplateRequest) -> dict:
     out: dict = {}
     if "definition" in value:
         import capo_pca_connector_ad.types.template_definition
 
         out["Definition"] = (
-            capo_pca_connector_ad.types.template_definition.serialize_json(
+            capo_pca_connector_ad.types.template_definition._serialize_json(
                 value["definition"]
             )
         )

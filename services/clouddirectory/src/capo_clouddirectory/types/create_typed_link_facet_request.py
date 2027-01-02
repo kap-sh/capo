@@ -17,11 +17,11 @@ class CreateTypedLinkFacetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTypedLinkFacetRequest) -> dict:
+def _serialize_json(value: CreateTypedLinkFacetRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.typed_link_facet
 
-    out["Facet"] = capo_clouddirectory.types.typed_link_facet.serialize_json(
+    out["Facet"] = capo_clouddirectory.types.typed_link_facet._serialize_json(
         value["facet"]
     )
     return out

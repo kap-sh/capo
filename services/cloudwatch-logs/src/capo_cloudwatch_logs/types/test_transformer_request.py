@@ -19,19 +19,19 @@ class TestTransformerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestTransformerRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestTransformerRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.processors
 
     out["transformerConfig"] = (
-        capo_cloudwatch_logs.types.processors.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.processors._serialize_aws_json_1_1(
             value["transformer_config"]
         )
     )
     import capo_cloudwatch_logs.types.test_event_messages
 
     out["logEventMessages"] = (
-        capo_cloudwatch_logs.types.test_event_messages.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.test_event_messages._serialize_aws_json_1_1(
             value["log_event_messages"]
         )
     )

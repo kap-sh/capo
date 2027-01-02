@@ -12,5 +12,5 @@ AdditionalAppEligibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AdditionalAppEligibility:
+def _deserialize_json(data: str) -> AdditionalAppEligibility:
     return cast(AdditionalAppEligibility, data)

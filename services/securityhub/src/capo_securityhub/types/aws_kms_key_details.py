@@ -32,7 +32,7 @@ class AwsKmsKeyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsKmsKeyDetails) -> dict:
+def _serialize_json(value: AwsKmsKeyDetails) -> dict:
     out: dict = {}
     if "aws_account_id" in value:
         out["AWSAccountId"] = value["aws_account_id"]
@@ -61,7 +61,7 @@ def serialize_json(value: AwsKmsKeyDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsKmsKeyDetails:
+def _deserialize_json(data: dict) -> AwsKmsKeyDetails:
     out: AwsKmsKeyDetails = {}  # type: ignore[typeddict-item]
     if data.get("AWSAccountId") is not None:
         out["aws_account_id"] = data["AWSAccountId"]

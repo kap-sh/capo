@@ -25,7 +25,7 @@ class SalesforceStandardKnowledgeArticleTypeConfiguration(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: SalesforceStandardKnowledgeArticleTypeConfiguration,
 ) -> dict:
     out: dict = {}
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> SalesforceStandardKnowledgeArticleTypeConfiguration:
     out: SalesforceStandardKnowledgeArticleTypeConfiguration = {}  # type: ignore[typeddict-item]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

@@ -14,13 +14,13 @@ class LastSearchIntentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastSearchIntentConfig) -> dict:
+def _serialize_json(value: LastSearchIntentConfig) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> LastSearchIntentConfig:
+def _deserialize_json(data: dict) -> LastSearchIntentConfig:
     out: LastSearchIntentConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

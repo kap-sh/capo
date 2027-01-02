@@ -14,12 +14,12 @@ class GetRateBasedRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRateBasedRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRateBasedRuleResponse:
     out: GetRateBasedRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:
         import capo_waf.types.rate_based_rule
 
-        out["rule"] = capo_waf.types.rate_based_rule.deserialize_aws_json_1_1(
+        out["rule"] = capo_waf.types.rate_based_rule._deserialize_aws_json_1_1(
             data["Rule"]
         )
     return out

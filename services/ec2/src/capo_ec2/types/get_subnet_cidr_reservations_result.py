@@ -25,14 +25,14 @@ class GetSubnetCidrReservationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetSubnetCidrReservationsResult:
+def _deserialize_ec2_query(el: Element) -> GetSubnetCidrReservationsResult:
     out: GetSubnetCidrReservationsResult = {}  # type: ignore[typeddict-item]
     child_subnet_ipv4_cidr_reservations = el.find("subnetIpv4CidrReservationSet")
     if child_subnet_ipv4_cidr_reservations is not None:
         import capo_ec2.types.subnet_cidr_reservation_list
 
         out["subnet_ipv4_cidr_reservations"] = (
-            capo_ec2.types.subnet_cidr_reservation_list.deserialize_ec2_query(
+            capo_ec2.types.subnet_cidr_reservation_list._deserialize_ec2_query(
                 child_subnet_ipv4_cidr_reservations
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> GetSubnetCidrReservationsResult:
         import capo_ec2.types.subnet_cidr_reservation_list
 
         out["subnet_ipv6_cidr_reservations"] = (
-            capo_ec2.types.subnet_cidr_reservation_list.deserialize_ec2_query(
+            capo_ec2.types.subnet_cidr_reservation_list._deserialize_ec2_query(
                 child_subnet_ipv6_cidr_reservations
             )
         )

@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BaseException":
-            raise capo_elasticsearch_service.errors.base_exception.BaseException.from_json(
+            raise capo_elasticsearch_service.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_elasticsearch_service.errors.internal_exception.InternalException.from_json(
+            raise capo_elasticsearch_service.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_elasticsearch_service.errors.validation_exception.ValidationException.from_json(
+            raise capo_elasticsearch_service.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse:
-    out: capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse = capo_elasticsearch_service.types.describe_elasticsearch_domains_response.deserialize_json(
+    out: capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse = capo_elasticsearch_service.types.describe_elasticsearch_domains_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse:
-    out: capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse = capo_elasticsearch_service.types.describe_elasticsearch_domains_response.deserialize_json(
+    out: capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse = capo_elasticsearch_service.types.describe_elasticsearch_domains_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_elasticsearch_service.types.describe_elasticsearch_domains_request.serialize_json(
+        capo_elasticsearch_service.types.describe_elasticsearch_domains_request._serialize_json(
             input_
         ),
         allow_nan=False,

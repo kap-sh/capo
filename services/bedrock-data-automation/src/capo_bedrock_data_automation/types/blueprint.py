@@ -45,7 +45,7 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Blueprint:
+def _deserialize_json(data: dict) -> Blueprint:
     out: Blueprint = {}  # type: ignore[typeddict-item]
     if data.get("blueprintArn") is not None:
         out["blueprint_arn"] = data["blueprintArn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Blueprint:
     if data.get("type") is not None:
         import capo_bedrock_data_automation.types.type
 
-        out["type"] = capo_bedrock_data_automation.types.type.deserialize_json(
+        out["type"] = capo_bedrock_data_automation.types.type._deserialize_json(
             data["type"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprint_stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._deserialize_json(
                 data["blueprintStage"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.kms_encryption_context
 
         out["kms_encryption_context"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.deserialize_json(
+            capo_bedrock_data_automation.types.kms_encryption_context._deserialize_json(
                 data["kmsEncryptionContext"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.blueprint_optimization_samples
 
         out["optimization_samples"] = (
-            capo_bedrock_data_automation.types.blueprint_optimization_samples.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_optimization_samples._deserialize_json(
                 data["optimizationSamples"]
             )
         )
@@ -129,14 +129,14 @@ def deserialize_json(data: dict) -> Blueprint:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["optimization_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["optimizationTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Blueprint) -> dict[str, Any]:
+def _redact_sensitive(value: Blueprint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:
         out["schema"] = "*** Sensitive Data Redacted ***"

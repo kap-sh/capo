@@ -11,7 +11,7 @@ class ResourceStateConflict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceStateConflict:
+def _deserialize_json(data: dict) -> ResourceStateConflict:
     out: ResourceStateConflict = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]

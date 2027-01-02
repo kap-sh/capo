@@ -21,7 +21,7 @@ class FileGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileGroupSettings) -> dict:
+def _serialize_json(value: FileGroupSettings) -> dict:
     out: dict = {}
     if "destination" in value:
         out["destination"] = value["destination"]
@@ -29,14 +29,14 @@ def serialize_json(value: FileGroupSettings) -> dict:
         import capo_mediaconvert.types.destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.destination_settings.serialize_json(
+            capo_mediaconvert.types.destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FileGroupSettings:
+def _deserialize_json(data: dict) -> FileGroupSettings:
     out: FileGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         out["destination"] = data["destination"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> FileGroupSettings:
         import capo_mediaconvert.types.destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.destination_settings.deserialize_json(
+            capo_mediaconvert.types.destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )

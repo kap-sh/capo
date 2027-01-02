@@ -14,7 +14,7 @@ class RuleDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleDefinition:
+def _deserialize_json(data: dict) -> RuleDefinition:
     out: RuleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]

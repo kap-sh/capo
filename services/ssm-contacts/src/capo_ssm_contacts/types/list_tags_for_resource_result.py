@@ -14,12 +14,12 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_ssm_contacts.types.tags_list
 
-        out["tags"] = capo_ssm_contacts.types.tags_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_ssm_contacts.types.tags_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

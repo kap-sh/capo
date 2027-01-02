@@ -30,7 +30,7 @@ class UpdateCisScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCisScanConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateCisScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     if "scan_name" in value:
@@ -38,19 +38,19 @@ def serialize_json(value: UpdateCisScanConfigurationRequest) -> dict:
     if "security_level" in value:
         import capo_inspector2.types.cis_security_level
 
-        out["securityLevel"] = capo_inspector2.types.cis_security_level.serialize_json(
+        out["securityLevel"] = capo_inspector2.types.cis_security_level._serialize_json(
             value["security_level"]
         )
     if "schedule" in value:
         import capo_inspector2.types.schedule
 
-        out["schedule"] = capo_inspector2.types.schedule.serialize_json(
+        out["schedule"] = capo_inspector2.types.schedule._serialize_json(
             value["schedule"]
         )
     if "targets" in value:
         import capo_inspector2.types.update_cis_targets
 
-        out["targets"] = capo_inspector2.types.update_cis_targets.serialize_json(
+        out["targets"] = capo_inspector2.types.update_cis_targets._serialize_json(
             value["targets"]
         )
     return out

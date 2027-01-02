@@ -11,18 +11,18 @@ __listOfSegmentDeliveryConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSegmentDeliveryConfiguration) -> list:
+def _serialize_json(value: __listOfSegmentDeliveryConfiguration) -> list:
     import capo_mediatailor.types.segment_delivery_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediatailor.types.segment_delivery_configuration.serialize_json(item)
+            capo_mediatailor.types.segment_delivery_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfSegmentDeliveryConfiguration:
+def _deserialize_json(data: list) -> __listOfSegmentDeliveryConfiguration:
     import capo_mediatailor.types.segment_delivery_configuration
 
     out: __listOfSegmentDeliveryConfiguration = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> __listOfSegmentDeliveryConfiguration:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.segment_delivery_configuration.deserialize_json(item)
+            capo_mediatailor.types.segment_delivery_configuration._deserialize_json(
+                item
+            )
         )
     return out

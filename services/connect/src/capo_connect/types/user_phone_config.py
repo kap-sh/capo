@@ -32,11 +32,11 @@ class UserPhoneConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPhoneConfig) -> dict:
+def _serialize_json(value: UserPhoneConfig) -> dict:
     out: dict = {}
     import capo_connect.types.phone_type
 
-    out["PhoneType"] = capo_connect.types.phone_type.serialize_json(
+    out["PhoneType"] = capo_connect.types.phone_type._serialize_json(
         value.get("phone_type", "SOFT_PHONE")
     )
     out["AutoAccept"] = value.get("auto_accept", False)
@@ -48,12 +48,12 @@ def serialize_json(value: UserPhoneConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserPhoneConfig:
+def _deserialize_json(data: dict) -> UserPhoneConfig:
     out: UserPhoneConfig = {}  # type: ignore[typeddict-item]
     if data.get("PhoneType") is not None:
         import capo_connect.types.phone_type
 
-        out["phone_type"] = capo_connect.types.phone_type.deserialize_json(
+        out["phone_type"] = capo_connect.types.phone_type._deserialize_json(
             data["PhoneType"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> UserPhoneConfig:
     return out
 
 
-def redact_sensitive(value: UserPhoneConfig) -> dict[str, Any]:
+def _redact_sensitive(value: UserPhoneConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "desk_phone_number" in value:
         out["desk_phone_number"] = "*** Sensitive Data Redacted ***"

@@ -27,7 +27,7 @@ class StartConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartConnectionRequest) -> dict:
+def _serialize_json(value: StartConnectionRequest) -> dict:
     out: dict = {}
     if "device_serial_number" in value:
         out["DeviceSerialNumber"] = value["device_serial_number"]

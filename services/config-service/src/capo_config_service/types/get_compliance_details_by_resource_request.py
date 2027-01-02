@@ -34,7 +34,7 @@ class GetComplianceDetailsByResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceDetailsByResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetComplianceDetailsByResourceRequest) -> dict:
     out: dict = {}
     if "resource_type" in value:
         out["ResourceType"] = value["resource_type"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: GetComplianceDetailsByResourceRequest) -> dict
         import capo_config_service.types.compliance_types
 
         out["ComplianceTypes"] = (
-            capo_config_service.types.compliance_types.serialize_aws_json_1_1(
+            capo_config_service.types.compliance_types._serialize_aws_json_1_1(
                 value["compliance_types"]
             )
         )

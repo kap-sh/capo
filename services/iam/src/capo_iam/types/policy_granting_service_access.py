@@ -29,7 +29,7 @@ class PolicyGrantingServiceAccess(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyGrantingServiceAccess:
+def _deserialize_query(el: Element) -> PolicyGrantingServiceAccess:
     out: PolicyGrantingServiceAccess = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:
@@ -40,7 +40,7 @@ def deserialize_query(el: Element) -> PolicyGrantingServiceAccess:
     if child_policy_type is not None:
         import capo_iam.types.policy_type
 
-        out["policy_type"] = capo_iam.types.policy_type.deserialize_query(
+        out["policy_type"] = capo_iam.types.policy_type._deserialize_query(
             child_policy_type
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> PolicyGrantingServiceAccess:
     if child_entity_type is not None:
         import capo_iam.types.policy_owner_entity_type
 
-        out["entity_type"] = capo_iam.types.policy_owner_entity_type.deserialize_query(
+        out["entity_type"] = capo_iam.types.policy_owner_entity_type._deserialize_query(
             child_entity_type
         )
     child_entity_name = el.find("EntityName")

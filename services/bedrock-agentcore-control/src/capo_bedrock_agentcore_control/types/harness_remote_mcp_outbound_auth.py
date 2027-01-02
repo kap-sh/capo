@@ -30,7 +30,7 @@ HarnessRemoteMcpOutboundAuth: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessRemoteMcpOutboundAuth) -> dict:
+def _serialize_json(value: HarnessRemoteMcpOutboundAuth) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessRemoteMcpOutboundAuth: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: HarnessRemoteMcpOutboundAuth) -> dict:
         import capo_bedrock_agentcore_control.types.iam_credential_provider
 
         return {
-            "awsIam": capo_bedrock_agentcore_control.types.iam_credential_provider.serialize_json(
+            "awsIam": capo_bedrock_agentcore_control.types.iam_credential_provider._serialize_json(
                 value["awsIam"]
             )
         }
@@ -49,12 +49,12 @@ def serialize_json(value: HarnessRemoteMcpOutboundAuth) -> dict:
         raise SerializationError("HarnessRemoteMcpOutboundAuth: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessRemoteMcpOutboundAuth:
+def _deserialize_json(data: dict) -> HarnessRemoteMcpOutboundAuth:
     if data.get("awsIam") is not None:
         import capo_bedrock_agentcore_control.types.iam_credential_provider
 
         return {
-            "awsIam": capo_bedrock_agentcore_control.types.iam_credential_provider.deserialize_json(
+            "awsIam": capo_bedrock_agentcore_control.types.iam_credential_provider._deserialize_json(
                 data["awsIam"]
             )
         }

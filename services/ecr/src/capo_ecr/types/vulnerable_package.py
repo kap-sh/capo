@@ -38,7 +38,7 @@ class VulnerablePackage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VulnerablePackage:
+def _deserialize_aws_json_1_1(data: dict) -> VulnerablePackage:
     out: VulnerablePackage = {}  # type: ignore[typeddict-item]
     if data.get("arch") is not None:
         out["arch"] = data["arch"]

@@ -124,7 +124,7 @@ class AsyncuxcClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncuxcClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -192,7 +192,7 @@ class AsyncuxcClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountCustomizations")
         )
         input_: capo_uxc.types.get_account_customizations_input.GetAccountCustomizationsInput = {}
@@ -247,7 +247,7 @@ class AsyncuxcClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_uxc.types.list_services_input.ListServicesInput = {}
@@ -330,7 +330,7 @@ class AsyncuxcClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountCustomizations")
         )
         input_: capo_uxc.types.update_account_customizations_input.UpdateAccountCustomizationsInput = {}

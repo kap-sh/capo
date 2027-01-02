@@ -17,13 +17,13 @@ class ListBusinessPlanItemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanItemsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanItemsResponse:
     out: ListBusinessPlanItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BusinessPlanItemSummaryList") is not None:
         import capo_partnercentral_account.types.business_plan_item_summary_list
 
         out["business_plan_item_summary_list"] = (
-            capo_partnercentral_account.types.business_plan_item_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_item_summary_list._deserialize_aws_json_1_0(
                 data["BusinessPlanItemSummaryList"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanItemsResponse:
     return out
 
 
-def redact_sensitive(value: ListBusinessPlanItemsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBusinessPlanItemsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "business_plan_item_summary_list" in value:
         import capo_partnercentral_account.types.business_plan_item_summary_list
 
         out["business_plan_item_summary_list"] = (
-            capo_partnercentral_account.types.business_plan_item_summary_list.redact_sensitive(
+            capo_partnercentral_account.types.business_plan_item_summary_list._redact_sensitive(
                 value["business_plan_item_summary_list"]
             )
         )

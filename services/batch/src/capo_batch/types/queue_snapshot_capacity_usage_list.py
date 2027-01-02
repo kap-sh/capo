@@ -11,7 +11,7 @@ QueueSnapshotCapacityUsageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueueSnapshotCapacityUsageList:
+def _deserialize_json(data: list) -> QueueSnapshotCapacityUsageList:
     import capo_batch.types.queue_snapshot_capacity_usage
 
     out: QueueSnapshotCapacityUsageList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> QueueSnapshotCapacityUsageList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.queue_snapshot_capacity_usage.deserialize_json(item)
+            capo_batch.types.queue_snapshot_capacity_usage._deserialize_json(item)
         )
     return out

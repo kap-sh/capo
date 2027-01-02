@@ -11,21 +11,21 @@ __listOfInsertableImage: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInsertableImage) -> list:
+def _serialize_json(value: __listOfInsertableImage) -> list:
     import capo_mediaconvert.types.insertable_image
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.insertable_image.serialize_json(item))
+        out.append(capo_mediaconvert.types.insertable_image._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfInsertableImage:
+def _deserialize_json(data: list) -> __listOfInsertableImage:
     import capo_mediaconvert.types.insertable_image
 
     out: __listOfInsertableImage = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.insertable_image.deserialize_json(item))
+        out.append(capo_mediaconvert.types.insertable_image._deserialize_json(item))
     return out

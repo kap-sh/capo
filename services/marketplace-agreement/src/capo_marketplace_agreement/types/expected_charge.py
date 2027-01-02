@@ -37,7 +37,7 @@ class ExpectedCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
+def _deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
     out: ExpectedCharge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
         import capo_marketplace_agreement.types.timestamp
 
         out["time"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["time"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
         import capo_marketplace_agreement.types.timing
 
         out["timing"] = (
-            capo_marketplace_agreement.types.timing.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timing._deserialize_aws_json_1_0(
                 data["timing"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
         import capo_marketplace_agreement.types.estimated_taxes
 
         out["estimated_taxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.estimated_taxes._deserialize_aws_json_1_0(
                 data["estimatedTaxes"]
             )
         )
@@ -75,14 +75,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExpectedCharge:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpectedCharge:
+def _deserialize_cbor(data: dict) -> ExpectedCharge:
     out: ExpectedCharge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("time") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["time"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+        out["time"] = capo_marketplace_agreement.types.timestamp._deserialize_cbor(
             data["time"]
         )
     if data.get("amount") is not None:
@@ -92,14 +92,14 @@ def deserialize_cbor(data: dict) -> ExpectedCharge:
     if data.get("timing") is not None:
         import capo_marketplace_agreement.types.timing
 
-        out["timing"] = capo_marketplace_agreement.types.timing.deserialize_cbor(
+        out["timing"] = capo_marketplace_agreement.types.timing._deserialize_cbor(
             data["timing"]
         )
     if data.get("estimatedTaxes") is not None:
         import capo_marketplace_agreement.types.estimated_taxes
 
         out["estimated_taxes"] = (
-            capo_marketplace_agreement.types.estimated_taxes.deserialize_cbor(
+            capo_marketplace_agreement.types.estimated_taxes._deserialize_cbor(
                 data["estimatedTaxes"]
             )
         )

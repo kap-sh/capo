@@ -29,12 +29,12 @@ class ImportCrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportCrlRequest) -> dict:
+def _serialize_json(value: ImportCrlRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_rolesanywhere.types._prelude.blob
 
-    out["crlData"] = capo_rolesanywhere.types._prelude.blob.serialize_json(
+    out["crlData"] = capo_rolesanywhere.types._prelude.blob._serialize_json(
         value["crl_data"]
     )
     if "enabled" in value:
@@ -42,17 +42,17 @@ def serialize_json(value: ImportCrlRequest) -> dict:
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._serialize_json(value["tags"])
     out["trustAnchorArn"] = value["trust_anchor_arn"]
     if "alias_name" in value:
         out["aliasName"] = value["alias_name"]
     return out
 
 
-def redact_sensitive(value: ImportCrlRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportCrlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._redact_sensitive(value["tags"])
     return out

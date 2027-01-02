@@ -18,7 +18,7 @@ class PredictiveScalingCustomizedLoadMetric(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PredictiveScalingCustomizedLoadMetric,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -27,19 +27,19 @@ def serialize_query(
     if "metric_data_queries" in value:
         import capo_auto_scaling.types.metric_data_queries
 
-        capo_auto_scaling.types.metric_data_queries.serialize_query(
+        capo_auto_scaling.types.metric_data_queries._serialize_query(
             value["metric_data_queries"], pairs, f"{key_prefix}MetricDataQueries"
         )
 
 
-def deserialize_query(el: Element) -> PredictiveScalingCustomizedLoadMetric:
+def _deserialize_query(el: Element) -> PredictiveScalingCustomizedLoadMetric:
     out: PredictiveScalingCustomizedLoadMetric = {}  # type: ignore[typeddict-item]
     child_metric_data_queries = el.find("MetricDataQueries")
     if child_metric_data_queries is not None:
         import capo_auto_scaling.types.metric_data_queries
 
         out["metric_data_queries"] = (
-            capo_auto_scaling.types.metric_data_queries.deserialize_query(
+            capo_auto_scaling.types.metric_data_queries._deserialize_query(
                 child_metric_data_queries
             )
         )

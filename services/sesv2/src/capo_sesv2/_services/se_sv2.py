@@ -486,7 +486,7 @@ class SESv2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SESv2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -560,7 +560,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEmailIdentityCertificate")
         )
         input_: capo_sesv2.types.associate_email_identity_certificate_request.AssociateEmailIdentityCertificateRequest = {
@@ -611,7 +611,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetMetricData")
         )
         input_: capo_sesv2.types.batch_get_metric_data_request.BatchGetMetricDataRequest = {
@@ -664,7 +664,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportJob")
         )
         input_: capo_sesv2.types.cancel_export_job_request.CancelExportJobRequest = {
@@ -750,7 +750,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSet")
         )
         input_: capo_sesv2.types.create_configuration_set_request.CreateConfigurationSetRequest = {
@@ -823,7 +823,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationSetEventDestination")
         )
         input_: capo_sesv2.types.create_configuration_set_event_destination_request.CreateConfigurationSetEventDestinationRequest = {
@@ -896,9 +896,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.create_contact_request
 
-            return capo_sesv2.types.create_contact_request.redact_sensitive(input_)
+            return capo_sesv2.types.create_contact_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateContact", redact_input=_redact_input),
         )
@@ -966,7 +966,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContactList")
         )
         input_: capo_sesv2.types.create_contact_list_request.CreateContactListRequest = {
@@ -1035,7 +1035,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomVerificationEmailTemplate")
         )
         input_: capo_sesv2.types.create_custom_verification_email_template_request.CreateCustomVerificationEmailTemplateRequest = {
@@ -1095,7 +1095,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDedicatedIpPool")
         )
         input_: capo_sesv2.types.create_dedicated_ip_pool_request.CreateDedicatedIpPoolRequest = {
@@ -1158,7 +1158,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeliverabilityTestReport")
         )
         input_: capo_sesv2.types.create_deliverability_test_report_request.CreateDeliverabilityTestReportRequest = {
@@ -1231,11 +1231,11 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.create_dns_setup_url_response
 
-            return capo_sesv2.types.create_dns_setup_url_response.redact_sensitive(
+            return capo_sesv2.types.create_dns_setup_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDnsSetupUrl", redact_output=_redact_output),
         )
@@ -1311,11 +1311,11 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.create_email_identity_request
 
-            return capo_sesv2.types.create_email_identity_request.redact_sensitive(
+            return capo_sesv2.types.create_email_identity_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEmailIdentity", redact_input=_redact_input),
         )
@@ -1375,7 +1375,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEmailIdentityPolicy")
         )
         input_: capo_sesv2.types.create_email_identity_policy_request.CreateEmailIdentityPolicyRequest = {
@@ -1429,7 +1429,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEmailTemplate")
         )
         input_: capo_sesv2.types.create_email_template_request.CreateEmailTemplateRequest = {
@@ -1497,9 +1497,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.create_export_job_request
 
-            return capo_sesv2.types.create_export_job_request.redact_sensitive(input_)
+            return capo_sesv2.types.create_export_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateExportJob", redact_input=_redact_input),
         )
@@ -1550,7 +1550,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImportJob")
         )
         input_: capo_sesv2.types.create_import_job_request.CreateImportJobRequest = {
@@ -1603,7 +1603,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultiRegionEndpoint")
         )
         input_: capo_sesv2.types.create_multi_region_endpoint_request.CreateMultiRegionEndpointRequest = {
@@ -1660,7 +1660,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTenant")
         )
         input_: capo_sesv2.types.create_tenant_request.CreateTenantRequest = {
@@ -1714,7 +1714,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTenantResourceAssociation")
         )
         input_: capo_sesv2.types.create_tenant_resource_association_request.CreateTenantResourceAssociationRequest = {
@@ -1763,7 +1763,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSet")
         )
         input_: capo_sesv2.types.delete_configuration_set_request.DeleteConfigurationSetRequest = {
@@ -1812,7 +1812,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationSetEventDestination")
         )
         input_: capo_sesv2.types.delete_configuration_set_event_destination_request.DeleteConfigurationSetEventDestinationRequest = {
@@ -1862,7 +1862,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContact")
         )
         input_: capo_sesv2.types.delete_contact_request.DeleteContactRequest = {
@@ -1911,7 +1911,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContactList")
         )
         input_: capo_sesv2.types.delete_contact_list_request.DeleteContactListRequest = {
@@ -1958,7 +1958,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomVerificationEmailTemplate")
         )
         input_: capo_sesv2.types.delete_custom_verification_email_template_request.DeleteCustomVerificationEmailTemplateRequest = {
@@ -2006,7 +2006,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDedicatedIpPool")
         )
         input_: capo_sesv2.types.delete_dedicated_ip_pool_request.DeleteDedicatedIpPoolRequest = {
@@ -2054,7 +2054,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailIdentity")
         )
         input_: capo_sesv2.types.delete_email_identity_request.DeleteEmailIdentityRequest = {
@@ -2103,7 +2103,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailIdentityPolicy")
         )
         input_: capo_sesv2.types.delete_email_identity_policy_request.DeleteEmailIdentityPolicyRequest = {
@@ -2151,7 +2151,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailTemplate")
         )
         input_: capo_sesv2.types.delete_email_template_request.DeleteEmailTemplateRequest = {
@@ -2199,7 +2199,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMultiRegionEndpoint")
         )
         input_: capo_sesv2.types.delete_multi_region_endpoint_request.DeleteMultiRegionEndpointRequest = {
@@ -2248,7 +2248,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSuppressedDestination")
         )
         input_: capo_sesv2.types.delete_suppressed_destination_request.DeleteSuppressedDestinationRequest = {
@@ -2297,7 +2297,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTenant")
         )
         input_: capo_sesv2.types.delete_tenant_request.DeleteTenantRequest = {
@@ -2346,7 +2346,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTenantResourceAssociation")
         )
         input_: capo_sesv2.types.delete_tenant_resource_association_request.DeleteTenantResourceAssociationRequest = {
@@ -2396,7 +2396,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEmailIdentityCertificate")
         )
         input_: capo_sesv2.types.disassociate_email_identity_certificate_request.DisassociateEmailIdentityCertificateRequest = {
@@ -2443,9 +2443,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.get_account_response
 
-            return capo_sesv2.types.get_account_response.redact_sensitive(output)
+            return capo_sesv2.types.get_account_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccount", redact_output=_redact_output),
         )
@@ -2491,7 +2491,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlacklistReports")
         )
         input_: capo_sesv2.types.get_blacklist_reports_request.GetBlacklistReportsRequest = {
@@ -2538,7 +2538,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationSet")
         )
         input_: capo_sesv2.types.get_configuration_set_request.GetConfigurationSetRequest = {
@@ -2585,7 +2585,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationSetEventDestinations")
         )
         input_: capo_sesv2.types.get_configuration_set_event_destinations_request.GetConfigurationSetEventDestinationsRequest = {
@@ -2639,9 +2639,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.get_contact_response
 
-            return capo_sesv2.types.get_contact_response.redact_sensitive(output)
+            return capo_sesv2.types.get_contact_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetContact", redact_output=_redact_output),
         )
@@ -2690,7 +2690,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContactList")
         )
         input_: capo_sesv2.types.get_contact_list_request.GetContactListRequest = {
@@ -2737,7 +2737,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomVerificationEmailTemplate")
         )
         input_: capo_sesv2.types.get_custom_verification_email_template_request.GetCustomVerificationEmailTemplateRequest = {
@@ -2784,7 +2784,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDedicatedIp")
         )
         input_: capo_sesv2.types.get_dedicated_ip_request.GetDedicatedIpRequest = {
@@ -2831,7 +2831,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDedicatedIpPool")
         )
         input_: capo_sesv2.types.get_dedicated_ip_pool_request.GetDedicatedIpPoolRequest = {
@@ -2882,7 +2882,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDedicatedIps")
         )
         input_: capo_sesv2.types.get_dedicated_ips_request.GetDedicatedIpsRequest = {}
@@ -2951,7 +2951,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliverabilityDashboardOptions")
         )
         input_: capo_sesv2.types.get_deliverability_dashboard_options_request.GetDeliverabilityDashboardOptionsRequest = {}
@@ -2996,7 +2996,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliverabilityTestReport")
         )
         input_: capo_sesv2.types.get_deliverability_test_report_request.GetDeliverabilityTestReportRequest = {
@@ -3043,7 +3043,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainDeliverabilityCampaign")
         )
         input_: capo_sesv2.types.get_domain_deliverability_campaign_request.GetDomainDeliverabilityCampaignRequest = {
@@ -3094,7 +3094,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainStatisticsReport")
         )
         input_: capo_sesv2.types.get_domain_statistics_report_request.GetDomainStatisticsReportRequest = {
@@ -3148,7 +3148,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailAddressInsights")
         )
         input_: capo_sesv2.types.get_email_address_insights_request.GetEmailAddressInsightsRequest = {
@@ -3195,7 +3195,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailIdentity")
         )
         input_: capo_sesv2.types.get_email_identity_request.GetEmailIdentityRequest = {
@@ -3242,7 +3242,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailIdentityPolicies")
         )
         input_: capo_sesv2.types.get_email_identity_policies_request.GetEmailIdentityPoliciesRequest = {
@@ -3289,7 +3289,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailTemplate")
         )
         input_: capo_sesv2.types.get_email_template_request.GetEmailTemplateRequest = {
@@ -3341,9 +3341,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.get_export_job_response
 
-            return capo_sesv2.types.get_export_job_response.redact_sensitive(output)
+            return capo_sesv2.types.get_export_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetExportJob", redact_output=_redact_output),
         )
@@ -3386,7 +3386,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHealth")
         )
         input_: capo_sesv2.types.get_health_request.GetHealthRequest = {}
@@ -3431,7 +3431,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportJob")
         )
         input_: capo_sesv2.types.get_import_job_request.GetImportJobRequest = {
@@ -3483,11 +3483,11 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.get_message_insights_response
 
-            return capo_sesv2.types.get_message_insights_response.redact_sensitive(
+            return capo_sesv2.types.get_message_insights_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMessageInsights", redact_output=_redact_output),
         )
@@ -3535,7 +3535,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMultiRegionEndpoint")
         )
         input_: capo_sesv2.types.get_multi_region_endpoint_request.GetMultiRegionEndpointRequest = {
@@ -3583,7 +3583,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendation")
         )
         input_: capo_sesv2.types.get_recommendation_request.GetRecommendationRequest = {
@@ -3632,7 +3632,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReputationEntity")
         )
         input_: capo_sesv2.types.get_reputation_entity_request.GetReputationEntityRequest = {
@@ -3682,7 +3682,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSuppressedDestination")
         )
         input_: capo_sesv2.types.get_suppressed_destination_request.GetSuppressedDestinationRequest = {
@@ -3731,7 +3731,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTenant")
         )
         input_: capo_sesv2.types.get_tenant_request.GetTenantRequest = {
@@ -3783,7 +3783,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationSets")
         )
         input_: capo_sesv2.types.list_configuration_sets_request.ListConfigurationSetsRequest = {}
@@ -3859,7 +3859,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContactLists")
         )
         input_: capo_sesv2.types.list_contact_lists_request.ListContactListsRequest = {}
@@ -3945,16 +3945,16 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.list_contacts_request
 
-            return capo_sesv2.types.list_contacts_request.redact_sensitive(input_)
+            return capo_sesv2.types.list_contacts_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_sesv2.types.list_contacts_response.ListContactsResponse",
         ) -> dict[str, Any]:
             import capo_sesv2.types.list_contacts_response
 
-            return capo_sesv2.types.list_contacts_response.redact_sensitive(output)
+            return capo_sesv2.types.list_contacts_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListContacts", redact_input=_redact_input, redact_output=_redact_output
@@ -4043,7 +4043,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomVerificationEmailTemplates")
         )
         input_: capo_sesv2.types.list_custom_verification_email_templates_request.ListCustomVerificationEmailTemplatesRequest = {}
@@ -4115,7 +4115,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDedicatedIpPools")
         )
         input_: capo_sesv2.types.list_dedicated_ip_pools_request.ListDedicatedIpPoolsRequest = {}
@@ -4186,7 +4186,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeliverabilityTestReports")
         )
         input_: capo_sesv2.types.list_deliverability_test_reports_request.ListDeliverabilityTestReportsRequest = {}
@@ -4263,7 +4263,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainDeliverabilityCampaigns")
         )
         input_: capo_sesv2.types.list_domain_deliverability_campaigns_request.ListDomainDeliverabilityCampaignsRequest = {
@@ -4345,7 +4345,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEmailIdentities")
         )
         input_: capo_sesv2.types.list_email_identities_request.ListEmailIdentitiesRequest = {}
@@ -4422,7 +4422,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEmailIdentityCertificates")
         )
         input_: capo_sesv2.types.list_email_identity_certificates_request.ListEmailIdentityCertificatesRequest = {
@@ -4498,7 +4498,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEmailTemplates")
         )
         input_: capo_sesv2.types.list_email_templates_request.ListEmailTemplatesRequest = {}
@@ -4574,7 +4574,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExportJobs")
         )
         input_: capo_sesv2.types.list_export_jobs_request.ListExportJobsRequest = {}
@@ -4658,7 +4658,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportJobs")
         )
         input_: capo_sesv2.types.list_import_jobs_request.ListImportJobsRequest = {}
@@ -4734,7 +4734,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultiRegionEndpoints")
         )
         input_: capo_sesv2.types.list_multi_region_endpoints_request.ListMultiRegionEndpointsRequest = {}
@@ -4822,12 +4822,12 @@ class SESv2Client:
             import capo_sesv2.types.list_recommendation_events_response
 
             return (
-                capo_sesv2.types.list_recommendation_events_response.redact_sensitive(
+                capo_sesv2.types.list_recommendation_events_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRecommendationEvents", redact_output=_redact_output),
         )
@@ -4919,7 +4919,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_sesv2.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -4999,7 +4999,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReputationEntities")
         )
         input_: capo_sesv2.types.list_reputation_entities_request.ListReputationEntitiesRequest = {}
@@ -5080,7 +5080,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTenants")
         )
         input_: capo_sesv2.types.list_resource_tenants_request.ListResourceTenantsRequest = {
@@ -5168,7 +5168,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSuppressedDestinations")
         )
         input_: capo_sesv2.types.list_suppressed_destinations_request.ListSuppressedDestinationsRequest = {}
@@ -5255,7 +5255,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_sesv2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5310,7 +5310,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTenantResources")
         )
         input_: capo_sesv2.types.list_tenant_resources_request.ListTenantResourcesRequest = {
@@ -5396,7 +5396,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTenants")
         )
         input_: capo_sesv2.types.list_tenants_request.ListTenantsRequest = {}
@@ -5472,7 +5472,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountDedicatedIpWarmupAttributes")
         )
         input_: capo_sesv2.types.put_account_dedicated_ip_warmup_attributes_request.PutAccountDedicatedIpWarmupAttributesRequest = {}
@@ -5518,7 +5518,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountDeliveryAttributes")
         )
         input_: capo_sesv2.types.put_account_delivery_attributes_request.PutAccountDeliveryAttributesRequest = {
@@ -5588,9 +5588,11 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.put_account_details_request
 
-            return capo_sesv2.types.put_account_details_request.redact_sensitive(input_)
+            return capo_sesv2.types.put_account_details_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutAccountDetails", redact_input=_redact_input),
         )
@@ -5649,7 +5651,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountPricingAttributes")
         )
         input_: capo_sesv2.types.put_account_pricing_attributes_request.PutAccountPricingAttributesRequest = {
@@ -5695,7 +5697,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSendingAttributes")
         )
         input_: capo_sesv2.types.put_account_sending_attributes_request.PutAccountSendingAttributesRequest = {}
@@ -5747,7 +5749,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSuppressionAttributes")
         )
         input_: capo_sesv2.types.put_account_suppression_attributes_request.PutAccountSuppressionAttributesRequest = {}
@@ -5795,7 +5797,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountVdmAttributes")
         )
         input_: capo_sesv2.types.put_account_vdm_attributes_request.PutAccountVdmAttributesRequest = {
@@ -5850,7 +5852,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetArchivingOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_archiving_options_request.PutConfigurationSetArchivingOptionsRequest = {
@@ -5913,7 +5915,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetDeliveryOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_delivery_options_request.PutConfigurationSetDeliveryOptionsRequest = {
@@ -5970,7 +5972,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetReputationOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_reputation_options_request.PutConfigurationSetReputationOptionsRequest = {
@@ -6021,7 +6023,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetSendingOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_sending_options_request.PutConfigurationSetSendingOptionsRequest = {
@@ -6082,7 +6084,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetSuppressionOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_suppression_options_request.PutConfigurationSetSuppressionOptionsRequest = {
@@ -6140,7 +6142,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetTrackingOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_tracking_options_request.PutConfigurationSetTrackingOptionsRequest = {
@@ -6193,7 +6195,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationSetVdmOptions")
         )
         input_: capo_sesv2.types.put_configuration_set_vdm_options_request.PutConfigurationSetVdmOptionsRequest = {
@@ -6244,7 +6246,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDedicatedIpInPool")
         )
         input_: capo_sesv2.types.put_dedicated_ip_in_pool_request.PutDedicatedIpInPoolRequest = {
@@ -6301,7 +6303,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDedicatedIpPoolScalingAttributes")
         )
         input_: capo_sesv2.types.put_dedicated_ip_pool_scaling_attributes_request.PutDedicatedIpPoolScalingAttributesRequest = {
@@ -6351,7 +6353,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDedicatedIpWarmupAttributes")
         )
         input_: capo_sesv2.types.put_dedicated_ip_warmup_attributes_request.PutDedicatedIpWarmupAttributesRequest = {
@@ -6405,7 +6407,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliverabilityDashboardOption")
         )
         input_: capo_sesv2.types.put_deliverability_dashboard_option_request.PutDeliverabilityDashboardOptionRequest = {
@@ -6458,7 +6460,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutEmailIdentityConfigurationSetAttributes"),
         )
@@ -6510,7 +6512,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityDkimAttributes")
         )
         input_: capo_sesv2.types.put_email_identity_dkim_attributes_request.PutEmailIdentityDkimAttributesRequest = {
@@ -6570,11 +6572,11 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.put_email_identity_dkim_signing_attributes_request
 
-            return capo_sesv2.types.put_email_identity_dkim_signing_attributes_request.redact_sensitive(
+            return capo_sesv2.types.put_email_identity_dkim_signing_attributes_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutEmailIdentityDkimSigningAttributes", redact_input=_redact_input
@@ -6629,7 +6631,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityFeedbackAttributes")
         )
         input_: capo_sesv2.types.put_email_identity_feedback_attributes_request.PutEmailIdentityFeedbackAttributesRequest = {
@@ -6686,7 +6688,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEmailIdentityMailFromAttributes")
         )
         input_: capo_sesv2.types.put_email_identity_mail_from_attributes_request.PutEmailIdentityMailFromAttributesRequest = {
@@ -6741,7 +6743,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSuppressedDestination")
         )
         input_: capo_sesv2.types.put_suppressed_destination_request.PutSuppressedDestinationRequest = {
@@ -6799,7 +6801,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTenantSuppressionAttributes")
         )
         input_: capo_sesv2.types.put_tenant_suppression_attributes_request.PutTenantSuppressionAttributesRequest = {
@@ -6893,7 +6895,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendBulkEmail")
         )
         input_: capo_sesv2.types.send_bulk_email_request.SendBulkEmailRequest = {
@@ -6975,7 +6977,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendCustomVerificationEmail")
         )
         input_: capo_sesv2.types.send_custom_verification_email_request.SendCustomVerificationEmailRequest = {
@@ -7070,7 +7072,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEmail")
         )
         input_: capo_sesv2.types.send_email_request.SendEmailRequest = {
@@ -7148,7 +7150,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_sesv2.types.tag_resource_request.TagResourceRequest = {
@@ -7198,7 +7200,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestRenderEmailTemplate")
         )
         input_: capo_sesv2.types.test_render_email_template_request.TestRenderEmailTemplateRequest = {
@@ -7249,7 +7251,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_sesv2.types.untag_resource_request.UntagResourceRequest = {
@@ -7309,7 +7311,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSet")
         )
         input_: capo_sesv2.types.update_configuration_set_request.UpdateConfigurationSetRequest = {
@@ -7366,7 +7368,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationSetEventDestination")
         )
         input_: capo_sesv2.types.update_configuration_set_event_destination_request.UpdateConfigurationSetEventDestinationRequest = {
@@ -7439,9 +7441,9 @@ class SESv2Client:
         ) -> dict[str, Any]:
             import capo_sesv2.types.update_contact_request
 
-            return capo_sesv2.types.update_contact_request.redact_sensitive(input_)
+            return capo_sesv2.types.update_contact_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateContact", redact_input=_redact_input),
         )
@@ -7507,7 +7509,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContactList")
         )
         input_: capo_sesv2.types.update_contact_list_request.UpdateContactListRequest = {
@@ -7570,7 +7572,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomVerificationEmailTemplate")
         )
         input_: capo_sesv2.types.update_custom_verification_email_template_request.UpdateCustomVerificationEmailTemplateRequest = {
@@ -7626,7 +7628,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEmailIdentityPolicy")
         )
         input_: capo_sesv2.types.update_email_identity_policy_request.UpdateEmailIdentityPolicyRequest = {
@@ -7677,7 +7679,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEmailTemplate")
         )
         input_: capo_sesv2.types.update_email_template_request.UpdateEmailTemplateRequest = {
@@ -7731,7 +7733,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecommendation")
         )
         input_: capo_sesv2.types.update_recommendation_request.UpdateRecommendationRequest = {
@@ -7784,7 +7786,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateReputationEntityCustomerManagedStatus"),
         )
@@ -7838,7 +7840,7 @@ class SESv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReputationEntityPolicy")
         )
         input_: capo_sesv2.types.update_reputation_entity_policy_request.UpdateReputationEntityPolicyRequest = {

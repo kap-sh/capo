@@ -17,7 +17,7 @@ class MessageTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTag) -> dict:
+def _serialize_json(value: MessageTag) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]

@@ -26,7 +26,7 @@ class TopicInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicInfo:
+def _deserialize_json(data: dict) -> TopicInfo:
     out: TopicInfo = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:
         out["topic_arn"] = data["topicArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> TopicInfo:
     if data.get("replicaIds") is not None:
         import capo_kafka.types.__list_of__integer
 
-        out["replica_ids"] = capo_kafka.types.__list_of__integer.deserialize_json(
+        out["replica_ids"] = capo_kafka.types.__list_of__integer._deserialize_json(
             data["replicaIds"]
         )
     return out

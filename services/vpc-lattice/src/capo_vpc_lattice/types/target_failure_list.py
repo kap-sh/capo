@@ -11,12 +11,12 @@ TargetFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetFailureList:
+def _deserialize_json(data: list) -> TargetFailureList:
     import capo_vpc_lattice.types.target_failure
 
     out: TargetFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.target_failure.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.target_failure._deserialize_json(item))
     return out

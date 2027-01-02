@@ -28,16 +28,16 @@ class QueryGraphInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGraphInput) -> dict:
+def _serialize_json(value: QueryGraphInput) -> dict:
     out: dict = {}
     import capo_datazone.types.match_clauses
 
-    out["match"] = capo_datazone.types.match_clauses.serialize_json(value["match"])
+    out["match"] = capo_datazone.types.match_clauses._serialize_json(value["match"])
     if "additional_attributes" in value:
         import capo_datazone.types.additional_attributes
 
         out["additionalAttributes"] = (
-            capo_datazone.types.additional_attributes.serialize_json(
+            capo_datazone.types.additional_attributes._serialize_json(
                 value["additional_attributes"]
             )
         )

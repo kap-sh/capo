@@ -13,5 +13,5 @@ DevOpsAgentInvestigationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DevOpsAgentInvestigationStatus:
+def _deserialize_json(data: str) -> DevOpsAgentInvestigationStatus:
     return cast(DevOpsAgentInvestigationStatus, data)

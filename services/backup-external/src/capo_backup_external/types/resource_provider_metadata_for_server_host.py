@@ -13,7 +13,7 @@ class ResourceProviderMetadataForServerHost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderMetadataForServerHost:
+def _deserialize_json(data: dict) -> ResourceProviderMetadataForServerHost:
     out: ResourceProviderMetadataForServerHost = {}  # type: ignore[typeddict-item]
     if data.get("LogicalSizeInBytes") is not None:
         out["logical_size_in_bytes"] = data["LogicalSizeInBytes"]

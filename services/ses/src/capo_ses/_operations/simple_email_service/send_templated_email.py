@@ -42,27 +42,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AccountSendingPausedException":
-            raise capo_ses.errors.account_sending_paused_exception.AccountSendingPausedException.from_query(
+            raise capo_ses.errors.account_sending_paused_exception.AccountSendingPausedException._from_query(
                 error_el, message, response=response
             )
         case "ConfigurationSetDoesNotExist":
-            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException.from_query(
+            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "ConfigurationSetSendingPausedException":
-            raise capo_ses.errors.configuration_set_sending_paused_exception.ConfigurationSetSendingPausedException.from_query(
+            raise capo_ses.errors.configuration_set_sending_paused_exception.ConfigurationSetSendingPausedException._from_query(
                 error_el, message, response=response
             )
         case "MailFromDomainNotVerifiedException":
-            raise capo_ses.errors.mail_from_domain_not_verified_exception.MailFromDomainNotVerifiedException.from_query(
+            raise capo_ses.errors.mail_from_domain_not_verified_exception.MailFromDomainNotVerifiedException._from_query(
                 error_el, message, response=response
             )
         case "MessageRejected":
-            raise capo_ses.errors.message_rejected.MessageRejected.from_query(
+            raise capo_ses.errors.message_rejected.MessageRejected._from_query(
                 error_el, message, response=response
             )
         case "TemplateDoesNotExist":
-            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("SendTemplatedEmailResult")
     out: capo_ses.types.send_templated_email_response.SendTemplatedEmailResponse = (
-        capo_ses.types.send_templated_email_response.deserialize_query(
+        capo_ses.types.send_templated_email_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -88,7 +88,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("SendTemplatedEmailResult")
     out: capo_ses.types.send_templated_email_response.SendTemplatedEmailResponse = (
-        capo_ses.types.send_templated_email_response.deserialize_query(
+        capo_ses.types.send_templated_email_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -141,7 +141,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SendTemplatedEmail"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.send_templated_email_request.serialize_query(input_, pairs, "")
+    capo_ses.types.send_templated_email_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

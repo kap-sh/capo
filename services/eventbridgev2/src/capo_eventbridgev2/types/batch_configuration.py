@@ -20,7 +20,7 @@ class BatchConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchConfiguration) -> dict:
+def _serialize_cbor(value: BatchConfiguration) -> dict:
     out: dict = {}
     if "max_batch_size" in value:
         out["MaxBatchSize"] = value["max_batch_size"]
@@ -29,7 +29,7 @@ def serialize_cbor(value: BatchConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BatchConfiguration:
+def _deserialize_cbor(data: dict) -> BatchConfiguration:
     out: BatchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxBatchSize") is not None:
         out["max_batch_size"] = data["MaxBatchSize"]

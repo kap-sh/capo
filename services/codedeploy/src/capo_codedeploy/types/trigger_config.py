@@ -24,7 +24,7 @@ class TriggerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TriggerConfig) -> dict:
+def _serialize_aws_json_1_1(value: TriggerConfig) -> dict:
     out: dict = {}
     if "trigger_name" in value:
         out["triggerName"] = value["trigger_name"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: TriggerConfig) -> dict:
         import capo_codedeploy.types.trigger_event_type_list
 
         out["triggerEvents"] = (
-            capo_codedeploy.types.trigger_event_type_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.trigger_event_type_list._serialize_aws_json_1_1(
                 value["trigger_events"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TriggerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TriggerConfig:
     out: TriggerConfig = {}  # type: ignore[typeddict-item]
     if data.get("triggerName") is not None:
         out["trigger_name"] = data["triggerName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> TriggerConfig:
         import capo_codedeploy.types.trigger_event_type_list
 
         out["trigger_events"] = (
-            capo_codedeploy.types.trigger_event_type_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.trigger_event_type_list._deserialize_aws_json_1_1(
                 data["triggerEvents"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> TriggerConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TriggerConfig) -> dict:
+def _serialize_cbor(value: TriggerConfig) -> dict:
     out: dict = {}
     if "trigger_name" in value:
         out["triggerName"] = value["trigger_name"]
@@ -69,14 +69,14 @@ def serialize_cbor(value: TriggerConfig) -> dict:
         import capo_codedeploy.types.trigger_event_type_list
 
         out["triggerEvents"] = (
-            capo_codedeploy.types.trigger_event_type_list.serialize_cbor(
+            capo_codedeploy.types.trigger_event_type_list._serialize_cbor(
                 value["trigger_events"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TriggerConfig:
+def _deserialize_cbor(data: dict) -> TriggerConfig:
     out: TriggerConfig = {}  # type: ignore[typeddict-item]
     if data.get("triggerName") is not None:
         out["trigger_name"] = data["triggerName"]
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> TriggerConfig:
         import capo_codedeploy.types.trigger_event_type_list
 
         out["trigger_events"] = (
-            capo_codedeploy.types.trigger_event_type_list.deserialize_cbor(
+            capo_codedeploy.types.trigger_event_type_list._deserialize_cbor(
                 data["triggerEvents"]
             )
         )

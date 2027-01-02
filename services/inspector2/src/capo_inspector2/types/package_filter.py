@@ -46,61 +46,61 @@ class PackageFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageFilter) -> dict:
+def _serialize_json(value: PackageFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_inspector2.types.string_filter
 
-        out["name"] = capo_inspector2.types.string_filter.serialize_json(value["name"])
+        out["name"] = capo_inspector2.types.string_filter._serialize_json(value["name"])
     if "version" in value:
         import capo_inspector2.types.string_filter
 
-        out["version"] = capo_inspector2.types.string_filter.serialize_json(
+        out["version"] = capo_inspector2.types.string_filter._serialize_json(
             value["version"]
         )
     if "epoch" in value:
         import capo_inspector2.types.number_filter
 
-        out["epoch"] = capo_inspector2.types.number_filter.serialize_json(
+        out["epoch"] = capo_inspector2.types.number_filter._serialize_json(
             value["epoch"]
         )
     if "release" in value:
         import capo_inspector2.types.string_filter
 
-        out["release"] = capo_inspector2.types.string_filter.serialize_json(
+        out["release"] = capo_inspector2.types.string_filter._serialize_json(
             value["release"]
         )
     if "architecture" in value:
         import capo_inspector2.types.string_filter
 
-        out["architecture"] = capo_inspector2.types.string_filter.serialize_json(
+        out["architecture"] = capo_inspector2.types.string_filter._serialize_json(
             value["architecture"]
         )
     if "source_layer_hash" in value:
         import capo_inspector2.types.string_filter
 
-        out["sourceLayerHash"] = capo_inspector2.types.string_filter.serialize_json(
+        out["sourceLayerHash"] = capo_inspector2.types.string_filter._serialize_json(
             value["source_layer_hash"]
         )
     if "source_lambda_layer_arn" in value:
         import capo_inspector2.types.string_filter
 
         out["sourceLambdaLayerArn"] = (
-            capo_inspector2.types.string_filter.serialize_json(
+            capo_inspector2.types.string_filter._serialize_json(
                 value["source_lambda_layer_arn"]
             )
         )
     if "file_path" in value:
         import capo_inspector2.types.string_filter
 
-        out["filePath"] = capo_inspector2.types.string_filter.serialize_json(
+        out["filePath"] = capo_inspector2.types.string_filter._serialize_json(
             value["file_path"]
         )
     if "runtime_reachability" in value:
         import capo_inspector2.types.runtime_reachability_filter
 
         out["runtimeReachability"] = (
-            capo_inspector2.types.runtime_reachability_filter.serialize_json(
+            capo_inspector2.types.runtime_reachability_filter._serialize_json(
                 value["runtime_reachability"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: PackageFilter) -> dict:
         import capo_inspector2.types.runtime_reachability_reason_filter
 
         out["runtimeReachabilityReason"] = (
-            capo_inspector2.types.runtime_reachability_reason_filter.serialize_json(
+            capo_inspector2.types.runtime_reachability_reason_filter._serialize_json(
                 value["runtime_reachability_reason"]
             )
         )
@@ -116,68 +116,72 @@ def serialize_json(value: PackageFilter) -> dict:
         import capo_inspector2.types.purl_qualifier_filter
 
         out["purlQualifier"] = (
-            capo_inspector2.types.purl_qualifier_filter.serialize_json(
+            capo_inspector2.types.purl_qualifier_filter._serialize_json(
                 value["purl_qualifier"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PackageFilter:
+def _deserialize_json(data: dict) -> PackageFilter:
     out: PackageFilter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_inspector2.types.string_filter
 
-        out["name"] = capo_inspector2.types.string_filter.deserialize_json(data["name"])
+        out["name"] = capo_inspector2.types.string_filter._deserialize_json(
+            data["name"]
+        )
     if data.get("version") is not None:
         import capo_inspector2.types.string_filter
 
-        out["version"] = capo_inspector2.types.string_filter.deserialize_json(
+        out["version"] = capo_inspector2.types.string_filter._deserialize_json(
             data["version"]
         )
     if data.get("epoch") is not None:
         import capo_inspector2.types.number_filter
 
-        out["epoch"] = capo_inspector2.types.number_filter.deserialize_json(
+        out["epoch"] = capo_inspector2.types.number_filter._deserialize_json(
             data["epoch"]
         )
     if data.get("release") is not None:
         import capo_inspector2.types.string_filter
 
-        out["release"] = capo_inspector2.types.string_filter.deserialize_json(
+        out["release"] = capo_inspector2.types.string_filter._deserialize_json(
             data["release"]
         )
     if data.get("architecture") is not None:
         import capo_inspector2.types.string_filter
 
-        out["architecture"] = capo_inspector2.types.string_filter.deserialize_json(
+        out["architecture"] = capo_inspector2.types.string_filter._deserialize_json(
             data["architecture"]
         )
     if data.get("sourceLayerHash") is not None:
         import capo_inspector2.types.string_filter
 
-        out["source_layer_hash"] = capo_inspector2.types.string_filter.deserialize_json(
-            data["sourceLayerHash"]
+        out["source_layer_hash"] = (
+            capo_inspector2.types.string_filter._deserialize_json(
+                data["sourceLayerHash"]
+            )
         )
     if data.get("sourceLambdaLayerArn") is not None:
         import capo_inspector2.types.string_filter
 
         out["source_lambda_layer_arn"] = (
-            capo_inspector2.types.string_filter.deserialize_json(
+            capo_inspector2.types.string_filter._deserialize_json(
                 data["sourceLambdaLayerArn"]
             )
         )
     if data.get("filePath") is not None:
         import capo_inspector2.types.string_filter
 
-        out["file_path"] = capo_inspector2.types.string_filter.deserialize_json(
+        out["file_path"] = capo_inspector2.types.string_filter._deserialize_json(
             data["filePath"]
         )
     if data.get("runtimeReachability") is not None:
         import capo_inspector2.types.runtime_reachability_filter
 
         out["runtime_reachability"] = (
-            capo_inspector2.types.runtime_reachability_filter.deserialize_json(
+            capo_inspector2.types.runtime_reachability_filter._deserialize_json(
                 data["runtimeReachability"]
             )
         )
@@ -185,7 +189,7 @@ def deserialize_json(data: dict) -> PackageFilter:
         import capo_inspector2.types.runtime_reachability_reason_filter
 
         out["runtime_reachability_reason"] = (
-            capo_inspector2.types.runtime_reachability_reason_filter.deserialize_json(
+            capo_inspector2.types.runtime_reachability_reason_filter._deserialize_json(
                 data["runtimeReachabilityReason"]
             )
         )
@@ -193,7 +197,7 @@ def deserialize_json(data: dict) -> PackageFilter:
         import capo_inspector2.types.purl_qualifier_filter
 
         out["purl_qualifier"] = (
-            capo_inspector2.types.purl_qualifier_filter.deserialize_json(
+            capo_inspector2.types.purl_qualifier_filter._deserialize_json(
                 data["purlQualifier"]
             )
         )

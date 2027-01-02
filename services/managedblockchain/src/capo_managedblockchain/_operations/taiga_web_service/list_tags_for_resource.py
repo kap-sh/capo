@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceErrorException":
-            raise capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException.from_json(
+            raise capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_managedblockchain.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_managedblockchain.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_managedblockchain.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_managedblockchain.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ResourceNotReadyException":
-            raise capo_managedblockchain.errors.resource_not_ready_exception.ResourceNotReadyException.from_json(
+            raise capo_managedblockchain.errors.resource_not_ready_exception.ResourceNotReadyException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse:
-    out: capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_managedblockchain.types.list_tags_for_resource_response.deserialize_json(
+    out: capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_managedblockchain.types.list_tags_for_resource_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse:
-    out: capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_managedblockchain.types.list_tags_for_resource_response.deserialize_json(
+    out: capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse = capo_managedblockchain.types.list_tags_for_resource_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

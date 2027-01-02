@@ -18,13 +18,13 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsResponse:
+def _deserialize_json(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationSummaries") is not None:
         import capo_opensearch.types.application_summaries
 
         out["application_summaries"] = (
-            capo_opensearch.types.application_summaries.deserialize_json(
+            capo_opensearch.types.application_summaries._deserialize_json(
                 data["ApplicationSummaries"]
             )
         )

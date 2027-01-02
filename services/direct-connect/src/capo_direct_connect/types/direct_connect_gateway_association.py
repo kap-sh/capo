@@ -65,7 +65,7 @@ class DirectConnectGatewayAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
     out: DirectConnectGatewayAssociation = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.direct_connect_gateway_association_state
 
         out["association_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_association_state._deserialize_aws_json_1_1(
                 data["associationState"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.associated_gateway
 
         out["associated_gateway"] = (
-            capo_direct_connect.types.associated_gateway.deserialize_aws_json_1_1(
+            capo_direct_connect.types.associated_gateway._deserialize_aws_json_1_1(
                 data["associatedGateway"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["allowed_prefixes_to_direct_connect_gateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._deserialize_aws_json_1_1(
                 data["allowedPrefixesToDirectConnectGateway"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.associated_core_network
 
         out["associated_core_network"] = (
-            capo_direct_connect.types.associated_core_network.deserialize_aws_json_1_1(
+            capo_direct_connect.types.associated_core_network._deserialize_aws_json_1_1(
                 data["associatedCoreNetwork"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
+def _deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
     out: DirectConnectGatewayAssociation = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
         out["direct_connect_gateway_id"] = data["directConnectGatewayId"]
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.direct_connect_gateway_association_state
 
         out["association_state"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_state.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_association_state._deserialize_cbor(
                 data["associationState"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.associated_gateway
 
         out["associated_gateway"] = (
-            capo_direct_connect.types.associated_gateway.deserialize_cbor(
+            capo_direct_connect.types.associated_gateway._deserialize_cbor(
                 data["associatedGateway"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["allowed_prefixes_to_direct_connect_gateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.deserialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._deserialize_cbor(
                 data["allowedPrefixesToDirectConnectGateway"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> DirectConnectGatewayAssociation:
         import capo_direct_connect.types.associated_core_network
 
         out["associated_core_network"] = (
-            capo_direct_connect.types.associated_core_network.deserialize_cbor(
+            capo_direct_connect.types.associated_core_network._deserialize_cbor(
                 data["associatedCoreNetwork"]
             )
         )

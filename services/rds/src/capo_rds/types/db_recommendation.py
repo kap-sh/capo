@@ -60,7 +60,7 @@ class DBRecommendation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBRecommendation:
+def _deserialize_query(el: Element) -> DBRecommendation:
     out: DBRecommendation = {}  # type: ignore[typeddict-item]
     child_recommendation_id = el.find("RecommendationId")
     if child_recommendation_id is not None:
@@ -81,14 +81,14 @@ def deserialize_query(el: Element) -> DBRecommendation:
     if child_created_time is not None:
         import capo_rds.types.t_stamp
 
-        out["created_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["created_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_created_time
         )
     child_updated_time = el.find("UpdatedTime")
     if child_updated_time is not None:
         import capo_rds.types.t_stamp
 
-        out["updated_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["updated_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_updated_time
         )
     child_detection = el.find("Detection")
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> DBRecommendation:
         import capo_rds.types.recommended_action_list
 
         out["recommended_actions"] = (
-            capo_rds.types.recommended_action_list.deserialize_query(
+            capo_rds.types.recommended_action_list._deserialize_query(
                 child_recommended_actions
             )
         )
@@ -134,12 +134,12 @@ def deserialize_query(el: Element) -> DBRecommendation:
     if child_links is not None:
         import capo_rds.types.doc_link_list
 
-        out["links"] = capo_rds.types.doc_link_list.deserialize_query(child_links)
+        out["links"] = capo_rds.types.doc_link_list._deserialize_query(child_links)
     child_issue_details = el.find("IssueDetails")
     if child_issue_details is not None:
         import capo_rds.types.issue_details
 
-        out["issue_details"] = capo_rds.types.issue_details.deserialize_query(
+        out["issue_details"] = capo_rds.types.issue_details._deserialize_query(
             child_issue_details
         )
     return out

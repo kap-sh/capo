@@ -44,7 +44,7 @@ class AuthenticationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
+def _deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
     out: AuthenticationResult = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationResultId") is not None:
         out["authentication_result_id"] = data["AuthenticationResultId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
         import capo_voice_id.types.timestamp
 
         out["audio_aggregation_started_at"] = (
-            capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+            capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
                 data["AudioAggregationStartedAt"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
         import capo_voice_id.types.timestamp
 
         out["audio_aggregation_ended_at"] = (
-            capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+            capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
                 data["AudioAggregationEndedAt"]
             )
         )
@@ -76,14 +76,14 @@ def deserialize_aws_json_1_0(data: dict) -> AuthenticationResult:
         import capo_voice_id.types.authentication_configuration
 
         out["configuration"] = (
-            capo_voice_id.types.authentication_configuration.deserialize_aws_json_1_0(
+            capo_voice_id.types.authentication_configuration._deserialize_aws_json_1_0(
                 data["Configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationResult) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_speaker_id" in value:
         out["customer_speaker_id"] = "*** Sensitive Data Redacted ***"

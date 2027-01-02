@@ -11,19 +11,19 @@ privateKeyList: TypeAlias = list["capo_iam.types.saml_private_key.SAMLPrivateKey
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> privateKeyList:
+def _deserialize_query(el: Element) -> privateKeyList:
     import capo_iam.types.saml_private_key
 
     out: privateKeyList = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.saml_private_key.deserialize_query(child))
+        out.append(capo_iam.types.saml_private_key._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> privateKeyList:
+def _deserialize_query_flat(parent: Element, tag: str) -> privateKeyList:
     import capo_iam.types.saml_private_key
 
     out: privateKeyList = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.saml_private_key.deserialize_query(child))
+        out.append(capo_iam.types.saml_private_key._deserialize_query(child))
     return out

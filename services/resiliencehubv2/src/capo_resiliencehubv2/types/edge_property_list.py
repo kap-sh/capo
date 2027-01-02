@@ -11,7 +11,7 @@ EdgePropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EdgePropertyList:
+def _deserialize_json(data: list) -> EdgePropertyList:
     import capo_resiliencehubv2.types.edge_property_summary
 
     out: EdgePropertyList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EdgePropertyList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.edge_property_summary.deserialize_json(item)
+            capo_resiliencehubv2.types.edge_property_summary._deserialize_json(item)
         )
     return out

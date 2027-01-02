@@ -11,7 +11,7 @@ LogPatternList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LogPatternList:
+def _deserialize_aws_json_1_1(data: list) -> LogPatternList:
     import capo_application_insights.types.log_pattern
 
     out: LogPatternList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> LogPatternList:
         if item is None:
             continue
         out.append(
-            capo_application_insights.types.log_pattern.deserialize_aws_json_1_1(item)
+            capo_application_insights.types.log_pattern._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LogPatternList:
+def _deserialize_cbor(data: list) -> LogPatternList:
     import capo_application_insights.types.log_pattern
 
     out: LogPatternList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_insights.types.log_pattern.deserialize_cbor(item))
+        out.append(capo_application_insights.types.log_pattern._deserialize_cbor(item))
     return out

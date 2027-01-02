@@ -29,7 +29,7 @@ class ImageReferrer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageReferrer:
+def _deserialize_aws_json_1_1(data: dict) -> ImageReferrer:
     out: ImageReferrer = {}  # type: ignore[typeddict-item]
     if data.get("digest") is not None:
         out["digest"] = data["digest"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> ImageReferrer:
     if data.get("annotations") is not None:
         import capo_ecr.types.annotations
 
-        out["annotations"] = capo_ecr.types.annotations.deserialize_aws_json_1_1(
+        out["annotations"] = capo_ecr.types.annotations._deserialize_aws_json_1_1(
             data["annotations"]
         )
     if data.get("artifactStatus") is not None:
         import capo_ecr.types.artifact_status
 
         out["artifact_status"] = (
-            capo_ecr.types.artifact_status.deserialize_aws_json_1_1(
+            capo_ecr.types.artifact_status._deserialize_aws_json_1_1(
                 data["artifactStatus"]
             )
         )

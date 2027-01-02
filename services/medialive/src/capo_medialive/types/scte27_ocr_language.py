@@ -14,9 +14,9 @@ Scte27OcrLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte27OcrLanguage) -> str:
+def _serialize_json(value: Scte27OcrLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte27OcrLanguage:
+def _deserialize_json(data: str) -> Scte27OcrLanguage:
     return cast(Scte27OcrLanguage, data)

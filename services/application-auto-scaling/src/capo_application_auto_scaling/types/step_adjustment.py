@@ -25,7 +25,7 @@ class StepAdjustment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepAdjustment) -> dict:
+def _serialize_aws_json_1_1(value: StepAdjustment) -> dict:
     out: dict = {}
     if "metric_interval_lower_bound" in value:
         out["MetricIntervalLowerBound"] = (
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: StepAdjustment) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StepAdjustment:
+def _deserialize_aws_json_1_1(data: dict) -> StepAdjustment:
     out: StepAdjustment = {}  # type: ignore[typeddict-item]
     if data.get("MetricIntervalLowerBound") is not None:
         out["metric_interval_lower_bound"] = float(data["MetricIntervalLowerBound"])

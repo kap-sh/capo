@@ -13,7 +13,7 @@ class ControlStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlStats:
+def _deserialize_json(data: dict) -> ControlStats:
     out: ControlStats = {}  # type: ignore[typeddict-item]
     if data.get("variantName") is not None:
         out["variant_name"] = data["variantName"]

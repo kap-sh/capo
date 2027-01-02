@@ -16,7 +16,7 @@ class RemediationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationStep:
+def _deserialize_json(data: dict) -> RemediationStep:
     out: RemediationStep = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> RemediationStep:
     return out
 
 
-def redact_sensitive(value: RemediationStep) -> dict[str, Any]:
+def _redact_sensitive(value: RemediationStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

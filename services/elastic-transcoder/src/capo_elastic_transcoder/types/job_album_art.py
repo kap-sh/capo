@@ -17,27 +17,27 @@ class JobAlbumArt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobAlbumArt) -> dict:
+def _serialize_json(value: JobAlbumArt) -> dict:
     out: dict = {}
     if "merge_policy" in value:
         out["MergePolicy"] = value["merge_policy"]
     if "artwork" in value:
         import capo_elastic_transcoder.types.artworks
 
-        out["Artwork"] = capo_elastic_transcoder.types.artworks.serialize_json(
+        out["Artwork"] = capo_elastic_transcoder.types.artworks._serialize_json(
             value["artwork"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobAlbumArt:
+def _deserialize_json(data: dict) -> JobAlbumArt:
     out: JobAlbumArt = {}  # type: ignore[typeddict-item]
     if data.get("MergePolicy") is not None:
         out["merge_policy"] = data["MergePolicy"]
     if data.get("Artwork") is not None:
         import capo_elastic_transcoder.types.artworks
 
-        out["artwork"] = capo_elastic_transcoder.types.artworks.deserialize_json(
+        out["artwork"] = capo_elastic_transcoder.types.artworks._deserialize_json(
             data["Artwork"]
         )
     return out

@@ -17,16 +17,16 @@ class JobResourceTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobResourceTags) -> dict:
+def _serialize_json(value: JobResourceTags) -> dict:
     out: dict = {}
     out["ResourceType"] = value["resource_type"]
     import capo_panorama.types.tag_map
 
-    out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
+    out["Tags"] = capo_panorama.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> JobResourceTags:
+def _deserialize_json(data: dict) -> JobResourceTags:
     out: JobResourceTags = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> JobResourceTags:
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     else:
         out["tags"] = {}
     return out

@@ -29,7 +29,7 @@ class BatchGetSessionActionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSessionActionError:
+def _deserialize_json(data: dict) -> BatchGetSessionActionError:
     out: BatchGetSessionActionError = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> BatchGetSessionActionError:
         import capo_deadline.types.batch_get_session_action_error_code
 
         out["code"] = (
-            capo_deadline.types.batch_get_session_action_error_code.deserialize_json(
+            capo_deadline.types.batch_get_session_action_error_code._deserialize_json(
                 data["code"]
             )
         )

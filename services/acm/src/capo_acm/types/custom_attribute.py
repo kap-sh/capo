@@ -16,7 +16,7 @@ class CustomAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> CustomAttribute:
     out: CustomAttribute = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]

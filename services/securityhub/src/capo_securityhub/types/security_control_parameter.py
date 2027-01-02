@@ -17,23 +17,23 @@ class SecurityControlParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityControlParameter) -> dict:
+def _serialize_json(value: SecurityControlParameter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "value" in value:
         import capo_securityhub.types.type_list
 
-        out["Value"] = capo_securityhub.types.type_list.serialize_json(value["value"])
+        out["Value"] = capo_securityhub.types.type_list._serialize_json(value["value"])
     return out
 
 
-def deserialize_json(data: dict) -> SecurityControlParameter:
+def _deserialize_json(data: dict) -> SecurityControlParameter:
     out: SecurityControlParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Value") is not None:
         import capo_securityhub.types.type_list
 
-        out["value"] = capo_securityhub.types.type_list.deserialize_json(data["Value"])
+        out["value"] = capo_securityhub.types.type_list._deserialize_json(data["Value"])
     return out

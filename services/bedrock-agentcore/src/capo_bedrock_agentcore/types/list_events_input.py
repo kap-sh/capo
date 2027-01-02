@@ -33,14 +33,14 @@ class ListEventsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventsInput) -> dict:
+def _serialize_json(value: ListEventsInput) -> dict:
     out: dict = {}
     if "include_payloads" in value:
         out["includePayloads"] = value["include_payloads"]
     if "filter" in value:
         import capo_bedrock_agentcore.types.filter_input
 
-        out["filter"] = capo_bedrock_agentcore.types.filter_input.serialize_json(
+        out["filter"] = capo_bedrock_agentcore.types.filter_input._serialize_json(
             value["filter"]
         )
     if "max_results" in value:

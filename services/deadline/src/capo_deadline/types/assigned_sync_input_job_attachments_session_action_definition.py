@@ -14,7 +14,7 @@ class AssignedSyncInputJobAttachmentsSessionActionDefinition(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AssignedSyncInputJobAttachmentsSessionActionDefinition:
     out: AssignedSyncInputJobAttachmentsSessionActionDefinition = {}  # type: ignore[typeddict-item]

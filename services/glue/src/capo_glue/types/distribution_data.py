@@ -25,18 +25,18 @@ class DistributionData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistributionData) -> dict:
+def _serialize_aws_json_1_1(value: DistributionData) -> dict:
     out: dict = {}
     if "bin_edges" in value:
         import capo_glue.types.bin_edges
 
-        out["BinEdges"] = capo_glue.types.bin_edges.serialize_aws_json_1_1(
+        out["BinEdges"] = capo_glue.types.bin_edges._serialize_aws_json_1_1(
             value["bin_edges"]
         )
     if "count" in value:
         import capo_glue.types.count
 
-        out["Count"] = capo_glue.types.count.serialize_aws_json_1_1(value["count"])
+        out["Count"] = capo_glue.types.count._serialize_aws_json_1_1(value["count"])
     if "data_type" in value:
         out["DataType"] = value["data_type"]
     if "null_count" in value:
@@ -46,18 +46,18 @@ def serialize_aws_json_1_1(value: DistributionData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DistributionData:
+def _deserialize_aws_json_1_1(data: dict) -> DistributionData:
     out: DistributionData = {}  # type: ignore[typeddict-item]
     if data.get("BinEdges") is not None:
         import capo_glue.types.bin_edges
 
-        out["bin_edges"] = capo_glue.types.bin_edges.deserialize_aws_json_1_1(
+        out["bin_edges"] = capo_glue.types.bin_edges._deserialize_aws_json_1_1(
             data["BinEdges"]
         )
     if data.get("Count") is not None:
         import capo_glue.types.count
 
-        out["count"] = capo_glue.types.count.deserialize_aws_json_1_1(data["Count"])
+        out["count"] = capo_glue.types.count._deserialize_aws_json_1_1(data["Count"])
     if data.get("DataType") is not None:
         out["data_type"] = data["DataType"]
     if data.get("NullCount") is not None:

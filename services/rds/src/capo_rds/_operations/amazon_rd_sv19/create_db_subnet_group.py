@@ -41,23 +41,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBSubnetGroupAlreadyExists":
-            raise capo_rds.errors.db_subnet_group_already_exists_fault.DBSubnetGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_subnet_group_already_exists_fault.DBSubnetGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupDoesNotCoverEnoughAZs":
-            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs.from_query(
+            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupQuotaExceeded":
-            raise capo_rds.errors.db_subnet_group_quota_exceeded_fault.DBSubnetGroupQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_subnet_group_quota_exceeded_fault.DBSubnetGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetQuotaExceededFault":
-            raise capo_rds.errors.db_subnet_quota_exceeded_fault.DBSubnetQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_subnet_quota_exceeded_fault.DBSubnetQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_rds.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_rds.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDBSubnetGroupResult")
     out: capo_rds.types.create_db_subnet_group_result.CreateDBSubnetGroupResult = (
-        capo_rds.types.create_db_subnet_group_result.deserialize_query(
+        capo_rds.types.create_db_subnet_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDBSubnetGroupResult")
     out: capo_rds.types.create_db_subnet_group_result.CreateDBSubnetGroupResult = (
-        capo_rds.types.create_db_subnet_group_result.deserialize_query(
+        capo_rds.types.create_db_subnet_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -136,7 +136,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBSubnetGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_db_subnet_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_db_subnet_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

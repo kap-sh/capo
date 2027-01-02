@@ -22,7 +22,7 @@ class SvmEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SvmEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> SvmEndpoint:
     out: SvmEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("DNSName") is not None:
         out["dns_name"] = data["DNSName"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> SvmEndpoint:
         import capo_fsx.types.ontap_endpoint_ip_addresses
 
         out["ip_addresses"] = (
-            capo_fsx.types.ontap_endpoint_ip_addresses.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_endpoint_ip_addresses._deserialize_aws_json_1_1(
                 data["IpAddresses"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> SvmEndpoint:
         import capo_fsx.types.ontap_endpoint_ip_addresses
 
         out["ipv6_addresses"] = (
-            capo_fsx.types.ontap_endpoint_ip_addresses.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_endpoint_ip_addresses._deserialize_aws_json_1_1(
                 data["Ipv6Addresses"]
             )
         )

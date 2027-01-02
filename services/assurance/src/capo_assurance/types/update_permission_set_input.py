@@ -28,7 +28,7 @@ class UpdatePermissionSetInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdatePermissionSetInput) -> dict:
+def _serialize_cbor(value: UpdatePermissionSetInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["permissionSetId"] = value["permission_set_id"]
@@ -39,7 +39,7 @@ def serialize_cbor(value: UpdatePermissionSetInput) -> dict:
     if "permissions" in value:
         import capo_assurance.types.permissions_list
 
-        out["permissions"] = capo_assurance.types.permissions_list.serialize_cbor(
+        out["permissions"] = capo_assurance.types.permissions_list._serialize_cbor(
             value["permissions"]
         )
     return out

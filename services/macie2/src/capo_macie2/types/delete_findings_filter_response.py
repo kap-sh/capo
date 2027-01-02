@@ -8,6 +8,6 @@ class DeleteFindingsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFindingsFilterResponse:
+def _deserialize_json(data: dict) -> DeleteFindingsFilterResponse:
     out: DeleteFindingsFilterResponse = {}  # type: ignore[typeddict-item]
     return out

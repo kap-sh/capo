@@ -22,7 +22,7 @@ class AIRecommendationOutputResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOutputResult:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationOutputResult:
     out: AIRecommendationOutputResult = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:
         out["s3_output_location"] = data["S3OutputLocation"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOutputResult:
         import capo_sagemaker.types.ai_mlflow_config
 
         out["mlflow_config"] = (
-            capo_sagemaker.types.ai_mlflow_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_mlflow_config._deserialize_aws_json_1_1(
                 data["MlflowConfig"]
             )
         )

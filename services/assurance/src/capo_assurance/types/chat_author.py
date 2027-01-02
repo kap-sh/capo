@@ -10,5 +10,5 @@ ChatAuthor: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ChatAuthor:
+def _deserialize_cbor(data: str) -> ChatAuthor:
     return cast(ChatAuthor, data)

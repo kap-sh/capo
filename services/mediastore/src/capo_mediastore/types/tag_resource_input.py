@@ -17,10 +17,10 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceInput) -> dict:
     out: dict = {}
     out["Resource"] = value["resource"]
     import capo_mediastore.types.tag_list
 
-    out["Tags"] = capo_mediastore.types.tag_list.serialize_aws_json_1_1(value["tags"])
+    out["Tags"] = capo_mediastore.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

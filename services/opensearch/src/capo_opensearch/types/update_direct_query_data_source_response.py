@@ -14,7 +14,7 @@ class UpdateDirectQueryDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDirectQueryDataSourceResponse:
+def _deserialize_json(data: dict) -> UpdateDirectQueryDataSourceResponse:
     out: UpdateDirectQueryDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]

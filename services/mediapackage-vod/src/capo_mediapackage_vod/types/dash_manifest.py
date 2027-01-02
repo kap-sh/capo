@@ -36,13 +36,13 @@ class DashManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashManifest) -> dict:
+def _serialize_json(value: DashManifest) -> dict:
     out: dict = {}
     if "manifest_layout" in value:
         import capo_mediapackage_vod.types.manifest_layout
 
         out["manifestLayout"] = (
-            capo_mediapackage_vod.types.manifest_layout.serialize_json(
+            capo_mediapackage_vod.types.manifest_layout._serialize_json(
                 value["manifest_layout"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: DashManifest) -> dict:
     if "profile" in value:
         import capo_mediapackage_vod.types.profile
 
-        out["profile"] = capo_mediapackage_vod.types.profile.serialize_json(
+        out["profile"] = capo_mediapackage_vod.types.profile._serialize_json(
             value["profile"]
         )
     if "scte_markers_source" in value:
         import capo_mediapackage_vod.types.scte_markers_source
 
         out["scteMarkersSource"] = (
-            capo_mediapackage_vod.types.scte_markers_source.serialize_json(
+            capo_mediapackage_vod.types.scte_markers_source._serialize_json(
                 value["scte_markers_source"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: DashManifest) -> dict:
         import capo_mediapackage_vod.types.stream_selection
 
         out["streamSelection"] = (
-            capo_mediapackage_vod.types.stream_selection.serialize_json(
+            capo_mediapackage_vod.types.stream_selection._serialize_json(
                 value["stream_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashManifest:
+def _deserialize_json(data: dict) -> DashManifest:
     out: DashManifest = {}  # type: ignore[typeddict-item]
     if data.get("manifestLayout") is not None:
         import capo_mediapackage_vod.types.manifest_layout
 
         out["manifest_layout"] = (
-            capo_mediapackage_vod.types.manifest_layout.deserialize_json(
+            capo_mediapackage_vod.types.manifest_layout._deserialize_json(
                 data["manifestLayout"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> DashManifest:
     if data.get("profile") is not None:
         import capo_mediapackage_vod.types.profile
 
-        out["profile"] = capo_mediapackage_vod.types.profile.deserialize_json(
+        out["profile"] = capo_mediapackage_vod.types.profile._deserialize_json(
             data["profile"]
         )
     if data.get("scteMarkersSource") is not None:
         import capo_mediapackage_vod.types.scte_markers_source
 
         out["scte_markers_source"] = (
-            capo_mediapackage_vod.types.scte_markers_source.deserialize_json(
+            capo_mediapackage_vod.types.scte_markers_source._deserialize_json(
                 data["scteMarkersSource"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DashManifest:
         import capo_mediapackage_vod.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage_vod.types.stream_selection.deserialize_json(
+            capo_mediapackage_vod.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

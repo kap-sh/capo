@@ -59,27 +59,27 @@ class ReactiveAnomalySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReactiveAnomalySummary:
+def _deserialize_json(data: dict) -> ReactiveAnomalySummary:
     out: ReactiveAnomalySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Severity") is not None:
         import capo_devops_guru.types.anomaly_severity
 
-        out["severity"] = capo_devops_guru.types.anomaly_severity.deserialize_json(
+        out["severity"] = capo_devops_guru.types.anomaly_severity._deserialize_json(
             data["Severity"]
         )
     if data.get("Status") is not None:
         import capo_devops_guru.types.anomaly_status
 
-        out["status"] = capo_devops_guru.types.anomaly_status.deserialize_json(
+        out["status"] = capo_devops_guru.types.anomaly_status._deserialize_json(
             data["Status"]
         )
     if data.get("AnomalyTimeRange") is not None:
         import capo_devops_guru.types.anomaly_time_range
 
         out["anomaly_time_range"] = (
-            capo_devops_guru.types.anomaly_time_range.deserialize_json(
+            capo_devops_guru.types.anomaly_time_range._deserialize_json(
                 data["AnomalyTimeRange"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ReactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_reported_time_range
 
         out["anomaly_reported_time_range"] = (
-            capo_devops_guru.types.anomaly_reported_time_range.deserialize_json(
+            capo_devops_guru.types.anomaly_reported_time_range._deserialize_json(
                 data["AnomalyReportedTimeRange"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ReactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_source_details
 
         out["source_details"] = (
-            capo_devops_guru.types.anomaly_source_details.deserialize_json(
+            capo_devops_guru.types.anomaly_source_details._deserialize_json(
                 data["SourceDetails"]
             )
         )
@@ -105,14 +105,16 @@ def deserialize_json(data: dict) -> ReactiveAnomalySummary:
         import capo_devops_guru.types.resource_collection
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection.deserialize_json(
+            capo_devops_guru.types.resource_collection._deserialize_json(
                 data["ResourceCollection"]
             )
         )
     if data.get("Type") is not None:
         import capo_devops_guru.types.anomaly_type
 
-        out["type"] = capo_devops_guru.types.anomaly_type.deserialize_json(data["Type"])
+        out["type"] = capo_devops_guru.types.anomaly_type._deserialize_json(
+            data["Type"]
+        )
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:
@@ -123,7 +125,7 @@ def deserialize_json(data: dict) -> ReactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_resources
 
         out["anomaly_resources"] = (
-            capo_devops_guru.types.anomaly_resources.deserialize_json(
+            capo_devops_guru.types.anomaly_resources._deserialize_json(
                 data["AnomalyResources"]
             )
         )

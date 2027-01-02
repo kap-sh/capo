@@ -20,7 +20,7 @@ class ListSecurityRequirementsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityRequirementsInput) -> dict:
+def _serialize_json(value: ListSecurityRequirementsInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     if "next_token" in value:

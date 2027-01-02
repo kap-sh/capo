@@ -27,13 +27,13 @@ class ConnectionAliasAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionAliasAssociation:
     out: ConnectionAliasAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationStatus") is not None:
         import capo_workspaces.types.association_status
 
         out["association_status"] = (
-            capo_workspaces.types.association_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.association_status._deserialize_aws_json_1_1(
                 data["AssociationStatus"]
             )
         )
@@ -47,13 +47,13 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionAliasAssociation:
+def _deserialize_cbor(data: dict) -> ConnectionAliasAssociation:
     out: ConnectionAliasAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationStatus") is not None:
         import capo_workspaces.types.association_status
 
         out["association_status"] = (
-            capo_workspaces.types.association_status.deserialize_cbor(
+            capo_workspaces.types.association_status._deserialize_cbor(
                 data["AssociationStatus"]
             )
         )

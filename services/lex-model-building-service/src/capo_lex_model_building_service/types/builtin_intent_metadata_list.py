@@ -11,7 +11,7 @@ BuiltinIntentMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BuiltinIntentMetadataList:
+def _deserialize_json(data: list) -> BuiltinIntentMetadataList:
     import capo_lex_model_building_service.types.builtin_intent_metadata
 
     out: BuiltinIntentMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BuiltinIntentMetadataList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.builtin_intent_metadata.deserialize_json(
+            capo_lex_model_building_service.types.builtin_intent_metadata._deserialize_json(
                 item
             )
         )

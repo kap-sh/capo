@@ -14,5 +14,5 @@ AgenticRetrieveStep: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AgenticRetrieveStep:
+def _deserialize_json(data: str) -> AgenticRetrieveStep:
     return cast(AgenticRetrieveStep, data)

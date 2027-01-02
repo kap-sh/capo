@@ -19,12 +19,12 @@ class StatelessRulesAndCustomActions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatelessRulesAndCustomActions) -> dict:
+def _serialize_aws_json_1_0(value: StatelessRulesAndCustomActions) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateless_rules
 
     out["StatelessRules"] = (
-        capo_network_firewall.types.stateless_rules.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateless_rules._serialize_aws_json_1_0(
             value["stateless_rules"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_0(value: StatelessRulesAndCustomActions) -> dict:
         import capo_network_firewall.types.custom_actions
 
         out["CustomActions"] = (
-            capo_network_firewall.types.custom_actions.serialize_aws_json_1_0(
+            capo_network_firewall.types.custom_actions._serialize_aws_json_1_0(
                 value["custom_actions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StatelessRulesAndCustomActions:
+def _deserialize_aws_json_1_0(data: dict) -> StatelessRulesAndCustomActions:
     out: StatelessRulesAndCustomActions = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRules") is not None:
         import capo_network_firewall.types.stateless_rules
 
         out["stateless_rules"] = (
-            capo_network_firewall.types.stateless_rules.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_rules._deserialize_aws_json_1_0(
                 data["StatelessRules"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatelessRulesAndCustomActions:
         import capo_network_firewall.types.custom_actions
 
         out["custom_actions"] = (
-            capo_network_firewall.types.custom_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.custom_actions._deserialize_aws_json_1_0(
                 data["CustomActions"]
             )
         )
@@ -63,31 +63,31 @@ def deserialize_aws_json_1_0(data: dict) -> StatelessRulesAndCustomActions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatelessRulesAndCustomActions) -> dict:
+def _serialize_cbor(value: StatelessRulesAndCustomActions) -> dict:
     out: dict = {}
     import capo_network_firewall.types.stateless_rules
 
-    out["StatelessRules"] = capo_network_firewall.types.stateless_rules.serialize_cbor(
+    out["StatelessRules"] = capo_network_firewall.types.stateless_rules._serialize_cbor(
         value["stateless_rules"]
     )
     if "custom_actions" in value:
         import capo_network_firewall.types.custom_actions
 
         out["CustomActions"] = (
-            capo_network_firewall.types.custom_actions.serialize_cbor(
+            capo_network_firewall.types.custom_actions._serialize_cbor(
                 value["custom_actions"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StatelessRulesAndCustomActions:
+def _deserialize_cbor(data: dict) -> StatelessRulesAndCustomActions:
     out: StatelessRulesAndCustomActions = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRules") is not None:
         import capo_network_firewall.types.stateless_rules
 
         out["stateless_rules"] = (
-            capo_network_firewall.types.stateless_rules.deserialize_cbor(
+            capo_network_firewall.types.stateless_rules._deserialize_cbor(
                 data["StatelessRules"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> StatelessRulesAndCustomActions:
         import capo_network_firewall.types.custom_actions
 
         out["custom_actions"] = (
-            capo_network_firewall.types.custom_actions.deserialize_cbor(
+            capo_network_firewall.types.custom_actions._deserialize_cbor(
                 data["CustomActions"]
             )
         )

@@ -11,7 +11,7 @@ DocumentServiceWarnings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentServiceWarnings:
+def _deserialize_json(data: list) -> DocumentServiceWarnings:
     import capo_cloudsearch_domain.types.document_service_warning
 
     out: DocumentServiceWarnings = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DocumentServiceWarnings:
         if item is None:
             continue
         out.append(
-            capo_cloudsearch_domain.types.document_service_warning.deserialize_json(
+            capo_cloudsearch_domain.types.document_service_warning._deserialize_json(
                 item
             )
         )

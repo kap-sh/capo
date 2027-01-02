@@ -9,9 +9,9 @@ EndpointEncryptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointEncryptionType) -> str:
+def _serialize_json(value: EndpointEncryptionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndpointEncryptionType:
+def _deserialize_json(data: str) -> EndpointEncryptionType:
     return cast(EndpointEncryptionType, data)

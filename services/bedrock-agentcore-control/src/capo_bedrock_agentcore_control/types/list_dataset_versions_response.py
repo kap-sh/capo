@@ -16,13 +16,13 @@ class ListDatasetVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetVersionsResponse:
+def _deserialize_json(data: dict) -> ListDatasetVersionsResponse:
     out: ListDatasetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("versions") is not None:
         import capo_bedrock_agentcore_control.types.dataset_version_summary_list
 
         out["versions"] = (
-            capo_bedrock_agentcore_control.types.dataset_version_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_version_summary_list._deserialize_json(
                 data["versions"]
             )
         )

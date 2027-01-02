@@ -61,12 +61,12 @@ class GridLayoutElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridLayoutElement) -> dict:
+def _serialize_json(value: GridLayoutElement) -> dict:
     out: dict = {}
     out["ElementId"] = value["element_id"]
     import capo_quicksight.types.layout_element_type
 
-    out["ElementType"] = capo_quicksight.types.layout_element_type.serialize_json(
+    out["ElementType"] = capo_quicksight.types.layout_element_type._serialize_json(
         value["element_type"]
     )
     if "column_index" in value:
@@ -79,7 +79,7 @@ def serialize_json(value: GridLayoutElement) -> dict:
         import capo_quicksight.types.grid_layout_element_border_style
 
         out["BorderStyle"] = (
-            capo_quicksight.types.grid_layout_element_border_style.serialize_json(
+            capo_quicksight.types.grid_layout_element_border_style._serialize_json(
                 value["border_style"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: GridLayoutElement) -> dict:
         import capo_quicksight.types.grid_layout_element_border_style
 
         out["SelectedBorderStyle"] = (
-            capo_quicksight.types.grid_layout_element_border_style.serialize_json(
+            capo_quicksight.types.grid_layout_element_border_style._serialize_json(
                 value["selected_border_style"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: GridLayoutElement) -> dict:
         import capo_quicksight.types.grid_layout_element_background_style
 
         out["BackgroundStyle"] = (
-            capo_quicksight.types.grid_layout_element_background_style.serialize_json(
+            capo_quicksight.types.grid_layout_element_background_style._serialize_json(
                 value["background_style"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: GridLayoutElement) -> dict:
         import capo_quicksight.types.loading_animation
 
         out["LoadingAnimation"] = (
-            capo_quicksight.types.loading_animation.serialize_json(
+            capo_quicksight.types.loading_animation._serialize_json(
                 value["loading_animation"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: GridLayoutElement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GridLayoutElement:
+def _deserialize_json(data: dict) -> GridLayoutElement:
     out: GridLayoutElement = {}  # type: ignore[typeddict-item]
     if data.get("ElementId") is not None:
         out["element_id"] = data["ElementId"]
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GridLayoutElement:
         import capo_quicksight.types.layout_element_type
 
         out["element_type"] = (
-            capo_quicksight.types.layout_element_type.deserialize_json(
+            capo_quicksight.types.layout_element_type._deserialize_json(
                 data["ElementType"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> GridLayoutElement:
         import capo_quicksight.types.grid_layout_element_border_style
 
         out["border_style"] = (
-            capo_quicksight.types.grid_layout_element_border_style.deserialize_json(
+            capo_quicksight.types.grid_layout_element_border_style._deserialize_json(
                 data["BorderStyle"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> GridLayoutElement:
         import capo_quicksight.types.grid_layout_element_border_style
 
         out["selected_border_style"] = (
-            capo_quicksight.types.grid_layout_element_border_style.deserialize_json(
+            capo_quicksight.types.grid_layout_element_border_style._deserialize_json(
                 data["SelectedBorderStyle"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> GridLayoutElement:
         import capo_quicksight.types.grid_layout_element_background_style
 
         out["background_style"] = (
-            capo_quicksight.types.grid_layout_element_background_style.deserialize_json(
+            capo_quicksight.types.grid_layout_element_background_style._deserialize_json(
                 data["BackgroundStyle"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> GridLayoutElement:
         import capo_quicksight.types.loading_animation
 
         out["loading_animation"] = (
-            capo_quicksight.types.loading_animation.deserialize_json(
+            capo_quicksight.types.loading_animation._deserialize_json(
                 data["LoadingAnimation"]
             )
         )

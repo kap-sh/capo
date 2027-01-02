@@ -23,7 +23,7 @@ class NetworkHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkHeader) -> dict:
+def _serialize_json(value: NetworkHeader) -> dict:
     out: dict = {}
     if "protocol" in value:
         out["Protocol"] = value["protocol"]
@@ -31,7 +31,7 @@ def serialize_json(value: NetworkHeader) -> dict:
         import capo_securityhub.types.network_path_component_details
 
         out["Destination"] = (
-            capo_securityhub.types.network_path_component_details.serialize_json(
+            capo_securityhub.types.network_path_component_details._serialize_json(
                 value["destination"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: NetworkHeader) -> dict:
         import capo_securityhub.types.network_path_component_details
 
         out["Source"] = (
-            capo_securityhub.types.network_path_component_details.serialize_json(
+            capo_securityhub.types.network_path_component_details._serialize_json(
                 value["source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkHeader:
+def _deserialize_json(data: dict) -> NetworkHeader:
     out: NetworkHeader = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         out["protocol"] = data["Protocol"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> NetworkHeader:
         import capo_securityhub.types.network_path_component_details
 
         out["destination"] = (
-            capo_securityhub.types.network_path_component_details.deserialize_json(
+            capo_securityhub.types.network_path_component_details._deserialize_json(
                 data["Destination"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> NetworkHeader:
         import capo_securityhub.types.network_path_component_details
 
         out["source"] = (
-            capo_securityhub.types.network_path_component_details.deserialize_json(
+            capo_securityhub.types.network_path_component_details._deserialize_json(
                 data["Source"]
             )
         )

@@ -11,20 +11,20 @@ AwsElbLoadBalancerAdditionalAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerAdditionalAttributeList) -> list:
+def _serialize_json(value: AwsElbLoadBalancerAdditionalAttributeList) -> list:
     import capo_securityhub.types.aws_elb_load_balancer_additional_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_elb_load_balancer_additional_attribute.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_additional_attribute._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsElbLoadBalancerAdditionalAttributeList:
+def _deserialize_json(data: list) -> AwsElbLoadBalancerAdditionalAttributeList:
     import capo_securityhub.types.aws_elb_load_balancer_additional_attribute
 
     out: AwsElbLoadBalancerAdditionalAttributeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsElbLoadBalancerAdditionalAttributeList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_elb_load_balancer_additional_attribute.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_additional_attribute._deserialize_json(
                 item
             )
         )

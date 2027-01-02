@@ -9,5 +9,5 @@ BotVersions: TypeAlias = list["capo_lex_model_building_service.types.version.Ver
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotVersions) -> list:
+def _serialize_json(value: BotVersions) -> list:
     return list(value)

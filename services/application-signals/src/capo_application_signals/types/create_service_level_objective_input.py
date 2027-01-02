@@ -44,7 +44,7 @@ class CreateServiceLevelObjectiveInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceLevelObjectiveInput) -> dict:
+def _serialize_json(value: CreateServiceLevelObjectiveInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: CreateServiceLevelObjectiveInput) -> dict:
         import capo_application_signals.types.service_level_indicator_config
 
         out["SliConfig"] = (
-            capo_application_signals.types.service_level_indicator_config.serialize_json(
+            capo_application_signals.types.service_level_indicator_config._serialize_json(
                 value["sli_config"]
             )
         )
@@ -61,25 +61,25 @@ def serialize_json(value: CreateServiceLevelObjectiveInput) -> dict:
         import capo_application_signals.types.request_based_service_level_indicator_config
 
         out["RequestBasedSliConfig"] = (
-            capo_application_signals.types.request_based_service_level_indicator_config.serialize_json(
+            capo_application_signals.types.request_based_service_level_indicator_config._serialize_json(
                 value["request_based_sli_config"]
             )
         )
     if "goal" in value:
         import capo_application_signals.types.goal
 
-        out["Goal"] = capo_application_signals.types.goal.serialize_json(value["goal"])
+        out["Goal"] = capo_application_signals.types.goal._serialize_json(value["goal"])
     if "tags" in value:
         import capo_application_signals.types.tag_list
 
-        out["Tags"] = capo_application_signals.types.tag_list.serialize_json(
+        out["Tags"] = capo_application_signals.types.tag_list._serialize_json(
             value["tags"]
         )
     if "burn_rate_configurations" in value:
         import capo_application_signals.types.burn_rate_configurations
 
         out["BurnRateConfigurations"] = (
-            capo_application_signals.types.burn_rate_configurations.serialize_json(
+            capo_application_signals.types.burn_rate_configurations._serialize_json(
                 value["burn_rate_configurations"]
             )
         )

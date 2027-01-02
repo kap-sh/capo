@@ -10,9 +10,9 @@ DatasetTypeEnum: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetTypeEnum) -> str:
+def _serialize_json(value: DatasetTypeEnum) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasetTypeEnum:
+def _deserialize_json(data: str) -> DatasetTypeEnum:
     return cast(DatasetTypeEnum, data)

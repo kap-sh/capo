@@ -20,20 +20,20 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_omics.types.arn_list
 
-        out["resourceArns"] = capo_omics.types.arn_list.serialize_json(
+        out["resourceArns"] = capo_omics.types.arn_list._serialize_json(
             value["resource_arns"]
         )
     if "status" in value:
         import capo_omics.types.status_list
 
-        out["status"] = capo_omics.types.status_list.serialize_json(value["status"])
+        out["status"] = capo_omics.types.status_list._serialize_json(value["status"])
     if "type" in value:
         import capo_omics.types.type_list
 
-        out["type"] = capo_omics.types.type_list.serialize_json(value["type"])
+        out["type"] = capo_omics.types.type_list._serialize_json(value["type"])
     return out

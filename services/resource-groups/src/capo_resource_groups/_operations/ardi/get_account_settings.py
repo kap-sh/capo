@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_resource_groups.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_resource_groups.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_resource_groups.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_resource_groups.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_resource_groups.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_resource_groups.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_resource_groups.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_resource_groups.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_resource_groups.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_resource_groups.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput:
-    out: capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput = capo_resource_groups.types.get_account_settings_output.deserialize_json(
+    out: capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput = capo_resource_groups.types.get_account_settings_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput:
-    out: capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput = capo_resource_groups.types.get_account_settings_output.deserialize_json(
+    out: capo_resource_groups.types.get_account_settings_output.GetAccountSettingsOutput = capo_resource_groups.types.get_account_settings_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

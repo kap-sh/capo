@@ -185,7 +185,7 @@ class PaymentCryptographyDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -269,7 +269,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.decrypt_data_input
 
-            return capo_payment_cryptography_data.types.decrypt_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.decrypt_data_input._redact_sensitive(
                 input_
             )
 
@@ -278,11 +278,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.decrypt_data_output
 
-            return capo_payment_cryptography_data.types.decrypt_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.decrypt_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DecryptData", redact_input=_redact_input, redact_output=_redact_output
@@ -351,7 +351,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.encrypt_data_input
 
-            return capo_payment_cryptography_data.types.encrypt_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.encrypt_data_input._redact_sensitive(
                 input_
             )
 
@@ -360,11 +360,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.encrypt_data_output
 
-            return capo_payment_cryptography_data.types.encrypt_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.encrypt_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "EncryptData", redact_input=_redact_input, redact_output=_redact_output
@@ -429,7 +429,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_as2805_kek_validation_input
 
-            return capo_payment_cryptography_data.types.generate_as2805_kek_validation_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_as2805_kek_validation_input._redact_sensitive(
                 input_
             )
 
@@ -438,11 +438,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_as2805_kek_validation_output
 
-            return capo_payment_cryptography_data.types.generate_as2805_kek_validation_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_as2805_kek_validation_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateAs2805KekValidation",
@@ -509,7 +509,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_auth_request_cryptogram_input
 
-            return capo_payment_cryptography_data.types.generate_auth_request_cryptogram_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_auth_request_cryptogram_input._redact_sensitive(
                 input_
             )
 
@@ -518,11 +518,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_auth_request_cryptogram_output
 
-            return capo_payment_cryptography_data.types.generate_auth_request_cryptogram_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_auth_request_cryptogram_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateAuthRequestCryptogram",
@@ -592,7 +592,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_card_validation_data_input
 
-            return capo_payment_cryptography_data.types.generate_card_validation_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_card_validation_data_input._redact_sensitive(
                 input_
             )
 
@@ -601,11 +601,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_card_validation_data_output
 
-            return capo_payment_cryptography_data.types.generate_card_validation_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_card_validation_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateCardValidationData",
@@ -676,7 +676,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_mac_input
 
-            return capo_payment_cryptography_data.types.generate_mac_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_mac_input._redact_sensitive(
                 input_
             )
 
@@ -685,11 +685,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_mac_output
 
-            return capo_payment_cryptography_data.types.generate_mac_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_mac_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateMac", redact_input=_redact_input, redact_output=_redact_output
@@ -762,7 +762,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_mac_emv_pin_change_input
 
-            return capo_payment_cryptography_data.types.generate_mac_emv_pin_change_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_mac_emv_pin_change_input._redact_sensitive(
                 input_
             )
 
@@ -771,11 +771,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_mac_emv_pin_change_output
 
-            return capo_payment_cryptography_data.types.generate_mac_emv_pin_change_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_mac_emv_pin_change_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateMacEmvPinChange",
@@ -857,7 +857,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_pin_data_input
 
-            return capo_payment_cryptography_data.types.generate_pin_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_pin_data_input._redact_sensitive(
                 input_
             )
 
@@ -866,11 +866,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.generate_pin_data_output
 
-            return capo_payment_cryptography_data.types.generate_pin_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.generate_pin_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GeneratePinData",
@@ -954,7 +954,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.re_encrypt_data_input
 
-            return capo_payment_cryptography_data.types.re_encrypt_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.re_encrypt_data_input._redact_sensitive(
                 input_
             )
 
@@ -963,11 +963,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.re_encrypt_data_output
 
-            return capo_payment_cryptography_data.types.re_encrypt_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.re_encrypt_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ReEncryptData",
@@ -1040,7 +1040,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.translate_key_material_input
 
-            return capo_payment_cryptography_data.types.translate_key_material_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.translate_key_material_input._redact_sensitive(
                 input_
             )
 
@@ -1049,11 +1049,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.translate_key_material_output
 
-            return capo_payment_cryptography_data.types.translate_key_material_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.translate_key_material_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TranslateKeyMaterial",
@@ -1151,7 +1151,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.translate_pin_data_input
 
-            return capo_payment_cryptography_data.types.translate_pin_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.translate_pin_data_input._redact_sensitive(
                 input_
             )
 
@@ -1160,11 +1160,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.translate_pin_data_output
 
-            return capo_payment_cryptography_data.types.translate_pin_data_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.translate_pin_data_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TranslatePinData",
@@ -1254,7 +1254,7 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.verify_auth_request_cryptogram_input
 
-            return capo_payment_cryptography_data.types.verify_auth_request_cryptogram_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.verify_auth_request_cryptogram_input._redact_sensitive(
                 input_
             )
 
@@ -1263,11 +1263,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.verify_auth_request_cryptogram_output
 
-            return capo_payment_cryptography_data.types.verify_auth_request_cryptogram_output.redact_sensitive(
+            return capo_payment_cryptography_data.types.verify_auth_request_cryptogram_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "VerifyAuthRequestCryptogram",
@@ -1339,11 +1339,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.verify_card_validation_data_input
 
-            return capo_payment_cryptography_data.types.verify_card_validation_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.verify_card_validation_data_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("VerifyCardValidationData", redact_input=_redact_input),
         )
@@ -1413,12 +1413,12 @@ class PaymentCryptographyDataClient:
             import capo_payment_cryptography_data.types.verify_mac_input
 
             return (
-                capo_payment_cryptography_data.types.verify_mac_input.redact_sensitive(
+                capo_payment_cryptography_data.types.verify_mac_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyMac", redact_input=_redact_input)
         )
         input_: capo_payment_cryptography_data.types.verify_mac_input.VerifyMacInput = {
@@ -1501,11 +1501,11 @@ class PaymentCryptographyDataClient:
         ) -> dict[str, Any]:
             import capo_payment_cryptography_data.types.verify_pin_data_input
 
-            return capo_payment_cryptography_data.types.verify_pin_data_input.redact_sensitive(
+            return capo_payment_cryptography_data.types.verify_pin_data_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("VerifyPinData", redact_input=_redact_input),
         )

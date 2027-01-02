@@ -71,7 +71,7 @@ class DescribeClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
     out: DescribeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -81,14 +81,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_status
 
         out["cluster_status"] = (
-            capo_sagemaker.types.cluster_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_status._deserialize_aws_json_1_1(
                 data["ClusterStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FailureMessage") is not None:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_instance_group_details_list
 
         out["instance_groups"] = (
-            capo_sagemaker.types.cluster_instance_group_details_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_group_details_list._deserialize_aws_json_1_1(
                 data["InstanceGroups"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_restricted_instance_group_details_list
 
         out["restricted_instance_groups"] = (
-            capo_sagemaker.types.cluster_restricted_instance_group_details_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_restricted_instance_group_details_list._deserialize_aws_json_1_1(
                 data["RestrictedInstanceGroups"]
             )
         )
@@ -113,21 +113,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_restricted_instance_groups_config_output
 
         out["restricted_instance_groups_config"] = (
-            capo_sagemaker.types.cluster_restricted_instance_groups_config_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_restricted_instance_groups_config_output._deserialize_aws_json_1_1(
                 data["RestrictedInstanceGroupsConfig"]
             )
         )
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.vpc_config
 
-        out["vpc_config"] = capo_sagemaker.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_sagemaker.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("Orchestrator") is not None:
         import capo_sagemaker.types.cluster_orchestrator
 
         out["orchestrator"] = (
-            capo_sagemaker.types.cluster_orchestrator.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator._deserialize_aws_json_1_1(
                 data["Orchestrator"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_tiered_storage_config
 
         out["tiered_storage_config"] = (
-            capo_sagemaker.types.cluster_tiered_storage_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_tiered_storage_config._deserialize_aws_json_1_1(
                 data["TieredStorageConfig"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_node_recovery
 
         out["node_recovery"] = (
-            capo_sagemaker.types.cluster_node_recovery.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_recovery._deserialize_aws_json_1_1(
                 data["NodeRecovery"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_node_provisioning_mode
 
         out["node_provisioning_mode"] = (
-            capo_sagemaker.types.cluster_node_provisioning_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_provisioning_mode._deserialize_aws_json_1_1(
                 data["NodeProvisioningMode"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResponse:
         import capo_sagemaker.types.cluster_auto_scaling_config_output
 
         out["auto_scaling"] = (
-            capo_sagemaker.types.cluster_auto_scaling_config_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaling_config_output._deserialize_aws_json_1_1(
                 data["AutoScaling"]
             )
         )

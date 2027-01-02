@@ -11,14 +11,14 @@ class ProviderPrefix(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderPrefix) -> dict:
+def _serialize_json(value: ProviderPrefix) -> dict:
     out: dict = {}
     out["strip"] = value.get("strip", False)
     out["separator"] = value.get("separator", ".")
     return out
 
 
-def deserialize_json(data: dict) -> ProviderPrefix:
+def _deserialize_json(data: dict) -> ProviderPrefix:
     out: ProviderPrefix = {}  # type: ignore[typeddict-item]
     if data.get("strip") is not None:
         out["strip"] = data["strip"]

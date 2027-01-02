@@ -11,5 +11,5 @@ IntelligenceServiceNameList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceServiceNameList) -> list:
+def _serialize_cbor(value: IntelligenceServiceNameList) -> list:
     return list(value)

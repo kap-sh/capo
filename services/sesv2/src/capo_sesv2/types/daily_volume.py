@@ -24,25 +24,25 @@ class DailyVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DailyVolume:
+def _deserialize_json(data: dict) -> DailyVolume:
     out: DailyVolume = {}  # type: ignore[typeddict-item]
     if data.get("StartDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["start_date"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["start_date"] = capo_sesv2.types.timestamp._deserialize_json(
             data["StartDate"]
         )
     if data.get("VolumeStatistics") is not None:
         import capo_sesv2.types.volume_statistics
 
-        out["volume_statistics"] = capo_sesv2.types.volume_statistics.deserialize_json(
+        out["volume_statistics"] = capo_sesv2.types.volume_statistics._deserialize_json(
             data["VolumeStatistics"]
         )
     if data.get("DomainIspPlacements") is not None:
         import capo_sesv2.types.domain_isp_placements
 
         out["domain_isp_placements"] = (
-            capo_sesv2.types.domain_isp_placements.deserialize_json(
+            capo_sesv2.types.domain_isp_placements._deserialize_json(
                 data["DomainIspPlacements"]
             )
         )

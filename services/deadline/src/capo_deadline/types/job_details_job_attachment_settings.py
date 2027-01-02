@@ -17,7 +17,7 @@ class JobDetailsJobAttachmentSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobDetailsJobAttachmentSettings:
+def _deserialize_json(data: dict) -> JobDetailsJobAttachmentSettings:
     out: JobDetailsJobAttachmentSettings = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]

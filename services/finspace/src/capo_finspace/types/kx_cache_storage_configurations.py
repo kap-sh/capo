@@ -11,18 +11,18 @@ KxCacheStorageConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxCacheStorageConfigurations) -> list:
+def _serialize_json(value: KxCacheStorageConfigurations) -> list:
     import capo_finspace.types.kx_cache_storage_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_finspace.types.kx_cache_storage_configuration.serialize_json(item)
+            capo_finspace.types.kx_cache_storage_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> KxCacheStorageConfigurations:
+def _deserialize_json(data: list) -> KxCacheStorageConfigurations:
     import capo_finspace.types.kx_cache_storage_configuration
 
     out: KxCacheStorageConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> KxCacheStorageConfigurations:
         if item is None:
             continue
         out.append(
-            capo_finspace.types.kx_cache_storage_configuration.deserialize_json(item)
+            capo_finspace.types.kx_cache_storage_configuration._deserialize_json(item)
         )
     return out

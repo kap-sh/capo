@@ -16,13 +16,13 @@ class GetDataCatalogEncryptionSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataCatalogEncryptionSettingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDataCatalogEncryptionSettingsResponse:
     out: GetDataCatalogEncryptionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataCatalogEncryptionSettings") is not None:
         import capo_glue.types.data_catalog_encryption_settings
 
         out["data_catalog_encryption_settings"] = (
-            capo_glue.types.data_catalog_encryption_settings.deserialize_aws_json_1_1(
+            capo_glue.types.data_catalog_encryption_settings._deserialize_aws_json_1_1(
                 data["DataCatalogEncryptionSettings"]
             )
         )

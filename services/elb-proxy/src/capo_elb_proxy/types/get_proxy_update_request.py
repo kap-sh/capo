@@ -19,7 +19,7 @@ class GetProxyUpdateRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProxyUpdateRequest) -> dict:
+def _serialize_cbor(value: GetProxyUpdateRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     out["updateIdentifier"] = value["update_identifier"]

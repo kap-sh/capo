@@ -11,7 +11,7 @@ StreamProcessorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StreamProcessorList:
+def _deserialize_aws_json_1_1(data: list) -> StreamProcessorList:
     import capo_rekognition.types.stream_processor
 
     out: StreamProcessorList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> StreamProcessorList:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.stream_processor.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.stream_processor._deserialize_aws_json_1_1(item)
         )
     return out

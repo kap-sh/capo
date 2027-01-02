@@ -9,7 +9,7 @@ class StartQueryWorkloadInsightsTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartQueryWorkloadInsightsTopContributorsOutput:
+def _deserialize_json(data: dict) -> StartQueryWorkloadInsightsTopContributorsOutput:
     out: StartQueryWorkloadInsightsTopContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]

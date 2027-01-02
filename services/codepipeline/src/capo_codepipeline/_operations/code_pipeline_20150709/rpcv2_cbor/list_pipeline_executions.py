@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ) -> (
     capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput
 ):
-    out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output.deserialize_cbor(
+    out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> (
     capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput
 ):
-    out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output.deserialize_cbor(
+    out: capo_codepipeline.types.list_pipeline_executions_output.ListPipelineExecutionsOutput = capo_codepipeline.types.list_pipeline_executions_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.list_pipeline_executions_input.serialize_cbor(input_)
+        capo_codepipeline.types.list_pipeline_executions_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

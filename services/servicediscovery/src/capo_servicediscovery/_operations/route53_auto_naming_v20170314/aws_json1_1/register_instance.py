@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DuplicateRequest":
-            raise capo_servicediscovery.errors.duplicate_request.DuplicateRequest.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.duplicate_request.DuplicateRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUse":
-            raise capo_servicediscovery.errors.resource_in_use.ResourceInUse.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.resource_in_use.ResourceInUse._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceeded":
-            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse:
-    out: capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse = capo_servicediscovery.types.register_instance_response.deserialize_aws_json_1_1(
+    out: capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse = capo_servicediscovery.types.register_instance_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse:
-    out: capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse = capo_servicediscovery.types.register_instance_response.deserialize_aws_json_1_1(
+    out: capo_servicediscovery.types.register_instance_response.RegisterInstanceResponse = capo_servicediscovery.types.register_instance_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53AutoNaming_v20170314.RegisterInstance"
     body: bytes | None = json.dumps(
-        capo_servicediscovery.types.register_instance_request.serialize_aws_json_1_1(
+        capo_servicediscovery.types.register_instance_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

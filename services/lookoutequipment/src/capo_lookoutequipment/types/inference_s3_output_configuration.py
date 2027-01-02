@@ -17,7 +17,7 @@ class InferenceS3OutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferenceS3OutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InferenceS3OutputConfiguration) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "prefix" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: InferenceS3OutputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InferenceS3OutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceS3OutputConfiguration:
     out: InferenceS3OutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

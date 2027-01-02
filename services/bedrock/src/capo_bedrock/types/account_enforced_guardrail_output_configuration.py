@@ -52,7 +52,7 @@ class AccountEnforcedGuardrailOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
+def _deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
     out: AccountEnforcedGuardrailOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:
         out["config_id"] = data["configId"]
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
     if data.get("inputTags") is not None:
         import capo_bedrock.types.input_tags
 
-        out["input_tags"] = capo_bedrock.types.input_tags.deserialize_json(
+        out["input_tags"] = capo_bedrock.types.input_tags._deserialize_json(
             data["inputTags"]
         )
     if data.get("selectiveContentGuarding") is not None:
         import capo_bedrock.types.selective_content_guarding
 
         out["selective_content_guarding"] = (
-            capo_bedrock.types.selective_content_guarding.deserialize_json(
+            capo_bedrock.types.selective_content_guarding._deserialize_json(
                 data["selectiveContentGuarding"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AccountEnforcedGuardrailOutputConfiguration:
         import capo_bedrock.types.model_enforcement
 
         out["model_enforcement"] = (
-            capo_bedrock.types.model_enforcement.deserialize_json(
+            capo_bedrock.types.model_enforcement._deserialize_json(
                 data["modelEnforcement"]
             )
         )

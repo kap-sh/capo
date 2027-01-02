@@ -26,7 +26,7 @@ class ContextEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ContextEntry, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,12 +35,12 @@ def serialize_query(
     if "context_key_values" in value:
         import capo_iam.types.context_key_value_list_type
 
-        capo_iam.types.context_key_value_list_type.serialize_query(
+        capo_iam.types.context_key_value_list_type._serialize_query(
             value["context_key_values"], pairs, f"{key_prefix}ContextKeyValues"
         )
     if "context_key_type" in value:
         import capo_iam.types.context_key_type_enum
 
-        capo_iam.types.context_key_type_enum.serialize_query(
+        capo_iam.types.context_key_type_enum._serialize_query(
             value["context_key_type"], pairs, f"{key_prefix}ContextKeyType"
         )

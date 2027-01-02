@@ -11,12 +11,12 @@ DataSourceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSourceSummaries:
+def _deserialize_json(data: list) -> DataSourceSummaries:
     import capo_bedrock_agent.types.data_source_summary
 
     out: DataSourceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.data_source_summary.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.data_source_summary._deserialize_json(item))
     return out

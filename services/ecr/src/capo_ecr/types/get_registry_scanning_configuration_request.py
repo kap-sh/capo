@@ -8,6 +8,6 @@ class GetRegistryScanningConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegistryScanningConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRegistryScanningConfigurationRequest) -> dict:
     out: dict = {}
     return out

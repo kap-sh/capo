@@ -11,7 +11,7 @@ TrustedAdvisorCheckRefreshStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckRefreshStatusList:
+def _deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckRefreshStatusList:
     import capo_support.types.trusted_advisor_check_refresh_status
 
     out: TrustedAdvisorCheckRefreshStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckRefreshStatusList
         if item is None:
             continue
         out.append(
-            capo_support.types.trusted_advisor_check_refresh_status.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_check_refresh_status._deserialize_aws_json_1_1(
                 item
             )
         )

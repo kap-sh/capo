@@ -13,7 +13,7 @@ EmissionsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmissionsMap:
+def _deserialize_json(data: dict) -> EmissionsMap:
     out: EmissionsMap = {}
     for key, value in data.items():
         import capo_sustainability.types.emissions_type
@@ -22,7 +22,7 @@ def deserialize_json(data: dict) -> EmissionsMap:
             continue
         import capo_sustainability.types.emissions
 
-        out[capo_sustainability.types.emissions_type.deserialize_json(key)] = (
-            capo_sustainability.types.emissions.deserialize_json(value)
+        out[capo_sustainability.types.emissions_type._deserialize_json(key)] = (
+            capo_sustainability.types.emissions._deserialize_json(value)
         )
     return out

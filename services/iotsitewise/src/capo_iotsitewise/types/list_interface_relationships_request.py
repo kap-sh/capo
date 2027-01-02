@@ -20,6 +20,6 @@ class ListInterfaceRelationshipsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInterfaceRelationshipsRequest) -> dict:
+def _serialize_json(value: ListInterfaceRelationshipsRequest) -> dict:
     out: dict = {}
     return out

@@ -6,9 +6,9 @@ MemoryType: TypeAlias = Literal["SESSION_SUMMARY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryType) -> str:
+def _serialize_json(value: MemoryType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MemoryType:
+def _deserialize_json(data: str) -> MemoryType:
     return cast(MemoryType, data)

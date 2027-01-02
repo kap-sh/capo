@@ -49,7 +49,7 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Blueprint:
+def _deserialize_aws_json_1_1(data: dict) -> Blueprint:
     out: Blueprint = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -58,14 +58,14 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["created_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
     if data.get("Status") is not None:
         import capo_glue.types.blueprint_status
 
-        out["status"] = capo_glue.types.blueprint_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.blueprint_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
         import capo_glue.types.last_active_definition
 
         out["last_active_definition"] = (
-            capo_glue.types.last_active_definition.deserialize_aws_json_1_1(
+            capo_glue.types.last_active_definition._deserialize_aws_json_1_1(
                 data["LastActiveDefinition"]
             )
         )

@@ -52,31 +52,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "BatchTooLarge":
-            raise capo_cloudfront.errors.batch_too_large.BatchTooLarge.from_xml(
+            raise capo_cloudfront.errors.batch_too_large.BatchTooLarge._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "MissingBody":
-            raise capo_cloudfront.errors.missing_body.MissingBody.from_xml(
+            raise capo_cloudfront.errors.missing_body.MissingBody._from_xml(
                 error_el, message, response=response
             )
         case "TooManyInvalidationsInProgress":
-            raise capo_cloudfront.errors.too_many_invalidations_in_progress.TooManyInvalidationsInProgress.from_xml(
+            raise capo_cloudfront.errors.too_many_invalidations_in_progress.TooManyInvalidationsInProgress._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_invalidation_for_distribution_tenant_result.CreateInvalidationForDistributionTenantResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["invalidation"] = capo_cloudfront.types.invalidation.deserialize_xml(
+        out["invalidation"] = capo_cloudfront.types.invalidation._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -103,7 +103,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_invalidation_for_distribution_tenant_result.CreateInvalidationForDistributionTenantResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["invalidation"] = capo_cloudfront.types.invalidation.deserialize_xml(
+        out["invalidation"] = capo_cloudfront.types.invalidation._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -156,7 +156,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.invalidation_batch.serialize_xml(
+    capo_cloudfront.types.invalidation_batch._serialize_xml(
         input_["invalidation_batch"], payload_root, "InvalidationBatch"
     )
     body: bytes | None = tostring(payload_root[0])

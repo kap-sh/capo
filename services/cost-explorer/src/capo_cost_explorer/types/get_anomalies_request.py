@@ -35,14 +35,14 @@ class GetAnomaliesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAnomaliesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAnomaliesRequest) -> dict:
     out: dict = {}
     if "monitor_arn" in value:
         out["MonitorArn"] = value["monitor_arn"]
     import capo_cost_explorer.types.anomaly_date_interval
 
     out["DateInterval"] = (
-        capo_cost_explorer.types.anomaly_date_interval.serialize_aws_json_1_1(
+        capo_cost_explorer.types.anomaly_date_interval._serialize_aws_json_1_1(
             value["date_interval"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: GetAnomaliesRequest) -> dict:
         import capo_cost_explorer.types.anomaly_feedback_type
 
         out["Feedback"] = (
-            capo_cost_explorer.types.anomaly_feedback_type.serialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_feedback_type._serialize_aws_json_1_1(
                 value["feedback"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: GetAnomaliesRequest) -> dict:
         import capo_cost_explorer.types.total_impact_filter
 
         out["TotalImpact"] = (
-            capo_cost_explorer.types.total_impact_filter.serialize_aws_json_1_1(
+            capo_cost_explorer.types.total_impact_filter._serialize_aws_json_1_1(
                 value["total_impact"]
             )
         )

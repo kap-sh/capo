@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_glacier.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_glacier.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_glacier.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_glacier.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "MissingParameterValueException":
-            raise capo_glacier.errors.missing_parameter_value_exception.MissingParameterValueException.from_json(
+            raise capo_glacier.errors.missing_parameter_value_exception.MissingParameterValueException._from_json(
                 data, message, response=response
             )
         case "NoLongerSupportedException":
-            raise capo_glacier.errors.no_longer_supported_exception.NoLongerSupportedException.from_json(
+            raise capo_glacier.errors.no_longer_supported_exception.NoLongerSupportedException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_glacier.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_glacier.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:

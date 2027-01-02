@@ -17,7 +17,7 @@ class ConditionParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionParameter) -> dict:
+def _serialize_json(value: ConditionParameter) -> dict:
     out: dict = {}
     if "condition_key" in value:
         out["ConditionKey"] = value["condition_key"]
@@ -26,7 +26,7 @@ def serialize_json(value: ConditionParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConditionParameter:
+def _deserialize_json(data: dict) -> ConditionParameter:
     out: ConditionParameter = {}  # type: ignore[typeddict-item]
     if data.get("ConditionKey") is not None:
         out["condition_key"] = data["ConditionKey"]

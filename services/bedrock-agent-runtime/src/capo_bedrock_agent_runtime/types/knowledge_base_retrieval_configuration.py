@@ -21,13 +21,13 @@ class KnowledgeBaseRetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRetrievalConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseRetrievalConfiguration) -> dict:
     out: dict = {}
     if "vector_search_configuration" in value:
         import capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration
 
         out["vectorSearchConfiguration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration._serialize_json(
                 value["vector_search_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: KnowledgeBaseRetrievalConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.managed_search_configuration
 
         out["managedSearchConfiguration"] = (
-            capo_bedrock_agent_runtime.types.managed_search_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.managed_search_configuration._serialize_json(
                 value["managed_search_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseRetrievalConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseRetrievalConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vector_search_configuration" in value:
         import capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration
 
         out["vector_search_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.knowledge_base_vector_search_configuration._redact_sensitive(
                 value["vector_search_configuration"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: KnowledgeBaseRetrievalConfiguration) -> dict[str, An
         import capo_bedrock_agent_runtime.types.managed_search_configuration
 
         out["managed_search_configuration"] = (
-            capo_bedrock_agent_runtime.types.managed_search_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.managed_search_configuration._redact_sensitive(
                 value["managed_search_configuration"]
             )
         )

@@ -17,14 +17,14 @@ class IntervalDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntervalDetails) -> dict:
+def _serialize_json(value: IntervalDetails) -> dict:
     out: dict = {}
     if "time_zone" in value:
         out["TimeZone"] = value["time_zone"]
     if "interval_period" in value:
         import capo_connect.types.interval_period
 
-        out["IntervalPeriod"] = capo_connect.types.interval_period.serialize_json(
+        out["IntervalPeriod"] = capo_connect.types.interval_period._serialize_json(
             value["interval_period"]
         )
     return out

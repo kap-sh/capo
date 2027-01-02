@@ -27,7 +27,7 @@ class VolumeStatusEvent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeStatusEvent:
+def _deserialize_ec2_query(el: Element) -> VolumeStatusEvent:
     out: VolumeStatusEvent = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -42,14 +42,14 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusEvent:
     if child_not_after is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["not_after"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["not_after"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_not_after
         )
     child_not_before = el.find("notBefore")
     if child_not_before is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["not_before"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["not_before"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_not_before
         )
     child_instance_id = el.find("instanceId")

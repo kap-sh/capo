@@ -21,38 +21,38 @@ class FirelensConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirelensConfiguration) -> dict:
+def _serialize_json(value: FirelensConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_batch.types.firelens_configuration_type
 
-        out["type"] = capo_batch.types.firelens_configuration_type.serialize_json(
+        out["type"] = capo_batch.types.firelens_configuration_type._serialize_json(
             value["type"]
         )
     if "options" in value:
         import capo_batch.types.firelens_configuration_options_map
 
         out["options"] = (
-            capo_batch.types.firelens_configuration_options_map.serialize_json(
+            capo_batch.types.firelens_configuration_options_map._serialize_json(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FirelensConfiguration:
+def _deserialize_json(data: dict) -> FirelensConfiguration:
     out: FirelensConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_batch.types.firelens_configuration_type
 
-        out["type"] = capo_batch.types.firelens_configuration_type.deserialize_json(
+        out["type"] = capo_batch.types.firelens_configuration_type._deserialize_json(
             data["type"]
         )
     if data.get("options") is not None:
         import capo_batch.types.firelens_configuration_options_map
 
         out["options"] = (
-            capo_batch.types.firelens_configuration_options_map.deserialize_json(
+            capo_batch.types.firelens_configuration_options_map._deserialize_json(
                 data["options"]
             )
         )

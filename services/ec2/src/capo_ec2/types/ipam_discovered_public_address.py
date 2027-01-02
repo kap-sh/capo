@@ -69,7 +69,7 @@ class IpamDiscoveredPublicAddress(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
     out: IpamDiscoveredPublicAddress = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery_id = el.find("ipamResourceDiscoveryId")
     if child_ipam_resource_discovery_id is not None:
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
         import capo_ec2.types.ipam_public_address_association_status
 
         out["association_status"] = (
-            capo_ec2.types.ipam_public_address_association_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_public_address_association_status._deserialize_ec2_query(
                 child_association_status
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
         import capo_ec2.types.ipam_public_address_type
 
         out["address_type"] = (
-            capo_ec2.types.ipam_public_address_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_public_address_type._deserialize_ec2_query(
                 child_address_type
             )
         )
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
         import capo_ec2.types.ipam_public_address_aws_service
 
         out["service"] = (
-            capo_ec2.types.ipam_public_address_aws_service.deserialize_ec2_query(
+            capo_ec2.types.ipam_public_address_aws_service._deserialize_ec2_query(
                 child_service
             )
         )
@@ -142,7 +142,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
     if child_tags is not None:
         import capo_ec2.types.ipam_public_address_tags
 
-        out["tags"] = capo_ec2.types.ipam_public_address_tags.deserialize_ec2_query(
+        out["tags"] = capo_ec2.types.ipam_public_address_tags._deserialize_ec2_query(
             child_tags
         )
     child_network_border_group = el.find("networkBorderGroup")
@@ -153,7 +153,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
         import capo_ec2.types.ipam_public_address_security_group_list
 
         out["security_groups"] = (
-            capo_ec2.types.ipam_public_address_security_group_list.deserialize_ec2_query(
+            capo_ec2.types.ipam_public_address_security_group_list._deserialize_ec2_query(
                 child_security_groups
             )
         )
@@ -161,7 +161,9 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredPublicAddress:
     if child_sample_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["sample_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_sample_time
+        out["sample_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_sample_time
+            )
         )
     return out

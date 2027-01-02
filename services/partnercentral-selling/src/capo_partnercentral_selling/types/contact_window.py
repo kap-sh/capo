@@ -11,9 +11,9 @@ ContactWindow: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContactWindow) -> str:
+def _serialize_aws_json_1_0(value: ContactWindow) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ContactWindow:
+def _deserialize_aws_json_1_0(data: str) -> ContactWindow:
     return cast(ContactWindow, data)

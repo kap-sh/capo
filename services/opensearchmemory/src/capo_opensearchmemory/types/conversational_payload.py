@@ -21,7 +21,7 @@ ConversationalPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConversationalPayload) -> dict:
+def _serialize_aws_json_1_0(value: ConversationalPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConversationalPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: ConversationalPayload) -> dict:
         import capo_opensearchmemory.types.unified_conversational
 
         return {
-            "unified": capo_opensearchmemory.types.unified_conversational.serialize_aws_json_1_0(
+            "unified": capo_opensearchmemory.types.unified_conversational._serialize_aws_json_1_0(
                 value["unified"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ConversationalPayload) -> dict:
         raise SerializationError("ConversationalPayload: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ConversationalPayload:
+def _deserialize_aws_json_1_0(data: dict) -> ConversationalPayload:
     if data.get("unified") is not None:
         import capo_opensearchmemory.types.unified_conversational
 
         return {
-            "unified": capo_opensearchmemory.types.unified_conversational.deserialize_aws_json_1_0(
+            "unified": capo_opensearchmemory.types.unified_conversational._deserialize_aws_json_1_0(
                 data["unified"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_0(data: dict) -> ConversationalPayload:
         raise DeserializationError("ConversationalPayload: no recognized variant key")
 
 
-def redact_sensitive(value: ConversationalPayload) -> dict[str, Any]:
+def _redact_sensitive(value: ConversationalPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "unified" in value:
         import capo_opensearchmemory.types.unified_conversational
 
         out["unified"] = (
-            capo_opensearchmemory.types.unified_conversational.redact_sensitive(
+            capo_opensearchmemory.types.unified_conversational._redact_sensitive(
                 value["unified"]
             )
         )

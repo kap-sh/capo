@@ -9,5 +9,5 @@ TagKeyListType: TypeAlias = list["capo_secrets_manager.types.tag_key_type.TagKey
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagKeyListType) -> list:
+def _serialize_aws_json_1_1(value: TagKeyListType) -> list:
     return list(value)

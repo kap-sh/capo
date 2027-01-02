@@ -125,7 +125,7 @@ class SagemakerEdgeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SagemakerEdgeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -198,7 +198,7 @@ class SagemakerEdgeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployments")
         )
         input_: capo_sagemaker_edge.types.get_deployments_request.GetDeploymentsRequest = {}
@@ -251,7 +251,7 @@ class SagemakerEdgeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeviceRegistration")
         )
         input_: capo_sagemaker_edge.types.get_device_registration_request.GetDeviceRegistrationRequest = {}
@@ -314,7 +314,7 @@ class SagemakerEdgeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendHeartbeat")
         )
         input_: capo_sagemaker_edge.types.send_heartbeat_request.SendHeartbeatRequest = {}

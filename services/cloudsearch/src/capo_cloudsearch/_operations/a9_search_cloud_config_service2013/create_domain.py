@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BaseException":
-            raise capo_cloudsearch.errors.base_exception.BaseException.from_query(
+            raise capo_cloudsearch.errors.base_exception.BaseException._from_query(
                 error_el, message, response=response
             )
         case "InternalException":
-            raise capo_cloudsearch.errors.internal_exception.InternalException.from_query(
+            raise capo_cloudsearch.errors.internal_exception.InternalException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_cloudsearch.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudsearch.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "ResourceAlreadyExists":
-            raise capo_cloudsearch.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_query(
+            raise capo_cloudsearch.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudsearch.errors.validation_exception.ValidationException.from_query(
+            raise capo_cloudsearch.errors.validation_exception.ValidationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDomainResult")
     out: capo_cloudsearch.types.create_domain_response.CreateDomainResponse = (
-        capo_cloudsearch.types.create_domain_response.deserialize_query(
+        capo_cloudsearch.types.create_domain_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDomainResult")
     out: capo_cloudsearch.types.create_domain_response.CreateDomainResponse = (
-        capo_cloudsearch.types.create_domain_response.deserialize_query(
+        capo_cloudsearch.types.create_domain_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDomain"))
     pairs.append(("Version", "2013-01-01"))
-    capo_cloudsearch.types.create_domain_request.serialize_query(input_, pairs, "")
+    capo_cloudsearch.types.create_domain_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

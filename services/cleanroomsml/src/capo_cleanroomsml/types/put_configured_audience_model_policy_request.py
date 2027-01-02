@@ -27,7 +27,7 @@ class PutConfiguredAudienceModelPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfiguredAudienceModelPolicyRequest) -> dict:
+def _serialize_json(value: PutConfiguredAudienceModelPolicyRequest) -> dict:
     out: dict = {}
     out["configuredAudienceModelPolicy"] = value["configured_audience_model_policy"]
     if "previous_policy_hash" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: PutConfiguredAudienceModelPolicyRequest) -> dict:
         import capo_cleanroomsml.types.policy_existence_condition
 
         out["policyExistenceCondition"] = (
-            capo_cleanroomsml.types.policy_existence_condition.serialize_json(
+            capo_cleanroomsml.types.policy_existence_condition._serialize_json(
                 value["policy_existence_condition"]
             )
         )

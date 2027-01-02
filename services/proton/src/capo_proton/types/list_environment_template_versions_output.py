@@ -17,7 +17,7 @@ class ListEnvironmentTemplateVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplateVersionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplateVersionsOutput:
     out: ListEnvironmentTemplateVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplateVersionsOutpu
         import capo_proton.types.environment_template_version_summary_list
 
         out["template_versions"] = (
-            capo_proton.types.environment_template_version_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.environment_template_version_summary_list._deserialize_aws_json_1_0(
                 data["templateVersions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplateVersionsOutpu
     return out
 
 
-def redact_sensitive(value: ListEnvironmentTemplateVersionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentTemplateVersionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_versions" in value:
         import capo_proton.types.environment_template_version_summary_list
 
         out["template_versions"] = (
-            capo_proton.types.environment_template_version_summary_list.redact_sensitive(
+            capo_proton.types.environment_template_version_summary_list._redact_sensitive(
                 value["template_versions"]
             )
         )

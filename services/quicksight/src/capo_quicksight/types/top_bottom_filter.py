@@ -40,12 +40,12 @@ class TopBottomFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopBottomFilter) -> dict:
+def _serialize_json(value: TopBottomFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "limit" in value:
@@ -53,14 +53,14 @@ def serialize_json(value: TopBottomFilter) -> dict:
     import capo_quicksight.types.aggregation_sort_configuration_list
 
     out["AggregationSortConfigurations"] = (
-        capo_quicksight.types.aggregation_sort_configuration_list.serialize_json(
+        capo_quicksight.types.aggregation_sort_configuration_list._serialize_json(
             value["aggregation_sort_configurations"]
         )
     )
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "parameter_name" in value:
@@ -69,14 +69,14 @@ def serialize_json(value: TopBottomFilter) -> dict:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopBottomFilter:
+def _deserialize_json(data: dict) -> TopBottomFilter:
     out: TopBottomFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> TopBottomFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> TopBottomFilter:
         import capo_quicksight.types.aggregation_sort_configuration_list
 
         out["aggregation_sort_configurations"] = (
-            capo_quicksight.types.aggregation_sort_configuration_list.deserialize_json(
+            capo_quicksight.types.aggregation_sort_configuration_list._deserialize_json(
                 data["AggregationSortConfigurations"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> TopBottomFilter:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> TopBottomFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )

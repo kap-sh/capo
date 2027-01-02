@@ -24,14 +24,14 @@ class ReplicaGlobalSecondaryIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndex) -> dict:
+def _serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndex) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     if "provisioned_throughput_override" in value:
         import capo_dynamodb.types.provisioned_throughput_override
 
         out["ProvisionedThroughputOverride"] = (
-            capo_dynamodb.types.provisioned_throughput_override.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_override._serialize_aws_json_1_0(
                 value["provisioned_throughput_override"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndex) -> dict:
         import capo_dynamodb.types.on_demand_throughput_override
 
         out["OnDemandThroughputOverride"] = (
-            capo_dynamodb.types.on_demand_throughput_override.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput_override._serialize_aws_json_1_0(
                 value["on_demand_throughput_override"]
             )
         )

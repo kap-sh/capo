@@ -20,7 +20,7 @@ class AssociateCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateCertificateResponse:
+def _deserialize_json(data: dict) -> AssociateCertificateResponse:
     out: AssociateCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AssociateCertificateResponse:
         import capo_rtbfabric.types.certificate_association_status
 
         out["status"] = (
-            capo_rtbfabric.types.certificate_association_status.deserialize_json(
+            capo_rtbfabric.types.certificate_association_status._deserialize_json(
                 data["status"]
             )
         )

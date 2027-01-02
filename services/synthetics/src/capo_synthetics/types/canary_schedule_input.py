@@ -24,7 +24,7 @@ class CanaryScheduleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryScheduleInput) -> dict:
+def _serialize_json(value: CanaryScheduleInput) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     if "duration_in_seconds" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: CanaryScheduleInput) -> dict:
     if "retry_config" in value:
         import capo_synthetics.types.retry_config_input
 
-        out["RetryConfig"] = capo_synthetics.types.retry_config_input.serialize_json(
+        out["RetryConfig"] = capo_synthetics.types.retry_config_input._serialize_json(
             value["retry_config"]
         )
     return out

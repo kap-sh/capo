@@ -11,7 +11,7 @@ ListPlaceIndexesResponseEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListPlaceIndexesResponseEntryList:
+def _deserialize_json(data: list) -> ListPlaceIndexesResponseEntryList:
     import capo_location.types.list_place_indexes_response_entry
 
     out: ListPlaceIndexesResponseEntryList = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> ListPlaceIndexesResponseEntryList:
         if item is None:
             continue
         out.append(
-            capo_location.types.list_place_indexes_response_entry.deserialize_json(item)
+            capo_location.types.list_place_indexes_response_entry._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: ListPlaceIndexesResponseEntryList) -> list[Any]:
+def _redact_sensitive(value: ListPlaceIndexesResponseEntryList) -> list[Any]:
     import capo_location.types.list_place_indexes_response_entry
 
     return [
-        capo_location.types.list_place_indexes_response_entry.redact_sensitive(item)
+        capo_location.types.list_place_indexes_response_entry._redact_sensitive(item)
         for item in value
     ]

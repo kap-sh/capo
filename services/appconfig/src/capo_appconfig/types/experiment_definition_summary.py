@@ -39,7 +39,7 @@ class ExperimentDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentDefinitionSummary:
+def _deserialize_json(data: dict) -> ExperimentDefinitionSummary:
     out: ExperimentDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ExperimentDefinitionSummary:
         import capo_appconfig.types.experiment_definition_status
 
         out["status"] = (
-            capo_appconfig.types.experiment_definition_status.deserialize_json(
+            capo_appconfig.types.experiment_definition_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> ExperimentDefinitionSummary:
     if data.get("CreatedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["created_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["created_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["updated_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["updated_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["UpdatedAt"]
         )
     return out

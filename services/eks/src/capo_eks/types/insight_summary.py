@@ -31,7 +31,7 @@ class InsightSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightSummary:
+def _deserialize_json(data: dict) -> InsightSummary:
     out: InsightSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -40,19 +40,19 @@ def deserialize_json(data: dict) -> InsightSummary:
     if data.get("category") is not None:
         import capo_eks.types.category
 
-        out["category"] = capo_eks.types.category.deserialize_json(data["category"])
+        out["category"] = capo_eks.types.category._deserialize_json(data["category"])
     if data.get("kubernetesVersion") is not None:
         out["kubernetes_version"] = data["kubernetesVersion"]
     if data.get("lastRefreshTime") is not None:
         import capo_eks.types.timestamp
 
-        out["last_refresh_time"] = capo_eks.types.timestamp.deserialize_json(
+        out["last_refresh_time"] = capo_eks.types.timestamp._deserialize_json(
             data["lastRefreshTime"]
         )
     if data.get("lastTransitionTime") is not None:
         import capo_eks.types.timestamp
 
-        out["last_transition_time"] = capo_eks.types.timestamp.deserialize_json(
+        out["last_transition_time"] = capo_eks.types.timestamp._deserialize_json(
             data["lastTransitionTime"]
         )
     if data.get("description") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> InsightSummary:
     if data.get("insightStatus") is not None:
         import capo_eks.types.insight_status
 
-        out["insight_status"] = capo_eks.types.insight_status.deserialize_json(
+        out["insight_status"] = capo_eks.types.insight_status._deserialize_json(
             data["insightStatus"]
         )
     return out

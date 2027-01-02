@@ -11,7 +11,7 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attribute:
+def _deserialize_json(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

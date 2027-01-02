@@ -34,7 +34,7 @@ class TeamsUserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TeamsUserIdentity:
+def _deserialize_json(data: dict) -> TeamsUserIdentity:
     out: TeamsUserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:
         out["iam_role_arn"] = data["IamRoleArn"]

@@ -9,21 +9,21 @@ EnvironmentFiles: TypeAlias = list["capo_ecs.types.environment_file.EnvironmentF
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentFiles) -> list:
+def _serialize_aws_json_1_1(value: EnvironmentFiles) -> list:
     import capo_ecs.types.environment_file
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.environment_file.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.environment_file._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EnvironmentFiles:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentFiles:
     import capo_ecs.types.environment_file
 
     out: EnvironmentFiles = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.environment_file.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.environment_file._deserialize_aws_json_1_1(item))
     return out

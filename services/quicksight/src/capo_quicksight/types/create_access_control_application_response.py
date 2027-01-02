@@ -36,7 +36,7 @@ class CreateAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
+def _deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
     out: CreateAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
         import capo_quicksight.types.access_control_application_status
 
         out["access_control_application_status"] = (
-            capo_quicksight.types.access_control_application_status.deserialize_json(
+            capo_quicksight.types.access_control_application_status._deserialize_json(
                 data["AccessControlApplicationStatus"]
             )
         )
@@ -68,8 +68,10 @@ def deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     else:
         import datetime
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> CreateAccessControlApplicationResponse:
         import capo_quicksight.types.quick_authentication_config_create_output
 
         out["quick_authentication_configuration"] = (
-            capo_quicksight.types.quick_authentication_config_create_output.deserialize_json(
+            capo_quicksight.types.quick_authentication_config_create_output._deserialize_json(
                 data["QuickAuthenticationConfiguration"]
             )
         )

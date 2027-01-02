@@ -21,6 +21,6 @@ class DescribeTopicPartitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicPartitionsRequest) -> dict:
+def _serialize_json(value: DescribeTopicPartitionsRequest) -> dict:
     out: dict = {}
     return out

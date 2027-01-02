@@ -23,7 +23,7 @@ class ConfigListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigListItem:
+def _deserialize_json(data: dict) -> ConfigListItem:
     out: ConfigListItem = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:
         out["config_id"] = data["configId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ConfigListItem:
         import capo_groundstation.types.config_capability_type
 
         out["config_type"] = (
-            capo_groundstation.types.config_capability_type.deserialize_json(
+            capo_groundstation.types.config_capability_type._deserialize_json(
                 data["configType"]
             )
         )

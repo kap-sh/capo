@@ -22,7 +22,7 @@ class MessageDsn(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MessageDsn, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,12 +30,12 @@ def serialize_query(
     if "arrival_date" in value:
         import capo_ses.types.arrival_date
 
-        capo_ses.types.arrival_date.serialize_query(
+        capo_ses.types.arrival_date._serialize_query(
             value["arrival_date"], pairs, f"{key_prefix}ArrivalDate"
         )
     if "extension_fields" in value:
         import capo_ses.types.extension_field_list
 
-        capo_ses.types.extension_field_list.serialize_query(
+        capo_ses.types.extension_field_list._serialize_query(
             value["extension_fields"], pairs, f"{key_prefix}ExtensionFields"
         )

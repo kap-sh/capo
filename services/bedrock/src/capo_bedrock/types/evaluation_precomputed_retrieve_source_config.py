@@ -14,13 +14,13 @@ class EvaluationPrecomputedRetrieveSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationPrecomputedRetrieveSourceConfig) -> dict:
+def _serialize_json(value: EvaluationPrecomputedRetrieveSourceConfig) -> dict:
     out: dict = {}
     out["ragSourceIdentifier"] = value["rag_source_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationPrecomputedRetrieveSourceConfig:
+def _deserialize_json(data: dict) -> EvaluationPrecomputedRetrieveSourceConfig:
     out: EvaluationPrecomputedRetrieveSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ragSourceIdentifier") is not None:
         out["rag_source_identifier"] = data["ragSourceIdentifier"]

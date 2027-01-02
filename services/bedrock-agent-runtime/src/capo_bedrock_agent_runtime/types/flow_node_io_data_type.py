@@ -12,5 +12,5 @@ FlowNodeIODataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowNodeIODataType:
+def _deserialize_json(data: str) -> FlowNodeIODataType:
     return cast(FlowNodeIODataType, data)

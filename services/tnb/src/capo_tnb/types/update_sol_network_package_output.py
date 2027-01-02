@@ -14,13 +14,13 @@ class UpdateSolNetworkPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSolNetworkPackageOutput:
+def _deserialize_json(data: dict) -> UpdateSolNetworkPackageOutput:
     out: UpdateSolNetworkPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("nsdOperationalState") is not None:
         import capo_tnb.types.nsd_operational_state
 
         out["nsd_operational_state"] = (
-            capo_tnb.types.nsd_operational_state.deserialize_json(
+            capo_tnb.types.nsd_operational_state._deserialize_json(
                 data["nsdOperationalState"]
             )
         )

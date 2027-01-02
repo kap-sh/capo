@@ -11,7 +11,7 @@ CaseStudyResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CaseStudyResourceList:
+def _deserialize_json(data: list) -> CaseStudyResourceList:
     import capo_marketplace_discovery.types.case_study_resource
 
     out: CaseStudyResourceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CaseStudyResourceList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.case_study_resource.deserialize_json(item)
+            capo_marketplace_discovery.types.case_study_resource._deserialize_json(item)
         )
     return out

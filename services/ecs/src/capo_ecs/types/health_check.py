@@ -23,11 +23,13 @@ class HealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HealthCheck) -> dict:
+def _serialize_aws_json_1_1(value: HealthCheck) -> dict:
     out: dict = {}
     import capo_ecs.types.string_list
 
-    out["command"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["command"])
+    out["command"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
+        value["command"]
+    )
     if "interval" in value:
         out["interval"] = value["interval"]
     if "timeout" in value:
@@ -39,12 +41,12 @@ def serialize_aws_json_1_1(value: HealthCheck) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HealthCheck:
+def _deserialize_aws_json_1_1(data: dict) -> HealthCheck:
     out: HealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["command"]
         )
     else:

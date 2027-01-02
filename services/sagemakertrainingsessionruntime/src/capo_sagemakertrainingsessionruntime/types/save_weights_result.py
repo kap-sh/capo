@@ -9,7 +9,7 @@ class SaveWeightsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SaveWeightsResult:
+def _deserialize_json(data: dict) -> SaveWeightsResult:
     out: SaveWeightsResult = {}  # type: ignore[typeddict-item]
     if data.get("modelPackageArn") is not None:
         out["model_package_arn"] = data["modelPackageArn"]

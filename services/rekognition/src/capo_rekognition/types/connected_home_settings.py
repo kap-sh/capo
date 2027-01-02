@@ -17,12 +17,14 @@ class ConnectedHomeSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedHomeSettings) -> dict:
+def _serialize_aws_json_1_1(value: ConnectedHomeSettings) -> dict:
     out: dict = {}
     import capo_rekognition.types.connected_home_labels
 
-    out["Labels"] = capo_rekognition.types.connected_home_labels.serialize_aws_json_1_1(
-        value["labels"]
+    out["Labels"] = (
+        capo_rekognition.types.connected_home_labels._serialize_aws_json_1_1(
+            value["labels"]
+        )
     )
     if "min_confidence" in value:
         out["MinConfidence"] = (
@@ -37,13 +39,13 @@ def serialize_aws_json_1_1(value: ConnectedHomeSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectedHomeSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectedHomeSettings:
     out: ConnectedHomeSettings = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_rekognition.types.connected_home_labels
 
         out["labels"] = (
-            capo_rekognition.types.connected_home_labels.deserialize_aws_json_1_1(
+            capo_rekognition.types.connected_home_labels._deserialize_aws_json_1_1(
                 data["Labels"]
             )
         )

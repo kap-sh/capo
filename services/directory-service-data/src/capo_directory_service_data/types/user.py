@@ -45,7 +45,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> User:
+def _deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:
         out["sid"] = data["SID"]
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> User:
         import capo_directory_service_data.types.attributes
 
         out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.deserialize_json(
+            capo_directory_service_data.types.attributes._deserialize_json(
                 data["OtherAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: User) -> dict[str, Any]:
+def _redact_sensitive(value: User) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distinguished_name" in value:
         out["distinguished_name"] = "*** Sensitive Data Redacted ***"
@@ -92,7 +92,7 @@ def redact_sensitive(value: User) -> dict[str, Any]:
         import capo_directory_service_data.types.attributes
 
         out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.redact_sensitive(
+            capo_directory_service_data.types.attributes._redact_sensitive(
                 value["other_attributes"]
             )
         )

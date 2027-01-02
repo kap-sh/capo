@@ -11,9 +11,9 @@ GcpScopeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpScopeValueList) -> list:
+def _serialize_json(value: GcpScopeValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GcpScopeValueList:
+def _deserialize_json(data: list) -> GcpScopeValueList:
     return [item for item in data if item is not None]

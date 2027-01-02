@@ -17,16 +17,16 @@ class TransformSortCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformSortCriteria) -> dict:
+def _serialize_aws_json_1_1(value: TransformSortCriteria) -> dict:
     out: dict = {}
     import capo_glue.types.transform_sort_column_type
 
-    out["Column"] = capo_glue.types.transform_sort_column_type.serialize_aws_json_1_1(
+    out["Column"] = capo_glue.types.transform_sort_column_type._serialize_aws_json_1_1(
         value["column"]
     )
     import capo_glue.types.sort_direction_type
 
-    out["SortDirection"] = capo_glue.types.sort_direction_type.serialize_aws_json_1_1(
+    out["SortDirection"] = capo_glue.types.sort_direction_type._serialize_aws_json_1_1(
         value["sort_direction"]
     )
     return out

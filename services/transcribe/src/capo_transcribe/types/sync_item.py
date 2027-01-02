@@ -39,7 +39,7 @@ class SyncItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SyncItem:
+def _deserialize_aws_json_1_1(data: dict) -> SyncItem:
     out: SyncItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyncItem:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyncItem:
         import capo_transcribe.types.sync_redaction_list
 
         out["redactions"] = (
-            capo_transcribe.types.sync_redaction_list.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_redaction_list._deserialize_aws_json_1_1(
                 data["Redactions"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyncItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncItem:
+def _deserialize_cbor(data: dict) -> SyncItem:
     out: SyncItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> SyncItem:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_cbor(
+            capo_transcribe.types.sync_language_code._deserialize_cbor(
                 data["LanguageCode"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> SyncItem:
     if data.get("Redactions") is not None:
         import capo_transcribe.types.sync_redaction_list
 
-        out["redactions"] = capo_transcribe.types.sync_redaction_list.deserialize_cbor(
+        out["redactions"] = capo_transcribe.types.sync_redaction_list._deserialize_cbor(
             data["Redactions"]
         )
     return out

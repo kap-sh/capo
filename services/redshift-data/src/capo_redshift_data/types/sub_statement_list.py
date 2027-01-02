@@ -11,7 +11,7 @@ SubStatementList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubStatementList:
+def _deserialize_aws_json_1_1(data: list) -> SubStatementList:
     import capo_redshift_data.types.sub_statement_data
 
     out: SubStatementList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SubStatementList:
         if item is None:
             continue
         out.append(
-            capo_redshift_data.types.sub_statement_data.deserialize_aws_json_1_1(item)
+            capo_redshift_data.types.sub_statement_data._deserialize_aws_json_1_1(item)
         )
     return out

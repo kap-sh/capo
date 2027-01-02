@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CommentDeletedException":
-            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentDoesNotExistException":
-            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentIdRequiredException":
-            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCommentIdException":
-            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidContinuationTokenException":
-            raise capo_codecommit.errors.invalid_continuation_token_exception.InvalidContinuationTokenException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_continuation_token_exception.InvalidContinuationTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidMaxResultsException":
-            raise capo_codecommit.errors.invalid_max_results_exception.InvalidMaxResultsException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_max_results_exception.InvalidMaxResultsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidReactionUserArnException":
-            raise capo_codecommit.errors.invalid_reaction_user_arn_exception.InvalidReactionUserArnException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_reaction_user_arn_exception.InvalidReactionUserArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput:
-    out: capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput = capo_codecommit.types.get_comment_reactions_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput = capo_codecommit.types.get_comment_reactions_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -79,7 +79,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput:
-    out: capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput = capo_codecommit.types.get_comment_reactions_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.get_comment_reactions_output.GetCommentReactionsOutput = capo_codecommit.types.get_comment_reactions_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.GetCommentReactions"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.get_comment_reactions_input.serialize_aws_json_1_1(
+        capo_codecommit.types.get_comment_reactions_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

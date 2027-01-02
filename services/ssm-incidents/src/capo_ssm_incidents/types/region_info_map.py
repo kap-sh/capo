@@ -13,12 +13,12 @@ RegionInfoMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionInfoMap:
+def _deserialize_json(data: dict) -> RegionInfoMap:
     out: RegionInfoMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_ssm_incidents.types.region_info
 
-        out[key] = capo_ssm_incidents.types.region_info.deserialize_json(value)
+        out[key] = capo_ssm_incidents.types.region_info._deserialize_json(value)
     return out

@@ -38,7 +38,7 @@ class ConnectorRuntimeSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorRuntimeSetting:
+def _deserialize_json(data: dict) -> ConnectorRuntimeSetting:
     out: ConnectorRuntimeSetting = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ConnectorRuntimeSetting:
         import capo_appflow.types.connector_supplied_value_option_list
 
         out["connector_supplied_value_options"] = (
-            capo_appflow.types.connector_supplied_value_option_list.deserialize_json(
+            capo_appflow.types.connector_supplied_value_option_list._deserialize_json(
                 data["connectorSuppliedValueOptions"]
             )
         )

@@ -17,17 +17,17 @@ class SNSTopicPublishAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SNSTopicPublishAction) -> dict:
+def _serialize_json(value: SNSTopicPublishAction) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> SNSTopicPublishAction:
+def _deserialize_json(data: dict) -> SNSTopicPublishAction:
     out: SNSTopicPublishAction = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -36,5 +36,7 @@ def deserialize_json(data: dict) -> SNSTopicPublishAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

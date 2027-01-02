@@ -17,12 +17,12 @@ class SetQueueAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetQueueAttributesRequest) -> dict:
+def _serialize_aws_json_1_0(value: SetQueueAttributesRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     import capo_sqs.types.queue_attribute_map
 
-    out["Attributes"] = capo_sqs.types.queue_attribute_map.serialize_aws_json_1_0(
+    out["Attributes"] = capo_sqs.types.queue_attribute_map._serialize_aws_json_1_0(
         value["attributes"]
     )
     return out

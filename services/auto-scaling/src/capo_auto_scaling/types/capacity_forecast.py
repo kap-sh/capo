@@ -23,14 +23,14 @@ class CapacityForecast(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CapacityForecast:
+def _deserialize_query(el: Element) -> CapacityForecast:
     out: CapacityForecast = {}  # type: ignore[typeddict-item]
     child_timestamps = el.find("Timestamps")
     if child_timestamps is not None:
         import capo_auto_scaling.types.predictive_scaling_forecast_timestamps
 
         out["timestamps"] = (
-            capo_auto_scaling.types.predictive_scaling_forecast_timestamps.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_forecast_timestamps._deserialize_query(
                 child_timestamps
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> CapacityForecast:
         import capo_auto_scaling.types.predictive_scaling_forecast_values
 
         out["values"] = (
-            capo_auto_scaling.types.predictive_scaling_forecast_values.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_forecast_values._deserialize_query(
                 child_values
             )
         )

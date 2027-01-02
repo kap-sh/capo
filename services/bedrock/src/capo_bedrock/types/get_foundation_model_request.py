@@ -19,6 +19,6 @@ class GetFoundationModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFoundationModelRequest) -> dict:
+def _serialize_json(value: GetFoundationModelRequest) -> dict:
     out: dict = {}
     return out

@@ -24,13 +24,13 @@ class DescribeMatchmakingRuleSetsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMatchmakingRuleSetsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMatchmakingRuleSetsInput) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_gamelift.types.matchmaking_rule_set_name_list
 
         out["Names"] = (
-            capo_gamelift.types.matchmaking_rule_set_name_list.serialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_rule_set_name_list._serialize_aws_json_1_1(
                 value["names"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: DescribeMatchmakingRuleSetsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeMatchmakingRuleSetsInput) -> dict:
+def _serialize_cbor(value: DescribeMatchmakingRuleSetsInput) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_gamelift.types.matchmaking_rule_set_name_list
 
         out["Names"] = (
-            capo_gamelift.types.matchmaking_rule_set_name_list.serialize_cbor(
+            capo_gamelift.types.matchmaking_rule_set_name_list._serialize_cbor(
                 value["names"]
             )
         )

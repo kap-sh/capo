@@ -16,26 +16,26 @@ class ScopeSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeSettings) -> dict:
+def _serialize_json(value: ScopeSettings) -> dict:
     out: dict = {}
     if "project_selection_scope" in value:
         import capo_inspector2.types.project_selection_scope
 
         out["projectSelectionScope"] = (
-            capo_inspector2.types.project_selection_scope.serialize_json(
+            capo_inspector2.types.project_selection_scope._serialize_json(
                 value["project_selection_scope"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScopeSettings:
+def _deserialize_json(data: dict) -> ScopeSettings:
     out: ScopeSettings = {}  # type: ignore[typeddict-item]
     if data.get("projectSelectionScope") is not None:
         import capo_inspector2.types.project_selection_scope
 
         out["project_selection_scope"] = (
-            capo_inspector2.types.project_selection_scope.deserialize_json(
+            capo_inspector2.types.project_selection_scope._deserialize_json(
                 data["projectSelectionScope"]
             )
         )

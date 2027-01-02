@@ -33,7 +33,7 @@ class DeploymentModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentModel) -> dict:
+def _serialize_json(value: DeploymentModel) -> dict:
     out: dict = {}
     if "model_handle" in value:
         out["ModelHandle"] = value["model_handle"]
@@ -44,19 +44,19 @@ def serialize_json(value: DeploymentModel) -> dict:
     if "desired_state" in value:
         import capo_sagemaker_edge.types.model_state
 
-        out["DesiredState"] = capo_sagemaker_edge.types.model_state.serialize_json(
+        out["DesiredState"] = capo_sagemaker_edge.types.model_state._serialize_json(
             value["desired_state"]
         )
     if "state" in value:
         import capo_sagemaker_edge.types.model_state
 
-        out["State"] = capo_sagemaker_edge.types.model_state.serialize_json(
+        out["State"] = capo_sagemaker_edge.types.model_state._serialize_json(
             value["state"]
         )
     if "status" in value:
         import capo_sagemaker_edge.types.deployment_status
 
-        out["Status"] = capo_sagemaker_edge.types.deployment_status.serialize_json(
+        out["Status"] = capo_sagemaker_edge.types.deployment_status._serialize_json(
             value["status"]
         )
     if "status_reason" in value:

@@ -17,7 +17,7 @@ class S3ReportLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> S3ReportLocation:
+def _deserialize_aws_json_1_0(data: dict) -> S3ReportLocation:
     out: S3ReportLocation = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

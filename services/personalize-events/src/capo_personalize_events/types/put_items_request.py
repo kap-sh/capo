@@ -17,23 +17,23 @@ class PutItemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutItemsRequest) -> dict:
+def _serialize_json(value: PutItemsRequest) -> dict:
     out: dict = {}
     out["datasetArn"] = value["dataset_arn"]
     import capo_personalize_events.types.item_list
 
-    out["items"] = capo_personalize_events.types.item_list.serialize_json(
+    out["items"] = capo_personalize_events.types.item_list._serialize_json(
         value["items"]
     )
     return out
 
 
-def redact_sensitive(value: PutItemsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutItemsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_personalize_events.types.item_list
 
-        out["items"] = capo_personalize_events.types.item_list.redact_sensitive(
+        out["items"] = capo_personalize_events.types.item_list._redact_sensitive(
             value["items"]
         )
     return out

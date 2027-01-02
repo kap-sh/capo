@@ -11,5 +11,5 @@ AcknowledgementList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcknowledgementList) -> list:
+def _serialize_cbor(value: AcknowledgementList) -> list:
     return list(value)

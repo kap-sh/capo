@@ -19,19 +19,19 @@ class HistoricalMetricResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HistoricalMetricResult:
+def _deserialize_json(data: dict) -> HistoricalMetricResult:
     out: HistoricalMetricResult = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_connect.types.dimensions
 
-        out["dimensions"] = capo_connect.types.dimensions.deserialize_json(
+        out["dimensions"] = capo_connect.types.dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("Collections") is not None:
         import capo_connect.types.historical_metric_data_collections
 
         out["collections"] = (
-            capo_connect.types.historical_metric_data_collections.deserialize_json(
+            capo_connect.types.historical_metric_data_collections._deserialize_json(
                 data["Collections"]
             )
         )

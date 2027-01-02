@@ -22,27 +22,27 @@ class DynamoDBELTConnectorSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamoDBELTConnectorSource) -> dict:
+def _serialize_aws_json_1_1(value: DynamoDBELTConnectorSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "connection_options" in value:
         import capo_glue.types.ddbelt_connection_options
 
         out["ConnectionOptions"] = (
-            capo_glue.types.ddbelt_connection_options.serialize_aws_json_1_1(
+            capo_glue.types.ddbelt_connection_options._serialize_aws_json_1_1(
                 value["connection_options"]
             )
         )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamoDBELTConnectorSource:
+def _deserialize_aws_json_1_1(data: dict) -> DynamoDBELTConnectorSource:
     out: DynamoDBELTConnectorSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,14 +52,14 @@ def deserialize_aws_json_1_1(data: dict) -> DynamoDBELTConnectorSource:
         import capo_glue.types.ddbelt_connection_options
 
         out["connection_options"] = (
-            capo_glue.types.ddbelt_connection_options.deserialize_aws_json_1_1(
+            capo_glue.types.ddbelt_connection_options._deserialize_aws_json_1_1(
                 data["ConnectionOptions"]
             )
         )
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

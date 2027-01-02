@@ -29,14 +29,14 @@ class GenerateMacInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateMacInput) -> dict:
+def _serialize_json(value: GenerateMacInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["MessageData"] = value["message_data"]
     import capo_payment_cryptography_data.types.mac_attributes
 
     out["GenerationAttributes"] = (
-        capo_payment_cryptography_data.types.mac_attributes.serialize_json(
+        capo_payment_cryptography_data.types.mac_attributes._serialize_json(
             value["generation_attributes"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: GenerateMacInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GenerateMacInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMacInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_data" in value:
         out["message_data"] = "*** Sensitive Data Redacted ***"
@@ -53,7 +53,7 @@ def redact_sensitive(value: GenerateMacInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.mac_attributes
 
         out["generation_attributes"] = (
-            capo_payment_cryptography_data.types.mac_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.mac_attributes._redact_sensitive(
                 value["generation_attributes"]
             )
         )

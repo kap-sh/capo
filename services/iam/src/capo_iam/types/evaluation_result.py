@@ -56,7 +56,7 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EvaluationResult:
+def _deserialize_query(el: Element) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     child_eval_action_name = el.find("EvalActionName")
     if child_eval_action_name is not None:
@@ -71,7 +71,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.policy_evaluation_decision_type
 
         out["eval_decision"] = (
-            capo_iam.types.policy_evaluation_decision_type.deserialize_query(
+            capo_iam.types.policy_evaluation_decision_type._deserialize_query(
                 child_eval_decision
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.statement_list_type
 
         out["matched_statements"] = (
-            capo_iam.types.statement_list_type.deserialize_query(
+            capo_iam.types.statement_list_type._deserialize_query(
                 child_matched_statements
             )
         )
@@ -96,7 +96,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.context_key_names_result_list_type
 
         out["missing_context_values"] = (
-            capo_iam.types.context_key_names_result_list_type.deserialize_query(
+            capo_iam.types.context_key_names_result_list_type._deserialize_query(
                 child_missing_context_values
             )
         )
@@ -105,7 +105,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.organizations_decision_detail
 
         out["organizations_decision_detail"] = (
-            capo_iam.types.organizations_decision_detail.deserialize_query(
+            capo_iam.types.organizations_decision_detail._deserialize_query(
                 child_organizations_decision_detail
             )
         )
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.permissions_boundary_decision_detail
 
         out["permissions_boundary_decision_detail"] = (
-            capo_iam.types.permissions_boundary_decision_detail.deserialize_query(
+            capo_iam.types.permissions_boundary_decision_detail._deserialize_query(
                 child_permissions_boundary_decision_detail
             )
         )
@@ -125,7 +125,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.eval_decision_details_type
 
         out["eval_decision_details"] = (
-            capo_iam.types.eval_decision_details_type.deserialize_query(
+            capo_iam.types.eval_decision_details_type._deserialize_query(
                 child_eval_decision_details
             )
         )
@@ -134,7 +134,7 @@ def deserialize_query(el: Element) -> EvaluationResult:
         import capo_iam.types.resource_specific_result_list_type
 
         out["resource_specific_results"] = (
-            capo_iam.types.resource_specific_result_list_type.deserialize_query(
+            capo_iam.types.resource_specific_result_list_type._deserialize_query(
                 child_resource_specific_results
             )
         )

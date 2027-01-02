@@ -9,5 +9,5 @@ CIDRList: TypeAlias = list["capo_outposts.types.cidr.CIDR"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CIDRList:
+def _deserialize_json(data: list) -> CIDRList:
     return [item for item in data if item is not None]

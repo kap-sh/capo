@@ -9,9 +9,9 @@ RowAlternateColorList: TypeAlias = list["capo_quicksight.types.hex_color.HexColo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowAlternateColorList) -> list:
+def _serialize_json(value: RowAlternateColorList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RowAlternateColorList:
+def _deserialize_json(data: list) -> RowAlternateColorList:
     return [item for item in data if item is not None]

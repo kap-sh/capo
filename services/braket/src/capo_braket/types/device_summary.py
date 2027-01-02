@@ -24,7 +24,7 @@ class DeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeviceSummary:
+def _deserialize_json(data: dict) -> DeviceSummary:
     out: DeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("deviceArn") is not None:
         out["device_arn"] = data["deviceArn"]

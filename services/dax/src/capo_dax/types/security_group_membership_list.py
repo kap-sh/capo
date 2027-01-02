@@ -11,7 +11,7 @@ SecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecurityGroupMembershipList:
+def _deserialize_aws_json_1_1(data: list) -> SecurityGroupMembershipList:
     import capo_dax.types.security_group_membership
 
     out: SecurityGroupMembershipList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SecurityGroupMembershipList:
         if item is None:
             continue
         out.append(
-            capo_dax.types.security_group_membership.deserialize_aws_json_1_1(item)
+            capo_dax.types.security_group_membership._deserialize_aws_json_1_1(item)
         )
     return out

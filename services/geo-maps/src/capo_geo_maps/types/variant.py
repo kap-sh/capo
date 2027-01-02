@@ -6,5 +6,5 @@ Variant: TypeAlias = Literal["Default",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Variant) -> str:
+def _serialize_json(value: Variant) -> str:
     return value

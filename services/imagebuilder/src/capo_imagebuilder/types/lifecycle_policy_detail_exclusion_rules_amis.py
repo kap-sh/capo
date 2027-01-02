@@ -28,37 +28,39 @@ class LifecyclePolicyDetailExclusionRulesAmis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailExclusionRulesAmis) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailExclusionRulesAmis) -> dict:
     out: dict = {}
     out["isPublic"] = value.get("is_public", False)
     if "regions" in value:
         import capo_imagebuilder.types.string_list
 
-        out["regions"] = capo_imagebuilder.types.string_list.serialize_json(
+        out["regions"] = capo_imagebuilder.types.string_list._serialize_json(
             value["regions"]
         )
     if "shared_accounts" in value:
         import capo_imagebuilder.types.account_list
 
-        out["sharedAccounts"] = capo_imagebuilder.types.account_list.serialize_json(
+        out["sharedAccounts"] = capo_imagebuilder.types.account_list._serialize_json(
             value["shared_accounts"]
         )
     if "last_launched" in value:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched
 
         out["lastLaunched"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched._serialize_json(
                 value["last_launched"]
             )
         )
     if "tag_map" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tagMap"] = capo_imagebuilder.types.tag_map.serialize_json(value["tag_map"])
+        out["tagMap"] = capo_imagebuilder.types.tag_map._serialize_json(
+            value["tag_map"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRulesAmis:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRulesAmis:
     out: LifecyclePolicyDetailExclusionRulesAmis = {}  # type: ignore[typeddict-item]
     if data.get("isPublic") is not None:
         out["is_public"] = data["isPublic"]
@@ -67,27 +69,27 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetailExclusionRulesAmis:
     if data.get("regions") is not None:
         import capo_imagebuilder.types.string_list
 
-        out["regions"] = capo_imagebuilder.types.string_list.deserialize_json(
+        out["regions"] = capo_imagebuilder.types.string_list._deserialize_json(
             data["regions"]
         )
     if data.get("sharedAccounts") is not None:
         import capo_imagebuilder.types.account_list
 
-        out["shared_accounts"] = capo_imagebuilder.types.account_list.deserialize_json(
+        out["shared_accounts"] = capo_imagebuilder.types.account_list._deserialize_json(
             data["sharedAccounts"]
         )
     if data.get("lastLaunched") is not None:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched
 
         out["last_launched"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis_last_launched._deserialize_json(
                 data["lastLaunched"]
             )
         )
     if data.get("tagMap") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tag_map"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["tag_map"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["tagMap"]
         )
     return out

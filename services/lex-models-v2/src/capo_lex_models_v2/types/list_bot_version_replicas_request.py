@@ -28,7 +28,7 @@ class ListBotVersionReplicasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotVersionReplicasRequest) -> dict:
+def _serialize_json(value: ListBotVersionReplicasRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -38,7 +38,7 @@ def serialize_json(value: ListBotVersionReplicasRequest) -> dict:
         import capo_lex_models_v2.types.bot_version_replica_sort_by
 
         out["sortBy"] = (
-            capo_lex_models_v2.types.bot_version_replica_sort_by.serialize_json(
+            capo_lex_models_v2.types.bot_version_replica_sort_by._serialize_json(
                 value["sort_by"]
             )
         )

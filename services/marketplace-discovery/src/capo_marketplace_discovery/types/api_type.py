@@ -13,5 +13,5 @@ ApiType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApiType:
+def _deserialize_json(data: str) -> ApiType:
     return cast(ApiType, data)

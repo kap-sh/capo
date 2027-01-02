@@ -25,7 +25,7 @@ VideoSegmentConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VideoSegmentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: VideoSegmentConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VideoSegmentConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: VideoSegmentConfiguration) -> dict:
         import capo_bedrock_data_automation_runtime.types.timestamp_segment
 
         return {
-            "timestampSegment": capo_bedrock_data_automation_runtime.types.timestamp_segment.serialize_aws_json_1_1(
+            "timestampSegment": capo_bedrock_data_automation_runtime.types.timestamp_segment._serialize_aws_json_1_1(
                 value["timestampSegment"]
             )
         }

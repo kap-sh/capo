@@ -41,7 +41,7 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
+def _deserialize_aws_json_1_1(data: dict) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     if data.get("CustomerAwsId") is not None:
         out["customer_aws_id"] = data["CustomerAwsId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
         import capo_database_migration_service.types.source_ids_list
 
         out["source_ids_list"] = (
-            capo_database_migration_service.types.source_ids_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.source_ids_list._deserialize_aws_json_1_1(
                 data["SourceIdsList"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
         import capo_database_migration_service.types.event_categories_list
 
         out["event_categories_list"] = (
-            capo_database_migration_service.types.event_categories_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._deserialize_aws_json_1_1(
                 data["EventCategoriesList"]
             )
         )

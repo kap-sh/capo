@@ -9,12 +9,12 @@ ClusterPeers: TypeAlias = list["capo_fsx.types.cluster_peer.ClusterPeer"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterPeers:
+def _deserialize_aws_json_1_1(data: list) -> ClusterPeers:
     import capo_fsx.types.cluster_peer
 
     out: ClusterPeers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fsx.types.cluster_peer.deserialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.cluster_peer._deserialize_aws_json_1_1(item))
     return out

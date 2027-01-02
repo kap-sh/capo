@@ -19,21 +19,21 @@ class ComponentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentConfiguration) -> dict:
+def _serialize_json(value: ComponentConfiguration) -> dict:
     out: dict = {}
     out["componentArn"] = value["component_arn"]
     if "parameters" in value:
         import capo_imagebuilder.types.component_parameter_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.component_parameter_list.serialize_json(
+            capo_imagebuilder.types.component_parameter_list._serialize_json(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConfiguration:
+def _deserialize_json(data: dict) -> ComponentConfiguration:
     out: ComponentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("componentArn") is not None:
         out["component_arn"] = data["componentArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ComponentConfiguration:
         import capo_imagebuilder.types.component_parameter_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.component_parameter_list.deserialize_json(
+            capo_imagebuilder.types.component_parameter_list._deserialize_json(
                 data["parameters"]
             )
         )

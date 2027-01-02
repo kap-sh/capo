@@ -16,13 +16,13 @@ class GetVaultNotificationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVaultNotificationsOutput:
+def _deserialize_json(data: dict) -> GetVaultNotificationsOutput:
     out: GetVaultNotificationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("vaultNotificationConfig") is not None:
         import capo_glacier.types.vault_notification_config
 
         out["vault_notification_config"] = (
-            capo_glacier.types.vault_notification_config.deserialize_json(
+            capo_glacier.types.vault_notification_config._deserialize_json(
                 data["vaultNotificationConfig"]
             )
         )

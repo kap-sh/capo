@@ -28,14 +28,14 @@ class ListIndicatorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndicatorsRequest) -> dict:
+def _serialize_json(value: ListIndicatorsRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     out["InvestigationId"] = value["investigation_id"]
     if "indicator_type" in value:
         import capo_detective.types.indicator_type
 
-        out["IndicatorType"] = capo_detective.types.indicator_type.serialize_json(
+        out["IndicatorType"] = capo_detective.types.indicator_type._serialize_json(
             value["indicator_type"]
         )
     if "next_token" in value:

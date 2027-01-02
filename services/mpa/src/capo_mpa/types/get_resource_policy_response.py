@@ -25,7 +25,7 @@ class GetResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcePolicyResponse:
+def _deserialize_json(data: dict) -> GetResourcePolicyResponse:
     out: GetResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetResourcePolicyResponse:
     if data.get("PolicyType") is not None:
         import capo_mpa.types.policy_type
 
-        out["policy_type"] = capo_mpa.types.policy_type.deserialize_json(
+        out["policy_type"] = capo_mpa.types.policy_type._deserialize_json(
             data["PolicyType"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetResourcePolicyResponse:
     return out
 
 
-def redact_sensitive(value: GetResourcePolicyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourcePolicyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_document" in value:
         out["policy_document"] = "*** Sensitive Data Redacted ***"

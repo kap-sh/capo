@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DuplicateRequest":
-            raise capo_servicediscovery.errors.duplicate_request.DuplicateRequest.from_cbor(
+            raise capo_servicediscovery.errors.duplicate_request.DuplicateRequest._from_cbor(
                 data, message, response=response
             )
         case "InstanceNotFound":
-            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound._from_cbor(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "ResourceInUse":
-            raise capo_servicediscovery.errors.resource_in_use.ResourceInUse.from_cbor(
+            raise capo_servicediscovery.errors.resource_in_use.ResourceInUse._from_cbor(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> (
     capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse
 ):
-    out: capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse = capo_servicediscovery.types.deregister_instance_response.deserialize_cbor(
+    out: capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse = capo_servicediscovery.types.deregister_instance_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> (
     capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse
 ):
-    out: capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse = capo_servicediscovery.types.deregister_instance_response.deserialize_cbor(
+    out: capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse = capo_servicediscovery.types.deregister_instance_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -128,7 +128,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.deregister_instance_request.serialize_cbor(input_)
+        capo_servicediscovery.types.deregister_instance_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

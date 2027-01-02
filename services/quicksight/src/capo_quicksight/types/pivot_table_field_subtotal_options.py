@@ -14,14 +14,14 @@ class PivotTableFieldSubtotalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldSubtotalOptions) -> dict:
+def _serialize_json(value: PivotTableFieldSubtotalOptions) -> dict:
     out: dict = {}
     if "field_id" in value:
         out["FieldId"] = value["field_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableFieldSubtotalOptions:
+def _deserialize_json(data: dict) -> PivotTableFieldSubtotalOptions:
     out: PivotTableFieldSubtotalOptions = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]

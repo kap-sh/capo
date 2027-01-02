@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_pinpoint.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pinpoint.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,9 @@ def handle_response(
     out: capo_pinpoint.types.list_templates_response.ListTemplatesResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["templates_response"] = (
-            capo_pinpoint.types.templates_response.deserialize_json(json.loads(payload))
+            capo_pinpoint.types.templates_response._deserialize_json(
+                json.loads(payload)
+            )
         )
     return out
 
@@ -76,7 +78,9 @@ async def async_handle_response(
     out: capo_pinpoint.types.list_templates_response.ListTemplatesResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["templates_response"] = (
-            capo_pinpoint.types.templates_response.deserialize_json(json.loads(payload))
+            capo_pinpoint.types.templates_response._deserialize_json(
+                json.loads(payload)
+            )
         )
     return out
 

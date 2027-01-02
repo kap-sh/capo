@@ -28,7 +28,7 @@ class CreateAttributeGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAttributeGroupRequest) -> dict:
+def _serialize_json(value: CreateAttributeGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: CreateAttributeGroupRequest) -> dict:
     if "tags" in value:
         import capo_service_catalog_appregistry.types.tags
 
-        out["tags"] = capo_service_catalog_appregistry.types.tags.serialize_json(
+        out["tags"] = capo_service_catalog_appregistry.types.tags._serialize_json(
             value["tags"]
         )
     out["clientToken"] = value["client_token"]

@@ -17,22 +17,22 @@ class BatchUpdateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateJobRequest) -> dict:
+def _serialize_json(value: BatchUpdateJobRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.batch_update_job_items
 
-    out["jobs"] = capo_deadline.types.batch_update_job_items.serialize_json(
+    out["jobs"] = capo_deadline.types.batch_update_job_items._serialize_json(
         value["jobs"]
     )
     return out
 
 
-def redact_sensitive(value: BatchUpdateJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobs" in value:
         import capo_deadline.types.batch_update_job_items
 
-        out["jobs"] = capo_deadline.types.batch_update_job_items.redact_sensitive(
+        out["jobs"] = capo_deadline.types.batch_update_job_items._redact_sensitive(
             value["jobs"]
         )
     return out

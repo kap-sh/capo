@@ -14,31 +14,31 @@ class GetArchiveSearchResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResultsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResultsResponse:
     out: GetArchiveSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_mailmanager.types.rows_list
 
-        out["rows"] = capo_mailmanager.types.rows_list.deserialize_aws_json_1_0(
+        out["rows"] = capo_mailmanager.types.rows_list._deserialize_aws_json_1_0(
             data["Rows"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetArchiveSearchResultsResponse:
+def _deserialize_cbor(data: dict) -> GetArchiveSearchResultsResponse:
     out: GetArchiveSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_mailmanager.types.rows_list
 
-        out["rows"] = capo_mailmanager.types.rows_list.deserialize_cbor(data["Rows"])
+        out["rows"] = capo_mailmanager.types.rows_list._deserialize_cbor(data["Rows"])
     return out
 
 
-def redact_sensitive(value: GetArchiveSearchResultsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetArchiveSearchResultsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rows" in value:
         import capo_mailmanager.types.rows_list
 
-        out["rows"] = capo_mailmanager.types.rows_list.redact_sensitive(value["rows"])
+        out["rows"] = capo_mailmanager.types.rows_list._redact_sensitive(value["rows"])
     return out

@@ -9,5 +9,5 @@ RecommendationActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationActionType:
+def _deserialize_json(data: str) -> RecommendationActionType:
     return cast(RecommendationActionType, data)

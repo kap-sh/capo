@@ -27,13 +27,13 @@ class ListBillingViewSegmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillingViewSegmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBillingViewSegmentsRequest) -> dict:
     out: dict = {}
     if "time_range" in value:
         import capo_billing.types.billing_view_segment_time_range
 
         out["timeRange"] = (
-            capo_billing.types.billing_view_segment_time_range.serialize_aws_json_1_0(
+            capo_billing.types.billing_view_segment_time_range._serialize_aws_json_1_0(
                 value["time_range"]
             )
         )

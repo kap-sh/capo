@@ -20,19 +20,19 @@ class OAuthProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthProperties) -> dict:
+def _serialize_json(value: OAuthProperties) -> dict:
     out: dict = {}
     out["tokenUrl"] = value["token_url"]
     out["authCodeUrl"] = value["auth_code_url"]
     import capo_appflow.types.o_auth_scope_list
 
-    out["oAuthScopes"] = capo_appflow.types.o_auth_scope_list.serialize_json(
+    out["oAuthScopes"] = capo_appflow.types.o_auth_scope_list._serialize_json(
         value["o_auth_scopes"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> OAuthProperties:
+def _deserialize_json(data: dict) -> OAuthProperties:
     out: OAuthProperties = {}  # type: ignore[typeddict-item]
     if data.get("tokenUrl") is not None:
         out["token_url"] = data["tokenUrl"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> OAuthProperties:
     if data.get("oAuthScopes") is not None:
         import capo_appflow.types.o_auth_scope_list
 
-        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list.deserialize_json(
+        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list._deserialize_json(
             data["oAuthScopes"]
         )
     else:

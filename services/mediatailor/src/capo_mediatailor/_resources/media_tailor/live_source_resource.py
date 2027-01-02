@@ -81,7 +81,7 @@ class LiveSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLiveSource")
         )
         input_: capo_mediatailor.types.create_live_source_request.CreateLiveSourceRequest = {
@@ -131,7 +131,7 @@ class LiveSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeLiveSource")
         )
         input_: capo_mediatailor.types.describe_live_source_request.DescribeLiveSourceRequest = {
@@ -180,7 +180,7 @@ class LiveSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLiveSource")
         )
         input_: capo_mediatailor.types.update_live_source_request.UpdateLiveSourceRequest = {
@@ -228,7 +228,7 @@ class LiveSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLiveSource")
         )
         input_: capo_mediatailor.types.delete_live_source_request.DeleteLiveSourceRequest = {
@@ -277,7 +277,7 @@ class LiveSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLiveSources")
         )
         input_: capo_mediatailor.types.list_live_sources_request.ListLiveSourcesRequest = {
@@ -339,7 +339,7 @@ class AsyncLiveSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLiveSource")
         )
         input_: capo_mediatailor.types.create_live_source_request.CreateLiveSourceRequest = {
@@ -390,7 +390,7 @@ class AsyncLiveSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeLiveSource")
         )
         input_: capo_mediatailor.types.describe_live_source_request.DescribeLiveSourceRequest = {
@@ -440,7 +440,7 @@ class AsyncLiveSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLiveSource")
         )
         input_: capo_mediatailor.types.update_live_source_request.UpdateLiveSourceRequest = {
@@ -489,7 +489,7 @@ class AsyncLiveSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLiveSource")
         )
         input_: capo_mediatailor.types.delete_live_source_request.DeleteLiveSourceRequest = {
@@ -539,7 +539,7 @@ class AsyncLiveSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLiveSources")
         )
         input_: capo_mediatailor.types.list_live_sources_request.ListLiveSourcesRequest = {

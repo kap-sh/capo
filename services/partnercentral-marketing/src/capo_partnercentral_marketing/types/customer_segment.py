@@ -12,9 +12,9 @@ CustomerSegment: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomerSegment) -> str:
+def _serialize_cbor(value: CustomerSegment) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> CustomerSegment:
+def _deserialize_cbor(data: str) -> CustomerSegment:
     return cast(CustomerSegment, data)

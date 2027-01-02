@@ -24,7 +24,7 @@ class UpdateEphemerisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEphemerisRequest) -> dict:
+def _serialize_json(value: UpdateEphemerisRequest) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     if "name" in value:

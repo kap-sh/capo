@@ -44,14 +44,14 @@ class CustomJWTAuthorizerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
+def _serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
     out: dict = {}
     out["discoveryUrl"] = value["discovery_url"]
     if "allowed_audience" in value:
         import capo_agent_registry_control.types.allowed_audience_list
 
         out["allowedAudience"] = (
-            capo_agent_registry_control.types.allowed_audience_list.serialize_json(
+            capo_agent_registry_control.types.allowed_audience_list._serialize_json(
                 value["allowed_audience"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.allowed_clients_list
 
         out["allowedClients"] = (
-            capo_agent_registry_control.types.allowed_clients_list.serialize_json(
+            capo_agent_registry_control.types.allowed_clients_list._serialize_json(
                 value["allowed_clients"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.allowed_scopes_type
 
         out["allowedScopes"] = (
-            capo_agent_registry_control.types.allowed_scopes_type.serialize_json(
+            capo_agent_registry_control.types.allowed_scopes_type._serialize_json(
                 value["allowed_scopes"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.custom_claim_validations_type
 
         out["customClaims"] = (
-            capo_agent_registry_control.types.custom_claim_validations_type.serialize_json(
+            capo_agent_registry_control.types.custom_claim_validations_type._serialize_json(
                 value["custom_claims"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.private_endpoint
 
         out["privateEndpoint"] = (
-            capo_agent_registry_control.types.private_endpoint.serialize_json(
+            capo_agent_registry_control.types.private_endpoint._serialize_json(
                 value["private_endpoint"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_agent_registry_control.types.private_endpoint_overrides
 
         out["privateEndpointOverrides"] = (
-            capo_agent_registry_control.types.private_endpoint_overrides.serialize_json(
+            capo_agent_registry_control.types.private_endpoint_overrides._serialize_json(
                 value["private_endpoint_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
+def _deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
     out: CustomJWTAuthorizerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("discoveryUrl") is not None:
         out["discovery_url"] = data["discoveryUrl"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.allowed_audience_list
 
         out["allowed_audience"] = (
-            capo_agent_registry_control.types.allowed_audience_list.deserialize_json(
+            capo_agent_registry_control.types.allowed_audience_list._deserialize_json(
                 data["allowedAudience"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.allowed_clients_list
 
         out["allowed_clients"] = (
-            capo_agent_registry_control.types.allowed_clients_list.deserialize_json(
+            capo_agent_registry_control.types.allowed_clients_list._deserialize_json(
                 data["allowedClients"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.allowed_scopes_type
 
         out["allowed_scopes"] = (
-            capo_agent_registry_control.types.allowed_scopes_type.deserialize_json(
+            capo_agent_registry_control.types.allowed_scopes_type._deserialize_json(
                 data["allowedScopes"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.custom_claim_validations_type
 
         out["custom_claims"] = (
-            capo_agent_registry_control.types.custom_claim_validations_type.deserialize_json(
+            capo_agent_registry_control.types.custom_claim_validations_type._deserialize_json(
                 data["customClaims"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.private_endpoint
 
         out["private_endpoint"] = (
-            capo_agent_registry_control.types.private_endpoint.deserialize_json(
+            capo_agent_registry_control.types.private_endpoint._deserialize_json(
                 data["privateEndpoint"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_agent_registry_control.types.private_endpoint_overrides
 
         out["private_endpoint_overrides"] = (
-            capo_agent_registry_control.types.private_endpoint_overrides.deserialize_json(
+            capo_agent_registry_control.types.private_endpoint_overrides._deserialize_json(
                 data["privateEndpointOverrides"]
             )
         )

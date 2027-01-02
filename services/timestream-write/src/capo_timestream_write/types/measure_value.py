@@ -20,13 +20,15 @@ class MeasureValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MeasureValue) -> dict:
+def _serialize_aws_json_1_0(value: MeasureValue) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     import capo_timestream_write.types.measure_value_type
 
-    out["Type"] = capo_timestream_write.types.measure_value_type.serialize_aws_json_1_0(
-        value["type"]
+    out["Type"] = (
+        capo_timestream_write.types.measure_value_type._serialize_aws_json_1_0(
+            value["type"]
+        )
     )
     return out

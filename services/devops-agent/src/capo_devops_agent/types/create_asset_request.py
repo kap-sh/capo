@@ -26,14 +26,14 @@ class CreateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetRequest) -> dict:
+def _serialize_json(value: CreateAssetRequest) -> dict:
     out: dict = {}
     out["assetType"] = value["asset_type"]
     if "metadata" in value:
         out["metadata"] = value["metadata"]
     import capo_devops_agent.types.asset_content
 
-    out["content"] = capo_devops_agent.types.asset_content.serialize_json(
+    out["content"] = capo_devops_agent.types.asset_content._serialize_json(
         value["content"]
     )
     if "client_token" in value:

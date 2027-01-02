@@ -28,7 +28,7 @@ class GetBucketsAggregationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBucketsAggregationRequest) -> dict:
+def _serialize_json(value: GetBucketsAggregationRequest) -> dict:
     out: dict = {}
     if "index_name" in value:
         out["indexName"] = value["index_name"]
@@ -39,7 +39,7 @@ def serialize_json(value: GetBucketsAggregationRequest) -> dict:
     import capo_iot.types.buckets_aggregation_type
 
     out["bucketsAggregationType"] = (
-        capo_iot.types.buckets_aggregation_type.serialize_json(
+        capo_iot.types.buckets_aggregation_type._serialize_json(
             value["buckets_aggregation_type"]
         )
     )

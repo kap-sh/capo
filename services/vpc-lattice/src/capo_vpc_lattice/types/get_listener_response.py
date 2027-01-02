@@ -40,7 +40,7 @@ class GetListenerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetListenerResponse:
+def _deserialize_json(data: dict) -> GetListenerResponse:
     out: GetListenerResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -59,19 +59,19 @@ def deserialize_json(data: dict) -> GetListenerResponse:
     if data.get("defaultAction") is not None:
         import capo_vpc_lattice.types.rule_action
 
-        out["default_action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
+        out["default_action"] = capo_vpc_lattice.types.rule_action._deserialize_json(
             data["defaultAction"]
         )
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

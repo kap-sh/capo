@@ -42,47 +42,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_license_manager.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_license_manager.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AuthorizationException":
-            raise capo_license_manager.errors.authorization_exception.AuthorizationException.from_aws_json_1_1(
+            raise capo_license_manager.errors.authorization_exception.AuthorizationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntitlementNotAllowedException":
-            raise capo_license_manager.errors.entitlement_not_allowed_exception.EntitlementNotAllowedException.from_aws_json_1_1(
+            raise capo_license_manager.errors.entitlement_not_allowed_exception.EntitlementNotAllowedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_license_manager.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_license_manager.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoEntitlementsAllowedException":
-            raise capo_license_manager.errors.no_entitlements_allowed_exception.NoEntitlementsAllowedException.from_aws_json_1_1(
+            raise capo_license_manager.errors.no_entitlements_allowed_exception.NoEntitlementsAllowedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RateLimitExceededException":
-            raise capo_license_manager.errors.rate_limit_exceeded_exception.RateLimitExceededException.from_aws_json_1_1(
+            raise capo_license_manager.errors.rate_limit_exceeded_exception.RateLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RedirectException":
-            raise capo_license_manager.errors.redirect_exception.RedirectException.from_aws_json_1_1(
+            raise capo_license_manager.errors.redirect_exception.RedirectException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_license_manager.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_license_manager.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_license_manager.errors.server_internal_exception.ServerInternalException.from_aws_json_1_1(
+            raise capo_license_manager.errors.server_internal_exception.ServerInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedDigitalSignatureMethodException":
-            raise capo_license_manager.errors.unsupported_digital_signature_method_exception.UnsupportedDigitalSignatureMethodException.from_aws_json_1_1(
+            raise capo_license_manager.errors.unsupported_digital_signature_method_exception.UnsupportedDigitalSignatureMethodException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_license_manager.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_license_manager.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse:
-    out: capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse = capo_license_manager.types.checkout_borrow_license_response.deserialize_aws_json_1_1(
+    out: capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse = capo_license_manager.types.checkout_borrow_license_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -101,7 +101,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse:
-    out: capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse = capo_license_manager.types.checkout_borrow_license_response.deserialize_aws_json_1_1(
+    out: capo_license_manager.types.checkout_borrow_license_response.CheckoutBorrowLicenseResponse = capo_license_manager.types.checkout_borrow_license_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -152,7 +152,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSLicenseManager.CheckoutBorrowLicense"
     body: bytes | None = json.dumps(
-        capo_license_manager.types.checkout_borrow_license_request.serialize_aws_json_1_1(
+        capo_license_manager.types.checkout_borrow_license_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

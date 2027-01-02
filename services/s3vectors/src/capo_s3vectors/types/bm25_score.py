@@ -16,7 +16,7 @@ class Bm25Score(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Bm25Score:
+def _deserialize_json(data: dict) -> Bm25Score:
     out: Bm25Score = {}  # type: ignore[typeddict-item]
     if data.get("metadataKey") is not None:
         out["metadata_key"] = data["metadataKey"]

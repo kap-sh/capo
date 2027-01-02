@@ -17,14 +17,14 @@ class Spend(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Spend) -> dict:
+def _serialize_aws_json_1_1(value: Spend) -> dict:
     out: dict = {}
     out["Amount"] = value["amount"]
     out["Unit"] = value["unit"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Spend:
+def _deserialize_aws_json_1_1(data: dict) -> Spend:
     out: Spend = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:
         out["amount"] = data["Amount"]

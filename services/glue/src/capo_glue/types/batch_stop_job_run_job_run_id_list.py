@@ -9,5 +9,5 @@ BatchStopJobRunJobRunIdList: TypeAlias = list["capo_glue.types.id_string.IdStrin
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStopJobRunJobRunIdList) -> list:
+def _serialize_aws_json_1_1(value: BatchStopJobRunJobRunIdList) -> list:
     return list(value)

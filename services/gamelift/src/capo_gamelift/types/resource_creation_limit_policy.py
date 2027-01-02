@@ -20,7 +20,7 @@ class ResourceCreationLimitPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceCreationLimitPolicy) -> dict:
+def _serialize_aws_json_1_1(value: ResourceCreationLimitPolicy) -> dict:
     out: dict = {}
     if "new_game_sessions_per_creator" in value:
         out["NewGameSessionsPerCreator"] = value["new_game_sessions_per_creator"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ResourceCreationLimitPolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceCreationLimitPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceCreationLimitPolicy:
     out: ResourceCreationLimitPolicy = {}  # type: ignore[typeddict-item]
     if data.get("NewGameSessionsPerCreator") is not None:
         out["new_game_sessions_per_creator"] = data["NewGameSessionsPerCreator"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceCreationLimitPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceCreationLimitPolicy) -> dict:
+def _serialize_cbor(value: ResourceCreationLimitPolicy) -> dict:
     out: dict = {}
     if "new_game_sessions_per_creator" in value:
         out["NewGameSessionsPerCreator"] = value["new_game_sessions_per_creator"]
@@ -48,7 +48,7 @@ def serialize_cbor(value: ResourceCreationLimitPolicy) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ResourceCreationLimitPolicy:
+def _deserialize_cbor(data: dict) -> ResourceCreationLimitPolicy:
     out: ResourceCreationLimitPolicy = {}  # type: ignore[typeddict-item]
     if data.get("NewGameSessionsPerCreator") is not None:
         out["new_game_sessions_per_creator"] = data["NewGameSessionsPerCreator"]

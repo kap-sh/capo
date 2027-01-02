@@ -17,7 +17,7 @@ class ListTagsForResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "next_token" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsForResourceInput) -> dict:
+def _serialize_cbor(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "next_token" in value:

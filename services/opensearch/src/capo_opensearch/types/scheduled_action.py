@@ -36,7 +36,7 @@ class ScheduledAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduledAction:
+def _deserialize_json(data: dict) -> ScheduledAction:
     out: ScheduledAction = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ScheduledAction:
     if data.get("Type") is not None:
         import capo_opensearch.types.action_type
 
-        out["type"] = capo_opensearch.types.action_type.deserialize_json(data["Type"])
+        out["type"] = capo_opensearch.types.action_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ScheduledAction:
     if data.get("Severity") is not None:
         import capo_opensearch.types.action_severity
 
-        out["severity"] = capo_opensearch.types.action_severity.deserialize_json(
+        out["severity"] = capo_opensearch.types.action_severity._deserialize_json(
             data["Severity"]
         )
     else:
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> ScheduledAction:
     if data.get("ScheduledBy") is not None:
         import capo_opensearch.types.scheduled_by
 
-        out["scheduled_by"] = capo_opensearch.types.scheduled_by.deserialize_json(
+        out["scheduled_by"] = capo_opensearch.types.scheduled_by._deserialize_json(
             data["ScheduledBy"]
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.action_status
 
-        out["status"] = capo_opensearch.types.action_status.deserialize_json(
+        out["status"] = capo_opensearch.types.action_status._deserialize_json(
             data["Status"]
         )
     if data.get("Mandatory") is not None:

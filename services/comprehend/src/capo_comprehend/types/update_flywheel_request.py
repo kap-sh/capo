@@ -27,7 +27,7 @@ class UpdateFlywheelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFlywheelRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFlywheelRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     if "active_model_arn" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateFlywheelRequest) -> dict:
         import capo_comprehend.types.update_data_security_config
 
         out["DataSecurityConfig"] = (
-            capo_comprehend.types.update_data_security_config.serialize_aws_json_1_1(
+            capo_comprehend.types.update_data_security_config._serialize_aws_json_1_1(
                 value["data_security_config"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateFlywheelRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFlywheelRequest) -> dict:
+def _serialize_cbor(value: UpdateFlywheelRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     if "active_model_arn" in value:
@@ -57,7 +57,7 @@ def serialize_cbor(value: UpdateFlywheelRequest) -> dict:
         import capo_comprehend.types.update_data_security_config
 
         out["DataSecurityConfig"] = (
-            capo_comprehend.types.update_data_security_config.serialize_cbor(
+            capo_comprehend.types.update_data_security_config._serialize_cbor(
                 value["data_security_config"]
             )
         )

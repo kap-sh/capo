@@ -26,13 +26,13 @@ class PivotTableFieldOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldOptions) -> dict:
+def _serialize_json(value: PivotTableFieldOptions) -> dict:
     out: dict = {}
     if "selected_field_options" in value:
         import capo_quicksight.types.pivot_table_field_option_list
 
         out["SelectedFieldOptions"] = (
-            capo_quicksight.types.pivot_table_field_option_list.serialize_json(
+            capo_quicksight.types.pivot_table_field_option_list._serialize_json(
                 value["selected_field_options"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: PivotTableFieldOptions) -> dict:
         import capo_quicksight.types.pivot_table_data_path_option_list
 
         out["DataPathOptions"] = (
-            capo_quicksight.types.pivot_table_data_path_option_list.serialize_json(
+            capo_quicksight.types.pivot_table_data_path_option_list._serialize_json(
                 value["data_path_options"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: PivotTableFieldOptions) -> dict:
         import capo_quicksight.types.pivot_table_field_collapse_state_option_list
 
         out["CollapseStateOptions"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state_option_list.serialize_json(
+            capo_quicksight.types.pivot_table_field_collapse_state_option_list._serialize_json(
                 value["collapse_state_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableFieldOptions:
+def _deserialize_json(data: dict) -> PivotTableFieldOptions:
     out: PivotTableFieldOptions = {}  # type: ignore[typeddict-item]
     if data.get("SelectedFieldOptions") is not None:
         import capo_quicksight.types.pivot_table_field_option_list
 
         out["selected_field_options"] = (
-            capo_quicksight.types.pivot_table_field_option_list.deserialize_json(
+            capo_quicksight.types.pivot_table_field_option_list._deserialize_json(
                 data["SelectedFieldOptions"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PivotTableFieldOptions:
         import capo_quicksight.types.pivot_table_data_path_option_list
 
         out["data_path_options"] = (
-            capo_quicksight.types.pivot_table_data_path_option_list.deserialize_json(
+            capo_quicksight.types.pivot_table_data_path_option_list._deserialize_json(
                 data["DataPathOptions"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> PivotTableFieldOptions:
         import capo_quicksight.types.pivot_table_field_collapse_state_option_list
 
         out["collapse_state_options"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state_option_list.deserialize_json(
+            capo_quicksight.types.pivot_table_field_collapse_state_option_list._deserialize_json(
                 data["CollapseStateOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableFieldOptions) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableFieldOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_path_options" in value:
         import capo_quicksight.types.pivot_table_data_path_option_list
 
         out["data_path_options"] = (
-            capo_quicksight.types.pivot_table_data_path_option_list.redact_sensitive(
+            capo_quicksight.types.pivot_table_data_path_option_list._redact_sensitive(
                 value["data_path_options"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: PivotTableFieldOptions) -> dict[str, Any]:
         import capo_quicksight.types.pivot_table_field_collapse_state_option_list
 
         out["collapse_state_options"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state_option_list.redact_sensitive(
+            capo_quicksight.types.pivot_table_field_collapse_state_option_list._redact_sensitive(
                 value["collapse_state_options"]
             )
         )

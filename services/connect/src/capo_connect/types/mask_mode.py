@@ -9,5 +9,5 @@ MaskMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaskMode) -> str:
+def _serialize_json(value: MaskMode) -> str:
     return value

@@ -11,9 +11,9 @@ EncryptionAlgorithmSpec: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionAlgorithmSpec) -> str:
+def _serialize_aws_json_1_1(value: EncryptionAlgorithmSpec) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EncryptionAlgorithmSpec:
+def _deserialize_aws_json_1_1(data: str) -> EncryptionAlgorithmSpec:
     return cast(EncryptionAlgorithmSpec, data)

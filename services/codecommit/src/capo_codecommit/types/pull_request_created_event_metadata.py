@@ -21,7 +21,7 @@ class PullRequestCreatedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequestCreatedEventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestCreatedEventMetadata:
     out: PullRequestCreatedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]

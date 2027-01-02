@@ -46,7 +46,7 @@ OptimizationConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OptimizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
         import capo_sagemaker.types.model_quantization_config
 
         return {
-            "ModelQuantizationConfig": capo_sagemaker.types.model_quantization_config.serialize_aws_json_1_1(
+            "ModelQuantizationConfig": capo_sagemaker.types.model_quantization_config._serialize_aws_json_1_1(
                 value["ModelQuantizationConfig"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
         import capo_sagemaker.types.model_compilation_config
 
         return {
-            "ModelCompilationConfig": capo_sagemaker.types.model_compilation_config.serialize_aws_json_1_1(
+            "ModelCompilationConfig": capo_sagemaker.types.model_compilation_config._serialize_aws_json_1_1(
                 value["ModelCompilationConfig"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
         import capo_sagemaker.types.model_sharding_config
 
         return {
-            "ModelShardingConfig": capo_sagemaker.types.model_sharding_config.serialize_aws_json_1_1(
+            "ModelShardingConfig": capo_sagemaker.types.model_sharding_config._serialize_aws_json_1_1(
                 value["ModelShardingConfig"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
         import capo_sagemaker.types.model_speculative_decoding_config
 
         return {
-            "ModelSpeculativeDecodingConfig": capo_sagemaker.types.model_speculative_decoding_config.serialize_aws_json_1_1(
+            "ModelSpeculativeDecodingConfig": capo_sagemaker.types.model_speculative_decoding_config._serialize_aws_json_1_1(
                 value["ModelSpeculativeDecodingConfig"]
             )
         }
@@ -87,12 +87,12 @@ def serialize_aws_json_1_1(value: OptimizationConfig) -> dict:
         raise SerializationError("OptimizationConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationConfig:
     if data.get("ModelQuantizationConfig") is not None:
         import capo_sagemaker.types.model_quantization_config
 
         return {
-            "ModelQuantizationConfig": capo_sagemaker.types.model_quantization_config.deserialize_aws_json_1_1(
+            "ModelQuantizationConfig": capo_sagemaker.types.model_quantization_config._deserialize_aws_json_1_1(
                 data["ModelQuantizationConfig"]
             )
         }
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationConfig:
         import capo_sagemaker.types.model_compilation_config
 
         return {
-            "ModelCompilationConfig": capo_sagemaker.types.model_compilation_config.deserialize_aws_json_1_1(
+            "ModelCompilationConfig": capo_sagemaker.types.model_compilation_config._deserialize_aws_json_1_1(
                 data["ModelCompilationConfig"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationConfig:
         import capo_sagemaker.types.model_sharding_config
 
         return {
-            "ModelShardingConfig": capo_sagemaker.types.model_sharding_config.deserialize_aws_json_1_1(
+            "ModelShardingConfig": capo_sagemaker.types.model_sharding_config._deserialize_aws_json_1_1(
                 data["ModelShardingConfig"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationConfig:
         import capo_sagemaker.types.model_speculative_decoding_config
 
         return {
-            "ModelSpeculativeDecodingConfig": capo_sagemaker.types.model_speculative_decoding_config.deserialize_aws_json_1_1(
+            "ModelSpeculativeDecodingConfig": capo_sagemaker.types.model_speculative_decoding_config._deserialize_aws_json_1_1(
                 data["ModelSpeculativeDecodingConfig"]
             )
         }

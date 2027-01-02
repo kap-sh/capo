@@ -19,23 +19,23 @@ class RowScope(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RowScope) -> dict:
+def _serialize_cbor(value: RowScope) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     import capo_cloudwatchomni.types.row_scope_operator
 
-    out["operator"] = capo_cloudwatchomni.types.row_scope_operator.serialize_cbor(
+    out["operator"] = capo_cloudwatchomni.types.row_scope_operator._serialize_cbor(
         value["operator"]
     )
     import capo_cloudwatchomni.types.row_scope_value_list
 
-    out["values"] = capo_cloudwatchomni.types.row_scope_value_list.serialize_cbor(
+    out["values"] = capo_cloudwatchomni.types.row_scope_value_list._serialize_cbor(
         value["values"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> RowScope:
+def _deserialize_cbor(data: dict) -> RowScope:
     out: RowScope = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]
@@ -44,8 +44,10 @@ def deserialize_cbor(data: dict) -> RowScope:
     if data.get("operator") is not None:
         import capo_cloudwatchomni.types.row_scope_operator
 
-        out["operator"] = capo_cloudwatchomni.types.row_scope_operator.deserialize_cbor(
-            data["operator"]
+        out["operator"] = (
+            capo_cloudwatchomni.types.row_scope_operator._deserialize_cbor(
+                data["operator"]
+            )
         )
     else:
         import typing
@@ -56,8 +58,10 @@ def deserialize_cbor(data: dict) -> RowScope:
     if data.get("values") is not None:
         import capo_cloudwatchomni.types.row_scope_value_list
 
-        out["values"] = capo_cloudwatchomni.types.row_scope_value_list.deserialize_cbor(
-            data["values"]
+        out["values"] = (
+            capo_cloudwatchomni.types.row_scope_value_list._deserialize_cbor(
+                data["values"]
+            )
         )
     else:
         out["values"] = []

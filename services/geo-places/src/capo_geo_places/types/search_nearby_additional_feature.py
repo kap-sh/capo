@@ -12,5 +12,5 @@ SearchNearbyAdditionalFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchNearbyAdditionalFeature) -> str:
+def _serialize_json(value: SearchNearbyAdditionalFeature) -> str:
     return value

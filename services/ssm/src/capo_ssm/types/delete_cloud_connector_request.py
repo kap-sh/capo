@@ -14,7 +14,7 @@ class DeleteCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCloudConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCloudConnectorRequest) -> dict:
     out: dict = {}
     out["CloudConnectorId"] = value["cloud_connector_id"]
     return out

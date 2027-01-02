@@ -6,5 +6,5 @@ QueryTransformationMode: TypeAlias = Literal["TEXT_TO_SQL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTransformationMode) -> str:
+def _serialize_json(value: QueryTransformationMode) -> str:
     return value

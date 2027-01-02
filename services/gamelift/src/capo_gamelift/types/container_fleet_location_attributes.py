@@ -26,7 +26,7 @@ class ContainerFleetLocationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
     out: ContainerFleetLocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
         import capo_gamelift.types.container_fleet_location_status
 
         out["status"] = (
-            capo_gamelift.types.container_fleet_location_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_location_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_status._deserialize_aws_json_1_1(
                 data["PlayerGatewayStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerFleetLocationAttributes:
+def _deserialize_cbor(data: dict) -> ContainerFleetLocationAttributes:
     out: ContainerFleetLocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> ContainerFleetLocationAttributes:
         import capo_gamelift.types.container_fleet_location_status
 
         out["status"] = (
-            capo_gamelift.types.container_fleet_location_status.deserialize_cbor(
+            capo_gamelift.types.container_fleet_location_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> ContainerFleetLocationAttributes:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_cbor(
+            capo_gamelift.types.player_gateway_status._deserialize_cbor(
                 data["PlayerGatewayStatus"]
             )
         )

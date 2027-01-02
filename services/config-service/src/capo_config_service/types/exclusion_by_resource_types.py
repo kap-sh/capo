@@ -16,26 +16,26 @@ class ExclusionByResourceTypes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExclusionByResourceTypes) -> dict:
+def _serialize_aws_json_1_1(value: ExclusionByResourceTypes) -> dict:
     out: dict = {}
     if "resource_types" in value:
         import capo_config_service.types.resource_type_list
 
         out["resourceTypes"] = (
-            capo_config_service.types.resource_type_list.serialize_aws_json_1_1(
+            capo_config_service.types.resource_type_list._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExclusionByResourceTypes:
+def _deserialize_aws_json_1_1(data: dict) -> ExclusionByResourceTypes:
     out: ExclusionByResourceTypes = {}  # type: ignore[typeddict-item]
     if data.get("resourceTypes") is not None:
         import capo_config_service.types.resource_type_list
 
         out["resource_types"] = (
-            capo_config_service.types.resource_type_list.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type_list._deserialize_aws_json_1_1(
                 data["resourceTypes"]
             )
         )

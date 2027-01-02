@@ -23,32 +23,32 @@ class S3ComputeObjectChecksumOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3ComputeObjectChecksumOperation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "checksum_algorithm" in value:
         import capo_s3_control.types.compute_object_checksum_algorithm
 
-        capo_s3_control.types.compute_object_checksum_algorithm.serialize_xml(
+        capo_s3_control.types.compute_object_checksum_algorithm._serialize_xml(
             value["checksum_algorithm"], el, "ChecksumAlgorithm"
         )
     if "checksum_type" in value:
         import capo_s3_control.types.compute_object_checksum_type
 
-        capo_s3_control.types.compute_object_checksum_type.serialize_xml(
+        capo_s3_control.types.compute_object_checksum_type._serialize_xml(
             value["checksum_type"], el, "ChecksumType"
         )
 
 
-def deserialize_xml(el: Element) -> S3ComputeObjectChecksumOperation:
+def _deserialize_xml(el: Element) -> S3ComputeObjectChecksumOperation:
     out: S3ComputeObjectChecksumOperation = {}  # type: ignore[typeddict-item]
     child_checksum_algorithm = el.find("ChecksumAlgorithm")
     if child_checksum_algorithm is not None:
         import capo_s3_control.types.compute_object_checksum_algorithm
 
         out["checksum_algorithm"] = (
-            capo_s3_control.types.compute_object_checksum_algorithm.deserialize_xml(
+            capo_s3_control.types.compute_object_checksum_algorithm._deserialize_xml(
                 child_checksum_algorithm
             )
         )
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> S3ComputeObjectChecksumOperation:
         import capo_s3_control.types.compute_object_checksum_type
 
         out["checksum_type"] = (
-            capo_s3_control.types.compute_object_checksum_type.deserialize_xml(
+            capo_s3_control.types.compute_object_checksum_type._deserialize_xml(
                 child_checksum_type
             )
         )

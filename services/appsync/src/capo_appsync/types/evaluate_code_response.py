@@ -30,20 +30,20 @@ class EvaluateCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluateCodeResponse:
+def _deserialize_json(data: dict) -> EvaluateCodeResponse:
     out: EvaluateCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluationResult") is not None:
         out["evaluation_result"] = data["evaluationResult"]
     if data.get("error") is not None:
         import capo_appsync.types.evaluate_code_error_detail
 
-        out["error"] = capo_appsync.types.evaluate_code_error_detail.deserialize_json(
+        out["error"] = capo_appsync.types.evaluate_code_error_detail._deserialize_json(
             data["error"]
         )
     if data.get("logs") is not None:
         import capo_appsync.types.logs
 
-        out["logs"] = capo_appsync.types.logs.deserialize_json(data["logs"])
+        out["logs"] = capo_appsync.types.logs._deserialize_json(data["logs"])
     if data.get("stash") is not None:
         out["stash"] = data["stash"]
     if data.get("outErrors") is not None:

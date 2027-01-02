@@ -38,7 +38,7 @@ class PhoneNumberOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberOrder:
+def _deserialize_json(data: dict) -> PhoneNumberOrder:
     out: PhoneNumberOrder = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberOrderId") is not None:
         out["phone_number_order_id"] = data["PhoneNumberOrderId"]
@@ -46,46 +46,46 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime.types.phone_number_product_type
 
         out["product_type"] = (
-            capo_chime.types.phone_number_product_type.deserialize_json(
+            capo_chime.types.phone_number_product_type._deserialize_json(
                 data["ProductType"]
             )
         )
     if data.get("Status") is not None:
         import capo_chime.types.phone_number_order_status
 
-        out["status"] = capo_chime.types.phone_number_order_status.deserialize_json(
+        out["status"] = capo_chime.types.phone_number_order_status._deserialize_json(
             data["Status"]
         )
     if data.get("OrderedPhoneNumbers") is not None:
         import capo_chime.types.ordered_phone_number_list
 
         out["ordered_phone_numbers"] = (
-            capo_chime.types.ordered_phone_number_list.deserialize_json(
+            capo_chime.types.ordered_phone_number_list._deserialize_json(
                 data["OrderedPhoneNumbers"]
             )
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["created_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["created_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["UpdatedTimestamp"]
         )
     return out
 
 
-def redact_sensitive(value: PhoneNumberOrder) -> dict[str, Any]:
+def _redact_sensitive(value: PhoneNumberOrder) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ordered_phone_numbers" in value:
         import capo_chime.types.ordered_phone_number_list
 
         out["ordered_phone_numbers"] = (
-            capo_chime.types.ordered_phone_number_list.redact_sensitive(
+            capo_chime.types.ordered_phone_number_list._redact_sensitive(
                 value["ordered_phone_numbers"]
             )
         )

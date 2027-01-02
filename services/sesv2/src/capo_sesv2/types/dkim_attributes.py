@@ -40,7 +40,7 @@ class DkimAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DkimAttributes:
+def _deserialize_json(data: dict) -> DkimAttributes:
     out: DkimAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SigningEnabled") is not None:
         out["signing_enabled"] = data["SigningEnabled"]
@@ -49,18 +49,20 @@ def deserialize_json(data: dict) -> DkimAttributes:
     if data.get("Status") is not None:
         import capo_sesv2.types.dkim_status
 
-        out["status"] = capo_sesv2.types.dkim_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.dkim_status._deserialize_json(data["Status"])
     if data.get("Tokens") is not None:
         import capo_sesv2.types.dns_token_list
 
-        out["tokens"] = capo_sesv2.types.dns_token_list.deserialize_json(data["Tokens"])
+        out["tokens"] = capo_sesv2.types.dns_token_list._deserialize_json(
+            data["Tokens"]
+        )
     if data.get("SigningHostedZone") is not None:
         out["signing_hosted_zone"] = data["SigningHostedZone"]
     if data.get("SigningAttributesOrigin") is not None:
         import capo_sesv2.types.dkim_signing_attributes_origin
 
         out["signing_attributes_origin"] = (
-            capo_sesv2.types.dkim_signing_attributes_origin.deserialize_json(
+            capo_sesv2.types.dkim_signing_attributes_origin._deserialize_json(
                 data["SigningAttributesOrigin"]
             )
         )
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> DkimAttributes:
         import capo_sesv2.types.dkim_signing_key_length
 
         out["next_signing_key_length"] = (
-            capo_sesv2.types.dkim_signing_key_length.deserialize_json(
+            capo_sesv2.types.dkim_signing_key_length._deserialize_json(
                 data["NextSigningKeyLength"]
             )
         )
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> DkimAttributes:
         import capo_sesv2.types.dkim_signing_key_length
 
         out["current_signing_key_length"] = (
-            capo_sesv2.types.dkim_signing_key_length.deserialize_json(
+            capo_sesv2.types.dkim_signing_key_length._deserialize_json(
                 data["CurrentSigningKeyLength"]
             )
         )
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> DkimAttributes:
         import capo_sesv2.types.timestamp
 
         out["last_key_generation_timestamp"] = (
-            capo_sesv2.types.timestamp.deserialize_json(
+            capo_sesv2.types.timestamp._deserialize_json(
                 data["LastKeyGenerationTimestamp"]
             )
         )

@@ -11,20 +11,21 @@ StreetComponentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StreetComponentsList:
+def _deserialize_json(data: list) -> StreetComponentsList:
     import capo_geo_places.types.street_components
 
     out: StreetComponentsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.street_components.deserialize_json(item))
+        out.append(capo_geo_places.types.street_components._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: StreetComponentsList) -> list[Any]:
+def _redact_sensitive(value: StreetComponentsList) -> list[Any]:
     import capo_geo_places.types.street_components
 
     return [
-        capo_geo_places.types.street_components.redact_sensitive(item) for item in value
+        capo_geo_places.types.street_components._redact_sensitive(item)
+        for item in value
     ]

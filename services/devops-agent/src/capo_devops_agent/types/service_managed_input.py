@@ -48,27 +48,27 @@ class ServiceManagedInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceManagedInput) -> dict:
+def _serialize_json(value: ServiceManagedInput) -> dict:
     out: dict = {}
     out["hostAddress"] = value["host_address"]
     out["vpcId"] = value["vpc_id"]
     import capo_devops_agent.types.list_of_subnet_ids
 
-    out["subnetIds"] = capo_devops_agent.types.list_of_subnet_ids.serialize_json(
+    out["subnetIds"] = capo_devops_agent.types.list_of_subnet_ids._serialize_json(
         value["subnet_ids"]
     )
     if "security_group_ids" in value:
         import capo_devops_agent.types.list_of_security_group_ids
 
         out["securityGroupIds"] = (
-            capo_devops_agent.types.list_of_security_group_ids.serialize_json(
+            capo_devops_agent.types.list_of_security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "ip_address_type" in value:
         import capo_devops_agent.types.ip_address_type
 
-        out["ipAddressType"] = capo_devops_agent.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_devops_agent.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "ipv4_addresses_per_eni" in value:
@@ -76,7 +76,7 @@ def serialize_json(value: ServiceManagedInput) -> dict:
     if "port_ranges" in value:
         import capo_devops_agent.types.port_ranges
 
-        out["portRanges"] = capo_devops_agent.types.port_ranges.serialize_json(
+        out["portRanges"] = capo_devops_agent.types.port_ranges._serialize_json(
             value["port_ranges"]
         )
     if "certificate" in value:
@@ -85,7 +85,7 @@ def serialize_json(value: ServiceManagedInput) -> dict:
         import capo_devops_agent.types.resource_config_dns_resolution
 
         out["dnsResolution"] = (
-            capo_devops_agent.types.resource_config_dns_resolution.serialize_json(
+            capo_devops_agent.types.resource_config_dns_resolution._serialize_json(
                 value["dns_resolution"]
             )
         )

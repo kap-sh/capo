@@ -13,19 +13,19 @@ ScanCriterion: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ScanCriterion) -> dict:
+def _serialize_json(input_to_serialize: ScanCriterion) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_guardduty.types.scan_condition
         import capo_guardduty.types.scan_criterion_key
 
-        out[capo_guardduty.types.scan_criterion_key.serialize_json(key)] = (
-            capo_guardduty.types.scan_condition.serialize_json(value)
+        out[capo_guardduty.types.scan_criterion_key._serialize_json(key)] = (
+            capo_guardduty.types.scan_condition._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScanCriterion:
+def _deserialize_json(data: dict) -> ScanCriterion:
     out: ScanCriterion = {}
     for key, value in data.items():
         import capo_guardduty.types.scan_criterion_key
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ScanCriterion:
             continue
         import capo_guardduty.types.scan_condition
 
-        out[capo_guardduty.types.scan_criterion_key.deserialize_json(key)] = (
-            capo_guardduty.types.scan_condition.deserialize_json(value)
+        out[capo_guardduty.types.scan_criterion_key._deserialize_json(key)] = (
+            capo_guardduty.types.scan_condition._deserialize_json(value)
         )
     return out

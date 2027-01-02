@@ -26,13 +26,13 @@ class TrainedModelsConfigurationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelsConfigurationPolicy) -> dict:
+def _serialize_json(value: TrainedModelsConfigurationPolicy) -> dict:
     out: dict = {}
     if "container_logs" in value:
         import capo_cleanroomsml.types.logs_configuration_policy_list
 
         out["containerLogs"] = (
-            capo_cleanroomsml.types.logs_configuration_policy_list.serialize_json(
+            capo_cleanroomsml.types.logs_configuration_policy_list._serialize_json(
                 value["container_logs"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: TrainedModelsConfigurationPolicy) -> dict:
         import capo_cleanroomsml.types.metrics_configuration_policy
 
         out["containerMetrics"] = (
-            capo_cleanroomsml.types.metrics_configuration_policy.serialize_json(
+            capo_cleanroomsml.types.metrics_configuration_policy._serialize_json(
                 value["container_metrics"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: TrainedModelsConfigurationPolicy) -> dict:
         import capo_cleanroomsml.types.trained_model_artifact_max_size
 
         out["maxArtifactSize"] = (
-            capo_cleanroomsml.types.trained_model_artifact_max_size.serialize_json(
+            capo_cleanroomsml.types.trained_model_artifact_max_size._serialize_json(
                 value["max_artifact_size"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelsConfigurationPolicy:
+def _deserialize_json(data: dict) -> TrainedModelsConfigurationPolicy:
     out: TrainedModelsConfigurationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("containerLogs") is not None:
         import capo_cleanroomsml.types.logs_configuration_policy_list
 
         out["container_logs"] = (
-            capo_cleanroomsml.types.logs_configuration_policy_list.deserialize_json(
+            capo_cleanroomsml.types.logs_configuration_policy_list._deserialize_json(
                 data["containerLogs"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> TrainedModelsConfigurationPolicy:
         import capo_cleanroomsml.types.metrics_configuration_policy
 
         out["container_metrics"] = (
-            capo_cleanroomsml.types.metrics_configuration_policy.deserialize_json(
+            capo_cleanroomsml.types.metrics_configuration_policy._deserialize_json(
                 data["containerMetrics"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TrainedModelsConfigurationPolicy:
         import capo_cleanroomsml.types.trained_model_artifact_max_size
 
         out["max_artifact_size"] = (
-            capo_cleanroomsml.types.trained_model_artifact_max_size.deserialize_json(
+            capo_cleanroomsml.types.trained_model_artifact_max_size._deserialize_json(
                 data["maxArtifactSize"]
             )
         )

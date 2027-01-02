@@ -24,7 +24,7 @@ class VpcInfoPeeringOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInfoPeeringOptionsDetails) -> dict:
+def _serialize_json(value: VpcInfoPeeringOptionsDetails) -> dict:
     out: dict = {}
     if "allow_dns_resolution_from_remote_vpc" in value:
         out["AllowDnsResolutionFromRemoteVpc"] = value[
@@ -41,7 +41,7 @@ def serialize_json(value: VpcInfoPeeringOptionsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VpcInfoPeeringOptionsDetails:
+def _deserialize_json(data: dict) -> VpcInfoPeeringOptionsDetails:
     out: VpcInfoPeeringOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllowDnsResolutionFromRemoteVpc") is not None:
         out["allow_dns_resolution_from_remote_vpc"] = data[

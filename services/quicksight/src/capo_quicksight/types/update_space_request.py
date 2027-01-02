@@ -23,7 +23,7 @@ class UpdateSpaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSpaceRequest) -> dict:
+def _serialize_json(value: UpdateSpaceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateSpaceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateSpaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSpaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

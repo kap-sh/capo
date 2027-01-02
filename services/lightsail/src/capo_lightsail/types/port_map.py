@@ -13,20 +13,20 @@ PortMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: PortMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: PortMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_lightsail.types.container_service_protocol
 
         out[key] = (
-            capo_lightsail.types.container_service_protocol.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_protocol._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PortMap:
+def _deserialize_aws_json_1_1(data: dict) -> PortMap:
     out: PortMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMap:
         import capo_lightsail.types.container_service_protocol
 
         out[key] = (
-            capo_lightsail.types.container_service_protocol.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_protocol._deserialize_aws_json_1_1(
                 value
             )
         )

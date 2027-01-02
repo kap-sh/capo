@@ -21,13 +21,13 @@ class McpDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpDescriptor) -> dict:
+def _serialize_json(value: McpDescriptor) -> dict:
     out: dict = {}
     if "server" in value:
         import capo_bedrock_agentcore_control.types.server_definition
 
         out["server"] = (
-            capo_bedrock_agentcore_control.types.server_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.server_definition._serialize_json(
                 value["server"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: McpDescriptor) -> dict:
         import capo_bedrock_agentcore_control.types.tools_definition
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.tools_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.tools_definition._serialize_json(
                 value["tools"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> McpDescriptor:
+def _deserialize_json(data: dict) -> McpDescriptor:
     out: McpDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("server") is not None:
         import capo_bedrock_agentcore_control.types.server_definition
 
         out["server"] = (
-            capo_bedrock_agentcore_control.types.server_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.server_definition._deserialize_json(
                 data["server"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> McpDescriptor:
         import capo_bedrock_agentcore_control.types.tools_definition
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.tools_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.tools_definition._deserialize_json(
                 data["tools"]
             )
         )

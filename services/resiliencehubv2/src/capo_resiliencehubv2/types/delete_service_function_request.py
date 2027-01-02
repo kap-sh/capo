@@ -16,7 +16,7 @@ class DeleteServiceFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceFunctionRequest) -> dict:
+def _serialize_json(value: DeleteServiceFunctionRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["serviceFunctionId"] = value["service_function_id"]

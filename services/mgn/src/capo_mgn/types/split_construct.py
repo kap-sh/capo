@@ -14,7 +14,7 @@ class SplitConstruct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SplitConstruct) -> dict:
+def _serialize_json(value: SplitConstruct) -> dict:
     out: dict = {}
     if "cidr_block" in value:
         out["cidrBlock"] = value["cidr_block"]

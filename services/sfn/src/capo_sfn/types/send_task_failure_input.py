@@ -20,7 +20,7 @@ class SendTaskFailureInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendTaskFailureInput) -> dict:
+def _serialize_aws_json_1_0(value: SendTaskFailureInput) -> dict:
     out: dict = {}
     out["taskToken"] = value["task_token"]
     if "error" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: SendTaskFailureInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SendTaskFailureInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendTaskFailureInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:
         out["task_token"] = "*** Sensitive Data Redacted ***"

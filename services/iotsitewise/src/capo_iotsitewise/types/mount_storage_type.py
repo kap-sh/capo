@@ -7,9 +7,9 @@ MountStorageType: TypeAlias = Literal["SHARED_STORAGE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountStorageType) -> str:
+def _serialize_json(value: MountStorageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MountStorageType:
+def _deserialize_json(data: str) -> MountStorageType:
     return cast(MountStorageType, data)

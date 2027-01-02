@@ -17,7 +17,7 @@ class CheckSubdomainAvailabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckSubdomainAvailabilityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckSubdomainAvailabilityRequest) -> dict:
     out: dict = {}
     out["subdomainName"] = value["subdomain_name"]
     if "reserve" in value:

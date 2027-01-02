@@ -11,12 +11,12 @@ RecoveryPointByResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoveryPointByResourceList:
+def _deserialize_json(data: list) -> RecoveryPointByResourceList:
     import capo_backup.types.recovery_point_by_resource
 
     out: RecoveryPointByResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.recovery_point_by_resource.deserialize_json(item))
+        out.append(capo_backup.types.recovery_point_by_resource._deserialize_json(item))
     return out

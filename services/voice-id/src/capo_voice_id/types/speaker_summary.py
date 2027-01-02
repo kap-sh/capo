@@ -34,7 +34,7 @@ class SpeakerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SpeakerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> SpeakerSummary:
     out: SpeakerSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -47,27 +47,27 @@ def deserialize_aws_json_1_0(data: dict) -> SpeakerSummary:
     if data.get("CreatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["created_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["updated_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     if data.get("LastAccessedAt") is not None:
         import capo_voice_id.types.timestamp
 
         out["last_accessed_at"] = (
-            capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+            capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
                 data["LastAccessedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SpeakerSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SpeakerSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_speaker_id" in value:
         out["customer_speaker_id"] = "*** Sensitive Data Redacted ***"

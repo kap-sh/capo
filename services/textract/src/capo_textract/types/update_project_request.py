@@ -49,7 +49,7 @@ class UpdateProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
     out: dict = {}
     out["ProjectArn"] = value["project_arn"]
     if "project_description" in value:
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.extraction_configuration
 
         out["ExtractionConfiguration"] = (
-            capo_textract.types.extraction_configuration.serialize_aws_json_1_1(
+            capo_textract.types.extraction_configuration._serialize_aws_json_1_1(
                 value["extraction_configuration"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.generative_configuration
 
         out["GenerativeConfiguration"] = (
-            capo_textract.types.generative_configuration.serialize_aws_json_1_1(
+            capo_textract.types.generative_configuration._serialize_aws_json_1_1(
                 value["generative_configuration"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.custom_configuration
 
         out["CustomConfiguration"] = (
-            capo_textract.types.custom_configuration.serialize_aws_json_1_1(
+            capo_textract.types.custom_configuration._serialize_aws_json_1_1(
                 value["custom_configuration"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.splitter_configuration
 
         out["SplitterConfiguration"] = (
-            capo_textract.types.splitter_configuration.serialize_aws_json_1_1(
+            capo_textract.types.splitter_configuration._serialize_aws_json_1_1(
                 value["splitter_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.sensitive_data_configuration
 
         out["SensitiveDataConfiguration"] = (
-            capo_textract.types.sensitive_data_configuration.serialize_aws_json_1_1(
+            capo_textract.types.sensitive_data_configuration._serialize_aws_json_1_1(
                 value["sensitive_data_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_1(value: UpdateProjectRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProjectRequest) -> dict:
+def _serialize_cbor(value: UpdateProjectRequest) -> dict:
     out: dict = {}
     out["ProjectArn"] = value["project_arn"]
     if "project_description" in value:
@@ -115,7 +115,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.extraction_configuration
 
         out["ExtractionConfiguration"] = (
-            capo_textract.types.extraction_configuration.serialize_cbor(
+            capo_textract.types.extraction_configuration._serialize_cbor(
                 value["extraction_configuration"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.generative_configuration
 
         out["GenerativeConfiguration"] = (
-            capo_textract.types.generative_configuration.serialize_cbor(
+            capo_textract.types.generative_configuration._serialize_cbor(
                 value["generative_configuration"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.custom_configuration
 
         out["CustomConfiguration"] = (
-            capo_textract.types.custom_configuration.serialize_cbor(
+            capo_textract.types.custom_configuration._serialize_cbor(
                 value["custom_configuration"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.splitter_configuration
 
         out["SplitterConfiguration"] = (
-            capo_textract.types.splitter_configuration.serialize_cbor(
+            capo_textract.types.splitter_configuration._serialize_cbor(
                 value["splitter_configuration"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.sensitive_data_configuration
 
         out["SensitiveDataConfiguration"] = (
-            capo_textract.types.sensitive_data_configuration.serialize_cbor(
+            capo_textract.types.sensitive_data_configuration._serialize_cbor(
                 value["sensitive_data_configuration"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_cbor(value: UpdateProjectRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_cbor(
+            capo_textract.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

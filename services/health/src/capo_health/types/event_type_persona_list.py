@@ -11,42 +11,42 @@ EventTypePersonaList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTypePersonaList) -> list:
+def _serialize_aws_json_1_1(value: EventTypePersonaList) -> list:
     import capo_health.types.event_type_persona
 
     out: list = []
     for item in value:
-        out.append(capo_health.types.event_type_persona.serialize_aws_json_1_1(item))
+        out.append(capo_health.types.event_type_persona._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EventTypePersonaList:
+def _deserialize_aws_json_1_1(data: list) -> EventTypePersonaList:
     import capo_health.types.event_type_persona
 
     out: EventTypePersonaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.event_type_persona.deserialize_aws_json_1_1(item))
+        out.append(capo_health.types.event_type_persona._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventTypePersonaList) -> list:
+def _serialize_cbor(value: EventTypePersonaList) -> list:
     import capo_health.types.event_type_persona
 
     out: list = []
     for item in value:
-        out.append(capo_health.types.event_type_persona.serialize_cbor(item))
+        out.append(capo_health.types.event_type_persona._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> EventTypePersonaList:
+def _deserialize_cbor(data: list) -> EventTypePersonaList:
     import capo_health.types.event_type_persona
 
     out: EventTypePersonaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.event_type_persona.deserialize_cbor(item))
+        out.append(capo_health.types.event_type_persona._deserialize_cbor(item))
     return out

@@ -17,12 +17,12 @@ class GetFindingsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsV2Response:
+def _deserialize_json(data: dict) -> GetFindingsV2Response:
     out: GetFindingsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Findings") is not None:
         import capo_securityhub.types.ocsf_findings_list
 
-        out["findings"] = capo_securityhub.types.ocsf_findings_list.deserialize_json(
+        out["findings"] = capo_securityhub.types.ocsf_findings_list._deserialize_json(
             data["Findings"]
         )
     if data.get("NextToken") is not None:

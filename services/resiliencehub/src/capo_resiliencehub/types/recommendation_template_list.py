@@ -11,7 +11,7 @@ RecommendationTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationTemplateList:
+def _deserialize_json(data: list) -> RecommendationTemplateList:
     import capo_resiliencehub.types.recommendation_template
 
     out: RecommendationTemplateList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RecommendationTemplateList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.recommendation_template.deserialize_json(item)
+            capo_resiliencehub.types.recommendation_template._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RecommendationTemplateList) -> list[Any]:
+def _redact_sensitive(value: RecommendationTemplateList) -> list[Any]:
     import capo_resiliencehub.types.recommendation_template
 
     return [
-        capo_resiliencehub.types.recommendation_template.redact_sensitive(item)
+        capo_resiliencehub.types.recommendation_template._redact_sensitive(item)
         for item in value
     ]

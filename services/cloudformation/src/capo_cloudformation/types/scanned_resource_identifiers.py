@@ -11,7 +11,7 @@ ScannedResourceIdentifiers: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScannedResourceIdentifiers, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudformation.types.scanned_resource_identifier
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudformation.types.scanned_resource_identifier.serialize_query(
+        capo_cloudformation.types.scanned_resource_identifier._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ScannedResourceIdentifiers, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudformation.types.scanned_resource_identifier
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudformation.types.scanned_resource_identifier.serialize_query(
+        capo_cloudformation.types.scanned_resource_identifier._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

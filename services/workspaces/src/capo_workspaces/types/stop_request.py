@@ -14,7 +14,7 @@ class StopRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopRequest) -> dict:
     out: dict = {}
     if "workspace_id" in value:
         out["WorkspaceId"] = value["workspace_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: StopRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopRequest) -> dict:
+def _serialize_cbor(value: StopRequest) -> dict:
     out: dict = {}
     if "workspace_id" in value:
         out["WorkspaceId"] = value["workspace_id"]

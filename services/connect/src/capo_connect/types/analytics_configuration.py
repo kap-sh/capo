@@ -34,39 +34,39 @@ class AnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsConfiguration) -> dict:
+def _serialize_json(value: AnalyticsConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.language_configuration
 
     out["LanguageConfiguration"] = (
-        capo_connect.types.language_configuration.serialize_json(
+        capo_connect.types.language_configuration._serialize_json(
             value["language_configuration"]
         )
     )
     import capo_connect.types.redaction_configuration
 
     out["RedactionConfiguration"] = (
-        capo_connect.types.redaction_configuration.serialize_json(
+        capo_connect.types.redaction_configuration._serialize_json(
             value["redaction_configuration"]
         )
     )
     import capo_connect.types.sentiment_configuration
 
     out["SentimentConfiguration"] = (
-        capo_connect.types.sentiment_configuration.serialize_json(
+        capo_connect.types.sentiment_configuration._serialize_json(
             value["sentiment_configuration"]
         )
     )
     import capo_connect.types.summary_configuration
 
     out["SummaryConfiguration"] = (
-        capo_connect.types.summary_configuration.serialize_json(
+        capo_connect.types.summary_configuration._serialize_json(
             value["summary_configuration"]
         )
     )
     import capo_connect.types.rules_configuration
 
-    out["RulesConfiguration"] = capo_connect.types.rules_configuration.serialize_json(
+    out["RulesConfiguration"] = capo_connect.types.rules_configuration._serialize_json(
         value["rules_configuration"]
     )
     return out

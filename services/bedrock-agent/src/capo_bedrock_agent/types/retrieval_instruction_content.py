@@ -28,7 +28,7 @@ class RetrievalInstructionContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalInstructionContent) -> dict:
+def _serialize_json(value: RetrievalInstructionContent) -> dict:
     out: dict = {}
     if "retrieval_guidance" in value:
         out["retrievalGuidance"] = value["retrieval_guidance"]
@@ -41,7 +41,7 @@ def serialize_json(value: RetrievalInstructionContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetrievalInstructionContent:
+def _deserialize_json(data: dict) -> RetrievalInstructionContent:
     out: RetrievalInstructionContent = {}  # type: ignore[typeddict-item]
     if data.get("retrievalGuidance") is not None:
         out["retrieval_guidance"] = data["retrievalGuidance"]

@@ -16,12 +16,12 @@ class SSEKMS(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SSEKMS, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SSEKMS, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "KeyId").text = str(value["key_id"])
 
 
-def deserialize_xml(el: Element) -> SSEKMS:
+def _deserialize_xml(el: Element) -> SSEKMS:
     out: SSEKMS = {}  # type: ignore[typeddict-item]
     child_key_id = el.find("KeyId")
     if child_key_id is not None:

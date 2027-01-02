@@ -17,12 +17,12 @@ class S3EncryptionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3EncryptionConfig) -> dict:
+def _serialize_json(value: S3EncryptionConfig) -> dict:
     out: dict = {}
     if "encryption_mode" in value:
         import capo_synthetics.types.encryption_mode
 
-        out["EncryptionMode"] = capo_synthetics.types.encryption_mode.serialize_json(
+        out["EncryptionMode"] = capo_synthetics.types.encryption_mode._serialize_json(
             value["encryption_mode"]
         )
     if "kms_key_arn" in value:
@@ -30,13 +30,15 @@ def serialize_json(value: S3EncryptionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3EncryptionConfig:
+def _deserialize_json(data: dict) -> S3EncryptionConfig:
     out: S3EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionMode") is not None:
         import capo_synthetics.types.encryption_mode
 
-        out["encryption_mode"] = capo_synthetics.types.encryption_mode.deserialize_json(
-            data["EncryptionMode"]
+        out["encryption_mode"] = (
+            capo_synthetics.types.encryption_mode._deserialize_json(
+                data["EncryptionMode"]
+            )
         )
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]

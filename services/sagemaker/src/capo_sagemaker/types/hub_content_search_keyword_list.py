@@ -11,9 +11,9 @@ HubContentSearchKeywordList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HubContentSearchKeywordList) -> list:
+def _serialize_aws_json_1_1(value: HubContentSearchKeywordList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> HubContentSearchKeywordList:
+def _deserialize_aws_json_1_1(data: list) -> HubContentSearchKeywordList:
     return [item for item in data if item is not None]

@@ -9,9 +9,9 @@ MailType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MailType) -> str:
+def _serialize_json(value: MailType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MailType:
+def _deserialize_json(data: str) -> MailType:
     return cast(MailType, data)

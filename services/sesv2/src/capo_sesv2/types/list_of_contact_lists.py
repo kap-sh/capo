@@ -9,12 +9,12 @@ ListOfContactLists: TypeAlias = list["capo_sesv2.types.contact_list.ContactList"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfContactLists:
+def _deserialize_json(data: list) -> ListOfContactLists:
     import capo_sesv2.types.contact_list
 
     out: ListOfContactLists = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.contact_list.deserialize_json(item))
+        out.append(capo_sesv2.types.contact_list._deserialize_json(item))
     return out

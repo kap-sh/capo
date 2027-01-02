@@ -10,5 +10,5 @@ ParameterRequirementSummary: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ParameterRequirementSummary:
+def _deserialize_json(data: str) -> ParameterRequirementSummary:
     return cast(ParameterRequirementSummary, data)

@@ -17,11 +17,11 @@ class LogTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogTarget) -> dict:
+def _serialize_json(value: LogTarget) -> dict:
     out: dict = {}
     import capo_iot.types.log_target_type
 
-    out["targetType"] = capo_iot.types.log_target_type.serialize_json(
+    out["targetType"] = capo_iot.types.log_target_type._serialize_json(
         value["target_type"]
     )
     if "target_name" in value:
@@ -29,12 +29,12 @@ def serialize_json(value: LogTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogTarget:
+def _deserialize_json(data: dict) -> LogTarget:
     out: LogTarget = {}  # type: ignore[typeddict-item]
     if data.get("targetType") is not None:
         import capo_iot.types.log_target_type
 
-        out["target_type"] = capo_iot.types.log_target_type.deserialize_json(
+        out["target_type"] = capo_iot.types.log_target_type._deserialize_json(
             data["targetType"]
         )
     else:

@@ -21,12 +21,12 @@ class FeaturizationMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturizationMethod) -> dict:
+def _serialize_aws_json_1_1(value: FeaturizationMethod) -> dict:
     out: dict = {}
     import capo_forecast.types.featurization_method_name
 
     out["FeaturizationMethodName"] = (
-        capo_forecast.types.featurization_method_name.serialize_aws_json_1_1(
+        capo_forecast.types.featurization_method_name._serialize_aws_json_1_1(
             value["featurization_method_name"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: FeaturizationMethod) -> dict:
         import capo_forecast.types.featurization_method_parameters
 
         out["FeaturizationMethodParameters"] = (
-            capo_forecast.types.featurization_method_parameters.serialize_aws_json_1_1(
+            capo_forecast.types.featurization_method_parameters._serialize_aws_json_1_1(
                 value["featurization_method_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FeaturizationMethod:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturizationMethod:
     out: FeaturizationMethod = {}  # type: ignore[typeddict-item]
     if data.get("FeaturizationMethodName") is not None:
         import capo_forecast.types.featurization_method_name
 
         out["featurization_method_name"] = (
-            capo_forecast.types.featurization_method_name.deserialize_aws_json_1_1(
+            capo_forecast.types.featurization_method_name._deserialize_aws_json_1_1(
                 data["FeaturizationMethodName"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturizationMethod:
         import capo_forecast.types.featurization_method_parameters
 
         out["featurization_method_parameters"] = (
-            capo_forecast.types.featurization_method_parameters.deserialize_aws_json_1_1(
+            capo_forecast.types.featurization_method_parameters._deserialize_aws_json_1_1(
                 data["FeaturizationMethodParameters"]
             )
         )

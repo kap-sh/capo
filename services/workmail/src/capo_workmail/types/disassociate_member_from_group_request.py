@@ -19,7 +19,7 @@ class DisassociateMemberFromGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateMemberFromGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateMemberFromGroupRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["GroupId"] = value["group_id"]

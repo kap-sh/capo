@@ -35,7 +35,7 @@ EmailConfigurationType = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmailConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: EmailConfigurationType) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["SourceArn"] = value["source_arn"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: EmailConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.email_sending_account_type
 
         out["EmailSendingAccount"] = (
-            capo_cognito_identity_provider.types.email_sending_account_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_sending_account_type._serialize_aws_json_1_1(
                 value["email_sending_account"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: EmailConfigurationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EmailConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> EmailConfigurationType:
     out: EmailConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> EmailConfigurationType:
         import capo_cognito_identity_provider.types.email_sending_account_type
 
         out["email_sending_account"] = (
-            capo_cognito_identity_provider.types.email_sending_account_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_sending_account_type._deserialize_aws_json_1_1(
                 data["EmailSendingAccount"]
             )
         )

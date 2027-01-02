@@ -17,12 +17,12 @@ class LookupEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LookupEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> LookupEventsResponse:
     out: LookupEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_cloudtrail.types.events_list
 
-        out["events"] = capo_cloudtrail.types.events_list.deserialize_aws_json_1_1(
+        out["events"] = capo_cloudtrail.types.events_list._deserialize_aws_json_1_1(
             data["Events"]
         )
     if data.get("NextToken") is not None:

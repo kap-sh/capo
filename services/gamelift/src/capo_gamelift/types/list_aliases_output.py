@@ -17,12 +17,12 @@ class ListAliasesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAliasesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListAliasesOutput:
     out: ListAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:
         import capo_gamelift.types.alias_list
 
-        out["aliases"] = capo_gamelift.types.alias_list.deserialize_aws_json_1_1(
+        out["aliases"] = capo_gamelift.types.alias_list._deserialize_aws_json_1_1(
             data["Aliases"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAliasesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAliasesOutput:
+def _deserialize_cbor(data: dict) -> ListAliasesOutput:
     out: ListAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:
         import capo_gamelift.types.alias_list
 
-        out["aliases"] = capo_gamelift.types.alias_list.deserialize_cbor(
+        out["aliases"] = capo_gamelift.types.alias_list._deserialize_cbor(
             data["Aliases"]
         )
     if data.get("NextToken") is not None:

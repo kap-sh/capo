@@ -11,7 +11,7 @@ class WarmThroughputSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WarmThroughputSpecification) -> dict:
+def _serialize_aws_json_1_0(value: WarmThroughputSpecification) -> dict:
     out: dict = {}
     if "read_units_per_second" in value:
         out["readUnitsPerSecond"] = value["read_units_per_second"]
@@ -21,7 +21,7 @@ def serialize_aws_json_1_0(value: WarmThroughputSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WarmThroughputSpecification) -> dict:
+def _serialize_cbor(value: WarmThroughputSpecification) -> dict:
     out: dict = {}
     if "read_units_per_second" in value:
         out["readUnitsPerSecond"] = value["read_units_per_second"]

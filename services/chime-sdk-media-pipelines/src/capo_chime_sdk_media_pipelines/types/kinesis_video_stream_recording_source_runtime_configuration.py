@@ -23,28 +23,28 @@ class KinesisVideoStreamRecordingSourceRuntimeConfiguration(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: KinesisVideoStreamRecordingSourceRuntimeConfiguration,
 ) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.recording_stream_list
 
     out["Streams"] = (
-        capo_chime_sdk_media_pipelines.types.recording_stream_list.serialize_json(
+        capo_chime_sdk_media_pipelines.types.recording_stream_list._serialize_json(
             value["streams"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.fragment_selector
 
     out["FragmentSelector"] = (
-        capo_chime_sdk_media_pipelines.types.fragment_selector.serialize_json(
+        capo_chime_sdk_media_pipelines.types.fragment_selector._serialize_json(
             value["fragment_selector"]
         )
     )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> KinesisVideoStreamRecordingSourceRuntimeConfiguration:
     out: KinesisVideoStreamRecordingSourceRuntimeConfiguration = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_chime_sdk_media_pipelines.types.recording_stream_list
 
         out["streams"] = (
-            capo_chime_sdk_media_pipelines.types.recording_stream_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.recording_stream_list._deserialize_json(
                 data["Streams"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(
         import capo_chime_sdk_media_pipelines.types.fragment_selector
 
         out["fragment_selector"] = (
-            capo_chime_sdk_media_pipelines.types.fragment_selector.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.fragment_selector._deserialize_json(
                 data["FragmentSelector"]
             )
         )

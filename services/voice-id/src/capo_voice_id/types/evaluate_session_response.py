@@ -35,7 +35,7 @@ class EvaluateSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EvaluateSessionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> EvaluateSessionResponse:
     out: EvaluateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluateSessionResponse:
         import capo_voice_id.types.authentication_result
 
         out["authentication_result"] = (
-            capo_voice_id.types.authentication_result.deserialize_aws_json_1_0(
+            capo_voice_id.types.authentication_result._deserialize_aws_json_1_0(
                 data["AuthenticationResult"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_aws_json_1_0(data: dict) -> EvaluateSessionResponse:
         import capo_voice_id.types.fraud_detection_result
 
         out["fraud_detection_result"] = (
-            capo_voice_id.types.fraud_detection_result.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraud_detection_result._deserialize_aws_json_1_0(
                 data["FraudDetectionResult"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluateSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluateSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_result" in value:
         import capo_voice_id.types.authentication_result
 
         out["authentication_result"] = (
-            capo_voice_id.types.authentication_result.redact_sensitive(
+            capo_voice_id.types.authentication_result._redact_sensitive(
                 value["authentication_result"]
             )
         )

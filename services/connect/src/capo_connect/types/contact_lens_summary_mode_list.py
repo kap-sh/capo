@@ -9,5 +9,5 @@ ContactLensSummaryModeList: TypeAlias = list["capo_connect.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactLensSummaryModeList:
+def _deserialize_json(data: list) -> ContactLensSummaryModeList:
     return [item for item in data if item is not None]

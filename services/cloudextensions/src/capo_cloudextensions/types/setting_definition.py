@@ -52,12 +52,12 @@ SettingDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SettingDefinition:
+def _deserialize_json(data: dict) -> SettingDefinition:
     if data.get("string") is not None:
         import capo_cloudextensions.types.string_setting
 
         return {
-            "string": capo_cloudextensions.types.string_setting.deserialize_json(
+            "string": capo_cloudextensions.types.string_setting._deserialize_json(
                 data["string"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SettingDefinition:
         import capo_cloudextensions.types.integer_setting
 
         return {
-            "integer": capo_cloudextensions.types.integer_setting.deserialize_json(
+            "integer": capo_cloudextensions.types.integer_setting._deserialize_json(
                 data["integer"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SettingDefinition:
         import capo_cloudextensions.types.float_setting
 
         return {
-            "float": capo_cloudextensions.types.float_setting.deserialize_json(
+            "float": capo_cloudextensions.types.float_setting._deserialize_json(
                 data["float"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SettingDefinition:
         import capo_cloudextensions.types.boolean_setting
 
         return {
-            "boolean": capo_cloudextensions.types.boolean_setting.deserialize_json(
+            "boolean": capo_cloudextensions.types.boolean_setting._deserialize_json(
                 data["boolean"]
             )
         }
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> SettingDefinition:
         import capo_cloudextensions.types.array_setting
 
         return {
-            "array": capo_cloudextensions.types.array_setting.deserialize_json(
+            "array": capo_cloudextensions.types.array_setting._deserialize_json(
                 data["array"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> SettingDefinition:
         import capo_cloudextensions.types.group_setting
 
         return {
-            "group": capo_cloudextensions.types.group_setting.deserialize_json(
+            "group": capo_cloudextensions.types.group_setting._deserialize_json(
                 data["group"]
             )
         }

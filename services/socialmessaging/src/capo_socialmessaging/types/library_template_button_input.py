@@ -35,7 +35,7 @@ class LibraryTemplateButtonInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LibraryTemplateButtonInput) -> dict:
+def _serialize_json(value: LibraryTemplateButtonInput) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
@@ -45,7 +45,7 @@ def serialize_json(value: LibraryTemplateButtonInput) -> dict:
         import capo_socialmessaging.types.meta_url_with_suffix_example
 
         out["url"] = (
-            capo_socialmessaging.types.meta_url_with_suffix_example.serialize_json(
+            capo_socialmessaging.types.meta_url_with_suffix_example._serialize_json(
                 value["url"]
             )
         )
@@ -56,7 +56,9 @@ def serialize_json(value: LibraryTemplateButtonInput) -> dict:
     if "supported_apps" in value:
         import capo_socialmessaging.types.supported_apps
 
-        out["supportedApps"] = capo_socialmessaging.types.supported_apps.serialize_json(
-            value["supported_apps"]
+        out["supportedApps"] = (
+            capo_socialmessaging.types.supported_apps._serialize_json(
+                value["supported_apps"]
+            )
         )
     return out

@@ -26,13 +26,13 @@ class PointInTimeRecoveryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoveryDescription:
+def _deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoveryDescription:
     out: PointInTimeRecoveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("PointInTimeRecoveryStatus") is not None:
         import capo_dynamodb.types.point_in_time_recovery_status
 
         out["point_in_time_recovery_status"] = (
-            capo_dynamodb.types.point_in_time_recovery_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.point_in_time_recovery_status._deserialize_aws_json_1_0(
                 data["PointInTimeRecoveryStatus"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoveryDescription:
         import capo_dynamodb.types.date
 
         out["earliest_restorable_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["EarliestRestorableDateTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoveryDescription:
         import capo_dynamodb.types.date
 
         out["latest_restorable_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["LatestRestorableDateTime"]
             )
         )

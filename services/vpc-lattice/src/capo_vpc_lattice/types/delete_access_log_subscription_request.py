@@ -14,6 +14,6 @@ class DeleteAccessLogSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccessLogSubscriptionRequest) -> dict:
+def _serialize_json(value: DeleteAccessLogSubscriptionRequest) -> dict:
     out: dict = {}
     return out

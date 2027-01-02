@@ -15,7 +15,7 @@ Endpoints: TypeAlias = dict[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Endpoints:
+def _deserialize_xml(el: Element) -> Endpoints:
     out: Endpoints = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -28,7 +28,7 @@ def deserialize_xml(el: Element) -> Endpoints:
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> Endpoints:
+def _deserialize_xml_flat(parent: Element, tag: str) -> Endpoints:
     out: Endpoints = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

@@ -21,7 +21,7 @@ class VersionControlInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VersionControlInfo:
+def _deserialize_json(data: dict) -> VersionControlInfo:
     out: VersionControlInfo = {}  # type: ignore[typeddict-item]
     if data.get("versionControlType") is not None:
         out["version_control_type"] = data["versionControlType"]

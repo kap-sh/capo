@@ -10,6 +10,6 @@ class CloneReceiptRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CloneReceiptRuleSetResponse:
+def _deserialize_query(el: Element) -> CloneReceiptRuleSetResponse:
     out: CloneReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     return out

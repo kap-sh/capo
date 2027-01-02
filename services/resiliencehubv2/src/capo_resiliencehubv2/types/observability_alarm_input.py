@@ -14,7 +14,7 @@ class ObservabilityAlarmInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObservabilityAlarmInput) -> dict:
+def _serialize_json(value: ObservabilityAlarmInput) -> dict:
     out: dict = {}
     out["alarmArn"] = value["alarm_arn"]
     return out

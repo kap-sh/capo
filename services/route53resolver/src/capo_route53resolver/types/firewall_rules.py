@@ -9,7 +9,7 @@ FirewallRules: TypeAlias = list["capo_route53resolver.types.firewall_rule.Firewa
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallRules:
+def _deserialize_aws_json_1_1(data: list) -> FirewallRules:
     import capo_route53resolver.types.firewall_rule
 
     out: FirewallRules = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> FirewallRules:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.firewall_rule.deserialize_aws_json_1_1(item)
+            capo_route53resolver.types.firewall_rule._deserialize_aws_json_1_1(item)
         )
     return out

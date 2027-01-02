@@ -108,7 +108,7 @@ class AssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssignment")
         )
         input_: capo_kiro_admin.types.create_assignment_request.CreateAssignmentRequest = {}
@@ -197,7 +197,7 @@ class AssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssignment")
         )
         input_: capo_kiro_admin.types.delete_assignment_request.DeleteAssignmentRequest = {}
@@ -277,7 +277,7 @@ class AssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssignments")
         )
         input_: capo_kiro_admin.types.list_assignments_request.ListAssignmentsRequest = {
@@ -354,7 +354,7 @@ class AssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssignment")
         )
         input_: capo_kiro_admin.types.update_assignment_request.UpdateAssignmentRequest = {
@@ -443,7 +443,7 @@ class AsyncAssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAssignment")
         )
         input_: capo_kiro_admin.types.create_assignment_request.CreateAssignmentRequest = {}
@@ -534,7 +534,7 @@ class AsyncAssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAssignment")
         )
         input_: capo_kiro_admin.types.delete_assignment_request.DeleteAssignmentRequest = {}
@@ -616,7 +616,7 @@ class AsyncAssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssignments")
         )
         input_: capo_kiro_admin.types.list_assignments_request.ListAssignmentsRequest = {
@@ -695,7 +695,7 @@ class AsyncAssignmentOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAssignment")
         )
         input_: capo_kiro_admin.types.update_assignment_request.UpdateAssignmentRequest = {

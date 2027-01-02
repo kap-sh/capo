@@ -27,13 +27,13 @@ class WhatsAppSetupFinalization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppSetupFinalization) -> dict:
+def _serialize_json(value: WhatsAppSetupFinalization) -> dict:
     out: dict = {}
     out["associateInProgressToken"] = value["associate_in_progress_token"]
     import capo_socialmessaging.types.waba_phone_number_setup_finalization_list
 
     out["phoneNumbers"] = (
-        capo_socialmessaging.types.waba_phone_number_setup_finalization_list.serialize_json(
+        capo_socialmessaging.types.waba_phone_number_setup_finalization_list._serialize_json(
             value["phone_numbers"]
         )
     )
@@ -42,13 +42,15 @@ def serialize_json(value: WhatsAppSetupFinalization) -> dict:
     if "waba" in value:
         import capo_socialmessaging.types.waba_setup_finalization
 
-        out["waba"] = capo_socialmessaging.types.waba_setup_finalization.serialize_json(
-            value["waba"]
+        out["waba"] = (
+            capo_socialmessaging.types.waba_setup_finalization._serialize_json(
+                value["waba"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: WhatsAppSetupFinalization) -> dict[str, Any]:
+def _redact_sensitive(value: WhatsAppSetupFinalization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "associate_in_progress_token" in value:
         out["associate_in_progress_token"] = "*** Sensitive Data Redacted ***"
@@ -56,7 +58,7 @@ def redact_sensitive(value: WhatsAppSetupFinalization) -> dict[str, Any]:
         import capo_socialmessaging.types.waba_phone_number_setup_finalization_list
 
         out["phone_numbers"] = (
-            capo_socialmessaging.types.waba_phone_number_setup_finalization_list.redact_sensitive(
+            capo_socialmessaging.types.waba_phone_number_setup_finalization_list._redact_sensitive(
                 value["phone_numbers"]
             )
         )

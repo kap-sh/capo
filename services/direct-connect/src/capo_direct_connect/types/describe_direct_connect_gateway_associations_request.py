@@ -41,7 +41,7 @@ class DescribeDirectConnectGatewayAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeDirectConnectGatewayAssociationsRequest,
 ) -> dict:
     out: dict = {}
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDirectConnectGatewayAssociationsRequest) -> dict:
+def _serialize_cbor(value: DescribeDirectConnectGatewayAssociationsRequest) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]

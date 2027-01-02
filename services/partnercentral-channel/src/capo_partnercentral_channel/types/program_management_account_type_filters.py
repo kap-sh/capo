@@ -14,13 +14,13 @@ class ProgramManagementAccountTypeFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProgramManagementAccountTypeFilters) -> dict:
+def _serialize_aws_json_1_0(value: ProgramManagementAccountTypeFilters) -> dict:
     out: dict = {}
     if "programs" in value:
         import capo_partnercentral_channel.types.program_list
 
         out["programs"] = (
-            capo_partnercentral_channel.types.program_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_list._serialize_aws_json_1_0(
                 value["programs"]
             )
         )

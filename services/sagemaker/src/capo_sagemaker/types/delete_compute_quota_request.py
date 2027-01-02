@@ -16,7 +16,7 @@ class DeleteComputeQuotaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteComputeQuotaRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteComputeQuotaRequest) -> dict:
     out: dict = {}
     if "compute_quota_id" in value:
         out["ComputeQuotaId"] = value["compute_quota_id"]

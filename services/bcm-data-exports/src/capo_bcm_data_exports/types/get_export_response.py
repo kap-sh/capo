@@ -17,19 +17,19 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("Export") is not None:
         import capo_bcm_data_exports.types.export
 
-        out["export"] = capo_bcm_data_exports.types.export.deserialize_aws_json_1_1(
+        out["export"] = capo_bcm_data_exports.types.export._deserialize_aws_json_1_1(
             data["Export"]
         )
     if data.get("ExportStatus") is not None:
         import capo_bcm_data_exports.types.export_status
 
         out["export_status"] = (
-            capo_bcm_data_exports.types.export_status.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.export_status._deserialize_aws_json_1_1(
                 data["ExportStatus"]
             )
         )

@@ -37,7 +37,7 @@ class UpdateServiceTemplateVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateServiceTemplateVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateServiceTemplateVersionInput) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     out["majorVersion"] = value["major_version"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateServiceTemplateVersionInput) -> dict:
         import capo_proton.types.compatible_environment_template_input_list
 
         out["compatibleEnvironmentTemplates"] = (
-            capo_proton.types.compatible_environment_template_input_list.serialize_aws_json_1_0(
+            capo_proton.types.compatible_environment_template_input_list._serialize_aws_json_1_0(
                 value["compatible_environment_templates"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_0(value: UpdateServiceTemplateVersionInput) -> dict:
         import capo_proton.types.service_template_supported_component_source_input_list
 
         out["supportedComponentSources"] = (
-            capo_proton.types.service_template_supported_component_source_input_list.serialize_aws_json_1_0(
+            capo_proton.types.service_template_supported_component_source_input_list._serialize_aws_json_1_0(
                 value["supported_component_sources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateServiceTemplateVersionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateServiceTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

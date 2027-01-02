@@ -16,7 +16,7 @@ class KeyRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyRange) -> dict:
+def _serialize_aws_json_1_1(value: KeyRange) -> dict:
     out: dict = {}
     if "begin_marker" in value:
         out["BeginMarker"] = value["begin_marker"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: KeyRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KeyRange:
+def _deserialize_aws_json_1_1(data: dict) -> KeyRange:
     out: KeyRange = {}  # type: ignore[typeddict-item]
     if data.get("BeginMarker") is not None:
         out["begin_marker"] = data["BeginMarker"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KeyRange) -> dict:
+def _serialize_cbor(value: KeyRange) -> dict:
     out: dict = {}
     if "begin_marker" in value:
         out["BeginMarker"] = value["begin_marker"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: KeyRange) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> KeyRange:
+def _deserialize_cbor(data: dict) -> KeyRange:
     out: KeyRange = {}  # type: ignore[typeddict-item]
     if data.get("BeginMarker") is not None:
         out["begin_marker"] = data["BeginMarker"]

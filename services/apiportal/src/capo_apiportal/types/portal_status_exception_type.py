@@ -12,5 +12,5 @@ PortalStatusExceptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PortalStatusExceptionType:
+def _deserialize_json(data: str) -> PortalStatusExceptionType:
     return cast(PortalStatusExceptionType, data)

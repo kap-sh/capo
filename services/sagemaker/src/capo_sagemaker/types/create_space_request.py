@@ -38,7 +38,7 @@ class CreateSpaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSpaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSpaceRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: CreateSpaceRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "space_settings" in value:
         import capo_sagemaker.types.space_settings
 
         out["SpaceSettings"] = (
-            capo_sagemaker.types.space_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_settings._serialize_aws_json_1_1(
                 value["space_settings"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateSpaceRequest) -> dict:
         import capo_sagemaker.types.ownership_settings
 
         out["OwnershipSettings"] = (
-            capo_sagemaker.types.ownership_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.ownership_settings._serialize_aws_json_1_1(
                 value["ownership_settings"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: CreateSpaceRequest) -> dict:
         import capo_sagemaker.types.space_sharing_settings
 
         out["SpaceSharingSettings"] = (
-            capo_sagemaker.types.space_sharing_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_sharing_settings._serialize_aws_json_1_1(
                 value["space_sharing_settings"]
             )
         )

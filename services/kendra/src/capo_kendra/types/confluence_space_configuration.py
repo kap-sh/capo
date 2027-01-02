@@ -30,7 +30,7 @@ class ConfluenceSpaceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceSpaceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConfluenceSpaceConfiguration) -> dict:
     out: dict = {}
     out["CrawlPersonalSpaces"] = value.get("crawl_personal_spaces", False)
     out["CrawlArchivedSpaces"] = value.get("crawl_archived_spaces", False)
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ConfluenceSpaceConfiguration) -> dict:
         import capo_kendra.types.confluence_space_list
 
         out["IncludeSpaces"] = (
-            capo_kendra.types.confluence_space_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_list._serialize_aws_json_1_1(
                 value["include_spaces"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ConfluenceSpaceConfiguration) -> dict:
         import capo_kendra.types.confluence_space_list
 
         out["ExcludeSpaces"] = (
-            capo_kendra.types.confluence_space_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_list._serialize_aws_json_1_1(
                 value["exclude_spaces"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: ConfluenceSpaceConfiguration) -> dict:
         import capo_kendra.types.confluence_space_field_mappings_list
 
         out["SpaceFieldMappings"] = (
-            capo_kendra.types.confluence_space_field_mappings_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_field_mappings_list._serialize_aws_json_1_1(
                 value["space_field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluenceSpaceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluenceSpaceConfiguration:
     out: ConfluenceSpaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrawlPersonalSpaces") is not None:
         out["crawl_personal_spaces"] = data["CrawlPersonalSpaces"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceSpaceConfiguration:
         import capo_kendra.types.confluence_space_list
 
         out["include_spaces"] = (
-            capo_kendra.types.confluence_space_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_list._deserialize_aws_json_1_1(
                 data["IncludeSpaces"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceSpaceConfiguration:
         import capo_kendra.types.confluence_space_list
 
         out["exclude_spaces"] = (
-            capo_kendra.types.confluence_space_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_list._deserialize_aws_json_1_1(
                 data["ExcludeSpaces"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfluenceSpaceConfiguration:
         import capo_kendra.types.confluence_space_field_mappings_list
 
         out["space_field_mappings"] = (
-            capo_kendra.types.confluence_space_field_mappings_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_field_mappings_list._deserialize_aws_json_1_1(
                 data["SpaceFieldMappings"]
             )
         )

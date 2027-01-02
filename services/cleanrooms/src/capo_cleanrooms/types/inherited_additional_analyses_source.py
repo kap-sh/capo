@@ -26,7 +26,7 @@ class InheritedAdditionalAnalysesSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InheritedAdditionalAnalysesSource:
+def _deserialize_json(data: dict) -> InheritedAdditionalAnalysesSource:
     out: InheritedAdditionalAnalysesSource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,8 +39,10 @@ def deserialize_json(data: dict) -> InheritedAdditionalAnalysesSource:
     if data.get("type") is not None:
         import capo_cleanrooms.types.base_table_dependency_type
 
-        out["type"] = capo_cleanrooms.types.base_table_dependency_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_cleanrooms.types.base_table_dependency_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> InheritedAdditionalAnalysesSource:
     if data.get("value") is not None:
         import capo_cleanrooms.types.additional_analyses
 
-        out["value"] = capo_cleanrooms.types.additional_analyses.deserialize_json(
+        out["value"] = capo_cleanrooms.types.additional_analyses._deserialize_json(
             data["value"]
         )
     else:

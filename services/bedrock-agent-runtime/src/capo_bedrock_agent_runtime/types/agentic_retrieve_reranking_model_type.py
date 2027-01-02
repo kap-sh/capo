@@ -11,5 +11,5 @@ AgenticRetrieveRerankingModelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveRerankingModelType) -> str:
+def _serialize_json(value: AgenticRetrieveRerankingModelType) -> str:
     return value

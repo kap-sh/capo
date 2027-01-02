@@ -12,5 +12,7 @@ RealTimeContactAnalysisPostContactSummaryFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RealTimeContactAnalysisPostContactSummaryFailureCode:
+def _deserialize_json(
+    data: str,
+) -> RealTimeContactAnalysisPostContactSummaryFailureCode:
     return cast(RealTimeContactAnalysisPostContactSummaryFailureCode, data)

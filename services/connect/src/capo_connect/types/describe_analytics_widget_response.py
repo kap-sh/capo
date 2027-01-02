@@ -16,13 +16,15 @@ class DescribeAnalyticsWidgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnalyticsWidgetResponse:
+def _deserialize_json(data: dict) -> DescribeAnalyticsWidgetResponse:
     out: DescribeAnalyticsWidgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Widget") is not None:
         import capo_connect.types.analytics_widget_definition
 
-        out["widget"] = capo_connect.types.analytics_widget_definition.deserialize_json(
-            data["Widget"]
+        out["widget"] = (
+            capo_connect.types.analytics_widget_definition._deserialize_json(
+                data["Widget"]
+            )
         )
     else:
         raise DeserializationError("DescribeAnalyticsWidgetResponse.widget required")

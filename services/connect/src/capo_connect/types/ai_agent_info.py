@@ -22,12 +22,12 @@ class AiAgentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AiAgentInfo:
+def _deserialize_json(data: dict) -> AiAgentInfo:
     out: AiAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("AiUseCase") is not None:
         import capo_connect.types.ai_use_case
 
-        out["ai_use_case"] = capo_connect.types.ai_use_case.deserialize_json(
+        out["ai_use_case"] = capo_connect.types.ai_use_case._deserialize_json(
             data["AiUseCase"]
         )
     if data.get("AiAgentVersionId") is not None:

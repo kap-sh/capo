@@ -6,5 +6,5 @@ RerankQueryContentType: TypeAlias = Literal["TEXT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankQueryContentType) -> str:
+def _serialize_json(value: RerankQueryContentType) -> str:
     return value

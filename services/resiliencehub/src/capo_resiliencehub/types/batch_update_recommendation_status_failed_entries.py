@@ -11,7 +11,7 @@ BatchUpdateRecommendationStatusFailedEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateRecommendationStatusFailedEntries:
+def _deserialize_json(data: list) -> BatchUpdateRecommendationStatusFailedEntries:
     import capo_resiliencehub.types.batch_update_recommendation_status_failed_entry
 
     out: BatchUpdateRecommendationStatusFailedEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchUpdateRecommendationStatusFailedEntries
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.batch_update_recommendation_status_failed_entry.deserialize_json(
+            capo_resiliencehub.types.batch_update_recommendation_status_failed_entry._deserialize_json(
                 item
             )
         )

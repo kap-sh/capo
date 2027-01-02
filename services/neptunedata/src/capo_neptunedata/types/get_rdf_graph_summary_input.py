@@ -14,6 +14,6 @@ class GetRDFGraphSummaryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRDFGraphSummaryInput) -> dict:
+def _serialize_json(value: GetRDFGraphSummaryInput) -> dict:
     out: dict = {}
     return out

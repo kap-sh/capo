@@ -23,7 +23,7 @@ class CloudFrontOriginAccessIdentity(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentity:
+def _deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentity:
     out: CloudFrontOriginAccessIdentity = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentity:
         import capo_cloudfront.types.cloud_front_origin_access_identity_config
 
         out["cloud_front_origin_access_identity_config"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity_config.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_config._deserialize_xml(
                 child_cloud_front_origin_access_identity_config
             )
         )

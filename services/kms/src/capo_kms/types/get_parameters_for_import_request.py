@@ -20,17 +20,17 @@ class GetParametersForImportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetParametersForImportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetParametersForImportRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.algorithm_spec
 
-    out["WrappingAlgorithm"] = capo_kms.types.algorithm_spec.serialize_aws_json_1_1(
+    out["WrappingAlgorithm"] = capo_kms.types.algorithm_spec._serialize_aws_json_1_1(
         value["wrapping_algorithm"]
     )
     import capo_kms.types.wrapping_key_spec
 
-    out["WrappingKeySpec"] = capo_kms.types.wrapping_key_spec.serialize_aws_json_1_1(
+    out["WrappingKeySpec"] = capo_kms.types.wrapping_key_spec._serialize_aws_json_1_1(
         value["wrapping_key_spec"]
     )
     return out

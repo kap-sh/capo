@@ -38,7 +38,7 @@ class SpaceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpaceDetails:
+def _deserialize_json(data: dict) -> SpaceDetails:
     out: SpaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,20 +48,20 @@ def deserialize_json(data: dict) -> SpaceDetails:
         import capo_quicksight.types.space_quick_sight_resources
 
         out["resources"] = (
-            capo_quicksight.types.space_quick_sight_resources.deserialize_json(
+            capo_quicksight.types.space_quick_sight_resources._deserialize_json(
                 data["resources"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("consumedSourceSize") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> SpaceDetails:
     return out
 
 
-def redact_sensitive(value: SpaceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: SpaceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

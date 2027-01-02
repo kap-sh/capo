@@ -24,12 +24,12 @@ class SearchQueuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchQueuesResponse:
+def _deserialize_json(data: dict) -> SearchQueuesResponse:
     out: SearchQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Queues") is not None:
         import capo_connect.types.queue_search_summary_list
 
-        out["queues"] = capo_connect.types.queue_search_summary_list.deserialize_json(
+        out["queues"] = capo_connect.types.queue_search_summary_list._deserialize_json(
             data["Queues"]
         )
     if data.get("NextToken") is not None:

@@ -21,13 +21,13 @@ class ImageInserter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageInserter) -> dict:
+def _serialize_json(value: ImageInserter) -> dict:
     out: dict = {}
     if "insertable_images" in value:
         import capo_mediaconvert.types.__list_of_insertable_image
 
         out["insertableImages"] = (
-            capo_mediaconvert.types.__list_of_insertable_image.serialize_json(
+            capo_mediaconvert.types.__list_of_insertable_image._serialize_json(
                 value["insertable_images"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: ImageInserter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImageInserter:
+def _deserialize_json(data: dict) -> ImageInserter:
     out: ImageInserter = {}  # type: ignore[typeddict-item]
     if data.get("insertableImages") is not None:
         import capo_mediaconvert.types.__list_of_insertable_image
 
         out["insertable_images"] = (
-            capo_mediaconvert.types.__list_of_insertable_image.deserialize_json(
+            capo_mediaconvert.types.__list_of_insertable_image._deserialize_json(
                 data["insertableImages"]
             )
         )

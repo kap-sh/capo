@@ -11,9 +11,9 @@ RedriveComputeNodeNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedriveComputeNodeNameList) -> list:
+def _serialize_json(value: RedriveComputeNodeNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RedriveComputeNodeNameList:
+def _deserialize_json(data: list) -> RedriveComputeNodeNameList:
     return [item for item in data if item is not None]

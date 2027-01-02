@@ -16,13 +16,13 @@ class AnalyzeAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzeAccessResponse:
+def _deserialize_json(data: dict) -> AnalyzeAccessResponse:
     out: AnalyzeAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessDecision") is not None:
         import capo_lakeformation.types.access_decision
 
         out["access_decision"] = (
-            capo_lakeformation.types.access_decision.deserialize_json(
+            capo_lakeformation.types.access_decision._deserialize_json(
                 data["AccessDecision"]
             )
         )

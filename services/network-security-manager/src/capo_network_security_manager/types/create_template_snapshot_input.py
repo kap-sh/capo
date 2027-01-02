@@ -24,14 +24,14 @@ class CreateTemplateSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateSnapshotInput) -> dict:
+def _serialize_json(value: CreateTemplateSnapshotInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

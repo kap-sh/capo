@@ -16,7 +16,7 @@ class DescribeInferenceComponentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInferenceComponentInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInferenceComponentInput) -> dict:
     out: dict = {}
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]

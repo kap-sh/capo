@@ -21,7 +21,7 @@ CompositeSliComponent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeSliComponent) -> dict:
+def _serialize_json(value: CompositeSliComponent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CompositeSliComponent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: CompositeSliComponent) -> dict:
         raise SerializationError("CompositeSliComponent: no variant present")
 
 
-def deserialize_json(data: dict) -> CompositeSliComponent:
+def _deserialize_json(data: dict) -> CompositeSliComponent:
     if data.get("OperationName") is not None:
         return {"OperationName": data["OperationName"]}
     else:

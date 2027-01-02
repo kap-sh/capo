@@ -30,18 +30,18 @@ class CreateLocationFsxOpenZfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationFsxOpenZfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
     out["FsxFilesystemArn"] = value["fsx_filesystem_arn"]
     import capo_datasync.types.fsx_protocol
 
-    out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_aws_json_1_1(
+    out["Protocol"] = capo_datasync.types.fsx_protocol._serialize_aws_json_1_1(
         value["protocol"]
     )
     import capo_datasync.types.ec2_security_group_arn_list
 
     out["SecurityGroupArns"] = (
-        capo_datasync.types.ec2_security_group_arn_list.serialize_aws_json_1_1(
+        capo_datasync.types.ec2_security_group_arn_list._serialize_aws_json_1_1(
             value["security_group_arns"]
         )
     )
@@ -50,23 +50,25 @@ def serialize_aws_json_1_1(value: CreateLocationFsxOpenZfsRequest) -> dict:
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationFsxOpenZfsRequest) -> dict:
+def _serialize_cbor(value: CreateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
     out["FsxFilesystemArn"] = value["fsx_filesystem_arn"]
     import capo_datasync.types.fsx_protocol
 
-    out["Protocol"] = capo_datasync.types.fsx_protocol.serialize_cbor(value["protocol"])
+    out["Protocol"] = capo_datasync.types.fsx_protocol._serialize_cbor(
+        value["protocol"]
+    )
     import capo_datasync.types.ec2_security_group_arn_list
 
     out["SecurityGroupArns"] = (
-        capo_datasync.types.ec2_security_group_arn_list.serialize_cbor(
+        capo_datasync.types.ec2_security_group_arn_list._serialize_cbor(
             value["security_group_arns"]
         )
     )
@@ -75,16 +77,16 @@ def serialize_cbor(value: CreateLocationFsxOpenZfsRequest) -> dict:
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateLocationFsxOpenZfsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLocationFsxOpenZfsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "protocol" in value:
         import capo_datasync.types.fsx_protocol
 
-        out["protocol"] = capo_datasync.types.fsx_protocol.redact_sensitive(
+        out["protocol"] = capo_datasync.types.fsx_protocol._redact_sensitive(
             value["protocol"]
         )
     return out

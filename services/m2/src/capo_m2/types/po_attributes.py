@@ -18,14 +18,14 @@ class PoAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PoAttributes) -> dict:
+def _serialize_json(value: PoAttributes) -> dict:
     out: dict = {}
     out["format"] = value["format"]
     if "encoding" in value:
         out["encoding"] = value["encoding"]
     import capo_m2.types.string20_list
 
-    out["memberFileExtensions"] = capo_m2.types.string20_list.serialize_json(
+    out["memberFileExtensions"] = capo_m2.types.string20_list._serialize_json(
         value["member_file_extensions"]
     )
     return out

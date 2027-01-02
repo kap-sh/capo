@@ -16,7 +16,7 @@ class DeleteMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteMessageRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     out["ReceiptHandle"] = value["receipt_handle"]

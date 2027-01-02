@@ -23,7 +23,7 @@ class CreateClientVpnEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateClientVpnEndpointResult:
+def _deserialize_ec2_query(el: Element) -> CreateClientVpnEndpointResult:
     out: CreateClientVpnEndpointResult = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -32,8 +32,10 @@ def deserialize_ec2_query(el: Element) -> CreateClientVpnEndpointResult:
     if child_status is not None:
         import capo_ec2.types.client_vpn_endpoint_status
 
-        out["status"] = capo_ec2.types.client_vpn_endpoint_status.deserialize_ec2_query(
-            child_status
+        out["status"] = (
+            capo_ec2.types.client_vpn_endpoint_status._deserialize_ec2_query(
+                child_status
+            )
         )
     child_dns_name = el.find("dnsName")
     if child_dns_name is not None:

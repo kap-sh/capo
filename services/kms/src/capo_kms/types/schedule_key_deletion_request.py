@@ -19,7 +19,7 @@ class ScheduleKeyDeletionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleKeyDeletionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ScheduleKeyDeletionRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "pending_window_in_days" in value:

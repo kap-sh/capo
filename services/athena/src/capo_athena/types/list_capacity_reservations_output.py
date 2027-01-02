@@ -19,7 +19,7 @@ class ListCapacityReservationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCapacityReservationsOutput:
+def _deserialize_json(data: dict) -> ListCapacityReservationsOutput:
     out: ListCapacityReservationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListCapacityReservationsOutput:
         import capo_athena.types.capacity_reservations_list
 
         out["capacity_reservations"] = (
-            capo_athena.types.capacity_reservations_list.deserialize_json(
+            capo_athena.types.capacity_reservations_list._deserialize_json(
                 data["CapacityReservations"]
             )
         )

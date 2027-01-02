@@ -9,5 +9,5 @@ PartitionList: TypeAlias = list["capo_cloudhsm.types.partition_arn.PartitionArn"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PartitionList:
+def _deserialize_aws_json_1_1(data: list) -> PartitionList:
     return [item for item in data if item is not None]

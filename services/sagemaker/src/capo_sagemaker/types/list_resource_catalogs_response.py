@@ -19,13 +19,13 @@ class ListResourceCatalogsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourceCatalogsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourceCatalogsResponse:
     out: ListResourceCatalogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCatalogs") is not None:
         import capo_sagemaker.types.resource_catalog_list
 
         out["resource_catalogs"] = (
-            capo_sagemaker.types.resource_catalog_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_catalog_list._deserialize_aws_json_1_1(
                 data["ResourceCatalogs"]
             )
         )

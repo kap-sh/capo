@@ -21,7 +21,7 @@ class Correction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Correction:
+def _deserialize_aws_json_1_1(data: dict) -> Correction:
     out: Correction = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffset") is not None:
         out["begin_offset"] = data["BeginOffset"]

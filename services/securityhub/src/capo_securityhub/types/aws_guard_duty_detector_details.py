@@ -30,13 +30,13 @@ class AwsGuardDutyDetectorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorDetails) -> dict:
+def _serialize_json(value: AwsGuardDutyDetectorDetails) -> dict:
     out: dict = {}
     if "data_sources" in value:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_details
 
         out["DataSources"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_details._serialize_json(
                 value["data_sources"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: AwsGuardDutyDetectorDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_features_list
 
         out["Features"] = (
-            capo_securityhub.types.aws_guard_duty_detector_features_list.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_features_list._serialize_json(
                 value["features"]
             )
         )
@@ -57,13 +57,13 @@ def serialize_json(value: AwsGuardDutyDetectorDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsGuardDutyDetectorDetails:
+def _deserialize_json(data: dict) -> AwsGuardDutyDetectorDetails:
     out: AwsGuardDutyDetectorDetails = {}  # type: ignore[typeddict-item]
     if data.get("DataSources") is not None:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_details
 
         out["data_sources"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_details._deserialize_json(
                 data["DataSources"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDetails:
         import capo_securityhub.types.aws_guard_duty_detector_features_list
 
         out["features"] = (
-            capo_securityhub.types.aws_guard_duty_detector_features_list.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_features_list._deserialize_json(
                 data["Features"]
             )
         )

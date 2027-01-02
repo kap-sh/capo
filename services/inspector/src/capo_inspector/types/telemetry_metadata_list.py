@@ -11,7 +11,7 @@ TelemetryMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TelemetryMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> TelemetryMetadataList:
     import capo_inspector.types.telemetry_metadata
 
     out: TelemetryMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TelemetryMetadataList:
         if item is None:
             continue
         out.append(
-            capo_inspector.types.telemetry_metadata.deserialize_aws_json_1_1(item)
+            capo_inspector.types.telemetry_metadata._deserialize_aws_json_1_1(item)
         )
     return out

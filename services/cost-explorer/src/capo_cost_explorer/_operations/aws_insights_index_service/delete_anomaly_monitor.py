@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LimitExceededException":
-            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnknownMonitorException":
-            raise capo_cost_explorer.errors.unknown_monitor_exception.UnknownMonitorException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.unknown_monitor_exception.UnknownMonitorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSInsightsIndexService.DeleteAnomalyMonitor"
     body: bytes | None = json.dumps(
-        capo_cost_explorer.types.delete_anomaly_monitor_request.serialize_aws_json_1_1(
+        capo_cost_explorer.types.delete_anomaly_monitor_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -53,7 +53,7 @@ class ViolationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViolationEvent:
+def _deserialize_json(data: dict) -> ViolationEvent:
     out: ViolationEvent = {}  # type: ignore[typeddict-item]
     if data.get("violationId") is not None:
         out["violation_id"] = data["violationId"]
@@ -64,18 +64,18 @@ def deserialize_json(data: dict) -> ViolationEvent:
     if data.get("behavior") is not None:
         import capo_iot.types.behavior
 
-        out["behavior"] = capo_iot.types.behavior.deserialize_json(data["behavior"])
+        out["behavior"] = capo_iot.types.behavior._deserialize_json(data["behavior"])
     if data.get("metricValue") is not None:
         import capo_iot.types.metric_value
 
-        out["metric_value"] = capo_iot.types.metric_value.deserialize_json(
+        out["metric_value"] = capo_iot.types.metric_value._deserialize_json(
             data["metricValue"]
         )
     if data.get("violationEventAdditionalInfo") is not None:
         import capo_iot.types.violation_event_additional_info
 
         out["violation_event_additional_info"] = (
-            capo_iot.types.violation_event_additional_info.deserialize_json(
+            capo_iot.types.violation_event_additional_info._deserialize_json(
                 data["violationEventAdditionalInfo"]
             )
         )
@@ -83,14 +83,14 @@ def deserialize_json(data: dict) -> ViolationEvent:
         import capo_iot.types.violation_event_type
 
         out["violation_event_type"] = (
-            capo_iot.types.violation_event_type.deserialize_json(
+            capo_iot.types.violation_event_type._deserialize_json(
                 data["violationEventType"]
             )
         )
     if data.get("verificationState") is not None:
         import capo_iot.types.verification_state
 
-        out["verification_state"] = capo_iot.types.verification_state.deserialize_json(
+        out["verification_state"] = capo_iot.types.verification_state._deserialize_json(
             data["verificationState"]
         )
     if data.get("verificationStateDescription") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ViolationEvent:
     if data.get("violationEventTime") is not None:
         import capo_iot.types.timestamp
 
-        out["violation_event_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["violation_event_time"] = capo_iot.types.timestamp._deserialize_json(
             data["violationEventTime"]
         )
     return out

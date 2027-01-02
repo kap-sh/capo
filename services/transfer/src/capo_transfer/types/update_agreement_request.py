@@ -49,7 +49,7 @@ class UpdateAgreementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
     out: dict = {}
     out["AgreementId"] = value["agreement_id"]
     out["ServerId"] = value["server_id"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
         import capo_transfer.types.agreement_status_type
 
         out["Status"] = (
-            capo_transfer.types.agreement_status_type.serialize_aws_json_1_1(
+            capo_transfer.types.agreement_status_type._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
         import capo_transfer.types.preserve_filename_type
 
         out["PreserveFilename"] = (
-            capo_transfer.types.preserve_filename_type.serialize_aws_json_1_1(
+            capo_transfer.types.preserve_filename_type._serialize_aws_json_1_1(
                 value["preserve_filename"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
         import capo_transfer.types.enforce_message_signing_type
 
         out["EnforceMessageSigning"] = (
-            capo_transfer.types.enforce_message_signing_type.serialize_aws_json_1_1(
+            capo_transfer.types.enforce_message_signing_type._serialize_aws_json_1_1(
                 value["enforce_message_signing"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: UpdateAgreementRequest) -> dict:
         import capo_transfer.types.custom_directories_type
 
         out["CustomDirectories"] = (
-            capo_transfer.types.custom_directories_type.serialize_aws_json_1_1(
+            capo_transfer.types.custom_directories_type._serialize_aws_json_1_1(
                 value["custom_directories"]
             )
         )

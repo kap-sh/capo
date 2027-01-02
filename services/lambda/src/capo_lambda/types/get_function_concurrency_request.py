@@ -14,6 +14,6 @@ class GetFunctionConcurrencyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionConcurrencyRequest) -> dict:
+def _serialize_json(value: GetFunctionConcurrencyRequest) -> dict:
     out: dict = {}
     return out

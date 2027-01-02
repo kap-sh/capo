@@ -25,7 +25,7 @@ class ProcessedUpdateAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ProcessedUpdateAction:
+def _deserialize_query(el: Element) -> ProcessedUpdateAction:
     out: ProcessedUpdateAction = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")
     if child_replication_group_id is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> ProcessedUpdateAction:
         import capo_elasticache.types.update_action_status
 
         out["update_action_status"] = (
-            capo_elasticache.types.update_action_status.deserialize_query(
+            capo_elasticache.types.update_action_status._deserialize_query(
                 child_update_action_status
             )
         )

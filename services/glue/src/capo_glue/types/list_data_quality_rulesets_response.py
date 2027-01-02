@@ -19,13 +19,13 @@ class ListDataQualityRulesetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityRulesetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDataQualityRulesetsResponse:
     out: ListDataQualityRulesetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rulesets") is not None:
         import capo_glue.types.data_quality_ruleset_list
 
         out["rulesets"] = (
-            capo_glue.types.data_quality_ruleset_list.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_ruleset_list._deserialize_aws_json_1_1(
                 data["Rulesets"]
             )
         )

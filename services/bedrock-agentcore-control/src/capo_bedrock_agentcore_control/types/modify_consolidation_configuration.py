@@ -26,7 +26,7 @@ ModifyConsolidationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyConsolidationConfiguration) -> dict:
+def _serialize_json(value: ModifyConsolidationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModifyConsolidationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ModifyConsolidationConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input
 
         return {
-            "customConsolidationConfiguration": capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input.serialize_json(
+            "customConsolidationConfiguration": capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input._serialize_json(
                 value["customConsolidationConfiguration"]
             )
         }
@@ -43,13 +43,13 @@ def serialize_json(value: ModifyConsolidationConfiguration) -> dict:
         raise SerializationError("ModifyConsolidationConfiguration: no variant present")
 
 
-def redact_sensitive(value: ModifyConsolidationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyConsolidationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customConsolidationConfiguration" in value:
         import capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input
 
         out["customConsolidationConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_consolidation_configuration_input._redact_sensitive(
                 value["customConsolidationConfiguration"]
             )
         )

@@ -10,9 +10,9 @@ EnforcementMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnforcementMode) -> str:
+def _serialize_json(value: EnforcementMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnforcementMode:
+def _deserialize_json(data: str) -> EnforcementMode:
     return cast(EnforcementMode, data)

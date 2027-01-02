@@ -29,7 +29,7 @@ class UpdateProviderTenantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProviderTenantRequest) -> dict:
+def _serialize_json(value: UpdateProviderTenantRequest) -> dict:
     out: dict = {}
     if "kms_encryption_key_id" in value:
         out["KmsEncryptionKeyId"] = value["kms_encryption_key_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateProviderTenantRequest) -> dict:
         import capo_securityhub.types.encryption_key_type
 
         out["EncryptionKeyType"] = (
-            capo_securityhub.types.encryption_key_type.serialize_json(
+            capo_securityhub.types.encryption_key_type._serialize_json(
                 value["encryption_key_type"]
             )
         )

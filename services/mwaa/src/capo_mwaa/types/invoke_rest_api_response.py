@@ -16,7 +16,7 @@ class InvokeRestApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeRestApiResponse:
+def _deserialize_json(data: dict) -> InvokeRestApiResponse:
     out: InvokeRestApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("RestApiStatusCode") is not None:
         out["rest_api_status_code"] = data["RestApiStatusCode"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> InvokeRestApiResponse:
     return out
 
 
-def redact_sensitive(value: InvokeRestApiResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeRestApiResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_api_response" in value:
         out["rest_api_response"] = "*** Sensitive Data Redacted ***"

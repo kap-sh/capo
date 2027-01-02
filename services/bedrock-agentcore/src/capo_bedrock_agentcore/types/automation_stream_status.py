@@ -9,9 +9,9 @@ AutomationStreamStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationStreamStatus) -> str:
+def _serialize_json(value: AutomationStreamStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomationStreamStatus:
+def _deserialize_json(data: str) -> AutomationStreamStatus:
     return cast(AutomationStreamStatus, data)

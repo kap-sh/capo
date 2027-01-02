@@ -65,7 +65,7 @@ class OrganizationAccess:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("EnableNotificationsAccessForOrganization"),
         )
@@ -106,7 +106,7 @@ class OrganizationAccess:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationsAccessForOrganization")
         )
         input_: capo_notifications.types.get_notifications_access_for_organization_request.GetNotificationsAccessForOrganizationRequest = {}
@@ -149,7 +149,7 @@ class OrganizationAccess:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisableNotificationsAccessForOrganization"),
         )
@@ -199,7 +199,7 @@ class AsyncOrganizationAccess:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("EnableNotificationsAccessForOrganization"),
         )
@@ -241,7 +241,7 @@ class AsyncOrganizationAccess:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNotificationsAccessForOrganization")
         )
         input_: capo_notifications.types.get_notifications_access_for_organization_request.GetNotificationsAccessForOrganizationRequest = {}
@@ -285,7 +285,7 @@ class AsyncOrganizationAccess:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisableNotificationsAccessForOrganization"),
         )

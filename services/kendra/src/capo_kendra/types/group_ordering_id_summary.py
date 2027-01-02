@@ -29,26 +29,26 @@ class GroupOrderingIdSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GroupOrderingIdSummary:
+def _deserialize_aws_json_1_1(data: dict) -> GroupOrderingIdSummary:
     out: GroupOrderingIdSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_kendra.types.principal_mapping_status
 
         out["status"] = (
-            capo_kendra.types.principal_mapping_status.deserialize_aws_json_1_1(
+            capo_kendra.types.principal_mapping_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["last_updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdatedAt"]
         )
     if data.get("ReceivedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["received_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["received_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["ReceivedAt"]
         )
     if data.get("OrderingId") is not None:

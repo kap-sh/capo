@@ -23,7 +23,7 @@ class BatchExportFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchExportFindingsInput) -> dict:
+def _serialize_json(value: BatchExportFindingsInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "pentest_job_id" in value:
@@ -32,12 +32,14 @@ def serialize_json(value: BatchExportFindingsInput) -> dict:
         out["codeReviewJobId"] = value["code_review_job_id"]
     import capo_securityagent.types.issue_destination
 
-    out["issueDestination"] = capo_securityagent.types.issue_destination.serialize_json(
-        value["issue_destination"]
+    out["issueDestination"] = (
+        capo_securityagent.types.issue_destination._serialize_json(
+            value["issue_destination"]
+        )
     )
     import capo_securityagent.types.finding_id_list
 
-    out["findingIds"] = capo_securityagent.types.finding_id_list.serialize_json(
+    out["findingIds"] = capo_securityagent.types.finding_id_list._serialize_json(
         value["finding_ids"]
     )
     return out

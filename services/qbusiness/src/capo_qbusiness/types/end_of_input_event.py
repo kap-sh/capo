@@ -12,17 +12,17 @@ class EndOfInputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndOfInputEvent) -> dict:
+def _serialize_json(value: EndOfInputEvent) -> dict:
     out: dict = {}
     return out
 
 
-def serialize_event_json(value: EndOfInputEvent) -> bytes:
+def _serialize_event_json(value: EndOfInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "endOfInputEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

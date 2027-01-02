@@ -167,7 +167,7 @@ class WriteGetObjectResponseRequest(TypedDict, closed=True):
     """<p> Indicates whether the object stored in Amazon S3 uses an S3 bucket key for server-side encryption with Amazon Web Services KMS (SSE-KMS).</p>"""
 
 
-def redact_sensitive(value: WriteGetObjectResponseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: WriteGetObjectResponseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

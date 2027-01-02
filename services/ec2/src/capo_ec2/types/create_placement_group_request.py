@@ -39,7 +39,7 @@ class CreatePlacementGroupRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreatePlacementGroupRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,13 +48,13 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "spread_level" in value:
         import capo_ec2.types.spread_level
 
-        capo_ec2.types.spread_level.serialize_ec2_query(
+        capo_ec2.types.spread_level._serialize_ec2_query(
             value["spread_level"], pairs, f"{key_prefix}SpreadLevel"
         )
     if "linked_group_id" in value:
@@ -62,7 +62,7 @@ def serialize_ec2_query(
     if "operator" in value:
         import capo_ec2.types.operator_request
 
-        capo_ec2.types.operator_request.serialize_ec2_query(
+        capo_ec2.types.operator_request._serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )
     if "parent_group_id" in value:
@@ -74,6 +74,6 @@ def serialize_ec2_query(
     if "strategy" in value:
         import capo_ec2.types.placement_strategy
 
-        capo_ec2.types.placement_strategy.serialize_ec2_query(
+        capo_ec2.types.placement_strategy._serialize_ec2_query(
             value["strategy"], pairs, f"{key_prefix}Strategy"
         )

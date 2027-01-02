@@ -37,7 +37,7 @@ class OrderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrderSummary:
+def _deserialize_json(data: dict) -> OrderSummary:
     out: OrderSummary = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:
         out["outpost_id"] = data["OutpostId"]
@@ -46,20 +46,20 @@ def deserialize_json(data: dict) -> OrderSummary:
     if data.get("OrderType") is not None:
         import capo_outposts.types.order_type
 
-        out["order_type"] = capo_outposts.types.order_type.deserialize_json(
+        out["order_type"] = capo_outposts.types.order_type._deserialize_json(
             data["OrderType"]
         )
     if data.get("Status") is not None:
         import capo_outposts.types.order_status
 
-        out["status"] = capo_outposts.types.order_status.deserialize_json(
+        out["status"] = capo_outposts.types.order_status._deserialize_json(
             data["Status"]
         )
     if data.get("LineItemCountsByStatus") is not None:
         import capo_outposts.types.line_item_status_counts
 
         out["line_item_counts_by_status"] = (
-            capo_outposts.types.line_item_status_counts.deserialize_json(
+            capo_outposts.types.line_item_status_counts._deserialize_json(
                 data["LineItemCountsByStatus"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> OrderSummary:
         import capo_outposts.types.iso8601_timestamp
 
         out["order_submission_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["OrderSubmissionDate"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> OrderSummary:
         import capo_outposts.types.iso8601_timestamp
 
         out["order_fulfilled_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["OrderFulfilledDate"]
             )
         )

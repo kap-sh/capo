@@ -19,7 +19,7 @@ class Initiator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Initiator:
+def _deserialize_xml(el: Element) -> Initiator:
     out: Initiator = {}  # type: ignore[typeddict-item]
     child_id = el.find("ID")
     if child_id is not None:

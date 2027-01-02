@@ -61,7 +61,7 @@ class ExpressConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.get_express_configuration_request.GetExpressConfigurationRequest = {}
@@ -116,7 +116,7 @@ class ExpressConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.update_express_configuration_request.UpdateExpressConfigurationRequest = {}
@@ -169,7 +169,7 @@ class AsyncExpressConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.get_express_configuration_request.GetExpressConfigurationRequest = {}
@@ -225,7 +225,7 @@ class AsyncExpressConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExpressConfiguration")
         )
         input_: capo_redshift_serverless.types.update_express_configuration_request.UpdateExpressConfigurationRequest = {}

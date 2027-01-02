@@ -22,27 +22,27 @@ class DatasetItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetItem) -> dict:
+def _serialize_json(value: DatasetItem) -> dict:
     out: dict = {}
     out["datasetId"] = value["dataset_id"]
     if "trim_settings" in value:
         import capo_iotsitewise.types.trim_settings
 
-        out["trimSettings"] = capo_iotsitewise.types.trim_settings.serialize_json(
+        out["trimSettings"] = capo_iotsitewise.types.trim_settings._serialize_json(
             value["trim_settings"]
         )
     if "export_data_types" in value:
         import capo_iotsitewise.types.export_data_type_list
 
         out["exportDataTypes"] = (
-            capo_iotsitewise.types.export_data_type_list.serialize_json(
+            capo_iotsitewise.types.export_data_type_list._serialize_json(
                 value["export_data_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetItem:
+def _deserialize_json(data: dict) -> DatasetItem:
     out: DatasetItem = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> DatasetItem:
     if data.get("trimSettings") is not None:
         import capo_iotsitewise.types.trim_settings
 
-        out["trim_settings"] = capo_iotsitewise.types.trim_settings.deserialize_json(
+        out["trim_settings"] = capo_iotsitewise.types.trim_settings._deserialize_json(
             data["trimSettings"]
         )
     if data.get("exportDataTypes") is not None:
         import capo_iotsitewise.types.export_data_type_list
 
         out["export_data_types"] = (
-            capo_iotsitewise.types.export_data_type_list.deserialize_json(
+            capo_iotsitewise.types.export_data_type_list._deserialize_json(
                 data["exportDataTypes"]
             )
         )

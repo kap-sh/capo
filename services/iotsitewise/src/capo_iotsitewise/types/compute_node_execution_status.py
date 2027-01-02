@@ -21,13 +21,13 @@ class ComputeNodeExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeNodeExecutionStatus:
+def _deserialize_json(data: dict) -> ComputeNodeExecutionStatus:
     out: ComputeNodeExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.compute_node_execution_state
 
         out["state"] = (
-            capo_iotsitewise.types.compute_node_execution_state.deserialize_json(
+            capo_iotsitewise.types.compute_node_execution_state._deserialize_json(
                 data["state"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionStatus:
         import capo_iotsitewise.types.compute_node_execution_state_details
 
         out["state_details"] = (
-            capo_iotsitewise.types.compute_node_execution_state_details.deserialize_json(
+            capo_iotsitewise.types.compute_node_execution_state_details._deserialize_json(
                 data["stateDetails"]
             )
         )

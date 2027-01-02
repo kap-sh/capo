@@ -42,13 +42,13 @@ class JobData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobData:
+def _deserialize_aws_json_1_1(data: dict) -> JobData:
     out: JobData = {}  # type: ignore[typeddict-item]
     if data.get("actionTypeId") is not None:
         import capo_codepipeline.types.action_type_id
 
         out["action_type_id"] = (
-            capo_codepipeline.types.action_type_id.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_id._deserialize_aws_json_1_1(
                 data["actionTypeId"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.action_configuration
 
         out["action_configuration"] = (
-            capo_codepipeline.types.action_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration._deserialize_aws_json_1_1(
                 data["actionConfiguration"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.pipeline_context
 
         out["pipeline_context"] = (
-            capo_codepipeline.types.pipeline_context.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_context._deserialize_aws_json_1_1(
                 data["pipelineContext"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.artifact_list
 
         out["input_artifacts"] = (
-            capo_codepipeline.types.artifact_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_list._deserialize_aws_json_1_1(
                 data["inputArtifacts"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.artifact_list
 
         out["output_artifacts"] = (
-            capo_codepipeline.types.artifact_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_list._deserialize_aws_json_1_1(
                 data["outputArtifacts"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.aws_session_credentials
 
         out["artifact_credentials"] = (
-            capo_codepipeline.types.aws_session_credentials.deserialize_aws_json_1_1(
+            capo_codepipeline.types.aws_session_credentials._deserialize_aws_json_1_1(
                 data["artifactCredentials"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
         import capo_codepipeline.types.encryption_key
 
         out["encryption_key"] = (
-            capo_codepipeline.types.encryption_key.deserialize_aws_json_1_1(
+            capo_codepipeline.types.encryption_key._deserialize_aws_json_1_1(
                 data["encryptionKey"]
             )
         )
@@ -106,19 +106,21 @@ def deserialize_aws_json_1_1(data: dict) -> JobData:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobData:
+def _deserialize_cbor(data: dict) -> JobData:
     out: JobData = {}  # type: ignore[typeddict-item]
     if data.get("actionTypeId") is not None:
         import capo_codepipeline.types.action_type_id
 
-        out["action_type_id"] = capo_codepipeline.types.action_type_id.deserialize_cbor(
-            data["actionTypeId"]
+        out["action_type_id"] = (
+            capo_codepipeline.types.action_type_id._deserialize_cbor(
+                data["actionTypeId"]
+            )
         )
     if data.get("actionConfiguration") is not None:
         import capo_codepipeline.types.action_configuration
 
         out["action_configuration"] = (
-            capo_codepipeline.types.action_configuration.deserialize_cbor(
+            capo_codepipeline.types.action_configuration._deserialize_cbor(
                 data["actionConfiguration"]
             )
         )
@@ -126,21 +128,23 @@ def deserialize_cbor(data: dict) -> JobData:
         import capo_codepipeline.types.pipeline_context
 
         out["pipeline_context"] = (
-            capo_codepipeline.types.pipeline_context.deserialize_cbor(
+            capo_codepipeline.types.pipeline_context._deserialize_cbor(
                 data["pipelineContext"]
             )
         )
     if data.get("inputArtifacts") is not None:
         import capo_codepipeline.types.artifact_list
 
-        out["input_artifacts"] = capo_codepipeline.types.artifact_list.deserialize_cbor(
-            data["inputArtifacts"]
+        out["input_artifacts"] = (
+            capo_codepipeline.types.artifact_list._deserialize_cbor(
+                data["inputArtifacts"]
+            )
         )
     if data.get("outputArtifacts") is not None:
         import capo_codepipeline.types.artifact_list
 
         out["output_artifacts"] = (
-            capo_codepipeline.types.artifact_list.deserialize_cbor(
+            capo_codepipeline.types.artifact_list._deserialize_cbor(
                 data["outputArtifacts"]
             )
         )
@@ -148,7 +152,7 @@ def deserialize_cbor(data: dict) -> JobData:
         import capo_codepipeline.types.aws_session_credentials
 
         out["artifact_credentials"] = (
-            capo_codepipeline.types.aws_session_credentials.deserialize_cbor(
+            capo_codepipeline.types.aws_session_credentials._deserialize_cbor(
                 data["artifactCredentials"]
             )
         )
@@ -157,13 +161,15 @@ def deserialize_cbor(data: dict) -> JobData:
     if data.get("encryptionKey") is not None:
         import capo_codepipeline.types.encryption_key
 
-        out["encryption_key"] = capo_codepipeline.types.encryption_key.deserialize_cbor(
-            data["encryptionKey"]
+        out["encryption_key"] = (
+            capo_codepipeline.types.encryption_key._deserialize_cbor(
+                data["encryptionKey"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: JobData) -> dict[str, Any]:
+def _redact_sensitive(value: JobData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "artifact_credentials" in value:
         out["artifact_credentials"] = "*** Sensitive Data Redacted ***"

@@ -22,7 +22,7 @@ class ComponentRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentRecommendation:
+def _deserialize_json(data: dict) -> ComponentRecommendation:
     out: ComponentRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("appComponentName") is not None:
         out["app_component_name"] = data["appComponentName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ComponentRecommendation:
         import capo_resiliencehub.types.recommendation_compliance_status
 
         out["recommendation_status"] = (
-            capo_resiliencehub.types.recommendation_compliance_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_compliance_status._deserialize_json(
                 data["recommendationStatus"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ComponentRecommendation:
         import capo_resiliencehub.types.config_recommendation_list
 
         out["config_recommendations"] = (
-            capo_resiliencehub.types.config_recommendation_list.deserialize_json(
+            capo_resiliencehub.types.config_recommendation_list._deserialize_json(
                 data["configRecommendations"]
             )
         )

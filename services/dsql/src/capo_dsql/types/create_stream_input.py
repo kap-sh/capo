@@ -29,23 +29,23 @@ class CreateStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamInput) -> dict:
+def _serialize_json(value: CreateStreamInput) -> dict:
     out: dict = {}
     import capo_dsql.types.target_definition
 
-    out["targetDefinition"] = capo_dsql.types.target_definition.serialize_json(
+    out["targetDefinition"] = capo_dsql.types.target_definition._serialize_json(
         value["target_definition"]
     )
     import capo_dsql.types.stream_ordering
 
-    out["ordering"] = capo_dsql.types.stream_ordering.serialize_json(value["ordering"])
+    out["ordering"] = capo_dsql.types.stream_ordering._serialize_json(value["ordering"])
     import capo_dsql.types.stream_format
 
-    out["format"] = capo_dsql.types.stream_format.serialize_json(value["format"])
+    out["format"] = capo_dsql.types.stream_format._serialize_json(value["format"])
     if "tags" in value:
         import capo_dsql.types.tag_map
 
-        out["tags"] = capo_dsql.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_dsql.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

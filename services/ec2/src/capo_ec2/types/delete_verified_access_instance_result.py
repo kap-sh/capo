@@ -18,14 +18,14 @@ class DeleteVerifiedAccessInstanceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteVerifiedAccessInstanceResult:
+def _deserialize_ec2_query(el: Element) -> DeleteVerifiedAccessInstanceResult:
     out: DeleteVerifiedAccessInstanceResult = {}  # type: ignore[typeddict-item]
     child_verified_access_instance = el.find("verifiedAccessInstance")
     if child_verified_access_instance is not None:
         import capo_ec2.types.verified_access_instance
 
         out["verified_access_instance"] = (
-            capo_ec2.types.verified_access_instance.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance._deserialize_ec2_query(
                 child_verified_access_instance
             )
         )

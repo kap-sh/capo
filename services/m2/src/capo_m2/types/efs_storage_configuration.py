@@ -16,14 +16,14 @@ class EfsStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EfsStorageConfiguration) -> dict:
+def _serialize_json(value: EfsStorageConfiguration) -> dict:
     out: dict = {}
     out["file-system-id"] = value["file_system_id"]
     out["mount-point"] = value["mount_point"]
     return out
 
 
-def deserialize_json(data: dict) -> EfsStorageConfiguration:
+def _deserialize_json(data: dict) -> EfsStorageConfiguration:
     out: EfsStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("file-system-id") is not None:
         out["file_system_id"] = data["file-system-id"]

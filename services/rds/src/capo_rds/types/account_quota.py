@@ -21,7 +21,7 @@ class AccountQuota(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountQuota:
+def _deserialize_query(el: Element) -> AccountQuota:
     out: AccountQuota = {}  # type: ignore[typeddict-item]
     child_account_quota_name = el.find("AccountQuotaName")
     if child_account_quota_name is not None:

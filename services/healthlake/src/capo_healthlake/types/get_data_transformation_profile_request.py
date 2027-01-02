@@ -17,7 +17,7 @@ class GetDataTransformationProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDataTransformationProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetDataTransformationProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     if "profile_version" in value:

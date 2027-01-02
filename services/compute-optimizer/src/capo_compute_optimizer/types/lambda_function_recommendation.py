@@ -73,7 +73,7 @@ class LambdaFunctionRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
     out: LambdaFunctionRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.lambda_function_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_recommendation_finding
 
         out["finding"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_recommendation_finding._deserialize_aws_json_1_0(
                 data["finding"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes._deserialize_aws_json_1_0(
                 data["findingReasonCodes"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_memory_recommendation_options
 
         out["memory_size_recommendation_options"] = (
-            capo_compute_optimizer.types.lambda_function_memory_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_memory_recommendation_options._deserialize_aws_json_1_0(
                 data["memorySizeRecommendationOptions"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_aws_json_1_0(
                 data["currentPerformanceRisk"]
             )
         )
@@ -145,21 +145,21 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.lambda_effective_recommendation_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_effective_recommendation_preferences._deserialize_aws_json_1_0(
                 data["effectiveRecommendationPreferences"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
+def _deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
     out: LambdaFunctionRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]
@@ -179,7 +179,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.lambda_function_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_recommendation_finding
 
         out["finding"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_finding.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_recommendation_finding._deserialize_cbor(
                 data["finding"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_recommendation_finding_reason_codes._deserialize_cbor(
                 data["findingReasonCodes"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_function_memory_recommendation_options
 
         out["memory_size_recommendation_options"] = (
-            capo_compute_optimizer.types.lambda_function_memory_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_memory_recommendation_options._deserialize_cbor(
                 data["memorySizeRecommendationOptions"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_cbor(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_cbor(
                 data["currentPerformanceRisk"]
             )
         )
@@ -231,12 +231,12 @@ def deserialize_cbor(data: dict) -> LambdaFunctionRecommendation:
         import capo_compute_optimizer.types.lambda_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.lambda_effective_recommendation_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_effective_recommendation_preferences._deserialize_cbor(
                 data["effectiveRecommendationPreferences"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     return out

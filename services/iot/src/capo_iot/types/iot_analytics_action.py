@@ -22,7 +22,7 @@ class IotAnalyticsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotAnalyticsAction) -> dict:
+def _serialize_json(value: IotAnalyticsAction) -> dict:
     out: dict = {}
     if "channel_arn" in value:
         out["channelArn"] = value["channel_arn"]
@@ -35,7 +35,7 @@ def serialize_json(value: IotAnalyticsAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IotAnalyticsAction:
+def _deserialize_json(data: dict) -> IotAnalyticsAction:
     out: IotAnalyticsAction = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]

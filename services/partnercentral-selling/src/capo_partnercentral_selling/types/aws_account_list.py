@@ -11,9 +11,9 @@ AwsAccountList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsAccountList) -> list:
+def _serialize_aws_json_1_0(value: AwsAccountList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: AwsAccountList) -> list[Any]:
+def _redact_sensitive(value: AwsAccountList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

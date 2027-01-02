@@ -10,9 +10,9 @@ H265FlickerAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265FlickerAdaptiveQuantization) -> str:
+def _serialize_json(value: H265FlickerAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265FlickerAdaptiveQuantization:
+def _deserialize_json(data: str) -> H265FlickerAdaptiveQuantization:
     return cast(H265FlickerAdaptiveQuantization, data)

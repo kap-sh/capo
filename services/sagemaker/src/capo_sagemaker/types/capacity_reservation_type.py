@@ -9,5 +9,5 @@ CapacityReservationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> CapacityReservationType:
+def _deserialize_aws_json_1_1(data: str) -> CapacityReservationType:
     return cast(CapacityReservationType, data)

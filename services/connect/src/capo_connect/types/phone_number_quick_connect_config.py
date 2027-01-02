@@ -14,13 +14,13 @@ class PhoneNumberQuickConnectConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberQuickConnectConfig) -> dict:
+def _serialize_json(value: PhoneNumberQuickConnectConfig) -> dict:
     out: dict = {}
     out["PhoneNumber"] = value["phone_number"]
     return out
 
 
-def deserialize_json(data: dict) -> PhoneNumberQuickConnectConfig:
+def _deserialize_json(data: dict) -> PhoneNumberQuickConnectConfig:
     out: PhoneNumberQuickConnectConfig = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:
         out["phone_number"] = data["PhoneNumber"]

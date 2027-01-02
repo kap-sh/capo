@@ -17,13 +17,13 @@ class UpdateRecommenderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRecommenderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRecommenderRequest) -> dict:
     out: dict = {}
     out["recommenderArn"] = value["recommender_arn"]
     import capo_personalize.types.recommender_config
 
     out["recommenderConfig"] = (
-        capo_personalize.types.recommender_config.serialize_aws_json_1_1(
+        capo_personalize.types.recommender_config._serialize_aws_json_1_1(
             value["recommender_config"]
         )
     )

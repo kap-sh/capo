@@ -17,7 +17,7 @@ class JoinStorageSessionAsViewerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinStorageSessionAsViewerInput) -> dict:
+def _serialize_json(value: JoinStorageSessionAsViewerInput) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     out["clientId"] = value["client_id"]

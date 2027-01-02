@@ -19,28 +19,28 @@ class OutboundStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundStrategy) -> dict:
+def _serialize_json(value: OutboundStrategy) -> dict:
     out: dict = {}
     import capo_connect.types.outbound_strategy_type
 
-    out["Type"] = capo_connect.types.outbound_strategy_type.serialize_json(
+    out["Type"] = capo_connect.types.outbound_strategy_type._serialize_json(
         value["type"]
     )
     if "config" in value:
         import capo_connect.types.outbound_strategy_config
 
-        out["Config"] = capo_connect.types.outbound_strategy_config.serialize_json(
+        out["Config"] = capo_connect.types.outbound_strategy_config._serialize_json(
             value["config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutboundStrategy:
+def _deserialize_json(data: dict) -> OutboundStrategy:
     out: OutboundStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.outbound_strategy_type
 
-        out["type"] = capo_connect.types.outbound_strategy_type.deserialize_json(
+        out["type"] = capo_connect.types.outbound_strategy_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> OutboundStrategy:
     if data.get("Config") is not None:
         import capo_connect.types.outbound_strategy_config
 
-        out["config"] = capo_connect.types.outbound_strategy_config.deserialize_json(
+        out["config"] = capo_connect.types.outbound_strategy_config._deserialize_json(
             data["Config"]
         )
     return out

@@ -19,7 +19,7 @@ class CheckDomainTransferabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckDomainTransferabilityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckDomainTransferabilityRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "auth_code" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CheckDomainTransferabilityRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CheckDomainTransferabilityRequest) -> dict:
+def _serialize_cbor(value: CheckDomainTransferabilityRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "auth_code" in value:
@@ -36,7 +36,7 @@ def serialize_cbor(value: CheckDomainTransferabilityRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CheckDomainTransferabilityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckDomainTransferabilityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_code" in value:
         out["auth_code"] = "*** Sensitive Data Redacted ***"

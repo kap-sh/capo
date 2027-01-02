@@ -9,9 +9,9 @@ RuleFirewallType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFirewallType) -> str:
+def _serialize_json(value: RuleFirewallType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RuleFirewallType:
+def _deserialize_json(data: str) -> RuleFirewallType:
     return cast(RuleFirewallType, data)

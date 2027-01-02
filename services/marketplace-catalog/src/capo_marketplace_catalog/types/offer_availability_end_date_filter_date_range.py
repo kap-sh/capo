@@ -20,7 +20,7 @@ class OfferAvailabilityEndDateFilterDateRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferAvailabilityEndDateFilterDateRange) -> dict:
+def _serialize_json(value: OfferAvailabilityEndDateFilterDateRange) -> dict:
     out: dict = {}
     if "after_value" in value:
         out["AfterValue"] = value["after_value"]

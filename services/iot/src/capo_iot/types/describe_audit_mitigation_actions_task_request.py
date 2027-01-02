@@ -14,6 +14,6 @@ class DescribeAuditMitigationActionsTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAuditMitigationActionsTaskRequest) -> dict:
+def _serialize_json(value: DescribeAuditMitigationActionsTaskRequest) -> dict:
     out: dict = {}
     return out

@@ -21,7 +21,7 @@ class CacheEngineVersionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheEngineVersionMessage:
+def _deserialize_query(el: Element) -> CacheEngineVersionMessage:
     out: CacheEngineVersionMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> CacheEngineVersionMessage:
         import capo_elasticache.types.cache_engine_version_list
 
         out["cache_engine_versions"] = (
-            capo_elasticache.types.cache_engine_version_list.deserialize_query(
+            capo_elasticache.types.cache_engine_version_list._deserialize_query(
                 child_cache_engine_versions
             )
         )

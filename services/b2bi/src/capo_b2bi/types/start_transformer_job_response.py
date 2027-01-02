@@ -14,7 +14,7 @@ class StartTransformerJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartTransformerJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartTransformerJobResponse:
     out: StartTransformerJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("transformerJobId") is not None:
         out["transformer_job_id"] = data["transformerJobId"]

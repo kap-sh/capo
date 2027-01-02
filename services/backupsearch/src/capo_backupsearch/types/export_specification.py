@@ -23,7 +23,7 @@ ExportSpecification: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSpecification) -> dict:
+def _serialize_json(value: ExportSpecification) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportSpecification: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ExportSpecification) -> dict:
         import capo_backupsearch.types.s3_export_specification
 
         return {
-            "s3ExportSpecification": capo_backupsearch.types.s3_export_specification.serialize_json(
+            "s3ExportSpecification": capo_backupsearch.types.s3_export_specification._serialize_json(
                 value["s3ExportSpecification"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ExportSpecification) -> dict:
         raise SerializationError("ExportSpecification: no variant present")
 
 
-def deserialize_json(data: dict) -> ExportSpecification:
+def _deserialize_json(data: dict) -> ExportSpecification:
     if data.get("s3ExportSpecification") is not None:
         import capo_backupsearch.types.s3_export_specification
 
         return {
-            "s3ExportSpecification": capo_backupsearch.types.s3_export_specification.deserialize_json(
+            "s3ExportSpecification": capo_backupsearch.types.s3_export_specification._deserialize_json(
                 data["s3ExportSpecification"]
             )
         }

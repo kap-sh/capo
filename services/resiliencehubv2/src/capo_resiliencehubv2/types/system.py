@@ -41,7 +41,7 @@ class System(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> System:
+def _deserialize_json(data: dict) -> System:
     out: System = {}  # type: ignore[typeddict-item]
     if data.get("systemArn") is not None:
         out["system_arn"] = data["systemArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> System:
     if data.get("tags") is not None:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._deserialize_json(data["tags"])
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
     if data.get("organizationId") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> System:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> System:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: System) -> dict[str, Any]:
+def _redact_sensitive(value: System) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

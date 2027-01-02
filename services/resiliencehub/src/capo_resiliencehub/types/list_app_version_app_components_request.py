@@ -23,7 +23,7 @@ class ListAppVersionAppComponentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppVersionAppComponentsRequest) -> dict:
+def _serialize_json(value: ListAppVersionAppComponentsRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     out["appVersion"] = value["app_version"]

@@ -28,7 +28,7 @@ class RequestServiceQuotaIncreaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestServiceQuotaIncreaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: RequestServiceQuotaIncreaseRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     out["QuotaCode"] = value["quota_code"]

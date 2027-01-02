@@ -22,7 +22,7 @@ class AutomatedSnapshotPauseOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedSnapshotPauseOptions:
+def _deserialize_json(data: dict) -> AutomatedSnapshotPauseOptions:
     out: AutomatedSnapshotPauseOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -31,17 +31,19 @@ def deserialize_json(data: dict) -> AutomatedSnapshotPauseOptions:
     if data.get("StartTime") is not None:
         import capo_opensearch.types.timestamp
 
-        out["start_time"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["start_time"] = capo_opensearch.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_opensearch.types.timestamp
 
-        out["end_time"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["end_time"] = capo_opensearch.types.timestamp._deserialize_json(
             data["EndTime"]
         )
     if data.get("State") is not None:
         import capo_opensearch.types.pause_state
 
-        out["state"] = capo_opensearch.types.pause_state.deserialize_json(data["State"])
+        out["state"] = capo_opensearch.types.pause_state._deserialize_json(
+            data["State"]
+        )
     return out

@@ -25,14 +25,14 @@ class ListTestGridSessionArtifactsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTestGridSessionArtifactsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTestGridSessionArtifactsRequest) -> dict:
     out: dict = {}
     out["sessionArn"] = value["session_arn"]
     if "type" in value:
         import capo_device_farm.types.test_grid_session_artifact_category
 
         out["type"] = (
-            capo_device_farm.types.test_grid_session_artifact_category.serialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_artifact_category._serialize_aws_json_1_1(
                 value["type"]
             )
         )

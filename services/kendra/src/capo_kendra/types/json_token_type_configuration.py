@@ -16,14 +16,14 @@ class JsonTokenTypeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JsonTokenTypeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: JsonTokenTypeConfiguration) -> dict:
     out: dict = {}
     out["UserNameAttributeField"] = value["user_name_attribute_field"]
     out["GroupAttributeField"] = value["group_attribute_field"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JsonTokenTypeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> JsonTokenTypeConfiguration:
     out: JsonTokenTypeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UserNameAttributeField") is not None:
         out["user_name_attribute_field"] = data["UserNameAttributeField"]

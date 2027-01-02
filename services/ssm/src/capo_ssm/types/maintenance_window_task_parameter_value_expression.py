@@ -16,7 +16,7 @@ class MaintenanceWindowTaskParameterValueExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: MaintenanceWindowTaskParameterValueExpression,
 ) -> dict:
     out: dict = {}
@@ -24,14 +24,14 @@ def serialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_task_parameter_value_list
 
         out["Values"] = (
-            capo_ssm.types.maintenance_window_task_parameter_value_list.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameter_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> MaintenanceWindowTaskParameterValueExpression:
     out: MaintenanceWindowTaskParameterValueExpression = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_task_parameter_value_list
 
         out["values"] = (
-            capo_ssm.types.maintenance_window_task_parameter_value_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameter_value_list._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

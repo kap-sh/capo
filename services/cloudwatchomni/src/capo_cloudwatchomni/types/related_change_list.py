@@ -11,12 +11,12 @@ RelatedChangeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RelatedChangeList:
+def _deserialize_cbor(data: list) -> RelatedChangeList:
     import capo_cloudwatchomni.types.related_change
 
     out: RelatedChangeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.related_change.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.related_change._deserialize_cbor(item))
     return out

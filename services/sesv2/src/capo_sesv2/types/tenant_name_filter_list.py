@@ -9,9 +9,9 @@ TenantNameFilterList: TypeAlias = list["capo_sesv2.types.tenant_name.TenantName"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenantNameFilterList) -> list:
+def _serialize_json(value: TenantNameFilterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TenantNameFilterList:
+def _deserialize_json(data: list) -> TenantNameFilterList:
     return [item for item in data if item is not None]

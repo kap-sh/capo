@@ -33,7 +33,7 @@ class RedshiftDataParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
     out: dict = {}
     if "secret_manager_arn" in value:
         out["SecretManagerArn"] = value["secret_manager_arn"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: RedshiftDataParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDataParameters:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftDataParameters:
     out: RedshiftDataParameters = {}  # type: ignore[typeddict-item]
     if data.get("SecretManagerArn") is not None:
         out["secret_manager_arn"] = data["SecretManagerArn"]

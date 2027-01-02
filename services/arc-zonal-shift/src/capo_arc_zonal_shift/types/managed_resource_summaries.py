@@ -11,7 +11,7 @@ ManagedResourceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedResourceSummaries:
+def _deserialize_json(data: list) -> ManagedResourceSummaries:
     import capo_arc_zonal_shift.types.managed_resource_summary
 
     out: ManagedResourceSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ManagedResourceSummaries:
         if item is None:
             continue
         out.append(
-            capo_arc_zonal_shift.types.managed_resource_summary.deserialize_json(item)
+            capo_arc_zonal_shift.types.managed_resource_summary._deserialize_json(item)
         )
     return out

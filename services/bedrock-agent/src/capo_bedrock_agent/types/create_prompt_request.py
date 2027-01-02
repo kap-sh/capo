@@ -40,7 +40,7 @@ class CreatePromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePromptRequest) -> dict:
+def _serialize_json(value: CreatePromptRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CreatePromptRequest) -> dict:
     if "variants" in value:
         import capo_bedrock_agent.types.prompt_variant_list
 
-        out["variants"] = capo_bedrock_agent.types.prompt_variant_list.serialize_json(
+        out["variants"] = capo_bedrock_agent.types.prompt_variant_list._serialize_json(
             value["variants"]
         )
     if "client_token" in value:
@@ -60,11 +60,11 @@ def serialize_json(value: CreatePromptRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePromptRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variants" in value:
         out["variants"] = "*** Sensitive Data Redacted ***"

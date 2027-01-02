@@ -11,19 +11,19 @@ RouteAvoidanceAreaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAvoidanceAreaList) -> list:
+def _serialize_json(value: RouteAvoidanceAreaList) -> list:
     import capo_geo_routes.types.route_avoidance_area
 
     out: list = []
     for item in value:
-        out.append(capo_geo_routes.types.route_avoidance_area.serialize_json(item))
+        out.append(capo_geo_routes.types.route_avoidance_area._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteAvoidanceAreaList) -> list[Any]:
+def _redact_sensitive(value: RouteAvoidanceAreaList) -> list[Any]:
     import capo_geo_routes.types.route_avoidance_area
 
     return [
-        capo_geo_routes.types.route_avoidance_area.redact_sensitive(item)
+        capo_geo_routes.types.route_avoidance_area._redact_sensitive(item)
         for item in value
     ]

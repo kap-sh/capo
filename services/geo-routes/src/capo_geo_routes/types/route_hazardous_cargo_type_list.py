@@ -11,18 +11,18 @@ RouteHazardousCargoTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteHazardousCargoTypeList) -> list:
+def _serialize_json(value: RouteHazardousCargoTypeList) -> list:
     import capo_geo_routes.types.route_hazardous_cargo_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.route_hazardous_cargo_type.serialize_json(item)
+            capo_geo_routes.types.route_hazardous_cargo_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RouteHazardousCargoTypeList:
+def _deserialize_json(data: list) -> RouteHazardousCargoTypeList:
     import capo_geo_routes.types.route_hazardous_cargo_type
 
     out: RouteHazardousCargoTypeList = []
@@ -30,10 +30,10 @@ def deserialize_json(data: list) -> RouteHazardousCargoTypeList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_hazardous_cargo_type.deserialize_json(item)
+            capo_geo_routes.types.route_hazardous_cargo_type._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteHazardousCargoTypeList) -> list[Any]:
+def _redact_sensitive(value: RouteHazardousCargoTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

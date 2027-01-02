@@ -20,7 +20,7 @@ class FailoverRouterInputIndexedStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailoverRouterInputIndexedStreamDetails:
+def _deserialize_json(data: dict) -> FailoverRouterInputIndexedStreamDetails:
     out: FailoverRouterInputIndexedStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIndex") is not None:
         out["source_index"] = data["sourceIndex"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputIndexedStreamDetails:
         import capo_mediaconnect.types.rtmp_push_stream_details
 
         out["rtmp_push"] = (
-            capo_mediaconnect.types.rtmp_push_stream_details.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_stream_details._deserialize_json(
                 data["rtmpPush"]
             )
         )

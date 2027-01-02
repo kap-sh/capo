@@ -16,7 +16,7 @@ class CreateAcmeDomainValidationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAcmeDomainValidationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAcmeDomainValidationResponse:
     out: CreateAcmeDomainValidationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeDomainValidationArn") is not None:
         out["acme_domain_validation_arn"] = data["AcmeDomainValidationArn"]

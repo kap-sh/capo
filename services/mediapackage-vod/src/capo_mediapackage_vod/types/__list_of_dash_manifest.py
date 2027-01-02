@@ -11,21 +11,21 @@ __listOfDashManifest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfDashManifest) -> list:
+def _serialize_json(value: __listOfDashManifest) -> list:
     import capo_mediapackage_vod.types.dash_manifest
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackage_vod.types.dash_manifest.serialize_json(item))
+        out.append(capo_mediapackage_vod.types.dash_manifest._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfDashManifest:
+def _deserialize_json(data: list) -> __listOfDashManifest:
     import capo_mediapackage_vod.types.dash_manifest
 
     out: __listOfDashManifest = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage_vod.types.dash_manifest.deserialize_json(item))
+        out.append(capo_mediapackage_vod.types.dash_manifest._deserialize_json(item))
     return out

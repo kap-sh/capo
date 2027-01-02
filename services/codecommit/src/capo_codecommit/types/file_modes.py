@@ -20,13 +20,13 @@ class FileModes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileModes:
+def _deserialize_aws_json_1_1(data: dict) -> FileModes:
     out: FileModes = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_codecommit.types.file_mode_type_enum
 
         out["source"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["source"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileModes:
         import capo_codecommit.types.file_mode_type_enum
 
         out["destination"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileModes:
         import capo_codecommit.types.file_mode_type_enum
 
         out["base"] = (
-            capo_codecommit.types.file_mode_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._deserialize_aws_json_1_1(
                 data["base"]
             )
         )

@@ -27,7 +27,7 @@ class StepAdjustment(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StepAdjustment, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -69,7 +69,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> StepAdjustment:
+def _deserialize_query(el: Element) -> StepAdjustment:
     out: StepAdjustment = {}  # type: ignore[typeddict-item]
     child_metric_interval_lower_bound = el.find("MetricIntervalLowerBound")
     if child_metric_interval_lower_bound is not None:

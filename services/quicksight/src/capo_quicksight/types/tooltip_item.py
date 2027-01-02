@@ -21,13 +21,13 @@ class TooltipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipItem) -> dict:
+def _serialize_json(value: TooltipItem) -> dict:
     out: dict = {}
     if "field_tooltip_item" in value:
         import capo_quicksight.types.field_tooltip_item
 
         out["FieldTooltipItem"] = (
-            capo_quicksight.types.field_tooltip_item.serialize_json(
+            capo_quicksight.types.field_tooltip_item._serialize_json(
                 value["field_tooltip_item"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TooltipItem) -> dict:
         import capo_quicksight.types.column_tooltip_item
 
         out["ColumnTooltipItem"] = (
-            capo_quicksight.types.column_tooltip_item.serialize_json(
+            capo_quicksight.types.column_tooltip_item._serialize_json(
                 value["column_tooltip_item"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TooltipItem:
+def _deserialize_json(data: dict) -> TooltipItem:
     out: TooltipItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldTooltipItem") is not None:
         import capo_quicksight.types.field_tooltip_item
 
         out["field_tooltip_item"] = (
-            capo_quicksight.types.field_tooltip_item.deserialize_json(
+            capo_quicksight.types.field_tooltip_item._deserialize_json(
                 data["FieldTooltipItem"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TooltipItem:
         import capo_quicksight.types.column_tooltip_item
 
         out["column_tooltip_item"] = (
-            capo_quicksight.types.column_tooltip_item.deserialize_json(
+            capo_quicksight.types.column_tooltip_item._deserialize_json(
                 data["ColumnTooltipItem"]
             )
         )

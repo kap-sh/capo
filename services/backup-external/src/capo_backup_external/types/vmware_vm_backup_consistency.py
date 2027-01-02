@@ -10,9 +10,9 @@ VmwareVmBackupConsistency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VmwareVmBackupConsistency) -> str:
+def _serialize_json(value: VmwareVmBackupConsistency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VmwareVmBackupConsistency:
+def _deserialize_json(data: str) -> VmwareVmBackupConsistency:
     return cast(VmwareVmBackupConsistency, data)

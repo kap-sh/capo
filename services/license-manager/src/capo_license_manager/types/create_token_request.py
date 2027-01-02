@@ -28,13 +28,13 @@ class CreateTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTokenRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     if "role_arns" in value:
         import capo_license_manager.types.arn_list
 
-        out["RoleArns"] = capo_license_manager.types.arn_list.serialize_aws_json_1_1(
+        out["RoleArns"] = capo_license_manager.types.arn_list._serialize_aws_json_1_1(
             value["role_arns"]
         )
     if "expiration_in_days" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateTokenRequest) -> dict:
         import capo_license_manager.types.max_size3_string_list
 
         out["TokenProperties"] = (
-            capo_license_manager.types.max_size3_string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.max_size3_string_list._serialize_aws_json_1_1(
                 value["token_properties"]
             )
         )

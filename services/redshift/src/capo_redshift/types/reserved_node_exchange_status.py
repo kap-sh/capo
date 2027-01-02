@@ -37,7 +37,7 @@ class ReservedNodeExchangeStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeExchangeStatus:
+def _deserialize_query(el: Element) -> ReservedNodeExchangeStatus:
     out: ReservedNodeExchangeStatus = {}  # type: ignore[typeddict-item]
     child_reserved_node_exchange_request_id = el.find("ReservedNodeExchangeRequestId")
     if child_reserved_node_exchange_request_id is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> ReservedNodeExchangeStatus:
         import capo_redshift.types.reserved_node_exchange_status_type
 
         out["status"] = (
-            capo_redshift.types.reserved_node_exchange_status_type.deserialize_query(
+            capo_redshift.types.reserved_node_exchange_status_type._deserialize_query(
                 child_status
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> ReservedNodeExchangeStatus:
     if child_request_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["request_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["request_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_request_time
         )
     child_source_reserved_node_id = el.find("SourceReservedNodeId")

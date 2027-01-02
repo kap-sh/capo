@@ -15,13 +15,13 @@ class DeleteApnsSandboxChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteApnsSandboxChannelResponse:
+def _deserialize_json(data: dict) -> DeleteApnsSandboxChannelResponse:
     out: DeleteApnsSandboxChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSSandboxChannelResponse") is not None:
         import capo_pinpoint.types.apns_sandbox_channel_response
 
         out["apns_sandbox_channel_response"] = (
-            capo_pinpoint.types.apns_sandbox_channel_response.deserialize_json(
+            capo_pinpoint.types.apns_sandbox_channel_response._deserialize_json(
                 data["APNSSandboxChannelResponse"]
             )
         )

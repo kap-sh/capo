@@ -11,12 +11,12 @@ CodeSigningConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeSigningConfigList:
+def _deserialize_json(data: list) -> CodeSigningConfigList:
     import capo_lambda.types.code_signing_config
 
     out: CodeSigningConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.code_signing_config.deserialize_json(item))
+        out.append(capo_lambda.types.code_signing_config._deserialize_json(item))
     return out

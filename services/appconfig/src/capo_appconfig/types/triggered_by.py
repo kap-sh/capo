@@ -11,5 +11,5 @@ TriggeredBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TriggeredBy:
+def _deserialize_json(data: str) -> TriggeredBy:
     return cast(TriggeredBy, data)

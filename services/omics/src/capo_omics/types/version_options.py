@@ -19,7 +19,7 @@ VersionOptions: TypeAlias = VersionOptionsTsvVersionOptionsMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionOptions) -> dict:
+def _serialize_json(value: VersionOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VersionOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: VersionOptions) -> dict:
         import capo_omics.types.tsv_version_options
 
         return {
-            "tsvVersionOptions": capo_omics.types.tsv_version_options.serialize_json(
+            "tsvVersionOptions": capo_omics.types.tsv_version_options._serialize_json(
                 value["tsvVersionOptions"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: VersionOptions) -> dict:
         raise SerializationError("VersionOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> VersionOptions:
+def _deserialize_json(data: dict) -> VersionOptions:
     if data.get("tsvVersionOptions") is not None:
         import capo_omics.types.tsv_version_options
 
         return {
-            "tsvVersionOptions": capo_omics.types.tsv_version_options.deserialize_json(
+            "tsvVersionOptions": capo_omics.types.tsv_version_options._deserialize_json(
                 data["tsvVersionOptions"]
             )
         }

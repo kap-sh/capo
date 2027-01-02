@@ -9,9 +9,9 @@ AttributeSuggestionsMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeSuggestionsMode) -> str:
+def _serialize_aws_json_1_1(value: AttributeSuggestionsMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AttributeSuggestionsMode:
+def _deserialize_aws_json_1_1(data: str) -> AttributeSuggestionsMode:
     return cast(AttributeSuggestionsMode, data)

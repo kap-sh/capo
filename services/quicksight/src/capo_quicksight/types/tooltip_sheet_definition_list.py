@@ -11,16 +11,16 @@ TooltipSheetDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipSheetDefinitionList) -> list:
+def _serialize_json(value: TooltipSheetDefinitionList) -> list:
     import capo_quicksight.types.tooltip_sheet_definition
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.tooltip_sheet_definition.serialize_json(item))
+        out.append(capo_quicksight.types.tooltip_sheet_definition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TooltipSheetDefinitionList:
+def _deserialize_json(data: list) -> TooltipSheetDefinitionList:
     import capo_quicksight.types.tooltip_sheet_definition
 
     out: TooltipSheetDefinitionList = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> TooltipSheetDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.tooltip_sheet_definition.deserialize_json(item)
+            capo_quicksight.types.tooltip_sheet_definition._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: TooltipSheetDefinitionList) -> list[Any]:
+def _redact_sensitive(value: TooltipSheetDefinitionList) -> list[Any]:
     import capo_quicksight.types.tooltip_sheet_definition
 
     return [
-        capo_quicksight.types.tooltip_sheet_definition.redact_sensitive(item)
+        capo_quicksight.types.tooltip_sheet_definition._redact_sensitive(item)
         for item in value
     ]

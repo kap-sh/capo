@@ -14,13 +14,13 @@ class SlotValueRegexFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotValueRegexFilter) -> dict:
+def _serialize_json(value: SlotValueRegexFilter) -> dict:
     out: dict = {}
     out["pattern"] = value["pattern"]
     return out
 
 
-def deserialize_json(data: dict) -> SlotValueRegexFilter:
+def _deserialize_json(data: dict) -> SlotValueRegexFilter:
     out: SlotValueRegexFilter = {}  # type: ignore[typeddict-item]
     if data.get("pattern") is not None:
         out["pattern"] = data["pattern"]

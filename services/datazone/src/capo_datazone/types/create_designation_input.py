@@ -25,7 +25,7 @@ class CreateDesignationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDesignationInput) -> dict:
+def _serialize_json(value: CreateDesignationInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateDesignationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDesignationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDesignationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -21,7 +21,7 @@ ChatModeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatModeConfiguration) -> dict:
+def _serialize_json(value: ChatModeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ChatModeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ChatModeConfiguration) -> dict:
         import capo_qbusiness.types.plugin_configuration
 
         return {
-            "pluginConfiguration": capo_qbusiness.types.plugin_configuration.serialize_json(
+            "pluginConfiguration": capo_qbusiness.types.plugin_configuration._serialize_json(
                 value["pluginConfiguration"]
             )
         }

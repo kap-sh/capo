@@ -16,13 +16,13 @@ class ListQuestionSetVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuestionSetVersionsResponse:
+def _deserialize_json(data: dict) -> ListQuestionSetVersionsResponse:
     out: ListQuestionSetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("versions") is not None:
         import capo_elementalinference.types.question_set_version_summary_list
 
         out["versions"] = (
-            capo_elementalinference.types.question_set_version_summary_list.deserialize_json(
+            capo_elementalinference.types.question_set_version_summary_list._deserialize_json(
                 data["versions"]
             )
         )

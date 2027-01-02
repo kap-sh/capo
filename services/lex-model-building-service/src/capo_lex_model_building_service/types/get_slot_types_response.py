@@ -21,13 +21,13 @@ class GetSlotTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSlotTypesResponse:
+def _deserialize_json(data: dict) -> GetSlotTypesResponse:
     out: GetSlotTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("slotTypes") is not None:
         import capo_lex_model_building_service.types.slot_type_metadata_list
 
         out["slot_types"] = (
-            capo_lex_model_building_service.types.slot_type_metadata_list.deserialize_json(
+            capo_lex_model_building_service.types.slot_type_metadata_list._deserialize_json(
                 data["slotTypes"]
             )
         )

@@ -18,13 +18,13 @@ class GetAppPaymentRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppPaymentRegistrationResponse:
+def _deserialize_json(data: dict) -> GetAppPaymentRegistrationResponse:
     out: GetAppPaymentRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("appPaymentRegistration") is not None:
         import capo_appmonetization.types.app_payment_registration
 
         out["app_payment_registration"] = (
-            capo_appmonetization.types.app_payment_registration.deserialize_json(
+            capo_appmonetization.types.app_payment_registration._deserialize_json(
                 data["appPaymentRegistration"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> GetAppPaymentRegistrationResponse:
     return out
 
 
-def redact_sensitive(value: GetAppPaymentRegistrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAppPaymentRegistrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_payment_registration" in value:
         import capo_appmonetization.types.app_payment_registration
 
         out["app_payment_registration"] = (
-            capo_appmonetization.types.app_payment_registration.redact_sensitive(
+            capo_appmonetization.types.app_payment_registration._redact_sensitive(
                 value["app_payment_registration"]
             )
         )

@@ -11,7 +11,7 @@ DeliveryChannelStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeliveryChannelStatusList:
+def _deserialize_aws_json_1_1(data: list) -> DeliveryChannelStatusList:
     import capo_config_service.types.delivery_channel_status
 
     out: DeliveryChannelStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeliveryChannelStatusList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.delivery_channel_status.deserialize_aws_json_1_1(
+            capo_config_service.types.delivery_channel_status._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -7,5 +7,5 @@ CisRuleDetails: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisRuleDetails) -> str:
+def _serialize_json(value: CisRuleDetails) -> str:
     return base64.b64encode(value).decode("ascii")

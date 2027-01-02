@@ -20,12 +20,12 @@ class GetRoleCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRoleCredentialsRequest) -> dict:
+def _serialize_json(value: GetRoleCredentialsRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetRoleCredentialsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetRoleCredentialsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

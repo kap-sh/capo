@@ -19,20 +19,20 @@ class ParameterObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterObject) -> dict:
+def _serialize_aws_json_1_1(value: ParameterObject) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_data_pipeline.types.parameter_attribute_list
 
     out["attributes"] = (
-        capo_data_pipeline.types.parameter_attribute_list.serialize_aws_json_1_1(
+        capo_data_pipeline.types.parameter_attribute_list._serialize_aws_json_1_1(
             value["attributes"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParameterObject:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterObject:
     out: ParameterObject = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterObject:
         import capo_data_pipeline.types.parameter_attribute_list
 
         out["attributes"] = (
-            capo_data_pipeline.types.parameter_attribute_list.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_attribute_list._deserialize_aws_json_1_1(
                 data["attributes"]
             )
         )

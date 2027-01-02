@@ -30,7 +30,7 @@ class NodeGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeGroup:
+def _deserialize_query(el: Element) -> NodeGroup:
     out: NodeGroup = {}  # type: ignore[typeddict-item]
     child_node_group_id = el.find("NodeGroupId")
     if child_node_group_id is not None:
@@ -42,14 +42,14 @@ def deserialize_query(el: Element) -> NodeGroup:
     if child_primary_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["primary_endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["primary_endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_primary_endpoint
         )
     child_reader_endpoint = el.find("ReaderEndpoint")
     if child_reader_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["reader_endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["reader_endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_reader_endpoint
         )
     child_slots = el.find("Slots")
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> NodeGroup:
         import capo_elasticache.types.node_group_member_list
 
         out["node_group_members"] = (
-            capo_elasticache.types.node_group_member_list.deserialize_query(
+            capo_elasticache.types.node_group_member_list._deserialize_query(
                 child_node_group_members
             )
         )

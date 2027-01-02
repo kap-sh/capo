@@ -11,7 +11,9 @@ ECSServiceRecommendedOptionProjectedMetrics: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendedOptionProjectedMetrics:
+def _deserialize_aws_json_1_0(
+    data: list,
+) -> ECSServiceRecommendedOptionProjectedMetrics:
     import capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric
 
     out: ECSServiceRecommendedOptionProjectedMetrics = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendedOptionProjected
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +29,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendedOptionProjected
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ECSServiceRecommendedOptionProjectedMetrics:
+def _deserialize_cbor(data: list) -> ECSServiceRecommendedOptionProjectedMetrics:
     import capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric
 
     out: ECSServiceRecommendedOptionProjectedMetrics = []
@@ -35,7 +37,7 @@ def deserialize_cbor(data: list) -> ECSServiceRecommendedOptionProjectedMetrics:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric.deserialize_cbor(
+            capo_compute_optimizer.types.ecs_service_recommended_option_projected_metric._deserialize_cbor(
                 item
             )
         )

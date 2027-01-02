@@ -19,32 +19,32 @@ class KnowledgeBaseLookupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseLookupOutput:
+def _deserialize_json(data: dict) -> KnowledgeBaseLookupOutput:
     out: KnowledgeBaseLookupOutput = {}  # type: ignore[typeddict-item]
     if data.get("retrievedReferences") is not None:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieved_references._deserialize_json(
                 data["retrievedReferences"]
             )
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseLookupOutput) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseLookupOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieved_references" in value:
         import capo_bedrock_agent_runtime.types.retrieved_references
 
         out["retrieved_references"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retrieved_references._redact_sensitive(
                 value["retrieved_references"]
             )
         )

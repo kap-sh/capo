@@ -17,7 +17,7 @@ class CapacityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityConfiguration) -> dict:
+def _serialize_json(value: CapacityConfiguration) -> dict:
     out: dict = {}
     if "node_type" in value:
         out["nodeType"] = value["node_type"]
@@ -26,7 +26,7 @@ def serialize_json(value: CapacityConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityConfiguration:
+def _deserialize_json(data: dict) -> CapacityConfiguration:
     out: CapacityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("nodeType") is not None:
         out["node_type"] = data["nodeType"]

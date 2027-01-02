@@ -9,5 +9,5 @@ ResourceList: TypeAlias = list["capo_detective.types.resource.Resource"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceList:
+def _deserialize_json(data: list) -> ResourceList:
     return [item for item in data if item is not None]

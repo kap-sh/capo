@@ -11,5 +11,5 @@ ExportFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExportFailureCode:
+def _deserialize_json(data: str) -> ExportFailureCode:
     return cast(ExportFailureCode, data)

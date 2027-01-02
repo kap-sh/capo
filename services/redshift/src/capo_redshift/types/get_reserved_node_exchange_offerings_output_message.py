@@ -21,7 +21,7 @@ class GetReservedNodeExchangeOfferingsOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetReservedNodeExchangeOfferingsOutputMessage:
+def _deserialize_query(el: Element) -> GetReservedNodeExchangeOfferingsOutputMessage:
     out: GetReservedNodeExchangeOfferingsOutputMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> GetReservedNodeExchangeOfferingsOutputMess
         import capo_redshift.types.reserved_node_offering_list
 
         out["reserved_node_offerings"] = (
-            capo_redshift.types.reserved_node_offering_list.deserialize_query(
+            capo_redshift.types.reserved_node_offering_list._deserialize_query(
                 child_reserved_node_offerings
             )
         )

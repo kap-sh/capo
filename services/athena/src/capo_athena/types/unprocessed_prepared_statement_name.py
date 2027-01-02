@@ -20,7 +20,7 @@ class UnprocessedPreparedStatementName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedPreparedStatementName:
+def _deserialize_json(data: dict) -> UnprocessedPreparedStatementName:
     out: UnprocessedPreparedStatementName = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]

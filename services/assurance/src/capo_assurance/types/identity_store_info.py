@@ -27,7 +27,7 @@ class IdentityStoreInfo(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdentityStoreInfo:
+def _deserialize_cbor(data: dict) -> IdentityStoreInfo:
     out: IdentityStoreInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]

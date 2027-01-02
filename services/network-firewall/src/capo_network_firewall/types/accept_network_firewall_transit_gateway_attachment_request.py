@@ -14,7 +14,7 @@ class AcceptNetworkFirewallTransitGatewayAttachmentRequest(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: AcceptNetworkFirewallTransitGatewayAttachmentRequest,
 ) -> dict:
     out: dict = {}
@@ -23,7 +23,9 @@ def serialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptNetworkFirewallTransitGatewayAttachmentRequest) -> dict:
+def _serialize_cbor(
+    value: AcceptNetworkFirewallTransitGatewayAttachmentRequest,
+) -> dict:
     out: dict = {}
     out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
     return out

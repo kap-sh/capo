@@ -20,20 +20,20 @@ class AggregatedScanResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregatedScanResult:
+def _deserialize_json(data: dict) -> AggregatedScanResult:
     out: AggregatedScanResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedScan") is not None:
         out["failed_scan"] = data["FailedScan"]
     if data.get("Findings") is not None:
         import capo_backup.types.scan_findings
 
-        out["findings"] = capo_backup.types.scan_findings.deserialize_json(
+        out["findings"] = capo_backup.types.scan_findings._deserialize_json(
             data["Findings"]
         )
     if data.get("LastComputed") is not None:
         import capo_backup.types.timestamp
 
-        out["last_computed"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_computed"] = capo_backup.types.timestamp._deserialize_json(
             data["LastComputed"]
         )
     return out

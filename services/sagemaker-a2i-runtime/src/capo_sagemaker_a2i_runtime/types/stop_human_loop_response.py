@@ -8,6 +8,6 @@ class StopHumanLoopResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopHumanLoopResponse:
+def _deserialize_json(data: dict) -> StopHumanLoopResponse:
     out: StopHumanLoopResponse = {}  # type: ignore[typeddict-item]
     return out

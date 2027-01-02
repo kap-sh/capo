@@ -19,12 +19,12 @@ class AgentInsightStoreEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInsightStoreEncryptionConfiguration) -> dict:
+def _serialize_json(value: AgentInsightStoreEncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode
 
     out["mode"] = (
-        capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode._serialize_json(
             value["mode"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: AgentInsightStoreEncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentInsightStoreEncryptionConfiguration:
+def _deserialize_json(data: dict) -> AgentInsightStoreEncryptionConfiguration:
     out: AgentInsightStoreEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode
 
         out["mode"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_mode._deserialize_json(
                 data["mode"]
             )
         )

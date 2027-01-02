@@ -82,7 +82,7 @@ class JobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobOutput:
+def _deserialize_json(data: dict) -> JobOutput:
     out: JobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> JobOutput:
         import capo_elastic_transcoder.types.encryption
 
         out["thumbnail_encryption"] = (
-            capo_elastic_transcoder.types.encryption.deserialize_json(
+            capo_elastic_transcoder.types.encryption._deserialize_json(
                 data["ThumbnailEncryption"]
             )
         )
@@ -124,32 +124,36 @@ def deserialize_json(data: dict) -> JobOutput:
         import capo_elastic_transcoder.types.job_watermarks
 
         out["watermarks"] = (
-            capo_elastic_transcoder.types.job_watermarks.deserialize_json(
+            capo_elastic_transcoder.types.job_watermarks._deserialize_json(
                 data["Watermarks"]
             )
         )
     if data.get("AlbumArt") is not None:
         import capo_elastic_transcoder.types.job_album_art
 
-        out["album_art"] = capo_elastic_transcoder.types.job_album_art.deserialize_json(
-            data["AlbumArt"]
+        out["album_art"] = (
+            capo_elastic_transcoder.types.job_album_art._deserialize_json(
+                data["AlbumArt"]
+            )
         )
     if data.get("Composition") is not None:
         import capo_elastic_transcoder.types.composition
 
-        out["composition"] = capo_elastic_transcoder.types.composition.deserialize_json(
-            data["Composition"]
+        out["composition"] = (
+            capo_elastic_transcoder.types.composition._deserialize_json(
+                data["Composition"]
+            )
         )
     if data.get("Captions") is not None:
         import capo_elastic_transcoder.types.captions
 
-        out["captions"] = capo_elastic_transcoder.types.captions.deserialize_json(
+        out["captions"] = capo_elastic_transcoder.types.captions._deserialize_json(
             data["Captions"]
         )
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     if data.get("AppliedColorSpaceConversion") is not None:

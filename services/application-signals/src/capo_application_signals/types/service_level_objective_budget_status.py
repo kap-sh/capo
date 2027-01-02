@@ -11,5 +11,5 @@ ServiceLevelObjectiveBudgetStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceLevelObjectiveBudgetStatus:
+def _deserialize_json(data: str) -> ServiceLevelObjectiveBudgetStatus:
     return cast(ServiceLevelObjectiveBudgetStatus, data)

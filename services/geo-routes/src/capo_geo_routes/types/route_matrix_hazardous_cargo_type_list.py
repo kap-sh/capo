@@ -11,16 +11,18 @@ RouteMatrixHazardousCargoTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixHazardousCargoTypeList) -> list:
+def _serialize_json(value: RouteMatrixHazardousCargoTypeList) -> list:
     import capo_geo_routes.types.route_matrix_hazardous_cargo_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.route_matrix_hazardous_cargo_type.serialize_json(item)
+            capo_geo_routes.types.route_matrix_hazardous_cargo_type._serialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixHazardousCargoTypeList) -> list[Any]:
+def _redact_sensitive(value: RouteMatrixHazardousCargoTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

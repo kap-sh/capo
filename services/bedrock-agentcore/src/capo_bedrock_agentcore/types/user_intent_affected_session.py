@@ -16,7 +16,7 @@ class UserIntentAffectedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIntentAffectedSession:
+def _deserialize_json(data: dict) -> UserIntentAffectedSession:
     out: UserIntentAffectedSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> UserIntentAffectedSession:
         import capo_bedrock_agentcore.types.user_intent_list
 
         out["user_messages"] = (
-            capo_bedrock_agentcore.types.user_intent_list.deserialize_json(
+            capo_bedrock_agentcore.types.user_intent_list._deserialize_json(
                 data["userMessages"]
             )
         )

@@ -21,14 +21,14 @@ class DescribeInstanceStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceStatusResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceStatusResult:
     out: DescribeInstanceStatusResult = {}  # type: ignore[typeddict-item]
     child_instance_statuses = el.find("instanceStatusSet")
     if child_instance_statuses is not None:
         import capo_ec2.types.instance_status_list
 
         out["instance_statuses"] = (
-            capo_ec2.types.instance_status_list.deserialize_ec2_query(
+            capo_ec2.types.instance_status_list._deserialize_ec2_query(
                 child_instance_statuses
             )
         )

@@ -9,5 +9,5 @@ RecommenderSchemaStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommenderSchemaStatus:
+def _deserialize_json(data: str) -> RecommenderSchemaStatus:
     return cast(RecommenderSchemaStatus, data)

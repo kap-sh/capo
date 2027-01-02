@@ -18,14 +18,14 @@ class BatchDeleteScheduledActionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchDeleteScheduledActionAnswer:
+def _deserialize_query(el: Element) -> BatchDeleteScheduledActionAnswer:
     out: BatchDeleteScheduledActionAnswer = {}  # type: ignore[typeddict-item]
     child_failed_scheduled_actions = el.find("FailedScheduledActions")
     if child_failed_scheduled_actions is not None:
         import capo_auto_scaling.types.failed_scheduled_update_group_action_requests
 
         out["failed_scheduled_actions"] = (
-            capo_auto_scaling.types.failed_scheduled_update_group_action_requests.deserialize_query(
+            capo_auto_scaling.types.failed_scheduled_update_group_action_requests._deserialize_query(
                 child_failed_scheduled_actions
             )
         )

@@ -14,12 +14,12 @@ class CreateIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIndexResponse:
+def _deserialize_json(data: dict) -> CreateIndexResponse:
     out: CreateIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_opensearch.types.index_status
 
-        out["status"] = capo_opensearch.types.index_status.deserialize_json(
+        out["status"] = capo_opensearch.types.index_status._deserialize_json(
             data["Status"]
         )
     else:

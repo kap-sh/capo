@@ -18,14 +18,14 @@ class RegisterNamespaceOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterNamespaceOutputMessage:
+def _deserialize_query(el: Element) -> RegisterNamespaceOutputMessage:
     out: RegisterNamespaceOutputMessage = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_redshift.types.namespace_registration_status
 
         out["status"] = (
-            capo_redshift.types.namespace_registration_status.deserialize_query(
+            capo_redshift.types.namespace_registration_status._deserialize_query(
                 child_status
             )
         )

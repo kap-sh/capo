@@ -21,7 +21,7 @@ class ContinueServiceDeploymentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinueServiceDeploymentRequest) -> dict:
+def _serialize_aws_json_1_1(value: ContinueServiceDeploymentRequest) -> dict:
     out: dict = {}
     out["serviceDeploymentArn"] = value["service_deployment_arn"]
     out["hookId"] = value["hook_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ContinueServiceDeploymentRequest) -> dict:
         import capo_ecs.types.deployment_lifecycle_hook_action
 
         out["action"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_action._serialize_aws_json_1_1(
                 value["action"]
             )
         )

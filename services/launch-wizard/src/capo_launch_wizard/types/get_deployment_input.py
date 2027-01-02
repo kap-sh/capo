@@ -14,7 +14,7 @@ class GetDeploymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentInput) -> dict:
+def _serialize_json(value: GetDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     return out

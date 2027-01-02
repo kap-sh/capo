@@ -11,9 +11,9 @@ IndexCategory: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexCategory) -> str:
+def _serialize_aws_json_1_1(value: IndexCategory) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IndexCategory:
+def _deserialize_aws_json_1_1(data: str) -> IndexCategory:
     return cast(IndexCategory, data)

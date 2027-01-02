@@ -11,7 +11,7 @@ ControlOperations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlOperations:
+def _deserialize_json(data: list) -> ControlOperations:
     import capo_controltower.types.control_operation_summary
 
     out: ControlOperations = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ControlOperations:
         if item is None:
             continue
         out.append(
-            capo_controltower.types.control_operation_summary.deserialize_json(item)
+            capo_controltower.types.control_operation_summary._deserialize_json(item)
         )
     return out

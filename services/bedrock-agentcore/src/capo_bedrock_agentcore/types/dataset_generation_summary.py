@@ -41,7 +41,7 @@ class DatasetGenerationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetGenerationSummary:
+def _deserialize_json(data: dict) -> DatasetGenerationSummary:
     out: DatasetGenerationSummary = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:
         out["generation_id"] = data["generationId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DatasetGenerationSummary:
         import capo_bedrock_agentcore.types.scenario_type
 
         out["scenario_type"] = (
-            capo_bedrock_agentcore.types.scenario_type.deserialize_json(
+            capo_bedrock_agentcore.types.scenario_type._deserialize_json(
                 data["scenarioType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> DatasetGenerationSummary:
         import capo_bedrock_agentcore.types.dataset_generation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.dataset_generation_status.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_generation_status._deserialize_json(
                 data["status"]
             )
         )

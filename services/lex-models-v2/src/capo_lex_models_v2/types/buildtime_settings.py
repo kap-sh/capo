@@ -21,13 +21,13 @@ class BuildtimeSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuildtimeSettings) -> dict:
+def _serialize_json(value: BuildtimeSettings) -> dict:
     out: dict = {}
     if "descriptive_bot_builder" in value:
         import capo_lex_models_v2.types.descriptive_bot_builder_specification
 
         out["descriptiveBotBuilder"] = (
-            capo_lex_models_v2.types.descriptive_bot_builder_specification.serialize_json(
+            capo_lex_models_v2.types.descriptive_bot_builder_specification._serialize_json(
                 value["descriptive_bot_builder"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BuildtimeSettings) -> dict:
         import capo_lex_models_v2.types.sample_utterance_generation_specification
 
         out["sampleUtteranceGeneration"] = (
-            capo_lex_models_v2.types.sample_utterance_generation_specification.serialize_json(
+            capo_lex_models_v2.types.sample_utterance_generation_specification._serialize_json(
                 value["sample_utterance_generation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BuildtimeSettings:
+def _deserialize_json(data: dict) -> BuildtimeSettings:
     out: BuildtimeSettings = {}  # type: ignore[typeddict-item]
     if data.get("descriptiveBotBuilder") is not None:
         import capo_lex_models_v2.types.descriptive_bot_builder_specification
 
         out["descriptive_bot_builder"] = (
-            capo_lex_models_v2.types.descriptive_bot_builder_specification.deserialize_json(
+            capo_lex_models_v2.types.descriptive_bot_builder_specification._deserialize_json(
                 data["descriptiveBotBuilder"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BuildtimeSettings:
         import capo_lex_models_v2.types.sample_utterance_generation_specification
 
         out["sample_utterance_generation"] = (
-            capo_lex_models_v2.types.sample_utterance_generation_specification.deserialize_json(
+            capo_lex_models_v2.types.sample_utterance_generation_specification._deserialize_json(
                 data["sampleUtteranceGeneration"]
             )
         )

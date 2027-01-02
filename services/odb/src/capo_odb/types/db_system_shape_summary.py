@@ -66,7 +66,7 @@ class DbSystemShapeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbSystemShapeSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DbSystemShapeSummary:
     out: DbSystemShapeSummary = {}  # type: ignore[typeddict-item]
     if data.get("availableCoreCount") is not None:
         out["available_core_count"] = data["availableCoreCount"]
@@ -115,14 +115,14 @@ def deserialize_aws_json_1_0(data: dict) -> DbSystemShapeSummary:
     if data.get("shapeType") is not None:
         import capo_odb.types.shape_type
 
-        out["shape_type"] = capo_odb.types.shape_type.deserialize_aws_json_1_0(
+        out["shape_type"] = capo_odb.types.shape_type._deserialize_aws_json_1_0(
             data["shapeType"]
         )
     if data.get("shapeAttributes") is not None:
         import capo_odb.types.shape_attribute_list
 
         out["shape_attributes"] = (
-            capo_odb.types.shape_attribute_list.deserialize_aws_json_1_0(
+            capo_odb.types.shape_attribute_list._deserialize_aws_json_1_0(
                 data["shapeAttributes"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> DbSystemShapeSummary:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("areServerTypesSupported") is not None:

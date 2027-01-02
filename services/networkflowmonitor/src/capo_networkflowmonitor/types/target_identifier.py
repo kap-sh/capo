@@ -17,27 +17,27 @@ class TargetIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetIdentifier) -> dict:
+def _serialize_json(value: TargetIdentifier) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.target_id
 
-    out["targetId"] = capo_networkflowmonitor.types.target_id.serialize_json(
+    out["targetId"] = capo_networkflowmonitor.types.target_id._serialize_json(
         value["target_id"]
     )
     import capo_networkflowmonitor.types.target_type
 
-    out["targetType"] = capo_networkflowmonitor.types.target_type.serialize_json(
+    out["targetType"] = capo_networkflowmonitor.types.target_type._serialize_json(
         value["target_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TargetIdentifier:
+def _deserialize_json(data: dict) -> TargetIdentifier:
     out: TargetIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         import capo_networkflowmonitor.types.target_id
 
-        out["target_id"] = capo_networkflowmonitor.types.target_id.deserialize_json(
+        out["target_id"] = capo_networkflowmonitor.types.target_id._deserialize_json(
             data["targetId"]
         )
     else:
@@ -45,8 +45,10 @@ def deserialize_json(data: dict) -> TargetIdentifier:
     if data.get("targetType") is not None:
         import capo_networkflowmonitor.types.target_type
 
-        out["target_type"] = capo_networkflowmonitor.types.target_type.deserialize_json(
-            data["targetType"]
+        out["target_type"] = (
+            capo_networkflowmonitor.types.target_type._deserialize_json(
+                data["targetType"]
+            )
         )
     else:
         import typing

@@ -45,12 +45,12 @@ class FindingValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingValidation:
+def _deserialize_json(data: dict) -> FindingValidation:
     out: FindingValidation = {}  # type: ignore[typeddict-item]
     if data.get("verdict") is not None:
         import capo_continuum.types.finding_verdict
 
-        out["verdict"] = capo_continuum.types.finding_verdict.deserialize_json(
+        out["verdict"] = capo_continuum.types.finding_verdict._deserialize_json(
             data["verdict"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> FindingValidation:
         import capo_continuum.types.finding_blocking_reason
 
         out["blocking_reason"] = (
-            capo_continuum.types.finding_blocking_reason.deserialize_json(
+            capo_continuum.types.finding_blocking_reason._deserialize_json(
                 data["blockingReason"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FindingValidation:
         import capo_continuum.types.finding_severity_adjustment
 
         out["severity_adjustment"] = (
-            capo_continuum.types.finding_severity_adjustment.deserialize_json(
+            capo_continuum.types.finding_severity_adjustment._deserialize_json(
                 data["severityAdjustment"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> FindingValidation:
         import capo_continuum.types.finding_string_list
 
         out["mitigating_controls"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["mitigatingControls"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> FindingValidation:
         import capo_continuum.types.finding_string_list
 
         out["preconditions"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["preconditions"]
             )
         )
     if data.get("evidence") is not None:
         import capo_continuum.types.finding_evidence_list
 
-        out["evidence"] = capo_continuum.types.finding_evidence_list.deserialize_json(
+        out["evidence"] = capo_continuum.types.finding_evidence_list._deserialize_json(
             data["evidence"]
         )
     return out

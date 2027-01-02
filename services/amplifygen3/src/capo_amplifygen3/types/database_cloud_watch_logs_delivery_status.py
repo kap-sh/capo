@@ -9,9 +9,9 @@ DatabaseCloudWatchLogsDeliveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseCloudWatchLogsDeliveryStatus) -> str:
+def _serialize_json(value: DatabaseCloudWatchLogsDeliveryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatabaseCloudWatchLogsDeliveryStatus:
+def _deserialize_json(data: str) -> DatabaseCloudWatchLogsDeliveryStatus:
     return cast(DatabaseCloudWatchLogsDeliveryStatus, data)

@@ -13,7 +13,7 @@ class DbIormConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbIormConfig:
+def _deserialize_aws_json_1_0(data: dict) -> DbIormConfig:
     out: DbIormConfig = {}  # type: ignore[typeddict-item]
     if data.get("dbName") is not None:
         out["db_name"] = data["dbName"]

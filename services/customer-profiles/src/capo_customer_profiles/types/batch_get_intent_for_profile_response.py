@@ -17,13 +17,13 @@ class BatchGetIntentForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetIntentForProfileResponse:
+def _deserialize_json(data: dict) -> BatchGetIntentForProfileResponse:
     out: BatchGetIntentForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Intents") is not None:
         import capo_customer_profiles.types.intent_result_list
 
         out["intents"] = (
-            capo_customer_profiles.types.intent_result_list.deserialize_json(
+            capo_customer_profiles.types.intent_result_list._deserialize_json(
                 data["Intents"]
             )
         )
@@ -32,21 +32,23 @@ def deserialize_json(data: dict) -> BatchGetIntentForProfileResponse:
     if data.get("Errors") is not None:
         import capo_customer_profiles.types.intent_error_list
 
-        out["errors"] = capo_customer_profiles.types.intent_error_list.deserialize_json(
-            data["Errors"]
+        out["errors"] = (
+            capo_customer_profiles.types.intent_error_list._deserialize_json(
+                data["Errors"]
+            )
         )
     else:
         out["errors"] = []
     return out
 
 
-def redact_sensitive(value: BatchGetIntentForProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetIntentForProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "intents" in value:
         import capo_customer_profiles.types.intent_result_list
 
         out["intents"] = (
-            capo_customer_profiles.types.intent_result_list.redact_sensitive(
+            capo_customer_profiles.types.intent_result_list._redact_sensitive(
                 value["intents"]
             )
         )

@@ -34,7 +34,7 @@ class CreateFlowAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlowAliasRequest) -> dict:
+def _serialize_json(value: CreateFlowAliasRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: CreateFlowAliasRequest) -> dict:
     import capo_bedrock_agent.types.flow_alias_routing_configuration
 
     out["routingConfiguration"] = (
-        capo_bedrock_agent.types.flow_alias_routing_configuration.serialize_json(
+        capo_bedrock_agent.types.flow_alias_routing_configuration._serialize_json(
             value["routing_configuration"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: CreateFlowAliasRequest) -> dict:
         import capo_bedrock_agent.types.flow_alias_concurrency_configuration
 
         out["concurrencyConfiguration"] = (
-            capo_bedrock_agent.types.flow_alias_concurrency_configuration.serialize_json(
+            capo_bedrock_agent.types.flow_alias_concurrency_configuration._serialize_json(
                 value["concurrency_configuration"]
             )
         )
@@ -59,5 +59,5 @@ def serialize_json(value: CreateFlowAliasRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out

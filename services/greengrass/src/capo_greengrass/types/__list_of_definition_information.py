@@ -11,12 +11,12 @@ __listOfDefinitionInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDefinitionInformation:
+def _deserialize_json(data: list) -> __listOfDefinitionInformation:
     import capo_greengrass.types.definition_information
 
     out: __listOfDefinitionInformation = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.definition_information.deserialize_json(item))
+        out.append(capo_greengrass.types.definition_information._deserialize_json(item))
     return out

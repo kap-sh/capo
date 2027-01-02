@@ -13,10 +13,12 @@ DryRunFilterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DryRunFilterMap) -> dict:
+def _serialize_json(input_to_serialize: DryRunFilterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_networkmanager.types.dry_run_filter_values
 
-        out[key] = capo_networkmanager.types.dry_run_filter_values.serialize_json(value)
+        out[key] = capo_networkmanager.types.dry_run_filter_values._serialize_json(
+            value
+        )
     return out

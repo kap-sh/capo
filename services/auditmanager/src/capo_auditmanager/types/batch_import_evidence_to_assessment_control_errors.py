@@ -11,7 +11,7 @@ BatchImportEvidenceToAssessmentControlErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchImportEvidenceToAssessmentControlErrors:
+def _deserialize_json(data: list) -> BatchImportEvidenceToAssessmentControlErrors:
     import capo_auditmanager.types.batch_import_evidence_to_assessment_control_error
 
     out: BatchImportEvidenceToAssessmentControlErrors = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> BatchImportEvidenceToAssessmentControlErrors
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.batch_import_evidence_to_assessment_control_error.deserialize_json(
+            capo_auditmanager.types.batch_import_evidence_to_assessment_control_error._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchImportEvidenceToAssessmentControlErrors) -> list[Any]:
+def _redact_sensitive(value: BatchImportEvidenceToAssessmentControlErrors) -> list[Any]:
     import capo_auditmanager.types.batch_import_evidence_to_assessment_control_error
 
     return [
-        capo_auditmanager.types.batch_import_evidence_to_assessment_control_error.redact_sensitive(
+        capo_auditmanager.types.batch_import_evidence_to_assessment_control_error._redact_sensitive(
             item
         )
         for item in value

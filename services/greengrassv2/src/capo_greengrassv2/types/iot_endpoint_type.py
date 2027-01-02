@@ -9,5 +9,5 @@ IotEndpointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotEndpointType) -> str:
+def _serialize_json(value: IotEndpointType) -> str:
     return value

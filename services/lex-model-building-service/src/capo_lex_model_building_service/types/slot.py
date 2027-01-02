@@ -62,7 +62,7 @@ class Slot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Slot) -> dict:
+def _serialize_json(value: Slot) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: Slot) -> dict:
     import capo_lex_model_building_service.types.slot_constraint
 
     out["slotConstraint"] = (
-        capo_lex_model_building_service.types.slot_constraint.serialize_json(
+        capo_lex_model_building_service.types.slot_constraint._serialize_json(
             value["slot_constraint"]
         )
     )
@@ -82,7 +82,7 @@ def serialize_json(value: Slot) -> dict:
         import capo_lex_model_building_service.types.prompt
 
         out["valueElicitationPrompt"] = (
-            capo_lex_model_building_service.types.prompt.serialize_json(
+            capo_lex_model_building_service.types.prompt._serialize_json(
                 value["value_elicitation_prompt"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: Slot) -> dict:
         import capo_lex_model_building_service.types.slot_utterance_list
 
         out["sampleUtterances"] = (
-            capo_lex_model_building_service.types.slot_utterance_list.serialize_json(
+            capo_lex_model_building_service.types.slot_utterance_list._serialize_json(
                 value["sample_utterances"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: Slot) -> dict:
         import capo_lex_model_building_service.types.obfuscation_setting
 
         out["obfuscationSetting"] = (
-            capo_lex_model_building_service.types.obfuscation_setting.serialize_json(
+            capo_lex_model_building_service.types.obfuscation_setting._serialize_json(
                 value["obfuscation_setting"]
             )
         )
@@ -110,14 +110,14 @@ def serialize_json(value: Slot) -> dict:
         import capo_lex_model_building_service.types.slot_default_value_spec
 
         out["defaultValueSpec"] = (
-            capo_lex_model_building_service.types.slot_default_value_spec.serialize_json(
+            capo_lex_model_building_service.types.slot_default_value_spec._serialize_json(
                 value["default_value_spec"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Slot:
+def _deserialize_json(data: dict) -> Slot:
     out: Slot = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> Slot:
         import capo_lex_model_building_service.types.slot_constraint
 
         out["slot_constraint"] = (
-            capo_lex_model_building_service.types.slot_constraint.deserialize_json(
+            capo_lex_model_building_service.types.slot_constraint._deserialize_json(
                 data["slotConstraint"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> Slot:
         import capo_lex_model_building_service.types.prompt
 
         out["value_elicitation_prompt"] = (
-            capo_lex_model_building_service.types.prompt.deserialize_json(
+            capo_lex_model_building_service.types.prompt._deserialize_json(
                 data["valueElicitationPrompt"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Slot:
         import capo_lex_model_building_service.types.slot_utterance_list
 
         out["sample_utterances"] = (
-            capo_lex_model_building_service.types.slot_utterance_list.deserialize_json(
+            capo_lex_model_building_service.types.slot_utterance_list._deserialize_json(
                 data["sampleUtterances"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> Slot:
         import capo_lex_model_building_service.types.obfuscation_setting
 
         out["obfuscation_setting"] = (
-            capo_lex_model_building_service.types.obfuscation_setting.deserialize_json(
+            capo_lex_model_building_service.types.obfuscation_setting._deserialize_json(
                 data["obfuscationSetting"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> Slot:
         import capo_lex_model_building_service.types.slot_default_value_spec
 
         out["default_value_spec"] = (
-            capo_lex_model_building_service.types.slot_default_value_spec.deserialize_json(
+            capo_lex_model_building_service.types.slot_default_value_spec._deserialize_json(
                 data["defaultValueSpec"]
             )
         )

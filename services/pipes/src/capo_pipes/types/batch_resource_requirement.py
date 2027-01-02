@@ -18,14 +18,14 @@ class BatchResourceRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchResourceRequirement) -> dict:
+def _serialize_json(value: BatchResourceRequirement) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> BatchResourceRequirement:
+def _deserialize_json(data: dict) -> BatchResourceRequirement:
     out: BatchResourceRequirement = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

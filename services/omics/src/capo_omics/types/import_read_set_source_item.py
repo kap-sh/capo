@@ -51,12 +51,12 @@ class ImportReadSetSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportReadSetSourceItem:
+def _deserialize_json(data: dict) -> ImportReadSetSourceItem:
     out: ImportReadSetSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("sourceFiles") is not None:
         import capo_omics.types.source_files
 
-        out["source_files"] = capo_omics.types.source_files.deserialize_json(
+        out["source_files"] = capo_omics.types.source_files._deserialize_json(
             data["sourceFiles"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ImportReadSetSourceItem:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("readSetId") is not None:
         out["read_set_id"] = data["readSetId"]
     return out

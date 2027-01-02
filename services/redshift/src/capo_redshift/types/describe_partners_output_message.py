@@ -18,14 +18,14 @@ class DescribePartnersOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribePartnersOutputMessage:
+def _deserialize_query(el: Element) -> DescribePartnersOutputMessage:
     out: DescribePartnersOutputMessage = {}  # type: ignore[typeddict-item]
     child_partner_integration_info_list = el.find("PartnerIntegrationInfoList")
     if child_partner_integration_info_list is not None:
         import capo_redshift.types.partner_integration_info_list
 
         out["partner_integration_info_list"] = (
-            capo_redshift.types.partner_integration_info_list.deserialize_query(
+            capo_redshift.types.partner_integration_info_list._deserialize_query(
                 child_partner_integration_info_list
             )
         )

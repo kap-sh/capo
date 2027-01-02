@@ -21,13 +21,13 @@ class AllowedWorkloadConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedWorkloadConfiguration) -> dict:
+def _serialize_json(value: AllowedWorkloadConfiguration) -> dict:
     out: dict = {}
     if "hosting_environments" in value:
         import capo_bedrock_agentcore_control.types.hosting_environment_list_type
 
         out["hostingEnvironments"] = (
-            capo_bedrock_agentcore_control.types.hosting_environment_list_type.serialize_json(
+            capo_bedrock_agentcore_control.types.hosting_environment_list_type._serialize_json(
                 value["hosting_environments"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AllowedWorkloadConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.workload_identity_name_list_type
 
         out["workloadIdentities"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_name_list_type.serialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_name_list_type._serialize_json(
                 value["workload_identities"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AllowedWorkloadConfiguration:
+def _deserialize_json(data: dict) -> AllowedWorkloadConfiguration:
     out: AllowedWorkloadConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("hostingEnvironments") is not None:
         import capo_bedrock_agentcore_control.types.hosting_environment_list_type
 
         out["hosting_environments"] = (
-            capo_bedrock_agentcore_control.types.hosting_environment_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.hosting_environment_list_type._deserialize_json(
                 data["hostingEnvironments"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AllowedWorkloadConfiguration:
         import capo_bedrock_agentcore_control.types.workload_identity_name_list_type
 
         out["workload_identities"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_name_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_name_list_type._deserialize_json(
                 data["workloadIdentities"]
             )
         )

@@ -83,7 +83,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ReportInstanceStatus"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.report_instance_status_request.serialize_ec2_query(input_, pairs, "")
+    capo_ec2.types.report_instance_status_request._serialize_ec2_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

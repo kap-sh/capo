@@ -20,7 +20,7 @@ class Permission(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Permission:
+def _deserialize_aws_json_1_1(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("GranteeId") is not None:
         out["grantee_id"] = data["GranteeId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> Permission:
     if data.get("GranteeType") is not None:
         import capo_workmail.types.member_type
 
-        out["grantee_type"] = capo_workmail.types.member_type.deserialize_aws_json_1_1(
+        out["grantee_type"] = capo_workmail.types.member_type._deserialize_aws_json_1_1(
             data["GranteeType"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Permission:
         import capo_workmail.types.permission_values
 
         out["permission_values"] = (
-            capo_workmail.types.permission_values.deserialize_aws_json_1_1(
+            capo_workmail.types.permission_values._deserialize_aws_json_1_1(
                 data["PermissionValues"]
             )
         )

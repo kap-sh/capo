@@ -6,5 +6,5 @@ ManagedBy: TypeAlias = Literal["GUARDDUTY_POLICY",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ManagedBy:
+def _deserialize_json(data: str) -> ManagedBy:
     return cast(ManagedBy, data)

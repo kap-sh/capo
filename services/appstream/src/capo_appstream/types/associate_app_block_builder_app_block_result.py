@@ -16,13 +16,13 @@ class AssociateAppBlockBuilderAppBlockResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateAppBlockBuilderAppBlockResult:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateAppBlockBuilderAppBlockResult:
     out: AssociateAppBlockBuilderAppBlockResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilderAppBlockAssociation") is not None:
         import capo_appstream.types.app_block_builder_app_block_association
 
         out["app_block_builder_app_block_association"] = (
-            capo_appstream.types.app_block_builder_app_block_association.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_app_block_association._deserialize_aws_json_1_1(
                 data["AppBlockBuilderAppBlockAssociation"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateAppBlockBuilderAppBlockResu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateAppBlockBuilderAppBlockResult:
+def _deserialize_cbor(data: dict) -> AssociateAppBlockBuilderAppBlockResult:
     out: AssociateAppBlockBuilderAppBlockResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilderAppBlockAssociation") is not None:
         import capo_appstream.types.app_block_builder_app_block_association
 
         out["app_block_builder_app_block_association"] = (
-            capo_appstream.types.app_block_builder_app_block_association.deserialize_cbor(
+            capo_appstream.types.app_block_builder_app_block_association._deserialize_cbor(
                 data["AppBlockBuilderAppBlockAssociation"]
             )
         )

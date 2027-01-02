@@ -16,7 +16,7 @@ class S3MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3MonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3MonitoringConfiguration) -> dict:
     out: dict = {}
     if "log_uri" in value:
         out["LogUri"] = value["log_uri"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: S3MonitoringConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3MonitoringConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3MonitoringConfiguration:
     out: S3MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogUri") is not None:
         out["log_uri"] = data["LogUri"]

@@ -10,5 +10,5 @@ CompatibilityPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CompatibilityPolicy:
+def _deserialize_json(data: str) -> CompatibilityPolicy:
     return cast(CompatibilityPolicy, data)

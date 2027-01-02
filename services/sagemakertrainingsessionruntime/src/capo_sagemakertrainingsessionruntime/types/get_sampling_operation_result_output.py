@@ -21,13 +21,13 @@ class GetSamplingOperationResultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSamplingOperationResultOutput:
+def _deserialize_json(data: dict) -> GetSamplingOperationResultOutput:
     out: GetSamplingOperationResultOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_sagemakertrainingsessionruntime.types.request_status
 
         out["status"] = (
-            capo_sagemakertrainingsessionruntime.types.request_status.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.request_status._deserialize_json(
                 data["status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetSamplingOperationResultOutput:
         import capo_sagemakertrainingsessionruntime.types.sample_operation_result
 
         out["operation_result"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_operation_result.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.sample_operation_result._deserialize_json(
                 data["operationResult"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> GetSamplingOperationResultOutput:
     return out
 
 
-def redact_sensitive(value: GetSamplingOperationResultOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSamplingOperationResultOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation_result" in value:
         import capo_sagemakertrainingsessionruntime.types.sample_operation_result
 
         out["operation_result"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_operation_result.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.sample_operation_result._redact_sensitive(
                 value["operation_result"]
             )
         )

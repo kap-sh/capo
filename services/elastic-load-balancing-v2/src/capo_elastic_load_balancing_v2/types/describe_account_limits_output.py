@@ -19,13 +19,13 @@ class DescribeAccountLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAccountLimitsOutput:
+def _deserialize_query(el: Element) -> DescribeAccountLimitsOutput:
     out: DescribeAccountLimitsOutput = {}  # type: ignore[typeddict-item]
     child_limits = el.find("Limits")
     if child_limits is not None:
         import capo_elastic_load_balancing_v2.types.limits
 
-        out["limits"] = capo_elastic_load_balancing_v2.types.limits.deserialize_query(
+        out["limits"] = capo_elastic_load_balancing_v2.types.limits._deserialize_query(
             child_limits
         )
     child_next_marker = el.find("NextMarker")

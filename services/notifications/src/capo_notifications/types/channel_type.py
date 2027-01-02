@@ -11,5 +11,5 @@ ChannelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChannelType:
+def _deserialize_json(data: str) -> ChannelType:
     return cast(ChannelType, data)

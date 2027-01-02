@@ -24,7 +24,7 @@ class DataQualityAggregatedMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityAggregatedMetrics) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityAggregatedMetrics) -> dict:
     out: dict = {}
     if "total_rows_processed" in value:
         out["TotalRowsProcessed"] = (
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: DataQualityAggregatedMetrics) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityAggregatedMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityAggregatedMetrics:
     out: DataQualityAggregatedMetrics = {}  # type: ignore[typeddict-item]
     if data.get("TotalRowsProcessed") is not None:
         out["total_rows_processed"] = float(data["TotalRowsProcessed"])

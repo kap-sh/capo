@@ -13,18 +13,18 @@ IpamAddressHistoryRecordSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecordSet:
+def _deserialize_ec2_query(el: Element) -> IpamAddressHistoryRecordSet:
     import capo_ec2.types.ipam_address_history_record
 
     out: IpamAddressHistoryRecordSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_address_history_record.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_address_history_record._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamAddressHistoryRecordSet:
     import capo_ec2.types.ipam_address_history_record
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: IpamAddressHistoryRecordSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_address_history_record.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_address_history_record._deserialize_ec2_query(child)
         )
     return out

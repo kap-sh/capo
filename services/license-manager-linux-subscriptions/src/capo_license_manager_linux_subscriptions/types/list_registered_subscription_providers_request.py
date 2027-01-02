@@ -23,13 +23,13 @@ class ListRegisteredSubscriptionProvidersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegisteredSubscriptionProvidersRequest) -> dict:
+def _serialize_json(value: ListRegisteredSubscriptionProvidersRequest) -> dict:
     out: dict = {}
     if "subscription_provider_sources" in value:
         import capo_license_manager_linux_subscriptions.types.subscription_provider_source_list
 
         out["SubscriptionProviderSources"] = (
-            capo_license_manager_linux_subscriptions.types.subscription_provider_source_list.serialize_json(
+            capo_license_manager_linux_subscriptions.types.subscription_provider_source_list._serialize_json(
                 value["subscription_provider_sources"]
             )
         )

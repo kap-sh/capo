@@ -11,5 +11,5 @@ ExperimentRunEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExperimentRunEventType:
+def _deserialize_json(data: str) -> ExperimentRunEventType:
     return cast(ExperimentRunEventType, data)

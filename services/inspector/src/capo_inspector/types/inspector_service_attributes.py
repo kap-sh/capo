@@ -19,7 +19,7 @@ class InspectorServiceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InspectorServiceAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> InspectorServiceAttributes:
     out: InspectorServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]

@@ -19,6 +19,6 @@ class ListPackagingConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackagingConfigurationsRequest) -> dict:
+def _serialize_json(value: ListPackagingConfigurationsRequest) -> dict:
     out: dict = {}
     return out

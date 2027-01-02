@@ -32,7 +32,7 @@ class CreateListenerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateListenerRequest) -> dict:
+def _serialize_json(value: CreateListenerRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["protocol"] = value["protocol"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateListenerRequest) -> dict:
         out["port"] = value["port"]
     import capo_vpc_lattice.types.rule_action
 
-    out["defaultAction"] = capo_vpc_lattice.types.rule_action.serialize_json(
+    out["defaultAction"] = capo_vpc_lattice.types.rule_action._serialize_json(
         value["default_action"]
     )
     if "client_token" in value:
@@ -48,5 +48,5 @@ def serialize_json(value: CreateListenerRequest) -> dict:
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     return out

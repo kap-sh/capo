@@ -18,7 +18,7 @@ class SourceFieldProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceFieldProperties:
+def _deserialize_json(data: dict) -> SourceFieldProperties:
     out: SourceFieldProperties = {}  # type: ignore[typeddict-item]
     if data.get("isRetrievable") is not None:
         out["is_retrievable"] = data["isRetrievable"]

@@ -14,6 +14,6 @@ class CancelSigningProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSigningProfileRequest) -> dict:
+def _serialize_json(value: CancelSigningProfileRequest) -> dict:
     out: dict = {}
     return out

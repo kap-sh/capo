@@ -17,13 +17,13 @@ class StackError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StackError:
+def _deserialize_aws_json_1_1(data: dict) -> StackError:
     out: StackError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.stack_error_code
 
         out["error_code"] = (
-            capo_appstream.types.stack_error_code.deserialize_aws_json_1_1(
+            capo_appstream.types.stack_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> StackError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StackError:
+def _deserialize_cbor(data: dict) -> StackError:
     out: StackError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.stack_error_code
 
-        out["error_code"] = capo_appstream.types.stack_error_code.deserialize_cbor(
+        out["error_code"] = capo_appstream.types.stack_error_code._deserialize_cbor(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:

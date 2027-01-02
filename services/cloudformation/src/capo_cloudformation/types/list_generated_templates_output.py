@@ -21,14 +21,14 @@ class ListGeneratedTemplatesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListGeneratedTemplatesOutput:
+def _deserialize_query(el: Element) -> ListGeneratedTemplatesOutput:
     out: ListGeneratedTemplatesOutput = {}  # type: ignore[typeddict-item]
     child_summaries = el.find("Summaries")
     if child_summaries is not None:
         import capo_cloudformation.types.template_summaries
 
         out["summaries"] = (
-            capo_cloudformation.types.template_summaries.deserialize_query(
+            capo_cloudformation.types.template_summaries._deserialize_query(
                 child_summaries
             )
         )

@@ -11,7 +11,7 @@ MoveClusterNodesErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MoveClusterNodesErrorList:
+def _deserialize_aws_json_1_1(data: list) -> MoveClusterNodesErrorList:
     import capo_sagemaker.types.move_cluster_nodes_error
 
     out: MoveClusterNodesErrorList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> MoveClusterNodesErrorList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.move_cluster_nodes_error.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.move_cluster_nodes_error._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

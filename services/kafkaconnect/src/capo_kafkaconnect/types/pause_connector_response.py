@@ -16,7 +16,7 @@ class PauseConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PauseConnectorResponse:
+def _deserialize_json(data: dict) -> PauseConnectorResponse:
     out: PauseConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]

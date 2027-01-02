@@ -22,13 +22,13 @@ class MoveClusterNodesError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesError:
+def _deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesError:
     out: MoveClusterNodesError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_sagemaker.types.move_cluster_nodes_error_code
 
         out["code"] = (
-            capo_sagemaker.types.move_cluster_nodes_error_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.move_cluster_nodes_error_code._deserialize_aws_json_1_1(
                 data["Code"]
             )
         )

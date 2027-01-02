@@ -24,12 +24,12 @@ class ExperimentReportState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentReportState:
+def _deserialize_json(data: dict) -> ExperimentReportState:
     out: ExperimentReportState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_fis.types.experiment_report_status
 
-        out["status"] = capo_fis.types.experiment_report_status.deserialize_json(
+        out["status"] = capo_fis.types.experiment_report_status._deserialize_json(
             data["status"]
         )
     if data.get("reason") is not None:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ExperimentReportState:
     if data.get("error") is not None:
         import capo_fis.types.experiment_report_error
 
-        out["error"] = capo_fis.types.experiment_report_error.deserialize_json(
+        out["error"] = capo_fis.types.experiment_report_error._deserialize_json(
             data["error"]
         )
     return out

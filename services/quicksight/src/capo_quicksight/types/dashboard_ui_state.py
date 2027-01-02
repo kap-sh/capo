@@ -9,9 +9,9 @@ DashboardUIState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardUIState) -> str:
+def _serialize_json(value: DashboardUIState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashboardUIState:
+def _deserialize_json(data: str) -> DashboardUIState:
     return cast(DashboardUIState, data)

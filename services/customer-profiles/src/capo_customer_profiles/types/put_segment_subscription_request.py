@@ -21,13 +21,13 @@ class PutSegmentSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSegmentSubscriptionRequest) -> dict:
+def _serialize_json(value: PutSegmentSubscriptionRequest) -> dict:
     out: dict = {}
     if "schedule_configuration" in value:
         import capo_customer_profiles.types.schedule_configuration
 
         out["ScheduleConfiguration"] = (
-            capo_customer_profiles.types.schedule_configuration.serialize_json(
+            capo_customer_profiles.types.schedule_configuration._serialize_json(
                 value["schedule_configuration"]
             )
         )

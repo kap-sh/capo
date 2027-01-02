@@ -19,7 +19,7 @@ class ResendValidationEmailRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResendValidationEmailRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResendValidationEmailRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     out["Domain"] = value["domain"]

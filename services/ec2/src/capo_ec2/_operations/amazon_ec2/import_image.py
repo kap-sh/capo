@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.import_image_result.ImportImageResult:
     out: capo_ec2.types.import_image_result.ImportImageResult = (
-        capo_ec2.types.import_image_result.deserialize_ec2_query(
+        capo_ec2.types.import_image_result._deserialize_ec2_query(
             fromstring(response.read())
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.import_image_result.ImportImageResult:
     out: capo_ec2.types.import_image_result.ImportImageResult = (
-        capo_ec2.types.import_image_result.deserialize_ec2_query(
+        capo_ec2.types.import_image_result._deserialize_ec2_query(
             fromstring(await response.aread())
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ImportImage"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.import_image_request.serialize_ec2_query(input_, pairs, "")
+    capo_ec2.types.import_image_request._serialize_ec2_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

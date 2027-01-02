@@ -9,12 +9,12 @@ ErrorDetailList: TypeAlias = list["capo_emr.types.error_detail.ErrorDetail"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ErrorDetailList:
+def _deserialize_aws_json_1_1(data: list) -> ErrorDetailList:
     import capo_emr.types.error_detail
 
     out: ErrorDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.error_detail.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.error_detail._deserialize_aws_json_1_1(item))
     return out

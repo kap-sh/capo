@@ -19,7 +19,7 @@ class AgentConfigurationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentConfigurationStatus:
+def _deserialize_aws_json_1_1(data: dict) -> AgentConfigurationStatus:
     out: AgentConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]

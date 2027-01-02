@@ -26,12 +26,12 @@ class PatchDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PatchDelivery:
+def _deserialize_json(data: dict) -> PatchDelivery:
     out: PatchDelivery = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_continuum.types.delivery_status
 
-        out["status"] = capo_continuum.types.delivery_status.deserialize_json(
+        out["status"] = capo_continuum.types.delivery_status._deserialize_json(
             data["status"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PatchDelivery:
     if data.get("target") is not None:
         import capo_continuum.types.destination_target
 
-        out["target"] = capo_continuum.types.destination_target.deserialize_json(
+        out["target"] = capo_continuum.types.destination_target._deserialize_json(
             data["target"]
         )
     if data.get("updatedAt") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> PatchDelivery:
         import capo_continuum.types.delivered_change_request
 
         out["change_request"] = (
-            capo_continuum.types.delivered_change_request.deserialize_json(
+            capo_continuum.types.delivered_change_request._deserialize_json(
                 data["changeRequest"]
             )
         )

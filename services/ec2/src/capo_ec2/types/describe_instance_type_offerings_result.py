@@ -21,14 +21,14 @@ class DescribeInstanceTypeOfferingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceTypeOfferingsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceTypeOfferingsResult:
     out: DescribeInstanceTypeOfferingsResult = {}  # type: ignore[typeddict-item]
     child_instance_type_offerings = el.find("instanceTypeOfferingSet")
     if child_instance_type_offerings is not None:
         import capo_ec2.types.instance_type_offerings_list
 
         out["instance_type_offerings"] = (
-            capo_ec2.types.instance_type_offerings_list.deserialize_ec2_query(
+            capo_ec2.types.instance_type_offerings_list._deserialize_ec2_query(
                 child_instance_type_offerings
             )
         )

@@ -40,7 +40,7 @@ class DescribeDeviceFleetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceFleetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDeviceFleetResponse:
     out: DescribeDeviceFleetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceFleetName") is not None:
         out["device_fleet_name"] = data["DeviceFleetName"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceFleetResponse:
         import capo_sagemaker.types.edge_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.edge_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -59,14 +59,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceFleetResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

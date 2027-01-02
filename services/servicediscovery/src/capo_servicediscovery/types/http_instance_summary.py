@@ -28,7 +28,7 @@ class HttpInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
     out: HttpInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
         import capo_servicediscovery.types.health_status
 
         out["health_status"] = (
-            capo_servicediscovery.types.health_status.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.health_status._deserialize_aws_json_1_1(
                 data["HealthStatus"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
         import capo_servicediscovery.types.attributes
 
         out["attributes"] = (
-            capo_servicediscovery.types.attributes.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HttpInstanceSummary:
+def _deserialize_cbor(data: dict) -> HttpInstanceSummary:
     out: HttpInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -68,14 +68,14 @@ def deserialize_cbor(data: dict) -> HttpInstanceSummary:
         import capo_servicediscovery.types.health_status
 
         out["health_status"] = (
-            capo_servicediscovery.types.health_status.deserialize_cbor(
+            capo_servicediscovery.types.health_status._deserialize_cbor(
                 data["HealthStatus"]
             )
         )
     if data.get("Attributes") is not None:
         import capo_servicediscovery.types.attributes
 
-        out["attributes"] = capo_servicediscovery.types.attributes.deserialize_cbor(
+        out["attributes"] = capo_servicediscovery.types.attributes._deserialize_cbor(
             data["Attributes"]
         )
     return out

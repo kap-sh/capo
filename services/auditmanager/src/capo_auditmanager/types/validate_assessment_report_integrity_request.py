@@ -14,7 +14,7 @@ class ValidateAssessmentReportIntegrityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateAssessmentReportIntegrityRequest) -> dict:
+def _serialize_json(value: ValidateAssessmentReportIntegrityRequest) -> dict:
     out: dict = {}
     out["s3RelativePath"] = value["s3_relative_path"]
     return out

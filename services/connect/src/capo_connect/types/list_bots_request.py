@@ -23,6 +23,6 @@ class ListBotsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotsRequest) -> dict:
+def _serialize_json(value: ListBotsRequest) -> dict:
     out: dict = {}
     return out

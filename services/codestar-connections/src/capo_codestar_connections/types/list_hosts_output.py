@@ -17,13 +17,13 @@ class ListHostsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:
         import capo_codestar_connections.types.host_list
 
         out["hosts"] = (
-            capo_codestar_connections.types.host_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.host_list._deserialize_aws_json_1_0(
                 data["Hosts"]
             )
         )

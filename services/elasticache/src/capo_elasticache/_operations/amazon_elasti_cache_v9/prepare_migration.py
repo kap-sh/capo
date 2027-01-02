@@ -41,19 +41,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheAlreadyUnderMigrationFault":
-            raise capo_elasticache.errors.serverless_cache_already_under_migration_fault.ServerlessCacheAlreadyUnderMigrationFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_already_under_migration_fault.ServerlessCacheAlreadyUnderMigrationFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("PrepareMigrationResult")
     out: capo_elasticache.types.prepare_migration_response.PrepareMigrationResponse = (
-        capo_elasticache.types.prepare_migration_response.deserialize_query(
+        capo_elasticache.types.prepare_migration_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("PrepareMigrationResult")
     out: capo_elasticache.types.prepare_migration_response.PrepareMigrationResponse = (
-        capo_elasticache.types.prepare_migration_response.deserialize_query(
+        capo_elasticache.types.prepare_migration_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -132,7 +132,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PrepareMigration"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.prepare_migration_request.serialize_query(input_, pairs, "")
+    capo_elasticache.types.prepare_migration_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

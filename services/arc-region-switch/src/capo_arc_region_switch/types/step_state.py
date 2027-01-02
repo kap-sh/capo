@@ -26,7 +26,7 @@ class StepState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StepState:
+def _deserialize_aws_json_1_0(data: dict) -> StepState:
     out: StepState = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> StepState:
         import capo_arc_region_switch.types.step_status
 
         out["status"] = (
-            capo_arc_region_switch.types.step_status.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.step_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> StepState:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> StepState:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endTime"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> StepState:
         import capo_arc_region_switch.types.execution_mode
 
         out["step_mode"] = (
-            capo_arc_region_switch.types.execution_mode.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_mode._deserialize_aws_json_1_0(
                 data["stepMode"]
             )
         )
@@ -66,21 +66,21 @@ def deserialize_aws_json_1_0(data: dict) -> StepState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StepState:
+def _deserialize_cbor(data: dict) -> StepState:
     out: StepState = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("status") is not None:
         import capo_arc_region_switch.types.step_status
 
-        out["status"] = capo_arc_region_switch.types.step_status.deserialize_cbor(
+        out["status"] = capo_arc_region_switch.types.step_status._deserialize_cbor(
             data["status"]
         )
     if data.get("startTime") is not None:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["startTime"]
             )
         )
@@ -88,14 +88,16 @@ def deserialize_cbor(data: dict) -> StepState:
         import capo_arc_region_switch.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_arc_region_switch.types._prelude.timestamp.deserialize_cbor(
+            capo_arc_region_switch.types._prelude.timestamp._deserialize_cbor(
                 data["endTime"]
             )
         )
     if data.get("stepMode") is not None:
         import capo_arc_region_switch.types.execution_mode
 
-        out["step_mode"] = capo_arc_region_switch.types.execution_mode.deserialize_cbor(
-            data["stepMode"]
+        out["step_mode"] = (
+            capo_arc_region_switch.types.execution_mode._deserialize_cbor(
+                data["stepMode"]
+            )
         )
     return out

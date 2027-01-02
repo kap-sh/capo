@@ -10,5 +10,5 @@ VoiceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VoiceStatus:
+def _deserialize_json(data: str) -> VoiceStatus:
     return cast(VoiceStatus, data)

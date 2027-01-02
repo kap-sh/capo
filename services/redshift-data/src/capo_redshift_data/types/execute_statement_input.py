@@ -65,7 +65,7 @@ class ExecuteStatementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteStatementInput) -> dict:
+def _serialize_aws_json_1_1(value: ExecuteStatementInput) -> dict:
     out: dict = {}
     out["Sql"] = value["sql"]
     if "cluster_identifier" in value:
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: ExecuteStatementInput) -> dict:
         import capo_redshift_data.types.sql_parameters_list
 
         out["Parameters"] = (
-            capo_redshift_data.types.sql_parameters_list.serialize_aws_json_1_1(
+            capo_redshift_data.types.sql_parameters_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

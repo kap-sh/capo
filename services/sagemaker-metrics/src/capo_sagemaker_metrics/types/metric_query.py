@@ -35,7 +35,7 @@ class MetricQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricQuery) -> dict:
+def _serialize_json(value: MetricQuery) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -45,20 +45,20 @@ def serialize_json(value: MetricQuery) -> dict:
         import capo_sagemaker_metrics.types.metric_statistic
 
         out["MetricStat"] = (
-            capo_sagemaker_metrics.types.metric_statistic.serialize_json(
+            capo_sagemaker_metrics.types.metric_statistic._serialize_json(
                 value["metric_stat"]
             )
         )
     if "period" in value:
         import capo_sagemaker_metrics.types.period
 
-        out["Period"] = capo_sagemaker_metrics.types.period.serialize_json(
+        out["Period"] = capo_sagemaker_metrics.types.period._serialize_json(
             value["period"]
         )
     if "x_axis_type" in value:
         import capo_sagemaker_metrics.types.x_axis_type
 
-        out["XAxisType"] = capo_sagemaker_metrics.types.x_axis_type.serialize_json(
+        out["XAxisType"] = capo_sagemaker_metrics.types.x_axis_type._serialize_json(
             value["x_axis_type"]
         )
     if "start" in value:

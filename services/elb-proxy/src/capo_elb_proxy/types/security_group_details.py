@@ -14,13 +14,13 @@ class SecurityGroupDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupDetails) -> dict:
+def _serialize_cbor(value: SecurityGroupDetails) -> dict:
     out: dict = {}
     out["securityGroupId"] = value["security_group_id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> SecurityGroupDetails:
+def _deserialize_cbor(data: dict) -> SecurityGroupDetails:
     out: SecurityGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("securityGroupId") is not None:
         out["security_group_id"] = data["securityGroupId"]

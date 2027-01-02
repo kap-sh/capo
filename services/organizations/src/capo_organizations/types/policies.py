@@ -9,7 +9,7 @@ Policies: TypeAlias = list["capo_organizations.types.policy_summary.PolicySummar
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Policies:
+def _deserialize_aws_json_1_1(data: list) -> Policies:
     import capo_organizations.types.policy_summary
 
     out: Policies = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Policies:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.policy_summary.deserialize_aws_json_1_1(item)
+            capo_organizations.types.policy_summary._deserialize_aws_json_1_1(item)
         )
     return out

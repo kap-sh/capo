@@ -27,7 +27,7 @@ class AdminUpdateAuthEventFeedbackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminUpdateAuthEventFeedbackRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminUpdateAuthEventFeedbackRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: AdminUpdateAuthEventFeedbackRequest) -> dict:
     import capo_cognito_identity_provider.types.feedback_value_type
 
     out["FeedbackValue"] = (
-        capo_cognito_identity_provider.types.feedback_value_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.feedback_value_type._serialize_aws_json_1_1(
             value["feedback_value"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AdminUpdateAuthEventFeedbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminUpdateAuthEventFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

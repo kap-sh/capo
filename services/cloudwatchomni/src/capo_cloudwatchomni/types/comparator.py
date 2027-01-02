@@ -12,9 +12,9 @@ Comparator: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Comparator) -> str:
+def _serialize_cbor(value: Comparator) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Comparator:
+def _deserialize_cbor(data: str) -> Comparator:
     return cast(Comparator, data)

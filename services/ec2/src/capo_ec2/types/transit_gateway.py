@@ -34,7 +34,7 @@ class TransitGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGateway:
+def _deserialize_ec2_query(el: Element) -> TransitGateway:
     out: TransitGateway = {}  # type: ignore[typeddict-item]
     child_transit_gateway_id = el.find("transitGatewayId")
     if child_transit_gateway_id is not None:
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> TransitGateway:
     if child_state is not None:
         import capo_ec2.types.transit_gateway_state
 
-        out["state"] = capo_ec2.types.transit_gateway_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.transit_gateway_state._deserialize_ec2_query(
             child_state
         )
     child_owner_id = el.find("ownerId")
@@ -59,19 +59,19 @@ def deserialize_ec2_query(el: Element) -> TransitGateway:
     if child_creation_time is not None:
         import capo_ec2.types.date_time
 
-        out["creation_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["creation_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_creation_time
         )
     child_options = el.find("options")
     if child_options is not None:
         import capo_ec2.types.transit_gateway_options
 
-        out["options"] = capo_ec2.types.transit_gateway_options.deserialize_ec2_query(
+        out["options"] = capo_ec2.types.transit_gateway_options._deserialize_ec2_query(
             child_options
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

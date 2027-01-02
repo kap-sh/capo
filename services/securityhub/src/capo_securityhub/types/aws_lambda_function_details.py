@@ -74,12 +74,12 @@ class AwsLambdaFunctionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
+def _serialize_json(value: AwsLambdaFunctionDetails) -> dict:
     out: dict = {}
     if "code" in value:
         import capo_securityhub.types.aws_lambda_function_code
 
-        out["Code"] = capo_securityhub.types.aws_lambda_function_code.serialize_json(
+        out["Code"] = capo_securityhub.types.aws_lambda_function_code._serialize_json(
             value["code"]
         )
     if "code_sha256" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.aws_lambda_function_dead_letter_config
 
         out["DeadLetterConfig"] = (
-            capo_securityhub.types.aws_lambda_function_dead_letter_config.serialize_json(
+            capo_securityhub.types.aws_lambda_function_dead_letter_config._serialize_json(
                 value["dead_letter_config"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.aws_lambda_function_environment
 
         out["Environment"] = (
-            capo_securityhub.types.aws_lambda_function_environment.serialize_json(
+            capo_securityhub.types.aws_lambda_function_environment._serialize_json(
                 value["environment"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.aws_lambda_function_layer_list
 
         out["Layers"] = (
-            capo_securityhub.types.aws_lambda_function_layer_list.serialize_json(
+            capo_securityhub.types.aws_lambda_function_layer_list._serialize_json(
                 value["layers"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.aws_lambda_function_tracing_config
 
         out["TracingConfig"] = (
-            capo_securityhub.types.aws_lambda_function_tracing_config.serialize_json(
+            capo_securityhub.types.aws_lambda_function_tracing_config._serialize_json(
                 value["tracing_config"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.aws_lambda_function_vpc_config
 
         out["VpcConfig"] = (
-            capo_securityhub.types.aws_lambda_function_vpc_config.serialize_json(
+            capo_securityhub.types.aws_lambda_function_vpc_config._serialize_json(
                 value["vpc_config"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["Architectures"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["architectures"]
             )
         )
@@ -159,12 +159,12 @@ def serialize_json(value: AwsLambdaFunctionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
     out: AwsLambdaFunctionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_securityhub.types.aws_lambda_function_code
 
-        out["code"] = capo_securityhub.types.aws_lambda_function_code.deserialize_json(
+        out["code"] = capo_securityhub.types.aws_lambda_function_code._deserialize_json(
             data["Code"]
         )
     if data.get("CodeSha256") is not None:
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.aws_lambda_function_dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_securityhub.types.aws_lambda_function_dead_letter_config.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_dead_letter_config._deserialize_json(
                 data["DeadLetterConfig"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.aws_lambda_function_environment
 
         out["environment"] = (
-            capo_securityhub.types.aws_lambda_function_environment.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_environment._deserialize_json(
                 data["Environment"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.aws_lambda_function_layer_list
 
         out["layers"] = (
-            capo_securityhub.types.aws_lambda_function_layer_list.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_layer_list._deserialize_json(
                 data["Layers"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.aws_lambda_function_tracing_config
 
         out["tracing_config"] = (
-            capo_securityhub.types.aws_lambda_function_tracing_config.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_tracing_config._deserialize_json(
                 data["TracingConfig"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.aws_lambda_function_vpc_config
 
         out["vpc_config"] = (
-            capo_securityhub.types.aws_lambda_function_vpc_config.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_vpc_config._deserialize_json(
                 data["VpcConfig"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["architectures"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Architectures"]
             )
         )

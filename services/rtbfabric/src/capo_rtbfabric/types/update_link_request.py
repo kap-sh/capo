@@ -27,12 +27,12 @@ class UpdateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkRequest) -> dict:
+def _serialize_json(value: UpdateLinkRequest) -> dict:
     out: dict = {}
     if "log_settings" in value:
         import capo_rtbfabric.types.link_log_settings
 
-        out["logSettings"] = capo_rtbfabric.types.link_log_settings.serialize_json(
+        out["logSettings"] = capo_rtbfabric.types.link_log_settings._serialize_json(
             value["log_settings"]
         )
     if "timeout_in_millis" in value:

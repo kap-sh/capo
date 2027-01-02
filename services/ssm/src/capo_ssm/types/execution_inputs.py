@@ -19,7 +19,7 @@ ExecutionInputs: TypeAlias = ExecutionInputsAutomationMember | UnknownUnionMembe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionInputs) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionInputs) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExecutionInputs: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ExecutionInputs) -> dict:
         import capo_ssm.types.automation_execution_inputs
 
         return {
-            "Automation": capo_ssm.types.automation_execution_inputs.serialize_aws_json_1_1(
+            "Automation": capo_ssm.types.automation_execution_inputs._serialize_aws_json_1_1(
                 value["Automation"]
             )
         }

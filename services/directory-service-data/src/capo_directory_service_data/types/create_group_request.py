@@ -33,20 +33,20 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupRequest) -> dict:
+def _serialize_json(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["SAMAccountName"] = value["sam_account_name"]
     if "group_type" in value:
         import capo_directory_service_data.types.group_type
 
-        out["GroupType"] = capo_directory_service_data.types.group_type.serialize_json(
+        out["GroupType"] = capo_directory_service_data.types.group_type._serialize_json(
             value["group_type"]
         )
     if "group_scope" in value:
         import capo_directory_service_data.types.group_scope
 
         out["GroupScope"] = (
-            capo_directory_service_data.types.group_scope.serialize_json(
+            capo_directory_service_data.types.group_scope._serialize_json(
                 value["group_scope"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: CreateGroupRequest) -> dict:
         import capo_directory_service_data.types.attributes
 
         out["OtherAttributes"] = (
-            capo_directory_service_data.types.attributes.serialize_json(
+            capo_directory_service_data.types.attributes._serialize_json(
                 value["other_attributes"]
             )
         )
@@ -63,13 +63,13 @@ def serialize_json(value: CreateGroupRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "other_attributes" in value:
         import capo_directory_service_data.types.attributes
 
         out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.redact_sensitive(
+            capo_directory_service_data.types.attributes._redact_sensitive(
                 value["other_attributes"]
             )
         )

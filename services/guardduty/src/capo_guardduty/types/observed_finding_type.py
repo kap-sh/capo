@@ -25,7 +25,7 @@ class ObservedFindingType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObservedFindingType:
+def _deserialize_json(data: dict) -> ObservedFindingType:
     out: ObservedFindingType = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ObservedFindingType:
         import capo_guardduty.types.shared_resources
 
         out["shared_resources"] = (
-            capo_guardduty.types.shared_resources.deserialize_json(
+            capo_guardduty.types.shared_resources._deserialize_json(
                 data["sharedResources"]
             )
         )

@@ -36,27 +36,27 @@ class CreateConnectorProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorProfileRequest) -> dict:
+def _serialize_json(value: CreateConnectorProfileRequest) -> dict:
     out: dict = {}
     out["connectorProfileName"] = value["connector_profile_name"]
     if "kms_arn" in value:
         out["kmsArn"] = value["kms_arn"]
     import capo_appflow.types.connector_type
 
-    out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
+    out["connectorType"] = capo_appflow.types.connector_type._serialize_json(
         value["connector_type"]
     )
     if "connector_label" in value:
         out["connectorLabel"] = value["connector_label"]
     import capo_appflow.types.connection_mode
 
-    out["connectionMode"] = capo_appflow.types.connection_mode.serialize_json(
+    out["connectionMode"] = capo_appflow.types.connection_mode._serialize_json(
         value["connection_mode"]
     )
     import capo_appflow.types.connector_profile_config
 
     out["connectorProfileConfig"] = (
-        capo_appflow.types.connector_profile_config.serialize_json(
+        capo_appflow.types.connector_profile_config._serialize_json(
             value["connector_profile_config"]
         )
     )
@@ -65,13 +65,13 @@ def serialize_json(value: CreateConnectorProfileRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateConnectorProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectorProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_profile_config" in value:
         import capo_appflow.types.connector_profile_config
 
         out["connector_profile_config"] = (
-            capo_appflow.types.connector_profile_config.redact_sensitive(
+            capo_appflow.types.connector_profile_config._redact_sensitive(
                 value["connector_profile_config"]
             )
         )

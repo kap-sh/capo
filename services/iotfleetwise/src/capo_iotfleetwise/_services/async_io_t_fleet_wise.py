@@ -327,7 +327,7 @@ class AsyncIoTFleetWiseClient:
         self.state_template_resource = AsyncStateTemplateResource(self)
         self.vehicle_resource = AsyncVehicleResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -399,7 +399,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateVehicle")
         )
         input_: capo_iotfleetwise.types.batch_create_vehicle_request.BatchCreateVehicleRequest = {
@@ -449,7 +449,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateVehicle")
         )
         input_: capo_iotfleetwise.types.batch_update_vehicle_request.BatchUpdateVehicleRequest = {
@@ -493,7 +493,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEncryptionConfiguration")
         )
         input_: capo_iotfleetwise.types.get_encryption_configuration_request.GetEncryptionConfigurationRequest = {}
@@ -535,7 +535,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoggingOptions")
         )
         input_: capo_iotfleetwise.types.get_logging_options_request.GetLoggingOptionsRequest = {}
@@ -577,7 +577,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegisterAccountStatus")
         )
         input_: capo_iotfleetwise.types.get_register_account_status_request.GetRegisterAccountStatusRequest = {}
@@ -629,7 +629,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVehicleStatus")
         )
         input_: capo_iotfleetwise.types.get_vehicle_status_request.GetVehicleStatusRequest = {
@@ -707,7 +707,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iotfleetwise.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -760,7 +760,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEncryptionConfiguration")
         )
         input_: capo_iotfleetwise.types.put_encryption_configuration_request.PutEncryptionConfigurationRequest = {
@@ -815,7 +815,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLoggingOptions")
         )
         input_: capo_iotfleetwise.types.put_logging_options_request.PutLoggingOptionsRequest = {
@@ -871,7 +871,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAccount")
         )
         input_: capo_iotfleetwise.types.register_account_request.RegisterAccountRequest = {}
@@ -925,7 +925,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iotfleetwise.types.tag_resource_request.TagResourceRequest = {
@@ -978,7 +978,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iotfleetwise.types.untag_resource_request.UntagResourceRequest = {
@@ -1086,11 +1086,11 @@ class AsyncIoTFleetWiseClient:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.create_campaign_request
 
-            return capo_iotfleetwise.types.create_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -1179,11 +1179,11 @@ class AsyncIoTFleetWiseClient:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.get_campaign_response
 
-            return capo_iotfleetwise.types.get_campaign_response.redact_sensitive(
+            return capo_iotfleetwise.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -1248,11 +1248,11 @@ class AsyncIoTFleetWiseClient:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.update_campaign_request
 
-            return capo_iotfleetwise.types.update_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -1308,7 +1308,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_iotfleetwise.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -1365,7 +1365,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_iotfleetwise.types.list_campaigns_request.ListCampaignsRequest = {}
@@ -1470,7 +1470,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.create_decoder_manifest_request.CreateDecoderManifestRequest = {
@@ -1531,7 +1531,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDecoderManifest")
         )
         input_: capo_iotfleetwise.types.get_decoder_manifest_request.GetDecoderManifestRequest = {
@@ -1616,7 +1616,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDecoderManifest")
         )
         input_: capo_iotfleetwise.types.update_decoder_manifest_request.UpdateDecoderManifestRequest = {
@@ -1684,7 +1684,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDecoderManifest")
         )
         input_: capo_iotfleetwise.types.delete_decoder_manifest_request.DeleteDecoderManifestRequest = {
@@ -1741,7 +1741,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDecoderManifests")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifests_request.ListDecoderManifestsRequest = {}
@@ -1830,7 +1830,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportDecoderManifest")
         )
         input_: capo_iotfleetwise.types.import_decoder_manifest_request.ImportDecoderManifestRequest = {
@@ -1885,7 +1885,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestNetworkInterfaces")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_network_interfaces_request.ListDecoderManifestNetworkInterfacesRequest = {
@@ -1967,7 +1967,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDecoderManifestSignals")
         )
         input_: capo_iotfleetwise.types.list_decoder_manifest_signals_request.ListDecoderManifestSignalsRequest = {
@@ -2053,7 +2053,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFleet")
         )
         input_: capo_iotfleetwise.types.create_fleet_request.CreateFleetRequest = {
@@ -2108,7 +2108,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFleet")
         )
         input_: capo_iotfleetwise.types.get_fleet_request.GetFleetRequest = {
@@ -2161,7 +2161,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFleet")
         )
         input_: capo_iotfleetwise.types.update_fleet_request.UpdateFleetRequest = {
@@ -2212,7 +2212,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_iotfleetwise.types.delete_fleet_request.DeleteFleetRequest = {
@@ -2268,7 +2268,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleets")
         )
         input_: capo_iotfleetwise.types.list_fleets_request.ListFleetsRequest = {}
@@ -2352,7 +2352,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVehiclesInFleet")
         )
         input_: capo_iotfleetwise.types.list_vehicles_in_fleet_request.ListVehiclesInFleetRequest = {
@@ -2441,7 +2441,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelManifest")
         )
         input_: capo_iotfleetwise.types.create_model_manifest_request.CreateModelManifestRequest = {
@@ -2497,7 +2497,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelManifest")
         )
         input_: capo_iotfleetwise.types.get_model_manifest_request.GetModelManifestRequest = {
@@ -2561,7 +2561,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModelManifest")
         )
         input_: capo_iotfleetwise.types.update_model_manifest_request.UpdateModelManifestRequest = {
@@ -2619,7 +2619,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelManifest")
         )
         input_: capo_iotfleetwise.types.delete_model_manifest_request.DeleteModelManifestRequest = {
@@ -2676,7 +2676,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelManifests")
         )
         input_: capo_iotfleetwise.types.list_model_manifests_request.ListModelManifestsRequest = {}
@@ -2765,7 +2765,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelManifestNodes")
         )
         input_: capo_iotfleetwise.types.list_model_manifest_nodes_request.ListModelManifestNodesRequest = {
@@ -2852,7 +2852,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.create_signal_catalog_request.CreateSignalCatalogRequest = {
@@ -2908,7 +2908,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSignalCatalog")
         )
         input_: capo_iotfleetwise.types.get_signal_catalog_request.GetSignalCatalogRequest = {
@@ -2972,7 +2972,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.update_signal_catalog_request.UpdateSignalCatalogRequest = {
@@ -3030,7 +3030,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSignalCatalog")
         )
         input_: capo_iotfleetwise.types.delete_signal_catalog_request.DeleteSignalCatalogRequest = {
@@ -3081,7 +3081,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogs")
         )
         input_: capo_iotfleetwise.types.list_signal_catalogs_request.ListSignalCatalogsRequest = {}
@@ -3164,7 +3164,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportSignalCatalog")
         )
         input_: capo_iotfleetwise.types.import_signal_catalog_request.ImportSignalCatalogRequest = {
@@ -3229,7 +3229,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogNodes")
         )
         input_: capo_iotfleetwise.types.list_signal_catalog_nodes_request.ListSignalCatalogNodesRequest = {
@@ -3332,7 +3332,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStateTemplate")
         )
         input_: capo_iotfleetwise.types.create_state_template_request.CreateStateTemplateRequest = {
@@ -3392,7 +3392,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStateTemplate")
         )
         input_: capo_iotfleetwise.types.get_state_template_request.GetStateTemplateRequest = {
@@ -3462,7 +3462,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStateTemplate")
         )
         input_: capo_iotfleetwise.types.update_state_template_request.UpdateStateTemplateRequest = {
@@ -3525,7 +3525,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStateTemplate")
         )
         input_: capo_iotfleetwise.types.delete_state_template_request.DeleteStateTemplateRequest = {
@@ -3580,7 +3580,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStateTemplates")
         )
         input_: capo_iotfleetwise.types.list_state_templates_request.ListStateTemplatesRequest = {}
@@ -3680,7 +3680,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVehicle")
         )
         input_: capo_iotfleetwise.types.create_vehicle_request.CreateVehicleRequest = {
@@ -3740,7 +3740,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVehicle")
         )
         input_: capo_iotfleetwise.types.get_vehicle_request.GetVehicleRequest = {
@@ -3816,7 +3816,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVehicle")
         )
         input_: capo_iotfleetwise.types.update_vehicle_request.UpdateVehicleRequest = {
@@ -3879,7 +3879,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVehicle")
         )
         input_: capo_iotfleetwise.types.delete_vehicle_request.DeleteVehicleRequest = {
@@ -3946,7 +3946,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVehicles")
         )
         input_: capo_iotfleetwise.types.list_vehicles_request.ListVehiclesRequest = {}
@@ -4047,7 +4047,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateVehicleFleet")
         )
         input_: capo_iotfleetwise.types.associate_vehicle_fleet_request.AssociateVehicleFleetRequest = {
@@ -4100,7 +4100,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateVehicleFleet")
         )
         input_: capo_iotfleetwise.types.disassociate_vehicle_fleet_request.DisassociateVehicleFleetRequest = {
@@ -4155,7 +4155,7 @@ class AsyncIoTFleetWiseClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleetsForVehicle")
         )
         input_: capo_iotfleetwise.types.list_fleets_for_vehicle_request.ListFleetsForVehicleRequest = {

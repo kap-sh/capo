@@ -50,7 +50,7 @@ class GetTemplateStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemplateStepResponse:
+def _deserialize_json(data: dict) -> GetTemplateStepResponse:
     out: GetTemplateStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,21 +70,21 @@ def deserialize_json(data: dict) -> GetTemplateStepResponse:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["previous"]
             )
         )
     if data.get("next") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._deserialize_json(
             data["next"]
         )
     if data.get("outputs") is not None:
         import capo_migrationhuborchestrator.types.step_output_list
 
         out["outputs"] = (
-            capo_migrationhuborchestrator.types.step_output_list.deserialize_json(
+            capo_migrationhuborchestrator.types.step_output_list._deserialize_json(
                 data["outputs"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> GetTemplateStepResponse:
         import capo_migrationhuborchestrator.types.step_automation_configuration
 
         out["step_automation_configuration"] = (
-            capo_migrationhuborchestrator.types.step_automation_configuration.deserialize_json(
+            capo_migrationhuborchestrator.types.step_automation_configuration._deserialize_json(
                 data["stepAutomationConfiguration"]
             )
         )

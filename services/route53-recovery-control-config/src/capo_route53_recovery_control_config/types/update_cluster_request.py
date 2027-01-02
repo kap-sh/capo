@@ -21,7 +21,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterRequest) -> dict:
+def _serialize_json(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["ClusterArn"] = value["cluster_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: UpdateClusterRequest) -> dict:
         import capo_route53_recovery_control_config.types.network_type
 
         out["NetworkType"] = (
-            capo_route53_recovery_control_config.types.network_type.serialize_json(
+            capo_route53_recovery_control_config.types.network_type._serialize_json(
                 value["network_type"]
             )
         )

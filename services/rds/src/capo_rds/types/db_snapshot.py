@@ -117,7 +117,7 @@ class DBSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSnapshot:
+def _deserialize_query(el: Element) -> DBSnapshot:
     out: DBSnapshot = {}  # type: ignore[typeddict-item]
     child_db_snapshot_identifier = el.find("DBSnapshotIdentifier")
     if child_db_snapshot_identifier is not None:
@@ -129,7 +129,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
     if child_snapshot_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     child_engine = el.find("Engine")
@@ -154,7 +154,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
     if child_instance_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["instance_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["instance_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_instance_create_time
         )
     child_master_username = el.find("MasterUsername")
@@ -203,7 +203,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -234,7 +234,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
         import capo_rds.types.processor_feature_list
 
         out["processor_features"] = (
-            capo_rds.types.processor_feature_list.deserialize_query(
+            capo_rds.types.processor_feature_list._deserialize_query(
                 child_processor_features
             )
         )
@@ -245,7 +245,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_snapshot_target = el.find("SnapshotTarget")
     if child_snapshot_target is not None:
         out["snapshot_target"] = str(child_snapshot_target.text or "")
@@ -253,14 +253,16 @@ def deserialize_query(el: Element) -> DBSnapshot:
     if child_original_snapshot_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["original_snapshot_create_time"] = capo_rds.types.t_stamp.deserialize_query(
-            child_original_snapshot_create_time
+        out["original_snapshot_create_time"] = (
+            capo_rds.types.t_stamp._deserialize_query(
+                child_original_snapshot_create_time
+            )
         )
     child_snapshot_database_time = el.find("SnapshotDatabaseTime")
     if child_snapshot_database_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_database_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_database_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_database_time
         )
     child_db_system_id = el.find("DBSystemId")
@@ -279,7 +281,7 @@ def deserialize_query(el: Element) -> DBSnapshot:
         import capo_rds.types.additional_storage_volumes_list
 
         out["additional_storage_volumes"] = (
-            capo_rds.types.additional_storage_volumes_list.deserialize_query(
+            capo_rds.types.additional_storage_volumes_list._deserialize_query(
                 child_additional_storage_volumes
             )
         )

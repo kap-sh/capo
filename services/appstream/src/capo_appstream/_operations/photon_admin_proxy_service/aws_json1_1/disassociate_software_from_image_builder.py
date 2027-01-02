@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -113,7 +113,7 @@ def build_request(
         "PhotonAdminProxyService.DisassociateSoftwareFromImageBuilder"
     )
     body: bytes | None = json.dumps(
-        capo_appstream.types.disassociate_software_from_image_builder_request.serialize_aws_json_1_1(
+        capo_appstream.types.disassociate_software_from_image_builder_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

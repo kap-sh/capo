@@ -62,21 +62,21 @@ class ListCoreNetworkRoutingInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
+def _serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
     out: dict = {}
     out["SegmentName"] = value["segment_name"]
     out["EdgeLocation"] = value["edge_location"]
     if "next_hop_filters" in value:
         import capo_networkmanager.types.filter_map
 
-        out["NextHopFilters"] = capo_networkmanager.types.filter_map.serialize_json(
+        out["NextHopFilters"] = capo_networkmanager.types.filter_map._serialize_json(
             value["next_hop_filters"]
         )
     if "exact_prefix_matches" in value:
         import capo_networkmanager.types.constrained_string_list
 
         out["ExactPrefixMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["exact_prefix_matches"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["LongestPrefixMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["longest_prefix_matches"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["SubnetOfMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["subnet_of_matches"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["SupernetOfMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["supernet_of_matches"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["LocalPreferenceMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["local_preference_matches"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["ExactAsPathMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["exact_as_path_matches"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["MedMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["med_matches"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: ListCoreNetworkRoutingInformationRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["CommunityMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["community_matches"]
             )
         )

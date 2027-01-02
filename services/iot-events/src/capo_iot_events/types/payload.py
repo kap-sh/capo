@@ -17,16 +17,16 @@ class Payload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Payload) -> dict:
+def _serialize_json(value: Payload) -> dict:
     out: dict = {}
     out["contentExpression"] = value["content_expression"]
     import capo_iot_events.types.payload_type
 
-    out["type"] = capo_iot_events.types.payload_type.serialize_json(value["type"])
+    out["type"] = capo_iot_events.types.payload_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> Payload:
+def _deserialize_json(data: dict) -> Payload:
     out: Payload = {}  # type: ignore[typeddict-item]
     if data.get("contentExpression") is not None:
         out["content_expression"] = data["contentExpression"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Payload:
     if data.get("type") is not None:
         import capo_iot_events.types.payload_type
 
-        out["type"] = capo_iot_events.types.payload_type.deserialize_json(data["type"])
+        out["type"] = capo_iot_events.types.payload_type._deserialize_json(data["type"])
     else:
         import typing
 

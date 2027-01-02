@@ -22,14 +22,14 @@ class UpdateEventSourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEventSourceRequest) -> dict:
+def _serialize_cbor(value: UpdateEventSourceRequest) -> dict:
     out: dict = {}
     out["EventSourceArn"] = value["event_source_arn"]
     if "configuration" in value:
         import capo_eventbridgev2.types.event_source_configuration
 
         out["Configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.serialize_cbor(
+            capo_eventbridgev2.types.event_source_configuration._serialize_cbor(
                 value["configuration"]
             )
         )
@@ -38,13 +38,13 @@ def serialize_cbor(value: UpdateEventSourceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateEventSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEventSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_eventbridgev2.types.event_source_configuration
 
         out["configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.event_source_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

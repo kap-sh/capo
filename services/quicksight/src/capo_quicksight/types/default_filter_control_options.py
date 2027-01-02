@@ -56,13 +56,13 @@ class DefaultFilterControlOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultFilterControlOptions) -> dict:
+def _serialize_json(value: DefaultFilterControlOptions) -> dict:
     out: dict = {}
     if "default_date_time_picker_options" in value:
         import capo_quicksight.types.default_date_time_picker_control_options
 
         out["DefaultDateTimePickerOptions"] = (
-            capo_quicksight.types.default_date_time_picker_control_options.serialize_json(
+            capo_quicksight.types.default_date_time_picker_control_options._serialize_json(
                 value["default_date_time_picker_options"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_filter_list_control_options
 
         out["DefaultListOptions"] = (
-            capo_quicksight.types.default_filter_list_control_options.serialize_json(
+            capo_quicksight.types.default_filter_list_control_options._serialize_json(
                 value["default_list_options"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_filter_drop_down_control_options
 
         out["DefaultDropdownOptions"] = (
-            capo_quicksight.types.default_filter_drop_down_control_options.serialize_json(
+            capo_quicksight.types.default_filter_drop_down_control_options._serialize_json(
                 value["default_dropdown_options"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_text_field_control_options
 
         out["DefaultTextFieldOptions"] = (
-            capo_quicksight.types.default_text_field_control_options.serialize_json(
+            capo_quicksight.types.default_text_field_control_options._serialize_json(
                 value["default_text_field_options"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_text_area_control_options
 
         out["DefaultTextAreaOptions"] = (
-            capo_quicksight.types.default_text_area_control_options.serialize_json(
+            capo_quicksight.types.default_text_area_control_options._serialize_json(
                 value["default_text_area_options"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_slider_control_options
 
         out["DefaultSliderOptions"] = (
-            capo_quicksight.types.default_slider_control_options.serialize_json(
+            capo_quicksight.types.default_slider_control_options._serialize_json(
                 value["default_slider_options"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_relative_date_time_control_options
 
         out["DefaultRelativeDateTimeOptions"] = (
-            capo_quicksight.types.default_relative_date_time_control_options.serialize_json(
+            capo_quicksight.types.default_relative_date_time_control_options._serialize_json(
                 value["default_relative_date_time_options"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_hierarchy_filter_list_control_options
 
         out["DefaultHierarchyList"] = (
-            capo_quicksight.types.default_hierarchy_filter_list_control_options.serialize_json(
+            capo_quicksight.types.default_hierarchy_filter_list_control_options._serialize_json(
                 value["default_hierarchy_list"]
             )
         )
@@ -126,20 +126,20 @@ def serialize_json(value: DefaultFilterControlOptions) -> dict:
         import capo_quicksight.types.default_hierarchy_filter_drop_down_control_options
 
         out["DefaultHierarchyDropdown"] = (
-            capo_quicksight.types.default_hierarchy_filter_drop_down_control_options.serialize_json(
+            capo_quicksight.types.default_hierarchy_filter_drop_down_control_options._serialize_json(
                 value["default_hierarchy_dropdown"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultFilterControlOptions:
+def _deserialize_json(data: dict) -> DefaultFilterControlOptions:
     out: DefaultFilterControlOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultDateTimePickerOptions") is not None:
         import capo_quicksight.types.default_date_time_picker_control_options
 
         out["default_date_time_picker_options"] = (
-            capo_quicksight.types.default_date_time_picker_control_options.deserialize_json(
+            capo_quicksight.types.default_date_time_picker_control_options._deserialize_json(
                 data["DefaultDateTimePickerOptions"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_filter_list_control_options
 
         out["default_list_options"] = (
-            capo_quicksight.types.default_filter_list_control_options.deserialize_json(
+            capo_quicksight.types.default_filter_list_control_options._deserialize_json(
                 data["DefaultListOptions"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_filter_drop_down_control_options
 
         out["default_dropdown_options"] = (
-            capo_quicksight.types.default_filter_drop_down_control_options.deserialize_json(
+            capo_quicksight.types.default_filter_drop_down_control_options._deserialize_json(
                 data["DefaultDropdownOptions"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_text_field_control_options
 
         out["default_text_field_options"] = (
-            capo_quicksight.types.default_text_field_control_options.deserialize_json(
+            capo_quicksight.types.default_text_field_control_options._deserialize_json(
                 data["DefaultTextFieldOptions"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_text_area_control_options
 
         out["default_text_area_options"] = (
-            capo_quicksight.types.default_text_area_control_options.deserialize_json(
+            capo_quicksight.types.default_text_area_control_options._deserialize_json(
                 data["DefaultTextAreaOptions"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_slider_control_options
 
         out["default_slider_options"] = (
-            capo_quicksight.types.default_slider_control_options.deserialize_json(
+            capo_quicksight.types.default_slider_control_options._deserialize_json(
                 data["DefaultSliderOptions"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_relative_date_time_control_options
 
         out["default_relative_date_time_options"] = (
-            capo_quicksight.types.default_relative_date_time_control_options.deserialize_json(
+            capo_quicksight.types.default_relative_date_time_control_options._deserialize_json(
                 data["DefaultRelativeDateTimeOptions"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_hierarchy_filter_list_control_options
 
         out["default_hierarchy_list"] = (
-            capo_quicksight.types.default_hierarchy_filter_list_control_options.deserialize_json(
+            capo_quicksight.types.default_hierarchy_filter_list_control_options._deserialize_json(
                 data["DefaultHierarchyList"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> DefaultFilterControlOptions:
         import capo_quicksight.types.default_hierarchy_filter_drop_down_control_options
 
         out["default_hierarchy_dropdown"] = (
-            capo_quicksight.types.default_hierarchy_filter_drop_down_control_options.deserialize_json(
+            capo_quicksight.types.default_hierarchy_filter_drop_down_control_options._deserialize_json(
                 data["DefaultHierarchyDropdown"]
             )
         )

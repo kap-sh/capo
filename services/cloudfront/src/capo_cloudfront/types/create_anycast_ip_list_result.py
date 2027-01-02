@@ -19,13 +19,13 @@ class CreateAnycastIpListResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateAnycastIpListResult:
+def _deserialize_xml(el: Element) -> CreateAnycastIpListResult:
     out: CreateAnycastIpListResult = {}  # type: ignore[typeddict-item]
     child_anycast_ip_list = el.find("AnycastIpList")
     if child_anycast_ip_list is not None:
         import capo_cloudfront.types.anycast_ip_list
 
-        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list.deserialize_xml(
+        out["anycast_ip_list"] = capo_cloudfront.types.anycast_ip_list._deserialize_xml(
             child_anycast_ip_list
         )
     return out

@@ -23,25 +23,27 @@ class SendMessageResponseCompletedEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageResponseCompletedEvent:
+def _deserialize_json(data: dict) -> SendMessageResponseCompletedEvent:
     out: SendMessageResponseCompletedEvent = {}  # type: ignore[typeddict-item]
     if data.get("responseId") is not None:
         out["response_id"] = data["responseId"]
     if data.get("usage") is not None:
         import capo_devops_agent.types.send_message_usage_info
 
-        out["usage"] = capo_devops_agent.types.send_message_usage_info.deserialize_json(
-            data["usage"]
+        out["usage"] = (
+            capo_devops_agent.types.send_message_usage_info._deserialize_json(
+                data["usage"]
+            )
         )
     if data.get("sequenceNumber") is not None:
         out["sequence_number"] = data["sequenceNumber"]
     return out
 
 
-def deserialize_event_json(message: Message) -> SendMessageResponseCompletedEvent:
+def _deserialize_event_json(message: Message) -> SendMessageResponseCompletedEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SendMessageResponseCompletedEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

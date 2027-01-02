@@ -11,12 +11,12 @@ AnomalousLogGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnomalousLogGroups:
+def _deserialize_json(data: list) -> AnomalousLogGroups:
     import capo_devops_guru.types.anomalous_log_group
 
     out: AnomalousLogGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.anomalous_log_group.deserialize_json(item))
+        out.append(capo_devops_guru.types.anomalous_log_group._deserialize_json(item))
     return out

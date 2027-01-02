@@ -17,7 +17,7 @@ class DeleteAlertInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAlertInput) -> dict:
+def _serialize_cbor(value: DeleteAlertInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["alertId"] = value["alert_id"]

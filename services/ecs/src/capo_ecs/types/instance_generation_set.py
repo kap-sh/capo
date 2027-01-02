@@ -11,21 +11,21 @@ InstanceGenerationSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGenerationSet) -> list:
+def _serialize_aws_json_1_1(value: InstanceGenerationSet) -> list:
     import capo_ecs.types.instance_generation
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.instance_generation.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.instance_generation._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InstanceGenerationSet:
+def _deserialize_aws_json_1_1(data: list) -> InstanceGenerationSet:
     import capo_ecs.types.instance_generation
 
     out: InstanceGenerationSet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.instance_generation.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.instance_generation._deserialize_aws_json_1_1(item))
     return out

@@ -18,7 +18,7 @@ class MinimumEngineVersionPerAllowedValue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MinimumEngineVersionPerAllowedValue:
+def _deserialize_query(el: Element) -> MinimumEngineVersionPerAllowedValue:
     out: MinimumEngineVersionPerAllowedValue = {}  # type: ignore[typeddict-item]
     child_allowed_value = el.find("AllowedValue")
     if child_allowed_value is not None:

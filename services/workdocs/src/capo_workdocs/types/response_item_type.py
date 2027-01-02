@@ -11,5 +11,5 @@ ResponseItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResponseItemType:
+def _deserialize_json(data: str) -> ResponseItemType:
     return cast(ResponseItemType, data)

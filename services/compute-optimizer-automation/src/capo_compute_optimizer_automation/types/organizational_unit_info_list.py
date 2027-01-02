@@ -11,7 +11,7 @@ OrganizationalUnitInfoList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OrganizationalUnitInfoList:
+def _deserialize_aws_json_1_0(data: list) -> OrganizationalUnitInfoList:
     import capo_compute_optimizer_automation.types.organizational_unit_info
 
     out: OrganizationalUnitInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> OrganizationalUnitInfoList:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.organizational_unit_info.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organizational_unit_info._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> OrganizationalUnitInfoList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OrganizationalUnitInfoList:
+def _deserialize_cbor(data: list) -> OrganizationalUnitInfoList:
     import capo_compute_optimizer_automation.types.organizational_unit_info
 
     out: OrganizationalUnitInfoList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> OrganizationalUnitInfoList:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.organizational_unit_info.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organizational_unit_info._deserialize_cbor(
                 item
             )
         )

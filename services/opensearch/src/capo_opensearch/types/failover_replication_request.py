@@ -19,7 +19,7 @@ class FailoverReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverReplicationRequest) -> dict:
+def _serialize_json(value: FailoverReplicationRequest) -> dict:
     out: dict = {}
     out["PeerDomainArn"] = value["peer_domain_arn"]
     out["AllowDataLoss"] = value["allow_data_loss"]

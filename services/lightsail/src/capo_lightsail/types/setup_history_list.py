@@ -9,12 +9,12 @@ setupHistoryList: TypeAlias = list["capo_lightsail.types.setup_history.SetupHist
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> setupHistoryList:
+def _deserialize_aws_json_1_1(data: list) -> setupHistoryList:
     import capo_lightsail.types.setup_history
 
     out: setupHistoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.setup_history.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.setup_history._deserialize_aws_json_1_1(item))
     return out

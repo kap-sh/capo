@@ -91,7 +91,7 @@ class TaskSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTaskSet")
         )
         input_: capo_ecs.types.update_task_set_request.UpdateTaskSetRequest = {
@@ -160,7 +160,7 @@ class TaskSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTaskSet")
         )
         input_: capo_ecs.types.delete_task_set_request.DeleteTaskSetRequest = {
@@ -256,7 +256,7 @@ class TaskSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTaskSet")
         )
         input_: capo_ecs.types.create_task_set_request.CreateTaskSetRequest = {
@@ -342,7 +342,7 @@ class TaskSetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeTaskSets")
         )
         input_: capo_ecs.types.describe_task_sets_request.DescribeTaskSetsRequest = {
@@ -419,7 +419,7 @@ class AsyncTaskSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTaskSet")
         )
         input_: capo_ecs.types.update_task_set_request.UpdateTaskSetRequest = {
@@ -489,7 +489,7 @@ class AsyncTaskSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTaskSet")
         )
         input_: capo_ecs.types.delete_task_set_request.DeleteTaskSetRequest = {
@@ -586,7 +586,7 @@ class AsyncTaskSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTaskSet")
         )
         input_: capo_ecs.types.create_task_set_request.CreateTaskSetRequest = {
@@ -673,7 +673,7 @@ class AsyncTaskSetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeTaskSets")
         )
         input_: capo_ecs.types.describe_task_sets_request.DescribeTaskSetsRequest = {

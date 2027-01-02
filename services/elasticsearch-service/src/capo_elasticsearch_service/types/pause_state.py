@@ -11,5 +11,5 @@ PauseState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PauseState:
+def _deserialize_json(data: str) -> PauseState:
     return cast(PauseState, data)

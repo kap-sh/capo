@@ -37,7 +37,7 @@ class EventDetailSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventDetailSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EventDetailSummary:
     out: EventDetailSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -46,33 +46,33 @@ def deserialize_aws_json_1_1(data: dict) -> EventDetailSummary:
     if data.get("EventStatus") is not None:
         import capo_wafv2.types.event_status
 
-        out["event_status"] = capo_wafv2.types.event_status.deserialize_aws_json_1_1(
+        out["event_status"] = capo_wafv2.types.event_status._deserialize_aws_json_1_1(
             data["EventStatus"]
         )
     if data.get("EventCategory") is not None:
         import capo_wafv2.types.event_category
 
         out["event_category"] = (
-            capo_wafv2.types.event_category.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_category._deserialize_aws_json_1_1(
                 data["EventCategory"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["start_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["last_updated_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdatedTime"]
         )
     if data.get("EndTime") is not None:
         import capo_wafv2.types.timestamp
 
-        out["end_time"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ResourceArn") is not None:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventDetailSummary:
         import capo_wafv2.types.api_security_event_detail
 
         out["api_security_event_detail"] = (
-            capo_wafv2.types.api_security_event_detail.deserialize_aws_json_1_1(
+            capo_wafv2.types.api_security_event_detail._deserialize_aws_json_1_1(
                 data["ApiSecurityEventDetail"]
             )
         )

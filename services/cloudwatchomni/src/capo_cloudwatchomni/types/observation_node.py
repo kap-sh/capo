@@ -26,7 +26,7 @@ class ObservationNode(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ObservationNode:
+def _deserialize_cbor(data: dict) -> ObservationNode:
     out: ObservationNode = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> ObservationNode:
     if data.get("nodeType") is not None:
         import capo_cloudwatchomni.types.node_type
 
-        out["node_type"] = capo_cloudwatchomni.types.node_type.deserialize_cbor(
+        out["node_type"] = capo_cloudwatchomni.types.node_type._deserialize_cbor(
             data["nodeType"]
         )
     else:

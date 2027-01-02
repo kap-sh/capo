@@ -9,12 +9,12 @@ TestWindows: TypeAlias = list["capo_forecast.types.window_summary.WindowSummary"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TestWindows:
+def _deserialize_aws_json_1_1(data: list) -> TestWindows:
     import capo_forecast.types.window_summary
 
     out: TestWindows = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_forecast.types.window_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_forecast.types.window_summary._deserialize_aws_json_1_1(item))
     return out

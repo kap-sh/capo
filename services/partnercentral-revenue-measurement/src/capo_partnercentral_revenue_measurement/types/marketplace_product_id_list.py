@@ -11,5 +11,5 @@ MarketplaceProductIdList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MarketplaceProductIdList) -> list:
+def _serialize_cbor(value: MarketplaceProductIdList) -> list:
     return list(value)

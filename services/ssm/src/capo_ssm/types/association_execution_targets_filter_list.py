@@ -11,13 +11,13 @@ AssociationExecutionTargetsFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationExecutionTargetsFilterList) -> list:
+def _serialize_aws_json_1_1(value: AssociationExecutionTargetsFilterList) -> list:
     import capo_ssm.types.association_execution_targets_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.association_execution_targets_filter.serialize_aws_json_1_1(
+            capo_ssm.types.association_execution_targets_filter._serialize_aws_json_1_1(
                 item
             )
         )

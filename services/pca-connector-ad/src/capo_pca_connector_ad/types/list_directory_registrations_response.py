@@ -19,13 +19,13 @@ class ListDirectoryRegistrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDirectoryRegistrationsResponse:
+def _deserialize_json(data: dict) -> ListDirectoryRegistrationsResponse:
     out: ListDirectoryRegistrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryRegistrations") is not None:
         import capo_pca_connector_ad.types.directory_registration_list
 
         out["directory_registrations"] = (
-            capo_pca_connector_ad.types.directory_registration_list.deserialize_json(
+            capo_pca_connector_ad.types.directory_registration_list._deserialize_json(
                 data["DirectoryRegistrations"]
             )
         )

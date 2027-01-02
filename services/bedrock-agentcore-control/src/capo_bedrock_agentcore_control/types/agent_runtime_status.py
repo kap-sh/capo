@@ -14,5 +14,5 @@ AgentRuntimeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AgentRuntimeStatus:
+def _deserialize_json(data: str) -> AgentRuntimeStatus:
     return cast(AgentRuntimeStatus, data)

@@ -21,13 +21,13 @@ class AggregatorFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatorFilters) -> dict:
+def _serialize_aws_json_1_1(value: AggregatorFilters) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_config_service.types.aggregator_filter_resource_type
 
         out["ResourceType"] = (
-            capo_config_service.types.aggregator_filter_resource_type.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AggregatorFilters) -> dict:
         import capo_config_service.types.aggregator_filter_service_principal
 
         out["ServicePrincipal"] = (
-            capo_config_service.types.aggregator_filter_service_principal.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_service_principal._serialize_aws_json_1_1(
                 value["service_principal"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregatorFilters:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatorFilters:
     out: AggregatorFilters = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_config_service.types.aggregator_filter_resource_type
 
         out["resource_type"] = (
-            capo_config_service.types.aggregator_filter_resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatorFilters:
         import capo_config_service.types.aggregator_filter_service_principal
 
         out["service_principal"] = (
-            capo_config_service.types.aggregator_filter_service_principal.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_service_principal._deserialize_aws_json_1_1(
                 data["ServicePrincipal"]
             )
         )

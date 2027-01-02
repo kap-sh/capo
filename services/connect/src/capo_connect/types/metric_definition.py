@@ -108,7 +108,7 @@ class MetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricDefinition:
+def _deserialize_json(data: dict) -> MetricDefinition:
     out: MetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_connect.types.metric_calculation
 
         out["metric_calculation"] = (
-            capo_connect.types.metric_calculation.deserialize_json(
+            capo_connect.types.metric_calculation._deserialize_json(
                 data["MetricCalculation"]
             )
         )
@@ -136,20 +136,20 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_connect.types.metric_creation_method
 
         out["creation_method"] = (
-            capo_connect.types.metric_creation_method.deserialize_json(
+            capo_connect.types.metric_creation_method._deserialize_json(
                 data["CreationMethod"]
             )
         )
     if data.get("Status") is not None:
         import capo_connect.types.metric_status
 
-        out["status"] = capo_connect.types.metric_status.deserialize_json(
+        out["status"] = capo_connect.types.metric_status._deserialize_json(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_connect.types.metric_type
 
-        out["type"] = capo_connect.types.metric_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.metric_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("Unit") is not None:
         import capo_connect.types.metric_unit
 
-        out["unit"] = capo_connect.types.metric_unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_connect.types.metric_unit._deserialize_json(data["Unit"])
     else:
         import typing
 
@@ -166,14 +166,14 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_connect.types.trend_indicator
 
         out["positive_trend_indicator"] = (
-            capo_connect.types.trend_indicator.deserialize_json(
+            capo_connect.types.trend_indicator._deserialize_json(
                 data["PositiveTrendIndicator"]
             )
         )
     if data.get("Groupings") is not None:
         import capo_connect.types.metric_grouping_list
 
-        out["groupings"] = capo_connect.types.metric_grouping_list.deserialize_json(
+        out["groupings"] = capo_connect.types.metric_grouping_list._deserialize_json(
             data["Groupings"]
         )
     else:
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("Filters") is not None:
         import capo_connect.types.available_filter_list
 
-        out["filters"] = capo_connect.types.available_filter_list.deserialize_json(
+        out["filters"] = capo_connect.types.available_filter_list._deserialize_json(
             data["Filters"]
         )
     else:
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("EffectiveTime") is not None:
         import capo_connect.types.timestamp
 
-        out["effective_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["effective_time"] = capo_connect.types.timestamp._deserialize_json(
             data["EffectiveTime"]
         )
     if data.get("RefreshRate") is not None:
@@ -204,7 +204,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_connect.types.supported_stats_list
 
         out["supported_stats"] = (
-            capo_connect.types.supported_stats_list.deserialize_json(
+            capo_connect.types.supported_stats_list._deserialize_json(
                 data["SupportedStats"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_connect.types.related_event_source_list
 
         out["related_event_sources"] = (
-            capo_connect.types.related_event_source_list.deserialize_json(
+            capo_connect.types.related_event_source_list._deserialize_json(
                 data["RelatedEventSources"]
             )
         )
@@ -237,13 +237,13 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("CreatedUser") is not None:
         import capo_connect.types.created_by_info
 
-        out["created_user"] = capo_connect.types.created_by_info.deserialize_json(
+        out["created_user"] = capo_connect.types.created_by_info._deserialize_json(
             data["CreatedUser"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -251,17 +251,19 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedUser") is not None:
         import capo_connect.types.created_by_info
 
-        out["last_modified_user"] = capo_connect.types.created_by_info.deserialize_json(
-            data["LastModifiedUser"]
+        out["last_modified_user"] = (
+            capo_connect.types.created_by_info._deserialize_json(
+                data["LastModifiedUser"]
+            )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

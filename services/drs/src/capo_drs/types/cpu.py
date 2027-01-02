@@ -17,7 +17,7 @@ class CPU(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CPU:
+def _deserialize_json(data: dict) -> CPU:
     out: CPU = {}  # type: ignore[typeddict-item]
     if data.get("cores") is not None:
         out["cores"] = data["cores"]

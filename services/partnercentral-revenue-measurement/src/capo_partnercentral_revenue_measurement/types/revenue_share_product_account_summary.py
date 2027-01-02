@@ -17,13 +17,13 @@ class RevenueShareProductAccountSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevenueShareProductAccountSummary:
+def _deserialize_cbor(data: dict) -> RevenueShareProductAccountSummary:
     out: RevenueShareProductAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccountType") is not None:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type
 
         out["account_type"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type._deserialize_cbor(
                 data["AccountType"]
             )
         )

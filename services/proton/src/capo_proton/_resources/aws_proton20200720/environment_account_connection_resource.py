@@ -97,7 +97,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.create_environment_account_connection_input.CreateEnvironmentAccountConnectionInput = {
@@ -158,7 +158,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironmentAccountConnection")
         )
         input_: capo_proton.types.get_environment_account_connection_input.GetEnvironmentAccountConnectionInput = {
@@ -214,7 +214,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.update_environment_account_connection_input.UpdateEnvironmentAccountConnectionInput = {
@@ -270,7 +270,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentAccountConnection")
         )
         input_: capo_proton.types.delete_environment_account_connection_input.DeleteEnvironmentAccountConnectionInput = {
@@ -332,7 +332,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironmentAccountConnections")
         )
         input_: capo_proton.types.list_environment_account_connections_input.ListEnvironmentAccountConnectionsInput = {
@@ -390,7 +390,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptEnvironmentAccountConnection")
         )
         input_: capo_proton.types.accept_environment_account_connection_input.AcceptEnvironmentAccountConnectionInput = {
@@ -440,7 +440,7 @@ class EnvironmentAccountConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RejectEnvironmentAccountConnection")
         )
         input_: capo_proton.types.reject_environment_account_connection_input.RejectEnvironmentAccountConnectionInput = {
@@ -508,7 +508,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.create_environment_account_connection_input.CreateEnvironmentAccountConnectionInput = {
@@ -570,7 +570,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnvironmentAccountConnection")
         )
         input_: capo_proton.types.get_environment_account_connection_input.GetEnvironmentAccountConnectionInput = {
@@ -627,7 +627,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.update_environment_account_connection_input.UpdateEnvironmentAccountConnectionInput = {
@@ -684,7 +684,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentAccountConnection")
         )
         input_: capo_proton.types.delete_environment_account_connection_input.DeleteEnvironmentAccountConnectionInput = {
@@ -747,7 +747,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnvironmentAccountConnections")
         )
         input_: capo_proton.types.list_environment_account_connections_input.ListEnvironmentAccountConnectionsInput = {
@@ -806,7 +806,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptEnvironmentAccountConnection")
         )
         input_: capo_proton.types.accept_environment_account_connection_input.AcceptEnvironmentAccountConnectionInput = {
@@ -857,7 +857,7 @@ class AsyncEnvironmentAccountConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RejectEnvironmentAccountConnection")
         )
         input_: capo_proton.types.reject_environment_account_connection_input.RejectEnvironmentAccountConnectionInput = {

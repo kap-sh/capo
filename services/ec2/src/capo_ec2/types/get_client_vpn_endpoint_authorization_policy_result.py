@@ -30,7 +30,9 @@ class GetClientVpnEndpointAuthorizationPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetClientVpnEndpointAuthorizationPolicyResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> GetClientVpnEndpointAuthorizationPolicyResult:
     out: GetClientVpnEndpointAuthorizationPolicyResult = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -46,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> GetClientVpnEndpointAuthorizationPolic
         import capo_ec2.types.client_vpn_authorization_policy_shadow_mode
 
         out["shadow_mode"] = (
-            capo_ec2.types.client_vpn_authorization_policy_shadow_mode.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authorization_policy_shadow_mode._deserialize_ec2_query(
                 child_shadow_mode
             )
         )
@@ -55,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> GetClientVpnEndpointAuthorizationPolic
         import capo_ec2.types.client_vpn_authorization_policy_status
 
         out["status"] = (
-            capo_ec2.types.client_vpn_authorization_policy_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authorization_policy_status._deserialize_ec2_query(
                 child_status
             )
         )

@@ -30,12 +30,12 @@ SelfGrantStatusOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SelfGrantStatusOutput:
+def _deserialize_json(data: dict) -> SelfGrantStatusOutput:
     if data.get("glueSelfGrantStatus") is not None:
         import capo_datazone.types.glue_self_grant_status_output
 
         return {
-            "glueSelfGrantStatus": capo_datazone.types.glue_self_grant_status_output.deserialize_json(
+            "glueSelfGrantStatus": capo_datazone.types.glue_self_grant_status_output._deserialize_json(
                 data["glueSelfGrantStatus"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SelfGrantStatusOutput:
         import capo_datazone.types.redshift_self_grant_status_output
 
         return {
-            "redshiftSelfGrantStatus": capo_datazone.types.redshift_self_grant_status_output.deserialize_json(
+            "redshiftSelfGrantStatus": capo_datazone.types.redshift_self_grant_status_output._deserialize_json(
                 data["redshiftSelfGrantStatus"]
             )
         }

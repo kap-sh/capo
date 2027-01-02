@@ -34,12 +34,12 @@ CapabilityDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapabilityDefinition:
+def _deserialize_json(data: dict) -> CapabilityDefinition:
     if data.get("filesystem") is not None:
         import capo_cloudextensions.types.file_system_capability
 
         return {
-            "filesystem": capo_cloudextensions.types.file_system_capability.deserialize_json(
+            "filesystem": capo_cloudextensions.types.file_system_capability._deserialize_json(
                 data["filesystem"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CapabilityDefinition:
         import capo_cloudextensions.types.aws_service_capability
 
         return {
-            "aws": capo_cloudextensions.types.aws_service_capability.deserialize_json(
+            "aws": capo_cloudextensions.types.aws_service_capability._deserialize_json(
                 data["aws"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CapabilityDefinition:
         import capo_cloudextensions.types.exec_capability
 
         return {
-            "exec": capo_cloudextensions.types.exec_capability.deserialize_json(
+            "exec": capo_cloudextensions.types.exec_capability._deserialize_json(
                 data["exec"]
             )
         }

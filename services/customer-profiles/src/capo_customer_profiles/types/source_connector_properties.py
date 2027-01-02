@@ -36,27 +36,27 @@ class SourceConnectorProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceConnectorProperties) -> dict:
+def _serialize_json(value: SourceConnectorProperties) -> dict:
     out: dict = {}
     if "marketo" in value:
         import capo_customer_profiles.types.marketo_source_properties
 
         out["Marketo"] = (
-            capo_customer_profiles.types.marketo_source_properties.serialize_json(
+            capo_customer_profiles.types.marketo_source_properties._serialize_json(
                 value["marketo"]
             )
         )
     if "s3" in value:
         import capo_customer_profiles.types.s3_source_properties
 
-        out["S3"] = capo_customer_profiles.types.s3_source_properties.serialize_json(
+        out["S3"] = capo_customer_profiles.types.s3_source_properties._serialize_json(
             value["s3"]
         )
     if "salesforce" in value:
         import capo_customer_profiles.types.salesforce_source_properties
 
         out["Salesforce"] = (
-            capo_customer_profiles.types.salesforce_source_properties.serialize_json(
+            capo_customer_profiles.types.salesforce_source_properties._serialize_json(
                 value["salesforce"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: SourceConnectorProperties) -> dict:
         import capo_customer_profiles.types.service_now_source_properties
 
         out["ServiceNow"] = (
-            capo_customer_profiles.types.service_now_source_properties.serialize_json(
+            capo_customer_profiles.types.service_now_source_properties._serialize_json(
                 value["service_now"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: SourceConnectorProperties) -> dict:
         import capo_customer_profiles.types.zendesk_source_properties
 
         out["Zendesk"] = (
-            capo_customer_profiles.types.zendesk_source_properties.serialize_json(
+            capo_customer_profiles.types.zendesk_source_properties._serialize_json(
                 value["zendesk"]
             )
         )

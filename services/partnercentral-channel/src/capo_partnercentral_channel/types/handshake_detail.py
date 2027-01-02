@@ -36,12 +36,12 @@ HandshakeDetail: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> HandshakeDetail:
+def _deserialize_aws_json_1_0(data: dict) -> HandshakeDetail:
     if data.get("startServicePeriodHandshakeDetail") is not None:
         import capo_partnercentral_channel.types.start_service_period_handshake_detail
 
         return {
-            "startServicePeriodHandshakeDetail": capo_partnercentral_channel.types.start_service_period_handshake_detail.deserialize_aws_json_1_0(
+            "startServicePeriodHandshakeDetail": capo_partnercentral_channel.types.start_service_period_handshake_detail._deserialize_aws_json_1_0(
                 data["startServicePeriodHandshakeDetail"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> HandshakeDetail:
         import capo_partnercentral_channel.types.revoke_service_period_handshake_detail
 
         return {
-            "revokeServicePeriodHandshakeDetail": capo_partnercentral_channel.types.revoke_service_period_handshake_detail.deserialize_aws_json_1_0(
+            "revokeServicePeriodHandshakeDetail": capo_partnercentral_channel.types.revoke_service_period_handshake_detail._deserialize_aws_json_1_0(
                 data["revokeServicePeriodHandshakeDetail"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> HandshakeDetail:
         import capo_partnercentral_channel.types.program_management_account_handshake_detail
 
         return {
-            "programManagementAccountHandshakeDetail": capo_partnercentral_channel.types.program_management_account_handshake_detail.deserialize_aws_json_1_0(
+            "programManagementAccountHandshakeDetail": capo_partnercentral_channel.types.program_management_account_handshake_detail._deserialize_aws_json_1_0(
                 data["programManagementAccountHandshakeDetail"]
             )
         }

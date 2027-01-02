@@ -17,12 +17,12 @@ class RetrieveResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveResponse:
+def _deserialize_json(data: dict) -> RetrieveResponse:
     out: RetrieveResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_qconnect.types.retrieve_result_list
 
-        out["results"] = capo_qconnect.types.retrieve_result_list.deserialize_json(
+        out["results"] = capo_qconnect.types.retrieve_result_list._deserialize_json(
             data["results"]
         )
     else:
@@ -30,18 +30,18 @@ def deserialize_json(data: dict) -> RetrieveResponse:
     if data.get("errors") is not None:
         import capo_qconnect.types.retrieve_error_list
 
-        out["errors"] = capo_qconnect.types.retrieve_error_list.deserialize_json(
+        out["errors"] = capo_qconnect.types.retrieve_error_list._deserialize_json(
             data["errors"]
         )
     return out
 
 
-def redact_sensitive(value: RetrieveResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_qconnect.types.retrieve_result_list
 
-        out["results"] = capo_qconnect.types.retrieve_result_list.redact_sensitive(
+        out["results"] = capo_qconnect.types.retrieve_result_list._redact_sensitive(
             value["results"]
         )
     return out

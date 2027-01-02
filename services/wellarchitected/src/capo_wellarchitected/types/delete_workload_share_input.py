@@ -19,6 +19,6 @@ class DeleteWorkloadShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkloadShareInput) -> dict:
+def _serialize_json(value: DeleteWorkloadShareInput) -> dict:
     out: dict = {}
     return out

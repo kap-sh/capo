@@ -11,19 +11,19 @@ AsnAssociationSet: TypeAlias = list["capo_ec2.types.asn_association.AsnAssociati
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AsnAssociationSet:
+def _deserialize_ec2_query(el: Element) -> AsnAssociationSet:
     import capo_ec2.types.asn_association
 
     out: AsnAssociationSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.asn_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.asn_association._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AsnAssociationSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AsnAssociationSet:
     import capo_ec2.types.asn_association
 
     out: AsnAssociationSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.asn_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.asn_association._deserialize_ec2_query(child))
     return out

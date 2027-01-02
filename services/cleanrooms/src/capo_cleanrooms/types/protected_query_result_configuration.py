@@ -14,25 +14,25 @@ class ProtectedQueryResultConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryResultConfiguration) -> dict:
+def _serialize_json(value: ProtectedQueryResultConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.protected_query_output_configuration
 
     out["outputConfiguration"] = (
-        capo_cleanrooms.types.protected_query_output_configuration.serialize_json(
+        capo_cleanrooms.types.protected_query_output_configuration._serialize_json(
             value["output_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedQueryResultConfiguration:
+def _deserialize_json(data: dict) -> ProtectedQueryResultConfiguration:
     out: ProtectedQueryResultConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputConfiguration") is not None:
         import capo_cleanrooms.types.protected_query_output_configuration
 
         out["output_configuration"] = (
-            capo_cleanrooms.types.protected_query_output_configuration.deserialize_json(
+            capo_cleanrooms.types.protected_query_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )

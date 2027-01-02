@@ -21,14 +21,14 @@ class DescribeFastLaunchImagesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFastLaunchImagesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeFastLaunchImagesResult:
     out: DescribeFastLaunchImagesResult = {}  # type: ignore[typeddict-item]
     child_fast_launch_images = el.find("fastLaunchImageSet")
     if child_fast_launch_images is not None:
         import capo_ec2.types.describe_fast_launch_images_success_set
 
         out["fast_launch_images"] = (
-            capo_ec2.types.describe_fast_launch_images_success_set.deserialize_ec2_query(
+            capo_ec2.types.describe_fast_launch_images_success_set._deserialize_ec2_query(
                 child_fast_launch_images
             )
         )

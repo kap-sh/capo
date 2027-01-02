@@ -16,7 +16,7 @@ class PutDefaultApplicationSettingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDefaultApplicationSettingRequest) -> dict:
+def _serialize_json(value: PutDefaultApplicationSettingRequest) -> dict:
     out: dict = {}
     out["applicationArn"] = value["application_arn"]
     out["setAsDefault"] = value["set_as_default"]

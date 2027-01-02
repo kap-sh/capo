@@ -14,7 +14,7 @@ class OwnerUserProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnerUserProperties) -> dict:
+def _serialize_json(value: OwnerUserProperties) -> dict:
     out: dict = {}
     out["userIdentifier"] = value["user_identifier"]
     return out

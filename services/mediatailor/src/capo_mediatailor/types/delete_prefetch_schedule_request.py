@@ -16,6 +16,6 @@ class DeletePrefetchScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePrefetchScheduleRequest) -> dict:
+def _serialize_json(value: DeletePrefetchScheduleRequest) -> dict:
     out: dict = {}
     return out

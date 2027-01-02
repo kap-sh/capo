@@ -17,19 +17,19 @@ class BatchGetReportsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetReportsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetReportsOutput:
     out: BatchGetReportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:
         import capo_codebuild.types.reports
 
-        out["reports"] = capo_codebuild.types.reports.deserialize_aws_json_1_1(
+        out["reports"] = capo_codebuild.types.reports._deserialize_aws_json_1_1(
             data["reports"]
         )
     if data.get("reportsNotFound") is not None:
         import capo_codebuild.types.report_arns
 
         out["reports_not_found"] = (
-            capo_codebuild.types.report_arns.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_arns._deserialize_aws_json_1_1(
                 data["reportsNotFound"]
             )
         )
@@ -37,16 +37,16 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetReportsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetReportsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetReportsOutput:
     out: BatchGetReportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:
         import capo_codebuild.types.reports
 
-        out["reports"] = capo_codebuild.types.reports.deserialize_cbor(data["reports"])
+        out["reports"] = capo_codebuild.types.reports._deserialize_cbor(data["reports"])
     if data.get("reportsNotFound") is not None:
         import capo_codebuild.types.report_arns
 
-        out["reports_not_found"] = capo_codebuild.types.report_arns.deserialize_cbor(
+        out["reports_not_found"] = capo_codebuild.types.report_arns._deserialize_cbor(
             data["reportsNotFound"]
         )
     return out

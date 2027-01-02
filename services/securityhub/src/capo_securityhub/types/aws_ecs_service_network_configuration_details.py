@@ -16,26 +16,26 @@ class AwsEcsServiceNetworkConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceNetworkConfigurationDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceNetworkConfigurationDetails) -> dict:
     out: dict = {}
     if "aws_vpc_configuration" in value:
         import capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details
 
         out["AwsVpcConfiguration"] = (
-            capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details._serialize_json(
                 value["aws_vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceNetworkConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceNetworkConfigurationDetails:
     out: AwsEcsServiceNetworkConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("AwsVpcConfiguration") is not None:
         import capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details
 
         out["aws_vpc_configuration"] = (
-            capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_network_configuration_aws_vpc_configuration_details._deserialize_json(
                 data["AwsVpcConfiguration"]
             )
         )

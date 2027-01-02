@@ -35,7 +35,7 @@ class PutDomainObjectTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDomainObjectTypeRequest) -> dict:
+def _serialize_json(value: PutDomainObjectTypeRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -44,18 +44,20 @@ def serialize_json(value: PutDomainObjectTypeRequest) -> dict:
     import capo_customer_profiles.types.domain_object_type_fields
 
     out["Fields"] = (
-        capo_customer_profiles.types.domain_object_type_fields.serialize_json(
+        capo_customer_profiles.types.domain_object_type_fields._serialize_json(
             value["fields"]
         )
     )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: PutDomainObjectTypeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutDomainObjectTypeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

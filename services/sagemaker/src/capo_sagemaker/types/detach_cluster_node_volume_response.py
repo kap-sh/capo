@@ -31,7 +31,7 @@ class DetachClusterNodeVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetachClusterNodeVolumeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetachClusterNodeVolumeResponse:
     out: DetachClusterNodeVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> DetachClusterNodeVolumeResponse:
     if data.get("AttachTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["attach_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["attach_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["AttachTime"]
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.volume_attachment_status
 
         out["status"] = (
-            capo_sagemaker.types.volume_attachment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.volume_attachment_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

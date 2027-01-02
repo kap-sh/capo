@@ -27,13 +27,13 @@ class UpdateFlowPermissionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowPermissionsInput) -> dict:
+def _serialize_json(value: UpdateFlowPermissionsInput) -> dict:
     out: dict = {}
     if "grant_permissions" in value:
         import capo_quicksight.types.update_flow_permissions_input_grant_permissions_list
 
         out["GrantPermissions"] = (
-            capo_quicksight.types.update_flow_permissions_input_grant_permissions_list.serialize_json(
+            capo_quicksight.types.update_flow_permissions_input_grant_permissions_list._serialize_json(
                 value["grant_permissions"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateFlowPermissionsInput) -> dict:
         import capo_quicksight.types.update_flow_permissions_input_revoke_permissions_list
 
         out["RevokePermissions"] = (
-            capo_quicksight.types.update_flow_permissions_input_revoke_permissions_list.serialize_json(
+            capo_quicksight.types.update_flow_permissions_input_revoke_permissions_list._serialize_json(
                 value["revoke_permissions"]
             )
         )

@@ -20,7 +20,7 @@ class UserAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAlias) -> dict:
+def _serialize_json(value: UserAlias) -> dict:
     out: dict = {}
     if "index_id" in value:
         out["indexId"] = value["index_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: UserAlias) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserAlias:
+def _deserialize_json(data: dict) -> UserAlias:
     out: UserAlias = {}  # type: ignore[typeddict-item]
     if data.get("indexId") is not None:
         out["index_id"] = data["indexId"]

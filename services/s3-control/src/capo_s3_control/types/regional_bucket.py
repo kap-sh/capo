@@ -34,7 +34,7 @@ class RegionalBucket(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RegionalBucket:
+def _deserialize_xml(el: Element) -> RegionalBucket:
     out: RegionalBucket = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> RegionalBucket:
     if child_creation_date is not None:
         import capo_s3_control.types.creation_date
 
-        out["creation_date"] = capo_s3_control.types.creation_date.deserialize_xml(
+        out["creation_date"] = capo_s3_control.types.creation_date._deserialize_xml(
             child_creation_date
         )
     else:

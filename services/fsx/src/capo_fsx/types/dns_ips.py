@@ -9,9 +9,9 @@ DnsIps: TypeAlias = list["capo_fsx.types.ip_address.IpAddress"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsIps) -> list:
+def _serialize_aws_json_1_1(value: DnsIps) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> DnsIps:
+def _deserialize_aws_json_1_1(data: list) -> DnsIps:
     return [item for item in data if item is not None]

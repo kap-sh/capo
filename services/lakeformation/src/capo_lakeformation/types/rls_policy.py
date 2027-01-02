@@ -35,7 +35,7 @@ class RLSPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RLSPolicy:
+def _deserialize_json(data: dict) -> RLSPolicy:
     out: RLSPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RLSPolicy:
         import capo_lakeformation.types.column_list
 
         out["attachment_columns"] = (
-            capo_lakeformation.types.column_list.deserialize_json(
+            capo_lakeformation.types.column_list._deserialize_json(
                 data["AttachmentColumns"]
             )
         )
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> RLSPolicy:
     if data.get("Status") is not None:
         import capo_lakeformation.types.rls_policy_status
 
-        out["status"] = capo_lakeformation.types.rls_policy_status.deserialize_json(
+        out["status"] = capo_lakeformation.types.rls_policy_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_lakeformation.types.rls_policy_status_reason
 
         out["status_reason"] = (
-            capo_lakeformation.types.rls_policy_status_reason.deserialize_json(
+            capo_lakeformation.types.rls_policy_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )

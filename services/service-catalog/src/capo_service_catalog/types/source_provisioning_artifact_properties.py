@@ -11,13 +11,13 @@ SourceProvisioningArtifactProperties: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceProvisioningArtifactProperties) -> list:
+def _serialize_aws_json_1_1(value: SourceProvisioningArtifactProperties) -> list:
     import capo_service_catalog.types.source_provisioning_artifact_properties_map
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.source_provisioning_artifact_properties_map.serialize_aws_json_1_1(
+            capo_service_catalog.types.source_provisioning_artifact_properties_map._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: SourceProvisioningArtifactProperties) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceProvisioningArtifactProperties) -> list:
+def _serialize_cbor(value: SourceProvisioningArtifactProperties) -> list:
     import capo_service_catalog.types.source_provisioning_artifact_properties_map
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.source_provisioning_artifact_properties_map.serialize_cbor(
+            capo_service_catalog.types.source_provisioning_artifact_properties_map._serialize_cbor(
                 item
             )
         )

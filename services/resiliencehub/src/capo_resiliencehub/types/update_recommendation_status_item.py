@@ -20,7 +20,7 @@ class UpdateRecommendationStatusItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationStatusItem) -> dict:
+def _serialize_json(value: UpdateRecommendationStatusItem) -> dict:
     out: dict = {}
     if "resource_id" in value:
         out["resourceId"] = value["resource_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateRecommendationStatusItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateRecommendationStatusItem:
+def _deserialize_json(data: dict) -> UpdateRecommendationStatusItem:
     out: UpdateRecommendationStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]

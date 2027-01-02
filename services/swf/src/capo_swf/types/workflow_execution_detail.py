@@ -32,13 +32,13 @@ class WorkflowExecutionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
     out: WorkflowExecutionDetail = {}  # type: ignore[typeddict-item]
     if data.get("executionInfo") is not None:
         import capo_swf.types.workflow_execution_info
 
         out["execution_info"] = (
-            capo_swf.types.workflow_execution_info.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_info._deserialize_aws_json_1_0(
                 data["executionInfo"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
         import capo_swf.types.workflow_execution_configuration
 
         out["execution_configuration"] = (
-            capo_swf.types.workflow_execution_configuration.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_configuration._deserialize_aws_json_1_0(
                 data["executionConfiguration"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
         import capo_swf.types.workflow_execution_open_counts
 
         out["open_counts"] = (
-            capo_swf.types.workflow_execution_open_counts.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_open_counts._deserialize_aws_json_1_0(
                 data["openCounts"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
         import capo_swf.types.timestamp
 
         out["latest_activity_task_timestamp"] = (
-            capo_swf.types.timestamp.deserialize_aws_json_1_0(
+            capo_swf.types.timestamp._deserialize_aws_json_1_0(
                 data["latestActivityTaskTimestamp"]
             )
         )

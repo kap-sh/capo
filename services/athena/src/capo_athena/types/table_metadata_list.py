@@ -9,12 +9,12 @@ TableMetadataList: TypeAlias = list["capo_athena.types.table_metadata.TableMetad
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TableMetadataList:
+def _deserialize_json(data: list) -> TableMetadataList:
     import capo_athena.types.table_metadata
 
     out: TableMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.table_metadata.deserialize_json(item))
+        out.append(capo_athena.types.table_metadata._deserialize_json(item))
     return out

@@ -21,13 +21,13 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entity) -> dict:
+def _serialize_aws_json_1_1(value: Entity) -> dict:
     out: dict = {}
     if "key_attributes" in value:
         import capo_cloudwatch_logs.types.entity_key_attributes
 
         out["keyAttributes"] = (
-            capo_cloudwatch_logs.types.entity_key_attributes.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.entity_key_attributes._serialize_aws_json_1_1(
                 value["key_attributes"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: Entity) -> dict:
         import capo_cloudwatch_logs.types.entity_attributes
 
         out["attributes"] = (
-            capo_cloudwatch_logs.types.entity_attributes.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.entity_attributes._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )

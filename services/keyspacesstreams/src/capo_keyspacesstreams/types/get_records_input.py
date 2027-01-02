@@ -16,7 +16,7 @@ class GetRecordsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecordsInput) -> dict:
+def _serialize_aws_json_1_0(value: GetRecordsInput) -> dict:
     out: dict = {}
     out["shardIterator"] = value["shard_iterator"]
     if "max_results" in value:

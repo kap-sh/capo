@@ -32,7 +32,7 @@ class IpamPrefixListResolverRuleConditionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpamPrefixListResolverRuleConditionRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -41,7 +41,7 @@ def serialize_ec2_query(
     if "operation" in value:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation
 
-        capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation.serialize_ec2_query(
+        capo_ec2.types.ipam_prefix_list_resolver_rule_condition_operation._serialize_ec2_query(
             value["operation"], pairs, f"{key_prefix}Operation"
         )
     if "ipam_pool_id" in value:
@@ -55,7 +55,7 @@ def serialize_ec2_query(
     if "resource_tag" in value:
         import capo_ec2.types.request_ipam_resource_tag
 
-        capo_ec2.types.request_ipam_resource_tag.serialize_ec2_query(
+        capo_ec2.types.request_ipam_resource_tag._serialize_ec2_query(
             value["resource_tag"], pairs, f"{key_prefix}ResourceTag"
         )
     if "cidr" in value:

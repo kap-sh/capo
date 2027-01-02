@@ -56,19 +56,19 @@ class Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Activity) -> dict:
+def _serialize_json(value: Activity) -> dict:
     out: dict = {}
     if "custom" in value:
         import capo_pinpoint.types.custom_message_activity
 
-        out["CUSTOM"] = capo_pinpoint.types.custom_message_activity.serialize_json(
+        out["CUSTOM"] = capo_pinpoint.types.custom_message_activity._serialize_json(
             value["custom"]
         )
     if "conditional_split" in value:
         import capo_pinpoint.types.conditional_split_activity
 
         out["ConditionalSplit"] = (
-            capo_pinpoint.types.conditional_split_activity.serialize_json(
+            capo_pinpoint.types.conditional_split_activity._serialize_json(
                 value["conditional_split"]
             )
         )
@@ -77,69 +77,69 @@ def serialize_json(value: Activity) -> dict:
     if "email" in value:
         import capo_pinpoint.types.email_message_activity
 
-        out["EMAIL"] = capo_pinpoint.types.email_message_activity.serialize_json(
+        out["EMAIL"] = capo_pinpoint.types.email_message_activity._serialize_json(
             value["email"]
         )
     if "holdout" in value:
         import capo_pinpoint.types.holdout_activity
 
-        out["Holdout"] = capo_pinpoint.types.holdout_activity.serialize_json(
+        out["Holdout"] = capo_pinpoint.types.holdout_activity._serialize_json(
             value["holdout"]
         )
     if "multi_condition" in value:
         import capo_pinpoint.types.multi_conditional_split_activity
 
         out["MultiCondition"] = (
-            capo_pinpoint.types.multi_conditional_split_activity.serialize_json(
+            capo_pinpoint.types.multi_conditional_split_activity._serialize_json(
                 value["multi_condition"]
             )
         )
     if "push" in value:
         import capo_pinpoint.types.push_message_activity
 
-        out["PUSH"] = capo_pinpoint.types.push_message_activity.serialize_json(
+        out["PUSH"] = capo_pinpoint.types.push_message_activity._serialize_json(
             value["push"]
         )
     if "random_split" in value:
         import capo_pinpoint.types.random_split_activity
 
-        out["RandomSplit"] = capo_pinpoint.types.random_split_activity.serialize_json(
+        out["RandomSplit"] = capo_pinpoint.types.random_split_activity._serialize_json(
             value["random_split"]
         )
     if "sms" in value:
         import capo_pinpoint.types.sms_message_activity
 
-        out["SMS"] = capo_pinpoint.types.sms_message_activity.serialize_json(
+        out["SMS"] = capo_pinpoint.types.sms_message_activity._serialize_json(
             value["sms"]
         )
     if "wait" in value:
         import capo_pinpoint.types.wait_activity
 
-        out["Wait"] = capo_pinpoint.types.wait_activity.serialize_json(value["wait"])
+        out["Wait"] = capo_pinpoint.types.wait_activity._serialize_json(value["wait"])
     if "contact_center" in value:
         import capo_pinpoint.types.contact_center_activity
 
         out["ContactCenter"] = (
-            capo_pinpoint.types.contact_center_activity.serialize_json(
+            capo_pinpoint.types.contact_center_activity._serialize_json(
                 value["contact_center"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Activity:
+def _deserialize_json(data: dict) -> Activity:
     out: Activity = {}  # type: ignore[typeddict-item]
     if data.get("CUSTOM") is not None:
         import capo_pinpoint.types.custom_message_activity
 
-        out["custom"] = capo_pinpoint.types.custom_message_activity.deserialize_json(
+        out["custom"] = capo_pinpoint.types.custom_message_activity._deserialize_json(
             data["CUSTOM"]
         )
     if data.get("ConditionalSplit") is not None:
         import capo_pinpoint.types.conditional_split_activity
 
         out["conditional_split"] = (
-            capo_pinpoint.types.conditional_split_activity.deserialize_json(
+            capo_pinpoint.types.conditional_split_activity._deserialize_json(
                 data["ConditionalSplit"]
             )
         )
@@ -148,52 +148,52 @@ def deserialize_json(data: dict) -> Activity:
     if data.get("EMAIL") is not None:
         import capo_pinpoint.types.email_message_activity
 
-        out["email"] = capo_pinpoint.types.email_message_activity.deserialize_json(
+        out["email"] = capo_pinpoint.types.email_message_activity._deserialize_json(
             data["EMAIL"]
         )
     if data.get("Holdout") is not None:
         import capo_pinpoint.types.holdout_activity
 
-        out["holdout"] = capo_pinpoint.types.holdout_activity.deserialize_json(
+        out["holdout"] = capo_pinpoint.types.holdout_activity._deserialize_json(
             data["Holdout"]
         )
     if data.get("MultiCondition") is not None:
         import capo_pinpoint.types.multi_conditional_split_activity
 
         out["multi_condition"] = (
-            capo_pinpoint.types.multi_conditional_split_activity.deserialize_json(
+            capo_pinpoint.types.multi_conditional_split_activity._deserialize_json(
                 data["MultiCondition"]
             )
         )
     if data.get("PUSH") is not None:
         import capo_pinpoint.types.push_message_activity
 
-        out["push"] = capo_pinpoint.types.push_message_activity.deserialize_json(
+        out["push"] = capo_pinpoint.types.push_message_activity._deserialize_json(
             data["PUSH"]
         )
     if data.get("RandomSplit") is not None:
         import capo_pinpoint.types.random_split_activity
 
         out["random_split"] = (
-            capo_pinpoint.types.random_split_activity.deserialize_json(
+            capo_pinpoint.types.random_split_activity._deserialize_json(
                 data["RandomSplit"]
             )
         )
     if data.get("SMS") is not None:
         import capo_pinpoint.types.sms_message_activity
 
-        out["sms"] = capo_pinpoint.types.sms_message_activity.deserialize_json(
+        out["sms"] = capo_pinpoint.types.sms_message_activity._deserialize_json(
             data["SMS"]
         )
     if data.get("Wait") is not None:
         import capo_pinpoint.types.wait_activity
 
-        out["wait"] = capo_pinpoint.types.wait_activity.deserialize_json(data["Wait"])
+        out["wait"] = capo_pinpoint.types.wait_activity._deserialize_json(data["Wait"])
     if data.get("ContactCenter") is not None:
         import capo_pinpoint.types.contact_center_activity
 
         out["contact_center"] = (
-            capo_pinpoint.types.contact_center_activity.deserialize_json(
+            capo_pinpoint.types.contact_center_activity._deserialize_json(
                 data["ContactCenter"]
             )
         )

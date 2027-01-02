@@ -9,14 +9,14 @@ TraceDocumentList: TypeAlias = list["capo_context.types.trace_document.TraceDocu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceDocumentList) -> list:
+def _serialize_cbor(value: TraceDocumentList) -> list:
     import capo_context.types.trace_document
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.trace_document.serialize_cbor(item))
+        out.append(capo_context.types.trace_document._serialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: TraceDocumentList) -> list[Any]:
+def _redact_sensitive(value: TraceDocumentList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

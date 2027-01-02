@@ -14,7 +14,7 @@ class CreateReviewTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateReviewTemplateOutput:
+def _deserialize_json(data: dict) -> CreateReviewTemplateOutput:
     out: CreateReviewTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:
         out["template_arn"] = data["TemplateArn"]

@@ -36,46 +36,46 @@ class RestoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RestoreRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: RestoreRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "days" in value:
         SubElement(el, "Days").text = str(value["days"])
     if "glacier_job_parameters" in value:
         import capo_s3.types.glacier_job_parameters
 
-        capo_s3.types.glacier_job_parameters.serialize_xml(
+        capo_s3.types.glacier_job_parameters._serialize_xml(
             value["glacier_job_parameters"], el, "GlacierJobParameters"
         )
     if "type" in value:
         import capo_s3.types.restore_request_type
 
-        capo_s3.types.restore_request_type.serialize_xml(value["type"], el, "Type")
+        capo_s3.types.restore_request_type._serialize_xml(value["type"], el, "Type")
     if "tier" in value:
         import capo_s3.types.tier
 
-        capo_s3.types.tier.serialize_xml(value["tier"], el, "Tier")
+        capo_s3.types.tier._serialize_xml(value["tier"], el, "Tier")
     if "description" in value:
         SubElement(el, "Description").text = str(value["description"])
     if "select_parameters" in value:
         import capo_s3.types.select_parameters
 
-        capo_s3.types.select_parameters.serialize_xml(
+        capo_s3.types.select_parameters._serialize_xml(
             value["select_parameters"], el, "SelectParameters"
         )
     if "output_location" in value:
         import capo_s3.types.output_location
 
-        capo_s3.types.output_location.serialize_xml(
+        capo_s3.types.output_location._serialize_xml(
             value["output_location"], el, "OutputLocation"
         )
 
 
-def redact_sensitive(value: RestoreRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output_location" in value:
         import capo_s3.types.output_location
 
-        out["output_location"] = capo_s3.types.output_location.redact_sensitive(
+        out["output_location"] = capo_s3.types.output_location._redact_sensitive(
             value["output_location"]
         )
     return out

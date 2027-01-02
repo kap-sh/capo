@@ -21,7 +21,7 @@ ContentFeedbackData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentFeedbackData) -> dict:
+def _serialize_json(value: ContentFeedbackData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentFeedbackData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ContentFeedbackData) -> dict:
         import capo_qconnect.types.generative_content_feedback_data
 
         return {
-            "generativeContentFeedbackData": capo_qconnect.types.generative_content_feedback_data.serialize_json(
+            "generativeContentFeedbackData": capo_qconnect.types.generative_content_feedback_data._serialize_json(
                 value["generativeContentFeedbackData"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ContentFeedbackData) -> dict:
         raise SerializationError("ContentFeedbackData: no variant present")
 
 
-def deserialize_json(data: dict) -> ContentFeedbackData:
+def _deserialize_json(data: dict) -> ContentFeedbackData:
     if data.get("generativeContentFeedbackData") is not None:
         import capo_qconnect.types.generative_content_feedback_data
 
         return {
-            "generativeContentFeedbackData": capo_qconnect.types.generative_content_feedback_data.deserialize_json(
+            "generativeContentFeedbackData": capo_qconnect.types.generative_content_feedback_data._deserialize_json(
                 data["generativeContentFeedbackData"]
             )
         }

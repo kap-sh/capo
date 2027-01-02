@@ -32,12 +32,12 @@ class StartNotebookImportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookImportInput) -> dict:
+def _serialize_json(value: StartNotebookImportInput) -> dict:
     out: dict = {}
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     import capo_datazone.types.source_location
 
-    out["sourceLocation"] = capo_datazone.types.source_location.serialize_json(
+    out["sourceLocation"] = capo_datazone.types.source_location._serialize_json(
         value["source_location"]
     )
     out["name"] = value["name"]
@@ -46,18 +46,18 @@ def serialize_json(value: StartNotebookImportInput) -> dict:
     if "type" in value:
         import capo_datazone.types.notebook_type
 
-        out["type"] = capo_datazone.types.notebook_type.serialize_json(value["type"])
+        out["type"] = capo_datazone.types.notebook_type._serialize_json(value["type"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: StartNotebookImportInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartNotebookImportInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_location" in value:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.redact_sensitive(
+        out["source_location"] = capo_datazone.types.source_location._redact_sensitive(
             value["source_location"]
         )
     if "name" in value:

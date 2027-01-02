@@ -29,32 +29,32 @@ class CreateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkflowRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_transfer.types.workflow_steps
 
-    out["Steps"] = capo_transfer.types.workflow_steps.serialize_aws_json_1_1(
+    out["Steps"] = capo_transfer.types.workflow_steps._serialize_aws_json_1_1(
         value["steps"]
     )
     if "on_exception_steps" in value:
         import capo_transfer.types.workflow_steps
 
         out["OnExceptionSteps"] = (
-            capo_transfer.types.workflow_steps.serialize_aws_json_1_1(
+            capo_transfer.types.workflow_steps._serialize_aws_json_1_1(
                 value["on_exception_steps"]
             )
         )
     if "tags" in value:
         import capo_transfer.types.tags
 
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.tags._serialize_aws_json_1_1(value["tags"])
     if "structured_log_destinations" in value:
         import capo_transfer.types.structured_log_destinations
 
         out["StructuredLogDestinations"] = (
-            capo_transfer.types.structured_log_destinations.serialize_aws_json_1_1(
+            capo_transfer.types.structured_log_destinations._serialize_aws_json_1_1(
                 value["structured_log_destinations"]
             )
         )

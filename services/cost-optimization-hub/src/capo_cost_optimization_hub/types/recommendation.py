@@ -58,7 +58,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Recommendation:
+def _deserialize_aws_json_1_0(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> Recommendation:
         import capo_cost_optimization_hub.types.datetime
 
         out["last_refresh_timestamp"] = (
-            capo_cost_optimization_hub.types.datetime.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.datetime._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> Recommendation:
         import capo_cost_optimization_hub.types.source
 
         out["source"] = (
-            capo_cost_optimization_hub.types.source.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> Recommendation:
         import capo_cost_optimization_hub.types.tag_list
 
         out["tags"] = (
-            capo_cost_optimization_hub.types.tag_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.tag_list._deserialize_aws_json_1_0(
                 data["tags"]
             )
         )

@@ -37,7 +37,7 @@ class GetReadSetExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReadSetExportJobResponse:
+def _deserialize_json(data: dict) -> GetReadSetExportJobResponse:
     out: GetReadSetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetReadSetExportJobResponse:
         import capo_omics.types.export_read_set_detail_list
 
         out["read_sets"] = (
-            capo_omics.types.export_read_set_detail_list.deserialize_json(
+            capo_omics.types.export_read_set_detail_list._deserialize_json(
                 data["readSets"]
             )
         )

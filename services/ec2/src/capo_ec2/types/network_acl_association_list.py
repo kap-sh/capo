@@ -13,19 +13,19 @@ NetworkAclAssociationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkAclAssociationList:
+def _deserialize_ec2_query(el: Element) -> NetworkAclAssociationList:
     import capo_ec2.types.network_acl_association
 
     out: NetworkAclAssociationList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.network_acl_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.network_acl_association._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> NetworkAclAssociationList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> NetworkAclAssociationList:
     import capo_ec2.types.network_acl_association
 
     out: NetworkAclAssociationList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.network_acl_association.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.network_acl_association._deserialize_ec2_query(child))
     return out

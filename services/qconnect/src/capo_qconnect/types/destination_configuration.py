@@ -17,20 +17,20 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     out: dict = {}
     out["destinationType"] = value["destination_type"]
     import capo_qconnect.types.destination_type_configuration
 
     out["destination"] = (
-        capo_qconnect.types.destination_type_configuration.serialize_json(
+        capo_qconnect.types.destination_type_configuration._serialize_json(
             value["destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationType") is not None:
         out["destination_type"] = data["destinationType"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_qconnect.types.destination_type_configuration
 
         out["destination"] = (
-            capo_qconnect.types.destination_type_configuration.deserialize_json(
+            capo_qconnect.types.destination_type_configuration._deserialize_json(
                 data["destination"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
     return out
 
 
-def redact_sensitive(value: DestinationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DestinationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination" in value:
         import capo_qconnect.types.destination_type_configuration
 
         out["destination"] = (
-            capo_qconnect.types.destination_type_configuration.redact_sensitive(
+            capo_qconnect.types.destination_type_configuration._redact_sensitive(
                 value["destination"]
             )
         )

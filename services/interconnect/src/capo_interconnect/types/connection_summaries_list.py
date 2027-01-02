@@ -11,7 +11,7 @@ ConnectionSummariesList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ConnectionSummariesList:
+def _deserialize_aws_json_1_0(data: list) -> ConnectionSummariesList:
     import capo_interconnect.types.connection_summary
 
     out: ConnectionSummariesList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> ConnectionSummariesList:
         if item is None:
             continue
         out.append(
-            capo_interconnect.types.connection_summary.deserialize_aws_json_1_0(item)
+            capo_interconnect.types.connection_summary._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConnectionSummariesList:
+def _deserialize_cbor(data: list) -> ConnectionSummariesList:
     import capo_interconnect.types.connection_summary
 
     out: ConnectionSummariesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_interconnect.types.connection_summary.deserialize_cbor(item))
+        out.append(capo_interconnect.types.connection_summary._deserialize_cbor(item))
     return out

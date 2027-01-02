@@ -11,12 +11,12 @@ FailedResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedResourceList:
+def _deserialize_json(data: list) -> FailedResourceList:
     import capo_resource_groups.types.failed_resource
 
     out: FailedResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_groups.types.failed_resource.deserialize_json(item))
+        out.append(capo_resource_groups.types.failed_resource._deserialize_json(item))
     return out

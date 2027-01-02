@@ -11,5 +11,5 @@ GovernedProviderFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GovernedProviderFilterList) -> list:
+def _serialize_json(value: GovernedProviderFilterList) -> list:
     return list(value)

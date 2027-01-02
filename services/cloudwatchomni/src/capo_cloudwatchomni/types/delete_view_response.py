@@ -8,6 +8,6 @@ class DeleteViewResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteViewResponse:
+def _deserialize_cbor(data: dict) -> DeleteViewResponse:
     out: DeleteViewResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,9 +11,9 @@ H265QualityTuningLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265QualityTuningLevel) -> str:
+def _serialize_json(value: H265QualityTuningLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265QualityTuningLevel:
+def _deserialize_json(data: str) -> H265QualityTuningLevel:
     return cast(H265QualityTuningLevel, data)

@@ -11,10 +11,10 @@ DryRunRouteChangeStateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunRouteChangeStateList) -> list:
+def _serialize_json(value: DryRunRouteChangeStateList) -> list:
     import capo_networkmanager.types.dry_run_change_state
 
     out: list = []
     for item in value:
-        out.append(capo_networkmanager.types.dry_run_change_state.serialize_json(item))
+        out.append(capo_networkmanager.types.dry_run_change_state._serialize_json(item))
     return out

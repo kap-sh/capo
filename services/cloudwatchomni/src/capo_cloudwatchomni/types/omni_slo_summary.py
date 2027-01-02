@@ -38,7 +38,7 @@ class OmniSloSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OmniSloSummary:
+def _deserialize_cbor(data: dict) -> OmniSloSummary:
     out: OmniSloSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,27 +56,27 @@ def deserialize_cbor(data: dict) -> OmniSloSummary:
         import capo_cloudwatchomni.types.slo_service_attributes
 
         out["service_attributes"] = (
-            capo_cloudwatchomni.types.slo_service_attributes.deserialize_cbor(
+            capo_cloudwatchomni.types.slo_service_attributes._deserialize_cbor(
                 data["serviceAttributes"]
             )
         )
     if data.get("objective") is not None:
         import capo_cloudwatchomni.types.slo_objective
 
-        out["objective"] = capo_cloudwatchomni.types.slo_objective.deserialize_cbor(
+        out["objective"] = capo_cloudwatchomni.types.slo_objective._deserialize_cbor(
             data["objective"]
         )
     if data.get("state") is not None:
         import capo_cloudwatchomni.types.slo_state_info
 
-        out["state"] = capo_cloudwatchomni.types.slo_state_info.deserialize_cbor(
+        out["state"] = capo_cloudwatchomni.types.slo_state_info._deserialize_cbor(
             data["state"]
         )
     if data.get("updatedAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

@@ -21,14 +21,14 @@ class DescribeInstanceCreditSpecificationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceCreditSpecificationsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceCreditSpecificationsResult:
     out: DescribeInstanceCreditSpecificationsResult = {}  # type: ignore[typeddict-item]
     child_instance_credit_specifications = el.find("instanceCreditSpecificationSet")
     if child_instance_credit_specifications is not None:
         import capo_ec2.types.instance_credit_specification_list
 
         out["instance_credit_specifications"] = (
-            capo_ec2.types.instance_credit_specification_list.deserialize_ec2_query(
+            capo_ec2.types.instance_credit_specification_list._deserialize_ec2_query(
                 child_instance_credit_specifications
             )
         )

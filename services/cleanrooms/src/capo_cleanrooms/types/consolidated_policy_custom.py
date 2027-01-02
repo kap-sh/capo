@@ -53,13 +53,13 @@ class ConsolidatedPolicyCustom(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
+def _deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
     out: ConsolidatedPolicyCustom = {}  # type: ignore[typeddict-item]
     if data.get("allowedAnalyses") is not None:
         import capo_cleanrooms.types.allowed_analyses_list
 
         out["allowed_analyses"] = (
-            capo_cleanrooms.types.allowed_analyses_list.deserialize_json(
+            capo_cleanrooms.types.allowed_analyses_list._deserialize_json(
                 data["allowedAnalyses"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.allowed_analysis_provider_list
 
         out["allowed_analysis_providers"] = (
-            capo_cleanrooms.types.allowed_analysis_provider_list.deserialize_json(
+            capo_cleanrooms.types.allowed_analysis_provider_list._deserialize_json(
                 data["allowedAnalysisProviders"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.additional_analyses.deserialize_json(
+            capo_cleanrooms.types.additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["disallowed_output_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["disallowedOutputColumns"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.differential_privacy_configuration
 
         out["differential_privacy"] = (
-            capo_cleanrooms.types.differential_privacy_configuration.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_configuration._deserialize_json(
                 data["differentialPrivacy"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.aggregation_threshold_list
 
         out["aggregation_thresholds"] = (
-            capo_cleanrooms.types.aggregation_threshold_list.deserialize_json(
+            capo_cleanrooms.types.aggregation_threshold_list._deserialize_json(
                 data["aggregationThresholds"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.comparison_controls
 
         out["comparison_controls"] = (
-            capo_cleanrooms.types.comparison_controls.deserialize_json(
+            capo_cleanrooms.types.comparison_controls._deserialize_json(
                 data["comparisonControls"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.allowed_result_receivers
 
         out["allowed_result_receivers"] = (
-            capo_cleanrooms.types.allowed_result_receivers.deserialize_json(
+            capo_cleanrooms.types.allowed_result_receivers._deserialize_json(
                 data["allowedResultReceivers"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> ConsolidatedPolicyCustom:
         import capo_cleanrooms.types.allowed_additional_analyses
 
         out["allowed_additional_analyses"] = (
-            capo_cleanrooms.types.allowed_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.allowed_additional_analyses._deserialize_json(
                 data["allowedAdditionalAnalyses"]
             )
         )

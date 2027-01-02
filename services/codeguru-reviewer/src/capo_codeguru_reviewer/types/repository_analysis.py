@@ -20,13 +20,13 @@ class RepositoryAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAnalysis) -> dict:
+def _serialize_json(value: RepositoryAnalysis) -> dict:
     out: dict = {}
     if "repository_head" in value:
         import capo_codeguru_reviewer.types.repository_head_source_code_type
 
         out["RepositoryHead"] = (
-            capo_codeguru_reviewer.types.repository_head_source_code_type.serialize_json(
+            capo_codeguru_reviewer.types.repository_head_source_code_type._serialize_json(
                 value["repository_head"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: RepositoryAnalysis) -> dict:
         import capo_codeguru_reviewer.types.source_code_type
 
         out["SourceCodeType"] = (
-            capo_codeguru_reviewer.types.source_code_type.serialize_json(
+            capo_codeguru_reviewer.types.source_code_type._serialize_json(
                 value["source_code_type"]
             )
         )

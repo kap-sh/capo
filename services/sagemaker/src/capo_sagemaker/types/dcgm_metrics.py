@@ -14,26 +14,26 @@ class DcgmMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DcgmMetrics) -> dict:
+def _serialize_aws_json_1_1(value: DcgmMetrics) -> dict:
     out: dict = {}
     if "metric_level" in value:
         import capo_sagemaker.types.dcgm_metric_level
 
         out["MetricLevel"] = (
-            capo_sagemaker.types.dcgm_metric_level.serialize_aws_json_1_1(
+            capo_sagemaker.types.dcgm_metric_level._serialize_aws_json_1_1(
                 value["metric_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DcgmMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> DcgmMetrics:
     out: DcgmMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MetricLevel") is not None:
         import capo_sagemaker.types.dcgm_metric_level
 
         out["metric_level"] = (
-            capo_sagemaker.types.dcgm_metric_level.deserialize_aws_json_1_1(
+            capo_sagemaker.types.dcgm_metric_level._deserialize_aws_json_1_1(
                 data["MetricLevel"]
             )
         )

@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_migration_hub.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_migration_hub.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HomeRegionNotSetException":
-            raise capo_migration_hub.errors.home_region_not_set_exception.HomeRegionNotSetException.from_aws_json_1_1(
+            raise capo_migration_hub.errors.home_region_not_set_exception.HomeRegionNotSetException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_migration_hub.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_migration_hub.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_migration_hub.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_migration_hub.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_migration_hub.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_migration_hub.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_migration_hub.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_migration_hub.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult:
-    out: capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult = capo_migration_hub.types.list_progress_update_streams_result.deserialize_aws_json_1_1(
+    out: capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult = capo_migration_hub.types.list_progress_update_streams_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult:
-    out: capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult = capo_migration_hub.types.list_progress_update_streams_result.deserialize_aws_json_1_1(
+    out: capo_migration_hub.types.list_progress_update_streams_result.ListProgressUpdateStreamsResult = capo_migration_hub.types.list_progress_update_streams_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSMigrationHub.ListProgressUpdateStreams"
     body: bytes | None = json.dumps(
-        capo_migration_hub.types.list_progress_update_streams_request.serialize_aws_json_1_1(
+        capo_migration_hub.types.list_progress_update_streams_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

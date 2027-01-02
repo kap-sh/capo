@@ -21,7 +21,7 @@ class AttachLoadBalancersType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AttachLoadBalancersType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,6 +32,6 @@ def serialize_query(
     if "load_balancer_names" in value:
         import capo_auto_scaling.types.load_balancer_names
 
-        capo_auto_scaling.types.load_balancer_names.serialize_query(
+        capo_auto_scaling.types.load_balancer_names._serialize_query(
             value["load_balancer_names"], pairs, f"{key_prefix}LoadBalancerNames"
         )

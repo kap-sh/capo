@@ -11,12 +11,12 @@ GeoMatchConstraints: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GeoMatchConstraints:
+def _deserialize_aws_json_1_1(data: list) -> GeoMatchConstraints:
     import capo_waf.types.geo_match_constraint
 
     out: GeoMatchConstraints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_waf.types.geo_match_constraint.deserialize_aws_json_1_1(item))
+        out.append(capo_waf.types.geo_match_constraint._deserialize_aws_json_1_1(item))
     return out

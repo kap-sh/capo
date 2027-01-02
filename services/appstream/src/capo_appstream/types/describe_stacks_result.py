@@ -17,12 +17,12 @@ class DescribeStacksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeStacksResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeStacksResult:
     out: DescribeStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Stacks") is not None:
         import capo_appstream.types.stack_list
 
-        out["stacks"] = capo_appstream.types.stack_list.deserialize_aws_json_1_1(
+        out["stacks"] = capo_appstream.types.stack_list._deserialize_aws_json_1_1(
             data["Stacks"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStacksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeStacksResult:
+def _deserialize_cbor(data: dict) -> DescribeStacksResult:
     out: DescribeStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Stacks") is not None:
         import capo_appstream.types.stack_list
 
-        out["stacks"] = capo_appstream.types.stack_list.deserialize_cbor(data["Stacks"])
+        out["stacks"] = capo_appstream.types.stack_list._deserialize_cbor(
+            data["Stacks"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

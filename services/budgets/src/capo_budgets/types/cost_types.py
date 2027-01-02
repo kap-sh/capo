@@ -40,7 +40,7 @@ class CostTypes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostTypes) -> dict:
+def _serialize_aws_json_1_1(value: CostTypes) -> dict:
     out: dict = {}
     if "include_tax" in value:
         out["IncludeTax"] = value["include_tax"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CostTypes) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostTypes:
+def _deserialize_aws_json_1_1(data: dict) -> CostTypes:
     out: CostTypes = {}  # type: ignore[typeddict-item]
     if data.get("IncludeTax") is not None:
         out["include_tax"] = data["IncludeTax"]

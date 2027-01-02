@@ -21,13 +21,13 @@ class FallbackTriggers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackTriggers) -> dict:
+def _serialize_json(value: FallbackTriggers) -> dict:
     out: dict = {}
     if "status_codes" in value:
         import capo_bedrock_agentcore_control.types.error_status_code_patterns
 
         out["statusCodes"] = (
-            capo_bedrock_agentcore_control.types.error_status_code_patterns.serialize_json(
+            capo_bedrock_agentcore_control.types.error_status_code_patterns._serialize_json(
                 value["status_codes"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: FallbackTriggers) -> dict:
         import capo_bedrock_agentcore_control.types.fallback_errors
 
         out["errors"] = (
-            capo_bedrock_agentcore_control.types.fallback_errors.serialize_json(
+            capo_bedrock_agentcore_control.types.fallback_errors._serialize_json(
                 value["errors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FallbackTriggers:
+def _deserialize_json(data: dict) -> FallbackTriggers:
     out: FallbackTriggers = {}  # type: ignore[typeddict-item]
     if data.get("statusCodes") is not None:
         import capo_bedrock_agentcore_control.types.error_status_code_patterns
 
         out["status_codes"] = (
-            capo_bedrock_agentcore_control.types.error_status_code_patterns.deserialize_json(
+            capo_bedrock_agentcore_control.types.error_status_code_patterns._deserialize_json(
                 data["statusCodes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FallbackTriggers:
         import capo_bedrock_agentcore_control.types.fallback_errors
 
         out["errors"] = (
-            capo_bedrock_agentcore_control.types.fallback_errors.deserialize_json(
+            capo_bedrock_agentcore_control.types.fallback_errors._deserialize_json(
                 data["errors"]
             )
         )

@@ -10,9 +10,9 @@ AutomationRulesActionTypeV2: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesActionTypeV2) -> str:
+def _serialize_json(value: AutomationRulesActionTypeV2) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomationRulesActionTypeV2:
+def _deserialize_json(data: str) -> AutomationRulesActionTypeV2:
     return cast(AutomationRulesActionTypeV2, data)

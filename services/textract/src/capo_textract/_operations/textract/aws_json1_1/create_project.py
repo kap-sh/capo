@@ -44,35 +44,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_textract.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_textract.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_textract.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_textract.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_textract.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_textract.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_aws_json_1_1(
+            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_textract.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_textract.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_textract.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_textract.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.create_project_response.CreateProjectResponse:
     out: capo_textract.types.create_project_response.CreateProjectResponse = (
-        capo_textract.types.create_project_response.deserialize_aws_json_1_1(
+        capo_textract.types.create_project_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -94,7 +94,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.create_project_response.CreateProjectResponse:
     out: capo_textract.types.create_project_response.CreateProjectResponse = (
-        capo_textract.types.create_project_response.deserialize_aws_json_1_1(
+        capo_textract.types.create_project_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -146,7 +146,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Textract.CreateProject"
     body: bytes | None = json.dumps(
-        capo_textract.types.create_project_request.serialize_aws_json_1_1(input_),
+        capo_textract.types.create_project_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

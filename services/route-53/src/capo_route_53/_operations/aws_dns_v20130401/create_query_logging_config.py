@@ -50,27 +50,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InsufficientCloudWatchLogsResourcePolicy":
-            raise capo_route_53.errors.insufficient_cloud_watch_logs_resource_policy.InsufficientCloudWatchLogsResourcePolicy.from_xml(
+            raise capo_route_53.errors.insufficient_cloud_watch_logs_resource_policy.InsufficientCloudWatchLogsResourcePolicy._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCloudWatchLogsLogGroup":
-            raise capo_route_53.errors.no_such_cloud_watch_logs_log_group.NoSuchCloudWatchLogsLogGroup.from_xml(
+            raise capo_route_53.errors.no_such_cloud_watch_logs_log_group.NoSuchCloudWatchLogsLogGroup._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "QueryLoggingConfigAlreadyExists":
-            raise capo_route_53.errors.query_logging_config_already_exists.QueryLoggingConfigAlreadyExists.from_xml(
+            raise capo_route_53.errors.query_logging_config_already_exists.QueryLoggingConfigAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse:
-    out: capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse = capo_route_53.types.create_query_logging_config_response.deserialize_xml(
+    out: capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse = capo_route_53.types.create_query_logging_config_response._deserialize_xml(
         fromstring(response.read())
     )
     if "Location" in response.headers:
@@ -93,7 +93,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse:
-    out: capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse = capo_route_53.types.create_query_logging_config_response.deserialize_xml(
+    out: capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse = capo_route_53.types.create_query_logging_config_response._deserialize_xml(
         fromstring(await response.aread())
     )
     if "Location" in response.headers:

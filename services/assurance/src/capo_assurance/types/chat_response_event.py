@@ -8,6 +8,6 @@ class ChatResponseEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChatResponseEvent:
+def _deserialize_cbor(data: dict) -> ChatResponseEvent:
     out: ChatResponseEvent = {}  # type: ignore[typeddict-item]
     return out

@@ -85,7 +85,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Environment:
+def _deserialize_json(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.desktop_type
 
         out["desktop_type"] = (
-            capo_workspaces_thin_client.types.desktop_type.deserialize_json(
+            capo_workspaces_thin_client.types.desktop_type._deserialize_json(
                 data["desktopType"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.software_set_update_schedule
 
         out["software_set_update_schedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_schedule._deserialize_json(
                 data["softwareSetUpdateSchedule"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.maintenance_window
 
         out["maintenance_window"] = (
-            capo_workspaces_thin_client.types.maintenance_window.deserialize_json(
+            capo_workspaces_thin_client.types.maintenance_window._deserialize_json(
                 data["maintenanceWindow"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.software_set_update_mode
 
         out["software_set_update_mode"] = (
-            capo_workspaces_thin_client.types.software_set_update_mode.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_mode._deserialize_json(
                 data["softwareSetUpdateMode"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.environment_software_set_compliance_status
 
         out["software_set_compliance_status"] = (
-            capo_workspaces_thin_client.types.environment_software_set_compliance_status.deserialize_json(
+            capo_workspaces_thin_client.types.environment_software_set_compliance_status._deserialize_json(
                 data["softwareSetComplianceStatus"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.timestamp
 
         out["created_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.timestamp
 
         out["updated_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -169,14 +169,14 @@ def deserialize_json(data: dict) -> Environment:
         import capo_workspaces_thin_client.types.device_creation_tags_map
 
         out["device_creation_tags"] = (
-            capo_workspaces_thin_client.types.device_creation_tags_map.deserialize_json(
+            capo_workspaces_thin_client.types.device_creation_tags_map._deserialize_json(
                 data["deviceCreationTags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Environment) -> dict[str, Any]:
+def _redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

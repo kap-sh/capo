@@ -21,7 +21,7 @@ DatadogAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatadogAuthorizationConfig) -> dict:
+def _serialize_json(value: DatadogAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DatadogAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: DatadogAuthorizationConfig) -> dict:
         import capo_devops_agent.types.mcp_server_authorization_discovery_config
 
         return {
-            "authorizationDiscovery": capo_devops_agent.types.mcp_server_authorization_discovery_config.serialize_json(
+            "authorizationDiscovery": capo_devops_agent.types.mcp_server_authorization_discovery_config._serialize_json(
                 value["authorizationDiscovery"]
             )
         }

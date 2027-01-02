@@ -11,14 +11,14 @@ RouteTransitModeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitModeList) -> list:
+def _serialize_json(value: RouteTransitModeList) -> list:
     import capo_geo_routes.types.route_transit_mode
 
     out: list = []
     for item in value:
-        out.append(capo_geo_routes.types.route_transit_mode.serialize_json(item))
+        out.append(capo_geo_routes.types.route_transit_mode._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteTransitModeList) -> list[Any]:
+def _redact_sensitive(value: RouteTransitModeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

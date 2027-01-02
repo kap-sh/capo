@@ -20,9 +20,9 @@ OperationName: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> OperationName:
+def _from_xml_text(text: str) -> OperationName:
     return cast(OperationName, text)
 
 
-def deserialize_xml(el: Element) -> OperationName:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> OperationName:
+    return _from_xml_text(el.text or "")

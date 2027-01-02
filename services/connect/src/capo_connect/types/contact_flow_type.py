@@ -17,9 +17,9 @@ ContactFlowType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowType) -> str:
+def _serialize_json(value: ContactFlowType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactFlowType:
+def _deserialize_json(data: str) -> ContactFlowType:
     return cast(ContactFlowType, data)

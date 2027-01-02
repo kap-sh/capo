@@ -10,9 +10,9 @@ PadVideo: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PadVideo) -> str:
+def _serialize_json(value: PadVideo) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PadVideo:
+def _deserialize_json(data: str) -> PadVideo:
     return cast(PadVideo, data)

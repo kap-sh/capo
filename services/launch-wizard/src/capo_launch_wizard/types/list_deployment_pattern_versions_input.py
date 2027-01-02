@@ -30,7 +30,7 @@ class ListDeploymentPatternVersionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentPatternVersionsInput) -> dict:
+def _serialize_json(value: ListDeploymentPatternVersionsInput) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     out["deploymentPatternName"] = value["deployment_pattern_name"]
@@ -41,7 +41,7 @@ def serialize_json(value: ListDeploymentPatternVersionsInput) -> dict:
     if "filters" in value:
         import capo_launch_wizard.types.filter_list
 
-        out["filters"] = capo_launch_wizard.types.filter_list.serialize_json(
+        out["filters"] = capo_launch_wizard.types.filter_list._serialize_json(
             value["filters"]
         )
     return out

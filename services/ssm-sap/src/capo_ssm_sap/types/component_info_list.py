@@ -9,10 +9,10 @@ ComponentInfoList: TypeAlias = list["capo_ssm_sap.types.component_info.Component
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentInfoList) -> list:
+def _serialize_json(value: ComponentInfoList) -> list:
     import capo_ssm_sap.types.component_info
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_sap.types.component_info.serialize_json(item))
+        out.append(capo_ssm_sap.types.component_info._serialize_json(item))
     return out

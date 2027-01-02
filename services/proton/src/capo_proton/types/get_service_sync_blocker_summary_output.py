@@ -16,13 +16,13 @@ class GetServiceSyncBlockerSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetServiceSyncBlockerSummaryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetServiceSyncBlockerSummaryOutput:
     out: GetServiceSyncBlockerSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceSyncBlockerSummary") is not None:
         import capo_proton.types.service_sync_blocker_summary
 
         out["service_sync_blocker_summary"] = (
-            capo_proton.types.service_sync_blocker_summary.deserialize_aws_json_1_0(
+            capo_proton.types.service_sync_blocker_summary._deserialize_aws_json_1_0(
                 data["serviceSyncBlockerSummary"]
             )
         )

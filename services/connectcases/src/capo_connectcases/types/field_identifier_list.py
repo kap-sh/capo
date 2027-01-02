@@ -11,21 +11,21 @@ FieldIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldIdentifierList) -> list:
+def _serialize_json(value: FieldIdentifierList) -> list:
     import capo_connectcases.types.field_identifier
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.field_identifier.serialize_json(item))
+        out.append(capo_connectcases.types.field_identifier._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FieldIdentifierList:
+def _deserialize_json(data: list) -> FieldIdentifierList:
     import capo_connectcases.types.field_identifier
 
     out: FieldIdentifierList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.field_identifier.deserialize_json(item))
+        out.append(capo_connectcases.types.field_identifier._deserialize_json(item))
     return out

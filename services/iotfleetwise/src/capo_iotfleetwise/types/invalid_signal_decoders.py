@@ -11,7 +11,7 @@ InvalidSignalDecoders: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InvalidSignalDecoders:
+def _deserialize_aws_json_1_0(data: list) -> InvalidSignalDecoders:
     import capo_iotfleetwise.types.invalid_signal_decoder
 
     out: InvalidSignalDecoders = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InvalidSignalDecoders:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.invalid_signal_decoder.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.invalid_signal_decoder._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -13,14 +13,14 @@ ApprovedCapabilities: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApprovedCapabilities:
+def _deserialize_json(data: dict) -> ApprovedCapabilities:
     out: ApprovedCapabilities = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_cloudextensions.types.capability_definition
 
-        out[key] = capo_cloudextensions.types.capability_definition.deserialize_json(
+        out[key] = capo_cloudextensions.types.capability_definition._deserialize_json(
             value
         )
     return out

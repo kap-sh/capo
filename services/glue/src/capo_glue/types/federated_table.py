@@ -25,7 +25,7 @@ class FederatedTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FederatedTable) -> dict:
+def _serialize_aws_json_1_1(value: FederatedTable) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: FederatedTable) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FederatedTable:
+def _deserialize_aws_json_1_1(data: dict) -> FederatedTable:
     out: FederatedTable = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

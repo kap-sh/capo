@@ -14,6 +14,6 @@ class GetControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetControlRequest) -> dict:
+def _serialize_json(value: GetControlRequest) -> dict:
     out: dict = {}
     return out

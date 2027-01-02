@@ -22,7 +22,7 @@ class ExtractionJobFilterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionJobFilterInput) -> dict:
+def _serialize_json(value: ExtractionJobFilterInput) -> dict:
     out: dict = {}
     if "strategy_id" in value:
         out["strategyId"] = value["strategy_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: ExtractionJobFilterInput) -> dict:
         import capo_bedrock_agentcore.types.extraction_job_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.extraction_job_status.serialize_json(
+            capo_bedrock_agentcore.types.extraction_job_status._serialize_json(
                 value["status"]
             )
         )

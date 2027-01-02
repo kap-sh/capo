@@ -34,7 +34,7 @@ class RequestContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestContext) -> dict:
+def _serialize_json(value: RequestContext) -> dict:
     out: dict = {}
     if "non_aws_costs_note" in value:
         out["nonAwsCostsNote"] = value["non_aws_costs_note"]
@@ -46,7 +46,7 @@ def serialize_json(value: RequestContext) -> dict:
         import capo_appmonetization.types.usage_source_map
 
         out["usageSources"] = (
-            capo_appmonetization.types.usage_source_map.serialize_json(
+            capo_appmonetization.types.usage_source_map._serialize_json(
                 value["usage_sources"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: RequestContext) -> dict:
         import capo_appmonetization.types.customer_type_description_map
 
         out["customerTypeDescriptions"] = (
-            capo_appmonetization.types.customer_type_description_map.serialize_json(
+            capo_appmonetization.types.customer_type_description_map._serialize_json(
                 value["customer_type_descriptions"]
             )
         )

@@ -14,6 +14,6 @@ class DescribeAccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccessPolicyRequest) -> dict:
+def _serialize_json(value: DescribeAccessPolicyRequest) -> dict:
     out: dict = {}
     return out

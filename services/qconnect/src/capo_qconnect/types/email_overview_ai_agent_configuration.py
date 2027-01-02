@@ -19,7 +19,7 @@ class EmailOverviewAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailOverviewAIAgentConfiguration) -> dict:
+def _serialize_json(value: EmailOverviewAIAgentConfiguration) -> dict:
     out: dict = {}
     if "email_overview_ai_prompt_id" in value:
         out["emailOverviewAIPromptId"] = value["email_overview_ai_prompt_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: EmailOverviewAIAgentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailOverviewAIAgentConfiguration:
+def _deserialize_json(data: dict) -> EmailOverviewAIAgentConfiguration:
     out: EmailOverviewAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("emailOverviewAIPromptId") is not None:
         out["email_overview_ai_prompt_id"] = data["emailOverviewAIPromptId"]

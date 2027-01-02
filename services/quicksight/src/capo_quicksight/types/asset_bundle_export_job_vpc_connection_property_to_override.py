@@ -10,9 +10,9 @@ AssetBundleExportJobVPCConnectionPropertyToOverride: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobVPCConnectionPropertyToOverride) -> str:
+def _serialize_json(value: AssetBundleExportJobVPCConnectionPropertyToOverride) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssetBundleExportJobVPCConnectionPropertyToOverride:
+def _deserialize_json(data: str) -> AssetBundleExportJobVPCConnectionPropertyToOverride:
     return cast(AssetBundleExportJobVPCConnectionPropertyToOverride, data)

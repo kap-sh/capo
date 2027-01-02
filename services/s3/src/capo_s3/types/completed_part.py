@@ -53,7 +53,7 @@ class CompletedPart(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CompletedPart, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CompletedPart, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "e_tag" in value:
         SubElement(el, "ETag").text = str(value["e_tag"])

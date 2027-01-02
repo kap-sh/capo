@@ -9,12 +9,12 @@ SubModuleList: TypeAlias = list["capo_codecommit.types.sub_module.SubModule"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubModuleList:
+def _deserialize_aws_json_1_1(data: list) -> SubModuleList:
     import capo_codecommit.types.sub_module
 
     out: SubModuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecommit.types.sub_module.deserialize_aws_json_1_1(item))
+        out.append(capo_codecommit.types.sub_module._deserialize_aws_json_1_1(item))
     return out

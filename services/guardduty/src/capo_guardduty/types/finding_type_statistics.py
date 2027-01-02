@@ -20,14 +20,14 @@ class FindingTypeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingTypeStatistics:
+def _deserialize_json(data: dict) -> FindingTypeStatistics:
     out: FindingTypeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]
     if data.get("lastGeneratedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["last_generated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["last_generated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["lastGeneratedAt"]
         )
     if data.get("totalFindings") is not None:

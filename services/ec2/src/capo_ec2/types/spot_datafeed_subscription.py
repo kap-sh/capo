@@ -30,7 +30,7 @@ class SpotDatafeedSubscription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotDatafeedSubscription:
+def _deserialize_ec2_query(el: Element) -> SpotDatafeedSubscription:
     out: SpotDatafeedSubscription = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("bucket")
     if child_bucket is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> SpotDatafeedSubscription:
     if child_fault is not None:
         import capo_ec2.types.spot_instance_state_fault
 
-        out["fault"] = capo_ec2.types.spot_instance_state_fault.deserialize_ec2_query(
+        out["fault"] = capo_ec2.types.spot_instance_state_fault._deserialize_ec2_query(
             child_fault
         )
     child_owner_id = el.find("ownerId")
@@ -52,7 +52,9 @@ def deserialize_ec2_query(el: Element) -> SpotDatafeedSubscription:
     if child_state is not None:
         import capo_ec2.types.datafeed_subscription_state
 
-        out["state"] = capo_ec2.types.datafeed_subscription_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.datafeed_subscription_state._deserialize_ec2_query(
+                child_state
+            )
         )
     return out

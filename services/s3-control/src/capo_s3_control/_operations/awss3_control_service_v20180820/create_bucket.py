@@ -43,11 +43,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BucketAlreadyExists":
-            raise capo_s3_control.errors.bucket_already_exists.BucketAlreadyExists.from_xml(
+            raise capo_s3_control.errors.bucket_already_exists.BucketAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "BucketAlreadyOwnedByYou":
-            raise capo_s3_control.errors.bucket_already_owned_by_you.BucketAlreadyOwnedByYou.from_xml(
+            raise capo_s3_control.errors.bucket_already_owned_by_you.BucketAlreadyOwnedByYou._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_bucket_result.CreateBucketResult:
     out: capo_s3_control.types.create_bucket_result.CreateBucketResult = (
-        capo_s3_control.types.create_bucket_result.deserialize_xml(
+        capo_s3_control.types.create_bucket_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_bucket_result.CreateBucketResult:
     out: capo_s3_control.types.create_bucket_result.CreateBucketResult = (
-        capo_s3_control.types.create_bucket_result.deserialize_xml(
+        capo_s3_control.types.create_bucket_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -135,7 +135,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3_control.types.bucket_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3_control.types.bucket_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "grant_full_control" in input_:
@@ -156,7 +156,7 @@ def build_request(
         headers["x-amz-outpost-id"] = input_["outpost_id"]
     if "create_bucket_configuration" in input_:
         payload_root = Element("_")
-        capo_s3_control.types.create_bucket_configuration.serialize_xml(
+        capo_s3_control.types.create_bucket_configuration._serialize_xml(
             input_["create_bucket_configuration"],
             payload_root,
             "CreateBucketConfiguration",

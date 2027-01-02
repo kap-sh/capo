@@ -11,7 +11,7 @@ PublisherReportList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PublisherReportList:
+def _deserialize_aws_json_1_1(data: list) -> PublisherReportList:
     import capo_ecr_public.types.publisher_report
 
     out: PublisherReportList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PublisherReportList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.publisher_report.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.publisher_report._deserialize_aws_json_1_1(item)
         )
     return out

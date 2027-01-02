@@ -11,20 +11,20 @@ CertificatePolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificatePolicyList) -> list:
+def _serialize_aws_json_1_1(value: CertificatePolicyList) -> list:
     import capo_acm_pca.types.policy_information
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.policy_information.serialize_aws_json_1_1(item))
+        out.append(capo_acm_pca.types.policy_information._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificatePolicyList) -> list:
+def _serialize_cbor(value: CertificatePolicyList) -> list:
     import capo_acm_pca.types.policy_information
 
     out: list = []
     for item in value:
-        out.append(capo_acm_pca.types.policy_information.serialize_cbor(item))
+        out.append(capo_acm_pca.types.policy_information._serialize_cbor(item))
     return out

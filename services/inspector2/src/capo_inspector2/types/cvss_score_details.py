@@ -27,7 +27,7 @@ class CvssScoreDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CvssScoreDetails:
+def _deserialize_json(data: dict) -> CvssScoreDetails:
     out: CvssScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("scoreSource") is not None:
         out["score_source"] = data["scoreSource"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CvssScoreDetails:
         import capo_inspector2.types.cvss_score_adjustment_list
 
         out["adjustments"] = (
-            capo_inspector2.types.cvss_score_adjustment_list.deserialize_json(
+            capo_inspector2.types.cvss_score_adjustment_list._deserialize_json(
                 data["adjustments"]
             )
         )

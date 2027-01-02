@@ -8,6 +8,6 @@ class UpdateImageGenerationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateImageGenerationConfigurationOutput:
+def _deserialize_json(data: dict) -> UpdateImageGenerationConfigurationOutput:
     out: UpdateImageGenerationConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

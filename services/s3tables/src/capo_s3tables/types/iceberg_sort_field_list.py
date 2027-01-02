@@ -11,10 +11,10 @@ IcebergSortFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSortFieldList) -> list:
+def _serialize_json(value: IcebergSortFieldList) -> list:
     import capo_s3tables.types.iceberg_sort_field
 
     out: list = []
     for item in value:
-        out.append(capo_s3tables.types.iceberg_sort_field.serialize_json(item))
+        out.append(capo_s3tables.types.iceberg_sort_field._serialize_json(item))
     return out

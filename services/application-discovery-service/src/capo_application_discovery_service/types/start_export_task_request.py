@@ -35,13 +35,13 @@ class StartExportTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
     out: dict = {}
     if "export_data_format" in value:
         import capo_application_discovery_service.types.export_data_formats
 
         out["exportDataFormat"] = (
-            capo_application_discovery_service.types.export_data_formats.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_data_formats._serialize_aws_json_1_1(
                 value["export_data_format"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
         import capo_application_discovery_service.types.export_filters
 
         out["filters"] = (
-            capo_application_discovery_service.types.export_filters.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
         import capo_application_discovery_service.types.time_stamp
 
         out["startTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
         import capo_application_discovery_service.types.time_stamp
 
         out["endTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: StartExportTaskRequest) -> dict:
         import capo_application_discovery_service.types.export_preferences
 
         out["preferences"] = (
-            capo_application_discovery_service.types.export_preferences.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_preferences._serialize_aws_json_1_1(
                 value["preferences"]
             )
         )

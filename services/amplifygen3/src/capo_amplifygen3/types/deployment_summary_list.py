@@ -11,12 +11,12 @@ DeploymentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentSummaryList:
+def _deserialize_json(data: list) -> DeploymentSummaryList:
     import capo_amplifygen3.types.deployment_summary
 
     out: DeploymentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.deployment_summary.deserialize_json(item))
+        out.append(capo_amplifygen3.types.deployment_summary._deserialize_json(item))
     return out

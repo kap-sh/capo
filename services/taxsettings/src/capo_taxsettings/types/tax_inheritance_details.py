@@ -19,7 +19,7 @@ class TaxInheritanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaxInheritanceDetails:
+def _deserialize_json(data: dict) -> TaxInheritanceDetails:
     out: TaxInheritanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("parentEntityId") is not None:
         out["parent_entity_id"] = data["parentEntityId"]

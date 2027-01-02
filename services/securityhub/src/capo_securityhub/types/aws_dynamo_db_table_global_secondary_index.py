@@ -42,7 +42,7 @@ class AwsDynamoDbTableGlobalSecondaryIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndex) -> dict:
+def _serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndex) -> dict:
     out: dict = {}
     if "backfilling" in value:
         out["Backfilling"] = value["backfilling"]
@@ -60,7 +60,7 @@ def serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["KeySchema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._serialize_json(
                 value["key_schema"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_projection
 
         out["Projection"] = (
-            capo_securityhub.types.aws_dynamo_db_table_projection.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_projection._serialize_json(
                 value["projection"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_json(value: AwsDynamoDbTableGlobalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput
 
         out["ProvisionedThroughput"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput._serialize_json(
                 value["provisioned_throughput"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableGlobalSecondaryIndex:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableGlobalSecondaryIndex:
     out: AwsDynamoDbTableGlobalSecondaryIndex = {}  # type: ignore[typeddict-item]
     if data.get("Backfilling") is not None:
         out["backfilling"] = data["Backfilling"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableGlobalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["key_schema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._deserialize_json(
                 data["KeySchema"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableGlobalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_projection
 
         out["projection"] = (
-            capo_securityhub.types.aws_dynamo_db_table_projection.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_projection._deserialize_json(
                 data["Projection"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableGlobalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput._deserialize_json(
                 data["ProvisionedThroughput"]
             )
         )

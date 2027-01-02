@@ -52,7 +52,7 @@ class CreateRedshiftIdcApplicationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateRedshiftIdcApplicationMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -78,7 +78,7 @@ def serialize_query(
     if "authorized_token_issuer_list" in value:
         import capo_redshift.types.authorized_token_issuer_list
 
-        capo_redshift.types.authorized_token_issuer_list.serialize_query(
+        capo_redshift.types.authorized_token_issuer_list._serialize_query(
             value["authorized_token_issuer_list"],
             pairs,
             f"{key_prefix}AuthorizedTokenIssuerList",
@@ -86,24 +86,24 @@ def serialize_query(
     if "service_integrations" in value:
         import capo_redshift.types.service_integration_list
 
-        capo_redshift.types.service_integration_list.serialize_query(
+        capo_redshift.types.service_integration_list._serialize_query(
             value["service_integrations"], pairs, f"{key_prefix}ServiceIntegrations"
         )
     if "application_type" in value:
         import capo_redshift.types.application_type
 
-        capo_redshift.types.application_type.serialize_query(
+        capo_redshift.types.application_type._serialize_query(
             value["application_type"], pairs, f"{key_prefix}ApplicationType"
         )
     if "tags" in value:
         import capo_redshift.types.tag_list
 
-        capo_redshift.types.tag_list.serialize_query(
+        capo_redshift.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "sso_tag_keys" in value:
         import capo_redshift.types.tag_key_list
 
-        capo_redshift.types.tag_key_list.serialize_query(
+        capo_redshift.types.tag_key_list._serialize_query(
             value["sso_tag_keys"], pairs, f"{key_prefix}SsoTagKeys"
         )

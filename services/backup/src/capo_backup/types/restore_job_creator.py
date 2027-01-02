@@ -14,7 +14,7 @@ class RestoreJobCreator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreJobCreator:
+def _deserialize_json(data: dict) -> RestoreJobCreator:
     out: RestoreJobCreator = {}  # type: ignore[typeddict-item]
     if data.get("RestoreTestingPlanArn") is not None:
         out["restore_testing_plan_arn"] = data["RestoreTestingPlanArn"]

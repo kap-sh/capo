@@ -17,12 +17,12 @@ class ListLexBotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLexBotsResponse:
+def _deserialize_json(data: dict) -> ListLexBotsResponse:
     out: ListLexBotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LexBots") is not None:
         import capo_connect.types.lex_bots_list
 
-        out["lex_bots"] = capo_connect.types.lex_bots_list.deserialize_json(
+        out["lex_bots"] = capo_connect.types.lex_bots_list._deserialize_json(
             data["LexBots"]
         )
     if data.get("NextToken") is not None:

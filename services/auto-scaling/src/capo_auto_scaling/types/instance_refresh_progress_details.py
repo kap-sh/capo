@@ -23,14 +23,14 @@ class InstanceRefreshProgressDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceRefreshProgressDetails:
+def _deserialize_query(el: Element) -> InstanceRefreshProgressDetails:
     out: InstanceRefreshProgressDetails = {}  # type: ignore[typeddict-item]
     child_live_pool_progress = el.find("LivePoolProgress")
     if child_live_pool_progress is not None:
         import capo_auto_scaling.types.instance_refresh_live_pool_progress
 
         out["live_pool_progress"] = (
-            capo_auto_scaling.types.instance_refresh_live_pool_progress.deserialize_query(
+            capo_auto_scaling.types.instance_refresh_live_pool_progress._deserialize_query(
                 child_live_pool_progress
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> InstanceRefreshProgressDetails:
         import capo_auto_scaling.types.instance_refresh_warm_pool_progress
 
         out["warm_pool_progress"] = (
-            capo_auto_scaling.types.instance_refresh_warm_pool_progress.deserialize_query(
+            capo_auto_scaling.types.instance_refresh_warm_pool_progress._deserialize_query(
                 child_warm_pool_progress
             )
         )

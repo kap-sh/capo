@@ -21,13 +21,13 @@ class AdminListUserAuthEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminListUserAuthEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminListUserAuthEventsResponse:
     out: AdminListUserAuthEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthEvents") is not None:
         import capo_cognito_identity_provider.types.auth_events_type
 
         out["auth_events"] = (
-            capo_cognito_identity_provider.types.auth_events_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.auth_events_type._deserialize_aws_json_1_1(
                 data["AuthEvents"]
             )
         )

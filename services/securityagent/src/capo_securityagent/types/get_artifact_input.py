@@ -17,7 +17,7 @@ class GetArtifactInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetArtifactInput) -> dict:
+def _serialize_json(value: GetArtifactInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["artifactId"] = value["artifact_id"]

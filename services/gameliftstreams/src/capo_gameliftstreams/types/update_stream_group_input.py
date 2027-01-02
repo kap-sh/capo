@@ -26,13 +26,13 @@ class UpdateStreamGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStreamGroupInput) -> dict:
+def _serialize_json(value: UpdateStreamGroupInput) -> dict:
     out: dict = {}
     if "location_configurations" in value:
         import capo_gameliftstreams.types.location_configurations
 
         out["LocationConfigurations"] = (
-            capo_gameliftstreams.types.location_configurations.serialize_json(
+            capo_gameliftstreams.types.location_configurations._serialize_json(
                 value["location_configurations"]
             )
         )

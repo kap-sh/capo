@@ -29,11 +29,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.describe_ac_ls_response.DescribeACLsResponse:
     out: capo_memorydb.types.describe_ac_ls_response.DescribeACLsResponse = (
-        capo_memorydb.types.describe_ac_ls_response.deserialize_cbor(
+        capo_memorydb.types.describe_ac_ls_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.describe_ac_ls_response.DescribeACLsResponse:
     out: capo_memorydb.types.describe_ac_ls_response.DescribeACLsResponse = (
-        capo_memorydb.types.describe_ac_ls_response.deserialize_cbor(
+        capo_memorydb.types.describe_ac_ls_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -108,7 +108,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.describe_ac_ls_request.serialize_cbor(input_)
+        capo_memorydb.types.describe_ac_ls_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

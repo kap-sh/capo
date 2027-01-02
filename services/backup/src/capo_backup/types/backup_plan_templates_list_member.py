@@ -16,7 +16,7 @@ class BackupPlanTemplatesListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupPlanTemplatesListMember:
+def _deserialize_json(data: dict) -> BackupPlanTemplatesListMember:
     out: BackupPlanTemplatesListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanTemplateId") is not None:
         out["backup_plan_template_id"] = data["BackupPlanTemplateId"]

@@ -9,5 +9,5 @@ ReadSetIdList: TypeAlias = list["capo_omics.types.read_set_id.ReadSetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadSetIdList) -> list:
+def _serialize_json(value: ReadSetIdList) -> list:
     return list(value)

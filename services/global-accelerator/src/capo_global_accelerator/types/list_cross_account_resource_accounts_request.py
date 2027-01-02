@@ -8,6 +8,6 @@ class ListCrossAccountResourceAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCrossAccountResourceAccountsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCrossAccountResourceAccountsRequest) -> dict:
     out: dict = {}
     return out

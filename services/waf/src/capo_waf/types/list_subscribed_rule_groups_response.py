@@ -19,7 +19,7 @@ class ListSubscribedRuleGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSubscribedRuleGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSubscribedRuleGroupsResponse:
     out: ListSubscribedRuleGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListSubscribedRuleGroupsResponse:
         import capo_waf.types.subscribed_rule_group_summaries
 
         out["rule_groups"] = (
-            capo_waf.types.subscribed_rule_group_summaries.deserialize_aws_json_1_1(
+            capo_waf.types.subscribed_rule_group_summaries._deserialize_aws_json_1_1(
                 data["RuleGroups"]
             )
         )

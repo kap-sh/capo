@@ -29,18 +29,18 @@ class ReferenceLine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLine) -> dict:
+def _serialize_json(value: ReferenceLine) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_quicksight.types.widget_status
 
-        out["Status"] = capo_quicksight.types.widget_status.serialize_json(
+        out["Status"] = capo_quicksight.types.widget_status._serialize_json(
             value["status"]
         )
     import capo_quicksight.types.reference_line_data_configuration
 
     out["DataConfiguration"] = (
-        capo_quicksight.types.reference_line_data_configuration.serialize_json(
+        capo_quicksight.types.reference_line_data_configuration._serialize_json(
             value["data_configuration"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_json(value: ReferenceLine) -> dict:
         import capo_quicksight.types.reference_line_style_configuration
 
         out["StyleConfiguration"] = (
-            capo_quicksight.types.reference_line_style_configuration.serialize_json(
+            capo_quicksight.types.reference_line_style_configuration._serialize_json(
                 value["style_configuration"]
             )
         )
@@ -56,26 +56,26 @@ def serialize_json(value: ReferenceLine) -> dict:
         import capo_quicksight.types.reference_line_label_configuration
 
         out["LabelConfiguration"] = (
-            capo_quicksight.types.reference_line_label_configuration.serialize_json(
+            capo_quicksight.types.reference_line_label_configuration._serialize_json(
                 value["label_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLine:
+def _deserialize_json(data: dict) -> ReferenceLine:
     out: ReferenceLine = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_quicksight.types.widget_status
 
-        out["status"] = capo_quicksight.types.widget_status.deserialize_json(
+        out["status"] = capo_quicksight.types.widget_status._deserialize_json(
             data["Status"]
         )
     if data.get("DataConfiguration") is not None:
         import capo_quicksight.types.reference_line_data_configuration
 
         out["data_configuration"] = (
-            capo_quicksight.types.reference_line_data_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_data_configuration._deserialize_json(
                 data["DataConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ReferenceLine:
         import capo_quicksight.types.reference_line_style_configuration
 
         out["style_configuration"] = (
-            capo_quicksight.types.reference_line_style_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_style_configuration._deserialize_json(
                 data["StyleConfiguration"]
             )
         )
@@ -93,20 +93,20 @@ def deserialize_json(data: dict) -> ReferenceLine:
         import capo_quicksight.types.reference_line_label_configuration
 
         out["label_configuration"] = (
-            capo_quicksight.types.reference_line_label_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_label_configuration._deserialize_json(
                 data["LabelConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReferenceLine) -> dict[str, Any]:
+def _redact_sensitive(value: ReferenceLine) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_configuration" in value:
         import capo_quicksight.types.reference_line_data_configuration
 
         out["data_configuration"] = (
-            capo_quicksight.types.reference_line_data_configuration.redact_sensitive(
+            capo_quicksight.types.reference_line_data_configuration._redact_sensitive(
                 value["data_configuration"]
             )
         )
@@ -114,7 +114,7 @@ def redact_sensitive(value: ReferenceLine) -> dict[str, Any]:
         import capo_quicksight.types.reference_line_label_configuration
 
         out["label_configuration"] = (
-            capo_quicksight.types.reference_line_label_configuration.redact_sensitive(
+            capo_quicksight.types.reference_line_label_configuration._redact_sensitive(
                 value["label_configuration"]
             )
         )

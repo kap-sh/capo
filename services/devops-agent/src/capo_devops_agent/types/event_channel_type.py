@@ -7,5 +7,5 @@ EventChannelType: TypeAlias = Literal["webhook",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventChannelType) -> str:
+def _serialize_json(value: EventChannelType) -> str:
     return value

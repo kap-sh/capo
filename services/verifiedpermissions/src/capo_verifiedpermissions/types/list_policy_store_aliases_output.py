@@ -19,7 +19,7 @@ class ListPolicyStoreAliasesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPolicyStoreAliasesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListPolicyStoreAliasesOutput:
     out: ListPolicyStoreAliasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListPolicyStoreAliasesOutput:
         import capo_verifiedpermissions.types.policy_store_alias_list
 
         out["policy_store_aliases"] = (
-            capo_verifiedpermissions.types.policy_store_alias_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_store_alias_list._deserialize_aws_json_1_0(
                 data["policyStoreAliases"]
             )
         )

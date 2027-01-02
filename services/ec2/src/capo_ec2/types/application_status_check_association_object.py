@@ -28,7 +28,7 @@ class ApplicationStatusCheckAssociationObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationObject:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationObject:
     out: ApplicationStatusCheckAssociationObject = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")
     if child_application_status_check_id is not None:
@@ -40,7 +40,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationObjec
         import capo_ec2.types.association_type_enum
 
         out["association_type"] = (
-            capo_ec2.types.association_type_enum.deserialize_ec2_query(
+            capo_ec2.types.association_type_enum._deserialize_ec2_query(
                 child_association_type
             )
         )

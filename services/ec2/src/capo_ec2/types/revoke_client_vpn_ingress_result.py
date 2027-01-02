@@ -18,14 +18,14 @@ class RevokeClientVpnIngressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RevokeClientVpnIngressResult:
+def _deserialize_ec2_query(el: Element) -> RevokeClientVpnIngressResult:
     out: RevokeClientVpnIngressResult = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.client_vpn_authorization_rule_status
 
         out["status"] = (
-            capo_ec2.types.client_vpn_authorization_rule_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authorization_rule_status._deserialize_ec2_query(
                 child_status
             )
         )

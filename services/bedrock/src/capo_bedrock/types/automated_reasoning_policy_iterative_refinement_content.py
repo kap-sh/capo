@@ -19,12 +19,12 @@ class AutomatedReasoningPolicyIterativeRefinementContent(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyIterativeRefinementContent) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyIterativeRefinementContent) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list
 
     out["documents"] = (
-        capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list._serialize_json(
             value["documents"]
         )
     )
@@ -33,7 +33,7 @@ def serialize_json(value: AutomatedReasoningPolicyIterativeRefinementContent) ->
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyIterativeRefinementContent,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list
 
         out["documents"] = (
-            capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list._redact_sensitive(
                 value["documents"]
             )
         )

@@ -16,13 +16,13 @@ class RegisterIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterIdentityProviderResponse:
+def _deserialize_json(data: dict) -> RegisterIdentityProviderResponse:
     out: RegisterIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderSummary") is not None:
         import capo_license_manager_user_subscriptions.types.identity_provider_summary
 
         out["identity_provider_summary"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider_summary.deserialize_json(
+            capo_license_manager_user_subscriptions.types.identity_provider_summary._deserialize_json(
                 data["IdentityProviderSummary"]
             )
         )

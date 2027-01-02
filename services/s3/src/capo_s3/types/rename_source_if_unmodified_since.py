@@ -10,7 +10,7 @@ RenameSourceIfUnmodifiedSince: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: RenameSourceIfUnmodifiedSince) -> str:
+def _to_xml_text(value: RenameSourceIfUnmodifiedSince) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -19,7 +19,7 @@ def to_xml_text(value: RenameSourceIfUnmodifiedSince) -> str:
     return _fmt_http(value, usegmt=True)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: RenameSourceIfUnmodifiedSince, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)

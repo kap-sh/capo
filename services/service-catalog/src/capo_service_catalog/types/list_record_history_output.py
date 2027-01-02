@@ -19,13 +19,13 @@ class ListRecordHistoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRecordHistoryOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListRecordHistoryOutput:
     out: ListRecordHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordDetails") is not None:
         import capo_service_catalog.types.record_details
 
         out["record_details"] = (
-            capo_service_catalog.types.record_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_details._deserialize_aws_json_1_1(
                 data["RecordDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListRecordHistoryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRecordHistoryOutput:
+def _deserialize_cbor(data: dict) -> ListRecordHistoryOutput:
     out: ListRecordHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordDetails") is not None:
         import capo_service_catalog.types.record_details
 
         out["record_details"] = (
-            capo_service_catalog.types.record_details.deserialize_cbor(
+            capo_service_catalog.types.record_details._deserialize_cbor(
                 data["RecordDetails"]
             )
         )

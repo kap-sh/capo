@@ -27,7 +27,7 @@ class TranslationName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TranslationName:
+def _deserialize_json(data: dict) -> TranslationName:
     out: TranslationName = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TranslationName:
     if data.get("Type") is not None:
         import capo_geo_places.types.translation_name_type
 
-        out["type"] = capo_geo_places.types.translation_name_type.deserialize_json(
+        out["type"] = capo_geo_places.types.translation_name_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> TranslationName:
     return out
 
 
-def redact_sensitive(value: TranslationName) -> dict[str, Any]:
+def _redact_sensitive(value: TranslationName) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

@@ -13,9 +13,9 @@ ThreatSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatSeverity) -> str:
+def _serialize_json(value: ThreatSeverity) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThreatSeverity:
+def _deserialize_json(data: str) -> ThreatSeverity:
     return cast(ThreatSeverity, data)

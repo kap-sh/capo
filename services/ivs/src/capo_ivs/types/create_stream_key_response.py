@@ -14,23 +14,23 @@ class CreateStreamKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStreamKeyResponse:
+def _deserialize_json(data: dict) -> CreateStreamKeyResponse:
     out: CreateStreamKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamKey") is not None:
         import capo_ivs.types.stream_key
 
-        out["stream_key"] = capo_ivs.types.stream_key.deserialize_json(
+        out["stream_key"] = capo_ivs.types.stream_key._deserialize_json(
             data["streamKey"]
         )
     return out
 
 
-def redact_sensitive(value: CreateStreamKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStreamKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_key" in value:
         import capo_ivs.types.stream_key
 
-        out["stream_key"] = capo_ivs.types.stream_key.redact_sensitive(
+        out["stream_key"] = capo_ivs.types.stream_key._redact_sensitive(
             value["stream_key"]
         )
     return out

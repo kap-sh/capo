@@ -14,12 +14,12 @@ class TaxConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaxConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TaxConfiguration) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.tax_estimation
 
     out["taxEstimation"] = (
-        capo_marketplace_agreement.types.tax_estimation.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.tax_estimation._serialize_aws_json_1_0(
             value.get("tax_estimation", "DISABLED")
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_0(value: TaxConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaxConfiguration) -> dict:
+def _serialize_cbor(value: TaxConfiguration) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.tax_estimation
 
     out["taxEstimation"] = (
-        capo_marketplace_agreement.types.tax_estimation.serialize_cbor(
+        capo_marketplace_agreement.types.tax_estimation._serialize_cbor(
             value.get("tax_estimation", "DISABLED")
         )
     )

@@ -14,7 +14,7 @@ class CreateRotationOverrideResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateRotationOverrideResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateRotationOverrideResult:
     out: CreateRotationOverrideResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationOverrideId") is not None:
         out["rotation_override_id"] = data["RotationOverrideId"]

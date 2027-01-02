@@ -22,20 +22,20 @@ class SetUserPoolSessionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUserPoolSessionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetUserPoolSessionConfigurationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.user_session_tracking_type
 
     out["UserSessionTracking"] = (
-        capo_cognito_identity_provider.types.user_session_tracking_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.user_session_tracking_type._serialize_aws_json_1_1(
             value["user_session_tracking"]
         )
     )
     import capo_cognito_identity_provider.types.user_pool_token_session_config_type
 
     out["TokenSession"] = (
-        capo_cognito_identity_provider.types.user_pool_token_session_config_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.user_pool_token_session_config_type._serialize_aws_json_1_1(
             value["token_session"]
         )
     )

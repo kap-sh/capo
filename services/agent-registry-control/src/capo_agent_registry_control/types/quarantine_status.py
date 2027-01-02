@@ -11,5 +11,5 @@ QuarantineStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QuarantineStatus:
+def _deserialize_json(data: str) -> QuarantineStatus:
     return cast(QuarantineStatus, data)

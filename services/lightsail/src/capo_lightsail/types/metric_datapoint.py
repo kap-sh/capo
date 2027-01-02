@@ -28,7 +28,7 @@ class MetricDatapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricDatapoint:
+def _deserialize_aws_json_1_1(data: dict) -> MetricDatapoint:
     out: MetricDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("average") is not None:
         out["average"] = float(data["average"])
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> MetricDatapoint:
     if data.get("timestamp") is not None:
         import capo_lightsail.types.timestamp
 
-        out["timestamp"] = capo_lightsail.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_lightsail.types.timestamp._deserialize_aws_json_1_1(
             data["timestamp"]
         )
     if data.get("unit") is not None:
         import capo_lightsail.types.metric_unit
 
-        out["unit"] = capo_lightsail.types.metric_unit.deserialize_aws_json_1_1(
+        out["unit"] = capo_lightsail.types.metric_unit._deserialize_aws_json_1_1(
             data["unit"]
         )
     return out

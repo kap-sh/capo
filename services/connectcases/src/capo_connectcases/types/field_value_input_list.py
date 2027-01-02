@@ -11,10 +11,10 @@ FieldValueInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValueInputList) -> list:
+def _serialize_json(value: FieldValueInputList) -> list:
     import capo_connectcases.types.field_value_input
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.field_value_input.serialize_json(item))
+        out.append(capo_connectcases.types.field_value_input._serialize_json(item))
     return out

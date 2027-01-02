@@ -19,43 +19,43 @@ class HoursOfOperationOverrideConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationOverrideConfig) -> dict:
+def _serialize_json(value: HoursOfOperationOverrideConfig) -> dict:
     out: dict = {}
     if "day" in value:
         import capo_connect.types.override_days
 
-        out["Day"] = capo_connect.types.override_days.serialize_json(value["day"])
+        out["Day"] = capo_connect.types.override_days._serialize_json(value["day"])
     if "start_time" in value:
         import capo_connect.types.override_time_slice
 
-        out["StartTime"] = capo_connect.types.override_time_slice.serialize_json(
+        out["StartTime"] = capo_connect.types.override_time_slice._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_connect.types.override_time_slice
 
-        out["EndTime"] = capo_connect.types.override_time_slice.serialize_json(
+        out["EndTime"] = capo_connect.types.override_time_slice._serialize_json(
             value["end_time"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HoursOfOperationOverrideConfig:
+def _deserialize_json(data: dict) -> HoursOfOperationOverrideConfig:
     out: HoursOfOperationOverrideConfig = {}  # type: ignore[typeddict-item]
     if data.get("Day") is not None:
         import capo_connect.types.override_days
 
-        out["day"] = capo_connect.types.override_days.deserialize_json(data["Day"])
+        out["day"] = capo_connect.types.override_days._deserialize_json(data["Day"])
     if data.get("StartTime") is not None:
         import capo_connect.types.override_time_slice
 
-        out["start_time"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["start_time"] = capo_connect.types.override_time_slice._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_connect.types.override_time_slice
 
-        out["end_time"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["end_time"] = capo_connect.types.override_time_slice._deserialize_json(
             data["EndTime"]
         )
     return out

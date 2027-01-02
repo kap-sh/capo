@@ -44,11 +44,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BucketAlreadyExists":
-            raise capo_s3.errors.bucket_already_exists.BucketAlreadyExists.from_xml(
+            raise capo_s3.errors.bucket_already_exists.BucketAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "BucketAlreadyOwnedByYou":
-            raise capo_s3.errors.bucket_already_owned_by_you.BucketAlreadyOwnedByYou.from_xml(
+            raise capo_s3.errors.bucket_already_owned_by_you.BucketAlreadyOwnedByYou._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -146,7 +146,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3.types.bucket_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3.types.bucket_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "grant_full_control" in input_:
@@ -164,16 +164,16 @@ def build_request(
             "true" if input_["object_lock_enabled_for_bucket"] else "false"
         )
     if "object_ownership" in input_:
-        headers["x-amz-object-ownership"] = capo_s3.types.object_ownership.to_xml_text(
+        headers["x-amz-object-ownership"] = capo_s3.types.object_ownership._to_xml_text(
             input_["object_ownership"]
         )
     if "bucket_namespace" in input_:
-        headers["x-amz-bucket-namespace"] = capo_s3.types.bucket_namespace.to_xml_text(
+        headers["x-amz-bucket-namespace"] = capo_s3.types.bucket_namespace._to_xml_text(
             input_["bucket_namespace"]
         )
     if "create_bucket_configuration" in input_:
         payload_root = Element("_")
-        capo_s3.types.create_bucket_configuration.serialize_xml(
+        capo_s3.types.create_bucket_configuration._serialize_xml(
             input_["create_bucket_configuration"],
             payload_root,
             "CreateBucketConfiguration",

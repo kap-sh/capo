@@ -19,16 +19,16 @@ class Page(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Page:
+def _deserialize_json(data: dict) -> Page:
     out: Page = {}  # type: ignore[typeddict-item]
     if data.get("lineRange") is not None:
         import capo_macie2.types.range
 
-        out["line_range"] = capo_macie2.types.range.deserialize_json(data["lineRange"])
+        out["line_range"] = capo_macie2.types.range._deserialize_json(data["lineRange"])
     if data.get("offsetRange") is not None:
         import capo_macie2.types.range
 
-        out["offset_range"] = capo_macie2.types.range.deserialize_json(
+        out["offset_range"] = capo_macie2.types.range._deserialize_json(
             data["offsetRange"]
         )
     if data.get("pageNumber") is not None:

@@ -35,7 +35,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Recommendation:
+def _deserialize_aws_json_1_1(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:
         out["database_id"] = data["DatabaseId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommendation:
         import capo_database_migration_service.types.recommendation_settings
 
         out["settings"] = (
-            capo_database_migration_service.types.recommendation_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.recommendation_settings._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recommendation:
         import capo_database_migration_service.types.recommendation_data
 
         out["data"] = (
-            capo_database_migration_service.types.recommendation_data.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.recommendation_data._deserialize_aws_json_1_1(
                 data["Data"]
             )
         )

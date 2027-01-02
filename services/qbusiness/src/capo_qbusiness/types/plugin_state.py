@@ -9,9 +9,9 @@ PluginState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginState) -> str:
+def _serialize_json(value: PluginState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PluginState:
+def _deserialize_json(data: str) -> PluginState:
     return cast(PluginState, data)

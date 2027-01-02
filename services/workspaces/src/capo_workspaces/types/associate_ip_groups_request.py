@@ -17,24 +17,24 @@ class AssociateIpGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateIpGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateIpGroupsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.ip_group_id_list
 
-    out["GroupIds"] = capo_workspaces.types.ip_group_id_list.serialize_aws_json_1_1(
+    out["GroupIds"] = capo_workspaces.types.ip_group_id_list._serialize_aws_json_1_1(
         value["group_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateIpGroupsRequest) -> dict:
+def _serialize_cbor(value: AssociateIpGroupsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.ip_group_id_list
 
-    out["GroupIds"] = capo_workspaces.types.ip_group_id_list.serialize_cbor(
+    out["GroupIds"] = capo_workspaces.types.ip_group_id_list._serialize_cbor(
         value["group_ids"]
     )
     return out

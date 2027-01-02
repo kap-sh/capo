@@ -10,9 +10,9 @@ ClientCompatibilityV4: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCompatibilityV4) -> str:
+def _serialize_json(value: ClientCompatibilityV4) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientCompatibilityV4:
+def _deserialize_json(data: str) -> ClientCompatibilityV4:
     return cast(ClientCompatibilityV4, data)

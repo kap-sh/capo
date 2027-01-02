@@ -19,19 +19,21 @@ class BillingModeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingModeSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillingModeSummary:
     out: BillingModeSummary = {}  # type: ignore[typeddict-item]
     if data.get("BillingMode") is not None:
         import capo_dynamodb.types.billing_mode
 
-        out["billing_mode"] = capo_dynamodb.types.billing_mode.deserialize_aws_json_1_0(
-            data["BillingMode"]
+        out["billing_mode"] = (
+            capo_dynamodb.types.billing_mode._deserialize_aws_json_1_0(
+                data["BillingMode"]
+            )
         )
     if data.get("LastUpdateToPayPerRequestDateTime") is not None:
         import capo_dynamodb.types.date
 
         out["last_update_to_pay_per_request_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["LastUpdateToPayPerRequestDateTime"]
             )
         )

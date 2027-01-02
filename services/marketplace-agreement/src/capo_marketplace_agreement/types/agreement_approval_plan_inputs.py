@@ -11,13 +11,13 @@ AgreementApprovalPlanInputs: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalPlanInputs) -> list:
+def _serialize_aws_json_1_0(value: AgreementApprovalPlanInputs) -> list:
     import capo_marketplace_agreement.types.agreement_approval_plan_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan_input.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_plan_input._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,24 +25,24 @@ def serialize_aws_json_1_0(value: AgreementApprovalPlanInputs) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalPlanInputs) -> list:
+def _serialize_cbor(value: AgreementApprovalPlanInputs) -> list:
     import capo_marketplace_agreement.types.agreement_approval_plan_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan_input.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_plan_input._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgreementApprovalPlanInputs) -> list[Any]:
+def _redact_sensitive(value: AgreementApprovalPlanInputs) -> list[Any]:
     import capo_marketplace_agreement.types.agreement_approval_plan_input
 
     return [
-        capo_marketplace_agreement.types.agreement_approval_plan_input.redact_sensitive(
+        capo_marketplace_agreement.types.agreement_approval_plan_input._redact_sensitive(
             item
         )
         for item in value

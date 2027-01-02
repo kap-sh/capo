@@ -11,20 +11,20 @@ HierarchicalChunkingLevelConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchicalChunkingLevelConfigurations) -> list:
+def _serialize_json(value: HierarchicalChunkingLevelConfigurations) -> list:
     import capo_qconnect.types.hierarchical_chunking_level_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.hierarchical_chunking_level_configuration.serialize_json(
+            capo_qconnect.types.hierarchical_chunking_level_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> HierarchicalChunkingLevelConfigurations:
+def _deserialize_json(data: list) -> HierarchicalChunkingLevelConfigurations:
     import capo_qconnect.types.hierarchical_chunking_level_configuration
 
     out: HierarchicalChunkingLevelConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> HierarchicalChunkingLevelConfigurations:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.hierarchical_chunking_level_configuration.deserialize_json(
+            capo_qconnect.types.hierarchical_chunking_level_configuration._deserialize_json(
                 item
             )
         )

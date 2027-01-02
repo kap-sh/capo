@@ -40,7 +40,7 @@ LinkedAccount: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedAccount) -> dict:
+def _serialize_json(value: LinkedAccount) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LinkedAccount: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: LinkedAccount) -> dict:
         import capo_bedrock_agentcore.types.linked_account_email
 
         return {
-            "email": capo_bedrock_agentcore.types.linked_account_email.serialize_json(
+            "email": capo_bedrock_agentcore.types.linked_account_email._serialize_json(
                 value["email"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: LinkedAccount) -> dict:
         import capo_bedrock_agentcore.types.linked_account_sms
 
         return {
-            "sms": capo_bedrock_agentcore.types.linked_account_sms.serialize_json(
+            "sms": capo_bedrock_agentcore.types.linked_account_sms._serialize_json(
                 value["sms"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: LinkedAccount) -> dict:
         import capo_bedrock_agentcore.types.linked_account_developer_jwt
 
         return {
-            "developerJwt": capo_bedrock_agentcore.types.linked_account_developer_jwt.serialize_json(
+            "developerJwt": capo_bedrock_agentcore.types.linked_account_developer_jwt._serialize_json(
                 value["developerJwt"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: LinkedAccount) -> dict:
         import capo_bedrock_agentcore.types.linked_account_o_auth2
 
         return {
-            "oAuth2": capo_bedrock_agentcore.types.linked_account_o_auth2.serialize_json(
+            "oAuth2": capo_bedrock_agentcore.types.linked_account_o_auth2._serialize_json(
                 value["oAuth2"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: LinkedAccount) -> dict:
         raise SerializationError("LinkedAccount: no variant present")
 
 
-def deserialize_json(data: dict) -> LinkedAccount:
+def _deserialize_json(data: dict) -> LinkedAccount:
     if data.get("email") is not None:
         import capo_bedrock_agentcore.types.linked_account_email
 
         return {
-            "email": capo_bedrock_agentcore.types.linked_account_email.deserialize_json(
+            "email": capo_bedrock_agentcore.types.linked_account_email._deserialize_json(
                 data["email"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> LinkedAccount:
         import capo_bedrock_agentcore.types.linked_account_sms
 
         return {
-            "sms": capo_bedrock_agentcore.types.linked_account_sms.deserialize_json(
+            "sms": capo_bedrock_agentcore.types.linked_account_sms._deserialize_json(
                 data["sms"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> LinkedAccount:
         import capo_bedrock_agentcore.types.linked_account_developer_jwt
 
         return {
-            "developerJwt": capo_bedrock_agentcore.types.linked_account_developer_jwt.deserialize_json(
+            "developerJwt": capo_bedrock_agentcore.types.linked_account_developer_jwt._deserialize_json(
                 data["developerJwt"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> LinkedAccount:
         import capo_bedrock_agentcore.types.linked_account_o_auth2
 
         return {
-            "oAuth2": capo_bedrock_agentcore.types.linked_account_o_auth2.deserialize_json(
+            "oAuth2": capo_bedrock_agentcore.types.linked_account_o_auth2._deserialize_json(
                 data["oAuth2"]
             )
         }

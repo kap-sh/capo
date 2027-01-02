@@ -8,6 +8,6 @@ class PutPortalProductSharingPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutPortalProductSharingPolicyResponse:
+def _deserialize_json(data: dict) -> PutPortalProductSharingPolicyResponse:
     out: PutPortalProductSharingPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

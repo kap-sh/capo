@@ -19,7 +19,7 @@ class ModelPackageValidationSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageValidationSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ModelPackageValidationSpecification) -> dict:
     out: dict = {}
     if "validation_role" in value:
         out["ValidationRole"] = value["validation_role"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ModelPackageValidationSpecification) -> dict:
         import capo_sagemaker.types.model_package_validation_profiles
 
         out["ValidationProfiles"] = (
-            capo_sagemaker.types.model_package_validation_profiles.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_validation_profiles._serialize_aws_json_1_1(
                 value["validation_profiles"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageValidationSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageValidationSpecification:
     out: ModelPackageValidationSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ValidationRole") is not None:
         out["validation_role"] = data["ValidationRole"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageValidationSpecification:
         import capo_sagemaker.types.model_package_validation_profiles
 
         out["validation_profiles"] = (
-            capo_sagemaker.types.model_package_validation_profiles.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_validation_profiles._deserialize_aws_json_1_1(
                 data["ValidationProfiles"]
             )
         )

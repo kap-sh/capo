@@ -23,7 +23,7 @@ class IpamCidrConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: IpamCidrConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: IpamCidrConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Cidr").text = str(value["cidr"])
     SubElement(el, "IpamPoolArn").text = str(value["ipam_pool_arn"])
@@ -32,12 +32,12 @@ def serialize_xml(value: IpamCidrConfig, parent: Element, tag: str) -> None:
     if "status" in value:
         import capo_cloudfront.types.ipam_cidr_status
 
-        capo_cloudfront.types.ipam_cidr_status.serialize_xml(
+        capo_cloudfront.types.ipam_cidr_status._serialize_xml(
             value["status"], el, "Status"
         )
 
 
-def deserialize_xml(el: Element) -> IpamCidrConfig:
+def _deserialize_xml(el: Element) -> IpamCidrConfig:
     out: IpamCidrConfig = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("Cidr")
     if child_cidr is not None:
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> IpamCidrConfig:
     if child_status is not None:
         import capo_cloudfront.types.ipam_cidr_status
 
-        out["status"] = capo_cloudfront.types.ipam_cidr_status.deserialize_xml(
+        out["status"] = capo_cloudfront.types.ipam_cidr_status._deserialize_xml(
             child_status
         )
     return out

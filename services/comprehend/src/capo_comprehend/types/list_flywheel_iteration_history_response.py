@@ -19,13 +19,13 @@ class ListFlywheelIterationHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFlywheelIterationHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFlywheelIterationHistoryResponse:
     out: ListFlywheelIterationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelIterationPropertiesList") is not None:
         import capo_comprehend.types.flywheel_iteration_properties_list
 
         out["flywheel_iteration_properties_list"] = (
-            capo_comprehend.types.flywheel_iteration_properties_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_iteration_properties_list._deserialize_aws_json_1_1(
                 data["FlywheelIterationPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListFlywheelIterationHistoryResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListFlywheelIterationHistoryResponse:
+def _deserialize_cbor(data: dict) -> ListFlywheelIterationHistoryResponse:
     out: ListFlywheelIterationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelIterationPropertiesList") is not None:
         import capo_comprehend.types.flywheel_iteration_properties_list
 
         out["flywheel_iteration_properties_list"] = (
-            capo_comprehend.types.flywheel_iteration_properties_list.deserialize_cbor(
+            capo_comprehend.types.flywheel_iteration_properties_list._deserialize_cbor(
                 data["FlywheelIterationPropertiesList"]
             )
         )

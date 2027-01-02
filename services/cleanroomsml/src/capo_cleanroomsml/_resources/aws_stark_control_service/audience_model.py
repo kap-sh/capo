@@ -95,7 +95,7 @@ class AudienceModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAudienceModel")
         )
         input_: capo_cleanroomsml.types.create_audience_model_request.CreateAudienceModelRequest = {
@@ -154,7 +154,7 @@ class AudienceModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAudienceModel")
         )
         input_: capo_cleanroomsml.types.get_audience_model_request.GetAudienceModelRequest = {
@@ -201,7 +201,7 @@ class AudienceModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAudienceModel")
         )
         input_: capo_cleanroomsml.types.delete_audience_model_request.DeleteAudienceModelRequest = {
@@ -250,7 +250,7 @@ class AudienceModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceModels")
         )
         input_: capo_cleanroomsml.types.list_audience_models_request.ListAudienceModelsRequest = {}
@@ -322,7 +322,7 @@ class AsyncAudienceModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAudienceModel")
         )
         input_: capo_cleanroomsml.types.create_audience_model_request.CreateAudienceModelRequest = {
@@ -382,7 +382,7 @@ class AsyncAudienceModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAudienceModel")
         )
         input_: capo_cleanroomsml.types.get_audience_model_request.GetAudienceModelRequest = {
@@ -430,7 +430,7 @@ class AsyncAudienceModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAudienceModel")
         )
         input_: capo_cleanroomsml.types.delete_audience_model_request.DeleteAudienceModelRequest = {
@@ -480,7 +480,7 @@ class AsyncAudienceModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceModels")
         )
         input_: capo_cleanroomsml.types.list_audience_models_request.ListAudienceModelsRequest = {}

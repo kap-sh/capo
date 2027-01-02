@@ -11,19 +11,19 @@ GpuDeviceInfoList: TypeAlias = list["capo_ec2.types.gpu_device_info.GpuDeviceInf
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GpuDeviceInfoList:
+def _deserialize_ec2_query(el: Element) -> GpuDeviceInfoList:
     import capo_ec2.types.gpu_device_info
 
     out: GpuDeviceInfoList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.gpu_device_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.gpu_device_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> GpuDeviceInfoList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> GpuDeviceInfoList:
     import capo_ec2.types.gpu_device_info
 
     out: GpuDeviceInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.gpu_device_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.gpu_device_info._deserialize_ec2_query(child))
     return out

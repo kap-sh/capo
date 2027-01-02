@@ -11,18 +11,18 @@ ContainerPortRangeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerPortRangeList) -> list:
+def _serialize_aws_json_1_1(value: ContainerPortRangeList) -> list:
     import capo_gamelift.types.container_port_range
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.container_port_range.serialize_aws_json_1_1(item)
+            capo_gamelift.types.container_port_range._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ContainerPortRangeList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerPortRangeList:
     import capo_gamelift.types.container_port_range
 
     out: ContainerPortRangeList = []
@@ -30,36 +30,36 @@ def deserialize_aws_json_1_1(data: list) -> ContainerPortRangeList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_port_range.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.container_port_range._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerPortRangeList) -> list:
+def _serialize_cbor(value: ContainerPortRangeList) -> list:
     import capo_gamelift.types.container_port_range
 
     out: list = []
     for item in value:
-        out.append(capo_gamelift.types.container_port_range.serialize_cbor(item))
+        out.append(capo_gamelift.types.container_port_range._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ContainerPortRangeList:
+def _deserialize_cbor(data: list) -> ContainerPortRangeList:
     import capo_gamelift.types.container_port_range
 
     out: ContainerPortRangeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.container_port_range.deserialize_cbor(item))
+        out.append(capo_gamelift.types.container_port_range._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ContainerPortRangeList) -> list[Any]:
+def _redact_sensitive(value: ContainerPortRangeList) -> list[Any]:
     import capo_gamelift.types.container_port_range
 
     return [
-        capo_gamelift.types.container_port_range.redact_sensitive(item)
+        capo_gamelift.types.container_port_range._redact_sensitive(item)
         for item in value
     ]

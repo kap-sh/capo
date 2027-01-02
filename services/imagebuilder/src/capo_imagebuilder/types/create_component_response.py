@@ -27,7 +27,7 @@ class CreateComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateComponentResponse:
+def _deserialize_json(data: dict) -> CreateComponentResponse:
     out: CreateComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> CreateComponentResponse:
         import capo_imagebuilder.types.latest_version_references
 
         out["latest_version_references"] = (
-            capo_imagebuilder.types.latest_version_references.deserialize_json(
+            capo_imagebuilder.types.latest_version_references._deserialize_json(
                 data["latestVersionReferences"]
             )
         )

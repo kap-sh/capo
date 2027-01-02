@@ -62,7 +62,7 @@ class MatterCapabilityReportCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReportCluster) -> dict:
+def _serialize_json(value: MatterCapabilityReportCluster) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["revision"] = value["revision"]
@@ -76,7 +76,7 @@ def serialize_json(value: MatterCapabilityReportCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_attributes
 
         out["attributes"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_attributes.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: MatterCapabilityReportCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_commands
 
         out["commands"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_commands.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_commands._serialize_json(
                 value["commands"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: MatterCapabilityReportCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_events
 
         out["events"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_events.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_events._serialize_json(
                 value["events"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: MatterCapabilityReportCluster) -> dict:
         import capo_iot_managed_integrations.types.matter_capability_report_generated_commands
 
         out["generatedCommands"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_generated_commands.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_generated_commands._serialize_json(
                 value["generated_commands"]
             )
         )

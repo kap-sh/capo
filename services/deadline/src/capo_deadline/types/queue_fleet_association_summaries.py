@@ -11,7 +11,7 @@ QueueFleetAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueueFleetAssociationSummaries:
+def _deserialize_json(data: list) -> QueueFleetAssociationSummaries:
     import capo_deadline.types.queue_fleet_association_summary
 
     out: QueueFleetAssociationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> QueueFleetAssociationSummaries:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.queue_fleet_association_summary.deserialize_json(item)
+            capo_deadline.types.queue_fleet_association_summary._deserialize_json(item)
         )
     return out

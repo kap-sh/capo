@@ -19,13 +19,13 @@ class BatchListObjectPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchListObjectPoliciesResponse:
+def _deserialize_json(data: dict) -> BatchListObjectPoliciesResponse:
     out: BatchListObjectPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedPolicyIds") is not None:
         import capo_clouddirectory.types.object_identifier_list
 
         out["attached_policy_ids"] = (
-            capo_clouddirectory.types.object_identifier_list.deserialize_json(
+            capo_clouddirectory.types.object_identifier_list._deserialize_json(
                 data["AttachedPolicyIds"]
             )
         )

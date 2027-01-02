@@ -46,7 +46,7 @@ class CarrierLookupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CarrierLookupResult:
+def _deserialize_aws_json_1_0(data: dict) -> CarrierLookupResult:
     out: CarrierLookupResult = {}  # type: ignore[typeddict-item]
     if data.get("E164PhoneNumber") is not None:
         out["e164_phone_number"] = data["E164PhoneNumber"]

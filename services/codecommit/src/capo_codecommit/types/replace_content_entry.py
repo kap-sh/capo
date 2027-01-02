@@ -23,27 +23,27 @@ class ReplaceContentEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplaceContentEntry) -> dict:
+def _serialize_aws_json_1_1(value: ReplaceContentEntry) -> dict:
     out: dict = {}
     out["filePath"] = value["file_path"]
     import capo_codecommit.types.replacement_type_enum
 
     out["replacementType"] = (
-        capo_codecommit.types.replacement_type_enum.serialize_aws_json_1_1(
+        capo_codecommit.types.replacement_type_enum._serialize_aws_json_1_1(
             value["replacement_type"]
         )
     )
     if "content" in value:
         import capo_codecommit.types.file_content
 
-        out["content"] = capo_codecommit.types.file_content.serialize_aws_json_1_1(
+        out["content"] = capo_codecommit.types.file_content._serialize_aws_json_1_1(
             value["content"]
         )
     if "file_mode" in value:
         import capo_codecommit.types.file_mode_type_enum
 
         out["fileMode"] = (
-            capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.file_mode_type_enum._serialize_aws_json_1_1(
                 value["file_mode"]
             )
         )

@@ -42,7 +42,7 @@ class TdscdmaObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TdscdmaObj) -> dict:
+def _serialize_json(value: TdscdmaObj) -> dict:
     out: dict = {}
     out["Mcc"] = value["mcc"]
     out["Mnc"] = value["mnc"]
@@ -52,8 +52,10 @@ def serialize_json(value: TdscdmaObj) -> dict:
     if "tdscdma_local_id" in value:
         import capo_iot_wireless.types.tdscdma_local_id
 
-        out["TdscdmaLocalId"] = capo_iot_wireless.types.tdscdma_local_id.serialize_json(
-            value["tdscdma_local_id"]
+        out["TdscdmaLocalId"] = (
+            capo_iot_wireless.types.tdscdma_local_id._serialize_json(
+                value["tdscdma_local_id"]
+            )
         )
     if "tdscdma_timing_advance" in value:
         out["TdscdmaTimingAdvance"] = value["tdscdma_timing_advance"]
@@ -64,7 +66,7 @@ def serialize_json(value: TdscdmaObj) -> dict:
     if "tdscdma_nmr" in value:
         import capo_iot_wireless.types.tdscdma_nmr_list
 
-        out["TdscdmaNmr"] = capo_iot_wireless.types.tdscdma_nmr_list.serialize_json(
+        out["TdscdmaNmr"] = capo_iot_wireless.types.tdscdma_nmr_list._serialize_json(
             value["tdscdma_nmr"]
         )
     return out

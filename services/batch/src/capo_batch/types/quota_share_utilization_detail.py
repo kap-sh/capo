@@ -16,13 +16,13 @@ class QuotaShareUtilizationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuotaShareUtilizationDetail:
+def _deserialize_json(data: dict) -> QuotaShareUtilizationDetail:
     out: QuotaShareUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("topCapacityUtilization") is not None:
         import capo_batch.types.quota_share_capacity_utilization_list
 
         out["top_capacity_utilization"] = (
-            capo_batch.types.quota_share_capacity_utilization_list.deserialize_json(
+            capo_batch.types.quota_share_capacity_utilization_list._deserialize_json(
                 data["topCapacityUtilization"]
             )
         )

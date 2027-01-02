@@ -20,7 +20,7 @@ class AssociatePhoneNumberContactFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePhoneNumberContactFlowRequest) -> dict:
+def _serialize_json(value: AssociatePhoneNumberContactFlowRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactFlowId"] = value["contact_flow_id"]

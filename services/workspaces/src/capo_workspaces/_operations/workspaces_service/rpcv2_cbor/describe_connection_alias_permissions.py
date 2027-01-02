@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValuesException":
-            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException.from_cbor(
+            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException.from_cbor(
+            raise capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult:
-    out: capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult = capo_workspaces.types.describe_connection_alias_permissions_result.deserialize_cbor(
+    out: capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult = capo_workspaces.types.describe_connection_alias_permissions_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult:
-    out: capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult = capo_workspaces.types.describe_connection_alias_permissions_result.deserialize_cbor(
+    out: capo_workspaces.types.describe_connection_alias_permissions_result.DescribeConnectionAliasPermissionsResult = capo_workspaces.types.describe_connection_alias_permissions_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_workspaces.types.describe_connection_alias_permissions_request.serialize_cbor(
+        capo_workspaces.types.describe_connection_alias_permissions_request._serialize_cbor(
             input_
         )
     )

@@ -11,20 +11,20 @@ EvaluationFormItemEnablementSourceValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementSourceValueList) -> list:
+def _serialize_json(value: EvaluationFormItemEnablementSourceValueList) -> list:
     import capo_connect.types.evaluation_form_item_enablement_source_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_form_item_enablement_source_value.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source_value._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormItemEnablementSourceValueList:
+def _deserialize_json(data: list) -> EvaluationFormItemEnablementSourceValueList:
     import capo_connect.types.evaluation_form_item_enablement_source_value
 
     out: EvaluationFormItemEnablementSourceValueList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluationFormItemEnablementSourceValueList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_form_item_enablement_source_value.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_source_value._deserialize_json(
                 item
             )
         )

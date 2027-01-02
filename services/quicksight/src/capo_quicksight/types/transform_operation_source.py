@@ -21,21 +21,21 @@ class TransformOperationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformOperationSource) -> dict:
+def _serialize_json(value: TransformOperationSource) -> dict:
     out: dict = {}
     out["TransformOperationId"] = value["transform_operation_id"]
     if "column_id_mappings" in value:
         import capo_quicksight.types.data_set_column_id_mapping_list
 
         out["ColumnIdMappings"] = (
-            capo_quicksight.types.data_set_column_id_mapping_list.serialize_json(
+            capo_quicksight.types.data_set_column_id_mapping_list._serialize_json(
                 value["column_id_mappings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TransformOperationSource:
+def _deserialize_json(data: dict) -> TransformOperationSource:
     out: TransformOperationSource = {}  # type: ignore[typeddict-item]
     if data.get("TransformOperationId") is not None:
         out["transform_operation_id"] = data["TransformOperationId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> TransformOperationSource:
         import capo_quicksight.types.data_set_column_id_mapping_list
 
         out["column_id_mappings"] = (
-            capo_quicksight.types.data_set_column_id_mapping_list.deserialize_json(
+            capo_quicksight.types.data_set_column_id_mapping_list._deserialize_json(
                 data["ColumnIdMappings"]
             )
         )

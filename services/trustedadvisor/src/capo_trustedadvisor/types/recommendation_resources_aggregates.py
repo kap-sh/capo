@@ -15,7 +15,7 @@ class RecommendationResourcesAggregates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationResourcesAggregates:
+def _deserialize_json(data: dict) -> RecommendationResourcesAggregates:
     out: RecommendationResourcesAggregates = {}  # type: ignore[typeddict-item]
     if data.get("okCount") is not None:
         out["ok_count"] = data["okCount"]

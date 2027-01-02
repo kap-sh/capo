@@ -14,19 +14,19 @@ OriginRequestPolicyHeaderBehavior: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: OriginRequestPolicyHeaderBehavior) -> str:
+def _to_xml_text(value: OriginRequestPolicyHeaderBehavior) -> str:
     return value
 
 
-def from_xml_text(text: str) -> OriginRequestPolicyHeaderBehavior:
+def _from_xml_text(text: str) -> OriginRequestPolicyHeaderBehavior:
     return cast(OriginRequestPolicyHeaderBehavior, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: OriginRequestPolicyHeaderBehavior, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> OriginRequestPolicyHeaderBehavior:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> OriginRequestPolicyHeaderBehavior:
+    return _from_xml_text(el.text or "")

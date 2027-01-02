@@ -21,7 +21,7 @@ class DBClusterEndpointMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterEndpointMessage:
+def _deserialize_query(el: Element) -> DBClusterEndpointMessage:
     out: DBClusterEndpointMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DBClusterEndpointMessage:
         import capo_rds.types.db_cluster_endpoint_list
 
         out["db_cluster_endpoints"] = (
-            capo_rds.types.db_cluster_endpoint_list.deserialize_query(
+            capo_rds.types.db_cluster_endpoint_list._deserialize_query(
                 child_db_cluster_endpoints
             )
         )

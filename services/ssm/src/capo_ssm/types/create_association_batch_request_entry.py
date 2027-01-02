@@ -86,7 +86,7 @@ class CreateAssociationBatchRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "instance_id" in value:
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
     if "parameters" in value:
         import capo_ssm.types.parameters
 
-        out["Parameters"] = capo_ssm.types.parameters.serialize_aws_json_1_1(
+        out["Parameters"] = capo_ssm.types.parameters._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "automation_target_parameter_name" in value:
@@ -104,14 +104,16 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     if "schedule_expression" in value:
         out["ScheduleExpression"] = value["schedule_expression"]
     if "output_location" in value:
         import capo_ssm.types.instance_association_output_location
 
         out["OutputLocation"] = (
-            capo_ssm.types.instance_association_output_location.serialize_aws_json_1_1(
+            capo_ssm.types.instance_association_output_location._serialize_aws_json_1_1(
                 value["output_location"]
             )
         )
@@ -125,7 +127,7 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
         import capo_ssm.types.association_compliance_severity
 
         out["ComplianceSeverity"] = (
-            capo_ssm.types.association_compliance_severity.serialize_aws_json_1_1(
+            capo_ssm.types.association_compliance_severity._serialize_aws_json_1_1(
                 value["compliance_severity"]
             )
         )
@@ -133,7 +135,7 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
         import capo_ssm.types.association_sync_compliance
 
         out["SyncCompliance"] = (
-            capo_ssm.types.association_sync_compliance.serialize_aws_json_1_1(
+            capo_ssm.types.association_sync_compliance._serialize_aws_json_1_1(
                 value["sync_compliance"]
             )
         )
@@ -142,15 +144,17 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
         import capo_ssm.types.calendar_name_or_arn_list
 
         out["CalendarNames"] = (
-            capo_ssm.types.calendar_name_or_arn_list.serialize_aws_json_1_1(
+            capo_ssm.types.calendar_name_or_arn_list._serialize_aws_json_1_1(
                 value["calendar_names"]
             )
         )
     if "target_locations" in value:
         import capo_ssm.types.target_locations
 
-        out["TargetLocations"] = capo_ssm.types.target_locations.serialize_aws_json_1_1(
-            value["target_locations"]
+        out["TargetLocations"] = (
+            capo_ssm.types.target_locations._serialize_aws_json_1_1(
+                value["target_locations"]
+            )
         )
     if "schedule_offset" in value:
         out["ScheduleOffset"] = value["schedule_offset"]
@@ -159,21 +163,21 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntry) -> dict:
     if "target_maps" in value:
         import capo_ssm.types.target_maps
 
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
+        out["TargetMaps"] = capo_ssm.types.target_maps._serialize_aws_json_1_1(
             value["target_maps"]
         )
     if "alarm_configuration" in value:
         import capo_ssm.types.alarm_configuration
 
         out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
     out: CreateAssociationBatchRequestEntry = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -184,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameters
 
-        out["parameters"] = capo_ssm.types.parameters.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameters._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("AutomationTargetParameterName") is not None:
@@ -194,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("ScheduleExpression") is not None:
@@ -203,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
         import capo_ssm.types.instance_association_output_location
 
         out["output_location"] = (
-            capo_ssm.types.instance_association_output_location.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_output_location._deserialize_aws_json_1_1(
                 data["OutputLocation"]
             )
         )
@@ -217,7 +221,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
         import capo_ssm.types.association_compliance_severity
 
         out["compliance_severity"] = (
-            capo_ssm.types.association_compliance_severity.deserialize_aws_json_1_1(
+            capo_ssm.types.association_compliance_severity._deserialize_aws_json_1_1(
                 data["ComplianceSeverity"]
             )
         )
@@ -225,7 +229,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
         import capo_ssm.types.association_sync_compliance
 
         out["sync_compliance"] = (
-            capo_ssm.types.association_sync_compliance.deserialize_aws_json_1_1(
+            capo_ssm.types.association_sync_compliance._deserialize_aws_json_1_1(
                 data["SyncCompliance"]
             )
         )
@@ -237,7 +241,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
         import capo_ssm.types.calendar_name_or_arn_list
 
         out["calendar_names"] = (
-            capo_ssm.types.calendar_name_or_arn_list.deserialize_aws_json_1_1(
+            capo_ssm.types.calendar_name_or_arn_list._deserialize_aws_json_1_1(
                 data["CalendarNames"]
             )
         )
@@ -245,7 +249,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
         import capo_ssm.types.target_locations
 
         out["target_locations"] = (
-            capo_ssm.types.target_locations.deserialize_aws_json_1_1(
+            capo_ssm.types.target_locations._deserialize_aws_json_1_1(
                 data["TargetLocations"]
             )
         )
@@ -256,21 +260,21 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchRequestEntry:
     if data.get("TargetMaps") is not None:
         import capo_ssm.types.target_maps
 
-        out["target_maps"] = capo_ssm.types.target_maps.deserialize_aws_json_1_1(
+        out["target_maps"] = capo_ssm.types.target_maps._deserialize_aws_json_1_1(
             data["TargetMaps"]
         )
     if data.get("AlarmConfiguration") is not None:
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAssociationBatchRequestEntry) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssociationBatchRequestEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

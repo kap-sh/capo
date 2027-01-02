@@ -20,12 +20,12 @@ class RoadSnapNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoadSnapNotice:
+def _deserialize_json(data: dict) -> RoadSnapNotice:
     out: RoadSnapNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_geo_routes.types.road_snap_notice_code
 
-        out["code"] = capo_geo_routes.types.road_snap_notice_code.deserialize_json(
+        out["code"] = capo_geo_routes.types.road_snap_notice_code._deserialize_json(
             data["Code"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RoadSnapNotice:
         import capo_geo_routes.types.road_snap_trace_point_index_list
 
         out["trace_point_indexes"] = (
-            capo_geo_routes.types.road_snap_trace_point_index_list.deserialize_json(
+            capo_geo_routes.types.road_snap_trace_point_index_list._deserialize_json(
                 data["TracePointIndexes"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RoadSnapNotice:
     return out
 
 
-def redact_sensitive(value: RoadSnapNotice) -> dict[str, Any]:
+def _redact_sensitive(value: RoadSnapNotice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

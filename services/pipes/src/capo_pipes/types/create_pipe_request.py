@@ -62,7 +62,7 @@ class CreatePipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipeRequest) -> dict:
+def _serialize_json(value: CreatePipeRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -73,7 +73,7 @@ def serialize_json(value: CreatePipeRequest) -> dict:
         import capo_pipes.types.pipe_source_parameters
 
         out["SourceParameters"] = (
-            capo_pipes.types.pipe_source_parameters.serialize_json(
+            capo_pipes.types.pipe_source_parameters._serialize_json(
                 value["source_parameters"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CreatePipeRequest) -> dict:
         import capo_pipes.types.pipe_enrichment_parameters
 
         out["EnrichmentParameters"] = (
-            capo_pipes.types.pipe_enrichment_parameters.serialize_json(
+            capo_pipes.types.pipe_enrichment_parameters._serialize_json(
                 value["enrichment_parameters"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: CreatePipeRequest) -> dict:
         import capo_pipes.types.pipe_target_parameters
 
         out["TargetParameters"] = (
-            capo_pipes.types.pipe_target_parameters.serialize_json(
+            capo_pipes.types.pipe_target_parameters._serialize_json(
                 value["target_parameters"]
             )
         )
@@ -100,12 +100,12 @@ def serialize_json(value: CreatePipeRequest) -> dict:
     if "tags" in value:
         import capo_pipes.types.tag_map
 
-        out["Tags"] = capo_pipes.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_pipes.types.tag_map._serialize_json(value["tags"])
     if "log_configuration" in value:
         import capo_pipes.types.pipe_log_configuration_parameters
 
         out["LogConfiguration"] = (
-            capo_pipes.types.pipe_log_configuration_parameters.serialize_json(
+            capo_pipes.types.pipe_log_configuration_parameters._serialize_json(
                 value["log_configuration"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: CreatePipeRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePipeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePipeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -122,7 +122,7 @@ def redact_sensitive(value: CreatePipeRequest) -> dict[str, Any]:
         import capo_pipes.types.pipe_source_parameters
 
         out["source_parameters"] = (
-            capo_pipes.types.pipe_source_parameters.redact_sensitive(
+            capo_pipes.types.pipe_source_parameters._redact_sensitive(
                 value["source_parameters"]
             )
         )
@@ -130,7 +130,7 @@ def redact_sensitive(value: CreatePipeRequest) -> dict[str, Any]:
         import capo_pipes.types.pipe_enrichment_parameters
 
         out["enrichment_parameters"] = (
-            capo_pipes.types.pipe_enrichment_parameters.redact_sensitive(
+            capo_pipes.types.pipe_enrichment_parameters._redact_sensitive(
                 value["enrichment_parameters"]
             )
         )
@@ -138,12 +138,12 @@ def redact_sensitive(value: CreatePipeRequest) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_parameters
 
         out["target_parameters"] = (
-            capo_pipes.types.pipe_target_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_parameters._redact_sensitive(
                 value["target_parameters"]
             )
         )
     if "tags" in value:
         import capo_pipes.types.tag_map
 
-        out["tags"] = capo_pipes.types.tag_map.redact_sensitive(value["tags"])
+        out["tags"] = capo_pipes.types.tag_map._redact_sensitive(value["tags"])
     return out

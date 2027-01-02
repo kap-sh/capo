@@ -33,12 +33,12 @@ class DataTableValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValue) -> dict:
+def _serialize_json(value: DataTableValue) -> dict:
     out: dict = {}
     if "primary_values" in value:
         import capo_connect.types.primary_values_set
 
-        out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
+        out["PrimaryValues"] = capo_connect.types.primary_values_set._serialize_json(
             value["primary_values"]
         )
     out["AttributeName"] = value["attribute_name"]
@@ -46,13 +46,13 @@ def serialize_json(value: DataTableValue) -> dict:
     if "lock_version" in value:
         import capo_connect.types.data_table_lock_version
 
-        out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
+        out["LockVersion"] = capo_connect.types.data_table_lock_version._serialize_json(
             value["lock_version"]
         )
     if "last_modified_time" in value:
         import capo_connect.types.timestamp
 
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
+        out["LastModifiedTime"] = capo_connect.types.timestamp._serialize_json(
             value["last_modified_time"]
         )
     if "last_modified_region" in value:

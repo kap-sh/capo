@@ -22,13 +22,13 @@ class MedicalScribePostStreamActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribePostStreamActionSettings) -> dict:
+def _serialize_json(value: MedicalScribePostStreamActionSettings) -> dict:
     out: dict = {}
     out["outputS3Uri"] = value["output_s3_uri"]
     import capo_connecthealth.types.clinical_note_generation_settings
 
     out["clinicalNoteGenerationSettings"] = (
-        capo_connecthealth.types.clinical_note_generation_settings.serialize_json(
+        capo_connecthealth.types.clinical_note_generation_settings._serialize_json(
             value["clinical_note_generation_settings"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_json(value: MedicalScribePostStreamActionSettings) -> dict:
         import capo_connecthealth.types.medical_code_generation_settings
 
         out["medicalCodeGenerationSettings"] = (
-            capo_connecthealth.types.medical_code_generation_settings.serialize_json(
+            capo_connecthealth.types.medical_code_generation_settings._serialize_json(
                 value["medical_code_generation_settings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MedicalScribePostStreamActionSettings) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribePostStreamActionSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "clinical_note_generation_settings" in value:
         import capo_connecthealth.types.clinical_note_generation_settings
 
         out["clinical_note_generation_settings"] = (
-            capo_connecthealth.types.clinical_note_generation_settings.redact_sensitive(
+            capo_connecthealth.types.clinical_note_generation_settings._redact_sensitive(
                 value["clinical_note_generation_settings"]
             )
         )

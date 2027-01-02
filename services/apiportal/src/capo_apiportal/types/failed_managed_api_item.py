@@ -18,7 +18,7 @@ class FailedManagedApiItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedManagedApiItem:
+def _deserialize_json(data: dict) -> FailedManagedApiItem:
     out: FailedManagedApiItem = {}  # type: ignore[typeddict-item]
     if data.get("managedApiId") is not None:
         out["managed_api_id"] = data["managedApiId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> FailedManagedApiItem:
         import capo_apiportal.types.failed_item_error_code
 
         out["error_code"] = (
-            capo_apiportal.types.failed_item_error_code.deserialize_json(
+            capo_apiportal.types.failed_item_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

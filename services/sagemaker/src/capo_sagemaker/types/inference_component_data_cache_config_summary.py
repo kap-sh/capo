@@ -14,7 +14,7 @@ class InferenceComponentDataCacheConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentDataCacheConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentDataCacheConfigSummary:
     out: InferenceComponentDataCacheConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("EnableCaching") is not None:
         out["enable_caching"] = data["EnableCaching"]

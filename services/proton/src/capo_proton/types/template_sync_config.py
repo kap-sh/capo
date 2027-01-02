@@ -29,7 +29,7 @@ class TemplateSyncConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TemplateSyncConfig:
+def _deserialize_aws_json_1_0(data: dict) -> TemplateSyncConfig:
     out: TemplateSyncConfig = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         out["template_name"] = data["templateName"]

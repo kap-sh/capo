@@ -12,5 +12,5 @@ TrainingPlanStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> TrainingPlanStatus:
+def _deserialize_aws_json_1_1(data: str) -> TrainingPlanStatus:
     return cast(TrainingPlanStatus, data)

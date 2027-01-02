@@ -17,6 +17,6 @@ class GetQAppSessionMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQAppSessionMetadataInput) -> dict:
+def _serialize_json(value: GetQAppSessionMetadataInput) -> dict:
     out: dict = {}
     return out

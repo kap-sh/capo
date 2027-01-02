@@ -30,7 +30,7 @@ class CreateEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEndpointRequest) -> dict:
+def _serialize_json(value: CreateEndpointRequest) -> dict:
     out: dict = {}
     out["OutpostId"] = value["outpost_id"]
     out["SubnetId"] = value["subnet_id"]
@@ -38,7 +38,7 @@ def serialize_json(value: CreateEndpointRequest) -> dict:
     if "access_type" in value:
         import capo_s3outposts.types.endpoint_access_type
 
-        out["AccessType"] = capo_s3outposts.types.endpoint_access_type.serialize_json(
+        out["AccessType"] = capo_s3outposts.types.endpoint_access_type._serialize_json(
             value["access_type"]
         )
     if "customer_owned_ipv4_pool" in value:

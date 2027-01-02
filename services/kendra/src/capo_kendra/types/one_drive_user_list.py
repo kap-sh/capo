@@ -9,9 +9,9 @@ OneDriveUserList: TypeAlias = list["capo_kendra.types.one_drive_user.OneDriveUse
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OneDriveUserList) -> list:
+def _serialize_aws_json_1_1(value: OneDriveUserList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> OneDriveUserList:
+def _deserialize_aws_json_1_1(data: list) -> OneDriveUserList:
     return [item for item in data if item is not None]

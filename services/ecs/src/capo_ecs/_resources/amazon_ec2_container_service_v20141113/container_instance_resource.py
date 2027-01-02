@@ -90,7 +90,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAttributes")
         )
         input_: capo_ecs.types.delete_attributes_request.DeleteAttributesRequest = {
@@ -153,7 +153,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContainerInstances")
         )
         input_: capo_ecs.types.describe_container_instances_request.DescribeContainerInstancesRequest = {
@@ -233,7 +233,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_ecs.types.list_tasks_request.ListTasksRequest = {}
@@ -310,7 +310,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAttributes")
         )
         input_: capo_ecs.types.put_attributes_request.PutAttributesRequest = {
@@ -381,7 +381,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterContainerInstance")
         )
         input_: capo_ecs.types.register_container_instance_request.RegisterContainerInstanceRequest = {}
@@ -459,7 +459,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContainerAgent")
         )
         input_: capo_ecs.types.update_container_agent_request.UpdateContainerAgentRequest = {
@@ -520,7 +520,7 @@ class ContainerInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContainerInstancesState")
         )
         input_: capo_ecs.types.update_container_instances_state_request.UpdateContainerInstancesStateRequest = {
@@ -587,7 +587,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAttributes")
         )
         input_: capo_ecs.types.delete_attributes_request.DeleteAttributesRequest = {
@@ -651,7 +651,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeContainerInstances")
         )
         input_: capo_ecs.types.describe_container_instances_request.DescribeContainerInstancesRequest = {
@@ -734,7 +734,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_ecs.types.list_tasks_request.ListTasksRequest = {}
@@ -812,7 +812,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAttributes")
         )
         input_: capo_ecs.types.put_attributes_request.PutAttributesRequest = {
@@ -884,7 +884,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterContainerInstance")
         )
         input_: capo_ecs.types.register_container_instance_request.RegisterContainerInstanceRequest = {}
@@ -963,7 +963,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContainerAgent")
         )
         input_: capo_ecs.types.update_container_agent_request.UpdateContainerAgentRequest = {
@@ -1025,7 +1025,7 @@ class AsyncContainerInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateContainerInstancesState")
         )
         input_: capo_ecs.types.update_container_instances_state_request.UpdateContainerInstancesStateRequest = {

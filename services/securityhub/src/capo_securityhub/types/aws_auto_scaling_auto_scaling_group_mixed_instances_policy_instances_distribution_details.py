@@ -35,7 +35,7 @@ class AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails,
 ) -> dict:
     out: dict = {}
@@ -56,7 +56,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails:
     out: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyInstancesDistributionDetails = {}  # type: ignore[typeddict-item]

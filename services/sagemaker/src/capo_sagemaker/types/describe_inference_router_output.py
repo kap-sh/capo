@@ -41,7 +41,7 @@ class DescribeInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
     out: DescribeInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceRouterName") is not None:
         out["inference_router_name"] = data["InferenceRouterName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
         import capo_sagemaker.types.routing_target_list
 
         out["routing_targets"] = (
-            capo_sagemaker.types.routing_target_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_list._deserialize_aws_json_1_1(
                 data["RoutingTargets"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
         import capo_sagemaker.types.inference_router_status
 
         out["status"] = (
-            capo_sagemaker.types.inference_router_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_router_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

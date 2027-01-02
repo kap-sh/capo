@@ -29,7 +29,7 @@ class ImportHypervisorConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportHypervisorConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: ImportHypervisorConfigurationInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Host"] = value["host"]
@@ -42,14 +42,14 @@ def serialize_aws_json_1_0(value: ImportHypervisorConfigurationInput) -> dict:
     if "tags" in value:
         import capo_backup_gateway.types.tags
 
-        out["Tags"] = capo_backup_gateway.types.tags.serialize_aws_json_1_0(
+        out["Tags"] = capo_backup_gateway.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportHypervisorConfigurationInput) -> dict:
+def _serialize_cbor(value: ImportHypervisorConfigurationInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Host"] = value["host"]
@@ -62,11 +62,11 @@ def serialize_cbor(value: ImportHypervisorConfigurationInput) -> dict:
     if "tags" in value:
         import capo_backup_gateway.types.tags
 
-        out["Tags"] = capo_backup_gateway.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_backup_gateway.types.tags._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: ImportHypervisorConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ImportHypervisorConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

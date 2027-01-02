@@ -16,26 +16,26 @@ class AdvancedRecognitionSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedRecognitionSetting) -> dict:
+def _serialize_json(value: AdvancedRecognitionSetting) -> dict:
     out: dict = {}
     if "audio_recognition_strategy" in value:
         import capo_lex_models_v2.types.audio_recognition_strategy
 
         out["audioRecognitionStrategy"] = (
-            capo_lex_models_v2.types.audio_recognition_strategy.serialize_json(
+            capo_lex_models_v2.types.audio_recognition_strategy._serialize_json(
                 value["audio_recognition_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedRecognitionSetting:
+def _deserialize_json(data: dict) -> AdvancedRecognitionSetting:
     out: AdvancedRecognitionSetting = {}  # type: ignore[typeddict-item]
     if data.get("audioRecognitionStrategy") is not None:
         import capo_lex_models_v2.types.audio_recognition_strategy
 
         out["audio_recognition_strategy"] = (
-            capo_lex_models_v2.types.audio_recognition_strategy.deserialize_json(
+            capo_lex_models_v2.types.audio_recognition_strategy._deserialize_json(
                 data["audioRecognitionStrategy"]
             )
         )

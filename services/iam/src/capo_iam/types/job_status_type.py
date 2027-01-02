@@ -12,9 +12,9 @@ jobStatusType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> jobStatusType:
+def _from_query_text(text: str) -> jobStatusType:
     return cast(jobStatusType, text)
 
 
-def deserialize_query(el: Element) -> jobStatusType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> jobStatusType:
+    return _from_query_text(el.text or "")

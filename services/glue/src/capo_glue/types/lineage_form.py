@@ -17,7 +17,7 @@ class LineageForm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LineageForm:
+def _deserialize_aws_json_1_1(data: dict) -> LineageForm:
     out: LineageForm = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]

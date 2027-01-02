@@ -17,6 +17,6 @@ class DescribeTopicPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicPermissionsRequest) -> dict:
+def _serialize_json(value: DescribeTopicPermissionsRequest) -> dict:
     out: dict = {}
     return out

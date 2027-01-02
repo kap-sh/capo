@@ -11,13 +11,13 @@ AssociatedResources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociatedResources) -> list:
+def _serialize_aws_json_1_0(value: AssociatedResources) -> list:
     import capo_partnercentral_benefits.types.associated_resource
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_benefits.types.associated_resource.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.associated_resource._serialize_aws_json_1_0(
                 item
             )
         )

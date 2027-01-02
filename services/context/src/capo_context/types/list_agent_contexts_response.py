@@ -17,12 +17,12 @@ class ListAgentContextsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgentContextsResponse:
+def _deserialize_cbor(data: dict) -> ListAgentContextsResponse:
     out: ListAgentContextsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_context.types.agent_context_summary_list
 
-        out["items"] = capo_context.types.agent_context_summary_list.deserialize_cbor(
+        out["items"] = capo_context.types.agent_context_summary_list._deserialize_cbor(
             data["items"]
         )
     else:

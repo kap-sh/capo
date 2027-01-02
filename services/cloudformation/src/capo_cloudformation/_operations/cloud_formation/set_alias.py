@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AlreadyExistsException":
-            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.already_exists_exception.AlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudformation.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetAlias"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.set_alias_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.set_alias_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

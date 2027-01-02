@@ -12,9 +12,9 @@ MetricFilterNumberConditionComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterNumberConditionComparison) -> str:
+def _serialize_json(value: MetricFilterNumberConditionComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetricFilterNumberConditionComparison:
+def _deserialize_json(data: str) -> MetricFilterNumberConditionComparison:
     return cast(MetricFilterNumberConditionComparison, data)

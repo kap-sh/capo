@@ -54,7 +54,7 @@ RcsSuggestedAction: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
+def _serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RcsSuggestedAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_reply_action
 
         return {
-            "Reply": capo_pinpoint_sms_voice_v2.types.rcs_reply_action.serialize_aws_json_1_0(
+            "Reply": capo_pinpoint_sms_voice_v2.types.rcs_reply_action._serialize_aws_json_1_0(
                 value["Reply"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_open_url_action
 
         return {
-            "OpenUrl": capo_pinpoint_sms_voice_v2.types.rcs_open_url_action.serialize_aws_json_1_0(
+            "OpenUrl": capo_pinpoint_sms_voice_v2.types.rcs_open_url_action._serialize_aws_json_1_0(
                 value["OpenUrl"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_dial_phone_action
 
         return {
-            "DialPhone": capo_pinpoint_sms_voice_v2.types.rcs_dial_phone_action.serialize_aws_json_1_0(
+            "DialPhone": capo_pinpoint_sms_voice_v2.types.rcs_dial_phone_action._serialize_aws_json_1_0(
                 value["DialPhone"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_show_location_action
 
         return {
-            "ShowLocation": capo_pinpoint_sms_voice_v2.types.rcs_show_location_action.serialize_aws_json_1_0(
+            "ShowLocation": capo_pinpoint_sms_voice_v2.types.rcs_show_location_action._serialize_aws_json_1_0(
                 value["ShowLocation"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_request_location_action
 
         return {
-            "RequestLocation": capo_pinpoint_sms_voice_v2.types.rcs_request_location_action.serialize_aws_json_1_0(
+            "RequestLocation": capo_pinpoint_sms_voice_v2.types.rcs_request_location_action._serialize_aws_json_1_0(
                 value["RequestLocation"]
             )
         }
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: RcsSuggestedAction) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_create_calendar_event_action
 
         return {
-            "CreateCalendarEvent": capo_pinpoint_sms_voice_v2.types.rcs_create_calendar_event_action.serialize_aws_json_1_0(
+            "CreateCalendarEvent": capo_pinpoint_sms_voice_v2.types.rcs_create_calendar_event_action._serialize_aws_json_1_0(
                 value["CreateCalendarEvent"]
             )
         }

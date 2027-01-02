@@ -24,7 +24,7 @@ class UpgradeProfileVersionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeProfileVersionInput) -> dict:
+def _serialize_json(value: UpgradeProfileVersionInput) -> dict:
     out: dict = {}
     if "milestone_name" in value:
         out["MilestoneName"] = value["milestone_name"]

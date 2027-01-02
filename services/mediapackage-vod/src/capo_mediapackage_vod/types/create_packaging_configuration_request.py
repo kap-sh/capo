@@ -26,24 +26,24 @@ class CreatePackagingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackagingConfigurationRequest) -> dict:
+def _serialize_json(value: CreatePackagingConfigurationRequest) -> dict:
     out: dict = {}
     if "cmaf_package" in value:
         import capo_mediapackage_vod.types.cmaf_package
 
-        out["cmafPackage"] = capo_mediapackage_vod.types.cmaf_package.serialize_json(
+        out["cmafPackage"] = capo_mediapackage_vod.types.cmaf_package._serialize_json(
             value["cmaf_package"]
         )
     if "dash_package" in value:
         import capo_mediapackage_vod.types.dash_package
 
-        out["dashPackage"] = capo_mediapackage_vod.types.dash_package.serialize_json(
+        out["dashPackage"] = capo_mediapackage_vod.types.dash_package._serialize_json(
             value["dash_package"]
         )
     if "hls_package" in value:
         import capo_mediapackage_vod.types.hls_package
 
-        out["hlsPackage"] = capo_mediapackage_vod.types.hls_package.serialize_json(
+        out["hlsPackage"] = capo_mediapackage_vod.types.hls_package._serialize_json(
             value["hls_package"]
         )
     if "id" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: CreatePackagingConfigurationRequest) -> dict:
     if "mss_package" in value:
         import capo_mediapackage_vod.types.mss_package
 
-        out["mssPackage"] = capo_mediapackage_vod.types.mss_package.serialize_json(
+        out["mssPackage"] = capo_mediapackage_vod.types.mss_package._serialize_json(
             value["mss_package"]
         )
     if "packaging_group_id" in value:
@@ -59,5 +59,5 @@ def serialize_json(value: CreatePackagingConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._serialize_json(value["tags"])
     return out

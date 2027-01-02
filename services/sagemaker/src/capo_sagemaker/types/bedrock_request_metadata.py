@@ -13,14 +13,14 @@ BedrockRequestMetadata: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: BedrockRequestMetadata) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: BedrockRequestMetadata) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BedrockRequestMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockRequestMetadata:
     out: BedrockRequestMetadata = {}
     for key, value in data.items():
         if value is None:

@@ -19,16 +19,16 @@ class ChangeBatch(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ChangeBatch, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ChangeBatch, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
     import capo_route_53.types.changes
 
-    capo_route_53.types.changes.serialize_xml(value["changes"], el, "Changes")
+    capo_route_53.types.changes._serialize_xml(value["changes"], el, "Changes")
 
 
-def deserialize_xml(el: Element) -> ChangeBatch:
+def _deserialize_xml(el: Element) -> ChangeBatch:
     out: ChangeBatch = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> ChangeBatch:
     if child_changes is not None:
         import capo_route_53.types.changes
 
-        out["changes"] = capo_route_53.types.changes.deserialize_xml(child_changes)
+        out["changes"] = capo_route_53.types.changes._deserialize_xml(child_changes)
     else:
         out["changes"] = []
     return out

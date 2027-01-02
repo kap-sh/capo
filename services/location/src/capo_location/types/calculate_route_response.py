@@ -19,18 +19,18 @@ class CalculateRouteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateRouteResponse:
+def _deserialize_json(data: dict) -> CalculateRouteResponse:
     out: CalculateRouteResponse = {}  # type: ignore[typeddict-item]
     if data.get("Legs") is not None:
         import capo_location.types.leg_list
 
-        out["legs"] = capo_location.types.leg_list.deserialize_json(data["Legs"])
+        out["legs"] = capo_location.types.leg_list._deserialize_json(data["Legs"])
     else:
         out["legs"] = []
     if data.get("Summary") is not None:
         import capo_location.types.calculate_route_summary
 
-        out["summary"] = capo_location.types.calculate_route_summary.deserialize_json(
+        out["summary"] = capo_location.types.calculate_route_summary._deserialize_json(
             data["Summary"]
         )
     else:
@@ -38,16 +38,16 @@ def deserialize_json(data: dict) -> CalculateRouteResponse:
     return out
 
 
-def redact_sensitive(value: CalculateRouteResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legs" in value:
         import capo_location.types.leg_list
 
-        out["legs"] = capo_location.types.leg_list.redact_sensitive(value["legs"])
+        out["legs"] = capo_location.types.leg_list._redact_sensitive(value["legs"])
     if "summary" in value:
         import capo_location.types.calculate_route_summary
 
-        out["summary"] = capo_location.types.calculate_route_summary.redact_sensitive(
+        out["summary"] = capo_location.types.calculate_route_summary._redact_sensitive(
             value["summary"]
         )
     return out

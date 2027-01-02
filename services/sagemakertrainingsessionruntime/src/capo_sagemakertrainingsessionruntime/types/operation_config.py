@@ -58,7 +58,7 @@ OperationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationConfig) -> dict:
+def _serialize_json(value: OperationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OperationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.forward_config
 
         return {
-            "forward": capo_sagemakertrainingsessionruntime.types.forward_config.serialize_json(
+            "forward": capo_sagemakertrainingsessionruntime.types.forward_config._serialize_json(
                 value["forward"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.forward_backward_config
 
         return {
-            "forwardBackward": capo_sagemakertrainingsessionruntime.types.forward_backward_config.serialize_json(
+            "forwardBackward": capo_sagemakertrainingsessionruntime.types.forward_backward_config._serialize_json(
                 value["forwardBackward"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.optimizer_step_config
 
         return {
-            "optimizerStep": capo_sagemakertrainingsessionruntime.types.optimizer_step_config.serialize_json(
+            "optimizerStep": capo_sagemakertrainingsessionruntime.types.optimizer_step_config._serialize_json(
                 value["optimizerStep"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.save_weights_config
 
         return {
-            "saveWeights": capo_sagemakertrainingsessionruntime.types.save_weights_config.serialize_json(
+            "saveWeights": capo_sagemakertrainingsessionruntime.types.save_weights_config._serialize_json(
                 value["saveWeights"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.save_state_config
 
         return {
-            "saveState": capo_sagemakertrainingsessionruntime.types.save_state_config.serialize_json(
+            "saveState": capo_sagemakertrainingsessionruntime.types.save_state_config._serialize_json(
                 value["saveState"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: OperationConfig) -> dict:
         import capo_sagemakertrainingsessionruntime.types.load_state_config
 
         return {
-            "loadState": capo_sagemakertrainingsessionruntime.types.load_state_config.serialize_json(
+            "loadState": capo_sagemakertrainingsessionruntime.types.load_state_config._serialize_json(
                 value["loadState"]
             )
         }
@@ -115,13 +115,13 @@ def serialize_json(value: OperationConfig) -> dict:
         raise SerializationError("OperationConfig: no variant present")
 
 
-def redact_sensitive(value: OperationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: OperationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forward" in value:
         import capo_sagemakertrainingsessionruntime.types.forward_config
 
         out["forward"] = (
-            capo_sagemakertrainingsessionruntime.types.forward_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.forward_config._redact_sensitive(
                 value["forward"]
             )
         )
@@ -129,7 +129,7 @@ def redact_sensitive(value: OperationConfig) -> dict[str, Any]:
         import capo_sagemakertrainingsessionruntime.types.forward_backward_config
 
         out["forwardBackward"] = (
-            capo_sagemakertrainingsessionruntime.types.forward_backward_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.forward_backward_config._redact_sensitive(
                 value["forwardBackward"]
             )
         )

@@ -25,7 +25,7 @@ class UserContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserContext) -> dict:
+def _serialize_aws_json_1_1(value: UserContext) -> dict:
     out: dict = {}
     if "token" in value:
         out["Token"] = value["token"]
@@ -34,12 +34,14 @@ def serialize_aws_json_1_1(value: UserContext) -> dict:
     if "groups" in value:
         import capo_kendra.types.groups
 
-        out["Groups"] = capo_kendra.types.groups.serialize_aws_json_1_1(value["groups"])
+        out["Groups"] = capo_kendra.types.groups._serialize_aws_json_1_1(
+            value["groups"]
+        )
     if "data_source_groups" in value:
         import capo_kendra.types.data_source_groups
 
         out["DataSourceGroups"] = (
-            capo_kendra.types.data_source_groups.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_groups._serialize_aws_json_1_1(
                 value["data_source_groups"]
             )
         )

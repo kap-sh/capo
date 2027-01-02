@@ -6,5 +6,5 @@ EdgeProperties: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EdgeProperties:
+def _deserialize_json(data: list) -> EdgeProperties:
     return [item for item in data if item is not None]

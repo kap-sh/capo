@@ -11,12 +11,12 @@ SavingsPlanRateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SavingsPlanRateList:
+def _deserialize_json(data: list) -> SavingsPlanRateList:
     import capo_savingsplans.types.savings_plan_rate
 
     out: SavingsPlanRateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_savingsplans.types.savings_plan_rate.deserialize_json(item))
+        out.append(capo_savingsplans.types.savings_plan_rate._deserialize_json(item))
     return out

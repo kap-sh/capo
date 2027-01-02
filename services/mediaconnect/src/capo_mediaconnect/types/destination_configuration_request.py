@@ -18,7 +18,7 @@ class DestinationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfigurationRequest) -> dict:
+def _serialize_json(value: DestinationConfigurationRequest) -> dict:
     out: dict = {}
     if "destination_ip" in value:
         out["destinationIp"] = value["destination_ip"]
@@ -27,7 +27,7 @@ def serialize_json(value: DestinationConfigurationRequest) -> dict:
     if "interface" in value:
         import capo_mediaconnect.types.interface_request
 
-        out["interface"] = capo_mediaconnect.types.interface_request.serialize_json(
+        out["interface"] = capo_mediaconnect.types.interface_request._serialize_json(
             value["interface"]
         )
     return out

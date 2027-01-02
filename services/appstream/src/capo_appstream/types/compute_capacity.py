@@ -16,7 +16,7 @@ class ComputeCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeCapacity) -> dict:
+def _serialize_aws_json_1_1(value: ComputeCapacity) -> dict:
     out: dict = {}
     if "desired_instances" in value:
         out["DesiredInstances"] = value["desired_instances"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ComputeCapacity) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComputeCapacity) -> dict:
+def _serialize_cbor(value: ComputeCapacity) -> dict:
     out: dict = {}
     if "desired_instances" in value:
         out["DesiredInstances"] = value["desired_instances"]

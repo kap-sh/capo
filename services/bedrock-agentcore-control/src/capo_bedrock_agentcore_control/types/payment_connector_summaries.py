@@ -11,7 +11,7 @@ PaymentConnectorSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PaymentConnectorSummaries:
+def _deserialize_json(data: list) -> PaymentConnectorSummaries:
     import capo_bedrock_agentcore_control.types.payment_connector_summary
 
     out: PaymentConnectorSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PaymentConnectorSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.payment_connector_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_connector_summary._deserialize_json(
                 item
             )
         )

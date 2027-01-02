@@ -11,21 +11,21 @@ EventAggregateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventAggregateList) -> list:
+def _serialize_json(value: EventAggregateList) -> list:
     import capo_connect.types.event_aggregate
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.event_aggregate.serialize_json(item))
+        out.append(capo_connect.types.event_aggregate._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EventAggregateList:
+def _deserialize_json(data: list) -> EventAggregateList:
     import capo_connect.types.event_aggregate
 
     out: EventAggregateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.event_aggregate.deserialize_json(item))
+        out.append(capo_connect.types.event_aggregate._deserialize_json(item))
     return out

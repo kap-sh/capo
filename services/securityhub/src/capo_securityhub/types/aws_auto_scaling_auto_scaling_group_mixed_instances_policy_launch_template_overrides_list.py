@@ -11,7 +11,7 @@ AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesList: T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesList,
 ) -> list:
     import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesList:
     import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_overrides_list_details._deserialize_json(
                 item
             )
         )

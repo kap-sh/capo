@@ -21,13 +21,13 @@ class AwsEventsEndpointRoutingConfigFailoverConfigDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventsEndpointRoutingConfigFailoverConfigDetails) -> dict:
+def _serialize_json(value: AwsEventsEndpointRoutingConfigFailoverConfigDetails) -> dict:
     out: dict = {}
     if "primary" in value:
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details
 
         out["Primary"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details._serialize_json(
                 value["primary"]
             )
         )
@@ -35,20 +35,22 @@ def serialize_json(value: AwsEventsEndpointRoutingConfigFailoverConfigDetails) -
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details
 
         out["Secondary"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details._serialize_json(
                 value["secondary"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventsEndpointRoutingConfigFailoverConfigDetails:
+def _deserialize_json(
+    data: dict,
+) -> AwsEventsEndpointRoutingConfigFailoverConfigDetails:
     out: AwsEventsEndpointRoutingConfigFailoverConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("Primary") is not None:
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details
 
         out["primary"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_primary_details._deserialize_json(
                 data["Primary"]
             )
         )
@@ -56,7 +58,7 @@ def deserialize_json(data: dict) -> AwsEventsEndpointRoutingConfigFailoverConfig
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details
 
         out["secondary"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_secondary_details._deserialize_json(
                 data["Secondary"]
             )
         )

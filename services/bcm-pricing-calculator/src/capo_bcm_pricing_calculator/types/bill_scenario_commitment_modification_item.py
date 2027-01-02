@@ -27,7 +27,7 @@ class BillScenarioCommitmentModificationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationItem:
+def _deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationItem:
     out: BillScenarioCommitmentModificationItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationIt
         import capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action
 
         out["commitment_action"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action._deserialize_aws_json_1_0(
                 data["commitmentAction"]
             )
         )

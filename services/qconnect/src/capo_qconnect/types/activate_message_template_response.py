@@ -20,7 +20,7 @@ class ActivateMessageTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActivateMessageTemplateResponse:
+def _deserialize_json(data: dict) -> ActivateMessageTemplateResponse:
     out: ActivateMessageTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateArn") is not None:
         out["message_template_arn"] = data["messageTemplateArn"]

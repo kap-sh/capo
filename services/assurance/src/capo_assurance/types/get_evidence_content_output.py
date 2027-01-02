@@ -23,12 +23,12 @@ class GetEvidenceContentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEvidenceContentOutput:
+def _deserialize_cbor(data: dict) -> GetEvidenceContentOutput:
     out: GetEvidenceContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_assurance.types.evidence_content
 
-        out["content"] = capo_assurance.types.evidence_content.deserialize_cbor(
+        out["content"] = capo_assurance.types.evidence_content._deserialize_cbor(
             data["content"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> GetEvidenceContentOutput:
     return out
 
 
-def redact_sensitive(value: GetEvidenceContentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetEvidenceContentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

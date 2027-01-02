@@ -18,7 +18,7 @@ class PrivateIpAddressSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrivateIpAddressSpecification) -> dict:
+def _serialize_aws_json_1_0(value: PrivateIpAddressSpecification) -> dict:
     out: dict = {}
     if "primary" in value:
         out["Primary"] = value["primary"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: PrivateIpAddressSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrivateIpAddressSpecification) -> dict:
+def _serialize_cbor(value: PrivateIpAddressSpecification) -> dict:
     out: dict = {}
     if "primary" in value:
         out["Primary"] = value["primary"]
@@ -37,7 +37,7 @@ def serialize_cbor(value: PrivateIpAddressSpecification) -> dict:
     return out
 
 
-def redact_sensitive(value: PrivateIpAddressSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: PrivateIpAddressSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_ip_address" in value:
         out["private_ip_address"] = "*** Sensitive Data Redacted ***"

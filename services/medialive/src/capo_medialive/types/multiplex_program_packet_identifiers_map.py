@@ -38,18 +38,18 @@ class MultiplexProgramPacketIdentifiersMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
+def _serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
     out: dict = {}
     if "audio_pids" in value:
         import capo_medialive.types.__list_of__integer
 
-        out["audioPids"] = capo_medialive.types.__list_of__integer.serialize_json(
+        out["audioPids"] = capo_medialive.types.__list_of__integer._serialize_json(
             value["audio_pids"]
         )
     if "dvb_sub_pids" in value:
         import capo_medialive.types.__list_of__integer
 
-        out["dvbSubPids"] = capo_medialive.types.__list_of__integer.serialize_json(
+        out["dvbSubPids"] = capo_medialive.types.__list_of__integer._serialize_json(
             value["dvb_sub_pids"]
         )
     if "dvb_teletext_pid" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
     if "klv_data_pids" in value:
         import capo_medialive.types.__list_of__integer
 
-        out["klvDataPids"] = capo_medialive.types.__list_of__integer.serialize_json(
+        out["klvDataPids"] = capo_medialive.types.__list_of__integer._serialize_json(
             value["klv_data_pids"]
         )
     if "pcr_pid" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
     if "scte27_pids" in value:
         import capo_medialive.types.__list_of__integer
 
-        out["scte27Pids"] = capo_medialive.types.__list_of__integer.serialize_json(
+        out["scte27Pids"] = capo_medialive.types.__list_of__integer._serialize_json(
             value["scte27_pids"]
         )
     if "scte35_pid" in value:
@@ -87,8 +87,10 @@ def serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
     if "dvb_teletext_pids" in value:
         import capo_medialive.types.__list_of__integer
 
-        out["dvbTeletextPids"] = capo_medialive.types.__list_of__integer.serialize_json(
-            value["dvb_teletext_pids"]
+        out["dvbTeletextPids"] = (
+            capo_medialive.types.__list_of__integer._serialize_json(
+                value["dvb_teletext_pids"]
+            )
         )
     if "ecm_pid" in value:
         out["ecmPid"] = value["ecm_pid"]
@@ -97,18 +99,18 @@ def serialize_json(value: MultiplexProgramPacketIdentifiersMap) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexProgramPacketIdentifiersMap:
+def _deserialize_json(data: dict) -> MultiplexProgramPacketIdentifiersMap:
     out: MultiplexProgramPacketIdentifiersMap = {}  # type: ignore[typeddict-item]
     if data.get("audioPids") is not None:
         import capo_medialive.types.__list_of__integer
 
-        out["audio_pids"] = capo_medialive.types.__list_of__integer.deserialize_json(
+        out["audio_pids"] = capo_medialive.types.__list_of__integer._deserialize_json(
             data["audioPids"]
         )
     if data.get("dvbSubPids") is not None:
         import capo_medialive.types.__list_of__integer
 
-        out["dvb_sub_pids"] = capo_medialive.types.__list_of__integer.deserialize_json(
+        out["dvb_sub_pids"] = capo_medialive.types.__list_of__integer._deserialize_json(
             data["dvbSubPids"]
         )
     if data.get("dvbTeletextPid") is not None:
@@ -120,8 +122,10 @@ def deserialize_json(data: dict) -> MultiplexProgramPacketIdentifiersMap:
     if data.get("klvDataPids") is not None:
         import capo_medialive.types.__list_of__integer
 
-        out["klv_data_pids"] = capo_medialive.types.__list_of__integer.deserialize_json(
-            data["klvDataPids"]
+        out["klv_data_pids"] = (
+            capo_medialive.types.__list_of__integer._deserialize_json(
+                data["klvDataPids"]
+            )
         )
     if data.get("pcrPid") is not None:
         out["pcr_pid"] = data["pcrPid"]
@@ -132,7 +136,7 @@ def deserialize_json(data: dict) -> MultiplexProgramPacketIdentifiersMap:
     if data.get("scte27Pids") is not None:
         import capo_medialive.types.__list_of__integer
 
-        out["scte27_pids"] = capo_medialive.types.__list_of__integer.deserialize_json(
+        out["scte27_pids"] = capo_medialive.types.__list_of__integer._deserialize_json(
             data["scte27Pids"]
         )
     if data.get("scte35Pid") is not None:
@@ -147,7 +151,7 @@ def deserialize_json(data: dict) -> MultiplexProgramPacketIdentifiersMap:
         import capo_medialive.types.__list_of__integer
 
         out["dvb_teletext_pids"] = (
-            capo_medialive.types.__list_of__integer.deserialize_json(
+            capo_medialive.types.__list_of__integer._deserialize_json(
                 data["dvbTeletextPids"]
             )
         )

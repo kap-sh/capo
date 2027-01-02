@@ -18,35 +18,37 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfig) -> dict:
+def _serialize_json(value: VpcConfig) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_kafka.types.__list_of__string
 
-        out["subnetIds"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["subnetIds"] = capo_kafka.types.__list_of__string._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_kafka.types.__list_of__string
 
-        out["securityGroupIds"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["securityGroupIds"] = capo_kafka.types.__list_of__string._serialize_json(
             value["security_group_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfig:
+def _deserialize_json(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["subnet_ids"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["subnet_ids"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["security_group_ids"] = capo_kafka.types.__list_of__string.deserialize_json(
-            data["securityGroupIds"]
+        out["security_group_ids"] = (
+            capo_kafka.types.__list_of__string._deserialize_json(
+                data["securityGroupIds"]
+            )
         )
     return out

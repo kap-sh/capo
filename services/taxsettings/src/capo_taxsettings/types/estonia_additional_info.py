@@ -16,13 +16,13 @@ class EstoniaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EstoniaAdditionalInfo) -> dict:
+def _serialize_json(value: EstoniaAdditionalInfo) -> dict:
     out: dict = {}
     out["registryCommercialCode"] = value["registry_commercial_code"]
     return out
 
 
-def deserialize_json(data: dict) -> EstoniaAdditionalInfo:
+def _deserialize_json(data: dict) -> EstoniaAdditionalInfo:
     out: EstoniaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("registryCommercialCode") is not None:
         out["registry_commercial_code"] = data["registryCommercialCode"]

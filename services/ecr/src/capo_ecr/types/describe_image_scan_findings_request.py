@@ -25,14 +25,14 @@ class DescribeImageScanFindingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageScanFindingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImageScanFindingsRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     out["repositoryName"] = value["repository_name"]
     import capo_ecr.types.image_identifier
 
-    out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
+    out["imageId"] = capo_ecr.types.image_identifier._serialize_aws_json_1_1(
         value["image_id"]
     )
     if "next_token" in value:

@@ -25,7 +25,7 @@ class UpdateSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSubscriptionResponse:
+def _deserialize_json(data: dict) -> UpdateSubscriptionResponse:
     out: UpdateSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionArn") is not None:
         out["subscription_arn"] = data["subscriptionArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> UpdateSubscriptionResponse:
         import capo_qbusiness.types.subscription_details
 
         out["current_subscription"] = (
-            capo_qbusiness.types.subscription_details.deserialize_json(
+            capo_qbusiness.types.subscription_details._deserialize_json(
                 data["currentSubscription"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> UpdateSubscriptionResponse:
         import capo_qbusiness.types.subscription_details
 
         out["next_subscription"] = (
-            capo_qbusiness.types.subscription_details.deserialize_json(
+            capo_qbusiness.types.subscription_details._deserialize_json(
                 data["nextSubscription"]
             )
         )

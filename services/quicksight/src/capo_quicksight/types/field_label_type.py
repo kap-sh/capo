@@ -17,27 +17,27 @@ class FieldLabelType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldLabelType) -> dict:
+def _serialize_json(value: FieldLabelType) -> dict:
     out: dict = {}
     if "field_id" in value:
         out["FieldId"] = value["field_id"]
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldLabelType:
+def _deserialize_json(data: dict) -> FieldLabelType:
     out: FieldLabelType = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     return out

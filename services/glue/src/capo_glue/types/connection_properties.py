@@ -13,23 +13,25 @@ ConnectionProperties: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ConnectionProperties) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ConnectionProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_glue.types.connection_property_key
 
-        out[capo_glue.types.connection_property_key.serialize_aws_json_1_1(key)] = value
+        out[capo_glue.types.connection_property_key._serialize_aws_json_1_1(key)] = (
+            value
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionProperties:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionProperties:
     out: ConnectionProperties = {}
     for key, value in data.items():
         import capo_glue.types.connection_property_key
 
         if value is None:
             continue
-        out[capo_glue.types.connection_property_key.deserialize_aws_json_1_1(key)] = (
+        out[capo_glue.types.connection_property_key._deserialize_aws_json_1_1(key)] = (
             value
         )
     return out

@@ -33,7 +33,7 @@ class RouteTollOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollOptions) -> dict:
+def _serialize_json(value: RouteTollOptions) -> dict:
     out: dict = {}
     if "all_transponders" in value:
         out["AllTransponders"] = value["all_transponders"]
@@ -44,21 +44,21 @@ def serialize_json(value: RouteTollOptions) -> dict:
     if "emission_type" in value:
         import capo_geo_routes.types.route_emission_type
 
-        out["EmissionType"] = capo_geo_routes.types.route_emission_type.serialize_json(
+        out["EmissionType"] = capo_geo_routes.types.route_emission_type._serialize_json(
             value["emission_type"]
         )
     if "vehicle_category" in value:
         import capo_geo_routes.types.route_toll_vehicle_category
 
         out["VehicleCategory"] = (
-            capo_geo_routes.types.route_toll_vehicle_category.serialize_json(
+            capo_geo_routes.types.route_toll_vehicle_category._serialize_json(
                 value["vehicle_category"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTollOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "all_transponders" in value:
         out["all_transponders"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: RouteTollOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_emission_type
 
         out["emission_type"] = (
-            capo_geo_routes.types.route_emission_type.redact_sensitive(
+            capo_geo_routes.types.route_emission_type._redact_sensitive(
                 value["emission_type"]
             )
         )

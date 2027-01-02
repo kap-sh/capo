@@ -19,13 +19,13 @@ class CancelDataRepositoryTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CancelDataRepositoryTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CancelDataRepositoryTaskResponse:
     out: CancelDataRepositoryTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.data_repository_task_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.data_repository_task_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

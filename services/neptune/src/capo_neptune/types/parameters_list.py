@@ -11,7 +11,7 @@ ParametersList: TypeAlias = list["capo_neptune.types.parameter.Parameter"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ParametersList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_neptune.types.parameter
@@ -20,21 +20,21 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_neptune.types.parameter.serialize_query(
+        capo_neptune.types.parameter._serialize_query(
             item, pairs, f"{prefix}.Parameter.{n}"
         )
 
 
-def deserialize_query(el: Element) -> ParametersList:
+def _deserialize_query(el: Element) -> ParametersList:
     import capo_neptune.types.parameter
 
     out: ParametersList = []
     for child in el.findall("Parameter"):
-        out.append(capo_neptune.types.parameter.deserialize_query(child))
+        out.append(capo_neptune.types.parameter._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ParametersList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_neptune.types.parameter
@@ -43,13 +43,13 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_neptune.types.parameter.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_neptune.types.parameter._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ParametersList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ParametersList:
     import capo_neptune.types.parameter
 
     out: ParametersList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.parameter.deserialize_query(child))
+        out.append(capo_neptune.types.parameter._deserialize_query(child))
     return out

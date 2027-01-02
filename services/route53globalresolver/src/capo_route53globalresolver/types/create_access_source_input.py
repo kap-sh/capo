@@ -45,7 +45,7 @@ class CreateAccessSourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessSourceInput) -> dict:
+def _serialize_json(value: CreateAccessSourceInput) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]
@@ -55,7 +55,7 @@ def serialize_json(value: CreateAccessSourceInput) -> dict:
         import capo_route53globalresolver.types.ip_address_type
 
         out["ipAddressType"] = (
-            capo_route53globalresolver.types.ip_address_type.serialize_json(
+            capo_route53globalresolver.types.ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
@@ -68,13 +68,13 @@ def serialize_json(value: CreateAccessSourceInput) -> dict:
     out["dnsViewId"] = value["dns_view_id"]
     import capo_route53globalresolver.types.dns_protocol
 
-    out["protocol"] = capo_route53globalresolver.types.dns_protocol.serialize_json(
+    out["protocol"] = capo_route53globalresolver.types.dns_protocol._serialize_json(
         value["protocol"]
     )
     if "tags" in value:
         import capo_route53globalresolver.types.tags
 
-        out["tags"] = capo_route53globalresolver.types.tags.serialize_json(
+        out["tags"] = capo_route53globalresolver.types.tags._serialize_json(
             value["tags"]
         )
     return out

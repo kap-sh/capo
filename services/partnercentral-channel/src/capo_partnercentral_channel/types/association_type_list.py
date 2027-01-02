@@ -11,13 +11,13 @@ AssociationTypeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociationTypeList) -> list:
+def _serialize_aws_json_1_0(value: AssociationTypeList) -> list:
     import capo_partnercentral_channel.types.association_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_channel.types.association_type.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.association_type._serialize_aws_json_1_0(
                 item
             )
         )

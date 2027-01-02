@@ -29,13 +29,13 @@ class DataFormatConversionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataFormatConversionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DataFormatConversionConfiguration) -> dict:
     out: dict = {}
     if "schema_configuration" in value:
         import capo_firehose.types.schema_configuration
 
         out["SchemaConfiguration"] = (
-            capo_firehose.types.schema_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.schema_configuration._serialize_aws_json_1_1(
                 value["schema_configuration"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DataFormatConversionConfiguration) -> dict:
         import capo_firehose.types.input_format_configuration
 
         out["InputFormatConfiguration"] = (
-            capo_firehose.types.input_format_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.input_format_configuration._serialize_aws_json_1_1(
                 value["input_format_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: DataFormatConversionConfiguration) -> dict:
         import capo_firehose.types.output_format_configuration
 
         out["OutputFormatConfiguration"] = (
-            capo_firehose.types.output_format_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.output_format_configuration._serialize_aws_json_1_1(
                 value["output_format_configuration"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_aws_json_1_1(value: DataFormatConversionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataFormatConversionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DataFormatConversionConfiguration:
     out: DataFormatConversionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SchemaConfiguration") is not None:
         import capo_firehose.types.schema_configuration
 
         out["schema_configuration"] = (
-            capo_firehose.types.schema_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.schema_configuration._deserialize_aws_json_1_1(
                 data["SchemaConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataFormatConversionConfiguration:
         import capo_firehose.types.input_format_configuration
 
         out["input_format_configuration"] = (
-            capo_firehose.types.input_format_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.input_format_configuration._deserialize_aws_json_1_1(
                 data["InputFormatConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataFormatConversionConfiguration:
         import capo_firehose.types.output_format_configuration
 
         out["output_format_configuration"] = (
-            capo_firehose.types.output_format_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.output_format_configuration._deserialize_aws_json_1_1(
                 data["OutputFormatConfiguration"]
             )
         )

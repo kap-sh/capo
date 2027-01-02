@@ -9,9 +9,9 @@ WorkloadIdentityTemplateDeletionStatusType: TypeAlias = Literal["SUCCEEDED",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> WorkloadIdentityTemplateDeletionStatusType:
+def _from_query_text(text: str) -> WorkloadIdentityTemplateDeletionStatusType:
     return cast(WorkloadIdentityTemplateDeletionStatusType, text)
 
 
-def deserialize_query(el: Element) -> WorkloadIdentityTemplateDeletionStatusType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> WorkloadIdentityTemplateDeletionStatusType:
+    return _from_query_text(el.text or "")

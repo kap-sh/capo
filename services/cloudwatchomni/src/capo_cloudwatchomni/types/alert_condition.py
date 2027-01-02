@@ -25,12 +25,12 @@ class AlertCondition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertCondition) -> dict:
+def _serialize_cbor(value: AlertCondition) -> dict:
     out: dict = {}
     if "threshold_mode" in value:
         import capo_cloudwatchomni.types.threshold_mode
 
-        out["thresholdMode"] = capo_cloudwatchomni.types.threshold_mode.serialize_cbor(
+        out["thresholdMode"] = capo_cloudwatchomni.types.threshold_mode._serialize_cbor(
             value["threshold_mode"]
         )
     if "threshold_field" in value:
@@ -38,7 +38,7 @@ def serialize_cbor(value: AlertCondition) -> dict:
     if "comparator" in value:
         import capo_cloudwatchomni.types.comparator
 
-        out["comparator"] = capo_cloudwatchomni.types.comparator.serialize_cbor(
+        out["comparator"] = capo_cloudwatchomni.types.comparator._serialize_cbor(
             value["comparator"]
         )
     if "warning_threshold" in value:
@@ -48,13 +48,13 @@ def serialize_cbor(value: AlertCondition) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AlertCondition:
+def _deserialize_cbor(data: dict) -> AlertCondition:
     out: AlertCondition = {}  # type: ignore[typeddict-item]
     if data.get("thresholdMode") is not None:
         import capo_cloudwatchomni.types.threshold_mode
 
         out["threshold_mode"] = (
-            capo_cloudwatchomni.types.threshold_mode.deserialize_cbor(
+            capo_cloudwatchomni.types.threshold_mode._deserialize_cbor(
                 data["thresholdMode"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> AlertCondition:
     if data.get("comparator") is not None:
         import capo_cloudwatchomni.types.comparator
 
-        out["comparator"] = capo_cloudwatchomni.types.comparator.deserialize_cbor(
+        out["comparator"] = capo_cloudwatchomni.types.comparator._deserialize_cbor(
             data["comparator"]
         )
     if data.get("warningThreshold") is not None:

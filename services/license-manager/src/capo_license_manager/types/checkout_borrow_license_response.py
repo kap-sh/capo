@@ -41,7 +41,7 @@ class CheckoutBorrowLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CheckoutBorrowLicenseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CheckoutBorrowLicenseResponse:
     out: CheckoutBorrowLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseArn") is not None:
         out["license_arn"] = data["LicenseArn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckoutBorrowLicenseResponse:
         import capo_license_manager.types.entitlement_data_list
 
         out["entitlements_allowed"] = (
-            capo_license_manager.types.entitlement_data_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_data_list._deserialize_aws_json_1_1(
                 data["EntitlementsAllowed"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckoutBorrowLicenseResponse:
         import capo_license_manager.types.metadata_list
 
         out["checkout_metadata"] = (
-            capo_license_manager.types.metadata_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._deserialize_aws_json_1_1(
                 data["CheckoutMetadata"]
             )
         )

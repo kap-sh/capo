@@ -34,12 +34,12 @@ class PredictiveScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingPolicyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PredictiveScalingPolicyConfiguration) -> dict:
     out: dict = {}
     import capo_application_auto_scaling.types.predictive_scaling_metric_specifications
 
     out["MetricSpecifications"] = (
-        capo_application_auto_scaling.types.predictive_scaling_metric_specifications.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.predictive_scaling_metric_specifications._serialize_aws_json_1_1(
             value["metric_specifications"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingPolicyConfiguration) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_mode
 
         out["Mode"] = (
-            capo_application_auto_scaling.types.predictive_scaling_mode.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_mode._serialize_aws_json_1_1(
                 value["mode"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingPolicyConfiguration) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior
 
         out["MaxCapacityBreachBehavior"] = (
-            capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior._serialize_aws_json_1_1(
                 value["max_capacity_breach_behavior"]
             )
         )
@@ -66,13 +66,13 @@ def serialize_aws_json_1_1(value: PredictiveScalingPolicyConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingPolicyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> PredictiveScalingPolicyConfiguration:
     out: PredictiveScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MetricSpecifications") is not None:
         import capo_application_auto_scaling.types.predictive_scaling_metric_specifications
 
         out["metric_specifications"] = (
-            capo_application_auto_scaling.types.predictive_scaling_metric_specifications.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_metric_specifications._deserialize_aws_json_1_1(
                 data["MetricSpecifications"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingPolicyConfiguration
         import capo_application_auto_scaling.types.predictive_scaling_mode
 
         out["mode"] = (
-            capo_application_auto_scaling.types.predictive_scaling_mode.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingPolicyConfiguration
         import capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior
 
         out["max_capacity_breach_behavior"] = (
-            capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_max_capacity_breach_behavior._deserialize_aws_json_1_1(
                 data["MaxCapacityBreachBehavior"]
             )
         )

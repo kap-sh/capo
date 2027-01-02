@@ -28,7 +28,7 @@ class SchemaVersionListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaVersionListItem:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaVersionListItem:
     out: SchemaVersionListItem = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaVersionListItem:
     if data.get("Status") is not None:
         import capo_glue.types.schema_version_status
 
-        out["status"] = capo_glue.types.schema_version_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.schema_version_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreatedTime") is not None:

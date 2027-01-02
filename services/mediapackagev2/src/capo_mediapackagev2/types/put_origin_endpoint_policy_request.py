@@ -26,14 +26,14 @@ class PutOriginEndpointPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutOriginEndpointPolicyRequest) -> dict:
+def _serialize_json(value: PutOriginEndpointPolicyRequest) -> dict:
     out: dict = {}
     out["Policy"] = value["policy"]
     if "cdn_auth_configuration" in value:
         import capo_mediapackagev2.types.cdn_auth_configuration
 
         out["CdnAuthConfiguration"] = (
-            capo_mediapackagev2.types.cdn_auth_configuration.serialize_json(
+            capo_mediapackagev2.types.cdn_auth_configuration._serialize_json(
                 value["cdn_auth_configuration"]
             )
         )

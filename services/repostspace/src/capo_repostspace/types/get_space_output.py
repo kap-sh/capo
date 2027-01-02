@@ -90,7 +90,7 @@ class GetSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSpaceOutput:
+def _deserialize_json(data: dict) -> GetSpaceOutput:
     out: GetSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetSpaceOutput:
         import capo_repostspace.types.configuration_status
 
         out["configuration_status"] = (
-            capo_repostspace.types.configuration_status.deserialize_json(
+            capo_repostspace.types.configuration_status._deserialize_json(
                 data["configurationStatus"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> GetSpaceOutput:
         import capo_repostspace.types.vanity_domain_status
 
         out["vanity_domain_status"] = (
-            capo_repostspace.types.vanity_domain_status.deserialize_json(
+            capo_repostspace.types.vanity_domain_status._deserialize_json(
                 data["vanityDomainStatus"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> GetSpaceOutput:
     if data.get("tier") is not None:
         import capo_repostspace.types.tier_level
 
-        out["tier"] = capo_repostspace.types.tier_level.deserialize_json(data["tier"])
+        out["tier"] = capo_repostspace.types.tier_level._deserialize_json(data["tier"])
     else:
         import typing
 
@@ -189,19 +189,19 @@ def deserialize_json(data: dict) -> GetSpaceOutput:
     if data.get("userAdmins") is not None:
         import capo_repostspace.types.user_admins
 
-        out["user_admins"] = capo_repostspace.types.user_admins.deserialize_json(
+        out["user_admins"] = capo_repostspace.types.user_admins._deserialize_json(
             data["userAdmins"]
         )
     if data.get("groupAdmins") is not None:
         import capo_repostspace.types.group_admins
 
-        out["group_admins"] = capo_repostspace.types.group_admins.deserialize_json(
+        out["group_admins"] = capo_repostspace.types.group_admins._deserialize_json(
             data["groupAdmins"]
         )
     if data.get("roles") is not None:
         import capo_repostspace.types.roles
 
-        out["roles"] = capo_repostspace.types.roles.deserialize_json(data["roles"])
+        out["roles"] = capo_repostspace.types.roles._deserialize_json(data["roles"])
     if data.get("userKMSKey") is not None:
         out["user_kms_key"] = data["userKMSKey"]
     if data.get("userCount") is not None:
@@ -212,14 +212,14 @@ def deserialize_json(data: dict) -> GetSpaceOutput:
         import capo_repostspace.types.supported_email_domains_status
 
         out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_status.deserialize_json(
+            capo_repostspace.types.supported_email_domains_status._deserialize_json(
                 data["supportedEmailDomains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetSpaceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSpaceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -229,7 +229,7 @@ def redact_sensitive(value: GetSpaceOutput) -> dict[str, Any]:
         import capo_repostspace.types.supported_email_domains_status
 
         out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_status.redact_sensitive(
+            capo_repostspace.types.supported_email_domains_status._redact_sensitive(
                 value["supported_email_domains"]
             )
         )

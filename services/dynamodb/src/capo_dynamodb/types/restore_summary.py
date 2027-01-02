@@ -23,7 +23,7 @@ class RestoreSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RestoreSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RestoreSummary:
     out: RestoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceBackupArn") is not None:
         out["source_backup_arn"] = data["SourceBackupArn"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreSummary:
     if data.get("RestoreDateTime") is not None:
         import capo_dynamodb.types.date
 
-        out["restore_date_time"] = capo_dynamodb.types.date.deserialize_aws_json_1_0(
+        out["restore_date_time"] = capo_dynamodb.types.date._deserialize_aws_json_1_0(
             data["RestoreDateTime"]
         )
     else:

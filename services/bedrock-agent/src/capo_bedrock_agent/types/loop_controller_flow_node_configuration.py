@@ -18,24 +18,24 @@ class LoopControllerFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoopControllerFlowNodeConfiguration) -> dict:
+def _serialize_json(value: LoopControllerFlowNodeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.flow_condition
 
-    out["continueCondition"] = capo_bedrock_agent.types.flow_condition.serialize_json(
+    out["continueCondition"] = capo_bedrock_agent.types.flow_condition._serialize_json(
         value["continue_condition"]
     )
     out["maxIterations"] = value.get("max_iterations", 10)
     return out
 
 
-def deserialize_json(data: dict) -> LoopControllerFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> LoopControllerFlowNodeConfiguration:
     out: LoopControllerFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("continueCondition") is not None:
         import capo_bedrock_agent.types.flow_condition
 
         out["continue_condition"] = (
-            capo_bedrock_agent.types.flow_condition.deserialize_json(
+            capo_bedrock_agent.types.flow_condition._deserialize_json(
                 data["continueCondition"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_json(data: dict) -> LoopControllerFlowNodeConfiguration:
     return out
 
 
-def redact_sensitive(value: LoopControllerFlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LoopControllerFlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "continue_condition" in value:
         import capo_bedrock_agent.types.flow_condition
 
         out["continue_condition"] = (
-            capo_bedrock_agent.types.flow_condition.redact_sensitive(
+            capo_bedrock_agent.types.flow_condition._redact_sensitive(
                 value["continue_condition"]
             )
         )

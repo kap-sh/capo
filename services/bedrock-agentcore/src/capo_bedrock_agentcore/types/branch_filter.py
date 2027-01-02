@@ -16,7 +16,7 @@ class BranchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BranchFilter) -> dict:
+def _serialize_json(value: BranchFilter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["includeParentBranches"] = value.get("include_parent_branches", True)

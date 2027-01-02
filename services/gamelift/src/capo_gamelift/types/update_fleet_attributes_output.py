@@ -17,7 +17,7 @@ class UpdateFleetAttributesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFleetAttributesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFleetAttributesOutput:
     out: UpdateFleetAttributesOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetAttributesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateFleetAttributesOutput:
+def _deserialize_cbor(data: dict) -> UpdateFleetAttributesOutput:
     out: UpdateFleetAttributesOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]

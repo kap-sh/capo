@@ -20,11 +20,11 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     import capo_pricing.types.filter_type
 
-    out["Type"] = capo_pricing.types.filter_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_pricing.types.filter_type._serialize_aws_json_1_1(value["type"])
     out["Field"] = value["field"]
     out["Value"] = value["value"]
     return out

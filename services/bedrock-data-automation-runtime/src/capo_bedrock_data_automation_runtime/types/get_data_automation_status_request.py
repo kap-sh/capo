@@ -16,7 +16,7 @@ class GetDataAutomationStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataAutomationStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataAutomationStatusRequest) -> dict:
     out: dict = {}
     out["invocationArn"] = value["invocation_arn"]
     return out

@@ -17,14 +17,14 @@ class MonetaryValue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MonetaryValue) -> dict:
+def _serialize_cbor(value: MonetaryValue) -> dict:
     out: dict = {}
     out["Amount"] = value["amount"]
     out["CurrencyCode"] = value["currency_code"]
     return out
 
 
-def deserialize_cbor(data: dict) -> MonetaryValue:
+def _deserialize_cbor(data: dict) -> MonetaryValue:
     out: MonetaryValue = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:
         out["amount"] = data["Amount"]

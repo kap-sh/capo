@@ -12,9 +12,9 @@ ElasticsearchIndexRotationPeriod: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElasticsearchIndexRotationPeriod) -> str:
+def _serialize_aws_json_1_1(value: ElasticsearchIndexRotationPeriod) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ElasticsearchIndexRotationPeriod:
+def _deserialize_aws_json_1_1(data: str) -> ElasticsearchIndexRotationPeriod:
     return cast(ElasticsearchIndexRotationPeriod, data)

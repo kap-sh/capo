@@ -17,7 +17,7 @@ class AntipatternSeveritySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AntipatternSeveritySummary:
+def _deserialize_json(data: dict) -> AntipatternSeveritySummary:
     out: AntipatternSeveritySummary = {}  # type: ignore[typeddict-item]
     if data.get("severity") is not None:
         out["severity"] = data["severity"]

@@ -16,13 +16,13 @@ class SessionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionFilter) -> dict:
+def _serialize_json(value: SessionFilter) -> dict:
     out: dict = {}
     if "event_filter" in value:
         import capo_bedrock_agentcore.types.event_filter_condition
 
         out["eventFilter"] = (
-            capo_bedrock_agentcore.types.event_filter_condition.serialize_json(
+            capo_bedrock_agentcore.types.event_filter_condition._serialize_json(
                 value["event_filter"]
             )
         )

@@ -21,13 +21,13 @@ class GetServiceLinkedRoleDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetServiceLinkedRoleDeletionStatusResponse:
+def _deserialize_query(el: Element) -> GetServiceLinkedRoleDeletionStatusResponse:
     out: GetServiceLinkedRoleDeletionStatusResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_iam.types.deletion_task_status_type
 
-        out["status"] = capo_iam.types.deletion_task_status_type.deserialize_query(
+        out["status"] = capo_iam.types.deletion_task_status_type._deserialize_query(
             child_status
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> GetServiceLinkedRoleDeletionStatusResponse
         import capo_iam.types.deletion_task_failure_reason_type
 
         out["reason"] = (
-            capo_iam.types.deletion_task_failure_reason_type.deserialize_query(
+            capo_iam.types.deletion_task_failure_reason_type._deserialize_query(
                 child_reason
             )
         )

@@ -8,6 +8,6 @@ class StopWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopWorkflowRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopWorkflowRunResponse:
     out: StopWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     return out

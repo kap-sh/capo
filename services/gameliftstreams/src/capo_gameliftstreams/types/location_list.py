@@ -9,9 +9,9 @@ LocationList: TypeAlias = list["capo_gameliftstreams.types.location_name.Locatio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocationList) -> list:
+def _serialize_json(value: LocationList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LocationList:
+def _deserialize_json(data: list) -> LocationList:
     return [item for item in data if item is not None]

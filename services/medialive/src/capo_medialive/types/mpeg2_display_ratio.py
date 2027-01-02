@@ -10,9 +10,9 @@ Mpeg2DisplayRatio: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2DisplayRatio) -> str:
+def _serialize_json(value: Mpeg2DisplayRatio) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2DisplayRatio:
+def _deserialize_json(data: str) -> Mpeg2DisplayRatio:
     return cast(Mpeg2DisplayRatio, data)

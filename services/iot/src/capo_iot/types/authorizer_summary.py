@@ -17,7 +17,7 @@ class AuthorizerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizerSummary:
+def _deserialize_json(data: dict) -> AuthorizerSummary:
     out: AuthorizerSummary = {}  # type: ignore[typeddict-item]
     if data.get("authorizerName") is not None:
         out["authorizer_name"] = data["authorizerName"]

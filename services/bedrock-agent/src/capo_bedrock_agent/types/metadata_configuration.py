@@ -20,21 +20,21 @@ class MetadataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfiguration) -> dict:
+def _serialize_json(value: MetadataConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.field_type
 
-    out["type"] = capo_bedrock_agent.types.field_type.serialize_json(value["type"])
+    out["type"] = capo_bedrock_agent.types.field_type._serialize_json(value["type"])
     import capo_bedrock_agent.types.searchable_status
 
-    out["searchability"] = capo_bedrock_agent.types.searchable_status.serialize_json(
+    out["searchability"] = capo_bedrock_agent.types.searchable_status._serialize_json(
         value["searchability"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataConfiguration:
+def _deserialize_json(data: dict) -> MetadataConfiguration:
     out: MetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,7 +43,9 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
     if data.get("type") is not None:
         import capo_bedrock_agent.types.field_type
 
-        out["type"] = capo_bedrock_agent.types.field_type.deserialize_json(data["type"])
+        out["type"] = capo_bedrock_agent.types.field_type._deserialize_json(
+            data["type"]
+        )
     else:
         import typing
 
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
         import capo_bedrock_agent.types.searchable_status
 
         out["searchability"] = (
-            capo_bedrock_agent.types.searchable_status.deserialize_json(
+            capo_bedrock_agent.types.searchable_status._deserialize_json(
                 data["searchability"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_json(data: dict) -> MetadataConfiguration:
     return out
 
 
-def redact_sensitive(value: MetadataConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

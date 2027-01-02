@@ -18,7 +18,7 @@ class UpdateBillingViewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateBillingViewResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateBillingViewResponse:
     out: UpdateBillingViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateBillingViewResponse:
         import capo_billing.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

@@ -22,21 +22,21 @@ class UpdateBrandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrandResponse:
+def _deserialize_json(data: dict) -> UpdateBrandResponse:
     out: UpdateBrandResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
     if data.get("BrandDetail") is not None:
         import capo_quicksight.types.brand_detail
 
-        out["brand_detail"] = capo_quicksight.types.brand_detail.deserialize_json(
+        out["brand_detail"] = capo_quicksight.types.brand_detail._deserialize_json(
             data["BrandDetail"]
         )
     if data.get("BrandDefinition") is not None:
         import capo_quicksight.types.brand_definition
 
         out["brand_definition"] = (
-            capo_quicksight.types.brand_definition.deserialize_json(
+            capo_quicksight.types.brand_definition._deserialize_json(
                 data["BrandDefinition"]
             )
         )

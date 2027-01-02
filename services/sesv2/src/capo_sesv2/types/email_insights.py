@@ -22,7 +22,7 @@ class EmailInsights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailInsights:
+def _deserialize_json(data: dict) -> EmailInsights:
     out: EmailInsights = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> EmailInsights:
     if data.get("Events") is not None:
         import capo_sesv2.types.insights_events
 
-        out["events"] = capo_sesv2.types.insights_events.deserialize_json(
+        out["events"] = capo_sesv2.types.insights_events._deserialize_json(
             data["Events"]
         )
     return out
 
 
-def redact_sensitive(value: EmailInsights) -> dict[str, Any]:
+def _redact_sensitive(value: EmailInsights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination" in value:
         out["destination"] = "*** Sensitive Data Redacted ***"

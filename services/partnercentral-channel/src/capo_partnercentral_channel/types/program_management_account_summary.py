@@ -53,7 +53,7 @@ class ProgramManagementAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
     out: ProgramManagementAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.program
 
         out["program"] = (
-            capo_partnercentral_channel.types.program.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program._deserialize_aws_json_1_0(
                 data["program"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.date_time
 
         out["start_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.program_management_account_status
 
         out["status"] = (
-            capo_partnercentral_channel.types.program_management_account_status.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         import capo_partnercentral_channel.types.program_management_account_type
 
         out["type"] = (
-            capo_partnercentral_channel.types.program_management_account_type.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )

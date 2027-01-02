@@ -28,7 +28,7 @@ class QuicCidEncryption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> QuicCidEncryption:
+def _deserialize_query(el: Element) -> QuicCidEncryption:
     out: QuicCidEncryption = {}  # type: ignore[typeddict-item]
     child_secret_arn = el.find("SecretArn")
     if child_secret_arn is not None:
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> QuicCidEncryption:
         import capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_status_enum
 
         out["secret_status"] = (
-            capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_status_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_status_enum._deserialize_query(
                 child_secret_status
             )
         )
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> QuicCidEncryption:
         import capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_reason_enum
 
         out["reason"] = (
-            capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_reason_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.quic_cid_encryption_secret_reason_enum._deserialize_query(
                 child_reason
             )
         )

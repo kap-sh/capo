@@ -33,14 +33,14 @@ class StartAudienceGenerationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAudienceGenerationJobRequest) -> dict:
+def _serialize_json(value: StartAudienceGenerationJobRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
     import capo_cleanroomsml.types.audience_generation_job_data_source
 
     out["seedAudience"] = (
-        capo_cleanroomsml.types.audience_generation_job_data_source.serialize_json(
+        capo_cleanroomsml.types.audience_generation_job_data_source._serialize_json(
             value["seed_audience"]
         )
     )
@@ -53,17 +53,17 @@ def serialize_json(value: StartAudienceGenerationJobRequest) -> dict:
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartAudienceGenerationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartAudienceGenerationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "seed_audience" in value:
         import capo_cleanroomsml.types.audience_generation_job_data_source
 
         out["seed_audience"] = (
-            capo_cleanroomsml.types.audience_generation_job_data_source.redact_sensitive(
+            capo_cleanroomsml.types.audience_generation_job_data_source._redact_sensitive(
                 value["seed_audience"]
             )
         )

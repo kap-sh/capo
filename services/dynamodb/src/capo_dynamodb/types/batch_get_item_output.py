@@ -26,13 +26,13 @@ class BatchGetItemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetItemOutput:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetItemOutput:
     out: BatchGetItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Responses") is not None:
         import capo_dynamodb.types.batch_get_response_map
 
         out["responses"] = (
-            capo_dynamodb.types.batch_get_response_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.batch_get_response_map._deserialize_aws_json_1_0(
                 data["Responses"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetItemOutput:
         import capo_dynamodb.types.batch_get_request_map
 
         out["unprocessed_keys"] = (
-            capo_dynamodb.types.batch_get_request_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.batch_get_request_map._deserialize_aws_json_1_0(
                 data["UnprocessedKeys"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetItemOutput:
         import capo_dynamodb.types.consumed_capacity_multiple
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.deserialize_aws_json_1_0(
+            capo_dynamodb.types.consumed_capacity_multiple._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )

@@ -19,7 +19,7 @@ class DescribeMultiRegionClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionClustersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionClustersResponse:
     out: DescribeMultiRegionClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionClustersResponse:
         import capo_memorydb.types.multi_region_cluster_list
 
         out["multi_region_clusters"] = (
-            capo_memorydb.types.multi_region_cluster_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.multi_region_cluster_list._deserialize_aws_json_1_1(
                 data["MultiRegionClusters"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionClustersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeMultiRegionClustersResponse:
+def _deserialize_cbor(data: dict) -> DescribeMultiRegionClustersResponse:
     out: DescribeMultiRegionClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DescribeMultiRegionClustersResponse:
         import capo_memorydb.types.multi_region_cluster_list
 
         out["multi_region_clusters"] = (
-            capo_memorydb.types.multi_region_cluster_list.deserialize_cbor(
+            capo_memorydb.types.multi_region_cluster_list._deserialize_cbor(
                 data["MultiRegionClusters"]
             )
         )

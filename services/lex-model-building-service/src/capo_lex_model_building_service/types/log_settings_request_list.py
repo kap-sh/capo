@@ -11,13 +11,13 @@ LogSettingsRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSettingsRequestList) -> list:
+def _serialize_json(value: LogSettingsRequestList) -> list:
     import capo_lex_model_building_service.types.log_settings_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_model_building_service.types.log_settings_request.serialize_json(
+            capo_lex_model_building_service.types.log_settings_request._serialize_json(
                 item
             )
         )

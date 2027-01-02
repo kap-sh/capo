@@ -47,7 +47,7 @@ class ApplicationDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationDescription:
+def _deserialize_query(el: Element) -> ApplicationDescription:
     out: ApplicationDescription = {}  # type: ignore[typeddict-item]
     child_application_arn = el.find("ApplicationArn")
     if child_application_arn is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> ApplicationDescription:
         import capo_elastic_beanstalk.types.creation_date
 
         out["date_created"] = (
-            capo_elastic_beanstalk.types.creation_date.deserialize_query(
+            capo_elastic_beanstalk.types.creation_date._deserialize_query(
                 child_date_created
             )
         )
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> ApplicationDescription:
         import capo_elastic_beanstalk.types.update_date
 
         out["date_updated"] = (
-            capo_elastic_beanstalk.types.update_date.deserialize_query(
+            capo_elastic_beanstalk.types.update_date._deserialize_query(
                 child_date_updated
             )
         )
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> ApplicationDescription:
         import capo_elastic_beanstalk.types.version_labels_list
 
         out["versions"] = (
-            capo_elastic_beanstalk.types.version_labels_list.deserialize_query(
+            capo_elastic_beanstalk.types.version_labels_list._deserialize_query(
                 child_versions
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> ApplicationDescription:
         import capo_elastic_beanstalk.types.configuration_template_names_list
 
         out["configuration_templates"] = (
-            capo_elastic_beanstalk.types.configuration_template_names_list.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_template_names_list._deserialize_query(
                 child_configuration_templates
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> ApplicationDescription:
         import capo_elastic_beanstalk.types.application_resource_lifecycle_config
 
         out["resource_lifecycle_config"] = (
-            capo_elastic_beanstalk.types.application_resource_lifecycle_config.deserialize_query(
+            capo_elastic_beanstalk.types.application_resource_lifecycle_config._deserialize_query(
                 child_resource_lifecycle_config
             )
         )

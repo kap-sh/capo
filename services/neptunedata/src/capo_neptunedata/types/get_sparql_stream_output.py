@@ -23,13 +23,13 @@ class GetSparqlStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSparqlStreamOutput:
+def _deserialize_json(data: dict) -> GetSparqlStreamOutput:
     out: GetSparqlStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("lastEventId") is not None:
         import capo_neptunedata.types.string_valued_map
 
         out["last_event_id"] = (
-            capo_neptunedata.types.string_valued_map.deserialize_json(
+            capo_neptunedata.types.string_valued_map._deserialize_json(
                 data["lastEventId"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetSparqlStreamOutput:
     if data.get("records") is not None:
         import capo_neptunedata.types.sparql_records_list
 
-        out["records"] = capo_neptunedata.types.sparql_records_list.deserialize_json(
+        out["records"] = capo_neptunedata.types.sparql_records_list._deserialize_json(
             data["records"]
         )
     else:

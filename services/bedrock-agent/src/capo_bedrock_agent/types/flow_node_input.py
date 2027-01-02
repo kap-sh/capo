@@ -27,12 +27,12 @@ class FlowNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNodeInput) -> dict:
+def _serialize_json(value: FlowNodeInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.flow_node_io_data_type
 
-    out["type"] = capo_bedrock_agent.types.flow_node_io_data_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.flow_node_io_data_type._serialize_json(
         value["type"]
     )
     out["expression"] = value["expression"]
@@ -40,14 +40,14 @@ def serialize_json(value: FlowNodeInput) -> dict:
         import capo_bedrock_agent.types.flow_node_input_category
 
         out["category"] = (
-            capo_bedrock_agent.types.flow_node_input_category.serialize_json(
+            capo_bedrock_agent.types.flow_node_input_category._serialize_json(
                 value["category"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FlowNodeInput:
+def _deserialize_json(data: dict) -> FlowNodeInput:
     out: FlowNodeInput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FlowNodeInput:
     if data.get("type") is not None:
         import capo_bedrock_agent.types.flow_node_io_data_type
 
-        out["type"] = capo_bedrock_agent.types.flow_node_io_data_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.flow_node_io_data_type._deserialize_json(
             data["type"]
         )
     else:
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> FlowNodeInput:
         import capo_bedrock_agent.types.flow_node_input_category
 
         out["category"] = (
-            capo_bedrock_agent.types.flow_node_input_category.deserialize_json(
+            capo_bedrock_agent.types.flow_node_input_category._deserialize_json(
                 data["category"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FlowNodeInput) -> dict[str, Any]:
+def _redact_sensitive(value: FlowNodeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

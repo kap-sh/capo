@@ -49,7 +49,7 @@ class UpdateFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFlowResponse:
+def _deserialize_json(data: dict) -> UpdateFlowResponse:
     out: UpdateFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> UpdateFlowResponse:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.flow_status
 
-        out["status"] = capo_bedrock_agent.types.flow_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.flow_status._deserialize_json(
             data["status"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UpdateFlowResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> UpdateFlowResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -110,13 +110,13 @@ def deserialize_json(data: dict) -> UpdateFlowResponse:
     if data.get("definition") is not None:
         import capo_bedrock_agent.types.flow_definition
 
-        out["definition"] = capo_bedrock_agent.types.flow_definition.deserialize_json(
+        out["definition"] = capo_bedrock_agent.types.flow_definition._deserialize_json(
             data["definition"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateFlowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFlowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

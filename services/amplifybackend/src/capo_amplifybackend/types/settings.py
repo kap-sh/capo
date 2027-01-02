@@ -19,13 +19,13 @@ class Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Settings) -> dict:
+def _serialize_json(value: Settings) -> dict:
     out: dict = {}
     if "mfa_types" in value:
         import capo_amplifybackend.types.list_of_mfa_types_element
 
         out["mfaTypes"] = (
-            capo_amplifybackend.types.list_of_mfa_types_element.serialize_json(
+            capo_amplifybackend.types.list_of_mfa_types_element._serialize_json(
                 value["mfa_types"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Settings:
+def _deserialize_json(data: dict) -> Settings:
     out: Settings = {}  # type: ignore[typeddict-item]
     if data.get("mfaTypes") is not None:
         import capo_amplifybackend.types.list_of_mfa_types_element
 
         out["mfa_types"] = (
-            capo_amplifybackend.types.list_of_mfa_types_element.deserialize_json(
+            capo_amplifybackend.types.list_of_mfa_types_element._deserialize_json(
                 data["mfaTypes"]
             )
         )

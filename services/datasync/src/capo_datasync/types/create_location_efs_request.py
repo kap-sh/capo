@@ -38,20 +38,20 @@ class CreateLocationEfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationEfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationEfsRequest) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
     out["EfsFilesystemArn"] = value["efs_filesystem_arn"]
     import capo_datasync.types.ec2_config
 
-    out["Ec2Config"] = capo_datasync.types.ec2_config.serialize_aws_json_1_1(
+    out["Ec2Config"] = capo_datasync.types.ec2_config._serialize_aws_json_1_1(
         value["ec2_config"]
     )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "access_point_arn" in value:
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateLocationEfsRequest) -> dict:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_aws_json_1_1(
+            capo_datasync.types.efs_in_transit_encryption._serialize_aws_json_1_1(
                 value["in_transit_encryption"]
             )
         )
@@ -70,20 +70,20 @@ def serialize_aws_json_1_1(value: CreateLocationEfsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationEfsRequest) -> dict:
+def _serialize_cbor(value: CreateLocationEfsRequest) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
     out["EfsFilesystemArn"] = value["efs_filesystem_arn"]
     import capo_datasync.types.ec2_config
 
-    out["Ec2Config"] = capo_datasync.types.ec2_config.serialize_cbor(
+    out["Ec2Config"] = capo_datasync.types.ec2_config._serialize_cbor(
         value["ec2_config"]
     )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     if "access_point_arn" in value:
         out["AccessPointArn"] = value["access_point_arn"]
     if "file_system_access_role_arn" in value:
@@ -92,7 +92,7 @@ def serialize_cbor(value: CreateLocationEfsRequest) -> dict:
         import capo_datasync.types.efs_in_transit_encryption
 
         out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_cbor(
+            capo_datasync.types.efs_in_transit_encryption._serialize_cbor(
                 value["in_transit_encryption"]
             )
         )

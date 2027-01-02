@@ -11,9 +11,9 @@ Mode: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> Mode:
+def _from_query_text(text: str) -> Mode:
     return cast(Mode, text)
 
 
-def deserialize_query(el: Element) -> Mode:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> Mode:
+    return _from_query_text(el.text or "")

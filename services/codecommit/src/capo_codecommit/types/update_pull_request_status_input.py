@@ -19,13 +19,13 @@ class UpdatePullRequestStatusInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePullRequestStatusInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePullRequestStatusInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     import capo_codecommit.types.pull_request_status_enum
 
     out["pullRequestStatus"] = (
-        capo_codecommit.types.pull_request_status_enum.serialize_aws_json_1_1(
+        capo_codecommit.types.pull_request_status_enum._serialize_aws_json_1_1(
             value["pull_request_status"]
         )
     )

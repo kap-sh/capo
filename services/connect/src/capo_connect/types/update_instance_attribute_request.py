@@ -23,7 +23,7 @@ class UpdateInstanceAttributeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInstanceAttributeRequest) -> dict:
+def _serialize_json(value: UpdateInstanceAttributeRequest) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     if "client_token" in value:

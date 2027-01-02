@@ -9,9 +9,9 @@ InfluxDBVersion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBVersion) -> str:
+def _serialize_json(value: InfluxDBVersion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InfluxDBVersion:
+def _deserialize_json(data: str) -> InfluxDBVersion:
     return cast(InfluxDBVersion, data)

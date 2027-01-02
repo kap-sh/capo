@@ -19,7 +19,7 @@ class KinesisVideoStreamConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamConfiguration) -> dict:
+def _serialize_json(value: KinesisVideoStreamConfiguration) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     if "data_retention_in_hours" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: KinesisVideoStreamConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KinesisVideoStreamConfiguration:
+def _deserialize_json(data: dict) -> KinesisVideoStreamConfiguration:
     out: KinesisVideoStreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

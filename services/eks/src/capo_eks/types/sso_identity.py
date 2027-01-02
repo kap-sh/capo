@@ -17,16 +17,16 @@ class SsoIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsoIdentity) -> dict:
+def _serialize_json(value: SsoIdentity) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_eks.types.sso_identity_type
 
-    out["type"] = capo_eks.types.sso_identity_type.serialize_json(value["type"])
+    out["type"] = capo_eks.types.sso_identity_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> SsoIdentity:
+def _deserialize_json(data: dict) -> SsoIdentity:
     out: SsoIdentity = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> SsoIdentity:
     if data.get("type") is not None:
         import capo_eks.types.sso_identity_type
 
-        out["type"] = capo_eks.types.sso_identity_type.deserialize_json(data["type"])
+        out["type"] = capo_eks.types.sso_identity_type._deserialize_json(data["type"])
     else:
         import typing
 

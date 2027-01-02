@@ -22,13 +22,13 @@ class DescribeCopyProductStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCopyProductStatusOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCopyProductStatusOutput:
     out: DescribeCopyProductStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyProductStatus") is not None:
         import capo_service_catalog.types.copy_product_status
 
         out["copy_product_status"] = (
-            capo_service_catalog.types.copy_product_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.copy_product_status._deserialize_aws_json_1_1(
                 data["CopyProductStatus"]
             )
         )
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCopyProductStatusOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCopyProductStatusOutput:
+def _deserialize_cbor(data: dict) -> DescribeCopyProductStatusOutput:
     out: DescribeCopyProductStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyProductStatus") is not None:
         import capo_service_catalog.types.copy_product_status
 
         out["copy_product_status"] = (
-            capo_service_catalog.types.copy_product_status.deserialize_cbor(
+            capo_service_catalog.types.copy_product_status._deserialize_cbor(
                 data["CopyProductStatus"]
             )
         )

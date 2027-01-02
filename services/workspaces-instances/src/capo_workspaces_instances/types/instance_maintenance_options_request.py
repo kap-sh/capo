@@ -16,13 +16,13 @@ class InstanceMaintenanceOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceMaintenanceOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: InstanceMaintenanceOptionsRequest) -> dict:
     out: dict = {}
     if "auto_recovery" in value:
         import capo_workspaces_instances.types.auto_recovery_enum
 
         out["AutoRecovery"] = (
-            capo_workspaces_instances.types.auto_recovery_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.auto_recovery_enum._serialize_aws_json_1_0(
                 value["auto_recovery"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: InstanceMaintenanceOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceMaintenanceOptionsRequest) -> dict:
+def _serialize_cbor(value: InstanceMaintenanceOptionsRequest) -> dict:
     out: dict = {}
     if "auto_recovery" in value:
         import capo_workspaces_instances.types.auto_recovery_enum
 
         out["AutoRecovery"] = (
-            capo_workspaces_instances.types.auto_recovery_enum.serialize_cbor(
+            capo_workspaces_instances.types.auto_recovery_enum._serialize_cbor(
                 value["auto_recovery"]
             )
         )

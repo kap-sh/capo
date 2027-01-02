@@ -25,14 +25,14 @@ class StartReplayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartReplayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartReplayResponse:
     out: StartReplayResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplayArn") is not None:
         out["replay_arn"] = data["ReplayArn"]
     if data.get("State") is not None:
         import capo_eventbridge.types.replay_state
 
-        out["state"] = capo_eventbridge.types.replay_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.replay_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["replay_start_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["ReplayStartTime"]
             )
         )

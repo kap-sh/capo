@@ -45,7 +45,7 @@ class CreateIngestConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestConfigurationRequest) -> dict:
+def _serialize_json(value: CreateIngestConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -57,13 +57,13 @@ def serialize_json(value: CreateIngestConfigurationRequest) -> dict:
         import capo_ivs_realtime.types.participant_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.serialize_json(
+            capo_ivs_realtime.types.participant_attributes._serialize_json(
                 value["attributes"]
             )
         )
     import capo_ivs_realtime.types.ingest_protocol
 
-    out["ingestProtocol"] = capo_ivs_realtime.types.ingest_protocol.serialize_json(
+    out["ingestProtocol"] = capo_ivs_realtime.types.ingest_protocol._serialize_json(
         value["ingest_protocol"]
     )
     if "insecure_ingest" in value:
@@ -73,5 +73,5 @@ def serialize_json(value: CreateIngestConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._serialize_json(value["tags"])
     return out

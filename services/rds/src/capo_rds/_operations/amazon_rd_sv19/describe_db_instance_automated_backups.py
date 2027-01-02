@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceAutomatedBackupNotFound":
-            raise capo_rds.errors.db_instance_automated_backup_not_found_fault.DBInstanceAutomatedBackupNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_automated_backup_not_found_fault.DBInstanceAutomatedBackupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeDBInstanceAutomatedBackupsResult")
-    out: capo_rds.types.db_instance_automated_backup_message.DBInstanceAutomatedBackupMessage = capo_rds.types.db_instance_automated_backup_message.deserialize_query(
+    out: capo_rds.types.db_instance_automated_backup_message.DBInstanceAutomatedBackupMessage = capo_rds.types.db_instance_automated_backup_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeDBInstanceAutomatedBackupsResult")
-    out: capo_rds.types.db_instance_automated_backup_message.DBInstanceAutomatedBackupMessage = capo_rds.types.db_instance_automated_backup_message.deserialize_query(
+    out: capo_rds.types.db_instance_automated_backup_message.DBInstanceAutomatedBackupMessage = capo_rds.types.db_instance_automated_backup_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBInstanceAutomatedBackups"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_instance_automated_backups_message.serialize_query(
+    capo_rds.types.describe_db_instance_automated_backups_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

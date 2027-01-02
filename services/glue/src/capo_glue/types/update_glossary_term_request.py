@@ -30,7 +30,7 @@ class UpdateGlossaryTermRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGlossaryTermRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGlossaryTermRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     if "name" in value:

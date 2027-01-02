@@ -9,21 +9,21 @@ VpcConfigs: TypeAlias = list["capo_securityagent.types.vpc_config.VpcConfig"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigs) -> list:
+def _serialize_json(value: VpcConfigs) -> list:
     import capo_securityagent.types.vpc_config
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.vpc_config.serialize_json(item))
+        out.append(capo_securityagent.types.vpc_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> VpcConfigs:
+def _deserialize_json(data: list) -> VpcConfigs:
     import capo_securityagent.types.vpc_config
 
     out: VpcConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.vpc_config.deserialize_json(item))
+        out.append(capo_securityagent.types.vpc_config._deserialize_json(item))
     return out

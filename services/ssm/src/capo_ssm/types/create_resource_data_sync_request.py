@@ -29,14 +29,14 @@ class CreateResourceDataSyncRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResourceDataSyncRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResourceDataSyncRequest) -> dict:
     out: dict = {}
     out["SyncName"] = value["sync_name"]
     if "s3_destination" in value:
         import capo_ssm.types.resource_data_sync_s3_destination
 
         out["S3Destination"] = (
-            capo_ssm.types.resource_data_sync_s3_destination.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_s3_destination._serialize_aws_json_1_1(
                 value["s3_destination"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateResourceDataSyncRequest) -> dict:
         import capo_ssm.types.resource_data_sync_source
 
         out["SyncSource"] = (
-            capo_ssm.types.resource_data_sync_source.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_source._serialize_aws_json_1_1(
                 value["sync_source"]
             )
         )

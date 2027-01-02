@@ -31,13 +31,13 @@ class IntermediateTableInheritedConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
+def _deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
     out: IntermediateTableInheritedConstraints = {}  # type: ignore[typeddict-item]
     if data.get("additionalAnalyses") is not None:
         import capo_cleanrooms.types.inherited_additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.inherited_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.inherited_additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
         import capo_cleanrooms.types.inherited_allowed_additional_analyses
 
         out["allowed_additional_analyses"] = (
-            capo_cleanrooms.types.inherited_allowed_additional_analyses.deserialize_json(
+            capo_cleanrooms.types.inherited_allowed_additional_analyses._deserialize_json(
                 data["allowedAdditionalAnalyses"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
         import capo_cleanrooms.types.inherited_allowed_result_receivers
 
         out["allowed_result_receivers"] = (
-            capo_cleanrooms.types.inherited_allowed_result_receivers.deserialize_json(
+            capo_cleanrooms.types.inherited_allowed_result_receivers._deserialize_json(
                 data["allowedResultReceivers"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> IntermediateTableInheritedConstraints:
         import capo_cleanrooms.types.inherited_disallowed_output_columns
 
         out["disallowed_output_columns"] = (
-            capo_cleanrooms.types.inherited_disallowed_output_columns.deserialize_json(
+            capo_cleanrooms.types.inherited_disallowed_output_columns._deserialize_json(
                 data["disallowedOutputColumns"]
             )
         )

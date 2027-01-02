@@ -72,14 +72,14 @@ class ResourceChange(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceChange:
+def _deserialize_query(el: Element) -> ResourceChange:
     out: ResourceChange = {}  # type: ignore[typeddict-item]
     child_policy_action = el.find("PolicyAction")
     if child_policy_action is not None:
         import capo_cloudformation.types.policy_action
 
         out["policy_action"] = (
-            capo_cloudformation.types.policy_action.deserialize_query(
+            capo_cloudformation.types.policy_action._deserialize_query(
                 child_policy_action
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> ResourceChange:
     if child_action is not None:
         import capo_cloudformation.types.change_action
 
-        out["action"] = capo_cloudformation.types.change_action.deserialize_query(
+        out["action"] = capo_cloudformation.types.change_action._deserialize_query(
             child_action
         )
     child_logical_resource_id = el.find("LogicalResourceId")
@@ -103,20 +103,20 @@ def deserialize_query(el: Element) -> ResourceChange:
     if child_replacement is not None:
         import capo_cloudformation.types.replacement
 
-        out["replacement"] = capo_cloudformation.types.replacement.deserialize_query(
+        out["replacement"] = capo_cloudformation.types.replacement._deserialize_query(
             child_replacement
         )
     child_scope = el.find("Scope")
     if child_scope is not None:
         import capo_cloudformation.types.scope
 
-        out["scope"] = capo_cloudformation.types.scope.deserialize_query(child_scope)
+        out["scope"] = capo_cloudformation.types.scope._deserialize_query(child_scope)
     child_resource_drift_status = el.find("ResourceDriftStatus")
     if child_resource_drift_status is not None:
         import capo_cloudformation.types.stack_resource_drift_status
 
         out["resource_drift_status"] = (
-            capo_cloudformation.types.stack_resource_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_resource_drift_status._deserialize_query(
                 child_resource_drift_status
             )
         )
@@ -125,7 +125,7 @@ def deserialize_query(el: Element) -> ResourceChange:
         import capo_cloudformation.types.resource_drift_ignored_attributes
 
         out["resource_drift_ignored_attributes"] = (
-            capo_cloudformation.types.resource_drift_ignored_attributes.deserialize_query(
+            capo_cloudformation.types.resource_drift_ignored_attributes._deserialize_query(
                 child_resource_drift_ignored_attributes
             )
         )
@@ -134,7 +134,7 @@ def deserialize_query(el: Element) -> ResourceChange:
         import capo_cloudformation.types.resource_change_details
 
         out["details"] = (
-            capo_cloudformation.types.resource_change_details.deserialize_query(
+            capo_cloudformation.types.resource_change_details._deserialize_query(
                 child_details
             )
         )
@@ -145,7 +145,7 @@ def deserialize_query(el: Element) -> ResourceChange:
     if child_module_info is not None:
         import capo_cloudformation.types.module_info
 
-        out["module_info"] = capo_cloudformation.types.module_info.deserialize_query(
+        out["module_info"] = capo_cloudformation.types.module_info._deserialize_query(
             child_module_info
         )
     child_before_context = el.find("BeforeContext")

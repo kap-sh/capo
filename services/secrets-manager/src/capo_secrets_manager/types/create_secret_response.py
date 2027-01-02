@@ -27,7 +27,7 @@ class CreateSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSecretResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSecretResponse:
     out: CreateSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSecretResponse:
         import capo_secrets_manager.types.replication_status_list_type
 
         out["replication_status"] = (
-            capo_secrets_manager.types.replication_status_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.replication_status_list_type._deserialize_aws_json_1_1(
                 data["ReplicationStatus"]
             )
         )

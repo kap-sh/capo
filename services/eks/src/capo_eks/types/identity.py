@@ -14,10 +14,10 @@ class Identity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Identity:
+def _deserialize_json(data: dict) -> Identity:
     out: Identity = {}  # type: ignore[typeddict-item]
     if data.get("oidc") is not None:
         import capo_eks.types.oidc
 
-        out["oidc"] = capo_eks.types.oidc.deserialize_json(data["oidc"])
+        out["oidc"] = capo_eks.types.oidc._deserialize_json(data["oidc"])
     return out

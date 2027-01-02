@@ -21,7 +21,7 @@ class NodeGroupUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeGroupUpdateStatus:
+def _deserialize_query(el: Element) -> NodeGroupUpdateStatus:
     out: NodeGroupUpdateStatus = {}  # type: ignore[typeddict-item]
     child_node_group_id = el.find("NodeGroupId")
     if child_node_group_id is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> NodeGroupUpdateStatus:
         import capo_elasticache.types.node_group_member_update_status_list
 
         out["node_group_member_update_status"] = (
-            capo_elasticache.types.node_group_member_update_status_list.deserialize_query(
+            capo_elasticache.types.node_group_member_update_status_list._deserialize_query(
                 child_node_group_member_update_status
             )
         )

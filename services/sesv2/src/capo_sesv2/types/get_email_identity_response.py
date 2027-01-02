@@ -48,12 +48,12 @@ class GetEmailIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailIdentityResponse:
+def _deserialize_json(data: dict) -> GetEmailIdentityResponse:
     out: GetEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:
         import capo_sesv2.types.identity_type
 
-        out["identity_type"] = capo_sesv2.types.identity_type.deserialize_json(
+        out["identity_type"] = capo_sesv2.types.identity_type._deserialize_json(
             data["IdentityType"]
         )
     if data.get("FeedbackForwardingStatus") is not None:
@@ -67,39 +67,41 @@ def deserialize_json(data: dict) -> GetEmailIdentityResponse:
     if data.get("DkimAttributes") is not None:
         import capo_sesv2.types.dkim_attributes
 
-        out["dkim_attributes"] = capo_sesv2.types.dkim_attributes.deserialize_json(
+        out["dkim_attributes"] = capo_sesv2.types.dkim_attributes._deserialize_json(
             data["DkimAttributes"]
         )
     if data.get("MailFromAttributes") is not None:
         import capo_sesv2.types.mail_from_attributes
 
         out["mail_from_attributes"] = (
-            capo_sesv2.types.mail_from_attributes.deserialize_json(
+            capo_sesv2.types.mail_from_attributes._deserialize_json(
                 data["MailFromAttributes"]
             )
         )
     if data.get("Policies") is not None:
         import capo_sesv2.types.policy_map
 
-        out["policies"] = capo_sesv2.types.policy_map.deserialize_json(data["Policies"])
+        out["policies"] = capo_sesv2.types.policy_map._deserialize_json(
+            data["Policies"]
+        )
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     if data.get("ConfigurationSetName") is not None:
         out["configuration_set_name"] = data["ConfigurationSetName"]
     if data.get("VerificationStatus") is not None:
         import capo_sesv2.types.verification_status
 
         out["verification_status"] = (
-            capo_sesv2.types.verification_status.deserialize_json(
+            capo_sesv2.types.verification_status._deserialize_json(
                 data["VerificationStatus"]
             )
         )
     if data.get("VerificationInfo") is not None:
         import capo_sesv2.types.verification_info
 
-        out["verification_info"] = capo_sesv2.types.verification_info.deserialize_json(
+        out["verification_info"] = capo_sesv2.types.verification_info._deserialize_json(
             data["VerificationInfo"]
         )
     return out

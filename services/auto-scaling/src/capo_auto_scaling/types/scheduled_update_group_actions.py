@@ -13,26 +13,26 @@ ScheduledUpdateGroupActions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledUpdateGroupActions:
+def _deserialize_query(el: Element) -> ScheduledUpdateGroupActions:
     import capo_auto_scaling.types.scheduled_update_group_action
 
     out: ScheduledUpdateGroupActions = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.scheduled_update_group_action.deserialize_query(
+            capo_auto_scaling.types.scheduled_update_group_action._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ScheduledUpdateGroupActions:
+def _deserialize_query_flat(parent: Element, tag: str) -> ScheduledUpdateGroupActions:
     import capo_auto_scaling.types.scheduled_update_group_action
 
     out: ScheduledUpdateGroupActions = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.scheduled_update_group_action.deserialize_query(
+            capo_auto_scaling.types.scheduled_update_group_action._deserialize_query(
                 child
             )
         )

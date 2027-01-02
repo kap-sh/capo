@@ -42,7 +42,7 @@ class SingleInstanceHealth(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SingleInstanceHealth:
+def _deserialize_query(el: Element) -> SingleInstanceHealth:
     out: SingleInstanceHealth = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")
     if child_instance_id is not None:
@@ -57,22 +57,24 @@ def deserialize_query(el: Element) -> SingleInstanceHealth:
     if child_causes is not None:
         import capo_elastic_beanstalk.types.causes
 
-        out["causes"] = capo_elastic_beanstalk.types.causes.deserialize_query(
+        out["causes"] = capo_elastic_beanstalk.types.causes._deserialize_query(
             child_causes
         )
     child_launched_at = el.find("LaunchedAt")
     if child_launched_at is not None:
         import capo_elastic_beanstalk.types.launched_at
 
-        out["launched_at"] = capo_elastic_beanstalk.types.launched_at.deserialize_query(
-            child_launched_at
+        out["launched_at"] = (
+            capo_elastic_beanstalk.types.launched_at._deserialize_query(
+                child_launched_at
+            )
         )
     child_application_metrics = el.find("ApplicationMetrics")
     if child_application_metrics is not None:
         import capo_elastic_beanstalk.types.application_metrics
 
         out["application_metrics"] = (
-            capo_elastic_beanstalk.types.application_metrics.deserialize_query(
+            capo_elastic_beanstalk.types.application_metrics._deserialize_query(
                 child_application_metrics
             )
         )
@@ -80,14 +82,14 @@ def deserialize_query(el: Element) -> SingleInstanceHealth:
     if child_system is not None:
         import capo_elastic_beanstalk.types.system_status
 
-        out["system"] = capo_elastic_beanstalk.types.system_status.deserialize_query(
+        out["system"] = capo_elastic_beanstalk.types.system_status._deserialize_query(
             child_system
         )
     child_deployment = el.find("Deployment")
     if child_deployment is not None:
         import capo_elastic_beanstalk.types.deployment
 
-        out["deployment"] = capo_elastic_beanstalk.types.deployment.deserialize_query(
+        out["deployment"] = capo_elastic_beanstalk.types.deployment._deserialize_query(
             child_deployment
         )
     child_availability_zone = el.find("AvailabilityZone")

@@ -13,19 +13,19 @@ DBClusterStatusInfoList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterStatusInfoList:
+def _deserialize_query(el: Element) -> DBClusterStatusInfoList:
     import capo_rds.types.db_cluster_status_info
 
     out: DBClusterStatusInfoList = []
     for child in el.findall("DBClusterStatusInfo"):
-        out.append(capo_rds.types.db_cluster_status_info.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_status_info._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterStatusInfoList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterStatusInfoList:
     import capo_rds.types.db_cluster_status_info
 
     out: DBClusterStatusInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_cluster_status_info.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_status_info._deserialize_query(child))
     return out

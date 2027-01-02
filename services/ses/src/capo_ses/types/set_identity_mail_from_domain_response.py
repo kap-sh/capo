@@ -10,6 +10,6 @@ class SetIdentityMailFromDomainResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetIdentityMailFromDomainResponse:
+def _deserialize_query(el: Element) -> SetIdentityMailFromDomainResponse:
     out: SetIdentityMailFromDomainResponse = {}  # type: ignore[typeddict-item]
     return out

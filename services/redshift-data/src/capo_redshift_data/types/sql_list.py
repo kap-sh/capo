@@ -9,5 +9,5 @@ SqlList: TypeAlias = list["capo_redshift_data.types.statement_string.StatementSt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlList) -> list:
+def _serialize_aws_json_1_1(value: SqlList) -> list:
     return list(value)

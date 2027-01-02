@@ -22,13 +22,13 @@ class CanDbcDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CanDbcDefinition) -> dict:
+def _serialize_aws_json_1_0(value: CanDbcDefinition) -> dict:
     out: dict = {}
     out["networkInterface"] = value["network_interface"]
     import capo_iotfleetwise.types.network_files_list
 
     out["canDbcFiles"] = (
-        capo_iotfleetwise.types.network_files_list.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.network_files_list._serialize_aws_json_1_0(
             value["can_dbc_files"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: CanDbcDefinition) -> dict:
         import capo_iotfleetwise.types.model_signals_map
 
         out["signalsMap"] = (
-            capo_iotfleetwise.types.model_signals_map.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.model_signals_map._serialize_aws_json_1_0(
                 value["signals_map"]
             )
         )

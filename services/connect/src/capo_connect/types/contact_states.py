@@ -9,10 +9,10 @@ ContactStates: TypeAlias = list["capo_connect.types.contact_state.ContactState"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactStates) -> list:
+def _serialize_json(value: ContactStates) -> list:
     import capo_connect.types.contact_state
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.contact_state.serialize_json(item))
+        out.append(capo_connect.types.contact_state._serialize_json(item))
     return out

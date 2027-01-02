@@ -23,11 +23,11 @@ class UpdateThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeRequest) -> dict:
+def _serialize_json(value: UpdateThemeRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.update_theme_data
 
-    out["updatedTheme"] = capo_amplifyuibuilder.types.update_theme_data.serialize_json(
+    out["updatedTheme"] = capo_amplifyuibuilder.types.update_theme_data._serialize_json(
         value["updated_theme"]
     )
     return out

@@ -64,7 +64,7 @@ class StartOutboundVoiceContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
+def _serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -73,7 +73,7 @@ def serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     if "related_contact_id" in value:
@@ -90,14 +90,14 @@ def serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "answer_machine_detection_config" in value:
         import capo_connect.types.answer_machine_detection_config
 
         out["AnswerMachineDetectionConfig"] = (
-            capo_connect.types.answer_machine_detection_config.serialize_json(
+            capo_connect.types.answer_machine_detection_config._serialize_json(
                 value["answer_machine_detection_config"]
             )
         )
@@ -106,13 +106,13 @@ def serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
     if "traffic_type" in value:
         import capo_connect.types.traffic_type
 
-        out["TrafficType"] = capo_connect.types.traffic_type.serialize_json(
+        out["TrafficType"] = capo_connect.types.traffic_type._serialize_json(
             value["traffic_type"]
         )
     if "outbound_strategy" in value:
         import capo_connect.types.outbound_strategy
 
-        out["OutboundStrategy"] = capo_connect.types.outbound_strategy.serialize_json(
+        out["OutboundStrategy"] = capo_connect.types.outbound_strategy._serialize_json(
             value["outbound_strategy"]
         )
     if "ring_timeout_in_seconds" in value:
@@ -120,7 +120,7 @@ def serialize_json(value: StartOutboundVoiceContactRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartOutboundVoiceContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartOutboundVoiceContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

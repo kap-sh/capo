@@ -97,11 +97,11 @@ def build_request(
 
     root = Element("CreateStorageLensGroupRequest")
     if "storage_lens_group" in input_:
-        capo_s3_control.types.storage_lens_group.serialize_xml(
+        capo_s3_control.types.storage_lens_group._serialize_xml(
             input_["storage_lens_group"], root, "StorageLensGroup"
         )
     if "tags" in input_:
-        capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

@@ -21,7 +21,7 @@ class CreateCellRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCellRequest) -> dict:
+def _serialize_json(value: CreateCellRequest) -> dict:
     out: dict = {}
     if "cell_name" in value:
         out["cellName"] = value["cell_name"]
@@ -29,14 +29,14 @@ def serialize_json(value: CreateCellRequest) -> dict:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.serialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._serialize_json(
                 value["cells"]
             )
         )
     if "tags" in value:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.serialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._serialize_json(
             value["tags"]
         )
     return out

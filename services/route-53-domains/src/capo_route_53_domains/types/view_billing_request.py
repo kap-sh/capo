@@ -22,18 +22,18 @@ class ViewBillingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewBillingRequest) -> dict:
+def _serialize_aws_json_1_1(value: ViewBillingRequest) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_route_53_domains.types.timestamp
 
-        out["Start"] = capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
+        out["Start"] = capo_route_53_domains.types.timestamp._serialize_aws_json_1_1(
             value["start"]
         )
     if "end" in value:
         import capo_route_53_domains.types.timestamp
 
-        out["End"] = capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
+        out["End"] = capo_route_53_domains.types.timestamp._serialize_aws_json_1_1(
             value["end"]
         )
     if "marker" in value:
@@ -44,18 +44,18 @@ def serialize_aws_json_1_1(value: ViewBillingRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ViewBillingRequest) -> dict:
+def _serialize_cbor(value: ViewBillingRequest) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_route_53_domains.types.timestamp
 
-        out["Start"] = capo_route_53_domains.types.timestamp.serialize_cbor(
+        out["Start"] = capo_route_53_domains.types.timestamp._serialize_cbor(
             value["start"]
         )
     if "end" in value:
         import capo_route_53_domains.types.timestamp
 
-        out["End"] = capo_route_53_domains.types.timestamp.serialize_cbor(value["end"])
+        out["End"] = capo_route_53_domains.types.timestamp._serialize_cbor(value["end"])
     if "marker" in value:
         out["Marker"] = value["marker"]
     if "max_items" in value:

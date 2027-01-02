@@ -28,24 +28,24 @@ class DescribeImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_aws_json_1_1(
+        out["Names"] = capo_appstream.types.string_list._serialize_aws_json_1_1(
             value["names"]
         )
     if "arns" in value:
         import capo_appstream.types.arn_list
 
-        out["Arns"] = capo_appstream.types.arn_list.serialize_aws_json_1_1(
+        out["Arns"] = capo_appstream.types.arn_list._serialize_aws_json_1_1(
             value["arns"]
         )
     if "type" in value:
         import capo_appstream.types.visibility_type
 
-        out["Type"] = capo_appstream.types.visibility_type.serialize_aws_json_1_1(
+        out["Type"] = capo_appstream.types.visibility_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "next_token" in value:
@@ -56,20 +56,22 @@ def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeImagesRequest) -> dict:
+def _serialize_cbor(value: DescribeImagesRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_appstream.types.string_list
 
-        out["Names"] = capo_appstream.types.string_list.serialize_cbor(value["names"])
+        out["Names"] = capo_appstream.types.string_list._serialize_cbor(value["names"])
     if "arns" in value:
         import capo_appstream.types.arn_list
 
-        out["Arns"] = capo_appstream.types.arn_list.serialize_cbor(value["arns"])
+        out["Arns"] = capo_appstream.types.arn_list._serialize_cbor(value["arns"])
     if "type" in value:
         import capo_appstream.types.visibility_type
 
-        out["Type"] = capo_appstream.types.visibility_type.serialize_cbor(value["type"])
+        out["Type"] = capo_appstream.types.visibility_type._serialize_cbor(
+            value["type"]
+        )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

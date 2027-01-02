@@ -21,7 +21,7 @@ class MLSyntheticDataParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MLSyntheticDataParameters) -> dict:
+def _serialize_json(value: MLSyntheticDataParameters) -> dict:
     out: dict = {}
     out["epsilon"] = (
         "NaN"
@@ -45,14 +45,14 @@ def serialize_json(value: MLSyntheticDataParameters) -> dict:
     import capo_cleanrooms.types.column_classification_details
 
     out["columnClassification"] = (
-        capo_cleanrooms.types.column_classification_details.serialize_json(
+        capo_cleanrooms.types.column_classification_details._serialize_json(
             value["column_classification"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MLSyntheticDataParameters:
+def _deserialize_json(data: dict) -> MLSyntheticDataParameters:
     out: MLSyntheticDataParameters = {}  # type: ignore[typeddict-item]
     if data.get("epsilon") is not None:
         out["epsilon"] = float(data["epsilon"])
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> MLSyntheticDataParameters:
         import capo_cleanrooms.types.column_classification_details
 
         out["column_classification"] = (
-            capo_cleanrooms.types.column_classification_details.deserialize_json(
+            capo_cleanrooms.types.column_classification_details._deserialize_json(
                 data["columnClassification"]
             )
         )

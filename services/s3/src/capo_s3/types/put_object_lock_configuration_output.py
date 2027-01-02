@@ -15,6 +15,6 @@ class PutObjectLockConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutObjectLockConfigurationOutput:
+def _deserialize_xml(el: Element) -> PutObjectLockConfigurationOutput:
     out: PutObjectLockConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -43,7 +43,7 @@ class DescribeContainerGroupPortMappingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOutput:
     out: DescribeContainerGroupPortMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOu
         import capo_gamelift.types.container_group_type
 
         out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_type._deserialize_aws_json_1_1(
                 data["ContainerGroupType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOu
         import capo_gamelift.types.container_group_port_mapping_list
 
         out["container_group_port_mappings"] = (
-            capo_gamelift.types.container_group_port_mapping_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_port_mapping_list._deserialize_aws_json_1_1(
                 data["ContainerGroupPortMappings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeContainerGroupPortMappingsOu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeContainerGroupPortMappingsOutput:
+def _deserialize_cbor(data: dict) -> DescribeContainerGroupPortMappingsOutput:
     out: DescribeContainerGroupPortMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> DescribeContainerGroupPortMappingsOutput:
         import capo_gamelift.types.container_group_type
 
         out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_cbor(
+            capo_gamelift.types.container_group_type._deserialize_cbor(
                 data["ContainerGroupType"]
             )
         )
@@ -103,20 +103,22 @@ def deserialize_cbor(data: dict) -> DescribeContainerGroupPortMappingsOutput:
         import capo_gamelift.types.container_group_port_mapping_list
 
         out["container_group_port_mappings"] = (
-            capo_gamelift.types.container_group_port_mapping_list.deserialize_cbor(
+            capo_gamelift.types.container_group_port_mapping_list._deserialize_cbor(
                 data["ContainerGroupPortMappings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeContainerGroupPortMappingsOutput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: DescribeContainerGroupPortMappingsOutput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_group_port_mappings" in value:
         import capo_gamelift.types.container_group_port_mapping_list
 
         out["container_group_port_mappings"] = (
-            capo_gamelift.types.container_group_port_mapping_list.redact_sensitive(
+            capo_gamelift.types.container_group_port_mapping_list._redact_sensitive(
                 value["container_group_port_mappings"]
             )
         )

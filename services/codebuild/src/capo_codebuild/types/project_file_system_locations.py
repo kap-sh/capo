@@ -11,20 +11,20 @@ ProjectFileSystemLocations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectFileSystemLocations) -> list:
+def _serialize_aws_json_1_1(value: ProjectFileSystemLocations) -> list:
     import capo_codebuild.types.project_file_system_location
 
     out: list = []
     for item in value:
         out.append(
-            capo_codebuild.types.project_file_system_location.serialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_location._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProjectFileSystemLocations:
+def _deserialize_aws_json_1_1(data: list) -> ProjectFileSystemLocations:
     import capo_codebuild.types.project_file_system_location
 
     out: ProjectFileSystemLocations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ProjectFileSystemLocations:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.project_file_system_location.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_location._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> ProjectFileSystemLocations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectFileSystemLocations) -> list:
+def _serialize_cbor(value: ProjectFileSystemLocations) -> list:
     import capo_codebuild.types.project_file_system_location
 
     out: list = []
     for item in value:
         out.append(
-            capo_codebuild.types.project_file_system_location.serialize_cbor(item)
+            capo_codebuild.types.project_file_system_location._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ProjectFileSystemLocations:
+def _deserialize_cbor(data: list) -> ProjectFileSystemLocations:
     import capo_codebuild.types.project_file_system_location
 
     out: ProjectFileSystemLocations = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> ProjectFileSystemLocations:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.project_file_system_location.deserialize_cbor(item)
+            capo_codebuild.types.project_file_system_location._deserialize_cbor(item)
         )
     return out

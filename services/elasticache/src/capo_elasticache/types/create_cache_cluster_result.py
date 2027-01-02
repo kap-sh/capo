@@ -15,13 +15,13 @@ class CreateCacheClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateCacheClusterResult:
+def _deserialize_query(el: Element) -> CreateCacheClusterResult:
     out: CreateCacheClusterResult = {}  # type: ignore[typeddict-item]
     child_cache_cluster = el.find("CacheCluster")
     if child_cache_cluster is not None:
         import capo_elasticache.types.cache_cluster
 
-        out["cache_cluster"] = capo_elasticache.types.cache_cluster.deserialize_query(
+        out["cache_cluster"] = capo_elasticache.types.cache_cluster._deserialize_query(
             child_cache_cluster
         )
     return out

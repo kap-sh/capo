@@ -16,14 +16,14 @@ class RouteVehicleLicensePlate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleLicensePlate) -> dict:
+def _serialize_json(value: RouteVehicleLicensePlate) -> dict:
     out: dict = {}
     if "last_character" in value:
         out["LastCharacter"] = value["last_character"]
     return out
 
 
-def redact_sensitive(value: RouteVehicleLicensePlate) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleLicensePlate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "last_character" in value:
         out["last_character"] = "*** Sensitive Data Redacted ***"

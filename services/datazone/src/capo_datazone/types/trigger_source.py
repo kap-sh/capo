@@ -16,12 +16,12 @@ class TriggerSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerSource) -> dict:
+def _serialize_json(value: TriggerSource) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_datazone.types.trigger_source_type
 
-        out["type"] = capo_datazone.types.trigger_source_type.serialize_json(
+        out["type"] = capo_datazone.types.trigger_source_type._serialize_json(
             value["type"]
         )
     if "name" in value:
@@ -29,12 +29,12 @@ def serialize_json(value: TriggerSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TriggerSource:
+def _deserialize_json(data: dict) -> TriggerSource:
     out: TriggerSource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_datazone.types.trigger_source_type
 
-        out["type"] = capo_datazone.types.trigger_source_type.deserialize_json(
+        out["type"] = capo_datazone.types.trigger_source_type._deserialize_json(
             data["type"]
         )
     if data.get("name") is not None:

@@ -38,33 +38,35 @@ class IntentResultEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentResultEvent:
+def _deserialize_json(data: dict) -> IntentResultEvent:
     out: IntentResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("inputMode") is not None:
         import capo_lex_runtime_v2.types.input_mode
 
-        out["input_mode"] = capo_lex_runtime_v2.types.input_mode.deserialize_json(
+        out["input_mode"] = capo_lex_runtime_v2.types.input_mode._deserialize_json(
             data["inputMode"]
         )
     if data.get("interpretations") is not None:
         import capo_lex_runtime_v2.types.interpretations
 
         out["interpretations"] = (
-            capo_lex_runtime_v2.types.interpretations.deserialize_json(
+            capo_lex_runtime_v2.types.interpretations._deserialize_json(
                 data["interpretations"]
             )
         )
     if data.get("sessionState") is not None:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.deserialize_json(
-            data["sessionState"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._deserialize_json(
+                data["sessionState"]
+            )
         )
     if data.get("requestAttributes") is not None:
         import capo_lex_runtime_v2.types.string_map
 
         out["request_attributes"] = (
-            capo_lex_runtime_v2.types.string_map.deserialize_json(
+            capo_lex_runtime_v2.types.string_map._deserialize_json(
                 data["requestAttributes"]
             )
         )
@@ -76,28 +78,30 @@ def deserialize_json(data: dict) -> IntentResultEvent:
         import capo_lex_runtime_v2.types.recognized_bot_member
 
         out["recognized_bot_member"] = (
-            capo_lex_runtime_v2.types.recognized_bot_member.deserialize_json(
+            capo_lex_runtime_v2.types.recognized_bot_member._deserialize_json(
                 data["recognizedBotMember"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> IntentResultEvent:
+def _deserialize_event_json(message: Message) -> IntentResultEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: IntentResultEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: IntentResultEvent) -> dict[str, Any]:
+def _redact_sensitive(value: IntentResultEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.redact_sensitive(
-            value["session_state"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._redact_sensitive(
+                value["session_state"]
+            )
         )
     return out

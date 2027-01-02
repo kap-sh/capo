@@ -16,26 +16,26 @@ class GeospatialPointStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialPointStyle) -> dict:
+def _serialize_json(value: GeospatialPointStyle) -> dict:
     out: dict = {}
     if "circle_symbol_style" in value:
         import capo_quicksight.types.geospatial_circle_symbol_style
 
         out["CircleSymbolStyle"] = (
-            capo_quicksight.types.geospatial_circle_symbol_style.serialize_json(
+            capo_quicksight.types.geospatial_circle_symbol_style._serialize_json(
                 value["circle_symbol_style"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialPointStyle:
+def _deserialize_json(data: dict) -> GeospatialPointStyle:
     out: GeospatialPointStyle = {}  # type: ignore[typeddict-item]
     if data.get("CircleSymbolStyle") is not None:
         import capo_quicksight.types.geospatial_circle_symbol_style
 
         out["circle_symbol_style"] = (
-            capo_quicksight.types.geospatial_circle_symbol_style.deserialize_json(
+            capo_quicksight.types.geospatial_circle_symbol_style._deserialize_json(
                 data["CircleSymbolStyle"]
             )
         )

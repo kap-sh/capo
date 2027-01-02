@@ -11,9 +11,9 @@ LineageEventProcessingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageEventProcessingStatus) -> str:
+def _serialize_json(value: LineageEventProcessingStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LineageEventProcessingStatus:
+def _deserialize_json(data: str) -> LineageEventProcessingStatus:
     return cast(LineageEventProcessingStatus, data)

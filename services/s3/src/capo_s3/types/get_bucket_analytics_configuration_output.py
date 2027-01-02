@@ -18,14 +18,14 @@ class GetBucketAnalyticsConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketAnalyticsConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketAnalyticsConfigurationOutput:
     out: GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_analytics_configuration = el.find("AnalyticsConfiguration")
     if child_analytics_configuration is not None:
         import capo_s3.types.analytics_configuration
 
         out["analytics_configuration"] = (
-            capo_s3.types.analytics_configuration.deserialize_xml(
+            capo_s3.types.analytics_configuration._deserialize_xml(
                 child_analytics_configuration
             )
         )

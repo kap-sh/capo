@@ -16,26 +16,26 @@ class ColumnWildcard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnWildcard) -> dict:
+def _serialize_json(value: ColumnWildcard) -> dict:
     out: dict = {}
     if "excluded_column_names" in value:
         import capo_lakeformation.types.column_names
 
         out["ExcludedColumnNames"] = (
-            capo_lakeformation.types.column_names.serialize_json(
+            capo_lakeformation.types.column_names._serialize_json(
                 value["excluded_column_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnWildcard:
+def _deserialize_json(data: dict) -> ColumnWildcard:
     out: ColumnWildcard = {}  # type: ignore[typeddict-item]
     if data.get("ExcludedColumnNames") is not None:
         import capo_lakeformation.types.column_names
 
         out["excluded_column_names"] = (
-            capo_lakeformation.types.column_names.deserialize_json(
+            capo_lakeformation.types.column_names._deserialize_json(
                 data["ExcludedColumnNames"]
             )
         )

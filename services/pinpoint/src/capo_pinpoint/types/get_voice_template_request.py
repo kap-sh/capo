@@ -16,6 +16,6 @@ class GetVoiceTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceTemplateRequest) -> dict:
+def _serialize_json(value: GetVoiceTemplateRequest) -> dict:
     out: dict = {}
     return out

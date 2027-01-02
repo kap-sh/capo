@@ -9,9 +9,9 @@ DefinitionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefinitionType) -> str:
+def _serialize_json(value: DefinitionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DefinitionType:
+def _deserialize_json(data: str) -> DefinitionType:
     return cast(DefinitionType, data)

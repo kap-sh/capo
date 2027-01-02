@@ -11,7 +11,7 @@ EntityDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntityDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> EntityDescriptions:
     import capo_iotthingsgraph.types.entity_description
 
     out: EntityDescriptions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EntityDescriptions:
         if item is None:
             continue
         out.append(
-            capo_iotthingsgraph.types.entity_description.deserialize_aws_json_1_1(item)
+            capo_iotthingsgraph.types.entity_description._deserialize_aws_json_1_1(item)
         )
     return out

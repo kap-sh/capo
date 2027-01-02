@@ -33,7 +33,7 @@ class UpdateBillScenarioRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateBillScenarioRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateBillScenarioRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "name" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: UpdateBillScenarioRequest) -> dict:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["expiresAt"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["expires_at"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateBillScenarioRequest) -> dict:
         import capo_bcm_pricing_calculator.types.group_sharing_preference_enum
 
         out["groupSharingPreference"] = (
-            capo_bcm_pricing_calculator.types.group_sharing_preference_enum.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.group_sharing_preference_enum._serialize_aws_json_1_0(
                 value["group_sharing_preference"]
             )
         )

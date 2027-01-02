@@ -19,13 +19,13 @@ class DescribeEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
     out: DescribeEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EngineVersions") is not None:
         import capo_database_migration_service.types.engine_version_list
 
         out["engine_versions"] = (
-            capo_database_migration_service.types.engine_version_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.engine_version_list._deserialize_aws_json_1_1(
                 data["EngineVersions"]
             )
         )

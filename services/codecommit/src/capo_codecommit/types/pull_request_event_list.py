@@ -11,7 +11,7 @@ PullRequestEventList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PullRequestEventList:
+def _deserialize_aws_json_1_1(data: list) -> PullRequestEventList:
     import capo_codecommit.types.pull_request_event
 
     out: PullRequestEventList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PullRequestEventList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.pull_request_event.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.pull_request_event._deserialize_aws_json_1_1(item)
         )
     return out

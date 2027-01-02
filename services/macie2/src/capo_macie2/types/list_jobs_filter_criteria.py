@@ -20,13 +20,13 @@ class ListJobsFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsFilterCriteria) -> dict:
+def _serialize_json(value: ListJobsFilterCriteria) -> dict:
     out: dict = {}
     if "excludes" in value:
         import capo_macie2.types.__list_of_list_jobs_filter_term
 
         out["excludes"] = (
-            capo_macie2.types.__list_of_list_jobs_filter_term.serialize_json(
+            capo_macie2.types.__list_of_list_jobs_filter_term._serialize_json(
                 value["excludes"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: ListJobsFilterCriteria) -> dict:
         import capo_macie2.types.__list_of_list_jobs_filter_term
 
         out["includes"] = (
-            capo_macie2.types.__list_of_list_jobs_filter_term.serialize_json(
+            capo_macie2.types.__list_of_list_jobs_filter_term._serialize_json(
                 value["includes"]
             )
         )

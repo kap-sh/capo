@@ -11,19 +11,19 @@ UserTrustProviderType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: UserTrustProviderType) -> str:
+def _to_ec2_query_text(value: UserTrustProviderType) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> UserTrustProviderType:
+def _from_ec2_query_text(text: str) -> UserTrustProviderType:
     return cast(UserTrustProviderType, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: UserTrustProviderType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> UserTrustProviderType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> UserTrustProviderType:
+    return _from_ec2_query_text(el.text or "")

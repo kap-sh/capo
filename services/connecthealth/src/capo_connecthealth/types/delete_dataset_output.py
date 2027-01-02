@@ -20,7 +20,7 @@ class DeleteDatasetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDatasetOutput:
+def _deserialize_json(data: dict) -> DeleteDatasetOutput:
     out: DeleteDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DeleteDatasetOutput:
     if data.get("status") is not None:
         import capo_connecthealth.types.dataset_status
 
-        out["status"] = capo_connecthealth.types.dataset_status.deserialize_json(
+        out["status"] = capo_connecthealth.types.dataset_status._deserialize_json(
             data["status"]
         )
     else:

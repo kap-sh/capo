@@ -57,7 +57,7 @@ class UpdateTrialComponentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
     out: dict = {}
     if "trial_component_name" in value:
         out["TrialComponentName"] = value["trial_component_name"]
@@ -67,27 +67,27 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.trial_component_status
 
         out["Status"] = (
-            capo_sagemaker.types.trial_component_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "start_time" in value:
         import capo_sagemaker.types.timestamp
 
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["StartTime"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_sagemaker.types.timestamp
 
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "parameters" in value:
         import capo_sagemaker.types.trial_component_parameters
 
         out["Parameters"] = (
-            capo_sagemaker.types.trial_component_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.list_trial_component_key256
 
         out["ParametersToRemove"] = (
-            capo_sagemaker.types.list_trial_component_key256.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_trial_component_key256._serialize_aws_json_1_1(
                 value["parameters_to_remove"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.trial_component_artifacts
 
         out["InputArtifacts"] = (
-            capo_sagemaker.types.trial_component_artifacts.serialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_artifacts._serialize_aws_json_1_1(
                 value["input_artifacts"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.list_trial_component_key256
 
         out["InputArtifactsToRemove"] = (
-            capo_sagemaker.types.list_trial_component_key256.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_trial_component_key256._serialize_aws_json_1_1(
                 value["input_artifacts_to_remove"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.trial_component_artifacts
 
         out["OutputArtifacts"] = (
-            capo_sagemaker.types.trial_component_artifacts.serialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_artifacts._serialize_aws_json_1_1(
                 value["output_artifacts"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_1(value: UpdateTrialComponentRequest) -> dict:
         import capo_sagemaker.types.list_trial_component_key256
 
         out["OutputArtifactsToRemove"] = (
-            capo_sagemaker.types.list_trial_component_key256.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_trial_component_key256._serialize_aws_json_1_1(
                 value["output_artifacts_to_remove"]
             )
         )

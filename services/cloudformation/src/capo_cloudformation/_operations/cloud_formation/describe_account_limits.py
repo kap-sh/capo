@@ -42,7 +42,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_cloudformation.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_cloudformation.types.describe_account_limits_output.deserialize_query(
+    out: capo_cloudformation.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_cloudformation.types.describe_account_limits_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeAccountLimitsResult")
-    out: capo_cloudformation.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_cloudformation.types.describe_account_limits_output.deserialize_query(
+    out: capo_cloudformation.types.describe_account_limits_output.DescribeAccountLimitsOutput = capo_cloudformation.types.describe_account_limits_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeAccountLimits"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.describe_account_limits_input.serialize_query(
+    capo_cloudformation.types.describe_account_limits_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

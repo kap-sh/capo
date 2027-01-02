@@ -37,7 +37,7 @@ class TooltipSheetDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipSheetDefinition) -> dict:
+def _serialize_json(value: TooltipSheetDefinition) -> dict:
     out: dict = {}
     out["SheetId"] = value["sheet_id"]
     if "name" in value:
@@ -45,33 +45,35 @@ def serialize_json(value: TooltipSheetDefinition) -> dict:
     if "visuals" in value:
         import capo_quicksight.types.tooltip_sheet_visual_list
 
-        out["Visuals"] = capo_quicksight.types.tooltip_sheet_visual_list.serialize_json(
-            value["visuals"]
+        out["Visuals"] = (
+            capo_quicksight.types.tooltip_sheet_visual_list._serialize_json(
+                value["visuals"]
+            )
         )
     if "text_boxes" in value:
         import capo_quicksight.types.tooltip_sheet_text_box_list
 
         out["TextBoxes"] = (
-            capo_quicksight.types.tooltip_sheet_text_box_list.serialize_json(
+            capo_quicksight.types.tooltip_sheet_text_box_list._serialize_json(
                 value["text_boxes"]
             )
         )
     if "images" in value:
         import capo_quicksight.types.tooltip_sheet_image_list
 
-        out["Images"] = capo_quicksight.types.tooltip_sheet_image_list.serialize_json(
+        out["Images"] = capo_quicksight.types.tooltip_sheet_image_list._serialize_json(
             value["images"]
         )
     if "layouts" in value:
         import capo_quicksight.types.layout_list
 
-        out["Layouts"] = capo_quicksight.types.layout_list.serialize_json(
+        out["Layouts"] = capo_quicksight.types.layout_list._serialize_json(
             value["layouts"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TooltipSheetDefinition:
+def _deserialize_json(data: dict) -> TooltipSheetDefinition:
     out: TooltipSheetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> TooltipSheetDefinition:
         import capo_quicksight.types.tooltip_sheet_visual_list
 
         out["visuals"] = (
-            capo_quicksight.types.tooltip_sheet_visual_list.deserialize_json(
+            capo_quicksight.types.tooltip_sheet_visual_list._deserialize_json(
                 data["Visuals"]
             )
         )
@@ -91,45 +93,49 @@ def deserialize_json(data: dict) -> TooltipSheetDefinition:
         import capo_quicksight.types.tooltip_sheet_text_box_list
 
         out["text_boxes"] = (
-            capo_quicksight.types.tooltip_sheet_text_box_list.deserialize_json(
+            capo_quicksight.types.tooltip_sheet_text_box_list._deserialize_json(
                 data["TextBoxes"]
             )
         )
     if data.get("Images") is not None:
         import capo_quicksight.types.tooltip_sheet_image_list
 
-        out["images"] = capo_quicksight.types.tooltip_sheet_image_list.deserialize_json(
-            data["Images"]
+        out["images"] = (
+            capo_quicksight.types.tooltip_sheet_image_list._deserialize_json(
+                data["Images"]
+            )
         )
     if data.get("Layouts") is not None:
         import capo_quicksight.types.layout_list
 
-        out["layouts"] = capo_quicksight.types.layout_list.deserialize_json(
+        out["layouts"] = capo_quicksight.types.layout_list._deserialize_json(
             data["Layouts"]
         )
     return out
 
 
-def redact_sensitive(value: TooltipSheetDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: TooltipSheetDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "visuals" in value:
         import capo_quicksight.types.tooltip_sheet_visual_list
 
         out["visuals"] = (
-            capo_quicksight.types.tooltip_sheet_visual_list.redact_sensitive(
+            capo_quicksight.types.tooltip_sheet_visual_list._redact_sensitive(
                 value["visuals"]
             )
         )
     if "images" in value:
         import capo_quicksight.types.tooltip_sheet_image_list
 
-        out["images"] = capo_quicksight.types.tooltip_sheet_image_list.redact_sensitive(
-            value["images"]
+        out["images"] = (
+            capo_quicksight.types.tooltip_sheet_image_list._redact_sensitive(
+                value["images"]
+            )
         )
     if "layouts" in value:
         import capo_quicksight.types.layout_list
 
-        out["layouts"] = capo_quicksight.types.layout_list.redact_sensitive(
+        out["layouts"] = capo_quicksight.types.layout_list._redact_sensitive(
             value["layouts"]
         )
     return out

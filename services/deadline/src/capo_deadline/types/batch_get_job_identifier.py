@@ -20,7 +20,7 @@ class BatchGetJobIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetJobIdentifier) -> dict:
+def _serialize_json(value: BatchGetJobIdentifier) -> dict:
     out: dict = {}
     out["farmId"] = value["farm_id"]
     out["queueId"] = value["queue_id"]

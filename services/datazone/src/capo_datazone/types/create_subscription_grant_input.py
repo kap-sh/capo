@@ -42,21 +42,23 @@ class CreateSubscriptionGrantInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionGrantInput) -> dict:
+def _serialize_json(value: CreateSubscriptionGrantInput) -> dict:
     out: dict = {}
     out["environmentIdentifier"] = value["environment_identifier"]
     if "subscription_target_identifier" in value:
         out["subscriptionTargetIdentifier"] = value["subscription_target_identifier"]
     import capo_datazone.types.granted_entity_input
 
-    out["grantedEntity"] = capo_datazone.types.granted_entity_input.serialize_json(
+    out["grantedEntity"] = capo_datazone.types.granted_entity_input._serialize_json(
         value["granted_entity"]
     )
     if "asset_target_names" in value:
         import capo_datazone.types.asset_target_names
 
-        out["assetTargetNames"] = capo_datazone.types.asset_target_names.serialize_json(
-            value["asset_target_names"]
+        out["assetTargetNames"] = (
+            capo_datazone.types.asset_target_names._serialize_json(
+                value["asset_target_names"]
+            )
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -64,7 +66,7 @@ def serialize_json(value: CreateSubscriptionGrantInput) -> dict:
         import capo_datazone.types.subscribed_principal_input
 
         out["subscribedPrincipal"] = (
-            capo_datazone.types.subscribed_principal_input.serialize_json(
+            capo_datazone.types.subscribed_principal_input._serialize_json(
                 value["subscribed_principal"]
             )
         )
@@ -72,7 +74,7 @@ def serialize_json(value: CreateSubscriptionGrantInput) -> dict:
         import capo_datazone.types.subscribed_location
 
         out["subscribedLocation"] = (
-            capo_datazone.types.subscribed_location.serialize_json(
+            capo_datazone.types.subscribed_location._serialize_json(
                 value["subscribed_location"]
             )
         )

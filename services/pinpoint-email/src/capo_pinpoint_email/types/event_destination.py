@@ -40,7 +40,7 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventDestination:
+def _deserialize_json(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_email.types.event_types
 
         out["matching_event_types"] = (
-            capo_pinpoint_email.types.event_types.deserialize_json(
+            capo_pinpoint_email.types.event_types._deserialize_json(
                 data["MatchingEventTypes"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_email.types.kinesis_firehose_destination
 
         out["kinesis_firehose_destination"] = (
-            capo_pinpoint_email.types.kinesis_firehose_destination.deserialize_json(
+            capo_pinpoint_email.types.kinesis_firehose_destination._deserialize_json(
                 data["KinesisFirehoseDestination"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_email.types.cloud_watch_destination
 
         out["cloud_watch_destination"] = (
-            capo_pinpoint_email.types.cloud_watch_destination.deserialize_json(
+            capo_pinpoint_email.types.cloud_watch_destination._deserialize_json(
                 data["CloudWatchDestination"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_email.types.sns_destination
 
         out["sns_destination"] = (
-            capo_pinpoint_email.types.sns_destination.deserialize_json(
+            capo_pinpoint_email.types.sns_destination._deserialize_json(
                 data["SnsDestination"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_email.types.pinpoint_destination
 
         out["pinpoint_destination"] = (
-            capo_pinpoint_email.types.pinpoint_destination.deserialize_json(
+            capo_pinpoint_email.types.pinpoint_destination._deserialize_json(
                 data["PinpointDestination"]
             )
         )

@@ -10,9 +10,9 @@ Ac3AttenuationControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3AttenuationControl) -> str:
+def _serialize_json(value: Ac3AttenuationControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3AttenuationControl:
+def _deserialize_json(data: str) -> Ac3AttenuationControl:
     return cast(Ac3AttenuationControl, data)

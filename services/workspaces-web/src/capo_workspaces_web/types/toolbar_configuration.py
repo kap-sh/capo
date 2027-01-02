@@ -27,7 +27,7 @@ class ToolbarConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolbarConfiguration) -> dict:
+def _serialize_json(value: ToolbarConfiguration) -> dict:
     out: dict = {}
     if "toolbar_type" in value:
         out["toolbarType"] = value["toolbar_type"]
@@ -37,7 +37,7 @@ def serialize_json(value: ToolbarConfiguration) -> dict:
         import capo_workspaces_web.types.hidden_toolbar_item_list
 
         out["hiddenToolbarItems"] = (
-            capo_workspaces_web.types.hidden_toolbar_item_list.serialize_json(
+            capo_workspaces_web.types.hidden_toolbar_item_list._serialize_json(
                 value["hidden_toolbar_items"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: ToolbarConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolbarConfiguration:
+def _deserialize_json(data: dict) -> ToolbarConfiguration:
     out: ToolbarConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("toolbarType") is not None:
         out["toolbar_type"] = data["toolbarType"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ToolbarConfiguration:
         import capo_workspaces_web.types.hidden_toolbar_item_list
 
         out["hidden_toolbar_items"] = (
-            capo_workspaces_web.types.hidden_toolbar_item_list.deserialize_json(
+            capo_workspaces_web.types.hidden_toolbar_item_list._deserialize_json(
                 data["hiddenToolbarItems"]
             )
         )

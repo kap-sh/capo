@@ -17,26 +17,26 @@ class SplitDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SplitDocument:
+def _deserialize_aws_json_1_1(data: dict) -> SplitDocument:
     out: SplitDocument = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
     if data.get("Pages") is not None:
         import capo_textract.types.page_list
 
-        out["pages"] = capo_textract.types.page_list.deserialize_aws_json_1_1(
+        out["pages"] = capo_textract.types.page_list._deserialize_aws_json_1_1(
             data["Pages"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SplitDocument:
+def _deserialize_cbor(data: dict) -> SplitDocument:
     out: SplitDocument = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
     if data.get("Pages") is not None:
         import capo_textract.types.page_list
 
-        out["pages"] = capo_textract.types.page_list.deserialize_cbor(data["Pages"])
+        out["pages"] = capo_textract.types.page_list._deserialize_cbor(data["Pages"])
     return out

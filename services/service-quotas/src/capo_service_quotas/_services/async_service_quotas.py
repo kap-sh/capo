@@ -191,7 +191,7 @@ class AsyncServiceQuotasClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -260,7 +260,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateServiceQuotaTemplate")
         )
         input_: capo_service_quotas.types.associate_service_quota_template_request.AssociateServiceQuotaTemplateRequest = {}
@@ -311,7 +311,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSupportCase")
         )
         input_: capo_service_quotas.types.create_support_case_request.CreateSupportCaseRequest = {
@@ -369,7 +369,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceQuotaIncreaseRequestFromTemplate"),
         )
@@ -419,7 +419,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateServiceQuotaTemplate")
         )
         input_: capo_service_quotas.types.disassociate_service_quota_template_request.DisassociateServiceQuotaTemplateRequest = {}
@@ -464,7 +464,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssociationForServiceQuotaTemplate")
         )
         input_: capo_service_quotas.types.get_association_for_service_quota_template_request.GetAssociationForServiceQuotaTemplateRequest = {}
@@ -506,7 +506,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutoManagementConfiguration")
         )
         input_: capo_service_quotas.types.get_auto_management_configuration_request.GetAutoManagementConfigurationRequest = {}
@@ -556,7 +556,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAWSDefaultServiceQuota")
         )
         input_: capo_service_quotas.types.get_aws_default_service_quota_request.GetAWSDefaultServiceQuotaRequest = {
@@ -614,7 +614,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuotaUtilizationReport")
         )
         input_: capo_service_quotas.types.get_quota_utilization_report_request.GetQuotaUtilizationReportRequest = {
@@ -668,7 +668,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequestedServiceQuotaChange")
         )
         input_: capo_service_quotas.types.get_requested_service_quota_change_request.GetRequestedServiceQuotaChangeRequest = {
@@ -724,7 +724,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceQuota")
         )
         input_: capo_service_quotas.types.get_service_quota_request.GetServiceQuotaRequest = {
@@ -785,7 +785,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetServiceQuotaIncreaseRequestFromTemplate"),
         )
@@ -845,7 +845,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAWSDefaultServiceQuotas")
         )
         input_: capo_service_quotas.types.list_aws_default_service_quotas_request.ListAWSDefaultServiceQuotasRequest = {
@@ -942,7 +942,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRequestedServiceQuotaChangeHistory")
         )
         input_: capo_service_quotas.types.list_requested_service_quota_change_history_request.ListRequestedServiceQuotaChangeHistoryRequest = {}
@@ -1053,7 +1053,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRequestedServiceQuotaChangeHistoryByQuota"),
         )
@@ -1162,7 +1162,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceQuotaIncreaseRequestsInTemplate"),
         )
@@ -1264,7 +1264,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceQuotas")
         )
         input_: capo_service_quotas.types.list_service_quotas_request.ListServiceQuotasRequest = {
@@ -1358,7 +1358,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_service_quotas.types.list_services_request.ListServicesRequest = {}
@@ -1434,7 +1434,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_service_quotas.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1495,7 +1495,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutServiceQuotaIncreaseRequestIntoTemplate"),
         )
@@ -1565,7 +1565,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestServiceQuotaIncrease")
         )
         input_: capo_service_quotas.types.request_service_quota_increase_request.RequestServiceQuotaIncreaseRequest = {
@@ -1631,7 +1631,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAutoManagement")
         )
         input_: capo_service_quotas.types.start_auto_management_request.StartAutoManagementRequest = {
@@ -1681,7 +1681,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQuotaUtilizationReport")
         )
         input_: capo_service_quotas.types.start_quota_utilization_report_request.StartQuotaUtilizationReportRequest = {}
@@ -1723,7 +1723,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAutoManagement")
         )
         input_: capo_service_quotas.types.stop_auto_management_request.StopAutoManagementRequest = {}
@@ -1775,7 +1775,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_service_quotas.types.tag_resource_request.TagResourceRequest = {
@@ -1828,7 +1828,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_service_quotas.types.untag_resource_request.UntagResourceRequest = {
@@ -1887,7 +1887,7 @@ class AsyncServiceQuotasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutoManagement")
         )
         input_: capo_service_quotas.types.update_auto_management_request.UpdateAutoManagementRequest = {}

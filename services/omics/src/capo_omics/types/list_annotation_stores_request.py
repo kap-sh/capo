@@ -23,16 +23,16 @@ class ListAnnotationStoresRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnnotationStoresRequest) -> dict:
+def _serialize_json(value: ListAnnotationStoresRequest) -> dict:
     out: dict = {}
     if "ids" in value:
         import capo_omics.types.id_list
 
-        out["ids"] = capo_omics.types.id_list.serialize_json(value["ids"])
+        out["ids"] = capo_omics.types.id_list._serialize_json(value["ids"])
     if "filter" in value:
         import capo_omics.types.list_annotation_stores_filter
 
-        out["filter"] = capo_omics.types.list_annotation_stores_filter.serialize_json(
+        out["filter"] = capo_omics.types.list_annotation_stores_filter._serialize_json(
             value["filter"]
         )
     return out

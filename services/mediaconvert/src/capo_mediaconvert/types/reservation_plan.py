@@ -32,30 +32,32 @@ class ReservationPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservationPlan:
+def _deserialize_json(data: dict) -> ReservationPlan:
     out: ReservationPlan = {}  # type: ignore[typeddict-item]
     if data.get("commitment") is not None:
         import capo_mediaconvert.types.commitment
 
-        out["commitment"] = capo_mediaconvert.types.commitment.deserialize_json(
+        out["commitment"] = capo_mediaconvert.types.commitment._deserialize_json(
             data["commitment"]
         )
     if data.get("expiresAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["expires_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["expires_at"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["expiresAt"]
         )
     if data.get("purchasedAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["purchased_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
-            data["purchasedAt"]
+        out["purchased_at"] = (
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
+                data["purchasedAt"]
+            )
         )
     if data.get("renewalType") is not None:
         import capo_mediaconvert.types.renewal_type
 
-        out["renewal_type"] = capo_mediaconvert.types.renewal_type.deserialize_json(
+        out["renewal_type"] = capo_mediaconvert.types.renewal_type._deserialize_json(
             data["renewalType"]
         )
     if data.get("reservedSlots") is not None:
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> ReservationPlan:
         import capo_mediaconvert.types.reservation_plan_status
 
         out["status"] = (
-            capo_mediaconvert.types.reservation_plan_status.deserialize_json(
+            capo_mediaconvert.types.reservation_plan_status._deserialize_json(
                 data["status"]
             )
         )

@@ -19,38 +19,38 @@ class ScrollBarOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScrollBarOptions) -> dict:
+def _serialize_json(value: ScrollBarOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "visible_range" in value:
         import capo_quicksight.types.visible_range_options
 
         out["VisibleRange"] = (
-            capo_quicksight.types.visible_range_options.serialize_json(
+            capo_quicksight.types.visible_range_options._serialize_json(
                 value["visible_range"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScrollBarOptions:
+def _deserialize_json(data: dict) -> ScrollBarOptions:
     out: ScrollBarOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("VisibleRange") is not None:
         import capo_quicksight.types.visible_range_options
 
         out["visible_range"] = (
-            capo_quicksight.types.visible_range_options.deserialize_json(
+            capo_quicksight.types.visible_range_options._deserialize_json(
                 data["VisibleRange"]
             )
         )

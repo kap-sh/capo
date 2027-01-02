@@ -17,7 +17,7 @@ class ListConfiguredModelAlgorithmsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfiguredModelAlgorithmsResponse:
+def _deserialize_json(data: dict) -> ListConfiguredModelAlgorithmsResponse:
     out: ListConfiguredModelAlgorithmsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListConfiguredModelAlgorithmsResponse:
         import capo_cleanroomsml.types.configured_model_algorithm_list
 
         out["configured_model_algorithms"] = (
-            capo_cleanroomsml.types.configured_model_algorithm_list.deserialize_json(
+            capo_cleanroomsml.types.configured_model_algorithm_list._deserialize_json(
                 data["configuredModelAlgorithms"]
             )
         )

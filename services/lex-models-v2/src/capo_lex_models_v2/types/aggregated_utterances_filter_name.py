@@ -6,5 +6,5 @@ AggregatedUtterancesFilterName: TypeAlias = Literal["Utterance",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatedUtterancesFilterName) -> str:
+def _serialize_json(value: AggregatedUtterancesFilterName) -> str:
     return value

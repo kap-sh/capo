@@ -61,37 +61,37 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     out: dict = {}
     if "any_resource" in value:
         import capo_lakeformation.types.any_resource
 
-        out["AnyResource"] = capo_lakeformation.types.any_resource.serialize_json(
+        out["AnyResource"] = capo_lakeformation.types.any_resource._serialize_json(
             value["any_resource"]
         )
     if "catalog" in value:
         import capo_lakeformation.types.catalog_resource
 
-        out["Catalog"] = capo_lakeformation.types.catalog_resource.serialize_json(
+        out["Catalog"] = capo_lakeformation.types.catalog_resource._serialize_json(
             value["catalog"]
         )
     if "database" in value:
         import capo_lakeformation.types.database_resource
 
-        out["Database"] = capo_lakeformation.types.database_resource.serialize_json(
+        out["Database"] = capo_lakeformation.types.database_resource._serialize_json(
             value["database"]
         )
     if "table" in value:
         import capo_lakeformation.types.table_resource
 
-        out["Table"] = capo_lakeformation.types.table_resource.serialize_json(
+        out["Table"] = capo_lakeformation.types.table_resource._serialize_json(
             value["table"]
         )
     if "table_with_columns" in value:
         import capo_lakeformation.types.table_with_columns_resource
 
         out["TableWithColumns"] = (
-            capo_lakeformation.types.table_with_columns_resource.serialize_json(
+            capo_lakeformation.types.table_with_columns_resource._serialize_json(
                 value["table_with_columns"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: Resource) -> dict:
         import capo_lakeformation.types.data_location_resource
 
         out["DataLocation"] = (
-            capo_lakeformation.types.data_location_resource.serialize_json(
+            capo_lakeformation.types.data_location_resource._serialize_json(
                 value["data_location"]
             )
         )
@@ -107,21 +107,21 @@ def serialize_json(value: Resource) -> dict:
         import capo_lakeformation.types.data_cells_filter_resource
 
         out["DataCellsFilter"] = (
-            capo_lakeformation.types.data_cells_filter_resource.serialize_json(
+            capo_lakeformation.types.data_cells_filter_resource._serialize_json(
                 value["data_cells_filter"]
             )
         )
     if "lf_tag" in value:
         import capo_lakeformation.types.lf_tag_key_resource
 
-        out["LFTag"] = capo_lakeformation.types.lf_tag_key_resource.serialize_json(
+        out["LFTag"] = capo_lakeformation.types.lf_tag_key_resource._serialize_json(
             value["lf_tag"]
         )
     if "lf_tag_policy" in value:
         import capo_lakeformation.types.lf_tag_policy_resource
 
         out["LFTagPolicy"] = (
-            capo_lakeformation.types.lf_tag_policy_resource.serialize_json(
+            capo_lakeformation.types.lf_tag_policy_resource._serialize_json(
                 value["lf_tag_policy"]
             )
         )
@@ -129,58 +129,58 @@ def serialize_json(value: Resource) -> dict:
         import capo_lakeformation.types.lf_tag_expression_resource
 
         out["LFTagExpression"] = (
-            capo_lakeformation.types.lf_tag_expression_resource.serialize_json(
+            capo_lakeformation.types.lf_tag_expression_resource._serialize_json(
                 value["lf_tag_expression"]
             )
         )
     if "rls_policy" in value:
         import capo_lakeformation.types.rls_policy_resource
 
-        out["RLSPolicy"] = capo_lakeformation.types.rls_policy_resource.serialize_json(
+        out["RLSPolicy"] = capo_lakeformation.types.rls_policy_resource._serialize_json(
             value["rls_policy"]
         )
     if "user_defined_function" in value:
         import capo_lakeformation.types.user_defined_function_resource
 
         out["UserDefinedFunction"] = (
-            capo_lakeformation.types.user_defined_function_resource.serialize_json(
+            capo_lakeformation.types.user_defined_function_resource._serialize_json(
                 value["user_defined_function"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("AnyResource") is not None:
         import capo_lakeformation.types.any_resource
 
-        out["any_resource"] = capo_lakeformation.types.any_resource.deserialize_json(
+        out["any_resource"] = capo_lakeformation.types.any_resource._deserialize_json(
             data["AnyResource"]
         )
     if data.get("Catalog") is not None:
         import capo_lakeformation.types.catalog_resource
 
-        out["catalog"] = capo_lakeformation.types.catalog_resource.deserialize_json(
+        out["catalog"] = capo_lakeformation.types.catalog_resource._deserialize_json(
             data["Catalog"]
         )
     if data.get("Database") is not None:
         import capo_lakeformation.types.database_resource
 
-        out["database"] = capo_lakeformation.types.database_resource.deserialize_json(
+        out["database"] = capo_lakeformation.types.database_resource._deserialize_json(
             data["Database"]
         )
     if data.get("Table") is not None:
         import capo_lakeformation.types.table_resource
 
-        out["table"] = capo_lakeformation.types.table_resource.deserialize_json(
+        out["table"] = capo_lakeformation.types.table_resource._deserialize_json(
             data["Table"]
         )
     if data.get("TableWithColumns") is not None:
         import capo_lakeformation.types.table_with_columns_resource
 
         out["table_with_columns"] = (
-            capo_lakeformation.types.table_with_columns_resource.deserialize_json(
+            capo_lakeformation.types.table_with_columns_resource._deserialize_json(
                 data["TableWithColumns"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_lakeformation.types.data_location_resource
 
         out["data_location"] = (
-            capo_lakeformation.types.data_location_resource.deserialize_json(
+            capo_lakeformation.types.data_location_resource._deserialize_json(
                 data["DataLocation"]
             )
         )
@@ -196,21 +196,21 @@ def deserialize_json(data: dict) -> Resource:
         import capo_lakeformation.types.data_cells_filter_resource
 
         out["data_cells_filter"] = (
-            capo_lakeformation.types.data_cells_filter_resource.deserialize_json(
+            capo_lakeformation.types.data_cells_filter_resource._deserialize_json(
                 data["DataCellsFilter"]
             )
         )
     if data.get("LFTag") is not None:
         import capo_lakeformation.types.lf_tag_key_resource
 
-        out["lf_tag"] = capo_lakeformation.types.lf_tag_key_resource.deserialize_json(
+        out["lf_tag"] = capo_lakeformation.types.lf_tag_key_resource._deserialize_json(
             data["LFTag"]
         )
     if data.get("LFTagPolicy") is not None:
         import capo_lakeformation.types.lf_tag_policy_resource
 
         out["lf_tag_policy"] = (
-            capo_lakeformation.types.lf_tag_policy_resource.deserialize_json(
+            capo_lakeformation.types.lf_tag_policy_resource._deserialize_json(
                 data["LFTagPolicy"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_lakeformation.types.lf_tag_expression_resource
 
         out["lf_tag_expression"] = (
-            capo_lakeformation.types.lf_tag_expression_resource.deserialize_json(
+            capo_lakeformation.types.lf_tag_expression_resource._deserialize_json(
                 data["LFTagExpression"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_lakeformation.types.rls_policy_resource
 
         out["rls_policy"] = (
-            capo_lakeformation.types.rls_policy_resource.deserialize_json(
+            capo_lakeformation.types.rls_policy_resource._deserialize_json(
                 data["RLSPolicy"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_lakeformation.types.user_defined_function_resource
 
         out["user_defined_function"] = (
-            capo_lakeformation.types.user_defined_function_resource.deserialize_json(
+            capo_lakeformation.types.user_defined_function_resource._deserialize_json(
                 data["UserDefinedFunction"]
             )
         )

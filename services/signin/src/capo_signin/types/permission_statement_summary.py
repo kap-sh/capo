@@ -17,7 +17,7 @@ class PermissionStatementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionStatementSummary:
+def _deserialize_json(data: dict) -> PermissionStatementSummary:
     out: PermissionStatementSummary = {}  # type: ignore[typeddict-item]
     if data.get("sid") is not None:
         out["sid"] = data["sid"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> PermissionStatementSummary:
     if data.get("condition") is not None:
         import capo_signin.types.condition_block
 
-        out["condition"] = capo_signin.types.condition_block.deserialize_json(
+        out["condition"] = capo_signin.types.condition_block._deserialize_json(
             data["condition"]
         )
     return out

@@ -17,13 +17,13 @@ class ReportTaskProgressInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportTaskProgressInput) -> dict:
+def _serialize_aws_json_1_1(value: ReportTaskProgressInput) -> dict:
     out: dict = {}
     out["taskId"] = value["task_id"]
     if "fields" in value:
         import capo_data_pipeline.types.field_list
 
-        out["fields"] = capo_data_pipeline.types.field_list.serialize_aws_json_1_1(
+        out["fields"] = capo_data_pipeline.types.field_list._serialize_aws_json_1_1(
             value["fields"]
         )
     return out

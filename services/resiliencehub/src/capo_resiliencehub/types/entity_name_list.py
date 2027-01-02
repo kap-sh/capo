@@ -9,5 +9,5 @@ EntityNameList: TypeAlias = list["capo_resiliencehub.types.entity_name.EntityNam
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityNameList) -> list:
+def _serialize_json(value: EntityNameList) -> list:
     return list(value)

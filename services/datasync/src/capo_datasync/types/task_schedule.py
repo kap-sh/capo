@@ -19,19 +19,19 @@ class TaskSchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskSchedule) -> dict:
+def _serialize_aws_json_1_1(value: TaskSchedule) -> dict:
     out: dict = {}
     out["ScheduleExpression"] = value["schedule_expression"]
     if "status" in value:
         import capo_datasync.types.schedule_status
 
-        out["Status"] = capo_datasync.types.schedule_status.serialize_aws_json_1_1(
+        out["Status"] = capo_datasync.types.schedule_status._serialize_aws_json_1_1(
             value["status"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaskSchedule:
+def _deserialize_aws_json_1_1(data: dict) -> TaskSchedule:
     out: TaskSchedule = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]
@@ -40,26 +40,26 @@ def deserialize_aws_json_1_1(data: dict) -> TaskSchedule:
     if data.get("Status") is not None:
         import capo_datasync.types.schedule_status
 
-        out["status"] = capo_datasync.types.schedule_status.deserialize_aws_json_1_1(
+        out["status"] = capo_datasync.types.schedule_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskSchedule) -> dict:
+def _serialize_cbor(value: TaskSchedule) -> dict:
     out: dict = {}
     out["ScheduleExpression"] = value["schedule_expression"]
     if "status" in value:
         import capo_datasync.types.schedule_status
 
-        out["Status"] = capo_datasync.types.schedule_status.serialize_cbor(
+        out["Status"] = capo_datasync.types.schedule_status._serialize_cbor(
             value["status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TaskSchedule:
+def _deserialize_cbor(data: dict) -> TaskSchedule:
     out: TaskSchedule = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> TaskSchedule:
     if data.get("Status") is not None:
         import capo_datasync.types.schedule_status
 
-        out["status"] = capo_datasync.types.schedule_status.deserialize_cbor(
+        out["status"] = capo_datasync.types.schedule_status._deserialize_cbor(
             data["Status"]
         )
     return out

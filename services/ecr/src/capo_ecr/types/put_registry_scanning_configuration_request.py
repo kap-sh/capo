@@ -19,19 +19,19 @@ class PutRegistryScanningConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRegistryScanningConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRegistryScanningConfigurationRequest) -> dict:
     out: dict = {}
     if "scan_type" in value:
         import capo_ecr.types.scan_type
 
-        out["scanType"] = capo_ecr.types.scan_type.serialize_aws_json_1_1(
+        out["scanType"] = capo_ecr.types.scan_type._serialize_aws_json_1_1(
             value["scan_type"]
         )
     if "rules" in value:
         import capo_ecr.types.registry_scanning_rule_list
 
         out["rules"] = (
-            capo_ecr.types.registry_scanning_rule_list.serialize_aws_json_1_1(
+            capo_ecr.types.registry_scanning_rule_list._serialize_aws_json_1_1(
                 value["rules"]
             )
         )

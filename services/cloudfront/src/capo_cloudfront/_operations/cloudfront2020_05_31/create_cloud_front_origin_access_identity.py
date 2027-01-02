@@ -49,23 +49,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "CloudFrontOriginAccessIdentityAlreadyExists":
-            raise capo_cloudfront.errors.cloud_front_origin_access_identity_already_exists.CloudFrontOriginAccessIdentityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.cloud_front_origin_access_identity_already_exists.CloudFrontOriginAccessIdentityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "MissingBody":
-            raise capo_cloudfront.errors.missing_body.MissingBody.from_xml(
+            raise capo_cloudfront.errors.missing_body.MissingBody._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCloudFrontOriginAccessIdentities":
-            raise capo_cloudfront.errors.too_many_cloud_front_origin_access_identities.TooManyCloudFrontOriginAccessIdentities.from_xml(
+            raise capo_cloudfront.errors.too_many_cloud_front_origin_access_identities.TooManyCloudFrontOriginAccessIdentities._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cloud_front_origin_access_identity"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -97,7 +97,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["cloud_front_origin_access_identity"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -152,7 +152,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.cloud_front_origin_access_identity_config.serialize_xml(
+    capo_cloudfront.types.cloud_front_origin_access_identity_config._serialize_xml(
         input_["cloud_front_origin_access_identity_config"],
         payload_root,
         "CloudFrontOriginAccessIdentityConfig",

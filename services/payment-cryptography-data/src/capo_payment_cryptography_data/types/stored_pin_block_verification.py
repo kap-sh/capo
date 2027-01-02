@@ -17,20 +17,20 @@ class StoredPinBlockVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StoredPinBlockVerification) -> dict:
+def _serialize_json(value: StoredPinBlockVerification) -> dict:
     out: dict = {}
     out["EncryptedPinBlock"] = value["encrypted_pin_block"]
     import capo_payment_cryptography_data.types.pin_block_format_for_pin_data
 
     out["PinBlockFormat"] = (
-        capo_payment_cryptography_data.types.pin_block_format_for_pin_data.serialize_json(
+        capo_payment_cryptography_data.types.pin_block_format_for_pin_data._serialize_json(
             value["pin_block_format"]
         )
     )
     return out
 
 
-def redact_sensitive(value: StoredPinBlockVerification) -> dict[str, Any]:
+def _redact_sensitive(value: StoredPinBlockVerification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encrypted_pin_block" in value:
         out["encrypted_pin_block"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class UpdateFirewallDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFirewallDomainsOutput:
+def _deserialize_json(data: dict) -> UpdateFirewallDomainsOutput:
     out: UpdateFirewallDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> UpdateFirewallDomainsOutput:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )

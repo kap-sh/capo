@@ -34,7 +34,7 @@ AnnotationValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnnotationValue:
+def _deserialize_json(data: dict) -> AnnotationValue:
     if data.get("NumberValue") is not None:
         return {"NumberValue": float(data["NumberValue"])}
     elif data.get("BooleanValue") is not None:

@@ -19,13 +19,15 @@ class ListPermissionAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPermissionAssociationsResponse:
+def _deserialize_json(data: dict) -> ListPermissionAssociationsResponse:
     out: ListPermissionAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissions") is not None:
         import capo_ram.types.associated_permission_list
 
-        out["permissions"] = capo_ram.types.associated_permission_list.deserialize_json(
-            data["permissions"]
+        out["permissions"] = (
+            capo_ram.types.associated_permission_list._deserialize_json(
+                data["permissions"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

@@ -19,13 +19,13 @@ class UpdateTimeToLiveInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTimeToLiveInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTimeToLiveInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     import capo_dynamodb.types.time_to_live_specification
 
     out["TimeToLiveSpecification"] = (
-        capo_dynamodb.types.time_to_live_specification.serialize_aws_json_1_0(
+        capo_dynamodb.types.time_to_live_specification._serialize_aws_json_1_0(
             value["time_to_live_specification"]
         )
     )

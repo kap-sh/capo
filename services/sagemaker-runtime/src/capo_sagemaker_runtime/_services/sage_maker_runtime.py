@@ -142,7 +142,7 @@ class SageMakerRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SageMakerRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -261,7 +261,7 @@ class SageMakerRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime.types.invoke_endpoint_input
 
-            return capo_sagemaker_runtime.types.invoke_endpoint_input.redact_sensitive(
+            return capo_sagemaker_runtime.types.invoke_endpoint_input._redact_sensitive(
                 input_
             )
 
@@ -270,11 +270,13 @@ class SageMakerRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime.types.invoke_endpoint_output
 
-            return capo_sagemaker_runtime.types.invoke_endpoint_output.redact_sensitive(
-                output
+            return (
+                capo_sagemaker_runtime.types.invoke_endpoint_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeEndpoint",
@@ -391,11 +393,11 @@ class SageMakerRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime.types.invoke_endpoint_async_input
 
-            return capo_sagemaker_runtime.types.invoke_endpoint_async_input.redact_sensitive(
+            return capo_sagemaker_runtime.types.invoke_endpoint_async_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InvokeEndpointAsync", redact_input=_redact_input),
         )
@@ -507,7 +509,7 @@ class SageMakerRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_input
 
-            return capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_input.redact_sensitive(
+            return capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_input._redact_sensitive(
                 input_
             )
 
@@ -516,11 +518,11 @@ class SageMakerRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_output
 
-            return capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_output.redact_sensitive(
+            return capo_sagemaker_runtime.types.invoke_endpoint_with_response_stream_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeEndpointWithResponseStream",

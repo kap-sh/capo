@@ -20,7 +20,7 @@ class InstanceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InstanceConfiguration) -> dict:
     out: dict = {}
     if "cpu" in value:
         out["Cpu"] = value["cpu"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: InstanceConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InstanceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InstanceConfiguration:
     out: InstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Cpu") is not None:
         out["cpu"] = data["Cpu"]

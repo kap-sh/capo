@@ -14,14 +14,14 @@ class IngressAccessLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngressAccessLogs) -> dict:
+def _serialize_json(value: IngressAccessLogs) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
     return out
 
 
-def deserialize_json(data: dict) -> IngressAccessLogs:
+def _deserialize_json(data: dict) -> IngressAccessLogs:
     out: IngressAccessLogs = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]

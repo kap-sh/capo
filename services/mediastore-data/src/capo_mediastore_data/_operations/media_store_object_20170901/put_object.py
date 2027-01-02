@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ContainerNotFoundException":
-            raise capo_mediastore_data.errors.container_not_found_exception.ContainerNotFoundException.from_json(
+            raise capo_mediastore_data.errors.container_not_found_exception.ContainerNotFoundException._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_mediastore_data.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_mediastore_data.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediastore_data.types.put_object_response.PutObjectResponse:
     out: capo_mediastore_data.types.put_object_response.PutObjectResponse = (
-        capo_mediastore_data.types.put_object_response.deserialize_json(
+        capo_mediastore_data.types.put_object_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediastore_data.types.put_object_response.PutObjectResponse:
     out: capo_mediastore_data.types.put_object_response.PutObjectResponse = (
-        capo_mediastore_data.types.put_object_response.deserialize_json(
+        capo_mediastore_data.types.put_object_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,13 +124,13 @@ def build_request(
         headers["Cache-Control"] = input_["cache_control"]
     if "storage_class" in input_:
         headers["x-amz-storage-class"] = (
-            capo_mediastore_data.types.storage_class.serialize_json(
+            capo_mediastore_data.types.storage_class._serialize_json(
                 input_["storage_class"]
             )
         )
     if "upload_availability" in input_:
         headers["x-amz-upload-availability"] = (
-            capo_mediastore_data.types.upload_availability.serialize_json(
+            capo_mediastore_data.types.upload_availability._serialize_json(
                 input_["upload_availability"]
             )
         )
@@ -192,13 +192,13 @@ async def async_build_request(
         headers["Cache-Control"] = input_["cache_control"]
     if "storage_class" in input_:
         headers["x-amz-storage-class"] = (
-            capo_mediastore_data.types.storage_class.serialize_json(
+            capo_mediastore_data.types.storage_class._serialize_json(
                 input_["storage_class"]
             )
         )
     if "upload_availability" in input_:
         headers["x-amz-upload-availability"] = (
-            capo_mediastore_data.types.upload_availability.serialize_json(
+            capo_mediastore_data.types.upload_availability._serialize_json(
                 input_["upload_availability"]
             )
         )

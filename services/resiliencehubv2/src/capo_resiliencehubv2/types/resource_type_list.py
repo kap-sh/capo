@@ -6,5 +6,5 @@ ResourceTypeList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceTypeList:
+def _deserialize_json(data: list) -> ResourceTypeList:
     return [item for item in data if item is not None]

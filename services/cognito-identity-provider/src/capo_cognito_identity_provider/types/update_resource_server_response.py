@@ -18,13 +18,13 @@ class UpdateResourceServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateResourceServerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateResourceServerResponse:
     out: UpdateResourceServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceServer") is not None:
         import capo_cognito_identity_provider.types.resource_server_type
 
         out["resource_server"] = (
-            capo_cognito_identity_provider.types.resource_server_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_server_type._deserialize_aws_json_1_1(
                 data["ResourceServer"]
             )
         )

@@ -11,12 +11,12 @@ __listOfJobEngineVersion: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfJobEngineVersion:
+def _deserialize_json(data: list) -> __listOfJobEngineVersion:
     import capo_mediaconvert.types.job_engine_version
 
     out: __listOfJobEngineVersion = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.job_engine_version.deserialize_json(item))
+        out.append(capo_mediaconvert.types.job_engine_version._deserialize_json(item))
     return out

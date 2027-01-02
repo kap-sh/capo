@@ -81,7 +81,7 @@ class InfrastructureConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InfrastructureConfiguration:
+def _deserialize_json(data: dict) -> InfrastructureConfiguration:
     out: InfrastructureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
         import capo_imagebuilder.types.instance_type_list
 
         out["instance_types"] = (
-            capo_imagebuilder.types.instance_type_list.deserialize_json(
+            capo_imagebuilder.types.instance_type_list._deserialize_json(
                 data["instanceTypes"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
         import capo_imagebuilder.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_imagebuilder.types.security_group_ids.deserialize_json(
+            capo_imagebuilder.types.security_group_ids._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
     if data.get("logging") is not None:
         import capo_imagebuilder.types.logging
 
-        out["logging"] = capo_imagebuilder.types.logging.deserialize_json(
+        out["logging"] = capo_imagebuilder.types.logging._deserialize_json(
             data["logging"]
         )
     if data.get("keyPair") is not None:
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
         import capo_imagebuilder.types.resource_tag_map
 
         out["resource_tags"] = (
-            capo_imagebuilder.types.resource_tag_map.deserialize_json(
+            capo_imagebuilder.types.resource_tag_map._deserialize_json(
                 data["resourceTags"]
             )
         )
@@ -137,18 +137,18 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
         import capo_imagebuilder.types.instance_metadata_options
 
         out["instance_metadata_options"] = (
-            capo_imagebuilder.types.instance_metadata_options.deserialize_json(
+            capo_imagebuilder.types.instance_metadata_options._deserialize_json(
                 data["instanceMetadataOptions"]
             )
         )
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("placement") is not None:
         import capo_imagebuilder.types.placement
 
-        out["placement"] = capo_imagebuilder.types.placement.deserialize_json(
+        out["placement"] = capo_imagebuilder.types.placement._deserialize_json(
             data["placement"]
         )
     if data.get("terminateInstanceOnCompletion") is not None:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> InfrastructureConfiguration:
         import capo_imagebuilder.types.parent_instance_configuration
 
         out["parent_instance"] = (
-            capo_imagebuilder.types.parent_instance_configuration.deserialize_json(
+            capo_imagebuilder.types.parent_instance_configuration._deserialize_json(
                 data["parentInstance"]
             )
         )

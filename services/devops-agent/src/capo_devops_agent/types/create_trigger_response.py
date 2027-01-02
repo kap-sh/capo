@@ -16,12 +16,12 @@ class CreateTriggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTriggerResponse:
+def _deserialize_json(data: dict) -> CreateTriggerResponse:
     out: CreateTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("trigger") is not None:
         import capo_devops_agent.types.trigger
 
-        out["trigger"] = capo_devops_agent.types.trigger.deserialize_json(
+        out["trigger"] = capo_devops_agent.types.trigger._deserialize_json(
             data["trigger"]
         )
     else:

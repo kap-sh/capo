@@ -22,14 +22,14 @@ class PiiEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PiiEntity:
+def _deserialize_aws_json_1_1(data: dict) -> PiiEntity:
     out: PiiEntity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
     if data.get("Type") is not None:
         import capo_comprehend.types.pii_entity_type
 
-        out["type"] = capo_comprehend.types.pii_entity_type.deserialize_aws_json_1_1(
+        out["type"] = capo_comprehend.types.pii_entity_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("BeginOffset") is not None:
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> PiiEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PiiEntity:
+def _deserialize_cbor(data: dict) -> PiiEntity:
     out: PiiEntity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
     if data.get("Type") is not None:
         import capo_comprehend.types.pii_entity_type
 
-        out["type"] = capo_comprehend.types.pii_entity_type.deserialize_cbor(
+        out["type"] = capo_comprehend.types.pii_entity_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("BeginOffset") is not None:

@@ -53,12 +53,12 @@ class NumericRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericRangeFilter) -> dict:
+def _serialize_json(value: NumericRangeFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "include_minimum" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: NumericRangeFilter) -> dict:
         import capo_quicksight.types.numeric_range_filter_value
 
         out["RangeMinimum"] = (
-            capo_quicksight.types.numeric_range_filter_value.serialize_json(
+            capo_quicksight.types.numeric_range_filter_value._serialize_json(
                 value["range_minimum"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: NumericRangeFilter) -> dict:
         import capo_quicksight.types.numeric_range_filter_value
 
         out["RangeMaximum"] = (
-            capo_quicksight.types.numeric_range_filter_value.serialize_json(
+            capo_quicksight.types.numeric_range_filter_value._serialize_json(
                 value["range_maximum"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: NumericRangeFilter) -> dict:
         import capo_quicksight.types.numeric_filter_select_all_options
 
         out["SelectAllOptions"] = (
-            capo_quicksight.types.numeric_filter_select_all_options.serialize_json(
+            capo_quicksight.types.numeric_filter_select_all_options._serialize_json(
                 value["select_all_options"]
             )
         )
@@ -93,27 +93,27 @@ def serialize_json(value: NumericRangeFilter) -> dict:
         import capo_quicksight.types.aggregation_function
 
         out["AggregationFunction"] = (
-            capo_quicksight.types.aggregation_function.serialize_json(
+            capo_quicksight.types.aggregation_function._serialize_json(
                 value["aggregation_function"]
             )
         )
     import capo_quicksight.types.filter_null_option
 
-    out["NullOption"] = capo_quicksight.types.filter_null_option.serialize_json(
+    out["NullOption"] = capo_quicksight.types.filter_null_option._serialize_json(
         value["null_option"]
     )
     if "default_filter_control_configuration" in value:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NumericRangeFilter:
+def _deserialize_json(data: dict) -> NumericRangeFilter:
     out: NumericRangeFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
         import capo_quicksight.types.numeric_range_filter_value
 
         out["range_minimum"] = (
-            capo_quicksight.types.numeric_range_filter_value.deserialize_json(
+            capo_quicksight.types.numeric_range_filter_value._deserialize_json(
                 data["RangeMinimum"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
         import capo_quicksight.types.numeric_range_filter_value
 
         out["range_maximum"] = (
-            capo_quicksight.types.numeric_range_filter_value.deserialize_json(
+            capo_quicksight.types.numeric_range_filter_value._deserialize_json(
                 data["RangeMaximum"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
         import capo_quicksight.types.numeric_filter_select_all_options
 
         out["select_all_options"] = (
-            capo_quicksight.types.numeric_filter_select_all_options.deserialize_json(
+            capo_quicksight.types.numeric_filter_select_all_options._deserialize_json(
                 data["SelectAllOptions"]
             )
         )
@@ -159,14 +159,14 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
         import capo_quicksight.types.aggregation_function
 
         out["aggregation_function"] = (
-            capo_quicksight.types.aggregation_function.deserialize_json(
+            capo_quicksight.types.aggregation_function._deserialize_json(
                 data["AggregationFunction"]
             )
         )
     if data.get("NullOption") is not None:
         import capo_quicksight.types.filter_null_option
 
-        out["null_option"] = capo_quicksight.types.filter_null_option.deserialize_json(
+        out["null_option"] = capo_quicksight.types.filter_null_option._deserialize_json(
             data["NullOption"]
         )
     else:
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> NumericRangeFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )

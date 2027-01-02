@@ -28,7 +28,7 @@ class ImportDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportDatasetRequest) -> dict:
+def _serialize_aws_json_1_0(value: ImportDatasetRequest) -> dict:
     out: dict = {}
     out["SourceDatasetArn"] = value["source_dataset_arn"]
     if "dataset_name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: ImportDatasetRequest) -> dict:
     if "tags" in value:
         import capo_lookoutequipment.types.tag_list
 
-        out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_lookoutequipment.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

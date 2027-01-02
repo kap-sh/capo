@@ -60,7 +60,7 @@ class ClusterRestrictedInstanceGroupSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -> dict:
     out: dict = {}
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.cluster_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.cluster_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.cluster_instance_storage_configs
 
         out["InstanceStorageConfigs"] = (
-            capo_sagemaker.types.cluster_instance_storage_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_storage_configs._serialize_aws_json_1_1(
                 value["instance_storage_configs"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.on_start_deep_health_checks
 
         out["OnStartDeepHealthChecks"] = (
-            capo_sagemaker.types.on_start_deep_health_checks.serialize_aws_json_1_1(
+            capo_sagemaker.types.on_start_deep_health_checks._serialize_aws_json_1_1(
                 value["on_start_deep_health_checks"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.vpc_config
 
         out["OverrideVpcConfig"] = (
-            capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
                 value["override_vpc_config"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.scheduled_update_config
 
         out["ScheduledUpdateConfig"] = (
-            capo_sagemaker.types.scheduled_update_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.scheduled_update_config._serialize_aws_json_1_1(
                 value["scheduled_update_config"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: ClusterRestrictedInstanceGroupSpecification) -
         import capo_sagemaker.types.environment_config
 
         out["EnvironmentConfig"] = (
-            capo_sagemaker.types.environment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.environment_config._serialize_aws_json_1_1(
                 value["environment_config"]
             )
         )

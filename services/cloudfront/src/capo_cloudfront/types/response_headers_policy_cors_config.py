@@ -36,23 +36,23 @@ class ResponseHeadersPolicyCorsConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyCorsConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.response_headers_policy_access_control_allow_origins
 
-    capo_cloudfront.types.response_headers_policy_access_control_allow_origins.serialize_xml(
+    capo_cloudfront.types.response_headers_policy_access_control_allow_origins._serialize_xml(
         value["access_control_allow_origins"], el, "AccessControlAllowOrigins"
     )
     import capo_cloudfront.types.response_headers_policy_access_control_allow_headers
 
-    capo_cloudfront.types.response_headers_policy_access_control_allow_headers.serialize_xml(
+    capo_cloudfront.types.response_headers_policy_access_control_allow_headers._serialize_xml(
         value["access_control_allow_headers"], el, "AccessControlAllowHeaders"
     )
     import capo_cloudfront.types.response_headers_policy_access_control_allow_methods
 
-    capo_cloudfront.types.response_headers_policy_access_control_allow_methods.serialize_xml(
+    capo_cloudfront.types.response_headers_policy_access_control_allow_methods._serialize_xml(
         value["access_control_allow_methods"], el, "AccessControlAllowMethods"
     )
     SubElement(el, "AccessControlAllowCredentials").text = (
@@ -61,7 +61,7 @@ def serialize_xml(
     if "access_control_expose_headers" in value:
         import capo_cloudfront.types.response_headers_policy_access_control_expose_headers
 
-        capo_cloudfront.types.response_headers_policy_access_control_expose_headers.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_access_control_expose_headers._serialize_xml(
             value["access_control_expose_headers"], el, "AccessControlExposeHeaders"
         )
     if "access_control_max_age_sec" in value:
@@ -73,14 +73,14 @@ def serialize_xml(
     )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyCorsConfig:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyCorsConfig:
     out: ResponseHeadersPolicyCorsConfig = {}  # type: ignore[typeddict-item]
     child_access_control_allow_origins = el.find("AccessControlAllowOrigins")
     if child_access_control_allow_origins is not None:
         import capo_cloudfront.types.response_headers_policy_access_control_allow_origins
 
         out["access_control_allow_origins"] = (
-            capo_cloudfront.types.response_headers_policy_access_control_allow_origins.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_access_control_allow_origins._deserialize_xml(
                 child_access_control_allow_origins
             )
         )
@@ -93,7 +93,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyCorsConfig:
         import capo_cloudfront.types.response_headers_policy_access_control_allow_headers
 
         out["access_control_allow_headers"] = (
-            capo_cloudfront.types.response_headers_policy_access_control_allow_headers.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_access_control_allow_headers._deserialize_xml(
                 child_access_control_allow_headers
             )
         )
@@ -106,7 +106,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyCorsConfig:
         import capo_cloudfront.types.response_headers_policy_access_control_allow_methods
 
         out["access_control_allow_methods"] = (
-            capo_cloudfront.types.response_headers_policy_access_control_allow_methods.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_access_control_allow_methods._deserialize_xml(
                 child_access_control_allow_methods
             )
         )
@@ -126,7 +126,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyCorsConfig:
         import capo_cloudfront.types.response_headers_policy_access_control_expose_headers
 
         out["access_control_expose_headers"] = (
-            capo_cloudfront.types.response_headers_policy_access_control_expose_headers.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_access_control_expose_headers._deserialize_xml(
                 child_access_control_expose_headers
             )
         )

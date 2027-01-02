@@ -14,19 +14,19 @@ class GetBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBotResponse:
+def _deserialize_json(data: dict) -> GetBotResponse:
     out: GetBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Bot") is not None:
         import capo_chime.types.bot
 
-        out["bot"] = capo_chime.types.bot.deserialize_json(data["Bot"])
+        out["bot"] = capo_chime.types.bot._deserialize_json(data["Bot"])
     return out
 
 
-def redact_sensitive(value: GetBotResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBotResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bot" in value:
         import capo_chime.types.bot
 
-        out["bot"] = capo_chime.types.bot.redact_sensitive(value["bot"])
+        out["bot"] = capo_chime.types.bot._redact_sensitive(value["bot"])
     return out

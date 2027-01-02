@@ -19,14 +19,14 @@ class ListResourceRecordSetProtectionsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListResourceRecordSetProtectionsResponse:
+def _deserialize_xml(el: Element) -> ListResourceRecordSetProtectionsResponse:
     out: ListResourceRecordSetProtectionsResponse = {}  # type: ignore[typeddict-item]
     child_resource_record_set_protections = el.find("ResourceRecordSetProtections")
     if child_resource_record_set_protections is not None:
         import capo_route_53.types.resource_record_set_protections
 
         out["resource_record_set_protections"] = (
-            capo_route_53.types.resource_record_set_protections.deserialize_xml(
+            capo_route_53.types.resource_record_set_protections._deserialize_xml(
                 child_resource_record_set_protections
             )
         )

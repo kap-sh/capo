@@ -19,11 +19,11 @@ class MetadataGenerationRunTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataGenerationRunTarget) -> dict:
+def _serialize_json(value: MetadataGenerationRunTarget) -> dict:
     out: dict = {}
     import capo_datazone.types.metadata_generation_target_type
 
-    out["type"] = capo_datazone.types.metadata_generation_target_type.serialize_json(
+    out["type"] = capo_datazone.types.metadata_generation_target_type._serialize_json(
         value["type"]
     )
     out["identifier"] = value["identifier"]
@@ -32,13 +32,13 @@ def serialize_json(value: MetadataGenerationRunTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetadataGenerationRunTarget:
+def _deserialize_json(data: dict) -> MetadataGenerationRunTarget:
     out: MetadataGenerationRunTarget = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_datazone.types.metadata_generation_target_type
 
         out["type"] = (
-            capo_datazone.types.metadata_generation_target_type.deserialize_json(
+            capo_datazone.types.metadata_generation_target_type._deserialize_json(
                 data["type"]
             )
         )

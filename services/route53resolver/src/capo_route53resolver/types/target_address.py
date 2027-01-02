@@ -28,7 +28,7 @@ class TargetAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetAddress) -> dict:
+def _serialize_aws_json_1_1(value: TargetAddress) -> dict:
     out: dict = {}
     if "ip" in value:
         out["Ip"] = value["ip"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: TargetAddress) -> dict:
     if "protocol" in value:
         import capo_route53resolver.types.protocol
 
-        out["Protocol"] = capo_route53resolver.types.protocol.serialize_aws_json_1_1(
+        out["Protocol"] = capo_route53resolver.types.protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "server_name_indication" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: TargetAddress) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetAddress:
+def _deserialize_aws_json_1_1(data: dict) -> TargetAddress:
     out: TargetAddress = {}  # type: ignore[typeddict-item]
     if data.get("Ip") is not None:
         out["ip"] = data["Ip"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetAddress:
     if data.get("Protocol") is not None:
         import capo_route53resolver.types.protocol
 
-        out["protocol"] = capo_route53resolver.types.protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_route53resolver.types.protocol._deserialize_aws_json_1_1(
             data["Protocol"]
         )
     if data.get("ServerNameIndication") is not None:

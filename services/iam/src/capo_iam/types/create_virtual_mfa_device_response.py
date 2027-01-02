@@ -17,14 +17,16 @@ class CreateVirtualMFADeviceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateVirtualMFADeviceResponse:
+def _deserialize_query(el: Element) -> CreateVirtualMFADeviceResponse:
     out: CreateVirtualMFADeviceResponse = {}  # type: ignore[typeddict-item]
     child_virtual_mfa_device = el.find("VirtualMFADevice")
     if child_virtual_mfa_device is not None:
         import capo_iam.types.virtual_mfa_device
 
-        out["virtual_mfa_device"] = capo_iam.types.virtual_mfa_device.deserialize_query(
-            child_virtual_mfa_device
+        out["virtual_mfa_device"] = (
+            capo_iam.types.virtual_mfa_device._deserialize_query(
+                child_virtual_mfa_device
+            )
         )
     else:
         raise DeserializationError(
@@ -33,12 +35,12 @@ def deserialize_query(el: Element) -> CreateVirtualMFADeviceResponse:
     return out
 
 
-def redact_sensitive(value: CreateVirtualMFADeviceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateVirtualMFADeviceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "virtual_mfa_device" in value:
         import capo_iam.types.virtual_mfa_device
 
-        out["virtual_mfa_device"] = capo_iam.types.virtual_mfa_device.redact_sensitive(
+        out["virtual_mfa_device"] = capo_iam.types.virtual_mfa_device._redact_sensitive(
             value["virtual_mfa_device"]
         )
     return out

@@ -186,7 +186,7 @@ class AsyncGeoRoutesClient:
         # resources
         self.provider_resource = AsyncProviderResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGeoRoutesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -324,7 +324,7 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.calculate_isolines_request
 
-            return capo_geo_routes.types.calculate_isolines_request.redact_sensitive(
+            return capo_geo_routes.types.calculate_isolines_request._redact_sensitive(
                 input_
             )
 
@@ -333,11 +333,11 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.calculate_isolines_response
 
-            return capo_geo_routes.types.calculate_isolines_response.redact_sensitive(
+            return capo_geo_routes.types.calculate_isolines_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateIsolines",
@@ -475,7 +475,7 @@ class AsyncGeoRoutesClient:
             import capo_geo_routes.types.calculate_route_matrix_request
 
             return (
-                capo_geo_routes.types.calculate_route_matrix_request.redact_sensitive(
+                capo_geo_routes.types.calculate_route_matrix_request._redact_sensitive(
                     input_
                 )
             )
@@ -486,12 +486,12 @@ class AsyncGeoRoutesClient:
             import capo_geo_routes.types.calculate_route_matrix_response
 
             return (
-                capo_geo_routes.types.calculate_route_matrix_response.redact_sensitive(
+                capo_geo_routes.types.calculate_route_matrix_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRouteMatrix",
@@ -663,7 +663,7 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.calculate_routes_request
 
-            return capo_geo_routes.types.calculate_routes_request.redact_sensitive(
+            return capo_geo_routes.types.calculate_routes_request._redact_sensitive(
                 input_
             )
 
@@ -672,11 +672,11 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.calculate_routes_response
 
-            return capo_geo_routes.types.calculate_routes_response.redact_sensitive(
+            return capo_geo_routes.types.calculate_routes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRoutes",
@@ -834,7 +834,7 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.optimize_waypoints_request
 
-            return capo_geo_routes.types.optimize_waypoints_request.redact_sensitive(
+            return capo_geo_routes.types.optimize_waypoints_request._redact_sensitive(
                 input_
             )
 
@@ -843,11 +843,11 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.optimize_waypoints_response
 
-            return capo_geo_routes.types.optimize_waypoints_response.redact_sensitive(
+            return capo_geo_routes.types.optimize_waypoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "OptimizeWaypoints",
@@ -952,16 +952,18 @@ class AsyncGeoRoutesClient:
         ) -> dict[str, Any]:
             import capo_geo_routes.types.snap_to_roads_request
 
-            return capo_geo_routes.types.snap_to_roads_request.redact_sensitive(input_)
+            return capo_geo_routes.types.snap_to_roads_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_routes.types.snap_to_roads_response.SnapToRoadsResponse",
         ) -> dict[str, Any]:
             import capo_geo_routes.types.snap_to_roads_response
 
-            return capo_geo_routes.types.snap_to_roads_response.redact_sensitive(output)
+            return capo_geo_routes.types.snap_to_roads_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SnapToRoads", redact_input=_redact_input, redact_output=_redact_output

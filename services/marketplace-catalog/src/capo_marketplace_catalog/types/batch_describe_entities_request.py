@@ -16,12 +16,12 @@ class BatchDescribeEntitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeEntitiesRequest) -> dict:
+def _serialize_json(value: BatchDescribeEntitiesRequest) -> dict:
     out: dict = {}
     import capo_marketplace_catalog.types.entity_request_list
 
     out["EntityRequestList"] = (
-        capo_marketplace_catalog.types.entity_request_list.serialize_json(
+        capo_marketplace_catalog.types.entity_request_list._serialize_json(
             value["entity_request_list"]
         )
     )

@@ -40,7 +40,7 @@ class CreateDomainLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainLayoutResponse:
+def _deserialize_json(data: dict) -> CreateDomainLayoutResponse:
     out: CreateDomainLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayoutDefinitionName") is not None:
         out["layout_definition_name"] = data["LayoutDefinitionName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CreateDomainLayoutResponse:
     if data.get("LayoutType") is not None:
         import capo_customer_profiles.types.layout_type
 
-        out["layout_type"] = capo_customer_profiles.types.layout_type.deserialize_json(
+        out["layout_type"] = capo_customer_profiles.types.layout_type._deserialize_json(
             data["LayoutType"]
         )
     else:
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> CreateDomainLayoutResponse:
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -98,14 +98,14 @@ def deserialize_json(data: dict) -> CreateDomainLayoutResponse:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateDomainLayoutResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDomainLayoutResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

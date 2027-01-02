@@ -24,7 +24,7 @@ class WorkloadDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadDataSummary:
+def _deserialize_json(data: dict) -> WorkloadDataSummary:
     out: WorkloadDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("workloadName") is not None:
         out["workload_name"] = data["workloadName"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> WorkloadDataSummary:
     if data.get("status") is not None:
         import capo_launch_wizard.types.workload_status
 
-        out["status"] = capo_launch_wizard.types.workload_status.deserialize_json(
+        out["status"] = capo_launch_wizard.types.workload_status._deserialize_json(
             data["status"]
         )
     if data.get("accountConstraints") is not None:
         import capo_launch_wizard.types.account_constraints_list
 
         out["account_constraints"] = (
-            capo_launch_wizard.types.account_constraints_list.deserialize_json(
+            capo_launch_wizard.types.account_constraints_list._deserialize_json(
                 data["accountConstraints"]
             )
         )

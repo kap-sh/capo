@@ -42,7 +42,7 @@ class ScheduledAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledAction:
+def _deserialize_query(el: Element) -> ScheduledAction:
     out: ScheduledAction = {}  # type: ignore[typeddict-item]
     child_scheduled_action_name = el.find("ScheduledActionName")
     if child_scheduled_action_name is not None:
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> ScheduledAction:
         import capo_redshift.types.scheduled_action_type
 
         out["target_action"] = (
-            capo_redshift.types.scheduled_action_type.deserialize_query(
+            capo_redshift.types.scheduled_action_type._deserialize_query(
                 child_target_action
             )
         )
@@ -71,7 +71,7 @@ def deserialize_query(el: Element) -> ScheduledAction:
     if child_state is not None:
         import capo_redshift.types.scheduled_action_state
 
-        out["state"] = capo_redshift.types.scheduled_action_state.deserialize_query(
+        out["state"] = capo_redshift.types.scheduled_action_state._deserialize_query(
             child_state
         )
     child_next_invocations = el.find("NextInvocations")
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> ScheduledAction:
         import capo_redshift.types.scheduled_action_time_list
 
         out["next_invocations"] = (
-            capo_redshift.types.scheduled_action_time_list.deserialize_query(
+            capo_redshift.types.scheduled_action_time_list._deserialize_query(
                 child_next_invocations
             )
         )
@@ -87,12 +87,12 @@ def deserialize_query(el: Element) -> ScheduledAction:
     if child_start_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["start_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["start_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["end_time"] = capo_redshift.types.t_stamp.deserialize_query(child_end_time)
+        out["end_time"] = capo_redshift.types.t_stamp._deserialize_query(child_end_time)
     return out

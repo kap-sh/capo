@@ -16,6 +16,6 @@ class DeleteRouterNetworkInterfaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRouterNetworkInterfaceRequest) -> dict:
+def _serialize_json(value: DeleteRouterNetworkInterfaceRequest) -> dict:
     out: dict = {}
     return out

@@ -60,7 +60,7 @@ SearchFilterExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilterExpression) -> dict:
+def _serialize_json(value: SearchFilterExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchFilterExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.date_time_filter_expression
 
         return {
-            "dateTimeFilter": capo_deadline.types.date_time_filter_expression.serialize_json(
+            "dateTimeFilter": capo_deadline.types.date_time_filter_expression._serialize_json(
                 value["dateTimeFilter"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.parameter_filter_expression
 
         return {
-            "parameterFilter": capo_deadline.types.parameter_filter_expression.serialize_json(
+            "parameterFilter": capo_deadline.types.parameter_filter_expression._serialize_json(
                 value["parameterFilter"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.search_term_filter_expression
 
         return {
-            "searchTermFilter": capo_deadline.types.search_term_filter_expression.serialize_json(
+            "searchTermFilter": capo_deadline.types.search_term_filter_expression._serialize_json(
                 value["searchTermFilter"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.string_filter_expression
 
         return {
-            "stringFilter": capo_deadline.types.string_filter_expression.serialize_json(
+            "stringFilter": capo_deadline.types.string_filter_expression._serialize_json(
                 value["stringFilter"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.string_list_filter_expression
 
         return {
-            "stringListFilter": capo_deadline.types.string_list_filter_expression.serialize_json(
+            "stringListFilter": capo_deadline.types.string_list_filter_expression._serialize_json(
                 value["stringListFilter"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: SearchFilterExpression) -> dict:
         import capo_deadline.types.search_grouped_filter_expressions
 
         return {
-            "groupFilter": capo_deadline.types.search_grouped_filter_expressions.serialize_json(
+            "groupFilter": capo_deadline.types.search_grouped_filter_expressions._serialize_json(
                 value["groupFilter"]
             )
         }

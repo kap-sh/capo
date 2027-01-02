@@ -50,17 +50,17 @@ class UserData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserData:
+def _deserialize_json(data: dict) -> UserData:
     out: UserData = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_connect.types.user_reference
 
-        out["user"] = capo_connect.types.user_reference.deserialize_json(data["User"])
+        out["user"] = capo_connect.types.user_reference._deserialize_json(data["User"])
     if data.get("RoutingProfile") is not None:
         import capo_connect.types.routing_profile_reference
 
         out["routing_profile"] = (
-            capo_connect.types.routing_profile_reference.deserialize_json(
+            capo_connect.types.routing_profile_reference._deserialize_json(
                 data["RoutingProfile"]
             )
         )
@@ -68,21 +68,21 @@ def deserialize_json(data: dict) -> UserData:
         import capo_connect.types.hierarchy_path_reference
 
         out["hierarchy_path"] = (
-            capo_connect.types.hierarchy_path_reference.deserialize_json(
+            capo_connect.types.hierarchy_path_reference._deserialize_json(
                 data["HierarchyPath"]
             )
         )
     if data.get("Status") is not None:
         import capo_connect.types.agent_status_reference
 
-        out["status"] = capo_connect.types.agent_status_reference.deserialize_json(
+        out["status"] = capo_connect.types.agent_status_reference._deserialize_json(
             data["Status"]
         )
     if data.get("AvailableSlotsByChannel") is not None:
         import capo_connect.types.channel_to_count_map
 
         out["available_slots_by_channel"] = (
-            capo_connect.types.channel_to_count_map.deserialize_json(
+            capo_connect.types.channel_to_count_map._deserialize_json(
                 data["AvailableSlotsByChannel"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> UserData:
         import capo_connect.types.channel_to_count_map
 
         out["max_slots_by_channel"] = (
-            capo_connect.types.channel_to_count_map.deserialize_json(
+            capo_connect.types.channel_to_count_map._deserialize_json(
                 data["MaxSlotsByChannel"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> UserData:
         import capo_connect.types.channel_to_count_map
 
         out["active_slots_by_channel"] = (
-            capo_connect.types.channel_to_count_map.deserialize_json(
+            capo_connect.types.channel_to_count_map._deserialize_json(
                 data["ActiveSlotsByChannel"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> UserData:
         import capo_connect.types.agent_contact_reference_list
 
         out["contacts"] = (
-            capo_connect.types.agent_contact_reference_list.deserialize_json(
+            capo_connect.types.agent_contact_reference_list._deserialize_json(
                 data["Contacts"]
             )
         )

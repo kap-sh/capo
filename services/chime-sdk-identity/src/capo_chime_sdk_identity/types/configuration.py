@@ -16,22 +16,22 @@ class Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Configuration) -> dict:
+def _serialize_json(value: Configuration) -> dict:
     out: dict = {}
     import capo_chime_sdk_identity.types.lex_configuration
 
-    out["Lex"] = capo_chime_sdk_identity.types.lex_configuration.serialize_json(
+    out["Lex"] = capo_chime_sdk_identity.types.lex_configuration._serialize_json(
         value["lex"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Configuration:
+def _deserialize_json(data: dict) -> Configuration:
     out: Configuration = {}  # type: ignore[typeddict-item]
     if data.get("Lex") is not None:
         import capo_chime_sdk_identity.types.lex_configuration
 
-        out["lex"] = capo_chime_sdk_identity.types.lex_configuration.deserialize_json(
+        out["lex"] = capo_chime_sdk_identity.types.lex_configuration._deserialize_json(
             data["Lex"]
         )
     else:

@@ -9,9 +9,9 @@ LifecyclePolicyResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyResourceType) -> str:
+def _serialize_json(value: LifecyclePolicyResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LifecyclePolicyResourceType:
+def _deserialize_json(data: str) -> LifecyclePolicyResourceType:
     return cast(LifecyclePolicyResourceType, data)

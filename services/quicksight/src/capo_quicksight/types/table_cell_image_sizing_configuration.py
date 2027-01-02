@@ -16,26 +16,26 @@ class TableCellImageSizingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableCellImageSizingConfiguration) -> dict:
+def _serialize_json(value: TableCellImageSizingConfiguration) -> dict:
     out: dict = {}
     if "table_cell_image_scaling_configuration" in value:
         import capo_quicksight.types.table_cell_image_scaling_configuration
 
         out["TableCellImageScalingConfiguration"] = (
-            capo_quicksight.types.table_cell_image_scaling_configuration.serialize_json(
+            capo_quicksight.types.table_cell_image_scaling_configuration._serialize_json(
                 value["table_cell_image_scaling_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableCellImageSizingConfiguration:
+def _deserialize_json(data: dict) -> TableCellImageSizingConfiguration:
     out: TableCellImageSizingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TableCellImageScalingConfiguration") is not None:
         import capo_quicksight.types.table_cell_image_scaling_configuration
 
         out["table_cell_image_scaling_configuration"] = (
-            capo_quicksight.types.table_cell_image_scaling_configuration.deserialize_json(
+            capo_quicksight.types.table_cell_image_scaling_configuration._deserialize_json(
                 data["TableCellImageScalingConfiguration"]
             )
         )

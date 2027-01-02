@@ -22,7 +22,7 @@ class ClusterKubernetesTaint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterKubernetesTaint) -> dict:
+def _serialize_aws_json_1_1(value: ClusterKubernetesTaint) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "value" in value:
@@ -30,14 +30,14 @@ def serialize_aws_json_1_1(value: ClusterKubernetesTaint) -> dict:
     import capo_sagemaker.types.cluster_kubernetes_taint_effect
 
     out["Effect"] = (
-        capo_sagemaker.types.cluster_kubernetes_taint_effect.serialize_aws_json_1_1(
+        capo_sagemaker.types.cluster_kubernetes_taint_effect._serialize_aws_json_1_1(
             value["effect"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesTaint:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesTaint:
     out: ClusterKubernetesTaint = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesTaint:
         import capo_sagemaker.types.cluster_kubernetes_taint_effect
 
         out["effect"] = (
-            capo_sagemaker.types.cluster_kubernetes_taint_effect.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_kubernetes_taint_effect._deserialize_aws_json_1_1(
                 data["Effect"]
             )
         )

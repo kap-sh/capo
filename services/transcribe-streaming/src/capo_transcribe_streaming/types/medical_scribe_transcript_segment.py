@@ -31,7 +31,7 @@ class MedicalScribeTranscriptSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
+def _deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
     out: MedicalScribeTranscriptSegment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentId") is not None:
         out["segment_id"] = data["SegmentId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
         import capo_transcribe_streaming.types.medical_scribe_transcript_item_list
 
         out["items"] = (
-            capo_transcribe_streaming.types.medical_scribe_transcript_item_list.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_transcript_item_list._deserialize_json(
                 data["Items"]
             )
         )

@@ -21,14 +21,14 @@ class EnableOrganizationAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
+def _serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     if "admin_account_id" in value:
         out["AdminAccountId"] = value["admin_account_id"]
     if "feature" in value:
         import capo_securityhub.types.security_hub_feature
 
-        out["Feature"] = capo_securityhub.types.security_hub_feature.serialize_json(
+        out["Feature"] = capo_securityhub.types.security_hub_feature._serialize_json(
             value["feature"]
         )
     return out

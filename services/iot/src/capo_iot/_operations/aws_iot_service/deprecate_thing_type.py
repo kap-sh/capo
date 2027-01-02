@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_iot.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_iot.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot.types.deprecate_thing_type_request.serialize_json(input_),
+        capo_iot.types.deprecate_thing_type_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

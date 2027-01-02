@@ -94,7 +94,7 @@ class CreateBranchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBranchRequest) -> dict:
+def _serialize_json(value: CreateBranchRequest) -> dict:
     out: dict = {}
     out["branchName"] = value["branch_name"]
     if "description" in value:
@@ -102,7 +102,7 @@ def serialize_json(value: CreateBranchRequest) -> dict:
     if "stage" in value:
         import capo_amplify.types.stage
 
-        out["stage"] = capo_amplify.types.stage.serialize_json(value["stage"])
+        out["stage"] = capo_amplify.types.stage._serialize_json(value["stage"])
     if "framework" in value:
         out["framework"] = value["framework"]
     if "enable_notification" in value:
@@ -115,7 +115,7 @@ def serialize_json(value: CreateBranchRequest) -> dict:
         import capo_amplify.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_amplify.types.environment_variables.serialize_json(
+            capo_amplify.types.environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: CreateBranchRequest) -> dict:
     if "tags" in value:
         import capo_amplify.types.tag_map
 
-        out["tags"] = capo_amplify.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amplify.types.tag_map._serialize_json(value["tags"])
     if "build_spec" in value:
         out["buildSpec"] = value["build_spec"]
     if "ttl" in value:
@@ -144,13 +144,13 @@ def serialize_json(value: CreateBranchRequest) -> dict:
     if "backend" in value:
         import capo_amplify.types.backend
 
-        out["backend"] = capo_amplify.types.backend.serialize_json(value["backend"])
+        out["backend"] = capo_amplify.types.backend._serialize_json(value["backend"])
     if "compute_role_arn" in value:
         out["computeRoleArn"] = value["compute_role_arn"]
     return out
 
 
-def redact_sensitive(value: CreateBranchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBranchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         out["basic_auth_credentials"] = "*** Sensitive Data Redacted ***"

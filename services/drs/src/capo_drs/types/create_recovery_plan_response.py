@@ -15,12 +15,12 @@ class CreateRecoveryPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRecoveryPlanResponse:
+def _deserialize_json(data: dict) -> CreateRecoveryPlanResponse:
     out: CreateRecoveryPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlan") is not None:
         import capo_drs.types.recovery_plan
 
-        out["recovery_plan"] = capo_drs.types.recovery_plan.deserialize_json(
+        out["recovery_plan"] = capo_drs.types.recovery_plan._deserialize_json(
             data["recoveryPlan"]
         )
     else:
@@ -28,12 +28,12 @@ def deserialize_json(data: dict) -> CreateRecoveryPlanResponse:
     return out
 
 
-def redact_sensitive(value: CreateRecoveryPlanResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRecoveryPlanResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_plan" in value:
         import capo_drs.types.recovery_plan
 
-        out["recovery_plan"] = capo_drs.types.recovery_plan.redact_sensitive(
+        out["recovery_plan"] = capo_drs.types.recovery_plan._redact_sensitive(
             value["recovery_plan"]
         )
     return out

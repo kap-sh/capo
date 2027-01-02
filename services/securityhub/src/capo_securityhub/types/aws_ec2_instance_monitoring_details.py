@@ -14,14 +14,14 @@ class AwsEc2InstanceMonitoringDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2InstanceMonitoringDetails) -> dict:
+def _serialize_json(value: AwsEc2InstanceMonitoringDetails) -> dict:
     out: dict = {}
     if "state" in value:
         out["State"] = value["state"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2InstanceMonitoringDetails:
+def _deserialize_json(data: dict) -> AwsEc2InstanceMonitoringDetails:
     out: AwsEc2InstanceMonitoringDetails = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         out["state"] = data["State"]

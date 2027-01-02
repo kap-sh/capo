@@ -206,7 +206,7 @@ class AsyncevsClient:
         # resources
         self.environment_resource = AsyncEnvironmentResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -270,7 +270,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_evs.types.get_account_settings_request.GetAccountSettingsRequest = {}
@@ -309,7 +309,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVersions")
         )
         input_: capo_evs.types.get_versions_request.GetVersionsRequest = {}
@@ -353,7 +353,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_evs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -401,7 +401,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSettings")
         )
         input_: capo_evs.types.put_account_settings_request.PutAccountSettingsRequest = {
@@ -452,7 +452,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_evs.types.tag_resource_request.TagResourceRequest = {
@@ -502,7 +502,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_evs.types.untag_resource_request.UntagResourceRequest = {
@@ -592,16 +592,16 @@ class AsyncevsClient:
         ) -> dict[str, Any]:
             import capo_evs.types.create_environment_request
 
-            return capo_evs.types.create_environment_request.redact_sensitive(input_)
+            return capo_evs.types.create_environment_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_evs.types.create_environment_response.CreateEnvironmentResponse",
         ) -> dict[str, Any]:
             import capo_evs.types.create_environment_response
 
-            return capo_evs.types.create_environment_response.redact_sensitive(output)
+            return capo_evs.types.create_environment_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -683,9 +683,9 @@ class AsyncevsClient:
         ) -> dict[str, Any]:
             import capo_evs.types.get_environment_response
 
-            return capo_evs.types.get_environment_response.redact_sensitive(output)
+            return capo_evs.types.get_environment_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -740,9 +740,9 @@ class AsyncevsClient:
         ) -> dict[str, Any]:
             import capo_evs.types.delete_environment_response
 
-            return capo_evs.types.delete_environment_response.redact_sensitive(output)
+            return capo_evs.types.delete_environment_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironment", redact_output=_redact_output),
         )
@@ -798,7 +798,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_evs.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -882,7 +882,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEipToVlan")
         )
         input_: capo_evs.types.associate_eip_to_vlan_request.AssociateEipToVlanRequest = {
@@ -943,7 +943,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEntitlement")
         )
         input_: capo_evs.types.create_entitlement_request.CreateEntitlementRequest = {
@@ -1005,7 +1005,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentConnector")
         )
         input_: capo_evs.types.create_environment_connector_request.CreateEnvironmentConnectorRequest = {
@@ -1066,7 +1066,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentHost")
         )
         input_: capo_evs.types.create_environment_host_request.CreateEnvironmentHostRequest = {
@@ -1128,7 +1128,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntitlement")
         )
         input_: capo_evs.types.delete_entitlement_request.DeleteEntitlementRequest = {
@@ -1186,7 +1186,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentConnector")
         )
         input_: capo_evs.types.delete_environment_connector_request.DeleteEnvironmentConnectorRequest = {
@@ -1243,7 +1243,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentHost")
         )
         input_: capo_evs.types.delete_environment_host_request.DeleteEnvironmentHostRequest = {
@@ -1301,7 +1301,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEipFromVlan")
         )
         input_: capo_evs.types.disassociate_eip_from_vlan_request.DisassociateEipFromVlanRequest = {
@@ -1356,7 +1356,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDepotUrl")
         )
         input_: capo_evs.types.get_depot_url_request.GetDepotUrlRequest = {
@@ -1409,7 +1409,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentConnectors")
         )
         input_: capo_evs.types.list_environment_connectors_request.ListEnvironmentConnectorsRequest = {
@@ -1488,7 +1488,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentHosts")
         )
         input_: capo_evs.types.list_environment_hosts_request.ListEnvironmentHostsRequest = {
@@ -1567,7 +1567,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentVlans")
         )
         input_: capo_evs.types.list_environment_vlans_request.ListEnvironmentVlansRequest = {
@@ -1650,7 +1650,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVmEntitlements")
         )
         input_: capo_evs.types.list_vm_entitlements_request.ListVmEntitlementsRequest = {
@@ -1742,7 +1742,7 @@ class AsyncevsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentConnector")
         )
         input_: capo_evs.types.update_environment_connector_request.UpdateEnvironmentConnectorRequest = {

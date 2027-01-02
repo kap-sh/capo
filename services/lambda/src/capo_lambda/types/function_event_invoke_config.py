@@ -32,12 +32,12 @@ class FunctionEventInvokeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionEventInvokeConfig:
+def _deserialize_json(data: dict) -> FunctionEventInvokeConfig:
     out: FunctionEventInvokeConfig = {}  # type: ignore[typeddict-item]
     if data.get("LastModified") is not None:
         import capo_lambda.types.date
 
-        out["last_modified"] = capo_lambda.types.date.deserialize_json(
+        out["last_modified"] = capo_lambda.types.date._deserialize_json(
             data["LastModified"]
         )
     if data.get("FunctionArn") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FunctionEventInvokeConfig:
         import capo_lambda.types.destination_config
 
         out["destination_config"] = (
-            capo_lambda.types.destination_config.deserialize_json(
+            capo_lambda.types.destination_config._deserialize_json(
                 data["DestinationConfig"]
             )
         )

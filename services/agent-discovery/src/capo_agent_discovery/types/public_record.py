@@ -43,12 +43,12 @@ class PublicRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublicRecord:
+def _deserialize_json(data: dict) -> PublicRecord:
     out: PublicRecord = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         import capo_agent_discovery.types.identifier
 
-        out["identifier"] = capo_agent_discovery.types.identifier.deserialize_json(
+        out["identifier"] = capo_agent_discovery.types.identifier._deserialize_json(
             data["identifier"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PublicRecord:
     if data.get("recordType") is not None:
         import capo_agent_discovery.types.record_type
 
-        out["record_type"] = capo_agent_discovery.types.record_type.deserialize_json(
+        out["record_type"] = capo_agent_discovery.types.record_type._deserialize_json(
             data["recordType"]
         )
     else:
@@ -76,14 +76,16 @@ def deserialize_json(data: dict) -> PublicRecord:
     if data.get("descriptors") is not None:
         import capo_agent_discovery.types.descriptor_map
 
-        out["descriptors"] = capo_agent_discovery.types.descriptor_map.deserialize_json(
-            data["descriptors"]
+        out["descriptors"] = (
+            capo_agent_discovery.types.descriptor_map._deserialize_json(
+                data["descriptors"]
+            )
         )
     if data.get("trustManifests") is not None:
         import capo_agent_discovery.types.trust_manifest_list
 
         out["trust_manifests"] = (
-            capo_agent_discovery.types.trust_manifest_list.deserialize_json(
+            capo_agent_discovery.types.trust_manifest_list._deserialize_json(
                 data["trustManifests"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> PublicRecord:
         import capo_agent_discovery.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_agent_discovery.types._prelude.timestamp.deserialize_json(
+            capo_agent_discovery.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> PublicRecord:
         import capo_agent_discovery.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_agent_discovery.types._prelude.timestamp.deserialize_json(
+            capo_agent_discovery.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

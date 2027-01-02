@@ -26,7 +26,7 @@ Logging: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logging) -> dict:
+def _serialize_json(value: Logging) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Logging: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: Logging) -> dict:
         import capo_lambda_microvms.types.logging_disabled
 
         return {
-            "disabled": capo_lambda_microvms.types.logging_disabled.serialize_json(
+            "disabled": capo_lambda_microvms.types.logging_disabled._serialize_json(
                 value["disabled"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: Logging) -> dict:
         import capo_lambda_microvms.types.cloud_watch_logging
 
         return {
-            "cloudWatch": capo_lambda_microvms.types.cloud_watch_logging.serialize_json(
+            "cloudWatch": capo_lambda_microvms.types.cloud_watch_logging._serialize_json(
                 value["cloudWatch"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: Logging) -> dict:
         raise SerializationError("Logging: no variant present")
 
 
-def deserialize_json(data: dict) -> Logging:
+def _deserialize_json(data: dict) -> Logging:
     if data.get("disabled") is not None:
         import capo_lambda_microvms.types.logging_disabled
 
         return {
-            "disabled": capo_lambda_microvms.types.logging_disabled.deserialize_json(
+            "disabled": capo_lambda_microvms.types.logging_disabled._deserialize_json(
                 data["disabled"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Logging:
         import capo_lambda_microvms.types.cloud_watch_logging
 
         return {
-            "cloudWatch": capo_lambda_microvms.types.cloud_watch_logging.deserialize_json(
+            "cloudWatch": capo_lambda_microvms.types.cloud_watch_logging._deserialize_json(
                 data["cloudWatch"]
             )
         }

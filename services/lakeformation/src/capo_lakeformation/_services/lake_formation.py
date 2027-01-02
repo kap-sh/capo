@@ -334,7 +334,7 @@ class LakeFormationClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LakeFormationClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -412,7 +412,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddLFTagsToResource")
         )
         input_: capo_lakeformation.types.add_lf_tags_to_resource_request.AddLFTagsToResourceRequest = {
@@ -477,7 +477,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AnalyzeAccess")
         )
         input_: capo_lakeformation.types.analyze_access_request.AnalyzeAccessRequest = {
@@ -539,7 +539,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeDecoratedRoleWithSAML")
         )
         input_: capo_lakeformation.types.assume_decorated_role_with_saml_request.AssumeDecoratedRoleWithSAMLRequest = {
@@ -607,7 +607,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachRLSPolicy")
         )
         input_: capo_lakeformation.types.attach_rls_policy_request.AttachRLSPolicyRequest = {
@@ -664,7 +664,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGrantPermissions")
         )
         input_: capo_lakeformation.types.batch_grant_permissions_request.BatchGrantPermissionsRequest = {
@@ -716,7 +716,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRevokePermissions")
         )
         input_: capo_lakeformation.types.batch_revoke_permissions_request.BatchRevokePermissionsRequest = {
@@ -771,7 +771,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTransaction")
         )
         input_: capo_lakeformation.types.cancel_transaction_request.CancelTransactionRequest = {
@@ -823,7 +823,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CommitTransaction")
         )
         input_: capo_lakeformation.types.commit_transaction_request.CommitTransactionRequest = {
@@ -874,7 +874,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataCellsFilter")
         )
         input_: capo_lakeformation.types.create_data_cells_filter_request.CreateDataCellsFilterRequest = {
@@ -942,7 +942,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLakeFormationIdentityCenterConfiguration"),
         )
@@ -1001,7 +1001,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLakeFormationOptIn")
         )
         input_: capo_lakeformation.types.create_lake_formation_opt_in_request.CreateLakeFormationOptInRequest = {
@@ -1060,7 +1060,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLFTag")
         )
         input_: capo_lakeformation.types.create_lf_tag_request.CreateLFTagRequest = {
@@ -1123,7 +1123,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLFTagExpression")
         )
         input_: capo_lakeformation.types.create_lf_tag_expression_request.CreateLFTagExpressionRequest = {
@@ -1183,7 +1183,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRLSPolicy")
         )
         input_: capo_lakeformation.types.create_rls_policy_request.CreateRLSPolicyRequest = {
@@ -1244,7 +1244,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataCellsFilter")
         )
         input_: capo_lakeformation.types.delete_data_cells_filter_request.DeleteDataCellsFilterRequest = {}
@@ -1302,7 +1302,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteLakeFormationIdentityCenterConfiguration"),
         )
@@ -1352,7 +1352,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLakeFormationOptIn")
         )
         input_: capo_lakeformation.types.delete_lake_formation_opt_in_request.DeleteLakeFormationOptInRequest = {
@@ -1408,7 +1408,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLFTag")
         )
         input_: capo_lakeformation.types.delete_lf_tag_request.DeleteLFTagRequest = {
@@ -1463,7 +1463,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLFTagExpression")
         )
         input_: capo_lakeformation.types.delete_lf_tag_expression_request.DeleteLFTagExpressionRequest = {
@@ -1527,7 +1527,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObjectsOnCancel")
         )
         input_: capo_lakeformation.types.delete_objects_on_cancel_request.DeleteObjectsOnCancelRequest = {
@@ -1582,7 +1582,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRLSPolicy")
         )
         input_: capo_lakeformation.types.delete_rls_policy_request.DeleteRLSPolicyRequest = {
@@ -1630,7 +1630,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterResource")
         )
         input_: capo_lakeformation.types.deregister_resource_request.DeregisterResourceRequest = {
@@ -1681,7 +1681,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeLakeFormationIdentityCenterConfiguration"),
         )
@@ -1730,7 +1730,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResource")
         )
         input_: capo_lakeformation.types.describe_resource_request.DescribeResourceRequest = {
@@ -1778,7 +1778,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransaction")
         )
         input_: capo_lakeformation.types.describe_transaction_request.DescribeTransactionRequest = {
@@ -1840,7 +1840,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachRLSPolicy")
         )
         input_: capo_lakeformation.types.detach_rls_policy_request.DetachRLSPolicyRequest = {
@@ -1902,7 +1902,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExtendTransaction")
         )
         input_: capo_lakeformation.types.extend_transaction_request.ExtendTransactionRequest = {}
@@ -1957,7 +1957,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataCellsFilter")
         )
         input_: capo_lakeformation.types.get_data_cells_filter_request.GetDataCellsFilterRequest = {
@@ -2001,7 +2001,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakePrincipal")
         )
         input_: capo_lakeformation.types.get_data_lake_principal_request.GetDataLakePrincipalRequest = {}
@@ -2048,7 +2048,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataLakeSettings")
         )
         input_: capo_lakeformation.types.get_data_lake_settings_request.GetDataLakeSettingsRequest = {}
@@ -2104,7 +2104,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEffectivePermissionsForPath")
         )
         input_: capo_lakeformation.types.get_effective_permissions_for_path_request.GetEffectivePermissionsForPathRequest = {
@@ -2189,7 +2189,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlueFunctionSessionContext")
         )
         input_: capo_lakeformation.types.get_glue_function_session_context_request.GetGlueFunctionSessionContextRequest = {
@@ -2244,7 +2244,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLFTag")
         )
         input_: capo_lakeformation.types.get_lf_tag_request.GetLFTagRequest = {
@@ -2299,7 +2299,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLFTagExpression")
         )
         input_: capo_lakeformation.types.get_lf_tag_expression_request.GetLFTagExpressionRequest = {
@@ -2348,7 +2348,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryState")
         )
         input_: capo_lakeformation.types.get_query_state_request.GetQueryStateRequest = {
@@ -2398,7 +2398,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryStatistics")
         )
         input_: capo_lakeformation.types.get_query_statistics_request.GetQueryStatisticsRequest = {
@@ -2456,7 +2456,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceLFTags")
         )
         input_: capo_lakeformation.types.get_resource_lf_tags_request.GetResourceLFTagsRequest = {
@@ -2509,7 +2509,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRLSPolicy")
         )
         input_: capo_lakeformation.types.get_rls_policy_request.GetRLSPolicyRequest = {
@@ -2584,7 +2584,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableObjects")
         )
         input_: capo_lakeformation.types.get_table_objects_request.GetTableObjectsRequest = {
@@ -2703,7 +2703,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemporaryDataLocationCredentials")
         )
         input_: capo_lakeformation.types.get_temporary_data_location_credentials_request.GetTemporaryDataLocationCredentialsRequest = {}
@@ -2763,7 +2763,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemporaryGlueFunctionCredentials")
         )
         input_: capo_lakeformation.types.get_temporary_glue_function_credentials_request.GetTemporaryGlueFunctionCredentialsRequest = {
@@ -2833,7 +2833,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemporaryGluePartitionCredentials")
         )
         input_: capo_lakeformation.types.get_temporary_glue_partition_credentials_request.GetTemporaryGluePartitionCredentialsRequest = {
@@ -2914,7 +2914,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemporaryGlueTableCredentials")
         )
         input_: capo_lakeformation.types.get_temporary_glue_table_credentials_request.GetTemporaryGlueTableCredentialsRequest = {
@@ -2985,10 +2985,8 @@ class LakeFormationClient:
         ) -> dict[str, Any]:
             import capo_lakeformation.types.get_work_unit_results_request
 
-            return (
-                capo_lakeformation.types.get_work_unit_results_request.redact_sensitive(
-                    input_
-                )
+            return capo_lakeformation.types.get_work_unit_results_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2996,11 +2994,11 @@ class LakeFormationClient:
         ) -> dict[str, Any]:
             import capo_lakeformation.types.get_work_unit_results_response
 
-            return capo_lakeformation.types.get_work_unit_results_response.redact_sensitive(
+            return capo_lakeformation.types.get_work_unit_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetWorkUnitResults",
@@ -3062,7 +3060,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkUnits")
         )
         input_: capo_lakeformation.types.get_work_units_request.GetWorkUnitsRequest = {
@@ -3150,7 +3148,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GrantPermissions")
         )
         input_: capo_lakeformation.types.grant_permissions_request.GrantPermissionsRequest = {
@@ -3210,7 +3208,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataCellsFilter")
         )
         input_: capo_lakeformation.types.list_data_cells_filter_request.ListDataCellsFilterRequest = {}
@@ -3293,7 +3291,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLakeFormationOptIns")
         )
         input_: capo_lakeformation.types.list_lake_formation_opt_ins_request.ListLakeFormationOptInsRequest = {}
@@ -3380,7 +3378,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLFTagExpressions")
         )
         input_: capo_lakeformation.types.list_lf_tag_expressions_request.ListLFTagExpressionsRequest = {}
@@ -3469,7 +3467,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLFTags")
         )
         input_: capo_lakeformation.types.list_lf_tags_request.ListLFTagsRequest = {}
@@ -3572,7 +3570,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_lakeformation.types.list_permissions_request.ListPermissionsRequest = {}
@@ -3675,7 +3673,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResources")
         )
         input_: capo_lakeformation.types.list_resources_request.ListResourcesRequest = {}
@@ -3754,7 +3752,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRLSPolicies")
         )
         input_: capo_lakeformation.types.list_rls_policies_request.ListRLSPoliciesRequest = {}
@@ -3837,7 +3835,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRLSPolicyAttachments")
         )
         input_: capo_lakeformation.types.list_rls_policy_attachments_request.ListRLSPolicyAttachmentsRequest = {}
@@ -3937,7 +3935,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTableStorageOptimizers")
         )
         input_: capo_lakeformation.types.list_table_storage_optimizers_request.ListTableStorageOptimizersRequest = {
@@ -4037,7 +4035,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTransactions")
         )
         input_: capo_lakeformation.types.list_transactions_request.ListTransactionsRequest = {}
@@ -4123,7 +4121,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataLakeSettings")
         )
         input_: capo_lakeformation.types.put_data_lake_settings_request.PutDataLakeSettingsRequest = {
@@ -4198,7 +4196,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterResource")
         )
         input_: capo_lakeformation.types.register_resource_request.RegisterResourceRequest = {
@@ -4267,7 +4265,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveLFTagsFromResource")
         )
         input_: capo_lakeformation.types.remove_lf_tags_from_resource_request.RemoveLFTagsFromResourceRequest = {
@@ -4332,7 +4330,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokePermissions")
         )
         input_: capo_lakeformation.types.revoke_permissions_request.RevokePermissionsRequest = {
@@ -4400,7 +4398,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDatabasesByLFTags")
         )
         input_: capo_lakeformation.types.search_databases_by_lf_tags_request.SearchDatabasesByLFTagsRequest = {
@@ -4496,7 +4494,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTablesByLFTags")
         )
         input_: capo_lakeformation.types.search_tables_by_lf_tags_request.SearchTablesByLFTagsRequest = {
@@ -4588,12 +4586,12 @@ class LakeFormationClient:
             import capo_lakeformation.types.start_query_planning_request
 
             return (
-                capo_lakeformation.types.start_query_planning_request.redact_sensitive(
+                capo_lakeformation.types.start_query_planning_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartQueryPlanning", redact_input=_redact_input),
         )
@@ -4643,7 +4641,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTransaction")
         )
         input_: capo_lakeformation.types.start_transaction_request.StartTransactionRequest = {}
@@ -4693,7 +4691,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataCellsFilter")
         )
         input_: capo_lakeformation.types.update_data_cells_filter_request.UpdateDataCellsFilterRequest = {
@@ -4761,7 +4759,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLakeFormationIdentityCenterConfiguration"),
         )
@@ -4832,7 +4830,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLFTag")
         )
         input_: capo_lakeformation.types.update_lf_tag_request.UpdateLFTagRequest = {
@@ -4898,7 +4896,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLFTagExpression")
         )
         input_: capo_lakeformation.types.update_lf_tag_expression_request.UpdateLFTagExpressionRequest = {
@@ -4965,7 +4963,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResource")
         )
         input_: capo_lakeformation.types.update_resource_request.UpdateResourceRequest = {
@@ -5027,7 +5025,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRLSPolicy")
         )
         input_: capo_lakeformation.types.update_rls_policy_request.UpdateRLSPolicyRequest = {
@@ -5094,7 +5092,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTableObjects")
         )
         input_: capo_lakeformation.types.update_table_objects_request.UpdateTableObjectsRequest = {
@@ -5156,7 +5154,7 @@ class LakeFormationClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTableStorageOptimizer")
         )
         input_: capo_lakeformation.types.update_table_storage_optimizer_request.UpdateTableStorageOptimizerRequest = {

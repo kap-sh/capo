@@ -20,7 +20,7 @@ class ListHostKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHostKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHostKeysResponse:
     out: ListHostKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListHostKeysResponse:
         import capo_transfer.types.listed_host_keys
 
         out["host_keys"] = (
-            capo_transfer.types.listed_host_keys.deserialize_aws_json_1_1(
+            capo_transfer.types.listed_host_keys._deserialize_aws_json_1_1(
                 data["HostKeys"]
             )
         )

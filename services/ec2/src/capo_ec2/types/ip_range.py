@@ -18,7 +18,7 @@ class IpRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpRange, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}CidrIp", str(value["cidr_ip"])))
 
 
-def deserialize_ec2_query(el: Element) -> IpRange:
+def _deserialize_ec2_query(el: Element) -> IpRange:
     out: IpRange = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:

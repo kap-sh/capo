@@ -17,7 +17,7 @@ class DeleteRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRuleGroupRequest) -> dict:
     out: dict = {}
     out["RuleGroupId"] = value["rule_group_id"]
     out["ChangeToken"] = value["change_token"]

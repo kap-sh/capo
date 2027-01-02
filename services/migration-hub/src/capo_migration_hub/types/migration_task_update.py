@@ -21,13 +21,13 @@ class MigrationTaskUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MigrationTaskUpdate:
+def _deserialize_aws_json_1_1(data: dict) -> MigrationTaskUpdate:
     out: MigrationTaskUpdate = {}  # type: ignore[typeddict-item]
     if data.get("UpdateDateTime") is not None:
         import capo_migration_hub.types.update_date_time
 
         out["update_date_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
+            capo_migration_hub.types.update_date_time._deserialize_aws_json_1_1(
                 data["UpdateDateTime"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTaskUpdate:
         import capo_migration_hub.types.update_type
 
         out["update_type"] = (
-            capo_migration_hub.types.update_type.deserialize_aws_json_1_1(
+            capo_migration_hub.types.update_type._deserialize_aws_json_1_1(
                 data["UpdateType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTaskUpdate:
         import capo_migration_hub.types.task
 
         out["migration_task_state"] = (
-            capo_migration_hub.types.task.deserialize_aws_json_1_1(
+            capo_migration_hub.types.task._deserialize_aws_json_1_1(
                 data["MigrationTaskState"]
             )
         )

@@ -26,7 +26,7 @@ class ResourceCallDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceCallDetail:
+def _deserialize_cbor(data: dict) -> ResourceCallDetail:
     out: ResourceCallDetail = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -37,8 +37,10 @@ def deserialize_cbor(data: dict) -> ResourceCallDetail:
     if data.get("accessType") is not None:
         import capo_assurance.types.resource_access_type
 
-        out["access_type"] = capo_assurance.types.resource_access_type.deserialize_cbor(
-            data["accessType"]
+        out["access_type"] = (
+            capo_assurance.types.resource_access_type._deserialize_cbor(
+                data["accessType"]
+            )
         )
     else:
         import typing

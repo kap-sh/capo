@@ -26,20 +26,20 @@ class CreateMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembershipRequest) -> dict:
+def _serialize_json(value: CreateMembershipRequest) -> dict:
     out: dict = {}
     out["applicationId"] = value["application_id"]
     out["agentSpaceId"] = value["agent_space_id"]
     out["membershipId"] = value["membership_id"]
     import capo_securityagent.types.membership_type
 
-    out["memberType"] = capo_securityagent.types.membership_type.serialize_json(
+    out["memberType"] = capo_securityagent.types.membership_type._serialize_json(
         value["member_type"]
     )
     if "config" in value:
         import capo_securityagent.types.membership_config
 
-        out["config"] = capo_securityagent.types.membership_config.serialize_json(
+        out["config"] = capo_securityagent.types.membership_config._serialize_json(
             value["config"]
         )
     return out

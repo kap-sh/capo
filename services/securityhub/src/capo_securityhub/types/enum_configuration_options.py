@@ -17,14 +17,14 @@ class EnumConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnumConfigurationOptions:
+def _deserialize_json(data: dict) -> EnumConfigurationOptions:
     out: EnumConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         out["default_value"] = data["DefaultValue"]
     if data.get("AllowedValues") is not None:
         import capo_securityhub.types.string_list
 
-        out["allowed_values"] = capo_securityhub.types.string_list.deserialize_json(
+        out["allowed_values"] = capo_securityhub.types.string_list._deserialize_json(
             data["AllowedValues"]
         )
     return out

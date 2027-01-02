@@ -14,22 +14,22 @@ class AndStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AndStatement) -> dict:
+def _serialize_aws_json_1_1(value: AndStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.statements
 
-    out["Statements"] = capo_wafv2.types.statements.serialize_aws_json_1_1(
+    out["Statements"] = capo_wafv2.types.statements._serialize_aws_json_1_1(
         value["statements"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AndStatement:
+def _deserialize_aws_json_1_1(data: dict) -> AndStatement:
     out: AndStatement = {}  # type: ignore[typeddict-item]
     if data.get("Statements") is not None:
         import capo_wafv2.types.statements
 
-        out["statements"] = capo_wafv2.types.statements.deserialize_aws_json_1_1(
+        out["statements"] = capo_wafv2.types.statements._deserialize_aws_json_1_1(
             data["Statements"]
         )
     else:

@@ -11,7 +11,7 @@ RecommenderFilterSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommenderFilterSummaryList:
+def _deserialize_json(data: list) -> RecommenderFilterSummaryList:
     import capo_customer_profiles.types.recommender_filter_summary
 
     out: RecommenderFilterSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> RecommenderFilterSummaryList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.recommender_filter_summary.deserialize_json(
+            capo_customer_profiles.types.recommender_filter_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommenderFilterSummaryList) -> list[Any]:
+def _redact_sensitive(value: RecommenderFilterSummaryList) -> list[Any]:
     import capo_customer_profiles.types.recommender_filter_summary
 
     return [
-        capo_customer_profiles.types.recommender_filter_summary.redact_sensitive(item)
+        capo_customer_profiles.types.recommender_filter_summary._redact_sensitive(item)
         for item in value
     ]

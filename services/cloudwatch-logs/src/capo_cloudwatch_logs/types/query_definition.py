@@ -42,13 +42,13 @@ class QueryDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> QueryDefinition:
     out: QueryDefinition = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:
         import capo_cloudwatch_logs.types.query_language
 
         out["query_language"] = (
-            capo_cloudwatch_logs.types.query_language.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._deserialize_aws_json_1_1(
                 data["queryLanguage"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryDefinition:
         import capo_cloudwatch_logs.types.log_group_names
 
         out["log_group_names"] = (
-            capo_cloudwatch_logs.types.log_group_names.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_names._deserialize_aws_json_1_1(
                 data["logGroupNames"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryDefinition:
         import capo_cloudwatch_logs.types.query_parameter_list
 
         out["parameters"] = (
-            capo_cloudwatch_logs.types.query_parameter_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_parameter_list._deserialize_aws_json_1_1(
                 data["parameters"]
             )
         )

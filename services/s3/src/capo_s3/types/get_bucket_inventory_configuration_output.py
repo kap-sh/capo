@@ -18,27 +18,27 @@ class GetBucketInventoryConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketInventoryConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketInventoryConfigurationOutput:
     out: GetBucketInventoryConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_inventory_configuration = el.find("InventoryConfiguration")
     if child_inventory_configuration is not None:
         import capo_s3.types.inventory_configuration
 
         out["inventory_configuration"] = (
-            capo_s3.types.inventory_configuration.deserialize_xml(
+            capo_s3.types.inventory_configuration._deserialize_xml(
                 child_inventory_configuration
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBucketInventoryConfigurationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetBucketInventoryConfigurationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inventory_configuration" in value:
         import capo_s3.types.inventory_configuration
 
         out["inventory_configuration"] = (
-            capo_s3.types.inventory_configuration.redact_sensitive(
+            capo_s3.types.inventory_configuration._redact_sensitive(
                 value["inventory_configuration"]
             )
         )

@@ -16,13 +16,13 @@ class GetComplianceDetailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailResponse:
     out: GetComplianceDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceDetail") is not None:
         import capo_fms.types.policy_compliance_detail
 
         out["policy_compliance_detail"] = (
-            capo_fms.types.policy_compliance_detail.deserialize_aws_json_1_1(
+            capo_fms.types.policy_compliance_detail._deserialize_aws_json_1_1(
                 data["PolicyComplianceDetail"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetComplianceDetailResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetComplianceDetailResponse:
+def _deserialize_cbor(data: dict) -> GetComplianceDetailResponse:
     out: GetComplianceDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceDetail") is not None:
         import capo_fms.types.policy_compliance_detail
 
         out["policy_compliance_detail"] = (
-            capo_fms.types.policy_compliance_detail.deserialize_cbor(
+            capo_fms.types.policy_compliance_detail._deserialize_cbor(
                 data["PolicyComplianceDetail"]
             )
         )

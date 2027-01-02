@@ -9,9 +9,9 @@ FragmentSelectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FragmentSelectorType) -> str:
+def _serialize_json(value: FragmentSelectorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FragmentSelectorType:
+def _deserialize_json(data: str) -> FragmentSelectorType:
     return cast(FragmentSelectorType, data)

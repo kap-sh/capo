@@ -19,13 +19,13 @@ class GetExportSnapshotRecordsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetExportSnapshotRecordsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetExportSnapshotRecordsResult:
     out: GetExportSnapshotRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("exportSnapshotRecords") is not None:
         import capo_lightsail.types.export_snapshot_record_list
 
         out["export_snapshot_records"] = (
-            capo_lightsail.types.export_snapshot_record_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.export_snapshot_record_list._deserialize_aws_json_1_1(
                 data["exportSnapshotRecords"]
             )
         )

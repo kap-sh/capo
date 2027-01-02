@@ -10,9 +10,9 @@ EncodingTypeValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncodingTypeValue) -> str:
+def _serialize_aws_json_1_1(value: EncodingTypeValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EncodingTypeValue:
+def _deserialize_aws_json_1_1(data: str) -> EncodingTypeValue:
     return cast(EncodingTypeValue, data)

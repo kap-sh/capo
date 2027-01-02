@@ -26,7 +26,7 @@ class IcebergEncryptedKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergEncryptedKey) -> dict:
+def _serialize_aws_json_1_1(value: IcebergEncryptedKey) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     out["EncryptedKeyMetadata"] = value["encrypted_key_metadata"]
@@ -35,7 +35,9 @@ def serialize_aws_json_1_1(value: IcebergEncryptedKey) -> dict:
     if "properties" in value:
         import capo_glue.types.string_to_string_map
 
-        out["Properties"] = capo_glue.types.string_to_string_map.serialize_aws_json_1_1(
-            value["properties"]
+        out["Properties"] = (
+            capo_glue.types.string_to_string_map._serialize_aws_json_1_1(
+                value["properties"]
+            )
         )
     return out

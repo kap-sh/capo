@@ -55,7 +55,7 @@ class EvaluationFormQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormQuestion) -> dict:
+def _serialize_json(value: EvaluationFormQuestion) -> dict:
     out: dict = {}
     out["Title"] = value["title"]
     if "instructions" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: EvaluationFormQuestion) -> dict:
     import capo_connect.types.evaluation_form_question_type
 
     out["QuestionType"] = (
-        capo_connect.types.evaluation_form_question_type.serialize_json(
+        capo_connect.types.evaluation_form_question_type._serialize_json(
             value["question_type"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_json(value: EvaluationFormQuestion) -> dict:
         import capo_connect.types.evaluation_form_question_type_properties
 
         out["QuestionTypeProperties"] = (
-            capo_connect.types.evaluation_form_question_type_properties.serialize_json(
+            capo_connect.types.evaluation_form_question_type_properties._serialize_json(
                 value["question_type_properties"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: EvaluationFormQuestion) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_configuration
 
         out["Enablement"] = (
-            capo_connect.types.evaluation_form_item_enablement_configuration.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_configuration._serialize_json(
                 value["enablement"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: EvaluationFormQuestion) -> dict:
         import capo_connect.types.evaluation_form_question_scoring_configuration
 
         out["ScoringConfiguration"] = (
-            capo_connect.types.evaluation_form_question_scoring_configuration.serialize_json(
+            capo_connect.types.evaluation_form_question_scoring_configuration._serialize_json(
                 value["scoring_configuration"]
             )
         )
@@ -106,14 +106,14 @@ def serialize_json(value: EvaluationFormQuestion) -> dict:
         import capo_connect.types.evaluation_form_metric_configuration
 
         out["MetricConfiguration"] = (
-            capo_connect.types.evaluation_form_metric_configuration.serialize_json(
+            capo_connect.types.evaluation_form_metric_configuration._serialize_json(
                 value["metric_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormQuestion:
+def _deserialize_json(data: dict) -> EvaluationFormQuestion:
     out: EvaluationFormQuestion = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestion:
         import capo_connect.types.evaluation_form_question_type
 
         out["question_type"] = (
-            capo_connect.types.evaluation_form_question_type.deserialize_json(
+            capo_connect.types.evaluation_form_question_type._deserialize_json(
                 data["QuestionType"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestion:
         import capo_connect.types.evaluation_form_question_type_properties
 
         out["question_type_properties"] = (
-            capo_connect.types.evaluation_form_question_type_properties.deserialize_json(
+            capo_connect.types.evaluation_form_question_type_properties._deserialize_json(
                 data["QuestionTypeProperties"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestion:
         import capo_connect.types.evaluation_form_item_enablement_configuration
 
         out["enablement"] = (
-            capo_connect.types.evaluation_form_item_enablement_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_configuration._deserialize_json(
                 data["Enablement"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestion:
         import capo_connect.types.evaluation_form_question_scoring_configuration
 
         out["scoring_configuration"] = (
-            capo_connect.types.evaluation_form_question_scoring_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_question_scoring_configuration._deserialize_json(
                 data["ScoringConfiguration"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestion:
         import capo_connect.types.evaluation_form_metric_configuration
 
         out["metric_configuration"] = (
-            capo_connect.types.evaluation_form_metric_configuration.deserialize_json(
+            capo_connect.types.evaluation_form_metric_configuration._deserialize_json(
                 data["MetricConfiguration"]
             )
         )

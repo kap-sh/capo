@@ -9,5 +9,5 @@ ResourceTypeList: TypeAlias = list["capo_connect.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTypeList) -> list:
+def _serialize_json(value: ResourceTypeList) -> list:
     return list(value)

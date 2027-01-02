@@ -88,7 +88,7 @@ class CrossVpcEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.create_endpoint_access_request.CreateEndpointAccessRequest = {
@@ -142,7 +142,7 @@ class CrossVpcEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEndpointAccess")
         )
         input_: capo_redshift_serverless.types.delete_endpoint_access_request.DeleteEndpointAccessRequest = {
@@ -190,7 +190,7 @@ class CrossVpcEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEndpointAccess")
         )
         input_: capo_redshift_serverless.types.get_endpoint_access_request.GetEndpointAccessRequest = {
@@ -248,7 +248,7 @@ class CrossVpcEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEndpointAccess")
         )
         input_: capo_redshift_serverless.types.list_endpoint_access_request.ListEndpointAccessRequest = {}
@@ -309,7 +309,7 @@ class CrossVpcEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.update_endpoint_access_request.UpdateEndpointAccessRequest = {
@@ -379,7 +379,7 @@ class AsyncCrossVpcEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.create_endpoint_access_request.CreateEndpointAccessRequest = {
@@ -434,7 +434,7 @@ class AsyncCrossVpcEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEndpointAccess")
         )
         input_: capo_redshift_serverless.types.delete_endpoint_access_request.DeleteEndpointAccessRequest = {
@@ -483,7 +483,7 @@ class AsyncCrossVpcEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEndpointAccess")
         )
         input_: capo_redshift_serverless.types.get_endpoint_access_request.GetEndpointAccessRequest = {
@@ -542,7 +542,7 @@ class AsyncCrossVpcEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEndpointAccess")
         )
         input_: capo_redshift_serverless.types.list_endpoint_access_request.ListEndpointAccessRequest = {}
@@ -604,7 +604,7 @@ class AsyncCrossVpcEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEndpointAccess")
         )
         input_: capo_redshift_serverless.types.update_endpoint_access_request.UpdateEndpointAccessRequest = {

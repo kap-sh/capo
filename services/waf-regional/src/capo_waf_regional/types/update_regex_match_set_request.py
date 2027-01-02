@@ -20,13 +20,13 @@ class UpdateRegexMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRegexMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRegexMatchSetRequest) -> dict:
     out: dict = {}
     out["RegexMatchSetId"] = value["regex_match_set_id"]
     import capo_waf_regional.types.regex_match_set_updates
 
     out["Updates"] = (
-        capo_waf_regional.types.regex_match_set_updates.serialize_aws_json_1_1(
+        capo_waf_regional.types.regex_match_set_updates._serialize_aws_json_1_1(
             value["updates"]
         )
     )

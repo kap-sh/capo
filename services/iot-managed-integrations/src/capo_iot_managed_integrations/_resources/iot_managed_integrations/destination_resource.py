@@ -103,11 +103,11 @@ class DestinationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_destination_request
 
-            return capo_iot_managed_integrations.types.create_destination_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_destination_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDestination", redact_input=_redact_input),
         )
@@ -165,7 +165,7 @@ class DestinationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDestination")
         )
         input_: capo_iot_managed_integrations.types.delete_destination_request.DeleteDestinationRequest = {
@@ -219,11 +219,11 @@ class DestinationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_destination_response
 
-            return capo_iot_managed_integrations.types.get_destination_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_destination_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDestination", redact_output=_redact_output),
         )
@@ -278,7 +278,7 @@ class DestinationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDestinations")
         )
         input_: capo_iot_managed_integrations.types.list_destinations_request.ListDestinationsRequest = {}
@@ -343,7 +343,7 @@ class DestinationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDestination")
         )
         input_: capo_iot_managed_integrations.types.update_destination_request.UpdateDestinationRequest = {
@@ -427,11 +427,11 @@ class AsyncDestinationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_destination_request
 
-            return capo_iot_managed_integrations.types.create_destination_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_destination_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDestination", redact_input=_redact_input),
         )
@@ -490,7 +490,7 @@ class AsyncDestinationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDestination")
         )
         input_: capo_iot_managed_integrations.types.delete_destination_request.DeleteDestinationRequest = {
@@ -545,11 +545,11 @@ class AsyncDestinationResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_destination_response
 
-            return capo_iot_managed_integrations.types.get_destination_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_destination_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDestination", redact_output=_redact_output),
         )
@@ -605,7 +605,7 @@ class AsyncDestinationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDestinations")
         )
         input_: capo_iot_managed_integrations.types.list_destinations_request.ListDestinationsRequest = {}
@@ -671,7 +671,7 @@ class AsyncDestinationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDestination")
         )
         input_: capo_iot_managed_integrations.types.update_destination_request.UpdateDestinationRequest = {

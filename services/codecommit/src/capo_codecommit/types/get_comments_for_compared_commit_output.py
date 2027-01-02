@@ -19,13 +19,13 @@ class GetCommentsForComparedCommitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCommentsForComparedCommitOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetCommentsForComparedCommitOutput:
     out: GetCommentsForComparedCommitOutput = {}  # type: ignore[typeddict-item]
     if data.get("commentsForComparedCommitData") is not None:
         import capo_codecommit.types.comments_for_compared_commit_data
 
         out["comments_for_compared_commit_data"] = (
-            capo_codecommit.types.comments_for_compared_commit_data.deserialize_aws_json_1_1(
+            capo_codecommit.types.comments_for_compared_commit_data._deserialize_aws_json_1_1(
                 data["commentsForComparedCommitData"]
             )
         )

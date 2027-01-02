@@ -25,7 +25,7 @@ class UploadDocumentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadDocumentsResponse:
+def _deserialize_json(data: dict) -> UploadDocumentsResponse:
     out: UploadDocumentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> UploadDocumentsResponse:
         import capo_cloudsearch_domain.types.document_service_warnings
 
         out["warnings"] = (
-            capo_cloudsearch_domain.types.document_service_warnings.deserialize_json(
+            capo_cloudsearch_domain.types.document_service_warnings._deserialize_json(
                 data["warnings"]
             )
         )

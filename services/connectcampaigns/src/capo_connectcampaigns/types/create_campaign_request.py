@@ -23,24 +23,24 @@ class CreateCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCampaignRequest) -> dict:
+def _serialize_json(value: CreateCampaignRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["connectInstanceId"] = value["connect_instance_id"]
     import capo_connectcampaigns.types.dialer_config
 
-    out["dialerConfig"] = capo_connectcampaigns.types.dialer_config.serialize_json(
+    out["dialerConfig"] = capo_connectcampaigns.types.dialer_config._serialize_json(
         value["dialer_config"]
     )
     import capo_connectcampaigns.types.outbound_call_config
 
     out["outboundCallConfig"] = (
-        capo_connectcampaigns.types.outbound_call_config.serialize_json(
+        capo_connectcampaigns.types.outbound_call_config._serialize_json(
             value["outbound_call_config"]
         )
     )
     if "tags" in value:
         import capo_connectcampaigns.types.tag_map
 
-        out["tags"] = capo_connectcampaigns.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_connectcampaigns.types.tag_map._serialize_json(value["tags"])
     return out

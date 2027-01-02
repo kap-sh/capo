@@ -17,14 +17,14 @@ class WisdomInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WisdomInfo:
+def _deserialize_json(data: dict) -> WisdomInfo:
     out: WisdomInfo = {}  # type: ignore[typeddict-item]
     if data.get("SessionArn") is not None:
         out["session_arn"] = data["SessionArn"]
     if data.get("AiAgents") is not None:
         import capo_connect.types.ai_agents
 
-        out["ai_agents"] = capo_connect.types.ai_agents.deserialize_json(
+        out["ai_agents"] = capo_connect.types.ai_agents._deserialize_json(
             data["AiAgents"]
         )
     return out

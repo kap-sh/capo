@@ -14,6 +14,6 @@ class GetOpentdfConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOpentdfConfigRequest) -> dict:
+def _serialize_json(value: GetOpentdfConfigRequest) -> dict:
     out: dict = {}
     return out

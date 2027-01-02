@@ -35,14 +35,14 @@ class CreateLeaderboardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLeaderboardRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLeaderboardRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "type" in value:
         import capo_sagemaker.types.leaderboard_type
 
-        out["Type"] = capo_sagemaker.types.leaderboard_type.serialize_aws_json_1_1(
+        out["Type"] = capo_sagemaker.types.leaderboard_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "description" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateLeaderboardRequest) -> dict:
         import capo_sagemaker.types.leaderboard_required_metric_list
 
         out["RequiredMetrics"] = (
-            capo_sagemaker.types.leaderboard_required_metric_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_required_metric_list._serialize_aws_json_1_1(
                 value["required_metrics"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateLeaderboardRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

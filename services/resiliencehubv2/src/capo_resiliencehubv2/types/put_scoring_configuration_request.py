@@ -25,31 +25,31 @@ class PutScoringConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutScoringConfigurationRequest) -> dict:
+def _serialize_json(value: PutScoringConfigurationRequest) -> dict:
     out: dict = {}
     import capo_resiliencehubv2.types.enablement_status
 
-    out["status"] = capo_resiliencehubv2.types.enablement_status.serialize_json(
+    out["status"] = capo_resiliencehubv2.types.enablement_status._serialize_json(
         value["status"]
     )
     import capo_resiliencehubv2.types.scoring_configuration_scope
 
     out["scope"] = (
-        capo_resiliencehubv2.types.scoring_configuration_scope.serialize_json(
+        capo_resiliencehubv2.types.scoring_configuration_scope._serialize_json(
             value["scope"]
         )
     )
     if "signals" in value:
         import capo_resiliencehubv2.types.scoring_signals
 
-        out["signals"] = capo_resiliencehubv2.types.scoring_signals.serialize_json(
+        out["signals"] = capo_resiliencehubv2.types.scoring_signals._serialize_json(
             value["signals"]
         )
     if "score_thresholds" in value:
         import capo_resiliencehubv2.types.score_thresholds
 
         out["scoreThresholds"] = (
-            capo_resiliencehubv2.types.score_thresholds.serialize_json(
+            capo_resiliencehubv2.types.score_thresholds._serialize_json(
                 value["score_thresholds"]
             )
         )

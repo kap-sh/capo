@@ -57,7 +57,7 @@ class LocalGatewayRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewayRoute:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayRoute:
     out: LocalGatewayRoute = {}  # type: ignore[typeddict-item]
     child_destination_cidr_block = el.find("destinationCidrBlock")
     if child_destination_cidr_block is not None:
@@ -73,14 +73,14 @@ def deserialize_ec2_query(el: Element) -> LocalGatewayRoute:
     if child_type is not None:
         import capo_ec2.types.local_gateway_route_type
 
-        out["type"] = capo_ec2.types.local_gateway_route_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.local_gateway_route_type._deserialize_ec2_query(
             child_type
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.local_gateway_route_state
 
-        out["state"] = capo_ec2.types.local_gateway_route_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.local_gateway_route_state._deserialize_ec2_query(
             child_state
         )
     child_local_gateway_route_table_id = el.find("localGatewayRouteTableId")

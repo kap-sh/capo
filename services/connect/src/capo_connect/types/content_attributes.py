@@ -16,12 +16,14 @@ class ContentAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentAttributes) -> dict:
+def _serialize_json(value: ContentAttributes) -> dict:
     out: dict = {}
     if "recommender_config" in value:
         import capo_connect.types.recommender_config
 
-        out["RecommenderConfig"] = capo_connect.types.recommender_config.serialize_json(
-            value["recommender_config"]
+        out["RecommenderConfig"] = (
+            capo_connect.types.recommender_config._serialize_json(
+                value["recommender_config"]
+            )
         )
     return out

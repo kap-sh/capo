@@ -17,7 +17,7 @@ class UpdatePrivateConnectionCertificateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
+def _serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
     out: dict = {}
     out["certificate"] = value["certificate"]
     return out

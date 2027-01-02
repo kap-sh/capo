@@ -20,13 +20,13 @@ class TablePaginatedReportOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TablePaginatedReportOptions) -> dict:
+def _serialize_json(value: TablePaginatedReportOptions) -> dict:
     out: dict = {}
     if "vertical_overflow_visibility" in value:
         import capo_quicksight.types.visibility
 
         out["VerticalOverflowVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["vertical_overflow_visibility"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: TablePaginatedReportOptions) -> dict:
         import capo_quicksight.types.visibility
 
         out["OverflowColumnHeaderVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["overflow_column_header_visibility"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TablePaginatedReportOptions:
+def _deserialize_json(data: dict) -> TablePaginatedReportOptions:
     out: TablePaginatedReportOptions = {}  # type: ignore[typeddict-item]
     if data.get("VerticalOverflowVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["vertical_overflow_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["VerticalOverflowVisibility"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TablePaginatedReportOptions:
         import capo_quicksight.types.visibility
 
         out["overflow_column_header_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["OverflowColumnHeaderVisibility"]
             )
         )

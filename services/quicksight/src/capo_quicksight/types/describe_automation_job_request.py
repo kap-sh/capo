@@ -26,6 +26,6 @@ class DescribeAutomationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAutomationJobRequest) -> dict:
+def _serialize_json(value: DescribeAutomationJobRequest) -> dict:
     out: dict = {}
     return out

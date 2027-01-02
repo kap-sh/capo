@@ -29,7 +29,7 @@ class ListSyslogConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSyslogConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSyslogConfigurationsRequest) -> dict:
     out: dict = {}
     if "log_group_identifier" in value:
         out["logGroupIdentifier"] = value["log_group_identifier"]

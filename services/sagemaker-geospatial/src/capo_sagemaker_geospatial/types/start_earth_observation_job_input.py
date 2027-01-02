@@ -32,7 +32,7 @@ class StartEarthObservationJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartEarthObservationJobInput) -> dict:
+def _serialize_json(value: StartEarthObservationJobInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_token" in value:
@@ -42,30 +42,32 @@ def serialize_json(value: StartEarthObservationJobInput) -> dict:
     import capo_sagemaker_geospatial.types.input_config_input
 
     out["InputConfig"] = (
-        capo_sagemaker_geospatial.types.input_config_input.serialize_json(
+        capo_sagemaker_geospatial.types.input_config_input._serialize_json(
             value["input_config"]
         )
     )
     import capo_sagemaker_geospatial.types.job_config_input
 
-    out["JobConfig"] = capo_sagemaker_geospatial.types.job_config_input.serialize_json(
+    out["JobConfig"] = capo_sagemaker_geospatial.types.job_config_input._serialize_json(
         value["job_config"]
     )
     out["ExecutionRoleArn"] = value["execution_role_arn"]
     if "tags" in value:
         import capo_sagemaker_geospatial.types.tags
 
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_sagemaker_geospatial.types.tags._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: StartEarthObservationJobInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartEarthObservationJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_config" in value:
         import capo_sagemaker_geospatial.types.input_config_input
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.input_config_input.redact_sensitive(
+            capo_sagemaker_geospatial.types.input_config_input._redact_sensitive(
                 value["input_config"]
             )
         )

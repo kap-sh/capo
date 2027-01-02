@@ -9,10 +9,10 @@ RoutingScopeList: TypeAlias = list["capo_mediaconnect.types.routing_scope.Routin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingScopeList) -> list:
+def _serialize_json(value: RoutingScopeList) -> list:
     import capo_mediaconnect.types.routing_scope
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconnect.types.routing_scope.serialize_json(item))
+        out.append(capo_mediaconnect.types.routing_scope._serialize_json(item))
     return out

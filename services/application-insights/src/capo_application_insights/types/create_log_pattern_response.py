@@ -19,13 +19,13 @@ class CreateLogPatternResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLogPatternResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLogPatternResponse:
     out: CreateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogPattern") is not None:
         import capo_application_insights.types.log_pattern
 
         out["log_pattern"] = (
-            capo_application_insights.types.log_pattern.deserialize_aws_json_1_1(
+            capo_application_insights.types.log_pattern._deserialize_aws_json_1_1(
                 data["LogPattern"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLogPatternResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLogPatternResponse:
+def _deserialize_cbor(data: dict) -> CreateLogPatternResponse:
     out: CreateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogPattern") is not None:
         import capo_application_insights.types.log_pattern
 
         out["log_pattern"] = (
-            capo_application_insights.types.log_pattern.deserialize_cbor(
+            capo_application_insights.types.log_pattern._deserialize_cbor(
                 data["LogPattern"]
             )
         )

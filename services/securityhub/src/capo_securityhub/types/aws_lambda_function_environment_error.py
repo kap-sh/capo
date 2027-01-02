@@ -16,7 +16,7 @@ class AwsLambdaFunctionEnvironmentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionEnvironmentError) -> dict:
+def _serialize_json(value: AwsLambdaFunctionEnvironmentError) -> dict:
     out: dict = {}
     if "error_code" in value:
         out["ErrorCode"] = value["error_code"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsLambdaFunctionEnvironmentError) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionEnvironmentError:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionEnvironmentError:
     out: AwsLambdaFunctionEnvironmentError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

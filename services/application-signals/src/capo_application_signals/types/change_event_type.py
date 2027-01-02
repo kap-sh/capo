@@ -9,5 +9,5 @@ ChangeEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChangeEventType:
+def _deserialize_json(data: str) -> ChangeEventType:
     return cast(ChangeEventType, data)

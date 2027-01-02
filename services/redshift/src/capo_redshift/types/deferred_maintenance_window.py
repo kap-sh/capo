@@ -21,7 +21,7 @@ class DeferredMaintenanceWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeferredMaintenanceWindow:
+def _deserialize_query(el: Element) -> DeferredMaintenanceWindow:
     out: DeferredMaintenanceWindow = {}  # type: ignore[typeddict-item]
     child_defer_maintenance_identifier = el.find("DeferMaintenanceIdentifier")
     if child_defer_maintenance_identifier is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> DeferredMaintenanceWindow:
         import capo_redshift.types.t_stamp
 
         out["defer_maintenance_start_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_defer_maintenance_start_time
             )
         )
@@ -42,7 +42,7 @@ def deserialize_query(el: Element) -> DeferredMaintenanceWindow:
         import capo_redshift.types.t_stamp
 
         out["defer_maintenance_end_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_defer_maintenance_end_time
             )
         )

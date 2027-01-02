@@ -87,13 +87,13 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     if "cdi_input_specification" in value:
         import capo_medialive.types.cdi_input_specification
 
         out["cdiInputSpecification"] = (
-            capo_medialive.types.cdi_input_specification.serialize_json(
+            capo_medialive.types.cdi_input_specification._serialize_json(
                 value["cdi_input_specification"]
             )
         )
@@ -101,21 +101,21 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.__list_of_output_destination
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_output_destination.serialize_json(
+            capo_medialive.types.__list_of_output_destination._serialize_json(
                 value["destinations"]
             )
         )
     if "encoder_settings" in value:
         import capo_medialive.types.encoder_settings
 
-        out["encoderSettings"] = capo_medialive.types.encoder_settings.serialize_json(
+        out["encoderSettings"] = capo_medialive.types.encoder_settings._serialize_json(
             value["encoder_settings"]
         )
     if "input_attachments" in value:
         import capo_medialive.types.__list_of_input_attachment
 
         out["inputAttachments"] = (
-            capo_medialive.types.__list_of_input_attachment.serialize_json(
+            capo_medialive.types.__list_of_input_attachment._serialize_json(
                 value["input_attachments"]
             )
         )
@@ -123,21 +123,21 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.input_specification
 
         out["inputSpecification"] = (
-            capo_medialive.types.input_specification.serialize_json(
+            capo_medialive.types.input_specification._serialize_json(
                 value["input_specification"]
             )
         )
     if "log_level" in value:
         import capo_medialive.types.log_level
 
-        out["logLevel"] = capo_medialive.types.log_level.serialize_json(
+        out["logLevel"] = capo_medialive.types.log_level._serialize_json(
             value["log_level"]
         )
     if "maintenance" in value:
         import capo_medialive.types.maintenance_update_settings
 
         out["maintenance"] = (
-            capo_medialive.types.maintenance_update_settings.serialize_json(
+            capo_medialive.types.maintenance_update_settings._serialize_json(
                 value["maintenance"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.channel_engine_version_request
 
         out["channelEngineVersion"] = (
-            capo_medialive.types.channel_engine_version_request.serialize_json(
+            capo_medialive.types.channel_engine_version_request._serialize_json(
                 value["channel_engine_version"]
             )
         )
@@ -158,14 +158,16 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
     if "anywhere_settings" in value:
         import capo_medialive.types.anywhere_settings
 
-        out["anywhereSettings"] = capo_medialive.types.anywhere_settings.serialize_json(
-            value["anywhere_settings"]
+        out["anywhereSettings"] = (
+            capo_medialive.types.anywhere_settings._serialize_json(
+                value["anywhere_settings"]
+            )
         )
     if "linked_channel_settings" in value:
         import capo_medialive.types.linked_channel_settings
 
         out["linkedChannelSettings"] = (
-            capo_medialive.types.linked_channel_settings.serialize_json(
+            capo_medialive.types.linked_channel_settings._serialize_json(
                 value["linked_channel_settings"]
             )
         )
@@ -173,7 +175,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["channelSecurityGroups"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["channel_security_groups"]
             )
         )
@@ -181,7 +183,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.inference_settings
 
         out["inferenceSettings"] = (
-            capo_medialive.types.inference_settings.serialize_json(
+            capo_medialive.types.inference_settings._serialize_json(
                 value["inference_settings"]
             )
         )
@@ -189,7 +191,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.special_router_settings
 
         out["specialRouterSettings"] = (
-            capo_medialive.types.special_router_settings.serialize_json(
+            capo_medialive.types.special_router_settings._serialize_json(
                 value["special_router_settings"]
             )
         )
@@ -197,7 +199,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_medialive.types.jpeg_xs_input_specification
 
         out["jpegXsInputSpecification"] = (
-            capo_medialive.types.jpeg_xs_input_specification.serialize_json(
+            capo_medialive.types.jpeg_xs_input_specification._serialize_json(
                 value["jpeg_xs_input_specification"]
             )
         )

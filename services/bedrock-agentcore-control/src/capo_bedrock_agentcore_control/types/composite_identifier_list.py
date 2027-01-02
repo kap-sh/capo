@@ -11,9 +11,9 @@ CompositeIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeIdentifierList) -> list:
+def _serialize_json(value: CompositeIdentifierList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CompositeIdentifierList:
+def _deserialize_json(data: list) -> CompositeIdentifierList:
     return [item for item in data if item is not None]

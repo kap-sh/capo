@@ -19,26 +19,26 @@ EndpointConfig = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfig) -> dict:
+def _serialize_json(value: EndpointConfig) -> dict:
     out: dict = {}
     if "lambda" in value:
         import capo_iot_managed_integrations.types.lambda_config
 
         out["lambda"] = (
-            capo_iot_managed_integrations.types.lambda_config.serialize_json(
+            capo_iot_managed_integrations.types.lambda_config._serialize_json(
                 value["lambda"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EndpointConfig:
+def _deserialize_json(data: dict) -> EndpointConfig:
     out: EndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambda") is not None:
         import capo_iot_managed_integrations.types.lambda_config
 
         out["lambda"] = (
-            capo_iot_managed_integrations.types.lambda_config.deserialize_json(
+            capo_iot_managed_integrations.types.lambda_config._deserialize_json(
                 data["lambda"]
             )
         )

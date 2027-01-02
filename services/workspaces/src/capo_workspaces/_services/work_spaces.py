@@ -541,7 +541,7 @@ class WorkSpacesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[WorkSpacesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -628,7 +628,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAccountLinkInvitation")
         )
         input_: capo_workspaces.types.accept_account_link_invitation_request.AcceptAccountLinkInvitationRequest = {
@@ -697,7 +697,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAccountModels")
         )
         input_: capo_workspaces.types.associate_account_models_request.AssociateAccountModelsRequest = {
@@ -766,7 +766,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAgentEnforcedPolicy")
         )
         input_: capo_workspaces.types.associate_agent_enforced_policy_request.AssociateAgentEnforcedPolicyRequest = {
@@ -830,7 +830,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateConnectionAlias")
         )
         input_: capo_workspaces.types.associate_connection_alias_request.AssociateConnectionAliasRequest = {
@@ -894,7 +894,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIpGroups")
         )
         input_: capo_workspaces.types.associate_ip_groups_request.AssociateIpGroupsRequest = {
@@ -964,7 +964,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspaceAgenticConnectors")
         )
         input_: capo_workspaces.types.associate_workspace_agentic_connectors_request.AssociateWorkspaceAgenticConnectorsRequest = {
@@ -1034,7 +1034,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspaceAgenticContexts")
         )
         input_: capo_workspaces.types.associate_workspace_agentic_contexts_request.AssociateWorkspaceAgenticContextsRequest = {
@@ -1102,7 +1102,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspaceApplication")
         )
         input_: capo_workspaces.types.associate_workspace_application_request.AssociateWorkspaceApplicationRequest = {
@@ -1172,7 +1172,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspaceEnforcedPolicy")
         )
         input_: capo_workspaces.types.associate_workspace_enforced_policy_request.AssociateWorkspaceEnforcedPolicyRequest = {
@@ -1242,7 +1242,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWorkspaceModels")
         )
         input_: capo_workspaces.types.associate_workspace_models_request.AssociateWorkspaceModelsRequest = {
@@ -1305,7 +1305,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeIpRules")
         )
         input_: capo_workspaces.types.authorize_ip_rules_request.AuthorizeIpRulesRequest = {
@@ -1375,11 +1375,11 @@ class WorkSpacesClient:
         ) -> dict[str, Any]:
             import capo_workspaces.types.batch_get_agent_enforced_policy_result
 
-            return capo_workspaces.types.batch_get_agent_enforced_policy_result.redact_sensitive(
+            return capo_workspaces.types.batch_get_agent_enforced_policy_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetAgentEnforcedPolicy", redact_output=_redact_output
@@ -1446,7 +1446,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAgenticConnector")
         )
         input_: capo_workspaces.types.batch_get_agentic_connector_request.BatchGetAgenticConnectorRequest = {
@@ -1510,7 +1510,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAgenticContextMetadata")
         )
         input_: capo_workspaces.types.batch_get_agentic_context_metadata_request.BatchGetAgenticContextMetadataRequest = {
@@ -1574,7 +1574,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAgenticPersonaConfiguration")
         )
         input_: capo_workspaces.types.batch_get_agentic_persona_configuration_request.BatchGetAgenticPersonaConfigurationRequest = {
@@ -1638,7 +1638,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAgentRuntime")
         )
         input_: capo_workspaces.types.batch_get_agent_runtime_request.BatchGetAgentRuntimeRequest = {
@@ -1702,7 +1702,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetModel")
         )
         input_: capo_workspaces.types.batch_get_model_request.BatchGetModelRequest = {
@@ -1771,11 +1771,11 @@ class WorkSpacesClient:
         ) -> dict[str, Any]:
             import capo_workspaces.types.batch_get_workspace_enforced_policy_result
 
-            return capo_workspaces.types.batch_get_workspace_enforced_policy_result.redact_sensitive(
+            return capo_workspaces.types.batch_get_workspace_enforced_policy_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetWorkspaceEnforcedPolicy", redact_output=_redact_output
@@ -1850,7 +1850,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyWorkspaceImage")
         )
         input_: capo_workspaces.types.copy_workspace_image_request.CopyWorkspaceImageRequest = {
@@ -1917,7 +1917,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccountLinkInvitation")
         )
         input_: capo_workspaces.types.create_account_link_invitation_request.CreateAccountLinkInvitationRequest = {
@@ -1998,11 +1998,11 @@ class WorkSpacesClient:
         ) -> dict[str, Any]:
             import capo_workspaces.types.create_agent_enforced_policy_request
 
-            return capo_workspaces.types.create_agent_enforced_policy_request.redact_sensitive(
+            return capo_workspaces.types.create_agent_enforced_policy_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgentEnforcedPolicy", redact_input=_redact_input),
         )
@@ -2102,12 +2102,12 @@ class WorkSpacesClient:
             import capo_workspaces.types.create_agentic_context_request
 
             return (
-                capo_workspaces.types.create_agentic_context_request.redact_sensitive(
+                capo_workspaces.types.create_agentic_context_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgenticContext", redact_input=_redact_input),
         )
@@ -2218,7 +2218,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgenticPersonaConfiguration")
         )
         input_: capo_workspaces.types.create_agentic_persona_configuration_request.CreateAgenticPersonaConfigurationRequest = {
@@ -2300,7 +2300,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectClientAddIn")
         )
         input_: capo_workspaces.types.create_connect_client_add_in_request.CreateConnectClientAddInRequest = {
@@ -2365,7 +2365,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectionAlias")
         )
         input_: capo_workspaces.types.create_connection_alias_request.CreateConnectionAliasRequest = {
@@ -2433,7 +2433,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpGroup")
         )
         input_: capo_workspaces.types.create_ip_group_request.CreateIpGroupRequest = {
@@ -2501,7 +2501,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStandbyWorkspaces")
         )
         input_: capo_workspaces.types.create_standby_workspaces_request.CreateStandbyWorkspacesRequest = {
@@ -2562,7 +2562,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_workspaces.types.create_tags_request.CreateTagsRequest = {
@@ -2631,7 +2631,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUpdatedWorkspaceImage")
         )
         input_: capo_workspaces.types.create_updated_workspace_image_request.CreateUpdatedWorkspaceImageRequest = {
@@ -2705,7 +2705,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspaceBundle")
         )
         input_: capo_workspaces.types.create_workspace_bundle_request.CreateWorkspaceBundleRequest = {
@@ -2792,11 +2792,11 @@ class WorkSpacesClient:
         ) -> dict[str, Any]:
             import capo_workspaces.types.create_workspace_enforced_policy_request
 
-            return capo_workspaces.types.create_workspace_enforced_policy_request.redact_sensitive(
+            return capo_workspaces.types.create_workspace_enforced_policy_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWorkspaceEnforcedPolicy", redact_input=_redact_input
@@ -2875,7 +2875,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspaceImage")
         )
         input_: capo_workspaces.types.create_workspace_image_request.CreateWorkspaceImageRequest = {
@@ -2936,7 +2936,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspaces")
         )
         input_: capo_workspaces.types.create_workspaces_request.CreateWorkspacesRequest = {
@@ -3021,7 +3021,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspacesPool")
         )
         input_: capo_workspaces.types.create_workspaces_pool_request.CreateWorkspacesPoolRequest = {
@@ -3095,7 +3095,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountLinkInvitation")
         )
         input_: capo_workspaces.types.delete_account_link_invitation_request.DeleteAccountLinkInvitationRequest = {
@@ -3163,7 +3163,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentEnforcedPolicy")
         )
         input_: capo_workspaces.types.delete_agent_enforced_policy_request.DeleteAgentEnforcedPolicyRequest = {
@@ -3231,7 +3231,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgenticContext")
         )
         input_: capo_workspaces.types.delete_agentic_context_request.DeleteAgenticContextRequest = {
@@ -3297,7 +3297,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgenticPersonaConfiguration")
         )
         input_: capo_workspaces.types.delete_agentic_persona_configuration_request.DeleteAgenticPersonaConfigurationRequest = {
@@ -3359,7 +3359,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClientBranding")
         )
         input_: capo_workspaces.types.delete_client_branding_request.DeleteClientBrandingRequest = {
@@ -3420,7 +3420,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectClientAddIn")
         )
         input_: capo_workspaces.types.delete_connect_client_add_in_request.DeleteConnectClientAddInRequest = {
@@ -3482,7 +3482,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectionAlias")
         )
         input_: capo_workspaces.types.delete_connection_alias_request.DeleteConnectionAliasRequest = {
@@ -3541,7 +3541,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpGroup")
         )
         input_: capo_workspaces.types.delete_ip_group_request.DeleteIpGroupRequest = {
@@ -3600,7 +3600,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_workspaces.types.delete_tags_request.DeleteTagsRequest = {
@@ -3660,7 +3660,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceBundle")
         )
         input_: capo_workspaces.types.delete_workspace_bundle_request.DeleteWorkspaceBundleRequest = {}
@@ -3726,7 +3726,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceEnforcedPolicy")
         )
         input_: capo_workspaces.types.delete_workspace_enforced_policy_request.DeleteWorkspaceEnforcedPolicyRequest = {
@@ -3786,7 +3786,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceImage")
         )
         input_: capo_workspaces.types.delete_workspace_image_request.DeleteWorkspaceImageRequest = {
@@ -3849,7 +3849,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeployWorkspaceApplications")
         )
         input_: capo_workspaces.types.deploy_workspace_applications_request.DeployWorkspaceApplicationsRequest = {
@@ -3911,7 +3911,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterWorkspaceDirectory")
         )
         input_: capo_workspaces.types.deregister_workspace_directory_request.DeregisterWorkspaceDirectoryRequest = {
@@ -3961,7 +3961,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccount")
         )
         input_: capo_workspaces.types.describe_account_request.DescribeAccountRequest = {}
@@ -4017,7 +4017,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountModifications")
         )
         input_: capo_workspaces.types.describe_account_modifications_request.DescribeAccountModificationsRequest = {}
@@ -4084,7 +4084,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationAssociations")
         )
         input_: capo_workspaces.types.describe_application_associations_request.DescribeApplicationAssociationsRequest = {
@@ -4200,7 +4200,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplications")
         )
         input_: capo_workspaces.types.describe_applications_request.DescribeApplicationsRequest = {}
@@ -4315,7 +4315,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBundleAssociations")
         )
         input_: capo_workspaces.types.describe_bundle_associations_request.DescribeBundleAssociationsRequest = {
@@ -4374,7 +4374,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientBranding")
         )
         input_: capo_workspaces.types.describe_client_branding_request.DescribeClientBrandingRequest = {
@@ -4432,7 +4432,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientProperties")
         )
         input_: capo_workspaces.types.describe_client_properties_request.DescribeClientPropertiesRequest = {
@@ -4496,7 +4496,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectClientAddIns")
         )
         input_: capo_workspaces.types.describe_connect_client_add_ins_request.DescribeConnectClientAddInsRequest = {
@@ -4570,7 +4570,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionAliases")
         )
         input_: capo_workspaces.types.describe_connection_aliases_request.DescribeConnectionAliasesRequest = {}
@@ -4641,7 +4641,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionAliasPermissions")
         )
         input_: capo_workspaces.types.describe_connection_alias_permissions_request.DescribeConnectionAliasPermissionsRequest = {
@@ -4702,7 +4702,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomWorkspaceImageImport")
         )
         input_: capo_workspaces.types.describe_custom_workspace_image_import_request.DescribeCustomWorkspaceImageImportRequest = {
@@ -4763,7 +4763,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageAssociations")
         )
         input_: capo_workspaces.types.describe_image_associations_request.DescribeImageAssociationsRequest = {
@@ -4829,7 +4829,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpGroups")
         )
         input_: capo_workspaces.types.describe_ip_groups_request.DescribeIpGroupsRequest = {}
@@ -4889,7 +4889,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_workspaces.types.describe_tags_request.DescribeTagsRequest = {
@@ -4950,7 +4950,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceAssociations")
         )
         input_: capo_workspaces.types.describe_workspace_associations_request.DescribeWorkspaceAssociationsRequest = {
@@ -5015,7 +5015,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceBundles")
         )
         input_: capo_workspaces.types.describe_workspace_bundles_request.DescribeWorkspaceBundlesRequest = {}
@@ -5119,7 +5119,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceDirectories")
         )
         input_: capo_workspaces.types.describe_workspace_directories_request.DescribeWorkspaceDirectoriesRequest = {}
@@ -5227,7 +5227,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceImagePermissions")
         )
         input_: capo_workspaces.types.describe_workspace_image_permissions_request.DescribeWorkspaceImagePermissionsRequest = {
@@ -5297,7 +5297,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceImages")
         )
         input_: capo_workspaces.types.describe_workspace_images_request.DescribeWorkspaceImagesRequest = {}
@@ -5378,7 +5378,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaces")
         )
         input_: capo_workspaces.types.describe_workspaces_request.DescribeWorkspacesRequest = {}
@@ -5490,7 +5490,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspacesConnectionStatus")
         )
         input_: capo_workspaces.types.describe_workspaces_connection_status_request.DescribeWorkspacesConnectionStatusRequest = {}
@@ -5550,7 +5550,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceSnapshots")
         )
         input_: capo_workspaces.types.describe_workspace_snapshots_request.DescribeWorkspaceSnapshotsRequest = {
@@ -5620,7 +5620,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspacesPools")
         )
         input_: capo_workspaces.types.describe_workspaces_pools_request.DescribeWorkspacesPoolsRequest = {}
@@ -5694,7 +5694,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspacesPoolSessions")
         )
         input_: capo_workspaces.types.describe_workspaces_pool_sessions_request.DescribeWorkspacesPoolSessionsRequest = {
@@ -5765,7 +5765,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAccountModels")
         )
         input_: capo_workspaces.types.disassociate_account_models_request.DisassociateAccountModelsRequest = {
@@ -5825,7 +5825,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateConnectionAlias")
         )
         input_: capo_workspaces.types.disassociate_connection_alias_request.DisassociateConnectionAliasRequest = {
@@ -5889,7 +5889,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIpGroups")
         )
         input_: capo_workspaces.types.disassociate_ip_groups_request.DisassociateIpGroupsRequest = {
@@ -5958,7 +5958,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWorkspaceAgenticConnectors")
         )
         input_: capo_workspaces.types.disassociate_workspace_agentic_connectors_request.DisassociateWorkspaceAgenticConnectorsRequest = {
@@ -6027,7 +6027,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWorkspaceAgenticContexts")
         )
         input_: capo_workspaces.types.disassociate_workspace_agentic_contexts_request.DisassociateWorkspaceAgenticContextsRequest = {
@@ -6090,7 +6090,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWorkspaceApplication")
         )
         input_: capo_workspaces.types.disassociate_workspace_application_request.DisassociateWorkspaceApplicationRequest = {
@@ -6159,7 +6159,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWorkspaceModels")
         )
         input_: capo_workspaces.types.disassociate_workspace_models_request.DisassociateWorkspaceModelsRequest = {
@@ -6223,7 +6223,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountLink")
         )
         input_: capo_workspaces.types.get_account_link_request.GetAccountLinkRequest = {}
@@ -6282,7 +6282,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgenticAccountSetup")
         )
         input_: capo_workspaces.types.get_agentic_account_setup_request.GetAgenticAccountSetupRequest = {}
@@ -6350,11 +6350,11 @@ class WorkSpacesClient:
         ) -> dict[str, Any]:
             import capo_workspaces.types.get_agentic_context_result
 
-            return capo_workspaces.types.get_agentic_context_result.redact_sensitive(
+            return capo_workspaces.types.get_agentic_context_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgenticContext", redact_output=_redact_output),
         )
@@ -6420,7 +6420,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgenticWorkspaceConfiguration")
         )
         input_: capo_workspaces.types.get_agentic_workspace_configuration_request.GetAgenticWorkspaceConfigurationRequest = {
@@ -6505,7 +6505,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportClientBranding")
         )
         input_: capo_workspaces.types.import_client_branding_request.ImportClientBrandingRequest = {
@@ -6598,7 +6598,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportCustomWorkspaceImage")
         )
         input_: capo_workspaces.types.import_custom_workspace_image_request.ImportCustomWorkspaceImageRequest = {
@@ -6684,7 +6684,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportWorkspaceImage")
         )
         input_: capo_workspaces.types.import_workspace_image_request.ImportWorkspaceImageRequest = {
@@ -6757,7 +6757,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountLinks")
         )
         input_: capo_workspaces.types.list_account_links_request.ListAccountLinksRequest = {}
@@ -6857,7 +6857,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountModels")
         )
         input_: capo_workspaces.types.list_account_models_request.ListAccountModelsRequest = {}
@@ -6955,7 +6955,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentEnforcedPolicies")
         )
         input_: capo_workspaces.types.list_agent_enforced_policies_request.ListAgentEnforcedPoliciesRequest = {}
@@ -7059,7 +7059,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgenticConnectors")
         )
         input_: capo_workspaces.types.list_agentic_connectors_request.ListAgenticConnectorsRequest = {}
@@ -7163,7 +7163,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgenticContexts")
         )
         input_: capo_workspaces.types.list_agentic_contexts_request.ListAgenticContextsRequest = {}
@@ -7265,7 +7265,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgenticPersonaConfigurations")
         )
         input_: capo_workspaces.types.list_agentic_persona_configurations_request.ListAgenticPersonaConfigurationsRequest = {}
@@ -7358,7 +7358,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableManagementCidrRanges")
         )
         input_: capo_workspaces.types.list_available_management_cidr_ranges_request.ListAvailableManagementCidrRangesRequest = {
@@ -7430,7 +7430,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportedModels")
         )
         input_: capo_workspaces.types.list_supported_models_request.ListSupportedModelsRequest = {}
@@ -7528,7 +7528,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaceEnforcedPolicies")
         )
         input_: capo_workspaces.types.list_workspace_enforced_policies_request.ListWorkspaceEnforcedPoliciesRequest = {}
@@ -7623,7 +7623,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MigrateWorkspace")
         )
         input_: capo_workspaces.types.migrate_workspace_request.MigrateWorkspaceRequest = {
@@ -7690,7 +7690,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAccount")
         )
         input_: capo_workspaces.types.modify_account_request.ModifyAccountRequest = {}
@@ -7761,7 +7761,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCertificateBasedAuthProperties")
         )
         input_: capo_workspaces.types.modify_certificate_based_auth_properties_request.ModifyCertificateBasedAuthPropertiesRequest = {
@@ -7828,7 +7828,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClientProperties")
         )
         input_: capo_workspaces.types.modify_client_properties_request.ModifyClientPropertiesRequest = {
@@ -7889,7 +7889,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEndpointEncryptionMode")
         )
         input_: capo_workspaces.types.modify_endpoint_encryption_mode_request.ModifyEndpointEncryptionModeRequest = {
@@ -7959,7 +7959,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySamlProperties")
         )
         input_: capo_workspaces.types.modify_saml_properties_request.ModifySamlPropertiesRequest = {
@@ -8024,7 +8024,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySelfservicePermissions")
         )
         input_: capo_workspaces.types.modify_selfservice_permissions_request.ModifySelfservicePermissionsRequest = {
@@ -8088,7 +8088,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyStreamingProperties")
         )
         input_: capo_workspaces.types.modify_streaming_properties_request.ModifyStreamingPropertiesRequest = {
@@ -8152,7 +8152,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyWorkspaceAccessProperties")
         )
         input_: capo_workspaces.types.modify_workspace_access_properties_request.ModifyWorkspaceAccessPropertiesRequest = {
@@ -8214,7 +8214,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyWorkspaceCreationProperties")
         )
         input_: capo_workspaces.types.modify_workspace_creation_properties_request.ModifyWorkspaceCreationPropertiesRequest = {
@@ -8281,7 +8281,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyWorkspaceIamProperties")
         )
         input_: capo_workspaces.types.modify_workspace_iam_properties_request.ModifyWorkspaceIamPropertiesRequest = {
@@ -8355,7 +8355,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyWorkspaceProperties")
         )
         input_: capo_workspaces.types.modify_workspace_properties_request.ModifyWorkspacePropertiesRequest = {
@@ -8422,7 +8422,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyWorkspaceState")
         )
         input_: capo_workspaces.types.modify_workspace_state_request.ModifyWorkspaceStateRequest = {
@@ -8479,7 +8479,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootWorkspaces")
         )
         input_: capo_workspaces.types.reboot_workspaces_request.RebootWorkspacesRequest = {
@@ -8536,7 +8536,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebuildWorkspaces")
         )
         input_: capo_workspaces.types.rebuild_workspaces_request.RebuildWorkspacesRequest = {
@@ -8640,7 +8640,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterWorkspaceDirectory")
         )
         input_: capo_workspaces.types.register_workspace_directory_request.RegisterWorkspaceDirectoryRequest = {}
@@ -8726,7 +8726,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectAccountLinkInvitation")
         )
         input_: capo_workspaces.types.reject_account_link_invitation_request.RejectAccountLinkInvitationRequest = {
@@ -8791,7 +8791,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreWorkspace")
         )
         input_: capo_workspaces.types.restore_workspace_request.RestoreWorkspaceRequest = {
@@ -8854,7 +8854,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeIpRules")
         )
         input_: capo_workspaces.types.revoke_ip_rules_request.RevokeIpRulesRequest = {
@@ -8921,7 +8921,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAgenticAccountSetup")
         )
         input_: capo_workspaces.types.start_agentic_account_setup_request.StartAgenticAccountSetupRequest = {}
@@ -8977,7 +8977,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkspaces")
         )
         input_: capo_workspaces.types.start_workspaces_request.StartWorkspacesRequest = {
@@ -9039,7 +9039,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkspacesPool")
         )
         input_: capo_workspaces.types.start_workspaces_pool_request.StartWorkspacesPoolRequest = {
@@ -9094,7 +9094,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopWorkspaces")
         )
         input_: capo_workspaces.types.stop_workspaces_request.StopWorkspacesRequest = {
@@ -9154,7 +9154,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopWorkspacesPool")
         )
         input_: capo_workspaces.types.stop_workspaces_pool_request.StopWorkspacesPoolRequest = {
@@ -9209,7 +9209,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateWorkspaces")
         )
         input_: capo_workspaces.types.terminate_workspaces_request.TerminateWorkspacesRequest = {
@@ -9269,7 +9269,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateWorkspacesPool")
         )
         input_: capo_workspaces.types.terminate_workspaces_pool_request.TerminateWorkspacesPoolRequest = {
@@ -9329,7 +9329,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateWorkspacesPoolSession")
         )
         input_: capo_workspaces.types.terminate_workspaces_pool_session_request.TerminateWorkspacesPoolSessionRequest = {
@@ -9398,7 +9398,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgenticConnectorActivationStatus")
         )
         input_: capo_workspaces.types.update_agentic_connector_activation_status_request.UpdateAgenticConnectorActivationStatusRequest = {
@@ -9463,7 +9463,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectClientAddIn")
         )
         input_: capo_workspaces.types.update_connect_client_add_in_request.UpdateConnectClientAddInRequest = {
@@ -9532,7 +9532,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectionAliasPermission")
         )
         input_: capo_workspaces.types.update_connection_alias_permission_request.UpdateConnectionAliasPermissionRequest = {
@@ -9595,7 +9595,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRulesOfIpGroup")
         )
         input_: capo_workspaces.types.update_rules_of_ip_group_request.UpdateRulesOfIpGroupRequest = {
@@ -9660,7 +9660,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceBundle")
         )
         input_: capo_workspaces.types.update_workspace_bundle_request.UpdateWorkspaceBundleRequest = {}
@@ -9726,7 +9726,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceImagePermission")
         )
         input_: capo_workspaces.types.update_workspace_image_permission_request.UpdateWorkspaceImagePermissionRequest = {
@@ -9814,7 +9814,7 @@ class WorkSpacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspacesPool")
         )
         input_: capo_workspaces.types.update_workspaces_pool_request.UpdateWorkspacesPoolRequest = {

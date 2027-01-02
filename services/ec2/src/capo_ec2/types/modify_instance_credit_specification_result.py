@@ -23,7 +23,7 @@ class ModifyInstanceCreditSpecificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceCreditSpecificationResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceCreditSpecificationResult:
     out: ModifyInstanceCreditSpecificationResult = {}  # type: ignore[typeddict-item]
     child_successful_instance_credit_specifications = el.find(
         "successfulInstanceCreditSpecificationSet"
@@ -32,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceCreditSpecificationResul
         import capo_ec2.types.successful_instance_credit_specification_set
 
         out["successful_instance_credit_specifications"] = (
-            capo_ec2.types.successful_instance_credit_specification_set.deserialize_ec2_query(
+            capo_ec2.types.successful_instance_credit_specification_set._deserialize_ec2_query(
                 child_successful_instance_credit_specifications
             )
         )
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceCreditSpecificationResul
         import capo_ec2.types.unsuccessful_instance_credit_specification_set
 
         out["unsuccessful_instance_credit_specifications"] = (
-            capo_ec2.types.unsuccessful_instance_credit_specification_set.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_instance_credit_specification_set._deserialize_ec2_query(
                 child_unsuccessful_instance_credit_specifications
             )
         )

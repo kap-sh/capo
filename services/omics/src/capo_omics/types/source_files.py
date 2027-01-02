@@ -16,7 +16,7 @@ class SourceFiles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFiles) -> dict:
+def _serialize_json(value: SourceFiles) -> dict:
     out: dict = {}
     out["source1"] = value["source1"]
     if "source2" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: SourceFiles) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SourceFiles:
+def _deserialize_json(data: dict) -> SourceFiles:
     out: SourceFiles = {}  # type: ignore[typeddict-item]
     if data.get("source1") is not None:
         out["source1"] = data["source1"]

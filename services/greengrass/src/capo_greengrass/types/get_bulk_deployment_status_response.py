@@ -32,13 +32,13 @@ class GetBulkDeploymentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
+def _deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
     out: GetBulkDeploymentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("BulkDeploymentMetrics") is not None:
         import capo_greengrass.types.bulk_deployment_metrics
 
         out["bulk_deployment_metrics"] = (
-            capo_greengrass.types.bulk_deployment_metrics.deserialize_json(
+            capo_greengrass.types.bulk_deployment_metrics._deserialize_json(
                 data["BulkDeploymentMetrics"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
         import capo_greengrass.types.bulk_deployment_status
 
         out["bulk_deployment_status"] = (
-            capo_greengrass.types.bulk_deployment_status.deserialize_json(
+            capo_greengrass.types.bulk_deployment_status._deserialize_json(
                 data["BulkDeploymentStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
     if data.get("ErrorDetails") is not None:
         import capo_greengrass.types.error_details
 
-        out["error_details"] = capo_greengrass.types.error_details.deserialize_json(
+        out["error_details"] = capo_greengrass.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("ErrorMessage") is not None:
@@ -63,5 +63,5 @@ def deserialize_json(data: dict) -> GetBulkDeploymentStatusResponse:
     if data.get("tags") is not None:
         import capo_greengrass.types.tags
 
-        out["tags"] = capo_greengrass.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_greengrass.types.tags._deserialize_json(data["tags"])
     return out

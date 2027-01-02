@@ -60,7 +60,7 @@ class ManagedNotificationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedNotificationEvent:
+def _deserialize_json(data: dict) -> ManagedNotificationEvent:
     out: ManagedNotificationEvent = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEvent:
         import capo_notifications.types.message_components
 
         out["message_components"] = (
-            capo_notifications.types.message_components.deserialize_json(
+            capo_notifications.types.message_components._deserialize_json(
                 data["messageComponents"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEvent:
         import capo_notifications.types.aggregation_summary
 
         out["aggregation_summary"] = (
-            capo_notifications.types.aggregation_summary.deserialize_json(
+            capo_notifications.types.aggregation_summary._deserialize_json(
                 data["aggregationSummary"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> ManagedNotificationEvent:
     if data.get("textParts") is not None:
         import capo_notifications.types.text_parts
 
-        out["text_parts"] = capo_notifications.types.text_parts.deserialize_json(
+        out["text_parts"] = capo_notifications.types.text_parts._deserialize_json(
             data["textParts"]
         )
     else:
@@ -130,20 +130,20 @@ def deserialize_json(data: dict) -> ManagedNotificationEvent:
         import capo_notifications.types.notification_event_attachment_list
 
         out["attachments"] = (
-            capo_notifications.types.notification_event_attachment_list.deserialize_json(
+            capo_notifications.types.notification_event_attachment_list._deserialize_json(
                 data["attachments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedNotificationEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedNotificationEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attachments" in value:
         import capo_notifications.types.notification_event_attachment_list
 
         out["attachments"] = (
-            capo_notifications.types.notification_event_attachment_list.redact_sensitive(
+            capo_notifications.types.notification_event_attachment_list._redact_sensitive(
                 value["attachments"]
             )
         )

@@ -19,13 +19,13 @@ class ListSupportedInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSupportedInstanceTypesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListSupportedInstanceTypesOutput:
     out: ListSupportedInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("SupportedInstanceTypes") is not None:
         import capo_emr.types.supported_instance_types_list
 
         out["supported_instance_types"] = (
-            capo_emr.types.supported_instance_types_list.deserialize_aws_json_1_1(
+            capo_emr.types.supported_instance_types_list._deserialize_aws_json_1_1(
                 data["SupportedInstanceTypes"]
             )
         )

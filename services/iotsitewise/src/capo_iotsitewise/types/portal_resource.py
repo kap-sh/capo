@@ -14,13 +14,13 @@ class PortalResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalResource) -> dict:
+def _serialize_json(value: PortalResource) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out
 
 
-def deserialize_json(data: dict) -> PortalResource:
+def _deserialize_json(data: dict) -> PortalResource:
     out: PortalResource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

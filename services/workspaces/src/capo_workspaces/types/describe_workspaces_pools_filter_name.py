@@ -6,10 +6,10 @@ DescribeWorkspacesPoolsFilterName: TypeAlias = Literal["PoolName",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilterName) -> str:
+def _serialize_aws_json_1_1(value: DescribeWorkspacesPoolsFilterName) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesPoolsFilterName) -> str:
+def _serialize_cbor(value: DescribeWorkspacesPoolsFilterName) -> str:
     return value

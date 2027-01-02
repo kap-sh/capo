@@ -20,7 +20,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Location) -> dict:
+def _serialize_json(value: S3Location) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -31,7 +31,7 @@ def serialize_json(value: S3Location) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Location:
+def _deserialize_json(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

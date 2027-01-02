@@ -13,20 +13,20 @@ FlexCostAllocationPolicyVersionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersionSet:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersionSet:
     import capo_ec2.types.flex_cost_allocation_policy_version
 
     out: FlexCostAllocationPolicyVersionSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.flex_cost_allocation_policy_version.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_policy_version._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> FlexCostAllocationPolicyVersionSet:
     import capo_ec2.types.flex_cost_allocation_policy_version
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: FlexCostAllocationPolicyVersionSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.flex_cost_allocation_policy_version.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_policy_version._deserialize_ec2_query(
                 child
             )
         )

@@ -13,12 +13,12 @@ CustomParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CustomParameters) -> dict:
+def _serialize_json(input_to_serialize: CustomParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def redact_sensitive(value: CustomParameters) -> dict[str, Any]:
+def _redact_sensitive(value: CustomParameters) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

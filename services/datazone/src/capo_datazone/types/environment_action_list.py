@@ -11,7 +11,7 @@ EnvironmentActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentActionList:
+def _deserialize_json(data: list) -> EnvironmentActionList:
     import capo_datazone.types.configurable_environment_action
 
     out: EnvironmentActionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EnvironmentActionList:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.configurable_environment_action.deserialize_json(item)
+            capo_datazone.types.configurable_environment_action._deserialize_json(item)
         )
     return out

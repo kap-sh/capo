@@ -22,7 +22,7 @@ class S3KnowledgeBaseParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3KnowledgeBaseParameters) -> dict:
+def _serialize_json(value: S3KnowledgeBaseParameters) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
@@ -32,7 +32,7 @@ def serialize_json(value: S3KnowledgeBaseParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3KnowledgeBaseParameters:
+def _deserialize_json(data: dict) -> S3KnowledgeBaseParameters:
     out: S3KnowledgeBaseParameters = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

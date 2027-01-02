@@ -19,13 +19,13 @@ class LabelSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelSchema) -> dict:
+def _serialize_aws_json_1_1(value: LabelSchema) -> dict:
     out: dict = {}
     if "label_mapper" in value:
         import capo_frauddetector.types.label_mapper
 
         out["labelMapper"] = (
-            capo_frauddetector.types.label_mapper.serialize_aws_json_1_1(
+            capo_frauddetector.types.label_mapper._serialize_aws_json_1_1(
                 value["label_mapper"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: LabelSchema) -> dict:
         import capo_frauddetector.types.unlabeled_events_treatment
 
         out["unlabeledEventsTreatment"] = (
-            capo_frauddetector.types.unlabeled_events_treatment.serialize_aws_json_1_1(
+            capo_frauddetector.types.unlabeled_events_treatment._serialize_aws_json_1_1(
                 value["unlabeled_events_treatment"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelSchema:
+def _deserialize_aws_json_1_1(data: dict) -> LabelSchema:
     out: LabelSchema = {}  # type: ignore[typeddict-item]
     if data.get("labelMapper") is not None:
         import capo_frauddetector.types.label_mapper
 
         out["label_mapper"] = (
-            capo_frauddetector.types.label_mapper.deserialize_aws_json_1_1(
+            capo_frauddetector.types.label_mapper._deserialize_aws_json_1_1(
                 data["labelMapper"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelSchema:
         import capo_frauddetector.types.unlabeled_events_treatment
 
         out["unlabeled_events_treatment"] = (
-            capo_frauddetector.types.unlabeled_events_treatment.deserialize_aws_json_1_1(
+            capo_frauddetector.types.unlabeled_events_treatment._deserialize_aws_json_1_1(
                 data["unlabeledEventsTreatment"]
             )
         )

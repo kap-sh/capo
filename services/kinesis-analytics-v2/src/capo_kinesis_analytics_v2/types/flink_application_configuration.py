@@ -26,13 +26,13 @@ class FlinkApplicationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlinkApplicationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FlinkApplicationConfiguration) -> dict:
     out: dict = {}
     if "checkpoint_configuration" in value:
         import capo_kinesis_analytics_v2.types.checkpoint_configuration
 
         out["CheckpointConfiguration"] = (
-            capo_kinesis_analytics_v2.types.checkpoint_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.checkpoint_configuration._serialize_aws_json_1_1(
                 value["checkpoint_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: FlinkApplicationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_kinesis_analytics_v2.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.monitoring_configuration._serialize_aws_json_1_1(
                 value["monitoring_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: FlinkApplicationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.parallelism_configuration
 
         out["ParallelismConfiguration"] = (
-            capo_kinesis_analytics_v2.types.parallelism_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.parallelism_configuration._serialize_aws_json_1_1(
                 value["parallelism_configuration"]
             )
         )

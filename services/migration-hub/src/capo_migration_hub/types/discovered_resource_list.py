@@ -11,7 +11,7 @@ DiscoveredResourceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DiscoveredResourceList:
+def _deserialize_aws_json_1_1(data: list) -> DiscoveredResourceList:
     import capo_migration_hub.types.discovered_resource
 
     out: DiscoveredResourceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DiscoveredResourceList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.discovered_resource.deserialize_aws_json_1_1(item)
+            capo_migration_hub.types.discovered_resource._deserialize_aws_json_1_1(item)
         )
     return out

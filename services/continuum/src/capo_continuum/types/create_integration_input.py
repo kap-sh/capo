@@ -30,7 +30,7 @@ class CreateIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationInput) -> dict:
+def _serialize_json(value: CreateIntegrationInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -38,7 +38,7 @@ def serialize_json(value: CreateIntegrationInput) -> dict:
     import capo_continuum.types.provider_configuration
 
     out["providerConfiguration"] = (
-        capo_continuum.types.provider_configuration.serialize_json(
+        capo_continuum.types.provider_configuration._serialize_json(
             value["provider_configuration"]
         )
     )
@@ -47,17 +47,17 @@ def serialize_json(value: CreateIntegrationInput) -> dict:
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration" in value:
         import capo_continuum.types.provider_configuration
 
         out["provider_configuration"] = (
-            capo_continuum.types.provider_configuration.redact_sensitive(
+            capo_continuum.types.provider_configuration._redact_sensitive(
                 value["provider_configuration"]
             )
         )

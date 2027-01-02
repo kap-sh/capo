@@ -42,12 +42,12 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput:
-    out: capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput = capo_s3.types.get_bucket_lifecycle_configuration_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput = capo_s3.types.get_bucket_lifecycle_configuration_output._deserialize_xml(
         fromstring(response.read())
     )
     if "x-amz-transition-default-minimum-object-size" in response.headers:
         out["transition_default_minimum_object_size"] = (
-            capo_s3.types.transition_default_minimum_object_size.from_xml_text(
+            capo_s3.types.transition_default_minimum_object_size._from_xml_text(
                 response.headers["x-amz-transition-default-minimum-object-size"]
             )
         )
@@ -57,12 +57,12 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput:
-    out: capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput = capo_s3.types.get_bucket_lifecycle_configuration_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_lifecycle_configuration_output.GetBucketLifecycleConfigurationOutput = capo_s3.types.get_bucket_lifecycle_configuration_output._deserialize_xml(
         fromstring(await response.aread())
     )
     if "x-amz-transition-default-minimum-object-size" in response.headers:
         out["transition_default_minimum_object_size"] = (
-            capo_s3.types.transition_default_minimum_object_size.from_xml_text(
+            capo_s3.types.transition_default_minimum_object_size._from_xml_text(
                 response.headers["x-amz-transition-default-minimum-object-size"]
             )
         )

@@ -20,42 +20,42 @@ class TagValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagValues) -> dict:
+def _serialize_aws_json_1_1(value: TagValues) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
     if "values" in value:
         import capo_cost_explorer.types.values
 
-        out["Values"] = capo_cost_explorer.types.values.serialize_aws_json_1_1(
+        out["Values"] = capo_cost_explorer.types.values._serialize_aws_json_1_1(
             value["values"]
         )
     if "match_options" in value:
         import capo_cost_explorer.types.match_options
 
         out["MatchOptions"] = (
-            capo_cost_explorer.types.match_options.serialize_aws_json_1_1(
+            capo_cost_explorer.types.match_options._serialize_aws_json_1_1(
                 value["match_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagValues:
+def _deserialize_aws_json_1_1(data: dict) -> TagValues:
     out: TagValues = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
     if data.get("Values") is not None:
         import capo_cost_explorer.types.values
 
-        out["values"] = capo_cost_explorer.types.values.deserialize_aws_json_1_1(
+        out["values"] = capo_cost_explorer.types.values._deserialize_aws_json_1_1(
             data["Values"]
         )
     if data.get("MatchOptions") is not None:
         import capo_cost_explorer.types.match_options
 
         out["match_options"] = (
-            capo_cost_explorer.types.match_options.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.match_options._deserialize_aws_json_1_1(
                 data["MatchOptions"]
             )
         )

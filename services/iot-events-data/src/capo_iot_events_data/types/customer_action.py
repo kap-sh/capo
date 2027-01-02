@@ -41,13 +41,13 @@ class CustomerAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerAction:
+def _deserialize_json(data: dict) -> CustomerAction:
     out: CustomerAction = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         import capo_iot_events_data.types.customer_action_name
 
         out["action_name"] = (
-            capo_iot_events_data.types.customer_action_name.deserialize_json(
+            capo_iot_events_data.types.customer_action_name._deserialize_json(
                 data["actionName"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CustomerAction:
         import capo_iot_events_data.types.snooze_action_configuration
 
         out["snooze_action_configuration"] = (
-            capo_iot_events_data.types.snooze_action_configuration.deserialize_json(
+            capo_iot_events_data.types.snooze_action_configuration._deserialize_json(
                 data["snoozeActionConfiguration"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CustomerAction:
         import capo_iot_events_data.types.enable_action_configuration
 
         out["enable_action_configuration"] = (
-            capo_iot_events_data.types.enable_action_configuration.deserialize_json(
+            capo_iot_events_data.types.enable_action_configuration._deserialize_json(
                 data["enableActionConfiguration"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CustomerAction:
         import capo_iot_events_data.types.disable_action_configuration
 
         out["disable_action_configuration"] = (
-            capo_iot_events_data.types.disable_action_configuration.deserialize_json(
+            capo_iot_events_data.types.disable_action_configuration._deserialize_json(
                 data["disableActionConfiguration"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CustomerAction:
         import capo_iot_events_data.types.acknowledge_action_configuration
 
         out["acknowledge_action_configuration"] = (
-            capo_iot_events_data.types.acknowledge_action_configuration.deserialize_json(
+            capo_iot_events_data.types.acknowledge_action_configuration._deserialize_json(
                 data["acknowledgeActionConfiguration"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> CustomerAction:
         import capo_iot_events_data.types.reset_action_configuration
 
         out["reset_action_configuration"] = (
-            capo_iot_events_data.types.reset_action_configuration.deserialize_json(
+            capo_iot_events_data.types.reset_action_configuration._deserialize_json(
                 data["resetActionConfiguration"]
             )
         )

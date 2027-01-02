@@ -21,7 +21,7 @@ class SkillDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SkillDefinition:
+def _deserialize_json(data: dict) -> SkillDefinition:
     out: SkillDefinition = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]

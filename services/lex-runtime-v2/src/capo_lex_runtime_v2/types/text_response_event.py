@@ -20,12 +20,12 @@ class TextResponseEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextResponseEvent:
+def _deserialize_json(data: dict) -> TextResponseEvent:
     out: TextResponseEvent = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.deserialize_json(
+        out["messages"] = capo_lex_runtime_v2.types.messages._deserialize_json(
             data["messages"]
         )
     if data.get("eventId") is not None:
@@ -33,21 +33,21 @@ def deserialize_json(data: dict) -> TextResponseEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> TextResponseEvent:
+def _deserialize_event_json(message: Message) -> TextResponseEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: TextResponseEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: TextResponseEvent) -> dict[str, Any]:
+def _redact_sensitive(value: TextResponseEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.redact_sensitive(
+        out["messages"] = capo_lex_runtime_v2.types.messages._redact_sensitive(
             value["messages"]
         )
     return out

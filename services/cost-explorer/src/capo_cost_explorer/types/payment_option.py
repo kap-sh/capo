@@ -13,9 +13,9 @@ PaymentOption: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PaymentOption) -> str:
+def _serialize_aws_json_1_1(value: PaymentOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PaymentOption:
+def _deserialize_aws_json_1_1(data: str) -> PaymentOption:
     return cast(PaymentOption, data)

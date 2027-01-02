@@ -32,13 +32,13 @@ class DetectModerationLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsResponse:
     out: DetectModerationLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModerationLabels") is not None:
         import capo_rekognition.types.moderation_labels
 
         out["moderation_labels"] = (
-            capo_rekognition.types.moderation_labels.deserialize_aws_json_1_1(
+            capo_rekognition.types.moderation_labels._deserialize_aws_json_1_1(
                 data["ModerationLabels"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsResponse:
         import capo_rekognition.types.human_loop_activation_output
 
         out["human_loop_activation_output"] = (
-            capo_rekognition.types.human_loop_activation_output.deserialize_aws_json_1_1(
+            capo_rekognition.types.human_loop_activation_output._deserialize_aws_json_1_1(
                 data["HumanLoopActivationOutput"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsResponse:
         import capo_rekognition.types.content_types
 
         out["content_types"] = (
-            capo_rekognition.types.content_types.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_types._deserialize_aws_json_1_1(
                 data["ContentTypes"]
             )
         )

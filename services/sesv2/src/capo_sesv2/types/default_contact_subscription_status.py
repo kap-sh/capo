@@ -10,9 +10,9 @@ DefaultContactSubscriptionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultContactSubscriptionStatus) -> str:
+def _serialize_json(value: DefaultContactSubscriptionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DefaultContactSubscriptionStatus:
+def _deserialize_json(data: str) -> DefaultContactSubscriptionStatus:
     return cast(DefaultContactSubscriptionStatus, data)

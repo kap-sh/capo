@@ -36,35 +36,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DependencyAccessDeniedException":
-            raise capo_service_quotas.errors.dependency_access_denied_exception.DependencyAccessDeniedException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.dependency_access_denied_exception.DependencyAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceStateException":
-            raise capo_service_quotas.errors.invalid_resource_state_exception.InvalidResourceStateException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.invalid_resource_state_exception.InvalidResourceStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchResourceException":
-            raise capo_service_quotas.errors.no_such_resource_exception.NoSuchResourceException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.no_such_resource_exception.NoSuchResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_service_quotas.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_service_quotas.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -130,7 +130,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ServiceQuotasV20190624.CreateSupportCase"
     body: bytes | None = json.dumps(
-        capo_service_quotas.types.create_support_case_request.serialize_aws_json_1_1(
+        capo_service_quotas.types.create_support_case_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

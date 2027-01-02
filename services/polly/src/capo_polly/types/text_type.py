@@ -9,9 +9,9 @@ TextType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextType) -> str:
+def _serialize_json(value: TextType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TextType:
+def _deserialize_json(data: str) -> TextType:
     return cast(TextType, data)

@@ -50,7 +50,7 @@ class BudgetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BudgetSummary:
+def _deserialize_json(data: dict) -> BudgetSummary:
     out: BudgetSummary = {}  # type: ignore[typeddict-item]
     if data.get("budgetId") is not None:
         out["budget_id"] = data["budgetId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
         import capo_deadline.types.usage_tracking_resource
 
         out["usage_tracking_resource"] = (
-            capo_deadline.types.usage_tracking_resource.deserialize_json(
+            capo_deadline.types.usage_tracking_resource._deserialize_json(
                 data["usageTrackingResource"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
     if data.get("status") is not None:
         import capo_deadline.types.budget_status
 
-        out["status"] = capo_deadline.types.budget_status.deserialize_json(
+        out["status"] = capo_deadline.types.budget_status._deserialize_json(
             data["status"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
     if data.get("usages") is not None:
         import capo_deadline.types.consumed_usages
 
-        out["usages"] = capo_deadline.types.consumed_usages.deserialize_json(
+        out["usages"] = capo_deadline.types.consumed_usages._deserialize_json(
             data["usages"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("description") is not None:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> BudgetSummary:
     return out
 
 
-def redact_sensitive(value: BudgetSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BudgetSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

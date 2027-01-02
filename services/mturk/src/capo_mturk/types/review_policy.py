@@ -19,21 +19,21 @@ class ReviewPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewPolicy) -> dict:
+def _serialize_aws_json_1_1(value: ReviewPolicy) -> dict:
     out: dict = {}
     out["PolicyName"] = value["policy_name"]
     if "parameters" in value:
         import capo_mturk.types.policy_parameter_list
 
         out["Parameters"] = (
-            capo_mturk.types.policy_parameter_list.serialize_aws_json_1_1(
+            capo_mturk.types.policy_parameter_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReviewPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ReviewPolicy:
     out: ReviewPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReviewPolicy:
         import capo_mturk.types.policy_parameter_list
 
         out["parameters"] = (
-            capo_mturk.types.policy_parameter_list.deserialize_aws_json_1_1(
+            capo_mturk.types.policy_parameter_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

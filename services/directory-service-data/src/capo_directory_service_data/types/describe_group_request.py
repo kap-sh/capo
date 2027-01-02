@@ -25,7 +25,7 @@ class DescribeGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGroupRequest) -> dict:
+def _serialize_json(value: DescribeGroupRequest) -> dict:
     out: dict = {}
     if "realm" in value:
         out["Realm"] = value["realm"]
@@ -34,7 +34,7 @@ def serialize_json(value: DescribeGroupRequest) -> dict:
         import capo_directory_service_data.types.ldap_display_name_list
 
         out["OtherAttributes"] = (
-            capo_directory_service_data.types.ldap_display_name_list.serialize_json(
+            capo_directory_service_data.types.ldap_display_name_list._serialize_json(
                 value["other_attributes"]
             )
         )

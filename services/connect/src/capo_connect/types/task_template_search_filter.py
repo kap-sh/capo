@@ -20,13 +20,13 @@ class TaskTemplateSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateSearchFilter) -> dict:
+def _serialize_json(value: TaskTemplateSearchFilter) -> dict:
     out: dict = {}
     if "attribute_filter" in value:
         import capo_connect.types.control_plane_attribute_filter
 
         out["AttributeFilter"] = (
-            capo_connect.types.control_plane_attribute_filter.serialize_json(
+            capo_connect.types.control_plane_attribute_filter._serialize_json(
                 value["attribute_filter"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: TaskTemplateSearchFilter) -> dict:
         import capo_connect.types.task_template_attribute_filter
 
         out["TaskTemplateAttributeFilter"] = (
-            capo_connect.types.task_template_attribute_filter.serialize_json(
+            capo_connect.types.task_template_attribute_filter._serialize_json(
                 value["task_template_attribute_filter"]
             )
         )

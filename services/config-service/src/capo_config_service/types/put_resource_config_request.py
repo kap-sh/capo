@@ -29,7 +29,7 @@ class PutResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutResourceConfigRequest) -> dict:
     out: dict = {}
     out["ResourceType"] = value["resource_type"]
     out["SchemaVersionId"] = value["schema_version_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: PutResourceConfigRequest) -> dict:
     if "tags" in value:
         import capo_config_service.types.tags
 
-        out["Tags"] = capo_config_service.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

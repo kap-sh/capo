@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_account_limit_response.GetAccountLimitResponse:
     out: capo_route_53.types.get_account_limit_response.GetAccountLimitResponse = (
-        capo_route_53.types.get_account_limit_response.deserialize_xml(
+        capo_route_53.types.get_account_limit_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_account_limit_response.GetAccountLimitResponse:
     out: capo_route_53.types.get_account_limit_response.GetAccountLimitResponse = (
-        capo_route_53.types.get_account_limit_response.deserialize_xml(
+        capo_route_53.types.get_account_limit_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     url = url.replace(
         "{Type}",
         quote(
-            capo_route_53.types.account_limit_type.to_xml_text(input_["type"]), safe=""
+            capo_route_53.types.account_limit_type._to_xml_text(input_["type"]), safe=""
         ),
     )
     params: list[tuple[str, str]] = []

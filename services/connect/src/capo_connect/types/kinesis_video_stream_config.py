@@ -22,19 +22,19 @@ class KinesisVideoStreamConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamConfig) -> dict:
+def _serialize_json(value: KinesisVideoStreamConfig) -> dict:
     out: dict = {}
     out["Prefix"] = value["prefix"]
     out["RetentionPeriodHours"] = value.get("retention_period_hours", 0)
     import capo_connect.types.encryption_config
 
-    out["EncryptionConfig"] = capo_connect.types.encryption_config.serialize_json(
+    out["EncryptionConfig"] = capo_connect.types.encryption_config._serialize_json(
         value["encryption_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> KinesisVideoStreamConfig:
+def _deserialize_json(data: dict) -> KinesisVideoStreamConfig:
     out: KinesisVideoStreamConfig = {}  # type: ignore[typeddict-item]
     if data.get("Prefix") is not None:
         out["prefix"] = data["Prefix"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> KinesisVideoStreamConfig:
         import capo_connect.types.encryption_config
 
         out["encryption_config"] = (
-            capo_connect.types.encryption_config.deserialize_json(
+            capo_connect.types.encryption_config._deserialize_json(
                 data["EncryptionConfig"]
             )
         )

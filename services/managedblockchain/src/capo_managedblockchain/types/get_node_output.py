@@ -14,10 +14,10 @@ class GetNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNodeOutput:
+def _deserialize_json(data: dict) -> GetNodeOutput:
     out: GetNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Node") is not None:
         import capo_managedblockchain.types.node
 
-        out["node"] = capo_managedblockchain.types.node.deserialize_json(data["Node"])
+        out["node"] = capo_managedblockchain.types.node._deserialize_json(data["Node"])
     return out

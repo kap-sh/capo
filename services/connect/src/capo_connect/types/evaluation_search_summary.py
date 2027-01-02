@@ -46,7 +46,7 @@ class EvaluationSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationSearchSummary:
+def _deserialize_json(data: dict) -> EvaluationSearchSummary:
     out: EvaluationSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> EvaluationSearchSummary:
         import capo_connect.types.evaluation_search_metadata
 
         out["metadata"] = (
-            capo_connect.types.evaluation_search_metadata.deserialize_json(
+            capo_connect.types.evaluation_search_metadata._deserialize_json(
                 data["Metadata"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> EvaluationSearchSummary:
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_status
 
-        out["status"] = capo_connect.types.evaluation_status.deserialize_json(
+        out["status"] = capo_connect.types.evaluation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -89,13 +89,13 @@ def deserialize_json(data: dict) -> EvaluationSearchSummary:
     if data.get("EvaluationType") is not None:
         import capo_connect.types.evaluation_type
 
-        out["evaluation_type"] = capo_connect.types.evaluation_type.deserialize_json(
+        out["evaluation_type"] = capo_connect.types.evaluation_type._deserialize_json(
             data["EvaluationType"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> EvaluationSearchSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:
@@ -119,5 +119,5 @@ def deserialize_json(data: dict) -> EvaluationSearchSummary:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

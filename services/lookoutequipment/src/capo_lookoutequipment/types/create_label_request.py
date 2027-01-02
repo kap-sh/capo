@@ -34,22 +34,22 @@ class CreateLabelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateLabelRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateLabelRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     import capo_lookoutequipment.types.timestamp
 
-    out["StartTime"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+    out["StartTime"] = capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
         value["start_time"]
     )
     import capo_lookoutequipment.types.timestamp
 
-    out["EndTime"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+    out["EndTime"] = capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
         value["end_time"]
     )
     import capo_lookoutequipment.types.label_rating
 
-    out["Rating"] = capo_lookoutequipment.types.label_rating.serialize_aws_json_1_0(
+    out["Rating"] = capo_lookoutequipment.types.label_rating._serialize_aws_json_1_0(
         value["rating"]
     )
     if "fault_code" in value:

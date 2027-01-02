@@ -16,26 +16,26 @@ class SoftwareUpdatePreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SoftwareUpdatePreferences) -> dict:
+def _serialize_aws_json_1_1(value: SoftwareUpdatePreferences) -> dict:
     out: dict = {}
     if "automatic_update_policy" in value:
         import capo_storage_gateway.types.automatic_update_policy
 
         out["AutomaticUpdatePolicy"] = (
-            capo_storage_gateway.types.automatic_update_policy.serialize_aws_json_1_1(
+            capo_storage_gateway.types.automatic_update_policy._serialize_aws_json_1_1(
                 value["automatic_update_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SoftwareUpdatePreferences:
+def _deserialize_aws_json_1_1(data: dict) -> SoftwareUpdatePreferences:
     out: SoftwareUpdatePreferences = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticUpdatePolicy") is not None:
         import capo_storage_gateway.types.automatic_update_policy
 
         out["automatic_update_policy"] = (
-            capo_storage_gateway.types.automatic_update_policy.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.automatic_update_policy._deserialize_aws_json_1_1(
                 data["AutomaticUpdatePolicy"]
             )
         )

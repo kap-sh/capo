@@ -33,7 +33,7 @@ class ForecastedEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ForecastedEvent:
+def _deserialize_json(data: dict) -> ForecastedEvent:
     out: ForecastedEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -58,19 +58,19 @@ def deserialize_json(data: dict) -> ForecastedEvent:
     if data.get("ForecastedBreachTime") is not None:
         import capo_location.types.timestamp
 
-        out["forecasted_breach_time"] = capo_location.types.timestamp.deserialize_json(
+        out["forecasted_breach_time"] = capo_location.types.timestamp._deserialize_json(
             data["ForecastedBreachTime"]
         )
     if data.get("GeofenceProperties") is not None:
         import capo_location.types.property_map
 
-        out["geofence_properties"] = capo_location.types.property_map.deserialize_json(
+        out["geofence_properties"] = capo_location.types.property_map._deserialize_json(
             data["GeofenceProperties"]
         )
     return out
 
 
-def redact_sensitive(value: ForecastedEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ForecastedEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forecasted_breach_time" in value:
         out["forecasted_breach_time"] = "*** Sensitive Data Redacted ***"

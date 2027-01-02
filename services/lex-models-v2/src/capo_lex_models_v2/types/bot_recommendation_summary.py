@@ -24,13 +24,13 @@ class BotRecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotRecommendationSummary:
+def _deserialize_json(data: dict) -> BotRecommendationSummary:
     out: BotRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("botRecommendationStatus") is not None:
         import capo_lex_models_v2.types.bot_recommendation_status
 
         out["bot_recommendation_status"] = (
-            capo_lex_models_v2.types.bot_recommendation_status.deserialize_json(
+            capo_lex_models_v2.types.bot_recommendation_status._deserialize_json(
                 data["botRecommendationStatus"]
             )
         )
@@ -48,14 +48,16 @@ def deserialize_json(data: dict) -> BotRecommendationSummary:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

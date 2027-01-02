@@ -20,7 +20,7 @@ class Notifications(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Notifications) -> dict:
+def _serialize_json(value: Notifications) -> dict:
     out: dict = {}
     if "progressing" in value:
         out["Progressing"] = value["progressing"]
@@ -33,7 +33,7 @@ def serialize_json(value: Notifications) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Notifications:
+def _deserialize_json(data: dict) -> Notifications:
     out: Notifications = {}  # type: ignore[typeddict-item]
     if data.get("Progressing") is not None:
         out["progressing"] = data["Progressing"]

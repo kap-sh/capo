@@ -16,7 +16,7 @@ class SecondaryInterfaceIpv4Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryInterfaceIpv4Address:
+def _deserialize_ec2_query(el: Element) -> SecondaryInterfaceIpv4Address:
     out: SecondaryInterfaceIpv4Address = {}  # type: ignore[typeddict-item]
     child_private_ip_address = el.find("privateIpAddress")
     if child_private_ip_address is not None:

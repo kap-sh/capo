@@ -17,7 +17,7 @@ class StopWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopWorkflowRunRequest) -> dict:
+def _serialize_aws_json_1_0(value: StopWorkflowRunRequest) -> dict:
     out: dict = {}
     out["WorkflowArn"] = value["workflow_arn"]
     out["RunId"] = value["run_id"]

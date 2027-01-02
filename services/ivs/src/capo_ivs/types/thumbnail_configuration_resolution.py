@@ -11,9 +11,9 @@ ThumbnailConfigurationResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailConfigurationResolution) -> str:
+def _serialize_json(value: ThumbnailConfigurationResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThumbnailConfigurationResolution:
+def _deserialize_json(data: str) -> ThumbnailConfigurationResolution:
     return cast(ThumbnailConfigurationResolution, data)

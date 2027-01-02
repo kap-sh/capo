@@ -28,7 +28,7 @@ class ListAttachmentNatConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttachmentNatConfigurationsRequest) -> dict:
+def _serialize_json(value: ListAttachmentNatConfigurationsRequest) -> dict:
     out: dict = {}
     if "core_network_id" in value:
         out["CoreNetworkId"] = value["core_network_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: ListAttachmentNatConfigurationsRequest) -> dict:
     if "filters" in value:
         import capo_networkmanager.types.filter_map
 
-        out["Filters"] = capo_networkmanager.types.filter_map.serialize_json(
+        out["Filters"] = capo_networkmanager.types.filter_map._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

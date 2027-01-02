@@ -10,9 +10,9 @@ MediaConnectRouterOutputEncryptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectRouterOutputEncryptionType) -> str:
+def _serialize_json(value: MediaConnectRouterOutputEncryptionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaConnectRouterOutputEncryptionType:
+def _deserialize_json(data: str) -> MediaConnectRouterOutputEncryptionType:
     return cast(MediaConnectRouterOutputEncryptionType, data)

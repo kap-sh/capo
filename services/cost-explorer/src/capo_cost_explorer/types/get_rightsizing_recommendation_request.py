@@ -31,19 +31,19 @@ class GetRightsizingRecommendationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRightsizingRecommendationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRightsizingRecommendationRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "configuration" in value:
         import capo_cost_explorer.types.rightsizing_recommendation_configuration
 
         out["Configuration"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_configuration.serialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )

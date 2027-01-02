@@ -19,13 +19,13 @@ class ListTrustedEntitySetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTrustedEntitySetsResponse:
+def _deserialize_json(data: dict) -> ListTrustedEntitySetsResponse:
     out: ListTrustedEntitySetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustedEntitySetIds") is not None:
         import capo_guardduty.types.trusted_entity_set_ids
 
         out["trusted_entity_set_ids"] = (
-            capo_guardduty.types.trusted_entity_set_ids.deserialize_json(
+            capo_guardduty.types.trusted_entity_set_ids._deserialize_json(
                 data["trustedEntitySetIds"]
             )
         )

@@ -25,7 +25,7 @@ class UpdateModelVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateModelVersionResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateModelVersionResult:
     out: UpdateModelVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateModelVersionResult:
         import capo_frauddetector.types.model_type_enum
 
         out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_type_enum._deserialize_aws_json_1_1(
                 data["modelType"]
             )
         )

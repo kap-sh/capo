@@ -17,28 +17,28 @@ class AssetBundleImportJobDashboardOverrideTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDashboardOverrideTags) -> dict:
+def _serialize_json(value: AssetBundleImportJobDashboardOverrideTags) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["DashboardIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["dashboard_ids"]
         )
     )
     import capo_quicksight.types.tag_list
 
-    out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+    out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverrideTags:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverrideTags:
     out: AssetBundleImportJobDashboardOverrideTags = {}  # type: ignore[typeddict-item]
     if data.get("DashboardIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["dashboard_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["DashboardIds"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverrideTags:
     if data.get("Tags") is not None:
         import capo_quicksight.types.tag_list
 
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_quicksight.types.tag_list._deserialize_json(data["Tags"])
     else:
         out["tags"] = []
     return out

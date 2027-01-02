@@ -17,7 +17,7 @@ class TooManyRequestsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TooManyRequestsException_:
+def _deserialize_json(data: dict) -> TooManyRequestsException_:
     out: TooManyRequestsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -47,10 +47,10 @@ class TooManyRequestsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyRequestsException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "Retry-After" in response.headers:
             out["retry_after_seconds"] = response.headers["Retry-After"]
         return cls(out, message, response=response)

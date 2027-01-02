@@ -11,5 +11,5 @@ ScheduledAutoTuneSeverityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScheduledAutoTuneSeverityType:
+def _deserialize_json(data: str) -> ScheduledAutoTuneSeverityType:
     return cast(ScheduledAutoTuneSeverityType, data)

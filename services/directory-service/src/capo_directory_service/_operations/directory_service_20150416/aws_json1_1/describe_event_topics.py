@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_directory_service.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> (
     capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult
 ):
-    out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result.deserialize_aws_json_1_1(
+    out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> (
     capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult
 ):
-    out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result.deserialize_aws_json_1_1(
+    out: capo_directory_service.types.describe_event_topics_result.DescribeEventTopicsResult = capo_directory_service.types.describe_event_topics_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DirectoryService_20150416.DescribeEventTopics"
     body: bytes | None = json.dumps(
-        capo_directory_service.types.describe_event_topics_request.serialize_aws_json_1_1(
+        capo_directory_service.types.describe_event_topics_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

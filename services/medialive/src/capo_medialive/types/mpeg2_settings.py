@@ -83,39 +83,41 @@ class Mpeg2Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2Settings) -> dict:
+def _serialize_json(value: Mpeg2Settings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_medialive.types.mpeg2_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_medialive.types.mpeg2_adaptive_quantization.serialize_json(
+            capo_medialive.types.mpeg2_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
     if "afd_signaling" in value:
         import capo_medialive.types.afd_signaling
 
-        out["afdSignaling"] = capo_medialive.types.afd_signaling.serialize_json(
+        out["afdSignaling"] = capo_medialive.types.afd_signaling._serialize_json(
             value["afd_signaling"]
         )
     if "color_metadata" in value:
         import capo_medialive.types.mpeg2_color_metadata
 
-        out["colorMetadata"] = capo_medialive.types.mpeg2_color_metadata.serialize_json(
-            value["color_metadata"]
+        out["colorMetadata"] = (
+            capo_medialive.types.mpeg2_color_metadata._serialize_json(
+                value["color_metadata"]
+            )
         )
     if "color_space" in value:
         import capo_medialive.types.mpeg2_color_space
 
-        out["colorSpace"] = capo_medialive.types.mpeg2_color_space.serialize_json(
+        out["colorSpace"] = capo_medialive.types.mpeg2_color_space._serialize_json(
             value["color_space"]
         )
     if "display_aspect_ratio" in value:
         import capo_medialive.types.mpeg2_display_ratio
 
         out["displayAspectRatio"] = (
-            capo_medialive.types.mpeg2_display_ratio.serialize_json(
+            capo_medialive.types.mpeg2_display_ratio._serialize_json(
                 value["display_aspect_ratio"]
             )
         )
@@ -123,14 +125,14 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_medialive.types.mpeg2_filter_settings
 
         out["filterSettings"] = (
-            capo_medialive.types.mpeg2_filter_settings.serialize_json(
+            capo_medialive.types.mpeg2_filter_settings._serialize_json(
                 value["filter_settings"]
             )
         )
     if "fixed_afd" in value:
         import capo_medialive.types.fixed_afd
 
-        out["fixedAfd"] = capo_medialive.types.fixed_afd.serialize_json(
+        out["fixedAfd"] = capo_medialive.types.fixed_afd._serialize_json(
             value["fixed_afd"]
         )
     if "framerate_denominator" in value:
@@ -154,26 +156,26 @@ def serialize_json(value: Mpeg2Settings) -> dict:
     if "gop_size_units" in value:
         import capo_medialive.types.mpeg2_gop_size_units
 
-        out["gopSizeUnits"] = capo_medialive.types.mpeg2_gop_size_units.serialize_json(
+        out["gopSizeUnits"] = capo_medialive.types.mpeg2_gop_size_units._serialize_json(
             value["gop_size_units"]
         )
     if "scan_type" in value:
         import capo_medialive.types.mpeg2_scan_type
 
-        out["scanType"] = capo_medialive.types.mpeg2_scan_type.serialize_json(
+        out["scanType"] = capo_medialive.types.mpeg2_scan_type._serialize_json(
             value["scan_type"]
         )
     if "subgop_length" in value:
         import capo_medialive.types.mpeg2_sub_gop_length
 
-        out["subgopLength"] = capo_medialive.types.mpeg2_sub_gop_length.serialize_json(
+        out["subgopLength"] = capo_medialive.types.mpeg2_sub_gop_length._serialize_json(
             value["subgop_length"]
         )
     if "timecode_insertion" in value:
         import capo_medialive.types.mpeg2_timecode_insertion_behavior
 
         out["timecodeInsertion"] = (
-            capo_medialive.types.mpeg2_timecode_insertion_behavior.serialize_json(
+            capo_medialive.types.mpeg2_timecode_insertion_behavior._serialize_json(
                 value["timecode_insertion"]
             )
         )
@@ -181,48 +183,48 @@ def serialize_json(value: Mpeg2Settings) -> dict:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecodeBurninSettings"] = (
-            capo_medialive.types.timecode_burnin_settings.serialize_json(
+            capo_medialive.types.timecode_burnin_settings._serialize_json(
                 value["timecode_burnin_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Mpeg2Settings:
+def _deserialize_json(data: dict) -> Mpeg2Settings:
     out: Mpeg2Settings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_medialive.types.mpeg2_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_medialive.types.mpeg2_adaptive_quantization.deserialize_json(
+            capo_medialive.types.mpeg2_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
     if data.get("afdSignaling") is not None:
         import capo_medialive.types.afd_signaling
 
-        out["afd_signaling"] = capo_medialive.types.afd_signaling.deserialize_json(
+        out["afd_signaling"] = capo_medialive.types.afd_signaling._deserialize_json(
             data["afdSignaling"]
         )
     if data.get("colorMetadata") is not None:
         import capo_medialive.types.mpeg2_color_metadata
 
         out["color_metadata"] = (
-            capo_medialive.types.mpeg2_color_metadata.deserialize_json(
+            capo_medialive.types.mpeg2_color_metadata._deserialize_json(
                 data["colorMetadata"]
             )
         )
     if data.get("colorSpace") is not None:
         import capo_medialive.types.mpeg2_color_space
 
-        out["color_space"] = capo_medialive.types.mpeg2_color_space.deserialize_json(
+        out["color_space"] = capo_medialive.types.mpeg2_color_space._deserialize_json(
             data["colorSpace"]
         )
     if data.get("displayAspectRatio") is not None:
         import capo_medialive.types.mpeg2_display_ratio
 
         out["display_aspect_ratio"] = (
-            capo_medialive.types.mpeg2_display_ratio.deserialize_json(
+            capo_medialive.types.mpeg2_display_ratio._deserialize_json(
                 data["displayAspectRatio"]
             )
         )
@@ -230,14 +232,14 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_medialive.types.mpeg2_filter_settings
 
         out["filter_settings"] = (
-            capo_medialive.types.mpeg2_filter_settings.deserialize_json(
+            capo_medialive.types.mpeg2_filter_settings._deserialize_json(
                 data["filterSettings"]
             )
         )
     if data.get("fixedAfd") is not None:
         import capo_medialive.types.fixed_afd
 
-        out["fixed_afd"] = capo_medialive.types.fixed_afd.deserialize_json(
+        out["fixed_afd"] = capo_medialive.types.fixed_afd._deserialize_json(
             data["fixedAfd"]
         )
     if data.get("framerateDenominator") is not None:
@@ -254,21 +256,21 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_medialive.types.mpeg2_gop_size_units
 
         out["gop_size_units"] = (
-            capo_medialive.types.mpeg2_gop_size_units.deserialize_json(
+            capo_medialive.types.mpeg2_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
     if data.get("scanType") is not None:
         import capo_medialive.types.mpeg2_scan_type
 
-        out["scan_type"] = capo_medialive.types.mpeg2_scan_type.deserialize_json(
+        out["scan_type"] = capo_medialive.types.mpeg2_scan_type._deserialize_json(
             data["scanType"]
         )
     if data.get("subgopLength") is not None:
         import capo_medialive.types.mpeg2_sub_gop_length
 
         out["subgop_length"] = (
-            capo_medialive.types.mpeg2_sub_gop_length.deserialize_json(
+            capo_medialive.types.mpeg2_sub_gop_length._deserialize_json(
                 data["subgopLength"]
             )
         )
@@ -276,7 +278,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_medialive.types.mpeg2_timecode_insertion_behavior
 
         out["timecode_insertion"] = (
-            capo_medialive.types.mpeg2_timecode_insertion_behavior.deserialize_json(
+            capo_medialive.types.mpeg2_timecode_insertion_behavior._deserialize_json(
                 data["timecodeInsertion"]
             )
         )
@@ -284,7 +286,7 @@ def deserialize_json(data: dict) -> Mpeg2Settings:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecode_burnin_settings"] = (
-            capo_medialive.types.timecode_burnin_settings.deserialize_json(
+            capo_medialive.types.timecode_burnin_settings._deserialize_json(
                 data["timecodeBurninSettings"]
             )
         )

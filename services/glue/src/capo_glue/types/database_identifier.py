@@ -19,7 +19,7 @@ class DatabaseIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseIdentifier) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DatabaseIdentifier) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatabaseIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseIdentifier:
     out: DatabaseIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]

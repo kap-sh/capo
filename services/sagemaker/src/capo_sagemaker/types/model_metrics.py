@@ -25,44 +25,46 @@ class ModelMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMetrics) -> dict:
+def _serialize_aws_json_1_1(value: ModelMetrics) -> dict:
     out: dict = {}
     if "model_quality" in value:
         import capo_sagemaker.types.model_quality
 
-        out["ModelQuality"] = capo_sagemaker.types.model_quality.serialize_aws_json_1_1(
-            value["model_quality"]
+        out["ModelQuality"] = (
+            capo_sagemaker.types.model_quality._serialize_aws_json_1_1(
+                value["model_quality"]
+            )
         )
     if "model_data_quality" in value:
         import capo_sagemaker.types.model_data_quality
 
         out["ModelDataQuality"] = (
-            capo_sagemaker.types.model_data_quality.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_quality._serialize_aws_json_1_1(
                 value["model_data_quality"]
             )
         )
     if "bias" in value:
         import capo_sagemaker.types.bias
 
-        out["Bias"] = capo_sagemaker.types.bias.serialize_aws_json_1_1(value["bias"])
+        out["Bias"] = capo_sagemaker.types.bias._serialize_aws_json_1_1(value["bias"])
     if "explainability" in value:
         import capo_sagemaker.types.explainability
 
         out["Explainability"] = (
-            capo_sagemaker.types.explainability.serialize_aws_json_1_1(
+            capo_sagemaker.types.explainability._serialize_aws_json_1_1(
                 value["explainability"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMetrics:
     out: ModelMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ModelQuality") is not None:
         import capo_sagemaker.types.model_quality
 
         out["model_quality"] = (
-            capo_sagemaker.types.model_quality.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_quality._deserialize_aws_json_1_1(
                 data["ModelQuality"]
             )
         )
@@ -70,19 +72,19 @@ def deserialize_aws_json_1_1(data: dict) -> ModelMetrics:
         import capo_sagemaker.types.model_data_quality
 
         out["model_data_quality"] = (
-            capo_sagemaker.types.model_data_quality.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_quality._deserialize_aws_json_1_1(
                 data["ModelDataQuality"]
             )
         )
     if data.get("Bias") is not None:
         import capo_sagemaker.types.bias
 
-        out["bias"] = capo_sagemaker.types.bias.deserialize_aws_json_1_1(data["Bias"])
+        out["bias"] = capo_sagemaker.types.bias._deserialize_aws_json_1_1(data["Bias"])
     if data.get("Explainability") is not None:
         import capo_sagemaker.types.explainability
 
         out["explainability"] = (
-            capo_sagemaker.types.explainability.deserialize_aws_json_1_1(
+            capo_sagemaker.types.explainability._deserialize_aws_json_1_1(
                 data["Explainability"]
             )
         )

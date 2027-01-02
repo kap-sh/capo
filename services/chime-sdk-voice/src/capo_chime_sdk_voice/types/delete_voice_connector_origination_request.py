@@ -14,6 +14,6 @@ class DeleteVoiceConnectorOriginationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVoiceConnectorOriginationRequest) -> dict:
+def _serialize_json(value: DeleteVoiceConnectorOriginationRequest) -> dict:
     out: dict = {}
     return out

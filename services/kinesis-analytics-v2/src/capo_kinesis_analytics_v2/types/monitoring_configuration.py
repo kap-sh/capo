@@ -24,12 +24,12 @@ class MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.configuration_type
 
     out["ConfigurationType"] = (
-        capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.configuration_type._serialize_aws_json_1_1(
             value["configuration_type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.metrics_level
 
         out["MetricsLevel"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.metrics_level._serialize_aws_json_1_1(
                 value["metrics_level"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.log_level
 
         out["LogLevel"] = (
-            capo_kinesis_analytics_v2.types.log_level.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.log_level._serialize_aws_json_1_1(
                 value["log_level"]
             )
         )

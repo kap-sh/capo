@@ -28,7 +28,7 @@ class ListMembershipsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMembershipsRequest) -> dict:
+def _serialize_json(value: ListMembershipsRequest) -> dict:
     out: dict = {}
     out["applicationId"] = value["application_id"]
     out["agentSpaceId"] = value["agent_space_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: ListMembershipsRequest) -> dict:
         import capo_securityagent.types.membership_type_filter
 
         out["memberType"] = (
-            capo_securityagent.types.membership_type_filter.serialize_json(
+            capo_securityagent.types.membership_type_filter._serialize_json(
                 value["member_type"]
             )
         )

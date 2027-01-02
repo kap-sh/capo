@@ -58,7 +58,7 @@ class CreateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactRequest) -> dict:
+def _serialize_json(value: CreateContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "client_token" in value:
@@ -68,22 +68,22 @@ def serialize_json(value: CreateContactRequest) -> dict:
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     import capo_connect.types.contact_initiation_method
 
     out["InitiationMethod"] = (
-        capo_connect.types.contact_initiation_method.serialize_json(
+        capo_connect.types.contact_initiation_method._serialize_json(
             value["initiation_method"]
         )
     )
@@ -92,13 +92,13 @@ def serialize_json(value: CreateContactRequest) -> dict:
     if "user_info" in value:
         import capo_connect.types.user_info
 
-        out["UserInfo"] = capo_connect.types.user_info.serialize_json(
+        out["UserInfo"] = capo_connect.types.user_info._serialize_json(
             value["user_info"]
         )
     if "initiate_as" in value:
         import capo_connect.types.initiate_as
 
-        out["InitiateAs"] = capo_connect.types.initiate_as.serialize_json(
+        out["InitiateAs"] = capo_connect.types.initiate_as._serialize_json(
             value["initiate_as"]
         )
     if "name" in value:
@@ -108,15 +108,17 @@ def serialize_json(value: CreateContactRequest) -> dict:
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     if "previous_contact_id" in value:
         out["PreviousContactId"] = value["previous_contact_id"]
     return out
 
 
-def redact_sensitive(value: CreateContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -19,36 +19,36 @@ class ParticipantCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantCapabilities) -> dict:
+def _serialize_json(value: ParticipantCapabilities) -> dict:
     out: dict = {}
     if "video" in value:
         import capo_connect.types.video_capability
 
-        out["Video"] = capo_connect.types.video_capability.serialize_json(
+        out["Video"] = capo_connect.types.video_capability._serialize_json(
             value["video"]
         )
     if "screen_share" in value:
         import capo_connect.types.screen_share_capability
 
-        out["ScreenShare"] = capo_connect.types.screen_share_capability.serialize_json(
+        out["ScreenShare"] = capo_connect.types.screen_share_capability._serialize_json(
             value["screen_share"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParticipantCapabilities:
+def _deserialize_json(data: dict) -> ParticipantCapabilities:
     out: ParticipantCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("Video") is not None:
         import capo_connect.types.video_capability
 
-        out["video"] = capo_connect.types.video_capability.deserialize_json(
+        out["video"] = capo_connect.types.video_capability._deserialize_json(
             data["Video"]
         )
     if data.get("ScreenShare") is not None:
         import capo_connect.types.screen_share_capability
 
         out["screen_share"] = (
-            capo_connect.types.screen_share_capability.deserialize_json(
+            capo_connect.types.screen_share_capability._deserialize_json(
                 data["ScreenShare"]
             )
         )

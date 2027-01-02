@@ -21,7 +21,7 @@ class DeleteRouterNetworkInterfaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRouterNetworkInterfaceResponse:
+def _deserialize_json(data: dict) -> DeleteRouterNetworkInterfaceResponse:
     out: DeleteRouterNetworkInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DeleteRouterNetworkInterfaceResponse:
         import capo_mediaconnect.types.router_network_interface_state
 
         out["state"] = (
-            capo_mediaconnect.types.router_network_interface_state.deserialize_json(
+            capo_mediaconnect.types.router_network_interface_state._deserialize_json(
                 data["state"]
             )
         )

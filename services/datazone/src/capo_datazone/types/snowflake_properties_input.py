@@ -25,38 +25,38 @@ class SnowflakePropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakePropertiesInput) -> dict:
+def _serialize_json(value: SnowflakePropertiesInput) -> dict:
     out: dict = {}
     if "connectivity_properties" in value:
         import capo_datazone.types.connectivity_properties
 
         out["connectivityProperties"] = (
-            capo_datazone.types.connectivity_properties.serialize_json(
+            capo_datazone.types.connectivity_properties._serialize_json(
                 value["connectivity_properties"]
             )
         )
     out["snowflakeRole"] = value["snowflake_role"]
     import capo_datazone.types.identity_mapping
 
-    out["identityMapping"] = capo_datazone.types.identity_mapping.serialize_json(
+    out["identityMapping"] = capo_datazone.types.identity_mapping._serialize_json(
         value["identity_mapping"]
     )
     if "lineage_sync" in value:
         import capo_datazone.types.lineage_sync_input
 
-        out["lineageSync"] = capo_datazone.types.lineage_sync_input.serialize_json(
+        out["lineageSync"] = capo_datazone.types.lineage_sync_input._serialize_json(
             value["lineage_sync"]
         )
     return out
 
 
-def redact_sensitive(value: SnowflakePropertiesInput) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakePropertiesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connectivity_properties" in value:
         import capo_datazone.types.connectivity_properties
 
         out["connectivity_properties"] = (
-            capo_datazone.types.connectivity_properties.redact_sensitive(
+            capo_datazone.types.connectivity_properties._redact_sensitive(
                 value["connectivity_properties"]
             )
         )

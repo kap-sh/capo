@@ -51,12 +51,12 @@ class PutScheduledActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
     out: dict = {}
     import capo_application_auto_scaling.types.service_namespace
 
     out["ServiceNamespace"] = (
-        capo_application_auto_scaling.types.service_namespace.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.service_namespace._serialize_aws_json_1_1(
             value["service_namespace"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
     import capo_application_auto_scaling.types.scalable_dimension
 
     out["ScalableDimension"] = (
-        capo_application_auto_scaling.types.scalable_dimension.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.scalable_dimension._serialize_aws_json_1_1(
             value["scalable_dimension"]
         )
     )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["StartTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["EndTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: PutScheduledActionRequest) -> dict:
         import capo_application_auto_scaling.types.scalable_target_action
 
         out["ScalableTargetAction"] = (
-            capo_application_auto_scaling.types.scalable_target_action.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_target_action._serialize_aws_json_1_1(
                 value["scalable_target_action"]
             )
         )

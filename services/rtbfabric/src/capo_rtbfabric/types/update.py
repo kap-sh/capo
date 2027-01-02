@@ -33,7 +33,7 @@ class Update(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Update:
+def _deserialize_json(data: dict) -> Update:
     out: Update = {}  # type: ignore[typeddict-item]
     if data.get("updateId") is not None:
         out["update_id"] = data["updateId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Update:
     if data.get("type") is not None:
         import capo_rtbfabric.types.update_type
 
-        out["type"] = capo_rtbfabric.types.update_type.deserialize_json(data["type"])
+        out["type"] = capo_rtbfabric.types.update_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Update:
     if data.get("status") is not None:
         import capo_rtbfabric.types.update_status
 
-        out["status"] = capo_rtbfabric.types.update_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.update_status._deserialize_json(
             data["status"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> Update:
     if data.get("target") is not None:
         import capo_rtbfabric.types.update_target
 
-        out["target"] = capo_rtbfabric.types.update_target.deserialize_json(
+        out["target"] = capo_rtbfabric.types.update_target._deserialize_json(
             data["target"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Update:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -80,24 +80,24 @@ def deserialize_json(data: dict) -> Update:
     if data.get("parameters") is not None:
         import capo_rtbfabric.types.update_parameters
 
-        out["parameters"] = capo_rtbfabric.types.update_parameters.deserialize_json(
+        out["parameters"] = capo_rtbfabric.types.update_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     return out
 
 
-def redact_sensitive(value: Update) -> dict[str, Any]:
+def _redact_sensitive(value: Update) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_rtbfabric.types.update_parameters
 
-        out["parameters"] = capo_rtbfabric.types.update_parameters.redact_sensitive(
+        out["parameters"] = capo_rtbfabric.types.update_parameters._redact_sensitive(
             value["parameters"]
         )
     return out

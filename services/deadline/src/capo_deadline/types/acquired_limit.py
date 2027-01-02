@@ -17,7 +17,7 @@ class AcquiredLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AcquiredLimit:
+def _deserialize_json(data: dict) -> AcquiredLimit:
     out: AcquiredLimit = {}  # type: ignore[typeddict-item]
     if data.get("limitId") is not None:
         out["limit_id"] = data["limitId"]

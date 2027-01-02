@@ -28,7 +28,7 @@ class IosClientBrandingAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
     out: IosClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:
         out["logo_url"] = data["LogoUrl"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
         import capo_workspaces.types.login_message
 
         out["login_message"] = (
-            capo_workspaces.types.login_message.deserialize_aws_json_1_1(
+            capo_workspaces.types.login_message._deserialize_aws_json_1_1(
                 data["LoginMessage"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> IosClientBrandingAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IosClientBrandingAttributes:
+def _deserialize_cbor(data: dict) -> IosClientBrandingAttributes:
     out: IosClientBrandingAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LogoUrl") is not None:
         out["logo_url"] = data["LogoUrl"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> IosClientBrandingAttributes:
     if data.get("LoginMessage") is not None:
         import capo_workspaces.types.login_message
 
-        out["login_message"] = capo_workspaces.types.login_message.deserialize_cbor(
+        out["login_message"] = capo_workspaces.types.login_message._deserialize_cbor(
             data["LoginMessage"]
         )
     return out

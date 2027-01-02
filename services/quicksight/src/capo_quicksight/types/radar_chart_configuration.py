@@ -78,13 +78,13 @@ class RadarChartConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RadarChartConfiguration) -> dict:
+def _serialize_json(value: RadarChartConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.radar_chart_field_wells
 
         out["FieldWells"] = (
-            capo_quicksight.types.radar_chart_field_wells.serialize_json(
+            capo_quicksight.types.radar_chart_field_wells._serialize_json(
                 value["field_wells"]
             )
         )
@@ -92,21 +92,21 @@ def serialize_json(value: RadarChartConfiguration) -> dict:
         import capo_quicksight.types.radar_chart_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.radar_chart_sort_configuration.serialize_json(
+            capo_quicksight.types.radar_chart_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
     if "shape" in value:
         import capo_quicksight.types.radar_chart_shape
 
-        out["Shape"] = capo_quicksight.types.radar_chart_shape.serialize_json(
+        out["Shape"] = capo_quicksight.types.radar_chart_shape._serialize_json(
             value["shape"]
         )
     if "base_series_settings" in value:
         import capo_quicksight.types.radar_chart_series_settings
 
         out["BaseSeriesSettings"] = (
-            capo_quicksight.types.radar_chart_series_settings.serialize_json(
+            capo_quicksight.types.radar_chart_series_settings._serialize_json(
                 value["base_series_settings"]
             )
         )
@@ -123,14 +123,14 @@ def serialize_json(value: RadarChartConfiguration) -> dict:
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["VisualPalette"] = capo_quicksight.types.visual_palette.serialize_json(
+        out["VisualPalette"] = capo_quicksight.types.visual_palette._serialize_json(
             value["visual_palette"]
         )
     if "alternate_band_colors_visibility" in value:
         import capo_quicksight.types.visibility
 
         out["AlternateBandColorsVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["alternate_band_colors_visibility"]
             )
         )
@@ -141,42 +141,44 @@ def serialize_json(value: RadarChartConfiguration) -> dict:
     if "category_axis" in value:
         import capo_quicksight.types.axis_display_options
 
-        out["CategoryAxis"] = capo_quicksight.types.axis_display_options.serialize_json(
-            value["category_axis"]
+        out["CategoryAxis"] = (
+            capo_quicksight.types.axis_display_options._serialize_json(
+                value["category_axis"]
+            )
         )
     if "category_label_options" in value:
         import capo_quicksight.types.chart_axis_label_options
 
         out["CategoryLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["category_label_options"]
             )
         )
     if "color_axis" in value:
         import capo_quicksight.types.axis_display_options
 
-        out["ColorAxis"] = capo_quicksight.types.axis_display_options.serialize_json(
+        out["ColorAxis"] = capo_quicksight.types.axis_display_options._serialize_json(
             value["color_axis"]
         )
     if "color_label_options" in value:
         import capo_quicksight.types.chart_axis_label_options
 
         out["ColorLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["color_label_options"]
             )
         )
     if "legend" in value:
         import capo_quicksight.types.legend_options
 
-        out["Legend"] = capo_quicksight.types.legend_options.serialize_json(
+        out["Legend"] = capo_quicksight.types.legend_options._serialize_json(
             value["legend"]
         )
     if "axes_range_scale" in value:
         import capo_quicksight.types.radar_chart_axes_range_scale
 
         out["AxesRangeScale"] = (
-            capo_quicksight.types.radar_chart_axes_range_scale.serialize_json(
+            capo_quicksight.types.radar_chart_axes_range_scale._serialize_json(
                 value["axes_range_scale"]
             )
         )
@@ -184,20 +186,20 @@ def serialize_json(value: RadarChartConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RadarChartConfiguration:
+def _deserialize_json(data: dict) -> RadarChartConfiguration:
     out: RadarChartConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.radar_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.radar_chart_field_wells.deserialize_json(
+            capo_quicksight.types.radar_chart_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -205,21 +207,21 @@ def deserialize_json(data: dict) -> RadarChartConfiguration:
         import capo_quicksight.types.radar_chart_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.radar_chart_sort_configuration.deserialize_json(
+            capo_quicksight.types.radar_chart_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
     if data.get("Shape") is not None:
         import capo_quicksight.types.radar_chart_shape
 
-        out["shape"] = capo_quicksight.types.radar_chart_shape.deserialize_json(
+        out["shape"] = capo_quicksight.types.radar_chart_shape._deserialize_json(
             data["Shape"]
         )
     if data.get("BaseSeriesSettings") is not None:
         import capo_quicksight.types.radar_chart_series_settings
 
         out["base_series_settings"] = (
-            capo_quicksight.types.radar_chart_series_settings.deserialize_json(
+            capo_quicksight.types.radar_chart_series_settings._deserialize_json(
                 data["BaseSeriesSettings"]
             )
         )
@@ -228,14 +230,14 @@ def deserialize_json(data: dict) -> RadarChartConfiguration:
     if data.get("VisualPalette") is not None:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.deserialize_json(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._deserialize_json(
             data["VisualPalette"]
         )
     if data.get("AlternateBandColorsVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["alternate_band_colors_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["AlternateBandColorsVisibility"]
             )
         )
@@ -247,7 +249,7 @@ def deserialize_json(data: dict) -> RadarChartConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["category_axis"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["CategoryAxis"]
             )
         )
@@ -255,35 +257,37 @@ def deserialize_json(data: dict) -> RadarChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["category_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["CategoryLabelOptions"]
             )
         )
     if data.get("ColorAxis") is not None:
         import capo_quicksight.types.axis_display_options
 
-        out["color_axis"] = capo_quicksight.types.axis_display_options.deserialize_json(
-            data["ColorAxis"]
+        out["color_axis"] = (
+            capo_quicksight.types.axis_display_options._deserialize_json(
+                data["ColorAxis"]
+            )
         )
     if data.get("ColorLabelOptions") is not None:
         import capo_quicksight.types.chart_axis_label_options
 
         out["color_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["ColorLabelOptions"]
             )
         )
     if data.get("Legend") is not None:
         import capo_quicksight.types.legend_options
 
-        out["legend"] = capo_quicksight.types.legend_options.deserialize_json(
+        out["legend"] = capo_quicksight.types.legend_options._deserialize_json(
             data["Legend"]
         )
     if data.get("AxesRangeScale") is not None:
         import capo_quicksight.types.radar_chart_axes_range_scale
 
         out["axes_range_scale"] = (
-            capo_quicksight.types.radar_chart_axes_range_scale.deserialize_json(
+            capo_quicksight.types.radar_chart_axes_range_scale._deserialize_json(
                 data["AxesRangeScale"]
             )
         )
@@ -291,27 +295,27 @@ def deserialize_json(data: dict) -> RadarChartConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RadarChartConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RadarChartConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.radar_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.radar_chart_field_wells.redact_sensitive(
+            capo_quicksight.types.radar_chart_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.redact_sensitive(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._redact_sensitive(
             value["visual_palette"]
         )
     return out

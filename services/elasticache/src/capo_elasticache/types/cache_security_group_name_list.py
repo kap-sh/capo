@@ -9,7 +9,7 @@ CacheSecurityGroupNameList: TypeAlias = list["capo_elasticache.types.string.Stri
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CacheSecurityGroupNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,7 +19,7 @@ def serialize_query(
         pairs.append((f"{prefix}.CacheSecurityGroupName.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: CacheSecurityGroupNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

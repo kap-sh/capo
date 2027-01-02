@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ChangeSetNotFound":
-            raise capo_cloudformation.errors.change_set_not_found_exception.ChangeSetNotFoundException.from_query(
+            raise capo_cloudformation.errors.change_set_not_found_exception.ChangeSetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "InsufficientCapabilitiesException":
-            raise capo_cloudformation.errors.insufficient_capabilities_exception.InsufficientCapabilitiesException.from_query(
+            raise capo_cloudformation.errors.insufficient_capabilities_exception.InsufficientCapabilitiesException._from_query(
                 error_el, message, response=response
             )
         case "InvalidChangeSetStatus":
-            raise capo_cloudformation.errors.invalid_change_set_status_exception.InvalidChangeSetStatusException.from_query(
+            raise capo_cloudformation.errors.invalid_change_set_status_exception.InvalidChangeSetStatusException._from_query(
                 error_el, message, response=response
             )
         case "TokenAlreadyExistsException":
-            raise capo_cloudformation.errors.token_already_exists_exception.TokenAlreadyExistsException.from_query(
+            raise capo_cloudformation.errors.token_already_exists_exception.TokenAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -118,7 +118,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ExecuteChangeSet"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.execute_change_set_input.serialize_query(
+    capo_cloudformation.types.execute_change_set_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -17,12 +17,12 @@ class UpdateClusterSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterSettingsRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     import capo_ecs.types.cluster_settings
 
-    out["settings"] = capo_ecs.types.cluster_settings.serialize_aws_json_1_1(
+    out["settings"] = capo_ecs.types.cluster_settings._serialize_aws_json_1_1(
         value["settings"]
     )
     return out

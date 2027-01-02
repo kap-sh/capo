@@ -9,9 +9,9 @@ RerankingMetadataSelectionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankingMetadataSelectionMode) -> str:
+def _serialize_json(value: RerankingMetadataSelectionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RerankingMetadataSelectionMode:
+def _deserialize_json(data: str) -> RerankingMetadataSelectionMode:
     return cast(RerankingMetadataSelectionMode, data)

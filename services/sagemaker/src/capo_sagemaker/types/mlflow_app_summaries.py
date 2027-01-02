@@ -11,7 +11,7 @@ MlflowAppSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MlflowAppSummaries:
+def _deserialize_aws_json_1_1(data: list) -> MlflowAppSummaries:
     import capo_sagemaker.types.mlflow_app_summary
 
     out: MlflowAppSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> MlflowAppSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.mlflow_app_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.mlflow_app_summary._deserialize_aws_json_1_1(item)
         )
     return out

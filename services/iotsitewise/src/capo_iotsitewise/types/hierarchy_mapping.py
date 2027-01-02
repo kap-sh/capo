@@ -16,7 +16,7 @@ class HierarchyMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HierarchyMapping:
+def _deserialize_json(data: dict) -> HierarchyMapping:
     out: HierarchyMapping = {}  # type: ignore[typeddict-item]
     if data.get("assetModelHierarchyId") is not None:
         out["asset_model_hierarchy_id"] = data["assetModelHierarchyId"]

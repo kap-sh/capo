@@ -26,7 +26,7 @@ class DeleteDataRepositoryAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataRepositoryAssociationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteDataRepositoryAssociationResponse:
     out: DeleteDataRepositoryAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteDataRepositoryAssociationRespo
         import capo_fsx.types.data_repository_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.data_repository_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

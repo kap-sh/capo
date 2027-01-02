@@ -27,7 +27,7 @@ class CreateModelPackageGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelPackageGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelPackageGroupInput) -> dict:
     out: dict = {}
     if "model_package_group_name" in value:
         out["ModelPackageGroupName"] = value["model_package_group_name"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: CreateModelPackageGroupInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "managed_configuration" in value:
         import capo_sagemaker.types.managed_configuration
 
         out["ManagedConfiguration"] = (
-            capo_sagemaker.types.managed_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.managed_configuration._serialize_aws_json_1_1(
                 value["managed_configuration"]
             )
         )

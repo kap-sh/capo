@@ -13,7 +13,7 @@ class BaselineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BaselineSummary:
+def _deserialize_json(data: dict) -> BaselineSummary:
     out: BaselineSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

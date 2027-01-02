@@ -67,7 +67,7 @@ class CreatePredictorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
     out: dict = {}
     out["PredictorName"] = value["predictor_name"]
     if "algorithm_arn" in value:
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.forecast_types
 
         out["ForecastTypes"] = (
-            capo_forecast.types.forecast_types.serialize_aws_json_1_1(
+            capo_forecast.types.forecast_types._serialize_aws_json_1_1(
                 value["forecast_types"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.auto_ml_override_strategy
 
         out["AutoMLOverrideStrategy"] = (
-            capo_forecast.types.auto_ml_override_strategy.serialize_aws_json_1_1(
+            capo_forecast.types.auto_ml_override_strategy._serialize_aws_json_1_1(
                 value["auto_ml_override_strategy"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.training_parameters
 
         out["TrainingParameters"] = (
-            capo_forecast.types.training_parameters.serialize_aws_json_1_1(
+            capo_forecast.types.training_parameters._serialize_aws_json_1_1(
                 value["training_parameters"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.evaluation_parameters
 
         out["EvaluationParameters"] = (
-            capo_forecast.types.evaluation_parameters.serialize_aws_json_1_1(
+            capo_forecast.types.evaluation_parameters._serialize_aws_json_1_1(
                 value["evaluation_parameters"]
             )
         )
@@ -113,21 +113,21 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.hyper_parameter_tuning_job_config
 
         out["HPOConfig"] = (
-            capo_forecast.types.hyper_parameter_tuning_job_config.serialize_aws_json_1_1(
+            capo_forecast.types.hyper_parameter_tuning_job_config._serialize_aws_json_1_1(
                 value["hpo_config"]
             )
         )
     import capo_forecast.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_forecast.types.input_data_config.serialize_aws_json_1_1(
+        capo_forecast.types.input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
     import capo_forecast.types.featurization_config
 
     out["FeaturizationConfig"] = (
-        capo_forecast.types.featurization_config.serialize_aws_json_1_1(
+        capo_forecast.types.featurization_config._serialize_aws_json_1_1(
             value["featurization_config"]
         )
     )
@@ -135,29 +135,29 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         import capo_forecast.types.encryption_config
 
         out["EncryptionConfig"] = (
-            capo_forecast.types.encryption_config.serialize_aws_json_1_1(
+            capo_forecast.types.encryption_config._serialize_aws_json_1_1(
                 value["encryption_config"]
             )
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     if "optimization_metric" in value:
         import capo_forecast.types.optimization_metric
 
         out["OptimizationMetric"] = (
-            capo_forecast.types.optimization_metric.serialize_aws_json_1_1(
+            capo_forecast.types.optimization_metric._serialize_aws_json_1_1(
                 value["optimization_metric"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreatePredictorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePredictorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

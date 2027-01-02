@@ -11,7 +11,7 @@ PermissionSetProvisioningStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PermissionSetProvisioningStatusList:
+def _deserialize_aws_json_1_1(data: list) -> PermissionSetProvisioningStatusList:
     import capo_sso_admin.types.permission_set_provisioning_status_metadata
 
     out: PermissionSetProvisioningStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PermissionSetProvisioningStatusList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.permission_set_provisioning_status_metadata.deserialize_aws_json_1_1(
+            capo_sso_admin.types.permission_set_provisioning_status_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

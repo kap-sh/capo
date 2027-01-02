@@ -25,28 +25,28 @@ class CreateExplainabilityExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExplainabilityExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExplainabilityExportRequest) -> dict:
     out: dict = {}
     out["ExplainabilityExportName"] = value["explainability_export_name"]
     out["ExplainabilityArn"] = value["explainability_arn"]
     import capo_forecast.types.data_destination
 
-    out["Destination"] = capo_forecast.types.data_destination.serialize_aws_json_1_1(
+    out["Destination"] = capo_forecast.types.data_destination._serialize_aws_json_1_1(
         value["destination"]
     )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     if "format" in value:
         out["Format"] = value["format"]
     return out
 
 
-def redact_sensitive(value: CreateExplainabilityExportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExplainabilityExportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

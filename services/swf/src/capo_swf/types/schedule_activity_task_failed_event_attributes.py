@@ -25,12 +25,12 @@ class ScheduleActivityTaskFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduleActivityTaskFailedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduleActivityTaskFailedEventAttributes:
     out: ScheduleActivityTaskFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("activityType") is not None:
         import capo_swf.types.activity_type
 
-        out["activity_type"] = capo_swf.types.activity_type.deserialize_aws_json_1_0(
+        out["activity_type"] = capo_swf.types.activity_type._deserialize_aws_json_1_0(
             data["activityType"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduleActivityTaskFailedEventAttri
         import capo_swf.types.schedule_activity_task_failed_cause
 
         out["cause"] = (
-            capo_swf.types.schedule_activity_task_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.schedule_activity_task_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

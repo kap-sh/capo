@@ -20,7 +20,7 @@ class ProfessionalServicesFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfessionalServicesFulfillmentOption:
+def _deserialize_json(data: dict) -> ProfessionalServicesFulfillmentOption:
     out: ProfessionalServicesFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ProfessionalServicesFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )

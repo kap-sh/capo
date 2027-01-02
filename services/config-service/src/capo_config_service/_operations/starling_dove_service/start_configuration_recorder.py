@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "NoAvailableDeliveryChannelException":
-            raise capo_config_service.errors.no_available_delivery_channel_exception.NoAvailableDeliveryChannelException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_available_delivery_channel_exception.NoAvailableDeliveryChannelException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchConfigurationRecorderException":
-            raise capo_config_service.errors.no_such_configuration_recorder_exception.NoSuchConfigurationRecorderException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_configuration_recorder_exception.NoSuchConfigurationRecorderException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnmodifiableEntityException":
-            raise capo_config_service.errors.unmodifiable_entity_exception.UnmodifiableEntityException.from_aws_json_1_1(
+            raise capo_config_service.errors.unmodifiable_entity_exception.UnmodifiableEntityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.StartConfigurationRecorder"
     body: bytes | None = json.dumps(
-        capo_config_service.types.start_configuration_recorder_request.serialize_aws_json_1_1(
+        capo_config_service.types.start_configuration_recorder_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

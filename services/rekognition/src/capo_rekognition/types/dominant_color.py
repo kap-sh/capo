@@ -28,7 +28,7 @@ class DominantColor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DominantColor:
+def _deserialize_aws_json_1_1(data: dict) -> DominantColor:
     out: DominantColor = {}  # type: ignore[typeddict-item]
     if data.get("Red") is not None:
         out["red"] = data["Red"]

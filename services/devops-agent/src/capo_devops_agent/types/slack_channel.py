@@ -11,7 +11,7 @@ class SlackChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackChannel) -> dict:
+def _serialize_json(value: SlackChannel) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["channelName"] = value["channel_name"]
@@ -19,7 +19,7 @@ def serialize_json(value: SlackChannel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SlackChannel:
+def _deserialize_json(data: dict) -> SlackChannel:
     out: SlackChannel = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]

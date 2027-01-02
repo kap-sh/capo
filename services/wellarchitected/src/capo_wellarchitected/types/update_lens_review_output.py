@@ -15,14 +15,14 @@ class UpdateLensReviewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLensReviewOutput:
+def _deserialize_json(data: dict) -> UpdateLensReviewOutput:
     out: UpdateLensReviewOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
     if data.get("LensReview") is not None:
         import capo_wellarchitected.types.lens_review
 
-        out["lens_review"] = capo_wellarchitected.types.lens_review.deserialize_json(
+        out["lens_review"] = capo_wellarchitected.types.lens_review._deserialize_json(
             data["LensReview"]
         )
     return out

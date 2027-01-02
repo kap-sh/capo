@@ -25,13 +25,13 @@ class ValidateStateMachineDefinitionDiagnostic(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionDiagnostic:
+def _deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionDiagnostic:
     out: ValidateStateMachineDefinitionDiagnostic = {}  # type: ignore[typeddict-item]
     if data.get("severity") is not None:
         import capo_sfn.types.validate_state_machine_definition_severity
 
         out["severity"] = (
-            capo_sfn.types.validate_state_machine_definition_severity.deserialize_aws_json_1_0(
+            capo_sfn.types.validate_state_machine_definition_severity._deserialize_aws_json_1_0(
                 data["severity"]
             )
         )
@@ -55,7 +55,9 @@ def deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionDiagno
     return out
 
 
-def redact_sensitive(value: ValidateStateMachineDefinitionDiagnostic) -> dict[str, Any]:
+def _redact_sensitive(
+    value: ValidateStateMachineDefinitionDiagnostic,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

@@ -9,12 +9,12 @@ DailyVolumes: TypeAlias = list["capo_sesv2.types.daily_volume.DailyVolume"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DailyVolumes:
+def _deserialize_json(data: list) -> DailyVolumes:
     import capo_sesv2.types.daily_volume
 
     out: DailyVolumes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.daily_volume.deserialize_json(item))
+        out.append(capo_sesv2.types.daily_volume._deserialize_json(item))
     return out

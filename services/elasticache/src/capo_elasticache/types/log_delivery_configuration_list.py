@@ -13,23 +13,23 @@ LogDeliveryConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LogDeliveryConfigurationList:
+def _deserialize_query(el: Element) -> LogDeliveryConfigurationList:
     import capo_elasticache.types.log_delivery_configuration
 
     out: LogDeliveryConfigurationList = []
     for child in el.findall("LogDeliveryConfiguration"):
         out.append(
-            capo_elasticache.types.log_delivery_configuration.deserialize_query(child)
+            capo_elasticache.types.log_delivery_configuration._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LogDeliveryConfigurationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> LogDeliveryConfigurationList:
     import capo_elasticache.types.log_delivery_configuration
 
     out: LogDeliveryConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.log_delivery_configuration.deserialize_query(child)
+            capo_elasticache.types.log_delivery_configuration._deserialize_query(child)
         )
     return out

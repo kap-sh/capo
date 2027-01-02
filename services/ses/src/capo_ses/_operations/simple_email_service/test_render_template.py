@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidRenderingParameter":
-            raise capo_ses.errors.invalid_rendering_parameter_exception.InvalidRenderingParameterException.from_query(
+            raise capo_ses.errors.invalid_rendering_parameter_exception.InvalidRenderingParameterException._from_query(
                 error_el, message, response=response
             )
         case "MissingRenderingAttribute":
-            raise capo_ses.errors.missing_rendering_attribute_exception.MissingRenderingAttributeException.from_query(
+            raise capo_ses.errors.missing_rendering_attribute_exception.MissingRenderingAttributeException._from_query(
                 error_el, message, response=response
             )
         case "TemplateDoesNotExist":
-            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("TestRenderTemplateResult")
     out: capo_ses.types.test_render_template_response.TestRenderTemplateResponse = (
-        capo_ses.types.test_render_template_response.deserialize_query(
+        capo_ses.types.test_render_template_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("TestRenderTemplateResult")
     out: capo_ses.types.test_render_template_response.TestRenderTemplateResponse = (
-        capo_ses.types.test_render_template_response.deserialize_query(
+        capo_ses.types.test_render_template_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -123,7 +123,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "TestRenderTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.test_render_template_request.serialize_query(input_, pairs, "")
+    capo_ses.types.test_render_template_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

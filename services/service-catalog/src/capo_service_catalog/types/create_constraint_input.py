@@ -35,7 +35,7 @@ class CreateConstraintInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConstraintInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateConstraintInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateConstraintInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConstraintInput) -> dict:
+def _serialize_cbor(value: CreateConstraintInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]

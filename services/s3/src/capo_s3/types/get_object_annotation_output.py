@@ -74,7 +74,7 @@ class GetObjectAnnotationOutput(TypedDict, closed=True):
     """<p>The replication status of the annotation. Possible values include <code>PENDING</code>, <code>COMPLETED</code>, <code>FAILED</code>, and <code>REPLICA</code>.</p>"""
 
 
-def redact_sensitive(value: GetObjectAnnotationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetObjectAnnotationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "annotation_payload" in value:
         out["annotation_payload"] = "*** Streaming Data Redacted ***"

@@ -9,9 +9,9 @@ TunnelProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TunnelProtocol) -> str:
+def _serialize_json(value: TunnelProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TunnelProtocol:
+def _deserialize_json(data: str) -> TunnelProtocol:
     return cast(TunnelProtocol, data)

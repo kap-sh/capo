@@ -9,10 +9,10 @@ eventTypeList2: TypeAlias = list["capo_health.types.event_type2.EventType2"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: eventTypeList2) -> list:
+def _serialize_aws_json_1_1(value: eventTypeList2) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: eventTypeList2) -> list:
+def _serialize_cbor(value: eventTypeList2) -> list:
     return list(value)

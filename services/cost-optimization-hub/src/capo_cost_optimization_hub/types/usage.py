@@ -17,7 +17,7 @@ class Usage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Usage:
+def _deserialize_aws_json_1_0(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("usageType") is not None:
         out["usage_type"] = data["usageType"]

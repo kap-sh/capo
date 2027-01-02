@@ -17,20 +17,20 @@ class RecoveryOptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecoveryOptionType) -> dict:
+def _serialize_aws_json_1_1(value: RecoveryOptionType) -> dict:
     out: dict = {}
     out["Priority"] = value["priority"]
     import capo_cognito_identity_provider.types.recovery_option_name_type
 
     out["Name"] = (
-        capo_cognito_identity_provider.types.recovery_option_name_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.recovery_option_name_type._serialize_aws_json_1_1(
             value["name"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecoveryOptionType:
+def _deserialize_aws_json_1_1(data: dict) -> RecoveryOptionType:
     out: RecoveryOptionType = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecoveryOptionType:
         import capo_cognito_identity_provider.types.recovery_option_name_type
 
         out["name"] = (
-            capo_cognito_identity_provider.types.recovery_option_name_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.recovery_option_name_type._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )

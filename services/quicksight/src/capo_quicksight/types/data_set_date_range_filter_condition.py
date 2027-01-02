@@ -25,13 +25,13 @@ class DataSetDateRangeFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetDateRangeFilterCondition) -> dict:
+def _serialize_json(value: DataSetDateRangeFilterCondition) -> dict:
     out: dict = {}
     if "range_minimum" in value:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["RangeMinimum"] = (
-            capo_quicksight.types.data_set_date_filter_value.serialize_json(
+            capo_quicksight.types.data_set_date_filter_value._serialize_json(
                 value["range_minimum"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: DataSetDateRangeFilterCondition) -> dict:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["RangeMaximum"] = (
-            capo_quicksight.types.data_set_date_filter_value.serialize_json(
+            capo_quicksight.types.data_set_date_filter_value._serialize_json(
                 value["range_maximum"]
             )
         )
@@ -50,13 +50,13 @@ def serialize_json(value: DataSetDateRangeFilterCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataSetDateRangeFilterCondition:
+def _deserialize_json(data: dict) -> DataSetDateRangeFilterCondition:
     out: DataSetDateRangeFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("RangeMinimum") is not None:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["range_minimum"] = (
-            capo_quicksight.types.data_set_date_filter_value.deserialize_json(
+            capo_quicksight.types.data_set_date_filter_value._deserialize_json(
                 data["RangeMinimum"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DataSetDateRangeFilterCondition:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["range_maximum"] = (
-            capo_quicksight.types.data_set_date_filter_value.deserialize_json(
+            capo_quicksight.types.data_set_date_filter_value._deserialize_json(
                 data["RangeMaximum"]
             )
         )
@@ -75,13 +75,13 @@ def deserialize_json(data: dict) -> DataSetDateRangeFilterCondition:
     return out
 
 
-def redact_sensitive(value: DataSetDateRangeFilterCondition) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetDateRangeFilterCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "range_minimum" in value:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["range_minimum"] = (
-            capo_quicksight.types.data_set_date_filter_value.redact_sensitive(
+            capo_quicksight.types.data_set_date_filter_value._redact_sensitive(
                 value["range_minimum"]
             )
         )
@@ -89,7 +89,7 @@ def redact_sensitive(value: DataSetDateRangeFilterCondition) -> dict[str, Any]:
         import capo_quicksight.types.data_set_date_filter_value
 
         out["range_maximum"] = (
-            capo_quicksight.types.data_set_date_filter_value.redact_sensitive(
+            capo_quicksight.types.data_set_date_filter_value._redact_sensitive(
                 value["range_maximum"]
             )
         )

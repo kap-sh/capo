@@ -17,13 +17,13 @@ class DescribeVerifiedDestinationNumbersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeVerifiedDestinationNumbersResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeVerifiedDestinationNumbersResult:
     out: DescribeVerifiedDestinationNumbersResult = {}  # type: ignore[typeddict-item]
     if data.get("VerifiedDestinationNumbers") is not None:
         import capo_pinpoint_sms_voice_v2.types.verified_destination_number_information_list
 
         out["verified_destination_numbers"] = (
-            capo_pinpoint_sms_voice_v2.types.verified_destination_number_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.verified_destination_number_information_list._deserialize_aws_json_1_0(
                 data["VerifiedDestinationNumbers"]
             )
         )

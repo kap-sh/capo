@@ -23,18 +23,20 @@ class HandoffAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HandoffAgentConfiguration) -> dict:
+def _serialize_json(value: HandoffAgentConfiguration) -> dict:
     out: dict = {}
     import capo_qconnect.types.agent_target
 
-    out["agentTarget"] = capo_qconnect.types.agent_target.serialize_json(
+    out["agentTarget"] = capo_qconnect.types.agent_target._serialize_json(
         value["agent_target"]
     )
     if "instruction" in value:
         import capo_qconnect.types.multi_agent_instruction
 
-        out["instruction"] = capo_qconnect.types.multi_agent_instruction.serialize_json(
-            value["instruction"]
+        out["instruction"] = (
+            capo_qconnect.types.multi_agent_instruction._serialize_json(
+                value["instruction"]
+            )
         )
     if "audio_streaming_enabled" in value:
         out["audioStreamingEnabled"] = value["audio_streaming_enabled"]
@@ -43,12 +45,12 @@ def serialize_json(value: HandoffAgentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HandoffAgentConfiguration:
+def _deserialize_json(data: dict) -> HandoffAgentConfiguration:
     out: HandoffAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("agentTarget") is not None:
         import capo_qconnect.types.agent_target
 
-        out["agent_target"] = capo_qconnect.types.agent_target.deserialize_json(
+        out["agent_target"] = capo_qconnect.types.agent_target._deserialize_json(
             data["agentTarget"]
         )
     else:
@@ -57,7 +59,7 @@ def deserialize_json(data: dict) -> HandoffAgentConfiguration:
         import capo_qconnect.types.multi_agent_instruction
 
         out["instruction"] = (
-            capo_qconnect.types.multi_agent_instruction.deserialize_json(
+            capo_qconnect.types.multi_agent_instruction._deserialize_json(
                 data["instruction"]
             )
         )
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> HandoffAgentConfiguration:
     return out
 
 
-def redact_sensitive(value: HandoffAgentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HandoffAgentConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction" in value:
         out["instruction"] = "*** Sensitive Data Redacted ***"

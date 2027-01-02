@@ -16,7 +16,7 @@ class StartMonitorDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMonitorDeploymentRequest) -> dict:
+def _serialize_json(value: StartMonitorDeploymentRequest) -> dict:
     out: dict = {}
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]

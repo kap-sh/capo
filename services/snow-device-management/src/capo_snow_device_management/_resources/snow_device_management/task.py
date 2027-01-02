@@ -95,7 +95,7 @@ class Task:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTask")
         )
         input_: capo_snow_device_management.types.create_task_input.CreateTaskInput = {
@@ -152,7 +152,7 @@ class Task:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeTask")
         )
         input_: capo_snow_device_management.types.describe_task_input.DescribeTaskInput = {
@@ -210,7 +210,7 @@ class Task:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_snow_device_management.types.list_tasks_input.ListTasksInput = {}
@@ -263,7 +263,7 @@ class Task:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelTask")
         )
         input_: capo_snow_device_management.types.cancel_task_input.CancelTaskInput = {
@@ -331,7 +331,7 @@ class AsyncTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTask")
         )
         input_: capo_snow_device_management.types.create_task_input.CreateTaskInput = {
@@ -389,7 +389,7 @@ class AsyncTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeTask")
         )
         input_: capo_snow_device_management.types.describe_task_input.DescribeTaskInput = {
@@ -448,7 +448,7 @@ class AsyncTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_snow_device_management.types.list_tasks_input.ListTasksInput = {}
@@ -502,7 +502,7 @@ class AsyncTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelTask")
         )
         input_: capo_snow_device_management.types.cancel_task_input.CancelTaskInput = {

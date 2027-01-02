@@ -19,12 +19,12 @@ class BatchDescribeUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersResponse:
     out: BatchDescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.deserialize_aws_json_1_0(
+        out["users"] = capo_kiro_admin.types.users._deserialize_aws_json_1_0(
             data["users"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersResponse:
         import capo_kiro_admin.types.batch_describe_users_errors
 
         out["errors"] = (
-            capo_kiro_admin.types.batch_describe_users_errors.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.batch_describe_users_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -41,29 +41,29 @@ def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDescribeUsersResponse:
+def _deserialize_cbor(data: dict) -> BatchDescribeUsersResponse:
     out: BatchDescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.deserialize_cbor(data["users"])
+        out["users"] = capo_kiro_admin.types.users._deserialize_cbor(data["users"])
     else:
         out["users"] = []
     if data.get("errors") is not None:
         import capo_kiro_admin.types.batch_describe_users_errors
 
         out["errors"] = (
-            capo_kiro_admin.types.batch_describe_users_errors.deserialize_cbor(
+            capo_kiro_admin.types.batch_describe_users_errors._deserialize_cbor(
                 data["errors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchDescribeUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDescribeUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_kiro_admin.types.users
 
-        out["users"] = capo_kiro_admin.types.users.redact_sensitive(value["users"])
+        out["users"] = capo_kiro_admin.types.users._redact_sensitive(value["users"])
     return out

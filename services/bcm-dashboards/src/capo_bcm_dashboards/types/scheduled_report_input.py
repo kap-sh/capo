@@ -36,7 +36,7 @@ class ScheduledReportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
+def _serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["dashboardArn"] = value["dashboard_arn"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
     import capo_bcm_dashboards.types.schedule_config
 
     out["scheduleConfig"] = (
-        capo_bcm_dashboards.types.schedule_config.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.schedule_config._serialize_aws_json_1_0(
             value["schedule_config"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
         import capo_bcm_dashboards.types.widget_id_list
 
         out["widgetIds"] = (
-            capo_bcm_dashboards.types.widget_id_list.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.widget_id_list._serialize_aws_json_1_0(
                 value["widget_ids"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
         import capo_bcm_dashboards.types.date_time_range
 
         out["widgetDateRangeOverride"] = (
-            capo_bcm_dashboards.types.date_time_range.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.date_time_range._serialize_aws_json_1_0(
                 value["widget_date_range_override"]
             )
         )

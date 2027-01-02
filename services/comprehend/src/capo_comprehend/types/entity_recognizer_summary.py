@@ -28,7 +28,7 @@ class EntityRecognizerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerSummary:
     out: EntityRecognizerSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecognizerName") is not None:
         out["recognizer_name"] = data["RecognizerName"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerSummary:
         import capo_comprehend.types.timestamp
 
         out["latest_version_created_at"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestVersionCreatedAt"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerSummary:
         import capo_comprehend.types.model_status
 
         out["latest_version_status"] = (
-            capo_comprehend.types.model_status.deserialize_aws_json_1_1(
+            capo_comprehend.types.model_status._deserialize_aws_json_1_1(
                 data["LatestVersionStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerSummary:
+def _deserialize_cbor(data: dict) -> EntityRecognizerSummary:
     out: EntityRecognizerSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecognizerName") is not None:
         out["recognizer_name"] = data["RecognizerName"]
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerSummary:
         import capo_comprehend.types.timestamp
 
         out["latest_version_created_at"] = (
-            capo_comprehend.types.timestamp.deserialize_cbor(
+            capo_comprehend.types.timestamp._deserialize_cbor(
                 data["LatestVersionCreatedAt"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerSummary:
         import capo_comprehend.types.model_status
 
         out["latest_version_status"] = (
-            capo_comprehend.types.model_status.deserialize_cbor(
+            capo_comprehend.types.model_status._deserialize_cbor(
                 data["LatestVersionStatus"]
             )
         )

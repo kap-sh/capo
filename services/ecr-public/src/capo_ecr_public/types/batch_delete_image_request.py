@@ -25,7 +25,7 @@ class BatchDeleteImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteImageRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: BatchDeleteImageRequest) -> dict:
         import capo_ecr_public.types.repository_type
 
         out["repositoryType"] = (
-            capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._serialize_aws_json_1_1(
                 value["repository_type"]
             )
         )
     import capo_ecr_public.types.image_identifier_list
 
     out["imageIds"] = (
-        capo_ecr_public.types.image_identifier_list.serialize_aws_json_1_1(
+        capo_ecr_public.types.image_identifier_list._serialize_aws_json_1_1(
             value["image_ids"]
         )
     )

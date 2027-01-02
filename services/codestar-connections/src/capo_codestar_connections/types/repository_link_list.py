@@ -11,7 +11,7 @@ RepositoryLinkList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
+def _deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
     import capo_codestar_connections.types.repository_link_info
 
     out: RepositoryLinkList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
         if item is None:
             continue
         out.append(
-            capo_codestar_connections.types.repository_link_info.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.repository_link_info._deserialize_aws_json_1_0(
                 item
             )
         )

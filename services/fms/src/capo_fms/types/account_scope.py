@@ -19,12 +19,12 @@ class AccountScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountScope) -> dict:
+def _serialize_aws_json_1_1(value: AccountScope) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_fms.types.account_id_list
 
-        out["Accounts"] = capo_fms.types.account_id_list.serialize_aws_json_1_1(
+        out["Accounts"] = capo_fms.types.account_id_list._serialize_aws_json_1_1(
             value["accounts"]
         )
     out["AllAccountsEnabled"] = value.get("all_accounts_enabled", False)
@@ -32,12 +32,12 @@ def serialize_aws_json_1_1(value: AccountScope) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountScope:
+def _deserialize_aws_json_1_1(data: dict) -> AccountScope:
     out: AccountScope = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_fms.types.account_id_list
 
-        out["accounts"] = capo_fms.types.account_id_list.deserialize_aws_json_1_1(
+        out["accounts"] = capo_fms.types.account_id_list._deserialize_aws_json_1_1(
             data["Accounts"]
         )
     if data.get("AllAccountsEnabled") is not None:
@@ -52,12 +52,12 @@ def deserialize_aws_json_1_1(data: dict) -> AccountScope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountScope) -> dict:
+def _serialize_cbor(value: AccountScope) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_fms.types.account_id_list
 
-        out["Accounts"] = capo_fms.types.account_id_list.serialize_cbor(
+        out["Accounts"] = capo_fms.types.account_id_list._serialize_cbor(
             value["accounts"]
         )
     out["AllAccountsEnabled"] = value.get("all_accounts_enabled", False)
@@ -65,12 +65,12 @@ def serialize_cbor(value: AccountScope) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AccountScope:
+def _deserialize_cbor(data: dict) -> AccountScope:
     out: AccountScope = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_fms.types.account_id_list
 
-        out["accounts"] = capo_fms.types.account_id_list.deserialize_cbor(
+        out["accounts"] = capo_fms.types.account_id_list._deserialize_cbor(
             data["Accounts"]
         )
     if data.get("AllAccountsEnabled") is not None:

@@ -13,19 +13,19 @@ DhcpConfigurationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DhcpConfigurationList:
+def _deserialize_ec2_query(el: Element) -> DhcpConfigurationList:
     import capo_ec2.types.dhcp_configuration
 
     out: DhcpConfigurationList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.dhcp_configuration.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.dhcp_configuration._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DhcpConfigurationList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DhcpConfigurationList:
     import capo_ec2.types.dhcp_configuration
 
     out: DhcpConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.dhcp_configuration.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.dhcp_configuration._deserialize_ec2_query(child))
     return out

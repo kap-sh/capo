@@ -17,27 +17,31 @@ class ListAgentSpacesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentSpacesOutput:
+def _deserialize_json(data: dict) -> ListAgentSpacesOutput:
     out: ListAgentSpacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("agentSpaces") is not None:
         import capo_devops_agent.types.agent_space_list
 
-        out["agent_spaces"] = capo_devops_agent.types.agent_space_list.deserialize_json(
-            data["agentSpaces"]
+        out["agent_spaces"] = (
+            capo_devops_agent.types.agent_space_list._deserialize_json(
+                data["agentSpaces"]
+            )
         )
     else:
         out["agent_spaces"] = []
     return out
 
 
-def redact_sensitive(value: ListAgentSpacesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentSpacesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_spaces" in value:
         import capo_devops_agent.types.agent_space_list
 
-        out["agent_spaces"] = capo_devops_agent.types.agent_space_list.redact_sensitive(
-            value["agent_spaces"]
+        out["agent_spaces"] = (
+            capo_devops_agent.types.agent_space_list._redact_sensitive(
+                value["agent_spaces"]
+            )
         )
     return out

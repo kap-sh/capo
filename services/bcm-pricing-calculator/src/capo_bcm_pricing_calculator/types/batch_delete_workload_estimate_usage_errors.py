@@ -11,7 +11,7 @@ BatchDeleteWorkloadEstimateUsageErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchDeleteWorkloadEstimateUsageErrors:
+def _deserialize_aws_json_1_0(data: list) -> BatchDeleteWorkloadEstimateUsageErrors:
     import capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_error
 
     out: BatchDeleteWorkloadEstimateUsageErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchDeleteWorkloadEstimateUsageErro
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_error.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_error._deserialize_aws_json_1_0(
                 item
             )
         )

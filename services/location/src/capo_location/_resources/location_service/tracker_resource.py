@@ -135,9 +135,9 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_tracker_response
 
-            return capo_location.types.create_tracker_response.redact_sensitive(output)
+            return capo_location.types.create_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTracker", redact_output=_redact_output),
         )
@@ -210,11 +210,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_tracker_response
 
-            return capo_location.types.describe_tracker_response.redact_sensitive(
+            return capo_location.types.describe_tracker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeTracker", redact_output=_redact_output),
         )
@@ -285,9 +285,9 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_tracker_response
 
-            return capo_location.types.update_tracker_response.redact_sensitive(output)
+            return capo_location.types.update_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateTracker", redact_output=_redact_output),
         )
@@ -351,7 +351,7 @@ class TrackerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTracker")
         )
         input_: capo_location.types.delete_tracker_request.DeleteTrackerRequest = {
@@ -406,9 +406,9 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_trackers_response
 
-            return capo_location.types.list_trackers_response.redact_sensitive(output)
+            return capo_location.types.list_trackers_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListTrackers", redact_output=_redact_output),
         )
@@ -464,7 +464,7 @@ class TrackerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateTrackerConsumer")
         )
         input_: capo_location.types.associate_tracker_consumer_request.AssociateTrackerConsumerRequest = {
@@ -516,7 +516,7 @@ class TrackerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteDevicePositionHistory")
         )
         input_: capo_location.types.batch_delete_device_position_history_request.BatchDeleteDevicePositionHistoryRequest = {
@@ -573,13 +573,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_get_device_position_response
 
-            return (
-                capo_location.types.batch_get_device_position_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.batch_get_device_position_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchGetDevicePosition", redact_output=_redact_output),
         )
@@ -637,7 +635,7 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_request
 
-            return capo_location.types.batch_update_device_position_request.redact_sensitive(
+            return capo_location.types.batch_update_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -646,11 +644,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_response
 
-            return capo_location.types.batch_update_device_position_response.redact_sensitive(
+            return capo_location.types.batch_update_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchUpdateDevicePosition",
@@ -707,7 +705,7 @@ class TrackerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateTrackerConsumer")
         )
         input_: capo_location.types.disassociate_tracker_consumer_request.DisassociateTrackerConsumerRequest = {
@@ -764,11 +762,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_response
 
-            return capo_location.types.get_device_position_response.redact_sensitive(
+            return capo_location.types.get_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDevicePosition", redact_output=_redact_output),
         )
@@ -836,7 +834,7 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_request
 
-            return capo_location.types.get_device_position_history_request.redact_sensitive(
+            return capo_location.types.get_device_position_history_request._redact_sensitive(
                 input_
             )
 
@@ -845,11 +843,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_response
 
-            return capo_location.types.get_device_position_history_response.redact_sensitive(
+            return capo_location.types.get_device_position_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDevicePositionHistory",
@@ -926,7 +924,7 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_request
 
-            return capo_location.types.list_device_positions_request.redact_sensitive(
+            return capo_location.types.list_device_positions_request._redact_sensitive(
                 input_
             )
 
@@ -935,11 +933,11 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_response
 
-            return capo_location.types.list_device_positions_response.redact_sensitive(
+            return capo_location.types.list_device_positions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDevicePositions",
@@ -1003,7 +1001,7 @@ class TrackerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrackerConsumers")
         )
         input_: capo_location.types.list_tracker_consumers_request.ListTrackerConsumersRequest = {
@@ -1067,7 +1065,7 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_request
 
-            return capo_location.types.verify_device_position_request.redact_sensitive(
+            return capo_location.types.verify_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -1076,11 +1074,13 @@ class TrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_response
 
-            return capo_location.types.verify_device_position_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.verify_device_position_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "VerifyDevicePosition",
@@ -1169,9 +1169,9 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_tracker_response
 
-            return capo_location.types.create_tracker_response.redact_sensitive(output)
+            return capo_location.types.create_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTracker", redact_output=_redact_output),
         )
@@ -1245,11 +1245,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_tracker_response
 
-            return capo_location.types.describe_tracker_response.redact_sensitive(
+            return capo_location.types.describe_tracker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeTracker", redact_output=_redact_output),
         )
@@ -1321,9 +1321,9 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_tracker_response
 
-            return capo_location.types.update_tracker_response.redact_sensitive(output)
+            return capo_location.types.update_tracker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateTracker", redact_output=_redact_output),
         )
@@ -1388,7 +1388,7 @@ class AsyncTrackerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTracker")
         )
         input_: capo_location.types.delete_tracker_request.DeleteTrackerRequest = {
@@ -1444,9 +1444,9 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_trackers_response
 
-            return capo_location.types.list_trackers_response.redact_sensitive(output)
+            return capo_location.types.list_trackers_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListTrackers", redact_output=_redact_output),
         )
@@ -1503,7 +1503,7 @@ class AsyncTrackerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateTrackerConsumer")
         )
         input_: capo_location.types.associate_tracker_consumer_request.AssociateTrackerConsumerRequest = {
@@ -1556,7 +1556,7 @@ class AsyncTrackerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteDevicePositionHistory")
         )
         input_: capo_location.types.batch_delete_device_position_history_request.BatchDeleteDevicePositionHistoryRequest = {
@@ -1614,13 +1614,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_get_device_position_response
 
-            return (
-                capo_location.types.batch_get_device_position_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.batch_get_device_position_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchGetDevicePosition", redact_output=_redact_output),
         )
@@ -1679,7 +1677,7 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_request
 
-            return capo_location.types.batch_update_device_position_request.redact_sensitive(
+            return capo_location.types.batch_update_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -1688,11 +1686,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_update_device_position_response
 
-            return capo_location.types.batch_update_device_position_response.redact_sensitive(
+            return capo_location.types.batch_update_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchUpdateDevicePosition",
@@ -1750,7 +1748,7 @@ class AsyncTrackerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateTrackerConsumer")
         )
         input_: capo_location.types.disassociate_tracker_consumer_request.DisassociateTrackerConsumerRequest = {
@@ -1808,11 +1806,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_response
 
-            return capo_location.types.get_device_position_response.redact_sensitive(
+            return capo_location.types.get_device_position_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDevicePosition", redact_output=_redact_output),
         )
@@ -1881,7 +1879,7 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_request
 
-            return capo_location.types.get_device_position_history_request.redact_sensitive(
+            return capo_location.types.get_device_position_history_request._redact_sensitive(
                 input_
             )
 
@@ -1890,11 +1888,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_device_position_history_response
 
-            return capo_location.types.get_device_position_history_response.redact_sensitive(
+            return capo_location.types.get_device_position_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDevicePositionHistory",
@@ -1972,7 +1970,7 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_request
 
-            return capo_location.types.list_device_positions_request.redact_sensitive(
+            return capo_location.types.list_device_positions_request._redact_sensitive(
                 input_
             )
 
@@ -1981,11 +1979,11 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_device_positions_response
 
-            return capo_location.types.list_device_positions_response.redact_sensitive(
+            return capo_location.types.list_device_positions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDevicePositions",
@@ -2050,7 +2048,7 @@ class AsyncTrackerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrackerConsumers")
         )
         input_: capo_location.types.list_tracker_consumers_request.ListTrackerConsumersRequest = {
@@ -2115,7 +2113,7 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_request
 
-            return capo_location.types.verify_device_position_request.redact_sensitive(
+            return capo_location.types.verify_device_position_request._redact_sensitive(
                 input_
             )
 
@@ -2124,11 +2122,13 @@ class AsyncTrackerResource:
         ) -> dict[str, Any]:
             import capo_location.types.verify_device_position_response
 
-            return capo_location.types.verify_device_position_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.verify_device_position_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "VerifyDevicePosition",

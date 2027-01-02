@@ -87,7 +87,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_securityagent.types.create_application_request.CreateApplicationRequest = {}
@@ -137,7 +137,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_securityagent.types.get_application_request.GetApplicationRequest = {
@@ -189,7 +189,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_securityagent.types.update_application_request.UpdateApplicationRequest = {
@@ -235,7 +235,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_securityagent.types.delete_application_request.DeleteApplicationRequest = {
@@ -281,7 +281,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_securityagent.types.list_applications_request.ListApplicationsRequest = {}
@@ -345,7 +345,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_securityagent.types.create_application_request.CreateApplicationRequest = {}
@@ -396,7 +396,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_securityagent.types.get_application_request.GetApplicationRequest = {
@@ -449,7 +449,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_securityagent.types.update_application_request.UpdateApplicationRequest = {
@@ -496,7 +496,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_securityagent.types.delete_application_request.DeleteApplicationRequest = {
@@ -543,7 +543,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_securityagent.types.list_applications_request.ListApplicationsRequest = {}

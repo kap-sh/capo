@@ -24,43 +24,43 @@ class EventConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventConfig) -> dict:
+def _serialize_json(value: EventConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.auth_providers
 
-    out["authProviders"] = capo_appsync.types.auth_providers.serialize_json(
+    out["authProviders"] = capo_appsync.types.auth_providers._serialize_json(
         value["auth_providers"]
     )
     import capo_appsync.types.auth_modes
 
-    out["connectionAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
+    out["connectionAuthModes"] = capo_appsync.types.auth_modes._serialize_json(
         value["connection_auth_modes"]
     )
     import capo_appsync.types.auth_modes
 
-    out["defaultPublishAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
+    out["defaultPublishAuthModes"] = capo_appsync.types.auth_modes._serialize_json(
         value["default_publish_auth_modes"]
     )
     import capo_appsync.types.auth_modes
 
-    out["defaultSubscribeAuthModes"] = capo_appsync.types.auth_modes.serialize_json(
+    out["defaultSubscribeAuthModes"] = capo_appsync.types.auth_modes._serialize_json(
         value["default_subscribe_auth_modes"]
     )
     if "log_config" in value:
         import capo_appsync.types.event_log_config
 
-        out["logConfig"] = capo_appsync.types.event_log_config.serialize_json(
+        out["logConfig"] = capo_appsync.types.event_log_config._serialize_json(
             value["log_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventConfig:
+def _deserialize_json(data: dict) -> EventConfig:
     out: EventConfig = {}  # type: ignore[typeddict-item]
     if data.get("authProviders") is not None:
         import capo_appsync.types.auth_providers
 
-        out["auth_providers"] = capo_appsync.types.auth_providers.deserialize_json(
+        out["auth_providers"] = capo_appsync.types.auth_providers._deserialize_json(
             data["authProviders"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> EventConfig:
     if data.get("connectionAuthModes") is not None:
         import capo_appsync.types.auth_modes
 
-        out["connection_auth_modes"] = capo_appsync.types.auth_modes.deserialize_json(
+        out["connection_auth_modes"] = capo_appsync.types.auth_modes._deserialize_json(
             data["connectionAuthModes"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> EventConfig:
         import capo_appsync.types.auth_modes
 
         out["default_publish_auth_modes"] = (
-            capo_appsync.types.auth_modes.deserialize_json(
+            capo_appsync.types.auth_modes._deserialize_json(
                 data["defaultPublishAuthModes"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> EventConfig:
         import capo_appsync.types.auth_modes
 
         out["default_subscribe_auth_modes"] = (
-            capo_appsync.types.auth_modes.deserialize_json(
+            capo_appsync.types.auth_modes._deserialize_json(
                 data["defaultSubscribeAuthModes"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> EventConfig:
     if data.get("logConfig") is not None:
         import capo_appsync.types.event_log_config
 
-        out["log_config"] = capo_appsync.types.event_log_config.deserialize_json(
+        out["log_config"] = capo_appsync.types.event_log_config._deserialize_json(
             data["logConfig"]
         )
     return out

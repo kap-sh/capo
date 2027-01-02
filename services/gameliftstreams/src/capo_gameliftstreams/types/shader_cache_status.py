@@ -12,5 +12,5 @@ ShaderCacheStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ShaderCacheStatus:
+def _deserialize_json(data: str) -> ShaderCacheStatus:
     return cast(ShaderCacheStatus, data)

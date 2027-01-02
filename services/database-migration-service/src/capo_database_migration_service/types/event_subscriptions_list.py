@@ -11,7 +11,7 @@ EventSubscriptionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventSubscriptionsList:
+def _deserialize_aws_json_1_1(data: list) -> EventSubscriptionsList:
     import capo_database_migration_service.types.event_subscription
 
     out: EventSubscriptionsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EventSubscriptionsList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.event_subscription.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_subscription._deserialize_aws_json_1_1(
                 item
             )
         )

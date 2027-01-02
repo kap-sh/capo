@@ -19,7 +19,7 @@ class FlowCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowCondition) -> dict:
+def _serialize_json(value: FlowCondition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "expression" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: FlowCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlowCondition:
+def _deserialize_json(data: dict) -> FlowCondition:
     out: FlowCondition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> FlowCondition:
     return out
 
 
-def redact_sensitive(value: FlowCondition) -> dict[str, Any]:
+def _redact_sensitive(value: FlowCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

@@ -17,14 +17,14 @@ class TimeBasedCanary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeBasedCanary) -> dict:
+def _serialize_aws_json_1_1(value: TimeBasedCanary) -> dict:
     out: dict = {}
     out["canaryPercentage"] = value.get("canary_percentage", 0)
     out["canaryInterval"] = value.get("canary_interval", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeBasedCanary:
+def _deserialize_aws_json_1_1(data: dict) -> TimeBasedCanary:
     out: TimeBasedCanary = {}  # type: ignore[typeddict-item]
     if data.get("canaryPercentage") is not None:
         out["canary_percentage"] = data["canaryPercentage"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> TimeBasedCanary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TimeBasedCanary) -> dict:
+def _serialize_cbor(value: TimeBasedCanary) -> dict:
     out: dict = {}
     out["canaryPercentage"] = value.get("canary_percentage", 0)
     out["canaryInterval"] = value.get("canary_interval", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> TimeBasedCanary:
+def _deserialize_cbor(data: dict) -> TimeBasedCanary:
     out: TimeBasedCanary = {}  # type: ignore[typeddict-item]
     if data.get("canaryPercentage") is not None:
         out["canary_percentage"] = data["canaryPercentage"]

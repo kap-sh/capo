@@ -14,9 +14,9 @@ class TransactGetItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransactGetItem) -> dict:
+def _serialize_aws_json_1_0(value: TransactGetItem) -> dict:
     out: dict = {}
     import capo_dynamodb.types.get
 
-    out["Get"] = capo_dynamodb.types.get.serialize_aws_json_1_0(value["get"])
+    out["Get"] = capo_dynamodb.types.get._serialize_aws_json_1_0(value["get"])
     return out

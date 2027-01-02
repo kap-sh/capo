@@ -16,6 +16,6 @@ class ListNotificationHubsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationHubsRequest) -> dict:
+def _serialize_json(value: ListNotificationHubsRequest) -> dict:
     out: dict = {}
     return out

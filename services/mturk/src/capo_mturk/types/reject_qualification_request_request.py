@@ -16,7 +16,7 @@ class RejectQualificationRequestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RejectQualificationRequestRequest) -> dict:
+def _serialize_aws_json_1_1(value: RejectQualificationRequestRequest) -> dict:
     out: dict = {}
     out["QualificationRequestId"] = value["qualification_request_id"]
     if "reason" in value:

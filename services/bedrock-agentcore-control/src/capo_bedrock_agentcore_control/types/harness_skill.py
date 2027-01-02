@@ -43,7 +43,7 @@ HarnessSkill: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkill) -> dict:
+def _serialize_json(value: HarnessSkill) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessSkill: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -54,7 +54,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore_control.types.harness_skill_s3_source
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.harness_skill_s3_source.serialize_json(
+            "s3": capo_bedrock_agentcore_control.types.harness_skill_s3_source._serialize_json(
                 value["s3"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore_control.types.harness_skill_git_source
 
         return {
-            "git": capo_bedrock_agentcore_control.types.harness_skill_git_source.serialize_json(
+            "git": capo_bedrock_agentcore_control.types.harness_skill_git_source._serialize_json(
                 value["git"]
             )
         }
@@ -70,7 +70,7 @@ def serialize_json(value: HarnessSkill) -> dict:
         import capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source
 
         return {
-            "awsSkills": capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source.serialize_json(
+            "awsSkills": capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source._serialize_json(
                 value["awsSkills"]
             )
         }
@@ -78,14 +78,14 @@ def serialize_json(value: HarnessSkill) -> dict:
         raise SerializationError("HarnessSkill: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessSkill:
+def _deserialize_json(data: dict) -> HarnessSkill:
     if data.get("path") is not None:
         return {"path": data["path"]}
     elif data.get("s3") is not None:
         import capo_bedrock_agentcore_control.types.harness_skill_s3_source
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.harness_skill_s3_source.deserialize_json(
+            "s3": capo_bedrock_agentcore_control.types.harness_skill_s3_source._deserialize_json(
                 data["s3"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> HarnessSkill:
         import capo_bedrock_agentcore_control.types.harness_skill_git_source
 
         return {
-            "git": capo_bedrock_agentcore_control.types.harness_skill_git_source.deserialize_json(
+            "git": capo_bedrock_agentcore_control.types.harness_skill_git_source._deserialize_json(
                 data["git"]
             )
         }
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> HarnessSkill:
         import capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source
 
         return {
-            "awsSkills": capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source.deserialize_json(
+            "awsSkills": capo_bedrock_agentcore_control.types.harness_skill_aws_skills_source._deserialize_json(
                 data["awsSkills"]
             )
         }

@@ -30,7 +30,7 @@ class StartWirelessDeviceImportTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartWirelessDeviceImportTaskRequest) -> dict:
+def _serialize_json(value: StartWirelessDeviceImportTaskRequest) -> dict:
     out: dict = {}
     out["DestinationName"] = value["destination_name"]
     if "client_request_token" in value:
@@ -38,18 +38,20 @@ def serialize_json(value: StartWirelessDeviceImportTaskRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "positioning" in value:
         import capo_iot_wireless.types.positioning_config_status
 
         out["Positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.serialize_json(
+            capo_iot_wireless.types.positioning_config_status._serialize_json(
                 value["positioning"]
             )
         )
     import capo_iot_wireless.types.sidewalk_start_import_info
 
-    out["Sidewalk"] = capo_iot_wireless.types.sidewalk_start_import_info.serialize_json(
-        value["sidewalk"]
+    out["Sidewalk"] = (
+        capo_iot_wireless.types.sidewalk_start_import_info._serialize_json(
+            value["sidewalk"]
+        )
     )
     return out

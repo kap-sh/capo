@@ -32,7 +32,7 @@ class ProfileSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProfileSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ProfileSummary:
     out: ProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProfileSummary:
     if data.get("logging") is not None:
         import capo_b2bi.types.logging
 
-        out["logging"] = capo_b2bi.types.logging.deserialize_aws_json_1_0(
+        out["logging"] = capo_b2bi.types.logging._deserialize_aws_json_1_0(
             data["logging"]
         )
     if data.get("logGroupName") is not None:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProfileSummary:
     if data.get("createdAt") is not None:
         import capo_b2bi.types.created_date
 
-        out["created_at"] = capo_b2bi.types.created_date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_b2bi.types.created_date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProfileSummary:
     if data.get("modifiedAt") is not None:
         import capo_b2bi.types.modified_date
 
-        out["modified_at"] = capo_b2bi.types.modified_date.deserialize_aws_json_1_0(
+        out["modified_at"] = capo_b2bi.types.modified_date._deserialize_aws_json_1_0(
             data["modifiedAt"]
         )
     return out

@@ -20,7 +20,7 @@ class SqsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqsAction) -> dict:
+def _serialize_json(value: SqsAction) -> dict:
     out: dict = {}
     out["queueUrl"] = value["queue_url"]
     if "use_base64" in value:
@@ -28,11 +28,11 @@ def serialize_json(value: SqsAction) -> dict:
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> SqsAction:
+def _deserialize_json(data: dict) -> SqsAction:
     out: SqsAction = {}  # type: ignore[typeddict-item]
     if data.get("queueUrl") is not None:
         out["queue_url"] = data["queueUrl"]
@@ -43,5 +43,7 @@ def deserialize_json(data: dict) -> SqsAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

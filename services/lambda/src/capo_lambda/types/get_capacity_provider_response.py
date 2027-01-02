@@ -16,13 +16,15 @@ class GetCapacityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapacityProviderResponse:
+def _deserialize_json(data: dict) -> GetCapacityProviderResponse:
     out: GetCapacityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProvider") is not None:
         import capo_lambda.types.capacity_provider
 
-        out["capacity_provider"] = capo_lambda.types.capacity_provider.deserialize_json(
-            data["CapacityProvider"]
+        out["capacity_provider"] = (
+            capo_lambda.types.capacity_provider._deserialize_json(
+                data["CapacityProvider"]
+            )
         )
     else:
         raise DeserializationError(

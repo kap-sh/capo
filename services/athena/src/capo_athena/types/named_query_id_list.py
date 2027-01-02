@@ -9,9 +9,9 @@ NamedQueryIdList: TypeAlias = list["capo_athena.types.named_query_id.NamedQueryI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedQueryIdList) -> list:
+def _serialize_json(value: NamedQueryIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NamedQueryIdList:
+def _deserialize_json(data: list) -> NamedQueryIdList:
     return [item for item in data if item is not None]

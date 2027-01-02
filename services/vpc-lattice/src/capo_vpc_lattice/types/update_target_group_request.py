@@ -19,11 +19,11 @@ class UpdateTargetGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTargetGroupRequest) -> dict:
+def _serialize_json(value: UpdateTargetGroupRequest) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.health_check_config
 
-    out["healthCheck"] = capo_vpc_lattice.types.health_check_config.serialize_json(
+    out["healthCheck"] = capo_vpc_lattice.types.health_check_config._serialize_json(
         value["health_check"]
     )
     return out

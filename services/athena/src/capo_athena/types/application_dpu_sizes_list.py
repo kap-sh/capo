@@ -11,12 +11,12 @@ ApplicationDPUSizesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationDPUSizesList:
+def _deserialize_json(data: list) -> ApplicationDPUSizesList:
     import capo_athena.types.application_dpu_sizes
 
     out: ApplicationDPUSizesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.application_dpu_sizes.deserialize_json(item))
+        out.append(capo_athena.types.application_dpu_sizes._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class ListInputRoutingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInputRoutingsResponse:
+def _deserialize_json(data: dict) -> ListInputRoutingsResponse:
     out: ListInputRoutingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("routedResources") is not None:
         import capo_iot_events.types.routed_resources
 
         out["routed_resources"] = (
-            capo_iot_events.types.routed_resources.deserialize_json(
+            capo_iot_events.types.routed_resources._deserialize_json(
                 data["routedResources"]
             )
         )

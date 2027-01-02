@@ -108,9 +108,9 @@ class NetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_network_request
 
-            return capo_wickr.types.create_network_request.redact_sensitive(input_)
+            return capo_wickr.types.create_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateNetwork", redact_input=_redact_input),
         )
@@ -180,7 +180,7 @@ class NetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNetwork")
         )
         input_: capo_wickr.types.get_network_request.GetNetworkRequest = {
@@ -255,9 +255,9 @@ class NetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.update_network_request
 
-            return capo_wickr.types.update_network_request.redact_sensitive(input_)
+            return capo_wickr.types.update_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateNetwork", redact_input=_redact_input),
         )
@@ -330,9 +330,9 @@ class NetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.delete_network_request
 
-            return capo_wickr.types.delete_network_request.redact_sensitive(input_)
+            return capo_wickr.types.delete_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteNetwork", redact_input=_redact_input),
         )
@@ -402,7 +402,7 @@ class NetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworks")
         )
         input_: capo_wickr.types.list_networks_request.ListNetworksRequest = {}
@@ -493,9 +493,9 @@ class AsyncNetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.create_network_request
 
-            return capo_wickr.types.create_network_request.redact_sensitive(input_)
+            return capo_wickr.types.create_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateNetwork", redact_input=_redact_input),
         )
@@ -566,7 +566,7 @@ class AsyncNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNetwork")
         )
         input_: capo_wickr.types.get_network_request.GetNetworkRequest = {
@@ -642,9 +642,9 @@ class AsyncNetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.update_network_request
 
-            return capo_wickr.types.update_network_request.redact_sensitive(input_)
+            return capo_wickr.types.update_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateNetwork", redact_input=_redact_input),
         )
@@ -718,9 +718,9 @@ class AsyncNetworkResource:
         ) -> dict[str, Any]:
             import capo_wickr.types.delete_network_request
 
-            return capo_wickr.types.delete_network_request.redact_sensitive(input_)
+            return capo_wickr.types.delete_network_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteNetwork", redact_input=_redact_input),
         )
@@ -791,7 +791,7 @@ class AsyncNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNetworks")
         )
         input_: capo_wickr.types.list_networks_request.ListNetworksRequest = {}

@@ -11,7 +11,7 @@ RetrievedReferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetrievedReferences:
+def _deserialize_json(data: list) -> RetrievedReferences:
     import capo_bedrock_agent_runtime.types.retrieved_reference
 
     out: RetrievedReferences = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RetrievedReferences:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.retrieved_reference.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.retrieved_reference._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RetrievedReferences) -> list[Any]:
+def _redact_sensitive(value: RetrievedReferences) -> list[Any]:
     import capo_bedrock_agent_runtime.types.retrieved_reference
 
     return [
-        capo_bedrock_agent_runtime.types.retrieved_reference.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.retrieved_reference._redact_sensitive(item)
         for item in value
     ]

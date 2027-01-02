@@ -11,7 +11,7 @@ RetrievalResultContentRow: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetrievalResultContentRow:
+def _deserialize_json(data: list) -> RetrievalResultContentRow:
     import capo_bedrock_agent_runtime.types.retrieval_result_content_column
 
     out: RetrievalResultContentRow = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RetrievalResultContentRow:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.retrieval_result_content_column.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_content_column._deserialize_json(
                 item
             )
         )

@@ -11,18 +11,18 @@ GeospatialGradientStepColorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialGradientStepColorList) -> list:
+def _serialize_json(value: GeospatialGradientStepColorList) -> list:
     import capo_quicksight.types.geospatial_gradient_step_color
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.geospatial_gradient_step_color.serialize_json(item)
+            capo_quicksight.types.geospatial_gradient_step_color._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> GeospatialGradientStepColorList:
+def _deserialize_json(data: list) -> GeospatialGradientStepColorList:
     import capo_quicksight.types.geospatial_gradient_step_color
 
     out: GeospatialGradientStepColorList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> GeospatialGradientStepColorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.geospatial_gradient_step_color.deserialize_json(item)
+            capo_quicksight.types.geospatial_gradient_step_color._deserialize_json(item)
         )
     return out

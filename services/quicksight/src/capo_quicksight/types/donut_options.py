@@ -19,38 +19,38 @@ class DonutOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DonutOptions) -> dict:
+def _serialize_json(value: DonutOptions) -> dict:
     out: dict = {}
     if "arc_options" in value:
         import capo_quicksight.types.arc_options
 
-        out["ArcOptions"] = capo_quicksight.types.arc_options.serialize_json(
+        out["ArcOptions"] = capo_quicksight.types.arc_options._serialize_json(
             value["arc_options"]
         )
     if "donut_center_options" in value:
         import capo_quicksight.types.donut_center_options
 
         out["DonutCenterOptions"] = (
-            capo_quicksight.types.donut_center_options.serialize_json(
+            capo_quicksight.types.donut_center_options._serialize_json(
                 value["donut_center_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DonutOptions:
+def _deserialize_json(data: dict) -> DonutOptions:
     out: DonutOptions = {}  # type: ignore[typeddict-item]
     if data.get("ArcOptions") is not None:
         import capo_quicksight.types.arc_options
 
-        out["arc_options"] = capo_quicksight.types.arc_options.deserialize_json(
+        out["arc_options"] = capo_quicksight.types.arc_options._deserialize_json(
             data["ArcOptions"]
         )
     if data.get("DonutCenterOptions") is not None:
         import capo_quicksight.types.donut_center_options
 
         out["donut_center_options"] = (
-            capo_quicksight.types.donut_center_options.deserialize_json(
+            capo_quicksight.types.donut_center_options._deserialize_json(
                 data["DonutCenterOptions"]
             )
         )

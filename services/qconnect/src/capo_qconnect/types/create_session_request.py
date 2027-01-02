@@ -44,7 +44,7 @@ class CreateSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSessionRequest) -> dict:
+def _serialize_json(value: CreateSessionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -54,18 +54,18 @@ def serialize_json(value: CreateSessionRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     if "tag_filter" in value:
         import capo_qconnect.types.tag_filter
 
-        out["tagFilter"] = capo_qconnect.types.tag_filter.serialize_json(
+        out["tagFilter"] = capo_qconnect.types.tag_filter._serialize_json(
             value["tag_filter"]
         )
     if "ai_agent_configuration" in value:
         import capo_qconnect.types.ai_agent_configuration_map
 
         out["aiAgentConfiguration"] = (
-            capo_qconnect.types.ai_agent_configuration_map.serialize_json(
+            capo_qconnect.types.ai_agent_configuration_map._serialize_json(
                 value["ai_agent_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateSessionRequest) -> dict:
         import capo_qconnect.types.orchestrator_configuration_list
 
         out["orchestratorConfigurationList"] = (
-            capo_qconnect.types.orchestrator_configuration_list.serialize_json(
+            capo_qconnect.types.orchestrator_configuration_list._serialize_json(
                 value["orchestrator_configuration_list"]
             )
         )

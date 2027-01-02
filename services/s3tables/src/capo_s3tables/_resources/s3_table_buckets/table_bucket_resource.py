@@ -99,7 +99,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTableBucket")
         )
         input_: capo_s3tables.types.create_table_bucket_request.CreateTableBucketRequest = {
@@ -153,7 +153,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableBucket")
         )
         input_: capo_s3tables.types.delete_table_bucket_request.DeleteTableBucketRequest = {
@@ -201,7 +201,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.delete_table_bucket_metrics_configuration_request.DeleteTableBucketMetricsConfigurationRequest = {
@@ -252,7 +252,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucket")
         )
         input_: capo_s3tables.types.get_table_bucket_request.GetTableBucketRequest = {
@@ -302,7 +302,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.get_table_bucket_maintenance_configuration_request.GetTableBucketMaintenanceConfigurationRequest = {
@@ -352,7 +352,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.get_table_bucket_metrics_configuration_request.GetTableBucketMetricsConfigurationRequest = {
@@ -402,7 +402,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketStorageClass")
         )
         input_: capo_s3tables.types.get_table_bucket_storage_class_request.GetTableBucketStorageClassRequest = {
@@ -461,7 +461,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableBuckets")
         )
         input_: capo_s3tables.types.list_table_buckets_request.ListTableBucketsRequest = {}
@@ -519,7 +519,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.put_table_bucket_maintenance_configuration_request.PutTableBucketMaintenanceConfigurationRequest = {
@@ -569,7 +569,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.put_table_bucket_metrics_configuration_request.PutTableBucketMetricsConfigurationRequest = {
@@ -619,7 +619,7 @@ class TableBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketStorageClass")
         )
         input_: capo_s3tables.types.put_table_bucket_storage_class_request.PutTableBucketStorageClassRequest = {
@@ -686,7 +686,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTableBucket")
         )
         input_: capo_s3tables.types.create_table_bucket_request.CreateTableBucketRequest = {
@@ -741,7 +741,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableBucket")
         )
         input_: capo_s3tables.types.delete_table_bucket_request.DeleteTableBucketRequest = {
@@ -790,7 +790,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.delete_table_bucket_metrics_configuration_request.DeleteTableBucketMetricsConfigurationRequest = {
@@ -842,7 +842,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucket")
         )
         input_: capo_s3tables.types.get_table_bucket_request.GetTableBucketRequest = {
@@ -893,7 +893,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.get_table_bucket_maintenance_configuration_request.GetTableBucketMaintenanceConfigurationRequest = {
@@ -944,7 +944,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.get_table_bucket_metrics_configuration_request.GetTableBucketMetricsConfigurationRequest = {
@@ -995,7 +995,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableBucketStorageClass")
         )
         input_: capo_s3tables.types.get_table_bucket_storage_class_request.GetTableBucketStorageClassRequest = {
@@ -1055,7 +1055,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableBuckets")
         )
         input_: capo_s3tables.types.list_table_buckets_request.ListTableBucketsRequest = {}
@@ -1114,7 +1114,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.put_table_bucket_maintenance_configuration_request.PutTableBucketMaintenanceConfigurationRequest = {
@@ -1165,7 +1165,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketMetricsConfiguration")
         )
         input_: capo_s3tables.types.put_table_bucket_metrics_configuration_request.PutTableBucketMetricsConfigurationRequest = {
@@ -1216,7 +1216,7 @@ class AsyncTableBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableBucketStorageClass")
         )
         input_: capo_s3tables.types.put_table_bucket_storage_class_request.PutTableBucketStorageClassRequest = {

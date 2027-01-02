@@ -14,7 +14,7 @@ class CreateMeetingDialOutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMeetingDialOutResponse:
+def _deserialize_json(data: dict) -> CreateMeetingDialOutResponse:
     out: CreateMeetingDialOutResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransactionId") is not None:
         out["transaction_id"] = data["TransactionId"]

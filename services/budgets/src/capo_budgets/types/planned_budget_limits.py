@@ -12,21 +12,21 @@ PlannedBudgetLimits: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: PlannedBudgetLimits) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: PlannedBudgetLimits) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_budgets.types.spend
 
-        out[key] = capo_budgets.types.spend.serialize_aws_json_1_1(value)
+        out[key] = capo_budgets.types.spend._serialize_aws_json_1_1(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlannedBudgetLimits:
+def _deserialize_aws_json_1_1(data: dict) -> PlannedBudgetLimits:
     out: PlannedBudgetLimits = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_budgets.types.spend
 
-        out[key] = capo_budgets.types.spend.deserialize_aws_json_1_1(value)
+        out[key] = capo_budgets.types.spend._deserialize_aws_json_1_1(value)
     return out

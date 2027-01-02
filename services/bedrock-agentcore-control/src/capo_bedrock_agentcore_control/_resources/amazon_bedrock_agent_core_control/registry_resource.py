@@ -114,11 +114,11 @@ class RegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_registry_request
 
-            return capo_bedrock_agentcore_control.types.create_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_registry_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateRegistry", redact_input=_redact_input),
         )
@@ -186,11 +186,11 @@ class RegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_registry_response
 
-            return capo_bedrock_agentcore_control.types.get_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRegistry", redact_output=_redact_output),
         )
@@ -263,7 +263,7 @@ class RegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_request
 
-            return capo_bedrock_agentcore_control.types.update_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_request._redact_sensitive(
                 input_
             )
 
@@ -272,11 +272,11 @@ class RegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_response
 
-            return capo_bedrock_agentcore_control.types.update_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistry",
@@ -339,7 +339,7 @@ class RegistryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_bedrock_agentcore_control.types.delete_registry_request.DeleteRegistryRequest = {
@@ -406,11 +406,11 @@ class RegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_registries_response
 
-            return capo_bedrock_agentcore_control.types.list_registries_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_registries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRegistries", redact_output=_redact_output),
         )
@@ -498,11 +498,11 @@ class AsyncRegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_registry_request
 
-            return capo_bedrock_agentcore_control.types.create_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_registry_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateRegistry", redact_input=_redact_input),
         )
@@ -571,11 +571,11 @@ class AsyncRegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_registry_response
 
-            return capo_bedrock_agentcore_control.types.get_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetRegistry", redact_output=_redact_output),
         )
@@ -649,7 +649,7 @@ class AsyncRegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_request
 
-            return capo_bedrock_agentcore_control.types.update_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_request._redact_sensitive(
                 input_
             )
 
@@ -658,11 +658,11 @@ class AsyncRegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_response
 
-            return capo_bedrock_agentcore_control.types.update_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistry",
@@ -726,7 +726,7 @@ class AsyncRegistryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_bedrock_agentcore_control.types.delete_registry_request.DeleteRegistryRequest = {
@@ -794,11 +794,11 @@ class AsyncRegistryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_registries_response
 
-            return capo_bedrock_agentcore_control.types.list_registries_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_registries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRegistries", redact_output=_redact_output),
         )

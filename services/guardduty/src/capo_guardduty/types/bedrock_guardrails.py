@@ -11,12 +11,12 @@ BedrockGuardrails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BedrockGuardrails:
+def _deserialize_json(data: list) -> BedrockGuardrails:
     import capo_guardduty.types.bedrock_guardrail
 
     out: BedrockGuardrails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.bedrock_guardrail.deserialize_json(item))
+        out.append(capo_guardduty.types.bedrock_guardrail._deserialize_json(item))
     return out

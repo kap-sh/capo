@@ -23,7 +23,7 @@ class CreateGrokClassifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGrokClassifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGrokClassifierRequest) -> dict:
     out: dict = {}
     out["Classification"] = value["classification"]
     out["Name"] = value["name"]

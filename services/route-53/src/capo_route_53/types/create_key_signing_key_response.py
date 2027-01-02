@@ -22,13 +22,13 @@ class CreateKeySigningKeyResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateKeySigningKeyResponse:
+def _deserialize_xml(el: Element) -> CreateKeySigningKeyResponse:
     out: CreateKeySigningKeyResponse = {}  # type: ignore[typeddict-item]
     child_change_info = el.find("ChangeInfo")
     if child_change_info is not None:
         import capo_route_53.types.change_info
 
-        out["change_info"] = capo_route_53.types.change_info.deserialize_xml(
+        out["change_info"] = capo_route_53.types.change_info._deserialize_xml(
             child_change_info
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> CreateKeySigningKeyResponse:
     if child_key_signing_key is not None:
         import capo_route_53.types.key_signing_key
 
-        out["key_signing_key"] = capo_route_53.types.key_signing_key.deserialize_xml(
+        out["key_signing_key"] = capo_route_53.types.key_signing_key._deserialize_xml(
             child_key_signing_key
         )
     else:

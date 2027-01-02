@@ -21,14 +21,14 @@ class PathStatementRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PathStatementRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "packet_header_statement" in value:
         import capo_ec2.types.packet_header_statement_request
 
-        capo_ec2.types.packet_header_statement_request.serialize_ec2_query(
+        capo_ec2.types.packet_header_statement_request._serialize_ec2_query(
             value["packet_header_statement"],
             pairs,
             f"{key_prefix}PacketHeaderStatement",
@@ -36,6 +36,6 @@ def serialize_ec2_query(
     if "resource_statement" in value:
         import capo_ec2.types.resource_statement_request
 
-        capo_ec2.types.resource_statement_request.serialize_ec2_query(
+        capo_ec2.types.resource_statement_request._serialize_ec2_query(
             value["resource_statement"], pairs, f"{key_prefix}ResourceStatement"
         )

@@ -17,12 +17,12 @@ class ListOperationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOperationsOutput:
+def _deserialize_json(data: dict) -> ListOperationsOutput:
     out: ListOperationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Operations") is not None:
         import capo_ssm_sap.types.operation_list
 
-        out["operations"] = capo_ssm_sap.types.operation_list.deserialize_json(
+        out["operations"] = capo_ssm_sap.types.operation_list._deserialize_json(
             data["Operations"]
         )
     if data.get("NextToken") is not None:

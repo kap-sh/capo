@@ -17,12 +17,12 @@ class ListAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssociationsResult:
     out: ListAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_ssm.types.association_list
 
-        out["associations"] = capo_ssm.types.association_list.deserialize_aws_json_1_1(
+        out["associations"] = capo_ssm.types.association_list._deserialize_aws_json_1_1(
             data["Associations"]
         )
     if data.get("NextToken") is not None:

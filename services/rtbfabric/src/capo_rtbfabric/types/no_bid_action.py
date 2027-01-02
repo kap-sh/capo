@@ -9,14 +9,14 @@ class NoBidAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoBidAction) -> dict:
+def _serialize_json(value: NoBidAction) -> dict:
     out: dict = {}
     if "no_bid_reason_code" in value:
         out["noBidReasonCode"] = value["no_bid_reason_code"]
     return out
 
 
-def deserialize_json(data: dict) -> NoBidAction:
+def _deserialize_json(data: dict) -> NoBidAction:
     out: NoBidAction = {}  # type: ignore[typeddict-item]
     if data.get("noBidReasonCode") is not None:
         out["no_bid_reason_code"] = data["noBidReasonCode"]

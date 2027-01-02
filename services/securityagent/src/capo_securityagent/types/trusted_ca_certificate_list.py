@@ -11,16 +11,18 @@ TrustedCaCertificateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedCaCertificateList) -> list:
+def _serialize_json(value: TrustedCaCertificateList) -> list:
     import capo_securityagent.types.trusted_ca_certificate
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.trusted_ca_certificate.serialize_json(item))
+        out.append(
+            capo_securityagent.types.trusted_ca_certificate._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> TrustedCaCertificateList:
+def _deserialize_json(data: list) -> TrustedCaCertificateList:
     import capo_securityagent.types.trusted_ca_certificate
 
     out: TrustedCaCertificateList = []
@@ -28,10 +30,10 @@ def deserialize_json(data: list) -> TrustedCaCertificateList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.trusted_ca_certificate.deserialize_json(item)
+            capo_securityagent.types.trusted_ca_certificate._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: TrustedCaCertificateList) -> list[Any]:
+def _redact_sensitive(value: TrustedCaCertificateList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -14,7 +14,7 @@ class CreateUserAccessLoggingSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUserAccessLoggingSettingsResponse:
+def _deserialize_json(data: dict) -> CreateUserAccessLoggingSettingsResponse:
     out: CreateUserAccessLoggingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettingsArn") is not None:
         out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]

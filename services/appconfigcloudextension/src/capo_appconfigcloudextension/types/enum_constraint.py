@@ -14,13 +14,13 @@ class EnumConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnumConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> EnumConstraint:
     out: EnumConstraint = {}  # type: ignore[typeddict-item]
     if data.get("allowed") is not None:
         import capo_appconfigcloudextension.types.allowed_values
 
         out["allowed"] = (
-            capo_appconfigcloudextension.types.allowed_values.deserialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.allowed_values._deserialize_aws_json_1_1(
                 data["allowed"]
             )
         )

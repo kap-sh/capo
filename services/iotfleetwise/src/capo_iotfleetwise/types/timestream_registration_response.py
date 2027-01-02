@@ -34,7 +34,7 @@ class TimestreamRegistrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TimestreamRegistrationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> TimestreamRegistrationResponse:
     out: TimestreamRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("timestreamDatabaseName") is not None:
         out["timestream_database_name"] = data["timestreamDatabaseName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimestreamRegistrationResponse:
         import capo_iotfleetwise.types.registration_status
 
         out["registration_status"] = (
-            capo_iotfleetwise.types.registration_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.registration_status._deserialize_aws_json_1_0(
                 data["registrationStatus"]
             )
         )

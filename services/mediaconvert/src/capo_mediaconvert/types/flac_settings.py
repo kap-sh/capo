@@ -26,7 +26,7 @@ class FlacSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlacSettings) -> dict:
+def _serialize_json(value: FlacSettings) -> dict:
     out: dict = {}
     if "bit_depth" in value:
         out["bitDepth"] = value["bit_depth"]
@@ -37,7 +37,7 @@ def serialize_json(value: FlacSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlacSettings:
+def _deserialize_json(data: dict) -> FlacSettings:
     out: FlacSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitDepth") is not None:
         out["bit_depth"] = data["bitDepth"]

@@ -17,13 +17,13 @@ class ListVpcConnectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListVpcConnectorsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListVpcConnectorsResponse:
     out: ListVpcConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnectors") is not None:
         import capo_apprunner.types.vpc_connectors
 
         out["vpc_connectors"] = (
-            capo_apprunner.types.vpc_connectors.deserialize_aws_json_1_0(
+            capo_apprunner.types.vpc_connectors._deserialize_aws_json_1_0(
                 data["VpcConnectors"]
             )
         )

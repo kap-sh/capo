@@ -22,6 +22,6 @@ class ListExportTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportTasksInput) -> dict:
+def _serialize_json(value: ListExportTasksInput) -> dict:
     out: dict = {}
     return out

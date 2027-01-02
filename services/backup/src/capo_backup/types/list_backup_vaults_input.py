@@ -23,6 +23,6 @@ class ListBackupVaultsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupVaultsInput) -> dict:
+def _serialize_json(value: ListBackupVaultsInput) -> dict:
     out: dict = {}
     return out

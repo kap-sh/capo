@@ -9,12 +9,12 @@ ConfigList: TypeAlias = list["capo_groundstation.types.config_list_item.ConfigLi
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigList:
+def _deserialize_json(data: list) -> ConfigList:
     import capo_groundstation.types.config_list_item
 
     out: ConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_groundstation.types.config_list_item.deserialize_json(item))
+        out.append(capo_groundstation.types.config_list_item._deserialize_json(item))
     return out

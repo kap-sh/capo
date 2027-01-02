@@ -27,21 +27,21 @@ class PutMetricDataInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMetricDataInput) -> dict:
+def _serialize_aws_json_1_0(value: PutMetricDataInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
     if "metric_data" in value:
         import capo_cloudwatch.types.metric_data
 
-        out["MetricData"] = capo_cloudwatch.types.metric_data.serialize_aws_json_1_0(
+        out["MetricData"] = capo_cloudwatch.types.metric_data._serialize_aws_json_1_0(
             value["metric_data"]
         )
     if "entity_metric_data" in value:
         import capo_cloudwatch.types.entity_metric_data_list
 
         out["EntityMetricData"] = (
-            capo_cloudwatch.types.entity_metric_data_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.entity_metric_data_list._serialize_aws_json_1_0(
                 value["entity_metric_data"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: PutMetricDataInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutMetricDataInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,13 +60,13 @@ def serialize_query(
     if "metric_data" in value:
         import capo_cloudwatch.types.metric_data
 
-        capo_cloudwatch.types.metric_data.serialize_query(
+        capo_cloudwatch.types.metric_data._serialize_query(
             value["metric_data"], pairs, f"{key_prefix}MetricData"
         )
     if "entity_metric_data" in value:
         import capo_cloudwatch.types.entity_metric_data_list
 
-        capo_cloudwatch.types.entity_metric_data_list.serialize_query(
+        capo_cloudwatch.types.entity_metric_data_list._serialize_query(
             value["entity_metric_data"], pairs, f"{key_prefix}EntityMetricData"
         )
     if "strict_entity_validation" in value:
@@ -79,21 +79,21 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutMetricDataInput) -> dict:
+def _serialize_cbor(value: PutMetricDataInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
     if "metric_data" in value:
         import capo_cloudwatch.types.metric_data
 
-        out["MetricData"] = capo_cloudwatch.types.metric_data.serialize_cbor(
+        out["MetricData"] = capo_cloudwatch.types.metric_data._serialize_cbor(
             value["metric_data"]
         )
     if "entity_metric_data" in value:
         import capo_cloudwatch.types.entity_metric_data_list
 
         out["EntityMetricData"] = (
-            capo_cloudwatch.types.entity_metric_data_list.serialize_cbor(
+            capo_cloudwatch.types.entity_metric_data_list._serialize_cbor(
                 value["entity_metric_data"]
             )
         )

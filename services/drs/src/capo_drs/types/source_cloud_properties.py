@@ -25,7 +25,7 @@ class SourceCloudProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceCloudProperties:
+def _deserialize_json(data: dict) -> SourceCloudProperties:
     out: SourceCloudProperties = {}  # type: ignore[typeddict-item]
     if data.get("originAccountID") is not None:
         out["origin_account_id"] = data["originAccountID"]

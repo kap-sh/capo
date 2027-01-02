@@ -11,12 +11,12 @@ LatestChangeEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LatestChangeEvents:
+def _deserialize_json(data: list) -> LatestChangeEvents:
     import capo_application_signals.types.change_event
 
     out: LatestChangeEvents = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.change_event.deserialize_json(item))
+        out.append(capo_application_signals.types.change_event._deserialize_json(item))
     return out

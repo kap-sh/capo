@@ -23,7 +23,7 @@ class EdgeMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeMetric) -> dict:
+def _serialize_json(value: EdgeMetric) -> dict:
     out: dict = {}
     if "dimension" in value:
         out["Dimension"] = value["dimension"]
@@ -42,7 +42,7 @@ def serialize_json(value: EdgeMetric) -> dict:
     if "timestamp" in value:
         import capo_sagemaker_edge.types.timestamp
 
-        out["Timestamp"] = capo_sagemaker_edge.types.timestamp.serialize_json(
+        out["Timestamp"] = capo_sagemaker_edge.types.timestamp._serialize_json(
             value["timestamp"]
         )
     return out

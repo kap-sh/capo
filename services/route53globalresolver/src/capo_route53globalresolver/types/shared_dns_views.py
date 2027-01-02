@@ -11,7 +11,7 @@ SharedDNSViews: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SharedDNSViews:
+def _deserialize_json(data: list) -> SharedDNSViews:
     import capo_route53globalresolver.types.shared_dns_view_summary
 
     out: SharedDNSViews = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SharedDNSViews:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.shared_dns_view_summary.deserialize_json(
+            capo_route53globalresolver.types.shared_dns_view_summary._deserialize_json(
                 item
             )
         )

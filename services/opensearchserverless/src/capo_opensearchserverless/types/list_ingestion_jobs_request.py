@@ -18,7 +18,7 @@ class ListIngestionJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListIngestionJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListIngestionJobsRequest) -> dict:
     out: dict = {}
     out["collectionId"] = value["collection_id"]
     if "next_token" in value:

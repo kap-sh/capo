@@ -29,13 +29,13 @@ class ListCallerAccessGrantsEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListCallerAccessGrantsEntry:
+def _deserialize_xml(el: Element) -> ListCallerAccessGrantsEntry:
     out: ListCallerAccessGrantsEntry = {}  # type: ignore[typeddict-item]
     child_permission = el.find("Permission")
     if child_permission is not None:
         import capo_s3_control.types.permission
 
-        out["permission"] = capo_s3_control.types.permission.deserialize_xml(
+        out["permission"] = capo_s3_control.types.permission._deserialize_xml(
             child_permission
         )
     child_grant_scope = el.find("GrantScope")

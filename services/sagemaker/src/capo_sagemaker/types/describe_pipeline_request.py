@@ -26,7 +26,7 @@ class DescribePipelineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePipelineRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePipelineRequest) -> dict:
     out: dict = {}
     if "pipeline_name" in value:
         out["PipelineName"] = value["pipeline_name"]

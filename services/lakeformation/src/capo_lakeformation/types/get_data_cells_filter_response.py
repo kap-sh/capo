@@ -16,13 +16,13 @@ class GetDataCellsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataCellsFilterResponse:
+def _deserialize_json(data: dict) -> GetDataCellsFilterResponse:
     out: GetDataCellsFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataCellsFilter") is not None:
         import capo_lakeformation.types.data_cells_filter
 
         out["data_cells_filter"] = (
-            capo_lakeformation.types.data_cells_filter.deserialize_json(
+            capo_lakeformation.types.data_cells_filter._deserialize_json(
                 data["DataCellsFilter"]
             )
         )

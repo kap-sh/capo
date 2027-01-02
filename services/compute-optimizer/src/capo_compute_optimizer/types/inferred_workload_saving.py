@@ -21,13 +21,13 @@ class InferredWorkloadSaving(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
+def _deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
     out: InferredWorkloadSaving = {}  # type: ignore[typeddict-item]
     if data.get("inferredWorkloadTypes") is not None:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_aws_json_1_0(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
         import capo_compute_optimizer.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer.types.estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InferredWorkloadSaving:
+def _deserialize_cbor(data: dict) -> InferredWorkloadSaving:
     out: InferredWorkloadSaving = {}  # type: ignore[typeddict-item]
     if data.get("inferredWorkloadTypes") is not None:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_cbor(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> InferredWorkloadSaving:
         import capo_compute_optimizer.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer.types.estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer.types.estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )

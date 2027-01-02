@@ -11,18 +11,18 @@ Certificates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificates) -> list:
+def _serialize_json(value: Certificates) -> list:
     import capo_bedrock_agentcore_control.types.certificate
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.certificate.serialize_json(item)
+            capo_bedrock_agentcore_control.types.certificate._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> Certificates:
+def _deserialize_json(data: list) -> Certificates:
     import capo_bedrock_agentcore_control.types.certificate
 
     out: Certificates = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> Certificates:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.certificate.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.certificate._deserialize_json(item)
         )
     return out

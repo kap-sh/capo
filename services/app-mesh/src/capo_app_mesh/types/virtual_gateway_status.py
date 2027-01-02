@@ -14,7 +14,7 @@ class VirtualGatewayStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VirtualGatewayStatus:
+def _deserialize_json(data: dict) -> VirtualGatewayStatus:
     out: VirtualGatewayStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

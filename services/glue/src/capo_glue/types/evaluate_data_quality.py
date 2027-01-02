@@ -33,24 +33,24 @@ class EvaluateDataQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluateDataQuality) -> dict:
+def _serialize_aws_json_1_1(value: EvaluateDataQuality) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["Ruleset"] = value["ruleset"]
     if "output" in value:
         import capo_glue.types.dq_transform_output
 
-        out["Output"] = capo_glue.types.dq_transform_output.serialize_aws_json_1_1(
+        out["Output"] = capo_glue.types.dq_transform_output._serialize_aws_json_1_1(
             value["output"]
         )
     if "publishing_options" in value:
         import capo_glue.types.dq_results_publishing_options
 
         out["PublishingOptions"] = (
-            capo_glue.types.dq_results_publishing_options.serialize_aws_json_1_1(
+            capo_glue.types.dq_results_publishing_options._serialize_aws_json_1_1(
                 value["publishing_options"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: EvaluateDataQuality) -> dict:
         import capo_glue.types.dq_stop_job_on_failure_options
 
         out["StopJobOnFailureOptions"] = (
-            capo_glue.types.dq_stop_job_on_failure_options.serialize_aws_json_1_1(
+            capo_glue.types.dq_stop_job_on_failure_options._serialize_aws_json_1_1(
                 value["stop_job_on_failure_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluateDataQuality:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluateDataQuality:
     out: EvaluateDataQuality = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluateDataQuality:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluateDataQuality:
     if data.get("Output") is not None:
         import capo_glue.types.dq_transform_output
 
-        out["output"] = capo_glue.types.dq_transform_output.deserialize_aws_json_1_1(
+        out["output"] = capo_glue.types.dq_transform_output._deserialize_aws_json_1_1(
             data["Output"]
         )
     if data.get("PublishingOptions") is not None:
         import capo_glue.types.dq_results_publishing_options
 
         out["publishing_options"] = (
-            capo_glue.types.dq_results_publishing_options.deserialize_aws_json_1_1(
+            capo_glue.types.dq_results_publishing_options._deserialize_aws_json_1_1(
                 data["PublishingOptions"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluateDataQuality:
         import capo_glue.types.dq_stop_job_on_failure_options
 
         out["stop_job_on_failure_options"] = (
-            capo_glue.types.dq_stop_job_on_failure_options.deserialize_aws_json_1_1(
+            capo_glue.types.dq_stop_job_on_failure_options._deserialize_aws_json_1_1(
                 data["StopJobOnFailureOptions"]
             )
         )

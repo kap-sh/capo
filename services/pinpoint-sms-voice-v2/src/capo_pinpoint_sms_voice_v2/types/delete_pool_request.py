@@ -14,7 +14,7 @@ class DeletePoolRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeletePoolRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeletePoolRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     return out

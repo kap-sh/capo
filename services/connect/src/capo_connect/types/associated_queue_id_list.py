@@ -9,5 +9,5 @@ AssociatedQueueIdList: TypeAlias = list["capo_connect.types.queue_id.QueueId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedQueueIdList:
+def _deserialize_json(data: list) -> AssociatedQueueIdList:
     return [item for item in data if item is not None]

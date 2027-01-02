@@ -19,7 +19,7 @@ class WhatsAppBusinessAccountEventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppBusinessAccountEventDestination) -> dict:
+def _serialize_json(value: WhatsAppBusinessAccountEventDestination) -> dict:
     out: dict = {}
     out["eventDestinationArn"] = value["event_destination_arn"]
     if "role_arn" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: WhatsAppBusinessAccountEventDestination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppBusinessAccountEventDestination:
+def _deserialize_json(data: dict) -> WhatsAppBusinessAccountEventDestination:
     out: WhatsAppBusinessAccountEventDestination = {}  # type: ignore[typeddict-item]
     if data.get("eventDestinationArn") is not None:
         out["event_destination_arn"] = data["eventDestinationArn"]

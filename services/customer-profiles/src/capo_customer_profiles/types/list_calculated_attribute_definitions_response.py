@@ -19,13 +19,13 @@ class ListCalculatedAttributeDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionsResponse:
+def _deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionsResponse:
     out: ListCalculatedAttributeDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.calculated_attribute_definitions_list
 
         out["items"] = (
-            capo_customer_profiles.types.calculated_attribute_definitions_list.deserialize_json(
+            capo_customer_profiles.types.calculated_attribute_definitions_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListCalculatedAttributeDefinitionsResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListCalculatedAttributeDefinitionsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -17,14 +17,14 @@ class DataProductListingItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProductListingItemAdditionalAttributes:
+def _deserialize_json(data: dict) -> DataProductListingItemAdditionalAttributes:
     out: DataProductListingItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("forms") is not None:
         out["forms"] = data["forms"]
     if data.get("matchRationale") is not None:
         import capo_datazone.types.match_rationale
 
-        out["match_rationale"] = capo_datazone.types.match_rationale.deserialize_json(
+        out["match_rationale"] = capo_datazone.types.match_rationale._deserialize_json(
             data["matchRationale"]
         )
     return out

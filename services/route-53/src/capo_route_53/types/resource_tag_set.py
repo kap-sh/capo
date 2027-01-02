@@ -22,13 +22,13 @@ class ResourceTagSet(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ResourceTagSet:
+def _deserialize_xml(el: Element) -> ResourceTagSet:
     out: ResourceTagSet = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
     if child_resource_type is not None:
         import capo_route_53.types.tag_resource_type
 
-        out["resource_type"] = capo_route_53.types.tag_resource_type.deserialize_xml(
+        out["resource_type"] = capo_route_53.types.tag_resource_type._deserialize_xml(
             child_resource_type
         )
     child_resource_id = el.find("ResourceId")
@@ -38,5 +38,5 @@ def deserialize_xml(el: Element) -> ResourceTagSet:
     if child_tags is not None:
         import capo_route_53.types.tag_list
 
-        out["tags"] = capo_route_53.types.tag_list.deserialize_xml(child_tags)
+        out["tags"] = capo_route_53.types.tag_list._deserialize_xml(child_tags)
     return out

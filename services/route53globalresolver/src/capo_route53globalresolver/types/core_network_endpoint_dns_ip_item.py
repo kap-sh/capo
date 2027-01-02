@@ -33,7 +33,7 @@ class CoreNetworkEndpointDnsIpItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpItem:
+def _deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpItem:
     out: CoreNetworkEndpointDnsIpItem = {}  # type: ignore[typeddict-item]
     if data.get("ipv4Address") is not None:
         out["ipv4_address"] = data["ipv4Address"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpItem:
         import capo_route53globalresolver.types.region_scope_type
 
         out["region_scope"] = (
-            capo_route53globalresolver.types.region_scope_type.deserialize_json(
+            capo_route53globalresolver.types.region_scope_type._deserialize_json(
                 data["regionScope"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpItem:
     if data.get("regions") is not None:
         import capo_route53globalresolver.types.regions
 
-        out["regions"] = capo_route53globalresolver.types.regions.deserialize_json(
+        out["regions"] = capo_route53globalresolver.types.regions._deserialize_json(
             data["regions"]
         )
     return out

@@ -19,13 +19,13 @@ class ListScenesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScenesResponse:
+def _deserialize_json(data: dict) -> ListScenesResponse:
     out: ListScenesResponse = {}  # type: ignore[typeddict-item]
     if data.get("sceneSummaries") is not None:
         import capo_iottwinmaker.types.scene_summaries
 
         out["scene_summaries"] = (
-            capo_iottwinmaker.types.scene_summaries.deserialize_json(
+            capo_iottwinmaker.types.scene_summaries._deserialize_json(
                 data["sceneSummaries"]
             )
         )

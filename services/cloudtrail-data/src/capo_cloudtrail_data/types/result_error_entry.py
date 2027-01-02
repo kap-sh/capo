@@ -20,7 +20,7 @@ class ResultErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultErrorEntry:
+def _deserialize_json(data: dict) -> ResultErrorEntry:
     out: ResultErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

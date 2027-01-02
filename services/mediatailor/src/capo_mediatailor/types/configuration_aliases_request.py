@@ -13,10 +13,10 @@ ConfigurationAliasesRequest: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ConfigurationAliasesRequest) -> dict:
+def _serialize_json(input_to_serialize: ConfigurationAliasesRequest) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_mediatailor.types.__map_of__string
 
-        out[key] = capo_mediatailor.types.__map_of__string.serialize_json(value)
+        out[key] = capo_mediatailor.types.__map_of__string._serialize_json(value)
     return out

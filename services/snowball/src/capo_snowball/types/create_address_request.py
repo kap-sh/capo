@@ -14,20 +14,20 @@ class CreateAddressRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAddressRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAddressRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.address
 
-    out["Address"] = capo_snowball.types.address.serialize_aws_json_1_1(
+    out["Address"] = capo_snowball.types.address._serialize_aws_json_1_1(
         value["address"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAddressRequest) -> dict:
+def _serialize_cbor(value: CreateAddressRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.address
 
-    out["Address"] = capo_snowball.types.address.serialize_cbor(value["address"])
+    out["Address"] = capo_snowball.types.address._serialize_cbor(value["address"])
     return out

@@ -16,7 +16,7 @@ class FunctionRunAsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionRunAsConfig) -> dict:
+def _serialize_json(value: FunctionRunAsConfig) -> dict:
     out: dict = {}
     if "gid" in value:
         out["Gid"] = value["gid"]
@@ -25,7 +25,7 @@ def serialize_json(value: FunctionRunAsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionRunAsConfig:
+def _deserialize_json(data: dict) -> FunctionRunAsConfig:
     out: FunctionRunAsConfig = {}  # type: ignore[typeddict-item]
     if data.get("Gid") is not None:
         out["gid"] = data["Gid"]

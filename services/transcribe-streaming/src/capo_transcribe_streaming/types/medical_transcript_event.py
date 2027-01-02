@@ -19,23 +19,23 @@ class MedicalTranscriptEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalTranscriptEvent:
+def _deserialize_json(data: dict) -> MedicalTranscriptEvent:
     out: MedicalTranscriptEvent = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:
         import capo_transcribe_streaming.types.medical_transcript
 
         out["transcript"] = (
-            capo_transcribe_streaming.types.medical_transcript.deserialize_json(
+            capo_transcribe_streaming.types.medical_transcript._deserialize_json(
                 data["Transcript"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> MedicalTranscriptEvent:
+def _deserialize_event_json(message: Message) -> MedicalTranscriptEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: MedicalTranscriptEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

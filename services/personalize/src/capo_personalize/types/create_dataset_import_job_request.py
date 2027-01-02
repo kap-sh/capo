@@ -34,13 +34,13 @@ class CreateDatasetImportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["datasetArn"] = value["dataset_arn"]
     import capo_personalize.types.data_source
 
-    out["dataSource"] = capo_personalize.types.data_source.serialize_aws_json_1_1(
+    out["dataSource"] = capo_personalize.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     if "role_arn" in value:
@@ -48,11 +48,11 @@ def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     if "import_mode" in value:
         import capo_personalize.types.import_mode
 
-        out["importMode"] = capo_personalize.types.import_mode.serialize_aws_json_1_1(
+        out["importMode"] = capo_personalize.types.import_mode._serialize_aws_json_1_1(
             value["import_mode"]
         )
     if "publish_attribution_metrics_to_s3" in value:
@@ -62,10 +62,10 @@ def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDatasetImportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetImportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

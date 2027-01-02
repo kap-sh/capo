@@ -17,16 +17,16 @@ class GetAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAssignmentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAssignmentResponse:
     out: GetAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Assignment") is not None:
         import capo_mturk.types.assignment
 
-        out["assignment"] = capo_mturk.types.assignment.deserialize_aws_json_1_1(
+        out["assignment"] = capo_mturk.types.assignment._deserialize_aws_json_1_1(
             data["Assignment"]
         )
     if data.get("HIT") is not None:
         import capo_mturk.types.hit
 
-        out["hit"] = capo_mturk.types.hit.deserialize_aws_json_1_1(data["HIT"])
+        out["hit"] = capo_mturk.types.hit._deserialize_aws_json_1_1(data["HIT"])
     return out

@@ -51,7 +51,7 @@ class AwsCloudTrailTrailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudTrailTrailDetails) -> dict:
+def _serialize_json(value: AwsCloudTrailTrailDetails) -> dict:
     out: dict = {}
     if "cloud_watch_logs_log_group_arn" in value:
         out["CloudWatchLogsLogGroupArn"] = value["cloud_watch_logs_log_group_arn"]
@@ -86,7 +86,7 @@ def serialize_json(value: AwsCloudTrailTrailDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudTrailTrailDetails:
+def _deserialize_json(data: dict) -> AwsCloudTrailTrailDetails:
     out: AwsCloudTrailTrailDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsLogGroupArn") is not None:
         out["cloud_watch_logs_log_group_arn"] = data["CloudWatchLogsLogGroupArn"]

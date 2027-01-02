@@ -23,7 +23,7 @@ class StorageLensCostAndUsageReportsSelectionCriteria(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensCostAndUsageReportsSelectionCriteria, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -33,7 +33,7 @@ def serialize_xml(
         SubElement(el, "MaxDepth").text = str(value["max_depth"])
 
 
-def deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsSelectionCriteria:
+def _deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsSelectionCriteria:
     out: StorageLensCostAndUsageReportsSelectionCriteria = {}  # type: ignore[typeddict-item]
     child_min_depth = el.find("MinDepth")
     if child_min_depth is not None:

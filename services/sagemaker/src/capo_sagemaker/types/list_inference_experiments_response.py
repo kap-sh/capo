@@ -19,13 +19,13 @@ class ListInferenceExperimentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInferenceExperimentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListInferenceExperimentsResponse:
     out: ListInferenceExperimentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferenceExperiments") is not None:
         import capo_sagemaker.types.inference_experiment_list
 
         out["inference_experiments"] = (
-            capo_sagemaker.types.inference_experiment_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_list._deserialize_aws_json_1_1(
                 data["InferenceExperiments"]
             )
         )

@@ -19,39 +19,39 @@ class Page(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Page) -> dict:
+def _serialize_json(value: Page) -> dict:
     out: dict = {}
     if "page_number" in value:
         out["PageNumber"] = value["page_number"]
     if "line_range" in value:
         import capo_securityhub.types.range
 
-        out["LineRange"] = capo_securityhub.types.range.serialize_json(
+        out["LineRange"] = capo_securityhub.types.range._serialize_json(
             value["line_range"]
         )
     if "offset_range" in value:
         import capo_securityhub.types.range
 
-        out["OffsetRange"] = capo_securityhub.types.range.serialize_json(
+        out["OffsetRange"] = capo_securityhub.types.range._serialize_json(
             value["offset_range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Page:
+def _deserialize_json(data: dict) -> Page:
     out: Page = {}  # type: ignore[typeddict-item]
     if data.get("PageNumber") is not None:
         out["page_number"] = data["PageNumber"]
     if data.get("LineRange") is not None:
         import capo_securityhub.types.range
 
-        out["line_range"] = capo_securityhub.types.range.deserialize_json(
+        out["line_range"] = capo_securityhub.types.range._deserialize_json(
             data["LineRange"]
         )
     if data.get("OffsetRange") is not None:
         import capo_securityhub.types.range
 
-        out["offset_range"] = capo_securityhub.types.range.deserialize_json(
+        out["offset_range"] = capo_securityhub.types.range._deserialize_json(
             data["OffsetRange"]
         )
     return out

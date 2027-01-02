@@ -14,13 +14,13 @@ class PrivateNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrivateNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: PrivateNetworkConfiguration) -> dict:
     out: dict = {}
     out["VpcEndpointId"] = value["vpc_endpoint_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PrivateNetworkConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> PrivateNetworkConfiguration:
     out: PrivateNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> PrivateNetworkConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrivateNetworkConfiguration) -> dict:
+def _serialize_cbor(value: PrivateNetworkConfiguration) -> dict:
     out: dict = {}
     out["VpcEndpointId"] = value["vpc_endpoint_id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> PrivateNetworkConfiguration:
+def _deserialize_cbor(data: dict) -> PrivateNetworkConfiguration:
     out: PrivateNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]

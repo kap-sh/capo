@@ -19,13 +19,13 @@ class ListTopicsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTopicsResponse:
+def _deserialize_query(el: Element) -> ListTopicsResponse:
     out: ListTopicsResponse = {}  # type: ignore[typeddict-item]
     child_topics = el.find("Topics")
     if child_topics is not None:
         import capo_sns.types.topics_list
 
-        out["topics"] = capo_sns.types.topics_list.deserialize_query(child_topics)
+        out["topics"] = capo_sns.types.topics_list._deserialize_query(child_topics)
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
         out["next_token"] = str(child_next_token.text or "")

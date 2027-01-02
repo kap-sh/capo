@@ -6,9 +6,9 @@ TrainedModelExportsMaxSizeUnitType: TypeAlias = Literal["GB",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelExportsMaxSizeUnitType) -> str:
+def _serialize_json(value: TrainedModelExportsMaxSizeUnitType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrainedModelExportsMaxSizeUnitType:
+def _deserialize_json(data: str) -> TrainedModelExportsMaxSizeUnitType:
     return cast(TrainedModelExportsMaxSizeUnitType, data)

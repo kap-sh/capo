@@ -40,7 +40,7 @@ class PortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PortMapping:
+def _deserialize_aws_json_1_1(data: dict) -> PortMapping:
     out: PortMapping = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorPort") is not None:
         out["accelerator_port"] = data["AcceleratorPort"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMapping:
         import capo_global_accelerator.types.socket_address
 
         out["destination_socket_address"] = (
-            capo_global_accelerator.types.socket_address.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.socket_address._deserialize_aws_json_1_1(
                 data["DestinationSocketAddress"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMapping:
         import capo_global_accelerator.types.custom_routing_protocols
 
         out["protocols"] = (
-            capo_global_accelerator.types.custom_routing_protocols.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_protocols._deserialize_aws_json_1_1(
                 data["Protocols"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortMapping:
         import capo_global_accelerator.types.custom_routing_destination_traffic_state
 
         out["destination_traffic_state"] = (
-            capo_global_accelerator.types.custom_routing_destination_traffic_state.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_destination_traffic_state._deserialize_aws_json_1_1(
                 data["DestinationTrafficState"]
             )
         )

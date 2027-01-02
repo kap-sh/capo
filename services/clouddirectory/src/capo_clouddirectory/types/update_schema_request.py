@@ -17,7 +17,7 @@ class UpdateSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchemaRequest) -> dict:
+def _serialize_json(value: UpdateSchemaRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

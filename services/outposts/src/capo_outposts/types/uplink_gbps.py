@@ -11,9 +11,9 @@ UplinkGbps: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UplinkGbps) -> str:
+def _serialize_json(value: UplinkGbps) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UplinkGbps:
+def _deserialize_json(data: str) -> UplinkGbps:
     return cast(UplinkGbps, data)

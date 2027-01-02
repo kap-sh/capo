@@ -31,7 +31,7 @@ class DescribeHarvestJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeHarvestJobResponse:
+def _deserialize_json(data: dict) -> DescribeHarvestJobResponse:
     out: DescribeHarvestJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -48,13 +48,15 @@ def deserialize_json(data: dict) -> DescribeHarvestJobResponse:
     if data.get("s3Destination") is not None:
         import capo_mediapackage.types.s3_destination
 
-        out["s3_destination"] = capo_mediapackage.types.s3_destination.deserialize_json(
-            data["s3Destination"]
+        out["s3_destination"] = (
+            capo_mediapackage.types.s3_destination._deserialize_json(
+                data["s3Destination"]
+            )
         )
     if data.get("startTime") is not None:
         out["start_time"] = data["startTime"]
     if data.get("status") is not None:
         import capo_mediapackage.types.status
 
-        out["status"] = capo_mediapackage.types.status.deserialize_json(data["status"])
+        out["status"] = capo_mediapackage.types.status._deserialize_json(data["status"])
     return out

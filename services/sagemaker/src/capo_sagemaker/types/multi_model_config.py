@@ -16,26 +16,26 @@ class MultiModelConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MultiModelConfig) -> dict:
+def _serialize_aws_json_1_1(value: MultiModelConfig) -> dict:
     out: dict = {}
     if "model_cache_setting" in value:
         import capo_sagemaker.types.model_cache_setting
 
         out["ModelCacheSetting"] = (
-            capo_sagemaker.types.model_cache_setting.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_cache_setting._serialize_aws_json_1_1(
                 value["model_cache_setting"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MultiModelConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MultiModelConfig:
     out: MultiModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelCacheSetting") is not None:
         import capo_sagemaker.types.model_cache_setting
 
         out["model_cache_setting"] = (
-            capo_sagemaker.types.model_cache_setting.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_cache_setting._deserialize_aws_json_1_1(
                 data["ModelCacheSetting"]
             )
         )

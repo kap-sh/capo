@@ -26,7 +26,7 @@ class TransitGatewayRegistration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransitGatewayRegistration:
+def _deserialize_json(data: dict) -> TransitGatewayRegistration:
     out: TransitGatewayRegistration = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> TransitGatewayRegistration:
         import capo_networkmanager.types.transit_gateway_registration_state_reason
 
         out["state"] = (
-            capo_networkmanager.types.transit_gateway_registration_state_reason.deserialize_json(
+            capo_networkmanager.types.transit_gateway_registration_state_reason._deserialize_json(
                 data["State"]
             )
         )

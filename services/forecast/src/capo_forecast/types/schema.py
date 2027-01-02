@@ -14,26 +14,26 @@ class Schema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Schema) -> dict:
+def _serialize_aws_json_1_1(value: Schema) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_forecast.types.schema_attributes
 
         out["Attributes"] = (
-            capo_forecast.types.schema_attributes.serialize_aws_json_1_1(
+            capo_forecast.types.schema_attributes._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Schema:
+def _deserialize_aws_json_1_1(data: dict) -> Schema:
     out: Schema = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_forecast.types.schema_attributes
 
         out["attributes"] = (
-            capo_forecast.types.schema_attributes.deserialize_aws_json_1_1(
+            capo_forecast.types.schema_attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )

@@ -44,13 +44,13 @@ class ListAgreementInvoiceLineItemsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     import capo_marketplace_agreement.types.line_item_group_by
 
     out["groupBy"] = (
-        capo_marketplace_agreement.types.line_item_group_by.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.line_item_group_by._serialize_aws_json_1_0(
             value["group_by"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.invoice_type
 
         out["invoiceType"] = (
-            capo_marketplace_agreement.types.invoice_type.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoice_type._serialize_aws_json_1_0(
                 value["invoice_type"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.invoice_billing_period
 
         out["invoiceBillingPeriod"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.invoice_billing_period._serialize_aws_json_1_0(
                 value["invoice_billing_period"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["beforeIssuedTime"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._serialize_aws_json_1_0(
                 value["before_issued_time"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["afterIssuedTime"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._serialize_aws_json_1_0(
                 value["after_issued_time"]
             )
         )
@@ -96,13 +96,15 @@ def serialize_aws_json_1_0(value: ListAgreementInvoiceLineItemsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
+def _serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     import capo_marketplace_agreement.types.line_item_group_by
 
-    out["groupBy"] = capo_marketplace_agreement.types.line_item_group_by.serialize_cbor(
-        value["group_by"]
+    out["groupBy"] = (
+        capo_marketplace_agreement.types.line_item_group_by._serialize_cbor(
+            value["group_by"]
+        )
     )
     if "invoice_id" in value:
         out["invoiceId"] = value["invoice_id"]
@@ -110,7 +112,7 @@ def serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.invoice_type
 
         out["invoiceType"] = (
-            capo_marketplace_agreement.types.invoice_type.serialize_cbor(
+            capo_marketplace_agreement.types.invoice_type._serialize_cbor(
                 value["invoice_type"]
             )
         )
@@ -118,7 +120,7 @@ def serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.invoice_billing_period
 
         out["invoiceBillingPeriod"] = (
-            capo_marketplace_agreement.types.invoice_billing_period.serialize_cbor(
+            capo_marketplace_agreement.types.invoice_billing_period._serialize_cbor(
                 value["invoice_billing_period"]
             )
         )
@@ -126,7 +128,7 @@ def serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["beforeIssuedTime"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_cbor(
+            capo_marketplace_agreement.types.timestamp._serialize_cbor(
                 value["before_issued_time"]
             )
         )
@@ -134,7 +136,7 @@ def serialize_cbor(value: ListAgreementInvoiceLineItemsInput) -> dict:
         import capo_marketplace_agreement.types.timestamp
 
         out["afterIssuedTime"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_cbor(
+            capo_marketplace_agreement.types.timestamp._serialize_cbor(
                 value["after_issued_time"]
             )
         )

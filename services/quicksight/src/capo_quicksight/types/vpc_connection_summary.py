@@ -55,7 +55,7 @@ class VPCConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VPCConnectionSummary:
+def _deserialize_json(data: dict) -> VPCConnectionSummary:
     out: VPCConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("VPCConnectionId") is not None:
         out["vpc_connection_id"] = data["VPCConnectionId"]
@@ -69,21 +69,21 @@ def deserialize_json(data: dict) -> VPCConnectionSummary:
         import capo_quicksight.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_quicksight.types.security_group_id_list.deserialize_json(
+            capo_quicksight.types.security_group_id_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
     if data.get("DnsResolvers") is not None:
         import capo_quicksight.types.string_list
 
-        out["dns_resolvers"] = capo_quicksight.types.string_list.deserialize_json(
+        out["dns_resolvers"] = capo_quicksight.types.string_list._deserialize_json(
             data["DnsResolvers"]
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.vpc_connection_resource_status
 
         out["status"] = (
-            capo_quicksight.types.vpc_connection_resource_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_resource_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> VPCConnectionSummary:
         import capo_quicksight.types.vpc_connection_availability_status
 
         out["availability_status"] = (
-            capo_quicksight.types.vpc_connection_availability_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_availability_status._deserialize_json(
                 data["AvailabilityStatus"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> VPCConnectionSummary:
         import capo_quicksight.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_quicksight.types.network_interface_list.deserialize_json(
+            capo_quicksight.types.network_interface_list._deserialize_json(
                 data["NetworkInterfaces"]
             )
         )
@@ -108,13 +108,13 @@ def deserialize_json(data: dict) -> VPCConnectionSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     return out

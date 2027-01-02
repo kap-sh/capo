@@ -32,7 +32,7 @@ RuleThreshold: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleThreshold) -> dict:
+def _serialize_cbor(value: RuleThreshold) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleThreshold: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_cbor(value: RuleThreshold) -> dict:
         import capo_cloudwatchomni.types.pass_label_list
 
         return {
-            "passLabels": capo_cloudwatchomni.types.pass_label_list.serialize_cbor(
+            "passLabels": capo_cloudwatchomni.types.pass_label_list._serialize_cbor(
                 value["passLabels"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: RuleThreshold) -> dict:
         raise SerializationError("RuleThreshold: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RuleThreshold:
+def _deserialize_cbor(data: dict) -> RuleThreshold:
     if data.get("minScore") is not None:
         return {"minScore": float(data["minScore"])}
     elif data.get("maxScore") is not None:
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> RuleThreshold:
         import capo_cloudwatchomni.types.pass_label_list
 
         return {
-            "passLabels": capo_cloudwatchomni.types.pass_label_list.deserialize_cbor(
+            "passLabels": capo_cloudwatchomni.types.pass_label_list._deserialize_cbor(
                 data["passLabels"]
             )
         }
@@ -75,12 +75,12 @@ def deserialize_cbor(data: dict) -> RuleThreshold:
         raise DeserializationError("RuleThreshold: no recognized variant key")
 
 
-def redact_sensitive(value: RuleThreshold) -> dict[str, Any]:
+def _redact_sensitive(value: RuleThreshold) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "passLabels" in value:
         import capo_cloudwatchomni.types.pass_label_list
 
-        out["passLabels"] = capo_cloudwatchomni.types.pass_label_list.redact_sensitive(
+        out["passLabels"] = capo_cloudwatchomni.types.pass_label_list._redact_sensitive(
             value["passLabels"]
         )
     return out

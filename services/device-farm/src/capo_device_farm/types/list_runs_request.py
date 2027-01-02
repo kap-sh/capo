@@ -17,7 +17,7 @@ class ListRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRunsRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "next_token" in value:

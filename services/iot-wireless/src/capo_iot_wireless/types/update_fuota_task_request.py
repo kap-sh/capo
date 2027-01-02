@@ -43,7 +43,7 @@ class UpdateFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFuotaTaskRequest) -> dict:
+def _serialize_json(value: UpdateFuotaTaskRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateFuotaTaskRequest) -> dict:
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_fuota_task
 
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_fuota_task.serialize_json(
+        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_fuota_task._serialize_json(
             value["lo_ra_wan"]
         )
     if "firmware_update_image" in value:

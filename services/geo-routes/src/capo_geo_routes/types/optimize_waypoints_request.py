@@ -79,13 +79,13 @@ class OptimizeWaypointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptimizeWaypointsRequest) -> dict:
+def _serialize_json(value: OptimizeWaypointsRequest) -> dict:
     out: dict = {}
     if "avoid" in value:
         import capo_geo_routes.types.waypoint_optimization_avoidance_options
 
         out["Avoid"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_avoidance_options._serialize_json(
                 value["avoid"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_clustering_options
 
         out["Clustering"] = (
-            capo_geo_routes.types.waypoint_optimization_clustering_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_clustering_options._serialize_json(
                 value["clustering"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
     if "destination" in value:
         import capo_geo_routes.types.position
 
-        out["Destination"] = capo_geo_routes.types.position.serialize_json(
+        out["Destination"] = capo_geo_routes.types.position._serialize_json(
             value["destination"]
         )
     if "destination_options" in value:
         import capo_geo_routes.types.waypoint_optimization_destination_options
 
         out["DestinationOptions"] = (
-            capo_geo_routes.types.waypoint_optimization_destination_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_destination_options._serialize_json(
                 value["destination_options"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_driver_options
 
         out["Driver"] = (
-            capo_geo_routes.types.waypoint_optimization_driver_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_driver_options._serialize_json(
                 value["driver"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_exclusion_options
 
         out["Exclude"] = (
-            capo_geo_routes.types.waypoint_optimization_exclusion_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_exclusion_options._serialize_json(
                 value["exclude"]
             )
         )
@@ -133,18 +133,18 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_sequencing_objective
 
         out["OptimizeSequencingFor"] = (
-            capo_geo_routes.types.waypoint_optimization_sequencing_objective.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_sequencing_objective._serialize_json(
                 value["optimize_sequencing_for"]
             )
         )
     import capo_geo_routes.types.position
 
-    out["Origin"] = capo_geo_routes.types.position.serialize_json(value["origin"])
+    out["Origin"] = capo_geo_routes.types.position._serialize_json(value["origin"])
     if "origin_options" in value:
         import capo_geo_routes.types.waypoint_optimization_origin_options
 
         out["OriginOptions"] = (
-            capo_geo_routes.types.waypoint_optimization_origin_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_origin_options._serialize_json(
                 value["origin_options"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_traffic_options
 
         out["Traffic"] = (
-            capo_geo_routes.types.waypoint_optimization_traffic_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_traffic_options._serialize_json(
                 value["traffic"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_travel_mode
 
         out["TravelMode"] = (
-            capo_geo_routes.types.waypoint_optimization_travel_mode.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_travel_mode._serialize_json(
                 value["travel_mode"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_travel_mode_options
 
         out["TravelModeOptions"] = (
-            capo_geo_routes.types.waypoint_optimization_travel_mode_options.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_travel_mode_options._serialize_json(
                 value["travel_mode_options"]
             )
         )
@@ -176,20 +176,20 @@ def serialize_json(value: OptimizeWaypointsRequest) -> dict:
         import capo_geo_routes.types.waypoint_optimization_waypoint_list
 
         out["Waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_waypoint_list.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_waypoint_list._serialize_json(
                 value["waypoints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid" in value:
         import capo_geo_routes.types.waypoint_optimization_avoidance_options
 
         out["avoid"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_avoidance_options._redact_sensitive(
                 value["avoid"]
             )
         )
@@ -197,7 +197,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_clustering_options
 
         out["clustering"] = (
-            capo_geo_routes.types.waypoint_optimization_clustering_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_clustering_options._redact_sensitive(
                 value["clustering"]
             )
         )
@@ -209,7 +209,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_destination_options
 
         out["destination_options"] = (
-            capo_geo_routes.types.waypoint_optimization_destination_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_destination_options._redact_sensitive(
                 value["destination_options"]
             )
         )
@@ -217,7 +217,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_driver_options
 
         out["driver"] = (
-            capo_geo_routes.types.waypoint_optimization_driver_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_driver_options._redact_sensitive(
                 value["driver"]
             )
         )
@@ -225,7 +225,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_exclusion_options
 
         out["exclude"] = (
-            capo_geo_routes.types.waypoint_optimization_exclusion_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_exclusion_options._redact_sensitive(
                 value["exclude"]
             )
         )
@@ -237,7 +237,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_travel_mode_options
 
         out["travel_mode_options"] = (
-            capo_geo_routes.types.waypoint_optimization_travel_mode_options.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_travel_mode_options._redact_sensitive(
                 value["travel_mode_options"]
             )
         )
@@ -245,7 +245,7 @@ def redact_sensitive(value: OptimizeWaypointsRequest) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_waypoint_list
 
         out["waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_waypoint_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_waypoint_list._redact_sensitive(
                 value["waypoints"]
             )
         )

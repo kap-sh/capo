@@ -20,19 +20,21 @@ class SearchContactsAdditionalTimeRangeCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsAdditionalTimeRangeCriteria) -> dict:
+def _serialize_json(value: SearchContactsAdditionalTimeRangeCriteria) -> dict:
     out: dict = {}
     if "time_range" in value:
         import capo_connect.types.search_contacts_time_range
 
-        out["TimeRange"] = capo_connect.types.search_contacts_time_range.serialize_json(
-            value["time_range"]
+        out["TimeRange"] = (
+            capo_connect.types.search_contacts_time_range._serialize_json(
+                value["time_range"]
+            )
         )
     if "timestamp_condition" in value:
         import capo_connect.types.search_contacts_timestamp_condition
 
         out["TimestampCondition"] = (
-            capo_connect.types.search_contacts_timestamp_condition.serialize_json(
+            capo_connect.types.search_contacts_timestamp_condition._serialize_json(
                 value["timestamp_condition"]
             )
         )

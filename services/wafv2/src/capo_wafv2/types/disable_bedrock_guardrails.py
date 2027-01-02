@@ -8,11 +8,11 @@ class DisableBedrockGuardrails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableBedrockGuardrails) -> dict:
+def _serialize_aws_json_1_1(value: DisableBedrockGuardrails) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DisableBedrockGuardrails:
+def _deserialize_aws_json_1_1(data: dict) -> DisableBedrockGuardrails:
     out: DisableBedrockGuardrails = {}  # type: ignore[typeddict-item]
     return out

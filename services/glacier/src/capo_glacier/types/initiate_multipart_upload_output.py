@@ -16,6 +16,6 @@ class InitiateMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InitiateMultipartUploadOutput:
+def _deserialize_json(data: dict) -> InitiateMultipartUploadOutput:
     out: InitiateMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     return out

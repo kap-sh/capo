@@ -10,9 +10,9 @@ CentralizeWithDataProtection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizeWithDataProtection) -> str:
+def _serialize_json(value: CentralizeWithDataProtection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CentralizeWithDataProtection:
+def _deserialize_json(data: str) -> CentralizeWithDataProtection:
     return cast(CentralizeWithDataProtection, data)

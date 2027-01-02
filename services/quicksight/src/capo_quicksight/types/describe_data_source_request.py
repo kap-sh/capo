@@ -17,6 +17,6 @@ class DescribeDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSourceRequest) -> dict:
+def _serialize_json(value: DescribeDataSourceRequest) -> dict:
     out: dict = {}
     return out

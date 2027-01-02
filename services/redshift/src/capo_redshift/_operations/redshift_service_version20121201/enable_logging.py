@@ -44,31 +44,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BucketNotFoundFault":
-            raise capo_redshift.errors.bucket_not_found_fault.BucketNotFoundFault.from_query(
+            raise capo_redshift.errors.bucket_not_found_fault.BucketNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientS3BucketPolicyFault":
-            raise capo_redshift.errors.insufficient_s3_bucket_policy_fault.InsufficientS3BucketPolicyFault.from_query(
+            raise capo_redshift.errors.insufficient_s3_bucket_policy_fault.InsufficientS3BucketPolicyFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidS3BucketNameFault":
-            raise capo_redshift.errors.invalid_s3_bucket_name_fault.InvalidS3BucketNameFault.from_query(
+            raise capo_redshift.errors.invalid_s3_bucket_name_fault.InvalidS3BucketNameFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidS3KeyPrefixFault":
-            raise capo_redshift.errors.invalid_s3_key_prefix_fault.InvalidS3KeyPrefixFault.from_query(
+            raise capo_redshift.errors.invalid_s3_key_prefix_fault.InvalidS3KeyPrefixFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("EnableLoggingResult")
     out: capo_redshift.types.logging_status.LoggingStatus = (
-        capo_redshift.types.logging_status.deserialize_query(
+        capo_redshift.types.logging_status._deserialize_query(
             result if result is not None else root
         )
     )
@@ -94,7 +94,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("EnableLoggingResult")
     out: capo_redshift.types.logging_status.LoggingStatus = (
-        capo_redshift.types.logging_status.deserialize_query(
+        capo_redshift.types.logging_status._deserialize_query(
             result if result is not None else root
         )
     )
@@ -147,7 +147,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EnableLogging"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.enable_logging_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.enable_logging_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

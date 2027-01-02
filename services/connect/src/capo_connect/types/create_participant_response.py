@@ -19,13 +19,13 @@ class CreateParticipantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateParticipantResponse:
+def _deserialize_json(data: dict) -> CreateParticipantResponse:
     out: CreateParticipantResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantCredentials") is not None:
         import capo_connect.types.participant_token_credentials
 
         out["participant_credentials"] = (
-            capo_connect.types.participant_token_credentials.deserialize_json(
+            capo_connect.types.participant_token_credentials._deserialize_json(
                 data["ParticipantCredentials"]
             )
         )

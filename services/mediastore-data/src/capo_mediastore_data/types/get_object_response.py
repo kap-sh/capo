@@ -40,7 +40,7 @@ class GetObjectResponse(TypedDict, closed=True):
     """<p>The HTML status code of the request. Status codes ranging from 200 to 299 indicate success. All other status codes indicate the type of error that occurred.</p>"""
 
 
-def redact_sensitive(value: GetObjectResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetObjectResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

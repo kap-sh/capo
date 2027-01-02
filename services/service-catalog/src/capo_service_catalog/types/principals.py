@@ -9,24 +9,24 @@ Principals: TypeAlias = list["capo_service_catalog.types.principal.Principal"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Principals:
+def _deserialize_aws_json_1_1(data: list) -> Principals:
     import capo_service_catalog.types.principal
 
     out: Principals = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.principal.deserialize_aws_json_1_1(item))
+        out.append(capo_service_catalog.types.principal._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Principals:
+def _deserialize_cbor(data: list) -> Principals:
     import capo_service_catalog.types.principal
 
     out: Principals = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.principal.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.principal._deserialize_cbor(item))
     return out

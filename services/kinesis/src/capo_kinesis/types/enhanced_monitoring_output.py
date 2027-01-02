@@ -26,7 +26,7 @@ class EnhancedMonitoringOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnhancedMonitoringOutput:
+def _deserialize_aws_json_1_1(data: dict) -> EnhancedMonitoringOutput:
     out: EnhancedMonitoringOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnhancedMonitoringOutput:
         import capo_kinesis.types.metrics_name_list
 
         out["current_shard_level_metrics"] = (
-            capo_kinesis.types.metrics_name_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.metrics_name_list._deserialize_aws_json_1_1(
                 data["CurrentShardLevelMetrics"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnhancedMonitoringOutput:
         import capo_kinesis.types.metrics_name_list
 
         out["desired_shard_level_metrics"] = (
-            capo_kinesis.types.metrics_name_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.metrics_name_list._deserialize_aws_json_1_1(
                 data["DesiredShardLevelMetrics"]
             )
         )

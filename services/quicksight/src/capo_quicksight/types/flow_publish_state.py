@@ -10,9 +10,9 @@ FlowPublishState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowPublishState) -> str:
+def _serialize_json(value: FlowPublishState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FlowPublishState:
+def _deserialize_json(data: str) -> FlowPublishState:
     return cast(FlowPublishState, data)

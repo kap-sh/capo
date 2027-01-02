@@ -16,7 +16,7 @@ class ImportTaskSummaryWaves(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportTaskSummaryWaves:
+def _deserialize_json(data: dict) -> ImportTaskSummaryWaves:
     out: ImportTaskSummaryWaves = {}  # type: ignore[typeddict-item]
     if data.get("createdCount") is not None:
         out["created_count"] = data["createdCount"]

@@ -23,12 +23,12 @@ class RegisterClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterClusterRequest) -> dict:
+def _serialize_json(value: RegisterClusterRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_eks.types.connector_config_request
 
-    out["connectorConfig"] = capo_eks.types.connector_config_request.serialize_json(
+    out["connectorConfig"] = capo_eks.types.connector_config_request._serialize_json(
         value["connector_config"]
     )
     if "client_request_token" in value:
@@ -36,5 +36,5 @@ def serialize_json(value: RegisterClusterRequest) -> dict:
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     return out

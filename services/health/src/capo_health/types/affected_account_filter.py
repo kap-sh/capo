@@ -19,7 +19,7 @@ class AffectedAccountFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AffectedAccountFilter) -> dict:
+def _serialize_aws_json_1_1(value: AffectedAccountFilter) -> dict:
     out: dict = {}
     if "event_arn" in value:
         out["eventArn"] = value["event_arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AffectedAccountFilter) -> dict:
         import capo_health.types.affected_accounts_for_organization_tag_filter
 
         out["tags"] = (
-            capo_health.types.affected_accounts_for_organization_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.affected_accounts_for_organization_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: AffectedAccountFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AffectedAccountFilter) -> dict:
+def _serialize_cbor(value: AffectedAccountFilter) -> dict:
     out: dict = {}
     if "event_arn" in value:
         out["eventArn"] = value["event_arn"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: AffectedAccountFilter) -> dict:
         import capo_health.types.affected_accounts_for_organization_tag_filter
 
         out["tags"] = (
-            capo_health.types.affected_accounts_for_organization_tag_filter.serialize_cbor(
+            capo_health.types.affected_accounts_for_organization_tag_filter._serialize_cbor(
                 value["tags"]
             )
         )

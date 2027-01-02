@@ -34,22 +34,24 @@ class GetCodeSecurityScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeSecurityScanResponse:
+def _deserialize_json(data: dict) -> GetCodeSecurityScanResponse:
     out: GetCodeSecurityScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:
         out["scan_id"] = data["scanId"]
     if data.get("resource") is not None:
         import capo_inspector2.types.code_security_resource
 
-        out["resource"] = capo_inspector2.types.code_security_resource.deserialize_json(
-            data["resource"]
+        out["resource"] = (
+            capo_inspector2.types.code_security_resource._deserialize_json(
+                data["resource"]
+            )
         )
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     if data.get("status") is not None:
         import capo_inspector2.types.code_scan_status
 
-        out["status"] = capo_inspector2.types.code_scan_status.deserialize_json(
+        out["status"] = capo_inspector2.types.code_scan_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -57,13 +59,13 @@ def deserialize_json(data: dict) -> GetCodeSecurityScanResponse:
     if data.get("createdAt") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["created_at"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["updated_at"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("lastCommitId") is not None:

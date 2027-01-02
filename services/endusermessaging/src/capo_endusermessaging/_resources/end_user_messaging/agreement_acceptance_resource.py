@@ -90,11 +90,11 @@ class AgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_agreement_acceptance_output
 
-            return capo_endusermessaging.types.create_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.create_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -153,11 +153,11 @@ class AgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_agreement_acceptance_output
 
-            return capo_endusermessaging.types.get_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.get_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgreementAcceptance", redact_output=_redact_output),
         )
@@ -223,11 +223,11 @@ class AgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_agreement_acceptance_output
 
-            return capo_endusermessaging.types.update_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.update_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -281,7 +281,7 @@ class AgreementAcceptanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgreementAcceptance")
         )
         input_: capo_endusermessaging.types.delete_agreement_acceptance_input.DeleteAgreementAcceptanceInput = {
@@ -340,11 +340,11 @@ class AgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_agreement_acceptances_output
 
-            return capo_endusermessaging.types.list_agreement_acceptances_output.redact_sensitive(
+            return capo_endusermessaging.types.list_agreement_acceptances_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgreementAcceptances", redact_output=_redact_output),
         )
@@ -412,11 +412,11 @@ class AsyncAgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_agreement_acceptance_output
 
-            return capo_endusermessaging.types.create_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.create_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -476,11 +476,11 @@ class AsyncAgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_agreement_acceptance_output
 
-            return capo_endusermessaging.types.get_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.get_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgreementAcceptance", redact_output=_redact_output),
         )
@@ -547,11 +547,11 @@ class AsyncAgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_agreement_acceptance_output
 
-            return capo_endusermessaging.types.update_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.update_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -606,7 +606,7 @@ class AsyncAgreementAcceptanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgreementAcceptance")
         )
         input_: capo_endusermessaging.types.delete_agreement_acceptance_input.DeleteAgreementAcceptanceInput = {
@@ -666,11 +666,11 @@ class AsyncAgreementAcceptanceResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_agreement_acceptances_output
 
-            return capo_endusermessaging.types.list_agreement_acceptances_output.redact_sensitive(
+            return capo_endusermessaging.types.list_agreement_acceptances_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgreementAcceptances", redact_output=_redact_output),
         )

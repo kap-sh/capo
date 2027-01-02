@@ -225,7 +225,7 @@ class AsyncTimestreamInfluxDBClient:
         self.db_instance_resource = AsyncDbInstanceResource(self)
         self.db_parameter_group_resource = AsyncDbParameterGroupResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -293,7 +293,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_timestream_influxdb.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -340,7 +340,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_timestream_influxdb.types.tag_resource_request.TagResourceRequest = {
@@ -387,7 +387,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_timestream_influxdb.types.untag_resource_request.UntagResourceRequest = {
@@ -450,7 +450,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDbBackup")
         )
         input_: capo_timestream_influxdb.types.create_db_backup_input.CreateDbBackupInput = {
@@ -505,7 +505,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbBackup")
         )
         input_: capo_timestream_influxdb.types.get_db_backup_input.GetDbBackupInput = {
@@ -556,7 +556,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDbBackup")
         )
         input_: capo_timestream_influxdb.types.delete_db_backup_input.DeleteDbBackupInput = {
@@ -616,7 +616,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbBackups")
         )
         input_: capo_timestream_influxdb.types.list_db_backups_input.ListDbBackupsInput = {}
@@ -750,7 +750,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreFromDbBackup")
         )
         input_: capo_timestream_influxdb.types.restore_from_db_backup_input.RestoreFromDbBackupInput = {
@@ -906,13 +906,11 @@ class AsyncTimestreamInfluxDBClient:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_cluster_input
 
-            return (
-                capo_timestream_influxdb.types.create_db_cluster_input.redact_sensitive(
-                    input_
-                )
+            return capo_timestream_influxdb.types.create_db_cluster_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDbCluster", redact_input=_redact_input),
         )
@@ -1003,7 +1001,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbCluster")
         )
         input_: capo_timestream_influxdb.types.get_db_cluster_input.GetDbClusterInput = {
@@ -1086,7 +1084,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDbCluster")
         )
         input_: capo_timestream_influxdb.types.update_db_cluster_input.UpdateDbClusterInput = {
@@ -1157,7 +1155,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDbCluster")
         )
         input_: capo_timestream_influxdb.types.delete_db_cluster_input.DeleteDbClusterInput = {
@@ -1215,7 +1213,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbClusters")
         )
         input_: capo_timestream_influxdb.types.list_db_clusters_input.ListDbClustersInput = {}
@@ -1301,7 +1299,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbInstancesForCluster")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_for_cluster_input.ListDbInstancesForClusterInput = {
@@ -1390,7 +1388,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDbCluster")
         )
         input_: capo_timestream_influxdb.types.reboot_db_cluster_input.RebootDbClusterInput = {
@@ -1507,11 +1505,11 @@ class AsyncTimestreamInfluxDBClient:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_instance_input
 
-            return capo_timestream_influxdb.types.create_db_instance_input.redact_sensitive(
+            return capo_timestream_influxdb.types.create_db_instance_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDbInstance", redact_input=_redact_input),
         )
@@ -1595,7 +1593,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbInstance")
         )
         input_: capo_timestream_influxdb.types.get_db_instance_input.GetDbInstanceInput = {
@@ -1680,7 +1678,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDbInstance")
         )
         input_: capo_timestream_influxdb.types.update_db_instance_input.UpdateDbInstanceInput = {
@@ -1751,7 +1749,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDbInstance")
         )
         input_: capo_timestream_influxdb.types.delete_db_instance_input.DeleteDbInstanceInput = {
@@ -1811,7 +1809,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbInstances")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_input.ListDbInstancesInput = {}
@@ -1890,7 +1888,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDbInstance")
         )
         input_: capo_timestream_influxdb.types.reboot_db_instance_input.RebootDbInstanceInput = {
@@ -1952,7 +1950,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDbParameterGroup")
         )
         input_: capo_timestream_influxdb.types.create_db_parameter_group_input.CreateDbParameterGroupInput = {
@@ -2008,7 +2006,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbParameterGroup")
         )
         input_: capo_timestream_influxdb.types.get_db_parameter_group_input.GetDbParameterGroupInput = {
@@ -2064,7 +2062,7 @@ class AsyncTimestreamInfluxDBClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbParameterGroups")
         )
         input_: capo_timestream_influxdb.types.list_db_parameter_groups_input.ListDbParameterGroupsInput = {}

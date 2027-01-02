@@ -31,14 +31,14 @@ class TargetTrackingConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TargetTrackingConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "predefined_metric_specification" in value:
         import capo_auto_scaling.types.predefined_metric_specification
 
-        capo_auto_scaling.types.predefined_metric_specification.serialize_query(
+        capo_auto_scaling.types.predefined_metric_specification._serialize_query(
             value["predefined_metric_specification"],
             pairs,
             f"{key_prefix}PredefinedMetricSpecification",
@@ -46,7 +46,7 @@ def serialize_query(
     if "customized_metric_specification" in value:
         import capo_auto_scaling.types.customized_metric_specification
 
-        capo_auto_scaling.types.customized_metric_specification.serialize_query(
+        capo_auto_scaling.types.customized_metric_specification._serialize_query(
             value["customized_metric_specification"],
             pairs,
             f"{key_prefix}CustomizedMetricSpecification",
@@ -75,14 +75,14 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> TargetTrackingConfiguration:
+def _deserialize_query(el: Element) -> TargetTrackingConfiguration:
     out: TargetTrackingConfiguration = {}  # type: ignore[typeddict-item]
     child_predefined_metric_specification = el.find("PredefinedMetricSpecification")
     if child_predefined_metric_specification is not None:
         import capo_auto_scaling.types.predefined_metric_specification
 
         out["predefined_metric_specification"] = (
-            capo_auto_scaling.types.predefined_metric_specification.deserialize_query(
+            capo_auto_scaling.types.predefined_metric_specification._deserialize_query(
                 child_predefined_metric_specification
             )
         )
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> TargetTrackingConfiguration:
         import capo_auto_scaling.types.customized_metric_specification
 
         out["customized_metric_specification"] = (
-            capo_auto_scaling.types.customized_metric_specification.deserialize_query(
+            capo_auto_scaling.types.customized_metric_specification._deserialize_query(
                 child_customized_metric_specification
             )
         )

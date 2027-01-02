@@ -54,7 +54,7 @@ class CreateCloudAutonomousVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCloudAutonomousVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateCloudAutonomousVmClusterInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     out["odbNetworkId"] = value["odb_network_id"]
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: CreateCloudAutonomousVmClusterInput) -> dict:
     if "db_servers" in value:
         import capo_odb.types.string_list
 
-        out["dbServers"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["dbServers"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["db_servers"]
         )
     if "description" in value:
@@ -85,14 +85,14 @@ def serialize_aws_json_1_0(value: CreateCloudAutonomousVmClusterInput) -> dict:
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "maintenance_window" in value:
         import capo_odb.types.maintenance_window
 
         out["maintenanceWindow"] = (
-            capo_odb.types.maintenance_window.serialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._serialize_aws_json_1_0(
                 value["maintenance_window"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_aws_json_1_0(value: CreateCloudAutonomousVmClusterInput) -> dict:
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "time_zone" in value:

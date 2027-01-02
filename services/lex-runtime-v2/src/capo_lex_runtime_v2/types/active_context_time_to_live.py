@@ -17,14 +17,14 @@ class ActiveContextTimeToLive(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveContextTimeToLive) -> dict:
+def _serialize_json(value: ActiveContextTimeToLive) -> dict:
     out: dict = {}
     out["timeToLiveInSeconds"] = value["time_to_live_in_seconds"]
     out["turnsToLive"] = value["turns_to_live"]
     return out
 
 
-def deserialize_json(data: dict) -> ActiveContextTimeToLive:
+def _deserialize_json(data: dict) -> ActiveContextTimeToLive:
     out: ActiveContextTimeToLive = {}  # type: ignore[typeddict-item]
     if data.get("timeToLiveInSeconds") is not None:
         out["time_to_live_in_seconds"] = data["timeToLiveInSeconds"]

@@ -24,27 +24,27 @@ class CreateMemberInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMemberInput) -> dict:
+def _serialize_json(value: CreateMemberInput) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     out["InvitationId"] = value["invitation_id"]
     import capo_managedblockchain.types.member_configuration
 
     out["MemberConfiguration"] = (
-        capo_managedblockchain.types.member_configuration.serialize_json(
+        capo_managedblockchain.types.member_configuration._serialize_json(
             value["member_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateMemberInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMemberInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member_configuration" in value:
         import capo_managedblockchain.types.member_configuration
 
         out["member_configuration"] = (
-            capo_managedblockchain.types.member_configuration.redact_sensitive(
+            capo_managedblockchain.types.member_configuration._redact_sensitive(
                 value["member_configuration"]
             )
         )

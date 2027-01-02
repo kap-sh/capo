@@ -21,7 +21,7 @@ class WorkUnitRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkUnitRange:
+def _deserialize_json(data: dict) -> WorkUnitRange:
     out: WorkUnitRange = {}  # type: ignore[typeddict-item]
     if data.get("WorkUnitIdMax") is not None:
         out["work_unit_id_max"] = data["WorkUnitIdMax"]

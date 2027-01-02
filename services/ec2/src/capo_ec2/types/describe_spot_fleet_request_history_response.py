@@ -26,20 +26,20 @@ class DescribeSpotFleetRequestHistoryResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestHistoryResponse:
+def _deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestHistoryResponse:
     out: DescribeSpotFleetRequestHistoryResponse = {}  # type: ignore[typeddict-item]
     child_history_records = el.find("historyRecordSet")
     if child_history_records is not None:
         import capo_ec2.types.history_records
 
-        out["history_records"] = capo_ec2.types.history_records.deserialize_ec2_query(
+        out["history_records"] = capo_ec2.types.history_records._deserialize_ec2_query(
             child_history_records
         )
     child_last_evaluated_time = el.find("lastEvaluatedTime")
     if child_last_evaluated_time is not None:
         import capo_ec2.types.date_time
 
-        out["last_evaluated_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["last_evaluated_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_last_evaluated_time
         )
     child_next_token = el.find("nextToken")
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestHistoryRespons
     if child_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_start_time
         )
     return out

@@ -17,12 +17,12 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_payment_cryptography.types.tags
 
-    out["Tags"] = capo_payment_cryptography.types.tags.serialize_aws_json_1_0(
+    out["Tags"] = capo_payment_cryptography.types.tags._serialize_aws_json_1_0(
         value["tags"]
     )
     return out

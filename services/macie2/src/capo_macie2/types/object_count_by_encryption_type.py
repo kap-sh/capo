@@ -22,7 +22,7 @@ class ObjectCountByEncryptionType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObjectCountByEncryptionType:
+def _deserialize_json(data: dict) -> ObjectCountByEncryptionType:
     out: ObjectCountByEncryptionType = {}  # type: ignore[typeddict-item]
     if data.get("customerManaged") is not None:
         out["customer_managed"] = data["customerManaged"]

@@ -11,5 +11,5 @@ StopCisSessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCisSessionStatus) -> str:
+def _serialize_json(value: StopCisSessionStatus) -> str:
     return value

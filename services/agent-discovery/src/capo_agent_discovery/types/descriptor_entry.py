@@ -27,7 +27,7 @@ class DescriptorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescriptorEntry:
+def _deserialize_json(data: dict) -> DescriptorEntry:
     out: DescriptorEntry = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> DescriptorEntry:
     if data.get("source") is not None:
         import capo_agent_discovery.types.descriptor_source
 
-        out["source"] = capo_agent_discovery.types.descriptor_source.deserialize_json(
+        out["source"] = capo_agent_discovery.types.descriptor_source._deserialize_json(
             data["source"]
         )
     if data.get("additionalData") is not None:
         import capo_agent_discovery.types.descriptor_map
 
         out["additional_data"] = (
-            capo_agent_discovery.types.descriptor_map.deserialize_json(
+            capo_agent_discovery.types.descriptor_map._deserialize_json(
                 data["additionalData"]
             )
         )

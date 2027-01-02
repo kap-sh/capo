@@ -12,5 +12,5 @@ ProvisioningProfileStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProvisioningProfileStatus:
+def _deserialize_json(data: str) -> ProvisioningProfileStatus:
     return cast(ProvisioningProfileStatus, data)

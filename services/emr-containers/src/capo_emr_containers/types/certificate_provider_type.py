@@ -6,9 +6,9 @@ CertificateProviderType: TypeAlias = Literal["PEM",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateProviderType) -> str:
+def _serialize_json(value: CertificateProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CertificateProviderType:
+def _deserialize_json(data: str) -> CertificateProviderType:
     return cast(CertificateProviderType, data)

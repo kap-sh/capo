@@ -17,13 +17,13 @@ class DescribePremiumRepositoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePremiumRepositoriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePremiumRepositoriesResponse:
     out: DescribePremiumRepositoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:
         import capo_ecr_public.types.premium_repository_list
 
         out["repositories"] = (
-            capo_ecr_public.types.premium_repository_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.premium_repository_list._deserialize_aws_json_1_1(
                 data["repositories"]
             )
         )

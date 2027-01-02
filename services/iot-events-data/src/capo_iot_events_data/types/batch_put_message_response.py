@@ -16,13 +16,13 @@ class BatchPutMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutMessageResponse:
+def _deserialize_json(data: dict) -> BatchPutMessageResponse:
     out: BatchPutMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("BatchPutMessageErrorEntries") is not None:
         import capo_iot_events_data.types.batch_put_message_error_entries
 
         out["batch_put_message_error_entries"] = (
-            capo_iot_events_data.types.batch_put_message_error_entries.deserialize_json(
+            capo_iot_events_data.types.batch_put_message_error_entries._deserialize_json(
                 data["BatchPutMessageErrorEntries"]
             )
         )

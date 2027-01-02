@@ -16,7 +16,7 @@ class ISO8601TimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ISO8601TimeRange) -> dict:
+def _serialize_json(value: ISO8601TimeRange) -> dict:
     out: dict = {}
     import capo_groundstation._protocol.serialize
 

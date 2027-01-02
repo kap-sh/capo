@@ -10,9 +10,9 @@ EventTriggerLogicalOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerLogicalOperator) -> str:
+def _serialize_json(value: EventTriggerLogicalOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventTriggerLogicalOperator:
+def _deserialize_json(data: str) -> EventTriggerLogicalOperator:
     return cast(EventTriggerLogicalOperator, data)

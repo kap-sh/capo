@@ -9,9 +9,9 @@ AllowMethodsList: TypeAlias = list["capo_lambda.types.method.Method"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowMethodsList) -> list:
+def _serialize_json(value: AllowMethodsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AllowMethodsList:
+def _deserialize_json(data: list) -> AllowMethodsList:
     return [item for item in data if item is not None]

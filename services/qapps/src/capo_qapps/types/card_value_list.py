@@ -9,10 +9,10 @@ CardValueList: TypeAlias = list["capo_qapps.types.card_value.CardValue"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardValueList) -> list:
+def _serialize_json(value: CardValueList) -> list:
     import capo_qapps.types.card_value
 
     out: list = []
     for item in value:
-        out.append(capo_qapps.types.card_value.serialize_json(item))
+        out.append(capo_qapps.types.card_value._serialize_json(item))
     return out

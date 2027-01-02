@@ -9,5 +9,5 @@ MarketplaceResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarketplaceResourceType) -> str:
+def _serialize_json(value: MarketplaceResourceType) -> str:
     return value

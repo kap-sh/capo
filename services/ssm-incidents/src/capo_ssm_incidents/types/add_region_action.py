@@ -17,7 +17,7 @@ class AddRegionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddRegionAction) -> dict:
+def _serialize_json(value: AddRegionAction) -> dict:
     out: dict = {}
     out["regionName"] = value["region_name"]
     if "sse_kms_key_id" in value:

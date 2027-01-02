@@ -21,19 +21,19 @@ class UpdateSipMediaApplicationCallRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSipMediaApplicationCallRequest) -> dict:
+def _serialize_json(value: UpdateSipMediaApplicationCallRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.sma_update_call_arguments_map
 
     out["Arguments"] = (
-        capo_chime_sdk_voice.types.sma_update_call_arguments_map.serialize_json(
+        capo_chime_sdk_voice.types.sma_update_call_arguments_map._serialize_json(
             value["arguments"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateSipMediaApplicationCallRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSipMediaApplicationCallRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arguments" in value:
         out["arguments"] = "*** Sensitive Data Redacted ***"

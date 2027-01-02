@@ -16,12 +16,12 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     if "tags_model" in value:
         import capo_pinpoint.types.tags_model
 
-        out["TagsModel"] = capo_pinpoint.types.tags_model.serialize_json(
+        out["TagsModel"] = capo_pinpoint.types.tags_model._serialize_json(
             value["tags_model"]
         )
     return out

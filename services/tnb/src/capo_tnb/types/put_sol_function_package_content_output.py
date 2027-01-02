@@ -28,7 +28,7 @@ class PutSolFunctionPackageContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSolFunctionPackageContentOutput:
+def _deserialize_json(data: dict) -> PutSolFunctionPackageContentOutput:
     out: PutSolFunctionPackageContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PutSolFunctionPackageContentOutput:
         import capo_tnb.types.put_sol_function_package_content_metadata
 
         out["metadata"] = (
-            capo_tnb.types.put_sol_function_package_content_metadata.deserialize_json(
+            capo_tnb.types.put_sol_function_package_content_metadata._deserialize_json(
                 data["metadata"]
             )
         )

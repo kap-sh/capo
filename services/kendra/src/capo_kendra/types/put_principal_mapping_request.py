@@ -31,7 +31,7 @@ class PutPrincipalMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPrincipalMappingRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPrincipalMappingRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "data_source_id" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: PutPrincipalMappingRequest) -> dict:
     out["GroupId"] = value["group_id"]
     import capo_kendra.types.group_members
 
-    out["GroupMembers"] = capo_kendra.types.group_members.serialize_aws_json_1_1(
+    out["GroupMembers"] = capo_kendra.types.group_members._serialize_aws_json_1_1(
         value["group_members"]
     )
     if "ordering_id" in value:

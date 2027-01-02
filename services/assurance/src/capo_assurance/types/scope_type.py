@@ -10,9 +10,9 @@ ScopeType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScopeType) -> str:
+def _serialize_cbor(value: ScopeType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ScopeType:
+def _deserialize_cbor(data: str) -> ScopeType:
     return cast(ScopeType, data)

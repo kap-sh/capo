@@ -20,7 +20,7 @@ class CustomPromptProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPromptProfile) -> dict:
+def _serialize_json(value: CustomPromptProfile) -> dict:
     out: dict = {}
     out["ModelProfileId"] = value["model_profile_id"]
     out["SubscriptionId"] = value["subscription_id"]

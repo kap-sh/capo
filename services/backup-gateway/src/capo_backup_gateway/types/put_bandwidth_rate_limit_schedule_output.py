@@ -14,7 +14,7 @@ class PutBandwidthRateLimitScheduleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutBandwidthRateLimitScheduleOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutBandwidthRateLimitScheduleOutput:
     out: PutBandwidthRateLimitScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutBandwidthRateLimitScheduleOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutBandwidthRateLimitScheduleOutput:
+def _deserialize_cbor(data: dict) -> PutBandwidthRateLimitScheduleOutput:
     out: PutBandwidthRateLimitScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]

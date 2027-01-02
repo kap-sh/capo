@@ -19,21 +19,21 @@ class RealTimeAlertConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeAlertConfiguration) -> dict:
+def _serialize_json(value: RealTimeAlertConfiguration) -> dict:
     out: dict = {}
     out["Disabled"] = value.get("disabled", False)
     if "rules" in value:
         import capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list
 
         out["Rules"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list.serialize_json(
+            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list._serialize_json(
                 value["rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RealTimeAlertConfiguration:
+def _deserialize_json(data: dict) -> RealTimeAlertConfiguration:
     out: RealTimeAlertConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Disabled") is not None:
         out["disabled"] = data["Disabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RealTimeAlertConfiguration:
         import capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list
 
         out["rules"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_list._deserialize_json(
                 data["Rules"]
             )
         )

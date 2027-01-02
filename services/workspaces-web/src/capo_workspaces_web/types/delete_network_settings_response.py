@@ -8,6 +8,6 @@ class DeleteNetworkSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNetworkSettingsResponse:
+def _deserialize_json(data: dict) -> DeleteNetworkSettingsResponse:
     out: DeleteNetworkSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -22,7 +22,7 @@ class CopyImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyImageSetResponse:
+def _deserialize_json(data: dict) -> CopyImageSetResponse:
     out: CopyImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:
         out["datastore_id"] = data["datastoreId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CopyImageSetResponse:
         import capo_medical_imaging.types.copy_source_image_set_properties
 
         out["source_image_set_properties"] = (
-            capo_medical_imaging.types.copy_source_image_set_properties.deserialize_json(
+            capo_medical_imaging.types.copy_source_image_set_properties._deserialize_json(
                 data["sourceImageSetProperties"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CopyImageSetResponse:
         import capo_medical_imaging.types.copy_destination_image_set_properties
 
         out["destination_image_set_properties"] = (
-            capo_medical_imaging.types.copy_destination_image_set_properties.deserialize_json(
+            capo_medical_imaging.types.copy_destination_image_set_properties._deserialize_json(
                 data["destinationImageSetProperties"]
             )
         )

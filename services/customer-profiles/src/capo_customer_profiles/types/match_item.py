@@ -22,7 +22,7 @@ class MatchItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchItem:
+def _deserialize_json(data: dict) -> MatchItem:
     out: MatchItem = {}  # type: ignore[typeddict-item]
     if data.get("MatchId") is not None:
         out["match_id"] = data["MatchId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> MatchItem:
         import capo_customer_profiles.types.profile_id_list
 
         out["profile_ids"] = (
-            capo_customer_profiles.types.profile_id_list.deserialize_json(
+            capo_customer_profiles.types.profile_id_list._deserialize_json(
                 data["ProfileIds"]
             )
         )

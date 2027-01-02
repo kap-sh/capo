@@ -37,7 +37,7 @@ class GetRecommendedPolicyV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendedPolicyV2Response:
+def _deserialize_json(data: dict) -> GetRecommendedPolicyV2Response:
     out: GetRecommendedPolicyV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetRecommendedPolicyV2Response:
         import capo_securityhub.types.recommendation_type
 
         out["recommendation_type"] = (
-            capo_securityhub.types.recommendation_type.deserialize_json(
+            capo_securityhub.types.recommendation_type._deserialize_json(
                 data["RecommendationType"]
             )
         )
@@ -53,20 +53,20 @@ def deserialize_json(data: dict) -> GetRecommendedPolicyV2Response:
         import capo_securityhub.types.recommendation_steps
 
         out["recommendation_steps"] = (
-            capo_securityhub.types.recommendation_steps.deserialize_json(
+            capo_securityhub.types.recommendation_steps._deserialize_json(
                 data["RecommendationSteps"]
             )
         )
     if data.get("Error") is not None:
         import capo_securityhub.types.recommendation_error
 
-        out["error"] = capo_securityhub.types.recommendation_error.deserialize_json(
+        out["error"] = capo_securityhub.types.recommendation_error._deserialize_json(
             data["Error"]
         )
     if data.get("Status") is not None:
         import capo_securityhub.types.recommendation_status
 
-        out["status"] = capo_securityhub.types.recommendation_status.deserialize_json(
+        out["status"] = capo_securityhub.types.recommendation_status._deserialize_json(
             data["Status"]
         )
     if data.get("ResourceArn") is not None:

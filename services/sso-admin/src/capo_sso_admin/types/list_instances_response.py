@@ -17,12 +17,12 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_sso_admin.types.instance_list
 
-        out["instances"] = capo_sso_admin.types.instance_list.deserialize_aws_json_1_1(
+        out["instances"] = capo_sso_admin.types.instance_list._deserialize_aws_json_1_1(
             data["Instances"]
         )
     if data.get("NextToken") is not None:

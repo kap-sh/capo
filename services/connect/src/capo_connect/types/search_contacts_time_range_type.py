@@ -12,5 +12,5 @@ SearchContactsTimeRangeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsTimeRangeType) -> str:
+def _serialize_json(value: SearchContactsTimeRangeType) -> str:
     return value

@@ -42,13 +42,13 @@ class RecommendationJobInferenceBenchmark(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
     out: RecommendationJobInferenceBenchmark = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_sagemaker.types.recommendation_metrics
 
         out["metrics"] = (
-            capo_sagemaker.types.recommendation_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_metrics._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
         import capo_sagemaker.types.inference_metrics
 
         out["endpoint_metrics"] = (
-            capo_sagemaker.types.inference_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_metrics._deserialize_aws_json_1_1(
                 data["EndpointMetrics"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
         import capo_sagemaker.types.endpoint_output_configuration
 
         out["endpoint_configuration"] = (
-            capo_sagemaker.types.endpoint_output_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_output_configuration._deserialize_aws_json_1_1(
                 data["EndpointConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
         import capo_sagemaker.types.model_configuration
 
         out["model_configuration"] = (
-            capo_sagemaker.types.model_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_configuration._deserialize_aws_json_1_1(
                 data["ModelConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
         import capo_sagemaker.types.invocation_end_time
 
         out["invocation_end_time"] = (
-            capo_sagemaker.types.invocation_end_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.invocation_end_time._deserialize_aws_json_1_1(
                 data["InvocationEndTime"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInferenceBenchmark:
         import capo_sagemaker.types.invocation_start_time
 
         out["invocation_start_time"] = (
-            capo_sagemaker.types.invocation_start_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.invocation_start_time._deserialize_aws_json_1_1(
                 data["InvocationStartTime"]
             )
         )

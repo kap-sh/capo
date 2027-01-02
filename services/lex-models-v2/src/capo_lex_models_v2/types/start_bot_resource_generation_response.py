@@ -35,7 +35,7 @@ class StartBotResourceGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartBotResourceGenerationResponse:
+def _deserialize_json(data: dict) -> StartBotResourceGenerationResponse:
     out: StartBotResourceGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("generationInputPrompt") is not None:
         out["generation_input_prompt"] = data["generationInputPrompt"]
@@ -51,14 +51,16 @@ def deserialize_json(data: dict) -> StartBotResourceGenerationResponse:
         import capo_lex_models_v2.types.generation_status
 
         out["generation_status"] = (
-            capo_lex_models_v2.types.generation_status.deserialize_json(
+            capo_lex_models_v2.types.generation_status._deserialize_json(
                 data["generationStatus"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     return out

@@ -13,19 +13,23 @@ CacheSecurityGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSecurityGroups:
+def _deserialize_query(el: Element) -> CacheSecurityGroups:
     import capo_elasticache.types.cache_security_group
 
     out: CacheSecurityGroups = []
     for child in el.findall("CacheSecurityGroup"):
-        out.append(capo_elasticache.types.cache_security_group.deserialize_query(child))
+        out.append(
+            capo_elasticache.types.cache_security_group._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheSecurityGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheSecurityGroups:
     import capo_elasticache.types.cache_security_group
 
     out: CacheSecurityGroups = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.cache_security_group.deserialize_query(child))
+        out.append(
+            capo_elasticache.types.cache_security_group._deserialize_query(child)
+        )
     return out

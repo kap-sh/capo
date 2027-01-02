@@ -98,7 +98,7 @@ PolicyGrantDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGrantDetail) -> dict:
+def _serialize_json(value: PolicyGrantDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyGrantDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -107,7 +107,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_domain_unit_policy_grant_detail
 
         return {
-            "createDomainUnit": capo_datazone.types.create_domain_unit_policy_grant_detail.serialize_json(
+            "createDomainUnit": capo_datazone.types.create_domain_unit_policy_grant_detail._serialize_json(
                 value["createDomainUnit"]
             )
         }
@@ -115,7 +115,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.override_domain_unit_owners_policy_grant_detail
 
         return {
-            "overrideDomainUnitOwners": capo_datazone.types.override_domain_unit_owners_policy_grant_detail.serialize_json(
+            "overrideDomainUnitOwners": capo_datazone.types.override_domain_unit_owners_policy_grant_detail._serialize_json(
                 value["overrideDomainUnitOwners"]
             )
         }
@@ -123,7 +123,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.add_to_project_member_pool_policy_grant_detail
 
         return {
-            "addToProjectMemberPool": capo_datazone.types.add_to_project_member_pool_policy_grant_detail.serialize_json(
+            "addToProjectMemberPool": capo_datazone.types.add_to_project_member_pool_policy_grant_detail._serialize_json(
                 value["addToProjectMemberPool"]
             )
         }
@@ -131,7 +131,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.override_project_owners_policy_grant_detail
 
         return {
-            "overrideProjectOwners": capo_datazone.types.override_project_owners_policy_grant_detail.serialize_json(
+            "overrideProjectOwners": capo_datazone.types.override_project_owners_policy_grant_detail._serialize_json(
                 value["overrideProjectOwners"]
             )
         }
@@ -139,7 +139,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_glossary_policy_grant_detail
 
         return {
-            "createGlossary": capo_datazone.types.create_glossary_policy_grant_detail.serialize_json(
+            "createGlossary": capo_datazone.types.create_glossary_policy_grant_detail._serialize_json(
                 value["createGlossary"]
             )
         }
@@ -147,7 +147,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_form_type_policy_grant_detail
 
         return {
-            "createFormType": capo_datazone.types.create_form_type_policy_grant_detail.serialize_json(
+            "createFormType": capo_datazone.types.create_form_type_policy_grant_detail._serialize_json(
                 value["createFormType"]
             )
         }
@@ -155,7 +155,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_asset_type_policy_grant_detail
 
         return {
-            "createAssetType": capo_datazone.types.create_asset_type_policy_grant_detail.serialize_json(
+            "createAssetType": capo_datazone.types.create_asset_type_policy_grant_detail._serialize_json(
                 value["createAssetType"]
             )
         }
@@ -163,7 +163,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_project_policy_grant_detail
 
         return {
-            "createProject": capo_datazone.types.create_project_policy_grant_detail.serialize_json(
+            "createProject": capo_datazone.types.create_project_policy_grant_detail._serialize_json(
                 value["createProject"]
             )
         }
@@ -171,7 +171,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_environment_profile_policy_grant_detail
 
         return {
-            "createEnvironmentProfile": capo_datazone.types.create_environment_profile_policy_grant_detail.serialize_json(
+            "createEnvironmentProfile": capo_datazone.types.create_environment_profile_policy_grant_detail._serialize_json(
                 value["createEnvironmentProfile"]
             )
         }
@@ -179,7 +179,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.unit
 
         return {
-            "delegateCreateEnvironmentProfile": capo_datazone.types.unit.serialize_json(
+            "delegateCreateEnvironmentProfile": capo_datazone.types.unit._serialize_json(
                 value["delegateCreateEnvironmentProfile"]
             )
         }
@@ -187,7 +187,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.unit
 
         return {
-            "createEnvironment": capo_datazone.types.unit.serialize_json(
+            "createEnvironment": capo_datazone.types.unit._serialize_json(
                 value["createEnvironment"]
             )
         }
@@ -195,7 +195,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.unit
 
         return {
-            "createEnvironmentFromBlueprint": capo_datazone.types.unit.serialize_json(
+            "createEnvironmentFromBlueprint": capo_datazone.types.unit._serialize_json(
                 value["createEnvironmentFromBlueprint"]
             )
         }
@@ -203,7 +203,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.create_project_from_project_profile_policy_grant_detail
 
         return {
-            "createProjectFromProjectProfile": capo_datazone.types.create_project_from_project_profile_policy_grant_detail.serialize_json(
+            "createProjectFromProjectProfile": capo_datazone.types.create_project_from_project_profile_policy_grant_detail._serialize_json(
                 value["createProjectFromProjectProfile"]
             )
         }
@@ -211,7 +211,7 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         import capo_datazone.types.use_asset_type_policy_grant_detail
 
         return {
-            "useAssetType": capo_datazone.types.use_asset_type_policy_grant_detail.serialize_json(
+            "useAssetType": capo_datazone.types.use_asset_type_policy_grant_detail._serialize_json(
                 value["useAssetType"]
             )
         }
@@ -219,12 +219,12 @@ def serialize_json(value: PolicyGrantDetail) -> dict:
         raise SerializationError("PolicyGrantDetail: no variant present")
 
 
-def deserialize_json(data: dict) -> PolicyGrantDetail:
+def _deserialize_json(data: dict) -> PolicyGrantDetail:
     if data.get("createDomainUnit") is not None:
         import capo_datazone.types.create_domain_unit_policy_grant_detail
 
         return {
-            "createDomainUnit": capo_datazone.types.create_domain_unit_policy_grant_detail.deserialize_json(
+            "createDomainUnit": capo_datazone.types.create_domain_unit_policy_grant_detail._deserialize_json(
                 data["createDomainUnit"]
             )
         }
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.override_domain_unit_owners_policy_grant_detail
 
         return {
-            "overrideDomainUnitOwners": capo_datazone.types.override_domain_unit_owners_policy_grant_detail.deserialize_json(
+            "overrideDomainUnitOwners": capo_datazone.types.override_domain_unit_owners_policy_grant_detail._deserialize_json(
                 data["overrideDomainUnitOwners"]
             )
         }
@@ -240,7 +240,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.add_to_project_member_pool_policy_grant_detail
 
         return {
-            "addToProjectMemberPool": capo_datazone.types.add_to_project_member_pool_policy_grant_detail.deserialize_json(
+            "addToProjectMemberPool": capo_datazone.types.add_to_project_member_pool_policy_grant_detail._deserialize_json(
                 data["addToProjectMemberPool"]
             )
         }
@@ -248,7 +248,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.override_project_owners_policy_grant_detail
 
         return {
-            "overrideProjectOwners": capo_datazone.types.override_project_owners_policy_grant_detail.deserialize_json(
+            "overrideProjectOwners": capo_datazone.types.override_project_owners_policy_grant_detail._deserialize_json(
                 data["overrideProjectOwners"]
             )
         }
@@ -256,7 +256,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_glossary_policy_grant_detail
 
         return {
-            "createGlossary": capo_datazone.types.create_glossary_policy_grant_detail.deserialize_json(
+            "createGlossary": capo_datazone.types.create_glossary_policy_grant_detail._deserialize_json(
                 data["createGlossary"]
             )
         }
@@ -264,7 +264,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_form_type_policy_grant_detail
 
         return {
-            "createFormType": capo_datazone.types.create_form_type_policy_grant_detail.deserialize_json(
+            "createFormType": capo_datazone.types.create_form_type_policy_grant_detail._deserialize_json(
                 data["createFormType"]
             )
         }
@@ -272,7 +272,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_asset_type_policy_grant_detail
 
         return {
-            "createAssetType": capo_datazone.types.create_asset_type_policy_grant_detail.deserialize_json(
+            "createAssetType": capo_datazone.types.create_asset_type_policy_grant_detail._deserialize_json(
                 data["createAssetType"]
             )
         }
@@ -280,7 +280,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_project_policy_grant_detail
 
         return {
-            "createProject": capo_datazone.types.create_project_policy_grant_detail.deserialize_json(
+            "createProject": capo_datazone.types.create_project_policy_grant_detail._deserialize_json(
                 data["createProject"]
             )
         }
@@ -288,7 +288,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_environment_profile_policy_grant_detail
 
         return {
-            "createEnvironmentProfile": capo_datazone.types.create_environment_profile_policy_grant_detail.deserialize_json(
+            "createEnvironmentProfile": capo_datazone.types.create_environment_profile_policy_grant_detail._deserialize_json(
                 data["createEnvironmentProfile"]
             )
         }
@@ -296,7 +296,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.unit
 
         return {
-            "delegateCreateEnvironmentProfile": capo_datazone.types.unit.deserialize_json(
+            "delegateCreateEnvironmentProfile": capo_datazone.types.unit._deserialize_json(
                 data["delegateCreateEnvironmentProfile"]
             )
         }
@@ -304,7 +304,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.unit
 
         return {
-            "createEnvironment": capo_datazone.types.unit.deserialize_json(
+            "createEnvironment": capo_datazone.types.unit._deserialize_json(
                 data["createEnvironment"]
             )
         }
@@ -312,7 +312,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.unit
 
         return {
-            "createEnvironmentFromBlueprint": capo_datazone.types.unit.deserialize_json(
+            "createEnvironmentFromBlueprint": capo_datazone.types.unit._deserialize_json(
                 data["createEnvironmentFromBlueprint"]
             )
         }
@@ -320,7 +320,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.create_project_from_project_profile_policy_grant_detail
 
         return {
-            "createProjectFromProjectProfile": capo_datazone.types.create_project_from_project_profile_policy_grant_detail.deserialize_json(
+            "createProjectFromProjectProfile": capo_datazone.types.create_project_from_project_profile_policy_grant_detail._deserialize_json(
                 data["createProjectFromProjectProfile"]
             )
         }
@@ -328,7 +328,7 @@ def deserialize_json(data: dict) -> PolicyGrantDetail:
         import capo_datazone.types.use_asset_type_policy_grant_detail
 
         return {
-            "useAssetType": capo_datazone.types.use_asset_type_policy_grant_detail.deserialize_json(
+            "useAssetType": capo_datazone.types.use_asset_type_policy_grant_detail._deserialize_json(
                 data["useAssetType"]
             )
         }

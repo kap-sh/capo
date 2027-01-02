@@ -18,14 +18,14 @@ class ListOriginAccessControlsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListOriginAccessControlsResult:
+def _deserialize_xml(el: Element) -> ListOriginAccessControlsResult:
     out: ListOriginAccessControlsResult = {}  # type: ignore[typeddict-item]
     child_origin_access_control_list = el.find("OriginAccessControlList")
     if child_origin_access_control_list is not None:
         import capo_cloudfront.types.origin_access_control_list
 
         out["origin_access_control_list"] = (
-            capo_cloudfront.types.origin_access_control_list.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_list._deserialize_xml(
                 child_origin_access_control_list
             )
         )

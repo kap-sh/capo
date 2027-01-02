@@ -34,7 +34,7 @@ class SnapshotPolicySchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPolicySchedule) -> dict:
+def _serialize_aws_json_1_1(value: SnapshotPolicySchedule) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: SnapshotPolicySchedule) -> dict:
         import capo_fsx.types.snapshot_policy_retention_period
 
         out["RetentionPeriod"] = (
-            capo_fsx.types.snapshot_policy_retention_period.serialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_retention_period._serialize_aws_json_1_1(
                 value["retention_period"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicySchedule:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotPolicySchedule:
     out: SnapshotPolicySchedule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicySchedule:
         import capo_fsx.types.snapshot_policy_retention_period
 
         out["retention_period"] = (
-            capo_fsx.types.snapshot_policy_retention_period.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_retention_period._deserialize_aws_json_1_1(
                 data["RetentionPeriod"]
             )
         )

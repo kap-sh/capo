@@ -23,18 +23,20 @@ class ListReceivedLicensesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReceivedLicensesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListReceivedLicensesRequest) -> dict:
     out: dict = {}
     if "license_arns" in value:
         import capo_license_manager.types.arn_list
 
-        out["LicenseArns"] = capo_license_manager.types.arn_list.serialize_aws_json_1_1(
-            value["license_arns"]
+        out["LicenseArns"] = (
+            capo_license_manager.types.arn_list._serialize_aws_json_1_1(
+                value["license_arns"]
+            )
         )
     if "filters" in value:
         import capo_license_manager.types.filter_list
 
-        out["Filters"] = capo_license_manager.types.filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_license_manager.types.filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:

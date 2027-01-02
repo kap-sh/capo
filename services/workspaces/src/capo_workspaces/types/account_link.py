@@ -24,7 +24,7 @@ class AccountLink(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountLink:
+def _deserialize_aws_json_1_1(data: dict) -> AccountLink:
     out: AccountLink = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinkId") is not None:
         out["account_link_id"] = data["AccountLinkId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountLink:
         import capo_workspaces.types.account_link_status_enum
 
         out["account_link_status"] = (
-            capo_workspaces.types.account_link_status_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.account_link_status_enum._deserialize_aws_json_1_1(
                 data["AccountLinkStatus"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountLink:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccountLink:
+def _deserialize_cbor(data: dict) -> AccountLink:
     out: AccountLink = {}  # type: ignore[typeddict-item]
     if data.get("AccountLinkId") is not None:
         out["account_link_id"] = data["AccountLinkId"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> AccountLink:
         import capo_workspaces.types.account_link_status_enum
 
         out["account_link_status"] = (
-            capo_workspaces.types.account_link_status_enum.deserialize_cbor(
+            capo_workspaces.types.account_link_status_enum._deserialize_cbor(
                 data["AccountLinkStatus"]
             )
         )

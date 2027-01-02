@@ -11,7 +11,7 @@ ReadSetUploadPartList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReadSetUploadPartList:
+def _deserialize_json(data: list) -> ReadSetUploadPartList:
     import capo_omics.types.read_set_upload_part_list_item
 
     out: ReadSetUploadPartList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReadSetUploadPartList:
         if item is None:
             continue
         out.append(
-            capo_omics.types.read_set_upload_part_list_item.deserialize_json(item)
+            capo_omics.types.read_set_upload_part_list_item._deserialize_json(item)
         )
     return out

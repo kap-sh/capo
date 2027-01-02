@@ -14,9 +14,9 @@ PlatformStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> PlatformStatus:
+def _from_query_text(text: str) -> PlatformStatus:
     return cast(PlatformStatus, text)
 
 
-def deserialize_query(el: Element) -> PlatformStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PlatformStatus:
+    return _from_query_text(el.text or "")

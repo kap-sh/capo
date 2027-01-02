@@ -26,21 +26,21 @@ class CreateModelManifestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateModelManifestRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateModelManifestRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_iotfleetwise.types.list_of_strings
 
-    out["nodes"] = capo_iotfleetwise.types.list_of_strings.serialize_aws_json_1_0(
+    out["nodes"] = capo_iotfleetwise.types.list_of_strings._serialize_aws_json_1_0(
         value["nodes"]
     )
     out["signalCatalogArn"] = value["signal_catalog_arn"]
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

@@ -40,12 +40,12 @@ ProviderDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderDetail:
+def _deserialize_json(data: dict) -> ProviderDetail:
     if data.get("JiraCloud") is not None:
         import capo_securityhub.types.jira_cloud_detail
 
         return {
-            "JiraCloud": capo_securityhub.types.jira_cloud_detail.deserialize_json(
+            "JiraCloud": capo_securityhub.types.jira_cloud_detail._deserialize_json(
                 data["JiraCloud"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ProviderDetail:
         import capo_securityhub.types.service_now_detail
 
         return {
-            "ServiceNow": capo_securityhub.types.service_now_detail.deserialize_json(
+            "ServiceNow": capo_securityhub.types.service_now_detail._deserialize_json(
                 data["ServiceNow"]
             )
         }
@@ -61,12 +61,14 @@ def deserialize_json(data: dict) -> ProviderDetail:
         import capo_securityhub.types.azure_detail
 
         return {
-            "Azure": capo_securityhub.types.azure_detail.deserialize_json(data["Azure"])
+            "Azure": capo_securityhub.types.azure_detail._deserialize_json(
+                data["Azure"]
+            )
         }
     elif data.get("GCP") is not None:
         import capo_securityhub.types.gcp_detail
 
-        return {"GCP": capo_securityhub.types.gcp_detail.deserialize_json(data["GCP"])}
+        return {"GCP": capo_securityhub.types.gcp_detail._deserialize_json(data["GCP"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

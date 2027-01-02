@@ -11,9 +11,9 @@ Av1LookAheadRateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1LookAheadRateControl) -> str:
+def _serialize_json(value: Av1LookAheadRateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1LookAheadRateControl:
+def _deserialize_json(data: str) -> Av1LookAheadRateControl:
     return cast(Av1LookAheadRateControl, data)

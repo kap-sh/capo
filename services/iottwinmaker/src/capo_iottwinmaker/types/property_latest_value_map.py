@@ -13,12 +13,14 @@ PropertyLatestValueMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyLatestValueMap:
+def _deserialize_json(data: dict) -> PropertyLatestValueMap:
     out: PropertyLatestValueMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iottwinmaker.types.property_latest_value
 
-        out[key] = capo_iottwinmaker.types.property_latest_value.deserialize_json(value)
+        out[key] = capo_iottwinmaker.types.property_latest_value._deserialize_json(
+            value
+        )
     return out

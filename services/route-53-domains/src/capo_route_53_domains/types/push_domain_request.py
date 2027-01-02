@@ -17,7 +17,7 @@ class PushDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PushDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: PushDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["Target"] = value["target"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: PushDomainRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PushDomainRequest) -> dict:
+def _serialize_cbor(value: PushDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["Target"] = value["target"]

@@ -12,5 +12,5 @@ InvestigationFilterCriterionKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationFilterCriterionKey) -> str:
+def _serialize_json(value: InvestigationFilterCriterionKey) -> str:
     return value

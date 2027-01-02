@@ -14,7 +14,7 @@ class StartReadSetActivationJobSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReadSetActivationJobSourceItem) -> dict:
+def _serialize_json(value: StartReadSetActivationJobSourceItem) -> dict:
     out: dict = {}
     out["readSetId"] = value["read_set_id"]
     return out

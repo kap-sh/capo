@@ -34,7 +34,7 @@ class OutcomeBasedInvestment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
+def _deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
     out: OutcomeBasedInvestment = {}  # type: ignore[typeddict-item]
     if data.get("investmentId") is not None:
         out["investment_id"] = data["investmentId"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
         import capo_billing.types.interval
 
         out["attestation_window"] = (
-            capo_billing.types.interval.deserialize_aws_json_1_0(
+            capo_billing.types.interval._deserialize_aws_json_1_0(
                 data["attestationWindow"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
         import capo_billing.types.investment_restrictions
 
         out["investment_restrictions"] = (
-            capo_billing.types.investment_restrictions.deserialize_aws_json_1_0(
+            capo_billing.types.investment_restrictions._deserialize_aws_json_1_0(
                 data["investmentRestrictions"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
         import capo_billing.types.investment_multipliers
 
         out["investment_multipliers"] = (
-            capo_billing.types.investment_multipliers.deserialize_aws_json_1_0(
+            capo_billing.types.investment_multipliers._deserialize_aws_json_1_0(
                 data["investmentMultipliers"]
             )
         )
     if data.get("disbursedValue") is not None:
         import capo_billing.types.amount
 
-        out["disbursed_value"] = capo_billing.types.amount.deserialize_aws_json_1_0(
+        out["disbursed_value"] = capo_billing.types.amount._deserialize_aws_json_1_0(
             data["disbursedValue"]
         )
     else:

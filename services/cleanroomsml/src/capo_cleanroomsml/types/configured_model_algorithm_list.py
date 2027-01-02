@@ -11,7 +11,7 @@ ConfiguredModelAlgorithmList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfiguredModelAlgorithmList:
+def _deserialize_json(data: list) -> ConfiguredModelAlgorithmList:
     import capo_cleanroomsml.types.configured_model_algorithm_summary
 
     out: ConfiguredModelAlgorithmList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfiguredModelAlgorithmList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.configured_model_algorithm_summary.deserialize_json(
+            capo_cleanroomsml.types.configured_model_algorithm_summary._deserialize_json(
                 item
             )
         )

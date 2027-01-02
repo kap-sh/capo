@@ -17,30 +17,30 @@ class AggregateOperation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateOperation) -> dict:
+def _serialize_aws_json_1_1(value: AggregateOperation) -> dict:
     out: dict = {}
     import capo_glue.types.enclosed_in_string_properties
 
     out["Column"] = (
-        capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+        capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
             value["column"]
         )
     )
     import capo_glue.types.agg_function
 
-    out["AggFunc"] = capo_glue.types.agg_function.serialize_aws_json_1_1(
+    out["AggFunc"] = capo_glue.types.agg_function._serialize_aws_json_1_1(
         value["agg_func"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregateOperation:
+def _deserialize_aws_json_1_1(data: dict) -> AggregateOperation:
     out: AggregateOperation = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_glue.types.enclosed_in_string_properties
 
         out["column"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["Column"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregateOperation:
     if data.get("AggFunc") is not None:
         import capo_glue.types.agg_function
 
-        out["agg_func"] = capo_glue.types.agg_function.deserialize_aws_json_1_1(
+        out["agg_func"] = capo_glue.types.agg_function._deserialize_aws_json_1_1(
             data["AggFunc"]
         )
     else:

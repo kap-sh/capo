@@ -50,12 +50,12 @@ class CreateFileSystemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFileSystemResponse:
+def _deserialize_json(data: dict) -> CreateFileSystemResponse:
     out: CreateFileSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_s3files.types._prelude.timestamp
 
-        out["creation_time"] = capo_s3files.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_s3files.types._prelude.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("fileSystemArn") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CreateFileSystemResponse:
     if data.get("status") is not None:
         import capo_s3files.types.life_cycle_state
 
-        out["status"] = capo_s3files.types.life_cycle_state.deserialize_json(
+        out["status"] = capo_s3files.types.life_cycle_state._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> CreateFileSystemResponse:
     if data.get("tags") is not None:
         import capo_s3files.types.tag_list
 
-        out["tags"] = capo_s3files.types.tag_list.deserialize_json(data["tags"])
+        out["tags"] = capo_s3files.types.tag_list._deserialize_json(data["tags"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     return out

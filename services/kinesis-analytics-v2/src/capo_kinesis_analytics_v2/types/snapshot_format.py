@@ -6,9 +6,9 @@ SnapshotFormat: TypeAlias = Literal["CANONICAL",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotFormat) -> str:
+def _serialize_aws_json_1_1(value: SnapshotFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnapshotFormat:
+def _deserialize_aws_json_1_1(data: str) -> SnapshotFormat:
     return cast(SnapshotFormat, data)

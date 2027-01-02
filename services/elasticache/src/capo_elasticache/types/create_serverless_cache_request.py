@@ -65,7 +65,7 @@ class CreateServerlessCacheRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateServerlessCacheRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -84,7 +84,7 @@ def serialize_query(
     if "cache_usage_limits" in value:
         import capo_elasticache.types.cache_usage_limits
 
-        capo_elasticache.types.cache_usage_limits.serialize_query(
+        capo_elasticache.types.cache_usage_limits._serialize_query(
             value["cache_usage_limits"], pairs, f"{key_prefix}CacheUsageLimits"
         )
     if "kms_key_id" in value:
@@ -92,13 +92,13 @@ def serialize_query(
     if "security_group_ids" in value:
         import capo_elasticache.types.security_group_ids_list
 
-        capo_elasticache.types.security_group_ids_list.serialize_query(
+        capo_elasticache.types.security_group_ids_list._serialize_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupIds"
         )
     if "snapshot_arns_to_restore" in value:
         import capo_elasticache.types.snapshot_arns_list
 
-        capo_elasticache.types.snapshot_arns_list.serialize_query(
+        capo_elasticache.types.snapshot_arns_list._serialize_query(
             value["snapshot_arns_to_restore"],
             pairs,
             f"{key_prefix}SnapshotArnsToRestore",
@@ -106,7 +106,7 @@ def serialize_query(
     if "tags" in value:
         import capo_elasticache.types.tag_list
 
-        capo_elasticache.types.tag_list.serialize_query(
+        capo_elasticache.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "user_group_id" in value:
@@ -114,7 +114,7 @@ def serialize_query(
     if "subnet_ids" in value:
         import capo_elasticache.types.subnet_ids_list
 
-        capo_elasticache.types.subnet_ids_list.serialize_query(
+        capo_elasticache.types.subnet_ids_list._serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
     if "snapshot_retention_limit" in value:
@@ -131,18 +131,18 @@ def serialize_query(
     if "network_type" in value:
         import capo_elasticache.types.network_type
 
-        capo_elasticache.types.network_type.serialize_query(
+        capo_elasticache.types.network_type._serialize_query(
             value["network_type"], pairs, f"{key_prefix}NetworkType"
         )
     if "connection_type" in value:
         import capo_elasticache.types.connection_type
 
-        capo_elasticache.types.connection_type.serialize_query(
+        capo_elasticache.types.connection_type._serialize_query(
             value["connection_type"], pairs, f"{key_prefix}ConnectionType"
         )
     if "integrations" in value:
         import capo_elasticache.types.integration_request_list
 
-        capo_elasticache.types.integration_request_list.serialize_query(
+        capo_elasticache.types.integration_request_list._serialize_query(
             value["integrations"], pairs, f"{key_prefix}Integrations"
         )

@@ -9,12 +9,12 @@ Timers: TypeAlias = list["capo_iot_events_data.types.timer.Timer"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Timers:
+def _deserialize_json(data: list) -> Timers:
     import capo_iot_events_data.types.timer
 
     out: Timers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_events_data.types.timer.deserialize_json(item))
+        out.append(capo_iot_events_data.types.timer._deserialize_json(item))
     return out

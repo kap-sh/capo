@@ -17,7 +17,7 @@ class MultiRegionKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MultiRegionKey:
+def _deserialize_aws_json_1_1(data: dict) -> MultiRegionKey:
     out: MultiRegionKey = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

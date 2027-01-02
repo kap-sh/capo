@@ -19,14 +19,14 @@ class StopServiceDeploymentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopServiceDeploymentRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopServiceDeploymentRequest) -> dict:
     out: dict = {}
     out["serviceDeploymentArn"] = value["service_deployment_arn"]
     if "stop_type" in value:
         import capo_ecs.types.stop_service_deployment_stop_type
 
         out["stopType"] = (
-            capo_ecs.types.stop_service_deployment_stop_type.serialize_aws_json_1_1(
+            capo_ecs.types.stop_service_deployment_stop_type._serialize_aws_json_1_1(
                 value["stop_type"]
             )
         )

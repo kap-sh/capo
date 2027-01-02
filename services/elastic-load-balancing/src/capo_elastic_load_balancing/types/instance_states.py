@@ -13,23 +13,23 @@ InstanceStates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceStates:
+def _deserialize_query(el: Element) -> InstanceStates:
     import capo_elastic_load_balancing.types.instance_state
 
     out: InstanceStates = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.instance_state.deserialize_query(child)
+            capo_elastic_load_balancing.types.instance_state._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InstanceStates:
+def _deserialize_query_flat(parent: Element, tag: str) -> InstanceStates:
     import capo_elastic_load_balancing.types.instance_state
 
     out: InstanceStates = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.instance_state.deserialize_query(child)
+            capo_elastic_load_balancing.types.instance_state._deserialize_query(child)
         )
     return out

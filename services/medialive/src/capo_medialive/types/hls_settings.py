@@ -27,27 +27,27 @@ class HlsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsSettings) -> dict:
+def _serialize_json(value: HlsSettings) -> dict:
     out: dict = {}
     if "audio_only_hls_settings" in value:
         import capo_medialive.types.audio_only_hls_settings
 
         out["audioOnlyHlsSettings"] = (
-            capo_medialive.types.audio_only_hls_settings.serialize_json(
+            capo_medialive.types.audio_only_hls_settings._serialize_json(
                 value["audio_only_hls_settings"]
             )
         )
     if "fmp4_hls_settings" in value:
         import capo_medialive.types.fmp4_hls_settings
 
-        out["fmp4HlsSettings"] = capo_medialive.types.fmp4_hls_settings.serialize_json(
+        out["fmp4HlsSettings"] = capo_medialive.types.fmp4_hls_settings._serialize_json(
             value["fmp4_hls_settings"]
         )
     if "frame_capture_hls_settings" in value:
         import capo_medialive.types.frame_capture_hls_settings
 
         out["frameCaptureHlsSettings"] = (
-            capo_medialive.types.frame_capture_hls_settings.serialize_json(
+            capo_medialive.types.frame_capture_hls_settings._serialize_json(
                 value["frame_capture_hls_settings"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_json(value: HlsSettings) -> dict:
         import capo_medialive.types.standard_hls_settings
 
         out["standardHlsSettings"] = (
-            capo_medialive.types.standard_hls_settings.serialize_json(
+            capo_medialive.types.standard_hls_settings._serialize_json(
                 value["standard_hls_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsSettings:
+def _deserialize_json(data: dict) -> HlsSettings:
     out: HlsSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioOnlyHlsSettings") is not None:
         import capo_medialive.types.audio_only_hls_settings
 
         out["audio_only_hls_settings"] = (
-            capo_medialive.types.audio_only_hls_settings.deserialize_json(
+            capo_medialive.types.audio_only_hls_settings._deserialize_json(
                 data["audioOnlyHlsSettings"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_medialive.types.fmp4_hls_settings
 
         out["fmp4_hls_settings"] = (
-            capo_medialive.types.fmp4_hls_settings.deserialize_json(
+            capo_medialive.types.fmp4_hls_settings._deserialize_json(
                 data["fmp4HlsSettings"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_medialive.types.frame_capture_hls_settings
 
         out["frame_capture_hls_settings"] = (
-            capo_medialive.types.frame_capture_hls_settings.deserialize_json(
+            capo_medialive.types.frame_capture_hls_settings._deserialize_json(
                 data["frameCaptureHlsSettings"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> HlsSettings:
         import capo_medialive.types.standard_hls_settings
 
         out["standard_hls_settings"] = (
-            capo_medialive.types.standard_hls_settings.deserialize_json(
+            capo_medialive.types.standard_hls_settings._deserialize_json(
                 data["standardHlsSettings"]
             )
         )

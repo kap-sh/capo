@@ -26,13 +26,13 @@ class ActionExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
     out: ActionExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("outputArtifacts") is not None:
         import capo_codepipeline.types.artifact_detail_list
 
         out["output_artifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_detail_list._deserialize_aws_json_1_1(
                 data["outputArtifacts"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
         import capo_codepipeline.types.action_execution_result
 
         out["execution_result"] = (
-            capo_codepipeline.types.action_execution_result.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_result._deserialize_aws_json_1_1(
                 data["executionResult"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
         import capo_codepipeline.types.output_variables_map
 
         out["output_variables"] = (
-            capo_codepipeline.types.output_variables_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.output_variables_map._deserialize_aws_json_1_1(
                 data["outputVariables"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionExecutionOutput:
+def _deserialize_cbor(data: dict) -> ActionExecutionOutput:
     out: ActionExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("outputArtifacts") is not None:
         import capo_codepipeline.types.artifact_detail_list
 
         out["output_artifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.deserialize_cbor(
+            capo_codepipeline.types.artifact_detail_list._deserialize_cbor(
                 data["outputArtifacts"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ActionExecutionOutput:
         import capo_codepipeline.types.action_execution_result
 
         out["execution_result"] = (
-            capo_codepipeline.types.action_execution_result.deserialize_cbor(
+            capo_codepipeline.types.action_execution_result._deserialize_cbor(
                 data["executionResult"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> ActionExecutionOutput:
         import capo_codepipeline.types.output_variables_map
 
         out["output_variables"] = (
-            capo_codepipeline.types.output_variables_map.deserialize_cbor(
+            capo_codepipeline.types.output_variables_map._deserialize_cbor(
                 data["outputVariables"]
             )
         )

@@ -14,25 +14,25 @@ class DataLakeDatasetPartitionSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetPartitionSpec) -> dict:
+def _serialize_json(value: DataLakeDatasetPartitionSpec) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_lake_dataset_partition_field_list
 
     out["fields"] = (
-        capo_supplychain.types.data_lake_dataset_partition_field_list.serialize_json(
+        capo_supplychain.types.data_lake_dataset_partition_field_list._serialize_json(
             value["fields"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeDatasetPartitionSpec:
+def _deserialize_json(data: dict) -> DataLakeDatasetPartitionSpec:
     out: DataLakeDatasetPartitionSpec = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:
         import capo_supplychain.types.data_lake_dataset_partition_field_list
 
         out["fields"] = (
-            capo_supplychain.types.data_lake_dataset_partition_field_list.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_partition_field_list._deserialize_json(
                 data["fields"]
             )
         )

@@ -139,7 +139,7 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_input
 
-            return capo_cloudwatchomni.types.create_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -148,11 +148,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_output
 
-            return capo_cloudwatchomni.types.create_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExperiment",
@@ -228,11 +228,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_output
 
-            return capo_cloudwatchomni.types.get_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.get_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetExperiment", redact_output=_redact_output),
         )
@@ -310,7 +310,7 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_input
 
-            return capo_cloudwatchomni.types.update_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -319,11 +319,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_output
 
-            return capo_cloudwatchomni.types.update_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExperiment",
@@ -391,7 +391,7 @@ class Experiment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExperiment")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_input.DeleteExperimentInput = {
@@ -462,11 +462,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.list_experiments_output
 
-            return capo_cloudwatchomni.types.list_experiments_output.redact_sensitive(
+            return capo_cloudwatchomni.types.list_experiments_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExperiments", redact_output=_redact_output),
         )
@@ -540,11 +540,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.complete_experiment_run_output
 
-            return capo_cloudwatchomni.types.complete_experiment_run_output.redact_sensitive(
+            return capo_cloudwatchomni.types.complete_experiment_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CompleteExperimentRun", redact_output=_redact_output),
         )
@@ -604,7 +604,7 @@ class Experiment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExperimentRun")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_run_input.DeleteExperimentRunInput = {
@@ -667,11 +667,13 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_run_output
 
-            return capo_cloudwatchomni.types.get_experiment_run_output.redact_sensitive(
-                output
+            return (
+                capo_cloudwatchomni.types.get_experiment_run_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetExperimentRun", redact_output=_redact_output),
         )
@@ -740,12 +742,12 @@ class Experiment:
             import capo_cloudwatchomni.types.list_experiment_runs_output
 
             return (
-                capo_cloudwatchomni.types.list_experiment_runs_output.redact_sensitive(
+                capo_cloudwatchomni.types.list_experiment_runs_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExperimentRuns", redact_output=_redact_output),
         )
@@ -824,11 +826,11 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.put_experiment_run_results_input
 
-            return capo_cloudwatchomni.types.put_experiment_run_results_input.redact_sensitive(
+            return capo_cloudwatchomni.types.put_experiment_run_results_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutExperimentRunResults", redact_input=_redact_input),
         )
@@ -927,7 +929,7 @@ class Experiment:
             import capo_cloudwatchomni.types.start_experiment_run_input
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_input.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_input._redact_sensitive(
                     input_
                 )
             )
@@ -938,12 +940,12 @@ class Experiment:
             import capo_cloudwatchomni.types.start_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExperimentRun",
@@ -1027,8 +1029,10 @@ class Experiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.stop_experiment_run_input
 
-            return capo_cloudwatchomni.types.stop_experiment_run_input.redact_sensitive(
-                input_
+            return (
+                capo_cloudwatchomni.types.stop_experiment_run_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1037,12 +1041,12 @@ class Experiment:
             import capo_cloudwatchomni.types.stop_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.stop_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.stop_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StopExperimentRun",
@@ -1135,7 +1139,7 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_input
 
-            return capo_cloudwatchomni.types.create_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -1144,11 +1148,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_output
 
-            return capo_cloudwatchomni.types.create_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExperiment",
@@ -1225,11 +1229,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_output
 
-            return capo_cloudwatchomni.types.get_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.get_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetExperiment", redact_output=_redact_output),
         )
@@ -1308,7 +1312,7 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_input
 
-            return capo_cloudwatchomni.types.update_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -1317,11 +1321,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_output
 
-            return capo_cloudwatchomni.types.update_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExperiment",
@@ -1390,7 +1394,7 @@ class AsyncExperiment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExperiment")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_input.DeleteExperimentInput = {
@@ -1462,11 +1466,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.list_experiments_output
 
-            return capo_cloudwatchomni.types.list_experiments_output.redact_sensitive(
+            return capo_cloudwatchomni.types.list_experiments_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExperiments", redact_output=_redact_output),
         )
@@ -1541,11 +1545,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.complete_experiment_run_output
 
-            return capo_cloudwatchomni.types.complete_experiment_run_output.redact_sensitive(
+            return capo_cloudwatchomni.types.complete_experiment_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CompleteExperimentRun", redact_output=_redact_output),
         )
@@ -1606,7 +1610,7 @@ class AsyncExperiment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExperimentRun")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_run_input.DeleteExperimentRunInput = {
@@ -1670,11 +1674,13 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_run_output
 
-            return capo_cloudwatchomni.types.get_experiment_run_output.redact_sensitive(
-                output
+            return (
+                capo_cloudwatchomni.types.get_experiment_run_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetExperimentRun", redact_output=_redact_output),
         )
@@ -1744,12 +1750,12 @@ class AsyncExperiment:
             import capo_cloudwatchomni.types.list_experiment_runs_output
 
             return (
-                capo_cloudwatchomni.types.list_experiment_runs_output.redact_sensitive(
+                capo_cloudwatchomni.types.list_experiment_runs_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListExperimentRuns", redact_output=_redact_output),
         )
@@ -1829,11 +1835,11 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.put_experiment_run_results_input
 
-            return capo_cloudwatchomni.types.put_experiment_run_results_input.redact_sensitive(
+            return capo_cloudwatchomni.types.put_experiment_run_results_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutExperimentRunResults", redact_input=_redact_input),
         )
@@ -1933,7 +1939,7 @@ class AsyncExperiment:
             import capo_cloudwatchomni.types.start_experiment_run_input
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_input.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_input._redact_sensitive(
                     input_
                 )
             )
@@ -1944,12 +1950,12 @@ class AsyncExperiment:
             import capo_cloudwatchomni.types.start_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExperimentRun",
@@ -2034,8 +2040,10 @@ class AsyncExperiment:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.stop_experiment_run_input
 
-            return capo_cloudwatchomni.types.stop_experiment_run_input.redact_sensitive(
-                input_
+            return (
+                capo_cloudwatchomni.types.stop_experiment_run_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -2044,12 +2052,12 @@ class AsyncExperiment:
             import capo_cloudwatchomni.types.stop_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.stop_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.stop_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StopExperimentRun",

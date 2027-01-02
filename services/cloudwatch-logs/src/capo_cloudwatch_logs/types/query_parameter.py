@@ -24,7 +24,7 @@ class QueryParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryParameter) -> dict:
+def _serialize_aws_json_1_1(value: QueryParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "default_value" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: QueryParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryParameter:
+def _deserialize_aws_json_1_1(data: dict) -> QueryParameter:
     out: QueryParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -21,13 +21,13 @@ class GetGlobalSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGlobalSettingsResponse:
+def _deserialize_json(data: dict) -> GetGlobalSettingsResponse:
     out: GetGlobalSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BusinessCalling") is not None:
         import capo_chime.types.business_calling_settings
 
         out["business_calling"] = (
-            capo_chime.types.business_calling_settings.deserialize_json(
+            capo_chime.types.business_calling_settings._deserialize_json(
                 data["BusinessCalling"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetGlobalSettingsResponse:
         import capo_chime.types.voice_connector_settings
 
         out["voice_connector"] = (
-            capo_chime.types.voice_connector_settings.deserialize_json(
+            capo_chime.types.voice_connector_settings._deserialize_json(
                 data["VoiceConnector"]
             )
         )

@@ -22,7 +22,7 @@ class AssignTapePoolInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssignTapePoolInput) -> dict:
+def _serialize_aws_json_1_1(value: AssignTapePoolInput) -> dict:
     out: dict = {}
     out["TapeARN"] = value["tape_arn"]
     out["PoolId"] = value["pool_id"]

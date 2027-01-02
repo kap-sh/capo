@@ -13,7 +13,7 @@ QueryStringKeyValuePairList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: QueryStringKeyValuePairList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.query_string_key_value_pair
@@ -22,25 +22,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.query_string_key_value_pair.serialize_query(
+        capo_elastic_load_balancing_v2.types.query_string_key_value_pair._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> QueryStringKeyValuePairList:
+def _deserialize_query(el: Element) -> QueryStringKeyValuePairList:
     import capo_elastic_load_balancing_v2.types.query_string_key_value_pair
 
     out: QueryStringKeyValuePairList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.query_string_key_value_pair.deserialize_query(
+            capo_elastic_load_balancing_v2.types.query_string_key_value_pair._deserialize_query(
                 child
             )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: QueryStringKeyValuePairList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.query_string_key_value_pair
@@ -49,18 +49,18 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.query_string_key_value_pair.serialize_query(
+        capo_elastic_load_balancing_v2.types.query_string_key_value_pair._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> QueryStringKeyValuePairList:
+def _deserialize_query_flat(parent: Element, tag: str) -> QueryStringKeyValuePairList:
     import capo_elastic_load_balancing_v2.types.query_string_key_value_pair
 
     out: QueryStringKeyValuePairList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.query_string_key_value_pair.deserialize_query(
+            capo_elastic_load_balancing_v2.types.query_string_key_value_pair._deserialize_query(
                 child
             )
         )

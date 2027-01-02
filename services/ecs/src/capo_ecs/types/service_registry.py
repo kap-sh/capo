@@ -21,7 +21,7 @@ class ServiceRegistry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceRegistry) -> dict:
+def _serialize_aws_json_1_1(value: ServiceRegistry) -> dict:
     out: dict = {}
     if "registry_arn" in value:
         out["registryArn"] = value["registry_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ServiceRegistry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceRegistry:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceRegistry:
     out: ServiceRegistry = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]

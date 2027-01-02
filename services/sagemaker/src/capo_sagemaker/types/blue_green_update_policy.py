@@ -26,13 +26,13 @@ class BlueGreenUpdatePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueGreenUpdatePolicy) -> dict:
+def _serialize_aws_json_1_1(value: BlueGreenUpdatePolicy) -> dict:
     out: dict = {}
     if "traffic_routing_configuration" in value:
         import capo_sagemaker.types.traffic_routing_config
 
         out["TrafficRoutingConfiguration"] = (
-            capo_sagemaker.types.traffic_routing_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_routing_config._serialize_aws_json_1_1(
                 value["traffic_routing_configuration"]
             )
         )
@@ -45,13 +45,13 @@ def serialize_aws_json_1_1(value: BlueGreenUpdatePolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlueGreenUpdatePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> BlueGreenUpdatePolicy:
     out: BlueGreenUpdatePolicy = {}  # type: ignore[typeddict-item]
     if data.get("TrafficRoutingConfiguration") is not None:
         import capo_sagemaker.types.traffic_routing_config
 
         out["traffic_routing_configuration"] = (
-            capo_sagemaker.types.traffic_routing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_routing_config._deserialize_aws_json_1_1(
                 data["TrafficRoutingConfiguration"]
             )
         )

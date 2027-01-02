@@ -16,7 +16,7 @@ class ResolveCustomerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolveCustomerRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResolveCustomerRequest) -> dict:
     out: dict = {}
     out["RegistrationToken"] = value["registration_token"]
     return out

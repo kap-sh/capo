@@ -11,7 +11,7 @@ MaintenanceWindowsForTargetList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowsForTargetList:
+def _deserialize_aws_json_1_1(data: list) -> MaintenanceWindowsForTargetList:
     import capo_ssm.types.maintenance_window_identity_for_target
 
     out: MaintenanceWindowsForTargetList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowsForTargetList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.maintenance_window_identity_for_target.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_identity_for_target._deserialize_aws_json_1_1(
                 item
             )
         )

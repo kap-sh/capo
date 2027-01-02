@@ -6,7 +6,7 @@ BoundingBox: TypeAlias = list["float"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BoundingBox) -> list:
+def _serialize_json(value: BoundingBox) -> list:
     return [
         (
             "NaN"
@@ -21,5 +21,5 @@ def serialize_json(value: BoundingBox) -> list:
     ]
 
 
-def deserialize_json(data: list) -> BoundingBox:
+def _deserialize_json(data: list) -> BoundingBox:
     return [float(item) for item in data if item is not None]

@@ -11,7 +11,7 @@ DescribeIntegrationsFilterValueList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeIntegrationsFilterValueList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,7 +23,7 @@ def serialize_query(
         pairs.append((f"{prefix}.Value.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: DescribeIntegrationsFilterValueList,
     pairs: list[tuple[str, str]],
     prefix: str,

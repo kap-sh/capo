@@ -11,9 +11,9 @@ ContributionAnalysisSortType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContributionAnalysisSortType) -> str:
+def _serialize_json(value: ContributionAnalysisSortType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContributionAnalysisSortType:
+def _deserialize_json(data: str) -> ContributionAnalysisSortType:
     return cast(ContributionAnalysisSortType, data)

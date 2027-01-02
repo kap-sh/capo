@@ -14,14 +14,14 @@ class FlowAliasRoutingConfigurationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowAliasRoutingConfigurationListItem) -> dict:
+def _serialize_json(value: FlowAliasRoutingConfigurationListItem) -> dict:
     out: dict = {}
     if "flow_version" in value:
         out["flowVersion"] = value["flow_version"]
     return out
 
 
-def deserialize_json(data: dict) -> FlowAliasRoutingConfigurationListItem:
+def _deserialize_json(data: dict) -> FlowAliasRoutingConfigurationListItem:
     out: FlowAliasRoutingConfigurationListItem = {}  # type: ignore[typeddict-item]
     if data.get("flowVersion") is not None:
         out["flow_version"] = data["flowVersion"]

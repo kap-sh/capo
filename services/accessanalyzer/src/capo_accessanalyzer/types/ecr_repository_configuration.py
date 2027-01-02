@@ -16,14 +16,14 @@ class EcrRepositoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcrRepositoryConfiguration) -> dict:
+def _serialize_json(value: EcrRepositoryConfiguration) -> dict:
     out: dict = {}
     if "repository_policy" in value:
         out["repositoryPolicy"] = value["repository_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> EcrRepositoryConfiguration:
+def _deserialize_json(data: dict) -> EcrRepositoryConfiguration:
     out: EcrRepositoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("repositoryPolicy") is not None:
         out["repository_policy"] = data["repositoryPolicy"]

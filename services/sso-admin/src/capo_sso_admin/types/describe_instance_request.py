@@ -14,7 +14,7 @@ class DescribeInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInstanceRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     return out

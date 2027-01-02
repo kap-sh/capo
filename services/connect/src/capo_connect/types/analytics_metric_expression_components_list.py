@@ -11,20 +11,20 @@ AnalyticsMetricExpressionComponentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsMetricExpressionComponentsList) -> list:
+def _serialize_json(value: AnalyticsMetricExpressionComponentsList) -> list:
     import capo_connect.types.analytics_metric_expression_component
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.analytics_metric_expression_component.serialize_json(
+            capo_connect.types.analytics_metric_expression_component._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AnalyticsMetricExpressionComponentsList:
+def _deserialize_json(data: list) -> AnalyticsMetricExpressionComponentsList:
     import capo_connect.types.analytics_metric_expression_component
 
     out: AnalyticsMetricExpressionComponentsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AnalyticsMetricExpressionComponentsList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.analytics_metric_expression_component.deserialize_json(
+            capo_connect.types.analytics_metric_expression_component._deserialize_json(
                 item
             )
         )

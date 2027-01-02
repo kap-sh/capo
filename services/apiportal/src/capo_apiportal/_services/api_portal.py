@@ -265,7 +265,7 @@ class APIPortalClient:
         self.portal = Portal(self)
         self.product = Product(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[APIPortalClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -342,7 +342,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiInventoryItem")
         )
         input_: capo_apiportal.types.get_api_inventory_item_request.GetApiInventoryItemRequest = {
@@ -399,7 +399,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiInventoryItems")
         )
         input_: capo_apiportal.types.list_api_inventory_items_request.ListApiInventoryItemsRequest = {}
@@ -482,7 +482,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveryStatuses")
         )
         input_: capo_apiportal.types.list_discovery_statuses_request.ListDiscoveryStatusesRequest = {}
@@ -560,7 +560,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_apiportal.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -607,7 +607,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDiscovery")
         )
         input_: capo_apiportal.types.start_discovery_request.StartDiscoveryRequest = {
@@ -654,7 +654,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDiscovery")
         )
         input_: capo_apiportal.types.stop_discovery_request.StopDiscoveryRequest = {
@@ -703,7 +703,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_apiportal.types.tag_resource_request.TagResourceRequest = {
@@ -754,7 +754,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_apiportal.types.untag_resource_request.UntagResourceRequest = {
@@ -814,7 +814,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.put_discovery_configuration_request.PutDiscoveryConfigurationRequest = {}
@@ -861,7 +861,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.get_discovery_configuration_request.GetDiscoveryConfigurationRequest = {}
@@ -899,7 +899,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.delete_discovery_configuration_request.DeleteDiscoveryConfigurationRequest = {}
@@ -946,7 +946,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateManagedApi")
         )
         input_: capo_apiportal.types.create_managed_api_request.CreateManagedApiRequest = {
@@ -996,7 +996,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedApi")
         )
         input_: capo_apiportal.types.get_managed_api_request.GetManagedApiRequest = {
@@ -1045,7 +1045,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteManagedApi")
         )
         input_: capo_apiportal.types.delete_managed_api_request.DeleteManagedApiRequest = {
@@ -1096,7 +1096,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedApis")
         )
         input_: capo_apiportal.types.list_managed_apis_request.ListManagedApisRequest = {}
@@ -1183,7 +1183,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedApiEvents")
         )
         input_: capo_apiportal.types.list_managed_api_events_request.ListManagedApiEventsRequest = {
@@ -1285,7 +1285,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.put_organization_discovery_configuration_request.PutOrganizationDiscoveryConfigurationRequest = {}
@@ -1334,7 +1334,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.get_organization_discovery_configuration_request.GetOrganizationDiscoveryConfigurationRequest = {}
@@ -1372,7 +1372,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteOrganizationDiscoveryConfiguration"),
         )
@@ -1432,7 +1432,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortal")
         )
         input_: capo_apiportal.types.create_portal_request.CreatePortalRequest = {
@@ -1490,7 +1490,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortal")
         )
         input_: capo_apiportal.types.get_portal_request.GetPortalRequest = {
@@ -1560,7 +1560,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortal")
         )
         input_: capo_apiportal.types.update_portal_request.UpdatePortalRequest = {
@@ -1619,7 +1619,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortal")
         )
         input_: capo_apiportal.types.delete_portal_request.DeletePortalRequest = {
@@ -1668,7 +1668,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortals")
         )
         input_: capo_apiportal.types.list_portals_request.ListPortalsRequest = {}
@@ -1739,7 +1739,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortalPreview")
         )
         input_: capo_apiportal.types.create_portal_preview_request.CreatePortalPreviewRequest = {
@@ -1791,7 +1791,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortalPublishStatus")
         )
         input_: capo_apiportal.types.update_portal_publish_status_request.UpdatePortalPublishStatusRequest = {
@@ -1850,7 +1850,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProduct")
         )
         input_: capo_apiportal.types.create_product_request.CreateProductRequest = {
@@ -1908,7 +1908,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProduct")
         )
         input_: capo_apiportal.types.get_product_request.GetProductRequest = {
@@ -1972,7 +1972,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProduct")
         )
         input_: capo_apiportal.types.update_product_request.UpdateProductRequest = {
@@ -2026,7 +2026,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProduct")
         )
         input_: capo_apiportal.types.delete_product_request.DeleteProductRequest = {
@@ -2083,7 +2083,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProducts")
         )
         input_: capo_apiportal.types.list_products_request.ListProductsRequest = {}
@@ -2168,7 +2168,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateManagedApis")
         )
         input_: capo_apiportal.types.associate_managed_apis_request.AssociateManagedApisRequest = {
@@ -2218,7 +2218,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateManagedApis")
         )
         input_: capo_apiportal.types.disassociate_managed_apis_request.DisassociateManagedApisRequest = {
@@ -2275,7 +2275,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProductApiPage")
         )
         input_: capo_apiportal.types.create_product_api_page_request.CreateProductApiPageRequest = {
@@ -2338,7 +2338,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProductApiPage")
         )
         input_: capo_apiportal.types.get_product_api_page_request.GetProductApiPageRequest = {
@@ -2398,7 +2398,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProductApiPage")
         )
         input_: capo_apiportal.types.update_product_api_page_request.UpdateProductApiPageRequest = {
@@ -2451,7 +2451,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProductApiPage")
         )
         input_: capo_apiportal.types.delete_product_api_page_request.DeleteProductApiPageRequest = {
@@ -2508,7 +2508,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProductApiPages")
         )
         input_: capo_apiportal.types.list_product_api_pages_request.ListProductApiPagesRequest = {
@@ -2593,7 +2593,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProductPage")
         )
         input_: capo_apiportal.types.create_product_page_request.CreateProductPageRequest = {
@@ -2650,7 +2650,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProductPage")
         )
         input_: capo_apiportal.types.get_product_page_request.GetProductPageRequest = {
@@ -2707,7 +2707,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProductPage")
         )
         input_: capo_apiportal.types.update_product_page_request.UpdateProductPageRequest = {
@@ -2758,7 +2758,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProductPage")
         )
         input_: capo_apiportal.types.delete_product_page_request.DeleteProductPageRequest = {
@@ -2815,7 +2815,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProductPages")
         )
         input_: capo_apiportal.types.list_product_pages_request.ListProductPagesRequest = {
@@ -2898,7 +2898,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProductSharingPolicy")
         )
         input_: capo_apiportal.types.put_product_sharing_policy_request.PutProductSharingPolicyRequest = {
@@ -2949,7 +2949,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProductSharingPolicy")
         )
         input_: capo_apiportal.types.get_product_sharing_policy_request.GetProductSharingPolicyRequest = {
@@ -2995,7 +2995,7 @@ class APIPortalClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProductSharingPolicy")
         )
         input_: capo_apiportal.types.delete_product_sharing_policy_request.DeleteProductSharingPolicyRequest = {

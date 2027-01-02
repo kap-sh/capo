@@ -21,13 +21,13 @@ class Ec2InstanceSavingsPlans(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Ec2InstanceSavingsPlans:
+def _deserialize_aws_json_1_0(data: dict) -> Ec2InstanceSavingsPlans:
     out: Ec2InstanceSavingsPlans = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_cost_optimization_hub.types.ec2_instance_savings_plans_configuration
 
         out["configuration"] = (
-            capo_cost_optimization_hub.types.ec2_instance_savings_plans_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.ec2_instance_savings_plans_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> Ec2InstanceSavingsPlans:
         import capo_cost_optimization_hub.types.savings_plans_cost_calculation
 
         out["cost_calculation"] = (
-            capo_cost_optimization_hub.types.savings_plans_cost_calculation.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.savings_plans_cost_calculation._deserialize_aws_json_1_0(
                 data["costCalculation"]
             )
         )

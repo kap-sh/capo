@@ -27,13 +27,13 @@ class SegmentGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentGroup) -> dict:
+def _serialize_json(value: SegmentGroup) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_pinpoint.types.list_of_segment_dimensions
 
         out["Dimensions"] = (
-            capo_pinpoint.types.list_of_segment_dimensions.serialize_json(
+            capo_pinpoint.types.list_of_segment_dimensions._serialize_json(
                 value["dimensions"]
             )
         )
@@ -41,30 +41,30 @@ def serialize_json(value: SegmentGroup) -> dict:
         import capo_pinpoint.types.list_of_segment_reference
 
         out["SourceSegments"] = (
-            capo_pinpoint.types.list_of_segment_reference.serialize_json(
+            capo_pinpoint.types.list_of_segment_reference._serialize_json(
                 value["source_segments"]
             )
         )
     if "source_type" in value:
         import capo_pinpoint.types.source_type
 
-        out["SourceType"] = capo_pinpoint.types.source_type.serialize_json(
+        out["SourceType"] = capo_pinpoint.types.source_type._serialize_json(
             value["source_type"]
         )
     if "type" in value:
         import capo_pinpoint.types.type
 
-        out["Type"] = capo_pinpoint.types.type.serialize_json(value["type"])
+        out["Type"] = capo_pinpoint.types.type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> SegmentGroup:
+def _deserialize_json(data: dict) -> SegmentGroup:
     out: SegmentGroup = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pinpoint.types.list_of_segment_dimensions
 
         out["dimensions"] = (
-            capo_pinpoint.types.list_of_segment_dimensions.deserialize_json(
+            capo_pinpoint.types.list_of_segment_dimensions._deserialize_json(
                 data["Dimensions"]
             )
         )
@@ -72,18 +72,18 @@ def deserialize_json(data: dict) -> SegmentGroup:
         import capo_pinpoint.types.list_of_segment_reference
 
         out["source_segments"] = (
-            capo_pinpoint.types.list_of_segment_reference.deserialize_json(
+            capo_pinpoint.types.list_of_segment_reference._deserialize_json(
                 data["SourceSegments"]
             )
         )
     if data.get("SourceType") is not None:
         import capo_pinpoint.types.source_type
 
-        out["source_type"] = capo_pinpoint.types.source_type.deserialize_json(
+        out["source_type"] = capo_pinpoint.types.source_type._deserialize_json(
             data["SourceType"]
         )
     if data.get("Type") is not None:
         import capo_pinpoint.types.type
 
-        out["type"] = capo_pinpoint.types.type.deserialize_json(data["Type"])
+        out["type"] = capo_pinpoint.types.type._deserialize_json(data["Type"])
     return out

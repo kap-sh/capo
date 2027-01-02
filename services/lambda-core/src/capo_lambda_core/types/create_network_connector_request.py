@@ -32,13 +32,13 @@ class CreateNetworkConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkConnectorRequest) -> dict:
+def _serialize_json(value: CreateNetworkConnectorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_lambda_core.types.network_connector_configuration
 
     out["Configuration"] = (
-        capo_lambda_core.types.network_connector_configuration.serialize_json(
+        capo_lambda_core.types.network_connector_configuration._serialize_json(
             value["configuration"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: CreateNetworkConnectorRequest) -> dict:
     if "tags" in value:
         import capo_lambda_core.types.network_connector_tags
 
-        out["Tags"] = capo_lambda_core.types.network_connector_tags.serialize_json(
+        out["Tags"] = capo_lambda_core.types.network_connector_tags._serialize_json(
             value["tags"]
         )
     return out

@@ -8,6 +8,6 @@ class LoadStateResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoadStateResult:
+def _deserialize_json(data: dict) -> LoadStateResult:
     out: LoadStateResult = {}  # type: ignore[typeddict-item]
     return out

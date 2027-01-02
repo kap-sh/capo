@@ -22,12 +22,12 @@ class ListContextsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContextsResponse:
+def _deserialize_json(data: dict) -> ListContextsResponse:
     out: ListContextsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Contexts") is not None:
         import capo_networkmanager.types.context_list
 
-        out["contexts"] = capo_networkmanager.types.context_list.deserialize_json(
+        out["contexts"] = capo_networkmanager.types.context_list._deserialize_json(
             data["Contexts"]
         )
     if data.get("NextToken") is not None:

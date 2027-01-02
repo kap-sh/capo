@@ -20,6 +20,6 @@ class DescribeTestCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTestCaseRequest) -> dict:
+def _serialize_json(value: DescribeTestCaseRequest) -> dict:
     out: dict = {}
     return out

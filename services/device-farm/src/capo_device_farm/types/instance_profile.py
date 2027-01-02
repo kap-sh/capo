@@ -30,7 +30,7 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
         import capo_device_farm.types.package_ids
 
         out["exclude_app_packages_from_cleanup"] = (
-            capo_device_farm.types.package_ids.deserialize_aws_json_1_1(
+            capo_device_farm.types.package_ids._deserialize_aws_json_1_1(
                 data["excludeAppPackagesFromCleanup"]
             )
         )

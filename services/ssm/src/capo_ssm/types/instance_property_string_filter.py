@@ -22,13 +22,13 @@ class InstancePropertyStringFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePropertyStringFilter) -> dict:
+def _serialize_aws_json_1_1(value: InstancePropertyStringFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_ssm.types.instance_property_filter_value_set
 
     out["Values"] = (
-        capo_ssm.types.instance_property_filter_value_set.serialize_aws_json_1_1(
+        capo_ssm.types.instance_property_filter_value_set._serialize_aws_json_1_1(
             value["values"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: InstancePropertyStringFilter) -> dict:
         import capo_ssm.types.instance_property_filter_operator
 
         out["Operator"] = (
-            capo_ssm.types.instance_property_filter_operator.serialize_aws_json_1_1(
+            capo_ssm.types.instance_property_filter_operator._serialize_aws_json_1_1(
                 value["operator"]
             )
         )

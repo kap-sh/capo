@@ -14,13 +14,13 @@ class IsMemberInGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IsMemberInGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> IsMemberInGroupsResponse:
     out: IsMemberInGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_identitystore.types.group_membership_existence_results
 
         out["results"] = (
-            capo_identitystore.types.group_membership_existence_results.deserialize_aws_json_1_1(
+            capo_identitystore.types.group_membership_existence_results._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

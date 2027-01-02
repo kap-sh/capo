@@ -8,6 +8,6 @@ class UpdateDataRetentionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataRetentionOutput:
+def _deserialize_json(data: dict) -> UpdateDataRetentionOutput:
     out: UpdateDataRetentionOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -23,12 +23,12 @@ ChannelContractDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChannelContractDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ChannelContractDetails:
     if data.get("managedServicesAttestationDetails") is not None:
         import capo_partnercentral_channel.types.managed_services_attestation_details
 
         return {
-            "managedServicesAttestationDetails": capo_partnercentral_channel.types.managed_services_attestation_details.deserialize_aws_json_1_0(
+            "managedServicesAttestationDetails": capo_partnercentral_channel.types.managed_services_attestation_details._deserialize_aws_json_1_0(
                 data["managedServicesAttestationDetails"]
             )
         }
@@ -41,13 +41,13 @@ def deserialize_aws_json_1_0(data: dict) -> ChannelContractDetails:
         raise DeserializationError("ChannelContractDetails: no recognized variant key")
 
 
-def redact_sensitive(value: ChannelContractDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelContractDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "managedServicesAttestationDetails" in value:
         import capo_partnercentral_channel.types.managed_services_attestation_details
 
         out["managedServicesAttestationDetails"] = (
-            capo_partnercentral_channel.types.managed_services_attestation_details.redact_sensitive(
+            capo_partnercentral_channel.types.managed_services_attestation_details._redact_sensitive(
                 value["managedServicesAttestationDetails"]
             )
         )

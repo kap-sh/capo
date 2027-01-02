@@ -75,13 +75,13 @@ class Host(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Host:
+def _deserialize_ec2_query(el: Element) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     child_auto_placement = el.find("autoPlacement")
     if child_auto_placement is not None:
         import capo_ec2.types.auto_placement
 
-        out["auto_placement"] = capo_ec2.types.auto_placement.deserialize_ec2_query(
+        out["auto_placement"] = capo_ec2.types.auto_placement._deserialize_ec2_query(
             child_auto_placement
         )
     child_availability_zone = el.find("availabilityZone")
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> Host:
         import capo_ec2.types.available_capacity
 
         out["available_capacity"] = (
-            capo_ec2.types.available_capacity.deserialize_ec2_query(
+            capo_ec2.types.available_capacity._deserialize_ec2_query(
                 child_available_capacity
             )
         )
@@ -106,7 +106,7 @@ def deserialize_ec2_query(el: Element) -> Host:
     if child_host_properties is not None:
         import capo_ec2.types.host_properties
 
-        out["host_properties"] = capo_ec2.types.host_properties.deserialize_ec2_query(
+        out["host_properties"] = capo_ec2.types.host_properties._deserialize_ec2_query(
             child_host_properties
         )
     child_host_reservation_id = el.find("hostReservationId")
@@ -116,40 +116,40 @@ def deserialize_ec2_query(el: Element) -> Host:
     if child_instances is not None:
         import capo_ec2.types.host_instance_list
 
-        out["instances"] = capo_ec2.types.host_instance_list.deserialize_ec2_query(
+        out["instances"] = capo_ec2.types.host_instance_list._deserialize_ec2_query(
             child_instances
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.allocation_state
 
-        out["state"] = capo_ec2.types.allocation_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.allocation_state._deserialize_ec2_query(
             child_state
         )
     child_allocation_time = el.find("allocationTime")
     if child_allocation_time is not None:
         import capo_ec2.types.date_time
 
-        out["allocation_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["allocation_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_allocation_time
         )
     child_release_time = el.find("releaseTime")
     if child_release_time is not None:
         import capo_ec2.types.date_time
 
-        out["release_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["release_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_release_time
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_host_recovery = el.find("hostRecovery")
     if child_host_recovery is not None:
         import capo_ec2.types.host_recovery
 
-        out["host_recovery"] = capo_ec2.types.host_recovery.deserialize_ec2_query(
+        out["host_recovery"] = capo_ec2.types.host_recovery._deserialize_ec2_query(
             child_host_recovery
         )
     child_allows_multiple_instance_types = el.find("allowsMultipleInstanceTypes")
@@ -157,7 +157,7 @@ def deserialize_ec2_query(el: Element) -> Host:
         import capo_ec2.types.allows_multiple_instance_types
 
         out["allows_multiple_instance_types"] = (
-            capo_ec2.types.allows_multiple_instance_types.deserialize_ec2_query(
+            capo_ec2.types.allows_multiple_instance_types._deserialize_ec2_query(
                 child_allows_multiple_instance_types
             )
         )
@@ -181,8 +181,10 @@ def deserialize_ec2_query(el: Element) -> Host:
     if child_host_maintenance is not None:
         import capo_ec2.types.host_maintenance
 
-        out["host_maintenance"] = capo_ec2.types.host_maintenance.deserialize_ec2_query(
-            child_host_maintenance
+        out["host_maintenance"] = (
+            capo_ec2.types.host_maintenance._deserialize_ec2_query(
+                child_host_maintenance
+            )
         )
     child_asset_id = el.find("assetId")
     if child_asset_id is not None:
@@ -191,7 +193,7 @@ def deserialize_ec2_query(el: Element) -> Host:
     if child_cpu_options is not None:
         import capo_ec2.types.host_cpu_options
 
-        out["cpu_options"] = capo_ec2.types.host_cpu_options.deserialize_ec2_query(
+        out["cpu_options"] = capo_ec2.types.host_cpu_options._deserialize_ec2_query(
             child_cpu_options
         )
     return out

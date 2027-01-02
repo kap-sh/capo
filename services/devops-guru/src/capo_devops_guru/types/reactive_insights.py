@@ -11,7 +11,7 @@ ReactiveInsights: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReactiveInsights:
+def _deserialize_json(data: list) -> ReactiveInsights:
     import capo_devops_guru.types.reactive_insight_summary
 
     out: ReactiveInsights = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReactiveInsights:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.reactive_insight_summary.deserialize_json(item)
+            capo_devops_guru.types.reactive_insight_summary._deserialize_json(item)
         )
     return out

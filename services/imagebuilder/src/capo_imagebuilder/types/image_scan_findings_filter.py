@@ -19,7 +19,7 @@ class ImageScanFindingsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanFindingsFilter) -> dict:
+def _serialize_json(value: ImageScanFindingsFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_json(value: ImageScanFindingsFilter) -> dict:
         import capo_imagebuilder.types.image_scan_findings_filter_values
 
         out["values"] = (
-            capo_imagebuilder.types.image_scan_findings_filter_values.serialize_json(
+            capo_imagebuilder.types.image_scan_findings_filter_values._serialize_json(
                 value["values"]
             )
         )

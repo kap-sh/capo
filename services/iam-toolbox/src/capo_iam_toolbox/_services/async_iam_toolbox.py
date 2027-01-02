@@ -126,7 +126,7 @@ class AsyncIAMToolboxClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIAMToolboxClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -199,7 +199,7 @@ class AsyncIAMToolboxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequestAuthorizationDetails")
         )
         input_: capo_iam_toolbox.types.get_request_authorization_details_input.GetRequestAuthorizationDetailsInput = {
@@ -279,7 +279,7 @@ class AsyncIAMToolboxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequestAuthorizationPolicy")
         )
         input_: capo_iam_toolbox.types.get_request_authorization_policy_input.GetRequestAuthorizationPolicyInput = {
@@ -331,7 +331,7 @@ class AsyncIAMToolboxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestRequestAuthorizationPolicies")
         )
         input_: capo_iam_toolbox.types.test_request_authorization_policies_input.TestRequestAuthorizationPoliciesInput = {

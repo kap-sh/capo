@@ -17,14 +17,14 @@ class GetAuthorizationTokenResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAuthorizationTokenResult:
+def _deserialize_json(data: dict) -> GetAuthorizationTokenResult:
     out: GetAuthorizationTokenResult = {}  # type: ignore[typeddict-item]
     if data.get("authorizationToken") is not None:
         out["authorization_token"] = data["authorizationToken"]
     if data.get("expiration") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["expiration"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["expiration"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["expiration"]
         )
     return out

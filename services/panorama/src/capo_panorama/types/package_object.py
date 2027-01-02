@@ -22,7 +22,7 @@ class PackageObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageObject:
+def _deserialize_json(data: dict) -> PackageObject:
     out: PackageObject = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

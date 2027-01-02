@@ -17,12 +17,12 @@ class ContactAttributesSchemaDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactAttributesSchemaDetail:
+def _deserialize_json(data: dict) -> ContactAttributesSchemaDetail:
     out: ContactAttributesSchemaDetail = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sesv2.types.contact_attribute_type
 
-        out["type"] = capo_sesv2.types.contact_attribute_type.deserialize_json(
+        out["type"] = capo_sesv2.types.contact_attribute_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ContactAttributesSchemaDetail:
         import capo_sesv2.types.contact_attributes_schema_status
 
         out["status"] = (
-            capo_sesv2.types.contact_attributes_schema_status.deserialize_json(
+            capo_sesv2.types.contact_attributes_schema_status._deserialize_json(
                 data["Status"]
             )
         )

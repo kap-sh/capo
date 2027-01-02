@@ -10,9 +10,9 @@ ZonalShiftStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZonalShiftStatus) -> str:
+def _serialize_json(value: ZonalShiftStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ZonalShiftStatus:
+def _deserialize_json(data: str) -> ZonalShiftStatus:
     return cast(ZonalShiftStatus, data)

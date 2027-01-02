@@ -20,19 +20,19 @@ class SalesforceSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceSourceConfiguration) -> dict:
+def _serialize_json(value: SalesforceSourceConfiguration) -> dict:
     out: dict = {}
     out["hostUrl"] = value["host_url"]
     import capo_bedrock_agent.types.salesforce_auth_type
 
-    out["authType"] = capo_bedrock_agent.types.salesforce_auth_type.serialize_json(
+    out["authType"] = capo_bedrock_agent.types.salesforce_auth_type._serialize_json(
         value["auth_type"]
     )
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SalesforceSourceConfiguration:
+def _deserialize_json(data: dict) -> SalesforceSourceConfiguration:
     out: SalesforceSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("hostUrl") is not None:
         out["host_url"] = data["hostUrl"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SalesforceSourceConfiguration:
         import capo_bedrock_agent.types.salesforce_auth_type
 
         out["auth_type"] = (
-            capo_bedrock_agent.types.salesforce_auth_type.deserialize_json(
+            capo_bedrock_agent.types.salesforce_auth_type._deserialize_json(
                 data["authType"]
             )
         )

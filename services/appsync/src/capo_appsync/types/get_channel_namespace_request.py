@@ -17,6 +17,6 @@ class GetChannelNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelNamespaceRequest) -> dict:
+def _serialize_json(value: GetChannelNamespaceRequest) -> dict:
     out: dict = {}
     return out

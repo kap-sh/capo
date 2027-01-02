@@ -20,7 +20,7 @@ class SentimentScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SentimentScore:
+def _deserialize_aws_json_1_1(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("Positive") is not None:
         out["positive"] = float(data["Positive"])
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> SentimentScore:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SentimentScore:
+def _deserialize_cbor(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("Positive") is not None:
         out["positive"] = float(data["Positive"])

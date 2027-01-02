@@ -16,13 +16,15 @@ class DescribeWebAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWebAppResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWebAppResponse:
     out: DescribeWebAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebApp") is not None:
         import capo_transfer.types.described_web_app
 
-        out["web_app"] = capo_transfer.types.described_web_app.deserialize_aws_json_1_1(
-            data["WebApp"]
+        out["web_app"] = (
+            capo_transfer.types.described_web_app._deserialize_aws_json_1_1(
+                data["WebApp"]
+            )
         )
     else:
         raise DeserializationError("DescribeWebAppResponse.web_app required")

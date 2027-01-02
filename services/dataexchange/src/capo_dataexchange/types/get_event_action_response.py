@@ -31,36 +31,36 @@ class GetEventActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEventActionResponse:
+def _deserialize_json(data: dict) -> GetEventActionResponse:
     out: GetEventActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_dataexchange.types.action
 
-        out["action"] = capo_dataexchange.types.action.deserialize_json(data["Action"])
+        out["action"] = capo_dataexchange.types.action._deserialize_json(data["Action"])
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Event") is not None:
         import capo_dataexchange.types.event
 
-        out["event"] = capo_dataexchange.types.event.deserialize_json(data["Event"])
+        out["event"] = capo_dataexchange.types.event._deserialize_json(data["Event"])
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Tags") is not None:
         import capo_dataexchange.types.map_of__string
 
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
+        out["tags"] = capo_dataexchange.types.map_of__string._deserialize_json(
             data["Tags"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

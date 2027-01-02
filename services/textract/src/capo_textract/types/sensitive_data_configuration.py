@@ -21,12 +21,12 @@ class SensitiveDataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SensitiveDataConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SensitiveDataConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.sensitive_data_detection_mode
 
     out["DetectionMode"] = (
-        capo_textract.types.sensitive_data_detection_mode.serialize_aws_json_1_1(
+        capo_textract.types.sensitive_data_detection_mode._serialize_aws_json_1_1(
             value["detection_mode"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: SensitiveDataConfiguration) -> dict:
         import capo_textract.types.pii_entities_configuration
 
         out["PiiEntitiesConfiguration"] = (
-            capo_textract.types.pii_entities_configuration.serialize_aws_json_1_1(
+            capo_textract.types.pii_entities_configuration._serialize_aws_json_1_1(
                 value["pii_entities_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SensitiveDataConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SensitiveDataConfiguration:
     out: SensitiveDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DetectionMode") is not None:
         import capo_textract.types.sensitive_data_detection_mode
 
         out["detection_mode"] = (
-            capo_textract.types.sensitive_data_detection_mode.deserialize_aws_json_1_1(
+            capo_textract.types.sensitive_data_detection_mode._deserialize_aws_json_1_1(
                 data["DetectionMode"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> SensitiveDataConfiguration:
         import capo_textract.types.pii_entities_configuration
 
         out["pii_entities_configuration"] = (
-            capo_textract.types.pii_entities_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.pii_entities_configuration._deserialize_aws_json_1_1(
                 data["PiiEntitiesConfiguration"]
             )
         )
@@ -70,12 +70,12 @@ def deserialize_aws_json_1_1(data: dict) -> SensitiveDataConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SensitiveDataConfiguration) -> dict:
+def _serialize_cbor(value: SensitiveDataConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.sensitive_data_detection_mode
 
     out["DetectionMode"] = (
-        capo_textract.types.sensitive_data_detection_mode.serialize_cbor(
+        capo_textract.types.sensitive_data_detection_mode._serialize_cbor(
             value["detection_mode"]
         )
     )
@@ -83,20 +83,20 @@ def serialize_cbor(value: SensitiveDataConfiguration) -> dict:
         import capo_textract.types.pii_entities_configuration
 
         out["PiiEntitiesConfiguration"] = (
-            capo_textract.types.pii_entities_configuration.serialize_cbor(
+            capo_textract.types.pii_entities_configuration._serialize_cbor(
                 value["pii_entities_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SensitiveDataConfiguration:
+def _deserialize_cbor(data: dict) -> SensitiveDataConfiguration:
     out: SensitiveDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DetectionMode") is not None:
         import capo_textract.types.sensitive_data_detection_mode
 
         out["detection_mode"] = (
-            capo_textract.types.sensitive_data_detection_mode.deserialize_cbor(
+            capo_textract.types.sensitive_data_detection_mode._deserialize_cbor(
                 data["DetectionMode"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> SensitiveDataConfiguration:
         import capo_textract.types.pii_entities_configuration
 
         out["pii_entities_configuration"] = (
-            capo_textract.types.pii_entities_configuration.deserialize_cbor(
+            capo_textract.types.pii_entities_configuration._deserialize_cbor(
                 data["PiiEntitiesConfiguration"]
             )
         )

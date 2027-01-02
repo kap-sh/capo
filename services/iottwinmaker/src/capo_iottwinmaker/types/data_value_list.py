@@ -9,21 +9,21 @@ DataValueList: TypeAlias = list["capo_iottwinmaker.types.data_value.DataValue"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataValueList) -> list:
+def _serialize_json(value: DataValueList) -> list:
     import capo_iottwinmaker.types.data_value
 
     out: list = []
     for item in value:
-        out.append(capo_iottwinmaker.types.data_value.serialize_json(item))
+        out.append(capo_iottwinmaker.types.data_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DataValueList:
+def _deserialize_json(data: list) -> DataValueList:
     import capo_iottwinmaker.types.data_value
 
     out: DataValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iottwinmaker.types.data_value.deserialize_json(item))
+        out.append(capo_iottwinmaker.types.data_value._deserialize_json(item))
     return out

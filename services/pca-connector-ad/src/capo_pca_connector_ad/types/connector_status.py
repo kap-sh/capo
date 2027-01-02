@@ -11,5 +11,5 @@ ConnectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConnectorStatus:
+def _deserialize_json(data: str) -> ConnectorStatus:
     return cast(ConnectorStatus, data)

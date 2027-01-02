@@ -21,13 +21,13 @@ class ControlFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlFilter) -> dict:
+def _serialize_json(value: ControlFilter) -> dict:
     out: dict = {}
     if "implementations" in value:
         import capo_controlcatalog.types.implementation_filter
 
         out["Implementations"] = (
-            capo_controlcatalog.types.implementation_filter.serialize_json(
+            capo_controlcatalog.types.implementation_filter._serialize_json(
                 value["implementations"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: ControlFilter) -> dict:
         import capo_controlcatalog.types.governed_provider_filter_list
 
         out["GovernedProviders"] = (
-            capo_controlcatalog.types.governed_provider_filter_list.serialize_json(
+            capo_controlcatalog.types.governed_provider_filter_list._serialize_json(
                 value["governed_providers"]
             )
         )

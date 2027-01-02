@@ -21,7 +21,7 @@ class TemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateInput:
+def _deserialize_json(data: dict) -> TemplateInput:
     out: TemplateInput = {}  # type: ignore[typeddict-item]
     if data.get("inputName") is not None:
         out["input_name"] = data["inputName"]

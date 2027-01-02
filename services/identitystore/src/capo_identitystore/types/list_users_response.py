@@ -17,12 +17,12 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_identitystore.types.users
 
-        out["users"] = capo_identitystore.types.users.deserialize_aws_json_1_1(
+        out["users"] = capo_identitystore.types.users._deserialize_aws_json_1_1(
             data["Users"]
         )
     else:
@@ -32,10 +32,10 @@ def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     return out
 
 
-def redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_identitystore.types.users
 
-        out["users"] = capo_identitystore.types.users.redact_sensitive(value["users"])
+        out["users"] = capo_identitystore.types.users._redact_sensitive(value["users"])
     return out

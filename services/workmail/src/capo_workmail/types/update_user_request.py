@@ -57,14 +57,14 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]
     if "role" in value:
         import capo_workmail.types.user_role
 
-        out["Role"] = capo_workmail.types.user_role.serialize_aws_json_1_1(
+        out["Role"] = capo_workmail.types.user_role._serialize_aws_json_1_1(
             value["role"]
         )
     if "display_name" in value:
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ BatchGetEventErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchGetEventErrorList:
+def _deserialize_aws_json_1_0(data: list) -> BatchGetEventErrorList:
     import capo_opensearchmemory.types.batch_get_event_error
 
     out: BatchGetEventErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchGetEventErrorList:
         if item is None:
             continue
         out.append(
-            capo_opensearchmemory.types.batch_get_event_error.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.batch_get_event_error._deserialize_aws_json_1_0(
                 item
             )
         )

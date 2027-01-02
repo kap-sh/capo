@@ -19,13 +19,13 @@ class AssociateResourceTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateResourceTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateResourceTypesRequest) -> dict:
     out: dict = {}
     out["ConfigurationRecorderArn"] = value["configuration_recorder_arn"]
     import capo_config_service.types.resource_type_list
 
     out["ResourceTypes"] = (
-        capo_config_service.types.resource_type_list.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type_list._serialize_aws_json_1_1(
             value["resource_types"]
         )
     )

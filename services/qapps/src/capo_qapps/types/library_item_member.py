@@ -41,7 +41,7 @@ class LibraryItemMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LibraryItemMember:
+def _deserialize_json(data: dict) -> LibraryItemMember:
     out: LibraryItemMember = {}  # type: ignore[typeddict-item]
     if data.get("libraryItemId") is not None:
         out["library_item_id"] = data["libraryItemId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> LibraryItemMember:
     if data.get("categories") is not None:
         import capo_qapps.types.category_list
 
-        out["categories"] = capo_qapps.types.category_list.deserialize_json(
+        out["categories"] = capo_qapps.types.category_list._deserialize_json(
             data["categories"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> LibraryItemMember:
     if data.get("createdAt") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["created_at"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["created_at"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> LibraryItemMember:
     if data.get("updatedAt") is not None:
         import capo_qapps.types.q_apps_timestamp
 
-        out["updated_at"] = capo_qapps.types.q_apps_timestamp.deserialize_json(
+        out["updated_at"] = capo_qapps.types.q_apps_timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:

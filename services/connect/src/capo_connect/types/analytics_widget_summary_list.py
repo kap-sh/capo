@@ -11,12 +11,12 @@ AnalyticsWidgetSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsWidgetSummaryList:
+def _deserialize_json(data: list) -> AnalyticsWidgetSummaryList:
     import capo_connect.types.analytics_widget_summary
 
     out: AnalyticsWidgetSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.analytics_widget_summary.deserialize_json(item))
+        out.append(capo_connect.types.analytics_widget_summary._deserialize_json(item))
     return out

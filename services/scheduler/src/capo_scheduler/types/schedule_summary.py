@@ -36,7 +36,7 @@ class ScheduleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduleSummary:
+def _deserialize_json(data: dict) -> ScheduleSummary:
     out: ScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,21 +49,21 @@ def deserialize_json(data: dict) -> ScheduleSummary:
     if data.get("CreationDate") is not None:
         import capo_scheduler.types.creation_date
 
-        out["creation_date"] = capo_scheduler.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_scheduler.types.creation_date._deserialize_json(
             data["CreationDate"]
         )
     if data.get("LastModificationDate") is not None:
         import capo_scheduler.types.last_modification_date
 
         out["last_modification_date"] = (
-            capo_scheduler.types.last_modification_date.deserialize_json(
+            capo_scheduler.types.last_modification_date._deserialize_json(
                 data["LastModificationDate"]
             )
         )
     if data.get("Target") is not None:
         import capo_scheduler.types.target_summary
 
-        out["target"] = capo_scheduler.types.target_summary.deserialize_json(
+        out["target"] = capo_scheduler.types.target_summary._deserialize_json(
             data["Target"]
         )
     return out

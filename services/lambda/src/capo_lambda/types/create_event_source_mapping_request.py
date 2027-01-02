@@ -129,7 +129,7 @@ class CreateEventSourceMappingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
+def _serialize_json(value: CreateEventSourceMappingRequest) -> dict:
     out: dict = {}
     if "event_source_arn" in value:
         out["EventSourceArn"] = value["event_source_arn"]
@@ -141,7 +141,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
     if "filter_criteria" in value:
         import capo_lambda.types.filter_criteria
 
-        out["FilterCriteria"] = capo_lambda.types.filter_criteria.serialize_json(
+        out["FilterCriteria"] = capo_lambda.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     if "kms_key_arn" in value:
@@ -150,7 +150,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.event_source_mapping_metrics_config
 
         out["MetricsConfig"] = (
-            capo_lambda.types.event_source_mapping_metrics_config.serialize_json(
+            capo_lambda.types.event_source_mapping_metrics_config._serialize_json(
                 value["metrics_config"]
             )
         )
@@ -158,14 +158,14 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.event_source_mapping_logging_config
 
         out["LoggingConfig"] = (
-            capo_lambda.types.event_source_mapping_logging_config.serialize_json(
+            capo_lambda.types.event_source_mapping_logging_config._serialize_json(
                 value["logging_config"]
             )
         )
     if "scaling_config" in value:
         import capo_lambda.types.scaling_config
 
-        out["ScalingConfig"] = capo_lambda.types.scaling_config.serialize_json(
+        out["ScalingConfig"] = capo_lambda.types.scaling_config._serialize_json(
             value["scaling_config"]
         )
     if "maximum_batching_window_in_seconds" in value:
@@ -178,20 +178,20 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.event_source_position
 
         out["StartingPosition"] = (
-            capo_lambda.types.event_source_position.serialize_json(
+            capo_lambda.types.event_source_position._serialize_json(
                 value["starting_position"]
             )
         )
     if "starting_position_timestamp" in value:
         import capo_lambda.types.date
 
-        out["StartingPositionTimestamp"] = capo_lambda.types.date.serialize_json(
+        out["StartingPositionTimestamp"] = capo_lambda.types.date._serialize_json(
             value["starting_position_timestamp"]
         )
     if "destination_config" in value:
         import capo_lambda.types.destination_config
 
-        out["DestinationConfig"] = capo_lambda.types.destination_config.serialize_json(
+        out["DestinationConfig"] = capo_lambda.types.destination_config._serialize_json(
             value["destination_config"]
         )
     if "maximum_record_age_in_seconds" in value:
@@ -203,22 +203,22 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
     if "tags" in value:
         import capo_lambda.types.tags
 
-        out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_lambda.types.tags._serialize_json(value["tags"])
     if "tumbling_window_in_seconds" in value:
         out["TumblingWindowInSeconds"] = value["tumbling_window_in_seconds"]
     if "topics" in value:
         import capo_lambda.types.topics
 
-        out["Topics"] = capo_lambda.types.topics.serialize_json(value["topics"])
+        out["Topics"] = capo_lambda.types.topics._serialize_json(value["topics"])
     if "queues" in value:
         import capo_lambda.types.queues
 
-        out["Queues"] = capo_lambda.types.queues.serialize_json(value["queues"])
+        out["Queues"] = capo_lambda.types.queues._serialize_json(value["queues"])
     if "source_access_configurations" in value:
         import capo_lambda.types.source_access_configurations
 
         out["SourceAccessConfigurations"] = (
-            capo_lambda.types.source_access_configurations.serialize_json(
+            capo_lambda.types.source_access_configurations._serialize_json(
                 value["source_access_configurations"]
             )
         )
@@ -226,7 +226,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.self_managed_event_source
 
         out["SelfManagedEventSource"] = (
-            capo_lambda.types.self_managed_event_source.serialize_json(
+            capo_lambda.types.self_managed_event_source._serialize_json(
                 value["self_managed_event_source"]
             )
         )
@@ -234,7 +234,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.function_response_type_list
 
         out["FunctionResponseTypes"] = (
-            capo_lambda.types.function_response_type_list.serialize_json(
+            capo_lambda.types.function_response_type_list._serialize_json(
                 value["function_response_types"]
             )
         )
@@ -242,7 +242,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.amazon_managed_kafka_event_source_config
 
         out["AmazonManagedKafkaEventSourceConfig"] = (
-            capo_lambda.types.amazon_managed_kafka_event_source_config.serialize_json(
+            capo_lambda.types.amazon_managed_kafka_event_source_config._serialize_json(
                 value["amazon_managed_kafka_event_source_config"]
             )
         )
@@ -250,7 +250,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.self_managed_kafka_event_source_config
 
         out["SelfManagedKafkaEventSourceConfig"] = (
-            capo_lambda.types.self_managed_kafka_event_source_config.serialize_json(
+            capo_lambda.types.self_managed_kafka_event_source_config._serialize_json(
                 value["self_managed_kafka_event_source_config"]
             )
         )
@@ -258,7 +258,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.document_db_event_source_config
 
         out["DocumentDBEventSourceConfig"] = (
-            capo_lambda.types.document_db_event_source_config.serialize_json(
+            capo_lambda.types.document_db_event_source_config._serialize_json(
                 value["document_db_event_source_config"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_json(value: CreateEventSourceMappingRequest) -> dict:
         import capo_lambda.types.provisioned_poller_config
 
         out["ProvisionedPollerConfig"] = (
-            capo_lambda.types.provisioned_poller_config.serialize_json(
+            capo_lambda.types.provisioned_poller_config._serialize_json(
                 value["provisioned_poller_config"]
             )
         )

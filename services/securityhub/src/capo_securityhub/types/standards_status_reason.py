@@ -16,13 +16,13 @@ class StandardsStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardsStatusReason:
+def _deserialize_json(data: dict) -> StandardsStatusReason:
     out: StandardsStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("StatusReasonCode") is not None:
         import capo_securityhub.types.status_reason_code
 
         out["status_reason_code"] = (
-            capo_securityhub.types.status_reason_code.deserialize_json(
+            capo_securityhub.types.status_reason_code._deserialize_json(
                 data["StatusReasonCode"]
             )
         )

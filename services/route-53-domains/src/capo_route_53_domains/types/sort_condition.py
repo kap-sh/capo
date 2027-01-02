@@ -17,36 +17,36 @@ class SortCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortCondition) -> dict:
+def _serialize_aws_json_1_1(value: SortCondition) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.list_domains_attribute_name
 
     out["Name"] = (
-        capo_route_53_domains.types.list_domains_attribute_name.serialize_aws_json_1_1(
+        capo_route_53_domains.types.list_domains_attribute_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
     import capo_route_53_domains.types.sort_order
 
-    out["SortOrder"] = capo_route_53_domains.types.sort_order.serialize_aws_json_1_1(
+    out["SortOrder"] = capo_route_53_domains.types.sort_order._serialize_aws_json_1_1(
         value["sort_order"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SortCondition) -> dict:
+def _serialize_cbor(value: SortCondition) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.list_domains_attribute_name
 
     out["Name"] = (
-        capo_route_53_domains.types.list_domains_attribute_name.serialize_cbor(
+        capo_route_53_domains.types.list_domains_attribute_name._serialize_cbor(
             value["name"]
         )
     )
     import capo_route_53_domains.types.sort_order
 
-    out["SortOrder"] = capo_route_53_domains.types.sort_order.serialize_cbor(
+    out["SortOrder"] = capo_route_53_domains.types.sort_order._serialize_cbor(
         value["sort_order"]
     )
     return out

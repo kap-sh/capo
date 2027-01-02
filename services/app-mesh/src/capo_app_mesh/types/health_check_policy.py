@@ -36,7 +36,7 @@ class HealthCheckPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthCheckPolicy) -> dict:
+def _serialize_json(value: HealthCheckPolicy) -> dict:
     out: dict = {}
     out["timeoutMillis"] = value["timeout_millis"]
     out["intervalMillis"] = value["interval_millis"]
@@ -50,7 +50,7 @@ def serialize_json(value: HealthCheckPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HealthCheckPolicy:
+def _deserialize_json(data: dict) -> HealthCheckPolicy:
     out: HealthCheckPolicy = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMillis") is not None:
         out["timeout_millis"] = data["timeoutMillis"]

@@ -31,7 +31,7 @@ class ConversationLevelTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
+def _deserialize_json(data: dict) -> ConversationLevelTestResultItem:
     out: ConversationLevelTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["end_to_end_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["endToEndResult"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["speech_transcription_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["speechTranscriptionResult"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
         import capo_lex_models_v2.types.conversation_level_intent_classification_results
 
         out["intent_classification_results"] = (
-            capo_lex_models_v2.types.conversation_level_intent_classification_results.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_intent_classification_results._deserialize_json(
                 data["intentClassificationResults"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ConversationLevelTestResultItem:
         import capo_lex_models_v2.types.conversation_level_slot_resolution_results
 
         out["slot_resolution_results"] = (
-            capo_lex_models_v2.types.conversation_level_slot_resolution_results.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_slot_resolution_results._deserialize_json(
                 data["slotResolutionResults"]
             )
         )

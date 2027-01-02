@@ -7,5 +7,5 @@ AcmUpdateType: TypeAlias = Literal["DOMAIN_VALIDATION_METHOD",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AcmUpdateType:
+def _deserialize_aws_json_1_1(data: str) -> AcmUpdateType:
     return cast(AcmUpdateType, data)

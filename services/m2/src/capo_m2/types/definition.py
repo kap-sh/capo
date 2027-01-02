@@ -26,7 +26,7 @@ Definition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Definition) -> dict:
+def _serialize_json(value: Definition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Definition: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -17,12 +17,12 @@ class ListRepositoriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRepositoriesResponse:
+def _deserialize_json(data: dict) -> ListRepositoriesResponse:
     out: ListRepositoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Repositories") is not None:
         import capo_amplifygen3.types.repository_list
 
-        out["repositories"] = capo_amplifygen3.types.repository_list.deserialize_json(
+        out["repositories"] = capo_amplifygen3.types.repository_list._deserialize_json(
             data["Repositories"]
         )
     else:

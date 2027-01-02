@@ -25,7 +25,7 @@ class ListFraudstersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFraudstersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFraudstersRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     if "watchlist_id" in value:

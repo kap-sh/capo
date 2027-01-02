@@ -17,12 +17,12 @@ class ListSubCheckRuleResultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubCheckRuleResultsOutput:
+def _deserialize_json(data: dict) -> ListSubCheckRuleResultsOutput:
     out: ListSubCheckRuleResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleResults") is not None:
         import capo_ssm_sap.types.rule_result_list
 
-        out["rule_results"] = capo_ssm_sap.types.rule_result_list.deserialize_json(
+        out["rule_results"] = capo_ssm_sap.types.rule_result_list._deserialize_json(
             data["RuleResults"]
         )
     if data.get("NextToken") is not None:

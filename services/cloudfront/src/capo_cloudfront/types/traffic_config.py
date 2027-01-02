@@ -26,35 +26,35 @@ class TrafficConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrafficConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TrafficConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "single_weight_config" in value:
         import capo_cloudfront.types.continuous_deployment_single_weight_config
 
-        capo_cloudfront.types.continuous_deployment_single_weight_config.serialize_xml(
+        capo_cloudfront.types.continuous_deployment_single_weight_config._serialize_xml(
             value["single_weight_config"], el, "SingleWeightConfig"
         )
     if "single_header_config" in value:
         import capo_cloudfront.types.continuous_deployment_single_header_config
 
-        capo_cloudfront.types.continuous_deployment_single_header_config.serialize_xml(
+        capo_cloudfront.types.continuous_deployment_single_header_config._serialize_xml(
             value["single_header_config"], el, "SingleHeaderConfig"
         )
     import capo_cloudfront.types.continuous_deployment_policy_type
 
-    capo_cloudfront.types.continuous_deployment_policy_type.serialize_xml(
+    capo_cloudfront.types.continuous_deployment_policy_type._serialize_xml(
         value["type"], el, "Type"
     )
 
 
-def deserialize_xml(el: Element) -> TrafficConfig:
+def _deserialize_xml(el: Element) -> TrafficConfig:
     out: TrafficConfig = {}  # type: ignore[typeddict-item]
     child_single_weight_config = el.find("SingleWeightConfig")
     if child_single_weight_config is not None:
         import capo_cloudfront.types.continuous_deployment_single_weight_config
 
         out["single_weight_config"] = (
-            capo_cloudfront.types.continuous_deployment_single_weight_config.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_single_weight_config._deserialize_xml(
                 child_single_weight_config
             )
         )
@@ -63,7 +63,7 @@ def deserialize_xml(el: Element) -> TrafficConfig:
         import capo_cloudfront.types.continuous_deployment_single_header_config
 
         out["single_header_config"] = (
-            capo_cloudfront.types.continuous_deployment_single_header_config.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_single_header_config._deserialize_xml(
                 child_single_header_config
             )
         )
@@ -72,7 +72,7 @@ def deserialize_xml(el: Element) -> TrafficConfig:
         import capo_cloudfront.types.continuous_deployment_policy_type
 
         out["type"] = (
-            capo_cloudfront.types.continuous_deployment_policy_type.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_type._deserialize_xml(
                 child_type
             )
         )

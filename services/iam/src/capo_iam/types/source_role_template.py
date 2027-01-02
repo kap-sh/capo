@@ -19,7 +19,7 @@ class SourceRoleTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SourceRoleTemplate:
+def _deserialize_query(el: Element) -> SourceRoleTemplate:
     out: SourceRoleTemplate = {}  # type: ignore[typeddict-item]
     child_template_arn = el.find("TemplateArn")
     if child_template_arn is not None:

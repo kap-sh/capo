@@ -19,7 +19,7 @@ class AddHeaderAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AddHeaderAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,7 +27,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}HeaderValue", str(value["header_value"])))
 
 
-def deserialize_query(el: Element) -> AddHeaderAction:
+def _deserialize_query(el: Element) -> AddHeaderAction:
     out: AddHeaderAction = {}  # type: ignore[typeddict-item]
     child_header_name = el.find("HeaderName")
     if child_header_name is not None:

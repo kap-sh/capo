@@ -22,7 +22,7 @@ class ListReplicationBackfillsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListReplicationBackfillsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListReplicationBackfillsResponse:
     out: ListReplicationBackfillsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReplicationBackfillsResponse:
         import capo_ecr.types.replication_backfill_summary_list
 
         out["backfills"] = (
-            capo_ecr.types.replication_backfill_summary_list.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_summary_list._deserialize_aws_json_1_1(
                 data["backfills"]
             )
         )

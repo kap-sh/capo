@@ -34,7 +34,7 @@ class BatchCreateBillingAdjustmentRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
+def _serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["originalInvoiceId"] = value["original_invoice_id"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestEntry) -> d
     import capo_marketplace_agreement.types.billing_adjustment_reason_code
 
     out["adjustmentReasonCode"] = (
-        capo_marketplace_agreement.types.billing_adjustment_reason_code.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.billing_adjustment_reason_code._serialize_aws_json_1_0(
             value["adjustment_reason_code"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestEntry) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
+def _serialize_cbor(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["originalInvoiceId"] = value["original_invoice_id"]
@@ -63,7 +63,7 @@ def serialize_cbor(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
     import capo_marketplace_agreement.types.billing_adjustment_reason_code
 
     out["adjustmentReasonCode"] = (
-        capo_marketplace_agreement.types.billing_adjustment_reason_code.serialize_cbor(
+        capo_marketplace_agreement.types.billing_adjustment_reason_code._serialize_cbor(
             value["adjustment_reason_code"]
         )
     )
@@ -73,7 +73,9 @@ def serialize_cbor(value: BatchCreateBillingAdjustmentRequestEntry) -> dict:
     return out
 
 
-def redact_sensitive(value: BatchCreateBillingAdjustmentRequestEntry) -> dict[str, Any]:
+def _redact_sensitive(
+    value: BatchCreateBillingAdjustmentRequestEntry,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

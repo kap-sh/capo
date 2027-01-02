@@ -55,7 +55,7 @@ class BlueGreenDeployment(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BlueGreenDeployment:
+def _deserialize_query(el: Element) -> BlueGreenDeployment:
     out: BlueGreenDeployment = {}  # type: ignore[typeddict-item]
     child_blue_green_deployment_identifier = el.find("BlueGreenDeploymentIdentifier")
     if child_blue_green_deployment_identifier is not None:
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> BlueGreenDeployment:
         import capo_rds.types.switchover_detail_list
 
         out["switchover_details"] = (
-            capo_rds.types.switchover_detail_list.deserialize_query(
+            capo_rds.types.switchover_detail_list._deserialize_query(
                 child_switchover_details
             )
         )
@@ -86,8 +86,10 @@ def deserialize_query(el: Element) -> BlueGreenDeployment:
     if child_tasks is not None:
         import capo_rds.types.blue_green_deployment_task_list
 
-        out["tasks"] = capo_rds.types.blue_green_deployment_task_list.deserialize_query(
-            child_tasks
+        out["tasks"] = (
+            capo_rds.types.blue_green_deployment_task_list._deserialize_query(
+                child_tasks
+            )
         )
     child_status = el.find("Status")
     if child_status is not None:
@@ -99,15 +101,19 @@ def deserialize_query(el: Element) -> BlueGreenDeployment:
     if child_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["create_time"] = capo_rds.types.t_stamp.deserialize_query(child_create_time)
+        out["create_time"] = capo_rds.types.t_stamp._deserialize_query(
+            child_create_time
+        )
     child_delete_time = el.find("DeleteTime")
     if child_delete_time is not None:
         import capo_rds.types.t_stamp
 
-        out["delete_time"] = capo_rds.types.t_stamp.deserialize_query(child_delete_time)
+        out["delete_time"] = capo_rds.types.t_stamp._deserialize_query(
+            child_delete_time
+        )
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

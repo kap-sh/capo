@@ -532,7 +532,7 @@ class AsyncS3Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncS3ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -639,7 +639,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AbortMultipartUpload")
         )
         input_: capo_s3.types.abort_multipart_upload_request.AbortMultipartUploadRequest = {
@@ -768,7 +768,7 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.complete_multipart_upload_request
 
-            return capo_s3.types.complete_multipart_upload_request.redact_sensitive(
+            return capo_s3.types.complete_multipart_upload_request._redact_sensitive(
                 input_
             )
 
@@ -777,11 +777,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.complete_multipart_upload_output
 
-            return capo_s3.types.complete_multipart_upload_output.redact_sensitive(
+            return capo_s3.types.complete_multipart_upload_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CompleteMultipartUpload",
@@ -1034,16 +1034,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.copy_object_request
 
-            return capo_s3.types.copy_object_request.redact_sensitive(input_)
+            return capo_s3.types.copy_object_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.copy_object_output.CopyObjectOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.copy_object_output
 
-            return capo_s3.types.copy_object_output.redact_sensitive(output)
+            return capo_s3.types.copy_object_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CopyObject", redact_input=_redact_input, redact_output=_redact_output
@@ -1230,7 +1230,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBucket")
         )
         input_: capo_s3.types.create_bucket_request.CreateBucketRequest = {
@@ -1303,7 +1303,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBucketMetadataConfiguration")
         )
         input_: capo_s3.types.create_bucket_metadata_configuration_request.CreateBucketMetadataConfigurationRequest = {
@@ -1363,7 +1363,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBucketMetadataTableConfiguration")
         )
         input_: capo_s3.types.create_bucket_metadata_table_configuration_request.CreateBucketMetadataTableConfigurationRequest = {
@@ -1527,7 +1527,7 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.create_multipart_upload_request
 
-            return capo_s3.types.create_multipart_upload_request.redact_sensitive(
+            return capo_s3.types.create_multipart_upload_request._redact_sensitive(
                 input_
             )
 
@@ -1536,9 +1536,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.create_multipart_upload_output
 
-            return capo_s3.types.create_multipart_upload_output.redact_sensitive(output)
+            return capo_s3.types.create_multipart_upload_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMultipartUpload",
@@ -1679,16 +1681,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.create_session_request
 
-            return capo_s3.types.create_session_request.redact_sensitive(input_)
+            return capo_s3.types.create_session_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.create_session_output.CreateSessionOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.create_session_output
 
-            return capo_s3.types.create_session_output.redact_sensitive(output)
+            return capo_s3.types.create_session_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSession",
@@ -1754,7 +1756,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucket")
         )
         input_: capo_s3.types.delete_bucket_request.DeleteBucketRequest = {
@@ -1803,7 +1805,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketAnalyticsConfiguration")
         )
         input_: capo_s3.types.delete_bucket_analytics_configuration_request.DeleteBucketAnalyticsConfigurationRequest = {
@@ -1857,7 +1859,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketCors")
         )
         input_: capo_s3.types.delete_bucket_cors_request.DeleteBucketCorsRequest = {
@@ -1904,7 +1906,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketEncryption")
         )
         input_: capo_s3.types.delete_bucket_encryption_request.DeleteBucketEncryptionRequest = {
@@ -1953,7 +1955,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteBucketIntelligentTieringConfiguration"),
         )
@@ -2004,7 +2006,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketInventoryConfiguration")
         )
         input_: capo_s3.types.delete_bucket_inventory_configuration_request.DeleteBucketInventoryConfigurationRequest = {
@@ -2058,7 +2060,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketLifecycle")
         )
         input_: capo_s3.types.delete_bucket_lifecycle_request.DeleteBucketLifecycleRequest = {
@@ -2105,7 +2107,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketMetadataConfiguration")
         )
         input_: capo_s3.types.delete_bucket_metadata_configuration_request.DeleteBucketMetadataConfigurationRequest = {
@@ -2152,7 +2154,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketMetadataTableConfiguration")
         )
         input_: capo_s3.types.delete_bucket_metadata_table_configuration_request.DeleteBucketMetadataTableConfigurationRequest = {
@@ -2201,7 +2203,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketMetricsConfiguration")
         )
         input_: capo_s3.types.delete_bucket_metrics_configuration_request.DeleteBucketMetricsConfigurationRequest = {
@@ -2249,7 +2251,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketOwnershipControls")
         )
         input_: capo_s3.types.delete_bucket_ownership_controls_request.DeleteBucketOwnershipControlsRequest = {
@@ -2302,7 +2304,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketPolicy")
         )
         input_: capo_s3.types.delete_bucket_policy_request.DeleteBucketPolicyRequest = {
@@ -2355,7 +2357,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketReplication")
         )
         input_: capo_s3.types.delete_bucket_replication_request.DeleteBucketReplicationRequest = {
@@ -2408,7 +2410,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketTagging")
         )
         input_: capo_s3.types.delete_bucket_tagging_request.DeleteBucketTaggingRequest = {
@@ -2461,7 +2463,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketWebsite")
         )
         input_: capo_s3.types.delete_bucket_website_request.DeleteBucketWebsiteRequest = {
@@ -2539,7 +2541,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObject")
         )
         input_: capo_s3.types.delete_object_request.DeleteObjectRequest = {
@@ -2614,7 +2616,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObjectAnnotation")
         )
         input_: capo_s3.types.delete_object_annotation_request.DeleteObjectAnnotationRequest = {
@@ -2694,7 +2696,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObjects")
         )
         input_: capo_s3.types.delete_objects_request.DeleteObjectsRequest = {
@@ -2766,7 +2768,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObjectTagging")
         )
         input_: capo_s3.types.delete_object_tagging_request.DeleteObjectTaggingRequest = {
@@ -2816,7 +2818,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublicAccessBlock")
         )
         input_: capo_s3.types.delete_public_access_block_request.DeletePublicAccessBlockRequest = {
@@ -2865,7 +2867,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketAbac")
         )
         input_: capo_s3.types.get_bucket_abac_request.GetBucketAbacRequest = {
@@ -2915,7 +2917,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketAccelerateConfiguration")
         )
         input_: capo_s3.types.get_bucket_accelerate_configuration_request.GetBucketAccelerateConfigurationRequest = {
@@ -2966,7 +2968,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketAcl")
         )
         input_: capo_s3.types.get_bucket_acl_request.GetBucketAclRequest = {
@@ -3017,7 +3019,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketAnalyticsConfiguration")
         )
         input_: capo_s3.types.get_bucket_analytics_configuration_request.GetBucketAnalyticsConfigurationRequest = {
@@ -3073,7 +3075,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketCors")
         )
         input_: capo_s3.types.get_bucket_cors_request.GetBucketCorsRequest = {
@@ -3122,7 +3124,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketDefaultStorageClass")
         )
         input_: capo_s3.types.get_bucket_default_storage_class_request.GetBucketDefaultStorageClassRequest = {
@@ -3176,9 +3178,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_bucket_encryption_output
 
-            return capo_s3.types.get_bucket_encryption_output.redact_sensitive(output)
+            return capo_s3.types.get_bucket_encryption_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBucketEncryption", redact_output=_redact_output),
         )
@@ -3230,7 +3232,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBucketIntelligentTieringConfiguration"),
         )
@@ -3288,11 +3290,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_bucket_inventory_configuration_output
 
-            return capo_s3.types.get_bucket_inventory_configuration_output.redact_sensitive(
+            return capo_s3.types.get_bucket_inventory_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetBucketInventoryConfiguration", redact_output=_redact_output
@@ -3351,7 +3353,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketLifecycleConfiguration")
         )
         input_: capo_s3.types.get_bucket_lifecycle_configuration_request.GetBucketLifecycleConfigurationRequest = {
@@ -3406,7 +3408,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketLocation")
         )
         input_: capo_s3.types.get_bucket_location_request.GetBucketLocationRequest = {
@@ -3455,7 +3457,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketLogging")
         )
         input_: capo_s3.types.get_bucket_logging_request.GetBucketLoggingRequest = {
@@ -3504,7 +3506,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketMetadataConfiguration")
         )
         input_: capo_s3.types.get_bucket_metadata_configuration_request.GetBucketMetadataConfigurationRequest = {
@@ -3553,7 +3555,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketMetadataTableConfiguration")
         )
         input_: capo_s3.types.get_bucket_metadata_table_configuration_request.GetBucketMetadataTableConfigurationRequest = {
@@ -3604,7 +3606,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketMetricsConfiguration")
         )
         input_: capo_s3.types.get_bucket_metrics_configuration_request.GetBucketMetricsConfigurationRequest = {
@@ -3654,7 +3656,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketNotificationConfiguration")
         )
         input_: capo_s3.types.get_bucket_notification_configuration_request.GetBucketNotificationConfigurationRequest = {
@@ -3703,7 +3705,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketOwnershipControls")
         )
         input_: capo_s3.types.get_bucket_ownership_controls_request.GetBucketOwnershipControlsRequest = {
@@ -3758,7 +3760,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketPolicy")
         )
         input_: capo_s3.types.get_bucket_policy_request.GetBucketPolicyRequest = {
@@ -3807,7 +3809,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketPolicyStatus")
         )
         input_: capo_s3.types.get_bucket_policy_status_request.GetBucketPolicyStatusRequest = {
@@ -3862,7 +3864,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketReplication")
         )
         input_: capo_s3.types.get_bucket_replication_request.GetBucketReplicationRequest = {
@@ -3919,7 +3921,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketRequestPayment")
         )
         input_: capo_s3.types.get_bucket_request_payment_request.GetBucketRequestPaymentRequest = {
@@ -3974,7 +3976,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketTagging")
         )
         input_: capo_s3.types.get_bucket_tagging_request.GetBucketTaggingRequest = {
@@ -4029,7 +4031,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketVersioning")
         )
         input_: capo_s3.types.get_bucket_versioning_request.GetBucketVersioningRequest = {
@@ -4084,7 +4086,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketWebsite")
         )
         input_: capo_s3.types.get_bucket_website_request.GetBucketWebsiteRequest = {
@@ -4208,16 +4210,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_object_request
 
-            return capo_s3.types.get_object_request.redact_sensitive(input_)
+            return capo_s3.types.get_object_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.get_object_output.GetObjectOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.get_object_output
 
-            return capo_s3.types.get_object_output.redact_sensitive(output)
+            return capo_s3.types.get_object_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetObject", redact_input=_redact_input, redact_output=_redact_output
@@ -4320,7 +4322,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectAcl")
         )
         input_: capo_s3.types.get_object_acl_request.GetObjectAclRequest = {
@@ -4392,9 +4394,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_object_annotation_output
 
-            return capo_s3.types.get_object_annotation_output.redact_sensitive(output)
+            return capo_s3.types.get_object_annotation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetObjectAnnotation", redact_output=_redact_output),
         )
@@ -4485,9 +4487,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_object_attributes_request
 
-            return capo_s3.types.get_object_attributes_request.redact_sensitive(input_)
+            return capo_s3.types.get_object_attributes_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetObjectAttributes", redact_input=_redact_input),
         )
@@ -4558,7 +4560,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectLegalHold")
         )
         input_: capo_s3.types.get_object_legal_hold_request.GetObjectLegalHoldRequest = {
@@ -4612,7 +4614,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectLockConfiguration")
         )
         input_: capo_s3.types.get_object_lock_configuration_request.GetObjectLockConfigurationRequest = {
@@ -4666,7 +4668,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectRetention")
         )
         input_: capo_s3.types.get_object_retention_request.GetObjectRetentionRequest = {
@@ -4735,7 +4737,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectTagging")
         )
         input_: capo_s3.types.get_object_tagging_request.GetObjectTaggingRequest = {
@@ -4806,9 +4808,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_object_torrent_output
 
-            return capo_s3.types.get_object_torrent_output.redact_sensitive(output)
+            return capo_s3.types.get_object_torrent_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetObjectTorrent", redact_output=_redact_output),
         )
@@ -4882,9 +4884,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.get_part_output
 
-            return capo_s3.types.get_part_output.redact_sensitive(output)
+            return capo_s3.types.get_part_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPart", redact_output=_redact_output)
         )
         input_: capo_s3.types.get_part_request.GetPartRequest = {
@@ -4944,7 +4946,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicAccessBlock")
         )
         input_: capo_s3.types.get_public_access_block_request.GetPublicAccessBlockRequest = {
@@ -5000,7 +5002,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("HeadBucket")
         )
         input_: capo_s3.types.head_bucket_request.HeadBucketRequest = {"bucket": bucket}
@@ -5214,16 +5216,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.head_object_request
 
-            return capo_s3.types.head_object_request.redact_sensitive(input_)
+            return capo_s3.types.head_object_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.head_object_output.HeadObjectOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.head_object_output
 
-            return capo_s3.types.head_object_output.redact_sensitive(output)
+            return capo_s3.types.head_object_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "HeadObject", redact_input=_redact_input, redact_output=_redact_output
@@ -5566,7 +5568,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBucketAnalyticsConfigurations")
         )
         input_: capo_s3.types.list_bucket_analytics_configurations_request.ListBucketAnalyticsConfigurationsRequest = {
@@ -5619,7 +5621,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBucketIntelligentTieringConfigurations"),
         )
@@ -5678,11 +5680,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.list_bucket_inventory_configurations_output
 
-            return capo_s3.types.list_bucket_inventory_configurations_output.redact_sensitive(
+            return capo_s3.types.list_bucket_inventory_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBucketInventoryConfigurations", redact_output=_redact_output
@@ -5738,7 +5740,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBucketMetricsConfigurations")
         )
         input_: capo_s3.types.list_bucket_metrics_configurations_request.ListBucketMetricsConfigurationsRequest = {
@@ -5799,7 +5801,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuckets")
         )
         input_: capo_s3.types.list_buckets_request.ListBucketsRequest = {}
@@ -5882,7 +5884,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDirectoryBuckets")
         )
         input_: capo_s3.types.list_directory_buckets_request.ListDirectoryBucketsRequest = {}
@@ -5981,7 +5983,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultipartUploads")
         )
         input_: capo_s3.types.list_multipart_uploads_request.ListMultipartUploadsRequest = {
@@ -6062,7 +6064,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectAnnotations")
         )
         input_: capo_s3.types.list_object_annotations_request.ListObjectAnnotationsRequest = {
@@ -6182,7 +6184,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjects")
         )
         input_: capo_s3.types.list_objects_request.ListObjectsRequest = {
@@ -6272,7 +6274,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectsV2")
         )
         input_: capo_s3.types.list_objects_v2_request.ListObjectsV2Request = {
@@ -6407,7 +6409,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectVersions")
         )
         input_: capo_s3.types.list_object_versions_request.ListObjectVersionsRequest = {
@@ -6504,9 +6506,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.list_parts_request
 
-            return capo_s3.types.list_parts_request.redact_sensitive(input_)
+            return capo_s3.types.list_parts_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParts", redact_input=_redact_input)
         )
         input_: capo_s3.types.list_parts_request.ListPartsRequest = {
@@ -6625,7 +6627,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketAbac")
         )
         input_: capo_s3.types.put_bucket_abac_request.PutBucketAbacRequest = {
@@ -6683,7 +6685,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketAccelerateConfiguration")
         )
         input_: capo_s3.types.put_bucket_accelerate_configuration_request.PutBucketAccelerateConfigurationRequest = {
@@ -6763,7 +6765,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketAcl")
         )
         input_: capo_s3.types.put_bucket_acl_request.PutBucketAclRequest = {
@@ -6832,7 +6834,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketAnalyticsConfiguration")
         )
         input_: capo_s3.types.put_bucket_analytics_configuration_request.PutBucketAnalyticsConfigurationRequest = {
@@ -6895,7 +6897,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketCors")
         )
         input_: capo_s3.types.put_bucket_cors_request.PutBucketCorsRequest = {
@@ -6955,7 +6957,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketDefaultStorageClass")
         )
         input_: capo_s3.types.put_bucket_default_storage_class_request.PutBucketDefaultStorageClassRequest = {
@@ -7019,9 +7021,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.put_bucket_encryption_request
 
-            return capo_s3.types.put_bucket_encryption_request.redact_sensitive(input_)
+            return capo_s3.types.put_bucket_encryption_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutBucketEncryption", redact_input=_redact_input),
         )
@@ -7078,7 +7080,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutBucketIntelligentTieringConfiguration"),
         )
@@ -7137,11 +7139,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.put_bucket_inventory_configuration_request
 
-            return capo_s3.types.put_bucket_inventory_configuration_request.redact_sensitive(
+            return capo_s3.types.put_bucket_inventory_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutBucketInventoryConfiguration", redact_input=_redact_input
@@ -7213,7 +7215,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketLifecycleConfiguration")
         )
         input_: capo_s3.types.put_bucket_lifecycle_configuration_request.PutBucketLifecycleConfigurationRequest = {
@@ -7282,7 +7284,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketLogging")
         )
         input_: capo_s3.types.put_bucket_logging_request.PutBucketLoggingRequest = {
@@ -7338,7 +7340,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketMetricsConfiguration")
         )
         input_: capo_s3.types.put_bucket_metrics_configuration_request.PutBucketMetricsConfigurationRequest = {
@@ -7398,7 +7400,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketNotificationConfiguration")
         )
         input_: capo_s3.types.put_bucket_notification_configuration_request.PutBucketNotificationConfigurationRequest = {
@@ -7456,7 +7458,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketOwnershipControls")
         )
         input_: capo_s3.types.put_bucket_ownership_controls_request.PutBucketOwnershipControlsRequest = {
@@ -7526,7 +7528,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketPolicy")
         )
         input_: capo_s3.types.put_bucket_policy_request.PutBucketPolicyRequest = {
@@ -7597,7 +7599,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketReplication")
         )
         input_: capo_s3.types.put_bucket_replication_request.PutBucketReplicationRequest = {
@@ -7665,7 +7667,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketRequestPayment")
         )
         input_: capo_s3.types.put_bucket_request_payment_request.PutBucketRequestPaymentRequest = {
@@ -7731,7 +7733,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketTagging")
         )
         input_: capo_s3.types.put_bucket_tagging_request.PutBucketTaggingRequest = {
@@ -7799,7 +7801,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketVersioning")
         )
         input_: capo_s3.types.put_bucket_versioning_request.PutBucketVersioningRequest = {
@@ -7867,7 +7869,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketWebsite")
         )
         input_: capo_s3.types.put_bucket_website_request.PutBucketWebsiteRequest = {
@@ -8105,16 +8107,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.put_object_request
 
-            return capo_s3.types.put_object_request.redact_sensitive(input_)
+            return capo_s3.types.put_object_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.put_object_output.PutObjectOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.put_object_output
 
-            return capo_s3.types.put_object_output.redact_sensitive(output)
+            return capo_s3.types.put_object_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutObject", redact_input=_redact_input, redact_output=_redact_output
@@ -8300,7 +8302,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutObjectAcl")
         )
         input_: capo_s3.types.put_object_acl_request.PutObjectAclRequest = {
@@ -8435,9 +8437,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.put_object_annotation_request
 
-            return capo_s3.types.put_object_annotation_request.redact_sensitive(input_)
+            return capo_s3.types.put_object_annotation_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutObjectAnnotation", redact_input=_redact_input),
         )
@@ -8536,7 +8538,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutObjectLegalHold")
         )
         input_: capo_s3.types.put_object_legal_hold_request.PutObjectLegalHoldRequest = {
@@ -8609,7 +8611,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutObjectLockConfiguration")
         )
         input_: capo_s3.types.put_object_lock_configuration_request.PutObjectLockConfigurationRequest = {
@@ -8687,7 +8689,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutObjectRetention")
         )
         input_: capo_s3.types.put_object_retention_request.PutObjectRetentionRequest = {
@@ -8769,7 +8771,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutObjectTagging")
         )
         input_: capo_s3.types.put_object_tagging_request.PutObjectTaggingRequest = {
@@ -8834,7 +8836,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPublicAccessBlock")
         )
         input_: capo_s3.types.put_public_access_block_request.PutPublicAccessBlockRequest = {
@@ -8923,7 +8925,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RenameObject")
         )
         input_: capo_s3.types.rename_object_request.RenameObjectRequest = {
@@ -9015,9 +9017,9 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.restore_object_request
 
-            return capo_s3.types.restore_object_request.redact_sensitive(input_)
+            return capo_s3.types.restore_object_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestoreObject", redact_input=_redact_input),
         )
@@ -9111,16 +9113,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.select_object_content_request
 
-            return capo_s3.types.select_object_content_request.redact_sensitive(input_)
+            return capo_s3.types.select_object_content_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.select_object_content_output.SelectObjectContentOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.select_object_content_output
 
-            return capo_s3.types.select_object_content_output.redact_sensitive(output)
+            return capo_s3.types.select_object_content_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SelectObjectContent",
@@ -9197,7 +9199,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBucketMetadataAnnotationTableConfiguration"),
         )
@@ -9258,7 +9260,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBucketMetadataInventoryTableConfiguration"),
         )
@@ -9319,7 +9321,7 @@ class AsyncS3Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBucketMetadataJournalTableConfiguration"),
         )
@@ -9397,11 +9399,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.update_object_encryption_request
 
-            return capo_s3.types.update_object_encryption_request.redact_sensitive(
+            return capo_s3.types.update_object_encryption_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateObjectEncryption", redact_input=_redact_input),
         )
@@ -9537,16 +9539,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.upload_part_request
 
-            return capo_s3.types.upload_part_request.redact_sensitive(input_)
+            return capo_s3.types.upload_part_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.upload_part_output.UploadPartOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.upload_part_output
 
-            return capo_s3.types.upload_part_output.redact_sensitive(output)
+            return capo_s3.types.upload_part_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UploadPart", redact_input=_redact_input, redact_output=_redact_output
@@ -9710,16 +9712,16 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.upload_part_copy_request
 
-            return capo_s3.types.upload_part_copy_request.redact_sensitive(input_)
+            return capo_s3.types.upload_part_copy_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_s3.types.upload_part_copy_output.UploadPartCopyOutput",
         ) -> dict[str, Any]:
             import capo_s3.types.upload_part_copy_output
 
-            return capo_s3.types.upload_part_copy_output.redact_sensitive(output)
+            return capo_s3.types.upload_part_copy_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UploadPartCopy",
@@ -9939,11 +9941,11 @@ class AsyncS3Client:
         ) -> dict[str, Any]:
             import capo_s3.types.write_get_object_response_request
 
-            return capo_s3.types.write_get_object_response_request.redact_sensitive(
+            return capo_s3.types.write_get_object_response_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("WriteGetObjectResponse", redact_input=_redact_input),
         )
@@ -10069,7 +10071,7 @@ class AsyncS3Client:
         ] = None,
         if_match_size: Optional["capo_s3.types.if_match_size.IfMatchSize"] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.delete_object_request.DeleteObjectRequest" = {
             "bucket": bucket,
             "key": key,
@@ -10165,7 +10167,7 @@ class AsyncS3Client:
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
         checksum_mode: Optional["capo_s3.types.checksum_mode.ChecksumMode"] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.get_object_request.GetObjectRequest" = {
             "bucket": bucket,
             "key": key,
@@ -10283,7 +10285,7 @@ class AsyncS3Client:
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
         checksum_mode: Optional["capo_s3.types.checksum_mode.ChecksumMode"] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.head_object_request.HeadObjectRequest" = {
             "bucket": bucket,
             "key": key,
@@ -10372,7 +10374,7 @@ class AsyncS3Client:
             "capo_s3.types.optional_object_attributes_list.OptionalObjectAttributesList"
         ] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.list_object_versions_request.ListObjectVersionsRequest" = {
             "bucket": bucket
         }
@@ -10526,7 +10528,7 @@ class AsyncS3Client:
         ] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.put_object_request.PutObjectRequest" = {
             "bucket": bucket,
             "key": key,
@@ -10710,7 +10712,7 @@ class AsyncS3Client:
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> str:
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_s3.types.upload_part_request.UploadPartRequest" = {
             "bucket": bucket,
             "key": key,
@@ -10804,7 +10806,7 @@ class AsyncS3Client:
             fields: Form fields with a fixed value, such as ``acl`` or ``Content-Type``. Each is returned in ``fields`` and pinned to its value by the policy.
             conditions: Policy conditions on the fields the uploader adds, such as ``{"type": "starts-with", "field": "Content-Type", "prefix": "image/"}`` or ``{"type": "content-length-range", "min": 0, "max": 1048576}``. An ``eq`` condition has one value to send, so it is returned in ``fields`` like an entry of ``fields``.
         """
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         import capo_s3._operations.amazon_s3.head_bucket
 
         # The form posts to the bucket itself, which is where HeadBucket's request goes.

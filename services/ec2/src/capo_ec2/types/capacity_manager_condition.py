@@ -16,13 +16,13 @@ class CapacityManagerCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CapacityManagerCondition, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "dimension_condition" in value:
         import capo_ec2.types.dimension_condition
 
-        capo_ec2.types.dimension_condition.serialize_ec2_query(
+        capo_ec2.types.dimension_condition._serialize_ec2_query(
             value["dimension_condition"], pairs, f"{key_prefix}DimensionCondition"
         )

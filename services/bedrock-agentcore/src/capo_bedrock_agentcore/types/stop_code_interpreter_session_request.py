@@ -23,7 +23,7 @@ class StopCodeInterpreterSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCodeInterpreterSessionRequest) -> dict:
+def _serialize_json(value: StopCodeInterpreterSessionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

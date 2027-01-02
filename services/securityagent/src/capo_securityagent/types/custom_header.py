@@ -11,7 +11,7 @@ class CustomHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomHeader) -> dict:
+def _serialize_json(value: CustomHeader) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -20,7 +20,7 @@ def serialize_json(value: CustomHeader) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomHeader:
+def _deserialize_json(data: dict) -> CustomHeader:
     out: CustomHeader = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

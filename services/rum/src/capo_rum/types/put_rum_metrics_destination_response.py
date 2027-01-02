@@ -8,6 +8,6 @@ class PutRumMetricsDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutRumMetricsDestinationResponse:
+def _deserialize_json(data: dict) -> PutRumMetricsDestinationResponse:
     out: PutRumMetricsDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

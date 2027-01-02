@@ -50,7 +50,7 @@ class ModifyDBClusterGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBClusterGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -105,7 +105,7 @@ def serialize_query(
     if "routing_endpoint_configuration" in value:
         import capo_rds.types.routing_endpoint_configuration
 
-        capo_rds.types.routing_endpoint_configuration.serialize_query(
+        capo_rds.types.routing_endpoint_configuration._serialize_query(
             value["routing_endpoint_configuration"],
             pairs,
             f"{key_prefix}RoutingEndpointConfiguration",
@@ -127,7 +127,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: ModifyDBClusterGroupMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyDBClusterGroupMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:
         out["admin_user_password"] = "*** Sensitive Data Redacted ***"

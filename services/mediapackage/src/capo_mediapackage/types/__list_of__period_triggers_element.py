@@ -11,18 +11,18 @@ __listOf__PeriodTriggersElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__PeriodTriggersElement) -> list:
+def _serialize_json(value: __listOf__PeriodTriggersElement) -> list:
     import capo_mediapackage.types.__period_triggers_element
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackage.types.__period_triggers_element.serialize_json(item)
+            capo_mediapackage.types.__period_triggers_element._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOf__PeriodTriggersElement:
+def _deserialize_json(data: list) -> __listOf__PeriodTriggersElement:
     import capo_mediapackage.types.__period_triggers_element
 
     out: __listOf__PeriodTriggersElement = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOf__PeriodTriggersElement:
         if item is None:
             continue
         out.append(
-            capo_mediapackage.types.__period_triggers_element.deserialize_json(item)
+            capo_mediapackage.types.__period_triggers_element._deserialize_json(item)
         )
     return out

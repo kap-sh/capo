@@ -42,7 +42,7 @@ class ExportInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ExportInfo:
     out: ExportInfo = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:
         out["export_id"] = data["exportId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
         import capo_application_discovery_service.types.export_status
 
         out["export_status"] = (
-            capo_application_discovery_service.types.export_status.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_status._deserialize_aws_json_1_1(
                 data["exportStatus"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
         import capo_application_discovery_service.types.export_request_time
 
         out["export_request_time"] = (
-            capo_application_discovery_service.types.export_request_time.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_request_time._deserialize_aws_json_1_1(
                 data["exportRequestTime"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
         import capo_application_discovery_service.types.time_stamp
 
         out["requested_start_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["requestedStartTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
         import capo_application_discovery_service.types.time_stamp
 
         out["requested_end_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["requestedEndTime"]
             )
         )

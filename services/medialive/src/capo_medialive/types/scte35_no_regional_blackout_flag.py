@@ -10,9 +10,9 @@ Scte35NoRegionalBlackoutFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35NoRegionalBlackoutFlag) -> str:
+def _serialize_json(value: Scte35NoRegionalBlackoutFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35NoRegionalBlackoutFlag:
+def _deserialize_json(data: str) -> Scte35NoRegionalBlackoutFlag:
     return cast(Scte35NoRegionalBlackoutFlag, data)

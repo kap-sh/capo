@@ -11,7 +11,7 @@ CitationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CitationList:
+def _deserialize_json(data: list) -> CitationList:
     import capo_marketplace_catalog.types.recommendation_citation
 
     out: CitationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CitationList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.recommendation_citation.deserialize_json(
+            capo_marketplace_catalog.types.recommendation_citation._deserialize_json(
                 item
             )
         )

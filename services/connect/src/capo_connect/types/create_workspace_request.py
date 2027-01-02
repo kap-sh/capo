@@ -31,7 +31,7 @@ class CreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceRequest) -> dict:
+def _serialize_json(value: CreateWorkspaceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -39,11 +39,13 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
     if "theme" in value:
         import capo_connect.types.workspace_theme
 
-        out["Theme"] = capo_connect.types.workspace_theme.serialize_json(value["theme"])
+        out["Theme"] = capo_connect.types.workspace_theme._serialize_json(
+            value["theme"]
+        )
     if "title" in value:
         out["Title"] = value["title"]
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

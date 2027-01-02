@@ -17,13 +17,13 @@ class DescribeBundleAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBundleAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBundleAssociationsRequest) -> dict:
     out: dict = {}
     out["BundleId"] = value["bundle_id"]
     import capo_workspaces.types.bundle_associated_resource_type_list
 
     out["AssociatedResourceTypes"] = (
-        capo_workspaces.types.bundle_associated_resource_type_list.serialize_aws_json_1_1(
+        capo_workspaces.types.bundle_associated_resource_type_list._serialize_aws_json_1_1(
             value["associated_resource_types"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: DescribeBundleAssociationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeBundleAssociationsRequest) -> dict:
+def _serialize_cbor(value: DescribeBundleAssociationsRequest) -> dict:
     out: dict = {}
     out["BundleId"] = value["bundle_id"]
     import capo_workspaces.types.bundle_associated_resource_type_list
 
     out["AssociatedResourceTypes"] = (
-        capo_workspaces.types.bundle_associated_resource_type_list.serialize_cbor(
+        capo_workspaces.types.bundle_associated_resource_type_list._serialize_cbor(
             value["associated_resource_types"]
         )
     )

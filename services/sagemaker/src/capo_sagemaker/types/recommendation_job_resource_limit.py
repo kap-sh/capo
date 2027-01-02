@@ -21,7 +21,7 @@ class RecommendationJobResourceLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobResourceLimit) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobResourceLimit) -> dict:
     out: dict = {}
     if "max_number_of_tests" in value:
         out["MaxNumberOfTests"] = value["max_number_of_tests"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: RecommendationJobResourceLimit) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobResourceLimit:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobResourceLimit:
     out: RecommendationJobResourceLimit = {}  # type: ignore[typeddict-item]
     if data.get("MaxNumberOfTests") is not None:
         out["max_number_of_tests"] = data["MaxNumberOfTests"]

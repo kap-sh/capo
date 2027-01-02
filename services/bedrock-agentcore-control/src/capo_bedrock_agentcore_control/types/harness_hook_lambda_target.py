@@ -19,21 +19,21 @@ class HarnessHookLambdaTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHookLambdaTarget) -> dict:
+def _serialize_json(value: HarnessHookLambdaTarget) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     out["timeoutSeconds"] = value.get("timeout_seconds", 60)
     import capo_bedrock_agentcore_control.types.harness_hook_failure_mode
 
     out["failureMode"] = (
-        capo_bedrock_agentcore_control.types.harness_hook_failure_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.harness_hook_failure_mode._serialize_json(
             value.get("failure_mode", "deny")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessHookLambdaTarget:
+def _deserialize_json(data: dict) -> HarnessHookLambdaTarget:
     out: HarnessHookLambdaTarget = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> HarnessHookLambdaTarget:
         import capo_bedrock_agentcore_control.types.harness_hook_failure_mode
 
         out["failure_mode"] = (
-            capo_bedrock_agentcore_control.types.harness_hook_failure_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_hook_failure_mode._deserialize_json(
                 data["failureMode"]
             )
         )

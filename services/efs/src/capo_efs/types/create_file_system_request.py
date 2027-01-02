@@ -42,13 +42,13 @@ class CreateFileSystemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFileSystemRequest) -> dict:
+def _serialize_json(value: CreateFileSystemRequest) -> dict:
     out: dict = {}
     out["CreationToken"] = value["creation_token"]
     if "performance_mode" in value:
         import capo_efs.types.performance_mode
 
-        out["PerformanceMode"] = capo_efs.types.performance_mode.serialize_json(
+        out["PerformanceMode"] = capo_efs.types.performance_mode._serialize_json(
             value["performance_mode"]
         )
     if "encrypted" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: CreateFileSystemRequest) -> dict:
     if "throughput_mode" in value:
         import capo_efs.types.throughput_mode
 
-        out["ThroughputMode"] = capo_efs.types.throughput_mode.serialize_json(
+        out["ThroughputMode"] = capo_efs.types.throughput_mode._serialize_json(
             value["throughput_mode"]
         )
     if "provisioned_throughput_in_mibps" in value:
@@ -79,5 +79,5 @@ def serialize_json(value: CreateFileSystemRequest) -> dict:
     if "tags" in value:
         import capo_efs.types.tags
 
-        out["Tags"] = capo_efs.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_efs.types.tags._serialize_json(value["tags"])
     return out

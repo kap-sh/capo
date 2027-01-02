@@ -9,18 +9,18 @@ Groups: TypeAlias = list["capo_identitystore.types.group.Group"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Groups:
+def _deserialize_aws_json_1_1(data: list) -> Groups:
     import capo_identitystore.types.group
 
     out: Groups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_identitystore.types.group.deserialize_aws_json_1_1(item))
+        out.append(capo_identitystore.types.group._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: Groups) -> list[Any]:
+def _redact_sensitive(value: Groups) -> list[Any]:
     import capo_identitystore.types.group
 
-    return [capo_identitystore.types.group.redact_sensitive(item) for item in value]
+    return [capo_identitystore.types.group._redact_sensitive(item) for item in value]

@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "IdempotentParameterMismatchException":
-            raise capo_machine_learning.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_machine_learning.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_machine_learning.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_machine_learning.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput:
-    out: capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput = capo_machine_learning.types.create_batch_prediction_output.deserialize_aws_json_1_1(
+    out: capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput = capo_machine_learning.types.create_batch_prediction_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput:
-    out: capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput = capo_machine_learning.types.create_batch_prediction_output.deserialize_aws_json_1_1(
+    out: capo_machine_learning.types.create_batch_prediction_output.CreateBatchPredictionOutput = capo_machine_learning.types.create_batch_prediction_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonML_20141212.CreateBatchPrediction"
     body: bytes | None = json.dumps(
-        capo_machine_learning.types.create_batch_prediction_input.serialize_aws_json_1_1(
+        capo_machine_learning.types.create_batch_prediction_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

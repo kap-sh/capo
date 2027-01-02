@@ -9,9 +9,9 @@ AgentActions: TypeAlias = list["capo_connectcampaignsv2.types.agent_action.Agent
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentActions) -> list:
+def _serialize_json(value: AgentActions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AgentActions:
+def _deserialize_json(data: list) -> AgentActions:
     return [item for item in data if item is not None]

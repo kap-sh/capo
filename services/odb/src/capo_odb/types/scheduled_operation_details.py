@@ -20,11 +20,11 @@ class ScheduledOperationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledOperationDetails) -> dict:
+def _serialize_aws_json_1_0(value: ScheduledOperationDetails) -> dict:
     out: dict = {}
     import capo_odb.types.day_of_week
 
-    out["dayOfWeek"] = capo_odb.types.day_of_week.serialize_aws_json_1_0(
+    out["dayOfWeek"] = capo_odb.types.day_of_week._serialize_aws_json_1_0(
         value["day_of_week"]
     )
     if "scheduled_start_time" in value:
@@ -34,12 +34,12 @@ def serialize_aws_json_1_0(value: ScheduledOperationDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ScheduledOperationDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledOperationDetails:
     out: ScheduledOperationDetails = {}  # type: ignore[typeddict-item]
     if data.get("dayOfWeek") is not None:
         import capo_odb.types.day_of_week
 
-        out["day_of_week"] = capo_odb.types.day_of_week.deserialize_aws_json_1_0(
+        out["day_of_week"] = capo_odb.types.day_of_week._deserialize_aws_json_1_0(
             data["dayOfWeek"]
         )
     else:

@@ -19,7 +19,7 @@ class AssociateCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateCertificateRequest) -> dict:
+def _serialize_json(value: AssociateCertificateRequest) -> dict:
     out: dict = {}
     out["acmCertificateArn"] = value["acm_certificate_arn"]
     out["clientToken"] = value["client_token"]

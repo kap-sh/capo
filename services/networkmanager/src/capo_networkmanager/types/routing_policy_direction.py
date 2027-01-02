@@ -9,5 +9,5 @@ RoutingPolicyDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RoutingPolicyDirection:
+def _deserialize_json(data: str) -> RoutingPolicyDirection:
     return cast(RoutingPolicyDirection, data)

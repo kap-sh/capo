@@ -11,12 +11,12 @@ __listOfSchemaSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSchemaSummary:
+def _deserialize_json(data: list) -> __listOfSchemaSummary:
     import capo_schemas.types.schema_summary
 
     out: __listOfSchemaSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_schemas.types.schema_summary.deserialize_json(item))
+        out.append(capo_schemas.types.schema_summary._deserialize_json(item))
     return out

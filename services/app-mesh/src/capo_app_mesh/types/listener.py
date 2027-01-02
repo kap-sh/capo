@@ -37,52 +37,52 @@ class Listener(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Listener) -> dict:
+def _serialize_json(value: Listener) -> dict:
     out: dict = {}
     import capo_app_mesh.types.port_mapping
 
-    out["portMapping"] = capo_app_mesh.types.port_mapping.serialize_json(
+    out["portMapping"] = capo_app_mesh.types.port_mapping._serialize_json(
         value["port_mapping"]
     )
     if "tls" in value:
         import capo_app_mesh.types.listener_tls
 
-        out["tls"] = capo_app_mesh.types.listener_tls.serialize_json(value["tls"])
+        out["tls"] = capo_app_mesh.types.listener_tls._serialize_json(value["tls"])
     if "health_check" in value:
         import capo_app_mesh.types.health_check_policy
 
-        out["healthCheck"] = capo_app_mesh.types.health_check_policy.serialize_json(
+        out["healthCheck"] = capo_app_mesh.types.health_check_policy._serialize_json(
             value["health_check"]
         )
     if "timeout" in value:
         import capo_app_mesh.types.listener_timeout
 
-        out["timeout"] = capo_app_mesh.types.listener_timeout.serialize_json(
+        out["timeout"] = capo_app_mesh.types.listener_timeout._serialize_json(
             value["timeout"]
         )
     if "outlier_detection" in value:
         import capo_app_mesh.types.outlier_detection
 
-        out["outlierDetection"] = capo_app_mesh.types.outlier_detection.serialize_json(
+        out["outlierDetection"] = capo_app_mesh.types.outlier_detection._serialize_json(
             value["outlier_detection"]
         )
     if "connection_pool" in value:
         import capo_app_mesh.types.virtual_node_connection_pool
 
         out["connectionPool"] = (
-            capo_app_mesh.types.virtual_node_connection_pool.serialize_json(
+            capo_app_mesh.types.virtual_node_connection_pool._serialize_json(
                 value["connection_pool"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Listener:
+def _deserialize_json(data: dict) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     if data.get("portMapping") is not None:
         import capo_app_mesh.types.port_mapping
 
-        out["port_mapping"] = capo_app_mesh.types.port_mapping.deserialize_json(
+        out["port_mapping"] = capo_app_mesh.types.port_mapping._deserialize_json(
             data["portMapping"]
         )
     else:
@@ -90,24 +90,24 @@ def deserialize_json(data: dict) -> Listener:
     if data.get("tls") is not None:
         import capo_app_mesh.types.listener_tls
 
-        out["tls"] = capo_app_mesh.types.listener_tls.deserialize_json(data["tls"])
+        out["tls"] = capo_app_mesh.types.listener_tls._deserialize_json(data["tls"])
     if data.get("healthCheck") is not None:
         import capo_app_mesh.types.health_check_policy
 
-        out["health_check"] = capo_app_mesh.types.health_check_policy.deserialize_json(
+        out["health_check"] = capo_app_mesh.types.health_check_policy._deserialize_json(
             data["healthCheck"]
         )
     if data.get("timeout") is not None:
         import capo_app_mesh.types.listener_timeout
 
-        out["timeout"] = capo_app_mesh.types.listener_timeout.deserialize_json(
+        out["timeout"] = capo_app_mesh.types.listener_timeout._deserialize_json(
             data["timeout"]
         )
     if data.get("outlierDetection") is not None:
         import capo_app_mesh.types.outlier_detection
 
         out["outlier_detection"] = (
-            capo_app_mesh.types.outlier_detection.deserialize_json(
+            capo_app_mesh.types.outlier_detection._deserialize_json(
                 data["outlierDetection"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> Listener:
         import capo_app_mesh.types.virtual_node_connection_pool
 
         out["connection_pool"] = (
-            capo_app_mesh.types.virtual_node_connection_pool.deserialize_json(
+            capo_app_mesh.types.virtual_node_connection_pool._deserialize_json(
                 data["connectionPool"]
             )
         )

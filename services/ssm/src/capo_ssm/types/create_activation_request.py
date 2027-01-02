@@ -40,7 +40,7 @@ class CreateActivationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateActivationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateActivationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -52,18 +52,18 @@ def serialize_aws_json_1_1(value: CreateActivationRequest) -> dict:
     if "expiration_date" in value:
         import capo_ssm.types.expiration_date
 
-        out["ExpirationDate"] = capo_ssm.types.expiration_date.serialize_aws_json_1_1(
+        out["ExpirationDate"] = capo_ssm.types.expiration_date._serialize_aws_json_1_1(
             value["expiration_date"]
         )
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "registration_metadata" in value:
         import capo_ssm.types.registration_metadata_list
 
         out["RegistrationMetadata"] = (
-            capo_ssm.types.registration_metadata_list.serialize_aws_json_1_1(
+            capo_ssm.types.registration_metadata_list._serialize_aws_json_1_1(
                 value["registration_metadata"]
             )
         )

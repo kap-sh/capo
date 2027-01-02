@@ -11,18 +11,18 @@ IncludedPropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludedPropertyList) -> list:
+def _serialize_json(value: IncludedPropertyList) -> list:
     import capo_resource_explorer_2.types.included_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_explorer_2.types.included_property.serialize_json(item)
+            capo_resource_explorer_2.types.included_property._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> IncludedPropertyList:
+def _deserialize_json(data: list) -> IncludedPropertyList:
     import capo_resource_explorer_2.types.included_property
 
     out: IncludedPropertyList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> IncludedPropertyList:
         if item is None:
             continue
         out.append(
-            capo_resource_explorer_2.types.included_property.deserialize_json(item)
+            capo_resource_explorer_2.types.included_property._deserialize_json(item)
         )
     return out

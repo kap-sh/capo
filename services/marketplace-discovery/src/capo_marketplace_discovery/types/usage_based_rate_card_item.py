@@ -14,13 +14,13 @@ class UsageBasedRateCardItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageBasedRateCardItem:
+def _deserialize_json(data: dict) -> UsageBasedRateCardItem:
     out: UsageBasedRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("rateCard") is not None:
         import capo_marketplace_discovery.types.rate_card_list
 
         out["rate_card"] = (
-            capo_marketplace_discovery.types.rate_card_list.deserialize_json(
+            capo_marketplace_discovery.types.rate_card_list._deserialize_json(
                 data["rateCard"]
             )
         )

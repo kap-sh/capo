@@ -33,7 +33,7 @@ class AwsElasticsearchDomainElasticsearchClusterConfigDetails(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsElasticsearchDomainElasticsearchClusterConfigDetails,
 ) -> dict:
     out: dict = {}
@@ -51,7 +51,7 @@ def serialize_json(
         import capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details
 
         out["ZoneAwarenessConfig"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details.serialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details._serialize_json(
                 value["zone_awareness_config"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsElasticsearchDomainElasticsearchClusterConfigDetails:
     out: AwsElasticsearchDomainElasticsearchClusterConfigDetails = {}  # type: ignore[typeddict-item]
@@ -78,7 +78,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details
 
         out["zone_awareness_config"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details.deserialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_elasticsearch_cluster_config_zone_awareness_config_details._deserialize_json(
                 data["ZoneAwarenessConfig"]
             )
         )

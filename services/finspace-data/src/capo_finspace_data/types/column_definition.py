@@ -22,12 +22,12 @@ class ColumnDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnDefinition) -> dict:
+def _serialize_json(value: ColumnDefinition) -> dict:
     out: dict = {}
     if "data_type" in value:
         import capo_finspace_data.types.column_data_type
 
-        out["dataType"] = capo_finspace_data.types.column_data_type.serialize_json(
+        out["dataType"] = capo_finspace_data.types.column_data_type._serialize_json(
             value["data_type"]
         )
     if "column_name" in value:
@@ -37,12 +37,12 @@ def serialize_json(value: ColumnDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColumnDefinition:
+def _deserialize_json(data: dict) -> ColumnDefinition:
     out: ColumnDefinition = {}  # type: ignore[typeddict-item]
     if data.get("dataType") is not None:
         import capo_finspace_data.types.column_data_type
 
-        out["data_type"] = capo_finspace_data.types.column_data_type.deserialize_json(
+        out["data_type"] = capo_finspace_data.types.column_data_type._deserialize_json(
             data["dataType"]
         )
     if data.get("columnName") is not None:

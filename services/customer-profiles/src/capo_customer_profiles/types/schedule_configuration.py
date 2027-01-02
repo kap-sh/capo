@@ -19,21 +19,21 @@ class ScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleConfiguration) -> dict:
+def _serialize_json(value: ScheduleConfiguration) -> dict:
     out: dict = {}
     out["Interval"] = value["interval"]
     if "unit" in value:
         import capo_customer_profiles.types.schedule_configuration_unit
 
         out["Unit"] = (
-            capo_customer_profiles.types.schedule_configuration_unit.serialize_json(
+            capo_customer_profiles.types.schedule_configuration_unit._serialize_json(
                 value["unit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleConfiguration:
+def _deserialize_json(data: dict) -> ScheduleConfiguration:
     out: ScheduleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         out["interval"] = data["Interval"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ScheduleConfiguration:
         import capo_customer_profiles.types.schedule_configuration_unit
 
         out["unit"] = (
-            capo_customer_profiles.types.schedule_configuration_unit.deserialize_json(
+            capo_customer_profiles.types.schedule_configuration_unit._deserialize_json(
                 data["Unit"]
             )
         )

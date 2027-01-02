@@ -7,5 +7,5 @@ ConnectionFilterName: TypeAlias = Literal["connection-type",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionFilterName) -> str:
+def _serialize_cbor(value: ConnectionFilterName) -> str:
     return value

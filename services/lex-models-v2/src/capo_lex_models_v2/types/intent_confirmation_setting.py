@@ -63,13 +63,13 @@ class IntentConfirmationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentConfirmationSetting) -> dict:
+def _serialize_json(value: IntentConfirmationSetting) -> dict:
     out: dict = {}
     if "prompt_specification" in value:
         import capo_lex_models_v2.types.prompt_specification
 
         out["promptSpecification"] = (
-            capo_lex_models_v2.types.prompt_specification.serialize_json(
+            capo_lex_models_v2.types.prompt_specification._serialize_json(
                 value["prompt_specification"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["declinationResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["declination_response"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["confirmationResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["confirmation_response"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.dialog_state
 
         out["confirmationNextStep"] = (
-            capo_lex_models_v2.types.dialog_state.serialize_json(
+            capo_lex_models_v2.types.dialog_state._serialize_json(
                 value["confirmation_next_step"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.conditional_specification
 
         out["confirmationConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["confirmation_conditional"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.dialog_state
 
         out["declinationNextStep"] = (
-            capo_lex_models_v2.types.dialog_state.serialize_json(
+            capo_lex_models_v2.types.dialog_state._serialize_json(
                 value["declination_next_step"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.conditional_specification
 
         out["declinationConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["declination_conditional"]
             )
         )
@@ -127,21 +127,21 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["failureResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["failure_response"]
             )
         )
     if "failure_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["failure_next_step"]
         )
     if "failure_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failureConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["failure_conditional"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.dialog_code_hook_invocation_setting
 
         out["codeHook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_invocation_setting.serialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_invocation_setting._serialize_json(
                 value["code_hook"]
             )
         )
@@ -157,20 +157,20 @@ def serialize_json(value: IntentConfirmationSetting) -> dict:
         import capo_lex_models_v2.types.elicitation_code_hook_invocation_setting
 
         out["elicitationCodeHook"] = (
-            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting.serialize_json(
+            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting._serialize_json(
                 value["elicitation_code_hook"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IntentConfirmationSetting:
+def _deserialize_json(data: dict) -> IntentConfirmationSetting:
     out: IntentConfirmationSetting = {}  # type: ignore[typeddict-item]
     if data.get("promptSpecification") is not None:
         import capo_lex_models_v2.types.prompt_specification
 
         out["prompt_specification"] = (
-            capo_lex_models_v2.types.prompt_specification.deserialize_json(
+            capo_lex_models_v2.types.prompt_specification._deserialize_json(
                 data["promptSpecification"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.response_specification
 
         out["declination_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["declinationResponse"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.response_specification
 
         out["confirmation_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["confirmationResponse"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.dialog_state
 
         out["confirmation_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["confirmationNextStep"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.conditional_specification
 
         out["confirmation_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["confirmationConditional"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.dialog_state
 
         out["declination_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["declinationNextStep"]
             )
         )
@@ -220,7 +220,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.conditional_specification
 
         out["declination_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["declinationConditional"]
             )
         )
@@ -228,7 +228,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.response_specification
 
         out["failure_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["failureResponse"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.dialog_state
 
         out["failure_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["failureNextStep"]
             )
         )
@@ -244,7 +244,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failure_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["failureConditional"]
             )
         )
@@ -252,7 +252,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.dialog_code_hook_invocation_setting
 
         out["code_hook"] = (
-            capo_lex_models_v2.types.dialog_code_hook_invocation_setting.deserialize_json(
+            capo_lex_models_v2.types.dialog_code_hook_invocation_setting._deserialize_json(
                 data["codeHook"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_json(data: dict) -> IntentConfirmationSetting:
         import capo_lex_models_v2.types.elicitation_code_hook_invocation_setting
 
         out["elicitation_code_hook"] = (
-            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting.deserialize_json(
+            capo_lex_models_v2.types.elicitation_code_hook_invocation_setting._deserialize_json(
                 data["elicitationCodeHook"]
             )
         )

@@ -40,7 +40,7 @@ class ImageMetadata(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageMetadata:
+def _deserialize_ec2_query(el: Element) -> ImageMetadata:
     out: ImageMetadata = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")
     if child_image_id is not None:
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> ImageMetadata:
     if child_state is not None:
         import capo_ec2.types.image_state
 
-        out["state"] = capo_ec2.types.image_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.image_state._deserialize_ec2_query(child_state)
     child_image_owner_alias = el.find("imageOwnerAlias")
     if child_image_owner_alias is not None:
         out["image_owner_alias"] = str(child_image_owner_alias.text or "")
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> ImageMetadata:
         import capo_ec2.types.image_watermark_list
 
         out["image_watermarks"] = (
-            capo_ec2.types.image_watermark_list.deserialize_ec2_query(
+            capo_ec2.types.image_watermark_list._deserialize_ec2_query(
                 child_image_watermarks
             )
         )

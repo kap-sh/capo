@@ -33,13 +33,13 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationExceptionField:
+def _deserialize_json(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         import capo_marketplace_catalog.types.validation_exception_reason
 
         out["reason"] = (
-            capo_marketplace_catalog.types.validation_exception_reason.deserialize_json(
+            capo_marketplace_catalog.types.validation_exception_reason._deserialize_json(
                 data["Reason"]
             )
         )

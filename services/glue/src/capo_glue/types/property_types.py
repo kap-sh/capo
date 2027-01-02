@@ -9,12 +9,12 @@ PropertyTypes: TypeAlias = list["capo_glue.types.property_type.PropertyType"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PropertyTypes:
+def _deserialize_aws_json_1_1(data: list) -> PropertyTypes:
     import capo_glue.types.property_type
 
     out: PropertyTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.property_type.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.property_type._deserialize_aws_json_1_1(item))
     return out

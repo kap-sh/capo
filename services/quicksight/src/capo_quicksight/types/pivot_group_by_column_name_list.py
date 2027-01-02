@@ -11,9 +11,9 @@ PivotGroupByColumnNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotGroupByColumnNameList) -> list:
+def _serialize_json(value: PivotGroupByColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PivotGroupByColumnNameList:
+def _deserialize_json(data: list) -> PivotGroupByColumnNameList:
     return [item for item in data if item is not None]

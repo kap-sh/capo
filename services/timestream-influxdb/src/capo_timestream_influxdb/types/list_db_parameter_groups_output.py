@@ -17,13 +17,13 @@ class ListDbParameterGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDbParameterGroupsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListDbParameterGroupsOutput:
     out: ListDbParameterGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_timestream_influxdb.types.db_parameter_group_summary_list
 
         out["items"] = (
-            capo_timestream_influxdb.types.db_parameter_group_summary_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_parameter_group_summary_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

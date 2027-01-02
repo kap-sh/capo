@@ -9,7 +9,7 @@ class RetrievalResultConfluenceLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultConfluenceLocation:
+def _deserialize_json(data: dict) -> RetrievalResultConfluenceLocation:
     out: RetrievalResultConfluenceLocation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

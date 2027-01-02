@@ -197,7 +197,7 @@ class AppflowClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppflowClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -270,7 +270,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelFlowExecutions")
         )
         input_: capo_appflow.types.cancel_flow_executions_request.CancelFlowExecutionsRequest = {
@@ -340,11 +340,13 @@ class AppflowClient:
         ) -> dict[str, Any]:
             import capo_appflow.types.create_connector_profile_request
 
-            return capo_appflow.types.create_connector_profile_request.redact_sensitive(
-                input_
+            return (
+                capo_appflow.types.create_connector_profile_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnectorProfile", redact_input=_redact_input),
         )
@@ -429,7 +431,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlow")
         )
         input_: capo_appflow.types.create_flow_request.CreateFlowRequest = {
@@ -493,7 +495,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectorProfile")
         )
         input_: capo_appflow.types.delete_connector_profile_request.DeleteConnectorProfileRequest = {
@@ -544,7 +546,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_appflow.types.delete_flow_request.DeleteFlowRequest = {
@@ -597,7 +599,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnector")
         )
         input_: capo_appflow.types.describe_connector_request.DescribeConnectorRequest = {
@@ -658,7 +660,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectorEntity")
         )
         input_: capo_appflow.types.describe_connector_entity_request.DescribeConnectorEntityRequest = {
@@ -724,7 +726,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectorProfiles")
         )
         input_: capo_appflow.types.describe_connector_profiles_request.DescribeConnectorProfilesRequest = {}
@@ -816,7 +818,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectors")
         )
         input_: capo_appflow.types.describe_connectors_request.DescribeConnectorsRequest = {}
@@ -890,7 +892,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlow")
         )
         input_: capo_appflow.types.describe_flow_request.DescribeFlowRequest = {
@@ -941,7 +943,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowExecutionRecords")
         )
         input_: capo_appflow.types.describe_flow_execution_records_request.DescribeFlowExecutionRecordsRequest = {
@@ -1032,7 +1034,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectorEntities")
         )
         input_: capo_appflow.types.list_connector_entities_request.ListConnectorEntitiesRequest = {}
@@ -1090,7 +1092,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_appflow.types.list_connectors_request.ListConnectorsRequest = {}
@@ -1160,7 +1162,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_appflow.types.list_flows_request.ListFlowsRequest = {}
@@ -1231,7 +1233,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appflow.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1298,7 +1300,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterConnector")
         )
         input_: capo_appflow.types.register_connector_request.RegisterConnectorRequest = {}
@@ -1369,7 +1371,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetConnectorMetadataCache")
         )
         input_: capo_appflow.types.reset_connector_metadata_cache_request.ResetConnectorMetadataCacheRequest = {}
@@ -1427,7 +1429,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFlow")
         )
         input_: capo_appflow.types.start_flow_request.StartFlowRequest = {
@@ -1478,7 +1480,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopFlow")
         )
         input_: capo_appflow.types.stop_flow_request.StopFlowRequest = {
@@ -1527,7 +1529,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appflow.types.tag_resource_request.TagResourceRequest = {
@@ -1577,7 +1579,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnregisterConnector")
         )
         input_: capo_appflow.types.unregister_connector_request.UnregisterConnectorRequest = {
@@ -1628,7 +1630,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appflow.types.untag_resource_request.UntagResourceRequest = {
@@ -1689,11 +1691,13 @@ class AppflowClient:
         ) -> dict[str, Any]:
             import capo_appflow.types.update_connector_profile_request
 
-            return capo_appflow.types.update_connector_profile_request.redact_sensitive(
-                input_
+            return (
+                capo_appflow.types.update_connector_profile_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnectorProfile", redact_input=_redact_input),
         )
@@ -1759,7 +1763,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectorRegistration")
         )
         input_: capo_appflow.types.update_connector_registration_request.UpdateConnectorRegistrationRequest = {
@@ -1835,7 +1839,7 @@ class AppflowClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlow")
         )
         input_: capo_appflow.types.update_flow_request.UpdateFlowRequest = {

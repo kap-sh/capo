@@ -51,13 +51,13 @@ class AgenticRetrieveTraceEventAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
+def _deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
     out: AgenticRetrieveTraceEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("step") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_step
 
         out["step"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_step.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_step._deserialize_json(
                 data["step"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_status
 
         out["status"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_status.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_status._deserialize_json(
                 data["status"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_actions
 
         out["actions"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_actions.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_actions._deserialize_json(
                 data["actions"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_warnings
 
         out["warnings"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_warnings.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_warnings._deserialize_json(
                 data["warnings"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_failures
 
         out["failures"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_failures.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_failures._deserialize_json(
                 data["failures"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_source_metadata_list
 
         out["retrieval_metadata"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_metadata_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_source_metadata_list._deserialize_json(
                 data["retrievalMetadata"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_trace_results
 
         out["retrieval_response"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_results.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_results._deserialize_json(
                 data["retrievalResponse"]
             )
         )
@@ -131,20 +131,20 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_applied_instruction
 
         out["applied_instruction"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_applied_instruction.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_applied_instruction._deserialize_json(
                 data["appliedInstruction"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_actions
 
         out["actions"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_actions.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_actions._redact_sensitive(
                 value["actions"]
             )
         )

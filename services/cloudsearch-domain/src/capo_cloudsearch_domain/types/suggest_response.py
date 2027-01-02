@@ -17,18 +17,18 @@ class SuggestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestResponse:
+def _deserialize_json(data: dict) -> SuggestResponse:
     out: SuggestResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloudsearch_domain.types.suggest_status
 
-        out["status"] = capo_cloudsearch_domain.types.suggest_status.deserialize_json(
+        out["status"] = capo_cloudsearch_domain.types.suggest_status._deserialize_json(
             data["status"]
         )
     if data.get("suggest") is not None:
         import capo_cloudsearch_domain.types.suggest_model
 
-        out["suggest"] = capo_cloudsearch_domain.types.suggest_model.deserialize_json(
+        out["suggest"] = capo_cloudsearch_domain.types.suggest_model._deserialize_json(
             data["suggest"]
         )
     return out

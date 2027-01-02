@@ -35,13 +35,13 @@ class AwsMskClusterClusterInfoDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsMskClusterClusterInfoDetails) -> dict:
+def _serialize_json(value: AwsMskClusterClusterInfoDetails) -> dict:
     out: dict = {}
     if "encryption_info" in value:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details
 
         out["EncryptionInfo"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details._serialize_json(
                 value["encryption_info"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: AwsMskClusterClusterInfoDetails) -> dict:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details
 
         out["ClientAuthentication"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details._serialize_json(
                 value["client_authentication"]
             )
         )
@@ -64,13 +64,13 @@ def serialize_json(value: AwsMskClusterClusterInfoDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsMskClusterClusterInfoDetails:
+def _deserialize_json(data: dict) -> AwsMskClusterClusterInfoDetails:
     out: AwsMskClusterClusterInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionInfo") is not None:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details
 
         out["encryption_info"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_details._deserialize_json(
                 data["EncryptionInfo"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> AwsMskClusterClusterInfoDetails:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details
 
         out["client_authentication"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_client_authentication_details._deserialize_json(
                 data["ClientAuthentication"]
             )
         )

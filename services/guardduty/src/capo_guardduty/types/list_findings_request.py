@@ -28,18 +28,18 @@ class ListFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsRequest) -> dict:
+def _serialize_json(value: ListFindingsRequest) -> dict:
     out: dict = {}
     if "finding_criteria" in value:
         import capo_guardduty.types.finding_criteria
 
-        out["findingCriteria"] = capo_guardduty.types.finding_criteria.serialize_json(
+        out["findingCriteria"] = capo_guardduty.types.finding_criteria._serialize_json(
             value["finding_criteria"]
         )
     if "sort_criteria" in value:
         import capo_guardduty.types.sort_criteria
 
-        out["sortCriteria"] = capo_guardduty.types.sort_criteria.serialize_json(
+        out["sortCriteria"] = capo_guardduty.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     if "max_results" in value:

@@ -21,7 +21,7 @@ class IpamRouteOverlap(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamRouteOverlap:
+def _deserialize_ec2_query(el: Element) -> IpamRouteOverlap:
     out: IpamRouteOverlap = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("prefix")
     if child_prefix is not None:
@@ -33,7 +33,9 @@ def deserialize_ec2_query(el: Element) -> IpamRouteOverlap:
     if child_detected_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["detected_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_detected_at
+        out["detected_at"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_detected_at
+            )
         )
     return out

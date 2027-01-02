@@ -24,38 +24,38 @@ class ListContactsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactsFilter) -> dict:
+def _serialize_json(value: ListContactsFilter) -> dict:
     out: dict = {}
     if "filtered_status" in value:
         import capo_sesv2.types.subscription_status
 
-        out["FilteredStatus"] = capo_sesv2.types.subscription_status.serialize_json(
+        out["FilteredStatus"] = capo_sesv2.types.subscription_status._serialize_json(
             value["filtered_status"]
         )
     if "topic_filter" in value:
         import capo_sesv2.types.topic_filter
 
-        out["TopicFilter"] = capo_sesv2.types.topic_filter.serialize_json(
+        out["TopicFilter"] = capo_sesv2.types.topic_filter._serialize_json(
             value["topic_filter"]
         )
     if "attribute_filter" in value:
         import capo_sesv2.types.contact_attribute_filter
 
         out["AttributeFilter"] = (
-            capo_sesv2.types.contact_attribute_filter.serialize_json(
+            capo_sesv2.types.contact_attribute_filter._serialize_json(
                 value["attribute_filter"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListContactsFilter) -> dict[str, Any]:
+def _redact_sensitive(value: ListContactsFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_filter" in value:
         import capo_sesv2.types.contact_attribute_filter
 
         out["attribute_filter"] = (
-            capo_sesv2.types.contact_attribute_filter.redact_sensitive(
+            capo_sesv2.types.contact_attribute_filter._redact_sensitive(
                 value["attribute_filter"]
             )
         )

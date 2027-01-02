@@ -17,7 +17,7 @@ class CreateAgentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAgentStatusResponse:
+def _deserialize_json(data: dict) -> CreateAgentStatusResponse:
     out: CreateAgentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentStatusARN") is not None:
         out["agent_status_arn"] = data["AgentStatusARN"]

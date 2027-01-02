@@ -22,19 +22,19 @@ class CreateVectorBucketInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVectorBucketInput) -> dict:
+def _serialize_json(value: CreateVectorBucketInput) -> dict:
     out: dict = {}
     out["vectorBucketName"] = value["vector_bucket_name"]
     if "encryption_configuration" in value:
         import capo_s3vectors.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_s3vectors.types.encryption_configuration.serialize_json(
+            capo_s3vectors.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_s3vectors.types.tags_map
 
-        out["tags"] = capo_s3vectors.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_s3vectors.types.tags_map._serialize_json(value["tags"])
     return out

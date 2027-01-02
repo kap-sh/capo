@@ -20,7 +20,7 @@ class CreateFunctionDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFunctionDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> CreateFunctionDefinitionVersionResponse:
     out: CreateFunctionDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

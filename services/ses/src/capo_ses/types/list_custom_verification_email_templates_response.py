@@ -21,7 +21,7 @@ class ListCustomVerificationEmailTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListCustomVerificationEmailTemplatesResponse:
+def _deserialize_query(el: Element) -> ListCustomVerificationEmailTemplatesResponse:
     out: ListCustomVerificationEmailTemplatesResponse = {}  # type: ignore[typeddict-item]
     child_custom_verification_email_templates = el.find(
         "CustomVerificationEmailTemplates"
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> ListCustomVerificationEmailTemplatesRespon
         import capo_ses.types.custom_verification_email_templates
 
         out["custom_verification_email_templates"] = (
-            capo_ses.types.custom_verification_email_templates.deserialize_query(
+            capo_ses.types.custom_verification_email_templates._deserialize_query(
                 child_custom_verification_email_templates
             )
         )

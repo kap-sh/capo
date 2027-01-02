@@ -123,7 +123,7 @@ class forecastqueryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[forecastqueryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -202,7 +202,7 @@ class forecastqueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("QueryForecast")
         )
         input_: capo_forecastquery.types.query_forecast_request.QueryForecastRequest = {
@@ -266,7 +266,7 @@ class forecastqueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("QueryWhatIfForecast")
         )
         input_: capo_forecastquery.types.query_what_if_forecast_request.QueryWhatIfForecastRequest = {

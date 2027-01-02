@@ -17,9 +17,9 @@ class SetCognitoEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetCognitoEventsRequest) -> dict:
+def _serialize_json(value: SetCognitoEventsRequest) -> dict:
     out: dict = {}
     import capo_cognito_sync.types.events
 
-    out["Events"] = capo_cognito_sync.types.events.serialize_json(value["events"])
+    out["Events"] = capo_cognito_sync.types.events._serialize_json(value["events"])
     return out

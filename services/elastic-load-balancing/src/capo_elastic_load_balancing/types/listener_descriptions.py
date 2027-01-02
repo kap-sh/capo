@@ -13,26 +13,26 @@ ListenerDescriptions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListenerDescriptions:
+def _deserialize_query(el: Element) -> ListenerDescriptions:
     import capo_elastic_load_balancing.types.listener_description
 
     out: ListenerDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.listener_description.deserialize_query(
+            capo_elastic_load_balancing.types.listener_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ListenerDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> ListenerDescriptions:
     import capo_elastic_load_balancing.types.listener_description
 
     out: ListenerDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.listener_description.deserialize_query(
+            capo_elastic_load_balancing.types.listener_description._deserialize_query(
                 child
             )
         )

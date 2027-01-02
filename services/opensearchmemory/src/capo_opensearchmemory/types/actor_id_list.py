@@ -9,5 +9,5 @@ ActorIdList: TypeAlias = list["capo_opensearchmemory.types.actor_id.ActorId"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActorIdList) -> list:
+def _serialize_aws_json_1_0(value: ActorIdList) -> list:
     return list(value)

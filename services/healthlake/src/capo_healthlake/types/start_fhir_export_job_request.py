@@ -28,14 +28,14 @@ class StartFHIRExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartFHIRExportJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartFHIRExportJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     import capo_healthlake.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_healthlake.types.output_data_config.serialize_aws_json_1_0(
+        capo_healthlake.types.output_data_config._serialize_aws_json_1_0(
             value["output_data_config"]
         )
     )

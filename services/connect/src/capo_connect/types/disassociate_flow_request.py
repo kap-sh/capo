@@ -22,6 +22,6 @@ class DisassociateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateFlowRequest) -> dict:
+def _serialize_json(value: DisassociateFlowRequest) -> dict:
     out: dict = {}
     return out

@@ -8,6 +8,6 @@ class UpdateRuleMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRuleMetadataResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRuleMetadataResult:
     out: UpdateRuleMetadataResult = {}  # type: ignore[typeddict-item]
     return out

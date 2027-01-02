@@ -65,7 +65,7 @@ class BatchLoadTaskDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
+def _deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
     out: BatchLoadTaskDescription = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_timestream_write.types.data_source_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.data_source_configuration._deserialize_aws_json_1_0(
                 data["DataSourceConfiguration"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.batch_load_progress_report
 
         out["progress_report"] = (
-            capo_timestream_write.types.batch_load_progress_report.deserialize_aws_json_1_0(
+            capo_timestream_write.types.batch_load_progress_report._deserialize_aws_json_1_0(
                 data["ProgressReport"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.report_configuration
 
         out["report_configuration"] = (
-            capo_timestream_write.types.report_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.report_configuration._deserialize_aws_json_1_0(
                 data["ReportConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.data_model_configuration
 
         out["data_model_configuration"] = (
-            capo_timestream_write.types.data_model_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.data_model_configuration._deserialize_aws_json_1_0(
                 data["DataModelConfiguration"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.batch_load_status
 
         out["task_status"] = (
-            capo_timestream_write.types.batch_load_status.deserialize_aws_json_1_0(
+            capo_timestream_write.types.batch_load_status._deserialize_aws_json_1_0(
                 data["TaskStatus"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.date
 
         out["creation_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["CreationTime"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.date
 
         out["last_updated_time"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["LastUpdatedTime"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchLoadTaskDescription:
         import capo_timestream_write.types.date
 
         out["resumable_until"] = (
-            capo_timestream_write.types.date.deserialize_aws_json_1_0(
+            capo_timestream_write.types.date._deserialize_aws_json_1_0(
                 data["ResumableUntil"]
             )
         )

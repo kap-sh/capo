@@ -14,7 +14,7 @@ class StartWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartWorkflowRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartWorkflowRunResponse:
     out: StartWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:
         out["run_id"] = data["RunId"]

@@ -27,7 +27,7 @@ class CreateRouteCalculatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouteCalculatorRequest) -> dict:
+def _serialize_json(value: CreateRouteCalculatorRequest) -> dict:
     out: dict = {}
     out["CalculatorName"] = value["calculator_name"]
     out["DataSource"] = value["data_source"]
@@ -38,5 +38,5 @@ def serialize_json(value: CreateRouteCalculatorRequest) -> dict:
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     return out

@@ -34,14 +34,14 @@ class CreateConnectionInvitationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionInvitationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateConnectionInvitationRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
     import capo_partnercentral_account.types.connection_type
 
     out["ConnectionType"] = (
-        capo_partnercentral_account.types.connection_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.connection_type._serialize_aws_json_1_0(
             value["connection_type"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: CreateConnectionInvitationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateConnectionInvitationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectionInvitationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

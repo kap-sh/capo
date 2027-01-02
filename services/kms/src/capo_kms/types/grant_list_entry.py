@@ -45,7 +45,7 @@ class GrantListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GrantListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> GrantListEntry:
     out: GrantListEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GrantListEntry:
     if data.get("CreationDate") is not None:
         import capo_kms.types.date_type
 
-        out["creation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("GranteePrincipal") is not None:
@@ -69,14 +69,14 @@ def deserialize_aws_json_1_1(data: dict) -> GrantListEntry:
         import capo_kms.types.grant_operation_list
 
         out["operations"] = (
-            capo_kms.types.grant_operation_list.deserialize_aws_json_1_1(
+            capo_kms.types.grant_operation_list._deserialize_aws_json_1_1(
                 data["Operations"]
             )
         )
     if data.get("Constraints") is not None:
         import capo_kms.types.grant_constraints
 
-        out["constraints"] = capo_kms.types.grant_constraints.deserialize_aws_json_1_1(
+        out["constraints"] = capo_kms.types.grant_constraints._deserialize_aws_json_1_1(
             data["Constraints"]
         )
     if data.get("GranteeServicePrincipal") is not None:

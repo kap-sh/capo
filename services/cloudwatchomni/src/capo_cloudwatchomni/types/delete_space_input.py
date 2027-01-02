@@ -14,7 +14,7 @@ class DeleteSpaceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteSpaceInput) -> dict:
+def _serialize_cbor(value: DeleteSpaceInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     return out

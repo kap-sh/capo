@@ -11,18 +11,18 @@ DashDvbErrorMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashDvbErrorMetrics) -> list:
+def _serialize_json(value: DashDvbErrorMetrics) -> list:
     import capo_mediapackagev2.types.dash_dvb_metrics_reporting
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackagev2.types.dash_dvb_metrics_reporting.serialize_json(item)
+            capo_mediapackagev2.types.dash_dvb_metrics_reporting._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DashDvbErrorMetrics:
+def _deserialize_json(data: list) -> DashDvbErrorMetrics:
     import capo_mediapackagev2.types.dash_dvb_metrics_reporting
 
     out: DashDvbErrorMetrics = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DashDvbErrorMetrics:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.dash_dvb_metrics_reporting.deserialize_json(item)
+            capo_mediapackagev2.types.dash_dvb_metrics_reporting._deserialize_json(item)
         )
     return out

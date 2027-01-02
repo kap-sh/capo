@@ -18,14 +18,14 @@ class DeleteTransitGatewayRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayRouteTableResult:
+def _deserialize_ec2_query(el: Element) -> DeleteTransitGatewayRouteTableResult:
     out: DeleteTransitGatewayRouteTableResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table = el.find("transitGatewayRouteTable")
     if child_transit_gateway_route_table is not None:
         import capo_ec2.types.transit_gateway_route_table
 
         out["transit_gateway_route_table"] = (
-            capo_ec2.types.transit_gateway_route_table.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_table._deserialize_ec2_query(
                 child_transit_gateway_route_table
             )
         )

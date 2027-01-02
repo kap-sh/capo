@@ -8,6 +8,6 @@ class DeleteIdNamespaceAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIdNamespaceAssociationOutput:
+def _deserialize_json(data: dict) -> DeleteIdNamespaceAssociationOutput:
     out: DeleteIdNamespaceAssociationOutput = {}  # type: ignore[typeddict-item]
     return out

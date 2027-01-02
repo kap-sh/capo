@@ -24,7 +24,7 @@ class CodeSigning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigning) -> dict:
+def _serialize_json(value: CodeSigning) -> dict:
     out: dict = {}
     if "aws_signer_job_id" in value:
         out["awsSignerJobId"] = value["aws_signer_job_id"]
@@ -32,20 +32,20 @@ def serialize_json(value: CodeSigning) -> dict:
         import capo_iot.types.start_signing_job_parameter
 
         out["startSigningJobParameter"] = (
-            capo_iot.types.start_signing_job_parameter.serialize_json(
+            capo_iot.types.start_signing_job_parameter._serialize_json(
                 value["start_signing_job_parameter"]
             )
         )
     if "custom_code_signing" in value:
         import capo_iot.types.custom_code_signing
 
-        out["customCodeSigning"] = capo_iot.types.custom_code_signing.serialize_json(
+        out["customCodeSigning"] = capo_iot.types.custom_code_signing._serialize_json(
             value["custom_code_signing"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodeSigning:
+def _deserialize_json(data: dict) -> CodeSigning:
     out: CodeSigning = {}  # type: ignore[typeddict-item]
     if data.get("awsSignerJobId") is not None:
         out["aws_signer_job_id"] = data["awsSignerJobId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CodeSigning:
         import capo_iot.types.start_signing_job_parameter
 
         out["start_signing_job_parameter"] = (
-            capo_iot.types.start_signing_job_parameter.deserialize_json(
+            capo_iot.types.start_signing_job_parameter._deserialize_json(
                 data["startSigningJobParameter"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CodeSigning:
         import capo_iot.types.custom_code_signing
 
         out["custom_code_signing"] = (
-            capo_iot.types.custom_code_signing.deserialize_json(
+            capo_iot.types.custom_code_signing._deserialize_json(
                 data["customCodeSigning"]
             )
         )

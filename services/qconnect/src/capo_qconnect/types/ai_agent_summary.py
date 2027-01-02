@@ -56,7 +56,7 @@ class AIAgentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIAgentSummary:
+def _deserialize_json(data: dict) -> AIAgentSummary:
     out: AIAgentSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -85,14 +85,14 @@ def deserialize_json(data: dict) -> AIAgentSummary:
     if data.get("modifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["modified_time"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["modified_time"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["modifiedTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> AIAgentSummary:
         import capo_qconnect.types.ai_agent_configuration
 
         out["configuration"] = (
-            capo_qconnect.types.ai_agent_configuration.deserialize_json(
+            capo_qconnect.types.ai_agent_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -119,17 +119,17 @@ def deserialize_json(data: dict) -> AIAgentSummary:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: AIAgentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AIAgentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_qconnect.types.ai_agent_configuration
 
         out["configuration"] = (
-            capo_qconnect.types.ai_agent_configuration.redact_sensitive(
+            capo_qconnect.types.ai_agent_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

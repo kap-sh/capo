@@ -14,13 +14,13 @@ class CreateMatchmakingRuleSetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateMatchmakingRuleSetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateMatchmakingRuleSetOutput:
     out: CreateMatchmakingRuleSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleSet") is not None:
         import capo_gamelift.types.matchmaking_rule_set
 
         out["rule_set"] = (
-            capo_gamelift.types.matchmaking_rule_set.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_rule_set._deserialize_aws_json_1_1(
                 data["RuleSet"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> CreateMatchmakingRuleSetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateMatchmakingRuleSetOutput:
+def _deserialize_cbor(data: dict) -> CreateMatchmakingRuleSetOutput:
     out: CreateMatchmakingRuleSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleSet") is not None:
         import capo_gamelift.types.matchmaking_rule_set
 
-        out["rule_set"] = capo_gamelift.types.matchmaking_rule_set.deserialize_cbor(
+        out["rule_set"] = capo_gamelift.types.matchmaking_rule_set._deserialize_cbor(
             data["RuleSet"]
         )
     return out

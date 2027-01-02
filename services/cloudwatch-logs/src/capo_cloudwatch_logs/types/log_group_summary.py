@@ -24,7 +24,7 @@ class LogGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogGroupSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LogGroupSummary:
     out: LogGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogGroupSummary:
         import capo_cloudwatch_logs.types.log_group_class
 
         out["log_group_class"] = (
-            capo_cloudwatch_logs.types.log_group_class.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._deserialize_aws_json_1_1(
                 data["logGroupClass"]
             )
         )

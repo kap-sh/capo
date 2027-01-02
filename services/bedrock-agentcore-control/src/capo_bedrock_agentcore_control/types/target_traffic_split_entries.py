@@ -11,20 +11,20 @@ TargetTrafficSplitEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetTrafficSplitEntries) -> list:
+def _serialize_json(value: TargetTrafficSplitEntries) -> list:
     import capo_bedrock_agentcore_control.types.target_traffic_split_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.target_traffic_split_entry.serialize_json(
+            capo_bedrock_agentcore_control.types.target_traffic_split_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> TargetTrafficSplitEntries:
+def _deserialize_json(data: list) -> TargetTrafficSplitEntries:
     import capo_bedrock_agentcore_control.types.target_traffic_split_entry
 
     out: TargetTrafficSplitEntries = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> TargetTrafficSplitEntries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.target_traffic_split_entry.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_traffic_split_entry._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: TargetTrafficSplitEntries) -> list[Any]:
+def _redact_sensitive(value: TargetTrafficSplitEntries) -> list[Any]:
     import capo_bedrock_agentcore_control.types.target_traffic_split_entry
 
     return [
-        capo_bedrock_agentcore_control.types.target_traffic_split_entry.redact_sensitive(
+        capo_bedrock_agentcore_control.types.target_traffic_split_entry._redact_sensitive(
             item
         )
         for item in value

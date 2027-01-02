@@ -17,7 +17,7 @@ class DataRetrievalRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetrievalRule) -> dict:
+def _serialize_json(value: DataRetrievalRule) -> dict:
     out: dict = {}
     if "strategy" in value:
         out["Strategy"] = value["strategy"]
@@ -26,7 +26,7 @@ def serialize_json(value: DataRetrievalRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataRetrievalRule:
+def _deserialize_json(data: dict) -> DataRetrievalRule:
     out: DataRetrievalRule = {}  # type: ignore[typeddict-item]
     if data.get("Strategy") is not None:
         out["strategy"] = data["Strategy"]

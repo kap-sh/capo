@@ -31,7 +31,7 @@ class HarnessGeminiModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessGeminiModelConfig) -> dict:
+def _serialize_json(value: HarnessGeminiModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     out["apiKeyArn"] = value["api_key_arn"]

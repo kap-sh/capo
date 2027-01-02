@@ -30,7 +30,7 @@ class PerformanceMonitorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceMonitorSummary:
+def _deserialize_json(data: dict) -> PerformanceMonitorSummary:
     out: PerformanceMonitorSummary = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:
         out["monitor_arn"] = data["monitorArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PerformanceMonitorSummary:
         import capo_networkflowmonitor.types.monitor_status
 
         out["monitor_status"] = (
-            capo_networkflowmonitor.types.monitor_status.deserialize_json(
+            capo_networkflowmonitor.types.monitor_status._deserialize_json(
                 data["monitorStatus"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> PerformanceMonitorSummary:
         import capo_networkflowmonitor.types.performance_monitor_type
 
         out["monitor_type"] = (
-            capo_networkflowmonitor.types.performance_monitor_type.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_type._deserialize_json(
                 data["monitorType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PerformanceMonitorSummary:
         import capo_networkflowmonitor.types.performance_monitor_targets
 
         out["targets"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_targets._deserialize_json(
                 data["targets"]
             )
         )

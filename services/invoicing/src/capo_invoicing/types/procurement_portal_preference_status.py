@@ -14,9 +14,9 @@ ProcurementPortalPreferenceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementPortalPreferenceStatus) -> str:
+def _serialize_aws_json_1_0(value: ProcurementPortalPreferenceStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ProcurementPortalPreferenceStatus:
+def _deserialize_aws_json_1_0(data: str) -> ProcurementPortalPreferenceStatus:
     return cast(ProcurementPortalPreferenceStatus, data)

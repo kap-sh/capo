@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_sfn.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_sfn.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidArn":
-            raise capo_sfn.errors.invalid_arn.InvalidArn.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_arn.InvalidArn._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_sfn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_sfn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "StateMachineDeleting":
-            raise capo_sfn.errors.state_machine_deleting.StateMachineDeleting.from_aws_json_1_0(
+            raise capo_sfn.errors.state_machine_deleting.StateMachineDeleting._from_aws_json_1_0(
                 data, message, response=response
             )
         case "StateMachineDoesNotExist":
-            raise capo_sfn.errors.state_machine_does_not_exist.StateMachineDoesNotExist.from_aws_json_1_0(
+            raise capo_sfn.errors.state_machine_does_not_exist.StateMachineDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sfn.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_sfn.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> (
     capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput
 ):
-    out: capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput = capo_sfn.types.publish_state_machine_version_output.deserialize_aws_json_1_0(
+    out: capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput = capo_sfn.types.publish_state_machine_version_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> (
     capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput
 ):
-    out: capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput = capo_sfn.types.publish_state_machine_version_output.deserialize_aws_json_1_0(
+    out: capo_sfn.types.publish_state_machine_version_output.PublishStateMachineVersionOutput = capo_sfn.types.publish_state_machine_version_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.PublishStateMachineVersion"
     body: bytes | None = json.dumps(
-        capo_sfn.types.publish_state_machine_version_input.serialize_aws_json_1_0(
+        capo_sfn.types.publish_state_machine_version_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

@@ -48,7 +48,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Recommendation:
+def _deserialize_query(el: Element) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> Recommendation:
     if child_created_at is not None:
         import capo_redshift.types.t_stamp
 
-        out["created_at"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["created_at"] = capo_redshift.types.t_stamp._deserialize_query(
             child_created_at
         )
     child_recommendation_type = el.find("RecommendationType")
@@ -83,7 +83,7 @@ def deserialize_query(el: Element) -> Recommendation:
         import capo_redshift.types.impact_ranking_type
 
         out["impact_ranking"] = (
-            capo_redshift.types.impact_ranking_type.deserialize_query(
+            capo_redshift.types.impact_ranking_type._deserialize_query(
                 child_impact_ranking
             )
         )
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> Recommendation:
         import capo_redshift.types.recommended_action_list
 
         out["recommended_actions"] = (
-            capo_redshift.types.recommended_action_list.deserialize_query(
+            capo_redshift.types.recommended_action_list._deserialize_query(
                 child_recommended_actions
             )
         )
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> Recommendation:
         import capo_redshift.types.reference_link_list
 
         out["reference_links"] = (
-            capo_redshift.types.reference_link_list.deserialize_query(
+            capo_redshift.types.reference_link_list._deserialize_query(
                 child_reference_links
             )
         )

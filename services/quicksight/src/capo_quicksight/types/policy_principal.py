@@ -24,7 +24,7 @@ class PolicyPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyPrincipal:
+def _deserialize_json(data: dict) -> PolicyPrincipal:
     out: PolicyPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalArn") is not None:
         out["principal_arn"] = data["PrincipalArn"]
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> PolicyPrincipal:
     if data.get("PrincipalType") is not None:
         import capo_quicksight.types.principal_type
 
-        out["principal_type"] = capo_quicksight.types.principal_type.deserialize_json(
+        out["principal_type"] = capo_quicksight.types.principal_type._deserialize_json(
             data["PrincipalType"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Revision") is not None:

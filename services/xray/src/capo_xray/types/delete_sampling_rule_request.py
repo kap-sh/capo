@@ -16,7 +16,7 @@ class DeleteSamplingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSamplingRuleRequest) -> dict:
+def _serialize_json(value: DeleteSamplingRuleRequest) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]

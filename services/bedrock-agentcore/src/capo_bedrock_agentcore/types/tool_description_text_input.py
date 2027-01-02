@@ -14,23 +14,23 @@ class ToolDescriptionTextInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionTextInput) -> dict:
+def _serialize_json(value: ToolDescriptionTextInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.tool_description_list
 
-    out["tools"] = capo_bedrock_agentcore.types.tool_description_list.serialize_json(
+    out["tools"] = capo_bedrock_agentcore.types.tool_description_list._serialize_json(
         value["tools"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolDescriptionTextInput:
+def _deserialize_json(data: dict) -> ToolDescriptionTextInput:
     out: ToolDescriptionTextInput = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:
         import capo_bedrock_agentcore.types.tool_description_list
 
         out["tools"] = (
-            capo_bedrock_agentcore.types.tool_description_list.deserialize_json(
+            capo_bedrock_agentcore.types.tool_description_list._deserialize_json(
                 data["tools"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ToolDescriptionTextInput:
     return out
 
 
-def redact_sensitive(value: ToolDescriptionTextInput) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionTextInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tools" in value:
         import capo_bedrock_agentcore.types.tool_description_list
 
         out["tools"] = (
-            capo_bedrock_agentcore.types.tool_description_list.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_list._redact_sensitive(
                 value["tools"]
             )
         )

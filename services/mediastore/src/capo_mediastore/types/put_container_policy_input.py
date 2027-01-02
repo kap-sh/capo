@@ -17,7 +17,7 @@ class PutContainerPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutContainerPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutContainerPolicyInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     out["Policy"] = value["policy"]

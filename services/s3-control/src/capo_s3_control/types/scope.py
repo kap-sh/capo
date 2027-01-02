@@ -21,29 +21,29 @@ class Scope(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Scope, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Scope, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "prefixes" in value:
         import capo_s3_control.types.prefixes_list
 
-        capo_s3_control.types.prefixes_list.serialize_xml(
+        capo_s3_control.types.prefixes_list._serialize_xml(
             value["prefixes"], el, "Prefixes"
         )
     if "permissions" in value:
         import capo_s3_control.types.scope_permission_list
 
-        capo_s3_control.types.scope_permission_list.serialize_xml(
+        capo_s3_control.types.scope_permission_list._serialize_xml(
             value["permissions"], el, "Permissions"
         )
 
 
-def deserialize_xml(el: Element) -> Scope:
+def _deserialize_xml(el: Element) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     child_prefixes = el.find("Prefixes")
     if child_prefixes is not None:
         import capo_s3_control.types.prefixes_list
 
-        out["prefixes"] = capo_s3_control.types.prefixes_list.deserialize_xml(
+        out["prefixes"] = capo_s3_control.types.prefixes_list._deserialize_xml(
             child_prefixes
         )
     child_permissions = el.find("Permissions")
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> Scope:
         import capo_s3_control.types.scope_permission_list
 
         out["permissions"] = (
-            capo_s3_control.types.scope_permission_list.deserialize_xml(
+            capo_s3_control.types.scope_permission_list._deserialize_xml(
                 child_permissions
             )
         )

@@ -11,20 +11,22 @@ AwsEcsTaskDefinitionContainerDefinitionsUlimitsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsUlimitsList) -> list:
+def _serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsUlimitsList) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsTaskDefinitionContainerDefinitionsUlimitsList:
+def _deserialize_json(
+    data: list,
+) -> AwsEcsTaskDefinitionContainerDefinitionsUlimitsList:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details
 
     out: AwsEcsTaskDefinitionContainerDefinitionsUlimitsList = []
@@ -32,7 +34,7 @@ def deserialize_json(data: list) -> AwsEcsTaskDefinitionContainerDefinitionsUlim
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_details._deserialize_json(
                 item
             )
         )

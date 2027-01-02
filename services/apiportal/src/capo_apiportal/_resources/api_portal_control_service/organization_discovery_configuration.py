@@ -88,7 +88,7 @@ class OrganizationDiscoveryConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.put_organization_discovery_configuration_request.PutOrganizationDiscoveryConfigurationRequest = {}
@@ -137,7 +137,7 @@ class OrganizationDiscoveryConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.get_organization_discovery_configuration_request.GetOrganizationDiscoveryConfigurationRequest = {}
@@ -175,7 +175,7 @@ class OrganizationDiscoveryConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteOrganizationDiscoveryConfiguration"),
         )
@@ -244,7 +244,7 @@ class AsyncOrganizationDiscoveryConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.put_organization_discovery_configuration_request.PutOrganizationDiscoveryConfigurationRequest = {}
@@ -294,7 +294,7 @@ class AsyncOrganizationDiscoveryConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOrganizationDiscoveryConfiguration")
         )
         input_: capo_apiportal.types.get_organization_discovery_configuration_request.GetOrganizationDiscoveryConfigurationRequest = {}
@@ -333,7 +333,7 @@ class AsyncOrganizationDiscoveryConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteOrganizationDiscoveryConfiguration"),
         )

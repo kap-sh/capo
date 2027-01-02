@@ -60,7 +60,7 @@ class InsertableImage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsertableImage) -> dict:
+def _serialize_json(value: InsertableImage) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -87,7 +87,7 @@ def serialize_json(value: InsertableImage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InsertableImage:
+def _deserialize_json(data: dict) -> InsertableImage:
     out: InsertableImage = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]

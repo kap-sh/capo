@@ -26,7 +26,7 @@ class DescribeEnvironmentMembershipsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEnvironmentMembershipsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEnvironmentMembershipsRequest) -> dict:
     out: dict = {}
     if "user_arn" in value:
         out["userArn"] = value["user_arn"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeEnvironmentMembershipsRequest) -> dict
     if "permissions" in value:
         import capo_cloud9.types.permissions_list
 
-        out["permissions"] = capo_cloud9.types.permissions_list.serialize_aws_json_1_1(
+        out["permissions"] = capo_cloud9.types.permissions_list._serialize_aws_json_1_1(
             value["permissions"]
         )
     if "next_token" in value:

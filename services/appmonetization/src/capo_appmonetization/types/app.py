@@ -31,7 +31,7 @@ class App(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> App:
+def _deserialize_json(data: dict) -> App:
     out: App = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("status") is not None:
         import capo_appmonetization.types.app_status
 
-        out["status"] = capo_appmonetization.types.app_status.deserialize_json(
+        out["status"] = capo_appmonetization.types.app_status._deserialize_json(
             data["status"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("createdAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["created_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["created_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("arn") is not None:

@@ -9,12 +9,12 @@ ClusterSummaryList: TypeAlias = list["capo_emr.types.cluster_summary.ClusterSumm
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ClusterSummaryList:
     import capo_emr.types.cluster_summary
 
     out: ClusterSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.cluster_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.cluster_summary._deserialize_aws_json_1_1(item))
     return out

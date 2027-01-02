@@ -34,7 +34,7 @@ class Eac3AtmosSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosSettings) -> dict:
+def _serialize_json(value: Eac3AtmosSettings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = (
@@ -49,7 +49,7 @@ def serialize_json(value: Eac3AtmosSettings) -> dict:
     if "coding_mode" in value:
         import capo_medialive.types.eac3_atmos_coding_mode
 
-        out["codingMode"] = capo_medialive.types.eac3_atmos_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.eac3_atmos_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "dialnorm" in value:
@@ -57,13 +57,13 @@ def serialize_json(value: Eac3AtmosSettings) -> dict:
     if "drc_line" in value:
         import capo_medialive.types.eac3_atmos_drc_line
 
-        out["drcLine"] = capo_medialive.types.eac3_atmos_drc_line.serialize_json(
+        out["drcLine"] = capo_medialive.types.eac3_atmos_drc_line._serialize_json(
             value["drc_line"]
         )
     if "drc_rf" in value:
         import capo_medialive.types.eac3_atmos_drc_rf
 
-        out["drcRf"] = capo_medialive.types.eac3_atmos_drc_rf.serialize_json(
+        out["drcRf"] = capo_medialive.types.eac3_atmos_drc_rf._serialize_json(
             value["drc_rf"]
         )
     if "height_trim" in value:
@@ -89,7 +89,7 @@ def serialize_json(value: Eac3AtmosSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Eac3AtmosSettings:
+def _deserialize_json(data: dict) -> Eac3AtmosSettings:
     out: Eac3AtmosSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = float(data["bitrate"])
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Eac3AtmosSettings:
         import capo_medialive.types.eac3_atmos_coding_mode
 
         out["coding_mode"] = (
-            capo_medialive.types.eac3_atmos_coding_mode.deserialize_json(
+            capo_medialive.types.eac3_atmos_coding_mode._deserialize_json(
                 data["codingMode"]
             )
         )
@@ -106,13 +106,13 @@ def deserialize_json(data: dict) -> Eac3AtmosSettings:
     if data.get("drcLine") is not None:
         import capo_medialive.types.eac3_atmos_drc_line
 
-        out["drc_line"] = capo_medialive.types.eac3_atmos_drc_line.deserialize_json(
+        out["drc_line"] = capo_medialive.types.eac3_atmos_drc_line._deserialize_json(
             data["drcLine"]
         )
     if data.get("drcRf") is not None:
         import capo_medialive.types.eac3_atmos_drc_rf
 
-        out["drc_rf"] = capo_medialive.types.eac3_atmos_drc_rf.deserialize_json(
+        out["drc_rf"] = capo_medialive.types.eac3_atmos_drc_rf._deserialize_json(
             data["drcRf"]
         )
     if data.get("heightTrim") is not None:

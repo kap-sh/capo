@@ -22,7 +22,7 @@ class S3VectorsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3VectorsConfiguration) -> dict:
+def _serialize_json(value: S3VectorsConfiguration) -> dict:
     out: dict = {}
     if "vector_bucket_arn" in value:
         out["vectorBucketArn"] = value["vector_bucket_arn"]
@@ -33,7 +33,7 @@ def serialize_json(value: S3VectorsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3VectorsConfiguration:
+def _deserialize_json(data: dict) -> S3VectorsConfiguration:
     out: S3VectorsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketArn") is not None:
         out["vector_bucket_arn"] = data["vectorBucketArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> S3VectorsConfiguration:
     return out
 
 
-def redact_sensitive(value: S3VectorsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: S3VectorsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vector_bucket_arn" in value:
         out["vector_bucket_arn"] = "*** Sensitive Data Redacted ***"

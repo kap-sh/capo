@@ -35,7 +35,7 @@ class AwsEc2VpcPeeringConnectionVpcInfoDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
     out: dict = {}
     if "cidr_block" in value:
         out["CidrBlock"] = value["cidr_block"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
         import capo_securityhub.types.vpc_info_cidr_block_set_list
 
         out["CidrBlockSet"] = (
-            capo_securityhub.types.vpc_info_cidr_block_set_list.serialize_json(
+            capo_securityhub.types.vpc_info_cidr_block_set_list._serialize_json(
                 value["cidr_block_set"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
         import capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list
 
         out["Ipv6CidrBlockSet"] = (
-            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list.serialize_json(
+            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list._serialize_json(
                 value["ipv6_cidr_block_set"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
         import capo_securityhub.types.vpc_info_peering_options_details
 
         out["PeeringOptions"] = (
-            capo_securityhub.types.vpc_info_peering_options_details.serialize_json(
+            capo_securityhub.types.vpc_info_peering_options_details._serialize_json(
                 value["peering_options"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionVpcInfoDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionVpcInfoDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionVpcInfoDetails:
     out: AwsEc2VpcPeeringConnectionVpcInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("CidrBlock") is not None:
         out["cidr_block"] = data["CidrBlock"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionVpcInfoDetails:
         import capo_securityhub.types.vpc_info_cidr_block_set_list
 
         out["cidr_block_set"] = (
-            capo_securityhub.types.vpc_info_cidr_block_set_list.deserialize_json(
+            capo_securityhub.types.vpc_info_cidr_block_set_list._deserialize_json(
                 data["CidrBlockSet"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionVpcInfoDetails:
         import capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list
 
         out["ipv6_cidr_block_set"] = (
-            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list.deserialize_json(
+            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_list._deserialize_json(
                 data["Ipv6CidrBlockSet"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionVpcInfoDetails:
         import capo_securityhub.types.vpc_info_peering_options_details
 
         out["peering_options"] = (
-            capo_securityhub.types.vpc_info_peering_options_details.deserialize_json(
+            capo_securityhub.types.vpc_info_peering_options_details._deserialize_json(
                 data["PeeringOptions"]
             )
         )

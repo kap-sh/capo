@@ -17,13 +17,13 @@ class BatchGetRouterOutputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetRouterOutputResponse:
+def _deserialize_json(data: dict) -> BatchGetRouterOutputResponse:
     out: BatchGetRouterOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("routerOutputs") is not None:
         import capo_mediaconnect.types.router_output_list
 
         out["router_outputs"] = (
-            capo_mediaconnect.types.router_output_list.deserialize_json(
+            capo_mediaconnect.types.router_output_list._deserialize_json(
                 data["routerOutputs"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetRouterOutputResponse:
         import capo_mediaconnect.types.batch_get_router_output_error_list
 
         out["errors"] = (
-            capo_mediaconnect.types.batch_get_router_output_error_list.deserialize_json(
+            capo_mediaconnect.types.batch_get_router_output_error_list._deserialize_json(
                 data["errors"]
             )
         )

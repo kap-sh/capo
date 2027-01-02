@@ -6,5 +6,5 @@ PriceUnits: TypeAlias = Literal["HOURLY",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PriceUnits:
+def _deserialize_json(data: str) -> PriceUnits:
     return cast(PriceUnits, data)

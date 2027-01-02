@@ -44,7 +44,7 @@ class AuthorizerDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizerDescription:
+def _deserialize_json(data: dict) -> AuthorizerDescription:
     out: AuthorizerDescription = {}  # type: ignore[typeddict-item]
     if data.get("authorizerName") is not None:
         out["authorizer_name"] = data["authorizerName"]
@@ -58,26 +58,26 @@ def deserialize_json(data: dict) -> AuthorizerDescription:
         import capo_iot.types.public_key_map
 
         out["token_signing_public_keys"] = (
-            capo_iot.types.public_key_map.deserialize_json(
+            capo_iot.types.public_key_map._deserialize_json(
                 data["tokenSigningPublicKeys"]
             )
         )
     if data.get("status") is not None:
         import capo_iot.types.authorizer_status
 
-        out["status"] = capo_iot.types.authorizer_status.deserialize_json(
+        out["status"] = capo_iot.types.authorizer_status._deserialize_json(
             data["status"]
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("signingDisabled") is not None:

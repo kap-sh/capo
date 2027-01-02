@@ -9,9 +9,9 @@ FullDocument: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FullDocument) -> str:
+def _serialize_json(value: FullDocument) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FullDocument:
+def _deserialize_json(data: str) -> FullDocument:
     return cast(FullDocument, data)

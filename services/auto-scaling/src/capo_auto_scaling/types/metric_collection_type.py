@@ -18,7 +18,7 @@ class MetricCollectionType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricCollectionType:
+def _deserialize_query(el: Element) -> MetricCollectionType:
     out: MetricCollectionType = {}  # type: ignore[typeddict-item]
     child_metric = el.find("Metric")
     if child_metric is not None:

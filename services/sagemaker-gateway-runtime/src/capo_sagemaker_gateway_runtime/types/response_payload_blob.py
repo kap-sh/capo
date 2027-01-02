@@ -8,5 +8,5 @@ ResponsePayloadBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResponsePayloadBlob:
+def _deserialize_json(data: str) -> ResponsePayloadBlob:
     return base64.b64decode(data)

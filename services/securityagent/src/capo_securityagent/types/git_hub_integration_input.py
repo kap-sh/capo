@@ -24,7 +24,7 @@ class GitHubIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubIntegrationInput) -> dict:
+def _serialize_json(value: GitHubIntegrationInput) -> dict:
     out: dict = {}
     out["code"] = value["code"]
     out["state"] = value["state"]

@@ -16,7 +16,7 @@ class GetContextVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContextVersionResponse:
+def _deserialize_json(data: dict) -> GetContextVersionResponse:
     out: GetContextVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:
         out["version_id"] = data["VersionId"]

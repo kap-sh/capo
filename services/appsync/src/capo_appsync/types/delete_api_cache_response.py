@@ -8,6 +8,6 @@ class DeleteApiCacheResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteApiCacheResponse:
+def _deserialize_json(data: dict) -> DeleteApiCacheResponse:
     out: DeleteApiCacheResponse = {}  # type: ignore[typeddict-item]
     return out

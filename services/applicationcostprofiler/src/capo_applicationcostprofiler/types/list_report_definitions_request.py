@@ -17,6 +17,6 @@ class ListReportDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReportDefinitionsRequest) -> dict:
+def _serialize_json(value: ListReportDefinitionsRequest) -> dict:
     out: dict = {}
     return out

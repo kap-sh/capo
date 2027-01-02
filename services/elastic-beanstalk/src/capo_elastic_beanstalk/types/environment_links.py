@@ -13,23 +13,23 @@ EnvironmentLinks: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentLinks:
+def _deserialize_query(el: Element) -> EnvironmentLinks:
     import capo_elastic_beanstalk.types.environment_link
 
     out: EnvironmentLinks = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.environment_link.deserialize_query(child)
+            capo_elastic_beanstalk.types.environment_link._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EnvironmentLinks:
+def _deserialize_query_flat(parent: Element, tag: str) -> EnvironmentLinks:
     import capo_elastic_beanstalk.types.environment_link
 
     out: EnvironmentLinks = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.environment_link.deserialize_query(child)
+            capo_elastic_beanstalk.types.environment_link._deserialize_query(child)
         )
     return out

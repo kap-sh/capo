@@ -16,26 +16,26 @@ class LaunchOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchOverrides) -> dict:
+def _serialize_json(value: LaunchOverrides) -> dict:
     out: dict = {}
     if "launch_commands" in value:
         import capo_simspaceweaver.types.launch_command_list
 
         out["LaunchCommands"] = (
-            capo_simspaceweaver.types.launch_command_list.serialize_json(
+            capo_simspaceweaver.types.launch_command_list._serialize_json(
                 value["launch_commands"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LaunchOverrides:
+def _deserialize_json(data: dict) -> LaunchOverrides:
     out: LaunchOverrides = {}  # type: ignore[typeddict-item]
     if data.get("LaunchCommands") is not None:
         import capo_simspaceweaver.types.launch_command_list
 
         out["launch_commands"] = (
-            capo_simspaceweaver.types.launch_command_list.deserialize_json(
+            capo_simspaceweaver.types.launch_command_list._deserialize_json(
                 data["LaunchCommands"]
             )
         )

@@ -20,7 +20,7 @@ class Publication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Publication) -> dict:
+def _serialize_json(value: Publication) -> dict:
     out: dict = {}
     out["Event"] = value["event"]
     out["Schema"] = value["schema"]
@@ -29,7 +29,7 @@ def serialize_json(value: Publication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Publication:
+def _deserialize_json(data: dict) -> Publication:
     out: Publication = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]

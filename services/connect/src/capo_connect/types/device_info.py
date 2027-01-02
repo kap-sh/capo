@@ -20,7 +20,7 @@ class DeviceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeviceInfo:
+def _deserialize_json(data: dict) -> DeviceInfo:
     out: DeviceInfo = {}  # type: ignore[typeddict-item]
     if data.get("PlatformName") is not None:
         out["platform_name"] = data["PlatformName"]

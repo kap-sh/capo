@@ -41,13 +41,13 @@ class RuleGroupSourceStatelessRuleMatchAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
+def _serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
     out: dict = {}
     if "destination_ports" in value:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list
 
         out["DestinationPorts"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list._serialize_json(
                 value["destination_ports"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list
 
         out["Destinations"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list._serialize_json(
                 value["destinations"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list
 
         out["Protocols"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list._serialize_json(
                 value["protocols"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list
 
         out["SourcePorts"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list._serialize_json(
                 value["source_ports"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list
 
         out["Sources"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list._serialize_json(
                 value["sources"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributes) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list
 
         out["TcpFlags"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list._serialize_json(
                 value["tcp_flags"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
     out: RuleGroupSourceStatelessRuleMatchAttributes = {}  # type: ignore[typeddict-item]
     if data.get("DestinationPorts") is not None:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list
 
         out["destination_ports"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destination_ports_list._deserialize_json(
                 data["DestinationPorts"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list
 
         out["destinations"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_destinations_list._deserialize_json(
                 data["Destinations"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list
 
         out["protocols"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_protocols_list._deserialize_json(
                 data["Protocols"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list
 
         out["source_ports"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_source_ports_list._deserialize_json(
                 data["SourcePorts"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list
 
         out["sources"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_sources_list._deserialize_json(
                 data["Sources"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributes:
         import capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list
 
         out["tcp_flags"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_match_attributes_tcp_flags_list._deserialize_json(
                 data["TcpFlags"]
             )
         )

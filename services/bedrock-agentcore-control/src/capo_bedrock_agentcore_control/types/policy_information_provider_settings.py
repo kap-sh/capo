@@ -12,7 +12,7 @@ PolicyInformationProviderSettings: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInformationProviderSettings:
+def _deserialize_json(data: dict) -> PolicyInformationProviderSettings:
     out: PolicyInformationProviderSettings = {}
     for key, value in data.items():
         if value is None:

@@ -14,7 +14,7 @@ class CompleteWorkflowExecutionDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CompleteWorkflowExecutionDecisionAttributes) -> dict:
+def _serialize_aws_json_1_0(value: CompleteWorkflowExecutionDecisionAttributes) -> dict:
     out: dict = {}
     if "result" in value:
         out["result"] = value["result"]

@@ -11,9 +11,9 @@ MonitorDimension: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitorDimension) -> str:
+def _serialize_aws_json_1_1(value: MonitorDimension) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MonitorDimension:
+def _deserialize_aws_json_1_1(data: str) -> MonitorDimension:
     return cast(MonitorDimension, data)

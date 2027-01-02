@@ -19,13 +19,13 @@ class ListManagedPoliciesInPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListManagedPoliciesInPermissionSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListManagedPoliciesInPermissionSetResponse:
     out: ListManagedPoliciesInPermissionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedManagedPolicies") is not None:
         import capo_sso_admin.types.attached_managed_policy_list
 
         out["attached_managed_policies"] = (
-            capo_sso_admin.types.attached_managed_policy_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.attached_managed_policy_list._deserialize_aws_json_1_1(
                 data["AttachedManagedPolicies"]
             )
         )

@@ -23,7 +23,7 @@ class ActivitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivitySummary:
+def _deserialize_aws_json_1_0(data: dict) -> ActivitySummary:
     out: ActivitySummary = {}  # type: ignore[typeddict-item]
     if data.get("activityId") is not None:
         out["activity_id"] = data["activityId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivitySummary:
     if data.get("reward") is not None:
         import capo_freetier.types.activity_reward
 
-        out["reward"] = capo_freetier.types.activity_reward.deserialize_aws_json_1_0(
+        out["reward"] = capo_freetier.types.activity_reward._deserialize_aws_json_1_0(
             data["reward"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivitySummary:
     if data.get("status") is not None:
         import capo_freetier.types.activity_status
 
-        out["status"] = capo_freetier.types.activity_status.deserialize_aws_json_1_0(
+        out["status"] = capo_freetier.types.activity_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:

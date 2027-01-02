@@ -18,7 +18,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsRepositoryCredentialsDetails = {}  # type: ignore[typeddict-item]

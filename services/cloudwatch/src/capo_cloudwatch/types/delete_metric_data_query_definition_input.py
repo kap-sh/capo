@@ -14,7 +14,7 @@ class DeleteMetricDataQueryDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMetricDataQueryDefinitionInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteMetricDataQueryDefinitionInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: DeleteMetricDataQueryDefinitionInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteMetricDataQueryDefinitionInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,7 +33,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteMetricDataQueryDefinitionInput) -> dict:
+def _serialize_cbor(value: DeleteMetricDataQueryDefinitionInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]

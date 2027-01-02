@@ -11,7 +11,7 @@ FailedCustomVocabularyItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedCustomVocabularyItems:
+def _deserialize_json(data: list) -> FailedCustomVocabularyItems:
     import capo_lex_models_v2.types.failed_custom_vocabulary_item
 
     out: FailedCustomVocabularyItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FailedCustomVocabularyItems:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.failed_custom_vocabulary_item.deserialize_json(
+            capo_lex_models_v2.types.failed_custom_vocabulary_item._deserialize_json(
                 item
             )
         )

@@ -14,6 +14,6 @@ class RejectInvitationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInvitationInput) -> dict:
+def _serialize_json(value: RejectInvitationInput) -> dict:
     out: dict = {}
     return out

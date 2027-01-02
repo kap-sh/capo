@@ -13,18 +13,18 @@ ReservedInstancesListingList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesListingList:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesListingList:
     import capo_ec2.types.reserved_instances_listing
 
     out: ReservedInstancesListingList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.reserved_instances_listing.deserialize_ec2_query(child)
+            capo_ec2.types.reserved_instances_listing._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ReservedInstancesListingList:
     import capo_ec2.types.reserved_instances_listing
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: ReservedInstancesListingList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.reserved_instances_listing.deserialize_ec2_query(child)
+            capo_ec2.types.reserved_instances_listing._deserialize_ec2_query(child)
         )
     return out

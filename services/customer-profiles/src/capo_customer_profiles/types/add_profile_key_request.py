@@ -22,13 +22,13 @@ class AddProfileKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddProfileKeyRequest) -> dict:
+def _serialize_json(value: AddProfileKeyRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     out["KeyName"] = value["key_name"]
     import capo_customer_profiles.types.request_value_list
 
-    out["Values"] = capo_customer_profiles.types.request_value_list.serialize_json(
+    out["Values"] = capo_customer_profiles.types.request_value_list._serialize_json(
         value["values"]
     )
     return out

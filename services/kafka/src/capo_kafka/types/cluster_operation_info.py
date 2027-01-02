@@ -56,13 +56,13 @@ class ClusterOperationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterOperationInfo:
+def _deserialize_json(data: dict) -> ClusterOperationInfo:
     out: ClusterOperationInfo = {}  # type: ignore[typeddict-item]
     if data.get("brokerTypeUpgradeInfo") is not None:
         import capo_kafka.types.broker_type_upgrade_info
 
         out["broker_type_upgrade_info"] = (
-            capo_kafka.types.broker_type_upgrade_info.deserialize_json(
+            capo_kafka.types.broker_type_upgrade_info._deserialize_json(
                 data["brokerTypeUpgradeInfo"]
             )
         )
@@ -73,19 +73,19 @@ def deserialize_json(data: dict) -> ClusterOperationInfo:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("endTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["end_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["end_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["endTime"]
         )
     if data.get("errorInfo") is not None:
         import capo_kafka.types.error_info
 
-        out["error_info"] = capo_kafka.types.error_info.deserialize_json(
+        out["error_info"] = capo_kafka.types.error_info._deserialize_json(
             data["errorInfo"]
         )
     if data.get("operationArn") is not None:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ClusterOperationInfo:
         import capo_kafka.types.__list_of_cluster_operation_step
 
         out["operation_steps"] = (
-            capo_kafka.types.__list_of_cluster_operation_step.deserialize_json(
+            capo_kafka.types.__list_of_cluster_operation_step._deserialize_json(
                 data["operationSteps"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ClusterOperationInfo:
         import capo_kafka.types.mutable_cluster_info
 
         out["source_cluster_info"] = (
-            capo_kafka.types.mutable_cluster_info.deserialize_json(
+            capo_kafka.types.mutable_cluster_info._deserialize_json(
                 data["sourceClusterInfo"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ClusterOperationInfo:
         import capo_kafka.types.mutable_cluster_info
 
         out["target_cluster_info"] = (
-            capo_kafka.types.mutable_cluster_info.deserialize_json(
+            capo_kafka.types.mutable_cluster_info._deserialize_json(
                 data["targetClusterInfo"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ClusterOperationInfo:
         import capo_kafka.types.vpc_connection_info
 
         out["vpc_connection_info"] = (
-            capo_kafka.types.vpc_connection_info.deserialize_json(
+            capo_kafka.types.vpc_connection_info._deserialize_json(
                 data["vpcConnectionInfo"]
             )
         )

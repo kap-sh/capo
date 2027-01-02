@@ -14,6 +14,6 @@ class DescribeConnectorOperationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConnectorOperationRequest) -> dict:
+def _serialize_json(value: DescribeConnectorOperationRequest) -> dict:
     out: dict = {}
     return out

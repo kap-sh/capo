@@ -21,12 +21,12 @@ class DatasetExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetExecutionDetails:
+def _deserialize_json(data: dict) -> DatasetExecutionDetails:
     out: DatasetExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("dataset") is not None:
         import capo_bedrock_agentcore.types.dataset_details
 
-        out["dataset"] = capo_bedrock_agentcore.types.dataset_details.deserialize_json(
+        out["dataset"] = capo_bedrock_agentcore.types.dataset_details._deserialize_json(
             data["dataset"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DatasetExecutionDetails:
         import capo_bedrock_agentcore.types.agent_invocation_details
 
         out["agent_invocation"] = (
-            capo_bedrock_agentcore.types.agent_invocation_details.deserialize_json(
+            capo_bedrock_agentcore.types.agent_invocation_details._deserialize_json(
                 data["agentInvocation"]
             )
         )

@@ -11,12 +11,12 @@ ListOfCampaignResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfCampaignResponse:
+def _deserialize_json(data: list) -> ListOfCampaignResponse:
     import capo_pinpoint.types.campaign_response
 
     out: ListOfCampaignResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.campaign_response.deserialize_json(item))
+        out.append(capo_pinpoint.types.campaign_response._deserialize_json(item))
     return out

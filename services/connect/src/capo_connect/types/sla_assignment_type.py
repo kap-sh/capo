@@ -6,9 +6,9 @@ SlaAssignmentType: TypeAlias = Literal["CASES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaAssignmentType) -> str:
+def _serialize_json(value: SlaAssignmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlaAssignmentType:
+def _deserialize_json(data: str) -> SlaAssignmentType:
     return cast(SlaAssignmentType, data)

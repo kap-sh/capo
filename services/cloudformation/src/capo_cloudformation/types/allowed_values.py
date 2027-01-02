@@ -11,14 +11,14 @@ AllowedValues: TypeAlias = list["capo_cloudformation.types.allowed_value.Allowed
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AllowedValues:
+def _deserialize_query(el: Element) -> AllowedValues:
     out: AllowedValues = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AllowedValues:
+def _deserialize_query_flat(parent: Element, tag: str) -> AllowedValues:
     out: AllowedValues = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

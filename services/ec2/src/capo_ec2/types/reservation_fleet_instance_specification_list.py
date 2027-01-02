@@ -11,7 +11,7 @@ ReservationFleetInstanceSpecificationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReservationFleetInstanceSpecificationList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -21,6 +21,6 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.reservation_fleet_instance_specification
 
-        capo_ec2.types.reservation_fleet_instance_specification.serialize_ec2_query(
+        capo_ec2.types.reservation_fleet_instance_specification._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )

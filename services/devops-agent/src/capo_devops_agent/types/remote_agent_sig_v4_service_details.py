@@ -20,7 +20,7 @@ class RemoteAgentSigV4ServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentSigV4ServiceDetails) -> dict:
+def _serialize_json(value: RemoteAgentSigV4ServiceDetails) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["endpoint"] = value["endpoint"]
@@ -29,14 +29,14 @@ def serialize_json(value: RemoteAgentSigV4ServiceDetails) -> dict:
     import capo_devops_agent.types.remote_agent_sig_v4_authorization_config
 
     out["authorizationConfig"] = (
-        capo_devops_agent.types.remote_agent_sig_v4_authorization_config.serialize_json(
+        capo_devops_agent.types.remote_agent_sig_v4_authorization_config._serialize_json(
             value["authorization_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RemoteAgentSigV4ServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAgentSigV4ServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

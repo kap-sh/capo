@@ -213,7 +213,7 @@ class ARCRegionswitchClient:
         # resources
         self.region_switch_plan = RegionSwitchPlan(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,7 +302,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApprovePlanExecutionStep")
         )
         input_: capo_arc_region_switch.types.approve_plan_execution_step_request.ApprovePlanExecutionStepRequest = {
@@ -370,7 +370,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelPlanExecution")
         )
         input_: capo_arc_region_switch.types.cancel_plan_execution_request.CancelPlanExecutionRequest = {
@@ -438,7 +438,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlanEvaluationStatus")
         )
         input_: capo_arc_region_switch.types.get_plan_evaluation_status_request.GetPlanEvaluationStatusRequest = {
@@ -611,11 +611,11 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.get_plan_execution_response
 
-            return capo_arc_region_switch.types.get_plan_execution_response.redact_sensitive(
+            return capo_arc_region_switch.types.get_plan_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPlanExecution", redact_output=_redact_output),
         )
@@ -801,11 +801,11 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.get_plan_in_region_response
 
-            return capo_arc_region_switch.types.get_plan_in_region_response.redact_sensitive(
+            return capo_arc_region_switch.types.get_plan_in_region_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPlanInRegion", redact_output=_redact_output),
         )
@@ -873,7 +873,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlanExecutionEvents")
         )
         input_: capo_arc_region_switch.types.list_plan_execution_events_request.ListPlanExecutionEventsRequest = {
@@ -977,7 +977,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlanExecutions")
         )
         input_: capo_arc_region_switch.types.list_plan_executions_request.ListPlanExecutionsRequest = {
@@ -1075,7 +1075,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlansInRegion")
         )
         input_: capo_arc_region_switch.types.list_plans_in_region_request.ListPlansInRegionRequest = {}
@@ -1178,7 +1178,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoute53HealthChecks")
         )
         input_: capo_arc_region_switch.types.list_route53_health_checks_request.ListRoute53HealthChecksRequest = {
@@ -1304,7 +1304,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoute53HealthChecksInRegion")
         )
         input_: capo_arc_region_switch.types.list_route53_health_checks_in_region_request.ListRoute53HealthChecksInRegionRequest = {
@@ -1417,7 +1417,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceQuotaWarnings")
         )
         input_: capo_arc_region_switch.types.list_service_quota_warnings_request.ListServiceQuotaWarningsRequest = {}
@@ -1531,7 +1531,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPlanExecution")
         )
         input_: capo_arc_region_switch.types.start_plan_execution_request.StartPlanExecutionRequest = {
@@ -1610,7 +1610,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePlanExecution")
         )
         input_: capo_arc_region_switch.types.update_plan_execution_request.UpdatePlanExecutionRequest = {
@@ -1679,7 +1679,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePlanExecutionStep")
         )
         input_: capo_arc_region_switch.types.update_plan_execution_step_request.UpdatePlanExecutionStepRequest = {
@@ -1772,7 +1772,7 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.create_plan_request
 
-            return capo_arc_region_switch.types.create_plan_request.redact_sensitive(
+            return capo_arc_region_switch.types.create_plan_request._redact_sensitive(
                 input_
             )
 
@@ -1781,11 +1781,11 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.create_plan_response
 
-            return capo_arc_region_switch.types.create_plan_response.redact_sensitive(
+            return capo_arc_region_switch.types.create_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePlan", redact_input=_redact_input, redact_output=_redact_output
@@ -1869,11 +1869,11 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.get_plan_response
 
-            return capo_arc_region_switch.types.get_plan_response.redact_sensitive(
+            return capo_arc_region_switch.types.get_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlan", redact_output=_redact_output)
         )
         input_: capo_arc_region_switch.types.get_plan_request.GetPlanRequest = {
@@ -1957,7 +1957,7 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.update_plan_request
 
-            return capo_arc_region_switch.types.update_plan_request.redact_sensitive(
+            return capo_arc_region_switch.types.update_plan_request._redact_sensitive(
                 input_
             )
 
@@ -1966,11 +1966,11 @@ class ARCRegionswitchClient:
         ) -> dict[str, Any]:
             import capo_arc_region_switch.types.update_plan_response
 
-            return capo_arc_region_switch.types.update_plan_response.redact_sensitive(
+            return capo_arc_region_switch.types.update_plan_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePlan", redact_input=_redact_input, redact_output=_redact_output
@@ -2044,7 +2044,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlan")
         )
         input_: capo_arc_region_switch.types.delete_plan_request.DeletePlanRequest = {
@@ -2105,7 +2105,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlans")
         )
         input_: capo_arc_region_switch.types.list_plans_request.ListPlansRequest = {}
@@ -2190,7 +2190,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_arc_region_switch.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2249,7 +2249,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_arc_region_switch.types.tag_resource_request.TagResourceRequest = {
@@ -2309,7 +2309,7 @@ class ARCRegionswitchClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_arc_region_switch.types.untag_resource_request.UntagResourceRequest = {

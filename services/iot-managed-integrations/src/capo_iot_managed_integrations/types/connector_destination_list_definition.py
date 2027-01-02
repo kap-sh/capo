@@ -11,7 +11,7 @@ ConnectorDestinationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorDestinationListDefinition:
+def _deserialize_json(data: list) -> ConnectorDestinationListDefinition:
     import capo_iot_managed_integrations.types.connector_destination_summary
 
     out: ConnectorDestinationListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConnectorDestinationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.connector_destination_summary.deserialize_json(
+            capo_iot_managed_integrations.types.connector_destination_summary._deserialize_json(
                 item
             )
         )

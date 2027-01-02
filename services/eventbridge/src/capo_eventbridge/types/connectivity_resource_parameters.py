@@ -14,12 +14,12 @@ class ConnectivityResourceParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectivityResourceParameters) -> dict:
+def _serialize_aws_json_1_1(value: ConnectivityResourceParameters) -> dict:
     out: dict = {}
     import capo_eventbridge.types.connectivity_resource_configuration_arn
 
     out["ResourceParameters"] = (
-        capo_eventbridge.types.connectivity_resource_configuration_arn.serialize_aws_json_1_1(
+        capo_eventbridge.types.connectivity_resource_configuration_arn._serialize_aws_json_1_1(
             value["resource_parameters"]
         )
     )

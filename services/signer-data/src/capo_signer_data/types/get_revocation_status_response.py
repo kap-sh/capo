@@ -16,13 +16,13 @@ class GetRevocationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRevocationStatusResponse:
+def _deserialize_json(data: dict) -> GetRevocationStatusResponse:
     out: GetRevocationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("revokedEntities") is not None:
         import capo_signer_data.types.revoked_entities
 
         out["revoked_entities"] = (
-            capo_signer_data.types.revoked_entities.deserialize_json(
+            capo_signer_data.types.revoked_entities._deserialize_json(
                 data["revokedEntities"]
             )
         )

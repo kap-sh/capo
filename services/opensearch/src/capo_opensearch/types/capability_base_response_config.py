@@ -21,12 +21,12 @@ CapabilityBaseResponseConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapabilityBaseResponseConfig:
+def _deserialize_json(data: dict) -> CapabilityBaseResponseConfig:
     if data.get("aiConfig") is not None:
         import capo_opensearch.types.ai_config
 
         return {
-            "aiConfig": capo_opensearch.types.ai_config.deserialize_json(
+            "aiConfig": capo_opensearch.types.ai_config._deserialize_json(
                 data["aiConfig"]
             )
         }

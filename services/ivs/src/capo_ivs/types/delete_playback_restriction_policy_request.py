@@ -14,7 +14,7 @@ class DeletePlaybackRestrictionPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePlaybackRestrictionPolicyRequest) -> dict:
+def _serialize_json(value: DeletePlaybackRestrictionPolicyRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

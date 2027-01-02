@@ -19,11 +19,11 @@ class ContextConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextConfiguration) -> dict:
+def _serialize_json(value: ContextConfiguration) -> dict:
     out: dict = {}
     import capo_qconnect.types.context_configuration_list
 
-    out["entries"] = capo_qconnect.types.context_configuration_list.serialize_json(
+    out["entries"] = capo_qconnect.types.context_configuration_list._serialize_json(
         value["entries"]
     )
     if "max_merged_context_characters" in value:
@@ -31,13 +31,13 @@ def serialize_json(value: ContextConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContextConfiguration:
+def _deserialize_json(data: dict) -> ContextConfiguration:
     out: ContextConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_qconnect.types.context_configuration_list
 
         out["entries"] = (
-            capo_qconnect.types.context_configuration_list.deserialize_json(
+            capo_qconnect.types.context_configuration_list._deserialize_json(
                 data["entries"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> ContextConfiguration:
     return out
 
 
-def redact_sensitive(value: ContextConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ContextConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_qconnect.types.context_configuration_list
 
         out["entries"] = (
-            capo_qconnect.types.context_configuration_list.redact_sensitive(
+            capo_qconnect.types.context_configuration_list._redact_sensitive(
                 value["entries"]
             )
         )

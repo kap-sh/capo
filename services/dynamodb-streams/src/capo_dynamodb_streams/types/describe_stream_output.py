@@ -16,13 +16,13 @@ class DescribeStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeStreamOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeStreamOutput:
     out: DescribeStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamDescription") is not None:
         import capo_dynamodb_streams.types.stream_description
 
         out["stream_description"] = (
-            capo_dynamodb_streams.types.stream_description.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.stream_description._deserialize_aws_json_1_0(
                 data["StreamDescription"]
             )
         )

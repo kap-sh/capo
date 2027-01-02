@@ -30,7 +30,7 @@ class KeyUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyUsage) -> dict:
+def _serialize_aws_json_1_1(value: KeyUsage) -> dict:
     out: dict = {}
     out["DigitalSignature"] = value.get("digital_signature", False)
     out["NonRepudiation"] = value.get("non_repudiation", False)
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: KeyUsage) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KeyUsage:
+def _deserialize_aws_json_1_1(data: dict) -> KeyUsage:
     out: KeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("DigitalSignature") is not None:
         out["digital_signature"] = data["DigitalSignature"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> KeyUsage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KeyUsage) -> dict:
+def _serialize_cbor(value: KeyUsage) -> dict:
     out: dict = {}
     out["DigitalSignature"] = value.get("digital_signature", False)
     out["NonRepudiation"] = value.get("non_repudiation", False)
@@ -100,7 +100,7 @@ def serialize_cbor(value: KeyUsage) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> KeyUsage:
+def _deserialize_cbor(data: dict) -> KeyUsage:
     out: KeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("DigitalSignature") is not None:
         out["digital_signature"] = data["DigitalSignature"]

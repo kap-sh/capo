@@ -60,7 +60,7 @@ class GeocodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeRequest) -> dict:
+def _serialize_json(value: GeocodeRequest) -> dict:
     out: dict = {}
     if "query_text" in value:
         out["QueryText"] = value["query_text"]
@@ -68,7 +68,7 @@ def serialize_json(value: GeocodeRequest) -> dict:
         import capo_geo_places.types.geocode_query_components
 
         out["QueryComponents"] = (
-            capo_geo_places.types.geocode_query_components.serialize_json(
+            capo_geo_places.types.geocode_query_components._serialize_json(
                 value["query_components"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_json(value: GeocodeRequest) -> dict:
     if "bias_position" in value:
         import capo_geo_places.types.position
 
-        out["BiasPosition"] = capo_geo_places.types.position.serialize_json(
+        out["BiasPosition"] = capo_geo_places.types.position._serialize_json(
             value["bias_position"]
         )
     if "filter" in value:
         import capo_geo_places.types.geocode_filter
 
-        out["Filter"] = capo_geo_places.types.geocode_filter.serialize_json(
+        out["Filter"] = capo_geo_places.types.geocode_filter._serialize_json(
             value["filter"]
         )
     if "additional_features" in value:
         import capo_geo_places.types.geocode_additional_feature_list
 
         out["AdditionalFeatures"] = (
-            capo_geo_places.types.geocode_additional_feature_list.serialize_json(
+            capo_geo_places.types.geocode_additional_feature_list._serialize_json(
                 value["additional_features"]
             )
         )
@@ -101,20 +101,20 @@ def serialize_json(value: GeocodeRequest) -> dict:
     if "intended_use" in value:
         import capo_geo_places.types.geocode_intended_use
 
-        out["IntendedUse"] = capo_geo_places.types.geocode_intended_use.serialize_json(
+        out["IntendedUse"] = capo_geo_places.types.geocode_intended_use._serialize_json(
             value["intended_use"]
         )
     if "postal_code_mode" in value:
         import capo_geo_places.types.postal_code_mode
 
-        out["PostalCodeMode"] = capo_geo_places.types.postal_code_mode.serialize_json(
+        out["PostalCodeMode"] = capo_geo_places.types.postal_code_mode._serialize_json(
             value["postal_code_mode"]
         )
     if "address_translations" in value:
         import capo_geo_places.types.address_translation_component_list
 
         out["AddressTranslations"] = (
-            capo_geo_places.types.address_translation_component_list.serialize_json(
+            capo_geo_places.types.address_translation_component_list._serialize_json(
                 value["address_translations"]
             )
         )
@@ -122,14 +122,14 @@ def serialize_json(value: GeocodeRequest) -> dict:
         import capo_geo_places.types.geocode_address_names_mode
 
         out["AddressNamesMode"] = (
-            capo_geo_places.types.geocode_address_names_mode.serialize_json(
+            capo_geo_places.types.geocode_address_names_mode._serialize_json(
                 value["address_names_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeocodeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"
@@ -137,7 +137,7 @@ def redact_sensitive(value: GeocodeRequest) -> dict[str, Any]:
         import capo_geo_places.types.geocode_query_components
 
         out["query_components"] = (
-            capo_geo_places.types.geocode_query_components.redact_sensitive(
+            capo_geo_places.types.geocode_query_components._redact_sensitive(
                 value["query_components"]
             )
         )
@@ -146,7 +146,7 @@ def redact_sensitive(value: GeocodeRequest) -> dict[str, Any]:
     if "filter" in value:
         import capo_geo_places.types.geocode_filter
 
-        out["filter"] = capo_geo_places.types.geocode_filter.redact_sensitive(
+        out["filter"] = capo_geo_places.types.geocode_filter._redact_sensitive(
             value["filter"]
         )
     if "political_view" in value:

@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_service_catalog.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagOptionNotMigratedException":
-            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWS242ServiceCatalogService.DeletePortfolio"
     body: bytes | None = json.dumps(
-        capo_service_catalog.types.delete_portfolio_input.serialize_aws_json_1_1(
+        capo_service_catalog.types.delete_portfolio_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

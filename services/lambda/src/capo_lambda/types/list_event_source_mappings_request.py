@@ -25,6 +25,6 @@ class ListEventSourceMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventSourceMappingsRequest) -> dict:
+def _serialize_json(value: ListEventSourceMappingsRequest) -> dict:
     out: dict = {}
     return out

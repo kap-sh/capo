@@ -25,33 +25,33 @@ class PutDataCatalogExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutDataCatalogExportConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutDataCatalogExportConfigurationOutput:
     out: PutDataCatalogExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("S3TablesConfiguration") is not None:
         import capo_glue.types.s3_tables_configuration
 
         out["s3_tables_configuration"] = (
-            capo_glue.types.s3_tables_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.s3_tables_configuration._deserialize_aws_json_1_1(
                 data["S3TablesConfiguration"]
             )
         )
     if data.get("Assets") is not None:
         import capo_glue.types.assets_export
 
-        out["assets"] = capo_glue.types.assets_export.deserialize_aws_json_1_1(
+        out["assets"] = capo_glue.types.assets_export._deserialize_aws_json_1_1(
             data["Assets"]
         )
     if data.get("Lineage") is not None:
         import capo_glue.types.lineage_export
 
-        out["lineage"] = capo_glue.types.lineage_export.deserialize_aws_json_1_1(
+        out["lineage"] = capo_glue.types.lineage_export._deserialize_aws_json_1_1(
             data["Lineage"]
         )
     if data.get("DataQuality") is not None:
         import capo_glue.types.data_quality_export
 
         out["data_quality"] = (
-            capo_glue.types.data_quality_export.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_export._deserialize_aws_json_1_1(
                 data["DataQuality"]
             )
         )

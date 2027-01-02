@@ -12,5 +12,5 @@ CaseExecutionStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseExecutionStatus) -> str:
+def _serialize_cbor(value: CaseExecutionStatus) -> str:
     return value

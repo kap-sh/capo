@@ -56,7 +56,7 @@ class DescribeHubResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
     out: DescribeHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubName") is not None:
         out["hub_name"] = data["HubName"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
         import capo_sagemaker.types.hub_search_keyword_list
 
         out["hub_search_keywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_search_keyword_list._deserialize_aws_json_1_1(
                 data["HubSearchKeywords"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
         import capo_sagemaker.types.hub_s3_storage_config
 
         out["s3_storage_config"] = (
-            capo_sagemaker.types.hub_s3_storage_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_s3_storage_config._deserialize_aws_json_1_1(
                 data["S3StorageConfig"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
         import capo_sagemaker.types.hub_security_config
 
         out["security_config"] = (
-            capo_sagemaker.types.hub_security_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_security_config._deserialize_aws_json_1_1(
                 data["SecurityConfig"]
             )
         )
     if data.get("HubStatus") is not None:
         import capo_sagemaker.types.hub_status
 
-        out["hub_status"] = capo_sagemaker.types.hub_status.deserialize_aws_json_1_1(
+        out["hub_status"] = capo_sagemaker.types.hub_status._deserialize_aws_json_1_1(
             data["HubStatus"]
         )
     if data.get("FailureReason") is not None:
@@ -101,28 +101,28 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedBy") is not None:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )

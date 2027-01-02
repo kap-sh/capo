@@ -14,13 +14,13 @@ class MessageContent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageContent) -> dict:
+def _serialize_aws_json_1_0(value: MessageContent) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MessageContent:
+def _deserialize_aws_json_1_0(data: dict) -> MessageContent:
     out: MessageContent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> MessageContent:
     return out
 
 
-def redact_sensitive(value: MessageContent) -> dict[str, Any]:
+def _redact_sensitive(value: MessageContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

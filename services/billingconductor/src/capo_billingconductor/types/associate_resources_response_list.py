@@ -11,7 +11,7 @@ AssociateResourcesResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociateResourcesResponseList:
+def _deserialize_json(data: list) -> AssociateResourcesResponseList:
     import capo_billingconductor.types.associate_resource_response_element
 
     out: AssociateResourcesResponseList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssociateResourcesResponseList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.associate_resource_response_element.deserialize_json(
+            capo_billingconductor.types.associate_resource_response_element._deserialize_json(
                 item
             )
         )

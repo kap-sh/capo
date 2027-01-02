@@ -16,7 +16,7 @@ class DeleteModelBiasJobDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelBiasJobDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelBiasJobDefinitionRequest) -> dict:
     out: dict = {}
     if "job_definition_name" in value:
         out["JobDefinitionName"] = value["job_definition_name"]

@@ -11,21 +11,23 @@ ToolOverrideInputValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOverrideInputValueList) -> list:
+def _serialize_json(value: ToolOverrideInputValueList) -> list:
     import capo_qconnect.types.tool_override_input_value
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.tool_override_input_value.serialize_json(item))
+        out.append(capo_qconnect.types.tool_override_input_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ToolOverrideInputValueList:
+def _deserialize_json(data: list) -> ToolOverrideInputValueList:
     import capo_qconnect.types.tool_override_input_value
 
     out: ToolOverrideInputValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.tool_override_input_value.deserialize_json(item))
+        out.append(
+            capo_qconnect.types.tool_override_input_value._deserialize_json(item)
+        )
     return out

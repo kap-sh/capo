@@ -11,7 +11,7 @@ ExpectedPerformanceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExpectedPerformanceList:
+def _deserialize_aws_json_1_1(data: list) -> ExpectedPerformanceList:
     import capo_sagemaker.types.ai_recommendation_performance_metric
 
     out: ExpectedPerformanceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ExpectedPerformanceList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_performance_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_performance_metric._deserialize_aws_json_1_1(
                 item
             )
         )

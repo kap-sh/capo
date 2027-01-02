@@ -28,19 +28,19 @@ class ListChangeSetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChangeSetsRequest) -> dict:
+def _serialize_json(value: ListChangeSetsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "filter_list" in value:
         import capo_marketplace_catalog.types.filter_list
 
-        out["FilterList"] = capo_marketplace_catalog.types.filter_list.serialize_json(
+        out["FilterList"] = capo_marketplace_catalog.types.filter_list._serialize_json(
             value["filter_list"]
         )
     if "sort" in value:
         import capo_marketplace_catalog.types.sort
 
-        out["Sort"] = capo_marketplace_catalog.types.sort.serialize_json(value["sort"])
+        out["Sort"] = capo_marketplace_catalog.types.sort._serialize_json(value["sort"])
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

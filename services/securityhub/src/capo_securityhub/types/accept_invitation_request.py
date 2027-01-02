@@ -16,7 +16,7 @@ class AcceptInvitationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptInvitationRequest) -> dict:
+def _serialize_json(value: AcceptInvitationRequest) -> dict:
     out: dict = {}
     if "master_id" in value:
         out["MasterId"] = value["master_id"]

@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_oam.errors.conflict_exception.ConflictException.from_json(
+            raise capo_oam.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServiceFault":
-            raise capo_oam.errors.internal_service_fault.InternalServiceFault.from_json(
+            raise capo_oam.errors.internal_service_fault.InternalServiceFault._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_oam.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_oam.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MissingRequiredParameterException":
-            raise capo_oam.errors.missing_required_parameter_exception.MissingRequiredParameterException.from_json(
+            raise capo_oam.errors.missing_required_parameter_exception.MissingRequiredParameterException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_oam.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_oam.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_oam.types.create_sink_output.CreateSinkOutput:
     out: capo_oam.types.create_sink_output.CreateSinkOutput = (
-        capo_oam.types.create_sink_output.deserialize_json(
+        capo_oam.types.create_sink_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_oam.types.create_sink_output.CreateSinkOutput:
     out: capo_oam.types.create_sink_output.CreateSinkOutput = (
-        capo_oam.types.create_sink_output.deserialize_json(
+        capo_oam.types.create_sink_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_oam.types.create_sink_input.serialize_json(input_), allow_nan=False
+        capo_oam.types.create_sink_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

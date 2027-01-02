@@ -12,9 +12,9 @@ CustomAdType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAdType) -> str:
+def _serialize_json(value: CustomAdType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomAdType:
+def _deserialize_json(data: str) -> CustomAdType:
     return cast(CustomAdType, data)

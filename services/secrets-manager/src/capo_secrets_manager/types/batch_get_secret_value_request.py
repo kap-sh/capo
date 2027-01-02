@@ -27,13 +27,13 @@ class BatchGetSecretValueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetSecretValueRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetSecretValueRequest) -> dict:
     out: dict = {}
     if "secret_id_list" in value:
         import capo_secrets_manager.types.secret_id_list_type
 
         out["SecretIdList"] = (
-            capo_secrets_manager.types.secret_id_list_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_id_list_type._serialize_aws_json_1_1(
                 value["secret_id_list"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: BatchGetSecretValueRequest) -> dict:
         import capo_secrets_manager.types.filters_list_type
 
         out["Filters"] = (
-            capo_secrets_manager.types.filters_list_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.filters_list_type._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

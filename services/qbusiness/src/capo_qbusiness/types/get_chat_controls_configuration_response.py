@@ -42,19 +42,19 @@ class GetChatControlsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
+def _deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
     out: GetChatControlsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("responseScope") is not None:
         import capo_qbusiness.types.response_scope
 
-        out["response_scope"] = capo_qbusiness.types.response_scope.deserialize_json(
+        out["response_scope"] = capo_qbusiness.types.response_scope._deserialize_json(
             data["responseScope"]
         )
     if data.get("orchestrationConfiguration") is not None:
         import capo_qbusiness.types.applied_orchestration_configuration
 
         out["orchestration_configuration"] = (
-            capo_qbusiness.types.applied_orchestration_configuration.deserialize_json(
+            capo_qbusiness.types.applied_orchestration_configuration._deserialize_json(
                 data["orchestrationConfiguration"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
         import capo_qbusiness.types.blocked_phrases_configuration
 
         out["blocked_phrases"] = (
-            capo_qbusiness.types.blocked_phrases_configuration.deserialize_json(
+            capo_qbusiness.types.blocked_phrases_configuration._deserialize_json(
                 data["blockedPhrases"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
         import capo_qbusiness.types.topic_configurations
 
         out["topic_configurations"] = (
-            capo_qbusiness.types.topic_configurations.deserialize_json(
+            capo_qbusiness.types.topic_configurations._deserialize_json(
                 data["topicConfigurations"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
         import capo_qbusiness.types.applied_creator_mode_configuration
 
         out["creator_mode_configuration"] = (
-            capo_qbusiness.types.applied_creator_mode_configuration.deserialize_json(
+            capo_qbusiness.types.applied_creator_mode_configuration._deserialize_json(
                 data["creatorModeConfiguration"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
         import capo_qbusiness.types.hallucination_reduction_configuration
 
         out["hallucination_reduction_configuration"] = (
-            capo_qbusiness.types.hallucination_reduction_configuration.deserialize_json(
+            capo_qbusiness.types.hallucination_reduction_configuration._deserialize_json(
                 data["hallucinationReductionConfiguration"]
             )
         )

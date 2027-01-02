@@ -11,7 +11,7 @@ MultiRegionParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MultiRegionParametersList:
+def _deserialize_aws_json_1_1(data: list) -> MultiRegionParametersList:
     import capo_memorydb.types.multi_region_parameter
 
     out: MultiRegionParametersList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> MultiRegionParametersList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.multi_region_parameter.deserialize_aws_json_1_1(item)
+            capo_memorydb.types.multi_region_parameter._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MultiRegionParametersList:
+def _deserialize_cbor(data: list) -> MultiRegionParametersList:
     import capo_memorydb.types.multi_region_parameter
 
     out: MultiRegionParametersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.multi_region_parameter.deserialize_cbor(item))
+        out.append(capo_memorydb.types.multi_region_parameter._deserialize_cbor(item))
     return out

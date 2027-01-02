@@ -25,7 +25,7 @@ class UpdateSignalCatalogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSignalCatalogRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSignalCatalogRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -33,20 +33,20 @@ def serialize_aws_json_1_0(value: UpdateSignalCatalogRequest) -> dict:
     if "nodes_to_add" in value:
         import capo_iotfleetwise.types.nodes
 
-        out["nodesToAdd"] = capo_iotfleetwise.types.nodes.serialize_aws_json_1_0(
+        out["nodesToAdd"] = capo_iotfleetwise.types.nodes._serialize_aws_json_1_0(
             value["nodes_to_add"]
         )
     if "nodes_to_update" in value:
         import capo_iotfleetwise.types.nodes
 
-        out["nodesToUpdate"] = capo_iotfleetwise.types.nodes.serialize_aws_json_1_0(
+        out["nodesToUpdate"] = capo_iotfleetwise.types.nodes._serialize_aws_json_1_0(
             value["nodes_to_update"]
         )
     if "nodes_to_remove" in value:
         import capo_iotfleetwise.types.node_paths
 
         out["nodesToRemove"] = (
-            capo_iotfleetwise.types.node_paths.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_paths._serialize_aws_json_1_0(
                 value["nodes_to_remove"]
             )
         )

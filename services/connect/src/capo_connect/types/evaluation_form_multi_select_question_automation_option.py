@@ -24,7 +24,7 @@ EvaluationFormMultiSelectQuestionAutomationOption: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMultiSelectQuestionAutomationOption) -> dict:
+def _serialize_json(value: EvaluationFormMultiSelectQuestionAutomationOption) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormMultiSelectQuestionAutomationOption: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: EvaluationFormMultiSelectQuestionAutomationOption) -> 
         import capo_connect.types.multi_select_question_rule_category_automation
 
         return {
-            "RuleCategory": capo_connect.types.multi_select_question_rule_category_automation.serialize_json(
+            "RuleCategory": capo_connect.types.multi_select_question_rule_category_automation._serialize_json(
                 value["RuleCategory"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: EvaluationFormMultiSelectQuestionAutomationOption) -> 
         )
 
 
-def deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionAutomationOption:
+def _deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionAutomationOption:
     if data.get("RuleCategory") is not None:
         import capo_connect.types.multi_select_question_rule_category_automation
 
         return {
-            "RuleCategory": capo_connect.types.multi_select_question_rule_category_automation.deserialize_json(
+            "RuleCategory": capo_connect.types.multi_select_question_rule_category_automation._deserialize_json(
                 data["RuleCategory"]
             )
         }

@@ -20,7 +20,7 @@ class VectorCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VectorCapacity:
+def _deserialize_aws_json_1_0(data: dict) -> VectorCapacity:
     out: VectorCapacity = {}  # type: ignore[typeddict-item]
     if data.get("VectorSearchRequestBytes") is not None:
         out["vector_search_request_bytes"] = float(data["VectorSearchRequestBytes"])

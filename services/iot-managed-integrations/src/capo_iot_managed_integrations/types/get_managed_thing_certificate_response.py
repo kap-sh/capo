@@ -21,7 +21,7 @@ class GetManagedThingCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingCertificateResponse:
+def _deserialize_json(data: dict) -> GetManagedThingCertificateResponse:
     out: GetManagedThingCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:
         out["managed_thing_id"] = data["ManagedThingId"]

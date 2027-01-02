@@ -66,7 +66,7 @@ class DescribeImageVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
     out: DescribeImageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("BaseImage") is not None:
         out["base_image"] = data["BaseImage"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FailureReason") is not None:
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
         import capo_sagemaker.types.image_version_status
 
         out["image_version_status"] = (
-            capo_sagemaker.types.image_version_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.image_version_status._deserialize_aws_json_1_1(
                 data["ImageVersionStatus"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -106,14 +106,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
         import capo_sagemaker.types.vendor_guidance
 
         out["vendor_guidance"] = (
-            capo_sagemaker.types.vendor_guidance.deserialize_aws_json_1_1(
+            capo_sagemaker.types.vendor_guidance._deserialize_aws_json_1_1(
                 data["VendorGuidance"]
             )
         )
     if data.get("JobType") is not None:
         import capo_sagemaker.types.job_type
 
-        out["job_type"] = capo_sagemaker.types.job_type.deserialize_aws_json_1_1(
+        out["job_type"] = capo_sagemaker.types.job_type._deserialize_aws_json_1_1(
             data["JobType"]
         )
     if data.get("MLFramework") is not None:
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageVersionResponse:
     if data.get("Processor") is not None:
         import capo_sagemaker.types.processor
 
-        out["processor"] = capo_sagemaker.types.processor.deserialize_aws_json_1_1(
+        out["processor"] = capo_sagemaker.types.processor._deserialize_aws_json_1_1(
             data["Processor"]
         )
     if data.get("Horovod") is not None:

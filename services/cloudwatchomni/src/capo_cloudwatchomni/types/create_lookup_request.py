@@ -34,7 +34,7 @@ class CreateLookupRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLookupRequest) -> dict:
+def _serialize_cbor(value: CreateLookupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -48,13 +48,13 @@ def serialize_cbor(value: CreateLookupRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateLookupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLookupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

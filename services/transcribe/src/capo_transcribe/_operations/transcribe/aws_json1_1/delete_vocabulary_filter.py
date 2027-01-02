@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_transcribe.errors.bad_request_exception.BadRequestException.from_aws_json_1_1(
+            raise capo_transcribe.errors.bad_request_exception.BadRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException.from_aws_json_1_1(
+            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_transcribe.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_transcribe.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Transcribe.DeleteVocabularyFilter"
     body: bytes | None = json.dumps(
-        capo_transcribe.types.delete_vocabulary_filter_request.serialize_aws_json_1_1(
+        capo_transcribe.types.delete_vocabulary_filter_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

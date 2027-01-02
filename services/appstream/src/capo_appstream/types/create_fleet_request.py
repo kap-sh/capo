@@ -88,7 +88,7 @@ class CreateFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -101,21 +101,21 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
     if "fleet_type" in value:
         import capo_appstream.types.fleet_type
 
-        out["FleetType"] = capo_appstream.types.fleet_type.serialize_aws_json_1_1(
+        out["FleetType"] = capo_appstream.types.fleet_type._serialize_aws_json_1_1(
             value["fleet_type"]
         )
     if "compute_capacity" in value:
         import capo_appstream.types.compute_capacity
 
         out["ComputeCapacity"] = (
-            capo_appstream.types.compute_capacity.serialize_aws_json_1_1(
+            capo_appstream.types.compute_capacity._serialize_aws_json_1_1(
                 value["compute_capacity"]
             )
         )
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "max_user_duration_in_seconds" in value:
@@ -132,14 +132,14 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.domain_join_info
 
         out["DomainJoinInfo"] = (
-            capo_appstream.types.domain_join_info.serialize_aws_json_1_1(
+            capo_appstream.types.domain_join_info._serialize_aws_json_1_1(
                 value["domain_join_info"]
             )
         )
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     if "idle_disconnect_timeout_in_seconds" in value:
         out["IdleDisconnectTimeoutInSeconds"] = value[
             "idle_disconnect_timeout_in_seconds"
@@ -149,13 +149,13 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
     if "stream_view" in value:
         import capo_appstream.types.stream_view
 
-        out["StreamView"] = capo_appstream.types.stream_view.serialize_aws_json_1_1(
+        out["StreamView"] = capo_appstream.types.stream_view._serialize_aws_json_1_1(
             value["stream_view"]
         )
     if "platform" in value:
         import capo_appstream.types.platform_type
 
-        out["Platform"] = capo_appstream.types.platform_type.serialize_aws_json_1_1(
+        out["Platform"] = capo_appstream.types.platform_type._serialize_aws_json_1_1(
             value["platform"]
         )
     if "max_concurrent_sessions" in value:
@@ -164,7 +164,7 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.usb_device_filter_strings
 
         out["UsbDeviceFilterStrings"] = (
-            capo_appstream.types.usb_device_filter_strings.serialize_aws_json_1_1(
+            capo_appstream.types.usb_device_filter_strings._serialize_aws_json_1_1(
                 value["usb_device_filter_strings"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.s3_location
 
         out["SessionScriptS3Location"] = (
-            capo_appstream.types.s3_location.serialize_aws_json_1_1(
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
                 value["session_script_s3_location"]
             )
         )
@@ -184,7 +184,7 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.volume_config
 
         out["RootVolumeConfig"] = (
-            capo_appstream.types.volume_config.serialize_aws_json_1_1(
+            capo_appstream.types.volume_config._serialize_aws_json_1_1(
                 value["root_volume_config"]
             )
         )
@@ -192,7 +192,7 @@ def serialize_aws_json_1_1(value: CreateFleetRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFleetRequest) -> dict:
+def _serialize_cbor(value: CreateFleetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -205,19 +205,19 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
     if "fleet_type" in value:
         import capo_appstream.types.fleet_type
 
-        out["FleetType"] = capo_appstream.types.fleet_type.serialize_cbor(
+        out["FleetType"] = capo_appstream.types.fleet_type._serialize_cbor(
             value["fleet_type"]
         )
     if "compute_capacity" in value:
         import capo_appstream.types.compute_capacity
 
-        out["ComputeCapacity"] = capo_appstream.types.compute_capacity.serialize_cbor(
+        out["ComputeCapacity"] = capo_appstream.types.compute_capacity._serialize_cbor(
             value["compute_capacity"]
         )
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "max_user_duration_in_seconds" in value:
@@ -233,13 +233,13 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
     if "domain_join_info" in value:
         import capo_appstream.types.domain_join_info
 
-        out["DomainJoinInfo"] = capo_appstream.types.domain_join_info.serialize_cbor(
+        out["DomainJoinInfo"] = capo_appstream.types.domain_join_info._serialize_cbor(
             value["domain_join_info"]
         )
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     if "idle_disconnect_timeout_in_seconds" in value:
         out["IdleDisconnectTimeoutInSeconds"] = value[
             "idle_disconnect_timeout_in_seconds"
@@ -249,13 +249,13 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
     if "stream_view" in value:
         import capo_appstream.types.stream_view
 
-        out["StreamView"] = capo_appstream.types.stream_view.serialize_cbor(
+        out["StreamView"] = capo_appstream.types.stream_view._serialize_cbor(
             value["stream_view"]
         )
     if "platform" in value:
         import capo_appstream.types.platform_type
 
-        out["Platform"] = capo_appstream.types.platform_type.serialize_cbor(
+        out["Platform"] = capo_appstream.types.platform_type._serialize_cbor(
             value["platform"]
         )
     if "max_concurrent_sessions" in value:
@@ -264,7 +264,7 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.usb_device_filter_strings
 
         out["UsbDeviceFilterStrings"] = (
-            capo_appstream.types.usb_device_filter_strings.serialize_cbor(
+            capo_appstream.types.usb_device_filter_strings._serialize_cbor(
                 value["usb_device_filter_strings"]
             )
         )
@@ -272,7 +272,7 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
         import capo_appstream.types.s3_location
 
         out["SessionScriptS3Location"] = (
-            capo_appstream.types.s3_location.serialize_cbor(
+            capo_appstream.types.s3_location._serialize_cbor(
                 value["session_script_s3_location"]
             )
         )
@@ -283,7 +283,7 @@ def serialize_cbor(value: CreateFleetRequest) -> dict:
     if "root_volume_config" in value:
         import capo_appstream.types.volume_config
 
-        out["RootVolumeConfig"] = capo_appstream.types.volume_config.serialize_cbor(
+        out["RootVolumeConfig"] = capo_appstream.types.volume_config._serialize_cbor(
             value["root_volume_config"]
         )
     return out

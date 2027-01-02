@@ -8,11 +8,11 @@ class MultiplexGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexGroupSettings) -> dict:
+def _serialize_json(value: MultiplexGroupSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexGroupSettings:
+def _deserialize_json(data: dict) -> MultiplexGroupSettings:
     out: MultiplexGroupSettings = {}  # type: ignore[typeddict-item]
     return out

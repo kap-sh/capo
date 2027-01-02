@@ -20,16 +20,16 @@ class RoutingCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingCriteria:
+def _deserialize_json(data: dict) -> RoutingCriteria:
     out: RoutingCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Steps") is not None:
         import capo_connect.types.steps
 
-        out["steps"] = capo_connect.types.steps.deserialize_json(data["Steps"])
+        out["steps"] = capo_connect.types.steps._deserialize_json(data["Steps"])
     if data.get("ActivationTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["activation_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["activation_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["ActivationTimestamp"]
         )
     if data.get("Index") is not None:

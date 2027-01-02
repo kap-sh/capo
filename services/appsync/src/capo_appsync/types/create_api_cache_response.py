@@ -14,12 +14,12 @@ class CreateApiCacheResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApiCacheResponse:
+def _deserialize_json(data: dict) -> CreateApiCacheResponse:
     out: CreateApiCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiCache") is not None:
         import capo_appsync.types.api_cache
 
-        out["api_cache"] = capo_appsync.types.api_cache.deserialize_json(
+        out["api_cache"] = capo_appsync.types.api_cache._deserialize_json(
             data["apiCache"]
         )
     return out

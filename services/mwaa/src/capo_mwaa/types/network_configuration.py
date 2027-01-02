@@ -19,36 +19,36 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConfiguration) -> dict:
+def _serialize_json(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_mwaa.types.subnet_list
 
-        out["SubnetIds"] = capo_mwaa.types.subnet_list.serialize_json(
+        out["SubnetIds"] = capo_mwaa.types.subnet_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_mwaa.types.security_group_list
 
-        out["SecurityGroupIds"] = capo_mwaa.types.security_group_list.serialize_json(
+        out["SecurityGroupIds"] = capo_mwaa.types.security_group_list._serialize_json(
             value["security_group_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConfiguration:
+def _deserialize_json(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_mwaa.types.subnet_list
 
-        out["subnet_ids"] = capo_mwaa.types.subnet_list.deserialize_json(
+        out["subnet_ids"] = capo_mwaa.types.subnet_list._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupIds") is not None:
         import capo_mwaa.types.security_group_list
 
         out["security_group_ids"] = (
-            capo_mwaa.types.security_group_list.deserialize_json(
+            capo_mwaa.types.security_group_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )

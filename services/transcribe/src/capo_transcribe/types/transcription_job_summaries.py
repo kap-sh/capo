@@ -11,7 +11,7 @@ TranscriptionJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TranscriptionJobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> TranscriptionJobSummaries:
     import capo_transcribe.types.transcription_job_summary
 
     out: TranscriptionJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TranscriptionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.transcription_job_summary.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcription_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> TranscriptionJobSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TranscriptionJobSummaries:
+def _deserialize_cbor(data: list) -> TranscriptionJobSummaries:
     import capo_transcribe.types.transcription_job_summary
 
     out: TranscriptionJobSummaries = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> TranscriptionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.transcription_job_summary.deserialize_cbor(item)
+            capo_transcribe.types.transcription_job_summary._deserialize_cbor(item)
         )
     return out

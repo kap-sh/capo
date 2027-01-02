@@ -14,13 +14,13 @@ class GetBlacklistReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBlacklistReportsResponse:
+def _deserialize_json(data: dict) -> GetBlacklistReportsResponse:
     out: GetBlacklistReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlacklistReport") is not None:
         import capo_pinpoint_email.types.blacklist_report
 
         out["blacklist_report"] = (
-            capo_pinpoint_email.types.blacklist_report.deserialize_json(
+            capo_pinpoint_email.types.blacklist_report._deserialize_json(
                 data["BlacklistReport"]
             )
         )

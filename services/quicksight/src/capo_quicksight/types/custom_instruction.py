@@ -16,39 +16,39 @@ class CustomInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomInstruction) -> dict:
+def _serialize_json(value: CustomInstruction) -> dict:
     out: dict = {}
     if "inline_custom_instruction" in value:
         import capo_quicksight.types.inline_custom_instruction
 
         out["InlineCustomInstruction"] = (
-            capo_quicksight.types.inline_custom_instruction.serialize_json(
+            capo_quicksight.types.inline_custom_instruction._serialize_json(
                 value["inline_custom_instruction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomInstruction:
+def _deserialize_json(data: dict) -> CustomInstruction:
     out: CustomInstruction = {}  # type: ignore[typeddict-item]
     if data.get("InlineCustomInstruction") is not None:
         import capo_quicksight.types.inline_custom_instruction
 
         out["inline_custom_instruction"] = (
-            capo_quicksight.types.inline_custom_instruction.deserialize_json(
+            capo_quicksight.types.inline_custom_instruction._deserialize_json(
                 data["InlineCustomInstruction"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomInstruction) -> dict[str, Any]:
+def _redact_sensitive(value: CustomInstruction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_custom_instruction" in value:
         import capo_quicksight.types.inline_custom_instruction
 
         out["inline_custom_instruction"] = (
-            capo_quicksight.types.inline_custom_instruction.redact_sensitive(
+            capo_quicksight.types.inline_custom_instruction._redact_sensitive(
                 value["inline_custom_instruction"]
             )
         )

@@ -14,13 +14,13 @@ class WebSessionSummaryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebSessionSummaryConfig) -> dict:
+def _serialize_json(value: WebSessionSummaryConfig) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> WebSessionSummaryConfig:
+def _deserialize_json(data: dict) -> WebSessionSummaryConfig:
     out: WebSessionSummaryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

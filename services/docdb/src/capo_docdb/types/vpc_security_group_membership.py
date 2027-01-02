@@ -18,7 +18,7 @@ class VpcSecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VpcSecurityGroupMembership:
+def _deserialize_query(el: Element) -> VpcSecurityGroupMembership:
     out: VpcSecurityGroupMembership = {}  # type: ignore[typeddict-item]
     child_vpc_security_group_id = el.find("VpcSecurityGroupId")
     if child_vpc_security_group_id is not None:

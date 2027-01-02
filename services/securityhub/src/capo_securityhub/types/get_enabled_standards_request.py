@@ -27,13 +27,13 @@ class GetEnabledStandardsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnabledStandardsRequest) -> dict:
+def _serialize_json(value: GetEnabledStandardsRequest) -> dict:
     out: dict = {}
     if "standards_subscription_arns" in value:
         import capo_securityhub.types.standards_subscription_arns
 
         out["StandardsSubscriptionArns"] = (
-            capo_securityhub.types.standards_subscription_arns.serialize_json(
+            capo_securityhub.types.standards_subscription_arns._serialize_json(
                 value["standards_subscription_arns"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: GetEnabledStandardsRequest) -> dict:
     if "providers" in value:
         import capo_securityhub.types.standards_providers
 
-        out["Providers"] = capo_securityhub.types.standards_providers.serialize_json(
+        out["Providers"] = capo_securityhub.types.standards_providers._serialize_json(
             value["providers"]
         )
     return out

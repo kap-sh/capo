@@ -22,40 +22,42 @@ class KPISparklineOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPISparklineOptions) -> dict:
+def _serialize_json(value: KPISparklineOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     import capo_quicksight.types.kpi_sparkline_type
 
-    out["Type"] = capo_quicksight.types.kpi_sparkline_type.serialize_json(value["type"])
+    out["Type"] = capo_quicksight.types.kpi_sparkline_type._serialize_json(
+        value["type"]
+    )
     if "color" in value:
         out["Color"] = value["color"]
     if "tooltip_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TooltipVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TooltipVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["tooltip_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPISparklineOptions:
+def _deserialize_json(data: dict) -> KPISparklineOptions:
     out: KPISparklineOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("Type") is not None:
         import capo_quicksight.types.kpi_sparkline_type
 
-        out["type"] = capo_quicksight.types.kpi_sparkline_type.deserialize_json(
+        out["type"] = capo_quicksight.types.kpi_sparkline_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -69,7 +71,7 @@ def deserialize_json(data: dict) -> KPISparklineOptions:
     if data.get("TooltipVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["tooltip_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["tooltip_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TooltipVisibility"]
         )
     return out

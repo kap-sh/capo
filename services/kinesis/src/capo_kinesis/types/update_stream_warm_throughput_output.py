@@ -22,7 +22,7 @@ class UpdateStreamWarmThroughputOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateStreamWarmThroughputOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateStreamWarmThroughputOutput:
     out: UpdateStreamWarmThroughputOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateStreamWarmThroughputOutput:
         import capo_kinesis.types.warm_throughput_object
 
         out["warm_throughput"] = (
-            capo_kinesis.types.warm_throughput_object.deserialize_aws_json_1_1(
+            capo_kinesis.types.warm_throughput_object._deserialize_aws_json_1_1(
                 data["WarmThroughput"]
             )
         )

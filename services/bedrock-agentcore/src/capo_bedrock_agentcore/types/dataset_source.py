@@ -19,7 +19,7 @@ class DatasetSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSource) -> dict:
+def _serialize_json(value: DatasetSource) -> dict:
     out: dict = {}
     out["datasetId"] = value["dataset_id"]
     if "dataset_version" in value:

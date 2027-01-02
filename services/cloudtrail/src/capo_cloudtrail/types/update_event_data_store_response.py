@@ -67,7 +67,7 @@ class UpdateEventDataStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
     out: UpdateEventDataStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDataStoreArn") is not None:
         out["event_data_store_arn"] = data["EventDataStoreArn"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
         import capo_cloudtrail.types.event_data_store_status
 
         out["status"] = (
-            capo_cloudtrail.types.event_data_store_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.event_data_store_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
         import capo_cloudtrail.types.advanced_event_selectors
 
         out["advanced_event_selectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_event_selectors._deserialize_aws_json_1_1(
                 data["AdvancedEventSelectors"]
             )
         )
@@ -100,13 +100,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
     if data.get("CreatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["created_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["created_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["updated_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["updated_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["UpdatedTimestamp"]
         )
     if data.get("KmsKeyId") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
         import capo_cloudtrail.types.billing_mode
 
         out["billing_mode"] = (
-            capo_cloudtrail.types.billing_mode.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.billing_mode._deserialize_aws_json_1_1(
                 data["BillingMode"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateEventDataStoreResponse:
         import capo_cloudtrail.types.federation_status
 
         out["federation_status"] = (
-            capo_cloudtrail.types.federation_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.federation_status._deserialize_aws_json_1_1(
                 data["FederationStatus"]
             )
         )

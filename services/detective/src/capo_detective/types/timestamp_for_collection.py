@@ -14,12 +14,12 @@ class TimestampForCollection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimestampForCollection:
+def _deserialize_json(data: dict) -> TimestampForCollection:
     out: TimestampForCollection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_detective.types.timestamp
 
-        out["timestamp"] = capo_detective.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_detective.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     return out

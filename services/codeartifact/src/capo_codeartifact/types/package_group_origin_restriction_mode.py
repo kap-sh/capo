@@ -11,9 +11,9 @@ PackageGroupOriginRestrictionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupOriginRestrictionMode) -> str:
+def _serialize_json(value: PackageGroupOriginRestrictionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageGroupOriginRestrictionMode:
+def _deserialize_json(data: str) -> PackageGroupOriginRestrictionMode:
     return cast(PackageGroupOriginRestrictionMode, data)

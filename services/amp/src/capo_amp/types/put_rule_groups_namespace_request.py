@@ -23,11 +23,11 @@ class PutRuleGroupsNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRuleGroupsNamespaceRequest) -> dict:
+def _serialize_json(value: PutRuleGroupsNamespaceRequest) -> dict:
     out: dict = {}
     import capo_amp.types.rule_groups_namespace_data
 
-    out["data"] = capo_amp.types.rule_groups_namespace_data.serialize_json(
+    out["data"] = capo_amp.types.rule_groups_namespace_data._serialize_json(
         value["data"]
     )
     if "client_token" in value:

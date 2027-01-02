@@ -17,6 +17,6 @@ class GetCaseAttachmentDownloadUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseAttachmentDownloadUrlRequest) -> dict:
+def _serialize_json(value: GetCaseAttachmentDownloadUrlRequest) -> dict:
     out: dict = {}
     return out

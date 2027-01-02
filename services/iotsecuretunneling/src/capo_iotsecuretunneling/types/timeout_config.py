@@ -16,14 +16,14 @@ class TimeoutConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeoutConfig) -> dict:
+def _serialize_aws_json_1_1(value: TimeoutConfig) -> dict:
     out: dict = {}
     if "max_lifetime_timeout_minutes" in value:
         out["maxLifetimeTimeoutMinutes"] = value["max_lifetime_timeout_minutes"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeoutConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TimeoutConfig:
     out: TimeoutConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxLifetimeTimeoutMinutes") is not None:
         out["max_lifetime_timeout_minutes"] = data["maxLifetimeTimeoutMinutes"]

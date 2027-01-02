@@ -53,7 +53,7 @@ class CollectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
     out: CollectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectorReferencedId") is not None:
         out["collector_referenced_id"] = data["CollectorReferencedId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
         import capo_database_migration_service.types.version_status
 
         out["version_status"] = (
-            capo_database_migration_service.types.version_status.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.version_status._deserialize_aws_json_1_1(
                 data["VersionStatus"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
         import capo_database_migration_service.types.collector_health_check
 
         out["collector_health_check"] = (
-            capo_database_migration_service.types.collector_health_check.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.collector_health_check._deserialize_aws_json_1_1(
                 data["CollectorHealthCheck"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> CollectorResponse:
         import capo_database_migration_service.types.inventory_data
 
         out["inventory_data"] = (
-            capo_database_migration_service.types.inventory_data.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.inventory_data._deserialize_aws_json_1_1(
                 data["InventoryData"]
             )
         )

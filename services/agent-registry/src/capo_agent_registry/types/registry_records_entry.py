@@ -17,12 +17,14 @@ class RegistryRecordsEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordsEntry) -> dict:
+def _serialize_json(value: RegistryRecordsEntry) -> dict:
     out: dict = {}
     out["registryId"] = value["registry_id"]
     import capo_agent_registry.types.registry_record_id_list
 
-    out["recordIds"] = capo_agent_registry.types.registry_record_id_list.serialize_json(
-        value["record_ids"]
+    out["recordIds"] = (
+        capo_agent_registry.types.registry_record_id_list._serialize_json(
+            value["record_ids"]
+        )
     )
     return out

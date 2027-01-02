@@ -17,20 +17,20 @@ class MedicalScribeChannelDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeChannelDefinition) -> dict:
+def _serialize_aws_json_1_1(value: MedicalScribeChannelDefinition) -> dict:
     out: dict = {}
     out["ChannelId"] = value.get("channel_id", 0)
     import capo_transcribe.types.medical_scribe_participant_role
 
     out["ParticipantRole"] = (
-        capo_transcribe.types.medical_scribe_participant_role.serialize_aws_json_1_1(
+        capo_transcribe.types.medical_scribe_participant_role._serialize_aws_json_1_1(
             value["participant_role"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MedicalScribeChannelDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> MedicalScribeChannelDefinition:
     out: MedicalScribeChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:
         out["channel_id"] = data["ChannelId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeChannelDefinition:
         import capo_transcribe.types.medical_scribe_participant_role
 
         out["participant_role"] = (
-            capo_transcribe.types.medical_scribe_participant_role.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_participant_role._deserialize_aws_json_1_1(
                 data["ParticipantRole"]
             )
         )
@@ -55,20 +55,20 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeChannelDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeChannelDefinition) -> dict:
+def _serialize_cbor(value: MedicalScribeChannelDefinition) -> dict:
     out: dict = {}
     out["ChannelId"] = value.get("channel_id", 0)
     import capo_transcribe.types.medical_scribe_participant_role
 
     out["ParticipantRole"] = (
-        capo_transcribe.types.medical_scribe_participant_role.serialize_cbor(
+        capo_transcribe.types.medical_scribe_participant_role._serialize_cbor(
             value["participant_role"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> MedicalScribeChannelDefinition:
+def _deserialize_cbor(data: dict) -> MedicalScribeChannelDefinition:
     out: MedicalScribeChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:
         out["channel_id"] = data["ChannelId"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> MedicalScribeChannelDefinition:
         import capo_transcribe.types.medical_scribe_participant_role
 
         out["participant_role"] = (
-            capo_transcribe.types.medical_scribe_participant_role.deserialize_cbor(
+            capo_transcribe.types.medical_scribe_participant_role._deserialize_cbor(
                 data["ParticipantRole"]
             )
         )

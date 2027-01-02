@@ -11,7 +11,7 @@ EvaluatorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluatorSummaryList:
+def _deserialize_json(data: list) -> EvaluatorSummaryList:
     import capo_bedrock_agentcore.types.evaluator_summary
 
     out: EvaluatorSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EvaluatorSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.evaluator_summary.deserialize_json(item)
+            capo_bedrock_agentcore.types.evaluator_summary._deserialize_json(item)
         )
     return out

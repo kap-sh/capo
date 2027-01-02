@@ -16,13 +16,13 @@ class DescribeHoursOfOperationOverrideResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeHoursOfOperationOverrideResponse:
+def _deserialize_json(data: dict) -> DescribeHoursOfOperationOverrideResponse:
     out: DescribeHoursOfOperationOverrideResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationOverride") is not None:
         import capo_connect.types.hours_of_operation_override
 
         out["hours_of_operation_override"] = (
-            capo_connect.types.hours_of_operation_override.deserialize_json(
+            capo_connect.types.hours_of_operation_override._deserialize_json(
                 data["HoursOfOperationOverride"]
             )
         )

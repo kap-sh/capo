@@ -20,7 +20,7 @@ SecondaryNetworkAclEntryPortRange = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryPortRange:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryPortRange:
     out: SecondaryNetworkAclEntryPortRange = {}  # type: ignore[typeddict-item]
     child_from = el.find("from")
     if child_from is not None:

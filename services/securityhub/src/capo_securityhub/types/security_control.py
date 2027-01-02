@@ -54,7 +54,7 @@ class SecurityControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityControl:
+def _deserialize_json(data: dict) -> SecurityControl:
     out: SecurityControl = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:
         out["security_control_id"] = data["SecurityControlId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SecurityControl:
         import capo_securityhub.types.severity_rating
 
         out["severity_rating"] = (
-            capo_securityhub.types.severity_rating.deserialize_json(
+            capo_securityhub.types.severity_rating._deserialize_json(
                 data["SeverityRating"]
             )
         )
@@ -78,20 +78,20 @@ def deserialize_json(data: dict) -> SecurityControl:
         import capo_securityhub.types.control_status
 
         out["security_control_status"] = (
-            capo_securityhub.types.control_status.deserialize_json(
+            capo_securityhub.types.control_status._deserialize_json(
                 data["SecurityControlStatus"]
             )
         )
     if data.get("UpdateStatus") is not None:
         import capo_securityhub.types.update_status
 
-        out["update_status"] = capo_securityhub.types.update_status.deserialize_json(
+        out["update_status"] = capo_securityhub.types.update_status._deserialize_json(
             data["UpdateStatus"]
         )
     if data.get("Parameters") is not None:
         import capo_securityhub.types.parameters
 
-        out["parameters"] = capo_securityhub.types.parameters.deserialize_json(
+        out["parameters"] = capo_securityhub.types.parameters._deserialize_json(
             data["Parameters"]
         )
     if data.get("LastUpdateReason") is not None:
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> SecurityControl:
         import capo_securityhub.types.security_controls_provider
 
         out["provider"] = (
-            capo_securityhub.types.security_controls_provider.deserialize_json(
+            capo_securityhub.types.security_controls_provider._deserialize_json(
                 data["Provider"]
             )
         )

@@ -14,23 +14,23 @@ class SelectableValuesSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectableValuesSort) -> dict:
+def _serialize_json(value: SelectableValuesSort) -> dict:
     out: dict = {}
     import capo_quicksight.types.control_sort_direction
 
-    out["Direction"] = capo_quicksight.types.control_sort_direction.serialize_json(
+    out["Direction"] = capo_quicksight.types.control_sort_direction._serialize_json(
         value["direction"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SelectableValuesSort:
+def _deserialize_json(data: dict) -> SelectableValuesSort:
     out: SelectableValuesSort = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:
         import capo_quicksight.types.control_sort_direction
 
         out["direction"] = (
-            capo_quicksight.types.control_sort_direction.deserialize_json(
+            capo_quicksight.types.control_sort_direction._deserialize_json(
                 data["Direction"]
             )
         )

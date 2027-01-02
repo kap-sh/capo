@@ -14,7 +14,7 @@ class GetImportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetImportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetImportRequest) -> dict:
     out: dict = {}
     out["ImportId"] = value["import_id"]
     return out

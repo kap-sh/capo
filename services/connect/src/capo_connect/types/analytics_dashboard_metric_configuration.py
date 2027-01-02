@@ -46,13 +46,13 @@ class AnalyticsDashboardMetricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDashboardMetricConfiguration) -> dict:
+def _serialize_json(value: AnalyticsDashboardMetricConfiguration) -> dict:
     out: dict = {}
     if "data_segments" in value:
         import capo_connect.types.analytics_data_segment_list
 
         out["DataSegments"] = (
-            capo_connect.types.analytics_data_segment_list.serialize_json(
+            capo_connect.types.analytics_data_segment_list._serialize_json(
                 value["data_segments"]
             )
         )
@@ -60,21 +60,23 @@ def serialize_json(value: AnalyticsDashboardMetricConfiguration) -> dict:
         import capo_connect.types.analytics_widget_grouping_list
 
         out["Groupings"] = (
-            capo_connect.types.analytics_widget_grouping_list.serialize_json(
+            capo_connect.types.analytics_widget_grouping_list._serialize_json(
                 value["groupings"]
             )
         )
     if "metrics" in value:
         import capo_connect.types.analytics_widget_metric_list
 
-        out["Metrics"] = capo_connect.types.analytics_widget_metric_list.serialize_json(
-            value["metrics"]
+        out["Metrics"] = (
+            capo_connect.types.analytics_widget_metric_list._serialize_json(
+                value["metrics"]
+            )
         )
     if "sort_order" in value:
         import capo_connect.types.analytics_widget_sort_order
 
         out["SortOrder"] = (
-            capo_connect.types.analytics_widget_sort_order.serialize_json(
+            capo_connect.types.analytics_widget_sort_order._serialize_json(
                 value["sort_order"]
             )
         )
@@ -82,7 +84,7 @@ def serialize_json(value: AnalyticsDashboardMetricConfiguration) -> dict:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["Filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(
                 value["filters"]
             )
         )
@@ -92,20 +94,20 @@ def serialize_json(value: AnalyticsDashboardMetricConfiguration) -> dict:
         import capo_connect.types.analytics_metric_configuration_overrides
 
         out["Overrides"] = (
-            capo_connect.types.analytics_metric_configuration_overrides.serialize_json(
+            capo_connect.types.analytics_metric_configuration_overrides._serialize_json(
                 value["overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
+def _deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
     out: AnalyticsDashboardMetricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataSegments") is not None:
         import capo_connect.types.analytics_data_segment_list
 
         out["data_segments"] = (
-            capo_connect.types.analytics_data_segment_list.deserialize_json(
+            capo_connect.types.analytics_data_segment_list._deserialize_json(
                 data["DataSegments"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
         import capo_connect.types.analytics_widget_grouping_list
 
         out["groupings"] = (
-            capo_connect.types.analytics_widget_grouping_list.deserialize_json(
+            capo_connect.types.analytics_widget_grouping_list._deserialize_json(
                 data["Groupings"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
         import capo_connect.types.analytics_widget_metric_list
 
         out["metrics"] = (
-            capo_connect.types.analytics_widget_metric_list.deserialize_json(
+            capo_connect.types.analytics_widget_metric_list._deserialize_json(
                 data["Metrics"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
         import capo_connect.types.analytics_widget_sort_order
 
         out["sort_order"] = (
-            capo_connect.types.analytics_widget_sort_order.deserialize_json(
+            capo_connect.types.analytics_widget_sort_order._deserialize_json(
                 data["SortOrder"]
             )
         )
@@ -137,7 +139,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.deserialize_json(
+            capo_connect.types.analytics_filter_search_criteria._deserialize_json(
                 data["Filters"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_json(data: dict) -> AnalyticsDashboardMetricConfiguration:
         import capo_connect.types.analytics_metric_configuration_overrides
 
         out["overrides"] = (
-            capo_connect.types.analytics_metric_configuration_overrides.deserialize_json(
+            capo_connect.types.analytics_metric_configuration_overrides._deserialize_json(
                 data["Overrides"]
             )
         )

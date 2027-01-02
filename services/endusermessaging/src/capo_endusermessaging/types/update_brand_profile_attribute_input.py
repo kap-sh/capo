@@ -36,7 +36,7 @@ class UpdateBrandProfileAttributeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandProfileAttributeInput) -> dict:
+def _serialize_json(value: UpdateBrandProfileAttributeInput) -> dict:
     out: dict = {}
     if "attribute_value" in value:
         out["attributeValue"] = value["attribute_value"]
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateBrandProfileAttributeInput) -> dict:
         import capo_endusermessaging.types._prelude.blob
 
         out["attachmentBody"] = (
-            capo_endusermessaging.types._prelude.blob.serialize_json(
+            capo_endusermessaging.types._prelude.blob._serialize_json(
                 value["attachment_body"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateBrandProfileAttributeInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateBrandProfileAttributeInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBrandProfileAttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

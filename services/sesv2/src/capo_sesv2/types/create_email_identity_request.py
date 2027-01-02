@@ -27,18 +27,18 @@ class CreateEmailIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailIdentityRequest) -> dict:
+def _serialize_json(value: CreateEmailIdentityRequest) -> dict:
     out: dict = {}
     out["EmailIdentity"] = value["email_identity"]
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     if "dkim_signing_attributes" in value:
         import capo_sesv2.types.dkim_signing_attributes
 
         out["DkimSigningAttributes"] = (
-            capo_sesv2.types.dkim_signing_attributes.serialize_json(
+            capo_sesv2.types.dkim_signing_attributes._serialize_json(
                 value["dkim_signing_attributes"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_json(value: CreateEmailIdentityRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEmailIdentityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEmailIdentityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dkim_signing_attributes" in value:
         import capo_sesv2.types.dkim_signing_attributes
 
         out["dkim_signing_attributes"] = (
-            capo_sesv2.types.dkim_signing_attributes.redact_sensitive(
+            capo_sesv2.types.dkim_signing_attributes._redact_sensitive(
                 value["dkim_signing_attributes"]
             )
         )

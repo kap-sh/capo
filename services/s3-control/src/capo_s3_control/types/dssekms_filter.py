@@ -18,13 +18,13 @@ class DSSEKMSFilter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DSSEKMSFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DSSEKMSFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "kms_key_arn" in value:
         SubElement(el, "KmsKeyArn").text = str(value["kms_key_arn"])
 
 
-def deserialize_xml(el: Element) -> DSSEKMSFilter:
+def _deserialize_xml(el: Element) -> DSSEKMSFilter:
     out: DSSEKMSFilter = {}  # type: ignore[typeddict-item]
     child_kms_key_arn = el.find("KmsKeyArn")
     if child_kms_key_arn is not None:

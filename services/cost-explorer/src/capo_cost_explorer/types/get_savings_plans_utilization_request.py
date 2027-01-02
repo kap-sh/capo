@@ -23,31 +23,33 @@ class GetSavingsPlansUtilizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansUtilizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSavingsPlansUtilizationRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.date_interval
 
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+    out["TimePeriod"] = capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
         value["time_period"]
     )
     if "granularity" in value:
         import capo_cost_explorer.types.granularity
 
         out["Granularity"] = (
-            capo_cost_explorer.types.granularity.serialize_aws_json_1_1(
+            capo_cost_explorer.types.granularity._serialize_aws_json_1_1(
                 value["granularity"]
             )
         )
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "sort_by" in value:
         import capo_cost_explorer.types.sort_definition
 
-        out["SortBy"] = capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(
-            value["sort_by"]
+        out["SortBy"] = (
+            capo_cost_explorer.types.sort_definition._serialize_aws_json_1_1(
+                value["sort_by"]
+            )
         )
     return out

@@ -21,13 +21,13 @@ class RetryConfigCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryConfigCriteria) -> dict:
+def _serialize_json(value: RetryConfigCriteria) -> dict:
     out: dict = {}
     if "failure_type" in value:
         import capo_iot_managed_integrations.types.retry_criteria_failure_type
 
         out["FailureType"] = (
-            capo_iot_managed_integrations.types.retry_criteria_failure_type.serialize_json(
+            capo_iot_managed_integrations.types.retry_criteria_failure_type._serialize_json(
                 value["failure_type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: RetryConfigCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetryConfigCriteria:
+def _deserialize_json(data: dict) -> RetryConfigCriteria:
     out: RetryConfigCriteria = {}  # type: ignore[typeddict-item]
     if data.get("FailureType") is not None:
         import capo_iot_managed_integrations.types.retry_criteria_failure_type
 
         out["failure_type"] = (
-            capo_iot_managed_integrations.types.retry_criteria_failure_type.deserialize_json(
+            capo_iot_managed_integrations.types.retry_criteria_failure_type._deserialize_json(
                 data["FailureType"]
             )
         )

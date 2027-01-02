@@ -11,7 +11,7 @@ ExportsInfo: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExportsInfo:
+def _deserialize_aws_json_1_1(data: list) -> ExportsInfo:
     import capo_application_discovery_service.types.export_info
 
     out: ExportsInfo = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ExportsInfo:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.export_info.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.export_info._deserialize_aws_json_1_1(
                 item
             )
         )

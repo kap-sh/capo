@@ -11,9 +11,9 @@ HttpMethods: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpMethods) -> list:
+def _serialize_json(value: HttpMethods) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> HttpMethods:
+def _deserialize_json(data: list) -> HttpMethods:
     return [item for item in data if item is not None]

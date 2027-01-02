@@ -17,12 +17,12 @@ class GetApplicationGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApplicationGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetApplicationGrantRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     import capo_sso_admin.types.grant_type
 
-    out["GrantType"] = capo_sso_admin.types.grant_type.serialize_aws_json_1_1(
+    out["GrantType"] = capo_sso_admin.types.grant_type._serialize_aws_json_1_1(
         value["grant_type"]
     )
     return out

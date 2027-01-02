@@ -14,21 +14,21 @@ class KinesisDataStreamSinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisDataStreamSinkConfiguration) -> dict:
+def _serialize_json(value: KinesisDataStreamSinkConfiguration) -> dict:
     out: dict = {}
     if "insights_target" in value:
         out["InsightsTarget"] = value["insights_target"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisDataStreamSinkConfiguration:
+def _deserialize_json(data: dict) -> KinesisDataStreamSinkConfiguration:
     out: KinesisDataStreamSinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InsightsTarget") is not None:
         out["insights_target"] = data["InsightsTarget"]
     return out
 
 
-def redact_sensitive(value: KinesisDataStreamSinkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KinesisDataStreamSinkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insights_target" in value:
         out["insights_target"] = "*** Sensitive Data Redacted ***"

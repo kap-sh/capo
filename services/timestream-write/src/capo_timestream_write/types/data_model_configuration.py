@@ -19,13 +19,13 @@ class DataModelConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataModelConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DataModelConfiguration) -> dict:
     out: dict = {}
     if "data_model" in value:
         import capo_timestream_write.types.data_model
 
         out["DataModel"] = (
-            capo_timestream_write.types.data_model.serialize_aws_json_1_0(
+            capo_timestream_write.types.data_model._serialize_aws_json_1_0(
                 value["data_model"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_0(value: DataModelConfiguration) -> dict:
         import capo_timestream_write.types.data_model_s3_configuration
 
         out["DataModelS3Configuration"] = (
-            capo_timestream_write.types.data_model_s3_configuration.serialize_aws_json_1_0(
+            capo_timestream_write.types.data_model_s3_configuration._serialize_aws_json_1_0(
                 value["data_model_s3_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataModelConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DataModelConfiguration:
     out: DataModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataModel") is not None:
         import capo_timestream_write.types.data_model
 
         out["data_model"] = (
-            capo_timestream_write.types.data_model.deserialize_aws_json_1_0(
+            capo_timestream_write.types.data_model._deserialize_aws_json_1_0(
                 data["DataModel"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataModelConfiguration:
         import capo_timestream_write.types.data_model_s3_configuration
 
         out["data_model_s3_configuration"] = (
-            capo_timestream_write.types.data_model_s3_configuration.deserialize_aws_json_1_0(
+            capo_timestream_write.types.data_model_s3_configuration._deserialize_aws_json_1_0(
                 data["DataModelS3Configuration"]
             )
         )

@@ -21,13 +21,13 @@ class LogDeliveryDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogDeliveryDestination) -> dict:
+def _serialize_aws_json_1_1(value: LogDeliveryDestination) -> dict:
     out: dict = {}
     if "log_destination" in value:
         import capo_gamelift.types.log_delivery_destination_type
 
         out["LogDestination"] = (
-            capo_gamelift.types.log_delivery_destination_type.serialize_aws_json_1_1(
+            capo_gamelift.types.log_delivery_destination_type._serialize_aws_json_1_1(
                 value["log_destination"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: LogDeliveryDestination) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogDeliveryDestination:
+def _deserialize_aws_json_1_1(data: dict) -> LogDeliveryDestination:
     out: LogDeliveryDestination = {}  # type: ignore[typeddict-item]
     if data.get("LogDestination") is not None:
         import capo_gamelift.types.log_delivery_destination_type
 
         out["log_destination"] = (
-            capo_gamelift.types.log_delivery_destination_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.log_delivery_destination_type._deserialize_aws_json_1_1(
                 data["LogDestination"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> LogDeliveryDestination:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogDeliveryDestination) -> dict:
+def _serialize_cbor(value: LogDeliveryDestination) -> dict:
     out: dict = {}
     if "log_destination" in value:
         import capo_gamelift.types.log_delivery_destination_type
 
         out["LogDestination"] = (
-            capo_gamelift.types.log_delivery_destination_type.serialize_cbor(
+            capo_gamelift.types.log_delivery_destination_type._serialize_cbor(
                 value["log_destination"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_cbor(value: LogDeliveryDestination) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> LogDeliveryDestination:
+def _deserialize_cbor(data: dict) -> LogDeliveryDestination:
     out: LogDeliveryDestination = {}  # type: ignore[typeddict-item]
     if data.get("LogDestination") is not None:
         import capo_gamelift.types.log_delivery_destination_type
 
         out["log_destination"] = (
-            capo_gamelift.types.log_delivery_destination_type.deserialize_cbor(
+            capo_gamelift.types.log_delivery_destination_type._deserialize_cbor(
                 data["LogDestination"]
             )
         )

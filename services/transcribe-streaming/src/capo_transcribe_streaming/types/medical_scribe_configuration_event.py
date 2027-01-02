@@ -50,7 +50,7 @@ class MedicalScribeConfigurationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
+def _serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -60,7 +60,7 @@ def serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
         import capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method._serialize_json(
                 value["vocabulary_filter_method"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
         import capo_transcribe_streaming.types.medical_scribe_channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe_streaming.types.medical_scribe_channel_definitions.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_channel_definitions._serialize_json(
                 value["channel_definitions"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
         import capo_transcribe_streaming.types.medical_scribe_encryption_settings
 
         out["EncryptionSettings"] = (
-            capo_transcribe_streaming.types.medical_scribe_encryption_settings.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_encryption_settings._serialize_json(
                 value["encryption_settings"]
             )
         )
     import capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings
 
     out["PostStreamAnalyticsSettings"] = (
-        capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings.serialize_json(
+        capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings._serialize_json(
             value["post_stream_analytics_settings"]
         )
     )
@@ -92,31 +92,31 @@ def serialize_json(value: MedicalScribeConfigurationEvent) -> dict:
         import capo_transcribe_streaming.types.medical_scribe_context
 
         out["MedicalScribeContext"] = (
-            capo_transcribe_streaming.types.medical_scribe_context.serialize_json(
+            capo_transcribe_streaming.types.medical_scribe_context._serialize_json(
                 value["medical_scribe_context"]
             )
         )
     return out
 
 
-def serialize_event_json(value: MedicalScribeConfigurationEvent) -> bytes:
+def _serialize_event_json(value: MedicalScribeConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "ConfigurationEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
 
 
-def redact_sensitive(value: MedicalScribeConfigurationEvent) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribeConfigurationEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "medical_scribe_context" in value:
         import capo_transcribe_streaming.types.medical_scribe_context
 
         out["medical_scribe_context"] = (
-            capo_transcribe_streaming.types.medical_scribe_context.redact_sensitive(
+            capo_transcribe_streaming.types.medical_scribe_context._redact_sensitive(
                 value["medical_scribe_context"]
             )
         )

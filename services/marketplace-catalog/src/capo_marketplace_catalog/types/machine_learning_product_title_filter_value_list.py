@@ -11,5 +11,5 @@ MachineLearningProductTitleFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningProductTitleFilterValueList) -> list:
+def _serialize_json(value: MachineLearningProductTitleFilterValueList) -> list:
     return list(value)

@@ -23,13 +23,13 @@ class AwsElasticsearchDomainLogPublishingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainLogPublishingOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainLogPublishingOptions) -> dict:
     out: dict = {}
     if "index_slow_logs" in value:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["IndexSlowLogs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.serialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._serialize_json(
                 value["index_slow_logs"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: AwsElasticsearchDomainLogPublishingOptions) -> dict:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["SearchSlowLogs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.serialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._serialize_json(
                 value["search_slow_logs"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: AwsElasticsearchDomainLogPublishingOptions) -> dict:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["AuditLogs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.serialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._serialize_json(
                 value["audit_logs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainLogPublishingOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainLogPublishingOptions:
     out: AwsElasticsearchDomainLogPublishingOptions = {}  # type: ignore[typeddict-item]
     if data.get("IndexSlowLogs") is not None:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["index_slow_logs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.deserialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._deserialize_json(
                 data["IndexSlowLogs"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AwsElasticsearchDomainLogPublishingOptions:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["search_slow_logs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.deserialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._deserialize_json(
                 data["SearchSlowLogs"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AwsElasticsearchDomainLogPublishingOptions:
         import capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config
 
         out["audit_logs"] = (
-            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config.deserialize_json(
+            capo_securityhub.types.aws_elasticsearch_domain_log_publishing_options_log_config._deserialize_json(
                 data["AuditLogs"]
             )
         )

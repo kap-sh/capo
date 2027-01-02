@@ -31,13 +31,13 @@ class AwsRoute53HostedZoneDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRoute53HostedZoneDetails) -> dict:
+def _serialize_json(value: AwsRoute53HostedZoneDetails) -> dict:
     out: dict = {}
     if "hosted_zone" in value:
         import capo_securityhub.types.aws_route53_hosted_zone_object_details
 
         out["HostedZone"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_object_details.serialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_object_details._serialize_json(
                 value["hosted_zone"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AwsRoute53HostedZoneDetails) -> dict:
         import capo_securityhub.types.aws_route53_hosted_zone_vpcs_list
 
         out["Vpcs"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_vpcs_list.serialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_vpcs_list._serialize_json(
                 value["vpcs"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AwsRoute53HostedZoneDetails) -> dict:
         import capo_securityhub.types.aws_route53_hosted_zone_name_servers_list
 
         out["NameServers"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_name_servers_list.serialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_name_servers_list._serialize_json(
                 value["name_servers"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: AwsRoute53HostedZoneDetails) -> dict:
         import capo_securityhub.types.aws_route53_query_logging_config_details
 
         out["QueryLoggingConfig"] = (
-            capo_securityhub.types.aws_route53_query_logging_config_details.serialize_json(
+            capo_securityhub.types.aws_route53_query_logging_config_details._serialize_json(
                 value["query_logging_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRoute53HostedZoneDetails:
+def _deserialize_json(data: dict) -> AwsRoute53HostedZoneDetails:
     out: AwsRoute53HostedZoneDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostedZone") is not None:
         import capo_securityhub.types.aws_route53_hosted_zone_object_details
 
         out["hosted_zone"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_object_details.deserialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_object_details._deserialize_json(
                 data["HostedZone"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsRoute53HostedZoneDetails:
         import capo_securityhub.types.aws_route53_hosted_zone_vpcs_list
 
         out["vpcs"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_vpcs_list.deserialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_vpcs_list._deserialize_json(
                 data["Vpcs"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AwsRoute53HostedZoneDetails:
         import capo_securityhub.types.aws_route53_hosted_zone_name_servers_list
 
         out["name_servers"] = (
-            capo_securityhub.types.aws_route53_hosted_zone_name_servers_list.deserialize_json(
+            capo_securityhub.types.aws_route53_hosted_zone_name_servers_list._deserialize_json(
                 data["NameServers"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AwsRoute53HostedZoneDetails:
         import capo_securityhub.types.aws_route53_query_logging_config_details
 
         out["query_logging_config"] = (
-            capo_securityhub.types.aws_route53_query_logging_config_details.deserialize_json(
+            capo_securityhub.types.aws_route53_query_logging_config_details._deserialize_json(
                 data["QueryLoggingConfig"]
             )
         )

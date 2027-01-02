@@ -25,7 +25,7 @@ class ConversationLogsDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLogsDataSource) -> dict:
+def _serialize_json(value: ConversationLogsDataSource) -> dict:
     out: dict = {}
     out["botId"] = value["bot_id"]
     out["botAliasId"] = value["bot_alias_id"]
@@ -33,14 +33,14 @@ def serialize_json(value: ConversationLogsDataSource) -> dict:
     import capo_lex_models_v2.types.conversation_logs_data_source_filter_by
 
     out["filter"] = (
-        capo_lex_models_v2.types.conversation_logs_data_source_filter_by.serialize_json(
+        capo_lex_models_v2.types.conversation_logs_data_source_filter_by._serialize_json(
             value["filter"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConversationLogsDataSource:
+def _deserialize_json(data: dict) -> ConversationLogsDataSource:
     out: ConversationLogsDataSource = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ConversationLogsDataSource:
         import capo_lex_models_v2.types.conversation_logs_data_source_filter_by
 
         out["filter"] = (
-            capo_lex_models_v2.types.conversation_logs_data_source_filter_by.deserialize_json(
+            capo_lex_models_v2.types.conversation_logs_data_source_filter_by._deserialize_json(
                 data["filter"]
             )
         )

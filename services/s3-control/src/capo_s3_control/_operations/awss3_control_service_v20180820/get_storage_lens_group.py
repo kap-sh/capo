@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3_control.types.get_storage_lens_group_result.GetStorageLensGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["storage_lens_group"] = (
-            capo_s3_control.types.storage_lens_group.deserialize_xml(
+            capo_s3_control.types.storage_lens_group._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3_control.types.get_storage_lens_group_result.GetStorageLensGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["storage_lens_group"] = (
-            capo_s3_control.types.storage_lens_group.deserialize_xml(
+            capo_s3_control.types.storage_lens_group._deserialize_xml(
                 fromstring(payload)
             )
         )

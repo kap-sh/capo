@@ -17,19 +17,19 @@ class ListRelationshipsSortBase(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRelationshipsSortBase) -> dict:
+def _serialize_aws_json_1_0(value: ListRelationshipsSortBase) -> dict:
     out: dict = {}
     import capo_partnercentral_channel.types.sort_order
 
     out["sortOrder"] = (
-        capo_partnercentral_channel.types.sort_order.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.sort_order._serialize_aws_json_1_0(
             value["sort_order"]
         )
     )
     import capo_partnercentral_channel.types.list_relationships_sort_name
 
     out["sortBy"] = (
-        capo_partnercentral_channel.types.list_relationships_sort_name.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.list_relationships_sort_name._serialize_aws_json_1_0(
             value["sort_by"]
         )
     )

@@ -41,13 +41,13 @@ class RoleProvisioning(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoleProvisioning:
+def _deserialize_query(el: Element) -> RoleProvisioning:
     out: RoleProvisioning = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudformation.types.stage_status
 
-        out["status"] = capo_cloudformation.types.stage_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.stage_status._deserialize_query(
             child_status
         )
     child_succeeded_accounts_count = el.find("SucceededAccountsCount")

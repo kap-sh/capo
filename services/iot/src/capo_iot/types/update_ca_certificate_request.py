@@ -32,12 +32,12 @@ class UpdateCACertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCACertificateRequest) -> dict:
+def _serialize_json(value: UpdateCACertificateRequest) -> dict:
     out: dict = {}
     if "registration_config" in value:
         import capo_iot.types.registration_config
 
-        out["registrationConfig"] = capo_iot.types.registration_config.serialize_json(
+        out["registrationConfig"] = capo_iot.types.registration_config._serialize_json(
             value["registration_config"]
         )
     if "remove_auto_registration" in value:

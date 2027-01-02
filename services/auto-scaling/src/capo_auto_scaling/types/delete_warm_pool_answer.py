@@ -10,6 +10,6 @@ class DeleteWarmPoolAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteWarmPoolAnswer:
+def _deserialize_query(el: Element) -> DeleteWarmPoolAnswer:
     out: DeleteWarmPoolAnswer = {}  # type: ignore[typeddict-item]
     return out

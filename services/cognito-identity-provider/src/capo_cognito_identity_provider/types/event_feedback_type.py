@@ -24,13 +24,13 @@ class EventFeedbackType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventFeedbackType:
+def _deserialize_aws_json_1_1(data: dict) -> EventFeedbackType:
     out: EventFeedbackType = {}  # type: ignore[typeddict-item]
     if data.get("FeedbackValue") is not None:
         import capo_cognito_identity_provider.types.feedback_value_type
 
         out["feedback_value"] = (
-            capo_cognito_identity_provider.types.feedback_value_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.feedback_value_type._deserialize_aws_json_1_1(
                 data["FeedbackValue"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventFeedbackType:
         import capo_cognito_identity_provider.types.date_type
 
         out["feedback_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["FeedbackDate"]
             )
         )

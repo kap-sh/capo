@@ -17,20 +17,20 @@ class UploadMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadMetadata:
+def _deserialize_json(data: dict) -> UploadMetadata:
     out: UploadMetadata = {}  # type: ignore[typeddict-item]
     if data.get("UploadUrl") is not None:
         out["upload_url"] = data["UploadUrl"]
     if data.get("SignedHeaders") is not None:
         import capo_workdocs.types.signed_header_map
 
-        out["signed_headers"] = capo_workdocs.types.signed_header_map.deserialize_json(
+        out["signed_headers"] = capo_workdocs.types.signed_header_map._deserialize_json(
             data["SignedHeaders"]
         )
     return out
 
 
-def redact_sensitive(value: UploadMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: UploadMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upload_url" in value:
         out["upload_url"] = "*** Sensitive Data Redacted ***"

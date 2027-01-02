@@ -17,6 +17,6 @@ class GetServicePrincipalNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServicePrincipalNameRequest) -> dict:
+def _serialize_json(value: GetServicePrincipalNameRequest) -> dict:
     out: dict = {}
     return out

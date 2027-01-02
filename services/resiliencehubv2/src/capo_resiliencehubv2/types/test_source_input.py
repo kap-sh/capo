@@ -30,7 +30,7 @@ TestSourceInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSourceInput) -> dict:
+def _serialize_json(value: TestSourceInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TestSourceInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: TestSourceInput) -> dict:
         import capo_resiliencehubv2.types.success_criteria_alarm_input
 
         return {
-            "successCriteriaAlarm": capo_resiliencehubv2.types.success_criteria_alarm_input.serialize_json(
+            "successCriteriaAlarm": capo_resiliencehubv2.types.success_criteria_alarm_input._serialize_json(
                 value["successCriteriaAlarm"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: TestSourceInput) -> dict:
         import capo_resiliencehubv2.types.observability_alarm_input
 
         return {
-            "observabilityAlarm": capo_resiliencehubv2.types.observability_alarm_input.serialize_json(
+            "observabilityAlarm": capo_resiliencehubv2.types.observability_alarm_input._serialize_json(
                 value["observabilityAlarm"]
             )
         }

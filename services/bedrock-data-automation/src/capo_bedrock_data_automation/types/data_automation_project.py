@@ -56,7 +56,7 @@ class DataAutomationProject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationProject:
+def _deserialize_json(data: dict) -> DataAutomationProject:
     out: DataAutomationProject = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:
         out["project_arn"] = data["projectArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["project_stage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._deserialize_json(
                 data["projectStage"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.data_automation_project_type
 
         out["project_type"] = (
-            capo_bedrock_data_automation.types.data_automation_project_type.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_type._deserialize_json(
                 data["projectType"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.standard_output_configuration
 
         out["standard_output_configuration"] = (
-            capo_bedrock_data_automation.types.standard_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.standard_output_configuration._deserialize_json(
                 data["standardOutputConfiguration"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.custom_output_configuration
 
         out["custom_output_configuration"] = (
-            capo_bedrock_data_automation.types.custom_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.custom_output_configuration._deserialize_json(
                 data["customOutputConfiguration"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.override_configuration
 
         out["override_configuration"] = (
-            capo_bedrock_data_automation.types.override_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.override_configuration._deserialize_json(
                 data["overrideConfiguration"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.data_automation_library_configuration
 
         out["data_automation_library_configuration"] = (
-            capo_bedrock_data_automation.types.data_automation_library_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_configuration._deserialize_json(
                 data["dataAutomationLibraryConfiguration"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.data_automation_project_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_project_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_status._deserialize_json(
                 data["status"]
             )
         )
@@ -165,14 +165,14 @@ def deserialize_json(data: dict) -> DataAutomationProject:
         import capo_bedrock_data_automation.types.kms_encryption_context
 
         out["kms_encryption_context"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.deserialize_json(
+            capo_bedrock_data_automation.types.kms_encryption_context._deserialize_json(
                 data["kmsEncryptionContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataAutomationProject) -> dict[str, Any]:
+def _redact_sensitive(value: DataAutomationProject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project_name" in value:
         out["project_name"] = "*** Sensitive Data Redacted ***"

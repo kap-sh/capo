@@ -27,7 +27,7 @@ class CreateIdentitySourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateIdentitySourceInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateIdentitySourceInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: CreateIdentitySourceInput) -> dict:
     import capo_verifiedpermissions.types.configuration
 
     out["configuration"] = (
-        capo_verifiedpermissions.types.configuration.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.configuration._serialize_aws_json_1_0(
             value["configuration"]
         )
     )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_0(value: CreateIdentitySourceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateIdentitySourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIdentitySourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_verifiedpermissions.types.configuration
 
         out["configuration"] = (
-            capo_verifiedpermissions.types.configuration.redact_sensitive(
+            capo_verifiedpermissions.types.configuration._redact_sensitive(
                 value["configuration"]
             )
         )

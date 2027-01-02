@@ -21,7 +21,7 @@ class CustomAmi(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomAmi:
+def _deserialize_query(el: Element) -> CustomAmi:
     out: CustomAmi = {}  # type: ignore[typeddict-item]
     child_virtualization_type = el.find("VirtualizationType")
     if child_virtualization_type is not None:

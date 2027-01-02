@@ -16,13 +16,13 @@ class GetContainerServicePowersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContainerServicePowersResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContainerServicePowersResult:
     out: GetContainerServicePowersResult = {}  # type: ignore[typeddict-item]
     if data.get("powers") is not None:
         import capo_lightsail.types.container_service_power_list
 
         out["powers"] = (
-            capo_lightsail.types.container_service_power_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_power_list._deserialize_aws_json_1_1(
                 data["powers"]
             )
         )

@@ -17,34 +17,34 @@ class JsonMatchPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JsonMatchPattern) -> dict:
+def _serialize_aws_json_1_1(value: JsonMatchPattern) -> dict:
     out: dict = {}
     if "all" in value:
         import capo_wafv2.types.all
 
-        out["All"] = capo_wafv2.types.all.serialize_aws_json_1_1(value["all"])
+        out["All"] = capo_wafv2.types.all._serialize_aws_json_1_1(value["all"])
     if "included_paths" in value:
         import capo_wafv2.types.json_pointer_paths
 
         out["IncludedPaths"] = (
-            capo_wafv2.types.json_pointer_paths.serialize_aws_json_1_1(
+            capo_wafv2.types.json_pointer_paths._serialize_aws_json_1_1(
                 value["included_paths"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JsonMatchPattern:
+def _deserialize_aws_json_1_1(data: dict) -> JsonMatchPattern:
     out: JsonMatchPattern = {}  # type: ignore[typeddict-item]
     if data.get("All") is not None:
         import capo_wafv2.types.all
 
-        out["all"] = capo_wafv2.types.all.deserialize_aws_json_1_1(data["All"])
+        out["all"] = capo_wafv2.types.all._deserialize_aws_json_1_1(data["All"])
     if data.get("IncludedPaths") is not None:
         import capo_wafv2.types.json_pointer_paths
 
         out["included_paths"] = (
-            capo_wafv2.types.json_pointer_paths.deserialize_aws_json_1_1(
+            capo_wafv2.types.json_pointer_paths._deserialize_aws_json_1_1(
                 data["IncludedPaths"]
             )
         )

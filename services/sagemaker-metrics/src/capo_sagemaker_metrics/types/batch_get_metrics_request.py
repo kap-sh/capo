@@ -16,13 +16,13 @@ class BatchGetMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMetricsRequest) -> dict:
+def _serialize_json(value: BatchGetMetricsRequest) -> dict:
     out: dict = {}
     if "metric_queries" in value:
         import capo_sagemaker_metrics.types.metric_query_list
 
         out["MetricQueries"] = (
-            capo_sagemaker_metrics.types.metric_query_list.serialize_json(
+            capo_sagemaker_metrics.types.metric_query_list._serialize_json(
                 value["metric_queries"]
             )
         )

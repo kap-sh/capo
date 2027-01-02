@@ -9,5 +9,5 @@ EntityIdList: TypeAlias = list["capo_workdocs.types.id_type.IdType"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EntityIdList:
+def _deserialize_json(data: list) -> EntityIdList:
     return [item for item in data if item is not None]

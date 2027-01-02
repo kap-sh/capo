@@ -17,14 +17,14 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("F1Score") is not None:
         out["f1_score"] = float(data["F1Score"])
     if data.get("Summary") is not None:
         import capo_rekognition.types.summary
 
-        out["summary"] = capo_rekognition.types.summary.deserialize_aws_json_1_1(
+        out["summary"] = capo_rekognition.types.summary._deserialize_aws_json_1_1(
             data["Summary"]
         )
     return out

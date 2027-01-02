@@ -21,51 +21,51 @@ class RecoveryPointSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPointSelection) -> dict:
+def _serialize_json(value: RecoveryPointSelection) -> dict:
     out: dict = {}
     if "vault_names" in value:
         import capo_backup.types.vault_names
 
-        out["VaultNames"] = capo_backup.types.vault_names.serialize_json(
+        out["VaultNames"] = capo_backup.types.vault_names._serialize_json(
             value["vault_names"]
         )
     if "resource_identifiers" in value:
         import capo_backup.types.resource_identifiers
 
         out["ResourceIdentifiers"] = (
-            capo_backup.types.resource_identifiers.serialize_json(
+            capo_backup.types.resource_identifiers._serialize_json(
                 value["resource_identifiers"]
             )
         )
     if "date_range" in value:
         import capo_backup.types.date_range
 
-        out["DateRange"] = capo_backup.types.date_range.serialize_json(
+        out["DateRange"] = capo_backup.types.date_range._serialize_json(
             value["date_range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecoveryPointSelection:
+def _deserialize_json(data: dict) -> RecoveryPointSelection:
     out: RecoveryPointSelection = {}  # type: ignore[typeddict-item]
     if data.get("VaultNames") is not None:
         import capo_backup.types.vault_names
 
-        out["vault_names"] = capo_backup.types.vault_names.deserialize_json(
+        out["vault_names"] = capo_backup.types.vault_names._deserialize_json(
             data["VaultNames"]
         )
     if data.get("ResourceIdentifiers") is not None:
         import capo_backup.types.resource_identifiers
 
         out["resource_identifiers"] = (
-            capo_backup.types.resource_identifiers.deserialize_json(
+            capo_backup.types.resource_identifiers._deserialize_json(
                 data["ResourceIdentifiers"]
             )
         )
     if data.get("DateRange") is not None:
         import capo_backup.types.date_range
 
-        out["date_range"] = capo_backup.types.date_range.deserialize_json(
+        out["date_range"] = capo_backup.types.date_range._deserialize_json(
             data["DateRange"]
         )
     return out

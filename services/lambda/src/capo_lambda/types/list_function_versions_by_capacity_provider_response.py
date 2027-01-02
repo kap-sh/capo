@@ -20,7 +20,7 @@ class ListFunctionVersionsByCapacityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFunctionVersionsByCapacityProviderResponse:
+def _deserialize_json(data: dict) -> ListFunctionVersionsByCapacityProviderResponse:
     out: ListFunctionVersionsByCapacityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderArn") is not None:
         out["capacity_provider_arn"] = data["CapacityProviderArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListFunctionVersionsByCapacityProviderRespon
         import capo_lambda.types.function_versions_by_capacity_provider_list
 
         out["function_versions"] = (
-            capo_lambda.types.function_versions_by_capacity_provider_list.deserialize_json(
+            capo_lambda.types.function_versions_by_capacity_provider_list._deserialize_json(
                 data["FunctionVersions"]
             )
         )

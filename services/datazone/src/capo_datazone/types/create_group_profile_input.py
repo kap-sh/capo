@@ -23,7 +23,7 @@ class CreateGroupProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupProfileInput) -> dict:
+def _serialize_json(value: CreateGroupProfileInput) -> dict:
     out: dict = {}
     if "group_identifier" in value:
         out["groupIdentifier"] = value["group_identifier"]

@@ -20,7 +20,7 @@ class DynamoDBTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamoDBTarget) -> dict:
+def _serialize_aws_json_1_1(value: DynamoDBTarget) -> dict:
     out: dict = {}
     if "path" in value:
         out["Path"] = value["path"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DynamoDBTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamoDBTarget:
+def _deserialize_aws_json_1_1(data: dict) -> DynamoDBTarget:
     out: DynamoDBTarget = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]

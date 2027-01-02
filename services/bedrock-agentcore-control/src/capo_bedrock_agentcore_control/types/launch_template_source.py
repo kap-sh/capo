@@ -26,7 +26,7 @@ LaunchTemplateSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateSource) -> dict:
+def _serialize_json(value: LaunchTemplateSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LaunchTemplateSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: LaunchTemplateSource) -> dict:
         import capo_bedrock_agentcore_control.types.launch_parameters
 
         return {
-            "launchParameters": capo_bedrock_agentcore_control.types.launch_parameters.serialize_json(
+            "launchParameters": capo_bedrock_agentcore_control.types.launch_parameters._serialize_json(
                 value["launchParameters"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: LaunchTemplateSource) -> dict:
         raise SerializationError("LaunchTemplateSource: no variant present")
 
 
-def deserialize_json(data: dict) -> LaunchTemplateSource:
+def _deserialize_json(data: dict) -> LaunchTemplateSource:
     if data.get("launchParameters") is not None:
         import capo_bedrock_agentcore_control.types.launch_parameters
 
         return {
-            "launchParameters": capo_bedrock_agentcore_control.types.launch_parameters.deserialize_json(
+            "launchParameters": capo_bedrock_agentcore_control.types.launch_parameters._deserialize_json(
                 data["launchParameters"]
             )
         }

@@ -9,12 +9,12 @@ WebExperiences: TypeAlias = list["capo_qbusiness.types.web_experience.WebExperie
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WebExperiences:
+def _deserialize_json(data: list) -> WebExperiences:
     import capo_qbusiness.types.web_experience
 
     out: WebExperiences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.web_experience.deserialize_json(item))
+        out.append(capo_qbusiness.types.web_experience._deserialize_json(item))
     return out

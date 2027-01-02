@@ -11,5 +11,5 @@ KeyValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyValues) -> list:
+def _serialize_json(value: KeyValues) -> list:
     return list(value)

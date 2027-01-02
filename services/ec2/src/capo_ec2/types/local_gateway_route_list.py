@@ -13,19 +13,19 @@ LocalGatewayRouteList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewayRouteList:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayRouteList:
     import capo_ec2.types.local_gateway_route
 
     out: LocalGatewayRouteList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.local_gateway_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.local_gateway_route._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> LocalGatewayRouteList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> LocalGatewayRouteList:
     import capo_ec2.types.local_gateway_route
 
     out: LocalGatewayRouteList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.local_gateway_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.local_gateway_route._deserialize_ec2_query(child))
     return out

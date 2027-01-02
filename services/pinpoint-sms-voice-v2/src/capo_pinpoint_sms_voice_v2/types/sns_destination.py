@@ -14,13 +14,13 @@ class SnsDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SnsDestination) -> dict:
+def _serialize_aws_json_1_0(value: SnsDestination) -> dict:
     out: dict = {}
     out["TopicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SnsDestination:
+def _deserialize_aws_json_1_0(data: dict) -> SnsDestination:
     out: SnsDestination = {}  # type: ignore[typeddict-item]
     if data.get("TopicArn") is not None:
         out["topic_arn"] = data["TopicArn"]

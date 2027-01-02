@@ -30,7 +30,7 @@ class FindMatchesParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FindMatchesParameters) -> dict:
+def _serialize_aws_json_1_1(value: FindMatchesParameters) -> dict:
     out: dict = {}
     if "primary_key_column_name" in value:
         out["PrimaryKeyColumnName"] = value["primary_key_column_name"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: FindMatchesParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FindMatchesParameters:
+def _deserialize_aws_json_1_1(data: dict) -> FindMatchesParameters:
     out: FindMatchesParameters = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryKeyColumnName") is not None:
         out["primary_key_column_name"] = data["PrimaryKeyColumnName"]

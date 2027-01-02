@@ -23,7 +23,7 @@ class ChainedInvokeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChainedInvokeOptions) -> dict:
+def _serialize_json(value: ChainedInvokeOptions) -> dict:
     out: dict = {}
     out["FunctionName"] = value["function_name"]
     if "tenant_id" in value:

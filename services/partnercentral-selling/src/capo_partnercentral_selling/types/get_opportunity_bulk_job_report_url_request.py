@@ -25,14 +25,14 @@ class GetOpportunityBulkJobReportUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetOpportunityBulkJobReportUrlRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetOpportunityBulkJobReportUrlRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["JobId"] = value["job_id"]
     import capo_partnercentral_selling.types.bulk_file_format
 
     out["ReportFormat"] = (
-        capo_partnercentral_selling.types.bulk_file_format.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.bulk_file_format._serialize_aws_json_1_0(
             value["report_format"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: GetOpportunityBulkJobReportUrlRequest) -> dict
         import capo_partnercentral_selling.types.bulk_report_type
 
         out["ReportType"] = (
-            capo_partnercentral_selling.types.bulk_report_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_report_type._serialize_aws_json_1_0(
                 value["report_type"]
             )
         )

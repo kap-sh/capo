@@ -30,7 +30,7 @@ class OrganizationConformancePackDetailedStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePackDetailedStatus:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePackDetailedStatus:
     out: OrganizationConformancePackDetailedStatus = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePackDetailedS
         import capo_config_service.types.organization_resource_detailed_status
 
         out["status"] = (
-            capo_config_service.types.organization_resource_detailed_status.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_resource_detailed_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePackDetailedS
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

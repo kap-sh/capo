@@ -30,7 +30,7 @@ class ListWorkloadIdentityTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListWorkloadIdentityTemplatesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,7 +45,7 @@ def serialize_query(
     if "resource_scope" in value:
         import capo_iam.types.workload_identity_resource_scope_type
 
-        capo_iam.types.workload_identity_resource_scope_type.serialize_query(
+        capo_iam.types.workload_identity_resource_scope_type._serialize_query(
             value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
         )
     if "marker" in value:

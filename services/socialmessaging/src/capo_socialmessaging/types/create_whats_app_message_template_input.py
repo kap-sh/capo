@@ -19,12 +19,12 @@ class CreateWhatsAppMessageTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppMessageTemplateInput) -> dict:
+def _serialize_json(value: CreateWhatsAppMessageTemplateInput) -> dict:
     out: dict = {}
     import capo_socialmessaging.types.meta_template_definition
 
     out["templateDefinition"] = (
-        capo_socialmessaging.types.meta_template_definition.serialize_json(
+        capo_socialmessaging.types.meta_template_definition._serialize_json(
             value["template_definition"]
         )
     )

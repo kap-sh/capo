@@ -49,7 +49,7 @@ class Database(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Database:
+def _deserialize_json(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Database:
         import capo_ssm_sap.types.application_credential_list
 
         out["credentials"] = (
-            capo_ssm_sap.types.application_credential_list.deserialize_json(
+            capo_ssm_sap.types.application_credential_list._deserialize_json(
                 data["Credentials"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Database:
     if data.get("DatabaseType") is not None:
         import capo_ssm_sap.types.database_type
 
-        out["database_type"] = capo_ssm_sap.types.database_type.deserialize_json(
+        out["database_type"] = capo_ssm_sap.types.database_type._deserialize_json(
             data["DatabaseType"]
         )
     if data.get("Arn") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> Database:
     if data.get("Status") is not None:
         import capo_ssm_sap.types.database_status
 
-        out["status"] = capo_ssm_sap.types.database_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.database_status._deserialize_json(
             data["Status"]
         )
     if data.get("PrimaryHost") is not None:
@@ -88,27 +88,27 @@ def deserialize_json(data: dict) -> Database:
     if data.get("LastUpdated") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["LastUpdated"]
         )
     if data.get("ConnectedComponentArns") is not None:
         import capo_ssm_sap.types.component_arn_list
 
         out["connected_component_arns"] = (
-            capo_ssm_sap.types.component_arn_list.deserialize_json(
+            capo_ssm_sap.types.component_arn_list._deserialize_json(
                 data["ConnectedComponentArns"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Database) -> dict[str, Any]:
+def _redact_sensitive(value: Database) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_ssm_sap.types.application_credential_list
 
         out["credentials"] = (
-            capo_ssm_sap.types.application_credential_list.redact_sensitive(
+            capo_ssm_sap.types.application_credential_list._redact_sensitive(
                 value["credentials"]
             )
         )

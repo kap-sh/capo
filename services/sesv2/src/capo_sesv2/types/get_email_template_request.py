@@ -14,6 +14,6 @@ class GetEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailTemplateRequest) -> dict:
+def _serialize_json(value: GetEmailTemplateRequest) -> dict:
     out: dict = {}
     return out

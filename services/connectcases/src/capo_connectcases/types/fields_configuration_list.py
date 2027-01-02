@@ -11,10 +11,10 @@ FieldsConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldsConfigurationList) -> list:
+def _serialize_json(value: FieldsConfigurationList) -> list:
     import capo_connectcases.types.fields_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_connectcases.types.fields_configuration.serialize_json(item))
+        out.append(capo_connectcases.types.fields_configuration._serialize_json(item))
     return out

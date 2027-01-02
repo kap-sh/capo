@@ -9,12 +9,12 @@ __listOfDeploymentMode: TypeAlias = list["capo_mq.types.deployment_mode.Deployme
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDeploymentMode:
+def _deserialize_json(data: list) -> __listOfDeploymentMode:
     import capo_mq.types.deployment_mode
 
     out: __listOfDeploymentMode = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.deployment_mode.deserialize_json(item))
+        out.append(capo_mq.types.deployment_mode._deserialize_json(item))
     return out

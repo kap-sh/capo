@@ -51,7 +51,7 @@ CredentialsProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialsProviderConfiguration) -> dict:
+def _serialize_json(value: CredentialsProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CredentialsProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -60,7 +60,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "coinbaseCDP": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.serialize_json(
+            "coinbaseCDP": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._serialize_json(
                 value["coinbaseCDP"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "stripePrivy": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.serialize_json(
+            "stripePrivy": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._serialize_json(
                 value["stripePrivy"]
             )
         }
@@ -76,7 +76,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "stripe": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.serialize_json(
+            "stripe": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._serialize_json(
                 value["stripe"]
             )
         }
@@ -84,7 +84,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "payPal": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.serialize_json(
+            "payPal": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._serialize_json(
                 value["payPal"]
             )
         }
@@ -92,7 +92,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "amazonPay": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.serialize_json(
+            "amazonPay": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._serialize_json(
                 value["amazonPay"]
             )
         }
@@ -100,7 +100,7 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.aws_billing_connector_configuration
 
         return {
-            "awsBilling": capo_bedrock_agentcore_control.types.aws_billing_connector_configuration.serialize_json(
+            "awsBilling": capo_bedrock_agentcore_control.types.aws_billing_connector_configuration._serialize_json(
                 value["awsBilling"]
             )
         }
@@ -108,12 +108,12 @@ def serialize_json(value: CredentialsProviderConfiguration) -> dict:
         raise SerializationError("CredentialsProviderConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
+def _deserialize_json(data: dict) -> CredentialsProviderConfiguration:
     if data.get("coinbaseCDP") is not None:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "coinbaseCDP": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.deserialize_json(
+            "coinbaseCDP": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._deserialize_json(
                 data["coinbaseCDP"]
             )
         }
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "stripePrivy": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.deserialize_json(
+            "stripePrivy": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._deserialize_json(
                 data["stripePrivy"]
             )
         }
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "stripe": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.deserialize_json(
+            "stripe": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._deserialize_json(
                 data["stripe"]
             )
         }
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "payPal": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.deserialize_json(
+            "payPal": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._deserialize_json(
                 data["payPal"]
             )
         }
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_configuration
 
         return {
-            "amazonPay": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration.deserialize_json(
+            "amazonPay": capo_bedrock_agentcore_control.types.payment_credential_provider_configuration._deserialize_json(
                 data["amazonPay"]
             )
         }
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> CredentialsProviderConfiguration:
         import capo_bedrock_agentcore_control.types.aws_billing_connector_configuration
 
         return {
-            "awsBilling": capo_bedrock_agentcore_control.types.aws_billing_connector_configuration.deserialize_json(
+            "awsBilling": capo_bedrock_agentcore_control.types.aws_billing_connector_configuration._deserialize_json(
                 data["awsBilling"]
             )
         }

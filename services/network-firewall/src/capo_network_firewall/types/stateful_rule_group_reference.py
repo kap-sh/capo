@@ -27,7 +27,7 @@ class StatefulRuleGroupReference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatefulRuleGroupReference) -> dict:
+def _serialize_aws_json_1_0(value: StatefulRuleGroupReference) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "priority" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: StatefulRuleGroupReference) -> dict:
         import capo_network_firewall.types.stateful_rule_group_override
 
         out["Override"] = (
-            capo_network_firewall.types.stateful_rule_group_override.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_group_override._serialize_aws_json_1_0(
                 value["override"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: StatefulRuleGroupReference) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StatefulRuleGroupReference:
+def _deserialize_aws_json_1_0(data: dict) -> StatefulRuleGroupReference:
     out: StatefulRuleGroupReference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulRuleGroupReference:
         import capo_network_firewall.types.stateful_rule_group_override
 
         out["override"] = (
-            capo_network_firewall.types.stateful_rule_group_override.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_group_override._deserialize_aws_json_1_0(
                 data["Override"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> StatefulRuleGroupReference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatefulRuleGroupReference) -> dict:
+def _serialize_cbor(value: StatefulRuleGroupReference) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "priority" in value:
@@ -76,7 +76,7 @@ def serialize_cbor(value: StatefulRuleGroupReference) -> dict:
         import capo_network_firewall.types.stateful_rule_group_override
 
         out["Override"] = (
-            capo_network_firewall.types.stateful_rule_group_override.serialize_cbor(
+            capo_network_firewall.types.stateful_rule_group_override._serialize_cbor(
                 value["override"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_cbor(value: StatefulRuleGroupReference) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StatefulRuleGroupReference:
+def _deserialize_cbor(data: dict) -> StatefulRuleGroupReference:
     out: StatefulRuleGroupReference = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> StatefulRuleGroupReference:
         import capo_network_firewall.types.stateful_rule_group_override
 
         out["override"] = (
-            capo_network_firewall.types.stateful_rule_group_override.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_group_override._deserialize_cbor(
                 data["Override"]
             )
         )

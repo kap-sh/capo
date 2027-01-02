@@ -11,7 +11,7 @@ ExadbVmClusterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ExadbVmClusterList:
+def _deserialize_aws_json_1_0(data: list) -> ExadbVmClusterList:
     import capo_odb.types.exadb_vm_cluster_summary
 
     out: ExadbVmClusterList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ExadbVmClusterList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.exadb_vm_cluster_summary.deserialize_aws_json_1_0(item)
+            capo_odb.types.exadb_vm_cluster_summary._deserialize_aws_json_1_0(item)
         )
     return out

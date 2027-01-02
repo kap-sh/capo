@@ -20,12 +20,12 @@ class GetFreeTierUsageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetFreeTierUsageRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetFreeTierUsageRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_freetier.types.expression
 
-        out["filter"] = capo_freetier.types.expression.serialize_aws_json_1_0(
+        out["filter"] = capo_freetier.types.expression._serialize_aws_json_1_0(
             value["filter"]
         )
     if "max_results" in value:

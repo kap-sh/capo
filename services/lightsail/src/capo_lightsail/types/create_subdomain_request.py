@@ -17,13 +17,13 @@ class CreateSubdomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSubdomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSubdomainRequest) -> dict:
     out: dict = {}
     out["subdomainName"] = value["subdomain_name"]
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

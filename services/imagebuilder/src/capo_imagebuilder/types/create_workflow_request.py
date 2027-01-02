@@ -44,7 +44,7 @@ class CreateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowRequest) -> dict:
+def _serialize_json(value: CreateWorkflowRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
@@ -61,11 +61,11 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     import capo_imagebuilder.types.workflow_type
 
-    out["type"] = capo_imagebuilder.types.workflow_type.serialize_json(value["type"])
+    out["type"] = capo_imagebuilder.types.workflow_type._serialize_json(value["type"])
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out

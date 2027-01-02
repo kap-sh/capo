@@ -14,13 +14,13 @@ class NullValueFormatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NullValueFormatConfiguration) -> dict:
+def _serialize_json(value: NullValueFormatConfiguration) -> dict:
     out: dict = {}
     out["NullString"] = value["null_string"]
     return out
 
 
-def deserialize_json(data: dict) -> NullValueFormatConfiguration:
+def _deserialize_json(data: dict) -> NullValueFormatConfiguration:
     out: NullValueFormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NullString") is not None:
         out["null_string"] = data["NullString"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> NullValueFormatConfiguration:
     return out
 
 
-def redact_sensitive(value: NullValueFormatConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NullValueFormatConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "null_string" in value:
         out["null_string"] = "*** Sensitive Data Redacted ***"

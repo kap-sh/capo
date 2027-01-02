@@ -19,13 +19,13 @@ class ListAutomatedDiscoveryAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAutomatedDiscoveryAccountsResponse:
+def _deserialize_json(data: dict) -> ListAutomatedDiscoveryAccountsResponse:
     out: ListAutomatedDiscoveryAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_macie2.types.__list_of_automated_discovery_account
 
         out["items"] = (
-            capo_macie2.types.__list_of_automated_discovery_account.deserialize_json(
+            capo_macie2.types.__list_of_automated_discovery_account._deserialize_json(
                 data["items"]
             )
         )

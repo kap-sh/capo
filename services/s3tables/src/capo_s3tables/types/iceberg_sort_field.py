@@ -21,18 +21,18 @@ class IcebergSortField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergSortField) -> dict:
+def _serialize_json(value: IcebergSortField) -> dict:
     out: dict = {}
     out["source-id"] = value["source_id"]
     out["transform"] = value["transform"]
     import capo_s3tables.types.iceberg_sort_direction
 
-    out["direction"] = capo_s3tables.types.iceberg_sort_direction.serialize_json(
+    out["direction"] = capo_s3tables.types.iceberg_sort_direction._serialize_json(
         value["direction"]
     )
     import capo_s3tables.types.iceberg_null_order
 
-    out["null-order"] = capo_s3tables.types.iceberg_null_order.serialize_json(
+    out["null-order"] = capo_s3tables.types.iceberg_null_order._serialize_json(
         value["null_order"]
     )
     return out

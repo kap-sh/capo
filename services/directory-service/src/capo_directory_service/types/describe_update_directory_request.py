@@ -23,13 +23,15 @@ class DescribeUpdateDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUpdateDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeUpdateDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.update_type
 
-    out["UpdateType"] = capo_directory_service.types.update_type.serialize_aws_json_1_1(
-        value["update_type"]
+    out["UpdateType"] = (
+        capo_directory_service.types.update_type._serialize_aws_json_1_1(
+            value["update_type"]
+        )
     )
     if "region_name" in value:
         out["RegionName"] = value["region_name"]
@@ -39,12 +41,12 @@ def serialize_aws_json_1_1(value: DescribeUpdateDirectoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUpdateDirectoryRequest) -> dict:
+def _serialize_cbor(value: DescribeUpdateDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.update_type
 
-    out["UpdateType"] = capo_directory_service.types.update_type.serialize_cbor(
+    out["UpdateType"] = capo_directory_service.types.update_type._serialize_cbor(
         value["update_type"]
     )
     if "region_name" in value:

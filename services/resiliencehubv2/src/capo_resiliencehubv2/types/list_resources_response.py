@@ -21,7 +21,7 @@ class ListResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourcesResponse:
+def _deserialize_json(data: dict) -> ListResourcesResponse:
     out: ListResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceFunctionId") is not None:
         out["service_function_id"] = data["serviceFunctionId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListResourcesResponse:
         import capo_resiliencehubv2.types.service_resource_list
 
         out["service_resources"] = (
-            capo_resiliencehubv2.types.service_resource_list.deserialize_json(
+            capo_resiliencehubv2.types.service_resource_list._deserialize_json(
                 data["serviceResources"]
             )
         )

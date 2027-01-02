@@ -20,12 +20,12 @@ class DescribeIngestionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeIngestionResponse:
+def _deserialize_json(data: dict) -> DescribeIngestionResponse:
     out: DescribeIngestionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Ingestion") is not None:
         import capo_quicksight.types.ingestion
 
-        out["ingestion"] = capo_quicksight.types.ingestion.deserialize_json(
+        out["ingestion"] = capo_quicksight.types.ingestion._deserialize_json(
             data["Ingestion"]
         )
     if data.get("RequestId") is not None:

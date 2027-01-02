@@ -49,7 +49,7 @@ _SelectObjectContentEventStream: TypeAlias = (
 SelectObjectContentEventStream: TypeAlias = AnyIterator[_SelectObjectContentEventStream]
 
 
-def deserialize_event_xml(
+def _deserialize_event_xml(
     message: Message, *, response: zapros.Response
 ) -> _SelectObjectContentEventStream:
     headers = message.headers
@@ -73,28 +73,28 @@ def deserialize_event_xml(
             import capo_s3.types.records_event
 
             return {
-                "Records": capo_s3.types.records_event.deserialize_event_xml(message)
+                "Records": capo_s3.types.records_event._deserialize_event_xml(message)
             }
         case "Stats":
             import capo_s3.types.stats_event
 
-            return {"Stats": capo_s3.types.stats_event.deserialize_event_xml(message)}
+            return {"Stats": capo_s3.types.stats_event._deserialize_event_xml(message)}
         case "Progress":
             import capo_s3.types.progress_event
 
             return {
-                "Progress": capo_s3.types.progress_event.deserialize_event_xml(message)
+                "Progress": capo_s3.types.progress_event._deserialize_event_xml(message)
             }
         case "Cont":
             import capo_s3.types.continuation_event
 
             return {
-                "Cont": capo_s3.types.continuation_event.deserialize_event_xml(message)
+                "Cont": capo_s3.types.continuation_event._deserialize_event_xml(message)
             }
         case "End":
             import capo_s3.types.end_event
 
-            return {"End": capo_s3.types.end_event.deserialize_event_xml(message)}
+            return {"End": capo_s3.types.end_event._deserialize_event_xml(message)}
         case str():
             return {"$unknown": {"name": event_type, "message": message}}
         case _:

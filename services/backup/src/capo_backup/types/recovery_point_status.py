@@ -14,5 +14,5 @@ RecoveryPointStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecoveryPointStatus:
+def _deserialize_json(data: str) -> RecoveryPointStatus:
     return cast(RecoveryPointStatus, data)

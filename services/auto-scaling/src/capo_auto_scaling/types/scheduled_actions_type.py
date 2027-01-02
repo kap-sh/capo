@@ -21,14 +21,14 @@ class ScheduledActionsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledActionsType:
+def _deserialize_query(el: Element) -> ScheduledActionsType:
     out: ScheduledActionsType = {}  # type: ignore[typeddict-item]
     child_scheduled_update_group_actions = el.find("ScheduledUpdateGroupActions")
     if child_scheduled_update_group_actions is not None:
         import capo_auto_scaling.types.scheduled_update_group_actions
 
         out["scheduled_update_group_actions"] = (
-            capo_auto_scaling.types.scheduled_update_group_actions.deserialize_query(
+            capo_auto_scaling.types.scheduled_update_group_actions._deserialize_query(
                 child_scheduled_update_group_actions
             )
         )

@@ -49,7 +49,7 @@ class DescribePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePipelineResponse:
+def _deserialize_json(data: dict) -> DescribePipelineResponse:
     out: DescribePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:
         out["pipeline_name"] = data["pipelineName"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_iotsitewise.types.environment_variables_map.deserialize_json(
+            capo_iotsitewise.types.environment_variables_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -81,22 +81,24 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
         import capo_iotsitewise.types.artifacts_persistence_configuration
 
         out["artifacts_persistence_configuration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+            capo_iotsitewise.types.artifacts_persistence_configuration._deserialize_json(
                 data["artifactsPersistenceConfiguration"]
             )
         )
     if data.get("computations") is not None:
         import capo_iotsitewise.types.compute_node_list
 
-        out["computations"] = capo_iotsitewise.types.compute_node_list.deserialize_json(
-            data["computations"]
+        out["computations"] = (
+            capo_iotsitewise.types.compute_node_list._deserialize_json(
+                data["computations"]
+            )
         )
     else:
         out["computations"] = []
     if data.get("status") is not None:
         import capo_iotsitewise.types.resource_status
 
-        out["status"] = capo_iotsitewise.types.resource_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.resource_status._deserialize_json(
             data["status"]
         )
     else:
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
     if data.get("createdAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["created_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -114,7 +116,7 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
     if data.get("updatedAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["updated_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -124,14 +126,16 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
     return out
 
 
-def redact_sensitive(value: DescribePipelineResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribePipelineResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"
     if "computations" in value:
         import capo_iotsitewise.types.compute_node_list
 
-        out["computations"] = capo_iotsitewise.types.compute_node_list.redact_sensitive(
-            value["computations"]
+        out["computations"] = (
+            capo_iotsitewise.types.compute_node_list._redact_sensitive(
+                value["computations"]
+            )
         )
     return out

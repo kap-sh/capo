@@ -11,7 +11,7 @@ VerifiedApplianceNodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VerifiedApplianceNodeList:
+def _deserialize_json(data: list) -> VerifiedApplianceNodeList:
     import capo_backup_external.types.verified_appliance_node_list_member
 
     out: VerifiedApplianceNodeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> VerifiedApplianceNodeList:
         if item is None:
             continue
         out.append(
-            capo_backup_external.types.verified_appliance_node_list_member.deserialize_json(
+            capo_backup_external.types.verified_appliance_node_list_member._deserialize_json(
                 item
             )
         )

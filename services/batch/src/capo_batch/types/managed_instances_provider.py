@@ -26,7 +26,7 @@ class ManagedInstancesProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedInstancesProvider) -> dict:
+def _serialize_json(value: ManagedInstancesProvider) -> dict:
     out: dict = {}
     if "propagate_tags" in value:
         out["propagateTags"] = value["propagate_tags"]
@@ -36,7 +36,7 @@ def serialize_json(value: ManagedInstancesProvider) -> dict:
         import capo_batch.types.instance_launch_template
 
         out["instanceLaunchTemplate"] = (
-            capo_batch.types.instance_launch_template.serialize_json(
+            capo_batch.types.instance_launch_template._serialize_json(
                 value["instance_launch_template"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: ManagedInstancesProvider) -> dict:
         import capo_batch.types.infrastructure_optimization
 
         out["infrastructureOptimization"] = (
-            capo_batch.types.infrastructure_optimization.serialize_json(
+            capo_batch.types.infrastructure_optimization._serialize_json(
                 value["infrastructure_optimization"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManagedInstancesProvider:
+def _deserialize_json(data: dict) -> ManagedInstancesProvider:
     out: ManagedInstancesProvider = {}  # type: ignore[typeddict-item]
     if data.get("propagateTags") is not None:
         out["propagate_tags"] = data["propagateTags"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ManagedInstancesProvider:
         import capo_batch.types.instance_launch_template
 
         out["instance_launch_template"] = (
-            capo_batch.types.instance_launch_template.deserialize_json(
+            capo_batch.types.instance_launch_template._deserialize_json(
                 data["instanceLaunchTemplate"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ManagedInstancesProvider:
         import capo_batch.types.infrastructure_optimization
 
         out["infrastructure_optimization"] = (
-            capo_batch.types.infrastructure_optimization.deserialize_json(
+            capo_batch.types.infrastructure_optimization._deserialize_json(
                 data["infrastructureOptimization"]
             )
         )

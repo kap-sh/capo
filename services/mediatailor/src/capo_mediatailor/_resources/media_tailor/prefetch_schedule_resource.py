@@ -99,7 +99,7 @@ class PrefetchScheduleResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePrefetchSchedule")
         )
         input_: capo_mediatailor.types.create_prefetch_schedule_request.CreatePrefetchScheduleRequest = {
@@ -160,7 +160,7 @@ class PrefetchScheduleResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPrefetchSchedule")
         )
         input_: capo_mediatailor.types.get_prefetch_schedule_request.GetPrefetchScheduleRequest = {
@@ -207,7 +207,7 @@ class PrefetchScheduleResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrefetchSchedule")
         )
         input_: capo_mediatailor.types.delete_prefetch_schedule_request.DeletePrefetchScheduleRequest = {
@@ -264,7 +264,7 @@ class PrefetchScheduleResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrefetchSchedules")
         )
         input_: capo_mediatailor.types.list_prefetch_schedules_request.ListPrefetchSchedulesRequest = {
@@ -346,7 +346,7 @@ class AsyncPrefetchScheduleResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePrefetchSchedule")
         )
         input_: capo_mediatailor.types.create_prefetch_schedule_request.CreatePrefetchScheduleRequest = {
@@ -408,7 +408,7 @@ class AsyncPrefetchScheduleResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPrefetchSchedule")
         )
         input_: capo_mediatailor.types.get_prefetch_schedule_request.GetPrefetchScheduleRequest = {
@@ -456,7 +456,7 @@ class AsyncPrefetchScheduleResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrefetchSchedule")
         )
         input_: capo_mediatailor.types.delete_prefetch_schedule_request.DeletePrefetchScheduleRequest = {
@@ -514,7 +514,7 @@ class AsyncPrefetchScheduleResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrefetchSchedules")
         )
         input_: capo_mediatailor.types.list_prefetch_schedules_request.ListPrefetchSchedulesRequest = {

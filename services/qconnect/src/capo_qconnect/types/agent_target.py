@@ -25,7 +25,7 @@ AgentTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentTarget) -> dict:
+def _serialize_json(value: AgentTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgentTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: AgentTarget) -> dict:
         raise SerializationError("AgentTarget: no variant present")
 
 
-def deserialize_json(data: dict) -> AgentTarget:
+def _deserialize_json(data: dict) -> AgentTarget:
     if data.get("aiAgentId") is not None:
         return {"aiAgentId": data["aiAgentId"]}
     elif data.get("applicationId") is not None:

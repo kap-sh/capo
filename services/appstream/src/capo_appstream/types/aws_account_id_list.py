@@ -9,10 +9,10 @@ AwsAccountIdList: TypeAlias = list["capo_appstream.types.aws_account_id.AwsAccou
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AwsAccountIdList) -> list:
+def _serialize_aws_json_1_1(value: AwsAccountIdList) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AwsAccountIdList) -> list:
+def _serialize_cbor(value: AwsAccountIdList) -> list:
     return list(value)

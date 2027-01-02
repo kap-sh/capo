@@ -11,7 +11,7 @@ ContactFlowModuleAliasSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactFlowModuleAliasSummaryList:
+def _deserialize_json(data: list) -> ContactFlowModuleAliasSummaryList:
     import capo_connect.types.contact_flow_module_alias_summary
 
     out: ContactFlowModuleAliasSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ContactFlowModuleAliasSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.contact_flow_module_alias_summary.deserialize_json(item)
+            capo_connect.types.contact_flow_module_alias_summary._deserialize_json(item)
         )
     return out

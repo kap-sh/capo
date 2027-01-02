@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_batch.errors.client_exception.ClientException.from_json(
+            raise capo_batch.errors.client_exception.ClientException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_batch.errors.server_exception.ServerException.from_json(
+            raise capo_batch.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:

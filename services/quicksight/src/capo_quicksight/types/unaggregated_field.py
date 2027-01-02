@@ -24,26 +24,26 @@ class UnaggregatedField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnaggregatedField) -> dict:
+def _serialize_json(value: UnaggregatedField) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "format_configuration" in value:
         import capo_quicksight.types.format_configuration
 
         out["FormatConfiguration"] = (
-            capo_quicksight.types.format_configuration.serialize_json(
+            capo_quicksight.types.format_configuration._serialize_json(
                 value["format_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> UnaggregatedField:
+def _deserialize_json(data: dict) -> UnaggregatedField:
     out: UnaggregatedField = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UnaggregatedField:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> UnaggregatedField:
         import capo_quicksight.types.format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.format_configuration.deserialize_json(
+            capo_quicksight.types.format_configuration._deserialize_json(
                 data["FormatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UnaggregatedField) -> dict[str, Any]:
+def _redact_sensitive(value: UnaggregatedField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "format_configuration" in value:
         import capo_quicksight.types.format_configuration
 
         out["format_configuration"] = (
-            capo_quicksight.types.format_configuration.redact_sensitive(
+            capo_quicksight.types.format_configuration._redact_sensitive(
                 value["format_configuration"]
             )
         )

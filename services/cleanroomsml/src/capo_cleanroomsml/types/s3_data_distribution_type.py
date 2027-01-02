@@ -9,9 +9,9 @@ S3DataDistributionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DataDistributionType) -> str:
+def _serialize_json(value: S3DataDistributionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3DataDistributionType:
+def _deserialize_json(data: str) -> S3DataDistributionType:
     return cast(S3DataDistributionType, data)

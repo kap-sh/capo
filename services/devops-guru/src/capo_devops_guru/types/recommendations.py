@@ -11,12 +11,12 @@ Recommendations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Recommendations:
+def _deserialize_json(data: list) -> Recommendations:
     import capo_devops_guru.types.recommendation
 
     out: Recommendations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.recommendation.deserialize_json(item))
+        out.append(capo_devops_guru.types.recommendation._deserialize_json(item))
     return out

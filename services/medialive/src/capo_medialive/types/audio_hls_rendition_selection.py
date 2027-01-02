@@ -16,7 +16,7 @@ class AudioHlsRenditionSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioHlsRenditionSelection) -> dict:
+def _serialize_json(value: AudioHlsRenditionSelection) -> dict:
     out: dict = {}
     if "group_id" in value:
         out["groupId"] = value["group_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: AudioHlsRenditionSelection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioHlsRenditionSelection:
+def _deserialize_json(data: dict) -> AudioHlsRenditionSelection:
     out: AudioHlsRenditionSelection = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:
         out["group_id"] = data["groupId"]

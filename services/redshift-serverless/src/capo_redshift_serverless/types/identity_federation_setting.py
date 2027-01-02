@@ -18,7 +18,7 @@ class IdentityFederationSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityFederationSetting) -> dict:
+def _serialize_aws_json_1_1(value: IdentityFederationSetting) -> dict:
     out: dict = {}
     if "mode" in value:
         out["mode"] = value["mode"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: IdentityFederationSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityFederationSetting:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityFederationSetting:
     out: IdentityFederationSetting = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         out["mode"] = data["mode"]

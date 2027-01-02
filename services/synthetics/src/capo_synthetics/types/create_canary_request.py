@@ -74,24 +74,26 @@ class CreateCanaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCanaryRequest) -> dict:
+def _serialize_json(value: CreateCanaryRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_synthetics.types.canary_code_input
 
-    out["Code"] = capo_synthetics.types.canary_code_input.serialize_json(value["code"])
+    out["Code"] = capo_synthetics.types.canary_code_input._serialize_json(value["code"])
     out["ArtifactS3Location"] = value["artifact_s3_location"]
     out["ExecutionRoleArn"] = value["execution_role_arn"]
     import capo_synthetics.types.canary_schedule_input
 
-    out["Schedule"] = capo_synthetics.types.canary_schedule_input.serialize_json(
+    out["Schedule"] = capo_synthetics.types.canary_schedule_input._serialize_json(
         value["schedule"]
     )
     if "run_config" in value:
         import capo_synthetics.types.canary_run_config_input
 
-        out["RunConfig"] = capo_synthetics.types.canary_run_config_input.serialize_json(
-            value["run_config"]
+        out["RunConfig"] = (
+            capo_synthetics.types.canary_run_config_input._serialize_json(
+                value["run_config"]
+            )
         )
     if "success_retention_period_in_days" in value:
         out["SuccessRetentionPeriodInDays"] = value["success_retention_period_in_days"]
@@ -101,14 +103,14 @@ def serialize_json(value: CreateCanaryRequest) -> dict:
     if "vpc_config" in value:
         import capo_synthetics.types.vpc_config_input
 
-        out["VpcConfig"] = capo_synthetics.types.vpc_config_input.serialize_json(
+        out["VpcConfig"] = capo_synthetics.types.vpc_config_input._serialize_json(
             value["vpc_config"]
         )
     if "resources_to_replicate_tags" in value:
         import capo_synthetics.types.resource_list
 
         out["ResourcesToReplicateTags"] = (
-            capo_synthetics.types.resource_list.serialize_json(
+            capo_synthetics.types.resource_list._serialize_json(
                 value["resources_to_replicate_tags"]
             )
         )
@@ -116,33 +118,33 @@ def serialize_json(value: CreateCanaryRequest) -> dict:
         import capo_synthetics.types.provisioned_resource_cleanup_setting
 
         out["ProvisionedResourceCleanup"] = (
-            capo_synthetics.types.provisioned_resource_cleanup_setting.serialize_json(
+            capo_synthetics.types.provisioned_resource_cleanup_setting._serialize_json(
                 value["provisioned_resource_cleanup"]
             )
         )
     if "browser_configs" in value:
         import capo_synthetics.types.browser_configs
 
-        out["BrowserConfigs"] = capo_synthetics.types.browser_configs.serialize_json(
+        out["BrowserConfigs"] = capo_synthetics.types.browser_configs._serialize_json(
             value["browser_configs"]
         )
     if "add_replica_locations" in value:
         import capo_synthetics.types.add_replica_locations
 
         out["AddReplicaLocations"] = (
-            capo_synthetics.types.add_replica_locations.serialize_json(
+            capo_synthetics.types.add_replica_locations._serialize_json(
                 value["add_replica_locations"]
             )
         )
     if "tags" in value:
         import capo_synthetics.types.tag_map
 
-        out["Tags"] = capo_synthetics.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_synthetics.types.tag_map._serialize_json(value["tags"])
     if "artifact_config" in value:
         import capo_synthetics.types.artifact_config_input
 
         out["ArtifactConfig"] = (
-            capo_synthetics.types.artifact_config_input.serialize_json(
+            capo_synthetics.types.artifact_config_input._serialize_json(
                 value["artifact_config"]
             )
         )

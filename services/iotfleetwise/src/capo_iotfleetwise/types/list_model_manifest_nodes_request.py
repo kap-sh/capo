@@ -20,7 +20,7 @@ class ListModelManifestNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelManifestNodesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListModelManifestNodesRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "next_token" in value:

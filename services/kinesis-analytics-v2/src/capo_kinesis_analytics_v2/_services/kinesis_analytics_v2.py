@@ -258,7 +258,7 @@ class KinesisAnalyticsV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KinesisAnalyticsV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -340,7 +340,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationCloudWatchLoggingOption")
         )
         input_: capo_kinesis_analytics_v2.types.add_application_cloud_watch_logging_option_request.AddApplicationCloudWatchLoggingOptionRequest = {
@@ -399,7 +399,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationInput")
         )
         input_: capo_kinesis_analytics_v2.types.add_application_input_request.AddApplicationInputRequest = {
@@ -456,7 +456,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AddApplicationInputProcessingConfiguration"),
         )
@@ -513,7 +513,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationOutput")
         )
         input_: capo_kinesis_analytics_v2.types.add_application_output_request.AddApplicationOutputRequest = {
@@ -568,7 +568,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationReferenceDataSource")
         )
         input_: capo_kinesis_analytics_v2.types.add_application_reference_data_source_request.AddApplicationReferenceDataSourceRequest = {
@@ -629,7 +629,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationVpcConfiguration")
         )
         input_: capo_kinesis_analytics_v2.types.add_application_vpc_configuration_request.AddApplicationVpcConfigurationRequest = {
@@ -708,7 +708,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_kinesis_analytics_v2.types.create_application_request.CreateApplicationRequest = {
@@ -773,7 +773,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationPresignedUrl")
         )
         input_: capo_kinesis_analytics_v2.types.create_application_presigned_url_request.CreateApplicationPresignedUrlRequest = {
@@ -831,7 +831,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.create_application_snapshot_request.CreateApplicationSnapshotRequest = {
@@ -890,7 +890,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -947,7 +947,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_kinesis_analytics_v2.types.delete_application_request.DeleteApplicationRequest = {
@@ -1008,7 +1008,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteApplicationCloudWatchLoggingOption"),
         )
@@ -1067,7 +1067,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteApplicationInputProcessingConfiguration"),
         )
@@ -1123,7 +1123,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationOutput")
         )
         input_: capo_kinesis_analytics_v2.types.delete_application_output_request.DeleteApplicationOutputRequest = {
@@ -1178,7 +1178,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationReferenceDataSource")
         )
         input_: capo_kinesis_analytics_v2.types.delete_application_reference_data_source_request.DeleteApplicationReferenceDataSourceRequest = {
@@ -1234,7 +1234,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.delete_application_snapshot_request.DeleteApplicationSnapshotRequest = {
@@ -1295,7 +1295,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationVpcConfiguration")
         )
         input_: capo_kinesis_analytics_v2.types.delete_application_vpc_configuration_request.DeleteApplicationVpcConfigurationRequest = {
@@ -1351,7 +1351,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -1403,7 +1403,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplication")
         )
         input_: capo_kinesis_analytics_v2.types.describe_application_request.DescribeApplicationRequest = {
@@ -1450,7 +1450,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationOperation")
         )
         input_: capo_kinesis_analytics_v2.types.describe_application_operation_request.DescribeApplicationOperationRequest = {
@@ -1500,7 +1500,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.describe_application_snapshot_request.DescribeApplicationSnapshotRequest = {
@@ -1550,7 +1550,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationVersion")
         )
         input_: capo_kinesis_analytics_v2.types.describe_application_version_request.DescribeApplicationVersionRequest = {
@@ -1598,7 +1598,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.describe_snapshot_request.DescribeSnapshotRequest = {
@@ -1647,7 +1647,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotOperation")
         )
         input_: capo_kinesis_analytics_v2.types.describe_snapshot_operation_request.DescribeSnapshotOperationRequest = {
@@ -1714,7 +1714,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscoverInputSchema")
         )
         input_: capo_kinesis_analytics_v2.types.discover_input_schema_request.DiscoverInputSchemaRequest = {
@@ -1776,7 +1776,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.export_snapshot_request.ExportSnapshotRequest = {
@@ -1843,7 +1843,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportSnapshot")
         )
         input_: capo_kinesis_analytics_v2.types.import_snapshot_request.ImportSnapshotRequest = {
@@ -1910,7 +1910,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationOperations")
         )
         input_: capo_kinesis_analytics_v2.types.list_application_operations_request.ListApplicationOperationsRequest = {
@@ -2005,7 +2005,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_kinesis_analytics_v2.types.list_applications_request.ListApplicationsRequest = {}
@@ -2087,7 +2087,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationSnapshots")
         )
         input_: capo_kinesis_analytics_v2.types.list_application_snapshots_request.ListApplicationSnapshotsRequest = {
@@ -2174,7 +2174,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationVersions")
         )
         input_: capo_kinesis_analytics_v2.types.list_application_versions_request.ListApplicationVersionsRequest = {
@@ -2268,7 +2268,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSnapshotOperations")
         )
         input_: capo_kinesis_analytics_v2.types.list_snapshot_operations_request.ListSnapshotOperationsRequest = {
@@ -2380,7 +2380,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSnapshots")
         )
         input_: capo_kinesis_analytics_v2.types.list_snapshots_request.ListSnapshotsRequest = {}
@@ -2479,7 +2479,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kinesis_analytics_v2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2531,7 +2531,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackApplication")
         )
         input_: capo_kinesis_analytics_v2.types.rollback_application_request.RollbackApplicationRequest = {
@@ -2586,7 +2586,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_kinesis_analytics_v2.types.start_application_request.StartApplicationRequest = {
@@ -2642,7 +2642,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_kinesis_analytics_v2.types.stop_application_request.StopApplicationRequest = {
@@ -2695,7 +2695,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kinesis_analytics_v2.types.tag_resource_request.TagResourceRequest = {
@@ -2749,7 +2749,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kinesis_analytics_v2.types.untag_resource_request.UntagResourceRequest = {
@@ -2831,7 +2831,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_kinesis_analytics_v2.types.update_application_request.UpdateApplicationRequest = {
@@ -2900,7 +2900,7 @@ class KinesisAnalyticsV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApplicationMaintenanceConfiguration"),
         )

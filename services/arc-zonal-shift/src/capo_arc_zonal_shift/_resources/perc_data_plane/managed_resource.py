@@ -73,7 +73,7 @@ class ManagedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedResource")
         )
         input_: capo_arc_zonal_shift.types.get_managed_resource_request.GetManagedResourceRequest = {
@@ -125,7 +125,7 @@ class ManagedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedResources")
         )
         input_: capo_arc_zonal_shift.types.list_managed_resources_request.ListManagedResourcesRequest = {}
@@ -179,7 +179,7 @@ class ManagedResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateZonalAutoshiftConfiguration")
         )
         input_: capo_arc_zonal_shift.types.update_zonal_autoshift_configuration_request.UpdateZonalAutoshiftConfigurationRequest = {
@@ -235,7 +235,7 @@ class AsyncManagedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetManagedResource")
         )
         input_: capo_arc_zonal_shift.types.get_managed_resource_request.GetManagedResourceRequest = {
@@ -288,7 +288,7 @@ class AsyncManagedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedResources")
         )
         input_: capo_arc_zonal_shift.types.list_managed_resources_request.ListManagedResourcesRequest = {}
@@ -343,7 +343,7 @@ class AsyncManagedResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateZonalAutoshiftConfiguration")
         )
         input_: capo_arc_zonal_shift.types.update_zonal_autoshift_configuration_request.UpdateZonalAutoshiftConfigurationRequest = {

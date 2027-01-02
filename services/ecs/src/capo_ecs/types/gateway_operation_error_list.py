@@ -11,7 +11,7 @@ GatewayOperationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GatewayOperationErrorList:
+def _deserialize_aws_json_1_1(data: list) -> GatewayOperationErrorList:
     import capo_ecs.types.gateway_operation_error
 
     out: GatewayOperationErrorList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> GatewayOperationErrorList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.gateway_operation_error.deserialize_aws_json_1_1(item)
+            capo_ecs.types.gateway_operation_error._deserialize_aws_json_1_1(item)
         )
     return out

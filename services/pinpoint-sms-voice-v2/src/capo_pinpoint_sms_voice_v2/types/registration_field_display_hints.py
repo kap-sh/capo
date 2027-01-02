@@ -30,7 +30,7 @@ class RegistrationFieldDisplayHints(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDisplayHints:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDisplayHints:
     out: RegistrationFieldDisplayHints = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDisplayHints:
         import capo_pinpoint_sms_voice_v2.types.select_option_descriptions_list
 
         out["select_option_descriptions"] = (
-            capo_pinpoint_sms_voice_v2.types.select_option_descriptions_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_option_descriptions_list._deserialize_aws_json_1_0(
                 data["SelectOptionDescriptions"]
             )
         )

@@ -21,13 +21,13 @@ class AudioChannelMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioChannelMapping) -> dict:
+def _serialize_json(value: AudioChannelMapping) -> dict:
     out: dict = {}
     if "input_channel_levels" in value:
         import capo_medialive.types.__list_of_input_channel_level
 
         out["inputChannelLevels"] = (
-            capo_medialive.types.__list_of_input_channel_level.serialize_json(
+            capo_medialive.types.__list_of_input_channel_level._serialize_json(
                 value["input_channel_levels"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: AudioChannelMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioChannelMapping:
+def _deserialize_json(data: dict) -> AudioChannelMapping:
     out: AudioChannelMapping = {}  # type: ignore[typeddict-item]
     if data.get("inputChannelLevels") is not None:
         import capo_medialive.types.__list_of_input_channel_level
 
         out["input_channel_levels"] = (
-            capo_medialive.types.__list_of_input_channel_level.deserialize_json(
+            capo_medialive.types.__list_of_input_channel_level._deserialize_json(
                 data["inputChannelLevels"]
             )
         )

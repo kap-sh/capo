@@ -11,17 +11,17 @@ S3SSEAlgorithm: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: S3SSEAlgorithm) -> str:
+def _to_xml_text(value: S3SSEAlgorithm) -> str:
     return value
 
 
-def from_xml_text(text: str) -> S3SSEAlgorithm:
+def _from_xml_text(text: str) -> S3SSEAlgorithm:
     return cast(S3SSEAlgorithm, text)
 
 
-def serialize_xml(value: S3SSEAlgorithm, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: S3SSEAlgorithm, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> S3SSEAlgorithm:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3SSEAlgorithm:
+    return _from_xml_text(el.text or "")

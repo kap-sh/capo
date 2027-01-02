@@ -24,7 +24,7 @@ class MedicalScribePostStreamActionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribePostStreamActionSettingsResponse:
+def _deserialize_json(data: dict) -> MedicalScribePostStreamActionSettingsResponse:
     out: MedicalScribePostStreamActionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("outputS3Uri") is not None:
         out["output_s3_uri"] = data["outputS3Uri"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> MedicalScribePostStreamActionSettingsRespons
         import capo_connecthealth.types.clinical_note_generation_settings_response
 
         out["clinical_note_generation_settings"] = (
-            capo_connecthealth.types.clinical_note_generation_settings_response.deserialize_json(
+            capo_connecthealth.types.clinical_note_generation_settings_response._deserialize_json(
                 data["clinicalNoteGenerationSettings"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> MedicalScribePostStreamActionSettingsRespons
         import capo_connecthealth.types.medical_code_generation_settings_response
 
         out["medical_code_generation_settings"] = (
-            capo_connecthealth.types.medical_code_generation_settings_response.deserialize_json(
+            capo_connecthealth.types.medical_code_generation_settings_response._deserialize_json(
                 data["medicalCodeGenerationSettings"]
             )
         )

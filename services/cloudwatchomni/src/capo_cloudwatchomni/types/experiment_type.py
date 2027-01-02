@@ -7,9 +7,9 @@ ExperimentType: TypeAlias = Literal["DATASET",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentType) -> str:
+def _serialize_cbor(value: ExperimentType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ExperimentType:
+def _deserialize_cbor(data: str) -> ExperimentType:
     return cast(ExperimentType, data)

@@ -19,13 +19,13 @@ class ListProfileObjectTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfileObjectTypesResponse:
+def _deserialize_json(data: dict) -> ListProfileObjectTypesResponse:
     out: ListProfileObjectTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.profile_object_type_list
 
         out["items"] = (
-            capo_customer_profiles.types.profile_object_type_list.deserialize_json(
+            capo_customer_profiles.types.profile_object_type_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListProfileObjectTypesResponse:
     return out
 
 
-def redact_sensitive(value: ListProfileObjectTypesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListProfileObjectTypesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         out["items"] = "*** Sensitive Data Redacted ***"

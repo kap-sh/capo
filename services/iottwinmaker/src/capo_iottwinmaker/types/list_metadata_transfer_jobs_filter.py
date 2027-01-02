@@ -30,7 +30,7 @@ ListMetadataTransferJobsFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetadataTransferJobsFilter) -> dict:
+def _serialize_json(value: ListMetadataTransferJobsFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListMetadataTransferJobsFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"

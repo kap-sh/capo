@@ -11,9 +11,9 @@ LaunchTemplateInstanceMetadataOptionsState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> LaunchTemplateInstanceMetadataOptionsState:
+def _from_ec2_query_text(text: str) -> LaunchTemplateInstanceMetadataOptionsState:
     return cast(LaunchTemplateInstanceMetadataOptionsState, text)
 
 
-def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptionsState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMetadataOptionsState:
+    return _from_ec2_query_text(el.text or "")

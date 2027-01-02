@@ -19,7 +19,7 @@ class ChannelFlowCallbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelFlowCallbackResponse:
+def _deserialize_json(data: dict) -> ChannelFlowCallbackResponse:
     out: ChannelFlowCallbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]

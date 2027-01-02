@@ -9,9 +9,9 @@ ManagedDraining: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedDraining) -> str:
+def _serialize_aws_json_1_1(value: ManagedDraining) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ManagedDraining:
+def _deserialize_aws_json_1_1(data: str) -> ManagedDraining:
     return cast(ManagedDraining, data)

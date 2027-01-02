@@ -55,7 +55,7 @@ class Resolver(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resolver:
+def _deserialize_json(data: dict) -> Resolver:
     out: Resolver = {}  # type: ignore[typeddict-item]
     if data.get("typeName") is not None:
         out["type_name"] = data["typeName"]
@@ -72,23 +72,23 @@ def deserialize_json(data: dict) -> Resolver:
     if data.get("kind") is not None:
         import capo_appsync.types.resolver_kind
 
-        out["kind"] = capo_appsync.types.resolver_kind.deserialize_json(data["kind"])
+        out["kind"] = capo_appsync.types.resolver_kind._deserialize_json(data["kind"])
     if data.get("pipelineConfig") is not None:
         import capo_appsync.types.pipeline_config
 
-        out["pipeline_config"] = capo_appsync.types.pipeline_config.deserialize_json(
+        out["pipeline_config"] = capo_appsync.types.pipeline_config._deserialize_json(
             data["pipelineConfig"]
         )
     if data.get("syncConfig") is not None:
         import capo_appsync.types.sync_config
 
-        out["sync_config"] = capo_appsync.types.sync_config.deserialize_json(
+        out["sync_config"] = capo_appsync.types.sync_config._deserialize_json(
             data["syncConfig"]
         )
     if data.get("cachingConfig") is not None:
         import capo_appsync.types.caching_config
 
-        out["caching_config"] = capo_appsync.types.caching_config.deserialize_json(
+        out["caching_config"] = capo_appsync.types.caching_config._deserialize_json(
             data["cachingConfig"]
         )
     if data.get("maxBatchSize") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> Resolver:
     if data.get("runtime") is not None:
         import capo_appsync.types.app_sync_runtime
 
-        out["runtime"] = capo_appsync.types.app_sync_runtime.deserialize_json(
+        out["runtime"] = capo_appsync.types.app_sync_runtime._deserialize_json(
             data["runtime"]
         )
     if data.get("code") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> Resolver:
         import capo_appsync.types.resolver_level_metrics_config
 
         out["metrics_config"] = (
-            capo_appsync.types.resolver_level_metrics_config.deserialize_json(
+            capo_appsync.types.resolver_level_metrics_config._deserialize_json(
                 data["metricsConfig"]
             )
         )

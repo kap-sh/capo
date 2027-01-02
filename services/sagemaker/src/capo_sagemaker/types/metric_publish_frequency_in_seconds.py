@@ -14,9 +14,9 @@ MetricPublishFrequencyInSeconds: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricPublishFrequencyInSeconds) -> int:
+def _serialize_aws_json_1_1(value: MetricPublishFrequencyInSeconds) -> int:
     return value
 
 
-def deserialize_aws_json_1_1(data: int) -> MetricPublishFrequencyInSeconds:
+def _deserialize_aws_json_1_1(data: int) -> MetricPublishFrequencyInSeconds:
     return cast(MetricPublishFrequencyInSeconds, data)

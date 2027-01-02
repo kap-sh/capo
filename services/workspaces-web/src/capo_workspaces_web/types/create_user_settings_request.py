@@ -65,7 +65,7 @@ class CreateUserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserSettingsRequest) -> dict:
+def _serialize_json(value: CreateUserSettingsRequest) -> dict:
     out: dict = {}
     out["copyAllowed"] = value["copy_allowed"]
     out["pasteAllowed"] = value["paste_allowed"]
@@ -75,7 +75,7 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "disconnect_timeout_in_minutes" in value:
         out["disconnectTimeoutInMinutes"] = value["disconnect_timeout_in_minutes"]
     if "idle_disconnect_timeout_in_minutes" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.cookie_synchronization_configuration
 
         out["cookieSynchronizationConfiguration"] = (
-            capo_workspaces_web.types.cookie_synchronization_configuration.serialize_json(
+            capo_workspaces_web.types.cookie_synchronization_configuration._serialize_json(
                 value["cookie_synchronization_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
+            capo_workspaces_web.types.encryption_context_map._serialize_json(
                 value["additional_encryption_context"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.toolbar_configuration
 
         out["toolbarConfiguration"] = (
-            capo_workspaces_web.types.toolbar_configuration.serialize_json(
+            capo_workspaces_web.types.toolbar_configuration._serialize_json(
                 value["toolbar_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
         import capo_workspaces_web.types.branding_configuration_create_input
 
         out["brandingConfigurationInput"] = (
-            capo_workspaces_web.types.branding_configuration_create_input.serialize_json(
+            capo_workspaces_web.types.branding_configuration_create_input._serialize_json(
                 value["branding_configuration_input"]
             )
         )
@@ -125,19 +125,21 @@ def serialize_json(value: CreateUserSettingsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateUserSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     if "cookie_synchronization_configuration" in value:
         out["cookie_synchronization_configuration"] = "*** Sensitive Data Redacted ***"
     if "branding_configuration_input" in value:
         import capo_workspaces_web.types.branding_configuration_create_input
 
         out["branding_configuration_input"] = (
-            capo_workspaces_web.types.branding_configuration_create_input.redact_sensitive(
+            capo_workspaces_web.types.branding_configuration_create_input._redact_sensitive(
                 value["branding_configuration_input"]
             )
         )

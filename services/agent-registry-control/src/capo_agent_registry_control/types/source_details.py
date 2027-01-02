@@ -46,7 +46,7 @@ SourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceDetails) -> dict:
+def _serialize_json(value: SourceDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: SourceDetails) -> dict:
         import capo_agent_registry_control.types.agent_core_runtime_source_details
 
         return {
-            "agentcoreRuntime": capo_agent_registry_control.types.agent_core_runtime_source_details.serialize_json(
+            "agentcoreRuntime": capo_agent_registry_control.types.agent_core_runtime_source_details._serialize_json(
                 value["agentcoreRuntime"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: SourceDetails) -> dict:
         import capo_agent_registry_control.types.agent_core_gateway_source_details
 
         return {
-            "agentcoreGateway": capo_agent_registry_control.types.agent_core_gateway_source_details.serialize_json(
+            "agentcoreGateway": capo_agent_registry_control.types.agent_core_gateway_source_details._serialize_json(
                 value["agentcoreGateway"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: SourceDetails) -> dict:
         import capo_agent_registry_control.types.quick_agent_source_details
 
         return {
-            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details.serialize_json(
+            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details._serialize_json(
                 value["quickAgent"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: SourceDetails) -> dict:
         import capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details
 
         return {
-            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details.serialize_json(
+            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details._serialize_json(
                 value["devopsAgentAgentSpace"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: SourceDetails) -> dict:
         import capo_agent_registry_control.types.eks_deployment_source_details
 
         return {
-            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details.serialize_json(
+            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details._serialize_json(
                 value["eksDeployment"]
             )
         }
@@ -95,12 +95,12 @@ def serialize_json(value: SourceDetails) -> dict:
         raise SerializationError("SourceDetails: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceDetails:
+def _deserialize_json(data: dict) -> SourceDetails:
     if data.get("agentcoreRuntime") is not None:
         import capo_agent_registry_control.types.agent_core_runtime_source_details
 
         return {
-            "agentcoreRuntime": capo_agent_registry_control.types.agent_core_runtime_source_details.deserialize_json(
+            "agentcoreRuntime": capo_agent_registry_control.types.agent_core_runtime_source_details._deserialize_json(
                 data["agentcoreRuntime"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_agent_registry_control.types.agent_core_gateway_source_details
 
         return {
-            "agentcoreGateway": capo_agent_registry_control.types.agent_core_gateway_source_details.deserialize_json(
+            "agentcoreGateway": capo_agent_registry_control.types.agent_core_gateway_source_details._deserialize_json(
                 data["agentcoreGateway"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_agent_registry_control.types.quick_agent_source_details
 
         return {
-            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details.deserialize_json(
+            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details._deserialize_json(
                 data["quickAgent"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details
 
         return {
-            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details.deserialize_json(
+            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details._deserialize_json(
                 data["devopsAgentAgentSpace"]
             )
         }
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> SourceDetails:
         import capo_agent_registry_control.types.eks_deployment_source_details
 
         return {
-            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details.deserialize_json(
+            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details._deserialize_json(
                 data["eksDeployment"]
             )
         }

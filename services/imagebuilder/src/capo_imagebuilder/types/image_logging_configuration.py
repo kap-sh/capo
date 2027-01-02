@@ -14,14 +14,14 @@ class ImageLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageLoggingConfiguration) -> dict:
+def _serialize_json(value: ImageLoggingConfiguration) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ImageLoggingConfiguration:
+def _deserialize_json(data: dict) -> ImageLoggingConfiguration:
     out: ImageLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]

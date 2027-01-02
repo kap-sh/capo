@@ -24,7 +24,7 @@ class CaptionFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionFormat) -> dict:
+def _serialize_json(value: CaptionFormat) -> dict:
     out: dict = {}
     if "format" in value:
         out["Format"] = value["format"]
@@ -33,13 +33,13 @@ def serialize_json(value: CaptionFormat) -> dict:
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionFormat:
+def _deserialize_json(data: dict) -> CaptionFormat:
     out: CaptionFormat = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CaptionFormat:
     if data.get("Encryption") is not None:
         import capo_elastic_transcoder.types.encryption
 
-        out["encryption"] = capo_elastic_transcoder.types.encryption.deserialize_json(
+        out["encryption"] = capo_elastic_transcoder.types.encryption._deserialize_json(
             data["Encryption"]
         )
     return out

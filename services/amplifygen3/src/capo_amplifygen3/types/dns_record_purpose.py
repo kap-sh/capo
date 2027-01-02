@@ -11,5 +11,5 @@ DnsRecordPurpose: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DnsRecordPurpose:
+def _deserialize_json(data: str) -> DnsRecordPurpose:
     return cast(DnsRecordPurpose, data)

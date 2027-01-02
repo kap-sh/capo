@@ -14,19 +14,19 @@ class GetVoiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceOutput:
+def _deserialize_json(data: dict) -> GetVoiceOutput:
     out: GetVoiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Voice") is not None:
         import capo_polly.types.voice
 
-        out["voice"] = capo_polly.types.voice.deserialize_json(data["Voice"])
+        out["voice"] = capo_polly.types.voice._deserialize_json(data["Voice"])
     return out
 
 
-def redact_sensitive(value: GetVoiceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetVoiceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice" in value:
         import capo_polly.types.voice
 
-        out["voice"] = capo_polly.types.voice.redact_sensitive(value["voice"])
+        out["voice"] = capo_polly.types.voice._redact_sensitive(value["voice"])
     return out

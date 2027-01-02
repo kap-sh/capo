@@ -11,7 +11,7 @@ CollaborationConfiguredAudienceModelAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> CollaborationConfiguredAudienceModelAssociationSummaryList:
     import capo_cleanrooms.types.collaboration_configured_audience_model_association_summary
@@ -21,7 +21,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.collaboration_configured_audience_model_association_summary.deserialize_json(
+            capo_cleanrooms.types.collaboration_configured_audience_model_association_summary._deserialize_json(
                 item
             )
         )

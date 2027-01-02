@@ -16,13 +16,13 @@ class VpnTunnelLogOptionsSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VpnTunnelLogOptionsSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "cloud_watch_log_options" in value:
         import capo_ec2.types.cloud_watch_log_options_specification
 
-        capo_ec2.types.cloud_watch_log_options_specification.serialize_ec2_query(
+        capo_ec2.types.cloud_watch_log_options_specification._serialize_ec2_query(
             value["cloud_watch_log_options"], pairs, f"{key_prefix}CloudWatchLogOptions"
         )

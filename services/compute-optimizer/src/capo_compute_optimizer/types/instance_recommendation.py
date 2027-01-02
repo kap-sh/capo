@@ -96,7 +96,7 @@ class InstanceRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
     out: InstanceRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]
@@ -109,14 +109,14 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.finding
 
-        out["finding"] = capo_compute_optimizer.types.finding.deserialize_aws_json_1_0(
+        out["finding"] = capo_compute_optimizer.types.finding._deserialize_aws_json_1_0(
             data["finding"]
         )
     if data.get("findingReasonCodes") is not None:
         import capo_compute_optimizer.types.instance_recommendation_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.instance_recommendation_finding_reason_codes.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_recommendation_finding_reason_codes._deserialize_aws_json_1_0(
                 data["findingReasonCodes"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.recommendation_options
 
         out["recommendation_options"] = (
-            capo_compute_optimizer.types.recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_options._deserialize_aws_json_1_0(
                 data["recommendationOptions"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.recommendation_sources
 
         out["recommendation_sources"] = (
-            capo_compute_optimizer.types.recommendation_sources.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_sources._deserialize_aws_json_1_0(
                 data["recommendationSources"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_aws_json_1_0(
                 data["currentPerformanceRisk"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.effective_recommendation_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.effective_recommendation_preferences._deserialize_aws_json_1_0(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_aws_json_1_0(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -184,21 +184,21 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.instance_state
 
         out["instance_state"] = (
-            capo_compute_optimizer.types.instance_state.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_state._deserialize_aws_json_1_0(
                 data["instanceState"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     if data.get("externalMetricStatus") is not None:
         import capo_compute_optimizer.types.external_metric_status
 
         out["external_metric_status"] = (
-            capo_compute_optimizer.types.external_metric_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metric_status._deserialize_aws_json_1_0(
                 data["externalMetricStatus"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.gpu_info
 
         out["current_instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.gpu_info._deserialize_aws_json_1_0(
                 data["currentInstanceGpuInfo"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.instance_idle
 
         out["idle"] = (
-            capo_compute_optimizer.types.instance_idle.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_idle._deserialize_aws_json_1_0(
                 data["idle"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_0(data: dict) -> InstanceRecommendation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InstanceRecommendation:
+def _deserialize_cbor(data: dict) -> InstanceRecommendation:
     out: InstanceRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]
@@ -235,14 +235,14 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.finding
 
-        out["finding"] = capo_compute_optimizer.types.finding.deserialize_cbor(
+        out["finding"] = capo_compute_optimizer.types.finding._deserialize_cbor(
             data["finding"]
         )
     if data.get("findingReasonCodes") is not None:
         import capo_compute_optimizer.types.instance_recommendation_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.instance_recommendation_finding_reason_codes.deserialize_cbor(
+            capo_compute_optimizer.types.instance_recommendation_finding_reason_codes._deserialize_cbor(
                 data["findingReasonCodes"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.recommendation_options
 
         out["recommendation_options"] = (
-            capo_compute_optimizer.types.recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_options._deserialize_cbor(
                 data["recommendationOptions"]
             )
         )
@@ -270,7 +270,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.recommendation_sources
 
         out["recommendation_sources"] = (
-            capo_compute_optimizer.types.recommendation_sources.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_sources._deserialize_cbor(
                 data["recommendationSources"]
             )
         )
@@ -278,7 +278,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -286,7 +286,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_cbor(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_cbor(
                 data["currentPerformanceRisk"]
             )
         )
@@ -294,7 +294,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.effective_recommendation_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.effective_recommendation_preferences._deserialize_cbor(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -302,7 +302,7 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_cbor(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -310,19 +310,19 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.instance_state
 
         out["instance_state"] = (
-            capo_compute_optimizer.types.instance_state.deserialize_cbor(
+            capo_compute_optimizer.types.instance_state._deserialize_cbor(
                 data["instanceState"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     if data.get("externalMetricStatus") is not None:
         import capo_compute_optimizer.types.external_metric_status
 
         out["external_metric_status"] = (
-            capo_compute_optimizer.types.external_metric_status.deserialize_cbor(
+            capo_compute_optimizer.types.external_metric_status._deserialize_cbor(
                 data["externalMetricStatus"]
             )
         )
@@ -330,14 +330,14 @@ def deserialize_cbor(data: dict) -> InstanceRecommendation:
         import capo_compute_optimizer.types.gpu_info
 
         out["current_instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_cbor(
+            capo_compute_optimizer.types.gpu_info._deserialize_cbor(
                 data["currentInstanceGpuInfo"]
             )
         )
     if data.get("idle") is not None:
         import capo_compute_optimizer.types.instance_idle
 
-        out["idle"] = capo_compute_optimizer.types.instance_idle.deserialize_cbor(
+        out["idle"] = capo_compute_optimizer.types.instance_idle._deserialize_cbor(
             data["idle"]
         )
     return out

@@ -21,11 +21,11 @@ class ListSharesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSharesRequest) -> dict:
+def _serialize_json(value: ListSharesRequest) -> dict:
     out: dict = {}
     out["resourceOwner"] = value["resource_owner"]
     if "filter" in value:
         import capo_omics.types.filter
 
-        out["filter"] = capo_omics.types.filter.serialize_json(value["filter"])
+        out["filter"] = capo_omics.types.filter._serialize_json(value["filter"])
     return out

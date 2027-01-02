@@ -60,7 +60,7 @@ class GetPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPackageVersionResponse:
+def _deserialize_json(data: dict) -> GetPackageVersionResponse:
     out: GetPackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageVersionArn") is not None:
         out["package_version_arn"] = data["packageVersionArn"]
@@ -73,19 +73,19 @@ def deserialize_json(data: dict) -> GetPackageVersionResponse:
     if data.get("attributes") is not None:
         import capo_iot.types.resource_attributes
 
-        out["attributes"] = capo_iot.types.resource_attributes.deserialize_json(
+        out["attributes"] = capo_iot.types.resource_attributes._deserialize_json(
             data["attributes"]
         )
     if data.get("artifact") is not None:
         import capo_iot.types.package_version_artifact
 
-        out["artifact"] = capo_iot.types.package_version_artifact.deserialize_json(
+        out["artifact"] = capo_iot.types.package_version_artifact._deserialize_json(
             data["artifact"]
         )
     if data.get("status") is not None:
         import capo_iot.types.package_version_status
 
-        out["status"] = capo_iot.types.package_version_status.deserialize_json(
+        out["status"] = capo_iot.types.package_version_status._deserialize_json(
             data["status"]
         )
     if data.get("errorReason") is not None:
@@ -93,24 +93,24 @@ def deserialize_json(data: dict) -> GetPackageVersionResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.last_modified_date
 
-        out["last_modified_date"] = capo_iot.types.last_modified_date.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.last_modified_date._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("sbom") is not None:
         import capo_iot.types.sbom
 
-        out["sbom"] = capo_iot.types.sbom.deserialize_json(data["sbom"])
+        out["sbom"] = capo_iot.types.sbom._deserialize_json(data["sbom"])
     if data.get("sbomValidationStatus") is not None:
         import capo_iot.types.sbom_validation_status
 
         out["sbom_validation_status"] = (
-            capo_iot.types.sbom_validation_status.deserialize_json(
+            capo_iot.types.sbom_validation_status._deserialize_json(
                 data["sbomValidationStatus"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> GetPackageVersionResponse:
     return out
 
 
-def redact_sensitive(value: GetPackageVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPackageVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

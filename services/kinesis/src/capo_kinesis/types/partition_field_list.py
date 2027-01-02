@@ -11,21 +11,21 @@ PartitionFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionFieldList) -> list:
+def _serialize_aws_json_1_1(value: PartitionFieldList) -> list:
     import capo_kinesis.types.partition_field
 
     out: list = []
     for item in value:
-        out.append(capo_kinesis.types.partition_field.serialize_aws_json_1_1(item))
+        out.append(capo_kinesis.types.partition_field._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PartitionFieldList:
+def _deserialize_aws_json_1_1(data: list) -> PartitionFieldList:
     import capo_kinesis.types.partition_field
 
     out: PartitionFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kinesis.types.partition_field.deserialize_aws_json_1_1(item))
+        out.append(capo_kinesis.types.partition_field._deserialize_aws_json_1_1(item))
     return out

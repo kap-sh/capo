@@ -9,9 +9,9 @@ EventNotificationTopicStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventNotificationTopicStatus) -> str:
+def _serialize_json(value: EventNotificationTopicStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventNotificationTopicStatus:
+def _deserialize_json(data: str) -> EventNotificationTopicStatus:
     return cast(EventNotificationTopicStatus, data)

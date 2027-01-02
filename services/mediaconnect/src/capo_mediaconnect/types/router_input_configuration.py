@@ -52,7 +52,7 @@ RouterInputConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputConfiguration) -> dict:
+def _serialize_json(value: RouterInputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterInputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.destination_endpoint_router_input_configuration
 
         return {
-            "destinationEndpoint": capo_mediaconnect.types.destination_endpoint_router_input_configuration.serialize_json(
+            "destinationEndpoint": capo_mediaconnect.types.destination_endpoint_router_input_configuration._serialize_json(
                 value["DestinationEndpoint"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.standard_router_input_configuration
 
         return {
-            "standard": capo_mediaconnect.types.standard_router_input_configuration.serialize_json(
+            "standard": capo_mediaconnect.types.standard_router_input_configuration._serialize_json(
                 value["Standard"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.media_live_channel_router_input_configuration
 
         return {
-            "mediaLiveChannel": capo_mediaconnect.types.media_live_channel_router_input_configuration.serialize_json(
+            "mediaLiveChannel": capo_mediaconnect.types.media_live_channel_router_input_configuration._serialize_json(
                 value["MediaLiveChannel"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.failover_router_input_configuration
 
         return {
-            "failover": capo_mediaconnect.types.failover_router_input_configuration.serialize_json(
+            "failover": capo_mediaconnect.types.failover_router_input_configuration._serialize_json(
                 value["Failover"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.media_connect_flow_router_input_configuration
 
         return {
-            "mediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_input_configuration.serialize_json(
+            "mediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_input_configuration._serialize_json(
                 value["MediaConnectFlow"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.merge_router_input_configuration
 
         return {
-            "merge": capo_mediaconnect.types.merge_router_input_configuration.serialize_json(
+            "merge": capo_mediaconnect.types.merge_router_input_configuration._serialize_json(
                 value["Merge"]
             )
         }
@@ -109,12 +109,12 @@ def serialize_json(value: RouterInputConfiguration) -> dict:
         raise SerializationError("RouterInputConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RouterInputConfiguration:
+def _deserialize_json(data: dict) -> RouterInputConfiguration:
     if data.get("destinationEndpoint") is not None:
         import capo_mediaconnect.types.destination_endpoint_router_input_configuration
 
         return {
-            "DestinationEndpoint": capo_mediaconnect.types.destination_endpoint_router_input_configuration.deserialize_json(
+            "DestinationEndpoint": capo_mediaconnect.types.destination_endpoint_router_input_configuration._deserialize_json(
                 data["destinationEndpoint"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> RouterInputConfiguration:
         import capo_mediaconnect.types.standard_router_input_configuration
 
         return {
-            "Standard": capo_mediaconnect.types.standard_router_input_configuration.deserialize_json(
+            "Standard": capo_mediaconnect.types.standard_router_input_configuration._deserialize_json(
                 data["standard"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> RouterInputConfiguration:
         import capo_mediaconnect.types.media_live_channel_router_input_configuration
 
         return {
-            "MediaLiveChannel": capo_mediaconnect.types.media_live_channel_router_input_configuration.deserialize_json(
+            "MediaLiveChannel": capo_mediaconnect.types.media_live_channel_router_input_configuration._deserialize_json(
                 data["mediaLiveChannel"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> RouterInputConfiguration:
         import capo_mediaconnect.types.failover_router_input_configuration
 
         return {
-            "Failover": capo_mediaconnect.types.failover_router_input_configuration.deserialize_json(
+            "Failover": capo_mediaconnect.types.failover_router_input_configuration._deserialize_json(
                 data["failover"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> RouterInputConfiguration:
         import capo_mediaconnect.types.media_connect_flow_router_input_configuration
 
         return {
-            "MediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_input_configuration.deserialize_json(
+            "MediaConnectFlow": capo_mediaconnect.types.media_connect_flow_router_input_configuration._deserialize_json(
                 data["mediaConnectFlow"]
             )
         }
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> RouterInputConfiguration:
         import capo_mediaconnect.types.merge_router_input_configuration
 
         return {
-            "Merge": capo_mediaconnect.types.merge_router_input_configuration.deserialize_json(
+            "Merge": capo_mediaconnect.types.merge_router_input_configuration._deserialize_json(
                 data["merge"]
             )
         }

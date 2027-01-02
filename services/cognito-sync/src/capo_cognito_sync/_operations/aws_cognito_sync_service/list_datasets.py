@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException.from_json(
+            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.list_datasets_response.ListDatasetsResponse:
     out: capo_cognito_sync.types.list_datasets_response.ListDatasetsResponse = (
-        capo_cognito_sync.types.list_datasets_response.deserialize_json(
+        capo_cognito_sync.types.list_datasets_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.list_datasets_response.ListDatasetsResponse:
     out: capo_cognito_sync.types.list_datasets_response.ListDatasetsResponse = (
-        capo_cognito_sync.types.list_datasets_response.deserialize_json(
+        capo_cognito_sync.types.list_datasets_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

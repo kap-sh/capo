@@ -32,7 +32,7 @@ class ServerlessV2PlatformVersionInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessV2PlatformVersionInfo:
+def _deserialize_query(el: Element) -> ServerlessV2PlatformVersionInfo:
     out: ServerlessV2PlatformVersionInfo = {}  # type: ignore[typeddict-item]
     child_serverless_v2_platform_version = el.find("ServerlessV2PlatformVersion")
     if child_serverless_v2_platform_version is not None:
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> ServerlessV2PlatformVersionInfo:
         import capo_docdb.types.serverless_v2_features_support
 
         out["serverless_v2_features_support"] = (
-            capo_docdb.types.serverless_v2_features_support.deserialize_query(
+            capo_docdb.types.serverless_v2_features_support._deserialize_query(
                 child_serverless_v2_features_support
             )
         )

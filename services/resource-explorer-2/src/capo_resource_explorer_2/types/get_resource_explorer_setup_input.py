@@ -13,7 +13,7 @@ class GetResourceExplorerSetupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceExplorerSetupInput) -> dict:
+def _serialize_json(value: GetResourceExplorerSetupInput) -> dict:
     out: dict = {}
     out["TaskId"] = value["task_id"]
     if "max_results" in value:

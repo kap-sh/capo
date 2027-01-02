@@ -21,12 +21,12 @@ class CreateMonitoringSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateMonitoringSubscriptionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.monitoring_subscription
 
-    capo_cloudfront.types.monitoring_subscription.serialize_xml(
+    capo_cloudfront.types.monitoring_subscription._serialize_xml(
         value["monitoring_subscription"], el, "MonitoringSubscription"
     )

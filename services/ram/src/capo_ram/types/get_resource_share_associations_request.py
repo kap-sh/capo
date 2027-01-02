@@ -36,12 +36,12 @@ class GetResourceShareAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceShareAssociationsRequest) -> dict:
+def _serialize_json(value: GetResourceShareAssociationsRequest) -> dict:
     out: dict = {}
     import capo_ram.types.resource_share_association_type
 
     out["associationType"] = (
-        capo_ram.types.resource_share_association_type.serialize_json(
+        capo_ram.types.resource_share_association_type._serialize_json(
             value["association_type"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_json(value: GetResourceShareAssociationsRequest) -> dict:
         import capo_ram.types.resource_share_arn_list
 
         out["resourceShareArns"] = (
-            capo_ram.types.resource_share_arn_list.serialize_json(
+            capo_ram.types.resource_share_arn_list._serialize_json(
                 value["resource_share_arns"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: GetResourceShareAssociationsRequest) -> dict:
         import capo_ram.types.resource_share_association_status
 
         out["associationStatus"] = (
-            capo_ram.types.resource_share_association_status.serialize_json(
+            capo_ram.types.resource_share_association_status._serialize_json(
                 value["association_status"]
             )
         )

@@ -22,7 +22,7 @@ class AcceleratorTotalMemoryMiBRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AcceleratorTotalMemoryMiBRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Max", str(value["max"])))
 
 
-def deserialize_query(el: Element) -> AcceleratorTotalMemoryMiBRequest:
+def _deserialize_query(el: Element) -> AcceleratorTotalMemoryMiBRequest:
     out: AcceleratorTotalMemoryMiBRequest = {}  # type: ignore[typeddict-item]
     child_min = el.find("Min")
     if child_min is not None:

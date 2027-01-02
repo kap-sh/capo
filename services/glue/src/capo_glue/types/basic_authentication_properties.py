@@ -16,18 +16,18 @@ class BasicAuthenticationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BasicAuthenticationProperties) -> dict:
+def _serialize_aws_json_1_1(value: BasicAuthenticationProperties) -> dict:
     out: dict = {}
     if "username" in value:
         import capo_glue.types.connector_property
 
-        out["Username"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["Username"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["username"]
         )
     if "password" in value:
         import capo_glue.types.connector_property
 
-        out["Password"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["Password"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["password"]
         )
     return out

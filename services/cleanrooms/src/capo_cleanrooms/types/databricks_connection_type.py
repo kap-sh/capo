@@ -21,7 +21,7 @@ DatabricksConnectionType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabricksConnectionType) -> dict:
+def _serialize_json(value: DatabricksConnectionType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DatabricksConnectionType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: DatabricksConnectionType) -> dict:
         import capo_cleanrooms.types.databricks_delta_sharing_connection
 
         return {
-            "deltaSharing": capo_cleanrooms.types.databricks_delta_sharing_connection.serialize_json(
+            "deltaSharing": capo_cleanrooms.types.databricks_delta_sharing_connection._serialize_json(
                 value["deltaSharing"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: DatabricksConnectionType) -> dict:
         raise SerializationError("DatabricksConnectionType: no variant present")
 
 
-def deserialize_json(data: dict) -> DatabricksConnectionType:
+def _deserialize_json(data: dict) -> DatabricksConnectionType:
     if data.get("deltaSharing") is not None:
         import capo_cleanrooms.types.databricks_delta_sharing_connection
 
         return {
-            "deltaSharing": capo_cleanrooms.types.databricks_delta_sharing_connection.deserialize_json(
+            "deltaSharing": capo_cleanrooms.types.databricks_delta_sharing_connection._deserialize_json(
                 data["deltaSharing"]
             )
         }

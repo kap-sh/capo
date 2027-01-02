@@ -19,7 +19,7 @@ class BuiltInSlotTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BuiltInSlotTypeSummary:
+def _deserialize_json(data: dict) -> BuiltInSlotTypeSummary:
     out: BuiltInSlotTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("slotTypeSignature") is not None:
         out["slot_type_signature"] = data["slotTypeSignature"]

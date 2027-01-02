@@ -13,21 +13,21 @@ BatchWriteItemRequestMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: BatchWriteItemRequestMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: BatchWriteItemRequestMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_dynamodb.types.write_requests
 
-        out[key] = capo_dynamodb.types.write_requests.serialize_aws_json_1_0(value)
+        out[key] = capo_dynamodb.types.write_requests._serialize_aws_json_1_0(value)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BatchWriteItemRequestMap:
+def _deserialize_aws_json_1_0(data: dict) -> BatchWriteItemRequestMap:
     out: BatchWriteItemRequestMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_dynamodb.types.write_requests
 
-        out[key] = capo_dynamodb.types.write_requests.deserialize_aws_json_1_0(value)
+        out[key] = capo_dynamodb.types.write_requests._deserialize_aws_json_1_0(value)
     return out

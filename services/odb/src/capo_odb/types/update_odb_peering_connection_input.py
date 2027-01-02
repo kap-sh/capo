@@ -28,7 +28,7 @@ class UpdateOdbPeeringConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateOdbPeeringConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateOdbPeeringConnectionInput) -> dict:
     out: dict = {}
     out["odbPeeringConnectionId"] = value["odb_peering_connection_id"]
     if "display_name" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: UpdateOdbPeeringConnectionInput) -> dict:
         import capo_odb.types.peered_cidr_list
 
         out["peerNetworkCidrsToBeAdded"] = (
-            capo_odb.types.peered_cidr_list.serialize_aws_json_1_0(
+            capo_odb.types.peered_cidr_list._serialize_aws_json_1_0(
                 value["peer_network_cidrs_to_be_added"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: UpdateOdbPeeringConnectionInput) -> dict:
         import capo_odb.types.peered_cidr_list
 
         out["peerNetworkCidrsToBeRemoved"] = (
-            capo_odb.types.peered_cidr_list.serialize_aws_json_1_0(
+            capo_odb.types.peered_cidr_list._serialize_aws_json_1_0(
                 value["peer_network_cidrs_to_be_removed"]
             )
         )

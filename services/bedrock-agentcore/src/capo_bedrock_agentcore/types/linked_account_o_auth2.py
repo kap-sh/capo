@@ -42,7 +42,7 @@ LinkedAccountOAuth2: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedAccountOAuth2) -> dict:
+def _serialize_json(value: LinkedAccountOAuth2) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LinkedAccountOAuth2: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "google": capo_bedrock_agentcore.types.o_auth2_authentication.serialize_json(
+            "google": capo_bedrock_agentcore.types.o_auth2_authentication._serialize_json(
                 value["google"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "apple": capo_bedrock_agentcore.types.o_auth2_authentication.serialize_json(
+            "apple": capo_bedrock_agentcore.types.o_auth2_authentication._serialize_json(
                 value["apple"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "x": capo_bedrock_agentcore.types.o_auth2_authentication.serialize_json(
+            "x": capo_bedrock_agentcore.types.o_auth2_authentication._serialize_json(
                 value["x"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "telegram": capo_bedrock_agentcore.types.o_auth2_authentication.serialize_json(
+            "telegram": capo_bedrock_agentcore.types.o_auth2_authentication._serialize_json(
                 value["telegram"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "github": capo_bedrock_agentcore.types.o_auth2_authentication.serialize_json(
+            "github": capo_bedrock_agentcore.types.o_auth2_authentication._serialize_json(
                 value["github"]
             )
         }
@@ -91,12 +91,12 @@ def serialize_json(value: LinkedAccountOAuth2) -> dict:
         raise SerializationError("LinkedAccountOAuth2: no variant present")
 
 
-def deserialize_json(data: dict) -> LinkedAccountOAuth2:
+def _deserialize_json(data: dict) -> LinkedAccountOAuth2:
     if data.get("google") is not None:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "google": capo_bedrock_agentcore.types.o_auth2_authentication.deserialize_json(
+            "google": capo_bedrock_agentcore.types.o_auth2_authentication._deserialize_json(
                 data["google"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> LinkedAccountOAuth2:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "apple": capo_bedrock_agentcore.types.o_auth2_authentication.deserialize_json(
+            "apple": capo_bedrock_agentcore.types.o_auth2_authentication._deserialize_json(
                 data["apple"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> LinkedAccountOAuth2:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "x": capo_bedrock_agentcore.types.o_auth2_authentication.deserialize_json(
+            "x": capo_bedrock_agentcore.types.o_auth2_authentication._deserialize_json(
                 data["x"]
             )
         }
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> LinkedAccountOAuth2:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "telegram": capo_bedrock_agentcore.types.o_auth2_authentication.deserialize_json(
+            "telegram": capo_bedrock_agentcore.types.o_auth2_authentication._deserialize_json(
                 data["telegram"]
             )
         }
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> LinkedAccountOAuth2:
         import capo_bedrock_agentcore.types.o_auth2_authentication
 
         return {
-            "github": capo_bedrock_agentcore.types.o_auth2_authentication.deserialize_json(
+            "github": capo_bedrock_agentcore.types.o_auth2_authentication._deserialize_json(
                 data["github"]
             )
         }
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> LinkedAccountOAuth2:
         raise DeserializationError("LinkedAccountOAuth2: no recognized variant key")
 
 
-def redact_sensitive(value: LinkedAccountOAuth2) -> dict[str, Any]:
+def _redact_sensitive(value: LinkedAccountOAuth2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "google" in value:
         out["google"] = "*** Sensitive Data Redacted ***"

@@ -17,12 +17,12 @@ class ProxyVersionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyVersionSummary:
+def _deserialize_cbor(data: dict) -> ProxyVersionSummary:
     out: ProxyVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_elb_proxy.types.proxy_type
 
-        out["type"] = capo_elb_proxy.types.proxy_type.deserialize_cbor(data["type"])
+        out["type"] = capo_elb_proxy.types.proxy_type._deserialize_cbor(data["type"])
     else:
         import typing
 

@@ -26,48 +26,48 @@ class RecurringPrefetchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurringPrefetchConfiguration) -> dict:
+def _serialize_json(value: RecurringPrefetchConfiguration) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["StartTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+        out["StartTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
             value["start_time"]
         )
     import capo_mediatailor.types.__timestamp_unix
 
-    out["EndTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
+    out["EndTime"] = capo_mediatailor.types.__timestamp_unix._serialize_json(
         value["end_time"]
     )
     import capo_mediatailor.types.recurring_consumption
 
     out["RecurringConsumption"] = (
-        capo_mediatailor.types.recurring_consumption.serialize_json(
+        capo_mediatailor.types.recurring_consumption._serialize_json(
             value["recurring_consumption"]
         )
     )
     import capo_mediatailor.types.recurring_retrieval
 
     out["RecurringRetrieval"] = (
-        capo_mediatailor.types.recurring_retrieval.serialize_json(
+        capo_mediatailor.types.recurring_retrieval._serialize_json(
             value["recurring_retrieval"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RecurringPrefetchConfiguration:
+def _deserialize_json(data: dict) -> RecurringPrefetchConfiguration:
     out: RecurringPrefetchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["start_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["start_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["end_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
+        out["end_time"] = capo_mediatailor.types.__timestamp_unix._deserialize_json(
             data["EndTime"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> RecurringPrefetchConfiguration:
         import capo_mediatailor.types.recurring_consumption
 
         out["recurring_consumption"] = (
-            capo_mediatailor.types.recurring_consumption.deserialize_json(
+            capo_mediatailor.types.recurring_consumption._deserialize_json(
                 data["RecurringConsumption"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> RecurringPrefetchConfiguration:
         import capo_mediatailor.types.recurring_retrieval
 
         out["recurring_retrieval"] = (
-            capo_mediatailor.types.recurring_retrieval.deserialize_json(
+            capo_mediatailor.types.recurring_retrieval._deserialize_json(
                 data["RecurringRetrieval"]
             )
         )

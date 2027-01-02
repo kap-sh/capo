@@ -35,7 +35,7 @@ class UpdateActiveModelVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateActiveModelVersionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateActiveModelVersionResponse:
     out: UpdateActiveModelVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]

@@ -9,16 +9,18 @@ ExtraParamList: TypeAlias = list["capo_route_53_domains.types.extra_param.ExtraP
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtraParamList) -> list:
+def _serialize_aws_json_1_1(value: ExtraParamList) -> list:
     import capo_route_53_domains.types.extra_param
 
     out: list = []
     for item in value:
-        out.append(capo_route_53_domains.types.extra_param.serialize_aws_json_1_1(item))
+        out.append(
+            capo_route_53_domains.types.extra_param._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ExtraParamList:
+def _deserialize_aws_json_1_1(data: list) -> ExtraParamList:
     import capo_route_53_domains.types.extra_param
 
     out: ExtraParamList = []
@@ -26,35 +28,36 @@ def deserialize_aws_json_1_1(data: list) -> ExtraParamList:
         if item is None:
             continue
         out.append(
-            capo_route_53_domains.types.extra_param.deserialize_aws_json_1_1(item)
+            capo_route_53_domains.types.extra_param._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtraParamList) -> list:
+def _serialize_cbor(value: ExtraParamList) -> list:
     import capo_route_53_domains.types.extra_param
 
     out: list = []
     for item in value:
-        out.append(capo_route_53_domains.types.extra_param.serialize_cbor(item))
+        out.append(capo_route_53_domains.types.extra_param._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ExtraParamList:
+def _deserialize_cbor(data: list) -> ExtraParamList:
     import capo_route_53_domains.types.extra_param
 
     out: ExtraParamList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route_53_domains.types.extra_param.deserialize_cbor(item))
+        out.append(capo_route_53_domains.types.extra_param._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ExtraParamList) -> list[Any]:
+def _redact_sensitive(value: ExtraParamList) -> list[Any]:
     import capo_route_53_domains.types.extra_param
 
     return [
-        capo_route_53_domains.types.extra_param.redact_sensitive(item) for item in value
+        capo_route_53_domains.types.extra_param._redact_sensitive(item)
+        for item in value
     ]

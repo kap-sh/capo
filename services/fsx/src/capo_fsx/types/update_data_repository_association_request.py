@@ -28,7 +28,7 @@ class UpdateDataRepositoryAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataRepositoryAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDataRepositoryAssociationRequest) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["AssociationId"] = value["association_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateDataRepositoryAssociationRequest) -> dic
         import capo_fsx.types.s3_data_repository_configuration
 
         out["S3"] = (
-            capo_fsx.types.s3_data_repository_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.s3_data_repository_configuration._serialize_aws_json_1_1(
                 value["s3"]
             )
         )

@@ -17,7 +17,7 @@ class UserIdentityInfoLite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserIdentityInfoLite:
+def _deserialize_json(data: dict) -> UserIdentityInfoLite:
     out: UserIdentityInfoLite = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:
         out["first_name"] = data["FirstName"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> UserIdentityInfoLite:
     return out
 
 
-def redact_sensitive(value: UserIdentityInfoLite) -> dict[str, Any]:
+def _redact_sensitive(value: UserIdentityInfoLite) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

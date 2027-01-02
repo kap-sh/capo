@@ -23,7 +23,7 @@ class NetworkPathComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkPathComponent) -> dict:
+def _serialize_json(value: NetworkPathComponent) -> dict:
     out: dict = {}
     if "component_id" in value:
         out["ComponentId"] = value["component_id"]
@@ -32,19 +32,19 @@ def serialize_json(value: NetworkPathComponent) -> dict:
     if "egress" in value:
         import capo_securityhub.types.network_header
 
-        out["Egress"] = capo_securityhub.types.network_header.serialize_json(
+        out["Egress"] = capo_securityhub.types.network_header._serialize_json(
             value["egress"]
         )
     if "ingress" in value:
         import capo_securityhub.types.network_header
 
-        out["Ingress"] = capo_securityhub.types.network_header.serialize_json(
+        out["Ingress"] = capo_securityhub.types.network_header._serialize_json(
             value["ingress"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkPathComponent:
+def _deserialize_json(data: dict) -> NetworkPathComponent:
     out: NetworkPathComponent = {}  # type: ignore[typeddict-item]
     if data.get("ComponentId") is not None:
         out["component_id"] = data["ComponentId"]
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> NetworkPathComponent:
     if data.get("Egress") is not None:
         import capo_securityhub.types.network_header
 
-        out["egress"] = capo_securityhub.types.network_header.deserialize_json(
+        out["egress"] = capo_securityhub.types.network_header._deserialize_json(
             data["Egress"]
         )
     if data.get("Ingress") is not None:
         import capo_securityhub.types.network_header
 
-        out["ingress"] = capo_securityhub.types.network_header.deserialize_json(
+        out["ingress"] = capo_securityhub.types.network_header._deserialize_json(
             data["Ingress"]
         )
     return out

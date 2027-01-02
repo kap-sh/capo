@@ -14,7 +14,7 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeResourcePolicyResponse:
+def _deserialize_cbor(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

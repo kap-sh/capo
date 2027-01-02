@@ -60,7 +60,7 @@ class PutTemplateActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTemplateActionRequest) -> dict:
+def _serialize_json(value: PutTemplateActionRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     out["actionName"] = value["action_name"]
@@ -78,7 +78,7 @@ def serialize_json(value: PutTemplateActionRequest) -> dict:
     if "parameters" in value:
         import capo_mgn.types.ssm_document_parameters
 
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.serialize_json(
+        out["parameters"] = capo_mgn.types.ssm_document_parameters._serialize_json(
             value["parameters"]
         )
     if "operating_system" in value:
@@ -87,7 +87,7 @@ def serialize_json(value: PutTemplateActionRequest) -> dict:
         import capo_mgn.types.ssm_document_external_parameters
 
         out["externalParameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.serialize_json(
+            capo_mgn.types.ssm_document_external_parameters._serialize_json(
                 value["external_parameters"]
             )
         )

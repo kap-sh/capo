@@ -19,7 +19,7 @@ AccessLog: TypeAlias = AccessLogFileMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessLog) -> dict:
+def _serialize_json(value: AccessLog) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AccessLog: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,18 +28,18 @@ def serialize_json(value: AccessLog) -> dict:
         import capo_app_mesh.types.file_access_log
 
         return {
-            "file": capo_app_mesh.types.file_access_log.serialize_json(value["file"])
+            "file": capo_app_mesh.types.file_access_log._serialize_json(value["file"])
         }
     else:
         raise SerializationError("AccessLog: no variant present")
 
 
-def deserialize_json(data: dict) -> AccessLog:
+def _deserialize_json(data: dict) -> AccessLog:
     if data.get("file") is not None:
         import capo_app_mesh.types.file_access_log
 
         return {
-            "file": capo_app_mesh.types.file_access_log.deserialize_json(data["file"])
+            "file": capo_app_mesh.types.file_access_log._deserialize_json(data["file"])
         }
     else:
         name = next(

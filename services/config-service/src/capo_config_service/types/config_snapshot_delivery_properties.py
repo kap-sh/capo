@@ -16,26 +16,26 @@ class ConfigSnapshotDeliveryProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigSnapshotDeliveryProperties) -> dict:
+def _serialize_aws_json_1_1(value: ConfigSnapshotDeliveryProperties) -> dict:
     out: dict = {}
     if "delivery_frequency" in value:
         import capo_config_service.types.maximum_execution_frequency
 
         out["deliveryFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._serialize_aws_json_1_1(
                 value["delivery_frequency"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigSnapshotDeliveryProperties:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigSnapshotDeliveryProperties:
     out: ConfigSnapshotDeliveryProperties = {}  # type: ignore[typeddict-item]
     if data.get("deliveryFrequency") is not None:
         import capo_config_service.types.maximum_execution_frequency
 
         out["delivery_frequency"] = (
-            capo_config_service.types.maximum_execution_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._deserialize_aws_json_1_1(
                 data["deliveryFrequency"]
             )
         )

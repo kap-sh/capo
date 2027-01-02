@@ -262,7 +262,7 @@ class AsyncivsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncivsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -337,9 +337,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.batch_get_channel_response
 
-            return capo_ivs.types.batch_get_channel_response.redact_sensitive(output)
+            return capo_ivs.types.batch_get_channel_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetChannel", redact_output=_redact_output),
         )
@@ -393,9 +393,11 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.batch_get_stream_key_response
 
-            return capo_ivs.types.batch_get_stream_key_response.redact_sensitive(output)
+            return capo_ivs.types.batch_get_stream_key_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetStreamKey", redact_output=_redact_output),
         )
@@ -445,7 +447,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStartViewerSessionRevocation")
         )
         input_: capo_ivs.types.batch_start_viewer_session_revocation_request.BatchStartViewerSessionRevocationRequest = {
@@ -510,7 +512,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAdConfiguration")
         )
         input_: capo_ivs.types.create_ad_configuration_request.CreateAdConfigurationRequest = {
@@ -609,9 +611,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.create_channel_response
 
-            return capo_ivs.types.create_channel_response.redact_sensitive(output)
+            return capo_ivs.types.create_channel_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannel", redact_output=_redact_output),
         )
@@ -705,7 +707,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFailoverSlateConfiguration")
         )
         input_: capo_ivs.types.create_failover_slate_configuration_request.CreateFailoverSlateConfigurationRequest = {}
@@ -779,7 +781,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlaybackRestrictionPolicy")
         )
         input_: capo_ivs.types.create_playback_restriction_policy_request.CreatePlaybackRestrictionPolicyRequest = {}
@@ -858,7 +860,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecordingConfiguration")
         )
         input_: capo_ivs.types.create_recording_configuration_request.CreateRecordingConfigurationRequest = {
@@ -927,9 +929,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.create_stream_key_response
 
-            return capo_ivs.types.create_stream_key_response.redact_sensitive(output)
+            return capo_ivs.types.create_stream_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStreamKey", redact_output=_redact_output),
         )
@@ -980,7 +982,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAdConfiguration")
         )
         input_: capo_ivs.types.delete_ad_configuration_request.DeleteAdConfigurationRequest = {
@@ -1028,7 +1030,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_ivs.types.delete_channel_request.DeleteChannelRequest = {
@@ -1076,7 +1078,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFailoverSlateConfiguration")
         )
         input_: capo_ivs.types.delete_failover_slate_configuration_request.DeleteFailoverSlateConfigurationRequest = {
@@ -1127,7 +1129,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlaybackKeyPair")
         )
         input_: capo_ivs.types.delete_playback_key_pair_request.DeletePlaybackKeyPairRequest = {
@@ -1175,7 +1177,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlaybackRestrictionPolicy")
         )
         input_: capo_ivs.types.delete_playback_restriction_policy_request.DeletePlaybackRestrictionPolicyRequest = {
@@ -1223,7 +1225,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecordingConfiguration")
         )
         input_: capo_ivs.types.delete_recording_configuration_request.DeleteRecordingConfigurationRequest = {
@@ -1270,7 +1272,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStreamKey")
         )
         input_: capo_ivs.types.delete_stream_key_request.DeleteStreamKeyRequest = {
@@ -1319,7 +1321,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdConfiguration")
         )
         input_: capo_ivs.types.get_ad_configuration_request.GetAdConfigurationRequest = {
@@ -1372,9 +1374,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.get_channel_response
 
-            return capo_ivs.types.get_channel_response.redact_sensitive(output)
+            return capo_ivs.types.get_channel_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChannel", redact_output=_redact_output),
         )
@@ -1422,7 +1424,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFailoverSlateConfiguration")
         )
         input_: capo_ivs.types.get_failover_slate_configuration_request.GetFailoverSlateConfigurationRequest = {
@@ -1470,7 +1472,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlaybackKeyPair")
         )
         input_: capo_ivs.types.get_playback_key_pair_request.GetPlaybackKeyPairRequest = {
@@ -1519,7 +1521,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlaybackRestrictionPolicy")
         )
         input_: capo_ivs.types.get_playback_restriction_policy_request.GetPlaybackRestrictionPolicyRequest = {
@@ -1568,7 +1570,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecordingConfiguration")
         )
         input_: capo_ivs.types.get_recording_configuration_request.GetRecordingConfigurationRequest = {
@@ -1617,7 +1619,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStream")
         )
         input_: capo_ivs.types.get_stream_request.GetStreamRequest = {
@@ -1670,9 +1672,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.get_stream_key_response
 
-            return capo_ivs.types.get_stream_key_response.redact_sensitive(output)
+            return capo_ivs.types.get_stream_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStreamKey", redact_output=_redact_output),
         )
@@ -1726,9 +1728,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.get_stream_session_response
 
-            return capo_ivs.types.get_stream_session_response.redact_sensitive(output)
+            return capo_ivs.types.get_stream_session_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStreamSession", redact_output=_redact_output),
         )
@@ -1789,7 +1791,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportPlaybackKeyPair")
         )
         input_: capo_ivs.types.import_playback_key_pair_request.ImportPlaybackKeyPairRequest = {
@@ -1851,7 +1853,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InsertAdBreak")
         )
         input_: capo_ivs.types.insert_ad_break_request.InsertAdBreakRequest = {
@@ -1908,7 +1910,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdConfigurations")
         )
         input_: capo_ivs.types.list_ad_configurations_request.ListAdConfigurationsRequest = {}
@@ -2006,7 +2008,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_ivs.types.list_channels_request.ListChannelsRequest = {}
@@ -2116,7 +2118,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFailoverSlateConfigurations")
         )
         input_: capo_ivs.types.list_failover_slate_configurations_request.ListFailoverSlateConfigurationsRequest = {}
@@ -2193,7 +2195,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlaybackKeyPairs")
         )
         input_: capo_ivs.types.list_playback_key_pairs_request.ListPlaybackKeyPairsRequest = {}
@@ -2270,7 +2272,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlaybackRestrictionPolicies")
         )
         input_: capo_ivs.types.list_playback_restriction_policies_request.ListPlaybackRestrictionPoliciesRequest = {}
@@ -2346,7 +2348,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecordingConfigurations")
         )
         input_: capo_ivs.types.list_recording_configurations_request.ListRecordingConfigurationsRequest = {}
@@ -2424,7 +2426,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamKeys")
         )
         input_: capo_ivs.types.list_stream_keys_request.ListStreamKeysRequest = {
@@ -2507,7 +2509,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_ivs.types.list_streams_request.ListStreamsRequest = {}
@@ -2589,7 +2591,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamSessions")
         )
         input_: capo_ivs.types.list_stream_sessions_request.ListStreamSessionsRequest = {
@@ -2665,7 +2667,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ivs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2720,9 +2722,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.put_metadata_request
 
-            return capo_ivs.types.put_metadata_request.redact_sensitive(input_)
+            return capo_ivs.types.put_metadata_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutMetadata", redact_input=_redact_input),
         )
@@ -2781,7 +2783,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartViewerSessionRevocation")
         )
         input_: capo_ivs.types.start_viewer_session_revocation_request.StartViewerSessionRevocationRequest = {
@@ -2836,7 +2838,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopStream")
         )
         input_: capo_ivs.types.stop_stream_request.StopStreamRequest = {
@@ -2886,7 +2888,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ivs.types.tag_resource_request.TagResourceRequest = {
@@ -2937,7 +2939,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ivs.types.untag_resource_request.UntagResourceRequest = {
@@ -3005,7 +3007,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAdConfiguration")
         )
         input_: capo_ivs.types.update_ad_configuration_request.UpdateAdConfigurationRequest = {
@@ -3107,9 +3109,9 @@ class AsyncivsClient:
         ) -> dict[str, Any]:
             import capo_ivs.types.update_channel_response
 
-            return capo_ivs.types.update_channel_response.redact_sensitive(output)
+            return capo_ivs.types.update_channel_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannel", redact_output=_redact_output),
         )
@@ -3204,7 +3206,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFailoverSlateConfiguration")
         )
         input_: capo_ivs.types.update_failover_slate_configuration_request.UpdateFailoverSlateConfigurationRequest = {
@@ -3278,7 +3280,7 @@ class AsyncivsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePlaybackRestrictionPolicy")
         )
         input_: capo_ivs.types.update_playback_restriction_policy_request.UpdatePlaybackRestrictionPolicyRequest = {

@@ -46,13 +46,13 @@ class AgentAccessConfigForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
     out: dict = {}
     if "settings" in value:
         import capo_appstream.types.agent_access_setting_list
 
         out["Settings"] = (
-            capo_appstream.types.agent_access_setting_list.serialize_aws_json_1_1(
+            capo_appstream.types.agent_access_setting_list._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
         import capo_appstream.types.screen_resolution
 
         out["ScreenResolution"] = (
-            capo_appstream.types.screen_resolution.serialize_aws_json_1_1(
+            capo_appstream.types.screen_resolution._serialize_aws_json_1_1(
                 value["screen_resolution"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
         import capo_appstream.types.screen_image_format
 
         out["ScreenImageFormat"] = (
-            capo_appstream.types.screen_image_format.serialize_aws_json_1_1(
+            capo_appstream.types.screen_image_format._serialize_aws_json_1_1(
                 value["screen_image_format"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
         import capo_appstream.types.user_control_mode
 
         out["UserControlMode"] = (
-            capo_appstream.types.user_control_mode.serialize_aws_json_1_1(
+            capo_appstream.types.user_control_mode._serialize_aws_json_1_1(
                 value["user_control_mode"]
             )
         )
@@ -92,13 +92,15 @@ def serialize_aws_json_1_1(value: AgentAccessConfigForUpdate) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentAccessConfigForUpdate) -> dict:
+def _serialize_cbor(value: AgentAccessConfigForUpdate) -> dict:
     out: dict = {}
     if "settings" in value:
         import capo_appstream.types.agent_access_setting_list
 
-        out["Settings"] = capo_appstream.types.agent_access_setting_list.serialize_cbor(
-            value["settings"]
+        out["Settings"] = (
+            capo_appstream.types.agent_access_setting_list._serialize_cbor(
+                value["settings"]
+            )
         )
     if "s3_bucket_arn" in value:
         out["S3BucketArn"] = value["s3_bucket_arn"]
@@ -111,21 +113,23 @@ def serialize_cbor(value: AgentAccessConfigForUpdate) -> dict:
     if "screen_resolution" in value:
         import capo_appstream.types.screen_resolution
 
-        out["ScreenResolution"] = capo_appstream.types.screen_resolution.serialize_cbor(
-            value["screen_resolution"]
+        out["ScreenResolution"] = (
+            capo_appstream.types.screen_resolution._serialize_cbor(
+                value["screen_resolution"]
+            )
         )
     if "screen_image_format" in value:
         import capo_appstream.types.screen_image_format
 
         out["ScreenImageFormat"] = (
-            capo_appstream.types.screen_image_format.serialize_cbor(
+            capo_appstream.types.screen_image_format._serialize_cbor(
                 value["screen_image_format"]
             )
         )
     if "user_control_mode" in value:
         import capo_appstream.types.user_control_mode
 
-        out["UserControlMode"] = capo_appstream.types.user_control_mode.serialize_cbor(
+        out["UserControlMode"] = capo_appstream.types.user_control_mode._serialize_cbor(
             value["user_control_mode"]
         )
     return out

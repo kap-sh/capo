@@ -17,9 +17,9 @@ class StartSchemaCreationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSchemaCreationRequest) -> dict:
+def _serialize_json(value: StartSchemaCreationRequest) -> dict:
     out: dict = {}
     import capo_appsync.types.blob
 
-    out["definition"] = capo_appsync.types.blob.serialize_json(value["definition"])
+    out["definition"] = capo_appsync.types.blob._serialize_json(value["definition"])
     return out

@@ -11,12 +11,12 @@ BatchUpdateCaseIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCaseIdentifierList) -> list:
+def _serialize_json(value: BatchUpdateCaseIdentifierList) -> list:
     import capo_connectcases.types.batch_update_case_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.batch_update_case_identifier.serialize_json(item)
+            capo_connectcases.types.batch_update_case_identifier._serialize_json(item)
         )
     return out

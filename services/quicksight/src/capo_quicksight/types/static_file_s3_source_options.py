@@ -18,7 +18,7 @@ class StaticFileS3SourceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticFileS3SourceOptions) -> dict:
+def _serialize_json(value: StaticFileS3SourceOptions) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     out["ObjectKey"] = value["object_key"]
@@ -26,7 +26,7 @@ def serialize_json(value: StaticFileS3SourceOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StaticFileS3SourceOptions:
+def _deserialize_json(data: dict) -> StaticFileS3SourceOptions:
     out: StaticFileS3SourceOptions = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

@@ -30,7 +30,7 @@ VirtualServiceProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualServiceProvider) -> dict:
+def _serialize_json(value: VirtualServiceProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VirtualServiceProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: VirtualServiceProvider) -> dict:
         import capo_app_mesh.types.virtual_node_service_provider
 
         return {
-            "virtualNode": capo_app_mesh.types.virtual_node_service_provider.serialize_json(
+            "virtualNode": capo_app_mesh.types.virtual_node_service_provider._serialize_json(
                 value["virtualNode"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: VirtualServiceProvider) -> dict:
         import capo_app_mesh.types.virtual_router_service_provider
 
         return {
-            "virtualRouter": capo_app_mesh.types.virtual_router_service_provider.serialize_json(
+            "virtualRouter": capo_app_mesh.types.virtual_router_service_provider._serialize_json(
                 value["virtualRouter"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: VirtualServiceProvider) -> dict:
         raise SerializationError("VirtualServiceProvider: no variant present")
 
 
-def deserialize_json(data: dict) -> VirtualServiceProvider:
+def _deserialize_json(data: dict) -> VirtualServiceProvider:
     if data.get("virtualNode") is not None:
         import capo_app_mesh.types.virtual_node_service_provider
 
         return {
-            "virtualNode": capo_app_mesh.types.virtual_node_service_provider.deserialize_json(
+            "virtualNode": capo_app_mesh.types.virtual_node_service_provider._deserialize_json(
                 data["virtualNode"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> VirtualServiceProvider:
         import capo_app_mesh.types.virtual_router_service_provider
 
         return {
-            "virtualRouter": capo_app_mesh.types.virtual_router_service_provider.deserialize_json(
+            "virtualRouter": capo_app_mesh.types.virtual_router_service_provider._deserialize_json(
                 data["virtualRouter"]
             )
         }

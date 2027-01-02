@@ -21,24 +21,24 @@ class Configurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Configurations:
+def _deserialize_json(data: dict) -> Configurations:
     out: Configurations = {}  # type: ignore[typeddict-item]
     if data.get("current") is not None:
         import capo_mq.types.configuration_id
 
-        out["current"] = capo_mq.types.configuration_id.deserialize_json(
+        out["current"] = capo_mq.types.configuration_id._deserialize_json(
             data["current"]
         )
     if data.get("history") is not None:
         import capo_mq.types.__list_of_configuration_id
 
-        out["history"] = capo_mq.types.__list_of_configuration_id.deserialize_json(
+        out["history"] = capo_mq.types.__list_of_configuration_id._deserialize_json(
             data["history"]
         )
     if data.get("pending") is not None:
         import capo_mq.types.configuration_id
 
-        out["pending"] = capo_mq.types.configuration_id.deserialize_json(
+        out["pending"] = capo_mq.types.configuration_id._deserialize_json(
             data["pending"]
         )
     return out

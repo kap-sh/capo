@@ -9,12 +9,12 @@ FilePaths: TypeAlias = list["capo_guardduty.types.scan_file_path.ScanFilePath"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FilePaths:
+def _deserialize_json(data: list) -> FilePaths:
     import capo_guardduty.types.scan_file_path
 
     out: FilePaths = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.scan_file_path.deserialize_json(item))
+        out.append(capo_guardduty.types.scan_file_path._deserialize_json(item))
     return out

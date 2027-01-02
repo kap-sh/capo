@@ -24,13 +24,13 @@ class ListObjectParentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListObjectParentsResponse:
+def _deserialize_json(data: dict) -> ListObjectParentsResponse:
     out: ListObjectParentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Parents") is not None:
         import capo_clouddirectory.types.object_identifier_to_link_name_map
 
         out["parents"] = (
-            capo_clouddirectory.types.object_identifier_to_link_name_map.deserialize_json(
+            capo_clouddirectory.types.object_identifier_to_link_name_map._deserialize_json(
                 data["Parents"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ListObjectParentsResponse:
         import capo_clouddirectory.types.object_identifier_and_link_name_list
 
         out["parent_links"] = (
-            capo_clouddirectory.types.object_identifier_and_link_name_list.deserialize_json(
+            capo_clouddirectory.types.object_identifier_and_link_name_list._deserialize_json(
                 data["ParentLinks"]
             )
         )

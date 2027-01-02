@@ -11,7 +11,7 @@ class UnusedAccessTypeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedAccessTypeStatistics:
+def _deserialize_json(data: dict) -> UnusedAccessTypeStatistics:
     out: UnusedAccessTypeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("unusedAccessType") is not None:
         out["unused_access_type"] = data["unusedAccessType"]

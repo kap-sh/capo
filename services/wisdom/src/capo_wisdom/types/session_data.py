@@ -31,7 +31,7 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionData:
+def _deserialize_json(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:
         out["session_arn"] = data["sessionArn"]
@@ -50,12 +50,12 @@ def deserialize_json(data: dict) -> SessionData:
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     if data.get("integrationConfiguration") is not None:
         import capo_wisdom.types.session_integration_configuration
 
         out["integration_configuration"] = (
-            capo_wisdom.types.session_integration_configuration.deserialize_json(
+            capo_wisdom.types.session_integration_configuration._deserialize_json(
                 data["integrationConfiguration"]
             )
         )

@@ -107,7 +107,7 @@ class DataSubscription:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataSubscription")
         )
         input_: capo_marketplace_reporting.types.create_data_subscription_input.CreateDataSubscriptionInput = {
@@ -170,7 +170,7 @@ class DataSubscription:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataSubscription")
         )
         input_: capo_marketplace_reporting.types.get_data_subscription_input.GetDataSubscriptionInput = {
@@ -226,7 +226,7 @@ class DataSubscription:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataSubscription")
         )
         input_: capo_marketplace_reporting.types.delete_data_subscription_input.DeleteDataSubscriptionInput = {
@@ -285,7 +285,7 @@ class DataSubscription:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataSubscriptions")
         )
         input_: capo_marketplace_reporting.types.list_data_subscriptions_input.ListDataSubscriptionsInput = {}
@@ -369,7 +369,7 @@ class AsyncDataSubscription:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDataSubscription")
         )
         input_: capo_marketplace_reporting.types.create_data_subscription_input.CreateDataSubscriptionInput = {
@@ -433,7 +433,7 @@ class AsyncDataSubscription:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataSubscription")
         )
         input_: capo_marketplace_reporting.types.get_data_subscription_input.GetDataSubscriptionInput = {
@@ -490,7 +490,7 @@ class AsyncDataSubscription:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataSubscription")
         )
         input_: capo_marketplace_reporting.types.delete_data_subscription_input.DeleteDataSubscriptionInput = {
@@ -550,7 +550,7 @@ class AsyncDataSubscription:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataSubscriptions")
         )
         input_: capo_marketplace_reporting.types.list_data_subscriptions_input.ListDataSubscriptionsInput = {}

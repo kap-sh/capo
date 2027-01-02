@@ -25,7 +25,7 @@ class ListRoutingProfileQueuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRoutingProfileQueuesResponse:
+def _deserialize_json(data: dict) -> ListRoutingProfileQueuesResponse:
     out: ListRoutingProfileQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> ListRoutingProfileQueuesResponse:
         import capo_connect.types.routing_profile_queue_config_summary_list
 
         out["routing_profile_queue_config_summary_list"] = (
-            capo_connect.types.routing_profile_queue_config_summary_list.deserialize_json(
+            capo_connect.types.routing_profile_queue_config_summary_list._deserialize_json(
                 data["RoutingProfileQueueConfigSummaryList"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

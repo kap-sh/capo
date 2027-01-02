@@ -13,6 +13,6 @@ class GetSystemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSystemRequest) -> dict:
+def _serialize_json(value: GetSystemRequest) -> dict:
     out: dict = {}
     return out

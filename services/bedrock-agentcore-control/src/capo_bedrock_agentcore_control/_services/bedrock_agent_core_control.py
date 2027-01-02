@@ -848,7 +848,7 @@ class BedrockAgentCoreControlClient:
         self.registry_resource = RegistryResource(self)
         self.workload_identity = WorkloadIdentity(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -919,7 +919,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_bedrock_agentcore_control.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -968,7 +968,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_bedrock_agentcore_control.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1020,7 +1020,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTokenVault")
         )
         input_: capo_bedrock_agentcore_control.types.get_token_vault_request.GetTokenVaultRequest = {}
@@ -1069,7 +1069,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock_agentcore_control.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1120,7 +1120,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_bedrock_agentcore_control.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1172,7 +1172,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetTokenVaultKeyMaterial")
         )
         input_: capo_bedrock_agentcore_control.types.reset_token_vault_key_material_request.ResetTokenVaultKeyMaterialRequest = {
@@ -1228,7 +1228,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTokenVaultCMK")
         )
         input_: capo_bedrock_agentcore_control.types.set_token_vault_cmk_request.SetTokenVaultCMKRequest = {
@@ -1284,7 +1284,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock_agentcore_control.types.tag_resource_request.TagResourceRequest = {
@@ -1336,7 +1336,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock_agentcore_control.types.untag_resource_request.UntagResourceRequest = {
@@ -1409,7 +1409,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -1418,11 +1418,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentRuntimeEndpoint",
@@ -1493,7 +1493,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -1502,11 +1502,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgentRuntimeEndpoint",
@@ -1582,11 +1582,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentRuntimeEndpoint", redact_input=_redact_input),
         )
@@ -1655,7 +1655,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_request._redact_sensitive(
                 input_
             )
 
@@ -1664,11 +1664,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response
 
-            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_agent_runtime_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteAgentRuntimeEndpoint",
@@ -1738,11 +1738,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response
 
-            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_agent_runtime_endpoints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeEndpoints", redact_output=_redact_output),
         )
@@ -1829,11 +1829,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsightStore", redact_output=_redact_output),
         )
@@ -1902,11 +1902,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_insight_store_response
 
-            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_insight_store_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentInsightStore", redact_output=_redact_output),
         )
@@ -1964,7 +1964,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentInsightStores")
         )
         input_: capo_bedrock_agentcore_control.types.list_agent_insight_stores_request.ListAgentInsightStoresRequest = {}
@@ -2113,11 +2113,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_agent_runtime_request
 
-            return capo_bedrock_agentcore_control.types.create_agent_runtime_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_agent_runtime_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgentRuntime", redact_input=_redact_input),
         )
@@ -2213,11 +2213,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_agent_runtime_response
 
-            return capo_bedrock_agentcore_control.types.get_agent_runtime_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_agent_runtime_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentRuntime", redact_output=_redact_output),
         )
@@ -2348,11 +2348,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_agent_runtime_request
 
-            return capo_bedrock_agentcore_control.types.update_agent_runtime_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_agent_runtime_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAgentRuntime", redact_input=_redact_input),
         )
@@ -2447,7 +2447,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentRuntime")
         )
         input_: capo_bedrock_agentcore_control.types.delete_agent_runtime_request.DeleteAgentRuntimeRequest = {
@@ -2511,11 +2511,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_agent_runtimes_response
 
-            return capo_bedrock_agentcore_control.types.list_agent_runtimes_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_agent_runtimes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimes", redact_output=_redact_output),
         )
@@ -2606,11 +2606,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_agent_runtime_versions_response
 
-            return capo_bedrock_agentcore_control.types.list_agent_runtime_versions_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_agent_runtime_versions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeVersions", redact_output=_redact_output),
         )
@@ -2717,11 +2717,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_api_key_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.create_api_key_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_api_key_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApiKeyCredentialProvider", redact_input=_redact_input
@@ -2783,7 +2783,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiKeyCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.get_api_key_credential_provider_request.GetApiKeyCredentialProviderRequest = {
@@ -2854,11 +2854,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_api_key_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.update_api_key_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_api_key_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateApiKeyCredentialProvider", redact_input=_redact_input
@@ -2917,7 +2917,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiKeyCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_api_key_credential_provider_request.DeleteApiKeyCredentialProviderRequest = {
@@ -2971,7 +2971,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiKeyCredentialProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_api_key_credential_providers_request.ListApiKeyCredentialProvidersRequest = {}
@@ -3062,11 +3062,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_profile_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_profile_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBrowserProfile", redact_input=_redact_input),
         )
@@ -3128,11 +3128,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_profile_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_profile_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBrowserProfile", redact_output=_redact_output),
         )
@@ -3187,7 +3187,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBrowserProfile")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_profile_request.DeleteBrowserProfileRequest = {
@@ -3253,11 +3253,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browser_profiles_response
 
-            return capo_bedrock_agentcore_control.types.list_browser_profiles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browser_profiles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBrowserProfiles", redact_output=_redact_output),
         )
@@ -3383,11 +3383,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBrowser", redact_input=_redact_input),
         )
@@ -3462,11 +3462,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBrowser", redact_output=_redact_output),
         )
@@ -3522,7 +3522,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBrowser")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_request.DeleteBrowserRequest = {
@@ -3588,11 +3588,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browsers_response
 
-            return capo_bedrock_agentcore_control.types.list_browsers_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browsers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBrowsers", redact_output=_redact_output),
         )
@@ -3700,11 +3700,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.create_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCapacityProvider", redact_input=_redact_input),
         )
@@ -3768,11 +3768,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_capacity_provider_output
 
-            return capo_bedrock_agentcore_control.types.get_capacity_provider_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_capacity_provider_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCapacityProvider", redact_output=_redact_output),
         )
@@ -3837,11 +3837,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.update_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCapacityProvider", redact_input=_redact_input),
         )
@@ -3902,7 +3902,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_capacity_provider_input.DeleteCapacityProviderInput = {
@@ -3959,7 +3959,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapacityProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_capacity_providers_input.ListCapacityProvidersInput = {}
@@ -4043,7 +4043,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeVersionsByCapacityProvider"),
         )
@@ -4155,11 +4155,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_code_interpreter_request
 
-            return capo_bedrock_agentcore_control.types.create_code_interpreter_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_code_interpreter_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCodeInterpreter", redact_input=_redact_input),
         )
@@ -4228,11 +4228,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_code_interpreter_response
 
-            return capo_bedrock_agentcore_control.types.get_code_interpreter_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_code_interpreter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCodeInterpreter", redact_output=_redact_output),
         )
@@ -4288,7 +4288,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCodeInterpreter")
         )
         input_: capo_bedrock_agentcore_control.types.delete_code_interpreter_request.DeleteCodeInterpreterRequest = {
@@ -4354,11 +4354,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_code_interpreters_response
 
-            return capo_bedrock_agentcore_control.types.list_code_interpreters_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_code_interpreters_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCodeInterpreters", redact_output=_redact_output),
         )
@@ -4474,11 +4474,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConfigurationBundle", redact_input=_redact_input),
         )
@@ -4553,11 +4553,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConfigurationBundle", redact_output=_redact_output),
         )
@@ -4647,11 +4647,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConfigurationBundle", redact_input=_redact_input),
         )
@@ -4719,7 +4719,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationBundle")
         )
         input_: capo_bedrock_agentcore_control.types.delete_configuration_bundle_request.DeleteConfigurationBundleRequest = {
@@ -4774,11 +4774,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_configuration_bundles_response
 
-            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListConfigurationBundles", redact_output=_redact_output),
         )
@@ -4859,11 +4859,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetConfigurationBundleVersion", redact_output=_redact_output
@@ -4924,7 +4924,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationBundleVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_configuration_bundle_versions_request.ListConfigurationBundleVersionsRequest = {
@@ -5022,7 +5022,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConsentPortal")
         )
         input_: capo_bedrock_agentcore_control.types.create_consent_portal_request.CreateConsentPortalRequest = {
@@ -5079,7 +5079,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConsentPortal")
         )
         input_: capo_bedrock_agentcore_control.types.get_consent_portal_request.GetConsentPortalRequest = {
@@ -5142,7 +5142,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConsentPortal")
         )
         input_: capo_bedrock_agentcore_control.types.update_consent_portal_request.UpdateConsentPortalRequest = {
@@ -5199,7 +5199,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConsentPortal")
         )
         input_: capo_bedrock_agentcore_control.types.delete_consent_portal_request.DeleteConsentPortalRequest = {
@@ -5250,7 +5250,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConsentPortals")
         )
         input_: capo_bedrock_agentcore_control.types.list_consent_portals_request.ListConsentPortalsRequest = {}
@@ -5349,11 +5349,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_dataset_request
 
-            return capo_bedrock_agentcore_control.types.create_dataset_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_dataset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -5426,11 +5426,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_dataset_response
 
-            return capo_bedrock_agentcore_control.types.get_dataset_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_dataset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataset", redact_output=_redact_output),
         )
@@ -5489,7 +5489,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_bedrock_agentcore_control.types.update_dataset_request.UpdateDatasetRequest = {
@@ -5548,7 +5548,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -5604,7 +5604,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_bedrock_agentcore_control.types.list_datasets_request.ListDatasetsRequest = {}
@@ -5698,11 +5698,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.add_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.add_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.add_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AddDatasetExamples", redact_input=_redact_input),
         )
@@ -5762,7 +5762,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDatasetVersion")
         )
         input_: capo_bedrock_agentcore_control.types.create_dataset_version_request.CreateDatasetVersionRequest = {
@@ -5821,7 +5821,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetExamples")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_examples_request.DeleteDatasetExamplesRequest = {
@@ -5892,11 +5892,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_dataset_examples_response
 
-            return capo_bedrock_agentcore_control.types.list_dataset_examples_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_dataset_examples_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDatasetExamples", redact_output=_redact_output),
         )
@@ -5994,7 +5994,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_dataset_versions_request.ListDatasetVersionsRequest = {
@@ -6090,11 +6090,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.update_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDatasetExamples", redact_input=_redact_input),
         )
@@ -6172,11 +6172,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.create_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluator", redact_input=_redact_input),
         )
@@ -6246,11 +6246,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_evaluator_response
 
-            return capo_bedrock_agentcore_control.types.get_evaluator_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_evaluator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEvaluator", redact_output=_redact_output),
         )
@@ -6329,11 +6329,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.update_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEvaluator", redact_input=_redact_input),
         )
@@ -6395,7 +6395,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvaluator")
         )
         input_: capo_bedrock_agentcore_control.types.delete_evaluator_request.DeleteEvaluatorRequest = {
@@ -6450,11 +6450,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_evaluators_response
 
-            return capo_bedrock_agentcore_control.types.list_evaluators_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_evaluators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEvaluators", redact_output=_redact_output),
         )
@@ -6536,7 +6536,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutGatewayRateLimits")
         )
         input_: capo_bedrock_agentcore_control.types.batch_put_gateway_rate_limits_request.BatchPutGatewayRateLimitsRequest = {
@@ -6607,7 +6607,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGatewayRateLimit")
         )
         input_: capo_bedrock_agentcore_control.types.create_gateway_rate_limit_request.CreateGatewayRateLimitRequest = {
@@ -6668,7 +6668,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGatewayRateLimit")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_rate_limit_request.DeleteGatewayRateLimitRequest = {
@@ -6720,7 +6720,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGatewayRateLimit")
         )
         input_: capo_bedrock_agentcore_control.types.get_gateway_rate_limit_request.GetGatewayRateLimitRequest = {
@@ -6778,7 +6778,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGatewayRateLimits")
         )
         input_: capo_bedrock_agentcore_control.types.list_gateway_rate_limits_request.ListGatewayRateLimitsRequest = {
@@ -6868,7 +6868,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayRateLimit")
         )
         input_: capo_bedrock_agentcore_control.types.update_gateway_rate_limit_request.UpdateGatewayRateLimitRequest = {
@@ -6977,7 +6977,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_request._redact_sensitive(
                 input_
             )
 
@@ -6986,11 +6986,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGateway",
@@ -7072,7 +7072,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -7126,11 +7126,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGateway", redact_output=_redact_output),
         )
@@ -7190,11 +7190,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateways_response
 
-            return capo_bedrock_agentcore_control.types.list_gateways_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateways_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGateways", redact_output=_redact_output),
         )
@@ -7334,7 +7334,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_request._redact_sensitive(
                 input_
             )
 
@@ -7343,11 +7343,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGateway",
@@ -7451,7 +7451,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -7460,11 +7460,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayRule",
@@ -7530,7 +7530,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGatewayRule")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_rule_request.DeleteGatewayRuleRequest = {
@@ -7587,11 +7587,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGatewayRule", redact_output=_redact_output),
         )
@@ -7655,11 +7655,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_rules_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_rules_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_rules_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGatewayRules", redact_output=_redact_output),
         )
@@ -7765,7 +7765,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_request._redact_sensitive(
                 input_
             )
 
@@ -7774,11 +7774,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_rule_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_rule_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_rule_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayRule",
@@ -7878,7 +7878,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -7887,11 +7887,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayTarget",
@@ -7966,7 +7966,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGatewayTarget")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_target_request.DeleteGatewayTargetRequest = {
@@ -8023,11 +8023,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGatewayTarget", redact_output=_redact_output),
         )
@@ -8091,11 +8091,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGatewayTargets", redact_output=_redact_output),
         )
@@ -8186,11 +8186,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SynchronizeGatewayTargets", redact_output=_redact_output),
         )
@@ -8275,7 +8275,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -8284,11 +8284,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayTarget",
@@ -8376,7 +8376,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.create_harness_endpoint_request.CreateHarnessEndpointRequest = {
@@ -8442,7 +8442,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.delete_harness_endpoint_request.DeleteHarnessEndpointRequest = {
@@ -8497,7 +8497,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.get_harness_endpoint_request.GetHarnessEndpointRequest = {
@@ -8555,7 +8555,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHarnessEndpoints")
         )
         input_: capo_bedrock_agentcore_control.types.list_harness_endpoints_request.ListHarnessEndpointsRequest = {
@@ -8652,7 +8652,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHarnessEndpoint")
         )
         input_: capo_bedrock_agentcore_control.types.update_harness_endpoint_request.UpdateHarnessEndpointRequest = {
@@ -8776,7 +8776,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_harness_request
 
-            return capo_bedrock_agentcore_control.types.create_harness_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_harness_request._redact_sensitive(
                 input_
             )
 
@@ -8785,11 +8785,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_harness_response
 
-            return capo_bedrock_agentcore_control.types.create_harness_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_harness_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateHarness",
@@ -8891,11 +8891,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_harness_response
 
-            return capo_bedrock_agentcore_control.types.delete_harness_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_harness_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteHarness", redact_output=_redact_output),
         )
@@ -8959,11 +8959,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_harness_response
 
-            return capo_bedrock_agentcore_control.types.get_harness_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_harness_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetHarness", redact_output=_redact_output),
         )
@@ -9020,7 +9020,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHarnesses")
         )
         input_: capo_bedrock_agentcore_control.types.list_harnesses_request.ListHarnessesRequest = {}
@@ -9107,7 +9107,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHarnessVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_harness_versions_request.ListHarnessVersionsRequest = {
@@ -9256,7 +9256,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_harness_request
 
-            return capo_bedrock_agentcore_control.types.update_harness_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_harness_request._redact_sensitive(
                 input_
             )
 
@@ -9265,11 +9265,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_harness_response
 
-            return capo_bedrock_agentcore_control.types.update_harness_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_harness_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateHarness",
@@ -9401,7 +9401,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_input
 
-            return capo_bedrock_agentcore_control.types.create_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_input._redact_sensitive(
                 input_
             )
 
@@ -9410,11 +9410,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_memory_output
 
-            return capo_bedrock_agentcore_control.types.create_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -9495,13 +9495,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_memory_output
 
-            return (
-                capo_bedrock_agentcore_control.types.get_memory_output.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_agentcore_control.types.get_memory_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMemory", redact_output=_redact_output),
         )
@@ -9650,7 +9648,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_input
 
-            return capo_bedrock_agentcore_control.types.update_memory_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_input._redact_sensitive(
                 input_
             )
 
@@ -9659,11 +9657,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_memory_output
 
-            return capo_bedrock_agentcore_control.types.update_memory_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -9737,7 +9735,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMemory")
         )
         input_: capo_bedrock_agentcore_control.types.delete_memory_input.DeleteMemoryInput = {
@@ -9791,7 +9789,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemories")
         )
         input_: capo_bedrock_agentcore_control.types.list_memories_input.ListMemoriesInput = {}
@@ -9881,7 +9879,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_request._redact_sensitive(
                 input_
             )
 
@@ -9890,11 +9888,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response
 
-            return capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOauth2CredentialProvider",
@@ -9959,11 +9957,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_oauth2_credential_provider_response
 
-            return capo_bedrock_agentcore_control.types.get_oauth2_credential_provider_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_oauth2_credential_provider_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOauth2CredentialProvider", redact_output=_redact_output
@@ -10029,7 +10027,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_request._redact_sensitive(
                 input_
             )
 
@@ -10038,11 +10036,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response
 
-            return capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOauth2CredentialProvider",
@@ -10100,7 +10098,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOauth2CredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_oauth2_credential_provider_request.DeleteOauth2CredentialProviderRequest = {
@@ -10152,7 +10150,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOauth2CredentialProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_oauth2_credential_providers_request.ListOauth2CredentialProvidersRequest = {}
@@ -10264,11 +10262,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOnlineEvaluationConfig", redact_input=_redact_input
@@ -10344,11 +10342,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_online_evaluation_config_response
 
-            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_online_evaluation_config_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOnlineEvaluationConfig", redact_output=_redact_output),
         )
@@ -10442,11 +10440,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_online_evaluation_config_request
 
-            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_online_evaluation_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOnlineEvaluationConfig", redact_input=_redact_input
@@ -10520,7 +10518,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOnlineEvaluationConfig")
         )
         input_: capo_bedrock_agentcore_control.types.delete_online_evaluation_config_request.DeleteOnlineEvaluationConfigRequest = {
@@ -10575,11 +10573,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response
 
-            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_online_evaluation_configs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListOnlineEvaluationConfigs", redact_output=_redact_output
@@ -10672,11 +10670,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentCredentialProvider", redact_input=_redact_input
@@ -10734,7 +10732,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.get_payment_credential_provider_request.GetPaymentCredentialProviderRequest = {
@@ -10797,11 +10795,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePaymentCredentialProvider", redact_input=_redact_input
@@ -10856,7 +10854,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_payment_credential_provider_request.DeletePaymentCredentialProviderRequest = {
@@ -10908,7 +10906,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentCredentialProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_payment_credential_providers_request.ListPaymentCredentialProvidersRequest = {}
@@ -11004,7 +11002,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePaymentManager")
         )
         input_: capo_bedrock_agentcore_control.types.create_payment_manager_request.CreatePaymentManagerRequest = {
@@ -11066,7 +11064,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentManager")
         )
         input_: capo_bedrock_agentcore_control.types.get_payment_manager_request.GetPaymentManagerRequest = {
@@ -11141,7 +11139,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePaymentManager")
         )
         input_: capo_bedrock_agentcore_control.types.update_payment_manager_request.UpdatePaymentManagerRequest = {
@@ -11207,7 +11205,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePaymentManager")
         )
         input_: capo_bedrock_agentcore_control.types.delete_payment_manager_request.DeletePaymentManagerRequest = {
@@ -11264,7 +11262,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentManagers")
         )
         input_: capo_bedrock_agentcore_control.types.list_payment_managers_request.ListPaymentManagersRequest = {}
@@ -11364,7 +11362,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePaymentConnector")
         )
         input_: capo_bedrock_agentcore_control.types.create_payment_connector_request.CreatePaymentConnectorRequest = {
@@ -11428,7 +11426,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentConnector")
         )
         input_: capo_bedrock_agentcore_control.types.get_payment_connector_request.GetPaymentConnectorRequest = {
@@ -11499,7 +11497,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePaymentConnector")
         )
         input_: capo_bedrock_agentcore_control.types.update_payment_connector_request.UpdatePaymentConnectorRequest = {
@@ -11566,7 +11564,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePaymentConnector")
         )
         input_: capo_bedrock_agentcore_control.types.delete_payment_connector_request.DeletePaymentConnectorRequest = {
@@ -11626,7 +11624,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentConnectors")
         )
         input_: capo_bedrock_agentcore_control.types.list_payment_connectors_request.ListPaymentConnectorsRequest = {
@@ -11716,7 +11714,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RotatePaymentConnectorCredentials")
         )
         input_: capo_bedrock_agentcore_control.types.rotate_payment_connector_credentials_request.RotatePaymentConnectorCredentialsRequest = {
@@ -11795,7 +11793,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -11804,11 +11802,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicyEngine",
@@ -11880,11 +11878,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.get_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicyEngine", redact_output=_redact_output),
         )
@@ -12069,7 +12067,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -12078,11 +12076,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePolicyEngine",
@@ -12148,11 +12146,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.delete_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeletePolicyEngine", redact_output=_redact_output),
         )
@@ -12212,11 +12210,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_policy_engines_response
 
-            return capo_bedrock_agentcore_control.types.list_policy_engines_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_policy_engines_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPolicyEngines", redact_output=_redact_output),
         )
@@ -12294,7 +12292,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyEngineSummary")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_engine_summary_request.GetPolicyEngineSummaryRequest = {
@@ -12348,7 +12346,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyEngineSummaries")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_engine_summaries_request.ListPolicyEngineSummariesRequest = {}
@@ -12437,7 +12435,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPolicyGeneration")
         )
         input_: capo_bedrock_agentcore_control.types.start_policy_generation_request.StartPolicyGenerationRequest = {
@@ -12494,7 +12492,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyGeneration")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_generation_request.GetPolicyGenerationRequest = {
@@ -12619,7 +12617,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyGenerations")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_generations_request.ListPolicyGenerationsRequest = {
@@ -12702,7 +12700,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyGenerationSummary")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_generation_summary_request.GetPolicyGenerationSummaryRequest = {
@@ -12762,7 +12760,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyGenerationAssets")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_generation_assets_request.ListPolicyGenerationAssetsRequest = {
@@ -12854,7 +12852,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyGenerationSummaries")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_generation_summaries_request.ListPolicyGenerationSummariesRequest = {
@@ -12962,7 +12960,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_request
 
-            return capo_bedrock_agentcore_control.types.create_policy_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_request._redact_sensitive(
                 input_
             )
 
@@ -12971,11 +12969,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_response
 
-            return capo_bedrock_agentcore_control.types.create_policy_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -13045,11 +13043,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_policy_response
 
-            return capo_bedrock_agentcore_control.types.get_policy_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicy", redact_output=_redact_output),
         )
@@ -13253,7 +13251,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_request
 
-            return capo_bedrock_agentcore_control.types.update_policy_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_request._redact_sensitive(
                 input_
             )
 
@@ -13262,11 +13260,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_response
 
-            return capo_bedrock_agentcore_control.types.update_policy_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -13335,11 +13333,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_policy_response
 
-            return capo_bedrock_agentcore_control.types.delete_policy_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeletePolicy", redact_output=_redact_output),
         )
@@ -13407,11 +13405,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_policies_response
 
-            return capo_bedrock_agentcore_control.types.list_policies_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPolicies", redact_output=_redact_output),
         )
@@ -13501,7 +13499,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicySummary")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_summary_request.GetPolicySummaryRequest = {
@@ -13563,7 +13561,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicySummaries")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_summaries_request.ListPolicySummariesRequest = {
@@ -13685,11 +13683,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_registry_record_request
 
-            return capo_bedrock_agentcore_control.types.create_registry_record_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_registry_record_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRegistryRecord", redact_input=_redact_input),
         )
@@ -13762,11 +13760,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_registry_record_response
 
-            return capo_bedrock_agentcore_control.types.get_registry_record_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRegistryRecord", redact_output=_redact_output),
         )
@@ -13855,7 +13853,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_record_request
 
-            return capo_bedrock_agentcore_control.types.update_registry_record_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_record_request._redact_sensitive(
                 input_
             )
 
@@ -13864,11 +13862,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_record_response
 
-            return capo_bedrock_agentcore_control.types.update_registry_record_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistryRecord",
@@ -13942,7 +13940,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistryRecord")
         )
         input_: capo_bedrock_agentcore_control.types.delete_registry_record_request.DeleteRegistryRecordRequest = {
@@ -14018,11 +14016,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_registry_records_response
 
-            return capo_bedrock_agentcore_control.types.list_registry_records_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRegistryRecords", redact_output=_redact_output),
         )
@@ -14125,7 +14123,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitRegistryRecordForApproval")
         )
         input_: capo_bedrock_agentcore_control.types.submit_registry_record_for_approval_request.SubmitRegistryRecordForApprovalRequest = {
@@ -14182,7 +14180,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegistryRecordStatus")
         )
         input_: capo_bedrock_agentcore_control.types.update_registry_record_status_request.UpdateRegistryRecordStatusRequest = {
@@ -14260,11 +14258,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_registry_request
 
-            return capo_bedrock_agentcore_control.types.create_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_registry_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRegistry", redact_input=_redact_input),
         )
@@ -14332,11 +14330,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_registry_response
 
-            return capo_bedrock_agentcore_control.types.get_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRegistry", redact_output=_redact_output),
         )
@@ -14409,7 +14407,7 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_request
 
-            return capo_bedrock_agentcore_control.types.update_registry_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_request._redact_sensitive(
                 input_
             )
 
@@ -14418,11 +14416,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_registry_response
 
-            return capo_bedrock_agentcore_control.types.update_registry_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_registry_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistry",
@@ -14485,7 +14483,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_bedrock_agentcore_control.types.delete_registry_request.DeleteRegistryRequest = {
@@ -14552,11 +14550,11 @@ class BedrockAgentCoreControlClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_registries_response
 
-            return capo_bedrock_agentcore_control.types.list_registries_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_registries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRegistries", redact_output=_redact_output),
         )
@@ -14654,7 +14652,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkloadIdentity")
         )
         input_: capo_bedrock_agentcore_control.types.create_workload_identity_request.CreateWorkloadIdentityRequest = {
@@ -14710,7 +14708,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkloadIdentity")
         )
         input_: capo_bedrock_agentcore_control.types.get_workload_identity_request.GetWorkloadIdentityRequest = {
@@ -14765,7 +14763,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkloadIdentity")
         )
         input_: capo_bedrock_agentcore_control.types.update_workload_identity_request.UpdateWorkloadIdentityRequest = {
@@ -14819,7 +14817,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkloadIdentity")
         )
         input_: capo_bedrock_agentcore_control.types.delete_workload_identity_request.DeleteWorkloadIdentityRequest = {
@@ -14871,7 +14869,7 @@ class BedrockAgentCoreControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadIdentities")
         )
         input_: capo_bedrock_agentcore_control.types.list_workload_identities_request.ListWorkloadIdentitiesRequest = {}

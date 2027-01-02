@@ -16,13 +16,13 @@ class DescribeExportTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeExportTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeExportTasksResult:
     out: DescribeExportTasksResult = {}  # type: ignore[typeddict-item]
     child_export_tasks = el.find("exportTaskSet")
     if child_export_tasks is not None:
         import capo_ec2.types.export_task_list
 
-        out["export_tasks"] = capo_ec2.types.export_task_list.deserialize_ec2_query(
+        out["export_tasks"] = capo_ec2.types.export_task_list._deserialize_ec2_query(
             child_export_tasks
         )
     return out

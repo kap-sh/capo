@@ -17,7 +17,7 @@ class LocalizedString(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LocalizedString:
+def _deserialize_json(data: dict) -> LocalizedString:
     out: LocalizedString = {}  # type: ignore[typeddict-item]
     if data.get("Language") is not None:
         out["language"] = data["Language"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> LocalizedString:
     return out
 
 
-def redact_sensitive(value: LocalizedString) -> dict[str, Any]:
+def _redact_sensitive(value: LocalizedString) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

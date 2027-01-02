@@ -9,10 +9,10 @@ DimensionList: TypeAlias = list["capo_sustainability.types.dimension.Dimension"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionList) -> list:
+def _serialize_json(value: DimensionList) -> list:
     import capo_sustainability.types.dimension
 
     out: list = []
     for item in value:
-        out.append(capo_sustainability.types.dimension.serialize_json(item))
+        out.append(capo_sustainability.types.dimension._serialize_json(item))
     return out

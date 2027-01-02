@@ -10,6 +10,6 @@ class CreateConfigurationSetTrackingOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateConfigurationSetTrackingOptionsResponse:
+def _deserialize_query(el: Element) -> CreateConfigurationSetTrackingOptionsResponse:
     out: CreateConfigurationSetTrackingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

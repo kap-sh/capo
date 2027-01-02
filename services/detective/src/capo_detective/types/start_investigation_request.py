@@ -22,18 +22,18 @@ class StartInvestigationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInvestigationRequest) -> dict:
+def _serialize_json(value: StartInvestigationRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     out["EntityArn"] = value["entity_arn"]
     import capo_detective.types.timestamp
 
-    out["ScopeStartTime"] = capo_detective.types.timestamp.serialize_json(
+    out["ScopeStartTime"] = capo_detective.types.timestamp._serialize_json(
         value["scope_start_time"]
     )
     import capo_detective.types.timestamp
 
-    out["ScopeEndTime"] = capo_detective.types.timestamp.serialize_json(
+    out["ScopeEndTime"] = capo_detective.types.timestamp._serialize_json(
         value["scope_end_time"]
     )
     return out

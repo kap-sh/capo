@@ -9,12 +9,12 @@ CheckDetails: TypeAlias = list["capo_wellarchitected.types.check_detail.CheckDet
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CheckDetails:
+def _deserialize_json(data: list) -> CheckDetails:
     import capo_wellarchitected.types.check_detail
 
     out: CheckDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.check_detail.deserialize_json(item))
+        out.append(capo_wellarchitected.types.check_detail._deserialize_json(item))
     return out

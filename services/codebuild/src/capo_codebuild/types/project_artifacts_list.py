@@ -11,16 +11,16 @@ ProjectArtifactsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectArtifactsList) -> list:
+def _serialize_aws_json_1_1(value: ProjectArtifactsList) -> list:
     import capo_codebuild.types.project_artifacts
 
     out: list = []
     for item in value:
-        out.append(capo_codebuild.types.project_artifacts.serialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.project_artifacts._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProjectArtifactsList:
+def _deserialize_aws_json_1_1(data: list) -> ProjectArtifactsList:
     import capo_codebuild.types.project_artifacts
 
     out: ProjectArtifactsList = []
@@ -28,27 +28,27 @@ def deserialize_aws_json_1_1(data: list) -> ProjectArtifactsList:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.project_artifacts.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.project_artifacts._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectArtifactsList) -> list:
+def _serialize_cbor(value: ProjectArtifactsList) -> list:
     import capo_codebuild.types.project_artifacts
 
     out: list = []
     for item in value:
-        out.append(capo_codebuild.types.project_artifacts.serialize_cbor(item))
+        out.append(capo_codebuild.types.project_artifacts._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ProjectArtifactsList:
+def _deserialize_cbor(data: list) -> ProjectArtifactsList:
     import capo_codebuild.types.project_artifacts
 
     out: ProjectArtifactsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.project_artifacts.deserialize_cbor(item))
+        out.append(capo_codebuild.types.project_artifacts._deserialize_cbor(item))
     return out

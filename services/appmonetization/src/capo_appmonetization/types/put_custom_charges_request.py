@@ -23,11 +23,11 @@ class PutCustomChargesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCustomChargesRequest) -> dict:
+def _serialize_json(value: PutCustomChargesRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.custom_charge_list
 
-    out["charges"] = capo_appmonetization.types.custom_charge_list.serialize_json(
+    out["charges"] = capo_appmonetization.types.custom_charge_list._serialize_json(
         value["charges"]
     )
     return out

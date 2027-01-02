@@ -36,7 +36,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSummary:
+def _deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> ApplicationSummary:
     if data.get("Status") is not None:
         import capo_gameliftstreams.types.application_status
 
-        out["status"] = capo_gameliftstreams.types.application_status.deserialize_json(
+        out["status"] = capo_gameliftstreams.types.application_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_gameliftstreams.types.runtime_environment
 
         out["runtime_environment"] = (
-            capo_gameliftstreams.types.runtime_environment.deserialize_json(
+            capo_gameliftstreams.types.runtime_environment._deserialize_json(
                 data["RuntimeEnvironment"]
             )
         )

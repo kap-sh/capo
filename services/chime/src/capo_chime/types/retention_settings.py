@@ -21,13 +21,13 @@ class RetentionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionSettings) -> dict:
+def _serialize_json(value: RetentionSettings) -> dict:
     out: dict = {}
     if "room_retention_settings" in value:
         import capo_chime.types.room_retention_settings
 
         out["RoomRetentionSettings"] = (
-            capo_chime.types.room_retention_settings.serialize_json(
+            capo_chime.types.room_retention_settings._serialize_json(
                 value["room_retention_settings"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RetentionSettings) -> dict:
         import capo_chime.types.conversation_retention_settings
 
         out["ConversationRetentionSettings"] = (
-            capo_chime.types.conversation_retention_settings.serialize_json(
+            capo_chime.types.conversation_retention_settings._serialize_json(
                 value["conversation_retention_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RetentionSettings:
+def _deserialize_json(data: dict) -> RetentionSettings:
     out: RetentionSettings = {}  # type: ignore[typeddict-item]
     if data.get("RoomRetentionSettings") is not None:
         import capo_chime.types.room_retention_settings
 
         out["room_retention_settings"] = (
-            capo_chime.types.room_retention_settings.deserialize_json(
+            capo_chime.types.room_retention_settings._deserialize_json(
                 data["RoomRetentionSettings"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RetentionSettings:
         import capo_chime.types.conversation_retention_settings
 
         out["conversation_retention_settings"] = (
-            capo_chime.types.conversation_retention_settings.deserialize_json(
+            capo_chime.types.conversation_retention_settings._deserialize_json(
                 data["ConversationRetentionSettings"]
             )
         )

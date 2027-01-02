@@ -11,7 +11,7 @@ SavingsPlansUtilizationDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SavingsPlansUtilizationDetails:
+def _deserialize_aws_json_1_1(data: list) -> SavingsPlansUtilizationDetails:
     import capo_cost_explorer.types.savings_plans_utilization_detail
 
     out: SavingsPlansUtilizationDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SavingsPlansUtilizationDetails:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.savings_plans_utilization_detail.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization_detail._deserialize_aws_json_1_1(
                 item
             )
         )

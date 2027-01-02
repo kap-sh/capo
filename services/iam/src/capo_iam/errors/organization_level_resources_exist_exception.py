@@ -17,7 +17,7 @@ class OrganizationLevelResourcesExistException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrganizationLevelResourcesExistException_:
+def _deserialize_query(el: Element) -> OrganizationLevelResourcesExistException_:
     out: OrganizationLevelResourcesExistException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class OrganizationLevelResourcesExistException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "OrganizationLevelResourcesExistException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

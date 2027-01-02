@@ -11,7 +11,7 @@ PolicyInformationProviderParameterTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyInformationProviderParameterTypes:
+def _deserialize_json(data: list) -> PolicyInformationProviderParameterTypes:
     import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
 
     out: PolicyInformationProviderParameterTypes = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PolicyInformationProviderParameterTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type._deserialize_json(
                 item
             )
         )

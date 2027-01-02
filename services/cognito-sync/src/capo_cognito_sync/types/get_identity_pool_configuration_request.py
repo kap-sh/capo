@@ -14,6 +14,6 @@ class GetIdentityPoolConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentityPoolConfigurationRequest) -> dict:
+def _serialize_json(value: GetIdentityPoolConfigurationRequest) -> dict:
     out: dict = {}
     return out

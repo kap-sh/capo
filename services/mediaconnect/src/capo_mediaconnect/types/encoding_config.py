@@ -18,13 +18,13 @@ class EncodingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodingConfig) -> dict:
+def _serialize_json(value: EncodingConfig) -> dict:
     out: dict = {}
     if "encoding_profile" in value:
         import capo_mediaconnect.types.encoding_profile
 
         out["encodingProfile"] = (
-            capo_mediaconnect.types.encoding_profile.serialize_json(
+            capo_mediaconnect.types.encoding_profile._serialize_json(
                 value["encoding_profile"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: EncodingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncodingConfig:
+def _deserialize_json(data: dict) -> EncodingConfig:
     out: EncodingConfig = {}  # type: ignore[typeddict-item]
     if data.get("encodingProfile") is not None:
         import capo_mediaconnect.types.encoding_profile
 
         out["encoding_profile"] = (
-            capo_mediaconnect.types.encoding_profile.deserialize_json(
+            capo_mediaconnect.types.encoding_profile._deserialize_json(
                 data["encodingProfile"]
             )
         )

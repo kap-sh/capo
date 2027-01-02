@@ -11,7 +11,7 @@ RestoreAccessBackupVaultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RestoreAccessBackupVaultList:
+def _deserialize_json(data: list) -> RestoreAccessBackupVaultList:
     import capo_backup.types.restore_access_backup_vault_list_member
 
     out: RestoreAccessBackupVaultList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RestoreAccessBackupVaultList:
         if item is None:
             continue
         out.append(
-            capo_backup.types.restore_access_backup_vault_list_member.deserialize_json(
+            capo_backup.types.restore_access_backup_vault_list_member._deserialize_json(
                 item
             )
         )

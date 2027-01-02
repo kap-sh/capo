@@ -14,13 +14,13 @@ class S3File(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3File) -> dict:
+def _serialize_json(value: S3File) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     return out
 
 
-def deserialize_json(data: dict) -> S3File:
+def _deserialize_json(data: dict) -> S3File:
     out: S3File = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> S3File:
     return out
 
 
-def redact_sensitive(value: S3File) -> dict[str, Any]:
+def _redact_sensitive(value: S3File) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

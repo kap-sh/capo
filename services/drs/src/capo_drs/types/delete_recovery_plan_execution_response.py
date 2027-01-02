@@ -14,7 +14,7 @@ class DeleteRecoveryPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRecoveryPlanExecutionResponse:
+def _deserialize_json(data: dict) -> DeleteRecoveryPlanExecutionResponse:
     out: DeleteRecoveryPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutionArn") is not None:
         out["recovery_plan_execution_arn"] = data["recoveryPlanExecutionArn"]

@@ -11,7 +11,7 @@ ListGeofenceCollectionsResponseEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListGeofenceCollectionsResponseEntryList:
+def _deserialize_json(data: list) -> ListGeofenceCollectionsResponseEntryList:
     import capo_location.types.list_geofence_collections_response_entry
 
     out: ListGeofenceCollectionsResponseEntryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ListGeofenceCollectionsResponseEntryList:
         if item is None:
             continue
         out.append(
-            capo_location.types.list_geofence_collections_response_entry.deserialize_json(
+            capo_location.types.list_geofence_collections_response_entry._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListGeofenceCollectionsResponseEntryList) -> list[Any]:
+def _redact_sensitive(value: ListGeofenceCollectionsResponseEntryList) -> list[Any]:
     import capo_location.types.list_geofence_collections_response_entry
 
     return [
-        capo_location.types.list_geofence_collections_response_entry.redact_sensitive(
+        capo_location.types.list_geofence_collections_response_entry._redact_sensitive(
             item
         )
         for item in value

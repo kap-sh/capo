@@ -24,7 +24,7 @@ class ComplianceByResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceByResource:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceByResource:
     out: ComplianceByResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceByResource:
         import capo_config_service.types.compliance
 
         out["compliance"] = (
-            capo_config_service.types.compliance.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance._deserialize_aws_json_1_1(
                 data["Compliance"]
             )
         )

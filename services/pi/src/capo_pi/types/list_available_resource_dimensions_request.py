@@ -31,17 +31,17 @@ class ListAvailableResourceDimensionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailableResourceDimensionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAvailableResourceDimensionsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.dimensions_metric_list
 
-    out["Metrics"] = capo_pi.types.dimensions_metric_list.serialize_aws_json_1_1(
+    out["Metrics"] = capo_pi.types.dimensions_metric_list._serialize_aws_json_1_1(
         value["metrics"]
     )
     if "max_results" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListAvailableResourceDimensionsRequest) -> dic
         import capo_pi.types.authorized_actions_list
 
         out["AuthorizedActions"] = (
-            capo_pi.types.authorized_actions_list.serialize_aws_json_1_1(
+            capo_pi.types.authorized_actions_list._serialize_aws_json_1_1(
                 value["authorized_actions"]
             )
         )
@@ -60,17 +60,17 @@ def serialize_aws_json_1_1(value: ListAvailableResourceDimensionsRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAvailableResourceDimensionsRequest) -> dict:
+def _serialize_cbor(value: ListAvailableResourceDimensionsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.dimensions_metric_list
 
-    out["Metrics"] = capo_pi.types.dimensions_metric_list.serialize_cbor(
+    out["Metrics"] = capo_pi.types.dimensions_metric_list._serialize_cbor(
         value["metrics"]
     )
     if "max_results" in value:
@@ -80,7 +80,9 @@ def serialize_cbor(value: ListAvailableResourceDimensionsRequest) -> dict:
     if "authorized_actions" in value:
         import capo_pi.types.authorized_actions_list
 
-        out["AuthorizedActions"] = capo_pi.types.authorized_actions_list.serialize_cbor(
-            value["authorized_actions"]
+        out["AuthorizedActions"] = (
+            capo_pi.types.authorized_actions_list._serialize_cbor(
+                value["authorized_actions"]
+            )
         )
     return out

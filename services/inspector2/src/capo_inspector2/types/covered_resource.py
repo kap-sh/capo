@@ -58,7 +58,7 @@ class CoveredResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoveredResource:
+def _deserialize_json(data: dict) -> CoveredResource:
     out: CoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> CoveredResource:
     if data.get("scanStatus") is not None:
         import capo_inspector2.types.scan_status
 
-        out["scan_status"] = capo_inspector2.types.scan_status.deserialize_json(
+        out["scan_status"] = capo_inspector2.types.scan_status._deserialize_json(
             data["scanStatus"]
         )
     if data.get("resourceMetadata") is not None:
         import capo_inspector2.types.resource_scan_metadata
 
         out["resource_metadata"] = (
-            capo_inspector2.types.resource_scan_metadata.deserialize_json(
+            capo_inspector2.types.resource_scan_metadata._deserialize_json(
                 data["resourceMetadata"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CoveredResource:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_scanned_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastScannedAt"]
             )
         )

@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "IdempotentParameterMismatch":
-            raise capo_ssm.errors.idempotent_parameter_mismatch.IdempotentParameterMismatch.from_aws_json_1_1(
+            raise capo_ssm.errors.idempotent_parameter_mismatch.IdempotentParameterMismatch._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_ssm.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_patch_baseline_result.CreatePatchBaselineResult:
     out: capo_ssm.types.create_patch_baseline_result.CreatePatchBaselineResult = (
-        capo_ssm.types.create_patch_baseline_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_patch_baseline_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_patch_baseline_result.CreatePatchBaselineResult:
     out: capo_ssm.types.create_patch_baseline_result.CreatePatchBaselineResult = (
-        capo_ssm.types.create_patch_baseline_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_patch_baseline_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -122,7 +122,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.CreatePatchBaseline"
     body: bytes | None = json.dumps(
-        capo_ssm.types.create_patch_baseline_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.create_patch_baseline_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

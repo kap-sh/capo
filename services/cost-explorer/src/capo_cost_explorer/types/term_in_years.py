@@ -9,9 +9,9 @@ TermInYears: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TermInYears) -> str:
+def _serialize_aws_json_1_1(value: TermInYears) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TermInYears:
+def _deserialize_aws_json_1_1(data: str) -> TermInYears:
     return cast(TermInYears, data)

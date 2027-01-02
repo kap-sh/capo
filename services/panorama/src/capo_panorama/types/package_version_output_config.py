@@ -20,7 +20,7 @@ class PackageVersionOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionOutputConfig) -> dict:
+def _serialize_json(value: PackageVersionOutputConfig) -> dict:
     out: dict = {}
     out["PackageName"] = value["package_name"]
     out["PackageVersion"] = value["package_version"]
@@ -28,7 +28,7 @@ def serialize_json(value: PackageVersionOutputConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PackageVersionOutputConfig:
+def _deserialize_json(data: dict) -> PackageVersionOutputConfig:
     out: PackageVersionOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("PackageName") is not None:
         out["package_name"] = data["PackageName"]

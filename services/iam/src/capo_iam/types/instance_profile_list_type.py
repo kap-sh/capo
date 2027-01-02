@@ -13,19 +13,19 @@ instanceProfileListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> instanceProfileListType:
+def _deserialize_query(el: Element) -> instanceProfileListType:
     import capo_iam.types.instance_profile
 
     out: instanceProfileListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.instance_profile.deserialize_query(child))
+        out.append(capo_iam.types.instance_profile._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> instanceProfileListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> instanceProfileListType:
     import capo_iam.types.instance_profile
 
     out: instanceProfileListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.instance_profile.deserialize_query(child))
+        out.append(capo_iam.types.instance_profile._deserialize_query(child))
     return out

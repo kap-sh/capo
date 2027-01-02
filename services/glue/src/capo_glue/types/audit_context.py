@@ -26,7 +26,7 @@ class AuditContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuditContext) -> dict:
+def _serialize_aws_json_1_1(value: AuditContext) -> dict:
     out: dict = {}
     if "additional_audit_context" in value:
         out["AdditionalAuditContext"] = value["additional_audit_context"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: AuditContext) -> dict:
         import capo_glue.types.audit_column_names_list
 
         out["RequestedColumns"] = (
-            capo_glue.types.audit_column_names_list.serialize_aws_json_1_1(
+            capo_glue.types.audit_column_names_list._serialize_aws_json_1_1(
                 value["requested_columns"]
             )
         )

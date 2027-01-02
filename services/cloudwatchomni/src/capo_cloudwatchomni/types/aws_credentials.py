@@ -24,7 +24,7 @@ class AwsCredentials(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AwsCredentials:
+def _deserialize_cbor(data: dict) -> AwsCredentials:
     out: AwsCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> AwsCredentials:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["expiration"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["expiration"]
             )
         )

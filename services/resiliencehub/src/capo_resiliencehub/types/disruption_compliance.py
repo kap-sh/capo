@@ -34,7 +34,7 @@ class DisruptionCompliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisruptionCompliance:
+def _deserialize_json(data: dict) -> DisruptionCompliance:
     out: DisruptionCompliance = {}  # type: ignore[typeddict-item]
     if data.get("achievableRtoInSecs") is not None:
         out["achievable_rto_in_secs"] = data["achievableRtoInSecs"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DisruptionCompliance:
         import capo_resiliencehub.types.compliance_status
 
         out["compliance_status"] = (
-            capo_resiliencehub.types.compliance_status.deserialize_json(
+            capo_resiliencehub.types.compliance_status._deserialize_json(
                 data["complianceStatus"]
             )
         )

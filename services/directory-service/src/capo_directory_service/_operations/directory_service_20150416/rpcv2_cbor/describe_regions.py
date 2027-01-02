@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_cbor(
+            raise capo_directory_service.errors.client_exception.ClientException._from_cbor(
                 data, message, response=response
             )
         case "DirectoryDoesNotExistException":
-            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException.from_cbor(
+            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_directory_service.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_directory_service.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_cbor(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException.from_cbor(
+            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.describe_regions_result.DescribeRegionsResult:
     out: capo_directory_service.types.describe_regions_result.DescribeRegionsResult = (
-        capo_directory_service.types.describe_regions_result.deserialize_cbor(
+        capo_directory_service.types.describe_regions_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.describe_regions_result.DescribeRegionsResult:
     out: capo_directory_service.types.describe_regions_result.DescribeRegionsResult = (
-        capo_directory_service.types.describe_regions_result.deserialize_cbor(
+        capo_directory_service.types.describe_regions_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -139,7 +139,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_directory_service.types.describe_regions_request.serialize_cbor(input_)
+        capo_directory_service.types.describe_regions_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

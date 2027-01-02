@@ -7,9 +7,9 @@ PeriodType: TypeAlias = Literal["MONTHLY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodType) -> str:
+def _serialize_json(value: PeriodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PeriodType:
+def _deserialize_json(data: str) -> PeriodType:
     return cast(PeriodType, data)

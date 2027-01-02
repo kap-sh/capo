@@ -59,7 +59,7 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
     if "type" in value:
         import capo_ivs.types.channel_type
 
-        out["type"] = capo_ivs.types.channel_type.serialize_json(value["type"])
+        out["type"] = capo_ivs.types.channel_type._serialize_json(value["type"])
     out["authorized"] = value.get("authorized", False)
     if "recording_configuration_arn" in value:
         out["recordingConfigurationArn"] = value["recording_configuration_arn"]
@@ -77,14 +77,14 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
     if "preset" in value:
         import capo_ivs.types.transcode_preset
 
-        out["preset"] = capo_ivs.types.transcode_preset.serialize_json(value["preset"])
+        out["preset"] = capo_ivs.types.transcode_preset._serialize_json(value["preset"])
     if "playback_restriction_policy_arn" in value:
         out["playbackRestrictionPolicyArn"] = value["playback_restriction_policy_arn"]
     if "multitrack_input_configuration" in value:
         import capo_ivs.types.multitrack_input_configuration
 
         out["multitrackInputConfiguration"] = (
-            capo_ivs.types.multitrack_input_configuration.serialize_json(
+            capo_ivs.types.multitrack_input_configuration._serialize_json(
                 value["multitrack_input_configuration"]
             )
         )

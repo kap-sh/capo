@@ -19,20 +19,20 @@ class MediaCapturePipelineSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaCapturePipelineSourceConfiguration) -> dict:
+def _serialize_json(value: MediaCapturePipelineSourceConfiguration) -> dict:
     out: dict = {}
     out["MediaPipelineArn"] = value["media_pipeline_arn"]
     import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration
 
     out["ChimeSdkMeetingConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration._serialize_json(
             value["chime_sdk_meeting_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaCapturePipelineSourceConfiguration:
+def _deserialize_json(data: dict) -> MediaCapturePipelineSourceConfiguration:
     out: MediaCapturePipelineSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineArn") is not None:
         out["media_pipeline_arn"] = data["MediaPipelineArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MediaCapturePipelineSourceConfiguration:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration
 
         out["chime_sdk_meeting_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_concatenation_configuration._deserialize_json(
                 data["ChimeSdkMeetingConfiguration"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> MediaCapturePipelineSourceConfiguration:
     return out
 
 
-def redact_sensitive(value: MediaCapturePipelineSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MediaCapturePipelineSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_pipeline_arn" in value:
         out["media_pipeline_arn"] = "*** Sensitive Data Redacted ***"

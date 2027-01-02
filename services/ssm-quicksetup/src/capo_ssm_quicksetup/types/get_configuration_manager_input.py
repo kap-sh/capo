@@ -9,6 +9,6 @@ class GetConfigurationManagerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationManagerInput) -> dict:
+def _serialize_json(value: GetConfigurationManagerInput) -> dict:
     out: dict = {}
     return out

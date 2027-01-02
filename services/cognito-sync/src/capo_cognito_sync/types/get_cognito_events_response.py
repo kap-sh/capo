@@ -14,10 +14,10 @@ class GetCognitoEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCognitoEventsResponse:
+def _deserialize_json(data: dict) -> GetCognitoEventsResponse:
     out: GetCognitoEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_cognito_sync.types.events
 
-        out["events"] = capo_cognito_sync.types.events.deserialize_json(data["Events"])
+        out["events"] = capo_cognito_sync.types.events._deserialize_json(data["Events"])
     return out

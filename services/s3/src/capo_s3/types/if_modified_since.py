@@ -9,7 +9,7 @@ IfModifiedSince: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: IfModifiedSince) -> str:
+def _to_xml_text(value: IfModifiedSince) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -18,5 +18,5 @@ def to_xml_text(value: IfModifiedSince) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def serialize_xml(value: IfModifiedSince, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: IfModifiedSince, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

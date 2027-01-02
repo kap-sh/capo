@@ -23,23 +23,23 @@ class PutTaxExemptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTaxExemptionRequest) -> dict:
+def _serialize_json(value: PutTaxExemptionRequest) -> dict:
     out: dict = {}
     import capo_taxsettings.types.account_ids
 
-    out["accountIds"] = capo_taxsettings.types.account_ids.serialize_json(
+    out["accountIds"] = capo_taxsettings.types.account_ids._serialize_json(
         value["account_ids"]
     )
     import capo_taxsettings.types.authority
 
-    out["authority"] = capo_taxsettings.types.authority.serialize_json(
+    out["authority"] = capo_taxsettings.types.authority._serialize_json(
         value["authority"]
     )
     out["exemptionType"] = value["exemption_type"]
     import capo_taxsettings.types.exemption_certificate
 
     out["exemptionCertificate"] = (
-        capo_taxsettings.types.exemption_certificate.serialize_json(
+        capo_taxsettings.types.exemption_certificate._serialize_json(
             value["exemption_certificate"]
         )
     )

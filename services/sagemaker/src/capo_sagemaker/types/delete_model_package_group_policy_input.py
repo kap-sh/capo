@@ -14,7 +14,7 @@ class DeleteModelPackageGroupPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelPackageGroupPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelPackageGroupPolicyInput) -> dict:
     out: dict = {}
     if "model_package_group_name" in value:
         out["ModelPackageGroupName"] = value["model_package_group_name"]

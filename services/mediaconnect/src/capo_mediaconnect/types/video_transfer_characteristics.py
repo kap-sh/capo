@@ -23,5 +23,5 @@ VideoTransferCharacteristics: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VideoTransferCharacteristics:
+def _deserialize_json(data: str) -> VideoTransferCharacteristics:
     return cast(VideoTransferCharacteristics, data)

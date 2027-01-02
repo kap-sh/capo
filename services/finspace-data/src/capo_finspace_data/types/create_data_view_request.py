@@ -38,7 +38,7 @@ class CreateDataViewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataViewRequest) -> dict:
+def _serialize_json(value: CreateDataViewRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -47,14 +47,14 @@ def serialize_json(value: CreateDataViewRequest) -> dict:
     if "sort_columns" in value:
         import capo_finspace_data.types.sort_column_list
 
-        out["sortColumns"] = capo_finspace_data.types.sort_column_list.serialize_json(
+        out["sortColumns"] = capo_finspace_data.types.sort_column_list._serialize_json(
             value["sort_columns"]
         )
     if "partition_columns" in value:
         import capo_finspace_data.types.partition_column_list
 
         out["partitionColumns"] = (
-            capo_finspace_data.types.partition_column_list.serialize_json(
+            capo_finspace_data.types.partition_column_list._serialize_json(
                 value["partition_columns"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: CreateDataViewRequest) -> dict:
     import capo_finspace_data.types.data_view_destination_type_params
 
     out["destinationTypeParams"] = (
-        capo_finspace_data.types.data_view_destination_type_params.serialize_json(
+        capo_finspace_data.types.data_view_destination_type_params._serialize_json(
             value["destination_type_params"]
         )
     )

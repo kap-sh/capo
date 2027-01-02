@@ -34,7 +34,7 @@ class TimelineEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimelineEvent:
+def _deserialize_json(data: dict) -> TimelineEvent:
     out: TimelineEvent = {}  # type: ignore[typeddict-item]
     if data.get("incidentRecordArn") is not None:
         out["incident_record_arn"] = data["incidentRecordArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TimelineEvent:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["event_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["eventTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TimelineEvent:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["event_updated_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["eventUpdatedTime"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> TimelineEvent:
         import capo_ssm_incidents.types.event_reference_list
 
         out["event_references"] = (
-            capo_ssm_incidents.types.event_reference_list.deserialize_json(
+            capo_ssm_incidents.types.event_reference_list._deserialize_json(
                 data["eventReferences"]
             )
         )

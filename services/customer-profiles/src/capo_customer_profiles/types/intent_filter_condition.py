@@ -22,32 +22,32 @@ class IntentFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterCondition) -> dict:
+def _serialize_json(value: IntentFilterCondition) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.intent
 
-    out["Intent"] = capo_customer_profiles.types.intent.serialize_json(value["intent"])
+    out["Intent"] = capo_customer_profiles.types.intent._serialize_json(value["intent"])
     import capo_customer_profiles.types.intent_filter_comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_customer_profiles.types.intent_filter_comparison_operator.serialize_json(
+        capo_customer_profiles.types.intent_filter_comparison_operator._serialize_json(
             value["comparison_operator"]
         )
     )
     import capo_customer_profiles.types.intent_filter_values
 
-    out["Values"] = capo_customer_profiles.types.intent_filter_values.serialize_json(
+    out["Values"] = capo_customer_profiles.types.intent_filter_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> IntentFilterCondition:
+def _deserialize_json(data: dict) -> IntentFilterCondition:
     out: IntentFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Intent") is not None:
         import capo_customer_profiles.types.intent
 
-        out["intent"] = capo_customer_profiles.types.intent.deserialize_json(
+        out["intent"] = capo_customer_profiles.types.intent._deserialize_json(
             data["Intent"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> IntentFilterCondition:
         import capo_customer_profiles.types.intent_filter_comparison_operator
 
         out["comparison_operator"] = (
-            capo_customer_profiles.types.intent_filter_comparison_operator.deserialize_json(
+            capo_customer_profiles.types.intent_filter_comparison_operator._deserialize_json(
                 data["ComparisonOperator"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> IntentFilterCondition:
         import capo_customer_profiles.types.intent_filter_values
 
         out["values"] = (
-            capo_customer_profiles.types.intent_filter_values.deserialize_json(
+            capo_customer_profiles.types.intent_filter_values._deserialize_json(
                 data["Values"]
             )
         )

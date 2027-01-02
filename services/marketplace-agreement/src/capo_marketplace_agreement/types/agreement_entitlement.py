@@ -37,13 +37,13 @@ class AgreementEntitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
     out: AgreementEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         import capo_marketplace_agreement.types.resource
 
         out["resource"] = (
-            capo_marketplace_agreement.types.resource.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.resource._deserialize_aws_json_1_0(
                 data["resource"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
         import capo_marketplace_agreement.types.agreement_entitlement_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_entitlement_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
         import capo_marketplace_agreement.types.agreement_entitlement_status_reason_code
 
         out["status_reason_code"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code._deserialize_aws_json_1_0(
                 data["statusReasonCode"]
             )
         )
@@ -73,12 +73,12 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementEntitlement:
+def _deserialize_cbor(data: dict) -> AgreementEntitlement:
     out: AgreementEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         import capo_marketplace_agreement.types.resource
 
-        out["resource"] = capo_marketplace_agreement.types.resource.deserialize_cbor(
+        out["resource"] = capo_marketplace_agreement.types.resource._deserialize_cbor(
             data["resource"]
         )
     if data.get("type") is not None:
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> AgreementEntitlement:
         import capo_marketplace_agreement.types.agreement_entitlement_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_entitlement_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> AgreementEntitlement:
         import capo_marketplace_agreement.types.agreement_entitlement_status_reason_code
 
         out["status_reason_code"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code._deserialize_cbor(
                 data["statusReasonCode"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> AgreementEntitlement:
     return out
 
 
-def redact_sensitive(value: AgreementEntitlement) -> dict[str, Any]:
+def _redact_sensitive(value: AgreementEntitlement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "registration_token" in value:
         out["registration_token"] = "*** Sensitive Data Redacted ***"

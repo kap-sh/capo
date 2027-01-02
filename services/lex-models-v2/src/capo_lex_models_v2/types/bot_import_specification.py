@@ -36,20 +36,20 @@ class BotImportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotImportSpecification) -> dict:
+def _serialize_json(value: BotImportSpecification) -> dict:
     out: dict = {}
     out["botName"] = value["bot_name"]
     out["roleArn"] = value["role_arn"]
     import capo_lex_models_v2.types.data_privacy
 
-    out["dataPrivacy"] = capo_lex_models_v2.types.data_privacy.serialize_json(
+    out["dataPrivacy"] = capo_lex_models_v2.types.data_privacy._serialize_json(
         value["data_privacy"]
     )
     if "error_log_settings" in value:
         import capo_lex_models_v2.types.error_log_settings
 
         out["errorLogSettings"] = (
-            capo_lex_models_v2.types.error_log_settings.serialize_json(
+            capo_lex_models_v2.types.error_log_settings._serialize_json(
                 value["error_log_settings"]
             )
         )
@@ -58,19 +58,19 @@ def serialize_json(value: BotImportSpecification) -> dict:
     if "bot_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["botTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["botTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["bot_tags"]
         )
     if "test_bot_alias_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["testBotAliasTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["testBotAliasTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["test_bot_alias_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BotImportSpecification:
+def _deserialize_json(data: dict) -> BotImportSpecification:
     out: BotImportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botName") is not None:
         out["bot_name"] = data["botName"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> BotImportSpecification:
     if data.get("dataPrivacy") is not None:
         import capo_lex_models_v2.types.data_privacy
 
-        out["data_privacy"] = capo_lex_models_v2.types.data_privacy.deserialize_json(
+        out["data_privacy"] = capo_lex_models_v2.types.data_privacy._deserialize_json(
             data["dataPrivacy"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> BotImportSpecification:
         import capo_lex_models_v2.types.error_log_settings
 
         out["error_log_settings"] = (
-            capo_lex_models_v2.types.error_log_settings.deserialize_json(
+            capo_lex_models_v2.types.error_log_settings._deserialize_json(
                 data["errorLogSettings"]
             )
         )
@@ -101,13 +101,13 @@ def deserialize_json(data: dict) -> BotImportSpecification:
     if data.get("botTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["bot_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["bot_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["botTags"]
         )
     if data.get("testBotAliasTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["test_bot_alias_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["test_bot_alias_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["testBotAliasTags"]
         )
     return out

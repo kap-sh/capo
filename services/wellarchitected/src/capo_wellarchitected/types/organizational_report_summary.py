@@ -29,7 +29,7 @@ class OrganizationalReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationalReportSummary:
+def _deserialize_json(data: dict) -> OrganizationalReportSummary:
     out: OrganizationalReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> OrganizationalReportSummary:
         import capo_wellarchitected.types.organizational_report_state
 
         out["state"] = (
-            capo_wellarchitected.types.organizational_report_state.deserialize_json(
+            capo_wellarchitected.types.organizational_report_state._deserialize_json(
                 data["state"]
             )
         )

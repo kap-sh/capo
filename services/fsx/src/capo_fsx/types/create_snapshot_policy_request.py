@@ -36,7 +36,7 @@ class CreateSnapshotPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapshotPolicyRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -52,12 +52,12 @@ def serialize_aws_json_1_1(value: CreateSnapshotPolicyRequest) -> dict:
         import capo_fsx.types.snapshot_policy_schedule_list
 
         out["Schedules"] = (
-            capo_fsx.types.snapshot_policy_schedule_list.serialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_schedule_list._serialize_aws_json_1_1(
                 value["schedules"]
             )
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

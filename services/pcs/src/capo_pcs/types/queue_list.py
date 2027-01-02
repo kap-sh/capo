@@ -9,12 +9,12 @@ QueueList: TypeAlias = list["capo_pcs.types.queue_summary.QueueSummary"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> QueueList:
+def _deserialize_aws_json_1_0(data: list) -> QueueList:
     import capo_pcs.types.queue_summary
 
     out: QueueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pcs.types.queue_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.queue_summary._deserialize_aws_json_1_0(item))
     return out

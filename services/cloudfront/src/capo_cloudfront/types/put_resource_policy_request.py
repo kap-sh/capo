@@ -18,7 +18,7 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutResourcePolicyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutResourcePolicyRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ResourceArn").text = str(value["resource_arn"])
     SubElement(el, "PolicyDocument").text = str(value["policy_document"])

@@ -11,7 +11,7 @@ AssetVersionMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetVersionMetadataList:
+def _deserialize_json(data: list) -> AssetVersionMetadataList:
     import capo_devops_agent.types.asset_version_metadata
 
     out: AssetVersionMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssetVersionMetadataList:
         if item is None:
             continue
         out.append(
-            capo_devops_agent.types.asset_version_metadata.deserialize_json(item)
+            capo_devops_agent.types.asset_version_metadata._deserialize_json(item)
         )
     return out

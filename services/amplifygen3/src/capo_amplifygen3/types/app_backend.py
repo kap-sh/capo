@@ -24,21 +24,21 @@ class AppBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppBackend:
+def _deserialize_json(data: dict) -> AppBackend:
     out: AppBackend = {}  # type: ignore[typeddict-item]
     if data.get("MigrationsDirectory") is not None:
         out["migrations_directory"] = data["MigrationsDirectory"]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.backend_status
 
-        out["status"] = capo_amplifygen3.types.backend_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.backend_status._deserialize_json(
             data["Status"]
         )
     if data.get("DatabaseUsage") is not None:
         import capo_amplifygen3.types.backend_database_usage
 
         out["database_usage"] = (
-            capo_amplifygen3.types.backend_database_usage.deserialize_json(
+            capo_amplifygen3.types.backend_database_usage._deserialize_json(
                 data["DatabaseUsage"]
             )
         )

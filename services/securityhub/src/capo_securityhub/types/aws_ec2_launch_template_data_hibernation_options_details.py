@@ -14,14 +14,14 @@ class AwsEc2LaunchTemplateDataHibernationOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataHibernationOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataHibernationOptionsDetails) -> dict:
     out: dict = {}
     if "configured" in value:
         out["Configured"] = value["configured"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataHibernationOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataHibernationOptionsDetails:
     out: AwsEc2LaunchTemplateDataHibernationOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Configured") is not None:
         out["configured"] = data["Configured"]

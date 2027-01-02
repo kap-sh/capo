@@ -17,7 +17,7 @@ class CreateWirelessDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWirelessDeviceResponse:
+def _deserialize_json(data: dict) -> CreateWirelessDeviceResponse:
     out: CreateWirelessDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

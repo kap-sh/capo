@@ -34,12 +34,12 @@ class MaintenanceWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceWindow) -> dict:
+def _serialize_json(value: MaintenanceWindow) -> dict:
     out: dict = {}
     import capo_workspaces_thin_client.types.maintenance_window_type
 
     out["type"] = (
-        capo_workspaces_thin_client.types.maintenance_window_type.serialize_json(
+        capo_workspaces_thin_client.types.maintenance_window_type._serialize_json(
             value["type"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_json(value: MaintenanceWindow) -> dict:
         import capo_workspaces_thin_client.types.day_of_week_list
 
         out["daysOfTheWeek"] = (
-            capo_workspaces_thin_client.types.day_of_week_list.serialize_json(
+            capo_workspaces_thin_client.types.day_of_week_list._serialize_json(
                 value["days_of_the_week"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_json(value: MaintenanceWindow) -> dict:
         import capo_workspaces_thin_client.types.apply_time_of
 
         out["applyTimeOf"] = (
-            capo_workspaces_thin_client.types.apply_time_of.serialize_json(
+            capo_workspaces_thin_client.types.apply_time_of._serialize_json(
                 value["apply_time_of"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MaintenanceWindow:
+def _deserialize_json(data: dict) -> MaintenanceWindow:
     out: MaintenanceWindow = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_workspaces_thin_client.types.maintenance_window_type
 
         out["type"] = (
-            capo_workspaces_thin_client.types.maintenance_window_type.deserialize_json(
+            capo_workspaces_thin_client.types.maintenance_window_type._deserialize_json(
                 data["type"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> MaintenanceWindow:
         import capo_workspaces_thin_client.types.day_of_week_list
 
         out["days_of_the_week"] = (
-            capo_workspaces_thin_client.types.day_of_week_list.deserialize_json(
+            capo_workspaces_thin_client.types.day_of_week_list._deserialize_json(
                 data["daysOfTheWeek"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> MaintenanceWindow:
         import capo_workspaces_thin_client.types.apply_time_of
 
         out["apply_time_of"] = (
-            capo_workspaces_thin_client.types.apply_time_of.deserialize_json(
+            capo_workspaces_thin_client.types.apply_time_of._deserialize_json(
                 data["applyTimeOf"]
             )
         )

@@ -20,7 +20,7 @@ class PrefixLevelStorageMetrics(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PrefixLevelStorageMetrics, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PrefixLevelStorageMetrics, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "IsEnabled").text = (
         "true" if value.get("is_enabled", False) else "false"
@@ -28,12 +28,12 @@ def serialize_xml(value: PrefixLevelStorageMetrics, parent: Element, tag: str) -
     if "selection_criteria" in value:
         import capo_s3_control.types.selection_criteria
 
-        capo_s3_control.types.selection_criteria.serialize_xml(
+        capo_s3_control.types.selection_criteria._serialize_xml(
             value["selection_criteria"], el, "SelectionCriteria"
         )
 
 
-def deserialize_xml(el: Element) -> PrefixLevelStorageMetrics:
+def _deserialize_xml(el: Element) -> PrefixLevelStorageMetrics:
     out: PrefixLevelStorageMetrics = {}  # type: ignore[typeddict-item]
     child_is_enabled = el.find("IsEnabled")
     if child_is_enabled is not None:
@@ -45,7 +45,7 @@ def deserialize_xml(el: Element) -> PrefixLevelStorageMetrics:
         import capo_s3_control.types.selection_criteria
 
         out["selection_criteria"] = (
-            capo_s3_control.types.selection_criteria.deserialize_xml(
+            capo_s3_control.types.selection_criteria._deserialize_xml(
                 child_selection_criteria
             )
         )

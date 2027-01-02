@@ -20,13 +20,13 @@ class DisassociateIamRoleFromResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateIamRoleFromResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateIamRoleFromResourceInput) -> dict:
     out: dict = {}
     out["iamRoleArn"] = value["iam_role_arn"]
     import capo_odb.types.supported_aws_integration
 
     out["awsIntegration"] = (
-        capo_odb.types.supported_aws_integration.serialize_aws_json_1_0(
+        capo_odb.types.supported_aws_integration._serialize_aws_json_1_0(
             value["aws_integration"]
         )
     )

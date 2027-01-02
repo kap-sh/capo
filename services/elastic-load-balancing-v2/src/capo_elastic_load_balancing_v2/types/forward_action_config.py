@@ -23,34 +23,34 @@ class ForwardActionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ForwardActionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "target_groups" in value:
         import capo_elastic_load_balancing_v2.types.target_group_list
 
-        capo_elastic_load_balancing_v2.types.target_group_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_group_list._serialize_query(
             value["target_groups"], pairs, f"{key_prefix}TargetGroups"
         )
     if "target_group_stickiness_config" in value:
         import capo_elastic_load_balancing_v2.types.target_group_stickiness_config
 
-        capo_elastic_load_balancing_v2.types.target_group_stickiness_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_group_stickiness_config._serialize_query(
             value["target_group_stickiness_config"],
             pairs,
             f"{key_prefix}TargetGroupStickinessConfig",
         )
 
 
-def deserialize_query(el: Element) -> ForwardActionConfig:
+def _deserialize_query(el: Element) -> ForwardActionConfig:
     out: ForwardActionConfig = {}  # type: ignore[typeddict-item]
     child_target_groups = el.find("TargetGroups")
     if child_target_groups is not None:
         import capo_elastic_load_balancing_v2.types.target_group_list
 
         out["target_groups"] = (
-            capo_elastic_load_balancing_v2.types.target_group_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_group_list._deserialize_query(
                 child_target_groups
             )
         )
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> ForwardActionConfig:
         import capo_elastic_load_balancing_v2.types.target_group_stickiness_config
 
         out["target_group_stickiness_config"] = (
-            capo_elastic_load_balancing_v2.types.target_group_stickiness_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_group_stickiness_config._deserialize_query(
                 child_target_group_stickiness_config
             )
         )

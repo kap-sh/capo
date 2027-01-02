@@ -17,12 +17,12 @@ class BatchDeleteMemoryRecordsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteMemoryRecordsInput) -> dict:
+def _serialize_json(value: BatchDeleteMemoryRecordsInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.memory_records_delete_input_list
 
     out["records"] = (
-        capo_bedrock_agentcore.types.memory_records_delete_input_list.serialize_json(
+        capo_bedrock_agentcore.types.memory_records_delete_input_list._serialize_json(
             value["records"]
         )
     )

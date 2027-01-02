@@ -23,14 +23,14 @@ class UpdateStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStreamRequest) -> dict:
+def _serialize_json(value: UpdateStreamRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "files" in value:
         import capo_iot.types.stream_files
 
-        out["files"] = capo_iot.types.stream_files.serialize_json(value["files"])
+        out["files"] = capo_iot.types.stream_files._serialize_json(value["files"])
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out

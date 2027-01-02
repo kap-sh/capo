@@ -26,19 +26,19 @@ class GcpProviderDetailCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpProviderDetailCreate) -> dict:
+def _serialize_json(value: GcpProviderDetailCreate) -> dict:
     out: dict = {}
     out["awsConfigConnectorArn"] = value["aws_config_connector_arn"]
     import capo_inspector2.types.gcp_scope_configuration_input
 
     out["scopeConfiguration"] = (
-        capo_inspector2.types.gcp_scope_configuration_input.serialize_json(
+        capo_inspector2.types.gcp_scope_configuration_input._serialize_json(
             value["scope_configuration"]
         )
     )
     import capo_inspector2.types.gcp_region_list
 
-    out["gcpRegions"] = capo_inspector2.types.gcp_region_list.serialize_json(
+    out["gcpRegions"] = capo_inspector2.types.gcp_region_list._serialize_json(
         value["gcp_regions"]
     )
     out["autoInstallVMScanner"] = value.get("auto_install_vm_scanner", True)

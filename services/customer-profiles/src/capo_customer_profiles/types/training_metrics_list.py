@@ -11,12 +11,14 @@ TrainingMetricsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrainingMetricsList:
+def _deserialize_json(data: list) -> TrainingMetricsList:
     import capo_customer_profiles.types.training_metrics
 
     out: TrainingMetricsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.training_metrics.deserialize_json(item))
+        out.append(
+            capo_customer_profiles.types.training_metrics._deserialize_json(item)
+        )
     return out

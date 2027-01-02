@@ -29,7 +29,7 @@ class VgwTelemetry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VgwTelemetry:
+def _deserialize_ec2_query(el: Element) -> VgwTelemetry:
     out: VgwTelemetry = {}  # type: ignore[typeddict-item]
     child_accepted_route_count = el.find("acceptedRouteCount")
     if child_accepted_route_count is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> VgwTelemetry:
     if child_last_status_change is not None:
         import capo_ec2.types.date_time
 
-        out["last_status_change"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["last_status_change"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_last_status_change
         )
     child_outside_ip_address = el.find("outsideIpAddress")
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> VgwTelemetry:
     if child_status is not None:
         import capo_ec2.types.telemetry_status
 
-        out["status"] = capo_ec2.types.telemetry_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.telemetry_status._deserialize_ec2_query(
             child_status
         )
     child_status_message = el.find("statusMessage")

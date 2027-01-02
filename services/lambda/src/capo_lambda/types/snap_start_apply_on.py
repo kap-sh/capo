@@ -9,9 +9,9 @@ SnapStartApplyOn: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapStartApplyOn) -> str:
+def _serialize_json(value: SnapStartApplyOn) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SnapStartApplyOn:
+def _deserialize_json(data: str) -> SnapStartApplyOn:
     return cast(SnapStartApplyOn, data)

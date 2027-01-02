@@ -23,12 +23,12 @@ class SloReportState(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SloReportState:
+def _deserialize_cbor(data: dict) -> SloReportState:
     out: SloReportState = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_cloudwatchomni.types.slo_state
 
-        out["value"] = capo_cloudwatchomni.types.slo_state.deserialize_cbor(
+        out["value"] = capo_cloudwatchomni.types.slo_state._deserialize_cbor(
             data["value"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_cbor(data: dict) -> SloReportState:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["transitioned_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["transitionedAt"]
             )
         )

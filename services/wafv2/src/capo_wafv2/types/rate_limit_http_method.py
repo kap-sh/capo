@@ -8,11 +8,11 @@ class RateLimitHTTPMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitHTTPMethod) -> dict:
+def _serialize_aws_json_1_1(value: RateLimitHTTPMethod) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateLimitHTTPMethod:
+def _deserialize_aws_json_1_1(data: dict) -> RateLimitHTTPMethod:
     out: RateLimitHTTPMethod = {}  # type: ignore[typeddict-item]
     return out

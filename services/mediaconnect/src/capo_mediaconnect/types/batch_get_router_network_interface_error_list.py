@@ -11,7 +11,7 @@ BatchGetRouterNetworkInterfaceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetRouterNetworkInterfaceErrorList:
+def _deserialize_json(data: list) -> BatchGetRouterNetworkInterfaceErrorList:
     import capo_mediaconnect.types.batch_get_router_network_interface_error
 
     out: BatchGetRouterNetworkInterfaceErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetRouterNetworkInterfaceErrorList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.batch_get_router_network_interface_error.deserialize_json(
+            capo_mediaconnect.types.batch_get_router_network_interface_error._deserialize_json(
                 item
             )
         )

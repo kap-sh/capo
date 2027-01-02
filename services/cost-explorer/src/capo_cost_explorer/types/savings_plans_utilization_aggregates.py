@@ -28,13 +28,13 @@ class SavingsPlansUtilizationAggregates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationAggregates:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationAggregates:
     out: SavingsPlansUtilizationAggregates = {}  # type: ignore[typeddict-item]
     if data.get("Utilization") is not None:
         import capo_cost_explorer.types.savings_plans_utilization
 
         out["utilization"] = (
-            capo_cost_explorer.types.savings_plans_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_utilization._deserialize_aws_json_1_1(
                 data["Utilization"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationAggregates:
         import capo_cost_explorer.types.savings_plans_savings
 
         out["savings"] = (
-            capo_cost_explorer.types.savings_plans_savings.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_savings._deserialize_aws_json_1_1(
                 data["Savings"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationAggregates:
         import capo_cost_explorer.types.savings_plans_amortized_commitment
 
         out["amortized_commitment"] = (
-            capo_cost_explorer.types.savings_plans_amortized_commitment.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_amortized_commitment._deserialize_aws_json_1_1(
                 data["AmortizedCommitment"]
             )
         )

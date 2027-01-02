@@ -21,7 +21,7 @@ class ListManagedWorkgroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListManagedWorkgroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListManagedWorkgroupsResponse:
     out: ListManagedWorkgroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListManagedWorkgroupsResponse:
         import capo_redshift_serverless.types.managed_workgroups
 
         out["managed_workgroups"] = (
-            capo_redshift_serverless.types.managed_workgroups.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.managed_workgroups._deserialize_aws_json_1_1(
                 data["managedWorkgroups"]
             )
         )

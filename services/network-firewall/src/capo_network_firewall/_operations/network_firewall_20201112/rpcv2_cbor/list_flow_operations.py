@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerError":
-            raise capo_network_firewall.errors.internal_server_error.InternalServerError.from_cbor(
+            raise capo_network_firewall.errors.internal_server_error.InternalServerError._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_network_firewall.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_network_firewall.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_network_firewall.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_network_firewall.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_network_firewall.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_network_firewall.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
 ) -> (
     capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse
 ):
-    out: capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse = capo_network_firewall.types.list_flow_operations_response.deserialize_cbor(
+    out: capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse = capo_network_firewall.types.list_flow_operations_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> (
     capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse
 ):
-    out: capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse = capo_network_firewall.types.list_flow_operations_response.deserialize_cbor(
+    out: capo_network_firewall.types.list_flow_operations_response.ListFlowOperationsResponse = capo_network_firewall.types.list_flow_operations_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_network_firewall.types.list_flow_operations_request.serialize_cbor(input_)
+        capo_network_firewall.types.list_flow_operations_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

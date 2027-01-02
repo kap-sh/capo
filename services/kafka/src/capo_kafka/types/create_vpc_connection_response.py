@@ -34,14 +34,14 @@ class CreateVpcConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVpcConnectionResponse:
+def _deserialize_json(data: dict) -> CreateVpcConnectionResponse:
     out: CreateVpcConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:
         out["vpc_connection_arn"] = data["vpcConnectionArn"]
     if data.get("state") is not None:
         import capo_kafka.types.vpc_connection_state
 
-        out["state"] = capo_kafka.types.vpc_connection_state.deserialize_json(
+        out["state"] = capo_kafka.types.vpc_connection_state._deserialize_json(
             data["state"]
         )
     if data.get("authentication") is not None:
@@ -51,23 +51,23 @@ def deserialize_json(data: dict) -> CreateVpcConnectionResponse:
     if data.get("clientSubnets") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["client_subnets"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["client_subnets"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["clientSubnets"]
         )
     if data.get("securityGroups") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["security_groups"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["security_groups"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["securityGroups"]
         )
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     return out

@@ -20,14 +20,14 @@ class CreateDelegationRenewalInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDelegationRenewalInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateDelegationRenewalInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["DelegationArn"] = value["delegation_arn"]
     import capo_coda.types.timestamp
 
-    out["ProposedExpiresAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+    out["ProposedExpiresAt"] = capo_coda.types.timestamp._serialize_aws_json_1_0(
         value["proposed_expires_at"]
     )
     return out

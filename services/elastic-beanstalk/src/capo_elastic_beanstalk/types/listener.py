@@ -19,7 +19,7 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Listener:
+def _deserialize_query(el: Element) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("Protocol")
     if child_protocol is not None:

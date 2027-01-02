@@ -30,13 +30,13 @@ class DescribePhoneNumbersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribePhoneNumbersRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribePhoneNumbersRequest) -> dict:
     out: dict = {}
     if "phone_number_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.phone_number_id_list
 
         out["PhoneNumberIds"] = (
-            capo_pinpoint_sms_voice_v2.types.phone_number_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.phone_number_id_list._serialize_aws_json_1_0(
                 value["phone_number_ids"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: DescribePhoneNumbersRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.phone_number_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.phone_number_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.phone_number_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

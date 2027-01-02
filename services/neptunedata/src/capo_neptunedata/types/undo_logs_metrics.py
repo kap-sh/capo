@@ -11,7 +11,7 @@ class UndoLogsMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UndoLogsMetrics:
+def _deserialize_json(data: dict) -> UndoLogsMetrics:
     out: UndoLogsMetrics = {}  # type: ignore[typeddict-item]
     if data.get("sizeInBytes") is not None:
         out["size_in_bytes"] = data["sizeInBytes"]

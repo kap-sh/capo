@@ -21,13 +21,13 @@ class GeocodeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeFilter) -> dict:
+def _serialize_json(value: GeocodeFilter) -> dict:
     out: dict = {}
     if "include_countries" in value:
         import capo_geo_places.types.country_code_list
 
         out["IncludeCountries"] = (
-            capo_geo_places.types.country_code_list.serialize_json(
+            capo_geo_places.types.country_code_list._serialize_json(
                 value["include_countries"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: GeocodeFilter) -> dict:
         import capo_geo_places.types.geocode_filter_place_type_list
 
         out["IncludePlaceTypes"] = (
-            capo_geo_places.types.geocode_filter_place_type_list.serialize_json(
+            capo_geo_places.types.geocode_filter_place_type_list._serialize_json(
                 value["include_place_types"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeocodeFilter) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "include_countries" in value:
         import capo_geo_places.types.country_code_list
 
         out["include_countries"] = (
-            capo_geo_places.types.country_code_list.redact_sensitive(
+            capo_geo_places.types.country_code_list._redact_sensitive(
                 value["include_countries"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: GeocodeFilter) -> dict[str, Any]:
         import capo_geo_places.types.geocode_filter_place_type_list
 
         out["include_place_types"] = (
-            capo_geo_places.types.geocode_filter_place_type_list.redact_sensitive(
+            capo_geo_places.types.geocode_filter_place_type_list._redact_sensitive(
                 value["include_place_types"]
             )
         )

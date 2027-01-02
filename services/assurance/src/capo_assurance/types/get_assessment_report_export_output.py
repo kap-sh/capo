@@ -44,7 +44,7 @@ class GetAssessmentReportExportOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
+def _deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     out: GetAssessmentReportExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:
         out["export_id"] = data["exportId"]
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     if data.get("status") is not None:
         import capo_assurance.types.export_status
 
-        out["status"] = capo_assurance.types.export_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.export_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
         import capo_assurance.types.assessment_report_control_id_list
 
         out["control_ids"] = (
-            capo_assurance.types.assessment_report_control_id_list.deserialize_cbor(
+            capo_assurance.types.assessment_report_control_id_list._deserialize_cbor(
                 data["controlIds"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
         import capo_assurance.types.export_failure_reason
 
         out["failure_reason"] = (
-            capo_assurance.types.export_failure_reason.deserialize_cbor(
+            capo_assurance.types.export_failure_reason._deserialize_cbor(
                 data["failureReason"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     return out
 
 
-def redact_sensitive(value: GetAssessmentReportExportOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssessmentReportExportOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "failure_message" in value:
         out["failure_message"] = "*** Sensitive Data Redacted ***"

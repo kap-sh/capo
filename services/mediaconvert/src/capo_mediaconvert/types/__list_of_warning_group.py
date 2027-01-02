@@ -11,12 +11,12 @@ __listOfWarningGroup: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfWarningGroup:
+def _deserialize_json(data: list) -> __listOfWarningGroup:
     import capo_mediaconvert.types.warning_group
 
     out: __listOfWarningGroup = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.warning_group.deserialize_json(item))
+        out.append(capo_mediaconvert.types.warning_group._deserialize_json(item))
     return out

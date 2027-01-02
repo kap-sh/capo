@@ -14,12 +14,12 @@ class CreateResourceGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResourceGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResourceGroupRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.resource_group_tags
 
     out["resourceGroupTags"] = (
-        capo_inspector.types.resource_group_tags.serialize_aws_json_1_1(
+        capo_inspector.types.resource_group_tags._serialize_aws_json_1_1(
             value["resource_group_tags"]
         )
     )

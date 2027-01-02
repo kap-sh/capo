@@ -10,9 +10,9 @@ Mp3RateControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp3RateControlMode) -> str:
+def _serialize_json(value: Mp3RateControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp3RateControlMode:
+def _deserialize_json(data: str) -> Mp3RateControlMode:
     return cast(Mp3RateControlMode, data)

@@ -35,12 +35,12 @@ class AgenticRetrieveTraceEventAttributes(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
     out: AgenticRetrieveTraceEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("step") is not None:
         import capo_context.types.agentic_retrieve_step
 
-        out["step"] = capo_context.types.agentic_retrieve_step.deserialize_cbor(
+        out["step"] = capo_context.types.agentic_retrieve_step._deserialize_cbor(
             data["step"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_context.types.agentic_retrieve_step_status
 
         out["status"] = (
-            capo_context.types.agentic_retrieve_step_status.deserialize_cbor(
+            capo_context.types.agentic_retrieve_step_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_context.types.agentic_retrieve_action_list
 
         out["actions"] = (
-            capo_context.types.agentic_retrieve_action_list.deserialize_cbor(
+            capo_context.types.agentic_retrieve_action_list._deserialize_cbor(
                 data["actions"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_context.types.agentic_retrieve_warning_list
 
         out["warnings"] = (
-            capo_context.types.agentic_retrieve_warning_list.deserialize_cbor(
+            capo_context.types.agentic_retrieve_warning_list._deserialize_cbor(
                 data["warnings"]
             )
         )
@@ -88,14 +88,14 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
         import capo_context.types.agentic_retrieve_failure_list
 
         out["failures"] = (
-            capo_context.types.agentic_retrieve_failure_list.deserialize_cbor(
+            capo_context.types.agentic_retrieve_failure_list._deserialize_cbor(
                 data["failures"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"
@@ -103,7 +103,7 @@ def redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, An
         import capo_context.types.agentic_retrieve_action_list
 
         out["actions"] = (
-            capo_context.types.agentic_retrieve_action_list.redact_sensitive(
+            capo_context.types.agentic_retrieve_action_list._redact_sensitive(
                 value["actions"]
             )
         )
@@ -111,7 +111,7 @@ def redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, An
         import capo_context.types.agentic_retrieve_warning_list
 
         out["warnings"] = (
-            capo_context.types.agentic_retrieve_warning_list.redact_sensitive(
+            capo_context.types.agentic_retrieve_warning_list._redact_sensitive(
                 value["warnings"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: AgenticRetrieveTraceEventAttributes) -> dict[str, An
         import capo_context.types.agentic_retrieve_failure_list
 
         out["failures"] = (
-            capo_context.types.agentic_retrieve_failure_list.redact_sensitive(
+            capo_context.types.agentic_retrieve_failure_list._redact_sensitive(
                 value["failures"]
             )
         )

@@ -9,12 +9,12 @@ AssetSummaries: TypeAlias = list["capo_iotsitewise.types.asset_summary.AssetSumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetSummaries:
+def _deserialize_json(data: list) -> AssetSummaries:
     import capo_iotsitewise.types.asset_summary
 
     out: AssetSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.asset_summary.deserialize_json(item))
+        out.append(capo_iotsitewise.types.asset_summary._deserialize_json(item))
     return out

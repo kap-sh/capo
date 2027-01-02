@@ -16,13 +16,13 @@ class ListIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIntegrationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIntegrationsResponse:
     out: ListIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationSummaries") is not None:
         import capo_cloudwatch_logs.types.integration_summaries
 
         out["integration_summaries"] = (
-            capo_cloudwatch_logs.types.integration_summaries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_summaries._deserialize_aws_json_1_1(
                 data["integrationSummaries"]
             )
         )

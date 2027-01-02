@@ -17,6 +17,6 @@ class GetBackendEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendEnvironmentRequest) -> dict:
+def _serialize_json(value: GetBackendEnvironmentRequest) -> dict:
     out: dict = {}
     return out

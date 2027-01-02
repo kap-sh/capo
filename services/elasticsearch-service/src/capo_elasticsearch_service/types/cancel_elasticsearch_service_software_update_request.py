@@ -14,7 +14,7 @@ class CancelElasticsearchServiceSoftwareUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelElasticsearchServiceSoftwareUpdateRequest) -> dict:
+def _serialize_json(value: CancelElasticsearchServiceSoftwareUpdateRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out

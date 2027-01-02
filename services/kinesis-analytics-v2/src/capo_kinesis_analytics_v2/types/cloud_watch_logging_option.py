@@ -14,7 +14,7 @@ class CloudWatchLoggingOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingOption) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchLoggingOption) -> dict:
     out: dict = {}
     out["LogStreamARN"] = value["log_stream_arn"]
     return out

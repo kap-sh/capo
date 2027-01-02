@@ -17,7 +17,7 @@ class DeleteDataSourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataSourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataSourceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]

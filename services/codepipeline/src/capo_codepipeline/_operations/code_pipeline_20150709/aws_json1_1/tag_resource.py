@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_codepipeline.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagsException":
-            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codepipeline.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.TagResource"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.tag_resource_input.serialize_aws_json_1_1(input_),
+        capo_codepipeline.types.tag_resource_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

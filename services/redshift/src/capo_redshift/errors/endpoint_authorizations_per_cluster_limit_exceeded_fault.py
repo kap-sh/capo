@@ -17,7 +17,7 @@ class EndpointAuthorizationsPerClusterLimitExceededFault_(TypedDict, closed=True
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> EndpointAuthorizationsPerClusterLimitExceededFault_:
     out: EndpointAuthorizationsPerClusterLimitExceededFault_ = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,7 @@ class EndpointAuthorizationsPerClusterLimitExceededFault(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "EndpointAuthorizationsPerClusterLimitExceededFault":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

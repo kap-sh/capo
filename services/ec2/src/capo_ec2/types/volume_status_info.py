@@ -23,14 +23,14 @@ class VolumeStatusInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeStatusInfo:
+def _deserialize_ec2_query(el: Element) -> VolumeStatusInfo:
     out: VolumeStatusInfo = {}  # type: ignore[typeddict-item]
     child_details = el.find("details")
     if child_details is not None:
         import capo_ec2.types.volume_status_details_list
 
         out["details"] = (
-            capo_ec2.types.volume_status_details_list.deserialize_ec2_query(
+            capo_ec2.types.volume_status_details_list._deserialize_ec2_query(
                 child_details
             )
         )
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusInfo:
     if child_status is not None:
         import capo_ec2.types.volume_status_info_status
 
-        out["status"] = capo_ec2.types.volume_status_info_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.volume_status_info_status._deserialize_ec2_query(
             child_status
         )
     return out

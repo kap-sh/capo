@@ -11,14 +11,14 @@ class HeaderTagAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeaderTagAction) -> dict:
+def _serialize_json(value: HeaderTagAction) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> HeaderTagAction:
+def _deserialize_json(data: dict) -> HeaderTagAction:
     out: HeaderTagAction = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

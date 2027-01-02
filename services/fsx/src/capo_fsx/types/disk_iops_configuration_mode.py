@@ -9,9 +9,9 @@ DiskIopsConfigurationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskIopsConfigurationMode) -> str:
+def _serialize_aws_json_1_1(value: DiskIopsConfigurationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DiskIopsConfigurationMode:
+def _deserialize_aws_json_1_1(data: str) -> DiskIopsConfigurationMode:
     return cast(DiskIopsConfigurationMode, data)

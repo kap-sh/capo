@@ -14,12 +14,12 @@ class UpdateAutoshiftObserverNotificationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutoshiftObserverNotificationStatusRequest) -> dict:
+def _serialize_json(value: UpdateAutoshiftObserverNotificationStatusRequest) -> dict:
     out: dict = {}
     import capo_arc_zonal_shift.types.autoshift_observer_notification_status
 
     out["status"] = (
-        capo_arc_zonal_shift.types.autoshift_observer_notification_status.serialize_json(
+        capo_arc_zonal_shift.types.autoshift_observer_notification_status._serialize_json(
             value["status"]
         )
     )

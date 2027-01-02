@@ -22,7 +22,7 @@ class DeleteImageVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteImageVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteImageVersionRequest) -> dict:
     out: dict = {}
     if "image_name" in value:
         out["ImageName"] = value["image_name"]

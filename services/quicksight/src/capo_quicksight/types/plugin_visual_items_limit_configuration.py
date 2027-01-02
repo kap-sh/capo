@@ -14,14 +14,14 @@ class PluginVisualItemsLimitConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualItemsLimitConfiguration) -> dict:
+def _serialize_json(value: PluginVisualItemsLimitConfiguration) -> dict:
     out: dict = {}
     if "items_limit" in value:
         out["ItemsLimit"] = value["items_limit"]
     return out
 
 
-def deserialize_json(data: dict) -> PluginVisualItemsLimitConfiguration:
+def _deserialize_json(data: dict) -> PluginVisualItemsLimitConfiguration:
     out: PluginVisualItemsLimitConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ItemsLimit") is not None:
         out["items_limit"] = data["ItemsLimit"]

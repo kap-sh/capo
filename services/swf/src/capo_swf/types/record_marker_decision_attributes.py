@@ -17,7 +17,7 @@ class RecordMarkerDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecordMarkerDecisionAttributes) -> dict:
+def _serialize_aws_json_1_0(value: RecordMarkerDecisionAttributes) -> dict:
     out: dict = {}
     out["markerName"] = value["marker_name"]
     if "details" in value:

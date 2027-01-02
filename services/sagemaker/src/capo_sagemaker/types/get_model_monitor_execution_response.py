@@ -84,7 +84,7 @@ class GetModelMonitorExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionResponse:
     out: GetModelMonitorExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigArn") is not None:
         out["model_monitor_config_arn"] = data["ModelMonitorConfigArn"]
@@ -95,26 +95,26 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionResponse:
     if data.get("ScheduledAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["scheduled_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["scheduled_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["ScheduledAt"]
         )
     if data.get("StartedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["started_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["ended_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["ended_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndedAt"]
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.model_monitor_execution_status
 
         out["status"] = (
-            capo_sagemaker.types.model_monitor_execution_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionResponse:
         import capo_sagemaker.types.model_monitor_execution_reason_code
 
         out["reason_code"] = (
-            capo_sagemaker.types.model_monitor_execution_reason_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_execution_reason_code._deserialize_aws_json_1_1(
                 data["ReasonCode"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorExecutionResponse:
         import capo_sagemaker.types.model_monitor_scorer_stat_list
 
         out["per_scorer"] = (
-            capo_sagemaker.types.model_monitor_scorer_stat_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_scorer_stat_list._deserialize_aws_json_1_1(
                 data["PerScorer"]
             )
         )

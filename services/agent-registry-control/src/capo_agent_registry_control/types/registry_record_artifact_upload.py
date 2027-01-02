@@ -17,11 +17,11 @@ class RegistryRecordArtifactUpload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordArtifactUpload) -> dict:
+def _serialize_json(value: RegistryRecordArtifactUpload) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.artifact_content
 
-    out["content"] = capo_agent_registry_control.types.artifact_content.serialize_json(
+    out["content"] = capo_agent_registry_control.types.artifact_content._serialize_json(
         value["content"]
     )
     if "sha256" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: RegistryRecordArtifactUpload) -> dict:
     return out
 
 
-def redact_sensitive(value: RegistryRecordArtifactUpload) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordArtifactUpload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

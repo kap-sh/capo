@@ -14,13 +14,13 @@ class KendraKnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KendraKnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: KendraKnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     out["kendraIndexArn"] = value["kendra_index_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KendraKnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> KendraKnowledgeBaseConfiguration:
     out: KendraKnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kendraIndexArn") is not None:
         out["kendra_index_arn"] = data["kendraIndexArn"]

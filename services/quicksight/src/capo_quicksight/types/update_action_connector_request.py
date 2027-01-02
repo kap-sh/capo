@@ -33,12 +33,12 @@ class UpdateActionConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateActionConnectorRequest) -> dict:
+def _serialize_json(value: UpdateActionConnectorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.auth_config
 
-    out["AuthenticationConfig"] = capo_quicksight.types.auth_config.serialize_json(
+    out["AuthenticationConfig"] = capo_quicksight.types.auth_config._serialize_json(
         value["authentication_config"]
     )
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateActionConnectorRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateActionConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateActionConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -56,7 +56,7 @@ def redact_sensitive(value: UpdateActionConnectorRequest) -> dict[str, Any]:
         import capo_quicksight.types.auth_config
 
         out["authentication_config"] = (
-            capo_quicksight.types.auth_config.redact_sensitive(
+            capo_quicksight.types.auth_config._redact_sensitive(
                 value["authentication_config"]
             )
         )

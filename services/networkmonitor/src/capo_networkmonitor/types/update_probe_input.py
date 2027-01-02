@@ -32,12 +32,12 @@ class UpdateProbeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProbeInput) -> dict:
+def _serialize_json(value: UpdateProbeInput) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_networkmonitor.types.probe_state
 
-        out["state"] = capo_networkmonitor.types.probe_state.serialize_json(
+        out["state"] = capo_networkmonitor.types.probe_state._serialize_json(
             value["state"]
         )
     if "destination" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateProbeInput) -> dict:
     if "protocol" in value:
         import capo_networkmonitor.types.protocol
 
-        out["protocol"] = capo_networkmonitor.types.protocol.serialize_json(
+        out["protocol"] = capo_networkmonitor.types.protocol._serialize_json(
             value["protocol"]
         )
     if "packet_size" in value:

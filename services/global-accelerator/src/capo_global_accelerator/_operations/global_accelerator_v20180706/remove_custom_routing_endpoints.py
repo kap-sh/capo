@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_global_accelerator.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_global_accelerator.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EndpointGroupNotFoundException":
-            raise capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EndpointNotFoundException":
-            raise capo_global_accelerator.errors.endpoint_not_found_exception.EndpointNotFoundException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.endpoint_not_found_exception.EndpointNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_global_accelerator.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GlobalAccelerator_V20180706.RemoveCustomRoutingEndpoints"
     body: bytes | None = json.dumps(
-        capo_global_accelerator.types.remove_custom_routing_endpoints_request.serialize_aws_json_1_1(
+        capo_global_accelerator.types.remove_custom_routing_endpoints_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

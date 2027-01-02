@@ -11,9 +11,9 @@ DescriptorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescriptorType) -> str:
+def _serialize_json(value: DescriptorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DescriptorType:
+def _deserialize_json(data: str) -> DescriptorType:
     return cast(DescriptorType, data)

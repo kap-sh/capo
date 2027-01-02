@@ -17,6 +17,6 @@ class DeleteCalculatedAttributeDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCalculatedAttributeDefinitionRequest) -> dict:
+def _serialize_json(value: DeleteCalculatedAttributeDefinitionRequest) -> dict:
     out: dict = {}
     return out

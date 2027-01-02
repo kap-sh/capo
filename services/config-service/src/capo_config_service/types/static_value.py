@@ -14,25 +14,25 @@ class StaticValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StaticValue) -> dict:
+def _serialize_aws_json_1_1(value: StaticValue) -> dict:
     out: dict = {}
     import capo_config_service.types.static_parameter_values
 
     out["Values"] = (
-        capo_config_service.types.static_parameter_values.serialize_aws_json_1_1(
+        capo_config_service.types.static_parameter_values._serialize_aws_json_1_1(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StaticValue:
+def _deserialize_aws_json_1_1(data: dict) -> StaticValue:
     out: StaticValue = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_config_service.types.static_parameter_values
 
         out["values"] = (
-            capo_config_service.types.static_parameter_values.deserialize_aws_json_1_1(
+            capo_config_service.types.static_parameter_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

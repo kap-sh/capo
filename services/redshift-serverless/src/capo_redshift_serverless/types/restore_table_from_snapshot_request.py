@@ -27,7 +27,7 @@ class RestoreTableFromSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreTableFromSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: RestoreTableFromSnapshotRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     out["workgroupName"] = value["workgroup_name"]

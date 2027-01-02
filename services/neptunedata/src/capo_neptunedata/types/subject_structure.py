@@ -16,14 +16,14 @@ class SubjectStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubjectStructure:
+def _deserialize_json(data: dict) -> SubjectStructure:
     out: SubjectStructure = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]
     if data.get("predicates") is not None:
         import capo_neptunedata.types.predicates
 
-        out["predicates"] = capo_neptunedata.types.predicates.deserialize_json(
+        out["predicates"] = capo_neptunedata.types.predicates._deserialize_json(
             data["predicates"]
         )
     return out

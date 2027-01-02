@@ -16,7 +16,7 @@ class HarnessSkillGitAuth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkillGitAuth) -> dict:
+def _serialize_json(value: HarnessSkillGitAuth) -> dict:
     out: dict = {}
     out["credentialArn"] = value["credential_arn"]
     if "username" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: HarnessSkillGitAuth) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessSkillGitAuth:
+def _deserialize_json(data: dict) -> HarnessSkillGitAuth:
     out: HarnessSkillGitAuth = {}  # type: ignore[typeddict-item]
     if data.get("credentialArn") is not None:
         out["credential_arn"] = data["credentialArn"]

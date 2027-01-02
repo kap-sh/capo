@@ -14,13 +14,13 @@ class ComputeLogprobsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeLogprobsResult:
+def _deserialize_json(data: dict) -> ComputeLogprobsResult:
     out: ComputeLogprobsResult = {}  # type: ignore[typeddict-item]
     if data.get("logprobs") is not None:
         import capo_sagemakertrainingsessionruntime.types.double_list
 
         out["logprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.double_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.double_list._deserialize_json(
                 data["logprobs"]
             )
         )

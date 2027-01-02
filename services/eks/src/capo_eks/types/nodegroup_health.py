@@ -14,10 +14,10 @@ class NodegroupHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodegroupHealth:
+def _deserialize_json(data: dict) -> NodegroupHealth:
     out: NodegroupHealth = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:
         import capo_eks.types.issue_list
 
-        out["issues"] = capo_eks.types.issue_list.deserialize_json(data["issues"])
+        out["issues"] = capo_eks.types.issue_list._deserialize_json(data["issues"])
     return out

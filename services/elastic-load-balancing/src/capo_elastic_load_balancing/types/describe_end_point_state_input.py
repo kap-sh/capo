@@ -19,7 +19,7 @@ class DescribeEndPointStateInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEndPointStateInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,6 +27,6 @@ def serialize_query(
     if "instances" in value:
         import capo_elastic_load_balancing.types.instances
 
-        capo_elastic_load_balancing.types.instances.serialize_query(
+        capo_elastic_load_balancing.types.instances._serialize_query(
             value["instances"], pairs, f"{key_prefix}Instances"
         )

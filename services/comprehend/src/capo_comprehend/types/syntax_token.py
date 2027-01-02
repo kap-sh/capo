@@ -26,7 +26,7 @@ class SyntaxToken(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
+def _deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
     out: SyntaxToken = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:
         out["token_id"] = data["TokenId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
         import capo_comprehend.types.part_of_speech_tag
 
         out["part_of_speech"] = (
-            capo_comprehend.types.part_of_speech_tag.deserialize_aws_json_1_1(
+            capo_comprehend.types.part_of_speech_tag._deserialize_aws_json_1_1(
                 data["PartOfSpeech"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyntaxToken:
+def _deserialize_cbor(data: dict) -> SyntaxToken:
     out: SyntaxToken = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:
         out["token_id"] = data["TokenId"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> SyntaxToken:
         import capo_comprehend.types.part_of_speech_tag
 
         out["part_of_speech"] = (
-            capo_comprehend.types.part_of_speech_tag.deserialize_cbor(
+            capo_comprehend.types.part_of_speech_tag._deserialize_cbor(
                 data["PartOfSpeech"]
             )
         )

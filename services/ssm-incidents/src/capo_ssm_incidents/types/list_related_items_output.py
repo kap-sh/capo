@@ -17,13 +17,13 @@ class ListRelatedItemsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRelatedItemsOutput:
+def _deserialize_json(data: dict) -> ListRelatedItemsOutput:
     out: ListRelatedItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("relatedItems") is not None:
         import capo_ssm_incidents.types.related_item_list
 
         out["related_items"] = (
-            capo_ssm_incidents.types.related_item_list.deserialize_json(
+            capo_ssm_incidents.types.related_item_list._deserialize_json(
                 data["relatedItems"]
             )
         )

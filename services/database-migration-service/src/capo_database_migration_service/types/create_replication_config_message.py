@@ -43,7 +43,7 @@ class CreateReplicationConfigMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReplicationConfigMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateReplicationConfigMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigIdentifier"] = value["replication_config_identifier"]
     out["SourceEndpointArn"] = value["source_endpoint_arn"]
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: CreateReplicationConfigMessage) -> dict:
     import capo_database_migration_service.types.compute_config
 
     out["ComputeConfig"] = (
-        capo_database_migration_service.types.compute_config.serialize_aws_json_1_1(
+        capo_database_migration_service.types.compute_config._serialize_aws_json_1_1(
             value["compute_config"]
         )
     )
     import capo_database_migration_service.types.migration_type_value
 
     out["ReplicationType"] = (
-        capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+        capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
             value["replication_type"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateReplicationConfigMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

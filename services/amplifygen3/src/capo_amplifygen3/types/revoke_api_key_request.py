@@ -17,7 +17,7 @@ class RevokeApiKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeApiKeyRequest) -> dict:
+def _serialize_json(value: RevokeApiKeyRequest) -> dict:
     out: dict = {}
     out["BranchArn"] = value["branch_arn"]
     return out

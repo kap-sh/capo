@@ -19,13 +19,13 @@ class Section(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Section) -> dict:
+def _serialize_json(value: Section) -> dict:
     out: dict = {}
     if "product_rest_endpoint_page_arns" in value:
         import capo_apigatewayv2.types.__list_of__string_min20_max2048
 
         out["productRestEndpointPageArns"] = (
-            capo_apigatewayv2.types.__list_of__string_min20_max2048.serialize_json(
+            capo_apigatewayv2.types.__list_of__string_min20_max2048._serialize_json(
                 value["product_rest_endpoint_page_arns"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: Section) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Section:
+def _deserialize_json(data: dict) -> Section:
     out: Section = {}  # type: ignore[typeddict-item]
     if data.get("productRestEndpointPageArns") is not None:
         import capo_apigatewayv2.types.__list_of__string_min20_max2048
 
         out["product_rest_endpoint_page_arns"] = (
-            capo_apigatewayv2.types.__list_of__string_min20_max2048.deserialize_json(
+            capo_apigatewayv2.types.__list_of__string_min20_max2048._deserialize_json(
                 data["productRestEndpointPageArns"]
             )
         )

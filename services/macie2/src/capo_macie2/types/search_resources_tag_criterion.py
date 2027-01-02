@@ -21,13 +21,13 @@ class SearchResourcesTagCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesTagCriterion) -> dict:
+def _serialize_json(value: SearchResourcesTagCriterion) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.search_resources_comparator
 
         out["comparator"] = (
-            capo_macie2.types.search_resources_comparator.serialize_json(
+            capo_macie2.types.search_resources_comparator._serialize_json(
                 value["comparator"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: SearchResourcesTagCriterion) -> dict:
         import capo_macie2.types.__list_of_search_resources_tag_criterion_pair
 
         out["tagValues"] = (
-            capo_macie2.types.__list_of_search_resources_tag_criterion_pair.serialize_json(
+            capo_macie2.types.__list_of_search_resources_tag_criterion_pair._serialize_json(
                 value["tag_values"]
             )
         )

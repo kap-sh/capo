@@ -42,43 +42,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyTimeoutException":
-            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException.from_aws_json_1_1(
+            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ExpiredImportTokenException":
-            raise capo_kms.errors.expired_import_token_exception.ExpiredImportTokenException.from_aws_json_1_1(
+            raise capo_kms.errors.expired_import_token_exception.ExpiredImportTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IncorrectKeyMaterialException":
-            raise capo_kms.errors.incorrect_key_material_exception.IncorrectKeyMaterialException.from_aws_json_1_1(
+            raise capo_kms.errors.incorrect_key_material_exception.IncorrectKeyMaterialException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_kms.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCiphertextException":
-            raise capo_kms.errors.invalid_ciphertext_exception.InvalidCiphertextException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_ciphertext_exception.InvalidCiphertextException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidImportTokenException":
-            raise capo_kms.errors.invalid_import_token_exception.InvalidImportTokenException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_import_token_exception.InvalidImportTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInternalException":
-            raise capo_kms.errors.kms_internal_exception.KMSInternalException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_internal_exception.KMSInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInvalidStateException":
-            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kms.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_kms.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_kms.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.import_key_material_response.ImportKeyMaterialResponse:
     out: capo_kms.types.import_key_material_response.ImportKeyMaterialResponse = (
-        capo_kms.types.import_key_material_response.deserialize_aws_json_1_1(
+        capo_kms.types.import_key_material_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -100,7 +100,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.import_key_material_response.ImportKeyMaterialResponse:
     out: capo_kms.types.import_key_material_response.ImportKeyMaterialResponse = (
-        capo_kms.types.import_key_material_response.deserialize_aws_json_1_1(
+        capo_kms.types.import_key_material_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -152,7 +152,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "TrentService.ImportKeyMaterial"
     body: bytes | None = json.dumps(
-        capo_kms.types.import_key_material_request.serialize_aws_json_1_1(input_),
+        capo_kms.types.import_key_material_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

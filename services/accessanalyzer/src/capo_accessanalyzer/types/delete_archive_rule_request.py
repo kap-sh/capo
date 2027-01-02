@@ -19,6 +19,6 @@ class DeleteArchiveRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteArchiveRuleRequest) -> dict:
+def _serialize_json(value: DeleteArchiveRuleRequest) -> dict:
     out: dict = {}
     return out

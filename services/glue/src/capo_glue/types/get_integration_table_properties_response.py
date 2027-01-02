@@ -27,7 +27,7 @@ class GetIntegrationTablePropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesResponse:
     out: GetIntegrationTablePropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesRespons
         import capo_glue.types.source_table_config
 
         out["source_table_config"] = (
-            capo_glue.types.source_table_config.deserialize_aws_json_1_1(
+            capo_glue.types.source_table_config._deserialize_aws_json_1_1(
                 data["SourceTableConfig"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesRespons
         import capo_glue.types.target_table_config
 
         out["target_table_config"] = (
-            capo_glue.types.target_table_config.deserialize_aws_json_1_1(
+            capo_glue.types.target_table_config._deserialize_aws_json_1_1(
                 data["TargetTableConfig"]
             )
         )

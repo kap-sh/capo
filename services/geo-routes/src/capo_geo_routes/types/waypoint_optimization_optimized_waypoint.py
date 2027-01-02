@@ -27,7 +27,7 @@ class WaypointOptimizationOptimizedWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaypointOptimizationOptimizedWaypoint:
+def _deserialize_json(data: dict) -> WaypointOptimizationOptimizedWaypoint:
     out: WaypointOptimizationOptimizedWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalTime") is not None:
         out["arrival_time"] = data["ArrivalTime"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationOptimizedWaypoint:
     if data.get("Position") is not None:
         import capo_geo_routes.types.position
 
-        out["position"] = capo_geo_routes.types.position.deserialize_json(
+        out["position"] = capo_geo_routes.types.position._deserialize_json(
             data["Position"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationOptimizedWaypoint:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationOptimizedWaypoint) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationOptimizedWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arrival_time" in value:
         out["arrival_time"] = "*** Sensitive Data Redacted ***"

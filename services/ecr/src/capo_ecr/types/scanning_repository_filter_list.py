@@ -11,18 +11,18 @@ ScanningRepositoryFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScanningRepositoryFilterList) -> list:
+def _serialize_aws_json_1_1(value: ScanningRepositoryFilterList) -> list:
     import capo_ecr.types.scanning_repository_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecr.types.scanning_repository_filter.serialize_aws_json_1_1(item)
+            capo_ecr.types.scanning_repository_filter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ScanningRepositoryFilterList:
+def _deserialize_aws_json_1_1(data: list) -> ScanningRepositoryFilterList:
     import capo_ecr.types.scanning_repository_filter
 
     out: ScanningRepositoryFilterList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ScanningRepositoryFilterList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.scanning_repository_filter.deserialize_aws_json_1_1(item)
+            capo_ecr.types.scanning_repository_filter._deserialize_aws_json_1_1(item)
         )
     return out

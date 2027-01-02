@@ -9,9 +9,9 @@ OCSFVersion: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OCSFVersion) -> str:
+def _serialize_aws_json_1_1(value: OCSFVersion) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OCSFVersion:
+def _deserialize_aws_json_1_1(data: str) -> OCSFVersion:
     return cast(OCSFVersion, data)

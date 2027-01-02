@@ -16,13 +16,13 @@ class DescribeMatchmakingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingOutput:
     out: DescribeMatchmakingOutput = {}  # type: ignore[typeddict-item]
     if data.get("TicketList") is not None:
         import capo_gamelift.types.matchmaking_ticket_list
 
         out["ticket_list"] = (
-            capo_gamelift.types.matchmaking_ticket_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_ticket_list._deserialize_aws_json_1_1(
                 data["TicketList"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeMatchmakingOutput:
+def _deserialize_cbor(data: dict) -> DescribeMatchmakingOutput:
     out: DescribeMatchmakingOutput = {}  # type: ignore[typeddict-item]
     if data.get("TicketList") is not None:
         import capo_gamelift.types.matchmaking_ticket_list
 
         out["ticket_list"] = (
-            capo_gamelift.types.matchmaking_ticket_list.deserialize_cbor(
+            capo_gamelift.types.matchmaking_ticket_list._deserialize_cbor(
                 data["TicketList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeMatchmakingOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeMatchmakingOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ticket_list" in value:
         import capo_gamelift.types.matchmaking_ticket_list
 
         out["ticket_list"] = (
-            capo_gamelift.types.matchmaking_ticket_list.redact_sensitive(
+            capo_gamelift.types.matchmaking_ticket_list._redact_sensitive(
                 value["ticket_list"]
             )
         )

@@ -16,26 +16,26 @@ class BackendAPIConflictResolution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendAPIConflictResolution) -> dict:
+def _serialize_json(value: BackendAPIConflictResolution) -> dict:
     out: dict = {}
     if "resolution_strategy" in value:
         import capo_amplifybackend.types.resolution_strategy
 
         out["resolutionStrategy"] = (
-            capo_amplifybackend.types.resolution_strategy.serialize_json(
+            capo_amplifybackend.types.resolution_strategy._serialize_json(
                 value["resolution_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BackendAPIConflictResolution:
+def _deserialize_json(data: dict) -> BackendAPIConflictResolution:
     out: BackendAPIConflictResolution = {}  # type: ignore[typeddict-item]
     if data.get("resolutionStrategy") is not None:
         import capo_amplifybackend.types.resolution_strategy
 
         out["resolution_strategy"] = (
-            capo_amplifybackend.types.resolution_strategy.deserialize_json(
+            capo_amplifybackend.types.resolution_strategy._deserialize_json(
                 data["resolutionStrategy"]
             )
         )

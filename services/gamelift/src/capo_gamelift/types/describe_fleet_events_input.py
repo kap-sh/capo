@@ -27,20 +27,20 @@ class DescribeFleetEventsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetEventsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFleetEventsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "start_time" in value:
         import capo_gamelift.types.timestamp
 
-        out["StartTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
+        out["StartTime"] = capo_gamelift.types.timestamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_gamelift.types.timestamp
 
-        out["EndTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_gamelift.types.timestamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "limit" in value:
@@ -51,20 +51,22 @@ def serialize_aws_json_1_1(value: DescribeFleetEventsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFleetEventsInput) -> dict:
+def _serialize_cbor(value: DescribeFleetEventsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "start_time" in value:
         import capo_gamelift.types.timestamp
 
-        out["StartTime"] = capo_gamelift.types.timestamp.serialize_cbor(
+        out["StartTime"] = capo_gamelift.types.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_gamelift.types.timestamp
 
-        out["EndTime"] = capo_gamelift.types.timestamp.serialize_cbor(value["end_time"])
+        out["EndTime"] = capo_gamelift.types.timestamp._serialize_cbor(
+            value["end_time"]
+        )
     if "limit" in value:
         out["Limit"] = value["limit"]
     if "next_token" in value:

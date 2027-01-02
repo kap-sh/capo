@@ -39,6 +39,6 @@ class ListRegistryRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegistryRecordsRequest) -> dict:
+def _serialize_json(value: ListRegistryRecordsRequest) -> dict:
     out: dict = {}
     return out

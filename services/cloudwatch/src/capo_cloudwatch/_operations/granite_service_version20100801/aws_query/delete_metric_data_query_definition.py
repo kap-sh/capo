@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteMetricDataQueryDefinition"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.delete_metric_data_query_definition_input.serialize_query(
+    capo_cloudwatch.types.delete_metric_data_query_definition_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

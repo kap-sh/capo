@@ -9,9 +9,9 @@ ImpersonationRoleType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImpersonationRoleType) -> str:
+def _serialize_aws_json_1_1(value: ImpersonationRoleType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImpersonationRoleType:
+def _deserialize_aws_json_1_1(data: str) -> ImpersonationRoleType:
     return cast(ImpersonationRoleType, data)

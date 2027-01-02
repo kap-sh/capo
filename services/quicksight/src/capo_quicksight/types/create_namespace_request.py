@@ -23,16 +23,16 @@ class CreateNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNamespaceRequest) -> dict:
+def _serialize_json(value: CreateNamespaceRequest) -> dict:
     out: dict = {}
     out["Namespace"] = value["namespace"]
     import capo_quicksight.types.identity_store
 
-    out["IdentityStore"] = capo_quicksight.types.identity_store.serialize_json(
+    out["IdentityStore"] = capo_quicksight.types.identity_store._serialize_json(
         value["identity_store"]
     )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

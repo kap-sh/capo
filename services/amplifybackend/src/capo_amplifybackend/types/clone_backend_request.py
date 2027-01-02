@@ -18,7 +18,7 @@ class CloneBackendRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloneBackendRequest) -> dict:
+def _serialize_json(value: CloneBackendRequest) -> dict:
     out: dict = {}
     if "target_environment_name" in value:
         out["targetEnvironmentName"] = value["target_environment_name"]

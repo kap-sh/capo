@@ -24,12 +24,12 @@ class ListControlsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlsRequest) -> dict:
+def _serialize_json(value: ListControlsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_controlcatalog.types.control_filter
 
-        out["Filter"] = capo_controlcatalog.types.control_filter.serialize_json(
+        out["Filter"] = capo_controlcatalog.types.control_filter._serialize_json(
             value["filter"]
         )
     return out

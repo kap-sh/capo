@@ -46,12 +46,12 @@ FlowTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTrace:
+def _deserialize_json(data: dict) -> FlowTrace:
     if data.get("nodeInputTrace") is not None:
         import capo_bedrock_agent_runtime.types.flow_trace_node_input_event
 
         return {
-            "nodeInputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_input_event.deserialize_json(
+            "nodeInputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_input_event._deserialize_json(
                 data["nodeInputTrace"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> FlowTrace:
         import capo_bedrock_agent_runtime.types.flow_trace_node_output_event
 
         return {
-            "nodeOutputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_output_event.deserialize_json(
+            "nodeOutputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_output_event._deserialize_json(
                 data["nodeOutputTrace"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> FlowTrace:
         import capo_bedrock_agent_runtime.types.flow_trace_condition_node_result_event
 
         return {
-            "conditionNodeResultTrace": capo_bedrock_agent_runtime.types.flow_trace_condition_node_result_event.deserialize_json(
+            "conditionNodeResultTrace": capo_bedrock_agent_runtime.types.flow_trace_condition_node_result_event._deserialize_json(
                 data["conditionNodeResultTrace"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FlowTrace:
         import capo_bedrock_agent_runtime.types.flow_trace_node_action_event
 
         return {
-            "nodeActionTrace": capo_bedrock_agent_runtime.types.flow_trace_node_action_event.deserialize_json(
+            "nodeActionTrace": capo_bedrock_agent_runtime.types.flow_trace_node_action_event._deserialize_json(
                 data["nodeActionTrace"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> FlowTrace:
         import capo_bedrock_agent_runtime.types.flow_trace_dependency_event
 
         return {
-            "nodeDependencyTrace": capo_bedrock_agent_runtime.types.flow_trace_dependency_event.deserialize_json(
+            "nodeDependencyTrace": capo_bedrock_agent_runtime.types.flow_trace_dependency_event._deserialize_json(
                 data["nodeDependencyTrace"]
             )
         }

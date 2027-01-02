@@ -18,13 +18,13 @@ class ListServiceTopologyEdgesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServiceTopologyEdgesResponse:
+def _deserialize_json(data: dict) -> ListServiceTopologyEdgesResponse:
     out: ListServiceTopologyEdgesResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceTopologyEdgeSummaries") is not None:
         import capo_resiliencehubv2.types.service_topology_edge_summary_list
 
         out["service_topology_edge_summaries"] = (
-            capo_resiliencehubv2.types.service_topology_edge_summary_list.deserialize_json(
+            capo_resiliencehubv2.types.service_topology_edge_summary_list._deserialize_json(
                 data["serviceTopologyEdgeSummaries"]
             )
         )

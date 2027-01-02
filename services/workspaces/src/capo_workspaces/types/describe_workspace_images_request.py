@@ -25,20 +25,20 @@ class DescribeWorkspaceImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspaceImagesRequest) -> dict:
     out: dict = {}
     if "image_ids" in value:
         import capo_workspaces.types.workspace_image_id_list
 
         out["ImageIds"] = (
-            capo_workspaces.types.workspace_image_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_image_id_list._serialize_aws_json_1_1(
                 value["image_ids"]
             )
         )
     if "image_type" in value:
         import capo_workspaces.types.image_type
 
-        out["ImageType"] = capo_workspaces.types.image_type.serialize_aws_json_1_1(
+        out["ImageType"] = capo_workspaces.types.image_type._serialize_aws_json_1_1(
             value["image_type"]
         )
     if "next_token" in value:
@@ -49,18 +49,18 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceImagesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceImagesRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspaceImagesRequest) -> dict:
     out: dict = {}
     if "image_ids" in value:
         import capo_workspaces.types.workspace_image_id_list
 
-        out["ImageIds"] = capo_workspaces.types.workspace_image_id_list.serialize_cbor(
+        out["ImageIds"] = capo_workspaces.types.workspace_image_id_list._serialize_cbor(
             value["image_ids"]
         )
     if "image_type" in value:
         import capo_workspaces.types.image_type
 
-        out["ImageType"] = capo_workspaces.types.image_type.serialize_cbor(
+        out["ImageType"] = capo_workspaces.types.image_type._serialize_cbor(
             value["image_type"]
         )
     if "next_token" in value:

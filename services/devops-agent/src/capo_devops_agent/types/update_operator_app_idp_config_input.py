@@ -19,14 +19,14 @@ class UpdateOperatorAppIdpConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOperatorAppIdpConfigInput) -> dict:
+def _serialize_json(value: UpdateOperatorAppIdpConfigInput) -> dict:
     out: dict = {}
     if "idp_client_secret" in value:
         out["idpClientSecret"] = value["idp_client_secret"]
     return out
 
 
-def redact_sensitive(value: UpdateOperatorAppIdpConfigInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOperatorAppIdpConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "idp_client_secret" in value:
         out["idp_client_secret"] = "*** Sensitive Data Redacted ***"

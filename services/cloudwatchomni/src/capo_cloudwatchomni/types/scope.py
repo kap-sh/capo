@@ -10,5 +10,5 @@ Scope: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> Scope:
+def _deserialize_cbor(data: str) -> Scope:
     return cast(Scope, data)

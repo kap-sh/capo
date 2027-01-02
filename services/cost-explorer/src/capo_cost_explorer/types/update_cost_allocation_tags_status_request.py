@@ -14,12 +14,12 @@ class UpdateCostAllocationTagsStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCostAllocationTagsStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCostAllocationTagsStatusRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.cost_allocation_tag_status_list
 
     out["CostAllocationTagsStatus"] = (
-        capo_cost_explorer.types.cost_allocation_tag_status_list.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_allocation_tag_status_list._serialize_aws_json_1_1(
             value["cost_allocation_tags_status"]
         )
     )

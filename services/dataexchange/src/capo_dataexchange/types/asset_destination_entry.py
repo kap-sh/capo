@@ -19,7 +19,7 @@ class AssetDestinationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetDestinationEntry) -> dict:
+def _serialize_json(value: AssetDestinationEntry) -> dict:
     out: dict = {}
     out["AssetId"] = value["asset_id"]
     out["Bucket"] = value["bucket"]
@@ -28,7 +28,7 @@ def serialize_json(value: AssetDestinationEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetDestinationEntry:
+def _deserialize_json(data: dict) -> AssetDestinationEntry:
     out: AssetDestinationEntry = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]

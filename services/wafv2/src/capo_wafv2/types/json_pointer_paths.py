@@ -9,9 +9,9 @@ JsonPointerPaths: TypeAlias = list["capo_wafv2.types.json_pointer_path.JsonPoint
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JsonPointerPaths) -> list:
+def _serialize_aws_json_1_1(value: JsonPointerPaths) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> JsonPointerPaths:
+def _deserialize_aws_json_1_1(data: list) -> JsonPointerPaths:
     return [item for item in data if item is not None]

@@ -14,6 +14,6 @@ class DeleteWirelessGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWirelessGatewayRequest) -> dict:
+def _serialize_json(value: DeleteWirelessGatewayRequest) -> dict:
     out: dict = {}
     return out

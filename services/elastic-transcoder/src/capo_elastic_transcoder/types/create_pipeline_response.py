@@ -17,18 +17,18 @@ class CreatePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePipelineResponse:
+def _deserialize_json(data: dict) -> CreatePipelineResponse:
     out: CreatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipeline") is not None:
         import capo_elastic_transcoder.types.pipeline
 
-        out["pipeline"] = capo_elastic_transcoder.types.pipeline.deserialize_json(
+        out["pipeline"] = capo_elastic_transcoder.types.pipeline._deserialize_json(
             data["Pipeline"]
         )
     if data.get("Warnings") is not None:
         import capo_elastic_transcoder.types.warnings
 
-        out["warnings"] = capo_elastic_transcoder.types.warnings.deserialize_json(
+        out["warnings"] = capo_elastic_transcoder.types.warnings._deserialize_json(
             data["Warnings"]
         )
     return out

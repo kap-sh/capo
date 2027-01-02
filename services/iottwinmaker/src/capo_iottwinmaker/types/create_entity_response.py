@@ -23,7 +23,7 @@ class CreateEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEntityResponse:
+def _deserialize_json(data: dict) -> CreateEntityResponse:
     out: CreateEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CreateEntityResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:

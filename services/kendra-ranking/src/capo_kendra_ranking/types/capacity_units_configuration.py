@@ -16,13 +16,13 @@ class CapacityUnitsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacityUnitsConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CapacityUnitsConfiguration) -> dict:
     out: dict = {}
     out["RescoreCapacityUnits"] = value["rescore_capacity_units"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapacityUnitsConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CapacityUnitsConfiguration:
     out: CapacityUnitsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RescoreCapacityUnits") is not None:
         out["rescore_capacity_units"] = data["RescoreCapacityUnits"]
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_0(data: dict) -> CapacityUnitsConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CapacityUnitsConfiguration) -> dict:
+def _serialize_cbor(value: CapacityUnitsConfiguration) -> dict:
     out: dict = {}
     out["RescoreCapacityUnits"] = value["rescore_capacity_units"]
     return out
 
 
-def deserialize_cbor(data: dict) -> CapacityUnitsConfiguration:
+def _deserialize_cbor(data: dict) -> CapacityUnitsConfiguration:
     out: CapacityUnitsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RescoreCapacityUnits") is not None:
         out["rescore_capacity_units"] = data["RescoreCapacityUnits"]

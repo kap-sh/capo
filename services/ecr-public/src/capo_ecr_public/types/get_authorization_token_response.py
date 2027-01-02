@@ -16,13 +16,13 @@ class GetAuthorizationTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAuthorizationTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAuthorizationTokenResponse:
     out: GetAuthorizationTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizationData") is not None:
         import capo_ecr_public.types.authorization_data
 
         out["authorization_data"] = (
-            capo_ecr_public.types.authorization_data.deserialize_aws_json_1_1(
+            capo_ecr_public.types.authorization_data._deserialize_aws_json_1_1(
                 data["authorizationData"]
             )
         )

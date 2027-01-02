@@ -10,9 +10,9 @@ TriggerFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerFilterType) -> str:
+def _serialize_json(value: TriggerFilterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TriggerFilterType:
+def _deserialize_json(data: str) -> TriggerFilterType:
     return cast(TriggerFilterType, data)

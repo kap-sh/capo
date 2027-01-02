@@ -25,7 +25,7 @@ class DescribeDBCapacityReservationsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDBCapacityReservationsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,6 +45,6 @@ def serialize_query(
     if "filters" in value:
         import capo_rds.types.filter_list
 
-        capo_rds.types.filter_list.serialize_query(
+        capo_rds.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )

@@ -20,7 +20,7 @@ class MetricData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricData:
+def _deserialize_aws_json_1_1(data: dict) -> MetricData:
     out: MetricData = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricData:
     if data.get("Timestamp") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["timestamp"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     return out

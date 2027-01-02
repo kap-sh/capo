@@ -16,7 +16,7 @@ class RequestSpotFleetResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RequestSpotFleetResponse:
+def _deserialize_ec2_query(el: Element) -> RequestSpotFleetResponse:
     out: RequestSpotFleetResponse = {}  # type: ignore[typeddict-item]
     child_spot_fleet_request_id = el.find("spotFleetRequestId")
     if child_spot_fleet_request_id is not None:

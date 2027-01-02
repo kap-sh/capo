@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DeploymentConfigAlreadyExistsException":
-            raise capo_codedeploy.errors.deployment_config_already_exists_exception.DeploymentConfigAlreadyExistsException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_config_already_exists_exception.DeploymentConfigAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentConfigLimitExceededException":
-            raise capo_codedeploy.errors.deployment_config_limit_exceeded_exception.DeploymentConfigLimitExceededException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_config_limit_exceeded_exception.DeploymentConfigLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentConfigNameRequiredException":
-            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidComputePlatformException":
-            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeploymentConfigNameException":
-            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidMinimumHealthyHostValueException":
-            raise capo_codedeploy.errors.invalid_minimum_healthy_host_value_exception.InvalidMinimumHealthyHostValueException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_minimum_healthy_host_value_exception.InvalidMinimumHealthyHostValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTrafficRoutingConfigurationException":
-            raise capo_codedeploy.errors.invalid_traffic_routing_configuration_exception.InvalidTrafficRoutingConfigurationException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_traffic_routing_configuration_exception.InvalidTrafficRoutingConfigurationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidZonalDeploymentConfigurationException":
-            raise capo_codedeploy.errors.invalid_zonal_deployment_configuration_exception.InvalidZonalDeploymentConfigurationException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_zonal_deployment_configuration_exception.InvalidZonalDeploymentConfigurationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput:
-    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -87,7 +87,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput:
-    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.CreateDeploymentConfig"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.create_deployment_config_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.create_deployment_config_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

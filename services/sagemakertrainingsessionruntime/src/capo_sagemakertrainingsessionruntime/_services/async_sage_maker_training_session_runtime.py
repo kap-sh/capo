@@ -133,7 +133,7 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
@@ -221,11 +221,11 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.execute_sampling_operation_input
 
-            return capo_sagemakertrainingsessionruntime.types.execute_sampling_operation_input.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.execute_sampling_operation_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExecuteSamplingOperation", redact_input=_redact_input),
         )
@@ -298,11 +298,11 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.execute_training_operation_input
 
-            return capo_sagemakertrainingsessionruntime.types.execute_training_operation_input.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.execute_training_operation_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExecuteTrainingOperation", redact_input=_redact_input),
         )
@@ -371,11 +371,11 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.get_sampling_operation_result_output
 
-            return capo_sagemakertrainingsessionruntime.types.get_sampling_operation_result_output.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.get_sampling_operation_result_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetSamplingOperationResult", redact_output=_redact_output
@@ -438,7 +438,7 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrainingOperationResult")
         )
         input_: capo_sagemakertrainingsessionruntime.types.get_training_operation_result_input.GetTrainingOperationResultInput = {
@@ -512,7 +512,7 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.sample_training_session_input
 
-            return capo_sagemakertrainingsessionruntime.types.sample_training_session_input.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.sample_training_session_input._redact_sensitive(
                 input_
             )
 
@@ -521,11 +521,11 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.sample_training_session_output
 
-            return capo_sagemakertrainingsessionruntime.types.sample_training_session_output.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.sample_training_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SampleTrainingSession",
@@ -612,7 +612,7 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_input
 
-            return capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_input.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_input._redact_sensitive(
                 input_
             )
 
@@ -621,11 +621,11 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_output
 
-            return capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_output.redact_sensitive(
+            return capo_sagemakertrainingsessionruntime.types.sample_training_session_with_response_stream_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SampleTrainingSessionWithResponseStream",

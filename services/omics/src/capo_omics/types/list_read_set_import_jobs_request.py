@@ -22,12 +22,12 @@ class ListReadSetImportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReadSetImportJobsRequest) -> dict:
+def _serialize_json(value: ListReadSetImportJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_omics.types.import_read_set_filter
 
-        out["filter"] = capo_omics.types.import_read_set_filter.serialize_json(
+        out["filter"] = capo_omics.types.import_read_set_filter._serialize_json(
             value["filter"]
         )
     return out

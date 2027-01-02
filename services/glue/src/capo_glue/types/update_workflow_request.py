@@ -27,7 +27,7 @@ class UpdateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkflowRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWorkflowRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateWorkflowRequest) -> dict:
         import capo_glue.types.workflow_run_properties
 
         out["DefaultRunProperties"] = (
-            capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._serialize_aws_json_1_1(
                 value["default_run_properties"]
             )
         )

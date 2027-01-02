@@ -9,9 +9,9 @@ TokenDomains: TypeAlias = list["capo_wafv2.types.token_domain.TokenDomain"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TokenDomains) -> list:
+def _serialize_aws_json_1_1(value: TokenDomains) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TokenDomains:
+def _deserialize_aws_json_1_1(data: list) -> TokenDomains:
     return [item for item in data if item is not None]

@@ -15,13 +15,13 @@ class UpdateStorageVirtualMachineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateStorageVirtualMachineResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateStorageVirtualMachineResponse:
     out: UpdateStorageVirtualMachineResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachine") is not None:
         import capo_fsx.types.storage_virtual_machine
 
         out["storage_virtual_machine"] = (
-            capo_fsx.types.storage_virtual_machine.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine._deserialize_aws_json_1_1(
                 data["StorageVirtualMachine"]
             )
         )

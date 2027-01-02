@@ -21,18 +21,18 @@ class MigrationCompactionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationCompactionSettings) -> dict:
+def _serialize_json(value: MigrationCompactionSettings) -> dict:
     out: dict = {}
     out["targetFileSizeMB"] = value.get("target_file_size_mb", 512)
     import capo_s3tables.types.iceberg_compaction_strategy
 
-    out["strategy"] = capo_s3tables.types.iceberg_compaction_strategy.serialize_json(
+    out["strategy"] = capo_s3tables.types.iceberg_compaction_strategy._serialize_json(
         value.get("strategy", "binpack")
     )
     return out
 
 
-def deserialize_json(data: dict) -> MigrationCompactionSettings:
+def _deserialize_json(data: dict) -> MigrationCompactionSettings:
     out: MigrationCompactionSettings = {}  # type: ignore[typeddict-item]
     if data.get("targetFileSizeMB") is not None:
         out["target_file_size_mb"] = data["targetFileSizeMB"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MigrationCompactionSettings:
         import capo_s3tables.types.iceberg_compaction_strategy
 
         out["strategy"] = (
-            capo_s3tables.types.iceberg_compaction_strategy.deserialize_json(
+            capo_s3tables.types.iceberg_compaction_strategy._deserialize_json(
                 data["strategy"]
             )
         )

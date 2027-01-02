@@ -14,6 +14,6 @@ class DeleteCollectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCollectorInput) -> dict:
+def _serialize_json(value: DeleteCollectorInput) -> dict:
     out: dict = {}
     return out

@@ -14,7 +14,7 @@ class StartAssessmentRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartAssessmentRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartAssessmentRunResponse:
     out: StartAssessmentRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentRunArn") is not None:
         out["assessment_run_arn"] = data["assessmentRunArn"]

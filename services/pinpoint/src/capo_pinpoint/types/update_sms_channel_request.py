@@ -18,13 +18,13 @@ class UpdateSmsChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSmsChannelRequest) -> dict:
+def _serialize_json(value: UpdateSmsChannelRequest) -> dict:
     out: dict = {}
     if "sms_channel_request" in value:
         import capo_pinpoint.types.sms_channel_request
 
         out["SMSChannelRequest"] = (
-            capo_pinpoint.types.sms_channel_request.serialize_json(
+            capo_pinpoint.types.sms_channel_request._serialize_json(
                 value["sms_channel_request"]
             )
         )

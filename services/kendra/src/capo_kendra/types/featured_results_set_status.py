@@ -9,9 +9,9 @@ FeaturedResultsSetStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedResultsSetStatus) -> str:
+def _serialize_aws_json_1_1(value: FeaturedResultsSetStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FeaturedResultsSetStatus:
+def _deserialize_aws_json_1_1(data: str) -> FeaturedResultsSetStatus:
     return cast(FeaturedResultsSetStatus, data)

@@ -6,9 +6,9 @@ DeviceCertificateUpdateAction: TypeAlias = Literal["DEACTIVATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceCertificateUpdateAction) -> str:
+def _serialize_json(value: DeviceCertificateUpdateAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeviceCertificateUpdateAction:
+def _deserialize_json(data: str) -> DeviceCertificateUpdateAction:
     return cast(DeviceCertificateUpdateAction, data)

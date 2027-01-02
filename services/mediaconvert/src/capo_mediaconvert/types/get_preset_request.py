@@ -14,6 +14,6 @@ class GetPresetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPresetRequest) -> dict:
+def _serialize_json(value: GetPresetRequest) -> dict:
     out: dict = {}
     return out

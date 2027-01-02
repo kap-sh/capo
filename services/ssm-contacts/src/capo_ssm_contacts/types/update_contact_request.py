@@ -20,7 +20,7 @@ class UpdateContactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContactRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     if "display_name" in value:
@@ -28,5 +28,7 @@ def serialize_aws_json_1_1(value: UpdateContactRequest) -> dict:
     if "plan" in value:
         import capo_ssm_contacts.types.plan
 
-        out["Plan"] = capo_ssm_contacts.types.plan.serialize_aws_json_1_1(value["plan"])
+        out["Plan"] = capo_ssm_contacts.types.plan._serialize_aws_json_1_1(
+            value["plan"]
+        )
     return out

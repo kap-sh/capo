@@ -26,7 +26,7 @@ class OidcJwtUpdateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OidcJwtUpdateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OidcJwtUpdateConfiguration) -> dict:
     out: dict = {}
     if "claim_attribute_path" in value:
         out["ClaimAttributePath"] = value["claim_attribute_path"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: OidcJwtUpdateConfiguration) -> dict:
         import capo_sso_admin.types.jwks_retrieval_option
 
         out["JwksRetrievalOption"] = (
-            capo_sso_admin.types.jwks_retrieval_option.serialize_aws_json_1_1(
+            capo_sso_admin.types.jwks_retrieval_option._serialize_aws_json_1_1(
                 value["jwks_retrieval_option"]
             )
         )

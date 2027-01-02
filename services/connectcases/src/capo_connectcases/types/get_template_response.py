@@ -62,7 +62,7 @@ class GetTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemplateResponse:
+def _deserialize_json(data: dict) -> GetTemplateResponse:
     out: GetTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:
         out["template_id"] = data["templateId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetTemplateResponse:
         import capo_connectcases.types.layout_configuration
 
         out["layout_configuration"] = (
-            capo_connectcases.types.layout_configuration.deserialize_json(
+            capo_connectcases.types.layout_configuration._deserialize_json(
                 data["layoutConfiguration"]
             )
         )
@@ -90,14 +90,14 @@ def deserialize_json(data: dict) -> GetTemplateResponse:
         import capo_connectcases.types.required_field_list
 
         out["required_fields"] = (
-            capo_connectcases.types.required_field_list.deserialize_json(
+            capo_connectcases.types.required_field_list._deserialize_json(
                 data["requiredFields"]
             )
         )
     if data.get("tags") is not None:
         import capo_connectcases.types.tags
 
-        out["tags"] = capo_connectcases.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_connectcases.types.tags._deserialize_json(data["tags"])
     if data.get("status") is not None:
         out["status"] = data["status"]
     else:
@@ -109,28 +109,30 @@ def deserialize_json(data: dict) -> GetTemplateResponse:
     if data.get("createdTime") is not None:
         import capo_connectcases.types.created_time
 
-        out["created_time"] = capo_connectcases.types.created_time.deserialize_json(
+        out["created_time"] = capo_connectcases.types.created_time._deserialize_json(
             data["createdTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_connectcases.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_connectcases.types.last_modified_time.deserialize_json(
+            capo_connectcases.types.last_modified_time._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     if data.get("rules") is not None:
         import capo_connectcases.types.template_case_rule_list
 
-        out["rules"] = capo_connectcases.types.template_case_rule_list.deserialize_json(
-            data["rules"]
+        out["rules"] = (
+            capo_connectcases.types.template_case_rule_list._deserialize_json(
+                data["rules"]
+            )
         )
     if data.get("tagPropagationConfigurations") is not None:
         import capo_connectcases.types.tag_propagation_configuration_list
 
         out["tag_propagation_configurations"] = (
-            capo_connectcases.types.tag_propagation_configuration_list.deserialize_json(
+            capo_connectcases.types.tag_propagation_configuration_list._deserialize_json(
                 data["tagPropagationConfigurations"]
             )
         )

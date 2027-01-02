@@ -11,19 +11,19 @@ VpcAttachmentList: TypeAlias = list["capo_ec2.types.vpc_attachment.VpcAttachment
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcAttachmentList:
+def _deserialize_ec2_query(el: Element) -> VpcAttachmentList:
     import capo_ec2.types.vpc_attachment
 
     out: VpcAttachmentList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.vpc_attachment.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc_attachment._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcAttachmentList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VpcAttachmentList:
     import capo_ec2.types.vpc_attachment
 
     out: VpcAttachmentList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.vpc_attachment.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpc_attachment._deserialize_ec2_query(child))
     return out

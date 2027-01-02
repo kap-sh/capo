@@ -44,7 +44,7 @@ class GetDatasetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatasetOutput:
+def _deserialize_json(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetDatasetOutput:
     if data.get("type") is not None:
         import capo_connecthealth.types.dataset_type
 
-        out["type"] = capo_connecthealth.types.dataset_type.deserialize_json(
+        out["type"] = capo_connecthealth.types.dataset_type._deserialize_json(
             data["type"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetDatasetOutput:
     if data.get("config") is not None:
         import capo_connecthealth.types.dataset_config
 
-        out["config"] = capo_connecthealth.types.dataset_config.deserialize_json(
+        out["config"] = capo_connecthealth.types.dataset_config._deserialize_json(
             data["config"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetDatasetOutput:
     if data.get("status") is not None:
         import capo_connecthealth.types.dataset_status
 
-        out["status"] = capo_connecthealth.types.dataset_status.deserialize_json(
+        out["status"] = capo_connecthealth.types.dataset_status._deserialize_json(
             data["status"]
         )
     else:
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> GetDatasetOutput:
     if data.get("artifacts") is not None:
         import capo_connecthealth.types.dataset_artifacts
 
-        out["artifacts"] = capo_connecthealth.types.dataset_artifacts.deserialize_json(
+        out["artifacts"] = capo_connecthealth.types.dataset_artifacts._deserialize_json(
             data["artifacts"]
         )
     if data.get("createdAt") is not None:
         import capo_connecthealth.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetDatasetOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

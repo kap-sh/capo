@@ -19,13 +19,13 @@ class ListCoreDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoreDevicesResponse:
+def _deserialize_json(data: dict) -> ListCoreDevicesResponse:
     out: ListCoreDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("coreDevices") is not None:
         import capo_greengrassv2.types.core_devices_list
 
         out["core_devices"] = (
-            capo_greengrassv2.types.core_devices_list.deserialize_json(
+            capo_greengrassv2.types.core_devices_list._deserialize_json(
                 data["coreDevices"]
             )
         )

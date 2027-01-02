@@ -27,14 +27,14 @@ class DocumentParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentParameter:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentParameter:
     out: DocumentParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_ssm.types.document_parameter_type
 
-        out["type"] = capo_ssm.types.document_parameter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm.types.document_parameter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Description") is not None:

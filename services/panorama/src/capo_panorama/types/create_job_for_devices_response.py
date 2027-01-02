@@ -14,12 +14,12 @@ class CreateJobForDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateJobForDevicesResponse:
+def _deserialize_json(data: dict) -> CreateJobForDevicesResponse:
     out: CreateJobForDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:
         import capo_panorama.types.job_list
 
-        out["jobs"] = capo_panorama.types.job_list.deserialize_json(data["Jobs"])
+        out["jobs"] = capo_panorama.types.job_list._deserialize_json(data["Jobs"])
     else:
         out["jobs"] = []
     return out

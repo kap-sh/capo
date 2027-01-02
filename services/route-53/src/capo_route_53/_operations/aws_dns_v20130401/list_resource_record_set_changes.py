@@ -49,19 +49,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "FeatureNotEnabled":
-            raise capo_route_53.errors.feature_not_enabled.FeatureNotEnabled.from_xml(
+            raise capo_route_53.errors.feature_not_enabled.FeatureNotEnabled._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidPaginationToken":
-            raise capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken.from_xml(
+            raise capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse:
-    out: capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse = capo_route_53.types.list_resource_record_set_changes_response.deserialize_xml(
+    out: capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse = capo_route_53.types.list_resource_record_set_changes_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse:
-    out: capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse = capo_route_53.types.list_resource_record_set_changes_response.deserialize_xml(
+    out: capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse = capo_route_53.types.list_resource_record_set_changes_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -143,7 +143,7 @@ def build_request(
         params.append(
             (
                 "recordtype",
-                capo_route_53.types.rr_type.to_xml_text(input_["record_type"]),
+                capo_route_53.types.rr_type._to_xml_text(input_["record_type"]),
             )
         )
     if "submitted_after" in input_:
@@ -154,7 +154,7 @@ def build_request(
         params.append(
             (
                 "sortorder",
-                capo_route_53.types.change_history_sort_order.to_xml_text(
+                capo_route_53.types.change_history_sort_order._to_xml_text(
                     input_["sort_order"]
                 ),
             )

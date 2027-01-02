@@ -9,21 +9,21 @@ NodeOptionsList: TypeAlias = list["capo_opensearch.types.node_option.NodeOption"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeOptionsList) -> list:
+def _serialize_json(value: NodeOptionsList) -> list:
     import capo_opensearch.types.node_option
 
     out: list = []
     for item in value:
-        out.append(capo_opensearch.types.node_option.serialize_json(item))
+        out.append(capo_opensearch.types.node_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NodeOptionsList:
+def _deserialize_json(data: list) -> NodeOptionsList:
     import capo_opensearch.types.node_option
 
     out: NodeOptionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.node_option.deserialize_json(item))
+        out.append(capo_opensearch.types.node_option._deserialize_json(item))
     return out

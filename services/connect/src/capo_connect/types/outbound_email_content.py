@@ -26,12 +26,12 @@ class OutboundEmailContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundEmailContent) -> dict:
+def _serialize_json(value: OutboundEmailContent) -> dict:
     out: dict = {}
     import capo_connect.types.outbound_message_source_type
 
     out["MessageSourceType"] = (
-        capo_connect.types.outbound_message_source_type.serialize_json(
+        capo_connect.types.outbound_message_source_type._serialize_json(
             value["message_source_type"]
         )
     )
@@ -39,25 +39,25 @@ def serialize_json(value: OutboundEmailContent) -> dict:
         import capo_connect.types.templated_message_config
 
         out["TemplatedMessageConfig"] = (
-            capo_connect.types.templated_message_config.serialize_json(
+            capo_connect.types.templated_message_config._serialize_json(
                 value["templated_message_config"]
             )
         )
     if "raw_message" in value:
         import capo_connect.types.outbound_raw_message
 
-        out["RawMessage"] = capo_connect.types.outbound_raw_message.serialize_json(
+        out["RawMessage"] = capo_connect.types.outbound_raw_message._serialize_json(
             value["raw_message"]
         )
     return out
 
 
-def redact_sensitive(value: OutboundEmailContent) -> dict[str, Any]:
+def _redact_sensitive(value: OutboundEmailContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raw_message" in value:
         import capo_connect.types.outbound_raw_message
 
-        out["raw_message"] = capo_connect.types.outbound_raw_message.redact_sensitive(
+        out["raw_message"] = capo_connect.types.outbound_raw_message._redact_sensitive(
             value["raw_message"]
         )
     return out

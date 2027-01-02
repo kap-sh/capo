@@ -17,29 +17,29 @@ class RecordingData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingData) -> dict:
+def _serialize_json(value: RecordingData) -> dict:
     out: dict = {}
     if "s3_url" in value:
         out["S3Url"] = value["s3_url"]
     if "bytes" in value:
         import capo_polly.types.recording_bytes
 
-        out["Bytes"] = capo_polly.types.recording_bytes.serialize_json(value["bytes"])
+        out["Bytes"] = capo_polly.types.recording_bytes._serialize_json(value["bytes"])
     return out
 
 
-def deserialize_json(data: dict) -> RecordingData:
+def _deserialize_json(data: dict) -> RecordingData:
     out: RecordingData = {}  # type: ignore[typeddict-item]
     if data.get("S3Url") is not None:
         out["s3_url"] = data["S3Url"]
     if data.get("Bytes") is not None:
         import capo_polly.types.recording_bytes
 
-        out["bytes"] = capo_polly.types.recording_bytes.deserialize_json(data["Bytes"])
+        out["bytes"] = capo_polly.types.recording_bytes._deserialize_json(data["Bytes"])
     return out
 
 
-def redact_sensitive(value: RecordingData) -> dict[str, Any]:
+def _redact_sensitive(value: RecordingData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bytes" in value:
         out["bytes"] = "*** Sensitive Data Redacted ***"

@@ -31,7 +31,7 @@ class OrganizationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationStatus:
+def _deserialize_json(data: dict) -> OrganizationStatus:
     out: OrganizationStatus = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> OrganizationStatus:
         import capo_networkmanager.types.account_status_list
 
         out["account_status_list"] = (
-            capo_networkmanager.types.account_status_list.deserialize_json(
+            capo_networkmanager.types.account_status_list._deserialize_json(
                 data["AccountStatusList"]
             )
         )

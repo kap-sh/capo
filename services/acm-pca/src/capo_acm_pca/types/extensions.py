@@ -33,13 +33,13 @@ class Extensions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Extensions) -> dict:
+def _serialize_aws_json_1_1(value: Extensions) -> dict:
     out: dict = {}
     if "certificate_policies" in value:
         import capo_acm_pca.types.certificate_policy_list
 
         out["CertificatePolicies"] = (
-            capo_acm_pca.types.certificate_policy_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_policy_list._serialize_aws_json_1_1(
                 value["certificate_policies"]
             )
         )
@@ -47,21 +47,21 @@ def serialize_aws_json_1_1(value: Extensions) -> dict:
         import capo_acm_pca.types.extended_key_usage_list
 
         out["ExtendedKeyUsage"] = (
-            capo_acm_pca.types.extended_key_usage_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.extended_key_usage_list._serialize_aws_json_1_1(
                 value["extended_key_usage"]
             )
         )
     if "key_usage" in value:
         import capo_acm_pca.types.key_usage
 
-        out["KeyUsage"] = capo_acm_pca.types.key_usage.serialize_aws_json_1_1(
+        out["KeyUsage"] = capo_acm_pca.types.key_usage._serialize_aws_json_1_1(
             value["key_usage"]
         )
     if "subject_alternative_names" in value:
         import capo_acm_pca.types.general_name_list
 
         out["SubjectAlternativeNames"] = (
-            capo_acm_pca.types.general_name_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.general_name_list._serialize_aws_json_1_1(
                 value["subject_alternative_names"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: Extensions) -> dict:
         import capo_acm_pca.types.custom_extension_list
 
         out["CustomExtensions"] = (
-            capo_acm_pca.types.custom_extension_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.custom_extension_list._serialize_aws_json_1_1(
                 value["custom_extensions"]
             )
         )
@@ -77,13 +77,13 @@ def serialize_aws_json_1_1(value: Extensions) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Extensions) -> dict:
+def _serialize_cbor(value: Extensions) -> dict:
     out: dict = {}
     if "certificate_policies" in value:
         import capo_acm_pca.types.certificate_policy_list
 
         out["CertificatePolicies"] = (
-            capo_acm_pca.types.certificate_policy_list.serialize_cbor(
+            capo_acm_pca.types.certificate_policy_list._serialize_cbor(
                 value["certificate_policies"]
             )
         )
@@ -91,21 +91,21 @@ def serialize_cbor(value: Extensions) -> dict:
         import capo_acm_pca.types.extended_key_usage_list
 
         out["ExtendedKeyUsage"] = (
-            capo_acm_pca.types.extended_key_usage_list.serialize_cbor(
+            capo_acm_pca.types.extended_key_usage_list._serialize_cbor(
                 value["extended_key_usage"]
             )
         )
     if "key_usage" in value:
         import capo_acm_pca.types.key_usage
 
-        out["KeyUsage"] = capo_acm_pca.types.key_usage.serialize_cbor(
+        out["KeyUsage"] = capo_acm_pca.types.key_usage._serialize_cbor(
             value["key_usage"]
         )
     if "subject_alternative_names" in value:
         import capo_acm_pca.types.general_name_list
 
         out["SubjectAlternativeNames"] = (
-            capo_acm_pca.types.general_name_list.serialize_cbor(
+            capo_acm_pca.types.general_name_list._serialize_cbor(
                 value["subject_alternative_names"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_cbor(value: Extensions) -> dict:
         import capo_acm_pca.types.custom_extension_list
 
         out["CustomExtensions"] = (
-            capo_acm_pca.types.custom_extension_list.serialize_cbor(
+            capo_acm_pca.types.custom_extension_list._serialize_cbor(
                 value["custom_extensions"]
             )
         )

@@ -17,12 +17,12 @@ class TrainedModelInferenceMaxOutputSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelInferenceMaxOutputSize) -> dict:
+def _serialize_json(value: TrainedModelInferenceMaxOutputSize) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type
 
     out["unit"] = (
-        capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type.serialize_json(
+        capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type._serialize_json(
             value["unit"]
         )
     )
@@ -38,13 +38,13 @@ def serialize_json(value: TrainedModelInferenceMaxOutputSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelInferenceMaxOutputSize:
+def _deserialize_json(data: dict) -> TrainedModelInferenceMaxOutputSize:
     out: TrainedModelInferenceMaxOutputSize = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type
 
         out["unit"] = (
-            capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_max_output_size_unit_type._deserialize_json(
                 data["unit"]
             )
         )

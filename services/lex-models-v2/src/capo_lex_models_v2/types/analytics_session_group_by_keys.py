@@ -11,7 +11,7 @@ AnalyticsSessionGroupByKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsSessionGroupByKeys:
+def _deserialize_json(data: list) -> AnalyticsSessionGroupByKeys:
     import capo_lex_models_v2.types.analytics_session_group_by_key
 
     out: AnalyticsSessionGroupByKeys = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyticsSessionGroupByKeys:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_session_group_by_key.deserialize_json(
+            capo_lex_models_v2.types.analytics_session_group_by_key._deserialize_json(
                 item
             )
         )

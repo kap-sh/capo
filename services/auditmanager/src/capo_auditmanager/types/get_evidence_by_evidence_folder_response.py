@@ -17,12 +17,12 @@ class GetEvidenceByEvidenceFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEvidenceByEvidenceFolderResponse:
+def _deserialize_json(data: dict) -> GetEvidenceByEvidenceFolderResponse:
     out: GetEvidenceByEvidenceFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidence") is not None:
         import capo_auditmanager.types.evidence_list
 
-        out["evidence"] = capo_auditmanager.types.evidence_list.deserialize_json(
+        out["evidence"] = capo_auditmanager.types.evidence_list._deserialize_json(
             data["evidence"]
         )
     if data.get("nextToken") is not None:

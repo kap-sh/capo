@@ -11,7 +11,7 @@ SseConnectRouteDestinationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SseConnectRouteDestinationList:
+def _deserialize_json(data: list) -> SseConnectRouteDestinationList:
     import capo_networkmanager.types.sse_connect_route_destination
 
     out: SseConnectRouteDestinationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SseConnectRouteDestinationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.sse_connect_route_destination.deserialize_json(
+            capo_networkmanager.types.sse_connect_route_destination._deserialize_json(
                 item
             )
         )

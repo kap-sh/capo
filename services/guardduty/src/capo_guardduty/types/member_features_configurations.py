@@ -11,12 +11,12 @@ MemberFeaturesConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFeaturesConfigurations) -> list:
+def _serialize_json(value: MemberFeaturesConfigurations) -> list:
     import capo_guardduty.types.member_features_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_guardduty.types.member_features_configuration.serialize_json(item)
+            capo_guardduty.types.member_features_configuration._serialize_json(item)
         )
     return out

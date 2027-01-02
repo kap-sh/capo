@@ -86,7 +86,7 @@ class GetCampaignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
     out: GetCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -102,21 +102,23 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.campaign_status
 
         out["status"] = (
-            capo_iotfleetwise.types.campaign_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.campaign_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
     if data.get("startTime") is not None:
         import capo_iotfleetwise.types.timestamp
 
-        out["start_time"] = capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+        out["start_time"] = capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
             data["startTime"]
         )
     if data.get("expiryTime") is not None:
         import capo_iotfleetwise.types.timestamp
 
-        out["expiry_time"] = capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
-            data["expiryTime"]
+        out["expiry_time"] = (
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
+                data["expiryTime"]
+            )
         )
     if data.get("postTriggerCollectionDuration") is not None:
         out["post_trigger_collection_duration"] = data["postTriggerCollectionDuration"]
@@ -124,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.diagnostics_mode
 
         out["diagnostics_mode"] = (
-            capo_iotfleetwise.types.diagnostics_mode.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.diagnostics_mode._deserialize_aws_json_1_0(
                 data["diagnosticsMode"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.spooling_mode
 
         out["spooling_mode"] = (
-            capo_iotfleetwise.types.spooling_mode.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.spooling_mode._deserialize_aws_json_1_0(
                 data["spoolingMode"]
             )
         )
@@ -140,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.compression
 
         out["compression"] = (
-            capo_iotfleetwise.types.compression.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.compression._deserialize_aws_json_1_0(
                 data["compression"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.signal_information_list
 
         out["signals_to_collect"] = (
-            capo_iotfleetwise.types.signal_information_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_information_list._deserialize_aws_json_1_0(
                 data["signalsToCollect"]
             )
         )
@@ -158,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.collection_scheme
 
         out["collection_scheme"] = (
-            capo_iotfleetwise.types.collection_scheme.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.collection_scheme._deserialize_aws_json_1_0(
                 data["collectionScheme"]
             )
         )
@@ -166,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.data_extra_dimension_node_path_list
 
         out["data_extra_dimensions"] = (
-            capo_iotfleetwise.types.data_extra_dimension_node_path_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_extra_dimension_node_path_list._deserialize_aws_json_1_0(
                 data["dataExtraDimensions"]
             )
         )
@@ -174,7 +176,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -182,7 +184,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )
@@ -190,7 +192,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.data_destination_configs
 
         out["data_destination_configs"] = (
-            capo_iotfleetwise.types.data_destination_configs.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_destination_configs._deserialize_aws_json_1_0(
                 data["dataDestinationConfigs"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.data_partitions
 
         out["data_partitions"] = (
-            capo_iotfleetwise.types.data_partitions.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_partitions._deserialize_aws_json_1_0(
                 data["dataPartitions"]
             )
         )
@@ -206,14 +208,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetCampaignResponse:
         import capo_iotfleetwise.types.signal_fetch_information_list
 
         out["signals_to_fetch"] = (
-            capo_iotfleetwise.types.signal_fetch_information_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_fetch_information_list._deserialize_aws_json_1_0(
                 data["signalsToFetch"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signals_to_collect" in value:
         out["signals_to_collect"] = "*** Sensitive Data Redacted ***"
@@ -221,7 +223,7 @@ def redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
         import capo_iotfleetwise.types.collection_scheme
 
         out["collection_scheme"] = (
-            capo_iotfleetwise.types.collection_scheme.redact_sensitive(
+            capo_iotfleetwise.types.collection_scheme._redact_sensitive(
                 value["collection_scheme"]
             )
         )
@@ -231,7 +233,7 @@ def redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
         import capo_iotfleetwise.types.data_partitions
 
         out["data_partitions"] = (
-            capo_iotfleetwise.types.data_partitions.redact_sensitive(
+            capo_iotfleetwise.types.data_partitions._redact_sensitive(
                 value["data_partitions"]
             )
         )

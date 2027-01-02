@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBMajorEngineVersionsResult")
-    out: capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse = capo_rds.types.describe_db_major_engine_versions_response.deserialize_query(
+    out: capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse = capo_rds.types.describe_db_major_engine_versions_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBMajorEngineVersionsResult")
-    out: capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse = capo_rds.types.describe_db_major_engine_versions_response.deserialize_query(
+    out: capo_rds.types.describe_db_major_engine_versions_response.DescribeDBMajorEngineVersionsResponse = capo_rds.types.describe_db_major_engine_versions_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBMajorEngineVersions"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_major_engine_versions_request.serialize_query(
+    capo_rds.types.describe_db_major_engine_versions_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

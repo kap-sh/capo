@@ -34,7 +34,7 @@ class InferenceEventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InferenceEventSummary:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceEventSummary:
     out: InferenceEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("InferenceSchedulerArn") is not None:
         out["inference_scheduler_arn"] = data["InferenceSchedulerArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceEventSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["event_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["EventStartTime"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceEventSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["event_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["EventEndTime"]
             )
         )

@@ -17,7 +17,7 @@ class GetInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInstanceRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "include_health_status" in value:

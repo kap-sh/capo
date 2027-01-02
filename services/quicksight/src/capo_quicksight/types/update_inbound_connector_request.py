@@ -37,7 +37,7 @@ class UpdateInboundConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInboundConnectorRequest) -> dict:
+def _serialize_json(value: UpdateInboundConnectorRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateInboundConnectorRequest) -> dict:
         import capo_quicksight.types.inbound_connector_config
 
         out["InboundConnectorConfiguration"] = (
-            capo_quicksight.types.inbound_connector_config.serialize_json(
+            capo_quicksight.types.inbound_connector_config._serialize_json(
                 value["inbound_connector_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateInboundConnectorRequest) -> dict:
         import capo_quicksight.types.inbound_connector_status
 
         out["InboundConnectorStatus"] = (
-            capo_quicksight.types.inbound_connector_status.serialize_json(
+            capo_quicksight.types.inbound_connector_status._serialize_json(
                 value["inbound_connector_status"]
             )
         )

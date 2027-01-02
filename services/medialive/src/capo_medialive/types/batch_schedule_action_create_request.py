@@ -16,13 +16,13 @@ class BatchScheduleActionCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchScheduleActionCreateRequest) -> dict:
+def _serialize_json(value: BatchScheduleActionCreateRequest) -> dict:
     out: dict = {}
     if "schedule_actions" in value:
         import capo_medialive.types.__list_of_schedule_action
 
         out["scheduleActions"] = (
-            capo_medialive.types.__list_of_schedule_action.serialize_json(
+            capo_medialive.types.__list_of_schedule_action._serialize_json(
                 value["schedule_actions"]
             )
         )

@@ -17,12 +17,12 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
+def _deserialize_aws_json_1_1(data: dict) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         import capo_inspector.types.inspector_event
 
-        out["event"] = capo_inspector.types.inspector_event.deserialize_aws_json_1_1(
+        out["event"] = capo_inspector.types.inspector_event._deserialize_aws_json_1_1(
             data["event"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
     if data.get("subscribedAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["subscribed_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["subscribed_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["subscribedAt"]
         )
     else:

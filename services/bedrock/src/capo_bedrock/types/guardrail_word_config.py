@@ -26,19 +26,19 @@ class GuardrailWordConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordConfig) -> dict:
+def _serialize_json(value: GuardrailWordConfig) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "input_action" in value:
         import capo_bedrock.types.guardrail_word_action
 
-        out["inputAction"] = capo_bedrock.types.guardrail_word_action.serialize_json(
+        out["inputAction"] = capo_bedrock.types.guardrail_word_action._serialize_json(
             value["input_action"]
         )
     if "output_action" in value:
         import capo_bedrock.types.guardrail_word_action
 
-        out["outputAction"] = capo_bedrock.types.guardrail_word_action.serialize_json(
+        out["outputAction"] = capo_bedrock.types.guardrail_word_action._serialize_json(
             value["output_action"]
         )
     if "input_enabled" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: GuardrailWordConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: GuardrailWordConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailWordConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_action" in value:
         out["input_action"] = "*** Sensitive Data Redacted ***"

@@ -9,9 +9,9 @@ TypeDefinitionFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypeDefinitionFormat) -> str:
+def _serialize_json(value: TypeDefinitionFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TypeDefinitionFormat:
+def _deserialize_json(data: str) -> TypeDefinitionFormat:
     return cast(TypeDefinitionFormat, data)

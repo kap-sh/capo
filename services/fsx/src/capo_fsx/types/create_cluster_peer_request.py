@@ -37,7 +37,7 @@ class CreateClusterPeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterPeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterPeerRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateClusterPeerRequest) -> dict:
     if "peer_addresses" in value:
         import capo_fsx.types.peer_addresses
 
-        out["PeerAddresses"] = capo_fsx.types.peer_addresses.serialize_aws_json_1_1(
+        out["PeerAddresses"] = capo_fsx.types.peer_addresses._serialize_aws_json_1_1(
             value["peer_addresses"]
         )
     if "passphrase_secret_arn" in value:
@@ -56,17 +56,17 @@ def serialize_aws_json_1_1(value: CreateClusterPeerRequest) -> dict:
     if "allowed_svm_mode" in value:
         import capo_fsx.types.allowed_svm_mode
 
-        out["AllowedSvmMode"] = capo_fsx.types.allowed_svm_mode.serialize_aws_json_1_1(
+        out["AllowedSvmMode"] = capo_fsx.types.allowed_svm_mode._serialize_aws_json_1_1(
             value["allowed_svm_mode"]
         )
     if "allowed_svm_ids" in value:
         import capo_fsx.types.allowed_svm_ids
 
-        out["AllowedSvmIds"] = capo_fsx.types.allowed_svm_ids.serialize_aws_json_1_1(
+        out["AllowedSvmIds"] = capo_fsx.types.allowed_svm_ids._serialize_aws_json_1_1(
             value["allowed_svm_ids"]
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

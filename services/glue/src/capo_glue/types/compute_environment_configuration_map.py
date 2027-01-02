@@ -13,7 +13,7 @@ ComputeEnvironmentConfigurationMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfigurationMap:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfigurationMap:
     out: ComputeEnvironmentConfigurationMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfigurationMap:
         import capo_glue.types.compute_environment_configuration
 
         out[key] = (
-            capo_glue.types.compute_environment_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.compute_environment_configuration._deserialize_aws_json_1_1(
                 value
             )
         )

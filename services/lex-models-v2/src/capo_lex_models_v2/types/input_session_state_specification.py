@@ -22,13 +22,13 @@ class InputSessionStateSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSessionStateSpecification:
+def _deserialize_json(data: dict) -> InputSessionStateSpecification:
     out: InputSessionStateSpecification = {}  # type: ignore[typeddict-item]
     if data.get("sessionAttributes") is not None:
         import capo_lex_models_v2.types.string_map
 
         out["session_attributes"] = (
-            capo_lex_models_v2.types.string_map.deserialize_json(
+            capo_lex_models_v2.types.string_map._deserialize_json(
                 data["sessionAttributes"]
             )
         )
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> InputSessionStateSpecification:
         import capo_lex_models_v2.types.active_context_list
 
         out["active_contexts"] = (
-            capo_lex_models_v2.types.active_context_list.deserialize_json(
+            capo_lex_models_v2.types.active_context_list._deserialize_json(
                 data["activeContexts"]
             )
         )
     if data.get("runtimeHints") is not None:
         import capo_lex_models_v2.types.runtime_hints
 
-        out["runtime_hints"] = capo_lex_models_v2.types.runtime_hints.deserialize_json(
+        out["runtime_hints"] = capo_lex_models_v2.types.runtime_hints._deserialize_json(
             data["runtimeHints"]
         )
     return out

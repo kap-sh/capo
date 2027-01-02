@@ -51,7 +51,7 @@ class InstalledComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstalledComponent:
+def _deserialize_json(data: dict) -> InstalledComponent:
     out: InstalledComponent = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:
         out["component_name"] = data["componentName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> InstalledComponent:
         import capo_greengrassv2.types.installed_component_lifecycle_state
 
         out["lifecycle_state"] = (
-            capo_greengrassv2.types.installed_component_lifecycle_state.deserialize_json(
+            capo_greengrassv2.types.installed_component_lifecycle_state._deserialize_json(
                 data["lifecycleState"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> InstalledComponent:
         import capo_greengrassv2.types.timestamp
 
         out["last_status_change_timestamp"] = (
-            capo_greengrassv2.types.timestamp.deserialize_json(
+            capo_greengrassv2.types.timestamp._deserialize_json(
                 data["lastStatusChangeTimestamp"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> InstalledComponent:
         import capo_greengrassv2.types.timestamp
 
         out["last_reported_timestamp"] = (
-            capo_greengrassv2.types.timestamp.deserialize_json(
+            capo_greengrassv2.types.timestamp._deserialize_json(
                 data["lastReportedTimestamp"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> InstalledComponent:
         import capo_greengrassv2.types.installed_component_lifecycle_status_code_list
 
         out["lifecycle_status_codes"] = (
-            capo_greengrassv2.types.installed_component_lifecycle_status_code_list.deserialize_json(
+            capo_greengrassv2.types.installed_component_lifecycle_status_code_list._deserialize_json(
                 data["lifecycleStatusCodes"]
             )
         )

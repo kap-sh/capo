@@ -58,7 +58,7 @@ class DataRetentionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetention")
         )
         input_: capo_bedrock.types.get_account_data_retention_request.GetAccountDataRetentionRequest = {}
@@ -104,7 +104,7 @@ class DataRetentionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetention")
         )
         input_: capo_bedrock.types.put_account_data_retention_request.PutAccountDataRetentionRequest = {
@@ -152,7 +152,7 @@ class AsyncDataRetentionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetention")
         )
         input_: capo_bedrock.types.get_account_data_retention_request.GetAccountDataRetentionRequest = {}
@@ -199,7 +199,7 @@ class AsyncDataRetentionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetention")
         )
         input_: capo_bedrock.types.put_account_data_retention_request.PutAccountDataRetentionRequest = {

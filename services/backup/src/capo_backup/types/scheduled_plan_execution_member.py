@@ -22,12 +22,12 @@ class ScheduledPlanExecutionMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduledPlanExecutionMember:
+def _deserialize_json(data: dict) -> ScheduledPlanExecutionMember:
     out: ScheduledPlanExecutionMember = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionTime") is not None:
         import capo_backup.types.timestamp
 
-        out["execution_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["execution_time"] = capo_backup.types.timestamp._deserialize_json(
             data["ExecutionTime"]
         )
     if data.get("RuleId") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ScheduledPlanExecutionMember:
         import capo_backup.types.rule_execution_type
 
         out["rule_execution_type"] = (
-            capo_backup.types.rule_execution_type.deserialize_json(
+            capo_backup.types.rule_execution_type._deserialize_json(
                 data["RuleExecutionType"]
             )
         )

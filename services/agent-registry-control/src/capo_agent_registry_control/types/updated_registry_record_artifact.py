@@ -16,26 +16,26 @@ class UpdatedRegistryRecordArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedRegistryRecordArtifact) -> dict:
+def _serialize_json(value: UpdatedRegistryRecordArtifact) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.registry_record_artifact_upload
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.registry_record_artifact_upload.serialize_json(
+            capo_agent_registry_control.types.registry_record_artifact_upload._serialize_json(
                 value["optional_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedRegistryRecordArtifact) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedRegistryRecordArtifact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         import capo_agent_registry_control.types.registry_record_artifact_upload
 
         out["optional_value"] = (
-            capo_agent_registry_control.types.registry_record_artifact_upload.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_artifact_upload._redact_sensitive(
                 value["optional_value"]
             )
         )

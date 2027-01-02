@@ -27,24 +27,26 @@ class GetResourcesTrendsV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcesTrendsV2Request) -> dict:
+def _serialize_json(value: GetResourcesTrendsV2Request) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_securityhub.types.resources_trends_filters
 
-        out["Filters"] = capo_securityhub.types.resources_trends_filters.serialize_json(
-            value["filters"]
+        out["Filters"] = (
+            capo_securityhub.types.resources_trends_filters._serialize_json(
+                value["filters"]
+            )
         )
     if "start_time" in value:
         import capo_securityhub.types.timestamp
 
-        out["StartTime"] = capo_securityhub.types.timestamp.serialize_json(
+        out["StartTime"] = capo_securityhub.types.timestamp._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_securityhub.types.timestamp
 
-        out["EndTime"] = capo_securityhub.types.timestamp.serialize_json(
+        out["EndTime"] = capo_securityhub.types.timestamp._serialize_json(
             value["end_time"]
         )
     if "next_token" in value:

@@ -382,7 +382,7 @@ class AsyncTransferClient:
         self.web_app_resource = AsyncWebAppResource(self)
         self.workflow_resource = AsyncWorkflowResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -475,7 +475,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccess")
         )
         input_: capo_transfer.types.create_access_request.CreateAccessRequest = {
@@ -536,7 +536,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccess")
         )
         input_: capo_transfer.types.delete_access_request.DeleteAccessRequest = {
@@ -587,7 +587,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHostKey")
         )
         input_: capo_transfer.types.delete_host_key_request.DeleteHostKeyRequest = {
@@ -640,7 +640,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSshPublicKey")
         )
         input_: capo_transfer.types.delete_ssh_public_key_request.DeleteSshPublicKeyRequest = {
@@ -693,7 +693,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccess")
         )
         input_: capo_transfer.types.describe_access_request.DescribeAccessRequest = {
@@ -745,7 +745,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExecution")
         )
         input_: capo_transfer.types.describe_execution_request.DescribeExecutionRequest = {
@@ -797,7 +797,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHostKey")
         )
         input_: capo_transfer.types.describe_host_key_request.DescribeHostKeyRequest = {
@@ -847,7 +847,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityPolicy")
         )
         input_: capo_transfer.types.describe_security_policy_request.DescribeSecurityPolicyRequest = {
@@ -917,9 +917,9 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.import_host_key_request
 
-            return capo_transfer.types.import_host_key_request.redact_sensitive(input_)
+            return capo_transfer.types.import_host_key_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportHostKey", redact_input=_redact_input),
         )
@@ -986,7 +986,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportSshPublicKey")
         )
         input_: capo_transfer.types.import_ssh_public_key_request.ImportSshPublicKeyRequest = {
@@ -1042,7 +1042,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccesses")
         )
         input_: capo_transfer.types.list_accesses_request.ListAccessesRequest = {
@@ -1124,7 +1124,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutions")
         )
         input_: capo_transfer.types.list_executions_request.ListExecutionsRequest = {
@@ -1207,7 +1207,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFileTransferResults")
         )
         input_: capo_transfer.types.list_file_transfer_results_request.ListFileTransferResultsRequest = {
@@ -1292,7 +1292,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHostKeys")
         )
         input_: capo_transfer.types.list_host_keys_request.ListHostKeysRequest = {
@@ -1347,7 +1347,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityPolicies")
         )
         input_: capo_transfer.types.list_security_policies_request.ListSecurityPoliciesRequest = {}
@@ -1424,7 +1424,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_transfer.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1509,7 +1509,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendWorkflowStepState")
         )
         input_: capo_transfer.types.send_workflow_step_state_request.SendWorkflowStepStateRequest = {
@@ -1568,7 +1568,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDirectoryListing")
         )
         input_: capo_transfer.types.start_directory_listing_request.StartDirectoryListingRequest = {
@@ -1643,11 +1643,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.start_file_transfer_request
 
-            return capo_transfer.types.start_file_transfer_request.redact_sensitive(
+            return capo_transfer.types.start_file_transfer_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartFileTransfer", redact_input=_redact_input),
         )
@@ -1710,7 +1710,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRemoteDelete")
         )
         input_: capo_transfer.types.start_remote_delete_request.StartRemoteDeleteRequest = {
@@ -1765,7 +1765,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRemoteMove")
         )
         input_: capo_transfer.types.start_remote_move_request.StartRemoteMoveRequest = {
@@ -1815,7 +1815,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartServer")
         )
         input_: capo_transfer.types.start_server_request.StartServerRequest = {
@@ -1863,7 +1863,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopServer")
         )
         input_: capo_transfer.types.stop_server_request.StopServerRequest = {
@@ -1912,7 +1912,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_transfer.types.tag_resource_request.TagResourceRequest = {
@@ -1962,7 +1962,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestConnection")
         )
         input_: capo_transfer.types.test_connection_request.TestConnectionRequest = {
@@ -2026,11 +2026,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.test_identity_provider_request
 
-            return capo_transfer.types.test_identity_provider_request.redact_sensitive(
+            return capo_transfer.types.test_identity_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TestIdentityProvider", redact_input=_redact_input),
         )
@@ -2087,7 +2087,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_transfer.types.untag_resource_request.UntagResourceRequest = {
@@ -2160,7 +2160,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccess")
         )
         input_: capo_transfer.types.update_access_request.UpdateAccessRequest = {
@@ -2235,7 +2235,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHostKey")
         )
         input_: capo_transfer.types.update_host_key_request.UpdateHostKeyRequest = {
@@ -2323,7 +2323,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgreement")
         )
         input_: capo_transfer.types.create_agreement_request.CreateAgreementRequest = {
@@ -2391,7 +2391,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAgreement")
         )
         input_: capo_transfer.types.describe_agreement_request.DescribeAgreementRequest = {
@@ -2473,7 +2473,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgreement")
         )
         input_: capo_transfer.types.update_agreement_request.UpdateAgreementRequest = {
@@ -2541,7 +2541,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgreement")
         )
         input_: capo_transfer.types.delete_agreement_request.DeleteAgreementRequest = {
@@ -2596,7 +2596,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreements")
         )
         input_: capo_transfer.types.list_agreements_request.ListAgreementsRequest = {
@@ -2696,11 +2696,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.import_certificate_request
 
-            return capo_transfer.types.import_certificate_request.redact_sensitive(
+            return capo_transfer.types.import_certificate_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportCertificate", redact_input=_redact_input),
         )
@@ -2770,11 +2770,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_certificate_response
 
-            return capo_transfer.types.describe_certificate_response.redact_sensitive(
+            return capo_transfer.types.describe_certificate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCertificate", redact_output=_redact_output),
         )
@@ -2831,7 +2831,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCertificate")
         )
         input_: capo_transfer.types.update_certificate_request.UpdateCertificateRequest = {
@@ -2884,7 +2884,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificate")
         )
         input_: capo_transfer.types.delete_certificate_request.DeleteCertificateRequest = {
@@ -2936,7 +2936,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificates")
         )
         input_: capo_transfer.types.list_certificates_request.ListCertificatesRequest = {}
@@ -3042,9 +3042,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.create_connector_request
 
-            return capo_transfer.types.create_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.create_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -3115,11 +3117,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_connector_response
 
-            return capo_transfer.types.describe_connector_response.redact_sensitive(
+            return capo_transfer.types.describe_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConnector", redact_output=_redact_output),
         )
@@ -3202,9 +3204,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_connector_request
 
-            return capo_transfer.types.update_connector_request.redact_sensitive(input_)
+            return capo_transfer.types.update_connector_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnector", redact_input=_redact_input),
         )
@@ -3268,7 +3272,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_transfer.types.delete_connector_request.DeleteConnectorRequest = {
@@ -3320,7 +3324,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_transfer.types.list_connectors_request.ListConnectorsRequest = {}
@@ -3402,7 +3406,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfile")
         )
         input_: capo_transfer.types.create_profile_request.CreateProfileRequest = {
@@ -3456,7 +3460,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProfile")
         )
         input_: capo_transfer.types.describe_profile_request.DescribeProfileRequest = {
@@ -3510,7 +3514,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_transfer.types.update_profile_request.UpdateProfileRequest = {
@@ -3559,7 +3563,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_transfer.types.delete_profile_request.DeleteProfileRequest = {
@@ -3613,7 +3617,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_transfer.types.list_profiles_request.ListProfilesRequest = {}
@@ -3760,9 +3764,9 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.create_server_request
 
-            return capo_transfer.types.create_server_request.redact_sensitive(input_)
+            return capo_transfer.types.create_server_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateServer", redact_input=_redact_input),
         )
@@ -3850,7 +3854,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServer")
         )
         input_: capo_transfer.types.describe_server_request.DescribeServerRequest = {
@@ -4072,9 +4076,9 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_server_request
 
-            return capo_transfer.types.update_server_request.redact_sensitive(input_)
+            return capo_transfer.types.update_server_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateServer", redact_input=_redact_input),
         )
@@ -4157,7 +4161,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServer")
         )
         input_: capo_transfer.types.delete_server_request.DeleteServerRequest = {
@@ -4208,7 +4212,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServers")
         )
         input_: capo_transfer.types.list_servers_request.ListServersRequest = {}
@@ -4310,7 +4314,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_transfer.types.create_user_request.CreateUserRequest = {
@@ -4377,7 +4381,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUser")
         )
         input_: capo_transfer.types.describe_user_request.DescribeUserRequest = {
@@ -4450,7 +4454,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_transfer.types.update_user_request.UpdateUserRequest = {
@@ -4512,7 +4516,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_transfer.types.delete_user_request.DeleteUserRequest = {
@@ -4567,7 +4571,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_transfer.types.list_users_request.ListUsersRequest = {
@@ -4650,11 +4654,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_web_app_customization_response
 
-            return capo_transfer.types.describe_web_app_customization_response.redact_sensitive(
+            return capo_transfer.types.describe_web_app_customization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeWebAppCustomization", redact_output=_redact_output
@@ -4723,11 +4727,11 @@ class AsyncTransferClient:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_web_app_customization_request
 
-            return capo_transfer.types.update_web_app_customization_request.redact_sensitive(
+            return capo_transfer.types.update_web_app_customization_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWebAppCustomization", redact_input=_redact_input),
         )
@@ -4783,7 +4787,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebAppCustomization")
         )
         input_: capo_transfer.types.delete_web_app_customization_request.DeleteWebAppCustomizationRequest = {
@@ -4849,7 +4853,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebApp")
         )
         input_: capo_transfer.types.create_web_app_request.CreateWebAppRequest = {
@@ -4909,7 +4913,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWebApp")
         )
         input_: capo_transfer.types.describe_web_app_request.DescribeWebAppRequest = {
@@ -4974,7 +4978,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebApp")
         )
         input_: capo_transfer.types.update_web_app_request.UpdateWebAppRequest = {
@@ -5030,7 +5034,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebApp")
         )
         input_: capo_transfer.types.delete_web_app_request.DeleteWebAppRequest = {
@@ -5081,7 +5085,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebApps")
         )
         input_: capo_transfer.types.list_web_apps_request.ListWebAppsRequest = {}
@@ -5170,7 +5174,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_transfer.types.create_workflow_request.CreateWorkflowRequest = {
@@ -5227,7 +5231,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkflow")
         )
         input_: capo_transfer.types.describe_workflow_request.DescribeWorkflowRequest = {
@@ -5275,7 +5279,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_transfer.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -5326,7 +5330,7 @@ class AsyncTransferClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_transfer.types.list_workflows_request.ListWorkflowsRequest = {}

@@ -19,7 +19,7 @@ class ListApplicationAuthenticationMethodsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListApplicationAuthenticationMethodsResponse:
     out: ListApplicationAuthenticationMethodsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.authentication_methods
 
         out["authentication_methods"] = (
-            capo_sso_admin.types.authentication_methods.deserialize_aws_json_1_1(
+            capo_sso_admin.types.authentication_methods._deserialize_aws_json_1_1(
                 data["AuthenticationMethods"]
             )
         )

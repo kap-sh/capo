@@ -9,9 +9,9 @@ TargetDbType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetDbType) -> str:
+def _serialize_aws_json_1_1(value: TargetDbType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TargetDbType:
+def _deserialize_aws_json_1_1(data: str) -> TargetDbType:
     return cast(TargetDbType, data)

@@ -14,6 +14,6 @@ class DescribeDomainHealthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainHealthRequest) -> dict:
+def _serialize_json(value: DescribeDomainHealthRequest) -> dict:
     out: dict = {}
     return out

@@ -28,7 +28,7 @@ class StartOpportunityFromEngagementTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartOpportunityFromEngagementTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartOpportunityFromEngagementTaskRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -37,7 +37,9 @@ def serialize_aws_json_1_0(value: StartOpportunityFromEngagementTaskRequest) -> 
     if "tags" in value:
         import capo_partnercentral_selling.types.tag_list
 
-        out["Tags"] = capo_partnercentral_selling.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["Tags"] = (
+            capo_partnercentral_selling.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out

@@ -29,7 +29,7 @@ class UpdateMultiRegionClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
     if "node_type" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
         import capo_memorydb.types.shard_configuration_request
 
         out["ShardConfiguration"] = (
-            capo_memorydb.types.shard_configuration_request.serialize_aws_json_1_1(
+            capo_memorydb.types.shard_configuration_request._serialize_aws_json_1_1(
                 value["shard_configuration"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
         import capo_memorydb.types.update_strategy
 
         out["UpdateStrategy"] = (
-            capo_memorydb.types.update_strategy.serialize_aws_json_1_1(
+            capo_memorydb.types.update_strategy._serialize_aws_json_1_1(
                 value["update_strategy"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
+def _serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
     if "node_type" in value:
@@ -75,7 +75,7 @@ def serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
         import capo_memorydb.types.shard_configuration_request
 
         out["ShardConfiguration"] = (
-            capo_memorydb.types.shard_configuration_request.serialize_cbor(
+            capo_memorydb.types.shard_configuration_request._serialize_cbor(
                 value["shard_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
     if "update_strategy" in value:
         import capo_memorydb.types.update_strategy
 
-        out["UpdateStrategy"] = capo_memorydb.types.update_strategy.serialize_cbor(
+        out["UpdateStrategy"] = capo_memorydb.types.update_strategy._serialize_cbor(
             value["update_strategy"]
         )
     return out

@@ -19,27 +19,27 @@ class BuildConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuildConfig) -> dict:
+def _serialize_json(value: BuildConfig) -> dict:
     out: dict = {}
     import capo_lambda_web.types.code_config
 
-    out["codeConfig"] = capo_lambda_web.types.code_config.serialize_json(
+    out["codeConfig"] = capo_lambda_web.types.code_config._serialize_json(
         value["code_config"]
     )
     import capo_lambda_web.types.runtime_config
 
-    out["runtimeConfig"] = capo_lambda_web.types.runtime_config.serialize_json(
+    out["runtimeConfig"] = capo_lambda_web.types.runtime_config._serialize_json(
         value["runtime_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> BuildConfig:
+def _deserialize_json(data: dict) -> BuildConfig:
     out: BuildConfig = {}  # type: ignore[typeddict-item]
     if data.get("codeConfig") is not None:
         import capo_lambda_web.types.code_config
 
-        out["code_config"] = capo_lambda_web.types.code_config.deserialize_json(
+        out["code_config"] = capo_lambda_web.types.code_config._deserialize_json(
             data["codeConfig"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> BuildConfig:
     if data.get("runtimeConfig") is not None:
         import capo_lambda_web.types.runtime_config
 
-        out["runtime_config"] = capo_lambda_web.types.runtime_config.deserialize_json(
+        out["runtime_config"] = capo_lambda_web.types.runtime_config._deserialize_json(
             data["runtimeConfig"]
         )
     else:

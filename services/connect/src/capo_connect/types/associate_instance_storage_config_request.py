@@ -25,18 +25,18 @@ class AssociateInstanceStorageConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateInstanceStorageConfigRequest) -> dict:
+def _serialize_json(value: AssociateInstanceStorageConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.instance_storage_resource_type
 
     out["ResourceType"] = (
-        capo_connect.types.instance_storage_resource_type.serialize_json(
+        capo_connect.types.instance_storage_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_connect.types.instance_storage_config
 
-    out["StorageConfig"] = capo_connect.types.instance_storage_config.serialize_json(
+    out["StorageConfig"] = capo_connect.types.instance_storage_config._serialize_json(
         value["storage_config"]
     )
     if "client_token" in value:

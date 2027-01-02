@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_shield.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_shield.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidOperationException":
-            raise capo_shield.errors.invalid_operation_exception.InvalidOperationException.from_aws_json_1_1(
+            raise capo_shield.errors.invalid_operation_exception.InvalidOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_shield.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_shield.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitsExceededException":
-            raise capo_shield.errors.limits_exceeded_exception.LimitsExceededException.from_aws_json_1_1(
+            raise capo_shield.errors.limits_exceeded_exception.LimitsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OptimisticLockException":
-            raise capo_shield.errors.optimistic_lock_exception.OptimisticLockException.from_aws_json_1_1(
+            raise capo_shield.errors.optimistic_lock_exception.OptimisticLockException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_shield.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_shield.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -123,7 +123,7 @@ def build_request(
         "AWSShield_20160616.EnableApplicationLayerAutomaticResponse"
     )
     body: bytes | None = json.dumps(
-        capo_shield.types.enable_application_layer_automatic_response_request.serialize_aws_json_1_1(
+        capo_shield.types.enable_application_layer_automatic_response_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -17,21 +17,21 @@ class DetectorModelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorModelDefinition) -> dict:
+def _serialize_json(value: DetectorModelDefinition) -> dict:
     out: dict = {}
     import capo_iot_events.types.states
 
-    out["states"] = capo_iot_events.types.states.serialize_json(value["states"])
+    out["states"] = capo_iot_events.types.states._serialize_json(value["states"])
     out["initialStateName"] = value["initial_state_name"]
     return out
 
 
-def deserialize_json(data: dict) -> DetectorModelDefinition:
+def _deserialize_json(data: dict) -> DetectorModelDefinition:
     out: DetectorModelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("states") is not None:
         import capo_iot_events.types.states
 
-        out["states"] = capo_iot_events.types.states.deserialize_json(data["states"])
+        out["states"] = capo_iot_events.types.states._deserialize_json(data["states"])
     else:
         out["states"] = []
     if data.get("initialStateName") is not None:

@@ -20,12 +20,12 @@ class ListResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesInput) -> dict:
+def _serialize_json(value: ListResourcesInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_resource_explorer_2.types.search_filter
 
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
+        out["Filters"] = capo_resource_explorer_2.types.search_filter._serialize_json(
             value["filters"]
         )
     if "max_results" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: ListResourcesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListResourcesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

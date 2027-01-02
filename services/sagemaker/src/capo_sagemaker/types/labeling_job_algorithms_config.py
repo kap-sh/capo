@@ -26,7 +26,7 @@ class LabelingJobAlgorithmsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobAlgorithmsConfig) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobAlgorithmsConfig) -> dict:
     out: dict = {}
     if "labeling_job_algorithm_specification_arn" in value:
         out["LabelingJobAlgorithmSpecificationArn"] = value[
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: LabelingJobAlgorithmsConfig) -> dict:
         import capo_sagemaker.types.labeling_job_resource_config
 
         out["LabelingJobResourceConfig"] = (
-            capo_sagemaker.types.labeling_job_resource_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_resource_config._serialize_aws_json_1_1(
                 value["labeling_job_resource_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobAlgorithmsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobAlgorithmsConfig:
     out: LabelingJobAlgorithmsConfig = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobAlgorithmSpecificationArn") is not None:
         out["labeling_job_algorithm_specification_arn"] = data[
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobAlgorithmsConfig:
         import capo_sagemaker.types.labeling_job_resource_config
 
         out["labeling_job_resource_config"] = (
-            capo_sagemaker.types.labeling_job_resource_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_resource_config._deserialize_aws_json_1_1(
                 data["LabelingJobResourceConfig"]
             )
         )

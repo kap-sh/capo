@@ -19,7 +19,7 @@ class RetryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetryDetails:
+def _deserialize_json(data: dict) -> RetryDetails:
     out: RetryDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentAttempt") is not None:
         out["current_attempt"] = data["CurrentAttempt"]

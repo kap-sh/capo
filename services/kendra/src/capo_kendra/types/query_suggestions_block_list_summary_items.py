@@ -11,7 +11,7 @@ QuerySuggestionsBlockListSummaryItems: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QuerySuggestionsBlockListSummaryItems:
+def _deserialize_aws_json_1_1(data: list) -> QuerySuggestionsBlockListSummaryItems:
     import capo_kendra.types.query_suggestions_block_list_summary
 
     out: QuerySuggestionsBlockListSummaryItems = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> QuerySuggestionsBlockListSummaryItem
         if item is None:
             continue
         out.append(
-            capo_kendra.types.query_suggestions_block_list_summary.deserialize_aws_json_1_1(
+            capo_kendra.types.query_suggestions_block_list_summary._deserialize_aws_json_1_1(
                 item
             )
         )

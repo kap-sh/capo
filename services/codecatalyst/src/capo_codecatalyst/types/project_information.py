@@ -11,7 +11,7 @@ class ProjectInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProjectInformation:
+def _deserialize_json(data: dict) -> ProjectInformation:
     out: ProjectInformation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

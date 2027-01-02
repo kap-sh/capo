@@ -29,18 +29,18 @@ class TranslateDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranslateDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: TranslateDocumentRequest) -> dict:
     out: dict = {}
     import capo_translate.types.document
 
-    out["Document"] = capo_translate.types.document.serialize_aws_json_1_1(
+    out["Document"] = capo_translate.types.document._serialize_aws_json_1_1(
         value["document"]
     )
     if "terminology_names" in value:
         import capo_translate.types.resource_name_list
 
         out["TerminologyNames"] = (
-            capo_translate.types.resource_name_list.serialize_aws_json_1_1(
+            capo_translate.types.resource_name_list._serialize_aws_json_1_1(
                 value["terminology_names"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: TranslateDocumentRequest) -> dict:
         import capo_translate.types.translation_settings
 
         out["Settings"] = (
-            capo_translate.types.translation_settings.serialize_aws_json_1_1(
+            capo_translate.types.translation_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
@@ -58,16 +58,16 @@ def serialize_aws_json_1_1(value: TranslateDocumentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranslateDocumentRequest) -> dict:
+def _serialize_cbor(value: TranslateDocumentRequest) -> dict:
     out: dict = {}
     import capo_translate.types.document
 
-    out["Document"] = capo_translate.types.document.serialize_cbor(value["document"])
+    out["Document"] = capo_translate.types.document._serialize_cbor(value["document"])
     if "terminology_names" in value:
         import capo_translate.types.resource_name_list
 
         out["TerminologyNames"] = (
-            capo_translate.types.resource_name_list.serialize_cbor(
+            capo_translate.types.resource_name_list._serialize_cbor(
                 value["terminology_names"]
             )
         )
@@ -76,18 +76,18 @@ def serialize_cbor(value: TranslateDocumentRequest) -> dict:
     if "settings" in value:
         import capo_translate.types.translation_settings
 
-        out["Settings"] = capo_translate.types.translation_settings.serialize_cbor(
+        out["Settings"] = capo_translate.types.translation_settings._serialize_cbor(
             value["settings"]
         )
     return out
 
 
-def redact_sensitive(value: TranslateDocumentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TranslateDocumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         import capo_translate.types.document
 
-        out["document"] = capo_translate.types.document.redact_sensitive(
+        out["document"] = capo_translate.types.document._redact_sensitive(
             value["document"]
         )
     return out

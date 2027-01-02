@@ -72,7 +72,7 @@ class AutoScalingGroupRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
     out: AutoScalingGroupRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -83,14 +83,14 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.finding
 
-        out["finding"] = capo_compute_optimizer.types.finding.deserialize_aws_json_1_0(
+        out["finding"] = capo_compute_optimizer.types.finding._deserialize_aws_json_1_0(
             data["finding"]
         )
     if data.get("utilizationMetrics") is not None:
         import capo_compute_optimizer.types.utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.auto_scaling_group_configuration
 
         out["current_configuration"] = (
-            capo_compute_optimizer.types.auto_scaling_group_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_configuration._deserialize_aws_json_1_0(
                 data["currentConfiguration"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.gpu_info
 
         out["current_instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.gpu_info._deserialize_aws_json_1_0(
                 data["currentInstanceGpuInfo"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.auto_scaling_group_recommendation_options
 
         out["recommendation_options"] = (
-            capo_compute_optimizer.types.auto_scaling_group_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_recommendation_options._deserialize_aws_json_1_0(
                 data["recommendationOptions"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_aws_json_1_0(
                 data["currentPerformanceRisk"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.effective_recommendation_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.effective_recommendation_preferences._deserialize_aws_json_1_0(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_aws_json_1_0(
                 data["inferredWorkloadTypes"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
+def _deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
     out: AutoScalingGroupRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -169,14 +169,14 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.finding
 
-        out["finding"] = capo_compute_optimizer.types.finding.deserialize_cbor(
+        out["finding"] = capo_compute_optimizer.types.finding._deserialize_cbor(
             data["finding"]
         )
     if data.get("utilizationMetrics") is not None:
         import capo_compute_optimizer.types.utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.auto_scaling_group_configuration
 
         out["current_configuration"] = (
-            capo_compute_optimizer.types.auto_scaling_group_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_configuration._deserialize_cbor(
                 data["currentConfiguration"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.gpu_info
 
         out["current_instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_cbor(
+            capo_compute_optimizer.types.gpu_info._deserialize_cbor(
                 data["currentInstanceGpuInfo"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.auto_scaling_group_recommendation_options
 
         out["recommendation_options"] = (
-            capo_compute_optimizer.types.auto_scaling_group_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_recommendation_options._deserialize_cbor(
                 data["recommendationOptions"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -220,7 +220,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.current_performance_risk
 
         out["current_performance_risk"] = (
-            capo_compute_optimizer.types.current_performance_risk.deserialize_cbor(
+            capo_compute_optimizer.types.current_performance_risk._deserialize_cbor(
                 data["currentPerformanceRisk"]
             )
         )
@@ -228,7 +228,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.effective_recommendation_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.effective_recommendation_preferences._deserialize_cbor(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendation:
         import capo_compute_optimizer.types.inferred_workload_types
 
         out["inferred_workload_types"] = (
-            capo_compute_optimizer.types.inferred_workload_types.deserialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_types._deserialize_cbor(
                 data["inferredWorkloadTypes"]
             )
         )

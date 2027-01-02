@@ -13,12 +13,12 @@ Facets: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Facets:
+def _deserialize_json(data: dict) -> Facets:
     out: Facets = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_cloudsearch_domain.types.bucket_info
 
-        out[key] = capo_cloudsearch_domain.types.bucket_info.deserialize_json(value)
+        out[key] = capo_cloudsearch_domain.types.bucket_info._deserialize_json(value)
     return out

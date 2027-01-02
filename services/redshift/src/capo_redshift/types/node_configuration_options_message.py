@@ -21,14 +21,14 @@ class NodeConfigurationOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeConfigurationOptionsMessage:
+def _deserialize_query(el: Element) -> NodeConfigurationOptionsMessage:
     out: NodeConfigurationOptionsMessage = {}  # type: ignore[typeddict-item]
     child_node_configuration_option_list = el.find("NodeConfigurationOptionList")
     if child_node_configuration_option_list is not None:
         import capo_redshift.types.node_configuration_option_list
 
         out["node_configuration_option_list"] = (
-            capo_redshift.types.node_configuration_option_list.deserialize_query(
+            capo_redshift.types.node_configuration_option_list._deserialize_query(
                 child_node_configuration_option_list
             )
         )

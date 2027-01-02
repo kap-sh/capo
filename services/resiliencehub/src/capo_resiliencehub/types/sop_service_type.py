@@ -6,5 +6,5 @@ SopServiceType: TypeAlias = Literal["SSM",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SopServiceType:
+def _deserialize_json(data: str) -> SopServiceType:
     return cast(SopServiceType, data)

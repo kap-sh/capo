@@ -8,6 +8,6 @@ class CreateTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     return out

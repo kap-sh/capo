@@ -19,12 +19,12 @@ class DescribeAttackStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
     out: DescribeAttackStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeRange") is not None:
         import capo_shield.types.time_range
 
-        out["time_range"] = capo_shield.types.time_range.deserialize_aws_json_1_1(
+        out["time_range"] = capo_shield.types.time_range._deserialize_aws_json_1_1(
             data["TimeRange"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
         import capo_shield.types.attack_statistics_data_list
 
         out["data_items"] = (
-            capo_shield.types.attack_statistics_data_list.deserialize_aws_json_1_1(
+            capo_shield.types.attack_statistics_data_list._deserialize_aws_json_1_1(
                 data["DataItems"]
             )
         )
@@ -45,12 +45,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAttackStatisticsResponse:
+def _deserialize_cbor(data: dict) -> DescribeAttackStatisticsResponse:
     out: DescribeAttackStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeRange") is not None:
         import capo_shield.types.time_range
 
-        out["time_range"] = capo_shield.types.time_range.deserialize_cbor(
+        out["time_range"] = capo_shield.types.time_range._deserialize_cbor(
             data["TimeRange"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> DescribeAttackStatisticsResponse:
         import capo_shield.types.attack_statistics_data_list
 
         out["data_items"] = (
-            capo_shield.types.attack_statistics_data_list.deserialize_cbor(
+            capo_shield.types.attack_statistics_data_list._deserialize_cbor(
                 data["DataItems"]
             )
         )

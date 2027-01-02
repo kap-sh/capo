@@ -20,6 +20,6 @@ class DescribeReservedInstanceOfferingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReservedInstanceOfferingsRequest) -> dict:
+def _serialize_json(value: DescribeReservedInstanceOfferingsRequest) -> dict:
     out: dict = {}
     return out

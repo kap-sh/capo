@@ -21,14 +21,14 @@ class DescribeCapacityBlockStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityBlockStatusResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCapacityBlockStatusResult:
     out: DescribeCapacityBlockStatusResult = {}  # type: ignore[typeddict-item]
     child_capacity_block_statuses = el.find("capacityBlockStatusSet")
     if child_capacity_block_statuses is not None:
         import capo_ec2.types.capacity_block_status_set
 
         out["capacity_block_statuses"] = (
-            capo_ec2.types.capacity_block_status_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_status_set._deserialize_ec2_query(
                 child_capacity_block_statuses
             )
         )

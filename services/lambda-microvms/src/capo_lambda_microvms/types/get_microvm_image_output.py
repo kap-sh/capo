@@ -37,7 +37,7 @@ class GetMicrovmImageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMicrovmImageOutput:
+def _deserialize_json(data: dict) -> GetMicrovmImageOutput:
     out: GetMicrovmImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:
         out["image_arn"] = data["imageArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageOutput:
     if data.get("state") is not None:
         import capo_lambda_microvms.types.microvm_image_state
 
-        out["state"] = capo_lambda_microvms.types.microvm_image_state.deserialize_json(
+        out["state"] = capo_lambda_microvms.types.microvm_image_state._deserialize_json(
             data["state"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetMicrovmImageOutput:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -78,12 +78,12 @@ def deserialize_json(data: dict) -> GetMicrovmImageOutput:
     if data.get("tags") is not None:
         import capo_lambda_microvms.types.tags
 
-        out["tags"] = capo_lambda_microvms.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_lambda_microvms.types.tags._deserialize_json(data["tags"])
     if data.get("updatedAt") is not None:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

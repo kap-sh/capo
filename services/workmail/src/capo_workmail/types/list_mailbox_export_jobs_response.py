@@ -17,12 +17,12 @@ class ListMailboxExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMailboxExportJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMailboxExportJobsResponse:
     out: ListMailboxExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:
         import capo_workmail.types.jobs
 
-        out["jobs"] = capo_workmail.types.jobs.deserialize_aws_json_1_1(data["Jobs"])
+        out["jobs"] = capo_workmail.types.jobs._deserialize_aws_json_1_1(data["Jobs"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

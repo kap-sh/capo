@@ -19,13 +19,13 @@ class LineageExportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LineageExportResult:
+def _deserialize_aws_json_1_1(data: dict) -> LineageExportResult:
     out: LineageExportResult = {}  # type: ignore[typeddict-item]
     if data.get("S3TablesExport") is not None:
         import capo_glue.types.export_setting
 
         out["s3_tables_export"] = (
-            capo_glue.types.export_setting.deserialize_aws_json_1_1(
+            capo_glue.types.export_setting._deserialize_aws_json_1_1(
                 data["S3TablesExport"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> LineageExportResult:
         import capo_glue.types.s3_tables_export_state
 
         out["s3_tables_export_state"] = (
-            capo_glue.types.s3_tables_export_state.deserialize_aws_json_1_1(
+            capo_glue.types.s3_tables_export_state._deserialize_aws_json_1_1(
                 data["S3TablesExportState"]
             )
         )

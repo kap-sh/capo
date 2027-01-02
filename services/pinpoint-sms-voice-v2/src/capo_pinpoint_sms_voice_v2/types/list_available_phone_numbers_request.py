@@ -42,13 +42,13 @@ class ListAvailablePhoneNumbersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAvailablePhoneNumbersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAvailablePhoneNumbersRequest) -> dict:
     out: dict = {}
     out["IsoCountryCode"] = value["iso_country_code"]
     import capo_pinpoint_sms_voice_v2.types.number_capability_list
 
     out["NumberCapabilities"] = (
-        capo_pinpoint_sms_voice_v2.types.number_capability_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.number_capability_list._serialize_aws_json_1_0(
             value["number_capabilities"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ListAvailablePhoneNumbersRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.number_preference_list
 
         out["NumberPreference"] = (
-            capo_pinpoint_sms_voice_v2.types.number_preference_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.number_preference_list._serialize_aws_json_1_0(
                 value["number_preference"]
             )
         )

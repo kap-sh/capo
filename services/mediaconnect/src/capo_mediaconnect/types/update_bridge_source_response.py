@@ -16,14 +16,14 @@ class UpdateBridgeSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBridgeSourceResponse:
+def _deserialize_json(data: dict) -> UpdateBridgeSourceResponse:
     out: UpdateBridgeSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:
         out["bridge_arn"] = data["bridgeArn"]
     if data.get("source") is not None:
         import capo_mediaconnect.types.bridge_source
 
-        out["source"] = capo_mediaconnect.types.bridge_source.deserialize_json(
+        out["source"] = capo_mediaconnect.types.bridge_source._deserialize_json(
             data["source"]
         )
     return out

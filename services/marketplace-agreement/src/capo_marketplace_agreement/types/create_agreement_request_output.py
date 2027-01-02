@@ -39,7 +39,7 @@ class CreateAgreementRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
     out: CreateAgreementRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementRequestId") is not None:
         out["agreement_request_id"] = data["agreementRequestId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.charge_summary
 
         out["charge_summary"] = (
-            capo_marketplace_agreement.types.charge_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.charge_summary._deserialize_aws_json_1_0(
                 data["chargeSummary"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_request_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.approval_requirement
 
         out["approval_requirement"] = (
-            capo_marketplace_agreement.types.approval_requirement.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.approval_requirement._deserialize_aws_json_1_0(
                 data["approvalRequirement"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.timestamp
 
         out["created_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAgreementRequestOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAgreementRequestOutput:
+def _deserialize_cbor(data: dict) -> CreateAgreementRequestOutput:
     out: CreateAgreementRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementRequestId") is not None:
         out["agreement_request_id"] = data["agreementRequestId"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.charge_summary
 
         out["charge_summary"] = (
-            capo_marketplace_agreement.types.charge_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.charge_summary._deserialize_cbor(
                 data["chargeSummary"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_request_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -107,14 +107,16 @@ def deserialize_cbor(data: dict) -> CreateAgreementRequestOutput:
         import capo_marketplace_agreement.types.approval_requirement
 
         out["approval_requirement"] = (
-            capo_marketplace_agreement.types.approval_requirement.deserialize_cbor(
+            capo_marketplace_agreement.types.approval_requirement._deserialize_cbor(
                 data["approvalRequirement"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["created_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     return out

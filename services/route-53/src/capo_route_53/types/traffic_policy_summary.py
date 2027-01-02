@@ -29,7 +29,7 @@ class TrafficPolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TrafficPolicySummary:
+def _deserialize_xml(el: Element) -> TrafficPolicySummary:
     out: TrafficPolicySummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -45,7 +45,7 @@ def deserialize_xml(el: Element) -> TrafficPolicySummary:
     if child_type is not None:
         import capo_route_53.types.rr_type
 
-        out["type"] = capo_route_53.types.rr_type.deserialize_xml(child_type)
+        out["type"] = capo_route_53.types.rr_type._deserialize_xml(child_type)
     else:
         import typing
 

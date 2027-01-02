@@ -64,14 +64,14 @@ class RegisterWorkspaceDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "subnet_ids" in value:
         import capo_workspaces.types.subnet_ids
 
-        out["SubnetIds"] = capo_workspaces.types.subnet_ids.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_workspaces.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "enable_self_service" in value:
@@ -79,13 +79,13 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
     if "tenancy" in value:
         import capo_workspaces.types.tenancy
 
-        out["Tenancy"] = capo_workspaces.types.tenancy.serialize_aws_json_1_1(
+        out["Tenancy"] = capo_workspaces.types.tenancy._serialize_aws_json_1_1(
             value["tenancy"]
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "workspace_directory_name" in value:
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.user_identity_type
 
         out["UserIdentityType"] = (
-            capo_workspaces.types.user_identity_type.serialize_aws_json_1_1(
+            capo_workspaces.types.user_identity_type._serialize_aws_json_1_1(
                 value["user_identity_type"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.workspace_os_user_mode
 
         out["WorkspaceOsUserMode"] = (
-            capo_workspaces.types.workspace_os_user_mode.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_os_user_mode._serialize_aws_json_1_1(
                 value["workspace_os_user_mode"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.microsoft_entra_config
 
         out["MicrosoftEntraConfig"] = (
-            capo_workspaces.types.microsoft_entra_config.serialize_aws_json_1_1(
+            capo_workspaces.types.microsoft_entra_config._serialize_aws_json_1_1(
                 value["microsoft_entra_config"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.workspace_type
 
         out["WorkspaceType"] = (
-            capo_workspaces.types.workspace_type.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_type._serialize_aws_json_1_1(
                 value["workspace_type"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.active_directory_config
 
         out["ActiveDirectoryConfig"] = (
-            capo_workspaces.types.active_directory_config.serialize_aws_json_1_1(
+            capo_workspaces.types.active_directory_config._serialize_aws_json_1_1(
                 value["active_directory_config"]
             )
         )
@@ -138,14 +138,14 @@ def serialize_aws_json_1_1(value: RegisterWorkspaceDirectoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
+def _serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "subnet_ids" in value:
         import capo_workspaces.types.subnet_ids
 
-        out["SubnetIds"] = capo_workspaces.types.subnet_ids.serialize_cbor(
+        out["SubnetIds"] = capo_workspaces.types.subnet_ids._serialize_cbor(
             value["subnet_ids"]
         )
     if "enable_self_service" in value:
@@ -153,11 +153,11 @@ def serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
     if "tenancy" in value:
         import capo_workspaces.types.tenancy
 
-        out["Tenancy"] = capo_workspaces.types.tenancy.serialize_cbor(value["tenancy"])
+        out["Tenancy"] = capo_workspaces.types.tenancy._serialize_cbor(value["tenancy"])
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "workspace_directory_name" in value:
         out["WorkspaceDirectoryName"] = value["workspace_directory_name"]
     if "workspace_directory_description" in value:
@@ -166,7 +166,7 @@ def serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.user_identity_type
 
         out["UserIdentityType"] = (
-            capo_workspaces.types.user_identity_type.serialize_cbor(
+            capo_workspaces.types.user_identity_type._serialize_cbor(
                 value["user_identity_type"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.workspace_os_user_mode
 
         out["WorkspaceOsUserMode"] = (
-            capo_workspaces.types.workspace_os_user_mode.serialize_cbor(
+            capo_workspaces.types.workspace_os_user_mode._serialize_cbor(
                 value["workspace_os_user_mode"]
             )
         )
@@ -184,21 +184,21 @@ def serialize_cbor(value: RegisterWorkspaceDirectoryRequest) -> dict:
         import capo_workspaces.types.microsoft_entra_config
 
         out["MicrosoftEntraConfig"] = (
-            capo_workspaces.types.microsoft_entra_config.serialize_cbor(
+            capo_workspaces.types.microsoft_entra_config._serialize_cbor(
                 value["microsoft_entra_config"]
             )
         )
     if "workspace_type" in value:
         import capo_workspaces.types.workspace_type
 
-        out["WorkspaceType"] = capo_workspaces.types.workspace_type.serialize_cbor(
+        out["WorkspaceType"] = capo_workspaces.types.workspace_type._serialize_cbor(
             value["workspace_type"]
         )
     if "active_directory_config" in value:
         import capo_workspaces.types.active_directory_config
 
         out["ActiveDirectoryConfig"] = (
-            capo_workspaces.types.active_directory_config.serialize_cbor(
+            capo_workspaces.types.active_directory_config._serialize_cbor(
                 value["active_directory_config"]
             )
         )

@@ -256,9 +256,9 @@ GeoMatchConstraintValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchConstraintValue) -> str:
+def _serialize_aws_json_1_1(value: GeoMatchConstraintValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GeoMatchConstraintValue:
+def _deserialize_aws_json_1_1(data: str) -> GeoMatchConstraintValue:
     return cast(GeoMatchConstraintValue, data)

@@ -24,13 +24,13 @@ class ArrayPropertiesDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArrayPropertiesDetail:
+def _deserialize_json(data: dict) -> ArrayPropertiesDetail:
     out: ArrayPropertiesDetail = {}  # type: ignore[typeddict-item]
     if data.get("statusSummary") is not None:
         import capo_batch.types.array_job_status_summary
 
         out["status_summary"] = (
-            capo_batch.types.array_job_status_summary.deserialize_json(
+            capo_batch.types.array_job_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )

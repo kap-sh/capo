@@ -11,12 +11,12 @@ IndexAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IndexAttachmentList:
+def _deserialize_json(data: list) -> IndexAttachmentList:
     import capo_clouddirectory.types.index_attachment
 
     out: IndexAttachmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_clouddirectory.types.index_attachment.deserialize_json(item))
+        out.append(capo_clouddirectory.types.index_attachment._deserialize_json(item))
     return out

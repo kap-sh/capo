@@ -9,9 +9,9 @@ AttributeNames: TypeAlias = list["capo_sagemaker.types.attribute_name.AttributeN
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeNames) -> list:
+def _serialize_aws_json_1_1(value: AttributeNames) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AttributeNames:
+def _deserialize_aws_json_1_1(data: list) -> AttributeNames:
     return [item for item in data if item is not None]

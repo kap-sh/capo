@@ -44,7 +44,7 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionData:
+def _deserialize_aws_json_1_1(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["UpdatedAt"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["session_ttl"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["SessionTtl"]
             )
         )

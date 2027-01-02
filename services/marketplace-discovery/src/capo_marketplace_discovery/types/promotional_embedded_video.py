@@ -26,7 +26,7 @@ class PromotionalEmbeddedVideo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PromotionalEmbeddedVideo:
+def _deserialize_json(data: dict) -> PromotionalEmbeddedVideo:
     out: PromotionalEmbeddedVideo = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]

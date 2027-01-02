@@ -11,9 +11,9 @@ AdditionalCodeRepositoryNamesOrUrls: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalCodeRepositoryNamesOrUrls) -> list:
+def _serialize_aws_json_1_1(value: AdditionalCodeRepositoryNamesOrUrls) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> AdditionalCodeRepositoryNamesOrUrls:
+def _deserialize_aws_json_1_1(data: list) -> AdditionalCodeRepositoryNamesOrUrls:
     return [item for item in data if item is not None]

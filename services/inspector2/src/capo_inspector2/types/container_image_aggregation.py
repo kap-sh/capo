@@ -68,88 +68,90 @@ class ContainerImageAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerImageAggregation) -> dict:
+def _serialize_json(value: ContainerImageAggregation) -> dict:
     out: dict = {}
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     if "image_digests" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["imageDigests"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["imageDigests"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["image_digests"]
         )
     if "repositories" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["repositories"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["repositories"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["repositories"]
         )
     if "registries" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["registries"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["registries"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["registries"]
         )
     if "architectures" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["architectures"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["architectures"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["architectures"]
         )
     if "image_tags" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["imageTags"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["imageTags"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["image_tags"]
         )
     if "cloud_providers" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudProviders"] = capo_inspector2.types.string_filter_list.serialize_json(
-            value["cloud_providers"]
+        out["cloudProviders"] = (
+            capo_inspector2.types.string_filter_list._serialize_json(
+                value["cloud_providers"]
+            )
         )
     if "cloud_partitions" in value:
         import capo_inspector2.types.string_filter_list
 
         out["cloudPartitions"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_partitions"]
             )
         )
     if "cloud_regions" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudRegions"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["cloudRegions"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["cloud_regions"]
         )
     if "cloud_org_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudOrgIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["cloudOrgIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["cloud_org_ids"]
         )
     if "cloud_account_ids" in value:
         import capo_inspector2.types.string_filter_list
 
         out["cloudAccountIds"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_account_ids"]
             )
         )
     if "last_in_use_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["lastInUseAt"] = capo_inspector2.types.date_filter_list.serialize_json(
+        out["lastInUseAt"] = capo_inspector2.types.date_filter_list._serialize_json(
             value["last_in_use_at"]
         )
     if "in_use_count" in value:
         import capo_inspector2.types.number_filter_list
 
-        out["inUseCount"] = capo_inspector2.types.number_filter_list.serialize_json(
+        out["inUseCount"] = capo_inspector2.types.number_filter_list._serialize_json(
             value["in_use_count"]
         )
     if "sort_order" in value:

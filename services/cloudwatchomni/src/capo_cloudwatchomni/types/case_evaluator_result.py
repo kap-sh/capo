@@ -27,7 +27,7 @@ class CaseEvaluatorResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseEvaluatorResult) -> dict:
+def _serialize_cbor(value: CaseEvaluatorResult) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     if "score" in value:
@@ -41,13 +41,13 @@ def serialize_cbor(value: CaseEvaluatorResult) -> dict:
     if "error" in value:
         import capo_cloudwatchomni.types.scoring_error
 
-        out["error"] = capo_cloudwatchomni.types.scoring_error.serialize_cbor(
+        out["error"] = capo_cloudwatchomni.types.scoring_error._serialize_cbor(
             value["error"]
         )
     return out
 
 
-def redact_sensitive(value: CaseEvaluatorResult) -> dict[str, Any]:
+def _redact_sensitive(value: CaseEvaluatorResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         out["label"] = "*** Sensitive Data Redacted ***"

@@ -35,7 +35,7 @@ class AnalyticsMetricExpressionComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsMetricExpressionComponent) -> dict:
+def _serialize_json(value: AnalyticsMetricExpressionComponent) -> dict:
     out: dict = {}
     if "metric_id" in value:
         out["MetricId"] = value["metric_id"]
@@ -46,21 +46,23 @@ def serialize_json(value: AnalyticsMetricExpressionComponent) -> dict:
     if "thresholds" in value:
         import capo_connect.types.metric_threshold_list
 
-        out["Thresholds"] = capo_connect.types.metric_threshold_list.serialize_json(
+        out["Thresholds"] = capo_connect.types.metric_threshold_list._serialize_json(
             value["thresholds"]
         )
     if "metric_filters" in value:
         import capo_connect.types.metric_filters_v2_list
 
-        out["MetricFilters"] = capo_connect.types.metric_filters_v2_list.serialize_json(
-            value["metric_filters"]
+        out["MetricFilters"] = (
+            capo_connect.types.metric_filters_v2_list._serialize_json(
+                value["metric_filters"]
+            )
         )
     if "drop_last_grouping" in value:
         out["DropLastGrouping"] = value["drop_last_grouping"]
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsMetricExpressionComponent:
+def _deserialize_json(data: dict) -> AnalyticsMetricExpressionComponent:
     out: AnalyticsMetricExpressionComponent = {}  # type: ignore[typeddict-item]
     if data.get("MetricId") is not None:
         out["metric_id"] = data["MetricId"]
@@ -71,14 +73,14 @@ def deserialize_json(data: dict) -> AnalyticsMetricExpressionComponent:
     if data.get("Thresholds") is not None:
         import capo_connect.types.metric_threshold_list
 
-        out["thresholds"] = capo_connect.types.metric_threshold_list.deserialize_json(
+        out["thresholds"] = capo_connect.types.metric_threshold_list._deserialize_json(
             data["Thresholds"]
         )
     if data.get("MetricFilters") is not None:
         import capo_connect.types.metric_filters_v2_list
 
         out["metric_filters"] = (
-            capo_connect.types.metric_filters_v2_list.deserialize_json(
+            capo_connect.types.metric_filters_v2_list._deserialize_json(
                 data["MetricFilters"]
             )
         )

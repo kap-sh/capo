@@ -24,12 +24,12 @@ class RumEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RumEvent) -> dict:
+def _serialize_json(value: RumEvent) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_rum.types._prelude.timestamp
 
-    out["timestamp"] = capo_rum.types._prelude.timestamp.serialize_json(
+    out["timestamp"] = capo_rum.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     out["type"] = value["type"]

@@ -11,9 +11,9 @@ WorkloadApplications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadApplications) -> list:
+def _serialize_json(value: WorkloadApplications) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> WorkloadApplications:
+def _deserialize_json(data: list) -> WorkloadApplications:
     return [item for item in data if item is not None]

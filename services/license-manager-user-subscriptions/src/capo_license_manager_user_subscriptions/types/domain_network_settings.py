@@ -14,25 +14,25 @@ class DomainNetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNetworkSettings) -> dict:
+def _serialize_json(value: DomainNetworkSettings) -> dict:
     out: dict = {}
     import capo_license_manager_user_subscriptions.types.subnets
 
     out["Subnets"] = (
-        capo_license_manager_user_subscriptions.types.subnets.serialize_json(
+        capo_license_manager_user_subscriptions.types.subnets._serialize_json(
             value["subnets"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DomainNetworkSettings:
+def _deserialize_json(data: dict) -> DomainNetworkSettings:
     out: DomainNetworkSettings = {}  # type: ignore[typeddict-item]
     if data.get("Subnets") is not None:
         import capo_license_manager_user_subscriptions.types.subnets
 
         out["subnets"] = (
-            capo_license_manager_user_subscriptions.types.subnets.deserialize_json(
+            capo_license_manager_user_subscriptions.types.subnets._deserialize_json(
                 data["Subnets"]
             )
         )

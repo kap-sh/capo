@@ -11,7 +11,7 @@ AIRecommendationOptimizationConfigMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOptimizationConfigMap:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationOptimizationConfigMap:
     out: AIRecommendationOptimizationConfigMap = {}
     for key, value in data.items():
         if value is None:

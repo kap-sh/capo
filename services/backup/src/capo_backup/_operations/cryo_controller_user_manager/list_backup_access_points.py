@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
 ) -> (
     capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse
 ):
-    out: capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse = capo_backup.types.list_backup_access_points_response.deserialize_json(
+    out: capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse = capo_backup.types.list_backup_access_points_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> (
     capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse
 ):
-    out: capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse = capo_backup.types.list_backup_access_points_response.deserialize_json(
+    out: capo_backup.types.list_backup_access_points_response.ListBackupAccessPointsResponse = capo_backup.types.list_backup_access_points_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

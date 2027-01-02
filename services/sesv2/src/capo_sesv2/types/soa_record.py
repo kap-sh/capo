@@ -22,7 +22,7 @@ class SOARecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SOARecord:
+def _deserialize_json(data: dict) -> SOARecord:
     out: SOARecord = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryNameServer") is not None:
         out["primary_name_server"] = data["PrimaryNameServer"]

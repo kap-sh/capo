@@ -21,7 +21,7 @@ class ObservationResultsOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObservationResultsOptions) -> dict:
+def _serialize_aws_json_1_1(value: ObservationResultsOptions) -> dict:
     out: dict = {}
     if "write_observation_results_enabled" in value:
         out["WriteObservationResultsEnabled"] = value[
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: ObservationResultsOptions) -> dict:
         import capo_glue.types.catalog_table_config_options
 
         out["CatalogTableConfig"] = (
-            capo_glue.types.catalog_table_config_options.serialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._serialize_aws_json_1_1(
                 value["catalog_table_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ObservationResultsOptions:
+def _deserialize_aws_json_1_1(data: dict) -> ObservationResultsOptions:
     out: ObservationResultsOptions = {}  # type: ignore[typeddict-item]
     if data.get("WriteObservationResultsEnabled") is not None:
         out["write_observation_results_enabled"] = data[
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ObservationResultsOptions:
         import capo_glue.types.catalog_table_config_options
 
         out["catalog_table_config"] = (
-            capo_glue.types.catalog_table_config_options.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._deserialize_aws_json_1_1(
                 data["CatalogTableConfig"]
             )
         )

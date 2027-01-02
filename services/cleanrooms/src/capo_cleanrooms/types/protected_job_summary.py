@@ -40,7 +40,7 @@ class ProtectedJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobSummary:
+def _deserialize_json(data: dict) -> ProtectedJobSummary:
     out: ProtectedJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ProtectedJobSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ProtectedJobSummary:
     if data.get("status") is not None:
         import capo_cleanrooms.types.protected_job_status
 
-        out["status"] = capo_cleanrooms.types.protected_job_status.deserialize_json(
+        out["status"] = capo_cleanrooms.types.protected_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ProtectedJobSummary:
         import capo_cleanrooms.types.protected_job_receiver_configurations
 
         out["receiver_configurations"] = (
-            capo_cleanrooms.types.protected_job_receiver_configurations.deserialize_json(
+            capo_cleanrooms.types.protected_job_receiver_configurations._deserialize_json(
                 data["receiverConfigurations"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ProtectedJobSummary:
         import capo_cleanrooms.types.intermediate_table_output_configuration
 
         out["intermediate_table_configuration"] = (
-            capo_cleanrooms.types.intermediate_table_output_configuration.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_output_configuration._deserialize_json(
                 data["intermediateTableConfiguration"]
             )
         )

@@ -11,9 +11,9 @@ TimeUnitsType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeUnitsType) -> str:
+def _serialize_aws_json_1_1(value: TimeUnitsType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TimeUnitsType:
+def _deserialize_aws_json_1_1(data: str) -> TimeUnitsType:
     return cast(TimeUnitsType, data)

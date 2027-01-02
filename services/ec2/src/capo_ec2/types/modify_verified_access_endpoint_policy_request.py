@@ -31,7 +31,7 @@ class ModifyVerifiedAccessEndpointPolicyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVerifiedAccessEndpointPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -60,6 +60,6 @@ def serialize_ec2_query(
     if "sse_specification" in value:
         import capo_ec2.types.verified_access_sse_specification_request
 
-        capo_ec2.types.verified_access_sse_specification_request.serialize_ec2_query(
+        capo_ec2.types.verified_access_sse_specification_request._serialize_ec2_query(
             value["sse_specification"], pairs, f"{key_prefix}SseSpecification"
         )

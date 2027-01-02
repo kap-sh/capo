@@ -13,5 +13,5 @@ DeliveryState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeliveryState:
+def _deserialize_json(data: str) -> DeliveryState:
     return cast(DeliveryState, data)

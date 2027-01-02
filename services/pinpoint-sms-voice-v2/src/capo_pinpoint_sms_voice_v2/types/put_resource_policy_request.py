@@ -19,7 +19,7 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["Policy"] = value["policy"]

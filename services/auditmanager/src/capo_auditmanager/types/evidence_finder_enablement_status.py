@@ -11,5 +11,5 @@ EvidenceFinderEnablementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvidenceFinderEnablementStatus:
+def _deserialize_json(data: str) -> EvidenceFinderEnablementStatus:
     return cast(EvidenceFinderEnablementStatus, data)

@@ -12,9 +12,9 @@ DataProductVisibilityString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductVisibilityString) -> str:
+def _serialize_json(value: DataProductVisibilityString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataProductVisibilityString:
+def _deserialize_json(data: str) -> DataProductVisibilityString:
     return cast(DataProductVisibilityString, data)

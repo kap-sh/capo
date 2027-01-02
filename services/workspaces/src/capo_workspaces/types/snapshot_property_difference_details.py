@@ -16,13 +16,13 @@ class SnapshotPropertyDifferenceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifferenceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifferenceDetails:
     out: SnapshotPropertyDifferenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstalledApplications") is not None:
         import capo_workspaces.types.installed_applications_difference
 
         out["installed_applications"] = (
-            capo_workspaces.types.installed_applications_difference.deserialize_aws_json_1_1(
+            capo_workspaces.types.installed_applications_difference._deserialize_aws_json_1_1(
                 data["InstalledApplications"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotPropertyDifferenceDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SnapshotPropertyDifferenceDetails:
+def _deserialize_cbor(data: dict) -> SnapshotPropertyDifferenceDetails:
     out: SnapshotPropertyDifferenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstalledApplications") is not None:
         import capo_workspaces.types.installed_applications_difference
 
         out["installed_applications"] = (
-            capo_workspaces.types.installed_applications_difference.deserialize_cbor(
+            capo_workspaces.types.installed_applications_difference._deserialize_cbor(
                 data["InstalledApplications"]
             )
         )

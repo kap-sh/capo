@@ -25,13 +25,13 @@ class CustomArtifactConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfigurationDescription:
     out: CustomArtifactConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactType") is not None:
         import capo_kinesis_analytics_v2.types.artifact_type
 
         out["artifact_type"] = (
-            capo_kinesis_analytics_v2.types.artifact_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.artifact_type._deserialize_aws_json_1_1(
                 data["ArtifactType"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfigurationDescripti
         import capo_kinesis_analytics_v2.types.s3_content_location
 
         out["s3_content_location_description"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_location._deserialize_aws_json_1_1(
                 data["S3ContentLocationDescription"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfigurationDescripti
         import capo_kinesis_analytics_v2.types.maven_reference
 
         out["maven_reference_description"] = (
-            capo_kinesis_analytics_v2.types.maven_reference.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.maven_reference._deserialize_aws_json_1_1(
                 data["MavenReferenceDescription"]
             )
         )

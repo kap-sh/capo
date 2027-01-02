@@ -14,10 +14,10 @@ AgenticAccountSetupStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AgenticAccountSetupStatus:
+def _deserialize_aws_json_1_1(data: str) -> AgenticAccountSetupStatus:
     return cast(AgenticAccountSetupStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AgenticAccountSetupStatus:
+def _deserialize_cbor(data: str) -> AgenticAccountSetupStatus:
     return cast(AgenticAccountSetupStatus, data)

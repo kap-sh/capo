@@ -31,7 +31,7 @@ class CreatePermissionSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePermissionSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePermissionSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreatePermissionSetRequest) -> dict:
     if "tags" in value:
         import capo_sso_admin.types.tag_list
 
-        out["Tags"] = capo_sso_admin.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sso_admin.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

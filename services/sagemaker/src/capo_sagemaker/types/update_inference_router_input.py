@@ -21,7 +21,7 @@ class UpdateInferenceRouterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInferenceRouterInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInferenceRouterInput) -> dict:
     out: dict = {}
     if "inference_router_name" in value:
         out["InferenceRouterName"] = value["inference_router_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceRouterInput) -> dict:
         import capo_sagemaker.types.routing_target_list
 
         out["RoutingTargets"] = (
-            capo_sagemaker.types.routing_target_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_list._serialize_aws_json_1_1(
                 value["routing_targets"]
             )
         )

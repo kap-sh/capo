@@ -9,9 +9,9 @@ Topics: TypeAlias = list["capo_lambda.types.topic.Topic"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Topics) -> list:
+def _serialize_json(value: Topics) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Topics:
+def _deserialize_json(data: list) -> Topics:
     return [item for item in data if item is not None]

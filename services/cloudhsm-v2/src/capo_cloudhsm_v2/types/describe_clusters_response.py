@@ -17,12 +17,12 @@ class DescribeClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:
         import capo_cloudhsm_v2.types.clusters
 
-        out["clusters"] = capo_cloudhsm_v2.types.clusters.deserialize_aws_json_1_1(
+        out["clusters"] = capo_cloudhsm_v2.types.clusters._deserialize_aws_json_1_1(
             data["Clusters"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeClustersResponse:
+def _deserialize_cbor(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:
         import capo_cloudhsm_v2.types.clusters
 
-        out["clusters"] = capo_cloudhsm_v2.types.clusters.deserialize_cbor(
+        out["clusters"] = capo_cloudhsm_v2.types.clusters._deserialize_cbor(
             data["Clusters"]
         )
     if data.get("NextToken") is not None:

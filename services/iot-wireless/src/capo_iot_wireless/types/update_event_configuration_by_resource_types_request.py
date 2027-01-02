@@ -36,13 +36,13 @@ class UpdateEventConfigurationByResourceTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dict:
+def _serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dict:
     out: dict = {}
     if "device_registration_state" in value:
         import capo_iot_wireless.types.device_registration_state_resource_type_event_configuration
 
         out["DeviceRegistrationState"] = (
-            capo_iot_wireless.types.device_registration_state_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.device_registration_state_resource_type_event_configuration._serialize_json(
                 value["device_registration_state"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dic
         import capo_iot_wireless.types.proximity_resource_type_event_configuration
 
         out["Proximity"] = (
-            capo_iot_wireless.types.proximity_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.proximity_resource_type_event_configuration._serialize_json(
                 value["proximity"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dic
         import capo_iot_wireless.types.join_resource_type_event_configuration
 
         out["Join"] = (
-            capo_iot_wireless.types.join_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.join_resource_type_event_configuration._serialize_json(
                 value["join"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dic
         import capo_iot_wireless.types.connection_status_resource_type_event_configuration
 
         out["ConnectionStatus"] = (
-            capo_iot_wireless.types.connection_status_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.connection_status_resource_type_event_configuration._serialize_json(
                 value["connection_status"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: UpdateEventConfigurationByResourceTypesRequest) -> dic
         import capo_iot_wireless.types.message_delivery_status_resource_type_event_configuration
 
         out["MessageDeliveryStatus"] = (
-            capo_iot_wireless.types.message_delivery_status_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.message_delivery_status_resource_type_event_configuration._serialize_json(
                 value["message_delivery_status"]
             )
         )

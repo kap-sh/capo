@@ -36,12 +36,12 @@ ConfigDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigDetails:
+def _deserialize_json(data: dict) -> ConfigDetails:
     if data.get("endpointDetails") is not None:
         import capo_groundstation.types.endpoint_details
 
         return {
-            "endpointDetails": capo_groundstation.types.endpoint_details.deserialize_json(
+            "endpointDetails": capo_groundstation.types.endpoint_details._deserialize_json(
                 data["endpointDetails"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ConfigDetails:
         import capo_groundstation.types.antenna_demod_decode_details
 
         return {
-            "antennaDemodDecodeDetails": capo_groundstation.types.antenna_demod_decode_details.deserialize_json(
+            "antennaDemodDecodeDetails": capo_groundstation.types.antenna_demod_decode_details._deserialize_json(
                 data["antennaDemodDecodeDetails"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ConfigDetails:
         import capo_groundstation.types.s3_recording_details
 
         return {
-            "s3RecordingDetails": capo_groundstation.types.s3_recording_details.deserialize_json(
+            "s3RecordingDetails": capo_groundstation.types.s3_recording_details._deserialize_json(
                 data["s3RecordingDetails"]
             )
         }

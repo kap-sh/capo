@@ -82,35 +82,35 @@ class JobTemplateSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTemplateSettings) -> dict:
+def _serialize_json(value: JobTemplateSettings) -> dict:
     out: dict = {}
     if "ad_avail_offset" in value:
         out["adAvailOffset"] = value["ad_avail_offset"]
     if "avail_blanking" in value:
         import capo_mediaconvert.types.avail_blanking
 
-        out["availBlanking"] = capo_mediaconvert.types.avail_blanking.serialize_json(
+        out["availBlanking"] = capo_mediaconvert.types.avail_blanking._serialize_json(
             value["avail_blanking"]
         )
     if "color_conversion3_dlut_settings" in value:
         import capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting
 
         out["colorConversion3DLUTSettings"] = (
-            capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting.serialize_json(
+            capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting._serialize_json(
                 value["color_conversion3_dlut_settings"]
             )
         )
     if "esam" in value:
         import capo_mediaconvert.types.esam_settings
 
-        out["esam"] = capo_mediaconvert.types.esam_settings.serialize_json(
+        out["esam"] = capo_mediaconvert.types.esam_settings._serialize_json(
             value["esam"]
         )
     if "extended_data_services" in value:
         import capo_mediaconvert.types.extended_data_services
 
         out["extendedDataServices"] = (
-            capo_mediaconvert.types.extended_data_services.serialize_json(
+            capo_mediaconvert.types.extended_data_services._serialize_json(
                 value["extended_data_services"]
             )
         )
@@ -119,14 +119,16 @@ def serialize_json(value: JobTemplateSettings) -> dict:
     if "inputs" in value:
         import capo_mediaconvert.types.__list_of_input_template
 
-        out["inputs"] = capo_mediaconvert.types.__list_of_input_template.serialize_json(
-            value["inputs"]
+        out["inputs"] = (
+            capo_mediaconvert.types.__list_of_input_template._serialize_json(
+                value["inputs"]
+            )
         )
     if "kantar_watermark" in value:
         import capo_mediaconvert.types.kantar_watermark_settings
 
         out["kantarWatermark"] = (
-            capo_mediaconvert.types.kantar_watermark_settings.serialize_json(
+            capo_mediaconvert.types.kantar_watermark_settings._serialize_json(
                 value["kantar_watermark"]
             )
         )
@@ -134,7 +136,7 @@ def serialize_json(value: JobTemplateSettings) -> dict:
         import capo_mediaconvert.types.motion_image_inserter
 
         out["motionImageInserter"] = (
-            capo_mediaconvert.types.motion_image_inserter.serialize_json(
+            capo_mediaconvert.types.motion_image_inserter._serialize_json(
                 value["motion_image_inserter"]
             )
         )
@@ -142,7 +144,7 @@ def serialize_json(value: JobTemplateSettings) -> dict:
         import capo_mediaconvert.types.__list_of_motion_image_inserter
 
         out["motionImageInserters"] = (
-            capo_mediaconvert.types.__list_of_motion_image_inserter.serialize_json(
+            capo_mediaconvert.types.__list_of_motion_image_inserter._serialize_json(
                 value["motion_image_inserters"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_json(value: JobTemplateSettings) -> dict:
         import capo_mediaconvert.types.nielsen_configuration
 
         out["nielsenConfiguration"] = (
-            capo_mediaconvert.types.nielsen_configuration.serialize_json(
+            capo_mediaconvert.types.nielsen_configuration._serialize_json(
                 value["nielsen_configuration"]
             )
         )
@@ -158,7 +160,7 @@ def serialize_json(value: JobTemplateSettings) -> dict:
         import capo_mediaconvert.types.nielsen_non_linear_watermark_settings
 
         out["nielsenNonLinearWatermark"] = (
-            capo_mediaconvert.types.nielsen_non_linear_watermark_settings.serialize_json(
+            capo_mediaconvert.types.nielsen_non_linear_watermark_settings._serialize_json(
                 value["nielsen_non_linear_watermark"]
             )
         )
@@ -166,56 +168,58 @@ def serialize_json(value: JobTemplateSettings) -> dict:
         import capo_mediaconvert.types.__list_of_output_group
 
         out["outputGroups"] = (
-            capo_mediaconvert.types.__list_of_output_group.serialize_json(
+            capo_mediaconvert.types.__list_of_output_group._serialize_json(
                 value["output_groups"]
             )
         )
     if "timecode_config" in value:
         import capo_mediaconvert.types.timecode_config
 
-        out["timecodeConfig"] = capo_mediaconvert.types.timecode_config.serialize_json(
+        out["timecodeConfig"] = capo_mediaconvert.types.timecode_config._serialize_json(
             value["timecode_config"]
         )
     if "timed_metadata_insertion" in value:
         import capo_mediaconvert.types.timed_metadata_insertion
 
         out["timedMetadataInsertion"] = (
-            capo_mediaconvert.types.timed_metadata_insertion.serialize_json(
+            capo_mediaconvert.types.timed_metadata_insertion._serialize_json(
                 value["timed_metadata_insertion"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobTemplateSettings:
+def _deserialize_json(data: dict) -> JobTemplateSettings:
     out: JobTemplateSettings = {}  # type: ignore[typeddict-item]
     if data.get("adAvailOffset") is not None:
         out["ad_avail_offset"] = data["adAvailOffset"]
     if data.get("availBlanking") is not None:
         import capo_mediaconvert.types.avail_blanking
 
-        out["avail_blanking"] = capo_mediaconvert.types.avail_blanking.deserialize_json(
-            data["availBlanking"]
+        out["avail_blanking"] = (
+            capo_mediaconvert.types.avail_blanking._deserialize_json(
+                data["availBlanking"]
+            )
         )
     if data.get("colorConversion3DLUTSettings") is not None:
         import capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting
 
         out["color_conversion3_dlut_settings"] = (
-            capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting.deserialize_json(
+            capo_mediaconvert.types.__list_of_color_conversion3_dlut_setting._deserialize_json(
                 data["colorConversion3DLUTSettings"]
             )
         )
     if data.get("esam") is not None:
         import capo_mediaconvert.types.esam_settings
 
-        out["esam"] = capo_mediaconvert.types.esam_settings.deserialize_json(
+        out["esam"] = capo_mediaconvert.types.esam_settings._deserialize_json(
             data["esam"]
         )
     if data.get("extendedDataServices") is not None:
         import capo_mediaconvert.types.extended_data_services
 
         out["extended_data_services"] = (
-            capo_mediaconvert.types.extended_data_services.deserialize_json(
+            capo_mediaconvert.types.extended_data_services._deserialize_json(
                 data["extendedDataServices"]
             )
         )
@@ -225,7 +229,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.__list_of_input_template
 
         out["inputs"] = (
-            capo_mediaconvert.types.__list_of_input_template.deserialize_json(
+            capo_mediaconvert.types.__list_of_input_template._deserialize_json(
                 data["inputs"]
             )
         )
@@ -233,7 +237,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.kantar_watermark_settings
 
         out["kantar_watermark"] = (
-            capo_mediaconvert.types.kantar_watermark_settings.deserialize_json(
+            capo_mediaconvert.types.kantar_watermark_settings._deserialize_json(
                 data["kantarWatermark"]
             )
         )
@@ -241,7 +245,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.motion_image_inserter
 
         out["motion_image_inserter"] = (
-            capo_mediaconvert.types.motion_image_inserter.deserialize_json(
+            capo_mediaconvert.types.motion_image_inserter._deserialize_json(
                 data["motionImageInserter"]
             )
         )
@@ -249,7 +253,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.__list_of_motion_image_inserter
 
         out["motion_image_inserters"] = (
-            capo_mediaconvert.types.__list_of_motion_image_inserter.deserialize_json(
+            capo_mediaconvert.types.__list_of_motion_image_inserter._deserialize_json(
                 data["motionImageInserters"]
             )
         )
@@ -257,7 +261,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.nielsen_configuration
 
         out["nielsen_configuration"] = (
-            capo_mediaconvert.types.nielsen_configuration.deserialize_json(
+            capo_mediaconvert.types.nielsen_configuration._deserialize_json(
                 data["nielsenConfiguration"]
             )
         )
@@ -265,7 +269,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.nielsen_non_linear_watermark_settings
 
         out["nielsen_non_linear_watermark"] = (
-            capo_mediaconvert.types.nielsen_non_linear_watermark_settings.deserialize_json(
+            capo_mediaconvert.types.nielsen_non_linear_watermark_settings._deserialize_json(
                 data["nielsenNonLinearWatermark"]
             )
         )
@@ -273,7 +277,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.__list_of_output_group
 
         out["output_groups"] = (
-            capo_mediaconvert.types.__list_of_output_group.deserialize_json(
+            capo_mediaconvert.types.__list_of_output_group._deserialize_json(
                 data["outputGroups"]
             )
         )
@@ -281,7 +285,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.timecode_config
 
         out["timecode_config"] = (
-            capo_mediaconvert.types.timecode_config.deserialize_json(
+            capo_mediaconvert.types.timecode_config._deserialize_json(
                 data["timecodeConfig"]
             )
         )
@@ -289,7 +293,7 @@ def deserialize_json(data: dict) -> JobTemplateSettings:
         import capo_mediaconvert.types.timed_metadata_insertion
 
         out["timed_metadata_insertion"] = (
-            capo_mediaconvert.types.timed_metadata_insertion.deserialize_json(
+            capo_mediaconvert.types.timed_metadata_insertion._deserialize_json(
                 data["timedMetadataInsertion"]
             )
         )

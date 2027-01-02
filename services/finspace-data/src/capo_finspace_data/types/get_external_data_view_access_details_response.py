@@ -17,24 +17,26 @@ class GetExternalDataViewAccessDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExternalDataViewAccessDetailsResponse:
+def _deserialize_json(data: dict) -> GetExternalDataViewAccessDetailsResponse:
     out: GetExternalDataViewAccessDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:
         import capo_finspace_data.types.aws_credentials
 
-        out["credentials"] = capo_finspace_data.types.aws_credentials.deserialize_json(
+        out["credentials"] = capo_finspace_data.types.aws_credentials._deserialize_json(
             data["credentials"]
         )
     if data.get("s3Location") is not None:
         import capo_finspace_data.types.s3_location
 
-        out["s3_location"] = capo_finspace_data.types.s3_location.deserialize_json(
+        out["s3_location"] = capo_finspace_data.types.s3_location._deserialize_json(
             data["s3Location"]
         )
     return out
 
 
-def redact_sensitive(value: GetExternalDataViewAccessDetailsResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GetExternalDataViewAccessDetailsResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

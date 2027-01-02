@@ -15,7 +15,7 @@ class ServiceSystemAssociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceSystemAssociatedMetadata:
+def _deserialize_json(data: dict) -> ServiceSystemAssociatedMetadata:
     out: ServiceSystemAssociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("systemName") is not None:
         out["system_name"] = data["systemName"]

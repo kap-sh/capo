@@ -14,6 +14,6 @@ class GetReportDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReportDefinitionRequest) -> dict:
+def _serialize_json(value: GetReportDefinitionRequest) -> dict:
     out: dict = {}
     return out

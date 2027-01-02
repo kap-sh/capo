@@ -14,13 +14,13 @@ class SchemaEvolutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaEvolutionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SchemaEvolutionConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaEvolutionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaEvolutionConfiguration:
     out: SchemaEvolutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

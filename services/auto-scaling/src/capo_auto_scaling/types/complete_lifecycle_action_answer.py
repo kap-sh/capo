@@ -10,6 +10,6 @@ class CompleteLifecycleActionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CompleteLifecycleActionAnswer:
+def _deserialize_query(el: Element) -> CompleteLifecycleActionAnswer:
     out: CompleteLifecycleActionAnswer = {}  # type: ignore[typeddict-item]
     return out

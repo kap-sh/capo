@@ -14,14 +14,14 @@ class BatchArrayProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchArrayProperties) -> dict:
+def _serialize_json(value: BatchArrayProperties) -> dict:
     out: dict = {}
     if "size" in value:
         out["Size"] = value["size"]
     return out
 
 
-def deserialize_json(data: dict) -> BatchArrayProperties:
+def _deserialize_json(data: dict) -> BatchArrayProperties:
     out: BatchArrayProperties = {}  # type: ignore[typeddict-item]
     if data.get("Size") is not None:
         out["size"] = data["Size"]

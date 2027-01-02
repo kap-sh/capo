@@ -11,7 +11,7 @@ class ResourceProviderMetadataForOracledbCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderMetadataForOracledbCluster:
+def _deserialize_json(data: dict) -> ResourceProviderMetadataForOracledbCluster:
     out: ResourceProviderMetadataForOracledbCluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterNodeCount") is not None:
         out["cluster_node_count"] = data["ClusterNodeCount"]

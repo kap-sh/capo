@@ -21,7 +21,7 @@ class Av1QvbrSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1QvbrSettings) -> dict:
+def _serialize_json(value: Av1QvbrSettings) -> dict:
     out: dict = {}
     if "qvbr_quality_level" in value:
         out["qvbrQualityLevel"] = value["qvbr_quality_level"]
@@ -39,7 +39,7 @@ def serialize_json(value: Av1QvbrSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Av1QvbrSettings:
+def _deserialize_json(data: dict) -> Av1QvbrSettings:
     out: Av1QvbrSettings = {}  # type: ignore[typeddict-item]
     if data.get("qvbrQualityLevel") is not None:
         out["qvbr_quality_level"] = data["qvbrQualityLevel"]

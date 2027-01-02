@@ -26,13 +26,13 @@ class SessionMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionMonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SessionMonitoringConfiguration) -> dict:
     out: dict = {}
     if "cloud_watch_logging_configuration" in value:
         import capo_emr.types.session_cloud_watch_logging_configuration
 
         out["CloudWatchLoggingConfiguration"] = (
-            capo_emr.types.session_cloud_watch_logging_configuration.serialize_aws_json_1_1(
+            capo_emr.types.session_cloud_watch_logging_configuration._serialize_aws_json_1_1(
                 value["cloud_watch_logging_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: SessionMonitoringConfiguration) -> dict:
         import capo_emr.types.session_managed_logging_configuration
 
         out["ManagedLoggingConfiguration"] = (
-            capo_emr.types.session_managed_logging_configuration.serialize_aws_json_1_1(
+            capo_emr.types.session_managed_logging_configuration._serialize_aws_json_1_1(
                 value["managed_logging_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: SessionMonitoringConfiguration) -> dict:
         import capo_emr.types.session_s3_logging_configuration
 
         out["S3LoggingConfiguration"] = (
-            capo_emr.types.session_s3_logging_configuration.serialize_aws_json_1_1(
+            capo_emr.types.session_s3_logging_configuration._serialize_aws_json_1_1(
                 value["s3_logging_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionMonitoringConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SessionMonitoringConfiguration:
     out: SessionMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLoggingConfiguration") is not None:
         import capo_emr.types.session_cloud_watch_logging_configuration
 
         out["cloud_watch_logging_configuration"] = (
-            capo_emr.types.session_cloud_watch_logging_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.session_cloud_watch_logging_configuration._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionMonitoringConfiguration:
         import capo_emr.types.session_managed_logging_configuration
 
         out["managed_logging_configuration"] = (
-            capo_emr.types.session_managed_logging_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.session_managed_logging_configuration._deserialize_aws_json_1_1(
                 data["ManagedLoggingConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionMonitoringConfiguration:
         import capo_emr.types.session_s3_logging_configuration
 
         out["s3_logging_configuration"] = (
-            capo_emr.types.session_s3_logging_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.session_s3_logging_configuration._deserialize_aws_json_1_1(
                 data["S3LoggingConfiguration"]
             )
         )

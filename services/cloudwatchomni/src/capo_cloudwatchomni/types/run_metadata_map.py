@@ -11,14 +11,14 @@ RunMetadataMap: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RunMetadataMap) -> dict:
+def _serialize_cbor(input_to_serialize: RunMetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_cbor(data: dict) -> RunMetadataMap:
+def _deserialize_cbor(data: dict) -> RunMetadataMap:
     out: RunMetadataMap = {}
     for key, value in data.items():
         if value is None:
@@ -27,5 +27,5 @@ def deserialize_cbor(data: dict) -> RunMetadataMap:
     return out
 
 
-def redact_sensitive(value: RunMetadataMap) -> dict[str, Any]:
+def _redact_sensitive(value: RunMetadataMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

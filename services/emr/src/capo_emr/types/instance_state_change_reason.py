@@ -19,13 +19,13 @@ class InstanceStateChangeReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceStateChangeReason:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceStateChangeReason:
     out: InstanceStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_emr.types.instance_state_change_reason_code
 
         out["code"] = (
-            capo_emr.types.instance_state_change_reason_code.deserialize_aws_json_1_1(
+            capo_emr.types.instance_state_change_reason_code._deserialize_aws_json_1_1(
                 data["Code"]
             )
         )

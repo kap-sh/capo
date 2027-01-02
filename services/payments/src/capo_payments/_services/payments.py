@@ -145,7 +145,7 @@ class PaymentsClient:
         # resources
         self.payment_instrument_resource = PaymentInstrumentResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PaymentsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -217,7 +217,7 @@ class PaymentsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFinancialRecord")
         )
         input_: capo_payments.types.batch_get_financial_record_request.BatchGetFinancialRecordRequest = {
@@ -276,7 +276,7 @@ class PaymentsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountBalance")
         )
         input_: capo_payments.types.get_account_balance_request.GetAccountBalanceRequest = {
@@ -364,7 +364,7 @@ class PaymentsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFinancialRecord")
         )
         input_: capo_payments.types.get_financial_record_request.GetFinancialRecordRequest = {}
@@ -425,11 +425,13 @@ class PaymentsClient:
         ) -> dict[str, Any]:
             import capo_payments.types.get_payment_instrument_response
 
-            return capo_payments.types.get_payment_instrument_response.redact_sensitive(
-                output
+            return (
+                capo_payments.types.get_payment_instrument_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPaymentInstrument", redact_output=_redact_output),
         )
@@ -503,7 +505,7 @@ class PaymentsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFinancialRecords")
         )
         input_: capo_payments.types.list_financial_records_request.ListFinancialRecordsRequest = {
@@ -616,7 +618,7 @@ class PaymentsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentInstruments")
         )
         input_: capo_payments.types.list_payment_instruments_request.ListPaymentInstrumentsRequest = {}

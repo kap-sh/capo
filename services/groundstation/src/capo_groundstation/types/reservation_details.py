@@ -30,12 +30,12 @@ ReservationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservationDetails:
+def _deserialize_json(data: dict) -> ReservationDetails:
     if data.get("maintenance") is not None:
         import capo_groundstation.types.maintenance_reservation_details
 
         return {
-            "maintenance": capo_groundstation.types.maintenance_reservation_details.deserialize_json(
+            "maintenance": capo_groundstation.types.maintenance_reservation_details._deserialize_json(
                 data["maintenance"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ReservationDetails:
         import capo_groundstation.types.contact_reservation_details
 
         return {
-            "contact": capo_groundstation.types.contact_reservation_details.deserialize_json(
+            "contact": capo_groundstation.types.contact_reservation_details._deserialize_json(
                 data["contact"]
             )
         }

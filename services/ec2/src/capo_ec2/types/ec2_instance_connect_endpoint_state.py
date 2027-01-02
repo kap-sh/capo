@@ -18,9 +18,9 @@ Ec2InstanceConnectEndpointState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> Ec2InstanceConnectEndpointState:
+def _from_ec2_query_text(text: str) -> Ec2InstanceConnectEndpointState:
     return cast(Ec2InstanceConnectEndpointState, text)
 
 
-def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpointState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpointState:
+    return _from_ec2_query_text(el.text or "")

@@ -64,13 +64,13 @@ class NielsenNonLinearWatermarkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenNonLinearWatermarkSettings) -> dict:
+def _serialize_json(value: NielsenNonLinearWatermarkSettings) -> dict:
     out: dict = {}
     if "active_watermark_process" in value:
         import capo_mediaconvert.types.nielsen_active_watermark_process_type
 
         out["activeWatermarkProcess"] = (
-            capo_mediaconvert.types.nielsen_active_watermark_process_type.serialize_json(
+            capo_mediaconvert.types.nielsen_active_watermark_process_type._serialize_json(
                 value["active_watermark_process"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: NielsenNonLinearWatermarkSettings) -> dict:
         import capo_mediaconvert.types.nielsen_source_watermark_status_type
 
         out["sourceWatermarkStatus"] = (
-            capo_mediaconvert.types.nielsen_source_watermark_status_type.serialize_json(
+            capo_mediaconvert.types.nielsen_source_watermark_status_type._serialize_json(
                 value["source_watermark_status"]
             )
         )
@@ -102,20 +102,20 @@ def serialize_json(value: NielsenNonLinearWatermarkSettings) -> dict:
         import capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type
 
         out["uniqueTicPerAudioTrack"] = (
-            capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type.serialize_json(
+            capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type._serialize_json(
                 value["unique_tic_per_audio_track"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NielsenNonLinearWatermarkSettings:
+def _deserialize_json(data: dict) -> NielsenNonLinearWatermarkSettings:
     out: NielsenNonLinearWatermarkSettings = {}  # type: ignore[typeddict-item]
     if data.get("activeWatermarkProcess") is not None:
         import capo_mediaconvert.types.nielsen_active_watermark_process_type
 
         out["active_watermark_process"] = (
-            capo_mediaconvert.types.nielsen_active_watermark_process_type.deserialize_json(
+            capo_mediaconvert.types.nielsen_active_watermark_process_type._deserialize_json(
                 data["activeWatermarkProcess"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> NielsenNonLinearWatermarkSettings:
         import capo_mediaconvert.types.nielsen_source_watermark_status_type
 
         out["source_watermark_status"] = (
-            capo_mediaconvert.types.nielsen_source_watermark_status_type.deserialize_json(
+            capo_mediaconvert.types.nielsen_source_watermark_status_type._deserialize_json(
                 data["sourceWatermarkStatus"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> NielsenNonLinearWatermarkSettings:
         import capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type
 
         out["unique_tic_per_audio_track"] = (
-            capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type.deserialize_json(
+            capo_mediaconvert.types.nielsen_unique_tic_per_audio_track_type._deserialize_json(
                 data["uniqueTicPerAudioTrack"]
             )
         )

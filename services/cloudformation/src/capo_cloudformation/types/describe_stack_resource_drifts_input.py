@@ -27,7 +27,7 @@ class DescribeStackResourceDriftsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeStackResourceDriftsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,7 +36,7 @@ def serialize_query(
     if "stack_resource_drift_status_filters" in value:
         import capo_cloudformation.types.stack_resource_drift_status_filters
 
-        capo_cloudformation.types.stack_resource_drift_status_filters.serialize_query(
+        capo_cloudformation.types.stack_resource_drift_status_filters._serialize_query(
             value["stack_resource_drift_status_filters"],
             pairs,
             f"{key_prefix}StackResourceDriftStatusFilters",

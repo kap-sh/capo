@@ -30,7 +30,7 @@ class AwsS3BucketWebsiteConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketWebsiteConfiguration) -> dict:
     out: dict = {}
     if "error_document" in value:
         out["ErrorDocument"] = value["error_document"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsS3BucketWebsiteConfiguration) -> dict:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to
 
         out["RedirectAllRequestsTo"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to._serialize_json(
                 value["redirect_all_requests_to"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_json(value: AwsS3BucketWebsiteConfiguration) -> dict:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules
 
         out["RoutingRules"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules._serialize_json(
                 value["routing_rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketWebsiteConfiguration:
     out: AwsS3BucketWebsiteConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ErrorDocument") is not None:
         out["error_document"] = data["ErrorDocument"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfiguration:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to
 
         out["redirect_all_requests_to"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_redirect_to._deserialize_json(
                 data["RedirectAllRequestsTo"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfiguration:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules
 
         out["routing_rules"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rules._deserialize_json(
                 data["RoutingRules"]
             )
         )

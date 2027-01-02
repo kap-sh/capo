@@ -19,12 +19,12 @@ class PromptOverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptOverrideConfiguration) -> dict:
+def _serialize_json(value: PromptOverrideConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.prompt_configurations
 
     out["promptConfigurations"] = (
-        capo_bedrock_agent.types.prompt_configurations.serialize_json(
+        capo_bedrock_agent.types.prompt_configurations._serialize_json(
             value["prompt_configurations"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: PromptOverrideConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PromptOverrideConfiguration:
+def _deserialize_json(data: dict) -> PromptOverrideConfiguration:
     out: PromptOverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("promptConfigurations") is not None:
         import capo_bedrock_agent.types.prompt_configurations
 
         out["prompt_configurations"] = (
-            capo_bedrock_agent.types.prompt_configurations.deserialize_json(
+            capo_bedrock_agent.types.prompt_configurations._deserialize_json(
                 data["promptConfigurations"]
             )
         )

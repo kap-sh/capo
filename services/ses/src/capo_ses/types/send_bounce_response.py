@@ -16,7 +16,7 @@ class SendBounceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SendBounceResponse:
+def _deserialize_query(el: Element) -> SendBounceResponse:
     out: SendBounceResponse = {}  # type: ignore[typeddict-item]
     child_message_id = el.find("MessageId")
     if child_message_id is not None:

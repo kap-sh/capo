@@ -53,13 +53,13 @@ class ExportTableToPointInTimeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportTableToPointInTimeInput) -> dict:
+def _serialize_aws_json_1_0(value: ExportTableToPointInTimeInput) -> dict:
     out: dict = {}
     out["TableArn"] = value["table_arn"]
     if "export_time" in value:
         import capo_dynamodb.types.export_time
 
-        out["ExportTime"] = capo_dynamodb.types.export_time.serialize_aws_json_1_0(
+        out["ExportTime"] = capo_dynamodb.types.export_time._serialize_aws_json_1_0(
             value["export_time"]
         )
     if "client_token" in value:
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: ExportTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.s3_sse_algorithm
 
         out["S3SseAlgorithm"] = (
-            capo_dynamodb.types.s3_sse_algorithm.serialize_aws_json_1_0(
+            capo_dynamodb.types.s3_sse_algorithm._serialize_aws_json_1_0(
                 value["s3_sse_algorithm"]
             )
         )
@@ -82,20 +82,20 @@ def serialize_aws_json_1_0(value: ExportTableToPointInTimeInput) -> dict:
     if "export_format" in value:
         import capo_dynamodb.types.export_format
 
-        out["ExportFormat"] = capo_dynamodb.types.export_format.serialize_aws_json_1_0(
+        out["ExportFormat"] = capo_dynamodb.types.export_format._serialize_aws_json_1_0(
             value["export_format"]
         )
     if "export_type" in value:
         import capo_dynamodb.types.export_type
 
-        out["ExportType"] = capo_dynamodb.types.export_type.serialize_aws_json_1_0(
+        out["ExportType"] = capo_dynamodb.types.export_type._serialize_aws_json_1_0(
             value["export_type"]
         )
     if "incremental_export_specification" in value:
         import capo_dynamodb.types.incremental_export_specification
 
         out["IncrementalExportSpecification"] = (
-            capo_dynamodb.types.incremental_export_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.incremental_export_specification._serialize_aws_json_1_0(
                 value["incremental_export_specification"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: ExportTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.filter_specification
 
         out["FilterSpecification"] = (
-            capo_dynamodb.types.filter_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.filter_specification._serialize_aws_json_1_0(
                 value["filter_specification"]
             )
         )

@@ -15,9 +15,9 @@ OrgFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrgFeature) -> str:
+def _serialize_json(value: OrgFeature) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OrgFeature:
+def _deserialize_json(data: str) -> OrgFeature:
     return cast(OrgFeature, data)

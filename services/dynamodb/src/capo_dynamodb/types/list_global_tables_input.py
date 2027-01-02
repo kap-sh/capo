@@ -24,7 +24,7 @@ class ListGlobalTablesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListGlobalTablesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListGlobalTablesInput) -> dict:
     out: dict = {}
     if "exclusive_start_global_table_name" in value:
         out["ExclusiveStartGlobalTableName"] = value[

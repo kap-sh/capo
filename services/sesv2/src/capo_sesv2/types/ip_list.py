@@ -9,5 +9,5 @@ IpList: TypeAlias = list["capo_sesv2.types.ip.Ip"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IpList:
+def _deserialize_json(data: list) -> IpList:
     return [item for item in data if item is not None]

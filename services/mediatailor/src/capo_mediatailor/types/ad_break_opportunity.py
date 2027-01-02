@@ -14,7 +14,7 @@ class AdBreakOpportunity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdBreakOpportunity:
+def _deserialize_json(data: dict) -> AdBreakOpportunity:
     out: AdBreakOpportunity = {}  # type: ignore[typeddict-item]
     if data.get("OffsetMillis") is not None:
         out["offset_millis"] = data["OffsetMillis"]

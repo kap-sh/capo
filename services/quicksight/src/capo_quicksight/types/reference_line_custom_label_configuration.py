@@ -14,13 +14,13 @@ class ReferenceLineCustomLabelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineCustomLabelConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineCustomLabelConfiguration) -> dict:
     out: dict = {}
     out["CustomLabel"] = value["custom_label"]
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineCustomLabelConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineCustomLabelConfiguration:
     out: ReferenceLineCustomLabelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CustomLabel") is not None:
         out["custom_label"] = data["CustomLabel"]

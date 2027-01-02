@@ -23,7 +23,7 @@ class SparkEmrPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkEmrPropertiesInput) -> dict:
+def _serialize_json(value: SparkEmrPropertiesInput) -> dict:
     out: dict = {}
     if "compute_arn" in value:
         out["computeArn"] = value["compute_arn"]

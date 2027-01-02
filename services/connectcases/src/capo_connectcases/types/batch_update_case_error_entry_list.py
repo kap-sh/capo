@@ -11,7 +11,7 @@ BatchUpdateCaseErrorEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchUpdateCaseErrorEntryList:
+def _deserialize_json(data: list) -> BatchUpdateCaseErrorEntryList:
     import capo_connectcases.types.batch_update_case_error_entry
 
     out: BatchUpdateCaseErrorEntryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> BatchUpdateCaseErrorEntryList:
         if item is None:
             continue
         out.append(
-            capo_connectcases.types.batch_update_case_error_entry.deserialize_json(item)
+            capo_connectcases.types.batch_update_case_error_entry._deserialize_json(
+                item
+            )
         )
     return out

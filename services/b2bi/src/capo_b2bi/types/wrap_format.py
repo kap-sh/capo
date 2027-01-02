@@ -10,9 +10,9 @@ WrapFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WrapFormat) -> str:
+def _serialize_aws_json_1_0(value: WrapFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> WrapFormat:
+def _deserialize_aws_json_1_0(data: str) -> WrapFormat:
     return cast(WrapFormat, data)

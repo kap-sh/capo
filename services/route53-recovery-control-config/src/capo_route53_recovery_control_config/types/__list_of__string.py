@@ -11,5 +11,5 @@ __listOf__string: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__string) -> list:
+def _serialize_json(value: __listOf__string) -> list:
     return list(value)

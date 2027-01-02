@@ -16,24 +16,24 @@ class FieldGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldGroup) -> dict:
+def _serialize_json(value: FieldGroup) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_connectcases.types.field_list
 
-    out["fields"] = capo_connectcases.types.field_list.serialize_json(value["fields"])
+    out["fields"] = capo_connectcases.types.field_list._serialize_json(value["fields"])
     return out
 
 
-def deserialize_json(data: dict) -> FieldGroup:
+def _deserialize_json(data: dict) -> FieldGroup:
     out: FieldGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("fields") is not None:
         import capo_connectcases.types.field_list
 
-        out["fields"] = capo_connectcases.types.field_list.deserialize_json(
+        out["fields"] = capo_connectcases.types.field_list._deserialize_json(
             data["fields"]
         )
     else:

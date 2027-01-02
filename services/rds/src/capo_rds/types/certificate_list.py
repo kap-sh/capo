@@ -11,19 +11,19 @@ CertificateList: TypeAlias = list["capo_rds.types.certificate.Certificate"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificateList:
+def _deserialize_query(el: Element) -> CertificateList:
     import capo_rds.types.certificate
 
     out: CertificateList = []
     for child in el.findall("Certificate"):
-        out.append(capo_rds.types.certificate.deserialize_query(child))
+        out.append(capo_rds.types.certificate._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CertificateList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CertificateList:
     import capo_rds.types.certificate
 
     out: CertificateList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.certificate.deserialize_query(child))
+        out.append(capo_rds.types.certificate._deserialize_query(child))
     return out

@@ -9,12 +9,12 @@ DestinationList: TypeAlias = list["capo_iot_wireless.types.destinations.Destinat
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DestinationList:
+def _deserialize_json(data: list) -> DestinationList:
     import capo_iot_wireless.types.destinations
 
     out: DestinationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.destinations.deserialize_json(item))
+        out.append(capo_iot_wireless.types.destinations._deserialize_json(item))
     return out

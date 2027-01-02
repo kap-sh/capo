@@ -30,7 +30,7 @@ class TriggerHistoryRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TriggerHistoryRecord:
+def _deserialize_aws_json_1_1(data: dict) -> TriggerHistoryRecord:
     out: TriggerHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> TriggerHistoryRecord:
         import capo_cloudwatch_logs.types.execution_status
 
         out["execution_status"] = (
-            capo_cloudwatch_logs.types.execution_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.execution_status._deserialize_aws_json_1_1(
                 data["executionStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> TriggerHistoryRecord:
         import capo_cloudwatch_logs.types.scheduled_query_destination_list
 
         out["destinations"] = (
-            capo_cloudwatch_logs.types.scheduled_query_destination_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_destination_list._deserialize_aws_json_1_1(
                 data["destinations"]
             )
         )

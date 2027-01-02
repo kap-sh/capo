@@ -18,7 +18,7 @@ class EfaInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EfaInfo:
+def _deserialize_ec2_query(el: Element) -> EfaInfo:
     out: EfaInfo = {}  # type: ignore[typeddict-item]
     child_maximum_efa_interfaces = el.find("maximumEfaInterfaces")
     if child_maximum_efa_interfaces is not None:

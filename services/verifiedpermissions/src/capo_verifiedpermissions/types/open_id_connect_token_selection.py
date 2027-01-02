@@ -28,7 +28,7 @@ OpenIdConnectTokenSelection: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectTokenSelection) -> dict:
+def _serialize_aws_json_1_0(value: OpenIdConnectTokenSelection) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OpenIdConnectTokenSelection: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: OpenIdConnectTokenSelection) -> dict:
         import capo_verifiedpermissions.types.open_id_connect_access_token_configuration
 
         return {
-            "accessTokenOnly": capo_verifiedpermissions.types.open_id_connect_access_token_configuration.serialize_aws_json_1_0(
+            "accessTokenOnly": capo_verifiedpermissions.types.open_id_connect_access_token_configuration._serialize_aws_json_1_0(
                 value["accessTokenOnly"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: OpenIdConnectTokenSelection) -> dict:
         import capo_verifiedpermissions.types.open_id_connect_identity_token_configuration
 
         return {
-            "identityTokenOnly": capo_verifiedpermissions.types.open_id_connect_identity_token_configuration.serialize_aws_json_1_0(
+            "identityTokenOnly": capo_verifiedpermissions.types.open_id_connect_identity_token_configuration._serialize_aws_json_1_0(
                 value["identityTokenOnly"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_aws_json_1_0(value: OpenIdConnectTokenSelection) -> dict:
         raise SerializationError("OpenIdConnectTokenSelection: no variant present")
 
 
-def redact_sensitive(value: OpenIdConnectTokenSelection) -> dict[str, Any]:
+def _redact_sensitive(value: OpenIdConnectTokenSelection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessTokenOnly" in value:
         import capo_verifiedpermissions.types.open_id_connect_access_token_configuration
 
         out["accessTokenOnly"] = (
-            capo_verifiedpermissions.types.open_id_connect_access_token_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_access_token_configuration._redact_sensitive(
                 value["accessTokenOnly"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: OpenIdConnectTokenSelection) -> dict[str, Any]:
         import capo_verifiedpermissions.types.open_id_connect_identity_token_configuration
 
         out["identityTokenOnly"] = (
-            capo_verifiedpermissions.types.open_id_connect_identity_token_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_identity_token_configuration._redact_sensitive(
                 value["identityTokenOnly"]
             )
         )

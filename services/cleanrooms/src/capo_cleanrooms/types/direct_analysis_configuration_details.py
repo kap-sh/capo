@@ -16,13 +16,13 @@ class DirectAnalysisConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DirectAnalysisConfigurationDetails:
+def _deserialize_json(data: dict) -> DirectAnalysisConfigurationDetails:
     out: DirectAnalysisConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("receiverAccountIds") is not None:
         import capo_cleanrooms.types.receiver_account_ids
 
         out["receiver_account_ids"] = (
-            capo_cleanrooms.types.receiver_account_ids.deserialize_json(
+            capo_cleanrooms.types.receiver_account_ids._deserialize_json(
                 data["receiverAccountIds"]
             )
         )

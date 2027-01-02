@@ -14,13 +14,13 @@ class InviteAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InviteAction) -> dict:
+def _serialize_json(value: InviteAction) -> dict:
     out: dict = {}
     out["Principal"] = value["principal"]
     return out
 
 
-def deserialize_json(data: dict) -> InviteAction:
+def _deserialize_json(data: dict) -> InviteAction:
     out: InviteAction = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:
         out["principal"] = data["Principal"]

@@ -14,7 +14,7 @@ class ArrayProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArrayProperties) -> dict:
+def _serialize_json(value: ArrayProperties) -> dict:
     out: dict = {}
     if "size" in value:
         out["size"] = value["size"]

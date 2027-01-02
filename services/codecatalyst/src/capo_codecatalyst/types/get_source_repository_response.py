@@ -29,7 +29,7 @@ class GetSourceRepositoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSourceRepositoryResponse:
+def _deserialize_json(data: dict) -> GetSourceRepositoryResponse:
     out: GetSourceRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:
         out["space_name"] = data["spaceName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetSourceRepositoryResponse:
     if data.get("lastUpdatedTime") is not None:
         import capo_codecatalyst.types.timestamp
 
-        out["last_updated_time"] = capo_codecatalyst.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_codecatalyst.types.timestamp._deserialize_json(
             data["lastUpdatedTime"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetSourceRepositoryResponse:
     if data.get("createdTime") is not None:
         import capo_codecatalyst.types.timestamp
 
-        out["created_time"] = capo_codecatalyst.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codecatalyst.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     else:

@@ -14,14 +14,14 @@ class DeleteAddressListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAddressListRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAddressListRequest) -> dict:
+def _serialize_cbor(value: DeleteAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     return out

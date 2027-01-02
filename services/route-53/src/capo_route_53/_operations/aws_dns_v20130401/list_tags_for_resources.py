@@ -47,27 +47,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheck":
-            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck.from_xml(
+            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheckSource":
-            raise capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource.from_xml(
+            raise capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case "ThrottlingException":
-            raise capo_route_53.errors.throttling_exception.ThrottlingException.from_xml(
+            raise capo_route_53.errors.throttling_exception.ThrottlingException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse:
-    out: capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse = capo_route_53.types.list_tags_for_resources_response.deserialize_xml(
+    out: capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse = capo_route_53.types.list_tags_for_resources_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -86,7 +86,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse:
-    out: capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse = capo_route_53.types.list_tags_for_resources_response.deserialize_xml(
+    out: capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse = capo_route_53.types.list_tags_for_resources_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     url = url.replace(
         "{ResourceType}",
         quote(
-            capo_route_53.types.tag_resource_type.to_xml_text(input_["resource_type"]),
+            capo_route_53.types.tag_resource_type._to_xml_text(input_["resource_type"]),
             safe="",
         ),
     )
@@ -148,7 +148,7 @@ def build_request(
 
     root = Element("ListTagsForResourcesRequest")
     if "resource_ids" in input_:
-        capo_route_53.types.tag_resource_id_list.serialize_xml(
+        capo_route_53.types.tag_resource_id_list._serialize_xml(
             input_["resource_ids"], root, "ResourceIds"
         )
     body: bytes | None = tostring(root)

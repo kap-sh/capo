@@ -17,6 +17,6 @@ class ListPluginsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPluginsRequest) -> dict:
+def _serialize_json(value: ListPluginsRequest) -> dict:
     out: dict = {}
     return out

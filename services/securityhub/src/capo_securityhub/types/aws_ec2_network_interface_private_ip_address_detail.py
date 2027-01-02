@@ -20,7 +20,7 @@ class AwsEc2NetworkInterfacePrivateIpAddressDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfacePrivateIpAddressDetail) -> dict:
+def _serialize_json(value: AwsEc2NetworkInterfacePrivateIpAddressDetail) -> dict:
     out: dict = {}
     if "private_ip_address" in value:
         out["PrivateIpAddress"] = value["private_ip_address"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsEc2NetworkInterfacePrivateIpAddressDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkInterfacePrivateIpAddressDetail:
+def _deserialize_json(data: dict) -> AwsEc2NetworkInterfacePrivateIpAddressDetail:
     out: AwsEc2NetworkInterfacePrivateIpAddressDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrivateIpAddress") is not None:
         out["private_ip_address"] = data["PrivateIpAddress"]

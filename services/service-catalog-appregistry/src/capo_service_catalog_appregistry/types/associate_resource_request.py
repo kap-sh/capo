@@ -25,12 +25,12 @@ class AssociateResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceRequest) -> dict:
+def _serialize_json(value: AssociateResourceRequest) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_service_catalog_appregistry.types.options
 
-        out["options"] = capo_service_catalog_appregistry.types.options.serialize_json(
+        out["options"] = capo_service_catalog_appregistry.types.options._serialize_json(
             value["options"]
         )
     return out

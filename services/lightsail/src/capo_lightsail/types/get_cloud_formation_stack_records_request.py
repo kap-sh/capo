@@ -14,7 +14,7 @@ class GetCloudFormationStackRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCloudFormationStackRecordsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCloudFormationStackRecordsRequest) -> dict:
     out: dict = {}
     if "page_token" in value:
         out["pageToken"] = value["page_token"]

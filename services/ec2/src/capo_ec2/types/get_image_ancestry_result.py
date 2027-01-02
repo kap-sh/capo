@@ -18,14 +18,14 @@ class GetImageAncestryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetImageAncestryResult:
+def _deserialize_ec2_query(el: Element) -> GetImageAncestryResult:
     out: GetImageAncestryResult = {}  # type: ignore[typeddict-item]
     child_image_ancestry_entries = el.find("imageAncestryEntrySet")
     if child_image_ancestry_entries is not None:
         import capo_ec2.types.image_ancestry_entry_list
 
         out["image_ancestry_entries"] = (
-            capo_ec2.types.image_ancestry_entry_list.deserialize_ec2_query(
+            capo_ec2.types.image_ancestry_entry_list._deserialize_ec2_query(
                 child_image_ancestry_entries
             )
         )

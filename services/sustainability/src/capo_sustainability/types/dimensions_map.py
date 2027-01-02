@@ -13,12 +13,12 @@ DimensionsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DimensionsMap:
+def _deserialize_json(data: dict) -> DimensionsMap:
     out: DimensionsMap = {}
     for key, value in data.items():
         import capo_sustainability.types.dimension
 
         if value is None:
             continue
-        out[capo_sustainability.types.dimension.deserialize_json(key)] = value
+        out[capo_sustainability.types.dimension._deserialize_json(key)] = value
     return out

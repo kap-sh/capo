@@ -19,7 +19,7 @@ class DisconnectEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectEndpointsRequest) -> dict:
+def _serialize_json(value: DisconnectEndpointsRequest) -> dict:
     out: dict = {}
     out["sourceEndpointArn"] = value["source_endpoint_arn"]
     return out

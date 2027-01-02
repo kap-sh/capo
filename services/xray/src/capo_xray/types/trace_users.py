@@ -9,12 +9,12 @@ TraceUsers: TypeAlias = list["capo_xray.types.trace_user.TraceUser"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TraceUsers:
+def _deserialize_json(data: list) -> TraceUsers:
     import capo_xray.types.trace_user
 
     out: TraceUsers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.trace_user.deserialize_json(item))
+        out.append(capo_xray.types.trace_user._deserialize_json(item))
     return out

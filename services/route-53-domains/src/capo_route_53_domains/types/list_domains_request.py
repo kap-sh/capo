@@ -27,13 +27,13 @@ class ListDomainsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDomainsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDomainsRequest) -> dict:
     out: dict = {}
     if "filter_conditions" in value:
         import capo_route_53_domains.types.filter_conditions
 
         out["FilterConditions"] = (
-            capo_route_53_domains.types.filter_conditions.serialize_aws_json_1_1(
+            capo_route_53_domains.types.filter_conditions._serialize_aws_json_1_1(
                 value["filter_conditions"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListDomainsRequest) -> dict:
         import capo_route_53_domains.types.sort_condition
 
         out["SortCondition"] = (
-            capo_route_53_domains.types.sort_condition.serialize_aws_json_1_1(
+            capo_route_53_domains.types.sort_condition._serialize_aws_json_1_1(
                 value["sort_condition"]
             )
         )
@@ -53,13 +53,13 @@ def serialize_aws_json_1_1(value: ListDomainsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDomainsRequest) -> dict:
+def _serialize_cbor(value: ListDomainsRequest) -> dict:
     out: dict = {}
     if "filter_conditions" in value:
         import capo_route_53_domains.types.filter_conditions
 
         out["FilterConditions"] = (
-            capo_route_53_domains.types.filter_conditions.serialize_cbor(
+            capo_route_53_domains.types.filter_conditions._serialize_cbor(
                 value["filter_conditions"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_cbor(value: ListDomainsRequest) -> dict:
         import capo_route_53_domains.types.sort_condition
 
         out["SortCondition"] = (
-            capo_route_53_domains.types.sort_condition.serialize_cbor(
+            capo_route_53_domains.types.sort_condition._serialize_cbor(
                 value["sort_condition"]
             )
         )

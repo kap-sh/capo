@@ -11,9 +11,9 @@ DurationUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurationUnit) -> str:
+def _serialize_json(value: DurationUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DurationUnit:
+def _deserialize_json(data: str) -> DurationUnit:
     return cast(DurationUnit, data)

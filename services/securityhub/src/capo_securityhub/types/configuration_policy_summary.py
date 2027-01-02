@@ -26,7 +26,7 @@ class ConfigurationPolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationPolicySummary:
+def _deserialize_json(data: dict) -> ConfigurationPolicySummary:
     out: ConfigurationPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ConfigurationPolicySummary:
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("ServiceEnabled") is not None:

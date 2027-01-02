@@ -13,22 +13,22 @@ class VideoBoundingBox(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoBoundingBox) -> dict:
+def _serialize_json(value: VideoBoundingBox) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.state
 
-    out["state"] = capo_bedrock_data_automation.types.state.serialize_json(
+    out["state"] = capo_bedrock_data_automation.types.state._serialize_json(
         value["state"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> VideoBoundingBox:
+def _deserialize_json(data: dict) -> VideoBoundingBox:
     out: VideoBoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_bedrock_data_automation.types.state
 
-        out["state"] = capo_bedrock_data_automation.types.state.deserialize_json(
+        out["state"] = capo_bedrock_data_automation.types.state._deserialize_json(
             data["state"]
         )
     else:

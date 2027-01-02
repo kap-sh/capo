@@ -11,9 +11,9 @@ DeliveryStreamType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryStreamType) -> str:
+def _serialize_aws_json_1_1(value: DeliveryStreamType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeliveryStreamType:
+def _deserialize_aws_json_1_1(data: str) -> DeliveryStreamType:
     return cast(DeliveryStreamType, data)

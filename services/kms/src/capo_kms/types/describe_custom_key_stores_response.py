@@ -22,13 +22,13 @@ class DescribeCustomKeyStoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCustomKeyStoresResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCustomKeyStoresResponse:
     out: DescribeCustomKeyStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomKeyStores") is not None:
         import capo_kms.types.custom_key_stores_list
 
         out["custom_key_stores"] = (
-            capo_kms.types.custom_key_stores_list.deserialize_aws_json_1_1(
+            capo_kms.types.custom_key_stores_list._deserialize_aws_json_1_1(
                 data["CustomKeyStores"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomKeyStoresResponse:
     return out
 
 
-def redact_sensitive(value: DescribeCustomKeyStoresResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeCustomKeyStoresResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_key_stores" in value:
         import capo_kms.types.custom_key_stores_list
 
         out["custom_key_stores"] = (
-            capo_kms.types.custom_key_stores_list.redact_sensitive(
+            capo_kms.types.custom_key_stores_list._redact_sensitive(
                 value["custom_key_stores"]
             )
         )

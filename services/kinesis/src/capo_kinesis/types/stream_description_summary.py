@@ -78,7 +78,7 @@ class StreamDescriptionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
     out: StreamDescriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.stream_status
 
         out["stream_status"] = (
-            capo_kinesis.types.stream_status.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_status._deserialize_aws_json_1_1(
                 data["StreamStatus"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.stream_mode_details
 
         out["stream_mode_details"] = (
-            capo_kinesis.types.stream_mode_details.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_mode_details._deserialize_aws_json_1_1(
                 data["StreamModeDetails"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.timestamp
 
         out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["StreamCreationTimestamp"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.enhanced_monitoring_list
 
         out["enhanced_monitoring"] = (
-            capo_kinesis.types.enhanced_monitoring_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.enhanced_monitoring_list._deserialize_aws_json_1_1(
                 data["EnhancedMonitoring"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.encryption_type
 
         out["encryption_type"] = (
-            capo_kinesis.types.encryption_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.warm_throughput_object
 
         out["warm_throughput"] = (
-            capo_kinesis.types.warm_throughput_object.deserialize_aws_json_1_1(
+            capo_kinesis.types.warm_throughput_object._deserialize_aws_json_1_1(
                 data["WarmThroughput"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_1(data: dict) -> StreamDescriptionSummary:
         import capo_kinesis.types.record_distribution_strategy
 
         out["record_distribution_strategy"] = (
-            capo_kinesis.types.record_distribution_strategy.deserialize_aws_json_1_1(
+            capo_kinesis.types.record_distribution_strategy._deserialize_aws_json_1_1(
                 data["RecordDistributionStrategy"]
             )
         )

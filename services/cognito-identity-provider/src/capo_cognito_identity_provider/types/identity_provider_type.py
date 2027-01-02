@@ -55,7 +55,7 @@ class IdentityProviderType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
     out: IdentityProviderType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.identity_provider_type_type
 
         out["provider_type"] = (
-            capo_cognito_identity_provider.types.identity_provider_type_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.identity_provider_type_type._deserialize_aws_json_1_1(
                 data["ProviderType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.provider_details_type
 
         out["provider_details"] = (
-            capo_cognito_identity_provider.types.provider_details_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.provider_details_type._deserialize_aws_json_1_1(
                 data["ProviderDetails"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.attribute_mapping_type
 
         out["attribute_mapping"] = (
-            capo_cognito_identity_provider.types.attribute_mapping_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_mapping_type._deserialize_aws_json_1_1(
                 data["AttributeMapping"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.idp_identifiers_list_type
 
         out["idp_identifiers"] = (
-            capo_cognito_identity_provider.types.idp_identifiers_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.idp_identifiers_list_type._deserialize_aws_json_1_1(
                 data["IdpIdentifiers"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.acr_mapping_type
 
         out["acr_mapping"] = (
-            capo_cognito_identity_provider.types.acr_mapping_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.acr_mapping_type._deserialize_aws_json_1_1(
                 data["AcrMapping"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityProviderType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )

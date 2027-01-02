@@ -25,7 +25,7 @@ class CreateRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRepositoryInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateRepositoryInput) -> dict:
     out: dict = {}
     out["provider"] = value["provider"]
     out["name"] = value["name"]
@@ -35,5 +35,5 @@ def serialize_aws_json_1_0(value: CreateRepositoryInput) -> dict:
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out

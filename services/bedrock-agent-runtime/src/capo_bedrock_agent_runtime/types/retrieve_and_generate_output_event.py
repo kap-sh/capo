@@ -13,7 +13,7 @@ class RetrieveAndGenerateOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveAndGenerateOutputEvent:
+def _deserialize_json(data: dict) -> RetrieveAndGenerateOutputEvent:
     out: RetrieveAndGenerateOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -22,10 +22,10 @@ def deserialize_json(data: dict) -> RetrieveAndGenerateOutputEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> RetrieveAndGenerateOutputEvent:
+def _deserialize_event_json(message: Message) -> RetrieveAndGenerateOutputEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: RetrieveAndGenerateOutputEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

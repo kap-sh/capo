@@ -27,7 +27,7 @@ class UpdateSnaplockConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSnaplockConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSnaplockConfiguration) -> dict:
     out: dict = {}
     if "audit_log_volume" in value:
         out["AuditLogVolume"] = value["audit_log_volume"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateSnaplockConfiguration) -> dict:
         import capo_fsx.types.autocommit_period
 
         out["AutocommitPeriod"] = (
-            capo_fsx.types.autocommit_period.serialize_aws_json_1_1(
+            capo_fsx.types.autocommit_period._serialize_aws_json_1_1(
                 value["autocommit_period"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateSnaplockConfiguration) -> dict:
         import capo_fsx.types.privileged_delete
 
         out["PrivilegedDelete"] = (
-            capo_fsx.types.privileged_delete.serialize_aws_json_1_1(
+            capo_fsx.types.privileged_delete._serialize_aws_json_1_1(
                 value["privileged_delete"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateSnaplockConfiguration) -> dict:
         import capo_fsx.types.snaplock_retention_period
 
         out["RetentionPeriod"] = (
-            capo_fsx.types.snaplock_retention_period.serialize_aws_json_1_1(
+            capo_fsx.types.snaplock_retention_period._serialize_aws_json_1_1(
                 value["retention_period"]
             )
         )

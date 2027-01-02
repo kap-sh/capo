@@ -9,9 +9,9 @@ CopyIntervalUnitValues: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyIntervalUnitValues) -> str:
+def _serialize_json(value: CopyIntervalUnitValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CopyIntervalUnitValues:
+def _deserialize_json(data: str) -> CopyIntervalUnitValues:
     return cast(CopyIntervalUnitValues, data)

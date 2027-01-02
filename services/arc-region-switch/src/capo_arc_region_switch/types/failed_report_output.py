@@ -18,13 +18,13 @@ class FailedReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FailedReportOutput:
+def _deserialize_aws_json_1_0(data: dict) -> FailedReportOutput:
     out: FailedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_arc_region_switch.types.failed_report_error_code
 
         out["error_code"] = (
-            capo_arc_region_switch.types.failed_report_error_code.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.failed_report_error_code._deserialize_aws_json_1_0(
                 data["errorCode"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> FailedReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FailedReportOutput:
+def _deserialize_cbor(data: dict) -> FailedReportOutput:
     out: FailedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_arc_region_switch.types.failed_report_error_code
 
         out["error_code"] = (
-            capo_arc_region_switch.types.failed_report_error_code.deserialize_cbor(
+            capo_arc_region_switch.types.failed_report_error_code._deserialize_cbor(
                 data["errorCode"]
             )
         )

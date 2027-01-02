@@ -17,7 +17,7 @@ class GetAttachmentDownloadLinkRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAttachmentDownloadLinkRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAttachmentDownloadLinkRequest) -> dict:
     out: dict = {}
     out["attachmentId"] = value["attachment_id"]
     if "dry_run" in value:

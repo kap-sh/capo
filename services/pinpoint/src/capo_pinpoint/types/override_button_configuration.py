@@ -17,12 +17,12 @@ class OverrideButtonConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideButtonConfiguration) -> dict:
+def _serialize_json(value: OverrideButtonConfiguration) -> dict:
     out: dict = {}
     if "button_action" in value:
         import capo_pinpoint.types.button_action
 
-        out["ButtonAction"] = capo_pinpoint.types.button_action.serialize_json(
+        out["ButtonAction"] = capo_pinpoint.types.button_action._serialize_json(
             value["button_action"]
         )
     if "link" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: OverrideButtonConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OverrideButtonConfiguration:
+def _deserialize_json(data: dict) -> OverrideButtonConfiguration:
     out: OverrideButtonConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ButtonAction") is not None:
         import capo_pinpoint.types.button_action
 
-        out["button_action"] = capo_pinpoint.types.button_action.deserialize_json(
+        out["button_action"] = capo_pinpoint.types.button_action._deserialize_json(
             data["ButtonAction"]
         )
     if data.get("Link") is not None:

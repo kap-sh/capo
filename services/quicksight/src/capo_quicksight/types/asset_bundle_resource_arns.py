@@ -9,9 +9,9 @@ AssetBundleResourceArns: TypeAlias = list["capo_quicksight.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleResourceArns) -> list:
+def _serialize_json(value: AssetBundleResourceArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AssetBundleResourceArns:
+def _deserialize_json(data: list) -> AssetBundleResourceArns:
     return [item for item in data if item is not None]

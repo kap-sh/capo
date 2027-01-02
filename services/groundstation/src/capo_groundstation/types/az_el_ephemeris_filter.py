@@ -14,7 +14,7 @@ class AzElEphemerisFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElEphemerisFilter) -> dict:
+def _serialize_json(value: AzElEphemerisFilter) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

@@ -14,13 +14,13 @@ class AmazonElasticsearchParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonElasticsearchParameters) -> dict:
+def _serialize_json(value: AmazonElasticsearchParameters) -> dict:
     out: dict = {}
     out["Domain"] = value["domain"]
     return out
 
 
-def deserialize_json(data: dict) -> AmazonElasticsearchParameters:
+def _deserialize_json(data: dict) -> AmazonElasticsearchParameters:
     out: AmazonElasticsearchParameters = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

@@ -11,13 +11,13 @@ AwsAccountIdOrAliasList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsAccountIdOrAliasList) -> list:
+def _serialize_aws_json_1_0(value: AwsAccountIdOrAliasList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> AwsAccountIdOrAliasList:
+def _deserialize_aws_json_1_0(data: list) -> AwsAccountIdOrAliasList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: AwsAccountIdOrAliasList) -> list[Any]:
+def _redact_sensitive(value: AwsAccountIdOrAliasList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

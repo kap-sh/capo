@@ -17,25 +17,25 @@ class ArgoCdRoleMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdRoleMapping) -> dict:
+def _serialize_json(value: ArgoCdRoleMapping) -> dict:
     out: dict = {}
     import capo_eks.types.argo_cd_role
 
-    out["role"] = capo_eks.types.argo_cd_role.serialize_json(value["role"])
+    out["role"] = capo_eks.types.argo_cd_role._serialize_json(value["role"])
     import capo_eks.types.sso_identity_list
 
-    out["identities"] = capo_eks.types.sso_identity_list.serialize_json(
+    out["identities"] = capo_eks.types.sso_identity_list._serialize_json(
         value["identities"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ArgoCdRoleMapping:
+def _deserialize_json(data: dict) -> ArgoCdRoleMapping:
     out: ArgoCdRoleMapping = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
         import capo_eks.types.argo_cd_role
 
-        out["role"] = capo_eks.types.argo_cd_role.deserialize_json(data["role"])
+        out["role"] = capo_eks.types.argo_cd_role._deserialize_json(data["role"])
     else:
         import typing
 
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ArgoCdRoleMapping:
     if data.get("identities") is not None:
         import capo_eks.types.sso_identity_list
 
-        out["identities"] = capo_eks.types.sso_identity_list.deserialize_json(
+        out["identities"] = capo_eks.types.sso_identity_list._deserialize_json(
             data["identities"]
         )
     else:

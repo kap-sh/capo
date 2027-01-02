@@ -20,7 +20,7 @@ class CreateResourceDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourceDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> CreateResourceDefinitionVersionResponse:
     out: CreateResourceDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

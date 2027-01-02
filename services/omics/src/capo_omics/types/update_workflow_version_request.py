@@ -30,7 +30,7 @@ class UpdateWorkflowVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkflowVersionRequest) -> dict:
+def _serialize_json(value: UpdateWorkflowVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

@@ -21,14 +21,14 @@ class StackDriftInformationSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackDriftInformationSummary:
+def _deserialize_query(el: Element) -> StackDriftInformationSummary:
     out: StackDriftInformationSummary = {}  # type: ignore[typeddict-item]
     child_stack_drift_status = el.find("StackDriftStatus")
     if child_stack_drift_status is not None:
         import capo_cloudformation.types.stack_drift_status
 
         out["stack_drift_status"] = (
-            capo_cloudformation.types.stack_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_status._deserialize_query(
                 child_stack_drift_status
             )
         )
@@ -37,7 +37,7 @@ def deserialize_query(el: Element) -> StackDriftInformationSummary:
         import capo_cloudformation.types.timestamp
 
         out["last_check_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_check_timestamp
             )
         )

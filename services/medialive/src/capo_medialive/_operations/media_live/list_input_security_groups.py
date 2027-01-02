@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadGatewayException":
-            raise capo_medialive.errors.bad_gateway_exception.BadGatewayException.from_json(
+            raise capo_medialive.errors.bad_gateway_exception.BadGatewayException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_medialive.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_medialive.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_medialive.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_medialive.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "GatewayTimeoutException":
-            raise capo_medialive.errors.gateway_timeout_exception.GatewayTimeoutException.from_json(
+            raise capo_medialive.errors.gateway_timeout_exception.GatewayTimeoutException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_medialive.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_medialive.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse:
-    out: capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse = capo_medialive.types.list_input_security_groups_response.deserialize_json(
+    out: capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse = capo_medialive.types.list_input_security_groups_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse:
-    out: capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse = capo_medialive.types.list_input_security_groups_response.deserialize_json(
+    out: capo_medialive.types.list_input_security_groups_response.ListInputSecurityGroupsResponse = capo_medialive.types.list_input_security_groups_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

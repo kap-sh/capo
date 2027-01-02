@@ -19,13 +19,13 @@ class ListPipelineExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsOutput:
     out: ListPipelineExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionSummaries") is not None:
         import capo_codepipeline.types.pipeline_execution_summary_list
 
         out["pipeline_execution_summaries"] = (
-            capo_codepipeline.types.pipeline_execution_summary_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_execution_summary_list._deserialize_aws_json_1_1(
                 data["pipelineExecutionSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPipelineExecutionsOutput:
+def _deserialize_cbor(data: dict) -> ListPipelineExecutionsOutput:
     out: ListPipelineExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionSummaries") is not None:
         import capo_codepipeline.types.pipeline_execution_summary_list
 
         out["pipeline_execution_summaries"] = (
-            capo_codepipeline.types.pipeline_execution_summary_list.deserialize_cbor(
+            capo_codepipeline.types.pipeline_execution_summary_list._deserialize_cbor(
                 data["pipelineExecutionSummaries"]
             )
         )

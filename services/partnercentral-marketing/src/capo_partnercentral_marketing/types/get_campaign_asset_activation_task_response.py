@@ -28,7 +28,7 @@ class GetCampaignAssetActivationTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
+def _deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
     out: GetCampaignAssetActivationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
         import capo_partnercentral_marketing.types.campaign_asset_activation_task_status
 
         out["task_status"] = (
-            capo_partnercentral_marketing.types.campaign_asset_activation_task_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_activation_task_status._deserialize_cbor(
                 data["TaskStatus"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
         import capo_partnercentral_marketing.types.timestamp
 
         out["started_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["StartedAt"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
         import capo_partnercentral_marketing.types.timestamp
 
         out["ended_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["EndedAt"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
         import capo_partnercentral_marketing.types.campaign_asset_activation_outcomes
 
         out["assets"] = (
-            capo_partnercentral_marketing.types.campaign_asset_activation_outcomes.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_activation_outcomes._deserialize_cbor(
                 data["Assets"]
             )
         )

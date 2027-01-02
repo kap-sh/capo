@@ -21,13 +21,13 @@ class RoutingTargetAsyncInferenceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceConfig) -> dict:
+def _serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceConfig) -> dict:
     out: dict = {}
     if "output_config" in value:
         import capo_sagemaker.types.routing_target_async_inference_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.routing_target_async_inference_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: RoutingTargetAsyncInferenceConfig) -> dict:
         import capo_sagemaker.types.routing_target_async_inference_client_config
 
         out["ClientConfig"] = (
-            capo_sagemaker.types.routing_target_async_inference_client_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_client_config._serialize_aws_json_1_1(
                 value["client_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceConfig:
     out: RoutingTargetAsyncInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("OutputConfig") is not None:
         import capo_sagemaker.types.routing_target_async_inference_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.routing_target_async_inference_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingTargetAsyncInferenceConfig:
         import capo_sagemaker.types.routing_target_async_inference_client_config
 
         out["client_config"] = (
-            capo_sagemaker.types.routing_target_async_inference_client_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.routing_target_async_inference_client_config._deserialize_aws_json_1_1(
                 data["ClientConfig"]
             )
         )

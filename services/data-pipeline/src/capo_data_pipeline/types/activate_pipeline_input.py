@@ -22,14 +22,14 @@ class ActivatePipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActivatePipelineInput) -> dict:
+def _serialize_aws_json_1_1(value: ActivatePipelineInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     if "parameter_values" in value:
         import capo_data_pipeline.types.parameter_value_list
 
         out["parameterValues"] = (
-            capo_data_pipeline.types.parameter_value_list.serialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_value_list._serialize_aws_json_1_1(
                 value["parameter_values"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ActivatePipelineInput) -> dict:
         import capo_data_pipeline.types.timestamp
 
         out["startTimestamp"] = (
-            capo_data_pipeline.types.timestamp.serialize_aws_json_1_1(
+            capo_data_pipeline.types.timestamp._serialize_aws_json_1_1(
                 value["start_timestamp"]
             )
         )

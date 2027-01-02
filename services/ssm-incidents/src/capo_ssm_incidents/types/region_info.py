@@ -23,7 +23,7 @@ class RegionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionInfo:
+def _deserialize_json(data: dict) -> RegionInfo:
     out: RegionInfo = {}  # type: ignore[typeddict-item]
     if data.get("sseKmsKeyId") is not None:
         out["sse_kms_key_id"] = data["sseKmsKeyId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RegionInfo:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["status_update_date_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["statusUpdateDateTime"]
             )
         )

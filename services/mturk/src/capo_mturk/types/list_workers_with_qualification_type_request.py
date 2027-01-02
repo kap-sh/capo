@@ -23,13 +23,13 @@ class ListWorkersWithQualificationTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWorkersWithQualificationTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListWorkersWithQualificationTypeRequest) -> dict:
     out: dict = {}
     out["QualificationTypeId"] = value["qualification_type_id"]
     if "status" in value:
         import capo_mturk.types.qualification_status
 
-        out["Status"] = capo_mturk.types.qualification_status.serialize_aws_json_1_1(
+        out["Status"] = capo_mturk.types.qualification_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "next_token" in value:

@@ -18,7 +18,7 @@ class GetConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetConfigResponse:
     out: GetConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigType") is not None:
         out["config_type"] = data["ConfigType"]

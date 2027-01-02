@@ -9,13 +9,13 @@ class IdentityCenterCrossRegionConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityCenterCrossRegionConfiguration) -> dict:
+def _serialize_cbor(value: IdentityCenterCrossRegionConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_cbor(data: dict) -> IdentityCenterCrossRegionConfiguration:
+def _deserialize_cbor(data: dict) -> IdentityCenterCrossRegionConfiguration:
     out: IdentityCenterCrossRegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

@@ -21,14 +21,14 @@ class CreateVpcEndpointServiceConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVpcEndpointServiceConfigurationResult:
+def _deserialize_ec2_query(el: Element) -> CreateVpcEndpointServiceConfigurationResult:
     out: CreateVpcEndpointServiceConfigurationResult = {}  # type: ignore[typeddict-item]
     child_service_configuration = el.find("serviceConfiguration")
     if child_service_configuration is not None:
         import capo_ec2.types.service_configuration
 
         out["service_configuration"] = (
-            capo_ec2.types.service_configuration.deserialize_ec2_query(
+            capo_ec2.types.service_configuration._deserialize_ec2_query(
                 child_service_configuration
             )
         )

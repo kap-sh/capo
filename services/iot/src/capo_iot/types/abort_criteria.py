@@ -27,16 +27,16 @@ class AbortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortCriteria) -> dict:
+def _serialize_json(value: AbortCriteria) -> dict:
     out: dict = {}
     import capo_iot.types.job_execution_failure_type
 
-    out["failureType"] = capo_iot.types.job_execution_failure_type.serialize_json(
+    out["failureType"] = capo_iot.types.job_execution_failure_type._serialize_json(
         value["failure_type"]
     )
     import capo_iot.types.abort_action
 
-    out["action"] = capo_iot.types.abort_action.serialize_json(value["action"])
+    out["action"] = capo_iot.types.abort_action._serialize_json(value["action"])
     out["thresholdPercentage"] = (
         "NaN"
         if value["threshold_percentage"] != value["threshold_percentage"]
@@ -50,13 +50,13 @@ def serialize_json(value: AbortCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbortCriteria:
+def _deserialize_json(data: dict) -> AbortCriteria:
     out: AbortCriteria = {}  # type: ignore[typeddict-item]
     if data.get("failureType") is not None:
         import capo_iot.types.job_execution_failure_type
 
         out["failure_type"] = (
-            capo_iot.types.job_execution_failure_type.deserialize_json(
+            capo_iot.types.job_execution_failure_type._deserialize_json(
                 data["failureType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AbortCriteria:
     if data.get("action") is not None:
         import capo_iot.types.abort_action
 
-        out["action"] = capo_iot.types.abort_action.deserialize_json(data["action"])
+        out["action"] = capo_iot.types.abort_action._deserialize_json(data["action"])
     else:
         import typing
 

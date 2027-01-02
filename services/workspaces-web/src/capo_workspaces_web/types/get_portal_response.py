@@ -14,23 +14,23 @@ class GetPortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPortalResponse:
+def _deserialize_json(data: dict) -> GetPortalResponse:
     out: GetPortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("portal") is not None:
         import capo_workspaces_web.types.portal
 
-        out["portal"] = capo_workspaces_web.types.portal.deserialize_json(
+        out["portal"] = capo_workspaces_web.types.portal._deserialize_json(
             data["portal"]
         )
     return out
 
 
-def redact_sensitive(value: GetPortalResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPortalResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal" in value:
         import capo_workspaces_web.types.portal
 
-        out["portal"] = capo_workspaces_web.types.portal.redact_sensitive(
+        out["portal"] = capo_workspaces_web.types.portal._redact_sensitive(
             value["portal"]
         )
     return out

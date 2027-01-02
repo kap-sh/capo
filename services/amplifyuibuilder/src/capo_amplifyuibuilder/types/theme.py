@@ -37,7 +37,7 @@ class Theme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Theme:
+def _deserialize_json(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Theme:
     if data.get("values") is not None:
         import capo_amplifyuibuilder.types.theme_values_list
 
-        out["values"] = capo_amplifyuibuilder.types.theme_values_list.deserialize_json(
+        out["values"] = capo_amplifyuibuilder.types.theme_values_list._deserialize_json(
             data["values"]
         )
     else:
@@ -83,12 +83,12 @@ def deserialize_json(data: dict) -> Theme:
         import capo_amplifyuibuilder.types.theme_values_list
 
         out["overrides"] = (
-            capo_amplifyuibuilder.types.theme_values_list.deserialize_json(
+            capo_amplifyuibuilder.types.theme_values_list._deserialize_json(
                 data["overrides"]
             )
         )
     if data.get("tags") is not None:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._deserialize_json(data["tags"])
     return out

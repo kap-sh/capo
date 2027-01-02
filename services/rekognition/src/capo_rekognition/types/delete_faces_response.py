@@ -19,13 +19,13 @@ class DeleteFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFacesResponse:
     out: DeleteFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletedFaces") is not None:
         import capo_rekognition.types.face_id_list
 
         out["deleted_faces"] = (
-            capo_rekognition.types.face_id_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_id_list._deserialize_aws_json_1_1(
                 data["DeletedFaces"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteFacesResponse:
         import capo_rekognition.types.unsuccessful_face_deletions_list
 
         out["unsuccessful_face_deletions"] = (
-            capo_rekognition.types.unsuccessful_face_deletions_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.unsuccessful_face_deletions_list._deserialize_aws_json_1_1(
                 data["UnsuccessfulFaceDeletions"]
             )
         )

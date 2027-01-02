@@ -23,13 +23,13 @@ class SettingsDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SettingsDetail:
+def _deserialize_aws_json_1_0(data: dict) -> SettingsDetail:
     out: SettingsDetail = {}  # type: ignore[typeddict-item]
     if data.get("SessionContextMapping") is not None:
         import capo_coda.types.session_context_mapping
 
         out["session_context_mapping"] = (
-            capo_coda.types.session_context_mapping.deserialize_aws_json_1_0(
+            capo_coda.types.session_context_mapping._deserialize_aws_json_1_0(
                 data["SessionContextMapping"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> SettingsDetail:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> SettingsDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:

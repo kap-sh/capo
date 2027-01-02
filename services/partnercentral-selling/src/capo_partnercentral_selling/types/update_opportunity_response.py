@@ -17,7 +17,7 @@ class UpdateOpportunityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateOpportunityResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateOpportunityResponse:
     out: UpdateOpportunityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateOpportunityResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )

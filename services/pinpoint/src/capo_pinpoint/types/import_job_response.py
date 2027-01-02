@@ -42,7 +42,7 @@ class ImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportJobResponse:
+def _deserialize_json(data: dict) -> ImportJobResponse:
     out: ImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ImportJobResponse:
     if data.get("Definition") is not None:
         import capo_pinpoint.types.import_job_resource
 
-        out["definition"] = capo_pinpoint.types.import_job_resource.deserialize_json(
+        out["definition"] = capo_pinpoint.types.import_job_resource._deserialize_json(
             data["Definition"]
         )
     if data.get("FailedPieces") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ImportJobResponse:
     if data.get("Failures") is not None:
         import capo_pinpoint.types.list_of__string
 
-        out["failures"] = capo_pinpoint.types.list_of__string.deserialize_json(
+        out["failures"] = capo_pinpoint.types.list_of__string._deserialize_json(
             data["Failures"]
         )
     if data.get("Id") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ImportJobResponse:
     if data.get("JobStatus") is not None:
         import capo_pinpoint.types.job_status
 
-        out["job_status"] = capo_pinpoint.types.job_status.deserialize_json(
+        out["job_status"] = capo_pinpoint.types.job_status._deserialize_json(
             data["JobStatus"]
         )
     if data.get("TotalFailures") is not None:

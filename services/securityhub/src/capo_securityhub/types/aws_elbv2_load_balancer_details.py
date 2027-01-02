@@ -48,13 +48,13 @@ class AwsElbv2LoadBalancerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbv2LoadBalancerDetails) -> dict:
+def _serialize_json(value: AwsElbv2LoadBalancerDetails) -> dict:
     out: dict = {}
     if "availability_zones" in value:
         import capo_securityhub.types.availability_zones
 
         out["AvailabilityZones"] = (
-            capo_securityhub.types.availability_zones.serialize_json(
+            capo_securityhub.types.availability_zones._serialize_json(
                 value["availability_zones"]
             )
         )
@@ -71,13 +71,13 @@ def serialize_json(value: AwsElbv2LoadBalancerDetails) -> dict:
     if "security_groups" in value:
         import capo_securityhub.types.security_groups
 
-        out["SecurityGroups"] = capo_securityhub.types.security_groups.serialize_json(
+        out["SecurityGroups"] = capo_securityhub.types.security_groups._serialize_json(
             value["security_groups"]
         )
     if "state" in value:
         import capo_securityhub.types.load_balancer_state
 
-        out["State"] = capo_securityhub.types.load_balancer_state.serialize_json(
+        out["State"] = capo_securityhub.types.load_balancer_state._serialize_json(
             value["state"]
         )
     if "type" in value:
@@ -88,20 +88,20 @@ def serialize_json(value: AwsElbv2LoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elbv2_load_balancer_attributes
 
         out["LoadBalancerAttributes"] = (
-            capo_securityhub.types.aws_elbv2_load_balancer_attributes.serialize_json(
+            capo_securityhub.types.aws_elbv2_load_balancer_attributes._serialize_json(
                 value["load_balancer_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbv2LoadBalancerDetails:
+def _deserialize_json(data: dict) -> AwsElbv2LoadBalancerDetails:
     out: AwsElbv2LoadBalancerDetails = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZones") is not None:
         import capo_securityhub.types.availability_zones
 
         out["availability_zones"] = (
-            capo_securityhub.types.availability_zones.deserialize_json(
+            capo_securityhub.types.availability_zones._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -119,14 +119,14 @@ def deserialize_json(data: dict) -> AwsElbv2LoadBalancerDetails:
         import capo_securityhub.types.security_groups
 
         out["security_groups"] = (
-            capo_securityhub.types.security_groups.deserialize_json(
+            capo_securityhub.types.security_groups._deserialize_json(
                 data["SecurityGroups"]
             )
         )
     if data.get("State") is not None:
         import capo_securityhub.types.load_balancer_state
 
-        out["state"] = capo_securityhub.types.load_balancer_state.deserialize_json(
+        out["state"] = capo_securityhub.types.load_balancer_state._deserialize_json(
             data["State"]
         )
     if data.get("Type") is not None:
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AwsElbv2LoadBalancerDetails:
         import capo_securityhub.types.aws_elbv2_load_balancer_attributes
 
         out["load_balancer_attributes"] = (
-            capo_securityhub.types.aws_elbv2_load_balancer_attributes.deserialize_json(
+            capo_securityhub.types.aws_elbv2_load_balancer_attributes._deserialize_json(
                 data["LoadBalancerAttributes"]
             )
         )

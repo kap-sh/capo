@@ -22,7 +22,7 @@ class DescribeTrainingPlanExtensionHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrainingPlanExtensionHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTrainingPlanExtensionHistoryRequest) -> dict:
     out: dict = {}
     if "training_plan_arn" in value:
         out["TrainingPlanArn"] = value["training_plan_arn"]

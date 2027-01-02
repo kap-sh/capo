@@ -24,7 +24,7 @@ class FilterByAssetModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterByAssetModel) -> dict:
+def _serialize_json(value: FilterByAssetModel) -> dict:
     out: dict = {}
     if "asset_model_id" in value:
         out["assetModelId"] = value["asset_model_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: FilterByAssetModel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FilterByAssetModel:
+def _deserialize_json(data: dict) -> FilterByAssetModel:
     out: FilterByAssetModel = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]

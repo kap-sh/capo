@@ -24,12 +24,12 @@ class ExportAssetsToS3RequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportAssetsToS3RequestDetails) -> dict:
+def _serialize_json(value: ExportAssetsToS3RequestDetails) -> dict:
     out: dict = {}
     import capo_dataexchange.types.list_of_asset_destination_entry
 
     out["AssetDestinations"] = (
-        capo_dataexchange.types.list_of_asset_destination_entry.serialize_json(
+        capo_dataexchange.types.list_of_asset_destination_entry._serialize_json(
             value["asset_destinations"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: ExportAssetsToS3RequestDetails) -> dict:
         import capo_dataexchange.types.export_server_side_encryption
 
         out["Encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.serialize_json(
+            capo_dataexchange.types.export_server_side_encryption._serialize_json(
                 value["encryption"]
             )
         )

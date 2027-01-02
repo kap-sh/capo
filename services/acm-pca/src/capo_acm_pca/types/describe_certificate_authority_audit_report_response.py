@@ -25,7 +25,7 @@ class DescribeCertificateAuthorityAuditReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeCertificateAuthorityAuditReportResponse:
     out: DescribeCertificateAuthorityAuditReportResponse = {}  # type: ignore[typeddict-item]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(
         import capo_acm_pca.types.audit_report_status
 
         out["audit_report_status"] = (
-            capo_acm_pca.types.audit_report_status.deserialize_aws_json_1_1(
+            capo_acm_pca.types.audit_report_status._deserialize_aws_json_1_1(
                 data["AuditReportStatus"]
             )
         )
@@ -44,20 +44,20 @@ def deserialize_aws_json_1_1(
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCertificateAuthorityAuditReportResponse:
+def _deserialize_cbor(data: dict) -> DescribeCertificateAuthorityAuditReportResponse:
     out: DescribeCertificateAuthorityAuditReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuditReportStatus") is not None:
         import capo_acm_pca.types.audit_report_status
 
         out["audit_report_status"] = (
-            capo_acm_pca.types.audit_report_status.deserialize_cbor(
+            capo_acm_pca.types.audit_report_status._deserialize_cbor(
                 data["AuditReportStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> DescribeCertificateAuthorityAuditReportRespo
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["CreatedAt"]
         )
     return out

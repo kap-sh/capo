@@ -16,12 +16,12 @@ class UpdateRouterOutputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRouterOutputResponse:
+def _deserialize_json(data: dict) -> UpdateRouterOutputResponse:
     out: UpdateRouterOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("routerOutput") is not None:
         import capo_mediaconnect.types.router_output
 
-        out["router_output"] = capo_mediaconnect.types.router_output.deserialize_json(
+        out["router_output"] = capo_mediaconnect.types.router_output._deserialize_json(
             data["routerOutput"]
         )
     else:

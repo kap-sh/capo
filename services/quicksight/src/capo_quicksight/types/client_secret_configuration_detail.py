@@ -21,7 +21,7 @@ ClientSecretConfigurationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSecretConfigurationDetail) -> dict:
+def _serialize_json(value: ClientSecretConfigurationDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClientSecretConfigurationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ClientSecretConfigurationDetail) -> dict:
         import capo_quicksight.types.idp_client_secret_input
 
         return {
-            "Idp": capo_quicksight.types.idp_client_secret_input.serialize_json(
+            "Idp": capo_quicksight.types.idp_client_secret_input._serialize_json(
                 value["Idp"]
             )
         }

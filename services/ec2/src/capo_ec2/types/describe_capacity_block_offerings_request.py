@@ -49,7 +49,7 @@ class DescribeCapacityBlockOfferingsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeCapacityBlockOfferingsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -64,13 +64,13 @@ def serialize_ec2_query(
     if "start_date_range" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["start_date_range"], pairs, f"{key_prefix}StartDateRange"
         )
     if "end_date_range" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["end_date_range"], pairs, f"{key_prefix}EndDateRange"
         )
     if "capacity_duration_hours" in value:
@@ -98,7 +98,7 @@ def serialize_ec2_query(
     if "instance_type_preferences" in value:
         import capo_ec2.types.capacity_block_instance_type_preference_set
 
-        capo_ec2.types.capacity_block_instance_type_preference_set.serialize_ec2_query(
+        capo_ec2.types.capacity_block_instance_type_preference_set._serialize_ec2_query(
             value["instance_type_preferences"],
             pairs,
             f"{key_prefix}InstanceTypePreference",

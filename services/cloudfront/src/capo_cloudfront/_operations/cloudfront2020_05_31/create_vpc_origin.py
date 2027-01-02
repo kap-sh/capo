@@ -52,31 +52,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_vpc_origin_result.CreateVpcOriginResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin"] = capo_cloudfront.types.vpc_origin.deserialize_xml(
+        out["vpc_origin"] = capo_cloudfront.types.vpc_origin._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -105,7 +105,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_vpc_origin_result.CreateVpcOriginResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["vpc_origin"] = capo_cloudfront.types.vpc_origin.deserialize_xml(
+        out["vpc_origin"] = capo_cloudfront.types.vpc_origin._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -163,11 +163,11 @@ def build_request(
 
     root = Element("CreateVpcOriginRequest")
     if "vpc_origin_endpoint_config" in input_:
-        capo_cloudfront.types.vpc_origin_endpoint_config.serialize_xml(
+        capo_cloudfront.types.vpc_origin_endpoint_config._serialize_xml(
             input_["vpc_origin_endpoint_config"], root, "VpcOriginEndpointConfig"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

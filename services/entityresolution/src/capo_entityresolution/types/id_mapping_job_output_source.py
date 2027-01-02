@@ -20,7 +20,7 @@ class IdMappingJobOutputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingJobOutputSource) -> dict:
+def _serialize_json(value: IdMappingJobOutputSource) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["outputS3Path"] = value["output_s3_path"]
@@ -29,7 +29,7 @@ def serialize_json(value: IdMappingJobOutputSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingJobOutputSource:
+def _deserialize_json(data: dict) -> IdMappingJobOutputSource:
     out: IdMappingJobOutputSource = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

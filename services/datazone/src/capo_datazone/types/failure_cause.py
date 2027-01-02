@@ -9,14 +9,14 @@ class FailureCause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureCause) -> dict:
+def _serialize_json(value: FailureCause) -> dict:
     out: dict = {}
     if "message" in value:
         out["message"] = value["message"]
     return out
 
 
-def deserialize_json(data: dict) -> FailureCause:
+def _deserialize_json(data: dict) -> FailureCause:
     out: FailureCause = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

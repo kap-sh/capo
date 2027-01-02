@@ -19,7 +19,7 @@ class ListApprovalTeamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApprovalTeamsResponse:
+def _deserialize_json(data: dict) -> ListApprovalTeamsResponse:
     out: ListApprovalTeamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListApprovalTeamsResponse:
         import capo_mpa.types.list_approval_teams_response_approval_teams
 
         out["approval_teams"] = (
-            capo_mpa.types.list_approval_teams_response_approval_teams.deserialize_json(
+            capo_mpa.types.list_approval_teams_response_approval_teams._deserialize_json(
                 data["ApprovalTeams"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListApprovalTeamsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListApprovalTeamsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "approval_teams" in value:
         import capo_mpa.types.list_approval_teams_response_approval_teams
 
         out["approval_teams"] = (
-            capo_mpa.types.list_approval_teams_response_approval_teams.redact_sensitive(
+            capo_mpa.types.list_approval_teams_response_approval_teams._redact_sensitive(
                 value["approval_teams"]
             )
         )

@@ -34,7 +34,7 @@ class GetExecutionFlowSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExecutionFlowSnapshotResponse:
+def _deserialize_json(data: dict) -> GetExecutionFlowSnapshotResponse:
     out: GetExecutionFlowSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowIdentifier") is not None:
         out["flow_identifier"] = data["flowIdentifier"]

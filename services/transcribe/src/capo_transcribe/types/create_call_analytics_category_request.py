@@ -23,44 +23,44 @@ class CreateCallAnalyticsCategoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCallAnalyticsCategoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     import capo_transcribe.types.rule_list
 
-    out["Rules"] = capo_transcribe.types.rule_list.serialize_aws_json_1_1(
+    out["Rules"] = capo_transcribe.types.rule_list._serialize_aws_json_1_1(
         value["rules"]
     )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "input_type" in value:
         import capo_transcribe.types.input_type
 
-        out["InputType"] = capo_transcribe.types.input_type.serialize_aws_json_1_1(
+        out["InputType"] = capo_transcribe.types.input_type._serialize_aws_json_1_1(
             value["input_type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCallAnalyticsCategoryRequest) -> dict:
+def _serialize_cbor(value: CreateCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     import capo_transcribe.types.rule_list
 
-    out["Rules"] = capo_transcribe.types.rule_list.serialize_cbor(value["rules"])
+    out["Rules"] = capo_transcribe.types.rule_list._serialize_cbor(value["rules"])
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     if "input_type" in value:
         import capo_transcribe.types.input_type
 
-        out["InputType"] = capo_transcribe.types.input_type.serialize_cbor(
+        out["InputType"] = capo_transcribe.types.input_type._serialize_cbor(
             value["input_type"]
         )
     return out

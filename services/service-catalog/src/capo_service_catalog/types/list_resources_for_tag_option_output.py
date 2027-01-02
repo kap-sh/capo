@@ -19,13 +19,13 @@ class ListResourcesForTagOptionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesForTagOptionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourcesForTagOptionOutput:
     out: ListResourcesForTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceDetails") is not None:
         import capo_service_catalog.types.resource_details
 
         out["resource_details"] = (
-            capo_service_catalog.types.resource_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_details._deserialize_aws_json_1_1(
                 data["ResourceDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourcesForTagOptionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResourcesForTagOptionOutput:
+def _deserialize_cbor(data: dict) -> ListResourcesForTagOptionOutput:
     out: ListResourcesForTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceDetails") is not None:
         import capo_service_catalog.types.resource_details
 
         out["resource_details"] = (
-            capo_service_catalog.types.resource_details.deserialize_cbor(
+            capo_service_catalog.types.resource_details._deserialize_cbor(
                 data["ResourceDetails"]
             )
         )

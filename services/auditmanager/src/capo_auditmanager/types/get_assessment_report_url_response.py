@@ -13,12 +13,12 @@ class GetAssessmentReportUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssessmentReportUrlResponse:
+def _deserialize_json(data: dict) -> GetAssessmentReportUrlResponse:
     out: GetAssessmentReportUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("preSignedUrl") is not None:
         import capo_auditmanager.types.url
 
-        out["pre_signed_url"] = capo_auditmanager.types.url.deserialize_json(
+        out["pre_signed_url"] = capo_auditmanager.types.url._deserialize_json(
             data["preSignedUrl"]
         )
     return out

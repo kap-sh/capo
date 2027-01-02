@@ -19,38 +19,40 @@ class ScteHls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScteHls) -> dict:
+def _serialize_json(value: ScteHls) -> dict:
     out: dict = {}
     if "ad_marker_hls" in value:
         import capo_mediapackagev2.types.ad_marker_hls
 
-        out["AdMarkerHls"] = capo_mediapackagev2.types.ad_marker_hls.serialize_json(
+        out["AdMarkerHls"] = capo_mediapackagev2.types.ad_marker_hls._serialize_json(
             value["ad_marker_hls"]
         )
     if "scte_in_manifests" in value:
         import capo_mediapackagev2.types.scte_in_manifests
 
         out["ScteInManifests"] = (
-            capo_mediapackagev2.types.scte_in_manifests.serialize_json(
+            capo_mediapackagev2.types.scte_in_manifests._serialize_json(
                 value["scte_in_manifests"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScteHls:
+def _deserialize_json(data: dict) -> ScteHls:
     out: ScteHls = {}  # type: ignore[typeddict-item]
     if data.get("AdMarkerHls") is not None:
         import capo_mediapackagev2.types.ad_marker_hls
 
-        out["ad_marker_hls"] = capo_mediapackagev2.types.ad_marker_hls.deserialize_json(
-            data["AdMarkerHls"]
+        out["ad_marker_hls"] = (
+            capo_mediapackagev2.types.ad_marker_hls._deserialize_json(
+                data["AdMarkerHls"]
+            )
         )
     if data.get("ScteInManifests") is not None:
         import capo_mediapackagev2.types.scte_in_manifests
 
         out["scte_in_manifests"] = (
-            capo_mediapackagev2.types.scte_in_manifests.deserialize_json(
+            capo_mediapackagev2.types.scte_in_manifests._deserialize_json(
                 data["ScteInManifests"]
             )
         )

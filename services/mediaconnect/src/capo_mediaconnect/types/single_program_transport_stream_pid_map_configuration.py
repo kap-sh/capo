@@ -42,17 +42,17 @@ class SingleProgramTransportStreamPidMapConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleProgramTransportStreamPidMapConfiguration) -> dict:
+def _serialize_json(value: SingleProgramTransportStreamPidMapConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.pid_map_rules
 
-    out["rules"] = capo_mediaconnect.types.pid_map_rules.serialize_json(value["rules"])
+    out["rules"] = capo_mediaconnect.types.pid_map_rules._serialize_json(value["rules"])
     out["defaultAction"] = value["default_action"]
     if "transport_stream_id" in value:
         import capo_mediaconnect.types.transport_stream_id_configuration
 
         out["transportStreamId"] = (
-            capo_mediaconnect.types.transport_stream_id_configuration.serialize_json(
+            capo_mediaconnect.types.transport_stream_id_configuration._serialize_json(
                 value["transport_stream_id"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: SingleProgramTransportStreamPidMapConfiguration) -> di
         import capo_mediaconnect.types.program_number_configuration
 
         out["programNumber"] = (
-            capo_mediaconnect.types.program_number_configuration.serialize_json(
+            capo_mediaconnect.types.program_number_configuration._serialize_json(
                 value["program_number"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: SingleProgramTransportStreamPidMapConfiguration) -> di
         import capo_mediaconnect.types.program_map_table_pid_configuration
 
         out["programMapTablePid"] = (
-            capo_mediaconnect.types.program_map_table_pid_configuration.serialize_json(
+            capo_mediaconnect.types.program_map_table_pid_configuration._serialize_json(
                 value["program_map_table_pid"]
             )
         )
@@ -76,25 +76,27 @@ def serialize_json(value: SingleProgramTransportStreamPidMapConfiguration) -> di
         import capo_mediaconnect.types.program_clock_reference_pid_configuration
 
         out["programClockReferencePid"] = (
-            capo_mediaconnect.types.program_clock_reference_pid_configuration.serialize_json(
+            capo_mediaconnect.types.program_clock_reference_pid_configuration._serialize_json(
                 value["program_clock_reference_pid"]
             )
         )
     if "auto" in value:
         import capo_mediaconnect.types.auto_pid_map_configuration
 
-        out["auto"] = capo_mediaconnect.types.auto_pid_map_configuration.serialize_json(
-            value["auto"]
+        out["auto"] = (
+            capo_mediaconnect.types.auto_pid_map_configuration._serialize_json(
+                value["auto"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfiguration:
+def _deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfiguration:
     out: SingleProgramTransportStreamPidMapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_mediaconnect.types.pid_map_rules
 
-        out["rules"] = capo_mediaconnect.types.pid_map_rules.deserialize_json(
+        out["rules"] = capo_mediaconnect.types.pid_map_rules._deserialize_json(
             data["rules"]
         )
     else:
@@ -107,7 +109,7 @@ def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfigurat
         import capo_mediaconnect.types.transport_stream_id_configuration
 
         out["transport_stream_id"] = (
-            capo_mediaconnect.types.transport_stream_id_configuration.deserialize_json(
+            capo_mediaconnect.types.transport_stream_id_configuration._deserialize_json(
                 data["transportStreamId"]
             )
         )
@@ -115,7 +117,7 @@ def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfigurat
         import capo_mediaconnect.types.program_number_configuration
 
         out["program_number"] = (
-            capo_mediaconnect.types.program_number_configuration.deserialize_json(
+            capo_mediaconnect.types.program_number_configuration._deserialize_json(
                 data["programNumber"]
             )
         )
@@ -123,7 +125,7 @@ def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfigurat
         import capo_mediaconnect.types.program_map_table_pid_configuration
 
         out["program_map_table_pid"] = (
-            capo_mediaconnect.types.program_map_table_pid_configuration.deserialize_json(
+            capo_mediaconnect.types.program_map_table_pid_configuration._deserialize_json(
                 data["programMapTablePid"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfigurat
         import capo_mediaconnect.types.program_clock_reference_pid_configuration
 
         out["program_clock_reference_pid"] = (
-            capo_mediaconnect.types.program_clock_reference_pid_configuration.deserialize_json(
+            capo_mediaconnect.types.program_clock_reference_pid_configuration._deserialize_json(
                 data["programClockReferencePid"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> SingleProgramTransportStreamPidMapConfigurat
         import capo_mediaconnect.types.auto_pid_map_configuration
 
         out["auto"] = (
-            capo_mediaconnect.types.auto_pid_map_configuration.deserialize_json(
+            capo_mediaconnect.types.auto_pid_map_configuration._deserialize_json(
                 data["auto"]
             )
         )

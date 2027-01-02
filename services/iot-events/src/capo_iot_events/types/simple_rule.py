@@ -20,13 +20,13 @@ class SimpleRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleRule) -> dict:
+def _serialize_json(value: SimpleRule) -> dict:
     out: dict = {}
     out["inputProperty"] = value["input_property"]
     import capo_iot_events.types.comparison_operator
 
     out["comparisonOperator"] = (
-        capo_iot_events.types.comparison_operator.serialize_json(
+        capo_iot_events.types.comparison_operator._serialize_json(
             value["comparison_operator"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: SimpleRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SimpleRule:
+def _deserialize_json(data: dict) -> SimpleRule:
     out: SimpleRule = {}  # type: ignore[typeddict-item]
     if data.get("inputProperty") is not None:
         out["input_property"] = data["inputProperty"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SimpleRule:
         import capo_iot_events.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_iot_events.types.comparison_operator.deserialize_json(
+            capo_iot_events.types.comparison_operator._deserialize_json(
                 data["comparisonOperator"]
             )
         )

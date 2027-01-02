@@ -21,13 +21,13 @@ class AwsMskClusterClusterInfoEncryptionInfoDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsMskClusterClusterInfoEncryptionInfoDetails) -> dict:
+def _serialize_json(value: AwsMskClusterClusterInfoEncryptionInfoDetails) -> dict:
     out: dict = {}
     if "encryption_in_transit" in value:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details
 
         out["EncryptionInTransit"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details._serialize_json(
                 value["encryption_in_transit"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AwsMskClusterClusterInfoEncryptionInfoDetails) -> dict
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details
 
         out["EncryptionAtRest"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details._serialize_json(
                 value["encryption_at_rest"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsMskClusterClusterInfoEncryptionInfoDetails:
+def _deserialize_json(data: dict) -> AwsMskClusterClusterInfoEncryptionInfoDetails:
     out: AwsMskClusterClusterInfoEncryptionInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionInTransit") is not None:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details
 
         out["encryption_in_transit"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_in_transit_details._deserialize_json(
                 data["EncryptionInTransit"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AwsMskClusterClusterInfoEncryptionInfoDetail
         import capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details
 
         out["encryption_at_rest"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_encryption_info_encryption_at_rest_details._deserialize_json(
                 data["EncryptionAtRest"]
             )
         )

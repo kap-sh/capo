@@ -11,16 +11,16 @@ PaymentLineItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentLineItems) -> list:
+def _serialize_json(value: PaymentLineItems) -> list:
     import capo_bedrock_agentcore.types.payment_line_item
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agentcore.types.payment_line_item.serialize_json(item))
+        out.append(capo_bedrock_agentcore.types.payment_line_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PaymentLineItems:
+def _deserialize_json(data: list) -> PaymentLineItems:
     import capo_bedrock_agentcore.types.payment_line_item
 
     out: PaymentLineItems = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> PaymentLineItems:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.payment_line_item.deserialize_json(item)
+            capo_bedrock_agentcore.types.payment_line_item._deserialize_json(item)
         )
     return out

@@ -20,7 +20,7 @@ class PutDestinationPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDestinationPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDestinationPolicyRequest) -> dict:
     out: dict = {}
     out["destinationName"] = value["destination_name"]
     out["accessPolicy"] = value["access_policy"]

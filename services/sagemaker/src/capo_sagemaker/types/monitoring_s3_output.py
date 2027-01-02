@@ -24,7 +24,7 @@ class MonitoringS3Output(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringS3Output) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringS3Output) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: MonitoringS3Output) -> dict:
         import capo_sagemaker.types.processing_s3_upload_mode
 
         out["S3UploadMode"] = (
-            capo_sagemaker.types.processing_s3_upload_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_upload_mode._serialize_aws_json_1_1(
                 value["s3_upload_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringS3Output:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringS3Output:
     out: MonitoringS3Output = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringS3Output:
         import capo_sagemaker.types.processing_s3_upload_mode
 
         out["s3_upload_mode"] = (
-            capo_sagemaker.types.processing_s3_upload_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_upload_mode._deserialize_aws_json_1_1(
                 data["S3UploadMode"]
             )
         )

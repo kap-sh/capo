@@ -11,12 +11,12 @@ EmailRecipientsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EmailRecipientsList:
+def _deserialize_json(data: list) -> EmailRecipientsList:
     import capo_connect.types.email_recipient
 
     out: EmailRecipientsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.email_recipient.deserialize_json(item))
+        out.append(capo_connect.types.email_recipient._deserialize_json(item))
     return out

@@ -67,7 +67,7 @@ class CreateModelCustomizationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelCustomizationJobRequest) -> dict:
+def _serialize_json(value: CreateModelCustomizationJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["customModelName"] = value["custom_model_name"]
@@ -78,71 +78,73 @@ def serialize_json(value: CreateModelCustomizationJobRequest) -> dict:
     if "customization_type" in value:
         import capo_bedrock.types.customization_type
 
-        out["customizationType"] = capo_bedrock.types.customization_type.serialize_json(
-            value["customization_type"]
+        out["customizationType"] = (
+            capo_bedrock.types.customization_type._serialize_json(
+                value["customization_type"]
+            )
         )
     if "custom_model_kms_key_id" in value:
         out["customModelKmsKeyId"] = value["custom_model_kms_key_id"]
     if "job_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["jobTags"] = capo_bedrock.types.tag_list.serialize_json(value["job_tags"])
+        out["jobTags"] = capo_bedrock.types.tag_list._serialize_json(value["job_tags"])
     if "custom_model_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["customModelTags"] = capo_bedrock.types.tag_list.serialize_json(
+        out["customModelTags"] = capo_bedrock.types.tag_list._serialize_json(
             value["custom_model_tags"]
         )
     import capo_bedrock.types.training_data_config
 
-    out["trainingDataConfig"] = capo_bedrock.types.training_data_config.serialize_json(
+    out["trainingDataConfig"] = capo_bedrock.types.training_data_config._serialize_json(
         value["training_data_config"]
     )
     if "validation_data_config" in value:
         import capo_bedrock.types.validation_data_config
 
         out["validationDataConfig"] = (
-            capo_bedrock.types.validation_data_config.serialize_json(
+            capo_bedrock.types.validation_data_config._serialize_json(
                 value["validation_data_config"]
             )
         )
     import capo_bedrock.types.output_data_config
 
-    out["outputDataConfig"] = capo_bedrock.types.output_data_config.serialize_json(
+    out["outputDataConfig"] = capo_bedrock.types.output_data_config._serialize_json(
         value["output_data_config"]
     )
     if "hyper_parameters" in value:
         import capo_bedrock.types.model_customization_hyper_parameters
 
         out["hyperParameters"] = (
-            capo_bedrock.types.model_customization_hyper_parameters.serialize_json(
+            capo_bedrock.types.model_customization_hyper_parameters._serialize_json(
                 value["hyper_parameters"]
             )
         )
     if "vpc_config" in value:
         import capo_bedrock.types.vpc_config
 
-        out["vpcConfig"] = capo_bedrock.types.vpc_config.serialize_json(
+        out["vpcConfig"] = capo_bedrock.types.vpc_config._serialize_json(
             value["vpc_config"]
         )
     if "customization_config" in value:
         import capo_bedrock.types.customization_config
 
         out["customizationConfig"] = (
-            capo_bedrock.types.customization_config.serialize_json(
+            capo_bedrock.types.customization_config._serialize_json(
                 value["customization_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateModelCustomizationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateModelCustomizationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "training_data_config" in value:
         import capo_bedrock.types.training_data_config
 
         out["training_data_config"] = (
-            capo_bedrock.types.training_data_config.redact_sensitive(
+            capo_bedrock.types.training_data_config._redact_sensitive(
                 value["training_data_config"]
             )
         )

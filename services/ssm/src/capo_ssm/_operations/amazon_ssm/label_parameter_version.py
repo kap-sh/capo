@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterNotFound":
-            raise capo_ssm.errors.parameter_not_found.ParameterNotFound.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_not_found.ParameterNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterVersionLabelLimitExceeded":
-            raise capo_ssm.errors.parameter_version_label_limit_exceeded.ParameterVersionLabelLimitExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_version_label_limit_exceeded.ParameterVersionLabelLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterVersionNotFound":
-            raise capo_ssm.errors.parameter_version_not_found.ParameterVersionNotFound.from_aws_json_1_1(
+            raise capo_ssm.errors.parameter_version_not_found.ParameterVersionNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyUpdates":
-            raise capo_ssm.errors.too_many_updates.TooManyUpdates.from_aws_json_1_1(
+            raise capo_ssm.errors.too_many_updates.TooManyUpdates._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.label_parameter_version_result.LabelParameterVersionResult:
     out: capo_ssm.types.label_parameter_version_result.LabelParameterVersionResult = (
-        capo_ssm.types.label_parameter_version_result.deserialize_aws_json_1_1(
+        capo_ssm.types.label_parameter_version_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.label_parameter_version_result.LabelParameterVersionResult:
     out: capo_ssm.types.label_parameter_version_result.LabelParameterVersionResult = (
-        capo_ssm.types.label_parameter_version_result.deserialize_aws_json_1_1(
+        capo_ssm.types.label_parameter_version_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.LabelParameterVersion"
     body: bytes | None = json.dumps(
-        capo_ssm.types.label_parameter_version_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.label_parameter_version_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -24,14 +24,14 @@ class WhatsAppCallHours(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppCallHours) -> dict:
+def _serialize_json(value: WhatsAppCallHours) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     out["timezone"] = value["timezone"]
     import capo_socialmessaging.types.whats_app_weekly_operating_hours_list
 
     out["weeklyOperatingHours"] = (
-        capo_socialmessaging.types.whats_app_weekly_operating_hours_list.serialize_json(
+        capo_socialmessaging.types.whats_app_weekly_operating_hours_list._serialize_json(
             value["weekly_operating_hours"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_json(value: WhatsAppCallHours) -> dict:
         import capo_socialmessaging.types.whats_app_holiday_schedule_list
 
         out["holidaySchedule"] = (
-            capo_socialmessaging.types.whats_app_holiday_schedule_list.serialize_json(
+            capo_socialmessaging.types.whats_app_holiday_schedule_list._serialize_json(
                 value["holiday_schedule"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppCallHours:
+def _deserialize_json(data: dict) -> WhatsAppCallHours:
     out: WhatsAppCallHours = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> WhatsAppCallHours:
         import capo_socialmessaging.types.whats_app_weekly_operating_hours_list
 
         out["weekly_operating_hours"] = (
-            capo_socialmessaging.types.whats_app_weekly_operating_hours_list.deserialize_json(
+            capo_socialmessaging.types.whats_app_weekly_operating_hours_list._deserialize_json(
                 data["weeklyOperatingHours"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> WhatsAppCallHours:
         import capo_socialmessaging.types.whats_app_holiday_schedule_list
 
         out["holiday_schedule"] = (
-            capo_socialmessaging.types.whats_app_holiday_schedule_list.deserialize_json(
+            capo_socialmessaging.types.whats_app_holiday_schedule_list._deserialize_json(
                 data["holidaySchedule"]
             )
         )

@@ -9,12 +9,12 @@ AttributesErrors: TypeAlias = list["capo_datazone.types.attribute_error.Attribut
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttributesErrors:
+def _deserialize_json(data: list) -> AttributesErrors:
     import capo_datazone.types.attribute_error
 
     out: AttributesErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.attribute_error.deserialize_json(item))
+        out.append(capo_datazone.types.attribute_error._deserialize_json(item))
     return out

@@ -16,7 +16,7 @@ class CancelReplicationTaskAssessmentRunMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelReplicationTaskAssessmentRunMessage) -> dict:
+def _serialize_aws_json_1_1(value: CancelReplicationTaskAssessmentRunMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskAssessmentRunArn"] = value[
         "replication_task_assessment_run_arn"

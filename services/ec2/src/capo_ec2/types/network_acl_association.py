@@ -20,7 +20,7 @@ class NetworkAclAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkAclAssociation:
+def _deserialize_ec2_query(el: Element) -> NetworkAclAssociation:
     out: NetworkAclAssociation = {}  # type: ignore[typeddict-item]
     child_network_acl_association_id = el.find("networkAclAssociationId")
     if child_network_acl_association_id is not None:

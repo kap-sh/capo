@@ -18,12 +18,14 @@ class UpdatePackagingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackagingGroupRequest) -> dict:
+def _serialize_json(value: UpdatePackagingGroupRequest) -> dict:
     out: dict = {}
     if "authorization" in value:
         import capo_mediapackage_vod.types.authorization
 
-        out["authorization"] = capo_mediapackage_vod.types.authorization.serialize_json(
-            value["authorization"]
+        out["authorization"] = (
+            capo_mediapackage_vod.types.authorization._serialize_json(
+                value["authorization"]
+            )
         )
     return out

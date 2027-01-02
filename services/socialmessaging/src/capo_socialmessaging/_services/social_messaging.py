@@ -258,7 +258,7 @@ class SocialMessagingClient:
             self
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -329,7 +329,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_socialmessaging.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -380,7 +380,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_socialmessaging.types.tag_resource_input.TagResourceInput = {
@@ -432,7 +432,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_socialmessaging.types.untag_resource_input.UntagResourceInput = {
@@ -494,7 +494,7 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.associate_whats_app_business_account_input
 
-            return capo_socialmessaging.types.associate_whats_app_business_account_input.redact_sensitive(
+            return capo_socialmessaging.types.associate_whats_app_business_account_input._redact_sensitive(
                 input_
             )
 
@@ -503,11 +503,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.associate_whats_app_business_account_output
 
-            return capo_socialmessaging.types.associate_whats_app_business_account_output.redact_sensitive(
+            return capo_socialmessaging.types.associate_whats_app_business_account_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateWhatsAppBusinessAccount",
@@ -565,7 +565,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinkedWhatsAppBusinessAccount")
         )
         input_: capo_socialmessaging.types.get_linked_whats_app_business_account_input.GetLinkedWhatsAppBusinessAccountInput = {
@@ -615,7 +615,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWhatsAppBusinessAccount")
         )
         input_: capo_socialmessaging.types.disassociate_whats_app_business_account_input.DisassociateWhatsAppBusinessAccountInput = {
@@ -669,7 +669,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinkedWhatsAppBusinessAccounts")
         )
         input_: capo_socialmessaging.types.list_linked_whats_app_business_accounts_input.ListLinkedWhatsAppBusinessAccountsInput = {}
@@ -747,7 +747,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWhatsAppDataset")
         )
         input_: capo_socialmessaging.types.create_whats_app_dataset_input.CreateWhatsAppDatasetInput = {
@@ -817,7 +817,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.create_whats_app_flow_input.CreateWhatsAppFlowInput = {
@@ -881,7 +881,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWhatsAppMessageTemplate")
         )
         input_: capo_socialmessaging.types.create_whats_app_message_template_input.CreateWhatsAppMessageTemplateInput = {
@@ -936,7 +936,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWhatsAppMessageTemplateFromLibrary"),
         )
@@ -996,11 +996,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.create_whats_app_message_template_media_input
 
-            return capo_socialmessaging.types.create_whats_app_message_template_media_input.redact_sensitive(
+            return capo_socialmessaging.types.create_whats_app_message_template_media_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWhatsAppMessageTemplateMedia", redact_input=_redact_input
@@ -1059,7 +1059,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.delete_whats_app_flow_input.DeleteWhatsAppFlowInput = {
@@ -1122,7 +1122,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatsAppMessageTemplate")
         )
         input_: capo_socialmessaging.types.delete_whats_app_message_template_input.DeleteWhatsAppMessageTemplateInput = {
@@ -1181,7 +1181,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprecateWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.deprecate_whats_app_flow_input.DeprecateWhatsAppFlowInput = {
@@ -1236,7 +1236,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.get_whats_app_flow_input.GetWhatsAppFlowInput = {
@@ -1293,7 +1293,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWhatsAppFlowPreview")
         )
         input_: capo_socialmessaging.types.get_whats_app_flow_preview_input.GetWhatsAppFlowPreviewInput = {
@@ -1360,7 +1360,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWhatsAppMessageTemplate")
         )
         input_: capo_socialmessaging.types.get_whats_app_message_template_input.GetWhatsAppMessageTemplateInput = {
@@ -1426,7 +1426,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatsAppFlowAssets")
         )
         input_: capo_socialmessaging.types.list_whats_app_flow_assets_input.ListWhatsAppFlowAssetsInput = {
@@ -1519,7 +1519,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatsAppFlows")
         )
         input_: capo_socialmessaging.types.list_whats_app_flows_input.ListWhatsAppFlowsInput = {
@@ -1607,7 +1607,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatsAppMessageTemplates")
         )
         input_: capo_socialmessaging.types.list_whats_app_message_templates_input.ListWhatsAppMessageTemplatesInput = {
@@ -1697,7 +1697,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatsAppTemplateLibrary")
         )
         input_: capo_socialmessaging.types.list_whats_app_template_library_input.ListWhatsAppTemplateLibraryInput = {
@@ -1785,7 +1785,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.publish_whats_app_flow_input.PublishWhatsAppFlowInput = {
@@ -1837,7 +1837,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutWhatsAppBusinessAccountEventDestinations"),
         )
@@ -1900,11 +1900,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.send_whats_app_conversion_event_input
 
-            return capo_socialmessaging.types.send_whats_app_conversion_event_input.redact_sensitive(
+            return capo_socialmessaging.types.send_whats_app_conversion_event_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendWhatsAppConversionEvent", redact_input=_redact_input),
         )
@@ -1977,7 +1977,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWhatsAppFlow")
         )
         input_: capo_socialmessaging.types.update_whats_app_flow_input.UpdateWhatsAppFlowInput = {
@@ -2042,7 +2042,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWhatsAppFlowAssets")
         )
         input_: capo_socialmessaging.types.update_whats_app_flow_assets_input.UpdateWhatsAppFlowAssetsInput = {
@@ -2124,7 +2124,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWhatsAppMessageTemplate")
         )
         input_: capo_socialmessaging.types.update_whats_app_message_template_input.UpdateWhatsAppMessageTemplateInput = {
@@ -2189,7 +2189,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLinkedWhatsAppBusinessAccountPhoneNumber"),
         )
@@ -2244,7 +2244,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatsAppMessageMedia")
         )
         input_: capo_socialmessaging.types.delete_whats_app_message_media_input.DeleteWhatsAppMessageMediaInput = {
@@ -2296,7 +2296,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWhatsAppUsername")
         )
         input_: capo_socialmessaging.types.delete_whats_app_username_input.DeleteWhatsAppUsernameInput = {
@@ -2348,7 +2348,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWhatsAppBusinessPublicKey")
         )
         input_: capo_socialmessaging.types.get_whats_app_business_public_key_input.GetWhatsAppBusinessPublicKeyInput = {
@@ -2413,11 +2413,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.get_whats_app_call_permission_input
 
-            return capo_socialmessaging.types.get_whats_app_call_permission_input.redact_sensitive(
+            return capo_socialmessaging.types.get_whats_app_call_permission_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWhatsAppCallPermission", redact_input=_redact_input),
         )
@@ -2491,11 +2491,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.get_whats_app_message_media_input
 
-            return capo_socialmessaging.types.get_whats_app_message_media_input.redact_sensitive(
+            return capo_socialmessaging.types.get_whats_app_message_media_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWhatsAppMessageMedia", redact_input=_redact_input),
         )
@@ -2554,7 +2554,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWhatsAppUsernameSuggestions")
         )
         input_: capo_socialmessaging.types.list_whats_app_username_suggestions_input.ListWhatsAppUsernameSuggestionsInput = {
@@ -2617,11 +2617,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.post_whats_app_message_media_input
 
-            return capo_socialmessaging.types.post_whats_app_message_media_input.redact_sensitive(
+            return capo_socialmessaging.types.post_whats_app_message_media_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PostWhatsAppMessageMedia", redact_input=_redact_input),
         )
@@ -2686,7 +2686,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutWhatsAppBusinessPublicKey")
         )
         input_: capo_socialmessaging.types.put_whats_app_business_public_key_input.PutWhatsAppBusinessPublicKeyInput = {
@@ -2752,11 +2752,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.send_whats_app_call_event_input
 
-            return capo_socialmessaging.types.send_whats_app_call_event_input.redact_sensitive(
+            return capo_socialmessaging.types.send_whats_app_call_event_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendWhatsAppCallEvent", redact_input=_redact_input),
         )
@@ -2819,11 +2819,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.send_whats_app_message_input
 
-            return capo_socialmessaging.types.send_whats_app_message_input.redact_sensitive(
+            return capo_socialmessaging.types.send_whats_app_message_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendWhatsAppMessage", redact_input=_redact_input),
         )
@@ -2880,7 +2880,7 @@ class SocialMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLinkedWhatsAppBusinessAccountPhoneNumber"),
         )
@@ -2944,11 +2944,11 @@ class SocialMessagingClient:
         ) -> dict[str, Any]:
             import capo_socialmessaging.types.update_whats_app_username_input
 
-            return capo_socialmessaging.types.update_whats_app_username_input.redact_sensitive(
+            return capo_socialmessaging.types.update_whats_app_username_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWhatsAppUsername", redact_input=_redact_input),
         )

@@ -9,24 +9,24 @@ EventList: TypeAlias = list["capo_memorydb.types.event.Event"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventList:
+def _deserialize_aws_json_1_1(data: list) -> EventList:
     import capo_memorydb.types.event
 
     out: EventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.event.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.event._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EventList:
+def _deserialize_cbor(data: list) -> EventList:
     import capo_memorydb.types.event
 
     out: EventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.event.deserialize_cbor(item))
+        out.append(capo_memorydb.types.event._deserialize_cbor(item))
     return out

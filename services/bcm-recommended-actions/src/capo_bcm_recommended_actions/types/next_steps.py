@@ -9,5 +9,5 @@ NextSteps: TypeAlias = list["capo_bcm_recommended_actions.types.next_step.NextSt
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> NextSteps:
+def _deserialize_aws_json_1_0(data: list) -> NextSteps:
     return [item for item in data if item is not None]

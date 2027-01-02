@@ -9,9 +9,9 @@ RuleIdList: TypeAlias = list["capo_continuum.types.rule_id.RuleId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleIdList) -> list:
+def _serialize_json(value: RuleIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RuleIdList:
+def _deserialize_json(data: list) -> RuleIdList:
     return [item for item in data if item is not None]

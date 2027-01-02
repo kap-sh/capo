@@ -16,26 +16,26 @@ class Scte35Descriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35Descriptor) -> dict:
+def _serialize_json(value: Scte35Descriptor) -> dict:
     out: dict = {}
     if "scte35_descriptor_settings" in value:
         import capo_medialive.types.scte35_descriptor_settings
 
         out["scte35DescriptorSettings"] = (
-            capo_medialive.types.scte35_descriptor_settings.serialize_json(
+            capo_medialive.types.scte35_descriptor_settings._serialize_json(
                 value["scte35_descriptor_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte35Descriptor:
+def _deserialize_json(data: dict) -> Scte35Descriptor:
     out: Scte35Descriptor = {}  # type: ignore[typeddict-item]
     if data.get("scte35DescriptorSettings") is not None:
         import capo_medialive.types.scte35_descriptor_settings
 
         out["scte35_descriptor_settings"] = (
-            capo_medialive.types.scte35_descriptor_settings.deserialize_json(
+            capo_medialive.types.scte35_descriptor_settings._deserialize_json(
                 data["scte35DescriptorSettings"]
             )
         )

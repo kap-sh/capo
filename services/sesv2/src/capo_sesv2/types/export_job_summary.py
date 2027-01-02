@@ -27,7 +27,7 @@ class ExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportJobSummary:
+def _deserialize_json(data: dict) -> ExportJobSummary:
     out: ExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -35,26 +35,26 @@ def deserialize_json(data: dict) -> ExportJobSummary:
         import capo_sesv2.types.export_source_type
 
         out["export_source_type"] = (
-            capo_sesv2.types.export_source_type.deserialize_json(
+            capo_sesv2.types.export_source_type._deserialize_json(
                 data["ExportSourceType"]
             )
         )
     if data.get("JobStatus") is not None:
         import capo_sesv2.types.job_status
 
-        out["job_status"] = capo_sesv2.types.job_status.deserialize_json(
+        out["job_status"] = capo_sesv2.types.job_status._deserialize_json(
             data["JobStatus"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("CompletedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["completed_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["completed_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CompletedTimestamp"]
         )
     return out

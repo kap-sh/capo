@@ -9,9 +9,9 @@ MeetingFeatureStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeetingFeatureStatus) -> str:
+def _serialize_json(value: MeetingFeatureStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MeetingFeatureStatus:
+def _deserialize_json(data: str) -> MeetingFeatureStatus:
     return cast(MeetingFeatureStatus, data)

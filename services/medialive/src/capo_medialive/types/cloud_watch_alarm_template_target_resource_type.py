@@ -18,9 +18,9 @@ CloudWatchAlarmTemplateTargetResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchAlarmTemplateTargetResourceType) -> str:
+def _serialize_json(value: CloudWatchAlarmTemplateTargetResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CloudWatchAlarmTemplateTargetResourceType:
+def _deserialize_json(data: str) -> CloudWatchAlarmTemplateTargetResourceType:
     return cast(CloudWatchAlarmTemplateTargetResourceType, data)

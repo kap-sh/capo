@@ -16,11 +16,11 @@ class PutUseCaseForModelAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutUseCaseForModelAccessRequest) -> dict:
+def _serialize_json(value: PutUseCaseForModelAccessRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.acknowledgement_form_data_body
 
-    out["formData"] = capo_bedrock.types.acknowledgement_form_data_body.serialize_json(
+    out["formData"] = capo_bedrock.types.acknowledgement_form_data_body._serialize_json(
         value["form_data"]
     )
     return out

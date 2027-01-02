@@ -8,7 +8,7 @@ BackLogTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackLogTimestamp) -> str:
+def _serialize_json(value: BackLogTimestamp) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -17,5 +17,5 @@ def serialize_json(value: BackLogTimestamp) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def deserialize_json(data: str) -> BackLogTimestamp:
+def _deserialize_json(data: str) -> BackLogTimestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

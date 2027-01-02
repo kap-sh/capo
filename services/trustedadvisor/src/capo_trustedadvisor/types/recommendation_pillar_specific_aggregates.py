@@ -16,13 +16,13 @@ class RecommendationPillarSpecificAggregates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationPillarSpecificAggregates:
+def _deserialize_json(data: dict) -> RecommendationPillarSpecificAggregates:
     out: RecommendationPillarSpecificAggregates = {}  # type: ignore[typeddict-item]
     if data.get("costOptimizing") is not None:
         import capo_trustedadvisor.types.recommendation_cost_optimizing_aggregates
 
         out["cost_optimizing"] = (
-            capo_trustedadvisor.types.recommendation_cost_optimizing_aggregates.deserialize_json(
+            capo_trustedadvisor.types.recommendation_cost_optimizing_aggregates._deserialize_json(
                 data["costOptimizing"]
             )
         )

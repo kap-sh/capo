@@ -17,11 +17,11 @@ class UpdateSafetyLeverStateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSafetyLeverStateInput) -> dict:
+def _serialize_json(value: UpdateSafetyLeverStateInput) -> dict:
     out: dict = {}
     import capo_fis.types.safety_lever_status_input
 
-    out["status"] = capo_fis.types.safety_lever_status_input.serialize_json(
+    out["status"] = capo_fis.types.safety_lever_status_input._serialize_json(
         value["status"]
     )
     out["reason"] = value["reason"]

@@ -23,13 +23,13 @@ class ListFlowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFlowsOutput:
+def _deserialize_json(data: dict) -> ListFlowsOutput:
     out: ListFlowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FlowSummaryList") is not None:
         import capo_quicksight.types.flow_summary_list
 
         out["flow_summary_list"] = (
-            capo_quicksight.types.flow_summary_list.deserialize_json(
+            capo_quicksight.types.flow_summary_list._deserialize_json(
                 data["FlowSummaryList"]
             )
         )

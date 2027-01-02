@@ -21,13 +21,13 @@ class ModelInfrastructureConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelInfrastructureConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelInfrastructureConfig) -> dict:
     out: dict = {}
     if "infrastructure_type" in value:
         import capo_sagemaker.types.model_infrastructure_type
 
         out["InfrastructureType"] = (
-            capo_sagemaker.types.model_infrastructure_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_infrastructure_type._serialize_aws_json_1_1(
                 value["infrastructure_type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ModelInfrastructureConfig) -> dict:
         import capo_sagemaker.types.real_time_inference_config
 
         out["RealTimeInferenceConfig"] = (
-            capo_sagemaker.types.real_time_inference_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.real_time_inference_config._serialize_aws_json_1_1(
                 value["real_time_inference_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelInfrastructureConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelInfrastructureConfig:
     out: ModelInfrastructureConfig = {}  # type: ignore[typeddict-item]
     if data.get("InfrastructureType") is not None:
         import capo_sagemaker.types.model_infrastructure_type
 
         out["infrastructure_type"] = (
-            capo_sagemaker.types.model_infrastructure_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_infrastructure_type._deserialize_aws_json_1_1(
                 data["InfrastructureType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelInfrastructureConfig:
         import capo_sagemaker.types.real_time_inference_config
 
         out["real_time_inference_config"] = (
-            capo_sagemaker.types.real_time_inference_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.real_time_inference_config._deserialize_aws_json_1_1(
                 data["RealTimeInferenceConfig"]
             )
         )

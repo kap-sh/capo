@@ -19,29 +19,31 @@ class DescribeInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInstanceResponse:
+def _deserialize_json(data: dict) -> DescribeInstanceResponse:
     out: DescribeInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instance") is not None:
         import capo_connect.types.instance
 
-        out["instance"] = capo_connect.types.instance.deserialize_json(data["Instance"])
+        out["instance"] = capo_connect.types.instance._deserialize_json(
+            data["Instance"]
+        )
     if data.get("ReplicationConfiguration") is not None:
         import capo_connect.types.replication_configuration
 
         out["replication_configuration"] = (
-            capo_connect.types.replication_configuration.deserialize_json(
+            capo_connect.types.replication_configuration._deserialize_json(
                 data["ReplicationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeInstanceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInstanceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance" in value:
         import capo_connect.types.instance
 
-        out["instance"] = capo_connect.types.instance.redact_sensitive(
+        out["instance"] = capo_connect.types.instance._redact_sensitive(
             value["instance"]
         )
     return out

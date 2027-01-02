@@ -34,20 +34,20 @@ class FindingHistoryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingHistoryRecord:
+def _deserialize_json(data: dict) -> FindingHistoryRecord:
     out: FindingHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:
         import capo_securityhub.types.aws_security_finding_identifier
 
         out["finding_identifier"] = (
-            capo_securityhub.types.aws_security_finding_identifier.deserialize_json(
+            capo_securityhub.types.aws_security_finding_identifier._deserialize_json(
                 data["FindingIdentifier"]
             )
         )
     if data.get("UpdateTime") is not None:
         import capo_securityhub.types.timestamp
 
-        out["update_time"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["update_time"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     if data.get("FindingCreated") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FindingHistoryRecord:
         import capo_securityhub.types.finding_history_update_source
 
         out["update_source"] = (
-            capo_securityhub.types.finding_history_update_source.deserialize_json(
+            capo_securityhub.types.finding_history_update_source._deserialize_json(
                 data["UpdateSource"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> FindingHistoryRecord:
         import capo_securityhub.types.finding_history_updates_list
 
         out["updates"] = (
-            capo_securityhub.types.finding_history_updates_list.deserialize_json(
+            capo_securityhub.types.finding_history_updates_list._deserialize_json(
                 data["Updates"]
             )
         )

@@ -11,7 +11,7 @@ PendingMaintenanceActions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActions:
+def _deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActions:
     import capo_database_migration_service.types.resource_pending_maintenance_actions
 
     out: PendingMaintenanceActions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActions:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.resource_pending_maintenance_actions.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.resource_pending_maintenance_actions._deserialize_aws_json_1_1(
                 item
             )
         )

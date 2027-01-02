@@ -16,13 +16,13 @@ class DirectorySizeUpdateSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectorySizeUpdateSettings) -> dict:
+def _serialize_aws_json_1_1(value: DirectorySizeUpdateSettings) -> dict:
     out: dict = {}
     if "directory_size" in value:
         import capo_directory_service.types.directory_size
 
         out["DirectorySize"] = (
-            capo_directory_service.types.directory_size.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_size._serialize_aws_json_1_1(
                 value["directory_size"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: DirectorySizeUpdateSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectorySizeUpdateSettings) -> dict:
+def _serialize_cbor(value: DirectorySizeUpdateSettings) -> dict:
     out: dict = {}
     if "directory_size" in value:
         import capo_directory_service.types.directory_size
 
         out["DirectorySize"] = (
-            capo_directory_service.types.directory_size.serialize_cbor(
+            capo_directory_service.types.directory_size._serialize_cbor(
                 value["directory_size"]
             )
         )

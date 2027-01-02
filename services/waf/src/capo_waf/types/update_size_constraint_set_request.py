@@ -20,13 +20,13 @@ class UpdateSizeConstraintSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSizeConstraintSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSizeConstraintSetRequest) -> dict:
     out: dict = {}
     out["SizeConstraintSetId"] = value["size_constraint_set_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf.types.size_constraint_set_updates
 
-    out["Updates"] = capo_waf.types.size_constraint_set_updates.serialize_aws_json_1_1(
+    out["Updates"] = capo_waf.types.size_constraint_set_updates._serialize_aws_json_1_1(
         value["updates"]
     )
     return out

@@ -8,6 +8,6 @@ class DeleteTaskTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTaskTemplateResponse:
+def _deserialize_json(data: dict) -> DeleteTaskTemplateResponse:
     out: DeleteTaskTemplateResponse = {}  # type: ignore[typeddict-item]
     return out

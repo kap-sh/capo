@@ -27,7 +27,7 @@ class StatefulRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
+def _deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
     out: StatefulRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
         out["rule_group_name"] = data["RuleGroupName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
         import capo_fms.types.network_firewall_stateful_rule_group_override
 
         out["override"] = (
-            capo_fms.types.network_firewall_stateful_rule_group_override.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_stateful_rule_group_override._deserialize_aws_json_1_1(
                 data["Override"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StatefulRuleGroup:
+def _deserialize_cbor(data: dict) -> StatefulRuleGroup:
     out: StatefulRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
         out["rule_group_name"] = data["RuleGroupName"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> StatefulRuleGroup:
         import capo_fms.types.network_firewall_stateful_rule_group_override
 
         out["override"] = (
-            capo_fms.types.network_firewall_stateful_rule_group_override.deserialize_cbor(
+            capo_fms.types.network_firewall_stateful_rule_group_override._deserialize_cbor(
                 data["Override"]
             )
         )

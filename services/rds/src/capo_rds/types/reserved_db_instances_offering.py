@@ -40,7 +40,7 @@ class ReservedDBInstancesOffering(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedDBInstancesOffering:
+def _deserialize_query(el: Element) -> ReservedDBInstancesOffering:
     out: ReservedDBInstancesOffering = {}  # type: ignore[typeddict-item]
     child_reserved_db_instances_offering_id = el.find("ReservedDBInstancesOfferingId")
     if child_reserved_db_instances_offering_id is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> ReservedDBInstancesOffering:
         import capo_rds.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_rds.types.recurring_charge_list.deserialize_query(
+            capo_rds.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )

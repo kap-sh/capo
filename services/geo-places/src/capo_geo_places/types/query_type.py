@@ -9,5 +9,5 @@ QueryType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QueryType:
+def _deserialize_json(data: str) -> QueryType:
     return cast(QueryType, data)

@@ -25,20 +25,20 @@ class RevokeVpcEndpointAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeVpcEndpointAccessRequest) -> dict:
+def _serialize_json(value: RevokeVpcEndpointAccessRequest) -> dict:
     out: dict = {}
     if "account" in value:
         out["Account"] = value["account"]
     if "service" in value:
         import capo_opensearch.types.aws_service_principal
 
-        out["Service"] = capo_opensearch.types.aws_service_principal.serialize_json(
+        out["Service"] = capo_opensearch.types.aws_service_principal._serialize_json(
             value["service"]
         )
     if "service_options" in value:
         import capo_opensearch.types.service_options
 
-        out["ServiceOptions"] = capo_opensearch.types.service_options.serialize_json(
+        out["ServiceOptions"] = capo_opensearch.types.service_options._serialize_json(
             value["service_options"]
         )
     return out

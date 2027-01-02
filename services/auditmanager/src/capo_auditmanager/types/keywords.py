@@ -9,5 +9,5 @@ Keywords: TypeAlias = list["capo_auditmanager.types.keyword_value.KeywordValue"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Keywords:
+def _deserialize_json(data: list) -> Keywords:
     return [item for item in data if item is not None]

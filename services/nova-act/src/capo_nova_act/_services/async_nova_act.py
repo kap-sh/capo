@@ -196,7 +196,7 @@ class AsyncNovaActClient:
         self.workflow_definition_resource = AsyncWorkflowDefinitionResource(self)
         self.workflow_run_resource = AsyncWorkflowRunResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -285,9 +285,9 @@ class AsyncNovaActClient:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_act_request
 
-            return capo_nova_act.types.create_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.create_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.create_act_request.CreateActRequest = {
@@ -356,7 +356,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActs")
         )
         input_: capo_nova_act.types.list_acts_request.ListActsRequest = {
@@ -463,16 +463,18 @@ class AsyncNovaActClient:
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_request
 
-            return capo_nova_act.types.invoke_act_step_request.redact_sensitive(input_)
+            return capo_nova_act.types.invoke_act_step_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse",
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_response
 
-            return capo_nova_act.types.invoke_act_step_response.redact_sensitive(output)
+            return capo_nova_act.types.invoke_act_step_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeActStep",
@@ -549,9 +551,9 @@ class AsyncNovaActClient:
         ) -> dict[str, Any]:
             import capo_nova_act.types.update_act_request
 
-            return capo_nova_act.types.update_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.update_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.update_act_request.UpdateActRequest = {
@@ -605,7 +607,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_nova_act.types.list_models_request.ListModelsRequest = {
@@ -661,7 +663,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_nova_act.types.create_session_request.CreateSessionRequest = {
@@ -724,7 +726,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_nova_act.types.list_sessions_request.ListSessionsRequest = {
@@ -825,13 +827,11 @@ class AsyncNovaActClient:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_workflow_definition_request
 
-            return (
-                capo_nova_act.types.create_workflow_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_nova_act.types.create_workflow_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkflowDefinition", redact_input=_redact_input),
         )
@@ -895,12 +895,12 @@ class AsyncNovaActClient:
             import capo_nova_act.types.get_workflow_definition_response
 
             return (
-                capo_nova_act.types.get_workflow_definition_response.redact_sensitive(
+                capo_nova_act.types.get_workflow_definition_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkflowDefinition", redact_output=_redact_output),
         )
@@ -952,7 +952,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowDefinition")
         )
         input_: capo_nova_act.types.delete_workflow_definition_request.DeleteWorkflowDefinitionRequest = {
@@ -1005,7 +1005,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowDefinitions")
         )
         input_: capo_nova_act.types.list_workflow_definitions_request.ListWorkflowDefinitionsRequest = {}
@@ -1094,7 +1094,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflowRun")
         )
         input_: capo_nova_act.types.create_workflow_run_request.CreateWorkflowRunRequest = {
@@ -1154,7 +1154,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowRun")
         )
         input_: capo_nova_act.types.get_workflow_run_request.GetWorkflowRunRequest = {
@@ -1210,7 +1210,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowRun")
         )
         input_: capo_nova_act.types.update_workflow_run_request.UpdateWorkflowRunRequest = {
@@ -1265,7 +1265,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowRun")
         )
         input_: capo_nova_act.types.delete_workflow_run_request.DeleteWorkflowRunRequest = {
@@ -1323,7 +1323,7 @@ class AsyncNovaActClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_nova_act.types.list_workflow_runs_request.ListWorkflowRunsRequest = {

@@ -16,23 +16,23 @@ class ObjectLockRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectLockRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectLockRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "default_retention" in value:
         import capo_s3.types.default_retention
 
-        capo_s3.types.default_retention.serialize_xml(
+        capo_s3.types.default_retention._serialize_xml(
             value["default_retention"], el, "DefaultRetention"
         )
 
 
-def deserialize_xml(el: Element) -> ObjectLockRule:
+def _deserialize_xml(el: Element) -> ObjectLockRule:
     out: ObjectLockRule = {}  # type: ignore[typeddict-item]
     child_default_retention = el.find("DefaultRetention")
     if child_default_retention is not None:
         import capo_s3.types.default_retention
 
-        out["default_retention"] = capo_s3.types.default_retention.deserialize_xml(
+        out["default_retention"] = capo_s3.types.default_retention._deserialize_xml(
             child_default_retention
         )
     return out

@@ -28,16 +28,18 @@ class AssociatePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePermissionRequest) -> dict:
+def _serialize_json(value: AssociatePermissionRequest) -> dict:
     out: dict = {}
     out["statementId"] = value["statement_id"]
     import capo_qbusiness.types.q_iam_actions
 
-    out["actions"] = capo_qbusiness.types.q_iam_actions.serialize_json(value["actions"])
+    out["actions"] = capo_qbusiness.types.q_iam_actions._serialize_json(
+        value["actions"]
+    )
     if "conditions" in value:
         import capo_qbusiness.types.permission_conditions
 
-        out["conditions"] = capo_qbusiness.types.permission_conditions.serialize_json(
+        out["conditions"] = capo_qbusiness.types.permission_conditions._serialize_json(
             value["conditions"]
         )
     out["principal"] = value["principal"]

@@ -43,7 +43,7 @@ def handle_response(
 ) -> capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput:
     root = fromstring(response.read())
     result = root.find("DescribeAlarmsForMetricResult")
-    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output.deserialize_query(
+    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeAlarmsForMetricResult")
-    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output.deserialize_query(
+    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -106,7 +106,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeAlarmsForMetric"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.describe_alarms_for_metric_input.serialize_query(
+    capo_cloudwatch.types.describe_alarms_for_metric_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

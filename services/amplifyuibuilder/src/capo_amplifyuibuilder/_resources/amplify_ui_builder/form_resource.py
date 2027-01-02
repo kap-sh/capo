@@ -86,7 +86,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateForm")
         )
         input_: capo_amplifyuibuilder.types.create_form_request.CreateFormRequest = {
@@ -142,7 +142,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetForm")
         )
         input_: capo_amplifyuibuilder.types.get_form_request.GetFormRequest = {
@@ -199,7 +199,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateForm")
         )
         input_: capo_amplifyuibuilder.types.update_form_request.UpdateFormRequest = {
@@ -254,7 +254,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteForm")
         )
         input_: capo_amplifyuibuilder.types.delete_form_request.DeleteFormRequest = {
@@ -310,7 +310,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListForms")
         )
         input_: capo_amplifyuibuilder.types.list_forms_request.ListFormsRequest = {
@@ -365,7 +365,7 @@ class FormResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportForms")
         )
         input_: capo_amplifyuibuilder.types.export_forms_request.ExportFormsRequest = {
@@ -428,7 +428,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateForm")
         )
         input_: capo_amplifyuibuilder.types.create_form_request.CreateFormRequest = {
@@ -485,7 +485,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetForm")
         )
         input_: capo_amplifyuibuilder.types.get_form_request.GetFormRequest = {
@@ -543,7 +543,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateForm")
         )
         input_: capo_amplifyuibuilder.types.update_form_request.UpdateFormRequest = {
@@ -599,7 +599,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteForm")
         )
         input_: capo_amplifyuibuilder.types.delete_form_request.DeleteFormRequest = {
@@ -656,7 +656,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListForms")
         )
         input_: capo_amplifyuibuilder.types.list_forms_request.ListFormsRequest = {
@@ -712,7 +712,7 @@ class AsyncFormResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportForms")
         )
         input_: capo_amplifyuibuilder.types.export_forms_request.ExportFormsRequest = {

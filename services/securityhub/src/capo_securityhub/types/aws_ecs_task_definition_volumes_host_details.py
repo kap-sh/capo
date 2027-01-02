@@ -14,14 +14,14 @@ class AwsEcsTaskDefinitionVolumesHostDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionVolumesHostDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionVolumesHostDetails) -> dict:
     out: dict = {}
     if "source_path" in value:
         out["SourcePath"] = value["source_path"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesHostDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesHostDetails:
     out: AwsEcsTaskDefinitionVolumesHostDetails = {}  # type: ignore[typeddict-item]
     if data.get("SourcePath") is not None:
         out["source_path"] = data["SourcePath"]

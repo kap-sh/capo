@@ -29,20 +29,20 @@ class InvokeInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeInferenceRouterOutput:
+def _deserialize_json(data: dict) -> InvokeInferenceRouterOutput:
     out: InvokeInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         import capo_sagemaker_inference_router_runtime.types.inference_router_body_blob
 
         out["body"] = (
-            capo_sagemaker_inference_router_runtime.types.inference_router_body_blob.deserialize_json(
+            capo_sagemaker_inference_router_runtime.types.inference_router_body_blob._deserialize_json(
                 data["Body"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvokeInferenceRouterOutput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeInferenceRouterOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

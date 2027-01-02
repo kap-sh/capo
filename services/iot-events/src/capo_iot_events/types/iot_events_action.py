@@ -17,17 +17,17 @@ class IotEventsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotEventsAction) -> dict:
+def _serialize_json(value: IotEventsAction) -> dict:
     out: dict = {}
     out["inputName"] = value["input_name"]
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> IotEventsAction:
+def _deserialize_json(data: dict) -> IotEventsAction:
     out: IotEventsAction = {}  # type: ignore[typeddict-item]
     if data.get("inputName") is not None:
         out["input_name"] = data["inputName"]
@@ -36,5 +36,7 @@ def deserialize_json(data: dict) -> IotEventsAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

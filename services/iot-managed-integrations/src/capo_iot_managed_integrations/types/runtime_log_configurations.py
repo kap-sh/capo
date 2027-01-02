@@ -46,19 +46,19 @@ class RuntimeLogConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeLogConfigurations) -> dict:
+def _serialize_json(value: RuntimeLogConfigurations) -> dict:
     out: dict = {}
     if "log_level" in value:
         import capo_iot_managed_integrations.types.log_level
 
-        out["LogLevel"] = capo_iot_managed_integrations.types.log_level.serialize_json(
+        out["LogLevel"] = capo_iot_managed_integrations.types.log_level._serialize_json(
             value["log_level"]
         )
     if "log_flush_level" in value:
         import capo_iot_managed_integrations.types.log_level
 
         out["LogFlushLevel"] = (
-            capo_iot_managed_integrations.types.log_level.serialize_json(
+            capo_iot_managed_integrations.types.log_level._serialize_json(
                 value["log_flush_level"]
             )
         )
@@ -81,13 +81,13 @@ def serialize_json(value: RuntimeLogConfigurations) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeLogConfigurations:
+def _deserialize_json(data: dict) -> RuntimeLogConfigurations:
     out: RuntimeLogConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("LogLevel") is not None:
         import capo_iot_managed_integrations.types.log_level
 
         out["log_level"] = (
-            capo_iot_managed_integrations.types.log_level.deserialize_json(
+            capo_iot_managed_integrations.types.log_level._deserialize_json(
                 data["LogLevel"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> RuntimeLogConfigurations:
         import capo_iot_managed_integrations.types.log_level
 
         out["log_flush_level"] = (
-            capo_iot_managed_integrations.types.log_level.deserialize_json(
+            capo_iot_managed_integrations.types.log_level._deserialize_json(
                 data["LogFlushLevel"]
             )
         )

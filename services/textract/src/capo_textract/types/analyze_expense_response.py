@@ -20,13 +20,13 @@ class AnalyzeExpenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
     out: AnalyzeExpenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_aws_json_1_1(
+            capo_textract.types.document_metadata._deserialize_aws_json_1_1(
                 data["DocumentMetadata"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
         import capo_textract.types.expense_document_list
 
         out["expense_documents"] = (
-            capo_textract.types.expense_document_list.deserialize_aws_json_1_1(
+            capo_textract.types.expense_document_list._deserialize_aws_json_1_1(
                 data["ExpenseDocuments"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalyzeExpenseResponse:
+def _deserialize_cbor(data: dict) -> AnalyzeExpenseResponse:
     out: AnalyzeExpenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_cbor(
+            capo_textract.types.document_metadata._deserialize_cbor(
                 data["DocumentMetadata"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> AnalyzeExpenseResponse:
         import capo_textract.types.expense_document_list
 
         out["expense_documents"] = (
-            capo_textract.types.expense_document_list.deserialize_cbor(
+            capo_textract.types.expense_document_list._deserialize_cbor(
                 data["ExpenseDocuments"]
             )
         )

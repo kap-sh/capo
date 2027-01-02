@@ -11,16 +11,16 @@ AdditionalDatasets: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalDatasets) -> list:
+def _serialize_aws_json_1_1(value: AdditionalDatasets) -> list:
     import capo_forecast.types.additional_dataset
 
     out: list = []
     for item in value:
-        out.append(capo_forecast.types.additional_dataset.serialize_aws_json_1_1(item))
+        out.append(capo_forecast.types.additional_dataset._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AdditionalDatasets:
+def _deserialize_aws_json_1_1(data: list) -> AdditionalDatasets:
     import capo_forecast.types.additional_dataset
 
     out: AdditionalDatasets = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> AdditionalDatasets:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.additional_dataset.deserialize_aws_json_1_1(item)
+            capo_forecast.types.additional_dataset._deserialize_aws_json_1_1(item)
         )
     return out

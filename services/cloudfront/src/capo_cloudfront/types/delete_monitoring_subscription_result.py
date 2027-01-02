@@ -10,6 +10,6 @@ class DeleteMonitoringSubscriptionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteMonitoringSubscriptionResult:
+def _deserialize_xml(el: Element) -> DeleteMonitoringSubscriptionResult:
     out: DeleteMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     return out

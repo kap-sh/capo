@@ -14,13 +14,13 @@ class PromptFlowNodeResourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptFlowNodeResourceConfiguration) -> dict:
+def _serialize_json(value: PromptFlowNodeResourceConfiguration) -> dict:
     out: dict = {}
     out["promptArn"] = value.get("prompt_arn", "")
     return out
 
 
-def deserialize_json(data: dict) -> PromptFlowNodeResourceConfiguration:
+def _deserialize_json(data: dict) -> PromptFlowNodeResourceConfiguration:
     out: PromptFlowNodeResourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("promptArn") is not None:
         out["prompt_arn"] = data["promptArn"]

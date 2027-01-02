@@ -14,12 +14,12 @@ class ProfileTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileTime:
+def _deserialize_json(data: dict) -> ProfileTime:
     out: ProfileTime = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["start"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["start"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["start"]
         )
     return out

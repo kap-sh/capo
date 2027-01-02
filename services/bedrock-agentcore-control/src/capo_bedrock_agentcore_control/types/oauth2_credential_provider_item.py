@@ -26,7 +26,7 @@ class Oauth2CredentialProviderItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Oauth2CredentialProviderItem:
+def _deserialize_json(data: dict) -> Oauth2CredentialProviderItem:
     out: Oauth2CredentialProviderItem = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Oauth2CredentialProviderItem:
         import capo_bedrock_agentcore_control.types.credential_provider_vendor_type
 
         out["credential_provider_vendor"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_vendor_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_vendor_type._deserialize_json(
                 data["credentialProviderVendor"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Oauth2CredentialProviderItem:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Oauth2CredentialProviderItem:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedTime"]
             )
         )

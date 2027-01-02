@@ -9,12 +9,12 @@ ProductList: TypeAlias = list["capo_apiportal.types.product_summary.ProductSumma
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductList:
+def _deserialize_json(data: list) -> ProductList:
     import capo_apiportal.types.product_summary
 
     out: ProductList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.product_summary.deserialize_json(item))
+        out.append(capo_apiportal.types.product_summary._deserialize_json(item))
     return out

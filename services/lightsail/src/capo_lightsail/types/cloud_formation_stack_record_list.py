@@ -11,7 +11,7 @@ CloudFormationStackRecordList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CloudFormationStackRecordList:
+def _deserialize_aws_json_1_1(data: list) -> CloudFormationStackRecordList:
     import capo_lightsail.types.cloud_formation_stack_record
 
     out: CloudFormationStackRecordList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CloudFormationStackRecordList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.cloud_formation_stack_record.deserialize_aws_json_1_1(
+            capo_lightsail.types.cloud_formation_stack_record._deserialize_aws_json_1_1(
                 item
             )
         )

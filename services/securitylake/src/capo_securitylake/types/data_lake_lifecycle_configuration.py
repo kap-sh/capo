@@ -21,13 +21,13 @@ class DataLakeLifecycleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeLifecycleConfiguration) -> dict:
+def _serialize_json(value: DataLakeLifecycleConfiguration) -> dict:
     out: dict = {}
     if "expiration" in value:
         import capo_securitylake.types.data_lake_lifecycle_expiration
 
         out["expiration"] = (
-            capo_securitylake.types.data_lake_lifecycle_expiration.serialize_json(
+            capo_securitylake.types.data_lake_lifecycle_expiration._serialize_json(
                 value["expiration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DataLakeLifecycleConfiguration) -> dict:
         import capo_securitylake.types.data_lake_lifecycle_transition_list
 
         out["transitions"] = (
-            capo_securitylake.types.data_lake_lifecycle_transition_list.serialize_json(
+            capo_securitylake.types.data_lake_lifecycle_transition_list._serialize_json(
                 value["transitions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeLifecycleConfiguration:
+def _deserialize_json(data: dict) -> DataLakeLifecycleConfiguration:
     out: DataLakeLifecycleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("expiration") is not None:
         import capo_securitylake.types.data_lake_lifecycle_expiration
 
         out["expiration"] = (
-            capo_securitylake.types.data_lake_lifecycle_expiration.deserialize_json(
+            capo_securitylake.types.data_lake_lifecycle_expiration._deserialize_json(
                 data["expiration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DataLakeLifecycleConfiguration:
         import capo_securitylake.types.data_lake_lifecycle_transition_list
 
         out["transitions"] = (
-            capo_securitylake.types.data_lake_lifecycle_transition_list.deserialize_json(
+            capo_securitylake.types.data_lake_lifecycle_transition_list._deserialize_json(
                 data["transitions"]
             )
         )

@@ -20,12 +20,12 @@ class RouteVehicleNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehicleNotice:
+def _deserialize_json(data: dict) -> RouteVehicleNotice:
     out: RouteVehicleNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_geo_routes.types.route_vehicle_notice_code
 
-        out["code"] = capo_geo_routes.types.route_vehicle_notice_code.deserialize_json(
+        out["code"] = capo_geo_routes.types.route_vehicle_notice_code._deserialize_json(
             data["Code"]
         )
     else:
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RouteVehicleNotice:
         import capo_geo_routes.types.route_vehicle_notice_detail_list
 
         out["details"] = (
-            capo_geo_routes.types.route_vehicle_notice_detail_list.deserialize_json(
+            capo_geo_routes.types.route_vehicle_notice_detail_list._deserialize_json(
                 data["Details"]
             )
         )
@@ -47,19 +47,19 @@ def deserialize_json(data: dict) -> RouteVehicleNotice:
     if data.get("Impact") is not None:
         import capo_geo_routes.types.route_notice_impact
 
-        out["impact"] = capo_geo_routes.types.route_notice_impact.deserialize_json(
+        out["impact"] = capo_geo_routes.types.route_notice_impact._deserialize_json(
             data["Impact"]
         )
     return out
 
 
-def redact_sensitive(value: RouteVehicleNotice) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleNotice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_geo_routes.types.route_vehicle_notice_detail_list
 
         out["details"] = (
-            capo_geo_routes.types.route_vehicle_notice_detail_list.redact_sensitive(
+            capo_geo_routes.types.route_vehicle_notice_detail_list._redact_sensitive(
                 value["details"]
             )
         )

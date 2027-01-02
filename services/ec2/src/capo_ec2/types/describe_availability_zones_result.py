@@ -18,14 +18,14 @@ class DescribeAvailabilityZonesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeAvailabilityZonesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeAvailabilityZonesResult:
     out: DescribeAvailabilityZonesResult = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("availabilityZoneInfo")
     if child_availability_zones is not None:
         import capo_ec2.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_ec2.types.availability_zone_list.deserialize_ec2_query(
+            capo_ec2.types.availability_zone_list._deserialize_ec2_query(
                 child_availability_zones
             )
         )

@@ -6,9 +6,9 @@ OpenZFSFileSystemUserType: TypeAlias = Literal["POSIX",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSFileSystemUserType) -> str:
+def _serialize_aws_json_1_1(value: OpenZFSFileSystemUserType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OpenZFSFileSystemUserType:
+def _deserialize_aws_json_1_1(data: str) -> OpenZFSFileSystemUserType:
     return cast(OpenZFSFileSystemUserType, data)

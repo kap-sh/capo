@@ -64,7 +64,7 @@ class CreateSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
     out: CreateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:
         out["registry_name"] = data["RegistryName"]
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
     if data.get("DataFormat") is not None:
         import capo_glue.types.data_format
 
-        out["data_format"] = capo_glue.types.data_format.deserialize_aws_json_1_1(
+        out["data_format"] = capo_glue.types.data_format._deserialize_aws_json_1_1(
             data["DataFormat"]
         )
     if data.get("Compatibility") is not None:
         import capo_glue.types.compatibility
 
-        out["compatibility"] = capo_glue.types.compatibility.deserialize_aws_json_1_1(
+        out["compatibility"] = capo_glue.types.compatibility._deserialize_aws_json_1_1(
             data["Compatibility"]
         )
     if data.get("SchemaCheckpoint") is not None:
@@ -97,20 +97,20 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
     if data.get("SchemaStatus") is not None:
         import capo_glue.types.schema_status
 
-        out["schema_status"] = capo_glue.types.schema_status.deserialize_aws_json_1_1(
+        out["schema_status"] = capo_glue.types.schema_status._deserialize_aws_json_1_1(
             data["SchemaStatus"]
         )
     if data.get("Tags") is not None:
         import capo_glue.types.tags_map
 
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_glue.types.tags_map._deserialize_aws_json_1_1(data["Tags"])
     if data.get("SchemaVersionId") is not None:
         out["schema_version_id"] = data["SchemaVersionId"]
     if data.get("SchemaVersionStatus") is not None:
         import capo_glue.types.schema_version_status
 
         out["schema_version_status"] = (
-            capo_glue.types.schema_version_status.deserialize_aws_json_1_1(
+            capo_glue.types.schema_version_status._deserialize_aws_json_1_1(
                 data["SchemaVersionStatus"]
             )
         )

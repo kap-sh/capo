@@ -30,7 +30,7 @@ class RepositoryTrigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryTrigger) -> dict:
+def _serialize_aws_json_1_1(value: RepositoryTrigger) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["destinationArn"] = value["destination_arn"]
@@ -39,20 +39,22 @@ def serialize_aws_json_1_1(value: RepositoryTrigger) -> dict:
     if "branches" in value:
         import capo_codecommit.types.branch_name_list
 
-        out["branches"] = capo_codecommit.types.branch_name_list.serialize_aws_json_1_1(
-            value["branches"]
+        out["branches"] = (
+            capo_codecommit.types.branch_name_list._serialize_aws_json_1_1(
+                value["branches"]
+            )
         )
     import capo_codecommit.types.repository_trigger_event_list
 
     out["events"] = (
-        capo_codecommit.types.repository_trigger_event_list.serialize_aws_json_1_1(
+        capo_codecommit.types.repository_trigger_event_list._serialize_aws_json_1_1(
             value["events"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RepositoryTrigger:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryTrigger:
     out: RepositoryTrigger = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -68,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryTrigger:
         import capo_codecommit.types.branch_name_list
 
         out["branches"] = (
-            capo_codecommit.types.branch_name_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.branch_name_list._deserialize_aws_json_1_1(
                 data["branches"]
             )
         )
@@ -76,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryTrigger:
         import capo_codecommit.types.repository_trigger_event_list
 
         out["events"] = (
-            capo_codecommit.types.repository_trigger_event_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_trigger_event_list._deserialize_aws_json_1_1(
                 data["events"]
             )
         )

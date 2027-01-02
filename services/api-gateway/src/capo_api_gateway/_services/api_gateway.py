@@ -333,7 +333,7 @@ class APIGatewayClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[APIGatewayClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -421,7 +421,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiKey")
         )
         input_: capo_api_gateway.types.create_api_key_request.CreateApiKeyRequest = {}
@@ -511,7 +511,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAuthorizer")
         )
         input_: capo_api_gateway.types.create_authorizer_request.CreateAuthorizerRequest = {
@@ -589,7 +589,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBasePathMapping")
         )
         input_: capo_api_gateway.types.create_base_path_mapping_request.CreateBasePathMappingRequest = {
@@ -671,7 +671,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_api_gateway.types.create_deployment_request.CreateDeploymentRequest = {
@@ -741,7 +741,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDocumentationPart")
         )
         input_: capo_api_gateway.types.create_documentation_part_request.CreateDocumentationPartRequest = {
@@ -799,7 +799,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDocumentationVersion")
         )
         input_: capo_api_gateway.types.create_documentation_version_request.CreateDocumentationVersionRequest = {
@@ -900,7 +900,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainName")
         )
         input_: capo_api_gateway.types.create_domain_name_request.CreateDomainNameRequest = {
@@ -989,7 +989,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainNameAccessAssociation")
         )
         input_: capo_api_gateway.types.create_domain_name_access_association_request.CreateDomainNameAccessAssociationRequest = {
@@ -1049,7 +1049,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModel")
         )
         input_: capo_api_gateway.types.create_model_request.CreateModelRequest = {
@@ -1115,7 +1115,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRequestValidator")
         )
         input_: capo_api_gateway.types.create_request_validator_request.CreateRequestValidatorRequest = {
@@ -1173,7 +1173,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResource")
         )
         input_: capo_api_gateway.types.create_resource_request.CreateResourceRequest = {
@@ -1262,7 +1262,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRestApi")
         )
         input_: capo_api_gateway.types.create_rest_api_request.CreateRestApiRequest = {
@@ -1364,7 +1364,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStage")
         )
         input_: capo_api_gateway.types.create_stage_request.CreateStageRequest = {
@@ -1446,7 +1446,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUsagePlan")
         )
         input_: capo_api_gateway.types.create_usage_plan_request.CreateUsagePlanRequest = {
@@ -1508,7 +1508,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUsagePlanKey")
         )
         input_: capo_api_gateway.types.create_usage_plan_key_request.CreateUsagePlanKeyRequest = {
@@ -1565,7 +1565,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcLink")
         )
         input_: capo_api_gateway.types.create_vpc_link_request.CreateVpcLinkRequest = {
@@ -1617,7 +1617,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiKey")
         )
         input_: capo_api_gateway.types.delete_api_key_request.DeleteApiKeyRequest = {
@@ -1666,7 +1666,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAuthorizer")
         )
         input_: capo_api_gateway.types.delete_authorizer_request.DeleteAuthorizerRequest = {
@@ -1718,7 +1718,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBasePathMapping")
         )
         input_: capo_api_gateway.types.delete_base_path_mapping_request.DeleteBasePathMappingRequest = {
@@ -1768,7 +1768,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClientCertificate")
         )
         input_: capo_api_gateway.types.delete_client_certificate_request.DeleteClientCertificateRequest = {
@@ -1818,7 +1818,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_api_gateway.types.delete_deployment_request.DeleteDeploymentRequest = {
@@ -1868,7 +1868,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDocumentationPart")
         )
         input_: capo_api_gateway.types.delete_documentation_part_request.DeleteDocumentationPartRequest = {
@@ -1918,7 +1918,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDocumentationVersion")
         )
         input_: capo_api_gateway.types.delete_documentation_version_request.DeleteDocumentationVersionRequest = {
@@ -1968,7 +1968,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainName")
         )
         input_: capo_api_gateway.types.delete_domain_name_request.DeleteDomainNameRequest = {
@@ -2017,7 +2017,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainNameAccessAssociation")
         )
         input_: capo_api_gateway.types.delete_domain_name_access_association_request.DeleteDomainNameAccessAssociationRequest = {
@@ -2066,7 +2066,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGatewayResponse")
         )
         input_: capo_api_gateway.types.delete_gateway_response_request.DeleteGatewayResponseRequest = {
@@ -2118,7 +2118,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_api_gateway.types.delete_integration_request.DeleteIntegrationRequest = {
@@ -2173,7 +2173,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationResponse")
         )
         input_: capo_api_gateway.types.delete_integration_response_request.DeleteIntegrationResponseRequest = {
@@ -2226,7 +2226,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMethod")
         )
         input_: capo_api_gateway.types.delete_method_request.DeleteMethodRequest = {
@@ -2281,7 +2281,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMethodResponse")
         )
         input_: capo_api_gateway.types.delete_method_response_request.DeleteMethodResponseRequest = {
@@ -2333,7 +2333,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModel")
         )
         input_: capo_api_gateway.types.delete_model_request.DeleteModelRequest = {
@@ -2383,7 +2383,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRequestValidator")
         )
         input_: capo_api_gateway.types.delete_request_validator_request.DeleteRequestValidatorRequest = {
@@ -2433,7 +2433,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResource")
         )
         input_: capo_api_gateway.types.delete_resource_request.DeleteResourceRequest = {
@@ -2481,7 +2481,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRestApi")
         )
         input_: capo_api_gateway.types.delete_rest_api_request.DeleteRestApiRequest = {
@@ -2531,7 +2531,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStage")
         )
         input_: capo_api_gateway.types.delete_stage_request.DeleteStageRequest = {
@@ -2579,7 +2579,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUsagePlan")
         )
         input_: capo_api_gateway.types.delete_usage_plan_request.DeleteUsagePlanRequest = {
@@ -2628,7 +2628,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUsagePlanKey")
         )
         input_: capo_api_gateway.types.delete_usage_plan_key_request.DeleteUsagePlanKeyRequest = {
@@ -2676,7 +2676,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcLink")
         )
         input_: capo_api_gateway.types.delete_vpc_link_request.DeleteVpcLinkRequest = {
@@ -2726,7 +2726,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FlushStageAuthorizersCache")
         )
         input_: capo_api_gateway.types.flush_stage_authorizers_cache_request.FlushStageAuthorizersCacheRequest = {
@@ -2777,7 +2777,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FlushStageCache")
         )
         input_: capo_api_gateway.types.flush_stage_cache_request.FlushStageCacheRequest = {
@@ -2831,7 +2831,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateClientCertificate")
         )
         input_: capo_api_gateway.types.generate_client_certificate_request.GenerateClientCertificateRequest = {}
@@ -2873,7 +2873,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccount")
         )
         input_: capo_api_gateway.types.get_account_request.GetAccountRequest = {}
@@ -2921,7 +2921,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiKey")
         )
         input_: capo_api_gateway.types.get_api_key_request.GetApiKeyRequest = {
@@ -2981,7 +2981,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiKeys")
         )
         input_: capo_api_gateway.types.get_api_keys_request.GetApiKeysRequest = {}
@@ -3069,7 +3069,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizer")
         )
         input_: capo_api_gateway.types.get_authorizer_request.GetAuthorizerRequest = {
@@ -3122,7 +3122,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizers")
         )
         input_: capo_api_gateway.types.get_authorizers_request.GetAuthorizersRequest = {
@@ -3178,7 +3178,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBasePathMapping")
         )
         input_: capo_api_gateway.types.get_base_path_mapping_request.GetBasePathMappingRequest = {
@@ -3237,7 +3237,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBasePathMappings")
         )
         input_: capo_api_gateway.types.get_base_path_mappings_request.GetBasePathMappingsRequest = {
@@ -3319,7 +3319,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClientCertificate")
         )
         input_: capo_api_gateway.types.get_client_certificate_request.GetClientCertificateRequest = {
@@ -3371,7 +3371,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClientCertificates")
         )
         input_: capo_api_gateway.types.get_client_certificates_request.GetClientCertificatesRequest = {}
@@ -3448,7 +3448,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_api_gateway.types.get_deployment_request.GetDeploymentRequest = {
@@ -3504,7 +3504,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployments")
         )
         input_: capo_api_gateway.types.get_deployments_request.GetDeploymentsRequest = {
@@ -3584,7 +3584,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentationPart")
         )
         input_: capo_api_gateway.types.get_documentation_part_request.GetDocumentationPartRequest = {
@@ -3651,7 +3651,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentationParts")
         )
         input_: capo_api_gateway.types.get_documentation_parts_request.GetDocumentationPartsRequest = {
@@ -3712,7 +3712,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentationVersion")
         )
         input_: capo_api_gateway.types.get_documentation_version_request.GetDocumentationVersionRequest = {
@@ -3767,7 +3767,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentationVersions")
         )
         input_: capo_api_gateway.types.get_documentation_versions_request.GetDocumentationVersionsRequest = {
@@ -3819,7 +3819,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainName")
         )
         input_: capo_api_gateway.types.get_domain_name_request.GetDomainNameRequest = {
@@ -3877,7 +3877,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainNameAccessAssociations")
         )
         input_: capo_api_gateway.types.get_domain_name_access_associations_request.GetDomainNameAccessAssociationsRequest = {}
@@ -3935,7 +3935,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainNames")
         )
         input_: capo_api_gateway.types.get_domain_names_request.GetDomainNamesRequest = {}
@@ -4025,7 +4025,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExport")
         )
         input_: capo_api_gateway.types.get_export_request.GetExportRequest = {
@@ -4081,7 +4081,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGatewayResponse")
         )
         input_: capo_api_gateway.types.get_gateway_response_request.GetGatewayResponseRequest = {
@@ -4136,7 +4136,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGatewayResponses")
         )
         input_: capo_api_gateway.types.get_gateway_responses_request.GetGatewayResponsesRequest = {
@@ -4190,7 +4190,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_api_gateway.types.get_integration_request.GetIntegrationRequest = {
@@ -4246,7 +4246,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationResponse")
         )
         input_: capo_api_gateway.types.get_integration_response_request.GetIntegrationResponseRequest = {
@@ -4298,7 +4298,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMethod")
         )
         input_: capo_api_gateway.types.get_method_request.GetMethodRequest = {
@@ -4351,7 +4351,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMethodResponse")
         )
         input_: capo_api_gateway.types.get_method_response_request.GetMethodResponseRequest = {
@@ -4404,7 +4404,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModel")
         )
         input_: capo_api_gateway.types.get_model_request.GetModelRequest = {
@@ -4459,7 +4459,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModels")
         )
         input_: capo_api_gateway.types.get_models_request.GetModelsRequest = {
@@ -4537,7 +4537,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelTemplate")
         )
         input_: capo_api_gateway.types.get_model_template_request.GetModelTemplateRequest = {
@@ -4588,7 +4588,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequestValidator")
         )
         input_: capo_api_gateway.types.get_request_validator_request.GetRequestValidatorRequest = {
@@ -4643,7 +4643,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRequestValidators")
         )
         input_: capo_api_gateway.types.get_request_validators_request.GetRequestValidatorsRequest = {
@@ -4696,7 +4696,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResource")
         )
         input_: capo_api_gateway.types.get_resource_request.GetResourceRequest = {
@@ -4753,7 +4753,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResources")
         )
         input_: capo_api_gateway.types.get_resources_request.GetResourcesRequest = {
@@ -4833,7 +4833,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRestApi")
         )
         input_: capo_api_gateway.types.get_rest_api_request.GetRestApiRequest = {
@@ -4883,7 +4883,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRestApis")
         )
         input_: capo_api_gateway.types.get_rest_apis_request.GetRestApisRequest = {}
@@ -4965,7 +4965,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSdk")
         )
         input_: capo_api_gateway.types.get_sdk_request.GetSdkRequest = {
@@ -5015,7 +5015,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSdkType")
         )
         input_: capo_api_gateway.types.get_sdk_type_request.GetSdkTypeRequest = {
@@ -5065,7 +5065,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSdkTypes")
         )
         input_: capo_api_gateway.types.get_sdk_types_request.GetSdkTypesRequest = {}
@@ -5117,7 +5117,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStage")
         )
         input_: capo_api_gateway.types.get_stage_request.GetStageRequest = {
@@ -5168,7 +5168,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStages")
         )
         input_: capo_api_gateway.types.get_stages_request.GetStagesRequest = {
@@ -5222,7 +5222,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTags")
         )
         input_: capo_api_gateway.types.get_tags_request.GetTagsRequest = {
@@ -5284,7 +5284,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsage")
         )
         input_: capo_api_gateway.types.get_usage_request.GetUsageRequest = {
@@ -5370,7 +5370,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsagePlan")
         )
         input_: capo_api_gateway.types.get_usage_plan_request.GetUsagePlanRequest = {
@@ -5418,7 +5418,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsagePlanKey")
         )
         input_: capo_api_gateway.types.get_usage_plan_key_request.GetUsagePlanKeyRequest = {
@@ -5473,7 +5473,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsagePlanKeys")
         )
         input_: capo_api_gateway.types.get_usage_plan_keys_request.GetUsagePlanKeysRequest = {
@@ -5559,7 +5559,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsagePlans")
         )
         input_: capo_api_gateway.types.get_usage_plans_request.GetUsagePlansRequest = {}
@@ -5635,7 +5635,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcLink")
         )
         input_: capo_api_gateway.types.get_vpc_link_request.GetVpcLinkRequest = {
@@ -5685,7 +5685,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcLinks")
         )
         input_: capo_api_gateway.types.get_vpc_links_request.GetVpcLinksRequest = {}
@@ -5763,7 +5763,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportApiKeys")
         )
         input_: capo_api_gateway.types.import_api_keys_request.ImportApiKeysRequest = {
@@ -5822,7 +5822,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportDocumentationParts")
         )
         input_: capo_api_gateway.types.import_documentation_parts_request.ImportDocumentationPartsRequest = {
@@ -5881,7 +5881,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportRestApi")
         )
         input_: capo_api_gateway.types.import_rest_api_request.ImportRestApiRequest = {
@@ -5947,7 +5947,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGatewayResponse")
         )
         input_: capo_api_gateway.types.put_gateway_response_request.PutGatewayResponseRequest = {
@@ -6053,7 +6053,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntegration")
         )
         input_: capo_api_gateway.types.put_integration_request.PutIntegrationRequest = {
@@ -6156,7 +6156,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntegrationResponse")
         )
         input_: capo_api_gateway.types.put_integration_response_request.PutIntegrationResponseRequest = {
@@ -6241,7 +6241,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMethod")
         )
         input_: capo_api_gateway.types.put_method_request.PutMethodRequest = {
@@ -6320,7 +6320,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMethodResponse")
         )
         input_: capo_api_gateway.types.put_method_response_request.PutMethodResponseRequest = {
@@ -6385,7 +6385,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRestApi")
         )
         input_: capo_api_gateway.types.put_rest_api_request.PutRestApiRequest = {
@@ -6441,7 +6441,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectDomainNameAccessAssociation")
         )
         input_: capo_api_gateway.types.reject_domain_name_access_association_request.RejectDomainNameAccessAssociationRequest = {
@@ -6492,7 +6492,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_api_gateway.types.tag_resource_request.TagResourceRequest = {
@@ -6563,7 +6563,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestInvokeAuthorizer")
         )
         input_: capo_api_gateway.types.test_invoke_authorizer_request.TestInvokeAuthorizerRequest = {
@@ -6646,7 +6646,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestInvokeMethod")
         )
         input_: capo_api_gateway.types.test_invoke_method_request.TestInvokeMethodRequest = {
@@ -6710,7 +6710,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_api_gateway.types.untag_resource_request.UntagResourceRequest = {
@@ -6761,7 +6761,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccount")
         )
         input_: capo_api_gateway.types.update_account_request.UpdateAccountRequest = {}
@@ -6813,7 +6813,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiKey")
         )
         input_: capo_api_gateway.types.update_api_key_request.UpdateApiKeyRequest = {
@@ -6869,7 +6869,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAuthorizer")
         )
         input_: capo_api_gateway.types.update_authorizer_request.UpdateAuthorizerRequest = {
@@ -6930,7 +6930,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBasePathMapping")
         )
         input_: capo_api_gateway.types.update_base_path_mapping_request.UpdateBasePathMappingRequest = {
@@ -6989,7 +6989,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClientCertificate")
         )
         input_: capo_api_gateway.types.update_client_certificate_request.UpdateClientCertificateRequest = {
@@ -7046,7 +7046,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeployment")
         )
         input_: capo_api_gateway.types.update_deployment_request.UpdateDeploymentRequest = {
@@ -7105,7 +7105,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDocumentationPart")
         )
         input_: capo_api_gateway.types.update_documentation_part_request.UpdateDocumentationPartRequest = {
@@ -7164,7 +7164,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDocumentationVersion")
         )
         input_: capo_api_gateway.types.update_documentation_version_request.UpdateDocumentationVersionRequest = {
@@ -7221,7 +7221,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainName")
         )
         input_: capo_api_gateway.types.update_domain_name_request.UpdateDomainNameRequest = {
@@ -7281,7 +7281,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayResponse")
         )
         input_: capo_api_gateway.types.update_gateway_response_request.UpdateGatewayResponseRequest = {
@@ -7340,7 +7340,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegration")
         )
         input_: capo_api_gateway.types.update_integration_request.UpdateIntegrationRequest = {
@@ -7404,7 +7404,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegrationResponse")
         )
         input_: capo_api_gateway.types.update_integration_response_request.UpdateIntegrationResponseRequest = {
@@ -7464,7 +7464,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMethod")
         )
         input_: capo_api_gateway.types.update_method_request.UpdateMethodRequest = {
@@ -7526,7 +7526,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMethodResponse")
         )
         input_: capo_api_gateway.types.update_method_response_request.UpdateMethodResponseRequest = {
@@ -7585,7 +7585,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModel")
         )
         input_: capo_api_gateway.types.update_model_request.UpdateModelRequest = {
@@ -7644,7 +7644,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRequestValidator")
         )
         input_: capo_api_gateway.types.update_request_validator_request.UpdateRequestValidatorRequest = {
@@ -7700,7 +7700,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResource")
         )
         input_: capo_api_gateway.types.update_resource_request.UpdateResourceRequest = {
@@ -7755,7 +7755,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRestApi")
         )
         input_: capo_api_gateway.types.update_rest_api_request.UpdateRestApiRequest = {
@@ -7811,7 +7811,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStage")
         )
         input_: capo_api_gateway.types.update_stage_request.UpdateStageRequest = {
@@ -7868,7 +7868,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUsage")
         )
         input_: capo_api_gateway.types.update_usage_request.UpdateUsageRequest = {
@@ -7923,7 +7923,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUsagePlan")
         )
         input_: capo_api_gateway.types.update_usage_plan_request.UpdateUsagePlanRequest = {
@@ -7977,7 +7977,7 @@ class APIGatewayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcLink")
         )
         input_: capo_api_gateway.types.update_vpc_link_request.UpdateVpcLinkRequest = {

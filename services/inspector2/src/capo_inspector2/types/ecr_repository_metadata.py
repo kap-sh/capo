@@ -18,7 +18,7 @@ class EcrRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcrRepositoryMetadata:
+def _deserialize_json(data: dict) -> EcrRepositoryMetadata:
     out: EcrRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

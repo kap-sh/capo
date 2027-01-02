@@ -14,6 +14,6 @@ class DeletePlaceIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePlaceIndexRequest) -> dict:
+def _serialize_json(value: DeletePlaceIndexRequest) -> dict:
     out: dict = {}
     return out

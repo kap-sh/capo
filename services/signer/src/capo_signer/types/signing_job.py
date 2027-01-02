@@ -51,36 +51,36 @@ class SigningJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SigningJob:
+def _deserialize_json(data: dict) -> SigningJob:
     out: SigningJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
     if data.get("source") is not None:
         import capo_signer.types.source
 
-        out["source"] = capo_signer.types.source.deserialize_json(data["source"])
+        out["source"] = capo_signer.types.source._deserialize_json(data["source"])
     if data.get("signedObject") is not None:
         import capo_signer.types.signed_object
 
-        out["signed_object"] = capo_signer.types.signed_object.deserialize_json(
+        out["signed_object"] = capo_signer.types.signed_object._deserialize_json(
             data["signedObject"]
         )
     if data.get("signingMaterial") is not None:
         import capo_signer.types.signing_material
 
-        out["signing_material"] = capo_signer.types.signing_material.deserialize_json(
+        out["signing_material"] = capo_signer.types.signing_material._deserialize_json(
             data["signingMaterial"]
         )
     if data.get("createdAt") is not None:
         import capo_signer.types.timestamp
 
-        out["created_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_signer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("status") is not None:
         import capo_signer.types.signing_status
 
-        out["status"] = capo_signer.types.signing_status.deserialize_json(
+        out["status"] = capo_signer.types.signing_status._deserialize_json(
             data["status"]
         )
     if data.get("isRevoked") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> SigningJob:
     if data.get("signatureExpiresAt") is not None:
         import capo_signer.types.timestamp
 
-        out["signature_expires_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["signature_expires_at"] = capo_signer.types.timestamp._deserialize_json(
             data["signatureExpiresAt"]
         )
     if data.get("jobOwner") is not None:

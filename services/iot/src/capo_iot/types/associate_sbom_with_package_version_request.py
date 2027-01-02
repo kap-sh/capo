@@ -22,9 +22,9 @@ class AssociateSbomWithPackageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSbomWithPackageVersionRequest) -> dict:
+def _serialize_json(value: AssociateSbomWithPackageVersionRequest) -> dict:
     out: dict = {}
     import capo_iot.types.sbom
 
-    out["sbom"] = capo_iot.types.sbom.serialize_json(value["sbom"])
+    out["sbom"] = capo_iot.types.sbom._serialize_json(value["sbom"])
     return out

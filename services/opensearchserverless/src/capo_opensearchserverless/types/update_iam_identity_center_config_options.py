@@ -21,7 +21,7 @@ class UpdateIamIdentityCenterConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateIamIdentityCenterConfigOptions) -> dict:
+def _serialize_aws_json_1_0(value: UpdateIamIdentityCenterConfigOptions) -> dict:
     out: dict = {}
     if "user_attribute" in value:
         out["userAttribute"] = value["user_attribute"]

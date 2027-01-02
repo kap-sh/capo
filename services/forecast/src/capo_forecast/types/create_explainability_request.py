@@ -37,27 +37,27 @@ class CreateExplainabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExplainabilityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExplainabilityRequest) -> dict:
     out: dict = {}
     out["ExplainabilityName"] = value["explainability_name"]
     out["ResourceArn"] = value["resource_arn"]
     import capo_forecast.types.explainability_config
 
     out["ExplainabilityConfig"] = (
-        capo_forecast.types.explainability_config.serialize_aws_json_1_1(
+        capo_forecast.types.explainability_config._serialize_aws_json_1_1(
             value["explainability_config"]
         )
     )
     if "data_source" in value:
         import capo_forecast.types.data_source
 
-        out["DataSource"] = capo_forecast.types.data_source.serialize_aws_json_1_1(
+        out["DataSource"] = capo_forecast.types.data_source._serialize_aws_json_1_1(
             value["data_source"]
         )
     if "schema" in value:
         import capo_forecast.types.schema
 
-        out["Schema"] = capo_forecast.types.schema.serialize_aws_json_1_1(
+        out["Schema"] = capo_forecast.types.schema._serialize_aws_json_1_1(
             value["schema"]
         )
     if "enable_visualization" in value:
@@ -69,14 +69,14 @@ def serialize_aws_json_1_1(value: CreateExplainabilityRequest) -> dict:
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateExplainabilityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExplainabilityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

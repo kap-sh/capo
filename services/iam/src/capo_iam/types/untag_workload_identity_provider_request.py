@@ -17,7 +17,7 @@ class UntagWorkloadIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UntagWorkloadIdentityProviderRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -31,6 +31,6 @@ def serialize_query(
     )
     import capo_iam.types.tag_key_list_type
 
-    capo_iam.types.tag_key_list_type.serialize_query(
+    capo_iam.types.tag_key_list_type._serialize_query(
         value["tag_keys"], pairs, f"{key_prefix}TagKeys"
     )

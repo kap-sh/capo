@@ -24,19 +24,19 @@ class CopyBlueprintStageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyBlueprintStageRequest) -> dict:
+def _serialize_json(value: CopyBlueprintStageRequest) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.blueprint_stage
 
     out["sourceStage"] = (
-        capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+        capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
             value["source_stage"]
         )
     )
     import capo_bedrock_data_automation.types.blueprint_stage
 
     out["targetStage"] = (
-        capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+        capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
             value["target_stage"]
         )
     )

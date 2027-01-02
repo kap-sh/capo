@@ -17,23 +17,23 @@ class EventLogConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventLogConfig) -> dict:
+def _serialize_json(value: EventLogConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.event_log_level
 
-    out["logLevel"] = capo_appsync.types.event_log_level.serialize_json(
+    out["logLevel"] = capo_appsync.types.event_log_level._serialize_json(
         value["log_level"]
     )
     out["cloudWatchLogsRoleArn"] = value["cloud_watch_logs_role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EventLogConfig:
+def _deserialize_json(data: dict) -> EventLogConfig:
     out: EventLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("logLevel") is not None:
         import capo_appsync.types.event_log_level
 
-        out["log_level"] = capo_appsync.types.event_log_level.deserialize_json(
+        out["log_level"] = capo_appsync.types.event_log_level._deserialize_json(
             data["logLevel"]
         )
     else:

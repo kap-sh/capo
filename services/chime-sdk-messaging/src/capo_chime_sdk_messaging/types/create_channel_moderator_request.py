@@ -18,7 +18,7 @@ class CreateChannelModeratorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelModeratorRequest) -> dict:
+def _serialize_json(value: CreateChannelModeratorRequest) -> dict:
     out: dict = {}
     out["ChannelModeratorArn"] = value["channel_moderator_arn"]
     return out

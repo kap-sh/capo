@@ -12,7 +12,7 @@ class NotFound_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> NotFound_:
+def _deserialize_xml(el: Element) -> NotFound_:
     out: NotFound_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -36,7 +36,7 @@ class NotFound(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "NotFound":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

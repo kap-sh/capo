@@ -13,20 +13,20 @@ StackInstanceResourceDriftsSummaries: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummaries:
+def _deserialize_query(el: Element) -> StackInstanceResourceDriftsSummaries:
     import capo_cloudformation.types.stack_instance_resource_drifts_summary
 
     out: StackInstanceResourceDriftsSummaries = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.stack_instance_resource_drifts_summary.deserialize_query(
+            capo_cloudformation.types.stack_instance_resource_drifts_summary._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> StackInstanceResourceDriftsSummaries:
     import capo_cloudformation.types.stack_instance_resource_drifts_summary
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: StackInstanceResourceDriftsSummaries = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.stack_instance_resource_drifts_summary.deserialize_query(
+            capo_cloudformation.types.stack_instance_resource_drifts_summary._deserialize_query(
                 child
             )
         )

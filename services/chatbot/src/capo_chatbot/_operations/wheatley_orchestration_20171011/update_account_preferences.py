@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "UpdateAccountPreferencesException":
-            raise capo_chatbot.errors.update_account_preferences_exception.UpdateAccountPreferencesException.from_json(
+            raise capo_chatbot.errors.update_account_preferences_exception.UpdateAccountPreferencesException._from_json(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> (
     capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult
 ):
-    out: capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult = capo_chatbot.types.update_account_preferences_result.deserialize_json(
+    out: capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult = capo_chatbot.types.update_account_preferences_result._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> (
     capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult
 ):
-    out: capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult = capo_chatbot.types.update_account_preferences_result.deserialize_json(
+    out: capo_chatbot.types.update_account_preferences_result.UpdateAccountPreferencesResult = capo_chatbot.types.update_account_preferences_result._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chatbot.types.update_account_preferences_request.serialize_json(input_),
+        capo_chatbot.types.update_account_preferences_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

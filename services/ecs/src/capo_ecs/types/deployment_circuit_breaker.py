@@ -24,7 +24,7 @@ class DeploymentCircuitBreaker(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentCircuitBreaker) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentCircuitBreaker) -> dict:
     out: dict = {}
     out["enable"] = value.get("enable", False)
     out["rollback"] = value.get("rollback", False)
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: DeploymentCircuitBreaker) -> dict:
         import capo_ecs.types.threshold_configuration
 
         out["thresholdConfiguration"] = (
-            capo_ecs.types.threshold_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.threshold_configuration._serialize_aws_json_1_1(
                 value["threshold_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentCircuitBreaker:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentCircuitBreaker:
     out: DeploymentCircuitBreaker = {}  # type: ignore[typeddict-item]
     if data.get("enable") is not None:
         out["enable"] = data["enable"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentCircuitBreaker:
         import capo_ecs.types.threshold_configuration
 
         out["threshold_configuration"] = (
-            capo_ecs.types.threshold_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.threshold_configuration._deserialize_aws_json_1_1(
                 data["thresholdConfiguration"]
             )
         )

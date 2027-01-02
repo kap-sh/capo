@@ -17,13 +17,13 @@ class ListDeploymentInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDeploymentInstancesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListDeploymentInstancesOutput:
     out: ListDeploymentInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instancesList") is not None:
         import capo_codedeploy.types.instances_list
 
         out["instances_list"] = (
-            capo_codedeploy.types.instances_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.instances_list._deserialize_aws_json_1_1(
                 data["instancesList"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentInstancesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDeploymentInstancesOutput:
+def _deserialize_cbor(data: dict) -> ListDeploymentInstancesOutput:
     out: ListDeploymentInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instancesList") is not None:
         import capo_codedeploy.types.instances_list
 
-        out["instances_list"] = capo_codedeploy.types.instances_list.deserialize_cbor(
+        out["instances_list"] = capo_codedeploy.types.instances_list._deserialize_cbor(
             data["instancesList"]
         )
     if data.get("nextToken") is not None:

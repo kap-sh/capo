@@ -21,9 +21,9 @@ IpamPolicyState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> IpamPolicyState:
+def _from_ec2_query_text(text: str) -> IpamPolicyState:
     return cast(IpamPolicyState, text)
 
 
-def deserialize_ec2_query(el: Element) -> IpamPolicyState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpamPolicyState:
+    return _from_ec2_query_text(el.text or "")

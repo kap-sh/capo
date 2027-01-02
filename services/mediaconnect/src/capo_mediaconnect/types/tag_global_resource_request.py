@@ -16,12 +16,12 @@ class TagGlobalResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagGlobalResourceRequest) -> dict:
+def _serialize_json(value: TagGlobalResourceRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["tags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
+        out["tags"] = capo_mediaconnect.types.__map_of_string._serialize_json(
             value["tags"]
         )
     return out

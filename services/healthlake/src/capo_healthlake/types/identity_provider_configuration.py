@@ -29,12 +29,12 @@ class IdentityProviderConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentityProviderConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IdentityProviderConfiguration) -> dict:
     out: dict = {}
     import capo_healthlake.types.authorization_strategy
 
     out["AuthorizationStrategy"] = (
-        capo_healthlake.types.authorization_strategy.serialize_aws_json_1_0(
+        capo_healthlake.types.authorization_strategy._serialize_aws_json_1_0(
             value["authorization_strategy"]
         )
     )
@@ -48,13 +48,13 @@ def serialize_aws_json_1_0(value: IdentityProviderConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IdentityProviderConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IdentityProviderConfiguration:
     out: IdentityProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizationStrategy") is not None:
         import capo_healthlake.types.authorization_strategy
 
         out["authorization_strategy"] = (
-            capo_healthlake.types.authorization_strategy.deserialize_aws_json_1_0(
+            capo_healthlake.types.authorization_strategy._deserialize_aws_json_1_0(
                 data["AuthorizationStrategy"]
             )
         )

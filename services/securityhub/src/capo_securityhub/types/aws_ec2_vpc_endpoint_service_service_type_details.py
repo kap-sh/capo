@@ -14,14 +14,14 @@ class AwsEc2VpcEndpointServiceServiceTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcEndpointServiceServiceTypeDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcEndpointServiceServiceTypeDetails) -> dict:
     out: dict = {}
     if "service_type" in value:
         out["ServiceType"] = value["service_type"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceServiceTypeDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceServiceTypeDetails:
     out: AwsEc2VpcEndpointServiceServiceTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("ServiceType") is not None:
         out["service_type"] = data["ServiceType"]

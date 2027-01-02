@@ -10,9 +10,9 @@ ContentKeyPeriodTiming: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentKeyPeriodTiming) -> str:
+def _serialize_json(value: ContentKeyPeriodTiming) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentKeyPeriodTiming:
+def _deserialize_json(data: str) -> ContentKeyPeriodTiming:
     return cast(ContentKeyPeriodTiming, data)

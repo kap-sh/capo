@@ -16,20 +16,20 @@ class BatchDeleteDelegationByAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteDelegationByAssessmentResponse:
+def _deserialize_json(data: dict) -> BatchDeleteDelegationByAssessmentResponse:
     out: BatchDeleteDelegationByAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_auditmanager.types.batch_delete_delegation_by_assessment_errors
 
         out["errors"] = (
-            capo_auditmanager.types.batch_delete_delegation_by_assessment_errors.deserialize_json(
+            capo_auditmanager.types.batch_delete_delegation_by_assessment_errors._deserialize_json(
                 data["errors"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchDeleteDelegationByAssessmentResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

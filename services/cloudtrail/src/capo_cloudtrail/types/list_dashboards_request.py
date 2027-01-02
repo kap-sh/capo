@@ -25,14 +25,14 @@ class ListDashboardsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDashboardsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDashboardsRequest) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["NamePrefix"] = value["name_prefix"]
     if "type" in value:
         import capo_cloudtrail.types.dashboard_type
 
-        out["Type"] = capo_cloudtrail.types.dashboard_type.serialize_aws_json_1_1(
+        out["Type"] = capo_cloudtrail.types.dashboard_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "next_token" in value:

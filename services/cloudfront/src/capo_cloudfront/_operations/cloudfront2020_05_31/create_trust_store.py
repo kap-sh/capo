@@ -56,27 +56,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_trust_store_result.CreateTrustStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+        out["trust_store"] = capo_cloudfront.types.trust_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -103,7 +103,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_trust_store_result.CreateTrustStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+        out["trust_store"] = capo_cloudfront.types.trust_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -161,7 +161,7 @@ def build_request(
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "ca_certificates_bundle_source" in input_:
-        capo_cloudfront.types.ca_certificates_bundle_source.serialize_xml(
+        capo_cloudfront.types.ca_certificates_bundle_source._serialize_xml(
             input_["ca_certificates_bundle_source"], root, "CaCertificatesBundleSource"
         )
     if "use_client_certificate_ocsp_endpoint" in input_:
@@ -169,7 +169,7 @@ def build_request(
             "true" if input_["use_client_certificate_ocsp_endpoint"] else "false"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

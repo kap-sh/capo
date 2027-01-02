@@ -18,14 +18,14 @@ PortRange = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortRange) -> dict:
+def _serialize_json(value: PortRange) -> dict:
     out: dict = {}
     out["from"] = value.get("from", 0)
     out["to"] = value.get("to", 0)
     return out
 
 
-def deserialize_json(data: dict) -> PortRange:
+def _deserialize_json(data: dict) -> PortRange:
     out: PortRange = {}  # type: ignore[typeddict-item]
     if data.get("from") is not None:
         out["from"] = data["from"]

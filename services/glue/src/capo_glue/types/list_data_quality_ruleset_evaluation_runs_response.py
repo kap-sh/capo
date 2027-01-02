@@ -19,7 +19,7 @@ class ListDataQualityRulesetEvaluationRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListDataQualityRulesetEvaluationRunsResponse:
     out: ListDataQualityRulesetEvaluationRunsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.data_quality_ruleset_evaluation_run_list
 
         out["runs"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_run_list.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_ruleset_evaluation_run_list._deserialize_aws_json_1_1(
                 data["Runs"]
             )
         )

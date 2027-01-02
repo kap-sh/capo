@@ -22,7 +22,7 @@ class ListCostCategoryResourceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostCategoryResourceAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCostCategoryResourceAssociationsRequest) -> dict:
     out: dict = {}
     if "cost_category_arn" in value:
         out["CostCategoryArn"] = value["cost_category_arn"]

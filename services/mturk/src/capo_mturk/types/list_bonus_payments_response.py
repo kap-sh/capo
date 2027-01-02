@@ -19,7 +19,7 @@ class ListBonusPaymentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBonusPaymentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListBonusPaymentsResponse:
     out: ListBonusPaymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NumResults") is not None:
         out["num_results"] = data["NumResults"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListBonusPaymentsResponse:
         import capo_mturk.types.bonus_payment_list
 
         out["bonus_payments"] = (
-            capo_mturk.types.bonus_payment_list.deserialize_aws_json_1_1(
+            capo_mturk.types.bonus_payment_list._deserialize_aws_json_1_1(
                 data["BonusPayments"]
             )
         )

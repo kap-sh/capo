@@ -14,12 +14,12 @@ class JobExecutionStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobExecutionStatusDetails:
+def _deserialize_json(data: dict) -> JobExecutionStatusDetails:
     out: JobExecutionStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("detailsMap") is not None:
         import capo_iot.types.details_map
 
-        out["details_map"] = capo_iot.types.details_map.deserialize_json(
+        out["details_map"] = capo_iot.types.details_map._deserialize_json(
             data["detailsMap"]
         )
     return out

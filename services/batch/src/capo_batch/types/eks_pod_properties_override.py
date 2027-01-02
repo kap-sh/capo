@@ -23,26 +23,28 @@ class EksPodPropertiesOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPodPropertiesOverride) -> dict:
+def _serialize_json(value: EksPodPropertiesOverride) -> dict:
     out: dict = {}
     if "containers" in value:
         import capo_batch.types.eks_container_override_list
 
-        out["containers"] = capo_batch.types.eks_container_override_list.serialize_json(
-            value["containers"]
+        out["containers"] = (
+            capo_batch.types.eks_container_override_list._serialize_json(
+                value["containers"]
+            )
         )
     if "init_containers" in value:
         import capo_batch.types.eks_container_override_list
 
         out["initContainers"] = (
-            capo_batch.types.eks_container_override_list.serialize_json(
+            capo_batch.types.eks_container_override_list._serialize_json(
                 value["init_containers"]
             )
         )
     if "metadata" in value:
         import capo_batch.types.eks_metadata
 
-        out["metadata"] = capo_batch.types.eks_metadata.serialize_json(
+        out["metadata"] = capo_batch.types.eks_metadata._serialize_json(
             value["metadata"]
         )
     return out

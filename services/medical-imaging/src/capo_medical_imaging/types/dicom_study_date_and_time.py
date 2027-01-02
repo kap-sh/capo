@@ -19,7 +19,7 @@ class DICOMStudyDateAndTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DICOMStudyDateAndTime) -> dict:
+def _serialize_json(value: DICOMStudyDateAndTime) -> dict:
     out: dict = {}
     out["DICOMStudyDate"] = value["dicom_study_date"]
     if "dicom_study_time" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: DICOMStudyDateAndTime) -> dict:
     return out
 
 
-def redact_sensitive(value: DICOMStudyDateAndTime) -> dict[str, Any]:
+def _redact_sensitive(value: DICOMStudyDateAndTime) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_study_date" in value:
         out["dicom_study_date"] = "*** Sensitive Data Redacted ***"

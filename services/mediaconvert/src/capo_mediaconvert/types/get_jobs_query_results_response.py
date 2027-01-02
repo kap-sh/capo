@@ -20,12 +20,12 @@ class GetJobsQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobsQueryResultsResponse:
+def _deserialize_json(data: dict) -> GetJobsQueryResultsResponse:
     out: GetJobsQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_mediaconvert.types.__list_of_job
 
-        out["jobs"] = capo_mediaconvert.types.__list_of_job.deserialize_json(
+        out["jobs"] = capo_mediaconvert.types.__list_of_job._deserialize_json(
             data["jobs"]
         )
     if data.get("nextToken") is not None:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetJobsQueryResultsResponse:
     if data.get("status") is not None:
         import capo_mediaconvert.types.jobs_query_status
 
-        out["status"] = capo_mediaconvert.types.jobs_query_status.deserialize_json(
+        out["status"] = capo_mediaconvert.types.jobs_query_status._deserialize_json(
             data["status"]
         )
     return out

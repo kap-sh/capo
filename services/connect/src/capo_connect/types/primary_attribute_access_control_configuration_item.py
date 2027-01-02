@@ -16,26 +16,26 @@ class PrimaryAttributeAccessControlConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryAttributeAccessControlConfigurationItem) -> dict:
+def _serialize_json(value: PrimaryAttributeAccessControlConfigurationItem) -> dict:
     out: dict = {}
     if "primary_attribute_values" in value:
         import capo_connect.types.primary_attribute_values_set
 
         out["PrimaryAttributeValues"] = (
-            capo_connect.types.primary_attribute_values_set.serialize_json(
+            capo_connect.types.primary_attribute_values_set._serialize_json(
                 value["primary_attribute_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrimaryAttributeAccessControlConfigurationItem:
+def _deserialize_json(data: dict) -> PrimaryAttributeAccessControlConfigurationItem:
     out: PrimaryAttributeAccessControlConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryAttributeValues") is not None:
         import capo_connect.types.primary_attribute_values_set
 
         out["primary_attribute_values"] = (
-            capo_connect.types.primary_attribute_values_set.deserialize_json(
+            capo_connect.types.primary_attribute_values_set._deserialize_json(
                 data["PrimaryAttributeValues"]
             )
         )

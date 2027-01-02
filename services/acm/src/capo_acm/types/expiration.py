@@ -16,10 +16,10 @@ class Expiration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Expiration) -> dict:
+def _serialize_aws_json_1_1(value: Expiration) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm.types.time_type
 
-    out["Type"] = capo_acm.types.time_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_acm.types.time_type._serialize_aws_json_1_1(value["type"])
     return out

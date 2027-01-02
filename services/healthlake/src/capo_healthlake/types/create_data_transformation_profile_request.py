@@ -34,17 +34,17 @@ class CreateDataTransformationProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDataTransformationProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDataTransformationProfileRequest) -> dict:
     out: dict = {}
     import capo_healthlake.types.source_format
 
-    out["SourceFormat"] = capo_healthlake.types.source_format.serialize_aws_json_1_0(
+    out["SourceFormat"] = capo_healthlake.types.source_format._serialize_aws_json_1_0(
         value["source_format"]
     )
     import capo_healthlake.types.create_data_transformation_profile_source
 
     out["Source"] = (
-        capo_healthlake.types.create_data_transformation_profile_source.serialize_aws_json_1_0(
+        capo_healthlake.types.create_data_transformation_profile_source._serialize_aws_json_1_0(
             value["source"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileRequest) -> dic
     if "tags" in value:
         import capo_healthlake.types.tag_map
 
-        out["Tags"] = capo_healthlake.types.tag_map.serialize_aws_json_1_0(
+        out["Tags"] = capo_healthlake.types.tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:
@@ -64,13 +64,13 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileRequest) -> dic
     return out
 
 
-def redact_sensitive(value: CreateDataTransformationProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataTransformationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_healthlake.types.create_data_transformation_profile_source
 
         out["source"] = (
-            capo_healthlake.types.create_data_transformation_profile_source.redact_sensitive(
+            capo_healthlake.types.create_data_transformation_profile_source._redact_sensitive(
                 value["source"]
             )
         )

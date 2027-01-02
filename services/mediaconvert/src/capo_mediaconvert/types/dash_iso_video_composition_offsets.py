@@ -10,9 +10,9 @@ DashIsoVideoCompositionOffsets: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoVideoCompositionOffsets) -> str:
+def _serialize_json(value: DashIsoVideoCompositionOffsets) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoVideoCompositionOffsets:
+def _deserialize_json(data: str) -> DashIsoVideoCompositionOffsets:
     return cast(DashIsoVideoCompositionOffsets, data)

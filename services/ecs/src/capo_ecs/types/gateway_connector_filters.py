@@ -14,23 +14,23 @@ class GatewayConnectorFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnectorFilters) -> dict:
+def _serialize_aws_json_1_1(value: GatewayConnectorFilters) -> dict:
     out: dict = {}
     if "access_types" in value:
         import capo_ecs.types.access_type_list
 
-        out["accessTypes"] = capo_ecs.types.access_type_list.serialize_aws_json_1_1(
+        out["accessTypes"] = capo_ecs.types.access_type_list._serialize_aws_json_1_1(
             value["access_types"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectorFilters:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectorFilters:
     out: GatewayConnectorFilters = {}  # type: ignore[typeddict-item]
     if data.get("accessTypes") is not None:
         import capo_ecs.types.access_type_list
 
-        out["access_types"] = capo_ecs.types.access_type_list.deserialize_aws_json_1_1(
+        out["access_types"] = capo_ecs.types.access_type_list._deserialize_aws_json_1_1(
             data["accessTypes"]
         )
     return out

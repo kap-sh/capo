@@ -17,12 +17,12 @@ class SqlStatementResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SqlStatementResult:
+def _deserialize_json(data: dict) -> SqlStatementResult:
     out: SqlStatementResult = {}  # type: ignore[typeddict-item]
     if data.get("resultFrame") is not None:
         import capo_rds_data.types.result_frame
 
-        out["result_frame"] = capo_rds_data.types.result_frame.deserialize_json(
+        out["result_frame"] = capo_rds_data.types.result_frame._deserialize_json(
             data["resultFrame"]
         )
     if data.get("numberOfRecordsUpdated") is not None:

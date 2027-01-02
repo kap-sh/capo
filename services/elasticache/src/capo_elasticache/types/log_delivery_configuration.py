@@ -37,13 +37,13 @@ class LogDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LogDeliveryConfiguration:
+def _deserialize_query(el: Element) -> LogDeliveryConfiguration:
     out: LogDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     child_log_type = el.find("LogType")
     if child_log_type is not None:
         import capo_elasticache.types.log_type
 
-        out["log_type"] = capo_elasticache.types.log_type.deserialize_query(
+        out["log_type"] = capo_elasticache.types.log_type._deserialize_query(
             child_log_type
         )
     child_destination_type = el.find("DestinationType")
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> LogDeliveryConfiguration:
         import capo_elasticache.types.destination_type
 
         out["destination_type"] = (
-            capo_elasticache.types.destination_type.deserialize_query(
+            capo_elasticache.types.destination_type._deserialize_query(
                 child_destination_type
             )
         )
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> LogDeliveryConfiguration:
         import capo_elasticache.types.destination_details
 
         out["destination_details"] = (
-            capo_elasticache.types.destination_details.deserialize_query(
+            capo_elasticache.types.destination_details._deserialize_query(
                 child_destination_details
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> LogDeliveryConfiguration:
     if child_log_format is not None:
         import capo_elasticache.types.log_format
 
-        out["log_format"] = capo_elasticache.types.log_format.deserialize_query(
+        out["log_format"] = capo_elasticache.types.log_format._deserialize_query(
             child_log_format
         )
     child_status = el.find("Status")
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> LogDeliveryConfiguration:
         import capo_elasticache.types.log_delivery_configuration_status
 
         out["status"] = (
-            capo_elasticache.types.log_delivery_configuration_status.deserialize_query(
+            capo_elasticache.types.log_delivery_configuration_status._deserialize_query(
                 child_status
             )
         )

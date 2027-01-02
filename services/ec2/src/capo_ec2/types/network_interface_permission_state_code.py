@@ -13,9 +13,9 @@ NetworkInterfacePermissionStateCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> NetworkInterfacePermissionStateCode:
+def _from_ec2_query_text(text: str) -> NetworkInterfacePermissionStateCode:
     return cast(NetworkInterfacePermissionStateCode, text)
 
 
-def deserialize_ec2_query(el: Element) -> NetworkInterfacePermissionStateCode:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> NetworkInterfacePermissionStateCode:
+    return _from_ec2_query_text(el.text or "")

@@ -10,9 +10,9 @@ TimeDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeDimension) -> str:
+def _serialize_json(value: TimeDimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimeDimension:
+def _deserialize_json(data: str) -> TimeDimension:
     return cast(TimeDimension, data)

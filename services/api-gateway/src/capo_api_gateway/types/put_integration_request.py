@@ -71,11 +71,11 @@ class PutIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntegrationRequest) -> dict:
+def _serialize_json(value: PutIntegrationRequest) -> dict:
     out: dict = {}
     import capo_api_gateway.types.integration_type
 
-    out["type"] = capo_api_gateway.types.integration_type.serialize_json(value["type"])
+    out["type"] = capo_api_gateway.types.integration_type._serialize_json(value["type"])
     if "integration_http_method" in value:
         out["httpMethod"] = value["integration_http_method"]
     if "uri" in value:
@@ -83,7 +83,7 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
     if "connection_type" in value:
         import capo_api_gateway.types.connection_type
 
-        out["connectionType"] = capo_api_gateway.types.connection_type.serialize_json(
+        out["connectionType"] = capo_api_gateway.types.connection_type._serialize_json(
             value["connection_type"]
         )
     if "connection_id" in value:
@@ -94,7 +94,7 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["requestParameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["request_parameters"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["requestTemplates"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["request_templates"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_api_gateway.types.list_of_string
 
         out["cacheKeyParameters"] = (
-            capo_api_gateway.types.list_of_string.serialize_json(
+            capo_api_gateway.types.list_of_string._serialize_json(
                 value["cache_key_parameters"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_api_gateway.types.content_handling_strategy
 
         out["contentHandling"] = (
-            capo_api_gateway.types.content_handling_strategy.serialize_json(
+            capo_api_gateway.types.content_handling_strategy._serialize_json(
                 value["content_handling"]
             )
         )
@@ -131,14 +131,14 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
     if "tls_config" in value:
         import capo_api_gateway.types.tls_config
 
-        out["tlsConfig"] = capo_api_gateway.types.tls_config.serialize_json(
+        out["tlsConfig"] = capo_api_gateway.types.tls_config._serialize_json(
             value["tls_config"]
         )
     if "response_transfer_mode" in value:
         import capo_api_gateway.types.response_transfer_mode
 
         out["responseTransferMode"] = (
-            capo_api_gateway.types.response_transfer_mode.serialize_json(
+            capo_api_gateway.types.response_transfer_mode._serialize_json(
                 value["response_transfer_mode"]
             )
         )

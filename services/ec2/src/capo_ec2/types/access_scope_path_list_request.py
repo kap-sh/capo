@@ -11,7 +11,7 @@ AccessScopePathListRequest: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AccessScopePathListRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,6 +19,6 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.access_scope_path_request
 
-        capo_ec2.types.access_scope_path_request.serialize_ec2_query(
+        capo_ec2.types.access_scope_path_request._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )

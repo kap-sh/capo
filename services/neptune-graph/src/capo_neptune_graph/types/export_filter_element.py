@@ -16,26 +16,26 @@ class ExportFilterElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilterElement) -> dict:
+def _serialize_json(value: ExportFilterElement) -> dict:
     out: dict = {}
     if "properties" in value:
         import capo_neptune_graph.types.export_filter_property_map
 
         out["properties"] = (
-            capo_neptune_graph.types.export_filter_property_map.serialize_json(
+            capo_neptune_graph.types.export_filter_property_map._serialize_json(
                 value["properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportFilterElement:
+def _deserialize_json(data: dict) -> ExportFilterElement:
     out: ExportFilterElement = {}  # type: ignore[typeddict-item]
     if data.get("properties") is not None:
         import capo_neptune_graph.types.export_filter_property_map
 
         out["properties"] = (
-            capo_neptune_graph.types.export_filter_property_map.deserialize_json(
+            capo_neptune_graph.types.export_filter_property_map._deserialize_json(
                 data["properties"]
             )
         )

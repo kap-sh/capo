@@ -11,12 +11,14 @@ ServiceNameAndResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceNameAndResourceTypeList:
+def _deserialize_json(data: list) -> ServiceNameAndResourceTypeList:
     import capo_ram.types.service_name_and_resource_type
 
     out: ServiceNameAndResourceTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ram.types.service_name_and_resource_type.deserialize_json(item))
+        out.append(
+            capo_ram.types.service_name_and_resource_type._deserialize_json(item)
+        )
     return out

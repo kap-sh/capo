@@ -11,13 +11,13 @@ BatchGetPolicyInputList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetPolicyInputList) -> list:
+def _serialize_aws_json_1_0(value: BatchGetPolicyInputList) -> list:
     import capo_verifiedpermissions.types.batch_get_policy_input_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_verifiedpermissions.types.batch_get_policy_input_item.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.batch_get_policy_input_item._serialize_aws_json_1_0(
                 item
             )
         )

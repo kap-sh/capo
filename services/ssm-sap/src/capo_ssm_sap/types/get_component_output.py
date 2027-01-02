@@ -17,16 +17,16 @@ class GetComponentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetComponentOutput:
+def _deserialize_json(data: dict) -> GetComponentOutput:
     out: GetComponentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Component") is not None:
         import capo_ssm_sap.types.component
 
-        out["component"] = capo_ssm_sap.types.component.deserialize_json(
+        out["component"] = capo_ssm_sap.types.component._deserialize_json(
             data["Component"]
         )
     if data.get("Tags") is not None:
         import capo_ssm_sap.types.tag_map
 
-        out["tags"] = capo_ssm_sap.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_ssm_sap.types.tag_map._deserialize_json(data["Tags"])
     return out

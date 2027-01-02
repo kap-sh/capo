@@ -17,12 +17,12 @@ class MultiConditionalBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiConditionalBranch) -> dict:
+def _serialize_json(value: MultiConditionalBranch) -> dict:
     out: dict = {}
     if "condition" in value:
         import capo_pinpoint.types.simple_condition
 
-        out["Condition"] = capo_pinpoint.types.simple_condition.serialize_json(
+        out["Condition"] = capo_pinpoint.types.simple_condition._serialize_json(
             value["condition"]
         )
     if "next_activity" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: MultiConditionalBranch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiConditionalBranch:
+def _deserialize_json(data: dict) -> MultiConditionalBranch:
     out: MultiConditionalBranch = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_pinpoint.types.simple_condition
 
-        out["condition"] = capo_pinpoint.types.simple_condition.deserialize_json(
+        out["condition"] = capo_pinpoint.types.simple_condition._deserialize_json(
             data["Condition"]
         )
     if data.get("NextActivity") is not None:

@@ -27,29 +27,29 @@ class CreateGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGroupOutput:
+def _deserialize_json(data: dict) -> CreateGroupOutput:
     out: CreateGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_resource_groups.types.group
 
-        out["group"] = capo_resource_groups.types.group.deserialize_json(data["Group"])
+        out["group"] = capo_resource_groups.types.group._deserialize_json(data["Group"])
     if data.get("ResourceQuery") is not None:
         import capo_resource_groups.types.resource_query
 
         out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
+            capo_resource_groups.types.resource_query._deserialize_json(
                 data["ResourceQuery"]
             )
         )
     if data.get("Tags") is not None:
         import capo_resource_groups.types.tags
 
-        out["tags"] = capo_resource_groups.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_resource_groups.types.tags._deserialize_json(data["Tags"])
     if data.get("GroupConfiguration") is not None:
         import capo_resource_groups.types.group_configuration
 
         out["group_configuration"] = (
-            capo_resource_groups.types.group_configuration.deserialize_json(
+            capo_resource_groups.types.group_configuration._deserialize_json(
                 data["GroupConfiguration"]
             )
         )

@@ -30,16 +30,16 @@ class CreateIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationInput) -> dict:
+def _serialize_json(value: CreateIntegrationInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.provider
 
-    out["provider"] = capo_securityagent.types.provider.serialize_json(
+    out["provider"] = capo_securityagent.types.provider._serialize_json(
         value["provider"]
     )
     import capo_securityagent.types.provider_input
 
-    out["input"] = capo_securityagent.types.provider_input.serialize_json(
+    out["input"] = capo_securityagent.types.provider_input._serialize_json(
         value["input"]
     )
     out["integrationDisplayName"] = value["integration_display_name"]
@@ -48,18 +48,18 @@ def serialize_json(value: CreateIntegrationInput) -> dict:
     if "tags" in value:
         import capo_securityagent.types.tag_map
 
-        out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_securityagent.types.tag_map._serialize_json(value["tags"])
     if "private_connection_name" in value:
         out["privateConnectionName"] = value["private_connection_name"]
     return out
 
 
-def redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_securityagent.types.provider_input
 
-        out["input"] = capo_securityagent.types.provider_input.redact_sensitive(
+        out["input"] = capo_securityagent.types.provider_input._redact_sensitive(
             value["input"]
         )
     return out

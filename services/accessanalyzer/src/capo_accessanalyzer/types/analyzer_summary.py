@@ -45,7 +45,7 @@ class AnalyzerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzerSummary:
+def _deserialize_json(data: dict) -> AnalyzerSummary:
     out: AnalyzerSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AnalyzerSummary:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -75,14 +75,14 @@ def deserialize_json(data: dict) -> AnalyzerSummary:
         import capo_accessanalyzer.types.timestamp
 
         out["last_resource_analyzed_at"] = (
-            capo_accessanalyzer.types.timestamp.deserialize_json(
+            capo_accessanalyzer.types.timestamp._deserialize_json(
                 data["lastResourceAnalyzedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_accessanalyzer.types.tags_map
 
-        out["tags"] = capo_accessanalyzer.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_accessanalyzer.types.tags_map._deserialize_json(data["tags"])
     if data.get("status") is not None:
         out["status"] = data["status"]
     else:
@@ -90,14 +90,16 @@ def deserialize_json(data: dict) -> AnalyzerSummary:
     if data.get("statusReason") is not None:
         import capo_accessanalyzer.types.status_reason
 
-        out["status_reason"] = capo_accessanalyzer.types.status_reason.deserialize_json(
-            data["statusReason"]
+        out["status_reason"] = (
+            capo_accessanalyzer.types.status_reason._deserialize_json(
+                data["statusReason"]
+            )
         )
     if data.get("configuration") is not None:
         import capo_accessanalyzer.types.analyzer_configuration
 
         out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.deserialize_json(
+            capo_accessanalyzer.types.analyzer_configuration._deserialize_json(
                 data["configuration"]
             )
         )

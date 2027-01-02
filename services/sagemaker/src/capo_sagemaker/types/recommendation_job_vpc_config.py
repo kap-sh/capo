@@ -21,13 +21,13 @@ class RecommendationJobVpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobVpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobVpcConfig) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_sagemaker.types.recommendation_job_vpc_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.recommendation_job_vpc_security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: RecommendationJobVpcConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_vpc_subnets
 
         out["Subnets"] = (
-            capo_sagemaker.types.recommendation_job_vpc_subnets.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_subnets._serialize_aws_json_1_1(
                 value["subnets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobVpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobVpcConfig:
     out: RecommendationJobVpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_sagemaker.types.recommendation_job_vpc_security_group_ids
 
         out["security_group_ids"] = (
-            capo_sagemaker.types.recommendation_job_vpc_security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobVpcConfig:
         import capo_sagemaker.types.recommendation_job_vpc_subnets
 
         out["subnets"] = (
-            capo_sagemaker.types.recommendation_job_vpc_subnets.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_subnets._deserialize_aws_json_1_1(
                 data["Subnets"]
             )
         )

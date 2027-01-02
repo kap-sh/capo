@@ -48,27 +48,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_polly.errors.conflict_exception.ConflictException.from_json(
+            raise capo_polly.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_polly.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_polly.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_polly.errors.validation_exception.ValidationException.from_json(
+            raise capo_polly.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_response(
 ) -> capo_polly.types.start_speech_synthesis_stream_output.StartSpeechSynthesisStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_polly.types.start_speech_synthesis_stream_event_stream.deserialize_event_json,
+        capo_polly.types.start_speech_synthesis_stream_event_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -97,7 +97,7 @@ async def async_handle_response(
 ) -> capo_polly.types.start_speech_synthesis_stream_output.StartSpeechSynthesisStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_polly.types.start_speech_synthesis_stream_event_stream.deserialize_event_json,
+        capo_polly.types.start_speech_synthesis_stream_event_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -160,11 +160,11 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "engine" in input_:
-        headers["x-amzn-Engine"] = capo_polly.types.engine.serialize_json(
+        headers["x-amzn-Engine"] = capo_polly.types.engine._serialize_json(
             input_["engine"]
         )
     if "language_code" in input_:
-        headers["x-amzn-LanguageCode"] = capo_polly.types.language_code.serialize_json(
+        headers["x-amzn-LanguageCode"] = capo_polly.types.language_code._serialize_json(
             input_["language_code"]
         )
     if "lexicon_names" in input_:
@@ -172,19 +172,19 @@ def build_request(
             item for item in input_["lexicon_names"]
         )
     if "output_format" in input_:
-        headers["x-amzn-OutputFormat"] = capo_polly.types.output_format.serialize_json(
+        headers["x-amzn-OutputFormat"] = capo_polly.types.output_format._serialize_json(
             input_["output_format"]
         )
     if "sample_rate" in input_:
         headers["x-amzn-SampleRate"] = input_["sample_rate"]
     if "voice_id" in input_:
-        headers["x-amzn-VoiceId"] = capo_polly.types.voice_id.serialize_json(
+        headers["x-amzn-VoiceId"] = capo_polly.types.voice_id._serialize_json(
             input_["voice_id"]
         )
 
     body = capo_polly._iter.map_sync_iterator(
         input_["action_stream"],
-        capo_polly.types.start_speech_synthesis_stream_action_stream.serialize_event_json,
+        capo_polly.types.start_speech_synthesis_stream_action_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -235,11 +235,11 @@ def async_build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "engine" in input_:
-        headers["x-amzn-Engine"] = capo_polly.types.engine.serialize_json(
+        headers["x-amzn-Engine"] = capo_polly.types.engine._serialize_json(
             input_["engine"]
         )
     if "language_code" in input_:
-        headers["x-amzn-LanguageCode"] = capo_polly.types.language_code.serialize_json(
+        headers["x-amzn-LanguageCode"] = capo_polly.types.language_code._serialize_json(
             input_["language_code"]
         )
     if "lexicon_names" in input_:
@@ -247,19 +247,19 @@ def async_build_request(
             item for item in input_["lexicon_names"]
         )
     if "output_format" in input_:
-        headers["x-amzn-OutputFormat"] = capo_polly.types.output_format.serialize_json(
+        headers["x-amzn-OutputFormat"] = capo_polly.types.output_format._serialize_json(
             input_["output_format"]
         )
     if "sample_rate" in input_:
         headers["x-amzn-SampleRate"] = input_["sample_rate"]
     if "voice_id" in input_:
-        headers["x-amzn-VoiceId"] = capo_polly.types.voice_id.serialize_json(
+        headers["x-amzn-VoiceId"] = capo_polly.types.voice_id._serialize_json(
             input_["voice_id"]
         )
 
     body = capo_polly._iter.map_async_iterator(
         input_["action_stream"],
-        capo_polly.types.start_speech_synthesis_stream_action_stream.serialize_event_json,
+        capo_polly.types.start_speech_synthesis_stream_action_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

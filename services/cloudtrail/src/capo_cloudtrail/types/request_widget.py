@@ -22,21 +22,21 @@ class RequestWidget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestWidget) -> dict:
+def _serialize_aws_json_1_1(value: RequestWidget) -> dict:
     out: dict = {}
     out["QueryStatement"] = value["query_statement"]
     if "query_parameters" in value:
         import capo_cloudtrail.types.query_parameters
 
         out["QueryParameters"] = (
-            capo_cloudtrail.types.query_parameters.serialize_aws_json_1_1(
+            capo_cloudtrail.types.query_parameters._serialize_aws_json_1_1(
                 value["query_parameters"]
             )
         )
     import capo_cloudtrail.types.view_properties_map
 
     out["ViewProperties"] = (
-        capo_cloudtrail.types.view_properties_map.serialize_aws_json_1_1(
+        capo_cloudtrail.types.view_properties_map._serialize_aws_json_1_1(
             value["view_properties"]
         )
     )

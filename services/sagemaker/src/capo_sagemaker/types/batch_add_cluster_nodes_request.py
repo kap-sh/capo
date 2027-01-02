@@ -22,7 +22,7 @@ class BatchAddClusterNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchAddClusterNodesRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchAddClusterNodesRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     if "client_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: BatchAddClusterNodesRequest) -> dict:
         import capo_sagemaker.types.add_cluster_node_specification_list
 
         out["NodesToAdd"] = (
-            capo_sagemaker.types.add_cluster_node_specification_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.add_cluster_node_specification_list._serialize_aws_json_1_1(
                 value["nodes_to_add"]
             )
         )

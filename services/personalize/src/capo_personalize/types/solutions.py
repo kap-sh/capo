@@ -9,7 +9,7 @@ Solutions: TypeAlias = list["capo_personalize.types.solution_summary.SolutionSum
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Solutions:
+def _deserialize_aws_json_1_1(data: list) -> Solutions:
     import capo_personalize.types.solution_summary
 
     out: Solutions = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Solutions:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.solution_summary.deserialize_aws_json_1_1(item)
+            capo_personalize.types.solution_summary._deserialize_aws_json_1_1(item)
         )
     return out

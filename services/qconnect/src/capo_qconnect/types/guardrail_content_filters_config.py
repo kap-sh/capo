@@ -11,18 +11,18 @@ GuardrailContentFiltersConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFiltersConfig) -> list:
+def _serialize_json(value: GuardrailContentFiltersConfig) -> list:
     import capo_qconnect.types.guardrail_content_filter_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.guardrail_content_filter_config.serialize_json(item)
+            capo_qconnect.types.guardrail_content_filter_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> GuardrailContentFiltersConfig:
+def _deserialize_json(data: list) -> GuardrailContentFiltersConfig:
     import capo_qconnect.types.guardrail_content_filter_config
 
     out: GuardrailContentFiltersConfig = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> GuardrailContentFiltersConfig:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.guardrail_content_filter_config.deserialize_json(item)
+            capo_qconnect.types.guardrail_content_filter_config._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailContentFiltersConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailContentFiltersConfig) -> list[Any]:
     import capo_qconnect.types.guardrail_content_filter_config
 
     return [
-        capo_qconnect.types.guardrail_content_filter_config.redact_sensitive(item)
+        capo_qconnect.types.guardrail_content_filter_config._redact_sensitive(item)
         for item in value
     ]

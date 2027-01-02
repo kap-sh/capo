@@ -24,13 +24,13 @@ class GetPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
     out: GetPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("managementAccountRateTypeSelections") is not None:
         import capo_bcm_pricing_calculator.types.rate_types
 
         out["management_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.rate_types._deserialize_aws_json_1_0(
                 data["managementAccountRateTypeSelections"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
         import capo_bcm_pricing_calculator.types.rate_types
 
         out["member_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.rate_types._deserialize_aws_json_1_0(
                 data["memberAccountRateTypeSelections"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
         import capo_bcm_pricing_calculator.types.rate_types
 
         out["standalone_account_rate_type_selections"] = (
-            capo_bcm_pricing_calculator.types.rate_types.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.rate_types._deserialize_aws_json_1_0(
                 data["standaloneAccountRateTypeSelections"]
             )
         )

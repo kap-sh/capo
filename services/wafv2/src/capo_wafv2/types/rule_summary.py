@@ -17,14 +17,14 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleSummary:
+def _deserialize_aws_json_1_1(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Action") is not None:
         import capo_wafv2.types.rule_action
 
-        out["action"] = capo_wafv2.types.rule_action.deserialize_aws_json_1_1(
+        out["action"] = capo_wafv2.types.rule_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     return out

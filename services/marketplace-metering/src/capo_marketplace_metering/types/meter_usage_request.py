@@ -43,13 +43,15 @@ class MeterUsageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MeterUsageRequest) -> dict:
+def _serialize_aws_json_1_1(value: MeterUsageRequest) -> dict:
     out: dict = {}
     out["ProductCode"] = value["product_code"]
     import capo_marketplace_metering.types.timestamp
 
-    out["Timestamp"] = capo_marketplace_metering.types.timestamp.serialize_aws_json_1_1(
-        value["timestamp"]
+    out["Timestamp"] = (
+        capo_marketplace_metering.types.timestamp._serialize_aws_json_1_1(
+            value["timestamp"]
+        )
     )
     out["UsageDimension"] = value["usage_dimension"]
     if "usage_quantity" in value:
@@ -62,7 +64,7 @@ def serialize_aws_json_1_1(value: MeterUsageRequest) -> dict:
         import capo_marketplace_metering.types.usage_allocations
 
         out["UsageAllocations"] = (
-            capo_marketplace_metering.types.usage_allocations.serialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_allocations._serialize_aws_json_1_1(
                 value["usage_allocations"]
             )
         )

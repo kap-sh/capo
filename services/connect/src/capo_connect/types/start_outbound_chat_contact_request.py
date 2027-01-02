@@ -52,28 +52,28 @@ class StartOutboundChatContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOutboundChatContactRequest) -> dict:
+def _serialize_json(value: StartOutboundChatContactRequest) -> dict:
     out: dict = {}
     import capo_connect.types.endpoint
 
-    out["SourceEndpoint"] = capo_connect.types.endpoint.serialize_json(
+    out["SourceEndpoint"] = capo_connect.types.endpoint._serialize_json(
         value["source_endpoint"]
     )
     import capo_connect.types.endpoint
 
-    out["DestinationEndpoint"] = capo_connect.types.endpoint.serialize_json(
+    out["DestinationEndpoint"] = capo_connect.types.endpoint._serialize_json(
         value["destination_endpoint"]
     )
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.segment_attributes
 
-    out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
+    out["SegmentAttributes"] = capo_connect.types.segment_attributes._serialize_json(
         value["segment_attributes"]
     )
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     out["ContactFlowId"] = value["contact_flow_id"]
@@ -83,21 +83,21 @@ def serialize_json(value: StartOutboundChatContactRequest) -> dict:
         import capo_connect.types.participant_details
 
         out["ParticipantDetails"] = (
-            capo_connect.types.participant_details.serialize_json(
+            capo_connect.types.participant_details._serialize_json(
                 value["participant_details"]
             )
         )
     if "initial_system_message" in value:
         import capo_connect.types.chat_message
 
-        out["InitialSystemMessage"] = capo_connect.types.chat_message.serialize_json(
+        out["InitialSystemMessage"] = capo_connect.types.chat_message._serialize_json(
             value["initial_system_message"]
         )
     if "initial_templated_system_message" in value:
         import capo_connect.types.templated_message_config
 
         out["InitialTemplatedSystemMessage"] = (
-            capo_connect.types.templated_message_config.serialize_json(
+            capo_connect.types.templated_message_config._serialize_json(
                 value["initial_templated_system_message"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: StartOutboundChatContactRequest) -> dict:
         import capo_connect.types.supported_messaging_content_types
 
         out["SupportedMessagingContentTypes"] = (
-            capo_connect.types.supported_messaging_content_types.serialize_json(
+            capo_connect.types.supported_messaging_content_types._serialize_json(
                 value["supported_messaging_content_types"]
             )
         )

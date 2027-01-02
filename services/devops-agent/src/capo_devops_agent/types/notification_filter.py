@@ -26,13 +26,13 @@ class NotificationFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationFilter) -> dict:
+def _serialize_json(value: NotificationFilter) -> dict:
     out: dict = {}
     if "priorities" in value:
         import capo_devops_agent.types.notification_filter_priority_list
 
         out["priorities"] = (
-            capo_devops_agent.types.notification_filter_priority_list.serialize_json(
+            capo_devops_agent.types.notification_filter_priority_list._serialize_json(
                 value["priorities"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: NotificationFilter) -> dict:
         import capo_devops_agent.types.notification_filter_association_id_list
 
         out["sourceAssociationIds"] = (
-            capo_devops_agent.types.notification_filter_association_id_list.serialize_json(
+            capo_devops_agent.types.notification_filter_association_id_list._serialize_json(
                 value["source_association_ids"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: NotificationFilter) -> dict:
         import capo_devops_agent.types.notification_filter_triage_outcome_list
 
         out["excludedTriageOutcomes"] = (
-            capo_devops_agent.types.notification_filter_triage_outcome_list.serialize_json(
+            capo_devops_agent.types.notification_filter_triage_outcome_list._serialize_json(
                 value["excluded_triage_outcomes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationFilter:
+def _deserialize_json(data: dict) -> NotificationFilter:
     out: NotificationFilter = {}  # type: ignore[typeddict-item]
     if data.get("priorities") is not None:
         import capo_devops_agent.types.notification_filter_priority_list
 
         out["priorities"] = (
-            capo_devops_agent.types.notification_filter_priority_list.deserialize_json(
+            capo_devops_agent.types.notification_filter_priority_list._deserialize_json(
                 data["priorities"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> NotificationFilter:
         import capo_devops_agent.types.notification_filter_association_id_list
 
         out["source_association_ids"] = (
-            capo_devops_agent.types.notification_filter_association_id_list.deserialize_json(
+            capo_devops_agent.types.notification_filter_association_id_list._deserialize_json(
                 data["sourceAssociationIds"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> NotificationFilter:
         import capo_devops_agent.types.notification_filter_triage_outcome_list
 
         out["excluded_triage_outcomes"] = (
-            capo_devops_agent.types.notification_filter_triage_outcome_list.deserialize_json(
+            capo_devops_agent.types.notification_filter_triage_outcome_list._deserialize_json(
                 data["excludedTriageOutcomes"]
             )
         )

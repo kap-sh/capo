@@ -33,7 +33,7 @@ class CreateQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["queueName"] = value["queue_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
         import capo_pcs.types.compute_node_group_configuration_list
 
         out["computeNodeGroupConfigurations"] = (
-            capo_pcs.types.compute_node_group_configuration_list.serialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_configuration_list._serialize_aws_json_1_0(
                 value["compute_node_group_configurations"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
         import capo_pcs.types.queue_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.queue_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.queue_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
     if "tags" in value:
         import capo_pcs.types.request_tag_map
 
-        out["tags"] = capo_pcs.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_pcs.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

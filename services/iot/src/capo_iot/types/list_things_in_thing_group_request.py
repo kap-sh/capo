@@ -23,6 +23,6 @@ class ListThingsInThingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThingsInThingGroupRequest) -> dict:
+def _serialize_json(value: ListThingsInThingGroupRequest) -> dict:
     out: dict = {}
     return out

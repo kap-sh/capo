@@ -20,7 +20,7 @@ class ListPagesByContactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPagesByContactRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPagesByContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     if "next_token" in value:

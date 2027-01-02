@@ -26,7 +26,7 @@ class UpdateSecurityRequirementPackInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityRequirementPackInput) -> dict:
+def _serialize_json(value: UpdateSecurityRequirementPackInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     if "name" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateSecurityRequirementPackInput) -> dict:
         import capo_securityagent.types.security_requirement_pack_status
 
         out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.serialize_json(
+            capo_securityagent.types.security_requirement_pack_status._serialize_json(
                 value["status"]
             )
         )

@@ -30,7 +30,7 @@ class CreateSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionInput) -> dict:
+def _serialize_json(value: CreateSubscriptionInput) -> dict:
     out: dict = {}
     out["planFamily"] = value["plan_family"]
     out["planTier"] = value["plan_tier"]
@@ -38,14 +38,14 @@ def serialize_json(value: CreateSubscriptionInput) -> dict:
         out["usageLevel"] = value["usage_level"]
     import capo_pricing_plan_manager.types.resource_arns
 
-    out["resourceArns"] = capo_pricing_plan_manager.types.resource_arns.serialize_json(
+    out["resourceArns"] = capo_pricing_plan_manager.types.resource_arns._serialize_json(
         value["resource_arns"]
     )
     if "approval_mode" in value:
         import capo_pricing_plan_manager.types.approval_mode
 
         out["approvalMode"] = (
-            capo_pricing_plan_manager.types.approval_mode.serialize_json(
+            capo_pricing_plan_manager.types.approval_mode._serialize_json(
                 value["approval_mode"]
             )
         )

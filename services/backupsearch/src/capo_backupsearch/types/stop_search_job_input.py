@@ -14,6 +14,6 @@ class StopSearchJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopSearchJobInput) -> dict:
+def _serialize_json(value: StopSearchJobInput) -> dict:
     out: dict = {}
     return out

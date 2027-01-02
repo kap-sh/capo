@@ -27,7 +27,7 @@ class FlowTraceNodeOutputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceNodeOutputField:
+def _deserialize_json(data: dict) -> FlowTraceNodeOutputField:
     out: FlowTraceNodeOutputField = {}  # type: ignore[typeddict-item]
     if data.get("nodeOutputName") is not None:
         out["node_output_name"] = data["nodeOutputName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FlowTraceNodeOutputField:
         import capo_bedrock_agent_runtime.types.flow_trace_node_output_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.flow_trace_node_output_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_trace_node_output_content._deserialize_json(
                 data["content"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> FlowTraceNodeOutputField:
         import capo_bedrock_agent_runtime.types.flow_trace_node_output_next_list
 
         out["next"] = (
-            capo_bedrock_agent_runtime.types.flow_trace_node_output_next_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_trace_node_output_next_list._deserialize_json(
                 data["next"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FlowTraceNodeOutputField:
         import capo_bedrock_agent_runtime.types.flow_node_io_data_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_node_io_data_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_node_io_data_type._deserialize_json(
                 data["type"]
             )
         )

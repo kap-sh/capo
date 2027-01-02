@@ -17,13 +17,13 @@ class ListLicensesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLicensesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLicensesResponse:
     out: ListLicensesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Licenses") is not None:
         import capo_license_manager.types.license_list
 
         out["licenses"] = (
-            capo_license_manager.types.license_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_list._deserialize_aws_json_1_1(
                 data["Licenses"]
             )
         )

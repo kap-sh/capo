@@ -16,25 +16,25 @@ class AlarmSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AlarmSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "alarms" in value:
         import capo_auto_scaling.types.alarm_list
 
-        capo_auto_scaling.types.alarm_list.serialize_query(
+        capo_auto_scaling.types.alarm_list._serialize_query(
             value["alarms"], pairs, f"{key_prefix}Alarms"
         )
 
 
-def deserialize_query(el: Element) -> AlarmSpecification:
+def _deserialize_query(el: Element) -> AlarmSpecification:
     out: AlarmSpecification = {}  # type: ignore[typeddict-item]
     child_alarms = el.find("Alarms")
     if child_alarms is not None:
         import capo_auto_scaling.types.alarm_list
 
-        out["alarms"] = capo_auto_scaling.types.alarm_list.deserialize_query(
+        out["alarms"] = capo_auto_scaling.types.alarm_list._deserialize_query(
             child_alarms
         )
     return out

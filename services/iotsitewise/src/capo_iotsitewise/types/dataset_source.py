@@ -20,34 +20,34 @@ class DatasetSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSource) -> dict:
+def _serialize_json(value: DatasetSource) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.dataset_source_type
 
-    out["sourceType"] = capo_iotsitewise.types.dataset_source_type.serialize_json(
+    out["sourceType"] = capo_iotsitewise.types.dataset_source_type._serialize_json(
         value["source_type"]
     )
     import capo_iotsitewise.types.dataset_source_format
 
-    out["sourceFormat"] = capo_iotsitewise.types.dataset_source_format.serialize_json(
+    out["sourceFormat"] = capo_iotsitewise.types.dataset_source_format._serialize_json(
         value["source_format"]
     )
     if "source_detail" in value:
         import capo_iotsitewise.types.source_detail
 
-        out["sourceDetail"] = capo_iotsitewise.types.source_detail.serialize_json(
+        out["sourceDetail"] = capo_iotsitewise.types.source_detail._serialize_json(
             value["source_detail"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetSource:
+def _deserialize_json(data: dict) -> DatasetSource:
     out: DatasetSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_iotsitewise.types.dataset_source_type
 
         out["source_type"] = (
-            capo_iotsitewise.types.dataset_source_type.deserialize_json(
+            capo_iotsitewise.types.dataset_source_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DatasetSource:
         import capo_iotsitewise.types.dataset_source_format
 
         out["source_format"] = (
-            capo_iotsitewise.types.dataset_source_format.deserialize_json(
+            capo_iotsitewise.types.dataset_source_format._deserialize_json(
                 data["sourceFormat"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DatasetSource:
     if data.get("sourceDetail") is not None:
         import capo_iotsitewise.types.source_detail
 
-        out["source_detail"] = capo_iotsitewise.types.source_detail.deserialize_json(
+        out["source_detail"] = capo_iotsitewise.types.source_detail._deserialize_json(
             data["sourceDetail"]
         )
     return out

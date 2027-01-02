@@ -14,14 +14,14 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSource) -> dict:
+def _serialize_aws_json_1_1(value: DataSource) -> dict:
     out: dict = {}
     if "data_location" in value:
         out["dataLocation"] = value["data_location"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("dataLocation") is not None:
         out["data_location"] = data["dataLocation"]

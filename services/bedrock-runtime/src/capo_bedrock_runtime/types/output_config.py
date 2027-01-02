@@ -16,12 +16,12 @@ class OutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputConfig) -> dict:
+def _serialize_json(value: OutputConfig) -> dict:
     out: dict = {}
     if "text_format" in value:
         import capo_bedrock_runtime.types.output_format
 
-        out["textFormat"] = capo_bedrock_runtime.types.output_format.serialize_json(
+        out["textFormat"] = capo_bedrock_runtime.types.output_format._serialize_json(
             value["text_format"]
         )
     if "effort" in value:
@@ -29,12 +29,12 @@ def serialize_json(value: OutputConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: OutputConfig) -> dict[str, Any]:
+def _redact_sensitive(value: OutputConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_format" in value:
         import capo_bedrock_runtime.types.output_format
 
-        out["text_format"] = capo_bedrock_runtime.types.output_format.redact_sensitive(
+        out["text_format"] = capo_bedrock_runtime.types.output_format._redact_sensitive(
             value["text_format"]
         )
     return out

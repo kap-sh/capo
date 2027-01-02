@@ -20,7 +20,7 @@ class CreateDirectoryRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDirectoryRegistrationRequest) -> dict:
+def _serialize_json(value: CreateDirectoryRegistrationRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "client_token" in value:
@@ -28,5 +28,5 @@ def serialize_json(value: CreateDirectoryRegistrationRequest) -> dict:
     if "tags" in value:
         import capo_pca_connector_ad.types.tags
 
-        out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_pca_connector_ad.types.tags._serialize_json(value["tags"])
     return out

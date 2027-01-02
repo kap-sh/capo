@@ -20,7 +20,7 @@ class ListCustomLineItemVersionsBillingPeriodRangeFilter(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemVersionsBillingPeriodRangeFilter) -> dict:
+def _serialize_json(value: ListCustomLineItemVersionsBillingPeriodRangeFilter) -> dict:
     out: dict = {}
     if "start_billing_period" in value:
         out["StartBillingPeriod"] = value["start_billing_period"]

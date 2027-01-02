@@ -11,18 +11,18 @@ AwsSecurityFindingIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSecurityFindingIdentifierList) -> list:
+def _serialize_json(value: AwsSecurityFindingIdentifierList) -> list:
     import capo_securityhub.types.aws_security_finding_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_security_finding_identifier.serialize_json(item)
+            capo_securityhub.types.aws_security_finding_identifier._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsSecurityFindingIdentifierList:
+def _deserialize_json(data: list) -> AwsSecurityFindingIdentifierList:
     import capo_securityhub.types.aws_security_finding_identifier
 
     out: AwsSecurityFindingIdentifierList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> AwsSecurityFindingIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_security_finding_identifier.deserialize_json(
+            capo_securityhub.types.aws_security_finding_identifier._deserialize_json(
                 item
             )
         )

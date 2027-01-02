@@ -29,13 +29,13 @@ class ResponseChunk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseChunk:
+def _deserialize_json(data: dict) -> ResponseChunk:
     out: ResponseChunk = {}  # type: ignore[typeddict-item]
     if data.get("contentStart") is not None:
         import capo_bedrock_agentcore.types.content_start_event
 
         out["content_start"] = (
-            capo_bedrock_agentcore.types.content_start_event.deserialize_json(
+            capo_bedrock_agentcore.types.content_start_event._deserialize_json(
                 data["contentStart"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ResponseChunk:
         import capo_bedrock_agentcore.types.content_delta_event
 
         out["content_delta"] = (
-            capo_bedrock_agentcore.types.content_delta_event.deserialize_json(
+            capo_bedrock_agentcore.types.content_delta_event._deserialize_json(
                 data["contentDelta"]
             )
         )
@@ -51,17 +51,17 @@ def deserialize_json(data: dict) -> ResponseChunk:
         import capo_bedrock_agentcore.types.content_stop_event
 
         out["content_stop"] = (
-            capo_bedrock_agentcore.types.content_stop_event.deserialize_json(
+            capo_bedrock_agentcore.types.content_stop_event._deserialize_json(
                 data["contentStop"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> ResponseChunk:
+def _deserialize_event_json(message: Message) -> ResponseChunk:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ResponseChunk = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

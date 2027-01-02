@@ -20,12 +20,14 @@ class SearchContactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchContactsResponse:
+def _deserialize_json(data: dict) -> SearchContactsResponse:
     out: SearchContactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Contacts") is not None:
         import capo_connect.types.contacts
 
-        out["contacts"] = capo_connect.types.contacts.deserialize_json(data["Contacts"])
+        out["contacts"] = capo_connect.types.contacts._deserialize_json(
+            data["Contacts"]
+        )
     else:
         out["contacts"] = []
     if data.get("NextToken") is not None:
@@ -35,12 +37,12 @@ def deserialize_json(data: dict) -> SearchContactsResponse:
     return out
 
 
-def redact_sensitive(value: SearchContactsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchContactsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contacts" in value:
         import capo_connect.types.contacts
 
-        out["contacts"] = capo_connect.types.contacts.redact_sensitive(
+        out["contacts"] = capo_connect.types.contacts._redact_sensitive(
             value["contacts"]
         )
     return out

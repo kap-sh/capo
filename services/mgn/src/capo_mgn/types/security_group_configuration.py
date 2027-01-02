@@ -16,24 +16,26 @@ class SecurityGroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupConfiguration) -> dict:
+def _serialize_json(value: SecurityGroupConfiguration) -> dict:
     out: dict = {}
     if "associations" in value:
         import capo_mgn.types.security_group_associations
 
-        out["associations"] = capo_mgn.types.security_group_associations.serialize_json(
-            value["associations"]
+        out["associations"] = (
+            capo_mgn.types.security_group_associations._serialize_json(
+                value["associations"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecurityGroupConfiguration:
+def _deserialize_json(data: dict) -> SecurityGroupConfiguration:
     out: SecurityGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("associations") is not None:
         import capo_mgn.types.security_group_associations
 
         out["associations"] = (
-            capo_mgn.types.security_group_associations.deserialize_json(
+            capo_mgn.types.security_group_associations._deserialize_json(
                 data["associations"]
             )
         )

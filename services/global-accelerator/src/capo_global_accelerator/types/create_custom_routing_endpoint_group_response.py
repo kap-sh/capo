@@ -16,13 +16,13 @@ class CreateCustomRoutingEndpointGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingEndpointGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingEndpointGroupResponse:
     out: CreateCustomRoutingEndpointGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroup") is not None:
         import capo_global_accelerator.types.custom_routing_endpoint_group
 
         out["endpoint_group"] = (
-            capo_global_accelerator.types.custom_routing_endpoint_group.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_endpoint_group._deserialize_aws_json_1_1(
                 data["EndpointGroup"]
             )
         )

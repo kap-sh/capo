@@ -29,19 +29,19 @@ class Ec2NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2NetworkInterface:
+def _deserialize_json(data: dict) -> Ec2NetworkInterface:
     out: Ec2NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("ipv6Addresses") is not None:
         import capo_guardduty.types.ipv6_addresses
 
-        out["ipv6_addresses"] = capo_guardduty.types.ipv6_addresses.deserialize_json(
+        out["ipv6_addresses"] = capo_guardduty.types.ipv6_addresses._deserialize_json(
             data["ipv6Addresses"]
         )
     if data.get("privateIpAddresses") is not None:
         import capo_guardduty.types.private_ip_addresses
 
         out["private_ip_addresses"] = (
-            capo_guardduty.types.private_ip_addresses.deserialize_json(
+            capo_guardduty.types.private_ip_addresses._deserialize_json(
                 data["privateIpAddresses"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Ec2NetworkInterface:
     if data.get("securityGroups") is not None:
         import capo_guardduty.types.security_groups
 
-        out["security_groups"] = capo_guardduty.types.security_groups.deserialize_json(
+        out["security_groups"] = capo_guardduty.types.security_groups._deserialize_json(
             data["securityGroups"]
         )
     if data.get("subNetId") is not None:
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> Ec2NetworkInterface:
     return out
 
 
-def redact_sensitive(value: Ec2NetworkInterface) -> dict[str, Any]:
+def _redact_sensitive(value: Ec2NetworkInterface) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_ip_addresses" in value:
         import capo_guardduty.types.private_ip_addresses
 
         out["private_ip_addresses"] = (
-            capo_guardduty.types.private_ip_addresses.redact_sensitive(
+            capo_guardduty.types.private_ip_addresses._redact_sensitive(
                 value["private_ip_addresses"]
             )
         )

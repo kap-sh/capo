@@ -14,12 +14,12 @@ class DataUpdateRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataUpdateRequestDetails) -> dict:
+def _serialize_json(value: DataUpdateRequestDetails) -> dict:
     out: dict = {}
     if "data_updated_at" in value:
         import capo_dataexchange.types.timestamp
 
-        out["DataUpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
+        out["DataUpdatedAt"] = capo_dataexchange.types.timestamp._serialize_json(
             value["data_updated_at"]
         )
     return out

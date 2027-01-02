@@ -19,7 +19,7 @@ TargetAction: TypeAlias = TargetActionCreateSnapshotMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetAction) -> dict:
+def _serialize_aws_json_1_1(value: TargetAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: TargetAction) -> dict:
         import capo_redshift_serverless.types.create_snapshot_schedule_action_parameters
 
         return {
-            "createSnapshot": capo_redshift_serverless.types.create_snapshot_schedule_action_parameters.serialize_aws_json_1_1(
+            "createSnapshot": capo_redshift_serverless.types.create_snapshot_schedule_action_parameters._serialize_aws_json_1_1(
                 value["createSnapshot"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: TargetAction) -> dict:
         raise SerializationError("TargetAction: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetAction:
+def _deserialize_aws_json_1_1(data: dict) -> TargetAction:
     if data.get("createSnapshot") is not None:
         import capo_redshift_serverless.types.create_snapshot_schedule_action_parameters
 
         return {
-            "createSnapshot": capo_redshift_serverless.types.create_snapshot_schedule_action_parameters.deserialize_aws_json_1_1(
+            "createSnapshot": capo_redshift_serverless.types.create_snapshot_schedule_action_parameters._deserialize_aws_json_1_1(
                 data["createSnapshot"]
             )
         }

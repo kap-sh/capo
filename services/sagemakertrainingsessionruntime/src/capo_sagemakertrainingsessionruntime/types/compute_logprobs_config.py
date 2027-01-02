@@ -16,12 +16,12 @@ class ComputeLogprobsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeLogprobsConfig) -> dict:
+def _serialize_json(value: ComputeLogprobsConfig) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.model_input
 
     out["prompt"] = (
-        capo_sagemakertrainingsessionruntime.types.model_input.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.model_input._serialize_json(
             value["prompt"]
         )
     )
@@ -30,7 +30,7 @@ def serialize_json(value: ComputeLogprobsConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: ComputeLogprobsConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ComputeLogprobsConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt" in value:
         out["prompt"] = "*** Sensitive Data Redacted ***"

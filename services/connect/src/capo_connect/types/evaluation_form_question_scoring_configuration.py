@@ -24,13 +24,13 @@ class EvaluationFormQuestionScoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormQuestionScoringConfiguration) -> dict:
+def _serialize_json(value: EvaluationFormQuestionScoringConfiguration) -> dict:
     out: dict = {}
     if "points_configuration" in value:
         import capo_connect.types.question_points_configuration
 
         out["PointsConfiguration"] = (
-            capo_connect.types.question_points_configuration.serialize_json(
+            capo_connect.types.question_points_configuration._serialize_json(
                 value["points_configuration"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: EvaluationFormQuestionScoringConfiguration) -> dict:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["ScoreThresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.serialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._serialize_json(
                 value["score_thresholds"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormQuestionScoringConfiguration:
+def _deserialize_json(data: dict) -> EvaluationFormQuestionScoringConfiguration:
     out: EvaluationFormQuestionScoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PointsConfiguration") is not None:
         import capo_connect.types.question_points_configuration
 
         out["points_configuration"] = (
-            capo_connect.types.question_points_configuration.deserialize_json(
+            capo_connect.types.question_points_configuration._deserialize_json(
                 data["PointsConfiguration"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestionScoringConfiguration:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["score_thresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.deserialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._deserialize_json(
                 data["ScoreThresholds"]
             )
         )

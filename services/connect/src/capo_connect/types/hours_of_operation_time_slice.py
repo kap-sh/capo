@@ -17,14 +17,14 @@ class HoursOfOperationTimeSlice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationTimeSlice) -> dict:
+def _serialize_json(value: HoursOfOperationTimeSlice) -> dict:
     out: dict = {}
     out["Hours"] = value["hours"]
     out["Minutes"] = value["minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> HoursOfOperationTimeSlice:
+def _deserialize_json(data: dict) -> HoursOfOperationTimeSlice:
     out: HoursOfOperationTimeSlice = {}  # type: ignore[typeddict-item]
     if data.get("Hours") is not None:
         out["hours"] = data["Hours"]

@@ -31,7 +31,7 @@ class WorkspaceEnforcedPolicyAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyAssociation:
     out: WorkspaceEnforcedPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyAssociation:
         import capo_workspaces.types.enforced_policy_sync_status
 
         out["sync_status"] = (
-            capo_workspaces.types.enforced_policy_sync_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.enforced_policy_sync_status._deserialize_aws_json_1_1(
                 data["SyncStatus"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyAssociation:
         import capo_workspaces.types.enforced_policy_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.enforced_policy_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.enforced_policy_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicyAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicyAssociation:
+def _deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicyAssociation:
     out: WorkspaceEnforcedPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicyAssociation:
         import capo_workspaces.types.enforced_policy_sync_status
 
         out["sync_status"] = (
-            capo_workspaces.types.enforced_policy_sync_status.deserialize_cbor(
+            capo_workspaces.types.enforced_policy_sync_status._deserialize_cbor(
                 data["SyncStatus"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicyAssociation:
         import capo_workspaces.types.enforced_policy_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.enforced_policy_error_code.deserialize_cbor(
+            capo_workspaces.types.enforced_policy_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

@@ -19,12 +19,12 @@ class TemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplatesResponse:
+def _deserialize_json(data: dict) -> TemplatesResponse:
     out: TemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_pinpoint.types.list_of_template_response
 
-        out["item"] = capo_pinpoint.types.list_of_template_response.deserialize_json(
+        out["item"] = capo_pinpoint.types.list_of_template_response._deserialize_json(
             data["Item"]
         )
     if data.get("NextToken") is not None:

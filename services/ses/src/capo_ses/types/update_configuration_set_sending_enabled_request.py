@@ -17,7 +17,7 @@ class UpdateConfigurationSetSendingEnabledRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateConfigurationSetSendingEnabledRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

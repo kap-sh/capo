@@ -14,14 +14,14 @@ class FirewallPolicyStatefulRuleGroupReferencesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallPolicyStatefulRuleGroupReferencesDetails) -> dict:
+def _serialize_json(value: FirewallPolicyStatefulRuleGroupReferencesDetails) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> FirewallPolicyStatefulRuleGroupReferencesDetails:
+def _deserialize_json(data: dict) -> FirewallPolicyStatefulRuleGroupReferencesDetails:
     out: FirewallPolicyStatefulRuleGroupReferencesDetails = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

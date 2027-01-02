@@ -14,7 +14,7 @@ class DeleteRepositoryCreationTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRepositoryCreationTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRepositoryCreationTemplateRequest) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     return out

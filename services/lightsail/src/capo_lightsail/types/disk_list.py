@@ -9,12 +9,12 @@ DiskList: TypeAlias = list["capo_lightsail.types.disk.Disk"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DiskList:
+def _deserialize_aws_json_1_1(data: list) -> DiskList:
     import capo_lightsail.types.disk
 
     out: DiskList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.disk.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.disk._deserialize_aws_json_1_1(item))
     return out

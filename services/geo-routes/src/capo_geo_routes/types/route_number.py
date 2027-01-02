@@ -20,12 +20,12 @@ class RouteNumber(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteNumber:
+def _deserialize_json(data: dict) -> RouteNumber:
     out: RouteNumber = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:
         import capo_geo_routes.types.route_direction
 
-        out["direction"] = capo_geo_routes.types.route_direction.deserialize_json(
+        out["direction"] = capo_geo_routes.types.route_direction._deserialize_json(
             data["Direction"]
         )
     if data.get("Language") is not None:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RouteNumber:
     return out
 
 
-def redact_sensitive(value: RouteNumber) -> dict[str, Any]:
+def _redact_sensitive(value: RouteNumber) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "direction" in value:
         out["direction"] = "*** Sensitive Data Redacted ***"

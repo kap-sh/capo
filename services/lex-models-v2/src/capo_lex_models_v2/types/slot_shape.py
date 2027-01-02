@@ -9,9 +9,9 @@ SlotShape: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotShape) -> str:
+def _serialize_json(value: SlotShape) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlotShape:
+def _deserialize_json(data: str) -> SlotShape:
     return cast(SlotShape, data)

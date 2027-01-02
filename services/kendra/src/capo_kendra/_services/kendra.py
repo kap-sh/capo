@@ -330,7 +330,7 @@ class kendraClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[kendraClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -406,7 +406,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEntitiesToExperience")
         )
         input_: capo_kendra.types.associate_entities_to_experience_request.AssociateEntitiesToExperienceRequest = {
@@ -462,7 +462,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePersonasToEntities")
         )
         input_: capo_kendra.types.associate_personas_to_entities_request.AssociatePersonasToEntitiesRequest = {
@@ -519,7 +519,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteDocument")
         )
         input_: capo_kendra.types.batch_delete_document_request.BatchDeleteDocumentRequest = {
@@ -575,7 +575,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteFeaturedResultsSet")
         )
         input_: capo_kendra.types.batch_delete_featured_results_set_request.BatchDeleteFeaturedResultsSetRequest = {
@@ -628,7 +628,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDocumentStatus")
         )
         input_: capo_kendra.types.batch_get_document_status_request.BatchGetDocumentStatusRequest = {
@@ -688,7 +688,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutDocument")
         )
         input_: capo_kendra.types.batch_put_document_request.BatchPutDocumentRequest = {
@@ -743,7 +743,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ClearQuerySuggestions")
         )
         input_: capo_kendra.types.clear_query_suggestions_request.ClearQuerySuggestionsRequest = {
@@ -810,7 +810,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessControlConfiguration")
         )
         input_: capo_kendra.types.create_access_control_configuration_request.CreateAccessControlConfigurationRequest = {
@@ -904,7 +904,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSource")
         )
         input_: capo_kendra.types.create_data_source_request.CreateDataSourceRequest = {
@@ -992,7 +992,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExperience")
         )
         input_: capo_kendra.types.create_experience_request.CreateExperienceRequest = {
@@ -1071,7 +1071,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFaq")
         )
         input_: capo_kendra.types.create_faq_request.CreateFaqRequest = {
@@ -1158,7 +1158,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFeaturedResultsSet")
         )
         input_: capo_kendra.types.create_featured_results_set_request.CreateFeaturedResultsSetRequest = {
@@ -1255,9 +1255,9 @@ class kendraClient:
         ) -> dict[str, Any]:
             import capo_kendra.types.create_index_request
 
-            return capo_kendra.types.create_index_request.redact_sensitive(input_)
+            return capo_kendra.types.create_index_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIndex", redact_input=_redact_input),
         )
@@ -1345,7 +1345,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuerySuggestionsBlockList")
         )
         input_: capo_kendra.types.create_query_suggestions_block_list_request.CreateQuerySuggestionsBlockListRequest = {
@@ -1420,7 +1420,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateThesaurus")
         )
         input_: capo_kendra.types.create_thesaurus_request.CreateThesaurusRequest = {
@@ -1482,7 +1482,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessControlConfiguration")
         )
         input_: capo_kendra.types.delete_access_control_configuration_request.DeleteAccessControlConfigurationRequest = {
@@ -1533,7 +1533,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_kendra.types.delete_data_source_request.DeleteDataSourceRequest = {
@@ -1586,7 +1586,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperience")
         )
         input_: capo_kendra.types.delete_experience_request.DeleteExperienceRequest = {
@@ -1637,7 +1637,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFaq")
         )
         input_: capo_kendra.types.delete_faq_request.DeleteFaqRequest = {
@@ -1686,7 +1686,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_kendra.types.delete_index_request.DeleteIndexRequest = {"id": id}
@@ -1742,7 +1742,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrincipalMapping")
         )
         input_: capo_kendra.types.delete_principal_mapping_request.DeletePrincipalMappingRequest = {
@@ -1797,7 +1797,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuerySuggestionsBlockList")
         )
         input_: capo_kendra.types.delete_query_suggestions_block_list_request.DeleteQuerySuggestionsBlockListRequest = {
@@ -1848,7 +1848,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThesaurus")
         )
         input_: capo_kendra.types.delete_thesaurus_request.DeleteThesaurusRequest = {
@@ -1900,7 +1900,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccessControlConfiguration")
         )
         input_: capo_kendra.types.describe_access_control_configuration_request.DescribeAccessControlConfigurationRequest = {
@@ -1952,7 +1952,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSource")
         )
         input_: capo_kendra.types.describe_data_source_request.DescribeDataSourceRequest = {
@@ -2004,7 +2004,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExperience")
         )
         input_: capo_kendra.types.describe_experience_request.DescribeExperienceRequest = {
@@ -2056,7 +2056,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFaq")
         )
         input_: capo_kendra.types.describe_faq_request.DescribeFaqRequest = {
@@ -2108,7 +2108,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFeaturedResultsSet")
         )
         input_: capo_kendra.types.describe_featured_results_set_request.DescribeFeaturedResultsSetRequest = {
@@ -2163,9 +2163,9 @@ class kendraClient:
         ) -> dict[str, Any]:
             import capo_kendra.types.describe_index_response
 
-            return capo_kendra.types.describe_index_response.redact_sensitive(output)
+            return capo_kendra.types.describe_index_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeIndex", redact_output=_redact_output),
         )
@@ -2221,7 +2221,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrincipalMapping")
         )
         input_: capo_kendra.types.describe_principal_mapping_request.DescribePrincipalMappingRequest = {
@@ -2275,7 +2275,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuerySuggestionsBlockList")
         )
         input_: capo_kendra.types.describe_query_suggestions_block_list_request.DescribeQuerySuggestionsBlockListRequest = {
@@ -2325,7 +2325,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuerySuggestionsConfig")
         )
         input_: capo_kendra.types.describe_query_suggestions_config_request.DescribeQuerySuggestionsConfigRequest = {
@@ -2376,7 +2376,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeThesaurus")
         )
         input_: capo_kendra.types.describe_thesaurus_request.DescribeThesaurusRequest = {
@@ -2430,7 +2430,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEntitiesFromExperience")
         )
         input_: capo_kendra.types.disassociate_entities_from_experience_request.DisassociateEntitiesFromExperienceRequest = {
@@ -2485,7 +2485,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePersonasFromEntities")
         )
         input_: capo_kendra.types.disassociate_personas_from_entities_request.DisassociatePersonasFromEntitiesRequest = {
@@ -2550,7 +2550,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuerySuggestions")
         )
         input_: capo_kendra.types.get_query_suggestions_request.GetQuerySuggestionsRequest = {
@@ -2613,7 +2613,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSnapshots")
         )
         input_: capo_kendra.types.get_snapshots_request.GetSnapshotsRequest = {
@@ -2700,7 +2700,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessControlConfigurations")
         )
         input_: capo_kendra.types.list_access_control_configurations_request.ListAccessControlConfigurationsRequest = {
@@ -2783,7 +2783,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSources")
         )
         input_: capo_kendra.types.list_data_sources_request.ListDataSourcesRequest = {
@@ -2877,7 +2877,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSourceSyncJobs")
         )
         input_: capo_kendra.types.list_data_source_sync_jobs_request.ListDataSourceSyncJobsRequest = {
@@ -2975,7 +2975,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntityPersonas")
         )
         input_: capo_kendra.types.list_entity_personas_request.ListEntityPersonasRequest = {
@@ -3064,11 +3064,13 @@ class kendraClient:
         ) -> dict[str, Any]:
             import capo_kendra.types.list_experience_entities_response
 
-            return capo_kendra.types.list_experience_entities_response.redact_sensitive(
-                output
+            return (
+                capo_kendra.types.list_experience_entities_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListExperienceEntities", redact_output=_redact_output),
         )
@@ -3149,7 +3151,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperiences")
         )
         input_: capo_kendra.types.list_experiences_request.ListExperiencesRequest = {
@@ -3232,7 +3234,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFaqs")
         )
         input_: capo_kendra.types.list_faqs_request.ListFaqsRequest = {
@@ -3315,7 +3317,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFeaturedResultsSets")
         )
         input_: capo_kendra.types.list_featured_results_sets_request.ListFeaturedResultsSetsRequest = {
@@ -3381,7 +3383,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupsOlderThanOrderingId")
         )
         input_: capo_kendra.types.list_groups_older_than_ordering_id_request.ListGroupsOlderThanOrderingIdRequest = {
@@ -3470,7 +3472,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndices")
         )
         input_: capo_kendra.types.list_indices_request.ListIndicesRequest = {}
@@ -3549,7 +3551,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuerySuggestionsBlockLists")
         )
         input_: capo_kendra.types.list_query_suggestions_block_lists_request.ListQuerySuggestionsBlockListsRequest = {
@@ -3628,7 +3630,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kendra.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3683,7 +3685,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThesauri")
         )
         input_: capo_kendra.types.list_thesauri_request.ListThesauriRequest = {
@@ -3774,7 +3776,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPrincipalMapping")
         )
         input_: capo_kendra.types.put_principal_mapping_request.PutPrincipalMappingRequest = {
@@ -3875,7 +3877,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Query")
         )
         input_: capo_kendra.types.query_request.QueryRequest = {"index_id": index_id}
@@ -3972,7 +3974,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Retrieve")
         )
         input_: capo_kendra.types.retrieve_request.RetrieveRequest = {
@@ -4040,7 +4042,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataSourceSyncJob")
         )
         input_: capo_kendra.types.start_data_source_sync_job_request.StartDataSourceSyncJobRequest = {
@@ -4090,7 +4092,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDataSourceSyncJob")
         )
         input_: capo_kendra.types.stop_data_source_sync_job_request.StopDataSourceSyncJobRequest = {
@@ -4149,7 +4151,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitFeedback")
         )
         input_: capo_kendra.types.submit_feedback_request.SubmitFeedbackRequest = {
@@ -4205,7 +4207,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kendra.types.tag_resource_request.TagResourceRequest = {
@@ -4257,7 +4259,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kendra.types.untag_resource_request.UntagResourceRequest = {
@@ -4325,7 +4327,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessControlConfiguration")
         )
         input_: capo_kendra.types.update_access_control_configuration_request.UpdateAccessControlConfigurationRequest = {
@@ -4408,7 +4410,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSource")
         )
         input_: capo_kendra.types.update_data_source_request.UpdateDataSourceRequest = {
@@ -4487,7 +4489,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExperience")
         )
         input_: capo_kendra.types.update_experience_request.UpdateExperienceRequest = {
@@ -4566,7 +4568,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFeaturedResultsSet")
         )
         input_: capo_kendra.types.update_featured_results_set_request.UpdateFeaturedResultsSetRequest = {
@@ -4652,7 +4654,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_kendra.types.update_index_request.UpdateIndexRequest = {"id": id}
@@ -4730,7 +4732,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuerySuggestionsBlockList")
         )
         input_: capo_kendra.types.update_query_suggestions_block_list_request.UpdateQuerySuggestionsBlockListRequest = {
@@ -4809,7 +4811,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuerySuggestionsConfig")
         )
         input_: capo_kendra.types.update_query_suggestions_config_request.UpdateQuerySuggestionsConfigRequest = {
@@ -4884,7 +4886,7 @@ class kendraClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThesaurus")
         )
         input_: capo_kendra.types.update_thesaurus_request.UpdateThesaurusRequest = {

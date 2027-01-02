@@ -17,7 +17,7 @@ class GetPipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPipelineInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "version" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: GetPipelineInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPipelineInput) -> dict:
+def _serialize_cbor(value: GetPipelineInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "version" in value:

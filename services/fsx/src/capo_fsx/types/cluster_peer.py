@@ -57,7 +57,7 @@ class ClusterPeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
     out: ClusterPeer = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
         import capo_fsx.types.cluster_peer_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.cluster_peer_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.cluster_peer_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -77,18 +77,18 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("PeerAddresses") is not None:
         import capo_fsx.types.peer_addresses
 
-        out["peer_addresses"] = capo_fsx.types.peer_addresses.deserialize_aws_json_1_1(
+        out["peer_addresses"] = capo_fsx.types.peer_addresses._deserialize_aws_json_1_1(
             data["PeerAddresses"]
         )
     if data.get("PeerClusterName") is not None:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
         import capo_fsx.types.allowed_svm_mode
 
         out["allowed_svm_mode"] = (
-            capo_fsx.types.allowed_svm_mode.deserialize_aws_json_1_1(
+            capo_fsx.types.allowed_svm_mode._deserialize_aws_json_1_1(
                 data["AllowedSvmMode"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
         import capo_fsx.types.allowed_svm_ids
 
         out["allowed_svm_ids"] = (
-            capo_fsx.types.allowed_svm_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.allowed_svm_ids._deserialize_aws_json_1_1(
                 data["AllowedSvmIds"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterPeer:
         import capo_fsx.types.cluster_peer_authentication_status
 
         out["authentication_status"] = (
-            capo_fsx.types.cluster_peer_authentication_status.deserialize_aws_json_1_1(
+            capo_fsx.types.cluster_peer_authentication_status._deserialize_aws_json_1_1(
                 data["AuthenticationStatus"]
             )
         )

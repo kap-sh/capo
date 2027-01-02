@@ -14,7 +14,7 @@ class UpdateTelemetryRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTelemetryRuleOutput:
+def _deserialize_json(data: dict) -> UpdateTelemetryRuleOutput:
     out: UpdateTelemetryRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]

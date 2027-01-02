@@ -8,12 +8,12 @@ class DescribeAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAccountRequest) -> dict:
     out: dict = {}
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAccountRequest) -> dict:
+def _serialize_cbor(value: DescribeAccountRequest) -> dict:
     out: dict = {}
     return out

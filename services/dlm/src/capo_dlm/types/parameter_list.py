@@ -9,5 +9,5 @@ ParameterList: TypeAlias = list["capo_dlm.types.parameter.Parameter"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParameterList:
+def _deserialize_json(data: list) -> ParameterList:
     return [item for item in data if item is not None]

@@ -28,7 +28,7 @@ class CreateFieldRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFieldRequest) -> dict:
+def _serialize_json(value: CreateFieldRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateFieldRequest) -> dict:
     if "attributes" in value:
         import capo_connectcases.types.field_attributes
 
-        out["attributes"] = capo_connectcases.types.field_attributes.serialize_json(
+        out["attributes"] = capo_connectcases.types.field_attributes._serialize_json(
             value["attributes"]
         )
     return out

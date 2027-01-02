@@ -27,19 +27,19 @@ class LineChartDefaultSeriesSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineChartDefaultSeriesSettings) -> dict:
+def _serialize_json(value: LineChartDefaultSeriesSettings) -> dict:
     out: dict = {}
     if "axis_binding" in value:
         import capo_quicksight.types.axis_binding
 
-        out["AxisBinding"] = capo_quicksight.types.axis_binding.serialize_json(
+        out["AxisBinding"] = capo_quicksight.types.axis_binding._serialize_json(
             value["axis_binding"]
         )
     if "line_style_settings" in value:
         import capo_quicksight.types.line_chart_line_style_settings
 
         out["LineStyleSettings"] = (
-            capo_quicksight.types.line_chart_line_style_settings.serialize_json(
+            capo_quicksight.types.line_chart_line_style_settings._serialize_json(
                 value["line_style_settings"]
             )
         )
@@ -47,32 +47,32 @@ def serialize_json(value: LineChartDefaultSeriesSettings) -> dict:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["MarkerStyleSettings"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.serialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._serialize_json(
                 value["marker_style_settings"]
             )
         )
     if "decal_settings" in value:
         import capo_quicksight.types.decal_settings
 
-        out["DecalSettings"] = capo_quicksight.types.decal_settings.serialize_json(
+        out["DecalSettings"] = capo_quicksight.types.decal_settings._serialize_json(
             value["decal_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LineChartDefaultSeriesSettings:
+def _deserialize_json(data: dict) -> LineChartDefaultSeriesSettings:
     out: LineChartDefaultSeriesSettings = {}  # type: ignore[typeddict-item]
     if data.get("AxisBinding") is not None:
         import capo_quicksight.types.axis_binding
 
-        out["axis_binding"] = capo_quicksight.types.axis_binding.deserialize_json(
+        out["axis_binding"] = capo_quicksight.types.axis_binding._deserialize_json(
             data["AxisBinding"]
         )
     if data.get("LineStyleSettings") is not None:
         import capo_quicksight.types.line_chart_line_style_settings
 
         out["line_style_settings"] = (
-            capo_quicksight.types.line_chart_line_style_settings.deserialize_json(
+            capo_quicksight.types.line_chart_line_style_settings._deserialize_json(
                 data["LineStyleSettings"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_json(data: dict) -> LineChartDefaultSeriesSettings:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["marker_style_settings"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.deserialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._deserialize_json(
                 data["MarkerStyleSettings"]
             )
         )
     if data.get("DecalSettings") is not None:
         import capo_quicksight.types.decal_settings
 
-        out["decal_settings"] = capo_quicksight.types.decal_settings.deserialize_json(
+        out["decal_settings"] = capo_quicksight.types.decal_settings._deserialize_json(
             data["DecalSettings"]
         )
     return out

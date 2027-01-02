@@ -29,13 +29,13 @@ class ListCustomLineItemChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
+def _deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
     out: ListCustomLineItemChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Flat") is not None:
         import capo_billingconductor.types.list_custom_line_item_flat_charge_details
 
         out["flat"] = (
-            capo_billingconductor.types.list_custom_line_item_flat_charge_details.deserialize_json(
+            capo_billingconductor.types.list_custom_line_item_flat_charge_details._deserialize_json(
                 data["Flat"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
         import capo_billingconductor.types.list_custom_line_item_percentage_charge_details
 
         out["percentage"] = (
-            capo_billingconductor.types.list_custom_line_item_percentage_charge_details.deserialize_json(
+            capo_billingconductor.types.list_custom_line_item_percentage_charge_details._deserialize_json(
                 data["Percentage"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
         import capo_billingconductor.types.custom_line_item_type
 
         out["type"] = (
-            capo_billingconductor.types.custom_line_item_type.deserialize_json(
+            capo_billingconductor.types.custom_line_item_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ListCustomLineItemChargeDetails:
         import capo_billingconductor.types.line_item_filters_list
 
         out["line_item_filters"] = (
-            capo_billingconductor.types.line_item_filters_list.deserialize_json(
+            capo_billingconductor.types.line_item_filters_list._deserialize_json(
                 data["LineItemFilters"]
             )
         )

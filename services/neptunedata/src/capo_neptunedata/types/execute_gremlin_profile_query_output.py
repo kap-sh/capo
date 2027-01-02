@@ -14,12 +14,12 @@ class ExecuteGremlinProfileQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteGremlinProfileQueryOutput:
+def _deserialize_json(data: dict) -> ExecuteGremlinProfileQueryOutput:
     out: ExecuteGremlinProfileQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:
         import capo_neptunedata.types.report_as_text
 
-        out["output"] = capo_neptunedata.types.report_as_text.deserialize_json(
+        out["output"] = capo_neptunedata.types.report_as_text._deserialize_json(
             data["output"]
         )
     return out

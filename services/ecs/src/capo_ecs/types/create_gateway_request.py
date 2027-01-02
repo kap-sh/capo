@@ -32,7 +32,7 @@ class CreateGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGatewayRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["infrastructureRoleArn"] = value["infrastructure_role_arn"]
@@ -42,18 +42,18 @@ def serialize_aws_json_1_1(value: CreateGatewayRequest) -> dict:
         out["deletionProtection"] = value["deletion_protection"]
     import capo_ecs.types.gateway_configuration
 
-    out["configuration"] = capo_ecs.types.gateway_configuration.serialize_aws_json_1_1(
+    out["configuration"] = capo_ecs.types.gateway_configuration._serialize_aws_json_1_1(
         value["configuration"]
     )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "propagate_tags" in value:
         import capo_ecs.types.propagate_gateway_tags
 
         out["propagateTags"] = (
-            capo_ecs.types.propagate_gateway_tags.serialize_aws_json_1_1(
+            capo_ecs.types.propagate_gateway_tags._serialize_aws_json_1_1(
                 value["propagate_tags"]
             )
         )

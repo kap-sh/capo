@@ -16,12 +16,12 @@ class AudioEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioEvent) -> dict:
+def _serialize_json(value: AudioEvent) -> dict:
     out: dict = {}
     return out
 
 
-def serialize_event_json(value: AudioEvent) -> bytes:
+def _serialize_event_json(value: AudioEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "AudioEvent",

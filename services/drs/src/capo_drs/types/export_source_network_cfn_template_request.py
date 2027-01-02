@@ -14,7 +14,7 @@ class ExportSourceNetworkCfnTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSourceNetworkCfnTemplateRequest) -> dict:
+def _serialize_json(value: ExportSourceNetworkCfnTemplateRequest) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     return out

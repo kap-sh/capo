@@ -29,14 +29,14 @@ ReasoningContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReasoningContentBlockDelta:
+def _deserialize_json(data: dict) -> ReasoningContentBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("redactedContent") is not None:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "redactedContent": capo_bedrock_runtime.types._prelude.blob.deserialize_json(
+            "redactedContent": capo_bedrock_runtime.types._prelude.blob._deserialize_json(
                 data["redactedContent"]
             )
         }

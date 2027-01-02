@@ -19,7 +19,7 @@ class AssumedRoleUser(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AssumedRoleUser:
+def _deserialize_query(el: Element) -> AssumedRoleUser:
     out: AssumedRoleUser = {}  # type: ignore[typeddict-item]
     child_assumed_role_id = el.find("AssumedRoleId")
     if child_assumed_role_id is not None:

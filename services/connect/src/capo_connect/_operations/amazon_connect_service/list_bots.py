@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_connect.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_connect.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_bots_response.ListBotsResponse:
     out: capo_connect.types.list_bots_response.ListBotsResponse = (
-        capo_connect.types.list_bots_response.deserialize_json(
+        capo_connect.types.list_bots_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_bots_response.ListBotsResponse:
     out: capo_connect.types.list_bots_response.ListBotsResponse = (
-        capo_connect.types.list_bots_response.deserialize_json(
+        capo_connect.types.list_bots_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
         params.append(
             (
                 "lexVersion",
-                capo_connect.types.lex_version.serialize_json(input_["lex_version"]),
+                capo_connect.types.lex_version._serialize_json(input_["lex_version"]),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

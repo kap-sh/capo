@@ -16,26 +16,26 @@ class AutoMLComputeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLComputeConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLComputeConfig) -> dict:
     out: dict = {}
     if "emr_serverless_compute_config" in value:
         import capo_sagemaker.types.emr_serverless_compute_config
 
         out["EmrServerlessComputeConfig"] = (
-            capo_sagemaker.types.emr_serverless_compute_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.emr_serverless_compute_config._serialize_aws_json_1_1(
                 value["emr_serverless_compute_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLComputeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLComputeConfig:
     out: AutoMLComputeConfig = {}  # type: ignore[typeddict-item]
     if data.get("EmrServerlessComputeConfig") is not None:
         import capo_sagemaker.types.emr_serverless_compute_config
 
         out["emr_serverless_compute_config"] = (
-            capo_sagemaker.types.emr_serverless_compute_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.emr_serverless_compute_config._deserialize_aws_json_1_1(
                 data["EmrServerlessComputeConfig"]
             )
         )

@@ -23,7 +23,7 @@ class UpdateRouterNetworkInterfaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouterNetworkInterfaceRequest) -> dict:
+def _serialize_json(value: UpdateRouterNetworkInterfaceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateRouterNetworkInterfaceRequest) -> dict:
         import capo_mediaconnect.types.router_network_interface_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.router_network_interface_configuration.serialize_json(
+            capo_mediaconnect.types.router_network_interface_configuration._serialize_json(
                 value["configuration"]
             )
         )

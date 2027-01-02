@@ -16,23 +16,25 @@ class PatternObjectFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatternObjectFilterConfiguration) -> dict:
+def _serialize_json(value: PatternObjectFilterConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.pattern_object_filter_list
 
-    out["filters"] = capo_bedrock_agent.types.pattern_object_filter_list.serialize_json(
-        value["filters"]
+    out["filters"] = (
+        capo_bedrock_agent.types.pattern_object_filter_list._serialize_json(
+            value["filters"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PatternObjectFilterConfiguration:
+def _deserialize_json(data: dict) -> PatternObjectFilterConfiguration:
     out: PatternObjectFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_bedrock_agent.types.pattern_object_filter_list
 
         out["filters"] = (
-            capo_bedrock_agent.types.pattern_object_filter_list.deserialize_json(
+            capo_bedrock_agent.types.pattern_object_filter_list._deserialize_json(
                 data["filters"]
             )
         )
@@ -41,7 +43,7 @@ def deserialize_json(data: dict) -> PatternObjectFilterConfiguration:
     return out
 
 
-def redact_sensitive(value: PatternObjectFilterConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PatternObjectFilterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

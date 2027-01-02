@@ -16,9 +16,9 @@ IntegrationType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntegrationType) -> str:
+def _serialize_cbor(value: IntegrationType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> IntegrationType:
+def _deserialize_cbor(data: str) -> IntegrationType:
     return cast(IntegrationType, data)

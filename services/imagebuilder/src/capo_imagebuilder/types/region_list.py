@@ -9,5 +9,5 @@ RegionList: TypeAlias = list["capo_imagebuilder.types.non_empty_string.NonEmptyS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegionList:
+def _deserialize_json(data: list) -> RegionList:
     return [item for item in data if item is not None]

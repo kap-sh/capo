@@ -68,13 +68,13 @@ class UpdateBrokerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrokerResponse:
+def _deserialize_json(data: dict) -> UpdateBrokerResponse:
     out: UpdateBrokerResponse = {}  # type: ignore[typeddict-item]
     if data.get("authenticationStrategy") is not None:
         import capo_mq.types.authentication_strategy
 
         out["authentication_strategy"] = (
-            capo_mq.types.authentication_strategy.deserialize_json(
+            capo_mq.types.authentication_strategy._deserialize_json(
                 data["authenticationStrategy"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> UpdateBrokerResponse:
     if data.get("configuration") is not None:
         import capo_mq.types.configuration_id
 
-        out["configuration"] = capo_mq.types.configuration_id.deserialize_json(
+        out["configuration"] = capo_mq.types.configuration_id._deserialize_json(
             data["configuration"]
         )
     if data.get("engineVersion") is not None:
@@ -96,39 +96,39 @@ def deserialize_json(data: dict) -> UpdateBrokerResponse:
         import capo_mq.types.ldap_server_metadata_output
 
         out["ldap_server_metadata"] = (
-            capo_mq.types.ldap_server_metadata_output.deserialize_json(
+            capo_mq.types.ldap_server_metadata_output._deserialize_json(
                 data["ldapServerMetadata"]
             )
         )
     if data.get("logs") is not None:
         import capo_mq.types.logs
 
-        out["logs"] = capo_mq.types.logs.deserialize_json(data["logs"])
+        out["logs"] = capo_mq.types.logs._deserialize_json(data["logs"])
     if data.get("maintenanceWindowStartTime") is not None:
         import capo_mq.types.weekly_start_time
 
         out["maintenance_window_start_time"] = (
-            capo_mq.types.weekly_start_time.deserialize_json(
+            capo_mq.types.weekly_start_time._deserialize_json(
                 data["maintenanceWindowStartTime"]
             )
         )
     if data.get("resourceShareArns") is not None:
         import capo_mq.types.__list_of__string
 
-        out["resource_share_arns"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["resource_share_arns"] = capo_mq.types.__list_of__string._deserialize_json(
             data["resourceShareArns"]
         )
     if data.get("securityGroups") is not None:
         import capo_mq.types.__list_of__string
 
-        out["security_groups"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["security_groups"] = capo_mq.types.__list_of__string._deserialize_json(
             data["securityGroups"]
         )
     if data.get("dataReplicationMetadata") is not None:
         import capo_mq.types.data_replication_metadata_output
 
         out["data_replication_metadata"] = (
-            capo_mq.types.data_replication_metadata_output.deserialize_json(
+            capo_mq.types.data_replication_metadata_output._deserialize_json(
                 data["dataReplicationMetadata"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> UpdateBrokerResponse:
         import capo_mq.types.data_replication_mode
 
         out["data_replication_mode"] = (
-            capo_mq.types.data_replication_mode.deserialize_json(
+            capo_mq.types.data_replication_mode._deserialize_json(
                 data["dataReplicationMode"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> UpdateBrokerResponse:
         import capo_mq.types.data_replication_metadata_output
 
         out["pending_data_replication_metadata"] = (
-            capo_mq.types.data_replication_metadata_output.deserialize_json(
+            capo_mq.types.data_replication_metadata_output._deserialize_json(
                 data["pendingDataReplicationMetadata"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> UpdateBrokerResponse:
         import capo_mq.types.data_replication_mode
 
         out["pending_data_replication_mode"] = (
-            capo_mq.types.data_replication_mode.deserialize_json(
+            capo_mq.types.data_replication_mode._deserialize_json(
                 data["pendingDataReplicationMode"]
             )
         )

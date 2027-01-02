@@ -21,12 +21,12 @@ class CodeReviewType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewType) -> dict:
+def _serialize_json(value: CodeReviewType) -> dict:
     out: dict = {}
     import capo_codeguru_reviewer.types.repository_analysis
 
     out["RepositoryAnalysis"] = (
-        capo_codeguru_reviewer.types.repository_analysis.serialize_json(
+        capo_codeguru_reviewer.types.repository_analysis._serialize_json(
             value["repository_analysis"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: CodeReviewType) -> dict:
         import capo_codeguru_reviewer.types.analysis_types
 
         out["AnalysisTypes"] = (
-            capo_codeguru_reviewer.types.analysis_types.serialize_json(
+            capo_codeguru_reviewer.types.analysis_types._serialize_json(
                 value["analysis_types"]
             )
         )

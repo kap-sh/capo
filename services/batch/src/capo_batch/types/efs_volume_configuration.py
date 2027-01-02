@@ -29,7 +29,7 @@ class EFSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EFSVolumeConfiguration) -> dict:
+def _serialize_json(value: EFSVolumeConfiguration) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["fileSystemId"] = value["file_system_id"]
@@ -39,7 +39,7 @@ def serialize_json(value: EFSVolumeConfiguration) -> dict:
         import capo_batch.types.efs_transit_encryption
 
         out["transitEncryption"] = (
-            capo_batch.types.efs_transit_encryption.serialize_json(
+            capo_batch.types.efs_transit_encryption._serialize_json(
                 value["transit_encryption"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: EFSVolumeConfiguration) -> dict:
         import capo_batch.types.efs_authorization_config
 
         out["authorizationConfig"] = (
-            capo_batch.types.efs_authorization_config.serialize_json(
+            capo_batch.types.efs_authorization_config._serialize_json(
                 value["authorization_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EFSVolumeConfiguration:
+def _deserialize_json(data: dict) -> EFSVolumeConfiguration:
     out: EFSVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemId") is not None:
         out["file_system_id"] = data["fileSystemId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EFSVolumeConfiguration:
         import capo_batch.types.efs_transit_encryption
 
         out["transit_encryption"] = (
-            capo_batch.types.efs_transit_encryption.deserialize_json(
+            capo_batch.types.efs_transit_encryption._deserialize_json(
                 data["transitEncryption"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EFSVolumeConfiguration:
         import capo_batch.types.efs_authorization_config
 
         out["authorization_config"] = (
-            capo_batch.types.efs_authorization_config.deserialize_json(
+            capo_batch.types.efs_authorization_config._deserialize_json(
                 data["authorizationConfig"]
             )
         )

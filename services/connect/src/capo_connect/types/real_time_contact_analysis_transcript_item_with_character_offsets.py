@@ -19,7 +19,7 @@ class RealTimeContactAnalysisTranscriptItemWithCharacterOffsets(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> RealTimeContactAnalysisTranscriptItemWithCharacterOffsets:
     out: RealTimeContactAnalysisTranscriptItemWithCharacterOffsets = {}  # type: ignore[typeddict-item]
@@ -31,7 +31,7 @@ def deserialize_json(
         import capo_connect.types.real_time_contact_analysis_character_interval
 
         out["character_offsets"] = (
-            capo_connect.types.real_time_contact_analysis_character_interval.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_character_interval._deserialize_json(
                 data["CharacterOffsets"]
             )
         )

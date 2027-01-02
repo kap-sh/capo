@@ -37,14 +37,14 @@ class ImageBuildConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ImageBuildConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "type" in value:
         import capo_elastic_beanstalk.types.image_build_type
 
-        capo_elastic_beanstalk.types.image_build_type.serialize_query(
+        capo_elastic_beanstalk.types.image_build_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "dockerfile_location" in value:
@@ -56,7 +56,7 @@ def serialize_query(
     if "architecture" in value:
         import capo_elastic_beanstalk.types.architecture_type
 
-        capo_elastic_beanstalk.types.architecture_type.serialize_query(
+        capo_elastic_beanstalk.types.architecture_type._serialize_query(
             value["architecture"], pairs, f"{key_prefix}Architecture"
         )
     if "code_build_service_role" in value:
@@ -66,7 +66,7 @@ def serialize_query(
     if "compute_type" in value:
         import capo_elastic_beanstalk.types.compute_type
 
-        capo_elastic_beanstalk.types.compute_type.serialize_query(
+        capo_elastic_beanstalk.types.compute_type._serialize_query(
             value["compute_type"], pairs, f"{key_prefix}ComputeType"
         )
     if "timeout_in_minutes" in value:
@@ -75,13 +75,13 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ImageBuildConfiguration:
+def _deserialize_query(el: Element) -> ImageBuildConfiguration:
     out: ImageBuildConfiguration = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_elastic_beanstalk.types.image_build_type
 
-        out["type"] = capo_elastic_beanstalk.types.image_build_type.deserialize_query(
+        out["type"] = capo_elastic_beanstalk.types.image_build_type._deserialize_query(
             child_type
         )
     child_dockerfile_location = el.find("DockerfileLocation")
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> ImageBuildConfiguration:
         import capo_elastic_beanstalk.types.architecture_type
 
         out["architecture"] = (
-            capo_elastic_beanstalk.types.architecture_type.deserialize_query(
+            capo_elastic_beanstalk.types.architecture_type._deserialize_query(
                 child_architecture
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> ImageBuildConfiguration:
         import capo_elastic_beanstalk.types.compute_type
 
         out["compute_type"] = (
-            capo_elastic_beanstalk.types.compute_type.deserialize_query(
+            capo_elastic_beanstalk.types.compute_type._deserialize_query(
                 child_compute_type
             )
         )

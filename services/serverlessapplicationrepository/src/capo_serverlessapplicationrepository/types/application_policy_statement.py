@@ -29,13 +29,13 @@ class ApplicationPolicyStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationPolicyStatement) -> dict:
+def _serialize_json(value: ApplicationPolicyStatement) -> dict:
     out: dict = {}
     if "actions" in value:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["actions"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["actions"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: ApplicationPolicyStatement) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["principalOrgIDs"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["principal_org_i_ds"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: ApplicationPolicyStatement) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["principals"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["principals"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_json(value: ApplicationPolicyStatement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationPolicyStatement:
+def _deserialize_json(data: dict) -> ApplicationPolicyStatement:
     out: ApplicationPolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("actions") is not None:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["actions"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["actions"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ApplicationPolicyStatement:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["principal_org_i_ds"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["principalOrgIDs"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ApplicationPolicyStatement:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["principals"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["principals"]
             )
         )

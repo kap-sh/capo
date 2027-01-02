@@ -13,23 +13,23 @@ class DescribeCampaignResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCampaignResponse:
+def _deserialize_json(data: dict) -> DescribeCampaignResponse:
     out: DescribeCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaign") is not None:
         import capo_connectcampaignsv2.types.campaign
 
-        out["campaign"] = capo_connectcampaignsv2.types.campaign.deserialize_json(
+        out["campaign"] = capo_connectcampaignsv2.types.campaign._deserialize_json(
             data["campaign"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeCampaignResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeCampaignResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "campaign" in value:
         import capo_connectcampaignsv2.types.campaign
 
-        out["campaign"] = capo_connectcampaignsv2.types.campaign.redact_sensitive(
+        out["campaign"] = capo_connectcampaignsv2.types.campaign._redact_sensitive(
             value["campaign"]
         )
     return out

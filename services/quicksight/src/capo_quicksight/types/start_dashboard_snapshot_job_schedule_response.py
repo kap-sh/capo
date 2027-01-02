@@ -17,7 +17,7 @@ class StartDashboardSnapshotJobScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDashboardSnapshotJobScheduleResponse:
+def _deserialize_json(data: dict) -> StartDashboardSnapshotJobScheduleResponse:
     out: StartDashboardSnapshotJobScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

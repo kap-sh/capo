@@ -140,9 +140,9 @@ InstanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceType) -> str:
+def _serialize_json(value: InstanceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InstanceType:
+def _deserialize_json(data: str) -> InstanceType:
     return cast(InstanceType, data)

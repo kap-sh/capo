@@ -17,12 +17,12 @@ class SearchTermFilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTermFilterExpression) -> dict:
+def _serialize_json(value: SearchTermFilterExpression) -> dict:
     out: dict = {}
     out["searchTerm"] = value["search_term"]
     import capo_deadline.types.search_term_matching_type
 
-    out["matchType"] = capo_deadline.types.search_term_matching_type.serialize_json(
+    out["matchType"] = capo_deadline.types.search_term_matching_type._serialize_json(
         value.get("match_type", "FUZZY_MATCH")
     )
     return out

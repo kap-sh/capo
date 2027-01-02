@@ -19,7 +19,7 @@ class StringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringFilter) -> dict:
+def _serialize_json(value: StringFilter) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
@@ -27,14 +27,14 @@ def serialize_json(value: StringFilter) -> dict:
         import capo_securityhub.types.string_filter_comparison
 
         out["Comparison"] = (
-            capo_securityhub.types.string_filter_comparison.serialize_json(
+            capo_securityhub.types.string_filter_comparison._serialize_json(
                 value["comparison"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StringFilter:
+def _deserialize_json(data: dict) -> StringFilter:
     out: StringFilter = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> StringFilter:
         import capo_securityhub.types.string_filter_comparison
 
         out["comparison"] = (
-            capo_securityhub.types.string_filter_comparison.deserialize_json(
+            capo_securityhub.types.string_filter_comparison._deserialize_json(
                 data["Comparison"]
             )
         )

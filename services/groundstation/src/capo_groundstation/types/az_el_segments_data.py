@@ -26,7 +26,7 @@ AzElSegmentsData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElSegmentsData) -> dict:
+def _serialize_json(value: AzElSegmentsData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AzElSegmentsData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: AzElSegmentsData) -> dict:
         import capo_groundstation.types.s3_object
 
         return {
-            "s3Object": capo_groundstation.types.s3_object.serialize_json(
+            "s3Object": capo_groundstation.types.s3_object._serialize_json(
                 value["s3Object"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: AzElSegmentsData) -> dict:
         import capo_groundstation.types.az_el_segments
 
         return {
-            "azElData": capo_groundstation.types.az_el_segments.serialize_json(
+            "azElData": capo_groundstation.types.az_el_segments._serialize_json(
                 value["azElData"]
             )
         }

@@ -11,20 +11,20 @@ ComputeQuotaResourceConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeQuotaResourceConfigList) -> list:
+def _serialize_aws_json_1_1(value: ComputeQuotaResourceConfigList) -> list:
     import capo_sagemaker.types.compute_quota_resource_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.compute_quota_resource_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_resource_config._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ComputeQuotaResourceConfigList:
+def _deserialize_aws_json_1_1(data: list) -> ComputeQuotaResourceConfigList:
     import capo_sagemaker.types.compute_quota_resource_config
 
     out: ComputeQuotaResourceConfigList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ComputeQuotaResourceConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.compute_quota_resource_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_resource_config._deserialize_aws_json_1_1(
                 item
             )
         )

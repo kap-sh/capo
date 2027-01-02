@@ -14,23 +14,23 @@ class BrandElementStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandElementStyle) -> dict:
+def _serialize_json(value: BrandElementStyle) -> dict:
     out: dict = {}
     if "navbar_style" in value:
         import capo_quicksight.types.navbar_style
 
-        out["NavbarStyle"] = capo_quicksight.types.navbar_style.serialize_json(
+        out["NavbarStyle"] = capo_quicksight.types.navbar_style._serialize_json(
             value["navbar_style"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BrandElementStyle:
+def _deserialize_json(data: dict) -> BrandElementStyle:
     out: BrandElementStyle = {}  # type: ignore[typeddict-item]
     if data.get("NavbarStyle") is not None:
         import capo_quicksight.types.navbar_style
 
-        out["navbar_style"] = capo_quicksight.types.navbar_style.deserialize_json(
+        out["navbar_style"] = capo_quicksight.types.navbar_style._deserialize_json(
             data["NavbarStyle"]
         )
     return out

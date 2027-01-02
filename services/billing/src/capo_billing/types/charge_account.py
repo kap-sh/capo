@@ -16,7 +16,7 @@ class ChargeAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChargeAccount:
+def _deserialize_aws_json_1_0(data: dict) -> ChargeAccount:
     out: ChargeAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

@@ -19,12 +19,12 @@ class KnowledgeBaseScheduleRefreshOnEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseScheduleRefreshOnEntity) -> dict:
+def _serialize_json(value: KnowledgeBaseScheduleRefreshOnEntity) -> dict:
     out: dict = {}
     if "day_of_week" in value:
         import capo_quicksight.types.kb_day_of_week
 
-        out["DayOfWeek"] = capo_quicksight.types.kb_day_of_week.serialize_json(
+        out["DayOfWeek"] = capo_quicksight.types.kb_day_of_week._serialize_json(
             value["day_of_week"]
         )
     if "day_of_month" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: KnowledgeBaseScheduleRefreshOnEntity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseScheduleRefreshOnEntity:
+def _deserialize_json(data: dict) -> KnowledgeBaseScheduleRefreshOnEntity:
     out: KnowledgeBaseScheduleRefreshOnEntity = {}  # type: ignore[typeddict-item]
     if data.get("DayOfWeek") is not None:
         import capo_quicksight.types.kb_day_of_week
 
-        out["day_of_week"] = capo_quicksight.types.kb_day_of_week.deserialize_json(
+        out["day_of_week"] = capo_quicksight.types.kb_day_of_week._deserialize_json(
             data["DayOfWeek"]
         )
     if data.get("DayOfMonth") is not None:

@@ -11,20 +11,20 @@ HyperParameterSpecifications: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterSpecifications) -> list:
+def _serialize_aws_json_1_1(value: HyperParameterSpecifications) -> list:
     import capo_sagemaker.types.hyper_parameter_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.hyper_parameter_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_specification._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HyperParameterSpecifications:
+def _deserialize_aws_json_1_1(data: list) -> HyperParameterSpecifications:
     import capo_sagemaker.types.hyper_parameter_specification
 
     out: HyperParameterSpecifications = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> HyperParameterSpecifications:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.hyper_parameter_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_specification._deserialize_aws_json_1_1(
                 item
             )
         )

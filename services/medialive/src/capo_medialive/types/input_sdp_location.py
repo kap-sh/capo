@@ -17,7 +17,7 @@ class InputSdpLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSdpLocation) -> dict:
+def _serialize_json(value: InputSdpLocation) -> dict:
     out: dict = {}
     if "media_index" in value:
         out["mediaIndex"] = value["media_index"]
@@ -26,7 +26,7 @@ def serialize_json(value: InputSdpLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputSdpLocation:
+def _deserialize_json(data: dict) -> InputSdpLocation:
     out: InputSdpLocation = {}  # type: ignore[typeddict-item]
     if data.get("mediaIndex") is not None:
         out["media_index"] = data["mediaIndex"]

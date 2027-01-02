@@ -20,20 +20,20 @@ class Tmpfs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tmpfs) -> dict:
+def _serialize_aws_json_1_1(value: Tmpfs) -> dict:
     out: dict = {}
     out["containerPath"] = value["container_path"]
     out["size"] = value.get("size", 0)
     if "mount_options" in value:
         import capo_ecs.types.string_list
 
-        out["mountOptions"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["mountOptions"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["mount_options"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Tmpfs:
+def _deserialize_aws_json_1_1(data: dict) -> Tmpfs:
     out: Tmpfs = {}  # type: ignore[typeddict-item]
     if data.get("containerPath") is not None:
         out["container_path"] = data["containerPath"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tmpfs:
     if data.get("mountOptions") is not None:
         import capo_ecs.types.string_list
 
-        out["mount_options"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["mount_options"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["mountOptions"]
         )
     return out

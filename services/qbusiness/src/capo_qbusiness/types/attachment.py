@@ -40,7 +40,7 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attachment:
+def _deserialize_json(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:
         out["attachment_id"] = data["attachmentId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Attachment:
     if data.get("copyFrom") is not None:
         import capo_qbusiness.types.copy_from_source
 
-        out["copy_from"] = capo_qbusiness.types.copy_from_source.deserialize_json(
+        out["copy_from"] = capo_qbusiness.types.copy_from_source._deserialize_json(
             data["copyFrom"]
         )
     if data.get("fileType") is not None:
@@ -63,17 +63,19 @@ def deserialize_json(data: dict) -> Attachment:
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("status") is not None:
         import capo_qbusiness.types.attachment_status
 
-        out["status"] = capo_qbusiness.types.attachment_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.attachment_status._deserialize_json(
             data["status"]
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     return out

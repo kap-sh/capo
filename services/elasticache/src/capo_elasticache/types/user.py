@@ -37,7 +37,7 @@ class User(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> User:
+def _deserialize_query(el: Element) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     child_user_id = el.find("UserId")
     if child_user_id is not None:
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> User:
         import capo_elasticache.types.user_group_id_list
 
         out["user_group_ids"] = (
-            capo_elasticache.types.user_group_id_list.deserialize_query(
+            capo_elasticache.types.user_group_id_list._deserialize_query(
                 child_user_group_ids
             )
         )
@@ -70,8 +70,10 @@ def deserialize_query(el: Element) -> User:
     if child_authentication is not None:
         import capo_elasticache.types.authentication
 
-        out["authentication"] = capo_elasticache.types.authentication.deserialize_query(
-            child_authentication
+        out["authentication"] = (
+            capo_elasticache.types.authentication._deserialize_query(
+                child_authentication
+            )
         )
     child_arn = el.find("ARN")
     if child_arn is not None:

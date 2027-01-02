@@ -20,7 +20,7 @@ class TranscriptEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TranscriptEvent:
+def _deserialize_json(data: dict) -> TranscriptEvent:
     out: TranscriptEvent = {}  # type: ignore[typeddict-item]
     if data.get("transcript") is not None:
         out["transcript"] = data["transcript"]
@@ -29,10 +29,10 @@ def deserialize_json(data: dict) -> TranscriptEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> TranscriptEvent:
+def _deserialize_event_json(message: Message) -> TranscriptEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: TranscriptEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

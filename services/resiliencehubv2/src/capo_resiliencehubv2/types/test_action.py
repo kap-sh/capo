@@ -32,7 +32,7 @@ class TestAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestAction:
+def _deserialize_json(data: dict) -> TestAction:
     out: TestAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TestAction:
         import capo_resiliencehubv2.types.test_template_action_parameters
 
         out["parameters"] = (
-            capo_resiliencehubv2.types.test_template_action_parameters.deserialize_json(
+            capo_resiliencehubv2.types.test_template_action_parameters._deserialize_json(
                 data["parameters"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> TestAction:
         import capo_resiliencehubv2.types.test_template_action_start_after_list
 
         out["start_after"] = (
-            capo_resiliencehubv2.types.test_template_action_start_after_list.deserialize_json(
+            capo_resiliencehubv2.types.test_template_action_start_after_list._deserialize_json(
                 data["startAfter"]
             )
         )

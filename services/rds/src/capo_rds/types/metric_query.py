@@ -18,14 +18,14 @@ class MetricQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricQuery:
+def _deserialize_query(el: Element) -> MetricQuery:
     out: MetricQuery = {}  # type: ignore[typeddict-item]
     child_performance_insights_metric_query = el.find("PerformanceInsightsMetricQuery")
     if child_performance_insights_metric_query is not None:
         import capo_rds.types.performance_insights_metric_query
 
         out["performance_insights_metric_query"] = (
-            capo_rds.types.performance_insights_metric_query.deserialize_query(
+            capo_rds.types.performance_insights_metric_query._deserialize_query(
                 child_performance_insights_metric_query
             )
         )

@@ -11,9 +11,9 @@ OutputUsage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputUsage) -> str:
+def _serialize_json(value: OutputUsage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OutputUsage:
+def _deserialize_json(data: str) -> OutputUsage:
     return cast(OutputUsage, data)

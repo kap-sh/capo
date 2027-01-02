@@ -17,7 +17,7 @@ class ListScopesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScopesOutput:
+def _deserialize_json(data: dict) -> ListScopesOutput:
     out: ListScopesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListScopesOutput:
         import capo_network_security_manager.types.scope_summary_list
 
         out["scopes"] = (
-            capo_network_security_manager.types.scope_summary_list.deserialize_json(
+            capo_network_security_manager.types.scope_summary_list._deserialize_json(
                 data["scopes"]
             )
         )

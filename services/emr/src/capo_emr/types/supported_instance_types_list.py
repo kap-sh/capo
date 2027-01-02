@@ -11,7 +11,7 @@ SupportedInstanceTypesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SupportedInstanceTypesList:
+def _deserialize_aws_json_1_1(data: list) -> SupportedInstanceTypesList:
     import capo_emr.types.supported_instance_type
 
     out: SupportedInstanceTypesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SupportedInstanceTypesList:
         if item is None:
             continue
         out.append(
-            capo_emr.types.supported_instance_type.deserialize_aws_json_1_1(item)
+            capo_emr.types.supported_instance_type._deserialize_aws_json_1_1(item)
         )
     return out

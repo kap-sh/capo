@@ -17,7 +17,7 @@ class InventoryItemAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryItemAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryItemAttribute:
     out: InventoryItemAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryItemAttribute:
         import capo_ssm.types.inventory_attribute_data_type
 
         out["data_type"] = (
-            capo_ssm.types.inventory_attribute_data_type.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_attribute_data_type._deserialize_aws_json_1_1(
                 data["DataType"]
             )
         )

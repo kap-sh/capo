@@ -41,13 +41,13 @@ class DashIsoImageBasedTrickPlayVariant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoImageBasedTrickPlayVariant) -> dict:
+def _serialize_json(value: DashIsoImageBasedTrickPlayVariant) -> dict:
     out: dict = {}
     if "interval_cadence" in value:
         import capo_mediaconvert.types.dash_iso_interval_cadence
 
         out["intervalCadence"] = (
-            capo_mediaconvert.types.dash_iso_interval_cadence.serialize_json(
+            capo_mediaconvert.types.dash_iso_interval_cadence._serialize_json(
                 value["interval_cadence"]
             )
         )
@@ -72,13 +72,13 @@ def serialize_json(value: DashIsoImageBasedTrickPlayVariant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashIsoImageBasedTrickPlayVariant:
+def _deserialize_json(data: dict) -> DashIsoImageBasedTrickPlayVariant:
     out: DashIsoImageBasedTrickPlayVariant = {}  # type: ignore[typeddict-item]
     if data.get("intervalCadence") is not None:
         import capo_mediaconvert.types.dash_iso_interval_cadence
 
         out["interval_cadence"] = (
-            capo_mediaconvert.types.dash_iso_interval_cadence.deserialize_json(
+            capo_mediaconvert.types.dash_iso_interval_cadence._deserialize_json(
                 data["intervalCadence"]
             )
         )

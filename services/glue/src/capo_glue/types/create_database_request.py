@@ -20,17 +20,17 @@ class CreateDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatabaseRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_glue.types.database_input
 
-    out["DatabaseInput"] = capo_glue.types.database_input.serialize_aws_json_1_1(
+    out["DatabaseInput"] = capo_glue.types.database_input._serialize_aws_json_1_1(
         value["database_input"]
     )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

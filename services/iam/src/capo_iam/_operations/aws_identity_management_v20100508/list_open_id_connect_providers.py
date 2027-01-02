@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse:
     root = fromstring(response.read())
     result = root.find("ListOpenIDConnectProvidersResult")
-    out: capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse = capo_iam.types.list_open_id_connect_providers_response.deserialize_query(
+    out: capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse = capo_iam.types.list_open_id_connect_providers_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse:
     root = fromstring(await response.aread())
     result = root.find("ListOpenIDConnectProvidersResult")
-    out: capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse = capo_iam.types.list_open_id_connect_providers_response.deserialize_query(
+    out: capo_iam.types.list_open_id_connect_providers_response.ListOpenIDConnectProvidersResponse = capo_iam.types.list_open_id_connect_providers_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListOpenIDConnectProviders"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.list_open_id_connect_providers_request.serialize_query(
+    capo_iam.types.list_open_id_connect_providers_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

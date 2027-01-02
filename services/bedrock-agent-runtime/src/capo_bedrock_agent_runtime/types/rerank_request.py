@@ -23,26 +23,26 @@ class RerankRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankRequest) -> dict:
+def _serialize_json(value: RerankRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.rerank_queries_list
 
     out["queries"] = (
-        capo_bedrock_agent_runtime.types.rerank_queries_list.serialize_json(
+        capo_bedrock_agent_runtime.types.rerank_queries_list._serialize_json(
             value["queries"]
         )
     )
     import capo_bedrock_agent_runtime.types.rerank_sources_list
 
     out["sources"] = (
-        capo_bedrock_agent_runtime.types.rerank_sources_list.serialize_json(
+        capo_bedrock_agent_runtime.types.rerank_sources_list._serialize_json(
             value["sources"]
         )
     )
     import capo_bedrock_agent_runtime.types.reranking_configuration
 
     out["rerankingConfiguration"] = (
-        capo_bedrock_agent_runtime.types.reranking_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.reranking_configuration._serialize_json(
             value["reranking_configuration"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: RerankRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: RerankRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RerankRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "queries" in value:
         out["queries"] = "*** Sensitive Data Redacted ***"

@@ -11,21 +11,21 @@ ComponentEvents: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentEvents) -> dict:
+def _serialize_json(input_to_serialize: ComponentEvents) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_amplifyuibuilder.types.component_event
 
-        out[key] = capo_amplifyuibuilder.types.component_event.serialize_json(value)
+        out[key] = capo_amplifyuibuilder.types.component_event._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ComponentEvents:
+def _deserialize_json(data: dict) -> ComponentEvents:
     out: ComponentEvents = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_amplifyuibuilder.types.component_event
 
-        out[key] = capo_amplifyuibuilder.types.component_event.deserialize_json(value)
+        out[key] = capo_amplifyuibuilder.types.component_event._deserialize_json(value)
     return out

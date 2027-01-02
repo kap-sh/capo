@@ -11,20 +11,20 @@ ActionConfigurationPropertyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionConfigurationPropertyList) -> list:
+def _serialize_aws_json_1_1(value: ActionConfigurationPropertyList) -> list:
     import capo_codepipeline.types.action_configuration_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.action_configuration_property.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ActionConfigurationPropertyList:
+def _deserialize_aws_json_1_1(data: list) -> ActionConfigurationPropertyList:
     import capo_codepipeline.types.action_configuration_property
 
     out: ActionConfigurationPropertyList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ActionConfigurationPropertyList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.action_configuration_property.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> ActionConfigurationPropertyList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionConfigurationPropertyList) -> list:
+def _serialize_cbor(value: ActionConfigurationPropertyList) -> list:
     import capo_codepipeline.types.action_configuration_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.action_configuration_property.serialize_cbor(item)
+            capo_codepipeline.types.action_configuration_property._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ActionConfigurationPropertyList:
+def _deserialize_cbor(data: list) -> ActionConfigurationPropertyList:
     import capo_codepipeline.types.action_configuration_property
 
     out: ActionConfigurationPropertyList = []
@@ -59,6 +59,8 @@ def deserialize_cbor(data: list) -> ActionConfigurationPropertyList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.action_configuration_property.deserialize_cbor(item)
+            capo_codepipeline.types.action_configuration_property._deserialize_cbor(
+                item
+            )
         )
     return out

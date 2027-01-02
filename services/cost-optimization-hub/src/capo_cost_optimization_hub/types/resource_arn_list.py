@@ -6,5 +6,5 @@ ResourceArnList: TypeAlias = list["str"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceArnList) -> list:
+def _serialize_aws_json_1_0(value: ResourceArnList) -> list:
     return list(value)

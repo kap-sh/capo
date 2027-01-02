@@ -14,5 +14,5 @@ PluginBuildStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PluginBuildStatus:
+def _deserialize_json(data: str) -> PluginBuildStatus:
     return cast(PluginBuildStatus, data)

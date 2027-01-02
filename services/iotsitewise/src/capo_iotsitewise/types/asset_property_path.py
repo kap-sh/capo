@@ -11,7 +11,7 @@ AssetPropertyPath: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetPropertyPath:
+def _deserialize_json(data: list) -> AssetPropertyPath:
     import capo_iotsitewise.types.asset_property_path_segment
 
     out: AssetPropertyPath = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssetPropertyPath:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.asset_property_path_segment.deserialize_json(item)
+            capo_iotsitewise.types.asset_property_path_segment._deserialize_json(item)
         )
     return out

@@ -19,7 +19,7 @@ class PutEmailIdentityConfigurationSetAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityConfigurationSetAttributesRequest) -> dict:
+def _serialize_json(value: PutEmailIdentityConfigurationSetAttributesRequest) -> dict:
     out: dict = {}
     if "configuration_set_name" in value:
         out["ConfigurationSetName"] = value["configuration_set_name"]

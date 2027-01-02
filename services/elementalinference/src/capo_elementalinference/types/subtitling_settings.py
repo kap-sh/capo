@@ -14,13 +14,13 @@ class SubtitlingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubtitlingSettings) -> dict:
+def _serialize_json(value: SubtitlingSettings) -> dict:
     out: dict = {}
     out["outputName"] = value["output_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SubtitlingSettings:
+def _deserialize_json(data: dict) -> SubtitlingSettings:
     out: SubtitlingSettings = {}  # type: ignore[typeddict-item]
     if data.get("outputName") is not None:
         out["output_name"] = data["outputName"]

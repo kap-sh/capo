@@ -13,20 +13,20 @@ ContinuousDeploymentPolicySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ContinuousDeploymentPolicySummaryList:
+def _deserialize_xml(el: Element) -> ContinuousDeploymentPolicySummaryList:
     import capo_cloudfront.types.continuous_deployment_policy_summary
 
     out: ContinuousDeploymentPolicySummaryList = []
     for child in el.findall("ContinuousDeploymentPolicySummary"):
         out.append(
-            capo_cloudfront.types.continuous_deployment_policy_summary.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_summary._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(
+def _deserialize_xml_flat(
     parent: Element, tag: str
 ) -> ContinuousDeploymentPolicySummaryList:
     import capo_cloudfront.types.continuous_deployment_policy_summary
@@ -34,7 +34,7 @@ def deserialize_xml_flat(
     out: ContinuousDeploymentPolicySummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.continuous_deployment_policy_summary.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy_summary._deserialize_xml(
                 child
             )
         )

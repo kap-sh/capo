@@ -17,12 +17,12 @@ class ListFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingsResponse:
+def _deserialize_json(data: dict) -> ListFindingsResponse:
     out: ListFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_accessanalyzer.types.findings_list
 
-        out["findings"] = capo_accessanalyzer.types.findings_list.deserialize_json(
+        out["findings"] = capo_accessanalyzer.types.findings_list._deserialize_json(
             data["findings"]
         )
     else:

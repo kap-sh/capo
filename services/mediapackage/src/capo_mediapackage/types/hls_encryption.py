@@ -33,7 +33,7 @@ class HlsEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsEncryption) -> dict:
+def _serialize_json(value: HlsEncryption) -> dict:
     out: dict = {}
     if "constant_initialization_vector" in value:
         out["constantInitializationVector"] = value["constant_initialization_vector"]
@@ -41,7 +41,7 @@ def serialize_json(value: HlsEncryption) -> dict:
         import capo_mediapackage.types.encryption_method
 
         out["encryptionMethod"] = (
-            capo_mediapackage.types.encryption_method.serialize_json(
+            capo_mediapackage.types.encryption_method._serialize_json(
                 value["encryption_method"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: HlsEncryption) -> dict:
         import capo_mediapackage.types.speke_key_provider
 
         out["spekeKeyProvider"] = (
-            capo_mediapackage.types.speke_key_provider.serialize_json(
+            capo_mediapackage.types.speke_key_provider._serialize_json(
                 value["speke_key_provider"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsEncryption:
+def _deserialize_json(data: dict) -> HlsEncryption:
     out: HlsEncryption = {}  # type: ignore[typeddict-item]
     if data.get("constantInitializationVector") is not None:
         out["constant_initialization_vector"] = data["constantInitializationVector"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> HlsEncryption:
         import capo_mediapackage.types.encryption_method
 
         out["encryption_method"] = (
-            capo_mediapackage.types.encryption_method.deserialize_json(
+            capo_mediapackage.types.encryption_method._deserialize_json(
                 data["encryptionMethod"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> HlsEncryption:
         import capo_mediapackage.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediapackage.types.speke_key_provider.deserialize_json(
+            capo_mediapackage.types.speke_key_provider._deserialize_json(
                 data["spekeKeyProvider"]
             )
         )

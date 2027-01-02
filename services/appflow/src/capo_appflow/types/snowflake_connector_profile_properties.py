@@ -34,7 +34,7 @@ class SnowflakeConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakeConnectorProfileProperties) -> dict:
+def _serialize_json(value: SnowflakeConnectorProfileProperties) -> dict:
     out: dict = {}
     out["warehouse"] = value["warehouse"]
     out["stage"] = value["stage"]
@@ -50,7 +50,7 @@ def serialize_json(value: SnowflakeConnectorProfileProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnowflakeConnectorProfileProperties:
+def _deserialize_json(data: dict) -> SnowflakeConnectorProfileProperties:
     out: SnowflakeConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("warehouse") is not None:
         out["warehouse"] = data["warehouse"]

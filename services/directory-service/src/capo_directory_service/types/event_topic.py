@@ -28,7 +28,7 @@ class EventTopic(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventTopic:
+def _deserialize_aws_json_1_1(data: dict) -> EventTopic:
     out: EventTopic = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventTopic:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.created_date_time._deserialize_aws_json_1_1(
                 data["CreatedDateTime"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventTopic:
         import capo_directory_service.types.topic_status
 
         out["status"] = (
-            capo_directory_service.types.topic_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.topic_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventTopic:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EventTopic:
+def _deserialize_cbor(data: dict) -> EventTopic:
     out: EventTopic = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -68,14 +68,14 @@ def deserialize_cbor(data: dict) -> EventTopic:
         import capo_directory_service.types.created_date_time
 
         out["created_date_time"] = (
-            capo_directory_service.types.created_date_time.deserialize_cbor(
+            capo_directory_service.types.created_date_time._deserialize_cbor(
                 data["CreatedDateTime"]
             )
         )
     if data.get("Status") is not None:
         import capo_directory_service.types.topic_status
 
-        out["status"] = capo_directory_service.types.topic_status.deserialize_cbor(
+        out["status"] = capo_directory_service.types.topic_status._deserialize_cbor(
             data["Status"]
         )
     return out

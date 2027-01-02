@@ -11,7 +11,7 @@ ConnectorReferenceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorReferenceSummaryList:
+def _deserialize_json(data: list) -> ConnectorReferenceSummaryList:
     import capo_amplifygen3.types.connector_reference_summary
 
     out: ConnectorReferenceSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConnectorReferenceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_amplifygen3.types.connector_reference_summary.deserialize_json(item)
+            capo_amplifygen3.types.connector_reference_summary._deserialize_json(item)
         )
     return out

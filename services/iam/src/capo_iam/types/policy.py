@@ -54,7 +54,7 @@ class Policy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Policy:
+def _deserialize_query(el: Element) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")
     if child_policy_name is not None:
@@ -91,19 +91,19 @@ def deserialize_query(el: Element) -> Policy:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_update_date = el.find("UpdateDate")
     if child_update_date is not None:
         import capo_iam.types.date_type
 
-        out["update_date"] = capo_iam.types.date_type.deserialize_query(
+        out["update_date"] = capo_iam.types.date_type._deserialize_query(
             child_update_date
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

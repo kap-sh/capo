@@ -14,14 +14,14 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfiguration) -> dict:
+def _serialize_json(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     if "intended_use" in value:
         out["IntendedUse"] = value["intended_use"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSourceConfiguration:
+def _deserialize_json(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IntendedUse") is not None:
         out["intended_use"] = data["IntendedUse"]

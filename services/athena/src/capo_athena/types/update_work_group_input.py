@@ -27,7 +27,7 @@ class UpdateWorkGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkGroupInput) -> dict:
+def _serialize_json(value: UpdateWorkGroupInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -35,12 +35,14 @@ def serialize_json(value: UpdateWorkGroupInput) -> dict:
         import capo_athena.types.work_group_configuration_updates
 
         out["ConfigurationUpdates"] = (
-            capo_athena.types.work_group_configuration_updates.serialize_json(
+            capo_athena.types.work_group_configuration_updates._serialize_json(
                 value["configuration_updates"]
             )
         )
     if "state" in value:
         import capo_athena.types.work_group_state
 
-        out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
+        out["State"] = capo_athena.types.work_group_state._serialize_json(
+            value["state"]
+        )
     return out

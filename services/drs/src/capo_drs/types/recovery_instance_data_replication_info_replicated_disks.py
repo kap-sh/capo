@@ -11,7 +11,7 @@ RecoveryInstanceDataReplicationInfoReplicatedDisks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoveryInstanceDataReplicationInfoReplicatedDisks:
+def _deserialize_json(data: list) -> RecoveryInstanceDataReplicationInfoReplicatedDisks:
     import capo_drs.types.recovery_instance_data_replication_info_replicated_disk
 
     out: RecoveryInstanceDataReplicationInfoReplicatedDisks = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RecoveryInstanceDataReplicationInfoReplicate
         if item is None:
             continue
         out.append(
-            capo_drs.types.recovery_instance_data_replication_info_replicated_disk.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_info_replicated_disk._deserialize_json(
                 item
             )
         )

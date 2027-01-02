@@ -20,12 +20,12 @@ class DeleteAccountPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAccountPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAccountPolicyRequest) -> dict:
     out: dict = {}
     out["policyName"] = value["policy_name"]
     import capo_cloudwatch_logs.types.policy_type
 
-    out["policyType"] = capo_cloudwatch_logs.types.policy_type.serialize_aws_json_1_1(
+    out["policyType"] = capo_cloudwatch_logs.types.policy_type._serialize_aws_json_1_1(
         value["policy_type"]
     )
     if "dry_run" in value:

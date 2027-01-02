@@ -51,15 +51,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_trust_stores_result.ListTrustStoresResult:
     out: capo_cloudfront.types.list_trust_stores_result.ListTrustStoresResult = (
-        capo_cloudfront.types.list_trust_stores_result.deserialize_xml(
+        capo_cloudfront.types.list_trust_stores_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.list_trust_stores_result.ListTrustStoresResult:
     out: capo_cloudfront.types.list_trust_stores_result.ListTrustStoresResult = (
-        capo_cloudfront.types.list_trust_stores_result.deserialize_xml(
+        capo_cloudfront.types.list_trust_stores_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )

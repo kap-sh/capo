@@ -14,12 +14,12 @@ class SubjectDetailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubjectDetailResponse:
+def _deserialize_json(data: dict) -> SubjectDetailResponse:
     out: SubjectDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:
         import capo_rolesanywhere.types.subject_detail
 
-        out["subject"] = capo_rolesanywhere.types.subject_detail.deserialize_json(
+        out["subject"] = capo_rolesanywhere.types.subject_detail._deserialize_json(
             data["subject"]
         )
     return out

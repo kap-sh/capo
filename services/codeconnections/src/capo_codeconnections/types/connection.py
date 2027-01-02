@@ -38,7 +38,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Connection:
+def _deserialize_aws_json_1_0(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codeconnections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_codeconnections.types.connection_status
 
         out["connection_status"] = (
-            capo_codeconnections.types.connection_status.deserialize_aws_json_1_0(
+            capo_codeconnections.types.connection_status._deserialize_aws_json_1_0(
                 data["ConnectionStatus"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Connection:
+def _deserialize_cbor(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
+            capo_codeconnections.types.provider_type._deserialize_cbor(
                 data["ProviderType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> Connection:
         import capo_codeconnections.types.connection_status
 
         out["connection_status"] = (
-            capo_codeconnections.types.connection_status.deserialize_cbor(
+            capo_codeconnections.types.connection_status._deserialize_cbor(
                 data["ConnectionStatus"]
             )
         )

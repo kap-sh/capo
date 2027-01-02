@@ -11,20 +11,20 @@ NumericalScaleDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericalScaleDefinitions) -> list:
+def _serialize_json(value: NumericalScaleDefinitions) -> list:
     import capo_bedrock_agentcore_control.types.numerical_scale_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.numerical_scale_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.numerical_scale_definition._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> NumericalScaleDefinitions:
+def _deserialize_json(data: list) -> NumericalScaleDefinitions:
     import capo_bedrock_agentcore_control.types.numerical_scale_definition
 
     out: NumericalScaleDefinitions = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> NumericalScaleDefinitions:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.numerical_scale_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.numerical_scale_definition._deserialize_json(
                 item
             )
         )

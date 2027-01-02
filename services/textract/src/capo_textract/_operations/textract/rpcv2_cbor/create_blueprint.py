@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_textract.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_textract.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_textract.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_textract.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_textract.errors.internal_server_error.InternalServerError.from_cbor(
+            raise capo_textract.errors.internal_server_error.InternalServerError._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_cbor(
+            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_textract.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_textract.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.create_blueprint_response.CreateBlueprintResponse:
     out: capo_textract.types.create_blueprint_response.CreateBlueprintResponse = (
-        capo_textract.types.create_blueprint_response.deserialize_cbor(
+        capo_textract.types.create_blueprint_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.create_blueprint_response.CreateBlueprintResponse:
     out: capo_textract.types.create_blueprint_response.CreateBlueprintResponse = (
-        capo_textract.types.create_blueprint_response.deserialize_cbor(
+        capo_textract.types.create_blueprint_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_textract.types.create_blueprint_request.serialize_cbor(input_)
+        capo_textract.types.create_blueprint_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

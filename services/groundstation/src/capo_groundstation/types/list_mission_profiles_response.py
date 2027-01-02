@@ -19,7 +19,7 @@ class ListMissionProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMissionProfilesResponse:
+def _deserialize_json(data: dict) -> ListMissionProfilesResponse:
     out: ListMissionProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListMissionProfilesResponse:
         import capo_groundstation.types.mission_profile_list
 
         out["mission_profile_list"] = (
-            capo_groundstation.types.mission_profile_list.deserialize_json(
+            capo_groundstation.types.mission_profile_list._deserialize_json(
                 data["missionProfileList"]
             )
         )

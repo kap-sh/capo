@@ -18,7 +18,7 @@ class Range(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Range:
+def _deserialize_json(data: dict) -> Range:
     out: Range = {}  # type: ignore[typeddict-item]
     if data.get("end") is not None:
         out["end"] = data["end"]

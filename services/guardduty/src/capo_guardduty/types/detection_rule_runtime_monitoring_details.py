@@ -16,13 +16,13 @@ class DetectionRuleRuntimeMonitoringDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectionRuleRuntimeMonitoringDetails:
+def _deserialize_json(data: dict) -> DetectionRuleRuntimeMonitoringDetails:
     out: DetectionRuleRuntimeMonitoringDetails = {}  # type: ignore[typeddict-item]
     if data.get("platforms") is not None:
         import capo_guardduty.types.detection_rule_runtime_platforms
 
         out["platforms"] = (
-            capo_guardduty.types.detection_rule_runtime_platforms.deserialize_json(
+            capo_guardduty.types.detection_rule_runtime_platforms._deserialize_json(
                 data["platforms"]
             )
         )

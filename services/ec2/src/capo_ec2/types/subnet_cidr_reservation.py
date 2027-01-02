@@ -36,7 +36,7 @@ class SubnetCidrReservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetCidrReservation:
+def _deserialize_ec2_query(el: Element) -> SubnetCidrReservation:
     out: SubnetCidrReservation = {}  # type: ignore[typeddict-item]
     child_subnet_cidr_reservation_id = el.find("subnetCidrReservationId")
     if child_subnet_cidr_reservation_id is not None:
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> SubnetCidrReservation:
         import capo_ec2.types.subnet_cidr_reservation_type
 
         out["reservation_type"] = (
-            capo_ec2.types.subnet_cidr_reservation_type.deserialize_ec2_query(
+            capo_ec2.types.subnet_cidr_reservation_type._deserialize_ec2_query(
                 child_reservation_type
             )
         )
@@ -68,5 +68,5 @@ def deserialize_ec2_query(el: Element) -> SubnetCidrReservation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

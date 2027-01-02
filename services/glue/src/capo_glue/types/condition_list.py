@@ -9,21 +9,21 @@ ConditionList: TypeAlias = list["capo_glue.types.condition.Condition"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionList) -> list:
+def _serialize_aws_json_1_1(value: ConditionList) -> list:
     import capo_glue.types.condition
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.condition.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.condition._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConditionList:
+def _deserialize_aws_json_1_1(data: list) -> ConditionList:
     import capo_glue.types.condition
 
     out: ConditionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.condition.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.condition._deserialize_aws_json_1_1(item))
     return out

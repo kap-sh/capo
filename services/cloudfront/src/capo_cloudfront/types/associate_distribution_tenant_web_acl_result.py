@@ -20,7 +20,7 @@ class AssociateDistributionTenantWebACLResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AssociateDistributionTenantWebACLResult:
+def _deserialize_xml(el: Element) -> AssociateDistributionTenantWebACLResult:
     out: AssociateDistributionTenantWebACLResult = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

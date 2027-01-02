@@ -20,7 +20,7 @@ class CustomLineItemBillingPeriodRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemBillingPeriodRange) -> dict:
+def _serialize_json(value: CustomLineItemBillingPeriodRange) -> dict:
     out: dict = {}
     out["InclusiveStartBillingPeriod"] = value["inclusive_start_billing_period"]
     if "exclusive_end_billing_period" in value:

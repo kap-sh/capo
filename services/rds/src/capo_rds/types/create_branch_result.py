@@ -15,11 +15,11 @@ class CreateBranchResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateBranchResult:
+def _deserialize_query(el: Element) -> CreateBranchResult:
     out: CreateBranchResult = {}  # type: ignore[typeddict-item]
     child_branch = el.find("Branch")
     if child_branch is not None:
         import capo_rds.types.branch
 
-        out["branch"] = capo_rds.types.branch.deserialize_query(child_branch)
+        out["branch"] = capo_rds.types.branch._deserialize_query(child_branch)
     return out

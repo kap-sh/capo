@@ -17,7 +17,7 @@ class FindingMetricsValuePerSeverity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingMetricsValuePerSeverity:
+def _deserialize_json(data: dict) -> FindingMetricsValuePerSeverity:
     out: FindingMetricsValuePerSeverity = {}  # type: ignore[typeddict-item]
     if data.get("info") is not None:
         out["info"] = float(data["info"])

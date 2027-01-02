@@ -28,7 +28,7 @@ class ApproveTimeOffRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApproveTimeOffRequest) -> dict:
+def _serialize_json(value: ApproveTimeOffRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -36,14 +36,14 @@ def serialize_json(value: ApproveTimeOffRequest) -> dict:
         import capo_connectscheduling.types.rule_failure_action
 
         out["RuleFailureAction"] = (
-            capo_connectscheduling.types.rule_failure_action.serialize_json(
+            capo_connectscheduling.types.rule_failure_action._serialize_json(
                 value["rule_failure_action"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ApproveTimeOffRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ApproveTimeOffRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -26,7 +26,7 @@ class DocumentParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentParameter:
+def _deserialize_json(data: dict) -> DocumentParameter:
     out: DocumentParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

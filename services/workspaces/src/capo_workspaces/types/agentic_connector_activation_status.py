@@ -13,18 +13,18 @@ AgenticConnectorActivationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticConnectorActivationStatus) -> str:
+def _serialize_aws_json_1_1(value: AgenticConnectorActivationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AgenticConnectorActivationStatus:
+def _deserialize_aws_json_1_1(data: str) -> AgenticConnectorActivationStatus:
     return cast(AgenticConnectorActivationStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticConnectorActivationStatus) -> str:
+def _serialize_cbor(value: AgenticConnectorActivationStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AgenticConnectorActivationStatus:
+def _deserialize_cbor(data: str) -> AgenticConnectorActivationStatus:
     return cast(AgenticConnectorActivationStatus, data)

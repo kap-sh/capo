@@ -112,7 +112,7 @@ class CustomModelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomModel")
         )
         input_: capo_bedrock.types.create_custom_model_request.CreateCustomModelRequest = {
@@ -175,7 +175,7 @@ class CustomModelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomModel")
         )
         input_: capo_bedrock.types.delete_custom_model_request.DeleteCustomModelRequest = {
@@ -229,9 +229,11 @@ class CustomModelResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_custom_model_response
 
-            return capo_bedrock.types.get_custom_model_response.redact_sensitive(output)
+            return capo_bedrock.types.get_custom_model_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCustomModel", redact_output=_redact_output),
         )
@@ -306,7 +308,7 @@ class CustomModelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomModels")
         )
         input_: capo_bedrock.types.list_custom_models_request.ListCustomModelsRequest = {}
@@ -407,7 +409,7 @@ class AsyncCustomModelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCustomModel")
         )
         input_: capo_bedrock.types.create_custom_model_request.CreateCustomModelRequest = {
@@ -471,7 +473,7 @@ class AsyncCustomModelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCustomModel")
         )
         input_: capo_bedrock.types.delete_custom_model_request.DeleteCustomModelRequest = {
@@ -526,9 +528,11 @@ class AsyncCustomModelResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_custom_model_response
 
-            return capo_bedrock.types.get_custom_model_response.redact_sensitive(output)
+            return capo_bedrock.types.get_custom_model_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCustomModel", redact_output=_redact_output),
         )
@@ -604,7 +608,7 @@ class AsyncCustomModelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomModels")
         )
         input_: capo_bedrock.types.list_custom_models_request.ListCustomModelsRequest = {}

@@ -79,7 +79,7 @@ class ListCoreNetworkDryRunRoutesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
+def _serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
     out: dict = {}
     out["EdgeLocation"] = value["edge_location"]
     if "segment_name" in value:
@@ -91,7 +91,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_filter_list
 
         out["ExactCidrMatches"] = (
-            capo_networkmanager.types.dry_run_route_filter_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_filter_list._serialize_json(
                 value["exact_cidr_matches"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_filter_list
 
         out["LongestPrefixMatches"] = (
-            capo_networkmanager.types.dry_run_route_filter_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_filter_list._serialize_json(
                 value["longest_prefix_matches"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_filter_list
 
         out["SubnetOfMatches"] = (
-            capo_networkmanager.types.dry_run_route_filter_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_filter_list._serialize_json(
                 value["subnet_of_matches"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_filter_list
 
         out["SupernetOfMatches"] = (
-            capo_networkmanager.types.dry_run_route_filter_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_filter_list._serialize_json(
                 value["supernet_of_matches"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_filter_list
 
         out["PrefixListIds"] = (
-            capo_networkmanager.types.dry_run_route_filter_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_filter_list._serialize_json(
                 value["prefix_list_ids"]
             )
         )
@@ -131,21 +131,23 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_state_list
 
         out["States"] = (
-            capo_networkmanager.types.dry_run_route_state_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_state_list._serialize_json(
                 value["states"]
             )
         )
     if "types" in value:
         import capo_networkmanager.types.dry_run_route_type_list
 
-        out["Types"] = capo_networkmanager.types.dry_run_route_type_list.serialize_json(
-            value["types"]
+        out["Types"] = (
+            capo_networkmanager.types.dry_run_route_type_list._serialize_json(
+                value["types"]
+            )
         )
     if "destination_filters" in value:
         import capo_networkmanager.types.dry_run_filter_map
 
         out["DestinationFilters"] = (
-            capo_networkmanager.types.dry_run_filter_map.serialize_json(
+            capo_networkmanager.types.dry_run_filter_map._serialize_json(
                 value["destination_filters"]
             )
         )
@@ -153,7 +155,7 @@ def serialize_json(value: ListCoreNetworkDryRunRoutesRequest) -> dict:
         import capo_networkmanager.types.dry_run_route_change_state_list
 
         out["DryRunChangeStates"] = (
-            capo_networkmanager.types.dry_run_route_change_state_list.serialize_json(
+            capo_networkmanager.types.dry_run_route_change_state_list._serialize_json(
                 value["dry_run_change_states"]
             )
         )

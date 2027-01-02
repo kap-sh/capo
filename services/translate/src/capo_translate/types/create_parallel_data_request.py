@@ -28,7 +28,7 @@ class CreateParallelDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
     import capo_translate.types.parallel_data_config
 
     out["ParallelDataConfig"] = (
-        capo_translate.types.parallel_data_config.serialize_aws_json_1_1(
+        capo_translate.types.parallel_data_config._serialize_aws_json_1_1(
             value["parallel_data_config"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
         import capo_translate.types.encryption_key
 
         out["EncryptionKey"] = (
-            capo_translate.types.encryption_key.serialize_aws_json_1_1(
+            capo_translate.types.encryption_key._serialize_aws_json_1_1(
                 value["encryption_key"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
     if "tags" in value:
         import capo_translate.types.tag_list
 
-        out["Tags"] = capo_translate.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_translate.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateParallelDataRequest) -> dict:
+def _serialize_cbor(value: CreateParallelDataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -67,19 +67,19 @@ def serialize_cbor(value: CreateParallelDataRequest) -> dict:
     import capo_translate.types.parallel_data_config
 
     out["ParallelDataConfig"] = (
-        capo_translate.types.parallel_data_config.serialize_cbor(
+        capo_translate.types.parallel_data_config._serialize_cbor(
             value["parallel_data_config"]
         )
     )
     if "encryption_key" in value:
         import capo_translate.types.encryption_key
 
-        out["EncryptionKey"] = capo_translate.types.encryption_key.serialize_cbor(
+        out["EncryptionKey"] = capo_translate.types.encryption_key._serialize_cbor(
             value["encryption_key"]
         )
     out["ClientToken"] = value["client_token"]
     if "tags" in value:
         import capo_translate.types.tag_list
 
-        out["Tags"] = capo_translate.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_translate.types.tag_list._serialize_cbor(value["tags"])
     return out

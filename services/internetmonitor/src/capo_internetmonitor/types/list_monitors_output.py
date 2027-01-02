@@ -16,12 +16,12 @@ class ListMonitorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMonitorsOutput:
+def _deserialize_json(data: dict) -> ListMonitorsOutput:
     out: ListMonitorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Monitors") is not None:
         import capo_internetmonitor.types.monitor_list
 
-        out["monitors"] = capo_internetmonitor.types.monitor_list.deserialize_json(
+        out["monitors"] = capo_internetmonitor.types.monitor_list._deserialize_json(
             data["Monitors"]
         )
     else:

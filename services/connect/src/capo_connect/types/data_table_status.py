@@ -6,9 +6,9 @@ DataTableStatus: TypeAlias = Literal["PUBLISHED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableStatus) -> str:
+def _serialize_json(value: DataTableStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataTableStatus:
+def _deserialize_json(data: str) -> DataTableStatus:
     return cast(DataTableStatus, data)

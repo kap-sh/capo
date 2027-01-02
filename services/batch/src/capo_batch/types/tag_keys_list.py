@@ -9,5 +9,5 @@ TagKeysList: TypeAlias = list["capo_batch.types.tag_key.TagKey"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeysList) -> list:
+def _serialize_json(value: TagKeysList) -> list:
     return list(value)

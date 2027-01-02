@@ -11,12 +11,12 @@ MeasureValues: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MeasureValues) -> list:
+def _serialize_aws_json_1_0(value: MeasureValues) -> list:
     import capo_timestream_write.types.measure_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_write.types.measure_value.serialize_aws_json_1_0(item)
+            capo_timestream_write.types.measure_value._serialize_aws_json_1_0(item)
         )
     return out

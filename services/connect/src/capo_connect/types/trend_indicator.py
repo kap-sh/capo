@@ -11,9 +11,9 @@ TrendIndicator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrendIndicator) -> str:
+def _serialize_json(value: TrendIndicator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrendIndicator:
+def _deserialize_json(data: str) -> TrendIndicator:
     return cast(TrendIndicator, data)

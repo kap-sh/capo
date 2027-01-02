@@ -21,7 +21,7 @@ class HarnessSkillGitSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkillGitSource) -> dict:
+def _serialize_json(value: HarnessSkillGitSource) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     if "path" in value:
@@ -30,14 +30,14 @@ def serialize_json(value: HarnessSkillGitSource) -> dict:
         import capo_bedrock_agentcore_control.types.harness_skill_git_auth
 
         out["auth"] = (
-            capo_bedrock_agentcore_control.types.harness_skill_git_auth.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_skill_git_auth._serialize_json(
                 value["auth"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessSkillGitSource:
+def _deserialize_json(data: dict) -> HarnessSkillGitSource:
     out: HarnessSkillGitSource = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> HarnessSkillGitSource:
         import capo_bedrock_agentcore_control.types.harness_skill_git_auth
 
         out["auth"] = (
-            capo_bedrock_agentcore_control.types.harness_skill_git_auth.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_skill_git_auth._deserialize_json(
                 data["auth"]
             )
         )

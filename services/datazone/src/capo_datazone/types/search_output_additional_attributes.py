@@ -11,12 +11,12 @@ SearchOutputAdditionalAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchOutputAdditionalAttributes) -> list:
+def _serialize_json(value: SearchOutputAdditionalAttributes) -> list:
     import capo_datazone.types.search_output_additional_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_datazone.types.search_output_additional_attribute.serialize_json(item)
+            capo_datazone.types.search_output_additional_attribute._serialize_json(item)
         )
     return out

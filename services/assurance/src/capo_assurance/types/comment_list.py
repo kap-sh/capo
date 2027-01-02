@@ -9,18 +9,18 @@ CommentList: TypeAlias = list["capo_assurance.types.comment.Comment"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CommentList:
+def _deserialize_cbor(data: list) -> CommentList:
     import capo_assurance.types.comment
 
     out: CommentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.comment.deserialize_cbor(item))
+        out.append(capo_assurance.types.comment._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: CommentList) -> list[Any]:
+def _redact_sensitive(value: CommentList) -> list[Any]:
     import capo_assurance.types.comment
 
-    return [capo_assurance.types.comment.redact_sensitive(item) for item in value]
+    return [capo_assurance.types.comment._redact_sensitive(item) for item in value]

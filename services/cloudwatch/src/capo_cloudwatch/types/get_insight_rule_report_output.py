@@ -43,13 +43,13 @@ class GetInsightRuleReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyLabels") is not None:
         import capo_cloudwatch.types.insight_rule_contributor_key_labels
 
         out["key_labels"] = (
-            capo_cloudwatch.types.insight_rule_contributor_key_labels.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_contributor_key_labels._deserialize_aws_json_1_0(
                 data["KeyLabels"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_contributors
 
         out["contributors"] = (
-            capo_cloudwatch.types.insight_rule_contributors.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_contributors._deserialize_aws_json_1_0(
                 data["Contributors"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_metric_datapoints
 
         out["metric_datapoints"] = (
-            capo_cloudwatch.types.insight_rule_metric_datapoints.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_metric_datapoints._deserialize_aws_json_1_0(
                 data["MetricDatapoints"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
+def _deserialize_query(el: Element) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     child_key_labels = el.find("KeyLabels")
     if child_key_labels is not None:
         import capo_cloudwatch.types.insight_rule_contributor_key_labels
 
         out["key_labels"] = (
-            capo_cloudwatch.types.insight_rule_contributor_key_labels.deserialize_query(
+            capo_cloudwatch.types.insight_rule_contributor_key_labels._deserialize_query(
                 child_key_labels
             )
         )
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_contributors
 
         out["contributors"] = (
-            capo_cloudwatch.types.insight_rule_contributors.deserialize_query(
+            capo_cloudwatch.types.insight_rule_contributors._deserialize_query(
                 child_contributors
             )
         )
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_metric_datapoints
 
         out["metric_datapoints"] = (
-            capo_cloudwatch.types.insight_rule_metric_datapoints.deserialize_query(
+            capo_cloudwatch.types.insight_rule_metric_datapoints._deserialize_query(
                 child_metric_datapoints
             )
         )
@@ -121,13 +121,13 @@ def deserialize_query(el: Element) -> GetInsightRuleReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetInsightRuleReportOutput:
+def _deserialize_cbor(data: dict) -> GetInsightRuleReportOutput:
     out: GetInsightRuleReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyLabels") is not None:
         import capo_cloudwatch.types.insight_rule_contributor_key_labels
 
         out["key_labels"] = (
-            capo_cloudwatch.types.insight_rule_contributor_key_labels.deserialize_cbor(
+            capo_cloudwatch.types.insight_rule_contributor_key_labels._deserialize_cbor(
                 data["KeyLabels"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_contributors
 
         out["contributors"] = (
-            capo_cloudwatch.types.insight_rule_contributors.deserialize_cbor(
+            capo_cloudwatch.types.insight_rule_contributors._deserialize_cbor(
                 data["Contributors"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_cbor(data: dict) -> GetInsightRuleReportOutput:
         import capo_cloudwatch.types.insight_rule_metric_datapoints
 
         out["metric_datapoints"] = (
-            capo_cloudwatch.types.insight_rule_metric_datapoints.deserialize_cbor(
+            capo_cloudwatch.types.insight_rule_metric_datapoints._deserialize_cbor(
                 data["MetricDatapoints"]
             )
         )

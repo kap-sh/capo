@@ -46,14 +46,14 @@ class QualificationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QualificationType:
+def _deserialize_aws_json_1_1(data: dict) -> QualificationType:
     out: QualificationType = {}  # type: ignore[typeddict-item]
     if data.get("QualificationTypeId") is not None:
         out["qualification_type_id"] = data["QualificationTypeId"]
     if data.get("CreationTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["creation_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("Name") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> QualificationType:
         import capo_mturk.types.qualification_type_status
 
         out["qualification_type_status"] = (
-            capo_mturk.types.qualification_type_status.deserialize_aws_json_1_1(
+            capo_mturk.types.qualification_type_status._deserialize_aws_json_1_1(
                 data["QualificationTypeStatus"]
             )
         )

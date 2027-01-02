@@ -30,7 +30,7 @@ class GetTableAutoScalingSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
     out: GetTableAutoScalingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["auto_scaling_specification"] = (
-            capo_keyspaces.types.auto_scaling_specification.deserialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_specification._deserialize_aws_json_1_0(
                 data["autoScalingSpecification"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
         import capo_keyspaces.types.replica_auto_scaling_specification_list
 
         out["replica_specifications"] = (
-            capo_keyspaces.types.replica_auto_scaling_specification_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.replica_auto_scaling_specification_list._deserialize_aws_json_1_0(
                 data["replicaSpecifications"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableAutoScalingSettingsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTableAutoScalingSettingsResponse:
+def _deserialize_cbor(data: dict) -> GetTableAutoScalingSettingsResponse:
     out: GetTableAutoScalingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> GetTableAutoScalingSettingsResponse:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["auto_scaling_specification"] = (
-            capo_keyspaces.types.auto_scaling_specification.deserialize_cbor(
+            capo_keyspaces.types.auto_scaling_specification._deserialize_cbor(
                 data["autoScalingSpecification"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> GetTableAutoScalingSettingsResponse:
         import capo_keyspaces.types.replica_auto_scaling_specification_list
 
         out["replica_specifications"] = (
-            capo_keyspaces.types.replica_auto_scaling_specification_list.deserialize_cbor(
+            capo_keyspaces.types.replica_auto_scaling_specification_list._deserialize_cbor(
                 data["replicaSpecifications"]
             )
         )

@@ -9,12 +9,12 @@ TriggerList: TypeAlias = list["capo_devops_agent.types.trigger.Trigger"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TriggerList:
+def _deserialize_json(data: list) -> TriggerList:
     import capo_devops_agent.types.trigger
 
     out: TriggerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.trigger.deserialize_json(item))
+        out.append(capo_devops_agent.types.trigger._deserialize_json(item))
     return out

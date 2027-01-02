@@ -110,7 +110,7 @@ class PaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_request
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_request._redact_sensitive(
                 input_
             )
 
@@ -119,11 +119,11 @@ class PaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentInstrument",
@@ -204,11 +204,11 @@ class PaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.get_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPaymentInstrument", redact_output=_redact_output),
         )
@@ -271,7 +271,7 @@ class PaymentInstrumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentInstrument")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_instrument_request.DeletePaymentInstrumentRequest = {
@@ -339,7 +339,7 @@ class PaymentInstrumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentInstruments")
         )
         input_: capo_bedrock_agentcore.types.list_payment_instruments_request.ListPaymentInstrumentsRequest = {
@@ -412,7 +412,7 @@ class PaymentInstrumentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentInstrumentBalance")
         )
         input_: capo_bedrock_agentcore.types.get_payment_instrument_balance_request.GetPaymentInstrumentBalanceRequest = {
@@ -499,7 +499,7 @@ class AsyncPaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_request
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_request._redact_sensitive(
                 input_
             )
 
@@ -508,11 +508,11 @@ class AsyncPaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentInstrument",
@@ -594,11 +594,11 @@ class AsyncPaymentInstrumentResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.get_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPaymentInstrument", redact_output=_redact_output),
         )
@@ -662,7 +662,7 @@ class AsyncPaymentInstrumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentInstrument")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_instrument_request.DeletePaymentInstrumentRequest = {
@@ -731,7 +731,7 @@ class AsyncPaymentInstrumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentInstruments")
         )
         input_: capo_bedrock_agentcore.types.list_payment_instruments_request.ListPaymentInstrumentsRequest = {
@@ -805,7 +805,7 @@ class AsyncPaymentInstrumentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentInstrumentBalance")
         )
         input_: capo_bedrock_agentcore.types.get_payment_instrument_balance_request.GetPaymentInstrumentBalanceRequest = {

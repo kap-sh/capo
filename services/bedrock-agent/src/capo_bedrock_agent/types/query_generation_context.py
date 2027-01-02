@@ -21,30 +21,34 @@ class QueryGenerationContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationContext) -> dict:
+def _serialize_json(value: QueryGenerationContext) -> dict:
     out: dict = {}
     if "tables" in value:
         import capo_bedrock_agent.types.query_generation_tables
 
-        out["tables"] = capo_bedrock_agent.types.query_generation_tables.serialize_json(
-            value["tables"]
+        out["tables"] = (
+            capo_bedrock_agent.types.query_generation_tables._serialize_json(
+                value["tables"]
+            )
         )
     if "curated_queries" in value:
         import capo_bedrock_agent.types.curated_queries
 
-        out["curatedQueries"] = capo_bedrock_agent.types.curated_queries.serialize_json(
-            value["curated_queries"]
+        out["curatedQueries"] = (
+            capo_bedrock_agent.types.curated_queries._serialize_json(
+                value["curated_queries"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QueryGenerationContext:
+def _deserialize_json(data: dict) -> QueryGenerationContext:
     out: QueryGenerationContext = {}  # type: ignore[typeddict-item]
     if data.get("tables") is not None:
         import capo_bedrock_agent.types.query_generation_tables
 
         out["tables"] = (
-            capo_bedrock_agent.types.query_generation_tables.deserialize_json(
+            capo_bedrock_agent.types.query_generation_tables._deserialize_json(
                 data["tables"]
             )
         )
@@ -52,7 +56,7 @@ def deserialize_json(data: dict) -> QueryGenerationContext:
         import capo_bedrock_agent.types.curated_queries
 
         out["curated_queries"] = (
-            capo_bedrock_agent.types.curated_queries.deserialize_json(
+            capo_bedrock_agent.types.curated_queries._deserialize_json(
                 data["curatedQueries"]
             )
         )

@@ -30,7 +30,7 @@ class EvaluationFormValidationFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormValidationFinding:
+def _deserialize_json(data: dict) -> EvaluationFormValidationFinding:
     out: EvaluationFormValidationFinding = {}  # type: ignore[typeddict-item]
     if data.get("IssueCode") is not None:
         out["issue_code"] = data["IssueCode"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> EvaluationFormValidationFinding:
         import capo_connect.types.evaluation_form_validation_finding_item_list
 
         out["items"] = (
-            capo_connect.types.evaluation_form_validation_finding_item_list.deserialize_json(
+            capo_connect.types.evaluation_form_validation_finding_item_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EvaluationFormValidationFinding:
         import capo_connect.types.evaluation_form_validation_finding_severity
 
         out["severity"] = (
-            capo_connect.types.evaluation_form_validation_finding_severity.deserialize_json(
+            capo_connect.types.evaluation_form_validation_finding_severity._deserialize_json(
                 data["Severity"]
             )
         )

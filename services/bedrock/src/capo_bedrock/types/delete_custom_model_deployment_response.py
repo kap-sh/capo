@@ -8,6 +8,6 @@ class DeleteCustomModelDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomModelDeploymentResponse:
+def _deserialize_json(data: dict) -> DeleteCustomModelDeploymentResponse:
     out: DeleteCustomModelDeploymentResponse = {}  # type: ignore[typeddict-item]
     return out

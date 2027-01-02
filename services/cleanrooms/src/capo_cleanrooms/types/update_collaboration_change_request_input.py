@@ -22,11 +22,11 @@ class UpdateCollaborationChangeRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCollaborationChangeRequestInput) -> dict:
+def _serialize_json(value: UpdateCollaborationChangeRequestInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.change_request_action
 
-    out["action"] = capo_cleanrooms.types.change_request_action.serialize_json(
+    out["action"] = capo_cleanrooms.types.change_request_action._serialize_json(
         value["action"]
     )
     return out

@@ -16,14 +16,14 @@ class RouteMatrixTrailerOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixTrailerOptions) -> dict:
+def _serialize_json(value: RouteMatrixTrailerOptions) -> dict:
     out: dict = {}
     if "trailer_count" in value:
         out["TrailerCount"] = value["trailer_count"]
     return out
 
 
-def redact_sensitive(value: RouteMatrixTrailerOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixTrailerOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trailer_count" in value:
         out["trailer_count"] = "*** Sensitive Data Redacted ***"

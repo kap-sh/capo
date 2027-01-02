@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_resource_groups_tagging_api.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_resource_groups_tagging_api.errors.constraint_violation_exception.ConstraintViolationException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.constraint_violation_exception.ConstraintViolationException._from_cbor(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -122,7 +122,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_resource_groups_tagging_api.types.start_report_creation_input.serialize_cbor(
+        capo_resource_groups_tagging_api.types.start_report_creation_input._serialize_cbor(
             input_
         )
     )

@@ -31,14 +31,14 @@ class SslPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SslPolicy:
+def _deserialize_query(el: Element) -> SslPolicy:
     out: SslPolicy = {}  # type: ignore[typeddict-item]
     child_ssl_protocols = el.find("SslProtocols")
     if child_ssl_protocols is not None:
         import capo_elastic_load_balancing_v2.types.ssl_protocols
 
         out["ssl_protocols"] = (
-            capo_elastic_load_balancing_v2.types.ssl_protocols.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ssl_protocols._deserialize_query(
                 child_ssl_protocols
             )
         )
@@ -46,8 +46,10 @@ def deserialize_query(el: Element) -> SslPolicy:
     if child_ciphers is not None:
         import capo_elastic_load_balancing_v2.types.ciphers
 
-        out["ciphers"] = capo_elastic_load_balancing_v2.types.ciphers.deserialize_query(
-            child_ciphers
+        out["ciphers"] = (
+            capo_elastic_load_balancing_v2.types.ciphers._deserialize_query(
+                child_ciphers
+            )
         )
     child_name = el.find("Name")
     if child_name is not None:
@@ -57,7 +59,7 @@ def deserialize_query(el: Element) -> SslPolicy:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["supported_load_balancer_types"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_supported_load_balancer_types
             )
         )

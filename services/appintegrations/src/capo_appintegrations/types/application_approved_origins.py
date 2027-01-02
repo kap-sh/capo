@@ -11,9 +11,9 @@ ApplicationApprovedOrigins: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationApprovedOrigins) -> list:
+def _serialize_json(value: ApplicationApprovedOrigins) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ApplicationApprovedOrigins:
+def _deserialize_json(data: list) -> ApplicationApprovedOrigins:
     return [item for item in data if item is not None]

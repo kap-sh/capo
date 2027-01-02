@@ -9,5 +9,5 @@ DocumentStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DocumentStatusType:
+def _deserialize_json(data: str) -> DocumentStatusType:
     return cast(DocumentStatusType, data)

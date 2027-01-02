@@ -24,11 +24,13 @@ class UpdateVirtualGatewayInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVirtualGatewayInput) -> dict:
+def _serialize_json(value: UpdateVirtualGatewayInput) -> dict:
     out: dict = {}
     import capo_app_mesh.types.virtual_gateway_spec
 
-    out["spec"] = capo_app_mesh.types.virtual_gateway_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.virtual_gateway_spec._serialize_json(
+        value["spec"]
+    )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

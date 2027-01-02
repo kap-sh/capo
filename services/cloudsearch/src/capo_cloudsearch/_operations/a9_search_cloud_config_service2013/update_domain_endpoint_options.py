@@ -42,31 +42,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BaseException":
-            raise capo_cloudsearch.errors.base_exception.BaseException.from_query(
+            raise capo_cloudsearch.errors.base_exception.BaseException._from_query(
                 error_el, message, response=response
             )
         case "DisabledAction":
-            raise capo_cloudsearch.errors.disabled_operation_exception.DisabledOperationException.from_query(
+            raise capo_cloudsearch.errors.disabled_operation_exception.DisabledOperationException._from_query(
                 error_el, message, response=response
             )
         case "InternalException":
-            raise capo_cloudsearch.errors.internal_exception.InternalException.from_query(
+            raise capo_cloudsearch.errors.internal_exception.InternalException._from_query(
                 error_el, message, response=response
             )
         case "InvalidType":
-            raise capo_cloudsearch.errors.invalid_type_exception.InvalidTypeException.from_query(
+            raise capo_cloudsearch.errors.invalid_type_exception.InvalidTypeException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_cloudsearch.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_cloudsearch.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_cloudsearch.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_cloudsearch.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "ValidationException":
-            raise capo_cloudsearch.errors.validation_exception.ValidationException.from_query(
+            raise capo_cloudsearch.errors.validation_exception.ValidationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse:
     root = fromstring(response.read())
     result = root.find("UpdateDomainEndpointOptionsResult")
-    out: capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse = capo_cloudsearch.types.update_domain_endpoint_options_response.deserialize_query(
+    out: capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse = capo_cloudsearch.types.update_domain_endpoint_options_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -89,7 +89,7 @@ async def async_handle_response(
 ) -> capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse:
     root = fromstring(await response.aread())
     result = root.find("UpdateDomainEndpointOptionsResult")
-    out: capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse = capo_cloudsearch.types.update_domain_endpoint_options_response.deserialize_query(
+    out: capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse = capo_cloudsearch.types.update_domain_endpoint_options_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateDomainEndpointOptions"))
     pairs.append(("Version", "2013-01-01"))
-    capo_cloudsearch.types.update_domain_endpoint_options_request.serialize_query(
+    capo_cloudsearch.types.update_domain_endpoint_options_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -30,7 +30,7 @@ class ManagedWorkgroupListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedWorkgroupListItem:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedWorkgroupListItem:
     out: ManagedWorkgroupListItem = {}  # type: ignore[typeddict-item]
     if data.get("managedWorkgroupName") is not None:
         out["managed_workgroup_name"] = data["managedWorkgroupName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedWorkgroupListItem:
         import capo_redshift_serverless.types.managed_workgroup_status
 
         out["status"] = (
-            capo_redshift_serverless.types.managed_workgroup_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.managed_workgroup_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

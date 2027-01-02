@@ -14,7 +14,7 @@ class UpdateOpsMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateOpsMetadataResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateOpsMetadataResult:
     out: UpdateOpsMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("OpsMetadataArn") is not None:
         out["ops_metadata_arn"] = data["OpsMetadataArn"]

@@ -19,7 +19,7 @@ class DeleteOmniSloInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOmniSloInput) -> dict:
+def _serialize_cbor(value: DeleteOmniSloInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["sloId"] = value["slo_id"]

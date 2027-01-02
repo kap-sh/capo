@@ -11,10 +11,10 @@ DataSetReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetReferenceList) -> list:
+def _serialize_json(value: DataSetReferenceList) -> list:
     import capo_quicksight.types.data_set_reference
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.data_set_reference.serialize_json(item))
+        out.append(capo_quicksight.types.data_set_reference._serialize_json(item))
     return out

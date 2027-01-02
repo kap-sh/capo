@@ -22,12 +22,12 @@ class CreateIdentitySourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdentitySourceRequest) -> dict:
+def _serialize_json(value: CreateIdentitySourceRequest) -> dict:
     out: dict = {}
     import capo_mpa.types.identity_source_parameters
 
     out["IdentitySourceParameters"] = (
-        capo_mpa.types.identity_source_parameters.serialize_json(
+        capo_mpa.types.identity_source_parameters._serialize_json(
             value["identity_source_parameters"]
         )
     )
@@ -36,11 +36,11 @@ def serialize_json(value: CreateIdentitySourceRequest) -> dict:
     if "tags" in value:
         import capo_mpa.types.tags
 
-        out["Tags"] = capo_mpa.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_mpa.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateIdentitySourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIdentitySourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

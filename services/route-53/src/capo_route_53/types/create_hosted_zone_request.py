@@ -40,18 +40,18 @@ class CreateHostedZoneRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateHostedZoneRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateHostedZoneRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     if "vpc" in value:
         import capo_route_53.types.vpc
 
-        capo_route_53.types.vpc.serialize_xml(value["vpc"], el, "VPC")
+        capo_route_53.types.vpc._serialize_xml(value["vpc"], el, "VPC")
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     if "hosted_zone_config" in value:
         import capo_route_53.types.hosted_zone_config
 
-        capo_route_53.types.hosted_zone_config.serialize_xml(
+        capo_route_53.types.hosted_zone_config._serialize_xml(
             value["hosted_zone_config"], el, "HostedZoneConfig"
         )
     if "delegation_set_id" in value:
@@ -63,6 +63,6 @@ def serialize_xml(value: CreateHostedZoneRequest, parent: Element, tag: str) -> 
     if "change_guardrails" in value:
         import capo_route_53.types.change_guardrails
 
-        capo_route_53.types.change_guardrails.serialize_xml(
+        capo_route_53.types.change_guardrails._serialize_xml(
             value["change_guardrails"], el, "ChangeGuardrails"
         )

@@ -22,7 +22,7 @@ class PossibleRemediationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
+def _deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
     out: PossibleRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
         import capo_fms.types.ordered_remediation_actions
 
         out["ordered_remediation_actions"] = (
-            capo_fms.types.ordered_remediation_actions.deserialize_aws_json_1_1(
+            capo_fms.types.ordered_remediation_actions._deserialize_aws_json_1_1(
                 data["OrderedRemediationActions"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PossibleRemediationAction:
+def _deserialize_cbor(data: dict) -> PossibleRemediationAction:
     out: PossibleRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> PossibleRemediationAction:
         import capo_fms.types.ordered_remediation_actions
 
         out["ordered_remediation_actions"] = (
-            capo_fms.types.ordered_remediation_actions.deserialize_cbor(
+            capo_fms.types.ordered_remediation_actions._deserialize_cbor(
                 data["OrderedRemediationActions"]
             )
         )

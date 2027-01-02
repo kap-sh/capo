@@ -11,5 +11,5 @@ TraceAttributeName: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TraceAttributeName:
+def _deserialize_cbor(data: str) -> TraceAttributeName:
     return cast(TraceAttributeName, data)

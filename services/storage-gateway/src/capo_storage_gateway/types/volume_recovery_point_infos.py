@@ -11,7 +11,7 @@ VolumeRecoveryPointInfos: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VolumeRecoveryPointInfos:
+def _deserialize_aws_json_1_1(data: list) -> VolumeRecoveryPointInfos:
     import capo_storage_gateway.types.volume_recovery_point_info
 
     out: VolumeRecoveryPointInfos = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> VolumeRecoveryPointInfos:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.volume_recovery_point_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.volume_recovery_point_info._deserialize_aws_json_1_1(
                 item
             )
         )

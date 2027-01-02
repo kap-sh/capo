@@ -21,7 +21,7 @@ class AsyncInferenceNotificationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsyncInferenceNotificationConfig) -> dict:
+def _serialize_aws_json_1_1(value: AsyncInferenceNotificationConfig) -> dict:
     out: dict = {}
     if "success_topic" in value:
         out["SuccessTopic"] = value["success_topic"]
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: AsyncInferenceNotificationConfig) -> dict:
         import capo_sagemaker.types.async_notification_topic_type_list
 
         out["IncludeInferenceResponseIn"] = (
-            capo_sagemaker.types.async_notification_topic_type_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_notification_topic_type_list._serialize_aws_json_1_1(
                 value["include_inference_response_in"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceNotificationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AsyncInferenceNotificationConfig:
     out: AsyncInferenceNotificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("SuccessTopic") is not None:
         out["success_topic"] = data["SuccessTopic"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceNotificationConfig:
         import capo_sagemaker.types.async_notification_topic_type_list
 
         out["include_inference_response_in"] = (
-            capo_sagemaker.types.async_notification_topic_type_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.async_notification_topic_type_list._deserialize_aws_json_1_1(
                 data["IncludeInferenceResponseIn"]
             )
         )

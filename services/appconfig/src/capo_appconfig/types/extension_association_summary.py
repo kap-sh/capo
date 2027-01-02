@@ -19,7 +19,7 @@ class ExtensionAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtensionAssociationSummary:
+def _deserialize_json(data: dict) -> ExtensionAssociationSummary:
     out: ExtensionAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

@@ -26,7 +26,7 @@ SourceLocation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceLocation) -> dict:
+def _serialize_json(value: SourceLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: SourceLocation) -> dict:
         import capo_datazone.types.s3_files_location
 
         return {
-            "s3Files": capo_datazone.types.s3_files_location.serialize_json(
+            "s3Files": capo_datazone.types.s3_files_location._serialize_json(
                 value["s3Files"]
             )
         }
@@ -45,14 +45,14 @@ def serialize_json(value: SourceLocation) -> dict:
         raise SerializationError("SourceLocation: no variant present")
 
 
-def deserialize_json(data: dict) -> SourceLocation:
+def _deserialize_json(data: dict) -> SourceLocation:
     if data.get("s3") is not None:
         return {"s3": data["s3"]}
     elif data.get("s3Files") is not None:
         import capo_datazone.types.s3_files_location
 
         return {
-            "s3Files": capo_datazone.types.s3_files_location.deserialize_json(
+            "s3Files": capo_datazone.types.s3_files_location._deserialize_json(
                 data["s3Files"]
             )
         }
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> SourceLocation:
         raise DeserializationError("SourceLocation: no recognized variant key")
 
 
-def redact_sensitive(value: SourceLocation) -> dict[str, Any]:
+def _redact_sensitive(value: SourceLocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         out["s3"] = "*** Sensitive Data Redacted ***"
     if "s3Files" in value:
         import capo_datazone.types.s3_files_location
 
-        out["s3Files"] = capo_datazone.types.s3_files_location.redact_sensitive(
+        out["s3Files"] = capo_datazone.types.s3_files_location._redact_sensitive(
             value["s3Files"]
         )
     return out

@@ -24,7 +24,7 @@ RatingScaleItemValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RatingScaleItemValue) -> dict:
+def _serialize_json(value: RatingScaleItemValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RatingScaleItemValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: RatingScaleItemValue) -> dict:
         raise SerializationError("RatingScaleItemValue: no variant present")
 
 
-def deserialize_json(data: dict) -> RatingScaleItemValue:
+def _deserialize_json(data: dict) -> RatingScaleItemValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("floatValue") is not None:

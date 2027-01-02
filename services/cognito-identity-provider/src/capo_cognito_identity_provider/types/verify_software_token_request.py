@@ -29,7 +29,7 @@ class VerifySoftwareTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifySoftwareTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: VerifySoftwareTokenRequest) -> dict:
     out: dict = {}
     if "access_token" in value:
         out["AccessToken"] = value["access_token"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: VerifySoftwareTokenRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: VerifySoftwareTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: VerifySoftwareTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

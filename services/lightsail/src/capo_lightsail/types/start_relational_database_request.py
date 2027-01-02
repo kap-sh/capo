@@ -14,7 +14,7 @@ class StartRelationalDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartRelationalDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartRelationalDatabaseRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     return out

@@ -38,7 +38,7 @@ class CreateDiskFromSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDiskFromSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDiskFromSnapshotRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     if "disk_snapshot_name" in value:
@@ -48,14 +48,16 @@ def serialize_aws_json_1_1(value: CreateDiskFromSnapshotRequest) -> dict:
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "add_ons" in value:
         import capo_lightsail.types.add_on_request_list
 
-        out["addOns"] = capo_lightsail.types.add_on_request_list.serialize_aws_json_1_1(
-            value["add_ons"]
+        out["addOns"] = (
+            capo_lightsail.types.add_on_request_list._serialize_aws_json_1_1(
+                value["add_ons"]
+            )
         )
     if "source_disk_name" in value:
         out["sourceDiskName"] = value["source_disk_name"]

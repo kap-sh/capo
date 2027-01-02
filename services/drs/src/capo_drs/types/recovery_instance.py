@@ -74,7 +74,7 @@ class RecoveryInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstance:
+def _deserialize_json(data: dict) -> RecoveryInstance:
     out: RecoveryInstance = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceID") is not None:
         out["ec2_instance_id"] = data["ec2InstanceID"]
@@ -91,18 +91,18 @@ def deserialize_json(data: dict) -> RecoveryInstance:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     if data.get("failback") is not None:
         import capo_drs.types.recovery_instance_failback
 
-        out["failback"] = capo_drs.types.recovery_instance_failback.deserialize_json(
+        out["failback"] = capo_drs.types.recovery_instance_failback._deserialize_json(
             data["failback"]
         )
     if data.get("dataReplicationInfo") is not None:
         import capo_drs.types.recovery_instance_data_replication_info
 
         out["data_replication_info"] = (
-            capo_drs.types.recovery_instance_data_replication_info.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_info._deserialize_json(
                 data["dataReplicationInfo"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> RecoveryInstance:
         import capo_drs.types.recovery_instance_properties
 
         out["recovery_instance_properties"] = (
-            capo_drs.types.recovery_instance_properties.deserialize_json(
+            capo_drs.types.recovery_instance_properties._deserialize_json(
                 data["recoveryInstanceProperties"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> RecoveryInstance:
     return out
 
 
-def redact_sensitive(value: RecoveryInstance) -> dict[str, Any]:
+def _redact_sensitive(value: RecoveryInstance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

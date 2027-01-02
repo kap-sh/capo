@@ -17,14 +17,14 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Bucket) -> dict:
+def _serialize_json(value: S3Bucket) -> dict:
     out: dict = {}
     out["BucketOwner"] = value["bucket_owner"]
     out["BucketName"] = value["bucket_name"]
     return out
 
 
-def deserialize_json(data: dict) -> S3Bucket:
+def _deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("BucketOwner") is not None:
         out["bucket_owner"] = data["BucketOwner"]

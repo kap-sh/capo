@@ -27,7 +27,7 @@ class ClaimGameServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClaimGameServerInput) -> dict:
+def _serialize_aws_json_1_1(value: ClaimGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ClaimGameServerInput) -> dict:
         import capo_gamelift.types.claim_filter_option
 
         out["FilterOption"] = (
-            capo_gamelift.types.claim_filter_option.serialize_aws_json_1_1(
+            capo_gamelift.types.claim_filter_option._serialize_aws_json_1_1(
                 value["filter_option"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ClaimGameServerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClaimGameServerInput) -> dict:
+def _serialize_cbor(value: ClaimGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -58,13 +58,13 @@ def serialize_cbor(value: ClaimGameServerInput) -> dict:
     if "filter_option" in value:
         import capo_gamelift.types.claim_filter_option
 
-        out["FilterOption"] = capo_gamelift.types.claim_filter_option.serialize_cbor(
+        out["FilterOption"] = capo_gamelift.types.claim_filter_option._serialize_cbor(
             value["filter_option"]
         )
     return out
 
 
-def redact_sensitive(value: ClaimGameServerInput) -> dict[str, Any]:
+def _redact_sensitive(value: ClaimGameServerInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_data" in value:
         out["game_server_data"] = "*** Sensitive Data Redacted ***"

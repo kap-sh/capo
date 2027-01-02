@@ -20,7 +20,7 @@ class CreateDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDomainResponse:
     out: CreateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:
         out["domain_arn"] = data["DomainArn"]

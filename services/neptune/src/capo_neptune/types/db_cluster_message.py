@@ -19,7 +19,7 @@ class DBClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterMessage:
+def _deserialize_query(el: Element) -> DBClusterMessage:
     out: DBClusterMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DBClusterMessage:
     if child_db_clusters is not None:
         import capo_neptune.types.db_cluster_list
 
-        out["db_clusters"] = capo_neptune.types.db_cluster_list.deserialize_query(
+        out["db_clusters"] = capo_neptune.types.db_cluster_list._deserialize_query(
             child_db_clusters
         )
     return out

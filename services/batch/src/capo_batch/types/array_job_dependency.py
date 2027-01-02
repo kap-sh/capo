@@ -9,9 +9,9 @@ ArrayJobDependency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArrayJobDependency) -> str:
+def _serialize_json(value: ArrayJobDependency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ArrayJobDependency:
+def _deserialize_json(data: str) -> ArrayJobDependency:
     return cast(ArrayJobDependency, data)

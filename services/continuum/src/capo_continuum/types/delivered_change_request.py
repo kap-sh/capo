@@ -22,13 +22,13 @@ class DeliveredChangeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeliveredChangeRequest:
+def _deserialize_json(data: dict) -> DeliveredChangeRequest:
     out: DeliveredChangeRequest = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_continuum.types.delivered_change_request_state
 
         out["state"] = (
-            capo_continuum.types.delivered_change_request_state.deserialize_json(
+            capo_continuum.types.delivered_change_request_state._deserialize_json(
                 data["state"]
             )
         )

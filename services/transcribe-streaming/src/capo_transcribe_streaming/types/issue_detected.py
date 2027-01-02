@@ -16,13 +16,13 @@ class IssueDetected(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssueDetected:
+def _deserialize_json(data: dict) -> IssueDetected:
     out: IssueDetected = {}  # type: ignore[typeddict-item]
     if data.get("CharacterOffsets") is not None:
         import capo_transcribe_streaming.types.character_offsets
 
         out["character_offsets"] = (
-            capo_transcribe_streaming.types.character_offsets.deserialize_json(
+            capo_transcribe_streaming.types.character_offsets._deserialize_json(
                 data["CharacterOffsets"]
             )
         )

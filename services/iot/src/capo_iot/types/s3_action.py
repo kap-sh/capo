@@ -25,7 +25,7 @@ class S3Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Action) -> dict:
+def _serialize_json(value: S3Action) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["bucketName"] = value["bucket_name"]
@@ -33,13 +33,13 @@ def serialize_json(value: S3Action) -> dict:
     if "canned_acl" in value:
         import capo_iot.types.canned_access_control_list
 
-        out["cannedAcl"] = capo_iot.types.canned_access_control_list.serialize_json(
+        out["cannedAcl"] = capo_iot.types.canned_access_control_list._serialize_json(
             value["canned_acl"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3Action:
+def _deserialize_json(data: dict) -> S3Action:
     out: S3Action = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> S3Action:
     if data.get("cannedAcl") is not None:
         import capo_iot.types.canned_access_control_list
 
-        out["canned_acl"] = capo_iot.types.canned_access_control_list.deserialize_json(
+        out["canned_acl"] = capo_iot.types.canned_access_control_list._deserialize_json(
             data["cannedAcl"]
         )
     return out

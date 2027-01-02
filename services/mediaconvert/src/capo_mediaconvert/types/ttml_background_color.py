@@ -12,9 +12,9 @@ TtmlBackgroundColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlBackgroundColor) -> str:
+def _serialize_json(value: TtmlBackgroundColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TtmlBackgroundColor:
+def _deserialize_json(data: str) -> TtmlBackgroundColor:
     return cast(TtmlBackgroundColor, data)

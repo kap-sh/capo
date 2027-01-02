@@ -30,7 +30,7 @@ class CreatePricingPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePricingPlanInput) -> dict:
+def _serialize_json(value: CreatePricingPlanInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -39,18 +39,18 @@ def serialize_json(value: CreatePricingPlanInput) -> dict:
         import capo_billingconductor.types.pricing_rule_arns_input
 
         out["PricingRuleArns"] = (
-            capo_billingconductor.types.pricing_rule_arns_input.serialize_json(
+            capo_billingconductor.types.pricing_rule_arns_input._serialize_json(
                 value["pricing_rule_arns"]
             )
         )
     if "tags" in value:
         import capo_billingconductor.types.tag_map
 
-        out["Tags"] = capo_billingconductor.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_billingconductor.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreatePricingPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePricingPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

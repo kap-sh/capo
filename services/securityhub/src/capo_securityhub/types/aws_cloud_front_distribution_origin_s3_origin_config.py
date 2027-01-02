@@ -16,14 +16,14 @@ class AwsCloudFrontDistributionOriginS3OriginConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginS3OriginConfig) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOriginS3OriginConfig) -> dict:
     out: dict = {}
     if "origin_access_identity" in value:
         out["OriginAccessIdentity"] = value["origin_access_identity"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginS3OriginConfig:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginS3OriginConfig:
     out: AwsCloudFrontDistributionOriginS3OriginConfig = {}  # type: ignore[typeddict-item]
     if data.get("OriginAccessIdentity") is not None:
         out["origin_access_identity"] = data["OriginAccessIdentity"]

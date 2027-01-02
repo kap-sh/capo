@@ -39,7 +39,7 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     out: dict = {}
     if "home_directory" in value:
         out["HomeDirectory"] = value["home_directory"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
         import capo_transfer.types.home_directory_type
 
         out["HomeDirectoryType"] = (
-            capo_transfer.types.home_directory_type.serialize_aws_json_1_1(
+            capo_transfer.types.home_directory_type._serialize_aws_json_1_1(
                 value["home_directory_type"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
         import capo_transfer.types.home_directory_mappings
 
         out["HomeDirectoryMappings"] = (
-            capo_transfer.types.home_directory_mappings.serialize_aws_json_1_1(
+            capo_transfer.types.home_directory_mappings._serialize_aws_json_1_1(
                 value["home_directory_mappings"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     if "posix_profile" in value:
         import capo_transfer.types.posix_profile
 
-        out["PosixProfile"] = capo_transfer.types.posix_profile.serialize_aws_json_1_1(
+        out["PosixProfile"] = capo_transfer.types.posix_profile._serialize_aws_json_1_1(
             value["posix_profile"]
         )
     if "role" in value:

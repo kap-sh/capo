@@ -16,13 +16,13 @@ class GetEmailContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailContactResponse:
+def _deserialize_json(data: dict) -> GetEmailContactResponse:
     out: GetEmailContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("emailContact") is not None:
         import capo_notificationscontacts.types.email_contact
 
         out["email_contact"] = (
-            capo_notificationscontacts.types.email_contact.deserialize_json(
+            capo_notificationscontacts.types.email_contact._deserialize_json(
                 data["emailContact"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> GetEmailContactResponse:
     return out
 
 
-def redact_sensitive(value: GetEmailContactResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEmailContactResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_contact" in value:
         import capo_notificationscontacts.types.email_contact
 
         out["email_contact"] = (
-            capo_notificationscontacts.types.email_contact.redact_sensitive(
+            capo_notificationscontacts.types.email_contact._redact_sensitive(
                 value["email_contact"]
             )
         )

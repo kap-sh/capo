@@ -9,5 +9,5 @@ ManagedApiIdList: TypeAlias = list["capo_apiportal.types.managed_api_id.ManagedA
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedApiIdList) -> list:
+def _serialize_json(value: ManagedApiIdList) -> list:
     return list(value)

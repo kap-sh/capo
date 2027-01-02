@@ -11,12 +11,12 @@ AnalyticsBinKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsBinKeys:
+def _deserialize_json(data: list) -> AnalyticsBinKeys:
     import capo_lex_models_v2.types.analytics_bin_key
 
     out: AnalyticsBinKeys = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.analytics_bin_key.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.analytics_bin_key._deserialize_json(item))
     return out

@@ -11,13 +11,13 @@ GroupBy: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupBy) -> list:
+def _serialize_aws_json_1_1(value: GroupBy) -> list:
     import capo_resource_groups_tagging_api.types.group_by_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_groups_tagging_api.types.group_by_attribute.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.group_by_attribute._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: GroupBy) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GroupBy) -> list:
+def _serialize_cbor(value: GroupBy) -> list:
     import capo_resource_groups_tagging_api.types.group_by_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_groups_tagging_api.types.group_by_attribute.serialize_cbor(
+            capo_resource_groups_tagging_api.types.group_by_attribute._serialize_cbor(
                 item
             )
         )

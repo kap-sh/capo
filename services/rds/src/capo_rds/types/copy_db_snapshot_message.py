@@ -41,7 +41,7 @@ class CopyDBSnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CopyDBSnapshotMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -64,7 +64,7 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "copy_tags" in value:
@@ -101,12 +101,12 @@ def serialize_query(
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
 
 
-def redact_sensitive(value: CopyDBSnapshotMessage) -> dict[str, Any]:
+def _redact_sensitive(value: CopyDBSnapshotMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_signed_url" in value:
         out["pre_signed_url"] = "*** Sensitive Data Redacted ***"

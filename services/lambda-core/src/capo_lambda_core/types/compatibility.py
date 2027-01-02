@@ -26,13 +26,13 @@ class Compatibility(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Compatibility:
+def _deserialize_json(data: dict) -> Compatibility:
     out: Compatibility = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationModels") is not None:
         import capo_lambda_core.types.integration_model_list
 
         out["integration_models"] = (
-            capo_lambda_core.types.integration_model_list.deserialize_json(
+            capo_lambda_core.types.integration_model_list._deserialize_json(
                 data["IntegrationModels"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Compatibility:
         import capo_lambda_core.types.runtime_architecture_list
 
         out["architectures"] = (
-            capo_lambda_core.types.runtime_architecture_list.deserialize_json(
+            capo_lambda_core.types.runtime_architecture_list._deserialize_json(
                 data["Architectures"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Compatibility:
         import capo_lambda_core.types.compatibility_policy
 
         out["managed_instances"] = (
-            capo_lambda_core.types.compatibility_policy.deserialize_json(
+            capo_lambda_core.types.compatibility_policy._deserialize_json(
                 data["ManagedInstances"]
             )
         )

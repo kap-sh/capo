@@ -20,13 +20,13 @@ class OutputSegment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OutputSegment:
+def _deserialize_aws_json_1_1(data: dict) -> OutputSegment:
     out: OutputSegment = {}  # type: ignore[typeddict-item]
     if data.get("customOutputStatus") is not None:
         import capo_bedrock_data_automation_runtime.types.custom_output_status
 
         out["custom_output_status"] = (
-            capo_bedrock_data_automation_runtime.types.custom_output_status.deserialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.custom_output_status._deserialize_aws_json_1_1(
                 data["customOutputStatus"]
             )
         )

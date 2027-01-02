@@ -17,7 +17,7 @@ class DataSourceGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceGroup) -> dict:
+def _serialize_aws_json_1_1(value: DataSourceGroup) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     out["DataSourceId"] = value["data_source_id"]

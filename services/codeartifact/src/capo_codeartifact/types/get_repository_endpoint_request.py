@@ -26,6 +26,6 @@ class GetRepositoryEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRepositoryEndpointRequest) -> dict:
+def _serialize_json(value: GetRepositoryEndpointRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class RegisterOrganizationDelegatedAdminOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RegisterOrganizationDelegatedAdminOutput:
+def _deserialize_cbor(data: dict) -> RegisterOrganizationDelegatedAdminOutput:
     out: RegisterOrganizationDelegatedAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

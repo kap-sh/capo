@@ -22,6 +22,6 @@ class ListPluginTypeActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPluginTypeActionsRequest) -> dict:
+def _serialize_json(value: ListPluginTypeActionsRequest) -> dict:
     out: dict = {}
     return out

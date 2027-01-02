@@ -10,9 +10,9 @@ FlowSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowSize) -> str:
+def _serialize_json(value: FlowSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FlowSize:
+def _deserialize_json(data: str) -> FlowSize:
     return cast(FlowSize, data)

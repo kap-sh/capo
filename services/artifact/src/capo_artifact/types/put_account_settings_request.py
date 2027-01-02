@@ -16,13 +16,13 @@ class PutAccountSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountSettingsRequest) -> dict:
+def _serialize_json(value: PutAccountSettingsRequest) -> dict:
     out: dict = {}
     if "notification_subscription_status" in value:
         import capo_artifact.types.notification_subscription_status
 
         out["notificationSubscriptionStatus"] = (
-            capo_artifact.types.notification_subscription_status.serialize_json(
+            capo_artifact.types.notification_subscription_status._serialize_json(
                 value["notification_subscription_status"]
             )
         )

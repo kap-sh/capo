@@ -27,7 +27,7 @@ class Alert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Alert:
+def _deserialize_json(data: dict) -> Alert:
     out: Alert = {}  # type: ignore[typeddict-item]
     if data.get("AlertCode") is not None:
         out["alert_code"] = data["AlertCode"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> Alert:
         import capo_mediatailor.types.__timestamp_unix
 
         out["last_modified_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Alert:
         import capo_mediatailor.types.__list_of__string
 
         out["related_resource_arns"] = (
-            capo_mediatailor.types.__list_of__string.deserialize_json(
+            capo_mediatailor.types.__list_of__string._deserialize_json(
                 data["RelatedResourceArns"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Alert:
     if data.get("Category") is not None:
         import capo_mediatailor.types.alert_category
 
-        out["category"] = capo_mediatailor.types.alert_category.deserialize_json(
+        out["category"] = capo_mediatailor.types.alert_category._deserialize_json(
             data["Category"]
         )
     return out

@@ -11,7 +11,7 @@ class ComponentPropertyBindingProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentPropertyBindingProperties) -> dict:
+def _serialize_json(value: ComponentPropertyBindingProperties) -> dict:
     out: dict = {}
     out["property"] = value["property"]
     if "field" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: ComponentPropertyBindingProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentPropertyBindingProperties:
+def _deserialize_json(data: dict) -> ComponentPropertyBindingProperties:
     out: ComponentPropertyBindingProperties = {}  # type: ignore[typeddict-item]
     if data.get("property") is not None:
         out["property"] = data["property"]

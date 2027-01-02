@@ -30,7 +30,7 @@ IdentityProviderConfigRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderConfigRequest) -> dict:
+def _serialize_json(value: IdentityProviderConfigRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityProviderConfigRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,13 +39,13 @@ def serialize_json(value: IdentityProviderConfigRequest) -> dict:
         import capo_amplifygen3.types.oidc_config
 
         return {
-            "Oidc": capo_amplifygen3.types.oidc_config.serialize_json(value["Oidc"])
+            "Oidc": capo_amplifygen3.types.oidc_config._serialize_json(value["Oidc"])
         }
     elif "IamIdentityCenter" in value:
         import capo_amplifygen3.types.iam_identity_center_config
 
         return {
-            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config.serialize_json(
+            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config._serialize_json(
                 value["IamIdentityCenter"]
             )
         }
@@ -53,10 +53,12 @@ def serialize_json(value: IdentityProviderConfigRequest) -> dict:
         raise SerializationError("IdentityProviderConfigRequest: no variant present")
 
 
-def redact_sensitive(value: IdentityProviderConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: IdentityProviderConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Oidc" in value:
         import capo_amplifygen3.types.oidc_config
 
-        out["Oidc"] = capo_amplifygen3.types.oidc_config.redact_sensitive(value["Oidc"])
+        out["Oidc"] = capo_amplifygen3.types.oidc_config._redact_sensitive(
+            value["Oidc"]
+        )
     return out

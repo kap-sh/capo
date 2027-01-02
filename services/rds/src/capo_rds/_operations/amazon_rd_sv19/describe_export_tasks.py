@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ExportTaskNotFound":
-            raise capo_rds.errors.export_task_not_found_fault.ExportTaskNotFoundFault.from_query(
+            raise capo_rds.errors.export_task_not_found_fault.ExportTaskNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeExportTasksResult")
     out: capo_rds.types.export_tasks_message.ExportTasksMessage = (
-        capo_rds.types.export_tasks_message.deserialize_query(
+        capo_rds.types.export_tasks_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeExportTasksResult")
     out: capo_rds.types.export_tasks_message.ExportTasksMessage = (
-        capo_rds.types.export_tasks_message.deserialize_query(
+        capo_rds.types.export_tasks_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeExportTasks"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_export_tasks_message.serialize_query(input_, pairs, "")
+    capo_rds.types.describe_export_tasks_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

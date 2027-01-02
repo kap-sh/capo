@@ -34,14 +34,14 @@ class ModifySpotFleetRequestRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifySpotFleetRequestRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_template_configs" in value:
         import capo_ec2.types.launch_template_config_list
 
-        capo_ec2.types.launch_template_config_list.serialize_ec2_query(
+        capo_ec2.types.launch_template_config_list._serialize_ec2_query(
             value["launch_template_configs"], pairs, f"{key_prefix}LaunchTemplateConfig"
         )
     if "on_demand_target_capacity" in value:
@@ -62,7 +62,7 @@ def serialize_ec2_query(
     if "excess_capacity_termination_policy" in value:
         import capo_ec2.types.excess_capacity_termination_policy
 
-        capo_ec2.types.excess_capacity_termination_policy.serialize_ec2_query(
+        capo_ec2.types.excess_capacity_termination_policy._serialize_ec2_query(
             value["excess_capacity_termination_policy"],
             pairs,
             f"{key_prefix}ExcessCapacityTerminationPolicy",

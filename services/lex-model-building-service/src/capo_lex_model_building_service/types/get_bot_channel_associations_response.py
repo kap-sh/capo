@@ -21,13 +21,13 @@ class GetBotChannelAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBotChannelAssociationsResponse:
+def _deserialize_json(data: dict) -> GetBotChannelAssociationsResponse:
     out: GetBotChannelAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botChannelAssociations") is not None:
         import capo_lex_model_building_service.types.bot_channel_association_list
 
         out["bot_channel_associations"] = (
-            capo_lex_model_building_service.types.bot_channel_association_list.deserialize_json(
+            capo_lex_model_building_service.types.bot_channel_association_list._deserialize_json(
                 data["botChannelAssociations"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationsResponse:
     return out
 
 
-def redact_sensitive(value: GetBotChannelAssociationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBotChannelAssociationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bot_channel_associations" in value:
         import capo_lex_model_building_service.types.bot_channel_association_list
 
         out["bot_channel_associations"] = (
-            capo_lex_model_building_service.types.bot_channel_association_list.redact_sensitive(
+            capo_lex_model_building_service.types.bot_channel_association_list._redact_sensitive(
                 value["bot_channel_associations"]
             )
         )

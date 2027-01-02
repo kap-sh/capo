@@ -14,6 +14,6 @@ class BulkPublishRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkPublishRequest) -> dict:
+def _serialize_json(value: BulkPublishRequest) -> dict:
     out: dict = {}
     return out

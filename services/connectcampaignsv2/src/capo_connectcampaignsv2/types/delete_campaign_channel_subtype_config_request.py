@@ -15,6 +15,6 @@ class DeleteCampaignChannelSubtypeConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCampaignChannelSubtypeConfigRequest) -> dict:
+def _serialize_json(value: DeleteCampaignChannelSubtypeConfigRequest) -> dict:
     out: dict = {}
     return out

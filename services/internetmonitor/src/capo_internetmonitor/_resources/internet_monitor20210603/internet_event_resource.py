@@ -70,7 +70,7 @@ class InternetEventResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetInternetEvent")
         )
         input_: capo_internetmonitor.types.get_internet_event_input.GetInternetEventInput = {
@@ -130,7 +130,7 @@ class InternetEventResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInternetEvents")
         )
         input_: capo_internetmonitor.types.list_internet_events_input.ListInternetEventsInput = {}
@@ -194,7 +194,7 @@ class AsyncInternetEventResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetInternetEvent")
         )
         input_: capo_internetmonitor.types.get_internet_event_input.GetInternetEventInput = {
@@ -255,7 +255,7 @@ class AsyncInternetEventResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInternetEvents")
         )
         input_: capo_internetmonitor.types.list_internet_events_input.ListInternetEventsInput = {}

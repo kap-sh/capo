@@ -26,13 +26,13 @@ class LifeCycleLastCutover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifeCycleLastCutover:
+def _deserialize_json(data: dict) -> LifeCycleLastCutover:
     out: LifeCycleLastCutover = {}  # type: ignore[typeddict-item]
     if data.get("initiated") is not None:
         import capo_mgn.types.life_cycle_last_cutover_initiated
 
         out["initiated"] = (
-            capo_mgn.types.life_cycle_last_cutover_initiated.deserialize_json(
+            capo_mgn.types.life_cycle_last_cutover_initiated._deserialize_json(
                 data["initiated"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> LifeCycleLastCutover:
         import capo_mgn.types.life_cycle_last_cutover_reverted
 
         out["reverted"] = (
-            capo_mgn.types.life_cycle_last_cutover_reverted.deserialize_json(
+            capo_mgn.types.life_cycle_last_cutover_reverted._deserialize_json(
                 data["reverted"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> LifeCycleLastCutover:
         import capo_mgn.types.life_cycle_last_cutover_finalized
 
         out["finalized"] = (
-            capo_mgn.types.life_cycle_last_cutover_finalized.deserialize_json(
+            capo_mgn.types.life_cycle_last_cutover_finalized._deserialize_json(
                 data["finalized"]
             )
         )

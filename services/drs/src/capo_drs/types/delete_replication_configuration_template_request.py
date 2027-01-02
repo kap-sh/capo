@@ -14,7 +14,7 @@ class DeleteReplicationConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReplicationConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: DeleteReplicationConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["replicationConfigurationTemplateID"] = value[
         "replication_configuration_template_id"

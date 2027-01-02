@@ -9,10 +9,10 @@ DecisionList: TypeAlias = list["capo_swf.types.decision.Decision"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionList) -> list:
+def _serialize_aws_json_1_0(value: DecisionList) -> list:
     import capo_swf.types.decision
 
     out: list = []
     for item in value:
-        out.append(capo_swf.types.decision.serialize_aws_json_1_0(item))
+        out.append(capo_swf.types.decision._serialize_aws_json_1_0(item))
     return out

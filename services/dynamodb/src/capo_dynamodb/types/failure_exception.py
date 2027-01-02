@@ -19,7 +19,7 @@ class FailureException(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FailureException:
+def _deserialize_aws_json_1_0(data: dict) -> FailureException:
     out: FailureException = {}  # type: ignore[typeddict-item]
     if data.get("ExceptionName") is not None:
         out["exception_name"] = data["ExceptionName"]

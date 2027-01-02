@@ -9,21 +9,21 @@ StringFilterList: TypeAlias = list["capo_inspector2.types.string_filter.StringFi
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringFilterList) -> list:
+def _serialize_json(value: StringFilterList) -> list:
     import capo_inspector2.types.string_filter
 
     out: list = []
     for item in value:
-        out.append(capo_inspector2.types.string_filter.serialize_json(item))
+        out.append(capo_inspector2.types.string_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> StringFilterList:
+def _deserialize_json(data: list) -> StringFilterList:
     import capo_inspector2.types.string_filter
 
     out: StringFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.string_filter.deserialize_json(item))
+        out.append(capo_inspector2.types.string_filter._deserialize_json(item))
     return out

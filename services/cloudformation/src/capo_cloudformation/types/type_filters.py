@@ -22,14 +22,14 @@ class TypeFilters(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TypeFilters, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "category" in value:
         import capo_cloudformation.types.category
 
-        capo_cloudformation.types.category.serialize_query(
+        capo_cloudformation.types.category._serialize_query(
             value["category"], pairs, f"{key_prefix}Category"
         )
     if "publisher_id" in value:

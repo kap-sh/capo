@@ -55,7 +55,7 @@ class WorkloadEstimateUsageItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
+def _deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
     out: WorkloadEstimateUsageItem = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:
         out["service_code"] = data["serviceCode"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
         import capo_bcm_pricing_calculator.types.workload_estimate_usage_quantity
 
         out["quantity"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_usage_quantity.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_usage_quantity._deserialize_aws_json_1_0(
                 data["quantity"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
         import capo_bcm_pricing_calculator.types.currency_code
 
         out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.currency_code._deserialize_aws_json_1_0(
                 data["currency"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
         import capo_bcm_pricing_calculator.types.workload_estimate_cost_status
 
         out["status"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_cost_status.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_cost_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageItem:
         import capo_bcm_pricing_calculator.types.historical_usage_entity
 
         out["historical_usage"] = (
-            capo_bcm_pricing_calculator.types.historical_usage_entity.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.historical_usage_entity._deserialize_aws_json_1_0(
                 data["historicalUsage"]
             )
         )

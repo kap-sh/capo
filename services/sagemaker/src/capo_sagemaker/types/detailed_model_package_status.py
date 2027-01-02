@@ -11,5 +11,5 @@ DetailedModelPackageStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> DetailedModelPackageStatus:
+def _deserialize_aws_json_1_1(data: str) -> DetailedModelPackageStatus:
     return cast(DetailedModelPackageStatus, data)

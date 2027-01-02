@@ -19,31 +19,31 @@ class GetParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetParametersResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetParametersResult:
     out: GetParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameter_list
 
-        out["parameters"] = capo_ssm.types.parameter_list.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameter_list._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("InvalidParameters") is not None:
         import capo_ssm.types.parameter_name_list
 
         out["invalid_parameters"] = (
-            capo_ssm.types.parameter_name_list.deserialize_aws_json_1_1(
+            capo_ssm.types.parameter_name_list._deserialize_aws_json_1_1(
                 data["InvalidParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetParametersResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetParametersResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_ssm.types.parameter_list
 
-        out["parameters"] = capo_ssm.types.parameter_list.redact_sensitive(
+        out["parameters"] = capo_ssm.types.parameter_list._redact_sensitive(
             value["parameters"]
         )
     return out

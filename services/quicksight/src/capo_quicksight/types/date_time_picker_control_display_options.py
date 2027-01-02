@@ -29,12 +29,12 @@ class DateTimePickerControlDisplayOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimePickerControlDisplayOptions) -> dict:
+def _serialize_json(value: DateTimePickerControlDisplayOptions) -> dict:
     out: dict = {}
     if "title_options" in value:
         import capo_quicksight.types.label_options
 
-        out["TitleOptions"] = capo_quicksight.types.label_options.serialize_json(
+        out["TitleOptions"] = capo_quicksight.types.label_options._serialize_json(
             value["title_options"]
         )
     if "date_time_format" in value:
@@ -43,31 +43,31 @@ def serialize_json(value: DateTimePickerControlDisplayOptions) -> dict:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["InfoIconLabelOptions"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.serialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._serialize_json(
                 value["info_icon_label_options"]
             )
         )
     if "helper_text_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["HelperTextVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["HelperTextVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["helper_text_visibility"]
         )
     if "date_icon_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["DateIconVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["DateIconVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["date_icon_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimePickerControlDisplayOptions:
+def _deserialize_json(data: dict) -> DateTimePickerControlDisplayOptions:
     out: DateTimePickerControlDisplayOptions = {}  # type: ignore[typeddict-item]
     if data.get("TitleOptions") is not None:
         import capo_quicksight.types.label_options
 
-        out["title_options"] = capo_quicksight.types.label_options.deserialize_json(
+        out["title_options"] = capo_quicksight.types.label_options._deserialize_json(
             data["TitleOptions"]
         )
     if data.get("DateTimeFormat") is not None:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DateTimePickerControlDisplayOptions:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["info_icon_label_options"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.deserialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._deserialize_json(
                 data["InfoIconLabelOptions"]
             )
         )
@@ -84,14 +84,16 @@ def deserialize_json(data: dict) -> DateTimePickerControlDisplayOptions:
         import capo_quicksight.types.visibility
 
         out["helper_text_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["HelperTextVisibility"]
             )
         )
     if data.get("DateIconVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["date_icon_visibility"] = capo_quicksight.types.visibility.deserialize_json(
-            data["DateIconVisibility"]
+        out["date_icon_visibility"] = (
+            capo_quicksight.types.visibility._deserialize_json(
+                data["DateIconVisibility"]
+            )
         )
     return out

@@ -117,7 +117,7 @@ class AccessSource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAccessSource")
         )
         input_: capo_route53globalresolver.types.create_access_source_input.CreateAccessSourceInput = {
@@ -182,7 +182,7 @@ class AccessSource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccessSource")
         )
         input_: capo_route53globalresolver.types.get_access_source_input.GetAccessSourceInput = {
@@ -251,7 +251,7 @@ class AccessSource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessSource")
         )
         input_: capo_route53globalresolver.types.update_access_source_input.UpdateAccessSourceInput = {
@@ -311,7 +311,7 @@ class AccessSource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessSource")
         )
         input_: capo_route53globalresolver.types.delete_access_source_input.DeleteAccessSourceInput = {
@@ -363,7 +363,7 @@ class AccessSource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessSources")
         )
         input_: capo_route53globalresolver.types.list_access_sources_input.ListAccessSourcesInput = {}
@@ -455,7 +455,7 @@ class AsyncAccessSource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAccessSource")
         )
         input_: capo_route53globalresolver.types.create_access_source_input.CreateAccessSourceInput = {
@@ -521,7 +521,7 @@ class AsyncAccessSource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccessSource")
         )
         input_: capo_route53globalresolver.types.get_access_source_input.GetAccessSourceInput = {
@@ -591,7 +591,7 @@ class AsyncAccessSource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessSource")
         )
         input_: capo_route53globalresolver.types.update_access_source_input.UpdateAccessSourceInput = {
@@ -652,7 +652,7 @@ class AsyncAccessSource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessSource")
         )
         input_: capo_route53globalresolver.types.delete_access_source_input.DeleteAccessSourceInput = {
@@ -705,7 +705,7 @@ class AsyncAccessSource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessSources")
         )
         input_: capo_route53globalresolver.types.list_access_sources_input.ListAccessSourcesInput = {}

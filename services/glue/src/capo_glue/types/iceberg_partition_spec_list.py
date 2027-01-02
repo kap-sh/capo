@@ -11,7 +11,7 @@ IcebergPartitionSpecList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecList:
+def _deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecList:
     import capo_glue.types.iceberg_partition_spec
 
     out: IcebergPartitionSpecList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.iceberg_partition_spec.deserialize_aws_json_1_1(item)
+            capo_glue.types.iceberg_partition_spec._deserialize_aws_json_1_1(item)
         )
     return out

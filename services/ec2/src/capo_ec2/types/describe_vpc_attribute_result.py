@@ -29,14 +29,14 @@ class DescribeVpcAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcAttributeResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcAttributeResult:
     out: DescribeVpcAttributeResult = {}  # type: ignore[typeddict-item]
     child_enable_dns_hostnames = el.find("enableDnsHostnames")
     if child_enable_dns_hostnames is not None:
         import capo_ec2.types.attribute_boolean_value
 
         out["enable_dns_hostnames"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_enable_dns_hostnames
             )
         )
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcAttributeResult:
         import capo_ec2.types.attribute_boolean_value
 
         out["enable_dns_support"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_enable_dns_support
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcAttributeResult:
         import capo_ec2.types.attribute_boolean_value
 
         out["enable_network_address_usage_metrics"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_enable_network_address_usage_metrics
             )
         )

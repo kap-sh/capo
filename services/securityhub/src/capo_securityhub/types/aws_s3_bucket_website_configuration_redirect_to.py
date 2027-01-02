@@ -16,7 +16,7 @@ class AwsS3BucketWebsiteConfigurationRedirectTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfigurationRedirectTo) -> dict:
+def _serialize_json(value: AwsS3BucketWebsiteConfigurationRedirectTo) -> dict:
     out: dict = {}
     if "hostname" in value:
         out["Hostname"] = value["hostname"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsS3BucketWebsiteConfigurationRedirectTo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRedirectTo:
+def _deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRedirectTo:
     out: AwsS3BucketWebsiteConfigurationRedirectTo = {}  # type: ignore[typeddict-item]
     if data.get("Hostname") is not None:
         out["hostname"] = data["Hostname"]

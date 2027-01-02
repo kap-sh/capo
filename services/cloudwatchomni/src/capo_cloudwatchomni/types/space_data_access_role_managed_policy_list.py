@@ -11,13 +11,13 @@ SpaceDataAccessRoleManagedPolicyList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceDataAccessRoleManagedPolicyList) -> list:
+def _serialize_cbor(value: SpaceDataAccessRoleManagedPolicyList) -> list:
     import capo_cloudwatchomni.types.space_data_access_role_managed_policy
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatchomni.types.space_data_access_role_managed_policy.serialize_cbor(
+            capo_cloudwatchomni.types.space_data_access_role_managed_policy._serialize_cbor(
                 item
             )
         )

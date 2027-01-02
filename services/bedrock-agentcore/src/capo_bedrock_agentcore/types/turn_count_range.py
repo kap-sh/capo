@@ -11,7 +11,7 @@ class TurnCountRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TurnCountRange) -> dict:
+def _serialize_json(value: TurnCountRange) -> dict:
     out: dict = {}
     if "min" in value:
         out["min"] = value["min"]
@@ -20,7 +20,7 @@ def serialize_json(value: TurnCountRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TurnCountRange:
+def _deserialize_json(data: dict) -> TurnCountRange:
     out: TurnCountRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

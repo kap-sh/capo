@@ -48,7 +48,7 @@ class UpdateAssetModelCompositeModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetModelCompositeModelRequest) -> dict:
+def _serialize_json(value: UpdateAssetModelCompositeModelRequest) -> dict:
     out: dict = {}
     if "asset_model_composite_model_external_id" in value:
         out["assetModelCompositeModelExternalId"] = value[
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateAssetModelCompositeModelRequest) -> dict:
         import capo_iotsitewise.types.asset_model_properties
 
         out["assetModelCompositeModelProperties"] = (
-            capo_iotsitewise.types.asset_model_properties.serialize_json(
+            capo_iotsitewise.types.asset_model_properties._serialize_json(
                 value["asset_model_composite_model_properties"]
             )
         )

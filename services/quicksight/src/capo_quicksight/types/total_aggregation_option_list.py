@@ -11,16 +11,16 @@ TotalAggregationOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TotalAggregationOptionList) -> list:
+def _serialize_json(value: TotalAggregationOptionList) -> list:
     import capo_quicksight.types.total_aggregation_option
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.total_aggregation_option.serialize_json(item))
+        out.append(capo_quicksight.types.total_aggregation_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TotalAggregationOptionList:
+def _deserialize_json(data: list) -> TotalAggregationOptionList:
     import capo_quicksight.types.total_aggregation_option
 
     out: TotalAggregationOptionList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> TotalAggregationOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.total_aggregation_option.deserialize_json(item)
+            capo_quicksight.types.total_aggregation_option._deserialize_json(item)
         )
     return out

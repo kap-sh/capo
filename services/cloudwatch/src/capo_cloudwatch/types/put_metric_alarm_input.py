@@ -116,7 +116,7 @@ class PutMetricAlarmInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
+def _serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -127,14 +127,14 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["OKActions"] = capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+        out["OKActions"] = capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
             value["ok_actions"]
         )
     if "alarm_actions" in value:
         import capo_cloudwatch.types.resource_list
 
         out["AlarmActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
                 value["alarm_actions"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.resource_list
 
         out["InsufficientDataActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
                 value["insufficient_data_actions"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        out["Statistic"] = capo_cloudwatch.types.statistic.serialize_aws_json_1_0(
+        out["Statistic"] = capo_cloudwatch.types.statistic._serialize_aws_json_1_0(
             value["statistic"]
         )
     if "extended_statistic" in value:
@@ -161,7 +161,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "period" in value:
@@ -169,7 +169,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_aws_json_1_0(
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     if "evaluation_periods" in value:
@@ -190,7 +190,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_cloudwatch.types.comparison_operator.serialize_aws_json_1_0(
+            capo_cloudwatch.types.comparison_operator._serialize_aws_json_1_0(
                 value["comparison_operator"]
             )
         )
@@ -204,14 +204,14 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.metric_data_queries
 
         out["Metrics"] = (
-            capo_cloudwatch.types.metric_data_queries.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_queries._serialize_aws_json_1_0(
                 value["metrics"]
             )
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "threshold_metric_id" in value:
@@ -220,7 +220,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.evaluation_window
 
         out["EvaluationWindow"] = (
-            capo_cloudwatch.types.evaluation_window.serialize_aws_json_1_0(
+            capo_cloudwatch.types.evaluation_window._serialize_aws_json_1_0(
                 value["evaluation_window"]
             )
         )
@@ -228,7 +228,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.warm_up_configuration
 
         out["WarmUpConfiguration"] = (
-            capo_cloudwatch.types.warm_up_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.warm_up_configuration._serialize_aws_json_1_0(
                 value["warm_up_configuration"]
             )
         )
@@ -236,7 +236,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.evaluation_criteria
 
         out["EvaluationCriteria"] = (
-            capo_cloudwatch.types.evaluation_criteria.serialize_aws_json_1_0(
+            capo_cloudwatch.types.evaluation_criteria._serialize_aws_json_1_0(
                 value["evaluation_criteria"]
             )
         )
@@ -246,7 +246,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.action_configuration
 
         out["ActionConfiguration"] = (
-            capo_cloudwatch.types.action_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.action_configuration._serialize_aws_json_1_0(
                 value["action_configuration"]
             )
         )
@@ -254,7 +254,7 @@ def serialize_aws_json_1_0(value: PutMetricAlarmInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutMetricAlarmInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -272,19 +272,19 @@ def serialize_query(
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["ok_actions"], pairs, f"{key_prefix}OKActions"
         )
     if "alarm_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["alarm_actions"], pairs, f"{key_prefix}AlarmActions"
         )
     if "insufficient_data_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["insufficient_data_actions"],
             pairs,
             f"{key_prefix}InsufficientDataActions",
@@ -296,7 +296,7 @@ def serialize_query(
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        capo_cloudwatch.types.statistic.serialize_query(
+        capo_cloudwatch.types.statistic._serialize_query(
             value["statistic"], pairs, f"{key_prefix}Statistic"
         )
     if "extended_statistic" in value:
@@ -306,7 +306,7 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "period" in value:
@@ -314,7 +314,7 @@ def serialize_query(
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        capo_cloudwatch.types.standard_unit.serialize_query(
+        capo_cloudwatch.types.standard_unit._serialize_query(
             value["unit"], pairs, f"{key_prefix}Unit"
         )
     if "evaluation_periods" in value:
@@ -343,7 +343,7 @@ def serialize_query(
     if "comparison_operator" in value:
         import capo_cloudwatch.types.comparison_operator
 
-        capo_cloudwatch.types.comparison_operator.serialize_query(
+        capo_cloudwatch.types.comparison_operator._serialize_query(
             value["comparison_operator"], pairs, f"{key_prefix}ComparisonOperator"
         )
     if "treat_missing_data" in value:
@@ -360,13 +360,13 @@ def serialize_query(
     if "metrics" in value:
         import capo_cloudwatch.types.metric_data_queries
 
-        capo_cloudwatch.types.metric_data_queries.serialize_query(
+        capo_cloudwatch.types.metric_data_queries._serialize_query(
             value["metrics"], pairs, f"{key_prefix}Metrics"
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "threshold_metric_id" in value:
@@ -376,19 +376,19 @@ def serialize_query(
     if "evaluation_window" in value:
         import capo_cloudwatch.types.evaluation_window
 
-        capo_cloudwatch.types.evaluation_window.serialize_query(
+        capo_cloudwatch.types.evaluation_window._serialize_query(
             value["evaluation_window"], pairs, f"{key_prefix}EvaluationWindow"
         )
     if "warm_up_configuration" in value:
         import capo_cloudwatch.types.warm_up_configuration
 
-        capo_cloudwatch.types.warm_up_configuration.serialize_query(
+        capo_cloudwatch.types.warm_up_configuration._serialize_query(
             value["warm_up_configuration"], pairs, f"{key_prefix}WarmUpConfiguration"
         )
     if "evaluation_criteria" in value:
         import capo_cloudwatch.types.evaluation_criteria
 
-        capo_cloudwatch.types.evaluation_criteria.serialize_query(
+        capo_cloudwatch.types.evaluation_criteria._serialize_query(
             value["evaluation_criteria"], pairs, f"{key_prefix}EvaluationCriteria"
         )
     if "evaluation_interval" in value:
@@ -398,13 +398,13 @@ def serialize_query(
     if "action_configuration" in value:
         import capo_cloudwatch.types.action_configuration
 
-        capo_cloudwatch.types.action_configuration.serialize_query(
+        capo_cloudwatch.types.action_configuration._serialize_query(
             value["action_configuration"], pairs, f"{key_prefix}ActionConfiguration"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutMetricAlarmInput) -> dict:
+def _serialize_cbor(value: PutMetricAlarmInput) -> dict:
     out: dict = {}
     if "alarm_name" in value:
         out["AlarmName"] = value["alarm_name"]
@@ -415,20 +415,20 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["OKActions"] = capo_cloudwatch.types.resource_list.serialize_cbor(
+        out["OKActions"] = capo_cloudwatch.types.resource_list._serialize_cbor(
             value["ok_actions"]
         )
     if "alarm_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["AlarmActions"] = capo_cloudwatch.types.resource_list.serialize_cbor(
+        out["AlarmActions"] = capo_cloudwatch.types.resource_list._serialize_cbor(
             value["alarm_actions"]
         )
     if "insufficient_data_actions" in value:
         import capo_cloudwatch.types.resource_list
 
         out["InsufficientDataActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_cbor(
+            capo_cloudwatch.types.resource_list._serialize_cbor(
                 value["insufficient_data_actions"]
             )
         )
@@ -439,7 +439,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
     if "statistic" in value:
         import capo_cloudwatch.types.statistic
 
-        out["Statistic"] = capo_cloudwatch.types.statistic.serialize_cbor(
+        out["Statistic"] = capo_cloudwatch.types.statistic._serialize_cbor(
             value["statistic"]
         )
     if "extended_statistic" in value:
@@ -447,7 +447,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "period" in value:
@@ -455,7 +455,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_cbor(value["unit"])
     if "evaluation_periods" in value:
         out["EvaluationPeriods"] = value["evaluation_periods"]
     if "datapoints_to_alarm" in value:
@@ -466,7 +466,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_cloudwatch.types.comparison_operator.serialize_cbor(
+            capo_cloudwatch.types.comparison_operator._serialize_cbor(
                 value["comparison_operator"]
             )
         )
@@ -479,20 +479,20 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
     if "metrics" in value:
         import capo_cloudwatch.types.metric_data_queries
 
-        out["Metrics"] = capo_cloudwatch.types.metric_data_queries.serialize_cbor(
+        out["Metrics"] = capo_cloudwatch.types.metric_data_queries._serialize_cbor(
             value["metrics"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     if "threshold_metric_id" in value:
         out["ThresholdMetricId"] = value["threshold_metric_id"]
     if "evaluation_window" in value:
         import capo_cloudwatch.types.evaluation_window
 
         out["EvaluationWindow"] = (
-            capo_cloudwatch.types.evaluation_window.serialize_cbor(
+            capo_cloudwatch.types.evaluation_window._serialize_cbor(
                 value["evaluation_window"]
             )
         )
@@ -500,7 +500,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.warm_up_configuration
 
         out["WarmUpConfiguration"] = (
-            capo_cloudwatch.types.warm_up_configuration.serialize_cbor(
+            capo_cloudwatch.types.warm_up_configuration._serialize_cbor(
                 value["warm_up_configuration"]
             )
         )
@@ -508,7 +508,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.evaluation_criteria
 
         out["EvaluationCriteria"] = (
-            capo_cloudwatch.types.evaluation_criteria.serialize_cbor(
+            capo_cloudwatch.types.evaluation_criteria._serialize_cbor(
                 value["evaluation_criteria"]
             )
         )
@@ -518,7 +518,7 @@ def serialize_cbor(value: PutMetricAlarmInput) -> dict:
         import capo_cloudwatch.types.action_configuration
 
         out["ActionConfiguration"] = (
-            capo_cloudwatch.types.action_configuration.serialize_cbor(
+            capo_cloudwatch.types.action_configuration._serialize_cbor(
                 value["action_configuration"]
             )
         )

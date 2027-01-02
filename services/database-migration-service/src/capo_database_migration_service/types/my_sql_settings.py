@@ -77,7 +77,7 @@ class MySQLSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MySQLSettings) -> dict:
+def _serialize_aws_json_1_1(value: MySQLSettings) -> dict:
     out: dict = {}
     if "after_connect_script" in value:
         out["AfterConnectScript"] = value["after_connect_script"]
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: MySQLSettings) -> dict:
         import capo_database_migration_service.types.target_db_type
 
         out["TargetDbType"] = (
-            capo_database_migration_service.types.target_db_type.serialize_aws_json_1_1(
+            capo_database_migration_service.types.target_db_type._serialize_aws_json_1_1(
                 value["target_db_type"]
             )
         )
@@ -123,14 +123,14 @@ def serialize_aws_json_1_1(value: MySQLSettings) -> dict:
         import capo_database_migration_service.types.my_sql_authentication_method
 
         out["AuthenticationMethod"] = (
-            capo_database_migration_service.types.my_sql_authentication_method.serialize_aws_json_1_1(
+            capo_database_migration_service.types.my_sql_authentication_method._serialize_aws_json_1_1(
                 value["authentication_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MySQLSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MySQLSettings:
     out: MySQLSettings = {}  # type: ignore[typeddict-item]
     if data.get("AfterConnectScript") is not None:
         out["after_connect_script"] = data["AfterConnectScript"]
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> MySQLSettings:
         import capo_database_migration_service.types.target_db_type
 
         out["target_db_type"] = (
-            capo_database_migration_service.types.target_db_type.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.target_db_type._deserialize_aws_json_1_1(
                 data["TargetDbType"]
             )
         )
@@ -174,14 +174,14 @@ def deserialize_aws_json_1_1(data: dict) -> MySQLSettings:
         import capo_database_migration_service.types.my_sql_authentication_method
 
         out["authentication_method"] = (
-            capo_database_migration_service.types.my_sql_authentication_method.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.my_sql_authentication_method._deserialize_aws_json_1_1(
                 data["AuthenticationMethod"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MySQLSettings) -> dict[str, Any]:
+def _redact_sensitive(value: MySQLSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

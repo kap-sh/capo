@@ -132,7 +132,7 @@ class PricingPlanManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -211,7 +211,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApprovePaidSubscription")
         )
         input_: capo_pricing_plan_manager.types.approve_paid_subscription_input.ApprovePaidSubscriptionInput = {
@@ -278,7 +278,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResourcesToSubscription")
         )
         input_: capo_pricing_plan_manager.types.associate_resources_to_subscription_input.AssociateResourcesToSubscriptionInput = {
@@ -344,7 +344,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSubscription")
         )
         input_: capo_pricing_plan_manager.types.cancel_subscription_input.CancelSubscriptionInput = {
@@ -409,7 +409,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSubscriptionChange")
         )
         input_: capo_pricing_plan_manager.types.cancel_subscription_change_input.CancelSubscriptionChangeInput = {
@@ -486,7 +486,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscription")
         )
         input_: capo_pricing_plan_manager.types.create_subscription_input.CreateSubscriptionInput = {
@@ -558,7 +558,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResourcesFromSubscription")
         )
         input_: capo_pricing_plan_manager.types.disassociate_resources_from_subscription_input.DisassociateResourcesFromSubscriptionInput = {
@@ -619,7 +619,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscription")
         )
         input_: capo_pricing_plan_manager.types.get_subscription_input.GetSubscriptionInput = {
@@ -673,7 +673,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_pricing_plan_manager.types.list_subscriptions_input.ListSubscriptionsInput = {}
@@ -759,7 +759,7 @@ class PricingPlanManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscription")
         )
         input_: capo_pricing_plan_manager.types.update_subscription_input.UpdateSubscriptionInput = {

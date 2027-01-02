@@ -20,12 +20,12 @@ class ListWorkflowDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowDefinitionsRequest) -> dict:
+def _serialize_json(value: ListWorkflowDefinitionsRequest) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_nova_act.types.sort_order
 
-        out["sortOrder"] = capo_nova_act.types.sort_order.serialize_json(
+        out["sortOrder"] = capo_nova_act.types.sort_order._serialize_json(
             value["sort_order"]
         )
     return out

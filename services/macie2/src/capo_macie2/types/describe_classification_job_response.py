@@ -83,12 +83,12 @@ class DescribeClassificationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
+def _deserialize_json(data: dict) -> DescribeClassificationJobResponse:
     out: DescribeClassificationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("allowListIds") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["allow_list_ids"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["allow_list_ids"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["allowListIds"]
         )
     if data.get("clientToken") is not None:
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("customDataIdentifierIds") is not None:
         import capo_macie2.types.__list_of__string
 
         out["custom_data_identifier_ids"] = (
-            capo_macie2.types.__list_of__string.deserialize_json(
+            capo_macie2.types.__list_of__string._deserialize_json(
                 data["customDataIdentifierIds"]
             )
         )
@@ -118,32 +118,32 @@ def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
     if data.get("jobStatus") is not None:
         import capo_macie2.types.job_status
 
-        out["job_status"] = capo_macie2.types.job_status.deserialize_json(
+        out["job_status"] = capo_macie2.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     if data.get("jobType") is not None:
         import capo_macie2.types.job_type
 
-        out["job_type"] = capo_macie2.types.job_type.deserialize_json(data["jobType"])
+        out["job_type"] = capo_macie2.types.job_type._deserialize_json(data["jobType"])
     if data.get("lastRunErrorStatus") is not None:
         import capo_macie2.types.last_run_error_status
 
         out["last_run_error_status"] = (
-            capo_macie2.types.last_run_error_status.deserialize_json(
+            capo_macie2.types.last_run_error_status._deserialize_json(
                 data["lastRunErrorStatus"]
             )
         )
     if data.get("lastRunTime") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["last_run_time"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["last_run_time"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["lastRunTime"]
         )
     if data.get("managedDataIdentifierIds") is not None:
         import capo_macie2.types.__list_of__string
 
         out["managed_data_identifier_ids"] = (
-            capo_macie2.types.__list_of__string.deserialize_json(
+            capo_macie2.types.__list_of__string._deserialize_json(
                 data["managedDataIdentifierIds"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
         import capo_macie2.types.managed_data_identifier_selector
 
         out["managed_data_identifier_selector"] = (
-            capo_macie2.types.managed_data_identifier_selector.deserialize_json(
+            capo_macie2.types.managed_data_identifier_selector._deserialize_json(
                 data["managedDataIdentifierSelector"]
             )
         )
@@ -160,8 +160,10 @@ def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
     if data.get("s3JobDefinition") is not None:
         import capo_macie2.types.s3_job_definition
 
-        out["s3_job_definition"] = capo_macie2.types.s3_job_definition.deserialize_json(
-            data["s3JobDefinition"]
+        out["s3_job_definition"] = (
+            capo_macie2.types.s3_job_definition._deserialize_json(
+                data["s3JobDefinition"]
+            )
         )
     if data.get("samplingPercentage") is not None:
         out["sampling_percentage"] = data["samplingPercentage"]
@@ -169,25 +171,25 @@ def deserialize_json(data: dict) -> DescribeClassificationJobResponse:
         import capo_macie2.types.job_schedule_frequency
 
         out["schedule_frequency"] = (
-            capo_macie2.types.job_schedule_frequency.deserialize_json(
+            capo_macie2.types.job_schedule_frequency._deserialize_json(
                 data["scheduleFrequency"]
             )
         )
     if data.get("statistics") is not None:
         import capo_macie2.types.statistics
 
-        out["statistics"] = capo_macie2.types.statistics.deserialize_json(
+        out["statistics"] = capo_macie2.types.statistics._deserialize_json(
             data["statistics"]
         )
     if data.get("tags") is not None:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_macie2.types.tag_map._deserialize_json(data["tags"])
     if data.get("userPausedDetails") is not None:
         import capo_macie2.types.user_paused_details
 
         out["user_paused_details"] = (
-            capo_macie2.types.user_paused_details.deserialize_json(
+            capo_macie2.types.user_paused_details._deserialize_json(
                 data["userPausedDetails"]
             )
         )

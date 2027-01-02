@@ -11,12 +11,12 @@ InsightCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightCategoryList:
+def _deserialize_json(data: list) -> InsightCategoryList:
     import capo_xray.types.insight_category
 
     out: InsightCategoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.insight_category.deserialize_json(item))
+        out.append(capo_xray.types.insight_category._deserialize_json(item))
     return out

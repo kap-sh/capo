@@ -9,9 +9,9 @@ ConnectionScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionScope) -> str:
+def _serialize_json(value: ConnectionScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConnectionScope:
+def _deserialize_json(data: str) -> ConnectionScope:
     return cast(ConnectionScope, data)

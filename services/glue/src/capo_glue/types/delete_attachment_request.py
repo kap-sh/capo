@@ -25,7 +25,7 @@ class DeleteAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAttachmentRequest) -> dict:
     out: dict = {}
     out["AssetIdentifier"] = value["asset_identifier"]
     if "iterable_form_name" in value:

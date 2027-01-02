@@ -9,9 +9,9 @@ AccountList: TypeAlias = list["capo_imagebuilder.types.account_id.AccountId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountList) -> list:
+def _serialize_json(value: AccountList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AccountList:
+def _deserialize_json(data: list) -> AccountList:
     return [item for item in data if item is not None]

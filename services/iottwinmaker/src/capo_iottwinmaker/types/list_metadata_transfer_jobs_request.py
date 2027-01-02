@@ -28,7 +28,7 @@ class ListMetadataTransferJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetadataTransferJobsRequest) -> dict:
+def _serialize_json(value: ListMetadataTransferJobsRequest) -> dict:
     out: dict = {}
     out["sourceType"] = value["source_type"]
     out["destinationType"] = value["destination_type"]
@@ -36,7 +36,7 @@ def serialize_json(value: ListMetadataTransferJobsRequest) -> dict:
         import capo_iottwinmaker.types.list_metadata_transfer_jobs_filters
 
         out["filters"] = (
-            capo_iottwinmaker.types.list_metadata_transfer_jobs_filters.serialize_json(
+            capo_iottwinmaker.types.list_metadata_transfer_jobs_filters._serialize_json(
                 value["filters"]
             )
         )

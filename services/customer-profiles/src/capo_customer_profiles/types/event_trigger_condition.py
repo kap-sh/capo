@@ -19,32 +19,32 @@ class EventTriggerCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerCondition) -> dict:
+def _serialize_json(value: EventTriggerCondition) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.event_trigger_dimensions
 
     out["EventTriggerDimensions"] = (
-        capo_customer_profiles.types.event_trigger_dimensions.serialize_json(
+        capo_customer_profiles.types.event_trigger_dimensions._serialize_json(
             value["event_trigger_dimensions"]
         )
     )
     import capo_customer_profiles.types.event_trigger_logical_operator
 
     out["LogicalOperator"] = (
-        capo_customer_profiles.types.event_trigger_logical_operator.serialize_json(
+        capo_customer_profiles.types.event_trigger_logical_operator._serialize_json(
             value["logical_operator"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EventTriggerCondition:
+def _deserialize_json(data: dict) -> EventTriggerCondition:
     out: EventTriggerCondition = {}  # type: ignore[typeddict-item]
     if data.get("EventTriggerDimensions") is not None:
         import capo_customer_profiles.types.event_trigger_dimensions
 
         out["event_trigger_dimensions"] = (
-            capo_customer_profiles.types.event_trigger_dimensions.deserialize_json(
+            capo_customer_profiles.types.event_trigger_dimensions._deserialize_json(
                 data["EventTriggerDimensions"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EventTriggerCondition:
         import capo_customer_profiles.types.event_trigger_logical_operator
 
         out["logical_operator"] = (
-            capo_customer_profiles.types.event_trigger_logical_operator.deserialize_json(
+            capo_customer_profiles.types.event_trigger_logical_operator._deserialize_json(
                 data["LogicalOperator"]
             )
         )

@@ -22,7 +22,7 @@ class DescribeResourceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeResourceAssociationsRequest) -> dict:
     out: dict = {}
     if "sm_capacity_reservation_arn" in value:
         out["SMCapacityReservationArn"] = value["sm_capacity_reservation_arn"]

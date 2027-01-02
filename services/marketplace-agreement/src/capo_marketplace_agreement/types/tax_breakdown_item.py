@@ -18,7 +18,7 @@ class TaxBreakdownItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaxBreakdownItem:
+def _deserialize_aws_json_1_0(data: dict) -> TaxBreakdownItem:
     out: TaxBreakdownItem = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = data["amount"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaxBreakdownItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaxBreakdownItem:
+def _deserialize_cbor(data: dict) -> TaxBreakdownItem:
     out: TaxBreakdownItem = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = data["amount"]

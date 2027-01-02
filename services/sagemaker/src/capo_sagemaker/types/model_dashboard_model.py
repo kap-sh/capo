@@ -33,19 +33,19 @@ class ModelDashboardModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelDashboardModel:
+def _deserialize_aws_json_1_1(data: dict) -> ModelDashboardModel:
     out: ModelDashboardModel = {}  # type: ignore[typeddict-item]
     if data.get("Model") is not None:
         import capo_sagemaker.types.model
 
-        out["model"] = capo_sagemaker.types.model.deserialize_aws_json_1_1(
+        out["model"] = capo_sagemaker.types.model._deserialize_aws_json_1_1(
             data["Model"]
         )
     if data.get("Endpoints") is not None:
         import capo_sagemaker.types.model_dashboard_endpoints
 
         out["endpoints"] = (
-            capo_sagemaker.types.model_dashboard_endpoints.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_dashboard_endpoints._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelDashboardModel:
         import capo_sagemaker.types.transform_job
 
         out["last_batch_transform_job"] = (
-            capo_sagemaker.types.transform_job.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_job._deserialize_aws_json_1_1(
                 data["LastBatchTransformJob"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelDashboardModel:
         import capo_sagemaker.types.model_dashboard_monitoring_schedules
 
         out["monitoring_schedules"] = (
-            capo_sagemaker.types.model_dashboard_monitoring_schedules.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_dashboard_monitoring_schedules._deserialize_aws_json_1_1(
                 data["MonitoringSchedules"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelDashboardModel:
         import capo_sagemaker.types.model_dashboard_model_card
 
         out["model_card"] = (
-            capo_sagemaker.types.model_dashboard_model_card.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_dashboard_model_card._deserialize_aws_json_1_1(
                 data["ModelCard"]
             )
         )

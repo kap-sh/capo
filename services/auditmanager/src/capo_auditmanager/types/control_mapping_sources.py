@@ -11,16 +11,16 @@ ControlMappingSources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlMappingSources) -> list:
+def _serialize_json(value: ControlMappingSources) -> list:
     import capo_auditmanager.types.control_mapping_source
 
     out: list = []
     for item in value:
-        out.append(capo_auditmanager.types.control_mapping_source.serialize_json(item))
+        out.append(capo_auditmanager.types.control_mapping_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ControlMappingSources:
+def _deserialize_json(data: list) -> ControlMappingSources:
     import capo_auditmanager.types.control_mapping_source
 
     out: ControlMappingSources = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> ControlMappingSources:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.control_mapping_source.deserialize_json(item)
+            capo_auditmanager.types.control_mapping_source._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ControlMappingSources) -> list[Any]:
+def _redact_sensitive(value: ControlMappingSources) -> list[Any]:
     import capo_auditmanager.types.control_mapping_source
 
     return [
-        capo_auditmanager.types.control_mapping_source.redact_sensitive(item)
+        capo_auditmanager.types.control_mapping_source._redact_sensitive(item)
         for item in value
     ]

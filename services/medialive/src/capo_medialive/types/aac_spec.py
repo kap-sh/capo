@@ -10,9 +10,9 @@ AacSpec: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacSpec) -> str:
+def _serialize_json(value: AacSpec) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacSpec:
+def _deserialize_json(data: str) -> AacSpec:
     return cast(AacSpec, data)

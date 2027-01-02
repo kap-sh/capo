@@ -22,13 +22,13 @@ class UpdateFlowTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFlowTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFlowTemplateRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_iotthingsgraph.types.definition_document
 
     out["definition"] = (
-        capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
+        capo_iotthingsgraph.types.definition_document._serialize_aws_json_1_1(
             value["definition"]
         )
     )

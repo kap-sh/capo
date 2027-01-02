@@ -11,9 +11,9 @@ InventoryNotificationFrequency: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryNotificationFrequency) -> str:
+def _serialize_aws_json_1_1(value: InventoryNotificationFrequency) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InventoryNotificationFrequency:
+def _deserialize_aws_json_1_1(data: str) -> InventoryNotificationFrequency:
     return cast(InventoryNotificationFrequency, data)

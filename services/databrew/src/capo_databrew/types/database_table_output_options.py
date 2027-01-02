@@ -17,24 +17,24 @@ class DatabaseTableOutputOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseTableOutputOptions) -> dict:
+def _serialize_json(value: DatabaseTableOutputOptions) -> dict:
     out: dict = {}
     if "temp_directory" in value:
         import capo_databrew.types.s3_location
 
-        out["TempDirectory"] = capo_databrew.types.s3_location.serialize_json(
+        out["TempDirectory"] = capo_databrew.types.s3_location._serialize_json(
             value["temp_directory"]
         )
     out["TableName"] = value["table_name"]
     return out
 
 
-def deserialize_json(data: dict) -> DatabaseTableOutputOptions:
+def _deserialize_json(data: dict) -> DatabaseTableOutputOptions:
     out: DatabaseTableOutputOptions = {}  # type: ignore[typeddict-item]
     if data.get("TempDirectory") is not None:
         import capo_databrew.types.s3_location
 
-        out["temp_directory"] = capo_databrew.types.s3_location.deserialize_json(
+        out["temp_directory"] = capo_databrew.types.s3_location._deserialize_json(
             data["TempDirectory"]
         )
     if data.get("TableName") is not None:

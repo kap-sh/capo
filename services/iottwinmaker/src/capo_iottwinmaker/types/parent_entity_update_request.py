@@ -21,7 +21,7 @@ class ParentEntityUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentEntityUpdateRequest) -> dict:
+def _serialize_json(value: ParentEntityUpdateRequest) -> dict:
     out: dict = {}
     out["updateType"] = value["update_type"]
     if "parent_entity_id" in value:

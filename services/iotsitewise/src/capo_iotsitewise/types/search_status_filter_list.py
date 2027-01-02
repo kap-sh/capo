@@ -11,10 +11,10 @@ SearchStatusFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchStatusFilterList) -> list:
+def _serialize_json(value: SearchStatusFilterList) -> list:
     import capo_iotsitewise.types.search_status
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.search_status.serialize_json(item))
+        out.append(capo_iotsitewise.types.search_status._serialize_json(item))
     return out

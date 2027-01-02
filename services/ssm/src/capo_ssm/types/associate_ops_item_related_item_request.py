@@ -23,7 +23,7 @@ class AssociateOpsItemRelatedItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateOpsItemRelatedItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateOpsItemRelatedItemRequest) -> dict:
     out: dict = {}
     out["OpsItemId"] = value["ops_item_id"]
     out["AssociationType"] = value["association_type"]

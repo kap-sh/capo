@@ -36,26 +36,28 @@ class UpdateScraperRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScraperRequest) -> dict:
+def _serialize_json(value: UpdateScraperRequest) -> dict:
     out: dict = {}
     if "alias" in value:
         out["alias"] = value["alias"]
     if "scrape_configuration" in value:
         import capo_amp.types.scrape_configuration
 
-        out["scrapeConfiguration"] = capo_amp.types.scrape_configuration.serialize_json(
-            value["scrape_configuration"]
+        out["scrapeConfiguration"] = (
+            capo_amp.types.scrape_configuration._serialize_json(
+                value["scrape_configuration"]
+            )
         )
     if "destination" in value:
         import capo_amp.types.destination
 
-        out["destination"] = capo_amp.types.destination.serialize_json(
+        out["destination"] = capo_amp.types.destination._serialize_json(
             value["destination"]
         )
     if "role_configuration" in value:
         import capo_amp.types.role_configuration
 
-        out["roleConfiguration"] = capo_amp.types.role_configuration.serialize_json(
+        out["roleConfiguration"] = capo_amp.types.role_configuration._serialize_json(
             value["role_configuration"]
         )
     if "client_token" in value:
@@ -63,7 +65,7 @@ def serialize_json(value: UpdateScraperRequest) -> dict:
     if "exporters" in value:
         import capo_amp.types.exporter_list
 
-        out["exporters"] = capo_amp.types.exporter_list.serialize_json(
+        out["exporters"] = capo_amp.types.exporter_list._serialize_json(
             value["exporters"]
         )
     return out

@@ -21,13 +21,13 @@ class RevokeStreamUrlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeStreamUrlInput) -> dict:
+def _serialize_json(value: RevokeStreamUrlInput) -> dict:
     out: dict = {}
     if "revocation_mode" in value:
         import capo_gameliftstreams.types.revocation_mode
 
         out["RevocationMode"] = (
-            capo_gameliftstreams.types.revocation_mode.serialize_json(
+            capo_gameliftstreams.types.revocation_mode._serialize_json(
                 value["revocation_mode"]
             )
         )

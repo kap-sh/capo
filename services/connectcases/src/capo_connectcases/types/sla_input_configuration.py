@@ -31,7 +31,7 @@ class SlaInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaInputConfiguration) -> dict:
+def _serialize_json(value: SlaInputConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]
@@ -43,7 +43,7 @@ def serialize_json(value: SlaInputConfiguration) -> dict:
         import capo_connectcases.types.sla_field_value_union_list
 
         out["targetFieldValues"] = (
-            capo_connectcases.types.sla_field_value_union_list.serialize_json(
+            capo_connectcases.types.sla_field_value_union_list._serialize_json(
                 value["target_field_values"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: SlaInputConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: SlaInputConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SlaInputConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

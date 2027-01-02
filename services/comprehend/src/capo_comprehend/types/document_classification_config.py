@@ -17,29 +17,31 @@ class DocumentClassificationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentClassificationConfig) -> dict:
+def _serialize_aws_json_1_1(value: DocumentClassificationConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.document_classifier_mode
 
-    out["Mode"] = capo_comprehend.types.document_classifier_mode.serialize_aws_json_1_1(
-        value["mode"]
+    out["Mode"] = (
+        capo_comprehend.types.document_classifier_mode._serialize_aws_json_1_1(
+            value["mode"]
+        )
     )
     if "labels" in value:
         import capo_comprehend.types.labels_list
 
-        out["Labels"] = capo_comprehend.types.labels_list.serialize_aws_json_1_1(
+        out["Labels"] = capo_comprehend.types.labels_list._serialize_aws_json_1_1(
             value["labels"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClassificationConfig:
     out: DocumentClassificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_comprehend.types.document_classifier_mode
 
         out["mode"] = (
-            capo_comprehend.types.document_classifier_mode.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -52,35 +54,35 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationConfig:
     if data.get("Labels") is not None:
         import capo_comprehend.types.labels_list
 
-        out["labels"] = capo_comprehend.types.labels_list.deserialize_aws_json_1_1(
+        out["labels"] = capo_comprehend.types.labels_list._deserialize_aws_json_1_1(
             data["Labels"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentClassificationConfig) -> dict:
+def _serialize_cbor(value: DocumentClassificationConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.document_classifier_mode
 
-    out["Mode"] = capo_comprehend.types.document_classifier_mode.serialize_cbor(
+    out["Mode"] = capo_comprehend.types.document_classifier_mode._serialize_cbor(
         value["mode"]
     )
     if "labels" in value:
         import capo_comprehend.types.labels_list
 
-        out["Labels"] = capo_comprehend.types.labels_list.serialize_cbor(
+        out["Labels"] = capo_comprehend.types.labels_list._serialize_cbor(
             value["labels"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DocumentClassificationConfig:
+def _deserialize_cbor(data: dict) -> DocumentClassificationConfig:
     out: DocumentClassificationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_comprehend.types.document_classifier_mode
 
-        out["mode"] = capo_comprehend.types.document_classifier_mode.deserialize_cbor(
+        out["mode"] = capo_comprehend.types.document_classifier_mode._deserialize_cbor(
             data["Mode"]
         )
     else:
@@ -92,7 +94,7 @@ def deserialize_cbor(data: dict) -> DocumentClassificationConfig:
     if data.get("Labels") is not None:
         import capo_comprehend.types.labels_list
 
-        out["labels"] = capo_comprehend.types.labels_list.deserialize_cbor(
+        out["labels"] = capo_comprehend.types.labels_list._deserialize_cbor(
             data["Labels"]
         )
     return out

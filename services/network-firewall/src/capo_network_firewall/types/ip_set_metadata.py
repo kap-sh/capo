@@ -14,7 +14,7 @@ class IPSetMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IPSetMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> IPSetMetadata:
     out: IPSetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResolvedCIDRCount") is not None:
         out["resolved_cidr_count"] = data["ResolvedCIDRCount"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> IPSetMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IPSetMetadata:
+def _deserialize_cbor(data: dict) -> IPSetMetadata:
     out: IPSetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResolvedCIDRCount") is not None:
         out["resolved_cidr_count"] = data["ResolvedCIDRCount"]

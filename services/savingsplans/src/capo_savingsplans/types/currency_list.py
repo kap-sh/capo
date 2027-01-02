@@ -9,10 +9,10 @@ CurrencyList: TypeAlias = list["capo_savingsplans.types.currency_code.CurrencyCo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrencyList) -> list:
+def _serialize_json(value: CurrencyList) -> list:
     import capo_savingsplans.types.currency_code
 
     out: list = []
     for item in value:
-        out.append(capo_savingsplans.types.currency_code.serialize_json(item))
+        out.append(capo_savingsplans.types.currency_code._serialize_json(item))
     return out

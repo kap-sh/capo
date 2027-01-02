@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentConfigAlreadyExistsException":
-            raise capo_codedeploy.errors.deployment_config_already_exists_exception.DeploymentConfigAlreadyExistsException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_already_exists_exception.DeploymentConfigAlreadyExistsException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentConfigLimitExceededException":
-            raise capo_codedeploy.errors.deployment_config_limit_exceeded_exception.DeploymentConfigLimitExceededException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_limit_exceeded_exception.DeploymentConfigLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentConfigNameRequiredException":
-            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_config_name_required_exception.DeploymentConfigNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidComputePlatformException":
-            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException.from_cbor(
+            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentConfigNameException":
-            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_config_name_exception.InvalidDeploymentConfigNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidMinimumHealthyHostValueException":
-            raise capo_codedeploy.errors.invalid_minimum_healthy_host_value_exception.InvalidMinimumHealthyHostValueException.from_cbor(
+            raise capo_codedeploy.errors.invalid_minimum_healthy_host_value_exception.InvalidMinimumHealthyHostValueException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTrafficRoutingConfigurationException":
-            raise capo_codedeploy.errors.invalid_traffic_routing_configuration_exception.InvalidTrafficRoutingConfigurationException.from_cbor(
+            raise capo_codedeploy.errors.invalid_traffic_routing_configuration_exception.InvalidTrafficRoutingConfigurationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidZonalDeploymentConfigurationException":
-            raise capo_codedeploy.errors.invalid_zonal_deployment_configuration_exception.InvalidZonalDeploymentConfigurationException.from_cbor(
+            raise capo_codedeploy.errors.invalid_zonal_deployment_configuration_exception.InvalidZonalDeploymentConfigurationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput:
-    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output.deserialize_cbor(
+    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -85,7 +85,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput:
-    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output.deserialize_cbor(
+    out: capo_codedeploy.types.create_deployment_config_output.CreateDeploymentConfigOutput = capo_codedeploy.types.create_deployment_config_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -140,7 +140,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.create_deployment_config_input.serialize_cbor(input_)
+        capo_codedeploy.types.create_deployment_config_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -16,9 +16,9 @@ SystemEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEventType) -> str:
+def _serialize_json(value: SystemEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SystemEventType:
+def _deserialize_json(data: str) -> SystemEventType:
     return cast(SystemEventType, data)

@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_glue.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_glue.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_glue.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_glue.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse:
-    out: capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse = capo_glue.types.get_integration_table_properties_response.deserialize_aws_json_1_1(
+    out: capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse = capo_glue.types.get_integration_table_properties_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse:
-    out: capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse = capo_glue.types.get_integration_table_properties_response.deserialize_aws_json_1_1(
+    out: capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse = capo_glue.types.get_integration_table_properties_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.GetIntegrationTableProperties"
     body: bytes | None = json.dumps(
-        capo_glue.types.get_integration_table_properties_request.serialize_aws_json_1_1(
+        capo_glue.types.get_integration_table_properties_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

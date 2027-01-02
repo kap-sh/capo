@@ -37,7 +37,7 @@ class ResolvedComponentVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResolvedComponentVersion:
+def _deserialize_json(data: dict) -> ResolvedComponentVersion:
     out: ResolvedComponentVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> ResolvedComponentVersion:
     if data.get("recipe") is not None:
         import capo_greengrassv2.types.recipe_blob
 
-        out["recipe"] = capo_greengrassv2.types.recipe_blob.deserialize_json(
+        out["recipe"] = capo_greengrassv2.types.recipe_blob._deserialize_json(
             data["recipe"]
         )
     if data.get("vendorGuidance") is not None:
         import capo_greengrassv2.types.vendor_guidance
 
         out["vendor_guidance"] = (
-            capo_greengrassv2.types.vendor_guidance.deserialize_json(
+            capo_greengrassv2.types.vendor_guidance._deserialize_json(
                 data["vendorGuidance"]
             )
         )

@@ -21,13 +21,13 @@ class HLSFragmentSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HLSFragmentSelector) -> dict:
+def _serialize_json(value: HLSFragmentSelector) -> dict:
     out: dict = {}
     if "fragment_selector_type" in value:
         import capo_kinesis_video_archived_media.types.hls_fragment_selector_type
 
         out["FragmentSelectorType"] = (
-            capo_kinesis_video_archived_media.types.hls_fragment_selector_type.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_fragment_selector_type._serialize_json(
                 value["fragment_selector_type"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: HLSFragmentSelector) -> dict:
         import capo_kinesis_video_archived_media.types.hls_timestamp_range
 
         out["TimestampRange"] = (
-            capo_kinesis_video_archived_media.types.hls_timestamp_range.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_timestamp_range._serialize_json(
                 value["timestamp_range"]
             )
         )

@@ -29,7 +29,7 @@ class PartialFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartialFailure:
+def _deserialize_aws_json_1_0(data: dict) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     if data.get("FailureResource") is not None:
         out["failure_resource"] = data["FailureResource"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartialFailure:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PartialFailure:
+def _deserialize_query(el: Element) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     child_failure_resource = el.find("FailureResource")
     if child_failure_resource is not None:
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> PartialFailure:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartialFailure:
+def _deserialize_cbor(data: dict) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     if data.get("FailureResource") is not None:
         out["failure_resource"] = data["FailureResource"]

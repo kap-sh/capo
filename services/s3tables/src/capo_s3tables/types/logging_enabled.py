@@ -24,21 +24,21 @@ class LoggingEnabled(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingEnabled) -> dict:
+def _serialize_json(value: LoggingEnabled) -> dict:
     out: dict = {}
     out["targetBucket"] = value["target_bucket"]
     out["targetPrefix"] = value["target_prefix"]
     import capo_s3tables.types.target_object_key_format
 
     out["targetObjectKeyFormat"] = (
-        capo_s3tables.types.target_object_key_format.serialize_json(
+        capo_s3tables.types.target_object_key_format._serialize_json(
             value["target_object_key_format"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LoggingEnabled:
+def _deserialize_json(data: dict) -> LoggingEnabled:
     out: LoggingEnabled = {}  # type: ignore[typeddict-item]
     if data.get("targetBucket") is not None:
         out["target_bucket"] = data["targetBucket"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> LoggingEnabled:
         import capo_s3tables.types.target_object_key_format
 
         out["target_object_key_format"] = (
-            capo_s3tables.types.target_object_key_format.deserialize_json(
+            capo_s3tables.types.target_object_key_format._deserialize_json(
                 data["targetObjectKeyFormat"]
             )
         )

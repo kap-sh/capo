@@ -19,7 +19,7 @@ class AwsCodeBuildProjectLogsConfigS3LogsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectLogsConfigS3LogsDetails) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectLogsConfigS3LogsDetails) -> dict:
     out: dict = {}
     if "encryption_disabled" in value:
         out["EncryptionDisabled"] = value["encryption_disabled"]
@@ -30,7 +30,7 @@ def serialize_json(value: AwsCodeBuildProjectLogsConfigS3LogsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectLogsConfigS3LogsDetails:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectLogsConfigS3LogsDetails:
     out: AwsCodeBuildProjectLogsConfigS3LogsDetails = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionDisabled") is not None:
         out["encryption_disabled"] = data["EncryptionDisabled"]

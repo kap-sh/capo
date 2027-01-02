@@ -14,6 +14,6 @@ class GetDataRetentionBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataRetentionBotRequest) -> dict:
+def _serialize_json(value: GetDataRetentionBotRequest) -> dict:
     out: dict = {}
     return out

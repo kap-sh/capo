@@ -62,7 +62,7 @@ class UpdateSlotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSlotResponse:
+def _deserialize_json(data: dict) -> UpdateSlotResponse:
     out: UpdateSlotResponse = {}  # type: ignore[typeddict-item]
     if data.get("slotId") is not None:
         out["slot_id"] = data["slotId"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> UpdateSlotResponse:
         import capo_lex_models_v2.types.slot_value_elicitation_setting
 
         out["value_elicitation_setting"] = (
-            capo_lex_models_v2.types.slot_value_elicitation_setting.deserialize_json(
+            capo_lex_models_v2.types.slot_value_elicitation_setting._deserialize_json(
                 data["valueElicitationSetting"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> UpdateSlotResponse:
         import capo_lex_models_v2.types.obfuscation_setting
 
         out["obfuscation_setting"] = (
-            capo_lex_models_v2.types.obfuscation_setting.deserialize_json(
+            capo_lex_models_v2.types.obfuscation_setting._deserialize_json(
                 data["obfuscationSetting"]
             )
         )
@@ -99,14 +99,16 @@ def deserialize_json(data: dict) -> UpdateSlotResponse:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -114,7 +116,7 @@ def deserialize_json(data: dict) -> UpdateSlotResponse:
         import capo_lex_models_v2.types.multiple_values_setting
 
         out["multiple_values_setting"] = (
-            capo_lex_models_v2.types.multiple_values_setting.deserialize_json(
+            capo_lex_models_v2.types.multiple_values_setting._deserialize_json(
                 data["multipleValuesSetting"]
             )
         )
@@ -122,7 +124,7 @@ def deserialize_json(data: dict) -> UpdateSlotResponse:
         import capo_lex_models_v2.types.sub_slot_setting
 
         out["sub_slot_setting"] = (
-            capo_lex_models_v2.types.sub_slot_setting.deserialize_json(
+            capo_lex_models_v2.types.sub_slot_setting._deserialize_json(
                 data["subSlotSetting"]
             )
         )

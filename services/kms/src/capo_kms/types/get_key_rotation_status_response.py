@@ -27,7 +27,7 @@ class GetKeyRotationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetKeyRotationStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetKeyRotationStatusResponse:
     out: GetKeyRotationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyRotationEnabled") is not None:
         out["key_rotation_enabled"] = data["KeyRotationEnabled"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetKeyRotationStatusResponse:
     if data.get("NextRotationDate") is not None:
         import capo_kms.types.date_type
 
-        out["next_rotation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["next_rotation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["NextRotationDate"]
         )
     if data.get("OnDemandRotationStartDate") is not None:
         import capo_kms.types.date_type
 
         out["on_demand_rotation_start_date"] = (
-            capo_kms.types.date_type.deserialize_aws_json_1_1(
+            capo_kms.types.date_type._deserialize_aws_json_1_1(
                 data["OnDemandRotationStartDate"]
             )
         )

@@ -11,7 +11,7 @@ ExpressPrivateOfferConfigurationEntityIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: ExpressPrivateOfferConfigurationEntityIdFilterValueList,
 ) -> list:
     return list(value)

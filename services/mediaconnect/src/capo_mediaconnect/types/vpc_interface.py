@@ -31,7 +31,7 @@ class VpcInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcInterface:
+def _deserialize_json(data: dict) -> VpcInterface:
     out: VpcInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> VpcInterface:
         import capo_mediaconnect.types.__list_of_string
 
         out["network_interface_ids"] = (
-            capo_mediaconnect.types.__list_of_string.deserialize_json(
+            capo_mediaconnect.types.__list_of_string._deserialize_json(
                 data["networkInterfaceIds"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> VpcInterface:
         import capo_mediaconnect.types.network_interface_type
 
         out["network_interface_type"] = (
-            capo_mediaconnect.types.network_interface_type.deserialize_json(
+            capo_mediaconnect.types.network_interface_type._deserialize_json(
                 data["networkInterfaceType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> VpcInterface:
         import capo_mediaconnect.types.__list_of_string
 
         out["security_group_ids"] = (
-            capo_mediaconnect.types.__list_of_string.deserialize_json(
+            capo_mediaconnect.types.__list_of_string._deserialize_json(
                 data["securityGroupIds"]
             )
         )

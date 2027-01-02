@@ -14,7 +14,7 @@ class DescribeDatasetExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDatasetExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDatasetExportJobRequest) -> dict:
     out: dict = {}
     out["datasetExportJobArn"] = value["dataset_export_job_arn"]
     return out

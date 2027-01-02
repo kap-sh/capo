@@ -35,7 +35,7 @@ class CreateDeliveryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeliveryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeliveryRequest) -> dict:
     out: dict = {}
     out["deliverySourceName"] = value["delivery_source_name"]
     out["deliveryDestinationArn"] = value["delivery_destination_arn"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateDeliveryRequest) -> dict:
         import capo_cloudwatch_logs.types.record_fields
 
         out["recordFields"] = (
-            capo_cloudwatch_logs.types.record_fields.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.record_fields._serialize_aws_json_1_1(
                 value["record_fields"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_aws_json_1_1(value: CreateDeliveryRequest) -> dict:
         import capo_cloudwatch_logs.types.s3_delivery_configuration
 
         out["s3DeliveryConfiguration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_delivery_configuration._serialize_aws_json_1_1(
                 value["s3_delivery_configuration"]
             )
         )
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -60,13 +60,13 @@ class RedshiftDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
     out: dict = {}
     out["RoleARN"] = value["role_arn"]
     out["ClusterJDBCURL"] = value["cluster_jdbcurl"]
     import capo_firehose.types.copy_command
 
-    out["CopyCommand"] = capo_firehose.types.copy_command.serialize_aws_json_1_1(
+    out["CopyCommand"] = capo_firehose.types.copy_command._serialize_aws_json_1_1(
         value["copy_command"]
     )
     if "username" in value:
@@ -77,14 +77,14 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.redshift_retry_options
 
         out["RetryOptions"] = (
-            capo_firehose.types.redshift_retry_options.serialize_aws_json_1_1(
+            capo_firehose.types.redshift_retry_options._serialize_aws_json_1_1(
                 value["retry_options"]
             )
         )
     import capo_firehose.types.s3_destination_configuration
 
     out["S3Configuration"] = (
-        capo_firehose.types.s3_destination_configuration.serialize_aws_json_1_1(
+        capo_firehose.types.s3_destination_configuration._serialize_aws_json_1_1(
             value["s3_configuration"]
         )
     )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.processing_configuration
 
         out["ProcessingConfiguration"] = (
-            capo_firehose.types.processing_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._serialize_aws_json_1_1(
                 value["processing_configuration"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.redshift_s3_backup_mode
 
         out["S3BackupMode"] = (
-            capo_firehose.types.redshift_s3_backup_mode.serialize_aws_json_1_1(
+            capo_firehose.types.redshift_s3_backup_mode._serialize_aws_json_1_1(
                 value["s3_backup_mode"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.s3_destination_configuration
 
         out["S3BackupConfiguration"] = (
-            capo_firehose.types.s3_destination_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_configuration._serialize_aws_json_1_1(
                 value["s3_backup_configuration"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_firehose.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )
@@ -124,14 +124,14 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         import capo_firehose.types.secrets_manager_configuration
 
         out["SecretsManagerConfiguration"] = (
-            capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.secrets_manager_configuration._serialize_aws_json_1_1(
                 value["secrets_manager_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RedshiftDestinationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftDestinationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

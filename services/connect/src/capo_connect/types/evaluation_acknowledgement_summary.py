@@ -22,12 +22,12 @@ class EvaluationAcknowledgementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationAcknowledgementSummary:
+def _deserialize_json(data: dict) -> EvaluationAcknowledgementSummary:
     out: EvaluationAcknowledgementSummary = {}  # type: ignore[typeddict-item]
     if data.get("AcknowledgedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["acknowledged_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["acknowledged_time"] = capo_connect.types.timestamp._deserialize_json(
             data["AcknowledgedTime"]
         )
     if data.get("AcknowledgedBy") is not None:

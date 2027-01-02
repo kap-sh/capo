@@ -25,26 +25,30 @@ class ParseToOCSF(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParseToOCSF) -> dict:
+def _serialize_aws_json_1_1(value: ParseToOCSF) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
     import capo_cloudwatch_logs.types.event_source
 
-    out["eventSource"] = capo_cloudwatch_logs.types.event_source.serialize_aws_json_1_1(
-        value["event_source"]
+    out["eventSource"] = (
+        capo_cloudwatch_logs.types.event_source._serialize_aws_json_1_1(
+            value["event_source"]
+        )
     )
     import capo_cloudwatch_logs.types.ocsf_version
 
-    out["ocsfVersion"] = capo_cloudwatch_logs.types.ocsf_version.serialize_aws_json_1_1(
-        value["ocsf_version"]
+    out["ocsfVersion"] = (
+        capo_cloudwatch_logs.types.ocsf_version._serialize_aws_json_1_1(
+            value["ocsf_version"]
+        )
     )
     if "mapping_version" in value:
         out["mappingVersion"] = value["mapping_version"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParseToOCSF:
+def _deserialize_aws_json_1_1(data: dict) -> ParseToOCSF:
     out: ParseToOCSF = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]
@@ -52,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParseToOCSF:
         import capo_cloudwatch_logs.types.event_source
 
         out["event_source"] = (
-            capo_cloudwatch_logs.types.event_source.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.event_source._deserialize_aws_json_1_1(
                 data["eventSource"]
             )
         )
@@ -66,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParseToOCSF:
         import capo_cloudwatch_logs.types.ocsf_version
 
         out["ocsf_version"] = (
-            capo_cloudwatch_logs.types.ocsf_version.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.ocsf_version._deserialize_aws_json_1_1(
                 data["ocsfVersion"]
             )
         )

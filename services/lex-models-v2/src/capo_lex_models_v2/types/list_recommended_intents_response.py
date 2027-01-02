@@ -32,7 +32,7 @@ class ListRecommendedIntentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendedIntentsResponse:
+def _deserialize_json(data: dict) -> ListRecommendedIntentsResponse:
     out: ListRecommendedIntentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ListRecommendedIntentsResponse:
         import capo_lex_models_v2.types.recommended_intent_summary_list
 
         out["summary_list"] = (
-            capo_lex_models_v2.types.recommended_intent_summary_list.deserialize_json(
+            capo_lex_models_v2.types.recommended_intent_summary_list._deserialize_json(
                 data["summaryList"]
             )
         )

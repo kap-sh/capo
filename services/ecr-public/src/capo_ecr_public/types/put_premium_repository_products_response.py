@@ -22,7 +22,7 @@ class PutPremiumRepositoryProductsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryProductsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryProductsResponse:
     out: PutPremiumRepositoryProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutPremiumRepositoryProductsResponse
         import capo_ecr_public.types.marketplace_product_id_list
 
         out["marketplace_products"] = (
-            capo_ecr_public.types.marketplace_product_id_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.marketplace_product_id_list._deserialize_aws_json_1_1(
                 data["marketplaceProducts"]
             )
         )

@@ -17,12 +17,12 @@ class BatchGetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSessionResponse:
+def _deserialize_json(data: dict) -> BatchGetSessionResponse:
     out: BatchGetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:
         import capo_deadline.types.batch_get_session_items
 
-        out["sessions"] = capo_deadline.types.batch_get_session_items.deserialize_json(
+        out["sessions"] = capo_deadline.types.batch_get_session_items._deserialize_json(
             data["sessions"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchGetSessionResponse:
     if data.get("errors") is not None:
         import capo_deadline.types.batch_get_session_errors
 
-        out["errors"] = capo_deadline.types.batch_get_session_errors.deserialize_json(
+        out["errors"] = capo_deadline.types.batch_get_session_errors._deserialize_json(
             data["errors"]
         )
     else:

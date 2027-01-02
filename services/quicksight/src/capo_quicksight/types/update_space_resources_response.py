@@ -24,7 +24,7 @@ class UpdateSpaceResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSpaceResourcesResponse:
+def _deserialize_json(data: dict) -> UpdateSpaceResourcesResponse:
     out: UpdateSpaceResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> UpdateSpaceResourcesResponse:
         import capo_quicksight.types.failed_space_resource_operations
 
         out["failed_resource_operations"] = (
-            capo_quicksight.types.failed_space_resource_operations.deserialize_json(
+            capo_quicksight.types.failed_space_resource_operations._deserialize_json(
                 data["FailedResourceOperations"]
             )
         )

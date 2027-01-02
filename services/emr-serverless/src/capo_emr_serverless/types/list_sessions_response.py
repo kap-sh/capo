@@ -17,12 +17,12 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsResponse:
+def _deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:
         import capo_emr_serverless.types.sessions
 
-        out["sessions"] = capo_emr_serverless.types.sessions.deserialize_json(
+        out["sessions"] = capo_emr_serverless.types.sessions._deserialize_json(
             data["sessions"]
         )
     else:

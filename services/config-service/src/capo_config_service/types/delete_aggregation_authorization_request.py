@@ -17,7 +17,7 @@ class DeleteAggregationAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAggregationAuthorizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAggregationAuthorizationRequest) -> dict:
     out: dict = {}
     out["AuthorizedAccountId"] = value["authorized_account_id"]
     out["AuthorizedAwsRegion"] = value["authorized_aws_region"]

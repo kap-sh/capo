@@ -22,7 +22,7 @@ class Threat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Threat) -> dict:
+def _serialize_json(value: Threat) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -33,13 +33,13 @@ def serialize_json(value: Threat) -> dict:
     if "file_paths" in value:
         import capo_securityhub.types.file_path_list
 
-        out["FilePaths"] = capo_securityhub.types.file_path_list.serialize_json(
+        out["FilePaths"] = capo_securityhub.types.file_path_list._serialize_json(
             value["file_paths"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Threat:
+def _deserialize_json(data: dict) -> Threat:
     out: Threat = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("FilePaths") is not None:
         import capo_securityhub.types.file_path_list
 
-        out["file_paths"] = capo_securityhub.types.file_path_list.deserialize_json(
+        out["file_paths"] = capo_securityhub.types.file_path_list._deserialize_json(
             data["FilePaths"]
         )
     return out

@@ -43,19 +43,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_lex_runtime_v2.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_lex_runtime_v2.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_lex_runtime_v2.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_lex_runtime_v2.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_lex_runtime_v2.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_lex_runtime_v2.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_lex_runtime_v2.errors.validation_exception.ValidationException.from_json(
+            raise capo_lex_runtime_v2.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_lex_runtime_v2.types.start_conversation_response.StartConversationResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_lex_runtime_v2.types.start_conversation_response_event_stream.deserialize_event_json,
+        capo_lex_runtime_v2.types.start_conversation_response_event_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -84,7 +84,7 @@ async def async_handle_response(
 ) -> capo_lex_runtime_v2.types.start_conversation_response.StartConversationResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_lex_runtime_v2.types.start_conversation_response_event_stream.deserialize_event_json,
+        capo_lex_runtime_v2.types.start_conversation_response_event_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -152,14 +152,14 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "conversation_mode" in input_:
         headers["x-amz-lex-conversation-mode"] = (
-            capo_lex_runtime_v2.types.conversation_mode.serialize_json(
+            capo_lex_runtime_v2.types.conversation_mode._serialize_json(
                 input_["conversation_mode"]
             )
         )
 
     body = capo_lex_runtime_v2._iter.map_sync_iterator(
         input_["request_event_stream"],
-        capo_lex_runtime_v2.types.start_conversation_request_event_stream.serialize_event_json,
+        capo_lex_runtime_v2.types.start_conversation_request_event_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -215,14 +215,14 @@ def async_build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "conversation_mode" in input_:
         headers["x-amz-lex-conversation-mode"] = (
-            capo_lex_runtime_v2.types.conversation_mode.serialize_json(
+            capo_lex_runtime_v2.types.conversation_mode._serialize_json(
                 input_["conversation_mode"]
             )
         )
 
     body = capo_lex_runtime_v2._iter.map_async_iterator(
         input_["request_event_stream"],
-        capo_lex_runtime_v2.types.start_conversation_request_event_stream.serialize_event_json,
+        capo_lex_runtime_v2.types.start_conversation_request_event_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

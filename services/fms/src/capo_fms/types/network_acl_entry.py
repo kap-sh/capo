@@ -37,13 +37,13 @@ class NetworkAclEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkAclEntry) -> dict:
+def _serialize_aws_json_1_1(value: NetworkAclEntry) -> dict:
     out: dict = {}
     if "icmp_type_code" in value:
         import capo_fms.types.network_acl_icmp_type_code
 
         out["IcmpTypeCode"] = (
-            capo_fms.types.network_acl_icmp_type_code.serialize_aws_json_1_1(
+            capo_fms.types.network_acl_icmp_type_code._serialize_aws_json_1_1(
                 value["icmp_type_code"]
             )
         )
@@ -51,8 +51,10 @@ def serialize_aws_json_1_1(value: NetworkAclEntry) -> dict:
     if "port_range" in value:
         import capo_fms.types.network_acl_port_range
 
-        out["PortRange"] = capo_fms.types.network_acl_port_range.serialize_aws_json_1_1(
-            value["port_range"]
+        out["PortRange"] = (
+            capo_fms.types.network_acl_port_range._serialize_aws_json_1_1(
+                value["port_range"]
+            )
         )
     if "cidr_block" in value:
         out["CidrBlock"] = value["cidr_block"]
@@ -60,20 +62,20 @@ def serialize_aws_json_1_1(value: NetworkAclEntry) -> dict:
         out["Ipv6CidrBlock"] = value["ipv6_cidr_block"]
     import capo_fms.types.network_acl_rule_action
 
-    out["RuleAction"] = capo_fms.types.network_acl_rule_action.serialize_aws_json_1_1(
+    out["RuleAction"] = capo_fms.types.network_acl_rule_action._serialize_aws_json_1_1(
         value["rule_action"]
     )
     out["Egress"] = value["egress"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkAclEntry:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkAclEntry:
     out: NetworkAclEntry = {}  # type: ignore[typeddict-item]
     if data.get("IcmpTypeCode") is not None:
         import capo_fms.types.network_acl_icmp_type_code
 
         out["icmp_type_code"] = (
-            capo_fms.types.network_acl_icmp_type_code.deserialize_aws_json_1_1(
+            capo_fms.types.network_acl_icmp_type_code._deserialize_aws_json_1_1(
                 data["IcmpTypeCode"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAclEntry:
         import capo_fms.types.network_acl_port_range
 
         out["port_range"] = (
-            capo_fms.types.network_acl_port_range.deserialize_aws_json_1_1(
+            capo_fms.types.network_acl_port_range._deserialize_aws_json_1_1(
                 data["PortRange"]
             )
         )
@@ -97,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAclEntry:
         import capo_fms.types.network_acl_rule_action
 
         out["rule_action"] = (
-            capo_fms.types.network_acl_rule_action.deserialize_aws_json_1_1(
+            capo_fms.types.network_acl_rule_action._deserialize_aws_json_1_1(
                 data["RuleAction"]
             )
         )
@@ -115,19 +117,19 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAclEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkAclEntry) -> dict:
+def _serialize_cbor(value: NetworkAclEntry) -> dict:
     out: dict = {}
     if "icmp_type_code" in value:
         import capo_fms.types.network_acl_icmp_type_code
 
-        out["IcmpTypeCode"] = capo_fms.types.network_acl_icmp_type_code.serialize_cbor(
+        out["IcmpTypeCode"] = capo_fms.types.network_acl_icmp_type_code._serialize_cbor(
             value["icmp_type_code"]
         )
     out["Protocol"] = value["protocol"]
     if "port_range" in value:
         import capo_fms.types.network_acl_port_range
 
-        out["PortRange"] = capo_fms.types.network_acl_port_range.serialize_cbor(
+        out["PortRange"] = capo_fms.types.network_acl_port_range._serialize_cbor(
             value["port_range"]
         )
     if "cidr_block" in value:
@@ -136,20 +138,20 @@ def serialize_cbor(value: NetworkAclEntry) -> dict:
         out["Ipv6CidrBlock"] = value["ipv6_cidr_block"]
     import capo_fms.types.network_acl_rule_action
 
-    out["RuleAction"] = capo_fms.types.network_acl_rule_action.serialize_cbor(
+    out["RuleAction"] = capo_fms.types.network_acl_rule_action._serialize_cbor(
         value["rule_action"]
     )
     out["Egress"] = value["egress"]
     return out
 
 
-def deserialize_cbor(data: dict) -> NetworkAclEntry:
+def _deserialize_cbor(data: dict) -> NetworkAclEntry:
     out: NetworkAclEntry = {}  # type: ignore[typeddict-item]
     if data.get("IcmpTypeCode") is not None:
         import capo_fms.types.network_acl_icmp_type_code
 
         out["icmp_type_code"] = (
-            capo_fms.types.network_acl_icmp_type_code.deserialize_cbor(
+            capo_fms.types.network_acl_icmp_type_code._deserialize_cbor(
                 data["IcmpTypeCode"]
             )
         )
@@ -160,7 +162,7 @@ def deserialize_cbor(data: dict) -> NetworkAclEntry:
     if data.get("PortRange") is not None:
         import capo_fms.types.network_acl_port_range
 
-        out["port_range"] = capo_fms.types.network_acl_port_range.deserialize_cbor(
+        out["port_range"] = capo_fms.types.network_acl_port_range._deserialize_cbor(
             data["PortRange"]
         )
     if data.get("CidrBlock") is not None:
@@ -170,7 +172,7 @@ def deserialize_cbor(data: dict) -> NetworkAclEntry:
     if data.get("RuleAction") is not None:
         import capo_fms.types.network_acl_rule_action
 
-        out["rule_action"] = capo_fms.types.network_acl_rule_action.deserialize_cbor(
+        out["rule_action"] = capo_fms.types.network_acl_rule_action._deserialize_cbor(
             data["RuleAction"]
         )
     else:

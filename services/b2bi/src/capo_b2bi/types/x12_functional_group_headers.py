@@ -26,7 +26,7 @@ class X12FunctionalGroupHeaders(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12FunctionalGroupHeaders) -> dict:
+def _serialize_aws_json_1_0(value: X12FunctionalGroupHeaders) -> dict:
     out: dict = {}
     if "application_sender_code" in value:
         out["applicationSenderCode"] = value["application_sender_code"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: X12FunctionalGroupHeaders) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12FunctionalGroupHeaders:
+def _deserialize_aws_json_1_0(data: dict) -> X12FunctionalGroupHeaders:
     out: X12FunctionalGroupHeaders = {}  # type: ignore[typeddict-item]
     if data.get("applicationSenderCode") is not None:
         out["application_sender_code"] = data["applicationSenderCode"]

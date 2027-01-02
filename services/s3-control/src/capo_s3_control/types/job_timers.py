@@ -18,7 +18,7 @@ class JobTimers(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobTimers:
+def _deserialize_xml(el: Element) -> JobTimers:
     out: JobTimers = {}  # type: ignore[typeddict-item]
     child_elapsed_time_in_active_seconds = el.find("ElapsedTimeInActiveSeconds")
     if child_elapsed_time_in_active_seconds is not None:

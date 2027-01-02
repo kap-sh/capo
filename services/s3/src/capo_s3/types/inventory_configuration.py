@@ -37,42 +37,42 @@ class InventoryConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InventoryConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: InventoryConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.inventory_destination
 
-    capo_s3.types.inventory_destination.serialize_xml(
+    capo_s3.types.inventory_destination._serialize_xml(
         value["destination"], el, "Destination"
     )
     SubElement(el, "IsEnabled").text = "true" if value["is_enabled"] else "false"
     if "filter" in value:
         import capo_s3.types.inventory_filter
 
-        capo_s3.types.inventory_filter.serialize_xml(value["filter"], el, "Filter")
+        capo_s3.types.inventory_filter._serialize_xml(value["filter"], el, "Filter")
     SubElement(el, "Id").text = str(value["id"])
     import capo_s3.types.inventory_included_object_versions
 
-    capo_s3.types.inventory_included_object_versions.serialize_xml(
+    capo_s3.types.inventory_included_object_versions._serialize_xml(
         value["included_object_versions"], el, "IncludedObjectVersions"
     )
     if "optional_fields" in value:
         import capo_s3.types.inventory_optional_fields
 
-        capo_s3.types.inventory_optional_fields.serialize_xml(
+        capo_s3.types.inventory_optional_fields._serialize_xml(
             value["optional_fields"], el, "OptionalFields"
         )
     import capo_s3.types.inventory_schedule
 
-    capo_s3.types.inventory_schedule.serialize_xml(value["schedule"], el, "Schedule")
+    capo_s3.types.inventory_schedule._serialize_xml(value["schedule"], el, "Schedule")
 
 
-def deserialize_xml(el: Element) -> InventoryConfiguration:
+def _deserialize_xml(el: Element) -> InventoryConfiguration:
     out: InventoryConfiguration = {}  # type: ignore[typeddict-item]
     child_destination = el.find("Destination")
     if child_destination is not None:
         import capo_s3.types.inventory_destination
 
-        out["destination"] = capo_s3.types.inventory_destination.deserialize_xml(
+        out["destination"] = capo_s3.types.inventory_destination._deserialize_xml(
             child_destination
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_xml(el: Element) -> InventoryConfiguration:
     if child_filter is not None:
         import capo_s3.types.inventory_filter
 
-        out["filter"] = capo_s3.types.inventory_filter.deserialize_xml(child_filter)
+        out["filter"] = capo_s3.types.inventory_filter._deserialize_xml(child_filter)
     child_id = el.find("Id")
     if child_id is not None:
         out["id"] = str(child_id.text or "")
@@ -97,7 +97,7 @@ def deserialize_xml(el: Element) -> InventoryConfiguration:
         import capo_s3.types.inventory_included_object_versions
 
         out["included_object_versions"] = (
-            capo_s3.types.inventory_included_object_versions.deserialize_xml(
+            capo_s3.types.inventory_included_object_versions._deserialize_xml(
                 child_included_object_versions
             )
         )
@@ -113,7 +113,7 @@ def deserialize_xml(el: Element) -> InventoryConfiguration:
         import capo_s3.types.inventory_optional_fields
 
         out["optional_fields"] = (
-            capo_s3.types.inventory_optional_fields.deserialize_xml(
+            capo_s3.types.inventory_optional_fields._deserialize_xml(
                 child_optional_fields
             )
         )
@@ -121,7 +121,7 @@ def deserialize_xml(el: Element) -> InventoryConfiguration:
     if child_schedule is not None:
         import capo_s3.types.inventory_schedule
 
-        out["schedule"] = capo_s3.types.inventory_schedule.deserialize_xml(
+        out["schedule"] = capo_s3.types.inventory_schedule._deserialize_xml(
             child_schedule
         )
     else:
@@ -129,12 +129,12 @@ def deserialize_xml(el: Element) -> InventoryConfiguration:
     return out
 
 
-def redact_sensitive(value: InventoryConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InventoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination" in value:
         import capo_s3.types.inventory_destination
 
-        out["destination"] = capo_s3.types.inventory_destination.redact_sensitive(
+        out["destination"] = capo_s3.types.inventory_destination._redact_sensitive(
             value["destination"]
         )
     return out

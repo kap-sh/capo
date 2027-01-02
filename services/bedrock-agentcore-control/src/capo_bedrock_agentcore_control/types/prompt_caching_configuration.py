@@ -14,25 +14,25 @@ class PromptCachingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptCachingConfiguration) -> dict:
+def _serialize_json(value: PromptCachingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.prompt_caching_mode
 
     out["mode"] = (
-        capo_bedrock_agentcore_control.types.prompt_caching_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.prompt_caching_mode._serialize_json(
             value["mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PromptCachingConfiguration:
+def _deserialize_json(data: dict) -> PromptCachingConfiguration:
     out: PromptCachingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_bedrock_agentcore_control.types.prompt_caching_mode
 
         out["mode"] = (
-            capo_bedrock_agentcore_control.types.prompt_caching_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.prompt_caching_mode._deserialize_json(
                 data["mode"]
             )
         )

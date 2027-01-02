@@ -16,12 +16,12 @@ class GetAlertOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAlertOutput:
+def _deserialize_cbor(data: dict) -> GetAlertOutput:
     out: GetAlertOutput = {}  # type: ignore[typeddict-item]
     if data.get("alert") is not None:
         import capo_cloudwatchomni.types.alert
 
-        out["alert"] = capo_cloudwatchomni.types.alert.deserialize_cbor(data["alert"])
+        out["alert"] = capo_cloudwatchomni.types.alert._deserialize_cbor(data["alert"])
     else:
         raise DeserializationError("GetAlertOutput.alert required")
     return out

@@ -70,7 +70,7 @@ class HookResultSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HookResultSummary:
+def _deserialize_query(el: Element) -> HookResultSummary:
     out: HookResultSummary = {}  # type: ignore[typeddict-item]
     child_hook_result_id = el.find("HookResultId")
     if child_hook_result_id is not None:
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
         import capo_cloudformation.types.hook_invocation_point
 
         out["invocation_point"] = (
-            capo_cloudformation.types.hook_invocation_point.deserialize_query(
+            capo_cloudformation.types.hook_invocation_point._deserialize_query(
                 child_invocation_point
             )
         )
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
         import capo_cloudformation.types.hook_failure_mode
 
         out["failure_mode"] = (
-            capo_cloudformation.types.hook_failure_mode.deserialize_query(
+            capo_cloudformation.types.hook_failure_mode._deserialize_query(
                 child_failure_mode
             )
         )
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
     if child_status is not None:
         import capo_cloudformation.types.hook_status
 
-        out["status"] = capo_cloudformation.types.hook_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.hook_status._deserialize_query(
             child_status
         )
     child_hook_status_reason = el.find("HookStatusReason")
@@ -118,7 +118,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
     if child_invoked_at is not None:
         import capo_cloudformation.types.timestamp
 
-        out["invoked_at"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["invoked_at"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_invoked_at
         )
     child_target_type = el.find("TargetType")
@@ -126,7 +126,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
         import capo_cloudformation.types.list_hook_results_target_type
 
         out["target_type"] = (
-            capo_cloudformation.types.list_hook_results_target_type.deserialize_query(
+            capo_cloudformation.types.list_hook_results_target_type._deserialize_query(
                 child_target_type
             )
         )
@@ -144,7 +144,7 @@ def deserialize_query(el: Element) -> HookResultSummary:
         import capo_cloudformation.types.hook_category
 
         out["hook_category"] = (
-            capo_cloudformation.types.hook_category.deserialize_query(
+            capo_cloudformation.types.hook_category._deserialize_query(
                 child_hook_category
             )
         )

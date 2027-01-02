@@ -39,7 +39,7 @@ class DomainName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainName:
+def _deserialize_json(data: dict) -> DomainName:
     out: DomainName = {}  # type: ignore[typeddict-item]
     if data.get("apiMappingSelectionExpression") is not None:
         out["api_mapping_selection_expression"] = data["apiMappingSelectionExpression"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_apigatewayv2.types.domain_name_configurations
 
         out["domain_name_configurations"] = (
-            capo_apigatewayv2.types.domain_name_configurations.deserialize_json(
+            capo_apigatewayv2.types.domain_name_configurations._deserialize_json(
                 data["domainNameConfigurations"]
             )
         )
@@ -59,18 +59,18 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_apigatewayv2.types.mutual_tls_authentication
 
         out["mutual_tls_authentication"] = (
-            capo_apigatewayv2.types.mutual_tls_authentication.deserialize_json(
+            capo_apigatewayv2.types.mutual_tls_authentication._deserialize_json(
                 data["mutualTlsAuthentication"]
             )
         )
     if data.get("routingMode") is not None:
         import capo_apigatewayv2.types.routing_mode
 
-        out["routing_mode"] = capo_apigatewayv2.types.routing_mode.deserialize_json(
+        out["routing_mode"] = capo_apigatewayv2.types.routing_mode._deserialize_json(
             data["routingMode"]
         )
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     return out

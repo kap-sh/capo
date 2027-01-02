@@ -16,7 +16,7 @@ class StartNotebookExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartNotebookExecutionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartNotebookExecutionOutput:
     out: StartNotebookExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookExecutionId") is not None:
         out["notebook_execution_id"] = data["NotebookExecutionId"]

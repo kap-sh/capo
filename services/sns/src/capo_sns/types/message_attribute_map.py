@@ -13,25 +13,25 @@ MessageAttributeMap: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     input_to_serialize: MessageAttributeMap, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sns.types.message_attribute_value
 
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
         pairs.append((f"{prefix}.entry.{n}.Name", str(key)))
-        capo_sns.types.message_attribute_value.serialize_query(
+        capo_sns.types.message_attribute_value._serialize_query(
             value, pairs, f"{prefix}.entry.{n}.Value"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     input_to_serialize: MessageAttributeMap, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sns.types.message_attribute_value
 
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
         pairs.append((f"{prefix}.{n}.Name", str(key)))
-        capo_sns.types.message_attribute_value.serialize_query(
+        capo_sns.types.message_attribute_value._serialize_query(
             value, pairs, f"{prefix}.{n}.Value"
         )

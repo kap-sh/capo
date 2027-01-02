@@ -55,7 +55,7 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["target_resource_created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["targetResourceCreatedAt"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeploymentSummary:
         import capo_proton.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["completedAt"]
             )
         )

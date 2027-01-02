@@ -11,7 +11,7 @@ DimensionKeyDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DimensionKeyDescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> DimensionKeyDescriptionList:
     import capo_pi.types.dimension_key_description
 
     out: DimensionKeyDescriptionList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> DimensionKeyDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_pi.types.dimension_key_description.deserialize_aws_json_1_1(item)
+            capo_pi.types.dimension_key_description._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DimensionKeyDescriptionList:
+def _deserialize_cbor(data: list) -> DimensionKeyDescriptionList:
     import capo_pi.types.dimension_key_description
 
     out: DimensionKeyDescriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.dimension_key_description.deserialize_cbor(item))
+        out.append(capo_pi.types.dimension_key_description._deserialize_cbor(item))
     return out

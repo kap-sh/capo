@@ -23,7 +23,7 @@ class AwsAppSyncGraphQlApiLogConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAppSyncGraphQlApiLogConfigDetails) -> dict:
+def _serialize_json(value: AwsAppSyncGraphQlApiLogConfigDetails) -> dict:
     out: dict = {}
     if "cloud_watch_logs_role_arn" in value:
         out["CloudWatchLogsRoleArn"] = value["cloud_watch_logs_role_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiLogConfigDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiLogConfigDetails:
+def _deserialize_json(data: dict) -> AwsAppSyncGraphQlApiLogConfigDetails:
     out: AwsAppSyncGraphQlApiLogConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsRoleArn") is not None:
         out["cloud_watch_logs_role_arn"] = data["CloudWatchLogsRoleArn"]

@@ -30,44 +30,48 @@ class AnalysisRuleList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleList) -> dict:
+def _serialize_json(value: AnalysisRuleList) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_rule_column_list
 
-    out["joinColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["join_columns"]
+    out["joinColumns"] = (
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
+            value["join_columns"]
+        )
     )
     if "allowed_join_operators" in value:
         import capo_cleanrooms.types.join_operators_list
 
         out["allowedJoinOperators"] = (
-            capo_cleanrooms.types.join_operators_list.serialize_json(
+            capo_cleanrooms.types.join_operators_list._serialize_json(
                 value["allowed_join_operators"]
             )
         )
     import capo_cleanrooms.types.analysis_rule_column_list
 
-    out["listColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["list_columns"]
+    out["listColumns"] = (
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
+            value["list_columns"]
+        )
     )
     if "additional_analyses" in value:
         import capo_cleanrooms.types.additional_analyses
 
         out["additionalAnalyses"] = (
-            capo_cleanrooms.types.additional_analyses.serialize_json(
+            capo_cleanrooms.types.additional_analyses._serialize_json(
                 value["additional_analyses"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisRuleList:
+def _deserialize_json(data: dict) -> AnalysisRuleList:
     out: AnalysisRuleList = {}  # type: ignore[typeddict-item]
     if data.get("joinColumns") is not None:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["join_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["joinColumns"]
             )
         )
@@ -77,7 +81,7 @@ def deserialize_json(data: dict) -> AnalysisRuleList:
         import capo_cleanrooms.types.join_operators_list
 
         out["allowed_join_operators"] = (
-            capo_cleanrooms.types.join_operators_list.deserialize_json(
+            capo_cleanrooms.types.join_operators_list._deserialize_json(
                 data["allowedJoinOperators"]
             )
         )
@@ -85,7 +89,7 @@ def deserialize_json(data: dict) -> AnalysisRuleList:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["list_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["listColumns"]
             )
         )
@@ -95,7 +99,7 @@ def deserialize_json(data: dict) -> AnalysisRuleList:
         import capo_cleanrooms.types.additional_analyses
 
         out["additional_analyses"] = (
-            capo_cleanrooms.types.additional_analyses.deserialize_json(
+            capo_cleanrooms.types.additional_analyses._deserialize_json(
                 data["additionalAnalyses"]
             )
         )

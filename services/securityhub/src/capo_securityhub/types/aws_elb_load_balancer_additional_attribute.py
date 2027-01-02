@@ -16,7 +16,7 @@ class AwsElbLoadBalancerAdditionalAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerAdditionalAttribute) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerAdditionalAttribute) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsElbLoadBalancerAdditionalAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerAdditionalAttribute:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerAdditionalAttribute:
     out: AwsElbLoadBalancerAdditionalAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

@@ -22,29 +22,31 @@ class ContactAttributeStringExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeStringExpression) -> dict:
+def _serialize_json(value: ContactAttributeStringExpression) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_sesv2.types.contact_attribute_string_operator
 
-    out["Operator"] = capo_sesv2.types.contact_attribute_string_operator.serialize_json(
-        value["operator"]
+    out["Operator"] = (
+        capo_sesv2.types.contact_attribute_string_operator._serialize_json(
+            value["operator"]
+        )
     )
     import capo_sesv2.types.contact_attribute_string_values
 
-    out["Values"] = capo_sesv2.types.contact_attribute_string_values.serialize_json(
+    out["Values"] = capo_sesv2.types.contact_attribute_string_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def redact_sensitive(value: ContactAttributeStringExpression) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAttributeStringExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_sesv2.types.contact_attribute_string_values
 
         out["values"] = (
-            capo_sesv2.types.contact_attribute_string_values.redact_sensitive(
+            capo_sesv2.types.contact_attribute_string_values._redact_sensitive(
                 value["values"]
             )
         )

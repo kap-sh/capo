@@ -27,7 +27,7 @@ class UpdateCapabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCapabilityRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityId"] = value["capability_id"]
     if "name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdateCapabilityRequest) -> dict:
         import capo_b2bi.types.capability_configuration
 
         out["configuration"] = (
-            capo_b2bi.types.capability_configuration.serialize_aws_json_1_0(
+            capo_b2bi.types.capability_configuration._serialize_aws_json_1_0(
                 value["configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdateCapabilityRequest) -> dict:
         import capo_b2bi.types.instructions_documents
 
         out["instructionsDocuments"] = (
-            capo_b2bi.types.instructions_documents.serialize_aws_json_1_0(
+            capo_b2bi.types.instructions_documents._serialize_aws_json_1_0(
                 value["instructions_documents"]
             )
         )

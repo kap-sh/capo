@@ -6,9 +6,9 @@ OtaMechanism: TypeAlias = Literal["PUSH",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaMechanism) -> str:
+def _serialize_json(value: OtaMechanism) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OtaMechanism:
+def _deserialize_json(data: str) -> OtaMechanism:
     return cast(OtaMechanism, data)

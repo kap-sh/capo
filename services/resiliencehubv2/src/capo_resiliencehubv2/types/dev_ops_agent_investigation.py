@@ -30,13 +30,13 @@ class DevOpsAgentInvestigation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DevOpsAgentInvestigation:
+def _deserialize_json(data: dict) -> DevOpsAgentInvestigation:
     out: DevOpsAgentInvestigation = {}  # type: ignore[typeddict-item]
     if data.get("verdict") is not None:
         import capo_resiliencehubv2.types.dev_ops_agent_verdict
 
         out["verdict"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_verdict.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_verdict._deserialize_json(
                 data["verdict"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DevOpsAgentInvestigation:
         import capo_resiliencehubv2.types.dev_ops_agent_confidence
 
         out["confidence"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_confidence.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_confidence._deserialize_json(
                 data["confidence"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DevOpsAgentInvestigation:
         import capo_resiliencehubv2.types.dev_ops_agent_investigation_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_investigation_status.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_investigation_status._deserialize_json(
                 data["status"]
             )
         )

@@ -16,6 +16,6 @@ class GetUserEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserEndpointsRequest) -> dict:
+def _serialize_json(value: GetUserEndpointsRequest) -> dict:
     out: dict = {}
     return out

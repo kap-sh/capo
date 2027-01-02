@@ -85,7 +85,7 @@ class ExperimentRunSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExperimentRunSummary:
+def _deserialize_cbor(data: dict) -> ExperimentRunSummary:
     out: ExperimentRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("runId") is not None:
         out["run_id"] = data["runId"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types.experiment_run_source
 
         out["source"] = (
-            capo_cloudwatchomni.types.experiment_run_source.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_run_source._deserialize_cbor(
                 data["source"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types.experiment_run_status
 
         out["status"] = (
-            capo_cloudwatchomni.types.experiment_run_status.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_run_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -123,15 +123,17 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types.experiment_run_status_reason
 
         out["status_reason"] = (
-            capo_cloudwatchomni.types.experiment_run_status_reason.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_run_status_reason._deserialize_cbor(
                 data["statusReason"]
             )
         )
     if data.get("producerKind") is not None:
         import capo_cloudwatchomni.types.producer_kind
 
-        out["producer_kind"] = capo_cloudwatchomni.types.producer_kind.deserialize_cbor(
-            data["producerKind"]
+        out["producer_kind"] = (
+            capo_cloudwatchomni.types.producer_kind._deserialize_cbor(
+                data["producerKind"]
+            )
         )
     if data.get("targetVersion") is not None:
         out["target_version"] = data["targetVersion"]
@@ -139,7 +141,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types.dataset_source_type
 
         out["dataset_source"] = (
-            capo_cloudwatchomni.types.dataset_source_type.deserialize_cbor(
+            capo_cloudwatchomni.types.dataset_source_type._deserialize_cbor(
                 data["datasetSource"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
     if data.get("metadata") is not None:
         import capo_cloudwatchomni.types.run_metadata_map
 
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.deserialize_cbor(
+        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map._deserialize_cbor(
             data["metadata"]
         )
     if data.get("description") is not None:
@@ -164,20 +166,22 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
     if data.get("traceStats") is not None:
         import capo_cloudwatchomni.types.run_trace_stats
 
-        out["trace_stats"] = capo_cloudwatchomni.types.run_trace_stats.deserialize_cbor(
-            data["traceStats"]
+        out["trace_stats"] = (
+            capo_cloudwatchomni.types.run_trace_stats._deserialize_cbor(
+                data["traceStats"]
+            )
         )
     if data.get("verdict") is not None:
         import capo_cloudwatchomni.types.verdict
 
-        out["verdict"] = capo_cloudwatchomni.types.verdict.deserialize_cbor(
+        out["verdict"] = capo_cloudwatchomni.types.verdict._deserialize_cbor(
             data["verdict"]
         )
     if data.get("verdictReasonCode") is not None:
         import capo_cloudwatchomni.types.verdict_reason_code
 
         out["verdict_reason_code"] = (
-            capo_cloudwatchomni.types.verdict_reason_code.deserialize_cbor(
+            capo_cloudwatchomni.types.verdict_reason_code._deserialize_cbor(
                 data["verdictReasonCode"]
             )
         )
@@ -190,7 +194,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
     if data.get("role") is not None:
         import capo_cloudwatchomni.types.run_role
 
-        out["role"] = capo_cloudwatchomni.types.run_role.deserialize_cbor(data["role"])
+        out["role"] = capo_cloudwatchomni.types.run_role._deserialize_cbor(data["role"])
     else:
         import typing
 
@@ -205,7 +209,7 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -217,19 +221,19 @@ def deserialize_cbor(data: dict) -> ExperimentRunSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["completedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExperimentRunSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ExperimentRunSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_cloudwatchomni.types.run_metadata_map
 
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.redact_sensitive(
+        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map._redact_sensitive(
             value["metadata"]
         )
     if "description" in value:

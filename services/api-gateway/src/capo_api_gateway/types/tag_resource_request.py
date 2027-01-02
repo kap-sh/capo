@@ -17,11 +17,11 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     import capo_api_gateway.types.map_of_string_to_string
 
-    out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+    out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
         value["tags"]
     )
     return out

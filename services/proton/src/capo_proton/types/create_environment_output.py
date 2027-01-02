@@ -16,12 +16,12 @@ class CreateEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentOutput:
     out: CreateEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         import capo_proton.types.environment
 
-        out["environment"] = capo_proton.types.environment.deserialize_aws_json_1_0(
+        out["environment"] = capo_proton.types.environment._deserialize_aws_json_1_0(
             data["environment"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentOutput:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_proton.types.environment
 
-        out["environment"] = capo_proton.types.environment.redact_sensitive(
+        out["environment"] = capo_proton.types.environment._redact_sensitive(
             value["environment"]
         )
     return out

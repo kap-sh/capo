@@ -52,7 +52,7 @@ class DescribeAssetModelCompositeModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
+def _deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
     out: DescribeAssetModelCompositeModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
         import capo_iotsitewise.types.asset_model_composite_model_path
 
         out["asset_model_composite_model_path"] = (
-            capo_iotsitewise.types.asset_model_composite_model_path.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_path._deserialize_json(
                 data["assetModelCompositeModelPath"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
         import capo_iotsitewise.types.asset_model_properties
 
         out["asset_model_composite_model_properties"] = (
-            capo_iotsitewise.types.asset_model_properties.deserialize_json(
+            capo_iotsitewise.types.asset_model_properties._deserialize_json(
                 data["assetModelCompositeModelProperties"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
         import capo_iotsitewise.types.composition_details
 
         out["composition_details"] = (
-            capo_iotsitewise.types.composition_details.deserialize_json(
+            capo_iotsitewise.types.composition_details._deserialize_json(
                 data["compositionDetails"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
         import capo_iotsitewise.types.asset_model_composite_model_summaries
 
         out["asset_model_composite_model_summaries"] = (
-            capo_iotsitewise.types.asset_model_composite_model_summaries.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_summaries._deserialize_json(
                 data["assetModelCompositeModelSummaries"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelCompositeModelResponse:
         import capo_iotsitewise.types.action_definitions
 
         out["action_definitions"] = (
-            capo_iotsitewise.types.action_definitions.deserialize_json(
+            capo_iotsitewise.types.action_definitions._deserialize_json(
                 data["actionDefinitions"]
             )
         )

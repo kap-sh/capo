@@ -23,12 +23,12 @@ class DescribeObjectsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeObjectsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeObjectsInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     import capo_data_pipeline.types.id_list
 
-    out["objectIds"] = capo_data_pipeline.types.id_list.serialize_aws_json_1_1(
+    out["objectIds"] = capo_data_pipeline.types.id_list._serialize_aws_json_1_1(
         value["object_ids"]
     )
     if "evaluate_expressions" in value:

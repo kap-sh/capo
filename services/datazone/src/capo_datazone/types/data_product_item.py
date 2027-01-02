@@ -25,11 +25,11 @@ class DataProductItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductItem) -> dict:
+def _serialize_json(value: DataProductItem) -> dict:
     out: dict = {}
     import capo_datazone.types.data_product_item_type
 
-    out["itemType"] = capo_datazone.types.data_product_item_type.serialize_json(
+    out["itemType"] = capo_datazone.types.data_product_item_type._serialize_json(
         value["item_type"]
     )
     out["identifier"] = value["identifier"]
@@ -38,18 +38,18 @@ def serialize_json(value: DataProductItem) -> dict:
     if "glossary_terms" in value:
         import capo_datazone.types.item_glossary_terms
 
-        out["glossaryTerms"] = capo_datazone.types.item_glossary_terms.serialize_json(
+        out["glossaryTerms"] = capo_datazone.types.item_glossary_terms._serialize_json(
             value["glossary_terms"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataProductItem:
+def _deserialize_json(data: dict) -> DataProductItem:
     out: DataProductItem = {}  # type: ignore[typeddict-item]
     if data.get("itemType") is not None:
         import capo_datazone.types.data_product_item_type
 
-        out["item_type"] = capo_datazone.types.data_product_item_type.deserialize_json(
+        out["item_type"] = capo_datazone.types.data_product_item_type._deserialize_json(
             data["itemType"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DataProductItem:
         import capo_datazone.types.item_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.item_glossary_terms.deserialize_json(
+            capo_datazone.types.item_glossary_terms._deserialize_json(
                 data["glossaryTerms"]
             )
         )

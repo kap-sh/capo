@@ -17,18 +17,18 @@ class Threshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Threshold) -> dict:
+def _serialize_json(value: Threshold) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_customer_profiles.types.operator
 
-    out["Operator"] = capo_customer_profiles.types.operator.serialize_json(
+    out["Operator"] = capo_customer_profiles.types.operator._serialize_json(
         value["operator"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Threshold:
+def _deserialize_json(data: dict) -> Threshold:
     out: Threshold = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Threshold:
     if data.get("Operator") is not None:
         import capo_customer_profiles.types.operator
 
-        out["operator"] = capo_customer_profiles.types.operator.deserialize_json(
+        out["operator"] = capo_customer_profiles.types.operator._deserialize_json(
             data["Operator"]
         )
     else:

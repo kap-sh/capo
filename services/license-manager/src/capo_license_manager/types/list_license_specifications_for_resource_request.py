@@ -19,7 +19,7 @@ class ListLicenseSpecificationsForResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseSpecificationsForResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLicenseSpecificationsForResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "max_results" in value:

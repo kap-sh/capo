@@ -22,42 +22,42 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfig) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
     if "subnets" in value:
         import capo_codebuild.types.subnets
 
-        out["subnets"] = capo_codebuild.types.subnets.serialize_aws_json_1_1(
+        out["subnets"] = capo_codebuild.types.subnets._serialize_aws_json_1_1(
             value["subnets"]
         )
     if "security_group_ids" in value:
         import capo_codebuild.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_codebuild.types.security_group_ids.serialize_aws_json_1_1(
+            capo_codebuild.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
     if data.get("subnets") is not None:
         import capo_codebuild.types.subnets
 
-        out["subnets"] = capo_codebuild.types.subnets.deserialize_aws_json_1_1(
+        out["subnets"] = capo_codebuild.types.subnets._deserialize_aws_json_1_1(
             data["subnets"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_codebuild.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_codebuild.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_codebuild.types.security_group_ids._deserialize_aws_json_1_1(
                 data["securityGroupIds"]
             )
         )
@@ -65,38 +65,38 @@ def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcConfig) -> dict:
+def _serialize_cbor(value: VpcConfig) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
     if "subnets" in value:
         import capo_codebuild.types.subnets
 
-        out["subnets"] = capo_codebuild.types.subnets.serialize_cbor(value["subnets"])
+        out["subnets"] = capo_codebuild.types.subnets._serialize_cbor(value["subnets"])
     if "security_group_ids" in value:
         import capo_codebuild.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_codebuild.types.security_group_ids.serialize_cbor(
+            capo_codebuild.types.security_group_ids._serialize_cbor(
                 value["security_group_ids"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> VpcConfig:
+def _deserialize_cbor(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
     if data.get("subnets") is not None:
         import capo_codebuild.types.subnets
 
-        out["subnets"] = capo_codebuild.types.subnets.deserialize_cbor(data["subnets"])
+        out["subnets"] = capo_codebuild.types.subnets._deserialize_cbor(data["subnets"])
     if data.get("securityGroupIds") is not None:
         import capo_codebuild.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_codebuild.types.security_group_ids.deserialize_cbor(
+            capo_codebuild.types.security_group_ids._deserialize_cbor(
                 data["securityGroupIds"]
             )
         )

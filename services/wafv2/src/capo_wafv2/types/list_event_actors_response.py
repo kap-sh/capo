@@ -17,13 +17,13 @@ class ListEventActorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEventActorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEventActorsResponse:
     out: ListEventActorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventActors") is not None:
         import capo_wafv2.types.event_actor_summary_list
 
         out["event_actors"] = (
-            capo_wafv2.types.event_actor_summary_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_actor_summary_list._deserialize_aws_json_1_1(
                 data["EventActors"]
             )
         )

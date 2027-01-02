@@ -43,7 +43,7 @@ class CreateAppMonitorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppMonitorRequest) -> dict:
+def _serialize_json(value: CreateAppMonitorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "domain" in value:
@@ -51,18 +51,18 @@ def serialize_json(value: CreateAppMonitorRequest) -> dict:
     if "domain_list" in value:
         import capo_rum.types.app_monitor_domain_list
 
-        out["DomainList"] = capo_rum.types.app_monitor_domain_list.serialize_json(
+        out["DomainList"] = capo_rum.types.app_monitor_domain_list._serialize_json(
             value["domain_list"]
         )
     if "tags" in value:
         import capo_rum.types.tag_map
 
-        out["Tags"] = capo_rum.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_rum.types.tag_map._serialize_json(value["tags"])
     if "app_monitor_configuration" in value:
         import capo_rum.types.app_monitor_configuration
 
         out["AppMonitorConfiguration"] = (
-            capo_rum.types.app_monitor_configuration.serialize_json(
+            capo_rum.types.app_monitor_configuration._serialize_json(
                 value["app_monitor_configuration"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_json(value: CreateAppMonitorRequest) -> dict:
     if "custom_events" in value:
         import capo_rum.types.custom_events
 
-        out["CustomEvents"] = capo_rum.types.custom_events.serialize_json(
+        out["CustomEvents"] = capo_rum.types.custom_events._serialize_json(
             value["custom_events"]
         )
     if "deobfuscation_configuration" in value:
         import capo_rum.types.deobfuscation_configuration
 
         out["DeobfuscationConfiguration"] = (
-            capo_rum.types.deobfuscation_configuration.serialize_json(
+            capo_rum.types.deobfuscation_configuration._serialize_json(
                 value["deobfuscation_configuration"]
             )
         )

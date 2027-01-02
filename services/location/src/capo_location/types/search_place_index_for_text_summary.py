@@ -42,7 +42,7 @@ class SearchPlaceIndexForTextSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPlaceIndexForTextSummary:
+def _deserialize_json(data: dict) -> SearchPlaceIndexForTextSummary:
     out: SearchPlaceIndexForTextSummary = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -51,20 +51,20 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForTextSummary:
     if data.get("BiasPosition") is not None:
         import capo_location.types.position
 
-        out["bias_position"] = capo_location.types.position.deserialize_json(
+        out["bias_position"] = capo_location.types.position._deserialize_json(
             data["BiasPosition"]
         )
     if data.get("FilterBBox") is not None:
         import capo_location.types.bounding_box
 
-        out["filter_b_box"] = capo_location.types.bounding_box.deserialize_json(
+        out["filter_b_box"] = capo_location.types.bounding_box._deserialize_json(
             data["FilterBBox"]
         )
     if data.get("FilterCountries") is not None:
         import capo_location.types.country_code_list
 
         out["filter_countries"] = (
-            capo_location.types.country_code_list.deserialize_json(
+            capo_location.types.country_code_list._deserialize_json(
                 data["FilterCountries"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForTextSummary:
     if data.get("ResultBBox") is not None:
         import capo_location.types.bounding_box
 
-        out["result_b_box"] = capo_location.types.bounding_box.deserialize_json(
+        out["result_b_box"] = capo_location.types.bounding_box._deserialize_json(
             data["ResultBBox"]
         )
     if data.get("DataSource") is not None:
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> SearchPlaceIndexForTextSummary:
         import capo_location.types.filter_place_category_list
 
         out["filter_categories"] = (
-            capo_location.types.filter_place_category_list.deserialize_json(
+            capo_location.types.filter_place_category_list._deserialize_json(
                 data["FilterCategories"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchPlaceIndexForTextSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SearchPlaceIndexForTextSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -105,7 +105,7 @@ def redact_sensitive(value: SearchPlaceIndexForTextSummary) -> dict[str, Any]:
         import capo_location.types.country_code_list
 
         out["filter_countries"] = (
-            capo_location.types.country_code_list.redact_sensitive(
+            capo_location.types.country_code_list._redact_sensitive(
                 value["filter_countries"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: SearchPlaceIndexForTextSummary) -> dict[str, Any]:
         import capo_location.types.filter_place_category_list
 
         out["filter_categories"] = (
-            capo_location.types.filter_place_category_list.redact_sensitive(
+            capo_location.types.filter_place_category_list._redact_sensitive(
                 value["filter_categories"]
             )
         )

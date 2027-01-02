@@ -30,7 +30,7 @@ class PostalCodeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostalCodeDetails:
+def _deserialize_json(data: dict) -> PostalCodeDetails:
     out: PostalCodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("PostalCode") is not None:
         out["postal_code"] = data["PostalCode"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> PostalCodeDetails:
         import capo_geo_places.types.postal_authority
 
         out["postal_authority"] = (
-            capo_geo_places.types.postal_authority.deserialize_json(
+            capo_geo_places.types.postal_authority._deserialize_json(
                 data["PostalAuthority"]
             )
         )
@@ -46,26 +46,26 @@ def deserialize_json(data: dict) -> PostalCodeDetails:
         import capo_geo_places.types.postal_code_type
 
         out["postal_code_type"] = (
-            capo_geo_places.types.postal_code_type.deserialize_json(
+            capo_geo_places.types.postal_code_type._deserialize_json(
                 data["PostalCodeType"]
             )
         )
     if data.get("UspsZip") is not None:
         import capo_geo_places.types.usps_zip
 
-        out["usps_zip"] = capo_geo_places.types.usps_zip.deserialize_json(
+        out["usps_zip"] = capo_geo_places.types.usps_zip._deserialize_json(
             data["UspsZip"]
         )
     if data.get("UspsZipPlus4") is not None:
         import capo_geo_places.types.usps_zip_plus4
 
-        out["usps_zip_plus4"] = capo_geo_places.types.usps_zip_plus4.deserialize_json(
+        out["usps_zip_plus4"] = capo_geo_places.types.usps_zip_plus4._deserialize_json(
             data["UspsZipPlus4"]
         )
     return out
 
 
-def redact_sensitive(value: PostalCodeDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PostalCodeDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "postal_code" in value:
         out["postal_code"] = "*** Sensitive Data Redacted ***"
@@ -76,13 +76,13 @@ def redact_sensitive(value: PostalCodeDetails) -> dict[str, Any]:
     if "usps_zip" in value:
         import capo_geo_places.types.usps_zip
 
-        out["usps_zip"] = capo_geo_places.types.usps_zip.redact_sensitive(
+        out["usps_zip"] = capo_geo_places.types.usps_zip._redact_sensitive(
             value["usps_zip"]
         )
     if "usps_zip_plus4" in value:
         import capo_geo_places.types.usps_zip_plus4
 
-        out["usps_zip_plus4"] = capo_geo_places.types.usps_zip_plus4.redact_sensitive(
+        out["usps_zip_plus4"] = capo_geo_places.types.usps_zip_plus4._redact_sensitive(
             value["usps_zip_plus4"]
         )
     return out

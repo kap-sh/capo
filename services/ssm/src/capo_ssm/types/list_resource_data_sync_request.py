@@ -22,7 +22,7 @@ class ListResourceDataSyncRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceDataSyncRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourceDataSyncRequest) -> dict:
     out: dict = {}
     if "sync_type" in value:
         out["SyncType"] = value["sync_type"]

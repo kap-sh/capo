@@ -24,7 +24,7 @@ class AccountReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountReference:
+def _deserialize_json(data: dict) -> AccountReference:
     out: AccountReference = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> AccountReference:
     return out
 
 
-def redact_sensitive(value: AccountReference) -> dict[str, Any]:
+def _redact_sensitive(value: AccountReference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

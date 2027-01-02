@@ -22,20 +22,20 @@ class GetResilienceScoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResilienceScoreRequest) -> dict:
+def _serialize_json(value: GetResilienceScoreRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     if "signals" in value:
         import capo_resiliencehubv2.types.scoring_signals
 
-        out["signals"] = capo_resiliencehubv2.types.scoring_signals.serialize_json(
+        out["signals"] = capo_resiliencehubv2.types.scoring_signals._serialize_json(
             value["signals"]
         )
     if "score_thresholds" in value:
         import capo_resiliencehubv2.types.score_thresholds
 
         out["scoreThresholds"] = (
-            capo_resiliencehubv2.types.score_thresholds.serialize_json(
+            capo_resiliencehubv2.types.score_thresholds._serialize_json(
                 value["score_thresholds"]
             )
         )

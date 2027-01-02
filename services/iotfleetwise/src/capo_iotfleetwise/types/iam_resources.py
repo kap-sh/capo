@@ -14,13 +14,13 @@ class IamResources(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IamResources) -> dict:
+def _serialize_aws_json_1_0(value: IamResources) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IamResources:
+def _deserialize_aws_json_1_0(data: dict) -> IamResources:
     out: IamResources = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

@@ -26,50 +26,50 @@ class FindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsOutput) -> dict:
+def _serialize_json(value: FindingsOutput) -> dict:
     out: dict = {}
     if "format" in value:
         import capo_securityhub.types.findings_export_format
 
-        out["Format"] = capo_securityhub.types.findings_export_format.serialize_json(
+        out["Format"] = capo_securityhub.types.findings_export_format._serialize_json(
             value["format"]
         )
     if "filters" in value:
         import capo_securityhub.types.ocsf_finding_filters
 
-        out["Filters"] = capo_securityhub.types.ocsf_finding_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.ocsf_finding_filters._serialize_json(
             value["filters"]
         )
     if "selected_fields" in value:
         import capo_securityhub.types.findings_selected_field_list
 
         out["SelectedFields"] = (
-            capo_securityhub.types.findings_selected_field_list.serialize_json(
+            capo_securityhub.types.findings_selected_field_list._serialize_json(
                 value["selected_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FindingsOutput:
+def _deserialize_json(data: dict) -> FindingsOutput:
     out: FindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         import capo_securityhub.types.findings_export_format
 
-        out["format"] = capo_securityhub.types.findings_export_format.deserialize_json(
+        out["format"] = capo_securityhub.types.findings_export_format._deserialize_json(
             data["Format"]
         )
     if data.get("Filters") is not None:
         import capo_securityhub.types.ocsf_finding_filters
 
-        out["filters"] = capo_securityhub.types.ocsf_finding_filters.deserialize_json(
+        out["filters"] = capo_securityhub.types.ocsf_finding_filters._deserialize_json(
             data["Filters"]
         )
     if data.get("SelectedFields") is not None:
         import capo_securityhub.types.findings_selected_field_list
 
         out["selected_fields"] = (
-            capo_securityhub.types.findings_selected_field_list.deserialize_json(
+            capo_securityhub.types.findings_selected_field_list._deserialize_json(
                 data["SelectedFields"]
             )
         )

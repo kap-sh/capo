@@ -14,23 +14,23 @@ class HierarchicalPrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HierarchicalPrincipal) -> dict:
+def _serialize_aws_json_1_1(value: HierarchicalPrincipal) -> dict:
     out: dict = {}
     import capo_kendra.types.principal_list
 
-    out["PrincipalList"] = capo_kendra.types.principal_list.serialize_aws_json_1_1(
+    out["PrincipalList"] = capo_kendra.types.principal_list._serialize_aws_json_1_1(
         value["principal_list"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HierarchicalPrincipal:
+def _deserialize_aws_json_1_1(data: dict) -> HierarchicalPrincipal:
     out: HierarchicalPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalList") is not None:
         import capo_kendra.types.principal_list
 
         out["principal_list"] = (
-            capo_kendra.types.principal_list.deserialize_aws_json_1_1(
+            capo_kendra.types.principal_list._deserialize_aws_json_1_1(
                 data["PrincipalList"]
             )
         )

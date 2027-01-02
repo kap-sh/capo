@@ -17,7 +17,7 @@ class TdscdmaLocalId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TdscdmaLocalId) -> dict:
+def _serialize_json(value: TdscdmaLocalId) -> dict:
     out: dict = {}
     out["Uarfcn"] = value["uarfcn"]
     out["CellParams"] = value["cell_params"]

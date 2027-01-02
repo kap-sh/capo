@@ -17,6 +17,6 @@ class GetLineageEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLineageEventInput) -> dict:
+def _serialize_json(value: GetLineageEventInput) -> dict:
     out: dict = {}
     return out

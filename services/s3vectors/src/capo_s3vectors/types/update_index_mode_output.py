@@ -8,6 +8,6 @@ class UpdateIndexModeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIndexModeOutput:
+def _deserialize_json(data: dict) -> UpdateIndexModeOutput:
     out: UpdateIndexModeOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -22,7 +22,7 @@ class LinkedAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LinkedAccountSummary:
+def _deserialize_aws_json_1_0(data: dict) -> LinkedAccountSummary:
     out: LinkedAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccountArn") is not None:
         out["linked_account_arn"] = data["LinkedAccountArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> LinkedAccountSummary:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> LinkedAccountSummary:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:

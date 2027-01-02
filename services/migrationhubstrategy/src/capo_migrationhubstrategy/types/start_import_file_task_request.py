@@ -31,7 +31,7 @@ class StartImportFileTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportFileTaskRequest) -> dict:
+def _serialize_json(value: StartImportFileTaskRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["S3Bucket"] = value["s3_bucket"]
@@ -41,7 +41,7 @@ def serialize_json(value: StartImportFileTaskRequest) -> dict:
     if "group_id" in value:
         import capo_migrationhubstrategy.types.group_ids
 
-        out["groupId"] = capo_migrationhubstrategy.types.group_ids.serialize_json(
+        out["groupId"] = capo_migrationhubstrategy.types.group_ids._serialize_json(
             value["group_id"]
         )
     if "s3bucket_for_report_data" in value:

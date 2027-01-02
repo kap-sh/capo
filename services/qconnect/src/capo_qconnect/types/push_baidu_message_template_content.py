@@ -48,7 +48,7 @@ class PushBaiduMessageTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushBaiduMessageTemplateContent) -> dict:
+def _serialize_json(value: PushBaiduMessageTemplateContent) -> dict:
     out: dict = {}
     if "title" in value:
         out["title"] = value["title"]
@@ -56,7 +56,7 @@ def serialize_json(value: PushBaiduMessageTemplateContent) -> dict:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.serialize_json(
+            capo_qconnect.types.message_template_body_content_provider._serialize_json(
                 value["body"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_json(value: PushBaiduMessageTemplateContent) -> dict:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["rawContent"] = (
-            capo_qconnect.types.message_template_body_content_provider.serialize_json(
+            capo_qconnect.types.message_template_body_content_provider._serialize_json(
                 value["raw_content"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PushBaiduMessageTemplateContent:
+def _deserialize_json(data: dict) -> PushBaiduMessageTemplateContent:
     out: PushBaiduMessageTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> PushBaiduMessageTemplateContent:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_body_content_provider._deserialize_json(
                 data["body"]
             )
         )
@@ -111,14 +111,14 @@ def deserialize_json(data: dict) -> PushBaiduMessageTemplateContent:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["raw_content"] = (
-            capo_qconnect.types.message_template_body_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_body_content_provider._deserialize_json(
                 data["rawContent"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PushBaiduMessageTemplateContent) -> dict[str, Any]:
+def _redact_sensitive(value: PushBaiduMessageTemplateContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -126,7 +126,7 @@ def redact_sensitive(value: PushBaiduMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["body"] = (
-            capo_qconnect.types.message_template_body_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_body_content_provider._redact_sensitive(
                 value["body"]
             )
         )
@@ -144,7 +144,7 @@ def redact_sensitive(value: PushBaiduMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.message_template_body_content_provider
 
         out["raw_content"] = (
-            capo_qconnect.types.message_template_body_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_body_content_provider._redact_sensitive(
                 value["raw_content"]
             )
         )

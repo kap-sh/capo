@@ -19,16 +19,16 @@ class MetricsConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MetricsConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MetricsConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
     if "filter" in value:
         import capo_s3.types.metrics_filter
 
-        capo_s3.types.metrics_filter.serialize_xml(value["filter"], el, "Filter")
+        capo_s3.types.metrics_filter._serialize_xml(value["filter"], el, "Filter")
 
 
-def deserialize_xml(el: Element) -> MetricsConfiguration:
+def _deserialize_xml(el: Element) -> MetricsConfiguration:
     out: MetricsConfiguration = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -39,5 +39,5 @@ def deserialize_xml(el: Element) -> MetricsConfiguration:
     if child_filter is not None:
         import capo_s3.types.metrics_filter
 
-        out["filter"] = capo_s3.types.metrics_filter.deserialize_xml(child_filter)
+        out["filter"] = capo_s3.types.metrics_filter._deserialize_xml(child_filter)
     return out

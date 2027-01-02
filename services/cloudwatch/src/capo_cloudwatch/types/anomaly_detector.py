@@ -57,7 +57,7 @@ class AnomalyDetector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
+def _deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
     out: AnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:
         out["anomaly_detector_id"] = data["AnomalyDetectorId"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_aws_json_1_0(
             data["Dimensions"]
         )
     if data.get("Stat") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
         out["configuration"] = (
-            capo_cloudwatch.types.anomaly_detector_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_configuration._deserialize_aws_json_1_0(
                 data["Configuration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_state_value
 
         out["state_value"] = (
-            capo_cloudwatch.types.anomaly_detector_state_value.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_state_value._deserialize_aws_json_1_0(
                 data["StateValue"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_characteristics
 
         out["metric_characteristics"] = (
-            capo_cloudwatch.types.metric_characteristics.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_characteristics._deserialize_aws_json_1_0(
                 data["MetricCharacteristics"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
         out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.single_metric_anomaly_detector._deserialize_aws_json_1_0(
                 data["SingleMetricAnomalyDetector"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
         out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_math_anomaly_detector._deserialize_aws_json_1_0(
                 data["MetricMathAnomalyDetector"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetector:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AnomalyDetector:
+def _deserialize_query(el: Element) -> AnomalyDetector:
     out: AnomalyDetector = {}  # type: ignore[typeddict-item]
     child_anomaly_detector_id = el.find("AnomalyDetectorId")
     if child_anomaly_detector_id is not None:
@@ -132,7 +132,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
     if child_dimensions is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_query(
             child_dimensions
         )
     child_stat = el.find("Stat")
@@ -143,7 +143,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
         out["configuration"] = (
-            capo_cloudwatch.types.anomaly_detector_configuration.deserialize_query(
+            capo_cloudwatch.types.anomaly_detector_configuration._deserialize_query(
                 child_configuration
             )
         )
@@ -152,7 +152,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_state_value
 
         out["state_value"] = (
-            capo_cloudwatch.types.anomaly_detector_state_value.deserialize_query(
+            capo_cloudwatch.types.anomaly_detector_state_value._deserialize_query(
                 child_state_value
             )
         )
@@ -161,7 +161,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_characteristics
 
         out["metric_characteristics"] = (
-            capo_cloudwatch.types.metric_characteristics.deserialize_query(
+            capo_cloudwatch.types.metric_characteristics._deserialize_query(
                 child_metric_characteristics
             )
         )
@@ -170,7 +170,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
         out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_query(
+            capo_cloudwatch.types.single_metric_anomaly_detector._deserialize_query(
                 child_single_metric_anomaly_detector
             )
         )
@@ -179,7 +179,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
         out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_query(
+            capo_cloudwatch.types.metric_math_anomaly_detector._deserialize_query(
                 child_metric_math_anomaly_detector
             )
         )
@@ -187,7 +187,7 @@ def deserialize_query(el: Element) -> AnomalyDetector:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnomalyDetector:
+def _deserialize_cbor(data: dict) -> AnomalyDetector:
     out: AnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:
         out["anomaly_detector_id"] = data["AnomalyDetectorId"]
@@ -198,7 +198,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_cbor(
             data["Dimensions"]
         )
     if data.get("Stat") is not None:
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
         out["configuration"] = (
-            capo_cloudwatch.types.anomaly_detector_configuration.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_configuration._deserialize_cbor(
                 data["Configuration"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.anomaly_detector_state_value
 
         out["state_value"] = (
-            capo_cloudwatch.types.anomaly_detector_state_value.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_state_value._deserialize_cbor(
                 data["StateValue"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_characteristics
 
         out["metric_characteristics"] = (
-            capo_cloudwatch.types.metric_characteristics.deserialize_cbor(
+            capo_cloudwatch.types.metric_characteristics._deserialize_cbor(
                 data["MetricCharacteristics"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
         out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_cbor(
+            capo_cloudwatch.types.single_metric_anomaly_detector._deserialize_cbor(
                 data["SingleMetricAnomalyDetector"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetector:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
         out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_cbor(
+            capo_cloudwatch.types.metric_math_anomaly_detector._deserialize_cbor(
                 data["MetricMathAnomalyDetector"]
             )
         )

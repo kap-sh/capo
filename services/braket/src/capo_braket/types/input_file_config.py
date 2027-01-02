@@ -22,20 +22,20 @@ class InputFileConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputFileConfig) -> dict:
+def _serialize_json(value: InputFileConfig) -> dict:
     out: dict = {}
     out["channelName"] = value["channel_name"]
     if "content_type" in value:
         out["contentType"] = value["content_type"]
     import capo_braket.types.data_source
 
-    out["dataSource"] = capo_braket.types.data_source.serialize_json(
+    out["dataSource"] = capo_braket.types.data_source._serialize_json(
         value["data_source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> InputFileConfig:
+def _deserialize_json(data: dict) -> InputFileConfig:
     out: InputFileConfig = {}  # type: ignore[typeddict-item]
     if data.get("channelName") is not None:
         out["channel_name"] = data["channelName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> InputFileConfig:
     if data.get("dataSource") is not None:
         import capo_braket.types.data_source
 
-        out["data_source"] = capo_braket.types.data_source.deserialize_json(
+        out["data_source"] = capo_braket.types.data_source._deserialize_json(
             data["dataSource"]
         )
     else:

@@ -14,19 +14,19 @@ class GetRoomResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRoomResponse:
+def _deserialize_json(data: dict) -> GetRoomResponse:
     out: GetRoomResponse = {}  # type: ignore[typeddict-item]
     if data.get("Room") is not None:
         import capo_chime.types.room
 
-        out["room"] = capo_chime.types.room.deserialize_json(data["Room"])
+        out["room"] = capo_chime.types.room._deserialize_json(data["Room"])
     return out
 
 
-def redact_sensitive(value: GetRoomResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRoomResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "room" in value:
         import capo_chime.types.room
 
-        out["room"] = capo_chime.types.room.redact_sensitive(value["room"])
+        out["room"] = capo_chime.types.room._redact_sensitive(value["room"])
     return out

@@ -9,7 +9,7 @@ class DeploymentGitSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentGitSourceRequest) -> dict:
+def _serialize_json(value: DeploymentGitSourceRequest) -> dict:
     out: dict = {}
     out["GitRef"] = value["git_ref"]
     return out

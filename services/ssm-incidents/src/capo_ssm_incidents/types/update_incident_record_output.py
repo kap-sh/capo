@@ -8,6 +8,6 @@ class UpdateIncidentRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIncidentRecordOutput:
+def _deserialize_json(data: dict) -> UpdateIncidentRecordOutput:
     out: UpdateIncidentRecordOutput = {}  # type: ignore[typeddict-item]
     return out

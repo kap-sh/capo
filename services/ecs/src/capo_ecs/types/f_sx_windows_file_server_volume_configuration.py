@@ -21,21 +21,21 @@ class FSxWindowsFileServerVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FSxWindowsFileServerVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FSxWindowsFileServerVolumeConfiguration) -> dict:
     out: dict = {}
     out["fileSystemId"] = value["file_system_id"]
     out["rootDirectory"] = value["root_directory"]
     import capo_ecs.types.f_sx_windows_file_server_authorization_config
 
     out["authorizationConfig"] = (
-        capo_ecs.types.f_sx_windows_file_server_authorization_config.serialize_aws_json_1_1(
+        capo_ecs.types.f_sx_windows_file_server_authorization_config._serialize_aws_json_1_1(
             value["authorization_config"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FSxWindowsFileServerVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FSxWindowsFileServerVolumeConfiguration:
     out: FSxWindowsFileServerVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemId") is not None:
         out["file_system_id"] = data["fileSystemId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> FSxWindowsFileServerVolumeConfigurat
         import capo_ecs.types.f_sx_windows_file_server_authorization_config
 
         out["authorization_config"] = (
-            capo_ecs.types.f_sx_windows_file_server_authorization_config.deserialize_aws_json_1_1(
+            capo_ecs.types.f_sx_windows_file_server_authorization_config._deserialize_aws_json_1_1(
                 data["authorizationConfig"]
             )
         )

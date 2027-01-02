@@ -33,7 +33,7 @@ class GetTransitGatewayAttachmentNatConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetTransitGatewayAttachmentNatConfigurationResult:
     out: GetTransitGatewayAttachmentNatConfigurationResult = {}  # type: ignore[typeddict-item]
@@ -47,7 +47,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_attachment_nat_gateway_support_state
 
         out["nat_gateway_support"] = (
-            capo_ec2.types.transit_gateway_attachment_nat_gateway_support_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_nat_gateway_support_state._deserialize_ec2_query(
                 child_nat_gateway_support
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value
 
         out["nat_system_route_support"] = (
-            capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_nat_system_route_support_value._deserialize_ec2_query(
                 child_nat_system_route_support
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_nat_rule_list
 
         out["nat_gateway_rules"] = (
-            capo_ec2.types.transit_gateway_nat_rule_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_nat_rule_list._deserialize_ec2_query(
                 child_nat_gateway_rules
             )
         )

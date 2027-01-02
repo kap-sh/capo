@@ -17,27 +17,27 @@ class Classification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Classification) -> dict:
+def _serialize_json(value: Classification) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "properties" in value:
         import capo_athena.types.parameters_map
 
-        out["Properties"] = capo_athena.types.parameters_map.serialize_json(
+        out["Properties"] = capo_athena.types.parameters_map._serialize_json(
             value["properties"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Classification:
+def _deserialize_json(data: dict) -> Classification:
     out: Classification = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Properties") is not None:
         import capo_athena.types.parameters_map
 
-        out["properties"] = capo_athena.types.parameters_map.deserialize_json(
+        out["properties"] = capo_athena.types.parameters_map._deserialize_json(
             data["Properties"]
         )
     return out

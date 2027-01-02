@@ -11,7 +11,7 @@ GroupMembershipExistenceResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GroupMembershipExistenceResults:
+def _deserialize_aws_json_1_1(data: list) -> GroupMembershipExistenceResults:
     import capo_identitystore.types.group_membership_existence_result
 
     out: GroupMembershipExistenceResults = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GroupMembershipExistenceResults:
         if item is None:
             continue
         out.append(
-            capo_identitystore.types.group_membership_existence_result.deserialize_aws_json_1_1(
+            capo_identitystore.types.group_membership_existence_result._deserialize_aws_json_1_1(
                 item
             )
         )

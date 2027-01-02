@@ -17,12 +17,12 @@ class AzElEphemeris(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElEphemeris) -> dict:
+def _serialize_json(value: AzElEphemeris) -> dict:
     out: dict = {}
     out["groundStation"] = value["ground_station"]
     import capo_groundstation.types.az_el_segments_data
 
-    out["data"] = capo_groundstation.types.az_el_segments_data.serialize_json(
+    out["data"] = capo_groundstation.types.az_el_segments_data._serialize_json(
         value["data"]
     )
     return out

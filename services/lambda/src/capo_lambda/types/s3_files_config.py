@@ -14,23 +14,23 @@ class S3FilesConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3FilesConfig) -> dict:
+def _serialize_json(value: S3FilesConfig) -> dict:
     out: dict = {}
     if "direct_s3_read" in value:
         import capo_lambda.types.direct_s3_read
 
-        out["DirectS3Read"] = capo_lambda.types.direct_s3_read.serialize_json(
+        out["DirectS3Read"] = capo_lambda.types.direct_s3_read._serialize_json(
             value["direct_s3_read"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3FilesConfig:
+def _deserialize_json(data: dict) -> S3FilesConfig:
     out: S3FilesConfig = {}  # type: ignore[typeddict-item]
     if data.get("DirectS3Read") is not None:
         import capo_lambda.types.direct_s3_read
 
-        out["direct_s3_read"] = capo_lambda.types.direct_s3_read.deserialize_json(
+        out["direct_s3_read"] = capo_lambda.types.direct_s3_read._deserialize_json(
             data["DirectS3Read"]
         )
     return out

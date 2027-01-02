@@ -26,7 +26,7 @@ Destination: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Destination: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,13 +35,15 @@ def serialize_json(value: Destination) -> dict:
         import capo_appfabric.types.s3_bucket
 
         return {
-            "s3Bucket": capo_appfabric.types.s3_bucket.serialize_json(value["s3Bucket"])
+            "s3Bucket": capo_appfabric.types.s3_bucket._serialize_json(
+                value["s3Bucket"]
+            )
         }
     elif "firehoseStream" in value:
         import capo_appfabric.types.firehose_stream
 
         return {
-            "firehoseStream": capo_appfabric.types.firehose_stream.serialize_json(
+            "firehoseStream": capo_appfabric.types.firehose_stream._serialize_json(
                 value["firehoseStream"]
             )
         }
@@ -49,12 +51,12 @@ def serialize_json(value: Destination) -> dict:
         raise SerializationError("Destination: no variant present")
 
 
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     if data.get("s3Bucket") is not None:
         import capo_appfabric.types.s3_bucket
 
         return {
-            "s3Bucket": capo_appfabric.types.s3_bucket.deserialize_json(
+            "s3Bucket": capo_appfabric.types.s3_bucket._deserialize_json(
                 data["s3Bucket"]
             )
         }
@@ -62,7 +64,7 @@ def deserialize_json(data: dict) -> Destination:
         import capo_appfabric.types.firehose_stream
 
         return {
-            "firehoseStream": capo_appfabric.types.firehose_stream.deserialize_json(
+            "firehoseStream": capo_appfabric.types.firehose_stream._deserialize_json(
                 data["firehoseStream"]
             )
         }

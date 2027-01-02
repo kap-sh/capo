@@ -19,21 +19,21 @@ class ExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionConfiguration) -> dict:
+def _serialize_json(value: ExtractionConfiguration) -> dict:
     out: dict = {}
     out["PromptHint"] = value["prompt_hint"]
     if "not_found_behavior" in value:
         import capo_connect.types.extraction_definition_not_found_behavior
 
         out["NotFoundBehavior"] = (
-            capo_connect.types.extraction_definition_not_found_behavior.serialize_json(
+            capo_connect.types.extraction_definition_not_found_behavior._serialize_json(
                 value["not_found_behavior"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExtractionConfiguration:
+def _deserialize_json(data: dict) -> ExtractionConfiguration:
     out: ExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PromptHint") is not None:
         out["prompt_hint"] = data["PromptHint"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ExtractionConfiguration:
         import capo_connect.types.extraction_definition_not_found_behavior
 
         out["not_found_behavior"] = (
-            capo_connect.types.extraction_definition_not_found_behavior.deserialize_json(
+            capo_connect.types.extraction_definition_not_found_behavior._deserialize_json(
                 data["NotFoundBehavior"]
             )
         )

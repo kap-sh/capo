@@ -16,7 +16,7 @@ class PutProfileObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutProfileObjectResponse:
+def _deserialize_json(data: dict) -> PutProfileObjectResponse:
     out: PutProfileObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileObjectUniqueKey") is not None:
         out["profile_object_unique_key"] = data["ProfileObjectUniqueKey"]

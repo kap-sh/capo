@@ -13,9 +13,9 @@ BlockchainChainId: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockchainChainId) -> str:
+def _serialize_json(value: BlockchainChainId) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BlockchainChainId:
+def _deserialize_json(data: str) -> BlockchainChainId:
     return cast(BlockchainChainId, data)

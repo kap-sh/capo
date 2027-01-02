@@ -19,18 +19,18 @@ class CreateExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExportRequest) -> dict:
     out: dict = {}
     import capo_bcm_data_exports.types.export
 
-    out["Export"] = capo_bcm_data_exports.types.export.serialize_aws_json_1_1(
+    out["Export"] = capo_bcm_data_exports.types.export._serialize_aws_json_1_1(
         value["export"]
     )
     if "resource_tags" in value:
         import capo_bcm_data_exports.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_bcm_data_exports.types.resource_tag_list.serialize_aws_json_1_1(
+            capo_bcm_data_exports.types.resource_tag_list._serialize_aws_json_1_1(
                 value["resource_tags"]
             )
         )

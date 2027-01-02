@@ -11,18 +11,18 @@ AdditionalAuthenticationProviders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalAuthenticationProviders) -> list:
+def _serialize_json(value: AdditionalAuthenticationProviders) -> list:
     import capo_appsync.types.additional_authentication_provider
 
     out: list = []
     for item in value:
         out.append(
-            capo_appsync.types.additional_authentication_provider.serialize_json(item)
+            capo_appsync.types.additional_authentication_provider._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AdditionalAuthenticationProviders:
+def _deserialize_json(data: list) -> AdditionalAuthenticationProviders:
     import capo_appsync.types.additional_authentication_provider
 
     out: AdditionalAuthenticationProviders = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> AdditionalAuthenticationProviders:
         if item is None:
             continue
         out.append(
-            capo_appsync.types.additional_authentication_provider.deserialize_json(item)
+            capo_appsync.types.additional_authentication_provider._deserialize_json(
+                item
+            )
         )
     return out

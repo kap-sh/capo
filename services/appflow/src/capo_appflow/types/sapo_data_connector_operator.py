@@ -28,9 +28,9 @@ SAPODataConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataConnectorOperator) -> str:
+def _serialize_json(value: SAPODataConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SAPODataConnectorOperator:
+def _deserialize_json(data: str) -> SAPODataConnectorOperator:
     return cast(SAPODataConnectorOperator, data)

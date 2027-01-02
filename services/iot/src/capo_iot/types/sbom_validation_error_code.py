@@ -9,5 +9,5 @@ SbomValidationErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SbomValidationErrorCode:
+def _deserialize_json(data: str) -> SbomValidationErrorCode:
     return cast(SbomValidationErrorCode, data)

@@ -37,7 +37,7 @@ class ModelPackageGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
     out: ModelPackageGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupName") is not None:
         out["model_package_group_name"] = data["ModelPackageGroupName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
         import capo_sagemaker.types.model_package_group_status
 
         out["model_package_group_status"] = (
-            capo_sagemaker.types.model_package_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_group_status._deserialize_aws_json_1_1(
                 data["ModelPackageGroupStatus"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
         import capo_sagemaker.types.managed_configuration
 
         out["managed_configuration"] = (
-            capo_sagemaker.types.managed_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.managed_configuration._deserialize_aws_json_1_1(
                 data["ManagedConfiguration"]
             )
         )

@@ -19,13 +19,13 @@ class CreateServiceFunctionResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceFunctionResourcesRequest) -> dict:
+def _serialize_json(value: CreateServiceFunctionResourcesRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["serviceFunctionId"] = value["service_function_id"]
     import capo_resiliencehubv2.types.resource_list
 
-    out["resources"] = capo_resiliencehubv2.types.resource_list.serialize_json(
+    out["resources"] = capo_resiliencehubv2.types.resource_list._serialize_json(
         value["resources"]
     )
     return out

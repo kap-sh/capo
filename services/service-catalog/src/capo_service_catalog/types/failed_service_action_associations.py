@@ -11,7 +11,7 @@ FailedServiceActionAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FailedServiceActionAssociations:
+def _deserialize_aws_json_1_1(data: list) -> FailedServiceActionAssociations:
     import capo_service_catalog.types.failed_service_action_association
 
     out: FailedServiceActionAssociations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FailedServiceActionAssociations:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.failed_service_action_association.deserialize_aws_json_1_1(
+            capo_service_catalog.types.failed_service_action_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> FailedServiceActionAssociations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> FailedServiceActionAssociations:
+def _deserialize_cbor(data: list) -> FailedServiceActionAssociations:
     import capo_service_catalog.types.failed_service_action_association
 
     out: FailedServiceActionAssociations = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> FailedServiceActionAssociations:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.failed_service_action_association.deserialize_cbor(
+            capo_service_catalog.types.failed_service_action_association._deserialize_cbor(
                 item
             )
         )

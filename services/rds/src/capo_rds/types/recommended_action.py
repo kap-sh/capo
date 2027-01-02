@@ -40,7 +40,7 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecommendedAction:
+def _deserialize_query(el: Element) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     child_action_id = el.find("ActionId")
     if child_action_id is not None:
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> RecommendedAction:
         import capo_rds.types.recommended_action_parameter_list
 
         out["parameters"] = (
-            capo_rds.types.recommended_action_parameter_list.deserialize_query(
+            capo_rds.types.recommended_action_parameter_list._deserialize_query(
                 child_parameters
             )
         )
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> RecommendedAction:
     if child_apply_modes is not None:
         import capo_rds.types.string_list
 
-        out["apply_modes"] = capo_rds.types.string_list.deserialize_query(
+        out["apply_modes"] = capo_rds.types.string_list._deserialize_query(
             child_apply_modes
         )
     child_status = el.find("Status")
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> RecommendedAction:
     if child_issue_details is not None:
         import capo_rds.types.issue_details
 
-        out["issue_details"] = capo_rds.types.issue_details.deserialize_query(
+        out["issue_details"] = capo_rds.types.issue_details._deserialize_query(
             child_issue_details
         )
     child_context_attributes = el.find("ContextAttributes")
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> RecommendedAction:
         import capo_rds.types.context_attribute_list
 
         out["context_attributes"] = (
-            capo_rds.types.context_attribute_list.deserialize_query(
+            capo_rds.types.context_attribute_list._deserialize_query(
                 child_context_attributes
             )
         )

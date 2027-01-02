@@ -8,6 +8,6 @@ class UntagResourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UntagResourceResponse:
+def _deserialize_cbor(data: dict) -> UntagResourceResponse:
     out: UntagResourceResponse = {}  # type: ignore[typeddict-item]
     return out

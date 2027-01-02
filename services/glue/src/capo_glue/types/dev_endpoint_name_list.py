@@ -9,5 +9,5 @@ DevEndpointNameList: TypeAlias = list["capo_glue.types.name_string.NameString"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DevEndpointNameList:
+def _deserialize_aws_json_1_1(data: list) -> DevEndpointNameList:
     return [item for item in data if item is not None]

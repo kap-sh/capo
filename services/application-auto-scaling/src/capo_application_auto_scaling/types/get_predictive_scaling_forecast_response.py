@@ -26,13 +26,13 @@ class GetPredictiveScalingForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPredictiveScalingForecastResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPredictiveScalingForecastResponse:
     out: GetPredictiveScalingForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoadForecast") is not None:
         import capo_application_auto_scaling.types.load_forecasts
 
         out["load_forecast"] = (
-            capo_application_auto_scaling.types.load_forecasts.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.load_forecasts._deserialize_aws_json_1_1(
                 data["LoadForecast"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPredictiveScalingForecastResponse
         import capo_application_auto_scaling.types.capacity_forecast
 
         out["capacity_forecast"] = (
-            capo_application_auto_scaling.types.capacity_forecast.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.capacity_forecast._deserialize_aws_json_1_1(
                 data["CapacityForecast"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPredictiveScalingForecastResponse
         import capo_application_auto_scaling.types.timestamp_type
 
         out["update_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["UpdateTime"]
             )
         )

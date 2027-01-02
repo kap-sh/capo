@@ -19,26 +19,26 @@ class CreateChatTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChatTokenResponse:
+def _deserialize_json(data: dict) -> CreateChatTokenResponse:
     out: CreateChatTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:
         out["token"] = data["token"]
     if data.get("tokenExpirationTime") is not None:
         import capo_ivschat.types.time
 
-        out["token_expiration_time"] = capo_ivschat.types.time.deserialize_json(
+        out["token_expiration_time"] = capo_ivschat.types.time._deserialize_json(
             data["tokenExpirationTime"]
         )
     if data.get("sessionExpirationTime") is not None:
         import capo_ivschat.types.time
 
-        out["session_expiration_time"] = capo_ivschat.types.time.deserialize_json(
+        out["session_expiration_time"] = capo_ivschat.types.time._deserialize_json(
             data["sessionExpirationTime"]
         )
     return out
 
 
-def redact_sensitive(value: CreateChatTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChatTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

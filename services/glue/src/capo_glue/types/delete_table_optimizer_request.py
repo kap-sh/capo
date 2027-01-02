@@ -22,14 +22,14 @@ class DeleteTableOptimizerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTableOptimizerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTableOptimizerRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
     import capo_glue.types.table_optimizer_type
 
-    out["Type"] = capo_glue.types.table_optimizer_type.serialize_aws_json_1_1(
+    out["Type"] = capo_glue.types.table_optimizer_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out

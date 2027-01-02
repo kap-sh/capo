@@ -19,13 +19,13 @@ class ListModelPackagesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListModelPackagesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListModelPackagesOutput:
     out: ListModelPackagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageSummaryList") is not None:
         import capo_sagemaker.types.model_package_summary_list
 
         out["model_package_summary_list"] = (
-            capo_sagemaker.types.model_package_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_summary_list._deserialize_aws_json_1_1(
                 data["ModelPackageSummaryList"]
             )
         )

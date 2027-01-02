@@ -34,7 +34,7 @@ class AvailabilityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
     out: AvailabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
         import capo_workmail.types.availability_provider_type
 
         out["provider_type"] = (
-            capo_workmail.types.availability_provider_type.deserialize_aws_json_1_1(
+            capo_workmail.types.availability_provider_type._deserialize_aws_json_1_1(
                 data["ProviderType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
         import capo_workmail.types.redacted_ews_availability_provider
 
         out["ews_provider"] = (
-            capo_workmail.types.redacted_ews_availability_provider.deserialize_aws_json_1_1(
+            capo_workmail.types.redacted_ews_availability_provider._deserialize_aws_json_1_1(
                 data["EwsProvider"]
             )
         )
@@ -58,20 +58,20 @@ def deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
         import capo_workmail.types.lambda_availability_provider
 
         out["lambda_provider"] = (
-            capo_workmail.types.lambda_availability_provider.deserialize_aws_json_1_1(
+            capo_workmail.types.lambda_availability_provider._deserialize_aws_json_1_1(
                 data["LambdaProvider"]
             )
         )
     if data.get("DateCreated") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_created"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_created"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateCreated"]
         )
     if data.get("DateModified") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_modified"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_modified"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateModified"]
         )
     return out

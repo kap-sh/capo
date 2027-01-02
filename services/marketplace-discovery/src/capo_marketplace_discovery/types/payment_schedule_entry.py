@@ -18,7 +18,7 @@ class PaymentScheduleEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentScheduleEntry:
+def _deserialize_json(data: dict) -> PaymentScheduleEntry:
     out: PaymentScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("chargeDateOffset") is not None:
         out["charge_date_offset"] = data["chargeDateOffset"]

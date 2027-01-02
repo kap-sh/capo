@@ -207,7 +207,7 @@ class AsyncSnowballClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSnowballClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -298,7 +298,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCluster")
         )
         input_: capo_snowball.types.cancel_cluster_request.CancelClusterRequest = {
@@ -364,7 +364,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_snowball.types.cancel_job_request.CancelJobRequest = {
@@ -429,7 +429,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAddress")
         )
         input_: capo_snowball.types.create_address_request.CreateAddressRequest = {
@@ -542,7 +542,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_snowball.types.create_cluster_request.CreateClusterRequest = {
@@ -700,9 +700,9 @@ class AsyncSnowballClient:
         ) -> dict[str, Any]:
             import capo_snowball.types.create_job_request
 
-            return capo_snowball.types.create_job_request.redact_sensitive(input_)
+            return capo_snowball.types.create_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob", redact_input=_redact_input)
         )
         input_: capo_snowball.types.create_job_request.CreateJobRequest = {}
@@ -802,7 +802,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLongTermPricing")
         )
         input_: capo_snowball.types.create_long_term_pricing_request.CreateLongTermPricingRequest = {
@@ -871,7 +871,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReturnShippingLabel")
         )
         input_: capo_snowball.types.create_return_shipping_label_request.CreateReturnShippingLabelRequest = {
@@ -937,7 +937,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddress")
         )
         input_: capo_snowball.types.describe_address_request.DescribeAddressRequest = {
@@ -1004,7 +1004,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddresses")
         )
         input_: capo_snowball.types.describe_addresses_request.DescribeAddressesRequest = {}
@@ -1086,7 +1086,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_snowball.types.describe_cluster_request.DescribeClusterRequest = {
@@ -1149,9 +1149,9 @@ class AsyncSnowballClient:
         ) -> dict[str, Any]:
             import capo_snowball.types.describe_job_result
 
-            return capo_snowball.types.describe_job_result.redact_sensitive(output)
+            return capo_snowball.types.describe_job_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeJob", redact_output=_redact_output),
         )
@@ -1212,7 +1212,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReturnShippingLabel")
         )
         input_: capo_snowball.types.describe_return_shipping_label_request.DescribeReturnShippingLabelRequest = {
@@ -1283,7 +1283,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobManifest")
         )
         input_: capo_snowball.types.get_job_manifest_request.GetJobManifestRequest = {
@@ -1352,7 +1352,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobUnlockCode")
         )
         input_: capo_snowball.types.get_job_unlock_code_request.GetJobUnlockCodeRequest = {
@@ -1411,7 +1411,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSnowballUsage")
         )
         input_: capo_snowball.types.get_snowball_usage_request.GetSnowballUsageRequest = {}
@@ -1468,7 +1468,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSoftwareUpdates")
         )
         input_: capo_snowball.types.get_software_updates_request.GetSoftwareUpdatesRequest = {
@@ -1531,7 +1531,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterJobs")
         )
         input_: capo_snowball.types.list_cluster_jobs_request.ListClusterJobsRequest = {
@@ -1619,7 +1619,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_snowball.types.list_clusters_request.ListClustersRequest = {}
@@ -1704,7 +1704,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCompatibleImages")
         )
         input_: capo_snowball.types.list_compatible_images_request.ListCompatibleImagesRequest = {}
@@ -1788,7 +1788,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_snowball.types.list_jobs_request.ListJobsRequest = {}
@@ -1873,7 +1873,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLongTermPricing")
         )
         input_: capo_snowball.types.list_long_term_pricing_request.ListLongTermPricingRequest = {}
@@ -1963,7 +1963,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPickupLocations")
         )
         input_: capo_snowball.types.list_pickup_locations_request.ListPickupLocationsRequest = {}
@@ -2052,7 +2052,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceVersions")
         )
         input_: capo_snowball.types.list_service_versions_request.ListServiceVersionsRequest = {
@@ -2148,7 +2148,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_snowball.types.update_cluster_request.UpdateClusterRequest = {
@@ -2267,9 +2267,9 @@ class AsyncSnowballClient:
         ) -> dict[str, Any]:
             import capo_snowball.types.update_job_request
 
-            return capo_snowball.types.update_job_request.redact_sensitive(input_)
+            return capo_snowball.types.update_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJob", redact_input=_redact_input)
         )
         input_: capo_snowball.types.update_job_request.UpdateJobRequest = {
@@ -2350,7 +2350,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobShipmentState")
         )
         input_: capo_snowball.types.update_job_shipment_state_request.UpdateJobShipmentStateRequest = {
@@ -2415,7 +2415,7 @@ class AsyncSnowballClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLongTermPricing")
         )
         input_: capo_snowball.types.update_long_term_pricing_request.UpdateLongTermPricingRequest = {

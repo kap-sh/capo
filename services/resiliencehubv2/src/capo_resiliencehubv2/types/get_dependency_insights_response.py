@@ -34,7 +34,7 @@ class GetDependencyInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
+def _deserialize_json(data: dict) -> GetDependencyInsightsResponse:
     out: GetDependencyInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("overview") is not None:
         out["overview"] = data["overview"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
         import capo_resiliencehubv2.types.dependency_insights_list
 
         out["insights"] = (
-            capo_resiliencehubv2.types.dependency_insights_list.deserialize_json(
+            capo_resiliencehubv2.types.dependency_insights_list._deserialize_json(
                 data["insights"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
         import capo_resiliencehubv2.types.dependency_insights_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.dependency_insights_status.deserialize_json(
+            capo_resiliencehubv2.types.dependency_insights_status._deserialize_json(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetDependencyInsightsResponse:
         import capo_resiliencehubv2.types.dependency_insights_error_code
 
         out["error_code"] = (
-            capo_resiliencehubv2.types.dependency_insights_error_code.deserialize_json(
+            capo_resiliencehubv2.types.dependency_insights_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

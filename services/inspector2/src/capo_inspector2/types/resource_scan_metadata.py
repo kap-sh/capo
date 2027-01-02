@@ -64,13 +64,13 @@ class ResourceScanMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceScanMetadata:
+def _deserialize_json(data: dict) -> ResourceScanMetadata:
     out: ResourceScanMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepository") is not None:
         import capo_inspector2.types.ecr_repository_metadata
 
         out["ecr_repository"] = (
-            capo_inspector2.types.ecr_repository_metadata.deserialize_json(
+            capo_inspector2.types.ecr_repository_metadata._deserialize_json(
                 data["ecrRepository"]
             )
         )
@@ -78,19 +78,19 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.ecr_container_image_metadata
 
         out["ecr_image"] = (
-            capo_inspector2.types.ecr_container_image_metadata.deserialize_json(
+            capo_inspector2.types.ecr_container_image_metadata._deserialize_json(
                 data["ecrImage"]
             )
         )
     if data.get("ec2") is not None:
         import capo_inspector2.types.ec2_metadata
 
-        out["ec2"] = capo_inspector2.types.ec2_metadata.deserialize_json(data["ec2"])
+        out["ec2"] = capo_inspector2.types.ec2_metadata._deserialize_json(data["ec2"])
     if data.get("lambdaFunction") is not None:
         import capo_inspector2.types.lambda_function_metadata
 
         out["lambda_function"] = (
-            capo_inspector2.types.lambda_function_metadata.deserialize_json(
+            capo_inspector2.types.lambda_function_metadata._deserialize_json(
                 data["lambdaFunction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.code_repository_metadata
 
         out["code_repository"] = (
-            capo_inspector2.types.code_repository_metadata.deserialize_json(
+            capo_inspector2.types.code_repository_metadata._deserialize_json(
                 data["codeRepository"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.vm_instance_metadata
 
         out["vm_instance"] = (
-            capo_inspector2.types.vm_instance_metadata.deserialize_json(
+            capo_inspector2.types.vm_instance_metadata._deserialize_json(
                 data["vmInstance"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.container_image_metadata
 
         out["container_image"] = (
-            capo_inspector2.types.container_image_metadata.deserialize_json(
+            capo_inspector2.types.container_image_metadata._deserialize_json(
                 data["containerImage"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.container_repository_metadata
 
         out["container_repository"] = (
-            capo_inspector2.types.container_repository_metadata.deserialize_json(
+            capo_inspector2.types.container_repository_metadata._deserialize_json(
                 data["containerRepository"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.container_registry_metadata
 
         out["container_registry"] = (
-            capo_inspector2.types.container_registry_metadata.deserialize_json(
+            capo_inspector2.types.container_registry_metadata._deserialize_json(
                 data["containerRegistry"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.serverless_function_metadata
 
         out["serverless_function"] = (
-            capo_inspector2.types.serverless_function_metadata.deserialize_json(
+            capo_inspector2.types.serverless_function_metadata._deserialize_json(
                 data["serverlessFunction"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ResourceScanMetadata:
         import capo_inspector2.types.machine_image_metadata
 
         out["machine_image"] = (
-            capo_inspector2.types.machine_image_metadata.deserialize_json(
+            capo_inspector2.types.machine_image_metadata._deserialize_json(
                 data["machineImage"]
             )
         )

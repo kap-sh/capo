@@ -21,7 +21,7 @@ class CreateComputeQuotaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateComputeQuotaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateComputeQuotaResponse:
     out: CreateComputeQuotaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComputeQuotaArn") is not None:
         out["compute_quota_arn"] = data["ComputeQuotaArn"]

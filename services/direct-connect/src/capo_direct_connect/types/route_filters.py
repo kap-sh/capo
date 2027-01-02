@@ -32,13 +32,13 @@ class RouteFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RouteFilters) -> dict:
+def _serialize_aws_json_1_1(value: RouteFilters) -> dict:
     out: dict = {}
     if "route_direction" in value:
         import capo_direct_connect.types.route_direction
 
         out["routeDirection"] = (
-            capo_direct_connect.types.route_direction.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_direction._serialize_aws_json_1_1(
                 value["route_direction"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: RouteFilters) -> dict:
         import capo_direct_connect.types.address_family
 
         out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._serialize_aws_json_1_1(
                 value["address_family"]
             )
         )
@@ -54,21 +54,21 @@ def serialize_aws_json_1_1(value: RouteFilters) -> dict:
         import capo_direct_connect.types.route_filter_cidr_string_list
 
         out["cidrs"] = (
-            capo_direct_connect.types.route_filter_cidr_string_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_cidr_string_list._serialize_aws_json_1_1(
                 value["cidrs"]
             )
         )
     if "as_path" in value:
         import capo_direct_connect.types.as_path_list
 
-        out["asPath"] = capo_direct_connect.types.as_path_list.serialize_aws_json_1_1(
+        out["asPath"] = capo_direct_connect.types.as_path_list._serialize_aws_json_1_1(
             value["as_path"]
         )
     if "communities" in value:
         import capo_direct_connect.types.community_list
 
         out["communities"] = (
-            capo_direct_connect.types.community_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.community_list._serialize_aws_json_1_1(
                 value["communities"]
             )
         )
@@ -76,40 +76,40 @@ def serialize_aws_json_1_1(value: RouteFilters) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RouteFilters) -> dict:
+def _serialize_cbor(value: RouteFilters) -> dict:
     out: dict = {}
     if "route_direction" in value:
         import capo_direct_connect.types.route_direction
 
         out["routeDirection"] = (
-            capo_direct_connect.types.route_direction.serialize_cbor(
+            capo_direct_connect.types.route_direction._serialize_cbor(
                 value["route_direction"]
             )
         )
     if "address_family" in value:
         import capo_direct_connect.types.address_family
 
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
+        out["addressFamily"] = capo_direct_connect.types.address_family._serialize_cbor(
             value["address_family"]
         )
     if "cidrs" in value:
         import capo_direct_connect.types.route_filter_cidr_string_list
 
         out["cidrs"] = (
-            capo_direct_connect.types.route_filter_cidr_string_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_cidr_string_list._serialize_cbor(
                 value["cidrs"]
             )
         )
     if "as_path" in value:
         import capo_direct_connect.types.as_path_list
 
-        out["asPath"] = capo_direct_connect.types.as_path_list.serialize_cbor(
+        out["asPath"] = capo_direct_connect.types.as_path_list._serialize_cbor(
             value["as_path"]
         )
     if "communities" in value:
         import capo_direct_connect.types.community_list
 
-        out["communities"] = capo_direct_connect.types.community_list.serialize_cbor(
+        out["communities"] = capo_direct_connect.types.community_list._serialize_cbor(
             value["communities"]
         )
     return out

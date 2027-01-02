@@ -16,7 +16,7 @@ class GuardrailOutputContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailOutputContent:
+def _deserialize_json(data: dict) -> GuardrailOutputContent:
     out: GuardrailOutputContent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

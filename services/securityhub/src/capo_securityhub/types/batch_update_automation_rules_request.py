@@ -16,13 +16,13 @@ class BatchUpdateAutomationRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateAutomationRulesRequest) -> dict:
+def _serialize_json(value: BatchUpdateAutomationRulesRequest) -> dict:
     out: dict = {}
     if "update_automation_rules_request_items" in value:
         import capo_securityhub.types.update_automation_rules_request_items_list
 
         out["UpdateAutomationRulesRequestItems"] = (
-            capo_securityhub.types.update_automation_rules_request_items_list.serialize_json(
+            capo_securityhub.types.update_automation_rules_request_items_list._serialize_json(
                 value["update_automation_rules_request_items"]
             )
         )

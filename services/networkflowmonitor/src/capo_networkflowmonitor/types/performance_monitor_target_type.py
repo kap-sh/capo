@@ -6,9 +6,9 @@ PerformanceMonitorTargetType: TypeAlias = Literal["AWS::EC2::VPC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceMonitorTargetType) -> str:
+def _serialize_json(value: PerformanceMonitorTargetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PerformanceMonitorTargetType:
+def _deserialize_json(data: str) -> PerformanceMonitorTargetType:
     return cast(PerformanceMonitorTargetType, data)

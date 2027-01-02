@@ -11,13 +11,13 @@ ResourcesTrendsCompositeFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesTrendsCompositeFilterList) -> list:
+def _serialize_json(value: ResourcesTrendsCompositeFilterList) -> list:
     import capo_securityhub.types.resources_trends_composite_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.resources_trends_composite_filter.serialize_json(
+            capo_securityhub.types.resources_trends_composite_filter._serialize_json(
                 item
             )
         )

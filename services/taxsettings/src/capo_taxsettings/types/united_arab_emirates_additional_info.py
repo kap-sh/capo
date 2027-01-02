@@ -27,13 +27,13 @@ class UnitedArabEmiratesAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnitedArabEmiratesAdditionalInfo) -> dict:
+def _serialize_json(value: UnitedArabEmiratesAdditionalInfo) -> dict:
     out: dict = {}
     if "tax_registration_number_type" in value:
         import capo_taxsettings.types.uae_tax_registration_number_type
 
         out["taxRegistrationNumberType"] = (
-            capo_taxsettings.types.uae_tax_registration_number_type.serialize_json(
+            capo_taxsettings.types.uae_tax_registration_number_type._serialize_json(
                 value["tax_registration_number_type"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_json(value: UnitedArabEmiratesAdditionalInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UnitedArabEmiratesAdditionalInfo:
+def _deserialize_json(data: dict) -> UnitedArabEmiratesAdditionalInfo:
     out: UnitedArabEmiratesAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistrationNumberType") is not None:
         import capo_taxsettings.types.uae_tax_registration_number_type
 
         out["tax_registration_number_type"] = (
-            capo_taxsettings.types.uae_tax_registration_number_type.deserialize_json(
+            capo_taxsettings.types.uae_tax_registration_number_type._deserialize_json(
                 data["taxRegistrationNumberType"]
             )
         )

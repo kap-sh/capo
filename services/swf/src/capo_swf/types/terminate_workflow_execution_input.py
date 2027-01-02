@@ -29,7 +29,7 @@ class TerminateWorkflowExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TerminateWorkflowExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: TerminateWorkflowExecutionInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     out["workflowId"] = value["workflow_id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: TerminateWorkflowExecutionInput) -> dict:
     if "child_policy" in value:
         import capo_swf.types.child_policy
 
-        out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
+        out["childPolicy"] = capo_swf.types.child_policy._serialize_aws_json_1_0(
             value["child_policy"]
         )
     return out

@@ -11,7 +11,7 @@ LifecycleExecutionSnapshotResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LifecycleExecutionSnapshotResourceList:
+def _deserialize_json(data: list) -> LifecycleExecutionSnapshotResourceList:
     import capo_imagebuilder.types.lifecycle_execution_snapshot_resource
 
     out: LifecycleExecutionSnapshotResourceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LifecycleExecutionSnapshotResourceList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.lifecycle_execution_snapshot_resource.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_snapshot_resource._deserialize_json(
                 item
             )
         )

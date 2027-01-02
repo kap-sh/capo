@@ -8,6 +8,6 @@ class UpdateDestinationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDestinationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDestinationOutput:
     out: UpdateDestinationOutput = {}  # type: ignore[typeddict-item]
     return out

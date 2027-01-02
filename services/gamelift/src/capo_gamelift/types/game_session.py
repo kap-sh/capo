@@ -90,7 +90,7 @@ class GameSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameSession:
+def _deserialize_aws_json_1_1(data: dict) -> GameSession:
     out: GameSession = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:
         out["game_session_id"] = data["GameSessionId"]
@@ -103,14 +103,14 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["termination_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["TerminationTime"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
         import capo_gamelift.types.game_session_status
 
         out["status"] = (
-            capo_gamelift.types.game_session_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
         import capo_gamelift.types.game_session_status_reason
 
         out["status_reason"] = (
-            capo_gamelift.types.game_session_status_reason.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_status_reason._deserialize_aws_json_1_1(
                 data["StatusReason"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._deserialize_aws_json_1_1(
                 data["GameProperties"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
         import capo_gamelift.types.player_session_creation_policy
 
         out["player_session_creation_policy"] = (
-            capo_gamelift.types.player_session_creation_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_session_creation_policy._deserialize_aws_json_1_1(
                 data["PlayerSessionCreationPolicy"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_status._deserialize_aws_json_1_1(
                 data["PlayerGatewayStatus"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameSession:
+def _deserialize_cbor(data: dict) -> GameSession:
     out: GameSession = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionId") is not None:
         out["game_session_id"] = data["GameSessionId"]
@@ -191,13 +191,13 @@ def deserialize_cbor(data: dict) -> GameSession:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["termination_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["termination_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["TerminationTime"]
         )
     if data.get("CurrentPlayerSessionCount") is not None:
@@ -207,14 +207,14 @@ def deserialize_cbor(data: dict) -> GameSession:
     if data.get("Status") is not None:
         import capo_gamelift.types.game_session_status
 
-        out["status"] = capo_gamelift.types.game_session_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.game_session_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_gamelift.types.game_session_status_reason
 
         out["status_reason"] = (
-            capo_gamelift.types.game_session_status_reason.deserialize_cbor(
+            capo_gamelift.types.game_session_status_reason._deserialize_cbor(
                 data["StatusReason"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> GameSession:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
+            capo_gamelift.types.game_property_list._deserialize_cbor(
                 data["GameProperties"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_cbor(data: dict) -> GameSession:
         import capo_gamelift.types.player_session_creation_policy
 
         out["player_session_creation_policy"] = (
-            capo_gamelift.types.player_session_creation_policy.deserialize_cbor(
+            capo_gamelift.types.player_session_creation_policy._deserialize_cbor(
                 data["PlayerSessionCreationPolicy"]
             )
         )
@@ -254,20 +254,20 @@ def deserialize_cbor(data: dict) -> GameSession:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_cbor(
+            capo_gamelift.types.player_gateway_status._deserialize_cbor(
                 data["PlayerGatewayStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GameSession) -> dict[str, Any]:
+def _redact_sensitive(value: GameSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )

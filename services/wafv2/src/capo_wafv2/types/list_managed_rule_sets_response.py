@@ -19,7 +19,7 @@ class ListManagedRuleSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListManagedRuleSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListManagedRuleSetsResponse:
     out: ListManagedRuleSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListManagedRuleSetsResponse:
         import capo_wafv2.types.managed_rule_set_summaries
 
         out["managed_rule_sets"] = (
-            capo_wafv2.types.managed_rule_set_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_set_summaries._deserialize_aws_json_1_1(
                 data["ManagedRuleSets"]
             )
         )

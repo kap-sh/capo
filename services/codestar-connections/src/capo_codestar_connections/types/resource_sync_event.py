@@ -23,7 +23,7 @@ class ResourceSyncEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
     out: ResourceSyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         out["event"] = data["Event"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
         import capo_codestar_connections.types.timestamp
 
         out["time"] = (
-            capo_codestar_connections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.timestamp._deserialize_aws_json_1_0(
                 data["Time"]
             )
         )

@@ -35,7 +35,7 @@ _GetLogObjectResponseStream: TypeAlias = (
 GetLogObjectResponseStream: TypeAlias = AnyIterator[_GetLogObjectResponseStream]
 
 
-def deserialize_event_aws_json_1_1(
+def _deserialize_event_aws_json_1_1(
     message: Message, *, response: zapros.Response
 ) -> _GetLogObjectResponseStream:
     headers = message.headers
@@ -46,7 +46,7 @@ def deserialize_event_aws_json_1_1(
             case "InternalStreamingException":
                 import capo_cloudwatch_logs.errors.internal_streaming_exception
 
-                data = capo_cloudwatch_logs.errors.internal_streaming_exception.deserialize_event_aws_json_1_1(
+                data = capo_cloudwatch_logs.errors.internal_streaming_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_cloudwatch_logs.errors.internal_streaming_exception.InternalStreamingException(
@@ -69,7 +69,7 @@ def deserialize_event_aws_json_1_1(
             import capo_cloudwatch_logs.types.fields_data
 
             return {
-                "fields": capo_cloudwatch_logs.types.fields_data.deserialize_event_aws_json_1_1(
+                "fields": capo_cloudwatch_logs.types.fields_data._deserialize_event_aws_json_1_1(
                     message
                 )
             }

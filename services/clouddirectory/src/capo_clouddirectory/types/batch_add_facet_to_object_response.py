@@ -8,6 +8,6 @@ class BatchAddFacetToObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAddFacetToObjectResponse:
+def _deserialize_json(data: dict) -> BatchAddFacetToObjectResponse:
     out: BatchAddFacetToObjectResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -37,7 +37,7 @@ class SnapshotDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotDetail:
+def _deserialize_ec2_query(el: Element) -> SnapshotDetail:
     out: SnapshotDetail = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -70,13 +70,13 @@ def deserialize_ec2_query(el: Element) -> SnapshotDetail:
     if child_user_bucket is not None:
         import capo_ec2.types.user_bucket_details
 
-        out["user_bucket"] = capo_ec2.types.user_bucket_details.deserialize_ec2_query(
+        out["user_bucket"] = capo_ec2.types.user_bucket_details._deserialize_ec2_query(
             child_user_bucket
         )
     return out
 
 
-def redact_sensitive(value: SnapshotDetail) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

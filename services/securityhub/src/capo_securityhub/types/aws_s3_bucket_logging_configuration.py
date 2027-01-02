@@ -20,7 +20,7 @@ class AwsS3BucketLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketLoggingConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketLoggingConfiguration) -> dict:
     out: dict = {}
     if "destination_bucket_name" in value:
         out["DestinationBucketName"] = value["destination_bucket_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsS3BucketLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketLoggingConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketLoggingConfiguration:
     out: AwsS3BucketLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DestinationBucketName") is not None:
         out["destination_bucket_name"] = data["DestinationBucketName"]

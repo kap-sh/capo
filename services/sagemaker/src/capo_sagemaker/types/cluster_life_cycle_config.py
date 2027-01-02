@@ -23,7 +23,7 @@ class ClusterLifeCycleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterLifeCycleConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterLifeCycleConfig) -> dict:
     out: dict = {}
     if "source_s3_uri" in value:
         out["SourceS3Uri"] = value["source_s3_uri"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ClusterLifeCycleConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterLifeCycleConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterLifeCycleConfig:
     out: ClusterLifeCycleConfig = {}  # type: ignore[typeddict-item]
     if data.get("SourceS3Uri") is not None:
         out["source_s3_uri"] = data["SourceS3Uri"]

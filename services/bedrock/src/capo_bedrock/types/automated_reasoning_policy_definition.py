@@ -29,14 +29,14 @@ class AutomatedReasoningPolicyDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinition) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDefinition) -> dict:
     out: dict = {}
     out["version"] = value.get("version", "1")
     if "types" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition_type_list
 
         out["types"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_list.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_list._serialize_json(
                 value["types"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: AutomatedReasoningPolicyDefinition) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_list
 
         out["rules"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_list.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_list._serialize_json(
                 value["rules"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: AutomatedReasoningPolicyDefinition) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_list
 
         out["variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_list.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_list._serialize_json(
                 value["variables"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinition:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinition:
     out: AutomatedReasoningPolicyDefinition = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinition:
         import capo_bedrock.types.automated_reasoning_policy_definition_type_list
 
         out["types"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_list._deserialize_json(
                 data["types"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinition:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_list
 
         out["rules"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_list._deserialize_json(
                 data["rules"]
             )
         )
@@ -85,20 +85,20 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinition:
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_list
 
         out["variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_list._deserialize_json(
                 data["variables"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "types" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition_type_list
 
         out["types"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_type_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_list._redact_sensitive(
                 value["types"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyDefinition) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_list
 
         out["rules"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_list._redact_sensitive(
                 value["rules"]
             )
         )
@@ -114,7 +114,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyDefinition) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_definition_variable_list
 
         out["variables"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_variable_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_variable_list._redact_sensitive(
                 value["variables"]
             )
         )

@@ -33,7 +33,7 @@ class GetScheduledQueryHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetScheduledQueryHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetScheduledQueryHistoryRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     out["startTime"] = value["start_time"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: GetScheduledQueryHistoryRequest) -> dict:
         import capo_cloudwatch_logs.types.execution_status_list
 
         out["executionStatuses"] = (
-            capo_cloudwatch_logs.types.execution_status_list.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.execution_status_list._serialize_aws_json_1_1(
                 value["execution_statuses"]
             )
         )

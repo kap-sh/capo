@@ -19,12 +19,12 @@ class ListClusterAlertsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClusterAlertsResponse:
+def _deserialize_json(data: dict) -> ListClusterAlertsResponse:
     out: ListClusterAlertsResponse = {}  # type: ignore[typeddict-item]
     if data.get("alerts") is not None:
         import capo_medialive.types.__list_of_cluster_alert
 
-        out["alerts"] = capo_medialive.types.__list_of_cluster_alert.deserialize_json(
+        out["alerts"] = capo_medialive.types.__list_of_cluster_alert._deserialize_json(
             data["alerts"]
         )
     if data.get("nextToken") is not None:

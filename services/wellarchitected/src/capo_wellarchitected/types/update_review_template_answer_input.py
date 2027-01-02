@@ -34,21 +34,23 @@ class UpdateReviewTemplateAnswerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReviewTemplateAnswerInput) -> dict:
+def _serialize_json(value: UpdateReviewTemplateAnswerInput) -> dict:
     out: dict = {}
     if "selected_choices" in value:
         import capo_wellarchitected.types.selected_choices
 
         out["SelectedChoices"] = (
-            capo_wellarchitected.types.selected_choices.serialize_json(
+            capo_wellarchitected.types.selected_choices._serialize_json(
                 value["selected_choices"]
             )
         )
     if "choice_updates" in value:
         import capo_wellarchitected.types.choice_updates
 
-        out["ChoiceUpdates"] = capo_wellarchitected.types.choice_updates.serialize_json(
-            value["choice_updates"]
+        out["ChoiceUpdates"] = (
+            capo_wellarchitected.types.choice_updates._serialize_json(
+                value["choice_updates"]
+            )
         )
     if "notes" in value:
         out["Notes"] = value["notes"]
@@ -57,7 +59,7 @@ def serialize_json(value: UpdateReviewTemplateAnswerInput) -> dict:
     if "reason" in value:
         import capo_wellarchitected.types.answer_reason
 
-        out["Reason"] = capo_wellarchitected.types.answer_reason.serialize_json(
+        out["Reason"] = capo_wellarchitected.types.answer_reason._serialize_json(
             value["reason"]
         )
     return out

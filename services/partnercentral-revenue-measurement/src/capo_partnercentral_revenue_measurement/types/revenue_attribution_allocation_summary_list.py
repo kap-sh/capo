@@ -11,7 +11,7 @@ RevenueAttributionAllocationSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RevenueAttributionAllocationSummaryList:
+def _deserialize_cbor(data: list) -> RevenueAttributionAllocationSummaryList:
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary
 
     out: RevenueAttributionAllocationSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_cbor(data: list) -> RevenueAttributionAllocationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RevenueAttributionAllocationSummaryList) -> list[Any]:
+def _redact_sensitive(value: RevenueAttributionAllocationSummaryList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary
 
     return [
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary.redact_sensitive(
+        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary._redact_sensitive(
             item
         )
         for item in value

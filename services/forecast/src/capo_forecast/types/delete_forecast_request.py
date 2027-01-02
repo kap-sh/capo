@@ -14,7 +14,7 @@ class DeleteForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteForecastRequest) -> dict:
     out: dict = {}
     out["ForecastArn"] = value["forecast_arn"]
     return out

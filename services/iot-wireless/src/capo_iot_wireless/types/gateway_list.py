@@ -11,21 +11,21 @@ GatewayList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayList) -> list:
+def _serialize_json(value: GatewayList) -> list:
     import capo_iot_wireless.types.gateway_list_item
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.gateway_list_item.serialize_json(item))
+        out.append(capo_iot_wireless.types.gateway_list_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> GatewayList:
+def _deserialize_json(data: list) -> GatewayList:
     import capo_iot_wireless.types.gateway_list_item
 
     out: GatewayList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.gateway_list_item.deserialize_json(item))
+        out.append(capo_iot_wireless.types.gateway_list_item._deserialize_json(item))
     return out

@@ -31,12 +31,12 @@ TokenExchangeRequesterConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenExchangeRequesterConfigurationOutput:
+def _deserialize_json(data: dict) -> TokenExchangeRequesterConfigurationOutput:
     if data.get("requesterClientAuthenticationConfiguration") is not None:
         import capo_credentialbroker_control.types.client_authentication_configuration_output
 
         return {
-            "requesterClientAuthenticationConfiguration": capo_credentialbroker_control.types.client_authentication_configuration_output.deserialize_json(
+            "requesterClientAuthenticationConfiguration": capo_credentialbroker_control.types.client_authentication_configuration_output._deserialize_json(
                 data["requesterClientAuthenticationConfiguration"]
             )
         }

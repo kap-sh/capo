@@ -15,7 +15,7 @@ class StartDependencyInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDependencyInsightsRequest) -> dict:
+def _serialize_json(value: StartDependencyInsightsRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     if "client_token" in value:

@@ -51,7 +51,7 @@ class CreateTaskSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTaskSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTaskSetRequest) -> dict:
     out: dict = {}
     out["service"] = value["service"]
     out["cluster"] = value["cluster"]
@@ -62,35 +62,35 @@ def serialize_aws_json_1_1(value: CreateTaskSetRequest) -> dict:
         import capo_ecs.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
     if "load_balancers" in value:
         import capo_ecs.types.load_balancers
 
-        out["loadBalancers"] = capo_ecs.types.load_balancers.serialize_aws_json_1_1(
+        out["loadBalancers"] = capo_ecs.types.load_balancers._serialize_aws_json_1_1(
             value["load_balancers"]
         )
     if "service_registries" in value:
         import capo_ecs.types.service_registries
 
         out["serviceRegistries"] = (
-            capo_ecs.types.service_registries.serialize_aws_json_1_1(
+            capo_ecs.types.service_registries._serialize_aws_json_1_1(
                 value["service_registries"]
             )
         )
     if "launch_type" in value:
         import capo_ecs.types.launch_type
 
-        out["launchType"] = capo_ecs.types.launch_type.serialize_aws_json_1_1(
+        out["launchType"] = capo_ecs.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "capacity_provider_strategy" in value:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacityProviderStrategy"] = (
-            capo_ecs.types.capacity_provider_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._serialize_aws_json_1_1(
                 value["capacity_provider_strategy"]
             )
         )
@@ -99,11 +99,11 @@ def serialize_aws_json_1_1(value: CreateTaskSetRequest) -> dict:
     if "scale" in value:
         import capo_ecs.types.scale
 
-        out["scale"] = capo_ecs.types.scale.serialize_aws_json_1_1(value["scale"])
+        out["scale"] = capo_ecs.types.scale._serialize_aws_json_1_1(value["scale"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

@@ -17,12 +17,12 @@ class ListDiscoveryStatusesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDiscoveryStatusesResponse:
+def _deserialize_json(data: dict) -> ListDiscoveryStatusesResponse:
     out: ListDiscoveryStatusesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apiportal.types.discovery_status_list
 
-        out["items"] = capo_apiportal.types.discovery_status_list.deserialize_json(
+        out["items"] = capo_apiportal.types.discovery_status_list._deserialize_json(
             data["items"]
         )
     else:

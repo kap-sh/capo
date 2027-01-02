@@ -9,5 +9,5 @@ ManagedThingAssociationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ManagedThingAssociationStatus:
+def _deserialize_json(data: str) -> ManagedThingAssociationStatus:
     return cast(ManagedThingAssociationStatus, data)

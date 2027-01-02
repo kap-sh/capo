@@ -18,6 +18,6 @@ class GetLoggerDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoggerDefinitionVersionRequest) -> dict:
+def _serialize_json(value: GetLoggerDefinitionVersionRequest) -> dict:
     out: dict = {}
     return out

@@ -9,9 +9,9 @@ MediaStorageConfigurationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStorageConfigurationStatus) -> str:
+def _serialize_json(value: MediaStorageConfigurationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaStorageConfigurationStatus:
+def _deserialize_json(data: str) -> MediaStorageConfigurationStatus:
     return cast(MediaStorageConfigurationStatus, data)

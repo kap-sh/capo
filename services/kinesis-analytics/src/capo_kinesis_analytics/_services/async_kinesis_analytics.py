@@ -178,7 +178,7 @@ class AsyncKinesisAnalyticsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -254,7 +254,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationCloudWatchLoggingOption")
         )
         input_: capo_kinesis_analytics.types.add_application_cloud_watch_logging_option_request.AddApplicationCloudWatchLoggingOptionRequest = {
@@ -311,7 +311,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationInput")
         )
         input_: capo_kinesis_analytics.types.add_application_input_request.AddApplicationInputRequest = {
@@ -369,7 +369,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AddApplicationInputProcessingConfiguration"),
         )
@@ -427,7 +427,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationOutput")
         )
         input_: capo_kinesis_analytics.types.add_application_output_request.AddApplicationOutputRequest = {
@@ -483,7 +483,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddApplicationReferenceDataSource")
         )
         input_: capo_kinesis_analytics.types.add_application_reference_data_source_request.AddApplicationReferenceDataSourceRequest = {
@@ -554,7 +554,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_kinesis_analytics.types.create_application_request.CreateApplicationRequest = {
@@ -617,7 +617,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_kinesis_analytics.types.delete_application_request.DeleteApplicationRequest = {
@@ -672,7 +672,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteApplicationCloudWatchLoggingOption"),
         )
@@ -729,7 +729,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteApplicationInputProcessingConfiguration"),
         )
@@ -786,7 +786,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationOutput")
         )
         input_: capo_kinesis_analytics.types.delete_application_output_request.DeleteApplicationOutputRequest = {
@@ -842,7 +842,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationReferenceDataSource")
         )
         input_: capo_kinesis_analytics.types.delete_application_reference_data_source_request.DeleteApplicationReferenceDataSourceRequest = {
@@ -891,7 +891,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplication")
         )
         input_: capo_kinesis_analytics.types.describe_application_request.DescribeApplicationRequest = {
@@ -956,7 +956,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DiscoverInputSchema")
         )
         input_: capo_kinesis_analytics.types.discover_input_schema_request.DiscoverInputSchemaRequest = {}
@@ -1017,7 +1017,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_kinesis_analytics.types.list_applications_request.ListApplicationsRequest = {}
@@ -1069,7 +1069,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kinesis_analytics.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1121,7 +1121,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_kinesis_analytics.types.start_application_request.StartApplicationRequest = {
@@ -1172,7 +1172,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_kinesis_analytics.types.stop_application_request.StopApplicationRequest = {
@@ -1224,7 +1224,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kinesis_analytics.types.tag_resource_request.TagResourceRequest = {
@@ -1277,7 +1277,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kinesis_analytics.types.untag_resource_request.UntagResourceRequest = {
@@ -1333,7 +1333,7 @@ class AsyncKinesisAnalyticsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_kinesis_analytics.types.update_application_request.UpdateApplicationRequest = {

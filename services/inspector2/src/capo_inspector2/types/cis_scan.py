@@ -43,7 +43,7 @@ class CisScan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CisScan:
+def _deserialize_json(data: dict) -> CisScan:
     out: CisScan = {}  # type: ignore[typeddict-item]
     if data.get("scanArn") is not None:
         out["scan_arn"] = data["scanArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CisScan:
     if data.get("status") is not None:
         import capo_inspector2.types.cis_scan_status
 
-        out["status"] = capo_inspector2.types.cis_scan_status.deserialize_json(
+        out["status"] = capo_inspector2.types.cis_scan_status._deserialize_json(
             data["status"]
         )
     if data.get("scanName") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> CisScan:
     if data.get("scanDate") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["scan_date"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["scan_date"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["scanDate"]
         )
     if data.get("failedChecks") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CisScan:
     if data.get("targets") is not None:
         import capo_inspector2.types.cis_targets
 
-        out["targets"] = capo_inspector2.types.cis_targets.deserialize_json(
+        out["targets"] = capo_inspector2.types.cis_targets._deserialize_json(
             data["targets"]
         )
     if data.get("scheduledBy") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CisScan:
         import capo_inspector2.types.cis_security_level
 
         out["security_level"] = (
-            capo_inspector2.types.cis_security_level.deserialize_json(
+            capo_inspector2.types.cis_security_level._deserialize_json(
                 data["securityLevel"]
             )
         )

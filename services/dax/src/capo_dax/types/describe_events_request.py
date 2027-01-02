@@ -29,26 +29,26 @@ class DescribeEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["SourceName"] = value["source_name"]
     if "source_type" in value:
         import capo_dax.types.source_type
 
-        out["SourceType"] = capo_dax.types.source_type.serialize_aws_json_1_1(
+        out["SourceType"] = capo_dax.types.source_type._serialize_aws_json_1_1(
             value["source_type"]
         )
     if "start_time" in value:
         import capo_dax.types.t_stamp
 
-        out["StartTime"] = capo_dax.types.t_stamp.serialize_aws_json_1_1(
+        out["StartTime"] = capo_dax.types.t_stamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_dax.types.t_stamp
 
-        out["EndTime"] = capo_dax.types.t_stamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_dax.types.t_stamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "duration" in value:

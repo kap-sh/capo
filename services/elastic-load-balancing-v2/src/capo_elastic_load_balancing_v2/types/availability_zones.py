@@ -13,26 +13,26 @@ AvailabilityZones: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailabilityZones:
+def _deserialize_query(el: Element) -> AvailabilityZones:
     import capo_elastic_load_balancing_v2.types.availability_zone
 
     out: AvailabilityZones = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.availability_zone.deserialize_query(
+            capo_elastic_load_balancing_v2.types.availability_zone._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AvailabilityZones:
+def _deserialize_query_flat(parent: Element, tag: str) -> AvailabilityZones:
     import capo_elastic_load_balancing_v2.types.availability_zone
 
     out: AvailabilityZones = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.availability_zone.deserialize_query(
+            capo_elastic_load_balancing_v2.types.availability_zone._deserialize_query(
                 child
             )
         )

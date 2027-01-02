@@ -11,18 +11,18 @@ __listOfHlsCaptionLanguageMapping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHlsCaptionLanguageMapping) -> list:
+def _serialize_json(value: __listOfHlsCaptionLanguageMapping) -> list:
     import capo_mediaconvert.types.hls_caption_language_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.hls_caption_language_mapping.serialize_json(item)
+            capo_mediaconvert.types.hls_caption_language_mapping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfHlsCaptionLanguageMapping:
+def _deserialize_json(data: list) -> __listOfHlsCaptionLanguageMapping:
     import capo_mediaconvert.types.hls_caption_language_mapping
 
     out: __listOfHlsCaptionLanguageMapping = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfHlsCaptionLanguageMapping:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.hls_caption_language_mapping.deserialize_json(item)
+            capo_mediaconvert.types.hls_caption_language_mapping._deserialize_json(item)
         )
     return out

@@ -13,20 +13,20 @@ LaunchTemplateBlockDeviceMappingList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateBlockDeviceMappingList:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateBlockDeviceMappingList:
     import capo_ec2.types.launch_template_block_device_mapping
 
     out: LaunchTemplateBlockDeviceMappingList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.launch_template_block_device_mapping.deserialize_ec2_query(
+            capo_ec2.types.launch_template_block_device_mapping._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> LaunchTemplateBlockDeviceMappingList:
     import capo_ec2.types.launch_template_block_device_mapping
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: LaunchTemplateBlockDeviceMappingList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.launch_template_block_device_mapping.deserialize_ec2_query(
+            capo_ec2.types.launch_template_block_device_mapping._deserialize_ec2_query(
                 child
             )
         )

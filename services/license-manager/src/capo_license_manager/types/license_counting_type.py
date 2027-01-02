@@ -11,9 +11,9 @@ LicenseCountingType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseCountingType) -> str:
+def _serialize_aws_json_1_1(value: LicenseCountingType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LicenseCountingType:
+def _deserialize_aws_json_1_1(data: str) -> LicenseCountingType:
     return cast(LicenseCountingType, data)

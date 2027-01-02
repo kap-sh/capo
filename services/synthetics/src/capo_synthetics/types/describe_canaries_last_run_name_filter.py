@@ -11,5 +11,5 @@ DescribeCanariesLastRunNameFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCanariesLastRunNameFilter) -> list:
+def _serialize_json(value: DescribeCanariesLastRunNameFilter) -> list:
     return list(value)

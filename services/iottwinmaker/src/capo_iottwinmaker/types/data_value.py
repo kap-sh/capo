@@ -40,7 +40,7 @@ class DataValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataValue) -> dict:
+def _serialize_json(value: DataValue) -> dict:
     out: dict = {}
     if "boolean_value" in value:
         out["booleanValue"] = value["boolean_value"]
@@ -63,20 +63,20 @@ def serialize_json(value: DataValue) -> dict:
     if "list_value" in value:
         import capo_iottwinmaker.types.data_value_list
 
-        out["listValue"] = capo_iottwinmaker.types.data_value_list.serialize_json(
+        out["listValue"] = capo_iottwinmaker.types.data_value_list._serialize_json(
             value["list_value"]
         )
     if "map_value" in value:
         import capo_iottwinmaker.types.data_value_map
 
-        out["mapValue"] = capo_iottwinmaker.types.data_value_map.serialize_json(
+        out["mapValue"] = capo_iottwinmaker.types.data_value_map._serialize_json(
             value["map_value"]
         )
     if "relationship_value" in value:
         import capo_iottwinmaker.types.relationship_value
 
         out["relationshipValue"] = (
-            capo_iottwinmaker.types.relationship_value.serialize_json(
+            capo_iottwinmaker.types.relationship_value._serialize_json(
                 value["relationship_value"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: DataValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataValue:
+def _deserialize_json(data: dict) -> DataValue:
     out: DataValue = {}  # type: ignore[typeddict-item]
     if data.get("booleanValue") is not None:
         out["boolean_value"] = data["booleanValue"]
@@ -100,20 +100,20 @@ def deserialize_json(data: dict) -> DataValue:
     if data.get("listValue") is not None:
         import capo_iottwinmaker.types.data_value_list
 
-        out["list_value"] = capo_iottwinmaker.types.data_value_list.deserialize_json(
+        out["list_value"] = capo_iottwinmaker.types.data_value_list._deserialize_json(
             data["listValue"]
         )
     if data.get("mapValue") is not None:
         import capo_iottwinmaker.types.data_value_map
 
-        out["map_value"] = capo_iottwinmaker.types.data_value_map.deserialize_json(
+        out["map_value"] = capo_iottwinmaker.types.data_value_map._deserialize_json(
             data["mapValue"]
         )
     if data.get("relationshipValue") is not None:
         import capo_iottwinmaker.types.relationship_value
 
         out["relationship_value"] = (
-            capo_iottwinmaker.types.relationship_value.deserialize_json(
+            capo_iottwinmaker.types.relationship_value._deserialize_json(
                 data["relationshipValue"]
             )
         )

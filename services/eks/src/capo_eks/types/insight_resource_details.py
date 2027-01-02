@@ -11,12 +11,12 @@ InsightResourceDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightResourceDetails:
+def _deserialize_json(data: list) -> InsightResourceDetails:
     import capo_eks.types.insight_resource_detail
 
     out: InsightResourceDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.insight_resource_detail.deserialize_json(item))
+        out.append(capo_eks.types.insight_resource_detail._deserialize_json(item))
     return out

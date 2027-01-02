@@ -64,7 +64,7 @@ class ProvisionProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionProductInput) -> dict:
+def _serialize_aws_json_1_1(value: ProvisionProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: ProvisionProductInput) -> dict:
         import capo_service_catalog.types.provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.provisioning_parameters.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_parameters._serialize_aws_json_1_1(
                 value["provisioning_parameters"]
             )
         )
@@ -93,21 +93,21 @@ def serialize_aws_json_1_1(value: ProvisionProductInput) -> dict:
         import capo_service_catalog.types.provisioning_preferences
 
         out["ProvisioningPreferences"] = (
-            capo_service_catalog.types.provisioning_preferences.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_preferences._serialize_aws_json_1_1(
                 value["provisioning_preferences"]
             )
         )
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_service_catalog.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "notification_arns" in value:
         import capo_service_catalog.types.notification_arns
 
         out["NotificationArns"] = (
-            capo_service_catalog.types.notification_arns.serialize_aws_json_1_1(
+            capo_service_catalog.types.notification_arns._serialize_aws_json_1_1(
                 value["notification_arns"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: ProvisionProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisionProductInput) -> dict:
+def _serialize_cbor(value: ProvisionProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -137,7 +137,7 @@ def serialize_cbor(value: ProvisionProductInput) -> dict:
         import capo_service_catalog.types.provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_service_catalog.types.provisioning_parameters.serialize_cbor(
+            capo_service_catalog.types.provisioning_parameters._serialize_cbor(
                 value["provisioning_parameters"]
             )
         )
@@ -145,19 +145,19 @@ def serialize_cbor(value: ProvisionProductInput) -> dict:
         import capo_service_catalog.types.provisioning_preferences
 
         out["ProvisioningPreferences"] = (
-            capo_service_catalog.types.provisioning_preferences.serialize_cbor(
+            capo_service_catalog.types.provisioning_preferences._serialize_cbor(
                 value["provisioning_preferences"]
             )
         )
     if "tags" in value:
         import capo_service_catalog.types.tags
 
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_service_catalog.types.tags._serialize_cbor(value["tags"])
     if "notification_arns" in value:
         import capo_service_catalog.types.notification_arns
 
         out["NotificationArns"] = (
-            capo_service_catalog.types.notification_arns.serialize_cbor(
+            capo_service_catalog.types.notification_arns._serialize_cbor(
                 value["notification_arns"]
             )
         )

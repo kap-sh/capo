@@ -19,21 +19,21 @@ class IngestionStreamS3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStreamS3Source) -> dict:
+def _serialize_json(value: IngestionStreamS3Source) -> dict:
     out: dict = {}
     out["SqsArn"] = value["sqs_arn"]
     if "buckets" in value:
         import capo_opensearch.types.ingestion_stream_bucket_configs
 
         out["Buckets"] = (
-            capo_opensearch.types.ingestion_stream_bucket_configs.serialize_json(
+            capo_opensearch.types.ingestion_stream_bucket_configs._serialize_json(
                 value["buckets"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IngestionStreamS3Source:
+def _deserialize_json(data: dict) -> IngestionStreamS3Source:
     out: IngestionStreamS3Source = {}  # type: ignore[typeddict-item]
     if data.get("SqsArn") is not None:
         out["sqs_arn"] = data["SqsArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> IngestionStreamS3Source:
         import capo_opensearch.types.ingestion_stream_bucket_configs
 
         out["buckets"] = (
-            capo_opensearch.types.ingestion_stream_bucket_configs.deserialize_json(
+            capo_opensearch.types.ingestion_stream_bucket_configs._deserialize_json(
                 data["Buckets"]
             )
         )

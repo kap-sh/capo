@@ -19,13 +19,13 @@ class ListMonitoringExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMonitoringExecutionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMonitoringExecutionsResponse:
     out: ListMonitoringExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringExecutionSummaries") is not None:
         import capo_sagemaker.types.monitoring_execution_summary_list
 
         out["monitoring_execution_summaries"] = (
-            capo_sagemaker.types.monitoring_execution_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_execution_summary_list._deserialize_aws_json_1_1(
                 data["MonitoringExecutionSummaries"]
             )
         )

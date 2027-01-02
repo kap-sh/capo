@@ -17,7 +17,7 @@ class CreateAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAuthorizerResponse:
+def _deserialize_json(data: dict) -> CreateAuthorizerResponse:
     out: CreateAuthorizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizerName") is not None:
         out["authorizer_name"] = data["authorizerName"]

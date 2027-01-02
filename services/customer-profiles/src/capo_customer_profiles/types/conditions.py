@@ -20,29 +20,31 @@ class Conditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Conditions) -> dict:
+def _serialize_json(value: Conditions) -> dict:
     out: dict = {}
     if "range" in value:
         import capo_customer_profiles.types.range
 
-        out["Range"] = capo_customer_profiles.types.range.serialize_json(value["range"])
+        out["Range"] = capo_customer_profiles.types.range._serialize_json(
+            value["range"]
+        )
     if "object_count" in value:
         out["ObjectCount"] = value["object_count"]
     if "threshold" in value:
         import capo_customer_profiles.types.threshold
 
-        out["Threshold"] = capo_customer_profiles.types.threshold.serialize_json(
+        out["Threshold"] = capo_customer_profiles.types.threshold._serialize_json(
             value["threshold"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Conditions:
+def _deserialize_json(data: dict) -> Conditions:
     out: Conditions = {}  # type: ignore[typeddict-item]
     if data.get("Range") is not None:
         import capo_customer_profiles.types.range
 
-        out["range"] = capo_customer_profiles.types.range.deserialize_json(
+        out["range"] = capo_customer_profiles.types.range._deserialize_json(
             data["Range"]
         )
     if data.get("ObjectCount") is not None:
@@ -50,7 +52,7 @@ def deserialize_json(data: dict) -> Conditions:
     if data.get("Threshold") is not None:
         import capo_customer_profiles.types.threshold
 
-        out["threshold"] = capo_customer_profiles.types.threshold.deserialize_json(
+        out["threshold"] = capo_customer_profiles.types.threshold._deserialize_json(
             data["Threshold"]
         )
     return out

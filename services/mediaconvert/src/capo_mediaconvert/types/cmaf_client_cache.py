@@ -10,9 +10,9 @@ CmafClientCache: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafClientCache) -> str:
+def _serialize_json(value: CmafClientCache) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafClientCache:
+def _deserialize_json(data: str) -> CmafClientCache:
     return cast(CmafClientCache, data)

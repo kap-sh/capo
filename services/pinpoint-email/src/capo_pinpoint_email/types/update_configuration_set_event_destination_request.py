@@ -24,12 +24,12 @@ class UpdateConfigurationSetEventDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationSetEventDestinationRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationSetEventDestinationRequest) -> dict:
     out: dict = {}
     import capo_pinpoint_email.types.event_destination_definition
 
     out["EventDestination"] = (
-        capo_pinpoint_email.types.event_destination_definition.serialize_json(
+        capo_pinpoint_email.types.event_destination_definition._serialize_json(
             value["event_destination"]
         )
     )

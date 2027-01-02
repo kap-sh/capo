@@ -21,13 +21,13 @@ class UserPreferenceOverrideConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPreferenceOverrideConfigurationInput) -> dict:
+def _serialize_json(value: UserPreferenceOverrideConfigurationInput) -> dict:
     out: dict = {}
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input._serialize_json(
                 value["extraction"]
             )
         )
@@ -35,20 +35,22 @@ def serialize_json(value: UserPreferenceOverrideConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input._serialize_json(
                 value["consolidation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UserPreferenceOverrideConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UserPreferenceOverrideConfigurationInput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_override_extraction_configuration_input._redact_sensitive(
                 value["extraction"]
             )
         )
@@ -56,7 +58,7 @@ def redact_sensitive(value: UserPreferenceOverrideConfigurationInput) -> dict[st
         import capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input._redact_sensitive(
                 value["consolidation"]
             )
         )

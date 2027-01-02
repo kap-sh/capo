@@ -9,12 +9,12 @@ IpAddressList: TypeAlias = list["capo_ssm_sap.types.ip_address_member.IpAddressM
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IpAddressList:
+def _deserialize_json(data: list) -> IpAddressList:
     import capo_ssm_sap.types.ip_address_member
 
     out: IpAddressList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.ip_address_member.deserialize_json(item))
+        out.append(capo_ssm_sap.types.ip_address_member._deserialize_json(item))
     return out

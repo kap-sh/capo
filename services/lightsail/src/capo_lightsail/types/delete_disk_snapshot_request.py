@@ -14,7 +14,7 @@ class DeleteDiskSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDiskSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDiskSnapshotRequest) -> dict:
     out: dict = {}
     out["diskSnapshotName"] = value["disk_snapshot_name"]
     return out

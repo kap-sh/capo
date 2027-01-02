@@ -26,13 +26,13 @@ class GuardrailAutomatedReasoningImpossibleFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningImpossibleFinding:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningImpossibleFinding:
     out: GuardrailAutomatedReasoningImpossibleFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation
 
         out["translation"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation._deserialize_json(
                 data["translation"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningImpossibleFinding
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_rule_list
 
         out["contradicting_rules"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_rule_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_rule_list._deserialize_json(
                 data["contradictingRules"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningImpossibleFinding
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning._deserialize_json(
                 data["logicWarning"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningImpossibleFinding,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -63,7 +63,7 @@ def redact_sensitive(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation
 
         out["translation"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation._redact_sensitive(
                 value["translation"]
             )
         )
@@ -71,7 +71,7 @@ def redact_sensitive(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning._redact_sensitive(
                 value["logic_warning"]
             )
         )

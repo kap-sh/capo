@@ -11,5 +11,5 @@ SourceServerArnsFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServerArnsFilter) -> list:
+def _serialize_json(value: SourceServerArnsFilter) -> list:
     return list(value)

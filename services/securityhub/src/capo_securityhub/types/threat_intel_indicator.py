@@ -32,13 +32,15 @@ class ThreatIntelIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatIntelIndicator) -> dict:
+def _serialize_json(value: ThreatIntelIndicator) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_securityhub.types.threat_intel_indicator_type
 
-        out["Type"] = capo_securityhub.types.threat_intel_indicator_type.serialize_json(
-            value["type"]
+        out["Type"] = (
+            capo_securityhub.types.threat_intel_indicator_type._serialize_json(
+                value["type"]
+            )
         )
     if "value" in value:
         out["Value"] = value["value"]
@@ -46,7 +48,7 @@ def serialize_json(value: ThreatIntelIndicator) -> dict:
         import capo_securityhub.types.threat_intel_indicator_category
 
         out["Category"] = (
-            capo_securityhub.types.threat_intel_indicator_category.serialize_json(
+            capo_securityhub.types.threat_intel_indicator_category._serialize_json(
                 value["category"]
             )
         )
@@ -59,13 +61,13 @@ def serialize_json(value: ThreatIntelIndicator) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ThreatIntelIndicator:
+def _deserialize_json(data: dict) -> ThreatIntelIndicator:
     out: ThreatIntelIndicator = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_securityhub.types.threat_intel_indicator_type
 
         out["type"] = (
-            capo_securityhub.types.threat_intel_indicator_type.deserialize_json(
+            capo_securityhub.types.threat_intel_indicator_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_json(data: dict) -> ThreatIntelIndicator:
         import capo_securityhub.types.threat_intel_indicator_category
 
         out["category"] = (
-            capo_securityhub.types.threat_intel_indicator_category.deserialize_json(
+            capo_securityhub.types.threat_intel_indicator_category._deserialize_json(
                 data["Category"]
             )
         )

@@ -40,7 +40,7 @@ class NetworkActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkActivity:
+def _deserialize_json(data: dict) -> NetworkActivity:
     out: NetworkActivity = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:
         out["protocol"] = data["protocol"]
@@ -55,35 +55,35 @@ def deserialize_json(data: dict) -> NetworkActivity:
     if data.get("ports") is not None:
         import capo_guardduty.types.network_ports
 
-        out["ports"] = capo_guardduty.types.network_ports.deserialize_json(
+        out["ports"] = capo_guardduty.types.network_ports._deserialize_json(
             data["ports"]
         )
     if data.get("traffic") is not None:
         import capo_guardduty.types.network_traffic
 
-        out["traffic"] = capo_guardduty.types.network_traffic.deserialize_json(
+        out["traffic"] = capo_guardduty.types.network_traffic._deserialize_json(
             data["traffic"]
         )
     if data.get("anomaly") is not None:
         import capo_guardduty.types.network_anomaly
 
-        out["anomaly"] = capo_guardduty.types.network_anomaly.deserialize_json(
+        out["anomaly"] = capo_guardduty.types.network_anomaly._deserialize_json(
             data["anomaly"]
         )
     if data.get("dns") is not None:
         import capo_guardduty.types.dns_context
 
-        out["dns"] = capo_guardduty.types.dns_context.deserialize_json(data["dns"])
+        out["dns"] = capo_guardduty.types.dns_context._deserialize_json(data["dns"])
     if data.get("counts") is not None:
         import capo_guardduty.types.network_counts
 
-        out["counts"] = capo_guardduty.types.network_counts.deserialize_json(
+        out["counts"] = capo_guardduty.types.network_counts._deserialize_json(
             data["counts"]
         )
     if data.get("enrichment") is not None:
         import capo_guardduty.types.enrichment
 
-        out["enrichment"] = capo_guardduty.types.enrichment.deserialize_json(
+        out["enrichment"] = capo_guardduty.types.enrichment._deserialize_json(
             data["enrichment"]
         )
     return out

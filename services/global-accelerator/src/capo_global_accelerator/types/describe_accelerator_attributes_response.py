@@ -16,13 +16,13 @@ class DescribeAcceleratorAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAcceleratorAttributesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAcceleratorAttributesResponse:
     out: DescribeAcceleratorAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorAttributes") is not None:
         import capo_global_accelerator.types.accelerator_attributes
 
         out["accelerator_attributes"] = (
-            capo_global_accelerator.types.accelerator_attributes.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.accelerator_attributes._deserialize_aws_json_1_1(
                 data["AcceleratorAttributes"]
             )
         )

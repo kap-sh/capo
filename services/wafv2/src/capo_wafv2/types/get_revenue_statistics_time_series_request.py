@@ -42,44 +42,44 @@ class GetRevenueStatisticsTimeSeriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRevenueStatisticsTimeSeriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRevenueStatisticsTimeSeriesRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.time_series_statistic_type
 
     out["StatisticType"] = (
-        capo_wafv2.types.time_series_statistic_type.serialize_aws_json_1_1(
+        capo_wafv2.types.time_series_statistic_type._serialize_aws_json_1_1(
             value["statistic_type"]
         )
     )
     import capo_wafv2.types.time_window
 
-    out["TimeWindow"] = capo_wafv2.types.time_window.serialize_aws_json_1_1(
+    out["TimeWindow"] = capo_wafv2.types.time_window._serialize_aws_json_1_1(
         value["time_window"]
     )
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     import capo_wafv2.types.interval_type
 
-    out["Interval"] = capo_wafv2.types.interval_type.serialize_aws_json_1_1(
+    out["Interval"] = capo_wafv2.types.interval_type._serialize_aws_json_1_1(
         value["interval"]
     )
     import capo_wafv2.types.currency
 
-    out["Currency"] = capo_wafv2.types.currency.serialize_aws_json_1_1(
+    out["Currency"] = capo_wafv2.types.currency._serialize_aws_json_1_1(
         value["currency"]
     )
     if "group_by" in value:
         import capo_wafv2.types.group_by_type
 
-        out["GroupBy"] = capo_wafv2.types.group_by_type.serialize_aws_json_1_1(
+        out["GroupBy"] = capo_wafv2.types.group_by_type._serialize_aws_json_1_1(
             value["group_by"]
         )
     if "filters" in value:
         import capo_wafv2.types.monetization_filter_list
 
         out["Filters"] = (
-            capo_wafv2.types.monetization_filter_list.serialize_aws_json_1_1(
+            capo_wafv2.types.monetization_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

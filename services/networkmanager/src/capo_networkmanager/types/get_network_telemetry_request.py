@@ -45,6 +45,6 @@ class GetNetworkTelemetryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkTelemetryRequest) -> dict:
+def _serialize_json(value: GetNetworkTelemetryRequest) -> dict:
     out: dict = {}
     return out

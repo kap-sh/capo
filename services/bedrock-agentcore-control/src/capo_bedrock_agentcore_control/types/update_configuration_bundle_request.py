@@ -54,7 +54,7 @@ class UpdateConfigurationBundleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -66,14 +66,14 @@ def serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
         import capo_bedrock_agentcore_control.types.component_configuration_map
 
         out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.serialize_json(
+            capo_bedrock_agentcore_control.types.component_configuration_map._serialize_json(
                 value["components"]
             )
         )
     import capo_bedrock_agentcore_control.types.configuration_bundle_version_list
 
     out["parentVersionIds"] = (
-        capo_bedrock_agentcore_control.types.configuration_bundle_version_list.serialize_json(
+        capo_bedrock_agentcore_control.types.configuration_bundle_version_list._serialize_json(
             value["parent_version_ids"]
         )
     )
@@ -84,7 +84,7 @@ def serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
         import capo_bedrock_agentcore_control.types.version_created_by_source
 
         out["createdBy"] = (
-            capo_bedrock_agentcore_control.types.version_created_by_source.serialize_json(
+            capo_bedrock_agentcore_control.types.version_created_by_source._serialize_json(
                 value["created_by"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: UpdateConfigurationBundleRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateConfigurationBundleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConfigurationBundleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -101,7 +101,7 @@ def redact_sensitive(value: UpdateConfigurationBundleRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.component_configuration_map
 
         out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.redact_sensitive(
+            capo_bedrock_agentcore_control.types.component_configuration_map._redact_sensitive(
                 value["components"]
             )
         )

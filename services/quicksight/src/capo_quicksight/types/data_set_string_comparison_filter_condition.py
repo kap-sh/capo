@@ -19,12 +19,12 @@ class DataSetStringComparisonFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetStringComparisonFilterCondition) -> dict:
+def _serialize_json(value: DataSetStringComparisonFilterCondition) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_set_string_comparison_filter_operator
 
     out["Operator"] = (
-        capo_quicksight.types.data_set_string_comparison_filter_operator.serialize_json(
+        capo_quicksight.types.data_set_string_comparison_filter_operator._serialize_json(
             value["operator"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: DataSetStringComparisonFilterCondition) -> dict:
         import capo_quicksight.types.data_set_string_filter_value
 
         out["Value"] = (
-            capo_quicksight.types.data_set_string_filter_value.serialize_json(
+            capo_quicksight.types.data_set_string_filter_value._serialize_json(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetStringComparisonFilterCondition:
+def _deserialize_json(data: dict) -> DataSetStringComparisonFilterCondition:
     out: DataSetStringComparisonFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Operator") is not None:
         import capo_quicksight.types.data_set_string_comparison_filter_operator
 
         out["operator"] = (
-            capo_quicksight.types.data_set_string_comparison_filter_operator.deserialize_json(
+            capo_quicksight.types.data_set_string_comparison_filter_operator._deserialize_json(
                 data["Operator"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> DataSetStringComparisonFilterCondition:
         import capo_quicksight.types.data_set_string_filter_value
 
         out["value"] = (
-            capo_quicksight.types.data_set_string_filter_value.deserialize_json(
+            capo_quicksight.types.data_set_string_filter_value._deserialize_json(
                 data["Value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSetStringComparisonFilterCondition) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetStringComparisonFilterCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_quicksight.types.data_set_string_filter_value
 
         out["value"] = (
-            capo_quicksight.types.data_set_string_filter_value.redact_sensitive(
+            capo_quicksight.types.data_set_string_filter_value._redact_sensitive(
                 value["value"]
             )
         )

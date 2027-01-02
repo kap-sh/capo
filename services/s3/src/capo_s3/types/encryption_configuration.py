@@ -21,19 +21,19 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EncryptionConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EncryptionConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "replica_kms_key_id" in value:
         SubElement(el, "ReplicaKmsKeyID").text = str(value["replica_kms_key_id"])
     if "use_source_multi_region_key" in value:
         import capo_s3.types.use_source_multi_region_key
 
-        capo_s3.types.use_source_multi_region_key.serialize_xml(
+        capo_s3.types.use_source_multi_region_key._serialize_xml(
             value["use_source_multi_region_key"], el, "UseSourceMultiRegionKey"
         )
 
 
-def deserialize_xml(el: Element) -> EncryptionConfiguration:
+def _deserialize_xml(el: Element) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     child_replica_kms_key_id = el.find("ReplicaKmsKeyID")
     if child_replica_kms_key_id is not None:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> EncryptionConfiguration:
         import capo_s3.types.use_source_multi_region_key
 
         out["use_source_multi_region_key"] = (
-            capo_s3.types.use_source_multi_region_key.deserialize_xml(
+            capo_s3.types.use_source_multi_region_key._deserialize_xml(
                 child_use_source_multi_region_key
             )
         )

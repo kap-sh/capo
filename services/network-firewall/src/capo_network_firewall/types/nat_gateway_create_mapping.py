@@ -26,14 +26,14 @@ class NatGatewayCreateMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NatGatewayCreateMapping) -> dict:
+def _serialize_aws_json_1_0(value: NatGatewayCreateMapping) -> dict:
     out: dict = {}
     out["SubnetId"] = value["subnet_id"]
     if "allocation_ids" in value:
         import capo_network_firewall.types.nat_gateway_allocation_id_list
 
         out["AllocationIds"] = (
-            capo_network_firewall.types.nat_gateway_allocation_id_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_allocation_id_list._serialize_aws_json_1_0(
                 value["allocation_ids"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_aws_json_1_0(value: NatGatewayCreateMapping) -> dict:
         import capo_network_firewall.types.nat_gateway_private_ip_list
 
         out["PrivateIps"] = (
-            capo_network_firewall.types.nat_gateway_private_ip_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_private_ip_list._serialize_aws_json_1_0(
                 value["private_ips"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NatGatewayCreateMapping:
+def _deserialize_aws_json_1_0(data: dict) -> NatGatewayCreateMapping:
     out: NatGatewayCreateMapping = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> NatGatewayCreateMapping:
         import capo_network_firewall.types.nat_gateway_allocation_id_list
 
         out["allocation_ids"] = (
-            capo_network_firewall.types.nat_gateway_allocation_id_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_allocation_id_list._deserialize_aws_json_1_0(
                 data["AllocationIds"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> NatGatewayCreateMapping:
         import capo_network_firewall.types.nat_gateway_private_ip_list
 
         out["private_ips"] = (
-            capo_network_firewall.types.nat_gateway_private_ip_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_private_ip_list._deserialize_aws_json_1_0(
                 data["PrivateIps"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_aws_json_1_0(data: dict) -> NatGatewayCreateMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NatGatewayCreateMapping) -> dict:
+def _serialize_cbor(value: NatGatewayCreateMapping) -> dict:
     out: dict = {}
     out["SubnetId"] = value["subnet_id"]
     if "allocation_ids" in value:
         import capo_network_firewall.types.nat_gateway_allocation_id_list
 
         out["AllocationIds"] = (
-            capo_network_firewall.types.nat_gateway_allocation_id_list.serialize_cbor(
+            capo_network_firewall.types.nat_gateway_allocation_id_list._serialize_cbor(
                 value["allocation_ids"]
             )
         )
@@ -89,14 +89,14 @@ def serialize_cbor(value: NatGatewayCreateMapping) -> dict:
         import capo_network_firewall.types.nat_gateway_private_ip_list
 
         out["PrivateIps"] = (
-            capo_network_firewall.types.nat_gateway_private_ip_list.serialize_cbor(
+            capo_network_firewall.types.nat_gateway_private_ip_list._serialize_cbor(
                 value["private_ips"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NatGatewayCreateMapping:
+def _deserialize_cbor(data: dict) -> NatGatewayCreateMapping:
     out: NatGatewayCreateMapping = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> NatGatewayCreateMapping:
         import capo_network_firewall.types.nat_gateway_allocation_id_list
 
         out["allocation_ids"] = (
-            capo_network_firewall.types.nat_gateway_allocation_id_list.deserialize_cbor(
+            capo_network_firewall.types.nat_gateway_allocation_id_list._deserialize_cbor(
                 data["AllocationIds"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> NatGatewayCreateMapping:
         import capo_network_firewall.types.nat_gateway_private_ip_list
 
         out["private_ips"] = (
-            capo_network_firewall.types.nat_gateway_private_ip_list.deserialize_cbor(
+            capo_network_firewall.types.nat_gateway_private_ip_list._deserialize_cbor(
                 data["PrivateIps"]
             )
         )

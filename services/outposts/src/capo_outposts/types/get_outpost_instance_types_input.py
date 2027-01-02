@@ -18,6 +18,6 @@ class GetOutpostInstanceTypesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostInstanceTypesInput) -> dict:
+def _serialize_json(value: GetOutpostInstanceTypesInput) -> dict:
     out: dict = {}
     return out

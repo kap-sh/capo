@@ -101,20 +101,20 @@ class SpotFleetRequestConfigData(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotFleetRequestConfigData, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "allocation_strategy" in value:
         import capo_ec2.types.allocation_strategy
 
-        capo_ec2.types.allocation_strategy.serialize_ec2_query(
+        capo_ec2.types.allocation_strategy._serialize_ec2_query(
             value["allocation_strategy"], pairs, f"{key_prefix}AllocationStrategy"
         )
     if "on_demand_allocation_strategy" in value:
         import capo_ec2.types.on_demand_allocation_strategy
 
-        capo_ec2.types.on_demand_allocation_strategy.serialize_ec2_query(
+        capo_ec2.types.on_demand_allocation_strategy._serialize_ec2_query(
             value["on_demand_allocation_strategy"],
             pairs,
             f"{key_prefix}OnDemandAllocationStrategy",
@@ -122,7 +122,7 @@ def serialize_ec2_query(
     if "spot_maintenance_strategies" in value:
         import capo_ec2.types.spot_maintenance_strategies
 
-        capo_ec2.types.spot_maintenance_strategies.serialize_ec2_query(
+        capo_ec2.types.spot_maintenance_strategies._serialize_ec2_query(
             value["spot_maintenance_strategies"],
             pairs,
             f"{key_prefix}SpotMaintenanceStrategies",
@@ -132,7 +132,7 @@ def serialize_ec2_query(
     if "excess_capacity_termination_policy" in value:
         import capo_ec2.types.excess_capacity_termination_policy
 
-        capo_ec2.types.excess_capacity_termination_policy.serialize_ec2_query(
+        capo_ec2.types.excess_capacity_termination_policy._serialize_ec2_query(
             value["excess_capacity_termination_policy"],
             pairs,
             f"{key_prefix}ExcessCapacityTerminationPolicy",
@@ -173,13 +173,13 @@ def serialize_ec2_query(
     if "launch_specifications" in value:
         import capo_ec2.types.launch_specs_list
 
-        capo_ec2.types.launch_specs_list.serialize_ec2_query(
+        capo_ec2.types.launch_specs_list._serialize_ec2_query(
             value["launch_specifications"], pairs, f"{key_prefix}LaunchSpecifications"
         )
     if "launch_template_configs" in value:
         import capo_ec2.types.launch_template_config_list
 
-        capo_ec2.types.launch_template_config_list.serialize_ec2_query(
+        capo_ec2.types.launch_template_config_list._serialize_ec2_query(
             value["launch_template_configs"],
             pairs,
             f"{key_prefix}LaunchTemplateConfigs",
@@ -216,19 +216,19 @@ def serialize_ec2_query(
     if "type" in value:
         import capo_ec2.types.fleet_type
 
-        capo_ec2.types.fleet_type.serialize_ec2_query(
+        capo_ec2.types.fleet_type._serialize_ec2_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "valid_from" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["valid_from"], pairs, f"{key_prefix}ValidFrom"
         )
     if "valid_until" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["valid_until"], pairs, f"{key_prefix}ValidUntil"
         )
     if "replace_unhealthy_instances" in value:
@@ -241,7 +241,7 @@ def serialize_ec2_query(
     if "instance_interruption_behavior" in value:
         import capo_ec2.types.instance_interruption_behavior
 
-        capo_ec2.types.instance_interruption_behavior.serialize_ec2_query(
+        capo_ec2.types.instance_interruption_behavior._serialize_ec2_query(
             value["instance_interruption_behavior"],
             pairs,
             f"{key_prefix}InstanceInterruptionBehavior",
@@ -249,7 +249,7 @@ def serialize_ec2_query(
     if "load_balancers_config" in value:
         import capo_ec2.types.load_balancers_config
 
-        capo_ec2.types.load_balancers_config.serialize_ec2_query(
+        capo_ec2.types.load_balancers_config._serialize_ec2_query(
             value["load_balancers_config"], pairs, f"{key_prefix}LoadBalancersConfig"
         )
     if "instance_pools_to_use_count" in value:
@@ -264,7 +264,7 @@ def serialize_ec2_query(
     if "target_capacity_unit_type" in value:
         import capo_ec2.types.target_capacity_unit_type
 
-        capo_ec2.types.target_capacity_unit_type.serialize_ec2_query(
+        capo_ec2.types.target_capacity_unit_type._serialize_ec2_query(
             value["target_capacity_unit_type"],
             pairs,
             f"{key_prefix}TargetCapacityUnitType",
@@ -272,19 +272,19 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
 
 
-def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
+def _deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
     out: SpotFleetRequestConfigData = {}  # type: ignore[typeddict-item]
     child_allocation_strategy = el.find("allocationStrategy")
     if child_allocation_strategy is not None:
         import capo_ec2.types.allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_ec2.types.allocation_strategy.deserialize_ec2_query(
+            capo_ec2.types.allocation_strategy._deserialize_ec2_query(
                 child_allocation_strategy
             )
         )
@@ -293,7 +293,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.on_demand_allocation_strategy
 
         out["on_demand_allocation_strategy"] = (
-            capo_ec2.types.on_demand_allocation_strategy.deserialize_ec2_query(
+            capo_ec2.types.on_demand_allocation_strategy._deserialize_ec2_query(
                 child_on_demand_allocation_strategy
             )
         )
@@ -302,7 +302,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.spot_maintenance_strategies
 
         out["spot_maintenance_strategies"] = (
-            capo_ec2.types.spot_maintenance_strategies.deserialize_ec2_query(
+            capo_ec2.types.spot_maintenance_strategies._deserialize_ec2_query(
                 child_spot_maintenance_strategies
             )
         )
@@ -316,7 +316,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.excess_capacity_termination_policy
 
         out["excess_capacity_termination_policy"] = (
-            capo_ec2.types.excess_capacity_termination_policy.deserialize_ec2_query(
+            capo_ec2.types.excess_capacity_termination_policy._deserialize_ec2_query(
                 child_excess_capacity_termination_policy
             )
         )
@@ -336,7 +336,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.launch_specs_list
 
         out["launch_specifications"] = (
-            capo_ec2.types.launch_specs_list.deserialize_ec2_query(
+            capo_ec2.types.launch_specs_list._deserialize_ec2_query(
                 child_launch_specifications
             )
         )
@@ -345,7 +345,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.launch_template_config_list
 
         out["launch_template_configs"] = (
-            capo_ec2.types.launch_template_config_list.deserialize_ec2_query(
+            capo_ec2.types.launch_template_config_list._deserialize_ec2_query(
                 child_launch_template_configs
             )
         )
@@ -379,19 +379,19 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
     if child_type is not None:
         import capo_ec2.types.fleet_type
 
-        out["type"] = capo_ec2.types.fleet_type.deserialize_ec2_query(child_type)
+        out["type"] = capo_ec2.types.fleet_type._deserialize_ec2_query(child_type)
     child_valid_from = el.find("validFrom")
     if child_valid_from is not None:
         import capo_ec2.types.date_time
 
-        out["valid_from"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_from"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_from
         )
     child_valid_until = el.find("validUntil")
     if child_valid_until is not None:
         import capo_ec2.types.date_time
 
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_until"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_until
         )
     child_replace_unhealthy_instances = el.find("replaceUnhealthyInstances")
@@ -404,7 +404,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.instance_interruption_behavior
 
         out["instance_interruption_behavior"] = (
-            capo_ec2.types.instance_interruption_behavior.deserialize_ec2_query(
+            capo_ec2.types.instance_interruption_behavior._deserialize_ec2_query(
                 child_instance_interruption_behavior
             )
         )
@@ -413,7 +413,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.load_balancers_config
 
         out["load_balancers_config"] = (
-            capo_ec2.types.load_balancers_config.deserialize_ec2_query(
+            capo_ec2.types.load_balancers_config._deserialize_ec2_query(
                 child_load_balancers_config
             )
         )
@@ -430,7 +430,7 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.target_capacity_unit_type
 
         out["target_capacity_unit_type"] = (
-            capo_ec2.types.target_capacity_unit_type.deserialize_ec2_query(
+            capo_ec2.types.target_capacity_unit_type._deserialize_ec2_query(
                 child_target_capacity_unit_type
             )
         )
@@ -439,20 +439,20 @@ def deserialize_ec2_query(el: Element) -> SpotFleetRequestConfigData:
         import capo_ec2.types.tag_specification_list
 
         out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
+            capo_ec2.types.tag_specification_list._deserialize_ec2_query(
                 child_tag_specifications
             )
         )
     return out
 
 
-def redact_sensitive(value: SpotFleetRequestConfigData) -> dict[str, Any]:
+def _redact_sensitive(value: SpotFleetRequestConfigData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_specifications" in value:
         import capo_ec2.types.launch_specs_list
 
         out["launch_specifications"] = (
-            capo_ec2.types.launch_specs_list.redact_sensitive(
+            capo_ec2.types.launch_specs_list._redact_sensitive(
                 value["launch_specifications"]
             )
         )

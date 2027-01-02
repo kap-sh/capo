@@ -16,14 +16,14 @@ class EntryLimitsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntryLimitsConfig) -> dict:
+def _serialize_json(value: EntryLimitsConfig) -> dict:
     out: dict = {}
     out["maxEntryCount"] = value["max_entry_count"]
     out["minEntryInterval"] = value["min_entry_interval"]
     return out
 
 
-def deserialize_json(data: dict) -> EntryLimitsConfig:
+def _deserialize_json(data: dict) -> EntryLimitsConfig:
     out: EntryLimitsConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxEntryCount") is not None:
         out["max_entry_count"] = data["maxEntryCount"]

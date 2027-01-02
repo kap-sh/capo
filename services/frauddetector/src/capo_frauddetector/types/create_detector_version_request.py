@@ -38,7 +38,7 @@ class CreateDetectorVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDetectorVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDetectorVersionRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     if "description" in value:
@@ -47,20 +47,20 @@ def serialize_aws_json_1_1(value: CreateDetectorVersionRequest) -> dict:
         import capo_frauddetector.types.list_of_strings
 
         out["externalModelEndpoints"] = (
-            capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._serialize_aws_json_1_1(
                 value["external_model_endpoints"]
             )
         )
     import capo_frauddetector.types.rule_list
 
-    out["rules"] = capo_frauddetector.types.rule_list.serialize_aws_json_1_1(
+    out["rules"] = capo_frauddetector.types.rule_list._serialize_aws_json_1_1(
         value["rules"]
     )
     if "model_versions" in value:
         import capo_frauddetector.types.list_of_model_versions
 
         out["modelVersions"] = (
-            capo_frauddetector.types.list_of_model_versions.serialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_model_versions._serialize_aws_json_1_1(
                 value["model_versions"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: CreateDetectorVersionRequest) -> dict:
         import capo_frauddetector.types.rule_execution_mode
 
         out["ruleExecutionMode"] = (
-            capo_frauddetector.types.rule_execution_mode.serialize_aws_json_1_1(
+            capo_frauddetector.types.rule_execution_mode._serialize_aws_json_1_1(
                 value["rule_execution_mode"]
             )
         )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

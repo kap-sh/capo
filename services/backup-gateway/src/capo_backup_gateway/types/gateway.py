@@ -26,7 +26,7 @@ class Gateway(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Gateway:
+def _deserialize_aws_json_1_0(data: dict) -> Gateway:
     out: Gateway = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -39,14 +39,16 @@ def deserialize_aws_json_1_0(data: dict) -> Gateway:
     if data.get("LastSeenTime") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_seen_time"] = capo_backup_gateway.types.time.deserialize_aws_json_1_0(
-            data["LastSeenTime"]
+        out["last_seen_time"] = (
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
+                data["LastSeenTime"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Gateway:
+def _deserialize_cbor(data: dict) -> Gateway:
     out: Gateway = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -59,7 +61,7 @@ def deserialize_cbor(data: dict) -> Gateway:
     if data.get("LastSeenTime") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_seen_time"] = capo_backup_gateway.types.time.deserialize_cbor(
+        out["last_seen_time"] = capo_backup_gateway.types.time._deserialize_cbor(
             data["LastSeenTime"]
         )
     return out

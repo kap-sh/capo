@@ -91,7 +91,7 @@ class CreateIntentVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIntentVersionResponse:
+def _deserialize_json(data: dict) -> CreateIntentVersionResponse:
     out: CreateIntentVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -100,14 +100,16 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
     if data.get("slots") is not None:
         import capo_lex_model_building_service.types.slot_list
 
-        out["slots"] = capo_lex_model_building_service.types.slot_list.deserialize_json(
-            data["slots"]
+        out["slots"] = (
+            capo_lex_model_building_service.types.slot_list._deserialize_json(
+                data["slots"]
+            )
         )
     if data.get("sampleUtterances") is not None:
         import capo_lex_model_building_service.types.intent_utterance_list
 
         out["sample_utterances"] = (
-            capo_lex_model_building_service.types.intent_utterance_list.deserialize_json(
+            capo_lex_model_building_service.types.intent_utterance_list._deserialize_json(
                 data["sampleUtterances"]
             )
         )
@@ -115,7 +117,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.prompt
 
         out["confirmation_prompt"] = (
-            capo_lex_model_building_service.types.prompt.deserialize_json(
+            capo_lex_model_building_service.types.prompt._deserialize_json(
                 data["confirmationPrompt"]
             )
         )
@@ -123,7 +125,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.statement
 
         out["rejection_statement"] = (
-            capo_lex_model_building_service.types.statement.deserialize_json(
+            capo_lex_model_building_service.types.statement._deserialize_json(
                 data["rejectionStatement"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.follow_up_prompt
 
         out["follow_up_prompt"] = (
-            capo_lex_model_building_service.types.follow_up_prompt.deserialize_json(
+            capo_lex_model_building_service.types.follow_up_prompt._deserialize_json(
                 data["followUpPrompt"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.statement
 
         out["conclusion_statement"] = (
-            capo_lex_model_building_service.types.statement.deserialize_json(
+            capo_lex_model_building_service.types.statement._deserialize_json(
                 data["conclusionStatement"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.code_hook
 
         out["dialog_code_hook"] = (
-            capo_lex_model_building_service.types.code_hook.deserialize_json(
+            capo_lex_model_building_service.types.code_hook._deserialize_json(
                 data["dialogCodeHook"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.fulfillment_activity
 
         out["fulfillment_activity"] = (
-            capo_lex_model_building_service.types.fulfillment_activity.deserialize_json(
+            capo_lex_model_building_service.types.fulfillment_activity._deserialize_json(
                 data["fulfillmentActivity"]
             )
         )
@@ -165,7 +167,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_updated_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -173,7 +175,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -185,7 +187,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.kendra_configuration
 
         out["kendra_configuration"] = (
-            capo_lex_model_building_service.types.kendra_configuration.deserialize_json(
+            capo_lex_model_building_service.types.kendra_configuration._deserialize_json(
                 data["kendraConfiguration"]
             )
         )
@@ -193,7 +195,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.input_context_list
 
         out["input_contexts"] = (
-            capo_lex_model_building_service.types.input_context_list.deserialize_json(
+            capo_lex_model_building_service.types.input_context_list._deserialize_json(
                 data["inputContexts"]
             )
         )
@@ -201,7 +203,7 @@ def deserialize_json(data: dict) -> CreateIntentVersionResponse:
         import capo_lex_model_building_service.types.output_context_list
 
         out["output_contexts"] = (
-            capo_lex_model_building_service.types.output_context_list.deserialize_json(
+            capo_lex_model_building_service.types.output_context_list._deserialize_json(
                 data["outputContexts"]
             )
         )

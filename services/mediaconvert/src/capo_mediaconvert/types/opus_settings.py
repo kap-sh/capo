@@ -26,7 +26,7 @@ class OpusSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpusSettings) -> dict:
+def _serialize_json(value: OpusSettings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -37,7 +37,7 @@ def serialize_json(value: OpusSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OpusSettings:
+def _deserialize_json(data: dict) -> OpusSettings:
     out: OpusSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]

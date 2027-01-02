@@ -42,7 +42,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeOrderableClusterOptionsResult")
-    out: capo_redshift.types.orderable_cluster_options_message.OrderableClusterOptionsMessage = capo_redshift.types.orderable_cluster_options_message.deserialize_query(
+    out: capo_redshift.types.orderable_cluster_options_message.OrderableClusterOptionsMessage = capo_redshift.types.orderable_cluster_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeOrderableClusterOptionsResult")
-    out: capo_redshift.types.orderable_cluster_options_message.OrderableClusterOptionsMessage = capo_redshift.types.orderable_cluster_options_message.deserialize_query(
+    out: capo_redshift.types.orderable_cluster_options_message.OrderableClusterOptionsMessage = capo_redshift.types.orderable_cluster_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeOrderableClusterOptions"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_orderable_cluster_options_message.serialize_query(
+    capo_redshift.types.describe_orderable_cluster_options_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

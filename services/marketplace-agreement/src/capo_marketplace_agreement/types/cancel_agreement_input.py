@@ -14,14 +14,14 @@ class CancelAgreementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelAgreementInput) -> dict:
+def _serialize_aws_json_1_0(value: CancelAgreementInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelAgreementInput) -> dict:
+def _serialize_cbor(value: CancelAgreementInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     return out

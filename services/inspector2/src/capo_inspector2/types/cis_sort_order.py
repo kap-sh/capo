@@ -9,5 +9,5 @@ CisSortOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisSortOrder) -> str:
+def _serialize_json(value: CisSortOrder) -> str:
     return value

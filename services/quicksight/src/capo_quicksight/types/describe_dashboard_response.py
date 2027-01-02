@@ -20,12 +20,12 @@ class DescribeDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDashboardResponse:
+def _deserialize_json(data: dict) -> DescribeDashboardResponse:
     out: DescribeDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dashboard") is not None:
         import capo_quicksight.types.dashboard
 
-        out["dashboard"] = capo_quicksight.types.dashboard.deserialize_json(
+        out["dashboard"] = capo_quicksight.types.dashboard._deserialize_json(
             data["Dashboard"]
         )
     if data.get("RequestId") is not None:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> DescribeDashboardResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDashboardResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDashboardResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dashboard" in value:
         import capo_quicksight.types.dashboard
 
-        out["dashboard"] = capo_quicksight.types.dashboard.redact_sensitive(
+        out["dashboard"] = capo_quicksight.types.dashboard._redact_sensitive(
             value["dashboard"]
         )
     return out

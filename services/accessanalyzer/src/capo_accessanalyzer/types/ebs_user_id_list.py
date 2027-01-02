@@ -9,9 +9,9 @@ EbsUserIdList: TypeAlias = list["capo_accessanalyzer.types.ebs_user_id.EbsUserId
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsUserIdList) -> list:
+def _serialize_json(value: EbsUserIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EbsUserIdList:
+def _deserialize_json(data: list) -> EbsUserIdList:
     return [item for item in data if item is not None]

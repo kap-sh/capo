@@ -11,5 +11,5 @@ EventSubscriptionSegmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EventSubscriptionSegmentStatus:
+def _deserialize_json(data: str) -> EventSubscriptionSegmentStatus:
     return cast(EventSubscriptionSegmentStatus, data)

@@ -8,6 +8,6 @@ class DeleteConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConsumableResourceResponse:
+def _deserialize_json(data: dict) -> DeleteConsumableResourceResponse:
     out: DeleteConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     return out

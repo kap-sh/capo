@@ -11,7 +11,7 @@ OdbPeeringConnectionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OdbPeeringConnectionList:
+def _deserialize_aws_json_1_0(data: list) -> OdbPeeringConnectionList:
     import capo_odb.types.odb_peering_connection_summary
 
     out: OdbPeeringConnectionList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_0(data: list) -> OdbPeeringConnectionList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.odb_peering_connection_summary.deserialize_aws_json_1_0(item)
+            capo_odb.types.odb_peering_connection_summary._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out

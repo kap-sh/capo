@@ -30,7 +30,7 @@ class CreateTrafficPolicyInstanceRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateTrafficPolicyInstanceRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

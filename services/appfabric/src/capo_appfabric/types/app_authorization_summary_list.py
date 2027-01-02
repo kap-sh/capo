@@ -11,7 +11,7 @@ AppAuthorizationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppAuthorizationSummaryList:
+def _deserialize_json(data: list) -> AppAuthorizationSummaryList:
     import capo_appfabric.types.app_authorization_summary
 
     out: AppAuthorizationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AppAuthorizationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_appfabric.types.app_authorization_summary.deserialize_json(item)
+            capo_appfabric.types.app_authorization_summary._deserialize_json(item)
         )
     return out

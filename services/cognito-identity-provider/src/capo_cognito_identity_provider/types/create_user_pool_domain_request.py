@@ -34,7 +34,7 @@ class CreateUserPoolDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserPoolDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserPoolDomainRequest) -> dict:
     out: dict = {}
     out["Domain"] = value["domain"]
     out["UserPoolId"] = value["user_pool_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateUserPoolDomainRequest) -> dict:
         import capo_cognito_identity_provider.types.custom_domain_config_type
 
         out["CustomDomainConfig"] = (
-            capo_cognito_identity_provider.types.custom_domain_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_domain_config_type._serialize_aws_json_1_1(
                 value["custom_domain_config"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateUserPoolDomainRequest) -> dict:
         import capo_cognito_identity_provider.types.routing_type
 
         out["Routing"] = (
-            capo_cognito_identity_provider.types.routing_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.routing_type._serialize_aws_json_1_1(
                 value["routing"]
             )
         )

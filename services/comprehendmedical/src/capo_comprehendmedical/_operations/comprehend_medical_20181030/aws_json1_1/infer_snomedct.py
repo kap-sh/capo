@@ -40,27 +40,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidEncodingException":
-            raise capo_comprehendmedical.errors.invalid_encoding_exception.InvalidEncodingException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.invalid_encoding_exception.InvalidEncodingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_comprehendmedical.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TextSizeLimitExceededException":
-            raise capo_comprehendmedical.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_comprehendmedical.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse:
     out: capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse = (
-        capo_comprehendmedical.types.infer_snomedct_response.deserialize_aws_json_1_1(
+        capo_comprehendmedical.types.infer_snomedct_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse:
     out: capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse = (
-        capo_comprehendmedical.types.infer_snomedct_response.deserialize_aws_json_1_1(
+        capo_comprehendmedical.types.infer_snomedct_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ComprehendMedical_20181030.InferSNOMEDCT"
     body: bytes | None = json.dumps(
-        capo_comprehendmedical.types.infer_snomedct_request.serialize_aws_json_1_1(
+        capo_comprehendmedical.types.infer_snomedct_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -20,7 +20,7 @@ class ListManagedSchemaArnsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedSchemaArnsRequest) -> dict:
+def _serialize_json(value: ListManagedSchemaArnsRequest) -> dict:
     out: dict = {}
     if "schema_arn" in value:
         out["SchemaArn"] = value["schema_arn"]

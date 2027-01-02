@@ -40,7 +40,7 @@ class InstanceHealthSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceHealthSummary:
+def _deserialize_query(el: Element) -> InstanceHealthSummary:
     out: InstanceHealthSummary = {}  # type: ignore[typeddict-item]
     child_no_data = el.find("NoData")
     if child_no_data is not None:

@@ -17,12 +17,12 @@ class ListCommentsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCommentsOutput:
+def _deserialize_cbor(data: dict) -> ListCommentsOutput:
     out: ListCommentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("comments") is not None:
         import capo_assurance.types.comment_summary_list
 
-        out["comments"] = capo_assurance.types.comment_summary_list.deserialize_cbor(
+        out["comments"] = capo_assurance.types.comment_summary_list._deserialize_cbor(
             data["comments"]
         )
     else:

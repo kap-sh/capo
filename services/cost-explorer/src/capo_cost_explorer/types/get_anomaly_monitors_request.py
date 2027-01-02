@@ -22,12 +22,12 @@ class GetAnomalyMonitorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAnomalyMonitorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAnomalyMonitorsRequest) -> dict:
     out: dict = {}
     if "monitor_arn_list" in value:
         import capo_cost_explorer.types.values
 
-        out["MonitorArnList"] = capo_cost_explorer.types.values.serialize_aws_json_1_1(
+        out["MonitorArnList"] = capo_cost_explorer.types.values._serialize_aws_json_1_1(
             value["monitor_arn_list"]
         )
     if "next_page_token" in value:

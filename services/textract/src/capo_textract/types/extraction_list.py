@@ -9,24 +9,24 @@ ExtractionList: TypeAlias = list["capo_textract.types.extraction.Extraction"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExtractionList:
+def _deserialize_aws_json_1_1(data: list) -> ExtractionList:
     import capo_textract.types.extraction
 
     out: ExtractionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.extraction.deserialize_aws_json_1_1(item))
+        out.append(capo_textract.types.extraction._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ExtractionList:
+def _deserialize_cbor(data: list) -> ExtractionList:
     import capo_textract.types.extraction
 
     out: ExtractionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.extraction.deserialize_cbor(item))
+        out.append(capo_textract.types.extraction._deserialize_cbor(item))
     return out

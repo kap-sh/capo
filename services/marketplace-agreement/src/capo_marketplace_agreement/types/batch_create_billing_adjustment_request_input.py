@@ -14,12 +14,12 @@ class BatchCreateBillingAdjustmentRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestInput) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list
 
     out["billingAdjustmentRequestEntries"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list._serialize_aws_json_1_0(
             value["billing_adjustment_request_entries"]
         )
     )
@@ -27,25 +27,27 @@ def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestInput) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateBillingAdjustmentRequestInput) -> dict:
+def _serialize_cbor(value: BatchCreateBillingAdjustmentRequestInput) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list
 
     out["billingAdjustmentRequestEntries"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list.serialize_cbor(
+        capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list._serialize_cbor(
             value["billing_adjustment_request_entries"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchCreateBillingAdjustmentRequestInput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: BatchCreateBillingAdjustmentRequestInput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "billing_adjustment_request_entries" in value:
         import capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list
 
         out["billing_adjustment_request_entries"] = (
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list.redact_sensitive(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list._redact_sensitive(
                 value["billing_adjustment_request_entries"]
             )
         )

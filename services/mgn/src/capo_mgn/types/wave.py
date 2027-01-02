@@ -42,7 +42,7 @@ class Wave(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Wave:
+def _deserialize_json(data: dict) -> Wave:
     out: Wave = {}  # type: ignore[typeddict-item]
     if data.get("waveID") is not None:
         out["wave_id"] = data["waveID"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Wave:
         import capo_mgn.types.wave_aggregated_status
 
         out["wave_aggregated_status"] = (
-            capo_mgn.types.wave_aggregated_status.deserialize_json(
+            capo_mgn.types.wave_aggregated_status._deserialize_json(
                 data["waveAggregatedStatus"]
             )
         )
@@ -69,11 +69,11 @@ def deserialize_json(data: dict) -> Wave:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: Wave) -> dict[str, Any]:
+def _redact_sensitive(value: Wave) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

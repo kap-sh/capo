@@ -19,13 +19,13 @@ class KafkaClusterSaslScramAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterSaslScramAuthentication) -> dict:
+def _serialize_json(value: KafkaClusterSaslScramAuthentication) -> dict:
     out: dict = {}
     if "mechanism" in value:
         import capo_kafka.types.kafka_cluster_sasl_scram_mechanism
 
         out["mechanism"] = (
-            capo_kafka.types.kafka_cluster_sasl_scram_mechanism.serialize_json(
+            capo_kafka.types.kafka_cluster_sasl_scram_mechanism._serialize_json(
                 value["mechanism"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: KafkaClusterSaslScramAuthentication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterSaslScramAuthentication:
+def _deserialize_json(data: dict) -> KafkaClusterSaslScramAuthentication:
     out: KafkaClusterSaslScramAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("mechanism") is not None:
         import capo_kafka.types.kafka_cluster_sasl_scram_mechanism
 
         out["mechanism"] = (
-            capo_kafka.types.kafka_cluster_sasl_scram_mechanism.deserialize_json(
+            capo_kafka.types.kafka_cluster_sasl_scram_mechanism._deserialize_json(
                 data["mechanism"]
             )
         )

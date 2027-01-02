@@ -11,16 +11,18 @@ GrpcGatewayRouteMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcGatewayRouteMetadataList) -> list:
+def _serialize_json(value: GrpcGatewayRouteMetadataList) -> list:
     import capo_app_mesh.types.grpc_gateway_route_metadata
 
     out: list = []
     for item in value:
-        out.append(capo_app_mesh.types.grpc_gateway_route_metadata.serialize_json(item))
+        out.append(
+            capo_app_mesh.types.grpc_gateway_route_metadata._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> GrpcGatewayRouteMetadataList:
+def _deserialize_json(data: list) -> GrpcGatewayRouteMetadataList:
     import capo_app_mesh.types.grpc_gateway_route_metadata
 
     out: GrpcGatewayRouteMetadataList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> GrpcGatewayRouteMetadataList:
         if item is None:
             continue
         out.append(
-            capo_app_mesh.types.grpc_gateway_route_metadata.deserialize_json(item)
+            capo_app_mesh.types.grpc_gateway_route_metadata._deserialize_json(item)
         )
     return out

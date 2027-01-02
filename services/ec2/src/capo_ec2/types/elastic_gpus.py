@@ -33,7 +33,7 @@ class ElasticGpus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpus:
+def _deserialize_ec2_query(el: Element) -> ElasticGpus:
     out: ElasticGpus = {}  # type: ignore[typeddict-item]
     child_elastic_gpu_id = el.find("elasticGpuId")
     if child_elastic_gpu_id is not None:
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> ElasticGpus:
         import capo_ec2.types.elastic_gpu_health
 
         out["elastic_gpu_health"] = (
-            capo_ec2.types.elastic_gpu_health.deserialize_ec2_query(
+            capo_ec2.types.elastic_gpu_health._deserialize_ec2_query(
                 child_elastic_gpu_health
             )
         )
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> ElasticGpus:
         import capo_ec2.types.elastic_gpu_state
 
         out["elastic_gpu_state"] = (
-            capo_ec2.types.elastic_gpu_state.deserialize_ec2_query(
+            capo_ec2.types.elastic_gpu_state._deserialize_ec2_query(
                 child_elastic_gpu_state
             )
         )
@@ -69,5 +69,5 @@ def deserialize_ec2_query(el: Element) -> ElasticGpus:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

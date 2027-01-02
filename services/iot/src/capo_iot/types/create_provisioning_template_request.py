@@ -37,7 +37,7 @@ class CreateProvisioningTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningTemplateRequest) -> dict:
+def _serialize_json(value: CreateProvisioningTemplateRequest) -> dict:
     out: dict = {}
     out["templateName"] = value["template_name"]
     if "description" in value:
@@ -49,15 +49,15 @@ def serialize_json(value: CreateProvisioningTemplateRequest) -> dict:
     if "pre_provisioning_hook" in value:
         import capo_iot.types.provisioning_hook
 
-        out["preProvisioningHook"] = capo_iot.types.provisioning_hook.serialize_json(
+        out["preProvisioningHook"] = capo_iot.types.provisioning_hook._serialize_json(
             value["pre_provisioning_hook"]
         )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     if "type" in value:
         import capo_iot.types.template_type
 
-        out["type"] = capo_iot.types.template_type.serialize_json(value["type"])
+        out["type"] = capo_iot.types.template_type._serialize_json(value["type"])
     return out

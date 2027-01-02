@@ -21,7 +21,7 @@ class AggregationConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationConstraint) -> dict:
+def _serialize_json(value: AggregationConstraint) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     out["minimum"] = value["minimum"]
@@ -29,7 +29,7 @@ def serialize_json(value: AggregationConstraint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AggregationConstraint:
+def _deserialize_json(data: dict) -> AggregationConstraint:
     out: AggregationConstraint = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]

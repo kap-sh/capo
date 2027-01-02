@@ -35,7 +35,7 @@ class AuthorizePaymentIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizePaymentIntentRequest) -> dict:
+def _serialize_json(value: AuthorizePaymentIntentRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentIntentId"] = value["payment_intent_id"]
@@ -46,7 +46,7 @@ def serialize_json(value: AuthorizePaymentIntentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AuthorizePaymentIntentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AuthorizePaymentIntentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_callback_result" in value:
         out["partner_callback_result"] = "*** Sensitive Data Redacted ***"

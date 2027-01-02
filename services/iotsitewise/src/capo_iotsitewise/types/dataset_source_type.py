@@ -9,9 +9,9 @@ DatasetSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetSourceType) -> str:
+def _serialize_json(value: DatasetSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasetSourceType:
+def _deserialize_json(data: str) -> DatasetSourceType:
     return cast(DatasetSourceType, data)

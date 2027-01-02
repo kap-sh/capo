@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ForbiddenException":
-            raise capo_mediapackage.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_mediapackage.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_mediapackage.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_mediapackage.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_mediapackage.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_mediapackage.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_mediapackage.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_mediapackage.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_mediapackage.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_mediapackage.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnprocessableEntityException":
-            raise capo_mediapackage.errors.unprocessable_entity_exception.UnprocessableEntityException.from_json(
+            raise capo_mediapackage.errors.unprocessable_entity_exception.UnprocessableEntityException._from_json(
                 data, message, response=response
             )
         case _:

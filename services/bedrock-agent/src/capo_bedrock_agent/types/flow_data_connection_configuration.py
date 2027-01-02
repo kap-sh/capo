@@ -17,14 +17,14 @@ class FlowDataConnectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowDataConnectionConfiguration) -> dict:
+def _serialize_json(value: FlowDataConnectionConfiguration) -> dict:
     out: dict = {}
     out["sourceOutput"] = value["source_output"]
     out["targetInput"] = value["target_input"]
     return out
 
 
-def deserialize_json(data: dict) -> FlowDataConnectionConfiguration:
+def _deserialize_json(data: dict) -> FlowDataConnectionConfiguration:
     out: FlowDataConnectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceOutput") is not None:
         out["source_output"] = data["sourceOutput"]

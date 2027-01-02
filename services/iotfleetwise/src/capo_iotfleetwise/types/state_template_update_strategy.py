@@ -28,7 +28,7 @@ StateTemplateUpdateStrategy: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateTemplateUpdateStrategy) -> dict:
+def _serialize_aws_json_1_0(value: StateTemplateUpdateStrategy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StateTemplateUpdateStrategy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: StateTemplateUpdateStrategy) -> dict:
         import capo_iotfleetwise.types.periodic_state_template_update_strategy
 
         return {
-            "periodic": capo_iotfleetwise.types.periodic_state_template_update_strategy.serialize_aws_json_1_0(
+            "periodic": capo_iotfleetwise.types.periodic_state_template_update_strategy._serialize_aws_json_1_0(
                 value["periodic"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: StateTemplateUpdateStrategy) -> dict:
         import capo_iotfleetwise.types.on_change_state_template_update_strategy
 
         return {
-            "onChange": capo_iotfleetwise.types.on_change_state_template_update_strategy.serialize_aws_json_1_0(
+            "onChange": capo_iotfleetwise.types.on_change_state_template_update_strategy._serialize_aws_json_1_0(
                 value["onChange"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_0(value: StateTemplateUpdateStrategy) -> dict:
         raise SerializationError("StateTemplateUpdateStrategy: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> StateTemplateUpdateStrategy:
+def _deserialize_aws_json_1_0(data: dict) -> StateTemplateUpdateStrategy:
     if data.get("periodic") is not None:
         import capo_iotfleetwise.types.periodic_state_template_update_strategy
 
         return {
-            "periodic": capo_iotfleetwise.types.periodic_state_template_update_strategy.deserialize_aws_json_1_0(
+            "periodic": capo_iotfleetwise.types.periodic_state_template_update_strategy._deserialize_aws_json_1_0(
                 data["periodic"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateTemplateUpdateStrategy:
         import capo_iotfleetwise.types.on_change_state_template_update_strategy
 
         return {
-            "onChange": capo_iotfleetwise.types.on_change_state_template_update_strategy.deserialize_aws_json_1_0(
+            "onChange": capo_iotfleetwise.types.on_change_state_template_update_strategy._deserialize_aws_json_1_0(
                 data["onChange"]
             )
         }

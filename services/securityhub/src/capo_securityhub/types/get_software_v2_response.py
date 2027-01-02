@@ -17,12 +17,12 @@ class GetSoftwareV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSoftwareV2Response:
+def _deserialize_json(data: dict) -> GetSoftwareV2Response:
     out: GetSoftwareV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Software") is not None:
         import capo_securityhub.types.software_list
 
-        out["software"] = capo_securityhub.types.software_list.deserialize_json(
+        out["software"] = capo_securityhub.types.software_list._deserialize_json(
             data["Software"]
         )
     if data.get("NextToken") is not None:

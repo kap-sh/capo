@@ -16,7 +16,7 @@ class Highlight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Highlight:
+def _deserialize_json(data: dict) -> Highlight:
     out: Highlight = {}  # type: ignore[typeddict-item]
     if data.get("beginOffsetInclusive") is not None:
         out["begin_offset_inclusive"] = data["beginOffsetInclusive"]

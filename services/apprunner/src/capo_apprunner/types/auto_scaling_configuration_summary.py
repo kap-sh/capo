@@ -40,7 +40,7 @@ class AutoScalingConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfigurationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingConfigurationSummary:
     out: AutoScalingConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfigurationArn") is not None:
         out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfigurationSummary:
         import capo_apprunner.types.auto_scaling_configuration_status
 
         out["status"] = (
-            capo_apprunner.types.auto_scaling_configuration_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("HasAssociatedService") is not None:

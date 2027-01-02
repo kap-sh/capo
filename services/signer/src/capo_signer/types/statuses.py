@@ -11,10 +11,10 @@ Statuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Statuses) -> list:
+def _serialize_json(value: Statuses) -> list:
     import capo_signer.types.signing_profile_status
 
     out: list = []
     for item in value:
-        out.append(capo_signer.types.signing_profile_status.serialize_json(item))
+        out.append(capo_signer.types.signing_profile_status._serialize_json(item))
     return out

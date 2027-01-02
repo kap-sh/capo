@@ -19,7 +19,7 @@ class ClientPropertiesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClientPropertiesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ClientPropertiesResult:
     out: ClientPropertiesResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientPropertiesResult:
         import capo_workspaces.types.client_properties
 
         out["client_properties"] = (
-            capo_workspaces.types.client_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.client_properties._deserialize_aws_json_1_1(
                 data["ClientProperties"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientPropertiesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClientPropertiesResult:
+def _deserialize_cbor(data: dict) -> ClientPropertiesResult:
     out: ClientPropertiesResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ClientPropertiesResult:
         import capo_workspaces.types.client_properties
 
         out["client_properties"] = (
-            capo_workspaces.types.client_properties.deserialize_cbor(
+            capo_workspaces.types.client_properties._deserialize_cbor(
                 data["ClientProperties"]
             )
         )

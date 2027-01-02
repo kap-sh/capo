@@ -25,14 +25,14 @@ class DescribeImportTaskBatchesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImportTaskBatchesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImportTaskBatchesRequest) -> dict:
     out: dict = {}
     out["importId"] = value["import_id"]
     if "batch_import_status" in value:
         import capo_cloudwatch_logs.types.import_status_list
 
         out["batchImportStatus"] = (
-            capo_cloudwatch_logs.types.import_status_list.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_status_list._serialize_aws_json_1_1(
                 value["batch_import_status"]
             )
         )

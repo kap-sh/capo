@@ -19,7 +19,7 @@ class GetTaskInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTaskInstanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetTaskInstanceRequest) -> dict:
     out: dict = {}
     out["WorkflowArn"] = value["workflow_arn"]
     out["TaskInstanceId"] = value["task_instance_id"]

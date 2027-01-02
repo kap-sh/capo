@@ -28,7 +28,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidPaginationToken":
-            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken.from_cbor(
+            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -39,7 +39,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tags_response.DescribeTagsResponse:
     out: capo_health.types.describe_tags_response.DescribeTagsResponse = (
-        capo_health.types.describe_tags_response.deserialize_cbor(
+        capo_health.types.describe_tags_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -50,7 +50,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_tags_response.DescribeTagsResponse:
     out: capo_health.types.describe_tags_response.DescribeTagsResponse = (
-        capo_health.types.describe_tags_response.deserialize_cbor(
+        capo_health.types.describe_tags_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -105,7 +105,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_health.types.describe_tags_request.serialize_cbor(input_)
+        capo_health.types.describe_tags_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -44,5 +44,5 @@ CampaignAssetStateReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CampaignAssetStateReason:
+def _deserialize_cbor(data: str) -> CampaignAssetStateReason:
     return cast(CampaignAssetStateReason, data)

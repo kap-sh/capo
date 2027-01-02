@@ -27,7 +27,7 @@ class GetReadinessCheckResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReadinessCheckResponse:
+def _deserialize_json(data: dict) -> GetReadinessCheckResponse:
     out: GetReadinessCheckResponse = {}  # type: ignore[typeddict-item]
     if data.get("readinessCheckArn") is not None:
         out["readiness_check_arn"] = data["readinessCheckArn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetReadinessCheckResponse:
     if data.get("tags") is not None:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._deserialize_json(
             data["tags"]
         )
     return out

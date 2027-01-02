@@ -22,7 +22,7 @@ Resource: TypeAlias = ResourceArnMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Resource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: Resource) -> dict:
         raise SerializationError("Resource: no variant present")
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     if data.get("arn") is not None:
         return {"arn": data["arn"]}
     else:

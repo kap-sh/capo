@@ -11,7 +11,7 @@ ResourceProviderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceProviderList:
+def _deserialize_json(data: list) -> ResourceProviderList:
     import capo_backup_external.types.resource_provider_list_item
 
     out: ResourceProviderList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourceProviderList:
         if item is None:
             continue
         out.append(
-            capo_backup_external.types.resource_provider_list_item.deserialize_json(
+            capo_backup_external.types.resource_provider_list_item._deserialize_json(
                 item
             )
         )

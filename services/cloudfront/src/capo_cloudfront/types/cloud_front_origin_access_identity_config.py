@@ -18,7 +18,7 @@ class CloudFrontOriginAccessIdentityConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CloudFrontOriginAccessIdentityConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -26,7 +26,7 @@ def serialize_xml(
     SubElement(el, "Comment").text = str(value["comment"])
 
 
-def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentityConfig:
+def _deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentityConfig:
     out: CloudFrontOriginAccessIdentityConfig = {}  # type: ignore[typeddict-item]
     child_caller_reference = el.find("CallerReference")
     if child_caller_reference is not None:

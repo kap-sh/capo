@@ -32,12 +32,12 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserRequest) -> dict:
+def _serialize_json(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["emailAddress"] = value["email_address"]
     import capo_finspace_data.types.user_type
 
-    out["type"] = capo_finspace_data.types.user_type.serialize_json(value["type"])
+    out["type"] = capo_finspace_data.types.user_type._serialize_json(value["type"])
     if "first_name" in value:
         out["firstName"] = value["first_name"]
     if "last_name" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
     if "api_access" in value:
         import capo_finspace_data.types.api_access
 
-        out["apiAccess"] = capo_finspace_data.types.api_access.serialize_json(
+        out["apiAccess"] = capo_finspace_data.types.api_access._serialize_json(
             value["api_access"]
         )
     if "api_access_principal_arn" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: CreateUserRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

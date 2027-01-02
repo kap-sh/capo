@@ -10,9 +10,9 @@ Mpeg2GopSizeUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2GopSizeUnits) -> str:
+def _serialize_json(value: Mpeg2GopSizeUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2GopSizeUnits:
+def _deserialize_json(data: str) -> Mpeg2GopSizeUnits:
     return cast(Mpeg2GopSizeUnits, data)

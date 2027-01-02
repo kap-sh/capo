@@ -9,18 +9,18 @@ __listOfChannel: TypeAlias = list["capo_mediapackage.types.channel.Channel"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfChannel:
+def _deserialize_json(data: list) -> __listOfChannel:
     import capo_mediapackage.types.channel
 
     out: __listOfChannel = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage.types.channel.deserialize_json(item))
+        out.append(capo_mediapackage.types.channel._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: __listOfChannel) -> list[Any]:
+def _redact_sensitive(value: __listOfChannel) -> list[Any]:
     import capo_mediapackage.types.channel
 
-    return [capo_mediapackage.types.channel.redact_sensitive(item) for item in value]
+    return [capo_mediapackage.types.channel._redact_sensitive(item) for item in value]

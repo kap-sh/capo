@@ -21,7 +21,7 @@ MemoryRecordRightExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordRightExpression) -> dict:
+def _serialize_json(value: MemoryRecordRightExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemoryRecordRightExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MemoryRecordRightExpression) -> dict:
         import capo_bedrock_agentcore.types.memory_record_metadata_value
 
         return {
-            "metadataValue": capo_bedrock_agentcore.types.memory_record_metadata_value.serialize_json(
+            "metadataValue": capo_bedrock_agentcore.types.memory_record_metadata_value._serialize_json(
                 value["metadataValue"]
             )
         }

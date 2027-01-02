@@ -11,18 +11,18 @@ MetricDimensions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricDimensions) -> list:
+def _serialize_aws_json_1_1(value: MetricDimensions) -> list:
     import capo_auto_scaling_plans.types.metric_dimension
 
     out: list = []
     for item in value:
         out.append(
-            capo_auto_scaling_plans.types.metric_dimension.serialize_aws_json_1_1(item)
+            capo_auto_scaling_plans.types.metric_dimension._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MetricDimensions:
+def _deserialize_aws_json_1_1(data: list) -> MetricDimensions:
     import capo_auto_scaling_plans.types.metric_dimension
 
     out: MetricDimensions = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> MetricDimensions:
         if item is None:
             continue
         out.append(
-            capo_auto_scaling_plans.types.metric_dimension.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.metric_dimension._deserialize_aws_json_1_1(
                 item
             )
         )

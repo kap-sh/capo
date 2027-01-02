@@ -16,7 +16,7 @@ class AgentAutomationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentAutomationDetail:
+def _deserialize_aws_json_1_1(data: dict) -> AgentAutomationDetail:
     out: AgentAutomationDetail = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

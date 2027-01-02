@@ -24,13 +24,13 @@ class DeleteAgentRuntimeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgentRuntimeEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteAgentRuntimeEndpointResponse:
     out: DeleteAgentRuntimeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status._deserialize_json(
                 data["status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DeleteAgentRuntimeEndpointResponse:
     return out
 
 
-def redact_sensitive(value: DeleteAgentRuntimeEndpointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteAgentRuntimeEndpointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoint_name" in value:
         out["endpoint_name"] = "*** Sensitive Data Redacted ***"

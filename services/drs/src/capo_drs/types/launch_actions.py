@@ -9,12 +9,12 @@ LaunchActions: TypeAlias = list["capo_drs.types.launch_action.LaunchAction"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LaunchActions:
+def _deserialize_json(data: list) -> LaunchActions:
     import capo_drs.types.launch_action
 
     out: LaunchActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.launch_action.deserialize_json(item))
+        out.append(capo_drs.types.launch_action._deserialize_json(item))
     return out

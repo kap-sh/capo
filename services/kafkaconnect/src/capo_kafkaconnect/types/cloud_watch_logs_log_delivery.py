@@ -17,7 +17,7 @@ class CloudWatchLogsLogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsLogDelivery) -> dict:
+def _serialize_json(value: CloudWatchLogsLogDelivery) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "log_group" in value:

@@ -11,14 +11,14 @@ class AccessGrantPrincipalAttribute(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantPrincipalAttribute) -> dict:
+def _serialize_cbor(value: AccessGrantPrincipalAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessGrantPrincipalAttribute:
+def _deserialize_cbor(data: dict) -> AccessGrantPrincipalAttribute:
     out: AccessGrantPrincipalAttribute = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

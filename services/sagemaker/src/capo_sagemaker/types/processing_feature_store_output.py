@@ -16,14 +16,14 @@ class ProcessingFeatureStoreOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingFeatureStoreOutput) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingFeatureStoreOutput) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingFeatureStoreOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingFeatureStoreOutput:
     out: ProcessingFeatureStoreOutput = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:
         out["feature_group_name"] = data["FeatureGroupName"]

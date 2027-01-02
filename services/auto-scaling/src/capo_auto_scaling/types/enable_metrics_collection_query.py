@@ -23,7 +23,7 @@ class EnableMetricsCollectionQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: EnableMetricsCollectionQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,7 +34,7 @@ def serialize_query(
     if "metrics" in value:
         import capo_auto_scaling.types.metrics
 
-        capo_auto_scaling.types.metrics.serialize_query(
+        capo_auto_scaling.types.metrics._serialize_query(
             value["metrics"], pairs, f"{key_prefix}Metrics"
         )
     if "granularity" in value:

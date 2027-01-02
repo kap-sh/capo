@@ -19,7 +19,7 @@ class UpdateGuestUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGuestUserRequest) -> dict:
+def _serialize_json(value: UpdateGuestUserRequest) -> dict:
     out: dict = {}
     out["block"] = value["block"]
     return out

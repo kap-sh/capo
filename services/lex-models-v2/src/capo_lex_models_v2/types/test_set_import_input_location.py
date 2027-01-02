@@ -17,14 +17,14 @@ class TestSetImportInputLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetImportInputLocation) -> dict:
+def _serialize_json(value: TestSetImportInputLocation) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     out["s3Path"] = value["s3_path"]
     return out
 
 
-def deserialize_json(data: dict) -> TestSetImportInputLocation:
+def _deserialize_json(data: dict) -> TestSetImportInputLocation:
     out: TestSetImportInputLocation = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]

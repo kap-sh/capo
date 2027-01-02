@@ -40,7 +40,7 @@ class GetTableObjectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableObjectsRequest) -> dict:
+def _serialize_json(value: GetTableObjectsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -51,7 +51,7 @@ def serialize_json(value: GetTableObjectsRequest) -> dict:
     if "query_as_of_time" in value:
         import capo_lakeformation.types.timestamp
 
-        out["QueryAsOfTime"] = capo_lakeformation.types.timestamp.serialize_json(
+        out["QueryAsOfTime"] = capo_lakeformation.types.timestamp._serialize_json(
             value["query_as_of_time"]
         )
     if "partition_predicate" in value:

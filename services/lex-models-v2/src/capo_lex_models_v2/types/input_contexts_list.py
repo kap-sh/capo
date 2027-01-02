@@ -11,21 +11,21 @@ InputContextsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputContextsList) -> list:
+def _serialize_json(value: InputContextsList) -> list:
     import capo_lex_models_v2.types.input_context
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.input_context.serialize_json(item))
+        out.append(capo_lex_models_v2.types.input_context._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> InputContextsList:
+def _deserialize_json(data: list) -> InputContextsList:
     import capo_lex_models_v2.types.input_context
 
     out: InputContextsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.input_context.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.input_context._deserialize_json(item))
     return out

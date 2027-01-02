@@ -19,7 +19,7 @@ class DeleteDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
         import capo_sagemaker.types.retention_policy
 
         out["RetentionPolicy"] = (
-            capo_sagemaker.types.retention_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.retention_policy._serialize_aws_json_1_1(
                 value["retention_policy"]
             )
         )

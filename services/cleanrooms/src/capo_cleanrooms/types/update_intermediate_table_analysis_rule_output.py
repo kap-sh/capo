@@ -16,13 +16,13 @@ class UpdateIntermediateTableAnalysisRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIntermediateTableAnalysisRuleOutput:
+def _deserialize_json(data: dict) -> UpdateIntermediateTableAnalysisRuleOutput:
     out: UpdateIntermediateTableAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisRule") is not None:
         import capo_cleanrooms.types.intermediate_table_analysis_rule
 
         out["analysis_rule"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule._deserialize_json(
                 data["analysisRule"]
             )
         )

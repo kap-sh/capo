@@ -11,21 +11,21 @@ SegmentAttributeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentAttributeValueList) -> list:
+def _serialize_json(value: SegmentAttributeValueList) -> list:
     import capo_connect.types.segment_attribute_value
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.segment_attribute_value.serialize_json(item))
+        out.append(capo_connect.types.segment_attribute_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SegmentAttributeValueList:
+def _deserialize_json(data: list) -> SegmentAttributeValueList:
     import capo_connect.types.segment_attribute_value
 
     out: SegmentAttributeValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.segment_attribute_value.deserialize_json(item))
+        out.append(capo_connect.types.segment_attribute_value._deserialize_json(item))
     return out

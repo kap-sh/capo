@@ -11,7 +11,7 @@ ChannelStreamIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ChannelStreamIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> ChannelStreamIdentifierList:
     import capo_kinesis.types.channel_stream_identifier
 
     out: ChannelStreamIdentifierList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ChannelStreamIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.channel_stream_identifier.deserialize_aws_json_1_1(item)
+            capo_kinesis.types.channel_stream_identifier._deserialize_aws_json_1_1(item)
         )
     return out

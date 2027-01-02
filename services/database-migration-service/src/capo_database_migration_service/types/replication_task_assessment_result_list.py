@@ -11,7 +11,7 @@ ReplicationTaskAssessmentResultList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationTaskAssessmentResultList:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationTaskAssessmentResultList:
     import capo_database_migration_service.types.replication_task_assessment_result
 
     out: ReplicationTaskAssessmentResultList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationTaskAssessmentResultList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.replication_task_assessment_result.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_result._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ReplicationTaskAssessmentResultList) -> list[Any]:
+def _redact_sensitive(value: ReplicationTaskAssessmentResultList) -> list[Any]:
     import capo_database_migration_service.types.replication_task_assessment_result
 
     return [
-        capo_database_migration_service.types.replication_task_assessment_result.redact_sensitive(
+        capo_database_migration_service.types.replication_task_assessment_result._redact_sensitive(
             item
         )
         for item in value

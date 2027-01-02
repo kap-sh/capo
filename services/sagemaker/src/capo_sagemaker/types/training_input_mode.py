@@ -11,9 +11,9 @@ TrainingInputMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingInputMode) -> str:
+def _serialize_aws_json_1_1(value: TrainingInputMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TrainingInputMode:
+def _deserialize_aws_json_1_1(data: str) -> TrainingInputMode:
     return cast(TrainingInputMode, data)

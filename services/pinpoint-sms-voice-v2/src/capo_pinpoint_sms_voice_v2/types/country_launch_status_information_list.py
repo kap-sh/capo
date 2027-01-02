@@ -11,7 +11,7 @@ CountryLaunchStatusInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CountryLaunchStatusInformationList:
+def _deserialize_aws_json_1_0(data: list) -> CountryLaunchStatusInformationList:
     import capo_pinpoint_sms_voice_v2.types.country_launch_status_information
 
     out: CountryLaunchStatusInformationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CountryLaunchStatusInformationList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.country_launch_status_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.country_launch_status_information._deserialize_aws_json_1_0(
                 item
             )
         )

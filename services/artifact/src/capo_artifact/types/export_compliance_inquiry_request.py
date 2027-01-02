@@ -21,14 +21,14 @@ class ExportComplianceInquiryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportComplianceInquiryRequest) -> dict:
+def _serialize_json(value: ExportComplianceInquiryRequest) -> dict:
     out: dict = {}
     out["complianceInquiryId"] = value["compliance_inquiry_id"]
     if "query_identifiers" in value:
         import capo_artifact.types.query_identifiers_list
 
         out["queryIdentifiers"] = (
-            capo_artifact.types.query_identifiers_list.serialize_json(
+            capo_artifact.types.query_identifiers_list._serialize_json(
                 value["query_identifiers"]
             )
         )

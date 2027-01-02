@@ -23,16 +23,18 @@ class ListVariantImportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVariantImportJobsRequest) -> dict:
+def _serialize_json(value: ListVariantImportJobsRequest) -> dict:
     out: dict = {}
     if "ids" in value:
         import capo_omics.types.id_list
 
-        out["ids"] = capo_omics.types.id_list.serialize_json(value["ids"])
+        out["ids"] = capo_omics.types.id_list._serialize_json(value["ids"])
     if "filter" in value:
         import capo_omics.types.list_variant_import_jobs_filter
 
-        out["filter"] = capo_omics.types.list_variant_import_jobs_filter.serialize_json(
-            value["filter"]
+        out["filter"] = (
+            capo_omics.types.list_variant_import_jobs_filter._serialize_json(
+                value["filter"]
+            )
         )
     return out

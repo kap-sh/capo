@@ -27,11 +27,11 @@ class AssociateRepositoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateRepositoryRequest) -> dict:
+def _serialize_json(value: AssociateRepositoryRequest) -> dict:
     out: dict = {}
     import capo_codeguru_reviewer.types.repository
 
-    out["Repository"] = capo_codeguru_reviewer.types.repository.serialize_json(
+    out["Repository"] = capo_codeguru_reviewer.types.repository._serialize_json(
         value["repository"]
     )
     if "client_request_token" in value:
@@ -39,12 +39,14 @@ def serialize_json(value: AssociateRepositoryRequest) -> dict:
     if "tags" in value:
         import capo_codeguru_reviewer.types.tag_map
 
-        out["Tags"] = capo_codeguru_reviewer.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_codeguru_reviewer.types.tag_map._serialize_json(
+            value["tags"]
+        )
     if "kms_key_details" in value:
         import capo_codeguru_reviewer.types.kms_key_details
 
         out["KMSKeyDetails"] = (
-            capo_codeguru_reviewer.types.kms_key_details.serialize_json(
+            capo_codeguru_reviewer.types.kms_key_details._serialize_json(
                 value["kms_key_details"]
             )
         )

@@ -9,9 +9,9 @@ UpdatePermissionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePermissionStatus) -> str:
+def _serialize_json(value: UpdatePermissionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UpdatePermissionStatus:
+def _deserialize_json(data: str) -> UpdatePermissionStatus:
     return cast(UpdatePermissionStatus, data)

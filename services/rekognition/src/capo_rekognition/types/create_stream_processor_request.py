@@ -46,17 +46,19 @@ class CreateStreamProcessorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.stream_processor_input
 
-    out["Input"] = capo_rekognition.types.stream_processor_input.serialize_aws_json_1_1(
-        value["input"]
+    out["Input"] = (
+        capo_rekognition.types.stream_processor_input._serialize_aws_json_1_1(
+            value["input"]
+        )
     )
     import capo_rekognition.types.stream_processor_output
 
     out["Output"] = (
-        capo_rekognition.types.stream_processor_output.serialize_aws_json_1_1(
+        capo_rekognition.types.stream_processor_output._serialize_aws_json_1_1(
             value["output"]
         )
     )
@@ -64,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
     import capo_rekognition.types.stream_processor_settings
 
     out["Settings"] = (
-        capo_rekognition.types.stream_processor_settings.serialize_aws_json_1_1(
+        capo_rekognition.types.stream_processor_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     )
@@ -72,14 +74,14 @@ def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     if "notification_channel" in value:
         import capo_rekognition.types.stream_processor_notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.stream_processor_notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
@@ -89,7 +91,7 @@ def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
         import capo_rekognition.types.regions_of_interest
 
         out["RegionsOfInterest"] = (
-            capo_rekognition.types.regions_of_interest.serialize_aws_json_1_1(
+            capo_rekognition.types.regions_of_interest._serialize_aws_json_1_1(
                 value["regions_of_interest"]
             )
         )
@@ -97,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateStreamProcessorRequest) -> dict:
         import capo_rekognition.types.stream_processor_data_sharing_preference
 
         out["DataSharingPreference"] = (
-            capo_rekognition.types.stream_processor_data_sharing_preference.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processor_data_sharing_preference._serialize_aws_json_1_1(
                 value["data_sharing_preference"]
             )
         )

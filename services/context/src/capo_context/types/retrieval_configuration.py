@@ -9,7 +9,7 @@ class RetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetrievalConfiguration) -> dict:
+def _serialize_cbor(value: RetrievalConfiguration) -> dict:
     out: dict = {}
     if "max_iterations" in value:
         out["maxIterations"] = value["max_iterations"]

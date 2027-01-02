@@ -19,13 +19,13 @@ class ListAIWorkloadConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAIWorkloadConfigsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAIWorkloadConfigsResponse:
     out: ListAIWorkloadConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIWorkloadConfigs") is not None:
         import capo_sagemaker.types.ai_workload_config_summary_list
 
         out["ai_workload_configs"] = (
-            capo_sagemaker.types.ai_workload_config_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_config_summary_list._deserialize_aws_json_1_1(
                 data["AIWorkloadConfigs"]
             )
         )

@@ -31,7 +31,7 @@ class StartQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryInput) -> dict:
+def _serialize_json(value: StartQueryInput) -> dict:
     out: dict = {}
     import capo_internetmonitor._protocol.serialize
 
@@ -48,7 +48,7 @@ def serialize_json(value: StartQueryInput) -> dict:
         import capo_internetmonitor.types.filter_parameters
 
         out["FilterParameters"] = (
-            capo_internetmonitor.types.filter_parameters.serialize_json(
+            capo_internetmonitor.types.filter_parameters._serialize_json(
                 value["filter_parameters"]
             )
         )

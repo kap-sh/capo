@@ -31,13 +31,13 @@ class DiscoverInputSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
     out: DiscoverInputSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("InputSchema") is not None:
         import capo_kinesis_analytics_v2.types.source_schema
 
         out["input_schema"] = (
-            capo_kinesis_analytics_v2.types.source_schema.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.source_schema._deserialize_aws_json_1_1(
                 data["InputSchema"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
         import capo_kinesis_analytics_v2.types.parsed_input_records
 
         out["parsed_input_records"] = (
-            capo_kinesis_analytics_v2.types.parsed_input_records.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.parsed_input_records._deserialize_aws_json_1_1(
                 data["ParsedInputRecords"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
         import capo_kinesis_analytics_v2.types.processed_input_records
 
         out["processed_input_records"] = (
-            capo_kinesis_analytics_v2.types.processed_input_records.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.processed_input_records._deserialize_aws_json_1_1(
                 data["ProcessedInputRecords"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
         import capo_kinesis_analytics_v2.types.raw_input_records
 
         out["raw_input_records"] = (
-            capo_kinesis_analytics_v2.types.raw_input_records.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.raw_input_records._deserialize_aws_json_1_1(
                 data["RawInputRecords"]
             )
         )

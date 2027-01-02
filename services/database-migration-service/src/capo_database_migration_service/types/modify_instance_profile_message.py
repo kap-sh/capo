@@ -42,7 +42,7 @@ class ModifyInstanceProfileMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyInstanceProfileMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyInstanceProfileMessage) -> dict:
     out: dict = {}
     out["InstanceProfileIdentifier"] = value["instance_profile_identifier"]
     if "availability_zone" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ModifyInstanceProfileMessage) -> dict:
         import capo_database_migration_service.types.string_list
 
         out["VpcSecurityGroups"] = (
-            capo_database_migration_service.types.string_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._serialize_aws_json_1_1(
                 value["vpc_security_groups"]
             )
         )

@@ -24,7 +24,7 @@ OrchestrationExecutor: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationExecutor) -> dict:
+def _serialize_json(value: OrchestrationExecutor) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrchestrationExecutor: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: OrchestrationExecutor) -> dict:
         raise SerializationError("OrchestrationExecutor: no variant present")
 
 
-def deserialize_json(data: dict) -> OrchestrationExecutor:
+def _deserialize_json(data: dict) -> OrchestrationExecutor:
     if data.get("lambda") is not None:
         return {"lambda": data["lambda"]}
     else:

@@ -29,18 +29,18 @@ class FontConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FontConfiguration) -> dict:
+def _serialize_json(value: FontConfiguration) -> dict:
     out: dict = {}
     if "font_size" in value:
         import capo_quicksight.types.font_size
 
-        out["FontSize"] = capo_quicksight.types.font_size.serialize_json(
+        out["FontSize"] = capo_quicksight.types.font_size._serialize_json(
             value["font_size"]
         )
     if "font_decoration" in value:
         import capo_quicksight.types.font_decoration
 
-        out["FontDecoration"] = capo_quicksight.types.font_decoration.serialize_json(
+        out["FontDecoration"] = capo_quicksight.types.font_decoration._serialize_json(
             value["font_decoration"]
         )
     if "font_color" in value:
@@ -48,13 +48,13 @@ def serialize_json(value: FontConfiguration) -> dict:
     if "font_weight" in value:
         import capo_quicksight.types.font_weight
 
-        out["FontWeight"] = capo_quicksight.types.font_weight.serialize_json(
+        out["FontWeight"] = capo_quicksight.types.font_weight._serialize_json(
             value["font_weight"]
         )
     if "font_style" in value:
         import capo_quicksight.types.font_style
 
-        out["FontStyle"] = capo_quicksight.types.font_style.serialize_json(
+        out["FontStyle"] = capo_quicksight.types.font_style._serialize_json(
             value["font_style"]
         )
     if "font_family" in value:
@@ -62,32 +62,34 @@ def serialize_json(value: FontConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FontConfiguration:
+def _deserialize_json(data: dict) -> FontConfiguration:
     out: FontConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FontSize") is not None:
         import capo_quicksight.types.font_size
 
-        out["font_size"] = capo_quicksight.types.font_size.deserialize_json(
+        out["font_size"] = capo_quicksight.types.font_size._deserialize_json(
             data["FontSize"]
         )
     if data.get("FontDecoration") is not None:
         import capo_quicksight.types.font_decoration
 
-        out["font_decoration"] = capo_quicksight.types.font_decoration.deserialize_json(
-            data["FontDecoration"]
+        out["font_decoration"] = (
+            capo_quicksight.types.font_decoration._deserialize_json(
+                data["FontDecoration"]
+            )
         )
     if data.get("FontColor") is not None:
         out["font_color"] = data["FontColor"]
     if data.get("FontWeight") is not None:
         import capo_quicksight.types.font_weight
 
-        out["font_weight"] = capo_quicksight.types.font_weight.deserialize_json(
+        out["font_weight"] = capo_quicksight.types.font_weight._deserialize_json(
             data["FontWeight"]
         )
     if data.get("FontStyle") is not None:
         import capo_quicksight.types.font_style
 
-        out["font_style"] = capo_quicksight.types.font_style.deserialize_json(
+        out["font_style"] = capo_quicksight.types.font_style._deserialize_json(
             data["FontStyle"]
         )
     if data.get("FontFamily") is not None:

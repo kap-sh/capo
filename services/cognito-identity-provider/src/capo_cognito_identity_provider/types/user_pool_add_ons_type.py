@@ -19,12 +19,12 @@ class UserPoolAddOnsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolAddOnsType) -> dict:
+def _serialize_aws_json_1_1(value: UserPoolAddOnsType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.advanced_security_mode_type
 
     out["AdvancedSecurityMode"] = (
-        capo_cognito_identity_provider.types.advanced_security_mode_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.advanced_security_mode_type._serialize_aws_json_1_1(
             value["advanced_security_mode"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: UserPoolAddOnsType) -> dict:
         import capo_cognito_identity_provider.types.advanced_security_additional_flows_type
 
         out["AdvancedSecurityAdditionalFlows"] = (
-            capo_cognito_identity_provider.types.advanced_security_additional_flows_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.advanced_security_additional_flows_type._serialize_aws_json_1_1(
                 value["advanced_security_additional_flows"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserPoolAddOnsType:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolAddOnsType:
     out: UserPoolAddOnsType = {}  # type: ignore[typeddict-item]
     if data.get("AdvancedSecurityMode") is not None:
         import capo_cognito_identity_provider.types.advanced_security_mode_type
 
         out["advanced_security_mode"] = (
-            capo_cognito_identity_provider.types.advanced_security_mode_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.advanced_security_mode_type._deserialize_aws_json_1_1(
                 data["AdvancedSecurityMode"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolAddOnsType:
         import capo_cognito_identity_provider.types.advanced_security_additional_flows_type
 
         out["advanced_security_additional_flows"] = (
-            capo_cognito_identity_provider.types.advanced_security_additional_flows_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.advanced_security_additional_flows_type._deserialize_aws_json_1_1(
                 data["AdvancedSecurityAdditionalFlows"]
             )
         )

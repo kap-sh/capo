@@ -16,9 +16,9 @@ NotebookInstanceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceStatus) -> str:
+def _serialize_aws_json_1_1(value: NotebookInstanceStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NotebookInstanceStatus:
+def _deserialize_aws_json_1_1(data: str) -> NotebookInstanceStatus:
     return cast(NotebookInstanceStatus, data)

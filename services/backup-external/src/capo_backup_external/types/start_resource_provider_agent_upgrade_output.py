@@ -14,13 +14,13 @@ class StartResourceProviderAgentUpgradeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartResourceProviderAgentUpgradeOutput:
+def _deserialize_json(data: dict) -> StartResourceProviderAgentUpgradeOutput:
     out: StartResourceProviderAgentUpgradeOutput = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeStartedAt") is not None:
         import capo_backup_external.types._prelude.timestamp
 
         out["upgrade_started_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["UpgradeStartedAt"]
             )
         )

@@ -9,9 +9,9 @@ ReferenceLineValueLabelRelativePosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineValueLabelRelativePosition) -> str:
+def _serialize_json(value: ReferenceLineValueLabelRelativePosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReferenceLineValueLabelRelativePosition:
+def _deserialize_json(data: str) -> ReferenceLineValueLabelRelativePosition:
     return cast(ReferenceLineValueLabelRelativePosition, data)

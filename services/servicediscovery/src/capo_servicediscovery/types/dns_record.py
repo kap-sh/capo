@@ -17,23 +17,23 @@ class DnsRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsRecord) -> dict:
+def _serialize_aws_json_1_1(value: DnsRecord) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.record_type
 
-    out["Type"] = capo_servicediscovery.types.record_type.serialize_aws_json_1_1(
+    out["Type"] = capo_servicediscovery.types.record_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["TTL"] = value["ttl"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DnsRecord:
+def _deserialize_aws_json_1_1(data: dict) -> DnsRecord:
     out: DnsRecord = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_servicediscovery.types.record_type
 
-        out["type"] = capo_servicediscovery.types.record_type.deserialize_aws_json_1_1(
+        out["type"] = capo_servicediscovery.types.record_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -50,21 +50,21 @@ def deserialize_aws_json_1_1(data: dict) -> DnsRecord:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsRecord) -> dict:
+def _serialize_cbor(value: DnsRecord) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.record_type
 
-    out["Type"] = capo_servicediscovery.types.record_type.serialize_cbor(value["type"])
+    out["Type"] = capo_servicediscovery.types.record_type._serialize_cbor(value["type"])
     out["TTL"] = value["ttl"]
     return out
 
 
-def deserialize_cbor(data: dict) -> DnsRecord:
+def _deserialize_cbor(data: dict) -> DnsRecord:
     out: DnsRecord = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_servicediscovery.types.record_type
 
-        out["type"] = capo_servicediscovery.types.record_type.deserialize_cbor(
+        out["type"] = capo_servicediscovery.types.record_type._deserialize_cbor(
             data["Type"]
         )
     else:

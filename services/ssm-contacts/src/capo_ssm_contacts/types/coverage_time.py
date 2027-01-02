@@ -16,35 +16,35 @@ class CoverageTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CoverageTime) -> dict:
+def _serialize_aws_json_1_1(value: CoverageTime) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_ssm_contacts.types.hand_off_time
 
-        out["Start"] = capo_ssm_contacts.types.hand_off_time.serialize_aws_json_1_1(
+        out["Start"] = capo_ssm_contacts.types.hand_off_time._serialize_aws_json_1_1(
             value["start"]
         )
     if "end" in value:
         import capo_ssm_contacts.types.hand_off_time
 
-        out["End"] = capo_ssm_contacts.types.hand_off_time.serialize_aws_json_1_1(
+        out["End"] = capo_ssm_contacts.types.hand_off_time._serialize_aws_json_1_1(
             value["end"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CoverageTime:
+def _deserialize_aws_json_1_1(data: dict) -> CoverageTime:
     out: CoverageTime = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         import capo_ssm_contacts.types.hand_off_time
 
-        out["start"] = capo_ssm_contacts.types.hand_off_time.deserialize_aws_json_1_1(
+        out["start"] = capo_ssm_contacts.types.hand_off_time._deserialize_aws_json_1_1(
             data["Start"]
         )
     if data.get("End") is not None:
         import capo_ssm_contacts.types.hand_off_time
 
-        out["end"] = capo_ssm_contacts.types.hand_off_time.deserialize_aws_json_1_1(
+        out["end"] = capo_ssm_contacts.types.hand_off_time._deserialize_aws_json_1_1(
             data["End"]
         )
     return out

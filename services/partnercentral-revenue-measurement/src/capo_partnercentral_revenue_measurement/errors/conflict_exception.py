@@ -19,7 +19,7 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConflictException_:
+def _deserialize_cbor(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> ConflictException_:
         import capo_partnercentral_revenue_measurement.types.conflict_exception_reason
 
         out["reason"] = (
-            capo_partnercentral_revenue_measurement.types.conflict_exception_reason.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.conflict_exception_reason._deserialize_cbor(
                 data["Reason"]
             )
         )
@@ -66,7 +66,7 @@ class ConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ConflictException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

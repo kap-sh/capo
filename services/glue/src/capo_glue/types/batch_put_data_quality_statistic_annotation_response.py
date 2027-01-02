@@ -16,7 +16,7 @@ class BatchPutDataQualityStatisticAnnotationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchPutDataQualityStatisticAnnotationResponse:
     out: BatchPutDataQualityStatisticAnnotationResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.annotation_error_list
 
         out["failed_inclusion_annotations"] = (
-            capo_glue.types.annotation_error_list.deserialize_aws_json_1_1(
+            capo_glue.types.annotation_error_list._deserialize_aws_json_1_1(
                 data["FailedInclusionAnnotations"]
             )
         )

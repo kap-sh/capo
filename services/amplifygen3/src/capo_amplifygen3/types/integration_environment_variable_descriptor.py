@@ -14,7 +14,7 @@ class IntegrationEnvironmentVariableDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationEnvironmentVariableDescriptor:
+def _deserialize_json(data: dict) -> IntegrationEnvironmentVariableDescriptor:
     out: IntegrationEnvironmentVariableDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

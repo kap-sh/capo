@@ -17,7 +17,7 @@ class DeleteTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTestRequest) -> dict:
+def _serialize_json(value: DeleteTestRequest) -> dict:
     out: dict = {}
     out["testId"] = value["test_id"]
     out["serviceArn"] = value["service_arn"]

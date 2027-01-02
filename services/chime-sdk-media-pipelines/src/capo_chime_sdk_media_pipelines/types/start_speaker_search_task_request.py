@@ -27,14 +27,14 @@ class StartSpeakerSearchTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
+def _serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
     out: dict = {}
     out["VoiceProfileDomainArn"] = value["voice_profile_domain_arn"]
     if "kinesis_video_stream_source_task_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration
 
         out["KinesisVideoStreamSourceTaskConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration._serialize_json(
                 value["kinesis_video_stream_source_task_configuration"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartSpeakerSearchTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartSpeakerSearchTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domain_arn" in value:
         out["voice_profile_domain_arn"] = "*** Sensitive Data Redacted ***"

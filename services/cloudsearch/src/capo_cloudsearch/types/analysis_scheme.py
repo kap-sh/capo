@@ -23,7 +23,7 @@ class AnalysisScheme(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AnalysisScheme, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,18 +32,18 @@ def serialize_query(
     )
     import capo_cloudsearch.types.analysis_scheme_language
 
-    capo_cloudsearch.types.analysis_scheme_language.serialize_query(
+    capo_cloudsearch.types.analysis_scheme_language._serialize_query(
         value["analysis_scheme_language"], pairs, f"{key_prefix}AnalysisSchemeLanguage"
     )
     if "analysis_options" in value:
         import capo_cloudsearch.types.analysis_options
 
-        capo_cloudsearch.types.analysis_options.serialize_query(
+        capo_cloudsearch.types.analysis_options._serialize_query(
             value["analysis_options"], pairs, f"{key_prefix}AnalysisOptions"
         )
 
 
-def deserialize_query(el: Element) -> AnalysisScheme:
+def _deserialize_query(el: Element) -> AnalysisScheme:
     out: AnalysisScheme = {}  # type: ignore[typeddict-item]
     child_analysis_scheme_name = el.find("AnalysisSchemeName")
     if child_analysis_scheme_name is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> AnalysisScheme:
         import capo_cloudsearch.types.analysis_scheme_language
 
         out["analysis_scheme_language"] = (
-            capo_cloudsearch.types.analysis_scheme_language.deserialize_query(
+            capo_cloudsearch.types.analysis_scheme_language._deserialize_query(
                 child_analysis_scheme_language
             )
         )
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> AnalysisScheme:
         import capo_cloudsearch.types.analysis_options
 
         out["analysis_options"] = (
-            capo_cloudsearch.types.analysis_options.deserialize_query(
+            capo_cloudsearch.types.analysis_options._deserialize_query(
                 child_analysis_options
             )
         )

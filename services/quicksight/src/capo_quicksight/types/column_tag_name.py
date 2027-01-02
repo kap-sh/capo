@@ -9,9 +9,9 @@ ColumnTagName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnTagName) -> str:
+def _serialize_json(value: ColumnTagName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColumnTagName:
+def _deserialize_json(data: str) -> ColumnTagName:
     return cast(ColumnTagName, data)

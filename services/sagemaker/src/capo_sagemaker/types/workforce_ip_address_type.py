@@ -9,9 +9,9 @@ WorkforceIpAddressType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkforceIpAddressType) -> str:
+def _serialize_aws_json_1_1(value: WorkforceIpAddressType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WorkforceIpAddressType:
+def _deserialize_aws_json_1_1(data: str) -> WorkforceIpAddressType:
     return cast(WorkforceIpAddressType, data)

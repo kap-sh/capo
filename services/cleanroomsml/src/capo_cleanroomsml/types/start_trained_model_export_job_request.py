@@ -30,7 +30,7 @@ class StartTrainedModelExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTrainedModelExportJobRequest) -> dict:
+def _serialize_json(value: StartTrainedModelExportJobRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "trained_model_version_identifier" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: StartTrainedModelExportJobRequest) -> dict:
     import capo_cleanroomsml.types.trained_model_export_output_configuration
 
     out["outputConfiguration"] = (
-        capo_cleanroomsml.types.trained_model_export_output_configuration.serialize_json(
+        capo_cleanroomsml.types.trained_model_export_output_configuration._serialize_json(
             value["output_configuration"]
         )
     )

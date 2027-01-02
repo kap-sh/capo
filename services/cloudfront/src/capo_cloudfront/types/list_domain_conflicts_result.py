@@ -21,14 +21,14 @@ class ListDomainConflictsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDomainConflictsResult:
+def _deserialize_xml(el: Element) -> ListDomainConflictsResult:
     out: ListDomainConflictsResult = {}  # type: ignore[typeddict-item]
     child_domain_conflicts = el.find("DomainConflicts")
     if child_domain_conflicts is not None:
         import capo_cloudfront.types.domain_conflicts_list
 
         out["domain_conflicts"] = (
-            capo_cloudfront.types.domain_conflicts_list.deserialize_xml(
+            capo_cloudfront.types.domain_conflicts_list._deserialize_xml(
                 child_domain_conflicts
             )
         )

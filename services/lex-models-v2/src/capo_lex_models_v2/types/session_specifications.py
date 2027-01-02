@@ -11,7 +11,7 @@ SessionSpecifications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionSpecifications:
+def _deserialize_json(data: list) -> SessionSpecifications:
     import capo_lex_models_v2.types.session_specification
 
     out: SessionSpecifications = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SessionSpecifications:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.session_specification.deserialize_json(item)
+            capo_lex_models_v2.types.session_specification._deserialize_json(item)
         )
     return out

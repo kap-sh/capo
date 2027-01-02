@@ -13,25 +13,25 @@ class HttpApiSchemaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpApiSchemaConfiguration) -> dict:
+def _serialize_json(value: HttpApiSchemaConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.api_schema_configuration
 
     out["source"] = (
-        capo_bedrock_agentcore_control.types.api_schema_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.api_schema_configuration._serialize_json(
             value["source"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> HttpApiSchemaConfiguration:
+def _deserialize_json(data: dict) -> HttpApiSchemaConfiguration:
     out: HttpApiSchemaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.api_schema_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_schema_configuration._deserialize_json(
                 data["source"]
             )
         )
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> HttpApiSchemaConfiguration:
     return out
 
 
-def redact_sensitive(value: HttpApiSchemaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HttpApiSchemaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_bedrock_agentcore_control.types.api_schema_configuration
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.api_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.api_schema_configuration._redact_sensitive(
                 value["source"]
             )
         )

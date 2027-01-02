@@ -47,15 +47,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "OriginAccessControlAlreadyExists":
-            raise capo_cloudfront.errors.origin_access_control_already_exists.OriginAccessControlAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.origin_access_control_already_exists.OriginAccessControlAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyOriginAccessControls":
-            raise capo_cloudfront.errors.too_many_origin_access_controls.TooManyOriginAccessControls.from_xml(
+            raise capo_cloudfront.errors.too_many_origin_access_controls.TooManyOriginAccessControls._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_access_control"] = (
-            capo_cloudfront.types.origin_access_control.deserialize_xml(
+            capo_cloudfront.types.origin_access_control._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -87,7 +87,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_access_control"] = (
-            capo_cloudfront.types.origin_access_control.deserialize_xml(
+            capo_cloudfront.types.origin_access_control._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -142,7 +142,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.origin_access_control_config.serialize_xml(
+    capo_cloudfront.types.origin_access_control_config._serialize_xml(
         input_["origin_access_control_config"],
         payload_root,
         "OriginAccessControlConfig",

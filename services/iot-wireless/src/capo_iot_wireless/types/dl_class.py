@@ -10,9 +10,9 @@ DlClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DlClass) -> str:
+def _serialize_json(value: DlClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DlClass:
+def _deserialize_json(data: str) -> DlClass:
     return cast(DlClass, data)

@@ -20,7 +20,7 @@ class SnowflakeConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakeConnectorProfileCredentials) -> dict:
+def _serialize_json(value: SnowflakeConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["username"] = value["username"]
     if "password" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: SnowflakeConnectorProfileCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: SnowflakeConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakeConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

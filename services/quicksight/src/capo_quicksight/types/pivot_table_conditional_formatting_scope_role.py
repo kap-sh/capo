@@ -10,9 +10,9 @@ PivotTableConditionalFormattingScopeRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableConditionalFormattingScopeRole) -> str:
+def _serialize_json(value: PivotTableConditionalFormattingScopeRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableConditionalFormattingScopeRole:
+def _deserialize_json(data: str) -> PivotTableConditionalFormattingScopeRole:
     return cast(PivotTableConditionalFormattingScopeRole, data)

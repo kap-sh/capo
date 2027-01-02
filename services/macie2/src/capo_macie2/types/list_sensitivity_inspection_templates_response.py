@@ -19,7 +19,7 @@ class ListSensitivityInspectionTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSensitivityInspectionTemplatesResponse:
+def _deserialize_json(data: dict) -> ListSensitivityInspectionTemplatesResponse:
     out: ListSensitivityInspectionTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListSensitivityInspectionTemplatesResponse:
         import capo_macie2.types.__list_of_sensitivity_inspection_templates_entry
 
         out["sensitivity_inspection_templates"] = (
-            capo_macie2.types.__list_of_sensitivity_inspection_templates_entry.deserialize_json(
+            capo_macie2.types.__list_of_sensitivity_inspection_templates_entry._deserialize_json(
                 data["sensitivityInspectionTemplates"]
             )
         )

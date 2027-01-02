@@ -31,7 +31,7 @@ class PutAlarmMuteRuleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAlarmMuteRuleInput) -> dict:
+def _serialize_aws_json_1_0(value: PutAlarmMuteRuleInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -40,36 +40,36 @@ def serialize_aws_json_1_0(value: PutAlarmMuteRuleInput) -> dict:
     if "rule" in value:
         import capo_cloudwatch.types.rule
 
-        out["Rule"] = capo_cloudwatch.types.rule.serialize_aws_json_1_0(value["rule"])
+        out["Rule"] = capo_cloudwatch.types.rule._serialize_aws_json_1_0(value["rule"])
     if "mute_targets" in value:
         import capo_cloudwatch.types.mute_targets
 
-        out["MuteTargets"] = capo_cloudwatch.types.mute_targets.serialize_aws_json_1_0(
+        out["MuteTargets"] = capo_cloudwatch.types.mute_targets._serialize_aws_json_1_0(
             value["mute_targets"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["StartDate"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["start_date"]
         )
     if "expire_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["ExpireDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["ExpireDate"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["expire_date"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutAlarmMuteRuleInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -80,37 +80,37 @@ def serialize_query(
     if "rule" in value:
         import capo_cloudwatch.types.rule
 
-        capo_cloudwatch.types.rule.serialize_query(
+        capo_cloudwatch.types.rule._serialize_query(
             value["rule"], pairs, f"{key_prefix}Rule"
         )
     if "mute_targets" in value:
         import capo_cloudwatch.types.mute_targets
 
-        capo_cloudwatch.types.mute_targets.serialize_query(
+        capo_cloudwatch.types.mute_targets._serialize_query(
             value["mute_targets"], pairs, f"{key_prefix}MuteTargets"
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["start_date"], pairs, f"{key_prefix}StartDate"
         )
     if "expire_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["expire_date"], pairs, f"{key_prefix}ExpireDate"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutAlarmMuteRuleInput) -> dict:
+def _serialize_cbor(value: PutAlarmMuteRuleInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -119,27 +119,27 @@ def serialize_cbor(value: PutAlarmMuteRuleInput) -> dict:
     if "rule" in value:
         import capo_cloudwatch.types.rule
 
-        out["Rule"] = capo_cloudwatch.types.rule.serialize_cbor(value["rule"])
+        out["Rule"] = capo_cloudwatch.types.rule._serialize_cbor(value["rule"])
     if "mute_targets" in value:
         import capo_cloudwatch.types.mute_targets
 
-        out["MuteTargets"] = capo_cloudwatch.types.mute_targets.serialize_cbor(
+        out["MuteTargets"] = capo_cloudwatch.types.mute_targets._serialize_cbor(
             value["mute_targets"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     if "start_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["StartDate"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["start_date"]
         )
     if "expire_date" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["ExpireDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["ExpireDate"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["expire_date"]
         )
     return out

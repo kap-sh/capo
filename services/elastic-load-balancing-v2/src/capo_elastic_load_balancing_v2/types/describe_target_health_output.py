@@ -18,14 +18,14 @@ class DescribeTargetHealthOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTargetHealthOutput:
+def _deserialize_query(el: Element) -> DescribeTargetHealthOutput:
     out: DescribeTargetHealthOutput = {}  # type: ignore[typeddict-item]
     child_target_health_descriptions = el.find("TargetHealthDescriptions")
     if child_target_health_descriptions is not None:
         import capo_elastic_load_balancing_v2.types.target_health_descriptions
 
         out["target_health_descriptions"] = (
-            capo_elastic_load_balancing_v2.types.target_health_descriptions.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health_descriptions._deserialize_query(
                 child_target_health_descriptions
             )
         )

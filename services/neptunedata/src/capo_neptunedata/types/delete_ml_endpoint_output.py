@@ -9,7 +9,7 @@ class DeleteMLEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMLEndpointOutput:
+def _deserialize_json(data: dict) -> DeleteMLEndpointOutput:
     out: DeleteMLEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

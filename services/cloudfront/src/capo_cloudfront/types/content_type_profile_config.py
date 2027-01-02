@@ -21,7 +21,7 @@ class ContentTypeProfileConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ContentTypeProfileConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ContentTypeProfileConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ForwardWhenContentTypeIsUnknown").text = (
         "true" if value["forward_when_content_type_is_unknown"] else "false"
@@ -29,12 +29,12 @@ def serialize_xml(value: ContentTypeProfileConfig, parent: Element, tag: str) ->
     if "content_type_profiles" in value:
         import capo_cloudfront.types.content_type_profiles
 
-        capo_cloudfront.types.content_type_profiles.serialize_xml(
+        capo_cloudfront.types.content_type_profiles._serialize_xml(
             value["content_type_profiles"], el, "ContentTypeProfiles"
         )
 
 
-def deserialize_xml(el: Element) -> ContentTypeProfileConfig:
+def _deserialize_xml(el: Element) -> ContentTypeProfileConfig:
     out: ContentTypeProfileConfig = {}  # type: ignore[typeddict-item]
     child_forward_when_content_type_is_unknown = el.find(
         "ForwardWhenContentTypeIsUnknown"
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> ContentTypeProfileConfig:
         import capo_cloudfront.types.content_type_profiles
 
         out["content_type_profiles"] = (
-            capo_cloudfront.types.content_type_profiles.deserialize_xml(
+            capo_cloudfront.types.content_type_profiles._deserialize_xml(
                 child_content_type_profiles
             )
         )

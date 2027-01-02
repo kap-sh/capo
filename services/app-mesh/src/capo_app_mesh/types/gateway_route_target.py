@@ -21,12 +21,12 @@ class GatewayRouteTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteTarget) -> dict:
+def _serialize_json(value: GatewayRouteTarget) -> dict:
     out: dict = {}
     import capo_app_mesh.types.gateway_route_virtual_service
 
     out["virtualService"] = (
-        capo_app_mesh.types.gateway_route_virtual_service.serialize_json(
+        capo_app_mesh.types.gateway_route_virtual_service._serialize_json(
             value["virtual_service"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_json(value: GatewayRouteTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GatewayRouteTarget:
+def _deserialize_json(data: dict) -> GatewayRouteTarget:
     out: GatewayRouteTarget = {}  # type: ignore[typeddict-item]
     if data.get("virtualService") is not None:
         import capo_app_mesh.types.gateway_route_virtual_service
 
         out["virtual_service"] = (
-            capo_app_mesh.types.gateway_route_virtual_service.deserialize_json(
+            capo_app_mesh.types.gateway_route_virtual_service._deserialize_json(
                 data["virtualService"]
             )
         )

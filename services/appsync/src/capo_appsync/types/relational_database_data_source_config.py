@@ -21,13 +21,13 @@ class RelationalDatabaseDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationalDatabaseDataSourceConfig) -> dict:
+def _serialize_json(value: RelationalDatabaseDataSourceConfig) -> dict:
     out: dict = {}
     if "relational_database_source_type" in value:
         import capo_appsync.types.relational_database_source_type
 
         out["relationalDatabaseSourceType"] = (
-            capo_appsync.types.relational_database_source_type.serialize_json(
+            capo_appsync.types.relational_database_source_type._serialize_json(
                 value["relational_database_source_type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RelationalDatabaseDataSourceConfig) -> dict:
         import capo_appsync.types.rds_http_endpoint_config
 
         out["rdsHttpEndpointConfig"] = (
-            capo_appsync.types.rds_http_endpoint_config.serialize_json(
+            capo_appsync.types.rds_http_endpoint_config._serialize_json(
                 value["rds_http_endpoint_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RelationalDatabaseDataSourceConfig:
+def _deserialize_json(data: dict) -> RelationalDatabaseDataSourceConfig:
     out: RelationalDatabaseDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("relationalDatabaseSourceType") is not None:
         import capo_appsync.types.relational_database_source_type
 
         out["relational_database_source_type"] = (
-            capo_appsync.types.relational_database_source_type.deserialize_json(
+            capo_appsync.types.relational_database_source_type._deserialize_json(
                 data["relationalDatabaseSourceType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RelationalDatabaseDataSourceConfig:
         import capo_appsync.types.rds_http_endpoint_config
 
         out["rds_http_endpoint_config"] = (
-            capo_appsync.types.rds_http_endpoint_config.deserialize_json(
+            capo_appsync.types.rds_http_endpoint_config._deserialize_json(
                 data["rdsHttpEndpointConfig"]
             )
         )

@@ -11,21 +11,21 @@ NodeRangeProperties: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRangeProperties) -> list:
+def _serialize_json(value: NodeRangeProperties) -> list:
     import capo_batch.types.node_range_property
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.node_range_property.serialize_json(item))
+        out.append(capo_batch.types.node_range_property._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NodeRangeProperties:
+def _deserialize_json(data: list) -> NodeRangeProperties:
     import capo_batch.types.node_range_property
 
     out: NodeRangeProperties = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.node_range_property.deserialize_json(item))
+        out.append(capo_batch.types.node_range_property._deserialize_json(item))
     return out

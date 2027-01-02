@@ -7,9 +7,9 @@ SigningRepositoryFilterType: TypeAlias = Literal["WILDCARD_MATCH",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SigningRepositoryFilterType) -> str:
+def _serialize_aws_json_1_1(value: SigningRepositoryFilterType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SigningRepositoryFilterType:
+def _deserialize_aws_json_1_1(data: str) -> SigningRepositoryFilterType:
     return cast(SigningRepositoryFilterType, data)

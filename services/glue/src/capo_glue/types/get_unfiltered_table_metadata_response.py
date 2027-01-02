@@ -43,17 +43,17 @@ class GetUnfilteredTableMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredTableMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUnfilteredTableMetadataResponse:
     out: GetUnfilteredTableMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:
         import capo_glue.types.table
 
-        out["table"] = capo_glue.types.table.deserialize_aws_json_1_1(data["Table"])
+        out["table"] = capo_glue.types.table._deserialize_aws_json_1_1(data["Table"])
     if data.get("AuthorizedColumns") is not None:
         import capo_glue.types.name_string_list
 
         out["authorized_columns"] = (
-            capo_glue.types.name_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.name_string_list._deserialize_aws_json_1_1(
                 data["AuthorizedColumns"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredTableMetadataResponse:
         import capo_glue.types.column_row_filter_list
 
         out["cell_filters"] = (
-            capo_glue.types.column_row_filter_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_row_filter_list._deserialize_aws_json_1_1(
                 data["CellFilters"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredTableMetadataResponse:
     if data.get("Permissions") is not None:
         import capo_glue.types.permission_list
 
-        out["permissions"] = capo_glue.types.permission_list.deserialize_aws_json_1_1(
+        out["permissions"] = capo_glue.types.permission_list._deserialize_aws_json_1_1(
             data["Permissions"]
         )
     if data.get("RowFilter") is not None:

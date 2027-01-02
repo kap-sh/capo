@@ -11,18 +11,18 @@ SchemaInputAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaInputAttributes) -> list:
+def _serialize_json(value: SchemaInputAttributes) -> list:
     import capo_entityresolution.types.schema_input_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.schema_input_attribute.serialize_json(item)
+            capo_entityresolution.types.schema_input_attribute._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> SchemaInputAttributes:
+def _deserialize_json(data: list) -> SchemaInputAttributes:
     import capo_entityresolution.types.schema_input_attribute
 
     out: SchemaInputAttributes = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> SchemaInputAttributes:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.schema_input_attribute.deserialize_json(item)
+            capo_entityresolution.types.schema_input_attribute._deserialize_json(item)
         )
     return out

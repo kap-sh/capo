@@ -88,7 +88,7 @@ class VariantStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVariantStore")
         )
         input_: capo_omics.types.create_variant_store_request.CreateVariantStoreRequest = {
@@ -142,7 +142,7 @@ class VariantStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVariantStore")
         )
         input_: capo_omics.types.get_variant_store_request.GetVariantStoreRequest = {
@@ -193,7 +193,7 @@ class VariantStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateVariantStore")
         )
         input_: capo_omics.types.update_variant_store_request.UpdateVariantStoreRequest = {
@@ -247,7 +247,7 @@ class VariantStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVariantStore")
         )
         input_: capo_omics.types.delete_variant_store_request.DeleteVariantStoreRequest = {
@@ -306,7 +306,7 @@ class VariantStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVariantStores")
         )
         input_: capo_omics.types.list_variant_stores_request.ListVariantStoresRequest = {}
@@ -377,7 +377,7 @@ class AsyncVariantStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVariantStore")
         )
         input_: capo_omics.types.create_variant_store_request.CreateVariantStoreRequest = {
@@ -432,7 +432,7 @@ class AsyncVariantStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVariantStore")
         )
         input_: capo_omics.types.get_variant_store_request.GetVariantStoreRequest = {
@@ -484,7 +484,7 @@ class AsyncVariantStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateVariantStore")
         )
         input_: capo_omics.types.update_variant_store_request.UpdateVariantStoreRequest = {
@@ -539,7 +539,7 @@ class AsyncVariantStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVariantStore")
         )
         input_: capo_omics.types.delete_variant_store_request.DeleteVariantStoreRequest = {
@@ -599,7 +599,7 @@ class AsyncVariantStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVariantStores")
         )
         input_: capo_omics.types.list_variant_stores_request.ListVariantStoresRequest = {}

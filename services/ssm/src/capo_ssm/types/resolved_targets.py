@@ -19,13 +19,13 @@ class ResolvedTargets(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolvedTargets:
+def _deserialize_aws_json_1_1(data: dict) -> ResolvedTargets:
     out: ResolvedTargets = {}  # type: ignore[typeddict-item]
     if data.get("ParameterValues") is not None:
         import capo_ssm.types.target_parameter_list
 
         out["parameter_values"] = (
-            capo_ssm.types.target_parameter_list.deserialize_aws_json_1_1(
+            capo_ssm.types.target_parameter_list._deserialize_aws_json_1_1(
                 data["ParameterValues"]
             )
         )

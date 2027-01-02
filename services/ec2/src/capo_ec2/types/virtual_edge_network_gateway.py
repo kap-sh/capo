@@ -42,7 +42,7 @@ class VirtualEdgeNetworkGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGateway:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGateway:
     out: VirtualEdgeNetworkGateway = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_id = el.find("virtualEdgeNetworkGatewayId")
     if child_virtual_edge_network_gateway_id is not None:
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGateway:
         import capo_ec2.types.virtual_edge_network_gateway_state
 
         out["state"] = (
-            capo_ec2.types.virtual_edge_network_gateway_state.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -82,5 +82,5 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

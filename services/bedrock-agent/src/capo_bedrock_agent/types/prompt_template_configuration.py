@@ -28,7 +28,7 @@ PromptTemplateConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptTemplateConfiguration) -> dict:
+def _serialize_json(value: PromptTemplateConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PromptTemplateConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: PromptTemplateConfiguration) -> dict:
         import capo_bedrock_agent.types.text_prompt_template_configuration
 
         return {
-            "text": capo_bedrock_agent.types.text_prompt_template_configuration.serialize_json(
+            "text": capo_bedrock_agent.types.text_prompt_template_configuration._serialize_json(
                 value["text"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: PromptTemplateConfiguration) -> dict:
         import capo_bedrock_agent.types.chat_prompt_template_configuration
 
         return {
-            "chat": capo_bedrock_agent.types.chat_prompt_template_configuration.serialize_json(
+            "chat": capo_bedrock_agent.types.chat_prompt_template_configuration._serialize_json(
                 value["chat"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: PromptTemplateConfiguration) -> dict:
         raise SerializationError("PromptTemplateConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> PromptTemplateConfiguration:
+def _deserialize_json(data: dict) -> PromptTemplateConfiguration:
     if data.get("text") is not None:
         import capo_bedrock_agent.types.text_prompt_template_configuration
 
         return {
-            "text": capo_bedrock_agent.types.text_prompt_template_configuration.deserialize_json(
+            "text": capo_bedrock_agent.types.text_prompt_template_configuration._deserialize_json(
                 data["text"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PromptTemplateConfiguration:
         import capo_bedrock_agent.types.chat_prompt_template_configuration
 
         return {
-            "chat": capo_bedrock_agent.types.chat_prompt_template_configuration.deserialize_json(
+            "chat": capo_bedrock_agent.types.chat_prompt_template_configuration._deserialize_json(
                 data["chat"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PromptTemplateConfiguration:
         )
 
 
-def redact_sensitive(value: PromptTemplateConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptTemplateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

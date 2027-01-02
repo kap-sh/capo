@@ -17,14 +17,14 @@ class AssociateSourceNetworkStackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSourceNetworkStackRequest) -> dict:
+def _serialize_json(value: AssociateSourceNetworkStackRequest) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     out["cfnStackName"] = value["cfn_stack_name"]
     return out
 
 
-def redact_sensitive(value: AssociateSourceNetworkStackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateSourceNetworkStackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cfn_stack_name" in value:
         out["cfn_stack_name"] = "*** Sensitive Data Redacted ***"

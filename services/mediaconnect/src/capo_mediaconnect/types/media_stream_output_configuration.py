@@ -26,27 +26,27 @@ class MediaStreamOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaStreamOutputConfiguration:
+def _deserialize_json(data: dict) -> MediaStreamOutputConfiguration:
     out: MediaStreamOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationConfigurations") is not None:
         import capo_mediaconnect.types.__list_of_destination_configuration
 
         out["destination_configurations"] = (
-            capo_mediaconnect.types.__list_of_destination_configuration.deserialize_json(
+            capo_mediaconnect.types.__list_of_destination_configuration._deserialize_json(
                 data["destinationConfigurations"]
             )
         )
     if data.get("encodingName") is not None:
         import capo_mediaconnect.types.encoding_name
 
-        out["encoding_name"] = capo_mediaconnect.types.encoding_name.deserialize_json(
+        out["encoding_name"] = capo_mediaconnect.types.encoding_name._deserialize_json(
             data["encodingName"]
         )
     if data.get("encodingParameters") is not None:
         import capo_mediaconnect.types.encoding_parameters
 
         out["encoding_parameters"] = (
-            capo_mediaconnect.types.encoding_parameters.deserialize_json(
+            capo_mediaconnect.types.encoding_parameters._deserialize_json(
                 data["encodingParameters"]
             )
         )

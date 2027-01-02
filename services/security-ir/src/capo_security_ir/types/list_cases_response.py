@@ -18,14 +18,14 @@ class ListCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCasesResponse:
+def _deserialize_json(data: dict) -> ListCasesResponse:
     out: ListCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_security_ir.types.list_cases_items
 
-        out["items"] = capo_security_ir.types.list_cases_items.deserialize_json(
+        out["items"] = capo_security_ir.types.list_cases_items._deserialize_json(
             data["items"]
         )
     if data.get("total") is not None:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> ListCasesResponse:
     return out
 
 
-def redact_sensitive(value: ListCasesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListCasesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_security_ir.types.list_cases_items
 
-        out["items"] = capo_security_ir.types.list_cases_items.redact_sensitive(
+        out["items"] = capo_security_ir.types.list_cases_items._redact_sensitive(
             value["items"]
         )
     return out

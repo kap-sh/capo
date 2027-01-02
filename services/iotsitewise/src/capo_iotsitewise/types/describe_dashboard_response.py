@@ -35,7 +35,7 @@ class DescribeDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDashboardResponse:
+def _deserialize_json(data: dict) -> DescribeDashboardResponse:
     out: DescribeDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("dashboardId") is not None:
         out["dashboard_id"] = data["dashboardId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DescribeDashboardResponse:
         import capo_iotsitewise.types.timestamp
 
         out["dashboard_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["dashboardCreationDate"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DescribeDashboardResponse:
         import capo_iotsitewise.types.timestamp
 
         out["dashboard_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["dashboardLastUpdateDate"]
             )
         )

@@ -19,7 +19,7 @@ class UpdateResourceMetricsConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateResourceMetricsConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateResourceMetricsConfigurationInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: UpdateResourceMetricsConfigurationInput) -> di
         import capo_cloudwatch.types.resource_metric_selection_list
 
         out["MetricSelections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_metric_selection_list._serialize_aws_json_1_0(
                 value["metric_selections"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: UpdateResourceMetricsConfigurationInput) -> di
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateResourceMetricsConfigurationInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -46,13 +46,13 @@ def serialize_query(
     if "metric_selections" in value:
         import capo_cloudwatch.types.resource_metric_selection_list
 
-        capo_cloudwatch.types.resource_metric_selection_list.serialize_query(
+        capo_cloudwatch.types.resource_metric_selection_list._serialize_query(
             value["metric_selections"], pairs, f"{key_prefix}MetricSelections"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateResourceMetricsConfigurationInput) -> dict:
+def _serialize_cbor(value: UpdateResourceMetricsConfigurationInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -60,7 +60,7 @@ def serialize_cbor(value: UpdateResourceMetricsConfigurationInput) -> dict:
         import capo_cloudwatch.types.resource_metric_selection_list
 
         out["MetricSelections"] = (
-            capo_cloudwatch.types.resource_metric_selection_list.serialize_cbor(
+            capo_cloudwatch.types.resource_metric_selection_list._serialize_cbor(
                 value["metric_selections"]
             )
         )

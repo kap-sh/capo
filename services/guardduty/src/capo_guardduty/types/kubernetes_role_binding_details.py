@@ -22,7 +22,7 @@ class KubernetesRoleBindingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesRoleBindingDetails:
+def _deserialize_json(data: dict) -> KubernetesRoleBindingDetails:
     out: KubernetesRoleBindingDetails = {}  # type: ignore[typeddict-item]
     if data.get("kind") is not None:
         out["kind"] = data["kind"]

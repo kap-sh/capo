@@ -34,14 +34,14 @@ class DescribeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeConfigurationResponse:
     out: DescribeConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("description") is not None:
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> DescribeConfigurationResponse:
     if data.get("kafkaVersions") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["kafka_versions"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["kafka_versions"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["kafkaVersions"]
         )
     if data.get("latestRevision") is not None:
         import capo_kafka.types.configuration_revision
 
         out["latest_revision"] = (
-            capo_kafka.types.configuration_revision.deserialize_json(
+            capo_kafka.types.configuration_revision._deserialize_json(
                 data["latestRevision"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DescribeConfigurationResponse:
     if data.get("state") is not None:
         import capo_kafka.types.configuration_state
 
-        out["state"] = capo_kafka.types.configuration_state.deserialize_json(
+        out["state"] = capo_kafka.types.configuration_state._deserialize_json(
             data["state"]
         )
     return out

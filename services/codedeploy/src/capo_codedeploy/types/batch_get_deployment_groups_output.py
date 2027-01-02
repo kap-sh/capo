@@ -19,13 +19,13 @@ class BatchGetDeploymentGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentGroupsOutput:
     out: BatchGetDeploymentGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupsInfo") is not None:
         import capo_codedeploy.types.deployment_group_info_list
 
         out["deployment_groups_info"] = (
-            capo_codedeploy.types.deployment_group_info_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_group_info_list._deserialize_aws_json_1_1(
                 data["deploymentGroupsInfo"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetDeploymentGroupsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetDeploymentGroupsOutput:
     out: BatchGetDeploymentGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentGroupsInfo") is not None:
         import capo_codedeploy.types.deployment_group_info_list
 
         out["deployment_groups_info"] = (
-            capo_codedeploy.types.deployment_group_info_list.deserialize_cbor(
+            capo_codedeploy.types.deployment_group_info_list._deserialize_cbor(
                 data["deploymentGroupsInfo"]
             )
         )

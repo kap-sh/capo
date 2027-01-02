@@ -18,6 +18,6 @@ class DeleteAutomatedReasoningPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAutomatedReasoningPolicyRequest) -> dict:
+def _serialize_json(value: DeleteAutomatedReasoningPolicyRequest) -> dict:
     out: dict = {}
     return out

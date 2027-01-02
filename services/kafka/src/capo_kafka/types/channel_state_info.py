@@ -16,7 +16,7 @@ class ChannelStateInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelStateInfo:
+def _deserialize_json(data: dict) -> ChannelStateInfo:
     out: ChannelStateInfo = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

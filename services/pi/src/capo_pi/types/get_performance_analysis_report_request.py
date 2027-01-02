@@ -26,11 +26,11 @@ class GetPerformanceAnalysisReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPerformanceAnalysisReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPerformanceAnalysisReportRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -38,24 +38,24 @@ def serialize_aws_json_1_1(value: GetPerformanceAnalysisReportRequest) -> dict:
     if "text_format" in value:
         import capo_pi.types.text_format
 
-        out["TextFormat"] = capo_pi.types.text_format.serialize_aws_json_1_1(
+        out["TextFormat"] = capo_pi.types.text_format._serialize_aws_json_1_1(
             value["text_format"]
         )
     if "accept_language" in value:
         import capo_pi.types.accept_language
 
-        out["AcceptLanguage"] = capo_pi.types.accept_language.serialize_aws_json_1_1(
+        out["AcceptLanguage"] = capo_pi.types.accept_language._serialize_aws_json_1_1(
             value["accept_language"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPerformanceAnalysisReportRequest) -> dict:
+def _serialize_cbor(value: GetPerformanceAnalysisReportRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -63,13 +63,13 @@ def serialize_cbor(value: GetPerformanceAnalysisReportRequest) -> dict:
     if "text_format" in value:
         import capo_pi.types.text_format
 
-        out["TextFormat"] = capo_pi.types.text_format.serialize_cbor(
+        out["TextFormat"] = capo_pi.types.text_format._serialize_cbor(
             value["text_format"]
         )
     if "accept_language" in value:
         import capo_pi.types.accept_language
 
-        out["AcceptLanguage"] = capo_pi.types.accept_language.serialize_cbor(
+        out["AcceptLanguage"] = capo_pi.types.accept_language._serialize_cbor(
             value["accept_language"]
         )
     return out

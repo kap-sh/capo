@@ -8,12 +8,12 @@ class DeleteRelayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteRelayResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteRelayResponse:
     out: DeleteRelayResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteRelayResponse:
+def _deserialize_cbor(data: dict) -> DeleteRelayResponse:
     out: DeleteRelayResponse = {}  # type: ignore[typeddict-item]
     return out

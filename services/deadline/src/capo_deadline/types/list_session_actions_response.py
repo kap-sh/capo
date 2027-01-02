@@ -19,13 +19,13 @@ class ListSessionActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionActionsResponse:
+def _deserialize_json(data: dict) -> ListSessionActionsResponse:
     out: ListSessionActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionActions") is not None:
         import capo_deadline.types.session_action_summaries
 
         out["session_actions"] = (
-            capo_deadline.types.session_action_summaries.deserialize_json(
+            capo_deadline.types.session_action_summaries._deserialize_json(
                 data["sessionActions"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListSessionActionsResponse:
     return out
 
 
-def redact_sensitive(value: ListSessionActionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSessionActionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_actions" in value:
         import capo_deadline.types.session_action_summaries
 
         out["session_actions"] = (
-            capo_deadline.types.session_action_summaries.redact_sensitive(
+            capo_deadline.types.session_action_summaries._redact_sensitive(
                 value["session_actions"]
             )
         )

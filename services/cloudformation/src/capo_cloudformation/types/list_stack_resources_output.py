@@ -21,14 +21,14 @@ class ListStackResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListStackResourcesOutput:
+def _deserialize_query(el: Element) -> ListStackResourcesOutput:
     out: ListStackResourcesOutput = {}  # type: ignore[typeddict-item]
     child_stack_resource_summaries = el.find("StackResourceSummaries")
     if child_stack_resource_summaries is not None:
         import capo_cloudformation.types.stack_resource_summaries
 
         out["stack_resource_summaries"] = (
-            capo_cloudformation.types.stack_resource_summaries.deserialize_query(
+            capo_cloudformation.types.stack_resource_summaries._deserialize_query(
                 child_stack_resource_summaries
             )
         )

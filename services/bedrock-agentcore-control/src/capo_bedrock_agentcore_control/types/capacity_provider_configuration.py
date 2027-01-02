@@ -21,7 +21,7 @@ class CapacityProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderConfiguration) -> dict:
+def _serialize_json(value: CapacityProviderConfiguration) -> dict:
     out: dict = {}
     if "capacity_provider_arn" in value:
         out["capacityProviderArn"] = value["capacity_provider_arn"]
@@ -29,14 +29,14 @@ def serialize_json(value: CapacityProviderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.operating_system_configuration
 
         out["operatingSystemConfiguration"] = (
-            capo_bedrock_agentcore_control.types.operating_system_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.operating_system_configuration._serialize_json(
                 value["operating_system_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderConfiguration:
+def _deserialize_json(data: dict) -> CapacityProviderConfiguration:
     out: CapacityProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderArn") is not None:
         out["capacity_provider_arn"] = data["capacityProviderArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CapacityProviderConfiguration:
         import capo_bedrock_agentcore_control.types.operating_system_configuration
 
         out["operating_system_configuration"] = (
-            capo_bedrock_agentcore_control.types.operating_system_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.operating_system_configuration._deserialize_json(
                 data["operatingSystemConfiguration"]
             )
         )

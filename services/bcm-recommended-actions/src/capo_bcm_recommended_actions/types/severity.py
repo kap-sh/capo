@@ -10,5 +10,5 @@ Severity: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> Severity:
+def _deserialize_aws_json_1_0(data: str) -> Severity:
     return cast(Severity, data)

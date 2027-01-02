@@ -11,9 +11,9 @@ AssessmentTargetValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentTargetValues) -> list:
+def _serialize_json(value: AssessmentTargetValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AssessmentTargetValues:
+def _deserialize_json(data: list) -> AssessmentTargetValues:
     return [item for item in data if item is not None]

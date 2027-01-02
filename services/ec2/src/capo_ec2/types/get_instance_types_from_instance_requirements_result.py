@@ -21,7 +21,7 @@ class GetInstanceTypesFromInstanceRequirementsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> GetInstanceTypesFromInstanceRequirementsResult:
     out: GetInstanceTypesFromInstanceRequirementsResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.instance_type_info_from_instance_requirements_set
 
         out["instance_types"] = (
-            capo_ec2.types.instance_type_info_from_instance_requirements_set.deserialize_ec2_query(
+            capo_ec2.types.instance_type_info_from_instance_requirements_set._deserialize_ec2_query(
                 child_instance_types
             )
         )

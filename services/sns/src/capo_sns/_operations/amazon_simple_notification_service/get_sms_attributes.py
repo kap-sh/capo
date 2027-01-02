@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "Throttled":
-            raise capo_sns.errors.throttled_exception.ThrottledException.from_query(
+            raise capo_sns.errors.throttled_exception.ThrottledException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetSMSAttributesResult")
     out: capo_sns.types.get_sms_attributes_response.GetSMSAttributesResponse = (
-        capo_sns.types.get_sms_attributes_response.deserialize_query(
+        capo_sns.types.get_sms_attributes_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetSMSAttributesResult")
     out: capo_sns.types.get_sms_attributes_response.GetSMSAttributesResponse = (
-        capo_sns.types.get_sms_attributes_response.deserialize_query(
+        capo_sns.types.get_sms_attributes_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetSMSAttributes"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.get_sms_attributes_input.serialize_query(input_, pairs, "")
+    capo_sns.types.get_sms_attributes_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

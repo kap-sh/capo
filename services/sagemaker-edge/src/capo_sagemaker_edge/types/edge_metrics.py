@@ -9,10 +9,10 @@ EdgeMetrics: TypeAlias = list["capo_sagemaker_edge.types.edge_metric.EdgeMetric"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeMetrics) -> list:
+def _serialize_json(value: EdgeMetrics) -> list:
     import capo_sagemaker_edge.types.edge_metric
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_edge.types.edge_metric.serialize_json(item))
+        out.append(capo_sagemaker_edge.types.edge_metric._serialize_json(item))
     return out

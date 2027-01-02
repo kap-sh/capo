@@ -19,7 +19,7 @@ class DeregisterAccountAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterAccountAssociationRequest) -> dict:
+def _serialize_json(value: DeregisterAccountAssociationRequest) -> dict:
     out: dict = {}
     out["ManagedThingId"] = value["managed_thing_id"]
     out["AccountAssociationId"] = value["account_association_id"]

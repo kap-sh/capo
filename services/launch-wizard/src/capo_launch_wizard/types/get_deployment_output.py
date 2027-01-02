@@ -14,23 +14,23 @@ class GetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentOutput:
+def _deserialize_json(data: dict) -> GetDeploymentOutput:
     out: GetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:
         import capo_launch_wizard.types.deployment_data
 
-        out["deployment"] = capo_launch_wizard.types.deployment_data.deserialize_json(
+        out["deployment"] = capo_launch_wizard.types.deployment_data._deserialize_json(
             data["deployment"]
         )
     return out
 
 
-def redact_sensitive(value: GetDeploymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeploymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment" in value:
         import capo_launch_wizard.types.deployment_data
 
-        out["deployment"] = capo_launch_wizard.types.deployment_data.redact_sensitive(
+        out["deployment"] = capo_launch_wizard.types.deployment_data._redact_sensitive(
             value["deployment"]
         )
     return out

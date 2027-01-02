@@ -9,10 +9,10 @@ ResourceArns: TypeAlias = list["capo_compute_optimizer.types.resource_arn.Resour
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceArns) -> list:
+def _serialize_aws_json_1_0(value: ResourceArns) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceArns) -> list:
+def _serialize_cbor(value: ResourceArns) -> list:
     return list(value)

@@ -60,26 +60,26 @@ class StorageVirtualMachine(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
+def _deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
     out: StorageVirtualMachine = {}  # type: ignore[typeddict-item]
     if data.get("ActiveDirectoryConfiguration") is not None:
         import capo_fsx.types.svm_active_directory_configuration
 
         out["active_directory_configuration"] = (
-            capo_fsx.types.svm_active_directory_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.svm_active_directory_configuration._deserialize_aws_json_1_1(
                 data["ActiveDirectoryConfiguration"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("Endpoints") is not None:
         import capo_fsx.types.svm_endpoints
 
-        out["endpoints"] = capo_fsx.types.svm_endpoints.deserialize_aws_json_1_1(
+        out["endpoints"] = capo_fsx.types.svm_endpoints._deserialize_aws_json_1_1(
             data["Endpoints"]
         )
     if data.get("FileSystemId") is not None:
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
         import capo_fsx.types.storage_virtual_machine_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.storage_virtual_machine_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
         import capo_fsx.types.storage_virtual_machine_subtype
 
         out["subtype"] = (
-            capo_fsx.types.storage_virtual_machine_subtype.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_subtype._deserialize_aws_json_1_1(
                 data["Subtype"]
             )
         )
@@ -111,12 +111,12 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("LifecycleTransitionReason") is not None:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachine:
         import capo_fsx.types.storage_virtual_machine_root_volume_security_style
 
         out["root_volume_security_style"] = (
-            capo_fsx.types.storage_virtual_machine_root_volume_security_style.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_root_volume_security_style._deserialize_aws_json_1_1(
                 data["RootVolumeSecurityStyle"]
             )
         )

@@ -36,7 +36,7 @@ class UpdateStateTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "description" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_properties
 
         out["stateTemplatePropertiesToAdd"] = (
-            capo_iotfleetwise.types.state_template_properties.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_properties._serialize_aws_json_1_0(
                 value["state_template_properties_to_add"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_properties
 
         out["stateTemplatePropertiesToRemove"] = (
-            capo_iotfleetwise.types.state_template_properties.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_properties._serialize_aws_json_1_0(
                 value["state_template_properties_to_remove"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list
 
         out["dataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["data_extra_dimensions"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: UpdateStateTemplateRequest) -> dict:
         import capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list
 
         out["metadataExtraDimensions"] = (
-            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["metadata_extra_dimensions"]
             )
         )

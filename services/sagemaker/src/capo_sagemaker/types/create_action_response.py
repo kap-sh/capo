@@ -14,7 +14,7 @@ class CreateActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateActionResponse:
     out: CreateActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionArn") is not None:
         out["action_arn"] = data["ActionArn"]

@@ -11,19 +11,19 @@ InventoryConfigurationState: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: InventoryConfigurationState) -> str:
+def _to_xml_text(value: InventoryConfigurationState) -> str:
     return value
 
 
-def from_xml_text(text: str) -> InventoryConfigurationState:
+def _from_xml_text(text: str) -> InventoryConfigurationState:
     return cast(InventoryConfigurationState, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: InventoryConfigurationState, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> InventoryConfigurationState:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> InventoryConfigurationState:
+    return _from_xml_text(el.text or "")

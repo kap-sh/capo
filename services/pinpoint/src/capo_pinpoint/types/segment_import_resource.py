@@ -27,12 +27,12 @@ class SegmentImportResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SegmentImportResource:
+def _deserialize_json(data: dict) -> SegmentImportResource:
     out: SegmentImportResource = {}  # type: ignore[typeddict-item]
     if data.get("ChannelCounts") is not None:
         import capo_pinpoint.types.map_of__integer
 
-        out["channel_counts"] = capo_pinpoint.types.map_of__integer.deserialize_json(
+        out["channel_counts"] = capo_pinpoint.types.map_of__integer._deserialize_json(
             data["ChannelCounts"]
         )
     if data.get("ExternalId") is not None:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SegmentImportResource:
     if data.get("Format") is not None:
         import capo_pinpoint.types.format
 
-        out["format"] = capo_pinpoint.types.format.deserialize_json(data["Format"])
+        out["format"] = capo_pinpoint.types.format._deserialize_json(data["Format"])
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
     if data.get("S3Url") is not None:

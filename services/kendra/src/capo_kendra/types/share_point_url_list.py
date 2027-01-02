@@ -9,9 +9,9 @@ SharePointUrlList: TypeAlias = list["capo_kendra.types.url.Url"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharePointUrlList) -> list:
+def _serialize_aws_json_1_1(value: SharePointUrlList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SharePointUrlList:
+def _deserialize_aws_json_1_1(data: list) -> SharePointUrlList:
     return [item for item in data if item is not None]

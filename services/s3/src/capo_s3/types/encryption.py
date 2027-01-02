@@ -22,11 +22,11 @@ class Encryption(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Encryption, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Encryption, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.server_side_encryption
 
-    capo_s3.types.server_side_encryption.serialize_xml(
+    capo_s3.types.server_side_encryption._serialize_xml(
         value["encryption_type"], el, "EncryptionType"
     )
     if "kms_key_id" in value:
@@ -35,7 +35,7 @@ def serialize_xml(value: Encryption, parent: Element, tag: str) -> None:
         SubElement(el, "KMSContext").text = str(value["kms_context"])
 
 
-def redact_sensitive(value: Encryption) -> dict[str, Any]:
+def _redact_sensitive(value: Encryption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_id" in value:
         out["kms_key_id"] = "*** Sensitive Data Redacted ***"

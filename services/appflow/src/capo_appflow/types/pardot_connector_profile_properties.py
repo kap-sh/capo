@@ -20,7 +20,7 @@ class PardotConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PardotConnectorProfileProperties) -> dict:
+def _serialize_json(value: PardotConnectorProfileProperties) -> dict:
     out: dict = {}
     if "instance_url" in value:
         out["instanceUrl"] = value["instance_url"]
@@ -30,7 +30,7 @@ def serialize_json(value: PardotConnectorProfileProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PardotConnectorProfileProperties:
+def _deserialize_json(data: dict) -> PardotConnectorProfileProperties:
     out: PardotConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

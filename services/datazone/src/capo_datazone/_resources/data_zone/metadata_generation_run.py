@@ -98,7 +98,7 @@ class MetadataGenerationRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartMetadataGenerationRun")
         )
         input_: capo_datazone.types.start_metadata_generation_run_input.StartMetadataGenerationRunInput = {
@@ -163,7 +163,7 @@ class MetadataGenerationRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMetadataGenerationRun")
         )
         input_: capo_datazone.types.get_metadata_generation_run_input.GetMetadataGenerationRunInput = {
@@ -219,7 +219,7 @@ class MetadataGenerationRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelMetadataGenerationRun")
         )
         input_: capo_datazone.types.cancel_metadata_generation_run_input.CancelMetadataGenerationRunInput = {
@@ -286,7 +286,7 @@ class MetadataGenerationRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMetadataGenerationRuns")
         )
         input_: capo_datazone.types.list_metadata_generation_runs_input.ListMetadataGenerationRunsInput = {
@@ -368,7 +368,7 @@ class AsyncMetadataGenerationRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartMetadataGenerationRun")
         )
         input_: capo_datazone.types.start_metadata_generation_run_input.StartMetadataGenerationRunInput = {
@@ -434,7 +434,7 @@ class AsyncMetadataGenerationRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMetadataGenerationRun")
         )
         input_: capo_datazone.types.get_metadata_generation_run_input.GetMetadataGenerationRunInput = {
@@ -491,7 +491,7 @@ class AsyncMetadataGenerationRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelMetadataGenerationRun")
         )
         input_: capo_datazone.types.cancel_metadata_generation_run_input.CancelMetadataGenerationRunInput = {
@@ -559,7 +559,7 @@ class AsyncMetadataGenerationRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMetadataGenerationRuns")
         )
         input_: capo_datazone.types.list_metadata_generation_runs_input.ListMetadataGenerationRunsInput = {

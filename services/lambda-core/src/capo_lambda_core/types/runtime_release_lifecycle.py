@@ -29,13 +29,13 @@ class RuntimeReleaseLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeReleaseLifecycle) -> dict:
+def _serialize_json(value: RuntimeReleaseLifecycle) -> dict:
     out: dict = {}
     if "release_state" in value:
         import capo_lambda_core.types.runtime_release_state
 
         out["ReleaseState"] = (
-            capo_lambda_core.types.runtime_release_state.serialize_json(
+            capo_lambda_core.types.runtime_release_state._serialize_json(
                 value["release_state"]
             )
         )
@@ -48,13 +48,13 @@ def serialize_json(value: RuntimeReleaseLifecycle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeReleaseLifecycle:
+def _deserialize_json(data: dict) -> RuntimeReleaseLifecycle:
     out: RuntimeReleaseLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseState") is not None:
         import capo_lambda_core.types.runtime_release_state
 
         out["release_state"] = (
-            capo_lambda_core.types.runtime_release_state.deserialize_json(
+            capo_lambda_core.types.runtime_release_state._deserialize_json(
                 data["ReleaseState"]
             )
         )

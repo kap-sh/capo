@@ -20,7 +20,7 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceOutput:
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

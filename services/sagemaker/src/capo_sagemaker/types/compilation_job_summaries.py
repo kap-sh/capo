@@ -11,7 +11,7 @@ CompilationJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CompilationJobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> CompilationJobSummaries:
     import capo_sagemaker.types.compilation_job_summary
 
     out: CompilationJobSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CompilationJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.compilation_job_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.compilation_job_summary._deserialize_aws_json_1_1(item)
         )
     return out

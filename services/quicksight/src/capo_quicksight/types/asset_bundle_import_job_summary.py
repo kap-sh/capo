@@ -32,13 +32,13 @@ class AssetBundleImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetBundleImportJobSummary:
+def _deserialize_json(data: dict) -> AssetBundleImportJobSummary:
     out: AssetBundleImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.asset_bundle_import_job_status
 
         out["job_status"] = (
-            capo_quicksight.types.asset_bundle_import_job_status.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("AssetBundleImportJobId") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobSummary:
         import capo_quicksight.types.asset_bundle_import_failure_action
 
         out["failure_action"] = (
-            capo_quicksight.types.asset_bundle_import_failure_action.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_failure_action._deserialize_json(
                 data["FailureAction"]
             )
         )

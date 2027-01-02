@@ -21,13 +21,13 @@ class ReviewReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReviewReport:
+def _deserialize_aws_json_1_1(data: dict) -> ReviewReport:
     out: ReviewReport = {}  # type: ignore[typeddict-item]
     if data.get("ReviewResults") is not None:
         import capo_mturk.types.review_result_detail_list
 
         out["review_results"] = (
-            capo_mturk.types.review_result_detail_list.deserialize_aws_json_1_1(
+            capo_mturk.types.review_result_detail_list._deserialize_aws_json_1_1(
                 data["ReviewResults"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReviewReport:
         import capo_mturk.types.review_action_detail_list
 
         out["review_actions"] = (
-            capo_mturk.types.review_action_detail_list.deserialize_aws_json_1_1(
+            capo_mturk.types.review_action_detail_list._deserialize_aws_json_1_1(
                 data["ReviewActions"]
             )
         )

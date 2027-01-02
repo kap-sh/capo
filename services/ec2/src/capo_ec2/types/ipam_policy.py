@@ -35,7 +35,7 @@ class IpamPolicy(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPolicy:
+def _deserialize_ec2_query(el: Element) -> IpamPolicy:
     out: IpamPolicy = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> IpamPolicy:
     if child_state is not None:
         import capo_ec2.types.ipam_policy_state
 
-        out["state"] = capo_ec2.types.ipam_policy_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.ipam_policy_state._deserialize_ec2_query(
             child_state
         )
     child_state_message = el.find("stateMessage")
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> IpamPolicy:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_ipam_id = el.find("ipamId")
     if child_ipam_id is not None:
         out["ipam_id"] = str(child_ipam_id.text or "")

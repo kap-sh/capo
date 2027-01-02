@@ -20,28 +20,28 @@ class CopyBackupToRegionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyBackupToRegionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopyBackupToRegionRequest) -> dict:
     out: dict = {}
     out["DestinationRegion"] = value["destination_region"]
     out["BackupId"] = value["backup_id"]
     if "tag_list" in value:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_aws_json_1_1(
+        out["TagList"] = capo_cloudhsm_v2.types.tag_list._serialize_aws_json_1_1(
             value["tag_list"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyBackupToRegionRequest) -> dict:
+def _serialize_cbor(value: CopyBackupToRegionRequest) -> dict:
     out: dict = {}
     out["DestinationRegion"] = value["destination_region"]
     out["BackupId"] = value["backup_id"]
     if "tag_list" in value:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["TagList"] = capo_cloudhsm_v2.types.tag_list.serialize_cbor(
+        out["TagList"] = capo_cloudhsm_v2.types.tag_list._serialize_cbor(
             value["tag_list"]
         )
     return out

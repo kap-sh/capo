@@ -11,21 +11,21 @@ ListOfJwtAdditionalClaim: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfJwtAdditionalClaim) -> list:
+def _serialize_json(value: ListOfJwtAdditionalClaim) -> list:
     import capo_api_gateway.types.jwt_additional_claim
 
     out: list = []
     for item in value:
-        out.append(capo_api_gateway.types.jwt_additional_claim.serialize_json(item))
+        out.append(capo_api_gateway.types.jwt_additional_claim._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ListOfJwtAdditionalClaim:
+def _deserialize_json(data: list) -> ListOfJwtAdditionalClaim:
     import capo_api_gateway.types.jwt_additional_claim
 
     out: ListOfJwtAdditionalClaim = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.jwt_additional_claim.deserialize_json(item))
+        out.append(capo_api_gateway.types.jwt_additional_claim._deserialize_json(item))
     return out

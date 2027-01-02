@@ -17,7 +17,7 @@ class ResourceGroupTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceGroupTag) -> dict:
+def _serialize_aws_json_1_1(value: ResourceGroupTag) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "value" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ResourceGroupTag) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceGroupTag:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceGroupTag:
     out: ResourceGroupTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

@@ -11,7 +11,7 @@ ServiceInsertionActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceInsertionActionList:
+def _deserialize_json(data: list) -> ServiceInsertionActionList:
     import capo_networkmanager.types.service_insertion_action
 
     out: ServiceInsertionActionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceInsertionActionList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.service_insertion_action.deserialize_json(item)
+            capo_networkmanager.types.service_insertion_action._deserialize_json(item)
         )
     return out

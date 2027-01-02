@@ -13,12 +13,12 @@ ConditionBlock: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConditionBlock:
+def _deserialize_json(data: dict) -> ConditionBlock:
     out: ConditionBlock = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_signin.types.condition
 
-        out[key] = capo_signin.types.condition.deserialize_json(value)
+        out[key] = capo_signin.types.condition._deserialize_json(value)
     return out

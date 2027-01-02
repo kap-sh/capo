@@ -31,7 +31,7 @@ class StartImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportJobRequest) -> dict:
+def _serialize_json(value: StartImportJobRequest) -> dict:
     out: dict = {}
     out["importJobType"] = value["import_job_type"]
     out["uploadId"] = value["upload_id"]
@@ -40,14 +40,14 @@ def serialize_json(value: StartImportJobRequest) -> dict:
     if "metadata" in value:
         import capo_qconnect.types.content_metadata
 
-        out["metadata"] = capo_qconnect.types.content_metadata.serialize_json(
+        out["metadata"] = capo_qconnect.types.content_metadata._serialize_json(
             value["metadata"]
         )
     if "external_source_configuration" in value:
         import capo_qconnect.types.external_source_configuration
 
         out["externalSourceConfiguration"] = (
-            capo_qconnect.types.external_source_configuration.serialize_json(
+            capo_qconnect.types.external_source_configuration._serialize_json(
                 value["external_source_configuration"]
             )
         )

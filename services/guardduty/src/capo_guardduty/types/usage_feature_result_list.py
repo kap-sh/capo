@@ -11,12 +11,12 @@ UsageFeatureResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UsageFeatureResultList:
+def _deserialize_json(data: list) -> UsageFeatureResultList:
     import capo_guardduty.types.usage_feature_result
 
     out: UsageFeatureResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.usage_feature_result.deserialize_json(item))
+        out.append(capo_guardduty.types.usage_feature_result._deserialize_json(item))
     return out

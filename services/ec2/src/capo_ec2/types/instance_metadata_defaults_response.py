@@ -42,13 +42,13 @@ class InstanceMetadataDefaultsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
+def _deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
     out: InstanceMetadataDefaultsResponse = {}  # type: ignore[typeddict-item]
     child_http_tokens = el.find("httpTokens")
     if child_http_tokens is not None:
         import capo_ec2.types.http_tokens_state
 
-        out["http_tokens"] = capo_ec2.types.http_tokens_state.deserialize_ec2_query(
+        out["http_tokens"] = capo_ec2.types.http_tokens_state._deserialize_ec2_query(
             child_http_tokens
         )
     child_http_put_response_hop_limit = el.find("httpPutResponseHopLimit")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
         import capo_ec2.types.instance_metadata_endpoint_state
 
         out["http_endpoint"] = (
-            capo_ec2.types.instance_metadata_endpoint_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_endpoint_state._deserialize_ec2_query(
                 child_http_endpoint
             )
         )
@@ -70,7 +70,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
         import capo_ec2.types.instance_metadata_tags_state
 
         out["instance_metadata_tags"] = (
-            capo_ec2.types.instance_metadata_tags_state.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_tags_state._deserialize_ec2_query(
                 child_instance_metadata_tags
             )
         )
@@ -78,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     child_managed_exception_message = el.find("managedExceptionMessage")
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMetadataDefaultsResponse:
         import capo_ec2.types.http_tokens_enforced_state
 
         out["http_tokens_enforced"] = (
-            capo_ec2.types.http_tokens_enforced_state.deserialize_ec2_query(
+            capo_ec2.types.http_tokens_enforced_state._deserialize_ec2_query(
                 child_http_tokens_enforced
             )
         )

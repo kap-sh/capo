@@ -115,7 +115,7 @@ class GetDbBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
     out: GetDbBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.db_backup_status
 
         out["status"] = (
-            capo_timestream_influxdb.types.db_backup_status.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.db_backup_type
 
         out["type"] = (
-            capo_timestream_influxdb.types.db_backup_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.engine_type
 
         out["engine_type"] = (
-            capo_timestream_influxdb.types.engine_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.engine_type._deserialize_aws_json_1_0(
                 data["engineType"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.resource_deployment_type
 
         out["deployment_type"] = (
-            capo_timestream_influxdb.types.resource_deployment_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.resource_deployment_type._deserialize_aws_json_1_0(
                 data["deploymentType"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.cluster_configuration
 
         out["cluster_configuration"] = (
-            capo_timestream_influxdb.types.cluster_configuration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.cluster_configuration._deserialize_aws_json_1_0(
                 data["clusterConfiguration"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_timestream_influxdb.types.deployment_configuration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.deployment_configuration._deserialize_aws_json_1_0(
                 data["deploymentConfiguration"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.db_instance_type
 
         out["db_instance_type"] = (
-            capo_timestream_influxdb.types.db_instance_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_type._deserialize_aws_json_1_0(
                 data["dbInstanceType"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.log_delivery_configuration
 
         out["log_delivery_configuration"] = (
-            capo_timestream_influxdb.types.log_delivery_configuration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_delivery_configuration._deserialize_aws_json_1_0(
                 data["logDeliveryConfiguration"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.failover_mode
 
         out["failover_mode"] = (
-            capo_timestream_influxdb.types.failover_mode.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.failover_mode._deserialize_aws_json_1_0(
                 data["failoverMode"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.db_storage_type
 
         out["db_storage_type"] = (
-            capo_timestream_influxdb.types.db_storage_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_storage_type._deserialize_aws_json_1_0(
                 data["dbStorageType"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.vpc_subnet_id_list
 
         out["vpc_subnet_ids"] = (
-            capo_timestream_influxdb.types.vpc_subnet_id_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_subnet_id_list._deserialize_aws_json_1_0(
                 data["vpcSubnetIds"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.vpc_security_group_id_list
 
         out["vpc_security_group_ids"] = (
-            capo_timestream_influxdb.types.vpc_security_group_id_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_security_group_id_list._deserialize_aws_json_1_0(
                 data["vpcSecurityGroupIds"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.network_type
 
         out["network_type"] = (
-            capo_timestream_influxdb.types.network_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.network_type._deserialize_aws_json_1_0(
                 data["networkType"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbBackupOutput:
         import capo_timestream_influxdb.types.maintenance_schedule
 
         out["maintenance_schedule"] = (
-            capo_timestream_influxdb.types.maintenance_schedule.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.maintenance_schedule._deserialize_aws_json_1_0(
                 data["maintenanceSchedule"]
             )
         )

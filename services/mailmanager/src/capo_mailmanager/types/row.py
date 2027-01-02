@@ -57,7 +57,7 @@ Row = TypedDict(
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Row:
+def _deserialize_aws_json_1_0(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:
         out["archived_message_id"] = data["ArchivedMessageId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
         import capo_mailmanager.types._prelude.timestamp
 
         out["received_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ReceivedTimestamp"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
         import capo_mailmanager.types.email_received_headers_list
 
         out["received_headers"] = (
-            capo_mailmanager.types.email_received_headers_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.email_received_headers_list._deserialize_aws_json_1_0(
                 data["ReceivedHeaders"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
         import capo_mailmanager.types.email_reply_to_list
 
         out["reply_to"] = (
-            capo_mailmanager.types.email_reply_to_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.email_reply_to_list._deserialize_aws_json_1_0(
                 data["ReplyTo"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
         import capo_mailmanager.types.email_references_list
 
         out["references"] = (
-            capo_mailmanager.types.email_references_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.email_references_list._deserialize_aws_json_1_0(
                 data["References"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
     if data.get("Envelope") is not None:
         import capo_mailmanager.types.envelope
 
-        out["envelope"] = capo_mailmanager.types.envelope.deserialize_aws_json_1_0(
+        out["envelope"] = capo_mailmanager.types.envelope._deserialize_aws_json_1_0(
             data["Envelope"]
         )
     if data.get("SourceArn") is not None:
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Row:
+def _deserialize_cbor(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("ArchivedMessageId") is not None:
         out["archived_message_id"] = data["ArchivedMessageId"]
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> Row:
         import capo_mailmanager.types._prelude.timestamp
 
         out["received_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["ReceivedTimestamp"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_cbor(data: dict) -> Row:
         import capo_mailmanager.types.email_received_headers_list
 
         out["received_headers"] = (
-            capo_mailmanager.types.email_received_headers_list.deserialize_cbor(
+            capo_mailmanager.types.email_received_headers_list._deserialize_cbor(
                 data["ReceivedHeaders"]
             )
         )
@@ -172,14 +172,14 @@ def deserialize_cbor(data: dict) -> Row:
     if data.get("ReplyTo") is not None:
         import capo_mailmanager.types.email_reply_to_list
 
-        out["reply_to"] = capo_mailmanager.types.email_reply_to_list.deserialize_cbor(
+        out["reply_to"] = capo_mailmanager.types.email_reply_to_list._deserialize_cbor(
             data["ReplyTo"]
         )
     if data.get("References") is not None:
         import capo_mailmanager.types.email_references_list
 
         out["references"] = (
-            capo_mailmanager.types.email_references_list.deserialize_cbor(
+            capo_mailmanager.types.email_references_list._deserialize_cbor(
                 data["References"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_cbor(data: dict) -> Row:
     if data.get("Envelope") is not None:
         import capo_mailmanager.types.envelope
 
-        out["envelope"] = capo_mailmanager.types.envelope.deserialize_cbor(
+        out["envelope"] = capo_mailmanager.types.envelope._deserialize_cbor(
             data["Envelope"]
         )
     if data.get("SourceArn") is not None:
@@ -206,7 +206,7 @@ def deserialize_cbor(data: dict) -> Row:
     return out
 
 
-def redact_sensitive(value: Row) -> dict[str, Any]:
+def _redact_sensitive(value: Row) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_ip_address" in value:
         out["sender_ip_address"] = "*** Sensitive Data Redacted ***"

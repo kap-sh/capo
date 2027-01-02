@@ -19,7 +19,7 @@ class OrganizationResourceDetailedStatusFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationResourceDetailedStatusFilters) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationResourceDetailedStatusFilters) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: OrganizationResourceDetailedStatusFilters) -> 
         import capo_config_service.types.organization_resource_detailed_status
 
         out["Status"] = (
-            capo_config_service.types.organization_resource_detailed_status.serialize_aws_json_1_1(
+            capo_config_service.types.organization_resource_detailed_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )

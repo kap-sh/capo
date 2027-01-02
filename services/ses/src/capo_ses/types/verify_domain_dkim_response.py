@@ -16,13 +16,13 @@ class VerifyDomainDkimResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VerifyDomainDkimResponse:
+def _deserialize_query(el: Element) -> VerifyDomainDkimResponse:
     out: VerifyDomainDkimResponse = {}  # type: ignore[typeddict-item]
     child_dkim_tokens = el.find("DkimTokens")
     if child_dkim_tokens is not None:
         import capo_ses.types.verification_token_list
 
-        out["dkim_tokens"] = capo_ses.types.verification_token_list.deserialize_query(
+        out["dkim_tokens"] = capo_ses.types.verification_token_list._deserialize_query(
             child_dkim_tokens
         )
     else:

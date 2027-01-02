@@ -9,9 +9,9 @@ SpoolingMode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpoolingMode) -> str:
+def _serialize_aws_json_1_0(value: SpoolingMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SpoolingMode:
+def _deserialize_aws_json_1_0(data: str) -> SpoolingMode:
     return cast(SpoolingMode, data)

@@ -16,26 +16,26 @@ class KnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     if "template_configuration" in value:
         import capo_quicksight.types.kb_template_configuration
 
         out["templateConfiguration"] = (
-            capo_quicksight.types.kb_template_configuration.serialize_json(
+            capo_quicksight.types.kb_template_configuration._serialize_json(
                 value["template_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseConfiguration:
     out: KnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("templateConfiguration") is not None:
         import capo_quicksight.types.kb_template_configuration
 
         out["template_configuration"] = (
-            capo_quicksight.types.kb_template_configuration.deserialize_json(
+            capo_quicksight.types.kb_template_configuration._deserialize_json(
                 data["templateConfiguration"]
             )
         )

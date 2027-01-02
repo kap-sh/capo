@@ -17,31 +17,31 @@ class EventSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSource) -> dict:
+def _serialize_json(value: EventSource) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_dlm.types.event_source_values
 
-        out["Type"] = capo_dlm.types.event_source_values.serialize_json(value["type"])
+        out["Type"] = capo_dlm.types.event_source_values._serialize_json(value["type"])
     if "parameters" in value:
         import capo_dlm.types.event_parameters
 
-        out["Parameters"] = capo_dlm.types.event_parameters.serialize_json(
+        out["Parameters"] = capo_dlm.types.event_parameters._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventSource:
+def _deserialize_json(data: dict) -> EventSource:
     out: EventSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_dlm.types.event_source_values
 
-        out["type"] = capo_dlm.types.event_source_values.deserialize_json(data["Type"])
+        out["type"] = capo_dlm.types.event_source_values._deserialize_json(data["Type"])
     if data.get("Parameters") is not None:
         import capo_dlm.types.event_parameters
 
-        out["parameters"] = capo_dlm.types.event_parameters.deserialize_json(
+        out["parameters"] = capo_dlm.types.event_parameters._deserialize_json(
             data["Parameters"]
         )
     return out

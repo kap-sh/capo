@@ -56,7 +56,7 @@ class UpdateContainerGroupDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["GameServerContainerDefinition"] = (
-            capo_gamelift.types.game_server_container_definition_input.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_container_definition_input._serialize_aws_json_1_1(
                 value["game_server_container_definition"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.support_container_definition_input_list
 
         out["SupportContainerDefinitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.serialize_aws_json_1_1(
+            capo_gamelift.types.support_container_definition_input_list._serialize_aws_json_1_1(
                 value["support_container_definitions"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_operating_system
 
         out["OperatingSystem"] = (
-            capo_gamelift.types.container_operating_system.serialize_aws_json_1_1(
+            capo_gamelift.types.container_operating_system._serialize_aws_json_1_1(
                 value["operating_system"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_group_definition_remove_attribute_list
 
         out["RemoveAttributes"] = (
-            capo_gamelift.types.container_group_definition_remove_attribute_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_group_definition_remove_attribute_list._serialize_aws_json_1_1(
                 value["remove_attributes"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: UpdateContainerGroupDefinitionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
+def _serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -120,7 +120,7 @@ def serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["GameServerContainerDefinition"] = (
-            capo_gamelift.types.game_server_container_definition_input.serialize_cbor(
+            capo_gamelift.types.game_server_container_definition_input._serialize_cbor(
                 value["game_server_container_definition"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.support_container_definition_input_list
 
         out["SupportContainerDefinitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.serialize_cbor(
+            capo_gamelift.types.support_container_definition_input_list._serialize_cbor(
                 value["support_container_definitions"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_operating_system
 
         out["OperatingSystem"] = (
-            capo_gamelift.types.container_operating_system.serialize_cbor(
+            capo_gamelift.types.container_operating_system._serialize_cbor(
                 value["operating_system"]
             )
         )
@@ -152,20 +152,20 @@ def serialize_cbor(value: UpdateContainerGroupDefinitionInput) -> dict:
         import capo_gamelift.types.container_group_definition_remove_attribute_list
 
         out["RemoveAttributes"] = (
-            capo_gamelift.types.container_group_definition_remove_attribute_list.serialize_cbor(
+            capo_gamelift.types.container_group_definition_remove_attribute_list._serialize_cbor(
                 value["remove_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateContainerGroupDefinitionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateContainerGroupDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_container_definition" in value:
         import capo_gamelift.types.game_server_container_definition_input
 
         out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition_input.redact_sensitive(
+            capo_gamelift.types.game_server_container_definition_input._redact_sensitive(
                 value["game_server_container_definition"]
             )
         )
@@ -173,7 +173,7 @@ def redact_sensitive(value: UpdateContainerGroupDefinitionInput) -> dict[str, An
         import capo_gamelift.types.support_container_definition_input_list
 
         out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_input_list.redact_sensitive(
+            capo_gamelift.types.support_container_definition_input_list._redact_sensitive(
                 value["support_container_definitions"]
             )
         )

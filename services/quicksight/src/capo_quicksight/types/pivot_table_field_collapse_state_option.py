@@ -21,12 +21,12 @@ class PivotTableFieldCollapseStateOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldCollapseStateOption) -> dict:
+def _serialize_json(value: PivotTableFieldCollapseStateOption) -> dict:
     out: dict = {}
     import capo_quicksight.types.pivot_table_field_collapse_state_target
 
     out["Target"] = (
-        capo_quicksight.types.pivot_table_field_collapse_state_target.serialize_json(
+        capo_quicksight.types.pivot_table_field_collapse_state_target._serialize_json(
             value["target"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: PivotTableFieldCollapseStateOption) -> dict:
         import capo_quicksight.types.pivot_table_field_collapse_state
 
         out["State"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state.serialize_json(
+            capo_quicksight.types.pivot_table_field_collapse_state._serialize_json(
                 value["state"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableFieldCollapseStateOption:
+def _deserialize_json(data: dict) -> PivotTableFieldCollapseStateOption:
     out: PivotTableFieldCollapseStateOption = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_quicksight.types.pivot_table_field_collapse_state_target
 
         out["target"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state_target.deserialize_json(
+            capo_quicksight.types.pivot_table_field_collapse_state_target._deserialize_json(
                 data["Target"]
             )
         )
@@ -57,20 +57,20 @@ def deserialize_json(data: dict) -> PivotTableFieldCollapseStateOption:
         import capo_quicksight.types.pivot_table_field_collapse_state
 
         out["state"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state.deserialize_json(
+            capo_quicksight.types.pivot_table_field_collapse_state._deserialize_json(
                 data["State"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableFieldCollapseStateOption) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableFieldCollapseStateOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target" in value:
         import capo_quicksight.types.pivot_table_field_collapse_state_target
 
         out["target"] = (
-            capo_quicksight.types.pivot_table_field_collapse_state_target.redact_sensitive(
+            capo_quicksight.types.pivot_table_field_collapse_state_target._redact_sensitive(
                 value["target"]
             )
         )

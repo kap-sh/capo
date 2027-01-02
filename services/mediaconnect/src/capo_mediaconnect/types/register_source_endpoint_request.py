@@ -24,7 +24,7 @@ class RegisterSourceEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterSourceEndpointRequest) -> dict:
+def _serialize_json(value: RegisterSourceEndpointRequest) -> dict:
     out: dict = {}
     if "region_name" in value:
         out["regionName"] = value["region_name"]
@@ -33,14 +33,14 @@ def serialize_json(value: RegisterSourceEndpointRequest) -> dict:
     import capo_mediaconnect.types.source_endpoint_configuration
 
     out["configuration"] = (
-        capo_mediaconnect.types.source_endpoint_configuration.serialize_json(
+        capo_mediaconnect.types.source_endpoint_configuration._serialize_json(
             value["configuration"]
         )
     )
     if "tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["tags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
+        out["tags"] = capo_mediaconnect.types.__map_of_string._serialize_json(
             value["tags"]
         )
     if "client_token" in value:

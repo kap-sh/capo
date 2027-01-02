@@ -21,13 +21,13 @@ class WordCloudAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudAggregatedFieldWells) -> dict:
+def _serialize_json(value: WordCloudAggregatedFieldWells) -> dict:
     out: dict = {}
     if "group_by" in value:
         import capo_quicksight.types.word_cloud_dimension_field_list
 
         out["GroupBy"] = (
-            capo_quicksight.types.word_cloud_dimension_field_list.serialize_json(
+            capo_quicksight.types.word_cloud_dimension_field_list._serialize_json(
                 value["group_by"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: WordCloudAggregatedFieldWells) -> dict:
         import capo_quicksight.types.word_cloud_measure_field_list
 
         out["Size"] = (
-            capo_quicksight.types.word_cloud_measure_field_list.serialize_json(
+            capo_quicksight.types.word_cloud_measure_field_list._serialize_json(
                 value["size"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WordCloudAggregatedFieldWells:
+def _deserialize_json(data: dict) -> WordCloudAggregatedFieldWells:
     out: WordCloudAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("GroupBy") is not None:
         import capo_quicksight.types.word_cloud_dimension_field_list
 
         out["group_by"] = (
-            capo_quicksight.types.word_cloud_dimension_field_list.deserialize_json(
+            capo_quicksight.types.word_cloud_dimension_field_list._deserialize_json(
                 data["GroupBy"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> WordCloudAggregatedFieldWells:
         import capo_quicksight.types.word_cloud_measure_field_list
 
         out["size"] = (
-            capo_quicksight.types.word_cloud_measure_field_list.deserialize_json(
+            capo_quicksight.types.word_cloud_measure_field_list._deserialize_json(
                 data["Size"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WordCloudAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: WordCloudAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_by" in value:
         import capo_quicksight.types.word_cloud_dimension_field_list
 
         out["group_by"] = (
-            capo_quicksight.types.word_cloud_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.word_cloud_dimension_field_list._redact_sensitive(
                 value["group_by"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: WordCloudAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.word_cloud_measure_field_list
 
         out["size"] = (
-            capo_quicksight.types.word_cloud_measure_field_list.redact_sensitive(
+            capo_quicksight.types.word_cloud_measure_field_list._redact_sensitive(
                 value["size"]
             )
         )

@@ -11,18 +11,18 @@ DataSetColumnIdMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetColumnIdMappingList) -> list:
+def _serialize_json(value: DataSetColumnIdMappingList) -> list:
     import capo_quicksight.types.data_set_column_id_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.data_set_column_id_mapping.serialize_json(item)
+            capo_quicksight.types.data_set_column_id_mapping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DataSetColumnIdMappingList:
+def _deserialize_json(data: list) -> DataSetColumnIdMappingList:
     import capo_quicksight.types.data_set_column_id_mapping
 
     out: DataSetColumnIdMappingList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DataSetColumnIdMappingList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.data_set_column_id_mapping.deserialize_json(item)
+            capo_quicksight.types.data_set_column_id_mapping._deserialize_json(item)
         )
     return out

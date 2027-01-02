@@ -14,13 +14,13 @@ class UsernameField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsernameField) -> dict:
+def _serialize_aws_json_1_1(value: UsernameField) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UsernameField:
+def _deserialize_aws_json_1_1(data: dict) -> UsernameField:
     out: UsernameField = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

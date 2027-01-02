@@ -17,7 +17,7 @@ class GetBlobInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlobInput) -> dict:
+def _serialize_aws_json_1_1(value: GetBlobInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["blobId"] = value["blob_id"]

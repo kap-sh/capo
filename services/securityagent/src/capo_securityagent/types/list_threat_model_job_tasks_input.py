@@ -21,7 +21,7 @@ class ListThreatModelJobTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatModelJobTasksInput) -> dict:
+def _serialize_json(value: ListThreatModelJobTasksInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "max_results" in value:

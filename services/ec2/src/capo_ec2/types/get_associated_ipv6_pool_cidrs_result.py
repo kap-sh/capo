@@ -21,14 +21,14 @@ class GetAssociatedIpv6PoolCidrsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetAssociatedIpv6PoolCidrsResult:
+def _deserialize_ec2_query(el: Element) -> GetAssociatedIpv6PoolCidrsResult:
     out: GetAssociatedIpv6PoolCidrsResult = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_associations = el.find("ipv6CidrAssociationSet")
     if child_ipv6_cidr_associations is not None:
         import capo_ec2.types.ipv6_cidr_association_set
 
         out["ipv6_cidr_associations"] = (
-            capo_ec2.types.ipv6_cidr_association_set.deserialize_ec2_query(
+            capo_ec2.types.ipv6_cidr_association_set._deserialize_ec2_query(
                 child_ipv6_cidr_associations
             )
         )

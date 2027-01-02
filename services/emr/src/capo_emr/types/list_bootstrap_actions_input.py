@@ -17,7 +17,7 @@ class ListBootstrapActionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBootstrapActionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListBootstrapActionsInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]

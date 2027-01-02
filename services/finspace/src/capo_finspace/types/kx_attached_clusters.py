@@ -11,12 +11,12 @@ KxAttachedClusters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KxAttachedClusters:
+def _deserialize_json(data: list) -> KxAttachedClusters:
     import capo_finspace.types.kx_attached_cluster
 
     out: KxAttachedClusters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_finspace.types.kx_attached_cluster.deserialize_json(item))
+        out.append(capo_finspace.types.kx_attached_cluster._deserialize_json(item))
     return out

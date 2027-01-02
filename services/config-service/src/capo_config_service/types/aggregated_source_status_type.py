@@ -10,9 +10,9 @@ AggregatedSourceStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatedSourceStatusType) -> str:
+def _serialize_aws_json_1_1(value: AggregatedSourceStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AggregatedSourceStatusType:
+def _deserialize_aws_json_1_1(data: str) -> AggregatedSourceStatusType:
     return cast(AggregatedSourceStatusType, data)

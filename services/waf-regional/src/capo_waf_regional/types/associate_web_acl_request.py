@@ -17,7 +17,7 @@ class AssociateWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateWebACLRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     out["ResourceArn"] = value["resource_arn"]

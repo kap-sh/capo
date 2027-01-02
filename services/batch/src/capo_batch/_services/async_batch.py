@@ -278,7 +278,7 @@ class AsyncBatchClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBatchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -355,7 +355,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_batch.types.cancel_job_request.CancelJobRequest = {}
@@ -412,7 +412,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJobs")
         )
         input_: capo_batch.types.cancel_jobs_request.CancelJobsRequest = {}
@@ -505,7 +505,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComputeEnvironment")
         )
         input_: capo_batch.types.create_compute_environment_request.CreateComputeEnvironmentRequest = {}
@@ -582,7 +582,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConsumableResource")
         )
         input_: capo_batch.types.create_consumable_resource_request.CreateConsumableResourceRequest = {}
@@ -675,7 +675,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJobQueue")
         )
         input_: capo_batch.types.create_job_queue_request.CreateJobQueueRequest = {}
@@ -756,7 +756,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuotaShare")
         )
         input_: capo_batch.types.create_quota_share_request.CreateQuotaShareRequest = {}
@@ -825,7 +825,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchedulingPolicy")
         )
         input_: capo_batch.types.create_scheduling_policy_request.CreateSchedulingPolicyRequest = {}
@@ -892,7 +892,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceEnvironment")
         )
         input_: capo_batch.types.create_service_environment_request.CreateServiceEnvironmentRequest = {}
@@ -953,7 +953,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComputeEnvironment")
         )
         input_: capo_batch.types.delete_compute_environment_request.DeleteComputeEnvironmentRequest = {}
@@ -1006,7 +1006,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConsumableResource")
         )
         input_: capo_batch.types.delete_consumable_resource_request.DeleteConsumableResourceRequest = {}
@@ -1059,7 +1059,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJobQueue")
         )
         input_: capo_batch.types.delete_job_queue_request.DeleteJobQueueRequest = {}
@@ -1106,7 +1106,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuotaShare")
         )
         input_: capo_batch.types.delete_quota_share_request.DeleteQuotaShareRequest = {}
@@ -1153,7 +1153,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchedulingPolicy")
         )
         input_: capo_batch.types.delete_scheduling_policy_request.DeleteSchedulingPolicyRequest = {}
@@ -1200,7 +1200,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceEnvironment")
         )
         input_: capo_batch.types.delete_service_environment_request.DeleteServiceEnvironmentRequest = {}
@@ -1253,7 +1253,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterJobDefinition")
         )
         input_: capo_batch.types.deregister_job_definition_request.DeregisterJobDefinitionRequest = {}
@@ -1312,7 +1312,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComputeEnvironments")
         )
         input_: capo_batch.types.describe_compute_environments_request.DescribeComputeEnvironmentsRequest = {}
@@ -1395,7 +1395,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConsumableResource")
         )
         input_: capo_batch.types.describe_consumable_resource_request.DescribeConsumableResourceRequest = {}
@@ -1456,7 +1456,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobDefinitions")
         )
         input_: capo_batch.types.describe_job_definitions_request.DescribeJobDefinitionsRequest = {}
@@ -1549,7 +1549,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobQueues")
         )
         input_: capo_batch.types.describe_job_queues_request.DescribeJobQueuesRequest = {}
@@ -1630,7 +1630,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobs")
         )
         input_: capo_batch.types.describe_jobs_request.DescribeJobsRequest = {}
@@ -1677,7 +1677,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuotaShare")
         )
         input_: capo_batch.types.describe_quota_share_request.DescribeQuotaShareRequest = {}
@@ -1724,7 +1724,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchedulingPolicies")
         )
         input_: capo_batch.types.describe_scheduling_policies_request.DescribeSchedulingPoliciesRequest = {}
@@ -1777,7 +1777,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceEnvironments")
         )
         input_: capo_batch.types.describe_service_environments_request.DescribeServiceEnvironmentsRequest = {}
@@ -1854,7 +1854,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceJob")
         )
         input_: capo_batch.types.describe_service_job_request.DescribeServiceJobRequest = {}
@@ -1901,7 +1901,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobQueueSnapshot")
         )
         input_: capo_batch.types.get_job_queue_snapshot_request.GetJobQueueSnapshotRequest = {}
@@ -1960,7 +1960,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConsumableResources")
         )
         input_: capo_batch.types.list_consumable_resources_request.ListConsumableResourcesRequest = {}
@@ -2061,7 +2061,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_batch.types.list_jobs_request.ListJobsRequest = {}
@@ -2168,7 +2168,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobsByConsumableResource")
         )
         input_: capo_batch.types.list_jobs_by_consumable_resource_request.ListJobsByConsumableResourceRequest = {}
@@ -2253,7 +2253,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuotaShares")
         )
         input_: capo_batch.types.list_quota_shares_request.ListQuotaSharesRequest = {}
@@ -2330,7 +2330,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchedulingPolicies")
         )
         input_: capo_batch.types.list_scheduling_policies_request.ListSchedulingPoliciesRequest = {}
@@ -2413,7 +2413,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceJobs")
         )
         input_: capo_batch.types.list_service_jobs_request.ListServiceJobsRequest = {}
@@ -2506,7 +2506,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_batch.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2615,7 +2615,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterJobDefinition")
         )
         input_: capo_batch.types.register_job_definition_request.RegisterJobDefinitionRequest = {}
@@ -2744,7 +2744,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitJob")
         )
         input_: capo_batch.types.submit_job_request.SubmitJobRequest = {}
@@ -2857,7 +2857,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitServiceJob")
         )
         input_: capo_batch.types.submit_service_job_request.SubmitServiceJobRequest = {}
@@ -2935,7 +2935,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_batch.types.tag_resource_request.TagResourceRequest = {
@@ -2992,7 +2992,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateJob")
         )
         input_: capo_batch.types.terminate_job_request.TerminateJobRequest = {}
@@ -3049,7 +3049,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateJobs")
         )
         input_: capo_batch.types.terminate_jobs_request.TerminateJobsRequest = {}
@@ -3100,7 +3100,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateServiceJob")
         )
         input_: capo_batch.types.terminate_service_job_request.TerminateServiceJobRequest = {}
@@ -3159,7 +3159,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateServiceJobs")
         )
         input_: capo_batch.types.terminate_service_jobs_request.TerminateServiceJobsRequest = {}
@@ -3216,7 +3216,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_batch.types.untag_resource_request.UntagResourceRequest = {
@@ -3291,7 +3291,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComputeEnvironment")
         )
         input_: capo_batch.types.update_compute_environment_request.UpdateComputeEnvironmentRequest = {}
@@ -3368,7 +3368,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConsumableResource")
         )
         input_: capo_batch.types.update_consumable_resource_request.UpdateConsumableResourceRequest = {}
@@ -3446,7 +3446,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobQueue")
         )
         input_: capo_batch.types.update_job_queue_request.UpdateJobQueueRequest = {}
@@ -3519,7 +3519,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuotaShare")
         )
         input_: capo_batch.types.update_quota_share_request.UpdateQuotaShareRequest = {}
@@ -3582,7 +3582,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchedulingPolicy")
         )
         input_: capo_batch.types.update_scheduling_policy_request.UpdateSchedulingPolicyRequest = {}
@@ -3641,7 +3641,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceEnvironment")
         )
         input_: capo_batch.types.update_service_environment_request.UpdateServiceEnvironmentRequest = {}
@@ -3694,7 +3694,7 @@ class AsyncBatchClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceJob")
         )
         input_: capo_batch.types.update_service_job_request.UpdateServiceJobRequest = {}

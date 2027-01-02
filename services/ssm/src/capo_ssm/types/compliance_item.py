@@ -46,7 +46,7 @@ class ComplianceItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceItem:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceItem:
     out: ComplianceItem = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:
         out["compliance_type"] = data["ComplianceType"]
@@ -61,20 +61,20 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceItem:
     if data.get("Status") is not None:
         import capo_ssm.types.compliance_status
 
-        out["status"] = capo_ssm.types.compliance_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.compliance_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Severity") is not None:
         import capo_ssm.types.compliance_severity
 
-        out["severity"] = capo_ssm.types.compliance_severity.deserialize_aws_json_1_1(
+        out["severity"] = capo_ssm.types.compliance_severity._deserialize_aws_json_1_1(
             data["Severity"]
         )
     if data.get("ExecutionSummary") is not None:
         import capo_ssm.types.compliance_execution_summary
 
         out["execution_summary"] = (
-            capo_ssm.types.compliance_execution_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.compliance_execution_summary._deserialize_aws_json_1_1(
                 data["ExecutionSummary"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceItem:
         import capo_ssm.types.compliance_item_details
 
         out["details"] = (
-            capo_ssm.types.compliance_item_details.deserialize_aws_json_1_1(
+            capo_ssm.types.compliance_item_details._deserialize_aws_json_1_1(
                 data["Details"]
             )
         )

@@ -22,20 +22,20 @@ class CreateDaemonResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDaemonResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDaemonResponse:
     out: CreateDaemonResponse = {}  # type: ignore[typeddict-item]
     if data.get("daemonArn") is not None:
         out["daemon_arn"] = data["daemonArn"]
     if data.get("status") is not None:
         import capo_ecs.types.daemon_status
 
-        out["status"] = capo_ecs.types.daemon_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.daemon_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("deploymentArn") is not None:

@@ -18,27 +18,27 @@ class TestConnectionFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TestConnectionFunctionResult:
+def _deserialize_xml(el: Element) -> TestConnectionFunctionResult:
     out: TestConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     child_connection_function_test_result = el.find("ConnectionFunctionTestResult")
     if child_connection_function_test_result is not None:
         import capo_cloudfront.types.connection_function_test_result
 
         out["connection_function_test_result"] = (
-            capo_cloudfront.types.connection_function_test_result.deserialize_xml(
+            capo_cloudfront.types.connection_function_test_result._deserialize_xml(
                 child_connection_function_test_result
             )
         )
     return out
 
 
-def redact_sensitive(value: TestConnectionFunctionResult) -> dict[str, Any]:
+def _redact_sensitive(value: TestConnectionFunctionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_function_test_result" in value:
         import capo_cloudfront.types.connection_function_test_result
 
         out["connection_function_test_result"] = (
-            capo_cloudfront.types.connection_function_test_result.redact_sensitive(
+            capo_cloudfront.types.connection_function_test_result._redact_sensitive(
                 value["connection_function_test_result"]
             )
         )

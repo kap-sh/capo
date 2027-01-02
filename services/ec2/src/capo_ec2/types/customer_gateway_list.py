@@ -11,19 +11,19 @@ CustomerGatewayList: TypeAlias = list["capo_ec2.types.customer_gateway.CustomerG
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CustomerGatewayList:
+def _deserialize_ec2_query(el: Element) -> CustomerGatewayList:
     import capo_ec2.types.customer_gateway
 
     out: CustomerGatewayList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.customer_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.customer_gateway._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CustomerGatewayList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CustomerGatewayList:
     import capo_ec2.types.customer_gateway
 
     out: CustomerGatewayList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.customer_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.customer_gateway._deserialize_ec2_query(child))
     return out

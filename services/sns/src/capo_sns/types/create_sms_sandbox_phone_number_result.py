@@ -10,6 +10,6 @@ class CreateSMSSandboxPhoneNumberResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateSMSSandboxPhoneNumberResult:
+def _deserialize_query(el: Element) -> CreateSMSSandboxPhoneNumberResult:
     out: CreateSMSSandboxPhoneNumberResult = {}  # type: ignore[typeddict-item]
     return out

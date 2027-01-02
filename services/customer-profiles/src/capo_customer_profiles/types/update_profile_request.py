@@ -117,7 +117,7 @@ class UpdateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileRequest) -> dict:
+def _serialize_json(value: UpdateProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     if "additional_information" in value:
@@ -127,7 +127,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
     if "party_type" in value:
         import capo_customer_profiles.types.party_type
 
-        out["PartyType"] = capo_customer_profiles.types.party_type.serialize_json(
+        out["PartyType"] = capo_customer_profiles.types.party_type._serialize_json(
             value["party_type"]
         )
     if "business_name" in value:
@@ -143,7 +143,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
     if "gender" in value:
         import capo_customer_profiles.types.gender
 
-        out["Gender"] = capo_customer_profiles.types.gender.serialize_json(
+        out["Gender"] = capo_customer_profiles.types.gender._serialize_json(
             value["gender"]
         )
     if "phone_number" in value:
@@ -163,14 +163,14 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
     if "address" in value:
         import capo_customer_profiles.types.update_address
 
-        out["Address"] = capo_customer_profiles.types.update_address.serialize_json(
+        out["Address"] = capo_customer_profiles.types.update_address._serialize_json(
             value["address"]
         )
     if "shipping_address" in value:
         import capo_customer_profiles.types.update_address
 
         out["ShippingAddress"] = (
-            capo_customer_profiles.types.update_address.serialize_json(
+            capo_customer_profiles.types.update_address._serialize_json(
                 value["shipping_address"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
         import capo_customer_profiles.types.update_address
 
         out["MailingAddress"] = (
-            capo_customer_profiles.types.update_address.serialize_json(
+            capo_customer_profiles.types.update_address._serialize_json(
                 value["mailing_address"]
             )
         )
@@ -186,7 +186,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
         import capo_customer_profiles.types.update_address
 
         out["BillingAddress"] = (
-            capo_customer_profiles.types.update_address.serialize_json(
+            capo_customer_profiles.types.update_address._serialize_json(
                 value["billing_address"]
             )
         )
@@ -194,7 +194,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
         import capo_customer_profiles.types.update_attributes
 
         out["Attributes"] = (
-            capo_customer_profiles.types.update_attributes.serialize_json(
+            capo_customer_profiles.types.update_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -205,21 +205,21 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
     if "profile_type" in value:
         import capo_customer_profiles.types.profile_type
 
-        out["ProfileType"] = capo_customer_profiles.types.profile_type.serialize_json(
+        out["ProfileType"] = capo_customer_profiles.types.profile_type._serialize_json(
             value["profile_type"]
         )
     if "engagement_preferences" in value:
         import capo_customer_profiles.types.engagement_preferences
 
         out["EngagementPreferences"] = (
-            capo_customer_profiles.types.engagement_preferences.serialize_json(
+            capo_customer_profiles.types.engagement_preferences._serialize_json(
                 value["engagement_preferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "additional_information" in value:
         out["additional_information"] = "*** Sensitive Data Redacted ***"

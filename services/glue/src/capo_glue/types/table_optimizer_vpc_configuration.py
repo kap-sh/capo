@@ -23,7 +23,7 @@ TableOptimizerVpcConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableOptimizerVpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TableOptimizerVpcConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TableOptimizerVpcConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: TableOptimizerVpcConfiguration) -> dict:
         raise SerializationError("TableOptimizerVpcConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableOptimizerVpcConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TableOptimizerVpcConfiguration:
     if data.get("glueConnectionName") is not None:
         return {"glueConnectionName": data["glueConnectionName"]}
     else:

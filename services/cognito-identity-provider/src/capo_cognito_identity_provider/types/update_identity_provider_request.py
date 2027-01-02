@@ -41,7 +41,7 @@ class UpdateIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ProviderName"] = value["provider_name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
         import capo_cognito_identity_provider.types.provider_details_type
 
         out["ProviderDetails"] = (
-            capo_cognito_identity_provider.types.provider_details_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.provider_details_type._serialize_aws_json_1_1(
                 value["provider_details"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
         import capo_cognito_identity_provider.types.attribute_mapping_type
 
         out["AttributeMapping"] = (
-            capo_cognito_identity_provider.types.attribute_mapping_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_mapping_type._serialize_aws_json_1_1(
                 value["attribute_mapping"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
         import capo_cognito_identity_provider.types.idp_identifiers_list_type
 
         out["IdpIdentifiers"] = (
-            capo_cognito_identity_provider.types.idp_identifiers_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.idp_identifiers_list_type._serialize_aws_json_1_1(
                 value["idp_identifiers"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: UpdateIdentityProviderRequest) -> dict:
         import capo_cognito_identity_provider.types.acr_mapping_type
 
         out["AcrMapping"] = (
-            capo_cognito_identity_provider.types.acr_mapping_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.acr_mapping_type._serialize_aws_json_1_1(
                 value["acr_mapping"]
             )
         )

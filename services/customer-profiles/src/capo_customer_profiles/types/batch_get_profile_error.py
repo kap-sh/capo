@@ -20,7 +20,7 @@ class BatchGetProfileError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetProfileError:
+def _deserialize_json(data: dict) -> BatchGetProfileError:
     out: BatchGetProfileError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

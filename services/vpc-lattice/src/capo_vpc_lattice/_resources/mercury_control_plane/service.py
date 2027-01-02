@@ -112,7 +112,7 @@ class Service:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_vpc_lattice.types.create_service_request.CreateServiceRequest = {
@@ -176,7 +176,7 @@ class Service:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetService")
         )
         input_: capo_vpc_lattice.types.get_service_request.GetServiceRequest = {
@@ -241,7 +241,7 @@ class Service:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_vpc_lattice.types.update_service_request.UpdateServiceRequest = {
@@ -299,7 +299,7 @@ class Service:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_vpc_lattice.types.delete_service_request.DeleteServiceRequest = {
@@ -349,7 +349,7 @@ class Service:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_vpc_lattice.types.list_services_request.ListServicesRequest = {}
@@ -432,7 +432,7 @@ class AsyncService:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_vpc_lattice.types.create_service_request.CreateServiceRequest = {
@@ -497,7 +497,7 @@ class AsyncService:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetService")
         )
         input_: capo_vpc_lattice.types.get_service_request.GetServiceRequest = {
@@ -563,7 +563,7 @@ class AsyncService:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_vpc_lattice.types.update_service_request.UpdateServiceRequest = {
@@ -622,7 +622,7 @@ class AsyncService:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_vpc_lattice.types.delete_service_request.DeleteServiceRequest = {
@@ -673,7 +673,7 @@ class AsyncService:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_vpc_lattice.types.list_services_request.ListServicesRequest = {}

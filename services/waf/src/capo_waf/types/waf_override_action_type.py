@@ -9,9 +9,9 @@ WafOverrideActionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafOverrideActionType) -> str:
+def _serialize_aws_json_1_1(value: WafOverrideActionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WafOverrideActionType:
+def _deserialize_aws_json_1_1(data: str) -> WafOverrideActionType:
     return cast(WafOverrideActionType, data)

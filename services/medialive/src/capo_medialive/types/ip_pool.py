@@ -14,7 +14,7 @@ class IpPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IpPool:
+def _deserialize_json(data: dict) -> IpPool:
     out: IpPool = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]

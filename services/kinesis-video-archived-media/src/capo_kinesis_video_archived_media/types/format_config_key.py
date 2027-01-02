@@ -6,5 +6,5 @@ FormatConfigKey: TypeAlias = Literal["JPEGQuality",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormatConfigKey) -> str:
+def _serialize_json(value: FormatConfigKey) -> str:
     return value

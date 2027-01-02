@@ -19,13 +19,13 @@ class GetRelationalDatabaseBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBundlesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseBundlesResult:
     out: GetRelationalDatabaseBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:
         import capo_lightsail.types.relational_database_bundle_list
 
         out["bundles"] = (
-            capo_lightsail.types.relational_database_bundle_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_bundle_list._deserialize_aws_json_1_1(
                 data["bundles"]
             )
         )

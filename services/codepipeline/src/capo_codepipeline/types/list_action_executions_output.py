@@ -19,13 +19,13 @@ class ListActionExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListActionExecutionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListActionExecutionsOutput:
     out: ListActionExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionExecutionDetails") is not None:
         import capo_codepipeline.types.action_execution_detail_list
 
         out["action_execution_details"] = (
-            capo_codepipeline.types.action_execution_detail_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_detail_list._deserialize_aws_json_1_1(
                 data["actionExecutionDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListActionExecutionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListActionExecutionsOutput:
+def _deserialize_cbor(data: dict) -> ListActionExecutionsOutput:
     out: ListActionExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionExecutionDetails") is not None:
         import capo_codepipeline.types.action_execution_detail_list
 
         out["action_execution_details"] = (
-            capo_codepipeline.types.action_execution_detail_list.deserialize_cbor(
+            capo_codepipeline.types.action_execution_detail_list._deserialize_cbor(
                 data["actionExecutionDetails"]
             )
         )

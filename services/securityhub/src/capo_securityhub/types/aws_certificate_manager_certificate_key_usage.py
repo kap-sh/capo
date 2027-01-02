@@ -14,14 +14,14 @@ class AwsCertificateManagerCertificateKeyUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateKeyUsage) -> dict:
+def _serialize_json(value: AwsCertificateManagerCertificateKeyUsage) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsCertificateManagerCertificateKeyUsage:
+def _deserialize_json(data: dict) -> AwsCertificateManagerCertificateKeyUsage:
     out: AwsCertificateManagerCertificateKeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

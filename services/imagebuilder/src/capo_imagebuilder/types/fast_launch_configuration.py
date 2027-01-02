@@ -32,14 +32,14 @@ class FastLaunchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FastLaunchConfiguration) -> dict:
+def _serialize_json(value: FastLaunchConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "snapshot_configuration" in value:
         import capo_imagebuilder.types.fast_launch_snapshot_configuration
 
         out["snapshotConfiguration"] = (
-            capo_imagebuilder.types.fast_launch_snapshot_configuration.serialize_json(
+            capo_imagebuilder.types.fast_launch_snapshot_configuration._serialize_json(
                 value["snapshot_configuration"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: FastLaunchConfiguration) -> dict:
         import capo_imagebuilder.types.fast_launch_launch_template_specification
 
         out["launchTemplate"] = (
-            capo_imagebuilder.types.fast_launch_launch_template_specification.serialize_json(
+            capo_imagebuilder.types.fast_launch_launch_template_specification._serialize_json(
                 value["launch_template"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: FastLaunchConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FastLaunchConfiguration:
+def _deserialize_json(data: dict) -> FastLaunchConfiguration:
     out: FastLaunchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> FastLaunchConfiguration:
         import capo_imagebuilder.types.fast_launch_snapshot_configuration
 
         out["snapshot_configuration"] = (
-            capo_imagebuilder.types.fast_launch_snapshot_configuration.deserialize_json(
+            capo_imagebuilder.types.fast_launch_snapshot_configuration._deserialize_json(
                 data["snapshotConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> FastLaunchConfiguration:
         import capo_imagebuilder.types.fast_launch_launch_template_specification
 
         out["launch_template"] = (
-            capo_imagebuilder.types.fast_launch_launch_template_specification.deserialize_json(
+            capo_imagebuilder.types.fast_launch_launch_template_specification._deserialize_json(
                 data["launchTemplate"]
             )
         )

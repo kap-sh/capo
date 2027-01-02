@@ -31,26 +31,26 @@ class UpdateIngestConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIngestConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateIngestConfigurationResponse:
     out: UpdateIngestConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestConfiguration") is not None:
         import capo_ivs_realtime.types.ingest_configuration
 
         out["ingest_configuration"] = (
-            capo_ivs_realtime.types.ingest_configuration.deserialize_json(
+            capo_ivs_realtime.types.ingest_configuration._deserialize_json(
                 data["ingestConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateIngestConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIngestConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ingest_configuration" in value:
         import capo_ivs_realtime.types.ingest_configuration
 
         out["ingest_configuration"] = (
-            capo_ivs_realtime.types.ingest_configuration.redact_sensitive(
+            capo_ivs_realtime.types.ingest_configuration._redact_sensitive(
                 value["ingest_configuration"]
             )
         )

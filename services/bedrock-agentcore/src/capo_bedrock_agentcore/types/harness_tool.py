@@ -22,11 +22,11 @@ class HarnessTool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTool) -> dict:
+def _serialize_json(value: HarnessTool) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.harness_tool_type
 
-    out["type"] = capo_bedrock_agentcore.types.harness_tool_type.serialize_json(
+    out["type"] = capo_bedrock_agentcore.types.harness_tool_type._serialize_json(
         value["type"]
     )
     if "name" in value:
@@ -35,20 +35,20 @@ def serialize_json(value: HarnessTool) -> dict:
         import capo_bedrock_agentcore.types.harness_tool_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore.types.harness_tool_configuration.serialize_json(
+            capo_bedrock_agentcore.types.harness_tool_configuration._serialize_json(
                 value["config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HarnessTool) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessTool) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "config" in value:
         import capo_bedrock_agentcore.types.harness_tool_configuration
 
         out["config"] = (
-            capo_bedrock_agentcore.types.harness_tool_configuration.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_configuration._redact_sensitive(
                 value["config"]
             )
         )

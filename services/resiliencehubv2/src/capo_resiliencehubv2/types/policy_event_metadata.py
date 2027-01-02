@@ -42,12 +42,12 @@ PolicyEventMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyEventMetadata:
+def _deserialize_json(data: dict) -> PolicyEventMetadata:
     if data.get("policyAttachedToService") is not None:
         import capo_resiliencehubv2.types.policy_attached_to_service_metadata
 
         return {
-            "policyAttachedToService": capo_resiliencehubv2.types.policy_attached_to_service_metadata.deserialize_json(
+            "policyAttachedToService": capo_resiliencehubv2.types.policy_attached_to_service_metadata._deserialize_json(
                 data["policyAttachedToService"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> PolicyEventMetadata:
         import capo_resiliencehubv2.types.policy_detached_from_service_metadata
 
         return {
-            "policyDetachedFromService": capo_resiliencehubv2.types.policy_detached_from_service_metadata.deserialize_json(
+            "policyDetachedFromService": capo_resiliencehubv2.types.policy_detached_from_service_metadata._deserialize_json(
                 data["policyDetachedFromService"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> PolicyEventMetadata:
         import capo_resiliencehubv2.types.policy_sharing_revoked_metadata
 
         return {
-            "policySharingRevoked": capo_resiliencehubv2.types.policy_sharing_revoked_metadata.deserialize_json(
+            "policySharingRevoked": capo_resiliencehubv2.types.policy_sharing_revoked_metadata._deserialize_json(
                 data["policySharingRevoked"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PolicyEventMetadata:
         import capo_resiliencehubv2.types.policy_deleted_metadata
 
         return {
-            "policyDeleted": capo_resiliencehubv2.types.policy_deleted_metadata.deserialize_json(
+            "policyDeleted": capo_resiliencehubv2.types.policy_deleted_metadata._deserialize_json(
                 data["policyDeleted"]
             )
         }

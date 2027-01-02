@@ -18,7 +18,7 @@ class InboundConnectorApplicationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InboundConnectorApplicationAssociationSummary:
+def _deserialize_json(data: dict) -> InboundConnectorApplicationAssociationSummary:
     out: InboundConnectorApplicationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccessControlApplicationArn") is not None:
         out["access_control_application_arn"] = data["AccessControlApplicationArn"]
@@ -27,8 +27,10 @@ def deserialize_json(data: dict) -> InboundConnectorApplicationAssociationSummar
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     else:
         import datetime

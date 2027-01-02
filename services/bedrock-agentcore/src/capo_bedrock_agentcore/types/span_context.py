@@ -13,7 +13,7 @@ class SpanContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanContext) -> dict:
+def _serialize_json(value: SpanContext) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     if "trace_id" in value:
@@ -23,7 +23,7 @@ def serialize_json(value: SpanContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SpanContext:
+def _deserialize_json(data: dict) -> SpanContext:
     out: SpanContext = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]

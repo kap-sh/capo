@@ -51,7 +51,7 @@ class ContentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentSummary:
+def _deserialize_json(data: dict) -> ContentSummary:
     out: ContentSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentArn") is not None:
         out["content_arn"] = data["contentArn"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ContentSummary:
     if data.get("metadata") is not None:
         import capo_qconnect.types.content_metadata
 
-        out["metadata"] = capo_qconnect.types.content_metadata.deserialize_json(
+        out["metadata"] = capo_qconnect.types.content_metadata._deserialize_json(
             data["metadata"]
         )
     else:
@@ -100,12 +100,12 @@ def deserialize_json(data: dict) -> ContentSummary:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("lastModifiedTime") is not None:
         import capo_qconnect.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

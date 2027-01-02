@@ -40,7 +40,7 @@ class CreateWebFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWebFunctionResponse:
+def _deserialize_json(data: dict) -> CreateWebFunctionResponse:
     out: CreateWebFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CreateWebFunctionResponse:
     if data.get("state") is not None:
         import capo_lambda_web.types.function_state
 
-        out["state"] = capo_lambda_web.types.function_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.function_state._deserialize_json(
             data["state"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CreateWebFunctionResponse:
     if data.get("createdAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["created_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["created_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CreateWebFunctionResponse:
     if data.get("updatedAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["updated_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["updated_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> CreateWebFunctionResponse:
         import capo_lambda_web.types.function_revision_summary
 
         out["revision"] = (
-            capo_lambda_web.types.function_revision_summary.deserialize_json(
+            capo_lambda_web.types.function_revision_summary._deserialize_json(
                 data["revision"]
             )
         )
@@ -98,12 +98,12 @@ def deserialize_json(data: dict) -> CreateWebFunctionResponse:
         import capo_lambda_web.types.function_endpoint_summary
 
         out["endpoint"] = (
-            capo_lambda_web.types.function_endpoint_summary.deserialize_json(
+            capo_lambda_web.types.function_endpoint_summary._deserialize_json(
                 data["endpoint"]
             )
         )
     if data.get("tags") is not None:
         import capo_lambda_web.types.tags
 
-        out["tags"] = capo_lambda_web.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_lambda_web.types.tags._deserialize_json(data["tags"])
     return out

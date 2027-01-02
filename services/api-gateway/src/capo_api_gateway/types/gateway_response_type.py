@@ -28,9 +28,9 @@ GatewayResponseType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayResponseType) -> str:
+def _serialize_json(value: GatewayResponseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GatewayResponseType:
+def _deserialize_json(data: str) -> GatewayResponseType:
     return cast(GatewayResponseType, data)

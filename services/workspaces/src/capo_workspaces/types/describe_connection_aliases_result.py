@@ -19,13 +19,13 @@ class DescribeConnectionAliasesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasesResult:
     out: DescribeConnectionAliasesResult = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionAliases") is not None:
         import capo_workspaces.types.connection_alias_list
 
         out["connection_aliases"] = (
-            capo_workspaces.types.connection_alias_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.connection_alias_list._deserialize_aws_json_1_1(
                 data["ConnectionAliases"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeConnectionAliasesResult:
+def _deserialize_cbor(data: dict) -> DescribeConnectionAliasesResult:
     out: DescribeConnectionAliasesResult = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionAliases") is not None:
         import capo_workspaces.types.connection_alias_list
 
         out["connection_aliases"] = (
-            capo_workspaces.types.connection_alias_list.deserialize_cbor(
+            capo_workspaces.types.connection_alias_list._deserialize_cbor(
                 data["ConnectionAliases"]
             )
         )

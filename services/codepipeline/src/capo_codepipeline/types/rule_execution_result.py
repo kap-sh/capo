@@ -26,7 +26,7 @@ class RuleExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
+def _deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
     out: RuleExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("externalExecutionId") is not None:
         out["external_execution_id"] = data["externalExecutionId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
         import capo_codepipeline.types.error_details
 
         out["error_details"] = (
-            capo_codepipeline.types.error_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.error_details._deserialize_aws_json_1_1(
                 data["errorDetails"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleExecutionResult:
+def _deserialize_cbor(data: dict) -> RuleExecutionResult:
     out: RuleExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("externalExecutionId") is not None:
         out["external_execution_id"] = data["externalExecutionId"]
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> RuleExecutionResult:
     if data.get("errorDetails") is not None:
         import capo_codepipeline.types.error_details
 
-        out["error_details"] = capo_codepipeline.types.error_details.deserialize_cbor(
+        out["error_details"] = capo_codepipeline.types.error_details._deserialize_cbor(
             data["errorDetails"]
         )
     return out

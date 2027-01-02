@@ -22,7 +22,7 @@ class DeleteBotVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBotVersionResponse:
+def _deserialize_json(data: dict) -> DeleteBotVersionResponse:
     out: DeleteBotVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DeleteBotVersionResponse:
     if data.get("botStatus") is not None:
         import capo_lex_models_v2.types.bot_status
 
-        out["bot_status"] = capo_lex_models_v2.types.bot_status.deserialize_json(
+        out["bot_status"] = capo_lex_models_v2.types.bot_status._deserialize_json(
             data["botStatus"]
         )
     return out

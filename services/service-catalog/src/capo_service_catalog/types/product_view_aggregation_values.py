@@ -11,7 +11,7 @@ ProductViewAggregationValues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProductViewAggregationValues:
+def _deserialize_aws_json_1_1(data: list) -> ProductViewAggregationValues:
     import capo_service_catalog.types.product_view_aggregation_value
 
     out: ProductViewAggregationValues = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductViewAggregationValues:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.product_view_aggregation_value.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_aggregation_value._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductViewAggregationValues:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProductViewAggregationValues:
+def _deserialize_cbor(data: list) -> ProductViewAggregationValues:
     import capo_service_catalog.types.product_view_aggregation_value
 
     out: ProductViewAggregationValues = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ProductViewAggregationValues:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.product_view_aggregation_value.deserialize_cbor(
+            capo_service_catalog.types.product_view_aggregation_value._deserialize_cbor(
                 item
             )
         )

@@ -13,12 +13,12 @@ ChannelToCountMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelToCountMap:
+def _deserialize_json(data: dict) -> ChannelToCountMap:
     out: ChannelToCountMap = {}
     for key, value in data.items():
         import capo_connect.types.channel
 
         if value is None:
             continue
-        out[capo_connect.types.channel.deserialize_json(key)] = value
+        out[capo_connect.types.channel._deserialize_json(key)] = value
     return out

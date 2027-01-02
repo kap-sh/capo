@@ -21,13 +21,13 @@ class ChimeSdkMeetingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChimeSdkMeetingConfiguration) -> dict:
+def _serialize_json(value: ChimeSdkMeetingConfiguration) -> dict:
     out: dict = {}
     if "source_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["SourceConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ChimeSdkMeetingConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.artifacts_configuration
 
         out["ArtifactsConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.artifacts_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.artifacts_configuration._serialize_json(
                 value["artifacts_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChimeSdkMeetingConfiguration:
+def _deserialize_json(data: dict) -> ChimeSdkMeetingConfiguration:
     out: ChimeSdkMeetingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SourceConfiguration") is not None:
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.source_configuration._deserialize_json(
                 data["SourceConfiguration"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ChimeSdkMeetingConfiguration:
         import capo_chime_sdk_media_pipelines.types.artifacts_configuration
 
         out["artifacts_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.artifacts_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.artifacts_configuration._deserialize_json(
                 data["ArtifactsConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ChimeSdkMeetingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ChimeSdkMeetingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.source_configuration
 
         out["source_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.source_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

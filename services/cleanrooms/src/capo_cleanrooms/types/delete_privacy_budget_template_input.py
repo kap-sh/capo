@@ -19,6 +19,6 @@ class DeletePrivacyBudgetTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePrivacyBudgetTemplateInput) -> dict:
+def _serialize_json(value: DeletePrivacyBudgetTemplateInput) -> dict:
     out: dict = {}
     return out

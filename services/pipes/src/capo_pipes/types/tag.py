@@ -17,14 +17,14 @@ class Tag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tag) -> dict:
+def _serialize_json(value: Tag) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> Tag:
+def _deserialize_json(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Tag:
     return out
 
 
-def redact_sensitive(value: Tag) -> dict[str, Any]:
+def _redact_sensitive(value: Tag) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

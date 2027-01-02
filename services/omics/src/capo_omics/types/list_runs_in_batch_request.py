@@ -28,6 +28,6 @@ class ListRunsInBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRunsInBatchRequest) -> dict:
+def _serialize_json(value: ListRunsInBatchRequest) -> dict:
     out: dict = {}
     return out

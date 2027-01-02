@@ -24,7 +24,7 @@ class GetTemplateInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetTemplateInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,6 +35,6 @@ def serialize_query(
     if "template_stage" in value:
         import capo_cloudformation.types.template_stage
 
-        capo_cloudformation.types.template_stage.serialize_query(
+        capo_cloudformation.types.template_stage._serialize_query(
             value["template_stage"], pairs, f"{key_prefix}TemplateStage"
         )

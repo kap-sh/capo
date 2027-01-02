@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_cloudwatch_events.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_cloudwatch_events.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationDisabledException":
-            raise capo_cloudwatch_events.errors.operation_disabled_exception.OperationDisabledException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.operation_disabled_exception.OperationDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PolicyLengthExceededException":
-            raise capo_cloudwatch_events.errors.policy_length_exceeded_exception.PolicyLengthExceededException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.policy_length_exceeded_exception.PolicyLengthExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch_events.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudwatch_events.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -104,7 +104,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSEvents.PutPermission"
     body: bytes | None = json.dumps(
-        capo_cloudwatch_events.types.put_permission_request.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.put_permission_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

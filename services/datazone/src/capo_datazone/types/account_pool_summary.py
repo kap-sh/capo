@@ -34,7 +34,7 @@ class AccountPoolSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountPoolSummary:
+def _deserialize_json(data: dict) -> AccountPoolSummary:
     out: AccountPoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AccountPoolSummary:
         import capo_datazone.types.resolution_strategy
 
         out["resolution_strategy"] = (
-            capo_datazone.types.resolution_strategy.deserialize_json(
+            capo_datazone.types.resolution_strategy._deserialize_json(
                 data["resolutionStrategy"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AccountPoolSummary:
     return out
 
 
-def redact_sensitive(value: AccountPoolSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AccountPoolSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

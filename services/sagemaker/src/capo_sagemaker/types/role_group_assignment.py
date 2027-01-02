@@ -17,20 +17,20 @@ class RoleGroupAssignment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoleGroupAssignment) -> dict:
+def _serialize_aws_json_1_1(value: RoleGroupAssignment) -> dict:
     out: dict = {}
     out["RoleName"] = value["role_name"]
     import capo_sagemaker.types.group_patterns_list
 
     out["GroupPatterns"] = (
-        capo_sagemaker.types.group_patterns_list.serialize_aws_json_1_1(
+        capo_sagemaker.types.group_patterns_list._serialize_aws_json_1_1(
             value["group_patterns"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoleGroupAssignment:
+def _deserialize_aws_json_1_1(data: dict) -> RoleGroupAssignment:
     out: RoleGroupAssignment = {}  # type: ignore[typeddict-item]
     if data.get("RoleName") is not None:
         out["role_name"] = data["RoleName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoleGroupAssignment:
         import capo_sagemaker.types.group_patterns_list
 
         out["group_patterns"] = (
-            capo_sagemaker.types.group_patterns_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.group_patterns_list._deserialize_aws_json_1_1(
                 data["GroupPatterns"]
             )
         )

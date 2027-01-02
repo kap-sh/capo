@@ -16,26 +16,26 @@ class GranularAccessControlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GranularAccessControlConfiguration) -> dict:
+def _serialize_json(value: GranularAccessControlConfiguration) -> dict:
     out: dict = {}
     if "data_table_access_control_configuration" in value:
         import capo_connect.types.data_table_access_control_configuration
 
         out["DataTableAccessControlConfiguration"] = (
-            capo_connect.types.data_table_access_control_configuration.serialize_json(
+            capo_connect.types.data_table_access_control_configuration._serialize_json(
                 value["data_table_access_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GranularAccessControlConfiguration:
+def _deserialize_json(data: dict) -> GranularAccessControlConfiguration:
     out: GranularAccessControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataTableAccessControlConfiguration") is not None:
         import capo_connect.types.data_table_access_control_configuration
 
         out["data_table_access_control_configuration"] = (
-            capo_connect.types.data_table_access_control_configuration.deserialize_json(
+            capo_connect.types.data_table_access_control_configuration._deserialize_json(
                 data["DataTableAccessControlConfiguration"]
             )
         )

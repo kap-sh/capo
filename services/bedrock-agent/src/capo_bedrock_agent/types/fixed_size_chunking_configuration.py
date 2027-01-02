@@ -11,14 +11,14 @@ class FixedSizeChunkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedSizeChunkingConfiguration) -> dict:
+def _serialize_json(value: FixedSizeChunkingConfiguration) -> dict:
     out: dict = {}
     out["maxTokens"] = value["max_tokens"]
     out["overlapPercentage"] = value["overlap_percentage"]
     return out
 
 
-def deserialize_json(data: dict) -> FixedSizeChunkingConfiguration:
+def _deserialize_json(data: dict) -> FixedSizeChunkingConfiguration:
     out: FixedSizeChunkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxTokens") is not None:
         out["max_tokens"] = data["maxTokens"]

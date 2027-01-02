@@ -21,7 +21,7 @@ class DescribeRiskConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRiskConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRiskConfigurationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "client_id" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: DescribeRiskConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: DescribeRiskConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeRiskConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

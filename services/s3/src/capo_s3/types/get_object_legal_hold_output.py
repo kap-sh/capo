@@ -16,13 +16,13 @@ class GetObjectLegalHoldOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectLegalHoldOutput:
+def _deserialize_xml(el: Element) -> GetObjectLegalHoldOutput:
     out: GetObjectLegalHoldOutput = {}  # type: ignore[typeddict-item]
     child_legal_hold = el.find("LegalHold")
     if child_legal_hold is not None:
         import capo_s3.types.object_lock_legal_hold
 
-        out["legal_hold"] = capo_s3.types.object_lock_legal_hold.deserialize_xml(
+        out["legal_hold"] = capo_s3.types.object_lock_legal_hold._deserialize_xml(
             child_legal_hold
         )
     return out

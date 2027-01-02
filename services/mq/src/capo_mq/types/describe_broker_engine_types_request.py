@@ -19,6 +19,6 @@ class DescribeBrokerEngineTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrokerEngineTypesRequest) -> dict:
+def _serialize_json(value: DescribeBrokerEngineTypesRequest) -> dict:
     out: dict = {}
     return out

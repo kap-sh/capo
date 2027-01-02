@@ -22,13 +22,13 @@ class GetAssociatedResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssociatedResourceResponse:
+def _deserialize_json(data: dict) -> GetAssociatedResourceResponse:
     out: GetAssociatedResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         import capo_service_catalog_appregistry.types.resource
 
         out["resource"] = (
-            capo_service_catalog_appregistry.types.resource.deserialize_json(
+            capo_service_catalog_appregistry.types.resource._deserialize_json(
                 data["resource"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GetAssociatedResourceResponse:
         import capo_service_catalog_appregistry.types.options
 
         out["options"] = (
-            capo_service_catalog_appregistry.types.options.deserialize_json(
+            capo_service_catalog_appregistry.types.options._deserialize_json(
                 data["options"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetAssociatedResourceResponse:
         import capo_service_catalog_appregistry.types.application_tag_result
 
         out["application_tag_result"] = (
-            capo_service_catalog_appregistry.types.application_tag_result.deserialize_json(
+            capo_service_catalog_appregistry.types.application_tag_result._deserialize_json(
                 data["applicationTagResult"]
             )
         )

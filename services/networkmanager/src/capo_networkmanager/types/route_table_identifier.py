@@ -26,7 +26,7 @@ class RouteTableIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTableIdentifier) -> dict:
+def _serialize_json(value: RouteTableIdentifier) -> dict:
     out: dict = {}
     if "transit_gateway_route_table_arn" in value:
         out["TransitGatewayRouteTableArn"] = value["transit_gateway_route_table_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: RouteTableIdentifier) -> dict:
         import capo_networkmanager.types.core_network_segment_edge_identifier
 
         out["CoreNetworkSegmentEdge"] = (
-            capo_networkmanager.types.core_network_segment_edge_identifier.serialize_json(
+            capo_networkmanager.types.core_network_segment_edge_identifier._serialize_json(
                 value["core_network_segment_edge"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: RouteTableIdentifier) -> dict:
         import capo_networkmanager.types.core_network_network_function_group_identifier
 
         out["CoreNetworkNetworkFunctionGroup"] = (
-            capo_networkmanager.types.core_network_network_function_group_identifier.serialize_json(
+            capo_networkmanager.types.core_network_network_function_group_identifier._serialize_json(
                 value["core_network_network_function_group"]
             )
         )

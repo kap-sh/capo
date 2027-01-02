@@ -7,9 +7,9 @@ PreferenceKey: TypeAlias = Literal["ORG_INTEGRATION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferenceKey) -> str:
+def _serialize_json(value: PreferenceKey) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreferenceKey:
+def _deserialize_json(data: str) -> PreferenceKey:
     return cast(PreferenceKey, data)

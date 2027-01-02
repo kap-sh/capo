@@ -17,7 +17,7 @@ class CreateAliasResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAliasResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAliasResult:
     out: CreateAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAliasResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAliasResult:
+def _deserialize_cbor(data: dict) -> CreateAliasResult:
     out: CreateAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]

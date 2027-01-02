@@ -24,7 +24,7 @@ class CancelQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelQueryRequest) -> dict:
     out: dict = {}
     if "event_data_store" in value:
         out["EventDataStore"] = value["event_data_store"]

@@ -36,7 +36,7 @@ class TaskStatisticsForAuditCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskStatisticsForAuditCheck:
+def _deserialize_json(data: dict) -> TaskStatisticsForAuditCheck:
     out: TaskStatisticsForAuditCheck = {}  # type: ignore[typeddict-item]
     if data.get("totalFindingsCount") is not None:
         out["total_findings_count"] = data["totalFindingsCount"]

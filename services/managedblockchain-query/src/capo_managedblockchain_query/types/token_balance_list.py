@@ -11,7 +11,7 @@ TokenBalanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TokenBalanceList:
+def _deserialize_json(data: list) -> TokenBalanceList:
     import capo_managedblockchain_query.types.token_balance
 
     out: TokenBalanceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TokenBalanceList:
         if item is None:
             continue
         out.append(
-            capo_managedblockchain_query.types.token_balance.deserialize_json(item)
+            capo_managedblockchain_query.types.token_balance._deserialize_json(item)
         )
     return out

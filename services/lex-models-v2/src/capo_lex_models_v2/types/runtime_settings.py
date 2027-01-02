@@ -21,13 +21,13 @@ class RuntimeSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeSettings) -> dict:
+def _serialize_json(value: RuntimeSettings) -> dict:
     out: dict = {}
     if "slot_resolution_improvement" in value:
         import capo_lex_models_v2.types.slot_resolution_improvement_specification
 
         out["slotResolutionImprovement"] = (
-            capo_lex_models_v2.types.slot_resolution_improvement_specification.serialize_json(
+            capo_lex_models_v2.types.slot_resolution_improvement_specification._serialize_json(
                 value["slot_resolution_improvement"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RuntimeSettings) -> dict:
         import capo_lex_models_v2.types.nlu_improvement_specification
 
         out["nluImprovement"] = (
-            capo_lex_models_v2.types.nlu_improvement_specification.serialize_json(
+            capo_lex_models_v2.types.nlu_improvement_specification._serialize_json(
                 value["nlu_improvement"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeSettings:
+def _deserialize_json(data: dict) -> RuntimeSettings:
     out: RuntimeSettings = {}  # type: ignore[typeddict-item]
     if data.get("slotResolutionImprovement") is not None:
         import capo_lex_models_v2.types.slot_resolution_improvement_specification
 
         out["slot_resolution_improvement"] = (
-            capo_lex_models_v2.types.slot_resolution_improvement_specification.deserialize_json(
+            capo_lex_models_v2.types.slot_resolution_improvement_specification._deserialize_json(
                 data["slotResolutionImprovement"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RuntimeSettings:
         import capo_lex_models_v2.types.nlu_improvement_specification
 
         out["nlu_improvement"] = (
-            capo_lex_models_v2.types.nlu_improvement_specification.deserialize_json(
+            capo_lex_models_v2.types.nlu_improvement_specification._deserialize_json(
                 data["nluImprovement"]
             )
         )

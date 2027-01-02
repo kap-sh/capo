@@ -55,7 +55,7 @@ class StartBatchEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartBatchEvaluationResponse:
+def _deserialize_json(data: dict) -> StartBatchEvaluationResponse:
     out: StartBatchEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:
         out["batch_evaluation_id"] = data["batchEvaluationId"]
@@ -73,21 +73,21 @@ def deserialize_json(data: dict) -> StartBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore.types.evaluator_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_list._deserialize_json(
                 data["evaluators"]
             )
         )
     if data.get("insights") is not None:
         import capo_bedrock_agentcore.types.insight_list
 
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.deserialize_json(
+        out["insights"] = capo_bedrock_agentcore.types.insight_list._deserialize_json(
             data["insights"]
         )
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.batch_evaluation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.batch_evaluation_status.deserialize_json(
+            capo_bedrock_agentcore.types.batch_evaluation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> StartBatchEvaluationResponse:
         import capo_bedrock_agentcore.types.output_config
 
         out["output_config"] = (
-            capo_bedrock_agentcore.types.output_config.deserialize_json(
+            capo_bedrock_agentcore.types.output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
     if data.get("tags") is not None:
         import capo_bedrock_agentcore.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.deserialize_json(
+        out["tags"] = capo_bedrock_agentcore.types.tags_map._deserialize_json(
             data["tags"]
         )
     if data.get("kmsKeyArn") is not None:

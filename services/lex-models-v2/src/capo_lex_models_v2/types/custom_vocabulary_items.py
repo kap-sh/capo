@@ -11,7 +11,7 @@ CustomVocabularyItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomVocabularyItems:
+def _deserialize_json(data: list) -> CustomVocabularyItems:
     import capo_lex_models_v2.types.custom_vocabulary_item
 
     out: CustomVocabularyItems = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CustomVocabularyItems:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.custom_vocabulary_item.deserialize_json(item)
+            capo_lex_models_v2.types.custom_vocabulary_item._deserialize_json(item)
         )
     return out

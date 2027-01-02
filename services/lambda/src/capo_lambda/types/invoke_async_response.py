@@ -14,6 +14,6 @@ class InvokeAsyncResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeAsyncResponse:
+def _deserialize_json(data: dict) -> InvokeAsyncResponse:
     out: InvokeAsyncResponse = {}  # type: ignore[typeddict-item]
     return out

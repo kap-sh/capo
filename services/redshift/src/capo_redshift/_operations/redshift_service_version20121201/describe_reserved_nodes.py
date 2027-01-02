@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeNotFound":
-            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeReservedNodesResult")
     out: capo_redshift.types.reserved_nodes_message.ReservedNodesMessage = (
-        capo_redshift.types.reserved_nodes_message.deserialize_query(
+        capo_redshift.types.reserved_nodes_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -66,7 +66,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeReservedNodesResult")
     out: capo_redshift.types.reserved_nodes_message.ReservedNodesMessage = (
-        capo_redshift.types.reserved_nodes_message.deserialize_query(
+        capo_redshift.types.reserved_nodes_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeReservedNodes"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_reserved_nodes_message.serialize_query(
+    capo_redshift.types.describe_reserved_nodes_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

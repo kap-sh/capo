@@ -25,14 +25,14 @@ class GetV2LoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetV2LoggingOptionsResponse:
+def _deserialize_json(data: dict) -> GetV2LoggingOptionsResponse:
     out: GetV2LoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("defaultLogLevel") is not None:
         import capo_iot.types.log_level
 
-        out["default_log_level"] = capo_iot.types.log_level.deserialize_json(
+        out["default_log_level"] = capo_iot.types.log_level._deserialize_json(
             data["defaultLogLevel"]
         )
     if data.get("disableAllLogs") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetV2LoggingOptionsResponse:
         import capo_iot.types.log_event_configurations
 
         out["event_configurations"] = (
-            capo_iot.types.log_event_configurations.deserialize_json(
+            capo_iot.types.log_event_configurations._deserialize_json(
                 data["eventConfigurations"]
             )
         )

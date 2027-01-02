@@ -22,7 +22,7 @@ class CreateFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFolderRequest) -> dict:
+def _serialize_json(value: CreateFolderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -30,7 +30,7 @@ def serialize_json(value: CreateFolderRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateFolderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFolderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

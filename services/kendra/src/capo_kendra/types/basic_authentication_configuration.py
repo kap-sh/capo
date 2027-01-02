@@ -20,7 +20,7 @@ class BasicAuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BasicAuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BasicAuthenticationConfiguration) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: BasicAuthenticationConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BasicAuthenticationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BasicAuthenticationConfiguration:
     out: BasicAuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

@@ -17,14 +17,14 @@ class WorkflowDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowDetail) -> dict:
+def _serialize_aws_json_1_1(value: WorkflowDetail) -> dict:
     out: dict = {}
     out["WorkflowId"] = value["workflow_id"]
     out["ExecutionRole"] = value["execution_role"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkflowDetail:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowDetail:
     out: WorkflowDetail = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:
         out["workflow_id"] = data["WorkflowId"]

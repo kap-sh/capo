@@ -17,19 +17,19 @@ class RuleOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleOption) -> dict:
+def _serialize_aws_json_1_0(value: RuleOption) -> dict:
     out: dict = {}
     out["Keyword"] = value["keyword"]
     if "settings" in value:
         import capo_network_firewall.types.settings
 
-        out["Settings"] = capo_network_firewall.types.settings.serialize_aws_json_1_0(
+        out["Settings"] = capo_network_firewall.types.settings._serialize_aws_json_1_0(
             value["settings"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleOption:
+def _deserialize_aws_json_1_0(data: dict) -> RuleOption:
     out: RuleOption = {}  # type: ignore[typeddict-item]
     if data.get("Keyword") is not None:
         out["keyword"] = data["Keyword"]
@@ -38,26 +38,28 @@ def deserialize_aws_json_1_0(data: dict) -> RuleOption:
     if data.get("Settings") is not None:
         import capo_network_firewall.types.settings
 
-        out["settings"] = capo_network_firewall.types.settings.deserialize_aws_json_1_0(
-            data["Settings"]
+        out["settings"] = (
+            capo_network_firewall.types.settings._deserialize_aws_json_1_0(
+                data["Settings"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleOption) -> dict:
+def _serialize_cbor(value: RuleOption) -> dict:
     out: dict = {}
     out["Keyword"] = value["keyword"]
     if "settings" in value:
         import capo_network_firewall.types.settings
 
-        out["Settings"] = capo_network_firewall.types.settings.serialize_cbor(
+        out["Settings"] = capo_network_firewall.types.settings._serialize_cbor(
             value["settings"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleOption:
+def _deserialize_cbor(data: dict) -> RuleOption:
     out: RuleOption = {}  # type: ignore[typeddict-item]
     if data.get("Keyword") is not None:
         out["keyword"] = data["Keyword"]
@@ -66,7 +68,7 @@ def deserialize_cbor(data: dict) -> RuleOption:
     if data.get("Settings") is not None:
         import capo_network_firewall.types.settings
 
-        out["settings"] = capo_network_firewall.types.settings.deserialize_cbor(
+        out["settings"] = capo_network_firewall.types.settings._deserialize_cbor(
             data["Settings"]
         )
     return out

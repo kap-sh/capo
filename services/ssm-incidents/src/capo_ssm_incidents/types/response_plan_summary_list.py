@@ -11,7 +11,7 @@ ResponsePlanSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResponsePlanSummaryList:
+def _deserialize_json(data: list) -> ResponsePlanSummaryList:
     import capo_ssm_incidents.types.response_plan_summary
 
     out: ResponsePlanSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResponsePlanSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ssm_incidents.types.response_plan_summary.deserialize_json(item)
+            capo_ssm_incidents.types.response_plan_summary._deserialize_json(item)
         )
     return out

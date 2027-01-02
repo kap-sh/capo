@@ -7,5 +7,5 @@ ClientSecretSourceType: TypeAlias = Literal["IDP_PROVIDED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSecretSourceType) -> str:
+def _serialize_json(value: ClientSecretSourceType) -> str:
     return value

@@ -46,7 +46,7 @@ class DescribePackageImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
+def _deserialize_json(data: dict) -> DescribePackageImportJobResponse:
     out: DescribePackageImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
         import capo_panorama.types.package_import_job_input_config
 
         out["input_config"] = (
-            capo_panorama.types.package_import_job_input_config.deserialize_json(
+            capo_panorama.types.package_import_job_input_config._deserialize_json(
                 data["InputConfig"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
         import capo_panorama.types.package_import_job_output_config
 
         out["output_config"] = (
-            capo_panorama.types.package_import_job_output_config.deserialize_json(
+            capo_panorama.types.package_import_job_output_config._deserialize_json(
                 data["OutputConfig"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
     if data.get("Output") is not None:
         import capo_panorama.types.package_import_job_output
 
-        out["output"] = capo_panorama.types.package_import_job_output.deserialize_json(
+        out["output"] = capo_panorama.types.package_import_job_output._deserialize_json(
             data["Output"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.created_time
 
-        out["created_time"] = capo_panorama.types.created_time.deserialize_json(
+        out["created_time"] = capo_panorama.types.created_time._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
         import capo_panorama.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_panorama.types.last_updated_time.deserialize_json(
+            capo_panorama.types.last_updated_time._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
     if data.get("JobTags") is not None:
         import capo_panorama.types.job_tags_list
 
-        out["job_tags"] = capo_panorama.types.job_tags_list.deserialize_json(
+        out["job_tags"] = capo_panorama.types.job_tags_list._deserialize_json(
             data["JobTags"]
         )
     return out

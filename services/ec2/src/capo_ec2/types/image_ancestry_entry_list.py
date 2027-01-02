@@ -13,19 +13,19 @@ ImageAncestryEntryList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageAncestryEntryList:
+def _deserialize_ec2_query(el: Element) -> ImageAncestryEntryList:
     import capo_ec2.types.image_ancestry_entry
 
     out: ImageAncestryEntryList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.image_ancestry_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_ancestry_entry._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageAncestryEntryList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageAncestryEntryList:
     import capo_ec2.types.image_ancestry_entry
 
     out: ImageAncestryEntryList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.image_ancestry_entry.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.image_ancestry_entry._deserialize_ec2_query(child))
     return out

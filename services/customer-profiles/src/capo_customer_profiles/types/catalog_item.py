@@ -61,7 +61,7 @@ class CatalogItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CatalogItem:
+def _deserialize_json(data: dict) -> CatalogItem:
     out: CatalogItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -84,13 +84,13 @@ def deserialize_json(data: dict) -> CatalogItem:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["updated_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Price") is not None:
@@ -98,13 +98,13 @@ def deserialize_json(data: dict) -> CatalogItem:
     if data.get("Attributes") is not None:
         import capo_customer_profiles.types.attributes
 
-        out["attributes"] = capo_customer_profiles.types.attributes.deserialize_json(
+        out["attributes"] = capo_customer_profiles.types.attributes._deserialize_json(
             data["Attributes"]
         )
     return out
 
 
-def redact_sensitive(value: CatalogItem) -> dict[str, Any]:
+def _redact_sensitive(value: CatalogItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"

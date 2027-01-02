@@ -14,7 +14,7 @@ class PutResolverQueryLogConfigPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutResolverQueryLogConfigPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutResolverQueryLogConfigPolicyResponse:
     out: PutResolverQueryLogConfigPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReturnValue") is not None:
         out["return_value"] = data["ReturnValue"]

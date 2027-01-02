@@ -30,7 +30,7 @@ class PeriodToDateComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodToDateComputation) -> dict:
+def _serialize_json(value: PeriodToDateComputation) -> dict:
     out: dict = {}
     out["ComputationId"] = value["computation_id"]
     if "name" in value:
@@ -38,27 +38,27 @@ def serialize_json(value: PeriodToDateComputation) -> dict:
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["Time"] = capo_quicksight.types.dimension_field.serialize_json(
+        out["Time"] = capo_quicksight.types.dimension_field._serialize_json(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["Value"] = capo_quicksight.types.measure_field.serialize_json(
+        out["Value"] = capo_quicksight.types.measure_field._serialize_json(
             value["value"]
         )
     if "period_time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
         out["PeriodTimeGranularity"] = (
-            capo_quicksight.types.time_granularity.serialize_json(
+            capo_quicksight.types.time_granularity._serialize_json(
                 value["period_time_granularity"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PeriodToDateComputation:
+def _deserialize_json(data: dict) -> PeriodToDateComputation:
     out: PeriodToDateComputation = {}  # type: ignore[typeddict-item]
     if data.get("ComputationId") is not None:
         out["computation_id"] = data["ComputationId"]
@@ -69,38 +69,38 @@ def deserialize_json(data: dict) -> PeriodToDateComputation:
     if data.get("Time") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["time"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["Time"]
         )
     if data.get("Value") is not None:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.deserialize_json(
+        out["value"] = capo_quicksight.types.measure_field._deserialize_json(
             data["Value"]
         )
     if data.get("PeriodTimeGranularity") is not None:
         import capo_quicksight.types.time_granularity
 
         out["period_time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["PeriodTimeGranularity"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PeriodToDateComputation) -> dict[str, Any]:
+def _redact_sensitive(value: PeriodToDateComputation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["time"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.redact_sensitive(
+        out["value"] = capo_quicksight.types.measure_field._redact_sensitive(
             value["value"]
         )
     return out

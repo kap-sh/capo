@@ -24,7 +24,7 @@ class LayerFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LayerFailure:
+def _deserialize_aws_json_1_1(data: dict) -> LayerFailure:
     out: LayerFailure = {}  # type: ignore[typeddict-item]
     if data.get("layerDigest") is not None:
         out["layer_digest"] = data["layerDigest"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> LayerFailure:
         import capo_ecr.types.layer_failure_code
 
         out["failure_code"] = (
-            capo_ecr.types.layer_failure_code.deserialize_aws_json_1_1(
+            capo_ecr.types.layer_failure_code._deserialize_aws_json_1_1(
                 data["failureCode"]
             )
         )

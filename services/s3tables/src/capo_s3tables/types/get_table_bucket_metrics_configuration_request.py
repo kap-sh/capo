@@ -14,6 +14,6 @@ class GetTableBucketMetricsConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketMetricsConfigurationRequest) -> dict:
+def _serialize_json(value: GetTableBucketMetricsConfigurationRequest) -> dict:
     out: dict = {}
     return out

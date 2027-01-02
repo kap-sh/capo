@@ -17,14 +17,14 @@ class PutMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMetadataRequest) -> dict:
+def _serialize_json(value: PutMetadataRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     out["metadata"] = value["metadata"]
     return out
 
 
-def redact_sensitive(value: PutMetadataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

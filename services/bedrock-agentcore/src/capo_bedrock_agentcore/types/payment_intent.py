@@ -72,7 +72,7 @@ class PaymentIntent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentIntent:
+def _deserialize_json(data: dict) -> PaymentIntent:
     out: PaymentIntent = {}  # type: ignore[typeddict-item]
     if data.get("paymentIntentId") is not None:
         out["payment_intent_id"] = data["paymentIntentId"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.buyer_approval_status
 
         out["buyer_approval_status"] = (
-            capo_bedrock_agentcore.types.buyer_approval_status.deserialize_json(
+            capo_bedrock_agentcore.types.buyer_approval_status._deserialize_json(
                 data["buyerApprovalStatus"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.payment_intent_checkout_details
 
         out["checkout_details"] = (
-            capo_bedrock_agentcore.types.payment_intent_checkout_details.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_checkout_details._deserialize_json(
                 data["checkoutDetails"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.payment_intent_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.payment_intent_status.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_status._deserialize_json(
                 data["status"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.capture_strategy
 
         out["capture_strategy"] = (
-            capo_bedrock_agentcore.types.capture_strategy.deserialize_json(
+            capo_bedrock_agentcore.types.capture_strategy._deserialize_json(
                 data["captureStrategy"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["authorized_amount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["authorizedAmount"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["captured_amount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["capturedAmount"]
             )
         )
@@ -159,14 +159,14 @@ def deserialize_json(data: dict) -> PaymentIntent:
     if data.get("captures") is not None:
         import capo_bedrock_agentcore.types.capture_list
 
-        out["captures"] = capo_bedrock_agentcore.types.capture_list.deserialize_json(
+        out["captures"] = capo_bedrock_agentcore.types.capture_list._deserialize_json(
             data["captures"]
         )
     if data.get("createdAt") is not None:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> PaymentIntent:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

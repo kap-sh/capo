@@ -28,7 +28,7 @@ class ListEnabledControlsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnabledControlsInput) -> dict:
+def _serialize_json(value: ListEnabledControlsInput) -> dict:
     out: dict = {}
     if "target_identifier" in value:
         out["targetIdentifier"] = value["target_identifier"]
@@ -39,7 +39,7 @@ def serialize_json(value: ListEnabledControlsInput) -> dict:
     if "filter" in value:
         import capo_controltower.types.enabled_control_filter
 
-        out["filter"] = capo_controltower.types.enabled_control_filter.serialize_json(
+        out["filter"] = capo_controltower.types.enabled_control_filter._serialize_json(
             value["filter"]
         )
     if "include_children" in value:

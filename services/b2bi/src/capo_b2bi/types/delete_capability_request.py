@@ -14,7 +14,7 @@ class DeleteCapabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteCapabilityRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityId"] = value["capability_id"]
     return out

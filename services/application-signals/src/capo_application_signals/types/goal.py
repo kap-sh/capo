@@ -24,12 +24,12 @@ class Goal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Goal) -> dict:
+def _serialize_json(value: Goal) -> dict:
     out: dict = {}
     if "interval" in value:
         import capo_application_signals.types.interval
 
-        out["Interval"] = capo_application_signals.types.interval.serialize_json(
+        out["Interval"] = capo_application_signals.types.interval._serialize_json(
             value["interval"]
         )
     if "attainment_goal" in value:
@@ -55,12 +55,12 @@ def serialize_json(value: Goal) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Goal:
+def _deserialize_json(data: dict) -> Goal:
     out: Goal = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         import capo_application_signals.types.interval
 
-        out["interval"] = capo_application_signals.types.interval.deserialize_json(
+        out["interval"] = capo_application_signals.types.interval._deserialize_json(
             data["Interval"]
         )
     if data.get("AttainmentGoal") is not None:

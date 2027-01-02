@@ -11,7 +11,7 @@ AggregatedUtterancesSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AggregatedUtterancesSummaryList:
+def _deserialize_json(data: list) -> AggregatedUtterancesSummaryList:
     import capo_lex_models_v2.types.aggregated_utterances_summary
 
     out: AggregatedUtterancesSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AggregatedUtterancesSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.aggregated_utterances_summary.deserialize_json(
+            capo_lex_models_v2.types.aggregated_utterances_summary._deserialize_json(
                 item
             )
         )

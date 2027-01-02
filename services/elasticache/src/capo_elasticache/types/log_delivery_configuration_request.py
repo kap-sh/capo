@@ -30,32 +30,32 @@ class LogDeliveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LogDeliveryConfigurationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "log_type" in value:
         import capo_elasticache.types.log_type
 
-        capo_elasticache.types.log_type.serialize_query(
+        capo_elasticache.types.log_type._serialize_query(
             value["log_type"], pairs, f"{key_prefix}LogType"
         )
     if "destination_type" in value:
         import capo_elasticache.types.destination_type
 
-        capo_elasticache.types.destination_type.serialize_query(
+        capo_elasticache.types.destination_type._serialize_query(
             value["destination_type"], pairs, f"{key_prefix}DestinationType"
         )
     if "destination_details" in value:
         import capo_elasticache.types.destination_details
 
-        capo_elasticache.types.destination_details.serialize_query(
+        capo_elasticache.types.destination_details._serialize_query(
             value["destination_details"], pairs, f"{key_prefix}DestinationDetails"
         )
     if "log_format" in value:
         import capo_elasticache.types.log_format
 
-        capo_elasticache.types.log_format.serialize_query(
+        capo_elasticache.types.log_format._serialize_query(
             value["log_format"], pairs, f"{key_prefix}LogFormat"
         )
     if "enabled" in value:

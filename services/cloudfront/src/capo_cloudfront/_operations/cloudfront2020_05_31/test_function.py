@@ -51,23 +51,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchFunctionExists":
-            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists.from_xml(
+            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists._from_xml(
                 error_el, message, response=response
             )
         case "TestFunctionFailed":
-            raise capo_cloudfront.errors.test_function_failed.TestFunctionFailed.from_xml(
+            raise capo_cloudfront.errors.test_function_failed.TestFunctionFailed._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.test_function_result.TestFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["test_result"] = capo_cloudfront.types.test_result.deserialize_xml(
+        out["test_result"] = capo_cloudfront.types.test_result._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -92,7 +92,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.test_function_result.TestFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["test_result"] = capo_cloudfront.types.test_result.deserialize_xml(
+        out["test_result"] = capo_cloudfront.types.test_result._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -149,11 +149,11 @@ def build_request(
 
     root = Element("TestFunctionRequest")
     if "stage" in input_:
-        capo_cloudfront.types.function_stage.serialize_xml(
+        capo_cloudfront.types.function_stage._serialize_xml(
             input_["stage"], root, "Stage"
         )
     if "event_object" in input_:
-        capo_cloudfront.types.function_event_object.serialize_xml(
+        capo_cloudfront.types.function_event_object._serialize_xml(
             input_["event_object"], root, "EventObject"
         )
     body: bytes | None = tostring(root)

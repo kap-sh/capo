@@ -25,18 +25,18 @@ class YieldOptimizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YieldOptimizationConfiguration) -> dict:
+def _serialize_json(value: YieldOptimizationConfiguration) -> dict:
     out: dict = {}
     out["MinimumUnfilledDuration"] = value["minimum_unfilled_duration"]
     out["PublisherId"] = value["publisher_id"]
     import capo_mediatailor.types.aps_region
 
-    out["Region"] = capo_mediatailor.types.aps_region.serialize_json(value["region"])
+    out["Region"] = capo_mediatailor.types.aps_region._serialize_json(value["region"])
     out["OpenRtbTemplate"] = value["open_rtb_template"]
     return out
 
 
-def deserialize_json(data: dict) -> YieldOptimizationConfiguration:
+def _deserialize_json(data: dict) -> YieldOptimizationConfiguration:
     out: YieldOptimizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MinimumUnfilledDuration") is not None:
         out["minimum_unfilled_duration"] = data["MinimumUnfilledDuration"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> YieldOptimizationConfiguration:
     if data.get("Region") is not None:
         import capo_mediatailor.types.aps_region
 
-        out["region"] = capo_mediatailor.types.aps_region.deserialize_json(
+        out["region"] = capo_mediatailor.types.aps_region._deserialize_json(
             data["Region"]
         )
     else:

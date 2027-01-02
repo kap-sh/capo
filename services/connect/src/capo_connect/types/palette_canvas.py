@@ -18,7 +18,7 @@ class PaletteCanvas(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaletteCanvas) -> dict:
+def _serialize_json(value: PaletteCanvas) -> dict:
     out: dict = {}
     if "container_background" in value:
         out["ContainerBackground"] = value["container_background"]
@@ -29,7 +29,7 @@ def serialize_json(value: PaletteCanvas) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PaletteCanvas:
+def _deserialize_json(data: dict) -> PaletteCanvas:
     out: PaletteCanvas = {}  # type: ignore[typeddict-item]
     if data.get("ContainerBackground") is not None:
         out["container_background"] = data["ContainerBackground"]

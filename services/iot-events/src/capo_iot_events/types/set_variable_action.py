@@ -17,14 +17,14 @@ class SetVariableAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetVariableAction) -> dict:
+def _serialize_json(value: SetVariableAction) -> dict:
     out: dict = {}
     out["variableName"] = value["variable_name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> SetVariableAction:
+def _deserialize_json(data: dict) -> SetVariableAction:
     out: SetVariableAction = {}  # type: ignore[typeddict-item]
     if data.get("variableName") is not None:
         out["variable_name"] = data["variableName"]

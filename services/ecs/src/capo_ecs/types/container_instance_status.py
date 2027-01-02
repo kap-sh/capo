@@ -12,5 +12,5 @@ ContainerInstanceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerInstanceStatus) -> str:
+def _serialize_aws_json_1_1(value: ContainerInstanceStatus) -> str:
     return value

@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_acm.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_acm.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_acm.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_acm.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_acm.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_acm.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_acm.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_acm.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_acm.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_acm.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CertificateManager.DeleteAcmeEndpoint"
     body: bytes | None = json.dumps(
-        capo_acm.types.delete_acme_endpoint_request.serialize_aws_json_1_1(input_),
+        capo_acm.types.delete_acme_endpoint_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

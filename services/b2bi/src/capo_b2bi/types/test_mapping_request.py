@@ -22,13 +22,13 @@ class TestMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestMappingRequest) -> dict:
+def _serialize_aws_json_1_0(value: TestMappingRequest) -> dict:
     out: dict = {}
     out["inputFileContent"] = value["input_file_content"]
     out["mappingTemplate"] = value["mapping_template"]
     import capo_b2bi.types.file_format
 
-    out["fileFormat"] = capo_b2bi.types.file_format.serialize_aws_json_1_0(
+    out["fileFormat"] = capo_b2bi.types.file_format._serialize_aws_json_1_0(
         value["file_format"]
     )
     return out

@@ -41,7 +41,7 @@ class SessionLogger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionLogger:
+def _deserialize_json(data: dict) -> SessionLogger:
     out: SessionLogger = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggerArn") is not None:
         out["session_logger_arn"] = data["sessionLoggerArn"]
@@ -50,14 +50,14 @@ def deserialize_json(data: dict) -> SessionLogger:
     if data.get("eventFilter") is not None:
         import capo_workspaces_web.types.event_filter
 
-        out["event_filter"] = capo_workspaces_web.types.event_filter.deserialize_json(
+        out["event_filter"] = capo_workspaces_web.types.event_filter._deserialize_json(
             data["eventFilter"]
         )
     if data.get("logConfiguration") is not None:
         import capo_workspaces_web.types.log_configuration
 
         out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.deserialize_json(
+            capo_workspaces_web.types.log_configuration._deserialize_json(
                 data["logConfiguration"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SessionLogger:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_workspaces_web.types.encryption_context_map.deserialize_json(
+            capo_workspaces_web.types.encryption_context_map._deserialize_json(
                 data["additionalEncryptionContext"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> SessionLogger:
         import capo_workspaces_web.types.arn_list
 
         out["associated_portal_arns"] = (
-            capo_workspaces_web.types.arn_list.deserialize_json(
+            capo_workspaces_web.types.arn_list._deserialize_json(
                 data["associatedPortalArns"]
             )
         )
@@ -84,19 +84,19 @@ def deserialize_json(data: dict) -> SessionLogger:
     if data.get("creationDate") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["creation_date"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     return out
 
 
-def redact_sensitive(value: SessionLogger) -> dict[str, Any]:
+def _redact_sensitive(value: SessionLogger) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log_configuration" in value:
         import capo_workspaces_web.types.log_configuration
 
         out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.redact_sensitive(
+            capo_workspaces_web.types.log_configuration._redact_sensitive(
                 value["log_configuration"]
             )
         )

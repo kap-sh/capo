@@ -14,13 +14,13 @@ class InferenceContainerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceContainerConfig) -> dict:
+def _serialize_json(value: InferenceContainerConfig) -> dict:
     out: dict = {}
     out["imageUri"] = value["image_uri"]
     return out
 
 
-def deserialize_json(data: dict) -> InferenceContainerConfig:
+def _deserialize_json(data: dict) -> InferenceContainerConfig:
     out: InferenceContainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("imageUri") is not None:
         out["image_uri"] = data["imageUri"]

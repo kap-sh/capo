@@ -6,21 +6,21 @@ RecentlyActive: TypeAlias = Literal["PT3H",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecentlyActive) -> str:
+def _serialize_aws_json_1_0(value: RecentlyActive) -> str:
     return value
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: RecentlyActive) -> str:
+def _to_query_text(value: RecentlyActive) -> str:
     return value
 
 
-def serialize_query(
+def _serialize_query(
     value: RecentlyActive, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecentlyActive) -> str:
+def _serialize_cbor(value: RecentlyActive) -> str:
     return value

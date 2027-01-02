@@ -26,14 +26,14 @@ class CancelJobExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelJobExecutionRequest) -> dict:
+def _serialize_json(value: CancelJobExecutionRequest) -> dict:
     out: dict = {}
     if "expected_version" in value:
         out["expectedVersion"] = value["expected_version"]
     if "status_details" in value:
         import capo_iot.types.details_map
 
-        out["statusDetails"] = capo_iot.types.details_map.serialize_json(
+        out["statusDetails"] = capo_iot.types.details_map._serialize_json(
             value["status_details"]
         )
     return out

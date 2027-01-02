@@ -31,19 +31,19 @@ class Notification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Notification) -> dict:
+def _serialize_aws_json_1_1(value: Notification) -> dict:
     out: dict = {}
     import capo_budgets.types.notification_type
 
     out["NotificationType"] = (
-        capo_budgets.types.notification_type.serialize_aws_json_1_1(
+        capo_budgets.types.notification_type._serialize_aws_json_1_1(
             value["notification_type"]
         )
     )
     import capo_budgets.types.comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_budgets.types.comparison_operator.serialize_aws_json_1_1(
+        capo_budgets.types.comparison_operator._serialize_aws_json_1_1(
             value["comparison_operator"]
         )
     )
@@ -59,14 +59,16 @@ def serialize_aws_json_1_1(value: Notification) -> dict:
     if "threshold_type" in value:
         import capo_budgets.types.threshold_type
 
-        out["ThresholdType"] = capo_budgets.types.threshold_type.serialize_aws_json_1_1(
-            value["threshold_type"]
+        out["ThresholdType"] = (
+            capo_budgets.types.threshold_type._serialize_aws_json_1_1(
+                value["threshold_type"]
+            )
         )
     if "notification_state" in value:
         import capo_budgets.types.notification_state
 
         out["NotificationState"] = (
-            capo_budgets.types.notification_state.serialize_aws_json_1_1(
+            capo_budgets.types.notification_state._serialize_aws_json_1_1(
                 value["notification_state"]
             )
         )
@@ -75,13 +77,13 @@ def serialize_aws_json_1_1(value: Notification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Notification:
+def _deserialize_aws_json_1_1(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("NotificationType") is not None:
         import capo_budgets.types.notification_type
 
         out["notification_type"] = (
-            capo_budgets.types.notification_type.deserialize_aws_json_1_1(
+            capo_budgets.types.notification_type._deserialize_aws_json_1_1(
                 data["NotificationType"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
         import capo_budgets.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_budgets.types.comparison_operator.deserialize_aws_json_1_1(
+            capo_budgets.types.comparison_operator._deserialize_aws_json_1_1(
                 data["ComparisonOperator"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
         import capo_budgets.types.threshold_type
 
         out["threshold_type"] = (
-            capo_budgets.types.threshold_type.deserialize_aws_json_1_1(
+            capo_budgets.types.threshold_type._deserialize_aws_json_1_1(
                 data["ThresholdType"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
         import capo_budgets.types.notification_state
 
         out["notification_state"] = (
-            capo_budgets.types.notification_state.deserialize_aws_json_1_1(
+            capo_budgets.types.notification_state._deserialize_aws_json_1_1(
                 data["NotificationState"]
             )
         )

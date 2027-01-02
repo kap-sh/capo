@@ -10,9 +10,9 @@ HarnessBedrockApiFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessBedrockApiFormat) -> str:
+def _serialize_json(value: HarnessBedrockApiFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessBedrockApiFormat:
+def _deserialize_json(data: str) -> HarnessBedrockApiFormat:
     return cast(HarnessBedrockApiFormat, data)

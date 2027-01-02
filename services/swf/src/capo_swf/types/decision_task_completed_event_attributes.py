@@ -26,7 +26,7 @@ class DecisionTaskCompletedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DecisionTaskCompletedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> DecisionTaskCompletedEventAttributes:
     out: DecisionTaskCompletedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("executionContext") is not None:
         out["execution_context"] = data["executionContext"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> DecisionTaskCompletedEventAttributes
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     if data.get("taskListScheduleToStartTimeout") is not None:

@@ -11,7 +11,7 @@ OrganizationNodes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationNodes:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationNodes:
     import capo_service_catalog.types.organization_node
 
     out: OrganizationNodes = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationNodes:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.organization_node.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.organization_node._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OrganizationNodes:
+def _deserialize_cbor(data: list) -> OrganizationNodes:
     import capo_service_catalog.types.organization_node
 
     out: OrganizationNodes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.organization_node.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.organization_node._deserialize_cbor(item))
     return out

@@ -26,40 +26,42 @@ class KafkaClusterClientAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterClientAuthentication) -> dict:
+def _serialize_json(value: KafkaClusterClientAuthentication) -> dict:
     out: dict = {}
     if "sasl_scram" in value:
         import capo_kafka.types.kafka_cluster_sasl_scram_authentication
 
         out["saslScram"] = (
-            capo_kafka.types.kafka_cluster_sasl_scram_authentication.serialize_json(
+            capo_kafka.types.kafka_cluster_sasl_scram_authentication._serialize_json(
                 value["sasl_scram"]
             )
         )
     if "mtls" in value:
         import capo_kafka.types.kafka_cluster_mtls_authentication
 
-        out["mTLS"] = capo_kafka.types.kafka_cluster_mtls_authentication.serialize_json(
-            value["mtls"]
+        out["mTLS"] = (
+            capo_kafka.types.kafka_cluster_mtls_authentication._serialize_json(
+                value["mtls"]
+            )
         )
     if "sasl_o_auth_bearer" in value:
         import capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication
 
         out["saslOAuthBearer"] = (
-            capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication.serialize_json(
+            capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication._serialize_json(
                 value["sasl_o_auth_bearer"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterClientAuthentication:
+def _deserialize_json(data: dict) -> KafkaClusterClientAuthentication:
     out: KafkaClusterClientAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("saslScram") is not None:
         import capo_kafka.types.kafka_cluster_sasl_scram_authentication
 
         out["sasl_scram"] = (
-            capo_kafka.types.kafka_cluster_sasl_scram_authentication.deserialize_json(
+            capo_kafka.types.kafka_cluster_sasl_scram_authentication._deserialize_json(
                 data["saslScram"]
             )
         )
@@ -67,7 +69,7 @@ def deserialize_json(data: dict) -> KafkaClusterClientAuthentication:
         import capo_kafka.types.kafka_cluster_mtls_authentication
 
         out["mtls"] = (
-            capo_kafka.types.kafka_cluster_mtls_authentication.deserialize_json(
+            capo_kafka.types.kafka_cluster_mtls_authentication._deserialize_json(
                 data["mTLS"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_json(data: dict) -> KafkaClusterClientAuthentication:
         import capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication
 
         out["sasl_o_auth_bearer"] = (
-            capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication.deserialize_json(
+            capo_kafka.types.kafka_cluster_sasl_o_auth_bearer_authentication._deserialize_json(
                 data["saslOAuthBearer"]
             )
         )

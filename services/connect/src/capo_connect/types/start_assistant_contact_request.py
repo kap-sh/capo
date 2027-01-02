@@ -35,27 +35,29 @@ class StartAssistantContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssistantContactRequest) -> dict:
+def _serialize_json(value: StartAssistantContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.ai_agent_input
 
-    out["AiAgent"] = capo_connect.types.ai_agent_input.serialize_json(value["ai_agent"])
+    out["AiAgent"] = capo_connect.types.ai_agent_input._serialize_json(
+        value["ai_agent"]
+    )
     import capo_connect.types.participant_details
 
-    out["ParticipantDetails"] = capo_connect.types.participant_details.serialize_json(
+    out["ParticipantDetails"] = capo_connect.types.participant_details._serialize_json(
         value["participant_details"]
     )
     if "initial_message" in value:
         import capo_connect.types.chat_message
 
-        out["InitialMessage"] = capo_connect.types.chat_message.serialize_json(
+        out["InitialMessage"] = capo_connect.types.chat_message._serialize_json(
             value["initial_message"]
         )
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "client_token" in value:
@@ -63,7 +65,7 @@ def serialize_json(value: StartAssistantContactRequest) -> dict:
     if "persistent_chat" in value:
         import capo_connect.types.persistent_chat
 
-        out["PersistentChat"] = capo_connect.types.persistent_chat.serialize_json(
+        out["PersistentChat"] = capo_connect.types.persistent_chat._serialize_json(
             value["persistent_chat"]
         )
     if "related_contact_id" in value:

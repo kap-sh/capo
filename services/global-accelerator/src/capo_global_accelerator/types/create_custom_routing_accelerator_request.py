@@ -33,14 +33,14 @@ class CreateCustomRoutingAcceleratorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomRoutingAcceleratorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomRoutingAcceleratorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "ip_address_type" in value:
         import capo_global_accelerator.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_global_accelerator.types.ip_address_type.serialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CreateCustomRoutingAcceleratorRequest) -> dict
         import capo_global_accelerator.types.ip_addresses
 
         out["IpAddresses"] = (
-            capo_global_accelerator.types.ip_addresses.serialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_addresses._serialize_aws_json_1_1(
                 value["ip_addresses"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateCustomRoutingAcceleratorRequest) -> dict
     if "tags" in value:
         import capo_global_accelerator.types.tags
 
-        out["Tags"] = capo_global_accelerator.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_global_accelerator.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -26,7 +26,9 @@ class CreateKeyValueStoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateKeyValueStoreRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: CreateKeyValueStoreRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     if "comment" in value:
@@ -34,10 +36,10 @@ def serialize_xml(value: CreateKeyValueStoreRequest, parent: Element, tag: str) 
     if "import_source" in value:
         import capo_cloudfront.types.import_source
 
-        capo_cloudfront.types.import_source.serialize_xml(
+        capo_cloudfront.types.import_source._serialize_xml(
             value["import_source"], el, "ImportSource"
         )
     if "tags" in value:
         import capo_cloudfront.types.tags
 
-        capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")

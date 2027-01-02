@@ -11,10 +11,10 @@ SearchQueryScopeTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchQueryScopeTypeList) -> list:
+def _serialize_json(value: SearchQueryScopeTypeList) -> list:
     import capo_workdocs.types.search_query_scope_type
 
     out: list = []
     for item in value:
-        out.append(capo_workdocs.types.search_query_scope_type.serialize_json(item))
+        out.append(capo_workdocs.types.search_query_scope_type._serialize_json(item))
     return out

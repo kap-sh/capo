@@ -32,7 +32,7 @@ class DescribeFleetPortSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
     out: DescribeFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
         import capo_gamelift.types.ip_permissions_list
 
         out["inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._deserialize_aws_json_1_1(
                 data["InboundPermissions"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_update_status._deserialize_aws_json_1_1(
                 data["UpdateStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
+def _deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
     out: DescribeFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
         import capo_gamelift.types.ip_permissions_list
 
         out["inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.deserialize_cbor(
+            capo_gamelift.types.ip_permissions_list._deserialize_cbor(
                 data["InboundPermissions"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_cbor(
+            capo_gamelift.types.location_update_status._deserialize_cbor(
                 data["UpdateStatus"]
             )
         )
@@ -87,13 +87,13 @@ def deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
     return out
 
 
-def redact_sensitive(value: DescribeFleetPortSettingsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeFleetPortSettingsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inbound_permissions" in value:
         import capo_gamelift.types.ip_permissions_list
 
         out["inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["inbound_permissions"]
             )
         )

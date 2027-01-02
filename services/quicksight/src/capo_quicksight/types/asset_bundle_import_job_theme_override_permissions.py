@@ -19,32 +19,32 @@ class AssetBundleImportJobThemeOverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobThemeOverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobThemeOverridePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["ThemeIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["theme_ids"]
         )
     )
     import capo_quicksight.types.asset_bundle_resource_permissions
 
     out["Permissions"] = (
-        capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+        capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
             value["permissions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobThemeOverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobThemeOverridePermissions:
     out: AssetBundleImportJobThemeOverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("ThemeIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["theme_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["ThemeIds"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobThemeOverridePermissions
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

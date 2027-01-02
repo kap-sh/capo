@@ -28,20 +28,20 @@ _AudioStream: TypeAlias = (
 AudioStream: TypeAlias = AnyIterator[_AudioStream]
 
 
-def serialize_event_json(value: _AudioStream) -> bytes:
+def _serialize_event_json(value: _AudioStream) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(f"AudioStream: cannot serialize unknown event {name!r}")
         case {"AudioEvent": payload}:
             import capo_transcribe_streaming.types.audio_event
 
-            return capo_transcribe_streaming.types.audio_event.serialize_event_json(
+            return capo_transcribe_streaming.types.audio_event._serialize_event_json(
                 payload
             )
         case {"ConfigurationEvent": payload}:
             import capo_transcribe_streaming.types.configuration_event
 
-            return capo_transcribe_streaming.types.configuration_event.serialize_event_json(
+            return capo_transcribe_streaming.types.configuration_event._serialize_event_json(
                 payload
             )
         case _:

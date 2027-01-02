@@ -26,7 +26,7 @@ class CreateKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateKnowledgeBaseResponse:
+def _deserialize_json(data: dict) -> CreateKnowledgeBaseResponse:
     out: CreateKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:
         out["knowledge_base_arn"] = data["KnowledgeBaseArn"]
@@ -39,8 +39,10 @@ def deserialize_json(data: dict) -> CreateKnowledgeBaseResponse:
     if data.get("CreationStatus") is not None:
         import capo_quicksight.types.data_set_status
 
-        out["creation_status"] = capo_quicksight.types.data_set_status.deserialize_json(
-            data["CreationStatus"]
+        out["creation_status"] = (
+            capo_quicksight.types.data_set_status._deserialize_json(
+                data["CreationStatus"]
+            )
         )
     else:
         import typing

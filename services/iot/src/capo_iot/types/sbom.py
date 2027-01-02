@@ -13,23 +13,23 @@ class Sbom(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sbom) -> dict:
+def _serialize_json(value: Sbom) -> dict:
     out: dict = {}
     if "s3_location" in value:
         import capo_iot.types.s3_location
 
-        out["s3Location"] = capo_iot.types.s3_location.serialize_json(
+        out["s3Location"] = capo_iot.types.s3_location._serialize_json(
             value["s3_location"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Sbom:
+def _deserialize_json(data: dict) -> Sbom:
     out: Sbom = {}  # type: ignore[typeddict-item]
     if data.get("s3Location") is not None:
         import capo_iot.types.s3_location
 
-        out["s3_location"] = capo_iot.types.s3_location.deserialize_json(
+        out["s3_location"] = capo_iot.types.s3_location._deserialize_json(
             data["s3Location"]
         )
     return out

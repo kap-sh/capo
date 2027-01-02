@@ -9,5 +9,5 @@ OperationIdList: TypeAlias = list["capo_ssm_sap.types.operation_id.OperationId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OperationIdList:
+def _deserialize_json(data: list) -> OperationIdList:
     return [item for item in data if item is not None]

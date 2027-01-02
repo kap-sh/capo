@@ -14,7 +14,7 @@ class ResetServiceSettingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResetServiceSettingRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResetServiceSettingRequest) -> dict:
     out: dict = {}
     out["SettingId"] = value["setting_id"]
     return out

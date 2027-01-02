@@ -28,7 +28,7 @@ class SessionContextMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SessionContextMapping) -> dict:
+def _serialize_aws_json_1_0(value: SessionContextMapping) -> dict:
     out: dict = {}
     out["OperatorEntity"] = value["operator_entity"]
     if "operator_department" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: SessionContextMapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SessionContextMapping:
+def _deserialize_aws_json_1_0(data: dict) -> SessionContextMapping:
     out: SessionContextMapping = {}  # type: ignore[typeddict-item]
     if data.get("OperatorEntity") is not None:
         out["operator_entity"] = data["OperatorEntity"]

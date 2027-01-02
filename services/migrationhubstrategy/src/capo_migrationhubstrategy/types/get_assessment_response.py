@@ -24,7 +24,7 @@ class GetAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssessmentResponse:
+def _deserialize_json(data: dict) -> GetAssessmentResponse:
     out: GetAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetAssessmentResponse:
         import capo_migrationhubstrategy.types.data_collection_details
 
         out["data_collection_details"] = (
-            capo_migrationhubstrategy.types.data_collection_details.deserialize_json(
+            capo_migrationhubstrategy.types.data_collection_details._deserialize_json(
                 data["dataCollectionDetails"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetAssessmentResponse:
         import capo_migrationhubstrategy.types.assessment_targets
 
         out["assessment_targets"] = (
-            capo_migrationhubstrategy.types.assessment_targets.deserialize_json(
+            capo_migrationhubstrategy.types.assessment_targets._deserialize_json(
                 data["assessmentTargets"]
             )
         )

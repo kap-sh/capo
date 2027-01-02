@@ -46,7 +46,7 @@ class GetImportedModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportedModelResponse:
+def _deserialize_json(data: dict) -> GetImportedModelResponse:
     out: GetImportedModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> GetImportedModelResponse:
         import capo_bedrock.types.model_data_source
 
         out["model_data_source"] = (
-            capo_bedrock.types.model_data_source.deserialize_json(
+            capo_bedrock.types.model_data_source._deserialize_json(
                 data["modelDataSource"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("modelArchitecture") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetImportedModelResponse:
         import capo_bedrock.types.custom_model_units
 
         out["custom_model_units"] = (
-            capo_bedrock.types.custom_model_units.deserialize_json(
+            capo_bedrock.types.custom_model_units._deserialize_json(
                 data["customModelUnits"]
             )
         )

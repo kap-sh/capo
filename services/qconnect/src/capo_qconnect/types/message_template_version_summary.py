@@ -36,7 +36,7 @@ class MessageTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageTemplateVersionSummary:
+def _deserialize_json(data: dict) -> MessageTemplateVersionSummary:
     out: MessageTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateArn") is not None:
         out["message_template_arn"] = data["messageTemplateArn"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> MessageTemplateVersionSummary:
     return out
 
 
-def redact_sensitive(value: MessageTemplateVersionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: MessageTemplateVersionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel" in value:
         out["channel"] = "*** Sensitive Data Redacted ***"

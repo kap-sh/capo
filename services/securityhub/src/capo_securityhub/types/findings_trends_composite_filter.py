@@ -24,13 +24,13 @@ class FindingsTrendsCompositeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsTrendsCompositeFilter) -> dict:
+def _serialize_json(value: FindingsTrendsCompositeFilter) -> dict:
     out: dict = {}
     if "string_filters" in value:
         import capo_securityhub.types.findings_trends_string_filter_list
 
         out["StringFilters"] = (
-            capo_securityhub.types.findings_trends_string_filter_list.serialize_json(
+            capo_securityhub.types.findings_trends_string_filter_list._serialize_json(
                 value["string_filters"]
             )
         )
@@ -38,14 +38,14 @@ def serialize_json(value: FindingsTrendsCompositeFilter) -> dict:
         import capo_securityhub.types.findings_trends_composite_filter_list
 
         out["NestedCompositeFilters"] = (
-            capo_securityhub.types.findings_trends_composite_filter_list.serialize_json(
+            capo_securityhub.types.findings_trends_composite_filter_list._serialize_json(
                 value["nested_composite_filters"]
             )
         )
     if "operator" in value:
         import capo_securityhub.types.allowed_operators
 
-        out["Operator"] = capo_securityhub.types.allowed_operators.serialize_json(
+        out["Operator"] = capo_securityhub.types.allowed_operators._serialize_json(
             value["operator"]
         )
     return out

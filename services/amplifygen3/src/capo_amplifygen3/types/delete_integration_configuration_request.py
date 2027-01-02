@@ -14,6 +14,6 @@ class DeleteIntegrationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIntegrationConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteIntegrationConfigurationRequest) -> dict:
     out: dict = {}
     return out

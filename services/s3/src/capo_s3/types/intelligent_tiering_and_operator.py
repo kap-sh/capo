@@ -19,7 +19,7 @@ class IntelligentTieringAndOperator(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: IntelligentTieringAndOperator, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -28,10 +28,10 @@ def serialize_xml(
     if "tags" in value:
         import capo_s3.types.tag_set
 
-        capo_s3.types.tag_set.serialize_xml_flat(value["tags"], el, "Tag")
+        capo_s3.types.tag_set._serialize_xml_flat(value["tags"], el, "Tag")
 
 
-def deserialize_xml(el: Element) -> IntelligentTieringAndOperator:
+def _deserialize_xml(el: Element) -> IntelligentTieringAndOperator:
     out: IntelligentTieringAndOperator = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:
@@ -39,5 +39,5 @@ def deserialize_xml(el: Element) -> IntelligentTieringAndOperator:
     if el.find("Tag") is not None:
         import capo_s3.types.tag_set
 
-        out["tags"] = capo_s3.types.tag_set.deserialize_xml_flat(el, "Tag")
+        out["tags"] = capo_s3.types.tag_set._deserialize_xml_flat(el, "Tag")
     return out

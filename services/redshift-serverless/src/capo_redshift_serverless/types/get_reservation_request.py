@@ -14,7 +14,7 @@ class GetReservationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetReservationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetReservationRequest) -> dict:
     out: dict = {}
     out["reservationId"] = value["reservation_id"]
     return out

@@ -499,7 +499,7 @@ class CloudWatchLogsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -575,7 +575,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateKmsKey")
         )
         input_: capo_cloudwatch_logs.types.associate_kms_key_request.AssociateKmsKeyRequest = {
@@ -630,7 +630,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSourceToS3TableIntegration")
         )
         input_: capo_cloudwatch_logs.types.associate_source_to_s3_table_integration_request.AssociateSourceToS3TableIntegrationRequest = {
@@ -677,7 +677,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_cloudwatch_logs.types.cancel_export_task_request.CancelExportTaskRequest = {
@@ -726,7 +726,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelImportTask")
         )
         input_: capo_cloudwatch_logs.types.cancel_import_task_request.CancelImportTaskRequest = {
@@ -793,7 +793,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDelivery")
         )
         input_: capo_cloudwatch_logs.types.create_delivery_request.CreateDeliveryRequest = {
@@ -870,7 +870,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExportTask")
         )
         input_: capo_cloudwatch_logs.types.create_export_task_request.CreateExportTaskRequest = {
@@ -936,7 +936,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImportTask")
         )
         input_: capo_cloudwatch_logs.types.create_import_task_request.CreateImportTaskRequest = {
@@ -1010,7 +1010,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLogAnomalyDetector")
         )
         input_: capo_cloudwatch_logs.types.create_log_anomaly_detector_request.CreateLogAnomalyDetectorRequest = {
@@ -1081,7 +1081,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLogGroup")
         )
         input_: capo_cloudwatch_logs.types.create_log_group_request.CreateLogGroupRequest = {
@@ -1137,7 +1137,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLogStream")
         )
         input_: capo_cloudwatch_logs.types.create_log_stream_request.CreateLogStreamRequest = {
@@ -1200,7 +1200,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLookupTable")
         )
         input_: capo_cloudwatch_logs.types.create_lookup_table_request.CreateLookupTableRequest = {
@@ -1307,7 +1307,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduledQuery")
         )
         input_: capo_cloudwatch_logs.types.create_scheduled_query_request.CreateScheduledQueryRequest = {
@@ -1383,7 +1383,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountPolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_account_policy_request.DeleteAccountPolicyRequest = {
@@ -1432,7 +1432,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataProtectionPolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_data_protection_policy_request.DeleteDataProtectionPolicyRequest = {
@@ -1480,7 +1480,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDelivery")
         )
         input_: capo_cloudwatch_logs.types.delete_delivery_request.DeleteDeliveryRequest = {
@@ -1528,7 +1528,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeliveryDestination")
         )
         input_: capo_cloudwatch_logs.types.delete_delivery_destination_request.DeleteDeliveryDestinationRequest = {
@@ -1574,7 +1574,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeliveryDestinationPolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_delivery_destination_policy_request.DeleteDeliveryDestinationPolicyRequest = {
@@ -1622,7 +1622,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeliverySource")
         )
         input_: capo_cloudwatch_logs.types.delete_delivery_source_request.DeleteDeliverySourceRequest = {
@@ -1668,7 +1668,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDestination")
         )
         input_: capo_cloudwatch_logs.types.delete_destination_request.DeleteDestinationRequest = {
@@ -1717,7 +1717,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndexPolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_index_policy_request.DeleteIndexPolicyRequest = {
@@ -1767,7 +1767,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_cloudwatch_logs.types.delete_integration_request.DeleteIntegrationRequest = {
@@ -1815,7 +1815,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLogAnomalyDetector")
         )
         input_: capo_cloudwatch_logs.types.delete_log_anomaly_detector_request.DeleteLogAnomalyDetectorRequest = {
@@ -1862,7 +1862,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLogGroup")
         )
         input_: capo_cloudwatch_logs.types.delete_log_group_request.DeleteLogGroupRequest = {
@@ -1911,7 +1911,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLogStream")
         )
         input_: capo_cloudwatch_logs.types.delete_log_stream_request.DeleteLogStreamRequest = {
@@ -1958,7 +1958,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLookupTable")
         )
         input_: capo_cloudwatch_logs.types.delete_lookup_table_request.DeleteLookupTableRequest = {
@@ -2006,7 +2006,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetricFilter")
         )
         input_: capo_cloudwatch_logs.types.delete_metric_filter_request.DeleteMetricFilterRequest = {
@@ -2054,7 +2054,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueryDefinition")
         )
         input_: capo_cloudwatch_logs.types.delete_query_definition_request.DeleteQueryDefinitionRequest = {
@@ -2108,7 +2108,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {}
@@ -2158,7 +2158,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRetentionPolicy")
         )
         input_: capo_cloudwatch_logs.types.delete_retention_policy_request.DeleteRetentionPolicyRequest = {
@@ -2207,7 +2207,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledQuery")
         )
         input_: capo_cloudwatch_logs.types.delete_scheduled_query_request.DeleteScheduledQueryRequest = {
@@ -2255,7 +2255,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubscriptionFilter")
         )
         input_: capo_cloudwatch_logs.types.delete_subscription_filter_request.DeleteSubscriptionFilterRequest = {
@@ -2309,7 +2309,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSyslogConfiguration")
         )
         input_: capo_cloudwatch_logs.types.delete_syslog_configuration_request.DeleteSyslogConfigurationRequest = {
@@ -2358,7 +2358,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransformer")
         )
         input_: capo_cloudwatch_logs.types.delete_transformer_request.DeleteTransformerRequest = {
@@ -2416,7 +2416,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountPolicies")
         )
         input_: capo_cloudwatch_logs.types.describe_account_policies_request.DescribeAccountPoliciesRequest = {
@@ -2485,7 +2485,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationTemplates")
         )
         input_: capo_cloudwatch_logs.types.describe_configuration_templates_request.DescribeConfigurationTemplatesRequest = {}
@@ -2586,7 +2586,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeliveries")
         )
         input_: capo_cloudwatch_logs.types.describe_deliveries_request.DescribeDeliveriesRequest = {}
@@ -2673,7 +2673,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeliveryDestinations")
         )
         input_: capo_cloudwatch_logs.types.describe_delivery_destinations_request.DescribeDeliveryDestinationsRequest = {}
@@ -2762,7 +2762,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeliverySources")
         )
         input_: capo_cloudwatch_logs.types.describe_delivery_sources_request.DescribeDeliverySourcesRequest = {}
@@ -2848,7 +2848,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDestinations")
         )
         input_: capo_cloudwatch_logs.types.describe_destinations_request.DescribeDestinationsRequest = {}
@@ -2938,7 +2938,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportTasks")
         )
         input_: capo_cloudwatch_logs.types.describe_export_tasks_request.DescribeExportTasksRequest = {}
@@ -2998,7 +2998,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFieldIndexes")
         )
         input_: capo_cloudwatch_logs.types.describe_field_indexes_request.DescribeFieldIndexesRequest = {
@@ -3061,7 +3061,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImportTaskBatches")
         )
         input_: capo_cloudwatch_logs.types.describe_import_task_batches_request.DescribeImportTaskBatchesRequest = {
@@ -3128,7 +3128,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImportTasks")
         )
         input_: capo_cloudwatch_logs.types.describe_import_tasks_request.DescribeImportTasksRequest = {}
@@ -3186,7 +3186,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIndexPolicies")
         )
         input_: capo_cloudwatch_logs.types.describe_index_policies_request.DescribeIndexPoliciesRequest = {
@@ -3262,7 +3262,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLogGroups")
         )
         input_: capo_cloudwatch_logs.types.describe_log_groups_request.DescribeLogGroupsRequest = {}
@@ -3391,7 +3391,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLogStreams")
         )
         input_: capo_cloudwatch_logs.types.describe_log_streams_request.DescribeLogStreamsRequest = {}
@@ -3499,7 +3499,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLookupTables")
         )
         input_: capo_cloudwatch_logs.types.describe_lookup_tables_request.DescribeLookupTablesRequest = {}
@@ -3570,7 +3570,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetricFilters")
         )
         input_: capo_cloudwatch_logs.types.describe_metric_filters_request.DescribeMetricFiltersRequest = {}
@@ -3680,7 +3680,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueries")
         )
         input_: capo_cloudwatch_logs.types.describe_queries_request.DescribeQueriesRequest = {}
@@ -3745,7 +3745,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueryDefinitions")
         )
         input_: capo_cloudwatch_logs.types.describe_query_definitions_request.DescribeQueryDefinitionsRequest = {}
@@ -3806,7 +3806,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicies")
         )
         input_: capo_cloudwatch_logs.types.describe_resource_policies_request.DescribeResourcePoliciesRequest = {}
@@ -3869,7 +3869,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubscriptionFilters")
         )
         input_: capo_cloudwatch_logs.types.describe_subscription_filters_request.DescribeSubscriptionFiltersRequest = {
@@ -3957,7 +3957,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateKmsKey")
         )
         input_: capo_cloudwatch_logs.types.disassociate_kms_key_request.DisassociateKmsKeyRequest = {}
@@ -4008,7 +4008,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateSourceFromS3TableIntegration"),
         )
@@ -4094,7 +4094,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FilterLogEvents")
         )
         input_: capo_cloudwatch_logs.types.filter_log_events_request.FilterLogEventsRequest = {}
@@ -4218,7 +4218,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataProtectionPolicy")
         )
         input_: capo_cloudwatch_logs.types.get_data_protection_policy_request.GetDataProtectionPolicyRequest = {
@@ -4267,7 +4267,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDelivery")
         )
         input_: capo_cloudwatch_logs.types.get_delivery_request.GetDeliveryRequest = {
@@ -4316,7 +4316,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliveryDestination")
         )
         input_: capo_cloudwatch_logs.types.get_delivery_destination_request.GetDeliveryDestinationRequest = {
@@ -4363,7 +4363,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliveryDestinationPolicy")
         )
         input_: capo_cloudwatch_logs.types.get_delivery_destination_policy_request.GetDeliveryDestinationPolicyRequest = {
@@ -4412,7 +4412,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeliverySource")
         )
         input_: capo_cloudwatch_logs.types.get_delivery_source_request.GetDeliverySourceRequest = {
@@ -4459,7 +4459,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_cloudwatch_logs.types.get_integration_request.GetIntegrationRequest = {
@@ -4507,7 +4507,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogAnomalyDetector")
         )
         input_: capo_cloudwatch_logs.types.get_log_anomaly_detector_request.GetLogAnomalyDetectorRequest = {
@@ -4576,7 +4576,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogEvents")
         )
         input_: capo_cloudwatch_logs.types.get_log_events_request.GetLogEventsRequest = {
@@ -4684,7 +4684,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogFields")
         )
         input_: capo_cloudwatch_logs.types.get_log_fields_request.GetLogFieldsRequest = {
@@ -4741,7 +4741,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogGroupFields")
         )
         input_: capo_cloudwatch_logs.types.get_log_group_fields_request.GetLogGroupFieldsRequest = {}
@@ -4802,11 +4802,11 @@ class CloudWatchLogsClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch_logs.types.get_log_object_response
 
-            return capo_cloudwatch_logs.types.get_log_object_response.redact_sensitive(
+            return capo_cloudwatch_logs.types.get_log_object_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLogObject", redact_output=_redact_output),
         )
@@ -4858,7 +4858,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogRecord")
         )
         input_: capo_cloudwatch_logs.types.get_log_record_request.GetLogRecordRequest = {
@@ -4908,7 +4908,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLookupTable")
         )
         input_: capo_cloudwatch_logs.types.get_lookup_table_request.GetLookupTableRequest = {
@@ -4965,7 +4965,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryResults")
         )
         input_: capo_cloudwatch_logs.types.get_query_results_request.GetQueryResultsRequest = {
@@ -5018,7 +5018,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScheduledQuery")
         )
         input_: capo_cloudwatch_logs.types.get_scheduled_query_request.GetScheduledQueryRequest = {
@@ -5080,7 +5080,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScheduledQueryHistory")
         )
         input_: capo_cloudwatch_logs.types.get_scheduled_query_history_request.GetScheduledQueryHistoryRequest = {
@@ -5165,7 +5165,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageTierPolicy")
         )
         input_: capo_cloudwatch_logs.types.get_storage_tier_policy_request.GetStorageTierPolicyRequest = {}
@@ -5211,7 +5211,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransformer")
         )
         input_: capo_cloudwatch_logs.types.get_transformer_request.GetTransformerRequest = {
@@ -5283,7 +5283,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAggregateLogGroupSummaries")
         )
         input_: capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_request.ListAggregateLogGroupSummariesRequest = {
@@ -5402,7 +5402,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnomalies")
         )
         input_: capo_cloudwatch_logs.types.list_anomalies_request.ListAnomaliesRequest = {}
@@ -5498,7 +5498,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_cloudwatch_logs.types.list_integrations_request.ListIntegrationsRequest = {}
@@ -5557,7 +5557,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogAnomalyDetectors")
         )
         input_: capo_cloudwatch_logs.types.list_log_anomaly_detectors_request.ListLogAnomalyDetectorsRequest = {}
@@ -5664,7 +5664,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogGroups")
         )
         input_: capo_cloudwatch_logs.types.list_log_groups_request.ListLogGroupsRequest = {}
@@ -5733,7 +5733,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogGroupsForQuery")
         )
         input_: capo_cloudwatch_logs.types.list_log_groups_for_query_request.ListLogGroupsForQueryRequest = {
@@ -5822,7 +5822,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduledQueries")
         )
         input_: capo_cloudwatch_logs.types.list_scheduled_queries_request.ListScheduledQueriesRequest = {}
@@ -5914,7 +5914,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourcesForS3TableIntegration")
         )
         input_: capo_cloudwatch_logs.types.list_sources_for_s3_table_integration_request.ListSourcesForS3TableIntegrationRequest = {
@@ -6006,7 +6006,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyslogConfigurations")
         )
         input_: capo_cloudwatch_logs.types.list_syslog_configurations_request.ListSyslogConfigurationsRequest = {}
@@ -6059,7 +6059,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudwatch_logs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -6105,7 +6105,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsLogGroup")
         )
         input_: capo_cloudwatch_logs.types.list_tags_log_group_request.ListTagsLogGroupRequest = {
@@ -6167,7 +6167,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_account_policy_request.PutAccountPolicyRequest = {
@@ -6225,7 +6225,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBearerTokenAuthentication")
         )
         input_: capo_cloudwatch_logs.types.put_bearer_token_authentication_request.PutBearerTokenAuthenticationRequest = {
@@ -6277,7 +6277,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataProtectionPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_data_protection_policy_request.PutDataProtectionPolicyRequest = {
@@ -6344,7 +6344,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliveryDestination")
         )
         input_: capo_cloudwatch_logs.types.put_delivery_destination_request.PutDeliveryDestinationRequest = {
@@ -6406,7 +6406,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliveryDestinationPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_delivery_destination_policy_request.PutDeliveryDestinationPolicyRequest = {
@@ -6467,7 +6467,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliverySource")
         )
         input_: capo_cloudwatch_logs.types.put_delivery_source_request.PutDeliverySourceRequest = {
@@ -6526,7 +6526,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDestination")
         )
         input_: capo_cloudwatch_logs.types.put_destination_request.PutDestinationRequest = {
@@ -6581,7 +6581,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDestinationPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_destination_policy_request.PutDestinationPolicyRequest = {
@@ -6635,7 +6635,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIndexPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_index_policy_request.PutIndexPolicyRequest = {
@@ -6688,7 +6688,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntegration")
         )
         input_: capo_cloudwatch_logs.types.put_integration_request.PutIntegrationRequest = {
@@ -6750,7 +6750,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLogEvents")
         )
         input_: capo_cloudwatch_logs.types.put_log_events_request.PutLogEventsRequest = {
@@ -6806,7 +6806,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLogGroupDeletionProtection")
         )
         input_: capo_cloudwatch_logs.types.put_log_group_deletion_protection_request.PutLogGroupDeletionProtectionRequest = {
@@ -6873,7 +6873,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMetricFilter")
         )
         input_: capo_cloudwatch_logs.types.put_metric_filter_request.PutMetricFilterRequest = {
@@ -6952,7 +6952,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutQueryDefinition")
         )
         input_: capo_cloudwatch_logs.types.put_query_definition_request.PutQueryDefinitionRequest = {
@@ -7025,7 +7025,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_cloudwatch_logs.types.put_resource_policy_request.PutResourcePolicyRequest = {}
@@ -7078,7 +7078,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRetentionPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_retention_policy_request.PutRetentionPolicyRequest = {
@@ -7128,7 +7128,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutStorageTierPolicy")
         )
         input_: capo_cloudwatch_logs.types.put_storage_tier_policy_request.PutStorageTierPolicyRequest = {
@@ -7208,7 +7208,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSubscriptionFilter")
         )
         input_: capo_cloudwatch_logs.types.put_subscription_filter_request.PutSubscriptionFilterRequest = {
@@ -7277,7 +7277,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSyslogConfiguration")
         )
         input_: capo_cloudwatch_logs.types.put_syslog_configuration_request.PutSyslogConfigurationRequest = {
@@ -7329,7 +7329,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTransformer")
         )
         input_: capo_cloudwatch_logs.types.put_transformer_request.PutTransformerRequest = {
@@ -7397,11 +7397,13 @@ class CloudWatchLogsClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch_logs.types.start_live_tail_response
 
-            return capo_cloudwatch_logs.types.start_live_tail_response.redact_sensitive(
-                output
+            return (
+                capo_cloudwatch_logs.types.start_live_tail_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartLiveTail", redact_output=_redact_output),
         )
@@ -7480,7 +7482,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQuery")
         )
         input_: capo_cloudwatch_logs.types.start_query_request.StartQueryRequest = {
@@ -7539,7 +7541,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopQuery")
         )
         input_: capo_cloudwatch_logs.types.stop_query_request.StopQueryRequest = {
@@ -7585,7 +7587,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagLogGroup")
         )
         input_: capo_cloudwatch_logs.types.tag_log_group_request.TagLogGroupRequest = {
@@ -7634,7 +7636,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudwatch_logs.types.tag_resource_request.TagResourceRequest = {
@@ -7682,7 +7684,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestMetricFilter")
         )
         input_: capo_cloudwatch_logs.types.test_metric_filter_request.TestMetricFilterRequest = {
@@ -7732,7 +7734,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestTransformer")
         )
         input_: capo_cloudwatch_logs.types.test_transformer_request.TestTransformerRequest = {
@@ -7778,7 +7780,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagLogGroup")
         )
         input_: capo_cloudwatch_logs.types.untag_log_group_request.UntagLogGroupRequest = {
@@ -7826,7 +7828,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudwatch_logs.types.untag_resource_request.UntagResourceRequest = {
@@ -7887,7 +7889,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnomaly")
         )
         input_: capo_cloudwatch_logs.types.update_anomaly_request.UpdateAnomalyRequest = {
@@ -7959,7 +7961,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeliveryConfiguration")
         )
         input_: capo_cloudwatch_logs.types.update_delivery_configuration_request.UpdateDeliveryConfigurationRequest = {
@@ -8024,7 +8026,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLogAnomalyDetector")
         )
         input_: capo_cloudwatch_logs.types.update_log_anomaly_detector_request.UpdateLogAnomalyDetectorRequest = {
@@ -8090,7 +8092,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLookupTable")
         )
         input_: capo_cloudwatch_logs.types.update_lookup_table_request.UpdateLookupTableRequest = {
@@ -8192,7 +8194,7 @@ class CloudWatchLogsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScheduledQuery")
         )
         input_: capo_cloudwatch_logs.types.update_scheduled_query_request.UpdateScheduledQueryRequest = {

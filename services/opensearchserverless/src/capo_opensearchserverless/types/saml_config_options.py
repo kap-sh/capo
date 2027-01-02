@@ -31,7 +31,7 @@ class SamlConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SamlConfigOptions) -> dict:
+def _serialize_aws_json_1_0(value: SamlConfigOptions) -> dict:
     out: dict = {}
     out["metadata"] = value["metadata"]
     if "user_attribute" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: SamlConfigOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SamlConfigOptions:
+def _deserialize_aws_json_1_0(data: dict) -> SamlConfigOptions:
     out: SamlConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:
         out["metadata"] = data["metadata"]

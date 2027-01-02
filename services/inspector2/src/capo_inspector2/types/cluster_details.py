@@ -21,12 +21,12 @@ class ClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterDetails:
+def _deserialize_json(data: dict) -> ClusterDetails:
     out: ClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("lastInUse") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["last_in_use"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["last_in_use"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["lastInUse"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ClusterDetails:
         import capo_inspector2.types.cluster_metadata
 
         out["cluster_metadata"] = (
-            capo_inspector2.types.cluster_metadata.deserialize_json(
+            capo_inspector2.types.cluster_metadata._deserialize_json(
                 data["clusterMetadata"]
             )
         )

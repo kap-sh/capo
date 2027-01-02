@@ -20,23 +20,23 @@ class ReplicationTime(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationTime, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationTime, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.replication_time_status
 
-    capo_s3.types.replication_time_status.serialize_xml(value["status"], el, "Status")
+    capo_s3.types.replication_time_status._serialize_xml(value["status"], el, "Status")
     import capo_s3.types.replication_time_value
 
-    capo_s3.types.replication_time_value.serialize_xml(value["time"], el, "Time")
+    capo_s3.types.replication_time_value._serialize_xml(value["time"], el, "Time")
 
 
-def deserialize_xml(el: Element) -> ReplicationTime:
+def _deserialize_xml(el: Element) -> ReplicationTime:
     out: ReplicationTime = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3.types.replication_time_status
 
-        out["status"] = capo_s3.types.replication_time_status.deserialize_xml(
+        out["status"] = capo_s3.types.replication_time_status._deserialize_xml(
             child_status
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_xml(el: Element) -> ReplicationTime:
     if child_time is not None:
         import capo_s3.types.replication_time_value
 
-        out["time"] = capo_s3.types.replication_time_value.deserialize_xml(child_time)
+        out["time"] = capo_s3.types.replication_time_value._deserialize_xml(child_time)
     else:
         raise DeserializationError("ReplicationTime.time required")
     return out

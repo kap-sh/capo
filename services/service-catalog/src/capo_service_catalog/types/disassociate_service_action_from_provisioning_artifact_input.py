@@ -28,7 +28,7 @@ class DisassociateServiceActionFromProvisioningArtifactInput(TypedDict, closed=T
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DisassociateServiceActionFromProvisioningArtifactInput,
 ) -> dict:
     out: dict = {}
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     value: DisassociateServiceActionFromProvisioningArtifactInput,
 ) -> dict:
     out: dict = {}

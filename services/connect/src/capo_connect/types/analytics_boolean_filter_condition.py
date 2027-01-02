@@ -17,20 +17,20 @@ class AnalyticsBooleanFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsBooleanFilterCondition) -> dict:
+def _serialize_json(value: AnalyticsBooleanFilterCondition) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_connect.types.analytics_boolean_condition_comparison
 
     out["Comparison"] = (
-        capo_connect.types.analytics_boolean_condition_comparison.serialize_json(
+        capo_connect.types.analytics_boolean_condition_comparison._serialize_json(
             value["comparison"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsBooleanFilterCondition:
+def _deserialize_json(data: dict) -> AnalyticsBooleanFilterCondition:
     out: AnalyticsBooleanFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AnalyticsBooleanFilterCondition:
         import capo_connect.types.analytics_boolean_condition_comparison
 
         out["comparison"] = (
-            capo_connect.types.analytics_boolean_condition_comparison.deserialize_json(
+            capo_connect.types.analytics_boolean_condition_comparison._deserialize_json(
                 data["Comparison"]
             )
         )

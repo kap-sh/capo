@@ -22,7 +22,7 @@ class TransferCreditRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransferCreditRequest) -> dict:
+def _serialize_aws_json_1_0(value: TransferCreditRequest) -> dict:
     out: dict = {}
     out["creditId"] = value["credit_id"]
     out["destinationAccountId"] = value["destination_account_id"]

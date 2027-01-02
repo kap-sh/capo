@@ -13,23 +13,23 @@ OriginRequestPolicySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginRequestPolicySummaryList:
+def _deserialize_xml(el: Element) -> OriginRequestPolicySummaryList:
     import capo_cloudfront.types.origin_request_policy_summary
 
     out: OriginRequestPolicySummaryList = []
     for child in el.findall("OriginRequestPolicySummary"):
         out.append(
-            capo_cloudfront.types.origin_request_policy_summary.deserialize_xml(child)
+            capo_cloudfront.types.origin_request_policy_summary._deserialize_xml(child)
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> OriginRequestPolicySummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> OriginRequestPolicySummaryList:
     import capo_cloudfront.types.origin_request_policy_summary
 
     out: OriginRequestPolicySummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.origin_request_policy_summary.deserialize_xml(child)
+            capo_cloudfront.types.origin_request_policy_summary._deserialize_xml(child)
         )
     return out

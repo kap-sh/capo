@@ -11,13 +11,13 @@ RcsCarouselCardContentList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsCarouselCardContentList) -> list:
+def _serialize_aws_json_1_0(value: RcsCarouselCardContentList) -> list:
     import capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content
 
     out: list = []
     for item in value:
         out.append(
-            capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content._serialize_aws_json_1_0(
                 item
             )
         )

@@ -20,19 +20,19 @@ class UserSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserSearchFilter) -> dict:
+def _serialize_json(value: UserSearchFilter) -> dict:
     out: dict = {}
     if "tag_filter" in value:
         import capo_connect.types.control_plane_tag_filter
 
-        out["TagFilter"] = capo_connect.types.control_plane_tag_filter.serialize_json(
+        out["TagFilter"] = capo_connect.types.control_plane_tag_filter._serialize_json(
             value["tag_filter"]
         )
     if "user_attribute_filter" in value:
         import capo_connect.types.control_plane_user_attribute_filter
 
         out["UserAttributeFilter"] = (
-            capo_connect.types.control_plane_user_attribute_filter.serialize_json(
+            capo_connect.types.control_plane_user_attribute_filter._serialize_json(
                 value["user_attribute_filter"]
             )
         )

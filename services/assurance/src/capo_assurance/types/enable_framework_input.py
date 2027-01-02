@@ -28,7 +28,7 @@ class EnableFrameworkInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableFrameworkInput) -> dict:
+def _serialize_cbor(value: EnableFrameworkInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["framework"] = value["framework"]
@@ -38,7 +38,7 @@ def serialize_cbor(value: EnableFrameworkInput) -> dict:
     if "assessment_mode" in value:
         import capo_assurance.types.assessment_mode
 
-        out["assessmentMode"] = capo_assurance.types.assessment_mode.serialize_cbor(
+        out["assessmentMode"] = capo_assurance.types.assessment_mode._serialize_cbor(
             value["assessment_mode"]
         )
     return out

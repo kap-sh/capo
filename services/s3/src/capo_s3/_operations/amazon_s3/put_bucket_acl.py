@@ -110,14 +110,14 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3.types.bucket_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3.types.bucket_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "content_md5" in input_:
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "grant_full_control" in input_:
         headers["x-amz-grant-full-control"] = input_["grant_full_control"]
@@ -133,7 +133,7 @@ def build_request(
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "access_control_policy" in input_:
         payload_root = Element("_")
-        capo_s3.types.access_control_policy.serialize_xml(
+        capo_s3.types.access_control_policy._serialize_xml(
             input_["access_control_policy"], payload_root, "AccessControlPolicy"
         )
         body: bytes | None = tostring(payload_root[0])

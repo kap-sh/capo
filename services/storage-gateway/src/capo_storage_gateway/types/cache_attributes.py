@@ -16,14 +16,14 @@ class CacheAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheAttributes) -> dict:
+def _serialize_aws_json_1_1(value: CacheAttributes) -> dict:
     out: dict = {}
     if "cache_stale_timeout_in_seconds" in value:
         out["CacheStaleTimeoutInSeconds"] = value["cache_stale_timeout_in_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CacheAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> CacheAttributes:
     out: CacheAttributes = {}  # type: ignore[typeddict-item]
     if data.get("CacheStaleTimeoutInSeconds") is not None:
         out["cache_stale_timeout_in_seconds"] = data["CacheStaleTimeoutInSeconds"]

@@ -17,20 +17,20 @@ class SearchableContactAttributesCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableContactAttributesCriteria) -> dict:
+def _serialize_json(value: SearchableContactAttributesCriteria) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_connect.types.searchable_contact_attribute_value_list
 
     out["Values"] = (
-        capo_connect.types.searchable_contact_attribute_value_list.serialize_json(
+        capo_connect.types.searchable_contact_attribute_value_list._serialize_json(
             value["values"]
         )
     )
     return out
 
 
-def redact_sensitive(value: SearchableContactAttributesCriteria) -> dict[str, Any]:
+def _redact_sensitive(value: SearchableContactAttributesCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
@@ -38,7 +38,7 @@ def redact_sensitive(value: SearchableContactAttributesCriteria) -> dict[str, An
         import capo_connect.types.searchable_contact_attribute_value_list
 
         out["values"] = (
-            capo_connect.types.searchable_contact_attribute_value_list.redact_sensitive(
+            capo_connect.types.searchable_contact_attribute_value_list._redact_sensitive(
                 value["values"]
             )
         )

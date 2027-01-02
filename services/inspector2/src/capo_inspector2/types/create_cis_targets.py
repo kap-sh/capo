@@ -19,17 +19,17 @@ class CreateCisTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCisTargets) -> dict:
+def _serialize_json(value: CreateCisTargets) -> dict:
     out: dict = {}
     import capo_inspector2.types.target_account_list
 
-    out["accountIds"] = capo_inspector2.types.target_account_list.serialize_json(
+    out["accountIds"] = capo_inspector2.types.target_account_list._serialize_json(
         value["account_ids"]
     )
     import capo_inspector2.types.target_resource_tags
 
     out["targetResourceTags"] = (
-        capo_inspector2.types.target_resource_tags.serialize_json(
+        capo_inspector2.types.target_resource_tags._serialize_json(
             value["target_resource_tags"]
         )
     )

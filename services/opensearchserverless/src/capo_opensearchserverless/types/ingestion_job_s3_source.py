@@ -23,7 +23,7 @@ class IngestionJobS3Source(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionJobS3Source) -> dict:
+def _serialize_aws_json_1_0(value: IngestionJobS3Source) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: IngestionJobS3Source) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngestionJobS3Source:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionJobS3Source:
     out: IngestionJobS3Source = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

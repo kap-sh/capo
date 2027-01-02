@@ -22,7 +22,7 @@ class UnprocessedQueryExecutionId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedQueryExecutionId:
+def _deserialize_json(data: dict) -> UnprocessedQueryExecutionId:
     out: UnprocessedQueryExecutionId = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:
         out["query_execution_id"] = data["QueryExecutionId"]

@@ -27,13 +27,13 @@ class DescribeProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProductOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProductOutput:
     out: DescribeProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_summary._deserialize_aws_json_1_1(
                 data["ProductViewSummary"]
             )
         )
@@ -41,21 +41,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProductOutput:
         import capo_service_catalog.types.provisioning_artifacts
 
         out["provisioning_artifacts"] = (
-            capo_service_catalog.types.provisioning_artifacts.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifacts._deserialize_aws_json_1_1(
                 data["ProvisioningArtifacts"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_aws_json_1_1(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_aws_json_1_1(
             data["Budgets"]
         )
     if data.get("LaunchPaths") is not None:
         import capo_service_catalog.types.launch_paths
 
         out["launch_paths"] = (
-            capo_service_catalog.types.launch_paths.deserialize_aws_json_1_1(
+            capo_service_catalog.types.launch_paths._deserialize_aws_json_1_1(
                 data["LaunchPaths"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProductOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProductOutput:
+def _deserialize_cbor(data: dict) -> DescribeProductOutput:
     out: DescribeProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_cbor(
+            capo_service_catalog.types.product_view_summary._deserialize_cbor(
                 data["ProductViewSummary"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_cbor(data: dict) -> DescribeProductOutput:
         import capo_service_catalog.types.provisioning_artifacts
 
         out["provisioning_artifacts"] = (
-            capo_service_catalog.types.provisioning_artifacts.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifacts._deserialize_cbor(
                 data["ProvisioningArtifacts"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_cbor(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_cbor(
             data["Budgets"]
         )
     if data.get("LaunchPaths") is not None:
         import capo_service_catalog.types.launch_paths
 
-        out["launch_paths"] = capo_service_catalog.types.launch_paths.deserialize_cbor(
+        out["launch_paths"] = capo_service_catalog.types.launch_paths._deserialize_cbor(
             data["LaunchPaths"]
         )
     return out

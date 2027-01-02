@@ -58,7 +58,7 @@ class GatewayInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayInfo:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayInfo:
     out: GatewayInfo = {}  # type: ignore[typeddict-item]
     if data.get("GatewayId") is not None:
         out["gateway_id"] = data["GatewayId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayInfo:
         import capo_storage_gateway.types.host_environment
 
         out["host_environment"] = (
-            capo_storage_gateway.types.host_environment.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.host_environment._deserialize_aws_json_1_1(
                 data["HostEnvironment"]
             )
         )

@@ -12,7 +12,7 @@ MapString2048: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MapString2048:
+def _deserialize_aws_json_1_1(data: dict) -> MapString2048:
     out: MapString2048 = {}
     for key, value in data.items():
         if value is None:

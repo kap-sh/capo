@@ -16,7 +16,7 @@ class TrafficShapingTpsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficShapingTpsConfiguration) -> dict:
+def _serialize_json(value: TrafficShapingTpsConfiguration) -> dict:
     out: dict = {}
     if "peak_tps" in value:
         out["PeakTps"] = value["peak_tps"]
@@ -25,7 +25,7 @@ def serialize_json(value: TrafficShapingTpsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrafficShapingTpsConfiguration:
+def _deserialize_json(data: dict) -> TrafficShapingTpsConfiguration:
     out: TrafficShapingTpsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PeakTps") is not None:
         out["peak_tps"] = data["PeakTps"]

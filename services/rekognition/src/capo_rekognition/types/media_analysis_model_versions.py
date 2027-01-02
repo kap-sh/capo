@@ -14,7 +14,7 @@ class MediaAnalysisModelVersions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisModelVersions:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisModelVersions:
     out: MediaAnalysisModelVersions = {}  # type: ignore[typeddict-item]
     if data.get("Moderation") is not None:
         out["moderation"] = data["Moderation"]

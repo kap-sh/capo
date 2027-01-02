@@ -21,13 +21,13 @@ class ListSyncConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListSyncConfigurationsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListSyncConfigurationsOutput:
     out: ListSyncConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfigurations") is not None:
         import capo_codeconnections.types.sync_configuration_list
 
         out["sync_configurations"] = (
-            capo_codeconnections.types.sync_configuration_list.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_configuration_list._deserialize_aws_json_1_0(
                 data["SyncConfigurations"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListSyncConfigurationsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListSyncConfigurationsOutput:
+def _deserialize_cbor(data: dict) -> ListSyncConfigurationsOutput:
     out: ListSyncConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncConfigurations") is not None:
         import capo_codeconnections.types.sync_configuration_list
 
         out["sync_configurations"] = (
-            capo_codeconnections.types.sync_configuration_list.deserialize_cbor(
+            capo_codeconnections.types.sync_configuration_list._deserialize_cbor(
                 data["SyncConfigurations"]
             )
         )

@@ -14,13 +14,13 @@ class MaintenanceReservationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MaintenanceReservationDetails:
+def _deserialize_json(data: dict) -> MaintenanceReservationDetails:
     out: MaintenanceReservationDetails = {}  # type: ignore[typeddict-item]
     if data.get("maintenanceType") is not None:
         import capo_groundstation.types.maintenance_type
 
         out["maintenance_type"] = (
-            capo_groundstation.types.maintenance_type.deserialize_json(
+            capo_groundstation.types.maintenance_type._deserialize_json(
                 data["maintenanceType"]
             )
         )

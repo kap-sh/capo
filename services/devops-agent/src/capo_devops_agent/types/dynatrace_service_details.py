@@ -18,21 +18,21 @@ class DynatraceServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynatraceServiceDetails) -> dict:
+def _serialize_json(value: DynatraceServiceDetails) -> dict:
     out: dict = {}
     out["accountUrn"] = value["account_urn"]
     if "authorization_config" in value:
         import capo_devops_agent.types.dynatrace_service_authorization_config
 
         out["authorizationConfig"] = (
-            capo_devops_agent.types.dynatrace_service_authorization_config.serialize_json(
+            capo_devops_agent.types.dynatrace_service_authorization_config._serialize_json(
                 value["authorization_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DynatraceServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: DynatraceServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_config" in value:
         out["authorization_config"] = "*** Sensitive Data Redacted ***"

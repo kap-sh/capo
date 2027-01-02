@@ -27,12 +27,12 @@ class CodegenGenericDataField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataField) -> dict:
+def _serialize_json(value: CodegenGenericDataField) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_generic_data_field_data_type
 
     out["dataType"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_field_data_type.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_field_data_type._serialize_json(
             value["data_type"]
         )
     )
@@ -44,20 +44,20 @@ def serialize_json(value: CodegenGenericDataField) -> dict:
         import capo_amplifyuibuilder.types.codegen_generic_data_relationship_type
 
         out["relationship"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_relationship_type.serialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_relationship_type._serialize_json(
                 value["relationship"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataField:
+def _deserialize_json(data: dict) -> CodegenGenericDataField:
     out: CodegenGenericDataField = {}  # type: ignore[typeddict-item]
     if data.get("dataType") is not None:
         import capo_amplifyuibuilder.types.codegen_generic_data_field_data_type
 
         out["data_type"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_field_data_type.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_field_data_type._deserialize_json(
                 data["dataType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> CodegenGenericDataField:
         import capo_amplifyuibuilder.types.codegen_generic_data_relationship_type
 
         out["relationship"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_relationship_type.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_relationship_type._deserialize_json(
                 data["relationship"]
             )
         )

@@ -37,7 +37,7 @@ class ConnectionNotification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ConnectionNotification:
+def _deserialize_ec2_query(el: Element) -> ConnectionNotification:
     out: ConnectionNotification = {}  # type: ignore[typeddict-item]
     child_connection_notification_id = el.find("connectionNotificationId")
     if child_connection_notification_id is not None:
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> ConnectionNotification:
         import capo_ec2.types.connection_notification_type
 
         out["connection_notification_type"] = (
-            capo_ec2.types.connection_notification_type.deserialize_ec2_query(
+            capo_ec2.types.connection_notification_type._deserialize_ec2_query(
                 child_connection_notification_type
             )
         )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> ConnectionNotification:
         import capo_ec2.types.value_string_list
 
         out["connection_events"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_connection_events
             )
         )
@@ -78,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> ConnectionNotification:
         import capo_ec2.types.connection_notification_state
 
         out["connection_notification_state"] = (
-            capo_ec2.types.connection_notification_state.deserialize_ec2_query(
+            capo_ec2.types.connection_notification_state._deserialize_ec2_query(
                 child_connection_notification_state
             )
         )

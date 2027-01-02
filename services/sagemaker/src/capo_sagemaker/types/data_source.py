@@ -22,13 +22,13 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSource) -> dict:
+def _serialize_aws_json_1_1(value: DataSource) -> dict:
     out: dict = {}
     if "s3_data_source" in value:
         import capo_sagemaker.types.s3_data_source
 
         out["S3DataSource"] = (
-            capo_sagemaker.types.s3_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.s3_data_source._serialize_aws_json_1_1(
                 value["s3_data_source"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: DataSource) -> dict:
         import capo_sagemaker.types.file_system_data_source
 
         out["FileSystemDataSource"] = (
-            capo_sagemaker.types.file_system_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_data_source._serialize_aws_json_1_1(
                 value["file_system_data_source"]
             )
         )
@@ -44,20 +44,20 @@ def serialize_aws_json_1_1(value: DataSource) -> dict:
         import capo_sagemaker.types.dataset_source
 
         out["DatasetSource"] = (
-            capo_sagemaker.types.dataset_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.dataset_source._serialize_aws_json_1_1(
                 value["dataset_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3DataSource") is not None:
         import capo_sagemaker.types.s3_data_source
 
         out["s3_data_source"] = (
-            capo_sagemaker.types.s3_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.s3_data_source._deserialize_aws_json_1_1(
                 data["S3DataSource"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_sagemaker.types.file_system_data_source
 
         out["file_system_data_source"] = (
-            capo_sagemaker.types.file_system_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_data_source._deserialize_aws_json_1_1(
                 data["FileSystemDataSource"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSource:
         import capo_sagemaker.types.dataset_source
 
         out["dataset_source"] = (
-            capo_sagemaker.types.dataset_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.dataset_source._deserialize_aws_json_1_1(
                 data["DatasetSource"]
             )
         )

@@ -21,7 +21,7 @@ class SessionLocationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionLocationType:
+def _deserialize_aws_json_1_1(data: dict) -> SessionLocationType:
     out: SessionLocationType = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]

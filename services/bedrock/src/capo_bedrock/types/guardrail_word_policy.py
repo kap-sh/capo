@@ -19,38 +19,38 @@ class GuardrailWordPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailWordPolicy:
+def _deserialize_json(data: dict) -> GuardrailWordPolicy:
     out: GuardrailWordPolicy = {}  # type: ignore[typeddict-item]
     if data.get("words") is not None:
         import capo_bedrock.types.guardrail_words
 
-        out["words"] = capo_bedrock.types.guardrail_words.deserialize_json(
+        out["words"] = capo_bedrock.types.guardrail_words._deserialize_json(
             data["words"]
         )
     if data.get("managedWordLists") is not None:
         import capo_bedrock.types.guardrail_managed_word_lists
 
         out["managed_word_lists"] = (
-            capo_bedrock.types.guardrail_managed_word_lists.deserialize_json(
+            capo_bedrock.types.guardrail_managed_word_lists._deserialize_json(
                 data["managedWordLists"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailWordPolicy) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailWordPolicy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "words" in value:
         import capo_bedrock.types.guardrail_words
 
-        out["words"] = capo_bedrock.types.guardrail_words.redact_sensitive(
+        out["words"] = capo_bedrock.types.guardrail_words._redact_sensitive(
             value["words"]
         )
     if "managed_word_lists" in value:
         import capo_bedrock.types.guardrail_managed_word_lists
 
         out["managed_word_lists"] = (
-            capo_bedrock.types.guardrail_managed_word_lists.redact_sensitive(
+            capo_bedrock.types.guardrail_managed_word_lists._redact_sensitive(
                 value["managed_word_lists"]
             )
         )

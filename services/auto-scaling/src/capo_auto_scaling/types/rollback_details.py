@@ -38,7 +38,7 @@ class RollbackDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RollbackDetails:
+def _deserialize_query(el: Element) -> RollbackDetails:
     out: RollbackDetails = {}  # type: ignore[typeddict-item]
     child_rollback_reason = el.find("RollbackReason")
     if child_rollback_reason is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> RollbackDetails:
         import capo_auto_scaling.types.timestamp_type
 
         out["rollback_start_time"] = (
-            capo_auto_scaling.types.timestamp_type.deserialize_query(
+            capo_auto_scaling.types.timestamp_type._deserialize_query(
                 child_rollback_start_time
             )
         )
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> RollbackDetails:
         import capo_auto_scaling.types.instance_refresh_progress_details
 
         out["progress_details_on_rollback"] = (
-            capo_auto_scaling.types.instance_refresh_progress_details.deserialize_query(
+            capo_auto_scaling.types.instance_refresh_progress_details._deserialize_query(
                 child_progress_details_on_rollback
             )
         )

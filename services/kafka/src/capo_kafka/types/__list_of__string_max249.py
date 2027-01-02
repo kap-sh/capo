@@ -11,9 +11,9 @@ __listOf__stringMax249: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringMax249) -> list:
+def _serialize_json(value: __listOf__stringMax249) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> __listOf__stringMax249:
+def _deserialize_json(data: list) -> __listOf__stringMax249:
     return [item for item in data if item is not None]

@@ -22,21 +22,23 @@ class CloudTrailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudTrailDetails) -> dict:
+def _serialize_json(value: CloudTrailDetails) -> dict:
     out: dict = {}
     import capo_accessanalyzer.types.trail_list
 
-    out["trails"] = capo_accessanalyzer.types.trail_list.serialize_json(value["trails"])
+    out["trails"] = capo_accessanalyzer.types.trail_list._serialize_json(
+        value["trails"]
+    )
     out["accessRole"] = value["access_role"]
     import capo_accessanalyzer.types.timestamp
 
-    out["startTime"] = capo_accessanalyzer.types.timestamp.serialize_json(
+    out["startTime"] = capo_accessanalyzer.types.timestamp._serialize_json(
         value["start_time"]
     )
     if "end_time" in value:
         import capo_accessanalyzer.types.timestamp
 
-        out["endTime"] = capo_accessanalyzer.types.timestamp.serialize_json(
+        out["endTime"] = capo_accessanalyzer.types.timestamp._serialize_json(
             value["end_time"]
         )
     return out

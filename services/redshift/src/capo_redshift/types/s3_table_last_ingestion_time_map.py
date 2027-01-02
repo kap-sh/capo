@@ -13,7 +13,7 @@ S3TableLastIngestionTimeMap: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> S3TableLastIngestionTimeMap:
+def _deserialize_query(el: Element) -> S3TableLastIngestionTimeMap:
     out: S3TableLastIngestionTimeMap = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -26,7 +26,7 @@ def deserialize_query(el: Element) -> S3TableLastIngestionTimeMap:
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> S3TableLastIngestionTimeMap:
+def _deserialize_query_flat(parent: Element, tag: str) -> S3TableLastIngestionTimeMap:
     out: S3TableLastIngestionTimeMap = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

@@ -11,7 +11,7 @@ class OciEncryptionKeyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OciEncryptionKeyConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> OciEncryptionKeyConfiguration:
     out: OciEncryptionKeyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

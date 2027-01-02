@@ -11,18 +11,18 @@ PropertyGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PropertyGroups) -> list:
+def _serialize_aws_json_1_1(value: PropertyGroups) -> list:
     import capo_kinesis_analytics_v2.types.property_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics_v2.types.property_group.serialize_aws_json_1_1(item)
+            capo_kinesis_analytics_v2.types.property_group._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PropertyGroups:
+def _deserialize_aws_json_1_1(data: list) -> PropertyGroups:
     import capo_kinesis_analytics_v2.types.property_group
 
     out: PropertyGroups = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> PropertyGroups:
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.property_group.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.property_group._deserialize_aws_json_1_1(
                 item
             )
         )

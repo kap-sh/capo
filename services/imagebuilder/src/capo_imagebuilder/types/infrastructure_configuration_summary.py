@@ -46,7 +46,7 @@ class InfrastructureConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InfrastructureConfigurationSummary:
+def _deserialize_json(data: dict) -> InfrastructureConfigurationSummary:
     out: InfrastructureConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -62,19 +62,19 @@ def deserialize_json(data: dict) -> InfrastructureConfigurationSummary:
         import capo_imagebuilder.types.resource_tag_map
 
         out["resource_tags"] = (
-            capo_imagebuilder.types.resource_tag_map.deserialize_json(
+            capo_imagebuilder.types.resource_tag_map._deserialize_json(
                 data["resourceTags"]
             )
         )
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("instanceTypes") is not None:
         import capo_imagebuilder.types.instance_type_list
 
         out["instance_types"] = (
-            capo_imagebuilder.types.instance_type_list.deserialize_json(
+            capo_imagebuilder.types.instance_type_list._deserialize_json(
                 data["instanceTypes"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> InfrastructureConfigurationSummary:
     if data.get("placement") is not None:
         import capo_imagebuilder.types.placement
 
-        out["placement"] = capo_imagebuilder.types.placement.deserialize_json(
+        out["placement"] = capo_imagebuilder.types.placement._deserialize_json(
             data["placement"]
         )
     return out

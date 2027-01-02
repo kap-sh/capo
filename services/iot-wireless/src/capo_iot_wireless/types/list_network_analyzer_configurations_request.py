@@ -16,6 +16,6 @@ class ListNetworkAnalyzerConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkAnalyzerConfigurationsRequest) -> dict:
+def _serialize_json(value: ListNetworkAnalyzerConfigurationsRequest) -> dict:
     out: dict = {}
     return out

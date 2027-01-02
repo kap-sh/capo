@@ -20,12 +20,12 @@ class DescribeInboundConnectionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInboundConnectionsRequest) -> dict:
+def _serialize_json(value: DescribeInboundConnectionsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_opensearch.types.filter_list
 
-        out["Filters"] = capo_opensearch.types.filter_list.serialize_json(
+        out["Filters"] = capo_opensearch.types.filter_list._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

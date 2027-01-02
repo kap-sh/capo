@@ -28,7 +28,7 @@ class FpgaImageAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FpgaImageAttribute:
+def _deserialize_ec2_query(el: Element) -> FpgaImageAttribute:
     out: FpgaImageAttribute = {}  # type: ignore[typeddict-item]
     child_fpga_image_id = el.find("fpgaImageId")
     if child_fpga_image_id is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> FpgaImageAttribute:
         import capo_ec2.types.load_permission_list
 
         out["load_permissions"] = (
-            capo_ec2.types.load_permission_list.deserialize_ec2_query(
+            capo_ec2.types.load_permission_list._deserialize_ec2_query(
                 child_load_permissions
             )
         )
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> FpgaImageAttribute:
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     return out

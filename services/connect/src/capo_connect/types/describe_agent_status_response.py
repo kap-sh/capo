@@ -14,12 +14,12 @@ class DescribeAgentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAgentStatusResponse:
+def _deserialize_json(data: dict) -> DescribeAgentStatusResponse:
     out: DescribeAgentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentStatus") is not None:
         import capo_connect.types.agent_status
 
-        out["agent_status"] = capo_connect.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_connect.types.agent_status._deserialize_json(
             data["AgentStatus"]
         )
     return out

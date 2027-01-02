@@ -17,7 +17,7 @@ class CreatePolicyStoreAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePolicyStoreAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: CreatePolicyStoreAliasInput) -> dict:
     out: dict = {}
     out["aliasName"] = value["alias_name"]
     out["policyStoreId"] = value["policy_store_id"]

@@ -11,7 +11,7 @@ __listOfControlPanel: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfControlPanel:
+def _deserialize_json(data: list) -> __listOfControlPanel:
     import capo_route53_recovery_control_config.types.control_panel
 
     out: __listOfControlPanel = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfControlPanel:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_control_config.types.control_panel.deserialize_json(
+            capo_route53_recovery_control_config.types.control_panel._deserialize_json(
                 item
             )
         )

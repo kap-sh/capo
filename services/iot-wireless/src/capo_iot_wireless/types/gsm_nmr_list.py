@@ -9,10 +9,10 @@ GsmNmrList: TypeAlias = list["capo_iot_wireless.types.gsm_nmr_obj.GsmNmrObj"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GsmNmrList) -> list:
+def _serialize_json(value: GsmNmrList) -> list:
     import capo_iot_wireless.types.gsm_nmr_obj
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.gsm_nmr_obj.serialize_json(item))
+        out.append(capo_iot_wireless.types.gsm_nmr_obj._serialize_json(item))
     return out

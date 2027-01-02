@@ -54,7 +54,7 @@ class CurationProposalSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CurationProposalSummary:
+def _deserialize_cbor(data: dict) -> CurationProposalSummary:
     out: CurationProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("changeSetId") is not None:
         out["change_set_id"] = data["changeSetId"]
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
     if data.get("generatedBy") is not None:
         import capo_context.types.activity
 
-        out["generated_by"] = capo_context.types.activity.deserialize_cbor(
+        out["generated_by"] = capo_context.types.activity._deserialize_cbor(
             data["generatedBy"]
         )
     if data.get("revisionId") is not None:
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
     if data.get("status") is not None:
         import capo_context.types.curation_proposal_status
 
-        out["status"] = capo_context.types.curation_proposal_status.deserialize_cbor(
+        out["status"] = capo_context.types.curation_proposal_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -88,14 +88,14 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
         import capo_context.types.status_reason_code
 
         out["status_reason_code"] = (
-            capo_context.types.status_reason_code.deserialize_cbor(
+            capo_context.types.status_reason_code._deserialize_cbor(
                 data["statusReasonCode"]
             )
         )
     if data.get("accessControl") is not None:
         import capo_context.types.access_control
 
-        out["access_control"] = capo_context.types.access_control.deserialize_cbor(
+        out["access_control"] = capo_context.types.access_control._deserialize_cbor(
             data["accessControl"]
         )
     if data.get("agentContextId") is not None:
@@ -105,13 +105,13 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
     if data.get("expiresAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["expires_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["expires_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["expiresAt"]
         )
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> CurationProposalSummary:
     if data.get("statusReason") is not None:
         import capo_context.types.status_reason
 
-        out["status_reason"] = capo_context.types.status_reason.deserialize_cbor(
+        out["status_reason"] = capo_context.types.status_reason._deserialize_cbor(
             data["statusReason"]
         )
     if data.get("id") is not None:

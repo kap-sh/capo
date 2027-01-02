@@ -33,7 +33,7 @@ class ListSessionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsInput) -> dict:
+def _serialize_json(value: ListSessionsInput) -> dict:
     out: dict = {}
     if "principal_arn" in value:
         out["principalArn"] = value["principal_arn"]
@@ -44,7 +44,9 @@ def serialize_json(value: ListSessionsInput) -> dict:
     if "status" in value:
         import capo_signin.types.session_status
 
-        out["status"] = capo_signin.types.session_status.serialize_json(value["status"])
+        out["status"] = capo_signin.types.session_status._serialize_json(
+            value["status"]
+        )
     if "client_id" in value:
         out["clientId"] = value["client_id"]
     if "issued_after" in value:

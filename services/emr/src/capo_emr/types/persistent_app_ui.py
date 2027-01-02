@@ -38,7 +38,7 @@ class PersistentAppUI(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
+def _deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
     out: PersistentAppUI = {}  # type: ignore[typeddict-item]
     if data.get("PersistentAppUIId") is not None:
         out["persistent_app_ui_id"] = data["PersistentAppUIId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
         import capo_emr.types.persistent_app_ui_type_list
 
         out["persistent_app_ui_type_list"] = (
-            capo_emr.types.persistent_app_ui_type_list.deserialize_aws_json_1_1(
+            capo_emr.types.persistent_app_ui_type_list._deserialize_aws_json_1_1(
                 data["PersistentAppUITypeList"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
     if data.get("CreationTime") is not None:
         import capo_emr.types.date
 
-        out["creation_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_emr.types.date
 
-        out["last_modified_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["last_modified_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["LastModifiedTime"]
         )
     if data.get("LastStateChangeReason") is not None:
@@ -71,5 +71,5 @@ def deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
     if data.get("Tags") is not None:
         import capo_emr.types.tag_list
 
-        out["tags"] = capo_emr.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_emr.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     return out

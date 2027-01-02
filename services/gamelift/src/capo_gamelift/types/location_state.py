@@ -24,21 +24,21 @@ class LocationState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LocationState:
+def _deserialize_aws_json_1_1(data: dict) -> LocationState:
     out: LocationState = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
     if data.get("Status") is not None:
         import capo_gamelift.types.fleet_status
 
-        out["status"] = capo_gamelift.types.fleet_status.deserialize_aws_json_1_1(
+        out["status"] = capo_gamelift.types.fleet_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("PlayerGatewayStatus") is not None:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_status._deserialize_aws_json_1_1(
                 data["PlayerGatewayStatus"]
             )
         )
@@ -46,21 +46,21 @@ def deserialize_aws_json_1_1(data: dict) -> LocationState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LocationState:
+def _deserialize_cbor(data: dict) -> LocationState:
     out: LocationState = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
     if data.get("Status") is not None:
         import capo_gamelift.types.fleet_status
 
-        out["status"] = capo_gamelift.types.fleet_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.fleet_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("PlayerGatewayStatus") is not None:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_cbor(
+            capo_gamelift.types.player_gateway_status._deserialize_cbor(
                 data["PlayerGatewayStatus"]
             )
         )

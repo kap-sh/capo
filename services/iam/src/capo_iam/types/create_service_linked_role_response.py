@@ -16,11 +16,11 @@ class CreateServiceLinkedRoleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateServiceLinkedRoleResponse:
+def _deserialize_query(el: Element) -> CreateServiceLinkedRoleResponse:
     out: CreateServiceLinkedRoleResponse = {}  # type: ignore[typeddict-item]
     child_role = el.find("Role")
     if child_role is not None:
         import capo_iam.types.role
 
-        out["role"] = capo_iam.types.role.deserialize_query(child_role)
+        out["role"] = capo_iam.types.role._deserialize_query(child_role)
     return out

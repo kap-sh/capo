@@ -16,26 +16,26 @@ class ValidateAddressActionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateAddressActionOptions) -> dict:
+def _serialize_json(value: ValidateAddressActionOptions) -> dict:
     out: dict = {}
     if "additional_features" in value:
         import capo_location.types.validate_address_additional_feature_list
 
         out["AdditionalFeatures"] = (
-            capo_location.types.validate_address_additional_feature_list.serialize_json(
+            capo_location.types.validate_address_additional_feature_list._serialize_json(
                 value["additional_features"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ValidateAddressActionOptions:
+def _deserialize_json(data: dict) -> ValidateAddressActionOptions:
     out: ValidateAddressActionOptions = {}  # type: ignore[typeddict-item]
     if data.get("AdditionalFeatures") is not None:
         import capo_location.types.validate_address_additional_feature_list
 
         out["additional_features"] = (
-            capo_location.types.validate_address_additional_feature_list.deserialize_json(
+            capo_location.types.validate_address_additional_feature_list._deserialize_json(
                 data["AdditionalFeatures"]
             )
         )

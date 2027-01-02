@@ -29,7 +29,7 @@ class ConditionalForwarder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
+def _deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
     out: ConditionalForwarder = {}  # type: ignore[typeddict-item]
     if data.get("RemoteDomainName") is not None:
         out["remote_domain_name"] = data["RemoteDomainName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.dns_ip_addrs
 
         out["dns_ip_addrs"] = (
-            capo_directory_service.types.dns_ip_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.dns_ip_addrs._deserialize_aws_json_1_1(
                 data["DnsIpAddrs"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["dns_ipv6_addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._deserialize_aws_json_1_1(
                 data["DnsIpv6Addrs"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.replication_scope
 
         out["replication_scope"] = (
-            capo_directory_service.types.replication_scope.deserialize_aws_json_1_1(
+            capo_directory_service.types.replication_scope._deserialize_aws_json_1_1(
                 data["ReplicationScope"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionalForwarder:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConditionalForwarder:
+def _deserialize_cbor(data: dict) -> ConditionalForwarder:
     out: ConditionalForwarder = {}  # type: ignore[typeddict-item]
     if data.get("RemoteDomainName") is not None:
         out["remote_domain_name"] = data["RemoteDomainName"]
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.dns_ip_addrs
 
         out["dns_ip_addrs"] = (
-            capo_directory_service.types.dns_ip_addrs.deserialize_cbor(
+            capo_directory_service.types.dns_ip_addrs._deserialize_cbor(
                 data["DnsIpAddrs"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["dns_ipv6_addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.deserialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._deserialize_cbor(
                 data["DnsIpv6Addrs"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> ConditionalForwarder:
         import capo_directory_service.types.replication_scope
 
         out["replication_scope"] = (
-            capo_directory_service.types.replication_scope.deserialize_cbor(
+            capo_directory_service.types.replication_scope._deserialize_cbor(
                 data["ReplicationScope"]
             )
         )

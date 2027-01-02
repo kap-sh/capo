@@ -16,13 +16,13 @@ class DeleteInterconnectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteInterconnectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteInterconnectResponse:
     out: DeleteInterconnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("interconnectState") is not None:
         import capo_direct_connect.types.interconnect_state
 
         out["interconnect_state"] = (
-            capo_direct_connect.types.interconnect_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.interconnect_state._deserialize_aws_json_1_1(
                 data["interconnectState"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteInterconnectResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteInterconnectResponse:
+def _deserialize_cbor(data: dict) -> DeleteInterconnectResponse:
     out: DeleteInterconnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("interconnectState") is not None:
         import capo_direct_connect.types.interconnect_state
 
         out["interconnect_state"] = (
-            capo_direct_connect.types.interconnect_state.deserialize_cbor(
+            capo_direct_connect.types.interconnect_state._deserialize_cbor(
                 data["interconnectState"]
             )
         )

@@ -11,18 +11,18 @@ DocumentReviewCommentList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReviewCommentList) -> list:
+def _serialize_aws_json_1_1(value: DocumentReviewCommentList) -> list:
     import capo_ssm.types.document_review_comment_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.document_review_comment_source.serialize_aws_json_1_1(item)
+            capo_ssm.types.document_review_comment_source._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DocumentReviewCommentList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentReviewCommentList:
     import capo_ssm.types.document_review_comment_source
 
     out: DocumentReviewCommentList = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> DocumentReviewCommentList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.document_review_comment_source.deserialize_aws_json_1_1(item)
+            capo_ssm.types.document_review_comment_source._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

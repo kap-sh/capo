@@ -14,7 +14,7 @@ class StateInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StateInfo:
+def _deserialize_json(data: dict) -> StateInfo:
     out: StateInfo = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

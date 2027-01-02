@@ -11,9 +11,9 @@ ContainerServicePublicDomainsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServicePublicDomainsList) -> list:
+def _serialize_aws_json_1_1(value: ContainerServicePublicDomainsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ContainerServicePublicDomainsList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerServicePublicDomainsList:
     return [item for item in data if item is not None]

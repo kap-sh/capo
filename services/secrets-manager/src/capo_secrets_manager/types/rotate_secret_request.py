@@ -44,7 +44,7 @@ class RotateSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotateSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: RotateSecretRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     if "client_request_token" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: RotateSecretRequest) -> dict:
         import capo_secrets_manager.types.rotation_rules_type
 
         out["RotationRules"] = (
-            capo_secrets_manager.types.rotation_rules_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.rotation_rules_type._serialize_aws_json_1_1(
                 value["rotation_rules"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: RotateSecretRequest) -> dict:
         import capo_secrets_manager.types.external_secret_rotation_metadata_type
 
         out["ExternalSecretRotationMetadata"] = (
-            capo_secrets_manager.types.external_secret_rotation_metadata_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.external_secret_rotation_metadata_type._serialize_aws_json_1_1(
                 value["external_secret_rotation_metadata"]
             )
         )

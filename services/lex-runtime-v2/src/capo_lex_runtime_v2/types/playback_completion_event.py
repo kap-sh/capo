@@ -20,7 +20,7 @@ class PlaybackCompletionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaybackCompletionEvent) -> dict:
+def _serialize_json(value: PlaybackCompletionEvent) -> dict:
     out: dict = {}
     if "event_id" in value:
         out["eventId"] = value["event_id"]
@@ -28,12 +28,12 @@ def serialize_json(value: PlaybackCompletionEvent) -> dict:
     return out
 
 
-def serialize_event_json(value: PlaybackCompletionEvent) -> bytes:
+def _serialize_event_json(value: PlaybackCompletionEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "PlaybackCompletionEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

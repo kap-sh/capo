@@ -17,7 +17,7 @@ class UpdateHostKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateHostKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateHostKeyResponse:
     out: UpdateHostKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:
         out["server_id"] = data["ServerId"]

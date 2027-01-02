@@ -37,7 +37,7 @@ class DataCaptureConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCaptureConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataCaptureConfig) -> dict:
     out: dict = {}
     if "enable_capture" in value:
         out["EnableCapture"] = value["enable_capture"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: DataCaptureConfig) -> dict:
         import capo_sagemaker.types.capture_option_list
 
         out["CaptureOptions"] = (
-            capo_sagemaker.types.capture_option_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.capture_option_list._serialize_aws_json_1_1(
                 value["capture_options"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: DataCaptureConfig) -> dict:
         import capo_sagemaker.types.capture_content_type_header
 
         out["CaptureContentTypeHeader"] = (
-            capo_sagemaker.types.capture_content_type_header.serialize_aws_json_1_1(
+            capo_sagemaker.types.capture_content_type_header._serialize_aws_json_1_1(
                 value["capture_content_type_header"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataCaptureConfig:
     out: DataCaptureConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableCapture") is not None:
         out["enable_capture"] = data["EnableCapture"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfig:
         import capo_sagemaker.types.capture_option_list
 
         out["capture_options"] = (
-            capo_sagemaker.types.capture_option_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capture_option_list._deserialize_aws_json_1_1(
                 data["CaptureOptions"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataCaptureConfig:
         import capo_sagemaker.types.capture_content_type_header
 
         out["capture_content_type_header"] = (
-            capo_sagemaker.types.capture_content_type_header.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capture_content_type_header._deserialize_aws_json_1_1(
                 data["CaptureContentTypeHeader"]
             )
         )

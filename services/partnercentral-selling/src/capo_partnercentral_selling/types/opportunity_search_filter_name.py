@@ -32,5 +32,5 @@ OpportunitySearchFilterName: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchFilterName) -> str:
+def _serialize_aws_json_1_0(value: OpportunitySearchFilterName) -> str:
     return value

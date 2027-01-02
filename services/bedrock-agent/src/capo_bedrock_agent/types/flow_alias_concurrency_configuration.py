@@ -16,11 +16,11 @@ class FlowAliasConcurrencyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowAliasConcurrencyConfiguration) -> dict:
+def _serialize_json(value: FlowAliasConcurrencyConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.concurrency_type
 
-    out["type"] = capo_bedrock_agent.types.concurrency_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.concurrency_type._serialize_json(
         value["type"]
     )
     if "max_concurrency" in value:
@@ -28,12 +28,12 @@ def serialize_json(value: FlowAliasConcurrencyConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlowAliasConcurrencyConfiguration:
+def _deserialize_json(data: dict) -> FlowAliasConcurrencyConfiguration:
     out: FlowAliasConcurrencyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.concurrency_type
 
-        out["type"] = capo_bedrock_agent.types.concurrency_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.concurrency_type._deserialize_json(
             data["type"]
         )
     else:

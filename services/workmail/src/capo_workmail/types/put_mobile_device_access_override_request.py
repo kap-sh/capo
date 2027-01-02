@@ -28,7 +28,7 @@ class PutMobileDeviceAccessOverrideRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutMobileDeviceAccessOverrideRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutMobileDeviceAccessOverrideRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: PutMobileDeviceAccessOverrideRequest) -> dict:
     import capo_workmail.types.mobile_device_access_rule_effect
 
     out["Effect"] = (
-        capo_workmail.types.mobile_device_access_rule_effect.serialize_aws_json_1_1(
+        capo_workmail.types.mobile_device_access_rule_effect._serialize_aws_json_1_1(
             value["effect"]
         )
     )

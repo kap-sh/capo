@@ -26,13 +26,13 @@ class ServiceIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceIntegrationConfig:
+def _deserialize_json(data: dict) -> ServiceIntegrationConfig:
     out: ServiceIntegrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("OpsCenter") is not None:
         import capo_devops_guru.types.ops_center_integration
 
         out["ops_center"] = (
-            capo_devops_guru.types.ops_center_integration.deserialize_json(
+            capo_devops_guru.types.ops_center_integration._deserialize_json(
                 data["OpsCenter"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ServiceIntegrationConfig:
         import capo_devops_guru.types.logs_anomaly_detection_integration
 
         out["logs_anomaly_detection"] = (
-            capo_devops_guru.types.logs_anomaly_detection_integration.deserialize_json(
+            capo_devops_guru.types.logs_anomaly_detection_integration._deserialize_json(
                 data["LogsAnomalyDetection"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ServiceIntegrationConfig:
         import capo_devops_guru.types.kms_server_side_encryption_integration
 
         out["kms_server_side_encryption"] = (
-            capo_devops_guru.types.kms_server_side_encryption_integration.deserialize_json(
+            capo_devops_guru.types.kms_server_side_encryption_integration._deserialize_json(
                 data["KMSServerSideEncryption"]
             )
         )

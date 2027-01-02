@@ -22,7 +22,7 @@ class DisassociateTimeSeriesFromAssetPropertyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateTimeSeriesFromAssetPropertyRequest) -> dict:
+def _serialize_json(value: DisassociateTimeSeriesFromAssetPropertyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

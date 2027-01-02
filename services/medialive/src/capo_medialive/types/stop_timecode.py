@@ -19,13 +19,13 @@ class StopTimecode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopTimecode) -> dict:
+def _serialize_json(value: StopTimecode) -> dict:
     out: dict = {}
     if "last_frame_clipping_behavior" in value:
         import capo_medialive.types.last_frame_clipping_behavior
 
         out["lastFrameClippingBehavior"] = (
-            capo_medialive.types.last_frame_clipping_behavior.serialize_json(
+            capo_medialive.types.last_frame_clipping_behavior._serialize_json(
                 value["last_frame_clipping_behavior"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: StopTimecode) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StopTimecode:
+def _deserialize_json(data: dict) -> StopTimecode:
     out: StopTimecode = {}  # type: ignore[typeddict-item]
     if data.get("lastFrameClippingBehavior") is not None:
         import capo_medialive.types.last_frame_clipping_behavior
 
         out["last_frame_clipping_behavior"] = (
-            capo_medialive.types.last_frame_clipping_behavior.deserialize_json(
+            capo_medialive.types.last_frame_clipping_behavior._deserialize_json(
                 data["lastFrameClippingBehavior"]
             )
         )

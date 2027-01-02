@@ -19,13 +19,13 @@ class PolicyTypeScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyTypeScope) -> dict:
+def _serialize_aws_json_1_1(value: PolicyTypeScope) -> dict:
     out: dict = {}
     if "policy_types" in value:
         import capo_fms.types.security_service_type_list
 
         out["PolicyTypes"] = (
-            capo_fms.types.security_service_type_list.serialize_aws_json_1_1(
+            capo_fms.types.security_service_type_list._serialize_aws_json_1_1(
                 value["policy_types"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: PolicyTypeScope) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PolicyTypeScope:
+def _deserialize_aws_json_1_1(data: dict) -> PolicyTypeScope:
     out: PolicyTypeScope = {}  # type: ignore[typeddict-item]
     if data.get("PolicyTypes") is not None:
         import capo_fms.types.security_service_type_list
 
         out["policy_types"] = (
-            capo_fms.types.security_service_type_list.deserialize_aws_json_1_1(
+            capo_fms.types.security_service_type_list._deserialize_aws_json_1_1(
                 data["PolicyTypes"]
             )
         )
@@ -51,25 +51,25 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyTypeScope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyTypeScope) -> dict:
+def _serialize_cbor(value: PolicyTypeScope) -> dict:
     out: dict = {}
     if "policy_types" in value:
         import capo_fms.types.security_service_type_list
 
-        out["PolicyTypes"] = capo_fms.types.security_service_type_list.serialize_cbor(
+        out["PolicyTypes"] = capo_fms.types.security_service_type_list._serialize_cbor(
             value["policy_types"]
         )
     out["AllPolicyTypesEnabled"] = value.get("all_policy_types_enabled", False)
     return out
 
 
-def deserialize_cbor(data: dict) -> PolicyTypeScope:
+def _deserialize_cbor(data: dict) -> PolicyTypeScope:
     out: PolicyTypeScope = {}  # type: ignore[typeddict-item]
     if data.get("PolicyTypes") is not None:
         import capo_fms.types.security_service_type_list
 
         out["policy_types"] = (
-            capo_fms.types.security_service_type_list.deserialize_cbor(
+            capo_fms.types.security_service_type_list._deserialize_cbor(
                 data["PolicyTypes"]
             )
         )

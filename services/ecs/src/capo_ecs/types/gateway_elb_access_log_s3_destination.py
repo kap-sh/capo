@@ -16,7 +16,7 @@ class GatewayElbAccessLogS3Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayElbAccessLogS3Destination) -> dict:
+def _serialize_aws_json_1_1(value: GatewayElbAccessLogS3Destination) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "prefix" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: GatewayElbAccessLogS3Destination) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogS3Destination:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogS3Destination:
     out: GatewayElbAccessLogS3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

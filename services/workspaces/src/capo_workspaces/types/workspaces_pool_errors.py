@@ -11,7 +11,7 @@ WorkspacesPoolErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspacesPoolErrors:
+def _deserialize_aws_json_1_1(data: list) -> WorkspacesPoolErrors:
     import capo_workspaces.types.workspaces_pool_error
 
     out: WorkspacesPoolErrors = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> WorkspacesPoolErrors:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspaces_pool_error.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.workspaces_pool_error._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspacesPoolErrors:
+def _deserialize_cbor(data: list) -> WorkspacesPoolErrors:
     import capo_workspaces.types.workspaces_pool_error
 
     out: WorkspacesPoolErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspaces_pool_error.deserialize_cbor(item))
+        out.append(capo_workspaces.types.workspaces_pool_error._deserialize_cbor(item))
     return out

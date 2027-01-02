@@ -19,37 +19,37 @@ class StorageLensScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensScope) -> dict:
+def _serialize_json(value: StorageLensScope) -> dict:
     out: dict = {}
     if "table_buckets" in value:
         import capo_s3tables.types.table_bucket_arn_list
 
-        out["tableBuckets"] = capo_s3tables.types.table_bucket_arn_list.serialize_json(
+        out["tableBuckets"] = capo_s3tables.types.table_bucket_arn_list._serialize_json(
             value["table_buckets"]
         )
     if "regions" in value:
         import capo_s3tables.types.region_list
 
-        out["regions"] = capo_s3tables.types.region_list.serialize_json(
+        out["regions"] = capo_s3tables.types.region_list._serialize_json(
             value["regions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageLensScope:
+def _deserialize_json(data: dict) -> StorageLensScope:
     out: StorageLensScope = {}  # type: ignore[typeddict-item]
     if data.get("tableBuckets") is not None:
         import capo_s3tables.types.table_bucket_arn_list
 
         out["table_buckets"] = (
-            capo_s3tables.types.table_bucket_arn_list.deserialize_json(
+            capo_s3tables.types.table_bucket_arn_list._deserialize_json(
                 data["tableBuckets"]
             )
         )
     if data.get("regions") is not None:
         import capo_s3tables.types.region_list
 
-        out["regions"] = capo_s3tables.types.region_list.deserialize_json(
+        out["regions"] = capo_s3tables.types.region_list._deserialize_json(
             data["regions"]
         )
     return out

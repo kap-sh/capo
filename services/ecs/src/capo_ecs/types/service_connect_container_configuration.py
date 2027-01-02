@@ -21,7 +21,7 @@ ServiceConnectContainerConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectContainerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectContainerConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceConnectContainerConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ServiceConnectContainerConfiguration) -> dict:
         import capo_ecs.types.service_connect_container_log_level
 
         return {
-            "logLevel": capo_ecs.types.service_connect_container_log_level.serialize_aws_json_1_1(
+            "logLevel": capo_ecs.types.service_connect_container_log_level._serialize_aws_json_1_1(
                 value["logLevel"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: ServiceConnectContainerConfiguration) -> dict:
         )
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectContainerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectContainerConfiguration:
     if data.get("logLevel") is not None:
         import capo_ecs.types.service_connect_container_log_level
 
         return {
-            "logLevel": capo_ecs.types.service_connect_container_log_level.deserialize_aws_json_1_1(
+            "logLevel": capo_ecs.types.service_connect_container_log_level._deserialize_aws_json_1_1(
                 data["logLevel"]
             )
         }

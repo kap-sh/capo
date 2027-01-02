@@ -13,12 +13,12 @@ class UpdateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSessionResponse:
+def _deserialize_json(data: dict) -> UpdateSessionResponse:
     out: UpdateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:
         import capo_qconnect.types.session_data
 
-        out["session"] = capo_qconnect.types.session_data.deserialize_json(
+        out["session"] = capo_qconnect.types.session_data._deserialize_json(
             data["session"]
         )
     return out

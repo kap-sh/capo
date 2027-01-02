@@ -13,9 +13,9 @@ XavcInterlaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcInterlaceMode) -> str:
+def _serialize_json(value: XavcInterlaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcInterlaceMode:
+def _deserialize_json(data: str) -> XavcInterlaceMode:
     return cast(XavcInterlaceMode, data)

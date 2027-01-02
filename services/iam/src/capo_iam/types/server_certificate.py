@@ -30,14 +30,14 @@ class ServerCertificate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerCertificate:
+def _deserialize_query(el: Element) -> ServerCertificate:
     out: ServerCertificate = {}  # type: ignore[typeddict-item]
     child_server_certificate_metadata = el.find("ServerCertificateMetadata")
     if child_server_certificate_metadata is not None:
         import capo_iam.types.server_certificate_metadata
 
         out["server_certificate_metadata"] = (
-            capo_iam.types.server_certificate_metadata.deserialize_query(
+            capo_iam.types.server_certificate_metadata._deserialize_query(
                 child_server_certificate_metadata
             )
         )
@@ -57,5 +57,5 @@ def deserialize_query(el: Element) -> ServerCertificate:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

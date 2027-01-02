@@ -25,7 +25,7 @@ class CreateAuthCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAuthCodeResponse:
+def _deserialize_json(data: dict) -> CreateAuthCodeResponse:
     out: CreateAuthCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthCode") is not None:
         out["auth_code"] = data["AuthCode"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CreateAuthCodeResponse:
     if data.get("EntityType") is not None:
         import capo_connect.types.auth_code_entity_type
 
-        out["entity_type"] = capo_connect.types.auth_code_entity_type.deserialize_json(
+        out["entity_type"] = capo_connect.types.auth_code_entity_type._deserialize_json(
             data["EntityType"]
         )
     if data.get("EntityId") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CreateAuthCodeResponse:
     return out
 
 
-def redact_sensitive(value: CreateAuthCodeResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAuthCodeResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_code" in value:
         out["auth_code"] = "*** Sensitive Data Redacted ***"

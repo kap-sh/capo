@@ -20,7 +20,7 @@ class SloSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SloSource:
+def _deserialize_json(data: dict) -> SloSource:
     out: SloSource = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = float(data["value"])
@@ -29,7 +29,9 @@ def deserialize_json(data: dict) -> SloSource:
     if data.get("source") is not None:
         import capo_resiliencehubv2.types.policy_value_source
 
-        out["source"] = capo_resiliencehubv2.types.policy_value_source.deserialize_json(
-            data["source"]
+        out["source"] = (
+            capo_resiliencehubv2.types.policy_value_source._deserialize_json(
+                data["source"]
+            )
         )
     return out

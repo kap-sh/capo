@@ -11,12 +11,12 @@ AssetModelPropertyDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelPropertyDefinitions) -> list:
+def _serialize_json(value: AssetModelPropertyDefinitions) -> list:
     import capo_iotsitewise.types.asset_model_property_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.asset_model_property_definition.serialize_json(item)
+            capo_iotsitewise.types.asset_model_property_definition._serialize_json(item)
         )
     return out

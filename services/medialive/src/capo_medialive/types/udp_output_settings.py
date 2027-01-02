@@ -30,7 +30,7 @@ class UdpOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UdpOutputSettings) -> dict:
+def _serialize_json(value: UdpOutputSettings) -> dict:
     out: dict = {}
     if "buffer_msec" in value:
         out["bufferMsec"] = value["buffer_msec"]
@@ -38,28 +38,28 @@ def serialize_json(value: UdpOutputSettings) -> dict:
         import capo_medialive.types.udp_container_settings
 
         out["containerSettings"] = (
-            capo_medialive.types.udp_container_settings.serialize_json(
+            capo_medialive.types.udp_container_settings._serialize_json(
                 value["container_settings"]
             )
         )
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "fec_output_settings" in value:
         import capo_medialive.types.fec_output_settings
 
         out["fecOutputSettings"] = (
-            capo_medialive.types.fec_output_settings.serialize_json(
+            capo_medialive.types.fec_output_settings._serialize_json(
                 value["fec_output_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> UdpOutputSettings:
+def _deserialize_json(data: dict) -> UdpOutputSettings:
     out: UdpOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("bufferMsec") is not None:
         out["buffer_msec"] = data["bufferMsec"]
@@ -67,21 +67,21 @@ def deserialize_json(data: dict) -> UdpOutputSettings:
         import capo_medialive.types.udp_container_settings
 
         out["container_settings"] = (
-            capo_medialive.types.udp_container_settings.deserialize_json(
+            capo_medialive.types.udp_container_settings._deserialize_json(
                 data["containerSettings"]
             )
         )
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("fecOutputSettings") is not None:
         import capo_medialive.types.fec_output_settings
 
         out["fec_output_settings"] = (
-            capo_medialive.types.fec_output_settings.deserialize_json(
+            capo_medialive.types.fec_output_settings._deserialize_json(
                 data["fecOutputSettings"]
             )
         )

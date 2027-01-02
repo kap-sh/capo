@@ -15,5 +15,5 @@ ActionEnum: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActionEnum:
+def _deserialize_json(data: str) -> ActionEnum:
     return cast(ActionEnum, data)

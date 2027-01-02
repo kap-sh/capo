@@ -16,13 +16,13 @@ class GetMedicalScribeListeningSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMedicalScribeListeningSessionOutput:
+def _deserialize_json(data: dict) -> GetMedicalScribeListeningSessionOutput:
     out: GetMedicalScribeListeningSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("medicalScribeListeningSessionDetails") is not None:
         import capo_connecthealth.types.medical_scribe_listening_session_details
 
         out["medical_scribe_listening_session_details"] = (
-            capo_connecthealth.types.medical_scribe_listening_session_details.deserialize_json(
+            capo_connecthealth.types.medical_scribe_listening_session_details._deserialize_json(
                 data["medicalScribeListeningSessionDetails"]
             )
         )

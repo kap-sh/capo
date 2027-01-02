@@ -22,14 +22,14 @@ class PutEventSelectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEventSelectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutEventSelectorsRequest) -> dict:
     out: dict = {}
     out["TrailName"] = value["trail_name"]
     if "event_selectors" in value:
         import capo_cloudtrail.types.event_selectors
 
         out["EventSelectors"] = (
-            capo_cloudtrail.types.event_selectors.serialize_aws_json_1_1(
+            capo_cloudtrail.types.event_selectors._serialize_aws_json_1_1(
                 value["event_selectors"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: PutEventSelectorsRequest) -> dict:
         import capo_cloudtrail.types.advanced_event_selectors
 
         out["AdvancedEventSelectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.serialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_event_selectors._serialize_aws_json_1_1(
                 value["advanced_event_selectors"]
             )
         )

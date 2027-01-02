@@ -14,7 +14,7 @@ class CreateCustomModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCustomModelResponse:
+def _deserialize_json(data: dict) -> CreateCustomModelResponse:
     out: CreateCustomModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]

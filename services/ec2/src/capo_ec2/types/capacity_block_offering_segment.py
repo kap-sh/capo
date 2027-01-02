@@ -38,7 +38,7 @@ class CapacityBlockOfferingSegment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlockOfferingSegment:
+def _deserialize_ec2_query(el: Element) -> CapacityBlockOfferingSegment:
     out: CapacityBlockOfferingSegment = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
@@ -56,14 +56,14 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockOfferingSegment:
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_date
         )
     child_capacity_block_duration_hours = el.find("capacityBlockDurationHours")

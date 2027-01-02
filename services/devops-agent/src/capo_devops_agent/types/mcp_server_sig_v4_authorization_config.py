@@ -24,7 +24,7 @@ class MCPServerSigV4AuthorizationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerSigV4AuthorizationConfig) -> dict:
+def _serialize_json(value: MCPServerSigV4AuthorizationConfig) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     out["service"] = value["service"]
@@ -34,18 +34,20 @@ def serialize_json(value: MCPServerSigV4AuthorizationConfig) -> dict:
     if "custom_headers" in value:
         import capo_devops_agent.types.custom_headers
 
-        out["customHeaders"] = capo_devops_agent.types.custom_headers.serialize_json(
+        out["customHeaders"] = capo_devops_agent.types.custom_headers._serialize_json(
             value["custom_headers"]
         )
     return out
 
 
-def redact_sensitive(value: MCPServerSigV4AuthorizationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: MCPServerSigV4AuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_headers" in value:
         import capo_devops_agent.types.custom_headers
 
-        out["custom_headers"] = capo_devops_agent.types.custom_headers.redact_sensitive(
-            value["custom_headers"]
+        out["custom_headers"] = (
+            capo_devops_agent.types.custom_headers._redact_sensitive(
+                value["custom_headers"]
+            )
         )
     return out

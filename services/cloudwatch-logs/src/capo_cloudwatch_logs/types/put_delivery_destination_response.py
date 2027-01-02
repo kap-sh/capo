@@ -16,13 +16,13 @@ class PutDeliveryDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutDeliveryDestinationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutDeliveryDestinationResponse:
     out: PutDeliveryDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("deliveryDestination") is not None:
         import capo_cloudwatch_logs.types.delivery_destination
 
         out["delivery_destination"] = (
-            capo_cloudwatch_logs.types.delivery_destination.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination._deserialize_aws_json_1_1(
                 data["deliveryDestination"]
             )
         )

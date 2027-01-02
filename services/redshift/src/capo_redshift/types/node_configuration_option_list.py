@@ -13,23 +13,23 @@ NodeConfigurationOptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeConfigurationOptionList:
+def _deserialize_query(el: Element) -> NodeConfigurationOptionList:
     import capo_redshift.types.node_configuration_option
 
     out: NodeConfigurationOptionList = []
     for child in el.findall("NodeConfigurationOption"):
         out.append(
-            capo_redshift.types.node_configuration_option.deserialize_query(child)
+            capo_redshift.types.node_configuration_option._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> NodeConfigurationOptionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> NodeConfigurationOptionList:
     import capo_redshift.types.node_configuration_option
 
     out: NodeConfigurationOptionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.node_configuration_option.deserialize_query(child)
+            capo_redshift.types.node_configuration_option._deserialize_query(child)
         )
     return out

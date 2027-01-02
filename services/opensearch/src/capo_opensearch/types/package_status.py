@@ -15,5 +15,5 @@ PackageStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PackageStatus:
+def _deserialize_json(data: str) -> PackageStatus:
     return cast(PackageStatus, data)

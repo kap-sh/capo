@@ -14,7 +14,7 @@ class CreateChannelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChannelOutput:
+def _deserialize_json(data: dict) -> CreateChannelOutput:
     out: CreateChannelOutput = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:
         out["channel_id"] = data["channelId"]

@@ -14,6 +14,6 @@ class DeleteVoiceConnectorStreamingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVoiceConnectorStreamingConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteVoiceConnectorStreamingConfigurationRequest) -> dict:
     out: dict = {}
     return out

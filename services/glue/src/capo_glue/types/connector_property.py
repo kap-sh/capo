@@ -35,7 +35,7 @@ class ConnectorProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorProperty) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorProperty) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "key_override" in value:
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: ConnectorProperty) -> dict:
     if "allowed_values" in value:
         import capo_glue.types.list_of_string
 
-        out["AllowedValues"] = capo_glue.types.list_of_string.serialize_aws_json_1_1(
+        out["AllowedValues"] = capo_glue.types.list_of_string._serialize_aws_json_1_1(
             value["allowed_values"]
         )
     if "property_location" in value:
         import capo_glue.types.property_location
 
         out["PropertyLocation"] = (
-            capo_glue.types.property_location.serialize_aws_json_1_1(
+            capo_glue.types.property_location._serialize_aws_json_1_1(
                 value["property_location"]
             )
         )
     import capo_glue.types.property_type
 
-    out["PropertyType"] = capo_glue.types.property_type.serialize_aws_json_1_1(
+    out["PropertyType"] = capo_glue.types.property_type._serialize_aws_json_1_1(
         value["property_type"]
     )
     if "format" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ConnectorProperty) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectorProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectorProperty:
     out: ConnectorProperty = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -84,21 +84,23 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectorProperty:
     if data.get("AllowedValues") is not None:
         import capo_glue.types.list_of_string
 
-        out["allowed_values"] = capo_glue.types.list_of_string.deserialize_aws_json_1_1(
-            data["AllowedValues"]
+        out["allowed_values"] = (
+            capo_glue.types.list_of_string._deserialize_aws_json_1_1(
+                data["AllowedValues"]
+            )
         )
     if data.get("PropertyLocation") is not None:
         import capo_glue.types.property_location
 
         out["property_location"] = (
-            capo_glue.types.property_location.deserialize_aws_json_1_1(
+            capo_glue.types.property_location._deserialize_aws_json_1_1(
                 data["PropertyLocation"]
             )
         )
     if data.get("PropertyType") is not None:
         import capo_glue.types.property_type
 
-        out["property_type"] = capo_glue.types.property_type.deserialize_aws_json_1_1(
+        out["property_type"] = capo_glue.types.property_type._deserialize_aws_json_1_1(
             data["PropertyType"]
         )
     else:

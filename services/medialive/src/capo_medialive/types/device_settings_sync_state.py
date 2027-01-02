@@ -10,5 +10,5 @@ DeviceSettingsSyncState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeviceSettingsSyncState:
+def _deserialize_json(data: str) -> DeviceSettingsSyncState:
     return cast(DeviceSettingsSyncState, data)

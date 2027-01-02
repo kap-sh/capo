@@ -28,7 +28,7 @@ class ListPrefetchSchedulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrefetchSchedulesRequest) -> dict:
+def _serialize_json(value: ListPrefetchSchedulesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -38,7 +38,7 @@ def serialize_json(value: ListPrefetchSchedulesRequest) -> dict:
         import capo_mediatailor.types.list_prefetch_schedule_type
 
         out["ScheduleType"] = (
-            capo_mediatailor.types.list_prefetch_schedule_type.serialize_json(
+            capo_mediatailor.types.list_prefetch_schedule_type._serialize_json(
                 value["schedule_type"]
             )
         )

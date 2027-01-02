@@ -17,7 +17,7 @@ class Principal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principal) -> dict:
+def _serialize_json(value: Principal) -> dict:
     out: dict = {}
     if "service" in value:
         out["service"] = value["service"]

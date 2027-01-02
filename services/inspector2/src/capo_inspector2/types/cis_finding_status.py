@@ -10,9 +10,9 @@ CisFindingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisFindingStatus) -> str:
+def _serialize_json(value: CisFindingStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CisFindingStatus:
+def _deserialize_json(data: str) -> CisFindingStatus:
     return cast(CisFindingStatus, data)

@@ -21,7 +21,7 @@ class DefaultClusterParameters(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DefaultClusterParameters:
+def _deserialize_query(el: Element) -> DefaultClusterParameters:
     out: DefaultClusterParameters = {}  # type: ignore[typeddict-item]
     child_parameter_group_family = el.find("ParameterGroupFamily")
     if child_parameter_group_family is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> DefaultClusterParameters:
     if child_parameters is not None:
         import capo_redshift.types.parameters_list
 
-        out["parameters"] = capo_redshift.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_redshift.types.parameters_list._deserialize_query(
             child_parameters
         )
     return out

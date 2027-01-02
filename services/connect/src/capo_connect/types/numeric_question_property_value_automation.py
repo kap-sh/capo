@@ -14,25 +14,25 @@ class NumericQuestionPropertyValueAutomation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericQuestionPropertyValueAutomation) -> dict:
+def _serialize_json(value: NumericQuestionPropertyValueAutomation) -> dict:
     out: dict = {}
     import capo_connect.types.numeric_question_property_automation_label
 
     out["Label"] = (
-        capo_connect.types.numeric_question_property_automation_label.serialize_json(
+        capo_connect.types.numeric_question_property_automation_label._serialize_json(
             value["label"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> NumericQuestionPropertyValueAutomation:
+def _deserialize_json(data: dict) -> NumericQuestionPropertyValueAutomation:
     out: NumericQuestionPropertyValueAutomation = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         import capo_connect.types.numeric_question_property_automation_label
 
         out["label"] = (
-            capo_connect.types.numeric_question_property_automation_label.deserialize_json(
+            capo_connect.types.numeric_question_property_automation_label._deserialize_json(
                 data["Label"]
             )
         )

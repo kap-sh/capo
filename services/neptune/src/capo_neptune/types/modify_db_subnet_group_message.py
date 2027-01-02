@@ -21,7 +21,7 @@ class ModifyDBSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBSubnetGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,6 +39,6 @@ def serialize_query(
     if "subnet_ids" in value:
         import capo_neptune.types.subnet_identifier_list
 
-        capo_neptune.types.subnet_identifier_list.serialize_query(
+        capo_neptune.types.subnet_identifier_list._serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )

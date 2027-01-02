@@ -27,14 +27,14 @@ class AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails,
 ) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Command"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Command"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["command"]
         )
     if "interval" in value:
@@ -48,14 +48,14 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["command"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["command"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Command"]
         )
     if data.get("Interval") is not None:

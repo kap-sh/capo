@@ -11,16 +11,18 @@ ListOfBackendAPIAuthType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfBackendAPIAuthType) -> list:
+def _serialize_json(value: ListOfBackendAPIAuthType) -> list:
     import capo_amplifybackend.types.backend_api_auth_type
 
     out: list = []
     for item in value:
-        out.append(capo_amplifybackend.types.backend_api_auth_type.serialize_json(item))
+        out.append(
+            capo_amplifybackend.types.backend_api_auth_type._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ListOfBackendAPIAuthType:
+def _deserialize_json(data: list) -> ListOfBackendAPIAuthType:
     import capo_amplifybackend.types.backend_api_auth_type
 
     out: ListOfBackendAPIAuthType = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ListOfBackendAPIAuthType:
         if item is None:
             continue
         out.append(
-            capo_amplifybackend.types.backend_api_auth_type.deserialize_json(item)
+            capo_amplifybackend.types.backend_api_auth_type._deserialize_json(item)
         )
     return out

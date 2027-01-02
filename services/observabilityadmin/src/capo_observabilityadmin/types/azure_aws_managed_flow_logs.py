@@ -14,13 +14,13 @@ class AzureAwsManagedFlowLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureAwsManagedFlowLogs) -> dict:
+def _serialize_json(value: AzureAwsManagedFlowLogs) -> dict:
     out: dict = {}
     out["RetentionDays"] = value["retention_days"]
     return out
 
 
-def deserialize_json(data: dict) -> AzureAwsManagedFlowLogs:
+def _deserialize_json(data: dict) -> AzureAwsManagedFlowLogs:
     out: AzureAwsManagedFlowLogs = {}  # type: ignore[typeddict-item]
     if data.get("RetentionDays") is not None:
         out["retention_days"] = data["RetentionDays"]

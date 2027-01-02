@@ -9,9 +9,9 @@ CacheHealthMetricsConfig: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CacheHealthMetricsConfig) -> str:
+def _serialize_json(value: CacheHealthMetricsConfig) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CacheHealthMetricsConfig:
+def _deserialize_json(data: str) -> CacheHealthMetricsConfig:
     return cast(CacheHealthMetricsConfig, data)

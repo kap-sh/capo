@@ -11,7 +11,7 @@ DirectoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DirectoryList:
+def _deserialize_aws_json_1_1(data: list) -> DirectoryList:
     import capo_workspaces.types.workspace_directory
 
     out: DirectoryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> DirectoryList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_directory.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.workspace_directory._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DirectoryList:
+def _deserialize_cbor(data: list) -> DirectoryList:
     import capo_workspaces.types.workspace_directory
 
     out: DirectoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspace_directory.deserialize_cbor(item))
+        out.append(capo_workspaces.types.workspace_directory._deserialize_cbor(item))
     return out

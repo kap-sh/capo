@@ -20,12 +20,12 @@ class ResponseBudgetAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseBudgetAction:
+def _deserialize_json(data: dict) -> ResponseBudgetAction:
     out: ResponseBudgetAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_deadline.types.budget_action_type
 
-        out["type"] = capo_deadline.types.budget_action_type.deserialize_json(
+        out["type"] = capo_deadline.types.budget_action_type._deserialize_json(
             data["type"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ResponseBudgetAction:
     return out
 
 
-def redact_sensitive(value: ResponseBudgetAction) -> dict[str, Any]:
+def _redact_sensitive(value: ResponseBudgetAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -6,7 +6,7 @@ CustomProperties: TypeAlias = dict["str", "str"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomProperties:
+def _deserialize_aws_json_1_1(data: dict) -> CustomProperties:
     out: CustomProperties = {}
     for key, value in data.items():
         if value is None:

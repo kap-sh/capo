@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveTags"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.remove_tags_input.serialize_query(
+    capo_elastic_load_balancing.types.remove_tags_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -9,5 +9,5 @@ AnomalyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AnomalyType:
+def _deserialize_json(data: str) -> AnomalyType:
     return cast(AnomalyType, data)

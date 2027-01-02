@@ -11,7 +11,7 @@ UpdateQueueRecordsVisibilityErrorEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UpdateQueueRecordsVisibilityErrorEntryList:
+def _deserialize_aws_json_1_1(data: list) -> UpdateQueueRecordsVisibilityErrorEntryList:
     import capo_kinesis.types.update_queue_records_visibility_error_entry
 
     out: UpdateQueueRecordsVisibilityErrorEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UpdateQueueRecordsVisibilityErrorEnt
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.update_queue_records_visibility_error_entry.deserialize_aws_json_1_1(
+            capo_kinesis.types.update_queue_records_visibility_error_entry._deserialize_aws_json_1_1(
                 item
             )
         )

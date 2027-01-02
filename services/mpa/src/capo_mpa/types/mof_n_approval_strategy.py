@@ -9,13 +9,13 @@ class MofNApprovalStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MofNApprovalStrategy) -> dict:
+def _serialize_json(value: MofNApprovalStrategy) -> dict:
     out: dict = {}
     out["MinApprovalsRequired"] = value["min_approvals_required"]
     return out
 
 
-def deserialize_json(data: dict) -> MofNApprovalStrategy:
+def _deserialize_json(data: dict) -> MofNApprovalStrategy:
     out: MofNApprovalStrategy = {}  # type: ignore[typeddict-item]
     if data.get("MinApprovalsRequired") is not None:
         out["min_approvals_required"] = data["MinApprovalsRequired"]

@@ -22,13 +22,13 @@ class SharingSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharingSettings) -> dict:
+def _serialize_aws_json_1_1(value: SharingSettings) -> dict:
     out: dict = {}
     if "notebook_output_option" in value:
         import capo_sagemaker.types.notebook_output_option
 
         out["NotebookOutputOption"] = (
-            capo_sagemaker.types.notebook_output_option.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_output_option._serialize_aws_json_1_1(
                 value["notebook_output_option"]
             )
         )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: SharingSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SharingSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SharingSettings:
     out: SharingSettings = {}  # type: ignore[typeddict-item]
     if data.get("NotebookOutputOption") is not None:
         import capo_sagemaker.types.notebook_output_option
 
         out["notebook_output_option"] = (
-            capo_sagemaker.types.notebook_output_option.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_output_option._deserialize_aws_json_1_1(
                 data["NotebookOutputOption"]
             )
         )

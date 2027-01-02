@@ -16,13 +16,13 @@ class GetAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAccountSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetAccountSettingsResponse:
     out: GetAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountSettingsDetail") is not None:
         import capo_opensearchserverless.types.account_settings_detail
 
         out["account_settings_detail"] = (
-            capo_opensearchserverless.types.account_settings_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.account_settings_detail._deserialize_aws_json_1_0(
                 data["accountSettingsDetail"]
             )
         )

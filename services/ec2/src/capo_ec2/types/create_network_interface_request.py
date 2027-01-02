@@ -74,14 +74,14 @@ class CreateNetworkInterfaceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNetworkInterfaceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "ipv4_prefixes" in value:
         import capo_ec2.types.ipv4_prefix_list
 
-        capo_ec2.types.ipv4_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv4_prefix_list._serialize_ec2_query(
             value["ipv4_prefixes"], pairs, f"{key_prefix}Ipv4Prefix"
         )
     if "ipv4_prefix_count" in value:
@@ -89,7 +89,7 @@ def serialize_ec2_query(
     if "ipv6_prefixes" in value:
         import capo_ec2.types.ipv6_prefix_list
 
-        capo_ec2.types.ipv6_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv6_prefix_list._serialize_ec2_query(
             value["ipv6_prefixes"], pairs, f"{key_prefix}Ipv6Prefix"
         )
     if "ipv6_prefix_count" in value:
@@ -97,13 +97,13 @@ def serialize_ec2_query(
     if "interface_type" in value:
         import capo_ec2.types.network_interface_creation_type
 
-        capo_ec2.types.network_interface_creation_type.serialize_ec2_query(
+        capo_ec2.types.network_interface_creation_type._serialize_ec2_query(
             value["interface_type"], pairs, f"{key_prefix}InterfaceType"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "client_token" in value:
@@ -118,7 +118,7 @@ def serialize_ec2_query(
     if "connection_tracking_specification" in value:
         import capo_ec2.types.connection_tracking_specification_request
 
-        capo_ec2.types.connection_tracking_specification_request.serialize_ec2_query(
+        capo_ec2.types.connection_tracking_specification_request._serialize_ec2_query(
             value["connection_tracking_specification"],
             pairs,
             f"{key_prefix}ConnectionTrackingSpecification",
@@ -126,7 +126,7 @@ def serialize_ec2_query(
     if "operator" in value:
         import capo_ec2.types.operator_request
 
-        capo_ec2.types.operator_request.serialize_ec2_query(
+        capo_ec2.types.operator_request._serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )
     if "subnet_id" in value:
@@ -140,13 +140,13 @@ def serialize_ec2_query(
     if "groups" in value:
         import capo_ec2.types.security_group_id_string_list
 
-        capo_ec2.types.security_group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_string_list._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "private_ip_addresses" in value:
         import capo_ec2.types.private_ip_address_specification_list
 
-        capo_ec2.types.private_ip_address_specification_list.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_specification_list._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddresses"
         )
     if "secondary_private_ip_address_count" in value:
@@ -159,7 +159,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.instance_ipv6_address_list
 
-        capo_ec2.types.instance_ipv6_address_list.serialize_ec2_query(
+        capo_ec2.types.instance_ipv6_address_list._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Addresses"
         )
     if "ipv6_address_count" in value:

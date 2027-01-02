@@ -14,14 +14,14 @@ class ServerCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerCertificate) -> dict:
+def _serialize_aws_json_1_0(value: ServerCertificate) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServerCertificate:
+def _deserialize_aws_json_1_0(data: dict) -> ServerCertificate:
     out: ServerCertificate = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerCertificate) -> dict:
+def _serialize_cbor(value: ServerCertificate) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ServerCertificate:
+def _deserialize_cbor(data: dict) -> ServerCertificate:
     out: ServerCertificate = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

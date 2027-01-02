@@ -22,26 +22,28 @@ class DescribeDryRunProgressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDryRunProgressResponse:
+def _deserialize_json(data: dict) -> DescribeDryRunProgressResponse:
     out: DescribeDryRunProgressResponse = {}  # type: ignore[typeddict-item]
     if data.get("DryRunProgressStatus") is not None:
         import capo_opensearch.types.dry_run_progress_status
 
         out["dry_run_progress_status"] = (
-            capo_opensearch.types.dry_run_progress_status.deserialize_json(
+            capo_opensearch.types.dry_run_progress_status._deserialize_json(
                 data["DryRunProgressStatus"]
             )
         )
     if data.get("DryRunConfig") is not None:
         import capo_opensearch.types.domain_status
 
-        out["dry_run_config"] = capo_opensearch.types.domain_status.deserialize_json(
+        out["dry_run_config"] = capo_opensearch.types.domain_status._deserialize_json(
             data["DryRunConfig"]
         )
     if data.get("DryRunResults") is not None:
         import capo_opensearch.types.dry_run_results
 
-        out["dry_run_results"] = capo_opensearch.types.dry_run_results.deserialize_json(
-            data["DryRunResults"]
+        out["dry_run_results"] = (
+            capo_opensearch.types.dry_run_results._deserialize_json(
+                data["DryRunResults"]
+            )
         )
     return out

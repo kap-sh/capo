@@ -25,7 +25,7 @@ class CustomerManagedAutoScalingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedAutoScalingConfiguration) -> dict:
+def _serialize_json(value: CustomerManagedAutoScalingConfiguration) -> dict:
     out: dict = {}
     if "standby_worker_count" in value:
         out["standbyWorkerCount"] = value["standby_worker_count"]
@@ -35,7 +35,7 @@ def serialize_json(value: CustomerManagedAutoScalingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomerManagedAutoScalingConfiguration:
+def _deserialize_json(data: dict) -> CustomerManagedAutoScalingConfiguration:
     out: CustomerManagedAutoScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("standbyWorkerCount") is not None:
         out["standby_worker_count"] = data["standbyWorkerCount"]

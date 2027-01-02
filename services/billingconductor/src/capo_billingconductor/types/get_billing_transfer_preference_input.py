@@ -14,7 +14,7 @@ class GetBillingTransferPreferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBillingTransferPreferenceInput) -> dict:
+def _serialize_json(value: GetBillingTransferPreferenceInput) -> dict:
     out: dict = {}
     out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
     return out

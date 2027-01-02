@@ -69,7 +69,7 @@ class CreateCrawlerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Role"] = value["role"]
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
         out["Description"] = value["description"]
     import capo_glue.types.crawler_targets
 
-    out["Targets"] = capo_glue.types.crawler_targets.serialize_aws_json_1_1(
+    out["Targets"] = capo_glue.types.crawler_targets._serialize_aws_json_1_1(
         value["targets"]
     )
     if "schedule" in value:
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
         import capo_glue.types.classifier_name_list
 
         out["Classifiers"] = (
-            capo_glue.types.classifier_name_list.serialize_aws_json_1_1(
+            capo_glue.types.classifier_name_list._serialize_aws_json_1_1(
                 value["classifiers"]
             )
         )
@@ -98,21 +98,21 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
         import capo_glue.types.schema_change_policy
 
         out["SchemaChangePolicy"] = (
-            capo_glue.types.schema_change_policy.serialize_aws_json_1_1(
+            capo_glue.types.schema_change_policy._serialize_aws_json_1_1(
                 value["schema_change_policy"]
             )
         )
     if "recrawl_policy" in value:
         import capo_glue.types.recrawl_policy
 
-        out["RecrawlPolicy"] = capo_glue.types.recrawl_policy.serialize_aws_json_1_1(
+        out["RecrawlPolicy"] = capo_glue.types.recrawl_policy._serialize_aws_json_1_1(
             value["recrawl_policy"]
         )
     if "lineage_configuration" in value:
         import capo_glue.types.lineage_configuration
 
         out["LineageConfiguration"] = (
-            capo_glue.types.lineage_configuration.serialize_aws_json_1_1(
+            capo_glue.types.lineage_configuration._serialize_aws_json_1_1(
                 value["lineage_configuration"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
         import capo_glue.types.lake_formation_configuration
 
         out["LakeFormationConfiguration"] = (
-            capo_glue.types.lake_formation_configuration.serialize_aws_json_1_1(
+            capo_glue.types.lake_formation_configuration._serialize_aws_json_1_1(
                 value["lake_formation_configuration"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     return out

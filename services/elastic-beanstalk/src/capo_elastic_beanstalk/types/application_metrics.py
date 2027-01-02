@@ -27,7 +27,7 @@ class ApplicationMetrics(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationMetrics:
+def _deserialize_query(el: Element) -> ApplicationMetrics:
     out: ApplicationMetrics = {}  # type: ignore[typeddict-item]
     child_duration = el.find("Duration")
     if child_duration is not None:
@@ -42,7 +42,7 @@ def deserialize_query(el: Element) -> ApplicationMetrics:
         import capo_elastic_beanstalk.types.status_codes
 
         out["status_codes"] = (
-            capo_elastic_beanstalk.types.status_codes.deserialize_query(
+            capo_elastic_beanstalk.types.status_codes._deserialize_query(
                 child_status_codes
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> ApplicationMetrics:
     if child_latency is not None:
         import capo_elastic_beanstalk.types.latency
 
-        out["latency"] = capo_elastic_beanstalk.types.latency.deserialize_query(
+        out["latency"] = capo_elastic_beanstalk.types.latency._deserialize_query(
             child_latency
         )
     return out

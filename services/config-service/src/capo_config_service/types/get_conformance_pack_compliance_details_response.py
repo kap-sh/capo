@@ -24,7 +24,9 @@ class GetConformancePackComplianceDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetConformancePackComplianceDetailsResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> GetConformancePackComplianceDetailsResponse:
     out: GetConformancePackComplianceDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:
         out["conformance_pack_name"] = data["ConformancePackName"]
@@ -34,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetConformancePackComplianceDetailsR
         import capo_config_service.types.conformance_pack_rule_evaluation_results_list
 
         out["conformance_pack_rule_evaluation_results"] = (
-            capo_config_service.types.conformance_pack_rule_evaluation_results_list.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_rule_evaluation_results_list._deserialize_aws_json_1_1(
                 data["ConformancePackRuleEvaluationResults"]
             )
         )

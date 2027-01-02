@@ -16,13 +16,13 @@ class ReplicationTimeValue(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationTimeValue, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationTimeValue, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "minutes" in value:
         SubElement(el, "Minutes").text = str(value["minutes"])
 
 
-def deserialize_xml(el: Element) -> ReplicationTimeValue:
+def _deserialize_xml(el: Element) -> ReplicationTimeValue:
     out: ReplicationTimeValue = {}  # type: ignore[typeddict-item]
     child_minutes = el.find("Minutes")
     if child_minutes is not None:

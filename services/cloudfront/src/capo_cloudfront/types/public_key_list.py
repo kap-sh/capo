@@ -26,7 +26,7 @@ class PublicKeyList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PublicKeyList:
+def _deserialize_xml(el: Element) -> PublicKeyList:
     out: PublicKeyList = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -45,7 +45,7 @@ def deserialize_xml(el: Element) -> PublicKeyList:
     if child_items is not None:
         import capo_cloudfront.types.public_key_summary_list
 
-        out["items"] = capo_cloudfront.types.public_key_summary_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.public_key_summary_list._deserialize_xml(
             child_items
         )
     return out

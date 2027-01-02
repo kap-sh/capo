@@ -32,7 +32,7 @@ class ConnectionPoolConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConnectionPoolConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,7 +60,7 @@ def serialize_query(
     if "session_pinning_filters" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["session_pinning_filters"],
             pairs,
             f"{key_prefix}SessionPinningFilters",
@@ -69,7 +69,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}InitQuery", str(value["init_query"])))
 
 
-def redact_sensitive(value: ConnectionPoolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionPoolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "init_query" in value:
         out["init_query"] = "*** Sensitive Data Redacted ***"

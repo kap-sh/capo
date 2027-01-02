@@ -14,12 +14,12 @@ class ContactFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFilter) -> dict:
+def _serialize_json(value: ContactFilter) -> dict:
     out: dict = {}
     if "contact_states" in value:
         import capo_connect.types.contact_states
 
-        out["ContactStates"] = capo_connect.types.contact_states.serialize_json(
+        out["ContactStates"] = capo_connect.types.contact_states._serialize_json(
             value["contact_states"]
         )
     return out

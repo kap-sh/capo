@@ -14,25 +14,25 @@ class ImportDataFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportDataFormat) -> dict:
+def _serialize_aws_json_1_0(value: ImportDataFormat) -> dict:
     out: dict = {}
     import capo_mailmanager.types.import_data_type
 
     out["ImportDataType"] = (
-        capo_mailmanager.types.import_data_type.serialize_aws_json_1_0(
+        capo_mailmanager.types.import_data_type._serialize_aws_json_1_0(
             value["import_data_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImportDataFormat:
+def _deserialize_aws_json_1_0(data: dict) -> ImportDataFormat:
     out: ImportDataFormat = {}  # type: ignore[typeddict-item]
     if data.get("ImportDataType") is not None:
         import capo_mailmanager.types.import_data_type
 
         out["import_data_type"] = (
-            capo_mailmanager.types.import_data_type.deserialize_aws_json_1_0(
+            capo_mailmanager.types.import_data_type._deserialize_aws_json_1_0(
                 data["ImportDataType"]
             )
         )
@@ -46,23 +46,23 @@ def deserialize_aws_json_1_0(data: dict) -> ImportDataFormat:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportDataFormat) -> dict:
+def _serialize_cbor(value: ImportDataFormat) -> dict:
     out: dict = {}
     import capo_mailmanager.types.import_data_type
 
-    out["ImportDataType"] = capo_mailmanager.types.import_data_type.serialize_cbor(
+    out["ImportDataType"] = capo_mailmanager.types.import_data_type._serialize_cbor(
         value["import_data_type"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ImportDataFormat:
+def _deserialize_cbor(data: dict) -> ImportDataFormat:
     out: ImportDataFormat = {}  # type: ignore[typeddict-item]
     if data.get("ImportDataType") is not None:
         import capo_mailmanager.types.import_data_type
 
         out["import_data_type"] = (
-            capo_mailmanager.types.import_data_type.deserialize_cbor(
+            capo_mailmanager.types.import_data_type._deserialize_cbor(
                 data["ImportDataType"]
             )
         )

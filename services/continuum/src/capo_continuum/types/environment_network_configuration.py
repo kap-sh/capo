@@ -14,23 +14,23 @@ class EnvironmentNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentNetworkConfiguration) -> dict:
+def _serialize_json(value: EnvironmentNetworkConfiguration) -> dict:
     out: dict = {}
     if "allowed_domains" in value:
         import capo_continuum.types.domain_names
 
-        out["allowedDomains"] = capo_continuum.types.domain_names.serialize_json(
+        out["allowedDomains"] = capo_continuum.types.domain_names._serialize_json(
             value["allowed_domains"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentNetworkConfiguration:
+def _deserialize_json(data: dict) -> EnvironmentNetworkConfiguration:
     out: EnvironmentNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("allowedDomains") is not None:
         import capo_continuum.types.domain_names
 
-        out["allowed_domains"] = capo_continuum.types.domain_names.deserialize_json(
+        out["allowed_domains"] = capo_continuum.types.domain_names._deserialize_json(
             data["allowedDomains"]
         )
     return out

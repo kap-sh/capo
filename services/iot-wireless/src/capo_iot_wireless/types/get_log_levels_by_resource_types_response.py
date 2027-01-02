@@ -25,19 +25,19 @@ class GetLogLevelsByResourceTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLogLevelsByResourceTypesResponse:
+def _deserialize_json(data: dict) -> GetLogLevelsByResourceTypesResponse:
     out: GetLogLevelsByResourceTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DefaultLogLevel") is not None:
         import capo_iot_wireless.types.log_level
 
-        out["default_log_level"] = capo_iot_wireless.types.log_level.deserialize_json(
+        out["default_log_level"] = capo_iot_wireless.types.log_level._deserialize_json(
             data["DefaultLogLevel"]
         )
     if data.get("WirelessGatewayLogOptions") is not None:
         import capo_iot_wireless.types.wireless_gateway_log_option_list
 
         out["wireless_gateway_log_options"] = (
-            capo_iot_wireless.types.wireless_gateway_log_option_list.deserialize_json(
+            capo_iot_wireless.types.wireless_gateway_log_option_list._deserialize_json(
                 data["WirelessGatewayLogOptions"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetLogLevelsByResourceTypesResponse:
         import capo_iot_wireless.types.wireless_device_log_option_list
 
         out["wireless_device_log_options"] = (
-            capo_iot_wireless.types.wireless_device_log_option_list.deserialize_json(
+            capo_iot_wireless.types.wireless_device_log_option_list._deserialize_json(
                 data["WirelessDeviceLogOptions"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetLogLevelsByResourceTypesResponse:
         import capo_iot_wireless.types.fuota_task_log_option_list
 
         out["fuota_task_log_options"] = (
-            capo_iot_wireless.types.fuota_task_log_option_list.deserialize_json(
+            capo_iot_wireless.types.fuota_task_log_option_list._deserialize_json(
                 data["FuotaTaskLogOptions"]
             )
         )

@@ -18,7 +18,7 @@ class MoveReplicationTaskMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveReplicationTaskMessage) -> dict:
+def _serialize_aws_json_1_1(value: MoveReplicationTaskMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskArn"] = value["replication_task_arn"]
     out["TargetReplicationInstanceArn"] = value["target_replication_instance_arn"]

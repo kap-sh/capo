@@ -10,9 +10,9 @@ TrainingInputMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingInputMode) -> str:
+def _serialize_json(value: TrainingInputMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrainingInputMode:
+def _deserialize_json(data: str) -> TrainingInputMode:
     return cast(TrainingInputMode, data)

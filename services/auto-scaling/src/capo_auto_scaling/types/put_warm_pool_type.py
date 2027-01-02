@@ -32,7 +32,7 @@ class PutWarmPoolType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutWarmPoolType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -52,12 +52,12 @@ def serialize_query(
     if "pool_state" in value:
         import capo_auto_scaling.types.warm_pool_state
 
-        capo_auto_scaling.types.warm_pool_state.serialize_query(
+        capo_auto_scaling.types.warm_pool_state._serialize_query(
             value["pool_state"], pairs, f"{key_prefix}PoolState"
         )
     if "instance_reuse_policy" in value:
         import capo_auto_scaling.types.instance_reuse_policy
 
-        capo_auto_scaling.types.instance_reuse_policy.serialize_query(
+        capo_auto_scaling.types.instance_reuse_policy._serialize_query(
             value["instance_reuse_policy"], pairs, f"{key_prefix}InstanceReusePolicy"
         )

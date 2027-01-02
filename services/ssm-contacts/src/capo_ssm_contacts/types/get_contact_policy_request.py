@@ -14,7 +14,7 @@ class GetContactPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContactPolicyRequest) -> dict:
     out: dict = {}
     out["ContactArn"] = value["contact_arn"]
     return out

@@ -20,19 +20,19 @@ class DescribeServicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeServicesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["services"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["services"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["services"]
     )
     if "include" in value:
         import capo_ecs.types.service_field_list
 
-        out["include"] = capo_ecs.types.service_field_list.serialize_aws_json_1_1(
+        out["include"] = capo_ecs.types.service_field_list._serialize_aws_json_1_1(
             value["include"]
         )
     return out

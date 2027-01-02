@@ -19,13 +19,13 @@ class ListObjectTypeAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListObjectTypeAttributesResponse:
+def _deserialize_json(data: dict) -> ListObjectTypeAttributesResponse:
     out: ListObjectTypeAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.list_object_type_attributes_list
 
         out["items"] = (
-            capo_customer_profiles.types.list_object_type_attributes_list.deserialize_json(
+            capo_customer_profiles.types.list_object_type_attributes_list._deserialize_json(
                 data["Items"]
             )
         )

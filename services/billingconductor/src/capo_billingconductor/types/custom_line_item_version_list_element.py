@@ -77,7 +77,7 @@ class CustomLineItemVersionListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomLineItemVersionListElement:
+def _deserialize_json(data: dict) -> CustomLineItemVersionListElement:
     out: CustomLineItemVersionListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CustomLineItemVersionListElement:
         import capo_billingconductor.types.list_custom_line_item_charge_details
 
         out["charge_details"] = (
-            capo_billingconductor.types.list_custom_line_item_charge_details.deserialize_json(
+            capo_billingconductor.types.list_custom_line_item_charge_details._deserialize_json(
                 data["ChargeDetails"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CustomLineItemVersionListElement:
         import capo_billingconductor.types.currency_code
 
         out["currency_code"] = (
-            capo_billingconductor.types.currency_code.deserialize_json(
+            capo_billingconductor.types.currency_code._deserialize_json(
                 data["CurrencyCode"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> CustomLineItemVersionListElement:
         import capo_billingconductor.types.computation_rule_enum
 
         out["computation_rule"] = (
-            capo_billingconductor.types.computation_rule_enum.deserialize_json(
+            capo_billingconductor.types.computation_rule_enum._deserialize_json(
                 data["ComputationRule"]
             )
         )
@@ -139,14 +139,14 @@ def deserialize_json(data: dict) -> CustomLineItemVersionListElement:
         import capo_billingconductor.types.presentation_object
 
         out["presentation_details"] = (
-            capo_billingconductor.types.presentation_object.deserialize_json(
+            capo_billingconductor.types.presentation_object._deserialize_json(
                 data["PresentationDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomLineItemVersionListElement) -> dict[str, Any]:
+def _redact_sensitive(value: CustomLineItemVersionListElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

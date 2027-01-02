@@ -71,7 +71,7 @@ _ResponseStream: TypeAlias = (
 ResponseStream: TypeAlias = AnyIterator[_ResponseStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ResponseStream:
     headers = message.headers
@@ -82,7 +82,7 @@ def deserialize_event_json(
             case "internalServerException":
                 import capo_bedrock_runtime.errors.internal_server_exception
 
-                data = capo_bedrock_runtime.errors.internal_server_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.internal_server_exception.InternalServerException(
@@ -91,7 +91,7 @@ def deserialize_event_json(
             case "modelStreamErrorException":
                 import capo_bedrock_runtime.errors.model_stream_error_exception
 
-                data = capo_bedrock_runtime.errors.model_stream_error_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.model_stream_error_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.model_stream_error_exception.ModelStreamErrorException(
@@ -100,7 +100,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_bedrock_runtime.errors.validation_exception
 
-                data = capo_bedrock_runtime.errors.validation_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.validation_exception.ValidationException(
@@ -109,7 +109,7 @@ def deserialize_event_json(
             case "throttlingException":
                 import capo_bedrock_runtime.errors.throttling_exception
 
-                data = capo_bedrock_runtime.errors.throttling_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.throttling_exception.ThrottlingException(
@@ -118,7 +118,7 @@ def deserialize_event_json(
             case "modelTimeoutException":
                 import capo_bedrock_runtime.errors.model_timeout_exception
 
-                data = capo_bedrock_runtime.errors.model_timeout_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.model_timeout_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.model_timeout_exception.ModelTimeoutException(
@@ -127,7 +127,7 @@ def deserialize_event_json(
             case "serviceUnavailableException":
                 import capo_bedrock_runtime.errors.service_unavailable_exception
 
-                data = capo_bedrock_runtime.errors.service_unavailable_exception.deserialize_event_json(
+                data = capo_bedrock_runtime.errors.service_unavailable_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_runtime.errors.service_unavailable_exception.ServiceUnavailableException(
@@ -150,7 +150,7 @@ def deserialize_event_json(
             import capo_bedrock_runtime.types.payload_part
 
             return {
-                "chunk": capo_bedrock_runtime.types.payload_part.deserialize_event_json(
+                "chunk": capo_bedrock_runtime.types.payload_part._deserialize_event_json(
                     message
                 )
             }

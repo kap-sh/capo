@@ -100,7 +100,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.create_firewall_domain_list_input.CreateFirewallDomainListInput = {
@@ -157,7 +157,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.get_firewall_domain_list_input.GetFirewallDomainListInput = {
@@ -207,7 +207,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.delete_firewall_domain_list_input.DeleteFirewallDomainListInput = {
@@ -262,7 +262,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallDomainLists")
         )
         input_: capo_route53globalresolver.types.list_firewall_domain_lists_input.ListFirewallDomainListsInput = {}
@@ -321,7 +321,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportFirewallDomains")
         )
         input_: capo_route53globalresolver.types.import_firewall_domains_input.ImportFirewallDomainsInput = {
@@ -376,7 +376,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallDomains")
         )
         input_: capo_route53globalresolver.types.list_firewall_domains_input.ListFirewallDomainsInput = {
@@ -435,7 +435,7 @@ class FirewallDomainList:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFirewallDomains")
         )
         input_: capo_route53globalresolver.types.update_firewall_domains_input.UpdateFirewallDomainsInput = {
@@ -506,7 +506,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.create_firewall_domain_list_input.CreateFirewallDomainListInput = {
@@ -564,7 +564,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.get_firewall_domain_list_input.GetFirewallDomainListInput = {
@@ -615,7 +615,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFirewallDomainList")
         )
         input_: capo_route53globalresolver.types.delete_firewall_domain_list_input.DeleteFirewallDomainListInput = {
@@ -671,7 +671,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallDomainLists")
         )
         input_: capo_route53globalresolver.types.list_firewall_domain_lists_input.ListFirewallDomainListsInput = {}
@@ -731,7 +731,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportFirewallDomains")
         )
         input_: capo_route53globalresolver.types.import_firewall_domains_input.ImportFirewallDomainsInput = {
@@ -787,7 +787,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFirewallDomains")
         )
         input_: capo_route53globalresolver.types.list_firewall_domains_input.ListFirewallDomainsInput = {
@@ -847,7 +847,7 @@ class AsyncFirewallDomainList:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFirewallDomains")
         )
         input_: capo_route53globalresolver.types.update_firewall_domains_input.UpdateFirewallDomainsInput = {

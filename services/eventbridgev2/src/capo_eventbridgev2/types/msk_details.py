@@ -24,13 +24,13 @@ class MskDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MskDetails:
+def _deserialize_cbor(data: dict) -> MskDetails:
     out: MskDetails = {}  # type: ignore[typeddict-item]
     if data.get("ConnectivityState") is not None:
         import capo_eventbridgev2.types.connectivity_state
 
         out["connectivity_state"] = (
-            capo_eventbridgev2.types.connectivity_state.deserialize_cbor(
+            capo_eventbridgev2.types.connectivity_state._deserialize_cbor(
                 data["ConnectivityState"]
             )
         )

@@ -24,7 +24,7 @@ class ModifyTransitGatewayPeeringAttachmentRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTransitGatewayPeeringAttachmentRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -40,7 +40,7 @@ def serialize_ec2_query(
     if "options" in value:
         import capo_ec2.types.modify_transit_gateway_peering_attachment_request_options
 
-        capo_ec2.types.modify_transit_gateway_peering_attachment_request_options.serialize_ec2_query(
+        capo_ec2.types.modify_transit_gateway_peering_attachment_request_options._serialize_ec2_query(
             value["options"], pairs, f"{key_prefix}Options"
         )
     if "dry_run" in value:

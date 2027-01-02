@@ -17,18 +17,18 @@ class Flow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Flow) -> dict:
+def _serialize_json(value: Flow) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_rtbfabric.types.flow_pipeline
 
-    out["pipeline"] = capo_rtbfabric.types.flow_pipeline.serialize_json(
+    out["pipeline"] = capo_rtbfabric.types.flow_pipeline._serialize_json(
         value["pipeline"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Flow:
+def _deserialize_json(data: dict) -> Flow:
     out: Flow = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Flow:
     if data.get("pipeline") is not None:
         import capo_rtbfabric.types.flow_pipeline
 
-        out["pipeline"] = capo_rtbfabric.types.flow_pipeline.deserialize_json(
+        out["pipeline"] = capo_rtbfabric.types.flow_pipeline._deserialize_json(
             data["pipeline"]
         )
     else:

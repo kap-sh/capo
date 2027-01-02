@@ -11,7 +11,7 @@ QuotaUtilizationInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> QuotaUtilizationInfoList:
+def _deserialize_aws_json_1_1(data: list) -> QuotaUtilizationInfoList:
     import capo_service_quotas.types.quota_utilization_info
 
     out: QuotaUtilizationInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> QuotaUtilizationInfoList:
         if item is None:
             continue
         out.append(
-            capo_service_quotas.types.quota_utilization_info.deserialize_aws_json_1_1(
+            capo_service_quotas.types.quota_utilization_info._deserialize_aws_json_1_1(
                 item
             )
         )

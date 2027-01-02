@@ -11,7 +11,7 @@ IdentitiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IdentitiesList:
+def _deserialize_aws_json_1_1(data: list) -> IdentitiesList:
     import capo_cognito_identity.types.identity_description
 
     out: IdentitiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> IdentitiesList:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity.types.identity_description.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.identity_description._deserialize_aws_json_1_1(
                 item
             )
         )

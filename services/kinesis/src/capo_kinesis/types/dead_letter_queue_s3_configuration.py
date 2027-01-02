@@ -24,7 +24,7 @@ class DeadLetterQueueS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeadLetterQueueS3Configuration) -> dict:
+def _serialize_aws_json_1_1(value: DeadLetterQueueS3Configuration) -> dict:
     out: dict = {}
     out["BucketARN"] = value["bucket_arn"]
     out["ExpectedBucketOwner"] = value["expected_bucket_owner"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DeadLetterQueueS3Configuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeadLetterQueueS3Configuration:
+def _deserialize_aws_json_1_1(data: dict) -> DeadLetterQueueS3Configuration:
     out: DeadLetterQueueS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]

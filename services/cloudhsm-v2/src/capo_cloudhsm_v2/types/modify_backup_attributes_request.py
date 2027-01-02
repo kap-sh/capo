@@ -17,7 +17,7 @@ class ModifyBackupAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyBackupAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyBackupAttributesRequest) -> dict:
     out: dict = {}
     out["BackupId"] = value["backup_id"]
     out["NeverExpires"] = value["never_expires"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ModifyBackupAttributesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyBackupAttributesRequest) -> dict:
+def _serialize_cbor(value: ModifyBackupAttributesRequest) -> dict:
     out: dict = {}
     out["BackupId"] = value["backup_id"]
     out["NeverExpires"] = value["never_expires"]

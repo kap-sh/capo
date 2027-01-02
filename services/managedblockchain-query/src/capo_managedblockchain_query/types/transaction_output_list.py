@@ -11,7 +11,7 @@ TransactionOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TransactionOutputList:
+def _deserialize_json(data: list) -> TransactionOutputList:
     import capo_managedblockchain_query.types.transaction_output_item
 
     out: TransactionOutputList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TransactionOutputList:
         if item is None:
             continue
         out.append(
-            capo_managedblockchain_query.types.transaction_output_item.deserialize_json(
+            capo_managedblockchain_query.types.transaction_output_item._deserialize_json(
                 item
             )
         )

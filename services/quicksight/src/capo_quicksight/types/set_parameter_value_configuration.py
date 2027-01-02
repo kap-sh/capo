@@ -18,20 +18,20 @@ class SetParameterValueConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetParameterValueConfiguration) -> dict:
+def _serialize_json(value: SetParameterValueConfiguration) -> dict:
     out: dict = {}
     out["DestinationParameterName"] = value["destination_parameter_name"]
     import capo_quicksight.types.destination_parameter_value_configuration
 
     out["Value"] = (
-        capo_quicksight.types.destination_parameter_value_configuration.serialize_json(
+        capo_quicksight.types.destination_parameter_value_configuration._serialize_json(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SetParameterValueConfiguration:
+def _deserialize_json(data: dict) -> SetParameterValueConfiguration:
     out: SetParameterValueConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DestinationParameterName") is not None:
         out["destination_parameter_name"] = data["DestinationParameterName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SetParameterValueConfiguration:
         import capo_quicksight.types.destination_parameter_value_configuration
 
         out["value"] = (
-            capo_quicksight.types.destination_parameter_value_configuration.deserialize_json(
+            capo_quicksight.types.destination_parameter_value_configuration._deserialize_json(
                 data["Value"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_json(data: dict) -> SetParameterValueConfiguration:
     return out
 
 
-def redact_sensitive(value: SetParameterValueConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SetParameterValueConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_quicksight.types.destination_parameter_value_configuration
 
         out["value"] = (
-            capo_quicksight.types.destination_parameter_value_configuration.redact_sensitive(
+            capo_quicksight.types.destination_parameter_value_configuration._redact_sensitive(
                 value["value"]
             )
         )

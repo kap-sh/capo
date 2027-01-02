@@ -17,14 +17,14 @@ class ParameterAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterAttribute) -> dict:
+def _serialize_aws_json_1_1(value: ParameterAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["stringValue"] = value["string_value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParameterAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterAttribute:
     out: ParameterAttribute = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

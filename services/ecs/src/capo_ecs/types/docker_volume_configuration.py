@@ -25,12 +25,12 @@ class DockerVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DockerVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DockerVolumeConfiguration) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_ecs.types.scope
 
-        out["scope"] = capo_ecs.types.scope.serialize_aws_json_1_1(value["scope"])
+        out["scope"] = capo_ecs.types.scope._serialize_aws_json_1_1(value["scope"])
     if "autoprovision" in value:
         out["autoprovision"] = value["autoprovision"]
     if "driver" in value:
@@ -38,24 +38,24 @@ def serialize_aws_json_1_1(value: DockerVolumeConfiguration) -> dict:
     if "driver_opts" in value:
         import capo_ecs.types.string_map
 
-        out["driverOpts"] = capo_ecs.types.string_map.serialize_aws_json_1_1(
+        out["driverOpts"] = capo_ecs.types.string_map._serialize_aws_json_1_1(
             value["driver_opts"]
         )
     if "labels" in value:
         import capo_ecs.types.string_map
 
-        out["labels"] = capo_ecs.types.string_map.serialize_aws_json_1_1(
+        out["labels"] = capo_ecs.types.string_map._serialize_aws_json_1_1(
             value["labels"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DockerVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DockerVolumeConfiguration:
     out: DockerVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_ecs.types.scope
 
-        out["scope"] = capo_ecs.types.scope.deserialize_aws_json_1_1(data["scope"])
+        out["scope"] = capo_ecs.types.scope._deserialize_aws_json_1_1(data["scope"])
     if data.get("autoprovision") is not None:
         out["autoprovision"] = data["autoprovision"]
     if data.get("driver") is not None:
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_1(data: dict) -> DockerVolumeConfiguration:
     if data.get("driverOpts") is not None:
         import capo_ecs.types.string_map
 
-        out["driver_opts"] = capo_ecs.types.string_map.deserialize_aws_json_1_1(
+        out["driver_opts"] = capo_ecs.types.string_map._deserialize_aws_json_1_1(
             data["driverOpts"]
         )
     if data.get("labels") is not None:
         import capo_ecs.types.string_map
 
-        out["labels"] = capo_ecs.types.string_map.deserialize_aws_json_1_1(
+        out["labels"] = capo_ecs.types.string_map._deserialize_aws_json_1_1(
             data["labels"]
         )
     return out

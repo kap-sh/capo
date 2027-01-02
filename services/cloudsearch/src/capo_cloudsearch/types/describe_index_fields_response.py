@@ -16,14 +16,14 @@ class DescribeIndexFieldsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeIndexFieldsResponse:
+def _deserialize_query(el: Element) -> DescribeIndexFieldsResponse:
     out: DescribeIndexFieldsResponse = {}  # type: ignore[typeddict-item]
     child_index_fields = el.find("IndexFields")
     if child_index_fields is not None:
         import capo_cloudsearch.types.index_field_status_list
 
         out["index_fields"] = (
-            capo_cloudsearch.types.index_field_status_list.deserialize_query(
+            capo_cloudsearch.types.index_field_status_list._deserialize_query(
                 child_index_fields
             )
         )

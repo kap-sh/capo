@@ -14,14 +14,14 @@ class JourneyEmailMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyEmailMessage) -> dict:
+def _serialize_json(value: JourneyEmailMessage) -> dict:
     out: dict = {}
     if "from_address" in value:
         out["FromAddress"] = value["from_address"]
     return out
 
 
-def deserialize_json(data: dict) -> JourneyEmailMessage:
+def _deserialize_json(data: dict) -> JourneyEmailMessage:
     out: JourneyEmailMessage = {}  # type: ignore[typeddict-item]
     if data.get("FromAddress") is not None:
         out["from_address"] = data["FromAddress"]

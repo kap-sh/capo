@@ -35,7 +35,7 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Statistics:
+def _deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]

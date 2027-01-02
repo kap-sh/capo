@@ -25,36 +25,36 @@ class SpendGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SpendGroup:
+def _deserialize_aws_json_1_1(data: dict) -> SpendGroup:
     out: SpendGroup = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_budgets.types.spend_group_keys
 
-        out["keys"] = capo_budgets.types.spend_group_keys.deserialize_aws_json_1_1(
+        out["keys"] = capo_budgets.types.spend_group_keys._deserialize_aws_json_1_1(
             data["Keys"]
         )
     if data.get("Spend") is not None:
         import capo_budgets.types.spend
 
-        out["spend"] = capo_budgets.types.spend.deserialize_aws_json_1_1(data["Spend"])
+        out["spend"] = capo_budgets.types.spend._deserialize_aws_json_1_1(data["Spend"])
     if data.get("LimitStatus") is not None:
         import capo_budgets.types.limit_status
 
-        out["limit_status"] = capo_budgets.types.limit_status.deserialize_aws_json_1_1(
+        out["limit_status"] = capo_budgets.types.limit_status._deserialize_aws_json_1_1(
             data["LimitStatus"]
         )
     if data.get("LastUsageTime") is not None:
         import capo_budgets.types.generic_timestamp
 
         out["last_usage_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUsageTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SpendGroup) -> dict[str, Any]:
+def _redact_sensitive(value: SpendGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "keys" in value:
         out["keys"] = "*** Sensitive Data Redacted ***"

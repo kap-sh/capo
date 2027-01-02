@@ -11,12 +11,12 @@ UpdateActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateActionList) -> list:
+def _serialize_json(value: UpdateActionList) -> list:
     import capo_ssm_incidents.types.update_replication_set_action
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm_incidents.types.update_replication_set_action.serialize_json(item)
+            capo_ssm_incidents.types.update_replication_set_action._serialize_json(item)
         )
     return out

@@ -19,13 +19,13 @@ class ListServiceLevelObjectivesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServiceLevelObjectivesOutput:
+def _deserialize_json(data: dict) -> ListServiceLevelObjectivesOutput:
     out: ListServiceLevelObjectivesOutput = {}  # type: ignore[typeddict-item]
     if data.get("SloSummaries") is not None:
         import capo_application_signals.types.service_level_objective_summaries
 
         out["slo_summaries"] = (
-            capo_application_signals.types.service_level_objective_summaries.deserialize_json(
+            capo_application_signals.types.service_level_objective_summaries._deserialize_json(
                 data["SloSummaries"]
             )
         )

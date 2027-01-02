@@ -11,12 +11,12 @@ ModelMetadataFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMetadataFilters) -> list:
+def _serialize_aws_json_1_1(value: ModelMetadataFilters) -> list:
     import capo_sagemaker.types.model_metadata_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.model_metadata_filter.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_metadata_filter._serialize_aws_json_1_1(item)
         )
     return out

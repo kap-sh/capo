@@ -17,12 +17,12 @@ class GPSPointDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GPSPointDimension) -> dict:
+def _serialize_json(value: GPSPointDimension) -> dict:
     out: dict = {}
     if "coordinates" in value:
         import capo_pinpoint.types.gps_coordinates
 
-        out["Coordinates"] = capo_pinpoint.types.gps_coordinates.serialize_json(
+        out["Coordinates"] = capo_pinpoint.types.gps_coordinates._serialize_json(
             value["coordinates"]
         )
     if "range_in_kilometers" in value:
@@ -38,12 +38,12 @@ def serialize_json(value: GPSPointDimension) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GPSPointDimension:
+def _deserialize_json(data: dict) -> GPSPointDimension:
     out: GPSPointDimension = {}  # type: ignore[typeddict-item]
     if data.get("Coordinates") is not None:
         import capo_pinpoint.types.gps_coordinates
 
-        out["coordinates"] = capo_pinpoint.types.gps_coordinates.deserialize_json(
+        out["coordinates"] = capo_pinpoint.types.gps_coordinates._deserialize_json(
             data["Coordinates"]
         )
     if data.get("RangeInKilometers") is not None:

@@ -28,7 +28,7 @@ class DeveloperAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeveloperAddress) -> dict:
+def _serialize_json(value: DeveloperAddress) -> dict:
     out: dict = {}
     out["street1"] = value["street1"]
     if "street2" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: DeveloperAddress) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeveloperAddress:
+def _deserialize_json(data: dict) -> DeveloperAddress:
     out: DeveloperAddress = {}  # type: ignore[typeddict-item]
     if data.get("street1") is not None:
         out["street1"] = data["street1"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DeveloperAddress:
     return out
 
 
-def redact_sensitive(value: DeveloperAddress) -> dict[str, Any]:
+def _redact_sensitive(value: DeveloperAddress) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "street1" in value:
         out["street1"] = "*** Sensitive Data Redacted ***"

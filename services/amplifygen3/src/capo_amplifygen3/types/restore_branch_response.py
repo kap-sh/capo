@@ -14,7 +14,7 @@ class RestoreBranchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreBranchResponse:
+def _deserialize_json(data: dict) -> RestoreBranchResponse:
     out: RestoreBranchResponse = {}  # type: ignore[typeddict-item]
     if data.get("BranchArn") is not None:
         out["branch_arn"] = data["BranchArn"]

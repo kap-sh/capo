@@ -19,25 +19,27 @@ class WebAclCustomization(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: WebAclCustomization, parent: Element, tag: str) -> None:
+def _serialize_xml(value: WebAclCustomization, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.customization_action_type
 
-    capo_cloudfront.types.customization_action_type.serialize_xml(
+    capo_cloudfront.types.customization_action_type._serialize_xml(
         value["action"], el, "Action"
     )
     if "arn" in value:
         SubElement(el, "Arn").text = str(value["arn"])
 
 
-def deserialize_xml(el: Element) -> WebAclCustomization:
+def _deserialize_xml(el: Element) -> WebAclCustomization:
     out: WebAclCustomization = {}  # type: ignore[typeddict-item]
     child_action = el.find("Action")
     if child_action is not None:
         import capo_cloudfront.types.customization_action_type
 
-        out["action"] = capo_cloudfront.types.customization_action_type.deserialize_xml(
-            child_action
+        out["action"] = (
+            capo_cloudfront.types.customization_action_type._deserialize_xml(
+                child_action
+            )
         )
     else:
         import typing

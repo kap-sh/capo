@@ -11,7 +11,7 @@ AccountAssociationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountAssociationListDefinition:
+def _deserialize_json(data: list) -> AccountAssociationListDefinition:
     import capo_iot_managed_integrations.types.account_association_item
 
     out: AccountAssociationListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AccountAssociationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.account_association_item.deserialize_json(
+            capo_iot_managed_integrations.types.account_association_item._deserialize_json(
                 item
             )
         )

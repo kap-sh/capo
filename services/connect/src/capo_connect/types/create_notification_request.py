@@ -38,36 +38,36 @@ class CreateNotificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationRequest) -> dict:
+def _serialize_json(value: CreateNotificationRequest) -> dict:
     out: dict = {}
     if "expires_at" in value:
         import capo_connect.types.timestamp
 
-        out["ExpiresAt"] = capo_connect.types.timestamp.serialize_json(
+        out["ExpiresAt"] = capo_connect.types.timestamp._serialize_json(
             value["expires_at"]
         )
     import capo_connect.types.recipient_list
 
-    out["Recipients"] = capo_connect.types.recipient_list.serialize_json(
+    out["Recipients"] = capo_connect.types.recipient_list._serialize_json(
         value["recipients"]
     )
     if "priority" in value:
         import capo_connect.types.configurable_notification_priority
 
         out["Priority"] = (
-            capo_connect.types.configurable_notification_priority.serialize_json(
+            capo_connect.types.configurable_notification_priority._serialize_json(
                 value["priority"]
             )
         )
     import capo_connect.types.notification_content
 
-    out["Content"] = capo_connect.types.notification_content.serialize_json(
+    out["Content"] = capo_connect.types.notification_content._serialize_json(
         value["content"]
     )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "predefined_notification_id" in value:
         out["PredefinedNotificationId"] = value["predefined_notification_id"]
     if "client_token" in value:

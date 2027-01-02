@@ -38,7 +38,7 @@ class StartDomainExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDomainExportRequest) -> dict:
+def _serialize_json(value: StartDomainExportRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -49,7 +49,7 @@ def serialize_json(value: StartDomainExportRequest) -> dict:
     if "s3_sse_algorithm" in value:
         import capo_simpledbv2.types.s3_sse_algorithm
 
-        out["s3SseAlgorithm"] = capo_simpledbv2.types.s3_sse_algorithm.serialize_json(
+        out["s3SseAlgorithm"] = capo_simpledbv2.types.s3_sse_algorithm._serialize_json(
             value["s3_sse_algorithm"]
         )
     if "s3_sse_kms_key_id" in value:

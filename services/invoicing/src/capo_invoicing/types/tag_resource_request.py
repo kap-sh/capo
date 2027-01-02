@@ -17,12 +17,14 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_invoicing.types.resource_tag_list
 
-    out["ResourceTags"] = capo_invoicing.types.resource_tag_list.serialize_aws_json_1_0(
-        value["resource_tags"]
+    out["ResourceTags"] = (
+        capo_invoicing.types.resource_tag_list._serialize_aws_json_1_0(
+            value["resource_tags"]
+        )
     )
     return out

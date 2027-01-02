@@ -37,7 +37,7 @@ class PutIntegrationResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntegrationResponseRequest) -> dict:
+def _serialize_json(value: PutIntegrationResponseRequest) -> dict:
     out: dict = {}
     if "selection_pattern" in value:
         out["selectionPattern"] = value["selection_pattern"]
@@ -45,7 +45,7 @@ def serialize_json(value: PutIntegrationResponseRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["responseParameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["response_parameters"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PutIntegrationResponseRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["responseTemplates"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["response_templates"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: PutIntegrationResponseRequest) -> dict:
         import capo_api_gateway.types.content_handling_strategy
 
         out["contentHandling"] = (
-            capo_api_gateway.types.content_handling_strategy.serialize_json(
+            capo_api_gateway.types.content_handling_strategy._serialize_json(
                 value["content_handling"]
             )
         )

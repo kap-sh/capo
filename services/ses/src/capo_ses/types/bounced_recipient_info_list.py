@@ -11,7 +11,7 @@ BouncedRecipientInfoList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BouncedRecipientInfoList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.bounced_recipient_info
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.bounced_recipient_info.serialize_query(
+        capo_ses.types.bounced_recipient_info._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: BouncedRecipientInfoList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_ses.types.bounced_recipient_info
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_ses.types.bounced_recipient_info.serialize_query(
+        capo_ses.types.bounced_recipient_info._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

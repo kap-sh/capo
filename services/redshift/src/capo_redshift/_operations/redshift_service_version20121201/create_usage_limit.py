@@ -45,31 +45,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidUsageLimit":
-            raise capo_redshift.errors.invalid_usage_limit_fault.InvalidUsageLimitFault.from_query(
+            raise capo_redshift.errors.invalid_usage_limit_fault.InvalidUsageLimitFault._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededFault":
-            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case "UsageLimitAlreadyExists":
-            raise capo_redshift.errors.usage_limit_already_exists_fault.UsageLimitAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.usage_limit_already_exists_fault.UsageLimitAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateUsageLimitResult")
     out: capo_redshift.types.usage_limit.UsageLimit = (
-        capo_redshift.types.usage_limit.deserialize_query(
+        capo_redshift.types.usage_limit._deserialize_query(
             result if result is not None else root
         )
     )
@@ -95,7 +95,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateUsageLimitResult")
     out: capo_redshift.types.usage_limit.UsageLimit = (
-        capo_redshift.types.usage_limit.deserialize_query(
+        capo_redshift.types.usage_limit._deserialize_query(
             result if result is not None else root
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateUsageLimit"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_usage_limit_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.create_usage_limit_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

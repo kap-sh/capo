@@ -13,12 +13,12 @@ ActionTargetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionTargetMap:
+def _deserialize_json(data: dict) -> ActionTargetMap:
     out: ActionTargetMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_fis.types.action_target
 
-        out[key] = capo_fis.types.action_target.deserialize_json(value)
+        out[key] = capo_fis.types.action_target._deserialize_json(value)
     return out

@@ -11,13 +11,13 @@ ExportableVolumeFields: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportableVolumeFields) -> list:
+def _serialize_aws_json_1_0(value: ExportableVolumeFields) -> list:
     import capo_compute_optimizer.types.exportable_volume_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_volume_field.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.exportable_volume_field._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_0(value: ExportableVolumeFields) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportableVolumeFields) -> list:
+def _serialize_cbor(value: ExportableVolumeFields) -> list:
     import capo_compute_optimizer.types.exportable_volume_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_volume_field.serialize_cbor(item)
+            capo_compute_optimizer.types.exportable_volume_field._serialize_cbor(item)
         )
     return out

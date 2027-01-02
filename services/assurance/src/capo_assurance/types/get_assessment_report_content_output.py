@@ -17,13 +17,13 @@ class GetAssessmentReportContentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAssessmentReportContentOutput:
+def _deserialize_cbor(data: dict) -> GetAssessmentReportContentOutput:
     out: GetAssessmentReportContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_assurance.types.assessment_report_content
 
         out["content"] = (
-            capo_assurance.types.assessment_report_content.deserialize_cbor(
+            capo_assurance.types.assessment_report_content._deserialize_cbor(
                 data["content"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportContentOutput:
         import capo_assurance.types.assessment_report_content_type
 
         out["content_type"] = (
-            capo_assurance.types.assessment_report_content_type.deserialize_cbor(
+            capo_assurance.types.assessment_report_content_type._deserialize_cbor(
                 data["contentType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentReportContentOutput:
     return out
 
 
-def redact_sensitive(value: GetAssessmentReportContentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssessmentReportContentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -35,26 +35,26 @@ class GetMetricDataInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
+def _serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
     out: dict = {}
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
         out["MetricDataQueries"] = (
-            capo_cloudwatch.types.metric_data_queries.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_queries._serialize_aws_json_1_0(
                 value["metric_data_queries"]
             )
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["end_time"]
         )
     if "next_token" in value:
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        out["ScanBy"] = capo_cloudwatch.types.scan_by.serialize_aws_json_1_0(
+        out["ScanBy"] = capo_cloudwatch.types.scan_by._serialize_aws_json_1_0(
             value["scan_by"]
         )
     if "max_datapoints" in value:
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
         import capo_cloudwatch.types.label_options
 
         out["LabelOptions"] = (
-            capo_cloudwatch.types.label_options.serialize_aws_json_1_0(
+            capo_cloudwatch.types.label_options._serialize_aws_json_1_0(
                 value["label_options"]
             )
         )
@@ -79,26 +79,26 @@ def serialize_aws_json_1_0(value: GetMetricDataInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetMetricDataInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
-        capo_cloudwatch.types.metric_data_queries.serialize_query(
+        capo_cloudwatch.types.metric_data_queries._serialize_query(
             value["metric_data_queries"], pairs, f"{key_prefix}MetricDataQueries"
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "next_token" in value:
@@ -106,7 +106,7 @@ def serialize_query(
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        capo_cloudwatch.types.scan_by.serialize_query(
+        capo_cloudwatch.types.scan_by._serialize_query(
             value["scan_by"], pairs, f"{key_prefix}ScanBy"
         )
     if "max_datapoints" in value:
@@ -114,32 +114,32 @@ def serialize_query(
     if "label_options" in value:
         import capo_cloudwatch.types.label_options
 
-        capo_cloudwatch.types.label_options.serialize_query(
+        capo_cloudwatch.types.label_options._serialize_query(
             value["label_options"], pairs, f"{key_prefix}LabelOptions"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricDataInput) -> dict:
+def _serialize_cbor(value: GetMetricDataInput) -> dict:
     out: dict = {}
     if "metric_data_queries" in value:
         import capo_cloudwatch.types.metric_data_queries
 
         out["MetricDataQueries"] = (
-            capo_cloudwatch.types.metric_data_queries.serialize_cbor(
+            capo_cloudwatch.types.metric_data_queries._serialize_cbor(
                 value["metric_data_queries"]
             )
         )
     if "start_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["StartTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["StartTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["EndTime"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["EndTime"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "next_token" in value:
@@ -147,13 +147,13 @@ def serialize_cbor(value: GetMetricDataInput) -> dict:
     if "scan_by" in value:
         import capo_cloudwatch.types.scan_by
 
-        out["ScanBy"] = capo_cloudwatch.types.scan_by.serialize_cbor(value["scan_by"])
+        out["ScanBy"] = capo_cloudwatch.types.scan_by._serialize_cbor(value["scan_by"])
     if "max_datapoints" in value:
         out["MaxDatapoints"] = value["max_datapoints"]
     if "label_options" in value:
         import capo_cloudwatch.types.label_options
 
-        out["LabelOptions"] = capo_cloudwatch.types.label_options.serialize_cbor(
+        out["LabelOptions"] = capo_cloudwatch.types.label_options._serialize_cbor(
             value["label_options"]
         )
     return out

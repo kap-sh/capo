@@ -17,7 +17,7 @@ class AutoParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoParameter) -> dict:
+def _serialize_aws_json_1_1(value: AutoParameter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: AutoParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoParameter:
+def _deserialize_aws_json_1_1(data: dict) -> AutoParameter:
     out: AutoParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

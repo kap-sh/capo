@@ -9,9 +9,9 @@ CommunicationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommunicationMode) -> str:
+def _serialize_aws_json_1_1(value: CommunicationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CommunicationMode:
+def _deserialize_aws_json_1_1(data: str) -> CommunicationMode:
     return cast(CommunicationMode, data)

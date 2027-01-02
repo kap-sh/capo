@@ -31,7 +31,7 @@ class DescribeHumanTaskUiResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHumanTaskUiResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHumanTaskUiResponse:
     out: DescribeHumanTaskUiResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanTaskUiArn") is not None:
         out["human_task_ui_arn"] = data["HumanTaskUiArn"]
@@ -41,21 +41,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHumanTaskUiResponse:
         import capo_sagemaker.types.human_task_ui_status
 
         out["human_task_ui_status"] = (
-            capo_sagemaker.types.human_task_ui_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.human_task_ui_status._deserialize_aws_json_1_1(
                 data["HumanTaskUiStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("UiTemplate") is not None:
         import capo_sagemaker.types.ui_template_info
 
         out["ui_template"] = (
-            capo_sagemaker.types.ui_template_info.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ui_template_info._deserialize_aws_json_1_1(
                 data["UiTemplate"]
             )
         )

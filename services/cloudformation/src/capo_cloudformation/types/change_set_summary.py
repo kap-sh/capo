@@ -64,7 +64,7 @@ class ChangeSetSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ChangeSetSummary:
+def _deserialize_query(el: Element) -> ChangeSetSummary:
     out: ChangeSetSummary = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -83,7 +83,7 @@ def deserialize_query(el: Element) -> ChangeSetSummary:
         import capo_cloudformation.types.execution_status
 
         out["execution_status"] = (
-            capo_cloudformation.types.execution_status.deserialize_query(
+            capo_cloudformation.types.execution_status._deserialize_query(
                 child_execution_status
             )
         )
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> ChangeSetSummary:
     if child_status is not None:
         import capo_cloudformation.types.change_set_status
 
-        out["status"] = capo_cloudformation.types.change_set_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.change_set_status._deserialize_query(
             child_status
         )
     child_status_reason = el.find("StatusReason")
@@ -102,7 +102,7 @@ def deserialize_query(el: Element) -> ChangeSetSummary:
         import capo_cloudformation.types.creation_time
 
         out["creation_time"] = (
-            capo_cloudformation.types.creation_time.deserialize_query(
+            capo_cloudformation.types.creation_time._deserialize_query(
                 child_creation_time
             )
         )

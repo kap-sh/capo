@@ -19,13 +19,13 @@ class ListArchiveSearchesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListArchiveSearchesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListArchiveSearchesResponse:
     out: ListArchiveSearchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Searches") is not None:
         import capo_mailmanager.types.search_summary_list
 
         out["searches"] = (
-            capo_mailmanager.types.search_summary_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.search_summary_list._deserialize_aws_json_1_0(
                 data["Searches"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListArchiveSearchesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListArchiveSearchesResponse:
+def _deserialize_cbor(data: dict) -> ListArchiveSearchesResponse:
     out: ListArchiveSearchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Searches") is not None:
         import capo_mailmanager.types.search_summary_list
 
-        out["searches"] = capo_mailmanager.types.search_summary_list.deserialize_cbor(
+        out["searches"] = capo_mailmanager.types.search_summary_list._deserialize_cbor(
             data["Searches"]
         )
     if data.get("NextToken") is not None:

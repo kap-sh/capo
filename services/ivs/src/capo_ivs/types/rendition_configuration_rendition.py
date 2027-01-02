@@ -11,9 +11,9 @@ RenditionConfigurationRendition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenditionConfigurationRendition) -> str:
+def _serialize_json(value: RenditionConfigurationRendition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RenditionConfigurationRendition:
+def _deserialize_json(data: str) -> RenditionConfigurationRendition:
     return cast(RenditionConfigurationRendition, data)

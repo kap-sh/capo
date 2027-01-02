@@ -27,7 +27,7 @@ class EnvironmentListEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentListEntry:
+def _deserialize_json(data: dict) -> EnvironmentListEntry:
     out: EnvironmentListEntry = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> EnvironmentListEntry:
     if data.get("status") is not None:
         import capo_continuum.types.environment_status
 
-        out["status"] = capo_continuum.types.environment_status.deserialize_json(
+        out["status"] = capo_continuum.types.environment_status._deserialize_json(
             data["status"]
         )
     else:

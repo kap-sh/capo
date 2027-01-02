@@ -17,7 +17,7 @@ class IntermediateTableColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableColumn) -> dict:
+def _serialize_json(value: IntermediateTableColumn) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["type"] = value["type"]

@@ -26,7 +26,7 @@ class ListDiscoveredResourcesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDiscoveredResourcesInput) -> dict:
+def _serialize_cbor(value: ListDiscoveredResourcesInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "project" in value:

@@ -16,13 +16,13 @@ class GetBucketLifecycleConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketLifecycleConfigurationResult:
+def _deserialize_xml(el: Element) -> GetBucketLifecycleConfigurationResult:
     out: GetBucketLifecycleConfigurationResult = {}  # type: ignore[typeddict-item]
     child_rules = el.find("Rules")
     if child_rules is not None:
         import capo_s3_control.types.lifecycle_rules
 
-        out["rules"] = capo_s3_control.types.lifecycle_rules.deserialize_xml(
+        out["rules"] = capo_s3_control.types.lifecycle_rules._deserialize_xml(
             child_rules
         )
     return out

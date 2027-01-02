@@ -28,7 +28,7 @@ class Usage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Usage:
+def _deserialize_json(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

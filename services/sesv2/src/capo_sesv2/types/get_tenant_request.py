@@ -14,7 +14,7 @@ class GetTenantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTenantRequest) -> dict:
+def _serialize_json(value: GetTenantRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     return out

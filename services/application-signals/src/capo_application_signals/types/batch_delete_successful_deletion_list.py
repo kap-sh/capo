@@ -11,7 +11,7 @@ BatchDeleteSuccessfulDeletionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteSuccessfulDeletionList:
+def _deserialize_json(data: list) -> BatchDeleteSuccessfulDeletionList:
     import capo_application_signals.types.batch_delete_successful_deletion
 
     out: BatchDeleteSuccessfulDeletionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteSuccessfulDeletionList:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.batch_delete_successful_deletion.deserialize_json(
+            capo_application_signals.types.batch_delete_successful_deletion._deserialize_json(
                 item
             )
         )

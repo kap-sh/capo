@@ -34,7 +34,7 @@ class CentralizationRuleDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizationRuleDestination) -> dict:
+def _serialize_json(value: CentralizationRuleDestination) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     if "account" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CentralizationRuleDestination) -> dict:
         import capo_observabilityadmin.types.destination_logs_configuration
 
         out["DestinationLogsConfiguration"] = (
-            capo_observabilityadmin.types.destination_logs_configuration.serialize_json(
+            capo_observabilityadmin.types.destination_logs_configuration._serialize_json(
                 value["destination_logs_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: CentralizationRuleDestination) -> dict:
         import capo_observabilityadmin.types.destination_metrics_configuration
 
         out["DestinationMetricsConfiguration"] = (
-            capo_observabilityadmin.types.destination_metrics_configuration.serialize_json(
+            capo_observabilityadmin.types.destination_metrics_configuration._serialize_json(
                 value["destination_metrics_configuration"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_json(value: CentralizationRuleDestination) -> dict:
         import capo_observabilityadmin.types.destination_profiles_configuration
 
         out["DestinationProfilesConfiguration"] = (
-            capo_observabilityadmin.types.destination_profiles_configuration.serialize_json(
+            capo_observabilityadmin.types.destination_profiles_configuration._serialize_json(
                 value["destination_profiles_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CentralizationRuleDestination:
+def _deserialize_json(data: dict) -> CentralizationRuleDestination:
     out: CentralizationRuleDestination = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CentralizationRuleDestination:
         import capo_observabilityadmin.types.destination_logs_configuration
 
         out["destination_logs_configuration"] = (
-            capo_observabilityadmin.types.destination_logs_configuration.deserialize_json(
+            capo_observabilityadmin.types.destination_logs_configuration._deserialize_json(
                 data["DestinationLogsConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CentralizationRuleDestination:
         import capo_observabilityadmin.types.destination_metrics_configuration
 
         out["destination_metrics_configuration"] = (
-            capo_observabilityadmin.types.destination_metrics_configuration.deserialize_json(
+            capo_observabilityadmin.types.destination_metrics_configuration._deserialize_json(
                 data["DestinationMetricsConfiguration"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CentralizationRuleDestination:
         import capo_observabilityadmin.types.destination_profiles_configuration
 
         out["destination_profiles_configuration"] = (
-            capo_observabilityadmin.types.destination_profiles_configuration.deserialize_json(
+            capo_observabilityadmin.types.destination_profiles_configuration._deserialize_json(
                 data["DestinationProfilesConfiguration"]
             )
         )

@@ -31,13 +31,13 @@ class KnowledgeBaseRetrievalResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
+def _deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
     out: KnowledgeBaseRetrievalResult = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_result_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_content._deserialize_json(
                 data["content"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
         import capo_bedrock_agent_runtime.types.retrieval_result_location
 
         out["location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_location._deserialize_json(
                 data["location"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
         import capo_bedrock_agent_runtime.types.retrieval_result_metadata
 
         out["metadata"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_metadata.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_metadata._deserialize_json(
                 data["metadata"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrievalResult:
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseRetrievalResult) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseRetrievalResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

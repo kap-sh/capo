@@ -42,31 +42,31 @@ class TimeEqualityFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeEqualityFilter) -> dict:
+def _serialize_json(value: TimeEqualityFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "value" in value:
         import capo_quicksight.types.timestamp
 
-        out["Value"] = capo_quicksight.types.timestamp.serialize_json(value["value"])
+        out["Value"] = capo_quicksight.types.timestamp._serialize_json(value["value"])
     if "parameter_name" in value:
         out["ParameterName"] = value["parameter_name"]
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "rolling_date" in value:
         import capo_quicksight.types.rolling_date_configuration
 
         out["RollingDate"] = (
-            capo_quicksight.types.rolling_date_configuration.serialize_json(
+            capo_quicksight.types.rolling_date_configuration._serialize_json(
                 value["rolling_date"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_json(value: TimeEqualityFilter) -> dict:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimeEqualityFilter:
+def _deserialize_json(data: dict) -> TimeEqualityFilter:
     out: TimeEqualityFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> TimeEqualityFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -98,14 +98,14 @@ def deserialize_json(data: dict) -> TimeEqualityFilter:
     if data.get("Value") is not None:
         import capo_quicksight.types.timestamp
 
-        out["value"] = capo_quicksight.types.timestamp.deserialize_json(data["Value"])
+        out["value"] = capo_quicksight.types.timestamp._deserialize_json(data["Value"])
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]
     if data.get("TimeGranularity") is not None:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> TimeEqualityFilter:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.deserialize_json(
+            capo_quicksight.types.rolling_date_configuration._deserialize_json(
                 data["RollingDate"]
             )
         )
@@ -121,20 +121,20 @@ def deserialize_json(data: dict) -> TimeEqualityFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TimeEqualityFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TimeEqualityFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rolling_date" in value:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.redact_sensitive(
+            capo_quicksight.types.rolling_date_configuration._redact_sensitive(
                 value["rolling_date"]
             )
         )

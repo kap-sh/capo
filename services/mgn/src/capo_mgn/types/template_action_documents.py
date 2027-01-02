@@ -11,12 +11,12 @@ TemplateActionDocuments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateActionDocuments:
+def _deserialize_json(data: list) -> TemplateActionDocuments:
     import capo_mgn.types.template_action_document
 
     out: TemplateActionDocuments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.template_action_document.deserialize_json(item))
+        out.append(capo_mgn.types.template_action_document._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ GenerationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GenerationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> GenerationSummaryList:
     import capo_cost_explorer.types.generation_summary
 
     out: GenerationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> GenerationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.generation_summary.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.generation_summary._deserialize_aws_json_1_1(item)
         )
     return out

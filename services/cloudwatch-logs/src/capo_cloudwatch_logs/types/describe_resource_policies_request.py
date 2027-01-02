@@ -22,7 +22,7 @@ class DescribeResourcePoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourcePoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeResourcePoliciesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribeResourcePoliciesRequest) -> dict:
         import capo_cloudwatch_logs.types.policy_scope
 
         out["policyScope"] = (
-            capo_cloudwatch_logs.types.policy_scope.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.policy_scope._serialize_aws_json_1_1(
                 value["policy_scope"]
             )
         )

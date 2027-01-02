@@ -37,13 +37,13 @@ class ConversionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConversionProperties:
+def _deserialize_json(data: dict) -> ConversionProperties:
     out: ConversionProperties = {}  # type: ignore[typeddict-item]
     if data.get("volumeToConversionMap") is not None:
         import capo_drs.types.volume_to_conversion_map
 
         out["volume_to_conversion_map"] = (
-            capo_drs.types.volume_to_conversion_map.deserialize_json(
+            capo_drs.types.volume_to_conversion_map._deserialize_json(
                 data["volumeToConversionMap"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ConversionProperties:
         import capo_drs.types.volume_to_size_map
 
         out["volume_to_volume_size"] = (
-            capo_drs.types.volume_to_size_map.deserialize_json(
+            capo_drs.types.volume_to_size_map._deserialize_json(
                 data["volumeToVolumeSize"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ConversionProperties:
         import capo_drs.types.volume_to_product_codes
 
         out["volume_to_product_codes"] = (
-            capo_drs.types.volume_to_product_codes.deserialize_json(
+            capo_drs.types.volume_to_product_codes._deserialize_json(
                 data["volumeToProductCodes"]
             )
         )

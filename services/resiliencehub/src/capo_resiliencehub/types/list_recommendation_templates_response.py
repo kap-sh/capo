@@ -19,7 +19,7 @@ class ListRecommendationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendationTemplatesResponse:
+def _deserialize_json(data: dict) -> ListRecommendationTemplatesResponse:
     out: ListRecommendationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListRecommendationTemplatesResponse:
         import capo_resiliencehub.types.recommendation_template_list
 
         out["recommendation_templates"] = (
-            capo_resiliencehub.types.recommendation_template_list.deserialize_json(
+            capo_resiliencehub.types.recommendation_template_list._deserialize_json(
                 data["recommendationTemplates"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListRecommendationTemplatesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRecommendationTemplatesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_templates" in value:
         import capo_resiliencehub.types.recommendation_template_list
 
         out["recommendation_templates"] = (
-            capo_resiliencehub.types.recommendation_template_list.redact_sensitive(
+            capo_resiliencehub.types.recommendation_template_list._redact_sensitive(
                 value["recommendation_templates"]
             )
         )

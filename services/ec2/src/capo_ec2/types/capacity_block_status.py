@@ -33,7 +33,7 @@ class CapacityBlockStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlockStatus:
+def _deserialize_ec2_query(el: Element) -> CapacityBlockStatus:
     out: CapacityBlockStatus = {}  # type: ignore[typeddict-item]
     child_capacity_block_id = el.find("capacityBlockId")
     if child_capacity_block_id is not None:
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockStatus:
         import capo_ec2.types.capacity_block_interconnect_status
 
         out["interconnect_status"] = (
-            capo_ec2.types.capacity_block_interconnect_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_interconnect_status._deserialize_ec2_query(
                 child_interconnect_status
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlockStatus:
         import capo_ec2.types.capacity_reservation_status_set
 
         out["capacity_reservation_statuses"] = (
-            capo_ec2.types.capacity_reservation_status_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_status_set._deserialize_ec2_query(
                 child_capacity_reservation_statuses
             )
         )

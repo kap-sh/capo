@@ -44,7 +44,7 @@ class CreateMediaInsightsPipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
+def _serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
     out: dict = {}
     out["MediaInsightsPipelineConfigurationArn"] = value[
         "media_insights_pipeline_configuration_arn"
@@ -53,7 +53,7 @@ def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration
 
         out["KinesisVideoStreamSourceRuntimeConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration._serialize_json(
                 value["kinesis_video_stream_source_runtime_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata
 
         out["MediaInsightsRuntimeMetadata"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata.serialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_runtime_metadata._serialize_json(
                 value["media_insights_runtime_metadata"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration
 
         out["KinesisVideoStreamRecordingSourceRuntimeConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration._serialize_json(
                 value["kinesis_video_stream_recording_source_runtime_configuration"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration
 
         out["S3RecordingSinkRuntimeConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration._serialize_json(
                 value["s3_recording_sink_runtime_configuration"]
             )
         )
     if "tags" in value:
         import capo_chime_sdk_media_pipelines.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list._serialize_json(
             value["tags"]
         )
     if "client_request_token" in value:
@@ -92,7 +92,7 @@ def serialize_json(value: CreateMediaInsightsPipelineRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateMediaInsightsPipelineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMediaInsightsPipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_insights_pipeline_configuration_arn" in value:
         out["media_insights_pipeline_configuration_arn"] = (
@@ -104,7 +104,7 @@ def redact_sensitive(value: CreateMediaInsightsPipelineRequest) -> dict[str, Any
         import capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration
 
         out["s3_recording_sink_runtime_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration._redact_sensitive(
                 value["s3_recording_sink_runtime_configuration"]
             )
         )

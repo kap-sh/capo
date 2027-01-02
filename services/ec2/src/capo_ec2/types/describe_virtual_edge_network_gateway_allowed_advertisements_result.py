@@ -23,7 +23,7 @@ class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult:
     out: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_list
 
         out["virtual_edge_network_gateway_allowed_advertisements"] = (
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_list._deserialize_ec2_query(
                 child_virtual_edge_network_gateway_allowed_advertisements
             )
         )

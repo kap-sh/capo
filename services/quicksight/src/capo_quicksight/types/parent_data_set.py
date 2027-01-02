@@ -17,18 +17,18 @@ class ParentDataSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentDataSet) -> dict:
+def _serialize_json(value: ParentDataSet) -> dict:
     out: dict = {}
     out["DataSetArn"] = value["data_set_arn"]
     import capo_quicksight.types.input_column_list
 
-    out["InputColumns"] = capo_quicksight.types.input_column_list.serialize_json(
+    out["InputColumns"] = capo_quicksight.types.input_column_list._serialize_json(
         value["input_columns"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ParentDataSet:
+def _deserialize_json(data: dict) -> ParentDataSet:
     out: ParentDataSet = {}  # type: ignore[typeddict-item]
     if data.get("DataSetArn") is not None:
         out["data_set_arn"] = data["DataSetArn"]
@@ -37,8 +37,10 @@ def deserialize_json(data: dict) -> ParentDataSet:
     if data.get("InputColumns") is not None:
         import capo_quicksight.types.input_column_list
 
-        out["input_columns"] = capo_quicksight.types.input_column_list.deserialize_json(
-            data["InputColumns"]
+        out["input_columns"] = (
+            capo_quicksight.types.input_column_list._deserialize_json(
+                data["InputColumns"]
+            )
         )
     else:
         out["input_columns"] = []

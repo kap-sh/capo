@@ -21,7 +21,9 @@ class RouterOutputSourceEndpointAssociatedResourceDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterOutputSourceEndpointAssociatedResourceDetails:
+def _deserialize_json(
+    data: dict,
+) -> RouterOutputSourceEndpointAssociatedResourceDetails:
     out: RouterOutputSourceEndpointAssociatedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -34,7 +36,7 @@ def deserialize_json(data: dict) -> RouterOutputSourceEndpointAssociatedResource
     if data.get("state") is not None:
         import capo_mediaconnect.types.router_output_state
 
-        out["state"] = capo_mediaconnect.types.router_output_state.deserialize_json(
+        out["state"] = capo_mediaconnect.types.router_output_state._deserialize_json(
             data["state"]
         )
     else:
@@ -47,7 +49,7 @@ def deserialize_json(data: dict) -> RouterOutputSourceEndpointAssociatedResource
         import capo_mediaconnect.types.router_output_messages
 
         out["messages"] = (
-            capo_mediaconnect.types.router_output_messages.deserialize_json(
+            capo_mediaconnect.types.router_output_messages._deserialize_json(
                 data["messages"]
             )
         )

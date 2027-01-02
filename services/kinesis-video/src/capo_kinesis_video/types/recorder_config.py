@@ -23,31 +23,33 @@ class RecorderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecorderConfig) -> dict:
+def _serialize_json(value: RecorderConfig) -> dict:
     out: dict = {}
     import capo_kinesis_video.types.media_source_config
 
     out["MediaSourceConfig"] = (
-        capo_kinesis_video.types.media_source_config.serialize_json(
+        capo_kinesis_video.types.media_source_config._serialize_json(
             value["media_source_config"]
         )
     )
     if "schedule_config" in value:
         import capo_kinesis_video.types.schedule_config
 
-        out["ScheduleConfig"] = capo_kinesis_video.types.schedule_config.serialize_json(
-            value["schedule_config"]
+        out["ScheduleConfig"] = (
+            capo_kinesis_video.types.schedule_config._serialize_json(
+                value["schedule_config"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecorderConfig:
+def _deserialize_json(data: dict) -> RecorderConfig:
     out: RecorderConfig = {}  # type: ignore[typeddict-item]
     if data.get("MediaSourceConfig") is not None:
         import capo_kinesis_video.types.media_source_config
 
         out["media_source_config"] = (
-            capo_kinesis_video.types.media_source_config.deserialize_json(
+            capo_kinesis_video.types.media_source_config._deserialize_json(
                 data["MediaSourceConfig"]
             )
         )
@@ -57,20 +59,20 @@ def deserialize_json(data: dict) -> RecorderConfig:
         import capo_kinesis_video.types.schedule_config
 
         out["schedule_config"] = (
-            capo_kinesis_video.types.schedule_config.deserialize_json(
+            capo_kinesis_video.types.schedule_config._deserialize_json(
                 data["ScheduleConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecorderConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RecorderConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_source_config" in value:
         import capo_kinesis_video.types.media_source_config
 
         out["media_source_config"] = (
-            capo_kinesis_video.types.media_source_config.redact_sensitive(
+            capo_kinesis_video.types.media_source_config._redact_sensitive(
                 value["media_source_config"]
             )
         )

@@ -11,7 +11,7 @@ RecommenderRecipesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommenderRecipesList:
+def _deserialize_json(data: list) -> RecommenderRecipesList:
     import capo_customer_profiles.types.recommender_recipe
 
     out: RecommenderRecipesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecommenderRecipesList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.recommender_recipe.deserialize_json(item)
+            capo_customer_profiles.types.recommender_recipe._deserialize_json(item)
         )
     return out

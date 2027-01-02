@@ -30,25 +30,25 @@ class UpdateReportDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReportDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateReportDefinitionRequest) -> dict:
     out: dict = {}
     out["reportDescription"] = value["report_description"]
     import capo_applicationcostprofiler.types.report_frequency
 
     out["reportFrequency"] = (
-        capo_applicationcostprofiler.types.report_frequency.serialize_json(
+        capo_applicationcostprofiler.types.report_frequency._serialize_json(
             value["report_frequency"]
         )
     )
     import capo_applicationcostprofiler.types.format
 
-    out["format"] = capo_applicationcostprofiler.types.format.serialize_json(
+    out["format"] = capo_applicationcostprofiler.types.format._serialize_json(
         value["format"]
     )
     import capo_applicationcostprofiler.types.s3_location
 
     out["destinationS3Location"] = (
-        capo_applicationcostprofiler.types.s3_location.serialize_json(
+        capo_applicationcostprofiler.types.s3_location._serialize_json(
             value["destination_s3_location"]
         )
     )

@@ -20,7 +20,7 @@ class PutRecordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
     out: PutRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShardId") is not None:
         out["shard_id"] = data["ShardId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutRecordOutput:
         import capo_kinesis.types.encryption_type
 
         out["encryption_type"] = (
-            capo_kinesis.types.encryption_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )

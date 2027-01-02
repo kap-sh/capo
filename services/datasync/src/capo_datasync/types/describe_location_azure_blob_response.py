@@ -54,7 +54,7 @@ class DescribeLocationAzureBlobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
     out: DescribeLocationAzureBlobResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.azure_blob_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.azure_blob_authentication_type.deserialize_aws_json_1_1(
+            capo_datasync.types.azure_blob_authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -72,41 +72,45 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.azure_federated_identity_config
 
         out["federated_identity"] = (
-            capo_datasync.types.azure_federated_identity_config.deserialize_aws_json_1_1(
+            capo_datasync.types.azure_federated_identity_config._deserialize_aws_json_1_1(
                 data["FederatedIdentity"]
             )
         )
     if data.get("BlobType") is not None:
         import capo_datasync.types.azure_blob_type
 
-        out["blob_type"] = capo_datasync.types.azure_blob_type.deserialize_aws_json_1_1(
-            data["BlobType"]
+        out["blob_type"] = (
+            capo_datasync.types.azure_blob_type._deserialize_aws_json_1_1(
+                data["BlobType"]
+            )
         )
     if data.get("AccessTier") is not None:
         import capo_datasync.types.azure_access_tier
 
         out["access_tier"] = (
-            capo_datasync.types.azure_access_tier.deserialize_aws_json_1_1(
+            capo_datasync.types.azure_access_tier._deserialize_aws_json_1_1(
                 data["AccessTier"]
             )
         )
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_aws_json_1_1(
-            data["AgentArns"]
+        out["agent_arns"] = (
+            capo_datasync.types.agent_arn_list._deserialize_aws_json_1_1(
+                data["AgentArns"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ManagedSecretConfig") is not None:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._deserialize_aws_json_1_1(
                 data["ManagedSecretConfig"]
             )
         )
@@ -114,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._deserialize_aws_json_1_1(
                 data["CmkSecretConfig"]
             )
         )
@@ -122,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._deserialize_aws_json_1_1(
                 data["CustomSecretConfig"]
             )
         )
@@ -130,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationAzureBlobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
     out: DescribeLocationAzureBlobResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -140,7 +144,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.azure_blob_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.azure_blob_authentication_type.deserialize_cbor(
+            capo_datasync.types.azure_blob_authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -148,39 +152,39 @@ def deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.azure_federated_identity_config
 
         out["federated_identity"] = (
-            capo_datasync.types.azure_federated_identity_config.deserialize_cbor(
+            capo_datasync.types.azure_federated_identity_config._deserialize_cbor(
                 data["FederatedIdentity"]
             )
         )
     if data.get("BlobType") is not None:
         import capo_datasync.types.azure_blob_type
 
-        out["blob_type"] = capo_datasync.types.azure_blob_type.deserialize_cbor(
+        out["blob_type"] = capo_datasync.types.azure_blob_type._deserialize_cbor(
             data["BlobType"]
         )
     if data.get("AccessTier") is not None:
         import capo_datasync.types.azure_access_tier
 
-        out["access_tier"] = capo_datasync.types.azure_access_tier.deserialize_cbor(
+        out["access_tier"] = capo_datasync.types.azure_access_tier._deserialize_cbor(
             data["AccessTier"]
         )
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_cbor(
+        out["agent_arns"] = capo_datasync.types.agent_arn_list._deserialize_cbor(
             data["AgentArns"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("ManagedSecretConfig") is not None:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_cbor(
+            capo_datasync.types.managed_secret_config._deserialize_cbor(
                 data["ManagedSecretConfig"]
             )
         )
@@ -188,7 +192,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
+            capo_datasync.types.cmk_secret_config._deserialize_cbor(
                 data["CmkSecretConfig"]
             )
         )
@@ -196,7 +200,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationAzureBlobResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
+            capo_datasync.types.custom_secret_config._deserialize_cbor(
                 data["CustomSecretConfig"]
             )
         )

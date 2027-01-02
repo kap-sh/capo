@@ -9,9 +9,9 @@ CertificateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateType) -> str:
+def _serialize_json(value: CertificateType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CertificateType:
+def _deserialize_json(data: str) -> CertificateType:
     return cast(CertificateType, data)

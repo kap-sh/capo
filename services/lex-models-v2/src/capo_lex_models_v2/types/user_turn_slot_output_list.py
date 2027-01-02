@@ -11,7 +11,7 @@ UserTurnSlotOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserTurnSlotOutputList:
+def _deserialize_json(data: list) -> UserTurnSlotOutputList:
     import capo_lex_models_v2.types.user_turn_slot_output
 
     out: UserTurnSlotOutputList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UserTurnSlotOutputList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.user_turn_slot_output.deserialize_json(item)
+            capo_lex_models_v2.types.user_turn_slot_output._deserialize_json(item)
         )
     return out

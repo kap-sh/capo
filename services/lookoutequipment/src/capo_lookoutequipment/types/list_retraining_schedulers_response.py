@@ -19,13 +19,13 @@ class ListRetrainingSchedulersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRetrainingSchedulersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRetrainingSchedulersResponse:
     out: ListRetrainingSchedulersResponse = {}  # type: ignore[typeddict-item]
     if data.get("RetrainingSchedulerSummaries") is not None:
         import capo_lookoutequipment.types.retraining_scheduler_summaries
 
         out["retraining_scheduler_summaries"] = (
-            capo_lookoutequipment.types.retraining_scheduler_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.retraining_scheduler_summaries._deserialize_aws_json_1_0(
                 data["RetrainingSchedulerSummaries"]
             )
         )

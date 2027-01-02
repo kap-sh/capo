@@ -22,14 +22,14 @@ class GetReusableDelegationSetLimitResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetReusableDelegationSetLimitResponse:
+def _deserialize_xml(el: Element) -> GetReusableDelegationSetLimitResponse:
     out: GetReusableDelegationSetLimitResponse = {}  # type: ignore[typeddict-item]
     child_limit = el.find("Limit")
     if child_limit is not None:
         import capo_route_53.types.reusable_delegation_set_limit
 
         out["limit"] = (
-            capo_route_53.types.reusable_delegation_set_limit.deserialize_xml(
+            capo_route_53.types.reusable_delegation_set_limit._deserialize_xml(
                 child_limit
             )
         )

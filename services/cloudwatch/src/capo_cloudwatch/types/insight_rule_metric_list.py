@@ -11,12 +11,12 @@ InsightRuleMetricList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsightRuleMetricList) -> list:
+def _serialize_aws_json_1_0(value: InsightRuleMetricList) -> list:
     return list(value)
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InsightRuleMetricList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -26,7 +26,7 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: InsightRuleMetricList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -37,5 +37,5 @@ def serialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsightRuleMetricList) -> list:
+def _serialize_cbor(value: InsightRuleMetricList) -> list:
     return list(value)

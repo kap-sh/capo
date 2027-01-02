@@ -14,24 +14,26 @@ class AIWorkloadConfigs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIWorkloadConfigs) -> dict:
+def _serialize_aws_json_1_1(value: AIWorkloadConfigs) -> dict:
     out: dict = {}
     if "workload_spec" in value:
         import capo_sagemaker.types.workload_spec
 
-        out["WorkloadSpec"] = capo_sagemaker.types.workload_spec.serialize_aws_json_1_1(
-            value["workload_spec"]
+        out["WorkloadSpec"] = (
+            capo_sagemaker.types.workload_spec._serialize_aws_json_1_1(
+                value["workload_spec"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigs:
+def _deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigs:
     out: AIWorkloadConfigs = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadSpec") is not None:
         import capo_sagemaker.types.workload_spec
 
         out["workload_spec"] = (
-            capo_sagemaker.types.workload_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workload_spec._deserialize_aws_json_1_1(
                 data["WorkloadSpec"]
             )
         )

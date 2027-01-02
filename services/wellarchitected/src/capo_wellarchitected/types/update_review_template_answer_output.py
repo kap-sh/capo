@@ -21,7 +21,7 @@ class UpdateReviewTemplateAnswerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateReviewTemplateAnswerOutput:
+def _deserialize_json(data: dict) -> UpdateReviewTemplateAnswerOutput:
     out: UpdateReviewTemplateAnswerOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:
         out["template_arn"] = data["TemplateArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UpdateReviewTemplateAnswerOutput:
         import capo_wellarchitected.types.review_template_answer
 
         out["answer"] = (
-            capo_wellarchitected.types.review_template_answer.deserialize_json(
+            capo_wellarchitected.types.review_template_answer._deserialize_json(
                 data["Answer"]
             )
         )

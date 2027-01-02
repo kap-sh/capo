@@ -39,13 +39,13 @@ class CreateSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSpaceInput) -> dict:
+def _serialize_json(value: CreateSpaceInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["subdomain"] = value["subdomain"]
     import capo_repostspace.types.tier_level
 
-    out["tier"] = capo_repostspace.types.tier_level.serialize_json(value["tier"])
+    out["tier"] = capo_repostspace.types.tier_level._serialize_json(value["tier"])
     if "description" in value:
         out["description"] = value["description"]
     if "user_kms_key" in value:
@@ -53,21 +53,21 @@ def serialize_json(value: CreateSpaceInput) -> dict:
     if "tags" in value:
         import capo_repostspace.types.tags
 
-        out["tags"] = capo_repostspace.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_repostspace.types.tags._serialize_json(value["tags"])
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     if "supported_email_domains" in value:
         import capo_repostspace.types.supported_email_domains_parameters
 
         out["supportedEmailDomains"] = (
-            capo_repostspace.types.supported_email_domains_parameters.serialize_json(
+            capo_repostspace.types.supported_email_domains_parameters._serialize_json(
                 value["supported_email_domains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSpaceInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSpaceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: CreateSpaceInput) -> dict[str, Any]:
         import capo_repostspace.types.supported_email_domains_parameters
 
         out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_parameters.redact_sensitive(
+            capo_repostspace.types.supported_email_domains_parameters._redact_sensitive(
                 value["supported_email_domains"]
             )
         )

@@ -17,12 +17,12 @@ class DynamicPartitioningConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamicPartitioningConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DynamicPartitioningConfiguration) -> dict:
     out: dict = {}
     if "retry_options" in value:
         import capo_firehose.types.retry_options
 
-        out["RetryOptions"] = capo_firehose.types.retry_options.serialize_aws_json_1_1(
+        out["RetryOptions"] = capo_firehose.types.retry_options._serialize_aws_json_1_1(
             value["retry_options"]
         )
     if "enabled" in value:
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: DynamicPartitioningConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamicPartitioningConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DynamicPartitioningConfiguration:
     out: DynamicPartitioningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RetryOptions") is not None:
         import capo_firehose.types.retry_options
 
         out["retry_options"] = (
-            capo_firehose.types.retry_options.deserialize_aws_json_1_1(
+            capo_firehose.types.retry_options._deserialize_aws_json_1_1(
                 data["RetryOptions"]
             )
         )

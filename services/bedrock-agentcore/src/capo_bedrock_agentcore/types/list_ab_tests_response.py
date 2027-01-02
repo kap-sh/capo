@@ -16,13 +16,13 @@ class ListABTestsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListABTestsResponse:
+def _deserialize_json(data: dict) -> ListABTestsResponse:
     out: ListABTestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("abTests") is not None:
         import capo_bedrock_agentcore.types.ab_test_summary_list
 
         out["ab_tests"] = (
-            capo_bedrock_agentcore.types.ab_test_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.ab_test_summary_list._deserialize_json(
                 data["abTests"]
             )
         )

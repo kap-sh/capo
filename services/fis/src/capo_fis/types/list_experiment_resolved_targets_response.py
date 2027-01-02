@@ -19,12 +19,12 @@ class ListExperimentResolvedTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExperimentResolvedTargetsResponse:
+def _deserialize_json(data: dict) -> ListExperimentResolvedTargetsResponse:
     out: ListExperimentResolvedTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvedTargets") is not None:
         import capo_fis.types.resolved_target_list
 
-        out["resolved_targets"] = capo_fis.types.resolved_target_list.deserialize_json(
+        out["resolved_targets"] = capo_fis.types.resolved_target_list._deserialize_json(
             data["resolvedTargets"]
         )
     if data.get("nextToken") is not None:

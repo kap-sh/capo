@@ -14,13 +14,13 @@ class RedshiftQueryEngineRedshiftStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftQueryEngineRedshiftStorageConfiguration) -> dict:
+def _serialize_json(value: RedshiftQueryEngineRedshiftStorageConfiguration) -> dict:
     out: dict = {}
     out["databaseName"] = value["database_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftQueryEngineRedshiftStorageConfiguration:
+def _deserialize_json(data: dict) -> RedshiftQueryEngineRedshiftStorageConfiguration:
     out: RedshiftQueryEngineRedshiftStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:
         out["database_name"] = data["databaseName"]

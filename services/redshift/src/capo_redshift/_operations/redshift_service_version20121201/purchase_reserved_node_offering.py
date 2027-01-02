@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ReservedNodeAlreadyExists":
-            raise capo_redshift.errors.reserved_node_already_exists_fault.ReservedNodeAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.reserved_node_already_exists_fault.ReservedNodeAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeOfferingNotFound":
-            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeQuotaExceeded":
-            raise capo_redshift.errors.reserved_node_quota_exceeded_fault.ReservedNodeQuotaExceededFault.from_query(
+            raise capo_redshift.errors.reserved_node_quota_exceeded_fault.ReservedNodeQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult:
     root = fromstring(response.read())
     result = root.find("PurchaseReservedNodeOfferingResult")
-    out: capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult = capo_redshift.types.purchase_reserved_node_offering_result.deserialize_query(
+    out: capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult = capo_redshift.types.purchase_reserved_node_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult:
     root = fromstring(await response.aread())
     result = root.find("PurchaseReservedNodeOfferingResult")
-    out: capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult = capo_redshift.types.purchase_reserved_node_offering_result.deserialize_query(
+    out: capo_redshift.types.purchase_reserved_node_offering_result.PurchaseReservedNodeOfferingResult = capo_redshift.types.purchase_reserved_node_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PurchaseReservedNodeOffering"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.purchase_reserved_node_offering_message.serialize_query(
+    capo_redshift.types.purchase_reserved_node_offering_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -20,12 +20,12 @@ class UpdateProductPageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProductPageRequest) -> dict:
+def _serialize_json(value: UpdateProductPageRequest) -> dict:
     out: dict = {}
     if "display_content" in value:
         import capo_apiportal.types.display_content
 
-        out["displayContent"] = capo_apiportal.types.display_content.serialize_json(
+        out["displayContent"] = capo_apiportal.types.display_content._serialize_json(
             value["display_content"]
         )
     return out

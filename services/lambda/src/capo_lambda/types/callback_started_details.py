@@ -19,7 +19,7 @@ class CallbackStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CallbackStartedDetails:
+def _deserialize_json(data: dict) -> CallbackStartedDetails:
     out: CallbackStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("CallbackId") is not None:
         out["callback_id"] = data["CallbackId"]

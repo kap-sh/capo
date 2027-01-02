@@ -14,12 +14,12 @@ class OpsCenterIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OpsCenterIntegration:
+def _deserialize_json(data: dict) -> OpsCenterIntegration:
     out: OpsCenterIntegration = {}  # type: ignore[typeddict-item]
     if data.get("OptInStatus") is not None:
         import capo_devops_guru.types.opt_in_status
 
-        out["opt_in_status"] = capo_devops_guru.types.opt_in_status.deserialize_json(
+        out["opt_in_status"] = capo_devops_guru.types.opt_in_status._deserialize_json(
             data["OptInStatus"]
         )
     return out

@@ -22,24 +22,24 @@ class UpdateFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingsRequest) -> dict:
+def _serialize_json(value: UpdateFindingsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_securityhub.types.aws_security_finding_filters
 
         out["Filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.serialize_json(
+            capo_securityhub.types.aws_security_finding_filters._serialize_json(
                 value["filters"]
             )
         )
     if "note" in value:
         import capo_securityhub.types.note_update
 
-        out["Note"] = capo_securityhub.types.note_update.serialize_json(value["note"])
+        out["Note"] = capo_securityhub.types.note_update._serialize_json(value["note"])
     if "record_state" in value:
         import capo_securityhub.types.record_state
 
-        out["RecordState"] = capo_securityhub.types.record_state.serialize_json(
+        out["RecordState"] = capo_securityhub.types.record_state._serialize_json(
             value["record_state"]
         )
     return out

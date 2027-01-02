@@ -14,10 +14,10 @@ InterconnectState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> InterconnectState:
+def _deserialize_aws_json_1_1(data: str) -> InterconnectState:
     return cast(InterconnectState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> InterconnectState:
+def _deserialize_cbor(data: str) -> InterconnectState:
     return cast(InterconnectState, data)

@@ -9,9 +9,9 @@ PathList: TypeAlias = list["capo_inspector2.types.path.Path"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathList) -> list:
+def _serialize_json(value: PathList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PathList:
+def _deserialize_json(data: list) -> PathList:
     return [item for item in data if item is not None]

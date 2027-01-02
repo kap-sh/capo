@@ -17,28 +17,28 @@ class FileConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileConfiguration) -> dict:
+def _serialize_json(value: FileConfiguration) -> dict:
     out: dict = {}
     import capo_appintegrations.types.folder_list
 
-    out["Folders"] = capo_appintegrations.types.folder_list.serialize_json(
+    out["Folders"] = capo_appintegrations.types.folder_list._serialize_json(
         value["folders"]
     )
     if "filters" in value:
         import capo_appintegrations.types.fields_map
 
-        out["Filters"] = capo_appintegrations.types.fields_map.serialize_json(
+        out["Filters"] = capo_appintegrations.types.fields_map._serialize_json(
             value["filters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FileConfiguration:
+def _deserialize_json(data: dict) -> FileConfiguration:
     out: FileConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Folders") is not None:
         import capo_appintegrations.types.folder_list
 
-        out["folders"] = capo_appintegrations.types.folder_list.deserialize_json(
+        out["folders"] = capo_appintegrations.types.folder_list._deserialize_json(
             data["Folders"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> FileConfiguration:
     if data.get("Filters") is not None:
         import capo_appintegrations.types.fields_map
 
-        out["filters"] = capo_appintegrations.types.fields_map.deserialize_json(
+        out["filters"] = capo_appintegrations.types.fields_map._deserialize_json(
             data["Filters"]
         )
     return out

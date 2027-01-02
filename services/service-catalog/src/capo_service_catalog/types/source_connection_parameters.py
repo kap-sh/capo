@@ -16,26 +16,26 @@ class SourceConnectionParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceConnectionParameters) -> dict:
+def _serialize_aws_json_1_1(value: SourceConnectionParameters) -> dict:
     out: dict = {}
     if "code_star" in value:
         import capo_service_catalog.types.code_star_parameters
 
         out["CodeStar"] = (
-            capo_service_catalog.types.code_star_parameters.serialize_aws_json_1_1(
+            capo_service_catalog.types.code_star_parameters._serialize_aws_json_1_1(
                 value["code_star"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceConnectionParameters:
+def _deserialize_aws_json_1_1(data: dict) -> SourceConnectionParameters:
     out: SourceConnectionParameters = {}  # type: ignore[typeddict-item]
     if data.get("CodeStar") is not None:
         import capo_service_catalog.types.code_star_parameters
 
         out["code_star"] = (
-            capo_service_catalog.types.code_star_parameters.deserialize_aws_json_1_1(
+            capo_service_catalog.types.code_star_parameters._deserialize_aws_json_1_1(
                 data["CodeStar"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConnectionParameters:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceConnectionParameters) -> dict:
+def _serialize_cbor(value: SourceConnectionParameters) -> dict:
     out: dict = {}
     if "code_star" in value:
         import capo_service_catalog.types.code_star_parameters
 
         out["CodeStar"] = (
-            capo_service_catalog.types.code_star_parameters.serialize_cbor(
+            capo_service_catalog.types.code_star_parameters._serialize_cbor(
                 value["code_star"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SourceConnectionParameters:
+def _deserialize_cbor(data: dict) -> SourceConnectionParameters:
     out: SourceConnectionParameters = {}  # type: ignore[typeddict-item]
     if data.get("CodeStar") is not None:
         import capo_service_catalog.types.code_star_parameters
 
         out["code_star"] = (
-            capo_service_catalog.types.code_star_parameters.deserialize_cbor(
+            capo_service_catalog.types.code_star_parameters._deserialize_cbor(
                 data["CodeStar"]
             )
         )

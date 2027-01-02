@@ -16,13 +16,13 @@ class PullRequestStatusChangedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequestStatusChangedEventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestStatusChangedEventMetadata:
     out: PullRequestStatusChangedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestStatus") is not None:
         import capo_codecommit.types.pull_request_status_enum
 
         out["pull_request_status"] = (
-            capo_codecommit.types.pull_request_status_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_status_enum._deserialize_aws_json_1_1(
                 data["pullRequestStatus"]
             )
         )

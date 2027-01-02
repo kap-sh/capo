@@ -22,7 +22,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Application) -> dict:
+def _serialize_aws_json_1_1(value: Application) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -31,17 +31,17 @@ def serialize_aws_json_1_1(value: Application) -> dict:
     if "args" in value:
         import capo_emr.types.string_list
 
-        out["Args"] = capo_emr.types.string_list.serialize_aws_json_1_1(value["args"])
+        out["Args"] = capo_emr.types.string_list._serialize_aws_json_1_1(value["args"])
     if "additional_info" in value:
         import capo_emr.types.string_map
 
-        out["AdditionalInfo"] = capo_emr.types.string_map.serialize_aws_json_1_1(
+        out["AdditionalInfo"] = capo_emr.types.string_map._serialize_aws_json_1_1(
             value["additional_info"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Application:
+def _deserialize_aws_json_1_1(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -50,11 +50,11 @@ def deserialize_aws_json_1_1(data: dict) -> Application:
     if data.get("Args") is not None:
         import capo_emr.types.string_list
 
-        out["args"] = capo_emr.types.string_list.deserialize_aws_json_1_1(data["Args"])
+        out["args"] = capo_emr.types.string_list._deserialize_aws_json_1_1(data["Args"])
     if data.get("AdditionalInfo") is not None:
         import capo_emr.types.string_map
 
-        out["additional_info"] = capo_emr.types.string_map.deserialize_aws_json_1_1(
+        out["additional_info"] = capo_emr.types.string_map._deserialize_aws_json_1_1(
             data["AdditionalInfo"]
         )
     return out

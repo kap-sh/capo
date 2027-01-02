@@ -26,7 +26,7 @@ class DeleteEntitlementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEntitlementRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteEntitlementRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -34,10 +34,10 @@ def serialize_aws_json_1_0(value: DeleteEntitlementRequest) -> dict:
     out["connectorId"] = value["connector_id"]
     import capo_evs.types.entitlement_type
 
-    out["entitlementType"] = capo_evs.types.entitlement_type.serialize_aws_json_1_0(
+    out["entitlementType"] = capo_evs.types.entitlement_type._serialize_aws_json_1_0(
         value["entitlement_type"]
     )
     import capo_evs.types.vm_id_list
 
-    out["vmIds"] = capo_evs.types.vm_id_list.serialize_aws_json_1_0(value["vm_ids"])
+    out["vmIds"] = capo_evs.types.vm_id_list._serialize_aws_json_1_0(value["vm_ids"])
     return out

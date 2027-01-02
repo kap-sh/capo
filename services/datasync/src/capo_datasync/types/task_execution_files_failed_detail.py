@@ -20,7 +20,7 @@ class TaskExecutionFilesFailedDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesFailedDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesFailedDetail:
     out: TaskExecutionFilesFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("Prepare") is not None:
         out["prepare"] = data["Prepare"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionFilesFailedDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskExecutionFilesFailedDetail:
+def _deserialize_cbor(data: dict) -> TaskExecutionFilesFailedDetail:
     out: TaskExecutionFilesFailedDetail = {}  # type: ignore[typeddict-item]
     if data.get("Prepare") is not None:
         out["prepare"] = data["Prepare"]

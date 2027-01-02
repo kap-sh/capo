@@ -16,39 +16,39 @@ class EmergencyCallingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmergencyCallingConfiguration) -> dict:
+def _serialize_json(value: EmergencyCallingConfiguration) -> dict:
     out: dict = {}
     if "dnis" in value:
         import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list
 
         out["DNIS"] = (
-            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list.serialize_json(
+            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list._serialize_json(
                 value["dnis"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmergencyCallingConfiguration:
+def _deserialize_json(data: dict) -> EmergencyCallingConfiguration:
     out: EmergencyCallingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DNIS") is not None:
         import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list
 
         out["dnis"] = (
-            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list.deserialize_json(
+            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list._deserialize_json(
                 data["DNIS"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EmergencyCallingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: EmergencyCallingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dnis" in value:
         import capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list
 
         out["dnis"] = (
-            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list.redact_sensitive(
+            capo_chime_sdk_voice.types.dnis_emergency_calling_configuration_list._redact_sensitive(
                 value["dnis"]
             )
         )

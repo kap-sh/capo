@@ -20,7 +20,7 @@ class WaypointOptimizationTimeBreakdown(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaypointOptimizationTimeBreakdown:
+def _deserialize_json(data: dict) -> WaypointOptimizationTimeBreakdown:
     out: WaypointOptimizationTimeBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("RestDuration") is not None:
         out["rest_duration"] = data["RestDuration"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> WaypointOptimizationTimeBreakdown:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationTimeBreakdown) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationTimeBreakdown) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_duration" in value:
         out["rest_duration"] = "*** Sensitive Data Redacted ***"

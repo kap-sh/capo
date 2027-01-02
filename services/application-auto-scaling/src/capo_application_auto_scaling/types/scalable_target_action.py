@@ -20,7 +20,7 @@ class ScalableTargetAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalableTargetAction) -> dict:
+def _serialize_aws_json_1_1(value: ScalableTargetAction) -> dict:
     out: dict = {}
     if "min_capacity" in value:
         out["MinCapacity"] = value["min_capacity"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ScalableTargetAction) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScalableTargetAction:
+def _deserialize_aws_json_1_1(data: dict) -> ScalableTargetAction:
     out: ScalableTargetAction = {}  # type: ignore[typeddict-item]
     if data.get("MinCapacity") is not None:
         out["min_capacity"] = data["MinCapacity"]

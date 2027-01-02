@@ -8,11 +8,11 @@ class Annotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Annotation) -> dict:
+def _serialize_json(value: Annotation) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Annotation:
+def _deserialize_json(data: dict) -> Annotation:
     out: Annotation = {}  # type: ignore[typeddict-item]
     return out

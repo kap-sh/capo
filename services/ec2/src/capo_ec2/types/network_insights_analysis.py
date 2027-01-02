@@ -72,7 +72,7 @@ class NetworkInsightsAnalysis(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
     out: NetworkInsightsAnalysis = {}  # type: ignore[typeddict-item]
     child_network_insights_analysis_id = el.find("networkInsightsAnalysisId")
     if child_network_insights_analysis_id is not None:
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
         import capo_ec2.types.value_string_list
 
         out["additional_accounts"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_additional_accounts
             )
         )
@@ -100,28 +100,28 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
     if child_filter_in_arns is not None:
         import capo_ec2.types.arn_list
 
-        out["filter_in_arns"] = capo_ec2.types.arn_list.deserialize_ec2_query(
+        out["filter_in_arns"] = capo_ec2.types.arn_list._deserialize_ec2_query(
             child_filter_in_arns
         )
     child_filter_out_arns = el.find("filterOutArnSet")
     if child_filter_out_arns is not None:
         import capo_ec2.types.arn_list
 
-        out["filter_out_arns"] = capo_ec2.types.arn_list.deserialize_ec2_query(
+        out["filter_out_arns"] = capo_ec2.types.arn_list._deserialize_ec2_query(
             child_filter_out_arns
         )
     child_start_date = el.find("startDate")
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.analysis_status
 
-        out["status"] = capo_ec2.types.analysis_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.analysis_status._deserialize_ec2_query(
             child_status
         )
     child_status_message = el.find("statusMessage")
@@ -140,7 +140,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
         import capo_ec2.types.path_component_list
 
         out["forward_path_components"] = (
-            capo_ec2.types.path_component_list.deserialize_ec2_query(
+            capo_ec2.types.path_component_list._deserialize_ec2_query(
                 child_forward_path_components
             )
         )
@@ -149,7 +149,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
         import capo_ec2.types.path_component_list
 
         out["return_path_components"] = (
-            capo_ec2.types.path_component_list.deserialize_ec2_query(
+            capo_ec2.types.path_component_list._deserialize_ec2_query(
                 child_return_path_components
             )
         )
@@ -157,7 +157,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
     if child_explanations is not None:
         import capo_ec2.types.explanation_list
 
-        out["explanations"] = capo_ec2.types.explanation_list.deserialize_ec2_query(
+        out["explanations"] = capo_ec2.types.explanation_list._deserialize_ec2_query(
             child_explanations
         )
     child_alternate_path_hints = el.find("alternatePathHintSet")
@@ -165,7 +165,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
         import capo_ec2.types.alternate_path_hint_list
 
         out["alternate_path_hints"] = (
-            capo_ec2.types.alternate_path_hint_list.deserialize_ec2_query(
+            capo_ec2.types.alternate_path_hint_list._deserialize_ec2_query(
                 child_alternate_path_hints
             )
         )
@@ -174,7 +174,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
         import capo_ec2.types.value_string_list
 
         out["suggested_accounts"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_suggested_accounts
             )
         )
@@ -182,5 +182,5 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysis:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

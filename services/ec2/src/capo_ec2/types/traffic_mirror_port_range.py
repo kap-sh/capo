@@ -18,7 +18,7 @@ class TrafficMirrorPortRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorPortRange:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorPortRange:
     out: TrafficMirrorPortRange = {}  # type: ignore[typeddict-item]
     child_from_port = el.find("fromPort")
     if child_from_port is not None:

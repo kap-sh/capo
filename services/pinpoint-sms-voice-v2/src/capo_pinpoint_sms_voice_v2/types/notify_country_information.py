@@ -29,7 +29,7 @@ class NotifyCountryInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
+def _deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
     out: NotifyCountryInformation = {}  # type: ignore[typeddict-item]
     if data.get("IsoCountryCode") is not None:
         out["iso_country_code"] = data["IsoCountryCode"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
         import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
 
         out["supported_channels"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list._deserialize_aws_json_1_0(
                 data["SupportedChannels"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
         import capo_pinpoint_sms_voice_v2.types.notify_use_case_list
 
         out["supported_use_cases"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_use_case_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_use_case_list._deserialize_aws_json_1_0(
                 data["SupportedUseCases"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
         import capo_pinpoint_sms_voice_v2.types.notify_tier_list
 
         out["supported_tiers"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_tier_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_tier_list._deserialize_aws_json_1_0(
                 data["SupportedTiers"]
             )
         )

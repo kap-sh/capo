@@ -50,7 +50,7 @@ class TrainingSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
+def _serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
     out: dict = {}
     if "training_image" in value:
         out["TrainingImage"] = value["training_image"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.hyper_parameter_specifications
 
         out["SupportedHyperParameters"] = (
-            capo_sagemaker.types.hyper_parameter_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_specifications._serialize_aws_json_1_1(
                 value["supported_hyper_parameters"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.training_instance_types
 
         out["SupportedTrainingInstanceTypes"] = (
-            capo_sagemaker.types.training_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_types._serialize_aws_json_1_1(
                 value["supported_training_instance_types"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.metric_definition_list
 
         out["MetricDefinitions"] = (
-            capo_sagemaker.types.metric_definition_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._serialize_aws_json_1_1(
                 value["metric_definitions"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.channel_specifications
 
         out["TrainingChannels"] = (
-            capo_sagemaker.types.channel_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.channel_specifications._serialize_aws_json_1_1(
                 value["training_channels"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_job_objectives
 
         out["SupportedTuningJobObjectiveMetrics"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objectives.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objectives._serialize_aws_json_1_1(
                 value["supported_tuning_job_objective_metrics"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_1(value: TrainingSpecification) -> dict:
         import capo_sagemaker.types.additional_s3_data_source
 
         out["AdditionalS3DataSource"] = (
-            capo_sagemaker.types.additional_s3_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_s3_data_source._serialize_aws_json_1_1(
                 value["additional_s3_data_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
     out: TrainingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TrainingImage") is not None:
         out["training_image"] = data["TrainingImage"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.hyper_parameter_specifications
 
         out["supported_hyper_parameters"] = (
-            capo_sagemaker.types.hyper_parameter_specifications.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_specifications._deserialize_aws_json_1_1(
                 data["SupportedHyperParameters"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.training_instance_types
 
         out["supported_training_instance_types"] = (
-            capo_sagemaker.types.training_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_types._deserialize_aws_json_1_1(
                 data["SupportedTrainingInstanceTypes"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.metric_definition_list
 
         out["metric_definitions"] = (
-            capo_sagemaker.types.metric_definition_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._deserialize_aws_json_1_1(
                 data["MetricDefinitions"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.channel_specifications
 
         out["training_channels"] = (
-            capo_sagemaker.types.channel_specifications.deserialize_aws_json_1_1(
+            capo_sagemaker.types.channel_specifications._deserialize_aws_json_1_1(
                 data["TrainingChannels"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.hyper_parameter_tuning_job_objectives
 
         out["supported_tuning_job_objective_metrics"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objectives.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objectives._deserialize_aws_json_1_1(
                 data["SupportedTuningJobObjectiveMetrics"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingSpecification:
         import capo_sagemaker.types.additional_s3_data_source
 
         out["additional_s3_data_source"] = (
-            capo_sagemaker.types.additional_s3_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_s3_data_source._deserialize_aws_json_1_1(
                 data["AdditionalS3DataSource"]
             )
         )

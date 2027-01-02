@@ -14,6 +14,6 @@ class GetSolFunctionInstanceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolFunctionInstanceInput) -> dict:
+def _serialize_json(value: GetSolFunctionInstanceInput) -> dict:
     out: dict = {}
     return out

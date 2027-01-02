@@ -20,7 +20,7 @@ class TooManyApplicationsException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TooManyApplicationsException_:
+def _deserialize_query(el: Element) -> TooManyApplicationsException_:
     out: TooManyApplicationsException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -51,7 +51,7 @@ class TooManyApplicationsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyApplicationsException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

@@ -17,7 +17,7 @@ class CreateCloneConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCloneConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateCloneConfiguration) -> dict:
     out: dict = {}
     if "parent_volume_id" in value:
         out["ParentVolumeId"] = value["parent_volume_id"]

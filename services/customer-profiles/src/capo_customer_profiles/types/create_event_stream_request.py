@@ -22,11 +22,13 @@ class CreateEventStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventStreamRequest) -> dict:
+def _serialize_json(value: CreateEventStreamRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out

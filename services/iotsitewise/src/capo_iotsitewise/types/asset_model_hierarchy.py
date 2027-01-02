@@ -22,7 +22,7 @@ class AssetModelHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelHierarchy) -> dict:
+def _serialize_json(value: AssetModelHierarchy) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -33,7 +33,7 @@ def serialize_json(value: AssetModelHierarchy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetModelHierarchy:
+def _deserialize_json(data: dict) -> AssetModelHierarchy:
     out: AssetModelHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

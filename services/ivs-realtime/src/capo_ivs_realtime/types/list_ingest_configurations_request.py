@@ -27,7 +27,7 @@ class ListIngestConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestConfigurationsRequest) -> dict:
+def _serialize_json(value: ListIngestConfigurationsRequest) -> dict:
     out: dict = {}
     if "filter_by_stage_arn" in value:
         out["filterByStageArn"] = value["filter_by_stage_arn"]

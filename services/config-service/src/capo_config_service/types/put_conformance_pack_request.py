@@ -57,7 +57,7 @@ class PutConformancePackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConformancePackRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutConformancePackRequest) -> dict:
     out: dict = {}
     out["ConformancePackName"] = value["conformance_pack_name"]
     if "template_s3_uri" in value:
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: PutConformancePackRequest) -> dict:
         import capo_config_service.types.conformance_pack_input_parameters
 
         out["ConformancePackInputParameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameters._serialize_aws_json_1_1(
                 value["conformance_pack_input_parameters"]
             )
         )
@@ -80,21 +80,21 @@ def serialize_aws_json_1_1(value: PutConformancePackRequest) -> dict:
         import capo_config_service.types.template_ssm_document_details
 
         out["TemplateSSMDocumentDetails"] = (
-            capo_config_service.types.template_ssm_document_details.serialize_aws_json_1_1(
+            capo_config_service.types.template_ssm_document_details._serialize_aws_json_1_1(
                 value["template_ssm_document_details"]
             )
         )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "source" in value:
         import capo_config_service.types.conformance_pack_source
 
         out["Source"] = (
-            capo_config_service.types.conformance_pack_source.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_source._serialize_aws_json_1_1(
                 value["source"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: PutConformancePackRequest) -> dict:
         import capo_config_service.types.conformance_pack_scope
 
         out["Scope"] = (
-            capo_config_service.types.conformance_pack_scope.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_scope._serialize_aws_json_1_1(
                 value["scope"]
             )
         )

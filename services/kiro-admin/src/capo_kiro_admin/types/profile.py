@@ -33,7 +33,7 @@ class Profile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Profile:
+def _deserialize_aws_json_1_0(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> Profile:
         import capo_kiro_admin.types.identity_details
 
         out["identity_details"] = (
-            capo_kiro_admin.types.identity_details.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.identity_details._deserialize_aws_json_1_0(
                 data["identityDetails"]
             )
         )
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_0(data: dict) -> Profile:
     if data.get("status") is not None:
         import capo_kiro_admin.types.profile_status
 
-        out["status"] = capo_kiro_admin.types.profile_status.deserialize_aws_json_1_0(
+        out["status"] = capo_kiro_admin.types.profile_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("creditPools") is not None:
         import capo_kiro_admin.types.credit_pool_list
 
         out["credit_pools"] = (
-            capo_kiro_admin.types.credit_pool_list.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.credit_pool_list._deserialize_aws_json_1_0(
                 data["creditPools"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> Profile:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Profile:
+def _deserialize_cbor(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> Profile:
         import capo_kiro_admin.types.identity_details
 
         out["identity_details"] = (
-            capo_kiro_admin.types.identity_details.deserialize_cbor(
+            capo_kiro_admin.types.identity_details._deserialize_cbor(
                 data["identityDetails"]
             )
         )
@@ -94,25 +94,25 @@ def deserialize_cbor(data: dict) -> Profile:
     if data.get("status") is not None:
         import capo_kiro_admin.types.profile_status
 
-        out["status"] = capo_kiro_admin.types.profile_status.deserialize_cbor(
+        out["status"] = capo_kiro_admin.types.profile_status._deserialize_cbor(
             data["status"]
         )
     if data.get("creditPools") is not None:
         import capo_kiro_admin.types.credit_pool_list
 
-        out["credit_pools"] = capo_kiro_admin.types.credit_pool_list.deserialize_cbor(
+        out["credit_pools"] = capo_kiro_admin.types.credit_pool_list._deserialize_cbor(
             data["creditPools"]
         )
     return out
 
 
-def redact_sensitive(value: Profile) -> dict[str, Any]:
+def _redact_sensitive(value: Profile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_details" in value:
         import capo_kiro_admin.types.identity_details
 
         out["identity_details"] = (
-            capo_kiro_admin.types.identity_details.redact_sensitive(
+            capo_kiro_admin.types.identity_details._redact_sensitive(
                 value["identity_details"]
             )
         )

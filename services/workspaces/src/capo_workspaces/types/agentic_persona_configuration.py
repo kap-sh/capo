@@ -56,7 +56,7 @@ class AgenticPersonaConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
     out: AgenticPersonaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_model_id_list
 
         out["model_ids"] = (
-            capo_workspaces.types.agentic_model_id_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_model_id_list._deserialize_aws_json_1_1(
                 data["ModelIds"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_connector_id_list
 
         out["agentic_connector_ids"] = (
-            capo_workspaces.types.agentic_connector_id_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_id_list._deserialize_aws_json_1_1(
                 data["AgenticConnectorIds"]
             )
         )
@@ -94,14 +94,14 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_context_id_list
 
         out["agentic_context_ids"] = (
-            capo_workspaces.types.agentic_context_id_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_id_list._deserialize_aws_json_1_1(
                 data["AgenticContextIds"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     else:
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_management_mode._deserialize_aws_json_1_1(
                 data["AgenticManagementMode"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
+def _deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
     out: AgenticPersonaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -143,8 +143,10 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
     if data.get("ModelIds") is not None:
         import capo_workspaces.types.agentic_model_id_list
 
-        out["model_ids"] = capo_workspaces.types.agentic_model_id_list.deserialize_cbor(
-            data["ModelIds"]
+        out["model_ids"] = (
+            capo_workspaces.types.agentic_model_id_list._deserialize_cbor(
+                data["ModelIds"]
+            )
         )
     else:
         out["model_ids"] = []
@@ -152,7 +154,7 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_connector_id_list
 
         out["agentic_connector_ids"] = (
-            capo_workspaces.types.agentic_connector_id_list.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_id_list._deserialize_cbor(
                 data["AgenticConnectorIds"]
             )
         )
@@ -160,14 +162,14 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_context_id_list
 
         out["agentic_context_ids"] = (
-            capo_workspaces.types.agentic_context_id_list.deserialize_cbor(
+            capo_workspaces.types.agentic_context_id_list._deserialize_cbor(
                 data["AgenticContextIds"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     else:
@@ -182,7 +184,7 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+            capo_workspaces.types.agentic_management_mode._deserialize_cbor(
                 data["AgenticManagementMode"]
             )
         )

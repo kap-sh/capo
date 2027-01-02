@@ -24,9 +24,9 @@ OperatorPropertiesKeys: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperatorPropertiesKeys) -> str:
+def _serialize_json(value: OperatorPropertiesKeys) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OperatorPropertiesKeys:
+def _deserialize_json(data: str) -> OperatorPropertiesKeys:
     return cast(OperatorPropertiesKeys, data)

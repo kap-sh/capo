@@ -18,13 +18,13 @@ class UpdateAgreementAcceptanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgreementAcceptanceOutput:
+def _deserialize_json(data: dict) -> UpdateAgreementAcceptanceOutput:
     out: UpdateAgreementAcceptanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementAcceptance") is not None:
         import capo_endusermessaging.types.agreement_acceptance
 
         out["agreement_acceptance"] = (
-            capo_endusermessaging.types.agreement_acceptance.deserialize_json(
+            capo_endusermessaging.types.agreement_acceptance._deserialize_json(
                 data["agreementAcceptance"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> UpdateAgreementAcceptanceOutput:
     return out
 
 
-def redact_sensitive(value: UpdateAgreementAcceptanceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgreementAcceptanceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agreement_acceptance" in value:
         import capo_endusermessaging.types.agreement_acceptance
 
         out["agreement_acceptance"] = (
-            capo_endusermessaging.types.agreement_acceptance.redact_sensitive(
+            capo_endusermessaging.types.agreement_acceptance._redact_sensitive(
                 value["agreement_acceptance"]
             )
         )

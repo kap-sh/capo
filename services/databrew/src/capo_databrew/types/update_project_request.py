@@ -19,11 +19,11 @@ class UpdateProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProjectRequest) -> dict:
+def _serialize_json(value: UpdateProjectRequest) -> dict:
     out: dict = {}
     if "sample" in value:
         import capo_databrew.types.sample
 
-        out["Sample"] = capo_databrew.types.sample.serialize_json(value["sample"])
+        out["Sample"] = capo_databrew.types.sample._serialize_json(value["sample"])
     out["RoleArn"] = value["role_arn"]
     return out

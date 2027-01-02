@@ -24,12 +24,12 @@ class KxSavedownStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxSavedownStorageConfiguration) -> dict:
+def _serialize_json(value: KxSavedownStorageConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_finspace.types.kx_savedown_storage_type
 
-        out["type"] = capo_finspace.types.kx_savedown_storage_type.serialize_json(
+        out["type"] = capo_finspace.types.kx_savedown_storage_type._serialize_json(
             value["type"]
         )
     if "size" in value:
@@ -39,12 +39,12 @@ def serialize_json(value: KxSavedownStorageConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KxSavedownStorageConfiguration:
+def _deserialize_json(data: dict) -> KxSavedownStorageConfiguration:
     out: KxSavedownStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_finspace.types.kx_savedown_storage_type
 
-        out["type"] = capo_finspace.types.kx_savedown_storage_type.deserialize_json(
+        out["type"] = capo_finspace.types.kx_savedown_storage_type._deserialize_json(
             data["type"]
         )
     if data.get("size") is not None:

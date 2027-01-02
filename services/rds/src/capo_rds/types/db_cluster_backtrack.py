@@ -27,7 +27,7 @@ class DBClusterBacktrack(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterBacktrack:
+def _deserialize_query(el: Element) -> DBClusterBacktrack:
     out: DBClusterBacktrack = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")
     if child_db_cluster_identifier is not None:
@@ -39,14 +39,14 @@ def deserialize_query(el: Element) -> DBClusterBacktrack:
     if child_backtrack_to is not None:
         import capo_rds.types.t_stamp
 
-        out["backtrack_to"] = capo_rds.types.t_stamp.deserialize_query(
+        out["backtrack_to"] = capo_rds.types.t_stamp._deserialize_query(
             child_backtrack_to
         )
     child_backtracked_from = el.find("BacktrackedFrom")
     if child_backtracked_from is not None:
         import capo_rds.types.t_stamp
 
-        out["backtracked_from"] = capo_rds.types.t_stamp.deserialize_query(
+        out["backtracked_from"] = capo_rds.types.t_stamp._deserialize_query(
             child_backtracked_from
         )
     child_backtrack_request_creation_time = el.find("BacktrackRequestCreationTime")
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> DBClusterBacktrack:
         import capo_rds.types.t_stamp
 
         out["backtrack_request_creation_time"] = (
-            capo_rds.types.t_stamp.deserialize_query(
+            capo_rds.types.t_stamp._deserialize_query(
                 child_backtrack_request_creation_time
             )
         )

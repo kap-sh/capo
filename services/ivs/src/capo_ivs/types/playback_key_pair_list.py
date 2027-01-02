@@ -11,12 +11,12 @@ PlaybackKeyPairList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlaybackKeyPairList:
+def _deserialize_json(data: list) -> PlaybackKeyPairList:
     import capo_ivs.types.playback_key_pair_summary
 
     out: PlaybackKeyPairList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs.types.playback_key_pair_summary.deserialize_json(item))
+        out.append(capo_ivs.types.playback_key_pair_summary._deserialize_json(item))
     return out

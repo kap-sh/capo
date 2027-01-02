@@ -14,13 +14,13 @@ class RedshiftDataShareAssetSourceEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftDataShareAssetSourceEntry) -> dict:
+def _serialize_json(value: RedshiftDataShareAssetSourceEntry) -> dict:
     out: dict = {}
     out["DataShareArn"] = value["data_share_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftDataShareAssetSourceEntry:
+def _deserialize_json(data: dict) -> RedshiftDataShareAssetSourceEntry:
     out: RedshiftDataShareAssetSourceEntry = {}  # type: ignore[typeddict-item]
     if data.get("DataShareArn") is not None:
         out["data_share_arn"] = data["DataShareArn"]

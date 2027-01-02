@@ -15,9 +15,9 @@ IntentFilterComparisonOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterComparisonOperator) -> str:
+def _serialize_json(value: IntentFilterComparisonOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IntentFilterComparisonOperator:
+def _deserialize_json(data: str) -> IntentFilterComparisonOperator:
     return cast(IntentFilterComparisonOperator, data)

@@ -11,7 +11,7 @@ BusinessSupportSubscriptionContractList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BusinessSupportSubscriptionContractList:
+def _deserialize_aws_json_1_0(data: list) -> BusinessSupportSubscriptionContractList:
     import capo_billing.types.business_support_subscription_contract
 
     out: BusinessSupportSubscriptionContractList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BusinessSupportSubscriptionContractL
         if item is None:
             continue
         out.append(
-            capo_billing.types.business_support_subscription_contract.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_subscription_contract._deserialize_aws_json_1_0(
                 item
             )
         )

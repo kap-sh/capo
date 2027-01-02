@@ -16,14 +16,14 @@ class DataSetColumnIdMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetColumnIdMapping) -> dict:
+def _serialize_json(value: DataSetColumnIdMapping) -> dict:
     out: dict = {}
     out["SourceColumnId"] = value["source_column_id"]
     out["TargetColumnId"] = value["target_column_id"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSetColumnIdMapping:
+def _deserialize_json(data: dict) -> DataSetColumnIdMapping:
     out: DataSetColumnIdMapping = {}  # type: ignore[typeddict-item]
     if data.get("SourceColumnId") is not None:
         out["source_column_id"] = data["SourceColumnId"]

@@ -28,7 +28,7 @@ class DescribeLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeLimitsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeLimitsOutput:
     out: DescribeLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountMaxReadCapacityUnits") is not None:
         out["account_max_read_capacity_units"] = data["AccountMaxReadCapacityUnits"]

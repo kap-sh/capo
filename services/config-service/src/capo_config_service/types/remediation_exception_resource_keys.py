@@ -11,20 +11,20 @@ RemediationExceptionResourceKeys: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationExceptionResourceKeys) -> list:
+def _serialize_aws_json_1_1(value: RemediationExceptionResourceKeys) -> list:
     import capo_config_service.types.remediation_exception_resource_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.remediation_exception_resource_key.serialize_aws_json_1_1(
+            capo_config_service.types.remediation_exception_resource_key._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RemediationExceptionResourceKeys:
+def _deserialize_aws_json_1_1(data: list) -> RemediationExceptionResourceKeys:
     import capo_config_service.types.remediation_exception_resource_key
 
     out: RemediationExceptionResourceKeys = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> RemediationExceptionResourceKeys:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.remediation_exception_resource_key.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_exception_resource_key._deserialize_aws_json_1_1(
                 item
             )
         )

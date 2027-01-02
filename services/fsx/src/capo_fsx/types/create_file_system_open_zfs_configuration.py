@@ -66,7 +66,7 @@ class CreateFileSystemOpenZFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
     out: dict = {}
     if "automatic_backup_retention_days" in value:
         out["AutomaticBackupRetentionDays"] = value["automatic_backup_retention_days"]
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
         import capo_fsx.types.open_zfs_deployment_type
 
         out["DeploymentType"] = (
-            capo_fsx.types.open_zfs_deployment_type.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
         import capo_fsx.types.disk_iops_configuration
 
         out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration._serialize_aws_json_1_1(
                 value["disk_iops_configuration"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
         import capo_fsx.types.open_zfs_create_root_volume_configuration
 
         out["RootVolumeConfiguration"] = (
-            capo_fsx.types.open_zfs_create_root_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_create_root_volume_configuration._serialize_aws_json_1_1(
                 value["root_volume_configuration"]
             )
         )
@@ -115,14 +115,14 @@ def serialize_aws_json_1_1(value: CreateFileSystemOpenZFSConfiguration) -> dict:
     if "route_table_ids" in value:
         import capo_fsx.types.route_table_ids
 
-        out["RouteTableIds"] = capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
+        out["RouteTableIds"] = capo_fsx.types.route_table_ids._serialize_aws_json_1_1(
             value["route_table_ids"]
         )
     if "read_cache_configuration" in value:
         import capo_fsx.types.open_zfs_read_cache_configuration
 
         out["ReadCacheConfiguration"] = (
-            capo_fsx.types.open_zfs_read_cache_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_read_cache_configuration._serialize_aws_json_1_1(
                 value["read_cache_configuration"]
             )
         )

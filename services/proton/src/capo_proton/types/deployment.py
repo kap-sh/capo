@@ -65,7 +65,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Deployment:
+def _deserialize_aws_json_1_0(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types._prelude.timestamp
 
         out["target_resource_created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["targetResourceCreatedAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["completedAt"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types.deployment_state
 
         out["initial_state"] = (
-            capo_proton.types.deployment_state.deserialize_aws_json_1_0(
+            capo_proton.types.deployment_state._deserialize_aws_json_1_0(
                 data["initialState"]
             )
         )
@@ -163,27 +163,27 @@ def deserialize_aws_json_1_0(data: dict) -> Deployment:
         import capo_proton.types.deployment_state
 
         out["target_state"] = (
-            capo_proton.types.deployment_state.deserialize_aws_json_1_0(
+            capo_proton.types.deployment_state._deserialize_aws_json_1_0(
                 data["targetState"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Deployment) -> dict[str, Any]:
+def _redact_sensitive(value: Deployment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_status_message" in value:
         out["deployment_status_message"] = "*** Sensitive Data Redacted ***"
     if "initial_state" in value:
         import capo_proton.types.deployment_state
 
-        out["initial_state"] = capo_proton.types.deployment_state.redact_sensitive(
+        out["initial_state"] = capo_proton.types.deployment_state._redact_sensitive(
             value["initial_state"]
         )
     if "target_state" in value:
         import capo_proton.types.deployment_state
 
-        out["target_state"] = capo_proton.types.deployment_state.redact_sensitive(
+        out["target_state"] = capo_proton.types.deployment_state._redact_sensitive(
             value["target_state"]
         )
     return out

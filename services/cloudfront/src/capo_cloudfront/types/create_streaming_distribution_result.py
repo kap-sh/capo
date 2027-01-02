@@ -23,14 +23,14 @@ class CreateStreamingDistributionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateStreamingDistributionResult:
+def _deserialize_xml(el: Element) -> CreateStreamingDistributionResult:
     out: CreateStreamingDistributionResult = {}  # type: ignore[typeddict-item]
     child_streaming_distribution = el.find("StreamingDistribution")
     if child_streaming_distribution is not None:
         import capo_cloudfront.types.streaming_distribution
 
         out["streaming_distribution"] = (
-            capo_cloudfront.types.streaming_distribution.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution._deserialize_xml(
                 child_streaming_distribution
             )
         )

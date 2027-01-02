@@ -17,12 +17,12 @@ class GetCrawlersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCrawlersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCrawlersResponse:
     out: GetCrawlersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Crawlers") is not None:
         import capo_glue.types.crawler_list
 
-        out["crawlers"] = capo_glue.types.crawler_list.deserialize_aws_json_1_1(
+        out["crawlers"] = capo_glue.types.crawler_list._deserialize_aws_json_1_1(
             data["Crawlers"]
         )
     if data.get("NextToken") is not None:

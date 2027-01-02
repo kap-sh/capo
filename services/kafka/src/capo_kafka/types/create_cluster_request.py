@@ -63,27 +63,27 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterRequest) -> dict:
+def _serialize_json(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "broker_node_group_info" in value:
         import capo_kafka.types.broker_node_group_info
 
         out["brokerNodeGroupInfo"] = (
-            capo_kafka.types.broker_node_group_info.serialize_json(
+            capo_kafka.types.broker_node_group_info._serialize_json(
                 value["broker_node_group_info"]
             )
         )
     if "rebalancing" in value:
         import capo_kafka.types.rebalancing
 
-        out["rebalancing"] = capo_kafka.types.rebalancing.serialize_json(
+        out["rebalancing"] = capo_kafka.types.rebalancing._serialize_json(
             value["rebalancing"]
         )
     if "client_authentication" in value:
         import capo_kafka.types.client_authentication
 
         out["clientAuthentication"] = (
-            capo_kafka.types.client_authentication.serialize_json(
+            capo_kafka.types.client_authentication._serialize_json(
                 value["client_authentication"]
             )
         )
@@ -92,25 +92,27 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     if "configuration_info" in value:
         import capo_kafka.types.configuration_info
 
-        out["configurationInfo"] = capo_kafka.types.configuration_info.serialize_json(
+        out["configurationInfo"] = capo_kafka.types.configuration_info._serialize_json(
             value["configuration_info"]
         )
     if "encryption_info" in value:
         import capo_kafka.types.encryption_info
 
-        out["encryptionInfo"] = capo_kafka.types.encryption_info.serialize_json(
+        out["encryptionInfo"] = capo_kafka.types.encryption_info._serialize_json(
             value["encryption_info"]
         )
     if "enhanced_monitoring" in value:
         import capo_kafka.types.enhanced_monitoring
 
-        out["enhancedMonitoring"] = capo_kafka.types.enhanced_monitoring.serialize_json(
-            value["enhanced_monitoring"]
+        out["enhancedMonitoring"] = (
+            capo_kafka.types.enhanced_monitoring._serialize_json(
+                value["enhanced_monitoring"]
+            )
         )
     if "open_monitoring" in value:
         import capo_kafka.types.open_monitoring_info
 
-        out["openMonitoring"] = capo_kafka.types.open_monitoring_info.serialize_json(
+        out["openMonitoring"] = capo_kafka.types.open_monitoring_info._serialize_json(
             value["open_monitoring"]
         )
     if "kafka_version" in value:
@@ -118,7 +120,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     if "logging_info" in value:
         import capo_kafka.types.logging_info
 
-        out["loggingInfo"] = capo_kafka.types.logging_info.serialize_json(
+        out["loggingInfo"] = capo_kafka.types.logging_info._serialize_json(
             value["logging_info"]
         )
     if "number_of_broker_nodes" in value:
@@ -126,11 +128,11 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     if "storage_mode" in value:
         import capo_kafka.types.storage_mode
 
-        out["storageMode"] = capo_kafka.types.storage_mode.serialize_json(
+        out["storageMode"] = capo_kafka.types.storage_mode._serialize_json(
             value["storage_mode"]
         )
     return out

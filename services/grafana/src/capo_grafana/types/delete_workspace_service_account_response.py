@@ -16,7 +16,7 @@ class DeleteWorkspaceServiceAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkspaceServiceAccountResponse:
+def _deserialize_json(data: dict) -> DeleteWorkspaceServiceAccountResponse:
     out: DeleteWorkspaceServiceAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccountId") is not None:
         out["service_account_id"] = data["serviceAccountId"]

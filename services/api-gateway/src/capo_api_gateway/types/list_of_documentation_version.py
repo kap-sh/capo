@@ -11,12 +11,12 @@ ListOfDocumentationVersion: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfDocumentationVersion:
+def _deserialize_json(data: list) -> ListOfDocumentationVersion:
     import capo_api_gateway.types.documentation_version
 
     out: ListOfDocumentationVersion = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.documentation_version.deserialize_json(item))
+        out.append(capo_api_gateway.types.documentation_version._deserialize_json(item))
     return out

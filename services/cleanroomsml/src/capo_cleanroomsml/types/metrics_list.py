@@ -11,16 +11,18 @@ MetricsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsList) -> list:
+def _serialize_json(value: MetricsList) -> list:
     import capo_cleanroomsml.types.shared_audience_metrics
 
     out: list = []
     for item in value:
-        out.append(capo_cleanroomsml.types.shared_audience_metrics.serialize_json(item))
+        out.append(
+            capo_cleanroomsml.types.shared_audience_metrics._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> MetricsList:
+def _deserialize_json(data: list) -> MetricsList:
     import capo_cleanroomsml.types.shared_audience_metrics
 
     out: MetricsList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> MetricsList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.shared_audience_metrics.deserialize_json(item)
+            capo_cleanroomsml.types.shared_audience_metrics._deserialize_json(item)
         )
     return out

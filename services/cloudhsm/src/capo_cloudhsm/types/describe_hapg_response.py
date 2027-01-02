@@ -38,7 +38,7 @@ class DescribeHapgResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
     out: DescribeHapgResponse = {}  # type: ignore[typeddict-item]
     if data.get("HapgArn") is not None:
         out["hapg_arn"] = data["HapgArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
         import capo_cloudhsm.types.hsm_list
 
         out["hsms_last_action_failed"] = (
-            capo_cloudhsm.types.hsm_list.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.hsm_list._deserialize_aws_json_1_1(
                 data["HsmsLastActionFailed"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
         import capo_cloudhsm.types.hsm_list
 
         out["hsms_pending_deletion"] = (
-            capo_cloudhsm.types.hsm_list.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.hsm_list._deserialize_aws_json_1_1(
                 data["HsmsPendingDeletion"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
         import capo_cloudhsm.types.hsm_list
 
         out["hsms_pending_registration"] = (
-            capo_cloudhsm.types.hsm_list.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.hsm_list._deserialize_aws_json_1_1(
                 data["HsmsPendingRegistration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
         import capo_cloudhsm.types.partition_serial_list
 
         out["partition_serial_list"] = (
-            capo_cloudhsm.types.partition_serial_list.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.partition_serial_list._deserialize_aws_json_1_1(
                 data["PartitionSerialList"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
         import capo_cloudhsm.types.cloud_hsm_object_state
 
         out["state"] = (
-            capo_cloudhsm.types.cloud_hsm_object_state.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.cloud_hsm_object_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )

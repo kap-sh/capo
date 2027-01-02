@@ -64,7 +64,7 @@ class GetImagesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImagesInput) -> dict:
+def _serialize_json(value: GetImagesInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -73,21 +73,21 @@ def serialize_json(value: GetImagesInput) -> dict:
     import capo_kinesis_video_archived_media.types.image_selector_type
 
     out["ImageSelectorType"] = (
-        capo_kinesis_video_archived_media.types.image_selector_type.serialize_json(
+        capo_kinesis_video_archived_media.types.image_selector_type._serialize_json(
             value["image_selector_type"]
         )
     )
     import capo_kinesis_video_archived_media.types.timestamp
 
     out["StartTimestamp"] = (
-        capo_kinesis_video_archived_media.types.timestamp.serialize_json(
+        capo_kinesis_video_archived_media.types.timestamp._serialize_json(
             value["start_timestamp"]
         )
     )
     import capo_kinesis_video_archived_media.types.timestamp
 
     out["EndTimestamp"] = (
-        capo_kinesis_video_archived_media.types.timestamp.serialize_json(
+        capo_kinesis_video_archived_media.types.timestamp._serialize_json(
             value["end_timestamp"]
         )
     )
@@ -95,14 +95,14 @@ def serialize_json(value: GetImagesInput) -> dict:
         out["SamplingInterval"] = value["sampling_interval"]
     import capo_kinesis_video_archived_media.types.format
 
-    out["Format"] = capo_kinesis_video_archived_media.types.format.serialize_json(
+    out["Format"] = capo_kinesis_video_archived_media.types.format._serialize_json(
         value["format"]
     )
     if "format_config" in value:
         import capo_kinesis_video_archived_media.types.format_config
 
         out["FormatConfig"] = (
-            capo_kinesis_video_archived_media.types.format_config.serialize_json(
+            capo_kinesis_video_archived_media.types.format_config._serialize_json(
                 value["format_config"]
             )
         )

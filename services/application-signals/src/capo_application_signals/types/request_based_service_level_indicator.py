@@ -26,13 +26,13 @@ class RequestBasedServiceLevelIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicator:
+def _deserialize_json(data: dict) -> RequestBasedServiceLevelIndicator:
     out: RequestBasedServiceLevelIndicator = {}  # type: ignore[typeddict-item]
     if data.get("RequestBasedSliMetric") is not None:
         import capo_application_signals.types.request_based_service_level_indicator_metric
 
         out["request_based_sli_metric"] = (
-            capo_application_signals.types.request_based_service_level_indicator_metric.deserialize_json(
+            capo_application_signals.types.request_based_service_level_indicator_metric._deserialize_json(
                 data["RequestBasedSliMetric"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicator:
         import capo_application_signals.types.service_level_indicator_comparison_operator
 
         out["comparison_operator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.deserialize_json(
+            capo_application_signals.types.service_level_indicator_comparison_operator._deserialize_json(
                 data["ComparisonOperator"]
             )
         )

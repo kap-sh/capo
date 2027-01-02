@@ -9,9 +9,9 @@ UriSeparator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UriSeparator) -> str:
+def _serialize_json(value: UriSeparator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UriSeparator:
+def _deserialize_json(data: str) -> UriSeparator:
     return cast(UriSeparator, data)

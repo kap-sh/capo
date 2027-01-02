@@ -54,7 +54,7 @@ class Peering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Peering:
+def _deserialize_json(data: dict) -> Peering:
     out: Peering = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> Peering:
     if data.get("PeeringType") is not None:
         import capo_networkmanager.types.peering_type
 
-        out["peering_type"] = capo_networkmanager.types.peering_type.deserialize_json(
+        out["peering_type"] = capo_networkmanager.types.peering_type._deserialize_json(
             data["PeeringType"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.peering_state
 
-        out["state"] = capo_networkmanager.types.peering_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.peering_state._deserialize_json(
             data["State"]
         )
     if data.get("EdgeLocation") is not None:
@@ -83,18 +83,18 @@ def deserialize_json(data: dict) -> Peering:
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastModificationErrors") is not None:
         import capo_networkmanager.types.peering_error_list
 
         out["last_modification_errors"] = (
-            capo_networkmanager.types.peering_error_list.deserialize_json(
+            capo_networkmanager.types.peering_error_list._deserialize_json(
                 data["LastModificationErrors"]
             )
         )

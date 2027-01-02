@@ -11,7 +11,7 @@ AwsStepFunctionStateMachineLoggingConfigurationDestinationsList: TypeAlias = lis
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsStepFunctionStateMachineLoggingConfigurationDestinationsList,
 ) -> list:
     import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details.serialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsStepFunctionStateMachineLoggingConfigurationDestinationsList:
     import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details.deserialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_details._deserialize_json(
                 item
             )
         )

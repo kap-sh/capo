@@ -14,10 +14,10 @@ class TagResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TagResourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TagResourceResponse:
     out: TagResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_dax.types.tag_list
 
-        out["tags"] = capo_dax.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_dax.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     return out

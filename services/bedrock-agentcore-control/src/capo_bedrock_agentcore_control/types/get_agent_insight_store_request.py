@@ -14,6 +14,6 @@ class GetAgentInsightStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentInsightStoreRequest) -> dict:
+def _serialize_json(value: GetAgentInsightStoreRequest) -> dict:
     out: dict = {}
     return out

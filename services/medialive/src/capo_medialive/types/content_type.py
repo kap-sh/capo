@@ -7,5 +7,5 @@ ContentType: TypeAlias = Literal["image/jpeg",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ContentType:
+def _deserialize_json(data: str) -> ContentType:
     return cast(ContentType, data)

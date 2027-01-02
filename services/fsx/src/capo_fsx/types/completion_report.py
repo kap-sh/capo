@@ -23,7 +23,7 @@ class CompletionReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompletionReport) -> dict:
+def _serialize_aws_json_1_1(value: CompletionReport) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -32,19 +32,19 @@ def serialize_aws_json_1_1(value: CompletionReport) -> dict:
     if "format" in value:
         import capo_fsx.types.report_format
 
-        out["Format"] = capo_fsx.types.report_format.serialize_aws_json_1_1(
+        out["Format"] = capo_fsx.types.report_format._serialize_aws_json_1_1(
             value["format"]
         )
     if "scope" in value:
         import capo_fsx.types.report_scope
 
-        out["Scope"] = capo_fsx.types.report_scope.serialize_aws_json_1_1(
+        out["Scope"] = capo_fsx.types.report_scope._serialize_aws_json_1_1(
             value["scope"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CompletionReport:
+def _deserialize_aws_json_1_1(data: dict) -> CompletionReport:
     out: CompletionReport = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -53,13 +53,13 @@ def deserialize_aws_json_1_1(data: dict) -> CompletionReport:
     if data.get("Format") is not None:
         import capo_fsx.types.report_format
 
-        out["format"] = capo_fsx.types.report_format.deserialize_aws_json_1_1(
+        out["format"] = capo_fsx.types.report_format._deserialize_aws_json_1_1(
             data["Format"]
         )
     if data.get("Scope") is not None:
         import capo_fsx.types.report_scope
 
-        out["scope"] = capo_fsx.types.report_scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_fsx.types.report_scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     return out

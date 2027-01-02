@@ -21,7 +21,7 @@ class DBClusterBacktrackMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterBacktrackMessage:
+def _deserialize_query(el: Element) -> DBClusterBacktrackMessage:
     out: DBClusterBacktrackMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DBClusterBacktrackMessage:
         import capo_rds.types.db_cluster_backtrack_list
 
         out["db_cluster_backtracks"] = (
-            capo_rds.types.db_cluster_backtrack_list.deserialize_query(
+            capo_rds.types.db_cluster_backtrack_list._deserialize_query(
                 child_db_cluster_backtracks
             )
         )

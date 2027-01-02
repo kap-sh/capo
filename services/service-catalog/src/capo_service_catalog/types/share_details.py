@@ -19,13 +19,13 @@ class ShareDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShareDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ShareDetails:
     out: ShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulShares") is not None:
         import capo_service_catalog.types.successful_shares
 
         out["successful_shares"] = (
-            capo_service_catalog.types.successful_shares.deserialize_aws_json_1_1(
+            capo_service_catalog.types.successful_shares._deserialize_aws_json_1_1(
                 data["SuccessfulShares"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ShareDetails:
         import capo_service_catalog.types.share_errors
 
         out["share_errors"] = (
-            capo_service_catalog.types.share_errors.deserialize_aws_json_1_1(
+            capo_service_catalog.types.share_errors._deserialize_aws_json_1_1(
                 data["ShareErrors"]
             )
         )
@@ -41,20 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> ShareDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ShareDetails:
+def _deserialize_cbor(data: dict) -> ShareDetails:
     out: ShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulShares") is not None:
         import capo_service_catalog.types.successful_shares
 
         out["successful_shares"] = (
-            capo_service_catalog.types.successful_shares.deserialize_cbor(
+            capo_service_catalog.types.successful_shares._deserialize_cbor(
                 data["SuccessfulShares"]
             )
         )
     if data.get("ShareErrors") is not None:
         import capo_service_catalog.types.share_errors
 
-        out["share_errors"] = capo_service_catalog.types.share_errors.deserialize_cbor(
+        out["share_errors"] = capo_service_catalog.types.share_errors._deserialize_cbor(
             data["ShareErrors"]
         )
     return out

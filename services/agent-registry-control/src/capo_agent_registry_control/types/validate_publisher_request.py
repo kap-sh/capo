@@ -14,6 +14,6 @@ class ValidatePublisherRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatePublisherRequest) -> dict:
+def _serialize_json(value: ValidatePublisherRequest) -> dict:
     out: dict = {}
     return out

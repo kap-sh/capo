@@ -22,7 +22,7 @@ class EntityDisplayData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityDisplayData:
+def _deserialize_aws_json_1_1(data: dict) -> EntityDisplayData:
     out: EntityDisplayData = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityDisplayData:
     return out
 
 
-def redact_sensitive(value: EntityDisplayData) -> dict[str, Any]:
+def _redact_sensitive(value: EntityDisplayData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_name" in value:
         out["user_name"] = "*** Sensitive Data Redacted ***"

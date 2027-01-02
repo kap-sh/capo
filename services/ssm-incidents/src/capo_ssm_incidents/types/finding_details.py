@@ -30,12 +30,12 @@ FindingDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingDetails:
+def _deserialize_json(data: dict) -> FindingDetails:
     if data.get("codeDeployDeployment") is not None:
         import capo_ssm_incidents.types.code_deploy_deployment
 
         return {
-            "codeDeployDeployment": capo_ssm_incidents.types.code_deploy_deployment.deserialize_json(
+            "codeDeployDeployment": capo_ssm_incidents.types.code_deploy_deployment._deserialize_json(
                 data["codeDeployDeployment"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_ssm_incidents.types.cloud_formation_stack_update
 
         return {
-            "cloudFormationStackUpdate": capo_ssm_incidents.types.cloud_formation_stack_update.deserialize_json(
+            "cloudFormationStackUpdate": capo_ssm_incidents.types.cloud_formation_stack_update._deserialize_json(
                 data["cloudFormationStackUpdate"]
             )
         }

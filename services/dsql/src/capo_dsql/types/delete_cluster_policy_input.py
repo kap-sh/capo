@@ -18,6 +18,6 @@ class DeleteClusterPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteClusterPolicyInput) -> dict:
+def _serialize_json(value: DeleteClusterPolicyInput) -> dict:
     out: dict = {}
     return out

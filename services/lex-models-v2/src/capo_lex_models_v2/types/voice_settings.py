@@ -17,24 +17,24 @@ class VoiceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceSettings) -> dict:
+def _serialize_json(value: VoiceSettings) -> dict:
     out: dict = {}
     if "engine" in value:
         import capo_lex_models_v2.types.voice_engine
 
-        out["engine"] = capo_lex_models_v2.types.voice_engine.serialize_json(
+        out["engine"] = capo_lex_models_v2.types.voice_engine._serialize_json(
             value["engine"]
         )
     out["voiceId"] = value["voice_id"]
     return out
 
 
-def deserialize_json(data: dict) -> VoiceSettings:
+def _deserialize_json(data: dict) -> VoiceSettings:
     out: VoiceSettings = {}  # type: ignore[typeddict-item]
     if data.get("engine") is not None:
         import capo_lex_models_v2.types.voice_engine
 
-        out["engine"] = capo_lex_models_v2.types.voice_engine.deserialize_json(
+        out["engine"] = capo_lex_models_v2.types.voice_engine._deserialize_json(
             data["engine"]
         )
     if data.get("voiceId") is not None:

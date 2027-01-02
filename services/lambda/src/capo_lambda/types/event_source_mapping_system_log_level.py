@@ -10,9 +10,9 @@ EventSourceMappingSystemLogLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceMappingSystemLogLevel) -> str:
+def _serialize_json(value: EventSourceMappingSystemLogLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventSourceMappingSystemLogLevel:
+def _deserialize_json(data: str) -> EventSourceMappingSystemLogLevel:
     return cast(EventSourceMappingSystemLogLevel, data)

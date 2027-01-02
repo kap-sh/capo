@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ReservedCacheNodeNotFound":
-            raise capo_elasticache.errors.reserved_cache_node_not_found_fault.ReservedCacheNodeNotFoundFault.from_query(
+            raise capo_elasticache.errors.reserved_cache_node_not_found_fault.ReservedCacheNodeNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeReservedCacheNodesResult")
     out: capo_elasticache.types.reserved_cache_node_message.ReservedCacheNodeMessage = (
-        capo_elasticache.types.reserved_cache_node_message.deserialize_query(
+        capo_elasticache.types.reserved_cache_node_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeReservedCacheNodesResult")
     out: capo_elasticache.types.reserved_cache_node_message.ReservedCacheNodeMessage = (
-        capo_elasticache.types.reserved_cache_node_message.deserialize_query(
+        capo_elasticache.types.reserved_cache_node_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeReservedCacheNodes"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.describe_reserved_cache_nodes_message.serialize_query(
+    capo_elasticache.types.describe_reserved_cache_nodes_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

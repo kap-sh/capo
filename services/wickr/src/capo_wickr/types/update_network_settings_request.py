@@ -17,11 +17,11 @@ class UpdateNetworkSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
+def _serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.network_settings
 
-    out["settings"] = capo_wickr.types.network_settings.serialize_json(
+    out["settings"] = capo_wickr.types.network_settings._serialize_json(
         value["settings"]
     )
     return out

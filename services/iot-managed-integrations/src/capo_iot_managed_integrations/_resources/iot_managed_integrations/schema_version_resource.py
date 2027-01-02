@@ -96,7 +96,7 @@ class SchemaVersionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchemaVersion")
         )
         input_: capo_iot_managed_integrations.types.get_schema_version_request.GetSchemaVersionRequest = {
@@ -184,7 +184,7 @@ class SchemaVersionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSchemaVersions")
         )
         input_: capo_iot_managed_integrations.types.list_schema_versions_request.ListSchemaVersionsRequest = {
@@ -270,7 +270,7 @@ class AsyncSchemaVersionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSchemaVersion")
         )
         input_: capo_iot_managed_integrations.types.get_schema_version_request.GetSchemaVersionRequest = {
@@ -359,7 +359,7 @@ class AsyncSchemaVersionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSchemaVersions")
         )
         input_: capo_iot_managed_integrations.types.list_schema_versions_request.ListSchemaVersionsRequest = {

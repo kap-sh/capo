@@ -28,7 +28,7 @@ class SendChatIntegrationEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendChatIntegrationEventRequest) -> dict:
+def _serialize_json(value: SendChatIntegrationEventRequest) -> dict:
     out: dict = {}
     out["SourceId"] = value["source_id"]
     out["DestinationId"] = value["destination_id"]
@@ -36,12 +36,12 @@ def serialize_json(value: SendChatIntegrationEventRequest) -> dict:
         out["Subtype"] = value["subtype"]
     import capo_connect.types.chat_event
 
-    out["Event"] = capo_connect.types.chat_event.serialize_json(value["event"])
+    out["Event"] = capo_connect.types.chat_event._serialize_json(value["event"])
     if "new_session_details" in value:
         import capo_connect.types.new_session_details
 
         out["NewSessionDetails"] = (
-            capo_connect.types.new_session_details.serialize_json(
+            capo_connect.types.new_session_details._serialize_json(
                 value["new_session_details"]
             )
         )

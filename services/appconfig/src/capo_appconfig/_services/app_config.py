@@ -259,7 +259,7 @@ class AppConfigClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppConfigClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -336,7 +336,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_appconfig.types.create_application_request.CreateApplicationRequest = {
@@ -421,7 +421,7 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.create_configuration_profile_request
 
-            return capo_appconfig.types.create_configuration_profile_request.redact_sensitive(
+            return capo_appconfig.types.create_configuration_profile_request._redact_sensitive(
                 input_
             )
 
@@ -430,9 +430,9 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.configuration_profile
 
-            return capo_appconfig.types.configuration_profile.redact_sensitive(output)
+            return capo_appconfig.types.configuration_profile._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConfigurationProfile",
@@ -520,7 +520,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeploymentStrategy")
         )
         input_: capo_appconfig.types.create_deployment_strategy_request.CreateDeploymentStrategyRequest = {
@@ -592,7 +592,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_appconfig.types.create_environment_request.CreateEnvironmentRequest = {
@@ -680,7 +680,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExperimentDefinition")
         )
         input_: capo_appconfig.types.create_experiment_definition_request.CreateExperimentDefinitionRequest = {
@@ -751,7 +751,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExtension")
         )
         input_: capo_appconfig.types.create_extension_request.CreateExtensionRequest = {
@@ -820,7 +820,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExtensionAssociation")
         )
         input_: capo_appconfig.types.create_extension_association_request.CreateExtensionAssociationRequest = {
@@ -902,7 +902,7 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.create_hosted_configuration_version_request
 
-            return capo_appconfig.types.create_hosted_configuration_version_request.redact_sensitive(
+            return capo_appconfig.types.create_hosted_configuration_version_request._redact_sensitive(
                 input_
             )
 
@@ -911,11 +911,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.hosted_configuration_version
 
-            return capo_appconfig.types.hosted_configuration_version.redact_sensitive(
+            return capo_appconfig.types.hosted_configuration_version._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateHostedConfigurationVersion",
@@ -981,7 +981,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_appconfig.types.delete_application_request.DeleteApplicationRequest = {
@@ -1039,7 +1039,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationProfile")
         )
         input_: capo_appconfig.types.delete_configuration_profile_request.DeleteConfigurationProfileRequest = {
@@ -1093,7 +1093,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeploymentStrategy")
         )
         input_: capo_appconfig.types.delete_deployment_strategy_request.DeleteDeploymentStrategyRequest = {
@@ -1151,7 +1151,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_appconfig.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -1210,7 +1210,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperimentDefinition")
         )
         input_: capo_appconfig.types.delete_experiment_definition_request.DeleteExperimentDefinitionRequest = {
@@ -1260,7 +1260,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExtension")
         )
         input_: capo_appconfig.types.delete_extension_request.DeleteExtensionRequest = {
@@ -1307,7 +1307,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExtensionAssociation")
         )
         input_: capo_appconfig.types.delete_extension_association_request.DeleteExtensionAssociationRequest = {
@@ -1362,7 +1362,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHostedConfigurationVersion")
         )
         input_: capo_appconfig.types.delete_hosted_configuration_version_request.DeleteHostedConfigurationVersionRequest = {
@@ -1402,7 +1402,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
 
@@ -1450,7 +1450,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_appconfig.types.get_application_request.GetApplicationRequest = {
@@ -1516,9 +1516,9 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.configuration
 
-            return capo_appconfig.types.configuration.redact_sensitive(output)
+            return capo_appconfig.types.configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConfiguration", redact_output=_redact_output),
         )
@@ -1584,9 +1584,9 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.configuration_profile
 
-            return capo_appconfig.types.configuration_profile.redact_sensitive(output)
+            return capo_appconfig.types.configuration_profile._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConfigurationProfile", redact_output=_redact_output),
         )
@@ -1637,7 +1637,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_appconfig.types.get_deployment_request.GetDeploymentRequest = {
@@ -1758,7 +1758,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentStrategy")
         )
         input_: capo_appconfig.types.get_deployment_strategy_request.GetDeploymentStrategyRequest = {
@@ -1811,7 +1811,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_appconfig.types.get_environment_request.GetEnvironmentRequest = {
@@ -1934,7 +1934,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExperimentDefinition")
         )
         input_: capo_appconfig.types.get_experiment_definition_request.GetExperimentDefinitionRequest = {
@@ -1990,7 +1990,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExperimentRun")
         )
         input_: capo_appconfig.types.get_experiment_run_request.GetExperimentRunRequest = {
@@ -2039,7 +2039,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExtension")
         )
         input_: capo_appconfig.types.get_extension_request.GetExtensionRequest = {
@@ -2088,7 +2088,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExtensionAssociation")
         )
         input_: capo_appconfig.types.get_extension_association_request.GetExtensionAssociationRequest = {
@@ -2150,11 +2150,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.hosted_configuration_version
 
-            return capo_appconfig.types.hosted_configuration_version.redact_sensitive(
+            return capo_appconfig.types.hosted_configuration_version._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetHostedConfigurationVersion", redact_output=_redact_output
@@ -2211,7 +2211,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_appconfig.types.list_applications_request.ListApplicationsRequest = {}
@@ -2296,7 +2296,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationProfiles")
         )
         input_: capo_appconfig.types.list_configuration_profiles_request.ListConfigurationProfilesRequest = {
@@ -2381,7 +2381,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_appconfig.types.list_deployments_request.ListDeploymentsRequest = {
@@ -2466,7 +2466,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentStrategies")
         )
         input_: capo_appconfig.types.list_deployment_strategies_request.ListDeploymentStrategiesRequest = {}
@@ -2545,7 +2545,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_appconfig.types.list_environments_request.ListEnvironmentsRequest = {
@@ -2644,7 +2644,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperimentDefinitions")
         )
         input_: capo_appconfig.types.list_experiment_definitions_request.ListExperimentDefinitionsRequest = {}
@@ -2755,7 +2755,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperimentRunEvents")
         )
         input_: capo_appconfig.types.list_experiment_run_events_request.ListExperimentRunEventsRequest = {
@@ -2850,7 +2850,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperimentRuns")
         )
         input_: capo_appconfig.types.list_experiment_runs_request.ListExperimentRunsRequest = {
@@ -2945,7 +2945,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExtensionAssociations")
         )
         input_: capo_appconfig.types.list_extension_associations_request.ListExtensionAssociationsRequest = {}
@@ -3033,7 +3033,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExtensions")
         )
         input_: capo_appconfig.types.list_extensions_request.ListExtensionsRequest = {}
@@ -3124,7 +3124,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHostedConfigurationVersions")
         )
         input_: capo_appconfig.types.list_hosted_configuration_versions_request.ListHostedConfigurationVersionsRequest = {
@@ -3210,7 +3210,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appconfig.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3285,11 +3285,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.start_deployment_request
 
-            return capo_appconfig.types.start_deployment_request.redact_sensitive(
+            return capo_appconfig.types.start_deployment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDeployment", redact_input=_redact_input),
         )
@@ -3379,11 +3379,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.start_experiment_run_request
 
-            return capo_appconfig.types.start_experiment_run_request.redact_sensitive(
+            return capo_appconfig.types.start_experiment_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartExperimentRun", redact_input=_redact_input),
         )
@@ -3452,7 +3452,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDeployment")
         )
         input_: capo_appconfig.types.stop_deployment_request.StopDeploymentRequest = {
@@ -3525,11 +3525,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.stop_experiment_run_request
 
-            return capo_appconfig.types.stop_experiment_run_request.redact_sensitive(
+            return capo_appconfig.types.stop_experiment_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopExperimentRun", redact_input=_redact_input),
         )
@@ -3589,7 +3589,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appconfig.types.tag_resource_request.TagResourceRequest = {
@@ -3643,7 +3643,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appconfig.types.untag_resource_request.UntagResourceRequest = {
@@ -3694,7 +3694,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_appconfig.types.update_account_settings_request.UpdateAccountSettingsRequest = {}
@@ -3751,7 +3751,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_appconfig.types.update_application_request.UpdateApplicationRequest = {
@@ -3829,7 +3829,7 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.update_configuration_profile_request
 
-            return capo_appconfig.types.update_configuration_profile_request.redact_sensitive(
+            return capo_appconfig.types.update_configuration_profile_request._redact_sensitive(
                 input_
             )
 
@@ -3838,9 +3838,9 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.configuration_profile
 
-            return capo_appconfig.types.configuration_profile.redact_sensitive(output)
+            return capo_appconfig.types.configuration_profile._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateConfigurationProfile",
@@ -3926,7 +3926,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeploymentStrategy")
         )
         input_: capo_appconfig.types.update_deployment_strategy_request.UpdateDeploymentStrategyRequest = {
@@ -3995,7 +3995,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_appconfig.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -4076,7 +4076,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExperimentDefinition")
         )
         input_: capo_appconfig.types.update_experiment_definition_request.UpdateExperimentDefinitionRequest = {
@@ -4164,11 +4164,11 @@ class AppConfigClient:
         ) -> dict[str, Any]:
             import capo_appconfig.types.update_experiment_run_request
 
-            return capo_appconfig.types.update_experiment_run_request.redact_sensitive(
+            return capo_appconfig.types.update_experiment_run_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateExperimentRun", redact_input=_redact_input),
         )
@@ -4233,7 +4233,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExtension")
         )
         input_: capo_appconfig.types.update_extension_request.UpdateExtensionRequest = {
@@ -4292,7 +4292,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExtensionAssociation")
         )
         input_: capo_appconfig.types.update_extension_association_request.UpdateExtensionAssociationRequest = {
@@ -4349,7 +4349,7 @@ class AppConfigClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateConfiguration")
         )
         input_: capo_appconfig.types.validate_configuration_request.ValidateConfigurationRequest = {

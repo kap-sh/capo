@@ -147,13 +147,13 @@ class ManagedInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
     out: dict = {}
     if "block_device_mappings" in value:
         import capo_workspaces_instances.types.block_device_mappings
 
         out["BlockDeviceMappings"] = (
-            capo_workspaces_instances.types.block_device_mappings.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.block_device_mappings._serialize_aws_json_1_0(
                 value["block_device_mappings"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.capacity_reservation_specification
 
         out["CapacityReservationSpecification"] = (
-            capo_workspaces_instances.types.capacity_reservation_specification.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.capacity_reservation_specification._serialize_aws_json_1_0(
                 value["capacity_reservation_specification"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.cpu_options_request
 
         out["CpuOptions"] = (
-            capo_workspaces_instances.types.cpu_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.cpu_options_request._serialize_aws_json_1_0(
                 value["cpu_options"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.credit_specification_request
 
         out["CreditSpecification"] = (
-            capo_workspaces_instances.types.credit_specification_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.credit_specification_request._serialize_aws_json_1_0(
                 value["credit_specification"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.enclave_options_request
 
         out["EnclaveOptions"] = (
-            capo_workspaces_instances.types.enclave_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.enclave_options_request._serialize_aws_json_1_0(
                 value["enclave_options"]
             )
         )
@@ -199,7 +199,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.hibernation_options_request
 
         out["HibernationOptions"] = (
-            capo_workspaces_instances.types.hibernation_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.hibernation_options_request._serialize_aws_json_1_0(
                 value["hibernation_options"]
             )
         )
@@ -207,7 +207,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.iam_instance_profile_specification
 
         out["IamInstanceProfile"] = (
-            capo_workspaces_instances.types.iam_instance_profile_specification.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.iam_instance_profile_specification._serialize_aws_json_1_0(
                 value["iam_instance_profile"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_market_options_request
 
         out["InstanceMarketOptions"] = (
-            capo_workspaces_instances.types.instance_market_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_market_options_request._serialize_aws_json_1_0(
                 value["instance_market_options"]
             )
         )
@@ -227,7 +227,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["Ipv6Addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ipv6_addresses._serialize_aws_json_1_0(
                 value["ipv6_addresses"]
             )
         )
@@ -241,7 +241,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.license_specifications
 
         out["LicenseSpecifications"] = (
-            capo_workspaces_instances.types.license_specifications.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.license_specifications._serialize_aws_json_1_0(
                 value["license_specifications"]
             )
         )
@@ -249,7 +249,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_maintenance_options_request
 
         out["MaintenanceOptions"] = (
-            capo_workspaces_instances.types.instance_maintenance_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_maintenance_options_request._serialize_aws_json_1_0(
                 value["maintenance_options"]
             )
         )
@@ -257,7 +257,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_metadata_options_request
 
         out["MetadataOptions"] = (
-            capo_workspaces_instances.types.instance_metadata_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_metadata_options_request._serialize_aws_json_1_0(
                 value["metadata_options"]
             )
         )
@@ -265,7 +265,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.run_instances_monitoring_enabled
 
         out["Monitoring"] = (
-            capo_workspaces_instances.types.run_instances_monitoring_enabled.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.run_instances_monitoring_enabled._serialize_aws_json_1_0(
                 value["monitoring"]
             )
         )
@@ -273,7 +273,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.network_interfaces
 
         out["NetworkInterfaces"] = (
-            capo_workspaces_instances.types.network_interfaces.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.network_interfaces._serialize_aws_json_1_0(
                 value["network_interfaces"]
             )
         )
@@ -281,7 +281,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_network_performance_options_request
 
         out["NetworkPerformanceOptions"] = (
-            capo_workspaces_instances.types.instance_network_performance_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_network_performance_options_request._serialize_aws_json_1_0(
                 value["network_performance_options"]
             )
         )
@@ -289,7 +289,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.placement
 
         out["Placement"] = (
-            capo_workspaces_instances.types.placement.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.placement._serialize_aws_json_1_0(
                 value["placement"]
             )
         )
@@ -297,7 +297,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.private_dns_name_options_request
 
         out["PrivateDnsNameOptions"] = (
-            capo_workspaces_instances.types.private_dns_name_options_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.private_dns_name_options_request._serialize_aws_json_1_0(
                 value["private_dns_name_options"]
             )
         )
@@ -309,7 +309,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_workspaces_instances.types.security_group_ids.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.security_group_ids._serialize_aws_json_1_0(
                 value["security_group_ids"]
             )
         )
@@ -317,7 +317,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.security_group_names
 
         out["SecurityGroups"] = (
-            capo_workspaces_instances.types.security_group_names.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.security_group_names._serialize_aws_json_1_0(
                 value["security_groups"]
             )
         )
@@ -327,7 +327,7 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.tag_specifications
 
         out["TagSpecifications"] = (
-            capo_workspaces_instances.types.tag_specifications.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.tag_specifications._serialize_aws_json_1_0(
                 value["tag_specifications"]
             )
         )
@@ -337,13 +337,13 @@ def serialize_aws_json_1_0(value: ManagedInstanceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ManagedInstanceRequest) -> dict:
+def _serialize_cbor(value: ManagedInstanceRequest) -> dict:
     out: dict = {}
     if "block_device_mappings" in value:
         import capo_workspaces_instances.types.block_device_mappings
 
         out["BlockDeviceMappings"] = (
-            capo_workspaces_instances.types.block_device_mappings.serialize_cbor(
+            capo_workspaces_instances.types.block_device_mappings._serialize_cbor(
                 value["block_device_mappings"]
             )
         )
@@ -351,7 +351,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.capacity_reservation_specification
 
         out["CapacityReservationSpecification"] = (
-            capo_workspaces_instances.types.capacity_reservation_specification.serialize_cbor(
+            capo_workspaces_instances.types.capacity_reservation_specification._serialize_cbor(
                 value["capacity_reservation_specification"]
             )
         )
@@ -359,7 +359,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.cpu_options_request
 
         out["CpuOptions"] = (
-            capo_workspaces_instances.types.cpu_options_request.serialize_cbor(
+            capo_workspaces_instances.types.cpu_options_request._serialize_cbor(
                 value["cpu_options"]
             )
         )
@@ -367,7 +367,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.credit_specification_request
 
         out["CreditSpecification"] = (
-            capo_workspaces_instances.types.credit_specification_request.serialize_cbor(
+            capo_workspaces_instances.types.credit_specification_request._serialize_cbor(
                 value["credit_specification"]
             )
         )
@@ -381,7 +381,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.enclave_options_request
 
         out["EnclaveOptions"] = (
-            capo_workspaces_instances.types.enclave_options_request.serialize_cbor(
+            capo_workspaces_instances.types.enclave_options_request._serialize_cbor(
                 value["enclave_options"]
             )
         )
@@ -389,7 +389,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.hibernation_options_request
 
         out["HibernationOptions"] = (
-            capo_workspaces_instances.types.hibernation_options_request.serialize_cbor(
+            capo_workspaces_instances.types.hibernation_options_request._serialize_cbor(
                 value["hibernation_options"]
             )
         )
@@ -397,7 +397,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.iam_instance_profile_specification
 
         out["IamInstanceProfile"] = (
-            capo_workspaces_instances.types.iam_instance_profile_specification.serialize_cbor(
+            capo_workspaces_instances.types.iam_instance_profile_specification._serialize_cbor(
                 value["iam_instance_profile"]
             )
         )
@@ -407,7 +407,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_market_options_request
 
         out["InstanceMarketOptions"] = (
-            capo_workspaces_instances.types.instance_market_options_request.serialize_cbor(
+            capo_workspaces_instances.types.instance_market_options_request._serialize_cbor(
                 value["instance_market_options"]
             )
         )
@@ -417,7 +417,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["Ipv6Addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.serialize_cbor(
+            capo_workspaces_instances.types.ipv6_addresses._serialize_cbor(
                 value["ipv6_addresses"]
             )
         )
@@ -431,7 +431,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.license_specifications
 
         out["LicenseSpecifications"] = (
-            capo_workspaces_instances.types.license_specifications.serialize_cbor(
+            capo_workspaces_instances.types.license_specifications._serialize_cbor(
                 value["license_specifications"]
             )
         )
@@ -439,7 +439,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_maintenance_options_request
 
         out["MaintenanceOptions"] = (
-            capo_workspaces_instances.types.instance_maintenance_options_request.serialize_cbor(
+            capo_workspaces_instances.types.instance_maintenance_options_request._serialize_cbor(
                 value["maintenance_options"]
             )
         )
@@ -447,7 +447,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_metadata_options_request
 
         out["MetadataOptions"] = (
-            capo_workspaces_instances.types.instance_metadata_options_request.serialize_cbor(
+            capo_workspaces_instances.types.instance_metadata_options_request._serialize_cbor(
                 value["metadata_options"]
             )
         )
@@ -455,7 +455,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.run_instances_monitoring_enabled
 
         out["Monitoring"] = (
-            capo_workspaces_instances.types.run_instances_monitoring_enabled.serialize_cbor(
+            capo_workspaces_instances.types.run_instances_monitoring_enabled._serialize_cbor(
                 value["monitoring"]
             )
         )
@@ -463,7 +463,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.network_interfaces
 
         out["NetworkInterfaces"] = (
-            capo_workspaces_instances.types.network_interfaces.serialize_cbor(
+            capo_workspaces_instances.types.network_interfaces._serialize_cbor(
                 value["network_interfaces"]
             )
         )
@@ -471,21 +471,21 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.instance_network_performance_options_request
 
         out["NetworkPerformanceOptions"] = (
-            capo_workspaces_instances.types.instance_network_performance_options_request.serialize_cbor(
+            capo_workspaces_instances.types.instance_network_performance_options_request._serialize_cbor(
                 value["network_performance_options"]
             )
         )
     if "placement" in value:
         import capo_workspaces_instances.types.placement
 
-        out["Placement"] = capo_workspaces_instances.types.placement.serialize_cbor(
+        out["Placement"] = capo_workspaces_instances.types.placement._serialize_cbor(
             value["placement"]
         )
     if "private_dns_name_options" in value:
         import capo_workspaces_instances.types.private_dns_name_options_request
 
         out["PrivateDnsNameOptions"] = (
-            capo_workspaces_instances.types.private_dns_name_options_request.serialize_cbor(
+            capo_workspaces_instances.types.private_dns_name_options_request._serialize_cbor(
                 value["private_dns_name_options"]
             )
         )
@@ -497,7 +497,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_workspaces_instances.types.security_group_ids.serialize_cbor(
+            capo_workspaces_instances.types.security_group_ids._serialize_cbor(
                 value["security_group_ids"]
             )
         )
@@ -505,7 +505,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.security_group_names
 
         out["SecurityGroups"] = (
-            capo_workspaces_instances.types.security_group_names.serialize_cbor(
+            capo_workspaces_instances.types.security_group_names._serialize_cbor(
                 value["security_groups"]
             )
         )
@@ -515,7 +515,7 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
         import capo_workspaces_instances.types.tag_specifications
 
         out["TagSpecifications"] = (
-            capo_workspaces_instances.types.tag_specifications.serialize_cbor(
+            capo_workspaces_instances.types.tag_specifications._serialize_cbor(
                 value["tag_specifications"]
             )
         )
@@ -524,13 +524,13 @@ def serialize_cbor(value: ManagedInstanceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ManagedInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "block_device_mappings" in value:
         import capo_workspaces_instances.types.block_device_mappings
 
         out["block_device_mappings"] = (
-            capo_workspaces_instances.types.block_device_mappings.redact_sensitive(
+            capo_workspaces_instances.types.block_device_mappings._redact_sensitive(
                 value["block_device_mappings"]
             )
         )
@@ -538,7 +538,7 @@ def redact_sensitive(value: ManagedInstanceRequest) -> dict[str, Any]:
         import capo_workspaces_instances.types.ipv6_addresses
 
         out["ipv6_addresses"] = (
-            capo_workspaces_instances.types.ipv6_addresses.redact_sensitive(
+            capo_workspaces_instances.types.ipv6_addresses._redact_sensitive(
                 value["ipv6_addresses"]
             )
         )
@@ -546,7 +546,7 @@ def redact_sensitive(value: ManagedInstanceRequest) -> dict[str, Any]:
         import capo_workspaces_instances.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_workspaces_instances.types.network_interfaces.redact_sensitive(
+            capo_workspaces_instances.types.network_interfaces._redact_sensitive(
                 value["network_interfaces"]
             )
         )

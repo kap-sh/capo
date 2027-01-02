@@ -21,7 +21,7 @@ class AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute) -> dict:
+def _serialize_json(value: AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         out["AttributeName"] = value["attribute_name"]
@@ -29,14 +29,14 @@ def serialize_json(value: AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute) -> 
         import capo_securityhub.types.non_empty_string_list
 
         out["AttributeValues"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["attribute_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute:
+def _deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute:
     out: AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AwsRdsDbClusterSnapshotDbClusterSnapshotAttr
         import capo_securityhub.types.non_empty_string_list
 
         out["attribute_values"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AttributeValues"]
             )
         )

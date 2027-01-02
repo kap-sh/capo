@@ -18,7 +18,7 @@ class IpamPools(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IpamPools, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,7 +26,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Ipv4IpamPoolId", str(value["ipv4_ipam_pool_id"])))
 
 
-def deserialize_query(el: Element) -> IpamPools:
+def _deserialize_query(el: Element) -> IpamPools:
     out: IpamPools = {}  # type: ignore[typeddict-item]
     child_ipv4_ipam_pool_id = el.find("Ipv4IpamPoolId")
     if child_ipv4_ipam_pool_id is not None:

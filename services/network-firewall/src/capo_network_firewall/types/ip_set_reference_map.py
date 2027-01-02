@@ -13,18 +13,18 @@ IPSetReferenceMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: IPSetReferenceMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: IPSetReferenceMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_network_firewall.types.ip_set_reference
 
-        out[key] = capo_network_firewall.types.ip_set_reference.serialize_aws_json_1_0(
+        out[key] = capo_network_firewall.types.ip_set_reference._serialize_aws_json_1_0(
             value
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IPSetReferenceMap:
+def _deserialize_aws_json_1_0(data: dict) -> IPSetReferenceMap:
     out: IPSetReferenceMap = {}
     for key, value in data.items():
         if value is None:
@@ -32,27 +32,29 @@ def deserialize_aws_json_1_0(data: dict) -> IPSetReferenceMap:
         import capo_network_firewall.types.ip_set_reference
 
         out[key] = (
-            capo_network_firewall.types.ip_set_reference.deserialize_aws_json_1_0(value)
+            capo_network_firewall.types.ip_set_reference._deserialize_aws_json_1_0(
+                value
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: IPSetReferenceMap) -> dict:
+def _serialize_cbor(input_to_serialize: IPSetReferenceMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_network_firewall.types.ip_set_reference
 
-        out[key] = capo_network_firewall.types.ip_set_reference.serialize_cbor(value)
+        out[key] = capo_network_firewall.types.ip_set_reference._serialize_cbor(value)
     return out
 
 
-def deserialize_cbor(data: dict) -> IPSetReferenceMap:
+def _deserialize_cbor(data: dict) -> IPSetReferenceMap:
     out: IPSetReferenceMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.ip_set_reference
 
-        out[key] = capo_network_firewall.types.ip_set_reference.deserialize_cbor(value)
+        out[key] = capo_network_firewall.types.ip_set_reference._deserialize_cbor(value)
     return out

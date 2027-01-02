@@ -14,6 +14,6 @@ class RemoveBackendConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveBackendConfigRequest) -> dict:
+def _serialize_json(value: RemoveBackendConfigRequest) -> dict:
     out: dict = {}
     return out

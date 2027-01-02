@@ -52,7 +52,7 @@ class GetDataAccessorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataAccessorResponse:
+def _deserialize_json(data: dict) -> GetDataAccessorResponse:
     out: GetDataAccessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetDataAccessorResponse:
         import capo_qbusiness.types.action_configuration_list
 
         out["action_configurations"] = (
-            capo_qbusiness.types.action_configuration_list.deserialize_json(
+            capo_qbusiness.types.action_configuration_list._deserialize_json(
                 data["actionConfigurations"]
             )
         )
@@ -78,26 +78,26 @@ def deserialize_json(data: dict) -> GetDataAccessorResponse:
         import capo_qbusiness.types.data_accessor_authentication_detail
 
         out["authentication_detail"] = (
-            capo_qbusiness.types.data_accessor_authentication_detail.deserialize_json(
+            capo_qbusiness.types.data_accessor_authentication_detail._deserialize_json(
                 data["authenticationDetail"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetDataAccessorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDataAccessorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

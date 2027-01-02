@@ -18,7 +18,7 @@ class CapacityReservationGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationGroup:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationGroup:
     out: CapacityReservationGroup = {}  # type: ignore[typeddict-item]
     child_group_arn = el.find("groupArn")
     if child_group_arn is not None:

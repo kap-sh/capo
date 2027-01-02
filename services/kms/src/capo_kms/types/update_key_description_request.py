@@ -17,7 +17,7 @@ class UpdateKeyDescriptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateKeyDescriptionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateKeyDescriptionRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     out["Description"] = value["description"]

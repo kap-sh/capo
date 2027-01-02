@@ -25,7 +25,7 @@ class CreateMssManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMssManifestConfiguration) -> dict:
+def _serialize_json(value: CreateMssManifestConfiguration) -> dict:
     out: dict = {}
     out["ManifestName"] = value["manifest_name"]
     if "manifest_window_seconds" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: CreateMssManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_mediapackagev2.types.filter_configuration.serialize_json(
+            capo_mediapackagev2.types.filter_configuration._serialize_json(
                 value["filter_configuration"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: CreateMssManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.mss_manifest_layout
 
         out["ManifestLayout"] = (
-            capo_mediapackagev2.types.mss_manifest_layout.serialize_json(
+            capo_mediapackagev2.types.mss_manifest_layout._serialize_json(
                 value["manifest_layout"]
             )
         )

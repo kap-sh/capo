@@ -17,13 +17,13 @@ class ListAgentCollaboratorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentCollaboratorsResponse:
+def _deserialize_json(data: dict) -> ListAgentCollaboratorsResponse:
     out: ListAgentCollaboratorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentCollaboratorSummaries") is not None:
         import capo_bedrock_agent.types.agent_collaborator_summaries
 
         out["agent_collaborator_summaries"] = (
-            capo_bedrock_agent.types.agent_collaborator_summaries.deserialize_json(
+            capo_bedrock_agent.types.agent_collaborator_summaries._deserialize_json(
                 data["agentCollaboratorSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAgentCollaboratorsResponse:
     return out
 
 
-def redact_sensitive(value: ListAgentCollaboratorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentCollaboratorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_collaborator_summaries" in value:
         import capo_bedrock_agent.types.agent_collaborator_summaries
 
         out["agent_collaborator_summaries"] = (
-            capo_bedrock_agent.types.agent_collaborator_summaries.redact_sensitive(
+            capo_bedrock_agent.types.agent_collaborator_summaries._redact_sensitive(
                 value["agent_collaborator_summaries"]
             )
         )

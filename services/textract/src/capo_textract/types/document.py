@@ -17,34 +17,34 @@ class Document(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Document) -> dict:
+def _serialize_aws_json_1_1(value: Document) -> dict:
     out: dict = {}
     if "bytes" in value:
         import capo_textract.types.image_blob
 
-        out["Bytes"] = capo_textract.types.image_blob.serialize_aws_json_1_1(
+        out["Bytes"] = capo_textract.types.image_blob._serialize_aws_json_1_1(
             value["bytes"]
         )
     if "s3_object" in value:
         import capo_textract.types.s3_object
 
-        out["S3Object"] = capo_textract.types.s3_object.serialize_aws_json_1_1(
+        out["S3Object"] = capo_textract.types.s3_object._serialize_aws_json_1_1(
             value["s3_object"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Document) -> dict:
+def _serialize_cbor(value: Document) -> dict:
     out: dict = {}
     if "bytes" in value:
         import capo_textract.types.image_blob
 
-        out["Bytes"] = capo_textract.types.image_blob.serialize_cbor(value["bytes"])
+        out["Bytes"] = capo_textract.types.image_blob._serialize_cbor(value["bytes"])
     if "s3_object" in value:
         import capo_textract.types.s3_object
 
-        out["S3Object"] = capo_textract.types.s3_object.serialize_cbor(
+        out["S3Object"] = capo_textract.types.s3_object._serialize_cbor(
             value["s3_object"]
         )
     return out

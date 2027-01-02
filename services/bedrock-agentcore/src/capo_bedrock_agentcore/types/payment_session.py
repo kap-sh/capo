@@ -39,7 +39,7 @@ class PaymentSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentSession:
+def _deserialize_json(data: dict) -> PaymentSession:
     out: PaymentSession = {}  # type: ignore[typeddict-item]
     if data.get("paymentSessionId") is not None:
         out["payment_session_id"] = data["paymentSessionId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PaymentSession:
     if data.get("limits") is not None:
         import capo_bedrock_agentcore.types.session_limits
 
-        out["limits"] = capo_bedrock_agentcore.types.session_limits.deserialize_json(
+        out["limits"] = capo_bedrock_agentcore.types.session_limits._deserialize_json(
             data["limits"]
         )
     if data.get("userId") is not None:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> PaymentSession:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> PaymentSession:
         import capo_bedrock_agentcore.types.available_limits
 
         out["available_limits"] = (
-            capo_bedrock_agentcore.types.available_limits.deserialize_json(
+            capo_bedrock_agentcore.types.available_limits._deserialize_json(
                 data["availableLimits"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> PaymentSession:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

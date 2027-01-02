@@ -20,30 +20,30 @@ class UnlinkIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnlinkIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: UnlinkIdentityInput) -> dict:
     out: dict = {}
     out["IdentityId"] = value["identity_id"]
     import capo_cognito_identity.types.logins_map
 
-    out["Logins"] = capo_cognito_identity.types.logins_map.serialize_aws_json_1_1(
+    out["Logins"] = capo_cognito_identity.types.logins_map._serialize_aws_json_1_1(
         value["logins"]
     )
     import capo_cognito_identity.types.logins_list
 
     out["LoginsToRemove"] = (
-        capo_cognito_identity.types.logins_list.serialize_aws_json_1_1(
+        capo_cognito_identity.types.logins_list._serialize_aws_json_1_1(
             value["logins_to_remove"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UnlinkIdentityInput) -> dict[str, Any]:
+def _redact_sensitive(value: UnlinkIdentityInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["logins"] = capo_cognito_identity.types.logins_map.redact_sensitive(
+        out["logins"] = capo_cognito_identity.types.logins_map._redact_sensitive(
             value["logins"]
         )
     return out

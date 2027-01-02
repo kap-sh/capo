@@ -23,13 +23,13 @@ class ListAuditFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAuditFindingsOutput:
+def _deserialize_json(data: dict) -> ListAuditFindingsOutput:
     out: ListAuditFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_application_signals.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListAuditFindingsOutput:
         import capo_application_signals.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["EndTime"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ListAuditFindingsOutput:
         import capo_application_signals.types.audit_findings
 
         out["audit_findings"] = (
-            capo_application_signals.types.audit_findings.deserialize_json(
+            capo_application_signals.types.audit_findings._deserialize_json(
                 data["AuditFindings"]
             )
         )

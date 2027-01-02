@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_mediaconnect.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_mediaconnect.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_mediaconnect.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_mediaconnect.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_mediaconnect.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_mediaconnect.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_mediaconnect.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_mediaconnect.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_mediaconnect.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_mediaconnect.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse:
     out: capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse = (
-        capo_mediaconnect.types.describe_offering_response.deserialize_json(
+        capo_mediaconnect.types.describe_offering_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse:
     out: capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse = (
-        capo_mediaconnect.types.describe_offering_response.deserialize_json(
+        capo_mediaconnect.types.describe_offering_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

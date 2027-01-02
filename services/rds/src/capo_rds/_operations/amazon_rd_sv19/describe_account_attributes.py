@@ -41,7 +41,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeAccountAttributesResult")
     out: capo_rds.types.account_attributes_message.AccountAttributesMessage = (
-        capo_rds.types.account_attributes_message.deserialize_query(
+        capo_rds.types.account_attributes_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeAccountAttributesResult")
     out: capo_rds.types.account_attributes_message.AccountAttributesMessage = (
-        capo_rds.types.account_attributes_message.deserialize_query(
+        capo_rds.types.account_attributes_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeAccountAttributes"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_account_attributes_message.serialize_query(
+    capo_rds.types.describe_account_attributes_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -17,7 +17,7 @@ class UpdateGatewayInformationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateGatewayInformationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateGatewayInformationInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     if "gateway_display_name" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: UpdateGatewayInformationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateGatewayInformationInput) -> dict:
+def _serialize_cbor(value: UpdateGatewayInformationInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     if "gateway_display_name" in value:

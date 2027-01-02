@@ -11,7 +11,7 @@ SseConnectTransitGatewayAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SseConnectTransitGatewayAttachmentList:
+def _deserialize_json(data: list) -> SseConnectTransitGatewayAttachmentList:
     import capo_networkmanager.types.sse_connect_transit_gateway_attachment
 
     out: SseConnectTransitGatewayAttachmentList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SseConnectTransitGatewayAttachmentList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment.deserialize_json(
+            capo_networkmanager.types.sse_connect_transit_gateway_attachment._deserialize_json(
                 item
             )
         )

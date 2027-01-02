@@ -28,7 +28,7 @@ class UpdateLookupRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLookupRequest) -> dict:
+def _serialize_cbor(value: UpdateLookupRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_cbor(value: UpdateLookupRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateLookupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateLookupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

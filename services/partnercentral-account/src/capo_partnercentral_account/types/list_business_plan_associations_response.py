@@ -17,13 +17,13 @@ class ListBusinessPlanAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanAssociationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanAssociationsResponse:
     out: ListBusinessPlanAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_partnercentral_account.types.association_summary_list
 
         out["associations"] = (
-            capo_partnercentral_account.types.association_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.association_summary_list._deserialize_aws_json_1_0(
                 data["Associations"]
             )
         )

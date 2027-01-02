@@ -17,7 +17,7 @@ class Output(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Output) -> dict:
+def _serialize_aws_json_1_0(value: Output) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: Output) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Output:
+def _deserialize_aws_json_1_0(data: dict) -> Output:
     out: Output = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

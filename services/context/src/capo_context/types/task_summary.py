@@ -50,7 +50,7 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskSummary:
+def _deserialize_cbor(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("type") is not None:
         import capo_context.types.task_type
 
-        out["type"] = capo_context.types.task_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.task_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("status") is not None:
         import capo_context.types.task_status
 
-        out["status"] = capo_context.types.task_status.deserialize_cbor(data["status"])
+        out["status"] = capo_context.types.task_status._deserialize_cbor(data["status"])
     else:
         import typing
 
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
         import capo_context.types.task_status_reason_code
 
         out["status_reason_code"] = (
-            capo_context.types.task_status_reason_code.deserialize_cbor(
+            capo_context.types.task_status_reason_code._deserialize_cbor(
                 data["statusReasonCode"]
             )
         )
@@ -115,13 +115,13 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("statistics") is not None:
         import capo_context.types.task_statistics
 
-        out["statistics"] = capo_context.types.task_statistics.deserialize_cbor(
+        out["statistics"] = capo_context.types.task_statistics._deserialize_cbor(
             data["statistics"]
         )
     return out
 
 
-def redact_sensitive(value: TaskSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TaskSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

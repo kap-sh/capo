@@ -11,16 +11,16 @@ PatternObjectFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatternObjectFilterList) -> list:
+def _serialize_json(value: PatternObjectFilterList) -> list:
     import capo_bedrock_agent.types.pattern_object_filter
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.pattern_object_filter.serialize_json(item))
+        out.append(capo_bedrock_agent.types.pattern_object_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PatternObjectFilterList:
+def _deserialize_json(data: list) -> PatternObjectFilterList:
     import capo_bedrock_agent.types.pattern_object_filter
 
     out: PatternObjectFilterList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> PatternObjectFilterList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.pattern_object_filter.deserialize_json(item)
+            capo_bedrock_agent.types.pattern_object_filter._deserialize_json(item)
         )
     return out

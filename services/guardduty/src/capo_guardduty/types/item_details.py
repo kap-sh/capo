@@ -22,7 +22,7 @@ class ItemDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ItemDetails:
+def _deserialize_json(data: dict) -> ItemDetails:
     out: ItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ItemDetails:
     if data.get("additionalInfo") is not None:
         import capo_guardduty.types.additional_info
 
-        out["additional_info"] = capo_guardduty.types.additional_info.deserialize_json(
+        out["additional_info"] = capo_guardduty.types.additional_info._deserialize_json(
             data["additionalInfo"]
         )
     return out

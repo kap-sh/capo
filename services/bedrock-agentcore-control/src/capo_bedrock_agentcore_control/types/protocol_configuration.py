@@ -22,12 +22,12 @@ class ProtocolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtocolConfiguration) -> dict:
+def _serialize_json(value: ProtocolConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.server_protocol
 
     out["serverProtocol"] = (
-        capo_bedrock_agentcore_control.types.server_protocol.serialize_json(
+        capo_bedrock_agentcore_control.types.server_protocol._serialize_json(
             value["server_protocol"]
         )
     )
@@ -38,13 +38,13 @@ def serialize_json(value: ProtocolConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProtocolConfiguration:
+def _deserialize_json(data: dict) -> ProtocolConfiguration:
     out: ProtocolConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serverProtocol") is not None:
         import capo_bedrock_agentcore_control.types.server_protocol
 
         out["server_protocol"] = (
-            capo_bedrock_agentcore_control.types.server_protocol.deserialize_json(
+            capo_bedrock_agentcore_control.types.server_protocol._deserialize_json(
                 data["serverProtocol"]
             )
         )

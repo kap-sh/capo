@@ -11,7 +11,7 @@ Ec2CapacityReservationsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Ec2CapacityReservationsList:
+def _deserialize_aws_json_1_1(data: list) -> Ec2CapacityReservationsList:
     import capo_sagemaker.types.ec2_capacity_reservation
 
     out: Ec2CapacityReservationsList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> Ec2CapacityReservationsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ec2_capacity_reservation.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.ec2_capacity_reservation._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

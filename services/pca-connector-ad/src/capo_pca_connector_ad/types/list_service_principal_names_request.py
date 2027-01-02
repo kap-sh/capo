@@ -20,6 +20,6 @@ class ListServicePrincipalNamesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServicePrincipalNamesRequest) -> dict:
+def _serialize_json(value: ListServicePrincipalNamesRequest) -> dict:
     out: dict = {}
     return out

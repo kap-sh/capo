@@ -28,13 +28,13 @@ class ListWorkflowRunsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowRunsRequest) -> dict:
+def _serialize_json(value: ListWorkflowRunsRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_codecatalyst.types.workflow_run_sort_criteria_list
 
         out["sortBy"] = (
-            capo_codecatalyst.types.workflow_run_sort_criteria_list.serialize_json(
+            capo_codecatalyst.types.workflow_run_sort_criteria_list._serialize_json(
                 value["sort_by"]
             )
         )

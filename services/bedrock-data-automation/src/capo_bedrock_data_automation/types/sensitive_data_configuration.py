@@ -24,12 +24,12 @@ class SensitiveDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataConfiguration) -> dict:
+def _serialize_json(value: SensitiveDataConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.sensitive_data_detection_mode
 
     out["detectionMode"] = (
-        capo_bedrock_data_automation.types.sensitive_data_detection_mode.serialize_json(
+        capo_bedrock_data_automation.types.sensitive_data_detection_mode._serialize_json(
             value["detection_mode"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: SensitiveDataConfiguration) -> dict:
         import capo_bedrock_data_automation.types.sensitive_data_detection_scope
 
         out["detectionScope"] = (
-            capo_bedrock_data_automation.types.sensitive_data_detection_scope.serialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_detection_scope._serialize_json(
                 value["detection_scope"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: SensitiveDataConfiguration) -> dict:
         import capo_bedrock_data_automation.types.pii_entities_configuration
 
         out["piiEntitiesConfiguration"] = (
-            capo_bedrock_data_automation.types.pii_entities_configuration.serialize_json(
+            capo_bedrock_data_automation.types.pii_entities_configuration._serialize_json(
                 value["pii_entities_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SensitiveDataConfiguration:
+def _deserialize_json(data: dict) -> SensitiveDataConfiguration:
     out: SensitiveDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("detectionMode") is not None:
         import capo_bedrock_data_automation.types.sensitive_data_detection_mode
 
         out["detection_mode"] = (
-            capo_bedrock_data_automation.types.sensitive_data_detection_mode.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_detection_mode._deserialize_json(
                 data["detectionMode"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SensitiveDataConfiguration:
         import capo_bedrock_data_automation.types.sensitive_data_detection_scope
 
         out["detection_scope"] = (
-            capo_bedrock_data_automation.types.sensitive_data_detection_scope.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_detection_scope._deserialize_json(
                 data["detectionScope"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> SensitiveDataConfiguration:
         import capo_bedrock_data_automation.types.pii_entities_configuration
 
         out["pii_entities_configuration"] = (
-            capo_bedrock_data_automation.types.pii_entities_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.pii_entities_configuration._deserialize_json(
                 data["piiEntitiesConfiguration"]
             )
         )

@@ -35,7 +35,7 @@ class AwsCodeBuildProjectArtifactsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectArtifactsDetails) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectArtifactsDetails) -> dict:
     out: dict = {}
     if "artifact_identifier" in value:
         out["ArtifactIdentifier"] = value["artifact_identifier"]
@@ -58,7 +58,7 @@ def serialize_json(value: AwsCodeBuildProjectArtifactsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectArtifactsDetails:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectArtifactsDetails:
     out: AwsCodeBuildProjectArtifactsDetails = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactIdentifier") is not None:
         out["artifact_identifier"] = data["ArtifactIdentifier"]

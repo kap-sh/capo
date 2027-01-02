@@ -40,7 +40,7 @@ class ActionGroupInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionGroupInvocationInput:
+def _deserialize_json(data: dict) -> ActionGroupInvocationInput:
     out: ActionGroupInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("actionGroupName") is not None:
         out["action_group_name"] = data["actionGroupName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ActionGroupInvocationInput:
         import capo_bedrock_agent_runtime.types.parameters
 
         out["parameters"] = (
-            capo_bedrock_agent_runtime.types.parameters.deserialize_json(
+            capo_bedrock_agent_runtime.types.parameters._deserialize_json(
                 data["parameters"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ActionGroupInvocationInput:
         import capo_bedrock_agent_runtime.types.request_body
 
         out["request_body"] = (
-            capo_bedrock_agent_runtime.types.request_body.deserialize_json(
+            capo_bedrock_agent_runtime.types.request_body._deserialize_json(
                 data["requestBody"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ActionGroupInvocationInput:
         import capo_bedrock_agent_runtime.types.execution_type
 
         out["execution_type"] = (
-            capo_bedrock_agent_runtime.types.execution_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.execution_type._deserialize_json(
                 data["executionType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ActionGroupInvocationInput:
     return out
 
 
-def redact_sensitive(value: ActionGroupInvocationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ActionGroupInvocationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_group_name" in value:
         out["action_group_name"] = "*** Sensitive Data Redacted ***"

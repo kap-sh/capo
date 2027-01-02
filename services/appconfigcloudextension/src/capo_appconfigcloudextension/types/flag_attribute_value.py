@@ -43,7 +43,7 @@ FlagAttributeValue: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlagAttributeValue:
+def _deserialize_aws_json_1_1(data: dict) -> FlagAttributeValue:
     if data.get("string") is not None:
         return {"string": data["string"]}
     elif data.get("number") is not None:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlagAttributeValue:
         import capo_appconfigcloudextension.types.flag_attribute_string_list
 
         return {
-            "stringList": capo_appconfigcloudextension.types.flag_attribute_string_list.deserialize_aws_json_1_1(
+            "stringList": capo_appconfigcloudextension.types.flag_attribute_string_list._deserialize_aws_json_1_1(
                 data["stringList"]
             )
         }
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> FlagAttributeValue:
         import capo_appconfigcloudextension.types.flag_attribute_number_list
 
         return {
-            "numberList": capo_appconfigcloudextension.types.flag_attribute_number_list.deserialize_aws_json_1_1(
+            "numberList": capo_appconfigcloudextension.types.flag_attribute_number_list._deserialize_aws_json_1_1(
                 data["numberList"]
             )
         }

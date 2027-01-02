@@ -48,7 +48,7 @@ class ModifyCapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyCapacityReservationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -64,13 +64,13 @@ def serialize_ec2_query(
     if "end_date" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
     if "end_date_type" in value:
         import capo_ec2.types.end_date_type
 
-        capo_ec2.types.end_date_type.serialize_ec2_query(
+        capo_ec2.types.end_date_type._serialize_ec2_query(
             value["end_date_type"], pairs, f"{key_prefix}EndDateType"
         )
     if "accept" in value:
@@ -82,7 +82,7 @@ def serialize_ec2_query(
     if "instance_match_criteria" in value:
         import capo_ec2.types.instance_match_criteria
 
-        capo_ec2.types.instance_match_criteria.serialize_ec2_query(
+        capo_ec2.types.instance_match_criteria._serialize_ec2_query(
             value["instance_match_criteria"],
             pairs,
             f"{key_prefix}InstanceMatchCriteria",
@@ -97,7 +97,7 @@ def serialize_ec2_query(
     if "start_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["start_date"], pairs, f"{key_prefix}StartDate"
         )
     if "quote_id" in value:

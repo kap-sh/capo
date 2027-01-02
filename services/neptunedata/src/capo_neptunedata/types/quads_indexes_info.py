@@ -16,14 +16,14 @@ class QuadsIndexesInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuadsIndexesInfo:
+def _deserialize_json(data: dict) -> QuadsIndexesInfo:
     out: QuadsIndexesInfo = {}  # type: ignore[typeddict-item]
     if data.get("RDF") is not None:
         import capo_neptunedata.types.quads_info
 
-        out["rdf"] = capo_neptunedata.types.quads_info.deserialize_json(data["RDF"])
+        out["rdf"] = capo_neptunedata.types.quads_info._deserialize_json(data["RDF"])
     if data.get("PG") is not None:
         import capo_neptunedata.types.quads_info
 
-        out["pg"] = capo_neptunedata.types.quads_info.deserialize_json(data["PG"])
+        out["pg"] = capo_neptunedata.types.quads_info._deserialize_json(data["PG"])
     return out

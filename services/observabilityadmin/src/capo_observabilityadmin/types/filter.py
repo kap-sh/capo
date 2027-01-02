@@ -24,38 +24,38 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "behavior" in value:
         import capo_observabilityadmin.types.filter_behavior
 
-        out["Behavior"] = capo_observabilityadmin.types.filter_behavior.serialize_json(
+        out["Behavior"] = capo_observabilityadmin.types.filter_behavior._serialize_json(
             value["behavior"]
         )
     if "requirement" in value:
         import capo_observabilityadmin.types.filter_requirement
 
         out["Requirement"] = (
-            capo_observabilityadmin.types.filter_requirement.serialize_json(
+            capo_observabilityadmin.types.filter_requirement._serialize_json(
                 value["requirement"]
             )
         )
     if "conditions" in value:
         import capo_observabilityadmin.types.conditions
 
-        out["Conditions"] = capo_observabilityadmin.types.conditions.serialize_json(
+        out["Conditions"] = capo_observabilityadmin.types.conditions._serialize_json(
             value["conditions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Filter:
+def _deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:
         import capo_observabilityadmin.types.filter_behavior
 
         out["behavior"] = (
-            capo_observabilityadmin.types.filter_behavior.deserialize_json(
+            capo_observabilityadmin.types.filter_behavior._deserialize_json(
                 data["Behavior"]
             )
         )
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> Filter:
         import capo_observabilityadmin.types.filter_requirement
 
         out["requirement"] = (
-            capo_observabilityadmin.types.filter_requirement.deserialize_json(
+            capo_observabilityadmin.types.filter_requirement._deserialize_json(
                 data["Requirement"]
             )
         )
     if data.get("Conditions") is not None:
         import capo_observabilityadmin.types.conditions
 
-        out["conditions"] = capo_observabilityadmin.types.conditions.deserialize_json(
+        out["conditions"] = capo_observabilityadmin.types.conditions._deserialize_json(
             data["Conditions"]
         )
     return out

@@ -41,7 +41,7 @@ HarnessMemoryConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessMemoryConfiguration) -> dict:
+def _serialize_json(value: HarnessMemoryConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessMemoryConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -50,7 +50,7 @@ def serialize_json(value: HarnessMemoryConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration
 
         return {
-            "agentCoreMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration.serialize_json(
+            "agentCoreMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration._serialize_json(
                 value["agentCoreMemoryConfiguration"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_json(value: HarnessMemoryConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_managed_memory_configuration
 
         return {
-            "managedMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_managed_memory_configuration.serialize_json(
+            "managedMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_managed_memory_configuration._serialize_json(
                 value["managedMemoryConfiguration"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: HarnessMemoryConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration
 
         return {
-            "disabled": capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration.serialize_json(
+            "disabled": capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration._serialize_json(
                 value["disabled"]
             )
         }
@@ -74,12 +74,12 @@ def serialize_json(value: HarnessMemoryConfiguration) -> dict:
         raise SerializationError("HarnessMemoryConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessMemoryConfiguration:
+def _deserialize_json(data: dict) -> HarnessMemoryConfiguration:
     if data.get("agentCoreMemoryConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration
 
         return {
-            "agentCoreMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration.deserialize_json(
+            "agentCoreMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_agent_core_memory_configuration._deserialize_json(
                 data["agentCoreMemoryConfiguration"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> HarnessMemoryConfiguration:
         import capo_bedrock_agentcore_control.types.harness_managed_memory_configuration
 
         return {
-            "managedMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_managed_memory_configuration.deserialize_json(
+            "managedMemoryConfiguration": capo_bedrock_agentcore_control.types.harness_managed_memory_configuration._deserialize_json(
                 data["managedMemoryConfiguration"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> HarnessMemoryConfiguration:
         import capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration
 
         return {
-            "disabled": capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration.deserialize_json(
+            "disabled": capo_bedrock_agentcore_control.types.harness_disabled_memory_configuration._deserialize_json(
                 data["disabled"]
             )
         }

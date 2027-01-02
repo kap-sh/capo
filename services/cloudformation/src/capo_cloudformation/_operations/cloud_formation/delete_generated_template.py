@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConcurrentResourcesLimitExceeded":
-            raise capo_cloudformation.errors.concurrent_resources_limit_exceeded_exception.ConcurrentResourcesLimitExceededException.from_query(
+            raise capo_cloudformation.errors.concurrent_resources_limit_exceeded_exception.ConcurrentResourcesLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "GeneratedTemplateNotFound":
-            raise capo_cloudformation.errors.generated_template_not_found_exception.GeneratedTemplateNotFoundException.from_query(
+            raise capo_cloudformation.errors.generated_template_not_found_exception.GeneratedTemplateNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteGeneratedTemplate"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.delete_generated_template_input.serialize_query(
+    capo_cloudformation.types.delete_generated_template_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

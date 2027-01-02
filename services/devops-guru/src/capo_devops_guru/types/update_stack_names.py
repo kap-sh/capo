@@ -9,5 +9,5 @@ UpdateStackNames: TypeAlias = list["capo_devops_guru.types.stack_name.StackName"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStackNames) -> list:
+def _serialize_json(value: UpdateStackNames) -> list:
     return list(value)

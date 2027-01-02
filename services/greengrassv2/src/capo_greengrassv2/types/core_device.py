@@ -39,21 +39,21 @@ class CoreDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreDevice:
+def _deserialize_json(data: dict) -> CoreDevice:
     out: CoreDevice = {}  # type: ignore[typeddict-item]
     if data.get("coreDeviceThingName") is not None:
         out["core_device_thing_name"] = data["coreDeviceThingName"]
     if data.get("status") is not None:
         import capo_greengrassv2.types.core_device_status
 
-        out["status"] = capo_greengrassv2.types.core_device_status.deserialize_json(
+        out["status"] = capo_greengrassv2.types.core_device_status._deserialize_json(
             data["status"]
         )
     if data.get("lastStatusUpdateTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
         out["last_status_update_timestamp"] = (
-            capo_greengrassv2.types.timestamp.deserialize_json(
+            capo_greengrassv2.types.timestamp._deserialize_json(
                 data["lastStatusUpdateTimestamp"]
             )
         )

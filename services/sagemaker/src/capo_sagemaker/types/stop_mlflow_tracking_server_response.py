@@ -16,7 +16,7 @@ class StopMlflowTrackingServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopMlflowTrackingServerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopMlflowTrackingServerResponse:
     out: StopMlflowTrackingServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerArn") is not None:
         out["tracking_server_arn"] = data["TrackingServerArn"]

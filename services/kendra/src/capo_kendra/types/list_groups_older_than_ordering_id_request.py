@@ -28,7 +28,7 @@ class ListGroupsOlderThanOrderingIdRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsOlderThanOrderingIdRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGroupsOlderThanOrderingIdRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "data_source_id" in value:

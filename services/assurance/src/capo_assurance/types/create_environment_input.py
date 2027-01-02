@@ -49,7 +49,7 @@ class CreateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEnvironmentInput) -> dict:
+def _serialize_cbor(value: CreateEnvironmentInput) -> dict:
     out: dict = {}
     out["environmentName"] = value["environment_name"]
     if "description" in value:
@@ -62,7 +62,7 @@ def serialize_cbor(value: CreateEnvironmentInput) -> dict:
         import capo_assurance.types.identity_store_config
 
         out["identityStore"] = (
-            capo_assurance.types.identity_store_config.serialize_cbor(
+            capo_assurance.types.identity_store_config._serialize_cbor(
                 value["identity_store"]
             )
         )
@@ -71,25 +71,27 @@ def serialize_cbor(value: CreateEnvironmentInput) -> dict:
     if "regions" in value:
         import capo_assurance.types.region_list
 
-        out["regions"] = capo_assurance.types.region_list.serialize_cbor(
+        out["regions"] = capo_assurance.types.region_list._serialize_cbor(
             value["regions"]
         )
     if "environment_scope" in value:
         import capo_assurance.types.environment_scope
 
-        out["environmentScope"] = capo_assurance.types.environment_scope.serialize_cbor(
-            value["environment_scope"]
+        out["environmentScope"] = (
+            capo_assurance.types.environment_scope._serialize_cbor(
+                value["environment_scope"]
+            )
         )
     if "organizational_unit_ids" in value:
         import capo_assurance.types.organizational_unit_id_list
 
         out["organizationalUnitIds"] = (
-            capo_assurance.types.organizational_unit_id_list.serialize_cbor(
+            capo_assurance.types.organizational_unit_id_list._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )
     if "tags" in value:
         import capo_assurance.types.tag_list
 
-        out["tags"] = capo_assurance.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_assurance.types.tag_list._serialize_cbor(value["tags"])
     return out

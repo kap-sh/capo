@@ -9,30 +9,30 @@ GameServers: TypeAlias = list["capo_gamelift.types.game_server.GameServer"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GameServers:
+def _deserialize_aws_json_1_1(data: list) -> GameServers:
     import capo_gamelift.types.game_server
 
     out: GameServers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.game_server.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.game_server._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> GameServers:
+def _deserialize_cbor(data: list) -> GameServers:
     import capo_gamelift.types.game_server
 
     out: GameServers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.game_server.deserialize_cbor(item))
+        out.append(capo_gamelift.types.game_server._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: GameServers) -> list[Any]:
+def _redact_sensitive(value: GameServers) -> list[Any]:
     import capo_gamelift.types.game_server
 
-    return [capo_gamelift.types.game_server.redact_sensitive(item) for item in value]
+    return [capo_gamelift.types.game_server._redact_sensitive(item) for item in value]

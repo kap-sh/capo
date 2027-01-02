@@ -40,7 +40,7 @@ class UpdateClusterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterInput) -> dict:
+def _serialize_json(value: UpdateClusterInput) -> dict:
     out: dict = {}
     if "auth_type" in value:
         out["authType"] = value["auth_type"]
@@ -52,14 +52,14 @@ def serialize_json(value: UpdateClusterInput) -> dict:
         import capo_docdb_elastic.types.string_list
 
         out["vpcSecurityGroupIds"] = (
-            capo_docdb_elastic.types.string_list.serialize_json(
+            capo_docdb_elastic.types.string_list._serialize_json(
                 value["vpc_security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_docdb_elastic.types.string_list
 
-        out["subnetIds"] = capo_docdb_elastic.types.string_list.serialize_json(
+        out["subnetIds"] = capo_docdb_elastic.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "admin_user_password" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: UpdateClusterInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateClusterInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateClusterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:
         out["admin_user_password"] = "*** Sensitive Data Redacted ***"

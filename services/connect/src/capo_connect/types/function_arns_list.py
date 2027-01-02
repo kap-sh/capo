@@ -9,5 +9,5 @@ FunctionArnsList: TypeAlias = list["capo_connect.types.function_arn.FunctionArn"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionArnsList:
+def _deserialize_json(data: list) -> FunctionArnsList:
     return [item for item in data if item is not None]

@@ -28,26 +28,28 @@ class InvokeCodeInterpreterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeCodeInterpreterRequest) -> dict:
+def _serialize_json(value: InvokeCodeInterpreterRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.tool_name
 
-    out["name"] = capo_bedrock_agentcore.types.tool_name.serialize_json(value["name"])
+    out["name"] = capo_bedrock_agentcore.types.tool_name._serialize_json(value["name"])
     if "arguments" in value:
         import capo_bedrock_agentcore.types.tool_arguments
 
-        out["arguments"] = capo_bedrock_agentcore.types.tool_arguments.serialize_json(
+        out["arguments"] = capo_bedrock_agentcore.types.tool_arguments._serialize_json(
             value["arguments"]
         )
     return out
 
 
-def redact_sensitive(value: InvokeCodeInterpreterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeCodeInterpreterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arguments" in value:
         import capo_bedrock_agentcore.types.tool_arguments
 
-        out["arguments"] = capo_bedrock_agentcore.types.tool_arguments.redact_sensitive(
-            value["arguments"]
+        out["arguments"] = (
+            capo_bedrock_agentcore.types.tool_arguments._redact_sensitive(
+                value["arguments"]
+            )
         )
     return out

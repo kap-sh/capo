@@ -11,7 +11,7 @@ CompareFacesMatchList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CompareFacesMatchList:
+def _deserialize_aws_json_1_1(data: list) -> CompareFacesMatchList:
     import capo_rekognition.types.compare_faces_match
 
     out: CompareFacesMatchList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CompareFacesMatchList:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.compare_faces_match.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.compare_faces_match._deserialize_aws_json_1_1(item)
         )
     return out

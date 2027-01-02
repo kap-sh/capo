@@ -27,13 +27,13 @@ class ListAssessmentRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssessmentRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssessmentRunsRequest) -> dict:
     out: dict = {}
     if "assessment_template_arns" in value:
         import capo_inspector.types.list_parent_arn_list
 
         out["assessmentTemplateArns"] = (
-            capo_inspector.types.list_parent_arn_list.serialize_aws_json_1_1(
+            capo_inspector.types.list_parent_arn_list._serialize_aws_json_1_1(
                 value["assessment_template_arns"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListAssessmentRunsRequest) -> dict:
         import capo_inspector.types.assessment_run_filter
 
         out["filter"] = (
-            capo_inspector.types.assessment_run_filter.serialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

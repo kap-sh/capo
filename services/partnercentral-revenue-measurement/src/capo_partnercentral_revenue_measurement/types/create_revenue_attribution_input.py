@@ -38,12 +38,12 @@ class CreateRevenueAttributionInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateRevenueAttributionInput) -> dict:
+def _serialize_cbor(value: CreateRevenueAttributionInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_cbor(value: CreateRevenueAttributionInput) -> dict:
     import capo_partnercentral_revenue_measurement.types.tenancy_model
 
     out["TenancyModel"] = (
-        capo_partnercentral_revenue_measurement.types.tenancy_model.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.tenancy_model._serialize_cbor(
             value["tenancy_model"]
         )
     )
@@ -65,7 +65,7 @@ def serialize_cbor(value: CreateRevenueAttributionInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.tag_list
 
         out["Tags"] = (
-            capo_partnercentral_revenue_measurement.types.tag_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.tag_list._serialize_cbor(
                 value["tags"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_cbor(value: CreateRevenueAttributionInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
 
         out["Context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context._serialize_cbor(
                 value["context"]
             )
         )

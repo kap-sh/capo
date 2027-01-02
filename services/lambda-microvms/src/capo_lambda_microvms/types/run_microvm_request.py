@@ -51,13 +51,13 @@ class RunMicrovmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunMicrovmRequest) -> dict:
+def _serialize_json(value: RunMicrovmRequest) -> dict:
     out: dict = {}
     if "ingress_network_connectors" in value:
         import capo_lambda_microvms.types.network_connector_list
 
         out["ingressNetworkConnectors"] = (
-            capo_lambda_microvms.types.network_connector_list.serialize_json(
+            capo_lambda_microvms.types.network_connector_list._serialize_json(
                 value["ingress_network_connectors"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: RunMicrovmRequest) -> dict:
         import capo_lambda_microvms.types.network_connector_list
 
         out["egressNetworkConnectors"] = (
-            capo_lambda_microvms.types.network_connector_list.serialize_json(
+            capo_lambda_microvms.types.network_connector_list._serialize_json(
                 value["egress_network_connectors"]
             )
         )
@@ -77,13 +77,13 @@ def serialize_json(value: RunMicrovmRequest) -> dict:
     if "idle_policy" in value:
         import capo_lambda_microvms.types.idle_policy
 
-        out["idlePolicy"] = capo_lambda_microvms.types.idle_policy.serialize_json(
+        out["idlePolicy"] = capo_lambda_microvms.types.idle_policy._serialize_json(
             value["idle_policy"]
         )
     if "logging" in value:
         import capo_lambda_microvms.types.logging
 
-        out["logging"] = capo_lambda_microvms.types.logging.serialize_json(
+        out["logging"] = capo_lambda_microvms.types.logging._serialize_json(
             value["logging"]
         )
     if "kms_key_identifier" in value:
@@ -97,7 +97,7 @@ def serialize_json(value: RunMicrovmRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: RunMicrovmRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RunMicrovmRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "run_hook_payload" in value:
         out["run_hook_payload"] = "*** Sensitive Data Redacted ***"

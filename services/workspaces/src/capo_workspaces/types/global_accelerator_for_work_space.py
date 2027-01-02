@@ -19,12 +19,12 @@ class GlobalAcceleratorForWorkSpace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalAcceleratorForWorkSpace) -> dict:
+def _serialize_aws_json_1_1(value: GlobalAcceleratorForWorkSpace) -> dict:
     out: dict = {}
     import capo_workspaces.types.aga_mode_for_work_space_enum
 
     out["Mode"] = (
-        capo_workspaces.types.aga_mode_for_work_space_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.aga_mode_for_work_space_enum._serialize_aws_json_1_1(
             value["mode"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: GlobalAcceleratorForWorkSpace) -> dict:
         import capo_workspaces.types.aga_preferred_protocol_for_work_space
 
         out["PreferredProtocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_work_space.serialize_aws_json_1_1(
+            capo_workspaces.types.aga_preferred_protocol_for_work_space._serialize_aws_json_1_1(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForWorkSpace:
+def _deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForWorkSpace:
     out: GlobalAcceleratorForWorkSpace = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_workspaces.types.aga_mode_for_work_space_enum
 
         out["mode"] = (
-            capo_workspaces.types.aga_mode_for_work_space_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.aga_mode_for_work_space_enum._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForWorkSpace:
         import capo_workspaces.types.aga_preferred_protocol_for_work_space
 
         out["preferred_protocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_work_space.deserialize_aws_json_1_1(
+            capo_workspaces.types.aga_preferred_protocol_for_work_space._deserialize_aws_json_1_1(
                 data["PreferredProtocol"]
             )
         )
@@ -68,31 +68,31 @@ def deserialize_aws_json_1_1(data: dict) -> GlobalAcceleratorForWorkSpace:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GlobalAcceleratorForWorkSpace) -> dict:
+def _serialize_cbor(value: GlobalAcceleratorForWorkSpace) -> dict:
     out: dict = {}
     import capo_workspaces.types.aga_mode_for_work_space_enum
 
-    out["Mode"] = capo_workspaces.types.aga_mode_for_work_space_enum.serialize_cbor(
+    out["Mode"] = capo_workspaces.types.aga_mode_for_work_space_enum._serialize_cbor(
         value["mode"]
     )
     if "preferred_protocol" in value:
         import capo_workspaces.types.aga_preferred_protocol_for_work_space
 
         out["PreferredProtocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_work_space.serialize_cbor(
+            capo_workspaces.types.aga_preferred_protocol_for_work_space._serialize_cbor(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GlobalAcceleratorForWorkSpace:
+def _deserialize_cbor(data: dict) -> GlobalAcceleratorForWorkSpace:
     out: GlobalAcceleratorForWorkSpace = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_workspaces.types.aga_mode_for_work_space_enum
 
         out["mode"] = (
-            capo_workspaces.types.aga_mode_for_work_space_enum.deserialize_cbor(
+            capo_workspaces.types.aga_mode_for_work_space_enum._deserialize_cbor(
                 data["Mode"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> GlobalAcceleratorForWorkSpace:
         import capo_workspaces.types.aga_preferred_protocol_for_work_space
 
         out["preferred_protocol"] = (
-            capo_workspaces.types.aga_preferred_protocol_for_work_space.deserialize_cbor(
+            capo_workspaces.types.aga_preferred_protocol_for_work_space._deserialize_cbor(
                 data["PreferredProtocol"]
             )
         )

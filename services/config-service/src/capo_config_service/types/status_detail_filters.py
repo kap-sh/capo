@@ -19,7 +19,7 @@ class StatusDetailFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatusDetailFilters) -> dict:
+def _serialize_aws_json_1_1(value: StatusDetailFilters) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: StatusDetailFilters) -> dict:
         import capo_config_service.types.member_account_rule_status
 
         out["MemberAccountRuleStatus"] = (
-            capo_config_service.types.member_account_rule_status.serialize_aws_json_1_1(
+            capo_config_service.types.member_account_rule_status._serialize_aws_json_1_1(
                 value["member_account_rule_status"]
             )
         )

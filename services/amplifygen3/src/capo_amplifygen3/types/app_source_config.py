@@ -28,12 +28,12 @@ AppSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppSourceConfig:
+def _deserialize_json(data: dict) -> AppSourceConfig:
     if data.get("GitHubSource") is not None:
         import capo_amplifygen3.types.app_git_hub_source
 
         return {
-            "GitHubSource": capo_amplifygen3.types.app_git_hub_source.deserialize_json(
+            "GitHubSource": capo_amplifygen3.types.app_git_hub_source._deserialize_json(
                 data["GitHubSource"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AppSourceConfig:
         import capo_amplifygen3.types.app_git_lab_source
 
         return {
-            "GitLabSource": capo_amplifygen3.types.app_git_lab_source.deserialize_json(
+            "GitLabSource": capo_amplifygen3.types.app_git_lab_source._deserialize_json(
                 data["GitLabSource"]
             )
         }

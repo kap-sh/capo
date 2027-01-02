@@ -49,7 +49,7 @@ class IpamExternalResourceVerificationToken(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamExternalResourceVerificationToken:
+def _deserialize_ec2_query(el: Element) -> IpamExternalResourceVerificationToken:
     out: IpamExternalResourceVerificationToken = {}  # type: ignore[typeddict-item]
     child_ipam_external_resource_verification_token_id = el.find(
         "ipamExternalResourceVerificationTokenId"
@@ -84,25 +84,25 @@ def deserialize_ec2_query(el: Element) -> IpamExternalResourceVerificationToken:
     if child_not_after is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["not_after"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["not_after"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_not_after
         )
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.token_state
 
-        out["status"] = capo_ec2.types.token_state.deserialize_ec2_query(child_status)
+        out["status"] = capo_ec2.types.token_state._deserialize_ec2_query(child_status)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.ipam_external_resource_verification_token_state
 
         out["state"] = (
-            capo_ec2.types.ipam_external_resource_verification_token_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_external_resource_verification_token_state._deserialize_ec2_query(
                 child_state
             )
         )

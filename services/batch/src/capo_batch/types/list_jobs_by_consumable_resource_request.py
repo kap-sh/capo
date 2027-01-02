@@ -24,7 +24,7 @@ class ListJobsByConsumableResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsByConsumableResourceRequest) -> dict:
+def _serialize_json(value: ListJobsByConsumableResourceRequest) -> dict:
     out: dict = {}
     if "consumable_resource" in value:
         out["consumableResource"] = value["consumable_resource"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListJobsByConsumableResourceRequest) -> dict:
         import capo_batch.types.list_jobs_by_consumable_resource_filter_list
 
         out["filters"] = (
-            capo_batch.types.list_jobs_by_consumable_resource_filter_list.serialize_json(
+            capo_batch.types.list_jobs_by_consumable_resource_filter_list._serialize_json(
                 value["filters"]
             )
         )

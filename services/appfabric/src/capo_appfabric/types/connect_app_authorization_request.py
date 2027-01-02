@@ -19,23 +19,23 @@ class ConnectAppAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectAppAuthorizationRequest) -> dict:
+def _serialize_json(value: ConnectAppAuthorizationRequest) -> dict:
     out: dict = {}
     if "auth_request" in value:
         import capo_appfabric.types.auth_request
 
-        out["authRequest"] = capo_appfabric.types.auth_request.serialize_json(
+        out["authRequest"] = capo_appfabric.types.auth_request._serialize_json(
             value["auth_request"]
         )
     return out
 
 
-def redact_sensitive(value: ConnectAppAuthorizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectAppAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_request" in value:
         import capo_appfabric.types.auth_request
 
-        out["auth_request"] = capo_appfabric.types.auth_request.redact_sensitive(
+        out["auth_request"] = capo_appfabric.types.auth_request._redact_sensitive(
             value["auth_request"]
         )
     return out

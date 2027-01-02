@@ -22,14 +22,14 @@ class UpdateEventRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventRuleRequest) -> dict:
+def _serialize_json(value: UpdateEventRuleRequest) -> dict:
     out: dict = {}
     if "event_pattern" in value:
         out["eventPattern"] = value["event_pattern"]
     if "regions" in value:
         import capo_notifications.types.regions
 
-        out["regions"] = capo_notifications.types.regions.serialize_json(
+        out["regions"] = capo_notifications.types.regions._serialize_json(
             value["regions"]
         )
     return out

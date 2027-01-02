@@ -11,7 +11,7 @@ ThreatIntelligenceDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThreatIntelligenceDetails:
+def _deserialize_json(data: list) -> ThreatIntelligenceDetails:
     import capo_guardduty.types.threat_intelligence_detail
 
     out: ThreatIntelligenceDetails = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ThreatIntelligenceDetails:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.threat_intelligence_detail.deserialize_json(item)
+            capo_guardduty.types.threat_intelligence_detail._deserialize_json(item)
         )
     return out

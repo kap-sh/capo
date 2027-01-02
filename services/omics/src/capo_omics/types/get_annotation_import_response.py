@@ -53,7 +53,7 @@ class GetAnnotationImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAnnotationImportResponse:
+def _deserialize_json(data: dict) -> GetAnnotationImportResponse:
     out: GetAnnotationImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     if data.get("updateTime") is not None:
         import capo_omics.types.update_time
 
-        out["update_time"] = capo_omics.types.update_time.deserialize_json(
+        out["update_time"] = capo_omics.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     if data.get("completionTime") is not None:
         import capo_omics.types.completion_time
 
-        out["completion_time"] = capo_omics.types.completion_time.deserialize_json(
+        out["completion_time"] = capo_omics.types.completion_time._deserialize_json(
             data["completionTime"]
         )
     else:
@@ -118,8 +118,10 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     if data.get("items") is not None:
         import capo_omics.types.annotation_import_item_details
 
-        out["items"] = capo_omics.types.annotation_import_item_details.deserialize_json(
-            data["items"]
+        out["items"] = (
+            capo_omics.types.annotation_import_item_details._deserialize_json(
+                data["items"]
+            )
         )
     else:
         out["items"] = []
@@ -130,7 +132,7 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     if data.get("formatOptions") is not None:
         import capo_omics.types.format_options
 
-        out["format_options"] = capo_omics.types.format_options.deserialize_json(
+        out["format_options"] = capo_omics.types.format_options._deserialize_json(
             data["formatOptions"]
         )
     else:
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> GetAnnotationImportResponse:
         import capo_omics.types.annotation_field_map
 
         out["annotation_fields"] = (
-            capo_omics.types.annotation_field_map.deserialize_json(
+            capo_omics.types.annotation_field_map._deserialize_json(
                 data["annotationFields"]
             )
         )

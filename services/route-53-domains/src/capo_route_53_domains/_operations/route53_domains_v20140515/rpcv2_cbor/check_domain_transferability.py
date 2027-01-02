@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "TLDInMaintenance":
-            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance.from_cbor(
+            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_cbor(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse:
-    out: capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse = capo_route_53_domains.types.check_domain_transferability_response.deserialize_cbor(
+    out: capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse = capo_route_53_domains.types.check_domain_transferability_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse:
-    out: capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse = capo_route_53_domains.types.check_domain_transferability_response.deserialize_cbor(
+    out: capo_route_53_domains.types.check_domain_transferability_response.CheckDomainTransferabilityResponse = capo_route_53_domains.types.check_domain_transferability_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_route_53_domains.types.check_domain_transferability_request.serialize_cbor(
+        capo_route_53_domains.types.check_domain_transferability_request._serialize_cbor(
             input_
         )
     )

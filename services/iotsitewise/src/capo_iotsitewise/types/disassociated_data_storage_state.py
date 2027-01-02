@@ -9,9 +9,9 @@ DisassociatedDataStorageState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociatedDataStorageState) -> str:
+def _serialize_json(value: DisassociatedDataStorageState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DisassociatedDataStorageState:
+def _deserialize_json(data: str) -> DisassociatedDataStorageState:
     return cast(DisassociatedDataStorageState, data)

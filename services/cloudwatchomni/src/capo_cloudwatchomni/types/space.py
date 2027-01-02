@@ -51,7 +51,7 @@ class Space(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Space:
+def _deserialize_cbor(data: dict) -> Space:
     out: Space = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> Space:
         import capo_cloudwatchomni.types.space_identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_cloudwatchomni.types.space_identity_center_configuration.deserialize_cbor(
+            capo_cloudwatchomni.types.space_identity_center_configuration._deserialize_cbor(
                 data["identityCenterConfiguration"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> Space:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> Space:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> Space:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.space_status
 
-        out["status"] = capo_cloudwatchomni.types.space_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.space_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> Space:
         import capo_cloudwatchomni.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_cloudwatchomni.types.encryption_configuration.deserialize_cbor(
+            capo_cloudwatchomni.types.encryption_configuration._deserialize_cbor(
                 data["encryptionConfiguration"]
             )
         )

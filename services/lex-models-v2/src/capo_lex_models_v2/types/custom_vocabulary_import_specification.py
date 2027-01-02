@@ -20,7 +20,7 @@ class CustomVocabularyImportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomVocabularyImportSpecification) -> dict:
+def _serialize_json(value: CustomVocabularyImportSpecification) -> dict:
     out: dict = {}
     out["botId"] = value["bot_id"]
     out["botVersion"] = value["bot_version"]
@@ -28,7 +28,7 @@ def serialize_json(value: CustomVocabularyImportSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomVocabularyImportSpecification:
+def _deserialize_json(data: dict) -> CustomVocabularyImportSpecification:
     out: CustomVocabularyImportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]

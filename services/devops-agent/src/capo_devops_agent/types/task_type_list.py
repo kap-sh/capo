@@ -9,10 +9,10 @@ TaskTypeList: TypeAlias = list["capo_devops_agent.types.task_type.TaskType"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTypeList) -> list:
+def _serialize_json(value: TaskTypeList) -> list:
     import capo_devops_agent.types.task_type
 
     out: list = []
     for item in value:
-        out.append(capo_devops_agent.types.task_type.serialize_json(item))
+        out.append(capo_devops_agent.types.task_type._serialize_json(item))
     return out

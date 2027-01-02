@@ -41,7 +41,7 @@ class TransitGatewayMulticastGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastGroup:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMulticastGroup:
     out: TransitGatewayMulticastGroup = {}  # type: ignore[typeddict-item]
     child_group_ip_address = el.find("groupIpAddress")
     if child_group_ip_address is not None:
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastGroup:
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.transit_gateway_attachment_resource_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -82,14 +82,14 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastGroup:
     if child_member_type is not None:
         import capo_ec2.types.membership_type
 
-        out["member_type"] = capo_ec2.types.membership_type.deserialize_ec2_query(
+        out["member_type"] = capo_ec2.types.membership_type._deserialize_ec2_query(
             child_member_type
         )
     child_source_type = el.find("sourceType")
     if child_source_type is not None:
         import capo_ec2.types.membership_type
 
-        out["source_type"] = capo_ec2.types.membership_type.deserialize_ec2_query(
+        out["source_type"] = capo_ec2.types.membership_type._deserialize_ec2_query(
             child_source_type
         )
     return out

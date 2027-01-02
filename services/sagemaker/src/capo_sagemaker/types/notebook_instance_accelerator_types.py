@@ -11,20 +11,20 @@ NotebookInstanceAcceleratorTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceAcceleratorTypes) -> list:
+def _serialize_aws_json_1_1(value: NotebookInstanceAcceleratorTypes) -> list:
     import capo_sagemaker.types.notebook_instance_accelerator_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.notebook_instance_accelerator_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_accelerator_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> NotebookInstanceAcceleratorTypes:
+def _deserialize_aws_json_1_1(data: list) -> NotebookInstanceAcceleratorTypes:
     import capo_sagemaker.types.notebook_instance_accelerator_type
 
     out: NotebookInstanceAcceleratorTypes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> NotebookInstanceAcceleratorTypes:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.notebook_instance_accelerator_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_accelerator_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,7 +11,7 @@ StageExecutionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StageExecutionList:
+def _deserialize_aws_json_1_1(data: list) -> StageExecutionList:
     import capo_codepipeline.types.stage_execution
 
     out: StageExecutionList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> StageExecutionList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.stage_execution.deserialize_aws_json_1_1(item)
+            capo_codepipeline.types.stage_execution._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> StageExecutionList:
+def _deserialize_cbor(data: list) -> StageExecutionList:
     import capo_codepipeline.types.stage_execution
 
     out: StageExecutionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.stage_execution.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.stage_execution._deserialize_cbor(item))
     return out

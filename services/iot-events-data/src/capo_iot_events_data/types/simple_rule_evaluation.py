@@ -26,7 +26,7 @@ class SimpleRuleEvaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SimpleRuleEvaluation:
+def _deserialize_json(data: dict) -> SimpleRuleEvaluation:
     out: SimpleRuleEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("inputPropertyValue") is not None:
         out["input_property_value"] = data["inputPropertyValue"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SimpleRuleEvaluation:
         import capo_iot_events_data.types.comparison_operator
 
         out["operator"] = (
-            capo_iot_events_data.types.comparison_operator.deserialize_json(
+            capo_iot_events_data.types.comparison_operator._deserialize_json(
                 data["operator"]
             )
         )

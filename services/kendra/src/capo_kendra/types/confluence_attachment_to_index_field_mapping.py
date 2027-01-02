@@ -24,13 +24,13 @@ class ConfluenceAttachmentToIndexFieldMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceAttachmentToIndexFieldMapping) -> dict:
+def _serialize_aws_json_1_1(value: ConfluenceAttachmentToIndexFieldMapping) -> dict:
     out: dict = {}
     if "data_source_field_name" in value:
         import capo_kendra.types.confluence_attachment_field_name
 
         out["DataSourceFieldName"] = (
-            capo_kendra.types.confluence_attachment_field_name.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_field_name._serialize_aws_json_1_1(
                 value["data_source_field_name"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: ConfluenceAttachmentToIndexFieldMapping) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluenceAttachmentToIndexFieldMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluenceAttachmentToIndexFieldMapping:
     out: ConfluenceAttachmentToIndexFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceFieldName") is not None:
         import capo_kendra.types.confluence_attachment_field_name
 
         out["data_source_field_name"] = (
-            capo_kendra.types.confluence_attachment_field_name.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_attachment_field_name._deserialize_aws_json_1_1(
                 data["DataSourceFieldName"]
             )
         )

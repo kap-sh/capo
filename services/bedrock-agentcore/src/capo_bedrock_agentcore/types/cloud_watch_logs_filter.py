@@ -19,25 +19,25 @@ class CloudWatchLogsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsFilter) -> dict:
+def _serialize_json(value: CloudWatchLogsFilter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator
 
     out["operator"] = (
-        capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator.serialize_json(
+        capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator._serialize_json(
             value["operator"]
         )
     )
     import capo_bedrock_agentcore.types.filter_value
 
-    out["value"] = capo_bedrock_agentcore.types.filter_value.serialize_json(
+    out["value"] = capo_bedrock_agentcore.types.filter_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLogsFilter:
+def _deserialize_json(data: dict) -> CloudWatchLogsFilter:
     out: CloudWatchLogsFilter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsFilter:
         import capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator.deserialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_logs_filter_operator._deserialize_json(
                 data["operator"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsFilter:
     if data.get("value") is not None:
         import capo_bedrock_agentcore.types.filter_value
 
-        out["value"] = capo_bedrock_agentcore.types.filter_value.deserialize_json(
+        out["value"] = capo_bedrock_agentcore.types.filter_value._deserialize_json(
             data["value"]
         )
     else:

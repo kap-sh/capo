@@ -16,14 +16,14 @@ class PartnerAppMaintenanceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerAppMaintenanceConfig) -> dict:
+def _serialize_aws_json_1_1(value: PartnerAppMaintenanceConfig) -> dict:
     out: dict = {}
     if "maintenance_window_start" in value:
         out["MaintenanceWindowStart"] = value["maintenance_window_start"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartnerAppMaintenanceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerAppMaintenanceConfig:
     out: PartnerAppMaintenanceConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaintenanceWindowStart") is not None:
         out["maintenance_window_start"] = data["MaintenanceWindowStart"]

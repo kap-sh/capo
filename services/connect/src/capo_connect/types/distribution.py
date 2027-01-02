@@ -17,14 +17,14 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Distribution) -> dict:
+def _serialize_json(value: Distribution) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     out["Percentage"] = value.get("percentage", 0)
     return out
 
 
-def deserialize_json(data: dict) -> Distribution:
+def _deserialize_json(data: dict) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

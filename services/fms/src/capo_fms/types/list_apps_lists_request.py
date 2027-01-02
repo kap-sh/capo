@@ -20,7 +20,7 @@ class ListAppsListsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAppsListsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAppsListsRequest) -> dict:
     out: dict = {}
     if "default_lists" in value:
         out["DefaultLists"] = value["default_lists"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListAppsListsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAppsListsRequest) -> dict:
+def _serialize_cbor(value: ListAppsListsRequest) -> dict:
     out: dict = {}
     if "default_lists" in value:
         out["DefaultLists"] = value["default_lists"]

@@ -14,6 +14,6 @@ class DeleteEventRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventRuleRequest) -> dict:
+def _serialize_json(value: DeleteEventRuleRequest) -> dict:
     out: dict = {}
     return out

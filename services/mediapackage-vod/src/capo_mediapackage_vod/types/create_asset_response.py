@@ -33,7 +33,7 @@ class CreateAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssetResponse:
+def _deserialize_json(data: dict) -> CreateAssetResponse:
     out: CreateAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateAssetResponse:
         import capo_mediapackage_vod.types.__list_of_egress_endpoint
 
         out["egress_endpoints"] = (
-            capo_mediapackage_vod.types.__list_of_egress_endpoint.deserialize_json(
+            capo_mediapackage_vod.types.__list_of_egress_endpoint._deserialize_json(
                 data["egressEndpoints"]
             )
         )
@@ -60,5 +60,5 @@ def deserialize_json(data: dict) -> CreateAssetResponse:
     if data.get("tags") is not None:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._deserialize_json(data["tags"])
     return out

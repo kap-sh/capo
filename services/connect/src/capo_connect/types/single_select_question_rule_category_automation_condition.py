@@ -9,9 +9,9 @@ SingleSelectQuestionRuleCategoryAutomationCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleSelectQuestionRuleCategoryAutomationCondition) -> str:
+def _serialize_json(value: SingleSelectQuestionRuleCategoryAutomationCondition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SingleSelectQuestionRuleCategoryAutomationCondition:
+def _deserialize_json(data: str) -> SingleSelectQuestionRuleCategoryAutomationCondition:
     return cast(SingleSelectQuestionRuleCategoryAutomationCondition, data)

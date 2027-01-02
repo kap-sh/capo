@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidAccountStatusException":
-            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_cbor(
+            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRoleException":
-            raise capo_appstream.errors.invalid_role_exception.InvalidRoleException.from_cbor(
+            raise capo_appstream.errors.invalid_role_exception.InvalidRoleException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult:
-    out: capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult = capo_appstream.types.create_usage_report_subscription_result.deserialize_cbor(
+    out: capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult = capo_appstream.types.create_usage_report_subscription_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult:
-    out: capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult = capo_appstream.types.create_usage_report_subscription_result.deserialize_cbor(
+    out: capo_appstream.types.create_usage_report_subscription_result.CreateUsageReportSubscriptionResult = capo_appstream.types.create_usage_report_subscription_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.create_usage_report_subscription_request.serialize_cbor(
+        capo_appstream.types.create_usage_report_subscription_request._serialize_cbor(
             input_
         )
     )

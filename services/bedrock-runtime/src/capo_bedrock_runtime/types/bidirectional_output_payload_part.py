@@ -17,21 +17,21 @@ class BidirectionalOutputPayloadPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BidirectionalOutputPayloadPart:
+def _deserialize_json(data: dict) -> BidirectionalOutputPayloadPart:
     out: BidirectionalOutputPayloadPart = {}  # type: ignore[typeddict-item]
     if data.get("bytes") is not None:
         import capo_bedrock_runtime.types.part_body
 
-        out["bytes"] = capo_bedrock_runtime.types.part_body.deserialize_json(
+        out["bytes"] = capo_bedrock_runtime.types.part_body._deserialize_json(
             data["bytes"]
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> BidirectionalOutputPayloadPart:
+def _deserialize_event_json(message: Message) -> BidirectionalOutputPayloadPart:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: BidirectionalOutputPayloadPart = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

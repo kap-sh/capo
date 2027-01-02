@@ -19,12 +19,12 @@ EntityDetails: TypeAlias = EntityDetailsVocabularyMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntityDetails:
+def _deserialize_json(data: dict) -> EntityDetails:
     if data.get("vocabulary") is not None:
         import capo_bedrock_data_automation.types.vocabulary_entity
 
         return {
-            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity.deserialize_json(
+            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity._deserialize_json(
                 data["vocabulary"]
             )
         }
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> EntityDetails:
         raise DeserializationError("EntityDetails: no recognized variant key")
 
 
-def redact_sensitive(value: EntityDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EntityDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vocabulary" in value:
         import capo_bedrock_data_automation.types.vocabulary_entity
 
         out["vocabulary"] = (
-            capo_bedrock_data_automation.types.vocabulary_entity.redact_sensitive(
+            capo_bedrock_data_automation.types.vocabulary_entity._redact_sensitive(
                 value["vocabulary"]
             )
         )

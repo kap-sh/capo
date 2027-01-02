@@ -354,7 +354,7 @@ class ChimeSDKVoiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ChimeSDKVoiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -440,7 +440,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_request
 
-            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_request._redact_sensitive(
                 input_
             )
 
@@ -449,11 +449,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_response
 
-            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociatePhoneNumbersWithVoiceConnector",
@@ -524,7 +524,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_request
 
-            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_request._redact_sensitive(
                 input_
             )
 
@@ -533,11 +533,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_response
 
-            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.associate_phone_numbers_with_voice_connector_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociatePhoneNumbersWithVoiceConnectorGroup",
@@ -601,11 +601,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.batch_delete_phone_number_response
 
-            return capo_chime_sdk_voice.types.batch_delete_phone_number_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.batch_delete_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeletePhoneNumber", redact_output=_redact_output),
         )
@@ -662,7 +662,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.batch_update_phone_number_request
 
-            return capo_chime_sdk_voice.types.batch_update_phone_number_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.batch_update_phone_number_request._redact_sensitive(
                 input_
             )
 
@@ -671,11 +671,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.batch_update_phone_number_response
 
-            return capo_chime_sdk_voice.types.batch_update_phone_number_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.batch_update_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchUpdatePhoneNumber",
@@ -743,7 +743,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_phone_number_order_request
 
-            return capo_chime_sdk_voice.types.create_phone_number_order_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_phone_number_order_request._redact_sensitive(
                 input_
             )
 
@@ -752,11 +752,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_phone_number_order_response
 
-            return capo_chime_sdk_voice.types.create_phone_number_order_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_phone_number_order_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePhoneNumberOrder",
@@ -844,7 +844,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_proxy_session_request
 
-            return capo_chime_sdk_voice.types.create_proxy_session_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_proxy_session_request._redact_sensitive(
                 input_
             )
 
@@ -853,11 +853,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_proxy_session_response
 
-            return capo_chime_sdk_voice.types.create_proxy_session_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_proxy_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProxySession",
@@ -938,7 +938,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_sip_media_application_request
 
-            return capo_chime_sdk_voice.types.create_sip_media_application_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_sip_media_application_request._redact_sensitive(
                 input_
             )
 
@@ -947,11 +947,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_sip_media_application_response
 
-            return capo_chime_sdk_voice.types.create_sip_media_application_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_sip_media_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSipMediaApplication",
@@ -1029,11 +1029,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_sip_media_application_call_request
 
-            return capo_chime_sdk_voice.types.create_sip_media_application_call_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_sip_media_application_call_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSipMediaApplicationCall", redact_input=_redact_input
@@ -1105,7 +1105,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSipRule")
         )
         input_: capo_chime_sdk_voice.types.create_sip_rule_request.CreateSipRuleRequest = {
@@ -1183,11 +1183,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_voice_connector_request
 
-            return capo_chime_sdk_voice.types.create_voice_connector_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_voice_connector_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVoiceConnector", redact_input=_redact_input),
         )
@@ -1257,7 +1257,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVoiceConnectorGroup")
         )
         input_: capo_chime_sdk_voice.types.create_voice_connector_group_request.CreateVoiceConnectorGroupRequest = {
@@ -1321,11 +1321,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_voice_profile_response
 
-            return capo_chime_sdk_voice.types.create_voice_profile_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_voice_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVoiceProfile", redact_output=_redact_output),
         )
@@ -1396,7 +1396,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_voice_profile_domain_request
 
-            return capo_chime_sdk_voice.types.create_voice_profile_domain_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_voice_profile_domain_request._redact_sensitive(
                 input_
             )
 
@@ -1405,11 +1405,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.create_voice_profile_domain_response
 
-            return capo_chime_sdk_voice.types.create_voice_profile_domain_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.create_voice_profile_domain_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateVoiceProfileDomain",
@@ -1475,13 +1475,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.delete_phone_number_request
 
-            return (
-                capo_chime_sdk_voice.types.delete_phone_number_request.redact_sensitive(
-                    input_
-                )
+            return capo_chime_sdk_voice.types.delete_phone_number_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeletePhoneNumber", redact_input=_redact_input),
         )
@@ -1533,7 +1531,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProxySession")
         )
         input_: capo_chime_sdk_voice.types.delete_proxy_session_request.DeleteProxySessionRequest = {
@@ -1584,7 +1582,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSipMediaApplication")
         )
         input_: capo_chime_sdk_voice.types.delete_sip_media_application_request.DeleteSipMediaApplicationRequest = {
@@ -1634,7 +1632,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSipRule")
         )
         input_: capo_chime_sdk_voice.types.delete_sip_rule_request.DeleteSipRuleRequest = {
@@ -1684,7 +1682,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceConnector")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_connector_request.DeleteVoiceConnectorRequest = {
@@ -1734,7 +1732,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVoiceConnectorEmergencyCallingConfiguration"),
         )
@@ -1785,7 +1783,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVoiceConnectorExternalSystemsConfiguration"),
         )
@@ -1836,7 +1834,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceConnectorGroup")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_connector_group_request.DeleteVoiceConnectorGroupRequest = {
@@ -1886,7 +1884,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceConnectorOrigination")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_connector_origination_request.DeleteVoiceConnectorOriginationRequest = {
@@ -1935,7 +1933,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceConnectorProxy")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_connector_proxy_request.DeleteVoiceConnectorProxyRequest = {
@@ -1985,7 +1983,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVoiceConnectorStreamingConfiguration"),
         )
@@ -2036,7 +2034,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceConnectorTermination")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_connector_termination_request.DeleteVoiceConnectorTerminationRequest = {
@@ -2093,11 +2091,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.delete_voice_connector_termination_credentials_request
 
-            return capo_chime_sdk_voice.types.delete_voice_connector_termination_credentials_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.delete_voice_connector_termination_credentials_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteVoiceConnectorTerminationCredentials", redact_input=_redact_input
@@ -2152,7 +2150,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceProfile")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_profile_request.DeleteVoiceProfileRequest = {
@@ -2203,7 +2201,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceProfileDomain")
         )
         input_: capo_chime_sdk_voice.types.delete_voice_profile_domain_request.DeleteVoiceProfileDomainRequest = {
@@ -2262,7 +2260,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_request
 
-            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_request._redact_sensitive(
                 input_
             )
 
@@ -2271,11 +2269,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_response
 
-            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DisassociatePhoneNumbersFromVoiceConnector",
@@ -2339,7 +2337,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_request
 
-            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_request._redact_sensitive(
                 input_
             )
 
@@ -2348,11 +2346,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_response
 
-            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DisassociatePhoneNumbersFromVoiceConnectorGroup",
@@ -2402,7 +2400,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlobalSettings")
         )
 
@@ -2455,8 +2453,10 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_phone_number_request
 
-            return capo_chime_sdk_voice.types.get_phone_number_request.redact_sensitive(
-                input_
+            return (
+                capo_chime_sdk_voice.types.get_phone_number_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -2465,12 +2465,12 @@ class ChimeSDKVoiceClient:
             import capo_chime_sdk_voice.types.get_phone_number_response
 
             return (
-                capo_chime_sdk_voice.types.get_phone_number_response.redact_sensitive(
+                capo_chime_sdk_voice.types.get_phone_number_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPhoneNumber",
@@ -2531,11 +2531,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_phone_number_order_response
 
-            return capo_chime_sdk_voice.types.get_phone_number_order_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_phone_number_order_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPhoneNumberOrder", redact_output=_redact_output),
         )
@@ -2585,11 +2585,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_phone_number_settings_response
 
-            return capo_chime_sdk_voice.types.get_phone_number_settings_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_phone_number_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPhoneNumberSettings", redact_output=_redact_output),
         )
@@ -2648,12 +2648,12 @@ class ChimeSDKVoiceClient:
             import capo_chime_sdk_voice.types.get_proxy_session_response
 
             return (
-                capo_chime_sdk_voice.types.get_proxy_session_response.redact_sensitive(
+                capo_chime_sdk_voice.types.get_proxy_session_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProxySession", redact_output=_redact_output),
         )
@@ -2711,11 +2711,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_sip_media_application_response
 
-            return capo_chime_sdk_voice.types.get_sip_media_application_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_sip_media_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSipMediaApplication", redact_output=_redact_output),
         )
@@ -2773,11 +2773,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_sip_media_application_alexa_skill_configuration_response
 
-            return capo_chime_sdk_voice.types.get_sip_media_application_alexa_skill_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_sip_media_application_alexa_skill_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetSipMediaApplicationAlexaSkillConfiguration",
@@ -2832,7 +2832,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSipMediaApplicationLoggingConfiguration"),
         )
@@ -2884,7 +2884,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSipRule")
         )
         input_: capo_chime_sdk_voice.types.get_sip_rule_request.GetSipRuleRequest = {
@@ -2939,7 +2939,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpeakerSearchTask")
         )
         input_: capo_chime_sdk_voice.types.get_speaker_search_task_request.GetSpeakerSearchTaskRequest = {
@@ -2991,7 +2991,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceConnector")
         )
         input_: capo_chime_sdk_voice.types.get_voice_connector_request.GetVoiceConnectorRequest = {
@@ -3047,11 +3047,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_voice_connector_emergency_calling_configuration_response
 
-            return capo_chime_sdk_voice.types.get_voice_connector_emergency_calling_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_voice_connector_emergency_calling_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetVoiceConnectorEmergencyCallingConfiguration",
@@ -3106,7 +3106,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVoiceConnectorExternalSystemsConfiguration"),
         )
@@ -3158,7 +3158,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceConnectorGroup")
         )
         input_: capo_chime_sdk_voice.types.get_voice_connector_group_request.GetVoiceConnectorGroupRequest = {
@@ -3209,7 +3209,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceConnectorLoggingConfiguration")
         )
         input_: capo_chime_sdk_voice.types.get_voice_connector_logging_configuration_request.GetVoiceConnectorLoggingConfigurationRequest = {
@@ -3260,7 +3260,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceConnectorOrigination")
         )
         input_: capo_chime_sdk_voice.types.get_voice_connector_origination_request.GetVoiceConnectorOriginationRequest = {
@@ -3316,11 +3316,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_voice_connector_proxy_response
 
-            return capo_chime_sdk_voice.types.get_voice_connector_proxy_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_voice_connector_proxy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVoiceConnectorProxy", redact_output=_redact_output),
         )
@@ -3377,11 +3377,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_voice_connector_streaming_configuration_response
 
-            return capo_chime_sdk_voice.types.get_voice_connector_streaming_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_voice_connector_streaming_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetVoiceConnectorStreamingConfiguration", redact_output=_redact_output
@@ -3440,11 +3440,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_voice_connector_termination_response
 
-            return capo_chime_sdk_voice.types.get_voice_connector_termination_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_voice_connector_termination_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetVoiceConnectorTermination", redact_output=_redact_output
@@ -3498,7 +3498,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceConnectorTerminationHealth")
         )
         input_: capo_chime_sdk_voice.types.get_voice_connector_termination_health_request.GetVoiceConnectorTerminationHealthRequest = {
@@ -3558,12 +3558,12 @@ class ChimeSDKVoiceClient:
             import capo_chime_sdk_voice.types.get_voice_profile_response
 
             return (
-                capo_chime_sdk_voice.types.get_voice_profile_response.redact_sensitive(
+                capo_chime_sdk_voice.types.get_voice_profile_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVoiceProfile", redact_output=_redact_output),
         )
@@ -3621,11 +3621,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.get_voice_profile_domain_response
 
-            return capo_chime_sdk_voice.types.get_voice_profile_domain_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.get_voice_profile_domain_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVoiceProfileDomain", redact_output=_redact_output),
         )
@@ -3683,7 +3683,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceToneAnalysisTask")
         )
         input_: capo_chime_sdk_voice.types.get_voice_tone_analysis_task_request.GetVoiceToneAnalysisTaskRequest = {
@@ -3729,7 +3729,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableVoiceConnectorRegions")
         )
 
@@ -3785,11 +3785,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_phone_number_orders_response
 
-            return capo_chime_sdk_voice.types.list_phone_number_orders_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_phone_number_orders_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPhoneNumberOrders", redact_output=_redact_output),
         )
@@ -3884,13 +3884,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_phone_numbers_response
 
-            return (
-                capo_chime_sdk_voice.types.list_phone_numbers_response.redact_sensitive(
-                    output
-                )
+            return capo_chime_sdk_voice.types.list_phone_numbers_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPhoneNumbers", redact_output=_redact_output),
         )
@@ -3999,11 +3997,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_proxy_sessions_response
 
-            return capo_chime_sdk_voice.types.list_proxy_sessions_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_proxy_sessions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProxySessions", redact_output=_redact_output),
         )
@@ -4097,11 +4095,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_sip_media_applications_response
 
-            return capo_chime_sdk_voice.types.list_sip_media_applications_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_sip_media_applications_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSipMediaApplications", redact_output=_redact_output),
         )
@@ -4189,7 +4187,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSipRules")
         )
         input_: capo_chime_sdk_voice.types.list_sip_rules_request.ListSipRulesRequest = {}
@@ -4272,7 +4270,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportedPhoneNumberCountries")
         )
         input_: capo_chime_sdk_voice.types.list_supported_phone_number_countries_request.ListSupportedPhoneNumberCountriesRequest = {
@@ -4327,7 +4325,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_tags_for_resource_request
 
-            return capo_chime_sdk_voice.types.list_tags_for_resource_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_tags_for_resource_request._redact_sensitive(
                 input_
             )
 
@@ -4336,11 +4334,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_tags_for_resource_response
 
-            return capo_chime_sdk_voice.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListTagsForResource",
@@ -4397,7 +4395,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVoiceConnectorGroups")
         )
         input_: capo_chime_sdk_voice.types.list_voice_connector_groups_request.ListVoiceConnectorGroupsRequest = {}
@@ -4471,7 +4469,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVoiceConnectors")
         )
         input_: capo_chime_sdk_voice.types.list_voice_connectors_request.ListVoiceConnectorsRequest = {}
@@ -4549,11 +4547,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_voice_connector_termination_credentials_response
 
-            return capo_chime_sdk_voice.types.list_voice_connector_termination_credentials_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_voice_connector_termination_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListVoiceConnectorTerminationCredentials", redact_output=_redact_output
@@ -4614,11 +4612,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_voice_profile_domains_response
 
-            return capo_chime_sdk_voice.types.list_voice_profile_domains_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_voice_profile_domains_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListVoiceProfileDomains", redact_output=_redact_output),
         )
@@ -4701,11 +4699,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.list_voice_profiles_response
 
-            return capo_chime_sdk_voice.types.list_voice_profiles_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.list_voice_profiles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListVoiceProfiles", redact_output=_redact_output),
         )
@@ -4793,7 +4791,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_request
 
-            return capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -4802,11 +4800,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_response
 
-            return capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_sip_media_application_alexa_skill_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSipMediaApplicationAlexaSkillConfiguration",
@@ -4870,7 +4868,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutSipMediaApplicationLoggingConfiguration"),
         )
@@ -4934,7 +4932,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_request
 
-            return capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -4943,11 +4941,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_response
 
-            return capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutVoiceConnectorEmergencyCallingConfiguration",
@@ -5013,7 +5011,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutVoiceConnectorExternalSystemsConfiguration"),
         )
@@ -5072,7 +5070,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVoiceConnectorLoggingConfiguration")
         )
         input_: capo_chime_sdk_voice.types.put_voice_connector_logging_configuration_request.PutVoiceConnectorLoggingConfigurationRequest = {
@@ -5128,7 +5126,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutVoiceConnectorOrigination")
         )
         input_: capo_chime_sdk_voice.types.put_voice_connector_origination_request.PutVoiceConnectorOriginationRequest = {
@@ -5196,7 +5194,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_proxy_request
 
-            return capo_chime_sdk_voice.types.put_voice_connector_proxy_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_proxy_request._redact_sensitive(
                 input_
             )
 
@@ -5205,11 +5203,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_proxy_response
 
-            return capo_chime_sdk_voice.types.put_voice_connector_proxy_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_proxy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutVoiceConnectorProxy",
@@ -5279,7 +5277,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_request
 
-            return capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -5288,11 +5286,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_response
 
-            return capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutVoiceConnectorStreamingConfiguration",
@@ -5358,7 +5356,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_termination_request
 
-            return capo_chime_sdk_voice.types.put_voice_connector_termination_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_termination_request._redact_sensitive(
                 input_
             )
 
@@ -5367,11 +5365,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_termination_response
 
-            return capo_chime_sdk_voice.types.put_voice_connector_termination_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_termination_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutVoiceConnectorTermination",
@@ -5436,11 +5434,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.put_voice_connector_termination_credentials_request
 
-            return capo_chime_sdk_voice.types.put_voice_connector_termination_credentials_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.put_voice_connector_termination_credentials_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutVoiceConnectorTerminationCredentials", redact_input=_redact_input
@@ -5502,7 +5500,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.restore_phone_number_request
 
-            return capo_chime_sdk_voice.types.restore_phone_number_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.restore_phone_number_request._redact_sensitive(
                 input_
             )
 
@@ -5511,11 +5509,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.restore_phone_number_response
 
-            return capo_chime_sdk_voice.types.restore_phone_number_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.restore_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RestorePhoneNumber",
@@ -5598,11 +5596,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.search_available_phone_numbers_response
 
-            return capo_chime_sdk_voice.types.search_available_phone_numbers_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.search_available_phone_numbers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAvailablePhoneNumbers", redact_output=_redact_output
@@ -5727,7 +5725,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSpeakerSearchTask")
         )
         input_: capo_chime_sdk_voice.types.start_speaker_search_task_request.StartSpeakerSearchTaskRequest = {
@@ -5797,7 +5795,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartVoiceToneAnalysisTask")
         )
         input_: capo_chime_sdk_voice.types.start_voice_tone_analysis_task_request.StartVoiceToneAnalysisTaskRequest = {
@@ -5855,7 +5853,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSpeakerSearchTask")
         )
         input_: capo_chime_sdk_voice.types.stop_speaker_search_task_request.StopSpeakerSearchTaskRequest = {
@@ -5910,7 +5908,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopVoiceToneAnalysisTask")
         )
         input_: capo_chime_sdk_voice.types.stop_voice_tone_analysis_task_request.StopVoiceToneAnalysisTaskRequest = {
@@ -5967,11 +5965,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.tag_resource_request
 
-            return capo_chime_sdk_voice.types.tag_resource_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -6028,11 +6026,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.untag_resource_request
 
-            return capo_chime_sdk_voice.types.untag_resource_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -6082,7 +6080,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalSettings")
         )
         input_: capo_chime_sdk_voice.types.update_global_settings_request.UpdateGlobalSettingsRequest = {
@@ -6151,10 +6149,8 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_phone_number_request
 
-            return (
-                capo_chime_sdk_voice.types.update_phone_number_request.redact_sensitive(
-                    input_
-                )
+            return capo_chime_sdk_voice.types.update_phone_number_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -6162,11 +6158,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_phone_number_response
 
-            return capo_chime_sdk_voice.types.update_phone_number_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_phone_number_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePhoneNumber",
@@ -6230,11 +6226,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_phone_number_settings_request
 
-            return capo_chime_sdk_voice.types.update_phone_number_settings_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_phone_number_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePhoneNumberSettings", redact_input=_redact_input),
         )
@@ -6299,11 +6295,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_proxy_session_response
 
-            return capo_chime_sdk_voice.types.update_proxy_session_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_proxy_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProxySession", redact_output=_redact_output),
         )
@@ -6373,7 +6369,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_sip_media_application_request
 
-            return capo_chime_sdk_voice.types.update_sip_media_application_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_sip_media_application_request._redact_sensitive(
                 input_
             )
 
@@ -6382,11 +6378,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_sip_media_application_response
 
-            return capo_chime_sdk_voice.types.update_sip_media_application_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_sip_media_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSipMediaApplication",
@@ -6456,11 +6452,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_sip_media_application_call_request
 
-            return capo_chime_sdk_voice.types.update_sip_media_application_call_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_sip_media_application_call_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSipMediaApplicationCall", redact_input=_redact_input
@@ -6528,7 +6524,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSipRule")
         )
         input_: capo_chime_sdk_voice.types.update_sip_rule_request.UpdateSipRuleRequest = {
@@ -6589,7 +6585,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVoiceConnector")
         )
         input_: capo_chime_sdk_voice.types.update_voice_connector_request.UpdateVoiceConnectorRequest = {
@@ -6650,7 +6646,7 @@ class ChimeSDKVoiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVoiceConnectorGroup")
         )
         input_: capo_chime_sdk_voice.types.update_voice_connector_group_request.UpdateVoiceConnectorGroupRequest = {
@@ -6715,11 +6711,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_voice_profile_response
 
-            return capo_chime_sdk_voice.types.update_voice_profile_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_voice_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateVoiceProfile", redact_output=_redact_output),
         )
@@ -6786,11 +6782,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.update_voice_profile_domain_response
 
-            return capo_chime_sdk_voice.types.update_voice_profile_domain_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.update_voice_profile_domain_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateVoiceProfileDomain", redact_output=_redact_output),
         )
@@ -6864,7 +6860,7 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.validate_e911_address_request
 
-            return capo_chime_sdk_voice.types.validate_e911_address_request.redact_sensitive(
+            return capo_chime_sdk_voice.types.validate_e911_address_request._redact_sensitive(
                 input_
             )
 
@@ -6873,11 +6869,11 @@ class ChimeSDKVoiceClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_voice.types.validate_e911_address_response
 
-            return capo_chime_sdk_voice.types.validate_e911_address_response.redact_sensitive(
+            return capo_chime_sdk_voice.types.validate_e911_address_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ValidateE911Address",

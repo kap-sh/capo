@@ -13,19 +13,19 @@ FunctionSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> FunctionSummaryList:
+def _deserialize_xml(el: Element) -> FunctionSummaryList:
     import capo_cloudfront.types.function_summary
 
     out: FunctionSummaryList = []
     for child in el.findall("FunctionSummary"):
-        out.append(capo_cloudfront.types.function_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.function_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> FunctionSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> FunctionSummaryList:
     import capo_cloudfront.types.function_summary
 
     out: FunctionSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.function_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.function_summary._deserialize_xml(child))
     return out

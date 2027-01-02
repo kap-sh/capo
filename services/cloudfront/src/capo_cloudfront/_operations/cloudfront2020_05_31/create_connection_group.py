@@ -56,27 +56,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     out: capo_cloudfront.types.create_connection_group_result.CreateConnectionGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_group"] = (
-            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.connection_group._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -104,7 +104,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_connection_group_result.CreateConnectionGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_group"] = (
-            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.connection_group._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -165,13 +165,13 @@ def build_request(
             "true" if input_["ipv6_enabled"] else "false"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     if "anycast_ip_list_id" in input_:
         SubElement(root, "AnycastIpListId").text = input_["anycast_ip_list_id"]
     if "enabled" in input_:
         SubElement(root, "Enabled").text = "true" if input_["enabled"] else "false"
     if "viewer_fallback" in input_:
-        capo_cloudfront.types.viewer_fallback.serialize_xml(
+        capo_cloudfront.types.viewer_fallback._serialize_xml(
             input_["viewer_fallback"], root, "ViewerFallback"
         )
     body: bytes | None = tostring(root)

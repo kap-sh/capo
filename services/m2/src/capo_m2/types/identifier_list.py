@@ -9,5 +9,5 @@ IdentifierList: TypeAlias = list["capo_m2.types.identifier.Identifier"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentifierList) -> list:
+def _serialize_json(value: IdentifierList) -> list:
     return list(value)

@@ -34,7 +34,7 @@ class AwsCertificateManagerCertificateDomainValidationOption(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsCertificateManagerCertificateDomainValidationOption,
 ) -> dict:
     out: dict = {}
@@ -44,7 +44,7 @@ def serialize_json(
         import capo_securityhub.types.aws_certificate_manager_certificate_resource_record
 
         out["ResourceRecord"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_resource_record.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_resource_record._serialize_json(
                 value["resource_record"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(
     if "validation_emails" in value:
         import capo_securityhub.types.string_list
 
-        out["ValidationEmails"] = capo_securityhub.types.string_list.serialize_json(
+        out["ValidationEmails"] = capo_securityhub.types.string_list._serialize_json(
             value["validation_emails"]
         )
     if "validation_method" in value:
@@ -63,7 +63,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsCertificateManagerCertificateDomainValidationOption:
     out: AwsCertificateManagerCertificateDomainValidationOption = {}  # type: ignore[typeddict-item]
@@ -73,7 +73,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_certificate_manager_certificate_resource_record
 
         out["resource_record"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_resource_record.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_resource_record._deserialize_json(
                 data["ResourceRecord"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(
     if data.get("ValidationEmails") is not None:
         import capo_securityhub.types.string_list
 
-        out["validation_emails"] = capo_securityhub.types.string_list.deserialize_json(
+        out["validation_emails"] = capo_securityhub.types.string_list._deserialize_json(
             data["ValidationEmails"]
         )
     if data.get("ValidationMethod") is not None:

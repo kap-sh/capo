@@ -25,7 +25,7 @@ class PropertygraphRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertygraphRecord:
+def _deserialize_json(data: dict) -> PropertygraphRecord:
     out: PropertygraphRecord = {}  # type: ignore[typeddict-item]
     if data.get("commitTimestamp") is not None:
         out["commit_timestamp_in_millis"] = data["commitTimestamp"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PropertygraphRecord:
     if data.get("eventId") is not None:
         import capo_neptunedata.types.string_valued_map
 
-        out["event_id"] = capo_neptunedata.types.string_valued_map.deserialize_json(
+        out["event_id"] = capo_neptunedata.types.string_valued_map._deserialize_json(
             data["eventId"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PropertygraphRecord:
     if data.get("data") is not None:
         import capo_neptunedata.types.propertygraph_data
 
-        out["data"] = capo_neptunedata.types.propertygraph_data.deserialize_json(
+        out["data"] = capo_neptunedata.types.propertygraph_data._deserialize_json(
             data["data"]
         )
     else:

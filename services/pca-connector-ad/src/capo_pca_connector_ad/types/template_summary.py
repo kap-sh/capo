@@ -46,7 +46,7 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateSummary:
+def _deserialize_json(data: dict) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TemplateSummary:
         import capo_pca_connector_ad.types.template_definition
 
         out["definition"] = (
-            capo_pca_connector_ad.types.template_definition.deserialize_json(
+            capo_pca_connector_ad.types.template_definition._deserialize_json(
                 data["Definition"]
             )
         )
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> TemplateSummary:
     if data.get("Status") is not None:
         import capo_pca_connector_ad.types.template_status
 
-        out["status"] = capo_pca_connector_ad.types.template_status.deserialize_json(
+        out["status"] = capo_pca_connector_ad.types.template_status._deserialize_json(
             data["Status"]
         )
     if data.get("Revision") is not None:
         import capo_pca_connector_ad.types.template_revision
 
         out["revision"] = (
-            capo_pca_connector_ad.types.template_revision.deserialize_json(
+            capo_pca_connector_ad.types.template_revision._deserialize_json(
                 data["Revision"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> TemplateSummary:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> TemplateSummary:
         import capo_pca_connector_ad.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_ad.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

@@ -14,23 +14,23 @@ class PutControlStatusOverrideOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutControlStatusOverrideOutput:
+def _deserialize_cbor(data: dict) -> PutControlStatusOverrideOutput:
     out: PutControlStatusOverrideOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusOverride") is not None:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.deserialize_cbor(
+        out["status_override"] = capo_assurance.types.status_override._deserialize_cbor(
             data["statusOverride"]
         )
     return out
 
 
-def redact_sensitive(value: PutControlStatusOverrideOutput) -> dict[str, Any]:
+def _redact_sensitive(value: PutControlStatusOverrideOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_override" in value:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.redact_sensitive(
+        out["status_override"] = capo_assurance.types.status_override._redact_sensitive(
             value["status_override"]
         )
     return out

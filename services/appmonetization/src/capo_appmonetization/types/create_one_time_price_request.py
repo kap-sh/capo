@@ -25,12 +25,12 @@ class CreateOneTimePriceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOneTimePriceRequest) -> dict:
+def _serialize_json(value: CreateOneTimePriceRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.one_time_price_definition
 
     out["definition"] = (
-        capo_appmonetization.types.one_time_price_definition.serialize_json(
+        capo_appmonetization.types.one_time_price_definition._serialize_json(
             value["definition"]
         )
     )
@@ -39,5 +39,5 @@ def serialize_json(value: CreateOneTimePriceRequest) -> dict:
     if "tags" in value:
         import capo_appmonetization.types.tag_map
 
-        out["tags"] = capo_appmonetization.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appmonetization.types.tag_map._serialize_json(value["tags"])
     return out

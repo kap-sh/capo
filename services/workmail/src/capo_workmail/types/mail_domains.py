@@ -11,7 +11,7 @@ MailDomains: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MailDomains:
+def _deserialize_aws_json_1_1(data: list) -> MailDomains:
     import capo_workmail.types.mail_domain_summary
 
     out: MailDomains = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> MailDomains:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.mail_domain_summary.deserialize_aws_json_1_1(item)
+            capo_workmail.types.mail_domain_summary._deserialize_aws_json_1_1(item)
         )
     return out

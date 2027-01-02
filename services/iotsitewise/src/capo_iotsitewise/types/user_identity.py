@@ -14,13 +14,13 @@ class UserIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIdentity) -> dict:
+def _serialize_json(value: UserIdentity) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out
 
 
-def deserialize_json(data: dict) -> UserIdentity:
+def _deserialize_json(data: dict) -> UserIdentity:
     out: UserIdentity = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

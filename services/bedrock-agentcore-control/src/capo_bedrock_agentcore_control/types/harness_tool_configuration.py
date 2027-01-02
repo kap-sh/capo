@@ -49,7 +49,7 @@ HarnessToolConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolConfiguration) -> dict:
+def _serialize_json(value: HarnessToolConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessToolConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -58,7 +58,7 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_remote_mcp_config
 
         return {
-            "remoteMcp": capo_bedrock_agentcore_control.types.harness_remote_mcp_config.serialize_json(
+            "remoteMcp": capo_bedrock_agentcore_control.types.harness_remote_mcp_config._serialize_json(
                 value["remoteMcp"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_browser_config
 
         return {
-            "agentCoreBrowser": capo_bedrock_agentcore_control.types.harness_agent_core_browser_config.serialize_json(
+            "agentCoreBrowser": capo_bedrock_agentcore_control.types.harness_agent_core_browser_config._serialize_json(
                 value["agentCoreBrowser"]
             )
         }
@@ -74,7 +74,7 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config
 
         return {
-            "agentCoreGateway": capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config.serialize_json(
+            "agentCoreGateway": capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config._serialize_json(
                 value["agentCoreGateway"]
             )
         }
@@ -82,7 +82,7 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_inline_function_config
 
         return {
-            "inlineFunction": capo_bedrock_agentcore_control.types.harness_inline_function_config.serialize_json(
+            "inlineFunction": capo_bedrock_agentcore_control.types.harness_inline_function_config._serialize_json(
                 value["inlineFunction"]
             )
         }
@@ -90,7 +90,7 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config
 
         return {
-            "agentCoreCodeInterpreter": capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config.serialize_json(
+            "agentCoreCodeInterpreter": capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config._serialize_json(
                 value["agentCoreCodeInterpreter"]
             )
         }
@@ -98,12 +98,12 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         raise SerializationError("HarnessToolConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessToolConfiguration:
+def _deserialize_json(data: dict) -> HarnessToolConfiguration:
     if data.get("remoteMcp") is not None:
         import capo_bedrock_agentcore_control.types.harness_remote_mcp_config
 
         return {
-            "remoteMcp": capo_bedrock_agentcore_control.types.harness_remote_mcp_config.deserialize_json(
+            "remoteMcp": capo_bedrock_agentcore_control.types.harness_remote_mcp_config._deserialize_json(
                 data["remoteMcp"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> HarnessToolConfiguration:
         import capo_bedrock_agentcore_control.types.harness_agent_core_browser_config
 
         return {
-            "agentCoreBrowser": capo_bedrock_agentcore_control.types.harness_agent_core_browser_config.deserialize_json(
+            "agentCoreBrowser": capo_bedrock_agentcore_control.types.harness_agent_core_browser_config._deserialize_json(
                 data["agentCoreBrowser"]
             )
         }
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> HarnessToolConfiguration:
         import capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config
 
         return {
-            "agentCoreGateway": capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config.deserialize_json(
+            "agentCoreGateway": capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config._deserialize_json(
                 data["agentCoreGateway"]
             )
         }
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> HarnessToolConfiguration:
         import capo_bedrock_agentcore_control.types.harness_inline_function_config
 
         return {
-            "inlineFunction": capo_bedrock_agentcore_control.types.harness_inline_function_config.deserialize_json(
+            "inlineFunction": capo_bedrock_agentcore_control.types.harness_inline_function_config._deserialize_json(
                 data["inlineFunction"]
             )
         }
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> HarnessToolConfiguration:
         import capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config
 
         return {
-            "agentCoreCodeInterpreter": capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config.deserialize_json(
+            "agentCoreCodeInterpreter": capo_bedrock_agentcore_control.types.harness_agent_core_code_interpreter_config._deserialize_json(
                 data["agentCoreCodeInterpreter"]
             )
         }
@@ -150,13 +150,13 @@ def deserialize_json(data: dict) -> HarnessToolConfiguration:
         )
 
 
-def redact_sensitive(value: HarnessToolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remoteMcp" in value:
         import capo_bedrock_agentcore_control.types.harness_remote_mcp_config
 
         out["remoteMcp"] = (
-            capo_bedrock_agentcore_control.types.harness_remote_mcp_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_remote_mcp_config._redact_sensitive(
                 value["remoteMcp"]
             )
         )
@@ -164,7 +164,7 @@ def redact_sensitive(value: HarnessToolConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config
 
         out["agentCoreGateway"] = (
-            capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_agent_core_gateway_config._redact_sensitive(
                 value["agentCoreGateway"]
             )
         )
@@ -172,7 +172,7 @@ def redact_sensitive(value: HarnessToolConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_inline_function_config
 
         out["inlineFunction"] = (
-            capo_bedrock_agentcore_control.types.harness_inline_function_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_inline_function_config._redact_sensitive(
                 value["inlineFunction"]
             )
         )

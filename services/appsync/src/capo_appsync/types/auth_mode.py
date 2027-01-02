@@ -14,22 +14,22 @@ class AuthMode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthMode) -> dict:
+def _serialize_json(value: AuthMode) -> dict:
     out: dict = {}
     import capo_appsync.types.authentication_type
 
-    out["authType"] = capo_appsync.types.authentication_type.serialize_json(
+    out["authType"] = capo_appsync.types.authentication_type._serialize_json(
         value["auth_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AuthMode:
+def _deserialize_json(data: dict) -> AuthMode:
     out: AuthMode = {}  # type: ignore[typeddict-item]
     if data.get("authType") is not None:
         import capo_appsync.types.authentication_type
 
-        out["auth_type"] = capo_appsync.types.authentication_type.deserialize_json(
+        out["auth_type"] = capo_appsync.types.authentication_type._deserialize_json(
             data["authType"]
         )
     else:

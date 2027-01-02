@@ -6,5 +6,5 @@ ProductCodeType: TypeAlias = Literal["marketplace",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProductCodeType:
+def _deserialize_json(data: str) -> ProductCodeType:
     return cast(ProductCodeType, data)

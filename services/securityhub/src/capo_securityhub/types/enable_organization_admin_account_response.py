@@ -21,14 +21,14 @@ class EnableOrganizationAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnableOrganizationAdminAccountResponse:
+def _deserialize_json(data: dict) -> EnableOrganizationAdminAccountResponse:
     out: EnableOrganizationAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccountId") is not None:
         out["admin_account_id"] = data["AdminAccountId"]
     if data.get("Feature") is not None:
         import capo_securityhub.types.security_hub_feature
 
-        out["feature"] = capo_securityhub.types.security_hub_feature.deserialize_json(
+        out["feature"] = capo_securityhub.types.security_hub_feature._deserialize_json(
             data["Feature"]
         )
     return out

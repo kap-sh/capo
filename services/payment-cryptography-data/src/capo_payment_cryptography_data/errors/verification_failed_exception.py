@@ -18,13 +18,13 @@ class VerificationFailedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerificationFailedException_:
+def _deserialize_json(data: dict) -> VerificationFailedException_:
     out: VerificationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         import capo_payment_cryptography_data.types.verification_failed_reason
 
         out["reason"] = (
-            capo_payment_cryptography_data.types.verification_failed_reason.deserialize_json(
+            capo_payment_cryptography_data.types.verification_failed_reason._deserialize_json(
                 data["Reason"]
             )
         )
@@ -65,7 +65,7 @@ class VerificationFailedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "VerificationFailedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

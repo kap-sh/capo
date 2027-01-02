@@ -40,13 +40,13 @@ class DescribeApplicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
     out: dict = {}
     if "application_ids" in value:
         import capo_workspaces.types.work_space_application_id_list
 
         out["ApplicationIds"] = (
-            capo_workspaces.types.work_space_application_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_id_list._serialize_aws_json_1_1(
                 value["application_ids"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
         import capo_workspaces.types.compute_list
 
         out["ComputeTypeNames"] = (
-            capo_workspaces.types.compute_list.serialize_aws_json_1_1(
+            capo_workspaces.types.compute_list._serialize_aws_json_1_1(
                 value["compute_type_names"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
         import capo_workspaces.types.work_space_application_license_type
 
         out["LicenseType"] = (
-            capo_workspaces.types.work_space_application_license_type.serialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_license_type._serialize_aws_json_1_1(
                 value["license_type"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
         import capo_workspaces.types.operating_system_name_list
 
         out["OperatingSystemNames"] = (
-            capo_workspaces.types.operating_system_name_list.serialize_aws_json_1_1(
+            capo_workspaces.types.operating_system_name_list._serialize_aws_json_1_1(
                 value["operating_system_names"]
             )
         )
@@ -84,27 +84,27 @@ def serialize_aws_json_1_1(value: DescribeApplicationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeApplicationsRequest) -> dict:
+def _serialize_cbor(value: DescribeApplicationsRequest) -> dict:
     out: dict = {}
     if "application_ids" in value:
         import capo_workspaces.types.work_space_application_id_list
 
         out["ApplicationIds"] = (
-            capo_workspaces.types.work_space_application_id_list.serialize_cbor(
+            capo_workspaces.types.work_space_application_id_list._serialize_cbor(
                 value["application_ids"]
             )
         )
     if "compute_type_names" in value:
         import capo_workspaces.types.compute_list
 
-        out["ComputeTypeNames"] = capo_workspaces.types.compute_list.serialize_cbor(
+        out["ComputeTypeNames"] = capo_workspaces.types.compute_list._serialize_cbor(
             value["compute_type_names"]
         )
     if "license_type" in value:
         import capo_workspaces.types.work_space_application_license_type
 
         out["LicenseType"] = (
-            capo_workspaces.types.work_space_application_license_type.serialize_cbor(
+            capo_workspaces.types.work_space_application_license_type._serialize_cbor(
                 value["license_type"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_cbor(value: DescribeApplicationsRequest) -> dict:
         import capo_workspaces.types.operating_system_name_list
 
         out["OperatingSystemNames"] = (
-            capo_workspaces.types.operating_system_name_list.serialize_cbor(
+            capo_workspaces.types.operating_system_name_list._serialize_cbor(
                 value["operating_system_names"]
             )
         )

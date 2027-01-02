@@ -33,13 +33,13 @@ class ParallelismConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParallelismConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ParallelismConfigurationDescription:
     out: ParallelismConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:
         import capo_kinesis_analytics_v2.types.configuration_type
 
         out["configuration_type"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.configuration_type._deserialize_aws_json_1_1(
                 data["ConfigurationType"]
             )
         )

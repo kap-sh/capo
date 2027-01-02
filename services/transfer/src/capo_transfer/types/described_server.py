@@ -104,7 +104,7 @@ class DescribedServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedServer:
     out: DescribedServer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -116,21 +116,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.protocol_details
 
         out["protocol_details"] = (
-            capo_transfer.types.protocol_details.deserialize_aws_json_1_1(
+            capo_transfer.types.protocol_details._deserialize_aws_json_1_1(
                 data["ProtocolDetails"]
             )
         )
     if data.get("Domain") is not None:
         import capo_transfer.types.domain
 
-        out["domain"] = capo_transfer.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_transfer.types.domain._deserialize_aws_json_1_1(
             data["Domain"]
         )
     if data.get("EndpointDetails") is not None:
         import capo_transfer.types.endpoint_details
 
         out["endpoint_details"] = (
-            capo_transfer.types.endpoint_details.deserialize_aws_json_1_1(
+            capo_transfer.types.endpoint_details._deserialize_aws_json_1_1(
                 data["EndpointDetails"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.endpoint_type
 
         out["endpoint_type"] = (
-            capo_transfer.types.endpoint_type.deserialize_aws_json_1_1(
+            capo_transfer.types.endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.identity_provider_details
 
         out["identity_provider_details"] = (
-            capo_transfer.types.identity_provider_details.deserialize_aws_json_1_1(
+            capo_transfer.types.identity_provider_details._deserialize_aws_json_1_1(
                 data["IdentityProviderDetails"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.identity_provider_type
 
         out["identity_provider_type"] = (
-            capo_transfer.types.identity_provider_type.deserialize_aws_json_1_1(
+            capo_transfer.types.identity_provider_type._deserialize_aws_json_1_1(
                 data["IdentityProviderType"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
     if data.get("Protocols") is not None:
         import capo_transfer.types.protocols
 
-        out["protocols"] = capo_transfer.types.protocols.deserialize_aws_json_1_1(
+        out["protocols"] = capo_transfer.types.protocols._deserialize_aws_json_1_1(
             data["Protocols"]
         )
     if data.get("SecurityPolicyName") is not None:
@@ -179,18 +179,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
     if data.get("State") is not None:
         import capo_transfer.types.state
 
-        out["state"] = capo_transfer.types.state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_transfer.types.state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("UserCount") is not None:
         out["user_count"] = data["UserCount"]
     if data.get("WorkflowDetails") is not None:
         import capo_transfer.types.workflow_details
 
         out["workflow_details"] = (
-            capo_transfer.types.workflow_details.deserialize_aws_json_1_1(
+            capo_transfer.types.workflow_details._deserialize_aws_json_1_1(
                 data["WorkflowDetails"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.structured_log_destinations
 
         out["structured_log_destinations"] = (
-            capo_transfer.types.structured_log_destinations.deserialize_aws_json_1_1(
+            capo_transfer.types.structured_log_destinations._deserialize_aws_json_1_1(
                 data["StructuredLogDestinations"]
             )
         )
@@ -206,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.s3_storage_options
 
         out["s3_storage_options"] = (
-            capo_transfer.types.s3_storage_options.deserialize_aws_json_1_1(
+            capo_transfer.types.s3_storage_options._deserialize_aws_json_1_1(
                 data["S3StorageOptions"]
             )
         )
@@ -214,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.service_managed_egress_ip_addresses
 
         out["as2_service_managed_egress_ip_addresses"] = (
-            capo_transfer.types.service_managed_egress_ip_addresses.deserialize_aws_json_1_1(
+            capo_transfer.types.service_managed_egress_ip_addresses._deserialize_aws_json_1_1(
                 data["As2ServiceManagedEgressIpAddresses"]
             )
         )
@@ -222,7 +224,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedServer:
         import capo_transfer.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_transfer.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_transfer.types.ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )

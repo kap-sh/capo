@@ -16,7 +16,7 @@ class InstanceIpv4Prefix(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceIpv4Prefix:
+def _deserialize_ec2_query(el: Element) -> InstanceIpv4Prefix:
     out: InstanceIpv4Prefix = {}  # type: ignore[typeddict-item]
     child_ipv4_prefix = el.find("ipv4Prefix")
     if child_ipv4_prefix is not None:

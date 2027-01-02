@@ -17,11 +17,11 @@ class UpdateSupplyChainPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSupplyChainPolicyRequest) -> dict:
+def _serialize_json(value: UpdateSupplyChainPolicyRequest) -> dict:
     out: dict = {}
     import capo_continuum.types.supply_chain_policy
 
-    out["policy"] = capo_continuum.types.supply_chain_policy.serialize_json(
+    out["policy"] = capo_continuum.types.supply_chain_policy._serialize_json(
         value["policy"]
     )
     return out

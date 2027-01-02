@@ -44,7 +44,7 @@ class IntegrationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationAssociationSummary:
+def _deserialize_json(data: dict) -> IntegrationAssociationSummary:
     out: IntegrationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationAssociationId") is not None:
         out["integration_association_id"] = data["IntegrationAssociationId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> IntegrationAssociationSummary:
     if data.get("IntegrationType") is not None:
         import capo_connect.types.integration_type
 
-        out["integration_type"] = capo_connect.types.integration_type.deserialize_json(
+        out["integration_type"] = capo_connect.types.integration_type._deserialize_json(
             data["IntegrationType"]
         )
     if data.get("IntegrationArn") is not None:
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> IntegrationAssociationSummary:
     if data.get("SourceType") is not None:
         import capo_connect.types.source_type
 
-        out["source_type"] = capo_connect.types.source_type.deserialize_json(
+        out["source_type"] = capo_connect.types.source_type._deserialize_json(
             data["SourceType"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

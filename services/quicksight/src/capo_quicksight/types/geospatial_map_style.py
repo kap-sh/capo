@@ -24,12 +24,12 @@ class GeospatialMapStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialMapStyle) -> dict:
+def _serialize_json(value: GeospatialMapStyle) -> dict:
     out: dict = {}
     if "base_map_style" in value:
         import capo_quicksight.types.base_map_style_type
 
-        out["BaseMapStyle"] = capo_quicksight.types.base_map_style_type.serialize_json(
+        out["BaseMapStyle"] = capo_quicksight.types.base_map_style_type._serialize_json(
             value["base_map_style"]
         )
     if "background_color" in value:
@@ -37,19 +37,19 @@ def serialize_json(value: GeospatialMapStyle) -> dict:
     if "base_map_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["BaseMapVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["BaseMapVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["base_map_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialMapStyle:
+def _deserialize_json(data: dict) -> GeospatialMapStyle:
     out: GeospatialMapStyle = {}  # type: ignore[typeddict-item]
     if data.get("BaseMapStyle") is not None:
         import capo_quicksight.types.base_map_style_type
 
         out["base_map_style"] = (
-            capo_quicksight.types.base_map_style_type.deserialize_json(
+            capo_quicksight.types.base_map_style_type._deserialize_json(
                 data["BaseMapStyle"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GeospatialMapStyle:
     if data.get("BaseMapVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["base_map_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["base_map_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["BaseMapVisibility"]
         )
     return out

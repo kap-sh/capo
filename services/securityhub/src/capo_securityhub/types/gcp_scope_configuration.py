@@ -17,35 +17,35 @@ class GcpScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GcpScopeConfiguration) -> dict:
+def _serialize_json(value: GcpScopeConfiguration) -> dict:
     out: dict = {}
     if "scope_type" in value:
         import capo_securityhub.types.gcp_scope_type
 
-        out["ScopeType"] = capo_securityhub.types.gcp_scope_type.serialize_json(
+        out["ScopeType"] = capo_securityhub.types.gcp_scope_type._serialize_json(
             value["scope_type"]
         )
     if "scope_values" in value:
         import capo_securityhub.types.scope_value_list
 
-        out["ScopeValues"] = capo_securityhub.types.scope_value_list.serialize_json(
+        out["ScopeValues"] = capo_securityhub.types.scope_value_list._serialize_json(
             value["scope_values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GcpScopeConfiguration:
+def _deserialize_json(data: dict) -> GcpScopeConfiguration:
     out: GcpScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ScopeType") is not None:
         import capo_securityhub.types.gcp_scope_type
 
-        out["scope_type"] = capo_securityhub.types.gcp_scope_type.deserialize_json(
+        out["scope_type"] = capo_securityhub.types.gcp_scope_type._deserialize_json(
             data["ScopeType"]
         )
     if data.get("ScopeValues") is not None:
         import capo_securityhub.types.scope_value_list
 
-        out["scope_values"] = capo_securityhub.types.scope_value_list.deserialize_json(
+        out["scope_values"] = capo_securityhub.types.scope_value_list._deserialize_json(
             data["ScopeValues"]
         )
     return out

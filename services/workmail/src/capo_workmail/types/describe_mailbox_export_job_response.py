@@ -51,7 +51,7 @@ class DescribeMailboxExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMailboxExportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMailboxExportJobResponse:
     out: DescribeMailboxExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:
         out["entity_id"] = data["EntityId"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMailboxExportJobResponse:
         import capo_workmail.types.mailbox_export_job_state
 
         out["state"] = (
-            capo_workmail.types.mailbox_export_job_state.deserialize_aws_json_1_1(
+            capo_workmail.types.mailbox_export_job_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -84,13 +84,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMailboxExportJobResponse:
     if data.get("StartTime") is not None:
         import capo_workmail.types.timestamp
 
-        out["start_time"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_workmail.types.timestamp
 
-        out["end_time"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out

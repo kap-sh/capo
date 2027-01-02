@@ -24,21 +24,23 @@ class RepositoryExternalConnectionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepositoryExternalConnectionInfo:
+def _deserialize_json(data: dict) -> RepositoryExternalConnectionInfo:
     out: RepositoryExternalConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("externalConnectionName") is not None:
         out["external_connection_name"] = data["externalConnectionName"]
     if data.get("packageFormat") is not None:
         import capo_codeartifact.types.package_format
 
-        out["package_format"] = capo_codeartifact.types.package_format.deserialize_json(
-            data["packageFormat"]
+        out["package_format"] = (
+            capo_codeartifact.types.package_format._deserialize_json(
+                data["packageFormat"]
+            )
         )
     if data.get("status") is not None:
         import capo_codeartifact.types.external_connection_status
 
         out["status"] = (
-            capo_codeartifact.types.external_connection_status.deserialize_json(
+            capo_codeartifact.types.external_connection_status._deserialize_json(
                 data["status"]
             )
         )

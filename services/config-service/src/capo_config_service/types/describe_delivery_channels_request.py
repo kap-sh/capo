@@ -16,13 +16,13 @@ class DescribeDeliveryChannelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeliveryChannelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDeliveryChannelsRequest) -> dict:
     out: dict = {}
     if "delivery_channel_names" in value:
         import capo_config_service.types.delivery_channel_name_list
 
         out["DeliveryChannelNames"] = (
-            capo_config_service.types.delivery_channel_name_list.serialize_aws_json_1_1(
+            capo_config_service.types.delivery_channel_name_list._serialize_aws_json_1_1(
                 value["delivery_channel_names"]
             )
         )

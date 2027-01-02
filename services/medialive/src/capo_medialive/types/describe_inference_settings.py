@@ -24,7 +24,7 @@ class DescribeInferenceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInferenceSettings:
+def _deserialize_json(data: dict) -> DescribeInferenceSettings:
     out: DescribeInferenceSettings = {}  # type: ignore[typeddict-item]
     if data.get("feedArn") is not None:
         out["feed_arn"] = data["feedArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DescribeInferenceSettings:
         import capo_medialive.types.__list_of_audio_feed_input
 
         out["audio_feed_inputs"] = (
-            capo_medialive.types.__list_of_audio_feed_input.deserialize_json(
+            capo_medialive.types.__list_of_audio_feed_input._deserialize_json(
                 data["audioFeedInputs"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DescribeInferenceSettings:
         import capo_medialive.types.__list_of_enrichment_method
 
         out["enrichment_methods"] = (
-            capo_medialive.types.__list_of_enrichment_method.deserialize_json(
+            capo_medialive.types.__list_of_enrichment_method._deserialize_json(
                 data["enrichmentMethods"]
             )
         )

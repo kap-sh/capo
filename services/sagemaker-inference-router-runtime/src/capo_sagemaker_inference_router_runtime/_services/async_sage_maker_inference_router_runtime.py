@@ -122,7 +122,7 @@ class AsyncSageMakerInferenceRouterRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncSageMakerInferenceRouterRuntimeClientConfig
@@ -231,7 +231,7 @@ class AsyncSageMakerInferenceRouterRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_inference_router_runtime.types.invoke_inference_router_input
 
-            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_input.redact_sensitive(
+            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_input._redact_sensitive(
                 input_
             )
 
@@ -240,11 +240,11 @@ class AsyncSageMakerInferenceRouterRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_inference_router_runtime.types.invoke_inference_router_output
 
-            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_output.redact_sensitive(
+            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeInferenceRouter",
@@ -341,11 +341,11 @@ class AsyncSageMakerInferenceRouterRuntimeClient:
         ) -> dict[str, Any]:
             import capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_input
 
-            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_input.redact_sensitive(
+            return capo_sagemaker_inference_router_runtime.types.invoke_inference_router_async_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InvokeInferenceRouterAsync", redact_input=_redact_input),
         )

@@ -11,12 +11,12 @@ ReplicationFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationFindingsList:
+def _deserialize_json(data: list) -> ReplicationFindingsList:
     import capo_connect.types.replication_finding
 
     out: ReplicationFindingsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.replication_finding.deserialize_json(item))
+        out.append(capo_connect.types.replication_finding._deserialize_json(item))
     return out

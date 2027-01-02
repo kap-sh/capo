@@ -11,20 +11,20 @@ AwsEc2NetworkInterfaceSecurityGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfaceSecurityGroupList) -> list:
+def _serialize_json(value: AwsEc2NetworkInterfaceSecurityGroupList) -> list:
     import capo_securityhub.types.aws_ec2_network_interface_security_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_network_interface_security_group.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_security_group._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2NetworkInterfaceSecurityGroupList:
+def _deserialize_json(data: list) -> AwsEc2NetworkInterfaceSecurityGroupList:
     import capo_securityhub.types.aws_ec2_network_interface_security_group
 
     out: AwsEc2NetworkInterfaceSecurityGroupList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEc2NetworkInterfaceSecurityGroupList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_network_interface_security_group.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_security_group._deserialize_json(
                 item
             )
         )

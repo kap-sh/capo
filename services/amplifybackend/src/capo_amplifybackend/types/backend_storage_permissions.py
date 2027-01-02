@@ -21,13 +21,13 @@ class BackendStoragePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendStoragePermissions) -> dict:
+def _serialize_json(value: BackendStoragePermissions) -> dict:
     out: dict = {}
     if "authenticated" in value:
         import capo_amplifybackend.types.list_of_authenticated_element
 
         out["authenticated"] = (
-            capo_amplifybackend.types.list_of_authenticated_element.serialize_json(
+            capo_amplifybackend.types.list_of_authenticated_element._serialize_json(
                 value["authenticated"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BackendStoragePermissions) -> dict:
         import capo_amplifybackend.types.list_of_un_authenticated_element
 
         out["unAuthenticated"] = (
-            capo_amplifybackend.types.list_of_un_authenticated_element.serialize_json(
+            capo_amplifybackend.types.list_of_un_authenticated_element._serialize_json(
                 value["un_authenticated"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BackendStoragePermissions:
+def _deserialize_json(data: dict) -> BackendStoragePermissions:
     out: BackendStoragePermissions = {}  # type: ignore[typeddict-item]
     if data.get("authenticated") is not None:
         import capo_amplifybackend.types.list_of_authenticated_element
 
         out["authenticated"] = (
-            capo_amplifybackend.types.list_of_authenticated_element.deserialize_json(
+            capo_amplifybackend.types.list_of_authenticated_element._deserialize_json(
                 data["authenticated"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BackendStoragePermissions:
         import capo_amplifybackend.types.list_of_un_authenticated_element
 
         out["un_authenticated"] = (
-            capo_amplifybackend.types.list_of_un_authenticated_element.deserialize_json(
+            capo_amplifybackend.types.list_of_un_authenticated_element._deserialize_json(
                 data["unAuthenticated"]
             )
         )

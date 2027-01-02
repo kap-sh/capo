@@ -28,7 +28,7 @@ class GatewayRoute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayRoute:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayRoute:
     out: GatewayRoute = {}  # type: ignore[typeddict-item]
     if data.get("gatewayRouteArn") is not None:
         out["gateway_route_arn"] = data["gatewayRouteArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayRoute:
     if data.get("status") is not None:
         import capo_ecs.types.gateway_route_status
 
-        out["status"] = capo_ecs.types.gateway_route_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_route_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("serviceUrl") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayRoute:
         import capo_ecs.types.gateway_route_resources
 
         out["resources"] = (
-            capo_ecs.types.gateway_route_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_route_resources._deserialize_aws_json_1_1(
                 data["resources"]
             )
         )

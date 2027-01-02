@@ -34,7 +34,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     if "action_type" in value:
         out["ActionType"] = value["action_type"]
@@ -42,7 +42,7 @@ def serialize_json(value: Action) -> dict:
         import capo_securityhub.types.network_connection_action
 
         out["NetworkConnectionAction"] = (
-            capo_securityhub.types.network_connection_action.serialize_json(
+            capo_securityhub.types.network_connection_action._serialize_json(
                 value["network_connection_action"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: Action) -> dict:
         import capo_securityhub.types.aws_api_call_action
 
         out["AwsApiCallAction"] = (
-            capo_securityhub.types.aws_api_call_action.serialize_json(
+            capo_securityhub.types.aws_api_call_action._serialize_json(
                 value["aws_api_call_action"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: Action) -> dict:
         import capo_securityhub.types.dns_request_action
 
         out["DnsRequestAction"] = (
-            capo_securityhub.types.dns_request_action.serialize_json(
+            capo_securityhub.types.dns_request_action._serialize_json(
                 value["dns_request_action"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_json(value: Action) -> dict:
         import capo_securityhub.types.port_probe_action
 
         out["PortProbeAction"] = (
-            capo_securityhub.types.port_probe_action.serialize_json(
+            capo_securityhub.types.port_probe_action._serialize_json(
                 value["port_probe_action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("ActionType") is not None:
         out["action_type"] = data["ActionType"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_securityhub.types.network_connection_action
 
         out["network_connection_action"] = (
-            capo_securityhub.types.network_connection_action.deserialize_json(
+            capo_securityhub.types.network_connection_action._deserialize_json(
                 data["NetworkConnectionAction"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_securityhub.types.aws_api_call_action
 
         out["aws_api_call_action"] = (
-            capo_securityhub.types.aws_api_call_action.deserialize_json(
+            capo_securityhub.types.aws_api_call_action._deserialize_json(
                 data["AwsApiCallAction"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_securityhub.types.dns_request_action
 
         out["dns_request_action"] = (
-            capo_securityhub.types.dns_request_action.deserialize_json(
+            capo_securityhub.types.dns_request_action._deserialize_json(
                 data["DnsRequestAction"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_securityhub.types.port_probe_action
 
         out["port_probe_action"] = (
-            capo_securityhub.types.port_probe_action.deserialize_json(
+            capo_securityhub.types.port_probe_action._deserialize_json(
                 data["PortProbeAction"]
             )
         )

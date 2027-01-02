@@ -17,20 +17,20 @@ class ColumnStatisticsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsError:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsError:
     out: ColumnStatisticsError = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatistics") is not None:
         import capo_glue.types.column_statistics
 
         out["column_statistics"] = (
-            capo_glue.types.column_statistics.deserialize_aws_json_1_1(
+            capo_glue.types.column_statistics._deserialize_aws_json_1_1(
                 data["ColumnStatistics"]
             )
         )
     if data.get("Error") is not None:
         import capo_glue.types.error_detail
 
-        out["error"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["Error"]
         )
     return out

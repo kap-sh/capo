@@ -11,12 +11,12 @@ EnvironmentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EnvironmentSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EnvironmentSummaryList:
     import capo_evs.types.environment_summary
 
     out: EnvironmentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.environment_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.environment_summary._deserialize_aws_json_1_0(item))
     return out

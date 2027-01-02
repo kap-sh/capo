@@ -29,7 +29,7 @@ class NodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeConfiguration) -> dict:
+def _serialize_json(value: NodeConfiguration) -> dict:
     out: dict = {}
     out["InstanceType"] = value["instance_type"]
     if "availability_zone" in value:
@@ -38,14 +38,14 @@ def serialize_json(value: NodeConfiguration) -> dict:
         import capo_managedblockchain.types.node_log_publishing_configuration
 
         out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.node_log_publishing_configuration.serialize_json(
+            capo_managedblockchain.types.node_log_publishing_configuration._serialize_json(
                 value["log_publishing_configuration"]
             )
         )
     if "state_db" in value:
         import capo_managedblockchain.types.state_db_type
 
-        out["StateDB"] = capo_managedblockchain.types.state_db_type.serialize_json(
+        out["StateDB"] = capo_managedblockchain.types.state_db_type._serialize_json(
             value["state_db"]
         )
     return out

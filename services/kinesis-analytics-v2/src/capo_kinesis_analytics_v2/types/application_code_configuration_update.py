@@ -21,13 +21,13 @@ class ApplicationCodeConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationCodeConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationCodeConfigurationUpdate) -> dict:
     out: dict = {}
     if "code_content_type_update" in value:
         import capo_kinesis_analytics_v2.types.code_content_type
 
         out["CodeContentTypeUpdate"] = (
-            capo_kinesis_analytics_v2.types.code_content_type.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.code_content_type._serialize_aws_json_1_1(
                 value["code_content_type_update"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ApplicationCodeConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.code_content_update
 
         out["CodeContentUpdate"] = (
-            capo_kinesis_analytics_v2.types.code_content_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.code_content_update._serialize_aws_json_1_1(
                 value["code_content_update"]
             )
         )

@@ -16,13 +16,13 @@ class AddNotificationChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddNotificationChannelsResponse:
+def _deserialize_json(data: dict) -> AddNotificationChannelsResponse:
     out: AddNotificationChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("notificationConfiguration") is not None:
         import capo_codeguruprofiler.types.notification_configuration
 
         out["notification_configuration"] = (
-            capo_codeguruprofiler.types.notification_configuration.deserialize_json(
+            capo_codeguruprofiler.types.notification_configuration._deserialize_json(
                 data["notificationConfiguration"]
             )
         )

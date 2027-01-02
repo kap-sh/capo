@@ -17,9 +17,9 @@ class BatchPutPropertyValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutPropertyValuesRequest) -> dict:
+def _serialize_json(value: BatchPutPropertyValuesRequest) -> dict:
     out: dict = {}
     import capo_iottwinmaker.types.entries
 
-    out["entries"] = capo_iottwinmaker.types.entries.serialize_json(value["entries"])
+    out["entries"] = capo_iottwinmaker.types.entries._serialize_json(value["entries"])
     return out

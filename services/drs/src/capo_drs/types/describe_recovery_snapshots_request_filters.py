@@ -20,7 +20,7 @@ class DescribeRecoverySnapshotsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoverySnapshotsRequestFilters) -> dict:
+def _serialize_json(value: DescribeRecoverySnapshotsRequestFilters) -> dict:
     out: dict = {}
     if "from_date_time" in value:
         out["fromDateTime"] = value["from_date_time"]

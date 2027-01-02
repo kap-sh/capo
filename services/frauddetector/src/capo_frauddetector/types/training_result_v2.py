@@ -29,13 +29,13 @@ class TrainingResultV2(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
     out: TrainingResultV2 = {}  # type: ignore[typeddict-item]
     if data.get("dataValidationMetrics") is not None:
         import capo_frauddetector.types.data_validation_metrics
 
         out["data_validation_metrics"] = (
-            capo_frauddetector.types.data_validation_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.data_validation_metrics._deserialize_aws_json_1_1(
                 data["dataValidationMetrics"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
         import capo_frauddetector.types.training_metrics_v2
 
         out["training_metrics_v2"] = (
-            capo_frauddetector.types.training_metrics_v2.deserialize_aws_json_1_1(
+            capo_frauddetector.types.training_metrics_v2._deserialize_aws_json_1_1(
                 data["trainingMetricsV2"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
         import capo_frauddetector.types.variable_importance_metrics
 
         out["variable_importance_metrics"] = (
-            capo_frauddetector.types.variable_importance_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.variable_importance_metrics._deserialize_aws_json_1_1(
                 data["variableImportanceMetrics"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingResultV2:
         import capo_frauddetector.types.aggregated_variables_importance_metrics
 
         out["aggregated_variables_importance_metrics"] = (
-            capo_frauddetector.types.aggregated_variables_importance_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.aggregated_variables_importance_metrics._deserialize_aws_json_1_1(
                 data["aggregatedVariablesImportanceMetrics"]
             )
         )

@@ -19,7 +19,7 @@ class Signer(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Signer:
+def _deserialize_xml(el: Element) -> Signer:
     out: Signer = {}  # type: ignore[typeddict-item]
     child_aws_account_number = el.find("AwsAccountNumber")
     if child_aws_account_number is not None:
@@ -28,7 +28,7 @@ def deserialize_xml(el: Element) -> Signer:
     if child_key_pair_ids is not None:
         import capo_cloudfront.types.key_pair_ids
 
-        out["key_pair_ids"] = capo_cloudfront.types.key_pair_ids.deserialize_xml(
+        out["key_pair_ids"] = capo_cloudfront.types.key_pair_ids._deserialize_xml(
             child_key_pair_ids
         )
     return out

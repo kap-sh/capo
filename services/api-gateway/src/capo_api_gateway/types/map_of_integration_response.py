@@ -13,12 +13,12 @@ MapOfIntegrationResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfIntegrationResponse:
+def _deserialize_json(data: dict) -> MapOfIntegrationResponse:
     out: MapOfIntegrationResponse = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_api_gateway.types.integration_response
 
-        out[key] = capo_api_gateway.types.integration_response.deserialize_json(value)
+        out[key] = capo_api_gateway.types.integration_response._deserialize_json(value)
     return out

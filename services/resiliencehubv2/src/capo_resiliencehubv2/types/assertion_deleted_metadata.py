@@ -11,7 +11,7 @@ class AssertionDeletedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssertionDeletedMetadata:
+def _deserialize_json(data: dict) -> AssertionDeletedMetadata:
     out: AssertionDeletedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("assertionId") is not None:
         out["assertion_id"] = data["assertionId"]

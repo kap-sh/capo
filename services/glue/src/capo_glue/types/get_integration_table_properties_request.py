@@ -17,7 +17,7 @@ class GetIntegrationTablePropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIntegrationTablePropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetIntegrationTablePropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["TableName"] = value["table_name"]

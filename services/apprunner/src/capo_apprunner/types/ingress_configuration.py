@@ -14,13 +14,13 @@ class IngressConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: IngressConfiguration) -> dict:
     out: dict = {}
     out["IsPubliclyAccessible"] = value.get("is_publicly_accessible", False)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IngressConfiguration:
     out: IngressConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IsPubliclyAccessible") is not None:
         out["is_publicly_accessible"] = data["IsPubliclyAccessible"]

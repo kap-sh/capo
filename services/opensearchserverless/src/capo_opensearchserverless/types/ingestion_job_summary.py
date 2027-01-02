@@ -42,7 +42,7 @@ class IngestionJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngestionJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionJobSummary:
     out: IngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobId") is not None:
         out["ingestion_job_id"] = data["ingestionJobId"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionJobSummary:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionJobSummary:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

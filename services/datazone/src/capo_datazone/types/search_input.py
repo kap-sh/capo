@@ -43,7 +43,7 @@ class SearchInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInput) -> dict:
+def _serialize_json(value: SearchInput) -> dict:
     out: dict = {}
     if "owning_project_identifier" in value:
         out["owningProjectIdentifier"] = value["owning_project_identifier"]
@@ -53,7 +53,7 @@ def serialize_json(value: SearchInput) -> dict:
         out["nextToken"] = value["next_token"]
     import capo_datazone.types.inventory_search_scope
 
-    out["searchScope"] = capo_datazone.types.inventory_search_scope.serialize_json(
+    out["searchScope"] = capo_datazone.types.inventory_search_scope._serialize_json(
         value["search_scope"]
     )
     if "search_text" in value:
@@ -61,24 +61,24 @@ def serialize_json(value: SearchInput) -> dict:
     if "search_in" in value:
         import capo_datazone.types.search_in_list
 
-        out["searchIn"] = capo_datazone.types.search_in_list.serialize_json(
+        out["searchIn"] = capo_datazone.types.search_in_list._serialize_json(
             value["search_in"]
         )
     if "filters" in value:
         import capo_datazone.types.filter_clause
 
-        out["filters"] = capo_datazone.types.filter_clause.serialize_json(
+        out["filters"] = capo_datazone.types.filter_clause._serialize_json(
             value["filters"]
         )
     if "sort" in value:
         import capo_datazone.types.search_sort
 
-        out["sort"] = capo_datazone.types.search_sort.serialize_json(value["sort"])
+        out["sort"] = capo_datazone.types.search_sort._serialize_json(value["sort"])
     if "additional_attributes" in value:
         import capo_datazone.types.search_output_additional_attributes
 
         out["additionalAttributes"] = (
-            capo_datazone.types.search_output_additional_attributes.serialize_json(
+            capo_datazone.types.search_output_additional_attributes._serialize_json(
                 value["additional_attributes"]
             )
         )

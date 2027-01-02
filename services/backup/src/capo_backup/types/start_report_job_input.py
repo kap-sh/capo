@@ -17,7 +17,7 @@ class StartReportJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReportJobInput) -> dict:
+def _serialize_json(value: StartReportJobInput) -> dict:
     out: dict = {}
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]

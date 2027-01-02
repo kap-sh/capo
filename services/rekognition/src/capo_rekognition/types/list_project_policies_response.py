@@ -21,13 +21,13 @@ class ListProjectPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProjectPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListProjectPoliciesResponse:
     out: ListProjectPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectPolicies") is not None:
         import capo_rekognition.types.project_policies
 
         out["project_policies"] = (
-            capo_rekognition.types.project_policies.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_policies._deserialize_aws_json_1_1(
                 data["ProjectPolicies"]
             )
         )

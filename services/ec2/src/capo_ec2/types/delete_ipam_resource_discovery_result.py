@@ -18,14 +18,14 @@ class DeleteIpamResourceDiscoveryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteIpamResourceDiscoveryResult:
+def _deserialize_ec2_query(el: Element) -> DeleteIpamResourceDiscoveryResult:
     out: DeleteIpamResourceDiscoveryResult = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery = el.find("ipamResourceDiscovery")
     if child_ipam_resource_discovery is not None:
         import capo_ec2.types.ipam_resource_discovery
 
         out["ipam_resource_discovery"] = (
-            capo_ec2.types.ipam_resource_discovery.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_discovery._deserialize_ec2_query(
                 child_ipam_resource_discovery
             )
         )

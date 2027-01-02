@@ -168,7 +168,7 @@ class RestoreDBInstanceFromS3Message(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RestoreDBInstanceFromS3Message, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -193,13 +193,13 @@ def serialize_query(
     if "db_security_groups" in value:
         import capo_rds.types.db_security_group_name_list
 
-        capo_rds.types.db_security_group_name_list.serialize_query(
+        capo_rds.types.db_security_group_name_list._serialize_query(
             value["db_security_groups"], pairs, f"{key_prefix}DBSecurityGroups"
         )
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "availability_zone" in value:
@@ -266,7 +266,7 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "storage_type" in value:
@@ -319,7 +319,7 @@ def serialize_query(
     if "database_insights_mode" in value:
         import capo_rds.types.database_insights_mode
 
-        capo_rds.types.database_insights_mode.serialize_query(
+        capo_rds.types.database_insights_mode._serialize_query(
             value["database_insights_mode"], pairs, f"{key_prefix}DatabaseInsightsMode"
         )
     if "enable_performance_insights" in value:
@@ -346,7 +346,7 @@ def serialize_query(
     if "enable_cloudwatch_logs_exports" in value:
         import capo_rds.types.log_type_list
 
-        capo_rds.types.log_type_list.serialize_query(
+        capo_rds.types.log_type_list._serialize_query(
             value["enable_cloudwatch_logs_exports"],
             pairs,
             f"{key_prefix}EnableCloudwatchLogsExports",
@@ -354,7 +354,7 @@ def serialize_query(
     if "processor_features" in value:
         import capo_rds.types.processor_feature_list
 
-        capo_rds.types.processor_feature_list.serialize_query(
+        capo_rds.types.processor_feature_list._serialize_query(
             value["processor_features"], pairs, f"{key_prefix}ProcessorFeatures"
         )
     if "use_default_processor_features" in value:
@@ -422,7 +422,7 @@ def serialize_query(
     if "additional_storage_volumes" in value:
         import capo_rds.types.additional_storage_volumes_list
 
-        capo_rds.types.additional_storage_volumes_list.serialize_query(
+        capo_rds.types.additional_storage_volumes_list._serialize_query(
             value["additional_storage_volumes"],
             pairs,
             f"{key_prefix}AdditionalStorageVolumes",
@@ -430,12 +430,12 @@ def serialize_query(
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
 
 
-def redact_sensitive(value: RestoreDBInstanceFromS3Message) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreDBInstanceFromS3Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

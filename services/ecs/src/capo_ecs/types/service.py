@@ -128,7 +128,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Service:
+def _deserialize_aws_json_1_1(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -139,14 +139,14 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
     if data.get("loadBalancers") is not None:
         import capo_ecs.types.load_balancers
 
-        out["load_balancers"] = capo_ecs.types.load_balancers.deserialize_aws_json_1_1(
+        out["load_balancers"] = capo_ecs.types.load_balancers._deserialize_aws_json_1_1(
             data["loadBalancers"]
         )
     if data.get("serviceRegistries") is not None:
         import capo_ecs.types.service_registries
 
         out["service_registries"] = (
-            capo_ecs.types.service_registries.deserialize_aws_json_1_1(
+            capo_ecs.types.service_registries._deserialize_aws_json_1_1(
                 data["serviceRegistries"]
             )
         )
@@ -167,14 +167,14 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
     if data.get("launchType") is not None:
         import capo_ecs.types.launch_type
 
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
+        out["launch_type"] = capo_ecs.types.launch_type._deserialize_aws_json_1_1(
             data["launchType"]
         )
     if data.get("capacityProviderStrategy") is not None:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["capacityProviderStrategy"]
             )
         )
@@ -188,20 +188,20 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_ecs.types.deployment_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_configuration._deserialize_aws_json_1_1(
                 data["deploymentConfiguration"]
             )
         )
     if data.get("taskSets") is not None:
         import capo_ecs.types.task_sets
 
-        out["task_sets"] = capo_ecs.types.task_sets.deserialize_aws_json_1_1(
+        out["task_sets"] = capo_ecs.types.task_sets._deserialize_aws_json_1_1(
             data["taskSets"]
         )
     if data.get("deployments") is not None:
         import capo_ecs.types.deployments
 
-        out["deployments"] = capo_ecs.types.deployments.deserialize_aws_json_1_1(
+        out["deployments"] = capo_ecs.types.deployments._deserialize_aws_json_1_1(
             data["deployments"]
         )
     if data.get("roleArn") is not None:
@@ -209,13 +209,13 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
     if data.get("events") is not None:
         import capo_ecs.types.service_events
 
-        out["events"] = capo_ecs.types.service_events.deserialize_aws_json_1_1(
+        out["events"] = capo_ecs.types.service_events._deserialize_aws_json_1_1(
             data["events"]
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("currentServiceDeployment") is not None:
@@ -224,7 +224,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.service_current_revision_summary_list
 
         out["current_service_revisions"] = (
-            capo_ecs.types.service_current_revision_summary_list.deserialize_aws_json_1_1(
+            capo_ecs.types.service_current_revision_summary_list._deserialize_aws_json_1_1(
                 data["currentServiceRevisions"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.placement_constraints
 
         out["placement_constraints"] = (
-            capo_ecs.types.placement_constraints.deserialize_aws_json_1_1(
+            capo_ecs.types.placement_constraints._deserialize_aws_json_1_1(
                 data["placementConstraints"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.placement_strategies
 
         out["placement_strategy"] = (
-            capo_ecs.types.placement_strategies.deserialize_aws_json_1_1(
+            capo_ecs.types.placement_strategies._deserialize_aws_json_1_1(
                 data["placementStrategy"]
             )
         )
@@ -248,7 +248,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.scheduling_strategy
 
         out["scheduling_strategy"] = (
-            capo_ecs.types.scheduling_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.scheduling_strategy._deserialize_aws_json_1_1(
                 data["schedulingStrategy"]
             )
         )
@@ -266,14 +266,14 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.deployment_controller
 
         out["deployment_controller"] = (
-            capo_ecs.types.deployment_controller.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_controller._deserialize_aws_json_1_1(
                 data["deploymentController"]
             )
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("createdBy") is not None:
         out["created_by"] = data["createdBy"]
     if data.get("enableECSManagedTags") is not None:
@@ -283,7 +283,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
     if data.get("propagateTags") is not None:
         import capo_ecs.types.propagate_tags
 
-        out["propagate_tags"] = capo_ecs.types.propagate_tags.deserialize_aws_json_1_1(
+        out["propagate_tags"] = capo_ecs.types.propagate_tags._deserialize_aws_json_1_1(
             data["propagateTags"]
         )
     if data.get("enableExecuteCommand") is not None:
@@ -294,7 +294,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.availability_zone_rebalancing
 
         out["availability_zone_rebalancing"] = (
-            capo_ecs.types.availability_zone_rebalancing.deserialize_aws_json_1_1(
+            capo_ecs.types.availability_zone_rebalancing._deserialize_aws_json_1_1(
                 data["availabilityZoneRebalancing"]
             )
         )
@@ -302,7 +302,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_ecs.types.resource_management_type
 
         out["resource_management_type"] = (
-            capo_ecs.types.resource_management_type.deserialize_aws_json_1_1(
+            capo_ecs.types.resource_management_type._deserialize_aws_json_1_1(
                 data["resourceManagementType"]
             )
         )

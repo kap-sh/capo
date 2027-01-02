@@ -9,5 +9,5 @@ DlpSettingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DlpSettingStatus:
+def _deserialize_json(data: str) -> DlpSettingStatus:
     return cast(DlpSettingStatus, data)

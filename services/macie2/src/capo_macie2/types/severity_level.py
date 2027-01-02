@@ -19,27 +19,27 @@ class SeverityLevel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityLevel) -> dict:
+def _serialize_json(value: SeverityLevel) -> dict:
     out: dict = {}
     if "occurrences_threshold" in value:
         out["occurrencesThreshold"] = value["occurrences_threshold"]
     if "severity" in value:
         import capo_macie2.types.data_identifier_severity
 
-        out["severity"] = capo_macie2.types.data_identifier_severity.serialize_json(
+        out["severity"] = capo_macie2.types.data_identifier_severity._serialize_json(
             value["severity"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SeverityLevel:
+def _deserialize_json(data: dict) -> SeverityLevel:
     out: SeverityLevel = {}  # type: ignore[typeddict-item]
     if data.get("occurrencesThreshold") is not None:
         out["occurrences_threshold"] = data["occurrencesThreshold"]
     if data.get("severity") is not None:
         import capo_macie2.types.data_identifier_severity
 
-        out["severity"] = capo_macie2.types.data_identifier_severity.deserialize_json(
+        out["severity"] = capo_macie2.types.data_identifier_severity._deserialize_json(
             data["severity"]
         )
     return out

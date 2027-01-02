@@ -40,7 +40,7 @@ ListChannelHandshakesTypeFilters: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
+def _serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListChannelHandshakesTypeFilters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
         import capo_partnercentral_channel.types.start_service_period_type_filters
 
         return {
-            "startServicePeriodTypeFilters": capo_partnercentral_channel.types.start_service_period_type_filters.serialize_aws_json_1_0(
+            "startServicePeriodTypeFilters": capo_partnercentral_channel.types.start_service_period_type_filters._serialize_aws_json_1_0(
                 value["startServicePeriodTypeFilters"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
         import capo_partnercentral_channel.types.revoke_service_period_type_filters
 
         return {
-            "revokeServicePeriodTypeFilters": capo_partnercentral_channel.types.revoke_service_period_type_filters.serialize_aws_json_1_0(
+            "revokeServicePeriodTypeFilters": capo_partnercentral_channel.types.revoke_service_period_type_filters._serialize_aws_json_1_0(
                 value["revokeServicePeriodTypeFilters"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
         import capo_partnercentral_channel.types.program_management_account_type_filters
 
         return {
-            "programManagementAccountTypeFilters": capo_partnercentral_channel.types.program_management_account_type_filters.serialize_aws_json_1_0(
+            "programManagementAccountTypeFilters": capo_partnercentral_channel.types.program_management_account_type_filters._serialize_aws_json_1_0(
                 value["programManagementAccountTypeFilters"]
             )
         }

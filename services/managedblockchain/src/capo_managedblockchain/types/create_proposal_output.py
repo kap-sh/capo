@@ -16,7 +16,7 @@ class CreateProposalOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProposalOutput:
+def _deserialize_json(data: dict) -> CreateProposalOutput:
     out: CreateProposalOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProposalId") is not None:
         out["proposal_id"] = data["ProposalId"]

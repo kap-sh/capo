@@ -90,7 +90,7 @@ class ModelCopyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelCopyJob")
         )
         input_: capo_bedrock.types.create_model_copy_job_request.CreateModelCopyJobRequest = {
@@ -147,7 +147,7 @@ class ModelCopyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelCopyJob")
         )
         input_: capo_bedrock.types.get_model_copy_job_request.GetModelCopyJobRequest = {
@@ -224,7 +224,7 @@ class ModelCopyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelCopyJobs")
         )
         input_: capo_bedrock.types.list_model_copy_jobs_request.ListModelCopyJobsRequest = {}
@@ -306,7 +306,7 @@ class AsyncModelCopyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelCopyJob")
         )
         input_: capo_bedrock.types.create_model_copy_job_request.CreateModelCopyJobRequest = {
@@ -364,7 +364,7 @@ class AsyncModelCopyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelCopyJob")
         )
         input_: capo_bedrock.types.get_model_copy_job_request.GetModelCopyJobRequest = {
@@ -442,7 +442,7 @@ class AsyncModelCopyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelCopyJobs")
         )
         input_: capo_bedrock.types.list_model_copy_jobs_request.ListModelCopyJobsRequest = {}

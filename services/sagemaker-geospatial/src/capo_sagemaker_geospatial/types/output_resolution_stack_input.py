@@ -21,7 +21,7 @@ class OutputResolutionStackInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputResolutionStackInput) -> dict:
+def _serialize_json(value: OutputResolutionStackInput) -> dict:
     out: dict = {}
     if "predefined" in value:
         out["Predefined"] = value["predefined"]
@@ -29,14 +29,14 @@ def serialize_json(value: OutputResolutionStackInput) -> dict:
         import capo_sagemaker_geospatial.types.user_defined
 
         out["UserDefined"] = (
-            capo_sagemaker_geospatial.types.user_defined.serialize_json(
+            capo_sagemaker_geospatial.types.user_defined._serialize_json(
                 value["user_defined"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputResolutionStackInput:
+def _deserialize_json(data: dict) -> OutputResolutionStackInput:
     out: OutputResolutionStackInput = {}  # type: ignore[typeddict-item]
     if data.get("Predefined") is not None:
         out["predefined"] = data["Predefined"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> OutputResolutionStackInput:
         import capo_sagemaker_geospatial.types.user_defined
 
         out["user_defined"] = (
-            capo_sagemaker_geospatial.types.user_defined.deserialize_json(
+            capo_sagemaker_geospatial.types.user_defined._deserialize_json(
                 data["UserDefined"]
             )
         )

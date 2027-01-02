@@ -11,9 +11,9 @@ ApsRegion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApsRegion) -> str:
+def _serialize_json(value: ApsRegion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApsRegion:
+def _deserialize_json(data: str) -> ApsRegion:
     return cast(ApsRegion, data)

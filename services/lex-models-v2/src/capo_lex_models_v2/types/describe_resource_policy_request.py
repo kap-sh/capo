@@ -14,6 +14,6 @@ class DescribeResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourcePolicyRequest) -> dict:
+def _serialize_json(value: DescribeResourcePolicyRequest) -> dict:
     out: dict = {}
     return out

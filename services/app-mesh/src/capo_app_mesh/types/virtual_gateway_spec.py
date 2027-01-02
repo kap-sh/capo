@@ -23,37 +23,37 @@ class VirtualGatewaySpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewaySpec) -> dict:
+def _serialize_json(value: VirtualGatewaySpec) -> dict:
     out: dict = {}
     if "backend_defaults" in value:
         import capo_app_mesh.types.virtual_gateway_backend_defaults
 
         out["backendDefaults"] = (
-            capo_app_mesh.types.virtual_gateway_backend_defaults.serialize_json(
+            capo_app_mesh.types.virtual_gateway_backend_defaults._serialize_json(
                 value["backend_defaults"]
             )
         )
     import capo_app_mesh.types.virtual_gateway_listeners
 
-    out["listeners"] = capo_app_mesh.types.virtual_gateway_listeners.serialize_json(
+    out["listeners"] = capo_app_mesh.types.virtual_gateway_listeners._serialize_json(
         value["listeners"]
     )
     if "logging" in value:
         import capo_app_mesh.types.virtual_gateway_logging
 
-        out["logging"] = capo_app_mesh.types.virtual_gateway_logging.serialize_json(
+        out["logging"] = capo_app_mesh.types.virtual_gateway_logging._serialize_json(
             value["logging"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewaySpec:
+def _deserialize_json(data: dict) -> VirtualGatewaySpec:
     out: VirtualGatewaySpec = {}  # type: ignore[typeddict-item]
     if data.get("backendDefaults") is not None:
         import capo_app_mesh.types.virtual_gateway_backend_defaults
 
         out["backend_defaults"] = (
-            capo_app_mesh.types.virtual_gateway_backend_defaults.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_backend_defaults._deserialize_json(
                 data["backendDefaults"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> VirtualGatewaySpec:
         import capo_app_mesh.types.virtual_gateway_listeners
 
         out["listeners"] = (
-            capo_app_mesh.types.virtual_gateway_listeners.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_listeners._deserialize_json(
                 data["listeners"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> VirtualGatewaySpec:
     if data.get("logging") is not None:
         import capo_app_mesh.types.virtual_gateway_logging
 
-        out["logging"] = capo_app_mesh.types.virtual_gateway_logging.deserialize_json(
+        out["logging"] = capo_app_mesh.types.virtual_gateway_logging._deserialize_json(
             data["logging"]
         )
     return out

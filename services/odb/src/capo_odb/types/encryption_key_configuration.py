@@ -40,12 +40,12 @@ EncryptionKeyConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EncryptionKeyConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionKeyConfiguration:
     if data.get("awsEncryptionKey") is not None:
         import capo_odb.types.aws_encryption_key_configuration
 
         return {
-            "awsEncryptionKey": capo_odb.types.aws_encryption_key_configuration.deserialize_aws_json_1_0(
+            "awsEncryptionKey": capo_odb.types.aws_encryption_key_configuration._deserialize_aws_json_1_0(
                 data["awsEncryptionKey"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionKeyConfiguration:
         import capo_odb.types.oci_encryption_key_configuration
 
         return {
-            "ociEncryptionKey": capo_odb.types.oci_encryption_key_configuration.deserialize_aws_json_1_0(
+            "ociEncryptionKey": capo_odb.types.oci_encryption_key_configuration._deserialize_aws_json_1_0(
                 data["ociEncryptionKey"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionKeyConfiguration:
         import capo_odb.types.okv_encryption_key_configuration
 
         return {
-            "okvEncryptionKey": capo_odb.types.okv_encryption_key_configuration.deserialize_aws_json_1_0(
+            "okvEncryptionKey": capo_odb.types.okv_encryption_key_configuration._deserialize_aws_json_1_0(
                 data["okvEncryptionKey"]
             )
         }

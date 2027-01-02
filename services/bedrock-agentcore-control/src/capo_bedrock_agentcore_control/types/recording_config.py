@@ -18,21 +18,21 @@ class RecordingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingConfig) -> dict:
+def _serialize_json(value: RecordingConfig) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "s3_location" in value:
         import capo_bedrock_agentcore_control.types.s3_location
 
         out["s3Location"] = (
-            capo_bedrock_agentcore_control.types.s3_location.serialize_json(
+            capo_bedrock_agentcore_control.types.s3_location._serialize_json(
                 value["s3_location"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecordingConfig:
+def _deserialize_json(data: dict) -> RecordingConfig:
     out: RecordingConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RecordingConfig:
         import capo_bedrock_agentcore_control.types.s3_location
 
         out["s3_location"] = (
-            capo_bedrock_agentcore_control.types.s3_location.deserialize_json(
+            capo_bedrock_agentcore_control.types.s3_location._deserialize_json(
                 data["s3Location"]
             )
         )

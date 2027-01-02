@@ -28,7 +28,7 @@ class ModifyTrafficMirrorFilterNetworkServicesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTrafficMirrorFilterNetworkServicesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -44,13 +44,13 @@ def serialize_ec2_query(
     if "add_network_services" in value:
         import capo_ec2.types.traffic_mirror_network_service_list
 
-        capo_ec2.types.traffic_mirror_network_service_list.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_network_service_list._serialize_ec2_query(
             value["add_network_services"], pairs, f"{key_prefix}AddNetworkService"
         )
     if "remove_network_services" in value:
         import capo_ec2.types.traffic_mirror_network_service_list
 
-        capo_ec2.types.traffic_mirror_network_service_list.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_network_service_list._serialize_ec2_query(
             value["remove_network_services"], pairs, f"{key_prefix}RemoveNetworkService"
         )
     if "dry_run" in value:

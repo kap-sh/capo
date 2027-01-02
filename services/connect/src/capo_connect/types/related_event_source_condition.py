@@ -17,20 +17,20 @@ class RelatedEventSourceCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedEventSourceCondition) -> dict:
+def _serialize_json(value: RelatedEventSourceCondition) -> dict:
     out: dict = {}
     out["Attribute"] = value["attribute"]
     import capo_connect.types.related_event_source_attribute_condition
 
     out["Condition"] = (
-        capo_connect.types.related_event_source_attribute_condition.serialize_json(
+        capo_connect.types.related_event_source_attribute_condition._serialize_json(
             value["condition"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RelatedEventSourceCondition:
+def _deserialize_json(data: dict) -> RelatedEventSourceCondition:
     out: RelatedEventSourceCondition = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         out["attribute"] = data["Attribute"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RelatedEventSourceCondition:
         import capo_connect.types.related_event_source_attribute_condition
 
         out["condition"] = (
-            capo_connect.types.related_event_source_attribute_condition.deserialize_json(
+            capo_connect.types.related_event_source_attribute_condition._deserialize_json(
                 data["Condition"]
             )
         )

@@ -19,12 +19,12 @@ class Scte27SourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte27SourceSettings) -> dict:
+def _serialize_json(value: Scte27SourceSettings) -> dict:
     out: dict = {}
     if "ocr_language" in value:
         import capo_medialive.types.scte27_ocr_language
 
-        out["ocrLanguage"] = capo_medialive.types.scte27_ocr_language.serialize_json(
+        out["ocrLanguage"] = capo_medialive.types.scte27_ocr_language._serialize_json(
             value["ocr_language"]
         )
     if "pid" in value:
@@ -32,13 +32,15 @@ def serialize_json(value: Scte27SourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Scte27SourceSettings:
+def _deserialize_json(data: dict) -> Scte27SourceSettings:
     out: Scte27SourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("ocrLanguage") is not None:
         import capo_medialive.types.scte27_ocr_language
 
-        out["ocr_language"] = capo_medialive.types.scte27_ocr_language.deserialize_json(
-            data["ocrLanguage"]
+        out["ocr_language"] = (
+            capo_medialive.types.scte27_ocr_language._deserialize_json(
+                data["ocrLanguage"]
+            )
         )
     if data.get("pid") is not None:
         out["pid"] = data["pid"]

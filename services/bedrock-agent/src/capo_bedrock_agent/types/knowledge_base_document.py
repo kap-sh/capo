@@ -17,34 +17,34 @@ class KnowledgeBaseDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseDocument) -> dict:
+def _serialize_json(value: KnowledgeBaseDocument) -> dict:
     out: dict = {}
     if "metadata" in value:
         import capo_bedrock_agent.types.document_metadata
 
-        out["metadata"] = capo_bedrock_agent.types.document_metadata.serialize_json(
+        out["metadata"] = capo_bedrock_agent.types.document_metadata._serialize_json(
             value["metadata"]
         )
     import capo_bedrock_agent.types.document_content
 
-    out["content"] = capo_bedrock_agent.types.document_content.serialize_json(
+    out["content"] = capo_bedrock_agent.types.document_content._serialize_json(
         value["content"]
     )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseDocument) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_bedrock_agent.types.document_metadata
 
-        out["metadata"] = capo_bedrock_agent.types.document_metadata.redact_sensitive(
+        out["metadata"] = capo_bedrock_agent.types.document_metadata._redact_sensitive(
             value["metadata"]
         )
     if "content" in value:
         import capo_bedrock_agent.types.document_content
 
-        out["content"] = capo_bedrock_agent.types.document_content.redact_sensitive(
+        out["content"] = capo_bedrock_agent.types.document_content._redact_sensitive(
             value["content"]
         )
     return out

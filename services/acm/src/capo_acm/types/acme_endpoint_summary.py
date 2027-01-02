@@ -43,7 +43,7 @@ class AcmeEndpointSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmeEndpointSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AcmeEndpointSummary:
     out: AcmeEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("AcmeEndpointArn") is not None:
         out["acme_endpoint_arn"] = data["AcmeEndpointArn"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeEndpointSummary:
     if data.get("Status") is not None:
         import capo_acm.types.acme_endpoint_status
 
-        out["status"] = capo_acm.types.acme_endpoint_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.acme_endpoint_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("FailureReason") is not None:
@@ -61,40 +61,40 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeEndpointSummary:
         import capo_acm.types.acme_authorization_behavior
 
         out["authorization_behavior"] = (
-            capo_acm.types.acme_authorization_behavior.deserialize_aws_json_1_1(
+            capo_acm.types.acme_authorization_behavior._deserialize_aws_json_1_1(
                 data["AuthorizationBehavior"]
             )
         )
     if data.get("Contact") is not None:
         import capo_acm.types.acme_contact
 
-        out["contact"] = capo_acm.types.acme_contact.deserialize_aws_json_1_1(
+        out["contact"] = capo_acm.types.acme_contact._deserialize_aws_json_1_1(
             data["Contact"]
         )
     if data.get("CertificateAuthority") is not None:
         import capo_acm.types.certificate_authority
 
         out["certificate_authority"] = (
-            capo_acm.types.certificate_authority.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_authority._deserialize_aws_json_1_1(
                 data["CertificateAuthority"]
             )
         )
     if data.get("CertificateTags") is not None:
         import capo_acm.types.tag_list
 
-        out["certificate_tags"] = capo_acm.types.tag_list.deserialize_aws_json_1_1(
+        out["certificate_tags"] = capo_acm.types.tag_list._deserialize_aws_json_1_1(
             data["CertificateTags"]
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

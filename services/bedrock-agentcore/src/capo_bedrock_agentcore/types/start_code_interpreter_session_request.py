@@ -36,7 +36,7 @@ class StartCodeInterpreterSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeInterpreterSessionRequest) -> dict:
+def _serialize_json(value: StartCodeInterpreterSessionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -45,14 +45,14 @@ def serialize_json(value: StartCodeInterpreterSessionRequest) -> dict:
     if "certificates" in value:
         import capo_bedrock_agentcore.types.certificates
 
-        out["certificates"] = capo_bedrock_agentcore.types.certificates.serialize_json(
+        out["certificates"] = capo_bedrock_agentcore.types.certificates._serialize_json(
             value["certificates"]
         )
     if "filesystem_configurations" in value:
         import capo_bedrock_agentcore.types.tools_file_system_configurations
 
         out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.serialize_json(
+            capo_bedrock_agentcore.types.tools_file_system_configurations._serialize_json(
                 value["filesystem_configurations"]
             )
         )

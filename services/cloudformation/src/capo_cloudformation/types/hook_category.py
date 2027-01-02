@@ -11,19 +11,19 @@ HookCategory: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: HookCategory) -> str:
+def _to_query_text(value: HookCategory) -> str:
     return value
 
 
-def from_query_text(text: str) -> HookCategory:
+def _from_query_text(text: str) -> HookCategory:
     return cast(HookCategory, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: HookCategory, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> HookCategory:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> HookCategory:
+    return _from_query_text(el.text or "")

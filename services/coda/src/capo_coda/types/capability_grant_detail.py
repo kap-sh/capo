@@ -43,7 +43,7 @@ class CapabilityGrantDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     out: CapabilityGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrantArn") is not None:
         out["capability_grant_arn"] = data["CapabilityGrantArn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     if data.get("Type") is not None:
         import capo_coda.types.grant_type
 
-        out["type"] = capo_coda.types.grant_type.deserialize_aws_json_1_0(data["Type"])
+        out["type"] = capo_coda.types.grant_type._deserialize_aws_json_1_0(data["Type"])
     else:
         import typing
 
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     if data.get("Status") is not None:
         import capo_coda.types.grant_status
 
-        out["status"] = capo_coda.types.grant_status.deserialize_aws_json_1_0(
+        out["status"] = capo_coda.types.grant_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -105,23 +105,23 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
         import capo_coda.types.parameter_value_list
 
         out["parameters"] = (
-            capo_coda.types.parameter_value_list.deserialize_aws_json_1_0(
+            capo_coda.types.parameter_value_list._deserialize_aws_json_1_0(
                 data["Parameters"]
             )
         )
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     return out
 
 
-def redact_sensitive(value: CapabilityGrantDetail) -> dict[str, Any]:
+def _redact_sensitive(value: CapabilityGrantDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_coda.types.parameter_value_list
 
-        out["parameters"] = capo_coda.types.parameter_value_list.redact_sensitive(
+        out["parameters"] = capo_coda.types.parameter_value_list._redact_sensitive(
             value["parameters"]
         )
     return out

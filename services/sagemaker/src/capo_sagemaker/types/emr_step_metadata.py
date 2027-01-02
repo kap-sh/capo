@@ -21,7 +21,7 @@ class EMRStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EMRStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> EMRStepMetadata:
     out: EMRStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]

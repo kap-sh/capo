@@ -16,7 +16,7 @@ class StopMatchmakingInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopMatchmakingInput) -> dict:
+def _serialize_aws_json_1_1(value: StopMatchmakingInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: StopMatchmakingInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopMatchmakingInput) -> dict:
+def _serialize_cbor(value: StopMatchmakingInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]

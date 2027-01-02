@@ -19,7 +19,7 @@ class ListCreatedArtifactsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCreatedArtifactsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListCreatedArtifactsResult:
     out: ListCreatedArtifactsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCreatedArtifactsResult:
         import capo_migration_hub.types.created_artifact_list
 
         out["created_artifact_list"] = (
-            capo_migration_hub.types.created_artifact_list.deserialize_aws_json_1_1(
+            capo_migration_hub.types.created_artifact_list._deserialize_aws_json_1_1(
                 data["CreatedArtifactList"]
             )
         )

@@ -33,12 +33,12 @@ class AgenticRetrieveConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveConfiguration) -> dict:
+def _serialize_json(value: AgenticRetrieveConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.foundation_model_type
 
     out["foundationModelType"] = (
-        capo_bedrock_agent_runtime.types.foundation_model_type.serialize_json(
+        capo_bedrock_agent_runtime.types.foundation_model_type._serialize_json(
             value.get("foundation_model_type", "MANAGED")
         )
     )
@@ -46,7 +46,7 @@ def serialize_json(value: AgenticRetrieveConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.foundation_model_configuration
 
         out["foundationModelConfiguration"] = (
-            capo_bedrock_agent_runtime.types.foundation_model_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.foundation_model_configuration._serialize_json(
                 value["foundation_model_configuration"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: AgenticRetrieveConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_model_type
 
         out["rerankingModelType"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_model_type.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_model_type._serialize_json(
                 value["reranking_model_type"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: AgenticRetrieveConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration
 
         out["rerankingConfiguration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_reranking_configuration._serialize_json(
                 value["reranking_configuration"]
             )
         )

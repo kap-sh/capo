@@ -10,5 +10,5 @@ TagPropagationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TagPropagationStatus:
+def _deserialize_json(data: str) -> TagPropagationStatus:
     return cast(TagPropagationStatus, data)

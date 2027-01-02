@@ -9,12 +9,12 @@ BackfillErrors: TypeAlias = list["capo_glue.types.backfill_error.BackfillError"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BackfillErrors:
+def _deserialize_aws_json_1_1(data: list) -> BackfillErrors:
     import capo_glue.types.backfill_error
 
     out: BackfillErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.backfill_error.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.backfill_error._deserialize_aws_json_1_1(item))
     return out

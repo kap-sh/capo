@@ -21,13 +21,13 @@ class Compliance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Compliance:
+def _deserialize_aws_json_1_1(data: dict) -> Compliance:
     out: Compliance = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:
         import capo_config_service.types.compliance_type
 
         out["compliance_type"] = (
-            capo_config_service.types.compliance_type.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_type._deserialize_aws_json_1_1(
                 data["ComplianceType"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Compliance:
         import capo_config_service.types.compliance_contributor_count
 
         out["compliance_contributor_count"] = (
-            capo_config_service.types.compliance_contributor_count.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_contributor_count._deserialize_aws_json_1_1(
                 data["ComplianceContributorCount"]
             )
         )

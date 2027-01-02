@@ -11,5 +11,5 @@ SessionsStatisticsAggregationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SessionsStatisticsAggregationStatus:
+def _deserialize_json(data: str) -> SessionsStatisticsAggregationStatus:
     return cast(SessionsStatisticsAggregationStatus, data)

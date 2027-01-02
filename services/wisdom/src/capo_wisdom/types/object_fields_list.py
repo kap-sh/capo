@@ -9,9 +9,9 @@ ObjectFieldsList: TypeAlias = list["capo_wisdom.types.non_empty_string.NonEmptyS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectFieldsList) -> list:
+def _serialize_json(value: ObjectFieldsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ObjectFieldsList:
+def _deserialize_json(data: list) -> ObjectFieldsList:
     return [item for item in data if item is not None]

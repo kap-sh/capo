@@ -17,23 +17,23 @@ class KxNAS1Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxNAS1Configuration) -> dict:
+def _serialize_json(value: KxNAS1Configuration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_finspace.types.kx_nas1_type
 
-        out["type"] = capo_finspace.types.kx_nas1_type.serialize_json(value["type"])
+        out["type"] = capo_finspace.types.kx_nas1_type._serialize_json(value["type"])
     if "size" in value:
         out["size"] = value["size"]
     return out
 
 
-def deserialize_json(data: dict) -> KxNAS1Configuration:
+def _deserialize_json(data: dict) -> KxNAS1Configuration:
     out: KxNAS1Configuration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_finspace.types.kx_nas1_type
 
-        out["type"] = capo_finspace.types.kx_nas1_type.deserialize_json(data["type"])
+        out["type"] = capo_finspace.types.kx_nas1_type._deserialize_json(data["type"])
     if data.get("size") is not None:
         out["size"] = data["size"]
     return out

@@ -13,19 +13,19 @@ DnsConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DnsConfigurationList:
+def _deserialize_xml(el: Element) -> DnsConfigurationList:
     import capo_cloudfront.types.dns_configuration
 
     out: DnsConfigurationList = []
     for child in el.findall("DnsConfiguration"):
-        out.append(capo_cloudfront.types.dns_configuration.deserialize_xml(child))
+        out.append(capo_cloudfront.types.dns_configuration._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DnsConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DnsConfigurationList:
     import capo_cloudfront.types.dns_configuration
 
     out: DnsConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.dns_configuration.deserialize_xml(child))
+        out.append(capo_cloudfront.types.dns_configuration._deserialize_xml(child))
     return out

@@ -28,7 +28,7 @@ class ListSessionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsInput) -> dict:
+def _serialize_json(value: ListSessionsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -37,7 +37,7 @@ def serialize_json(value: ListSessionsInput) -> dict:
     if "filter" in value:
         import capo_bedrock_agentcore.types.session_filter
 
-        out["filter"] = capo_bedrock_agentcore.types.session_filter.serialize_json(
+        out["filter"] = capo_bedrock_agentcore.types.session_filter._serialize_json(
             value["filter"]
         )
     return out

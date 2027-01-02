@@ -9,14 +9,14 @@ class AgenticRetrieveMessageContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMessageContent) -> dict:
+def _serialize_json(value: AgenticRetrieveMessageContent) -> dict:
     out: dict = {}
     if "text" in value:
         out["text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> AgenticRetrieveMessageContent:
+def _deserialize_json(data: dict) -> AgenticRetrieveMessageContent:
     out: AgenticRetrieveMessageContent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

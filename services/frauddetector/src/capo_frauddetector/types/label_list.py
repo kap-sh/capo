@@ -9,12 +9,12 @@ labelList: TypeAlias = list["capo_frauddetector.types.label.Label"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> labelList:
+def _deserialize_aws_json_1_1(data: list) -> labelList:
     import capo_frauddetector.types.label
 
     out: labelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_frauddetector.types.label.deserialize_aws_json_1_1(item))
+        out.append(capo_frauddetector.types.label._deserialize_aws_json_1_1(item))
     return out

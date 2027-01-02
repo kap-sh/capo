@@ -30,7 +30,7 @@ class UpdateFeatureGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.feature_additions
 
         out["FeatureAdditions"] = (
-            capo_sagemaker.types.feature_additions.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_additions._serialize_aws_json_1_1(
                 value["feature_additions"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.online_store_config_update
 
         out["OnlineStoreConfig"] = (
-            capo_sagemaker.types.online_store_config_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.online_store_config_update._serialize_aws_json_1_1(
                 value["online_store_config"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.throughput_config_update
 
         out["ThroughputConfig"] = (
-            capo_sagemaker.types.throughput_config_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.throughput_config_update._serialize_aws_json_1_1(
                 value["throughput_config"]
             )
         )

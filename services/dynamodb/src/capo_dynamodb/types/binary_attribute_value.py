@@ -7,9 +7,9 @@ BinaryAttributeValue: TypeAlias = bytes
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BinaryAttributeValue) -> str:
+def _serialize_aws_json_1_0(value: BinaryAttributeValue) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_aws_json_1_0(data: str) -> BinaryAttributeValue:
+def _deserialize_aws_json_1_0(data: str) -> BinaryAttributeValue:
     return base64.b64decode(data)

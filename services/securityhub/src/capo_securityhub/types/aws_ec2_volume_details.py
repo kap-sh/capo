@@ -41,7 +41,7 @@ class AwsEc2VolumeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VolumeDetails) -> dict:
+def _serialize_json(value: AwsEc2VolumeDetails) -> dict:
     out: dict = {}
     if "create_time" in value:
         out["CreateTime"] = value["create_time"]
@@ -61,7 +61,7 @@ def serialize_json(value: AwsEc2VolumeDetails) -> dict:
         import capo_securityhub.types.aws_ec2_volume_attachment_list
 
         out["Attachments"] = (
-            capo_securityhub.types.aws_ec2_volume_attachment_list.serialize_json(
+            capo_securityhub.types.aws_ec2_volume_attachment_list._serialize_json(
                 value["attachments"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: AwsEc2VolumeDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VolumeDetails:
+def _deserialize_json(data: dict) -> AwsEc2VolumeDetails:
     out: AwsEc2VolumeDetails = {}  # type: ignore[typeddict-item]
     if data.get("CreateTime") is not None:
         out["create_time"] = data["CreateTime"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AwsEc2VolumeDetails:
         import capo_securityhub.types.aws_ec2_volume_attachment_list
 
         out["attachments"] = (
-            capo_securityhub.types.aws_ec2_volume_attachment_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_volume_attachment_list._deserialize_json(
                 data["Attachments"]
             )
         )

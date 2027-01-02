@@ -9,9 +9,9 @@ S3EncryptionOption: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3EncryptionOption) -> str:
+def _serialize_aws_json_1_0(value: S3EncryptionOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> S3EncryptionOption:
+def _deserialize_aws_json_1_0(data: str) -> S3EncryptionOption:
     return cast(S3EncryptionOption, data)

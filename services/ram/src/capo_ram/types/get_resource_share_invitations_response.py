@@ -19,13 +19,13 @@ class GetResourceShareInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceShareInvitationsResponse:
+def _deserialize_json(data: dict) -> GetResourceShareInvitationsResponse:
     out: GetResourceShareInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareInvitations") is not None:
         import capo_ram.types.resource_share_invitation_list
 
         out["resource_share_invitations"] = (
-            capo_ram.types.resource_share_invitation_list.deserialize_json(
+            capo_ram.types.resource_share_invitation_list._deserialize_json(
                 data["resourceShareInvitations"]
             )
         )

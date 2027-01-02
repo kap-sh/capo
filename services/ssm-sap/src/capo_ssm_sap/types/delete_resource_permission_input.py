@@ -21,12 +21,12 @@ class DeleteResourcePermissionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourcePermissionInput) -> dict:
+def _serialize_json(value: DeleteResourcePermissionInput) -> dict:
     out: dict = {}
     if "action_type" in value:
         import capo_ssm_sap.types.permission_action_type
 
-        out["ActionType"] = capo_ssm_sap.types.permission_action_type.serialize_json(
+        out["ActionType"] = capo_ssm_sap.types.permission_action_type._serialize_json(
             value["action_type"]
         )
     if "source_resource_arn" in value:

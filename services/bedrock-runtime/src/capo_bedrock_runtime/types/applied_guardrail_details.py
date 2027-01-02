@@ -32,7 +32,7 @@ class AppliedGuardrailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppliedGuardrailDetails:
+def _deserialize_json(data: dict) -> AppliedGuardrailDetails:
     out: AppliedGuardrailDetails = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AppliedGuardrailDetails:
         import capo_bedrock_runtime.types.guardrail_origin_list
 
         out["guardrail_origin"] = (
-            capo_bedrock_runtime.types.guardrail_origin_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_origin_list._deserialize_json(
                 data["guardrailOrigin"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AppliedGuardrailDetails:
         import capo_bedrock_runtime.types.guardrail_ownership
 
         out["guardrail_ownership"] = (
-            capo_bedrock_runtime.types.guardrail_ownership.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_ownership._deserialize_json(
                 data["guardrailOwnership"]
             )
         )

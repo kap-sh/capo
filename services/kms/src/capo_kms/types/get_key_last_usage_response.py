@@ -22,7 +22,7 @@ class GetKeyLastUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetKeyLastUsageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetKeyLastUsageResponse:
     out: GetKeyLastUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
@@ -30,20 +30,20 @@ def deserialize_aws_json_1_1(data: dict) -> GetKeyLastUsageResponse:
         import capo_kms.types.key_last_usage_data
 
         out["key_last_usage"] = (
-            capo_kms.types.key_last_usage_data.deserialize_aws_json_1_1(
+            capo_kms.types.key_last_usage_data._deserialize_aws_json_1_1(
                 data["KeyLastUsage"]
             )
         )
     if data.get("TrackingStartDate") is not None:
         import capo_kms.types.date_type
 
-        out["tracking_start_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["tracking_start_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["TrackingStartDate"]
         )
     if data.get("KeyCreationDate") is not None:
         import capo_kms.types.date_type
 
-        out["key_creation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["key_creation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["KeyCreationDate"]
         )
     return out

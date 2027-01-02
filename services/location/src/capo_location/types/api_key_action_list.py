@@ -9,9 +9,9 @@ ApiKeyActionList: TypeAlias = list["capo_location.types.api_key_action.ApiKeyAct
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyActionList) -> list:
+def _serialize_json(value: ApiKeyActionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ApiKeyActionList:
+def _deserialize_json(data: list) -> ApiKeyActionList:
     return [item for item in data if item is not None]

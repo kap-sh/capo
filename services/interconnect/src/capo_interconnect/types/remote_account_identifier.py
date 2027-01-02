@@ -21,7 +21,7 @@ RemoteAccountIdentifier: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RemoteAccountIdentifier) -> dict:
+def _serialize_aws_json_1_0(value: RemoteAccountIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RemoteAccountIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: RemoteAccountIdentifier) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RemoteAccountIdentifier) -> dict:
+def _serialize_cbor(value: RemoteAccountIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RemoteAccountIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"

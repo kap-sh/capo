@@ -19,12 +19,12 @@ class CreateEnvironmentConnectionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateEnvironmentConnectionOutput:
+def _deserialize_cbor(data: dict) -> CreateEnvironmentConnectionOutput:
     out: CreateEnvironmentConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_assurance.types.connection_status
 
-        out["status"] = capo_assurance.types.connection_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.connection_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> CreateEnvironmentConnectionOutput:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentConnectionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentConnectionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"

@@ -48,7 +48,7 @@ class Node(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Node:
+def _deserialize_json(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:
         out["node_id"] = data["NodeId"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Node:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     else:

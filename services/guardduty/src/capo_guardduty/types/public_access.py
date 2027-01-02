@@ -19,13 +19,13 @@ class PublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublicAccess:
+def _deserialize_json(data: dict) -> PublicAccess:
     out: PublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("permissionConfiguration") is not None:
         import capo_guardduty.types.permission_configuration
 
         out["permission_configuration"] = (
-            capo_guardduty.types.permission_configuration.deserialize_json(
+            capo_guardduty.types.permission_configuration._deserialize_json(
                 data["permissionConfiguration"]
             )
         )

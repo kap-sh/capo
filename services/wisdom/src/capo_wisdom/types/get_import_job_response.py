@@ -14,23 +14,23 @@ class GetImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportJobResponse:
+def _deserialize_json(data: dict) -> GetImportJobResponse:
     out: GetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("importJob") is not None:
         import capo_wisdom.types.import_job_data
 
-        out["import_job"] = capo_wisdom.types.import_job_data.deserialize_json(
+        out["import_job"] = capo_wisdom.types.import_job_data._deserialize_json(
             data["importJob"]
         )
     return out
 
 
-def redact_sensitive(value: GetImportJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetImportJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_job" in value:
         import capo_wisdom.types.import_job_data
 
-        out["import_job"] = capo_wisdom.types.import_job_data.redact_sensitive(
+        out["import_job"] = capo_wisdom.types.import_job_data._redact_sensitive(
             value["import_job"]
         )
     return out

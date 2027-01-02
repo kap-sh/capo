@@ -19,7 +19,7 @@ class DelegatedAdminAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DelegatedAdminAccount:
+def _deserialize_json(data: dict) -> DelegatedAdminAccount:
     out: DelegatedAdminAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

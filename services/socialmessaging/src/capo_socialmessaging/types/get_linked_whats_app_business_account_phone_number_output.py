@@ -25,13 +25,13 @@ class GetLinkedWhatsAppBusinessAccountPhoneNumberOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLinkedWhatsAppBusinessAccountPhoneNumberOutput:
+def _deserialize_json(data: dict) -> GetLinkedWhatsAppBusinessAccountPhoneNumberOutput:
     out: GetLinkedWhatsAppBusinessAccountPhoneNumberOutput = {}  # type: ignore[typeddict-item]
     if data.get("phoneNumber") is not None:
         import capo_socialmessaging.types.whats_app_phone_number_detail
 
         out["phone_number"] = (
-            capo_socialmessaging.types.whats_app_phone_number_detail.deserialize_json(
+            capo_socialmessaging.types.whats_app_phone_number_detail._deserialize_json(
                 data["phoneNumber"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetLinkedWhatsAppBusinessAccountPhoneNumberO
         import capo_socialmessaging.types.whats_app_call_settings
 
         out["call_settings"] = (
-            capo_socialmessaging.types.whats_app_call_settings.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_settings._deserialize_json(
                 data["callSettings"]
             )
         )

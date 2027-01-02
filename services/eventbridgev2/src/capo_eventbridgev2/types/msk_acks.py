@@ -10,9 +10,9 @@ MskAcks: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MskAcks) -> str:
+def _serialize_cbor(value: MskAcks) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> MskAcks:
+def _deserialize_cbor(data: str) -> MskAcks:
     return cast(MskAcks, data)

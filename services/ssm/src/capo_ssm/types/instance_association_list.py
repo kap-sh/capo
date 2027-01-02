@@ -11,12 +11,12 @@ InstanceAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceAssociationList:
     import capo_ssm.types.instance_association
 
     out: InstanceAssociationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.instance_association.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.instance_association._deserialize_aws_json_1_1(item))
     return out

@@ -87,7 +87,7 @@ class DBClusterAutomatedBackup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
+def _deserialize_query(el: Element) -> DBClusterAutomatedBackup:
     out: DBClusterAutomatedBackup = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
     if child_restore_window is not None:
         import capo_rds.types.restore_window
 
-        out["restore_window"] = capo_rds.types.restore_window.deserialize_query(
+        out["restore_window"] = capo_rds.types.restore_window._deserialize_query(
             child_restore_window
         )
     child_master_username = el.find("MasterUsername")
@@ -136,7 +136,7 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
     if child_cluster_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["cluster_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_storage_encrypted = el.find("StorageEncrypted")
@@ -149,7 +149,7 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -175,8 +175,10 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
     if child_availability_zones is not None:
         import capo_rds.types.availability_zones
 
-        out["availability_zones"] = capo_rds.types.availability_zones.deserialize_query(
-            child_availability_zones
+        out["availability_zones"] = (
+            capo_rds.types.availability_zones._deserialize_query(
+                child_availability_zones
+            )
         )
     child_port = el.find("Port")
     if child_port is not None:
@@ -202,7 +204,7 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_custom_data_group_present = el.find("CustomDataGroupPresent")
     if child_custom_data_group_present is not None:
         out["custom_data_group_present"] = (

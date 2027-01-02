@@ -33,13 +33,13 @@ class DataRepositoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataRepositoryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DataRepositoryConfiguration:
     out: DataRepositoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.data_repository_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.data_repository_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryConfiguration:
         import capo_fsx.types.auto_import_policy_type
 
         out["auto_import_policy"] = (
-            capo_fsx.types.auto_import_policy_type.deserialize_aws_json_1_1(
+            capo_fsx.types.auto_import_policy_type._deserialize_aws_json_1_1(
                 data["AutoImportPolicy"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryConfiguration:
         import capo_fsx.types.data_repository_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.data_repository_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )

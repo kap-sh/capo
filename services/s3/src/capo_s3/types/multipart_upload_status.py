@@ -11,9 +11,9 @@ MultipartUploadStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> MultipartUploadStatus:
+def _from_xml_text(text: str) -> MultipartUploadStatus:
     return cast(MultipartUploadStatus, text)
 
 
-def deserialize_xml(el: Element) -> MultipartUploadStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> MultipartUploadStatus:
+    return _from_xml_text(el.text or "")

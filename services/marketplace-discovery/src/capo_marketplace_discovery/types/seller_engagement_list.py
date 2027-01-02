@@ -11,7 +11,7 @@ SellerEngagementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SellerEngagementList:
+def _deserialize_json(data: list) -> SellerEngagementList:
     import capo_marketplace_discovery.types.seller_engagement
 
     out: SellerEngagementList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SellerEngagementList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.seller_engagement.deserialize_json(item)
+            capo_marketplace_discovery.types.seller_engagement._deserialize_json(item)
         )
     return out

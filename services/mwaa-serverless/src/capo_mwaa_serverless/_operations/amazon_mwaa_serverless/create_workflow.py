@@ -47,31 +47,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_mwaa_serverless.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_mwaa_serverless.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_mwaa_serverless.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_mwaa_serverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_mwaa_serverless.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mwaa_serverless.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_mwaa_serverless.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.create_workflow_response.CreateWorkflowResponse:
     out: capo_mwaa_serverless.types.create_workflow_response.CreateWorkflowResponse = (
-        capo_mwaa_serverless.types.create_workflow_response.deserialize_aws_json_1_0(
+        capo_mwaa_serverless.types.create_workflow_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -93,7 +93,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mwaa_serverless.types.create_workflow_response.CreateWorkflowResponse:
     out: capo_mwaa_serverless.types.create_workflow_response.CreateWorkflowResponse = (
-        capo_mwaa_serverless.types.create_workflow_response.deserialize_aws_json_1_0(
+        capo_mwaa_serverless.types.create_workflow_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -142,7 +142,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMWAAServerless.CreateWorkflow"
     body: bytes | None = json.dumps(
-        capo_mwaa_serverless.types.create_workflow_request.serialize_aws_json_1_0(
+        capo_mwaa_serverless.types.create_workflow_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

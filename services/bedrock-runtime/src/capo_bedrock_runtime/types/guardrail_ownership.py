@@ -9,5 +9,5 @@ GuardrailOwnership: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailOwnership:
+def _deserialize_json(data: str) -> GuardrailOwnership:
     return cast(GuardrailOwnership, data)

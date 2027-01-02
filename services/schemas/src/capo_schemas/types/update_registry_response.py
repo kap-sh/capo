@@ -21,7 +21,7 @@ class UpdateRegistryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRegistryResponse:
+def _deserialize_json(data: dict) -> UpdateRegistryResponse:
     out: UpdateRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -32,5 +32,5 @@ def deserialize_json(data: dict) -> UpdateRegistryResponse:
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_schemas.types.tags._deserialize_json(data["tags"])
     return out

@@ -14,6 +14,6 @@ class ScalarSubjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalarSubjectRequest) -> dict:
+def _serialize_json(value: ScalarSubjectRequest) -> dict:
     out: dict = {}
     return out

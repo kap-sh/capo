@@ -17,13 +17,13 @@ class ListPipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipelinesResponse:
+def _deserialize_json(data: dict) -> ListPipelinesResponse:
     out: ListPipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineSummaries") is not None:
         import capo_iotsitewise.types.pipeline_summaries
 
         out["pipeline_summaries"] = (
-            capo_iotsitewise.types.pipeline_summaries.deserialize_json(
+            capo_iotsitewise.types.pipeline_summaries._deserialize_json(
                 data["pipelineSummaries"]
             )
         )

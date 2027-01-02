@@ -34,7 +34,7 @@ class CreateIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIndexRequest) -> dict:
+def _serialize_json(value: CreateIndexRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:
@@ -42,16 +42,16 @@ def serialize_json(value: CreateIndexRequest) -> dict:
     if "type" in value:
         import capo_qbusiness.types.index_type
 
-        out["type"] = capo_qbusiness.types.index_type.serialize_json(value["type"])
+        out["type"] = capo_qbusiness.types.index_type._serialize_json(value["type"])
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     if "capacity_configuration" in value:
         import capo_qbusiness.types.index_capacity_configuration
 
         out["capacityConfiguration"] = (
-            capo_qbusiness.types.index_capacity_configuration.serialize_json(
+            capo_qbusiness.types.index_capacity_configuration._serialize_json(
                 value["capacity_configuration"]
             )
         )

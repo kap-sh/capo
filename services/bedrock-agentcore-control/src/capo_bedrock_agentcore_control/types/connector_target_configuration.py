@@ -26,12 +26,12 @@ class ConnectorTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorTargetConfiguration) -> dict:
+def _serialize_json(value: ConnectorTargetConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.connector_source
 
     out["source"] = (
-        capo_bedrock_agentcore_control.types.connector_source.serialize_json(
+        capo_bedrock_agentcore_control.types.connector_source._serialize_json(
             value["source"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: ConnectorTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.enabled_connectors
 
         out["enabled"] = (
-            capo_bedrock_agentcore_control.types.enabled_connectors.serialize_json(
+            capo_bedrock_agentcore_control.types.enabled_connectors._serialize_json(
                 value["enabled"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: ConnectorTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.connector_configurations
 
         out["configurations"] = (
-            capo_bedrock_agentcore_control.types.connector_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.connector_configurations._serialize_json(
                 value["configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorTargetConfiguration:
+def _deserialize_json(data: dict) -> ConnectorTargetConfiguration:
     out: ConnectorTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_bedrock_agentcore_control.types.connector_source
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.connector_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.connector_source._deserialize_json(
                 data["source"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ConnectorTargetConfiguration:
         import capo_bedrock_agentcore_control.types.enabled_connectors
 
         out["enabled"] = (
-            capo_bedrock_agentcore_control.types.enabled_connectors.deserialize_json(
+            capo_bedrock_agentcore_control.types.enabled_connectors._deserialize_json(
                 data["enabled"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ConnectorTargetConfiguration:
         import capo_bedrock_agentcore_control.types.connector_configurations
 
         out["configurations"] = (
-            capo_bedrock_agentcore_control.types.connector_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.connector_configurations._deserialize_json(
                 data["configurations"]
             )
         )

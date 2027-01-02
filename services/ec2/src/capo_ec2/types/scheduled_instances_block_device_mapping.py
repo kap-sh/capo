@@ -21,7 +21,7 @@ class ScheduledInstancesBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScheduledInstancesBlockDeviceMapping,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -32,7 +32,7 @@ def serialize_ec2_query(
     if "ebs" in value:
         import capo_ec2.types.scheduled_instances_ebs
 
-        capo_ec2.types.scheduled_instances_ebs.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_ebs._serialize_ec2_query(
             value["ebs"], pairs, f"{key_prefix}Ebs"
         )
     if "no_device" in value:

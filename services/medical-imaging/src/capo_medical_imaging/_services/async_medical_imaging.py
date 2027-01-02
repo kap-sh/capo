@@ -192,7 +192,7 @@ class AsyncMedicalImagingClient:
         self.datastore_resource = AsyncDatastoreResource(self)
         self.image_set_resource = AsyncImageSetResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMedicalImagingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -279,11 +279,11 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.copy_image_set_request
 
-            return capo_medical_imaging.types.copy_image_set_request.redact_sensitive(
+            return capo_medical_imaging.types.copy_image_set_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyImageSet", redact_input=_redact_input),
         )
@@ -343,7 +343,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImageSet")
         )
         input_: capo_medical_imaging.types.delete_image_set_request.DeleteImageSetRequest = {
@@ -402,11 +402,11 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.get_dicom_import_job_response
 
-            return capo_medical_imaging.types.get_dicom_import_job_response.redact_sensitive(
+            return capo_medical_imaging.types.get_dicom_import_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDICOMImportJob", redact_output=_redact_output),
         )
@@ -471,11 +471,13 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.get_image_frame_response
 
-            return capo_medical_imaging.types.get_image_frame_response.redact_sensitive(
-                output
+            return (
+                capo_medical_imaging.types.get_image_frame_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetImageFrame", redact_output=_redact_output),
         )
@@ -537,7 +539,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageSet")
         )
         input_: capo_medical_imaging.types.get_image_set_request.GetImageSetRequest = {
@@ -603,11 +605,11 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.get_image_set_metadata_response
 
-            return capo_medical_imaging.types.get_image_set_metadata_response.redact_sensitive(
+            return capo_medical_imaging.types.get_image_set_metadata_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetImageSetMetadata", redact_output=_redact_output),
         )
@@ -670,7 +672,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDICOMImportJobs")
         )
         input_: capo_medical_imaging.types.list_dicom_import_jobs_request.ListDICOMImportJobsRequest = {
@@ -759,7 +761,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageSetVersions")
         )
         input_: capo_medical_imaging.types.list_image_set_versions_request.ListImageSetVersionsRequest = {
@@ -840,7 +842,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_medical_imaging.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -907,7 +909,7 @@ class AsyncMedicalImagingClient:
             import capo_medical_imaging.types.search_image_sets_request
 
             return (
-                capo_medical_imaging.types.search_image_sets_request.redact_sensitive(
+                capo_medical_imaging.types.search_image_sets_request._redact_sensitive(
                     input_
                 )
             )
@@ -918,12 +920,12 @@ class AsyncMedicalImagingClient:
             import capo_medical_imaging.types.search_image_sets_response
 
             return (
-                capo_medical_imaging.types.search_image_sets_response.redact_sensitive(
+                capo_medical_imaging.types.search_image_sets_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchImageSets",
@@ -1039,11 +1041,11 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.start_dicom_import_job_request
 
-            return capo_medical_imaging.types.start_dicom_import_job_request.redact_sensitive(
+            return capo_medical_imaging.types.start_dicom_import_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDICOMImportJob", redact_input=_redact_input),
         )
@@ -1108,7 +1110,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_medical_imaging.types.tag_resource_request.TagResourceRequest = {
@@ -1161,7 +1163,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_medical_imaging.types.untag_resource_request.UntagResourceRequest = {
@@ -1229,11 +1231,11 @@ class AsyncMedicalImagingClient:
         ) -> dict[str, Any]:
             import capo_medical_imaging.types.update_image_set_metadata_request
 
-            return capo_medical_imaging.types.update_image_set_metadata_request.redact_sensitive(
+            return capo_medical_imaging.types.update_image_set_metadata_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateImageSetMetadata", redact_input=_redact_input),
         )
@@ -1313,7 +1315,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDatastore")
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
@@ -1375,7 +1377,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatastore")
         )
         input_: capo_medical_imaging.types.get_datastore_request.GetDatastoreRequest = {
@@ -1426,7 +1428,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatastore")
         )
         input_: capo_medical_imaging.types.delete_datastore_request.DeleteDatastoreRequest = {
@@ -1481,7 +1483,7 @@ class AsyncMedicalImagingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatastores")
         )
         input_: capo_medical_imaging.types.list_datastores_request.ListDatastoresRequest = {}

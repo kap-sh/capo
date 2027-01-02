@@ -19,7 +19,7 @@ class InvalidTopicReviewedAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidTopicReviewedAnswer:
+def _deserialize_json(data: dict) -> InvalidTopicReviewedAnswer:
     out: InvalidTopicReviewedAnswer = {}  # type: ignore[typeddict-item]
     if data.get("AnswerId") is not None:
         out["answer_id"] = data["AnswerId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> InvalidTopicReviewedAnswer:
         import capo_quicksight.types.reviewed_answer_error_code
 
         out["error"] = (
-            capo_quicksight.types.reviewed_answer_error_code.deserialize_json(
+            capo_quicksight.types.reviewed_answer_error_code._deserialize_json(
                 data["Error"]
             )
         )

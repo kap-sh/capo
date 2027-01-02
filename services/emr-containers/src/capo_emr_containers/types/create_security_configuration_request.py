@@ -28,7 +28,7 @@ class CreateSecurityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityConfigurationRequest) -> dict:
+def _serialize_json(value: CreateSecurityConfigurationRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["name"] = value["name"]
@@ -36,19 +36,19 @@ def serialize_json(value: CreateSecurityConfigurationRequest) -> dict:
         import capo_emr_containers.types.container_provider
 
         out["containerProvider"] = (
-            capo_emr_containers.types.container_provider.serialize_json(
+            capo_emr_containers.types.container_provider._serialize_json(
                 value["container_provider"]
             )
         )
     import capo_emr_containers.types.security_configuration_data
 
     out["securityConfigurationData"] = (
-        capo_emr_containers.types.security_configuration_data.serialize_json(
+        capo_emr_containers.types.security_configuration_data._serialize_json(
             value["security_configuration_data"]
         )
     )
     if "tags" in value:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._serialize_json(value["tags"])
     return out

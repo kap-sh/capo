@@ -14,6 +14,6 @@ class GetCostEstimationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCostEstimationRequest) -> dict:
+def _serialize_json(value: GetCostEstimationRequest) -> dict:
     out: dict = {}
     return out

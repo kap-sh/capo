@@ -9,9 +9,9 @@ CmafEncryptionMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafEncryptionMethod) -> str:
+def _serialize_json(value: CmafEncryptionMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafEncryptionMethod:
+def _deserialize_json(data: str) -> CmafEncryptionMethod:
     return cast(CmafEncryptionMethod, data)

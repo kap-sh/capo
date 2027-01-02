@@ -11,9 +11,9 @@ ResourceFiltersList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceFiltersList) -> list:
+def _serialize_cbor(value: ResourceFiltersList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> ResourceFiltersList:
+def _deserialize_cbor(data: list) -> ResourceFiltersList:
     return [item for item in data if item is not None]

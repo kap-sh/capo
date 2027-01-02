@@ -28,7 +28,7 @@ class CreateSseConnectTransitGatewayAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSseConnectTransitGatewayAttachmentRequest) -> dict:
+def _serialize_json(value: CreateSseConnectTransitGatewayAttachmentRequest) -> dict:
     out: dict = {}
     out["SseConnectId"] = value["sse_connect_id"]
     out["TransitGatewayArn"] = value["transit_gateway_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateSseConnectTransitGatewayAttachmentRequest) -> di
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

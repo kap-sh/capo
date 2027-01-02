@@ -67,17 +67,17 @@ class UpdateOriginEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
+def _serialize_json(value: UpdateOriginEndpointRequest) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.container_type
 
-    out["ContainerType"] = capo_mediapackagev2.types.container_type.serialize_json(
+    out["ContainerType"] = capo_mediapackagev2.types.container_type._serialize_json(
         value["container_type"]
     )
     if "segment" in value:
         import capo_mediapackagev2.types.segment
 
-        out["Segment"] = capo_mediapackagev2.types.segment.serialize_json(
+        out["Segment"] = capo_mediapackagev2.types.segment._serialize_json(
             value["segment"]
         )
     if "description" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
         import capo_mediapackagev2.types.create_hls_manifests
 
         out["HlsManifests"] = (
-            capo_mediapackagev2.types.create_hls_manifests.serialize_json(
+            capo_mediapackagev2.types.create_hls_manifests._serialize_json(
                 value["hls_manifests"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
         import capo_mediapackagev2.types.create_low_latency_hls_manifests
 
         out["LowLatencyHlsManifests"] = (
-            capo_mediapackagev2.types.create_low_latency_hls_manifests.serialize_json(
+            capo_mediapackagev2.types.create_low_latency_hls_manifests._serialize_json(
                 value["low_latency_hls_manifests"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
         import capo_mediapackagev2.types.create_dash_manifests
 
         out["DashManifests"] = (
-            capo_mediapackagev2.types.create_dash_manifests.serialize_json(
+            capo_mediapackagev2.types.create_dash_manifests._serialize_json(
                 value["dash_manifests"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
         import capo_mediapackagev2.types.create_mss_manifests
 
         out["MssManifests"] = (
-            capo_mediapackagev2.types.create_mss_manifests.serialize_json(
+            capo_mediapackagev2.types.create_mss_manifests._serialize_json(
                 value["mss_manifests"]
             )
         )
@@ -120,21 +120,21 @@ def serialize_json(value: UpdateOriginEndpointRequest) -> dict:
         import capo_mediapackagev2.types.force_endpoint_error_configuration
 
         out["ForceEndpointErrorConfiguration"] = (
-            capo_mediapackagev2.types.force_endpoint_error_configuration.serialize_json(
+            capo_mediapackagev2.types.force_endpoint_error_configuration._serialize_json(
                 value["force_endpoint_error_configuration"]
             )
         )
     if "uri_separator" in value:
         import capo_mediapackagev2.types.uri_separator
 
-        out["UriSeparator"] = capo_mediapackagev2.types.uri_separator.serialize_json(
+        out["UriSeparator"] = capo_mediapackagev2.types.uri_separator._serialize_json(
             value["uri_separator"]
         )
     if "stream_name_output_mode" in value:
         import capo_mediapackagev2.types.stream_name_output_mode
 
         out["StreamNameOutputMode"] = (
-            capo_mediapackagev2.types.stream_name_output_mode.serialize_json(
+            capo_mediapackagev2.types.stream_name_output_mode._serialize_json(
                 value["stream_name_output_mode"]
             )
         )

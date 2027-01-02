@@ -21,7 +21,7 @@ class AssociateNatGatewayAddressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateNatGatewayAddressResult:
+def _deserialize_ec2_query(el: Element) -> AssociateNatGatewayAddressResult:
     out: AssociateNatGatewayAddressResult = {}  # type: ignore[typeddict-item]
     child_nat_gateway_id = el.find("natGatewayId")
     if child_nat_gateway_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> AssociateNatGatewayAddressResult:
         import capo_ec2.types.nat_gateway_address_list
 
         out["nat_gateway_addresses"] = (
-            capo_ec2.types.nat_gateway_address_list.deserialize_ec2_query(
+            capo_ec2.types.nat_gateway_address_list._deserialize_ec2_query(
                 child_nat_gateway_addresses
             )
         )

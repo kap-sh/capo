@@ -6,5 +6,5 @@ AgentCpuCoresList: TypeAlias = list["int"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCpuCoresList) -> list:
+def _serialize_json(value: AgentCpuCoresList) -> list:
     return list(value)

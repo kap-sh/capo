@@ -14,11 +14,11 @@ class SageMakerRunConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerRunConfigurationInput) -> dict:
+def _serialize_json(value: SageMakerRunConfigurationInput) -> dict:
     out: dict = {}
     import capo_datazone.types.tracking_assets
 
-    out["trackingAssets"] = capo_datazone.types.tracking_assets.serialize_json(
+    out["trackingAssets"] = capo_datazone.types.tracking_assets._serialize_json(
         value["tracking_assets"]
     )
     return out

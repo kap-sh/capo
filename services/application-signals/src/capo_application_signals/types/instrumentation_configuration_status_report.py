@@ -33,19 +33,19 @@ class InstrumentationConfigurationStatusReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationConfigurationStatusReport) -> dict:
+def _serialize_json(value: InstrumentationConfigurationStatusReport) -> dict:
     out: dict = {}
     import capo_application_signals.types.instrumentation_type
 
     out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
+        capo_application_signals.types.instrumentation_type._serialize_json(
             value["instrumentation_type"]
         )
     )
     import capo_application_signals.types.dynamic_instrumentation_signal_type
 
     out["SignalType"] = (
-        capo_application_signals.types.dynamic_instrumentation_signal_type.serialize_json(
+        capo_application_signals.types.dynamic_instrumentation_signal_type._serialize_json(
             value["signal_type"]
         )
     )
@@ -53,20 +53,20 @@ def serialize_json(value: InstrumentationConfigurationStatusReport) -> dict:
     import capo_application_signals.types.instrumentation_configuration_status
 
     out["Status"] = (
-        capo_application_signals.types.instrumentation_configuration_status.serialize_json(
+        capo_application_signals.types.instrumentation_configuration_status._serialize_json(
             value["status"]
         )
     )
     import capo_application_signals.types._prelude.timestamp
 
-    out["Time"] = capo_application_signals.types._prelude.timestamp.serialize_json(
+    out["Time"] = capo_application_signals.types._prelude.timestamp._serialize_json(
         value["time"]
     )
     if "error_cause" in value:
         import capo_application_signals.types.instrumentation_error_cause
 
         out["ErrorCause"] = (
-            capo_application_signals.types.instrumentation_error_cause.serialize_json(
+            capo_application_signals.types.instrumentation_error_cause._serialize_json(
                 value["error_cause"]
             )
         )

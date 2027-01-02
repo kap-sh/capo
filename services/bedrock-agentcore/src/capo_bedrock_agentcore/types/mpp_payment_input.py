@@ -19,13 +19,13 @@ class MppPaymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MppPaymentInput) -> dict:
+def _serialize_json(value: MppPaymentInput) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     import capo_bedrock_agentcore.types.www_authenticate_header_list
 
     out["wwwAuthenticateHeaders"] = (
-        capo_bedrock_agentcore.types.www_authenticate_header_list.serialize_json(
+        capo_bedrock_agentcore.types.www_authenticate_header_list._serialize_json(
             value["www_authenticate_headers"]
         )
     )

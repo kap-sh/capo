@@ -19,7 +19,7 @@ class ReplicaAutoScalingSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
     out: ReplicaAutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["auto_scaling_specification"] = (
-            capo_keyspaces.types.auto_scaling_specification.deserialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_specification._deserialize_aws_json_1_0(
                 data["autoScalingSpecification"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReplicaAutoScalingSpecification:
+def _deserialize_cbor(data: dict) -> ReplicaAutoScalingSpecification:
     out: ReplicaAutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ReplicaAutoScalingSpecification:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["auto_scaling_specification"] = (
-            capo_keyspaces.types.auto_scaling_specification.deserialize_cbor(
+            capo_keyspaces.types.auto_scaling_specification._deserialize_cbor(
                 data["autoScalingSpecification"]
             )
         )

@@ -11,7 +11,7 @@ SegmentDefinitionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SegmentDefinitionsList:
+def _deserialize_json(data: list) -> SegmentDefinitionsList:
     import capo_customer_profiles.types.segment_definition_item
 
     out: SegmentDefinitionsList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SegmentDefinitionsList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.segment_definition_item.deserialize_json(item)
+            capo_customer_profiles.types.segment_definition_item._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SegmentDefinitionsList) -> list[Any]:
+def _redact_sensitive(value: SegmentDefinitionsList) -> list[Any]:
     import capo_customer_profiles.types.segment_definition_item
 
     return [
-        capo_customer_profiles.types.segment_definition_item.redact_sensitive(item)
+        capo_customer_profiles.types.segment_definition_item._redact_sensitive(item)
         for item in value
     ]

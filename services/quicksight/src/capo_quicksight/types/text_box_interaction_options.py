@@ -16,26 +16,26 @@ class TextBoxInteractionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextBoxInteractionOptions) -> dict:
+def _serialize_json(value: TextBoxInteractionOptions) -> dict:
     out: dict = {}
     if "text_box_menu_option" in value:
         import capo_quicksight.types.text_box_menu_option
 
         out["TextBoxMenuOption"] = (
-            capo_quicksight.types.text_box_menu_option.serialize_json(
+            capo_quicksight.types.text_box_menu_option._serialize_json(
                 value["text_box_menu_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextBoxInteractionOptions:
+def _deserialize_json(data: dict) -> TextBoxInteractionOptions:
     out: TextBoxInteractionOptions = {}  # type: ignore[typeddict-item]
     if data.get("TextBoxMenuOption") is not None:
         import capo_quicksight.types.text_box_menu_option
 
         out["text_box_menu_option"] = (
-            capo_quicksight.types.text_box_menu_option.deserialize_json(
+            capo_quicksight.types.text_box_menu_option._deserialize_json(
                 data["TextBoxMenuOption"]
             )
         )

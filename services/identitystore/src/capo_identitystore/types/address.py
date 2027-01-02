@@ -43,7 +43,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Address) -> dict:
+def _serialize_aws_json_1_1(value: Address) -> dict:
     out: dict = {}
     if "street_address" in value:
         out["StreetAddress"] = value["street_address"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: Address) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Address:
+def _deserialize_aws_json_1_1(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("StreetAddress") is not None:
         out["street_address"] = data["StreetAddress"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> Address:
     return out
 
 
-def redact_sensitive(value: Address) -> dict[str, Any]:
+def _redact_sensitive(value: Address) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "street_address" in value:
         out["street_address"] = "*** Sensitive Data Redacted ***"

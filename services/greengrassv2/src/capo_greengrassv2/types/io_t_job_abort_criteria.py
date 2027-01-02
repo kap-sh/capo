@@ -23,18 +23,18 @@ class IoTJobAbortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobAbortCriteria) -> dict:
+def _serialize_json(value: IoTJobAbortCriteria) -> dict:
     out: dict = {}
     import capo_greengrassv2.types.io_t_job_execution_failure_type
 
     out["failureType"] = (
-        capo_greengrassv2.types.io_t_job_execution_failure_type.serialize_json(
+        capo_greengrassv2.types.io_t_job_execution_failure_type._serialize_json(
             value["failure_type"]
         )
     )
     import capo_greengrassv2.types.io_t_job_abort_action
 
-    out["action"] = capo_greengrassv2.types.io_t_job_abort_action.serialize_json(
+    out["action"] = capo_greengrassv2.types.io_t_job_abort_action._serialize_json(
         value["action"]
     )
     out["thresholdPercentage"] = (
@@ -50,13 +50,13 @@ def serialize_json(value: IoTJobAbortCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IoTJobAbortCriteria:
+def _deserialize_json(data: dict) -> IoTJobAbortCriteria:
     out: IoTJobAbortCriteria = {}  # type: ignore[typeddict-item]
     if data.get("failureType") is not None:
         import capo_greengrassv2.types.io_t_job_execution_failure_type
 
         out["failure_type"] = (
-            capo_greengrassv2.types.io_t_job_execution_failure_type.deserialize_json(
+            capo_greengrassv2.types.io_t_job_execution_failure_type._deserialize_json(
                 data["failureType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> IoTJobAbortCriteria:
     if data.get("action") is not None:
         import capo_greengrassv2.types.io_t_job_abort_action
 
-        out["action"] = capo_greengrassv2.types.io_t_job_abort_action.deserialize_json(
+        out["action"] = capo_greengrassv2.types.io_t_job_abort_action._deserialize_json(
             data["action"]
         )
     else:

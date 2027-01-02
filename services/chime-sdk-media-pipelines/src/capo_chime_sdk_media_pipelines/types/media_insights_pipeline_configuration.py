@@ -49,7 +49,7 @@ class MediaInsightsPipelineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
+def _deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
     out: MediaInsightsPipelineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MediaInsightsPipelineConfigurationName") is not None:
         out["media_insights_pipeline_configuration_name"] = data[
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
         import capo_chime_sdk_media_pipelines.types.real_time_alert_configuration
 
         out["real_time_alert_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration._deserialize_json(
                 data["RealTimeAlertConfiguration"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
 
         out["elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements._deserialize_json(
                 data["Elements"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> MediaInsightsPipelineConfiguration:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaInsightsPipelineConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MediaInsightsPipelineConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_insights_pipeline_configuration_arn" in value:
         out["media_insights_pipeline_configuration_arn"] = (
@@ -112,7 +112,7 @@ def redact_sensitive(value: MediaInsightsPipelineConfiguration) -> dict[str, Any
         import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
 
         out["elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements._redact_sensitive(
                 value["elements"]
             )
         )

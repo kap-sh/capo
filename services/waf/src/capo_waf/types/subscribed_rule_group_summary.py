@@ -20,7 +20,7 @@ class SubscribedRuleGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubscribedRuleGroupSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SubscribedRuleGroupSummary:
     out: SubscribedRuleGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupId") is not None:
         out["rule_group_id"] = data["RuleGroupId"]

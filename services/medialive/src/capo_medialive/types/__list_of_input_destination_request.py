@@ -11,10 +11,10 @@ __listOfInputDestinationRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputDestinationRequest) -> list:
+def _serialize_json(value: __listOfInputDestinationRequest) -> list:
     import capo_medialive.types.input_destination_request
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.input_destination_request.serialize_json(item))
+        out.append(capo_medialive.types.input_destination_request._serialize_json(item))
     return out

@@ -39,7 +39,7 @@ class ErrorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorResponse:
+def _deserialize_json(data: dict) -> ErrorResponse:
     out: ErrorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ErrorResponse:
         import capo_migration_hub_refactor_spaces.types.additional_details
 
         out["additional_details"] = (
-            capo_migration_hub_refactor_spaces.types.additional_details.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.additional_details._deserialize_json(
                 data["AdditionalDetails"]
             )
         )

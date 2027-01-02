@@ -27,7 +27,7 @@ class UpdateMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMapRequest) -> dict:
+def _serialize_json(value: UpdateMapRequest) -> dict:
     out: dict = {}
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]
@@ -37,20 +37,20 @@ def serialize_json(value: UpdateMapRequest) -> dict:
         import capo_location.types.map_configuration_update
 
         out["ConfigurationUpdate"] = (
-            capo_location.types.map_configuration_update.serialize_json(
+            capo_location.types.map_configuration_update._serialize_json(
                 value["configuration_update"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMapRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMapRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_update" in value:
         import capo_location.types.map_configuration_update
 
         out["configuration_update"] = (
-            capo_location.types.map_configuration_update.redact_sensitive(
+            capo_location.types.map_configuration_update._redact_sensitive(
                 value["configuration_update"]
             )
         )

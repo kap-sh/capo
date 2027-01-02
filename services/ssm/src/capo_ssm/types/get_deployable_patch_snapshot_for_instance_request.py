@@ -23,7 +23,9 @@ class GetDeployablePatchSnapshotForInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeployablePatchSnapshotForInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: GetDeployablePatchSnapshotForInstanceRequest,
+) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["SnapshotId"] = value["snapshot_id"]
@@ -31,7 +33,7 @@ def serialize_aws_json_1_1(value: GetDeployablePatchSnapshotForInstanceRequest) 
         import capo_ssm.types.baseline_override
 
         out["BaselineOverride"] = (
-            capo_ssm.types.baseline_override.serialize_aws_json_1_1(
+            capo_ssm.types.baseline_override._serialize_aws_json_1_1(
                 value["baseline_override"]
             )
         )
@@ -40,14 +42,14 @@ def serialize_aws_json_1_1(value: GetDeployablePatchSnapshotForInstanceRequest) 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetDeployablePatchSnapshotForInstanceRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "baseline_override" in value:
         import capo_ssm.types.baseline_override
 
-        out["baseline_override"] = capo_ssm.types.baseline_override.redact_sensitive(
+        out["baseline_override"] = capo_ssm.types.baseline_override._redact_sensitive(
             value["baseline_override"]
         )
     return out

@@ -19,7 +19,7 @@ class LivenessOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LivenessOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: LivenessOutputConfig) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     if "s3_key_prefix" in value:

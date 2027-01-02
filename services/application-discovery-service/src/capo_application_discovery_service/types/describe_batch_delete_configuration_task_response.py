@@ -16,7 +16,7 @@ class DescribeBatchDeleteConfigurationTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeBatchDeleteConfigurationTaskResponse:
     out: DescribeBatchDeleteConfigurationTaskResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_application_discovery_service.types.batch_delete_configuration_task
 
         out["task"] = (
-            capo_application_discovery_service.types.batch_delete_configuration_task.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.batch_delete_configuration_task._deserialize_aws_json_1_1(
                 data["task"]
             )
         )

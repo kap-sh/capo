@@ -22,7 +22,7 @@ class TableBorderOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBorderOptions) -> dict:
+def _serialize_json(value: TableBorderOptions) -> dict:
     out: dict = {}
     if "color" in value:
         out["Color"] = value["color"]
@@ -31,13 +31,13 @@ def serialize_json(value: TableBorderOptions) -> dict:
     if "style" in value:
         import capo_quicksight.types.table_border_style
 
-        out["Style"] = capo_quicksight.types.table_border_style.serialize_json(
+        out["Style"] = capo_quicksight.types.table_border_style._serialize_json(
             value["style"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableBorderOptions:
+def _deserialize_json(data: dict) -> TableBorderOptions:
     out: TableBorderOptions = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TableBorderOptions:
     if data.get("Style") is not None:
         import capo_quicksight.types.table_border_style
 
-        out["style"] = capo_quicksight.types.table_border_style.deserialize_json(
+        out["style"] = capo_quicksight.types.table_border_style._deserialize_json(
             data["Style"]
         )
     return out

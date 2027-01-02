@@ -51,7 +51,7 @@ class Task(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Task:
+def _deserialize_cbor(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> Task:
     if data.get("status") is not None:
         import capo_assurance.types.task_status
 
-        out["status"] = capo_assurance.types.task_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.task_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -98,31 +98,31 @@ def deserialize_cbor(data: dict) -> Task:
     if data.get("dueAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["due_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["due_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["dueAt"]
         )
     if data.get("priority") is not None:
         import capo_assurance.types.task_priority
 
-        out["priority"] = capo_assurance.types.task_priority.deserialize_cbor(
+        out["priority"] = capo_assurance.types.task_priority._deserialize_cbor(
             data["priority"]
         )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: Task) -> dict[str, Any]:
+def _redact_sensitive(value: Task) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

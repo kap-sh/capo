@@ -25,14 +25,14 @@ class VerifyCardValidationDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyCardValidationDataInput) -> dict:
+def _serialize_json(value: VerifyCardValidationDataInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["PrimaryAccountNumber"] = value["primary_account_number"]
     import capo_payment_cryptography_data.types.card_verification_attributes
 
     out["VerificationAttributes"] = (
-        capo_payment_cryptography_data.types.card_verification_attributes.serialize_json(
+        capo_payment_cryptography_data.types.card_verification_attributes._serialize_json(
             value["verification_attributes"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: VerifyCardValidationDataInput) -> dict:
     return out
 
 
-def redact_sensitive(value: VerifyCardValidationDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyCardValidationDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"
@@ -48,7 +48,7 @@ def redact_sensitive(value: VerifyCardValidationDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.card_verification_attributes
 
         out["verification_attributes"] = (
-            capo_payment_cryptography_data.types.card_verification_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.card_verification_attributes._redact_sensitive(
                 value["verification_attributes"]
             )
         )

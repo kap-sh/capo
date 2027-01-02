@@ -17,12 +17,12 @@ class ListGatewaysOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListGatewaysOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListGatewaysOutput:
     out: ListGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateways") is not None:
         import capo_backup_gateway.types.gateways
 
-        out["gateways"] = capo_backup_gateway.types.gateways.deserialize_aws_json_1_0(
+        out["gateways"] = capo_backup_gateway.types.gateways._deserialize_aws_json_1_0(
             data["Gateways"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListGatewaysOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListGatewaysOutput:
+def _deserialize_cbor(data: dict) -> ListGatewaysOutput:
     out: ListGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateways") is not None:
         import capo_backup_gateway.types.gateways
 
-        out["gateways"] = capo_backup_gateway.types.gateways.deserialize_cbor(
+        out["gateways"] = capo_backup_gateway.types.gateways._deserialize_cbor(
             data["Gateways"]
         )
     if data.get("NextToken") is not None:

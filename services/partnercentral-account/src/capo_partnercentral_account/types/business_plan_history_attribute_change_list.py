@@ -11,7 +11,7 @@ BusinessPlanHistoryAttributeChangeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryAttributeChangeList:
+def _deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryAttributeChangeList:
     import capo_partnercentral_account.types.business_plan_history_attribute_change
 
     out: BusinessPlanHistoryAttributeChangeList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryAttributeChangeLi
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.business_plan_history_attribute_change.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_attribute_change._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BusinessPlanHistoryAttributeChangeList) -> list[Any]:
+def _redact_sensitive(value: BusinessPlanHistoryAttributeChangeList) -> list[Any]:
     import capo_partnercentral_account.types.business_plan_history_attribute_change
 
     return [
-        capo_partnercentral_account.types.business_plan_history_attribute_change.redact_sensitive(
+        capo_partnercentral_account.types.business_plan_history_attribute_change._redact_sensitive(
             item
         )
         for item in value

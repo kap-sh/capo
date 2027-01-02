@@ -17,13 +17,13 @@ class ListPaymentSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPaymentSessionsResponse:
+def _deserialize_json(data: dict) -> ListPaymentSessionsResponse:
     out: ListPaymentSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentSessions") is not None:
         import capo_bedrock_agentcore.types.payment_session_summary_list
 
         out["payment_sessions"] = (
-            capo_bedrock_agentcore.types.payment_session_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.payment_session_summary_list._deserialize_json(
                 data["paymentSessions"]
             )
         )

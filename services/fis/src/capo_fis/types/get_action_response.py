@@ -14,10 +14,10 @@ class GetActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetActionResponse:
+def _deserialize_json(data: dict) -> GetActionResponse:
     out: GetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_fis.types.action
 
-        out["action"] = capo_fis.types.action.deserialize_json(data["action"])
+        out["action"] = capo_fis.types.action._deserialize_json(data["action"])
     return out

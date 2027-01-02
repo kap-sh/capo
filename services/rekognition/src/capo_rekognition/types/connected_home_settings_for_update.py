@@ -19,13 +19,13 @@ class ConnectedHomeSettingsForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedHomeSettingsForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ConnectedHomeSettingsForUpdate) -> dict:
     out: dict = {}
     if "labels" in value:
         import capo_rekognition.types.connected_home_labels
 
         out["Labels"] = (
-            capo_rekognition.types.connected_home_labels.serialize_aws_json_1_1(
+            capo_rekognition.types.connected_home_labels._serialize_aws_json_1_1(
                 value["labels"]
             )
         )

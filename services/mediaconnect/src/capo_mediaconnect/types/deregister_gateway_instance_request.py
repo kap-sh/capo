@@ -18,6 +18,6 @@ class DeregisterGatewayInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterGatewayInstanceRequest) -> dict:
+def _serialize_json(value: DeregisterGatewayInstanceRequest) -> dict:
     out: dict = {}
     return out

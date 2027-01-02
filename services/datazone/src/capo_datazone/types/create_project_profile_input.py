@@ -44,7 +44,7 @@ class CreateProjectProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectProfileInput) -> dict:
+def _serialize_json(value: CreateProjectProfileInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -52,12 +52,12 @@ def serialize_json(value: CreateProjectProfileInput) -> dict:
     if "status" in value:
         import capo_datazone.types.status
 
-        out["status"] = capo_datazone.types.status.serialize_json(value["status"])
+        out["status"] = capo_datazone.types.status._serialize_json(value["status"])
     if "project_resource_tags" in value:
         import capo_datazone.types.project_resource_tag_parameters
 
         out["projectResourceTags"] = (
-            capo_datazone.types.project_resource_tag_parameters.serialize_json(
+            capo_datazone.types.project_resource_tag_parameters._serialize_json(
                 value["project_resource_tags"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: CreateProjectProfileInput) -> dict:
         import capo_datazone.types.environment_configurations_list
 
         out["environmentConfigurations"] = (
-            capo_datazone.types.environment_configurations_list.serialize_json(
+            capo_datazone.types.environment_configurations_list._serialize_json(
                 value["environment_configurations"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: CreateProjectProfileInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateProjectProfileInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProjectProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -94,7 +94,7 @@ def redact_sensitive(value: CreateProjectProfileInput) -> dict[str, Any]:
         import capo_datazone.types.environment_configurations_list
 
         out["environment_configurations"] = (
-            capo_datazone.types.environment_configurations_list.redact_sensitive(
+            capo_datazone.types.environment_configurations_list._redact_sensitive(
                 value["environment_configurations"]
             )
         )

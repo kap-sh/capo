@@ -20,7 +20,7 @@ class S3MachineLearningModelResourceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3MachineLearningModelResourceData) -> dict:
+def _serialize_json(value: S3MachineLearningModelResourceData) -> dict:
     out: dict = {}
     if "destination_path" in value:
         out["DestinationPath"] = value["destination_path"]
@@ -28,7 +28,7 @@ def serialize_json(value: S3MachineLearningModelResourceData) -> dict:
         import capo_greengrass.types.resource_download_owner_setting
 
         out["OwnerSetting"] = (
-            capo_greengrass.types.resource_download_owner_setting.serialize_json(
+            capo_greengrass.types.resource_download_owner_setting._serialize_json(
                 value["owner_setting"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: S3MachineLearningModelResourceData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3MachineLearningModelResourceData:
+def _deserialize_json(data: dict) -> S3MachineLearningModelResourceData:
     out: S3MachineLearningModelResourceData = {}  # type: ignore[typeddict-item]
     if data.get("DestinationPath") is not None:
         out["destination_path"] = data["DestinationPath"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> S3MachineLearningModelResourceData:
         import capo_greengrass.types.resource_download_owner_setting
 
         out["owner_setting"] = (
-            capo_greengrass.types.resource_download_owner_setting.deserialize_json(
+            capo_greengrass.types.resource_download_owner_setting._deserialize_json(
                 data["OwnerSetting"]
             )
         )

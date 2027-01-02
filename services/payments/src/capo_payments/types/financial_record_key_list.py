@@ -11,12 +11,12 @@ FinancialRecordKeyList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FinancialRecordKeyList) -> list:
+def _serialize_aws_json_1_0(value: FinancialRecordKeyList) -> list:
     import capo_payments.types.financial_record_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_payments.types.financial_record_key.serialize_aws_json_1_0(item)
+            capo_payments.types.financial_record_key._serialize_aws_json_1_0(item)
         )
     return out

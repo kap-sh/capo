@@ -19,13 +19,13 @@ class CreateSecurityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSecurityConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSecurityConfigurationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.encryption_configuration
 
     out["EncryptionConfiguration"] = (
-        capo_glue.types.encryption_configuration.serialize_aws_json_1_1(
+        capo_glue.types.encryption_configuration._serialize_aws_json_1_1(
             value["encryption_configuration"]
         )
     )

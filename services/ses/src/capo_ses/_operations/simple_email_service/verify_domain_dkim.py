@@ -41,7 +41,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("VerifyDomainDkimResult")
     out: capo_ses.types.verify_domain_dkim_response.VerifyDomainDkimResponse = (
-        capo_ses.types.verify_domain_dkim_response.deserialize_query(
+        capo_ses.types.verify_domain_dkim_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("VerifyDomainDkimResult")
     out: capo_ses.types.verify_domain_dkim_response.VerifyDomainDkimResponse = (
-        capo_ses.types.verify_domain_dkim_response.deserialize_query(
+        capo_ses.types.verify_domain_dkim_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "VerifyDomainDkim"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.verify_domain_dkim_request.serialize_query(input_, pairs, "")
+    capo_ses.types.verify_domain_dkim_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

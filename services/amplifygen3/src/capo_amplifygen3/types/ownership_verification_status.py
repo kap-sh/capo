@@ -10,5 +10,5 @@ OwnershipVerificationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OwnershipVerificationStatus:
+def _deserialize_json(data: str) -> OwnershipVerificationStatus:
     return cast(OwnershipVerificationStatus, data)

@@ -35,19 +35,19 @@ class SearchProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchProfilesRequest) -> dict:
+def _serialize_json(value: SearchProfilesRequest) -> dict:
     out: dict = {}
     out["KeyName"] = value["key_name"]
     import capo_customer_profiles.types.request_value_list
 
-    out["Values"] = capo_customer_profiles.types.request_value_list.serialize_json(
+    out["Values"] = capo_customer_profiles.types.request_value_list._serialize_json(
         value["values"]
     )
     if "additional_search_keys" in value:
         import capo_customer_profiles.types.additional_search_keys_list
 
         out["AdditionalSearchKeys"] = (
-            capo_customer_profiles.types.additional_search_keys_list.serialize_json(
+            capo_customer_profiles.types.additional_search_keys_list._serialize_json(
                 value["additional_search_keys"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: SearchProfilesRequest) -> dict:
         import capo_customer_profiles.types.logical_operator
 
         out["LogicalOperator"] = (
-            capo_customer_profiles.types.logical_operator.serialize_json(
+            capo_customer_profiles.types.logical_operator._serialize_json(
                 value["logical_operator"]
             )
         )

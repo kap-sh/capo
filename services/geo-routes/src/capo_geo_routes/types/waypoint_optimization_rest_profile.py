@@ -14,13 +14,13 @@ class WaypointOptimizationRestProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationRestProfile) -> dict:
+def _serialize_json(value: WaypointOptimizationRestProfile) -> dict:
     out: dict = {}
     out["Profile"] = value["profile"]
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationRestProfile) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationRestProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile" in value:
         out["profile"] = "*** Sensitive Data Redacted ***"

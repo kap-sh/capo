@@ -32,7 +32,7 @@ class CreateProfilingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfilingGroupRequest) -> dict:
+def _serialize_json(value: CreateProfilingGroupRequest) -> dict:
     out: dict = {}
     out["profilingGroupName"] = value["profiling_group_name"]
     if "compute_platform" in value:
@@ -41,12 +41,14 @@ def serialize_json(value: CreateProfilingGroupRequest) -> dict:
         import capo_codeguruprofiler.types.agent_orchestration_config
 
         out["agentOrchestrationConfig"] = (
-            capo_codeguruprofiler.types.agent_orchestration_config.serialize_json(
+            capo_codeguruprofiler.types.agent_orchestration_config._serialize_json(
                 value["agent_orchestration_config"]
             )
         )
     if "tags" in value:
         import capo_codeguruprofiler.types.tags_map
 
-        out["tags"] = capo_codeguruprofiler.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_codeguruprofiler.types.tags_map._serialize_json(
+            value["tags"]
+        )
     return out

@@ -15,13 +15,13 @@ class GetCampaignActivitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCampaignActivitiesResponse:
+def _deserialize_json(data: dict) -> GetCampaignActivitiesResponse:
     out: GetCampaignActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActivitiesResponse") is not None:
         import capo_pinpoint.types.activities_response
 
         out["activities_response"] = (
-            capo_pinpoint.types.activities_response.deserialize_json(
+            capo_pinpoint.types.activities_response._deserialize_json(
                 data["ActivitiesResponse"]
             )
         )

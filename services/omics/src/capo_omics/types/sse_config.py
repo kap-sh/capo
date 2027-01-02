@@ -16,7 +16,7 @@ class SseConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConfig) -> dict:
+def _serialize_json(value: SseConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "key_arn" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: SseConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SseConfig:
+def _deserialize_json(data: dict) -> SseConfig:
     out: SseConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

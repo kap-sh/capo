@@ -16,26 +16,26 @@ class GeospatialHeatmapColorScale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialHeatmapColorScale) -> dict:
+def _serialize_json(value: GeospatialHeatmapColorScale) -> dict:
     out: dict = {}
     if "colors" in value:
         import capo_quicksight.types.geospatial_heatmap_data_color_list
 
         out["Colors"] = (
-            capo_quicksight.types.geospatial_heatmap_data_color_list.serialize_json(
+            capo_quicksight.types.geospatial_heatmap_data_color_list._serialize_json(
                 value["colors"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialHeatmapColorScale:
+def _deserialize_json(data: dict) -> GeospatialHeatmapColorScale:
     out: GeospatialHeatmapColorScale = {}  # type: ignore[typeddict-item]
     if data.get("Colors") is not None:
         import capo_quicksight.types.geospatial_heatmap_data_color_list
 
         out["colors"] = (
-            capo_quicksight.types.geospatial_heatmap_data_color_list.deserialize_json(
+            capo_quicksight.types.geospatial_heatmap_data_color_list._deserialize_json(
                 data["Colors"]
             )
         )

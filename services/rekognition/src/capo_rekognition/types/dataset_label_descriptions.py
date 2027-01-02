@@ -11,7 +11,7 @@ DatasetLabelDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatasetLabelDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> DatasetLabelDescriptions:
     import capo_rekognition.types.dataset_label_description
 
     out: DatasetLabelDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DatasetLabelDescriptions:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.dataset_label_description.deserialize_aws_json_1_1(
+            capo_rekognition.types.dataset_label_description._deserialize_aws_json_1_1(
                 item
             )
         )

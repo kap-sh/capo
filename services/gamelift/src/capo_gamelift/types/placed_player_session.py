@@ -19,7 +19,7 @@ class PlacedPlayerSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PlacedPlayerSession:
+def _deserialize_aws_json_1_1(data: dict) -> PlacedPlayerSession:
     out: PlacedPlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlacedPlayerSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PlacedPlayerSession:
+def _deserialize_cbor(data: dict) -> PlacedPlayerSession:
     out: PlacedPlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> PlacedPlayerSession:
     return out
 
 
-def redact_sensitive(value: PlacedPlayerSession) -> dict[str, Any]:
+def _redact_sensitive(value: PlacedPlayerSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"

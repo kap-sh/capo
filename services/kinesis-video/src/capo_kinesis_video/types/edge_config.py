@@ -29,30 +29,34 @@ class EdgeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeConfig) -> dict:
+def _serialize_json(value: EdgeConfig) -> dict:
     out: dict = {}
     out["HubDeviceArn"] = value["hub_device_arn"]
     import capo_kinesis_video.types.recorder_config
 
-    out["RecorderConfig"] = capo_kinesis_video.types.recorder_config.serialize_json(
+    out["RecorderConfig"] = capo_kinesis_video.types.recorder_config._serialize_json(
         value["recorder_config"]
     )
     if "uploader_config" in value:
         import capo_kinesis_video.types.uploader_config
 
-        out["UploaderConfig"] = capo_kinesis_video.types.uploader_config.serialize_json(
-            value["uploader_config"]
+        out["UploaderConfig"] = (
+            capo_kinesis_video.types.uploader_config._serialize_json(
+                value["uploader_config"]
+            )
         )
     if "deletion_config" in value:
         import capo_kinesis_video.types.deletion_config
 
-        out["DeletionConfig"] = capo_kinesis_video.types.deletion_config.serialize_json(
-            value["deletion_config"]
+        out["DeletionConfig"] = (
+            capo_kinesis_video.types.deletion_config._serialize_json(
+                value["deletion_config"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EdgeConfig:
+def _deserialize_json(data: dict) -> EdgeConfig:
     out: EdgeConfig = {}  # type: ignore[typeddict-item]
     if data.get("HubDeviceArn") is not None:
         out["hub_device_arn"] = data["HubDeviceArn"]
@@ -62,7 +66,7 @@ def deserialize_json(data: dict) -> EdgeConfig:
         import capo_kinesis_video.types.recorder_config
 
         out["recorder_config"] = (
-            capo_kinesis_video.types.recorder_config.deserialize_json(
+            capo_kinesis_video.types.recorder_config._deserialize_json(
                 data["RecorderConfig"]
             )
         )
@@ -72,7 +76,7 @@ def deserialize_json(data: dict) -> EdgeConfig:
         import capo_kinesis_video.types.uploader_config
 
         out["uploader_config"] = (
-            capo_kinesis_video.types.uploader_config.deserialize_json(
+            capo_kinesis_video.types.uploader_config._deserialize_json(
                 data["UploaderConfig"]
             )
         )
@@ -80,20 +84,20 @@ def deserialize_json(data: dict) -> EdgeConfig:
         import capo_kinesis_video.types.deletion_config
 
         out["deletion_config"] = (
-            capo_kinesis_video.types.deletion_config.deserialize_json(
+            capo_kinesis_video.types.deletion_config._deserialize_json(
                 data["DeletionConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EdgeConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EdgeConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recorder_config" in value:
         import capo_kinesis_video.types.recorder_config
 
         out["recorder_config"] = (
-            capo_kinesis_video.types.recorder_config.redact_sensitive(
+            capo_kinesis_video.types.recorder_config._redact_sensitive(
                 value["recorder_config"]
             )
         )

@@ -14,13 +14,13 @@ class LambdaAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaAction) -> dict:
+def _serialize_json(value: LambdaAction) -> dict:
     out: dict = {}
     out["functionArn"] = value["function_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaAction:
+def _deserialize_json(data: dict) -> LambdaAction:
     out: LambdaAction = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]

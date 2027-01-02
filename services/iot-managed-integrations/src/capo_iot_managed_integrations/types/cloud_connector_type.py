@@ -9,9 +9,9 @@ CloudConnectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudConnectorType) -> str:
+def _serialize_json(value: CloudConnectorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CloudConnectorType:
+def _deserialize_json(data: str) -> CloudConnectorType:
     return cast(CloudConnectorType, data)

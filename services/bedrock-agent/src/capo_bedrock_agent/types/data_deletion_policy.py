@@ -9,9 +9,9 @@ DataDeletionPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataDeletionPolicy) -> str:
+def _serialize_json(value: DataDeletionPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataDeletionPolicy:
+def _deserialize_json(data: str) -> DataDeletionPolicy:
     return cast(DataDeletionPolicy, data)

@@ -9,5 +9,5 @@ DimensionNames: TypeAlias = list["capo_iot.types.dimension_name.DimensionName"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DimensionNames:
+def _deserialize_json(data: list) -> DimensionNames:
     return [item for item in data if item is not None]

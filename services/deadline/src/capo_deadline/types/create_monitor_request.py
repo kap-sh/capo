@@ -34,7 +34,7 @@ class CreateMonitorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorRequest) -> dict:
+def _serialize_json(value: CreateMonitorRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]
@@ -45,5 +45,5 @@ def serialize_json(value: CreateMonitorRequest) -> dict:
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out

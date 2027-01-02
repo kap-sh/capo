@@ -19,7 +19,7 @@ class DeleteSourceRepositoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSourceRepositoryResponse:
+def _deserialize_json(data: dict) -> DeleteSourceRepositoryResponse:
     out: DeleteSourceRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:
         out["space_name"] = data["spaceName"]

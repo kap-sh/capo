@@ -18,14 +18,14 @@ class AssociateTransitGatewayPolicyTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateTransitGatewayPolicyTableResult:
+def _deserialize_ec2_query(el: Element) -> AssociateTransitGatewayPolicyTableResult:
     out: AssociateTransitGatewayPolicyTableResult = {}  # type: ignore[typeddict-item]
     child_association = el.find("association")
     if child_association is not None:
         import capo_ec2.types.transit_gateway_policy_table_association
 
         out["association"] = (
-            capo_ec2.types.transit_gateway_policy_table_association.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_table_association._deserialize_ec2_query(
                 child_association
             )
         )

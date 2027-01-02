@@ -26,7 +26,7 @@ class FreeTrialInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FreeTrialInfo:
+def _deserialize_json(data: dict) -> FreeTrialInfo:
     out: FreeTrialInfo = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> FreeTrialInfo:
     if data.get("start") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["start"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["start"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["start"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FreeTrialInfo:
     if data.get("end") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["end"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["end"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["end"]
         )
     else:

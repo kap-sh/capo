@@ -19,6 +19,6 @@ class DeleteBrandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBrandRequest) -> dict:
+def _serialize_json(value: DeleteBrandRequest) -> dict:
     out: dict = {}
     return out

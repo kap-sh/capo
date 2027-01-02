@@ -21,7 +21,7 @@ class DescribeRouterConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRouterConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRouterConfigurationRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "router_type_identifier" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DescribeRouterConfigurationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRouterConfigurationRequest) -> dict:
+def _serialize_cbor(value: DescribeRouterConfigurationRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "router_type_identifier" in value:

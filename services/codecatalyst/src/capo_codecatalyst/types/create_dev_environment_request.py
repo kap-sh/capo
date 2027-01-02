@@ -44,13 +44,15 @@ class CreateDevEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDevEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateDevEnvironmentRequest) -> dict:
     out: dict = {}
     if "repositories" in value:
         import capo_codecatalyst.types.repositories_input
 
-        out["repositories"] = capo_codecatalyst.types.repositories_input.serialize_json(
-            value["repositories"]
+        out["repositories"] = (
+            capo_codecatalyst.types.repositories_input._serialize_json(
+                value["repositories"]
+            )
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -59,7 +61,7 @@ def serialize_json(value: CreateDevEnvironmentRequest) -> dict:
     if "ides" in value:
         import capo_codecatalyst.types.ide_configuration_list
 
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.serialize_json(
+        out["ides"] = capo_codecatalyst.types.ide_configuration_list._serialize_json(
             value["ides"]
         )
     out["instanceType"] = value["instance_type"]
@@ -68,7 +70,7 @@ def serialize_json(value: CreateDevEnvironmentRequest) -> dict:
     import capo_codecatalyst.types.persistent_storage_configuration
 
     out["persistentStorage"] = (
-        capo_codecatalyst.types.persistent_storage_configuration.serialize_json(
+        capo_codecatalyst.types.persistent_storage_configuration._serialize_json(
             value["persistent_storage"]
         )
     )

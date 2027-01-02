@@ -25,12 +25,14 @@ class CreateSdiSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSdiSourceRequest) -> dict:
+def _serialize_json(value: CreateSdiSourceRequest) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_medialive.types.sdi_source_mode
 
-        out["mode"] = capo_medialive.types.sdi_source_mode.serialize_json(value["mode"])
+        out["mode"] = capo_medialive.types.sdi_source_mode._serialize_json(
+            value["mode"]
+        )
     if "name" in value:
         out["name"] = value["name"]
     if "request_id" in value:
@@ -38,9 +40,11 @@ def serialize_json(value: CreateSdiSourceRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     if "type" in value:
         import capo_medialive.types.sdi_source_type
 
-        out["type"] = capo_medialive.types.sdi_source_type.serialize_json(value["type"])
+        out["type"] = capo_medialive.types.sdi_source_type._serialize_json(
+            value["type"]
+        )
     return out

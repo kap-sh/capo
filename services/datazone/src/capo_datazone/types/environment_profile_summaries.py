@@ -11,7 +11,7 @@ EnvironmentProfileSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentProfileSummaries:
+def _deserialize_json(data: list) -> EnvironmentProfileSummaries:
     import capo_datazone.types.environment_profile_summary
 
     out: EnvironmentProfileSummaries = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> EnvironmentProfileSummaries:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.environment_profile_summary.deserialize_json(item)
+            capo_datazone.types.environment_profile_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentProfileSummaries) -> list[Any]:
+def _redact_sensitive(value: EnvironmentProfileSummaries) -> list[Any]:
     import capo_datazone.types.environment_profile_summary
 
     return [
-        capo_datazone.types.environment_profile_summary.redact_sensitive(item)
+        capo_datazone.types.environment_profile_summary._redact_sensitive(item)
         for item in value
     ]

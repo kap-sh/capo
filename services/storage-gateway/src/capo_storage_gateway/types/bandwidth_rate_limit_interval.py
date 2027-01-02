@@ -34,7 +34,7 @@ class BandwidthRateLimitInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BandwidthRateLimitInterval) -> dict:
+def _serialize_aws_json_1_1(value: BandwidthRateLimitInterval) -> dict:
     out: dict = {}
     out["StartHourOfDay"] = value["start_hour_of_day"]
     out["StartMinuteOfHour"] = value["start_minute_of_hour"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: BandwidthRateLimitInterval) -> dict:
     out["EndMinuteOfHour"] = value["end_minute_of_hour"]
     import capo_storage_gateway.types.days_of_week
 
-    out["DaysOfWeek"] = capo_storage_gateway.types.days_of_week.serialize_aws_json_1_1(
+    out["DaysOfWeek"] = capo_storage_gateway.types.days_of_week._serialize_aws_json_1_1(
         value["days_of_week"]
     )
     if "average_upload_rate_limit_in_bits_per_sec" in value:
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: BandwidthRateLimitInterval) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BandwidthRateLimitInterval:
+def _deserialize_aws_json_1_1(data: dict) -> BandwidthRateLimitInterval:
     out: BandwidthRateLimitInterval = {}  # type: ignore[typeddict-item]
     if data.get("StartHourOfDay") is not None:
         out["start_hour_of_day"] = data["StartHourOfDay"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> BandwidthRateLimitInterval:
         import capo_storage_gateway.types.days_of_week
 
         out["days_of_week"] = (
-            capo_storage_gateway.types.days_of_week.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.days_of_week._deserialize_aws_json_1_1(
                 data["DaysOfWeek"]
             )
         )

@@ -11,7 +11,7 @@ DbClusterSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DbClusterSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> DbClusterSummaryList:
     import capo_timestream_influxdb.types.db_cluster_summary
 
     out: DbClusterSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DbClusterSummaryList:
         if item is None:
             continue
         out.append(
-            capo_timestream_influxdb.types.db_cluster_summary.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_cluster_summary._deserialize_aws_json_1_0(
                 item
             )
         )

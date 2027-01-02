@@ -12,9 +12,9 @@ IdentityCenterAttributeName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityCenterAttributeName) -> str:
+def _serialize_aws_json_1_1(value: IdentityCenterAttributeName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IdentityCenterAttributeName:
+def _deserialize_aws_json_1_1(data: str) -> IdentityCenterAttributeName:
     return cast(IdentityCenterAttributeName, data)

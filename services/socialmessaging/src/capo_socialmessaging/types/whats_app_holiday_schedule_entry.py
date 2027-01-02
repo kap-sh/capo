@@ -21,23 +21,23 @@ class WhatsAppHolidayScheduleEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppHolidayScheduleEntry) -> dict:
+def _serialize_json(value: WhatsAppHolidayScheduleEntry) -> dict:
     out: dict = {}
     out["date"] = value["date"]
     import capo_socialmessaging.types.whats_app_time_of_day
 
-    out["startTime"] = capo_socialmessaging.types.whats_app_time_of_day.serialize_json(
+    out["startTime"] = capo_socialmessaging.types.whats_app_time_of_day._serialize_json(
         value["start_time"]
     )
     import capo_socialmessaging.types.whats_app_time_of_day
 
-    out["endTime"] = capo_socialmessaging.types.whats_app_time_of_day.serialize_json(
+    out["endTime"] = capo_socialmessaging.types.whats_app_time_of_day._serialize_json(
         value["end_time"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppHolidayScheduleEntry:
+def _deserialize_json(data: dict) -> WhatsAppHolidayScheduleEntry:
     out: WhatsAppHolidayScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:
         out["date"] = data["date"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> WhatsAppHolidayScheduleEntry:
         import capo_socialmessaging.types.whats_app_time_of_day
 
         out["start_time"] = (
-            capo_socialmessaging.types.whats_app_time_of_day.deserialize_json(
+            capo_socialmessaging.types.whats_app_time_of_day._deserialize_json(
                 data["startTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WhatsAppHolidayScheduleEntry:
         import capo_socialmessaging.types.whats_app_time_of_day
 
         out["end_time"] = (
-            capo_socialmessaging.types.whats_app_time_of_day.deserialize_json(
+            capo_socialmessaging.types.whats_app_time_of_day._deserialize_json(
                 data["endTime"]
             )
         )

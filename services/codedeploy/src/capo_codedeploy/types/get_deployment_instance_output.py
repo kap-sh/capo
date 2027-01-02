@@ -16,13 +16,13 @@ class GetDeploymentInstanceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeploymentInstanceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeploymentInstanceOutput:
     out: GetDeploymentInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceSummary") is not None:
         import capo_codedeploy.types.instance_summary
 
         out["instance_summary"] = (
-            capo_codedeploy.types.instance_summary.deserialize_aws_json_1_1(
+            capo_codedeploy.types.instance_summary._deserialize_aws_json_1_1(
                 data["instanceSummary"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeploymentInstanceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDeploymentInstanceOutput:
+def _deserialize_cbor(data: dict) -> GetDeploymentInstanceOutput:
     out: GetDeploymentInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceSummary") is not None:
         import capo_codedeploy.types.instance_summary
 
         out["instance_summary"] = (
-            capo_codedeploy.types.instance_summary.deserialize_cbor(
+            capo_codedeploy.types.instance_summary._deserialize_cbor(
                 data["instanceSummary"]
             )
         )

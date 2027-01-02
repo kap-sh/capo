@@ -17,26 +17,26 @@ class ReplicationSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicationSpecification) -> dict:
+def _serialize_aws_json_1_0(value: ReplicationSpecification) -> dict:
     out: dict = {}
     out["replicationStrategy"] = value["replication_strategy"]
     if "region_list" in value:
         import capo_keyspaces.types.region_list
 
-        out["regionList"] = capo_keyspaces.types.region_list.serialize_aws_json_1_0(
+        out["regionList"] = capo_keyspaces.types.region_list._serialize_aws_json_1_0(
             value["region_list"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicationSpecification) -> dict:
+def _serialize_cbor(value: ReplicationSpecification) -> dict:
     out: dict = {}
     out["replicationStrategy"] = value["replication_strategy"]
     if "region_list" in value:
         import capo_keyspaces.types.region_list
 
-        out["regionList"] = capo_keyspaces.types.region_list.serialize_cbor(
+        out["regionList"] = capo_keyspaces.types.region_list._serialize_cbor(
             value["region_list"]
         )
     return out

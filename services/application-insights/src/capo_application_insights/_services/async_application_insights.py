@@ -223,7 +223,7 @@ class AsyncApplicationInsightsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -313,7 +313,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddWorkload")
         )
         input_: capo_application_insights.types.add_workload_request.AddWorkloadRequest = {
@@ -414,7 +414,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_application_insights.types.create_application_request.CreateApplicationRequest = {}
@@ -497,7 +497,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponent")
         )
         input_: capo_application_insights.types.create_component_request.CreateComponentRequest = {
@@ -568,7 +568,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLogPattern")
         )
         input_: capo_application_insights.types.create_log_pattern_request.CreateLogPatternRequest = {
@@ -633,7 +633,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_application_insights.types.delete_application_request.DeleteApplicationRequest = {
@@ -695,7 +695,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_application_insights.types.delete_component_request.DeleteComponentRequest = {
@@ -761,7 +761,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLogPattern")
         )
         input_: capo_application_insights.types.delete_log_pattern_request.DeleteLogPatternRequest = {
@@ -827,7 +827,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplication")
         )
         input_: capo_application_insights.types.describe_application_request.DescribeApplicationRequest = {
@@ -895,7 +895,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComponent")
         )
         input_: capo_application_insights.types.describe_component_request.DescribeComponentRequest = {
@@ -964,7 +964,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComponentConfiguration")
         )
         input_: capo_application_insights.types.describe_component_configuration_request.DescribeComponentConfigurationRequest = {
@@ -1039,7 +1039,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeComponentConfigurationRecommendation"),
         )
@@ -1114,7 +1114,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLogPattern")
         )
         input_: capo_application_insights.types.describe_log_pattern_request.DescribeLogPatternRequest = {
@@ -1182,7 +1182,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeObservation")
         )
         input_: capo_application_insights.types.describe_observation_request.DescribeObservationRequest = {
@@ -1248,7 +1248,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProblem")
         )
         input_: capo_application_insights.types.describe_problem_request.DescribeProblemRequest = {
@@ -1314,7 +1314,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProblemObservations")
         )
         input_: capo_application_insights.types.describe_problem_observations_request.DescribeProblemObservationsRequest = {
@@ -1384,7 +1384,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkload")
         )
         input_: capo_application_insights.types.describe_workload_request.DescribeWorkloadRequest = {
@@ -1457,7 +1457,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_application_insights.types.list_applications_request.ListApplicationsRequest = {}
@@ -1561,7 +1561,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_application_insights.types.list_components_request.ListComponentsRequest = {
@@ -1681,7 +1681,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationHistory")
         )
         input_: capo_application_insights.types.list_configuration_history_request.ListConfigurationHistoryRequest = {}
@@ -1811,7 +1811,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogPatterns")
         )
         input_: capo_application_insights.types.list_log_patterns_request.ListLogPatternsRequest = {
@@ -1925,7 +1925,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogPatternSets")
         )
         input_: capo_application_insights.types.list_log_pattern_sets_request.ListLogPatternSetsRequest = {
@@ -2049,7 +2049,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProblems")
         )
         input_: capo_application_insights.types.list_problems_request.ListProblemsRequest = {}
@@ -2168,7 +2168,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_application_insights.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2244,7 +2244,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloads")
         )
         input_: capo_application_insights.types.list_workloads_request.ListWorkloadsRequest = {
@@ -2347,7 +2347,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveWorkload")
         )
         input_: capo_application_insights.types.remove_workload_request.RemoveWorkloadRequest = {
@@ -2411,7 +2411,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_application_insights.types.tag_resource_request.TagResourceRequest = {
@@ -2475,7 +2475,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_application_insights.types.untag_resource_request.UntagResourceRequest = {
@@ -2564,7 +2564,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_application_insights.types.update_application_request.UpdateApplicationRequest = {
@@ -2649,7 +2649,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComponent")
         )
         input_: capo_application_insights.types.update_component_request.UpdateComponentRequest = {
@@ -2729,7 +2729,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComponentConfiguration")
         )
         input_: capo_application_insights.types.update_component_configuration_request.UpdateComponentConfigurationRequest = {
@@ -2811,7 +2811,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLogPattern")
         )
         input_: capo_application_insights.types.update_log_pattern_request.UpdateLogPatternRequest = {
@@ -2887,7 +2887,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProblem")
         )
         input_: capo_application_insights.types.update_problem_request.UpdateProblemRequest = {
@@ -2959,7 +2959,7 @@ class AsyncApplicationInsightsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkload")
         )
         input_: capo_application_insights.types.update_workload_request.UpdateWorkloadRequest = {

@@ -15,13 +15,13 @@ class LabelDetectionSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelDetectionSettings) -> dict:
+def _serialize_aws_json_1_1(value: LabelDetectionSettings) -> dict:
     out: dict = {}
     if "general_labels" in value:
         import capo_rekognition.types.general_labels_settings
 
         out["GeneralLabels"] = (
-            capo_rekognition.types.general_labels_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_settings._serialize_aws_json_1_1(
                 value["general_labels"]
             )
         )

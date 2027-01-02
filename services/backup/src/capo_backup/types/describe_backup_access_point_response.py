@@ -45,7 +45,7 @@ class DescribeBackupAccessPointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
+def _deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
     out: DescribeBackupAccessPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointArn") is not None:
         out["access_point_arn"] = data["AccessPointArn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
         import capo_backup.types.access_point_metadata_map
 
         out["access_point_metadata"] = (
-            capo_backup.types.access_point_metadata_map.deserialize_json(
+            capo_backup.types.access_point_metadata_map._deserialize_json(
                 data["AccessPointMetadata"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
     if data.get("CreationTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
     if data.get("Status") is not None:
         import capo_backup.types.access_point_status
 
-        out["status"] = capo_backup.types.access_point_status.deserialize_json(
+        out["status"] = capo_backup.types.access_point_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> DescribeBackupAccessPointResponse:
     return out
 
 
-def redact_sensitive(value: DescribeBackupAccessPointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBackupAccessPointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_point_metadata" in value:
         out["access_point_metadata"] = "*** Sensitive Data Redacted ***"

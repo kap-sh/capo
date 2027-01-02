@@ -17,7 +17,7 @@ class StopDataRetentionBotDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDataRetentionBotDeviceRequest) -> dict:
+def _serialize_json(value: StopDataRetentionBotDeviceRequest) -> dict:
     out: dict = {}
     out["dataRetentionType"] = value["data_retention_type"]
     return out

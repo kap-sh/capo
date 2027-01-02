@@ -11,7 +11,7 @@ ValidationSourceReferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationSourceReferences:
+def _deserialize_json(data: list) -> ValidationSourceReferences:
     import capo_continuum.types.validation_source_reference
 
     out: ValidationSourceReferences = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ValidationSourceReferences:
         if item is None:
             continue
         out.append(
-            capo_continuum.types.validation_source_reference.deserialize_json(item)
+            capo_continuum.types.validation_source_reference._deserialize_json(item)
         )
     return out

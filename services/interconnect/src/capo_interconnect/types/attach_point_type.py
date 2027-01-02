@@ -6,10 +6,10 @@ AttachPointType: TypeAlias = Literal["DirectConnectGateway",]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> AttachPointType:
+def _deserialize_aws_json_1_0(data: str) -> AttachPointType:
     return cast(AttachPointType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AttachPointType:
+def _deserialize_cbor(data: str) -> AttachPointType:
     return cast(AttachPointType, data)

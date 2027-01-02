@@ -32,32 +32,34 @@ class RecognizeTextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecognizeTextRequest) -> dict:
+def _serialize_json(value: RecognizeTextRequest) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
+        out["sessionState"] = capo_lex_runtime_v2.types.session_state._serialize_json(
             value["session_state"]
         )
     if "request_attributes" in value:
         import capo_lex_runtime_v2.types.string_map
 
-        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
+        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map._serialize_json(
             value["request_attributes"]
         )
     return out
 
 
-def redact_sensitive(value: RecognizeTextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RecognizeTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.redact_sensitive(
-            value["session_state"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._redact_sensitive(
+                value["session_state"]
+            )
         )
     return out

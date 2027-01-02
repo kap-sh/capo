@@ -29,7 +29,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["association_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["associationTime"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_service_catalog_appregistry.types.resource_integrations
 
         out["integrations"] = (
-            capo_service_catalog_appregistry.types.resource_integrations.deserialize_json(
+            capo_service_catalog_appregistry.types.resource_integrations._deserialize_json(
                 data["integrations"]
             )
         )

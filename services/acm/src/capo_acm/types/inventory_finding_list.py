@@ -11,12 +11,12 @@ InventoryFindingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryFindingList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryFindingList:
     import capo_acm.types.inventory_finding
 
     out: InventoryFindingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.inventory_finding.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.inventory_finding._deserialize_aws_json_1_1(item))
     return out

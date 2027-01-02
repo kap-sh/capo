@@ -11,24 +11,24 @@ RouteMatrixAvoidanceZoneCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixAvoidanceZoneCategoryList) -> list:
+def _serialize_json(value: RouteMatrixAvoidanceZoneCategoryList) -> list:
     import capo_geo_routes.types.route_matrix_avoidance_zone_category
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.route_matrix_avoidance_zone_category.serialize_json(
+            capo_geo_routes.types.route_matrix_avoidance_zone_category._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixAvoidanceZoneCategoryList) -> list[Any]:
+def _redact_sensitive(value: RouteMatrixAvoidanceZoneCategoryList) -> list[Any]:
     import capo_geo_routes.types.route_matrix_avoidance_zone_category
 
     return [
-        capo_geo_routes.types.route_matrix_avoidance_zone_category.redact_sensitive(
+        capo_geo_routes.types.route_matrix_avoidance_zone_category._redact_sensitive(
             item
         )
         for item in value

@@ -35,27 +35,27 @@ class SummaryMetricQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryMetricQuery) -> dict:
+def _serialize_json(value: SummaryMetricQuery) -> dict:
     out: dict = {}
     if "query_id" in value:
         out["QueryId"] = value["query_id"]
     if "metric_name" in value:
         import capo_iot_wireless.types.metric_name
 
-        out["MetricName"] = capo_iot_wireless.types.metric_name.serialize_json(
+        out["MetricName"] = capo_iot_wireless.types.metric_name._serialize_json(
             value["metric_name"]
         )
     if "dimensions" in value:
         import capo_iot_wireless.types.dimensions
 
-        out["Dimensions"] = capo_iot_wireless.types.dimensions.serialize_json(
+        out["Dimensions"] = capo_iot_wireless.types.dimensions._serialize_json(
             value["dimensions"]
         )
     if "aggregation_period" in value:
         import capo_iot_wireless.types.aggregation_period
 
         out["AggregationPeriod"] = (
-            capo_iot_wireless.types.aggregation_period.serialize_json(
+            capo_iot_wireless.types.aggregation_period._serialize_json(
                 value["aggregation_period"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: SummaryMetricQuery) -> dict:
         import capo_iot_wireless.types.metric_query_start_timestamp
 
         out["StartTimestamp"] = (
-            capo_iot_wireless.types.metric_query_start_timestamp.serialize_json(
+            capo_iot_wireless.types.metric_query_start_timestamp._serialize_json(
                 value["start_timestamp"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: SummaryMetricQuery) -> dict:
         import capo_iot_wireless.types.metric_query_end_timestamp
 
         out["EndTimestamp"] = (
-            capo_iot_wireless.types.metric_query_end_timestamp.serialize_json(
+            capo_iot_wireless.types.metric_query_end_timestamp._serialize_json(
                 value["end_timestamp"]
             )
         )

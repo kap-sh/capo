@@ -9,32 +9,32 @@ SavedAddresses: TypeAlias = list["capo_mailmanager.types.saved_address.SavedAddr
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SavedAddresses:
+def _deserialize_aws_json_1_0(data: list) -> SavedAddresses:
     import capo_mailmanager.types.saved_address
 
     out: SavedAddresses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.saved_address.deserialize_aws_json_1_0(item))
+        out.append(capo_mailmanager.types.saved_address._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SavedAddresses:
+def _deserialize_cbor(data: list) -> SavedAddresses:
     import capo_mailmanager.types.saved_address
 
     out: SavedAddresses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.saved_address.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.saved_address._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: SavedAddresses) -> list[Any]:
+def _redact_sensitive(value: SavedAddresses) -> list[Any]:
     import capo_mailmanager.types.saved_address
 
     return [
-        capo_mailmanager.types.saved_address.redact_sensitive(item) for item in value
+        capo_mailmanager.types.saved_address._redact_sensitive(item) for item in value
     ]

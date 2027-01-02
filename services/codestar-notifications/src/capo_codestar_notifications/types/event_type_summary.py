@@ -31,7 +31,7 @@ class EventTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventTypeSummary:
+def _deserialize_json(data: dict) -> EventTypeSummary:
     out: EventTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventTypeId") is not None:
         out["event_type_id"] = data["EventTypeId"]

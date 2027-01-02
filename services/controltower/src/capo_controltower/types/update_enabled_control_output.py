@@ -16,7 +16,7 @@ class UpdateEnabledControlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateEnabledControlOutput:
+def _deserialize_json(data: dict) -> UpdateEnabledControlOutput:
     out: UpdateEnabledControlOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:
         out["operation_identifier"] = data["operationIdentifier"]

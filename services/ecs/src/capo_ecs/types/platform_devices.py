@@ -9,10 +9,10 @@ PlatformDevices: TypeAlias = list["capo_ecs.types.platform_device.PlatformDevice
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlatformDevices) -> list:
+def _serialize_aws_json_1_1(value: PlatformDevices) -> list:
     import capo_ecs.types.platform_device
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.platform_device.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.platform_device._serialize_aws_json_1_1(item))
     return out

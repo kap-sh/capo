@@ -14,7 +14,7 @@ class AgenticRetrieveSourceRetriever(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveSourceRetriever:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveSourceRetriever:
     out: AgenticRetrieveSourceRetriever = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

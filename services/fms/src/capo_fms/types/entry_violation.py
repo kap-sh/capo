@@ -37,13 +37,13 @@ class EntryViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
+def _deserialize_aws_json_1_1(data: dict) -> EntryViolation:
     out: EntryViolation = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedEntry") is not None:
         import capo_fms.types.entry_description
 
         out["expected_entry"] = (
-            capo_fms.types.entry_description.deserialize_aws_json_1_1(
+            capo_fms.types.entry_description._deserialize_aws_json_1_1(
                 data["ExpectedEntry"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
         import capo_fms.types.entry_description
 
         out["entry_at_expected_evaluation_order"] = (
-            capo_fms.types.entry_description.deserialize_aws_json_1_1(
+            capo_fms.types.entry_description._deserialize_aws_json_1_1(
                 data["EntryAtExpectedEvaluationOrder"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
         import capo_fms.types.entries_with_conflicts
 
         out["entries_with_conflicts"] = (
-            capo_fms.types.entries_with_conflicts.deserialize_aws_json_1_1(
+            capo_fms.types.entries_with_conflicts._deserialize_aws_json_1_1(
                 data["EntriesWithConflicts"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
         import capo_fms.types.entry_violation_reasons
 
         out["entry_violation_reasons"] = (
-            capo_fms.types.entry_violation_reasons.deserialize_aws_json_1_1(
+            capo_fms.types.entry_violation_reasons._deserialize_aws_json_1_1(
                 data["EntryViolationReasons"]
             )
         )
@@ -79,12 +79,12 @@ def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntryViolation:
+def _deserialize_cbor(data: dict) -> EntryViolation:
     out: EntryViolation = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedEntry") is not None:
         import capo_fms.types.entry_description
 
-        out["expected_entry"] = capo_fms.types.entry_description.deserialize_cbor(
+        out["expected_entry"] = capo_fms.types.entry_description._deserialize_cbor(
             data["ExpectedEntry"]
         )
     if data.get("ExpectedEvaluationOrder") is not None:
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> EntryViolation:
         import capo_fms.types.entry_description
 
         out["entry_at_expected_evaluation_order"] = (
-            capo_fms.types.entry_description.deserialize_cbor(
+            capo_fms.types.entry_description._deserialize_cbor(
                 data["EntryAtExpectedEvaluationOrder"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> EntryViolation:
         import capo_fms.types.entries_with_conflicts
 
         out["entries_with_conflicts"] = (
-            capo_fms.types.entries_with_conflicts.deserialize_cbor(
+            capo_fms.types.entries_with_conflicts._deserialize_cbor(
                 data["EntriesWithConflicts"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> EntryViolation:
         import capo_fms.types.entry_violation_reasons
 
         out["entry_violation_reasons"] = (
-            capo_fms.types.entry_violation_reasons.deserialize_cbor(
+            capo_fms.types.entry_violation_reasons._deserialize_cbor(
                 data["EntryViolationReasons"]
             )
         )

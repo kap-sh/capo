@@ -22,13 +22,13 @@ class SourceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDetail) -> dict:
+def _serialize_aws_json_1_1(value: SourceDetail) -> dict:
     out: dict = {}
     if "event_source" in value:
         import capo_config_service.types.event_source
 
         out["EventSource"] = (
-            capo_config_service.types.event_source.serialize_aws_json_1_1(
+            capo_config_service.types.event_source._serialize_aws_json_1_1(
                 value["event_source"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: SourceDetail) -> dict:
         import capo_config_service.types.message_type
 
         out["MessageType"] = (
-            capo_config_service.types.message_type.serialize_aws_json_1_1(
+            capo_config_service.types.message_type._serialize_aws_json_1_1(
                 value["message_type"]
             )
         )
@@ -44,20 +44,20 @@ def serialize_aws_json_1_1(value: SourceDetail) -> dict:
         import capo_config_service.types.maximum_execution_frequency
 
         out["MaximumExecutionFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._serialize_aws_json_1_1(
                 value["maximum_execution_frequency"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceDetail:
+def _deserialize_aws_json_1_1(data: dict) -> SourceDetail:
     out: SourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("EventSource") is not None:
         import capo_config_service.types.event_source
 
         out["event_source"] = (
-            capo_config_service.types.event_source.deserialize_aws_json_1_1(
+            capo_config_service.types.event_source._deserialize_aws_json_1_1(
                 data["EventSource"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDetail:
         import capo_config_service.types.message_type
 
         out["message_type"] = (
-            capo_config_service.types.message_type.deserialize_aws_json_1_1(
+            capo_config_service.types.message_type._deserialize_aws_json_1_1(
                 data["MessageType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDetail:
         import capo_config_service.types.maximum_execution_frequency
 
         out["maximum_execution_frequency"] = (
-            capo_config_service.types.maximum_execution_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._deserialize_aws_json_1_1(
                 data["MaximumExecutionFrequency"]
             )
         )

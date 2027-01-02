@@ -25,26 +25,26 @@ class ColumnStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnStatistics) -> dict:
+def _serialize_aws_json_1_1(value: ColumnStatistics) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     out["ColumnType"] = value["column_type"]
     import capo_glue.types.timestamp
 
-    out["AnalyzedTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+    out["AnalyzedTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
         value["analyzed_time"]
     )
     import capo_glue.types.column_statistics_data
 
     out["StatisticsData"] = (
-        capo_glue.types.column_statistics_data.serialize_aws_json_1_1(
+        capo_glue.types.column_statistics_data._serialize_aws_json_1_1(
             value["statistics_data"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ColumnStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnStatistics:
     out: ColumnStatistics = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatistics:
     if data.get("AnalyzedTime") is not None:
         import capo_glue.types.timestamp
 
-        out["analyzed_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["analyzed_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["AnalyzedTime"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatistics:
         import capo_glue.types.column_statistics_data
 
         out["statistics_data"] = (
-            capo_glue.types.column_statistics_data.deserialize_aws_json_1_1(
+            capo_glue.types.column_statistics_data._deserialize_aws_json_1_1(
                 data["StatisticsData"]
             )
         )

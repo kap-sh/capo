@@ -9,5 +9,5 @@ ImageSelectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSelectorType) -> str:
+def _serialize_json(value: ImageSelectorType) -> str:
     return value

@@ -21,13 +21,13 @@ class KeyConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: KeyConfigurationType) -> dict:
     out: dict = {}
     if "key_type" in value:
         import capo_cognito_identity_provider.types.encryption_key_type
 
         out["KeyType"] = (
-            capo_cognito_identity_provider.types.encryption_key_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.encryption_key_type._serialize_aws_json_1_1(
                 value["key_type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: KeyConfigurationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KeyConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> KeyConfigurationType:
     out: KeyConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("KeyType") is not None:
         import capo_cognito_identity_provider.types.encryption_key_type
 
         out["key_type"] = (
-            capo_cognito_identity_provider.types.encryption_key_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.encryption_key_type._deserialize_aws_json_1_1(
                 data["KeyType"]
             )
         )

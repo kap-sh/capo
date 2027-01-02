@@ -11,7 +11,7 @@ MetricFilterMatches: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MetricFilterMatches:
+def _deserialize_aws_json_1_1(data: list) -> MetricFilterMatches:
     import capo_cloudwatch_logs.types.metric_filter_match_record
 
     out: MetricFilterMatches = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MetricFilterMatches:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.metric_filter_match_record.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.metric_filter_match_record._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -71,19 +71,19 @@ class PIIDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PIIDetection) -> dict:
+def _serialize_aws_json_1_1(value: PIIDetection) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.pii_type
 
-    out["PiiType"] = capo_glue.types.pii_type.serialize_aws_json_1_1(value["pii_type"])
+    out["PiiType"] = capo_glue.types.pii_type._serialize_aws_json_1_1(value["pii_type"])
     import capo_glue.types.enclosed_in_string_properties
 
     out["EntityTypesToDetect"] = (
-        capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+        capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
             value["entity_types_to_detect"]
         )
     )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: PIIDetection) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PIIDetection:
+def _deserialize_aws_json_1_1(data: dict) -> PIIDetection:
     out: PIIDetection = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> PIIDetection:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> PIIDetection:
     if data.get("PiiType") is not None:
         import capo_glue.types.pii_type
 
-        out["pii_type"] = capo_glue.types.pii_type.deserialize_aws_json_1_1(
+        out["pii_type"] = capo_glue.types.pii_type._deserialize_aws_json_1_1(
             data["PiiType"]
         )
     else:
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> PIIDetection:
         import capo_glue.types.enclosed_in_string_properties
 
         out["entity_types_to_detect"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["EntityTypesToDetect"]
             )
         )

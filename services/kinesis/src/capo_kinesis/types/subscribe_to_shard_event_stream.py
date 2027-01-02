@@ -101,7 +101,7 @@ _SubscribeToShardEventStream: TypeAlias = (
 SubscribeToShardEventStream: TypeAlias = AnyIterator[_SubscribeToShardEventStream]
 
 
-def deserialize_event_aws_json_1_1(
+def _deserialize_event_aws_json_1_1(
     message: Message, *, response: zapros.Response
 ) -> _SubscribeToShardEventStream:
     headers = message.headers
@@ -112,7 +112,7 @@ def deserialize_event_aws_json_1_1(
             case "ResourceNotFoundException":
                 import capo_kinesis.errors.resource_not_found_exception
 
-                data = capo_kinesis.errors.resource_not_found_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.resource_not_found_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.resource_not_found_exception.ResourceNotFoundException(
@@ -121,7 +121,7 @@ def deserialize_event_aws_json_1_1(
             case "ResourceInUseException":
                 import capo_kinesis.errors.resource_in_use_exception
 
-                data = capo_kinesis.errors.resource_in_use_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.resource_in_use_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.resource_in_use_exception.ResourceInUseException(
@@ -130,7 +130,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSDisabledException":
                 import capo_kinesis.errors.kms_disabled_exception
 
-                data = capo_kinesis.errors.kms_disabled_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_disabled_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_disabled_exception.KMSDisabledException(
@@ -139,7 +139,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSInvalidStateException":
                 import capo_kinesis.errors.kms_invalid_state_exception
 
-                data = capo_kinesis.errors.kms_invalid_state_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_invalid_state_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_invalid_state_exception.KMSInvalidStateException(
@@ -148,7 +148,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSAccessDeniedException":
                 import capo_kinesis.errors.kms_access_denied_exception
 
-                data = capo_kinesis.errors.kms_access_denied_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_access_denied_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_access_denied_exception.KMSAccessDeniedException(
@@ -157,7 +157,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSNotFoundException":
                 import capo_kinesis.errors.kms_not_found_exception
 
-                data = capo_kinesis.errors.kms_not_found_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_not_found_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_not_found_exception.KMSNotFoundException(
@@ -166,7 +166,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSOptInRequired":
                 import capo_kinesis.errors.kms_opt_in_required
 
-                data = capo_kinesis.errors.kms_opt_in_required.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_opt_in_required._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_opt_in_required.KMSOptInRequired(
@@ -175,7 +175,7 @@ def deserialize_event_aws_json_1_1(
             case "KMSThrottlingException":
                 import capo_kinesis.errors.kms_throttling_exception
 
-                data = capo_kinesis.errors.kms_throttling_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.kms_throttling_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.kms_throttling_exception.KMSThrottlingException(
@@ -184,7 +184,7 @@ def deserialize_event_aws_json_1_1(
             case "InternalFailureException":
                 import capo_kinesis.errors.internal_failure_exception
 
-                data = capo_kinesis.errors.internal_failure_exception.deserialize_event_aws_json_1_1(
+                data = capo_kinesis.errors.internal_failure_exception._deserialize_event_aws_json_1_1(
                     message
                 )
                 raise capo_kinesis.errors.internal_failure_exception.InternalFailureException(
@@ -207,7 +207,7 @@ def deserialize_event_aws_json_1_1(
             import capo_kinesis.types.subscribe_to_shard_event
 
             return {
-                "SubscribeToShardEvent": capo_kinesis.types.subscribe_to_shard_event.deserialize_event_aws_json_1_1(
+                "SubscribeToShardEvent": capo_kinesis.types.subscribe_to_shard_event._deserialize_event_aws_json_1_1(
                     message
                 )
             }

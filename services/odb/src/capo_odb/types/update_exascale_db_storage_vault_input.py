@@ -29,7 +29,7 @@ class UpdateExascaleDbStorageVaultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateExascaleDbStorageVaultInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateExascaleDbStorageVaultInput) -> dict:
     out: dict = {}
     out["exascaleDbStorageVaultId"] = value["exascale_db_storage_vault_id"]
     if "additional_flash_cache_in_percent" in value:

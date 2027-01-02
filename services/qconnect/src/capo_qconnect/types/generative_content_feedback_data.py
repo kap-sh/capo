@@ -14,13 +14,13 @@ class GenerativeContentFeedbackData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerativeContentFeedbackData) -> dict:
+def _serialize_json(value: GenerativeContentFeedbackData) -> dict:
     out: dict = {}
     out["relevance"] = value["relevance"]
     return out
 
 
-def deserialize_json(data: dict) -> GenerativeContentFeedbackData:
+def _deserialize_json(data: dict) -> GenerativeContentFeedbackData:
     out: GenerativeContentFeedbackData = {}  # type: ignore[typeddict-item]
     if data.get("relevance") is not None:
         out["relevance"] = data["relevance"]

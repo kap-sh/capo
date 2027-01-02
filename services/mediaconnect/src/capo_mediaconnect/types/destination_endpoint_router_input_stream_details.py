@@ -8,6 +8,6 @@ class DestinationEndpointRouterInputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationEndpointRouterInputStreamDetails:
+def _deserialize_json(data: dict) -> DestinationEndpointRouterInputStreamDetails:
     out: DestinationEndpointRouterInputStreamDetails = {}  # type: ignore[typeddict-item]
     return out

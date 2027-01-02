@@ -11,7 +11,7 @@ ResolverQueryLogConfigAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolverQueryLogConfigAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> ResolverQueryLogConfigAssociationList:
     import capo_route53resolver.types.resolver_query_log_config_association
 
     out: ResolverQueryLogConfigAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResolverQueryLogConfigAssociationLis
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.resolver_query_log_config_association.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_association._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -26,7 +26,7 @@ class SheetTextBox(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetTextBox) -> dict:
+def _serialize_json(value: SheetTextBox) -> dict:
     out: dict = {}
     out["SheetTextBoxId"] = value["sheet_text_box_id"]
     if "content" in value:
@@ -35,14 +35,14 @@ def serialize_json(value: SheetTextBox) -> dict:
         import capo_quicksight.types.text_box_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.text_box_interaction_options.serialize_json(
+            capo_quicksight.types.text_box_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetTextBox:
+def _deserialize_json(data: dict) -> SheetTextBox:
     out: SheetTextBox = {}  # type: ignore[typeddict-item]
     if data.get("SheetTextBoxId") is not None:
         out["sheet_text_box_id"] = data["SheetTextBoxId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SheetTextBox:
         import capo_quicksight.types.text_box_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.text_box_interaction_options.deserialize_json(
+            capo_quicksight.types.text_box_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )

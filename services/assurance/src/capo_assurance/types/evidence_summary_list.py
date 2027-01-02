@@ -11,20 +11,20 @@ EvidenceSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EvidenceSummaryList:
+def _deserialize_cbor(data: list) -> EvidenceSummaryList:
     import capo_assurance.types.evidence_summary
 
     out: EvidenceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.evidence_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.evidence_summary._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: EvidenceSummaryList) -> list[Any]:
+def _redact_sensitive(value: EvidenceSummaryList) -> list[Any]:
     import capo_assurance.types.evidence_summary
 
     return [
-        capo_assurance.types.evidence_summary.redact_sensitive(item) for item in value
+        capo_assurance.types.evidence_summary._redact_sensitive(item) for item in value
     ]

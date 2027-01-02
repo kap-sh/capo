@@ -19,7 +19,7 @@ class InstanceAggregatedAssociationOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAggregatedAssociationOverview:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAggregatedAssociationOverview:
     out: InstanceAggregatedAssociationOverview = {}  # type: ignore[typeddict-item]
     if data.get("DetailedStatus") is not None:
         out["detailed_status"] = data["DetailedStatus"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAggregatedAssociationOvervie
         import capo_ssm.types.instance_association_status_aggregated_count
 
         out["instance_association_status_aggregated_count"] = (
-            capo_ssm.types.instance_association_status_aggregated_count.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_status_aggregated_count._deserialize_aws_json_1_1(
                 data["InstanceAssociationStatusAggregatedCount"]
             )
         )

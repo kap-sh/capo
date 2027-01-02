@@ -40,7 +40,7 @@ class ConversationalAnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
+def _deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
     out: ConversationalAnalyticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
     if data.get("LanguageLocales") is not None:
         import capo_connect.types.language_locales
 
-        out["language_locales"] = capo_connect.types.language_locales.deserialize_json(
+        out["language_locales"] = capo_connect.types.language_locales._deserialize_json(
             data["LanguageLocales"]
         )
     if data.get("ChannelConfiguration") is not None:
         import capo_connect.types.contact_lens_channel_configuration
 
         out["channel_configuration"] = (
-            capo_connect.types.contact_lens_channel_configuration.deserialize_json(
+            capo_connect.types.contact_lens_channel_configuration._deserialize_json(
                 data["ChannelConfiguration"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
         import capo_connect.types.contact_lens_redaction_configuration
 
         out["redaction_configuration"] = (
-            capo_connect.types.contact_lens_redaction_configuration.deserialize_json(
+            capo_connect.types.contact_lens_redaction_configuration._deserialize_json(
                 data["RedactionConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
         import capo_connect.types.contact_lens_summary_configuration
 
         out["summary_configuration"] = (
-            capo_connect.types.contact_lens_summary_configuration.deserialize_json(
+            capo_connect.types.contact_lens_summary_configuration._deserialize_json(
                 data["SummaryConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
         import capo_connect.types.contact_lens_sentiment_configuration
 
         out["sentiment_configuration"] = (
-            capo_connect.types.contact_lens_sentiment_configuration.deserialize_json(
+            capo_connect.types.contact_lens_sentiment_configuration._deserialize_json(
                 data["SentimentConfiguration"]
             )
         )

@@ -185,7 +185,7 @@ class AwsRedshiftClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
+def _serialize_json(value: AwsRedshiftClusterDetails) -> dict:
     out: dict = {}
     if "allow_version_upgrade" in value:
         out["AllowVersionUpgrade"] = value["allow_version_upgrade"]
@@ -205,7 +205,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_cluster_nodes
 
         out["ClusterNodes"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_nodes.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_nodes._serialize_json(
                 value["cluster_nodes"]
             )
         )
@@ -213,7 +213,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups
 
         out["ClusterParameterGroups"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups._serialize_json(
                 value["cluster_parameter_groups"]
             )
         )
@@ -225,7 +225,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_cluster_security_groups
 
         out["ClusterSecurityGroups"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_security_groups.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_security_groups._serialize_json(
                 value["cluster_security_groups"]
             )
         )
@@ -233,7 +233,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status
 
         out["ClusterSnapshotCopyStatus"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status._serialize_json(
                 value["cluster_snapshot_copy_status"]
             )
         )
@@ -249,7 +249,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows
 
         out["DeferredMaintenanceWindows"] = (
-            capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows._serialize_json(
                 value["deferred_maintenance_windows"]
             )
         )
@@ -257,7 +257,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_elastic_ip_status
 
         out["ElasticIpStatus"] = (
-            capo_securityhub.types.aws_redshift_cluster_elastic_ip_status.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_elastic_ip_status._serialize_json(
                 value["elastic_ip_status"]
             )
         )
@@ -271,7 +271,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_endpoint
 
         out["Endpoint"] = (
-            capo_securityhub.types.aws_redshift_cluster_endpoint.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_endpoint._serialize_json(
                 value["endpoint"]
             )
         )
@@ -289,7 +289,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_hsm_status
 
         out["HsmStatus"] = (
-            capo_securityhub.types.aws_redshift_cluster_hsm_status.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_hsm_status._serialize_json(
                 value["hsm_status"]
             )
         )
@@ -297,7 +297,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_iam_roles
 
         out["IamRoles"] = (
-            capo_securityhub.types.aws_redshift_cluster_iam_roles.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_iam_roles._serialize_json(
                 value["iam_roles"]
             )
         )
@@ -320,14 +320,14 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
     if "pending_actions" in value:
         import capo_securityhub.types.string_list
 
-        out["PendingActions"] = capo_securityhub.types.string_list.serialize_json(
+        out["PendingActions"] = capo_securityhub.types.string_list._serialize_json(
             value["pending_actions"]
         )
     if "pending_modified_values" in value:
         import capo_securityhub.types.aws_redshift_cluster_pending_modified_values
 
         out["PendingModifiedValues"] = (
-            capo_securityhub.types.aws_redshift_cluster_pending_modified_values.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_pending_modified_values._serialize_json(
                 value["pending_modified_values"]
             )
         )
@@ -339,7 +339,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_resize_info
 
         out["ResizeInfo"] = (
-            capo_securityhub.types.aws_redshift_cluster_resize_info.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_resize_info._serialize_json(
                 value["resize_info"]
             )
         )
@@ -347,7 +347,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_restore_status
 
         out["RestoreStatus"] = (
-            capo_securityhub.types.aws_redshift_cluster_restore_status.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_restore_status._serialize_json(
                 value["restore_status"]
             )
         )
@@ -361,7 +361,7 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_vpc_security_groups
 
         out["VpcSecurityGroups"] = (
-            capo_securityhub.types.aws_redshift_cluster_vpc_security_groups.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_vpc_security_groups._serialize_json(
                 value["vpc_security_groups"]
             )
         )
@@ -369,14 +369,14 @@ def serialize_json(value: AwsRedshiftClusterDetails) -> dict:
         import capo_securityhub.types.aws_redshift_cluster_logging_status
 
         out["LoggingStatus"] = (
-            capo_securityhub.types.aws_redshift_cluster_logging_status.serialize_json(
+            capo_securityhub.types.aws_redshift_cluster_logging_status._serialize_json(
                 value["logging_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
     out: AwsRedshiftClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllowVersionUpgrade") is not None:
         out["allow_version_upgrade"] = data["AllowVersionUpgrade"]
@@ -396,7 +396,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_cluster_nodes
 
         out["cluster_nodes"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_nodes.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_nodes._deserialize_json(
                 data["ClusterNodes"]
             )
         )
@@ -404,7 +404,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups
 
         out["cluster_parameter_groups"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_parameter_groups._deserialize_json(
                 data["ClusterParameterGroups"]
             )
         )
@@ -416,7 +416,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_cluster_security_groups
 
         out["cluster_security_groups"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_security_groups.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_security_groups._deserialize_json(
                 data["ClusterSecurityGroups"]
             )
         )
@@ -424,7 +424,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status
 
         out["cluster_snapshot_copy_status"] = (
-            capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_cluster_snapshot_copy_status._deserialize_json(
                 data["ClusterSnapshotCopyStatus"]
             )
         )
@@ -440,7 +440,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows
 
         out["deferred_maintenance_windows"] = (
-            capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_deferred_maintenance_windows._deserialize_json(
                 data["DeferredMaintenanceWindows"]
             )
         )
@@ -448,7 +448,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_elastic_ip_status
 
         out["elastic_ip_status"] = (
-            capo_securityhub.types.aws_redshift_cluster_elastic_ip_status.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_elastic_ip_status._deserialize_json(
                 data["ElasticIpStatus"]
             )
         )
@@ -462,7 +462,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_endpoint
 
         out["endpoint"] = (
-            capo_securityhub.types.aws_redshift_cluster_endpoint.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_endpoint._deserialize_json(
                 data["Endpoint"]
             )
         )
@@ -480,7 +480,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_hsm_status
 
         out["hsm_status"] = (
-            capo_securityhub.types.aws_redshift_cluster_hsm_status.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_hsm_status._deserialize_json(
                 data["HsmStatus"]
             )
         )
@@ -488,7 +488,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_iam_roles
 
         out["iam_roles"] = (
-            capo_securityhub.types.aws_redshift_cluster_iam_roles.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_iam_roles._deserialize_json(
                 data["IamRoles"]
             )
         )
@@ -511,14 +511,14 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
     if data.get("PendingActions") is not None:
         import capo_securityhub.types.string_list
 
-        out["pending_actions"] = capo_securityhub.types.string_list.deserialize_json(
+        out["pending_actions"] = capo_securityhub.types.string_list._deserialize_json(
             data["PendingActions"]
         )
     if data.get("PendingModifiedValues") is not None:
         import capo_securityhub.types.aws_redshift_cluster_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_securityhub.types.aws_redshift_cluster_pending_modified_values.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_pending_modified_values._deserialize_json(
                 data["PendingModifiedValues"]
             )
         )
@@ -530,7 +530,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_resize_info
 
         out["resize_info"] = (
-            capo_securityhub.types.aws_redshift_cluster_resize_info.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_resize_info._deserialize_json(
                 data["ResizeInfo"]
             )
         )
@@ -538,7 +538,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_restore_status
 
         out["restore_status"] = (
-            capo_securityhub.types.aws_redshift_cluster_restore_status.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_restore_status._deserialize_json(
                 data["RestoreStatus"]
             )
         )
@@ -552,7 +552,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_vpc_security_groups
 
         out["vpc_security_groups"] = (
-            capo_securityhub.types.aws_redshift_cluster_vpc_security_groups.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_vpc_security_groups._deserialize_json(
                 data["VpcSecurityGroups"]
             )
         )
@@ -560,7 +560,7 @@ def deserialize_json(data: dict) -> AwsRedshiftClusterDetails:
         import capo_securityhub.types.aws_redshift_cluster_logging_status
 
         out["logging_status"] = (
-            capo_securityhub.types.aws_redshift_cluster_logging_status.deserialize_json(
+            capo_securityhub.types.aws_redshift_cluster_logging_status._deserialize_json(
                 data["LoggingStatus"]
             )
         )

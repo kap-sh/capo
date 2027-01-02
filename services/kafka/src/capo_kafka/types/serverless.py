@@ -24,19 +24,19 @@ class Serverless(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Serverless:
+def _deserialize_json(data: dict) -> Serverless:
     out: Serverless = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfigs") is not None:
         import capo_kafka.types.__list_of_vpc_config
 
-        out["vpc_configs"] = capo_kafka.types.__list_of_vpc_config.deserialize_json(
+        out["vpc_configs"] = capo_kafka.types.__list_of_vpc_config._deserialize_json(
             data["vpcConfigs"]
         )
     if data.get("clientAuthentication") is not None:
         import capo_kafka.types.serverless_client_authentication
 
         out["client_authentication"] = (
-            capo_kafka.types.serverless_client_authentication.deserialize_json(
+            capo_kafka.types.serverless_client_authentication._deserialize_json(
                 data["clientAuthentication"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Serverless:
         import capo_kafka.types.serverless_connectivity_info
 
         out["connectivity_info"] = (
-            capo_kafka.types.serverless_connectivity_info.deserialize_json(
+            capo_kafka.types.serverless_connectivity_info._deserialize_json(
                 data["connectivityInfo"]
             )
         )

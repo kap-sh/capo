@@ -30,13 +30,13 @@ class AgentCoreRuntimeSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
+def _serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
     out: dict = {}
     if "protocol_configuration" in value:
         import capo_agent_registry_control.types.agent_core_runtime_protocol_configuration
 
         out["protocolConfiguration"] = (
-            capo_agent_registry_control.types.agent_core_runtime_protocol_configuration.serialize_json(
+            capo_agent_registry_control.types.agent_core_runtime_protocol_configuration._serialize_json(
                 value["protocol_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
         import capo_agent_registry_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_agent_registry_control.types.authorizer_configuration.serialize_json(
+            capo_agent_registry_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
         import capo_agent_registry_control.types.workload_identity_details
 
         out["workloadIdentityDetails"] = (
-            capo_agent_registry_control.types.workload_identity_details.serialize_json(
+            capo_agent_registry_control.types.workload_identity_details._serialize_json(
                 value["workload_identity_details"]
             )
         )
@@ -61,13 +61,13 @@ def serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentCoreRuntimeSourceDetails:
+def _deserialize_json(data: dict) -> AgentCoreRuntimeSourceDetails:
     out: AgentCoreRuntimeSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("protocolConfiguration") is not None:
         import capo_agent_registry_control.types.agent_core_runtime_protocol_configuration
 
         out["protocol_configuration"] = (
-            capo_agent_registry_control.types.agent_core_runtime_protocol_configuration.deserialize_json(
+            capo_agent_registry_control.types.agent_core_runtime_protocol_configuration._deserialize_json(
                 data["protocolConfiguration"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AgentCoreRuntimeSourceDetails:
         import capo_agent_registry_control.types.authorizer_configuration
 
         out["authorizer_configuration"] = (
-            capo_agent_registry_control.types.authorizer_configuration.deserialize_json(
+            capo_agent_registry_control.types.authorizer_configuration._deserialize_json(
                 data["authorizerConfiguration"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AgentCoreRuntimeSourceDetails:
         import capo_agent_registry_control.types.workload_identity_details
 
         out["workload_identity_details"] = (
-            capo_agent_registry_control.types.workload_identity_details.deserialize_json(
+            capo_agent_registry_control.types.workload_identity_details._deserialize_json(
                 data["workloadIdentityDetails"]
             )
         )

@@ -8,6 +8,6 @@ class PutTestSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTestSourcesResponse:
+def _deserialize_json(data: dict) -> PutTestSourcesResponse:
     out: PutTestSourcesResponse = {}  # type: ignore[typeddict-item]
     return out

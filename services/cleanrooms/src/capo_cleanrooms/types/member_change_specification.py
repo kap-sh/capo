@@ -28,19 +28,19 @@ class MemberChangeSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberChangeSpecification) -> dict:
+def _serialize_json(value: MemberChangeSpecification) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_cleanrooms.types.member_abilities
 
-    out["memberAbilities"] = capo_cleanrooms.types.member_abilities.serialize_json(
+    out["memberAbilities"] = capo_cleanrooms.types.member_abilities._serialize_json(
         value["member_abilities"]
     )
     if "ml_member_abilities" in value:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["mlMemberAbilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.serialize_json(
+            capo_cleanrooms.types.ml_member_abilities._serialize_json(
                 value["ml_member_abilities"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: MemberChangeSpecification) -> dict:
         import capo_cleanrooms.types.payment_configuration
 
         out["paymentConfiguration"] = (
-            capo_cleanrooms.types.payment_configuration.serialize_json(
+            capo_cleanrooms.types.payment_configuration._serialize_json(
                 value["payment_configuration"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: MemberChangeSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MemberChangeSpecification:
+def _deserialize_json(data: dict) -> MemberChangeSpecification:
     out: MemberChangeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> MemberChangeSpecification:
         import capo_cleanrooms.types.member_abilities
 
         out["member_abilities"] = (
-            capo_cleanrooms.types.member_abilities.deserialize_json(
+            capo_cleanrooms.types.member_abilities._deserialize_json(
                 data["memberAbilities"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MemberChangeSpecification:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["ml_member_abilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.deserialize_json(
+            capo_cleanrooms.types.ml_member_abilities._deserialize_json(
                 data["mlMemberAbilities"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> MemberChangeSpecification:
         import capo_cleanrooms.types.payment_configuration
 
         out["payment_configuration"] = (
-            capo_cleanrooms.types.payment_configuration.deserialize_json(
+            capo_cleanrooms.types.payment_configuration._deserialize_json(
                 data["paymentConfiguration"]
             )
         )

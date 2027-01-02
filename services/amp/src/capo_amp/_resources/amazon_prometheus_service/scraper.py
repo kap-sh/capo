@@ -108,7 +108,7 @@ class Scraper:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScraper")
         )
         input_: capo_amp.types.create_scraper_request.CreateScraperRequest = {
@@ -175,7 +175,7 @@ class Scraper:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeScraper")
         )
         input_: capo_amp.types.describe_scraper_request.DescribeScraperRequest = {
@@ -249,7 +249,7 @@ class Scraper:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScraper")
         )
         input_: capo_amp.types.update_scraper_request.UpdateScraperRequest = {
@@ -321,7 +321,7 @@ class Scraper:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScraper")
         )
         input_: capo_amp.types.delete_scraper_request.DeleteScraperRequest = {
@@ -384,7 +384,7 @@ class Scraper:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScrapers")
         )
         input_: capo_amp.types.list_scrapers_request.ListScrapersRequest = {}
@@ -471,7 +471,7 @@ class AsyncScraper:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScraper")
         )
         input_: capo_amp.types.create_scraper_request.CreateScraperRequest = {
@@ -539,7 +539,7 @@ class AsyncScraper:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeScraper")
         )
         input_: capo_amp.types.describe_scraper_request.DescribeScraperRequest = {
@@ -614,7 +614,7 @@ class AsyncScraper:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScraper")
         )
         input_: capo_amp.types.update_scraper_request.UpdateScraperRequest = {
@@ -687,7 +687,7 @@ class AsyncScraper:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScraper")
         )
         input_: capo_amp.types.delete_scraper_request.DeleteScraperRequest = {
@@ -751,7 +751,7 @@ class AsyncScraper:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScrapers")
         )
         input_: capo_amp.types.list_scrapers_request.ListScrapersRequest = {}

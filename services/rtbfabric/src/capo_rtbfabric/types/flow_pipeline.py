@@ -26,7 +26,7 @@ FlowPipeline: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowPipeline) -> dict:
+def _serialize_json(value: FlowPipeline) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FlowPipeline: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: FlowPipeline) -> dict:
         import capo_rtbfabric.types.sequential_pipeline
 
         return {
-            "sequential": capo_rtbfabric.types.sequential_pipeline.serialize_json(
+            "sequential": capo_rtbfabric.types.sequential_pipeline._serialize_json(
                 value["sequential"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: FlowPipeline) -> dict:
         import capo_rtbfabric.types.phased_pipeline
 
         return {
-            "phased": capo_rtbfabric.types.phased_pipeline.serialize_json(
+            "phased": capo_rtbfabric.types.phased_pipeline._serialize_json(
                 value["phased"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: FlowPipeline) -> dict:
         raise SerializationError("FlowPipeline: no variant present")
 
 
-def deserialize_json(data: dict) -> FlowPipeline:
+def _deserialize_json(data: dict) -> FlowPipeline:
     if data.get("sequential") is not None:
         import capo_rtbfabric.types.sequential_pipeline
 
         return {
-            "sequential": capo_rtbfabric.types.sequential_pipeline.deserialize_json(
+            "sequential": capo_rtbfabric.types.sequential_pipeline._deserialize_json(
                 data["sequential"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> FlowPipeline:
         import capo_rtbfabric.types.phased_pipeline
 
         return {
-            "phased": capo_rtbfabric.types.phased_pipeline.deserialize_json(
+            "phased": capo_rtbfabric.types.phased_pipeline._deserialize_json(
                 data["phased"]
             )
         }

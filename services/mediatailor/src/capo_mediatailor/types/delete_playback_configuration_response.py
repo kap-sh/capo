@@ -8,6 +8,6 @@ class DeletePlaybackConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePlaybackConfigurationResponse:
+def _deserialize_json(data: dict) -> DeletePlaybackConfigurationResponse:
     out: DeletePlaybackConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,9 +11,9 @@ StudioLifecycleConfigAppType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StudioLifecycleConfigAppType) -> str:
+def _serialize_aws_json_1_1(value: StudioLifecycleConfigAppType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> StudioLifecycleConfigAppType:
+def _deserialize_aws_json_1_1(data: str) -> StudioLifecycleConfigAppType:
     return cast(StudioLifecycleConfigAppType, data)

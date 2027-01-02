@@ -25,28 +25,28 @@ class GenerateAuthRequestCryptogramInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateAuthRequestCryptogramInput) -> dict:
+def _serialize_json(value: GenerateAuthRequestCryptogramInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["TransactionData"] = value["transaction_data"]
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
     import capo_payment_cryptography_data.types.session_key_derivation
 
     out["SessionKeyDerivationAttributes"] = (
-        capo_payment_cryptography_data.types.session_key_derivation.serialize_json(
+        capo_payment_cryptography_data.types.session_key_derivation._serialize_json(
             value["session_key_derivation_attributes"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GenerateAuthRequestCryptogramInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateAuthRequestCryptogramInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transaction_data" in value:
         out["transaction_data"] = "*** Sensitive Data Redacted ***"
@@ -54,7 +54,7 @@ def redact_sensitive(value: GenerateAuthRequestCryptogramInput) -> dict[str, Any
         import capo_payment_cryptography_data.types.session_key_derivation
 
         out["session_key_derivation_attributes"] = (
-            capo_payment_cryptography_data.types.session_key_derivation.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_derivation._redact_sensitive(
                 value["session_key_derivation_attributes"]
             )
         )

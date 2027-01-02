@@ -45,14 +45,14 @@ class CommandPlugin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CommandPlugin:
+def _deserialize_aws_json_1_1(data: dict) -> CommandPlugin:
     out: CommandPlugin = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Status") is not None:
         import capo_ssm.types.command_plugin_status
 
-        out["status"] = capo_ssm.types.command_plugin_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.command_plugin_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusDetails") is not None:
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandPlugin:
         import capo_ssm.types.date_time
 
         out["response_start_date_time"] = (
-            capo_ssm.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
                 data["ResponseStartDateTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandPlugin:
         import capo_ssm.types.date_time
 
         out["response_finish_date_time"] = (
-            capo_ssm.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
                 data["ResponseFinishDateTime"]
             )
         )

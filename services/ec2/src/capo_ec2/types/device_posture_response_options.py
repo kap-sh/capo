@@ -18,14 +18,14 @@ class DevicePostureResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DevicePostureResponseOptions:
+def _deserialize_ec2_query(el: Element) -> DevicePostureResponseOptions:
     out: DevicePostureResponseOptions = {}  # type: ignore[typeddict-item]
     child_trust_providers = el.find("trustProviderSet")
     if child_trust_providers is not None:
         import capo_ec2.types.client_vpn_trust_provider_set
 
         out["trust_providers"] = (
-            capo_ec2.types.client_vpn_trust_provider_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_trust_provider_set._deserialize_ec2_query(
                 child_trust_providers
             )
         )

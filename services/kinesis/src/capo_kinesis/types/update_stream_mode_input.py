@@ -25,7 +25,7 @@ class UpdateStreamModeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStreamModeInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStreamModeInput) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     if "stream_id" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateStreamModeInput) -> dict:
     import capo_kinesis.types.stream_mode_details
 
     out["StreamModeDetails"] = (
-        capo_kinesis.types.stream_mode_details.serialize_aws_json_1_1(
+        capo_kinesis.types.stream_mode_details._serialize_aws_json_1_1(
             value["stream_mode_details"]
         )
     )

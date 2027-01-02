@@ -11,7 +11,7 @@ TestGridSessionArtifacts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TestGridSessionArtifacts:
+def _deserialize_aws_json_1_1(data: list) -> TestGridSessionArtifacts:
     import capo_device_farm.types.test_grid_session_artifact
 
     out: TestGridSessionArtifacts = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> TestGridSessionArtifacts:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.test_grid_session_artifact.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_artifact._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: TestGridSessionArtifacts) -> list[Any]:
+def _redact_sensitive(value: TestGridSessionArtifacts) -> list[Any]:
     import capo_device_farm.types.test_grid_session_artifact
 
     return [
-        capo_device_farm.types.test_grid_session_artifact.redact_sensitive(item)
+        capo_device_farm.types.test_grid_session_artifact._redact_sensitive(item)
         for item in value
     ]

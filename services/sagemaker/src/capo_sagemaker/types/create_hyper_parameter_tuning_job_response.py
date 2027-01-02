@@ -16,7 +16,7 @@ class CreateHyperParameterTuningJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateHyperParameterTuningJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateHyperParameterTuningJobResponse:
     out: CreateHyperParameterTuningJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("HyperParameterTuningJobArn") is not None:
         out["hyper_parameter_tuning_job_arn"] = data["HyperParameterTuningJobArn"]

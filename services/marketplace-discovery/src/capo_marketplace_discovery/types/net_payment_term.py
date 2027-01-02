@@ -20,7 +20,7 @@ class NetPaymentTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetPaymentTerm:
+def _deserialize_json(data: dict) -> NetPaymentTerm:
     out: NetPaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> NetPaymentTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:

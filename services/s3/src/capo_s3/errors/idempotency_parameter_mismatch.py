@@ -12,7 +12,7 @@ class IdempotencyParameterMismatch_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> IdempotencyParameterMismatch_:
+def _deserialize_xml(el: Element) -> IdempotencyParameterMismatch_:
     out: IdempotencyParameterMismatch_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class IdempotencyParameterMismatch(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "IdempotencyParameterMismatch":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

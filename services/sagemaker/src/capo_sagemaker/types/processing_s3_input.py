@@ -39,7 +39,7 @@ class ProcessingS3Input(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
         import capo_sagemaker.types.processing_s3_data_type
 
         out["S3DataType"] = (
-            capo_sagemaker.types.processing_s3_data_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_type._serialize_aws_json_1_1(
                 value["s3_data_type"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["S3InputMode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._serialize_aws_json_1_1(
                 value["s3_input_mode"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["S3DataDistributionType"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._serialize_aws_json_1_1(
                 value["s3_data_distribution_type"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_aws_json_1_1(value: ProcessingS3Input) -> dict:
         import capo_sagemaker.types.processing_s3_compression_type
 
         out["S3CompressionType"] = (
-            capo_sagemaker.types.processing_s3_compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_compression_type._serialize_aws_json_1_1(
                 value["s3_compression_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
     out: ProcessingS3Input = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
         import capo_sagemaker.types.processing_s3_data_type
 
         out["s3_data_type"] = (
-            capo_sagemaker.types.processing_s3_data_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_type._deserialize_aws_json_1_1(
                 data["S3DataType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["s3_input_mode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._deserialize_aws_json_1_1(
                 data["S3InputMode"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["s3_data_distribution_type"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._deserialize_aws_json_1_1(
                 data["S3DataDistributionType"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingS3Input:
         import capo_sagemaker.types.processing_s3_compression_type
 
         out["s3_compression_type"] = (
-            capo_sagemaker.types.processing_s3_compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_compression_type._deserialize_aws_json_1_1(
                 data["S3CompressionType"]
             )
         )

@@ -17,7 +17,7 @@ class ActionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTarget:
     out: ActionTarget = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionTarget:
+def _deserialize_cbor(data: dict) -> ActionTarget:
     out: ActionTarget = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]

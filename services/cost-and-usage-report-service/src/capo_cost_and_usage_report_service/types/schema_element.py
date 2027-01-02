@@ -11,9 +11,9 @@ SchemaElement: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaElement) -> str:
+def _serialize_aws_json_1_1(value: SchemaElement) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SchemaElement:
+def _deserialize_aws_json_1_1(data: str) -> SchemaElement:
     return cast(SchemaElement, data)

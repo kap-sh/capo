@@ -21,7 +21,7 @@ class GetThirdPartyFirewallAssociationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetThirdPartyFirewallAssociationStatusResponse:
     out: GetThirdPartyFirewallAssociationStatusResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.third_party_firewall_association_status
 
         out["third_party_firewall_status"] = (
-            capo_fms.types.third_party_firewall_association_status.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_association_status._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallStatus"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(
         import capo_fms.types.marketplace_subscription_onboarding_status
 
         out["marketplace_onboarding_status"] = (
-            capo_fms.types.marketplace_subscription_onboarding_status.deserialize_aws_json_1_1(
+            capo_fms.types.marketplace_subscription_onboarding_status._deserialize_aws_json_1_1(
                 data["MarketplaceOnboardingStatus"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetThirdPartyFirewallAssociationStatusResponse:
+def _deserialize_cbor(data: dict) -> GetThirdPartyFirewallAssociationStatusResponse:
     out: GetThirdPartyFirewallAssociationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThirdPartyFirewallStatus") is not None:
         import capo_fms.types.third_party_firewall_association_status
 
         out["third_party_firewall_status"] = (
-            capo_fms.types.third_party_firewall_association_status.deserialize_cbor(
+            capo_fms.types.third_party_firewall_association_status._deserialize_cbor(
                 data["ThirdPartyFirewallStatus"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> GetThirdPartyFirewallAssociationStatusRespon
         import capo_fms.types.marketplace_subscription_onboarding_status
 
         out["marketplace_onboarding_status"] = (
-            capo_fms.types.marketplace_subscription_onboarding_status.deserialize_cbor(
+            capo_fms.types.marketplace_subscription_onboarding_status._deserialize_cbor(
                 data["MarketplaceOnboardingStatus"]
             )
         )

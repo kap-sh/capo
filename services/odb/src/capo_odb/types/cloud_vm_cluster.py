@@ -142,7 +142,7 @@ class CloudVmCluster(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
+def _deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     out: CloudVmCluster = {}  # type: ignore[typeddict-item]
     if data.get("cloudVmClusterId") is not None:
         out["cloud_vm_cluster_id"] = data["cloudVmClusterId"]
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.storage_management_type
 
         out["storage_management_type"] = (
-            capo_odb.types.storage_management_type.deserialize_aws_json_1_0(
+            capo_odb.types.storage_management_type._deserialize_aws_json_1_0(
                 data["storageManagementType"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.vm_storage_type
 
         out["vm_file_system_storage_type"] = (
-            capo_odb.types.vm_storage_type.deserialize_aws_json_1_0(
+            capo_odb.types.vm_storage_type._deserialize_aws_json_1_0(
                 data["vmFileSystemStorageType"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.vm_storage_type
 
         out["vm_backup_storage_type"] = (
-            capo_odb.types.vm_storage_type.deserialize_aws_json_1_0(
+            capo_odb.types.vm_storage_type._deserialize_aws_json_1_0(
                 data["vmBackupStorageType"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.file_system_configuration_details_list
 
         out["file_system_configuration_details"] = (
-            capo_odb.types.file_system_configuration_details_list.deserialize_aws_json_1_0(
+            capo_odb.types.file_system_configuration_details_list._deserialize_aws_json_1_0(
                 data["fileSystemConfigurationDetails"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.data_collection_options
 
         out["data_collection_options"] = (
-            capo_odb.types.data_collection_options.deserialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._deserialize_aws_json_1_0(
                 data["dataCollectionOptions"]
             )
         )
@@ -219,14 +219,14 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("dbServers") is not None:
         import capo_odb.types.string_list
 
-        out["db_servers"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["db_servers"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["dbServers"]
         )
     if data.get("diskRedundancy") is not None:
         import capo_odb.types.disk_redundancy
 
         out["disk_redundancy"] = (
-            capo_odb.types.disk_redundancy.deserialize_aws_json_1_0(
+            capo_odb.types.disk_redundancy._deserialize_aws_json_1_0(
                 data["diskRedundancy"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.exadata_iorm_config
 
         out["iorm_config_cache"] = (
-            capo_odb.types.exadata_iorm_config.deserialize_aws_json_1_0(
+            capo_odb.types.exadata_iorm_config._deserialize_aws_json_1_0(
                 data["iormConfigCache"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("licenseModel") is not None:
         import capo_odb.types.license_model
 
-        out["license_model"] = capo_odb.types.license_model.deserialize_aws_json_1_0(
+        out["license_model"] = capo_odb.types.license_model._deserialize_aws_json_1_0(
             data["licenseModel"]
         )
     if data.get("listenerPort") is not None:
@@ -275,7 +275,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("scanIpIds") is not None:
         import capo_odb.types.string_list
 
-        out["scan_ip_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["scan_ip_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["scanIpIds"]
         )
     if data.get("shape") is not None:
@@ -284,7 +284,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
         import capo_odb.types.sensitive_string_list
 
         out["ssh_public_keys"] = (
-            capo_odb.types.sensitive_string_list.deserialize_aws_json_1_0(
+            capo_odb.types.sensitive_string_list._deserialize_aws_json_1_0(
                 data["sshPublicKeys"]
             )
         )
@@ -303,7 +303,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("vipIds") is not None:
         import capo_odb.types.string_list
 
-        out["vip_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["vip_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["vipIds"]
         )
     if data.get("odbNetworkId") is not None:
@@ -315,24 +315,24 @@ def deserialize_aws_json_1_0(data: dict) -> CloudVmCluster:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("iamRoles") is not None:
         import capo_odb.types.iam_role_list
 
-        out["iam_roles"] = capo_odb.types.iam_role_list.deserialize_aws_json_1_0(
+        out["iam_roles"] = capo_odb.types.iam_role_list._deserialize_aws_json_1_0(
             data["iamRoles"]
         )
     return out
 
 
-def redact_sensitive(value: CloudVmCluster) -> dict[str, Any]:
+def _redact_sensitive(value: CloudVmCluster) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssh_public_keys" in value:
         import capo_odb.types.sensitive_string_list
 
-        out["ssh_public_keys"] = capo_odb.types.sensitive_string_list.redact_sensitive(
+        out["ssh_public_keys"] = capo_odb.types.sensitive_string_list._redact_sensitive(
             value["ssh_public_keys"]
         )
     return out

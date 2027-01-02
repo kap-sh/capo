@@ -19,13 +19,13 @@ class ListConsumableResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConsumableResourcesResponse:
+def _deserialize_json(data: dict) -> ListConsumableResourcesResponse:
     out: ListConsumableResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResources") is not None:
         import capo_batch.types.consumable_resource_summary_list
 
         out["consumable_resources"] = (
-            capo_batch.types.consumable_resource_summary_list.deserialize_json(
+            capo_batch.types.consumable_resource_summary_list._deserialize_json(
                 data["consumableResources"]
             )
         )

@@ -9,12 +9,12 @@ LocaleList: TypeAlias = list["capo_lex_model_building_service.types.locale.Local
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LocaleList:
+def _deserialize_json(data: list) -> LocaleList:
     import capo_lex_model_building_service.types.locale
 
     out: LocaleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_model_building_service.types.locale.deserialize_json(item))
+        out.append(capo_lex_model_building_service.types.locale._deserialize_json(item))
     return out

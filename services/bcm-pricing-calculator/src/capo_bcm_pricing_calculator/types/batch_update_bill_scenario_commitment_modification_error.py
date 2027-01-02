@@ -21,7 +21,7 @@ class BatchUpdateBillScenarioCommitmentModificationError(TypedDict, closed=True)
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> BatchUpdateBillScenarioCommitmentModificationError:
     out: BatchUpdateBillScenarioCommitmentModificationError = {}  # type: ignore[typeddict-item]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_error_code
 
         out["error_code"] = (
-            capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_error_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_error_code._deserialize_aws_json_1_0(
                 data["errorCode"]
             )
         )

@@ -23,7 +23,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -36,7 +36,7 @@ def serialize_json(value: Action) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

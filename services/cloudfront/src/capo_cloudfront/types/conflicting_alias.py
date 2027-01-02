@@ -20,7 +20,7 @@ class ConflictingAlias(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConflictingAlias:
+def _deserialize_xml(el: Element) -> ConflictingAlias:
     out: ConflictingAlias = {}  # type: ignore[typeddict-item]
     child_alias = el.find("Alias")
     if child_alias is not None:

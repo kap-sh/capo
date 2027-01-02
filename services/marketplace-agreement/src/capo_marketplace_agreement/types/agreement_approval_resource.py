@@ -25,7 +25,7 @@ class AgreementApprovalResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalResource:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementApprovalResource:
     out: AgreementApprovalResource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementApprovalResource:
+def _deserialize_cbor(data: dict) -> AgreementApprovalResource:
     out: AgreementApprovalResource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

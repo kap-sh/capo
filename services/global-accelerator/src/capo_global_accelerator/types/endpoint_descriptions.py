@@ -11,7 +11,7 @@ EndpointDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> EndpointDescriptions:
     import capo_global_accelerator.types.endpoint_description
 
     out: EndpointDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EndpointDescriptions:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.endpoint_description.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_description._deserialize_aws_json_1_1(
                 item
             )
         )

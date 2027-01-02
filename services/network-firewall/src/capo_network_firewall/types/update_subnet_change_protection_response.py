@@ -23,7 +23,7 @@ class UpdateSubnetChangeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSubnetChangeProtectionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSubnetChangeProtectionResponse:
     out: UpdateSubnetChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSubnetChangeProtectionResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateSubnetChangeProtectionResponse:
+def _deserialize_cbor(data: dict) -> UpdateSubnetChangeProtectionResponse:
     out: UpdateSubnetChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]

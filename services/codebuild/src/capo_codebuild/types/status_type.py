@@ -13,18 +13,18 @@ StatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatusType) -> str:
+def _serialize_aws_json_1_1(value: StatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> StatusType:
+def _deserialize_aws_json_1_1(data: str) -> StatusType:
     return cast(StatusType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatusType) -> str:
+def _serialize_cbor(value: StatusType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> StatusType:
+def _deserialize_cbor(data: str) -> StatusType:
     return cast(StatusType, data)

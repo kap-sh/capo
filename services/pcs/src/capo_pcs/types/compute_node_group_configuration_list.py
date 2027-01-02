@@ -11,18 +11,20 @@ ComputeNodeGroupConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ComputeNodeGroupConfigurationList) -> list:
+def _serialize_aws_json_1_0(value: ComputeNodeGroupConfigurationList) -> list:
     import capo_pcs.types.compute_node_group_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_pcs.types.compute_node_group_configuration.serialize_aws_json_1_0(item)
+            capo_pcs.types.compute_node_group_configuration._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupConfigurationList:
+def _deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupConfigurationList:
     import capo_pcs.types.compute_node_group_configuration
 
     out: ComputeNodeGroupConfigurationList = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_pcs.types.compute_node_group_configuration.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_configuration._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -11,7 +11,7 @@ BatchPredictions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchPredictions:
+def _deserialize_aws_json_1_1(data: list) -> BatchPredictions:
     import capo_machine_learning.types.batch_prediction
 
     out: BatchPredictions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> BatchPredictions:
         if item is None:
             continue
         out.append(
-            capo_machine_learning.types.batch_prediction.deserialize_aws_json_1_1(item)
+            capo_machine_learning.types.batch_prediction._deserialize_aws_json_1_1(item)
         )
     return out

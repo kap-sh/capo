@@ -24,19 +24,19 @@ class UpdateScraperLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScraperLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateScraperLoggingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_amp.types.scraper_logging_destination
 
     out["loggingDestination"] = (
-        capo_amp.types.scraper_logging_destination.serialize_json(
+        capo_amp.types.scraper_logging_destination._serialize_json(
             value["logging_destination"]
         )
     )
     if "scraper_components" in value:
         import capo_amp.types.scraper_components
 
-        out["scraperComponents"] = capo_amp.types.scraper_components.serialize_json(
+        out["scraperComponents"] = capo_amp.types.scraper_components._serialize_json(
             value["scraper_components"]
         )
     return out

@@ -9,21 +9,21 @@ IndexActions: TypeAlias = list["capo_backup.types.index_action.IndexAction"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexActions) -> list:
+def _serialize_json(value: IndexActions) -> list:
     import capo_backup.types.index_action
 
     out: list = []
     for item in value:
-        out.append(capo_backup.types.index_action.serialize_json(item))
+        out.append(capo_backup.types.index_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IndexActions:
+def _deserialize_json(data: list) -> IndexActions:
     import capo_backup.types.index_action
 
     out: IndexActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.index_action.deserialize_json(item))
+        out.append(capo_backup.types.index_action._deserialize_json(item))
     return out

@@ -20,7 +20,7 @@ class UpdateGeofenceCollectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGeofenceCollectionResponse:
+def _deserialize_json(data: dict) -> UpdateGeofenceCollectionResponse:
     out: UpdateGeofenceCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectionName") is not None:
         out["collection_name"] = data["CollectionName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> UpdateGeofenceCollectionResponse:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> UpdateGeofenceCollectionResponse:
     return out
 
 
-def redact_sensitive(value: UpdateGeofenceCollectionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGeofenceCollectionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_time" in value:
         out["update_time"] = "*** Sensitive Data Redacted ***"

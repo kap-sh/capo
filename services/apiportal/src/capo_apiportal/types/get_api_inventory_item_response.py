@@ -16,12 +16,12 @@ class GetApiInventoryItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApiInventoryItemResponse:
+def _deserialize_json(data: dict) -> GetApiInventoryItemResponse:
     out: GetApiInventoryItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_apiportal.types.api_inventory_item_detail
 
-        out["item"] = capo_apiportal.types.api_inventory_item_detail.deserialize_json(
+        out["item"] = capo_apiportal.types.api_inventory_item_detail._deserialize_json(
             data["item"]
         )
     else:

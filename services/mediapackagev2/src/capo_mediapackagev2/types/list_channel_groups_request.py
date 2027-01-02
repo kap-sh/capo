@@ -18,6 +18,6 @@ class ListChannelGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChannelGroupsRequest) -> dict:
+def _serialize_json(value: ListChannelGroupsRequest) -> dict:
     out: dict = {}
     return out

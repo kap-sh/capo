@@ -27,7 +27,7 @@ class AggregateConformancePackComplianceFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateConformancePackComplianceFilters) -> dict:
+def _serialize_aws_json_1_1(value: AggregateConformancePackComplianceFilters) -> dict:
     out: dict = {}
     if "conformance_pack_name" in value:
         out["ConformancePackName"] = value["conformance_pack_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: AggregateConformancePackComplianceFilters) -> 
         import capo_config_service.types.conformance_pack_compliance_type
 
         out["ComplianceType"] = (
-            capo_config_service.types.conformance_pack_compliance_type.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_type._serialize_aws_json_1_1(
                 value["compliance_type"]
             )
         )

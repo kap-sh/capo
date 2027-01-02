@@ -14,22 +14,22 @@ class TableStyleTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableStyleTarget) -> dict:
+def _serialize_json(value: TableStyleTarget) -> dict:
     out: dict = {}
     import capo_quicksight.types.styled_cell_type
 
-    out["CellType"] = capo_quicksight.types.styled_cell_type.serialize_json(
+    out["CellType"] = capo_quicksight.types.styled_cell_type._serialize_json(
         value["cell_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TableStyleTarget:
+def _deserialize_json(data: dict) -> TableStyleTarget:
     out: TableStyleTarget = {}  # type: ignore[typeddict-item]
     if data.get("CellType") is not None:
         import capo_quicksight.types.styled_cell_type
 
-        out["cell_type"] = capo_quicksight.types.styled_cell_type.deserialize_json(
+        out["cell_type"] = capo_quicksight.types.styled_cell_type._deserialize_json(
             data["CellType"]
         )
     else:

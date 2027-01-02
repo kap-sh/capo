@@ -16,12 +16,12 @@ class ImportAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAppResponse:
+def _deserialize_json(data: dict) -> ImportAppResponse:
     out: ImportAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_resiliencehubv2.types.service
 
-        out["service"] = capo_resiliencehubv2.types.service.deserialize_json(
+        out["service"] = capo_resiliencehubv2.types.service._deserialize_json(
             data["service"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> ImportAppResponse:
     return out
 
 
-def redact_sensitive(value: ImportAppResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ImportAppResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service" in value:
         import capo_resiliencehubv2.types.service
 
-        out["service"] = capo_resiliencehubv2.types.service.redact_sensitive(
+        out["service"] = capo_resiliencehubv2.types.service._redact_sensitive(
             value["service"]
         )
     return out

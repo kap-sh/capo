@@ -80,7 +80,7 @@ OAuthVendorConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
+def _serialize_json(value: OAuthVendorConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OAuthVendorConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -89,7 +89,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.github_o_auth_configuration_input
 
         return {
-            "githubConfiguration": capo_credentialbroker_control.types.github_o_auth_configuration_input.serialize_json(
+            "githubConfiguration": capo_credentialbroker_control.types.github_o_auth_configuration_input._serialize_json(
                 value["githubConfiguration"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.google_o_auth_configuration_input
 
         return {
-            "googleConfiguration": capo_credentialbroker_control.types.google_o_auth_configuration_input.serialize_json(
+            "googleConfiguration": capo_credentialbroker_control.types.google_o_auth_configuration_input._serialize_json(
                 value["googleConfiguration"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.cognito_o_auth_configuration_input
 
         return {
-            "cognitoConfiguration": capo_credentialbroker_control.types.cognito_o_auth_configuration_input.serialize_json(
+            "cognitoConfiguration": capo_credentialbroker_control.types.cognito_o_auth_configuration_input._serialize_json(
                 value["cognitoConfiguration"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.microsoft_o_auth_configuration_input
 
         return {
-            "microsoftConfiguration": capo_credentialbroker_control.types.microsoft_o_auth_configuration_input.serialize_json(
+            "microsoftConfiguration": capo_credentialbroker_control.types.microsoft_o_auth_configuration_input._serialize_json(
                 value["microsoftConfiguration"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.atlassian_o_auth_configuration_input
 
         return {
-            "atlassianConfiguration": capo_credentialbroker_control.types.atlassian_o_auth_configuration_input.serialize_json(
+            "atlassianConfiguration": capo_credentialbroker_control.types.atlassian_o_auth_configuration_input._serialize_json(
                 value["atlassianConfiguration"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.okta_o_auth_configuration_input
 
         return {
-            "oktaConfiguration": capo_credentialbroker_control.types.okta_o_auth_configuration_input.serialize_json(
+            "oktaConfiguration": capo_credentialbroker_control.types.okta_o_auth_configuration_input._serialize_json(
                 value["oktaConfiguration"]
             )
         }
@@ -137,7 +137,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.slack_o_auth_configuration_input
 
         return {
-            "slackConfiguration": capo_credentialbroker_control.types.slack_o_auth_configuration_input.serialize_json(
+            "slackConfiguration": capo_credentialbroker_control.types.slack_o_auth_configuration_input._serialize_json(
                 value["slackConfiguration"]
             )
         }
@@ -145,7 +145,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.salesforce_o_auth_configuration_input
 
         return {
-            "salesforceConfiguration": capo_credentialbroker_control.types.salesforce_o_auth_configuration_input.serialize_json(
+            "salesforceConfiguration": capo_credentialbroker_control.types.salesforce_o_auth_configuration_input._serialize_json(
                 value["salesforceConfiguration"]
             )
         }
@@ -153,7 +153,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.linkedin_o_auth_configuration_input
 
         return {
-            "linkedinConfiguration": capo_credentialbroker_control.types.linkedin_o_auth_configuration_input.serialize_json(
+            "linkedinConfiguration": capo_credentialbroker_control.types.linkedin_o_auth_configuration_input._serialize_json(
                 value["linkedinConfiguration"]
             )
         }
@@ -161,7 +161,7 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.custom_o_auth_configuration_input
 
         return {
-            "customConfiguration": capo_credentialbroker_control.types.custom_o_auth_configuration_input.serialize_json(
+            "customConfiguration": capo_credentialbroker_control.types.custom_o_auth_configuration_input._serialize_json(
                 value["customConfiguration"]
             )
         }
@@ -169,13 +169,13 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         raise SerializationError("OAuthVendorConfigurationInput: no variant present")
 
 
-def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "githubConfiguration" in value:
         import capo_credentialbroker_control.types.github_o_auth_configuration_input
 
         out["githubConfiguration"] = (
-            capo_credentialbroker_control.types.github_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.github_o_auth_configuration_input._redact_sensitive(
                 value["githubConfiguration"]
             )
         )
@@ -183,7 +183,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.google_o_auth_configuration_input
 
         out["googleConfiguration"] = (
-            capo_credentialbroker_control.types.google_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.google_o_auth_configuration_input._redact_sensitive(
                 value["googleConfiguration"]
             )
         )
@@ -191,7 +191,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.cognito_o_auth_configuration_input
 
         out["cognitoConfiguration"] = (
-            capo_credentialbroker_control.types.cognito_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.cognito_o_auth_configuration_input._redact_sensitive(
                 value["cognitoConfiguration"]
             )
         )
@@ -199,7 +199,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.microsoft_o_auth_configuration_input
 
         out["microsoftConfiguration"] = (
-            capo_credentialbroker_control.types.microsoft_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.microsoft_o_auth_configuration_input._redact_sensitive(
                 value["microsoftConfiguration"]
             )
         )
@@ -207,7 +207,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.atlassian_o_auth_configuration_input
 
         out["atlassianConfiguration"] = (
-            capo_credentialbroker_control.types.atlassian_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.atlassian_o_auth_configuration_input._redact_sensitive(
                 value["atlassianConfiguration"]
             )
         )
@@ -215,7 +215,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.okta_o_auth_configuration_input
 
         out["oktaConfiguration"] = (
-            capo_credentialbroker_control.types.okta_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.okta_o_auth_configuration_input._redact_sensitive(
                 value["oktaConfiguration"]
             )
         )
@@ -223,7 +223,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.slack_o_auth_configuration_input
 
         out["slackConfiguration"] = (
-            capo_credentialbroker_control.types.slack_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.slack_o_auth_configuration_input._redact_sensitive(
                 value["slackConfiguration"]
             )
         )
@@ -231,7 +231,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.salesforce_o_auth_configuration_input
 
         out["salesforceConfiguration"] = (
-            capo_credentialbroker_control.types.salesforce_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.salesforce_o_auth_configuration_input._redact_sensitive(
                 value["salesforceConfiguration"]
             )
         )
@@ -239,7 +239,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.linkedin_o_auth_configuration_input
 
         out["linkedinConfiguration"] = (
-            capo_credentialbroker_control.types.linkedin_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.linkedin_o_auth_configuration_input._redact_sensitive(
                 value["linkedinConfiguration"]
             )
         )
@@ -247,7 +247,7 @@ def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:
         import capo_credentialbroker_control.types.custom_o_auth_configuration_input
 
         out["customConfiguration"] = (
-            capo_credentialbroker_control.types.custom_o_auth_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.custom_o_auth_configuration_input._redact_sensitive(
                 value["customConfiguration"]
             )
         )

@@ -11,7 +11,7 @@ CostCategoryReferencesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostCategoryReferencesList:
+def _deserialize_aws_json_1_1(data: list) -> CostCategoryReferencesList:
     import capo_cost_explorer.types.cost_category_reference
 
     out: CostCategoryReferencesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostCategoryReferencesList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_category_reference.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_reference._deserialize_aws_json_1_1(
                 item
             )
         )

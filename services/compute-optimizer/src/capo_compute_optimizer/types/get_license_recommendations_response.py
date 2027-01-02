@@ -24,7 +24,7 @@ class GetLicenseRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetLicenseRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetLicenseRecommendationsResponse:
     out: GetLicenseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetLicenseRecommendationsResponse:
         import capo_compute_optimizer.types.license_recommendations
 
         out["license_recommendations"] = (
-            capo_compute_optimizer.types.license_recommendations.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_recommendations._deserialize_aws_json_1_0(
                 data["licenseRecommendations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetLicenseRecommendationsResponse:
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetLicenseRecommendationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetLicenseRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> GetLicenseRecommendationsResponse:
     out: GetLicenseRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GetLicenseRecommendationsResponse:
         import capo_compute_optimizer.types.license_recommendations
 
         out["license_recommendations"] = (
-            capo_compute_optimizer.types.license_recommendations.deserialize_cbor(
+            capo_compute_optimizer.types.license_recommendations._deserialize_cbor(
                 data["licenseRecommendations"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> GetLicenseRecommendationsResponse:
         import capo_compute_optimizer.types.get_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.get_recommendation_errors.deserialize_cbor(
+            capo_compute_optimizer.types.get_recommendation_errors._deserialize_cbor(
                 data["errors"]
             )
         )

@@ -18,13 +18,13 @@ class DescribeExtractionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeExtractionDefinitionResponse:
+def _deserialize_json(data: dict) -> DescribeExtractionDefinitionResponse:
     out: DescribeExtractionDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExtractionDefinition") is not None:
         import capo_connect.types.extraction_definition
 
         out["extraction_definition"] = (
-            capo_connect.types.extraction_definition.deserialize_json(
+            capo_connect.types.extraction_definition._deserialize_json(
                 data["ExtractionDefinition"]
             )
         )

@@ -13,7 +13,7 @@ FlexCostAllocationCostDimensionList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FlexCostAllocationCostDimensionList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,25 +23,25 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.flex_cost_allocation_cost_dimension
 
-        capo_ec2.types.flex_cost_allocation_cost_dimension.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_cost_dimension._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationCostDimensionList:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationCostDimensionList:
     import capo_ec2.types.flex_cost_allocation_cost_dimension
 
     out: FlexCostAllocationCostDimensionList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.flex_cost_allocation_cost_dimension.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_cost_dimension._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> FlexCostAllocationCostDimensionList:
     import capo_ec2.types.flex_cost_allocation_cost_dimension
@@ -49,7 +49,7 @@ def deserialize_ec2_query_flat(
     out: FlexCostAllocationCostDimensionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.flex_cost_allocation_cost_dimension.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_cost_dimension._deserialize_ec2_query(
                 child
             )
         )

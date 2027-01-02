@@ -9,9 +9,9 @@ AppComponentNameList: TypeAlias = list["capo_resiliencehub.types.string255.Strin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppComponentNameList) -> list:
+def _serialize_json(value: AppComponentNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AppComponentNameList:
+def _deserialize_json(data: list) -> AppComponentNameList:
     return [item for item in data if item is not None]

@@ -19,7 +19,7 @@ class BatchGetDevicePositionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetDevicePositionError:
+def _deserialize_json(data: dict) -> BatchGetDevicePositionError:
     out: BatchGetDevicePositionError = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> BatchGetDevicePositionError:
     if data.get("Error") is not None:
         import capo_location.types.batch_item_error
 
-        out["error"] = capo_location.types.batch_item_error.deserialize_json(
+        out["error"] = capo_location.types.batch_item_error._deserialize_json(
             data["Error"]
         )
     else:

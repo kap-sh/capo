@@ -34,7 +34,7 @@ class UpdateInvoiceUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateInvoiceUnitRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateInvoiceUnitRequest) -> dict:
     out: dict = {}
     out["InvoiceUnitArn"] = value["invoice_unit_arn"]
     if "description" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdateInvoiceUnitRequest) -> dict:
     if "rule" in value:
         import capo_invoicing.types.invoice_unit_rule
 
-        out["Rule"] = capo_invoicing.types.invoice_unit_rule.serialize_aws_json_1_0(
+        out["Rule"] = capo_invoicing.types.invoice_unit_rule._serialize_aws_json_1_0(
             value["rule"]
         )
     if "client_token" in value:

@@ -18,7 +18,7 @@ class EvaluationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationMetric:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationMetric:
     out: EvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("F1Score") is not None:
         out["f1_score"] = float(data["F1Score"])
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EvaluationMetric:
+def _deserialize_cbor(data: dict) -> EvaluationMetric:
     out: EvaluationMetric = {}  # type: ignore[typeddict-item]
     if data.get("F1Score") is not None:
         out["f1_score"] = float(data["F1Score"])

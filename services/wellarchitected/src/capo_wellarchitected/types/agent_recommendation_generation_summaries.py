@@ -11,7 +11,7 @@ AgentRecommendationGenerationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentRecommendationGenerationSummaries:
+def _deserialize_json(data: list) -> AgentRecommendationGenerationSummaries:
     import capo_wellarchitected.types.agent_recommendation_generation_summary
 
     out: AgentRecommendationGenerationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgentRecommendationGenerationSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.agent_recommendation_generation_summary.deserialize_json(
+            capo_wellarchitected.types.agent_recommendation_generation_summary._deserialize_json(
                 item
             )
         )

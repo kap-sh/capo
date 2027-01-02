@@ -158,7 +158,7 @@ class AsyncAccountAccessClient:
         # resources
         self.application = AsyncApplication(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -226,7 +226,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_account_access.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -277,7 +277,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_account_access.types.tag_resource_request.TagResourceRequest = {
@@ -329,7 +329,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_account_access.types.untag_resource_request.UntagResourceRequest = {
@@ -383,7 +383,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_account_access.types.create_application_request.CreateApplicationRequest = {
@@ -435,7 +435,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_account_access.types.get_application_request.GetApplicationRequest = {
@@ -545,7 +545,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_account_access.types.delete_application_request.DeleteApplicationRequest = {
@@ -598,7 +598,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_account_access.types.list_applications_request.ListApplicationsRequest = {}
@@ -676,7 +676,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEntitlement")
         )
         input_: capo_account_access.types.create_entitlement_request.CreateEntitlementRequest = {
@@ -730,7 +730,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntitlement")
         )
         input_: capo_account_access.types.delete_entitlement_request.DeleteEntitlementRequest = {
@@ -783,7 +783,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntitlement")
         )
         input_: capo_account_access.types.get_entitlement_request.GetEntitlementRequest = {
@@ -842,7 +842,7 @@ class AsyncAccountAccessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitlements")
         )
         input_: capo_account_access.types.list_entitlements_request.ListEntitlementsRequest = {

@@ -82,11 +82,13 @@ class CreateManagedThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateManagedThingRequest) -> dict:
+def _serialize_json(value: CreateManagedThingRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.role
 
-    out["Role"] = capo_iot_managed_integrations.types.role.serialize_json(value["role"])
+    out["Role"] = capo_iot_managed_integrations.types.role._serialize_json(
+        value["role"]
+    )
     if "owner" in value:
         out["Owner"] = value["owner"]
     if "credential_locker_id" in value:
@@ -95,7 +97,7 @@ def serialize_json(value: CreateManagedThingRequest) -> dict:
     import capo_iot_managed_integrations.types.auth_material_type
 
     out["AuthenticationMaterialType"] = (
-        capo_iot_managed_integrations.types.auth_material_type.serialize_json(
+        capo_iot_managed_integrations.types.auth_material_type._serialize_json(
             value["authentication_material_type"]
         )
     )
@@ -103,7 +105,7 @@ def serialize_json(value: CreateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration
 
         out["WiFiSimpleSetupConfiguration"] = (
-            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.serialize_json(
+            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration._serialize_json(
                 value["wi_fi_simple_setup_configuration"]
             )
         )
@@ -119,7 +121,7 @@ def serialize_json(value: CreateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.capability_report
 
         out["CapabilityReport"] = (
-            capo_iot_managed_integrations.types.capability_report.serialize_json(
+            capo_iot_managed_integrations.types.capability_report._serialize_json(
                 value["capability_report"]
             )
         )
@@ -127,7 +129,7 @@ def serialize_json(value: CreateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.capability_schemas
 
         out["CapabilitySchemas"] = (
-            capo_iot_managed_integrations.types.capability_schemas.serialize_json(
+            capo_iot_managed_integrations.types.capability_schemas._serialize_json(
                 value["capability_schemas"]
             )
         )
@@ -140,19 +142,19 @@ def serialize_json(value: CreateManagedThingRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     if "meta_data" in value:
         import capo_iot_managed_integrations.types.meta_data
 
-        out["MetaData"] = capo_iot_managed_integrations.types.meta_data.serialize_json(
+        out["MetaData"] = capo_iot_managed_integrations.types.meta_data._serialize_json(
             value["meta_data"]
         )
     return out
 
 
-def redact_sensitive(value: CreateManagedThingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateManagedThingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner" in value:
         out["owner"] = "*** Sensitive Data Redacted ***"

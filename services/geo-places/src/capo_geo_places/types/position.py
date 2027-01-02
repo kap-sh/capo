@@ -6,7 +6,7 @@ Position: TypeAlias = list["float"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Position) -> list:
+def _serialize_json(value: Position) -> list:
     return [
         (
             "NaN"
@@ -21,5 +21,5 @@ def serialize_json(value: Position) -> list:
     ]
 
 
-def deserialize_json(data: list) -> Position:
+def _deserialize_json(data: list) -> Position:
     return [float(item) for item in data if item is not None]

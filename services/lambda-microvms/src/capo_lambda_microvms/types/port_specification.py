@@ -33,7 +33,7 @@ PortSpecification: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortSpecification) -> dict:
+def _serialize_json(value: PortSpecification) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PortSpecification: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: PortSpecification) -> dict:
         import capo_lambda_microvms.types.port_range
 
         return {
-            "range": capo_lambda_microvms.types.port_range.serialize_json(
+            "range": capo_lambda_microvms.types.port_range._serialize_json(
                 value["range"]
             )
         }

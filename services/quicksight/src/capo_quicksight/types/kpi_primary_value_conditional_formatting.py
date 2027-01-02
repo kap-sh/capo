@@ -21,32 +21,32 @@ class KPIPrimaryValueConditionalFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPIPrimaryValueConditionalFormatting) -> dict:
+def _serialize_json(value: KPIPrimaryValueConditionalFormatting) -> dict:
     out: dict = {}
     if "text_color" in value:
         import capo_quicksight.types.conditional_formatting_color
 
         out["TextColor"] = (
-            capo_quicksight.types.conditional_formatting_color.serialize_json(
+            capo_quicksight.types.conditional_formatting_color._serialize_json(
                 value["text_color"]
             )
         )
     if "icon" in value:
         import capo_quicksight.types.conditional_formatting_icon
 
-        out["Icon"] = capo_quicksight.types.conditional_formatting_icon.serialize_json(
+        out["Icon"] = capo_quicksight.types.conditional_formatting_icon._serialize_json(
             value["icon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPIPrimaryValueConditionalFormatting:
+def _deserialize_json(data: dict) -> KPIPrimaryValueConditionalFormatting:
     out: KPIPrimaryValueConditionalFormatting = {}  # type: ignore[typeddict-item]
     if data.get("TextColor") is not None:
         import capo_quicksight.types.conditional_formatting_color
 
         out["text_color"] = (
-            capo_quicksight.types.conditional_formatting_color.deserialize_json(
+            capo_quicksight.types.conditional_formatting_color._deserialize_json(
                 data["TextColor"]
             )
         )
@@ -54,20 +54,20 @@ def deserialize_json(data: dict) -> KPIPrimaryValueConditionalFormatting:
         import capo_quicksight.types.conditional_formatting_icon
 
         out["icon"] = (
-            capo_quicksight.types.conditional_formatting_icon.deserialize_json(
+            capo_quicksight.types.conditional_formatting_icon._deserialize_json(
                 data["Icon"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KPIPrimaryValueConditionalFormatting) -> dict[str, Any]:
+def _redact_sensitive(value: KPIPrimaryValueConditionalFormatting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_color" in value:
         import capo_quicksight.types.conditional_formatting_color
 
         out["text_color"] = (
-            capo_quicksight.types.conditional_formatting_color.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_color._redact_sensitive(
                 value["text_color"]
             )
         )
@@ -75,7 +75,7 @@ def redact_sensitive(value: KPIPrimaryValueConditionalFormatting) -> dict[str, A
         import capo_quicksight.types.conditional_formatting_icon
 
         out["icon"] = (
-            capo_quicksight.types.conditional_formatting_icon.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_icon._redact_sensitive(
                 value["icon"]
             )
         )

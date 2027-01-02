@@ -9,12 +9,12 @@ StorageTypeList: TypeAlias = list["capo_opensearch.types.storage_type.StorageTyp
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageTypeList:
+def _deserialize_json(data: list) -> StorageTypeList:
     import capo_opensearch.types.storage_type
 
     out: StorageTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.storage_type.deserialize_json(item))
+        out.append(capo_opensearch.types.storage_type._deserialize_json(item))
     return out

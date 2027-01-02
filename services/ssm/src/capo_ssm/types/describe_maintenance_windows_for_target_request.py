@@ -27,15 +27,15 @@ class DescribeMaintenanceWindowsForTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMaintenanceWindowsForTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMaintenanceWindowsForTargetRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.targets
 
-    out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+    out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(value["targets"])
     import capo_ssm.types.maintenance_window_resource_type
 
     out["ResourceType"] = (
-        capo_ssm.types.maintenance_window_resource_type.serialize_aws_json_1_1(
+        capo_ssm.types.maintenance_window_resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )

@@ -22,12 +22,12 @@ class DiffChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiffChange:
+def _deserialize_aws_json_1_1(data: dict) -> DiffChange:
     out: DiffChange = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codecommit.types.diff_change_type
 
-        out["type"] = capo_codecommit.types.diff_change_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codecommit.types.diff_change_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("beforeLineNumber") is not None:

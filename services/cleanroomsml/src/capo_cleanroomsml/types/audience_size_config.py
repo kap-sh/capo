@@ -17,28 +17,32 @@ class AudienceSizeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceSizeConfig) -> dict:
+def _serialize_json(value: AudienceSizeConfig) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.audience_size_type
 
-    out["audienceSizeType"] = capo_cleanroomsml.types.audience_size_type.serialize_json(
-        value["audience_size_type"]
+    out["audienceSizeType"] = (
+        capo_cleanroomsml.types.audience_size_type._serialize_json(
+            value["audience_size_type"]
+        )
     )
     import capo_cleanroomsml.types.audience_size_bins
 
-    out["audienceSizeBins"] = capo_cleanroomsml.types.audience_size_bins.serialize_json(
-        value["audience_size_bins"]
+    out["audienceSizeBins"] = (
+        capo_cleanroomsml.types.audience_size_bins._serialize_json(
+            value["audience_size_bins"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudienceSizeConfig:
+def _deserialize_json(data: dict) -> AudienceSizeConfig:
     out: AudienceSizeConfig = {}  # type: ignore[typeddict-item]
     if data.get("audienceSizeType") is not None:
         import capo_cleanroomsml.types.audience_size_type
 
         out["audience_size_type"] = (
-            capo_cleanroomsml.types.audience_size_type.deserialize_json(
+            capo_cleanroomsml.types.audience_size_type._deserialize_json(
                 data["audienceSizeType"]
             )
         )
@@ -52,7 +56,7 @@ def deserialize_json(data: dict) -> AudienceSizeConfig:
         import capo_cleanroomsml.types.audience_size_bins
 
         out["audience_size_bins"] = (
-            capo_cleanroomsml.types.audience_size_bins.deserialize_json(
+            capo_cleanroomsml.types.audience_size_bins._deserialize_json(
                 data["audienceSizeBins"]
             )
         )

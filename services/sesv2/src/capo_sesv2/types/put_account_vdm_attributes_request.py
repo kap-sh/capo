@@ -14,11 +14,11 @@ class PutAccountVdmAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountVdmAttributesRequest) -> dict:
+def _serialize_json(value: PutAccountVdmAttributesRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.vdm_attributes
 
-    out["VdmAttributes"] = capo_sesv2.types.vdm_attributes.serialize_json(
+    out["VdmAttributes"] = capo_sesv2.types.vdm_attributes._serialize_json(
         value["vdm_attributes"]
     )
     return out

@@ -25,18 +25,18 @@ class BackupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: BackupConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_healthlake.types.backup_status
 
-        out["Status"] = capo_healthlake.types.backup_status.serialize_aws_json_1_0(
+        out["Status"] = capo_healthlake.types.backup_status._serialize_aws_json_1_0(
             value["status"]
         )
     if "backup_type" in value:
         import capo_healthlake.types.backup_type
 
-        out["BackupType"] = capo_healthlake.types.backup_type.serialize_aws_json_1_0(
+        out["BackupType"] = capo_healthlake.types.backup_type._serialize_aws_json_1_0(
             value["backup_type"]
         )
     if "retention_period_in_days" in value:
@@ -45,19 +45,21 @@ def serialize_aws_json_1_0(value: BackupConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BackupConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> BackupConfiguration:
     out: BackupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_healthlake.types.backup_status
 
-        out["status"] = capo_healthlake.types.backup_status.deserialize_aws_json_1_0(
+        out["status"] = capo_healthlake.types.backup_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     if data.get("BackupType") is not None:
         import capo_healthlake.types.backup_type
 
-        out["backup_type"] = capo_healthlake.types.backup_type.deserialize_aws_json_1_0(
-            data["BackupType"]
+        out["backup_type"] = (
+            capo_healthlake.types.backup_type._deserialize_aws_json_1_0(
+                data["BackupType"]
+            )
         )
     if data.get("RetentionPeriodInDays") is not None:
         out["retention_period_in_days"] = data["RetentionPeriodInDays"]

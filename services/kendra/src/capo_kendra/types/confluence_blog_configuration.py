@@ -16,26 +16,26 @@ class ConfluenceBlogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceBlogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConfluenceBlogConfiguration) -> dict:
     out: dict = {}
     if "blog_field_mappings" in value:
         import capo_kendra.types.confluence_blog_field_mappings_list
 
         out["BlogFieldMappings"] = (
-            capo_kendra.types.confluence_blog_field_mappings_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_field_mappings_list._serialize_aws_json_1_1(
                 value["blog_field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluenceBlogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluenceBlogConfiguration:
     out: ConfluenceBlogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BlogFieldMappings") is not None:
         import capo_kendra.types.confluence_blog_field_mappings_list
 
         out["blog_field_mappings"] = (
-            capo_kendra.types.confluence_blog_field_mappings_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_blog_field_mappings_list._deserialize_aws_json_1_1(
                 data["BlogFieldMappings"]
             )
         )

@@ -25,13 +25,15 @@ class LambdaParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaParameters) -> dict:
+def _serialize_cbor(value: LambdaParameters) -> dict:
     out: dict = {}
     if "invocation_type" in value:
         import capo_eventbridgev2.types.invocation_type
 
-        out["InvocationType"] = capo_eventbridgev2.types.invocation_type.serialize_cbor(
-            value["invocation_type"]
+        out["InvocationType"] = (
+            capo_eventbridgev2.types.invocation_type._serialize_cbor(
+                value["invocation_type"]
+            )
         )
     if "qualifier" in value:
         out["Qualifier"] = value["qualifier"]
@@ -44,13 +46,13 @@ def serialize_cbor(value: LambdaParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> LambdaParameters:
+def _deserialize_cbor(data: dict) -> LambdaParameters:
     out: LambdaParameters = {}  # type: ignore[typeddict-item]
     if data.get("InvocationType") is not None:
         import capo_eventbridgev2.types.invocation_type
 
         out["invocation_type"] = (
-            capo_eventbridgev2.types.invocation_type.deserialize_cbor(
+            capo_eventbridgev2.types.invocation_type._deserialize_cbor(
                 data["InvocationType"]
             )
         )

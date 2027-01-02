@@ -11,12 +11,12 @@ DatabaseSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatabaseSummaryList:
+def _deserialize_json(data: list) -> DatabaseSummaryList:
     import capo_ssm_sap.types.database_summary
 
     out: DatabaseSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.database_summary.deserialize_json(item))
+        out.append(capo_ssm_sap.types.database_summary._deserialize_json(item))
     return out

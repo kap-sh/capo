@@ -19,21 +19,21 @@ class CreateAttendeeRequestItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAttendeeRequestItem) -> dict:
+def _serialize_json(value: CreateAttendeeRequestItem) -> dict:
     out: dict = {}
     out["ExternalUserId"] = value["external_user_id"]
     if "capabilities" in value:
         import capo_chime_sdk_meetings.types.attendee_capabilities
 
         out["Capabilities"] = (
-            capo_chime_sdk_meetings.types.attendee_capabilities.serialize_json(
+            capo_chime_sdk_meetings.types.attendee_capabilities._serialize_json(
                 value["capabilities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAttendeeRequestItem) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAttendeeRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_user_id" in value:
         out["external_user_id"] = "*** Sensitive Data Redacted ***"

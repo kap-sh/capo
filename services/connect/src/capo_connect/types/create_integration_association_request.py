@@ -34,11 +34,11 @@ class CreateIntegrationAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationAssociationRequest) -> dict:
+def _serialize_json(value: CreateIntegrationAssociationRequest) -> dict:
     out: dict = {}
     import capo_connect.types.integration_type
 
-    out["IntegrationType"] = capo_connect.types.integration_type.serialize_json(
+    out["IntegrationType"] = capo_connect.types.integration_type._serialize_json(
         value["integration_type"]
     )
     out["IntegrationArn"] = value["integration_arn"]
@@ -49,11 +49,11 @@ def serialize_json(value: CreateIntegrationAssociationRequest) -> dict:
     if "source_type" in value:
         import capo_connect.types.source_type
 
-        out["SourceType"] = capo_connect.types.source_type.serialize_json(
+        out["SourceType"] = capo_connect.types.source_type._serialize_json(
             value["source_type"]
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

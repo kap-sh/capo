@@ -23,13 +23,13 @@ class WebRTCMeeting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WebRTCMeeting:
+def _deserialize_json(data: dict) -> WebRTCMeeting:
     out: WebRTCMeeting = {}  # type: ignore[typeddict-item]
     if data.get("MediaPlacement") is not None:
         import capo_connectparticipant.types.web_rtc_media_placement
 
         out["media_placement"] = (
-            capo_connectparticipant.types.web_rtc_media_placement.deserialize_json(
+            capo_connectparticipant.types.web_rtc_media_placement._deserialize_json(
                 data["MediaPlacement"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> WebRTCMeeting:
         import capo_connectparticipant.types.meeting_features_configuration
 
         out["meeting_features"] = (
-            capo_connectparticipant.types.meeting_features_configuration.deserialize_json(
+            capo_connectparticipant.types.meeting_features_configuration._deserialize_json(
                 data["MeetingFeatures"]
             )
         )

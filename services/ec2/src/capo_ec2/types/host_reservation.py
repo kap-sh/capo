@@ -53,7 +53,7 @@ class HostReservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HostReservation:
+def _deserialize_ec2_query(el: Element) -> HostReservation:
     out: HostReservation = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")
     if child_count is not None:
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> HostReservation:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )
@@ -74,12 +74,12 @@ def deserialize_ec2_query(el: Element) -> HostReservation:
     if child_end is not None:
         import capo_ec2.types.date_time
 
-        out["end"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end)
+        out["end"] = capo_ec2.types.date_time._deserialize_ec2_query(child_end)
     child_host_id_set = el.find("hostIdSet")
     if child_host_id_set is not None:
         import capo_ec2.types.response_host_id_set
 
-        out["host_id_set"] = capo_ec2.types.response_host_id_set.deserialize_ec2_query(
+        out["host_id_set"] = capo_ec2.types.response_host_id_set._deserialize_ec2_query(
             child_host_id_set
         )
     child_host_reservation_id = el.find("hostReservationId")
@@ -98,19 +98,19 @@ def deserialize_ec2_query(el: Element) -> HostReservation:
     if child_payment_option is not None:
         import capo_ec2.types.payment_option
 
-        out["payment_option"] = capo_ec2.types.payment_option.deserialize_ec2_query(
+        out["payment_option"] = capo_ec2.types.payment_option._deserialize_ec2_query(
             child_payment_option
         )
     child_start = el.find("start")
     if child_start is not None:
         import capo_ec2.types.date_time
 
-        out["start"] = capo_ec2.types.date_time.deserialize_ec2_query(child_start)
+        out["start"] = capo_ec2.types.date_time._deserialize_ec2_query(child_start)
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.reservation_state
 
-        out["state"] = capo_ec2.types.reservation_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.reservation_state._deserialize_ec2_query(
             child_state
         )
     child_upfront_price = el.find("upfrontPrice")
@@ -120,5 +120,5 @@ def deserialize_ec2_query(el: Element) -> HostReservation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

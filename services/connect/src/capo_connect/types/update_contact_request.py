@@ -52,7 +52,7 @@ class UpdateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactRequest) -> dict:
+def _serialize_json(value: UpdateContactRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -61,44 +61,46 @@ def serialize_json(value: UpdateContactRequest) -> dict:
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     if "queue_info" in value:
         import capo_connect.types.queue_info_input
 
-        out["QueueInfo"] = capo_connect.types.queue_info_input.serialize_json(
+        out["QueueInfo"] = capo_connect.types.queue_info_input._serialize_json(
             value["queue_info"]
         )
     if "user_info" in value:
         import capo_connect.types.user_info
 
-        out["UserInfo"] = capo_connect.types.user_info.serialize_json(
+        out["UserInfo"] = capo_connect.types.user_info._serialize_json(
             value["user_info"]
         )
     if "customer_endpoint" in value:
         import capo_connect.types.endpoint
 
-        out["CustomerEndpoint"] = capo_connect.types.endpoint.serialize_json(
+        out["CustomerEndpoint"] = capo_connect.types.endpoint._serialize_json(
             value["customer_endpoint"]
         )
     if "system_endpoint" in value:
         import capo_connect.types.endpoint
 
-        out["SystemEndpoint"] = capo_connect.types.endpoint.serialize_json(
+        out["SystemEndpoint"] = capo_connect.types.endpoint._serialize_json(
             value["system_endpoint"]
         )
     if "additional_recipients" in value:
         import capo_connect.types.nullable_additional_recipients
 
         out["AdditionalRecipients"] = (
-            capo_connect.types.nullable_additional_recipients.serialize_json(
+            capo_connect.types.nullable_additional_recipients._serialize_json(
                 value["additional_recipients"]
             )
         )
@@ -106,14 +108,14 @@ def serialize_json(value: UpdateContactRequest) -> dict:
         import capo_connect.types.agent_contact_handling_config
 
         out["AgentContactHandlingConfig"] = (
-            capo_connect.types.agent_contact_handling_config.serialize_json(
+            capo_connect.types.agent_contact_handling_config._serialize_json(
                 value["agent_contact_handling_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -123,7 +125,7 @@ def redact_sensitive(value: UpdateContactRequest) -> dict[str, Any]:
         import capo_connect.types.nullable_additional_recipients
 
         out["additional_recipients"] = (
-            capo_connect.types.nullable_additional_recipients.redact_sensitive(
+            capo_connect.types.nullable_additional_recipients._redact_sensitive(
                 value["additional_recipients"]
             )
         )

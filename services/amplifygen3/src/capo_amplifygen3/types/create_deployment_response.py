@@ -20,7 +20,7 @@ class CreateDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDeploymentResponse:
+def _deserialize_json(data: dict) -> CreateDeploymentResponse:
     out: CreateDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateDeploymentResponse:
     if data.get("Status") is not None:
         import capo_amplifygen3.types.deployment_status
 
-        out["status"] = capo_amplifygen3.types.deployment_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.deployment_status._deserialize_json(
             data["Status"]
         )
     else:

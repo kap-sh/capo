@@ -22,26 +22,26 @@ class InstanceGroupHealthCheckConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupHealthCheckConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InstanceGroupHealthCheckConfiguration) -> dict:
     out: dict = {}
     out["InstanceGroupName"] = value["instance_group_name"]
     if "instance_ids" in value:
         import capo_sagemaker.types.instance_ids
 
-        out["InstanceIds"] = capo_sagemaker.types.instance_ids.serialize_aws_json_1_1(
+        out["InstanceIds"] = capo_sagemaker.types.instance_ids._serialize_aws_json_1_1(
             value["instance_ids"]
         )
     import capo_sagemaker.types.deep_health_checks
 
     out["DeepHealthChecks"] = (
-        capo_sagemaker.types.deep_health_checks.serialize_aws_json_1_1(
+        capo_sagemaker.types.deep_health_checks._serialize_aws_json_1_1(
             value["deep_health_checks"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroupHealthCheckConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroupHealthCheckConfiguration:
     out: InstanceGroupHealthCheckConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:
         out["instance_group_name"] = data["InstanceGroupName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupHealthCheckConfiguratio
         import capo_sagemaker.types.instance_ids
 
         out["instance_ids"] = (
-            capo_sagemaker.types.instance_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_ids._deserialize_aws_json_1_1(
                 data["InstanceIds"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupHealthCheckConfiguratio
         import capo_sagemaker.types.deep_health_checks
 
         out["deep_health_checks"] = (
-            capo_sagemaker.types.deep_health_checks.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deep_health_checks._deserialize_aws_json_1_1(
                 data["DeepHealthChecks"]
             )
         )

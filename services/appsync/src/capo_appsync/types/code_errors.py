@@ -9,12 +9,12 @@ CodeErrors: TypeAlias = list["capo_appsync.types.code_error.CodeError"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeErrors:
+def _deserialize_json(data: list) -> CodeErrors:
     import capo_appsync.types.code_error
 
     out: CodeErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appsync.types.code_error.deserialize_json(item))
+        out.append(capo_appsync.types.code_error._deserialize_json(item))
     return out

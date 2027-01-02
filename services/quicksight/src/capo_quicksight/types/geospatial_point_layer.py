@@ -16,22 +16,22 @@ class GeospatialPointLayer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialPointLayer) -> dict:
+def _serialize_json(value: GeospatialPointLayer) -> dict:
     out: dict = {}
     import capo_quicksight.types.geospatial_point_style
 
-    out["Style"] = capo_quicksight.types.geospatial_point_style.serialize_json(
+    out["Style"] = capo_quicksight.types.geospatial_point_style._serialize_json(
         value["style"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialPointLayer:
+def _deserialize_json(data: dict) -> GeospatialPointLayer:
     out: GeospatialPointLayer = {}  # type: ignore[typeddict-item]
     if data.get("Style") is not None:
         import capo_quicksight.types.geospatial_point_style
 
-        out["style"] = capo_quicksight.types.geospatial_point_style.deserialize_json(
+        out["style"] = capo_quicksight.types.geospatial_point_style._deserialize_json(
             data["Style"]
         )
     else:

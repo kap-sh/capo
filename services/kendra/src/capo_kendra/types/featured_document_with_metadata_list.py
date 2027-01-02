@@ -11,7 +11,7 @@ FeaturedDocumentWithMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FeaturedDocumentWithMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> FeaturedDocumentWithMetadataList:
     import capo_kendra.types.featured_document_with_metadata
 
     out: FeaturedDocumentWithMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FeaturedDocumentWithMetadataList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.featured_document_with_metadata.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_document_with_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

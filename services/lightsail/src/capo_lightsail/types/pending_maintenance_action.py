@@ -19,7 +19,7 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
+def _deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
         import capo_lightsail.types.iso_date
 
         out["current_apply_date"] = (
-            capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
                 data["currentApplyDate"]
             )
         )

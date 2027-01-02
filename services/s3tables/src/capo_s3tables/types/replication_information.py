@@ -14,7 +14,7 @@ class ReplicationInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationInformation:
+def _deserialize_json(data: dict) -> ReplicationInformation:
     out: ReplicationInformation = {}  # type: ignore[typeddict-item]
     if data.get("sourceTableARN") is not None:
         out["source_table_arn"] = data["sourceTableARN"]

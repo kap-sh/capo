@@ -24,13 +24,13 @@ class UsageRecordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UsageRecordResult:
+def _deserialize_aws_json_1_1(data: dict) -> UsageRecordResult:
     out: UsageRecordResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageRecord") is not None:
         import capo_marketplace_metering.types.usage_record
 
         out["usage_record"] = (
-            capo_marketplace_metering.types.usage_record.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_record._deserialize_aws_json_1_1(
                 data["UsageRecord"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> UsageRecordResult:
         import capo_marketplace_metering.types.usage_record_result_status
 
         out["status"] = (
-            capo_marketplace_metering.types.usage_record_result_status.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_record_result_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

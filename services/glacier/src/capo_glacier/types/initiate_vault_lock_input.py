@@ -19,12 +19,12 @@ class InitiateVaultLockInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateVaultLockInput) -> dict:
+def _serialize_json(value: InitiateVaultLockInput) -> dict:
     out: dict = {}
     if "policy" in value:
         import capo_glacier.types.vault_lock_policy
 
-        out["policy"] = capo_glacier.types.vault_lock_policy.serialize_json(
+        out["policy"] = capo_glacier.types.vault_lock_policy._serialize_json(
             value["policy"]
         )
     return out

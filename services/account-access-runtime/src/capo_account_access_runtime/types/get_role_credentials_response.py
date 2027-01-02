@@ -16,20 +16,20 @@ class GetRoleCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRoleCredentialsResponse:
+def _deserialize_json(data: dict) -> GetRoleCredentialsResponse:
     out: GetRoleCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialsDetails") is not None:
         import capo_account_access_runtime.types.credentials_details
 
         out["credentials_details"] = (
-            capo_account_access_runtime.types.credentials_details.deserialize_json(
+            capo_account_access_runtime.types.credentials_details._deserialize_json(
                 data["credentialsDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetRoleCredentialsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRoleCredentialsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials_details" in value:
         out["credentials_details"] = "*** Sensitive Data Redacted ***"

@@ -11,13 +11,13 @@ BatchPutLimitEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutLimitEntries) -> list:
+def _serialize_json(value: BatchPutLimitEntries) -> list:
     import capo_bedrock_agentcore_control.types.batch_put_limit_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.batch_put_limit_entry.serialize_json(
+            capo_bedrock_agentcore_control.types.batch_put_limit_entry._serialize_json(
                 item
             )
         )

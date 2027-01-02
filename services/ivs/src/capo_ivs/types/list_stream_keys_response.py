@@ -17,12 +17,12 @@ class ListStreamKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamKeysResponse:
+def _deserialize_json(data: dict) -> ListStreamKeysResponse:
     out: ListStreamKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamKeys") is not None:
         import capo_ivs.types.stream_key_list
 
-        out["stream_keys"] = capo_ivs.types.stream_key_list.deserialize_json(
+        out["stream_keys"] = capo_ivs.types.stream_key_list._deserialize_json(
             data["streamKeys"]
         )
     else:

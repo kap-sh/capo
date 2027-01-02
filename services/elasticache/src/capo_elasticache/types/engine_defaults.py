@@ -26,7 +26,7 @@ class EngineDefaults(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EngineDefaults:
+def _deserialize_query(el: Element) -> EngineDefaults:
     out: EngineDefaults = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_family = el.find("CacheParameterGroupFamily")
     if child_cache_parameter_group_family is not None:
@@ -40,7 +40,7 @@ def deserialize_query(el: Element) -> EngineDefaults:
     if child_parameters is not None:
         import capo_elasticache.types.parameters_list
 
-        out["parameters"] = capo_elasticache.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_elasticache.types.parameters_list._deserialize_query(
             child_parameters
         )
     child_cache_node_type_specific_parameters = el.find(
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> EngineDefaults:
         import capo_elasticache.types.cache_node_type_specific_parameters_list
 
         out["cache_node_type_specific_parameters"] = (
-            capo_elasticache.types.cache_node_type_specific_parameters_list.deserialize_query(
+            capo_elasticache.types.cache_node_type_specific_parameters_list._deserialize_query(
                 child_cache_node_type_specific_parameters
             )
         )

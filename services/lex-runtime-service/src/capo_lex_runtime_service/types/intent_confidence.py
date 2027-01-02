@@ -14,7 +14,7 @@ class IntentConfidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentConfidence:
+def _deserialize_json(data: dict) -> IntentConfidence:
     out: IntentConfidence = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])

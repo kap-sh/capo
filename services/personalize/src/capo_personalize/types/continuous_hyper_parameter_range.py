@@ -20,7 +20,7 @@ class ContinuousHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinuousHyperParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: ContinuousHyperParameterRange) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ContinuousHyperParameterRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContinuousHyperParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> ContinuousHyperParameterRange:
     out: ContinuousHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

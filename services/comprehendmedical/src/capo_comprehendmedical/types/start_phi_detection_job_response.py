@@ -14,7 +14,7 @@ class StartPHIDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartPHIDetectionJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartPHIDetectionJobResponse:
     out: StartPHIDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartPHIDetectionJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartPHIDetectionJobResponse:
+def _deserialize_cbor(data: dict) -> StartPHIDetectionJobResponse:
     out: StartPHIDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

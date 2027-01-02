@@ -16,13 +16,13 @@ class DescribeConformancePacksFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConformancePacksFilters) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConformancePacksFilters) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_config_service.types.conformance_pack_type_list
 
         out["Types"] = (
-            capo_config_service.types.conformance_pack_type_list.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_type_list._serialize_aws_json_1_1(
                 value["types"]
             )
         )

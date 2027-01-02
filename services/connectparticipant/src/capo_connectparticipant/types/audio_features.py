@@ -16,13 +16,13 @@ class AudioFeatures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioFeatures:
+def _deserialize_json(data: dict) -> AudioFeatures:
     out: AudioFeatures = {}  # type: ignore[typeddict-item]
     if data.get("EchoReduction") is not None:
         import capo_connectparticipant.types.meeting_feature_status
 
         out["echo_reduction"] = (
-            capo_connectparticipant.types.meeting_feature_status.deserialize_json(
+            capo_connectparticipant.types.meeting_feature_status._deserialize_json(
                 data["EchoReduction"]
             )
         )

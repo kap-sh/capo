@@ -21,19 +21,19 @@ class KubeApiServerVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubeApiServerVersionConfig:
+def _deserialize_json(data: dict) -> KubeApiServerVersionConfig:
     out: KubeApiServerVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("eventTtl") is not None:
         import capo_eks.types.duration_parameter_config
 
-        out["event_ttl"] = capo_eks.types.duration_parameter_config.deserialize_json(
+        out["event_ttl"] = capo_eks.types.duration_parameter_config._deserialize_json(
             data["eventTtl"]
         )
     if data.get("serviceNodePortRange") is not None:
         import capo_eks.types.port_range_parameter_config
 
         out["service_node_port_range"] = (
-            capo_eks.types.port_range_parameter_config.deserialize_json(
+            capo_eks.types.port_range_parameter_config._deserialize_json(
                 data["serviceNodePortRange"]
             )
         )

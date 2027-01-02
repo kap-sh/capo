@@ -15,13 +15,13 @@ class DescribeServiceIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeServiceIntegrationResponse:
+def _deserialize_json(data: dict) -> DescribeServiceIntegrationResponse:
     out: DescribeServiceIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceIntegration") is not None:
         import capo_devops_guru.types.service_integration_config
 
         out["service_integration"] = (
-            capo_devops_guru.types.service_integration_config.deserialize_json(
+            capo_devops_guru.types.service_integration_config._deserialize_json(
                 data["ServiceIntegration"]
             )
         )

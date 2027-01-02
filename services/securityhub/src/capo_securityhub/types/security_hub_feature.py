@@ -9,9 +9,9 @@ SecurityHubFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityHubFeature) -> str:
+def _serialize_json(value: SecurityHubFeature) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SecurityHubFeature:
+def _deserialize_json(data: str) -> SecurityHubFeature:
     return cast(SecurityHubFeature, data)

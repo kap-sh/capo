@@ -26,7 +26,7 @@ class Retriever(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Retriever:
+def _deserialize_json(data: dict) -> Retriever:
     out: Retriever = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -35,11 +35,13 @@ def deserialize_json(data: dict) -> Retriever:
     if data.get("type") is not None:
         import capo_qbusiness.types.retriever_type
 
-        out["type"] = capo_qbusiness.types.retriever_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.retriever_type._deserialize_json(
+            data["type"]
+        )
     if data.get("status") is not None:
         import capo_qbusiness.types.retriever_status
 
-        out["status"] = capo_qbusiness.types.retriever_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.retriever_status._deserialize_json(
             data["status"]
         )
     if data.get("displayName") is not None:

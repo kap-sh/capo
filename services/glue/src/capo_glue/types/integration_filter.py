@@ -19,7 +19,7 @@ class IntegrationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationFilter) -> dict:
+def _serialize_aws_json_1_1(value: IntegrationFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: IntegrationFilter) -> dict:
         import capo_glue.types.integration_filter_values
 
         out["Values"] = (
-            capo_glue.types.integration_filter_values.serialize_aws_json_1_1(
+            capo_glue.types.integration_filter_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )

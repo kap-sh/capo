@@ -11,20 +11,20 @@ VPCFlowLogTagFieldSpecifications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VPCFlowLogTagFieldSpecifications) -> list:
+def _serialize_json(value: VPCFlowLogTagFieldSpecifications) -> list:
     import capo_observabilityadmin.types.vpc_flow_log_tag_field_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.vpc_flow_log_tag_field_specification.serialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_field_specification._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> VPCFlowLogTagFieldSpecifications:
+def _deserialize_json(data: list) -> VPCFlowLogTagFieldSpecifications:
     import capo_observabilityadmin.types.vpc_flow_log_tag_field_specification
 
     out: VPCFlowLogTagFieldSpecifications = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> VPCFlowLogTagFieldSpecifications:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.vpc_flow_log_tag_field_specification.deserialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_field_specification._deserialize_json(
                 item
             )
         )

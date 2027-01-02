@@ -9,9 +9,9 @@ TopicSortDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicSortDirection) -> str:
+def _serialize_json(value: TopicSortDirection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicSortDirection:
+def _deserialize_json(data: str) -> TopicSortDirection:
     return cast(TopicSortDirection, data)

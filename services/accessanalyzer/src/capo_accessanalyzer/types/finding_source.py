@@ -19,7 +19,7 @@ class FindingSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSource:
+def _deserialize_json(data: dict) -> FindingSource:
     out: FindingSource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> FindingSource:
         import capo_accessanalyzer.types.finding_source_detail
 
         out["detail"] = (
-            capo_accessanalyzer.types.finding_source_detail.deserialize_json(
+            capo_accessanalyzer.types.finding_source_detail._deserialize_json(
                 data["detail"]
             )
         )

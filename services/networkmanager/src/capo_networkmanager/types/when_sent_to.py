@@ -16,13 +16,13 @@ class WhenSentTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WhenSentTo:
+def _deserialize_json(data: dict) -> WhenSentTo:
     out: WhenSentTo = {}  # type: ignore[typeddict-item]
     if data.get("WhenSentToSegmentsList") is not None:
         import capo_networkmanager.types.when_sent_to_segments_list
 
         out["when_sent_to_segments_list"] = (
-            capo_networkmanager.types.when_sent_to_segments_list.deserialize_json(
+            capo_networkmanager.types.when_sent_to_segments_list._deserialize_json(
                 data["WhenSentToSegmentsList"]
             )
         )

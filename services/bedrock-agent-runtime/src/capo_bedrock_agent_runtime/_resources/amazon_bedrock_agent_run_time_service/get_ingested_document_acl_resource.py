@@ -77,11 +77,11 @@ class GetIngestedDocumentAclResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_ingested_document_acl_response
 
-            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIngestedDocumentAcl", redact_output=_redact_output),
         )
@@ -148,11 +148,11 @@ class AsyncGetIngestedDocumentAclResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.get_ingested_document_acl_response
 
-            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.get_ingested_document_acl_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIngestedDocumentAcl", redact_output=_redact_output),
         )

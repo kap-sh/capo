@@ -31,7 +31,7 @@ class InvoiceCurrencyAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoiceCurrencyAmount:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceCurrencyAmount:
     out: InvoiceCurrencyAmount = {}  # type: ignore[typeddict-item]
     if data.get("TotalAmount") is not None:
         out["total_amount"] = data["TotalAmount"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceCurrencyAmount:
         import capo_invoicing.types.amount_breakdown
 
         out["amount_breakdown"] = (
-            capo_invoicing.types.amount_breakdown.deserialize_aws_json_1_0(
+            capo_invoicing.types.amount_breakdown._deserialize_aws_json_1_0(
                 data["AmountBreakdown"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceCurrencyAmount:
         import capo_invoicing.types.currency_exchange_details
 
         out["currency_exchange_details"] = (
-            capo_invoicing.types.currency_exchange_details.deserialize_aws_json_1_0(
+            capo_invoicing.types.currency_exchange_details._deserialize_aws_json_1_0(
                 data["CurrencyExchangeDetails"]
             )
         )

@@ -26,19 +26,19 @@ class GeospatialColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialColor) -> dict:
+def _serialize_json(value: GeospatialColor) -> dict:
     out: dict = {}
     if "solid" in value:
         import capo_quicksight.types.geospatial_solid_color
 
-        out["Solid"] = capo_quicksight.types.geospatial_solid_color.serialize_json(
+        out["Solid"] = capo_quicksight.types.geospatial_solid_color._serialize_json(
             value["solid"]
         )
     if "gradient" in value:
         import capo_quicksight.types.geospatial_gradient_color
 
         out["Gradient"] = (
-            capo_quicksight.types.geospatial_gradient_color.serialize_json(
+            capo_quicksight.types.geospatial_gradient_color._serialize_json(
                 value["gradient"]
             )
         )
@@ -46,26 +46,26 @@ def serialize_json(value: GeospatialColor) -> dict:
         import capo_quicksight.types.geospatial_categorical_color
 
         out["Categorical"] = (
-            capo_quicksight.types.geospatial_categorical_color.serialize_json(
+            capo_quicksight.types.geospatial_categorical_color._serialize_json(
                 value["categorical"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialColor:
+def _deserialize_json(data: dict) -> GeospatialColor:
     out: GeospatialColor = {}  # type: ignore[typeddict-item]
     if data.get("Solid") is not None:
         import capo_quicksight.types.geospatial_solid_color
 
-        out["solid"] = capo_quicksight.types.geospatial_solid_color.deserialize_json(
+        out["solid"] = capo_quicksight.types.geospatial_solid_color._deserialize_json(
             data["Solid"]
         )
     if data.get("Gradient") is not None:
         import capo_quicksight.types.geospatial_gradient_color
 
         out["gradient"] = (
-            capo_quicksight.types.geospatial_gradient_color.deserialize_json(
+            capo_quicksight.types.geospatial_gradient_color._deserialize_json(
                 data["Gradient"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GeospatialColor:
         import capo_quicksight.types.geospatial_categorical_color
 
         out["categorical"] = (
-            capo_quicksight.types.geospatial_categorical_color.deserialize_json(
+            capo_quicksight.types.geospatial_categorical_color._deserialize_json(
                 data["Categorical"]
             )
         )

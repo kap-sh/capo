@@ -19,14 +19,14 @@ class OrderByElement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrderByElement) -> dict:
+def _serialize_aws_json_1_1(value: OrderByElement) -> dict:
     out: dict = {}
     out["fieldName"] = value["field_name"]
     if "sort_order" in value:
         import capo_application_discovery_service.types.order_string
 
         out["sortOrder"] = (
-            capo_application_discovery_service.types.order_string.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.order_string._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

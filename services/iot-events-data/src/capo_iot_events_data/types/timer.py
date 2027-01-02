@@ -17,7 +17,7 @@ class Timer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Timer:
+def _deserialize_json(data: dict) -> Timer:
     out: Timer = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> Timer:
     if data.get("timestamp") is not None:
         import capo_iot_events_data.types.timestamp
 
-        out["timestamp"] = capo_iot_events_data.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_iot_events_data.types.timestamp._deserialize_json(
             data["timestamp"]
         )
     else:

@@ -54,7 +54,7 @@ class CreateModelExplainabilityJobDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: CreateModelExplainabilityJobDefinitionRequest,
 ) -> dict:
     out: dict = {}
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.model_explainability_baseline_config
 
         out["ModelExplainabilityBaselineConfig"] = (
-            capo_sagemaker.types.model_explainability_baseline_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_explainability_baseline_config._serialize_aws_json_1_1(
                 value["model_explainability_baseline_config"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.model_explainability_app_specification
 
         out["ModelExplainabilityAppSpecification"] = (
-            capo_sagemaker.types.model_explainability_app_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_explainability_app_specification._serialize_aws_json_1_1(
                 value["model_explainability_app_specification"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.model_explainability_job_input
 
         out["ModelExplainabilityJobInput"] = (
-            capo_sagemaker.types.model_explainability_job_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_explainability_job_input._serialize_aws_json_1_1(
                 value["model_explainability_job_input"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.monitoring_output_config
 
         out["ModelExplainabilityJobOutputConfig"] = (
-            capo_sagemaker.types.monitoring_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_output_config._serialize_aws_json_1_1(
                 value["model_explainability_job_output_config"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.monitoring_resources
 
         out["JobResources"] = (
-            capo_sagemaker.types.monitoring_resources.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_resources._serialize_aws_json_1_1(
                 value["job_resources"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.monitoring_network_config
 
         out["NetworkConfig"] = (
-            capo_sagemaker.types.monitoring_network_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_network_config._serialize_aws_json_1_1(
                 value["network_config"]
             )
         )
@@ -114,14 +114,14 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.monitoring_stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.monitoring_stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

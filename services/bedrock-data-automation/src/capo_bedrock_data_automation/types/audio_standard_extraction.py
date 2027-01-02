@@ -15,25 +15,25 @@ class AudioStandardExtraction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioStandardExtraction) -> dict:
+def _serialize_json(value: AudioStandardExtraction) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.audio_extraction_category
 
     out["category"] = (
-        capo_bedrock_data_automation.types.audio_extraction_category.serialize_json(
+        capo_bedrock_data_automation.types.audio_extraction_category._serialize_json(
             value["category"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudioStandardExtraction:
+def _deserialize_json(data: dict) -> AudioStandardExtraction:
     out: AudioStandardExtraction = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_bedrock_data_automation.types.audio_extraction_category
 
         out["category"] = (
-            capo_bedrock_data_automation.types.audio_extraction_category.deserialize_json(
+            capo_bedrock_data_automation.types.audio_extraction_category._deserialize_json(
                 data["category"]
             )
         )

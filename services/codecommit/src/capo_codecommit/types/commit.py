@@ -30,7 +30,7 @@ class Commit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Commit:
+def _deserialize_aws_json_1_1(data: dict) -> Commit:
     out: Commit = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:
         out["commit_id"] = data["commitId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Commit:
     if data.get("parents") is not None:
         import capo_codecommit.types.parent_list
 
-        out["parents"] = capo_codecommit.types.parent_list.deserialize_aws_json_1_1(
+        out["parents"] = capo_codecommit.types.parent_list._deserialize_aws_json_1_1(
             data["parents"]
         )
     if data.get("message") is not None:
@@ -47,13 +47,13 @@ def deserialize_aws_json_1_1(data: dict) -> Commit:
     if data.get("author") is not None:
         import capo_codecommit.types.user_info
 
-        out["author"] = capo_codecommit.types.user_info.deserialize_aws_json_1_1(
+        out["author"] = capo_codecommit.types.user_info._deserialize_aws_json_1_1(
             data["author"]
         )
     if data.get("committer") is not None:
         import capo_codecommit.types.user_info
 
-        out["committer"] = capo_codecommit.types.user_info.deserialize_aws_json_1_1(
+        out["committer"] = capo_codecommit.types.user_info._deserialize_aws_json_1_1(
             data["committer"]
         )
     if data.get("additionalData") is not None:

@@ -21,12 +21,12 @@ DescribedConnectorEgressConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedConnectorEgressConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedConnectorEgressConfig:
     if data.get("VpcLattice") is not None:
         import capo_transfer.types.described_connector_vpc_lattice_egress_config
 
         return {
-            "VpcLattice": capo_transfer.types.described_connector_vpc_lattice_egress_config.deserialize_aws_json_1_1(
+            "VpcLattice": capo_transfer.types.described_connector_vpc_lattice_egress_config._deserialize_aws_json_1_1(
                 data["VpcLattice"]
             )
         }

@@ -21,7 +21,7 @@ class Target(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Target) -> dict:
+def _serialize_aws_json_1_1(value: Target) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["sourceReference"] = value["source_reference"]

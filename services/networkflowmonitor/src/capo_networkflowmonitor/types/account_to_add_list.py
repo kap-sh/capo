@@ -11,12 +11,12 @@ AccountToAddList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountToAddList:
+def _deserialize_json(data: list) -> AccountToAddList:
     import capo_networkflowmonitor.types.account_to_add
 
     out: AccountToAddList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkflowmonitor.types.account_to_add.deserialize_json(item))
+        out.append(capo_networkflowmonitor.types.account_to_add._deserialize_json(item))
     return out

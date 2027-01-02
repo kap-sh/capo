@@ -14,10 +14,10 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsResponse:
+def _deserialize_json(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_mq.types.__map_of__string
 
-        out["tags"] = capo_mq.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_mq.types.__map_of__string._deserialize_json(data["tags"])
     return out

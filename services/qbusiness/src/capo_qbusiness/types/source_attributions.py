@@ -11,7 +11,7 @@ SourceAttributions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SourceAttributions:
+def _deserialize_json(data: list) -> SourceAttributions:
     import capo_qbusiness.types.source_attribution
 
     out: SourceAttributions = []
@@ -19,5 +19,5 @@ def deserialize_json(data: list) -> SourceAttributions:
         if item is None:
             out.append(None)
             continue
-        out.append(capo_qbusiness.types.source_attribution.deserialize_json(item))
+        out.append(capo_qbusiness.types.source_attribution._deserialize_json(item))
     return out

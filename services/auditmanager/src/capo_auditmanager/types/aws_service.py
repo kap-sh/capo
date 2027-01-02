@@ -14,14 +14,14 @@ class AWSService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSService) -> dict:
+def _serialize_json(value: AWSService) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
     return out
 
 
-def deserialize_json(data: dict) -> AWSService:
+def _deserialize_json(data: dict) -> AWSService:
     out: AWSService = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]

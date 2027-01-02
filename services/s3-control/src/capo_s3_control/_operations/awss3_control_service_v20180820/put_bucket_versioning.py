@@ -97,7 +97,7 @@ def build_request(
     if "mfa" in input_:
         headers["x-amz-mfa"] = input_["mfa"]
     payload_root = Element("_")
-    capo_s3_control.types.versioning_configuration.serialize_xml(
+    capo_s3_control.types.versioning_configuration._serialize_xml(
         input_["versioning_configuration"], payload_root, "VersioningConfiguration"
     )
     body: bytes | None = tostring(payload_root[0])

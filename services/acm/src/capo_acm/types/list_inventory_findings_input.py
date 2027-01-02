@@ -23,13 +23,13 @@ class ListInventoryFindingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInventoryFindingsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListInventoryFindingsInput) -> dict:
     out: dict = {}
     out["CertificateIdentifier"] = value["certificate_identifier"]
     if "severity" in value:
         import capo_acm.types.finding_severity
 
-        out["Severity"] = capo_acm.types.finding_severity.serialize_aws_json_1_1(
+        out["Severity"] = capo_acm.types.finding_severity._serialize_aws_json_1_1(
             value["severity"]
         )
     if "max_results" in value:

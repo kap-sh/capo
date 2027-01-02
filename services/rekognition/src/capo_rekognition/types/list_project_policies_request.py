@@ -24,7 +24,7 @@ class ListProjectPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProjectPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProjectPoliciesRequest) -> dict:
     out: dict = {}
     out["ProjectArn"] = value["project_arn"]
     if "next_token" in value:

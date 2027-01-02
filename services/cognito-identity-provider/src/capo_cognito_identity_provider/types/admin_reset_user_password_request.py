@@ -29,7 +29,7 @@ class AdminResetUserPasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
         import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
 
         out["MessageAction"] = (
-            capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type._serialize_aws_json_1_1(
                 value["message_action"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminResetUserPasswordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminResetUserPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

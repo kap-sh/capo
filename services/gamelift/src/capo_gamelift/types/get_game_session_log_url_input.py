@@ -14,7 +14,7 @@ class GetGameSessionLogUrlInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGameSessionLogUrlInput) -> dict:
+def _serialize_aws_json_1_1(value: GetGameSessionLogUrlInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: GetGameSessionLogUrlInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetGameSessionLogUrlInput) -> dict:
+def _serialize_cbor(value: GetGameSessionLogUrlInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]

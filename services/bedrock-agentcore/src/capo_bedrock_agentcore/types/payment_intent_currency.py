@@ -10,9 +10,9 @@ PaymentIntentCurrency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentIntentCurrency) -> str:
+def _serialize_json(value: PaymentIntentCurrency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentIntentCurrency:
+def _deserialize_json(data: str) -> PaymentIntentCurrency:
     return cast(PaymentIntentCurrency, data)

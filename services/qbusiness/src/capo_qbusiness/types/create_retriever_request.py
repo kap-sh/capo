@@ -31,15 +31,15 @@ class CreateRetrieverRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRetrieverRequest) -> dict:
+def _serialize_json(value: CreateRetrieverRequest) -> dict:
     out: dict = {}
     import capo_qbusiness.types.retriever_type
 
-    out["type"] = capo_qbusiness.types.retriever_type.serialize_json(value["type"])
+    out["type"] = capo_qbusiness.types.retriever_type._serialize_json(value["type"])
     out["displayName"] = value["display_name"]
     import capo_qbusiness.types.retriever_configuration
 
-    out["configuration"] = capo_qbusiness.types.retriever_configuration.serialize_json(
+    out["configuration"] = capo_qbusiness.types.retriever_configuration._serialize_json(
         value["configuration"]
     )
     if "role_arn" in value:
@@ -49,5 +49,5 @@ def serialize_json(value: CreateRetrieverRequest) -> dict:
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     return out

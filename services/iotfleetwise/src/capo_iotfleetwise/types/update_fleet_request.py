@@ -17,7 +17,7 @@ class UpdateFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFleetRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateFleetRequest) -> dict:
     out: dict = {}
     out["fleetId"] = value["fleet_id"]
     if "description" in value:

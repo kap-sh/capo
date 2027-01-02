@@ -19,13 +19,13 @@ class LatestInPipelineExecutionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LatestInPipelineExecutionFilter) -> dict:
+def _serialize_aws_json_1_1(value: LatestInPipelineExecutionFilter) -> dict:
     out: dict = {}
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
     import capo_codepipeline.types.start_time_range
 
     out["startTimeRange"] = (
-        capo_codepipeline.types.start_time_range.serialize_aws_json_1_1(
+        capo_codepipeline.types.start_time_range._serialize_aws_json_1_1(
             value["start_time_range"]
         )
     )
@@ -33,12 +33,12 @@ def serialize_aws_json_1_1(value: LatestInPipelineExecutionFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LatestInPipelineExecutionFilter) -> dict:
+def _serialize_cbor(value: LatestInPipelineExecutionFilter) -> dict:
     out: dict = {}
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
     import capo_codepipeline.types.start_time_range
 
-    out["startTimeRange"] = capo_codepipeline.types.start_time_range.serialize_cbor(
+    out["startTimeRange"] = capo_codepipeline.types.start_time_range._serialize_cbor(
         value["start_time_range"]
     )
     return out

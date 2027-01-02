@@ -14,7 +14,7 @@ class RecommendationJobCompiledOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobCompiledOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobCompiledOutputConfig) -> dict:
     out: dict = {}
     if "s3_output_uri" in value:
         out["S3OutputUri"] = value["s3_output_uri"]

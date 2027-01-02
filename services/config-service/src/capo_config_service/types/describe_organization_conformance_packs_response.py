@@ -19,7 +19,7 @@ class DescribeOrganizationConformancePacksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeOrganizationConformancePacksResponse:
     out: DescribeOrganizationConformancePacksResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.organization_conformance_packs
 
         out["organization_conformance_packs"] = (
-            capo_config_service.types.organization_conformance_packs.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_conformance_packs._deserialize_aws_json_1_1(
                 data["OrganizationConformancePacks"]
             )
         )

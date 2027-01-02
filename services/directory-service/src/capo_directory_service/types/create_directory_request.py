@@ -39,7 +39,7 @@ class CreateDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDirectoryRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "short_name" in value:
@@ -49,28 +49,28 @@ def serialize_aws_json_1_1(value: CreateDirectoryRequest) -> dict:
         out["Description"] = value["description"]
     import capo_directory_service.types.directory_size
 
-    out["Size"] = capo_directory_service.types.directory_size.serialize_aws_json_1_1(
+    out["Size"] = capo_directory_service.types.directory_size._serialize_aws_json_1_1(
         value["size"]
     )
     if "vpc_settings" in value:
         import capo_directory_service.types.directory_vpc_settings
 
         out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_vpc_settings._serialize_aws_json_1_1(
                 value["vpc_settings"]
             )
         )
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_directory_service.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
         out["NetworkType"] = (
-            capo_directory_service.types.network_type.serialize_aws_json_1_1(
+            capo_directory_service.types.network_type._serialize_aws_json_1_1(
                 value["network_type"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateDirectoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDirectoryRequest) -> dict:
+def _serialize_cbor(value: CreateDirectoryRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "short_name" in value:
@@ -88,31 +88,31 @@ def serialize_cbor(value: CreateDirectoryRequest) -> dict:
         out["Description"] = value["description"]
     import capo_directory_service.types.directory_size
 
-    out["Size"] = capo_directory_service.types.directory_size.serialize_cbor(
+    out["Size"] = capo_directory_service.types.directory_size._serialize_cbor(
         value["size"]
     )
     if "vpc_settings" in value:
         import capo_directory_service.types.directory_vpc_settings
 
         out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings.serialize_cbor(
+            capo_directory_service.types.directory_vpc_settings._serialize_cbor(
                 value["vpc_settings"]
             )
         )
     if "tags" in value:
         import capo_directory_service.types.tags
 
-        out["Tags"] = capo_directory_service.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_directory_service.types.tags._serialize_cbor(value["tags"])
     if "network_type" in value:
         import capo_directory_service.types.network_type
 
-        out["NetworkType"] = capo_directory_service.types.network_type.serialize_cbor(
+        out["NetworkType"] = capo_directory_service.types.network_type._serialize_cbor(
             value["network_type"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDirectoryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDirectoryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

@@ -18,27 +18,27 @@ class DescribeConversionTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeConversionTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeConversionTasksResult:
     out: DescribeConversionTasksResult = {}  # type: ignore[typeddict-item]
     child_conversion_tasks = el.find("conversionTasks")
     if child_conversion_tasks is not None:
         import capo_ec2.types.describe_conversion_task_list
 
         out["conversion_tasks"] = (
-            capo_ec2.types.describe_conversion_task_list.deserialize_ec2_query(
+            capo_ec2.types.describe_conversion_task_list._deserialize_ec2_query(
                 child_conversion_tasks
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeConversionTasksResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeConversionTasksResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conversion_tasks" in value:
         import capo_ec2.types.describe_conversion_task_list
 
         out["conversion_tasks"] = (
-            capo_ec2.types.describe_conversion_task_list.redact_sensitive(
+            capo_ec2.types.describe_conversion_task_list._redact_sensitive(
                 value["conversion_tasks"]
             )
         )

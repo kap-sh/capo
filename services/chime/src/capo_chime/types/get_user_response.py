@@ -14,19 +14,19 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUserResponse:
+def _deserialize_json(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_chime.types.user
 
-        out["user"] = capo_chime.types.user.deserialize_json(data["User"])
+        out["user"] = capo_chime.types.user._deserialize_json(data["User"])
     return out
 
 
-def redact_sensitive(value: GetUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user" in value:
         import capo_chime.types.user
 
-        out["user"] = capo_chime.types.user.redact_sensitive(value["user"])
+        out["user"] = capo_chime.types.user._redact_sensitive(value["user"])
     return out

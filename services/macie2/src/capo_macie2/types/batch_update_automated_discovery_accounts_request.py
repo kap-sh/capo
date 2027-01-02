@@ -16,13 +16,13 @@ class BatchUpdateAutomatedDiscoveryAccountsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateAutomatedDiscoveryAccountsRequest) -> dict:
+def _serialize_json(value: BatchUpdateAutomatedDiscoveryAccountsRequest) -> dict:
     out: dict = {}
     if "accounts" in value:
         import capo_macie2.types.__list_of_automated_discovery_account_update
 
         out["accounts"] = (
-            capo_macie2.types.__list_of_automated_discovery_account_update.serialize_json(
+            capo_macie2.types.__list_of_automated_discovery_account_update._serialize_json(
                 value["accounts"]
             )
         )

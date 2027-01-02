@@ -39,7 +39,7 @@ class CreateAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAuthorizerRequest) -> dict:
+def _serialize_json(value: CreateAuthorizerRequest) -> dict:
     out: dict = {}
     out["authorizerFunctionArn"] = value["authorizer_function_arn"]
     if "token_key_name" in value:
@@ -47,17 +47,19 @@ def serialize_json(value: CreateAuthorizerRequest) -> dict:
     if "token_signing_public_keys" in value:
         import capo_iot.types.public_key_map
 
-        out["tokenSigningPublicKeys"] = capo_iot.types.public_key_map.serialize_json(
+        out["tokenSigningPublicKeys"] = capo_iot.types.public_key_map._serialize_json(
             value["token_signing_public_keys"]
         )
     if "status" in value:
         import capo_iot.types.authorizer_status
 
-        out["status"] = capo_iot.types.authorizer_status.serialize_json(value["status"])
+        out["status"] = capo_iot.types.authorizer_status._serialize_json(
+            value["status"]
+        )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     if "signing_disabled" in value:
         out["signingDisabled"] = value["signing_disabled"]
     if "enable_caching_for_http" in value:

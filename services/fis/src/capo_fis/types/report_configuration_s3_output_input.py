@@ -19,7 +19,7 @@ class ReportConfigurationS3OutputInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportConfigurationS3OutputInput) -> dict:
+def _serialize_json(value: ReportConfigurationS3OutputInput) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["bucketName"] = value["bucket_name"]

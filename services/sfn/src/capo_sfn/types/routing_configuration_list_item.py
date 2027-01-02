@@ -17,14 +17,14 @@ class RoutingConfigurationListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RoutingConfigurationListItem) -> dict:
+def _serialize_aws_json_1_0(value: RoutingConfigurationListItem) -> dict:
     out: dict = {}
     out["stateMachineVersionArn"] = value["state_machine_version_arn"]
     out["weight"] = value.get("weight", 0)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RoutingConfigurationListItem:
+def _deserialize_aws_json_1_0(data: dict) -> RoutingConfigurationListItem:
     out: RoutingConfigurationListItem = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineVersionArn") is not None:
         out["state_machine_version_arn"] = data["stateMachineVersionArn"]

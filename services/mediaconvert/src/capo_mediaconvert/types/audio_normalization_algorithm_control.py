@@ -10,9 +10,9 @@ AudioNormalizationAlgorithmControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioNormalizationAlgorithmControl) -> str:
+def _serialize_json(value: AudioNormalizationAlgorithmControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioNormalizationAlgorithmControl:
+def _deserialize_json(data: str) -> AudioNormalizationAlgorithmControl:
     return cast(AudioNormalizationAlgorithmControl, data)

@@ -32,7 +32,7 @@ HarnessGatewayOutboundAuth: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
+def _serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessGatewayOutboundAuth: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
         import capo_bedrock_agentcore.types.o_auth_credential_provider
 
         return {
-            "oauth": capo_bedrock_agentcore.types.o_auth_credential_provider.serialize_json(
+            "oauth": capo_bedrock_agentcore.types.o_auth_credential_provider._serialize_json(
                 value["oauth"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: HarnessGatewayOutboundAuth) -> dict:
         raise SerializationError("HarnessGatewayOutboundAuth: no variant present")
 
 
-def redact_sensitive(value: HarnessGatewayOutboundAuth) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessGatewayOutboundAuth) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth" in value:
         import capo_bedrock_agentcore.types.o_auth_credential_provider
 
         out["oauth"] = (
-            capo_bedrock_agentcore.types.o_auth_credential_provider.redact_sensitive(
+            capo_bedrock_agentcore.types.o_auth_credential_provider._redact_sensitive(
                 value["oauth"]
             )
         )

@@ -16,7 +16,7 @@ class EngineVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngineVersion) -> dict:
+def _serialize_json(value: EngineVersion) -> dict:
     out: dict = {}
     if "selected_engine_version" in value:
         out["SelectedEngineVersion"] = value["selected_engine_version"]
@@ -25,7 +25,7 @@ def serialize_json(value: EngineVersion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EngineVersion:
+def _deserialize_json(data: dict) -> EngineVersion:
     out: EngineVersion = {}  # type: ignore[typeddict-item]
     if data.get("SelectedEngineVersion") is not None:
         out["selected_engine_version"] = data["SelectedEngineVersion"]

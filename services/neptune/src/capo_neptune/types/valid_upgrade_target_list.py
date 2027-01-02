@@ -13,19 +13,19 @@ ValidUpgradeTargetList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidUpgradeTargetList:
+def _deserialize_query(el: Element) -> ValidUpgradeTargetList:
     import capo_neptune.types.upgrade_target
 
     out: ValidUpgradeTargetList = []
     for child in el.findall("UpgradeTarget"):
-        out.append(capo_neptune.types.upgrade_target.deserialize_query(child))
+        out.append(capo_neptune.types.upgrade_target._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ValidUpgradeTargetList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ValidUpgradeTargetList:
     import capo_neptune.types.upgrade_target
 
     out: ValidUpgradeTargetList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.upgrade_target.deserialize_query(child))
+        out.append(capo_neptune.types.upgrade_target._deserialize_query(child))
     return out

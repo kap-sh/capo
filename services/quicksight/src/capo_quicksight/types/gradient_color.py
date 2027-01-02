@@ -14,23 +14,23 @@ class GradientColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GradientColor) -> dict:
+def _serialize_json(value: GradientColor) -> dict:
     out: dict = {}
     if "stops" in value:
         import capo_quicksight.types.gradient_stop_list
 
-        out["Stops"] = capo_quicksight.types.gradient_stop_list.serialize_json(
+        out["Stops"] = capo_quicksight.types.gradient_stop_list._serialize_json(
             value["stops"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GradientColor:
+def _deserialize_json(data: dict) -> GradientColor:
     out: GradientColor = {}  # type: ignore[typeddict-item]
     if data.get("Stops") is not None:
         import capo_quicksight.types.gradient_stop_list
 
-        out["stops"] = capo_quicksight.types.gradient_stop_list.deserialize_json(
+        out["stops"] = capo_quicksight.types.gradient_stop_list._deserialize_json(
             data["Stops"]
         )
     return out

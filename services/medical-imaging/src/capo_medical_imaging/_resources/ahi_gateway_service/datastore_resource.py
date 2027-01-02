@@ -104,7 +104,7 @@ class DatastoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDatastore")
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
@@ -165,7 +165,7 @@ class DatastoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDatastore")
         )
         input_: capo_medical_imaging.types.get_datastore_request.GetDatastoreRequest = {
@@ -215,7 +215,7 @@ class DatastoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatastore")
         )
         input_: capo_medical_imaging.types.delete_datastore_request.DeleteDatastoreRequest = {
@@ -269,7 +269,7 @@ class DatastoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatastores")
         )
         input_: capo_medical_imaging.types.list_datastores_request.ListDatastoresRequest = {}
@@ -350,7 +350,7 @@ class AsyncDatastoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDatastore")
         )
         input_: capo_medical_imaging.types.create_datastore_request.CreateDatastoreRequest = {
@@ -412,7 +412,7 @@ class AsyncDatastoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDatastore")
         )
         input_: capo_medical_imaging.types.get_datastore_request.GetDatastoreRequest = {
@@ -463,7 +463,7 @@ class AsyncDatastoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatastore")
         )
         input_: capo_medical_imaging.types.delete_datastore_request.DeleteDatastoreRequest = {
@@ -518,7 +518,7 @@ class AsyncDatastoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatastores")
         )
         input_: capo_medical_imaging.types.list_datastores_request.ListDatastoresRequest = {}

@@ -14,24 +14,24 @@ class ReportFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportFilter) -> dict:
+def _serialize_aws_json_1_1(value: ReportFilter) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_codebuild.types.report_status_type
 
-        out["status"] = capo_codebuild.types.report_status_type.serialize_aws_json_1_1(
+        out["status"] = capo_codebuild.types.report_status_type._serialize_aws_json_1_1(
             value["status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportFilter) -> dict:
+def _serialize_cbor(value: ReportFilter) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_codebuild.types.report_status_type
 
-        out["status"] = capo_codebuild.types.report_status_type.serialize_cbor(
+        out["status"] = capo_codebuild.types.report_status_type._serialize_cbor(
             value["status"]
         )
     return out

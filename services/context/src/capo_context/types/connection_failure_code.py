@@ -7,5 +7,5 @@ ConnectionFailureCode: TypeAlias = Literal["GLUE_CONNECTION_UNAVAILABLE",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ConnectionFailureCode:
+def _deserialize_cbor(data: str) -> ConnectionFailureCode:
     return cast(ConnectionFailureCode, data)

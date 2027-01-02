@@ -11,10 +11,10 @@ VariableDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariableDefinitions) -> list:
+def _serialize_json(value: VariableDefinitions) -> list:
     import capo_iot_events_data.types.variable_definition
 
     out: list = []
     for item in value:
-        out.append(capo_iot_events_data.types.variable_definition.serialize_json(item))
+        out.append(capo_iot_events_data.types.variable_definition._serialize_json(item))
     return out

@@ -28,14 +28,14 @@ class StartQAppSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQAppSessionInput) -> dict:
+def _serialize_json(value: StartQAppSessionInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     out["appVersion"] = value["app_version"]
     if "initial_values" in value:
         import capo_qapps.types.card_value_list
 
-        out["initialValues"] = capo_qapps.types.card_value_list.serialize_json(
+        out["initialValues"] = capo_qapps.types.card_value_list._serialize_json(
             value["initial_values"]
         )
     if "session_id" in value:
@@ -43,5 +43,5 @@ def serialize_json(value: StartQAppSessionInput) -> dict:
     if "tags" in value:
         import capo_qapps.types.tag_map
 
-        out["tags"] = capo_qapps.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_qapps.types.tag_map._serialize_json(value["tags"])
     return out

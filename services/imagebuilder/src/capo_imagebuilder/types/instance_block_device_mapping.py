@@ -24,7 +24,7 @@ class InstanceBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceBlockDeviceMapping) -> dict:
+def _serialize_json(value: InstanceBlockDeviceMapping) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["deviceName"] = value["device_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: InstanceBlockDeviceMapping) -> dict:
         import capo_imagebuilder.types.ebs_instance_block_device_specification
 
         out["ebs"] = (
-            capo_imagebuilder.types.ebs_instance_block_device_specification.serialize_json(
+            capo_imagebuilder.types.ebs_instance_block_device_specification._serialize_json(
                 value["ebs"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: InstanceBlockDeviceMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InstanceBlockDeviceMapping:
+def _deserialize_json(data: dict) -> InstanceBlockDeviceMapping:
     out: InstanceBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> InstanceBlockDeviceMapping:
         import capo_imagebuilder.types.ebs_instance_block_device_specification
 
         out["ebs"] = (
-            capo_imagebuilder.types.ebs_instance_block_device_specification.deserialize_json(
+            capo_imagebuilder.types.ebs_instance_block_device_specification._deserialize_json(
                 data["ebs"]
             )
         )

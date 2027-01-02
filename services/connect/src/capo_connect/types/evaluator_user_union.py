@@ -21,7 +21,7 @@ EvaluatorUserUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorUserUnion) -> dict:
+def _serialize_json(value: EvaluatorUserUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluatorUserUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -17,13 +17,13 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListTagsForResourceResult:
+def _deserialize_xml(el: Element) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudfront.types.tags
 
-        out["tags"] = capo_cloudfront.types.tags.deserialize_xml(child_tags)
+        out["tags"] = capo_cloudfront.types.tags._deserialize_xml(child_tags)
     else:
         raise DeserializationError("ListTagsForResourceResult.tags required")
     return out

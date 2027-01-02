@@ -22,5 +22,5 @@ DisconnectReasonValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DisconnectReasonValue:
+def _deserialize_json(data: str) -> DisconnectReasonValue:
     return cast(DisconnectReasonValue, data)

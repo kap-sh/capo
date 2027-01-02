@@ -14,7 +14,7 @@ class DetectLabelsImagePropertiesSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsImagePropertiesSettings) -> dict:
+def _serialize_aws_json_1_1(value: DetectLabelsImagePropertiesSettings) -> dict:
     out: dict = {}
     out["MaxDominantColors"] = value.get("max_dominant_colors", 0)
     return out

@@ -14,23 +14,23 @@ class RestorePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestorePhoneNumberResponse:
+def _deserialize_json(data: dict) -> RestorePhoneNumberResponse:
     out: RestorePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:
         import capo_chime.types.phone_number
 
-        out["phone_number"] = capo_chime.types.phone_number.deserialize_json(
+        out["phone_number"] = capo_chime.types.phone_number._deserialize_json(
             data["PhoneNumber"]
         )
     return out
 
 
-def redact_sensitive(value: RestorePhoneNumberResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RestorePhoneNumberResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         import capo_chime.types.phone_number
 
-        out["phone_number"] = capo_chime.types.phone_number.redact_sensitive(
+        out["phone_number"] = capo_chime.types.phone_number._redact_sensitive(
             value["phone_number"]
         )
     return out

@@ -26,7 +26,7 @@ class UpdateDomainForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDomainForOrganizationInput) -> dict:
+def _serialize_cbor(value: UpdateDomainForOrganizationInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     if "name" in value:
@@ -35,7 +35,7 @@ def serialize_cbor(value: UpdateDomainForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.identity_provider_list
 
         out["identityProviders"] = (
-            capo_cloudwatchomni.types.identity_provider_list.serialize_cbor(
+            capo_cloudwatchomni.types.identity_provider_list._serialize_cbor(
                 value["identity_providers"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_cbor(value: UpdateDomainForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.identity_provider_configuration
 
         out["identityProviderConfiguration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.identity_provider_configuration._serialize_cbor(
                 value["identity_provider_configuration"]
             )
         )

@@ -7,5 +7,5 @@ VideoDataType: TypeAlias = Literal["VIDEO-MP4",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VideoDataType:
+def _deserialize_json(data: str) -> VideoDataType:
     return cast(VideoDataType, data)

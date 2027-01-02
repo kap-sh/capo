@@ -8,6 +8,6 @@ class DisassociateSbomFromPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateSbomFromPackageVersionResponse:
+def _deserialize_json(data: dict) -> DisassociateSbomFromPackageVersionResponse:
     out: DisassociateSbomFromPackageVersionResponse = {}  # type: ignore[typeddict-item]
     return out

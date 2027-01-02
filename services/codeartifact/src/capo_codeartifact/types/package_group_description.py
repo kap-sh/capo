@@ -46,7 +46,7 @@ class PackageGroupDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageGroupDescription:
+def _deserialize_json(data: dict) -> PackageGroupDescription:
     out: PackageGroupDescription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> PackageGroupDescription:
     if data.get("createdTime") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["created_time"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     if data.get("contactInfo") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PackageGroupDescription:
         import capo_codeartifact.types.package_group_origin_configuration
 
         out["origin_configuration"] = (
-            capo_codeartifact.types.package_group_origin_configuration.deserialize_json(
+            capo_codeartifact.types.package_group_origin_configuration._deserialize_json(
                 data["originConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> PackageGroupDescription:
         import capo_codeartifact.types.package_group_reference
 
         out["parent"] = (
-            capo_codeartifact.types.package_group_reference.deserialize_json(
+            capo_codeartifact.types.package_group_reference._deserialize_json(
                 data["parent"]
             )
         )

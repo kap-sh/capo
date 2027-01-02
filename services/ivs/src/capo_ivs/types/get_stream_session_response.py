@@ -14,23 +14,23 @@ class GetStreamSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStreamSessionResponse:
+def _deserialize_json(data: dict) -> GetStreamSessionResponse:
     out: GetStreamSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamSession") is not None:
         import capo_ivs.types.stream_session
 
-        out["stream_session"] = capo_ivs.types.stream_session.deserialize_json(
+        out["stream_session"] = capo_ivs.types.stream_session._deserialize_json(
             data["streamSession"]
         )
     return out
 
 
-def redact_sensitive(value: GetStreamSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetStreamSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_session" in value:
         import capo_ivs.types.stream_session
 
-        out["stream_session"] = capo_ivs.types.stream_session.redact_sensitive(
+        out["stream_session"] = capo_ivs.types.stream_session._redact_sensitive(
             value["stream_session"]
         )
     return out

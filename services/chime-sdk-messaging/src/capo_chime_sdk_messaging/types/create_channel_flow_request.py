@@ -28,32 +28,32 @@ class CreateChannelFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelFlowRequest) -> dict:
+def _serialize_json(value: CreateChannelFlowRequest) -> dict:
     out: dict = {}
     out["AppInstanceArn"] = value["app_instance_arn"]
     import capo_chime_sdk_messaging.types.processor_list
 
-    out["Processors"] = capo_chime_sdk_messaging.types.processor_list.serialize_json(
+    out["Processors"] = capo_chime_sdk_messaging.types.processor_list._serialize_json(
         value["processors"]
     )
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_chime_sdk_messaging.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_messaging.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_messaging.types.tag_list._serialize_json(
             value["tags"]
         )
     out["ClientRequestToken"] = value["client_request_token"]
     return out
 
 
-def redact_sensitive(value: CreateChannelFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "processors" in value:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.processor_list._redact_sensitive(
                 value["processors"]
             )
         )
@@ -62,7 +62,7 @@ def redact_sensitive(value: CreateChannelFlowRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_chime_sdk_messaging.types.tag_list
 
-        out["tags"] = capo_chime_sdk_messaging.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_messaging.types.tag_list._redact_sensitive(
             value["tags"]
         )
     if "client_request_token" in value:

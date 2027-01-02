@@ -24,7 +24,7 @@ class KerberosAuthenticationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KerberosAuthenticationSettings) -> dict:
+def _serialize_aws_json_1_1(value: KerberosAuthenticationSettings) -> dict:
     out: dict = {}
     if "key_cache_secret_id" in value:
         out["KeyCacheSecretId"] = value["key_cache_secret_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: KerberosAuthenticationSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KerberosAuthenticationSettings:
+def _deserialize_aws_json_1_1(data: dict) -> KerberosAuthenticationSettings:
     out: KerberosAuthenticationSettings = {}  # type: ignore[typeddict-item]
     if data.get("KeyCacheSecretId") is not None:
         out["key_cache_secret_id"] = data["KeyCacheSecretId"]

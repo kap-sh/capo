@@ -10,6 +10,6 @@ class VerifyEmailIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VerifyEmailIdentityResponse:
+def _deserialize_query(el: Element) -> VerifyEmailIdentityResponse:
     out: VerifyEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     return out

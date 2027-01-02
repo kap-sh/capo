@@ -11,7 +11,7 @@ EndpointPerformances: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointPerformances:
+def _deserialize_aws_json_1_1(data: list) -> EndpointPerformances:
     import capo_sagemaker.types.endpoint_performance
 
     out: EndpointPerformances = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EndpointPerformances:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.endpoint_performance.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.endpoint_performance._deserialize_aws_json_1_1(item)
         )
     return out

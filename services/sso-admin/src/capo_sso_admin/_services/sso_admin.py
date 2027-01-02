@@ -355,7 +355,7 @@ class SSOAdminClient:
         )
         self.application_grant_resource = ApplicationGrantResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -429,7 +429,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRegion")
         )
         input_: capo_sso_admin.types.add_region_request.AddRegionRequest = {
@@ -485,7 +485,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AttachCustomerManagedPolicyReferenceToPermissionSet"),
         )
@@ -543,7 +543,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachManagedPolicyToPermissionSet")
         )
         input_: capo_sso_admin.types.attach_managed_policy_to_permission_set_request.AttachManagedPolicyToPermissionSetRequest = {
@@ -606,7 +606,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccountAssignment")
         )
         input_: capo_sso_admin.types.create_account_assignment_request.CreateAccountAssignmentRequest = {
@@ -680,7 +680,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_sso_admin.types.create_application_request.CreateApplicationRequest = {
@@ -748,7 +748,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationAssignment")
         )
         input_: capo_sso_admin.types.create_application_assignment_request.CreateApplicationAssignmentRequest = {
@@ -804,7 +804,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstance")
         )
         input_: capo_sso_admin.types.create_instance_request.CreateInstanceRequest = {}
@@ -861,7 +861,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInstanceAccessControlAttributeConfiguration"),
         )
@@ -926,7 +926,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePermissionSet")
         )
         input_: capo_sso_admin.types.create_permission_set_request.CreatePermissionSetRequest = {
@@ -995,7 +995,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrustedTokenIssuer")
         )
         input_: capo_sso_admin.types.create_trusted_token_issuer_request.CreateTrustedTokenIssuerRequest = {
@@ -1063,7 +1063,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountAssignment")
         )
         input_: capo_sso_admin.types.delete_account_assignment_request.DeleteAccountAssignmentRequest = {
@@ -1118,7 +1118,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_sso_admin.types.delete_application_request.DeleteApplicationRequest = {
@@ -1172,7 +1172,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationAssignment")
         )
         input_: capo_sso_admin.types.delete_application_assignment_request.DeleteApplicationAssignmentRequest = {
@@ -1226,7 +1226,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInlinePolicyFromPermissionSet")
         )
         input_: capo_sso_admin.types.delete_inline_policy_from_permission_set_request.DeleteInlinePolicyFromPermissionSetRequest = {
@@ -1276,7 +1276,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_sso_admin.types.delete_instance_request.DeleteInstanceRequest = {
@@ -1326,7 +1326,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteInstanceAccessControlAttributeConfiguration"),
         )
@@ -1379,7 +1379,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeletePermissionsBoundaryFromPermissionSet"),
         )
@@ -1433,7 +1433,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionSet")
         )
         input_: capo_sso_admin.types.delete_permission_set_request.DeletePermissionSetRequest = {
@@ -1484,7 +1484,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrustedTokenIssuer")
         )
         input_: capo_sso_admin.types.delete_trusted_token_issuer_request.DeleteTrustedTokenIssuerRequest = {
@@ -1535,7 +1535,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAccountAssignmentCreationStatus"),
         )
@@ -1588,7 +1588,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAccountAssignmentDeletionStatus"),
         )
@@ -1641,7 +1641,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplication")
         )
         input_: capo_sso_admin.types.describe_application_request.DescribeApplicationRequest = {
@@ -1694,7 +1694,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationAssignment")
         )
         input_: capo_sso_admin.types.describe_application_assignment_request.DescribeApplicationAssignmentRequest = {
@@ -1745,7 +1745,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationProvider")
         )
         input_: capo_sso_admin.types.describe_application_provider_request.DescribeApplicationProviderRequest = {
@@ -1793,7 +1793,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstance")
         )
         input_: capo_sso_admin.types.describe_instance_request.DescribeInstanceRequest = {
@@ -1842,7 +1842,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeInstanceAccessControlAttributeConfiguration"),
         )
@@ -1894,7 +1894,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePermissionSet")
         )
         input_: capo_sso_admin.types.describe_permission_set_request.DescribePermissionSetRequest = {
@@ -1946,7 +1946,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribePermissionSetProvisioningStatus"),
         )
@@ -1999,7 +1999,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegion")
         )
         input_: capo_sso_admin.types.describe_region_request.DescribeRegionRequest = {
@@ -2049,7 +2049,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustedTokenIssuer")
         )
         input_: capo_sso_admin.types.describe_trusted_token_issuer_request.DescribeTrustedTokenIssuerRequest = {
@@ -2103,7 +2103,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DetachCustomerManagedPolicyReferenceFromPermissionSet"),
         )
@@ -2160,7 +2160,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachManagedPolicyFromPermissionSet")
         )
         input_: capo_sso_admin.types.detach_managed_policy_from_permission_set_request.DetachManagedPolicyFromPermissionSetRequest = {
@@ -2211,7 +2211,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationAssignmentConfiguration")
         )
         input_: capo_sso_admin.types.get_application_assignment_configuration_request.GetApplicationAssignmentConfigurationRequest = {
@@ -2260,7 +2260,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationSessionConfiguration")
         )
         input_: capo_sso_admin.types.get_application_session_configuration_request.GetApplicationSessionConfigurationRequest = {
@@ -2311,7 +2311,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInlinePolicyForPermissionSet")
         )
         input_: capo_sso_admin.types.get_inline_policy_for_permission_set_request.GetInlinePolicyForPermissionSetRequest = {
@@ -2363,7 +2363,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPermissionsBoundaryForPermissionSet")
         )
         input_: capo_sso_admin.types.get_permissions_boundary_for_permission_set_request.GetPermissionsBoundaryForPermissionSetRequest = {
@@ -2421,7 +2421,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAssignmentCreationStatus")
         )
         input_: capo_sso_admin.types.list_account_assignment_creation_status_request.ListAccountAssignmentCreationStatusRequest = {
@@ -2512,7 +2512,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAssignmentDeletionStatus")
         )
         input_: capo_sso_admin.types.list_account_assignment_deletion_status_request.ListAccountAssignmentDeletionStatusRequest = {
@@ -2603,7 +2603,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAssignments")
         )
         input_: capo_sso_admin.types.list_account_assignments_request.ListAccountAssignmentsRequest = {
@@ -2698,7 +2698,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAssignmentsForPrincipal")
         )
         input_: capo_sso_admin.types.list_account_assignments_for_principal_request.ListAccountAssignmentsForPrincipalRequest = {
@@ -2797,7 +2797,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccountsForProvisionedPermissionSet"),
         )
@@ -2888,7 +2888,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationAssignments")
         )
         input_: capo_sso_admin.types.list_application_assignments_request.ListApplicationAssignmentsRequest = {
@@ -2977,7 +2977,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationAssignmentsForPrincipal")
         )
         input_: capo_sso_admin.types.list_application_assignments_for_principal_request.ListApplicationAssignmentsForPrincipalRequest = {
@@ -3067,7 +3067,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationProviders")
         )
         input_: capo_sso_admin.types.list_application_providers_request.ListApplicationProvidersRequest = {}
@@ -3147,7 +3147,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_sso_admin.types.list_applications_request.ListApplicationsRequest = {
@@ -3236,7 +3236,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCustomerManagedPolicyReferencesInPermissionSet"),
         )
@@ -3320,7 +3320,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_sso_admin.types.list_instances_request.ListInstancesRequest = {}
@@ -3403,7 +3403,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedPoliciesInPermissionSet")
         )
         input_: capo_sso_admin.types.list_managed_policies_in_permission_set_request.ListManagedPoliciesInPermissionSetRequest = {
@@ -3491,7 +3491,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionSetProvisioningStatus")
         )
         input_: capo_sso_admin.types.list_permission_set_provisioning_status_request.ListPermissionSetProvisioningStatusRequest = {
@@ -3580,7 +3580,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionSets")
         )
         input_: capo_sso_admin.types.list_permission_sets_request.ListPermissionSetsRequest = {
@@ -3667,7 +3667,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionSetsProvisionedToAccount")
         )
         input_: capo_sso_admin.types.list_permission_sets_provisioned_to_account_request.ListPermissionSetsProvisionedToAccountRequest = {
@@ -3756,7 +3756,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegions")
         )
         input_: capo_sso_admin.types.list_regions_request.ListRegionsRequest = {
@@ -3837,7 +3837,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_sso_admin.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3917,7 +3917,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrustedTokenIssuers")
         )
         input_: capo_sso_admin.types.list_trusted_token_issuers_request.ListTrustedTokenIssuersRequest = {
@@ -4001,7 +4001,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionPermissionSet")
         )
         input_: capo_sso_admin.types.provision_permission_set_request.ProvisionPermissionSetRequest = {
@@ -4057,7 +4057,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationAssignmentConfiguration")
         )
         input_: capo_sso_admin.types.put_application_assignment_configuration_request.PutApplicationAssignmentConfigurationRequest = {
@@ -4112,7 +4112,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationSessionConfiguration")
         )
         input_: capo_sso_admin.types.put_application_session_configuration_request.PutApplicationSessionConfigurationRequest = {
@@ -4171,7 +4171,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInlinePolicyToPermissionSet")
         )
         input_: capo_sso_admin.types.put_inline_policy_to_permission_set_request.PutInlinePolicyToPermissionSetRequest = {
@@ -4227,7 +4227,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermissionsBoundaryToPermissionSet")
         )
         input_: capo_sso_admin.types.put_permissions_boundary_to_permission_set_request.PutPermissionsBoundaryToPermissionSetRequest = {
@@ -4281,7 +4281,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRegion")
         )
         input_: capo_sso_admin.types.remove_region_request.RemoveRegionRequest = {
@@ -4337,7 +4337,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_sso_admin.types.tag_resource_request.TagResourceRequest = {
@@ -4394,7 +4394,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_sso_admin.types.untag_resource_request.UntagResourceRequest = {
@@ -4461,7 +4461,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_sso_admin.types.update_application_request.UpdateApplicationRequest = {
@@ -4531,7 +4531,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInstance")
         )
         input_: capo_sso_admin.types.update_instance_request.UpdateInstanceRequest = {
@@ -4591,7 +4591,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateInstanceAccessControlAttributeConfiguration"),
         )
@@ -4653,7 +4653,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePermissionSet")
         )
         input_: capo_sso_admin.types.update_permission_set_request.UpdatePermissionSetRequest = {
@@ -4718,7 +4718,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrustedTokenIssuer")
         )
         input_: capo_sso_admin.types.update_trusted_token_issuer_request.UpdateTrustedTokenIssuerRequest = {
@@ -4778,7 +4778,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationAccessScope")
         )
         input_: capo_sso_admin.types.put_application_access_scope_request.PutApplicationAccessScopeRequest = {
@@ -4832,7 +4832,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationAccessScope")
         )
         input_: capo_sso_admin.types.get_application_access_scope_request.GetApplicationAccessScopeRequest = {
@@ -4883,7 +4883,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationAccessScope")
         )
         input_: capo_sso_admin.types.delete_application_access_scope_request.DeleteApplicationAccessScopeRequest = {
@@ -4937,7 +4937,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationAccessScopes")
         )
         input_: capo_sso_admin.types.list_application_access_scopes_request.ListApplicationAccessScopesRequest = {
@@ -5017,7 +5017,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationAuthenticationMethod")
         )
         input_: capo_sso_admin.types.put_application_authentication_method_request.PutApplicationAuthenticationMethodRequest = {
@@ -5070,7 +5070,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationAuthenticationMethod")
         )
         input_: capo_sso_admin.types.get_application_authentication_method_request.GetApplicationAuthenticationMethodRequest = {
@@ -5121,7 +5121,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationAuthenticationMethod")
         )
         input_: capo_sso_admin.types.delete_application_authentication_method_request.DeleteApplicationAuthenticationMethodRequest = {
@@ -5173,7 +5173,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationAuthenticationMethods")
         )
         input_: capo_sso_admin.types.list_application_authentication_methods_request.ListApplicationAuthenticationMethodsRequest = {
@@ -5249,7 +5249,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApplicationGrant")
         )
         input_: capo_sso_admin.types.put_application_grant_request.PutApplicationGrantRequest = {
@@ -5302,7 +5302,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationGrant")
         )
         input_: capo_sso_admin.types.get_application_grant_request.GetApplicationGrantRequest = {
@@ -5353,7 +5353,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationGrant")
         )
         input_: capo_sso_admin.types.delete_application_grant_request.DeleteApplicationGrantRequest = {
@@ -5405,7 +5405,7 @@ class SSOAdminClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationGrants")
         )
         input_: capo_sso_admin.types.list_application_grants_request.ListApplicationGrantsRequest = {

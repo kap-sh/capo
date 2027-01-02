@@ -59,7 +59,7 @@ class OrganizationDomain(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationDomain:
+def _deserialize_cbor(data: dict) -> OrganizationDomain:
     out: OrganizationDomain = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
         import capo_cloudwatchomni.types.string_list
 
         out["custom_endpoint_urls"] = (
-            capo_cloudwatchomni.types.string_list.deserialize_cbor(
+            capo_cloudwatchomni.types.string_list._deserialize_cbor(
                 data["customEndpointUrls"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
         import capo_cloudwatchomni.types.identity_provider_list
 
         out["identity_providers"] = (
-            capo_cloudwatchomni.types.identity_provider_list.deserialize_cbor(
+            capo_cloudwatchomni.types.identity_provider_list._deserialize_cbor(
                 data["identityProviders"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
         import capo_cloudwatchomni.types.identity_provider_configuration
 
         out["identity_provider_configuration"] = (
-            capo_cloudwatchomni.types.identity_provider_configuration.deserialize_cbor(
+            capo_cloudwatchomni.types.identity_provider_configuration._deserialize_cbor(
                 data["identityProviderConfiguration"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.domain_status
 
-        out["status"] = capo_cloudwatchomni.types.domain_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.domain_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> OrganizationDomain:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

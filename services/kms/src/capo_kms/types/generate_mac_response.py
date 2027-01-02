@@ -20,19 +20,19 @@ class GenerateMacResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateMacResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateMacResponse:
     out: GenerateMacResponse = {}  # type: ignore[typeddict-item]
     if data.get("Mac") is not None:
         import capo_kms.types.ciphertext_type
 
-        out["mac"] = capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+        out["mac"] = capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
             data["Mac"]
         )
     if data.get("MacAlgorithm") is not None:
         import capo_kms.types.mac_algorithm_spec
 
         out["mac_algorithm"] = (
-            capo_kms.types.mac_algorithm_spec.deserialize_aws_json_1_1(
+            capo_kms.types.mac_algorithm_spec._deserialize_aws_json_1_1(
                 data["MacAlgorithm"]
             )
         )

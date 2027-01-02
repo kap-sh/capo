@@ -12,9 +12,9 @@ AccountGateStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AccountGateStatus:
+def _from_query_text(text: str) -> AccountGateStatus:
     return cast(AccountGateStatus, text)
 
 
-def deserialize_query(el: Element) -> AccountGateStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AccountGateStatus:
+    return _from_query_text(el.text or "")

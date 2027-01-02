@@ -11,7 +11,7 @@ MediaInsightsPipelineElementStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MediaInsightsPipelineElementStatuses:
+def _deserialize_json(data: list) -> MediaInsightsPipelineElementStatuses:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_status
 
     out: MediaInsightsPipelineElementStatuses = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MediaInsightsPipelineElementStatuses:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_element_status._deserialize_json(
                 item
             )
         )

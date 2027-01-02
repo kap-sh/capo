@@ -11,21 +11,21 @@ DocumentRequiresList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentRequiresList) -> list:
+def _serialize_aws_json_1_1(value: DocumentRequiresList) -> list:
     import capo_ssm.types.document_requires
 
     out: list = []
     for item in value:
-        out.append(capo_ssm.types.document_requires.serialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.document_requires._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DocumentRequiresList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentRequiresList:
     import capo_ssm.types.document_requires
 
     out: DocumentRequiresList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.document_requires.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.document_requires._deserialize_aws_json_1_1(item))
     return out

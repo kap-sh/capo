@@ -40,7 +40,7 @@ class GetQueueEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
+def _deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
     out: GetQueueEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("queueEnvironmentId") is not None:
         out["queue_environment_id"] = data["queueEnvironmentId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
         import capo_deadline.types.environment_template_type
 
         out["template_type"] = (
-            capo_deadline.types.environment_template_type.deserialize_json(
+            capo_deadline.types.environment_template_type._deserialize_json(
                 data["templateType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
     return out
 
 
-def redact_sensitive(value: GetQueueEnvironmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetQueueEnvironmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"

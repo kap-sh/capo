@@ -31,13 +31,13 @@ class ReplicationInfoDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationInfoDescription:
+def _deserialize_json(data: dict) -> ReplicationInfoDescription:
     out: ReplicationInfoDescription = {}  # type: ignore[typeddict-item]
     if data.get("consumerGroupReplication") is not None:
         import capo_kafka.types.consumer_group_replication
 
         out["consumer_group_replication"] = (
-            capo_kafka.types.consumer_group_replication.deserialize_json(
+            capo_kafka.types.consumer_group_replication._deserialize_json(
                 data["consumerGroupReplication"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ReplicationInfoDescription:
         import capo_kafka.types.target_compression_type
 
         out["target_compression_type"] = (
-            capo_kafka.types.target_compression_type.deserialize_json(
+            capo_kafka.types.target_compression_type._deserialize_json(
                 data["targetCompressionType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ReplicationInfoDescription:
     if data.get("topicReplication") is not None:
         import capo_kafka.types.topic_replication
 
-        out["topic_replication"] = capo_kafka.types.topic_replication.deserialize_json(
+        out["topic_replication"] = capo_kafka.types.topic_replication._deserialize_json(
             data["topicReplication"]
         )
     return out

@@ -19,19 +19,21 @@ class AuditCheckConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditCheckConfiguration) -> dict:
+def _serialize_json(value: AuditCheckConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "configuration" in value:
         import capo_iot.types.check_custom_configuration
 
-        out["configuration"] = capo_iot.types.check_custom_configuration.serialize_json(
-            value["configuration"]
+        out["configuration"] = (
+            capo_iot.types.check_custom_configuration._serialize_json(
+                value["configuration"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuditCheckConfiguration:
+def _deserialize_json(data: dict) -> AuditCheckConfiguration:
     out: AuditCheckConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -41,7 +43,7 @@ def deserialize_json(data: dict) -> AuditCheckConfiguration:
         import capo_iot.types.check_custom_configuration
 
         out["configuration"] = (
-            capo_iot.types.check_custom_configuration.deserialize_json(
+            capo_iot.types.check_custom_configuration._deserialize_json(
                 data["configuration"]
             )
         )

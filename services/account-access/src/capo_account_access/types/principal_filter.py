@@ -19,7 +19,7 @@ PrincipalFilter: TypeAlias = PrincipalFilterIdentityCenterMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalFilter) -> dict:
+def _serialize_json(value: PrincipalFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrincipalFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: PrincipalFilter) -> dict:
         import capo_account_access.types.identity_center_principal_filter
 
         return {
-            "identityCenter": capo_account_access.types.identity_center_principal_filter.serialize_json(
+            "identityCenter": capo_account_access.types.identity_center_principal_filter._serialize_json(
                 value["identityCenter"]
             )
         }

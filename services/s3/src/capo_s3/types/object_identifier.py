@@ -28,7 +28,7 @@ class ObjectIdentifier(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectIdentifier, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectIdentifier, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Key").text = str(value["key"])
     if "version_id" in value:
@@ -38,7 +38,7 @@ def serialize_xml(value: ObjectIdentifier, parent: Element, tag: str) -> None:
     if "last_modified_time" in value:
         import capo_s3.types.last_modified_time
 
-        capo_s3.types.last_modified_time.serialize_xml(
+        capo_s3.types.last_modified_time._serialize_xml(
             value["last_modified_time"], el, "LastModifiedTime"
         )
     if "size" in value:

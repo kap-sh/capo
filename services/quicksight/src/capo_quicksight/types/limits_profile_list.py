@@ -11,12 +11,12 @@ LimitsProfileList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LimitsProfileList:
+def _deserialize_json(data: list) -> LimitsProfileList:
     import capo_quicksight.types.limits_profile
 
     out: LimitsProfileList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.limits_profile.deserialize_json(item))
+        out.append(capo_quicksight.types.limits_profile._deserialize_json(item))
     return out

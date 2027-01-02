@@ -26,12 +26,12 @@ class CreateModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     import capo_frauddetector.types.model_type_enum
 
-    out["modelType"] = capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+    out["modelType"] = capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
         value["model_type"]
     )
     if "description" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: CreateModelRequest) -> dict:
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

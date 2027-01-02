@@ -19,12 +19,12 @@ class BatchGetProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProfileRequest) -> dict:
+def _serialize_json(value: BatchGetProfileRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.batch_get_profile_id_list
 
     out["ProfileIds"] = (
-        capo_customer_profiles.types.batch_get_profile_id_list.serialize_json(
+        capo_customer_profiles.types.batch_get_profile_id_list._serialize_json(
             value["profile_ids"]
         )
     )

@@ -14,14 +14,14 @@ class ArnResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArnResource) -> dict:
+def _serialize_json(value: ArnResource) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ArnResource:
+def _deserialize_json(data: dict) -> ArnResource:
     out: ArnResource = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

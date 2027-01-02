@@ -6,7 +6,7 @@ LogMetadataAttributeMap: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LogMetadataAttributeMap:
+def _deserialize_cbor(data: dict) -> LogMetadataAttributeMap:
     out: LogMetadataAttributeMap = {}
     for key, value in data.items():
         if value is None:

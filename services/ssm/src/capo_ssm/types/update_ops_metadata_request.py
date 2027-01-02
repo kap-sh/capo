@@ -22,20 +22,20 @@ class UpdateOpsMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOpsMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateOpsMetadataRequest) -> dict:
     out: dict = {}
     out["OpsMetadataArn"] = value["ops_metadata_arn"]
     if "metadata_to_update" in value:
         import capo_ssm.types.metadata_map
 
-        out["MetadataToUpdate"] = capo_ssm.types.metadata_map.serialize_aws_json_1_1(
+        out["MetadataToUpdate"] = capo_ssm.types.metadata_map._serialize_aws_json_1_1(
             value["metadata_to_update"]
         )
     if "keys_to_delete" in value:
         import capo_ssm.types.metadata_keys_to_delete_list
 
         out["KeysToDelete"] = (
-            capo_ssm.types.metadata_keys_to_delete_list.serialize_aws_json_1_1(
+            capo_ssm.types.metadata_keys_to_delete_list._serialize_aws_json_1_1(
                 value["keys_to_delete"]
             )
         )

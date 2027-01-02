@@ -22,12 +22,12 @@ class UpdateStorageLensGroupRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateStorageLensGroupRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.storage_lens_group
 
-    capo_s3_control.types.storage_lens_group.serialize_xml(
+    capo_s3_control.types.storage_lens_group._serialize_xml(
         value["storage_lens_group"], el, "StorageLensGroup"
     )

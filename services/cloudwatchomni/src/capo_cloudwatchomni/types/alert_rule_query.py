@@ -16,23 +16,23 @@ class AlertRuleQuery(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertRuleQuery) -> dict:
+def _serialize_cbor(value: AlertRuleQuery) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.query_language
 
-    out["language"] = capo_cloudwatchomni.types.query_language.serialize_cbor(
+    out["language"] = capo_cloudwatchomni.types.query_language._serialize_cbor(
         value["language"]
     )
     out["expression"] = value["expression"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AlertRuleQuery:
+def _deserialize_cbor(data: dict) -> AlertRuleQuery:
     out: AlertRuleQuery = {}  # type: ignore[typeddict-item]
     if data.get("language") is not None:
         import capo_cloudwatchomni.types.query_language
 
-        out["language"] = capo_cloudwatchomni.types.query_language.deserialize_cbor(
+        out["language"] = capo_cloudwatchomni.types.query_language._deserialize_cbor(
             data["language"]
         )
     else:

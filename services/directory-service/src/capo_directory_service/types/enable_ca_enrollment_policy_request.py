@@ -17,7 +17,7 @@ class EnableCAEnrollmentPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableCAEnrollmentPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableCAEnrollmentPolicyRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["PcaConnectorArn"] = value["pca_connector_arn"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EnableCAEnrollmentPolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableCAEnrollmentPolicyRequest) -> dict:
+def _serialize_cbor(value: EnableCAEnrollmentPolicyRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["PcaConnectorArn"] = value["pca_connector_arn"]

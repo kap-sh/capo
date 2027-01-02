@@ -13,7 +13,7 @@ InternalAccessResourceTypeStatisticsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternalAccessResourceTypeStatisticsMap:
+def _deserialize_json(data: dict) -> InternalAccessResourceTypeStatisticsMap:
     out: InternalAccessResourceTypeStatisticsMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> InternalAccessResourceTypeStatisticsMap:
         import capo_accessanalyzer.types.internal_access_resource_type_details
 
         out[key] = (
-            capo_accessanalyzer.types.internal_access_resource_type_details.deserialize_json(
+            capo_accessanalyzer.types.internal_access_resource_type_details._deserialize_json(
                 value
             )
         )

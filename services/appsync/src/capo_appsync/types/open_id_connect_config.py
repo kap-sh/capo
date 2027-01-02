@@ -21,7 +21,7 @@ class OpenIDConnectConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenIDConnectConfig) -> dict:
+def _serialize_json(value: OpenIDConnectConfig) -> dict:
     out: dict = {}
     out["issuer"] = value["issuer"]
     if "client_id" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: OpenIDConnectConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OpenIDConnectConfig:
+def _deserialize_json(data: dict) -> OpenIDConnectConfig:
     out: OpenIDConnectConfig = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:
         out["issuer"] = data["issuer"]

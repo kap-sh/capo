@@ -10,9 +10,9 @@ HlsTargetDurationCompatibilityMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsTargetDurationCompatibilityMode) -> str:
+def _serialize_json(value: HlsTargetDurationCompatibilityMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsTargetDurationCompatibilityMode:
+def _deserialize_json(data: str) -> HlsTargetDurationCompatibilityMode:
     return cast(HlsTargetDurationCompatibilityMode, data)

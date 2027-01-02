@@ -16,13 +16,13 @@ class ModifyIpamScopeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyIpamScopeResult:
+def _deserialize_ec2_query(el: Element) -> ModifyIpamScopeResult:
     out: ModifyIpamScopeResult = {}  # type: ignore[typeddict-item]
     child_ipam_scope = el.find("ipamScope")
     if child_ipam_scope is not None:
         import capo_ec2.types.ipam_scope
 
-        out["ipam_scope"] = capo_ec2.types.ipam_scope.deserialize_ec2_query(
+        out["ipam_scope"] = capo_ec2.types.ipam_scope._deserialize_ec2_query(
             child_ipam_scope
         )
     return out

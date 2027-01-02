@@ -24,7 +24,7 @@ class SearchListingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchListingsOutput:
+def _deserialize_json(data: dict) -> SearchListingsOutput:
     out: SearchListingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("totalResults") is not None:
         out["total_results"] = data["totalResults"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SearchListingsOutput:
         import capo_marketplace_discovery.types.listing_summary_list
 
         out["listing_summaries"] = (
-            capo_marketplace_discovery.types.listing_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.listing_summary_list._deserialize_json(
                 data["listingSummaries"]
             )
         )

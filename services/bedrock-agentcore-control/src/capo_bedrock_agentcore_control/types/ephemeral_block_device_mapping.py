@@ -25,7 +25,7 @@ class EphemeralBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemeralBlockDeviceMapping) -> dict:
+def _serialize_json(value: EphemeralBlockDeviceMapping) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["deviceName"] = value["device_name"]
@@ -35,14 +35,14 @@ def serialize_json(value: EphemeralBlockDeviceMapping) -> dict:
         import capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration
 
         out["ebs"] = (
-            capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration._serialize_json(
                 value["ebs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EphemeralBlockDeviceMapping:
+def _deserialize_json(data: dict) -> EphemeralBlockDeviceMapping:
     out: EphemeralBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> EphemeralBlockDeviceMapping:
         import capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration
 
         out["ebs"] = (
-            capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.ephemeral_ebs_volume_configuration._deserialize_json(
                 data["ebs"]
             )
         )

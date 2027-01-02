@@ -11,12 +11,12 @@ ScanThreatNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScanThreatNames:
+def _deserialize_json(data: list) -> ScanThreatNames:
     import capo_guardduty.types.scan_threat_name
 
     out: ScanThreatNames = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.scan_threat_name.deserialize_json(item))
+        out.append(capo_guardduty.types.scan_threat_name._deserialize_json(item))
     return out

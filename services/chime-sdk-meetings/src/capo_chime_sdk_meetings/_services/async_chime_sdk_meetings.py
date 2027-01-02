@@ -164,7 +164,7 @@ class AsyncChimeSDKMeetingsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -247,7 +247,7 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.batch_create_attendee_request
 
-            return capo_chime_sdk_meetings.types.batch_create_attendee_request.redact_sensitive(
+            return capo_chime_sdk_meetings.types.batch_create_attendee_request._redact_sensitive(
                 input_
             )
 
@@ -256,11 +256,11 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.batch_create_attendee_response
 
-            return capo_chime_sdk_meetings.types.batch_create_attendee_response.redact_sensitive(
+            return capo_chime_sdk_meetings.types.batch_create_attendee_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateAttendee",
@@ -321,7 +321,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateAttendeeCapabilitiesExcept")
         )
         input_: capo_chime_sdk_meetings.types.batch_update_attendee_capabilities_except_request.BatchUpdateAttendeeCapabilitiesExceptRequest = {
@@ -391,7 +391,7 @@ class AsyncChimeSDKMeetingsClient:
             import capo_chime_sdk_meetings.types.create_attendee_request
 
             return (
-                capo_chime_sdk_meetings.types.create_attendee_request.redact_sensitive(
+                capo_chime_sdk_meetings.types.create_attendee_request._redact_sensitive(
                     input_
                 )
             )
@@ -401,13 +401,11 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.create_attendee_response
 
-            return (
-                capo_chime_sdk_meetings.types.create_attendee_response.redact_sensitive(
-                    output
-                )
+            return capo_chime_sdk_meetings.types.create_attendee_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAttendee",
@@ -506,7 +504,7 @@ class AsyncChimeSDKMeetingsClient:
             import capo_chime_sdk_meetings.types.create_meeting_request
 
             return (
-                capo_chime_sdk_meetings.types.create_meeting_request.redact_sensitive(
+                capo_chime_sdk_meetings.types.create_meeting_request._redact_sensitive(
                     input_
                 )
             )
@@ -517,12 +515,12 @@ class AsyncChimeSDKMeetingsClient:
             import capo_chime_sdk_meetings.types.create_meeting_response
 
             return (
-                capo_chime_sdk_meetings.types.create_meeting_response.redact_sensitive(
+                capo_chime_sdk_meetings.types.create_meeting_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMeeting",
@@ -637,7 +635,7 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.create_meeting_with_attendees_request
 
-            return capo_chime_sdk_meetings.types.create_meeting_with_attendees_request.redact_sensitive(
+            return capo_chime_sdk_meetings.types.create_meeting_with_attendees_request._redact_sensitive(
                 input_
             )
 
@@ -646,11 +644,11 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.create_meeting_with_attendees_response
 
-            return capo_chime_sdk_meetings.types.create_meeting_with_attendees_response.redact_sensitive(
+            return capo_chime_sdk_meetings.types.create_meeting_with_attendees_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMeetingWithAttendees",
@@ -726,7 +724,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttendee")
         )
         input_: capo_chime_sdk_meetings.types.delete_attendee_request.DeleteAttendeeRequest = {
@@ -777,7 +775,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMeeting")
         )
         input_: capo_chime_sdk_meetings.types.delete_meeting_request.DeleteMeetingRequest = {
@@ -836,11 +834,13 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.get_attendee_response
 
-            return capo_chime_sdk_meetings.types.get_attendee_response.redact_sensitive(
-                output
+            return (
+                capo_chime_sdk_meetings.types.get_attendee_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAttendee", redact_output=_redact_output),
         )
@@ -899,11 +899,11 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.get_meeting_response
 
-            return capo_chime_sdk_meetings.types.get_meeting_response.redact_sensitive(
+            return capo_chime_sdk_meetings.types.get_meeting_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMeeting", redact_output=_redact_output),
         )
@@ -968,12 +968,12 @@ class AsyncChimeSDKMeetingsClient:
             import capo_chime_sdk_meetings.types.list_attendees_response
 
             return (
-                capo_chime_sdk_meetings.types.list_attendees_response.redact_sensitive(
+                capo_chime_sdk_meetings.types.list_attendees_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAttendees", redact_output=_redact_output),
         )
@@ -1055,7 +1055,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_chime_sdk_meetings.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1109,7 +1109,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMeetingTranscription")
         )
         input_: capo_chime_sdk_meetings.types.start_meeting_transcription_request.StartMeetingTranscriptionRequest = {
@@ -1161,7 +1161,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMeetingTranscription")
         )
         input_: capo_chime_sdk_meetings.types.stop_meeting_transcription_request.StopMeetingTranscriptionRequest = {
@@ -1217,7 +1217,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_chime_sdk_meetings.types.tag_resource_request.TagResourceRequest = {
@@ -1273,7 +1273,7 @@ class AsyncChimeSDKMeetingsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_chime_sdk_meetings.types.untag_resource_request.UntagResourceRequest = {
@@ -1336,11 +1336,11 @@ class AsyncChimeSDKMeetingsClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_meetings.types.update_attendee_capabilities_response
 
-            return capo_chime_sdk_meetings.types.update_attendee_capabilities_response.redact_sensitive(
+            return capo_chime_sdk_meetings.types.update_attendee_capabilities_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAttendeeCapabilities", redact_output=_redact_output

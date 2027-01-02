@@ -20,22 +20,22 @@ class UpdateUserPhoneConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserPhoneConfigRequest) -> dict:
+def _serialize_json(value: UpdateUserPhoneConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.user_phone_config
 
-    out["PhoneConfig"] = capo_connect.types.user_phone_config.serialize_json(
+    out["PhoneConfig"] = capo_connect.types.user_phone_config._serialize_json(
         value["phone_config"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateUserPhoneConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserPhoneConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_config" in value:
         import capo_connect.types.user_phone_config
 
-        out["phone_config"] = capo_connect.types.user_phone_config.redact_sensitive(
+        out["phone_config"] = capo_connect.types.user_phone_config._redact_sensitive(
             value["phone_config"]
         )
     return out

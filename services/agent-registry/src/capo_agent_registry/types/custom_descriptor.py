@@ -14,14 +14,14 @@ class CustomDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomDescriptor:
+def _deserialize_json(data: dict) -> CustomDescriptor:
     out: CustomDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
     return out
 
 
-def redact_sensitive(value: CustomDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: CustomDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

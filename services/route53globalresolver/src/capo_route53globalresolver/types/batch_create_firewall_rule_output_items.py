@@ -11,7 +11,7 @@ BatchCreateFirewallRuleOutputItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchCreateFirewallRuleOutputItems:
+def _deserialize_json(data: list) -> BatchCreateFirewallRuleOutputItems:
     import capo_route53globalresolver.types.batch_create_firewall_rule_output_item
 
     out: BatchCreateFirewallRuleOutputItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchCreateFirewallRuleOutputItems:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.batch_create_firewall_rule_output_item.deserialize_json(
+            capo_route53globalresolver.types.batch_create_firewall_rule_output_item._deserialize_json(
                 item
             )
         )

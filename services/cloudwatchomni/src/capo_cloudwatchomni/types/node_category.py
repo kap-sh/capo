@@ -15,9 +15,9 @@ NodeCategory: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NodeCategory) -> str:
+def _serialize_cbor(value: NodeCategory) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> NodeCategory:
+def _deserialize_cbor(data: str) -> NodeCategory:
     return cast(NodeCategory, data)

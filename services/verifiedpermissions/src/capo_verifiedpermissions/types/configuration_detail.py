@@ -28,12 +28,12 @@ ConfigurationDetail: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConfigurationDetail:
+def _deserialize_aws_json_1_0(data: dict) -> ConfigurationDetail:
     if data.get("cognitoUserPoolConfiguration") is not None:
         import capo_verifiedpermissions.types.cognito_user_pool_configuration_detail
 
         return {
-            "cognitoUserPoolConfiguration": capo_verifiedpermissions.types.cognito_user_pool_configuration_detail.deserialize_aws_json_1_0(
+            "cognitoUserPoolConfiguration": capo_verifiedpermissions.types.cognito_user_pool_configuration_detail._deserialize_aws_json_1_0(
                 data["cognitoUserPoolConfiguration"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurationDetail:
         import capo_verifiedpermissions.types.open_id_connect_configuration_detail
 
         return {
-            "openIdConnectConfiguration": capo_verifiedpermissions.types.open_id_connect_configuration_detail.deserialize_aws_json_1_0(
+            "openIdConnectConfiguration": capo_verifiedpermissions.types.open_id_connect_configuration_detail._deserialize_aws_json_1_0(
                 data["openIdConnectConfiguration"]
             )
         }
@@ -54,13 +54,13 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurationDetail:
         raise DeserializationError("ConfigurationDetail: no recognized variant key")
 
 
-def redact_sensitive(value: ConfigurationDetail) -> dict[str, Any]:
+def _redact_sensitive(value: ConfigurationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cognitoUserPoolConfiguration" in value:
         import capo_verifiedpermissions.types.cognito_user_pool_configuration_detail
 
         out["cognitoUserPoolConfiguration"] = (
-            capo_verifiedpermissions.types.cognito_user_pool_configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.cognito_user_pool_configuration_detail._redact_sensitive(
                 value["cognitoUserPoolConfiguration"]
             )
         )
@@ -68,7 +68,7 @@ def redact_sensitive(value: ConfigurationDetail) -> dict[str, Any]:
         import capo_verifiedpermissions.types.open_id_connect_configuration_detail
 
         out["openIdConnectConfiguration"] = (
-            capo_verifiedpermissions.types.open_id_connect_configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_configuration_detail._redact_sensitive(
                 value["openIdConnectConfiguration"]
             )
         )

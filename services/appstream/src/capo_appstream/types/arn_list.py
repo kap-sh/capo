@@ -9,10 +9,10 @@ ArnList: TypeAlias = list["capo_appstream.types.arn.Arn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArnList) -> list:
+def _serialize_aws_json_1_1(value: ArnList) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArnList) -> list:
+def _serialize_cbor(value: ArnList) -> list:
     return list(value)

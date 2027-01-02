@@ -11,7 +11,7 @@ ApiContentMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiContentMap:
+def _deserialize_json(data: dict) -> ApiContentMap:
     out: ApiContentMap = {}
     for key, value in data.items():
         if value is None:
@@ -19,6 +19,8 @@ def deserialize_json(data: dict) -> ApiContentMap:
         import capo_bedrock_agent_runtime.types.property_parameters
 
         out[key] = (
-            capo_bedrock_agent_runtime.types.property_parameters.deserialize_json(value)
+            capo_bedrock_agent_runtime.types.property_parameters._deserialize_json(
+                value
+            )
         )
     return out

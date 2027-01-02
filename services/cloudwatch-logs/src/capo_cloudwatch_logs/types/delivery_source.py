@@ -46,7 +46,7 @@ class DeliverySource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
+def _deserialize_aws_json_1_1(data: dict) -> DeliverySource:
     out: DeliverySource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
         import capo_cloudwatch_logs.types.resource_arns
 
         out["resource_arns"] = (
-            capo_cloudwatch_logs.types.resource_arns.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.resource_arns._deserialize_aws_json_1_1(
                 data["resourceArns"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
     if data.get("tags") is not None:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("deliverySourceConfiguration") is not None:
         import capo_cloudwatch_logs.types.delivery_source_configuration
 
         out["delivery_source_configuration"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration._deserialize_aws_json_1_1(
                 data["deliverySourceConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
         import capo_cloudwatch_logs.types.delivery_source_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.delivery_source_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
         import capo_cloudwatch_logs.types.delivery_source_status_reason
 
         out["status_reason"] = (
-            capo_cloudwatch_logs.types.delivery_source_status_reason.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_status_reason._deserialize_aws_json_1_1(
                 data["statusReason"]
             )
         )

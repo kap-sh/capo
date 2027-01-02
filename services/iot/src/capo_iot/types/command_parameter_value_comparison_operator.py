@@ -17,9 +17,9 @@ CommandParameterValueComparisonOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValueComparisonOperator) -> str:
+def _serialize_json(value: CommandParameterValueComparisonOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommandParameterValueComparisonOperator:
+def _deserialize_json(data: str) -> CommandParameterValueComparisonOperator:
     return cast(CommandParameterValueComparisonOperator, data)

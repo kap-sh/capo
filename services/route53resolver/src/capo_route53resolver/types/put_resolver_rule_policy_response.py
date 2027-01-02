@@ -14,7 +14,7 @@ class PutResolverRulePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutResolverRulePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutResolverRulePolicyResponse:
     out: PutResolverRulePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReturnValue") is not None:
         out["return_value"] = data["ReturnValue"]

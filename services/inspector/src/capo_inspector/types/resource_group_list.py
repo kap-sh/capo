@@ -9,12 +9,12 @@ ResourceGroupList: TypeAlias = list["capo_inspector.types.resource_group.Resourc
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceGroupList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceGroupList:
     import capo_inspector.types.resource_group
 
     out: ResourceGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector.types.resource_group.deserialize_aws_json_1_1(item))
+        out.append(capo_inspector.types.resource_group._deserialize_aws_json_1_1(item))
     return out

@@ -38,7 +38,7 @@ class EcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EcsTaskDetails:
+def _deserialize_json(data: dict) -> EcsTaskDetails:
     out: EcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> EcsTaskDetails:
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["task_created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["task_created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("startedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["started_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["started_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("startedBy") is not None:
@@ -63,15 +63,15 @@ def deserialize_json(data: dict) -> EcsTaskDetails:
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     if data.get("volumes") is not None:
         import capo_guardduty.types.volumes
 
-        out["volumes"] = capo_guardduty.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_guardduty.types.volumes._deserialize_json(data["volumes"])
     if data.get("containers") is not None:
         import capo_guardduty.types.containers
 
-        out["containers"] = capo_guardduty.types.containers.deserialize_json(
+        out["containers"] = capo_guardduty.types.containers._deserialize_json(
             data["containers"]
         )
     if data.get("group") is not None:

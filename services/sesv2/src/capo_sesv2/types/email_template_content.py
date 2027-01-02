@@ -20,7 +20,7 @@ class EmailTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailTemplateContent) -> dict:
+def _serialize_json(value: EmailTemplateContent) -> dict:
     out: dict = {}
     if "subject" in value:
         out["Subject"] = value["subject"]
@@ -31,7 +31,7 @@ def serialize_json(value: EmailTemplateContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailTemplateContent:
+def _deserialize_json(data: dict) -> EmailTemplateContent:
     out: EmailTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:
         out["subject"] = data["Subject"]

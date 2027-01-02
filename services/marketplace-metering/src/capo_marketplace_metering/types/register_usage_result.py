@@ -21,13 +21,13 @@ class RegisterUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterUsageResult:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterUsageResult:
     out: RegisterUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("PublicKeyRotationTimestamp") is not None:
         import capo_marketplace_metering.types.timestamp
 
         out["public_key_rotation_timestamp"] = (
-            capo_marketplace_metering.types.timestamp.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.timestamp._deserialize_aws_json_1_1(
                 data["PublicKeyRotationTimestamp"]
             )
         )

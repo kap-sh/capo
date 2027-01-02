@@ -17,12 +17,12 @@ class RemoveTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_cloudtrail.types.tags_list
 
-    out["TagsList"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
+    out["TagsList"] = capo_cloudtrail.types.tags_list._serialize_aws_json_1_1(
         value["tags_list"]
     )
     return out

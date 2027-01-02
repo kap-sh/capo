@@ -14,18 +14,20 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["tags"] = capo_migration_hub_refactor_spaces.types.tag_map.deserialize_json(
-            data["Tags"]
+        out["tags"] = (
+            capo_migration_hub_refactor_spaces.types.tag_map._deserialize_json(
+                data["Tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: ListTagsForResourceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTagsForResourceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

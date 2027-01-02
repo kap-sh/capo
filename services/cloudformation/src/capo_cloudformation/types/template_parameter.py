@@ -27,7 +27,7 @@ class TemplateParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TemplateParameter:
+def _deserialize_query(el: Element) -> TemplateParameter:
     out: TemplateParameter = {}  # type: ignore[typeddict-item]
     child_parameter_key = el.find("ParameterKey")
     if child_parameter_key is not None:

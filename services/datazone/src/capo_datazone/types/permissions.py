@@ -19,7 +19,7 @@ Permissions: TypeAlias = PermissionsS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Permissions) -> dict:
+def _serialize_json(value: Permissions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Permissions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,16 +27,16 @@ def serialize_json(value: Permissions) -> dict:
     elif "s3" in value:
         import capo_datazone.types.s3_permissions
 
-        return {"s3": capo_datazone.types.s3_permissions.serialize_json(value["s3"])}
+        return {"s3": capo_datazone.types.s3_permissions._serialize_json(value["s3"])}
     else:
         raise SerializationError("Permissions: no variant present")
 
 
-def deserialize_json(data: dict) -> Permissions:
+def _deserialize_json(data: dict) -> Permissions:
     if data.get("s3") is not None:
         import capo_datazone.types.s3_permissions
 
-        return {"s3": capo_datazone.types.s3_permissions.deserialize_json(data["s3"])}
+        return {"s3": capo_datazone.types.s3_permissions._deserialize_json(data["s3"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

@@ -14,12 +14,12 @@ class ListPolicyVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPolicyVersionsResponse:
+def _deserialize_json(data: dict) -> ListPolicyVersionsResponse:
     out: ListPolicyVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyVersions") is not None:
         import capo_iot.types.policy_versions
 
-        out["policy_versions"] = capo_iot.types.policy_versions.deserialize_json(
+        out["policy_versions"] = capo_iot.types.policy_versions._deserialize_json(
             data["policyVersions"]
         )
     return out

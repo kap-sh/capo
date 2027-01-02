@@ -21,7 +21,7 @@ SubjectAlternativeNameFilter: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubjectAlternativeNameFilter) -> dict:
+def _serialize_aws_json_1_1(value: SubjectAlternativeNameFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SubjectAlternativeNameFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: SubjectAlternativeNameFilter) -> dict:
         import capo_acm.types.dns_name_filter
 
         return {
-            "DnsName": capo_acm.types.dns_name_filter.serialize_aws_json_1_1(
+            "DnsName": capo_acm.types.dns_name_filter._serialize_aws_json_1_1(
                 value["DnsName"]
             )
         }

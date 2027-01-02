@@ -8,6 +8,6 @@ class DeleteCustomMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomMetadataResponse:
+def _deserialize_json(data: dict) -> DeleteCustomMetadataResponse:
     out: DeleteCustomMetadataResponse = {}  # type: ignore[typeddict-item]
     return out

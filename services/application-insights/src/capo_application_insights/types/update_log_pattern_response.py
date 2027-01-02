@@ -19,7 +19,7 @@ class UpdateLogPatternResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateLogPatternResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateLogPatternResponse:
     out: UpdateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLogPatternResponse:
         import capo_application_insights.types.log_pattern
 
         out["log_pattern"] = (
-            capo_application_insights.types.log_pattern.deserialize_aws_json_1_1(
+            capo_application_insights.types.log_pattern._deserialize_aws_json_1_1(
                 data["LogPattern"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLogPatternResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateLogPatternResponse:
+def _deserialize_cbor(data: dict) -> UpdateLogPatternResponse:
     out: UpdateLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> UpdateLogPatternResponse:
         import capo_application_insights.types.log_pattern
 
         out["log_pattern"] = (
-            capo_application_insights.types.log_pattern.deserialize_cbor(
+            capo_application_insights.types.log_pattern._deserialize_cbor(
                 data["LogPattern"]
             )
         )

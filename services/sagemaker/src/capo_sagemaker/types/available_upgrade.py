@@ -19,7 +19,7 @@ class AvailableUpgrade(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AvailableUpgrade:
+def _deserialize_aws_json_1_1(data: dict) -> AvailableUpgrade:
     out: AvailableUpgrade = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> AvailableUpgrade:
         import capo_sagemaker.types.release_notes_list
 
         out["release_notes"] = (
-            capo_sagemaker.types.release_notes_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.release_notes_list._deserialize_aws_json_1_1(
                 data["ReleaseNotes"]
             )
         )

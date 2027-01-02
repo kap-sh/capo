@@ -41,7 +41,7 @@ class SearchTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchTablesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchTablesRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: SearchTablesRequest) -> dict:
         import capo_glue.types.search_property_predicates
 
         out["Filters"] = (
-            capo_glue.types.search_property_predicates.serialize_aws_json_1_1(
+            capo_glue.types.search_property_predicates._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: SearchTablesRequest) -> dict:
     if "sort_criteria" in value:
         import capo_glue.types.sort_criteria
 
-        out["SortCriteria"] = capo_glue.types.sort_criteria.serialize_aws_json_1_1(
+        out["SortCriteria"] = capo_glue.types.sort_criteria._serialize_aws_json_1_1(
             value["sort_criteria"]
         )
     if "max_results" in value:
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: SearchTablesRequest) -> dict:
         import capo_glue.types.resource_share_type
 
         out["ResourceShareType"] = (
-            capo_glue.types.resource_share_type.serialize_aws_json_1_1(
+            capo_glue.types.resource_share_type._serialize_aws_json_1_1(
                 value["resource_share_type"]
             )
         )

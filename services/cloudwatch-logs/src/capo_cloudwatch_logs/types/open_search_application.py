@@ -29,7 +29,7 @@ class OpenSearchApplication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchApplication:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchApplication:
     out: OpenSearchApplication = {}  # type: ignore[typeddict-item]
     if data.get("applicationEndpoint") is not None:
         out["application_endpoint"] = data["applicationEndpoint"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchApplication:
         import capo_cloudwatch_logs.types.open_search_resource_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_resource_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

@@ -25,7 +25,7 @@ class UpdateLagRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLagRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLagRequest) -> dict:
     out: dict = {}
     out["lagId"] = value["lag_id"]
     if "lag_name" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateLagRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLagRequest) -> dict:
+def _serialize_cbor(value: UpdateLagRequest) -> dict:
     out: dict = {}
     out["lagId"] = value["lag_id"]
     if "lag_name" in value:

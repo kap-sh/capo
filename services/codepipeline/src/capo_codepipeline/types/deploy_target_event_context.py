@@ -16,7 +16,7 @@ class DeployTargetEventContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeployTargetEventContext:
+def _deserialize_aws_json_1_1(data: dict) -> DeployTargetEventContext:
     out: DeployTargetEventContext = {}  # type: ignore[typeddict-item]
     if data.get("ssmCommandId") is not None:
         out["ssm_command_id"] = data["ssmCommandId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeployTargetEventContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeployTargetEventContext:
+def _deserialize_cbor(data: dict) -> DeployTargetEventContext:
     out: DeployTargetEventContext = {}  # type: ignore[typeddict-item]
     if data.get("ssmCommandId") is not None:
         out["ssm_command_id"] = data["ssmCommandId"]

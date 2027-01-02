@@ -17,13 +17,13 @@ class ListTriggersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTriggersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTriggersResponse:
     out: ListTriggersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TriggerNames") is not None:
         import capo_glue.types.trigger_name_list
 
         out["trigger_names"] = (
-            capo_glue.types.trigger_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.trigger_name_list._deserialize_aws_json_1_1(
                 data["TriggerNames"]
             )
         )

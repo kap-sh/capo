@@ -21,37 +21,37 @@ class ThingGroupIndexingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingGroupIndexingConfiguration) -> dict:
+def _serialize_json(value: ThingGroupIndexingConfiguration) -> dict:
     out: dict = {}
     import capo_iot.types.thing_group_indexing_mode
 
     out["thingGroupIndexingMode"] = (
-        capo_iot.types.thing_group_indexing_mode.serialize_json(
+        capo_iot.types.thing_group_indexing_mode._serialize_json(
             value["thing_group_indexing_mode"]
         )
     )
     if "managed_fields" in value:
         import capo_iot.types.fields
 
-        out["managedFields"] = capo_iot.types.fields.serialize_json(
+        out["managedFields"] = capo_iot.types.fields._serialize_json(
             value["managed_fields"]
         )
     if "custom_fields" in value:
         import capo_iot.types.fields
 
-        out["customFields"] = capo_iot.types.fields.serialize_json(
+        out["customFields"] = capo_iot.types.fields._serialize_json(
             value["custom_fields"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThingGroupIndexingConfiguration:
+def _deserialize_json(data: dict) -> ThingGroupIndexingConfiguration:
     out: ThingGroupIndexingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupIndexingMode") is not None:
         import capo_iot.types.thing_group_indexing_mode
 
         out["thing_group_indexing_mode"] = (
-            capo_iot.types.thing_group_indexing_mode.deserialize_json(
+            capo_iot.types.thing_group_indexing_mode._deserialize_json(
                 data["thingGroupIndexingMode"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> ThingGroupIndexingConfiguration:
     if data.get("managedFields") is not None:
         import capo_iot.types.fields
 
-        out["managed_fields"] = capo_iot.types.fields.deserialize_json(
+        out["managed_fields"] = capo_iot.types.fields._deserialize_json(
             data["managedFields"]
         )
     if data.get("customFields") is not None:
         import capo_iot.types.fields
 
-        out["custom_fields"] = capo_iot.types.fields.deserialize_json(
+        out["custom_fields"] = capo_iot.types.fields._deserialize_json(
             data["customFields"]
         )
     return out

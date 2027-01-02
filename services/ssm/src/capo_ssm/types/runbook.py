@@ -42,7 +42,7 @@ class Runbook(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Runbook) -> dict:
+def _serialize_aws_json_1_1(value: Runbook) -> dict:
     out: dict = {}
     out["DocumentName"] = value["document_name"]
     if "document_version" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: Runbook) -> dict:
         import capo_ssm.types.automation_parameter_map
 
         out["Parameters"] = (
-            capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -60,11 +60,13 @@ def serialize_aws_json_1_1(value: Runbook) -> dict:
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     if "target_maps" in value:
         import capo_ssm.types.target_maps
 
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
+        out["TargetMaps"] = capo_ssm.types.target_maps._serialize_aws_json_1_1(
             value["target_maps"]
         )
     if "max_concurrency" in value:
@@ -74,13 +76,15 @@ def serialize_aws_json_1_1(value: Runbook) -> dict:
     if "target_locations" in value:
         import capo_ssm.types.target_locations
 
-        out["TargetLocations"] = capo_ssm.types.target_locations.serialize_aws_json_1_1(
-            value["target_locations"]
+        out["TargetLocations"] = (
+            capo_ssm.types.target_locations._serialize_aws_json_1_1(
+                value["target_locations"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Runbook:
+def _deserialize_aws_json_1_1(data: dict) -> Runbook:
     out: Runbook = {}  # type: ignore[typeddict-item]
     if data.get("DocumentName") is not None:
         out["document_name"] = data["DocumentName"]
@@ -92,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> Runbook:
         import capo_ssm.types.automation_parameter_map
 
         out["parameters"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -101,13 +105,13 @@ def deserialize_aws_json_1_1(data: dict) -> Runbook:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("TargetMaps") is not None:
         import capo_ssm.types.target_maps
 
-        out["target_maps"] = capo_ssm.types.target_maps.deserialize_aws_json_1_1(
+        out["target_maps"] = capo_ssm.types.target_maps._deserialize_aws_json_1_1(
             data["TargetMaps"]
         )
     if data.get("MaxConcurrency") is not None:
@@ -118,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> Runbook:
         import capo_ssm.types.target_locations
 
         out["target_locations"] = (
-            capo_ssm.types.target_locations.deserialize_aws_json_1_1(
+            capo_ssm.types.target_locations._deserialize_aws_json_1_1(
                 data["TargetLocations"]
             )
         )

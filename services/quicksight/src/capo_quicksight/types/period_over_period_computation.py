@@ -25,7 +25,7 @@ class PeriodOverPeriodComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodOverPeriodComputation) -> dict:
+def _serialize_json(value: PeriodOverPeriodComputation) -> dict:
     out: dict = {}
     out["ComputationId"] = value["computation_id"]
     if "name" in value:
@@ -33,19 +33,19 @@ def serialize_json(value: PeriodOverPeriodComputation) -> dict:
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["Time"] = capo_quicksight.types.dimension_field.serialize_json(
+        out["Time"] = capo_quicksight.types.dimension_field._serialize_json(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["Value"] = capo_quicksight.types.measure_field.serialize_json(
+        out["Value"] = capo_quicksight.types.measure_field._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PeriodOverPeriodComputation:
+def _deserialize_json(data: dict) -> PeriodOverPeriodComputation:
     out: PeriodOverPeriodComputation = {}  # type: ignore[typeddict-item]
     if data.get("ComputationId") is not None:
         out["computation_id"] = data["ComputationId"]
@@ -56,30 +56,30 @@ def deserialize_json(data: dict) -> PeriodOverPeriodComputation:
     if data.get("Time") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["time"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["Time"]
         )
     if data.get("Value") is not None:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.deserialize_json(
+        out["value"] = capo_quicksight.types.measure_field._deserialize_json(
             data["Value"]
         )
     return out
 
 
-def redact_sensitive(value: PeriodOverPeriodComputation) -> dict[str, Any]:
+def _redact_sensitive(value: PeriodOverPeriodComputation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["time"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.redact_sensitive(
+        out["value"] = capo_quicksight.types.measure_field._redact_sensitive(
             value["value"]
         )
     return out

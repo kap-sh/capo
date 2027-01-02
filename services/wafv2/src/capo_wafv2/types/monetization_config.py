@@ -22,51 +22,51 @@ class MonetizationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonetizationConfig) -> dict:
+def _serialize_aws_json_1_1(value: MonetizationConfig) -> dict:
     out: dict = {}
     if "crypto_config" in value:
         import capo_wafv2.types.crypto_config
 
-        out["CryptoConfig"] = capo_wafv2.types.crypto_config.serialize_aws_json_1_1(
+        out["CryptoConfig"] = capo_wafv2.types.crypto_config._serialize_aws_json_1_1(
             value["crypto_config"]
         )
     if "connected_account_configs" in value:
         import capo_wafv2.types.connected_account_configs
 
         out["ConnectedAccountConfigs"] = (
-            capo_wafv2.types.connected_account_configs.serialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_configs._serialize_aws_json_1_1(
                 value["connected_account_configs"]
             )
         )
     if "currency_mode" in value:
         import capo_wafv2.types.currency_mode
 
-        out["CurrencyMode"] = capo_wafv2.types.currency_mode.serialize_aws_json_1_1(
+        out["CurrencyMode"] = capo_wafv2.types.currency_mode._serialize_aws_json_1_1(
             value["currency_mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonetizationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MonetizationConfig:
     out: MonetizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("CryptoConfig") is not None:
         import capo_wafv2.types.crypto_config
 
-        out["crypto_config"] = capo_wafv2.types.crypto_config.deserialize_aws_json_1_1(
+        out["crypto_config"] = capo_wafv2.types.crypto_config._deserialize_aws_json_1_1(
             data["CryptoConfig"]
         )
     if data.get("ConnectedAccountConfigs") is not None:
         import capo_wafv2.types.connected_account_configs
 
         out["connected_account_configs"] = (
-            capo_wafv2.types.connected_account_configs.deserialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_configs._deserialize_aws_json_1_1(
                 data["ConnectedAccountConfigs"]
             )
         )
     if data.get("CurrencyMode") is not None:
         import capo_wafv2.types.currency_mode
 
-        out["currency_mode"] = capo_wafv2.types.currency_mode.deserialize_aws_json_1_1(
+        out["currency_mode"] = capo_wafv2.types.currency_mode._deserialize_aws_json_1_1(
             data["CurrencyMode"]
         )
     return out

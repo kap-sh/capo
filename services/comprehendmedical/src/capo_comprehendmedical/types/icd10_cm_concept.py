@@ -19,7 +19,7 @@ class ICD10CMConcept(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ICD10CMConcept:
+def _deserialize_aws_json_1_1(data: dict) -> ICD10CMConcept:
     out: ICD10CMConcept = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMConcept:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ICD10CMConcept:
+def _deserialize_cbor(data: dict) -> ICD10CMConcept:
     out: ICD10CMConcept = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]

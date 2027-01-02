@@ -26,42 +26,42 @@ class ThemeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeConfiguration) -> dict:
+def _serialize_json(value: ThemeConfiguration) -> dict:
     out: dict = {}
     if "data_color_palette" in value:
         import capo_quicksight.types.data_color_palette
 
         out["DataColorPalette"] = (
-            capo_quicksight.types.data_color_palette.serialize_json(
+            capo_quicksight.types.data_color_palette._serialize_json(
                 value["data_color_palette"]
             )
         )
     if "ui_color_palette" in value:
         import capo_quicksight.types.ui_color_palette
 
-        out["UIColorPalette"] = capo_quicksight.types.ui_color_palette.serialize_json(
+        out["UIColorPalette"] = capo_quicksight.types.ui_color_palette._serialize_json(
             value["ui_color_palette"]
         )
     if "sheet" in value:
         import capo_quicksight.types.sheet_style
 
-        out["Sheet"] = capo_quicksight.types.sheet_style.serialize_json(value["sheet"])
+        out["Sheet"] = capo_quicksight.types.sheet_style._serialize_json(value["sheet"])
     if "typography" in value:
         import capo_quicksight.types.typography
 
-        out["Typography"] = capo_quicksight.types.typography.serialize_json(
+        out["Typography"] = capo_quicksight.types.typography._serialize_json(
             value["typography"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThemeConfiguration:
+def _deserialize_json(data: dict) -> ThemeConfiguration:
     out: ThemeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataColorPalette") is not None:
         import capo_quicksight.types.data_color_palette
 
         out["data_color_palette"] = (
-            capo_quicksight.types.data_color_palette.deserialize_json(
+            capo_quicksight.types.data_color_palette._deserialize_json(
                 data["DataColorPalette"]
             )
         )
@@ -69,18 +69,20 @@ def deserialize_json(data: dict) -> ThemeConfiguration:
         import capo_quicksight.types.ui_color_palette
 
         out["ui_color_palette"] = (
-            capo_quicksight.types.ui_color_palette.deserialize_json(
+            capo_quicksight.types.ui_color_palette._deserialize_json(
                 data["UIColorPalette"]
             )
         )
     if data.get("Sheet") is not None:
         import capo_quicksight.types.sheet_style
 
-        out["sheet"] = capo_quicksight.types.sheet_style.deserialize_json(data["Sheet"])
+        out["sheet"] = capo_quicksight.types.sheet_style._deserialize_json(
+            data["Sheet"]
+        )
     if data.get("Typography") is not None:
         import capo_quicksight.types.typography
 
-        out["typography"] = capo_quicksight.types.typography.deserialize_json(
+        out["typography"] = capo_quicksight.types.typography._deserialize_json(
             data["Typography"]
         )
     return out

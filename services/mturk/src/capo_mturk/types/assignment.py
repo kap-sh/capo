@@ -42,7 +42,7 @@ class Assignment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Assignment:
+def _deserialize_aws_json_1_1(data: dict) -> Assignment:
     out: Assignment = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentId") is not None:
         out["assignment_id"] = data["AssignmentId"]
@@ -54,44 +54,46 @@ def deserialize_aws_json_1_1(data: dict) -> Assignment:
         import capo_mturk.types.assignment_status
 
         out["assignment_status"] = (
-            capo_mturk.types.assignment_status.deserialize_aws_json_1_1(
+            capo_mturk.types.assignment_status._deserialize_aws_json_1_1(
                 data["AssignmentStatus"]
             )
         )
     if data.get("AutoApprovalTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["auto_approval_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
-            data["AutoApprovalTime"]
+        out["auto_approval_time"] = (
+            capo_mturk.types.timestamp._deserialize_aws_json_1_1(
+                data["AutoApprovalTime"]
+            )
         )
     if data.get("AcceptTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["accept_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["accept_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["AcceptTime"]
         )
     if data.get("SubmitTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["submit_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["SubmitTime"]
         )
     if data.get("ApprovalTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["approval_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["approval_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["ApprovalTime"]
         )
     if data.get("RejectionTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["rejection_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["rejection_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["RejectionTime"]
         )
     if data.get("Deadline") is not None:
         import capo_mturk.types.timestamp
 
-        out["deadline"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["deadline"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["Deadline"]
         )
     if data.get("Answer") is not None:

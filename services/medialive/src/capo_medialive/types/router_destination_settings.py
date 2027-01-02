@@ -14,7 +14,7 @@ class RouterDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterDestinationSettings) -> dict:
+def _serialize_json(value: RouterDestinationSettings) -> dict:
     out: dict = {}
     if "availability_zone_name" in value:
         out["availabilityZoneName"] = value["availability_zone_name"]

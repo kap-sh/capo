@@ -75,7 +75,7 @@ class Branch(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Branch:
+def _deserialize_query(el: Element) -> Branch:
     out: Branch = {}  # type: ignore[typeddict-item]
     child_branch_arn = el.find("BranchArn")
     if child_branch_arn is not None:
@@ -84,14 +84,14 @@ def deserialize_query(el: Element) -> Branch:
     if child_branch_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["branch_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["branch_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_branch_create_time
         )
     child_branch_expiry_time = el.find("BranchExpiryTime")
     if child_branch_expiry_time is not None:
         import capo_rds.types.t_stamp
 
-        out["branch_expiry_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["branch_expiry_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_branch_expiry_time
         )
     child_branch_name = el.find("BranchName")
@@ -145,7 +145,7 @@ def deserialize_query(el: Element) -> Branch:
         import capo_rds.types.branch_scaling_configuration
 
         out["scaling_configuration"] = (
-            capo_rds.types.branch_scaling_configuration.deserialize_query(
+            capo_rds.types.branch_scaling_configuration._deserialize_query(
                 child_scaling_configuration
             )
         )
@@ -156,12 +156,12 @@ def deserialize_query(el: Element) -> Branch:
     if child_status is not None:
         import capo_rds.types.branch_status
 
-        out["status"] = capo_rds.types.branch_status.deserialize_query(child_status)
+        out["status"] = capo_rds.types.branch_status._deserialize_query(child_status)
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_ttl_seconds = el.find("TtlSeconds")
     if child_ttl_seconds is not None:
         out["ttl_seconds"] = int(child_ttl_seconds.text or "")
@@ -170,7 +170,7 @@ def deserialize_query(el: Element) -> Branch:
         import capo_rds.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_rds.types.vpc_security_group_membership_list.deserialize_query(
+            capo_rds.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )

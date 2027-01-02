@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_medialive.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_medialive.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_medialive.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_medialive.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_medialive.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_medialive.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_medialive.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case _:

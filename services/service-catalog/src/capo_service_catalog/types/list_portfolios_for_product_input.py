@@ -25,7 +25,7 @@ class ListPortfoliosForProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPortfoliosForProductInput) -> dict:
+def _serialize_aws_json_1_1(value: ListPortfoliosForProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListPortfoliosForProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPortfoliosForProductInput) -> dict:
+def _serialize_cbor(value: ListPortfoliosForProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]

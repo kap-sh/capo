@@ -18,13 +18,13 @@ class ListEfficiencyMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEfficiencyMetricsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEfficiencyMetricsResponse:
     out: ListEfficiencyMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("efficiencyMetricsByGroup") is not None:
         import capo_cost_optimization_hub.types.efficiency_metrics_by_group_list
 
         out["efficiency_metrics_by_group"] = (
-            capo_cost_optimization_hub.types.efficiency_metrics_by_group_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.efficiency_metrics_by_group_list._deserialize_aws_json_1_0(
                 data["efficiencyMetricsByGroup"]
             )
         )

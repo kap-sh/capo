@@ -11,7 +11,7 @@ IngestionAlerts: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> IngestionAlerts:
+def _deserialize_aws_json_1_0(data: list) -> IngestionAlerts:
     import capo_opensearchserverless.types.ingestion_alert
 
     out: IngestionAlerts = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> IngestionAlerts:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.ingestion_alert.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_alert._deserialize_aws_json_1_0(
                 item
             )
         )

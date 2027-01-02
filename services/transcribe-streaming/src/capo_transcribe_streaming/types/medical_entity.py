@@ -24,7 +24,7 @@ class MedicalEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalEntity:
+def _deserialize_json(data: dict) -> MedicalEntity:
     out: MedicalEntity = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = float(data["StartTime"])

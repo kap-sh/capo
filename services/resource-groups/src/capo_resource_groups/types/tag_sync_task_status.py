@@ -9,5 +9,5 @@ TagSyncTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TagSyncTaskStatus:
+def _deserialize_json(data: str) -> TagSyncTaskStatus:
     return cast(TagSyncTaskStatus, data)

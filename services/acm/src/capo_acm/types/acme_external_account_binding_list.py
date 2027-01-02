@@ -11,7 +11,7 @@ AcmeExternalAccountBindingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcmeExternalAccountBindingList:
+def _deserialize_aws_json_1_1(data: list) -> AcmeExternalAccountBindingList:
     import capo_acm.types.acme_external_account_binding_summary
 
     out: AcmeExternalAccountBindingList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AcmeExternalAccountBindingList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.acme_external_account_binding_summary.deserialize_aws_json_1_1(
+            capo_acm.types.acme_external_account_binding_summary._deserialize_aws_json_1_1(
                 item
             )
         )

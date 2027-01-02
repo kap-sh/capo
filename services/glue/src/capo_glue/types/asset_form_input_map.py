@@ -13,10 +13,10 @@ AssetFormInputMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: AssetFormInputMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: AssetFormInputMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_glue.types.asset_form_input
 
-        out[key] = capo_glue.types.asset_form_input.serialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.asset_form_input._serialize_aws_json_1_1(value)
     return out

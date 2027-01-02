@@ -48,14 +48,14 @@ class UpdateOntapVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOntapVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateOntapVolumeConfiguration) -> dict:
     out: dict = {}
     if "junction_path" in value:
         out["JunctionPath"] = value["junction_path"]
     if "security_style" in value:
         import capo_fsx.types.security_style
 
-        out["SecurityStyle"] = capo_fsx.types.security_style.serialize_aws_json_1_1(
+        out["SecurityStyle"] = capo_fsx.types.security_style._serialize_aws_json_1_1(
             value["security_style"]
         )
     if "size_in_megabytes" in value:
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateOntapVolumeConfiguration) -> dict:
     if "tiering_policy" in value:
         import capo_fsx.types.tiering_policy
 
-        out["TieringPolicy"] = capo_fsx.types.tiering_policy.serialize_aws_json_1_1(
+        out["TieringPolicy"] = capo_fsx.types.tiering_policy._serialize_aws_json_1_1(
             value["tiering_policy"]
         )
     if "snapshot_policy" in value:
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: UpdateOntapVolumeConfiguration) -> dict:
         import capo_fsx.types.update_snaplock_configuration
 
         out["SnaplockConfiguration"] = (
-            capo_fsx.types.update_snaplock_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_snaplock_configuration._serialize_aws_json_1_1(
                 value["snaplock_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: UpdateOntapVolumeConfiguration) -> dict:
         import capo_fsx.types.update_clone_configuration
 
         out["CloneConfiguration"] = (
-            capo_fsx.types.update_clone_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_clone_configuration._serialize_aws_json_1_1(
                 value["clone_configuration"]
             )
         )

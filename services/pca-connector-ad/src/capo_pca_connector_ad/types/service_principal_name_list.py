@@ -11,7 +11,7 @@ ServicePrincipalNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServicePrincipalNameList:
+def _deserialize_json(data: list) -> ServicePrincipalNameList:
     import capo_pca_connector_ad.types.service_principal_name_summary
 
     out: ServicePrincipalNameList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServicePrincipalNameList:
         if item is None:
             continue
         out.append(
-            capo_pca_connector_ad.types.service_principal_name_summary.deserialize_json(
+            capo_pca_connector_ad.types.service_principal_name_summary._deserialize_json(
                 item
             )
         )

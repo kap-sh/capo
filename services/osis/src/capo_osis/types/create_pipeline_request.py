@@ -46,7 +46,7 @@ class CreatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipelineRequest) -> dict:
+def _serialize_json(value: CreatePipelineRequest) -> dict:
     out: dict = {}
     out["PipelineName"] = value["pipeline_name"]
     out["MinUnits"] = value["min_units"]
@@ -56,34 +56,34 @@ def serialize_json(value: CreatePipelineRequest) -> dict:
         import capo_osis.types.log_publishing_options
 
         out["LogPublishingOptions"] = (
-            capo_osis.types.log_publishing_options.serialize_json(
+            capo_osis.types.log_publishing_options._serialize_json(
                 value["log_publishing_options"]
             )
         )
     if "vpc_options" in value:
         import capo_osis.types.vpc_options
 
-        out["VpcOptions"] = capo_osis.types.vpc_options.serialize_json(
+        out["VpcOptions"] = capo_osis.types.vpc_options._serialize_json(
             value["vpc_options"]
         )
     if "buffer_options" in value:
         import capo_osis.types.buffer_options
 
-        out["BufferOptions"] = capo_osis.types.buffer_options.serialize_json(
+        out["BufferOptions"] = capo_osis.types.buffer_options._serialize_json(
             value["buffer_options"]
         )
     if "encryption_at_rest_options" in value:
         import capo_osis.types.encryption_at_rest_options
 
         out["EncryptionAtRestOptions"] = (
-            capo_osis.types.encryption_at_rest_options.serialize_json(
+            capo_osis.types.encryption_at_rest_options._serialize_json(
                 value["encryption_at_rest_options"]
             )
         )
     if "tags" in value:
         import capo_osis.types.tag_list
 
-        out["Tags"] = capo_osis.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_osis.types.tag_list._serialize_json(value["tags"])
     if "pipeline_role_arn" in value:
         out["PipelineRoleArn"] = value["pipeline_role_arn"]
     return out

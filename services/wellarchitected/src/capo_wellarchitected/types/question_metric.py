@@ -20,19 +20,19 @@ class QuestionMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuestionMetric:
+def _deserialize_json(data: dict) -> QuestionMetric:
     out: QuestionMetric = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
     if data.get("Risk") is not None:
         import capo_wellarchitected.types.risk
 
-        out["risk"] = capo_wellarchitected.types.risk.deserialize_json(data["Risk"])
+        out["risk"] = capo_wellarchitected.types.risk._deserialize_json(data["Risk"])
     if data.get("BestPractices") is not None:
         import capo_wellarchitected.types.best_practices
 
         out["best_practices"] = (
-            capo_wellarchitected.types.best_practices.deserialize_json(
+            capo_wellarchitected.types.best_practices._deserialize_json(
                 data["BestPractices"]
             )
         )

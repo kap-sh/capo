@@ -13,7 +13,7 @@ class StartMLModelTrainingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMLModelTrainingJobOutput:
+def _deserialize_json(data: dict) -> StartMLModelTrainingJobOutput:
     out: StartMLModelTrainingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

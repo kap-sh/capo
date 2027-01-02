@@ -18,14 +18,14 @@ class ListWorkflowRunsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkflowRunsResponse:
+def _deserialize_json(data: dict) -> ListWorkflowRunsResponse:
     out: ListWorkflowRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_codecatalyst.types.workflow_run_summaries
 
-        out["items"] = capo_codecatalyst.types.workflow_run_summaries.deserialize_json(
+        out["items"] = capo_codecatalyst.types.workflow_run_summaries._deserialize_json(
             data["items"]
         )
     return out

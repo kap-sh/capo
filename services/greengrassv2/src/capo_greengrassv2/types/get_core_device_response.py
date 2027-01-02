@@ -45,7 +45,7 @@ class GetCoreDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCoreDeviceResponse:
+def _deserialize_json(data: dict) -> GetCoreDeviceResponse:
     out: GetCoreDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("coreDeviceThingName") is not None:
         out["core_device_thing_name"] = data["coreDeviceThingName"]
@@ -60,19 +60,19 @@ def deserialize_json(data: dict) -> GetCoreDeviceResponse:
     if data.get("status") is not None:
         import capo_greengrassv2.types.core_device_status
 
-        out["status"] = capo_greengrassv2.types.core_device_status.deserialize_json(
+        out["status"] = capo_greengrassv2.types.core_device_status._deserialize_json(
             data["status"]
         )
     if data.get("lastStatusUpdateTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
         out["last_status_update_timestamp"] = (
-            capo_greengrassv2.types.timestamp.deserialize_json(
+            capo_greengrassv2.types.timestamp._deserialize_json(
                 data["lastStatusUpdateTimestamp"]
             )
         )
     if data.get("tags") is not None:
         import capo_greengrassv2.types.tag_map
 
-        out["tags"] = capo_greengrassv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_greengrassv2.types.tag_map._deserialize_json(data["tags"])
     return out

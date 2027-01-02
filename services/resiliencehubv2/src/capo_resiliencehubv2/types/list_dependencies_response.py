@@ -18,13 +18,13 @@ class ListDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDependenciesResponse:
+def _deserialize_json(data: dict) -> ListDependenciesResponse:
     out: ListDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencySummaries") is not None:
         import capo_resiliencehubv2.types.dependency_summary_list
 
         out["dependency_summaries"] = (
-            capo_resiliencehubv2.types.dependency_summary_list.deserialize_json(
+            capo_resiliencehubv2.types.dependency_summary_list._deserialize_json(
                 data["dependencySummaries"]
             )
         )

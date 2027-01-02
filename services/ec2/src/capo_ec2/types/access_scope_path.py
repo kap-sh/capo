@@ -23,20 +23,20 @@ class AccessScopePath(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AccessScopePath:
+def _deserialize_ec2_query(el: Element) -> AccessScopePath:
     out: AccessScopePath = {}  # type: ignore[typeddict-item]
     child_source = el.find("source")
     if child_source is not None:
         import capo_ec2.types.path_statement
 
-        out["source"] = capo_ec2.types.path_statement.deserialize_ec2_query(
+        out["source"] = capo_ec2.types.path_statement._deserialize_ec2_query(
             child_source
         )
     child_destination = el.find("destination")
     if child_destination is not None:
         import capo_ec2.types.path_statement
 
-        out["destination"] = capo_ec2.types.path_statement.deserialize_ec2_query(
+        out["destination"] = capo_ec2.types.path_statement._deserialize_ec2_query(
             child_destination
         )
     child_through_resources = el.find("throughResourceSet")
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> AccessScopePath:
         import capo_ec2.types.through_resources_statement_list
 
         out["through_resources"] = (
-            capo_ec2.types.through_resources_statement_list.deserialize_ec2_query(
+            capo_ec2.types.through_resources_statement_list._deserialize_ec2_query(
                 child_through_resources
             )
         )

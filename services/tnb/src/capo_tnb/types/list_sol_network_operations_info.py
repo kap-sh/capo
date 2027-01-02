@@ -39,7 +39,7 @@ class ListSolNetworkOperationsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
+def _deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
     out: ListSolNetworkOperationsInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,8 +52,10 @@ def deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
     if data.get("operationState") is not None:
         import capo_tnb.types.ns_lcm_operation_state
 
-        out["operation_state"] = capo_tnb.types.ns_lcm_operation_state.deserialize_json(
-            data["operationState"]
+        out["operation_state"] = (
+            capo_tnb.types.ns_lcm_operation_state._deserialize_json(
+                data["operationState"]
+            )
         )
     else:
         import typing
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
     if data.get("lcmOperationType") is not None:
         import capo_tnb.types.lcm_operation_type
 
-        out["lcm_operation_type"] = capo_tnb.types.lcm_operation_type.deserialize_json(
+        out["lcm_operation_type"] = capo_tnb.types.lcm_operation_type._deserialize_json(
             data["lcmOperationType"]
         )
     else:
@@ -80,18 +82,18 @@ def deserialize_json(data: dict) -> ListSolNetworkOperationsInfo:
     if data.get("updateType") is not None:
         import capo_tnb.types.update_sol_network_type
 
-        out["update_type"] = capo_tnb.types.update_sol_network_type.deserialize_json(
+        out["update_type"] = capo_tnb.types.update_sol_network_type._deserialize_json(
             data["updateType"]
         )
     if data.get("error") is not None:
         import capo_tnb.types.problem_details
 
-        out["error"] = capo_tnb.types.problem_details.deserialize_json(data["error"])
+        out["error"] = capo_tnb.types.problem_details._deserialize_json(data["error"])
     if data.get("metadata") is not None:
         import capo_tnb.types.list_sol_network_operations_metadata
 
         out["metadata"] = (
-            capo_tnb.types.list_sol_network_operations_metadata.deserialize_json(
+            capo_tnb.types.list_sol_network_operations_metadata._deserialize_json(
                 data["metadata"]
             )
         )

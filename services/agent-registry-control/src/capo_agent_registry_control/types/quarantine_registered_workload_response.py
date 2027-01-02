@@ -35,7 +35,7 @@ class QuarantineRegisteredWorkloadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuarantineRegisteredWorkloadResponse:
+def _deserialize_json(data: dict) -> QuarantineRegisteredWorkloadResponse:
     out: QuarantineRegisteredWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> QuarantineRegisteredWorkloadResponse:
         import capo_agent_registry_control.types.quarantine_status
 
         out["quarantine_status"] = (
-            capo_agent_registry_control.types.quarantine_status.deserialize_json(
+            capo_agent_registry_control.types.quarantine_status._deserialize_json(
                 data["quarantineStatus"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> QuarantineRegisteredWorkloadResponse:
         import capo_agent_registry_control.types.date_timestamp
 
         out["quarantine_requested_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["quarantineRequestedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> QuarantineRegisteredWorkloadResponse:
     return out
 
 
-def redact_sensitive(value: QuarantineRegisteredWorkloadResponse) -> dict[str, Any]:
+def _redact_sensitive(value: QuarantineRegisteredWorkloadResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         out["reason"] = "*** Sensitive Data Redacted ***"

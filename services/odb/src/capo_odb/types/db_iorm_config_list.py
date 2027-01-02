@@ -9,12 +9,12 @@ DbIormConfigList: TypeAlias = list["capo_odb.types.db_iorm_config.DbIormConfig"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DbIormConfigList:
+def _deserialize_aws_json_1_0(data: list) -> DbIormConfigList:
     import capo_odb.types.db_iorm_config
 
     out: DbIormConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.db_iorm_config.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.db_iorm_config._deserialize_aws_json_1_0(item))
     return out

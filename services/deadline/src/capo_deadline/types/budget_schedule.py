@@ -19,7 +19,7 @@ BudgetSchedule: TypeAlias = BudgetScheduleFixedMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetSchedule) -> dict:
+def _serialize_json(value: BudgetSchedule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BudgetSchedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: BudgetSchedule) -> dict:
         import capo_deadline.types.fixed_budget_schedule
 
         return {
-            "fixed": capo_deadline.types.fixed_budget_schedule.serialize_json(
+            "fixed": capo_deadline.types.fixed_budget_schedule._serialize_json(
                 value["fixed"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: BudgetSchedule) -> dict:
         raise SerializationError("BudgetSchedule: no variant present")
 
 
-def deserialize_json(data: dict) -> BudgetSchedule:
+def _deserialize_json(data: dict) -> BudgetSchedule:
     if data.get("fixed") is not None:
         import capo_deadline.types.fixed_budget_schedule
 
         return {
-            "fixed": capo_deadline.types.fixed_budget_schedule.deserialize_json(
+            "fixed": capo_deadline.types.fixed_budget_schedule._deserialize_json(
                 data["fixed"]
             )
         }

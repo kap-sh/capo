@@ -17,7 +17,7 @@ class TopicV2DataSetReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2DataSetReference) -> dict:
+def _serialize_json(value: TopicV2DataSetReference) -> dict:
     out: dict = {}
     out["DataSetArn"] = value["data_set_arn"]
     if "data_set_name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: TopicV2DataSetReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicV2DataSetReference:
+def _deserialize_json(data: dict) -> TopicV2DataSetReference:
     out: TopicV2DataSetReference = {}  # type: ignore[typeddict-item]
     if data.get("DataSetArn") is not None:
         out["data_set_arn"] = data["DataSetArn"]

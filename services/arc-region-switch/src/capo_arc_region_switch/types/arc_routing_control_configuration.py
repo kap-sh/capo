@@ -23,7 +23,7 @@ class ArcRoutingControlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArcRoutingControlConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ArcRoutingControlConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -33,14 +33,14 @@ def serialize_aws_json_1_0(value: ArcRoutingControlConfiguration) -> dict:
     import capo_arc_region_switch.types.region_and_routing_controls
 
     out["regionAndRoutingControls"] = (
-        capo_arc_region_switch.types.region_and_routing_controls.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.region_and_routing_controls._serialize_aws_json_1_0(
             value["region_and_routing_controls"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlConfiguration:
     out: ArcRoutingControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlConfiguration:
         import capo_arc_region_switch.types.region_and_routing_controls
 
         out["region_and_routing_controls"] = (
-            capo_arc_region_switch.types.region_and_routing_controls.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_and_routing_controls._deserialize_aws_json_1_0(
                 data["regionAndRoutingControls"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArcRoutingControlConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArcRoutingControlConfiguration) -> dict:
+def _serialize_cbor(value: ArcRoutingControlConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -74,14 +74,14 @@ def serialize_cbor(value: ArcRoutingControlConfiguration) -> dict:
     import capo_arc_region_switch.types.region_and_routing_controls
 
     out["regionAndRoutingControls"] = (
-        capo_arc_region_switch.types.region_and_routing_controls.serialize_cbor(
+        capo_arc_region_switch.types.region_and_routing_controls._serialize_cbor(
             value["region_and_routing_controls"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ArcRoutingControlConfiguration:
+def _deserialize_cbor(data: dict) -> ArcRoutingControlConfiguration:
     out: ArcRoutingControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -95,7 +95,7 @@ def deserialize_cbor(data: dict) -> ArcRoutingControlConfiguration:
         import capo_arc_region_switch.types.region_and_routing_controls
 
         out["region_and_routing_controls"] = (
-            capo_arc_region_switch.types.region_and_routing_controls.deserialize_cbor(
+            capo_arc_region_switch.types.region_and_routing_controls._deserialize_cbor(
                 data["regionAndRoutingControls"]
             )
         )

@@ -14,7 +14,7 @@ class ListGroupsForEntityFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsForEntityFilters) -> dict:
+def _serialize_aws_json_1_1(value: ListGroupsForEntityFilters) -> dict:
     out: dict = {}
     if "group_name_prefix" in value:
         out["GroupNamePrefix"] = value["group_name_prefix"]

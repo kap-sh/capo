@@ -32,13 +32,13 @@ class DescribeScalingPlansRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalingPlansRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeScalingPlansRequest) -> dict:
     out: dict = {}
     if "scaling_plan_names" in value:
         import capo_auto_scaling_plans.types.scaling_plan_names
 
         out["ScalingPlanNames"] = (
-            capo_auto_scaling_plans.types.scaling_plan_names.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_plan_names._serialize_aws_json_1_1(
                 value["scaling_plan_names"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: DescribeScalingPlansRequest) -> dict:
         import capo_auto_scaling_plans.types.application_sources
 
         out["ApplicationSources"] = (
-            capo_auto_scaling_plans.types.application_sources.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.application_sources._serialize_aws_json_1_1(
                 value["application_sources"]
             )
         )

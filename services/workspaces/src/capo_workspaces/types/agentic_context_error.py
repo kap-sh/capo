@@ -24,7 +24,7 @@ class AgenticContextError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticContextError:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticContextError:
     out: AgenticContextError = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextId") is not None:
         out["agentic_context_id"] = data["AgenticContextId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextError:
         import capo_workspaces.types.agentic_context_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_context_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticContextError:
+def _deserialize_cbor(data: dict) -> AgenticContextError:
     out: AgenticContextError = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextId") is not None:
         out["agentic_context_id"] = data["AgenticContextId"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> AgenticContextError:
         import capo_workspaces.types.agentic_context_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_context_error_code.deserialize_cbor(
+            capo_workspaces.types.agentic_context_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

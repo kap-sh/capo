@@ -11,7 +11,7 @@ class UserLimitsEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserLimitsEntry) -> dict:
+def _serialize_json(value: UserLimitsEntry) -> dict:
     out: dict = {}
     out["userName"] = value["user_name"]
     out["namespace"] = value["namespace"]

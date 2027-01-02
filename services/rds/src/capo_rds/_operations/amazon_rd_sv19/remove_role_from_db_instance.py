@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceRoleNotFound":
-            raise capo_rds.errors.db_instance_role_not_found_fault.DBInstanceRoleNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_role_not_found_fault.DBInstanceRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveRoleFromDBInstance"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.remove_role_from_db_instance_message.serialize_query(
+    capo_rds.types.remove_role_from_db_instance_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

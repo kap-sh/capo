@@ -11,20 +11,20 @@ PredictiveScalingMetricDataQueries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingMetricDataQueries) -> list:
+def _serialize_aws_json_1_1(value: PredictiveScalingMetricDataQueries) -> list:
     import capo_application_auto_scaling.types.predictive_scaling_metric_data_query
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_auto_scaling.types.predictive_scaling_metric_data_query.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_metric_data_query._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PredictiveScalingMetricDataQueries:
+def _deserialize_aws_json_1_1(data: list) -> PredictiveScalingMetricDataQueries:
     import capo_application_auto_scaling.types.predictive_scaling_metric_data_query
 
     out: PredictiveScalingMetricDataQueries = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> PredictiveScalingMetricDataQueries:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.predictive_scaling_metric_data_query.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_metric_data_query._deserialize_aws_json_1_1(
                 item
             )
         )

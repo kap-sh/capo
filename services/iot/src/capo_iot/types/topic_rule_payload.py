@@ -31,14 +31,14 @@ class TopicRulePayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRulePayload) -> dict:
+def _serialize_json(value: TopicRulePayload) -> dict:
     out: dict = {}
     out["sql"] = value["sql"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_iot.types.action_list
 
-    out["actions"] = capo_iot.types.action_list.serialize_json(value["actions"])
+    out["actions"] = capo_iot.types.action_list._serialize_json(value["actions"])
     if "rule_disabled" in value:
         out["ruleDisabled"] = value["rule_disabled"]
     if "aws_iot_sql_version" in value:
@@ -46,5 +46,7 @@ def serialize_json(value: TopicRulePayload) -> dict:
     if "error_action" in value:
         import capo_iot.types.action
 
-        out["errorAction"] = capo_iot.types.action.serialize_json(value["error_action"])
+        out["errorAction"] = capo_iot.types.action._serialize_json(
+            value["error_action"]
+        )
     return out

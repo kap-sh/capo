@@ -11,9 +11,9 @@ StringDatasetParameterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringDatasetParameterValueList) -> list:
+def _serialize_json(value: StringDatasetParameterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StringDatasetParameterValueList:
+def _deserialize_json(data: list) -> StringDatasetParameterValueList:
     return [item for item in data if item is not None]

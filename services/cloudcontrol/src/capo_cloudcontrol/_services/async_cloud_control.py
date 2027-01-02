@@ -153,7 +153,7 @@ class AsyncCloudControlClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudControlClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -227,13 +227,11 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.cancel_resource_request_output
 
-            return (
-                capo_cloudcontrol.types.cancel_resource_request_output.redact_sensitive(
-                    output
-                )
+            return capo_cloudcontrol.types.cancel_resource_request_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelResourceRequest", redact_output=_redact_output),
         )
@@ -315,7 +313,7 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.create_resource_input
 
-            return capo_cloudcontrol.types.create_resource_input.redact_sensitive(
+            return capo_cloudcontrol.types.create_resource_input._redact_sensitive(
                 input_
             )
 
@@ -324,11 +322,11 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.create_resource_output
 
-            return capo_cloudcontrol.types.create_resource_output.redact_sensitive(
+            return capo_cloudcontrol.types.create_resource_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateResource",
@@ -422,11 +420,11 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.delete_resource_output
 
-            return capo_cloudcontrol.types.delete_resource_output.redact_sensitive(
+            return capo_cloudcontrol.types.delete_resource_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteResource", redact_output=_redact_output),
         )
@@ -510,9 +508,9 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.get_resource_output
 
-            return capo_cloudcontrol.types.get_resource_output.redact_sensitive(output)
+            return capo_cloudcontrol.types.get_resource_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResource", redact_output=_redact_output),
         )
@@ -569,11 +567,11 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.get_resource_request_status_output
 
-            return capo_cloudcontrol.types.get_resource_request_status_output.redact_sensitive(
+            return capo_cloudcontrol.types.get_resource_request_status_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetResourceRequestStatus", redact_output=_redact_output),
         )
@@ -696,12 +694,12 @@ class AsyncCloudControlClient:
             import capo_cloudcontrol.types.list_resource_requests_output
 
             return (
-                capo_cloudcontrol.types.list_resource_requests_output.redact_sensitive(
+                capo_cloudcontrol.types.list_resource_requests_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListResourceRequests", redact_output=_redact_output),
         )
@@ -815,18 +813,20 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.list_resources_input
 
-            return capo_cloudcontrol.types.list_resources_input.redact_sensitive(input_)
+            return capo_cloudcontrol.types.list_resources_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_cloudcontrol.types.list_resources_output.ListResourcesOutput",
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.list_resources_output
 
-            return capo_cloudcontrol.types.list_resources_output.redact_sensitive(
+            return capo_cloudcontrol.types.list_resources_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListResources",
@@ -960,7 +960,7 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.update_resource_input
 
-            return capo_cloudcontrol.types.update_resource_input.redact_sensitive(
+            return capo_cloudcontrol.types.update_resource_input._redact_sensitive(
                 input_
             )
 
@@ -969,11 +969,11 @@ class AsyncCloudControlClient:
         ) -> dict[str, Any]:
             import capo_cloudcontrol.types.update_resource_output
 
-            return capo_cloudcontrol.types.update_resource_output.redact_sensitive(
+            return capo_cloudcontrol.types.update_resource_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateResource",

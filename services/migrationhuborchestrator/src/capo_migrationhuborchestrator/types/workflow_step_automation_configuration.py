@@ -36,7 +36,7 @@ class WorkflowStepAutomationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepAutomationConfiguration) -> dict:
+def _serialize_json(value: WorkflowStepAutomationConfiguration) -> dict:
     out: dict = {}
     if "script_location_s3_bucket" in value:
         out["scriptLocationS3Bucket"] = value["script_location_s3_bucket"]
@@ -44,7 +44,7 @@ def serialize_json(value: WorkflowStepAutomationConfiguration) -> dict:
         import capo_migrationhuborchestrator.types.platform_script_key
 
         out["scriptLocationS3Key"] = (
-            capo_migrationhuborchestrator.types.platform_script_key.serialize_json(
+            capo_migrationhuborchestrator.types.platform_script_key._serialize_json(
                 value["script_location_s3_key"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: WorkflowStepAutomationConfiguration) -> dict:
         import capo_migrationhuborchestrator.types.platform_command
 
         out["command"] = (
-            capo_migrationhuborchestrator.types.platform_command.serialize_json(
+            capo_migrationhuborchestrator.types.platform_command._serialize_json(
                 value["command"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: WorkflowStepAutomationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowStepAutomationConfiguration:
+def _deserialize_json(data: dict) -> WorkflowStepAutomationConfiguration:
     out: WorkflowStepAutomationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scriptLocationS3Bucket") is not None:
         out["script_location_s3_bucket"] = data["scriptLocationS3Bucket"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> WorkflowStepAutomationConfiguration:
         import capo_migrationhuborchestrator.types.platform_script_key
 
         out["script_location_s3_key"] = (
-            capo_migrationhuborchestrator.types.platform_script_key.deserialize_json(
+            capo_migrationhuborchestrator.types.platform_script_key._deserialize_json(
                 data["scriptLocationS3Key"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> WorkflowStepAutomationConfiguration:
         import capo_migrationhuborchestrator.types.platform_command
 
         out["command"] = (
-            capo_migrationhuborchestrator.types.platform_command.deserialize_json(
+            capo_migrationhuborchestrator.types.platform_command._deserialize_json(
                 data["command"]
             )
         )

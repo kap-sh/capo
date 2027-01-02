@@ -50,7 +50,7 @@ class DomainPackageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainPackageDetails:
+def _deserialize_json(data: dict) -> DomainPackageDetails:
     out: DomainPackageDetails = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:
         out["package_id"] = data["PackageID"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
     if data.get("PackageType") is not None:
         import capo_opensearch.types.package_type
 
-        out["package_type"] = capo_opensearch.types.package_type.deserialize_json(
+        out["package_type"] = capo_opensearch.types.package_type._deserialize_json(
             data["PackageType"]
         )
     if data.get("LastUpdated") is not None:
         import capo_opensearch.types.last_updated
 
-        out["last_updated"] = capo_opensearch.types.last_updated.deserialize_json(
+        out["last_updated"] = capo_opensearch.types.last_updated._deserialize_json(
             data["LastUpdated"]
         )
     if data.get("DomainName") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_opensearch.types.domain_package_status
 
         out["domain_package_status"] = (
-            capo_opensearch.types.domain_package_status.deserialize_json(
+            capo_opensearch.types.domain_package_status._deserialize_json(
                 data["DomainPackageStatus"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_opensearch.types.package_id_list
 
         out["prerequisite_package_id_list"] = (
-            capo_opensearch.types.package_id_list.deserialize_json(
+            capo_opensearch.types.package_id_list._deserialize_json(
                 data["PrerequisitePackageIDList"]
             )
         )
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
     if data.get("ErrorDetails") is not None:
         import capo_opensearch.types.error_details
 
-        out["error_details"] = capo_opensearch.types.error_details.deserialize_json(
+        out["error_details"] = capo_opensearch.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("AssociationConfiguration") is not None:
         import capo_opensearch.types.package_association_configuration
 
         out["association_configuration"] = (
-            capo_opensearch.types.package_association_configuration.deserialize_json(
+            capo_opensearch.types.package_association_configuration._deserialize_json(
                 data["AssociationConfiguration"]
             )
         )

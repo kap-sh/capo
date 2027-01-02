@@ -23,7 +23,7 @@ class StartExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: StartExecutionInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     if "name" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: StartExecutionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartExecutionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

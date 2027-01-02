@@ -48,12 +48,12 @@ class ApiInventoryItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiInventoryItem:
+def _deserialize_json(data: dict) -> ApiInventoryItem:
     out: ApiInventoryItem = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:
         import capo_apiportal.types.http_method
 
-        out["method"] = capo_apiportal.types.http_method.deserialize_json(
+        out["method"] = capo_apiportal.types.http_method._deserialize_json(
             data["method"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> ApiInventoryItem:
         import capo_apiportal.types.discovery_source
 
         out["discovery_source"] = (
-            capo_apiportal.types.discovery_source.deserialize_json(
+            capo_apiportal.types.discovery_source._deserialize_json(
                 data["discoverySource"]
             )
         )
@@ -101,43 +101,43 @@ def deserialize_json(data: dict) -> ApiInventoryItem:
     if data.get("firstSeen") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["first_seen"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["first_seen"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["firstSeen"]
         )
     if data.get("lastSeen") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["last_seen"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["last_seen"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["lastSeen"]
         )
     if data.get("visibility") is not None:
         import capo_apiportal.types.visibility
 
-        out["visibility"] = capo_apiportal.types.visibility.deserialize_json(
+        out["visibility"] = capo_apiportal.types.visibility._deserialize_json(
             data["visibility"]
         )
     if data.get("wafStatus") is not None:
         import capo_apiportal.types.waf_status
 
-        out["waf_status"] = capo_apiportal.types.waf_status.deserialize_json(
+        out["waf_status"] = capo_apiportal.types.waf_status._deserialize_json(
             data["wafStatus"]
         )
     if data.get("classification") is not None:
         import capo_apiportal.types.classification
 
-        out["classification"] = capo_apiportal.types.classification.deserialize_json(
+        out["classification"] = capo_apiportal.types.classification._deserialize_json(
             data["classification"]
         )
     if data.get("managedBy") is not None:
         import capo_apiportal.types.managed_by
 
-        out["managed_by"] = capo_apiportal.types.managed_by.deserialize_json(
+        out["managed_by"] = capo_apiportal.types.managed_by._deserialize_json(
             data["managedBy"]
         )
     if data.get("workloads") is not None:
         import capo_apiportal.types.workload_list
 
-        out["workloads"] = capo_apiportal.types.workload_list.deserialize_json(
+        out["workloads"] = capo_apiportal.types.workload_list._deserialize_json(
             data["workloads"]
         )
     return out

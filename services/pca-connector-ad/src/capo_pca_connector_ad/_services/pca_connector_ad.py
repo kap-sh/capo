@@ -201,7 +201,7 @@ class PcaConnectorAdClient:
         )
         self.template_resource = TemplateResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -272,7 +272,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pca_connector_ad.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -321,7 +321,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pca_connector_ad.types.tag_resource_request.TagResourceRequest = {
@@ -371,7 +371,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pca_connector_ad.types.untag_resource_request.UntagResourceRequest = {
@@ -435,7 +435,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_pca_connector_ad.types.create_connector_request.CreateConnectorRequest = {
@@ -491,7 +491,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_pca_connector_ad.types.get_connector_request.GetConnectorRequest = {
@@ -539,7 +539,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_pca_connector_ad.types.delete_connector_request.DeleteConnectorRequest = {
@@ -591,7 +591,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_pca_connector_ad.types.list_connectors_request.ListConnectorsRequest = {}
@@ -673,7 +673,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDirectoryRegistration")
         )
         input_: capo_pca_connector_ad.types.create_directory_registration_request.CreateDirectoryRegistrationRequest = {
@@ -727,7 +727,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDirectoryRegistration")
         )
         input_: capo_pca_connector_ad.types.get_directory_registration_request.GetDirectoryRegistrationRequest = {
@@ -774,7 +774,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectoryRegistration")
         )
         input_: capo_pca_connector_ad.types.delete_directory_registration_request.DeleteDirectoryRegistrationRequest = {
@@ -826,7 +826,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDirectoryRegistrations")
         )
         input_: capo_pca_connector_ad.types.list_directory_registrations_request.ListDirectoryRegistrationsRequest = {}
@@ -906,7 +906,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServicePrincipalName")
         )
         input_: capo_pca_connector_ad.types.create_service_principal_name_request.CreateServicePrincipalNameRequest = {
@@ -961,7 +961,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServicePrincipalName")
         )
         input_: capo_pca_connector_ad.types.get_service_principal_name_request.GetServicePrincipalNameRequest = {
@@ -1011,7 +1011,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServicePrincipalName")
         )
         input_: capo_pca_connector_ad.types.delete_service_principal_name_request.DeleteServicePrincipalNameRequest = {
@@ -1067,7 +1067,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServicePrincipalNames")
         )
         input_: capo_pca_connector_ad.types.list_service_principal_names_request.ListServicePrincipalNamesRequest = {
@@ -1156,7 +1156,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplateGroupAccessControlEntry")
         )
         input_: capo_pca_connector_ad.types.create_template_group_access_control_entry_request.CreateTemplateGroupAccessControlEntryRequest = {
@@ -1213,7 +1213,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateGroupAccessControlEntry")
         )
         input_: capo_pca_connector_ad.types.get_template_group_access_control_entry_request.GetTemplateGroupAccessControlEntryRequest = {
@@ -1272,7 +1272,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplateGroupAccessControlEntry")
         )
         input_: capo_pca_connector_ad.types.update_template_group_access_control_entry_request.UpdateTemplateGroupAccessControlEntryRequest = {
@@ -1327,7 +1327,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplateGroupAccessControlEntry")
         )
         input_: capo_pca_connector_ad.types.delete_template_group_access_control_entry_request.DeleteTemplateGroupAccessControlEntryRequest = {
@@ -1383,7 +1383,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateGroupAccessControlEntries")
         )
         input_: capo_pca_connector_ad.types.list_template_group_access_control_entries_request.ListTemplateGroupAccessControlEntriesRequest = {
@@ -1474,7 +1474,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_pca_connector_ad.types.create_template_request.CreateTemplateRequest = {
@@ -1530,7 +1530,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_pca_connector_ad.types.get_template_request.GetTemplateRequest = {
@@ -1584,7 +1584,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_pca_connector_ad.types.update_template_request.UpdateTemplateRequest = {
@@ -1638,7 +1638,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_pca_connector_ad.types.delete_template_request.DeleteTemplateRequest = {
@@ -1693,7 +1693,7 @@ class PcaConnectorAdClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_pca_connector_ad.types.list_templates_request.ListTemplatesRequest = {

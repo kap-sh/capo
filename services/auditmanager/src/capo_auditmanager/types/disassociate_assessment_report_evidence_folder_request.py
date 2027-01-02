@@ -16,7 +16,7 @@ class DisassociateAssessmentReportEvidenceFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateAssessmentReportEvidenceFolderRequest) -> dict:
+def _serialize_json(value: DisassociateAssessmentReportEvidenceFolderRequest) -> dict:
     out: dict = {}
     out["evidenceFolderId"] = value["evidence_folder_id"]
     return out

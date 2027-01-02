@@ -16,13 +16,13 @@ class CompactionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompactionMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> CompactionMetrics:
     out: CompactionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("IcebergMetrics") is not None:
         import capo_glue.types.iceberg_compaction_metrics
 
         out["iceberg_metrics"] = (
-            capo_glue.types.iceberg_compaction_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_compaction_metrics._deserialize_aws_json_1_1(
                 data["IcebergMetrics"]
             )
         )

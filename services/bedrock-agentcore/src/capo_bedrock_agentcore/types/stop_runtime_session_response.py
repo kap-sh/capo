@@ -19,6 +19,6 @@ class StopRuntimeSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopRuntimeSessionResponse:
+def _deserialize_json(data: dict) -> StopRuntimeSessionResponse:
     out: StopRuntimeSessionResponse = {}  # type: ignore[typeddict-item]
     return out

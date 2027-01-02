@@ -19,7 +19,7 @@ class DescribeEndpointSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointSettingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEndpointSettingsResponse:
     out: DescribeEndpointSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointSettingsResponse:
         import capo_database_migration_service.types.endpoint_settings_list
 
         out["endpoint_settings"] = (
-            capo_database_migration_service.types.endpoint_settings_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint_settings_list._deserialize_aws_json_1_1(
                 data["EndpointSettings"]
             )
         )

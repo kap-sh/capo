@@ -58,15 +58,17 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     import capo_kafkaconnect.types.capacity
 
-    out["capacity"] = capo_kafkaconnect.types.capacity.serialize_json(value["capacity"])
+    out["capacity"] = capo_kafkaconnect.types.capacity._serialize_json(
+        value["capacity"]
+    )
     import capo_kafkaconnect.types.connector_configuration
 
     out["connectorConfiguration"] = (
-        capo_kafkaconnect.types.connector_configuration.serialize_json(
+        capo_kafkaconnect.types.connector_configuration._serialize_json(
             value["connector_configuration"]
         )
     )
@@ -75,20 +77,20 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
     out["connectorName"] = value["connector_name"]
     import capo_kafkaconnect.types.kafka_cluster
 
-    out["kafkaCluster"] = capo_kafkaconnect.types.kafka_cluster.serialize_json(
+    out["kafkaCluster"] = capo_kafkaconnect.types.kafka_cluster._serialize_json(
         value["kafka_cluster"]
     )
     import capo_kafkaconnect.types.kafka_cluster_client_authentication
 
     out["kafkaClusterClientAuthentication"] = (
-        capo_kafkaconnect.types.kafka_cluster_client_authentication.serialize_json(
+        capo_kafkaconnect.types.kafka_cluster_client_authentication._serialize_json(
             value["kafka_cluster_client_authentication"]
         )
     )
     import capo_kafkaconnect.types.kafka_cluster_encryption_in_transit
 
     out["kafkaClusterEncryptionInTransit"] = (
-        capo_kafkaconnect.types.kafka_cluster_encryption_in_transit.serialize_json(
+        capo_kafkaconnect.types.kafka_cluster_encryption_in_transit._serialize_json(
             value["kafka_cluster_encryption_in_transit"]
         )
     )
@@ -96,14 +98,14 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
     if "log_delivery" in value:
         import capo_kafkaconnect.types.log_delivery
 
-        out["logDelivery"] = capo_kafkaconnect.types.log_delivery.serialize_json(
+        out["logDelivery"] = capo_kafkaconnect.types.log_delivery._serialize_json(
             value["log_delivery"]
         )
     if "network_type" in value:
         out["networkType"] = value["network_type"]
     import capo_kafkaconnect.types.__list_of_plugin
 
-    out["plugins"] = capo_kafkaconnect.types.__list_of_plugin.serialize_json(
+    out["plugins"] = capo_kafkaconnect.types.__list_of_plugin._serialize_json(
         value["plugins"]
     )
     out["serviceExecutionRoleArn"] = value["service_execution_role_arn"]
@@ -111,18 +113,18 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
         import capo_kafkaconnect.types.worker_configuration
 
         out["workerConfiguration"] = (
-            capo_kafkaconnect.types.worker_configuration.serialize_json(
+            capo_kafkaconnect.types.worker_configuration._serialize_json(
                 value["worker_configuration"]
             )
         )
     if "tags" in value:
         import capo_kafkaconnect.types.tags
 
-        out["tags"] = capo_kafkaconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_kafkaconnect.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_configuration" in value:
         out["connector_configuration"] = "*** Sensitive Data Redacted ***"

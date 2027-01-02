@@ -51,7 +51,7 @@ class DescribeEphemerisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEphemerisResponse:
+def _deserialize_json(data: dict) -> DescribeEphemerisResponse:
     out: DescribeEphemerisResponse = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DescribeEphemerisResponse:
     if data.get("status") is not None:
         import capo_groundstation.types.ephemeris_status
 
-        out["status"] = capo_groundstation.types.ephemeris_status.deserialize_json(
+        out["status"] = capo_groundstation.types.ephemeris_status._deserialize_json(
             data["status"]
         )
     if data.get("priority") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DescribeEphemerisResponse:
         import capo_groundstation.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -80,12 +80,12 @@ def deserialize_json(data: dict) -> DescribeEphemerisResponse:
     if data.get("tags") is not None:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._deserialize_json(data["tags"])
     if data.get("suppliedData") is not None:
         import capo_groundstation.types.ephemeris_type_description
 
         out["supplied_data"] = (
-            capo_groundstation.types.ephemeris_type_description.deserialize_json(
+            capo_groundstation.types.ephemeris_type_description._deserialize_json(
                 data["suppliedData"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DescribeEphemerisResponse:
         import capo_groundstation.types.ephemeris_invalid_reason
 
         out["invalid_reason"] = (
-            capo_groundstation.types.ephemeris_invalid_reason.deserialize_json(
+            capo_groundstation.types.ephemeris_invalid_reason._deserialize_json(
                 data["invalidReason"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> DescribeEphemerisResponse:
         import capo_groundstation.types.ephemeris_error_reason_list
 
         out["error_reasons"] = (
-            capo_groundstation.types.ephemeris_error_reason_list.deserialize_json(
+            capo_groundstation.types.ephemeris_error_reason_list._deserialize_json(
                 data["errorReasons"]
             )
         )

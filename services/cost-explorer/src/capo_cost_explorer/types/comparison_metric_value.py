@@ -24,7 +24,7 @@ class ComparisonMetricValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComparisonMetricValue:
+def _deserialize_aws_json_1_1(data: dict) -> ComparisonMetricValue:
     out: ComparisonMetricValue = {}  # type: ignore[typeddict-item]
     if data.get("BaselineTimePeriodAmount") is not None:
         out["baseline_time_period_amount"] = data["BaselineTimePeriodAmount"]

@@ -21,13 +21,13 @@ class RemediationStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStringFilter) -> dict:
+def _serialize_json(value: RemediationStringFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.remediation_string_field
 
         out["FieldName"] = (
-            capo_securityhub.types.remediation_string_field.serialize_json(
+            capo_securityhub.types.remediation_string_field._serialize_json(
                 value["field_name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: RemediationStringFilter) -> dict:
         import capo_securityhub.types.remediation_string_filter_condition
 
         out["Filter"] = (
-            capo_securityhub.types.remediation_string_filter_condition.serialize_json(
+            capo_securityhub.types.remediation_string_filter_condition._serialize_json(
                 value["filter"]
             )
         )

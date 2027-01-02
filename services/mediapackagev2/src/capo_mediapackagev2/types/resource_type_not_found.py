@@ -11,5 +11,5 @@ ResourceTypeNotFound: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceTypeNotFound:
+def _deserialize_json(data: str) -> ResourceTypeNotFound:
     return cast(ResourceTypeNotFound, data)

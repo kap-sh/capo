@@ -22,13 +22,13 @@ class S3DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DataSourceConfiguration) -> dict:
+def _serialize_json(value: S3DataSourceConfiguration) -> dict:
     out: dict = {}
     out["bucketArn"] = value["bucket_arn"]
     if "inclusion_prefixes" in value:
         import capo_bedrock_agent.types.s3_prefixes
 
-        out["inclusionPrefixes"] = capo_bedrock_agent.types.s3_prefixes.serialize_json(
+        out["inclusionPrefixes"] = capo_bedrock_agent.types.s3_prefixes._serialize_json(
             value["inclusion_prefixes"]
         )
     if "bucket_owner_account_id" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: S3DataSourceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3DataSourceConfiguration:
+def _deserialize_json(data: dict) -> S3DataSourceConfiguration:
     out: S3DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> S3DataSourceConfiguration:
         import capo_bedrock_agent.types.s3_prefixes
 
         out["inclusion_prefixes"] = (
-            capo_bedrock_agent.types.s3_prefixes.deserialize_json(
+            capo_bedrock_agent.types.s3_prefixes._deserialize_json(
                 data["inclusionPrefixes"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> S3DataSourceConfiguration:
     return out
 
 
-def redact_sensitive(value: S3DataSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: S3DataSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inclusion_prefixes" in value:
         import capo_bedrock_agent.types.s3_prefixes
 
         out["inclusion_prefixes"] = (
-            capo_bedrock_agent.types.s3_prefixes.redact_sensitive(
+            capo_bedrock_agent.types.s3_prefixes._redact_sensitive(
                 value["inclusion_prefixes"]
             )
         )

@@ -14,13 +14,13 @@ class DescribeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeEndpointsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeEndpointsResponse:
     out: DescribeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_timestream_write.types.endpoints
 
         out["endpoints"] = (
-            capo_timestream_write.types.endpoints.deserialize_aws_json_1_0(
+            capo_timestream_write.types.endpoints._deserialize_aws_json_1_0(
                 data["Endpoints"]
             )
         )

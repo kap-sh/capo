@@ -28,7 +28,7 @@ class InventoryS3BucketDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: InventoryS3BucketDestination, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -37,18 +37,18 @@ def serialize_xml(
     SubElement(el, "Bucket").text = str(value["bucket"])
     import capo_s3.types.inventory_format
 
-    capo_s3.types.inventory_format.serialize_xml(value["format"], el, "Format")
+    capo_s3.types.inventory_format._serialize_xml(value["format"], el, "Format")
     if "prefix" in value:
         SubElement(el, "Prefix").text = str(value["prefix"])
     if "encryption" in value:
         import capo_s3.types.inventory_encryption
 
-        capo_s3.types.inventory_encryption.serialize_xml(
+        capo_s3.types.inventory_encryption._serialize_xml(
             value["encryption"], el, "Encryption"
         )
 
 
-def deserialize_xml(el: Element) -> InventoryS3BucketDestination:
+def _deserialize_xml(el: Element) -> InventoryS3BucketDestination:
     out: InventoryS3BucketDestination = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("AccountId")
     if child_account_id is not None:
@@ -62,7 +62,7 @@ def deserialize_xml(el: Element) -> InventoryS3BucketDestination:
     if child_format is not None:
         import capo_s3.types.inventory_format
 
-        out["format"] = capo_s3.types.inventory_format.deserialize_xml(child_format)
+        out["format"] = capo_s3.types.inventory_format._deserialize_xml(child_format)
     else:
         import typing
 
@@ -76,18 +76,18 @@ def deserialize_xml(el: Element) -> InventoryS3BucketDestination:
     if child_encryption is not None:
         import capo_s3.types.inventory_encryption
 
-        out["encryption"] = capo_s3.types.inventory_encryption.deserialize_xml(
+        out["encryption"] = capo_s3.types.inventory_encryption._deserialize_xml(
             child_encryption
         )
     return out
 
 
-def redact_sensitive(value: InventoryS3BucketDestination) -> dict[str, Any]:
+def _redact_sensitive(value: InventoryS3BucketDestination) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption" in value:
         import capo_s3.types.inventory_encryption
 
-        out["encryption"] = capo_s3.types.inventory_encryption.redact_sensitive(
+        out["encryption"] = capo_s3.types.inventory_encryption._redact_sensitive(
             value["encryption"]
         )
     return out

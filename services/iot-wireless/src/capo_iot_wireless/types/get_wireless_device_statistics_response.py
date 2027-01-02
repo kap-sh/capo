@@ -31,7 +31,7 @@ class GetWirelessDeviceStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWirelessDeviceStatisticsResponse:
+def _deserialize_json(data: dict) -> GetWirelessDeviceStatisticsResponse:
     out: GetWirelessDeviceStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WirelessDeviceId") is not None:
         out["wireless_device_id"] = data["WirelessDeviceId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetWirelessDeviceStatisticsResponse:
         import capo_iot_wireless.types.lo_ra_wan_device_metadata
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_device_metadata.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_device_metadata._deserialize_json(
                 data["LoRaWAN"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetWirelessDeviceStatisticsResponse:
         import capo_iot_wireless.types.sidewalk_device_metadata
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_device_metadata.deserialize_json(
+            capo_iot_wireless.types.sidewalk_device_metadata._deserialize_json(
                 data["Sidewalk"]
             )
         )

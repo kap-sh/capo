@@ -7,5 +7,5 @@ MetaFlowJsonBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowJsonBlob) -> str:
+def _serialize_json(value: MetaFlowJsonBlob) -> str:
     return base64.b64encode(value).decode("ascii")

@@ -17,7 +17,7 @@ class LambdaFunctionScheduleFailedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduleFailedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduleFailedEventDetails:
     out: LambdaFunctionScheduleFailedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]
@@ -26,7 +26,9 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduleFailedEventDet
     return out
 
 
-def redact_sensitive(value: LambdaFunctionScheduleFailedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(
+    value: LambdaFunctionScheduleFailedEventDetails,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

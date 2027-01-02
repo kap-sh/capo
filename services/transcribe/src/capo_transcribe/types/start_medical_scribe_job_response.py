@@ -16,13 +16,13 @@ class StartMedicalScribeJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartMedicalScribeJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartMedicalScribeJobResponse:
     out: StartMedicalScribeJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("MedicalScribeJob") is not None:
         import capo_transcribe.types.medical_scribe_job
 
         out["medical_scribe_job"] = (
-            capo_transcribe.types.medical_scribe_job.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_job._deserialize_aws_json_1_1(
                 data["MedicalScribeJob"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> StartMedicalScribeJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartMedicalScribeJobResponse:
+def _deserialize_cbor(data: dict) -> StartMedicalScribeJobResponse:
     out: StartMedicalScribeJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("MedicalScribeJob") is not None:
         import capo_transcribe.types.medical_scribe_job
 
         out["medical_scribe_job"] = (
-            capo_transcribe.types.medical_scribe_job.deserialize_cbor(
+            capo_transcribe.types.medical_scribe_job._deserialize_cbor(
                 data["MedicalScribeJob"]
             )
         )

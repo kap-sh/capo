@@ -19,13 +19,13 @@ class DocumentationVersions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentationVersions:
+def _deserialize_json(data: dict) -> DocumentationVersions:
     out: DocumentationVersions = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_documentation_version
 
         out["items"] = (
-            capo_api_gateway.types.list_of_documentation_version.deserialize_json(
+            capo_api_gateway.types.list_of_documentation_version._deserialize_json(
                 data["item"]
             )
         )

@@ -28,12 +28,12 @@ class TransactWriteItemsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransactWriteItemsInput) -> dict:
+def _serialize_aws_json_1_0(value: TransactWriteItemsInput) -> dict:
     out: dict = {}
     import capo_dynamodb.types.transact_write_item_list
 
     out["TransactItems"] = (
-        capo_dynamodb.types.transact_write_item_list.serialize_aws_json_1_0(
+        capo_dynamodb.types.transact_write_item_list._serialize_aws_json_1_0(
             value["transact_items"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: TransactWriteItemsInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: TransactWriteItemsInput) -> dict:
         import capo_dynamodb.types.return_item_collection_metrics
 
         out["ReturnItemCollectionMetrics"] = (
-            capo_dynamodb.types.return_item_collection_metrics.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_item_collection_metrics._serialize_aws_json_1_0(
                 value["return_item_collection_metrics"]
             )
         )

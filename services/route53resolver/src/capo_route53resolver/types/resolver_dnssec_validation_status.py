@@ -13,5 +13,5 @@ ResolverDNSSECValidationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ResolverDNSSECValidationStatus:
+def _deserialize_aws_json_1_1(data: str) -> ResolverDNSSECValidationStatus:
     return cast(ResolverDNSSECValidationStatus, data)

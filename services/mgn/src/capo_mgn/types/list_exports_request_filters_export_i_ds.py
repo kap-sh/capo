@@ -11,5 +11,5 @@ ListExportsRequestFiltersExportIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportsRequestFiltersExportIDs) -> list:
+def _serialize_json(value: ListExportsRequestFiltersExportIDs) -> list:
     return list(value)

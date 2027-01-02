@@ -9,9 +9,9 @@ DashboardCustomizationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardCustomizationStatus) -> str:
+def _serialize_json(value: DashboardCustomizationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashboardCustomizationStatus:
+def _deserialize_json(data: str) -> DashboardCustomizationStatus:
     return cast(DashboardCustomizationStatus, data)

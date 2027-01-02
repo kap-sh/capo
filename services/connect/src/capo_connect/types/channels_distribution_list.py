@@ -11,21 +11,21 @@ ChannelsDistributionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelsDistributionList) -> list:
+def _serialize_json(value: ChannelsDistributionList) -> list:
     import capo_connect.types.channels_distribution
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.channels_distribution.serialize_json(item))
+        out.append(capo_connect.types.channels_distribution._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ChannelsDistributionList:
+def _deserialize_json(data: list) -> ChannelsDistributionList:
     import capo_connect.types.channels_distribution
 
     out: ChannelsDistributionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.channels_distribution.deserialize_json(item))
+        out.append(capo_connect.types.channels_distribution._deserialize_json(item))
     return out

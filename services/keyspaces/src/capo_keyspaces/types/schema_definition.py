@@ -27,19 +27,19 @@ class SchemaDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
+def _serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
     out: dict = {}
     import capo_keyspaces.types.column_definition_list
 
     out["allColumns"] = (
-        capo_keyspaces.types.column_definition_list.serialize_aws_json_1_0(
+        capo_keyspaces.types.column_definition_list._serialize_aws_json_1_0(
             value["all_columns"]
         )
     )
     import capo_keyspaces.types.partition_key_list
 
     out["partitionKeys"] = (
-        capo_keyspaces.types.partition_key_list.serialize_aws_json_1_0(
+        capo_keyspaces.types.partition_key_list._serialize_aws_json_1_0(
             value["partition_keys"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
         import capo_keyspaces.types.clustering_key_list
 
         out["clusteringKeys"] = (
-            capo_keyspaces.types.clustering_key_list.serialize_aws_json_1_0(
+            capo_keyspaces.types.clustering_key_list._serialize_aws_json_1_0(
                 value["clustering_keys"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
         import capo_keyspaces.types.static_column_list
 
         out["staticColumns"] = (
-            capo_keyspaces.types.static_column_list.serialize_aws_json_1_0(
+            capo_keyspaces.types.static_column_list._serialize_aws_json_1_0(
                 value["static_columns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
     out: SchemaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("allColumns") is not None:
         import capo_keyspaces.types.column_definition_list
 
         out["all_columns"] = (
-            capo_keyspaces.types.column_definition_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.column_definition_list._deserialize_aws_json_1_0(
                 data["allColumns"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.partition_key_list
 
         out["partition_keys"] = (
-            capo_keyspaces.types.partition_key_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.partition_key_list._deserialize_aws_json_1_0(
                 data["partitionKeys"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.clustering_key_list
 
         out["clustering_keys"] = (
-            capo_keyspaces.types.clustering_key_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.clustering_key_list._deserialize_aws_json_1_0(
                 data["clusteringKeys"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.static_column_list
 
         out["static_columns"] = (
-            capo_keyspaces.types.static_column_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.static_column_list._deserialize_aws_json_1_0(
                 data["staticColumns"]
             )
         )
@@ -104,40 +104,42 @@ def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SchemaDefinition) -> dict:
+def _serialize_cbor(value: SchemaDefinition) -> dict:
     out: dict = {}
     import capo_keyspaces.types.column_definition_list
 
-    out["allColumns"] = capo_keyspaces.types.column_definition_list.serialize_cbor(
+    out["allColumns"] = capo_keyspaces.types.column_definition_list._serialize_cbor(
         value["all_columns"]
     )
     import capo_keyspaces.types.partition_key_list
 
-    out["partitionKeys"] = capo_keyspaces.types.partition_key_list.serialize_cbor(
+    out["partitionKeys"] = capo_keyspaces.types.partition_key_list._serialize_cbor(
         value["partition_keys"]
     )
     if "clustering_keys" in value:
         import capo_keyspaces.types.clustering_key_list
 
-        out["clusteringKeys"] = capo_keyspaces.types.clustering_key_list.serialize_cbor(
-            value["clustering_keys"]
+        out["clusteringKeys"] = (
+            capo_keyspaces.types.clustering_key_list._serialize_cbor(
+                value["clustering_keys"]
+            )
         )
     if "static_columns" in value:
         import capo_keyspaces.types.static_column_list
 
-        out["staticColumns"] = capo_keyspaces.types.static_column_list.serialize_cbor(
+        out["staticColumns"] = capo_keyspaces.types.static_column_list._serialize_cbor(
             value["static_columns"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SchemaDefinition:
+def _deserialize_cbor(data: dict) -> SchemaDefinition:
     out: SchemaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("allColumns") is not None:
         import capo_keyspaces.types.column_definition_list
 
         out["all_columns"] = (
-            capo_keyspaces.types.column_definition_list.deserialize_cbor(
+            capo_keyspaces.types.column_definition_list._deserialize_cbor(
                 data["allColumns"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_cbor(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.partition_key_list
 
         out["partition_keys"] = (
-            capo_keyspaces.types.partition_key_list.deserialize_cbor(
+            capo_keyspaces.types.partition_key_list._deserialize_cbor(
                 data["partitionKeys"]
             )
         )
@@ -157,7 +159,7 @@ def deserialize_cbor(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.clustering_key_list
 
         out["clustering_keys"] = (
-            capo_keyspaces.types.clustering_key_list.deserialize_cbor(
+            capo_keyspaces.types.clustering_key_list._deserialize_cbor(
                 data["clusteringKeys"]
             )
         )
@@ -165,7 +167,7 @@ def deserialize_cbor(data: dict) -> SchemaDefinition:
         import capo_keyspaces.types.static_column_list
 
         out["static_columns"] = (
-            capo_keyspaces.types.static_column_list.deserialize_cbor(
+            capo_keyspaces.types.static_column_list._deserialize_cbor(
                 data["staticColumns"]
             )
         )

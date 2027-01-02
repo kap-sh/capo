@@ -14,13 +14,13 @@ class RateLimitLabelNamespace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitLabelNamespace) -> dict:
+def _serialize_aws_json_1_1(value: RateLimitLabelNamespace) -> dict:
     out: dict = {}
     out["Namespace"] = value["namespace"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateLimitLabelNamespace:
+def _deserialize_aws_json_1_1(data: dict) -> RateLimitLabelNamespace:
     out: RateLimitLabelNamespace = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]

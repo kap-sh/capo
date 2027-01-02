@@ -16,7 +16,7 @@ class StartAutomatedReasoningPolicyTestWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAutomatedReasoningPolicyTestWorkflowResponse:
+def _deserialize_json(data: dict) -> StartAutomatedReasoningPolicyTestWorkflowResponse:
     out: StartAutomatedReasoningPolicyTestWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]

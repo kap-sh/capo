@@ -19,7 +19,7 @@ class WhatsAppParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppParameters) -> dict:
+def _serialize_json(value: WhatsAppParameters) -> dict:
     out: dict = {}
     if "whats_app_template_name" in value:
         out["whatsAppTemplateName"] = value["whats_app_template_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: WhatsAppParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppParameters:
+def _deserialize_json(data: dict) -> WhatsAppParameters:
     out: WhatsAppParameters = {}  # type: ignore[typeddict-item]
     if data.get("whatsAppTemplateName") is not None:
         out["whats_app_template_name"] = data["whatsAppTemplateName"]

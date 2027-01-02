@@ -30,7 +30,7 @@ class Latency(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Latency:
+def _deserialize_query(el: Element) -> Latency:
     out: Latency = {}  # type: ignore[typeddict-item]
     child_p999 = el.find("P999")
     if child_p999 is not None:

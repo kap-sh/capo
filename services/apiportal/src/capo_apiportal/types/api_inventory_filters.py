@@ -18,12 +18,12 @@ class ApiInventoryFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiInventoryFilters) -> dict:
+def _serialize_json(value: ApiInventoryFilters) -> dict:
     out: dict = {}
     if "discovery_source" in value:
         import capo_apiportal.types.discovery_source
 
-        out["discoverySource"] = capo_apiportal.types.discovery_source.serialize_json(
+        out["discoverySource"] = capo_apiportal.types.discovery_source._serialize_json(
             value["discovery_source"]
         )
     if "resource_arn" in value:

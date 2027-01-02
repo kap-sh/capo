@@ -19,17 +19,19 @@ class GetSensitiveDataOccurrencesAvailabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSensitiveDataOccurrencesAvailabilityResponse:
+def _deserialize_json(data: dict) -> GetSensitiveDataOccurrencesAvailabilityResponse:
     out: GetSensitiveDataOccurrencesAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_macie2.types.availability_code
 
-        out["code"] = capo_macie2.types.availability_code.deserialize_json(data["code"])
+        out["code"] = capo_macie2.types.availability_code._deserialize_json(
+            data["code"]
+        )
     if data.get("reasons") is not None:
         import capo_macie2.types.__list_of_unavailability_reason_code
 
         out["reasons"] = (
-            capo_macie2.types.__list_of_unavailability_reason_code.deserialize_json(
+            capo_macie2.types.__list_of_unavailability_reason_code._deserialize_json(
                 data["reasons"]
             )
         )

@@ -16,26 +16,26 @@ class ColumnGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnGroup) -> dict:
+def _serialize_json(value: ColumnGroup) -> dict:
     out: dict = {}
     if "geo_spatial_column_group" in value:
         import capo_quicksight.types.geo_spatial_column_group
 
         out["GeoSpatialColumnGroup"] = (
-            capo_quicksight.types.geo_spatial_column_group.serialize_json(
+            capo_quicksight.types.geo_spatial_column_group._serialize_json(
                 value["geo_spatial_column_group"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnGroup:
+def _deserialize_json(data: dict) -> ColumnGroup:
     out: ColumnGroup = {}  # type: ignore[typeddict-item]
     if data.get("GeoSpatialColumnGroup") is not None:
         import capo_quicksight.types.geo_spatial_column_group
 
         out["geo_spatial_column_group"] = (
-            capo_quicksight.types.geo_spatial_column_group.deserialize_json(
+            capo_quicksight.types.geo_spatial_column_group._deserialize_json(
                 data["GeoSpatialColumnGroup"]
             )
         )

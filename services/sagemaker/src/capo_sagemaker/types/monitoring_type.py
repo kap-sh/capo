@@ -11,9 +11,9 @@ MonitoringType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringType) -> str:
+def _serialize_aws_json_1_1(value: MonitoringType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MonitoringType:
+def _deserialize_aws_json_1_1(data: str) -> MonitoringType:
     return cast(MonitoringType, data)

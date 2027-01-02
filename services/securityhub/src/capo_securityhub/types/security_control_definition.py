@@ -49,7 +49,7 @@ class SecurityControlDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityControlDefinition:
+def _deserialize_json(data: dict) -> SecurityControlDefinition:
     out: SecurityControlDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:
         out["security_control_id"] = data["SecurityControlId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SecurityControlDefinition:
         import capo_securityhub.types.severity_rating
 
         out["severity_rating"] = (
-            capo_securityhub.types.severity_rating.deserialize_json(
+            capo_securityhub.types.severity_rating._deserialize_json(
                 data["SeverityRating"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SecurityControlDefinition:
         import capo_securityhub.types.region_availability_status
 
         out["current_region_availability"] = (
-            capo_securityhub.types.region_availability_status.deserialize_json(
+            capo_securityhub.types.region_availability_status._deserialize_json(
                 data["CurrentRegionAvailability"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> SecurityControlDefinition:
         import capo_securityhub.types.customizable_properties
 
         out["customizable_properties"] = (
-            capo_securityhub.types.customizable_properties.deserialize_json(
+            capo_securityhub.types.customizable_properties._deserialize_json(
                 data["CustomizableProperties"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> SecurityControlDefinition:
         import capo_securityhub.types.parameter_definitions
 
         out["parameter_definitions"] = (
-            capo_securityhub.types.parameter_definitions.deserialize_json(
+            capo_securityhub.types.parameter_definitions._deserialize_json(
                 data["ParameterDefinitions"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> SecurityControlDefinition:
         import capo_securityhub.types.security_controls_provider
 
         out["provider"] = (
-            capo_securityhub.types.security_controls_provider.deserialize_json(
+            capo_securityhub.types.security_controls_provider._deserialize_json(
                 data["Provider"]
             )
         )

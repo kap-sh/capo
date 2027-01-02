@@ -27,7 +27,7 @@ class CodeContentDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CodeContentDescription:
+def _deserialize_aws_json_1_1(data: dict) -> CodeContentDescription:
     out: CodeContentDescription = {}  # type: ignore[typeddict-item]
     if data.get("TextContent") is not None:
         out["text_content"] = data["TextContent"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeContentDescription:
         import capo_kinesis_analytics_v2.types.s3_application_code_location_description
 
         out["s3_application_code_location_description"] = (
-            capo_kinesis_analytics_v2.types.s3_application_code_location_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_application_code_location_description._deserialize_aws_json_1_1(
                 data["S3ApplicationCodeLocationDescription"]
             )
         )

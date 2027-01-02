@@ -29,18 +29,18 @@ class UpdateRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuleRequest) -> dict:
+def _serialize_json(value: UpdateRuleRequest) -> dict:
     out: dict = {}
     if "match" in value:
         import capo_vpc_lattice.types.rule_match
 
-        out["match"] = capo_vpc_lattice.types.rule_match.serialize_json(value["match"])
+        out["match"] = capo_vpc_lattice.types.rule_match._serialize_json(value["match"])
     if "priority" in value:
         out["priority"] = value["priority"]
     if "action" in value:
         import capo_vpc_lattice.types.rule_action
 
-        out["action"] = capo_vpc_lattice.types.rule_action.serialize_json(
+        out["action"] = capo_vpc_lattice.types.rule_action._serialize_json(
             value["action"]
         )
     return out

@@ -16,7 +16,7 @@ class AccountAttributeValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AccountAttributeValue:
+def _deserialize_ec2_query(el: Element) -> AccountAttributeValue:
     out: AccountAttributeValue = {}  # type: ignore[typeddict-item]
     child_attribute_value = el.find("attributeValue")
     if child_attribute_value is not None:

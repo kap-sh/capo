@@ -14,7 +14,7 @@ class CreateSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResult:
     out: CreateSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
         out["snapshot_id"] = data["SnapshotId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateSnapshotResult:
+def _deserialize_cbor(data: dict) -> CreateSnapshotResult:
     out: CreateSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
         out["snapshot_id"] = data["SnapshotId"]

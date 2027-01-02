@@ -19,30 +19,30 @@ class EntityDetectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityDetectorConfiguration) -> dict:
+def _serialize_json(value: EntityDetectorConfiguration) -> dict:
     out: dict = {}
     import capo_databrew.types.entity_type_list
 
-    out["EntityTypes"] = capo_databrew.types.entity_type_list.serialize_json(
+    out["EntityTypes"] = capo_databrew.types.entity_type_list._serialize_json(
         value["entity_types"]
     )
     if "allowed_statistics" in value:
         import capo_databrew.types.allowed_statistic_list
 
         out["AllowedStatistics"] = (
-            capo_databrew.types.allowed_statistic_list.serialize_json(
+            capo_databrew.types.allowed_statistic_list._serialize_json(
                 value["allowed_statistics"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EntityDetectorConfiguration:
+def _deserialize_json(data: dict) -> EntityDetectorConfiguration:
     out: EntityDetectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EntityTypes") is not None:
         import capo_databrew.types.entity_type_list
 
-        out["entity_types"] = capo_databrew.types.entity_type_list.deserialize_json(
+        out["entity_types"] = capo_databrew.types.entity_type_list._deserialize_json(
             data["EntityTypes"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> EntityDetectorConfiguration:
         import capo_databrew.types.allowed_statistic_list
 
         out["allowed_statistics"] = (
-            capo_databrew.types.allowed_statistic_list.deserialize_json(
+            capo_databrew.types.allowed_statistic_list._deserialize_json(
                 data["AllowedStatistics"]
             )
         )

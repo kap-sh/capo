@@ -20,7 +20,7 @@ class ReportDestinationS3(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportDestinationS3) -> dict:
+def _serialize_aws_json_1_1(value: ReportDestinationS3) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ReportDestinationS3) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportDestinationS3:
+def _deserialize_aws_json_1_1(data: dict) -> ReportDestinationS3:
     out: ReportDestinationS3 = {}  # type: ignore[typeddict-item]
     if data.get("Subdirectory") is not None:
         out["subdirectory"] = data["Subdirectory"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportDestinationS3:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportDestinationS3) -> dict:
+def _serialize_cbor(value: ReportDestinationS3) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
@@ -54,7 +54,7 @@ def serialize_cbor(value: ReportDestinationS3) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ReportDestinationS3:
+def _deserialize_cbor(data: dict) -> ReportDestinationS3:
     out: ReportDestinationS3 = {}  # type: ignore[typeddict-item]
     if data.get("Subdirectory") is not None:
         out["subdirectory"] = data["Subdirectory"]

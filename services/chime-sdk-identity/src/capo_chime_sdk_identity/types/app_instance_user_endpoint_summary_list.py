@@ -11,7 +11,7 @@ AppInstanceUserEndpointSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppInstanceUserEndpointSummaryList:
+def _deserialize_json(data: list) -> AppInstanceUserEndpointSummaryList:
     import capo_chime_sdk_identity.types.app_instance_user_endpoint_summary
 
     out: AppInstanceUserEndpointSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AppInstanceUserEndpointSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AppInstanceUserEndpointSummaryList) -> list[Any]:
+def _redact_sensitive(value: AppInstanceUserEndpointSummaryList) -> list[Any]:
     import capo_chime_sdk_identity.types.app_instance_user_endpoint_summary
 
     return [
-        capo_chime_sdk_identity.types.app_instance_user_endpoint_summary.redact_sensitive(
+        capo_chime_sdk_identity.types.app_instance_user_endpoint_summary._redact_sensitive(
             item
         )
         for item in value

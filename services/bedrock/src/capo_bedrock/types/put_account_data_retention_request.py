@@ -14,9 +14,9 @@ class PutAccountDataRetentionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountDataRetentionRequest) -> dict:
+def _serialize_json(value: PutAccountDataRetentionRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.data_retention_mode
 
-    out["mode"] = capo_bedrock.types.data_retention_mode.serialize_json(value["mode"])
+    out["mode"] = capo_bedrock.types.data_retention_mode._serialize_json(value["mode"])
     return out

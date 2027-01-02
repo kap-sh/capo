@@ -22,7 +22,7 @@ class UpdateBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
     out: UpdateBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
     if data.get("OldAction") is not None:
         import capo_budgets.types.action
 
-        out["old_action"] = capo_budgets.types.action.deserialize_aws_json_1_1(
+        out["old_action"] = capo_budgets.types.action._deserialize_aws_json_1_1(
             data["OldAction"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
     if data.get("NewAction") is not None:
         import capo_budgets.types.action
 
-        out["new_action"] = capo_budgets.types.action.deserialize_aws_json_1_1(
+        out["new_action"] = capo_budgets.types.action._deserialize_aws_json_1_1(
             data["NewAction"]
         )
     else:
@@ -51,18 +51,18 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
     return out
 
 
-def redact_sensitive(value: UpdateBudgetActionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBudgetActionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "old_action" in value:
         import capo_budgets.types.action
 
-        out["old_action"] = capo_budgets.types.action.redact_sensitive(
+        out["old_action"] = capo_budgets.types.action._redact_sensitive(
             value["old_action"]
         )
     if "new_action" in value:
         import capo_budgets.types.action
 
-        out["new_action"] = capo_budgets.types.action.redact_sensitive(
+        out["new_action"] = capo_budgets.types.action._redact_sensitive(
             value["new_action"]
         )
     return out

@@ -50,7 +50,7 @@ class PipConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipConfiguration) -> dict:
+def _serialize_json(value: PipConfiguration) -> dict:
     out: dict = {}
     if "featured_participant_attribute" in value:
         out["featuredParticipantAttribute"] = value["featured_participant_attribute"]
@@ -58,7 +58,7 @@ def serialize_json(value: PipConfiguration) -> dict:
     if "video_fill_mode" in value:
         import capo_ivs_realtime.types.video_fill_mode
 
-        out["videoFillMode"] = capo_ivs_realtime.types.video_fill_mode.serialize_json(
+        out["videoFillMode"] = capo_ivs_realtime.types.video_fill_mode._serialize_json(
             value["video_fill_mode"]
         )
     out["gridGap"] = value.get("grid_gap", 0)
@@ -67,14 +67,14 @@ def serialize_json(value: PipConfiguration) -> dict:
     if "pip_behavior" in value:
         import capo_ivs_realtime.types.pip_behavior
 
-        out["pipBehavior"] = capo_ivs_realtime.types.pip_behavior.serialize_json(
+        out["pipBehavior"] = capo_ivs_realtime.types.pip_behavior._serialize_json(
             value["pip_behavior"]
         )
     out["pipOffset"] = value.get("pip_offset", 0)
     if "pip_position" in value:
         import capo_ivs_realtime.types.pip_position
 
-        out["pipPosition"] = capo_ivs_realtime.types.pip_position.serialize_json(
+        out["pipPosition"] = capo_ivs_realtime.types.pip_position._serialize_json(
             value["pip_position"]
         )
     if "pip_width" in value:
@@ -86,7 +86,7 @@ def serialize_json(value: PipConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipConfiguration:
+def _deserialize_json(data: dict) -> PipConfiguration:
     out: PipConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("featuredParticipantAttribute") is not None:
         out["featured_participant_attribute"] = data["featuredParticipantAttribute"]
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> PipConfiguration:
         import capo_ivs_realtime.types.video_fill_mode
 
         out["video_fill_mode"] = (
-            capo_ivs_realtime.types.video_fill_mode.deserialize_json(
+            capo_ivs_realtime.types.video_fill_mode._deserialize_json(
                 data["videoFillMode"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> PipConfiguration:
     if data.get("pipBehavior") is not None:
         import capo_ivs_realtime.types.pip_behavior
 
-        out["pip_behavior"] = capo_ivs_realtime.types.pip_behavior.deserialize_json(
+        out["pip_behavior"] = capo_ivs_realtime.types.pip_behavior._deserialize_json(
             data["pipBehavior"]
         )
     if data.get("pipOffset") is not None:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> PipConfiguration:
     if data.get("pipPosition") is not None:
         import capo_ivs_realtime.types.pip_position
 
-        out["pip_position"] = capo_ivs_realtime.types.pip_position.deserialize_json(
+        out["pip_position"] = capo_ivs_realtime.types.pip_position._deserialize_json(
             data["pipPosition"]
         )
     if data.get("pipWidth") is not None:

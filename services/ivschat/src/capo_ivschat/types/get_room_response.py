@@ -48,7 +48,7 @@ class GetRoomResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRoomResponse:
+def _deserialize_json(data: dict) -> GetRoomResponse:
     out: GetRoomResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> GetRoomResponse:
     if data.get("createTime") is not None:
         import capo_ivschat.types.time
 
-        out["create_time"] = capo_ivschat.types.time.deserialize_json(
+        out["create_time"] = capo_ivschat.types.time._deserialize_json(
             data["createTime"]
         )
     if data.get("updateTime") is not None:
         import capo_ivschat.types.time
 
-        out["update_time"] = capo_ivschat.types.time.deserialize_json(
+        out["update_time"] = capo_ivschat.types.time._deserialize_json(
             data["updateTime"]
         )
     if data.get("maximumMessageRatePerSecond") is not None:
@@ -76,19 +76,19 @@ def deserialize_json(data: dict) -> GetRoomResponse:
         import capo_ivschat.types.message_review_handler
 
         out["message_review_handler"] = (
-            capo_ivschat.types.message_review_handler.deserialize_json(
+            capo_ivschat.types.message_review_handler._deserialize_json(
                 data["messageReviewHandler"]
             )
         )
     if data.get("tags") is not None:
         import capo_ivschat.types.tags
 
-        out["tags"] = capo_ivschat.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivschat.types.tags._deserialize_json(data["tags"])
     if data.get("loggingConfigurationIdentifiers") is not None:
         import capo_ivschat.types.logging_configuration_identifier_list
 
         out["logging_configuration_identifiers"] = (
-            capo_ivschat.types.logging_configuration_identifier_list.deserialize_json(
+            capo_ivschat.types.logging_configuration_identifier_list._deserialize_json(
                 data["loggingConfigurationIdentifiers"]
             )
         )

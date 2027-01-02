@@ -33,14 +33,14 @@ class UpdateLogAnomalyDetectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLogAnomalyDetectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLogAnomalyDetectorRequest) -> dict:
     out: dict = {}
     out["anomalyDetectorArn"] = value["anomaly_detector_arn"]
     if "evaluation_frequency" in value:
         import capo_cloudwatch_logs.types.evaluation_frequency
 
         out["evaluationFrequency"] = (
-            capo_cloudwatch_logs.types.evaluation_frequency.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.evaluation_frequency._serialize_aws_json_1_1(
                 value["evaluation_frequency"]
             )
         )

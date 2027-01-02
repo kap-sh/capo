@@ -19,7 +19,7 @@ class ActiveIAMPolicyAssignment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActiveIAMPolicyAssignment:
+def _deserialize_json(data: dict) -> ActiveIAMPolicyAssignment:
     out: ActiveIAMPolicyAssignment = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:
         out["assignment_name"] = data["AssignmentName"]

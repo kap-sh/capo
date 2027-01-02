@@ -17,13 +17,13 @@ class ListRecommendersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRecommendersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRecommendersResponse:
     out: ListRecommendersResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommenders") is not None:
         import capo_personalize.types.recommenders
 
         out["recommenders"] = (
-            capo_personalize.types.recommenders.deserialize_aws_json_1_1(
+            capo_personalize.types.recommenders._deserialize_aws_json_1_1(
                 data["recommenders"]
             )
         )

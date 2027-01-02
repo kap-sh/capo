@@ -33,7 +33,7 @@ class CompositionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompositionSummary:
+def _deserialize_json(data: dict) -> CompositionSummary:
     out: CompositionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CompositionSummary:
         import capo_ivs_realtime.types.destination_summary_list
 
         out["destinations"] = (
-            capo_ivs_realtime.types.destination_summary_list.deserialize_json(
+            capo_ivs_realtime.types.destination_summary_list._deserialize_json(
                 data["destinations"]
             )
         )
@@ -60,15 +60,17 @@ def deserialize_json(data: dict) -> CompositionSummary:
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     if data.get("startTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["start_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["start_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["end_time"] = capo_ivs_realtime.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs_realtime.types.time._deserialize_json(
+            data["endTime"]
+        )
     return out

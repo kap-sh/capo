@@ -14,14 +14,14 @@ class DeleteConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteConnectionRequest) -> dict:
+def _serialize_cbor(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     return out

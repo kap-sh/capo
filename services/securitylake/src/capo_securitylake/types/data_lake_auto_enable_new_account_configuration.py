@@ -19,20 +19,20 @@ class DataLakeAutoEnableNewAccountConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeAutoEnableNewAccountConfiguration) -> dict:
+def _serialize_json(value: DataLakeAutoEnableNewAccountConfiguration) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     import capo_securitylake.types.aws_log_source_resource_list
 
     out["sources"] = (
-        capo_securitylake.types.aws_log_source_resource_list.serialize_json(
+        capo_securitylake.types.aws_log_source_resource_list._serialize_json(
             value["sources"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeAutoEnableNewAccountConfiguration:
+def _deserialize_json(data: dict) -> DataLakeAutoEnableNewAccountConfiguration:
     out: DataLakeAutoEnableNewAccountConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DataLakeAutoEnableNewAccountConfiguration:
         import capo_securitylake.types.aws_log_source_resource_list
 
         out["sources"] = (
-            capo_securitylake.types.aws_log_source_resource_list.deserialize_json(
+            capo_securitylake.types.aws_log_source_resource_list._deserialize_json(
                 data["sources"]
             )
         )

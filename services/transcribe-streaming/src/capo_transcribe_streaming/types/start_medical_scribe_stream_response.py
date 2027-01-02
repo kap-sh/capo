@@ -36,7 +36,7 @@ class StartMedicalScribeStreamResponse(TypedDict, closed=True):
     """<p>The result stream where you will receive the output events. </p>"""
 
 
-def redact_sensitive(value: StartMedicalScribeStreamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalScribeStreamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result_stream" in value:
         out["result_stream"] = "*** Streaming Data Redacted ***"

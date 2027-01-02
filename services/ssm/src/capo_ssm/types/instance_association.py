@@ -25,7 +25,7 @@ class InstanceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAssociation:
     out: InstanceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]

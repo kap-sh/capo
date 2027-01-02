@@ -9,9 +9,9 @@ ProfileVisibility: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProfileVisibility) -> str:
+def _serialize_aws_json_1_0(value: ProfileVisibility) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ProfileVisibility:
+def _deserialize_aws_json_1_0(data: str) -> ProfileVisibility:
     return cast(ProfileVisibility, data)

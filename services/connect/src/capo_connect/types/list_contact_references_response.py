@@ -19,13 +19,13 @@ class ListContactReferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContactReferencesResponse:
+def _deserialize_json(data: dict) -> ListContactReferencesResponse:
     out: ListContactReferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceSummaryList") is not None:
         import capo_connect.types.reference_summary_list
 
         out["reference_summary_list"] = (
-            capo_connect.types.reference_summary_list.deserialize_json(
+            capo_connect.types.reference_summary_list._deserialize_json(
                 data["ReferenceSummaryList"]
             )
         )

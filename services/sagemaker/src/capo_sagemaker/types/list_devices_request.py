@@ -25,7 +25,7 @@ class ListDevicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["LatestHeartbeatAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["latest_heartbeat_after"]
             )
         )

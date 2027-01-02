@@ -33,7 +33,7 @@ class Ingestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ingestion:
+def _deserialize_json(data: dict) -> Ingestion:
     out: Ingestion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Ingestion:
     if data.get("createdAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["created_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["created_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Ingestion:
     if data.get("updatedAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["updated_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["updated_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> Ingestion:
     if data.get("state") is not None:
         import capo_appfabric.types.ingestion_state
 
-        out["state"] = capo_appfabric.types.ingestion_state.deserialize_json(
+        out["state"] = capo_appfabric.types.ingestion_state._deserialize_json(
             data["state"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Ingestion:
     if data.get("ingestionType") is not None:
         import capo_appfabric.types.ingestion_type
 
-        out["ingestion_type"] = capo_appfabric.types.ingestion_type.deserialize_json(
+        out["ingestion_type"] = capo_appfabric.types.ingestion_type._deserialize_json(
             data["ingestionType"]
         )
     else:

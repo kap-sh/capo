@@ -19,6 +19,6 @@ class GetNextMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNextMessageRequest) -> dict:
+def _serialize_json(value: GetNextMessageRequest) -> dict:
     out: dict = {}
     return out

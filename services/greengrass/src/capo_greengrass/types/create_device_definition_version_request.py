@@ -19,12 +19,12 @@ class CreateDeviceDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeviceDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateDeviceDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "devices" in value:
         import capo_greengrass.types.__list_of_device
 
-        out["Devices"] = capo_greengrass.types.__list_of_device.serialize_json(
+        out["Devices"] = capo_greengrass.types.__list_of_device._serialize_json(
             value["devices"]
         )
     return out

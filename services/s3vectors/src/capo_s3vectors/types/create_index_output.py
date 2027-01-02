@@ -14,7 +14,7 @@ class CreateIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIndexOutput:
+def _deserialize_json(data: dict) -> CreateIndexOutput:
     out: CreateIndexOutput = {}  # type: ignore[typeddict-item]
     if data.get("indexArn") is not None:
         out["index_arn"] = data["indexArn"]

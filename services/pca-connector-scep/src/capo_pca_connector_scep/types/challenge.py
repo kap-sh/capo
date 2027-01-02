@@ -30,7 +30,7 @@ class Challenge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Challenge:
+def _deserialize_json(data: dict) -> Challenge:
     out: Challenge = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Challenge:
         import capo_pca_connector_scep.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_scep.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Challenge:
         import capo_pca_connector_scep.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_scep.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Challenge:
     return out
 
 
-def redact_sensitive(value: Challenge) -> dict[str, Any]:
+def _redact_sensitive(value: Challenge) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

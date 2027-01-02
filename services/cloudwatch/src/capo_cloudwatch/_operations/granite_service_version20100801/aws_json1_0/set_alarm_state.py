@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidFormatFault":
-            raise capo_cloudwatch.errors.invalid_format_fault.InvalidFormatFault.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.invalid_format_fault.InvalidFormatFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.SetAlarmState"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.set_alarm_state_input.serialize_aws_json_1_0(input_),
+        capo_cloudwatch.types.set_alarm_state_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

@@ -15,7 +15,7 @@ class DashBaseUrl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashBaseUrl) -> dict:
+def _serialize_json(value: DashBaseUrl) -> dict:
     out: dict = {}
     out["Url"] = value["url"]
     if "service_location" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: DashBaseUrl) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashBaseUrl:
+def _deserialize_json(data: dict) -> DashBaseUrl:
     out: DashBaseUrl = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

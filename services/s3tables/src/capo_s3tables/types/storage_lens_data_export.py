@@ -26,13 +26,13 @@ class StorageLensDataExport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensDataExport) -> dict:
+def _serialize_json(value: StorageLensDataExport) -> dict:
     out: dict = {}
     if "cloud_watch_metrics" in value:
         import capo_s3tables.types.storage_lens_configuration_item
 
         out["cloudWatchMetrics"] = (
-            capo_s3tables.types.storage_lens_configuration_item.serialize_json(
+            capo_s3tables.types.storage_lens_configuration_item._serialize_json(
                 value["cloud_watch_metrics"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: StorageLensDataExport) -> dict:
         import capo_s3tables.types.s3_bucket_destination
 
         out["s3BucketDestination"] = (
-            capo_s3tables.types.s3_bucket_destination.serialize_json(
+            capo_s3tables.types.s3_bucket_destination._serialize_json(
                 value["s3_bucket_destination"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: StorageLensDataExport) -> dict:
         import capo_s3tables.types.storage_lens_table_destination
 
         out["storageLensTableDestination"] = (
-            capo_s3tables.types.storage_lens_table_destination.serialize_json(
+            capo_s3tables.types.storage_lens_table_destination._serialize_json(
                 value["storage_lens_table_destination"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageLensDataExport:
+def _deserialize_json(data: dict) -> StorageLensDataExport:
     out: StorageLensDataExport = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchMetrics") is not None:
         import capo_s3tables.types.storage_lens_configuration_item
 
         out["cloud_watch_metrics"] = (
-            capo_s3tables.types.storage_lens_configuration_item.deserialize_json(
+            capo_s3tables.types.storage_lens_configuration_item._deserialize_json(
                 data["cloudWatchMetrics"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> StorageLensDataExport:
         import capo_s3tables.types.s3_bucket_destination
 
         out["s3_bucket_destination"] = (
-            capo_s3tables.types.s3_bucket_destination.deserialize_json(
+            capo_s3tables.types.s3_bucket_destination._deserialize_json(
                 data["s3BucketDestination"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> StorageLensDataExport:
         import capo_s3tables.types.storage_lens_table_destination
 
         out["storage_lens_table_destination"] = (
-            capo_s3tables.types.storage_lens_table_destination.deserialize_json(
+            capo_s3tables.types.storage_lens_table_destination._deserialize_json(
                 data["storageLensTableDestination"]
             )
         )

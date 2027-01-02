@@ -19,7 +19,7 @@ class UpdateQueueRecordsVisibilityRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQueueRecordsVisibilityRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: UpdateQueueRecordsVisibilityRequestEntry) -> dict:
     out: dict = {}
     out["ReceiptHandle"] = value["receipt_handle"]
     out["VisibilityTimeoutSeconds"] = value["visibility_timeout_seconds"]

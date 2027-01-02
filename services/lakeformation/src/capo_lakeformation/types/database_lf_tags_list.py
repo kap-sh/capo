@@ -11,12 +11,12 @@ DatabaseLFTagsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatabaseLFTagsList:
+def _deserialize_json(data: list) -> DatabaseLFTagsList:
     import capo_lakeformation.types.tagged_database
 
     out: DatabaseLFTagsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.tagged_database.deserialize_json(item))
+        out.append(capo_lakeformation.types.tagged_database._deserialize_json(item))
     return out

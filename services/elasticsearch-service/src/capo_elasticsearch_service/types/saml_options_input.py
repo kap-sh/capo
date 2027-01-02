@@ -35,14 +35,14 @@ class SAMLOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAMLOptionsInput) -> dict:
+def _serialize_json(value: SAMLOptionsInput) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     if "idp" in value:
         import capo_elasticsearch_service.types.saml_idp
 
-        out["Idp"] = capo_elasticsearch_service.types.saml_idp.serialize_json(
+        out["Idp"] = capo_elasticsearch_service.types.saml_idp._serialize_json(
             value["idp"]
         )
     if "master_user_name" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: SAMLOptionsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SAMLOptionsInput) -> dict[str, Any]:
+def _redact_sensitive(value: SAMLOptionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_name" in value:
         out["master_user_name"] = "*** Sensitive Data Redacted ***"

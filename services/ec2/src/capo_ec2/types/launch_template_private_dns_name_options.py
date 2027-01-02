@@ -21,13 +21,13 @@ class LaunchTemplatePrivateDnsNameOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplatePrivateDnsNameOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplatePrivateDnsNameOptions:
     out: LaunchTemplatePrivateDnsNameOptions = {}  # type: ignore[typeddict-item]
     child_hostname_type = el.find("hostnameType")
     if child_hostname_type is not None:
         import capo_ec2.types.hostname_type
 
-        out["hostname_type"] = capo_ec2.types.hostname_type.deserialize_ec2_query(
+        out["hostname_type"] = capo_ec2.types.hostname_type._deserialize_ec2_query(
             child_hostname_type
         )
     child_enable_resource_name_dns_a_record = el.find("enableResourceNameDnsARecord")

@@ -25,13 +25,13 @@ class ListFlowDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFlowDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFlowDefinitionsRequest) -> dict:
     out: dict = {}
     if "creation_time_after" in value:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: ListFlowDefinitionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:

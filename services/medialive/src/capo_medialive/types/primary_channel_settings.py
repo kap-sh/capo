@@ -16,13 +16,13 @@ class PrimaryChannelSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryChannelSettings) -> dict:
+def _serialize_json(value: PrimaryChannelSettings) -> dict:
     out: dict = {}
     if "linked_channel_type" in value:
         import capo_medialive.types.linked_channel_type
 
         out["linkedChannelType"] = (
-            capo_medialive.types.linked_channel_type.serialize_json(
+            capo_medialive.types.linked_channel_type._serialize_json(
                 value["linked_channel_type"]
             )
         )

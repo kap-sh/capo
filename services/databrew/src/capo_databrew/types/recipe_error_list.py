@@ -11,7 +11,7 @@ RecipeErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecipeErrorList:
+def _deserialize_json(data: list) -> RecipeErrorList:
     import capo_databrew.types.recipe_version_error_detail
 
     out: RecipeErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecipeErrorList:
         if item is None:
             continue
         out.append(
-            capo_databrew.types.recipe_version_error_detail.deserialize_json(item)
+            capo_databrew.types.recipe_version_error_detail._deserialize_json(item)
         )
     return out

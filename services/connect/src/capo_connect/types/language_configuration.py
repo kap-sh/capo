@@ -14,7 +14,7 @@ class LanguageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LanguageConfiguration) -> dict:
+def _serialize_json(value: LanguageConfiguration) -> dict:
     out: dict = {}
     if "language_locale" in value:
         out["LanguageLocale"] = value["language_locale"]

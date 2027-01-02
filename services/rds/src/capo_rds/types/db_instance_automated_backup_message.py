@@ -21,7 +21,7 @@ class DBInstanceAutomatedBackupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceAutomatedBackupMessage:
+def _deserialize_query(el: Element) -> DBInstanceAutomatedBackupMessage:
     out: DBInstanceAutomatedBackupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackupMessage:
         import capo_rds.types.db_instance_automated_backup_list
 
         out["db_instance_automated_backups"] = (
-            capo_rds.types.db_instance_automated_backup_list.deserialize_query(
+            capo_rds.types.db_instance_automated_backup_list._deserialize_query(
                 child_db_instance_automated_backups
             )
         )

@@ -26,7 +26,7 @@ class UpdateCampaignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCampaignRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCampaignRequest) -> dict:
     out: dict = {}
     out["campaignArn"] = value["campaign_arn"]
     if "solution_version_arn" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: UpdateCampaignRequest) -> dict:
         import capo_personalize.types.campaign_config
 
         out["campaignConfig"] = (
-            capo_personalize.types.campaign_config.serialize_aws_json_1_1(
+            capo_personalize.types.campaign_config._serialize_aws_json_1_1(
                 value["campaign_config"]
             )
         )

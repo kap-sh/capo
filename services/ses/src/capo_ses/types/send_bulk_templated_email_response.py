@@ -16,14 +16,14 @@ class SendBulkTemplatedEmailResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SendBulkTemplatedEmailResponse:
+def _deserialize_query(el: Element) -> SendBulkTemplatedEmailResponse:
     out: SendBulkTemplatedEmailResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_ses.types.bulk_email_destination_status_list
 
         out["status"] = (
-            capo_ses.types.bulk_email_destination_status_list.deserialize_query(
+            capo_ses.types.bulk_email_destination_status_list._deserialize_query(
                 child_status
             )
         )

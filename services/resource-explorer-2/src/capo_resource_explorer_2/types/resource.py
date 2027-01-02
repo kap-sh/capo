@@ -32,7 +32,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_resource_explorer_2.types.resource_property_list
 
         out["properties"] = (
-            capo_resource_explorer_2.types.resource_property_list.deserialize_json(
+            capo_resource_explorer_2.types.resource_property_list._deserialize_json(
                 data["Properties"]
             )
         )

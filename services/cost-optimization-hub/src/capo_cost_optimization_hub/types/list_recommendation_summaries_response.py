@@ -29,7 +29,7 @@ class ListRecommendationSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendationSummariesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRecommendationSummariesResponse:
     out: ListRecommendationSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("estimatedTotalDedupedSavings") is not None:
         out["estimated_total_deduped_savings"] = float(
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListRecommendationSummariesResponse:
         import capo_cost_optimization_hub.types.recommendation_summaries_list
 
         out["items"] = (
-            capo_cost_optimization_hub.types.recommendation_summaries_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.recommendation_summaries_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListRecommendationSummariesResponse:
         import capo_cost_optimization_hub.types.summary_metrics_result
 
         out["metrics"] = (
-            capo_cost_optimization_hub.types.summary_metrics_result.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.summary_metrics_result._deserialize_aws_json_1_0(
                 data["metrics"]
             )
         )

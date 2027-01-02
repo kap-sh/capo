@@ -36,7 +36,7 @@ class UpdateThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeRequest) -> dict:
+def _serialize_json(value: UpdateThemeRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -46,7 +46,9 @@ def serialize_json(value: UpdateThemeRequest) -> dict:
     if "configuration" in value:
         import capo_quicksight.types.theme_configuration
 
-        out["Configuration"] = capo_quicksight.types.theme_configuration.serialize_json(
-            value["configuration"]
+        out["Configuration"] = (
+            capo_quicksight.types.theme_configuration._serialize_json(
+                value["configuration"]
+            )
         )
     return out

@@ -16,13 +16,13 @@ class PurchaseIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PurchaseIndicator:
+def _deserialize_json(data: dict) -> PurchaseIndicator:
     out: PurchaseIndicator = {}  # type: ignore[typeddict-item]
     if data.get("indicatorType") is not None:
         import capo_marketplace_discovery.types.purchase_indicator_type
 
         out["indicator_type"] = (
-            capo_marketplace_discovery.types.purchase_indicator_type.deserialize_json(
+            capo_marketplace_discovery.types.purchase_indicator_type._deserialize_json(
                 data["indicatorType"]
             )
         )

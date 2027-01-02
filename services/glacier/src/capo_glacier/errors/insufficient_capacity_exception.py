@@ -18,7 +18,7 @@ class InsufficientCapacityException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsufficientCapacityException_:
+def _deserialize_json(data: dict) -> InsufficientCapacityException_:
     out: InsufficientCapacityException_ = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -52,7 +52,7 @@ class InsufficientCapacityException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InsufficientCapacityException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

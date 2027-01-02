@@ -27,14 +27,14 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["ProjectName"] = value["project_name"]
     if "feature" in value:
         import capo_rekognition.types.customization_feature
 
         out["Feature"] = (
-            capo_rekognition.types.customization_feature.serialize_aws_json_1_1(
+            capo_rekognition.types.customization_feature._serialize_aws_json_1_1(
                 value["feature"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
         import capo_rekognition.types.project_auto_update
 
         out["AutoUpdate"] = (
-            capo_rekognition.types.project_auto_update.serialize_aws_json_1_1(
+            capo_rekognition.types.project_auto_update._serialize_aws_json_1_1(
                 value["auto_update"]
             )
         )
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

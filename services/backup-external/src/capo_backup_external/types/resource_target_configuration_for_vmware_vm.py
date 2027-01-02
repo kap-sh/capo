@@ -16,26 +16,26 @@ class ResourceTargetConfigurationForVmwareVm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationForVmwareVm) -> dict:
+def _serialize_json(value: ResourceTargetConfigurationForVmwareVm) -> dict:
     out: dict = {}
     if "backup_consistency" in value:
         import capo_backup_external.types.vmware_vm_backup_consistency
 
         out["BackupConsistency"] = (
-            capo_backup_external.types.vmware_vm_backup_consistency.serialize_json(
+            capo_backup_external.types.vmware_vm_backup_consistency._serialize_json(
                 value["backup_consistency"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurationForVmwareVm:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurationForVmwareVm:
     out: ResourceTargetConfigurationForVmwareVm = {}  # type: ignore[typeddict-item]
     if data.get("BackupConsistency") is not None:
         import capo_backup_external.types.vmware_vm_backup_consistency
 
         out["backup_consistency"] = (
-            capo_backup_external.types.vmware_vm_backup_consistency.deserialize_json(
+            capo_backup_external.types.vmware_vm_backup_consistency._deserialize_json(
                 data["BackupConsistency"]
             )
         )

@@ -63,12 +63,12 @@ class ListMarketplaceRevenueShareAllocationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
+def _serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["StatusFilter"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._serialize_cbor(
                 value["status_filter"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field
 
         out["SortBy"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field._serialize_cbor(
                 value["sort_by"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.sort_order
 
         out["SortOrder"] = (
-            capo_partnercentral_revenue_measurement.types.sort_order.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.sort_order._serialize_cbor(
                 value["sort_order"]
             )
         )

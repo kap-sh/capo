@@ -27,7 +27,7 @@ class DisassociateGlossaryTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateGlossaryTermsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateGlossaryTermsResponse:
     out: DisassociateGlossaryTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DisassociateGlossaryTermsResponse:
         import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list._deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )

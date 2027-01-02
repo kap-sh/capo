@@ -76,7 +76,7 @@ class CreateMatchmakingConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
         import capo_gamelift.types.queue_arns_list
 
         out["GameSessionQueueArns"] = (
-            capo_gamelift.types.queue_arns_list.serialize_aws_json_1_1(
+            capo_gamelift.types.queue_arns_list._serialize_aws_json_1_1(
                 value["game_session_queue_arns"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
         import capo_gamelift.types.game_property_list
 
         out["GameProperties"] = (
-            capo_gamelift.types.game_property_list.serialize_aws_json_1_1(
+            capo_gamelift.types.game_property_list._serialize_aws_json_1_1(
                 value["game_properties"]
             )
         )
@@ -117,26 +117,28 @@ def serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
     if "backfill_mode" in value:
         import capo_gamelift.types.backfill_mode
 
-        out["BackfillMode"] = capo_gamelift.types.backfill_mode.serialize_aws_json_1_1(
+        out["BackfillMode"] = capo_gamelift.types.backfill_mode._serialize_aws_json_1_1(
             value["backfill_mode"]
         )
     if "flex_match_mode" in value:
         import capo_gamelift.types.flex_match_mode
 
         out["FlexMatchMode"] = (
-            capo_gamelift.types.flex_match_mode.serialize_aws_json_1_1(
+            capo_gamelift.types.flex_match_mode._serialize_aws_json_1_1(
                 value["flex_match_mode"]
             )
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
+def _serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -146,7 +148,7 @@ def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
         import capo_gamelift.types.queue_arns_list
 
         out["GameSessionQueueArns"] = (
-            capo_gamelift.types.queue_arns_list.serialize_cbor(
+            capo_gamelift.types.queue_arns_list._serialize_cbor(
                 value["game_session_queue_arns"]
             )
         )
@@ -167,7 +169,7 @@ def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
     if "game_properties" in value:
         import capo_gamelift.types.game_property_list
 
-        out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
+        out["GameProperties"] = capo_gamelift.types.game_property_list._serialize_cbor(
             value["game_properties"]
         )
     if "game_session_data" in value:
@@ -175,23 +177,23 @@ def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
     if "backfill_mode" in value:
         import capo_gamelift.types.backfill_mode
 
-        out["BackfillMode"] = capo_gamelift.types.backfill_mode.serialize_cbor(
+        out["BackfillMode"] = capo_gamelift.types.backfill_mode._serialize_cbor(
             value["backfill_mode"]
         )
     if "flex_match_mode" in value:
         import capo_gamelift.types.flex_match_mode
 
-        out["FlexMatchMode"] = capo_gamelift.types.flex_match_mode.serialize_cbor(
+        out["FlexMatchMode"] = capo_gamelift.types.flex_match_mode._serialize_cbor(
             value["flex_match_mode"]
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateMatchmakingConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMatchmakingConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_event_data" in value:
         out["custom_event_data"] = "*** Sensitive Data Redacted ***"
@@ -199,7 +201,7 @@ def redact_sensitive(value: CreateMatchmakingConfigurationInput) -> dict[str, An
         import capo_gamelift.types.game_property_list
 
         out["game_properties"] = (
-            capo_gamelift.types.game_property_list.redact_sensitive(
+            capo_gamelift.types.game_property_list._redact_sensitive(
                 value["game_properties"]
             )
         )

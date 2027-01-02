@@ -12,9 +12,9 @@ StorageEncryptionType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> StorageEncryptionType:
+def _from_query_text(text: str) -> StorageEncryptionType:
     return cast(StorageEncryptionType, text)
 
 
-def deserialize_query(el: Element) -> StorageEncryptionType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StorageEncryptionType:
+    return _from_query_text(el.text or "")

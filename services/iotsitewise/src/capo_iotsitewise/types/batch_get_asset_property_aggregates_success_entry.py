@@ -17,7 +17,7 @@ class BatchGetAssetPropertyAggregatesSuccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAssetPropertyAggregatesSuccessEntry:
+def _deserialize_json(data: dict) -> BatchGetAssetPropertyAggregatesSuccessEntry:
     out: BatchGetAssetPropertyAggregatesSuccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> BatchGetAssetPropertyAggregatesSuccessEntry:
         import capo_iotsitewise.types.aggregated_values
 
         out["aggregated_values"] = (
-            capo_iotsitewise.types.aggregated_values.deserialize_json(
+            capo_iotsitewise.types.aggregated_values._deserialize_json(
                 data["aggregatedValues"]
             )
         )

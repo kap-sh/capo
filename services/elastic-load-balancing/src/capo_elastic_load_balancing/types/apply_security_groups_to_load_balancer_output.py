@@ -18,14 +18,14 @@ class ApplySecurityGroupsToLoadBalancerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplySecurityGroupsToLoadBalancerOutput:
+def _deserialize_query(el: Element) -> ApplySecurityGroupsToLoadBalancerOutput:
     out: ApplySecurityGroupsToLoadBalancerOutput = {}  # type: ignore[typeddict-item]
     child_security_groups = el.find("SecurityGroups")
     if child_security_groups is not None:
         import capo_elastic_load_balancing.types.security_groups
 
         out["security_groups"] = (
-            capo_elastic_load_balancing.types.security_groups.deserialize_query(
+            capo_elastic_load_balancing.types.security_groups._deserialize_query(
                 child_security_groups
             )
         )

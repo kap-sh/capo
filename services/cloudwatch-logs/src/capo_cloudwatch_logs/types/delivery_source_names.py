@@ -11,5 +11,5 @@ DeliverySourceNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverySourceNames) -> list:
+def _serialize_aws_json_1_1(value: DeliverySourceNames) -> list:
     return list(value)

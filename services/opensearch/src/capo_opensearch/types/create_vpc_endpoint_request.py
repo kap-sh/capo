@@ -20,12 +20,12 @@ class CreateVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcEndpointRequest) -> dict:
+def _serialize_json(value: CreateVpcEndpointRequest) -> dict:
     out: dict = {}
     out["DomainArn"] = value["domain_arn"]
     import capo_opensearch.types.vpc_options
 
-    out["VpcOptions"] = capo_opensearch.types.vpc_options.serialize_json(
+    out["VpcOptions"] = capo_opensearch.types.vpc_options._serialize_json(
         value["vpc_options"]
     )
     if "client_token" in value:

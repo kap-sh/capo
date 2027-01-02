@@ -19,13 +19,13 @@ class ListBrowserSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBrowserSessionsResponse:
+def _deserialize_json(data: dict) -> ListBrowserSessionsResponse:
     out: ListBrowserSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bedrock_agentcore.types.browser_session_summaries
 
         out["items"] = (
-            capo_bedrock_agentcore.types.browser_session_summaries.deserialize_json(
+            capo_bedrock_agentcore.types.browser_session_summaries._deserialize_json(
                 data["items"]
             )
         )

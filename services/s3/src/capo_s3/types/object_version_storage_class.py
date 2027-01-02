@@ -8,9 +8,9 @@ ObjectVersionStorageClass: TypeAlias = Literal["STANDARD",]
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ObjectVersionStorageClass:
+def _from_xml_text(text: str) -> ObjectVersionStorageClass:
     return cast(ObjectVersionStorageClass, text)
 
 
-def deserialize_xml(el: Element) -> ObjectVersionStorageClass:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ObjectVersionStorageClass:
+    return _from_xml_text(el.text or "")

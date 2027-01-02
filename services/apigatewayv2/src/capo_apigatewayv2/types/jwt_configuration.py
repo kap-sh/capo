@@ -19,12 +19,12 @@ class JWTConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JWTConfiguration) -> dict:
+def _serialize_json(value: JWTConfiguration) -> dict:
     out: dict = {}
     if "audience" in value:
         import capo_apigatewayv2.types.__list_of__string
 
-        out["audience"] = capo_apigatewayv2.types.__list_of__string.serialize_json(
+        out["audience"] = capo_apigatewayv2.types.__list_of__string._serialize_json(
             value["audience"]
         )
     if "issuer" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: JWTConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JWTConfiguration:
+def _deserialize_json(data: dict) -> JWTConfiguration:
     out: JWTConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("audience") is not None:
         import capo_apigatewayv2.types.__list_of__string
 
-        out["audience"] = capo_apigatewayv2.types.__list_of__string.deserialize_json(
+        out["audience"] = capo_apigatewayv2.types.__list_of__string._deserialize_json(
             data["audience"]
         )
     if data.get("issuer") is not None:

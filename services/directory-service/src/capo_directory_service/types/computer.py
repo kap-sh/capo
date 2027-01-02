@@ -24,7 +24,7 @@ class Computer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Computer:
+def _deserialize_aws_json_1_1(data: dict) -> Computer:
     out: Computer = {}  # type: ignore[typeddict-item]
     if data.get("ComputerId") is not None:
         out["computer_id"] = data["ComputerId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> Computer:
         import capo_directory_service.types.attributes
 
         out["computer_attributes"] = (
-            capo_directory_service.types.attributes.deserialize_aws_json_1_1(
+            capo_directory_service.types.attributes._deserialize_aws_json_1_1(
                 data["ComputerAttributes"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Computer:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Computer:
+def _deserialize_cbor(data: dict) -> Computer:
     out: Computer = {}  # type: ignore[typeddict-item]
     if data.get("ComputerId") is not None:
         out["computer_id"] = data["ComputerId"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> Computer:
         import capo_directory_service.types.attributes
 
         out["computer_attributes"] = (
-            capo_directory_service.types.attributes.deserialize_cbor(
+            capo_directory_service.types.attributes._deserialize_cbor(
                 data["ComputerAttributes"]
             )
         )

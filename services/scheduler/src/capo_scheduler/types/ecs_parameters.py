@@ -67,7 +67,7 @@ class EcsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsParameters) -> dict:
+def _serialize_json(value: EcsParameters) -> dict:
     out: dict = {}
     out["TaskDefinitionArn"] = value["task_definition_arn"]
     if "task_count" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: EcsParameters) -> dict:
         import capo_scheduler.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_scheduler.types.network_configuration.serialize_json(
+            capo_scheduler.types.network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: EcsParameters) -> dict:
         import capo_scheduler.types.capacity_provider_strategy
 
         out["CapacityProviderStrategy"] = (
-            capo_scheduler.types.capacity_provider_strategy.serialize_json(
+            capo_scheduler.types.capacity_provider_strategy._serialize_json(
                 value["capacity_provider_strategy"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: EcsParameters) -> dict:
         import capo_scheduler.types.placement_constraints
 
         out["PlacementConstraints"] = (
-            capo_scheduler.types.placement_constraints.serialize_json(
+            capo_scheduler.types.placement_constraints._serialize_json(
                 value["placement_constraints"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: EcsParameters) -> dict:
         import capo_scheduler.types.placement_strategies
 
         out["PlacementStrategy"] = (
-            capo_scheduler.types.placement_strategies.serialize_json(
+            capo_scheduler.types.placement_strategies._serialize_json(
                 value["placement_strategy"]
             )
         )
@@ -121,11 +121,11 @@ def serialize_json(value: EcsParameters) -> dict:
     if "tags" in value:
         import capo_scheduler.types.tags
 
-        out["Tags"] = capo_scheduler.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_scheduler.types.tags._serialize_json(value["tags"])
     return out
 
 
-def deserialize_json(data: dict) -> EcsParameters:
+def _deserialize_json(data: dict) -> EcsParameters:
     out: EcsParameters = {}  # type: ignore[typeddict-item]
     if data.get("TaskDefinitionArn") is not None:
         out["task_definition_arn"] = data["TaskDefinitionArn"]
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> EcsParameters:
         import capo_scheduler.types.network_configuration
 
         out["network_configuration"] = (
-            capo_scheduler.types.network_configuration.deserialize_json(
+            capo_scheduler.types.network_configuration._deserialize_json(
                 data["NetworkConfiguration"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> EcsParameters:
         import capo_scheduler.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_scheduler.types.capacity_provider_strategy.deserialize_json(
+            capo_scheduler.types.capacity_provider_strategy._deserialize_json(
                 data["CapacityProviderStrategy"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> EcsParameters:
         import capo_scheduler.types.placement_constraints
 
         out["placement_constraints"] = (
-            capo_scheduler.types.placement_constraints.deserialize_json(
+            capo_scheduler.types.placement_constraints._deserialize_json(
                 data["PlacementConstraints"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> EcsParameters:
         import capo_scheduler.types.placement_strategies
 
         out["placement_strategy"] = (
-            capo_scheduler.types.placement_strategies.deserialize_json(
+            capo_scheduler.types.placement_strategies._deserialize_json(
                 data["PlacementStrategy"]
             )
         )
@@ -182,5 +182,5 @@ def deserialize_json(data: dict) -> EcsParameters:
     if data.get("Tags") is not None:
         import capo_scheduler.types.tags
 
-        out["tags"] = capo_scheduler.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_scheduler.types.tags._deserialize_json(data["Tags"])
     return out

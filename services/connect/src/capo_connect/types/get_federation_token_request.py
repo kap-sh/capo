@@ -14,6 +14,6 @@ class GetFederationTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFederationTokenRequest) -> dict:
+def _serialize_json(value: GetFederationTokenRequest) -> dict:
     out: dict = {}
     return out

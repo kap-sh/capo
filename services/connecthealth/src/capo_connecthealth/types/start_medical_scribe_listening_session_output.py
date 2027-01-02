@@ -46,7 +46,9 @@ class StartMedicalScribeListeningSessionOutput(TypedDict, closed=True):
     """<p>The output stream that contains transcript events, periodontal chart events, checklist events, and errors.</p>"""
 
 
-def redact_sensitive(value: StartMedicalScribeListeningSessionOutput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: StartMedicalScribeListeningSessionOutput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_stream" in value:
         out["response_stream"] = "*** Streaming Data Redacted ***"

@@ -19,7 +19,7 @@ class DescribeImagesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeImagesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeImagesResult:
     out: DescribeImagesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> DescribeImagesResult:
     if child_images is not None:
         import capo_ec2.types.image_list
 
-        out["images"] = capo_ec2.types.image_list.deserialize_ec2_query(child_images)
+        out["images"] = capo_ec2.types.image_list._deserialize_ec2_query(child_images)
     return out

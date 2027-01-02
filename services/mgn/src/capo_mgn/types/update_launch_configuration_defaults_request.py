@@ -31,7 +31,7 @@ class UpdateLaunchConfigurationDefaultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLaunchConfigurationDefaultsRequest) -> dict:
+def _serialize_json(value: UpdateLaunchConfigurationDefaultsRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "account_id" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateLaunchConfigurationDefaultsRequest) -> dict:
         import capo_mgn.types.source_server_volume_configuration
 
         out["smallVolumeConfiguration"] = (
-            capo_mgn.types.source_server_volume_configuration.serialize_json(
+            capo_mgn.types.source_server_volume_configuration._serialize_json(
                 value["small_volume_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateLaunchConfigurationDefaultsRequest) -> dict:
         import capo_mgn.types.source_server_volume_configuration
 
         out["largeVolumeConfiguration"] = (
-            capo_mgn.types.source_server_volume_configuration.serialize_json(
+            capo_mgn.types.source_server_volume_configuration._serialize_json(
                 value["large_volume_configuration"]
             )
         )

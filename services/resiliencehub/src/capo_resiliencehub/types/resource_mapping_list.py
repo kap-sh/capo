@@ -11,21 +11,21 @@ ResourceMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceMappingList) -> list:
+def _serialize_json(value: ResourceMappingList) -> list:
     import capo_resiliencehub.types.resource_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.resource_mapping.serialize_json(item))
+        out.append(capo_resiliencehub.types.resource_mapping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ResourceMappingList:
+def _deserialize_json(data: list) -> ResourceMappingList:
     import capo_resiliencehub.types.resource_mapping
 
     out: ResourceMappingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.resource_mapping.deserialize_json(item))
+        out.append(capo_resiliencehub.types.resource_mapping._deserialize_json(item))
     return out

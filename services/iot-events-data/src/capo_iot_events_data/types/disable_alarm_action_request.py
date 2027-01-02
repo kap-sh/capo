@@ -23,7 +23,7 @@ class DisableAlarmActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableAlarmActionRequest) -> dict:
+def _serialize_json(value: DisableAlarmActionRequest) -> dict:
     out: dict = {}
     out["requestId"] = value["request_id"]
     out["alarmModelName"] = value["alarm_model_name"]

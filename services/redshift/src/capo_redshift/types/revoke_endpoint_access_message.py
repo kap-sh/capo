@@ -22,7 +22,7 @@ class RevokeEndpointAccessMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RevokeEndpointAccessMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "vpc_ids" in value:
         import capo_redshift.types.vpc_identifier_list
 
-        capo_redshift.types.vpc_identifier_list.serialize_query(
+        capo_redshift.types.vpc_identifier_list._serialize_query(
             value["vpc_ids"], pairs, f"{key_prefix}VpcIds"
         )
     if "force" in value:

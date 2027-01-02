@@ -16,26 +16,26 @@ class JiraSelectedQuestionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraSelectedQuestionConfiguration) -> dict:
+def _serialize_json(value: JiraSelectedQuestionConfiguration) -> dict:
     out: dict = {}
     if "selected_pillars" in value:
         import capo_wellarchitected.types.selected_pillars
 
         out["SelectedPillars"] = (
-            capo_wellarchitected.types.selected_pillars.serialize_json(
+            capo_wellarchitected.types.selected_pillars._serialize_json(
                 value["selected_pillars"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JiraSelectedQuestionConfiguration:
+def _deserialize_json(data: dict) -> JiraSelectedQuestionConfiguration:
     out: JiraSelectedQuestionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SelectedPillars") is not None:
         import capo_wellarchitected.types.selected_pillars
 
         out["selected_pillars"] = (
-            capo_wellarchitected.types.selected_pillars.deserialize_json(
+            capo_wellarchitected.types.selected_pillars._deserialize_json(
                 data["SelectedPillars"]
             )
         )

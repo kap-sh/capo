@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DomainAlreadyExistsFault":
-            raise capo_swf.errors.domain_already_exists_fault.DomainAlreadyExistsFault.from_aws_json_1_0(
+            raise capo_swf.errors.domain_already_exists_fault.DomainAlreadyExistsFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "LimitExceededFault":
-            raise capo_swf.errors.limit_exceeded_fault.LimitExceededFault.from_aws_json_1_0(
+            raise capo_swf.errors.limit_exceeded_fault.LimitExceededFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "OperationNotPermittedFault":
-            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault.from_aws_json_1_0(
+            raise capo_swf.errors.operation_not_permitted_fault.OperationNotPermittedFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TooManyTagsFault":
-            raise capo_swf.errors.too_many_tags_fault.TooManyTagsFault.from_aws_json_1_0(
+            raise capo_swf.errors.too_many_tags_fault.TooManyTagsFault._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SimpleWorkflowService.RegisterDomain"
     body: bytes | None = json.dumps(
-        capo_swf.types.register_domain_input.serialize_aws_json_1_0(input_),
+        capo_swf.types.register_domain_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

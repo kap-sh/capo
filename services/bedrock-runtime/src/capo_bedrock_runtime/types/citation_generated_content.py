@@ -18,7 +18,7 @@ CitationGeneratedContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationGeneratedContent) -> dict:
+def _serialize_json(value: CitationGeneratedContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CitationGeneratedContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -29,7 +29,7 @@ def serialize_json(value: CitationGeneratedContent) -> dict:
         raise SerializationError("CitationGeneratedContent: no variant present")
 
 
-def deserialize_json(data: dict) -> CitationGeneratedContent:
+def _deserialize_json(data: dict) -> CitationGeneratedContent:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:

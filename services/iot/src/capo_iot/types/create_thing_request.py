@@ -25,14 +25,14 @@ class CreateThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThingRequest) -> dict:
+def _serialize_json(value: CreateThingRequest) -> dict:
     out: dict = {}
     if "thing_type_name" in value:
         out["thingTypeName"] = value["thing_type_name"]
     if "attribute_payload" in value:
         import capo_iot.types.attribute_payload
 
-        out["attributePayload"] = capo_iot.types.attribute_payload.serialize_json(
+        out["attributePayload"] = capo_iot.types.attribute_payload._serialize_json(
             value["attribute_payload"]
         )
     if "billing_group_name" in value:

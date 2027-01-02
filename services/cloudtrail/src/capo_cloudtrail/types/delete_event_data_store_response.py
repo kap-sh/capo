@@ -8,6 +8,6 @@ class DeleteEventDataStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteEventDataStoreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteEventDataStoreResponse:
     out: DeleteEventDataStoreResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -14,13 +14,13 @@ class UpgradeUpsellPropensityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeUpsellPropensityConfig) -> dict:
+def _serialize_json(value: UpgradeUpsellPropensityConfig) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> UpgradeUpsellPropensityConfig:
+def _deserialize_json(data: dict) -> UpgradeUpsellPropensityConfig:
     out: UpgradeUpsellPropensityConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

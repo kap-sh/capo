@@ -36,12 +36,12 @@ class FindingSummaryV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSummaryV2:
+def _deserialize_json(data: dict) -> FindingSummaryV2:
     out: FindingSummaryV2 = {}  # type: ignore[typeddict-item]
     if data.get("analyzedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["analyzed_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["analyzed_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["analyzedAt"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> FindingSummaryV2:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> FindingSummaryV2:
     if data.get("updatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

@@ -26,7 +26,7 @@ class SearchAgreementsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchAgreementsInput) -> dict:
+def _serialize_aws_json_1_0(value: SearchAgreementsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: SearchAgreementsInput) -> dict:
         import capo_marketplace_agreement.types.filter_list
 
         out["filters"] = (
-            capo_marketplace_agreement.types.filter_list.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
     if "sort" in value:
         import capo_marketplace_agreement.types.sort
 
-        out["sort"] = capo_marketplace_agreement.types.sort.serialize_aws_json_1_0(
+        out["sort"] = capo_marketplace_agreement.types.sort._serialize_aws_json_1_0(
             value["sort"]
         )
     if "max_results" in value:
@@ -52,20 +52,20 @@ def serialize_aws_json_1_0(value: SearchAgreementsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgreementsInput) -> dict:
+def _serialize_cbor(value: SearchAgreementsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
     if "filters" in value:
         import capo_marketplace_agreement.types.filter_list
 
-        out["filters"] = capo_marketplace_agreement.types.filter_list.serialize_cbor(
+        out["filters"] = capo_marketplace_agreement.types.filter_list._serialize_cbor(
             value["filters"]
         )
     if "sort" in value:
         import capo_marketplace_agreement.types.sort
 
-        out["sort"] = capo_marketplace_agreement.types.sort.serialize_cbor(
+        out["sort"] = capo_marketplace_agreement.types.sort._serialize_cbor(
             value["sort"]
         )
     if "max_results" in value:

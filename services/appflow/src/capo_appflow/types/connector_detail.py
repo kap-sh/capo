@@ -57,7 +57,7 @@ class ConnectorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorDetail:
+def _deserialize_json(data: dict) -> ConnectorDetail:
     out: ConnectorDetail = {}  # type: ignore[typeddict-item]
     if data.get("connectorDescription") is not None:
         out["connector_description"] = data["connectorDescription"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ConnectorDetail:
     if data.get("connectorType") is not None:
         import capo_appflow.types.connector_type
 
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
+        out["connector_type"] = capo_appflow.types.connector_type._deserialize_json(
             data["connectorType"]
         )
     if data.get("connectorLabel") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ConnectorDetail:
     if data.get("registeredAt") is not None:
         import capo_appflow.types.date
 
-        out["registered_at"] = capo_appflow.types.date.deserialize_json(
+        out["registered_at"] = capo_appflow.types.date._deserialize_json(
             data["registeredAt"]
         )
     if data.get("registeredBy") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ConnectorDetail:
         import capo_appflow.types.connector_provisioning_type
 
         out["connector_provisioning_type"] = (
-            capo_appflow.types.connector_provisioning_type.deserialize_json(
+            capo_appflow.types.connector_provisioning_type._deserialize_json(
                 data["connectorProvisioningType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ConnectorDetail:
         import capo_appflow.types.connector_mode_list
 
         out["connector_modes"] = (
-            capo_appflow.types.connector_mode_list.deserialize_json(
+            capo_appflow.types.connector_mode_list._deserialize_json(
                 data["connectorModes"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ConnectorDetail:
         import capo_appflow.types.supported_data_transfer_type_list
 
         out["supported_data_transfer_types"] = (
-            capo_appflow.types.supported_data_transfer_type_list.deserialize_json(
+            capo_appflow.types.supported_data_transfer_type_list._deserialize_json(
                 data["supportedDataTransferTypes"]
             )
         )

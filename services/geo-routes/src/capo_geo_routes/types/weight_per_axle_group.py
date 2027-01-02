@@ -22,7 +22,7 @@ class WeightPerAxleGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightPerAxleGroup) -> dict:
+def _serialize_json(value: WeightPerAxleGroup) -> dict:
     out: dict = {}
     out["Single"] = value.get("single", 0)
     out["Tandem"] = value.get("tandem", 0)
@@ -32,7 +32,7 @@ def serialize_json(value: WeightPerAxleGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WeightPerAxleGroup:
+def _deserialize_json(data: dict) -> WeightPerAxleGroup:
     out: WeightPerAxleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Single") is not None:
         out["single"] = data["Single"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WeightPerAxleGroup:
     return out
 
 
-def redact_sensitive(value: WeightPerAxleGroup) -> dict[str, Any]:
+def _redact_sensitive(value: WeightPerAxleGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "single" in value:
         out["single"] = "*** Sensitive Data Redacted ***"

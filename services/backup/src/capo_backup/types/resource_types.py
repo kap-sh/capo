@@ -9,9 +9,9 @@ ResourceTypes: TypeAlias = list["capo_backup.types.resource_type.ResourceType"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTypes) -> list:
+def _serialize_json(value: ResourceTypes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ResourceTypes:
+def _deserialize_json(data: list) -> ResourceTypes:
     return [item for item in data if item is not None]

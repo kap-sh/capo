@@ -26,7 +26,7 @@ class UploadLayerPartResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UploadLayerPartResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UploadLayerPartResponse:
     out: UploadLayerPartResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> UploadLayerPartResponse:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )

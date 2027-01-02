@@ -19,13 +19,13 @@ class DescribeAccountPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAccountPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAccountPoliciesResponse:
     out: DescribeAccountPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountPolicies") is not None:
         import capo_cloudwatch_logs.types.account_policies
 
         out["account_policies"] = (
-            capo_cloudwatch_logs.types.account_policies.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.account_policies._deserialize_aws_json_1_1(
                 data["accountPolicies"]
             )
         )

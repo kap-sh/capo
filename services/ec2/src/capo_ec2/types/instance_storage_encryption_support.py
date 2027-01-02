@@ -11,9 +11,9 @@ InstanceStorageEncryptionSupport: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> InstanceStorageEncryptionSupport:
+def _from_ec2_query_text(text: str) -> InstanceStorageEncryptionSupport:
     return cast(InstanceStorageEncryptionSupport, text)
 
 
-def deserialize_ec2_query(el: Element) -> InstanceStorageEncryptionSupport:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> InstanceStorageEncryptionSupport:
+    return _from_ec2_query_text(el.text or "")

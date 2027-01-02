@@ -32,14 +32,14 @@ class CancellationTerms(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancellationTerms:
+def _deserialize_ec2_query(el: Element) -> CancellationTerms:
     out: CancellationTerms = {}  # type: ignore[typeddict-item]
     child_cancellation_type = el.find("cancellationType")
     if child_cancellation_type is not None:
         import capo_ec2.types.apply_cancellation_charges
 
         out["cancellation_type"] = (
-            capo_ec2.types.apply_cancellation_charges.deserialize_ec2_query(
+            capo_ec2.types.apply_cancellation_charges._deserialize_ec2_query(
                 child_cancellation_type
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> CancellationTerms:
         import capo_ec2.types.millisecond_date_time
 
         out["charge_end_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_charge_end_date
             )
         )

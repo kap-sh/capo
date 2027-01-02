@@ -14,13 +14,13 @@ class GetManagedThingStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingStateResponse:
+def _deserialize_json(data: dict) -> GetManagedThingStateResponse:
     out: GetManagedThingStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_iot_managed_integrations.types.state_endpoints
 
         out["endpoints"] = (
-            capo_iot_managed_integrations.types.state_endpoints.deserialize_json(
+            capo_iot_managed_integrations.types.state_endpoints._deserialize_json(
                 data["Endpoints"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> GetManagedThingStateResponse:
     return out
 
 
-def redact_sensitive(value: GetManagedThingStateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetManagedThingStateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_iot_managed_integrations.types.state_endpoints
 
         out["endpoints"] = (
-            capo_iot_managed_integrations.types.state_endpoints.redact_sensitive(
+            capo_iot_managed_integrations.types.state_endpoints._redact_sensitive(
                 value["endpoints"]
             )
         )

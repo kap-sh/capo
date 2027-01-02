@@ -16,26 +16,26 @@ class TotalAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TotalAggregationFunction) -> dict:
+def _serialize_json(value: TotalAggregationFunction) -> dict:
     out: dict = {}
     if "simple_total_aggregation_function" in value:
         import capo_quicksight.types.simple_total_aggregation_function
 
         out["SimpleTotalAggregationFunction"] = (
-            capo_quicksight.types.simple_total_aggregation_function.serialize_json(
+            capo_quicksight.types.simple_total_aggregation_function._serialize_json(
                 value["simple_total_aggregation_function"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TotalAggregationFunction:
+def _deserialize_json(data: dict) -> TotalAggregationFunction:
     out: TotalAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("SimpleTotalAggregationFunction") is not None:
         import capo_quicksight.types.simple_total_aggregation_function
 
         out["simple_total_aggregation_function"] = (
-            capo_quicksight.types.simple_total_aggregation_function.deserialize_json(
+            capo_quicksight.types.simple_total_aggregation_function._deserialize_json(
                 data["SimpleTotalAggregationFunction"]
             )
         )

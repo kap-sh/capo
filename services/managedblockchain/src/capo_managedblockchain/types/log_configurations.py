@@ -16,26 +16,26 @@ class LogConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogConfigurations) -> dict:
+def _serialize_json(value: LogConfigurations) -> dict:
     out: dict = {}
     if "cloudwatch" in value:
         import capo_managedblockchain.types.log_configuration
 
         out["Cloudwatch"] = (
-            capo_managedblockchain.types.log_configuration.serialize_json(
+            capo_managedblockchain.types.log_configuration._serialize_json(
                 value["cloudwatch"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogConfigurations:
+def _deserialize_json(data: dict) -> LogConfigurations:
     out: LogConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("Cloudwatch") is not None:
         import capo_managedblockchain.types.log_configuration
 
         out["cloudwatch"] = (
-            capo_managedblockchain.types.log_configuration.deserialize_json(
+            capo_managedblockchain.types.log_configuration._deserialize_json(
                 data["Cloudwatch"]
             )
         )

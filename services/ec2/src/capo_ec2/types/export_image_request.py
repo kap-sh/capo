@@ -37,7 +37,7 @@ class ExportImageRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ExportImageRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,7 +48,7 @@ def serialize_ec2_query(
     if "disk_image_format" in value:
         import capo_ec2.types.disk_image_format
 
-        capo_ec2.types.disk_image_format.serialize_ec2_query(
+        capo_ec2.types.disk_image_format._serialize_ec2_query(
             value["disk_image_format"], pairs, f"{key_prefix}DiskImageFormat"
         )
     if "dry_run" in value:
@@ -58,7 +58,7 @@ def serialize_ec2_query(
     if "s3_export_location" in value:
         import capo_ec2.types.export_task_s3_location_request
 
-        capo_ec2.types.export_task_s3_location_request.serialize_ec2_query(
+        capo_ec2.types.export_task_s3_location_request._serialize_ec2_query(
             value["s3_export_location"], pairs, f"{key_prefix}S3ExportLocation"
         )
     if "role_name" in value:
@@ -66,6 +66,6 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )

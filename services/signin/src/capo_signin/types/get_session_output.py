@@ -41,7 +41,7 @@ class GetSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionOutput:
+def _deserialize_json(data: dict) -> GetSessionOutput:
     out: GetSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:
         out["session_arn"] = data["sessionArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetSessionOutput:
     if data.get("status") is not None:
         import capo_signin.types.session_status
 
-        out["status"] = capo_signin.types.session_status.deserialize_json(
+        out["status"] = capo_signin.types.session_status._deserialize_json(
             data["status"]
         )
     if data.get("clientId") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetSessionOutput:
     if data.get("clientType") is not None:
         import capo_signin.types.client_type
 
-        out["client_type"] = capo_signin.types.client_type.deserialize_json(
+        out["client_type"] = capo_signin.types.client_type._deserialize_json(
             data["clientType"]
         )
     if data.get("resource") is not None:

@@ -9,12 +9,12 @@ ConnectionList: TypeAlias = list["capo_networkmanager.types.connection.Connectio
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectionList:
+def _deserialize_json(data: list) -> ConnectionList:
     import capo_networkmanager.types.connection
 
     out: ConnectionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.connection.deserialize_json(item))
+        out.append(capo_networkmanager.types.connection._deserialize_json(item))
     return out

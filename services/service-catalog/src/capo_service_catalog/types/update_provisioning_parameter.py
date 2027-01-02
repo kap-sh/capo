@@ -20,7 +20,7 @@ class UpdateProvisioningParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProvisioningParameter) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProvisioningParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: UpdateProvisioningParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningParameter:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningParameter:
     out: UpdateProvisioningParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningParameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProvisioningParameter) -> dict:
+def _serialize_cbor(value: UpdateProvisioningParameter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -54,7 +54,7 @@ def serialize_cbor(value: UpdateProvisioningParameter) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateProvisioningParameter:
+def _deserialize_cbor(data: dict) -> UpdateProvisioningParameter:
     out: UpdateProvisioningParameter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

@@ -33,7 +33,7 @@ class ViewVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViewVersionSummary:
+def _deserialize_json(data: dict) -> ViewVersionSummary:
     out: ViewVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ViewVersionSummary:
     if data.get("Type") is not None:
         import capo_connect.types.view_type
 
-        out["type"] = capo_connect.types.view_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.view_type._deserialize_json(data["Type"])
     if data.get("Version") is not None:
         out["version"] = data["Version"]
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ViewVersionSummary:
     return out
 
 
-def redact_sensitive(value: ViewVersionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ViewVersionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

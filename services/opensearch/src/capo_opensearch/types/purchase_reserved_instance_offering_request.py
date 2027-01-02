@@ -20,7 +20,7 @@ class PurchaseReservedInstanceOfferingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseReservedInstanceOfferingRequest) -> dict:
+def _serialize_json(value: PurchaseReservedInstanceOfferingRequest) -> dict:
     out: dict = {}
     out["ReservedInstanceOfferingId"] = value["reserved_instance_offering_id"]
     out["ReservationName"] = value["reservation_name"]

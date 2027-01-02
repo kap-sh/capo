@@ -17,7 +17,7 @@ class GeospatialGradientStepColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialGradientStepColor) -> dict:
+def _serialize_json(value: GeospatialGradientStepColor) -> dict:
     out: dict = {}
     out["Color"] = value["color"]
     out["DataValue"] = (
@@ -32,7 +32,7 @@ def serialize_json(value: GeospatialGradientStepColor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialGradientStepColor:
+def _deserialize_json(data: dict) -> GeospatialGradientStepColor:
     out: GeospatialGradientStepColor = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]

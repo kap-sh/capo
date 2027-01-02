@@ -14,13 +14,13 @@ class RealTimeContactAnalysisSegmentCategories(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentCategories:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentCategories:
     out: RealTimeContactAnalysisSegmentCategories = {}  # type: ignore[typeddict-item]
     if data.get("MatchedDetails") is not None:
         import capo_connect.types.real_time_contact_analysis_matched_details
 
         out["matched_details"] = (
-            capo_connect.types.real_time_contact_analysis_matched_details.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_matched_details._deserialize_json(
                 data["MatchedDetails"]
             )
         )

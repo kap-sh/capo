@@ -51,7 +51,7 @@ class BrowserProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrowserProfileSummary:
+def _deserialize_json(data: dict) -> BrowserProfileSummary:
     out: BrowserProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> BrowserProfileSummary:
         import capo_bedrock_agentcore_control.types.browser_profile_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.browser_profile_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_profile_status._deserialize_json(
                 data["status"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> BrowserProfileSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> BrowserProfileSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> BrowserProfileSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_saved_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastSavedAt"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> BrowserProfileSummary:
     return out
 
 
-def redact_sensitive(value: BrowserProfileSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BrowserProfileSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

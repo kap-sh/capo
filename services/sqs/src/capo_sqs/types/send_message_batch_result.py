@@ -17,13 +17,13 @@ class SendMessageBatchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SendMessageBatchResult:
+def _deserialize_aws_json_1_0(data: dict) -> SendMessageBatchResult:
     out: SendMessageBatchResult = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_sqs.types.send_message_batch_result_entry_list
 
         out["successful"] = (
-            capo_sqs.types.send_message_batch_result_entry_list.deserialize_aws_json_1_0(
+            capo_sqs.types.send_message_batch_result_entry_list._deserialize_aws_json_1_0(
                 data["Successful"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> SendMessageBatchResult:
         import capo_sqs.types.batch_result_error_entry_list
 
         out["failed"] = (
-            capo_sqs.types.batch_result_error_entry_list.deserialize_aws_json_1_0(
+            capo_sqs.types.batch_result_error_entry_list._deserialize_aws_json_1_0(
                 data["Failed"]
             )
         )

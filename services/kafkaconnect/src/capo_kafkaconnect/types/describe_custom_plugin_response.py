@@ -38,13 +38,13 @@ class DescribeCustomPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCustomPluginResponse:
+def _deserialize_json(data: dict) -> DescribeCustomPluginResponse:
     out: DescribeCustomPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DescribeCustomPluginResponse:
         import capo_kafkaconnect.types.custom_plugin_revision_summary
 
         out["latest_revision"] = (
-            capo_kafkaconnect.types.custom_plugin_revision_summary.deserialize_json(
+            capo_kafkaconnect.types.custom_plugin_revision_summary._deserialize_json(
                 data["latestRevision"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DescribeCustomPluginResponse:
         import capo_kafkaconnect.types.state_description
 
         out["state_description"] = (
-            capo_kafkaconnect.types.state_description.deserialize_json(
+            capo_kafkaconnect.types.state_description._deserialize_json(
                 data["stateDescription"]
             )
         )

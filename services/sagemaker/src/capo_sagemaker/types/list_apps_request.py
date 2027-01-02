@@ -34,7 +34,7 @@ class ListAppsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAppsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAppsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -43,13 +43,13 @@ def serialize_aws_json_1_1(value: ListAppsRequest) -> dict:
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_sagemaker.types.app_sort_key
 
-        out["SortBy"] = capo_sagemaker.types.app_sort_key.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.app_sort_key._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "domain_id_equals" in value:

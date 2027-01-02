@@ -24,7 +24,7 @@ class DescribeReplicationTableStatisticsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationTableStatisticsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeReplicationTableStatisticsMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigArn"] = value["replication_config_arn"]
     if "max_records" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeReplicationTableStatisticsMessage) -> 
         import capo_database_migration_service.types.filter_list
 
         out["Filters"] = (
-            capo_database_migration_service.types.filter_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

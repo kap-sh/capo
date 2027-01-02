@@ -29,7 +29,7 @@ class CreateNetworkInterfacePermissionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNetworkInterfacePermissionRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -46,7 +46,7 @@ def serialize_ec2_query(
     if "permission" in value:
         import capo_ec2.types.interface_permission_type
 
-        capo_ec2.types.interface_permission_type.serialize_ec2_query(
+        capo_ec2.types.interface_permission_type._serialize_ec2_query(
             value["permission"], pairs, f"{key_prefix}Permission"
         )
     if "dry_run" in value:

@@ -14,7 +14,7 @@ class StartAssessmentReportExportOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartAssessmentReportExportOutput:
+def _deserialize_cbor(data: dict) -> StartAssessmentReportExportOutput:
     out: StartAssessmentReportExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:
         out["export_id"] = data["exportId"]

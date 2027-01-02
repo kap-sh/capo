@@ -19,7 +19,7 @@ class AddSavingsPlanAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddSavingsPlanAction) -> dict:
+def _serialize_aws_json_1_0(value: AddSavingsPlanAction) -> dict:
     out: dict = {}
     if "savings_plan_offering_id" in value:
         out["savingsPlanOfferingId"] = value["savings_plan_offering_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: AddSavingsPlanAction) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AddSavingsPlanAction:
+def _deserialize_aws_json_1_0(data: dict) -> AddSavingsPlanAction:
     out: AddSavingsPlanAction = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlanOfferingId") is not None:
         out["savings_plan_offering_id"] = data["savingsPlanOfferingId"]

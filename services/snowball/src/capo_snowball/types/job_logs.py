@@ -18,7 +18,7 @@ class JobLogs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobLogs:
+def _deserialize_aws_json_1_1(data: dict) -> JobLogs:
     out: JobLogs = {}  # type: ignore[typeddict-item]
     if data.get("JobCompletionReportURI") is not None:
         out["job_completion_report_uri"] = data["JobCompletionReportURI"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobLogs:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobLogs:
+def _deserialize_cbor(data: dict) -> JobLogs:
     out: JobLogs = {}  # type: ignore[typeddict-item]
     if data.get("JobCompletionReportURI") is not None:
         out["job_completion_report_uri"] = data["JobCompletionReportURI"]

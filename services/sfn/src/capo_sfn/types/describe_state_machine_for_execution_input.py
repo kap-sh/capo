@@ -17,13 +17,13 @@ class DescribeStateMachineForExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStateMachineForExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeStateMachineForExecutionInput) -> dict:
     out: dict = {}
     out["executionArn"] = value["execution_arn"]
     if "included_data" in value:
         import capo_sfn.types.included_data
 
-        out["includedData"] = capo_sfn.types.included_data.serialize_aws_json_1_0(
+        out["includedData"] = capo_sfn.types.included_data._serialize_aws_json_1_0(
             value["included_data"]
         )
     return out

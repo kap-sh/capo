@@ -14,9 +14,9 @@ UpdateRecommendationLifecycleStageReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationLifecycleStageReasonCode) -> str:
+def _serialize_json(value: UpdateRecommendationLifecycleStageReasonCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UpdateRecommendationLifecycleStageReasonCode:
+def _deserialize_json(data: str) -> UpdateRecommendationLifecycleStageReasonCode:
     return cast(UpdateRecommendationLifecycleStageReasonCode, data)

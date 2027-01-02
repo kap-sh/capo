@@ -11,7 +11,7 @@ FreeTrialFeatureConfigurationsResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FreeTrialFeatureConfigurationsResults:
+def _deserialize_json(data: list) -> FreeTrialFeatureConfigurationsResults:
     import capo_guardduty.types.free_trial_feature_configuration_result
 
     out: FreeTrialFeatureConfigurationsResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FreeTrialFeatureConfigurationsResults:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.free_trial_feature_configuration_result.deserialize_json(
+            capo_guardduty.types.free_trial_feature_configuration_result._deserialize_json(
                 item
             )
         )

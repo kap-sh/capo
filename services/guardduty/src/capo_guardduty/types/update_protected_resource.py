@@ -16,12 +16,14 @@ class UpdateProtectedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProtectedResource) -> dict:
+def _serialize_json(value: UpdateProtectedResource) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         import capo_guardduty.types.update_s3_bucket_resource
 
-        out["s3Bucket"] = capo_guardduty.types.update_s3_bucket_resource.serialize_json(
-            value["s3_bucket"]
+        out["s3Bucket"] = (
+            capo_guardduty.types.update_s3_bucket_resource._serialize_json(
+                value["s3_bucket"]
+            )
         )
     return out

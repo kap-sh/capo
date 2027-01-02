@@ -16,13 +16,13 @@ class AccountLevelPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountLevelPermissions:
+def _deserialize_json(data: dict) -> AccountLevelPermissions:
     out: AccountLevelPermissions = {}  # type: ignore[typeddict-item]
     if data.get("blockPublicAccess") is not None:
         import capo_macie2.types.block_public_access
 
         out["block_public_access"] = (
-            capo_macie2.types.block_public_access.deserialize_json(
+            capo_macie2.types.block_public_access._deserialize_json(
                 data["blockPublicAccess"]
             )
         )

@@ -25,7 +25,7 @@ class GetIntentDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
+def _deserialize_json(data: dict) -> GetIntentDefinitionResponse:
     out: GetIntentDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
         import capo_customer_profiles.types.intent_domain
 
         out["intent_domain"] = (
-            capo_customer_profiles.types.intent_domain.deserialize_json(
+            capo_customer_profiles.types.intent_domain._deserialize_json(
                 data["IntentDomain"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
         import capo_customer_profiles.types.intent_config_list
 
         out["intents"] = (
-            capo_customer_profiles.types.intent_config_list.deserialize_json(
+            capo_customer_profiles.types.intent_config_list._deserialize_json(
                 data["Intents"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetIntentDefinitionResponse:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

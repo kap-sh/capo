@@ -24,7 +24,7 @@ class CacheParameterGroupDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheParameterGroupDetails:
+def _deserialize_query(el: Element) -> CacheParameterGroupDetails:
     out: CacheParameterGroupDetails = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> CacheParameterGroupDetails:
     if child_parameters is not None:
         import capo_elasticache.types.parameters_list
 
-        out["parameters"] = capo_elasticache.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_elasticache.types.parameters_list._deserialize_query(
             child_parameters
         )
     child_cache_node_type_specific_parameters = el.find(
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> CacheParameterGroupDetails:
         import capo_elasticache.types.cache_node_type_specific_parameters_list
 
         out["cache_node_type_specific_parameters"] = (
-            capo_elasticache.types.cache_node_type_specific_parameters_list.deserialize_query(
+            capo_elasticache.types.cache_node_type_specific_parameters_list._deserialize_query(
                 child_cache_node_type_specific_parameters
             )
         )

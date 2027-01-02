@@ -19,12 +19,12 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Job:
+def _deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         import capo_amplify.types.job_summary
 
-        out["summary"] = capo_amplify.types.job_summary.deserialize_json(
+        out["summary"] = capo_amplify.types.job_summary._deserialize_json(
             data["summary"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> Job:
     if data.get("steps") is not None:
         import capo_amplify.types.steps
 
-        out["steps"] = capo_amplify.types.steps.deserialize_json(data["steps"])
+        out["steps"] = capo_amplify.types.steps._deserialize_json(data["steps"])
     else:
         out["steps"] = []
     return out

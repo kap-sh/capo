@@ -25,7 +25,7 @@ class PutPolicyAssignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPolicyAssignmentRequest) -> dict:
+def _serialize_json(value: PutPolicyAssignmentRequest) -> dict:
     out: dict = {}
     out["PolicyArn"] = value["policy_arn"]
     out["PrincipalArn"] = value["principal_arn"]

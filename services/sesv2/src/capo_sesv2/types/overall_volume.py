@@ -24,12 +24,12 @@ class OverallVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OverallVolume:
+def _deserialize_json(data: dict) -> OverallVolume:
     out: OverallVolume = {}  # type: ignore[typeddict-item]
     if data.get("VolumeStatistics") is not None:
         import capo_sesv2.types.volume_statistics
 
-        out["volume_statistics"] = capo_sesv2.types.volume_statistics.deserialize_json(
+        out["volume_statistics"] = capo_sesv2.types.volume_statistics._deserialize_json(
             data["VolumeStatistics"]
         )
     if data.get("ReadRatePercent") is not None:
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> OverallVolume:
         import capo_sesv2.types.domain_isp_placements
 
         out["domain_isp_placements"] = (
-            capo_sesv2.types.domain_isp_placements.deserialize_json(
+            capo_sesv2.types.domain_isp_placements._deserialize_json(
                 data["DomainIspPlacements"]
             )
         )

@@ -11,7 +11,7 @@ RecurringCharges: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RecurringCharges:
+def _deserialize_aws_json_1_1(data: list) -> RecurringCharges:
     import capo_device_farm.types.recurring_charge
 
     out: RecurringCharges = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RecurringCharges:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.recurring_charge.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.recurring_charge._deserialize_aws_json_1_1(item)
         )
     return out

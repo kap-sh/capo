@@ -26,7 +26,7 @@ class RequiredTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
+def _deserialize_aws_json_1_1(data: dict) -> RequiredTag:
     out: RequiredTag = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
         import capo_resource_groups_tagging_api.types.cloud_formation_resource_types
 
         out["cloud_formation_resource_types"] = (
-            capo_resource_groups_tagging_api.types.cloud_formation_resource_types.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.cloud_formation_resource_types._deserialize_aws_json_1_1(
                 data["CloudFormationResourceTypes"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
         import capo_resource_groups_tagging_api.types.reporting_tag_keys
 
         out["reporting_tag_keys"] = (
-            capo_resource_groups_tagging_api.types.reporting_tag_keys.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.reporting_tag_keys._deserialize_aws_json_1_1(
                 data["ReportingTagKeys"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RequiredTag:
+def _deserialize_cbor(data: dict) -> RequiredTag:
     out: RequiredTag = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> RequiredTag:
         import capo_resource_groups_tagging_api.types.cloud_formation_resource_types
 
         out["cloud_formation_resource_types"] = (
-            capo_resource_groups_tagging_api.types.cloud_formation_resource_types.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.cloud_formation_resource_types._deserialize_cbor(
                 data["CloudFormationResourceTypes"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> RequiredTag:
         import capo_resource_groups_tagging_api.types.reporting_tag_keys
 
         out["reporting_tag_keys"] = (
-            capo_resource_groups_tagging_api.types.reporting_tag_keys.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.reporting_tag_keys._deserialize_cbor(
                 data["ReportingTagKeys"]
             )
         )

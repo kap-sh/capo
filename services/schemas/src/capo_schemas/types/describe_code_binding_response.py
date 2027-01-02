@@ -28,18 +28,18 @@ class DescribeCodeBindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCodeBindingResponse:
+def _deserialize_json(data: dict) -> DescribeCodeBindingResponse:
     out: DescribeCodeBindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:
         import capo_schemas.types.__timestamp_iso8601
 
-        out["creation_date"] = capo_schemas.types.__timestamp_iso8601.deserialize_json(
+        out["creation_date"] = capo_schemas.types.__timestamp_iso8601._deserialize_json(
             data["CreationDate"]
         )
     if data.get("LastModified") is not None:
         import capo_schemas.types.__timestamp_iso8601
 
-        out["last_modified"] = capo_schemas.types.__timestamp_iso8601.deserialize_json(
+        out["last_modified"] = capo_schemas.types.__timestamp_iso8601._deserialize_json(
             data["LastModified"]
         )
     if data.get("SchemaVersion") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DescribeCodeBindingResponse:
     if data.get("Status") is not None:
         import capo_schemas.types.code_generation_status
 
-        out["status"] = capo_schemas.types.code_generation_status.deserialize_json(
+        out["status"] = capo_schemas.types.code_generation_status._deserialize_json(
             data["Status"]
         )
     return out

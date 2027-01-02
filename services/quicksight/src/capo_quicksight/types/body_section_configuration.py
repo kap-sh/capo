@@ -34,25 +34,25 @@ class BodySectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionConfiguration) -> dict:
+def _serialize_json(value: BodySectionConfiguration) -> dict:
     out: dict = {}
     out["SectionId"] = value["section_id"]
     import capo_quicksight.types.body_section_content
 
-    out["Content"] = capo_quicksight.types.body_section_content.serialize_json(
+    out["Content"] = capo_quicksight.types.body_section_content._serialize_json(
         value["content"]
     )
     if "style" in value:
         import capo_quicksight.types.section_style
 
-        out["Style"] = capo_quicksight.types.section_style.serialize_json(
+        out["Style"] = capo_quicksight.types.section_style._serialize_json(
             value["style"]
         )
     if "page_break_configuration" in value:
         import capo_quicksight.types.section_page_break_configuration
 
         out["PageBreakConfiguration"] = (
-            capo_quicksight.types.section_page_break_configuration.serialize_json(
+            capo_quicksight.types.section_page_break_configuration._serialize_json(
                 value["page_break_configuration"]
             )
         )
@@ -60,14 +60,14 @@ def serialize_json(value: BodySectionConfiguration) -> dict:
         import capo_quicksight.types.body_section_repeat_configuration
 
         out["RepeatConfiguration"] = (
-            capo_quicksight.types.body_section_repeat_configuration.serialize_json(
+            capo_quicksight.types.body_section_repeat_configuration._serialize_json(
                 value["repeat_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BodySectionConfiguration:
+def _deserialize_json(data: dict) -> BodySectionConfiguration:
     out: BodySectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SectionId") is not None:
         out["section_id"] = data["SectionId"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> BodySectionConfiguration:
     if data.get("Content") is not None:
         import capo_quicksight.types.body_section_content
 
-        out["content"] = capo_quicksight.types.body_section_content.deserialize_json(
+        out["content"] = capo_quicksight.types.body_section_content._deserialize_json(
             data["Content"]
         )
     else:
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> BodySectionConfiguration:
     if data.get("Style") is not None:
         import capo_quicksight.types.section_style
 
-        out["style"] = capo_quicksight.types.section_style.deserialize_json(
+        out["style"] = capo_quicksight.types.section_style._deserialize_json(
             data["Style"]
         )
     if data.get("PageBreakConfiguration") is not None:
         import capo_quicksight.types.section_page_break_configuration
 
         out["page_break_configuration"] = (
-            capo_quicksight.types.section_page_break_configuration.deserialize_json(
+            capo_quicksight.types.section_page_break_configuration._deserialize_json(
                 data["PageBreakConfiguration"]
             )
         )
@@ -99,19 +99,19 @@ def deserialize_json(data: dict) -> BodySectionConfiguration:
         import capo_quicksight.types.body_section_repeat_configuration
 
         out["repeat_configuration"] = (
-            capo_quicksight.types.body_section_repeat_configuration.deserialize_json(
+            capo_quicksight.types.body_section_repeat_configuration._deserialize_json(
                 data["RepeatConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BodySectionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: BodySectionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_quicksight.types.body_section_content
 
-        out["content"] = capo_quicksight.types.body_section_content.redact_sensitive(
+        out["content"] = capo_quicksight.types.body_section_content._redact_sensitive(
             value["content"]
         )
     return out

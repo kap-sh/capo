@@ -28,25 +28,27 @@ class S3BucketTranscriptSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketTranscriptSource) -> dict:
+def _serialize_json(value: S3BucketTranscriptSource) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     if "path_format" in value:
         import capo_lex_models_v2.types.path_format
 
-        out["pathFormat"] = capo_lex_models_v2.types.path_format.serialize_json(
+        out["pathFormat"] = capo_lex_models_v2.types.path_format._serialize_json(
             value["path_format"]
         )
     import capo_lex_models_v2.types.transcript_format
 
-    out["transcriptFormat"] = capo_lex_models_v2.types.transcript_format.serialize_json(
-        value["transcript_format"]
+    out["transcriptFormat"] = (
+        capo_lex_models_v2.types.transcript_format._serialize_json(
+            value["transcript_format"]
+        )
     )
     if "transcript_filter" in value:
         import capo_lex_models_v2.types.transcript_filter
 
         out["transcriptFilter"] = (
-            capo_lex_models_v2.types.transcript_filter.serialize_json(
+            capo_lex_models_v2.types.transcript_filter._serialize_json(
                 value["transcript_filter"]
             )
         )
@@ -55,7 +57,7 @@ def serialize_json(value: S3BucketTranscriptSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketTranscriptSource:
+def _deserialize_json(data: dict) -> S3BucketTranscriptSource:
     out: S3BucketTranscriptSource = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]
@@ -64,14 +66,14 @@ def deserialize_json(data: dict) -> S3BucketTranscriptSource:
     if data.get("pathFormat") is not None:
         import capo_lex_models_v2.types.path_format
 
-        out["path_format"] = capo_lex_models_v2.types.path_format.deserialize_json(
+        out["path_format"] = capo_lex_models_v2.types.path_format._deserialize_json(
             data["pathFormat"]
         )
     if data.get("transcriptFormat") is not None:
         import capo_lex_models_v2.types.transcript_format
 
         out["transcript_format"] = (
-            capo_lex_models_v2.types.transcript_format.deserialize_json(
+            capo_lex_models_v2.types.transcript_format._deserialize_json(
                 data["transcriptFormat"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> S3BucketTranscriptSource:
         import capo_lex_models_v2.types.transcript_filter
 
         out["transcript_filter"] = (
-            capo_lex_models_v2.types.transcript_filter.deserialize_json(
+            capo_lex_models_v2.types.transcript_filter._deserialize_json(
                 data["transcriptFilter"]
             )
         )

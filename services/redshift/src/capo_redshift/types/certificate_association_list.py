@@ -13,19 +13,23 @@ CertificateAssociationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificateAssociationList:
+def _deserialize_query(el: Element) -> CertificateAssociationList:
     import capo_redshift.types.certificate_association
 
     out: CertificateAssociationList = []
     for child in el.findall("CertificateAssociation"):
-        out.append(capo_redshift.types.certificate_association.deserialize_query(child))
+        out.append(
+            capo_redshift.types.certificate_association._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CertificateAssociationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CertificateAssociationList:
     import capo_redshift.types.certificate_association
 
     out: CertificateAssociationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.certificate_association.deserialize_query(child))
+        out.append(
+            capo_redshift.types.certificate_association._deserialize_query(child)
+        )
     return out

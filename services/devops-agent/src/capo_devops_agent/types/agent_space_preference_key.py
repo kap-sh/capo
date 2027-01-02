@@ -7,9 +7,9 @@ AgentSpacePreferenceKey: TypeAlias = Literal["elevatedActionsEnabled",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpacePreferenceKey) -> str:
+def _serialize_json(value: AgentSpacePreferenceKey) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentSpacePreferenceKey:
+def _deserialize_json(data: str) -> AgentSpacePreferenceKey:
     return cast(AgentSpacePreferenceKey, data)

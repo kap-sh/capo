@@ -27,19 +27,19 @@ class StartAutomatedReasoningPolicyBuildWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAutomatedReasoningPolicyBuildWorkflowRequest) -> dict:
+def _serialize_json(value: StartAutomatedReasoningPolicyBuildWorkflowRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_reasoning_policy_build_workflow_source
 
     out["sourceContent"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_workflow_source.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_build_workflow_source._serialize_json(
             value["source_content"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartAutomatedReasoningPolicyBuildWorkflowRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -47,7 +47,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_source
 
         out["source_content"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_source.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_source._redact_sensitive(
                 value["source_content"]
             )
         )

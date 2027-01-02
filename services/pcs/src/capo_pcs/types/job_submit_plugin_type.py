@@ -7,9 +7,9 @@ JobSubmitPluginType: TypeAlias = Literal["STARLARK",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: JobSubmitPluginType) -> str:
+def _serialize_aws_json_1_0(value: JobSubmitPluginType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> JobSubmitPluginType:
+def _deserialize_aws_json_1_0(data: str) -> JobSubmitPluginType:
     return cast(JobSubmitPluginType, data)

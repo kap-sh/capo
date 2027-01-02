@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ArgumentException":
-            raise capo_device_farm.errors.argument_exception.ArgumentException.from_aws_json_1_1(
+            raise capo_device_farm.errors.argument_exception.ArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_device_farm.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_device_farm.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_device_farm.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_device_farm.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceAccountException":
-            raise capo_device_farm.errors.service_account_exception.ServiceAccountException.from_aws_json_1_1(
+            raise capo_device_farm.errors.service_account_exception.ServiceAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult:
-    out: capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult = capo_device_farm.types.list_instance_profiles_result.deserialize_aws_json_1_1(
+    out: capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult = capo_device_farm.types.list_instance_profiles_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult:
-    out: capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult = capo_device_farm.types.list_instance_profiles_result.deserialize_aws_json_1_1(
+    out: capo_device_farm.types.list_instance_profiles_result.ListInstanceProfilesResult = capo_device_farm.types.list_instance_profiles_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DeviceFarm_20150623.ListInstanceProfiles"
     body: bytes | None = json.dumps(
-        capo_device_farm.types.list_instance_profiles_request.serialize_aws_json_1_1(
+        capo_device_farm.types.list_instance_profiles_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

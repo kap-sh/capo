@@ -16,12 +16,12 @@ class ListIngestionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIngestionsResponse:
+def _deserialize_json(data: dict) -> ListIngestionsResponse:
     out: ListIngestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestions") is not None:
         import capo_appfabric.types.ingestion_list
 
-        out["ingestions"] = capo_appfabric.types.ingestion_list.deserialize_json(
+        out["ingestions"] = capo_appfabric.types.ingestion_list._deserialize_json(
             data["ingestions"]
         )
     else:

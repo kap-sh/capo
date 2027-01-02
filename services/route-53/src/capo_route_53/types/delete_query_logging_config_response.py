@@ -10,6 +10,6 @@ class DeleteQueryLoggingConfigResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteQueryLoggingConfigResponse:
+def _deserialize_xml(el: Element) -> DeleteQueryLoggingConfigResponse:
     out: DeleteQueryLoggingConfigResponse = {}  # type: ignore[typeddict-item]
     return out

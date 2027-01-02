@@ -26,7 +26,7 @@ class LambdaInvokeOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LambdaInvokeOperation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LambdaInvokeOperation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "function_arn" in value:
         SubElement(el, "FunctionArn").text = str(value["function_arn"])
@@ -37,12 +37,12 @@ def serialize_xml(value: LambdaInvokeOperation, parent: Element, tag: str) -> No
     if "user_arguments" in value:
         import capo_s3_control.types.user_arguments
 
-        capo_s3_control.types.user_arguments.serialize_xml(
+        capo_s3_control.types.user_arguments._serialize_xml(
             value["user_arguments"], el, "UserArguments"
         )
 
 
-def deserialize_xml(el: Element) -> LambdaInvokeOperation:
+def _deserialize_xml(el: Element) -> LambdaInvokeOperation:
     out: LambdaInvokeOperation = {}  # type: ignore[typeddict-item]
     child_function_arn = el.find("FunctionArn")
     if child_function_arn is not None:
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> LambdaInvokeOperation:
     if child_user_arguments is not None:
         import capo_s3_control.types.user_arguments
 
-        out["user_arguments"] = capo_s3_control.types.user_arguments.deserialize_xml(
+        out["user_arguments"] = capo_s3_control.types.user_arguments._deserialize_xml(
             child_user_arguments
         )
     return out

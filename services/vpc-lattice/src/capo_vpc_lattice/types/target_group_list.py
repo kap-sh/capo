@@ -11,12 +11,12 @@ TargetGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetGroupList:
+def _deserialize_json(data: list) -> TargetGroupList:
     import capo_vpc_lattice.types.target_group_summary
 
     out: TargetGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.target_group_summary.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.target_group_summary._deserialize_json(item))
     return out

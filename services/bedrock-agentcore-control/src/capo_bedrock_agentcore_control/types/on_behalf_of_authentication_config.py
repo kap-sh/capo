@@ -14,25 +14,25 @@ class OnBehalfOfAuthenticationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnBehalfOfAuthenticationConfig) -> dict:
+def _serialize_json(value: OnBehalfOfAuthenticationConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method
 
     out["clientAuthenticationMethod"] = (
-        capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method.serialize_json(
+        capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method._serialize_json(
             value["client_authentication_method"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OnBehalfOfAuthenticationConfig:
+def _deserialize_json(data: dict) -> OnBehalfOfAuthenticationConfig:
     out: OnBehalfOfAuthenticationConfig = {}  # type: ignore[typeddict-item]
     if data.get("clientAuthenticationMethod") is not None:
         import capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method
 
         out["client_authentication_method"] = (
-            capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method.deserialize_json(
+            capo_bedrock_agentcore_control.types.on_behalf_of_client_authentication_method._deserialize_json(
                 data["clientAuthenticationMethod"]
             )
         )

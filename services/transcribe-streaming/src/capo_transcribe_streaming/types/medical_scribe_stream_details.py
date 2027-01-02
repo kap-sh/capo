@@ -84,7 +84,7 @@ class MedicalScribeStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
+def _deserialize_json(data: dict) -> MedicalScribeStreamDetails:
     out: MedicalScribeStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.date_time
 
         out["stream_created_at"] = (
-            capo_transcribe_streaming.types.date_time.deserialize_json(
+            capo_transcribe_streaming.types.date_time._deserialize_json(
                 data["StreamCreatedAt"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.date_time
 
         out["stream_ended_at"] = (
-            capo_transcribe_streaming.types.date_time.deserialize_json(
+            capo_transcribe_streaming.types.date_time._deserialize_json(
                 data["StreamEndedAt"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_language_code
 
         out["language_code"] = (
-            capo_transcribe_streaming.types.medical_scribe_language_code.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_media_encoding
 
         out["media_encoding"] = (
-            capo_transcribe_streaming.types.medical_scribe_media_encoding.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_media_encoding._deserialize_json(
                 data["MediaEncoding"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_vocabulary_filter_method._deserialize_json(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_channel_definitions
 
         out["channel_definitions"] = (
-            capo_transcribe_streaming.types.medical_scribe_channel_definitions.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_channel_definitions._deserialize_json(
                 data["ChannelDefinitions"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_encryption_settings
 
         out["encryption_settings"] = (
-            capo_transcribe_streaming.types.medical_scribe_encryption_settings.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_encryption_settings._deserialize_json(
                 data["EncryptionSettings"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_stream_status
 
         out["stream_status"] = (
-            capo_transcribe_streaming.types.medical_scribe_stream_status.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_stream_status._deserialize_json(
                 data["StreamStatus"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings
 
         out["post_stream_analytics_settings"] = (
-            capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_settings._deserialize_json(
                 data["PostStreamAnalyticsSettings"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> MedicalScribeStreamDetails:
         import capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_result
 
         out["post_stream_analytics_result"] = (
-            capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_result.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_post_stream_analytics_result._deserialize_json(
                 data["PostStreamAnalyticsResult"]
             )
         )

@@ -10,5 +10,5 @@ UpdatedWorkerStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedWorkerStatus) -> str:
+def _serialize_json(value: UpdatedWorkerStatus) -> str:
     return value

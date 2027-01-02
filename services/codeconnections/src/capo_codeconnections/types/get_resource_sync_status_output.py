@@ -23,13 +23,13 @@ class GetResourceSyncStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
     out: GetResourceSyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:
         import capo_codeconnections.types.revision
 
         out["desired_state"] = (
-            capo_codeconnections.types.revision.deserialize_aws_json_1_0(
+            capo_codeconnections.types.revision._deserialize_aws_json_1_0(
                 data["DesiredState"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
         import capo_codeconnections.types.resource_sync_attempt
 
         out["latest_successful_sync"] = (
-            capo_codeconnections.types.resource_sync_attempt.deserialize_aws_json_1_0(
+            capo_codeconnections.types.resource_sync_attempt._deserialize_aws_json_1_0(
                 data["LatestSuccessfulSync"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
         import capo_codeconnections.types.resource_sync_attempt
 
         out["latest_sync"] = (
-            capo_codeconnections.types.resource_sync_attempt.deserialize_aws_json_1_0(
+            capo_codeconnections.types.resource_sync_attempt._deserialize_aws_json_1_0(
                 data["LatestSync"]
             )
         )
@@ -55,19 +55,19 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSyncStatusOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetResourceSyncStatusOutput:
+def _deserialize_cbor(data: dict) -> GetResourceSyncStatusOutput:
     out: GetResourceSyncStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:
         import capo_codeconnections.types.revision
 
-        out["desired_state"] = capo_codeconnections.types.revision.deserialize_cbor(
+        out["desired_state"] = capo_codeconnections.types.revision._deserialize_cbor(
             data["DesiredState"]
         )
     if data.get("LatestSuccessfulSync") is not None:
         import capo_codeconnections.types.resource_sync_attempt
 
         out["latest_successful_sync"] = (
-            capo_codeconnections.types.resource_sync_attempt.deserialize_cbor(
+            capo_codeconnections.types.resource_sync_attempt._deserialize_cbor(
                 data["LatestSuccessfulSync"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> GetResourceSyncStatusOutput:
         import capo_codeconnections.types.resource_sync_attempt
 
         out["latest_sync"] = (
-            capo_codeconnections.types.resource_sync_attempt.deserialize_cbor(
+            capo_codeconnections.types.resource_sync_attempt._deserialize_cbor(
                 data["LatestSync"]
             )
         )

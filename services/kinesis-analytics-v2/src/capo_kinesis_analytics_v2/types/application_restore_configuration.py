@@ -24,12 +24,12 @@ class ApplicationRestoreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationRestoreConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationRestoreConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.application_restore_type
 
     out["ApplicationRestoreType"] = (
-        capo_kinesis_analytics_v2.types.application_restore_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.application_restore_type._serialize_aws_json_1_1(
             value["application_restore_type"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: ApplicationRestoreConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplicationRestoreConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationRestoreConfiguration:
     out: ApplicationRestoreConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationRestoreType") is not None:
         import capo_kinesis_analytics_v2.types.application_restore_type
 
         out["application_restore_type"] = (
-            capo_kinesis_analytics_v2.types.application_restore_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_restore_type._deserialize_aws_json_1_1(
                 data["ApplicationRestoreType"]
             )
         )

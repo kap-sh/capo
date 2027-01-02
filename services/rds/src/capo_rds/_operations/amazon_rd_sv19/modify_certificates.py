@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CertificateNotFound":
-            raise capo_rds.errors.certificate_not_found_fault.CertificateNotFoundFault.from_query(
+            raise capo_rds.errors.certificate_not_found_fault.CertificateNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyCertificatesResult")
     out: capo_rds.types.modify_certificates_result.ModifyCertificatesResult = (
-        capo_rds.types.modify_certificates_result.deserialize_query(
+        capo_rds.types.modify_certificates_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyCertificatesResult")
     out: capo_rds.types.modify_certificates_result.ModifyCertificatesResult = (
-        capo_rds.types.modify_certificates_result.deserialize_query(
+        capo_rds.types.modify_certificates_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyCertificates"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_certificates_message.serialize_query(input_, pairs, "")
+    capo_rds.types.modify_certificates_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

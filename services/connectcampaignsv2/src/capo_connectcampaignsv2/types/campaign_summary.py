@@ -40,7 +40,7 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CampaignSummary:
+def _deserialize_json(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CampaignSummary:
         import capo_connectcampaignsv2.types.channel_subtype_list
 
         out["channel_subtypes"] = (
-            capo_connectcampaignsv2.types.channel_subtype_list.deserialize_json(
+            capo_connectcampaignsv2.types.channel_subtype_list._deserialize_json(
                 data["channelSubtypes"]
             )
         )
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> CampaignSummary:
     if data.get("schedule") is not None:
         import capo_connectcampaignsv2.types.schedule
 
-        out["schedule"] = capo_connectcampaignsv2.types.schedule.deserialize_json(
+        out["schedule"] = capo_connectcampaignsv2.types.schedule._deserialize_json(
             data["schedule"]
         )
     if data.get("entryLimitsConfig") is not None:
         import capo_connectcampaignsv2.types.entry_limits_config
 
         out["entry_limits_config"] = (
-            capo_connectcampaignsv2.types.entry_limits_config.deserialize_json(
+            capo_connectcampaignsv2.types.entry_limits_config._deserialize_json(
                 data["entryLimitsConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> CampaignSummary:
         import capo_connectcampaignsv2.types.time_stamp
 
         out["last_modified_time"] = (
-            capo_connectcampaignsv2.types.time_stamp.deserialize_json(
+            capo_connectcampaignsv2.types.time_stamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

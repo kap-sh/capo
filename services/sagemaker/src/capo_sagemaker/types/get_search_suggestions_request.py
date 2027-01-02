@@ -19,19 +19,19 @@ class GetSearchSuggestionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSearchSuggestionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSearchSuggestionsRequest) -> dict:
     out: dict = {}
     if "resource" in value:
         import capo_sagemaker.types.resource_type
 
-        out["Resource"] = capo_sagemaker.types.resource_type.serialize_aws_json_1_1(
+        out["Resource"] = capo_sagemaker.types.resource_type._serialize_aws_json_1_1(
             value["resource"]
         )
     if "suggestion_query" in value:
         import capo_sagemaker.types.suggestion_query
 
         out["SuggestionQuery"] = (
-            capo_sagemaker.types.suggestion_query.serialize_aws_json_1_1(
+            capo_sagemaker.types.suggestion_query._serialize_aws_json_1_1(
                 value["suggestion_query"]
             )
         )

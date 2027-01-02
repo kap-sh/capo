@@ -9,9 +9,9 @@ SubnetIdList: TypeAlias = list["capo_quicksight.types.subnet_id.SubnetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetIdList) -> list:
+def _serialize_json(value: SubnetIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubnetIdList:
+def _deserialize_json(data: list) -> SubnetIdList:
     return [item for item in data if item is not None]

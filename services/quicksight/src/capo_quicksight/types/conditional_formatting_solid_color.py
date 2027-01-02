@@ -17,7 +17,7 @@ class ConditionalFormattingSolidColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalFormattingSolidColor) -> dict:
+def _serialize_json(value: ConditionalFormattingSolidColor) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     if "color" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ConditionalFormattingSolidColor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalFormattingSolidColor:
+def _deserialize_json(data: dict) -> ConditionalFormattingSolidColor:
     out: ConditionalFormattingSolidColor = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ConditionalFormattingSolidColor:
     return out
 
 
-def redact_sensitive(value: ConditionalFormattingSolidColor) -> dict[str, Any]:
+def _redact_sensitive(value: ConditionalFormattingSolidColor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

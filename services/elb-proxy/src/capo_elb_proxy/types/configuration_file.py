@@ -16,19 +16,19 @@ class ConfigurationFile(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigurationFile) -> dict:
+def _serialize_cbor(value: ConfigurationFile) -> dict:
     out: dict = {}
     import capo_elb_proxy.types.configuration_file_bytes
 
     out["configurationBytes"] = (
-        capo_elb_proxy.types.configuration_file_bytes.serialize_cbor(
+        capo_elb_proxy.types.configuration_file_bytes._serialize_cbor(
             value["configuration_bytes"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ConfigurationFile) -> dict[str, Any]:
+def _redact_sensitive(value: ConfigurationFile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_bytes" in value:
         out["configuration_bytes"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,7 @@ class InvocationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationConfiguration:
+def _deserialize_json(data: dict) -> InvocationConfiguration:
     out: InvocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:
         out["topic_arn"] = data["topicArn"]

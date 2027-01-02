@@ -22,13 +22,13 @@ class ListRolesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListRolesResponse:
+def _deserialize_query(el: Element) -> ListRolesResponse:
     out: ListRolesResponse = {}  # type: ignore[typeddict-item]
     child_roles = el.find("Roles")
     if child_roles is not None:
         import capo_iam.types.role_list_type
 
-        out["roles"] = capo_iam.types.role_list_type.deserialize_query(child_roles)
+        out["roles"] = capo_iam.types.role_list_type._deserialize_query(child_roles)
     else:
         out["roles"] = []
     child_is_truncated = el.find("IsTruncated")

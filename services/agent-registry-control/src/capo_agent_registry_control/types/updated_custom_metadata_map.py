@@ -16,14 +16,14 @@ class UpdatedCustomMetadataMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedCustomMetadataMap) -> dict:
+def _serialize_json(value: UpdatedCustomMetadataMap) -> dict:
     out: dict = {}
     if "optional_value" in value:
         out["optionalValue"] = value["optional_value"]
     return out
 
 
-def redact_sensitive(value: UpdatedCustomMetadataMap) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedCustomMetadataMap) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         out["optional_value"] = "*** Sensitive Data Redacted ***"

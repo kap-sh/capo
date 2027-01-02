@@ -11,20 +11,20 @@ PlacementConstraints: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementConstraints) -> list:
+def _serialize_aws_json_1_1(value: PlacementConstraints) -> list:
     import capo_cloudwatch_events.types.placement_constraint
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_events.types.placement_constraint.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.placement_constraint._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PlacementConstraints:
+def _deserialize_aws_json_1_1(data: list) -> PlacementConstraints:
     import capo_cloudwatch_events.types.placement_constraint
 
     out: PlacementConstraints = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> PlacementConstraints:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_events.types.placement_constraint.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.placement_constraint._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CommentDeletedException":
-            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_deleted_exception.CommentDeletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentDoesNotExistException":
-            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentIdRequiredException":
-            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCommentIdException":
-            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidReactionValueException":
-            raise capo_codecommit.errors.invalid_reaction_value_exception.InvalidReactionValueException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_reaction_value_exception.InvalidReactionValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ReactionLimitExceededException":
-            raise capo_codecommit.errors.reaction_limit_exceeded_exception.ReactionLimitExceededException.from_aws_json_1_1(
+            raise capo_codecommit.errors.reaction_limit_exceeded_exception.ReactionLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ReactionValueRequiredException":
-            raise capo_codecommit.errors.reaction_value_required_exception.ReactionValueRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.reaction_value_required_exception.ReactionValueRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.PutCommentReaction"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.put_comment_reaction_input.serialize_aws_json_1_1(input_),
+        capo_codecommit.types.put_comment_reaction_input._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

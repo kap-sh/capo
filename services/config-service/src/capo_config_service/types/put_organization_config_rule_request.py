@@ -37,14 +37,14 @@ class PutOrganizationConfigRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutOrganizationConfigRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutOrganizationConfigRuleRequest) -> dict:
     out: dict = {}
     out["OrganizationConfigRuleName"] = value["organization_config_rule_name"]
     if "organization_managed_rule_metadata" in value:
         import capo_config_service.types.organization_managed_rule_metadata
 
         out["OrganizationManagedRuleMetadata"] = (
-            capo_config_service.types.organization_managed_rule_metadata.serialize_aws_json_1_1(
+            capo_config_service.types.organization_managed_rule_metadata._serialize_aws_json_1_1(
                 value["organization_managed_rule_metadata"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: PutOrganizationConfigRuleRequest) -> dict:
         import capo_config_service.types.organization_custom_rule_metadata
 
         out["OrganizationCustomRuleMetadata"] = (
-            capo_config_service.types.organization_custom_rule_metadata.serialize_aws_json_1_1(
+            capo_config_service.types.organization_custom_rule_metadata._serialize_aws_json_1_1(
                 value["organization_custom_rule_metadata"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: PutOrganizationConfigRuleRequest) -> dict:
         import capo_config_service.types.excluded_accounts
 
         out["ExcludedAccounts"] = (
-            capo_config_service.types.excluded_accounts.serialize_aws_json_1_1(
+            capo_config_service.types.excluded_accounts._serialize_aws_json_1_1(
                 value["excluded_accounts"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: PutOrganizationConfigRuleRequest) -> dict:
         import capo_config_service.types.organization_custom_policy_rule_metadata
 
         out["OrganizationCustomPolicyRuleMetadata"] = (
-            capo_config_service.types.organization_custom_policy_rule_metadata.serialize_aws_json_1_1(
+            capo_config_service.types.organization_custom_policy_rule_metadata._serialize_aws_json_1_1(
                 value["organization_custom_policy_rule_metadata"]
             )
         )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

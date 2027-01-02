@@ -11,21 +11,21 @@ DatabaseOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseOutputList) -> list:
+def _serialize_json(value: DatabaseOutputList) -> list:
     import capo_databrew.types.database_output
 
     out: list = []
     for item in value:
-        out.append(capo_databrew.types.database_output.serialize_json(item))
+        out.append(capo_databrew.types.database_output._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DatabaseOutputList:
+def _deserialize_json(data: list) -> DatabaseOutputList:
     import capo_databrew.types.database_output
 
     out: DatabaseOutputList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.database_output.deserialize_json(item))
+        out.append(capo_databrew.types.database_output._deserialize_json(item))
     return out

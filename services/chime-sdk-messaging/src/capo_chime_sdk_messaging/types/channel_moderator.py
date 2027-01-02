@@ -22,12 +22,12 @@ class ChannelModerator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelModerator:
+def _deserialize_json(data: dict) -> ChannelModerator:
     out: ChannelModerator = {}  # type: ignore[typeddict-item]
     if data.get("Moderator") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["moderator"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["moderator"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["Moderator"]
         )
     if data.get("ChannelArn") is not None:
@@ -36,31 +36,31 @@ def deserialize_json(data: dict) -> ChannelModerator:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["created_by"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["created_by"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["CreatedBy"]
         )
     return out
 
 
-def redact_sensitive(value: ChannelModerator) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelModerator) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "moderator" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["moderator"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["moderator"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["moderator"]
         )
     if "created_by" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["created_by"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["created_by"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["created_by"]
         )
     return out

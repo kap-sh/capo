@@ -23,7 +23,7 @@ class PrepareAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrepareAgentResponse:
+def _deserialize_json(data: dict) -> PrepareAgentResponse:
     out: PrepareAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> PrepareAgentResponse:
     if data.get("agentStatus") is not None:
         import capo_bedrock_agent.types.agent_status
 
-        out["agent_status"] = capo_bedrock_agent.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_bedrock_agent.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> PrepareAgentResponse:
     if data.get("preparedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["prepared_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["prepared_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["preparedAt"]
         )
     else:

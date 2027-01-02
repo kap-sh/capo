@@ -11,10 +11,12 @@ EksAnywhereSubscriptionStatusValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAnywhereSubscriptionStatusValues) -> list:
+def _serialize_json(value: EksAnywhereSubscriptionStatusValues) -> list:
     import capo_eks.types.eks_anywhere_subscription_status
 
     out: list = []
     for item in value:
-        out.append(capo_eks.types.eks_anywhere_subscription_status.serialize_json(item))
+        out.append(
+            capo_eks.types.eks_anywhere_subscription_status._serialize_json(item)
+        )
     return out

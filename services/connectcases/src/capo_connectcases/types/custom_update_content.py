@@ -14,11 +14,11 @@ class CustomUpdateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomUpdateContent) -> dict:
+def _serialize_json(value: CustomUpdateContent) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_value_list
 
-    out["fields"] = capo_connectcases.types.field_value_list.serialize_json(
+    out["fields"] = capo_connectcases.types.field_value_list._serialize_json(
         value["fields"]
     )
     return out

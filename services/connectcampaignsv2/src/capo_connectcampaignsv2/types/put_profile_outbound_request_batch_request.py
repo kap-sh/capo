@@ -15,12 +15,12 @@ class PutProfileOutboundRequestBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProfileOutboundRequestBatchRequest) -> dict:
+def _serialize_json(value: PutProfileOutboundRequestBatchRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.profile_outbound_request_list
 
     out["profileOutboundRequests"] = (
-        capo_connectcampaignsv2.types.profile_outbound_request_list.serialize_json(
+        capo_connectcampaignsv2.types.profile_outbound_request_list._serialize_json(
             value["profile_outbound_requests"]
         )
     )

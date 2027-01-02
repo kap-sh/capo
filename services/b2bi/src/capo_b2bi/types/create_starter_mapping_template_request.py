@@ -20,24 +20,24 @@ class CreateStarterMappingTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStarterMappingTemplateRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateStarterMappingTemplateRequest) -> dict:
     out: dict = {}
     if "output_sample_location" in value:
         import capo_b2bi.types.s3_location
 
         out["outputSampleLocation"] = (
-            capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+            capo_b2bi.types.s3_location._serialize_aws_json_1_0(
                 value["output_sample_location"]
             )
         )
     import capo_b2bi.types.mapping_type
 
-    out["mappingType"] = capo_b2bi.types.mapping_type.serialize_aws_json_1_0(
+    out["mappingType"] = capo_b2bi.types.mapping_type._serialize_aws_json_1_0(
         value["mapping_type"]
     )
     import capo_b2bi.types.template_details
 
-    out["templateDetails"] = capo_b2bi.types.template_details.serialize_aws_json_1_0(
+    out["templateDetails"] = capo_b2bi.types.template_details._serialize_aws_json_1_0(
         value["template_details"]
     )
     return out

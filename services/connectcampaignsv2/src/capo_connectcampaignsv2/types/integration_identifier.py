@@ -38,7 +38,7 @@ IntegrationIdentifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationIdentifier) -> dict:
+def _serialize_json(value: IntegrationIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntegrationIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: IntegrationIdentifier) -> dict:
         import capo_connectcampaignsv2.types.customer_profiles_integration_identifier
 
         return {
-            "customerProfiles": capo_connectcampaignsv2.types.customer_profiles_integration_identifier.serialize_json(
+            "customerProfiles": capo_connectcampaignsv2.types.customer_profiles_integration_identifier._serialize_json(
                 value["customerProfiles"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: IntegrationIdentifier) -> dict:
         import capo_connectcampaignsv2.types.q_connect_integration_identifier
 
         return {
-            "qConnect": capo_connectcampaignsv2.types.q_connect_integration_identifier.serialize_json(
+            "qConnect": capo_connectcampaignsv2.types.q_connect_integration_identifier._serialize_json(
                 value["qConnect"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: IntegrationIdentifier) -> dict:
         import capo_connectcampaignsv2.types.lambda_integration_identifier
 
         return {
-            "lambda": capo_connectcampaignsv2.types.lambda_integration_identifier.serialize_json(
+            "lambda": capo_connectcampaignsv2.types.lambda_integration_identifier._serialize_json(
                 value["lambda"]
             )
         }

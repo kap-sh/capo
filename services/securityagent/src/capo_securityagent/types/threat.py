@@ -68,7 +68,7 @@ class Threat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Threat:
+def _deserialize_json(data: dict) -> Threat:
     out: Threat = {}  # type: ignore[typeddict-item]
     if data.get("threatId") is not None:
         out["threat_id"] = data["threatId"]
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("severity") is not None:
         import capo_securityagent.types.threat_severity
 
-        out["severity"] = capo_securityagent.types.threat_severity.deserialize_json(
+        out["severity"] = capo_securityagent.types.threat_severity._deserialize_json(
             data["severity"]
         )
     if data.get("status") is not None:
         import capo_securityagent.types.threat_status
 
-        out["status"] = capo_securityagent.types.threat_status.deserialize_json(
+        out["status"] = capo_securityagent.types.threat_status._deserialize_json(
             data["status"]
         )
     if data.get("comments") is not None:
@@ -103,33 +103,33 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("impactedGoal") is not None:
         import capo_securityagent.types.string_list
 
-        out["impacted_goal"] = capo_securityagent.types.string_list.deserialize_json(
+        out["impacted_goal"] = capo_securityagent.types.string_list._deserialize_json(
             data["impactedGoal"]
         )
     if data.get("impactedAssets") is not None:
         import capo_securityagent.types.string_list
 
-        out["impacted_assets"] = capo_securityagent.types.string_list.deserialize_json(
+        out["impacted_assets"] = capo_securityagent.types.string_list._deserialize_json(
             data["impactedAssets"]
         )
     if data.get("anchor") is not None:
         import capo_securityagent.types.threat_anchor_shape
 
-        out["anchor"] = capo_securityagent.types.threat_anchor_shape.deserialize_json(
+        out["anchor"] = capo_securityagent.types.threat_anchor_shape._deserialize_json(
             data["anchor"]
         )
     if data.get("evidence") is not None:
         import capo_securityagent.types.threat_evidence_list
 
         out["evidence"] = (
-            capo_securityagent.types.threat_evidence_list.deserialize_json(
+            capo_securityagent.types.threat_evidence_list._deserialize_json(
                 data["evidence"]
             )
         )
     if data.get("stride") is not None:
         import capo_securityagent.types.stride_category_list
 
-        out["stride"] = capo_securityagent.types.stride_category_list.deserialize_json(
+        out["stride"] = capo_securityagent.types.stride_category_list._deserialize_json(
             data["stride"]
         )
     if data.get("recommendation") is not None:
@@ -137,13 +137,13 @@ def deserialize_json(data: dict) -> Threat:
     if data.get("createdBy") is not None:
         import capo_securityagent.types.threat_actor
 
-        out["created_by"] = capo_securityagent.types.threat_actor.deserialize_json(
+        out["created_by"] = capo_securityagent.types.threat_actor._deserialize_json(
             data["createdBy"]
         )
     if data.get("updatedBy") is not None:
         import capo_securityagent.types.threat_actor
 
-        out["updated_by"] = capo_securityagent.types.threat_actor.deserialize_json(
+        out["updated_by"] = capo_securityagent.types.threat_actor._deserialize_json(
             data["updatedBy"]
         )
     if data.get("createdAt") is not None:

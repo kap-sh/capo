@@ -27,7 +27,7 @@ class GcpConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GcpConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GcpConfiguration) -> dict:
     out: dict = {}
     if "organization_id" in value:
         out["OrganizationId"] = value["organization_id"]
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: GcpConfiguration) -> dict:
         import capo_ssm.types.gcp_configuration_targets
 
         out["Targets"] = (
-            capo_ssm.types.gcp_configuration_targets.serialize_aws_json_1_1(
+            capo_ssm.types.gcp_configuration_targets._serialize_aws_json_1_1(
                 value["targets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GcpConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GcpConfiguration:
     out: GcpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GcpConfiguration:
         import capo_ssm.types.gcp_configuration_targets
 
         out["targets"] = (
-            capo_ssm.types.gcp_configuration_targets.deserialize_aws_json_1_1(
+            capo_ssm.types.gcp_configuration_targets._deserialize_aws_json_1_1(
                 data["Targets"]
             )
         )

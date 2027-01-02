@@ -22,7 +22,7 @@ class UpdateBlueprintRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBlueprintRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBlueprintRequest) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "schema" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UpdateBlueprintRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateBlueprintRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateBlueprintRequest) -> dict:
+def _serialize_cbor(value: UpdateBlueprintRequest) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "schema" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: UpdateBlueprintRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_cbor(
+            capo_textract.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

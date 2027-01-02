@@ -11,7 +11,7 @@ class AnswerMachineDetectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnswerMachineDetectionConfig) -> dict:
+def _serialize_json(value: AnswerMachineDetectionConfig) -> dict:
     out: dict = {}
     out["enableAnswerMachineDetection"] = value["enable_answer_machine_detection"]
     if "await_answer_machine_prompt" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: AnswerMachineDetectionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnswerMachineDetectionConfig:
+def _deserialize_json(data: dict) -> AnswerMachineDetectionConfig:
     out: AnswerMachineDetectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("enableAnswerMachineDetection") is not None:
         out["enable_answer_machine_detection"] = data["enableAnswerMachineDetection"]

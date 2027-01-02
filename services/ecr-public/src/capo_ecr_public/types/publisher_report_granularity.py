@@ -9,9 +9,9 @@ PublisherReportGranularity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublisherReportGranularity) -> str:
+def _serialize_aws_json_1_1(value: PublisherReportGranularity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PublisherReportGranularity:
+def _deserialize_aws_json_1_1(data: str) -> PublisherReportGranularity:
     return cast(PublisherReportGranularity, data)

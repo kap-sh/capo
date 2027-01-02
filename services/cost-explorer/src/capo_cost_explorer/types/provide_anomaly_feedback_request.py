@@ -17,13 +17,13 @@ class ProvideAnomalyFeedbackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvideAnomalyFeedbackRequest) -> dict:
+def _serialize_aws_json_1_1(value: ProvideAnomalyFeedbackRequest) -> dict:
     out: dict = {}
     out["AnomalyId"] = value["anomaly_id"]
     import capo_cost_explorer.types.anomaly_feedback_type
 
     out["Feedback"] = (
-        capo_cost_explorer.types.anomaly_feedback_type.serialize_aws_json_1_1(
+        capo_cost_explorer.types.anomaly_feedback_type._serialize_aws_json_1_1(
             value["feedback"]
         )
     )

@@ -19,7 +19,7 @@ class ListVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVersionsResponse:
+def _deserialize_json(data: dict) -> ListVersionsResponse:
     out: ListVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListVersionsResponse:
         import capo_grafana.types.grafana_version_list
 
         out["grafana_versions"] = (
-            capo_grafana.types.grafana_version_list.deserialize_json(
+            capo_grafana.types.grafana_version_list._deserialize_json(
                 data["grafanaVersions"]
             )
         )

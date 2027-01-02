@@ -18,7 +18,7 @@ class UpdateStackInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateStackInstancesOutput:
+def _deserialize_query(el: Element) -> UpdateStackInstancesOutput:
     out: UpdateStackInstancesOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:

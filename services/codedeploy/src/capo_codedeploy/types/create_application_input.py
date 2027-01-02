@@ -22,38 +22,38 @@ class CreateApplicationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "compute_platform" in value:
         import capo_codedeploy.types.compute_platform
 
         out["computePlatform"] = (
-            capo_codedeploy.types.compute_platform.serialize_aws_json_1_1(
+            capo_codedeploy.types.compute_platform._serialize_aws_json_1_1(
                 value["compute_platform"]
             )
         )
     if "tags" in value:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codedeploy.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateApplicationInput) -> dict:
+def _serialize_cbor(value: CreateApplicationInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "compute_platform" in value:
         import capo_codedeploy.types.compute_platform
 
-        out["computePlatform"] = capo_codedeploy.types.compute_platform.serialize_cbor(
+        out["computePlatform"] = capo_codedeploy.types.compute_platform._serialize_cbor(
             value["compute_platform"]
         )
     if "tags" in value:
         import capo_codedeploy.types.tag_list
 
-        out["tags"] = capo_codedeploy.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codedeploy.types.tag_list._serialize_cbor(value["tags"])
     return out

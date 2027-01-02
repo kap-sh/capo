@@ -20,12 +20,12 @@ class UpdateMedicalVocabularyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMedicalVocabularyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMedicalVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     out["VocabularyFileUri"] = value["vocabulary_file_uri"]
@@ -33,12 +33,12 @@ def serialize_aws_json_1_1(value: UpdateMedicalVocabularyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateMedicalVocabularyRequest) -> dict:
+def _serialize_cbor(value: UpdateMedicalVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
         value["language_code"]
     )
     out["VocabularyFileUri"] = value["vocabulary_file_uri"]

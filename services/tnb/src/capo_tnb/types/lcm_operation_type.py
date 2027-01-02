@@ -10,5 +10,5 @@ LcmOperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LcmOperationType:
+def _deserialize_json(data: str) -> LcmOperationType:
     return cast(LcmOperationType, data)

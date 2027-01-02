@@ -10,9 +10,9 @@ Mpeg2SceneChangeDetect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2SceneChangeDetect) -> str:
+def _serialize_json(value: Mpeg2SceneChangeDetect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2SceneChangeDetect:
+def _deserialize_json(data: str) -> Mpeg2SceneChangeDetect:
     return cast(Mpeg2SceneChangeDetect, data)

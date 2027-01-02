@@ -17,14 +17,14 @@ class CompareFacesMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompareFacesMatch:
+def _deserialize_aws_json_1_1(data: dict) -> CompareFacesMatch:
     out: CompareFacesMatch = {}  # type: ignore[typeddict-item]
     if data.get("Similarity") is not None:
         out["similarity"] = float(data["Similarity"])
     if data.get("Face") is not None:
         import capo_rekognition.types.compared_face
 
-        out["face"] = capo_rekognition.types.compared_face.deserialize_aws_json_1_1(
+        out["face"] = capo_rekognition.types.compared_face._deserialize_aws_json_1_1(
             data["Face"]
         )
     return out

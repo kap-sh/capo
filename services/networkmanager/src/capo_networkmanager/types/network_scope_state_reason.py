@@ -21,13 +21,13 @@ class NetworkScopeStateReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkScopeStateReason:
+def _deserialize_json(data: dict) -> NetworkScopeStateReason:
     out: NetworkScopeStateReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_networkmanager.types.network_scope_state_reason_code
 
         out["code"] = (
-            capo_networkmanager.types.network_scope_state_reason_code.deserialize_json(
+            capo_networkmanager.types.network_scope_state_reason_code._deserialize_json(
                 data["Code"]
             )
         )

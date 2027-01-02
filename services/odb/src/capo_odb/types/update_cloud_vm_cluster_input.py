@@ -40,7 +40,7 @@ class UpdateCloudVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCloudVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCloudVmClusterInput) -> dict:
     out: dict = {}
     out["cloudVmClusterId"] = value["cloud_vm_cluster_id"]
     if "cpu_core_count" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: UpdateCloudVmClusterInput) -> dict:
         import capo_odb.types.data_collection_options
 
         out["dataCollectionOptions"] = (
-            capo_odb.types.data_collection_options.serialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._serialize_aws_json_1_0(
                 value["data_collection_options"]
             )
         )
@@ -70,13 +70,13 @@ def serialize_aws_json_1_0(value: UpdateCloudVmClusterInput) -> dict:
     if "ssh_public_keys" in value:
         import capo_odb.types.string_list
 
-        out["sshPublicKeys"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["sshPublicKeys"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["ssh_public_keys"]
         )
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "memory_size_in_g_bs" in value:

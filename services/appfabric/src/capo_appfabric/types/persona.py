@@ -9,5 +9,5 @@ Persona: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Persona:
+def _deserialize_json(data: str) -> Persona:
     return cast(Persona, data)

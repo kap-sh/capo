@@ -21,7 +21,7 @@ TelemetrySourceConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetrySourceConfigurationInput) -> dict:
+def _serialize_json(value: TelemetrySourceConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TelemetrySourceConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: TelemetrySourceConfigurationInput) -> dict:
         import capo_observabilityadmin.types.azure_telemetry_source_configuration_input
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_telemetry_source_configuration_input.serialize_json(
+            "Azure": capo_observabilityadmin.types.azure_telemetry_source_configuration_input._serialize_json(
                 value["Azure"]
             )
         }

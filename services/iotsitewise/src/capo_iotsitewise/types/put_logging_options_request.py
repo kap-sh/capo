@@ -17,11 +17,11 @@ class PutLoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLoggingOptionsRequest) -> dict:
+def _serialize_json(value: PutLoggingOptionsRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.logging_options
 
-    out["loggingOptions"] = capo_iotsitewise.types.logging_options.serialize_json(
+    out["loggingOptions"] = capo_iotsitewise.types.logging_options._serialize_json(
         value["logging_options"]
     )
     if "workspace_name" in value:

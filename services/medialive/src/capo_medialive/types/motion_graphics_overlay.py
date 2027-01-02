@@ -19,7 +19,7 @@ class MotionGraphicsOverlay(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsOverlay) -> dict:
+def _serialize_json(value: MotionGraphicsOverlay) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: MotionGraphicsOverlay) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["videoDescriptionNames"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["video_description_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MotionGraphicsOverlay:
+def _deserialize_json(data: dict) -> MotionGraphicsOverlay:
     out: MotionGraphicsOverlay = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MotionGraphicsOverlay:
         import capo_medialive.types.__list_of__string
 
         out["video_description_names"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["videoDescriptionNames"]
             )
         )

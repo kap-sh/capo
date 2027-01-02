@@ -29,7 +29,7 @@ class ResultConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultConfiguration) -> dict:
+def _serialize_json(value: ResultConfiguration) -> dict:
     out: dict = {}
     if "output_location" in value:
         out["OutputLocation"] = value["output_location"]
@@ -37,7 +37,7 @@ def serialize_json(value: ResultConfiguration) -> dict:
         import capo_athena.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.encryption_configuration.serialize_json(
+            capo_athena.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_json(value: ResultConfiguration) -> dict:
     if "acl_configuration" in value:
         import capo_athena.types.acl_configuration
 
-        out["AclConfiguration"] = capo_athena.types.acl_configuration.serialize_json(
+        out["AclConfiguration"] = capo_athena.types.acl_configuration._serialize_json(
             value["acl_configuration"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResultConfiguration:
+def _deserialize_json(data: dict) -> ResultConfiguration:
     out: ResultConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OutputLocation") is not None:
         out["output_location"] = data["OutputLocation"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ResultConfiguration:
         import capo_athena.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.encryption_configuration.deserialize_json(
+            capo_athena.types.encryption_configuration._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )
@@ -69,7 +69,9 @@ def deserialize_json(data: dict) -> ResultConfiguration:
     if data.get("AclConfiguration") is not None:
         import capo_athena.types.acl_configuration
 
-        out["acl_configuration"] = capo_athena.types.acl_configuration.deserialize_json(
-            data["AclConfiguration"]
+        out["acl_configuration"] = (
+            capo_athena.types.acl_configuration._deserialize_json(
+                data["AclConfiguration"]
+            )
         )
     return out

@@ -17,28 +17,28 @@ class DeleteFleetLocationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFleetLocationsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFleetLocationsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "locations" in value:
         import capo_gamelift.types.location_list
 
-        out["Locations"] = capo_gamelift.types.location_list.serialize_aws_json_1_1(
+        out["Locations"] = capo_gamelift.types.location_list._serialize_aws_json_1_1(
             value["locations"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteFleetLocationsInput) -> dict:
+def _serialize_cbor(value: DeleteFleetLocationsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "locations" in value:
         import capo_gamelift.types.location_list
 
-        out["Locations"] = capo_gamelift.types.location_list.serialize_cbor(
+        out["Locations"] = capo_gamelift.types.location_list._serialize_cbor(
             value["locations"]
         )
     return out

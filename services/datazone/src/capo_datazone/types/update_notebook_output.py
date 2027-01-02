@@ -75,7 +75,7 @@ class UpdateNotebookOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNotebookOutput:
+def _deserialize_json(data: dict) -> UpdateNotebookOutput:
     out: UpdateNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("cellOrder") is not None:
         import capo_datazone.types.cell_order
 
-        out["cell_order"] = capo_datazone.types.cell_order.deserialize_json(
+        out["cell_order"] = capo_datazone.types.cell_order._deserialize_json(
             data["cellOrder"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_status
 
-        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_status._deserialize_json(
             data["status"]
         )
     else:
@@ -116,13 +116,13 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("type") is not None:
         import capo_datazone.types.notebook_type
 
-        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
+        out["type"] = capo_datazone.types.notebook_type._deserialize_json(data["type"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -140,14 +140,14 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("lockedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["locked_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["locked_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["lockedAt"]
         )
     if data.get("lockExpiresAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
         out["lock_expires_at"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["lockExpiresAt"]
             )
         )
@@ -156,39 +156,39 @@ def deserialize_json(data: dict) -> UpdateNotebookOutput:
     if data.get("metadata") is not None:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.deserialize_json(
+        out["metadata"] = capo_datazone.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("parameters") is not None:
         import capo_datazone.types.parameters
 
-        out["parameters"] = capo_datazone.types.parameters.deserialize_json(
+        out["parameters"] = capo_datazone.types.parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("environmentConfiguration") is not None:
         import capo_datazone.types.environment_config
 
         out["environment_configuration"] = (
-            capo_datazone.types.environment_config.deserialize_json(
+            capo_datazone.types.environment_config._deserialize_json(
                 data["environmentConfiguration"]
             )
         )
     if data.get("error") is not None:
         import capo_datazone.types.notebook_error
 
-        out["error"] = capo_datazone.types.notebook_error.deserialize_json(
+        out["error"] = capo_datazone.types.notebook_error._deserialize_json(
             data["error"]
         )
     if data.get("gitMetadata") is not None:
         import capo_datazone.types.git_metadata
 
-        out["git_metadata"] = capo_datazone.types.git_metadata.deserialize_json(
+        out["git_metadata"] = capo_datazone.types.git_metadata._deserialize_json(
             data["gitMetadata"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateNotebookOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateNotebookOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -197,7 +197,7 @@ def redact_sensitive(value: UpdateNotebookOutput) -> dict[str, Any]:
     if "metadata" in value:
         import capo_datazone.types.metadata
 
-        out["metadata"] = capo_datazone.types.metadata.redact_sensitive(
+        out["metadata"] = capo_datazone.types.metadata._redact_sensitive(
             value["metadata"]
         )
     if "parameters" in value:
@@ -205,7 +205,7 @@ def redact_sensitive(value: UpdateNotebookOutput) -> dict[str, Any]:
     if "git_metadata" in value:
         import capo_datazone.types.git_metadata
 
-        out["git_metadata"] = capo_datazone.types.git_metadata.redact_sensitive(
+        out["git_metadata"] = capo_datazone.types.git_metadata._redact_sensitive(
             value["git_metadata"]
         )
     return out

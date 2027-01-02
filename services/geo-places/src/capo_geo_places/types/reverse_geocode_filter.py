@@ -16,13 +16,13 @@ class ReverseGeocodeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseGeocodeFilter) -> dict:
+def _serialize_json(value: ReverseGeocodeFilter) -> dict:
     out: dict = {}
     if "include_place_types" in value:
         import capo_geo_places.types.reverse_geocode_filter_place_type_list
 
         out["IncludePlaceTypes"] = (
-            capo_geo_places.types.reverse_geocode_filter_place_type_list.serialize_json(
+            capo_geo_places.types.reverse_geocode_filter_place_type_list._serialize_json(
                 value["include_place_types"]
             )
         )

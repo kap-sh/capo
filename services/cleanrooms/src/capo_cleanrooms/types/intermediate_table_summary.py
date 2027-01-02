@@ -51,7 +51,7 @@ class IntermediateTableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableSummary:
+def _deserialize_json(data: dict) -> IntermediateTableSummary:
     out: IntermediateTableSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> IntermediateTableSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> IntermediateTableSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> IntermediateTableSummary:
         import capo_cleanrooms.types.intermediate_table_status
 
         out["status"] = (
-            capo_cleanrooms.types.intermediate_table_status.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_status._deserialize_json(
                 data["status"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> IntermediateTableSummary:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )

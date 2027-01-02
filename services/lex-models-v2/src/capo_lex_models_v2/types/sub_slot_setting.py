@@ -21,7 +21,7 @@ class SubSlotSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubSlotSetting) -> dict:
+def _serialize_json(value: SubSlotSetting) -> dict:
     out: dict = {}
     if "expression" in value:
         out["expression"] = value["expression"]
@@ -29,14 +29,14 @@ def serialize_json(value: SubSlotSetting) -> dict:
         import capo_lex_models_v2.types.sub_slot_specification_map
 
         out["slotSpecifications"] = (
-            capo_lex_models_v2.types.sub_slot_specification_map.serialize_json(
+            capo_lex_models_v2.types.sub_slot_specification_map._serialize_json(
                 value["slot_specifications"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SubSlotSetting:
+def _deserialize_json(data: dict) -> SubSlotSetting:
     out: SubSlotSetting = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SubSlotSetting:
         import capo_lex_models_v2.types.sub_slot_specification_map
 
         out["slot_specifications"] = (
-            capo_lex_models_v2.types.sub_slot_specification_map.deserialize_json(
+            capo_lex_models_v2.types.sub_slot_specification_map._deserialize_json(
                 data["slotSpecifications"]
             )
         )

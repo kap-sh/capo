@@ -19,37 +19,37 @@ class SharedColumnSemanticMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedColumnSemanticMetadata) -> dict:
+def _serialize_json(value: SharedColumnSemanticMetadata) -> dict:
     out: dict = {}
     if "column_names" in value:
         import capo_quicksight.types.column_name_list
 
-        out["ColumnNames"] = capo_quicksight.types.column_name_list.serialize_json(
+        out["ColumnNames"] = capo_quicksight.types.column_name_list._serialize_json(
             value["column_names"]
         )
     import capo_quicksight.types.column_semantic_property_list
 
     out["ColumnProperties"] = (
-        capo_quicksight.types.column_semantic_property_list.serialize_json(
+        capo_quicksight.types.column_semantic_property_list._serialize_json(
             value["column_properties"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SharedColumnSemanticMetadata:
+def _deserialize_json(data: dict) -> SharedColumnSemanticMetadata:
     out: SharedColumnSemanticMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ColumnNames") is not None:
         import capo_quicksight.types.column_name_list
 
-        out["column_names"] = capo_quicksight.types.column_name_list.deserialize_json(
+        out["column_names"] = capo_quicksight.types.column_name_list._deserialize_json(
             data["ColumnNames"]
         )
     if data.get("ColumnProperties") is not None:
         import capo_quicksight.types.column_semantic_property_list
 
         out["column_properties"] = (
-            capo_quicksight.types.column_semantic_property_list.deserialize_json(
+            capo_quicksight.types.column_semantic_property_list._deserialize_json(
                 data["ColumnProperties"]
             )
         )
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> SharedColumnSemanticMetadata:
     return out
 
 
-def redact_sensitive(value: SharedColumnSemanticMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: SharedColumnSemanticMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "column_properties" in value:
         import capo_quicksight.types.column_semantic_property_list
 
         out["column_properties"] = (
-            capo_quicksight.types.column_semantic_property_list.redact_sensitive(
+            capo_quicksight.types.column_semantic_property_list._redact_sensitive(
                 value["column_properties"]
             )
         )

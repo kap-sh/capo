@@ -193,7 +193,7 @@ class MigrationHubStrategyClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -262,7 +262,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationComponentDetails")
         )
         input_: capo_migrationhubstrategy.types.get_application_component_details_request.GetApplicationComponentDetailsRequest = {
@@ -309,7 +309,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationComponentStrategies")
         )
         input_: capo_migrationhubstrategy.types.get_application_component_strategies_request.GetApplicationComponentStrategiesRequest = {
@@ -359,7 +359,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssessment")
         )
         input_: capo_migrationhubstrategy.types.get_assessment_request.GetAssessmentRequest = {
@@ -408,7 +408,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportFileTask")
         )
         input_: capo_migrationhubstrategy.types.get_import_file_task_request.GetImportFileTaskRequest = {
@@ -450,7 +450,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLatestAssessmentId")
         )
         input_: capo_migrationhubstrategy.types.get_latest_assessment_id_request.GetLatestAssessmentIdRequest = {}
@@ -490,7 +490,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortfolioPreferences")
         )
         input_: capo_migrationhubstrategy.types.get_portfolio_preferences_request.GetPortfolioPreferencesRequest = {}
@@ -529,7 +529,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortfolioSummary")
         )
         input_: capo_migrationhubstrategy.types.get_portfolio_summary_request.GetPortfolioSummaryRequest = {}
@@ -576,7 +576,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendationReportDetails")
         )
         input_: capo_migrationhubstrategy.types.get_recommendation_report_details_request.GetRecommendationReportDetailsRequest = {
@@ -633,7 +633,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServerDetails")
         )
         input_: capo_migrationhubstrategy.types.get_server_details_request.GetServerDetailsRequest = {
@@ -714,7 +714,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServerStrategies")
         )
         input_: capo_migrationhubstrategy.types.get_server_strategies_request.GetServerStrategiesRequest = {
@@ -775,7 +775,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyzableServers")
         )
         input_: capo_migrationhubstrategy.types.list_analyzable_servers_request.ListAnalyzableServersRequest = {}
@@ -873,7 +873,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationComponents")
         )
         input_: capo_migrationhubstrategy.types.list_application_components_request.ListApplicationComponentsRequest = {}
@@ -975,7 +975,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollectors")
         )
         input_: capo_migrationhubstrategy.types.list_collectors_request.ListCollectorsRequest = {}
@@ -1053,7 +1053,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportFileTask")
         )
         input_: capo_migrationhubstrategy.types.list_import_file_task_request.ListImportFileTaskRequest = {}
@@ -1143,7 +1143,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServers")
         )
         input_: capo_migrationhubstrategy.types.list_servers_request.ListServersRequest = {}
@@ -1254,7 +1254,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPortfolioPreferences")
         )
         input_: capo_migrationhubstrategy.types.put_portfolio_preferences_request.PutPortfolioPreferencesRequest = {}
@@ -1322,7 +1322,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssessment")
         )
         input_: capo_migrationhubstrategy.types.start_assessment_request.StartAssessmentRequest = {}
@@ -1391,7 +1391,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImportFileTask")
         )
         input_: capo_migrationhubstrategy.types.start_import_file_task_request.StartImportFileTaskRequest = {
@@ -1454,7 +1454,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRecommendationReportGeneration")
         )
         input_: capo_migrationhubstrategy.types.start_recommendation_report_generation_request.StartRecommendationReportGenerationRequest = {}
@@ -1504,7 +1504,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAssessment")
         )
         input_: capo_migrationhubstrategy.types.stop_assessment_request.StopAssessmentRequest = {
@@ -1579,11 +1579,11 @@ class MigrationHubStrategyClient:
         ) -> dict[str, Any]:
             import capo_migrationhubstrategy.types.update_application_component_config_request
 
-            return capo_migrationhubstrategy.types.update_application_component_config_request.redact_sensitive(
+            return capo_migrationhubstrategy.types.update_application_component_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateApplicationComponentConfig", redact_input=_redact_input
@@ -1650,7 +1650,7 @@ class MigrationHubStrategyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServerConfig")
         )
         input_: capo_migrationhubstrategy.types.update_server_config_request.UpdateServerConfigRequest = {

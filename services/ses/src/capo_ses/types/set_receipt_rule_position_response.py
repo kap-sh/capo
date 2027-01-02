@@ -10,6 +10,6 @@ class SetReceiptRulePositionResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetReceiptRulePositionResponse:
+def _deserialize_query(el: Element) -> SetReceiptRulePositionResponse:
     out: SetReceiptRulePositionResponse = {}  # type: ignore[typeddict-item]
     return out

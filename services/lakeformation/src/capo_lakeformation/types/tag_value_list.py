@@ -9,9 +9,9 @@ TagValueList: TypeAlias = list["capo_lakeformation.types.lf_tag_value.LFTagValue
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagValueList) -> list:
+def _serialize_json(value: TagValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TagValueList:
+def _deserialize_json(data: list) -> TagValueList:
     return [item for item in data if item is not None]

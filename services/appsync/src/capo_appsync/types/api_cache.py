@@ -35,7 +35,7 @@ class ApiCache(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiCache:
+def _deserialize_json(data: dict) -> ApiCache:
     out: ApiCache = {}  # type: ignore[typeddict-item]
     if data.get("ttl") is not None:
         out["ttl"] = data["ttl"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ApiCache:
         import capo_appsync.types.api_caching_behavior
 
         out["api_caching_behavior"] = (
-            capo_appsync.types.api_caching_behavior.deserialize_json(
+            capo_appsync.types.api_caching_behavior._deserialize_json(
                 data["apiCachingBehavior"]
             )
         )
@@ -60,18 +60,18 @@ def deserialize_json(data: dict) -> ApiCache:
     if data.get("type") is not None:
         import capo_appsync.types.api_cache_type
 
-        out["type"] = capo_appsync.types.api_cache_type.deserialize_json(data["type"])
+        out["type"] = capo_appsync.types.api_cache_type._deserialize_json(data["type"])
     if data.get("status") is not None:
         import capo_appsync.types.api_cache_status
 
-        out["status"] = capo_appsync.types.api_cache_status.deserialize_json(
+        out["status"] = capo_appsync.types.api_cache_status._deserialize_json(
             data["status"]
         )
     if data.get("healthMetricsConfig") is not None:
         import capo_appsync.types.cache_health_metrics_config
 
         out["health_metrics_config"] = (
-            capo_appsync.types.cache_health_metrics_config.deserialize_json(
+            capo_appsync.types.cache_health_metrics_config._deserialize_json(
                 data["healthMetricsConfig"]
             )
         )

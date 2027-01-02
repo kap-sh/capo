@@ -9,9 +9,9 @@ InstanceIdList: TypeAlias = list["capo_outposts.types.instance_id.InstanceId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceIdList) -> list:
+def _serialize_json(value: InstanceIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> InstanceIdList:
+def _deserialize_json(data: list) -> InstanceIdList:
     return [item for item in data if item is not None]

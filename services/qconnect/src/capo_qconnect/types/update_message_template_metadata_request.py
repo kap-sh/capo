@@ -27,7 +27,7 @@ class UpdateMessageTemplateMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMessageTemplateMetadataRequest) -> dict:
+def _serialize_json(value: UpdateMessageTemplateMetadataRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -37,20 +37,20 @@ def serialize_json(value: UpdateMessageTemplateMetadataRequest) -> dict:
         import capo_qconnect.types.grouping_configuration
 
         out["groupingConfiguration"] = (
-            capo_qconnect.types.grouping_configuration.serialize_json(
+            capo_qconnect.types.grouping_configuration._serialize_json(
                 value["grouping_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMessageTemplateMetadataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMessageTemplateMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "grouping_configuration" in value:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.redact_sensitive(
+            capo_qconnect.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )

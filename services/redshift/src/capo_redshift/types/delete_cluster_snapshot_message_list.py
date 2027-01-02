@@ -11,7 +11,7 @@ DeleteClusterSnapshotMessageList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteClusterSnapshotMessageList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.delete_cluster_snapshot_message
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.delete_cluster_snapshot_message.serialize_query(
+        capo_redshift.types.delete_cluster_snapshot_message._serialize_query(
             item, pairs, f"{prefix}.DeleteClusterSnapshotMessage.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: DeleteClusterSnapshotMessageList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.delete_cluster_snapshot_message
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.delete_cluster_snapshot_message.serialize_query(
+        capo_redshift.types.delete_cluster_snapshot_message._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

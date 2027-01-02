@@ -11,7 +11,7 @@ PublisherSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PublisherSummaryList:
+def _deserialize_json(data: list) -> PublisherSummaryList:
     import capo_agent_registry_control.types.publisher_summary
 
     out: PublisherSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PublisherSummaryList:
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.publisher_summary.deserialize_json(item)
+            capo_agent_registry_control.types.publisher_summary._deserialize_json(item)
         )
     return out

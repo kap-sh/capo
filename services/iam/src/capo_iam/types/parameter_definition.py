@@ -37,7 +37,7 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ParameterDefinition:
+def _deserialize_query(el: Element) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> ParameterDefinition:
     if child_type is not None:
         import capo_iam.types.parameter_type_type
 
-        out["type"] = capo_iam.types.parameter_type_type.deserialize_query(child_type)
+        out["type"] = capo_iam.types.parameter_type_type._deserialize_query(child_type)
     else:
         import typing
 

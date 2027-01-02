@@ -13,9 +13,9 @@ AIRecommendationMetric: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationMetric) -> str:
+def _serialize_aws_json_1_1(value: AIRecommendationMetric) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AIRecommendationMetric:
+def _deserialize_aws_json_1_1(data: str) -> AIRecommendationMetric:
     return cast(AIRecommendationMetric, data)

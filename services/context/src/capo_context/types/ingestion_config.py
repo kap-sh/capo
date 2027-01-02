@@ -14,13 +14,13 @@ class IngestionConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngestionConfig) -> dict:
+def _serialize_cbor(value: IngestionConfig) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> IngestionConfig:
+def _deserialize_cbor(data: dict) -> IngestionConfig:
     out: IngestionConfig = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

@@ -25,7 +25,9 @@ class Template(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Template, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(
+    value: Template, pairs: list[tuple[str, str]], prefix: str
+) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TemplateName", str(value["template_name"])))
     if "subject_part" in value:
@@ -36,7 +38,7 @@ def serialize_query(value: Template, pairs: list[tuple[str, str]], prefix: str) 
         pairs.append((f"{key_prefix}HtmlPart", str(value["html_part"])))
 
 
-def deserialize_query(el: Element) -> Template:
+def _deserialize_query(el: Element) -> Template:
     out: Template = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")
     if child_template_name is not None:

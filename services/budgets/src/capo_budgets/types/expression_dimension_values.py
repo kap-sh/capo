@@ -20,29 +20,29 @@ class ExpressionDimensionValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressionDimensionValues) -> dict:
+def _serialize_aws_json_1_1(value: ExpressionDimensionValues) -> dict:
     out: dict = {}
     import capo_budgets.types.dimension
 
-    out["Key"] = capo_budgets.types.dimension.serialize_aws_json_1_1(value["key"])
+    out["Key"] = capo_budgets.types.dimension._serialize_aws_json_1_1(value["key"])
     import capo_budgets.types.values
 
-    out["Values"] = capo_budgets.types.values.serialize_aws_json_1_1(value["values"])
+    out["Values"] = capo_budgets.types.values._serialize_aws_json_1_1(value["values"])
     if "match_options" in value:
         import capo_budgets.types.match_options
 
-        out["MatchOptions"] = capo_budgets.types.match_options.serialize_aws_json_1_1(
+        out["MatchOptions"] = capo_budgets.types.match_options._serialize_aws_json_1_1(
             value["match_options"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressionDimensionValues:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressionDimensionValues:
     out: ExpressionDimensionValues = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         import capo_budgets.types.dimension
 
-        out["key"] = capo_budgets.types.dimension.deserialize_aws_json_1_1(data["Key"])
+        out["key"] = capo_budgets.types.dimension._deserialize_aws_json_1_1(data["Key"])
     else:
         import typing
 
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressionDimensionValues:
     if data.get("Values") is not None:
         import capo_budgets.types.values
 
-        out["values"] = capo_budgets.types.values.deserialize_aws_json_1_1(
+        out["values"] = capo_budgets.types.values._deserialize_aws_json_1_1(
             data["Values"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressionDimensionValues:
         import capo_budgets.types.match_options
 
         out["match_options"] = (
-            capo_budgets.types.match_options.deserialize_aws_json_1_1(
+            capo_budgets.types.match_options._deserialize_aws_json_1_1(
                 data["MatchOptions"]
             )
         )

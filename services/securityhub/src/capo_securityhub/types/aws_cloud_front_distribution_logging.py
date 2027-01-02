@@ -21,7 +21,7 @@ class AwsCloudFrontDistributionLogging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionLogging) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionLogging) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["Bucket"] = value["bucket"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsCloudFrontDistributionLogging) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionLogging:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionLogging:
     out: AwsCloudFrontDistributionLogging = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

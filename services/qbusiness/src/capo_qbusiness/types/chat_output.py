@@ -15,7 +15,7 @@ class ChatOutput(TypedDict, closed=True):
     """<p>The streaming output for the <code>Chat</code> API.</p>"""
 
 
-def redact_sensitive(value: ChatOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ChatOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output_stream" in value:
         out["output_stream"] = "*** Streaming Data Redacted ***"

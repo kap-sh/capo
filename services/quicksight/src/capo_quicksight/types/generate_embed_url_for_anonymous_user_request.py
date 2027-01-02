@@ -34,7 +34,7 @@ class GenerateEmbedUrlForAnonymousUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict:
+def _serialize_json(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict:
     out: dict = {}
     if "session_lifetime_in_minutes" in value:
         out["SessionLifetimeInMinutes"] = value["session_lifetime_in_minutes"]
@@ -42,36 +42,36 @@ def serialize_json(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict:
     if "session_tags" in value:
         import capo_quicksight.types.session_tag_list
 
-        out["SessionTags"] = capo_quicksight.types.session_tag_list.serialize_json(
+        out["SessionTags"] = capo_quicksight.types.session_tag_list._serialize_json(
             value["session_tags"]
         )
     import capo_quicksight.types.arn_list
 
-    out["AuthorizedResourceArns"] = capo_quicksight.types.arn_list.serialize_json(
+    out["AuthorizedResourceArns"] = capo_quicksight.types.arn_list._serialize_json(
         value["authorized_resource_arns"]
     )
     import capo_quicksight.types.anonymous_user_embedding_experience_configuration
 
     out["ExperienceConfiguration"] = (
-        capo_quicksight.types.anonymous_user_embedding_experience_configuration.serialize_json(
+        capo_quicksight.types.anonymous_user_embedding_experience_configuration._serialize_json(
             value["experience_configuration"]
         )
     )
     if "allowed_domains" in value:
         import capo_quicksight.types.string_list
 
-        out["AllowedDomains"] = capo_quicksight.types.string_list.serialize_json(
+        out["AllowedDomains"] = capo_quicksight.types.string_list._serialize_json(
             value["allowed_domains"]
         )
     return out
 
 
-def redact_sensitive(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateEmbedUrlForAnonymousUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_tags" in value:
         import capo_quicksight.types.session_tag_list
 
-        out["session_tags"] = capo_quicksight.types.session_tag_list.redact_sensitive(
+        out["session_tags"] = capo_quicksight.types.session_tag_list._redact_sensitive(
             value["session_tags"]
         )
     return out

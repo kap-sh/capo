@@ -32,7 +32,7 @@ class Extension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Extension:
+def _deserialize_json(data: dict) -> Extension:
     out: Extension = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> Extension:
     if data.get("Actions") is not None:
         import capo_appconfig.types.actions_map
 
-        out["actions"] = capo_appconfig.types.actions_map.deserialize_json(
+        out["actions"] = capo_appconfig.types.actions_map._deserialize_json(
             data["Actions"]
         )
     if data.get("Parameters") is not None:
         import capo_appconfig.types.parameter_map
 
-        out["parameters"] = capo_appconfig.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_appconfig.types.parameter_map._deserialize_json(
             data["Parameters"]
         )
     return out

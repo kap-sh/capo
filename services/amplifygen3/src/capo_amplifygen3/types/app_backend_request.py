@@ -16,7 +16,7 @@ class AppBackendRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppBackendRequest) -> dict:
+def _serialize_json(value: AppBackendRequest) -> dict:
     out: dict = {}
     if "migrations_directory" in value:
         out["MigrationsDirectory"] = value["migrations_directory"]

@@ -16,24 +16,24 @@ class S3InputFormatConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3InputFormatConfig) -> dict:
+def _serialize_json(value: S3InputFormatConfig) -> dict:
     out: dict = {}
     if "s3_input_file_type" in value:
         import capo_appflow.types.s3_input_file_type
 
-        out["s3InputFileType"] = capo_appflow.types.s3_input_file_type.serialize_json(
+        out["s3InputFileType"] = capo_appflow.types.s3_input_file_type._serialize_json(
             value["s3_input_file_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3InputFormatConfig:
+def _deserialize_json(data: dict) -> S3InputFormatConfig:
     out: S3InputFormatConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3InputFileType") is not None:
         import capo_appflow.types.s3_input_file_type
 
         out["s3_input_file_type"] = (
-            capo_appflow.types.s3_input_file_type.deserialize_json(
+            capo_appflow.types.s3_input_file_type._deserialize_json(
                 data["s3InputFileType"]
             )
         )

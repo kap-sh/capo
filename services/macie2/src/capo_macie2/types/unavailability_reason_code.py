@@ -19,5 +19,5 @@ UnavailabilityReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UnavailabilityReasonCode:
+def _deserialize_json(data: str) -> UnavailabilityReasonCode:
     return cast(UnavailabilityReasonCode, data)

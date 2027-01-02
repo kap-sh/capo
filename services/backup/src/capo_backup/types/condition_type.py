@@ -6,9 +6,9 @@ ConditionType: TypeAlias = Literal["STRINGEQUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionType) -> str:
+def _serialize_json(value: ConditionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConditionType:
+def _deserialize_json(data: str) -> ConditionType:
     return cast(ConditionType, data)

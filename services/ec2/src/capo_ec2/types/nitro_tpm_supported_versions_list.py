@@ -13,14 +13,14 @@ NitroTpmSupportedVersionsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NitroTpmSupportedVersionsList:
+def _deserialize_ec2_query(el: Element) -> NitroTpmSupportedVersionsList:
     out: NitroTpmSupportedVersionsList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> NitroTpmSupportedVersionsList:
     out: NitroTpmSupportedVersionsList = []

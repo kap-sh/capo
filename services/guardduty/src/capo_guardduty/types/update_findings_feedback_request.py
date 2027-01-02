@@ -23,18 +23,18 @@ class UpdateFindingsFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingsFeedbackRequest) -> dict:
+def _serialize_json(value: UpdateFindingsFeedbackRequest) -> dict:
     out: dict = {}
     if "finding_ids" in value:
         import capo_guardduty.types.finding_ids
 
-        out["findingIds"] = capo_guardduty.types.finding_ids.serialize_json(
+        out["findingIds"] = capo_guardduty.types.finding_ids._serialize_json(
             value["finding_ids"]
         )
     if "feedback" in value:
         import capo_guardduty.types.feedback
 
-        out["feedback"] = capo_guardduty.types.feedback.serialize_json(
+        out["feedback"] = capo_guardduty.types.feedback._serialize_json(
             value["feedback"]
         )
     if "comments" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateFindingsFeedbackRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateFindingsFeedbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFindingsFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:
         out["comments"] = "*** Sensitive Data Redacted ***"

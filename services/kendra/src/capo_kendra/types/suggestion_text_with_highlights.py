@@ -19,7 +19,7 @@ class SuggestionTextWithHighlights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SuggestionTextWithHighlights:
+def _deserialize_aws_json_1_1(data: dict) -> SuggestionTextWithHighlights:
     out: SuggestionTextWithHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> SuggestionTextWithHighlights:
         import capo_kendra.types.suggestion_highlight_list
 
         out["highlights"] = (
-            capo_kendra.types.suggestion_highlight_list.deserialize_aws_json_1_1(
+            capo_kendra.types.suggestion_highlight_list._deserialize_aws_json_1_1(
                 data["Highlights"]
             )
         )

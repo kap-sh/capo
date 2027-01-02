@@ -14,12 +14,14 @@ class CreateFileCacheResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFileCacheResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFileCacheResponse:
     out: CreateFileCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileCache") is not None:
         import capo_fsx.types.file_cache_creating
 
-        out["file_cache"] = capo_fsx.types.file_cache_creating.deserialize_aws_json_1_1(
-            data["FileCache"]
+        out["file_cache"] = (
+            capo_fsx.types.file_cache_creating._deserialize_aws_json_1_1(
+                data["FileCache"]
+            )
         )
     return out

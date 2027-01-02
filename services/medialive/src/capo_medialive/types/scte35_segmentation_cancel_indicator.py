@@ -10,9 +10,9 @@ Scte35SegmentationCancelIndicator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35SegmentationCancelIndicator) -> str:
+def _serialize_json(value: Scte35SegmentationCancelIndicator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35SegmentationCancelIndicator:
+def _deserialize_json(data: str) -> Scte35SegmentationCancelIndicator:
     return cast(Scte35SegmentationCancelIndicator, data)

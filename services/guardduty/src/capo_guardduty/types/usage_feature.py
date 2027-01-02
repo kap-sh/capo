@@ -25,9 +25,9 @@ UsageFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageFeature) -> str:
+def _serialize_json(value: UsageFeature) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UsageFeature:
+def _deserialize_json(data: str) -> UsageFeature:
     return cast(UsageFeature, data)

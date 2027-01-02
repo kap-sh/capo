@@ -19,7 +19,7 @@ class RollbackAutomationEventResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RollbackAutomationEventResponse:
+def _deserialize_aws_json_1_0(data: dict) -> RollbackAutomationEventResponse:
     out: RollbackAutomationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> RollbackAutomationEventResponse:
         import capo_compute_optimizer_automation.types.event_status
 
         out["event_status"] = (
-            capo_compute_optimizer_automation.types.event_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.event_status._deserialize_aws_json_1_0(
                 data["eventStatus"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> RollbackAutomationEventResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RollbackAutomationEventResponse:
+def _deserialize_cbor(data: dict) -> RollbackAutomationEventResponse:
     out: RollbackAutomationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> RollbackAutomationEventResponse:
         import capo_compute_optimizer_automation.types.event_status
 
         out["event_status"] = (
-            capo_compute_optimizer_automation.types.event_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.event_status._deserialize_cbor(
                 data["eventStatus"]
             )
         )

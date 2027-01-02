@@ -9,12 +9,12 @@ entityTypeList: TypeAlias = list["capo_frauddetector.types.entity_type.EntityTyp
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> entityTypeList:
+def _deserialize_aws_json_1_1(data: list) -> entityTypeList:
     import capo_frauddetector.types.entity_type
 
     out: entityTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_frauddetector.types.entity_type.deserialize_aws_json_1_1(item))
+        out.append(capo_frauddetector.types.entity_type._deserialize_aws_json_1_1(item))
     return out

@@ -14,13 +14,13 @@ class DynamoDbSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamoDbSettings) -> dict:
+def _serialize_aws_json_1_1(value: DynamoDbSettings) -> dict:
     out: dict = {}
     out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DynamoDbSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DynamoDbSettings:
     out: DynamoDbSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAccessRoleArn") is not None:
         out["service_access_role_arn"] = data["ServiceAccessRoleArn"]

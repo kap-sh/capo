@@ -17,7 +17,7 @@ class GetInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInstanceRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: GetInstanceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInstanceRequest) -> dict:
+def _serialize_cbor(value: GetInstanceRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]

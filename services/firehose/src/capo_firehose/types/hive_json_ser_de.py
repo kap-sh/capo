@@ -16,26 +16,26 @@ class HiveJsonSerDe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HiveJsonSerDe) -> dict:
+def _serialize_aws_json_1_1(value: HiveJsonSerDe) -> dict:
     out: dict = {}
     if "timestamp_formats" in value:
         import capo_firehose.types.list_of_non_empty_strings
 
         out["TimestampFormats"] = (
-            capo_firehose.types.list_of_non_empty_strings.serialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings._serialize_aws_json_1_1(
                 value["timestamp_formats"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HiveJsonSerDe:
+def _deserialize_aws_json_1_1(data: dict) -> HiveJsonSerDe:
     out: HiveJsonSerDe = {}  # type: ignore[typeddict-item]
     if data.get("TimestampFormats") is not None:
         import capo_firehose.types.list_of_non_empty_strings
 
         out["timestamp_formats"] = (
-            capo_firehose.types.list_of_non_empty_strings.deserialize_aws_json_1_1(
+            capo_firehose.types.list_of_non_empty_strings._deserialize_aws_json_1_1(
                 data["TimestampFormats"]
             )
         )

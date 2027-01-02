@@ -21,13 +21,13 @@ class ListUserImportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUserImportJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUserImportJobsResponse:
     out: ListUserImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserImportJobs") is not None:
         import capo_cognito_identity_provider.types.user_import_jobs_list_type
 
         out["user_import_jobs"] = (
-            capo_cognito_identity_provider.types.user_import_jobs_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_import_jobs_list_type._deserialize_aws_json_1_1(
                 data["UserImportJobs"]
             )
         )

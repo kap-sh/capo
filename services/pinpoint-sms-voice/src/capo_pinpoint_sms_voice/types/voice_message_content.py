@@ -23,13 +23,13 @@ class VoiceMessageContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceMessageContent) -> dict:
+def _serialize_json(value: VoiceMessageContent) -> dict:
     out: dict = {}
     if "call_instructions_message" in value:
         import capo_pinpoint_sms_voice.types.call_instructions_message_type
 
         out["CallInstructionsMessage"] = (
-            capo_pinpoint_sms_voice.types.call_instructions_message_type.serialize_json(
+            capo_pinpoint_sms_voice.types.call_instructions_message_type._serialize_json(
                 value["call_instructions_message"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: VoiceMessageContent) -> dict:
         import capo_pinpoint_sms_voice.types.plain_text_message_type
 
         out["PlainTextMessage"] = (
-            capo_pinpoint_sms_voice.types.plain_text_message_type.serialize_json(
+            capo_pinpoint_sms_voice.types.plain_text_message_type._serialize_json(
                 value["plain_text_message"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: VoiceMessageContent) -> dict:
         import capo_pinpoint_sms_voice.types.ssml_message_type
 
         out["SSMLMessage"] = (
-            capo_pinpoint_sms_voice.types.ssml_message_type.serialize_json(
+            capo_pinpoint_sms_voice.types.ssml_message_type._serialize_json(
                 value["ssml_message"]
             )
         )

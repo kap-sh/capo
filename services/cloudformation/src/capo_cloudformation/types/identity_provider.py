@@ -12,9 +12,9 @@ IdentityProvider: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> IdentityProvider:
+def _from_query_text(text: str) -> IdentityProvider:
     return cast(IdentityProvider, text)
 
 
-def deserialize_query(el: Element) -> IdentityProvider:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> IdentityProvider:
+    return _from_query_text(el.text or "")

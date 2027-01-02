@@ -19,13 +19,13 @@ class R53HostedZoneDeletionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> R53HostedZoneDeletionState:
+def _deserialize_aws_json_1_1(data: dict) -> R53HostedZoneDeletionState:
     out: R53HostedZoneDeletionState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_lightsail.types.r53_hosted_zone_deletion_state_code
 
         out["code"] = (
-            capo_lightsail.types.r53_hosted_zone_deletion_state_code.deserialize_aws_json_1_1(
+            capo_lightsail.types.r53_hosted_zone_deletion_state_code._deserialize_aws_json_1_1(
                 data["code"]
             )
         )

@@ -11,17 +11,17 @@ Payer: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: Payer) -> str:
+def _to_xml_text(value: Payer) -> str:
     return value
 
 
-def from_xml_text(text: str) -> Payer:
+def _from_xml_text(text: str) -> Payer:
     return cast(Payer, text)
 
 
-def serialize_xml(value: Payer, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: Payer, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> Payer:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> Payer:
+    return _from_xml_text(el.text or "")

@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "StackRefactorNotFoundException":
-            raise capo_cloudformation.errors.stack_refactor_not_found_exception.StackRefactorNotFoundException.from_query(
+            raise capo_cloudformation.errors.stack_refactor_not_found_exception.StackRefactorNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeStackRefactorResult")
-    out: capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput = capo_cloudformation.types.describe_stack_refactor_output.deserialize_query(
+    out: capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput = capo_cloudformation.types.describe_stack_refactor_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeStackRefactorResult")
-    out: capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput = capo_cloudformation.types.describe_stack_refactor_output.deserialize_query(
+    out: capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput = capo_cloudformation.types.describe_stack_refactor_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeStackRefactor"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.describe_stack_refactor_input.serialize_query(
+    capo_cloudformation.types.describe_stack_refactor_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

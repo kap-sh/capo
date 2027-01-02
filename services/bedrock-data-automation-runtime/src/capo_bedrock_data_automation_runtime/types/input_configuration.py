@@ -19,14 +19,14 @@ class InputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InputConfiguration) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     if "asset_processing_configuration" in value:
         import capo_bedrock_data_automation_runtime.types.asset_processing_configuration
 
         out["assetProcessingConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.asset_processing_configuration.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.asset_processing_configuration._serialize_aws_json_1_1(
                 value["asset_processing_configuration"]
             )
         )

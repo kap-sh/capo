@@ -26,7 +26,7 @@ DayOfMonth: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DayOfMonth) -> dict:
+def _serialize_json(value: DayOfMonth) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DayOfMonth: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: DayOfMonth) -> dict:
         import capo_bedrock_agent.types.last_day_of_month
 
         return {
-            "lastDayOfMonth": capo_bedrock_agent.types.last_day_of_month.serialize_json(
+            "lastDayOfMonth": capo_bedrock_agent.types.last_day_of_month._serialize_json(
                 value["lastDayOfMonth"]
             )
         }
@@ -45,14 +45,14 @@ def serialize_json(value: DayOfMonth) -> dict:
         raise SerializationError("DayOfMonth: no variant present")
 
 
-def deserialize_json(data: dict) -> DayOfMonth:
+def _deserialize_json(data: dict) -> DayOfMonth:
     if data.get("dayNumber") is not None:
         return {"dayNumber": data["dayNumber"]}
     elif data.get("lastDayOfMonth") is not None:
         import capo_bedrock_agent.types.last_day_of_month
 
         return {
-            "lastDayOfMonth": capo_bedrock_agent.types.last_day_of_month.deserialize_json(
+            "lastDayOfMonth": capo_bedrock_agent.types.last_day_of_month._deserialize_json(
                 data["lastDayOfMonth"]
             )
         }

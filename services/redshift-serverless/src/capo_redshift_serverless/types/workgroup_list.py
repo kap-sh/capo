@@ -9,7 +9,7 @@ WorkgroupList: TypeAlias = list["capo_redshift_serverless.types.workgroup.Workgr
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkgroupList:
+def _deserialize_aws_json_1_1(data: list) -> WorkgroupList:
     import capo_redshift_serverless.types.workgroup
 
     out: WorkgroupList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> WorkgroupList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.workgroup.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.workgroup._deserialize_aws_json_1_1(item)
         )
     return out

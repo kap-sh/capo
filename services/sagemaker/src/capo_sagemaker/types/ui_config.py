@@ -19,7 +19,7 @@ class UiConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UiConfig) -> dict:
+def _serialize_aws_json_1_1(value: UiConfig) -> dict:
     out: dict = {}
     if "ui_template_s3_uri" in value:
         out["UiTemplateS3Uri"] = value["ui_template_s3_uri"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: UiConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UiConfig:
+def _deserialize_aws_json_1_1(data: dict) -> UiConfig:
     out: UiConfig = {}  # type: ignore[typeddict-item]
     if data.get("UiTemplateS3Uri") is not None:
         out["ui_template_s3_uri"] = data["UiTemplateS3Uri"]

@@ -16,7 +16,7 @@ class DescribeDataSourceAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSourceAttachmentRequest) -> dict:
+def _serialize_json(value: DescribeDataSourceAttachmentRequest) -> dict:
     out: dict = {}
     out["dataSourceArn"] = value["data_source_arn"]
     return out

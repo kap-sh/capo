@@ -11,9 +11,9 @@ SnapshotFileSheetSelectionVisualIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFileSheetSelectionVisualIdList) -> list:
+def _serialize_json(value: SnapshotFileSheetSelectionVisualIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SnapshotFileSheetSelectionVisualIdList:
+def _deserialize_json(data: list) -> SnapshotFileSheetSelectionVisualIdList:
     return [item for item in data if item is not None]

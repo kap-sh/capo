@@ -63,7 +63,7 @@ class SupportContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
     out: SupportContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_dependency_list
 
         out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_dependency_list._deserialize_aws_json_1_1(
                 data["DependsOn"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_mount_point_list
 
         out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_mount_point_list._deserialize_aws_json_1_1(
                 data["MountPoints"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_environment_list
 
         out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_environment_list._deserialize_aws_json_1_1(
                 data["EnvironmentOverride"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_health_check
 
         out["health_check"] = (
-            capo_gamelift.types.container_health_check.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_health_check._deserialize_aws_json_1_1(
                 data["HealthCheck"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_port_configuration
 
         out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_port_configuration._deserialize_aws_json_1_1(
                 data["PortConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.linux_capabilities
 
         out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_aws_json_1_1(
+            capo_gamelift.types.linux_capabilities._deserialize_aws_json_1_1(
                 data["LinuxCapabilities"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SupportContainerDefinition:
+def _deserialize_cbor(data: dict) -> SupportContainerDefinition:
     out: SupportContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -137,7 +137,7 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_dependency_list
 
         out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_cbor(
+            capo_gamelift.types.container_dependency_list._deserialize_cbor(
                 data["DependsOn"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_mount_point_list
 
         out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_cbor(
+            capo_gamelift.types.container_mount_point_list._deserialize_cbor(
                 data["MountPoints"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_environment_list
 
         out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_cbor(
+            capo_gamelift.types.container_environment_list._deserialize_cbor(
                 data["EnvironmentOverride"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_health_check
 
         out["health_check"] = (
-            capo_gamelift.types.container_health_check.deserialize_cbor(
+            capo_gamelift.types.container_health_check._deserialize_cbor(
                 data["HealthCheck"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.container_port_configuration
 
         out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_cbor(
+            capo_gamelift.types.container_port_configuration._deserialize_cbor(
                 data["PortConfiguration"]
             )
         )
@@ -187,20 +187,20 @@ def deserialize_cbor(data: dict) -> SupportContainerDefinition:
         import capo_gamelift.types.linux_capabilities
 
         out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_cbor(
+            capo_gamelift.types.linux_capabilities._deserialize_cbor(
                 data["LinuxCapabilities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SupportContainerDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: SupportContainerDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "port_configuration" in value:
         import capo_gamelift.types.container_port_configuration
 
         out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.redact_sensitive(
+            capo_gamelift.types.container_port_configuration._redact_sensitive(
                 value["port_configuration"]
             )
         )

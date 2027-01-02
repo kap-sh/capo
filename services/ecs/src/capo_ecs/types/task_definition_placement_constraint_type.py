@@ -6,9 +6,9 @@ TaskDefinitionPlacementConstraintType: TypeAlias = Literal["memberOf",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskDefinitionPlacementConstraintType) -> str:
+def _serialize_aws_json_1_1(value: TaskDefinitionPlacementConstraintType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TaskDefinitionPlacementConstraintType:
+def _deserialize_aws_json_1_1(data: str) -> TaskDefinitionPlacementConstraintType:
     return cast(TaskDefinitionPlacementConstraintType, data)

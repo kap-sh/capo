@@ -31,13 +31,13 @@ class DatasetMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
     out: DatasetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CreationTimestamp") is not None:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
         import capo_rekognition.types.dataset_type
 
         out["dataset_type"] = (
-            capo_rekognition.types.dataset_type.deserialize_aws_json_1_1(
+            capo_rekognition.types.dataset_type._deserialize_aws_json_1_1(
                 data["DatasetType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
     if data.get("Status") is not None:
         import capo_rekognition.types.dataset_status
 
-        out["status"] = capo_rekognition.types.dataset_status.deserialize_aws_json_1_1(
+        out["status"] = capo_rekognition.types.dataset_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
         import capo_rekognition.types.dataset_status_message_code
 
         out["status_message_code"] = (
-            capo_rekognition.types.dataset_status_message_code.deserialize_aws_json_1_1(
+            capo_rekognition.types.dataset_status_message_code._deserialize_aws_json_1_1(
                 data["StatusMessageCode"]
             )
         )

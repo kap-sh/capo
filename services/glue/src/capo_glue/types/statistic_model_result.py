@@ -28,7 +28,7 @@ class StatisticModelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatisticModelResult:
+def _deserialize_aws_json_1_1(data: dict) -> StatisticModelResult:
     out: StatisticModelResult = {}  # type: ignore[typeddict-item]
     if data.get("LowerBound") is not None:
         out["lower_bound"] = float(data["LowerBound"])
@@ -41,12 +41,12 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticModelResult:
     if data.get("Date") is not None:
         import capo_glue.types.timestamp
 
-        out["date"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(data["Date"])
+        out["date"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(data["Date"])
     if data.get("InclusionAnnotation") is not None:
         import capo_glue.types.inclusion_annotation_value
 
         out["inclusion_annotation"] = (
-            capo_glue.types.inclusion_annotation_value.deserialize_aws_json_1_1(
+            capo_glue.types.inclusion_annotation_value._deserialize_aws_json_1_1(
                 data["InclusionAnnotation"]
             )
         )

@@ -19,7 +19,7 @@ class Mp2Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp2Settings) -> dict:
+def _serialize_json(value: Mp2Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = (
@@ -34,7 +34,7 @@ def serialize_json(value: Mp2Settings) -> dict:
     if "coding_mode" in value:
         import capo_medialive.types.mp2_coding_mode
 
-        out["codingMode"] = capo_medialive.types.mp2_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.mp2_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "sample_rate" in value:
@@ -50,14 +50,14 @@ def serialize_json(value: Mp2Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Mp2Settings:
+def _deserialize_json(data: dict) -> Mp2Settings:
     out: Mp2Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = float(data["bitrate"])
     if data.get("codingMode") is not None:
         import capo_medialive.types.mp2_coding_mode
 
-        out["coding_mode"] = capo_medialive.types.mp2_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_medialive.types.mp2_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("sampleRate") is not None:

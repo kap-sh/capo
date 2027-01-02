@@ -16,7 +16,7 @@ GuardrailImageSource: TypeAlias = GuardrailImageSourceBytesMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailImageSource) -> dict:
+def _serialize_json(value: GuardrailImageSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GuardrailImageSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -25,7 +25,7 @@ def serialize_json(value: GuardrailImageSource) -> dict:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_runtime.types._prelude.blob.serialize_json(
+            "bytes": capo_bedrock_runtime.types._prelude.blob._serialize_json(
                 value["bytes"]
             )
         }

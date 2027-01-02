@@ -13,7 +13,7 @@ class RoundTripTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoundTripTime:
+def _deserialize_json(data: dict) -> RoundTripTime:
     out: RoundTripTime = {}  # type: ignore[typeddict-item]
     if data.get("P50") is not None:
         out["p50"] = float(data["P50"])

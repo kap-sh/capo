@@ -11,21 +11,21 @@ LimitsPerLabelSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitsPerLabelSetList) -> list:
+def _serialize_json(value: LimitsPerLabelSetList) -> list:
     import capo_amp.types.limits_per_label_set
 
     out: list = []
     for item in value:
-        out.append(capo_amp.types.limits_per_label_set.serialize_json(item))
+        out.append(capo_amp.types.limits_per_label_set._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> LimitsPerLabelSetList:
+def _deserialize_json(data: list) -> LimitsPerLabelSetList:
     import capo_amp.types.limits_per_label_set
 
     out: LimitsPerLabelSetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amp.types.limits_per_label_set.deserialize_json(item))
+        out.append(capo_amp.types.limits_per_label_set._deserialize_json(item))
     return out

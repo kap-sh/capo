@@ -11,14 +11,14 @@ UserTagMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: UserTagMap) -> dict:
+def _serialize_json(input_to_serialize: UserTagMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> UserTagMap:
+def _deserialize_json(data: dict) -> UserTagMap:
     out: UserTagMap = {}
     for key, value in data.items():
         if value is None:

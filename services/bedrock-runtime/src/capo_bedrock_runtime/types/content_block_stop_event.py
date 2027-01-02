@@ -19,7 +19,7 @@ class ContentBlockStopEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlockStopEvent:
+def _deserialize_json(data: dict) -> ContentBlockStopEvent:
     out: ContentBlockStopEvent = {}  # type: ignore[typeddict-item]
     if data.get("contentBlockIndex") is not None:
         out["content_block_index"] = data["contentBlockIndex"]
@@ -28,10 +28,10 @@ def deserialize_json(data: dict) -> ContentBlockStopEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> ContentBlockStopEvent:
+def _deserialize_event_json(message: Message) -> ContentBlockStopEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ContentBlockStopEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

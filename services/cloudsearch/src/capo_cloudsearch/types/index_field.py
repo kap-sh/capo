@@ -52,85 +52,85 @@ class IndexField(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IndexField, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}IndexFieldName", str(value["index_field_name"])))
     import capo_cloudsearch.types.index_field_type
 
-    capo_cloudsearch.types.index_field_type.serialize_query(
+    capo_cloudsearch.types.index_field_type._serialize_query(
         value["index_field_type"], pairs, f"{key_prefix}IndexFieldType"
     )
     if "int_options" in value:
         import capo_cloudsearch.types.int_options
 
-        capo_cloudsearch.types.int_options.serialize_query(
+        capo_cloudsearch.types.int_options._serialize_query(
             value["int_options"], pairs, f"{key_prefix}IntOptions"
         )
     if "double_options" in value:
         import capo_cloudsearch.types.double_options
 
-        capo_cloudsearch.types.double_options.serialize_query(
+        capo_cloudsearch.types.double_options._serialize_query(
             value["double_options"], pairs, f"{key_prefix}DoubleOptions"
         )
     if "literal_options" in value:
         import capo_cloudsearch.types.literal_options
 
-        capo_cloudsearch.types.literal_options.serialize_query(
+        capo_cloudsearch.types.literal_options._serialize_query(
             value["literal_options"], pairs, f"{key_prefix}LiteralOptions"
         )
     if "text_options" in value:
         import capo_cloudsearch.types.text_options
 
-        capo_cloudsearch.types.text_options.serialize_query(
+        capo_cloudsearch.types.text_options._serialize_query(
             value["text_options"], pairs, f"{key_prefix}TextOptions"
         )
     if "date_options" in value:
         import capo_cloudsearch.types.date_options
 
-        capo_cloudsearch.types.date_options.serialize_query(
+        capo_cloudsearch.types.date_options._serialize_query(
             value["date_options"], pairs, f"{key_prefix}DateOptions"
         )
     if "lat_lon_options" in value:
         import capo_cloudsearch.types.lat_lon_options
 
-        capo_cloudsearch.types.lat_lon_options.serialize_query(
+        capo_cloudsearch.types.lat_lon_options._serialize_query(
             value["lat_lon_options"], pairs, f"{key_prefix}LatLonOptions"
         )
     if "int_array_options" in value:
         import capo_cloudsearch.types.int_array_options
 
-        capo_cloudsearch.types.int_array_options.serialize_query(
+        capo_cloudsearch.types.int_array_options._serialize_query(
             value["int_array_options"], pairs, f"{key_prefix}IntArrayOptions"
         )
     if "double_array_options" in value:
         import capo_cloudsearch.types.double_array_options
 
-        capo_cloudsearch.types.double_array_options.serialize_query(
+        capo_cloudsearch.types.double_array_options._serialize_query(
             value["double_array_options"], pairs, f"{key_prefix}DoubleArrayOptions"
         )
     if "literal_array_options" in value:
         import capo_cloudsearch.types.literal_array_options
 
-        capo_cloudsearch.types.literal_array_options.serialize_query(
+        capo_cloudsearch.types.literal_array_options._serialize_query(
             value["literal_array_options"], pairs, f"{key_prefix}LiteralArrayOptions"
         )
     if "text_array_options" in value:
         import capo_cloudsearch.types.text_array_options
 
-        capo_cloudsearch.types.text_array_options.serialize_query(
+        capo_cloudsearch.types.text_array_options._serialize_query(
             value["text_array_options"], pairs, f"{key_prefix}TextArrayOptions"
         )
     if "date_array_options" in value:
         import capo_cloudsearch.types.date_array_options
 
-        capo_cloudsearch.types.date_array_options.serialize_query(
+        capo_cloudsearch.types.date_array_options._serialize_query(
             value["date_array_options"], pairs, f"{key_prefix}DateArrayOptions"
         )
 
 
-def deserialize_query(el: Element) -> IndexField:
+def _deserialize_query(el: Element) -> IndexField:
     out: IndexField = {}  # type: ignore[typeddict-item]
     child_index_field_name = el.find("IndexFieldName")
     if child_index_field_name is not None:
@@ -142,7 +142,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.index_field_type
 
         out["index_field_type"] = (
-            capo_cloudsearch.types.index_field_type.deserialize_query(
+            capo_cloudsearch.types.index_field_type._deserialize_query(
                 child_index_field_type
             )
         )
@@ -156,22 +156,24 @@ def deserialize_query(el: Element) -> IndexField:
     if child_int_options is not None:
         import capo_cloudsearch.types.int_options
 
-        out["int_options"] = capo_cloudsearch.types.int_options.deserialize_query(
+        out["int_options"] = capo_cloudsearch.types.int_options._deserialize_query(
             child_int_options
         )
     child_double_options = el.find("DoubleOptions")
     if child_double_options is not None:
         import capo_cloudsearch.types.double_options
 
-        out["double_options"] = capo_cloudsearch.types.double_options.deserialize_query(
-            child_double_options
+        out["double_options"] = (
+            capo_cloudsearch.types.double_options._deserialize_query(
+                child_double_options
+            )
         )
     child_literal_options = el.find("LiteralOptions")
     if child_literal_options is not None:
         import capo_cloudsearch.types.literal_options
 
         out["literal_options"] = (
-            capo_cloudsearch.types.literal_options.deserialize_query(
+            capo_cloudsearch.types.literal_options._deserialize_query(
                 child_literal_options
             )
         )
@@ -179,14 +181,14 @@ def deserialize_query(el: Element) -> IndexField:
     if child_text_options is not None:
         import capo_cloudsearch.types.text_options
 
-        out["text_options"] = capo_cloudsearch.types.text_options.deserialize_query(
+        out["text_options"] = capo_cloudsearch.types.text_options._deserialize_query(
             child_text_options
         )
     child_date_options = el.find("DateOptions")
     if child_date_options is not None:
         import capo_cloudsearch.types.date_options
 
-        out["date_options"] = capo_cloudsearch.types.date_options.deserialize_query(
+        out["date_options"] = capo_cloudsearch.types.date_options._deserialize_query(
             child_date_options
         )
     child_lat_lon_options = el.find("LatLonOptions")
@@ -194,7 +196,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.lat_lon_options
 
         out["lat_lon_options"] = (
-            capo_cloudsearch.types.lat_lon_options.deserialize_query(
+            capo_cloudsearch.types.lat_lon_options._deserialize_query(
                 child_lat_lon_options
             )
         )
@@ -203,7 +205,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.int_array_options
 
         out["int_array_options"] = (
-            capo_cloudsearch.types.int_array_options.deserialize_query(
+            capo_cloudsearch.types.int_array_options._deserialize_query(
                 child_int_array_options
             )
         )
@@ -212,7 +214,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.double_array_options
 
         out["double_array_options"] = (
-            capo_cloudsearch.types.double_array_options.deserialize_query(
+            capo_cloudsearch.types.double_array_options._deserialize_query(
                 child_double_array_options
             )
         )
@@ -221,7 +223,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.literal_array_options
 
         out["literal_array_options"] = (
-            capo_cloudsearch.types.literal_array_options.deserialize_query(
+            capo_cloudsearch.types.literal_array_options._deserialize_query(
                 child_literal_array_options
             )
         )
@@ -230,7 +232,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.text_array_options
 
         out["text_array_options"] = (
-            capo_cloudsearch.types.text_array_options.deserialize_query(
+            capo_cloudsearch.types.text_array_options._deserialize_query(
                 child_text_array_options
             )
         )
@@ -239,7 +241,7 @@ def deserialize_query(el: Element) -> IndexField:
         import capo_cloudsearch.types.date_array_options
 
         out["date_array_options"] = (
-            capo_cloudsearch.types.date_array_options.deserialize_query(
+            capo_cloudsearch.types.date_array_options._deserialize_query(
                 child_date_array_options
             )
         )

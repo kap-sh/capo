@@ -29,6 +29,6 @@ class ListStepConsumersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStepConsumersRequest) -> dict:
+def _serialize_json(value: ListStepConsumersRequest) -> dict:
     out: dict = {}
     return out

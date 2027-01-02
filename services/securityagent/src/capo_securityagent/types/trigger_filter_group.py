@@ -19,35 +19,35 @@ class TriggerFilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerFilterGroup) -> dict:
+def _serialize_json(value: TriggerFilterGroup) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_securityagent.types.trigger_event_list
 
-        out["events"] = capo_securityagent.types.trigger_event_list.serialize_json(
+        out["events"] = capo_securityagent.types.trigger_event_list._serialize_json(
             value["events"]
         )
     if "filters" in value:
         import capo_securityagent.types.trigger_filter_list
 
-        out["filters"] = capo_securityagent.types.trigger_filter_list.serialize_json(
+        out["filters"] = capo_securityagent.types.trigger_filter_list._serialize_json(
             value["filters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TriggerFilterGroup:
+def _deserialize_json(data: dict) -> TriggerFilterGroup:
     out: TriggerFilterGroup = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_securityagent.types.trigger_event_list
 
-        out["events"] = capo_securityagent.types.trigger_event_list.deserialize_json(
+        out["events"] = capo_securityagent.types.trigger_event_list._deserialize_json(
             data["events"]
         )
     if data.get("filters") is not None:
         import capo_securityagent.types.trigger_filter_list
 
-        out["filters"] = capo_securityagent.types.trigger_filter_list.deserialize_json(
+        out["filters"] = capo_securityagent.types.trigger_filter_list._deserialize_json(
             data["filters"]
         )
     return out

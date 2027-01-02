@@ -19,19 +19,19 @@ class LiveSimulationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LiveSimulationState:
+def _deserialize_json(data: dict) -> LiveSimulationState:
     out: LiveSimulationState = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_simspaceweaver.types.domain_list
 
-        out["domains"] = capo_simspaceweaver.types.domain_list.deserialize_json(
+        out["domains"] = capo_simspaceweaver.types.domain_list._deserialize_json(
             data["Domains"]
         )
     if data.get("Clocks") is not None:
         import capo_simspaceweaver.types.simulation_clock_list
 
         out["clocks"] = (
-            capo_simspaceweaver.types.simulation_clock_list.deserialize_json(
+            capo_simspaceweaver.types.simulation_clock_list._deserialize_json(
                 data["Clocks"]
             )
         )

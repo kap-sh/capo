@@ -14,7 +14,7 @@ class UpdateAbpV1_0_x(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAbpV1_0_x) -> dict:
+def _serialize_json(value: UpdateAbpV1_0_x) -> dict:
     out: dict = {}
     if "f_cnt_start" in value:
         out["FCntStart"] = value["f_cnt_start"]

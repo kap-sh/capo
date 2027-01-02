@@ -11,12 +11,12 @@ MemberIndexList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberIndexList:
+def _deserialize_json(data: list) -> MemberIndexList:
     import capo_resource_explorer_2.types.member_index
 
     out: MemberIndexList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_explorer_2.types.member_index.deserialize_json(item))
+        out.append(capo_resource_explorer_2.types.member_index._deserialize_json(item))
     return out

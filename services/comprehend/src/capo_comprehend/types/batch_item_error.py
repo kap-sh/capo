@@ -19,7 +19,7 @@ class BatchItemError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchItemError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchItemError:
     out: BatchItemError = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchItemError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchItemError:
+def _deserialize_cbor(data: dict) -> BatchItemError:
     out: BatchItemError = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]

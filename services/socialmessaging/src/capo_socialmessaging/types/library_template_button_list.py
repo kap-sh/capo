@@ -36,7 +36,7 @@ class LibraryTemplateButtonList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LibraryTemplateButtonList:
+def _deserialize_json(data: dict) -> LibraryTemplateButtonList:
     out: LibraryTemplateButtonList = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> LibraryTemplateButtonList:
         import capo_socialmessaging.types.supported_apps
 
         out["supported_apps"] = (
-            capo_socialmessaging.types.supported_apps.deserialize_json(
+            capo_socialmessaging.types.supported_apps._deserialize_json(
                 data["supportedApps"]
             )
         )

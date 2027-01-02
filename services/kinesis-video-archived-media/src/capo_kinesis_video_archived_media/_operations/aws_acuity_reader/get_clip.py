@@ -42,39 +42,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientLimitExceededException":
-            raise capo_kinesis_video_archived_media.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video_archived_media.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video_archived_media.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video_archived_media.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidCodecPrivateDataException":
-            raise capo_kinesis_video_archived_media.errors.invalid_codec_private_data_exception.InvalidCodecPrivateDataException.from_json(
+            raise capo_kinesis_video_archived_media.errors.invalid_codec_private_data_exception.InvalidCodecPrivateDataException._from_json(
                 data, message, response=response
             )
         case "InvalidMediaFrameException":
-            raise capo_kinesis_video_archived_media.errors.invalid_media_frame_exception.InvalidMediaFrameException.from_json(
+            raise capo_kinesis_video_archived_media.errors.invalid_media_frame_exception.InvalidMediaFrameException._from_json(
                 data, message, response=response
             )
         case "MissingCodecPrivateDataException":
-            raise capo_kinesis_video_archived_media.errors.missing_codec_private_data_exception.MissingCodecPrivateDataException.from_json(
+            raise capo_kinesis_video_archived_media.errors.missing_codec_private_data_exception.MissingCodecPrivateDataException._from_json(
                 data, message, response=response
             )
         case "NoDataRetentionException":
-            raise capo_kinesis_video_archived_media.errors.no_data_retention_exception.NoDataRetentionException.from_json(
+            raise capo_kinesis_video_archived_media.errors.no_data_retention_exception.NoDataRetentionException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_kinesis_video_archived_media.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_kinesis_video_archived_media.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kinesis_video_archived_media.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_kinesis_video_archived_media.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "UnsupportedStreamMediaTypeException":
-            raise capo_kinesis_video_archived_media.errors.unsupported_stream_media_type_exception.UnsupportedStreamMediaTypeException.from_json(
+            raise capo_kinesis_video_archived_media.errors.unsupported_stream_media_type_exception.UnsupportedStreamMediaTypeException._from_json(
                 data, message, response=response
             )
         case _:
@@ -151,7 +151,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video_archived_media.types.get_clip_input.serialize_json(input_),
+        capo_kinesis_video_archived_media.types.get_clip_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

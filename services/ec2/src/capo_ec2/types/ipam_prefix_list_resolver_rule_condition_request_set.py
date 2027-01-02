@@ -11,7 +11,7 @@ IpamPrefixListResolverRuleConditionRequestSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpamPrefixListResolverRuleConditionRequestSet,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -21,6 +21,6 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request
 
-        capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request.serialize_ec2_query(
+        capo_ec2.types.ipam_prefix_list_resolver_rule_condition_request._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )

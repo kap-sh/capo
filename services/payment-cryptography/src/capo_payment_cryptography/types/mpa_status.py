@@ -25,7 +25,7 @@ class MpaStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MpaStatus:
+def _deserialize_aws_json_1_0(data: dict) -> MpaStatus:
     out: MpaStatus = {}  # type: ignore[typeddict-item]
     if data.get("MpaSessionArn") is not None:
         out["mpa_session_arn"] = data["MpaSessionArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> MpaStatus:
         import capo_payment_cryptography.types.session_status
 
         out["status"] = (
-            capo_payment_cryptography.types.session_status.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.session_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> MpaStatus:
         import capo_payment_cryptography.types.timestamp
 
         out["initiation_date"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["InitiationDate"]
             )
         )

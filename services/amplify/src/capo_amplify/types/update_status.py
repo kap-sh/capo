@@ -14,5 +14,5 @@ UpdateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UpdateStatus:
+def _deserialize_json(data: str) -> UpdateStatus:
     return cast(UpdateStatus, data)

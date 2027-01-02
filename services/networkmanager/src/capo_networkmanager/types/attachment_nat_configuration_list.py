@@ -11,7 +11,7 @@ AttachmentNatConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachmentNatConfigurationList:
+def _deserialize_json(data: list) -> AttachmentNatConfigurationList:
     import capo_networkmanager.types.attachment_nat_configuration
 
     out: AttachmentNatConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AttachmentNatConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.attachment_nat_configuration.deserialize_json(
+            capo_networkmanager.types.attachment_nat_configuration._deserialize_json(
                 item
             )
         )

@@ -87,7 +87,7 @@ class UpdateHealthCheckRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateHealthCheckRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateHealthCheckRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "health_check_version" in value:
         SubElement(el, "HealthCheckVersion").text = str(value["health_check_version"])
@@ -114,7 +114,7 @@ def serialize_xml(value: UpdateHealthCheckRequest, parent: Element, tag: str) ->
     if "child_health_checks" in value:
         import capo_route_53.types.child_health_check_list
 
-        capo_route_53.types.child_health_check_list.serialize_xml(
+        capo_route_53.types.child_health_check_list._serialize_xml(
             value["child_health_checks"], el, "ChildHealthChecks"
         )
     if "enable_sni" in value:
@@ -122,25 +122,25 @@ def serialize_xml(value: UpdateHealthCheckRequest, parent: Element, tag: str) ->
     if "regions" in value:
         import capo_route_53.types.health_check_region_list
 
-        capo_route_53.types.health_check_region_list.serialize_xml(
+        capo_route_53.types.health_check_region_list._serialize_xml(
             value["regions"], el, "Regions"
         )
     if "alarm_identifier" in value:
         import capo_route_53.types.alarm_identifier
 
-        capo_route_53.types.alarm_identifier.serialize_xml(
+        capo_route_53.types.alarm_identifier._serialize_xml(
             value["alarm_identifier"], el, "AlarmIdentifier"
         )
     if "insufficient_data_health_status" in value:
         import capo_route_53.types.insufficient_data_health_status
 
-        capo_route_53.types.insufficient_data_health_status.serialize_xml(
+        capo_route_53.types.insufficient_data_health_status._serialize_xml(
             value["insufficient_data_health_status"], el, "InsufficientDataHealthStatus"
         )
     if "reset_elements" in value:
         import capo_route_53.types.resettable_element_name_list
 
-        capo_route_53.types.resettable_element_name_list.serialize_xml(
+        capo_route_53.types.resettable_element_name_list._serialize_xml(
             value["reset_elements"], el, "ResetElements"
         )
     if "health_check_source_id" in value:

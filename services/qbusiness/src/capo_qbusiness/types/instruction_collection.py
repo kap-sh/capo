@@ -28,7 +28,7 @@ class InstructionCollection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstructionCollection) -> dict:
+def _serialize_json(value: InstructionCollection) -> dict:
     out: dict = {}
     if "response_length" in value:
         out["responseLength"] = value["response_length"]
@@ -49,7 +49,7 @@ def serialize_json(value: InstructionCollection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InstructionCollection:
+def _deserialize_json(data: dict) -> InstructionCollection:
     out: InstructionCollection = {}  # type: ignore[typeddict-item]
     if data.get("responseLength") is not None:
         out["response_length"] = data["responseLength"]

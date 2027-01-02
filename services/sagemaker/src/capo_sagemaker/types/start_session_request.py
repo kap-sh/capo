@@ -16,7 +16,7 @@ class StartSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
     out: dict = {}
     if "resource_identifier" in value:
         out["ResourceIdentifier"] = value["resource_identifier"]

@@ -17,12 +17,12 @@ class ListCodeFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeFindingsOutput:
+def _deserialize_json(data: dict) -> ListCodeFindingsOutput:
     out: ListCodeFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_continuum.types.code_finding_summaries
 
-        out["items"] = capo_continuum.types.code_finding_summaries.deserialize_json(
+        out["items"] = capo_continuum.types.code_finding_summaries._deserialize_json(
             data["items"]
         )
     else:

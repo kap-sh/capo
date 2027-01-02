@@ -9,12 +9,12 @@ VolumeSummaries: TypeAlias = list["capo_deadline.types.volume_summary.VolumeSumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VolumeSummaries:
+def _deserialize_json(data: list) -> VolumeSummaries:
     import capo_deadline.types.volume_summary
 
     out: VolumeSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.volume_summary.deserialize_json(item))
+        out.append(capo_deadline.types.volume_summary._deserialize_json(item))
     return out

@@ -25,7 +25,7 @@ class ChallengeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChallengeMetadata:
+def _deserialize_json(data: dict) -> ChallengeMetadata:
     out: ChallengeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ChallengeMetadata:
         import capo_pca_connector_scep.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_scep.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ChallengeMetadata:
         import capo_pca_connector_scep.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_pca_connector_scep.types._prelude.timestamp.deserialize_json(
+            capo_pca_connector_scep.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

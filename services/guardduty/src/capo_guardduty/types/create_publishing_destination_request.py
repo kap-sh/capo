@@ -30,19 +30,19 @@ class CreatePublishingDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePublishingDestinationRequest) -> dict:
+def _serialize_json(value: CreatePublishingDestinationRequest) -> dict:
     out: dict = {}
     if "destination_type" in value:
         import capo_guardduty.types.destination_type
 
-        out["destinationType"] = capo_guardduty.types.destination_type.serialize_json(
+        out["destinationType"] = capo_guardduty.types.destination_type._serialize_json(
             value["destination_type"]
         )
     if "destination_properties" in value:
         import capo_guardduty.types.destination_properties
 
         out["destinationProperties"] = (
-            capo_guardduty.types.destination_properties.serialize_json(
+            capo_guardduty.types.destination_properties._serialize_json(
                 value["destination_properties"]
             )
         )
@@ -51,5 +51,5 @@ def serialize_json(value: CreatePublishingDestinationRequest) -> dict:
     if "tags" in value:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._serialize_json(value["tags"])
     return out

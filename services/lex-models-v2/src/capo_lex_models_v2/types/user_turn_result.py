@@ -49,13 +49,13 @@ class UserTurnResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserTurnResult:
+def _deserialize_json(data: dict) -> UserTurnResult:
     out: UserTurnResult = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         import capo_lex_models_v2.types.user_turn_input_specification
 
         out["input"] = (
-            capo_lex_models_v2.types.user_turn_input_specification.deserialize_json(
+            capo_lex_models_v2.types.user_turn_input_specification._deserialize_json(
                 data["input"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.user_turn_output_specification
 
         out["expected_output"] = (
-            capo_lex_models_v2.types.user_turn_output_specification.deserialize_json(
+            capo_lex_models_v2.types.user_turn_output_specification._deserialize_json(
                 data["expectedOutput"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.user_turn_output_specification
 
         out["actual_output"] = (
-            capo_lex_models_v2.types.user_turn_output_specification.deserialize_json(
+            capo_lex_models_v2.types.user_turn_output_specification._deserialize_json(
                 data["actualOutput"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.execution_error_details
 
         out["error_details"] = (
-            capo_lex_models_v2.types.execution_error_details.deserialize_json(
+            capo_lex_models_v2.types.execution_error_details._deserialize_json(
                 data["errorDetails"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["end_to_end_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["endToEndResult"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["intent_match_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["intentMatchResult"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["slot_match_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["slotMatchResult"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["speech_transcription_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["speechTranscriptionResult"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> UserTurnResult:
         import capo_lex_models_v2.types.conversation_level_result_detail
 
         out["conversation_level_result"] = (
-            capo_lex_models_v2.types.conversation_level_result_detail.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_result_detail._deserialize_json(
                 data["conversationLevelResult"]
             )
         )

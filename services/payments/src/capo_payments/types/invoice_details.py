@@ -32,7 +32,7 @@ class InvoiceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
     out: InvoiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("invoiceId") is not None:
         out["invoice_id"] = data["invoiceId"]
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
     if data.get("dueStatus") is not None:
         import capo_payments.types.due_status
 
-        out["due_status"] = capo_payments.types.due_status.deserialize_aws_json_1_0(
+        out["due_status"] = capo_payments.types.due_status._deserialize_aws_json_1_0(
             data["dueStatus"]
         )
     if data.get("billingPeriod") is not None:
         import capo_payments.types.billing_period
 
         out["billing_period"] = (
-            capo_payments.types.billing_period.deserialize_aws_json_1_0(
+            capo_payments.types.billing_period._deserialize_aws_json_1_0(
                 data["billingPeriod"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
         import capo_payments.types._prelude.timestamp
 
         out["due_date"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["dueDate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceDetails:
         import capo_payments.types.invoice_frequency
 
         out["invoice_frequency"] = (
-            capo_payments.types.invoice_frequency.deserialize_aws_json_1_0(
+            capo_payments.types.invoice_frequency._deserialize_aws_json_1_0(
                 data["invoiceFrequency"]
             )
         )

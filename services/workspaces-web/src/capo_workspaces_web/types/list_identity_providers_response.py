@@ -21,7 +21,7 @@ class ListIdentityProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdentityProvidersResponse:
+def _deserialize_json(data: dict) -> ListIdentityProvidersResponse:
     out: ListIdentityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,20 +29,20 @@ def deserialize_json(data: dict) -> ListIdentityProvidersResponse:
         import capo_workspaces_web.types.identity_provider_list
 
         out["identity_providers"] = (
-            capo_workspaces_web.types.identity_provider_list.deserialize_json(
+            capo_workspaces_web.types.identity_provider_list._deserialize_json(
                 data["identityProviders"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListIdentityProvidersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListIdentityProvidersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_providers" in value:
         import capo_workspaces_web.types.identity_provider_list
 
         out["identity_providers"] = (
-            capo_workspaces_web.types.identity_provider_list.redact_sensitive(
+            capo_workspaces_web.types.identity_provider_list._redact_sensitive(
                 value["identity_providers"]
             )
         )

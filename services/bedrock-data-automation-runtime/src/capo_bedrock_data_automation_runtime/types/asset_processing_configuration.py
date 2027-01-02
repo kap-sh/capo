@@ -16,13 +16,13 @@ class AssetProcessingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetProcessingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AssetProcessingConfiguration) -> dict:
     out: dict = {}
     if "video" in value:
         import capo_bedrock_data_automation_runtime.types.video_asset_processing_configuration
 
         out["video"] = (
-            capo_bedrock_data_automation_runtime.types.video_asset_processing_configuration.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.video_asset_processing_configuration._serialize_aws_json_1_1(
                 value["video"]
             )
         )

@@ -17,7 +17,7 @@ class ActionThreshold(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionThreshold) -> dict:
+def _serialize_aws_json_1_1(value: ActionThreshold) -> dict:
     out: dict = {}
     out["ActionThresholdValue"] = (
         "NaN"
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: ActionThreshold) -> dict:
     import capo_budgets.types.threshold_type
 
     out["ActionThresholdType"] = (
-        capo_budgets.types.threshold_type.serialize_aws_json_1_1(
+        capo_budgets.types.threshold_type._serialize_aws_json_1_1(
             value["action_threshold_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionThreshold:
+def _deserialize_aws_json_1_1(data: dict) -> ActionThreshold:
     out: ActionThreshold = {}  # type: ignore[typeddict-item]
     if data.get("ActionThresholdValue") is not None:
         out["action_threshold_value"] = float(data["ActionThresholdValue"])
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionThreshold:
         import capo_budgets.types.threshold_type
 
         out["action_threshold_type"] = (
-            capo_budgets.types.threshold_type.deserialize_aws_json_1_1(
+            capo_budgets.types.threshold_type._deserialize_aws_json_1_1(
                 data["ActionThresholdType"]
             )
         )

@@ -39,7 +39,7 @@ class InstancePortInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
+def _deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
     out: InstancePortInfo = {}  # type: ignore[typeddict-item]
     if data.get("fromPort") is not None:
         out["from_port"] = data["fromPort"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
         import capo_lightsail.types.network_protocol
 
         out["protocol"] = (
-            capo_lightsail.types.network_protocol.deserialize_aws_json_1_1(
+            capo_lightsail.types.network_protocol._deserialize_aws_json_1_1(
                 data["protocol"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
         import capo_lightsail.types.port_access_type
 
         out["access_type"] = (
-            capo_lightsail.types.port_access_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.port_access_type._deserialize_aws_json_1_1(
                 data["accessType"]
             )
         )
@@ -73,27 +73,27 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
         import capo_lightsail.types.access_direction
 
         out["access_direction"] = (
-            capo_lightsail.types.access_direction.deserialize_aws_json_1_1(
+            capo_lightsail.types.access_direction._deserialize_aws_json_1_1(
                 data["accessDirection"]
             )
         )
     if data.get("cidrs") is not None:
         import capo_lightsail.types.string_list
 
-        out["cidrs"] = capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+        out["cidrs"] = capo_lightsail.types.string_list._deserialize_aws_json_1_1(
             data["cidrs"]
         )
     if data.get("ipv6Cidrs") is not None:
         import capo_lightsail.types.string_list
 
-        out["ipv6_cidrs"] = capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+        out["ipv6_cidrs"] = capo_lightsail.types.string_list._deserialize_aws_json_1_1(
             data["ipv6Cidrs"]
         )
     if data.get("cidrListAliases") is not None:
         import capo_lightsail.types.string_list
 
         out["cidr_list_aliases"] = (
-            capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
                 data["cidrListAliases"]
             )
         )

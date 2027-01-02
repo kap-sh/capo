@@ -8,6 +8,6 @@ class DeleteLicenseEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLicenseEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteLicenseEndpointResponse:
     out: DeleteLicenseEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

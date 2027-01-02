@@ -9,21 +9,21 @@ AccessControlPolicyList: TypeAlias = list["capo_glacier.types.grant.Grant"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlPolicyList) -> list:
+def _serialize_json(value: AccessControlPolicyList) -> list:
     import capo_glacier.types.grant
 
     out: list = []
     for item in value:
-        out.append(capo_glacier.types.grant.serialize_json(item))
+        out.append(capo_glacier.types.grant._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AccessControlPolicyList:
+def _deserialize_json(data: list) -> AccessControlPolicyList:
     import capo_glacier.types.grant
 
     out: AccessControlPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glacier.types.grant.deserialize_json(item))
+        out.append(capo_glacier.types.grant._deserialize_json(item))
     return out

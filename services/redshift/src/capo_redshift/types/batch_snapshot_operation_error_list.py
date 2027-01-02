@@ -13,21 +13,21 @@ BatchSnapshotOperationErrorList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchSnapshotOperationErrorList:
+def _deserialize_query(el: Element) -> BatchSnapshotOperationErrorList:
     import capo_redshift.types.snapshot_error_message
 
     out: BatchSnapshotOperationErrorList = []
     for child in el.findall("SnapshotErrorMessage"):
-        out.append(capo_redshift.types.snapshot_error_message.deserialize_query(child))
+        out.append(capo_redshift.types.snapshot_error_message._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> BatchSnapshotOperationErrorList:
     import capo_redshift.types.snapshot_error_message
 
     out: BatchSnapshotOperationErrorList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.snapshot_error_message.deserialize_query(child))
+        out.append(capo_redshift.types.snapshot_error_message._deserialize_query(child))
     return out

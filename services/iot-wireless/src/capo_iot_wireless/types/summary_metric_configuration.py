@@ -16,26 +16,26 @@ class SummaryMetricConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryMetricConfiguration) -> dict:
+def _serialize_json(value: SummaryMetricConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_iot_wireless.types.summary_metric_configuration_status
 
         out["Status"] = (
-            capo_iot_wireless.types.summary_metric_configuration_status.serialize_json(
+            capo_iot_wireless.types.summary_metric_configuration_status._serialize_json(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SummaryMetricConfiguration:
+def _deserialize_json(data: dict) -> SummaryMetricConfiguration:
     out: SummaryMetricConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_iot_wireless.types.summary_metric_configuration_status
 
         out["status"] = (
-            capo_iot_wireless.types.summary_metric_configuration_status.deserialize_json(
+            capo_iot_wireless.types.summary_metric_configuration_status._deserialize_json(
                 data["Status"]
             )
         )

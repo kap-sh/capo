@@ -21,7 +21,7 @@ class UpdateBrokerCountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrokerCountRequest) -> dict:
+def _serialize_json(value: UpdateBrokerCountRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]

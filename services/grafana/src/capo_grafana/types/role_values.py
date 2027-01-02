@@ -16,39 +16,41 @@ class RoleValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoleValues) -> dict:
+def _serialize_json(value: RoleValues) -> dict:
     out: dict = {}
     if "editor" in value:
         import capo_grafana.types.role_value_list
 
-        out["editor"] = capo_grafana.types.role_value_list.serialize_json(
+        out["editor"] = capo_grafana.types.role_value_list._serialize_json(
             value["editor"]
         )
     if "admin" in value:
         import capo_grafana.types.role_value_list
 
-        out["admin"] = capo_grafana.types.role_value_list.serialize_json(value["admin"])
+        out["admin"] = capo_grafana.types.role_value_list._serialize_json(
+            value["admin"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> RoleValues:
+def _deserialize_json(data: dict) -> RoleValues:
     out: RoleValues = {}  # type: ignore[typeddict-item]
     if data.get("editor") is not None:
         import capo_grafana.types.role_value_list
 
-        out["editor"] = capo_grafana.types.role_value_list.deserialize_json(
+        out["editor"] = capo_grafana.types.role_value_list._deserialize_json(
             data["editor"]
         )
     if data.get("admin") is not None:
         import capo_grafana.types.role_value_list
 
-        out["admin"] = capo_grafana.types.role_value_list.deserialize_json(
+        out["admin"] = capo_grafana.types.role_value_list._deserialize_json(
             data["admin"]
         )
     return out
 
 
-def redact_sensitive(value: RoleValues) -> dict[str, Any]:
+def _redact_sensitive(value: RoleValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "editor" in value:
         out["editor"] = "*** Sensitive Data Redacted ***"

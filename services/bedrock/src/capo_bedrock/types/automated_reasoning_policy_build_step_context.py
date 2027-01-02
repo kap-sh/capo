@@ -28,12 +28,12 @@ AutomatedReasoningPolicyBuildStepContext: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepContext:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepContext:
     if data.get("planning") is not None:
         import capo_bedrock.types.automated_reasoning_policy_planning
 
         return {
-            "planning": capo_bedrock.types.automated_reasoning_policy_planning.deserialize_json(
+            "planning": capo_bedrock.types.automated_reasoning_policy_planning._deserialize_json(
                 data["planning"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepContext:
         import capo_bedrock.types.automated_reasoning_policy_mutation
 
         return {
-            "mutation": capo_bedrock.types.automated_reasoning_policy_mutation.deserialize_json(
+            "mutation": capo_bedrock.types.automated_reasoning_policy_mutation._deserialize_json(
                 data["mutation"]
             )
         }
@@ -56,13 +56,15 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepContext:
         )
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyBuildStepContext) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningPolicyBuildStepContext,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mutation" in value:
         import capo_bedrock.types.automated_reasoning_policy_mutation
 
         out["mutation"] = (
-            capo_bedrock.types.automated_reasoning_policy_mutation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_mutation._redact_sensitive(
                 value["mutation"]
             )
         )

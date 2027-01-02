@@ -16,13 +16,13 @@ class ProtectedJobDirectAnalysisConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobDirectAnalysisConfigurationDetails:
+def _deserialize_json(data: dict) -> ProtectedJobDirectAnalysisConfigurationDetails:
     out: ProtectedJobDirectAnalysisConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("receiverAccountIds") is not None:
         import capo_cleanrooms.types.protected_job_receiver_account_ids
 
         out["receiver_account_ids"] = (
-            capo_cleanrooms.types.protected_job_receiver_account_ids.deserialize_json(
+            capo_cleanrooms.types.protected_job_receiver_account_ids._deserialize_json(
                 data["receiverAccountIds"]
             )
         )

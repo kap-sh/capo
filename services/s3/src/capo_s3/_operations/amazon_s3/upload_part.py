@@ -52,7 +52,7 @@ def handle_response(
     out: capo_s3.types.upload_part_output.UploadPartOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -96,7 +96,7 @@ def handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -110,7 +110,7 @@ async def async_handle_response(
     out: capo_s3.types.upload_part_output.UploadPartOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -154,7 +154,7 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -240,7 +240,7 @@ def build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "checksum_crc32" in input_:
         headers["x-amz-checksum-crc32"] = input_["checksum_crc32"]
@@ -275,7 +275,7 @@ def build_request(
             "sse_customer_key_md5"
         ]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
@@ -361,7 +361,7 @@ async def async_build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "checksum_crc32" in input_:
         headers["x-amz-checksum-crc32"] = input_["checksum_crc32"]
@@ -396,7 +396,7 @@ async def async_build_request(
             "sse_customer_key_md5"
         ]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

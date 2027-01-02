@@ -16,7 +16,7 @@ class TagValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagValuePair) -> dict:
+def _serialize_json(value: TagValuePair) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -25,7 +25,7 @@ def serialize_json(value: TagValuePair) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TagValuePair:
+def _deserialize_json(data: dict) -> TagValuePair:
     out: TagValuePair = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

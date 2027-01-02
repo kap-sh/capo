@@ -34,13 +34,13 @@ class PipeLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipeLogConfiguration:
+def _deserialize_json(data: dict) -> PipeLogConfiguration:
     out: PipeLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3LogDestination") is not None:
         import capo_pipes.types.s3_log_destination
 
         out["s3_log_destination"] = (
-            capo_pipes.types.s3_log_destination.deserialize_json(
+            capo_pipes.types.s3_log_destination._deserialize_json(
                 data["S3LogDestination"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> PipeLogConfiguration:
         import capo_pipes.types.firehose_log_destination
 
         out["firehose_log_destination"] = (
-            capo_pipes.types.firehose_log_destination.deserialize_json(
+            capo_pipes.types.firehose_log_destination._deserialize_json(
                 data["FirehoseLogDestination"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> PipeLogConfiguration:
         import capo_pipes.types.cloudwatch_logs_log_destination
 
         out["cloudwatch_logs_log_destination"] = (
-            capo_pipes.types.cloudwatch_logs_log_destination.deserialize_json(
+            capo_pipes.types.cloudwatch_logs_log_destination._deserialize_json(
                 data["CloudwatchLogsLogDestination"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PipeLogConfiguration:
         import capo_pipes.types.include_execution_data
 
         out["include_execution_data"] = (
-            capo_pipes.types.include_execution_data.deserialize_json(
+            capo_pipes.types.include_execution_data._deserialize_json(
                 data["IncludeExecutionData"]
             )
         )

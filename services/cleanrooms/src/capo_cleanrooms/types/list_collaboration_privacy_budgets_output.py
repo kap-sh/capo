@@ -17,13 +17,13 @@ class ListCollaborationPrivacyBudgetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCollaborationPrivacyBudgetsOutput:
+def _deserialize_json(data: dict) -> ListCollaborationPrivacyBudgetsOutput:
     out: ListCollaborationPrivacyBudgetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationPrivacyBudgetSummaries") is not None:
         import capo_cleanrooms.types.collaboration_privacy_budget_summary_list
 
         out["collaboration_privacy_budget_summaries"] = (
-            capo_cleanrooms.types.collaboration_privacy_budget_summary_list.deserialize_json(
+            capo_cleanrooms.types.collaboration_privacy_budget_summary_list._deserialize_json(
                 data["collaborationPrivacyBudgetSummaries"]
             )
         )

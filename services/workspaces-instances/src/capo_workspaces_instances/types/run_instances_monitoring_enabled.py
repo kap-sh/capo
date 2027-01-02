@@ -9,7 +9,7 @@ class RunInstancesMonitoringEnabled(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RunInstancesMonitoringEnabled) -> dict:
+def _serialize_aws_json_1_0(value: RunInstancesMonitoringEnabled) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -17,7 +17,7 @@ def serialize_aws_json_1_0(value: RunInstancesMonitoringEnabled) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RunInstancesMonitoringEnabled) -> dict:
+def _serialize_cbor(value: RunInstancesMonitoringEnabled) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]

@@ -19,7 +19,7 @@ EnableImageDeregistrationProtectionResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableImageDeregistrationProtectionResult:
+def _deserialize_ec2_query(el: Element) -> EnableImageDeregistrationProtectionResult:
     out: EnableImageDeregistrationProtectionResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

@@ -16,7 +16,7 @@ class AnonymousUserGenerativeQnAEmbeddingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnonymousUserGenerativeQnAEmbeddingConfiguration) -> dict:
+def _serialize_json(value: AnonymousUserGenerativeQnAEmbeddingConfiguration) -> dict:
     out: dict = {}
     out["InitialTopicId"] = value["initial_topic_id"]
     return out

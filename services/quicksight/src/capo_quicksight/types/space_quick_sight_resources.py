@@ -11,7 +11,7 @@ SpaceQuickSightResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpaceQuickSightResources:
+def _deserialize_json(data: list) -> SpaceQuickSightResources:
     import capo_quicksight.types.space_quick_sight_resource
 
     out: SpaceQuickSightResources = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SpaceQuickSightResources:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.space_quick_sight_resource.deserialize_json(item)
+            capo_quicksight.types.space_quick_sight_resource._deserialize_json(item)
         )
     return out

@@ -40,7 +40,7 @@ class ProductV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductV2:
+def _deserialize_json(data: dict) -> ProductV2:
     out: ProductV2 = {}  # type: ignore[typeddict-item]
     if data.get("ProductV2Name") is not None:
         out["product_v2_name"] = data["ProductV2Name"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> ProductV2:
     if data.get("Categories") is not None:
         import capo_securityhub.types.category_list
 
-        out["categories"] = capo_securityhub.types.category_list.deserialize_json(
+        out["categories"] = capo_securityhub.types.category_list._deserialize_json(
             data["Categories"]
         )
     if data.get("IntegrationV2Types") is not None:
         import capo_securityhub.types.integration_v2_type_list
 
         out["integration_v2_types"] = (
-            capo_securityhub.types.integration_v2_type_list.deserialize_json(
+            capo_securityhub.types.integration_v2_type_list._deserialize_json(
                 data["IntegrationV2Types"]
             )
         )

@@ -172,7 +172,7 @@ class WorkSpacesThinClientClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -288,7 +288,7 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.create_environment_request
 
-            return capo_workspaces_thin_client.types.create_environment_request.redact_sensitive(
+            return capo_workspaces_thin_client.types.create_environment_request._redact_sensitive(
                 input_
             )
 
@@ -297,11 +297,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.create_environment_response
 
-            return capo_workspaces_thin_client.types.create_environment_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.create_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -383,7 +383,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDevice")
         )
         input_: capo_workspaces_thin_client.types.delete_device_request.DeleteDeviceRequest = {
@@ -440,7 +440,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_workspaces_thin_client.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -501,7 +501,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterDevice")
         )
         input_: capo_workspaces_thin_client.types.deregister_device_request.DeregisterDeviceRequest = {
@@ -561,12 +561,12 @@ class WorkSpacesThinClientClient:
             import capo_workspaces_thin_client.types.get_device_response
 
             return (
-                capo_workspaces_thin_client.types.get_device_response.redact_sensitive(
+                capo_workspaces_thin_client.types.get_device_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDevice", redact_output=_redact_output),
         )
@@ -621,11 +621,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.get_environment_response
 
-            return capo_workspaces_thin_client.types.get_environment_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.get_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -675,7 +675,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSoftwareSet")
         )
         input_: capo_workspaces_thin_client.types.get_software_set_request.GetSoftwareSetRequest = {
@@ -734,11 +734,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.list_devices_response
 
-            return capo_workspaces_thin_client.types.list_devices_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.list_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDevices", redact_output=_redact_output),
         )
@@ -826,11 +826,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.list_environments_response
 
-            return capo_workspaces_thin_client.types.list_environments_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.list_environments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )
@@ -913,7 +913,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSoftwareSets")
         )
         input_: capo_workspaces_thin_client.types.list_software_sets_request.ListSoftwareSetsRequest = {}
@@ -995,11 +995,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.list_tags_for_resource_response
 
-            return capo_workspaces_thin_client.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1057,13 +1057,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.tag_resource_request
 
-            return (
-                capo_workspaces_thin_client.types.tag_resource_request.redact_sensitive(
-                    input_
-                )
+            return capo_workspaces_thin_client.types.tag_resource_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -1122,11 +1120,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.untag_resource_request
 
-            return capo_workspaces_thin_client.types.untag_resource_request.redact_sensitive(
+            return capo_workspaces_thin_client.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -1196,7 +1194,7 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.update_device_request
 
-            return capo_workspaces_thin_client.types.update_device_request.redact_sensitive(
+            return capo_workspaces_thin_client.types.update_device_request._redact_sensitive(
                 input_
             )
 
@@ -1205,11 +1203,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.update_device_response
 
-            return capo_workspaces_thin_client.types.update_device_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.update_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDevice", redact_input=_redact_input, redact_output=_redact_output
@@ -1303,7 +1301,7 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.update_environment_request
 
-            return capo_workspaces_thin_client.types.update_environment_request.redact_sensitive(
+            return capo_workspaces_thin_client.types.update_environment_request._redact_sensitive(
                 input_
             )
 
@@ -1312,11 +1310,11 @@ class WorkSpacesThinClientClient:
         ) -> dict[str, Any]:
             import capo_workspaces_thin_client.types.update_environment_response
 
-            return capo_workspaces_thin_client.types.update_environment_response.redact_sensitive(
+            return capo_workspaces_thin_client.types.update_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironment",
@@ -1388,7 +1386,7 @@ class WorkSpacesThinClientClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSoftwareSet")
         )
         input_: capo_workspaces_thin_client.types.update_software_set_request.UpdateSoftwareSetRequest = {

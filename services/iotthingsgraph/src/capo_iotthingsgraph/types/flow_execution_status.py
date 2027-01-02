@@ -11,5 +11,5 @@ FlowExecutionStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> FlowExecutionStatus:
+def _deserialize_aws_json_1_1(data: str) -> FlowExecutionStatus:
     return cast(FlowExecutionStatus, data)

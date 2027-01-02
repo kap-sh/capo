@@ -23,7 +23,7 @@ class UpdateDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDomainRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDomainRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["Name"] = value["name"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_0(value: UpdateDomainRequest) -> dict:
     import capo_voice_id.types.server_side_encryption_configuration
 
     out["ServerSideEncryptionConfiguration"] = (
-        capo_voice_id.types.server_side_encryption_configuration.serialize_aws_json_1_0(
+        capo_voice_id.types.server_side_encryption_configuration._serialize_aws_json_1_0(
             value["server_side_encryption_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateDomainRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDomainRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

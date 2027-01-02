@@ -19,7 +19,7 @@ class DescribeConfigurationAggregatorSourcesStatusResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeConfigurationAggregatorSourcesStatusResponse:
     out: DescribeConfigurationAggregatorSourcesStatusResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.aggregated_source_status_list
 
         out["aggregated_source_status_list"] = (
-            capo_config_service.types.aggregated_source_status_list.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregated_source_status_list._deserialize_aws_json_1_1(
                 data["AggregatedSourceStatusList"]
             )
         )

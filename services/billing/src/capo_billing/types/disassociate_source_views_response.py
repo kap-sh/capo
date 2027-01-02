@@ -14,7 +14,7 @@ class DisassociateSourceViewsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateSourceViewsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateSourceViewsResponse:
     out: DisassociateSourceViewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

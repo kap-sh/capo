@@ -18,7 +18,7 @@ class ReturnControlResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReturnControlResults:
+def _deserialize_json(data: dict) -> ReturnControlResults:
     out: ReturnControlResults = {}  # type: ignore[typeddict-item]
     if data.get("invocationId") is not None:
         out["invocation_id"] = data["invocationId"]
@@ -26,20 +26,20 @@ def deserialize_json(data: dict) -> ReturnControlResults:
         import capo_bedrock_agent_runtime.types.return_control_invocation_results
 
         out["return_control_invocation_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.deserialize_json(
+            capo_bedrock_agent_runtime.types.return_control_invocation_results._deserialize_json(
                 data["returnControlInvocationResults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReturnControlResults) -> dict[str, Any]:
+def _redact_sensitive(value: ReturnControlResults) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "return_control_invocation_results" in value:
         import capo_bedrock_agent_runtime.types.return_control_invocation_results
 
         out["return_control_invocation_results"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.redact_sensitive(
+            capo_bedrock_agent_runtime.types.return_control_invocation_results._redact_sensitive(
                 value["return_control_invocation_results"]
             )
         )

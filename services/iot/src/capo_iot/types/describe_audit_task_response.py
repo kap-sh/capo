@@ -31,30 +31,30 @@ class DescribeAuditTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAuditTaskResponse:
+def _deserialize_json(data: dict) -> DescribeAuditTaskResponse:
     out: DescribeAuditTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskStatus") is not None:
         import capo_iot.types.audit_task_status
 
-        out["task_status"] = capo_iot.types.audit_task_status.deserialize_json(
+        out["task_status"] = capo_iot.types.audit_task_status._deserialize_json(
             data["taskStatus"]
         )
     if data.get("taskType") is not None:
         import capo_iot.types.audit_task_type
 
-        out["task_type"] = capo_iot.types.audit_task_type.deserialize_json(
+        out["task_type"] = capo_iot.types.audit_task_type._deserialize_json(
             data["taskType"]
         )
     if data.get("taskStartTime") is not None:
         import capo_iot.types.timestamp
 
-        out["task_start_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["task_start_time"] = capo_iot.types.timestamp._deserialize_json(
             data["taskStartTime"]
         )
     if data.get("taskStatistics") is not None:
         import capo_iot.types.task_statistics
 
-        out["task_statistics"] = capo_iot.types.task_statistics.deserialize_json(
+        out["task_statistics"] = capo_iot.types.task_statistics._deserialize_json(
             data["taskStatistics"]
         )
     if data.get("scheduledAuditName") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DescribeAuditTaskResponse:
     if data.get("auditDetails") is not None:
         import capo_iot.types.audit_details
 
-        out["audit_details"] = capo_iot.types.audit_details.deserialize_json(
+        out["audit_details"] = capo_iot.types.audit_details._deserialize_json(
             data["auditDetails"]
         )
     return out

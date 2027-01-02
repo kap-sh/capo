@@ -19,38 +19,38 @@ class IsolineShapeGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IsolineShapeGeometry:
+def _deserialize_json(data: dict) -> IsolineShapeGeometry:
     out: IsolineShapeGeometry = {}  # type: ignore[typeddict-item]
     if data.get("Polygon") is not None:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.deserialize_json(
+        out["polygon"] = capo_geo_routes.types.linear_rings._deserialize_json(
             data["Polygon"]
         )
     if data.get("PolylinePolygon") is not None:
         import capo_geo_routes.types.polyline_ring_list
 
         out["polyline_polygon"] = (
-            capo_geo_routes.types.polyline_ring_list.deserialize_json(
+            capo_geo_routes.types.polyline_ring_list._deserialize_json(
                 data["PolylinePolygon"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IsolineShapeGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineShapeGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_geo_routes.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     if "polyline_polygon" in value:
         import capo_geo_routes.types.polyline_ring_list
 
         out["polyline_polygon"] = (
-            capo_geo_routes.types.polyline_ring_list.redact_sensitive(
+            capo_geo_routes.types.polyline_ring_list._redact_sensitive(
                 value["polyline_polygon"]
             )
         )

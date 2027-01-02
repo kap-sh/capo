@@ -112,12 +112,12 @@ AdditionalServiceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalServiceDetails:
+def _deserialize_json(data: dict) -> AdditionalServiceDetails:
     if data.get("github") is not None:
         import capo_devops_agent.types.registered_github_service_details
 
         return {
-            "github": capo_devops_agent.types.registered_github_service_details.deserialize_json(
+            "github": capo_devops_agent.types.registered_github_service_details._deserialize_json(
                 data["github"]
             )
         }
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_slack_service_details
 
         return {
-            "slack": capo_devops_agent.types.registered_slack_service_details.deserialize_json(
+            "slack": capo_devops_agent.types.registered_slack_service_details._deserialize_json(
                 data["slack"]
             )
         }
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_mcp_server_details
 
         return {
-            "mcpserverdatadog": capo_devops_agent.types.registered_mcp_server_details.deserialize_json(
+            "mcpserverdatadog": capo_devops_agent.types.registered_mcp_server_details._deserialize_json(
                 data["mcpserverdatadog"]
             )
         }
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_mcp_server_details
 
         return {
-            "mcpserver": capo_devops_agent.types.registered_mcp_server_details.deserialize_json(
+            "mcpserver": capo_devops_agent.types.registered_mcp_server_details._deserialize_json(
                 data["mcpserver"]
             )
         }
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_service_now_details
 
         return {
-            "servicenow": capo_devops_agent.types.registered_service_now_details.deserialize_json(
+            "servicenow": capo_devops_agent.types.registered_service_now_details._deserialize_json(
                 data["servicenow"]
             )
         }
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_git_lab_service_details
 
         return {
-            "gitlab": capo_devops_agent.types.registered_git_lab_service_details.deserialize_json(
+            "gitlab": capo_devops_agent.types.registered_git_lab_service_details._deserialize_json(
                 data["gitlab"]
             )
         }
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_mcp_server_details
 
         return {
-            "mcpserversplunk": capo_devops_agent.types.registered_mcp_server_details.deserialize_json(
+            "mcpserversplunk": capo_devops_agent.types.registered_mcp_server_details._deserialize_json(
                 data["mcpserversplunk"]
             )
         }
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_new_relic_details
 
         return {
-            "mcpservernewrelic": capo_devops_agent.types.registered_new_relic_details.deserialize_json(
+            "mcpservernewrelic": capo_devops_agent.types.registered_new_relic_details._deserialize_json(
                 data["mcpservernewrelic"]
             )
         }
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_azure_dev_ops_service_details
 
         return {
-            "azuredevops": capo_devops_agent.types.registered_azure_dev_ops_service_details.deserialize_json(
+            "azuredevops": capo_devops_agent.types.registered_azure_dev_ops_service_details._deserialize_json(
                 data["azuredevops"]
             )
         }
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_azure_identity_details
 
         return {
-            "azureidentity": capo_devops_agent.types.registered_azure_identity_details.deserialize_json(
+            "azureidentity": capo_devops_agent.types.registered_azure_identity_details._deserialize_json(
                 data["azureidentity"]
             )
         }
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_grafana_server_details
 
         return {
-            "mcpservergrafana": capo_devops_agent.types.registered_grafana_server_details.deserialize_json(
+            "mcpservergrafana": capo_devops_agent.types.registered_grafana_server_details._deserialize_json(
                 data["mcpservergrafana"]
             )
         }
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_pager_duty_details
 
         return {
-            "pagerduty": capo_devops_agent.types.registered_pager_duty_details.deserialize_json(
+            "pagerduty": capo_devops_agent.types.registered_pager_duty_details._deserialize_json(
                 data["pagerduty"]
             )
         }
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_mcp_server_sig_v4_details
 
         return {
-            "mcpserversigv4": capo_devops_agent.types.registered_mcp_server_sig_v4_details.deserialize_json(
+            "mcpserversigv4": capo_devops_agent.types.registered_mcp_server_sig_v4_details._deserialize_json(
                 data["mcpserversigv4"]
             )
         }
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_remote_agent_details
 
         return {
-            "remoteagent": capo_devops_agent.types.registered_remote_agent_details.deserialize_json(
+            "remoteagent": capo_devops_agent.types.registered_remote_agent_details._deserialize_json(
                 data["remoteagent"]
             )
         }
@@ -229,7 +229,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_remote_agent_sig_v4_details
 
         return {
-            "remoteagentsigv4": capo_devops_agent.types.registered_remote_agent_sig_v4_details.deserialize_json(
+            "remoteagentsigv4": capo_devops_agent.types.registered_remote_agent_sig_v4_details._deserialize_json(
                 data["remoteagentsigv4"]
             )
         }
@@ -237,7 +237,7 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         import capo_devops_agent.types.registered_agent_space_service_details
 
         return {
-            "agentspace": capo_devops_agent.types.registered_agent_space_service_details.deserialize_json(
+            "agentspace": capo_devops_agent.types.registered_agent_space_service_details._deserialize_json(
                 data["agentspace"]
             )
         }
@@ -252,13 +252,13 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         )
 
 
-def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcpserverdatadog" in value:
         import capo_devops_agent.types.registered_mcp_server_details
 
         out["mcpserverdatadog"] = (
-            capo_devops_agent.types.registered_mcp_server_details.redact_sensitive(
+            capo_devops_agent.types.registered_mcp_server_details._redact_sensitive(
                 value["mcpserverdatadog"]
             )
         )
@@ -266,7 +266,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_mcp_server_details
 
         out["mcpserver"] = (
-            capo_devops_agent.types.registered_mcp_server_details.redact_sensitive(
+            capo_devops_agent.types.registered_mcp_server_details._redact_sensitive(
                 value["mcpserver"]
             )
         )
@@ -274,7 +274,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_mcp_server_details
 
         out["mcpserversplunk"] = (
-            capo_devops_agent.types.registered_mcp_server_details.redact_sensitive(
+            capo_devops_agent.types.registered_mcp_server_details._redact_sensitive(
                 value["mcpserversplunk"]
             )
         )
@@ -282,7 +282,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_new_relic_details
 
         out["mcpservernewrelic"] = (
-            capo_devops_agent.types.registered_new_relic_details.redact_sensitive(
+            capo_devops_agent.types.registered_new_relic_details._redact_sensitive(
                 value["mcpservernewrelic"]
             )
         )
@@ -290,7 +290,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_mcp_server_sig_v4_details
 
         out["mcpserversigv4"] = (
-            capo_devops_agent.types.registered_mcp_server_sig_v4_details.redact_sensitive(
+            capo_devops_agent.types.registered_mcp_server_sig_v4_details._redact_sensitive(
                 value["mcpserversigv4"]
             )
         )
@@ -298,7 +298,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_remote_agent_details
 
         out["remoteagent"] = (
-            capo_devops_agent.types.registered_remote_agent_details.redact_sensitive(
+            capo_devops_agent.types.registered_remote_agent_details._redact_sensitive(
                 value["remoteagent"]
             )
         )
@@ -306,7 +306,7 @@ def redact_sensitive(value: AdditionalServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.registered_remote_agent_sig_v4_details
 
         out["remoteagentsigv4"] = (
-            capo_devops_agent.types.registered_remote_agent_sig_v4_details.redact_sensitive(
+            capo_devops_agent.types.registered_remote_agent_sig_v4_details._redact_sensitive(
                 value["remoteagentsigv4"]
             )
         )

@@ -11,9 +11,9 @@ RtmpCaptionData: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpCaptionData) -> str:
+def _serialize_json(value: RtmpCaptionData) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RtmpCaptionData:
+def _deserialize_json(data: str) -> RtmpCaptionData:
     return cast(RtmpCaptionData, data)

@@ -27,33 +27,35 @@ class NdiSourceMetadataInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NdiSourceMetadataInfo:
+def _deserialize_json(data: dict) -> NdiSourceMetadataInfo:
     out: NdiSourceMetadataInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeSource") is not None:
         import capo_mediaconnect.types.ndi_source_info
 
-        out["active_source"] = capo_mediaconnect.types.ndi_source_info.deserialize_json(
-            data["activeSource"]
+        out["active_source"] = (
+            capo_mediaconnect.types.ndi_source_info._deserialize_json(
+                data["activeSource"]
+            )
         )
     if data.get("discoveredSources") is not None:
         import capo_mediaconnect.types.__list_of_ndi_source_info
 
         out["discovered_sources"] = (
-            capo_mediaconnect.types.__list_of_ndi_source_info.deserialize_json(
+            capo_mediaconnect.types.__list_of_ndi_source_info._deserialize_json(
                 data["discoveredSources"]
             )
         )
     if data.get("mediaInfo") is not None:
         import capo_mediaconnect.types.ndi_media_info
 
-        out["media_info"] = capo_mediaconnect.types.ndi_media_info.deserialize_json(
+        out["media_info"] = capo_mediaconnect.types.ndi_media_info._deserialize_json(
             data["mediaInfo"]
         )
     if data.get("messages") is not None:
         import capo_mediaconnect.types.__list_of_message_detail
 
         out["messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.deserialize_json(
+            capo_mediaconnect.types.__list_of_message_detail._deserialize_json(
                 data["messages"]
             )
         )

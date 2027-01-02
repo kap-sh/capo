@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_eventbridge.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationDisabledException":
-            raise capo_eventbridge.errors.operation_disabled_exception.OperationDisabledException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.operation_disabled_exception.OperationDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_eventbridge.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse:
-    out: capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse = capo_eventbridge.types.list_partner_event_source_accounts_response.deserialize_aws_json_1_1(
+    out: capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse = capo_eventbridge.types.list_partner_event_source_accounts_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse:
-    out: capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse = capo_eventbridge.types.list_partner_event_source_accounts_response.deserialize_aws_json_1_1(
+    out: capo_eventbridge.types.list_partner_event_source_accounts_response.ListPartnerEventSourceAccountsResponse = capo_eventbridge.types.list_partner_event_source_accounts_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSEvents.ListPartnerEventSourceAccounts"
     body: bytes | None = json.dumps(
-        capo_eventbridge.types.list_partner_event_source_accounts_request.serialize_aws_json_1_1(
+        capo_eventbridge.types.list_partner_event_source_accounts_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

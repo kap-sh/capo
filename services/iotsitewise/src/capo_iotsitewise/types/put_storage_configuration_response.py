@@ -47,12 +47,12 @@ class PutStorageConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
+def _deserialize_json(data: dict) -> PutStorageConfigurationResponse:
     out: PutStorageConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:
         import capo_iotsitewise.types.storage_type
 
-        out["storage_type"] = capo_iotsitewise.types.storage_type.deserialize_json(
+        out["storage_type"] = capo_iotsitewise.types.storage_type._deserialize_json(
             data["storageType"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
         import capo_iotsitewise.types.multi_layer_storage
 
         out["multi_layer_storage"] = (
-            capo_iotsitewise.types.multi_layer_storage.deserialize_json(
+            capo_iotsitewise.types.multi_layer_storage._deserialize_json(
                 data["multiLayerStorage"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
         import capo_iotsitewise.types.disassociated_data_storage_state
 
         out["disassociated_data_storage"] = (
-            capo_iotsitewise.types.disassociated_data_storage_state.deserialize_json(
+            capo_iotsitewise.types.disassociated_data_storage_state._deserialize_json(
                 data["disassociatedDataStorage"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
         import capo_iotsitewise.types.retention_period
 
         out["retention_period"] = (
-            capo_iotsitewise.types.retention_period.deserialize_json(
+            capo_iotsitewise.types.retention_period._deserialize_json(
                 data["retentionPeriod"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
         import capo_iotsitewise.types.configuration_status
 
         out["configuration_status"] = (
-            capo_iotsitewise.types.configuration_status.deserialize_json(
+            capo_iotsitewise.types.configuration_status._deserialize_json(
                 data["configurationStatus"]
             )
         )
@@ -100,14 +100,14 @@ def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
     if data.get("warmTier") is not None:
         import capo_iotsitewise.types.warm_tier_state
 
-        out["warm_tier"] = capo_iotsitewise.types.warm_tier_state.deserialize_json(
+        out["warm_tier"] = capo_iotsitewise.types.warm_tier_state._deserialize_json(
             data["warmTier"]
         )
     if data.get("warmTierRetentionPeriod") is not None:
         import capo_iotsitewise.types.warm_tier_retention_period
 
         out["warm_tier_retention_period"] = (
-            capo_iotsitewise.types.warm_tier_retention_period.deserialize_json(
+            capo_iotsitewise.types.warm_tier_retention_period._deserialize_json(
                 data["warmTierRetentionPeriod"]
             )
         )

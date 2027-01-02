@@ -11,21 +11,21 @@ JobWatermarks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobWatermarks) -> list:
+def _serialize_json(value: JobWatermarks) -> list:
     import capo_elastic_transcoder.types.job_watermark
 
     out: list = []
     for item in value:
-        out.append(capo_elastic_transcoder.types.job_watermark.serialize_json(item))
+        out.append(capo_elastic_transcoder.types.job_watermark._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> JobWatermarks:
+def _deserialize_json(data: list) -> JobWatermarks:
     import capo_elastic_transcoder.types.job_watermark
 
     out: JobWatermarks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.job_watermark.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.job_watermark._deserialize_json(item))
     return out

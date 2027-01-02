@@ -16,21 +16,21 @@ class DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration,
 ) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list
 
     out["fields"] = (
-        capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list.serialize_json(
+        capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list._serialize_json(
             value["fields"]
         )
     )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration:
     out: DataIntegrationFlowFieldPriorityDedupeStrategyConfiguration = {}  # type: ignore[typeddict-item]
@@ -38,7 +38,7 @@ def deserialize_json(
         import capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list
 
         out["fields"] = (
-            capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list.deserialize_json(
+            capo_supplychain.types.data_integration_flow_field_priority_dedupe_field_list._deserialize_json(
                 data["fields"]
             )
         )

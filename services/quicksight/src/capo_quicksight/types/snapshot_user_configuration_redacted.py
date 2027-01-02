@@ -16,13 +16,13 @@ class SnapshotUserConfigurationRedacted(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnapshotUserConfigurationRedacted:
+def _deserialize_json(data: dict) -> SnapshotUserConfigurationRedacted:
     out: SnapshotUserConfigurationRedacted = {}  # type: ignore[typeddict-item]
     if data.get("AnonymousUsers") is not None:
         import capo_quicksight.types.snapshot_anonymous_user_redacted_list
 
         out["anonymous_users"] = (
-            capo_quicksight.types.snapshot_anonymous_user_redacted_list.deserialize_json(
+            capo_quicksight.types.snapshot_anonymous_user_redacted_list._deserialize_json(
                 data["AnonymousUsers"]
             )
         )

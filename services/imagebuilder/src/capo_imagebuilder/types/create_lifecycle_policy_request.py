@@ -45,7 +45,7 @@ class CreateLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLifecyclePolicyRequest) -> dict:
+def _serialize_json(value: CreateLifecyclePolicyRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -53,35 +53,35 @@ def serialize_json(value: CreateLifecyclePolicyRequest) -> dict:
     if "status" in value:
         import capo_imagebuilder.types.lifecycle_policy_status
 
-        out["status"] = capo_imagebuilder.types.lifecycle_policy_status.serialize_json(
+        out["status"] = capo_imagebuilder.types.lifecycle_policy_status._serialize_json(
             value["status"]
         )
     out["executionRole"] = value["execution_role"]
     import capo_imagebuilder.types.lifecycle_policy_resource_type
 
     out["resourceType"] = (
-        capo_imagebuilder.types.lifecycle_policy_resource_type.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_imagebuilder.types.lifecycle_policy_details
 
     out["policyDetails"] = (
-        capo_imagebuilder.types.lifecycle_policy_details.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_details._serialize_json(
             value["policy_details"]
         )
     )
     import capo_imagebuilder.types.lifecycle_policy_resource_selection
 
     out["resourceSelection"] = (
-        capo_imagebuilder.types.lifecycle_policy_resource_selection.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_resource_selection._serialize_json(
             value["resource_selection"]
         )
     )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]

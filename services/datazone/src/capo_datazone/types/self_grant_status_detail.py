@@ -20,7 +20,7 @@ class SelfGrantStatusDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SelfGrantStatusDetail:
+def _deserialize_json(data: dict) -> SelfGrantStatusDetail:
     out: SelfGrantStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:
         out["database_name"] = data["databaseName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SelfGrantStatusDetail:
     if data.get("status") is not None:
         import capo_datazone.types.self_grant_status
 
-        out["status"] = capo_datazone.types.self_grant_status.deserialize_json(
+        out["status"] = capo_datazone.types.self_grant_status._deserialize_json(
             data["status"]
         )
     else:

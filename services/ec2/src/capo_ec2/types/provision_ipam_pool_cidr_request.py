@@ -40,7 +40,7 @@ class ProvisionIpamPoolCidrRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ProvisionIpamPoolCidrRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -53,7 +53,7 @@ def serialize_ec2_query(
     if "cidr_authorization_context" in value:
         import capo_ec2.types.ipam_cidr_authorization_context
 
-        capo_ec2.types.ipam_cidr_authorization_context.serialize_ec2_query(
+        capo_ec2.types.ipam_cidr_authorization_context._serialize_ec2_query(
             value["cidr_authorization_context"],
             pairs,
             f"{key_prefix}CidrAuthorizationContext",
@@ -65,7 +65,7 @@ def serialize_ec2_query(
     if "verification_method" in value:
         import capo_ec2.types.verification_method
 
-        capo_ec2.types.verification_method.serialize_ec2_query(
+        capo_ec2.types.verification_method._serialize_ec2_query(
             value["verification_method"], pairs, f"{key_prefix}VerificationMethod"
         )
     if "ipam_external_resource_verification_token_id" in value:

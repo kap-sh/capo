@@ -8,6 +8,6 @@ class DisassociateFromMasterAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateFromMasterAccountResponse:
+def _deserialize_json(data: dict) -> DisassociateFromMasterAccountResponse:
     out: DisassociateFromMasterAccountResponse = {}  # type: ignore[typeddict-item]
     return out

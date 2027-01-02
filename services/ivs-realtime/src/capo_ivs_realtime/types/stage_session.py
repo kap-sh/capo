@@ -19,18 +19,20 @@ class StageSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StageSession:
+def _deserialize_json(data: dict) -> StageSession:
     out: StageSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
     if data.get("startTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["start_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["start_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["end_time"] = capo_ivs_realtime.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs_realtime.types.time._deserialize_json(
+            data["endTime"]
+        )
     return out

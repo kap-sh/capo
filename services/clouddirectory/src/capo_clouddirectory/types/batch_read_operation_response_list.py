@@ -11,7 +11,7 @@ BatchReadOperationResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchReadOperationResponseList:
+def _deserialize_json(data: list) -> BatchReadOperationResponseList:
     import capo_clouddirectory.types.batch_read_operation_response
 
     out: BatchReadOperationResponseList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchReadOperationResponseList:
         if item is None:
             continue
         out.append(
-            capo_clouddirectory.types.batch_read_operation_response.deserialize_json(
+            capo_clouddirectory.types.batch_read_operation_response._deserialize_json(
                 item
             )
         )

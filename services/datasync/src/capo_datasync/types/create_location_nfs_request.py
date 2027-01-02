@@ -26,50 +26,50 @@ class CreateLocationNfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationNfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationNfsRequest) -> dict:
     out: dict = {}
     out["Subdirectory"] = value["subdirectory"]
     out["ServerHostname"] = value["server_hostname"]
     import capo_datasync.types.on_prem_config
 
-    out["OnPremConfig"] = capo_datasync.types.on_prem_config.serialize_aws_json_1_1(
+    out["OnPremConfig"] = capo_datasync.types.on_prem_config._serialize_aws_json_1_1(
         value["on_prem_config"]
     )
     if "mount_options" in value:
         import capo_datasync.types.nfs_mount_options
 
         out["MountOptions"] = (
-            capo_datasync.types.nfs_mount_options.serialize_aws_json_1_1(
+            capo_datasync.types.nfs_mount_options._serialize_aws_json_1_1(
                 value["mount_options"]
             )
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationNfsRequest) -> dict:
+def _serialize_cbor(value: CreateLocationNfsRequest) -> dict:
     out: dict = {}
     out["Subdirectory"] = value["subdirectory"]
     out["ServerHostname"] = value["server_hostname"]
     import capo_datasync.types.on_prem_config
 
-    out["OnPremConfig"] = capo_datasync.types.on_prem_config.serialize_cbor(
+    out["OnPremConfig"] = capo_datasync.types.on_prem_config._serialize_cbor(
         value["on_prem_config"]
     )
     if "mount_options" in value:
         import capo_datasync.types.nfs_mount_options
 
-        out["MountOptions"] = capo_datasync.types.nfs_mount_options.serialize_cbor(
+        out["MountOptions"] = capo_datasync.types.nfs_mount_options._serialize_cbor(
             value["mount_options"]
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     return out

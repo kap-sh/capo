@@ -10,9 +10,9 @@ Mpeg2Syntax: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2Syntax) -> str:
+def _serialize_json(value: Mpeg2Syntax) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2Syntax:
+def _deserialize_json(data: str) -> Mpeg2Syntax:
     return cast(Mpeg2Syntax, data)

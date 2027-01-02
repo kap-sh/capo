@@ -56,7 +56,7 @@ class Addon(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Addon:
+def _deserialize_json(data: dict) -> Addon:
     out: Addon = {}  # type: ignore[typeddict-item]
     if data.get("addonName") is not None:
         out["addon_name"] = data["addonName"]
@@ -65,23 +65,25 @@ def deserialize_json(data: dict) -> Addon:
     if data.get("status") is not None:
         import capo_eks.types.addon_status
 
-        out["status"] = capo_eks.types.addon_status.deserialize_json(data["status"])
+        out["status"] = capo_eks.types.addon_status._deserialize_json(data["status"])
     if data.get("addonVersion") is not None:
         out["addon_version"] = data["addonVersion"]
     if data.get("health") is not None:
         import capo_eks.types.addon_health
 
-        out["health"] = capo_eks.types.addon_health.deserialize_json(data["health"])
+        out["health"] = capo_eks.types.addon_health._deserialize_json(data["health"])
     if data.get("addonArn") is not None:
         out["addon_arn"] = data["addonArn"]
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("serviceAccountRoleArn") is not None:
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> Addon:
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("publisher") is not None:
         out["publisher"] = data["publisher"]
     if data.get("owner") is not None:
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> Addon:
         import capo_eks.types.marketplace_information
 
         out["marketplace_information"] = (
-            capo_eks.types.marketplace_information.deserialize_json(
+            capo_eks.types.marketplace_information._deserialize_json(
                 data["marketplaceInformation"]
             )
         )
@@ -107,14 +109,14 @@ def deserialize_json(data: dict) -> Addon:
     if data.get("podIdentityAssociations") is not None:
         import capo_eks.types.string_list
 
-        out["pod_identity_associations"] = capo_eks.types.string_list.deserialize_json(
+        out["pod_identity_associations"] = capo_eks.types.string_list._deserialize_json(
             data["podIdentityAssociations"]
         )
     if data.get("namespaceConfig") is not None:
         import capo_eks.types.addon_namespace_config_response
 
         out["namespace_config"] = (
-            capo_eks.types.addon_namespace_config_response.deserialize_json(
+            capo_eks.types.addon_namespace_config_response._deserialize_json(
                 data["namespaceConfig"]
             )
         )

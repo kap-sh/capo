@@ -9,9 +9,9 @@ IncompatibleValuesPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncompatibleValuesPolicy) -> str:
+def _serialize_json(value: IncompatibleValuesPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IncompatibleValuesPolicy:
+def _deserialize_json(data: str) -> IncompatibleValuesPolicy:
     return cast(IncompatibleValuesPolicy, data)

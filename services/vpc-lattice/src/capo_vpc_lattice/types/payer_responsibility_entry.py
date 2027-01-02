@@ -21,13 +21,13 @@ class PayerResponsibilityEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PayerResponsibilityEntry:
+def _deserialize_json(data: dict) -> PayerResponsibilityEntry:
     out: PayerResponsibilityEntry = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_vpc_lattice.types.payer_responsibility_scope
 
         out["scope"] = (
-            capo_vpc_lattice.types.payer_responsibility_scope.deserialize_json(
+            capo_vpc_lattice.types.payer_responsibility_scope._deserialize_json(
                 data["scope"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> PayerResponsibilityEntry:
         import capo_vpc_lattice.types.payer_responsibility_payer
 
         out["payer_responsibility_type"] = (
-            capo_vpc_lattice.types.payer_responsibility_payer.deserialize_json(
+            capo_vpc_lattice.types.payer_responsibility_payer._deserialize_json(
                 data["payerResponsibilityType"]
             )
         )

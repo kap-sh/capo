@@ -16,6 +16,6 @@ class DeleteAccountAuditConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccountAuditConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteAccountAuditConfigurationRequest) -> dict:
     out: dict = {}
     return out

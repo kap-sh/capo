@@ -27,13 +27,13 @@ class AccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccountSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AccountSummary:
     out: AccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         import capo_partnercentral_selling.types.industry
 
         out["industry"] = (
-            capo_partnercentral_selling.types.industry.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._deserialize_aws_json_1_0(
                 data["Industry"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_0(data: dict) -> AccountSummary:
         import capo_partnercentral_selling.types.address_summary
 
         out["address"] = (
-            capo_partnercentral_selling.types.address_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.address_summary._deserialize_aws_json_1_0(
                 data["Address"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AccountSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AccountSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"
@@ -66,7 +66,7 @@ def redact_sensitive(value: AccountSummary) -> dict[str, Any]:
         import capo_partnercentral_selling.types.address_summary
 
         out["address"] = (
-            capo_partnercentral_selling.types.address_summary.redact_sensitive(
+            capo_partnercentral_selling.types.address_summary._redact_sensitive(
                 value["address"]
             )
         )

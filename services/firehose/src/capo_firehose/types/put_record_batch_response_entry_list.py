@@ -11,7 +11,7 @@ PutRecordBatchResponseEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PutRecordBatchResponseEntryList:
+def _deserialize_aws_json_1_1(data: list) -> PutRecordBatchResponseEntryList:
     import capo_firehose.types.put_record_batch_response_entry
 
     out: PutRecordBatchResponseEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PutRecordBatchResponseEntryList:
         if item is None:
             continue
         out.append(
-            capo_firehose.types.put_record_batch_response_entry.deserialize_aws_json_1_1(
+            capo_firehose.types.put_record_batch_response_entry._deserialize_aws_json_1_1(
                 item
             )
         )

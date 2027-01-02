@@ -14,7 +14,7 @@ class PopulateIdMappingTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PopulateIdMappingTableOutput:
+def _deserialize_json(data: dict) -> PopulateIdMappingTableOutput:
     out: PopulateIdMappingTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("idMappingJobId") is not None:
         out["id_mapping_job_id"] = data["idMappingJobId"]

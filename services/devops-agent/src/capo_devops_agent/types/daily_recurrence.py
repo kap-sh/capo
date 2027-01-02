@@ -8,11 +8,11 @@ class DailyRecurrence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DailyRecurrence) -> dict:
+def _serialize_json(value: DailyRecurrence) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> DailyRecurrence:
+def _deserialize_json(data: dict) -> DailyRecurrence:
     out: DailyRecurrence = {}  # type: ignore[typeddict-item]
     return out

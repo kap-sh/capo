@@ -38,7 +38,7 @@ class HubInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HubInfo:
+def _deserialize_aws_json_1_1(data: dict) -> HubInfo:
     out: HubInfo = {}  # type: ignore[typeddict-item]
     if data.get("HubName") is not None:
         out["hub_name"] = data["HubName"]
@@ -52,27 +52,27 @@ def deserialize_aws_json_1_1(data: dict) -> HubInfo:
         import capo_sagemaker.types.hub_search_keyword_list
 
         out["hub_search_keywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_search_keyword_list._deserialize_aws_json_1_1(
                 data["HubSearchKeywords"]
             )
         )
     if data.get("HubStatus") is not None:
         import capo_sagemaker.types.hub_status
 
-        out["hub_status"] = capo_sagemaker.types.hub_status.deserialize_aws_json_1_1(
+        out["hub_status"] = capo_sagemaker.types.hub_status._deserialize_aws_json_1_1(
             data["HubStatus"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

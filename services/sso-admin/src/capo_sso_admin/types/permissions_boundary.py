@@ -21,13 +21,13 @@ class PermissionsBoundary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PermissionsBoundary) -> dict:
+def _serialize_aws_json_1_1(value: PermissionsBoundary) -> dict:
     out: dict = {}
     if "customer_managed_policy_reference" in value:
         import capo_sso_admin.types.customer_managed_policy_reference
 
         out["CustomerManagedPolicyReference"] = (
-            capo_sso_admin.types.customer_managed_policy_reference.serialize_aws_json_1_1(
+            capo_sso_admin.types.customer_managed_policy_reference._serialize_aws_json_1_1(
                 value["customer_managed_policy_reference"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: PermissionsBoundary) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PermissionsBoundary:
+def _deserialize_aws_json_1_1(data: dict) -> PermissionsBoundary:
     out: PermissionsBoundary = {}  # type: ignore[typeddict-item]
     if data.get("CustomerManagedPolicyReference") is not None:
         import capo_sso_admin.types.customer_managed_policy_reference
 
         out["customer_managed_policy_reference"] = (
-            capo_sso_admin.types.customer_managed_policy_reference.deserialize_aws_json_1_1(
+            capo_sso_admin.types.customer_managed_policy_reference._deserialize_aws_json_1_1(
                 data["CustomerManagedPolicyReference"]
             )
         )

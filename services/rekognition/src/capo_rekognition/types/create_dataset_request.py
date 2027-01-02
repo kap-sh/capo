@@ -23,26 +23,26 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     if "dataset_source" in value:
         import capo_rekognition.types.dataset_source
 
         out["DatasetSource"] = (
-            capo_rekognition.types.dataset_source.serialize_aws_json_1_1(
+            capo_rekognition.types.dataset_source._serialize_aws_json_1_1(
                 value["dataset_source"]
             )
         )
     import capo_rekognition.types.dataset_type
 
-    out["DatasetType"] = capo_rekognition.types.dataset_type.serialize_aws_json_1_1(
+    out["DatasetType"] = capo_rekognition.types.dataset_type._serialize_aws_json_1_1(
         value["dataset_type"]
     )
     out["ProjectArn"] = value["project_arn"]
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

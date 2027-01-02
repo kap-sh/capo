@@ -12,9 +12,9 @@ IpamManagementState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> IpamManagementState:
+def _from_ec2_query_text(text: str) -> IpamManagementState:
     return cast(IpamManagementState, text)
 
 
-def deserialize_ec2_query(el: Element) -> IpamManagementState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpamManagementState:
+    return _from_ec2_query_text(el.text or "")

@@ -22,7 +22,7 @@ class KeyPairCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyPairCredentials) -> dict:
+def _serialize_json(value: KeyPairCredentials) -> dict:
     out: dict = {}
     out["KeyPairUsername"] = value["key_pair_username"]
     out["PrivateKey"] = value["private_key"]
@@ -31,7 +31,7 @@ def serialize_json(value: KeyPairCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: KeyPairCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: KeyPairCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:
         out["private_key"] = "*** Sensitive Data Redacted ***"

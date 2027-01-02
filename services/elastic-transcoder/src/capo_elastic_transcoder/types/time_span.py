@@ -16,7 +16,7 @@ class TimeSpan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSpan) -> dict:
+def _serialize_json(value: TimeSpan) -> dict:
     out: dict = {}
     if "start_time" in value:
         out["StartTime"] = value["start_time"]
@@ -25,7 +25,7 @@ def serialize_json(value: TimeSpan) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimeSpan:
+def _deserialize_json(data: dict) -> TimeSpan:
     out: TimeSpan = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]

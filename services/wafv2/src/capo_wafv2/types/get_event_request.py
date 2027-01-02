@@ -20,11 +20,11 @@ class GetEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["EventId"] = value["event_id"]
     out["WebAclArn"] = value["web_acl_arn"]
     return out

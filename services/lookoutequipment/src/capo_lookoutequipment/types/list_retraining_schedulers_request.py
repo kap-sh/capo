@@ -27,7 +27,7 @@ class ListRetrainingSchedulersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRetrainingSchedulersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRetrainingSchedulersRequest) -> dict:
     out: dict = {}
     if "model_name_begins_with" in value:
         out["ModelNameBeginsWith"] = value["model_name_begins_with"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: ListRetrainingSchedulersRequest) -> dict:
         import capo_lookoutequipment.types.retraining_scheduler_status
 
         out["Status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.retraining_scheduler_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

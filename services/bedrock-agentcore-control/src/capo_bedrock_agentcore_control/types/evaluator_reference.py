@@ -22,7 +22,7 @@ EvaluatorReference: TypeAlias = EvaluatorReferenceEvaluatorIdMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorReference) -> dict:
+def _serialize_json(value: EvaluatorReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluatorReference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: EvaluatorReference) -> dict:
         raise SerializationError("EvaluatorReference: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluatorReference:
+def _deserialize_json(data: dict) -> EvaluatorReference:
     if data.get("evaluatorId") is not None:
         return {"evaluatorId": data["evaluatorId"]}
     else:

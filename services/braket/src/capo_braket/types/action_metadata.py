@@ -13,7 +13,7 @@ class ActionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionMetadata:
+def _deserialize_json(data: dict) -> ActionMetadata:
     out: ActionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         out["action_type"] = data["actionType"]

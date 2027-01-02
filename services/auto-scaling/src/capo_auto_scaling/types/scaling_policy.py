@@ -85,7 +85,7 @@ class ScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScalingPolicy:
+def _deserialize_query(el: Element) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")
     if child_auto_scaling_group_name is not None:
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> ScalingPolicy:
         import capo_auto_scaling.types.step_adjustments
 
         out["step_adjustments"] = (
-            capo_auto_scaling.types.step_adjustments.deserialize_query(
+            capo_auto_scaling.types.step_adjustments._deserialize_query(
                 child_step_adjustments
             )
         )
@@ -135,13 +135,13 @@ def deserialize_query(el: Element) -> ScalingPolicy:
     if child_alarms is not None:
         import capo_auto_scaling.types.alarms
 
-        out["alarms"] = capo_auto_scaling.types.alarms.deserialize_query(child_alarms)
+        out["alarms"] = capo_auto_scaling.types.alarms._deserialize_query(child_alarms)
     child_target_tracking_configuration = el.find("TargetTrackingConfiguration")
     if child_target_tracking_configuration is not None:
         import capo_auto_scaling.types.target_tracking_configuration
 
         out["target_tracking_configuration"] = (
-            capo_auto_scaling.types.target_tracking_configuration.deserialize_query(
+            capo_auto_scaling.types.target_tracking_configuration._deserialize_query(
                 child_target_tracking_configuration
             )
         )
@@ -153,7 +153,7 @@ def deserialize_query(el: Element) -> ScalingPolicy:
         import capo_auto_scaling.types.predictive_scaling_configuration
 
         out["predictive_scaling_configuration"] = (
-            capo_auto_scaling.types.predictive_scaling_configuration.deserialize_query(
+            capo_auto_scaling.types.predictive_scaling_configuration._deserialize_query(
                 child_predictive_scaling_configuration
             )
         )

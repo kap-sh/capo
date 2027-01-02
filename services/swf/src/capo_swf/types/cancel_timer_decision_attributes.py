@@ -14,7 +14,7 @@ class CancelTimerDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelTimerDecisionAttributes) -> dict:
+def _serialize_aws_json_1_0(value: CancelTimerDecisionAttributes) -> dict:
     out: dict = {}
     out["timerId"] = value["timer_id"]
     return out

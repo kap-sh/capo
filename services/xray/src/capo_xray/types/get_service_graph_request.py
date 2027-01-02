@@ -25,14 +25,14 @@ class GetServiceGraphRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceGraphRequest) -> dict:
+def _serialize_json(value: GetServiceGraphRequest) -> dict:
     out: dict = {}
     import capo_xray.types.timestamp
 
-    out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_xray.types.timestamp._serialize_json(value["start_time"])
     import capo_xray.types.timestamp
 
-    out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_xray.types.timestamp._serialize_json(value["end_time"])
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
     if "group_arn" in value:

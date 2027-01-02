@@ -28,7 +28,7 @@ class LoRaWANUpdateGatewayTaskCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANUpdateGatewayTaskCreate) -> dict:
+def _serialize_json(value: LoRaWANUpdateGatewayTaskCreate) -> dict:
     out: dict = {}
     if "update_signature" in value:
         out["UpdateSignature"] = value["update_signature"]
@@ -38,7 +38,7 @@ def serialize_json(value: LoRaWANUpdateGatewayTaskCreate) -> dict:
         import capo_iot_wireless.types.lo_ra_wan_gateway_version
 
         out["CurrentVersion"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_version._serialize_json(
                 value["current_version"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_json(value: LoRaWANUpdateGatewayTaskCreate) -> dict:
         import capo_iot_wireless.types.lo_ra_wan_gateway_version
 
         out["UpdateVersion"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_version._serialize_json(
                 value["update_version"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANUpdateGatewayTaskCreate:
+def _deserialize_json(data: dict) -> LoRaWANUpdateGatewayTaskCreate:
     out: LoRaWANUpdateGatewayTaskCreate = {}  # type: ignore[typeddict-item]
     if data.get("UpdateSignature") is not None:
         out["update_signature"] = data["UpdateSignature"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> LoRaWANUpdateGatewayTaskCreate:
         import capo_iot_wireless.types.lo_ra_wan_gateway_version
 
         out["current_version"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_version._deserialize_json(
                 data["CurrentVersion"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> LoRaWANUpdateGatewayTaskCreate:
         import capo_iot_wireless.types.lo_ra_wan_gateway_version
 
         out["update_version"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_version._deserialize_json(
                 data["UpdateVersion"]
             )
         )

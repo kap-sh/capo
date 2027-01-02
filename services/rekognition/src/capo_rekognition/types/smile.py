@@ -17,7 +17,7 @@ class Smile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Smile:
+def _deserialize_aws_json_1_1(data: dict) -> Smile:
     out: Smile = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

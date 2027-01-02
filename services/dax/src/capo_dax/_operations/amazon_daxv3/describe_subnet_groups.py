@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_dax.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_dax.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SubnetGroupNotFoundFault":
-            raise capo_dax.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_dax.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dax.types.describe_subnet_groups_response.DescribeSubnetGroupsResponse:
     out: capo_dax.types.describe_subnet_groups_response.DescribeSubnetGroupsResponse = (
-        capo_dax.types.describe_subnet_groups_response.deserialize_aws_json_1_1(
+        capo_dax.types.describe_subnet_groups_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dax.types.describe_subnet_groups_response.DescribeSubnetGroupsResponse:
     out: capo_dax.types.describe_subnet_groups_response.DescribeSubnetGroupsResponse = (
-        capo_dax.types.describe_subnet_groups_response.deserialize_aws_json_1_1(
+        capo_dax.types.describe_subnet_groups_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonDAXV3.DescribeSubnetGroups"
     body: bytes | None = json.dumps(
-        capo_dax.types.describe_subnet_groups_request.serialize_aws_json_1_1(input_),
+        capo_dax.types.describe_subnet_groups_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -9,9 +9,9 @@ DataSourceLevelMetricsConfig: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceLevelMetricsConfig) -> str:
+def _serialize_json(value: DataSourceLevelMetricsConfig) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSourceLevelMetricsConfig:
+def _deserialize_json(data: str) -> DataSourceLevelMetricsConfig:
     return cast(DataSourceLevelMetricsConfig, data)

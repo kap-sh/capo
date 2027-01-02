@@ -14,7 +14,7 @@ class CyclicConnectionFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CyclicConnectionFlowValidationDetails:
+def _deserialize_json(data: dict) -> CyclicConnectionFlowValidationDetails:
     out: CyclicConnectionFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

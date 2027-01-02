@@ -11,10 +11,10 @@ CisScanConfigurationArnFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanConfigurationArnFilterList) -> list:
+def _serialize_json(value: CisScanConfigurationArnFilterList) -> list:
     import capo_inspector2.types.cis_string_filter
 
     out: list = []
     for item in value:
-        out.append(capo_inspector2.types.cis_string_filter.serialize_json(item))
+        out.append(capo_inspector2.types.cis_string_filter._serialize_json(item))
     return out

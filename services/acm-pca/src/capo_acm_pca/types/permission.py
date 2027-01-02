@@ -29,14 +29,14 @@ class Permission(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Permission:
+def _deserialize_aws_json_1_1(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
         out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("Principal") is not None:
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Permission:
     if data.get("Actions") is not None:
         import capo_acm_pca.types.action_list
 
-        out["actions"] = capo_acm_pca.types.action_list.deserialize_aws_json_1_1(
+        out["actions"] = capo_acm_pca.types.action_list._deserialize_aws_json_1_1(
             data["Actions"]
         )
     if data.get("Policy") is not None:
@@ -55,14 +55,14 @@ def deserialize_aws_json_1_1(data: dict) -> Permission:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Permission:
+def _deserialize_cbor(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
         out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
     if data.get("CreatedAt") is not None:
         import capo_acm_pca.types.t_stamp
 
-        out["created_at"] = capo_acm_pca.types.t_stamp.deserialize_cbor(
+        out["created_at"] = capo_acm_pca.types.t_stamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("Principal") is not None:
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> Permission:
     if data.get("Actions") is not None:
         import capo_acm_pca.types.action_list
 
-        out["actions"] = capo_acm_pca.types.action_list.deserialize_cbor(
+        out["actions"] = capo_acm_pca.types.action_list._deserialize_cbor(
             data["Actions"]
         )
     if data.get("Policy") is not None:

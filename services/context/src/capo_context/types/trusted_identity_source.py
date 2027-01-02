@@ -30,7 +30,7 @@ TrustedIdentitySource: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrustedIdentitySource) -> dict:
+def _serialize_cbor(value: TrustedIdentitySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TrustedIdentitySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_cbor(value: TrustedIdentitySource) -> dict:
         raise SerializationError("TrustedIdentitySource: no variant present")
 
 
-def deserialize_cbor(data: dict) -> TrustedIdentitySource:
+def _deserialize_cbor(data: dict) -> TrustedIdentitySource:
     if data.get("identityStoreArn") is not None:
         return {"identityStoreArn": data["identityStoreArn"]}
     elif data.get("identityProviderArn") is not None:

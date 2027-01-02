@@ -26,7 +26,7 @@ class PackageListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageListItem:
+def _deserialize_json(data: dict) -> PackageListItem:
     out: PackageListItem = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:
         out["package_id"] = data["PackageId"]
@@ -37,11 +37,11 @@ def deserialize_json(data: dict) -> PackageListItem:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     return out

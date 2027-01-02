@@ -20,32 +20,32 @@ class ComparisonControls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparisonControls) -> dict:
+def _serialize_json(value: ComparisonControls) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_rule_column_list
 
     out["allowedLiteralComparisonColumns"] = (
-        capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
             value["allowed_literal_comparison_columns"]
         )
     )
     import capo_cleanrooms.types.analysis_rule_column_list
 
     out["allowedColumnComparisonColumns"] = (
-        capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
             value["allowed_column_comparison_columns"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ComparisonControls:
+def _deserialize_json(data: dict) -> ComparisonControls:
     out: ComparisonControls = {}  # type: ignore[typeddict-item]
     if data.get("allowedLiteralComparisonColumns") is not None:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["allowed_literal_comparison_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["allowedLiteralComparisonColumns"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ComparisonControls:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["allowed_column_comparison_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["allowedColumnComparisonColumns"]
             )
         )

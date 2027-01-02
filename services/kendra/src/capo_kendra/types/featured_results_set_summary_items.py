@@ -11,7 +11,7 @@ FeaturedResultsSetSummaryItems: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FeaturedResultsSetSummaryItems:
+def _deserialize_aws_json_1_1(data: list) -> FeaturedResultsSetSummaryItems:
     import capo_kendra.types.featured_results_set_summary
 
     out: FeaturedResultsSetSummaryItems = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FeaturedResultsSetSummaryItems:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.featured_results_set_summary.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_summary._deserialize_aws_json_1_1(
                 item
             )
         )

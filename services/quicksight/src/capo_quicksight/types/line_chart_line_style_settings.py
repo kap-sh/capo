@@ -27,26 +27,26 @@ class LineChartLineStyleSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineChartLineStyleSettings) -> dict:
+def _serialize_json(value: LineChartLineStyleSettings) -> dict:
     out: dict = {}
     if "line_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["LineVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["LineVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["line_visibility"]
         )
     if "line_interpolation" in value:
         import capo_quicksight.types.line_interpolation
 
         out["LineInterpolation"] = (
-            capo_quicksight.types.line_interpolation.serialize_json(
+            capo_quicksight.types.line_interpolation._serialize_json(
                 value["line_interpolation"]
             )
         )
     if "line_style" in value:
         import capo_quicksight.types.line_chart_line_style
 
-        out["LineStyle"] = capo_quicksight.types.line_chart_line_style.serialize_json(
+        out["LineStyle"] = capo_quicksight.types.line_chart_line_style._serialize_json(
             value["line_style"]
         )
     if "line_width" in value:
@@ -54,19 +54,19 @@ def serialize_json(value: LineChartLineStyleSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LineChartLineStyleSettings:
+def _deserialize_json(data: dict) -> LineChartLineStyleSettings:
     out: LineChartLineStyleSettings = {}  # type: ignore[typeddict-item]
     if data.get("LineVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["line_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["line_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["LineVisibility"]
         )
     if data.get("LineInterpolation") is not None:
         import capo_quicksight.types.line_interpolation
 
         out["line_interpolation"] = (
-            capo_quicksight.types.line_interpolation.deserialize_json(
+            capo_quicksight.types.line_interpolation._deserialize_json(
                 data["LineInterpolation"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> LineChartLineStyleSettings:
         import capo_quicksight.types.line_chart_line_style
 
         out["line_style"] = (
-            capo_quicksight.types.line_chart_line_style.deserialize_json(
+            capo_quicksight.types.line_chart_line_style._deserialize_json(
                 data["LineStyle"]
             )
         )

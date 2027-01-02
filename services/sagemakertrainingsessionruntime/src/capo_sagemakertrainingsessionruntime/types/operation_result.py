@@ -58,12 +58,12 @@ OperationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OperationResult:
+def _deserialize_json(data: dict) -> OperationResult:
     if data.get("forward") is not None:
         import capo_sagemakertrainingsessionruntime.types.forward_result
 
         return {
-            "forward": capo_sagemakertrainingsessionruntime.types.forward_result.deserialize_json(
+            "forward": capo_sagemakertrainingsessionruntime.types.forward_result._deserialize_json(
                 data["forward"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> OperationResult:
         import capo_sagemakertrainingsessionruntime.types.forward_backward_result
 
         return {
-            "forwardBackward": capo_sagemakertrainingsessionruntime.types.forward_backward_result.deserialize_json(
+            "forwardBackward": capo_sagemakertrainingsessionruntime.types.forward_backward_result._deserialize_json(
                 data["forwardBackward"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> OperationResult:
         import capo_sagemakertrainingsessionruntime.types.optimizer_step_result
 
         return {
-            "optimizerStep": capo_sagemakertrainingsessionruntime.types.optimizer_step_result.deserialize_json(
+            "optimizerStep": capo_sagemakertrainingsessionruntime.types.optimizer_step_result._deserialize_json(
                 data["optimizerStep"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> OperationResult:
         import capo_sagemakertrainingsessionruntime.types.save_weights_result
 
         return {
-            "saveWeights": capo_sagemakertrainingsessionruntime.types.save_weights_result.deserialize_json(
+            "saveWeights": capo_sagemakertrainingsessionruntime.types.save_weights_result._deserialize_json(
                 data["saveWeights"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> OperationResult:
         import capo_sagemakertrainingsessionruntime.types.save_state_result
 
         return {
-            "saveState": capo_sagemakertrainingsessionruntime.types.save_state_result.deserialize_json(
+            "saveState": capo_sagemakertrainingsessionruntime.types.save_state_result._deserialize_json(
                 data["saveState"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> OperationResult:
         import capo_sagemakertrainingsessionruntime.types.load_state_result
 
         return {
-            "loadState": capo_sagemakertrainingsessionruntime.types.load_state_result.deserialize_json(
+            "loadState": capo_sagemakertrainingsessionruntime.types.load_state_result._deserialize_json(
                 data["loadState"]
             )
         }

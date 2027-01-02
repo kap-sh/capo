@@ -8,6 +8,6 @@ class DeleteAccessorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccessorOutput:
+def _deserialize_json(data: dict) -> DeleteAccessorOutput:
     out: DeleteAccessorOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,18 +11,18 @@ NotificationMessageTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationMessageTypes) -> list:
+def _serialize_json(value: NotificationMessageTypes) -> list:
     import capo_devops_guru.types.notification_message_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_devops_guru.types.notification_message_type.serialize_json(item)
+            capo_devops_guru.types.notification_message_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> NotificationMessageTypes:
+def _deserialize_json(data: list) -> NotificationMessageTypes:
     import capo_devops_guru.types.notification_message_type
 
     out: NotificationMessageTypes = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> NotificationMessageTypes:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.notification_message_type.deserialize_json(item)
+            capo_devops_guru.types.notification_message_type._deserialize_json(item)
         )
     return out

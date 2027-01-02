@@ -11,9 +11,9 @@ AacProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacProfile) -> str:
+def _serialize_json(value: AacProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacProfile:
+def _deserialize_json(data: str) -> AacProfile:
     return cast(AacProfile, data)

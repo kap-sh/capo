@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxActiveResourcesExceededException":
-            raise capo_config_service.errors.max_active_resources_exceeded_exception.MaxActiveResourcesExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_active_resources_exceeded_exception.MaxActiveResourcesExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoRunningConfigurationRecorderException":
-            raise capo_config_service.errors.no_running_configuration_recorder_exception.NoRunningConfigurationRecorderException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_running_configuration_recorder_exception.NoRunningConfigurationRecorderException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_config_service.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutResourceConfig"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_resource_config_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_resource_config_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

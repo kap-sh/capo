@@ -25,7 +25,7 @@ class DescribeLocationFsxLustreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxLustreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxLustreResponse:
     out: DescribeLocationFsxLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -35,21 +35,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationFsxLustreResponse:
         import capo_datasync.types.ec2_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_aws_json_1_1(
+            capo_datasync.types.ec2_security_group_arn_list._deserialize_aws_json_1_1(
                 data["SecurityGroupArns"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationFsxLustreResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationFsxLustreResponse:
     out: DescribeLocationFsxLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -59,14 +59,14 @@ def deserialize_cbor(data: dict) -> DescribeLocationFsxLustreResponse:
         import capo_datasync.types.ec2_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_cbor(
+            capo_datasync.types.ec2_security_group_arn_list._deserialize_cbor(
                 data["SecurityGroupArns"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     return out

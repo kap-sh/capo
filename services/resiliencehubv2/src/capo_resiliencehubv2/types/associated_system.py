@@ -20,7 +20,7 @@ class AssociatedSystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedSystem) -> dict:
+def _serialize_json(value: AssociatedSystem) -> dict:
     out: dict = {}
     out["systemArn"] = value["system_arn"]
     if "system_name" in value:
@@ -29,14 +29,14 @@ def serialize_json(value: AssociatedSystem) -> dict:
         import capo_resiliencehubv2.types.user_journey_id_list
 
         out["userJourneyIds"] = (
-            capo_resiliencehubv2.types.user_journey_id_list.serialize_json(
+            capo_resiliencehubv2.types.user_journey_id_list._serialize_json(
                 value["user_journey_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssociatedSystem:
+def _deserialize_json(data: dict) -> AssociatedSystem:
     out: AssociatedSystem = {}  # type: ignore[typeddict-item]
     if data.get("systemArn") is not None:
         out["system_arn"] = data["systemArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AssociatedSystem:
         import capo_resiliencehubv2.types.user_journey_id_list
 
         out["user_journey_ids"] = (
-            capo_resiliencehubv2.types.user_journey_id_list.deserialize_json(
+            capo_resiliencehubv2.types.user_journey_id_list._deserialize_json(
                 data["userJourneyIds"]
             )
         )

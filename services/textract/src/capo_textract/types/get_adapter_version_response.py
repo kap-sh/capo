@@ -51,7 +51,7 @@ class GetAdapterVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
     out: GetAdapterVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FeatureTypes") is not None:
         import capo_textract.types.feature_types
 
         out["feature_types"] = (
-            capo_textract.types.feature_types.deserialize_aws_json_1_1(
+            capo_textract.types.feature_types._deserialize_aws_json_1_1(
                 data["FeatureTypes"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
         import capo_textract.types.adapter_version_status
 
         out["status"] = (
-            capo_textract.types.adapter_version_status.deserialize_aws_json_1_1(
+            capo_textract.types.adapter_version_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
         import capo_textract.types.adapter_version_dataset_config
 
         out["dataset_config"] = (
-            capo_textract.types.adapter_version_dataset_config.deserialize_aws_json_1_1(
+            capo_textract.types.adapter_version_dataset_config._deserialize_aws_json_1_1(
                 data["DatasetConfig"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
         import capo_textract.types.output_config
 
         out["output_config"] = (
-            capo_textract.types.output_config.deserialize_aws_json_1_1(
+            capo_textract.types.output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -103,19 +103,21 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdapterVersionResponse:
         import capo_textract.types.adapter_version_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_textract.types.adapter_version_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_textract.types.adapter_version_evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluationMetrics"]
             )
         )
     if data.get("Tags") is not None:
         import capo_textract.types.tag_map
 
-        out["tags"] = capo_textract.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_textract.types.tag_map._deserialize_aws_json_1_1(
+            data["Tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAdapterVersionResponse:
+def _deserialize_cbor(data: dict) -> GetAdapterVersionResponse:
     out: GetAdapterVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]
@@ -124,19 +126,19 @@ def deserialize_cbor(data: dict) -> GetAdapterVersionResponse:
     if data.get("CreationTime") is not None:
         import capo_textract.types.date_time
 
-        out["creation_time"] = capo_textract.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_textract.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("FeatureTypes") is not None:
         import capo_textract.types.feature_types
 
-        out["feature_types"] = capo_textract.types.feature_types.deserialize_cbor(
+        out["feature_types"] = capo_textract.types.feature_types._deserialize_cbor(
             data["FeatureTypes"]
         )
     if data.get("Status") is not None:
         import capo_textract.types.adapter_version_status
 
-        out["status"] = capo_textract.types.adapter_version_status.deserialize_cbor(
+        out["status"] = capo_textract.types.adapter_version_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -145,7 +147,7 @@ def deserialize_cbor(data: dict) -> GetAdapterVersionResponse:
         import capo_textract.types.adapter_version_dataset_config
 
         out["dataset_config"] = (
-            capo_textract.types.adapter_version_dataset_config.deserialize_cbor(
+            capo_textract.types.adapter_version_dataset_config._deserialize_cbor(
                 data["DatasetConfig"]
             )
         )
@@ -154,19 +156,19 @@ def deserialize_cbor(data: dict) -> GetAdapterVersionResponse:
     if data.get("OutputConfig") is not None:
         import capo_textract.types.output_config
 
-        out["output_config"] = capo_textract.types.output_config.deserialize_cbor(
+        out["output_config"] = capo_textract.types.output_config._deserialize_cbor(
             data["OutputConfig"]
         )
     if data.get("EvaluationMetrics") is not None:
         import capo_textract.types.adapter_version_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_textract.types.adapter_version_evaluation_metrics.deserialize_cbor(
+            capo_textract.types.adapter_version_evaluation_metrics._deserialize_cbor(
                 data["EvaluationMetrics"]
             )
         )
     if data.get("Tags") is not None:
         import capo_textract.types.tag_map
 
-        out["tags"] = capo_textract.types.tag_map.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_textract.types.tag_map._deserialize_cbor(data["Tags"])
     return out

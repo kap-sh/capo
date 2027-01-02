@@ -45,7 +45,7 @@ class CreateCalculatedAttributeDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCalculatedAttributeDefinitionRequest) -> dict:
+def _serialize_json(value: CreateCalculatedAttributeDefinitionRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -54,25 +54,25 @@ def serialize_json(value: CreateCalculatedAttributeDefinitionRequest) -> dict:
     import capo_customer_profiles.types.attribute_details
 
     out["AttributeDetails"] = (
-        capo_customer_profiles.types.attribute_details.serialize_json(
+        capo_customer_profiles.types.attribute_details._serialize_json(
             value["attribute_details"]
         )
     )
     if "conditions" in value:
         import capo_customer_profiles.types.conditions
 
-        out["Conditions"] = capo_customer_profiles.types.conditions.serialize_json(
+        out["Conditions"] = capo_customer_profiles.types.conditions._serialize_json(
             value["conditions"]
         )
     if "filter" in value:
         import capo_customer_profiles.types.filter
 
-        out["Filter"] = capo_customer_profiles.types.filter.serialize_json(
+        out["Filter"] = capo_customer_profiles.types.filter._serialize_json(
             value["filter"]
         )
     import capo_customer_profiles.types.statistic
 
-    out["Statistic"] = capo_customer_profiles.types.statistic.serialize_json(
+    out["Statistic"] = capo_customer_profiles.types.statistic._serialize_json(
         value["statistic"]
     )
     if "use_historical_data" in value:
@@ -80,11 +80,13 @@ def serialize_json(value: CreateCalculatedAttributeDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateCalculatedAttributeDefinitionRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

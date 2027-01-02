@@ -13,9 +13,9 @@ SccDestinationFramerate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SccDestinationFramerate) -> str:
+def _serialize_json(value: SccDestinationFramerate) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SccDestinationFramerate:
+def _deserialize_json(data: str) -> SccDestinationFramerate:
     return cast(SccDestinationFramerate, data)

@@ -19,7 +19,7 @@ class DeleteDeploymentGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDeploymentGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDeploymentGroupInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     out["deploymentGroupName"] = value["deployment_group_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DeleteDeploymentGroupInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDeploymentGroupInput) -> dict:
+def _serialize_cbor(value: DeleteDeploymentGroupInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     out["deploymentGroupName"] = value["deployment_group_name"]

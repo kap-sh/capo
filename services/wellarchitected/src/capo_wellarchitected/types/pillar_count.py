@@ -16,12 +16,12 @@ class PillarCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PillarCount:
+def _deserialize_json(data: dict) -> PillarCount:
     out: PillarCount = {}  # type: ignore[typeddict-item]
     if data.get("pillar") is not None:
         import capo_wellarchitected.types.pillar
 
-        out["pillar"] = capo_wellarchitected.types.pillar.deserialize_json(
+        out["pillar"] = capo_wellarchitected.types.pillar._deserialize_json(
             data["pillar"]
         )
     else:

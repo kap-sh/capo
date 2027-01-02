@@ -30,7 +30,7 @@ class StartServicePeriodPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartServicePeriodPayload) -> dict:
+def _serialize_aws_json_1_0(value: StartServicePeriodPayload) -> dict:
     out: dict = {}
     out["programManagementAccountIdentifier"] = value[
         "program_management_account_identifier"
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: StartServicePeriodPayload) -> dict:
     import capo_partnercentral_channel.types.service_period_type
 
     out["servicePeriodType"] = (
-        capo_partnercentral_channel.types.service_period_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.service_period_type._serialize_aws_json_1_0(
             value["service_period_type"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: StartServicePeriodPayload) -> dict:
         import capo_partnercentral_channel.types.date_time
 
         out["endDate"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._serialize_aws_json_1_0(
                 value["end_date"]
             )
         )

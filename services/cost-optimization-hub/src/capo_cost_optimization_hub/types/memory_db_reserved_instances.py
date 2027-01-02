@@ -20,13 +20,13 @@ class MemoryDbReservedInstances(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MemoryDbReservedInstances:
+def _deserialize_aws_json_1_0(data: dict) -> MemoryDbReservedInstances:
     out: MemoryDbReservedInstances = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_cost_optimization_hub.types.memory_db_reserved_instances_configuration
 
         out["configuration"] = (
-            capo_cost_optimization_hub.types.memory_db_reserved_instances_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.memory_db_reserved_instances_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> MemoryDbReservedInstances:
         import capo_cost_optimization_hub.types.reserved_instances_cost_calculation
 
         out["cost_calculation"] = (
-            capo_cost_optimization_hub.types.reserved_instances_cost_calculation.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.reserved_instances_cost_calculation._deserialize_aws_json_1_0(
                 data["costCalculation"]
             )
         )

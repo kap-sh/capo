@@ -24,7 +24,7 @@ class NielsenNwOnly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenNwOnly) -> dict:
+def _serialize_json(value: NielsenNwOnly) -> dict:
     out: dict = {}
     if "check_digit_string" in value:
         out["checkDigitString"] = value["check_digit_string"]
@@ -42,14 +42,14 @@ def serialize_json(value: NielsenNwOnly) -> dict:
         import capo_medialive.types.nielsen_watermark_timezones
 
         out["timezone"] = (
-            capo_medialive.types.nielsen_watermark_timezones.serialize_json(
+            capo_medialive.types.nielsen_watermark_timezones._serialize_json(
                 value["timezone"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NielsenNwOnly:
+def _deserialize_json(data: dict) -> NielsenNwOnly:
     out: NielsenNwOnly = {}  # type: ignore[typeddict-item]
     if data.get("checkDigitString") is not None:
         out["check_digit_string"] = data["checkDigitString"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NielsenNwOnly:
         import capo_medialive.types.nielsen_watermark_timezones
 
         out["timezone"] = (
-            capo_medialive.types.nielsen_watermark_timezones.deserialize_json(
+            capo_medialive.types.nielsen_watermark_timezones._deserialize_json(
                 data["timezone"]
             )
         )

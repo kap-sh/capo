@@ -17,7 +17,7 @@ class RemoveTagsFromResourceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RemoveTagsFromResourceMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,6 +26,6 @@ def serialize_query(
     if "tag_keys" in value:
         import capo_neptune.types.key_list
 
-        capo_neptune.types.key_list.serialize_query(
+        capo_neptune.types.key_list._serialize_query(
             value["tag_keys"], pairs, f"{key_prefix}TagKeys"
         )

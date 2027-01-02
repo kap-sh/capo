@@ -32,13 +32,13 @@ class RouteTransitOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitOptions) -> dict:
+def _serialize_json(value: RouteTransitOptions) -> dict:
     out: dict = {}
     if "accessibility_attributes" in value:
         import capo_geo_routes.types.route_accessibility_attribute_list
 
         out["AccessibilityAttributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.serialize_json(
+            capo_geo_routes.types.route_accessibility_attribute_list._serialize_json(
                 value["accessibility_attributes"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: RouteTransitOptions) -> dict:
         import capo_geo_routes.types.route_transit_mode_list
 
         out["AllowedModes"] = (
-            capo_geo_routes.types.route_transit_mode_list.serialize_json(
+            capo_geo_routes.types.route_transit_mode_list._serialize_json(
                 value["allowed_modes"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: RouteTransitOptions) -> dict:
         import capo_geo_routes.types.route_transit_mode_list
 
         out["ExcludedModes"] = (
-            capo_geo_routes.types.route_transit_mode_list.serialize_json(
+            capo_geo_routes.types.route_transit_mode_list._serialize_json(
                 value["excluded_modes"]
             )
         )
@@ -64,20 +64,20 @@ def serialize_json(value: RouteTransitOptions) -> dict:
         import capo_geo_routes.types.route_transit_pedestrian_options
 
         out["Pedestrian"] = (
-            capo_geo_routes.types.route_transit_pedestrian_options.serialize_json(
+            capo_geo_routes.types.route_transit_pedestrian_options._serialize_json(
                 value["pedestrian"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessibility_attributes" in value:
         import capo_geo_routes.types.route_accessibility_attribute_list
 
         out["accessibility_attributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_accessibility_attribute_list._redact_sensitive(
                 value["accessibility_attributes"]
             )
         )
@@ -85,7 +85,7 @@ def redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_mode_list
 
         out["allowed_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.redact_sensitive(
+            capo_geo_routes.types.route_transit_mode_list._redact_sensitive(
                 value["allowed_modes"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_mode_list
 
         out["excluded_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.redact_sensitive(
+            capo_geo_routes.types.route_transit_mode_list._redact_sensitive(
                 value["excluded_modes"]
             )
         )
@@ -101,7 +101,7 @@ def redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_pedestrian_options
 
         out["pedestrian"] = (
-            capo_geo_routes.types.route_transit_pedestrian_options.redact_sensitive(
+            capo_geo_routes.types.route_transit_pedestrian_options._redact_sensitive(
                 value["pedestrian"]
             )
         )

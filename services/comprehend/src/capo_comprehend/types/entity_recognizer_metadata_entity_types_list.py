@@ -11,7 +11,7 @@ EntityRecognizerMetadataEntityTypesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesList:
+def _deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesList:
     import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
 
     out: EntityRecognizerMetadataEntityTypesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesL
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerMetadataEntityTypesL
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EntityRecognizerMetadataEntityTypesList:
+def _deserialize_cbor(data: list) -> EntityRecognizerMetadataEntityTypesList:
     import capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item
 
     out: EntityRecognizerMetadataEntityTypesList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> EntityRecognizerMetadataEntityTypesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_metadata_entity_types_list_item._deserialize_cbor(
                 item
             )
         )

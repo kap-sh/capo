@@ -8,6 +8,6 @@ class DeleteBatchImportJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteBatchImportJobResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteBatchImportJobResult:
     out: DeleteBatchImportJobResult = {}  # type: ignore[typeddict-item]
     return out

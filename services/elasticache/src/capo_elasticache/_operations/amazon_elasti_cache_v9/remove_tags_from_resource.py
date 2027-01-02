@@ -53,75 +53,75 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheClusterNotFound":
-            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheParameterGroupNotFound":
-            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSecurityGroupNotFound":
-            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSubnetGroupNotFoundFault":
-            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "GlobalReplicationGroupNotFoundFault":
-            raise capo_elasticache.errors.global_replication_group_not_found_fault.GlobalReplicationGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.global_replication_group_not_found_fault.GlobalReplicationGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidARN":
-            raise capo_elasticache.errors.invalid_arn_fault.InvalidARNFault.from_query(
+            raise capo_elasticache.errors.invalid_arn_fault.InvalidARNFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidReplicationGroupState":
-            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheSnapshotStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_state_fault.InvalidServerlessCacheStateFault._from_query(
                 error_el, message, response=response
             )
         case "ReplicationGroupNotFoundFault":
-            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedCacheNodeNotFound":
-            raise capo_elasticache.errors.reserved_cache_node_not_found_fault.ReservedCacheNodeNotFoundFault.from_query(
+            raise capo_elasticache.errors.reserved_cache_node_not_found_fault.ReservedCacheNodeNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheSnapshotNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_elasticache.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_query(
+            raise capo_elasticache.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagNotFound":
-            raise capo_elasticache.errors.tag_not_found_fault.TagNotFoundFault.from_query(
+            raise capo_elasticache.errors.tag_not_found_fault.TagNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UserGroupNotFound":
-            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UserNotFound":
-            raise capo_elasticache.errors.user_not_found_fault.UserNotFoundFault.from_query(
+            raise capo_elasticache.errors.user_not_found_fault.UserNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -134,7 +134,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("RemoveTagsFromResourceResult")
     out: capo_elasticache.types.tag_list_message.TagListMessage = (
-        capo_elasticache.types.tag_list_message.deserialize_query(
+        capo_elasticache.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -147,7 +147,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("RemoveTagsFromResourceResult")
     out: capo_elasticache.types.tag_list_message.TagListMessage = (
-        capo_elasticache.types.tag_list_message.deserialize_query(
+        capo_elasticache.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -200,7 +200,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveTagsFromResource"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.remove_tags_from_resource_message.serialize_query(
+    capo_elasticache.types.remove_tags_from_resource_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

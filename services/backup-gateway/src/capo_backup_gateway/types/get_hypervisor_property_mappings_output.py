@@ -22,7 +22,7 @@ class GetHypervisorPropertyMappingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
     out: GetHypervisorPropertyMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
         out["hypervisor_arn"] = data["HypervisorArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
         import capo_backup_gateway.types.vmware_to_aws_tag_mappings
 
         out["vmware_to_aws_tag_mappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.vmware_to_aws_tag_mappings._deserialize_aws_json_1_0(
                 data["VmwareToAwsTagMappings"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetHypervisorPropertyMappingsOutput:
+def _deserialize_cbor(data: dict) -> GetHypervisorPropertyMappingsOutput:
     out: GetHypervisorPropertyMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
         out["hypervisor_arn"] = data["HypervisorArn"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> GetHypervisorPropertyMappingsOutput:
         import capo_backup_gateway.types.vmware_to_aws_tag_mappings
 
         out["vmware_to_aws_tag_mappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.deserialize_cbor(
+            capo_backup_gateway.types.vmware_to_aws_tag_mappings._deserialize_cbor(
                 data["VmwareToAwsTagMappings"]
             )
         )

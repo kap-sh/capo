@@ -45,13 +45,13 @@ class DescribeProvisioningParametersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput:
     out: DescribeProvisioningParametersOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactParameters") is not None:
         import capo_service_catalog.types.provisioning_artifact_parameters
 
         out["provisioning_artifact_parameters"] = (
-            capo_service_catalog.types.provisioning_artifact_parameters.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_parameters._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactParameters"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.constraint_summaries
 
         out["constraint_summaries"] = (
-            capo_service_catalog.types.constraint_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.constraint_summaries._deserialize_aws_json_1_1(
                 data["ConstraintSummaries"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.usage_instructions
 
         out["usage_instructions"] = (
-            capo_service_catalog.types.usage_instructions.deserialize_aws_json_1_1(
+            capo_service_catalog.types.usage_instructions._deserialize_aws_json_1_1(
                 data["UsageInstructions"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.tag_option_summaries
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_summaries.deserialize_aws_json_1_1(
+            capo_service_catalog.types.tag_option_summaries._deserialize_aws_json_1_1(
                 data["TagOptions"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.provisioning_artifact_preferences
 
         out["provisioning_artifact_preferences"] = (
-            capo_service_catalog.types.provisioning_artifact_preferences.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_preferences._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactPreferences"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.provisioning_artifact_outputs
 
         out["provisioning_artifact_outputs"] = (
-            capo_service_catalog.types.provisioning_artifact_outputs.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_outputs._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactOutputs"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
         import capo_service_catalog.types.provisioning_artifact_outputs
 
         out["provisioning_artifact_output_keys"] = (
-            capo_service_catalog.types.provisioning_artifact_outputs.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_outputs._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactOutputKeys"]
             )
         )
@@ -107,13 +107,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningParametersOutput
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
+def _deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
     out: DescribeProvisioningParametersOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactParameters") is not None:
         import capo_service_catalog.types.provisioning_artifact_parameters
 
         out["provisioning_artifact_parameters"] = (
-            capo_service_catalog.types.provisioning_artifact_parameters.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_parameters._deserialize_cbor(
                 data["ProvisioningArtifactParameters"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.constraint_summaries
 
         out["constraint_summaries"] = (
-            capo_service_catalog.types.constraint_summaries.deserialize_cbor(
+            capo_service_catalog.types.constraint_summaries._deserialize_cbor(
                 data["ConstraintSummaries"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.usage_instructions
 
         out["usage_instructions"] = (
-            capo_service_catalog.types.usage_instructions.deserialize_cbor(
+            capo_service_catalog.types.usage_instructions._deserialize_cbor(
                 data["UsageInstructions"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.tag_option_summaries
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_summaries.deserialize_cbor(
+            capo_service_catalog.types.tag_option_summaries._deserialize_cbor(
                 data["TagOptions"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.provisioning_artifact_preferences
 
         out["provisioning_artifact_preferences"] = (
-            capo_service_catalog.types.provisioning_artifact_preferences.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_preferences._deserialize_cbor(
                 data["ProvisioningArtifactPreferences"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.provisioning_artifact_outputs
 
         out["provisioning_artifact_outputs"] = (
-            capo_service_catalog.types.provisioning_artifact_outputs.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_outputs._deserialize_cbor(
                 data["ProvisioningArtifactOutputs"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> DescribeProvisioningParametersOutput:
         import capo_service_catalog.types.provisioning_artifact_outputs
 
         out["provisioning_artifact_output_keys"] = (
-            capo_service_catalog.types.provisioning_artifact_outputs.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_outputs._deserialize_cbor(
                 data["ProvisioningArtifactOutputKeys"]
             )
         )

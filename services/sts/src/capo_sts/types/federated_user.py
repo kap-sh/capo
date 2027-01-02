@@ -19,7 +19,7 @@ class FederatedUser(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FederatedUser:
+def _deserialize_query(el: Element) -> FederatedUser:
     out: FederatedUser = {}  # type: ignore[typeddict-item]
     child_federated_user_id = el.find("FederatedUserId")
     if child_federated_user_id is not None:

@@ -16,23 +16,23 @@ class GatewayApiConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayApiConfiguration) -> dict:
+def _serialize_json(value: GatewayApiConfiguration) -> dict:
     out: dict = {}
     if "crds" in value:
         import capo_eks.types.crd_management_configuration
 
-        out["crds"] = capo_eks.types.crd_management_configuration.serialize_json(
+        out["crds"] = capo_eks.types.crd_management_configuration._serialize_json(
             value["crds"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayApiConfiguration:
+def _deserialize_json(data: dict) -> GatewayApiConfiguration:
     out: GatewayApiConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("crds") is not None:
         import capo_eks.types.crd_management_configuration
 
-        out["crds"] = capo_eks.types.crd_management_configuration.deserialize_json(
+        out["crds"] = capo_eks.types.crd_management_configuration._deserialize_json(
             data["crds"]
         )
     return out

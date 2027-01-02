@@ -11,7 +11,7 @@ AgenticRetrieveActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgenticRetrieveActions:
+def _deserialize_json(data: list) -> AgenticRetrieveActions:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_action
 
     out: AgenticRetrieveActions = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> AgenticRetrieveActions:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_action._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveActions) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrieveActions) -> list[Any]:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_action
 
     return [
-        capo_bedrock_agent_runtime.types.agentic_retrieve_action.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.agentic_retrieve_action._redact_sensitive(item)
         for item in value
     ]

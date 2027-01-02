@@ -14,12 +14,12 @@ class ListImportsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportsRequestFilters) -> dict:
+def _serialize_json(value: ListImportsRequestFilters) -> dict:
     out: dict = {}
     if "import_i_ds" in value:
         import capo_mgn.types.import_i_ds_filter
 
-        out["importIDs"] = capo_mgn.types.import_i_ds_filter.serialize_json(
+        out["importIDs"] = capo_mgn.types.import_i_ds_filter._serialize_json(
             value["import_i_ds"]
         )
     return out

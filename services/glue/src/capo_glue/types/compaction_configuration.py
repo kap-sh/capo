@@ -16,26 +16,26 @@ class CompactionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompactionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CompactionConfiguration) -> dict:
     out: dict = {}
     if "iceberg_configuration" in value:
         import capo_glue.types.iceberg_compaction_configuration
 
         out["icebergConfiguration"] = (
-            capo_glue.types.iceberg_compaction_configuration.serialize_aws_json_1_1(
+            capo_glue.types.iceberg_compaction_configuration._serialize_aws_json_1_1(
                 value["iceberg_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CompactionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CompactionConfiguration:
     out: CompactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("icebergConfiguration") is not None:
         import capo_glue.types.iceberg_compaction_configuration
 
         out["iceberg_configuration"] = (
-            capo_glue.types.iceberg_compaction_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_compaction_configuration._deserialize_aws_json_1_1(
                 data["icebergConfiguration"]
             )
         )

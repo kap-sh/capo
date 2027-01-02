@@ -19,7 +19,7 @@ class StandardsSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsSubscriptionRequest) -> dict:
+def _serialize_json(value: StandardsSubscriptionRequest) -> dict:
     out: dict = {}
     if "standards_arn" in value:
         out["StandardsArn"] = value["standards_arn"]
@@ -27,7 +27,7 @@ def serialize_json(value: StandardsSubscriptionRequest) -> dict:
         import capo_securityhub.types.standards_input_parameter_map
 
         out["StandardsInput"] = (
-            capo_securityhub.types.standards_input_parameter_map.serialize_json(
+            capo_securityhub.types.standards_input_parameter_map._serialize_json(
                 value["standards_input"]
             )
         )

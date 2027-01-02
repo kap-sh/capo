@@ -19,13 +19,13 @@ class ListAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAliasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAliasesResponse:
     out: ListAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SageMakerImageVersionAliases") is not None:
         import capo_sagemaker.types.sage_maker_image_version_aliases
 
         out["sage_maker_image_version_aliases"] = (
-            capo_sagemaker.types.sage_maker_image_version_aliases.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_image_version_aliases._deserialize_aws_json_1_1(
                 data["SageMakerImageVersionAliases"]
             )
         )

@@ -20,20 +20,20 @@ class UpdateSiteAddressInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSiteAddressInput) -> dict:
+def _serialize_json(value: UpdateSiteAddressInput) -> dict:
     out: dict = {}
     import capo_outposts.types.address_type
 
-    out["AddressType"] = capo_outposts.types.address_type.serialize_json(
+    out["AddressType"] = capo_outposts.types.address_type._serialize_json(
         value["address_type"]
     )
     import capo_outposts.types.address
 
-    out["Address"] = capo_outposts.types.address.serialize_json(value["address"])
+    out["Address"] = capo_outposts.types.address._serialize_json(value["address"])
     return out
 
 
-def redact_sensitive(value: UpdateSiteAddressInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSiteAddressInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

@@ -14,23 +14,25 @@ class HeaderOrder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HeaderOrder) -> dict:
+def _serialize_aws_json_1_1(value: HeaderOrder) -> dict:
     out: dict = {}
     import capo_wafv2.types.oversize_handling
 
-    out["OversizeHandling"] = capo_wafv2.types.oversize_handling.serialize_aws_json_1_1(
-        value["oversize_handling"]
+    out["OversizeHandling"] = (
+        capo_wafv2.types.oversize_handling._serialize_aws_json_1_1(
+            value["oversize_handling"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HeaderOrder:
+def _deserialize_aws_json_1_1(data: dict) -> HeaderOrder:
     out: HeaderOrder = {}  # type: ignore[typeddict-item]
     if data.get("OversizeHandling") is not None:
         import capo_wafv2.types.oversize_handling
 
         out["oversize_handling"] = (
-            capo_wafv2.types.oversize_handling.deserialize_aws_json_1_1(
+            capo_wafv2.types.oversize_handling._deserialize_aws_json_1_1(
                 data["OversizeHandling"]
             )
         )

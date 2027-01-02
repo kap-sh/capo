@@ -14,7 +14,7 @@ class DeleteUserJourneyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteUserJourneyResponse:
+def _deserialize_json(data: dict) -> DeleteUserJourneyResponse:
     out: DeleteUserJourneyResponse = {}  # type: ignore[typeddict-item]
     if data.get("userJourneyId") is not None:
         out["user_journey_id"] = data["userJourneyId"]

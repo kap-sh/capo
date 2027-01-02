@@ -16,7 +16,7 @@ class DomainUnitTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitTarget) -> dict:
+def _serialize_json(value: DomainUnitTarget) -> dict:
     out: dict = {}
     out["domainUnitId"] = value["domain_unit_id"]
     if "include_child_domain_units" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: DomainUnitTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DomainUnitTarget:
+def _deserialize_json(data: dict) -> DomainUnitTarget:
     out: DomainUnitTarget = {}  # type: ignore[typeddict-item]
     if data.get("domainUnitId") is not None:
         out["domain_unit_id"] = data["domainUnitId"]

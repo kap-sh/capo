@@ -11,21 +11,21 @@ FilterCriteriaMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FilterCriteriaMap) -> dict:
+def _serialize_json(input_to_serialize: FilterCriteriaMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_accessanalyzer.types.criterion
 
-        out[key] = capo_accessanalyzer.types.criterion.serialize_json(value)
+        out[key] = capo_accessanalyzer.types.criterion._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> FilterCriteriaMap:
+def _deserialize_json(data: dict) -> FilterCriteriaMap:
     out: FilterCriteriaMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_accessanalyzer.types.criterion
 
-        out[key] = capo_accessanalyzer.types.criterion.deserialize_json(value)
+        out[key] = capo_accessanalyzer.types.criterion._deserialize_json(value)
     return out

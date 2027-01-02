@@ -32,14 +32,14 @@ class CreateTestTemplateVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestTemplateVersionRequest) -> dict:
+def _serialize_json(value: CreateTestTemplateVersionRequest) -> dict:
     out: dict = {}
     out["testTemplateArn"] = value["test_template_arn"]
     if "evaluation_criteria" in value:
         import capo_resiliencehubv2.types.test_template_evaluation_criteria
 
         out["evaluationCriteria"] = (
-            capo_resiliencehubv2.types.test_template_evaluation_criteria.serialize_json(
+            capo_resiliencehubv2.types.test_template_evaluation_criteria._serialize_json(
                 value["evaluation_criteria"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: CreateTestTemplateVersionRequest) -> dict:
         import capo_resiliencehubv2.types.test_template_action_inputs_list
 
         out["actions"] = (
-            capo_resiliencehubv2.types.test_template_action_inputs_list.serialize_json(
+            capo_resiliencehubv2.types.test_template_action_inputs_list._serialize_json(
                 value["actions"]
             )
         )

@@ -38,18 +38,18 @@ class ListCampaignsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCampaignsRequest) -> dict:
+def _serialize_cbor(value: ListCampaignsRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     if "campaign_identifiers" in value:
         import capo_partnercentral_marketing.types.campaign_identifier_list
 
         out["CampaignIdentifiers"] = (
-            capo_partnercentral_marketing.types.campaign_identifier_list.serialize_cbor(
+            capo_partnercentral_marketing.types.campaign_identifier_list._serialize_cbor(
                 value["campaign_identifiers"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_cbor(value: ListCampaignsRequest) -> dict:
         import capo_partnercentral_marketing.types.campaign_state_list
 
         out["States"] = (
-            capo_partnercentral_marketing.types.campaign_state_list.serialize_cbor(
+            capo_partnercentral_marketing.types.campaign_state_list._serialize_cbor(
                 value["states"]
             )
         )
     if "sort" in value:
         import capo_partnercentral_marketing.types.campaign_sort
 
-        out["Sort"] = capo_partnercentral_marketing.types.campaign_sort.serialize_cbor(
+        out["Sort"] = capo_partnercentral_marketing.types.campaign_sort._serialize_cbor(
             value["sort"]
         )
     if "max_results" in value:

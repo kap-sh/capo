@@ -17,18 +17,18 @@ class RepositoryFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryFilter) -> dict:
+def _serialize_aws_json_1_1(value: RepositoryFilter) -> dict:
     out: dict = {}
     out["filter"] = value["filter"]
     import capo_ecr.types.repository_filter_type
 
-    out["filterType"] = capo_ecr.types.repository_filter_type.serialize_aws_json_1_1(
+    out["filterType"] = capo_ecr.types.repository_filter_type._serialize_aws_json_1_1(
         value["filter_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RepositoryFilter:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryFilter:
     out: RepositoryFilter = {}  # type: ignore[typeddict-item]
     if data.get("filter") is not None:
         out["filter"] = data["filter"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryFilter:
         import capo_ecr.types.repository_filter_type
 
         out["filter_type"] = (
-            capo_ecr.types.repository_filter_type.deserialize_aws_json_1_1(
+            capo_ecr.types.repository_filter_type._deserialize_aws_json_1_1(
                 data["filterType"]
             )
         )

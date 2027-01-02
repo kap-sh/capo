@@ -16,7 +16,7 @@ class DeleteCodeSecurityScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCodeSecurityScanConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteCodeSecurityScanConfigurationResponse:
     out: DeleteCodeSecurityScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:
         out["scan_configuration_arn"] = data["scanConfigurationArn"]

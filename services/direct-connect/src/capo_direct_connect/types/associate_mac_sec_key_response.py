@@ -19,7 +19,7 @@ class AssociateMacSecKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateMacSecKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateMacSecKeyResponse:
     out: AssociateMacSecKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectionId") is not None:
         out["connection_id"] = data["connectionId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateMacSecKeyResponse:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_aws_json_1_1(
                 data["macSecKeys"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateMacSecKeyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateMacSecKeyResponse:
+def _deserialize_cbor(data: dict) -> AssociateMacSecKeyResponse:
     out: AssociateMacSecKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectionId") is not None:
         out["connection_id"] = data["connectionId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> AssociateMacSecKeyResponse:
         import capo_direct_connect.types.mac_sec_key_list
 
         out["mac_sec_keys"] = (
-            capo_direct_connect.types.mac_sec_key_list.deserialize_cbor(
+            capo_direct_connect.types.mac_sec_key_list._deserialize_cbor(
                 data["macSecKeys"]
             )
         )

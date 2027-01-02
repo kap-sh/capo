@@ -36,13 +36,13 @@ class AdminInitiateAuthResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
     out: AdminInitiateAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeName") is not None:
         import capo_cognito_identity_provider.types.challenge_name_type
 
         out["challenge_name"] = (
-            capo_cognito_identity_provider.types.challenge_name_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_name_type._deserialize_aws_json_1_1(
                 data["ChallengeName"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
         import capo_cognito_identity_provider.types.challenge_parameters_type
 
         out["challenge_parameters"] = (
-            capo_cognito_identity_provider.types.challenge_parameters_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_parameters_type._deserialize_aws_json_1_1(
                 data["ChallengeParameters"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
         import capo_cognito_identity_provider.types.authentication_result_type
 
         out["authentication_result"] = (
-            capo_cognito_identity_provider.types.authentication_result_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.authentication_result_type._deserialize_aws_json_1_1(
                 data["AuthenticationResult"]
             )
         )
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthResponse:
         import capo_cognito_identity_provider.types.available_challenge_list_type
 
         out["available_challenges"] = (
-            capo_cognito_identity_provider.types.available_challenge_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.available_challenge_list_type._deserialize_aws_json_1_1(
                 data["AvailableChallenges"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminInitiateAuthResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AdminInitiateAuthResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         out["session"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: AdminInitiateAuthResponse) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.authentication_result_type
 
         out["authentication_result"] = (
-            capo_cognito_identity_provider.types.authentication_result_type.redact_sensitive(
+            capo_cognito_identity_provider.types.authentication_result_type._redact_sensitive(
                 value["authentication_result"]
             )
         )

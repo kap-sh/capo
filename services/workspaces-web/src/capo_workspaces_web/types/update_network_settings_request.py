@@ -28,21 +28,21 @@ class UpdateNetworkSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
+def _serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["vpcId"] = value["vpc_id"]
     if "subnet_ids" in value:
         import capo_workspaces_web.types.subnet_id_list
 
-        out["subnetIds"] = capo_workspaces_web.types.subnet_id_list.serialize_json(
+        out["subnetIds"] = capo_workspaces_web.types.subnet_id_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_workspaces_web.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_workspaces_web.types.security_group_id_list.serialize_json(
+            capo_workspaces_web.types.security_group_id_list._serialize_json(
                 value["security_group_ids"]
             )
         )

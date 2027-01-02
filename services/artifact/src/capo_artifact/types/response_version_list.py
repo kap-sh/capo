@@ -11,12 +11,12 @@ ResponseVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResponseVersionList:
+def _deserialize_json(data: list) -> ResponseVersionList:
     import capo_artifact.types.response_version
 
     out: ResponseVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_artifact.types.response_version.deserialize_json(item))
+        out.append(capo_artifact.types.response_version._deserialize_json(item))
     return out

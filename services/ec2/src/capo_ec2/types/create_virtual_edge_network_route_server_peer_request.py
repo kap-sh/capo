@@ -44,7 +44,7 @@ class CreateVirtualEdgeNetworkRouteServerPeerRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVirtualEdgeNetworkRouteServerPeerRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -57,7 +57,7 @@ def serialize_ec2_query(
     if "bgp_options" in value:
         import capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request
 
-        capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request._serialize_ec2_query(
             value["bgp_options"], pairs, f"{key_prefix}BgpOptions"
         )
     if "dry_run" in value:
@@ -77,12 +77,12 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "route_server_endpoint" in value:
         import capo_ec2.types.virtual_edge_network_route_server_peer_endpoint
 
-        capo_ec2.types.virtual_edge_network_route_server_peer_endpoint.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_route_server_peer_endpoint._serialize_ec2_query(
             value["route_server_endpoint"], pairs, f"{key_prefix}RouteServerEndpoint"
         )

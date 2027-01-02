@@ -18,5 +18,5 @@ PhoneNumberOrderStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PhoneNumberOrderStatus:
+def _deserialize_json(data: str) -> PhoneNumberOrderStatus:
     return cast(PhoneNumberOrderStatus, data)

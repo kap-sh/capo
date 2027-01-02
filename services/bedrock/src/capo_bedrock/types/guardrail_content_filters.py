@@ -11,21 +11,21 @@ GuardrailContentFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailContentFilters:
+def _deserialize_json(data: list) -> GuardrailContentFilters:
     import capo_bedrock.types.guardrail_content_filter
 
     out: GuardrailContentFilters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.guardrail_content_filter.deserialize_json(item))
+        out.append(capo_bedrock.types.guardrail_content_filter._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: GuardrailContentFilters) -> list[Any]:
+def _redact_sensitive(value: GuardrailContentFilters) -> list[Any]:
     import capo_bedrock.types.guardrail_content_filter
 
     return [
-        capo_bedrock.types.guardrail_content_filter.redact_sensitive(item)
+        capo_bedrock.types.guardrail_content_filter._redact_sensitive(item)
         for item in value
     ]

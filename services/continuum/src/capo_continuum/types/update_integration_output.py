@@ -32,7 +32,7 @@ class UpdateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIntegrationOutput:
+def _deserialize_json(data: dict) -> UpdateIntegrationOutput:
     out: UpdateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpdateIntegrationOutput:
         import capo_continuum.types.integration_type
 
         out["integration_type"] = (
-            capo_continuum.types.integration_type.deserialize_json(
+            capo_continuum.types.integration_type._deserialize_json(
                 data["integrationType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> UpdateIntegrationOutput:
         import capo_continuum.types.provider_details
 
         out["provider_details"] = (
-            capo_continuum.types.provider_details.deserialize_json(
+            capo_continuum.types.provider_details._deserialize_json(
                 data["providerDetails"]
             )
         )

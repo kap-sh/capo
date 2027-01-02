@@ -17,32 +17,32 @@ class WidgetConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WidgetConfig) -> dict:
+def _serialize_aws_json_1_0(value: WidgetConfig) -> dict:
     out: dict = {}
     import capo_bcm_dashboards.types.query_parameters
 
     out["queryParameters"] = (
-        capo_bcm_dashboards.types.query_parameters.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.query_parameters._serialize_aws_json_1_0(
             value["query_parameters"]
         )
     )
     import capo_bcm_dashboards.types.display_config
 
     out["displayConfig"] = (
-        capo_bcm_dashboards.types.display_config.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.display_config._serialize_aws_json_1_0(
             value["display_config"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WidgetConfig:
+def _deserialize_aws_json_1_0(data: dict) -> WidgetConfig:
     out: WidgetConfig = {}  # type: ignore[typeddict-item]
     if data.get("queryParameters") is not None:
         import capo_bcm_dashboards.types.query_parameters
 
         out["query_parameters"] = (
-            capo_bcm_dashboards.types.query_parameters.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.query_parameters._deserialize_aws_json_1_0(
                 data["queryParameters"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> WidgetConfig:
         import capo_bcm_dashboards.types.display_config
 
         out["display_config"] = (
-            capo_bcm_dashboards.types.display_config.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.display_config._deserialize_aws_json_1_0(
                 data["displayConfig"]
             )
         )

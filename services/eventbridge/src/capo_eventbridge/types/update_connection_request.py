@@ -39,7 +39,7 @@ class UpdateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
         import capo_eventbridge.types.connection_authorization_type
 
         out["AuthorizationType"] = (
-            capo_eventbridge.types.connection_authorization_type.serialize_aws_json_1_1(
+            capo_eventbridge.types.connection_authorization_type._serialize_aws_json_1_1(
                 value["authorization_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
         import capo_eventbridge.types.update_connection_auth_request_parameters
 
         out["AuthParameters"] = (
-            capo_eventbridge.types.update_connection_auth_request_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.update_connection_auth_request_parameters._serialize_aws_json_1_1(
                 value["auth_parameters"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
         import capo_eventbridge.types.connectivity_resource_parameters
 
         out["InvocationConnectivityParameters"] = (
-            capo_eventbridge.types.connectivity_resource_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.connectivity_resource_parameters._serialize_aws_json_1_1(
                 value["invocation_connectivity_parameters"]
             )
         )
@@ -73,13 +73,13 @@ def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateConnectionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_parameters" in value:
         import capo_eventbridge.types.update_connection_auth_request_parameters
 
         out["auth_parameters"] = (
-            capo_eventbridge.types.update_connection_auth_request_parameters.redact_sensitive(
+            capo_eventbridge.types.update_connection_auth_request_parameters._redact_sensitive(
                 value["auth_parameters"]
             )
         )

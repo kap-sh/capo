@@ -23,7 +23,7 @@ class VoicemailAnalysisReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoicemailAnalysisReference:
+def _deserialize_json(data: dict) -> VoicemailAnalysisReference:
     out: VoicemailAnalysisReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> VoicemailAnalysisReference:
     if data.get("Status") is not None:
         import capo_connect.types.reference_status
 
-        out["status"] = capo_connect.types.reference_status.deserialize_json(
+        out["status"] = capo_connect.types.reference_status._deserialize_json(
             data["Status"]
         )
     if data.get("Arn") is not None:

@@ -21,13 +21,13 @@ class ClusterOrchestratorSlurmConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOrchestratorSlurmConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterOrchestratorSlurmConfig) -> dict:
     out: dict = {}
     if "slurm_config_strategy" in value:
         import capo_sagemaker.types.cluster_slurm_config_strategy
 
         out["SlurmConfigStrategy"] = (
-            capo_sagemaker.types.cluster_slurm_config_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_slurm_config_strategy._serialize_aws_json_1_1(
                 value["slurm_config_strategy"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ClusterOrchestratorSlurmConfig) -> dict:
         import capo_sagemaker.types.cluster_accounting_database
 
         out["AccountingDatabase"] = (
-            capo_sagemaker.types.cluster_accounting_database.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_accounting_database._serialize_aws_json_1_1(
                 value["accounting_database"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterOrchestratorSlurmConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterOrchestratorSlurmConfig:
     out: ClusterOrchestratorSlurmConfig = {}  # type: ignore[typeddict-item]
     if data.get("SlurmConfigStrategy") is not None:
         import capo_sagemaker.types.cluster_slurm_config_strategy
 
         out["slurm_config_strategy"] = (
-            capo_sagemaker.types.cluster_slurm_config_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_slurm_config_strategy._deserialize_aws_json_1_1(
                 data["SlurmConfigStrategy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOrchestratorSlurmConfig:
         import capo_sagemaker.types.cluster_accounting_database
 
         out["accounting_database"] = (
-            capo_sagemaker.types.cluster_accounting_database.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_accounting_database._deserialize_aws_json_1_1(
                 data["AccountingDatabase"]
             )
         )

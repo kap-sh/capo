@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupNotFound":
-            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeDBParametersResult")
     out: capo_neptune.types.db_parameter_group_details.DBParameterGroupDetails = (
-        capo_neptune.types.db_parameter_group_details.deserialize_query(
+        capo_neptune.types.db_parameter_group_details._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeDBParametersResult")
     out: capo_neptune.types.db_parameter_group_details.DBParameterGroupDetails = (
-        capo_neptune.types.db_parameter_group_details.deserialize_query(
+        capo_neptune.types.db_parameter_group_details._deserialize_query(
             result if result is not None else root
         )
     )
@@ -115,7 +115,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBParameters"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.describe_db_parameters_message.serialize_query(input_, pairs, "")
+    capo_neptune.types.describe_db_parameters_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

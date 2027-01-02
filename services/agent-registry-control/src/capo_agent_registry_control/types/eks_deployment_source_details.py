@@ -38,7 +38,7 @@ class EksDeploymentSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksDeploymentSourceDetails) -> dict:
+def _serialize_json(value: EksDeploymentSourceDetails) -> dict:
     out: dict = {}
     out["clusterArn"] = value["cluster_arn"]
     out["namespace"] = value["namespace"]
@@ -51,7 +51,7 @@ def serialize_json(value: EksDeploymentSourceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksDeploymentSourceDetails:
+def _deserialize_json(data: dict) -> EksDeploymentSourceDetails:
     out: EksDeploymentSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

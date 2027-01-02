@@ -9,12 +9,12 @@ ContainerList: TypeAlias = list["capo_mediastore.types.container.Container"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerList:
     import capo_mediastore.types.container
 
     out: ContainerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediastore.types.container.deserialize_aws_json_1_1(item))
+        out.append(capo_mediastore.types.container._deserialize_aws_json_1_1(item))
     return out

@@ -19,7 +19,7 @@ class DeviceQueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeviceQueueInfo:
+def _deserialize_json(data: dict) -> DeviceQueueInfo:
     out: DeviceQueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:
         out["queue"] = data["queue"]

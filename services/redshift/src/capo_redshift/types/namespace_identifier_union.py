@@ -32,7 +32,7 @@ NamespaceIdentifierUnion: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: NamespaceIdentifierUnion, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -42,13 +42,13 @@ def serialize_query(
     elif "ServerlessIdentifier" in value:
         import capo_redshift.types.serverless_identifier
 
-        capo_redshift.types.serverless_identifier.serialize_query(
+        capo_redshift.types.serverless_identifier._serialize_query(
             value["ServerlessIdentifier"], pairs, f"{prefix}.ServerlessIdentifier"
         )
     elif "ProvisionedIdentifier" in value:
         import capo_redshift.types.provisioned_identifier
 
-        capo_redshift.types.provisioned_identifier.serialize_query(
+        capo_redshift.types.provisioned_identifier._serialize_query(
             value["ProvisionedIdentifier"], pairs, f"{prefix}.ProvisionedIdentifier"
         )
     else:

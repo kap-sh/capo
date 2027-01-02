@@ -9,9 +9,9 @@ MembershipQueryLogStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipQueryLogStatus) -> str:
+def _serialize_json(value: MembershipQueryLogStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MembershipQueryLogStatus:
+def _deserialize_json(data: str) -> MembershipQueryLogStatus:
     return cast(MembershipQueryLogStatus, data)

@@ -11,7 +11,7 @@ EC2InstanceErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EC2InstanceErrors:
+def _deserialize_aws_json_1_0(data: list) -> EC2InstanceErrors:
     import capo_workspaces_instances.types.ec2_instance_error
 
     out: EC2InstanceErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> EC2InstanceErrors:
         if item is None:
             continue
         out.append(
-            capo_workspaces_instances.types.ec2_instance_error.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.ec2_instance_error._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> EC2InstanceErrors:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EC2InstanceErrors:
+def _deserialize_cbor(data: list) -> EC2InstanceErrors:
     import capo_workspaces_instances.types.ec2_instance_error
 
     out: EC2InstanceErrors = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> EC2InstanceErrors:
         if item is None:
             continue
         out.append(
-            capo_workspaces_instances.types.ec2_instance_error.deserialize_cbor(item)
+            capo_workspaces_instances.types.ec2_instance_error._deserialize_cbor(item)
         )
     return out

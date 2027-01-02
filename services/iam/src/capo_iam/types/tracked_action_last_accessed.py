@@ -23,7 +23,7 @@ class TrackedActionLastAccessed(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrackedActionLastAccessed:
+def _deserialize_query(el: Element) -> TrackedActionLastAccessed:
     out: TrackedActionLastAccessed = {}  # type: ignore[typeddict-item]
     child_action_name = el.find("ActionName")
     if child_action_name is not None:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> TrackedActionLastAccessed:
     if child_last_accessed_time is not None:
         import capo_iam.types.date_type
 
-        out["last_accessed_time"] = capo_iam.types.date_type.deserialize_query(
+        out["last_accessed_time"] = capo_iam.types.date_type._deserialize_query(
             child_last_accessed_time
         )
     child_last_accessed_region = el.find("LastAccessedRegion")

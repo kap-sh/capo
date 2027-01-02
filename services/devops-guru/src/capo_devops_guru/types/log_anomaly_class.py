@@ -36,7 +36,7 @@ class LogAnomalyClass(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogAnomalyClass:
+def _deserialize_json(data: dict) -> LogAnomalyClass:
     out: LogAnomalyClass = {}  # type: ignore[typeddict-item]
     if data.get("LogStreamName") is not None:
         out["log_stream_name"] = data["LogStreamName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> LogAnomalyClass:
         import capo_devops_guru.types.log_anomaly_type
 
         out["log_anomaly_type"] = (
-            capo_devops_guru.types.log_anomaly_type.deserialize_json(
+            capo_devops_guru.types.log_anomaly_type._deserialize_json(
                 data["LogAnomalyType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> LogAnomalyClass:
     if data.get("LogEventTimestamp") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["log_event_timestamp"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["log_event_timestamp"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["LogEventTimestamp"]
         )
     return out

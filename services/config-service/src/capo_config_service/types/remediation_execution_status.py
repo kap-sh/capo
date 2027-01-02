@@ -28,13 +28,13 @@ class RemediationExecutionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
     out: RemediationExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("ResourceKey") is not None:
         import capo_config_service.types.resource_key
 
         out["resource_key"] = (
-            capo_config_service.types.resource_key.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_key._deserialize_aws_json_1_1(
                 data["ResourceKey"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
         import capo_config_service.types.remediation_execution_state
 
         out["state"] = (
-            capo_config_service.types.remediation_execution_state.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_execution_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
         import capo_config_service.types.remediation_execution_steps
 
         out["step_details"] = (
-            capo_config_service.types.remediation_execution_steps.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_execution_steps._deserialize_aws_json_1_1(
                 data["StepDetails"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
         import capo_config_service.types.date
 
         out["invocation_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["InvocationTime"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
         import capo_config_service.types.date
 
         out["last_updated_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )

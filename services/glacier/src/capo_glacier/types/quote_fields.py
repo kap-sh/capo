@@ -9,9 +9,9 @@ QuoteFields: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteFields) -> str:
+def _serialize_json(value: QuoteFields) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuoteFields:
+def _deserialize_json(data: str) -> QuoteFields:
     return cast(QuoteFields, data)

@@ -24,7 +24,7 @@ class MultiAvailabilityZoneVolumeConfigurationModifyRequest(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: MultiAvailabilityZoneVolumeConfigurationModifyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,7 +33,7 @@ def serialize_ec2_query(
     if "configuration_type" in value:
         import capo_ec2.types.multi_az_configuration_type
 
-        capo_ec2.types.multi_az_configuration_type.serialize_ec2_query(
+        capo_ec2.types.multi_az_configuration_type._serialize_ec2_query(
             value["configuration_type"], pairs, f"{key_prefix}ConfigurationType"
         )
     if "force_detach_standby" in value:
@@ -46,7 +46,7 @@ def serialize_ec2_query(
     if "standby_availability_zones" in value:
         import capo_ec2.types.standby_volume_availability_zones_request_list
 
-        capo_ec2.types.standby_volume_availability_zones_request_list.serialize_ec2_query(
+        capo_ec2.types.standby_volume_availability_zones_request_list._serialize_ec2_query(
             value["standby_availability_zones"],
             pairs,
             f"{key_prefix}StandbyAvailabilityZone",

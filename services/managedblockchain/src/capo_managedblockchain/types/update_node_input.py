@@ -25,7 +25,7 @@ class UpdateNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodeInput) -> dict:
+def _serialize_json(value: UpdateNodeInput) -> dict:
     out: dict = {}
     if "member_id" in value:
         out["MemberId"] = value["member_id"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateNodeInput) -> dict:
         import capo_managedblockchain.types.node_log_publishing_configuration
 
         out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.node_log_publishing_configuration.serialize_json(
+            capo_managedblockchain.types.node_log_publishing_configuration._serialize_json(
                 value["log_publishing_configuration"]
             )
         )

@@ -17,12 +17,14 @@ class ListAssetFiltersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetFiltersOutput:
+def _deserialize_json(data: dict) -> ListAssetFiltersOutput:
     out: ListAssetFiltersOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.asset_filters
 
-        out["items"] = capo_datazone.types.asset_filters.deserialize_json(data["items"])
+        out["items"] = capo_datazone.types.asset_filters._deserialize_json(
+            data["items"]
+        )
     else:
         out["items"] = []
     if data.get("nextToken") is not None:
@@ -30,12 +32,12 @@ def deserialize_json(data: dict) -> ListAssetFiltersOutput:
     return out
 
 
-def redact_sensitive(value: ListAssetFiltersOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAssetFiltersOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.asset_filters
 
-        out["items"] = capo_datazone.types.asset_filters.redact_sensitive(
+        out["items"] = capo_datazone.types.asset_filters._redact_sensitive(
             value["items"]
         )
     return out

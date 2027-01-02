@@ -17,10 +17,10 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_ecs.types.tags
 
-    out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+    out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

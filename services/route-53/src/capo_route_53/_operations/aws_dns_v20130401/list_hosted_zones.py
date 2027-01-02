@@ -46,15 +46,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "DelegationSetNotReusable":
-            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable.from_xml(
+            raise capo_route_53.errors.delegation_set_not_reusable.DelegationSetNotReusable._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDelegationSet":
-            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet.from_xml(
+            raise capo_route_53.errors.no_such_delegation_set.NoSuchDelegationSet._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_hosted_zones_response.ListHostedZonesResponse:
     out: capo_route_53.types.list_hosted_zones_response.ListHostedZonesResponse = (
-        capo_route_53.types.list_hosted_zones_response.deserialize_xml(
+        capo_route_53.types.list_hosted_zones_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_hosted_zones_response.ListHostedZonesResponse:
     out: capo_route_53.types.list_hosted_zones_response.ListHostedZonesResponse = (
-        capo_route_53.types.list_hosted_zones_response.deserialize_xml(
+        capo_route_53.types.list_hosted_zones_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -141,7 +141,7 @@ def build_request(
         params.append(
             (
                 "hostedzonetype",
-                capo_route_53.types.hosted_zone_type.to_xml_text(
+                capo_route_53.types.hosted_zone_type._to_xml_text(
                     input_["hosted_zone_type"]
                 ),
             )

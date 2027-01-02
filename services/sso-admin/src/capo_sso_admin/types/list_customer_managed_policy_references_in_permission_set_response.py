@@ -21,7 +21,7 @@ class ListCustomerManagedPolicyReferencesInPermissionSetResponse(
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCustomerManagedPolicyReferencesInPermissionSetResponse:
     out: ListCustomerManagedPolicyReferencesInPermissionSetResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.customer_managed_policy_reference_list
 
         out["customer_managed_policy_references"] = (
-            capo_sso_admin.types.customer_managed_policy_reference_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.customer_managed_policy_reference_list._deserialize_aws_json_1_1(
                 data["CustomerManagedPolicyReferences"]
             )
         )

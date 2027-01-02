@@ -16,13 +16,13 @@ class GetMetricPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMetricPolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetMetricPolicyOutput:
     out: GetMetricPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricPolicy") is not None:
         import capo_mediastore.types.metric_policy
 
         out["metric_policy"] = (
-            capo_mediastore.types.metric_policy.deserialize_aws_json_1_1(
+            capo_mediastore.types.metric_policy._deserialize_aws_json_1_1(
                 data["MetricPolicy"]
             )
         )

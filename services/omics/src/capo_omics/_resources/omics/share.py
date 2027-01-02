@@ -80,7 +80,7 @@ class Share:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateShare")
         )
         input_: capo_omics.types.create_share_request.CreateShareRequest = {
@@ -127,7 +127,7 @@ class Share:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetShare")
         )
         input_: capo_omics.types.get_share_request.GetShareRequest = {
@@ -175,7 +175,7 @@ class Share:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptShare")
         )
         input_: capo_omics.types.accept_share_request.AcceptShareRequest = {
@@ -223,7 +223,7 @@ class Share:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteShare")
         )
         input_: capo_omics.types.delete_share_request.DeleteShareRequest = {
@@ -280,7 +280,7 @@ class Share:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListShares")
         )
         input_: capo_omics.types.list_shares_request.ListSharesRequest = {
@@ -347,7 +347,7 @@ class AsyncShare:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateShare")
         )
         input_: capo_omics.types.create_share_request.CreateShareRequest = {
@@ -402,7 +402,7 @@ class AsyncShare:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetShare")
         )
         input_: capo_omics.types.get_share_request.GetShareRequest = {
@@ -454,7 +454,7 @@ class AsyncShare:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptShare")
         )
         input_: capo_omics.types.accept_share_request.AcceptShareRequest = {
@@ -506,7 +506,7 @@ class AsyncShare:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteShare")
         )
         input_: capo_omics.types.delete_share_request.DeleteShareRequest = {
@@ -564,7 +564,7 @@ class AsyncShare:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListShares")
         )
         input_: capo_omics.types.list_shares_request.ListSharesRequest = {

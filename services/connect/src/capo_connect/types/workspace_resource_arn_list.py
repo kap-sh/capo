@@ -9,5 +9,5 @@ WorkspaceResourceArnList: TypeAlias = list["capo_connect.types.arn.ARN"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceResourceArnList) -> list:
+def _serialize_json(value: WorkspaceResourceArnList) -> list:
     return list(value)

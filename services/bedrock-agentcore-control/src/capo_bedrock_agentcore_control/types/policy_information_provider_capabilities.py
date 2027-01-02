@@ -13,7 +13,7 @@ PolicyInformationProviderCapabilities: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInformationProviderCapabilities:
+def _deserialize_json(data: dict) -> PolicyInformationProviderCapabilities:
     out: PolicyInformationProviderCapabilities = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderCapabilities:
         import capo_bedrock_agentcore_control.types.policy_information_provider_capability
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_capability.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_capability._deserialize_json(
                 value
             )
         )

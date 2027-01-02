@@ -20,6 +20,6 @@ class GetRepositoryPermissionsPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRepositoryPermissionsPolicyRequest) -> dict:
+def _serialize_json(value: GetRepositoryPermissionsPolicyRequest) -> dict:
     out: dict = {}
     return out

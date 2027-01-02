@@ -36,19 +36,19 @@ class StartDocumentInsightsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDocumentInsightsRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDocumentInsightsRequest) -> dict:
     out: dict = {}
     import capo_textract.types.input_configuration
 
     out["InputConfiguration"] = (
-        capo_textract.types.input_configuration.serialize_aws_json_1_1(
+        capo_textract.types.input_configuration._serialize_aws_json_1_1(
             value["input_configuration"]
         )
     )
     import capo_textract.types.output_configuration
 
     out["OutputConfiguration"] = (
-        capo_textract.types.output_configuration.serialize_aws_json_1_1(
+        capo_textract.types.output_configuration._serialize_aws_json_1_1(
             value["output_configuration"]
         )
     )
@@ -57,14 +57,14 @@ def serialize_aws_json_1_1(value: StartDocumentInsightsRequest) -> dict:
     if "blueprints" in value:
         import capo_textract.types.blueprint_items
 
-        out["Blueprints"] = capo_textract.types.blueprint_items.serialize_aws_json_1_1(
+        out["Blueprints"] = capo_textract.types.blueprint_items._serialize_aws_json_1_1(
             value["blueprints"]
         )
     if "encryption_configuration" in value:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -72,29 +72,29 @@ def serialize_aws_json_1_1(value: StartDocumentInsightsRequest) -> dict:
         import capo_textract.types.notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_textract.types.notification_configuration.serialize_aws_json_1_1(
+            capo_textract.types.notification_configuration._serialize_aws_json_1_1(
                 value["notification_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
+def _serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
     out: dict = {}
     import capo_textract.types.input_configuration
 
-    out["InputConfiguration"] = capo_textract.types.input_configuration.serialize_cbor(
+    out["InputConfiguration"] = capo_textract.types.input_configuration._serialize_cbor(
         value["input_configuration"]
     )
     import capo_textract.types.output_configuration
 
     out["OutputConfiguration"] = (
-        capo_textract.types.output_configuration.serialize_cbor(
+        capo_textract.types.output_configuration._serialize_cbor(
             value["output_configuration"]
         )
     )
@@ -103,14 +103,14 @@ def serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
     if "blueprints" in value:
         import capo_textract.types.blueprint_items
 
-        out["Blueprints"] = capo_textract.types.blueprint_items.serialize_cbor(
+        out["Blueprints"] = capo_textract.types.blueprint_items._serialize_cbor(
             value["blueprints"]
         )
     if "encryption_configuration" in value:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_cbor(
+            capo_textract.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
@@ -118,12 +118,12 @@ def serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
         import capo_textract.types.notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_textract.types.notification_configuration.serialize_cbor(
+            capo_textract.types.notification_configuration._serialize_cbor(
                 value["notification_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_cbor(value["tags"])
     return out

@@ -27,17 +27,17 @@ class PromptFlowNodeInlineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptFlowNodeInlineConfiguration) -> dict:
+def _serialize_json(value: PromptFlowNodeInlineConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.prompt_template_type
 
-    out["templateType"] = capo_bedrock_agent.types.prompt_template_type.serialize_json(
+    out["templateType"] = capo_bedrock_agent.types.prompt_template_type._serialize_json(
         value.get("template_type", "TEXT")
     )
     import capo_bedrock_agent.types.prompt_template_configuration
 
     out["templateConfiguration"] = (
-        capo_bedrock_agent.types.prompt_template_configuration.serialize_json(
+        capo_bedrock_agent.types.prompt_template_configuration._serialize_json(
             value["template_configuration"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_json(value: PromptFlowNodeInlineConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.serialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_json(value: PromptFlowNodeInlineConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PromptFlowNodeInlineConfiguration:
+def _deserialize_json(data: dict) -> PromptFlowNodeInlineConfiguration:
     out: PromptFlowNodeInlineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("templateType") is not None:
         import capo_bedrock_agent.types.prompt_template_type
 
         out["template_type"] = (
-            capo_bedrock_agent.types.prompt_template_type.deserialize_json(
+            capo_bedrock_agent.types.prompt_template_type._deserialize_json(
                 data["templateType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PromptFlowNodeInlineConfiguration:
         import capo_bedrock_agent.types.prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_bedrock_agent.types.prompt_template_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_template_configuration._deserialize_json(
                 data["templateConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> PromptFlowNodeInlineConfiguration:
         import capo_bedrock_agent.types.prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_bedrock_agent.types.prompt_inference_configuration.deserialize_json(
+            capo_bedrock_agent.types.prompt_inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
@@ -94,13 +94,13 @@ def deserialize_json(data: dict) -> PromptFlowNodeInlineConfiguration:
     return out
 
 
-def redact_sensitive(value: PromptFlowNodeInlineConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptFlowNodeInlineConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_configuration" in value:
         import capo_bedrock_agent.types.prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_bedrock_agent.types.prompt_template_configuration.redact_sensitive(
+            capo_bedrock_agent.types.prompt_template_configuration._redact_sensitive(
                 value["template_configuration"]
             )
         )

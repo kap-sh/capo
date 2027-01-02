@@ -23,7 +23,7 @@ class ListIdentitiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIdentitiesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListIdentitiesInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     out["MaxResults"] = value["max_results"]

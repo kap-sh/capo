@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DuplicateSSHPublicKey":
-            raise capo_iam.errors.duplicate_ssh_public_key_exception.DuplicateSSHPublicKeyException.from_query(
+            raise capo_iam.errors.duplicate_ssh_public_key_exception.DuplicateSSHPublicKeyException._from_query(
                 error_el, message, response=response
             )
         case "InvalidPublicKey":
-            raise capo_iam.errors.invalid_public_key_exception.InvalidPublicKeyException.from_query(
+            raise capo_iam.errors.invalid_public_key_exception.InvalidPublicKeyException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "NoSuchEntity":
-            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException.from_query(
+            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException._from_query(
                 error_el, message, response=response
             )
         case "UnrecognizedPublicKeyEncoding":
-            raise capo_iam.errors.unrecognized_public_key_encoding_exception.UnrecognizedPublicKeyEncodingException.from_query(
+            raise capo_iam.errors.unrecognized_public_key_encoding_exception.UnrecognizedPublicKeyEncodingException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("UploadSSHPublicKeyResult")
     out: capo_iam.types.upload_ssh_public_key_response.UploadSSHPublicKeyResponse = (
-        capo_iam.types.upload_ssh_public_key_response.deserialize_query(
+        capo_iam.types.upload_ssh_public_key_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -81,7 +81,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("UploadSSHPublicKeyResult")
     out: capo_iam.types.upload_ssh_public_key_response.UploadSSHPublicKeyResponse = (
-        capo_iam.types.upload_ssh_public_key_response.deserialize_query(
+        capo_iam.types.upload_ssh_public_key_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UploadSSHPublicKey"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.upload_ssh_public_key_request.serialize_query(input_, pairs, "")
+    capo_iam.types.upload_ssh_public_key_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -34,7 +34,7 @@ Recurrence: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recurrence) -> dict:
+def _serialize_json(value: Recurrence) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Recurrence: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: Recurrence) -> dict:
         import capo_devops_agent.types.daily_recurrence
 
         return {
-            "daily": capo_devops_agent.types.daily_recurrence.serialize_json(
+            "daily": capo_devops_agent.types.daily_recurrence._serialize_json(
                 value["daily"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: Recurrence) -> dict:
         import capo_devops_agent.types.weekly_recurrence
 
         return {
-            "weekly": capo_devops_agent.types.weekly_recurrence.serialize_json(
+            "weekly": capo_devops_agent.types.weekly_recurrence._serialize_json(
                 value["weekly"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: Recurrence) -> dict:
         import capo_devops_agent.types.monthly_recurrence
 
         return {
-            "monthly": capo_devops_agent.types.monthly_recurrence.serialize_json(
+            "monthly": capo_devops_agent.types.monthly_recurrence._serialize_json(
                 value["monthly"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: Recurrence) -> dict:
         raise SerializationError("Recurrence: no variant present")
 
 
-def deserialize_json(data: dict) -> Recurrence:
+def _deserialize_json(data: dict) -> Recurrence:
     if data.get("daily") is not None:
         import capo_devops_agent.types.daily_recurrence
 
         return {
-            "daily": capo_devops_agent.types.daily_recurrence.deserialize_json(
+            "daily": capo_devops_agent.types.daily_recurrence._deserialize_json(
                 data["daily"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Recurrence:
         import capo_devops_agent.types.weekly_recurrence
 
         return {
-            "weekly": capo_devops_agent.types.weekly_recurrence.deserialize_json(
+            "weekly": capo_devops_agent.types.weekly_recurrence._deserialize_json(
                 data["weekly"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Recurrence:
         import capo_devops_agent.types.monthly_recurrence
 
         return {
-            "monthly": capo_devops_agent.types.monthly_recurrence.deserialize_json(
+            "monthly": capo_devops_agent.types.monthly_recurrence._deserialize_json(
                 data["monthly"]
             )
         }

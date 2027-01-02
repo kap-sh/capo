@@ -30,27 +30,27 @@ class ListAlertsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAlertsInput) -> dict:
+def _serialize_cbor(value: ListAlertsInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "filter_criteria" in value:
         import capo_cloudwatchomni.types.alert_filter_criteria
 
         out["filterCriteria"] = (
-            capo_cloudwatchomni.types.alert_filter_criteria.serialize_cbor(
+            capo_cloudwatchomni.types.alert_filter_criteria._serialize_cbor(
                 value["filter_criteria"]
             )
         )
     if "sort_by" in value:
         import capo_cloudwatchomni.types.alert_sort_field
 
-        out["sortBy"] = capo_cloudwatchomni.types.alert_sort_field.serialize_cbor(
+        out["sortBy"] = capo_cloudwatchomni.types.alert_sort_field._serialize_cbor(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_cloudwatchomni.types.alert_sort_order
 
-        out["sortOrder"] = capo_cloudwatchomni.types.alert_sort_order.serialize_cbor(
+        out["sortOrder"] = capo_cloudwatchomni.types.alert_sort_order._serialize_cbor(
             value["sort_order"]
         )
     if "next_token" in value:

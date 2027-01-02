@@ -28,7 +28,7 @@ class ListAutonomousDatabaseBackupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsInput) -> dict:
         import capo_odb.types.autonomous_database_backup_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_backup_status.serialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_backup_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsInput) -> dict:
         import capo_odb.types.autonomous_database_backup_type
 
         out["type"] = (
-            capo_odb.types.autonomous_database_backup_type.serialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_backup_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )

@@ -19,13 +19,13 @@ class Deserializer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Deserializer) -> dict:
+def _serialize_aws_json_1_1(value: Deserializer) -> dict:
     out: dict = {}
     if "open_x_json_ser_de" in value:
         import capo_firehose.types.open_x_json_ser_de
 
         out["OpenXJsonSerDe"] = (
-            capo_firehose.types.open_x_json_ser_de.serialize_aws_json_1_1(
+            capo_firehose.types.open_x_json_ser_de._serialize_aws_json_1_1(
                 value["open_x_json_ser_de"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: Deserializer) -> dict:
         import capo_firehose.types.hive_json_ser_de
 
         out["HiveJsonSerDe"] = (
-            capo_firehose.types.hive_json_ser_de.serialize_aws_json_1_1(
+            capo_firehose.types.hive_json_ser_de._serialize_aws_json_1_1(
                 value["hive_json_ser_de"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Deserializer:
+def _deserialize_aws_json_1_1(data: dict) -> Deserializer:
     out: Deserializer = {}  # type: ignore[typeddict-item]
     if data.get("OpenXJsonSerDe") is not None:
         import capo_firehose.types.open_x_json_ser_de
 
         out["open_x_json_ser_de"] = (
-            capo_firehose.types.open_x_json_ser_de.deserialize_aws_json_1_1(
+            capo_firehose.types.open_x_json_ser_de._deserialize_aws_json_1_1(
                 data["OpenXJsonSerDe"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deserializer:
         import capo_firehose.types.hive_json_ser_de
 
         out["hive_json_ser_de"] = (
-            capo_firehose.types.hive_json_ser_de.deserialize_aws_json_1_1(
+            capo_firehose.types.hive_json_ser_de._deserialize_aws_json_1_1(
                 data["HiveJsonSerDe"]
             )
         )

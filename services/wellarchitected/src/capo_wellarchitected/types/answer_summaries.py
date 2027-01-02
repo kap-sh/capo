@@ -11,12 +11,12 @@ AnswerSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnswerSummaries:
+def _deserialize_json(data: list) -> AnswerSummaries:
     import capo_wellarchitected.types.answer_summary
 
     out: AnswerSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.answer_summary.deserialize_json(item))
+        out.append(capo_wellarchitected.types.answer_summary._deserialize_json(item))
     return out

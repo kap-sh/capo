@@ -17,13 +17,13 @@ class TestSetDiscrepancyErrors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestSetDiscrepancyErrors:
+def _deserialize_json(data: dict) -> TestSetDiscrepancyErrors:
     out: TestSetDiscrepancyErrors = {}  # type: ignore[typeddict-item]
     if data.get("intentDiscrepancies") is not None:
         import capo_lex_models_v2.types.test_set_intent_discrepancy_list
 
         out["intent_discrepancies"] = (
-            capo_lex_models_v2.types.test_set_intent_discrepancy_list.deserialize_json(
+            capo_lex_models_v2.types.test_set_intent_discrepancy_list._deserialize_json(
                 data["intentDiscrepancies"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> TestSetDiscrepancyErrors:
         import capo_lex_models_v2.types.test_set_slot_discrepancy_list
 
         out["slot_discrepancies"] = (
-            capo_lex_models_v2.types.test_set_slot_discrepancy_list.deserialize_json(
+            capo_lex_models_v2.types.test_set_slot_discrepancy_list._deserialize_json(
                 data["slotDiscrepancies"]
             )
         )

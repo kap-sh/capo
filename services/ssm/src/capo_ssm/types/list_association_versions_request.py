@@ -20,7 +20,7 @@ class ListAssociationVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssociationVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssociationVersionsRequest) -> dict:
     out: dict = {}
     out["AssociationId"] = value["association_id"]
     if "max_results" in value:

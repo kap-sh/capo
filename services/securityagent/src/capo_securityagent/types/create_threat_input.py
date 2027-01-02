@@ -54,7 +54,7 @@ class CreateThreatInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThreatInput) -> dict:
+def _serialize_json(value: CreateThreatInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["threatJobId"] = value["threat_job_id"]
@@ -65,7 +65,7 @@ def serialize_json(value: CreateThreatInput) -> dict:
     if "severity" in value:
         import capo_securityagent.types.threat_severity
 
-        out["severity"] = capo_securityagent.types.threat_severity.serialize_json(
+        out["severity"] = capo_securityagent.types.threat_severity._serialize_json(
             value["severity"]
         )
     if "comments" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: CreateThreatInput) -> dict:
     if "stride" in value:
         import capo_securityagent.types.stride_category_list
 
-        out["stride"] = capo_securityagent.types.stride_category_list.serialize_json(
+        out["stride"] = capo_securityagent.types.stride_category_list._serialize_json(
             value["stride"]
         )
     if "threat_source" in value:
@@ -87,25 +87,25 @@ def serialize_json(value: CreateThreatInput) -> dict:
     if "impacted_goal" in value:
         import capo_securityagent.types.string_list
 
-        out["impactedGoal"] = capo_securityagent.types.string_list.serialize_json(
+        out["impactedGoal"] = capo_securityagent.types.string_list._serialize_json(
             value["impacted_goal"]
         )
     if "impacted_assets" in value:
         import capo_securityagent.types.string_list
 
-        out["impactedAssets"] = capo_securityagent.types.string_list.serialize_json(
+        out["impactedAssets"] = capo_securityagent.types.string_list._serialize_json(
             value["impacted_assets"]
         )
     if "anchor" in value:
         import capo_securityagent.types.threat_anchor_shape
 
-        out["anchor"] = capo_securityagent.types.threat_anchor_shape.serialize_json(
+        out["anchor"] = capo_securityagent.types.threat_anchor_shape._serialize_json(
             value["anchor"]
         )
     if "evidence" in value:
         import capo_securityagent.types.threat_evidence_list
 
-        out["evidence"] = capo_securityagent.types.threat_evidence_list.serialize_json(
+        out["evidence"] = capo_securityagent.types.threat_evidence_list._serialize_json(
             value["evidence"]
         )
     if "recommendation" in value:

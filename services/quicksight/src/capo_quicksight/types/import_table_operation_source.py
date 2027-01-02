@@ -21,21 +21,21 @@ class ImportTableOperationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTableOperationSource) -> dict:
+def _serialize_json(value: ImportTableOperationSource) -> dict:
     out: dict = {}
     out["SourceTableId"] = value["source_table_id"]
     if "column_id_mappings" in value:
         import capo_quicksight.types.data_set_column_id_mapping_list
 
         out["ColumnIdMappings"] = (
-            capo_quicksight.types.data_set_column_id_mapping_list.serialize_json(
+            capo_quicksight.types.data_set_column_id_mapping_list._serialize_json(
                 value["column_id_mappings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImportTableOperationSource:
+def _deserialize_json(data: dict) -> ImportTableOperationSource:
     out: ImportTableOperationSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceTableId") is not None:
         out["source_table_id"] = data["SourceTableId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ImportTableOperationSource:
         import capo_quicksight.types.data_set_column_id_mapping_list
 
         out["column_id_mappings"] = (
-            capo_quicksight.types.data_set_column_id_mapping_list.deserialize_json(
+            capo_quicksight.types.data_set_column_id_mapping_list._deserialize_json(
                 data["ColumnIdMappings"]
             )
         )

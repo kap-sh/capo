@@ -17,19 +17,19 @@ class HttpQueryParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpQueryParameter) -> dict:
+def _serialize_json(value: HttpQueryParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "match" in value:
         import capo_app_mesh.types.query_parameter_match
 
-        out["match"] = capo_app_mesh.types.query_parameter_match.serialize_json(
+        out["match"] = capo_app_mesh.types.query_parameter_match._serialize_json(
             value["match"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpQueryParameter:
+def _deserialize_json(data: dict) -> HttpQueryParameter:
     out: HttpQueryParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> HttpQueryParameter:
     if data.get("match") is not None:
         import capo_app_mesh.types.query_parameter_match
 
-        out["match"] = capo_app_mesh.types.query_parameter_match.deserialize_json(
+        out["match"] = capo_app_mesh.types.query_parameter_match._deserialize_json(
             data["match"]
         )
     return out

@@ -64,7 +64,7 @@ class ModifyVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcEndpointRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -81,37 +81,37 @@ def serialize_ec2_query(
     if "add_route_table_ids" in value:
         import capo_ec2.types.vpc_endpoint_route_table_id_list
 
-        capo_ec2.types.vpc_endpoint_route_table_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_route_table_id_list._serialize_ec2_query(
             value["add_route_table_ids"], pairs, f"{key_prefix}AddRouteTableId"
         )
     if "remove_route_table_ids" in value:
         import capo_ec2.types.vpc_endpoint_route_table_id_list
 
-        capo_ec2.types.vpc_endpoint_route_table_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_route_table_id_list._serialize_ec2_query(
             value["remove_route_table_ids"], pairs, f"{key_prefix}RemoveRouteTableId"
         )
     if "add_subnet_ids" in value:
         import capo_ec2.types.vpc_endpoint_subnet_id_list
 
-        capo_ec2.types.vpc_endpoint_subnet_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_subnet_id_list._serialize_ec2_query(
             value["add_subnet_ids"], pairs, f"{key_prefix}AddSubnetId"
         )
     if "remove_subnet_ids" in value:
         import capo_ec2.types.vpc_endpoint_subnet_id_list
 
-        capo_ec2.types.vpc_endpoint_subnet_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_subnet_id_list._serialize_ec2_query(
             value["remove_subnet_ids"], pairs, f"{key_prefix}RemoveSubnetId"
         )
     if "add_security_group_ids" in value:
         import capo_ec2.types.vpc_endpoint_security_group_id_list
 
-        capo_ec2.types.vpc_endpoint_security_group_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_security_group_id_list._serialize_ec2_query(
             value["add_security_group_ids"], pairs, f"{key_prefix}AddSecurityGroupId"
         )
     if "remove_security_group_ids" in value:
         import capo_ec2.types.vpc_endpoint_security_group_id_list
 
-        capo_ec2.types.vpc_endpoint_security_group_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_security_group_id_list._serialize_ec2_query(
             value["remove_security_group_ids"],
             pairs,
             f"{key_prefix}RemoveSecurityGroupId",
@@ -119,13 +119,13 @@ def serialize_ec2_query(
     if "ip_address_type" in value:
         import capo_ec2.types.ip_address_type
 
-        capo_ec2.types.ip_address_type.serialize_ec2_query(
+        capo_ec2.types.ip_address_type._serialize_ec2_query(
             value["ip_address_type"], pairs, f"{key_prefix}IpAddressType"
         )
     if "dns_options" in value:
         import capo_ec2.types.dns_options_specification
 
-        capo_ec2.types.dns_options_specification.serialize_ec2_query(
+        capo_ec2.types.dns_options_specification._serialize_ec2_query(
             value["dns_options"], pairs, f"{key_prefix}DnsOptions"
         )
     if "private_dns_enabled" in value:
@@ -138,6 +138,6 @@ def serialize_ec2_query(
     if "subnet_configurations" in value:
         import capo_ec2.types.subnet_configurations_list
 
-        capo_ec2.types.subnet_configurations_list.serialize_ec2_query(
+        capo_ec2.types.subnet_configurations_list._serialize_ec2_query(
             value["subnet_configurations"], pairs, f"{key_prefix}SubnetConfiguration"
         )

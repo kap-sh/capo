@@ -20,13 +20,13 @@ class GetCrawlerMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCrawlerMetricsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCrawlerMetricsRequest) -> dict:
     out: dict = {}
     if "crawler_name_list" in value:
         import capo_glue.types.crawler_name_list
 
         out["CrawlerNameList"] = (
-            capo_glue.types.crawler_name_list.serialize_aws_json_1_1(
+            capo_glue.types.crawler_name_list._serialize_aws_json_1_1(
                 value["crawler_name_list"]
             )
         )

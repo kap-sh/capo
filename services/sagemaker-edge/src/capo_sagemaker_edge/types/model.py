@@ -25,7 +25,7 @@ class Model(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Model) -> dict:
+def _serialize_json(value: Model) -> dict:
     out: dict = {}
     if "model_name" in value:
         out["ModelName"] = value["model_name"]
@@ -34,19 +34,19 @@ def serialize_json(value: Model) -> dict:
     if "latest_sample_time" in value:
         import capo_sagemaker_edge.types.timestamp
 
-        out["LatestSampleTime"] = capo_sagemaker_edge.types.timestamp.serialize_json(
+        out["LatestSampleTime"] = capo_sagemaker_edge.types.timestamp._serialize_json(
             value["latest_sample_time"]
         )
     if "latest_inference" in value:
         import capo_sagemaker_edge.types.timestamp
 
-        out["LatestInference"] = capo_sagemaker_edge.types.timestamp.serialize_json(
+        out["LatestInference"] = capo_sagemaker_edge.types.timestamp._serialize_json(
             value["latest_inference"]
         )
     if "model_metrics" in value:
         import capo_sagemaker_edge.types.edge_metrics
 
-        out["ModelMetrics"] = capo_sagemaker_edge.types.edge_metrics.serialize_json(
+        out["ModelMetrics"] = capo_sagemaker_edge.types.edge_metrics._serialize_json(
             value["model_metrics"]
         )
     return out

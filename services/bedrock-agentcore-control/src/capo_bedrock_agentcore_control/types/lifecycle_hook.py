@@ -16,25 +16,25 @@ class LifecycleHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleHook) -> dict:
+def _serialize_json(value: LifecycleHook) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.lifecycle_hook_action
 
     out["action"] = (
-        capo_bedrock_agentcore_control.types.lifecycle_hook_action.serialize_json(
+        capo_bedrock_agentcore_control.types.lifecycle_hook_action._serialize_json(
             value["action"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LifecycleHook:
+def _deserialize_json(data: dict) -> LifecycleHook:
     out: LifecycleHook = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_bedrock_agentcore_control.types.lifecycle_hook_action
 
         out["action"] = (
-            capo_bedrock_agentcore_control.types.lifecycle_hook_action.deserialize_json(
+            capo_bedrock_agentcore_control.types.lifecycle_hook_action._deserialize_json(
                 data["action"]
             )
         )

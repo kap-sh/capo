@@ -51,13 +51,13 @@ class RegisteredUserDashboardFeatureConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
+def _serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
     out: dict = {}
     if "state_persistence" in value:
         import capo_quicksight.types.state_persistence_configurations
 
         out["StatePersistence"] = (
-            capo_quicksight.types.state_persistence_configurations.serialize_json(
+            capo_quicksight.types.state_persistence_configurations._serialize_json(
                 value["state_persistence"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.bookmarks_configurations
 
         out["Bookmarks"] = (
-            capo_quicksight.types.bookmarks_configurations.serialize_json(
+            capo_quicksight.types.bookmarks_configurations._serialize_json(
                 value["bookmarks"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.shared_view_configurations
 
         out["SharedView"] = (
-            capo_quicksight.types.shared_view_configurations.serialize_json(
+            capo_quicksight.types.shared_view_configurations._serialize_json(
                 value["shared_view"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.amazon_q_in_quick_sight_dashboard_configurations
 
         out["AmazonQInQuickSight"] = (
-            capo_quicksight.types.amazon_q_in_quick_sight_dashboard_configurations.serialize_json(
+            capo_quicksight.types.amazon_q_in_quick_sight_dashboard_configurations._serialize_json(
                 value["amazon_q_in_quick_sight"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.schedules_configurations
 
         out["Schedules"] = (
-            capo_quicksight.types.schedules_configurations.serialize_json(
+            capo_quicksight.types.schedules_configurations._serialize_json(
                 value["schedules"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.recent_snapshots_configurations
 
         out["RecentSnapshots"] = (
-            capo_quicksight.types.recent_snapshots_configurations.serialize_json(
+            capo_quicksight.types.recent_snapshots_configurations._serialize_json(
                 value["recent_snapshots"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.threshold_alerts_configurations
 
         out["ThresholdAlerts"] = (
-            capo_quicksight.types.threshold_alerts_configurations.serialize_json(
+            capo_quicksight.types.threshold_alerts_configurations._serialize_json(
                 value["threshold_alerts"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: RegisteredUserDashboardFeatureConfigurations) -> dict:
         import capo_quicksight.types.dashboard_customization_summary_configurations
 
         out["DashboardCustomizationSummary"] = (
-            capo_quicksight.types.dashboard_customization_summary_configurations.serialize_json(
+            capo_quicksight.types.dashboard_customization_summary_configurations._serialize_json(
                 value["dashboard_customization_summary"]
             )
         )

@@ -20,7 +20,7 @@ class CancelOntologyInductionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CancelOntologyInductionResponse:
+def _deserialize_cbor(data: dict) -> CancelOntologyInductionResponse:
     out: CancelOntologyInductionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> CancelOntologyInductionResponse:
     if data.get("status") is not None:
         import capo_context.types.ontology_induction_status
 
-        out["status"] = capo_context.types.ontology_induction_status.deserialize_cbor(
+        out["status"] = capo_context.types.ontology_induction_status._deserialize_cbor(
             data["status"]
         )
     else:

@@ -11,13 +11,13 @@ BatchPermissionsRequestEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPermissionsRequestEntryList) -> list:
+def _serialize_json(value: BatchPermissionsRequestEntryList) -> list:
     import capo_lakeformation.types.batch_permissions_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_lakeformation.types.batch_permissions_request_entry.serialize_json(
+            capo_lakeformation.types.batch_permissions_request_entry._serialize_json(
                 item
             )
         )

@@ -22,7 +22,7 @@ class CreateRegistryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRegistryInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateRegistryInput) -> dict:
     out: dict = {}
     out["RegistryName"] = value["registry_name"]
     if "description" in value:
@@ -30,5 +30,5 @@ def serialize_aws_json_1_1(value: CreateRegistryInput) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

@@ -38,7 +38,7 @@ class EnvironmentBlueprintSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentBlueprintSummary:
+def _deserialize_json(data: dict) -> EnvironmentBlueprintSummary:
     out: EnvironmentBlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> EnvironmentBlueprintSummary:
         import capo_datazone.types.provisioning_properties
 
         out["provisioning_properties"] = (
-            capo_datazone.types.provisioning_properties.deserialize_json(
+            capo_datazone.types.provisioning_properties._deserialize_json(
                 data["provisioningProperties"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_json(data: dict) -> EnvironmentBlueprintSummary:
         import capo_datazone.types.blueprint_category
 
         out["blueprint_category"] = (
-            capo_datazone.types.blueprint_category.deserialize_json(
+            capo_datazone.types.blueprint_category._deserialize_json(
                 data["blueprintCategory"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentBlueprintSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentBlueprintSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

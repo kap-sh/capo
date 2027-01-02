@@ -9,9 +9,9 @@ WordCloudWordOrientation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudWordOrientation) -> str:
+def _serialize_json(value: WordCloudWordOrientation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WordCloudWordOrientation:
+def _deserialize_json(data: str) -> WordCloudWordOrientation:
     return cast(WordCloudWordOrientation, data)

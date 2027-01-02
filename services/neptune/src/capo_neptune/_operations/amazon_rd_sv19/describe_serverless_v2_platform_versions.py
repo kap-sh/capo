@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeServerlessV2PlatformVersionsResult")
-    out: capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage = capo_neptune.types.serverless_v2_platform_versions_message.deserialize_query(
+    out: capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage = capo_neptune.types.serverless_v2_platform_versions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeServerlessV2PlatformVersionsResult")
-    out: capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage = capo_neptune.types.serverless_v2_platform_versions_message.deserialize_query(
+    out: capo_neptune.types.serverless_v2_platform_versions_message.ServerlessV2PlatformVersionsMessage = capo_neptune.types.serverless_v2_platform_versions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeServerlessV2PlatformVersions"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.describe_serverless_v2_platform_versions_message.serialize_query(
+    capo_neptune.types.describe_serverless_v2_platform_versions_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

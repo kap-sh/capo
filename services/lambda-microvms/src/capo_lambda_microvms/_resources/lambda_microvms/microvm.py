@@ -133,11 +133,11 @@ class Microvm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.run_microvm_request
 
-            return capo_lambda_microvms.types.run_microvm_request.redact_sensitive(
+            return capo_lambda_microvms.types.run_microvm_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RunMicrovm", redact_input=_redact_input)
         )
         input_: capo_lambda_microvms.types.run_microvm_request.RunMicrovmRequest = {
@@ -207,7 +207,7 @@ class Microvm:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovm")
         )
         input_: capo_lambda_microvms.types.get_microvm_request.GetMicrovmRequest = {
@@ -259,7 +259,7 @@ class Microvm:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TerminateMicrovm")
         )
         input_: capo_lambda_microvms.types.terminate_microvm_request.TerminateMicrovmRequest = {
@@ -316,7 +316,7 @@ class Microvm:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovms")
         )
         input_: capo_lambda_microvms.types.list_microvms_request.ListMicrovmsRequest = {}
@@ -381,11 +381,11 @@ class Microvm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMicrovmAuthToken", redact_output=_redact_output),
         )
@@ -445,11 +445,11 @@ class Microvm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_shell_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMicrovmShellAuthToken", redact_output=_redact_output
@@ -503,7 +503,7 @@ class Microvm:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResumeMicrovm")
         )
         input_: capo_lambda_microvms.types.resume_microvm_request.ResumeMicrovmRequest = {
@@ -553,7 +553,7 @@ class Microvm:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SuspendMicrovm")
         )
         input_: capo_lambda_microvms.types.suspend_microvm_request.SuspendMicrovmRequest = {
@@ -648,11 +648,11 @@ class AsyncMicrovm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.run_microvm_request
 
-            return capo_lambda_microvms.types.run_microvm_request.redact_sensitive(
+            return capo_lambda_microvms.types.run_microvm_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RunMicrovm", redact_input=_redact_input)
         )
         input_: capo_lambda_microvms.types.run_microvm_request.RunMicrovmRequest = {
@@ -723,7 +723,7 @@ class AsyncMicrovm:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovm")
         )
         input_: capo_lambda_microvms.types.get_microvm_request.GetMicrovmRequest = {
@@ -776,7 +776,7 @@ class AsyncMicrovm:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TerminateMicrovm")
         )
         input_: capo_lambda_microvms.types.terminate_microvm_request.TerminateMicrovmRequest = {
@@ -834,7 +834,7 @@ class AsyncMicrovm:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovms")
         )
         input_: capo_lambda_microvms.types.list_microvms_request.ListMicrovmsRequest = {}
@@ -900,11 +900,11 @@ class AsyncMicrovm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMicrovmAuthToken", redact_output=_redact_output),
         )
@@ -965,11 +965,11 @@ class AsyncMicrovm:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.create_microvm_shell_auth_token_response
 
-            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response.redact_sensitive(
+            return capo_lambda_microvms.types.create_microvm_shell_auth_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMicrovmShellAuthToken", redact_output=_redact_output
@@ -1024,7 +1024,7 @@ class AsyncMicrovm:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResumeMicrovm")
         )
         input_: capo_lambda_microvms.types.resume_microvm_request.ResumeMicrovmRequest = {
@@ -1075,7 +1075,7 @@ class AsyncMicrovm:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SuspendMicrovm")
         )
         input_: capo_lambda_microvms.types.suspend_microvm_request.SuspendMicrovmRequest = {

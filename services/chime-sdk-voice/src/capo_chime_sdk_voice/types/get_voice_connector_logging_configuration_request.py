@@ -14,6 +14,6 @@ class GetVoiceConnectorLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceConnectorLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: GetVoiceConnectorLoggingConfigurationRequest) -> dict:
     out: dict = {}
     return out

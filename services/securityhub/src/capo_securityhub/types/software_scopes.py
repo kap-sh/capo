@@ -16,13 +16,13 @@ class SoftwareScopes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareScopes) -> dict:
+def _serialize_json(value: SoftwareScopes) -> dict:
     out: dict = {}
     if "aws_organizations" in value:
         import capo_securityhub.types.aws_organization_scope_list
 
         out["AwsOrganizations"] = (
-            capo_securityhub.types.aws_organization_scope_list.serialize_json(
+            capo_securityhub.types.aws_organization_scope_list._serialize_json(
                 value["aws_organizations"]
             )
         )

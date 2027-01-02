@@ -14,7 +14,7 @@ class JmxExporter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JmxExporter:
+def _deserialize_json(data: dict) -> JmxExporter:
     out: JmxExporter = {}  # type: ignore[typeddict-item]
     if data.get("enabledInBroker") is not None:
         out["enabled_in_broker"] = data["enabledInBroker"]

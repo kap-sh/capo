@@ -48,7 +48,7 @@ class RecoveryInstanceFailback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceFailback:
+def _deserialize_json(data: dict) -> RecoveryInstanceFailback:
     out: RecoveryInstanceFailback = {}  # type: ignore[typeddict-item]
     if data.get("failbackClientID") is not None:
         out["failback_client_id"] = data["failbackClientID"]

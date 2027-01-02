@@ -18,7 +18,7 @@ class ListTrustAnchorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTrustAnchorsResponse:
+def _deserialize_json(data: dict) -> ListTrustAnchorsResponse:
     out: ListTrustAnchorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListTrustAnchorsResponse:
         import capo_rolesanywhere.types.trust_anchor_details
 
         out["trust_anchors"] = (
-            capo_rolesanywhere.types.trust_anchor_details.deserialize_json(
+            capo_rolesanywhere.types.trust_anchor_details._deserialize_json(
                 data["trustAnchors"]
             )
         )

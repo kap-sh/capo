@@ -11,18 +11,18 @@ DebugRuleConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DebugRuleConfigurations) -> list:
+def _serialize_aws_json_1_1(value: DebugRuleConfigurations) -> list:
     import capo_sagemaker.types.debug_rule_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.debug_rule_configuration.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.debug_rule_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DebugRuleConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> DebugRuleConfigurations:
     import capo_sagemaker.types.debug_rule_configuration
 
     out: DebugRuleConfigurations = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> DebugRuleConfigurations:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.debug_rule_configuration.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.debug_rule_configuration._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

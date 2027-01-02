@@ -25,7 +25,7 @@ class Replica(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Replica:
+def _deserialize_aws_json_1_1(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replica:
         import capo_acm_pca.types.certificate_authority_status
 
         out["status"] = (
-            capo_acm_pca.types.certificate_authority_status.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replica:
         import capo_acm_pca.types.failure_reason
 
         out["failure_reason"] = (
-            capo_acm_pca.types.failure_reason.deserialize_aws_json_1_1(
+            capo_acm_pca.types.failure_reason._deserialize_aws_json_1_1(
                 data["FailureReason"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replica:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Replica:
+def _deserialize_cbor(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -61,14 +61,14 @@ def deserialize_cbor(data: dict) -> Replica:
         import capo_acm_pca.types.certificate_authority_status
 
         out["status"] = (
-            capo_acm_pca.types.certificate_authority_status.deserialize_cbor(
+            capo_acm_pca.types.certificate_authority_status._deserialize_cbor(
                 data["Status"]
             )
         )
     if data.get("FailureReason") is not None:
         import capo_acm_pca.types.failure_reason
 
-        out["failure_reason"] = capo_acm_pca.types.failure_reason.deserialize_cbor(
+        out["failure_reason"] = capo_acm_pca.types.failure_reason._deserialize_cbor(
             data["FailureReason"]
         )
     return out

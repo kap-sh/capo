@@ -17,13 +17,13 @@ class DescribeRegistriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRegistriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRegistriesResponse:
     out: DescribeRegistriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("registries") is not None:
         import capo_ecr_public.types.registry_list
 
         out["registries"] = (
-            capo_ecr_public.types.registry_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.registry_list._deserialize_aws_json_1_1(
                 data["registries"]
             )
         )

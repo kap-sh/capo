@@ -22,12 +22,12 @@ class ListEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEndpointsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.endpoint_filter
 
-        out["Filter"] = capo_comprehend.types.endpoint_filter.serialize_aws_json_1_1(
+        out["Filter"] = capo_comprehend.types.endpoint_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "next_token" in value:
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: ListEndpointsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEndpointsRequest) -> dict:
+def _serialize_cbor(value: ListEndpointsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.endpoint_filter
 
-        out["Filter"] = capo_comprehend.types.endpoint_filter.serialize_cbor(
+        out["Filter"] = capo_comprehend.types.endpoint_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

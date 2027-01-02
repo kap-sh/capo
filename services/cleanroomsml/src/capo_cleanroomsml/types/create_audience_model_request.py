@@ -36,7 +36,7 @@ class CreateAudienceModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAudienceModelRequest) -> dict:
+def _serialize_json(value: CreateAudienceModelRequest) -> dict:
     out: dict = {}
     if "training_data_start_time" in value:
         import capo_cleanroomsml._protocol.serialize
@@ -61,7 +61,7 @@ def serialize_json(value: CreateAudienceModelRequest) -> dict:
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "description" in value:
         out["description"] = value["description"]
     return out

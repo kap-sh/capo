@@ -11,7 +11,7 @@ KnowledgeBaseSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KnowledgeBaseSummaries:
+def _deserialize_json(data: list) -> KnowledgeBaseSummaries:
     import capo_bedrock_agent.types.knowledge_base_summary
 
     out: KnowledgeBaseSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> KnowledgeBaseSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.knowledge_base_summary.deserialize_json(item)
+            capo_bedrock_agent.types.knowledge_base_summary._deserialize_json(item)
         )
     return out

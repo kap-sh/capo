@@ -19,13 +19,13 @@ class ListInstanceTypeDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInstanceTypeDetailsResponse:
+def _deserialize_json(data: dict) -> ListInstanceTypeDetailsResponse:
     out: ListInstanceTypeDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypeDetails") is not None:
         import capo_opensearch.types.instance_type_details_list
 
         out["instance_type_details"] = (
-            capo_opensearch.types.instance_type_details_list.deserialize_json(
+            capo_opensearch.types.instance_type_details_list._deserialize_json(
                 data["InstanceTypeDetails"]
             )
         )

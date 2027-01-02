@@ -56,13 +56,13 @@ class ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseDetails:
+def _deserialize_json(data: dict) -> ResponseDetails:
     out: ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("ExportAssetToSignedUrl") is not None:
         import capo_dataexchange.types.export_asset_to_signed_url_response_details
 
         out["export_asset_to_signed_url"] = (
-            capo_dataexchange.types.export_asset_to_signed_url_response_details.deserialize_json(
+            capo_dataexchange.types.export_asset_to_signed_url_response_details._deserialize_json(
                 data["ExportAssetToSignedUrl"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.export_assets_to_s3_response_details
 
         out["export_assets_to_s3"] = (
-            capo_dataexchange.types.export_assets_to_s3_response_details.deserialize_json(
+            capo_dataexchange.types.export_assets_to_s3_response_details._deserialize_json(
                 data["ExportAssetsToS3"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.export_revisions_to_s3_response_details
 
         out["export_revisions_to_s3"] = (
-            capo_dataexchange.types.export_revisions_to_s3_response_details.deserialize_json(
+            capo_dataexchange.types.export_revisions_to_s3_response_details._deserialize_json(
                 data["ExportRevisionsToS3"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.import_asset_from_signed_url_response_details
 
         out["import_asset_from_signed_url"] = (
-            capo_dataexchange.types.import_asset_from_signed_url_response_details.deserialize_json(
+            capo_dataexchange.types.import_asset_from_signed_url_response_details._deserialize_json(
                 data["ImportAssetFromSignedUrl"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.import_assets_from_s3_response_details
 
         out["import_assets_from_s3"] = (
-            capo_dataexchange.types.import_assets_from_s3_response_details.deserialize_json(
+            capo_dataexchange.types.import_assets_from_s3_response_details._deserialize_json(
                 data["ImportAssetsFromS3"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.import_assets_from_redshift_data_shares_response_details
 
         out["import_assets_from_redshift_data_shares"] = (
-            capo_dataexchange.types.import_assets_from_redshift_data_shares_response_details.deserialize_json(
+            capo_dataexchange.types.import_assets_from_redshift_data_shares_response_details._deserialize_json(
                 data["ImportAssetsFromRedshiftDataShares"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.import_asset_from_api_gateway_api_response_details
 
         out["import_asset_from_api_gateway_api"] = (
-            capo_dataexchange.types.import_asset_from_api_gateway_api_response_details.deserialize_json(
+            capo_dataexchange.types.import_asset_from_api_gateway_api_response_details._deserialize_json(
                 data["ImportAssetFromApiGatewayApi"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.create_s3_data_access_from_s3_bucket_response_details
 
         out["create_s3_data_access_from_s3_bucket"] = (
-            capo_dataexchange.types.create_s3_data_access_from_s3_bucket_response_details.deserialize_json(
+            capo_dataexchange.types.create_s3_data_access_from_s3_bucket_response_details._deserialize_json(
                 data["CreateS3DataAccessFromS3Bucket"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ResponseDetails:
         import capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_response_details
 
         out["import_assets_from_lake_formation_tag_policy"] = (
-            capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_response_details.deserialize_json(
+            capo_dataexchange.types.import_assets_from_lake_formation_tag_policy_response_details._deserialize_json(
                 data["ImportAssetsFromLakeFormationTagPolicy"]
             )
         )

@@ -18,49 +18,51 @@ class DomainScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainScope) -> dict:
+def _serialize_aws_json_1_1(value: DomainScope) -> dict:
     out: dict = {}
     if "exact_domain" in value:
         import capo_acm.types.domain_scope_option
 
-        out["ExactDomain"] = capo_acm.types.domain_scope_option.serialize_aws_json_1_1(
+        out["ExactDomain"] = capo_acm.types.domain_scope_option._serialize_aws_json_1_1(
             value["exact_domain"]
         )
     if "subdomains" in value:
         import capo_acm.types.domain_scope_option
 
-        out["Subdomains"] = capo_acm.types.domain_scope_option.serialize_aws_json_1_1(
+        out["Subdomains"] = capo_acm.types.domain_scope_option._serialize_aws_json_1_1(
             value["subdomains"]
         )
     if "wildcards" in value:
         import capo_acm.types.domain_scope_option
 
-        out["Wildcards"] = capo_acm.types.domain_scope_option.serialize_aws_json_1_1(
+        out["Wildcards"] = capo_acm.types.domain_scope_option._serialize_aws_json_1_1(
             value["wildcards"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DomainScope:
+def _deserialize_aws_json_1_1(data: dict) -> DomainScope:
     out: DomainScope = {}  # type: ignore[typeddict-item]
     if data.get("ExactDomain") is not None:
         import capo_acm.types.domain_scope_option
 
         out["exact_domain"] = (
-            capo_acm.types.domain_scope_option.deserialize_aws_json_1_1(
+            capo_acm.types.domain_scope_option._deserialize_aws_json_1_1(
                 data["ExactDomain"]
             )
         )
     if data.get("Subdomains") is not None:
         import capo_acm.types.domain_scope_option
 
-        out["subdomains"] = capo_acm.types.domain_scope_option.deserialize_aws_json_1_1(
-            data["Subdomains"]
+        out["subdomains"] = (
+            capo_acm.types.domain_scope_option._deserialize_aws_json_1_1(
+                data["Subdomains"]
+            )
         )
     if data.get("Wildcards") is not None:
         import capo_acm.types.domain_scope_option
 
-        out["wildcards"] = capo_acm.types.domain_scope_option.deserialize_aws_json_1_1(
+        out["wildcards"] = capo_acm.types.domain_scope_option._deserialize_aws_json_1_1(
             data["Wildcards"]
         )
     return out

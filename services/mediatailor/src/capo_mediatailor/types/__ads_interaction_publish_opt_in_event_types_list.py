@@ -11,20 +11,20 @@ __adsInteractionPublishOptInEventTypesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __adsInteractionPublishOptInEventTypesList) -> list:
+def _serialize_json(value: __adsInteractionPublishOptInEventTypesList) -> list:
     import capo_mediatailor.types.ads_interaction_publish_opt_in_event_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediatailor.types.ads_interaction_publish_opt_in_event_type.serialize_json(
+            capo_mediatailor.types.ads_interaction_publish_opt_in_event_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> __adsInteractionPublishOptInEventTypesList:
+def _deserialize_json(data: list) -> __adsInteractionPublishOptInEventTypesList:
     import capo_mediatailor.types.ads_interaction_publish_opt_in_event_type
 
     out: __adsInteractionPublishOptInEventTypesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> __adsInteractionPublishOptInEventTypesList:
         if item is None:
             continue
         out.append(
-            capo_mediatailor.types.ads_interaction_publish_opt_in_event_type.deserialize_json(
+            capo_mediatailor.types.ads_interaction_publish_opt_in_event_type._deserialize_json(
                 item
             )
         )

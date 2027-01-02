@@ -19,13 +19,13 @@ class ListLocationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLocationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListLocationsOutput:
     out: ListLocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Locations") is not None:
         import capo_gamelift.types.location_model_list
 
         out["locations"] = (
-            capo_gamelift.types.location_model_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_model_list._deserialize_aws_json_1_1(
                 data["Locations"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListLocationsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLocationsOutput:
+def _deserialize_cbor(data: dict) -> ListLocationsOutput:
     out: ListLocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Locations") is not None:
         import capo_gamelift.types.location_model_list
 
-        out["locations"] = capo_gamelift.types.location_model_list.deserialize_cbor(
+        out["locations"] = capo_gamelift.types.location_model_list._deserialize_cbor(
             data["Locations"]
         )
     if data.get("NextToken") is not None:

@@ -31,13 +31,13 @@ class AwsWafv2RulesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2RulesDetails) -> dict:
+def _serialize_json(value: AwsWafv2RulesDetails) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_securityhub.types.aws_wafv2_rules_action_details
 
         out["Action"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_details._serialize_json(
                 value["action"]
             )
         )
@@ -51,20 +51,20 @@ def serialize_json(value: AwsWafv2RulesDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["VisibilityConfig"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._serialize_json(
                 value["visibility_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2RulesDetails:
+def _deserialize_json(data: dict) -> AwsWafv2RulesDetails:
     out: AwsWafv2RulesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_securityhub.types.aws_wafv2_rules_action_details
 
         out["action"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_details._deserialize_json(
                 data["Action"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AwsWafv2RulesDetails:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["visibility_config"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._deserialize_json(
                 data["VisibilityConfig"]
             )
         )

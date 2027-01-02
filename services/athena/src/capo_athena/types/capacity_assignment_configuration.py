@@ -21,7 +21,7 @@ class CapacityAssignmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityAssignmentConfiguration:
+def _deserialize_json(data: dict) -> CapacityAssignmentConfiguration:
     out: CapacityAssignmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservationName") is not None:
         out["capacity_reservation_name"] = data["CapacityReservationName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CapacityAssignmentConfiguration:
         import capo_athena.types.capacity_assignments_list
 
         out["capacity_assignments"] = (
-            capo_athena.types.capacity_assignments_list.deserialize_json(
+            capo_athena.types.capacity_assignments_list._deserialize_json(
                 data["CapacityAssignments"]
             )
         )

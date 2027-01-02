@@ -11,21 +11,21 @@ KnowledgeBaseSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KnowledgeBaseSummaries:
+def _deserialize_json(data: list) -> KnowledgeBaseSummaries:
     import capo_quicksight.types.knowledge_base_summary
 
     out: KnowledgeBaseSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.knowledge_base_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.knowledge_base_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseSummaries) -> list[Any]:
+def _redact_sensitive(value: KnowledgeBaseSummaries) -> list[Any]:
     import capo_quicksight.types.knowledge_base_summary
 
     return [
-        capo_quicksight.types.knowledge_base_summary.redact_sensitive(item)
+        capo_quicksight.types.knowledge_base_summary._redact_sensitive(item)
         for item in value
     ]

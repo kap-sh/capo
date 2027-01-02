@@ -8,11 +8,11 @@ class ClusterOnDemandOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOnDemandOptions) -> dict:
+def _serialize_aws_json_1_1(value: ClusterOnDemandOptions) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterOnDemandOptions:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterOnDemandOptions:
     out: ClusterOnDemandOptions = {}  # type: ignore[typeddict-item]
     return out

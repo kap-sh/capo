@@ -11,7 +11,7 @@ RoutingControls: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RoutingControls:
+def _deserialize_aws_json_1_0(data: list) -> RoutingControls:
     import capo_route53_recovery_cluster.types.routing_control
 
     out: RoutingControls = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RoutingControls:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_cluster.types.routing_control.deserialize_aws_json_1_0(
+            capo_route53_recovery_cluster.types.routing_control._deserialize_aws_json_1_0(
                 item
             )
         )

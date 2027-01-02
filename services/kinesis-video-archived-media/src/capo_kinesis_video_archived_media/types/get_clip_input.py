@@ -24,7 +24,7 @@ class GetClipInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClipInput) -> dict:
+def _serialize_json(value: GetClipInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -33,7 +33,7 @@ def serialize_json(value: GetClipInput) -> dict:
     import capo_kinesis_video_archived_media.types.clip_fragment_selector
 
     out["ClipFragmentSelector"] = (
-        capo_kinesis_video_archived_media.types.clip_fragment_selector.serialize_json(
+        capo_kinesis_video_archived_media.types.clip_fragment_selector._serialize_json(
             value["clip_fragment_selector"]
         )
     )

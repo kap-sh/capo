@@ -10,5 +10,5 @@ RouteSpanGateAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteSpanGateAttribute:
+def _deserialize_json(data: str) -> RouteSpanGateAttribute:
     return cast(RouteSpanGateAttribute, data)

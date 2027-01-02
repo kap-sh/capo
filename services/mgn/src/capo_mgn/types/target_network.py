@@ -21,7 +21,7 @@ class TargetNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetNetwork) -> dict:
+def _serialize_json(value: TargetNetwork) -> dict:
     out: dict = {}
     out["topology"] = value["topology"]
     if "inbound_cidr" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: TargetNetwork) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetNetwork:
+def _deserialize_json(data: dict) -> TargetNetwork:
     out: TargetNetwork = {}  # type: ignore[typeddict-item]
     if data.get("topology") is not None:
         out["topology"] = data["topology"]

@@ -48,17 +48,19 @@ class RegisterUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterUserRequest) -> dict:
+def _serialize_json(value: RegisterUserRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.identity_type
 
-    out["IdentityType"] = capo_quicksight.types.identity_type.serialize_json(
+    out["IdentityType"] = capo_quicksight.types.identity_type._serialize_json(
         value["identity_type"]
     )
     out["Email"] = value["email"]
     import capo_quicksight.types.user_role
 
-    out["UserRole"] = capo_quicksight.types.user_role.serialize_json(value["user_role"])
+    out["UserRole"] = capo_quicksight.types.user_role._serialize_json(
+        value["user_role"]
+    )
     if "iam_arn" in value:
         out["IamArn"] = value["iam_arn"]
     if "session_name" in value:
@@ -78,5 +80,5 @@ def serialize_json(value: RegisterUserRequest) -> dict:
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

@@ -10,5 +10,5 @@ ElementalInferenceFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ElementalInferenceFeature:
+def _deserialize_json(data: str) -> ElementalInferenceFeature:
     return cast(ElementalInferenceFeature, data)

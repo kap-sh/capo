@@ -11,7 +11,7 @@ TelemetryPipelineSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TelemetryPipelineSummaries:
+def _deserialize_json(data: list) -> TelemetryPipelineSummaries:
     import capo_observabilityadmin.types.telemetry_pipeline_summary
 
     out: TelemetryPipelineSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TelemetryPipelineSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.telemetry_pipeline_summary.deserialize_json(
+            capo_observabilityadmin.types.telemetry_pipeline_summary._deserialize_json(
                 item
             )
         )

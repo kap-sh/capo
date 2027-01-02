@@ -17,7 +17,7 @@ class RequiredField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredField) -> dict:
+def _serialize_json(value: RequiredField) -> dict:
     out: dict = {}
     out["fieldId"] = value.get("field_id", "NULL")
     if "name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: RequiredField) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RequiredField:
+def _deserialize_json(data: dict) -> RequiredField:
     out: RequiredField = {}  # type: ignore[typeddict-item]
     if data.get("fieldId") is not None:
         out["field_id"] = data["fieldId"]

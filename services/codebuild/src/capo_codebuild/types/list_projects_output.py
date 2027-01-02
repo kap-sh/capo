@@ -17,28 +17,28 @@ class ListProjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProjectsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListProjectsOutput:
     out: ListProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("projects") is not None:
         import capo_codebuild.types.project_names
 
-        out["projects"] = capo_codebuild.types.project_names.deserialize_aws_json_1_1(
+        out["projects"] = capo_codebuild.types.project_names._deserialize_aws_json_1_1(
             data["projects"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProjectsOutput:
+def _deserialize_cbor(data: dict) -> ListProjectsOutput:
     out: ListProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("projects") is not None:
         import capo_codebuild.types.project_names
 
-        out["projects"] = capo_codebuild.types.project_names.deserialize_cbor(
+        out["projects"] = capo_codebuild.types.project_names._deserialize_cbor(
             data["projects"]
         )
     return out

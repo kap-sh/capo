@@ -11,10 +11,10 @@ AssignmentStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssignmentStatusList) -> list:
+def _serialize_aws_json_1_1(value: AssignmentStatusList) -> list:
     import capo_mturk.types.assignment_status
 
     out: list = []
     for item in value:
-        out.append(capo_mturk.types.assignment_status.serialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.assignment_status._serialize_aws_json_1_1(item))
     return out

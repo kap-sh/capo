@@ -24,7 +24,7 @@ Tool: TypeAlias = ToolToolSpecMember | ToolCachePointMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tool) -> dict:
+def _serialize_json(value: Tool) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Tool: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: Tool) -> dict:
         import capo_bedrock_agent.types.tool_specification
 
         return {
-            "toolSpec": capo_bedrock_agent.types.tool_specification.serialize_json(
+            "toolSpec": capo_bedrock_agent.types.tool_specification._serialize_json(
                 value["toolSpec"]
             )
         }
@@ -41,7 +41,7 @@ def serialize_json(value: Tool) -> dict:
         import capo_bedrock_agent.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_agent.types.cache_point_block.serialize_json(
+            "cachePoint": capo_bedrock_agent.types.cache_point_block._serialize_json(
                 value["cachePoint"]
             )
         }
@@ -49,12 +49,12 @@ def serialize_json(value: Tool) -> dict:
         raise SerializationError("Tool: no variant present")
 
 
-def deserialize_json(data: dict) -> Tool:
+def _deserialize_json(data: dict) -> Tool:
     if data.get("toolSpec") is not None:
         import capo_bedrock_agent.types.tool_specification
 
         return {
-            "toolSpec": capo_bedrock_agent.types.tool_specification.deserialize_json(
+            "toolSpec": capo_bedrock_agent.types.tool_specification._deserialize_json(
                 data["toolSpec"]
             )
         }
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> Tool:
         import capo_bedrock_agent.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_agent.types.cache_point_block.deserialize_json(
+            "cachePoint": capo_bedrock_agent.types.cache_point_block._deserialize_json(
                 data["cachePoint"]
             )
         }

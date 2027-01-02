@@ -20,11 +20,11 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     import capo_backup.types.condition_type
 
-    out["ConditionType"] = capo_backup.types.condition_type.serialize_json(
+    out["ConditionType"] = capo_backup.types.condition_type._serialize_json(
         value["condition_type"]
     )
     out["ConditionKey"] = value["condition_key"]
@@ -32,12 +32,12 @@ def serialize_json(value: Condition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("ConditionType") is not None:
         import capo_backup.types.condition_type
 
-        out["condition_type"] = capo_backup.types.condition_type.deserialize_json(
+        out["condition_type"] = capo_backup.types.condition_type._deserialize_json(
             data["ConditionType"]
         )
     else:

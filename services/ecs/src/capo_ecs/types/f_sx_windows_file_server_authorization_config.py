@@ -16,14 +16,14 @@ class FSxWindowsFileServerAuthorizationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FSxWindowsFileServerAuthorizationConfig) -> dict:
+def _serialize_aws_json_1_1(value: FSxWindowsFileServerAuthorizationConfig) -> dict:
     out: dict = {}
     out["credentialsParameter"] = value["credentials_parameter"]
     out["domain"] = value["domain"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FSxWindowsFileServerAuthorizationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FSxWindowsFileServerAuthorizationConfig:
     out: FSxWindowsFileServerAuthorizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("credentialsParameter") is not None:
         out["credentials_parameter"] = data["credentialsParameter"]

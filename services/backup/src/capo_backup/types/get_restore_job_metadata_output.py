@@ -17,18 +17,18 @@ class GetRestoreJobMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRestoreJobMetadataOutput:
+def _deserialize_json(data: dict) -> GetRestoreJobMetadataOutput:
     out: GetRestoreJobMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreJobId") is not None:
         out["restore_job_id"] = data["RestoreJobId"]
     if data.get("Metadata") is not None:
         import capo_backup.types.metadata
 
-        out["metadata"] = capo_backup.types.metadata.deserialize_json(data["Metadata"])
+        out["metadata"] = capo_backup.types.metadata._deserialize_json(data["Metadata"])
     return out
 
 
-def redact_sensitive(value: GetRestoreJobMetadataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetRestoreJobMetadataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

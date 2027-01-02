@@ -11,13 +11,13 @@ EndpointIdentifiers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointIdentifiers) -> list:
+def _serialize_aws_json_1_1(value: EndpointIdentifiers) -> list:
     import capo_global_accelerator.types.endpoint_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_global_accelerator.types.endpoint_identifier.serialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_identifier._serialize_aws_json_1_1(
                 item
             )
         )

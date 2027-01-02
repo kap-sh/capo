@@ -11,7 +11,7 @@ ListOfRecommenderConfigurationResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfRecommenderConfigurationResponse:
+def _deserialize_json(data: list) -> ListOfRecommenderConfigurationResponse:
     import capo_pinpoint.types.recommender_configuration_response
 
     out: ListOfRecommenderConfigurationResponse = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListOfRecommenderConfigurationResponse:
         if item is None:
             continue
         out.append(
-            capo_pinpoint.types.recommender_configuration_response.deserialize_json(
+            capo_pinpoint.types.recommender_configuration_response._deserialize_json(
                 item
             )
         )

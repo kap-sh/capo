@@ -69,7 +69,7 @@ class ReplicationConfigurationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationConfigurationTemplate:
+def _deserialize_json(data: dict) -> ReplicationConfigurationTemplate:
     out: ReplicationConfigurationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("replicationConfigurationTemplateID") is not None:
         out["replication_configuration_template_id"] = data[
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ReplicationConfigurationTemplate:
         import capo_drs.types.replication_servers_security_groups_i_ds
 
         out["replication_servers_security_groups_i_ds"] = (
-            capo_drs.types.replication_servers_security_groups_i_ds.deserialize_json(
+            capo_drs.types.replication_servers_security_groups_i_ds._deserialize_json(
                 data["replicationServersSecurityGroupsIDs"]
             )
         )
@@ -112,17 +112,17 @@ def deserialize_json(data: dict) -> ReplicationConfigurationTemplate:
     if data.get("stagingAreaTags") is not None:
         import capo_drs.types.tags_map
 
-        out["staging_area_tags"] = capo_drs.types.tags_map.deserialize_json(
+        out["staging_area_tags"] = capo_drs.types.tags_map._deserialize_json(
             data["stagingAreaTags"]
         )
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     if data.get("pitPolicy") is not None:
         import capo_drs.types.pit_policy
 
-        out["pit_policy"] = capo_drs.types.pit_policy.deserialize_json(
+        out["pit_policy"] = capo_drs.types.pit_policy._deserialize_json(
             data["pitPolicy"]
         )
     if data.get("autoReplicateNewDisks") is not None:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> ReplicationConfigurationTemplate:
     return out
 
 
-def redact_sensitive(value: ReplicationConfigurationTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: ReplicationConfigurationTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "staging_area_tags" in value:
         out["staging_area_tags"] = "*** Sensitive Data Redacted ***"

@@ -16,26 +16,26 @@ class EventSourceMappingMetricsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceMappingMetricsConfig) -> dict:
+def _serialize_json(value: EventSourceMappingMetricsConfig) -> dict:
     out: dict = {}
     if "metrics" in value:
         import capo_lambda.types.event_source_mapping_metric_list
 
         out["Metrics"] = (
-            capo_lambda.types.event_source_mapping_metric_list.serialize_json(
+            capo_lambda.types.event_source_mapping_metric_list._serialize_json(
                 value["metrics"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventSourceMappingMetricsConfig:
+def _deserialize_json(data: dict) -> EventSourceMappingMetricsConfig:
     out: EventSourceMappingMetricsConfig = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_lambda.types.event_source_mapping_metric_list
 
         out["metrics"] = (
-            capo_lambda.types.event_source_mapping_metric_list.deserialize_json(
+            capo_lambda.types.event_source_mapping_metric_list._deserialize_json(
                 data["Metrics"]
             )
         )

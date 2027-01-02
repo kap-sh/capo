@@ -168,7 +168,7 @@ class LicenseManagerUserSubscriptionsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -256,11 +256,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.associate_user_request
 
-            return capo_license_manager_user_subscriptions.types.associate_user_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.associate_user_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateUser", redact_input=_redact_input),
         )
@@ -329,11 +329,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.create_license_server_endpoint_request
 
-            return capo_license_manager_user_subscriptions.types.create_license_server_endpoint_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.create_license_server_endpoint_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLicenseServerEndpoint", redact_input=_redact_input),
         )
@@ -390,7 +390,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseServerEndpoint")
         )
         input_: capo_license_manager_user_subscriptions.types.delete_license_server_endpoint_request.DeleteLicenseServerEndpointRequest = {
@@ -450,7 +450,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterIdentityProvider")
         )
         input_: capo_license_manager_user_subscriptions.types.deregister_identity_provider_request.DeregisterIdentityProviderRequest = {}
@@ -517,7 +517,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateUser")
         )
         input_: capo_license_manager_user_subscriptions.types.disassociate_user_request.DisassociateUserRequest = {}
@@ -584,7 +584,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityProviders")
         )
         input_: capo_license_manager_user_subscriptions.types.list_identity_providers_request.ListIdentityProvidersRequest = {}
@@ -675,7 +675,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_license_manager_user_subscriptions.types.list_instances_request.ListInstancesRequest = {}
@@ -765,7 +765,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseServerEndpoints")
         )
         input_: capo_license_manager_user_subscriptions.types.list_license_server_endpoints_request.ListLicenseServerEndpointsRequest = {}
@@ -860,7 +860,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProductSubscriptions")
         )
         input_: capo_license_manager_user_subscriptions.types.list_product_subscriptions_request.ListProductSubscriptionsRequest = {
@@ -952,11 +952,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.list_tags_for_resource_response
 
-            return capo_license_manager_user_subscriptions.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1020,7 +1020,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserAssociations")
         )
         input_: capo_license_manager_user_subscriptions.types.list_user_associations_request.ListUserAssociationsRequest = {
@@ -1125,11 +1125,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.register_identity_provider_request
 
-            return capo_license_manager_user_subscriptions.types.register_identity_provider_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.register_identity_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterIdentityProvider", redact_input=_redact_input),
         )
@@ -1201,11 +1201,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.start_product_subscription_request
 
-            return capo_license_manager_user_subscriptions.types.start_product_subscription_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.start_product_subscription_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartProductSubscription", redact_input=_redact_input),
         )
@@ -1275,7 +1275,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopProductSubscription")
         )
         input_: capo_license_manager_user_subscriptions.types.stop_product_subscription_request.StopProductSubscriptionRequest = {}
@@ -1337,11 +1337,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.tag_resource_request
 
-            return capo_license_manager_user_subscriptions.types.tag_resource_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -1396,11 +1396,11 @@ class LicenseManagerUserSubscriptionsClient:
         ) -> dict[str, Any]:
             import capo_license_manager_user_subscriptions.types.untag_resource_request
 
-            return capo_license_manager_user_subscriptions.types.untag_resource_request.redact_sensitive(
+            return capo_license_manager_user_subscriptions.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -1459,7 +1459,7 @@ class LicenseManagerUserSubscriptionsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdentityProviderSettings")
         )
         input_: capo_license_manager_user_subscriptions.types.update_identity_provider_settings_request.UpdateIdentityProviderSettingsRequest = {

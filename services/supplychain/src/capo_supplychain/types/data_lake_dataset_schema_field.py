@@ -19,13 +19,13 @@ class DataLakeDatasetSchemaField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetSchemaField) -> dict:
+def _serialize_json(value: DataLakeDatasetSchemaField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_supplychain.types.data_lake_dataset_schema_field_type
 
     out["type"] = (
-        capo_supplychain.types.data_lake_dataset_schema_field_type.serialize_json(
+        capo_supplychain.types.data_lake_dataset_schema_field_type._serialize_json(
             value["type"]
         )
     )
@@ -33,7 +33,7 @@ def serialize_json(value: DataLakeDatasetSchemaField) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeDatasetSchemaField:
+def _deserialize_json(data: dict) -> DataLakeDatasetSchemaField:
     out: DataLakeDatasetSchemaField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DataLakeDatasetSchemaField:
         import capo_supplychain.types.data_lake_dataset_schema_field_type
 
         out["type"] = (
-            capo_supplychain.types.data_lake_dataset_schema_field_type.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_schema_field_type._deserialize_json(
                 data["type"]
             )
         )

@@ -25,14 +25,14 @@ class CreateAdConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAdConfigurationRequest) -> dict:
+def _serialize_json(value: CreateAdConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_ivs.types.media_tailor_playback_configurations_list
 
     out["mediaTailorPlaybackConfigurations"] = (
-        capo_ivs.types.media_tailor_playback_configurations_list.serialize_json(
+        capo_ivs.types.media_tailor_playback_configurations_list._serialize_json(
             value["media_tailor_playback_configurations"]
         )
     )
@@ -40,12 +40,12 @@ def serialize_json(value: CreateAdConfigurationRequest) -> dict:
         import capo_ivs.types.post_roll_configuration
 
         out["postRollConfiguration"] = (
-            capo_ivs.types.post_roll_configuration.serialize_json(
+            capo_ivs.types.post_roll_configuration._serialize_json(
                 value["post_roll_configuration"]
             )
         )
     if "tags" in value:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs.types.tags._serialize_json(value["tags"])
     return out

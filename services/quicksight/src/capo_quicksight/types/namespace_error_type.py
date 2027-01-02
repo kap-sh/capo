@@ -9,5 +9,5 @@ NamespaceErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NamespaceErrorType:
+def _deserialize_json(data: str) -> NamespaceErrorType:
     return cast(NamespaceErrorType, data)

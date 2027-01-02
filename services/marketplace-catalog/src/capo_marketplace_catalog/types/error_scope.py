@@ -17,7 +17,7 @@ class ErrorScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorScope:
+def _deserialize_json(data: dict) -> ErrorScope:
     out: ErrorScope = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

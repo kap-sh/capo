@@ -37,7 +37,7 @@ class CreateDataProductInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataProductInput) -> dict:
+def _serialize_json(value: CreateDataProductInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
@@ -46,19 +46,19 @@ def serialize_json(value: CreateDataProductInput) -> dict:
     if "glossary_terms" in value:
         import capo_datazone.types.glossary_terms
 
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
+        out["glossaryTerms"] = capo_datazone.types.glossary_terms._serialize_json(
             value["glossary_terms"]
         )
     if "forms_input" in value:
         import capo_datazone.types.form_input_list
 
-        out["formsInput"] = capo_datazone.types.form_input_list.serialize_json(
+        out["formsInput"] = capo_datazone.types.form_input_list._serialize_json(
             value["forms_input"]
         )
     if "items" in value:
         import capo_datazone.types.data_product_items
 
-        out["items"] = capo_datazone.types.data_product_items.serialize_json(
+        out["items"] = capo_datazone.types.data_product_items._serialize_json(
             value["items"]
         )
     if "client_token" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: CreateDataProductInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDataProductInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataProductInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

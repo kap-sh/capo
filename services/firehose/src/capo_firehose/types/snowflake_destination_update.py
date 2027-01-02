@@ -93,7 +93,7 @@ class SnowflakeDestinationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
     out: dict = {}
     if "account_url" in value:
         out["AccountUrl"] = value["account_url"]
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.snowflake_role_configuration
 
         out["SnowflakeRoleConfiguration"] = (
-            capo_firehose.types.snowflake_role_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_role_configuration._serialize_aws_json_1_1(
                 value["snowflake_role_configuration"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.snowflake_data_loading_option
 
         out["DataLoadingOption"] = (
-            capo_firehose.types.snowflake_data_loading_option.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_data_loading_option._serialize_aws_json_1_1(
                 value["data_loading_option"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_firehose.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.processing_configuration
 
         out["ProcessingConfiguration"] = (
-            capo_firehose.types.processing_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._serialize_aws_json_1_1(
                 value["processing_configuration"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.snowflake_retry_options
 
         out["RetryOptions"] = (
-            capo_firehose.types.snowflake_retry_options.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_retry_options._serialize_aws_json_1_1(
                 value["retry_options"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.snowflake_s3_backup_mode
 
         out["S3BackupMode"] = (
-            capo_firehose.types.snowflake_s3_backup_mode.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_s3_backup_mode._serialize_aws_json_1_1(
                 value["s3_backup_mode"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.s3_destination_update
 
         out["S3Update"] = (
-            capo_firehose.types.s3_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_update._serialize_aws_json_1_1(
                 value["s3_update"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.secrets_manager_configuration
 
         out["SecretsManagerConfiguration"] = (
-            capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.secrets_manager_configuration._serialize_aws_json_1_1(
                 value["secrets_manager_configuration"]
             )
         )
@@ -183,14 +183,14 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationUpdate) -> dict:
         import capo_firehose.types.snowflake_buffering_hints
 
         out["BufferingHints"] = (
-            capo_firehose.types.snowflake_buffering_hints.serialize_aws_json_1_1(
+            capo_firehose.types.snowflake_buffering_hints._serialize_aws_json_1_1(
                 value["buffering_hints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnowflakeDestinationUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakeDestinationUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_url" in value:
         out["account_url"] = "*** Sensitive Data Redacted ***"
@@ -210,7 +210,7 @@ def redact_sensitive(value: SnowflakeDestinationUpdate) -> dict[str, Any]:
         import capo_firehose.types.snowflake_role_configuration
 
         out["snowflake_role_configuration"] = (
-            capo_firehose.types.snowflake_role_configuration.redact_sensitive(
+            capo_firehose.types.snowflake_role_configuration._redact_sensitive(
                 value["snowflake_role_configuration"]
             )
         )

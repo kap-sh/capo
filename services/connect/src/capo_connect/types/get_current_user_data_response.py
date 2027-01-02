@@ -22,14 +22,14 @@ class GetCurrentUserDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCurrentUserDataResponse:
+def _deserialize_json(data: dict) -> GetCurrentUserDataResponse:
     out: GetCurrentUserDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("UserDataList") is not None:
         import capo_connect.types.user_data_list
 
-        out["user_data_list"] = capo_connect.types.user_data_list.deserialize_json(
+        out["user_data_list"] = capo_connect.types.user_data_list._deserialize_json(
             data["UserDataList"]
         )
     if data.get("ApproximateTotalCount") is not None:

@@ -93,7 +93,7 @@ RowFilterExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowFilterExpression) -> dict:
+def _serialize_json(value: RowFilterExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RowFilterExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -102,7 +102,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.equal_to_expression
 
         return {
-            "equalTo": capo_datazone.types.equal_to_expression.serialize_json(
+            "equalTo": capo_datazone.types.equal_to_expression._serialize_json(
                 value["equalTo"]
             )
         }
@@ -110,7 +110,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.not_equal_to_expression
 
         return {
-            "notEqualTo": capo_datazone.types.not_equal_to_expression.serialize_json(
+            "notEqualTo": capo_datazone.types.not_equal_to_expression._serialize_json(
                 value["notEqualTo"]
             )
         }
@@ -118,7 +118,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.greater_than_expression
 
         return {
-            "greaterThan": capo_datazone.types.greater_than_expression.serialize_json(
+            "greaterThan": capo_datazone.types.greater_than_expression._serialize_json(
                 value["greaterThan"]
             )
         }
@@ -126,7 +126,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.less_than_expression
 
         return {
-            "lessThan": capo_datazone.types.less_than_expression.serialize_json(
+            "lessThan": capo_datazone.types.less_than_expression._serialize_json(
                 value["lessThan"]
             )
         }
@@ -134,7 +134,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.greater_than_or_equal_to_expression
 
         return {
-            "greaterThanOrEqualTo": capo_datazone.types.greater_than_or_equal_to_expression.serialize_json(
+            "greaterThanOrEqualTo": capo_datazone.types.greater_than_or_equal_to_expression._serialize_json(
                 value["greaterThanOrEqualTo"]
             )
         }
@@ -142,7 +142,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.less_than_or_equal_to_expression
 
         return {
-            "lessThanOrEqualTo": capo_datazone.types.less_than_or_equal_to_expression.serialize_json(
+            "lessThanOrEqualTo": capo_datazone.types.less_than_or_equal_to_expression._serialize_json(
                 value["lessThanOrEqualTo"]
             )
         }
@@ -150,7 +150,7 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.is_null_expression
 
         return {
-            "isNull": capo_datazone.types.is_null_expression.serialize_json(
+            "isNull": capo_datazone.types.is_null_expression._serialize_json(
                 value["isNull"]
             )
         }
@@ -158,19 +158,19 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.is_not_null_expression
 
         return {
-            "isNotNull": capo_datazone.types.is_not_null_expression.serialize_json(
+            "isNotNull": capo_datazone.types.is_not_null_expression._serialize_json(
                 value["isNotNull"]
             )
         }
     elif "in" in value:
         import capo_datazone.types.in_expression
 
-        return {"in": capo_datazone.types.in_expression.serialize_json(value["in"])}
+        return {"in": capo_datazone.types.in_expression._serialize_json(value["in"])}
     elif "notIn" in value:
         import capo_datazone.types.not_in_expression
 
         return {
-            "notIn": capo_datazone.types.not_in_expression.serialize_json(
+            "notIn": capo_datazone.types.not_in_expression._serialize_json(
                 value["notIn"]
             )
         }
@@ -178,13 +178,13 @@ def serialize_json(value: RowFilterExpression) -> dict:
         import capo_datazone.types.like_expression
 
         return {
-            "like": capo_datazone.types.like_expression.serialize_json(value["like"])
+            "like": capo_datazone.types.like_expression._serialize_json(value["like"])
         }
     elif "notLike" in value:
         import capo_datazone.types.not_like_expression
 
         return {
-            "notLike": capo_datazone.types.not_like_expression.serialize_json(
+            "notLike": capo_datazone.types.not_like_expression._serialize_json(
                 value["notLike"]
             )
         }
@@ -192,12 +192,12 @@ def serialize_json(value: RowFilterExpression) -> dict:
         raise SerializationError("RowFilterExpression: no variant present")
 
 
-def deserialize_json(data: dict) -> RowFilterExpression:
+def _deserialize_json(data: dict) -> RowFilterExpression:
     if data.get("equalTo") is not None:
         import capo_datazone.types.equal_to_expression
 
         return {
-            "equalTo": capo_datazone.types.equal_to_expression.deserialize_json(
+            "equalTo": capo_datazone.types.equal_to_expression._deserialize_json(
                 data["equalTo"]
             )
         }
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.not_equal_to_expression
 
         return {
-            "notEqualTo": capo_datazone.types.not_equal_to_expression.deserialize_json(
+            "notEqualTo": capo_datazone.types.not_equal_to_expression._deserialize_json(
                 data["notEqualTo"]
             )
         }
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.greater_than_expression
 
         return {
-            "greaterThan": capo_datazone.types.greater_than_expression.deserialize_json(
+            "greaterThan": capo_datazone.types.greater_than_expression._deserialize_json(
                 data["greaterThan"]
             )
         }
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.less_than_expression
 
         return {
-            "lessThan": capo_datazone.types.less_than_expression.deserialize_json(
+            "lessThan": capo_datazone.types.less_than_expression._deserialize_json(
                 data["lessThan"]
             )
         }
@@ -229,7 +229,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.greater_than_or_equal_to_expression
 
         return {
-            "greaterThanOrEqualTo": capo_datazone.types.greater_than_or_equal_to_expression.deserialize_json(
+            "greaterThanOrEqualTo": capo_datazone.types.greater_than_or_equal_to_expression._deserialize_json(
                 data["greaterThanOrEqualTo"]
             )
         }
@@ -237,7 +237,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.less_than_or_equal_to_expression
 
         return {
-            "lessThanOrEqualTo": capo_datazone.types.less_than_or_equal_to_expression.deserialize_json(
+            "lessThanOrEqualTo": capo_datazone.types.less_than_or_equal_to_expression._deserialize_json(
                 data["lessThanOrEqualTo"]
             )
         }
@@ -245,7 +245,7 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.is_null_expression
 
         return {
-            "isNull": capo_datazone.types.is_null_expression.deserialize_json(
+            "isNull": capo_datazone.types.is_null_expression._deserialize_json(
                 data["isNull"]
             )
         }
@@ -253,19 +253,19 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.is_not_null_expression
 
         return {
-            "isNotNull": capo_datazone.types.is_not_null_expression.deserialize_json(
+            "isNotNull": capo_datazone.types.is_not_null_expression._deserialize_json(
                 data["isNotNull"]
             )
         }
     elif data.get("in") is not None:
         import capo_datazone.types.in_expression
 
-        return {"in": capo_datazone.types.in_expression.deserialize_json(data["in"])}
+        return {"in": capo_datazone.types.in_expression._deserialize_json(data["in"])}
     elif data.get("notIn") is not None:
         import capo_datazone.types.not_in_expression
 
         return {
-            "notIn": capo_datazone.types.not_in_expression.deserialize_json(
+            "notIn": capo_datazone.types.not_in_expression._deserialize_json(
                 data["notIn"]
             )
         }
@@ -273,13 +273,13 @@ def deserialize_json(data: dict) -> RowFilterExpression:
         import capo_datazone.types.like_expression
 
         return {
-            "like": capo_datazone.types.like_expression.deserialize_json(data["like"])
+            "like": capo_datazone.types.like_expression._deserialize_json(data["like"])
         }
     elif data.get("notLike") is not None:
         import capo_datazone.types.not_like_expression
 
         return {
-            "notLike": capo_datazone.types.not_like_expression.deserialize_json(
+            "notLike": capo_datazone.types.not_like_expression._deserialize_json(
                 data["notLike"]
             )
         }

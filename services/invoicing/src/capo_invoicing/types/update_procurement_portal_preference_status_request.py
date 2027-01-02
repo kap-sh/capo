@@ -37,7 +37,7 @@ class UpdateProcurementPortalPreferenceStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: UpdateProcurementPortalPreferenceStatusRequest,
 ) -> dict:
     out: dict = {}
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["EinvoiceDeliveryPreferenceStatus"] = (
-            capo_invoicing.types.procurement_portal_preference_status.serialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._serialize_aws_json_1_0(
                 value["einvoice_delivery_preference_status"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["PurchaseOrderRetrievalPreferenceStatus"] = (
-            capo_invoicing.types.procurement_portal_preference_status.serialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._serialize_aws_json_1_0(
                 value["purchase_order_retrieval_preference_status"]
             )
         )

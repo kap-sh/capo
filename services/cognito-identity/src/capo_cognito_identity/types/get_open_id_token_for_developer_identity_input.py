@@ -30,21 +30,21 @@ class GetOpenIdTokenForDeveloperIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOpenIdTokenForDeveloperIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: GetOpenIdTokenForDeveloperIdentityInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     if "identity_id" in value:
         out["IdentityId"] = value["identity_id"]
     import capo_cognito_identity.types.logins_map
 
-    out["Logins"] = capo_cognito_identity.types.logins_map.serialize_aws_json_1_1(
+    out["Logins"] = capo_cognito_identity.types.logins_map._serialize_aws_json_1_1(
         value["logins"]
     )
     if "principal_tags" in value:
         import capo_cognito_identity.types.principal_tags
 
         out["PrincipalTags"] = (
-            capo_cognito_identity.types.principal_tags.serialize_aws_json_1_1(
+            capo_cognito_identity.types.principal_tags._serialize_aws_json_1_1(
                 value["principal_tags"]
             )
         )
@@ -53,12 +53,12 @@ def serialize_aws_json_1_1(value: GetOpenIdTokenForDeveloperIdentityInput) -> di
     return out
 
 
-def redact_sensitive(value: GetOpenIdTokenForDeveloperIdentityInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetOpenIdTokenForDeveloperIdentityInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["logins"] = capo_cognito_identity.types.logins_map.redact_sensitive(
+        out["logins"] = capo_cognito_identity.types.logins_map._redact_sensitive(
             value["logins"]
         )
     return out

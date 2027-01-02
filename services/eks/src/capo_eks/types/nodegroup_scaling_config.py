@@ -19,7 +19,7 @@ class NodegroupScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodegroupScalingConfig) -> dict:
+def _serialize_json(value: NodegroupScalingConfig) -> dict:
     out: dict = {}
     if "min_size" in value:
         out["minSize"] = value["min_size"]
@@ -30,7 +30,7 @@ def serialize_json(value: NodegroupScalingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NodegroupScalingConfig:
+def _deserialize_json(data: dict) -> NodegroupScalingConfig:
     out: NodegroupScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("minSize") is not None:
         out["min_size"] = data["minSize"]

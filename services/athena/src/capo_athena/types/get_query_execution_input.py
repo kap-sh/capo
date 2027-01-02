@@ -14,6 +14,6 @@ class GetQueryExecutionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryExecutionInput) -> dict:
+def _serialize_json(value: GetQueryExecutionInput) -> dict:
     out: dict = {}
     return out

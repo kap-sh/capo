@@ -19,7 +19,7 @@ class PutSellingSystemSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutSellingSystemSettingsRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutSellingSystemSettingsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "resource_snapshot_job_role_identifier" in value:

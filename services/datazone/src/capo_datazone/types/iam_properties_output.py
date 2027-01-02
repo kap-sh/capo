@@ -11,7 +11,7 @@ class IamPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamPropertiesOutput:
+def _deserialize_json(data: dict) -> IamPropertiesOutput:
     out: IamPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]

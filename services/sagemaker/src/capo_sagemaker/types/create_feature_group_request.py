@@ -53,7 +53,7 @@ class CreateFeatureGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.feature_definitions
 
         out["FeatureDefinitions"] = (
-            capo_sagemaker.types.feature_definitions.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_definitions._serialize_aws_json_1_1(
                 value["feature_definitions"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.online_store_config
 
         out["OnlineStoreConfig"] = (
-            capo_sagemaker.types.online_store_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.online_store_config._serialize_aws_json_1_1(
                 value["online_store_config"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.offline_store_config
 
         out["OfflineStoreConfig"] = (
-            capo_sagemaker.types.offline_store_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.offline_store_config._serialize_aws_json_1_1(
                 value["offline_store_config"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
         import capo_sagemaker.types.throughput_config
 
         out["ThroughputConfig"] = (
-            capo_sagemaker.types.throughput_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.throughput_config._serialize_aws_json_1_1(
                 value["throughput_config"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateFeatureGroupRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

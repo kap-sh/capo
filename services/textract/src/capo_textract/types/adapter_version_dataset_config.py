@@ -13,24 +13,24 @@ class AdapterVersionDatasetConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdapterVersionDatasetConfig) -> dict:
+def _serialize_aws_json_1_1(value: AdapterVersionDatasetConfig) -> dict:
     out: dict = {}
     if "manifest_s3_object" in value:
         import capo_textract.types.s3_object
 
-        out["ManifestS3Object"] = capo_textract.types.s3_object.serialize_aws_json_1_1(
+        out["ManifestS3Object"] = capo_textract.types.s3_object._serialize_aws_json_1_1(
             value["manifest_s3_object"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdapterVersionDatasetConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AdapterVersionDatasetConfig:
     out: AdapterVersionDatasetConfig = {}  # type: ignore[typeddict-item]
     if data.get("ManifestS3Object") is not None:
         import capo_textract.types.s3_object
 
         out["manifest_s3_object"] = (
-            capo_textract.types.s3_object.deserialize_aws_json_1_1(
+            capo_textract.types.s3_object._deserialize_aws_json_1_1(
                 data["ManifestS3Object"]
             )
         )
@@ -38,23 +38,23 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterVersionDatasetConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdapterVersionDatasetConfig) -> dict:
+def _serialize_cbor(value: AdapterVersionDatasetConfig) -> dict:
     out: dict = {}
     if "manifest_s3_object" in value:
         import capo_textract.types.s3_object
 
-        out["ManifestS3Object"] = capo_textract.types.s3_object.serialize_cbor(
+        out["ManifestS3Object"] = capo_textract.types.s3_object._serialize_cbor(
             value["manifest_s3_object"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AdapterVersionDatasetConfig:
+def _deserialize_cbor(data: dict) -> AdapterVersionDatasetConfig:
     out: AdapterVersionDatasetConfig = {}  # type: ignore[typeddict-item]
     if data.get("ManifestS3Object") is not None:
         import capo_textract.types.s3_object
 
-        out["manifest_s3_object"] = capo_textract.types.s3_object.deserialize_cbor(
+        out["manifest_s3_object"] = capo_textract.types.s3_object._deserialize_cbor(
             data["ManifestS3Object"]
         )
     return out

@@ -10,9 +10,9 @@ ModelCustomization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelCustomization) -> str:
+def _serialize_json(value: ModelCustomization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ModelCustomization:
+def _deserialize_json(data: str) -> ModelCustomization:
     return cast(ModelCustomization, data)

@@ -13,26 +13,26 @@ LocationalDeployments: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LocationalDeployments:
+def _deserialize_aws_json_1_1(data: dict) -> LocationalDeployments:
     out: LocationalDeployments = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_gamelift.types.locational_deployment
 
-        out[key] = capo_gamelift.types.locational_deployment.deserialize_aws_json_1_1(
+        out[key] = capo_gamelift.types.locational_deployment._deserialize_aws_json_1_1(
             value
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LocationalDeployments:
+def _deserialize_cbor(data: dict) -> LocationalDeployments:
     out: LocationalDeployments = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_gamelift.types.locational_deployment
 
-        out[key] = capo_gamelift.types.locational_deployment.deserialize_cbor(value)
+        out[key] = capo_gamelift.types.locational_deployment._deserialize_cbor(value)
     return out

@@ -18,14 +18,14 @@ class AddAvailabilityZonesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AddAvailabilityZonesOutput:
+def _deserialize_query(el: Element) -> AddAvailabilityZonesOutput:
     out: AddAvailabilityZonesOutput = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")
     if child_availability_zones is not None:
         import capo_elastic_load_balancing.types.availability_zones
 
         out["availability_zones"] = (
-            capo_elastic_load_balancing.types.availability_zones.deserialize_query(
+            capo_elastic_load_balancing.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )

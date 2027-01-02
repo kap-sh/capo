@@ -14,7 +14,7 @@ class PutResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyOutput:
     out: PutResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutResourcePolicyOutput:
+def _deserialize_cbor(data: dict) -> PutResourcePolicyOutput:
     out: PutResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]

@@ -11,18 +11,20 @@ Record: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Record) -> list:
+def _serialize_json(value: Record) -> list:
     import capo_sagemaker_featurestore_runtime.types.feature_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker_featurestore_runtime.types.feature_value.serialize_json(item)
+            capo_sagemaker_featurestore_runtime.types.feature_value._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> Record:
+def _deserialize_json(data: list) -> Record:
     import capo_sagemaker_featurestore_runtime.types.feature_value
 
     out: Record = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> Record:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_featurestore_runtime.types.feature_value.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.feature_value._deserialize_json(
                 item
             )
         )

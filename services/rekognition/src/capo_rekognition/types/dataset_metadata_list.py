@@ -11,7 +11,7 @@ DatasetMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatasetMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> DatasetMetadataList:
     import capo_rekognition.types.dataset_metadata
 
     out: DatasetMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DatasetMetadataList:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.dataset_metadata.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.dataset_metadata._deserialize_aws_json_1_1(item)
         )
     return out

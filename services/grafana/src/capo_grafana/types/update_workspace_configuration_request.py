@@ -22,7 +22,7 @@ class UpdateWorkspaceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
     out: dict = {}
     out["configuration"] = value["configuration"]
     if "grafana_version" in value:

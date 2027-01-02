@@ -28,7 +28,7 @@ class AvailableModuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailableModuleSummary:
+def _deserialize_json(data: dict) -> AvailableModuleSummary:
     out: AvailableModuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:
         out["module_id"] = data["moduleId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AvailableModuleSummary:
         import capo_rtbfabric.types.subscription_type
 
         out["subscription_type"] = (
-            capo_rtbfabric.types.subscription_type.deserialize_json(
+            capo_rtbfabric.types.subscription_type._deserialize_json(
                 data["subscriptionType"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AvailableModuleSummary:
         import capo_rtbfabric.types.subscription_status
 
         out["subscription_status"] = (
-            capo_rtbfabric.types.subscription_status.deserialize_json(
+            capo_rtbfabric.types.subscription_status._deserialize_json(
                 data["subscriptionStatus"]
             )
         )

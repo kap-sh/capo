@@ -19,7 +19,7 @@ class DeleteMicrosoftTeamsUserIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMicrosoftTeamsUserIdentityRequest) -> dict:
+def _serialize_json(value: DeleteMicrosoftTeamsUserIdentityRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     out["UserId"] = value["user_id"]

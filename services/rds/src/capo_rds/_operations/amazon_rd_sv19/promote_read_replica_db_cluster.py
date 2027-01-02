@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult:
     root = fromstring(response.read())
     result = root.find("PromoteReadReplicaDBClusterResult")
-    out: capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult = capo_rds.types.promote_read_replica_db_cluster_result.deserialize_query(
+    out: capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult = capo_rds.types.promote_read_replica_db_cluster_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult:
     root = fromstring(await response.aread())
     result = root.find("PromoteReadReplicaDBClusterResult")
-    out: capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult = capo_rds.types.promote_read_replica_db_cluster_result.deserialize_query(
+    out: capo_rds.types.promote_read_replica_db_cluster_result.PromoteReadReplicaDBClusterResult = capo_rds.types.promote_read_replica_db_cluster_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PromoteReadReplicaDBCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.promote_read_replica_db_cluster_message.serialize_query(
+    capo_rds.types.promote_read_replica_db_cluster_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,7 +11,7 @@ MessageTemplateAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MessageTemplateAttachmentList:
+def _deserialize_json(data: list) -> MessageTemplateAttachmentList:
     import capo_qconnect.types.message_template_attachment
 
     out: MessageTemplateAttachmentList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> MessageTemplateAttachmentList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.message_template_attachment.deserialize_json(item)
+            capo_qconnect.types.message_template_attachment._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: MessageTemplateAttachmentList) -> list[Any]:
+def _redact_sensitive(value: MessageTemplateAttachmentList) -> list[Any]:
     import capo_qconnect.types.message_template_attachment
 
     return [
-        capo_qconnect.types.message_template_attachment.redact_sensitive(item)
+        capo_qconnect.types.message_template_attachment._redact_sensitive(item)
         for item in value
     ]

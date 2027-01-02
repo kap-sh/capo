@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_quicksight.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_quicksight.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_quicksight.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_quicksight.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "PreconditionNotMetException":
-            raise capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException.from_json(
+            raise capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException._from_json(
                 data, message, response=response
             )
         case "ResourceExistsException":
-            raise capo_quicksight.errors.resource_exists_exception.ResourceExistsException.from_json(
+            raise capo_quicksight.errors.resource_exists_exception.ResourceExistsException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_quicksight.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_quicksight.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.search_agents_response.SearchAgentsResponse:
     out: capo_quicksight.types.search_agents_response.SearchAgentsResponse = (
-        capo_quicksight.types.search_agents_response.deserialize_json(
+        capo_quicksight.types.search_agents_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.search_agents_response.SearchAgentsResponse:
     out: capo_quicksight.types.search_agents_response.SearchAgentsResponse = (
-        capo_quicksight.types.search_agents_response.deserialize_json(
+        capo_quicksight.types.search_agents_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -135,7 +135,7 @@ def build_request(
         params.append(("next-token", input_["next_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_quicksight.types.search_agents_request.serialize_json(input_),
+        capo_quicksight.types.search_agents_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

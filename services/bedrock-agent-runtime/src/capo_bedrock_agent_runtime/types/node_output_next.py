@@ -19,7 +19,7 @@ class NodeOutputNext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeOutputNext:
+def _deserialize_json(data: dict) -> NodeOutputNext:
     out: NodeOutputNext = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]

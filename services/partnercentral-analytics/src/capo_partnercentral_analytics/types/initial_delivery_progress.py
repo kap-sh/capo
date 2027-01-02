@@ -11,7 +11,7 @@ class InitialDeliveryProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InitialDeliveryProgress:
+def _deserialize_json(data: dict) -> InitialDeliveryProgress:
     out: InitialDeliveryProgress = {}  # type: ignore[typeddict-item]
     if data.get("daysDelivered") is not None:
         out["days_delivered"] = data["daysDelivered"]

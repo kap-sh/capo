@@ -16,13 +16,13 @@ class CreateMetricCategoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateMetricCategoryResult:
+def _deserialize_ec2_query(el: Element) -> CreateMetricCategoryResult:
     out: CreateMetricCategoryResult = {}  # type: ignore[typeddict-item]
     child_metric_category = el.find("metricCategory")
     if child_metric_category is not None:
         import capo_ec2.types.metric_category
 
-        out["metric_category"] = capo_ec2.types.metric_category.deserialize_ec2_query(
+        out["metric_category"] = capo_ec2.types.metric_category._deserialize_ec2_query(
             child_metric_category
         )
     return out

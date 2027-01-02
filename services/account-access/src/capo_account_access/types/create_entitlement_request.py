@@ -17,12 +17,12 @@ class CreateEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEntitlementRequest) -> dict:
+def _serialize_json(value: CreateEntitlementRequest) -> dict:
     out: dict = {}
     out["applicationArn"] = value["application_arn"]
     import capo_account_access.types.entitlement
 
-    out["entitlement"] = capo_account_access.types.entitlement.serialize_json(
+    out["entitlement"] = capo_account_access.types.entitlement._serialize_json(
         value["entitlement"]
     )
     return out

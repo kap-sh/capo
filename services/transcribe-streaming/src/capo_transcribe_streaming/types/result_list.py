@@ -9,12 +9,12 @@ ResultList: TypeAlias = list["capo_transcribe_streaming.types.result.Result"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResultList:
+def _deserialize_json(data: list) -> ResultList:
     import capo_transcribe_streaming.types.result
 
     out: ResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe_streaming.types.result.deserialize_json(item))
+        out.append(capo_transcribe_streaming.types.result._deserialize_json(item))
     return out

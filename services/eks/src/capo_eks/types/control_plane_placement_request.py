@@ -17,14 +17,14 @@ class ControlPlanePlacementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlanePlacementRequest) -> dict:
+def _serialize_json(value: ControlPlanePlacementRequest) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["groupName"] = value["group_name"]
     if "spread_level" in value:
         import capo_eks.types.spread_level
 
-        out["spreadLevel"] = capo_eks.types.spread_level.serialize_json(
+        out["spreadLevel"] = capo_eks.types.spread_level._serialize_json(
             value["spread_level"]
         )
     return out

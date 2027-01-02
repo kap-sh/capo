@@ -22,14 +22,14 @@ class StartFleetActionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartFleetActionsInput) -> dict:
+def _serialize_aws_json_1_1(value: StartFleetActionsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "actions" in value:
         import capo_gamelift.types.fleet_action_list
 
-        out["Actions"] = capo_gamelift.types.fleet_action_list.serialize_aws_json_1_1(
+        out["Actions"] = capo_gamelift.types.fleet_action_list._serialize_aws_json_1_1(
             value["actions"]
         )
     if "location" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: StartFleetActionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartFleetActionsInput) -> dict:
+def _serialize_cbor(value: StartFleetActionsInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "actions" in value:
         import capo_gamelift.types.fleet_action_list
 
-        out["Actions"] = capo_gamelift.types.fleet_action_list.serialize_cbor(
+        out["Actions"] = capo_gamelift.types.fleet_action_list._serialize_cbor(
             value["actions"]
         )
     if "location" in value:

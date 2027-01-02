@@ -26,12 +26,14 @@ class S3LogsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3LogsConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3LogsConfig) -> dict:
     out: dict = {}
     import capo_codebuild.types.logs_config_status_type
 
-    out["status"] = capo_codebuild.types.logs_config_status_type.serialize_aws_json_1_1(
-        value["status"]
+    out["status"] = (
+        capo_codebuild.types.logs_config_status_type._serialize_aws_json_1_1(
+            value["status"]
+        )
     )
     if "location" in value:
         out["location"] = value["location"]
@@ -41,20 +43,20 @@ def serialize_aws_json_1_1(value: S3LogsConfig) -> dict:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_aws_json_1_1(
+            capo_codebuild.types.bucket_owner_access._serialize_aws_json_1_1(
                 value["bucket_owner_access"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3LogsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3LogsConfig:
     out: S3LogsConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codebuild.types.logs_config_status_type
 
         out["status"] = (
-            capo_codebuild.types.logs_config_status_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.logs_config_status_type._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -72,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3LogsConfig:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_aws_json_1_1(
+            capo_codebuild.types.bucket_owner_access._deserialize_aws_json_1_1(
                 data["bucketOwnerAccess"]
             )
         )
@@ -80,11 +82,11 @@ def deserialize_aws_json_1_1(data: dict) -> S3LogsConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3LogsConfig) -> dict:
+def _serialize_cbor(value: S3LogsConfig) -> dict:
     out: dict = {}
     import capo_codebuild.types.logs_config_status_type
 
-    out["status"] = capo_codebuild.types.logs_config_status_type.serialize_cbor(
+    out["status"] = capo_codebuild.types.logs_config_status_type._serialize_cbor(
         value["status"]
     )
     if "location" in value:
@@ -95,19 +97,19 @@ def serialize_cbor(value: S3LogsConfig) -> dict:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_cbor(
+            capo_codebuild.types.bucket_owner_access._serialize_cbor(
                 value["bucket_owner_access"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> S3LogsConfig:
+def _deserialize_cbor(data: dict) -> S3LogsConfig:
     out: S3LogsConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codebuild.types.logs_config_status_type
 
-        out["status"] = capo_codebuild.types.logs_config_status_type.deserialize_cbor(
+        out["status"] = capo_codebuild.types.logs_config_status_type._deserialize_cbor(
             data["status"]
         )
     else:
@@ -124,7 +126,7 @@ def deserialize_cbor(data: dict) -> S3LogsConfig:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_cbor(
+            capo_codebuild.types.bucket_owner_access._deserialize_cbor(
                 data["bucketOwnerAccess"]
             )
         )

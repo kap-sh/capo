@@ -9,7 +9,7 @@ class AttachedTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachedTo:
+def _deserialize_json(data: dict) -> AttachedTo:
     out: AttachedTo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

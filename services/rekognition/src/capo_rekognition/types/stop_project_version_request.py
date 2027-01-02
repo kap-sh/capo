@@ -14,7 +14,7 @@ class StopProjectVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopProjectVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopProjectVersionRequest) -> dict:
     out: dict = {}
     out["ProjectVersionArn"] = value["project_version_arn"]
     return out

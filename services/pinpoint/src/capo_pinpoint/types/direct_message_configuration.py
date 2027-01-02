@@ -40,62 +40,62 @@ class DirectMessageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectMessageConfiguration) -> dict:
+def _serialize_json(value: DirectMessageConfiguration) -> dict:
     out: dict = {}
     if "adm_message" in value:
         import capo_pinpoint.types.adm_message
 
-        out["ADMMessage"] = capo_pinpoint.types.adm_message.serialize_json(
+        out["ADMMessage"] = capo_pinpoint.types.adm_message._serialize_json(
             value["adm_message"]
         )
     if "apns_message" in value:
         import capo_pinpoint.types.apns_message
 
-        out["APNSMessage"] = capo_pinpoint.types.apns_message.serialize_json(
+        out["APNSMessage"] = capo_pinpoint.types.apns_message._serialize_json(
             value["apns_message"]
         )
     if "baidu_message" in value:
         import capo_pinpoint.types.baidu_message
 
-        out["BaiduMessage"] = capo_pinpoint.types.baidu_message.serialize_json(
+        out["BaiduMessage"] = capo_pinpoint.types.baidu_message._serialize_json(
             value["baidu_message"]
         )
     if "default_message" in value:
         import capo_pinpoint.types.default_message
 
-        out["DefaultMessage"] = capo_pinpoint.types.default_message.serialize_json(
+        out["DefaultMessage"] = capo_pinpoint.types.default_message._serialize_json(
             value["default_message"]
         )
     if "default_push_notification_message" in value:
         import capo_pinpoint.types.default_push_notification_message
 
         out["DefaultPushNotificationMessage"] = (
-            capo_pinpoint.types.default_push_notification_message.serialize_json(
+            capo_pinpoint.types.default_push_notification_message._serialize_json(
                 value["default_push_notification_message"]
             )
         )
     if "email_message" in value:
         import capo_pinpoint.types.email_message
 
-        out["EmailMessage"] = capo_pinpoint.types.email_message.serialize_json(
+        out["EmailMessage"] = capo_pinpoint.types.email_message._serialize_json(
             value["email_message"]
         )
     if "gcm_message" in value:
         import capo_pinpoint.types.gcm_message
 
-        out["GCMMessage"] = capo_pinpoint.types.gcm_message.serialize_json(
+        out["GCMMessage"] = capo_pinpoint.types.gcm_message._serialize_json(
             value["gcm_message"]
         )
     if "sms_message" in value:
         import capo_pinpoint.types.sms_message
 
-        out["SMSMessage"] = capo_pinpoint.types.sms_message.serialize_json(
+        out["SMSMessage"] = capo_pinpoint.types.sms_message._serialize_json(
             value["sms_message"]
         )
     if "voice_message" in value:
         import capo_pinpoint.types.voice_message
 
-        out["VoiceMessage"] = capo_pinpoint.types.voice_message.serialize_json(
+        out["VoiceMessage"] = capo_pinpoint.types.voice_message._serialize_json(
             value["voice_message"]
         )
     return out

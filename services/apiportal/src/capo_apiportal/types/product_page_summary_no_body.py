@@ -24,7 +24,7 @@ class ProductPageSummaryNoBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductPageSummaryNoBody:
+def _deserialize_json(data: dict) -> ProductPageSummaryNoBody:
     out: ProductPageSummaryNoBody = {}  # type: ignore[typeddict-item]
     if data.get("productPageId") is not None:
         out["product_page_id"] = data["productPageId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ProductPageSummaryNoBody:
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

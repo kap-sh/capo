@@ -17,13 +17,15 @@ class ExperienceEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExperienceEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> ExperienceEndpoint:
     out: ExperienceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointType") is not None:
         import capo_kendra.types.endpoint_type
 
-        out["endpoint_type"] = capo_kendra.types.endpoint_type.deserialize_aws_json_1_1(
-            data["EndpointType"]
+        out["endpoint_type"] = (
+            capo_kendra.types.endpoint_type._deserialize_aws_json_1_1(
+                data["EndpointType"]
+            )
         )
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]

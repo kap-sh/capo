@@ -16,13 +16,13 @@ class DeleteIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteIdentitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteIdentitiesResponse:
     out: DeleteIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedIdentityIds") is not None:
         import capo_cognito_identity.types.unprocessed_identity_id_list
 
         out["unprocessed_identity_ids"] = (
-            capo_cognito_identity.types.unprocessed_identity_id_list.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.unprocessed_identity_id_list._deserialize_aws_json_1_1(
                 data["UnprocessedIdentityIds"]
             )
         )

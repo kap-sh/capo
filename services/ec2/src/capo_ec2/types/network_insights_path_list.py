@@ -13,19 +13,19 @@ NetworkInsightsPathList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsPathList:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsPathList:
     import capo_ec2.types.network_insights_path
 
     out: NetworkInsightsPathList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.network_insights_path.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.network_insights_path._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> NetworkInsightsPathList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> NetworkInsightsPathList:
     import capo_ec2.types.network_insights_path
 
     out: NetworkInsightsPathList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.network_insights_path.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.network_insights_path._deserialize_ec2_query(child))
     return out

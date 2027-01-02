@@ -11,7 +11,7 @@ LicenseServerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LicenseServerList:
+def _deserialize_json(data: list) -> LicenseServerList:
     import capo_license_manager_user_subscriptions.types.license_server
 
     out: LicenseServerList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LicenseServerList:
         if item is None:
             continue
         out.append(
-            capo_license_manager_user_subscriptions.types.license_server.deserialize_json(
+            capo_license_manager_user_subscriptions.types.license_server._deserialize_json(
                 item
             )
         )

@@ -22,14 +22,14 @@ class AssetPropertyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyValue) -> dict:
+def _serialize_json(value: AssetPropertyValue) -> dict:
     out: dict = {}
     import capo_iot.types.asset_property_variant
 
-    out["value"] = capo_iot.types.asset_property_variant.serialize_json(value["value"])
+    out["value"] = capo_iot.types.asset_property_variant._serialize_json(value["value"])
     import capo_iot.types.asset_property_timestamp
 
-    out["timestamp"] = capo_iot.types.asset_property_timestamp.serialize_json(
+    out["timestamp"] = capo_iot.types.asset_property_timestamp._serialize_json(
         value["timestamp"]
     )
     if "quality" in value:
@@ -37,12 +37,12 @@ def serialize_json(value: AssetPropertyValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetPropertyValue:
+def _deserialize_json(data: dict) -> AssetPropertyValue:
     out: AssetPropertyValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_iot.types.asset_property_variant
 
-        out["value"] = capo_iot.types.asset_property_variant.deserialize_json(
+        out["value"] = capo_iot.types.asset_property_variant._deserialize_json(
             data["value"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AssetPropertyValue:
     if data.get("timestamp") is not None:
         import capo_iot.types.asset_property_timestamp
 
-        out["timestamp"] = capo_iot.types.asset_property_timestamp.deserialize_json(
+        out["timestamp"] = capo_iot.types.asset_property_timestamp._deserialize_json(
             data["timestamp"]
         )
     else:

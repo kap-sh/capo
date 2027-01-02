@@ -17,13 +17,13 @@ class ListCompositionRelationshipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCompositionRelationshipsResponse:
+def _deserialize_json(data: dict) -> ListCompositionRelationshipsResponse:
     out: ListCompositionRelationshipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("compositionRelationshipSummaries") is not None:
         import capo_iotsitewise.types.composition_relationship_summaries
 
         out["composition_relationship_summaries"] = (
-            capo_iotsitewise.types.composition_relationship_summaries.deserialize_json(
+            capo_iotsitewise.types.composition_relationship_summaries._deserialize_json(
                 data["compositionRelationshipSummaries"]
             )
         )

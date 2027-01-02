@@ -55,7 +55,7 @@ class AgentAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentAlias:
+def _deserialize_json(data: dict) -> AgentAlias:
     out: AgentAlias = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> AgentAlias:
         import capo_bedrock_agent.types.agent_alias_routing_configuration
 
         out["routing_configuration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_routing_configuration._deserialize_json(
                 data["routingConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AgentAlias:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> AgentAlias:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> AgentAlias:
         import capo_bedrock_agent.types.agent_alias_history_events
 
         out["agent_alias_history_events"] = (
-            capo_bedrock_agent.types.agent_alias_history_events.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_history_events._deserialize_json(
                 data["agentAliasHistoryEvents"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> AgentAlias:
         import capo_bedrock_agent.types.agent_alias_status
 
         out["agent_alias_status"] = (
-            capo_bedrock_agent.types.agent_alias_status.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_status._deserialize_json(
                 data["agentAliasStatus"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> AgentAlias:
         import capo_bedrock_agent.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_bedrock_agent.types.failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AgentAlias:
         import capo_bedrock_agent.types.alias_invocation_state
 
         out["alias_invocation_state"] = (
-            capo_bedrock_agent.types.alias_invocation_state.deserialize_json(
+            capo_bedrock_agent.types.alias_invocation_state._deserialize_json(
                 data["aliasInvocationState"]
             )
         )

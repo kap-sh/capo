@@ -68,47 +68,47 @@ class SearchRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchRecord:
+def _deserialize_aws_json_1_1(data: dict) -> SearchRecord:
     out: SearchRecord = {}  # type: ignore[typeddict-item]
     if data.get("TrainingJob") is not None:
         import capo_sagemaker.types.training_job
 
         out["training_job"] = (
-            capo_sagemaker.types.training_job.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_job._deserialize_aws_json_1_1(
                 data["TrainingJob"]
             )
         )
     if data.get("Experiment") is not None:
         import capo_sagemaker.types.experiment
 
-        out["experiment"] = capo_sagemaker.types.experiment.deserialize_aws_json_1_1(
+        out["experiment"] = capo_sagemaker.types.experiment._deserialize_aws_json_1_1(
             data["Experiment"]
         )
     if data.get("Trial") is not None:
         import capo_sagemaker.types.trial
 
-        out["trial"] = capo_sagemaker.types.trial.deserialize_aws_json_1_1(
+        out["trial"] = capo_sagemaker.types.trial._deserialize_aws_json_1_1(
             data["Trial"]
         )
     if data.get("TrialComponent") is not None:
         import capo_sagemaker.types.trial_component
 
         out["trial_component"] = (
-            capo_sagemaker.types.trial_component.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component._deserialize_aws_json_1_1(
                 data["TrialComponent"]
             )
         )
     if data.get("Endpoint") is not None:
         import capo_sagemaker.types.endpoint
 
-        out["endpoint"] = capo_sagemaker.types.endpoint.deserialize_aws_json_1_1(
+        out["endpoint"] = capo_sagemaker.types.endpoint._deserialize_aws_json_1_1(
             data["Endpoint"]
         )
     if data.get("ModelPackage") is not None:
         import capo_sagemaker.types.model_package
 
         out["model_package"] = (
-            capo_sagemaker.types.model_package.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package._deserialize_aws_json_1_1(
                 data["ModelPackage"]
             )
         )
@@ -116,21 +116,21 @@ def deserialize_aws_json_1_1(data: dict) -> SearchRecord:
         import capo_sagemaker.types.model_package_group
 
         out["model_package_group"] = (
-            capo_sagemaker.types.model_package_group.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_group._deserialize_aws_json_1_1(
                 data["ModelPackageGroup"]
             )
         )
     if data.get("Pipeline") is not None:
         import capo_sagemaker.types.pipeline
 
-        out["pipeline"] = capo_sagemaker.types.pipeline.deserialize_aws_json_1_1(
+        out["pipeline"] = capo_sagemaker.types.pipeline._deserialize_aws_json_1_1(
             data["Pipeline"]
         )
     if data.get("PipelineExecution") is not None:
         import capo_sagemaker.types.pipeline_execution
 
         out["pipeline_execution"] = (
-            capo_sagemaker.types.pipeline_execution.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_execution._deserialize_aws_json_1_1(
                 data["PipelineExecution"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchRecord:
         import capo_sagemaker.types.pipeline_version
 
         out["pipeline_version"] = (
-            capo_sagemaker.types.pipeline_version.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version._deserialize_aws_json_1_1(
                 data["PipelineVersion"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchRecord:
         import capo_sagemaker.types.feature_group
 
         out["feature_group"] = (
-            capo_sagemaker.types.feature_group.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_group._deserialize_aws_json_1_1(
                 data["FeatureGroup"]
             )
         )
@@ -154,63 +154,63 @@ def deserialize_aws_json_1_1(data: dict) -> SearchRecord:
         import capo_sagemaker.types.feature_metadata
 
         out["feature_metadata"] = (
-            capo_sagemaker.types.feature_metadata.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_metadata._deserialize_aws_json_1_1(
                 data["FeatureMetadata"]
             )
         )
     if data.get("Project") is not None:
         import capo_sagemaker.types.project
 
-        out["project"] = capo_sagemaker.types.project.deserialize_aws_json_1_1(
+        out["project"] = capo_sagemaker.types.project._deserialize_aws_json_1_1(
             data["Project"]
         )
     if data.get("HyperParameterTuningJob") is not None:
         import capo_sagemaker.types.hyper_parameter_tuning_job_search_entity
 
         out["hyper_parameter_tuning_job"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_search_entity.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_search_entity._deserialize_aws_json_1_1(
                 data["HyperParameterTuningJob"]
             )
         )
     if data.get("ModelCard") is not None:
         import capo_sagemaker.types.model_card
 
-        out["model_card"] = capo_sagemaker.types.model_card.deserialize_aws_json_1_1(
+        out["model_card"] = capo_sagemaker.types.model_card._deserialize_aws_json_1_1(
             data["ModelCard"]
         )
     if data.get("Model") is not None:
         import capo_sagemaker.types.model_dashboard_model
 
         out["model"] = (
-            capo_sagemaker.types.model_dashboard_model.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_dashboard_model._deserialize_aws_json_1_1(
                 data["Model"]
             )
         )
     if data.get("Job") is not None:
         import capo_sagemaker.types.job
 
-        out["job"] = capo_sagemaker.types.job.deserialize_aws_json_1_1(data["Job"])
+        out["job"] = capo_sagemaker.types.job._deserialize_aws_json_1_1(data["Job"])
     if data.get("HubContent") is not None:
         import capo_sagemaker.types.hub_content
 
-        out["hub_content"] = capo_sagemaker.types.hub_content.deserialize_aws_json_1_1(
+        out["hub_content"] = capo_sagemaker.types.hub_content._deserialize_aws_json_1_1(
             data["HubContent"]
         )
     return out
 
 
-def redact_sensitive(value: SearchRecord) -> dict[str, Any]:
+def _redact_sensitive(value: SearchRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_package" in value:
         import capo_sagemaker.types.model_package
 
-        out["model_package"] = capo_sagemaker.types.model_package.redact_sensitive(
+        out["model_package"] = capo_sagemaker.types.model_package._redact_sensitive(
             value["model_package"]
         )
     if "model_card" in value:
         import capo_sagemaker.types.model_card
 
-        out["model_card"] = capo_sagemaker.types.model_card.redact_sensitive(
+        out["model_card"] = capo_sagemaker.types.model_card._redact_sensitive(
             value["model_card"]
         )
     return out

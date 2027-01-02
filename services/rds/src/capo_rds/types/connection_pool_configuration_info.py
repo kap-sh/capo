@@ -28,7 +28,7 @@ class ConnectionPoolConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConnectionPoolConfigurationInfo:
+def _deserialize_query(el: Element) -> ConnectionPoolConfigurationInfo:
     out: ConnectionPoolConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_max_connections_percent = el.find("MaxConnectionsPercent")
     if child_max_connections_percent is not None:
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> ConnectionPoolConfigurationInfo:
     if child_session_pinning_filters is not None:
         import capo_rds.types.string_list
 
-        out["session_pinning_filters"] = capo_rds.types.string_list.deserialize_query(
+        out["session_pinning_filters"] = capo_rds.types.string_list._deserialize_query(
             child_session_pinning_filters
         )
     child_init_query = el.find("InitQuery")
@@ -56,7 +56,7 @@ def deserialize_query(el: Element) -> ConnectionPoolConfigurationInfo:
     return out
 
 
-def redact_sensitive(value: ConnectionPoolConfigurationInfo) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionPoolConfigurationInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "init_query" in value:
         out["init_query"] = "*** Sensitive Data Redacted ***"

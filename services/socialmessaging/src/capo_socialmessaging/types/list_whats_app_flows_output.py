@@ -17,13 +17,13 @@ class ListWhatsAppFlowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWhatsAppFlowsOutput:
+def _deserialize_json(data: dict) -> ListWhatsAppFlowsOutput:
     out: ListWhatsAppFlowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("flows") is not None:
         import capo_socialmessaging.types.meta_flow_summary_list
 
         out["flows"] = (
-            capo_socialmessaging.types.meta_flow_summary_list.deserialize_json(
+            capo_socialmessaging.types.meta_flow_summary_list._deserialize_json(
                 data["flows"]
             )
         )

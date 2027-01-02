@@ -16,13 +16,13 @@ class QInConnectAssistantConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QInConnectAssistantConfiguration) -> dict:
+def _serialize_json(value: QInConnectAssistantConfiguration) -> dict:
     out: dict = {}
     out["assistantArn"] = value["assistant_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> QInConnectAssistantConfiguration:
+def _deserialize_json(data: dict) -> QInConnectAssistantConfiguration:
     out: QInConnectAssistantConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("assistantArn") is not None:
         out["assistant_arn"] = data["assistantArn"]

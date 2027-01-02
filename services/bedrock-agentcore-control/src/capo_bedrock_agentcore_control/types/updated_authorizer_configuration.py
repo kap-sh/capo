@@ -16,13 +16,13 @@ class UpdatedAuthorizerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAuthorizerConfiguration) -> dict:
+def _serialize_json(value: UpdatedAuthorizerConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["optional_value"]
             )
         )

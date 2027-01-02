@@ -22,7 +22,7 @@ class ListExtensibleSourceServersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExtensibleSourceServersRequest) -> dict:
+def _serialize_json(value: ListExtensibleSourceServersRequest) -> dict:
     out: dict = {}
     out["stagingAccountID"] = value["staging_account_id"]
     if "max_results" in value:

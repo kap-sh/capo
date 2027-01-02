@@ -32,7 +32,7 @@ class GetNamespaceDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetNamespaceDeletionStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetNamespaceDeletionStatusResponse:
     out: GetNamespaceDeletionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespaceArn") is not None:
         out["namespace_arn"] = data["namespaceArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetNamespaceDeletionStatusResponse:
         import capo_iotthingsgraph.types.namespace_deletion_status
 
         out["status"] = (
-            capo_iotthingsgraph.types.namespace_deletion_status.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.namespace_deletion_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetNamespaceDeletionStatusResponse:
         import capo_iotthingsgraph.types.namespace_deletion_status_error_codes
 
         out["error_code"] = (
-            capo_iotthingsgraph.types.namespace_deletion_status_error_codes.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.namespace_deletion_status_error_codes._deserialize_aws_json_1_1(
                 data["errorCode"]
             )
         )

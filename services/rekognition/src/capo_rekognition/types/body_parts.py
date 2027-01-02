@@ -11,7 +11,7 @@ BodyParts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BodyParts:
+def _deserialize_aws_json_1_1(data: list) -> BodyParts:
     import capo_rekognition.types.protective_equipment_body_part
 
     out: BodyParts = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BodyParts:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.protective_equipment_body_part.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_body_part._deserialize_aws_json_1_1(
                 item
             )
         )

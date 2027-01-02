@@ -28,13 +28,13 @@ class CustomDocumentEnrichmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomDocumentEnrichmentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CustomDocumentEnrichmentConfiguration) -> dict:
     out: dict = {}
     if "inline_configurations" in value:
         import capo_kendra.types.inline_custom_document_enrichment_configuration_list
 
         out["InlineConfigurations"] = (
-            capo_kendra.types.inline_custom_document_enrichment_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.inline_custom_document_enrichment_configuration_list._serialize_aws_json_1_1(
                 value["inline_configurations"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CustomDocumentEnrichmentConfiguration) -> dict
         import capo_kendra.types.hook_configuration
 
         out["PreExtractionHookConfiguration"] = (
-            capo_kendra.types.hook_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.hook_configuration._serialize_aws_json_1_1(
                 value["pre_extraction_hook_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CustomDocumentEnrichmentConfiguration) -> dict
         import capo_kendra.types.hook_configuration
 
         out["PostExtractionHookConfiguration"] = (
-            capo_kendra.types.hook_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.hook_configuration._serialize_aws_json_1_1(
                 value["post_extraction_hook_configuration"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_aws_json_1_1(value: CustomDocumentEnrichmentConfiguration) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomDocumentEnrichmentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CustomDocumentEnrichmentConfiguration:
     out: CustomDocumentEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InlineConfigurations") is not None:
         import capo_kendra.types.inline_custom_document_enrichment_configuration_list
 
         out["inline_configurations"] = (
-            capo_kendra.types.inline_custom_document_enrichment_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.inline_custom_document_enrichment_configuration_list._deserialize_aws_json_1_1(
                 data["InlineConfigurations"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomDocumentEnrichmentConfiguratio
         import capo_kendra.types.hook_configuration
 
         out["pre_extraction_hook_configuration"] = (
-            capo_kendra.types.hook_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.hook_configuration._deserialize_aws_json_1_1(
                 data["PreExtractionHookConfiguration"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomDocumentEnrichmentConfiguratio
         import capo_kendra.types.hook_configuration
 
         out["post_extraction_hook_configuration"] = (
-            capo_kendra.types.hook_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.hook_configuration._deserialize_aws_json_1_1(
                 data["PostExtractionHookConfiguration"]
             )
         )

@@ -76,7 +76,7 @@ class DescribeMlflowTrackingServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse:
     out: DescribeMlflowTrackingServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerArn") is not None:
         out["tracking_server_arn"] = data["TrackingServerArn"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
         import capo_sagemaker.types.tracking_server_size
 
         out["tracking_server_size"] = (
-            capo_sagemaker.types.tracking_server_size.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_size._deserialize_aws_json_1_1(
                 data["TrackingServerSize"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
         import capo_sagemaker.types.tracking_server_status
 
         out["tracking_server_status"] = (
-            capo_sagemaker.types.tracking_server_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_status._deserialize_aws_json_1_1(
                 data["TrackingServerStatus"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
         import capo_sagemaker.types.tracking_server_maintenance_status
 
         out["tracking_server_maintenance_status"] = (
-            capo_sagemaker.types.tracking_server_maintenance_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_maintenance_status._deserialize_aws_json_1_1(
                 data["TrackingServerMaintenanceStatus"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
         import capo_sagemaker.types.is_tracking_server_active
 
         out["is_active"] = (
-            capo_sagemaker.types.is_tracking_server_active.deserialize_aws_json_1_1(
+            capo_sagemaker.types.is_tracking_server_active._deserialize_aws_json_1_1(
                 data["IsActive"]
             )
         )
@@ -129,20 +129,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerResponse
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )

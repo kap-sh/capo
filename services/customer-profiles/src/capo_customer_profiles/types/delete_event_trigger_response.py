@@ -14,7 +14,7 @@ class DeleteEventTriggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEventTriggerResponse:
+def _deserialize_json(data: dict) -> DeleteEventTriggerResponse:
     out: DeleteEventTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

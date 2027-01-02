@@ -17,26 +17,26 @@ class AggregationType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationType) -> dict:
+def _serialize_json(value: AggregationType) -> dict:
     out: dict = {}
     import capo_iot.types.aggregation_type_name
 
-    out["name"] = capo_iot.types.aggregation_type_name.serialize_json(value["name"])
+    out["name"] = capo_iot.types.aggregation_type_name._serialize_json(value["name"])
     if "values" in value:
         import capo_iot.types.aggregation_type_values
 
-        out["values"] = capo_iot.types.aggregation_type_values.serialize_json(
+        out["values"] = capo_iot.types.aggregation_type_values._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AggregationType:
+def _deserialize_json(data: dict) -> AggregationType:
     out: AggregationType = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_iot.types.aggregation_type_name
 
-        out["name"] = capo_iot.types.aggregation_type_name.deserialize_json(
+        out["name"] = capo_iot.types.aggregation_type_name._deserialize_json(
             data["name"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AggregationType:
     if data.get("values") is not None:
         import capo_iot.types.aggregation_type_values
 
-        out["values"] = capo_iot.types.aggregation_type_values.deserialize_json(
+        out["values"] = capo_iot.types.aggregation_type_values._deserialize_json(
             data["values"]
         )
     return out

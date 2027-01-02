@@ -26,11 +26,11 @@ class ListEntitySecurityProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitySecurityProfilesRequest) -> dict:
+def _serialize_json(value: ListEntitySecurityProfilesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.entity_type
 
-    out["EntityType"] = capo_connect.types.entity_type.serialize_json(
+    out["EntityType"] = capo_connect.types.entity_type._serialize_json(
         value["entity_type"]
     )
     out["EntityArn"] = value["entity_arn"]

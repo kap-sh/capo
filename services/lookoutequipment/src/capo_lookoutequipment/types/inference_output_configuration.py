@@ -19,12 +19,12 @@ class InferenceOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferenceOutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InferenceOutputConfiguration) -> dict:
     out: dict = {}
     import capo_lookoutequipment.types.inference_s3_output_configuration
 
     out["S3OutputConfiguration"] = (
-        capo_lookoutequipment.types.inference_s3_output_configuration.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.inference_s3_output_configuration._serialize_aws_json_1_0(
             value["s3_output_configuration"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_0(value: InferenceOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InferenceOutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceOutputConfiguration:
     out: InferenceOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputConfiguration") is not None:
         import capo_lookoutequipment.types.inference_s3_output_configuration
 
         out["s3_output_configuration"] = (
-            capo_lookoutequipment.types.inference_s3_output_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_s3_output_configuration._deserialize_aws_json_1_0(
                 data["S3OutputConfiguration"]
             )
         )

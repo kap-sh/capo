@@ -44,7 +44,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeApplicationsResult")
-    out: capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage = capo_elastic_beanstalk.types.application_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage = capo_elastic_beanstalk.types.application_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeApplicationsResult")
-    out: capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage = capo_elastic_beanstalk.types.application_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_descriptions_message.ApplicationDescriptionsMessage = capo_elastic_beanstalk.types.application_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeApplications"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.describe_applications_message.serialize_query(
+    capo_elastic_beanstalk.types.describe_applications_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

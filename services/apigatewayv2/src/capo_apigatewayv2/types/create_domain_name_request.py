@@ -32,7 +32,7 @@ class CreateDomainNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainNameRequest) -> dict:
+def _serialize_json(value: CreateDomainNameRequest) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
         import capo_apigatewayv2.types.domain_name_configurations
 
         out["domainNameConfigurations"] = (
-            capo_apigatewayv2.types.domain_name_configurations.serialize_json(
+            capo_apigatewayv2.types.domain_name_configurations._serialize_json(
                 value["domain_name_configurations"]
             )
         )
@@ -48,18 +48,18 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
         import capo_apigatewayv2.types.mutual_tls_authentication_input
 
         out["mutualTlsAuthentication"] = (
-            capo_apigatewayv2.types.mutual_tls_authentication_input.serialize_json(
+            capo_apigatewayv2.types.mutual_tls_authentication_input._serialize_json(
                 value["mutual_tls_authentication"]
             )
         )
     if "routing_mode" in value:
         import capo_apigatewayv2.types.routing_mode
 
-        out["routingMode"] = capo_apigatewayv2.types.routing_mode.serialize_json(
+        out["routingMode"] = capo_apigatewayv2.types.routing_mode._serialize_json(
             value["routing_mode"]
         )
     if "tags" in value:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._serialize_json(value["tags"])
     return out

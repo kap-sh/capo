@@ -8,6 +8,6 @@ class UpdateDevEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDevEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDevEndpointResponse:
     out: UpdateDevEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

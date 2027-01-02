@@ -8,6 +8,6 @@ class UpdateOrgEc2DeepInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateOrgEc2DeepInspectionConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateOrgEc2DeepInspectionConfigurationResponse:
     out: UpdateOrgEc2DeepInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

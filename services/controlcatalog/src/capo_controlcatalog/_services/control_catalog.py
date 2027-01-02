@@ -162,7 +162,7 @@ class ControlCatalogClient:
         self.domain_resource = DomainResource(self)
         self.objective_resource = ObjectiveResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ControlCatalogClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -242,7 +242,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlMappings")
         )
         input_: capo_controlcatalog.types.list_control_mappings_request.ListControlMappingsRequest = {}
@@ -334,7 +334,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCommonControls")
         )
         input_: capo_controlcatalog.types.list_common_controls_request.ListCommonControlsRequest = {}
@@ -417,7 +417,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetControl")
         )
         input_: capo_controlcatalog.types.get_control_request.GetControlRequest = {
@@ -475,7 +475,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControls")
         )
         input_: capo_controlcatalog.types.list_controls_request.ListControlsRequest = {}
@@ -563,7 +563,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_controlcatalog.types.list_domains_request.ListDomainsRequest = {}
@@ -649,7 +649,7 @@ class ControlCatalogClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectives")
         )
         input_: capo_controlcatalog.types.list_objectives_request.ListObjectivesRequest = {}

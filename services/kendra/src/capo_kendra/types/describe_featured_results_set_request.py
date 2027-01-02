@@ -19,7 +19,7 @@ class DescribeFeaturedResultsSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFeaturedResultsSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFeaturedResultsSetRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["FeaturedResultsSetId"] = value["featured_results_set_id"]

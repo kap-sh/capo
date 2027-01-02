@@ -54,7 +54,7 @@ class CreateTaskTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTaskTemplateRequest) -> dict:
+def _serialize_json(value: CreateTaskTemplateRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: CreateTaskTemplateRequest) -> dict:
         import capo_connect.types.task_template_contact_hooks
 
         out["ContactHooks"] = (
-            capo_connect.types.task_template_contact_hooks.serialize_json(
+            capo_connect.types.task_template_contact_hooks._serialize_json(
                 value["contact_hooks"]
             )
         )
@@ -75,25 +75,25 @@ def serialize_json(value: CreateTaskTemplateRequest) -> dict:
         import capo_connect.types.task_template_constraints
 
         out["Constraints"] = (
-            capo_connect.types.task_template_constraints.serialize_json(
+            capo_connect.types.task_template_constraints._serialize_json(
                 value["constraints"]
             )
         )
     if "defaults" in value:
         import capo_connect.types.task_template_defaults
 
-        out["Defaults"] = capo_connect.types.task_template_defaults.serialize_json(
+        out["Defaults"] = capo_connect.types.task_template_defaults._serialize_json(
             value["defaults"]
         )
     if "status" in value:
         import capo_connect.types.task_template_status
 
-        out["Status"] = capo_connect.types.task_template_status.serialize_json(
+        out["Status"] = capo_connect.types.task_template_status._serialize_json(
             value["status"]
         )
     import capo_connect.types.task_template_fields
 
-    out["Fields"] = capo_connect.types.task_template_fields.serialize_json(
+    out["Fields"] = capo_connect.types.task_template_fields._serialize_json(
         value["fields"]
     )
     if "client_token" in value:
@@ -101,5 +101,5 @@ def serialize_json(value: CreateTaskTemplateRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

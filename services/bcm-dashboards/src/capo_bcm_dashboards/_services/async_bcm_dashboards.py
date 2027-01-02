@@ -162,7 +162,7 @@ class AsyncBCMDashboardsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBCMDashboardsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -246,7 +246,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDashboard")
         )
         input_: capo_bcm_dashboards.types.create_dashboard_request.CreateDashboardRequest = {
@@ -310,7 +310,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduledReport")
         )
         input_: capo_bcm_dashboards.types.create_scheduled_report_request.CreateScheduledReportRequest = {
@@ -369,7 +369,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDashboard")
         )
         input_: capo_bcm_dashboards.types.delete_dashboard_request.DeleteDashboardRequest = {
@@ -419,7 +419,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledReport")
         )
         input_: capo_bcm_dashboards.types.delete_scheduled_report_request.DeleteScheduledReportRequest = {
@@ -476,7 +476,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteScheduledReport")
         )
         input_: capo_bcm_dashboards.types.execute_scheduled_report_request.ExecuteScheduledReportRequest = {
@@ -536,7 +536,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDashboard")
         )
         input_: capo_bcm_dashboards.types.get_dashboard_request.GetDashboardRequest = {
@@ -591,7 +591,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_bcm_dashboards.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -641,7 +641,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScheduledReport")
         )
         input_: capo_bcm_dashboards.types.get_scheduled_report_request.GetScheduledReportRequest = {
@@ -701,7 +701,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDashboards")
         )
         input_: capo_bcm_dashboards.types.list_dashboards_request.ListDashboardsRequest = {}
@@ -784,7 +784,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduledReports")
         )
         input_: capo_bcm_dashboards.types.list_scheduled_reports_request.ListScheduledReportsRequest = {}
@@ -866,7 +866,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bcm_dashboards.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -922,7 +922,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bcm_dashboards.types.tag_resource_request.TagResourceRequest = {
@@ -979,7 +979,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bcm_dashboards.types.untag_resource_request.UntagResourceRequest = {
@@ -1043,7 +1043,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboard")
         )
         input_: capo_bcm_dashboards.types.update_dashboard_request.UpdateDashboardRequest = {
@@ -1131,7 +1131,7 @@ class AsyncBCMDashboardsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScheduledReport")
         )
         input_: capo_bcm_dashboards.types.update_scheduled_report_request.UpdateScheduledReportRequest = {

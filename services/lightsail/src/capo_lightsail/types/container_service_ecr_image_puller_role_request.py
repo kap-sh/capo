@@ -14,7 +14,7 @@ class ContainerServiceECRImagePullerRoleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServiceECRImagePullerRoleRequest) -> dict:
+def _serialize_aws_json_1_1(value: ContainerServiceECRImagePullerRoleRequest) -> dict:
     out: dict = {}
     if "is_active" in value:
         out["isActive"] = value["is_active"]

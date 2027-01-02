@@ -37,7 +37,7 @@ class LaunchTemplate(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplate:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplate:
     out: LaunchTemplate = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")
     if child_launch_template_id is not None:
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplate:
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_created_by = el.find("createdBy")
@@ -65,12 +65,12 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplate:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_operator = el.find("operator")
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     return out

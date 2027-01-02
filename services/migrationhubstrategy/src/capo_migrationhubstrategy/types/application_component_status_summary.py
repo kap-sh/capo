@@ -19,7 +19,7 @@ class ApplicationComponentStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationComponentStatusSummary:
+def _deserialize_json(data: dict) -> ApplicationComponentStatusSummary:
     out: ApplicationComponentStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("srcCodeOrDbAnalysisStatus") is not None:
         out["src_code_or_db_analysis_status"] = data["srcCodeOrDbAnalysisStatus"]

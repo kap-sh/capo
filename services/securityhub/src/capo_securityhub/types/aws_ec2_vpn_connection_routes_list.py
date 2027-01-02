@@ -11,20 +11,20 @@ AwsEc2VpnConnectionRoutesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionRoutesList) -> list:
+def _serialize_json(value: AwsEc2VpnConnectionRoutesList) -> list:
     import capo_securityhub.types.aws_ec2_vpn_connection_routes_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_vpn_connection_routes_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_routes_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2VpnConnectionRoutesList:
+def _deserialize_json(data: list) -> AwsEc2VpnConnectionRoutesList:
     import capo_securityhub.types.aws_ec2_vpn_connection_routes_details
 
     out: AwsEc2VpnConnectionRoutesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEc2VpnConnectionRoutesList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_vpn_connection_routes_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_routes_details._deserialize_json(
                 item
             )
         )

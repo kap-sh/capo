@@ -27,7 +27,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Subscription:
+def _deserialize_ec2_query(el: Element) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     child_source = el.find("source")
     if child_source is not None:
@@ -39,17 +39,17 @@ def deserialize_ec2_query(el: Element) -> Subscription:
     if child_metric is not None:
         import capo_ec2.types.metric_type
 
-        out["metric"] = capo_ec2.types.metric_type.deserialize_ec2_query(child_metric)
+        out["metric"] = capo_ec2.types.metric_type._deserialize_ec2_query(child_metric)
     child_statistic = el.find("statistic")
     if child_statistic is not None:
         import capo_ec2.types.statistic_type
 
-        out["statistic"] = capo_ec2.types.statistic_type.deserialize_ec2_query(
+        out["statistic"] = capo_ec2.types.statistic_type._deserialize_ec2_query(
             child_statistic
         )
     child_period = el.find("period")
     if child_period is not None:
         import capo_ec2.types.period_type
 
-        out["period"] = capo_ec2.types.period_type.deserialize_ec2_query(child_period)
+        out["period"] = capo_ec2.types.period_type._deserialize_ec2_query(child_period)
     return out

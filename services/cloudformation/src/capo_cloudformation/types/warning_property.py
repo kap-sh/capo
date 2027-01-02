@@ -26,7 +26,7 @@ class WarningProperty(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WarningProperty:
+def _deserialize_query(el: Element) -> WarningProperty:
     out: WarningProperty = {}  # type: ignore[typeddict-item]
     child_property_path = el.find("PropertyPath")
     if child_property_path is not None:

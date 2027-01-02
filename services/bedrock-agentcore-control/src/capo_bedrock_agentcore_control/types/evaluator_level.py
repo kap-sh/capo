@@ -10,9 +10,9 @@ EvaluatorLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorLevel) -> str:
+def _serialize_json(value: EvaluatorLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluatorLevel:
+def _deserialize_json(data: str) -> EvaluatorLevel:
     return cast(EvaluatorLevel, data)

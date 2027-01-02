@@ -14,13 +14,13 @@ class PaymentCredentialProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentCredentialProviderConfiguration) -> dict:
+def _serialize_json(value: PaymentCredentialProviderConfiguration) -> dict:
     out: dict = {}
     out["credentialProviderArn"] = value["credential_provider_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PaymentCredentialProviderConfiguration:
+def _deserialize_json(data: dict) -> PaymentCredentialProviderConfiguration:
     out: PaymentCredentialProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderArn") is not None:
         out["credential_provider_arn"] = data["credentialProviderArn"]

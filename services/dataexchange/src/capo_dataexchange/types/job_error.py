@@ -35,7 +35,7 @@ class JobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobError:
+def _deserialize_json(data: dict) -> JobError:
     out: JobError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> JobError:
     if data.get("Details") is not None:
         import capo_dataexchange.types.details
 
-        out["details"] = capo_dataexchange.types.details.deserialize_json(
+        out["details"] = capo_dataexchange.types.details._deserialize_json(
             data["Details"]
         )
     if data.get("LimitName") is not None:

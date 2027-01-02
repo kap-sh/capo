@@ -46,15 +46,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case "ScalingActivityInProgress":
-            raise capo_auto_scaling.errors.scaling_activity_in_progress_fault.ScalingActivityInProgressFault.from_query(
+            raise capo_auto_scaling.errors.scaling_activity_in_progress_fault.ScalingActivityInProgressFault._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleFailure":
-            raise capo_auto_scaling.errors.service_linked_role_failure.ServiceLinkedRoleFailure.from_query(
+            raise capo_auto_scaling.errors.service_linked_role_failure.ServiceLinkedRoleFailure._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateAutoScalingGroup"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.update_auto_scaling_group_type.serialize_query(
+    capo_auto_scaling.types.update_auto_scaling_group_type._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

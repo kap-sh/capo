@@ -20,5 +20,5 @@ InvestigationDetectorFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InvestigationDetectorFeature:
+def _deserialize_json(data: str) -> InvestigationDetectorFeature:
     return cast(InvestigationDetectorFeature, data)

@@ -40,7 +40,7 @@ class AwsEksClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksClusterDetails) -> dict:
+def _serialize_json(value: AwsEksClusterDetails) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -56,7 +56,7 @@ def serialize_json(value: AwsEksClusterDetails) -> dict:
         import capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details
 
         out["ResourcesVpcConfig"] = (
-            capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details.serialize_json(
+            capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details._serialize_json(
                 value["resources_vpc_config"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_json(value: AwsEksClusterDetails) -> dict:
         import capo_securityhub.types.aws_eks_cluster_logging_details
 
         out["Logging"] = (
-            capo_securityhub.types.aws_eks_cluster_logging_details.serialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_details._serialize_json(
                 value["logging"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEksClusterDetails:
+def _deserialize_json(data: dict) -> AwsEksClusterDetails:
     out: AwsEksClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AwsEksClusterDetails:
         import capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details
 
         out["resources_vpc_config"] = (
-            capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details.deserialize_json(
+            capo_securityhub.types.aws_eks_cluster_resources_vpc_config_details._deserialize_json(
                 data["ResourcesVpcConfig"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AwsEksClusterDetails:
         import capo_securityhub.types.aws_eks_cluster_logging_details
 
         out["logging"] = (
-            capo_securityhub.types.aws_eks_cluster_logging_details.deserialize_json(
+            capo_securityhub.types.aws_eks_cluster_logging_details._deserialize_json(
                 data["Logging"]
             )
         )

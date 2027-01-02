@@ -37,7 +37,7 @@ class InventoryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryItem) -> dict:
+def _serialize_aws_json_1_1(value: InventoryItem) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     out["SchemaVersion"] = value["schema_version"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: InventoryItem) -> dict:
         import capo_ssm.types.inventory_item_entry_list
 
         out["Content"] = (
-            capo_ssm.types.inventory_item_entry_list.serialize_aws_json_1_1(
+            capo_ssm.types.inventory_item_entry_list._serialize_aws_json_1_1(
                 value["content"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: InventoryItem) -> dict:
         import capo_ssm.types.inventory_item_content_context
 
         out["Context"] = (
-            capo_ssm.types.inventory_item_content_context.serialize_aws_json_1_1(
+            capo_ssm.types.inventory_item_content_context._serialize_aws_json_1_1(
                 value["context"]
             )
         )

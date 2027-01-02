@@ -17,7 +17,7 @@ class AwsRedshiftClusterResizeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterResizeInfo) -> dict:
+def _serialize_json(value: AwsRedshiftClusterResizeInfo) -> dict:
     out: dict = {}
     if "allow_cancel_resize" in value:
         out["AllowCancelResize"] = value["allow_cancel_resize"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsRedshiftClusterResizeInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterResizeInfo:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterResizeInfo:
     out: AwsRedshiftClusterResizeInfo = {}  # type: ignore[typeddict-item]
     if data.get("AllowCancelResize") is not None:
         out["allow_cancel_resize"] = data["AllowCancelResize"]

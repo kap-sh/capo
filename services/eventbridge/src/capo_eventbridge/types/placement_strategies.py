@@ -11,18 +11,18 @@ PlacementStrategies: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementStrategies) -> list:
+def _serialize_aws_json_1_1(value: PlacementStrategies) -> list:
     import capo_eventbridge.types.placement_strategy
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridge.types.placement_strategy.serialize_aws_json_1_1(item)
+            capo_eventbridge.types.placement_strategy._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PlacementStrategies:
+def _deserialize_aws_json_1_1(data: list) -> PlacementStrategies:
     import capo_eventbridge.types.placement_strategy
 
     out: PlacementStrategies = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> PlacementStrategies:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.placement_strategy.deserialize_aws_json_1_1(item)
+            capo_eventbridge.types.placement_strategy._deserialize_aws_json_1_1(item)
         )
     return out

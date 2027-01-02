@@ -9,9 +9,9 @@ SheetControlDateTimePickerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetControlDateTimePickerType) -> str:
+def _serialize_json(value: SheetControlDateTimePickerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SheetControlDateTimePickerType:
+def _deserialize_json(data: str) -> SheetControlDateTimePickerType:
     return cast(SheetControlDateTimePickerType, data)

@@ -11,12 +11,12 @@ __listOfFindingsFilterListItem: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfFindingsFilterListItem:
+def _deserialize_json(data: list) -> __listOfFindingsFilterListItem:
     import capo_macie2.types.findings_filter_list_item
 
     out: __listOfFindingsFilterListItem = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.findings_filter_list_item.deserialize_json(item))
+        out.append(capo_macie2.types.findings_filter_list_item._deserialize_json(item))
     return out

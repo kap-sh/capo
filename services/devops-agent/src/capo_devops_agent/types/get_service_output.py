@@ -18,12 +18,12 @@ class GetServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceOutput:
+def _deserialize_json(data: dict) -> GetServiceOutput:
     out: GetServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_devops_agent.types.registered_service
 
-        out["service"] = capo_devops_agent.types.registered_service.deserialize_json(
+        out["service"] = capo_devops_agent.types.registered_service._deserialize_json(
             data["service"]
         )
     else:
@@ -31,16 +31,16 @@ def deserialize_json(data: dict) -> GetServiceOutput:
     if data.get("tags") is not None:
         import capo_devops_agent.types.tags
 
-        out["tags"] = capo_devops_agent.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_devops_agent.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetServiceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetServiceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service" in value:
         import capo_devops_agent.types.registered_service
 
-        out["service"] = capo_devops_agent.types.registered_service.redact_sensitive(
+        out["service"] = capo_devops_agent.types.registered_service._redact_sensitive(
             value["service"]
         )
     return out

@@ -70,13 +70,13 @@ class GetPlanRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
+def _deserialize_json(data: dict) -> GetPlanRecommendationResponse:
     out: GetPlanRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("pricingModel") is not None:
         import capo_appmonetization.types.pricing_model
 
         out["pricing_model"] = (
-            capo_appmonetization.types.pricing_model.deserialize_json(
+            capo_appmonetization.types.pricing_model._deserialize_json(
                 data["pricingModel"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
     if data.get("recommendedPrice") is not None:
         import capo_appmonetization.types.price
 
-        out["recommended_price"] = capo_appmonetization.types.price.deserialize_json(
+        out["recommended_price"] = capo_appmonetization.types.price._deserialize_json(
             data["recommendedPrice"]
         )
     if data.get("recommendedPriceRange") is not None:
         import capo_appmonetization.types.price_range
 
         out["recommended_price_range"] = (
-            capo_appmonetization.types.price_range.deserialize_json(
+            capo_appmonetization.types.price_range._deserialize_json(
                 data["recommendedPriceRange"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.unit_price_list
 
         out["unit_prices"] = (
-            capo_appmonetization.types.unit_price_list.deserialize_json(
+            capo_appmonetization.types.unit_price_list._deserialize_json(
                 data["unitPrices"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.recommended_plan_list
 
         out["plans"] = (
-            capo_appmonetization.types.recommended_plan_list.deserialize_json(
+            capo_appmonetization.types.recommended_plan_list._deserialize_json(
                 data["plans"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.recommended_credit_pack_list
 
         out["credit_packs"] = (
-            capo_appmonetization.types.recommended_credit_pack_list.deserialize_json(
+            capo_appmonetization.types.recommended_credit_pack_list._deserialize_json(
                 data["creditPacks"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.recommendation_verdict
 
         out["verdict"] = (
-            capo_appmonetization.types.recommendation_verdict.deserialize_json(
+            capo_appmonetization.types.recommendation_verdict._deserialize_json(
                 data["verdict"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.recommendation_confidence
 
         out["confidence"] = (
-            capo_appmonetization.types.recommendation_confidence.deserialize_json(
+            capo_appmonetization.types.recommendation_confidence._deserialize_json(
                 data["confidence"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
     if data.get("costs") is not None:
         import capo_appmonetization.types.cost_outcome
 
-        out["costs"] = capo_appmonetization.types.cost_outcome.deserialize_json(
+        out["costs"] = capo_appmonetization.types.cost_outcome._deserialize_json(
             data["costs"]
         )
     else:
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.alternatives_outcome
 
         out["alternatives"] = (
-            capo_appmonetization.types.alternatives_outcome.deserialize_json(
+            capo_appmonetization.types.alternatives_outcome._deserialize_json(
                 data["alternatives"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
         import capo_appmonetization.types.plan_options_outcome
 
         out["plan_options"] = (
-            capo_appmonetization.types.plan_options_outcome.deserialize_json(
+            capo_appmonetization.types.plan_options_outcome._deserialize_json(
                 data["planOptions"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
     if data.get("analysis") is not None:
         import capo_appmonetization.types.pricing_analysis
 
-        out["analysis"] = capo_appmonetization.types.pricing_analysis.deserialize_json(
+        out["analysis"] = capo_appmonetization.types.pricing_analysis._deserialize_json(
             data["analysis"]
         )
     else:
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> GetPlanRecommendationResponse:
     return out
 
 
-def redact_sensitive(value: GetPlanRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlanRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "confidence_reason" in value:
         out["confidence_reason"] = "*** Sensitive Data Redacted ***"

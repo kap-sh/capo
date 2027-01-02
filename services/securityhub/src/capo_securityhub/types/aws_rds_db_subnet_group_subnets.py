@@ -11,18 +11,18 @@ AwsRdsDbSubnetGroupSubnets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSubnetGroupSubnets) -> list:
+def _serialize_json(value: AwsRdsDbSubnetGroupSubnets) -> list:
     import capo_securityhub.types.aws_rds_db_subnet_group_subnet
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_subnet_group_subnet.serialize_json(item)
+            capo_securityhub.types.aws_rds_db_subnet_group_subnet._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbSubnetGroupSubnets:
+def _deserialize_json(data: list) -> AwsRdsDbSubnetGroupSubnets:
     import capo_securityhub.types.aws_rds_db_subnet_group_subnet
 
     out: AwsRdsDbSubnetGroupSubnets = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> AwsRdsDbSubnetGroupSubnets:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_subnet_group_subnet.deserialize_json(item)
+            capo_securityhub.types.aws_rds_db_subnet_group_subnet._deserialize_json(
+                item
+            )
         )
     return out

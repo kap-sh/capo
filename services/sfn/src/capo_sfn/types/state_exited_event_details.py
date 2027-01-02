@@ -32,7 +32,7 @@ class StateExitedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
     out: StateExitedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["output_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["outputDetails"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
         import capo_sfn.types.assigned_variables
 
         out["assigned_variables"] = (
-            capo_sfn.types.assigned_variables.deserialize_aws_json_1_0(
+            capo_sfn.types.assigned_variables._deserialize_aws_json_1_0(
                 data["assignedVariables"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
         import capo_sfn.types.assigned_variables_details
 
         out["assigned_variables_details"] = (
-            capo_sfn.types.assigned_variables_details.deserialize_aws_json_1_0(
+            capo_sfn.types.assigned_variables_details._deserialize_aws_json_1_0(
                 data["assignedVariablesDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StateExitedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: StateExitedEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         out["output"] = "*** Sensitive Data Redacted ***"

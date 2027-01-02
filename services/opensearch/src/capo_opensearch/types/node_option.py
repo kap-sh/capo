@@ -19,37 +19,37 @@ class NodeOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeOption) -> dict:
+def _serialize_json(value: NodeOption) -> dict:
     out: dict = {}
     if "node_type" in value:
         import capo_opensearch.types.node_options_node_type
 
-        out["NodeType"] = capo_opensearch.types.node_options_node_type.serialize_json(
+        out["NodeType"] = capo_opensearch.types.node_options_node_type._serialize_json(
             value["node_type"]
         )
     if "node_config" in value:
         import capo_opensearch.types.node_config
 
-        out["NodeConfig"] = capo_opensearch.types.node_config.serialize_json(
+        out["NodeConfig"] = capo_opensearch.types.node_config._serialize_json(
             value["node_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeOption:
+def _deserialize_json(data: dict) -> NodeOption:
     out: NodeOption = {}  # type: ignore[typeddict-item]
     if data.get("NodeType") is not None:
         import capo_opensearch.types.node_options_node_type
 
         out["node_type"] = (
-            capo_opensearch.types.node_options_node_type.deserialize_json(
+            capo_opensearch.types.node_options_node_type._deserialize_json(
                 data["NodeType"]
             )
         )
     if data.get("NodeConfig") is not None:
         import capo_opensearch.types.node_config
 
-        out["node_config"] = capo_opensearch.types.node_config.deserialize_json(
+        out["node_config"] = capo_opensearch.types.node_config._deserialize_json(
             data["NodeConfig"]
         )
     return out

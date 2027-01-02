@@ -11,7 +11,7 @@ ContainerServiceMetadataEntry: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceMetadataEntry:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceMetadataEntry:
     out: ContainerServiceMetadataEntry = {}
     for key, value in data.items():
         if value is None:

@@ -19,36 +19,38 @@ class AcceleratorCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorCapabilities) -> dict:
+def _serialize_json(value: AcceleratorCapabilities) -> dict:
     out: dict = {}
     import capo_deadline.types.accelerator_selections
 
-    out["selections"] = capo_deadline.types.accelerator_selections.serialize_json(
+    out["selections"] = capo_deadline.types.accelerator_selections._serialize_json(
         value["selections"]
     )
     if "count" in value:
         import capo_deadline.types.accelerator_count_range
 
-        out["count"] = capo_deadline.types.accelerator_count_range.serialize_json(
+        out["count"] = capo_deadline.types.accelerator_count_range._serialize_json(
             value["count"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AcceleratorCapabilities:
+def _deserialize_json(data: dict) -> AcceleratorCapabilities:
     out: AcceleratorCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("selections") is not None:
         import capo_deadline.types.accelerator_selections
 
-        out["selections"] = capo_deadline.types.accelerator_selections.deserialize_json(
-            data["selections"]
+        out["selections"] = (
+            capo_deadline.types.accelerator_selections._deserialize_json(
+                data["selections"]
+            )
         )
     else:
         out["selections"] = []
     if data.get("count") is not None:
         import capo_deadline.types.accelerator_count_range
 
-        out["count"] = capo_deadline.types.accelerator_count_range.deserialize_json(
+        out["count"] = capo_deadline.types.accelerator_count_range._deserialize_json(
             data["count"]
         )
     return out

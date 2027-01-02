@@ -11,19 +11,19 @@ StatementListType: TypeAlias = list["capo_iam.types.statement.Statement"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StatementListType:
+def _deserialize_query(el: Element) -> StatementListType:
     import capo_iam.types.statement
 
     out: StatementListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.statement.deserialize_query(child))
+        out.append(capo_iam.types.statement._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> StatementListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> StatementListType:
     import capo_iam.types.statement
 
     out: StatementListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.statement.deserialize_query(child))
+        out.append(capo_iam.types.statement._deserialize_query(child))
     return out

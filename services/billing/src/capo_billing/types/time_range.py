@@ -16,13 +16,13 @@ class TimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeRange) -> dict:
+def _serialize_aws_json_1_0(value: TimeRange) -> dict:
     out: dict = {}
     if "begin_date_inclusive" in value:
         import capo_billing.types._prelude.timestamp
 
         out["beginDateInclusive"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["begin_date_inclusive"]
             )
         )
@@ -30,20 +30,20 @@ def serialize_aws_json_1_0(value: TimeRange) -> dict:
         import capo_billing.types._prelude.timestamp
 
         out["endDateInclusive"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["end_date_inclusive"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimeRange:
+def _deserialize_aws_json_1_0(data: dict) -> TimeRange:
     out: TimeRange = {}  # type: ignore[typeddict-item]
     if data.get("beginDateInclusive") is not None:
         import capo_billing.types._prelude.timestamp
 
         out["begin_date_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["beginDateInclusive"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimeRange:
         import capo_billing.types._prelude.timestamp
 
         out["end_date_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endDateInclusive"]
             )
         )

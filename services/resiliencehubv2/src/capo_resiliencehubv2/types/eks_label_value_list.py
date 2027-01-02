@@ -11,9 +11,9 @@ EksLabelValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksLabelValueList) -> list:
+def _serialize_json(value: EksLabelValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EksLabelValueList:
+def _deserialize_json(data: list) -> EksLabelValueList:
     return [item for item in data if item is not None]

@@ -93,7 +93,7 @@ class EventRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEventRule")
         )
         input_: capo_notifications.types.create_event_rule_request.CreateEventRuleRequest = {
@@ -154,7 +154,7 @@ class EventRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEventRule")
         )
         input_: capo_notifications.types.update_event_rule_request.UpdateEventRuleRequest = {
@@ -207,7 +207,7 @@ class EventRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEventRule")
         )
         input_: capo_notifications.types.get_event_rule_request.GetEventRuleRequest = {
@@ -257,7 +257,7 @@ class EventRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEventRule")
         )
         input_: capo_notifications.types.delete_event_rule_request.DeleteEventRuleRequest = {
@@ -310,7 +310,7 @@ class EventRule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEventRules")
         )
         input_: capo_notifications.types.list_event_rules_request.ListEventRulesRequest = {
@@ -381,7 +381,7 @@ class AsyncEventRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEventRule")
         )
         input_: capo_notifications.types.create_event_rule_request.CreateEventRuleRequest = {
@@ -443,7 +443,7 @@ class AsyncEventRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEventRule")
         )
         input_: capo_notifications.types.update_event_rule_request.UpdateEventRuleRequest = {
@@ -497,7 +497,7 @@ class AsyncEventRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEventRule")
         )
         input_: capo_notifications.types.get_event_rule_request.GetEventRuleRequest = {
@@ -548,7 +548,7 @@ class AsyncEventRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEventRule")
         )
         input_: capo_notifications.types.delete_event_rule_request.DeleteEventRuleRequest = {
@@ -602,7 +602,7 @@ class AsyncEventRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEventRules")
         )
         input_: capo_notifications.types.list_event_rules_request.ListEventRulesRequest = {

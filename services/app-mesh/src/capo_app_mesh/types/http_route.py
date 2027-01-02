@@ -25,37 +25,37 @@ class HttpRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRoute) -> dict:
+def _serialize_json(value: HttpRoute) -> dict:
     out: dict = {}
     import capo_app_mesh.types.http_route_match
 
-    out["match"] = capo_app_mesh.types.http_route_match.serialize_json(value["match"])
+    out["match"] = capo_app_mesh.types.http_route_match._serialize_json(value["match"])
     import capo_app_mesh.types.http_route_action
 
-    out["action"] = capo_app_mesh.types.http_route_action.serialize_json(
+    out["action"] = capo_app_mesh.types.http_route_action._serialize_json(
         value["action"]
     )
     if "retry_policy" in value:
         import capo_app_mesh.types.http_retry_policy
 
-        out["retryPolicy"] = capo_app_mesh.types.http_retry_policy.serialize_json(
+        out["retryPolicy"] = capo_app_mesh.types.http_retry_policy._serialize_json(
             value["retry_policy"]
         )
     if "timeout" in value:
         import capo_app_mesh.types.http_timeout
 
-        out["timeout"] = capo_app_mesh.types.http_timeout.serialize_json(
+        out["timeout"] = capo_app_mesh.types.http_timeout._serialize_json(
             value["timeout"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpRoute:
+def _deserialize_json(data: dict) -> HttpRoute:
     out: HttpRoute = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:
         import capo_app_mesh.types.http_route_match
 
-        out["match"] = capo_app_mesh.types.http_route_match.deserialize_json(
+        out["match"] = capo_app_mesh.types.http_route_match._deserialize_json(
             data["match"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> HttpRoute:
     if data.get("action") is not None:
         import capo_app_mesh.types.http_route_action
 
-        out["action"] = capo_app_mesh.types.http_route_action.deserialize_json(
+        out["action"] = capo_app_mesh.types.http_route_action._deserialize_json(
             data["action"]
         )
     else:
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> HttpRoute:
     if data.get("retryPolicy") is not None:
         import capo_app_mesh.types.http_retry_policy
 
-        out["retry_policy"] = capo_app_mesh.types.http_retry_policy.deserialize_json(
+        out["retry_policy"] = capo_app_mesh.types.http_retry_policy._deserialize_json(
             data["retryPolicy"]
         )
     if data.get("timeout") is not None:
         import capo_app_mesh.types.http_timeout
 
-        out["timeout"] = capo_app_mesh.types.http_timeout.deserialize_json(
+        out["timeout"] = capo_app_mesh.types.http_timeout._deserialize_json(
             data["timeout"]
         )
     return out

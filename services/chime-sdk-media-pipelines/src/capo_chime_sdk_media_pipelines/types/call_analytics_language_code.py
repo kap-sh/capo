@@ -16,9 +16,9 @@ CallAnalyticsLanguageCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallAnalyticsLanguageCode) -> str:
+def _serialize_json(value: CallAnalyticsLanguageCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CallAnalyticsLanguageCode:
+def _deserialize_json(data: str) -> CallAnalyticsLanguageCode:
     return cast(CallAnalyticsLanguageCode, data)

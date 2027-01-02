@@ -30,13 +30,13 @@ class ScanSbomRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSbomRequest) -> dict:
+def _serialize_json(value: ScanSbomRequest) -> dict:
     out: dict = {}
     out["sbom"] = value["sbom"]
     if "output_format" in value:
         import capo_inspector_scan.types.output_format
 
-        out["outputFormat"] = capo_inspector_scan.types.output_format.serialize_json(
+        out["outputFormat"] = capo_inspector_scan.types.output_format._serialize_json(
             value["output_format"]
         )
     if "truncated" in value:

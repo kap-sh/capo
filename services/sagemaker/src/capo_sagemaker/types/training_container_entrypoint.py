@@ -11,9 +11,9 @@ TrainingContainerEntrypoint: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingContainerEntrypoint) -> list:
+def _serialize_aws_json_1_1(value: TrainingContainerEntrypoint) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TrainingContainerEntrypoint:
+def _deserialize_aws_json_1_1(data: list) -> TrainingContainerEntrypoint:
     return [item for item in data if item is not None]

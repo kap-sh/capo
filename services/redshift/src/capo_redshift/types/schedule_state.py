@@ -12,9 +12,9 @@ ScheduleState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ScheduleState:
+def _from_query_text(text: str) -> ScheduleState:
     return cast(ScheduleState, text)
 
 
-def deserialize_query(el: Element) -> ScheduleState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ScheduleState:
+    return _from_query_text(el.text or "")

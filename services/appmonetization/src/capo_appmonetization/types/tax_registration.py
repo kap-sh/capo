@@ -35,7 +35,7 @@ class TaxRegistration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistration) -> dict:
+def _serialize_json(value: TaxRegistration) -> dict:
     out: dict = {}
     out["countryCode"] = value["country_code"]
     if "state" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: TaxRegistration) -> dict:
         import capo_appmonetization.types.tax_registration_type
 
         out["registrationType"] = (
-            capo_appmonetization.types.tax_registration_type.serialize_json(
+            capo_appmonetization.types.tax_registration_type._serialize_json(
                 value["registration_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: TaxRegistration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaxRegistration:
+def _deserialize_json(data: dict) -> TaxRegistration:
     out: TaxRegistration = {}  # type: ignore[typeddict-item]
     if data.get("countryCode") is not None:
         out["country_code"] = data["countryCode"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> TaxRegistration:
         import capo_appmonetization.types.tax_registration_type
 
         out["registration_type"] = (
-            capo_appmonetization.types.tax_registration_type.deserialize_json(
+            capo_appmonetization.types.tax_registration_type._deserialize_json(
                 data["registrationType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> TaxRegistration:
     return out
 
 
-def redact_sensitive(value: TaxRegistration) -> dict[str, Any]:
+def _redact_sensitive(value: TaxRegistration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "state" in value:
         out["state"] = "*** Sensitive Data Redacted ***"

@@ -41,26 +41,26 @@ class SecondaryNetworkAclEntryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SecondaryNetworkAclEntryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "action" in value:
         import capo_ec2.types.secondary_network_acl_entry_action
 
-        capo_ec2.types.secondary_network_acl_entry_action.serialize_ec2_query(
+        capo_ec2.types.secondary_network_acl_entry_action._serialize_ec2_query(
             value["action"], pairs, f"{key_prefix}Action"
         )
     if "direction" in value:
         import capo_ec2.types.secondary_network_acl_entry_direction
 
-        capo_ec2.types.secondary_network_acl_entry_direction.serialize_ec2_query(
+        capo_ec2.types.secondary_network_acl_entry_direction._serialize_ec2_query(
             value["direction"], pairs, f"{key_prefix}Direction"
         )
     if "icmp_type_code" in value:
         import capo_ec2.types.secondary_network_acl_entry_icmp_type_code_request
 
-        capo_ec2.types.secondary_network_acl_entry_icmp_type_code_request.serialize_ec2_query(
+        capo_ec2.types.secondary_network_acl_entry_icmp_type_code_request._serialize_ec2_query(
             value["icmp_type_code"], pairs, f"{key_prefix}IcmpTypeCode"
         )
     if "ipv4_cidr_block" in value:
@@ -70,7 +70,7 @@ def serialize_ec2_query(
     if "port_range" in value:
         import capo_ec2.types.secondary_network_acl_entry_port_range_request
 
-        capo_ec2.types.secondary_network_acl_entry_port_range_request.serialize_ec2_query(
+        capo_ec2.types.secondary_network_acl_entry_port_range_request._serialize_ec2_query(
             value["port_range"], pairs, f"{key_prefix}PortRange"
         )
     if "protocol" in value:

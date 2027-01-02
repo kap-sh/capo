@@ -16,26 +16,26 @@ class LinuxOperatingSystemConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinuxOperatingSystemConfiguration) -> dict:
+def _serialize_json(value: LinuxOperatingSystemConfiguration) -> dict:
     out: dict = {}
     if "privilege_mode" in value:
         import capo_bedrock_agentcore_control.types.privilege_mode
 
         out["privilegeMode"] = (
-            capo_bedrock_agentcore_control.types.privilege_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.privilege_mode._serialize_json(
                 value["privilege_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LinuxOperatingSystemConfiguration:
+def _deserialize_json(data: dict) -> LinuxOperatingSystemConfiguration:
     out: LinuxOperatingSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("privilegeMode") is not None:
         import capo_bedrock_agentcore_control.types.privilege_mode
 
         out["privilege_mode"] = (
-            capo_bedrock_agentcore_control.types.privilege_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.privilege_mode._deserialize_json(
                 data["privilegeMode"]
             )
         )

@@ -60,7 +60,7 @@ class AutoshiftObserverNotification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAutoshiftObserverNotificationStatus")
         )
         input_: capo_arc_zonal_shift.types.get_autoshift_observer_notification_status_request.GetAutoshiftObserverNotificationStatusRequest = {}
@@ -106,7 +106,7 @@ class AutoshiftObserverNotification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAutoshiftObserverNotificationStatus"),
         )
@@ -154,7 +154,7 @@ class AsyncAutoshiftObserverNotification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAutoshiftObserverNotificationStatus")
         )
         input_: capo_arc_zonal_shift.types.get_autoshift_observer_notification_status_request.GetAutoshiftObserverNotificationStatusRequest = {}
@@ -201,7 +201,7 @@ class AsyncAutoshiftObserverNotification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateAutoshiftObserverNotificationStatus"),
         )

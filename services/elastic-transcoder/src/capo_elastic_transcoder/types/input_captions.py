@@ -21,7 +21,7 @@ class InputCaptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputCaptions) -> dict:
+def _serialize_json(value: InputCaptions) -> dict:
     out: dict = {}
     if "merge_policy" in value:
         out["MergePolicy"] = value["merge_policy"]
@@ -29,14 +29,14 @@ def serialize_json(value: InputCaptions) -> dict:
         import capo_elastic_transcoder.types.caption_sources
 
         out["CaptionSources"] = (
-            capo_elastic_transcoder.types.caption_sources.serialize_json(
+            capo_elastic_transcoder.types.caption_sources._serialize_json(
                 value["caption_sources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputCaptions:
+def _deserialize_json(data: dict) -> InputCaptions:
     out: InputCaptions = {}  # type: ignore[typeddict-item]
     if data.get("MergePolicy") is not None:
         out["merge_policy"] = data["MergePolicy"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> InputCaptions:
         import capo_elastic_transcoder.types.caption_sources
 
         out["caption_sources"] = (
-            capo_elastic_transcoder.types.caption_sources.deserialize_json(
+            capo_elastic_transcoder.types.caption_sources._deserialize_json(
                 data["CaptionSources"]
             )
         )

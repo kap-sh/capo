@@ -20,7 +20,7 @@ class CreateGrantResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
     out: CreateGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("GrantArn") is not None:
         out["grant_arn"] = data["GrantArn"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
         import capo_license_manager.types.grant_status
 
         out["status"] = (
-            capo_license_manager.types.grant_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.grant_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

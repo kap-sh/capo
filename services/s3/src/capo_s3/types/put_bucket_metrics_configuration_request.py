@@ -25,12 +25,12 @@ class PutBucketMetricsConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketMetricsConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.metrics_configuration
 
-    capo_s3.types.metrics_configuration.serialize_xml(
+    capo_s3.types.metrics_configuration._serialize_xml(
         value["metrics_configuration"], el, "MetricsConfiguration"
     )

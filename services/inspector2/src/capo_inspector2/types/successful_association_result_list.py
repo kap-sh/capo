@@ -11,7 +11,7 @@ SuccessfulAssociationResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuccessfulAssociationResultList:
+def _deserialize_json(data: list) -> SuccessfulAssociationResultList:
     import capo_inspector2.types.successful_association_result
 
     out: SuccessfulAssociationResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SuccessfulAssociationResultList:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.successful_association_result.deserialize_json(item)
+            capo_inspector2.types.successful_association_result._deserialize_json(item)
         )
     return out

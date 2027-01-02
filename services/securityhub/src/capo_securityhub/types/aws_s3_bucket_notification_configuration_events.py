@@ -11,9 +11,9 @@ AwsS3BucketNotificationConfigurationEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketNotificationConfigurationEvents) -> list:
+def _serialize_json(value: AwsS3BucketNotificationConfigurationEvents) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AwsS3BucketNotificationConfigurationEvents:
+def _deserialize_json(data: list) -> AwsS3BucketNotificationConfigurationEvents:
     return [item for item in data if item is not None]

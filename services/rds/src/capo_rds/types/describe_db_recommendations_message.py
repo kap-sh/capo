@@ -27,20 +27,20 @@ class DescribeDBRecommendationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDBRecommendationsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "last_updated_after" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["last_updated_after"], pairs, f"{key_prefix}LastUpdatedAfter"
         )
     if "last_updated_before" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["last_updated_before"], pairs, f"{key_prefix}LastUpdatedBefore"
         )
     if "locale" in value:
@@ -48,7 +48,7 @@ def serialize_query(
     if "filters" in value:
         import capo_rds.types.filter_list
 
-        capo_rds.types.filter_list.serialize_query(
+        capo_rds.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "max_records" in value:

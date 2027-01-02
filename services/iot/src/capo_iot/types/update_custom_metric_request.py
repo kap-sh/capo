@@ -17,7 +17,7 @@ class UpdateCustomMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomMetricRequest) -> dict:
+def _serialize_json(value: UpdateCustomMetricRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     return out

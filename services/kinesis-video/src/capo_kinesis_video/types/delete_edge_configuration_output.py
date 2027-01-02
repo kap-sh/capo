@@ -8,6 +8,6 @@ class DeleteEdgeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEdgeConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteEdgeConfigurationOutput:
     out: DeleteEdgeConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

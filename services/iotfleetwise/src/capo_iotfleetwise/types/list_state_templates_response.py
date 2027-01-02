@@ -19,13 +19,13 @@ class ListStateTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListStateTemplatesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListStateTemplatesResponse:
     out: ListStateTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_iotfleetwise.types.state_template_summaries
 
         out["summaries"] = (
-            capo_iotfleetwise.types.state_template_summaries.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_summaries._deserialize_aws_json_1_0(
                 data["summaries"]
             )
         )

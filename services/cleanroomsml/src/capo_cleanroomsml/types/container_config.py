@@ -29,33 +29,35 @@ class ContainerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerConfig) -> dict:
+def _serialize_json(value: ContainerConfig) -> dict:
     out: dict = {}
     out["imageUri"] = value["image_uri"]
     if "entrypoint" in value:
         import capo_cleanroomsml.types.container_entrypoint
 
-        out["entrypoint"] = capo_cleanroomsml.types.container_entrypoint.serialize_json(
-            value["entrypoint"]
+        out["entrypoint"] = (
+            capo_cleanroomsml.types.container_entrypoint._serialize_json(
+                value["entrypoint"]
+            )
         )
     if "arguments" in value:
         import capo_cleanroomsml.types.container_arguments
 
-        out["arguments"] = capo_cleanroomsml.types.container_arguments.serialize_json(
+        out["arguments"] = capo_cleanroomsml.types.container_arguments._serialize_json(
             value["arguments"]
         )
     if "metric_definitions" in value:
         import capo_cleanroomsml.types.metric_definition_list
 
         out["metricDefinitions"] = (
-            capo_cleanroomsml.types.metric_definition_list.serialize_json(
+            capo_cleanroomsml.types.metric_definition_list._serialize_json(
                 value["metric_definitions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerConfig:
+def _deserialize_json(data: dict) -> ContainerConfig:
     out: ContainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("imageUri") is not None:
         out["image_uri"] = data["imageUri"]
@@ -65,21 +67,23 @@ def deserialize_json(data: dict) -> ContainerConfig:
         import capo_cleanroomsml.types.container_entrypoint
 
         out["entrypoint"] = (
-            capo_cleanroomsml.types.container_entrypoint.deserialize_json(
+            capo_cleanroomsml.types.container_entrypoint._deserialize_json(
                 data["entrypoint"]
             )
         )
     if data.get("arguments") is not None:
         import capo_cleanroomsml.types.container_arguments
 
-        out["arguments"] = capo_cleanroomsml.types.container_arguments.deserialize_json(
-            data["arguments"]
+        out["arguments"] = (
+            capo_cleanroomsml.types.container_arguments._deserialize_json(
+                data["arguments"]
+            )
         )
     if data.get("metricDefinitions") is not None:
         import capo_cleanroomsml.types.metric_definition_list
 
         out["metric_definitions"] = (
-            capo_cleanroomsml.types.metric_definition_list.deserialize_json(
+            capo_cleanroomsml.types.metric_definition_list._deserialize_json(
                 data["metricDefinitions"]
             )
         )

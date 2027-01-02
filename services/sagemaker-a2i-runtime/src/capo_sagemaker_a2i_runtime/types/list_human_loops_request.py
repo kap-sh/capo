@@ -34,6 +34,6 @@ class ListHumanLoopsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHumanLoopsRequest) -> dict:
+def _serialize_json(value: ListHumanLoopsRequest) -> dict:
     out: dict = {}
     return out

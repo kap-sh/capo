@@ -13,12 +13,12 @@ ExperimentTargetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTargetMap:
+def _deserialize_json(data: dict) -> ExperimentTargetMap:
     out: ExperimentTargetMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_fis.types.experiment_target
 
-        out[key] = capo_fis.types.experiment_target.deserialize_json(value)
+        out[key] = capo_fis.types.experiment_target._deserialize_json(value)
     return out

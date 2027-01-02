@@ -14,7 +14,7 @@ class RollbackServiceSoftwareUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackServiceSoftwareUpdateRequest) -> dict:
+def _serialize_json(value: RollbackServiceSoftwareUpdateRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out

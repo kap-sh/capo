@@ -14,7 +14,7 @@ class ImportNotebookOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportNotebookOutput:
+def _deserialize_json(data: dict) -> ImportNotebookOutput:
     out: ImportNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:
         out["notebook_id"] = data["NotebookId"]

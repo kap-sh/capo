@@ -36,7 +36,7 @@ class UltraServerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UltraServerSummary:
+def _deserialize_aws_json_1_1(data: dict) -> UltraServerSummary:
     out: UltraServerSummary = {}  # type: ignore[typeddict-item]
     if data.get("UltraServerType") is not None:
         out["ultra_server_type"] = data["UltraServerType"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> UltraServerSummary:
         import capo_sagemaker.types.reserved_capacity_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )

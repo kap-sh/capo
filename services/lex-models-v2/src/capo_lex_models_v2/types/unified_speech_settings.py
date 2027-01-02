@@ -18,25 +18,25 @@ class UnifiedSpeechSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnifiedSpeechSettings) -> dict:
+def _serialize_json(value: UnifiedSpeechSettings) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.speech_foundation_model
 
     out["speechFoundationModel"] = (
-        capo_lex_models_v2.types.speech_foundation_model.serialize_json(
+        capo_lex_models_v2.types.speech_foundation_model._serialize_json(
             value["speech_foundation_model"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> UnifiedSpeechSettings:
+def _deserialize_json(data: dict) -> UnifiedSpeechSettings:
     out: UnifiedSpeechSettings = {}  # type: ignore[typeddict-item]
     if data.get("speechFoundationModel") is not None:
         import capo_lex_models_v2.types.speech_foundation_model
 
         out["speech_foundation_model"] = (
-            capo_lex_models_v2.types.speech_foundation_model.deserialize_json(
+            capo_lex_models_v2.types.speech_foundation_model._deserialize_json(
                 data["speechFoundationModel"]
             )
         )

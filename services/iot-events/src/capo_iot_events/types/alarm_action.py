@@ -45,114 +45,114 @@ AlarmAction = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmAction) -> dict:
+def _serialize_json(value: AlarmAction) -> dict:
     out: dict = {}
     if "sns" in value:
         import capo_iot_events.types.sns_topic_publish_action
 
-        out["sns"] = capo_iot_events.types.sns_topic_publish_action.serialize_json(
+        out["sns"] = capo_iot_events.types.sns_topic_publish_action._serialize_json(
             value["sns"]
         )
     if "iot_topic_publish" in value:
         import capo_iot_events.types.iot_topic_publish_action
 
         out["iotTopicPublish"] = (
-            capo_iot_events.types.iot_topic_publish_action.serialize_json(
+            capo_iot_events.types.iot_topic_publish_action._serialize_json(
                 value["iot_topic_publish"]
             )
         )
     if "lambda" in value:
         import capo_iot_events.types.lambda_action
 
-        out["lambda"] = capo_iot_events.types.lambda_action.serialize_json(
+        out["lambda"] = capo_iot_events.types.lambda_action._serialize_json(
             value["lambda"]
         )
     if "iot_events" in value:
         import capo_iot_events.types.iot_events_action
 
-        out["iotEvents"] = capo_iot_events.types.iot_events_action.serialize_json(
+        out["iotEvents"] = capo_iot_events.types.iot_events_action._serialize_json(
             value["iot_events"]
         )
     if "sqs" in value:
         import capo_iot_events.types.sqs_action
 
-        out["sqs"] = capo_iot_events.types.sqs_action.serialize_json(value["sqs"])
+        out["sqs"] = capo_iot_events.types.sqs_action._serialize_json(value["sqs"])
     if "firehose" in value:
         import capo_iot_events.types.firehose_action
 
-        out["firehose"] = capo_iot_events.types.firehose_action.serialize_json(
+        out["firehose"] = capo_iot_events.types.firehose_action._serialize_json(
             value["firehose"]
         )
     if "dynamo_db" in value:
         import capo_iot_events.types.dynamo_db_action
 
-        out["dynamoDB"] = capo_iot_events.types.dynamo_db_action.serialize_json(
+        out["dynamoDB"] = capo_iot_events.types.dynamo_db_action._serialize_json(
             value["dynamo_db"]
         )
     if "dynamo_d_bv2" in value:
         import capo_iot_events.types.dynamo_d_bv2_action
 
-        out["dynamoDBv2"] = capo_iot_events.types.dynamo_d_bv2_action.serialize_json(
+        out["dynamoDBv2"] = capo_iot_events.types.dynamo_d_bv2_action._serialize_json(
             value["dynamo_d_bv2"]
         )
     if "iot_site_wise" in value:
         import capo_iot_events.types.iot_site_wise_action
 
-        out["iotSiteWise"] = capo_iot_events.types.iot_site_wise_action.serialize_json(
+        out["iotSiteWise"] = capo_iot_events.types.iot_site_wise_action._serialize_json(
             value["iot_site_wise"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlarmAction:
+def _deserialize_json(data: dict) -> AlarmAction:
     out: AlarmAction = {}  # type: ignore[typeddict-item]
     if data.get("sns") is not None:
         import capo_iot_events.types.sns_topic_publish_action
 
-        out["sns"] = capo_iot_events.types.sns_topic_publish_action.deserialize_json(
+        out["sns"] = capo_iot_events.types.sns_topic_publish_action._deserialize_json(
             data["sns"]
         )
     if data.get("iotTopicPublish") is not None:
         import capo_iot_events.types.iot_topic_publish_action
 
         out["iot_topic_publish"] = (
-            capo_iot_events.types.iot_topic_publish_action.deserialize_json(
+            capo_iot_events.types.iot_topic_publish_action._deserialize_json(
                 data["iotTopicPublish"]
             )
         )
     if data.get("lambda") is not None:
         import capo_iot_events.types.lambda_action
 
-        out["lambda"] = capo_iot_events.types.lambda_action.deserialize_json(
+        out["lambda"] = capo_iot_events.types.lambda_action._deserialize_json(
             data["lambda"]
         )
     if data.get("iotEvents") is not None:
         import capo_iot_events.types.iot_events_action
 
-        out["iot_events"] = capo_iot_events.types.iot_events_action.deserialize_json(
+        out["iot_events"] = capo_iot_events.types.iot_events_action._deserialize_json(
             data["iotEvents"]
         )
     if data.get("sqs") is not None:
         import capo_iot_events.types.sqs_action
 
-        out["sqs"] = capo_iot_events.types.sqs_action.deserialize_json(data["sqs"])
+        out["sqs"] = capo_iot_events.types.sqs_action._deserialize_json(data["sqs"])
     if data.get("firehose") is not None:
         import capo_iot_events.types.firehose_action
 
-        out["firehose"] = capo_iot_events.types.firehose_action.deserialize_json(
+        out["firehose"] = capo_iot_events.types.firehose_action._deserialize_json(
             data["firehose"]
         )
     if data.get("dynamoDB") is not None:
         import capo_iot_events.types.dynamo_db_action
 
-        out["dynamo_db"] = capo_iot_events.types.dynamo_db_action.deserialize_json(
+        out["dynamo_db"] = capo_iot_events.types.dynamo_db_action._deserialize_json(
             data["dynamoDB"]
         )
     if data.get("dynamoDBv2") is not None:
         import capo_iot_events.types.dynamo_d_bv2_action
 
         out["dynamo_d_bv2"] = (
-            capo_iot_events.types.dynamo_d_bv2_action.deserialize_json(
+            capo_iot_events.types.dynamo_d_bv2_action._deserialize_json(
                 data["dynamoDBv2"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AlarmAction:
         import capo_iot_events.types.iot_site_wise_action
 
         out["iot_site_wise"] = (
-            capo_iot_events.types.iot_site_wise_action.deserialize_json(
+            capo_iot_events.types.iot_site_wise_action._deserialize_json(
                 data["iotSiteWise"]
             )
         )

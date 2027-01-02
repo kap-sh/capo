@@ -20,7 +20,7 @@ class MetadataFormSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataFormSummary:
+def _deserialize_json(data: dict) -> MetadataFormSummary:
     out: MetadataFormSummary = {}  # type: ignore[typeddict-item]
     if data.get("formName") is not None:
         out["form_name"] = data["formName"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> MetadataFormSummary:
     return out
 
 
-def redact_sensitive(value: MetadataFormSummary) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataFormSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "type_name" in value:
         out["type_name"] = "*** Sensitive Data Redacted ***"

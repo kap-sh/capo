@@ -17,13 +17,13 @@ class SqlRunConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlRunConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SqlRunConfiguration) -> dict:
     out: dict = {}
     out["InputId"] = value["input_id"]
     import capo_kinesis_analytics_v2.types.input_starting_position_configuration
 
     out["InputStartingPositionConfiguration"] = (
-        capo_kinesis_analytics_v2.types.input_starting_position_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.input_starting_position_configuration._serialize_aws_json_1_1(
             value["input_starting_position_configuration"]
         )
     )

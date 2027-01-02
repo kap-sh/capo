@@ -9,5 +9,5 @@ LinkDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LinkDirection:
+def _deserialize_json(data: str) -> LinkDirection:
     return cast(LinkDirection, data)

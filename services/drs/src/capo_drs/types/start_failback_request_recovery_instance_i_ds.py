@@ -11,5 +11,5 @@ StartFailbackRequestRecoveryInstanceIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFailbackRequestRecoveryInstanceIDs) -> list:
+def _serialize_json(value: StartFailbackRequestRecoveryInstanceIDs) -> list:
     return list(value)

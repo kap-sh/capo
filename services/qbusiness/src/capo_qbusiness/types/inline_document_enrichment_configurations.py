@@ -11,20 +11,20 @@ InlineDocumentEnrichmentConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineDocumentEnrichmentConfigurations) -> list:
+def _serialize_json(value: InlineDocumentEnrichmentConfigurations) -> list:
     import capo_qbusiness.types.inline_document_enrichment_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_qbusiness.types.inline_document_enrichment_configuration.serialize_json(
+            capo_qbusiness.types.inline_document_enrichment_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> InlineDocumentEnrichmentConfigurations:
+def _deserialize_json(data: list) -> InlineDocumentEnrichmentConfigurations:
     import capo_qbusiness.types.inline_document_enrichment_configuration
 
     out: InlineDocumentEnrichmentConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> InlineDocumentEnrichmentConfigurations:
         if item is None:
             continue
         out.append(
-            capo_qbusiness.types.inline_document_enrichment_configuration.deserialize_json(
+            capo_qbusiness.types.inline_document_enrichment_configuration._deserialize_json(
                 item
             )
         )

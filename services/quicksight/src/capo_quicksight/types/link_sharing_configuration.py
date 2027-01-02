@@ -16,26 +16,26 @@ class LinkSharingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkSharingConfiguration) -> dict:
+def _serialize_json(value: LinkSharingConfiguration) -> dict:
     out: dict = {}
     if "permissions" in value:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LinkSharingConfiguration:
+def _deserialize_json(data: dict) -> LinkSharingConfiguration:
     out: LinkSharingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:
         import capo_quicksight.types.resource_permission_list
 
         out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
+            capo_quicksight.types.resource_permission_list._deserialize_json(
                 data["Permissions"]
             )
         )

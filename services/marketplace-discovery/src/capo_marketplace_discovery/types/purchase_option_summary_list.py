@@ -11,7 +11,7 @@ PurchaseOptionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PurchaseOptionSummaryList:
+def _deserialize_json(data: list) -> PurchaseOptionSummaryList:
     import capo_marketplace_discovery.types.purchase_option_summary
 
     out: PurchaseOptionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PurchaseOptionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.purchase_option_summary.deserialize_json(
+            capo_marketplace_discovery.types.purchase_option_summary._deserialize_json(
                 item
             )
         )

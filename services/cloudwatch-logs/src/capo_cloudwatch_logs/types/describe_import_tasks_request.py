@@ -26,7 +26,7 @@ class DescribeImportTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImportTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImportTasksRequest) -> dict:
     out: dict = {}
     if "import_id" in value:
         out["importId"] = value["import_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribeImportTasksRequest) -> dict:
         import capo_cloudwatch_logs.types.import_status
 
         out["importStatus"] = (
-            capo_cloudwatch_logs.types.import_status.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_status._serialize_aws_json_1_1(
                 value["import_status"]
             )
         )

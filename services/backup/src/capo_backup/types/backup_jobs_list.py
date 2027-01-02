@@ -9,12 +9,12 @@ BackupJobsList: TypeAlias = list["capo_backup.types.backup_job.BackupJob"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BackupJobsList:
+def _deserialize_json(data: list) -> BackupJobsList:
     import capo_backup.types.backup_job
 
     out: BackupJobsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.backup_job.deserialize_json(item))
+        out.append(capo_backup.types.backup_job._deserialize_json(item))
     return out

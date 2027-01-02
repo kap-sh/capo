@@ -55,7 +55,7 @@ class UpdatePartnerAppRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePartnerAppRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePartnerAppRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: UpdatePartnerAppRequest) -> dict:
         import capo_sagemaker.types.partner_app_maintenance_config
 
         out["MaintenanceConfig"] = (
-            capo_sagemaker.types.partner_app_maintenance_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_maintenance_config._serialize_aws_json_1_1(
                 value["maintenance_config"]
             )
         )
@@ -73,21 +73,23 @@ def serialize_aws_json_1_1(value: UpdatePartnerAppRequest) -> dict:
         import capo_sagemaker.types.partner_app_config
 
         out["ApplicationConfig"] = (
-            capo_sagemaker.types.partner_app_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_config._serialize_aws_json_1_1(
                 value["application_config"]
             )
         )
     if "idc_config" in value:
         import capo_sagemaker.types.idc_config_input
 
-        out["IdcConfig"] = capo_sagemaker.types.idc_config_input.serialize_aws_json_1_1(
-            value["idc_config"]
+        out["IdcConfig"] = (
+            capo_sagemaker.types.idc_config_input._serialize_aws_json_1_1(
+                value["idc_config"]
+            )
         )
     if "auth_type" in value:
         import capo_sagemaker.types.partner_app_auth_type
 
         out["AuthType"] = (
-            capo_sagemaker.types.partner_app_auth_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_auth_type._serialize_aws_json_1_1(
                 value["auth_type"]
             )
         )
@@ -106,7 +108,7 @@ def serialize_aws_json_1_1(value: UpdatePartnerAppRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

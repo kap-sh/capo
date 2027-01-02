@@ -33,7 +33,7 @@ class CreateBillingViewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
     import capo_billing.types.billing_view_source_views_list
 
     out["sourceViews"] = (
-        capo_billing.types.billing_view_source_views_list.serialize_aws_json_1_0(
+        capo_billing.types.billing_view_source_views_list._serialize_aws_json_1_0(
             value["source_views"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
         import capo_billing.types.expression
 
         out["dataFilterExpression"] = (
-            capo_billing.types.expression.serialize_aws_json_1_0(
+            capo_billing.types.expression._serialize_aws_json_1_0(
                 value["data_filter_expression"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
         import capo_billing.types.resource_tag_list
 
         out["resourceTags"] = (
-            capo_billing.types.resource_tag_list.serialize_aws_json_1_0(
+            capo_billing.types.resource_tag_list._serialize_aws_json_1_0(
                 value["resource_tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBillingViewRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBillingViewRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

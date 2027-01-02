@@ -9,5 +9,5 @@ ItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ItemType:
+def _deserialize_json(data: str) -> ItemType:
     return cast(ItemType, data)

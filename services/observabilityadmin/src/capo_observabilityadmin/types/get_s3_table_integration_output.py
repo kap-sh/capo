@@ -30,7 +30,7 @@ class GetS3TableIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetS3TableIntegrationOutput:
+def _deserialize_json(data: dict) -> GetS3TableIntegrationOutput:
     out: GetS3TableIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -40,14 +40,14 @@ def deserialize_json(data: dict) -> GetS3TableIntegrationOutput:
         import capo_observabilityadmin.types.integration_status
 
         out["status"] = (
-            capo_observabilityadmin.types.integration_status.deserialize_json(
+            capo_observabilityadmin.types.integration_status._deserialize_json(
                 data["Status"]
             )
         )
     if data.get("Encryption") is not None:
         import capo_observabilityadmin.types.encryption
 
-        out["encryption"] = capo_observabilityadmin.types.encryption.deserialize_json(
+        out["encryption"] = capo_observabilityadmin.types.encryption._deserialize_json(
             data["Encryption"]
         )
     if data.get("DestinationTableBucketArn") is not None:

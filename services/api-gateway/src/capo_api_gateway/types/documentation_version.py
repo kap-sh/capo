@@ -19,14 +19,14 @@ class DocumentationVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentationVersion:
+def _deserialize_json(data: dict) -> DocumentationVersion:
     out: DocumentationVersion = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("description") is not None:

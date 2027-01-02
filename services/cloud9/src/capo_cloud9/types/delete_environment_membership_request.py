@@ -17,7 +17,7 @@ class DeleteEnvironmentMembershipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEnvironmentMembershipRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEnvironmentMembershipRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     out["userArn"] = value["user_arn"]

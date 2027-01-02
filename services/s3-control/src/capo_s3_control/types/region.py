@@ -19,14 +19,14 @@ class Region(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Region, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Region, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Bucket").text = str(value["bucket"])
     if "bucket_account_id" in value:
         SubElement(el, "BucketAccountId").text = str(value["bucket_account_id"])
 
 
-def deserialize_xml(el: Element) -> Region:
+def _deserialize_xml(el: Element) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:

@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchContinuousDeploymentPolicy":
-            raise capo_cloudfront.errors.no_such_continuous_deployment_policy.NoSuchContinuousDeploymentPolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_continuous_deployment_policy.NoSuchContinuousDeploymentPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     out: capo_cloudfront.types.get_continuous_deployment_policy_result.GetContinuousDeploymentPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["continuous_deployment_policy"] = (
-            capo_cloudfront.types.continuous_deployment_policy.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -79,7 +79,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_continuous_deployment_policy_result.GetContinuousDeploymentPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["continuous_deployment_policy"] = (
-            capo_cloudfront.types.continuous_deployment_policy.deserialize_xml(
+            capo_cloudfront.types.continuous_deployment_policy._deserialize_xml(
                 fromstring(payload)
             )
         )

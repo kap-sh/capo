@@ -11,7 +11,7 @@ class TemplateRevision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateRevision:
+def _deserialize_json(data: dict) -> TemplateRevision:
     out: TemplateRevision = {}  # type: ignore[typeddict-item]
     if data.get("MajorRevision") is not None:
         out["major_revision"] = data["MajorRevision"]

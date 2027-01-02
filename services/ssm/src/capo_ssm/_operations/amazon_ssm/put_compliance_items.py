@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ComplianceTypeCountLimitExceededException":
-            raise capo_ssm.errors.compliance_type_count_limit_exceeded_exception.ComplianceTypeCountLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.compliance_type_count_limit_exceeded_exception.ComplianceTypeCountLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidItemContentException":
-            raise capo_ssm.errors.invalid_item_content_exception.InvalidItemContentException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_item_content_exception.InvalidItemContentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceId":
-            raise capo_ssm.errors.invalid_resource_id.InvalidResourceId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_resource_id.InvalidResourceId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceType":
-            raise capo_ssm.errors.invalid_resource_type.InvalidResourceType.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_resource_type.InvalidResourceType._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ItemSizeLimitExceededException":
-            raise capo_ssm.errors.item_size_limit_exceeded_exception.ItemSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.item_size_limit_exceeded_exception.ItemSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TotalSizeLimitExceededException":
-            raise capo_ssm.errors.total_size_limit_exceeded_exception.TotalSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_ssm.errors.total_size_limit_exceeded_exception.TotalSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.PutComplianceItems"
     body: bytes | None = json.dumps(
-        capo_ssm.types.put_compliance_items_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.put_compliance_items_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -11,5 +11,5 @@ RecommendationComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationComplianceStatus:
+def _deserialize_json(data: str) -> RecommendationComplianceStatus:
     return cast(RecommendationComplianceStatus, data)

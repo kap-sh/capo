@@ -25,13 +25,13 @@ class BatchDeleteDatasetDataSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDatasetDataSegmentsRequest) -> dict:
+def _serialize_json(value: BatchDeleteDatasetDataSegmentsRequest) -> dict:
     out: dict = {}
     out["workspaceName"] = value["workspace_name"]
     import capo_iotsitewise.types.delete_data_segment_entries
 
     out["deleteDataSegmentEntries"] = (
-        capo_iotsitewise.types.delete_data_segment_entries.serialize_json(
+        capo_iotsitewise.types.delete_data_segment_entries._serialize_json(
             value["delete_data_segment_entries"]
         )
     )

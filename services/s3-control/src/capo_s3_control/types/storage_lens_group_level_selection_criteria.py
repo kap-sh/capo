@@ -23,32 +23,32 @@ class StorageLensGroupLevelSelectionCriteria(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensGroupLevelSelectionCriteria, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "include" in value:
         import capo_s3_control.types.storage_lens_group_level_include
 
-        capo_s3_control.types.storage_lens_group_level_include.serialize_xml(
+        capo_s3_control.types.storage_lens_group_level_include._serialize_xml(
             value["include"], el, "Include"
         )
     if "exclude" in value:
         import capo_s3_control.types.storage_lens_group_level_exclude
 
-        capo_s3_control.types.storage_lens_group_level_exclude.serialize_xml(
+        capo_s3_control.types.storage_lens_group_level_exclude._serialize_xml(
             value["exclude"], el, "Exclude"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensGroupLevelSelectionCriteria:
+def _deserialize_xml(el: Element) -> StorageLensGroupLevelSelectionCriteria:
     out: StorageLensGroupLevelSelectionCriteria = {}  # type: ignore[typeddict-item]
     child_include = el.find("Include")
     if child_include is not None:
         import capo_s3_control.types.storage_lens_group_level_include
 
         out["include"] = (
-            capo_s3_control.types.storage_lens_group_level_include.deserialize_xml(
+            capo_s3_control.types.storage_lens_group_level_include._deserialize_xml(
                 child_include
             )
         )
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> StorageLensGroupLevelSelectionCriteria:
         import capo_s3_control.types.storage_lens_group_level_exclude
 
         out["exclude"] = (
-            capo_s3_control.types.storage_lens_group_level_exclude.deserialize_xml(
+            capo_s3_control.types.storage_lens_group_level_exclude._deserialize_xml(
                 child_exclude
             )
         )

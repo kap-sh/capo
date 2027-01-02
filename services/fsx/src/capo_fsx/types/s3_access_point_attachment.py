@@ -45,13 +45,13 @@ class S3AccessPointAttachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
+def _deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
     out: S3AccessPointAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.s3_access_point_attachment_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.s3_access_point_attachment_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -59,14 +59,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
         import capo_fsx.types.lifecycle_transition_reason
 
         out["lifecycle_transition_reason"] = (
-            capo_fsx.types.lifecycle_transition_reason.deserialize_aws_json_1_1(
+            capo_fsx.types.lifecycle_transition_reason._deserialize_aws_json_1_1(
                 data["LifecycleTransitionReason"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("Name") is not None:
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
         import capo_fsx.types.s3_access_point_attachment_type
 
         out["type"] = (
-            capo_fsx.types.s3_access_point_attachment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
         import capo_fsx.types.s3_access_point_open_zfs_configuration
 
         out["open_zfs_configuration"] = (
-            capo_fsx.types.s3_access_point_open_zfs_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_open_zfs_configuration._deserialize_aws_json_1_1(
                 data["OpenZFSConfiguration"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
         import capo_fsx.types.s3_access_point_ontap_configuration
 
         out["ontap_configuration"] = (
-            capo_fsx.types.s3_access_point_ontap_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_ontap_configuration._deserialize_aws_json_1_1(
                 data["OntapConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointAttachment:
         import capo_fsx.types.s3_access_point
 
         out["s3_access_point"] = (
-            capo_fsx.types.s3_access_point.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point._deserialize_aws_json_1_1(
                 data["S3AccessPoint"]
             )
         )

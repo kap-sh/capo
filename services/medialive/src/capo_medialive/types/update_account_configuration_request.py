@@ -15,13 +15,13 @@ class UpdateAccountConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
     out: dict = {}
     if "account_configuration" in value:
         import capo_medialive.types.account_configuration
 
         out["accountConfiguration"] = (
-            capo_medialive.types.account_configuration.serialize_json(
+            capo_medialive.types.account_configuration._serialize_json(
                 value["account_configuration"]
             )
         )

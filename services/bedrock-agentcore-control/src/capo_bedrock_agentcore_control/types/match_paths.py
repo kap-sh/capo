@@ -14,25 +14,25 @@ class MatchPaths(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchPaths) -> dict:
+def _serialize_json(value: MatchPaths) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.match_path_patterns
 
     out["anyOf"] = (
-        capo_bedrock_agentcore_control.types.match_path_patterns.serialize_json(
+        capo_bedrock_agentcore_control.types.match_path_patterns._serialize_json(
             value["any_of"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MatchPaths:
+def _deserialize_json(data: dict) -> MatchPaths:
     out: MatchPaths = {}  # type: ignore[typeddict-item]
     if data.get("anyOf") is not None:
         import capo_bedrock_agentcore_control.types.match_path_patterns
 
         out["any_of"] = (
-            capo_bedrock_agentcore_control.types.match_path_patterns.deserialize_json(
+            capo_bedrock_agentcore_control.types.match_path_patterns._deserialize_json(
                 data["anyOf"]
             )
         )

@@ -11,7 +11,7 @@ SecurityProfilesSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityProfilesSearchSummaryList:
+def _deserialize_json(data: list) -> SecurityProfilesSearchSummaryList:
     import capo_connect.types.security_profile_search_summary
 
     out: SecurityProfilesSearchSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SecurityProfilesSearchSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.security_profile_search_summary.deserialize_json(item)
+            capo_connect.types.security_profile_search_summary._deserialize_json(item)
         )
     return out

@@ -19,13 +19,13 @@ class ListSubPackageGroupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubPackageGroupsResult:
+def _deserialize_json(data: dict) -> ListSubPackageGroupsResult:
     out: ListSubPackageGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroups") is not None:
         import capo_codeartifact.types.package_group_summary_list
 
         out["package_groups"] = (
-            capo_codeartifact.types.package_group_summary_list.deserialize_json(
+            capo_codeartifact.types.package_group_summary_list._deserialize_json(
                 data["packageGroups"]
             )
         )

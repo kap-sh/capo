@@ -8,6 +8,6 @@ class PutLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutLoggingOptionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> PutLoggingOptionsResponse:
     out: PutLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

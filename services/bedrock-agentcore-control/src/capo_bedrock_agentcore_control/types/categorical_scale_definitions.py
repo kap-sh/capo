@@ -11,20 +11,20 @@ CategoricalScaleDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoricalScaleDefinitions) -> list:
+def _serialize_json(value: CategoricalScaleDefinitions) -> list:
     import capo_bedrock_agentcore_control.types.categorical_scale_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.categorical_scale_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.categorical_scale_definition._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CategoricalScaleDefinitions:
+def _deserialize_json(data: list) -> CategoricalScaleDefinitions:
     import capo_bedrock_agentcore_control.types.categorical_scale_definition
 
     out: CategoricalScaleDefinitions = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> CategoricalScaleDefinitions:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.categorical_scale_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.categorical_scale_definition._deserialize_json(
                 item
             )
         )

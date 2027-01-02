@@ -17,14 +17,14 @@ class ChannelsDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelsDistribution) -> dict:
+def _serialize_json(value: ChannelsDistribution) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     out["Enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_json(data: dict) -> ChannelsDistribution:
+def _deserialize_json(data: dict) -> ChannelsDistribution:
     out: ChannelsDistribution = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

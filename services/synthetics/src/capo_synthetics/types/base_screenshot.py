@@ -19,21 +19,21 @@ class BaseScreenshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseScreenshot) -> dict:
+def _serialize_json(value: BaseScreenshot) -> dict:
     out: dict = {}
     out["ScreenshotName"] = value["screenshot_name"]
     if "ignore_coordinates" in value:
         import capo_synthetics.types.base_screenshot_ignore_coordinates
 
         out["IgnoreCoordinates"] = (
-            capo_synthetics.types.base_screenshot_ignore_coordinates.serialize_json(
+            capo_synthetics.types.base_screenshot_ignore_coordinates._serialize_json(
                 value["ignore_coordinates"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BaseScreenshot:
+def _deserialize_json(data: dict) -> BaseScreenshot:
     out: BaseScreenshot = {}  # type: ignore[typeddict-item]
     if data.get("ScreenshotName") is not None:
         out["screenshot_name"] = data["ScreenshotName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> BaseScreenshot:
         import capo_synthetics.types.base_screenshot_ignore_coordinates
 
         out["ignore_coordinates"] = (
-            capo_synthetics.types.base_screenshot_ignore_coordinates.deserialize_json(
+            capo_synthetics.types.base_screenshot_ignore_coordinates._deserialize_json(
                 data["IgnoreCoordinates"]
             )
         )

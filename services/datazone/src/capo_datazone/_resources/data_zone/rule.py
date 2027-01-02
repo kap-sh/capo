@@ -109,16 +109,16 @@ class Rule:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_input
 
-            return capo_datazone.types.create_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.create_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_rule_output.CreateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_output
 
-            return capo_datazone.types.create_rule_output.redact_sensitive(output)
+            return capo_datazone.types.create_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -188,9 +188,9 @@ class Rule:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_rule_output
 
-            return capo_datazone.types.get_rule_output.redact_sensitive(output)
+            return capo_datazone.types.get_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_rule_input.GetRuleInput = {
@@ -262,16 +262,16 @@ class Rule:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_input
 
-            return capo_datazone.types.update_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.update_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_rule_output.UpdateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_output
 
-            return capo_datazone.types.update_rule_output.redact_sensitive(output)
+            return capo_datazone.types.update_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -338,7 +338,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_datazone.types.delete_rule_input.DeleteRuleInput = {
@@ -416,9 +416,9 @@ class Rule:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_rules_output
 
-            return capo_datazone.types.list_rules_output.redact_sensitive(output)
+            return capo_datazone.types.list_rules_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRules", redact_output=_redact_output),
         )
@@ -514,16 +514,16 @@ class AsyncRule:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_input
 
-            return capo_datazone.types.create_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.create_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_rule_output.CreateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_rule_output
 
-            return capo_datazone.types.create_rule_output.redact_sensitive(output)
+            return capo_datazone.types.create_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -596,9 +596,9 @@ class AsyncRule:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_rule_output
 
-            return capo_datazone.types.get_rule_output.redact_sensitive(output)
+            return capo_datazone.types.get_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule", redact_output=_redact_output)
         )
         input_: capo_datazone.types.get_rule_input.GetRuleInput = {
@@ -671,16 +671,16 @@ class AsyncRule:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_input
 
-            return capo_datazone.types.update_rule_input.redact_sensitive(input_)
+            return capo_datazone.types.update_rule_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_rule_output.UpdateRuleOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_rule_output
 
-            return capo_datazone.types.update_rule_output.redact_sensitive(output)
+            return capo_datazone.types.update_rule_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRule", redact_input=_redact_input, redact_output=_redact_output
@@ -748,7 +748,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_datazone.types.delete_rule_input.DeleteRuleInput = {
@@ -829,9 +829,9 @@ class AsyncRule:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_rules_output
 
-            return capo_datazone.types.list_rules_output.redact_sensitive(output)
+            return capo_datazone.types.list_rules_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRules", redact_output=_redact_output),
         )

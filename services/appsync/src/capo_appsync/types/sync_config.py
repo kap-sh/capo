@@ -26,13 +26,13 @@ class SyncConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncConfig) -> dict:
+def _serialize_json(value: SyncConfig) -> dict:
     out: dict = {}
     if "conflict_handler" in value:
         import capo_appsync.types.conflict_handler_type
 
         out["conflictHandler"] = (
-            capo_appsync.types.conflict_handler_type.serialize_json(
+            capo_appsync.types.conflict_handler_type._serialize_json(
                 value["conflict_handler"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: SyncConfig) -> dict:
         import capo_appsync.types.conflict_detection_type
 
         out["conflictDetection"] = (
-            capo_appsync.types.conflict_detection_type.serialize_json(
+            capo_appsync.types.conflict_detection_type._serialize_json(
                 value["conflict_detection"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: SyncConfig) -> dict:
         import capo_appsync.types.lambda_conflict_handler_config
 
         out["lambdaConflictHandlerConfig"] = (
-            capo_appsync.types.lambda_conflict_handler_config.serialize_json(
+            capo_appsync.types.lambda_conflict_handler_config._serialize_json(
                 value["lambda_conflict_handler_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SyncConfig:
+def _deserialize_json(data: dict) -> SyncConfig:
     out: SyncConfig = {}  # type: ignore[typeddict-item]
     if data.get("conflictHandler") is not None:
         import capo_appsync.types.conflict_handler_type
 
         out["conflict_handler"] = (
-            capo_appsync.types.conflict_handler_type.deserialize_json(
+            capo_appsync.types.conflict_handler_type._deserialize_json(
                 data["conflictHandler"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SyncConfig:
         import capo_appsync.types.conflict_detection_type
 
         out["conflict_detection"] = (
-            capo_appsync.types.conflict_detection_type.deserialize_json(
+            capo_appsync.types.conflict_detection_type._deserialize_json(
                 data["conflictDetection"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> SyncConfig:
         import capo_appsync.types.lambda_conflict_handler_config
 
         out["lambda_conflict_handler_config"] = (
-            capo_appsync.types.lambda_conflict_handler_config.deserialize_json(
+            capo_appsync.types.lambda_conflict_handler_config._deserialize_json(
                 data["lambdaConflictHandlerConfig"]
             )
         )

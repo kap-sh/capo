@@ -15,9 +15,9 @@ __AdTriggersElement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __AdTriggersElement) -> str:
+def _serialize_json(value: __AdTriggersElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> __AdTriggersElement:
+def _deserialize_json(data: str) -> __AdTriggersElement:
     return cast(__AdTriggersElement, data)

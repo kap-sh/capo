@@ -14,7 +14,7 @@ class PutManagedRuleSetVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutManagedRuleSetVersionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutManagedRuleSetVersionsResponse:
     out: PutManagedRuleSetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextLockToken") is not None:
         out["next_lock_token"] = data["NextLockToken"]

@@ -19,7 +19,7 @@ class UpdateDataAutomationLibraryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataAutomationLibraryResponse:
+def _deserialize_json(data: dict) -> UpdateDataAutomationLibraryResponse:
     out: UpdateDataAutomationLibraryResponse = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:
         out["library_arn"] = data["libraryArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> UpdateDataAutomationLibraryResponse:
         import capo_bedrock_data_automation.types.data_automation_library_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_library_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_status._deserialize_json(
                 data["status"]
             )
         )

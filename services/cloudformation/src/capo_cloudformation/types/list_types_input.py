@@ -36,38 +36,38 @@ class ListTypesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListTypesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "visibility" in value:
         import capo_cloudformation.types.visibility
 
-        capo_cloudformation.types.visibility.serialize_query(
+        capo_cloudformation.types.visibility._serialize_query(
             value["visibility"], pairs, f"{key_prefix}Visibility"
         )
     if "provisioning_type" in value:
         import capo_cloudformation.types.provisioning_type
 
-        capo_cloudformation.types.provisioning_type.serialize_query(
+        capo_cloudformation.types.provisioning_type._serialize_query(
             value["provisioning_type"], pairs, f"{key_prefix}ProvisioningType"
         )
     if "deprecated_status" in value:
         import capo_cloudformation.types.deprecated_status
 
-        capo_cloudformation.types.deprecated_status.serialize_query(
+        capo_cloudformation.types.deprecated_status._serialize_query(
             value["deprecated_status"], pairs, f"{key_prefix}DeprecatedStatus"
         )
     if "type" in value:
         import capo_cloudformation.types.registry_type
 
-        capo_cloudformation.types.registry_type.serialize_query(
+        capo_cloudformation.types.registry_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "filters" in value:
         import capo_cloudformation.types.type_filters
 
-        capo_cloudformation.types.type_filters.serialize_query(
+        capo_cloudformation.types.type_filters._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "max_results" in value:

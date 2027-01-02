@@ -16,39 +16,39 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Environment) -> dict:
+def _serialize_aws_json_1_0(value: Environment) -> dict:
     out: dict = {}
     if "variables" in value:
         import capo_mwaa_serverless.types.environment_variables_map
 
         out["Variables"] = (
-            capo_mwaa_serverless.types.environment_variables_map.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.environment_variables_map._serialize_aws_json_1_0(
                 value["variables"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Environment:
+def _deserialize_aws_json_1_0(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("Variables") is not None:
         import capo_mwaa_serverless.types.environment_variables_map
 
         out["variables"] = (
-            capo_mwaa_serverless.types.environment_variables_map.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.environment_variables_map._deserialize_aws_json_1_0(
                 data["Variables"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Environment) -> dict[str, Any]:
+def _redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variables" in value:
         import capo_mwaa_serverless.types.environment_variables_map
 
         out["variables"] = (
-            capo_mwaa_serverless.types.environment_variables_map.redact_sensitive(
+            capo_mwaa_serverless.types.environment_variables_map._redact_sensitive(
                 value["variables"]
             )
         )

@@ -35,7 +35,7 @@ class TemplateVariableMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TemplateVariableMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> TemplateVariableMetadata:
     out: TemplateVariableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

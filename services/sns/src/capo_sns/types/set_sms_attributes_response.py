@@ -10,6 +10,6 @@ class SetSMSAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetSMSAttributesResponse:
+def _deserialize_query(el: Element) -> SetSMSAttributesResponse:
     out: SetSMSAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

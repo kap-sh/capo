@@ -10,6 +10,6 @@ class DeleteReceiptRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteReceiptRuleSetResponse:
+def _deserialize_query(el: Element) -> DeleteReceiptRuleSetResponse:
     out: DeleteReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     return out

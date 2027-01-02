@@ -57,7 +57,7 @@ class SseConnectTransitGatewayAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectTransitGatewayAttachment:
+def _deserialize_json(data: dict) -> SseConnectTransitGatewayAttachment:
     out: SseConnectTransitGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectTransitGatewayAttachmentId") is not None:
         out["sse_connect_transit_gateway_attachment_id"] = data[
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> SseConnectTransitGatewayAttachment:
         import capo_networkmanager.types.sse_connect_transit_gateway_attachment_state
 
         out["state"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state.deserialize_json(
+            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state._deserialize_json(
                 data["State"]
             )
         )
@@ -87,24 +87,24 @@ def deserialize_json(data: dict) -> SseConnectTransitGatewayAttachment:
         import capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason
 
         out["state_reason"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason.deserialize_json(
+            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason._deserialize_json(
                 data["StateReason"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["updated_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["updated_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

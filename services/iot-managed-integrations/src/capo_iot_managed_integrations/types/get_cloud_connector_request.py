@@ -16,6 +16,6 @@ class GetCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCloudConnectorRequest) -> dict:
+def _serialize_json(value: GetCloudConnectorRequest) -> dict:
     out: dict = {}
     return out

@@ -9,21 +9,21 @@ AcceleratorNameSet: TypeAlias = list["capo_ecs.types.accelerator_name.Accelerato
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorNameSet) -> list:
+def _serialize_aws_json_1_1(value: AcceleratorNameSet) -> list:
     import capo_ecs.types.accelerator_name
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.accelerator_name.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.accelerator_name._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AcceleratorNameSet:
+def _deserialize_aws_json_1_1(data: list) -> AcceleratorNameSet:
     import capo_ecs.types.accelerator_name
 
     out: AcceleratorNameSet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.accelerator_name.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.accelerator_name._deserialize_aws_json_1_1(item))
     return out

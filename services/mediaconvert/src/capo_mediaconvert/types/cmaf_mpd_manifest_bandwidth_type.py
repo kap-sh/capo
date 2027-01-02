@@ -10,9 +10,9 @@ CmafMpdManifestBandwidthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafMpdManifestBandwidthType) -> str:
+def _serialize_json(value: CmafMpdManifestBandwidthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafMpdManifestBandwidthType:
+def _deserialize_json(data: str) -> CmafMpdManifestBandwidthType:
     return cast(CmafMpdManifestBandwidthType, data)

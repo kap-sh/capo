@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_target_domains_output.ListTargetDomainsOutput:
     out: capo_securityagent.types.list_target_domains_output.ListTargetDomainsOutput = (
-        capo_securityagent.types.list_target_domains_output.deserialize_json(
+        capo_securityagent.types.list_target_domains_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_target_domains_output.ListTargetDomainsOutput:
     out: capo_securityagent.types.list_target_domains_output.ListTargetDomainsOutput = (
-        capo_securityagent.types.list_target_domains_output.deserialize_json(
+        capo_securityagent.types.list_target_domains_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -95,7 +95,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_securityagent.types.list_target_domains_input.serialize_json(input_),
+        capo_securityagent.types.list_target_domains_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

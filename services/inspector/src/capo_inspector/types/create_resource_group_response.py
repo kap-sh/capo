@@ -14,7 +14,7 @@ class CreateResourceGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateResourceGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateResourceGroupResponse:
     out: CreateResourceGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceGroupArn") is not None:
         out["resource_group_arn"] = data["resourceGroupArn"]

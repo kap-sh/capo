@@ -21,7 +21,7 @@ class ExportJobResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportJobResource:
+def _deserialize_json(data: dict) -> ExportJobResource:
     out: ExportJobResource = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

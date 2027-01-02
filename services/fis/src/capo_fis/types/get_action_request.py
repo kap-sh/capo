@@ -14,6 +14,6 @@ class GetActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetActionRequest) -> dict:
+def _serialize_json(value: GetActionRequest) -> dict:
     out: dict = {}
     return out

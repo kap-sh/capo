@@ -13,23 +13,25 @@ InstanceConnectEndpointSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceConnectEndpointSet:
+def _deserialize_ec2_query(el: Element) -> InstanceConnectEndpointSet:
     import capo_ec2.types.ec2_instance_connect_endpoint
 
     out: InstanceConnectEndpointSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ec2_instance_connect_endpoint.deserialize_ec2_query(child)
+            capo_ec2.types.ec2_instance_connect_endpoint._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceConnectEndpointSet:
+def _deserialize_ec2_query_flat(
+    parent: Element, tag: str
+) -> InstanceConnectEndpointSet:
     import capo_ec2.types.ec2_instance_connect_endpoint
 
     out: InstanceConnectEndpointSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ec2_instance_connect_endpoint.deserialize_ec2_query(child)
+            capo_ec2.types.ec2_instance_connect_endpoint._deserialize_ec2_query(child)
         )
     return out

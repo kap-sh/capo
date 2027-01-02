@@ -38,7 +38,7 @@ class AnycastIpList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnycastIpList:
+def _deserialize_xml(el: Element) -> AnycastIpList:
     out: AnycastIpList = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -64,21 +64,21 @@ def deserialize_xml(el: Element) -> AnycastIpList:
     if child_ip_address_type is not None:
         import capo_cloudfront.types.ip_address_type
 
-        out["ip_address_type"] = capo_cloudfront.types.ip_address_type.deserialize_xml(
+        out["ip_address_type"] = capo_cloudfront.types.ip_address_type._deserialize_xml(
             child_ip_address_type
         )
     child_ipam_config = el.find("IpamConfig")
     if child_ipam_config is not None:
         import capo_cloudfront.types.ipam_config
 
-        out["ipam_config"] = capo_cloudfront.types.ipam_config.deserialize_xml(
+        out["ipam_config"] = capo_cloudfront.types.ipam_config._deserialize_xml(
             child_ipam_config
         )
     child_anycast_ips = el.find("AnycastIps")
     if child_anycast_ips is not None:
         import capo_cloudfront.types.anycast_ips
 
-        out["anycast_ips"] = capo_cloudfront.types.anycast_ips.deserialize_xml(
+        out["anycast_ips"] = capo_cloudfront.types.anycast_ips._deserialize_xml(
             child_anycast_ips
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_xml(el: Element) -> AnycastIpList:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:

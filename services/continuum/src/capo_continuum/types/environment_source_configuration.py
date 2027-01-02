@@ -21,32 +21,32 @@ class EnvironmentSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSourceConfiguration) -> dict:
+def _serialize_json(value: EnvironmentSourceConfiguration) -> dict:
     out: dict = {}
     if "s3_sources" in value:
         import capo_continuum.types.environment_s3_sources
 
-        out["s3Sources"] = capo_continuum.types.environment_s3_sources.serialize_json(
+        out["s3Sources"] = capo_continuum.types.environment_s3_sources._serialize_json(
             value["s3_sources"]
         )
     if "repository_sources" in value:
         import capo_continuum.types.environment_repository_sources
 
         out["repositorySources"] = (
-            capo_continuum.types.environment_repository_sources.serialize_json(
+            capo_continuum.types.environment_repository_sources._serialize_json(
                 value["repository_sources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentSourceConfiguration:
+def _deserialize_json(data: dict) -> EnvironmentSourceConfiguration:
     out: EnvironmentSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Sources") is not None:
         import capo_continuum.types.environment_s3_sources
 
         out["s3_sources"] = (
-            capo_continuum.types.environment_s3_sources.deserialize_json(
+            capo_continuum.types.environment_s3_sources._deserialize_json(
                 data["s3Sources"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> EnvironmentSourceConfiguration:
         import capo_continuum.types.environment_repository_sources
 
         out["repository_sources"] = (
-            capo_continuum.types.environment_repository_sources.deserialize_json(
+            capo_continuum.types.environment_repository_sources._deserialize_json(
                 data["repositorySources"]
             )
         )

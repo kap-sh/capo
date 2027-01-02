@@ -14,7 +14,7 @@ class ExecuteSamplingOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteSamplingOperationOutput:
+def _deserialize_json(data: dict) -> ExecuteSamplingOperationOutput:
     out: ExecuteSamplingOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationId") is not None:
         out["operation_id"] = data["operationId"]

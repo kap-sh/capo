@@ -28,7 +28,7 @@ class StartNetworkMigrationMappingUpdateSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationMappingUpdateSegment) -> dict:
+def _serialize_json(value: StartNetworkMigrationMappingUpdateSegment) -> dict:
     out: dict = {}
     if "segment_id" in value:
         out["segmentID"] = value["segment_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateSegment) -> dict:
     if "operation" in value:
         import capo_mgn.types.segment_operation
 
-        out["operation"] = capo_mgn.types.segment_operation.serialize_json(
+        out["operation"] = capo_mgn.types.segment_operation._serialize_json(
             value["operation"]
         )
     if "target_account" in value:
@@ -45,20 +45,20 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateSegment) -> dict:
     if "scope_tags" in value:
         import capo_mgn.types.scope_tags_map
 
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
+        out["scopeTags"] = capo_mgn.types.scope_tags_map._serialize_json(
             value["scope_tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartNetworkMigrationMappingUpdateSegment,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation" in value:
         import capo_mgn.types.segment_operation
 
-        out["operation"] = capo_mgn.types.segment_operation.redact_sensitive(
+        out["operation"] = capo_mgn.types.segment_operation._redact_sensitive(
             value["operation"]
         )
     if "scope_tags" in value:

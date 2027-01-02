@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_apiportal.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_apiportal.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_apiportal.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_apiportal.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_apiportal.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_apiportal.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse:
     out: capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse = (
-        capo_apiportal.types.list_managed_apis_response.deserialize_json(
+        capo_apiportal.types.list_managed_apis_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse:
     out: capo_apiportal.types.list_managed_apis_response.ListManagedApisResponse = (
-        capo_apiportal.types.list_managed_apis_response.deserialize_json(
+        capo_apiportal.types.list_managed_apis_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

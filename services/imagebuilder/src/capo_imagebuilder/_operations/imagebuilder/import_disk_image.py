@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_imagebuilder.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_imagebuilder.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_imagebuilder.errors.client_exception.ClientException.from_json(
+            raise capo_imagebuilder.errors.client_exception.ClientException._from_json(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_imagebuilder.errors.service_exception.ServiceException.from_json(
+            raise capo_imagebuilder.errors.service_exception.ServiceException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_imagebuilder.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_imagebuilder.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_imagebuilder.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_imagebuilder.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.import_disk_image_response.ImportDiskImageResponse:
     out: capo_imagebuilder.types.import_disk_image_response.ImportDiskImageResponse = (
-        capo_imagebuilder.types.import_disk_image_response.deserialize_json(
+        capo_imagebuilder.types.import_disk_image_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_imagebuilder.types.import_disk_image_response.ImportDiskImageResponse:
     out: capo_imagebuilder.types.import_disk_image_response.ImportDiskImageResponse = (
-        capo_imagebuilder.types.import_disk_image_response.deserialize_json(
+        capo_imagebuilder.types.import_disk_image_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -126,7 +126,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_imagebuilder.types.import_disk_image_request.serialize_json(input_),
+        capo_imagebuilder.types.import_disk_image_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

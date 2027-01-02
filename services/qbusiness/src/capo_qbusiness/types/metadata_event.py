@@ -30,7 +30,7 @@ class MetadataEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataEvent:
+def _deserialize_json(data: dict) -> MetadataEvent:
     out: MetadataEvent = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MetadataEvent:
         import capo_qbusiness.types.source_attributions
 
         out["source_attributions"] = (
-            capo_qbusiness.types.source_attributions.deserialize_json(
+            capo_qbusiness.types.source_attributions._deserialize_json(
                 data["sourceAttributions"]
             )
         )
@@ -51,10 +51,10 @@ def deserialize_json(data: dict) -> MetadataEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> MetadataEvent:
+def _deserialize_event_json(message: Message) -> MetadataEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: MetadataEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -44,7 +44,7 @@ class AwsLambdaFunctionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
     out: AwsLambdaFunctionDetails = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]
@@ -69,13 +69,13 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
     if data.get("layers") is not None:
         import capo_inspector2.types.layer_list
 
-        out["layers"] = capo_inspector2.types.layer_list.deserialize_json(
+        out["layers"] = capo_inspector2.types.layer_list._deserialize_json(
             data["layers"]
         )
     if data.get("vpcConfig") is not None:
         import capo_inspector2.types.lambda_vpc_config
 
-        out["vpc_config"] = capo_inspector2.types.lambda_vpc_config.deserialize_json(
+        out["vpc_config"] = capo_inspector2.types.lambda_vpc_config._deserialize_json(
             data["vpcConfig"]
         )
     if data.get("packageType") is not None:
@@ -83,14 +83,16 @@ def deserialize_json(data: dict) -> AwsLambdaFunctionDetails:
     if data.get("architectures") is not None:
         import capo_inspector2.types.architecture_list
 
-        out["architectures"] = capo_inspector2.types.architecture_list.deserialize_json(
-            data["architectures"]
+        out["architectures"] = (
+            capo_inspector2.types.architecture_list._deserialize_json(
+                data["architectures"]
+            )
         )
     if data.get("lastModifiedAt") is not None:
         import capo_inspector2.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedAt"]
             )
         )

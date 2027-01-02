@@ -29,12 +29,12 @@ class UpdateSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSessionRequest) -> dict:
+def _serialize_json(value: UpdateSessionRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.session_lifecycle_target_status
 
     out["targetLifecycleStatus"] = (
-        capo_deadline.types.session_lifecycle_target_status.serialize_json(
+        capo_deadline.types.session_lifecycle_target_status._serialize_json(
             value["target_lifecycle_status"]
         )
     )

@@ -18,14 +18,14 @@ class MultiRegionAccessPointsAsyncResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultiRegionAccessPointsAsyncResponse:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointsAsyncResponse:
     out: MultiRegionAccessPointsAsyncResponse = {}  # type: ignore[typeddict-item]
     child_regions = el.find("Regions")
     if child_regions is not None:
         import capo_s3_control.types.multi_region_access_point_regional_response_list
 
         out["regions"] = (
-            capo_s3_control.types.multi_region_access_point_regional_response_list.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_regional_response_list._deserialize_xml(
                 child_regions
             )
         )

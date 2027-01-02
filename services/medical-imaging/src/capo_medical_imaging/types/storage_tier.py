@@ -10,5 +10,5 @@ StorageTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StorageTier:
+def _deserialize_json(data: str) -> StorageTier:
     return cast(StorageTier, data)

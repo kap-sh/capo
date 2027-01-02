@@ -26,7 +26,7 @@ class DownlinkQueueMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DownlinkQueueMessage:
+def _deserialize_json(data: dict) -> DownlinkQueueMessage:
     out: DownlinkQueueMessage = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> DownlinkQueueMessage:
         import capo_iot_wireless.types.lo_ra_wan_send_data_to_device
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_send_data_to_device.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_send_data_to_device._deserialize_json(
                 data["LoRaWAN"]
             )
         )

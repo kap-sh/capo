@@ -9,9 +9,9 @@ PlaceCategoryList: TypeAlias = list["capo_location.types.place_category.PlaceCat
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlaceCategoryList:
+def _deserialize_json(data: list) -> PlaceCategoryList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: PlaceCategoryList) -> list[Any]:
+def _redact_sensitive(value: PlaceCategoryList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

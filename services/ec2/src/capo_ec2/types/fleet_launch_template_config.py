@@ -23,14 +23,14 @@ class FleetLaunchTemplateConfig(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateConfig:
+def _deserialize_ec2_query(el: Element) -> FleetLaunchTemplateConfig:
     out: FleetLaunchTemplateConfig = {}  # type: ignore[typeddict-item]
     child_launch_template_specification = el.find("launchTemplateSpecification")
     if child_launch_template_specification is not None:
         import capo_ec2.types.fleet_launch_template_specification
 
         out["launch_template_specification"] = (
-            capo_ec2.types.fleet_launch_template_specification.deserialize_ec2_query(
+            capo_ec2.types.fleet_launch_template_specification._deserialize_ec2_query(
                 child_launch_template_specification
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateConfig:
         import capo_ec2.types.fleet_launch_template_overrides_list
 
         out["overrides"] = (
-            capo_ec2.types.fleet_launch_template_overrides_list.deserialize_ec2_query(
+            capo_ec2.types.fleet_launch_template_overrides_list._deserialize_ec2_query(
                 child_overrides
             )
         )

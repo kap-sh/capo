@@ -11,5 +11,5 @@ HighlightList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HighlightList:
+def _deserialize_json(data: list) -> HighlightList:
     return [item for item in data if item is not None]

@@ -101,13 +101,13 @@ class GitHubConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
     out: dict = {}
     if "saa_s_configuration" in value:
         import capo_kendra.types.saa_s_configuration
 
         out["SaaSConfiguration"] = (
-            capo_kendra.types.saa_s_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.saa_s_configuration._serialize_aws_json_1_1(
                 value["saa_s_configuration"]
             )
         )
@@ -115,21 +115,21 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.on_premise_configuration
 
         out["OnPremiseConfiguration"] = (
-            capo_kendra.types.on_premise_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.on_premise_configuration._serialize_aws_json_1_1(
                 value["on_premise_configuration"]
             )
         )
     if "type" in value:
         import capo_kendra.types.type
 
-        out["Type"] = capo_kendra.types.type.serialize_aws_json_1_1(value["type"])
+        out["Type"] = capo_kendra.types.type._serialize_aws_json_1_1(value["type"])
     out["SecretArn"] = value["secret_arn"]
     out["UseChangeLog"] = value.get("use_change_log", False)
     if "git_hub_document_crawl_properties" in value:
         import capo_kendra.types.git_hub_document_crawl_properties
 
         out["GitHubDocumentCrawlProperties"] = (
-            capo_kendra.types.git_hub_document_crawl_properties.serialize_aws_json_1_1(
+            capo_kendra.types.git_hub_document_crawl_properties._serialize_aws_json_1_1(
                 value["git_hub_document_crawl_properties"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.repository_names
 
         out["RepositoryFilter"] = (
-            capo_kendra.types.repository_names.serialize_aws_json_1_1(
+            capo_kendra.types.repository_names._serialize_aws_json_1_1(
                 value["repository_filter"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["InclusionFolderNamePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["inclusion_folder_name_patterns"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["InclusionFileTypePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["inclusion_file_type_patterns"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["InclusionFileNamePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["inclusion_file_name_patterns"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["ExclusionFolderNamePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["exclusion_folder_name_patterns"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["ExclusionFileTypePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["exclusion_file_type_patterns"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.string_list
 
         out["ExclusionFileNamePatterns"] = (
-            capo_kendra.types.string_list.serialize_aws_json_1_1(
+            capo_kendra.types.string_list._serialize_aws_json_1_1(
                 value["exclusion_file_name_patterns"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubRepositoryConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_repository_configuration_field_mappings"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubCommitConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_commit_configuration_field_mappings"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubIssueDocumentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_issue_document_configuration_field_mappings"]
             )
         )
@@ -225,7 +225,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubIssueCommentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_issue_comment_configuration_field_mappings"]
             )
         )
@@ -233,7 +233,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubIssueAttachmentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_issue_attachment_configuration_field_mappings"]
             )
         )
@@ -241,7 +241,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubPullRequestCommentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_pull_request_comment_configuration_field_mappings"]
             )
         )
@@ -249,7 +249,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubPullRequestDocumentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["git_hub_pull_request_document_configuration_field_mappings"]
             )
         )
@@ -257,7 +257,7 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["GitHubPullRequestDocumentAttachmentConfigurationFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value[
                     "git_hub_pull_request_document_attachment_configuration_field_mappings"
                 ]
@@ -266,13 +266,13 @@ def serialize_aws_json_1_1(value: GitHubConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
     out: GitHubConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SaaSConfiguration") is not None:
         import capo_kendra.types.saa_s_configuration
 
         out["saa_s_configuration"] = (
-            capo_kendra.types.saa_s_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.saa_s_configuration._deserialize_aws_json_1_1(
                 data["SaaSConfiguration"]
             )
         )
@@ -280,14 +280,14 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.on_premise_configuration
 
         out["on_premise_configuration"] = (
-            capo_kendra.types.on_premise_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.on_premise_configuration._deserialize_aws_json_1_1(
                 data["OnPremiseConfiguration"]
             )
         )
     if data.get("Type") is not None:
         import capo_kendra.types.type
 
-        out["type"] = capo_kendra.types.type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_kendra.types.type._deserialize_aws_json_1_1(data["Type"])
     if data.get("SecretArn") is not None:
         out["secret_arn"] = data["SecretArn"]
     else:
@@ -300,7 +300,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.git_hub_document_crawl_properties
 
         out["git_hub_document_crawl_properties"] = (
-            capo_kendra.types.git_hub_document_crawl_properties.deserialize_aws_json_1_1(
+            capo_kendra.types.git_hub_document_crawl_properties._deserialize_aws_json_1_1(
                 data["GitHubDocumentCrawlProperties"]
             )
         )
@@ -308,7 +308,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.repository_names
 
         out["repository_filter"] = (
-            capo_kendra.types.repository_names.deserialize_aws_json_1_1(
+            capo_kendra.types.repository_names._deserialize_aws_json_1_1(
                 data["RepositoryFilter"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["inclusion_folder_name_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["InclusionFolderNamePatterns"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["inclusion_file_type_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["InclusionFileTypePatterns"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["inclusion_file_name_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["InclusionFileNamePatterns"]
             )
         )
@@ -340,7 +340,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["exclusion_folder_name_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["ExclusionFolderNamePatterns"]
             )
         )
@@ -348,7 +348,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["exclusion_file_type_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["ExclusionFileTypePatterns"]
             )
         )
@@ -356,7 +356,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.string_list
 
         out["exclusion_file_name_patterns"] = (
-            capo_kendra.types.string_list.deserialize_aws_json_1_1(
+            capo_kendra.types.string_list._deserialize_aws_json_1_1(
                 data["ExclusionFileNamePatterns"]
             )
         )
@@ -364,7 +364,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
@@ -372,7 +372,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_repository_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubRepositoryConfigurationFieldMappings"]
             )
         )
@@ -380,7 +380,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_commit_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubCommitConfigurationFieldMappings"]
             )
         )
@@ -388,7 +388,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_issue_document_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubIssueDocumentConfigurationFieldMappings"]
             )
         )
@@ -396,7 +396,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_issue_comment_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubIssueCommentConfigurationFieldMappings"]
             )
         )
@@ -404,7 +404,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_issue_attachment_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubIssueAttachmentConfigurationFieldMappings"]
             )
         )
@@ -412,7 +412,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_pull_request_comment_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubPullRequestCommentConfigurationFieldMappings"]
             )
         )
@@ -420,7 +420,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_pull_request_document_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubPullRequestDocumentConfigurationFieldMappings"]
             )
         )
@@ -431,7 +431,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitHubConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["git_hub_pull_request_document_attachment_configuration_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["GitHubPullRequestDocumentAttachmentConfigurationFieldMappings"]
             )
         )

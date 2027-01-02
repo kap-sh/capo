@@ -9,5 +9,5 @@ PolicyValidationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyValidationMode) -> str:
+def _serialize_json(value: PolicyValidationMode) -> str:
     return value

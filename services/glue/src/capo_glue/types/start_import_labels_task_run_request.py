@@ -20,7 +20,7 @@ class StartImportLabelsTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartImportLabelsTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartImportLabelsTaskRunRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     out["InputS3Path"] = value["input_s3_path"]

@@ -21,7 +21,7 @@ class DescribeMountTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMountTargetsResponse:
+def _deserialize_json(data: dict) -> DescribeMountTargetsResponse:
     out: DescribeMountTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DescribeMountTargetsResponse:
         import capo_efs.types.mount_target_descriptions
 
         out["mount_targets"] = (
-            capo_efs.types.mount_target_descriptions.deserialize_json(
+            capo_efs.types.mount_target_descriptions._deserialize_json(
                 data["MountTargets"]
             )
         )

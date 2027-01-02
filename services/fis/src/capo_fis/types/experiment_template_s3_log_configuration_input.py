@@ -17,7 +17,7 @@ class ExperimentTemplateS3LogConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateS3LogConfigurationInput) -> dict:
+def _serialize_json(value: ExperimentTemplateS3LogConfigurationInput) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "prefix" in value:

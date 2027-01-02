@@ -11,18 +11,20 @@ SnapmirrorPolicyRetentionRules: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorPolicyRetentionRules) -> list:
+def _serialize_aws_json_1_1(value: SnapmirrorPolicyRetentionRules) -> list:
     import capo_fsx.types.snapmirror_policy_retention_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.snapmirror_policy_retention_rule.serialize_aws_json_1_1(item)
+            capo_fsx.types.snapmirror_policy_retention_rule._serialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SnapmirrorPolicyRetentionRules:
+def _deserialize_aws_json_1_1(data: list) -> SnapmirrorPolicyRetentionRules:
     import capo_fsx.types.snapmirror_policy_retention_rule
 
     out: SnapmirrorPolicyRetentionRules = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SnapmirrorPolicyRetentionRules:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.snapmirror_policy_retention_rule.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy_retention_rule._deserialize_aws_json_1_1(
                 item
             )
         )

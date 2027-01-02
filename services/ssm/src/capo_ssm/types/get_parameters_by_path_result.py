@@ -17,12 +17,12 @@ class GetParametersByPathResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetParametersByPathResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetParametersByPathResult:
     out: GetParametersByPathResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameter_list
 
-        out["parameters"] = capo_ssm.types.parameter_list.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameter_list._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetParametersByPathResult:
     return out
 
 
-def redact_sensitive(value: GetParametersByPathResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetParametersByPathResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_ssm.types.parameter_list
 
-        out["parameters"] = capo_ssm.types.parameter_list.redact_sensitive(
+        out["parameters"] = capo_ssm.types.parameter_list._redact_sensitive(
             value["parameters"]
         )
     return out

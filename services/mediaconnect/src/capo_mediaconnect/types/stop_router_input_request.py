@@ -14,6 +14,6 @@ class StopRouterInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopRouterInputRequest) -> dict:
+def _serialize_json(value: StopRouterInputRequest) -> dict:
     out: dict = {}
     return out

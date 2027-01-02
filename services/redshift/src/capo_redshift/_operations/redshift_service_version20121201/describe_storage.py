@@ -39,7 +39,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeStorageResult")
     out: capo_redshift.types.customer_storage_message.CustomerStorageMessage = (
-        capo_redshift.types.customer_storage_message.deserialize_query(
+        capo_redshift.types.customer_storage_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeStorageResult")
     out: capo_redshift.types.customer_storage_message.CustomerStorageMessage = (
-        capo_redshift.types.customer_storage_message.deserialize_query(
+        capo_redshift.types.customer_storage_message._deserialize_query(
             result if result is not None else root
         )
     )

@@ -29,7 +29,7 @@ class DomainNameConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainNameConfig:
+def _deserialize_json(data: dict) -> DomainNameConfig:
     out: DomainNameConfig = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DomainNameConfig:
     if data.get("tags") is not None:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appsync.types.tag_map._deserialize_json(data["tags"])
     if data.get("domainNameArn") is not None:
         out["domain_name_arn"] = data["domainNameArn"]
     return out

@@ -36,7 +36,7 @@ class LeaderboardCustomerModelConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardCustomerModelConfig) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardCustomerModelConfig) -> dict:
     out: dict = {}
     if "model_ref" in value:
         out["ModelRef"] = value["model_ref"]
@@ -50,14 +50,14 @@ def serialize_aws_json_1_1(value: LeaderboardCustomerModelConfig) -> dict:
         import capo_sagemaker.types.leaderboard_candidate_dimension_list
 
         out["Dimensions"] = (
-            capo_sagemaker.types.leaderboard_candidate_dimension_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_dimension_list._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardCustomerModelConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardCustomerModelConfig:
     out: LeaderboardCustomerModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelRef") is not None:
         out["model_ref"] = data["ModelRef"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCustomerModelConfig:
         import capo_sagemaker.types.leaderboard_candidate_dimension_list
 
         out["dimensions"] = (
-            capo_sagemaker.types.leaderboard_candidate_dimension_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_dimension_list._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )

@@ -11,7 +11,7 @@ DataRepositoryAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataRepositoryAssociations:
+def _deserialize_aws_json_1_1(data: list) -> DataRepositoryAssociations:
     import capo_fsx.types.data_repository_association
 
     out: DataRepositoryAssociations = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DataRepositoryAssociations:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.data_repository_association.deserialize_aws_json_1_1(item)
+            capo_fsx.types.data_repository_association._deserialize_aws_json_1_1(item)
         )
     return out

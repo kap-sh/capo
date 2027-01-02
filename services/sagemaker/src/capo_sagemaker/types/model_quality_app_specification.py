@@ -41,7 +41,7 @@ class ModelQualityAppSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
     out: dict = {}
     if "image_uri" in value:
         out["ImageUri"] = value["image_uri"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
         import capo_sagemaker.types.container_entrypoint
 
         out["ContainerEntrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._serialize_aws_json_1_1(
                 value["container_entrypoint"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["ContainerArguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._serialize_aws_json_1_1(
                 value["container_arguments"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_problem_type
 
         out["ProblemType"] = (
-            capo_sagemaker.types.monitoring_problem_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_problem_type._serialize_aws_json_1_1(
                 value["problem_type"]
             )
         )
@@ -79,14 +79,14 @@ def serialize_aws_json_1_1(value: ModelQualityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
     out: ModelQualityAppSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ImageUri") is not None:
         out["image_uri"] = data["ImageUri"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
         import capo_sagemaker.types.container_entrypoint
 
         out["container_entrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._deserialize_aws_json_1_1(
                 data["ContainerEntrypoint"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["container_arguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._deserialize_aws_json_1_1(
                 data["ContainerArguments"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
         import capo_sagemaker.types.monitoring_problem_type
 
         out["problem_type"] = (
-            capo_sagemaker.types.monitoring_problem_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_problem_type._deserialize_aws_json_1_1(
                 data["ProblemType"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelQualityAppSpecification:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )

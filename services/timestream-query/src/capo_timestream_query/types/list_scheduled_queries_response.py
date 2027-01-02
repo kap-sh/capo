@@ -21,13 +21,13 @@ class ListScheduledQueriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListScheduledQueriesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListScheduledQueriesResponse:
     out: ListScheduledQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledQueries") is not None:
         import capo_timestream_query.types.scheduled_query_list
 
         out["scheduled_queries"] = (
-            capo_timestream_query.types.scheduled_query_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_list._deserialize_aws_json_1_0(
                 data["ScheduledQueries"]
             )
         )

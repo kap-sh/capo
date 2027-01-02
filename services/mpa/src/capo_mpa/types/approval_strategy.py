@@ -19,7 +19,7 @@ ApprovalStrategy: TypeAlias = ApprovalStrategyMofNMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalStrategy) -> dict:
+def _serialize_json(value: ApprovalStrategy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ApprovalStrategy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,9 @@ def serialize_json(value: ApprovalStrategy) -> dict:
         import capo_mpa.types.mof_n_approval_strategy
 
         return {
-            "MofN": capo_mpa.types.mof_n_approval_strategy.serialize_json(value["MofN"])
+            "MofN": capo_mpa.types.mof_n_approval_strategy._serialize_json(
+                value["MofN"]
+            )
         }
     else:
         raise SerializationError("ApprovalStrategy: no variant present")

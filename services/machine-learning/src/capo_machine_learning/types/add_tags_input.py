@@ -22,18 +22,18 @@ class AddTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsInput) -> dict:
     out: dict = {}
     import capo_machine_learning.types.tag_list
 
-    out["Tags"] = capo_machine_learning.types.tag_list.serialize_aws_json_1_1(
+    out["Tags"] = capo_machine_learning.types.tag_list._serialize_aws_json_1_1(
         value["tags"]
     )
     out["ResourceId"] = value["resource_id"]
     import capo_machine_learning.types.taggable_resource_type
 
     out["ResourceType"] = (
-        capo_machine_learning.types.taggable_resource_type.serialize_aws_json_1_1(
+        capo_machine_learning.types.taggable_resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )

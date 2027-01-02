@@ -25,7 +25,7 @@ class DescribeDetectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDetectorResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDetectorResult:
     out: DescribeDetectorResult = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:
         out["detector_id"] = data["detectorId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDetectorResult:
         import capo_frauddetector.types.detector_version_summary_list
 
         out["detector_version_summaries"] = (
-            capo_frauddetector.types.detector_version_summary_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.detector_version_summary_list._deserialize_aws_json_1_1(
                 data["detectorVersionSummaries"]
             )
         )

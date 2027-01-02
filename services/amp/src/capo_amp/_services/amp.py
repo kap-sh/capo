@@ -240,7 +240,7 @@ class ampClient:
         self.scraper = Scraper(self)
         self.workspace = Workspace(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ampClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -308,7 +308,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultScraperConfiguration")
         )
         input_: capo_amp.types.get_default_scraper_configuration_request.GetDefaultScraperConfigurationRequest = {}
@@ -352,7 +352,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_amp.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -403,7 +403,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_amp.types.tag_resource_request.TagResourceRequest = {
@@ -455,7 +455,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_amp.types.untag_resource_request.UntagResourceRequest = {
@@ -533,7 +533,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScraper")
         )
         input_: capo_amp.types.create_scraper_request.CreateScraperRequest = {
@@ -600,7 +600,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScraper")
         )
         input_: capo_amp.types.describe_scraper_request.DescribeScraperRequest = {
@@ -782,7 +782,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScraper")
         )
         input_: capo_amp.types.update_scraper_request.UpdateScraperRequest = {
@@ -854,7 +854,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScraper")
         )
         input_: capo_amp.types.delete_scraper_request.DeleteScraperRequest = {
@@ -917,7 +917,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScrapers")
         )
         input_: capo_amp.types.list_scrapers_request.ListScrapersRequest = {}
@@ -1000,7 +1000,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScraperLoggingConfiguration")
         )
         input_: capo_amp.types.update_scraper_logging_configuration_request.UpdateScraperLoggingConfigurationRequest = {
@@ -1051,7 +1051,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScraperLoggingConfiguration")
         )
         input_: capo_amp.types.describe_scraper_logging_configuration_request.DescribeScraperLoggingConfigurationRequest = {
@@ -1102,7 +1102,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScraperLoggingConfiguration")
         )
         input_: capo_amp.types.delete_scraper_logging_configuration_request.DeleteScraperLoggingConfigurationRequest = {
@@ -1163,7 +1163,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_amp.types.create_workspace_request.CreateWorkspaceRequest = {}
@@ -1219,7 +1219,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspace")
         )
         input_: capo_amp.types.describe_workspace_request.DescribeWorkspaceRequest = {
@@ -1382,7 +1382,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceAlias")
         )
         input_: capo_amp.types.update_workspace_alias_request.UpdateWorkspaceAliasRequest = {
@@ -1439,7 +1439,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_amp.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -1494,7 +1494,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_amp.types.list_workspaces_request.ListWorkspacesRequest = {}
@@ -1579,7 +1579,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlertManagerDefinition")
         )
         input_: capo_amp.types.create_alert_manager_definition_request.CreateAlertManagerDefinitionRequest = {
@@ -1632,7 +1632,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlertManagerDefinition")
         )
         input_: capo_amp.types.describe_alert_manager_definition_request.DescribeAlertManagerDefinitionRequest = {
@@ -1689,7 +1689,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAlertManagerDefinition")
         )
         input_: capo_amp.types.put_alert_manager_definition_request.PutAlertManagerDefinitionRequest = {
@@ -1745,7 +1745,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlertManagerDefinition")
         )
         input_: capo_amp.types.delete_alert_manager_definition_request.DeleteAlertManagerDefinitionRequest = {
@@ -1822,7 +1822,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnomalyDetector")
         )
         input_: capo_amp.types.create_anomaly_detector_request.CreateAnomalyDetectorRequest = {
@@ -1905,7 +1905,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAnomalyDetector")
         )
         input_: capo_amp.types.put_anomaly_detector_request.PutAnomalyDetectorRequest = {
@@ -1967,7 +1967,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnomalyDetector")
         )
         input_: capo_amp.types.describe_anomaly_detector_request.DescribeAnomalyDetectorRequest = {
@@ -2138,7 +2138,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnomalyDetector")
         )
         input_: capo_amp.types.delete_anomaly_detector_request.DeleteAnomalyDetectorRequest = {
@@ -2199,7 +2199,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnomalyDetectors")
         )
         input_: capo_amp.types.list_anomaly_detectors_request.ListAnomalyDetectorsRequest = {
@@ -2287,7 +2287,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoggingConfiguration")
         )
         input_: capo_amp.types.create_logging_configuration_request.CreateLoggingConfigurationRequest = {
@@ -2339,7 +2339,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoggingConfiguration")
         )
         input_: capo_amp.types.describe_logging_configuration_request.DescribeLoggingConfigurationRequest = {
@@ -2394,7 +2394,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLoggingConfiguration")
         )
         input_: capo_amp.types.update_logging_configuration_request.UpdateLoggingConfigurationRequest = {
@@ -2449,7 +2449,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoggingConfiguration")
         )
         input_: capo_amp.types.delete_logging_configuration_request.DeleteLoggingConfigurationRequest = {
@@ -2506,7 +2506,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueryLoggingConfiguration")
         )
         input_: capo_amp.types.create_query_logging_configuration_request.CreateQueryLoggingConfigurationRequest = {
@@ -2558,7 +2558,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQueryLoggingConfiguration")
         )
         input_: capo_amp.types.describe_query_logging_configuration_request.DescribeQueryLoggingConfigurationRequest = {
@@ -2613,7 +2613,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueryLoggingConfiguration")
         )
         input_: capo_amp.types.update_query_logging_configuration_request.UpdateQueryLoggingConfigurationRequest = {
@@ -2668,7 +2668,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueryLoggingConfiguration")
         )
         input_: capo_amp.types.delete_query_logging_configuration_request.DeleteQueryLoggingConfigurationRequest = {
@@ -2732,7 +2732,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleGroupsNamespace")
         )
         input_: capo_amp.types.create_rule_groups_namespace_request.CreateRuleGroupsNamespaceRequest = {
@@ -2790,7 +2790,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleGroupsNamespace")
         )
         input_: capo_amp.types.describe_rule_groups_namespace_request.DescribeRuleGroupsNamespaceRequest = {
@@ -2850,7 +2850,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRuleGroupsNamespace")
         )
         input_: capo_amp.types.put_rule_groups_namespace_request.PutRuleGroupsNamespaceRequest = {
@@ -2909,7 +2909,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleGroupsNamespace")
         )
         input_: capo_amp.types.delete_rule_groups_namespace_request.DeleteRuleGroupsNamespaceRequest = {
@@ -2970,7 +2970,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleGroupsNamespaces")
         )
         input_: capo_amp.types.list_rule_groups_namespaces_request.ListRuleGroupsNamespacesRequest = {
@@ -3053,7 +3053,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkspaceConfiguration")
         )
         input_: capo_amp.types.describe_workspace_configuration_request.DescribeWorkspaceConfigurationRequest = {
@@ -3118,7 +3118,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceConfiguration")
         )
         input_: capo_amp.types.update_workspace_configuration_request.UpdateWorkspaceConfigurationRequest = {
@@ -3189,7 +3189,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_amp.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -3244,7 +3244,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_amp.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -3298,7 +3298,7 @@ class ampClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_amp.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {

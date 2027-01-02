@@ -31,7 +31,7 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataSourceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -40,25 +40,25 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceSummary:
     if data.get("Type") is not None:
         import capo_kendra.types.data_source_type
 
-        out["type"] = capo_kendra.types.data_source_type.deserialize_aws_json_1_1(
+        out["type"] = capo_kendra.types.data_source_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Status") is not None:
         import capo_kendra.types.data_source_status
 
-        out["status"] = capo_kendra.types.data_source_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.data_source_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("LanguageCode") is not None:

@@ -11,5 +11,5 @@ UploadState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UploadState:
+def _deserialize_json(data: str) -> UploadState:
     return cast(UploadState, data)

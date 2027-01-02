@@ -39,7 +39,7 @@ class AwsApiGatewayRestApiDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayRestApiDetails) -> dict:
+def _serialize_json(value: AwsApiGatewayRestApiDetails) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -55,7 +55,7 @@ def serialize_json(value: AwsApiGatewayRestApiDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["BinaryMediaTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["binary_media_types"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_json(value: AwsApiGatewayRestApiDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_endpoint_configuration
 
         out["EndpointConfiguration"] = (
-            capo_securityhub.types.aws_api_gateway_endpoint_configuration.serialize_json(
+            capo_securityhub.types.aws_api_gateway_endpoint_configuration._serialize_json(
                 value["endpoint_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayRestApiDetails:
+def _deserialize_json(data: dict) -> AwsApiGatewayRestApiDetails:
     out: AwsApiGatewayRestApiDetails = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayRestApiDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["binary_media_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["BinaryMediaTypes"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayRestApiDetails:
         import capo_securityhub.types.aws_api_gateway_endpoint_configuration
 
         out["endpoint_configuration"] = (
-            capo_securityhub.types.aws_api_gateway_endpoint_configuration.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_endpoint_configuration._deserialize_json(
                 data["EndpointConfiguration"]
             )
         )

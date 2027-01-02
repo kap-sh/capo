@@ -17,18 +17,18 @@ class RuntimeSessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeSessionData) -> dict:
+def _serialize_json(value: RuntimeSessionData) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_qconnect.types.runtime_session_data_value
 
-    out["value"] = capo_qconnect.types.runtime_session_data_value.serialize_json(
+    out["value"] = capo_qconnect.types.runtime_session_data_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeSessionData:
+def _deserialize_json(data: dict) -> RuntimeSessionData:
     out: RuntimeSessionData = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RuntimeSessionData:
     if data.get("value") is not None:
         import capo_qconnect.types.runtime_session_data_value
 
-        out["value"] = capo_qconnect.types.runtime_session_data_value.deserialize_json(
+        out["value"] = capo_qconnect.types.runtime_session_data_value._deserialize_json(
             data["value"]
         )
     else:
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> RuntimeSessionData:
     return out
 
 
-def redact_sensitive(value: RuntimeSessionData) -> dict[str, Any]:
+def _redact_sensitive(value: RuntimeSessionData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
     if "value" in value:
         import capo_qconnect.types.runtime_session_data_value
 
-        out["value"] = capo_qconnect.types.runtime_session_data_value.redact_sensitive(
+        out["value"] = capo_qconnect.types.runtime_session_data_value._redact_sensitive(
             value["value"]
         )
     return out

@@ -9,12 +9,12 @@ MicrovmItemList: TypeAlias = list["capo_lambda_microvms.types.microvm_item.Micro
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MicrovmItemList:
+def _deserialize_json(data: list) -> MicrovmItemList:
     import capo_lambda_microvms.types.microvm_item
 
     out: MicrovmItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda_microvms.types.microvm_item.deserialize_json(item))
+        out.append(capo_lambda_microvms.types.microvm_item._deserialize_json(item))
     return out

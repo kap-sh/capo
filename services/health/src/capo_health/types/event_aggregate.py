@@ -17,7 +17,7 @@ class EventAggregate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventAggregate:
+def _deserialize_aws_json_1_1(data: dict) -> EventAggregate:
     out: EventAggregate = {}  # type: ignore[typeddict-item]
     if data.get("aggregateValue") is not None:
         out["aggregate_value"] = data["aggregateValue"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventAggregate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EventAggregate:
+def _deserialize_cbor(data: dict) -> EventAggregate:
     out: EventAggregate = {}  # type: ignore[typeddict-item]
     if data.get("aggregateValue") is not None:
         out["aggregate_value"] = data["aggregateValue"]

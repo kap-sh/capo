@@ -79,7 +79,7 @@ class LustreFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
     out: LustreFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("WeeklyMaintenanceStartTime") is not None:
         out["weekly_maintenance_start_time"] = data["WeeklyMaintenanceStartTime"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.data_repository_configuration
 
         out["data_repository_configuration"] = (
-            capo_fsx.types.data_repository_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_configuration._deserialize_aws_json_1_1(
                 data["DataRepositoryConfiguration"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.lustre_deployment_type
 
         out["deployment_type"] = (
-            capo_fsx.types.lustre_deployment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_deployment_type._deserialize_aws_json_1_1(
                 data["DeploymentType"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.drive_cache_type
 
         out["drive_cache_type"] = (
-            capo_fsx.types.drive_cache_type.deserialize_aws_json_1_1(
+            capo_fsx.types.drive_cache_type._deserialize_aws_json_1_1(
                 data["DriveCacheType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.data_compression_type
 
         out["data_compression_type"] = (
-            capo_fsx.types.data_compression_type.deserialize_aws_json_1_1(
+            capo_fsx.types.data_compression_type._deserialize_aws_json_1_1(
                 data["DataCompressionType"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.lustre_log_configuration
 
         out["log_configuration"] = (
-            capo_fsx.types.lustre_log_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_log_configuration._deserialize_aws_json_1_1(
                 data["LogConfiguration"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.lustre_root_squash_configuration
 
         out["root_squash_configuration"] = (
-            capo_fsx.types.lustre_root_squash_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_root_squash_configuration._deserialize_aws_json_1_1(
                 data["RootSquashConfiguration"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.file_system_lustre_metadata_configuration
 
         out["metadata_configuration"] = (
-            capo_fsx.types.file_system_lustre_metadata_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_lustre_metadata_configuration._deserialize_aws_json_1_1(
                 data["MetadataConfiguration"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreFileSystemConfiguration:
         import capo_fsx.types.lustre_read_cache_configuration
 
         out["data_read_cache_configuration"] = (
-            capo_fsx.types.lustre_read_cache_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_read_cache_configuration._deserialize_aws_json_1_1(
                 data["DataReadCacheConfiguration"]
             )
         )

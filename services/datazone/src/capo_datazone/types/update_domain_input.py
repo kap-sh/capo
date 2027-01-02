@@ -28,14 +28,14 @@ class UpdateDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainInput) -> dict:
+def _serialize_json(value: UpdateDomainInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "single_sign_on" in value:
         import capo_datazone.types.single_sign_on
 
-        out["singleSignOn"] = capo_datazone.types.single_sign_on.serialize_json(
+        out["singleSignOn"] = capo_datazone.types.single_sign_on._serialize_json(
             value["single_sign_on"]
         )
     if "domain_execution_role" in value:

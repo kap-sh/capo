@@ -25,7 +25,7 @@ class StartFailureModeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartFailureModeAssessmentResponse:
+def _deserialize_json(data: dict) -> StartFailureModeAssessmentResponse:
     out: StartFailureModeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> StartFailureModeAssessmentResponse:
         import capo_resiliencehubv2.types.assessment_status
 
         out["assessment_status"] = (
-            capo_resiliencehubv2.types.assessment_status.deserialize_json(
+            capo_resiliencehubv2.types.assessment_status._deserialize_json(
                 data["assessmentStatus"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> StartFailureModeAssessmentResponse:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )

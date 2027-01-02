@@ -17,7 +17,7 @@ class AppSpecContent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppSpecContent) -> dict:
+def _serialize_aws_json_1_1(value: AppSpecContent) -> dict:
     out: dict = {}
     if "content" in value:
         out["content"] = value["content"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: AppSpecContent) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AppSpecContent:
+def _deserialize_aws_json_1_1(data: dict) -> AppSpecContent:
     out: AppSpecContent = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppSpecContent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AppSpecContent) -> dict:
+def _serialize_cbor(value: AppSpecContent) -> dict:
     out: dict = {}
     if "content" in value:
         out["content"] = value["content"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: AppSpecContent) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AppSpecContent:
+def _deserialize_cbor(data: dict) -> AppSpecContent:
     out: AppSpecContent = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]

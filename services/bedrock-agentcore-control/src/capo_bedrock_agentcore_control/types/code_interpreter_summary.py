@@ -39,7 +39,7 @@ class CodeInterpreterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeInterpreterSummary:
+def _deserialize_json(data: dict) -> CodeInterpreterSummary:
     out: CodeInterpreterSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:
         out["code_interpreter_id"] = data["codeInterpreterId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CodeInterpreterSummary:
         import capo_bedrock_agentcore_control.types.code_interpreter_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_status._deserialize_json(
                 data["status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CodeInterpreterSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> CodeInterpreterSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CodeInterpreterSummary) -> dict[str, Any]:
+def _redact_sensitive(value: CodeInterpreterSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

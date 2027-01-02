@@ -9,9 +9,9 @@ StringListValue: TypeAlias = list["capo_bedrock_agent.types.string_value.StringV
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringListValue) -> list:
+def _serialize_json(value: StringListValue) -> list:
     return list(value)
 
 
-def redact_sensitive(value: StringListValue) -> list[Any]:
+def _redact_sensitive(value: StringListValue) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

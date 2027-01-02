@@ -14,22 +14,22 @@ class NoData(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NoData) -> dict:
+def _serialize_cbor(value: NoData) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.alert_state
 
-    out["treatAs"] = capo_cloudwatchomni.types.alert_state.serialize_cbor(
+    out["treatAs"] = capo_cloudwatchomni.types.alert_state._serialize_cbor(
         value["treat_as"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> NoData:
+def _deserialize_cbor(data: dict) -> NoData:
     out: NoData = {}  # type: ignore[typeddict-item]
     if data.get("treatAs") is not None:
         import capo_cloudwatchomni.types.alert_state
 
-        out["treat_as"] = capo_cloudwatchomni.types.alert_state.deserialize_cbor(
+        out["treat_as"] = capo_cloudwatchomni.types.alert_state._deserialize_cbor(
             data["treatAs"]
         )
     else:

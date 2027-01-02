@@ -37,7 +37,7 @@ class SaasFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SaasFulfillmentOption:
+def _deserialize_json(data: dict) -> SaasFulfillmentOption:
     out: SaasFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SaasFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SaasFulfillmentOption:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["available_from_time"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["availableFromTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SaasFulfillmentOption:
         import capo_marketplace_discovery.types.saas_quick_launch_status
 
         out["quick_launch"] = (
-            capo_marketplace_discovery.types.saas_quick_launch_status.deserialize_json(
+            capo_marketplace_discovery.types.saas_quick_launch_status._deserialize_json(
                 data["quickLaunch"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> SaasFulfillmentOption:
         import capo_marketplace_discovery.types.saas_deployment_template_list
 
         out["deployment_templates"] = (
-            capo_marketplace_discovery.types.saas_deployment_template_list.deserialize_json(
+            capo_marketplace_discovery.types.saas_deployment_template_list._deserialize_json(
                 data["deploymentTemplates"]
             )
         )

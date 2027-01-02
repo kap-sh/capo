@@ -14,7 +14,7 @@ class GetConfigurationCheckOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationCheckOperationInput) -> dict:
+def _serialize_json(value: GetConfigurationCheckOperationInput) -> dict:
     out: dict = {}
     out["OperationId"] = value["operation_id"]
     return out

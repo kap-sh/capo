@@ -17,7 +17,7 @@ class DeleteQAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQAppInput) -> dict:
+def _serialize_json(value: DeleteQAppInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     return out

@@ -21,13 +21,13 @@ class CheckDomainAvailabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CheckDomainAvailabilityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CheckDomainAvailabilityResponse:
     out: CheckDomainAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Availability") is not None:
         import capo_route_53_domains.types.domain_availability
 
         out["availability"] = (
-            capo_route_53_domains.types.domain_availability.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_availability._deserialize_aws_json_1_1(
                 data["Availability"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckDomainAvailabilityResponse:
         import capo_route_53_domains.types.price_with_currency
 
         out["price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["Price"]
             )
         )
@@ -43,20 +43,22 @@ def deserialize_aws_json_1_1(data: dict) -> CheckDomainAvailabilityResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CheckDomainAvailabilityResponse:
+def _deserialize_cbor(data: dict) -> CheckDomainAvailabilityResponse:
     out: CheckDomainAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Availability") is not None:
         import capo_route_53_domains.types.domain_availability
 
         out["availability"] = (
-            capo_route_53_domains.types.domain_availability.deserialize_cbor(
+            capo_route_53_domains.types.domain_availability._deserialize_cbor(
                 data["Availability"]
             )
         )
     if data.get("Price") is not None:
         import capo_route_53_domains.types.price_with_currency
 
-        out["price"] = capo_route_53_domains.types.price_with_currency.deserialize_cbor(
-            data["Price"]
+        out["price"] = (
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
+                data["Price"]
+            )
         )
     return out

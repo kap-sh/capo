@@ -52,7 +52,7 @@ class InputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InputDescription:
+def _deserialize_aws_json_1_1(data: dict) -> InputDescription:
     out: InputDescription = {}  # type: ignore[typeddict-item]
     if data.get("InputId") is not None:
         out["input_id"] = data["InputId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.in_app_stream_names
 
         out["in_app_stream_names"] = (
-            capo_kinesis_analytics.types.in_app_stream_names.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.in_app_stream_names._deserialize_aws_json_1_1(
                 data["InAppStreamNames"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.input_processing_configuration_description
 
         out["input_processing_configuration_description"] = (
-            capo_kinesis_analytics.types.input_processing_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_processing_configuration_description._deserialize_aws_json_1_1(
                 data["InputProcessingConfigurationDescription"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.kinesis_streams_input_description
 
         out["kinesis_streams_input_description"] = (
-            capo_kinesis_analytics.types.kinesis_streams_input_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_streams_input_description._deserialize_aws_json_1_1(
                 data["KinesisStreamsInputDescription"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.kinesis_firehose_input_description
 
         out["kinesis_firehose_input_description"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_input_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_firehose_input_description._deserialize_aws_json_1_1(
                 data["KinesisFirehoseInputDescription"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.source_schema
 
         out["input_schema"] = (
-            capo_kinesis_analytics.types.source_schema.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.source_schema._deserialize_aws_json_1_1(
                 data["InputSchema"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.input_parallelism
 
         out["input_parallelism"] = (
-            capo_kinesis_analytics.types.input_parallelism.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_parallelism._deserialize_aws_json_1_1(
                 data["InputParallelism"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputDescription:
         import capo_kinesis_analytics.types.input_starting_position_configuration
 
         out["input_starting_position_configuration"] = (
-            capo_kinesis_analytics.types.input_starting_position_configuration.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_starting_position_configuration._deserialize_aws_json_1_1(
                 data["InputStartingPositionConfiguration"]
             )
         )

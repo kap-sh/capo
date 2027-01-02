@@ -18,7 +18,7 @@ class GroupIdentifier(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GroupIdentifier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
 
 
-def deserialize_ec2_query(el: Element) -> GroupIdentifier:
+def _deserialize_ec2_query(el: Element) -> GroupIdentifier:
     out: GroupIdentifier = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:

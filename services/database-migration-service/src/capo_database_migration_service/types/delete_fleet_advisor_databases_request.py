@@ -14,12 +14,12 @@ class DeleteFleetAdvisorDatabasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFleetAdvisorDatabasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFleetAdvisorDatabasesRequest) -> dict:
     out: dict = {}
     import capo_database_migration_service.types.string_list
 
     out["DatabaseIds"] = (
-        capo_database_migration_service.types.string_list.serialize_aws_json_1_1(
+        capo_database_migration_service.types.string_list._serialize_aws_json_1_1(
             value["database_ids"]
         )
     )

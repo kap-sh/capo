@@ -89,7 +89,7 @@ class GroupOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDescribeGroups")
         )
         input_: capo_kiro_admin.types.batch_describe_groups_request.BatchDescribeGroupsRequest = {
@@ -162,7 +162,7 @@ class GroupOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_kiro_admin.types.list_groups_request.ListGroupsRequest = {
@@ -241,7 +241,7 @@ class AsyncGroupOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDescribeGroups")
         )
         input_: capo_kiro_admin.types.batch_describe_groups_request.BatchDescribeGroupsRequest = {
@@ -316,7 +316,7 @@ class AsyncGroupOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_kiro_admin.types.list_groups_request.ListGroupsRequest = {

@@ -30,7 +30,7 @@ class CreateAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAliasRequest) -> dict:
+def _serialize_json(value: CreateAliasRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["FunctionVersion"] = value["function_version"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateAliasRequest) -> dict:
         import capo_lambda.types.alias_routing_configuration
 
         out["RoutingConfig"] = (
-            capo_lambda.types.alias_routing_configuration.serialize_json(
+            capo_lambda.types.alias_routing_configuration._serialize_json(
                 value["routing_config"]
             )
         )

@@ -19,12 +19,12 @@ class AccessKeyLastUsed(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccessKeyLastUsed:
+def _deserialize_aws_json_1_1(data: dict) -> AccessKeyLastUsed:
     out: AccessKeyLastUsed = {}  # type: ignore[typeddict-item]
     if data.get("lastUsedDate") is not None:
         import capo_lightsail.types.iso_date
 
-        out["last_used_date"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["last_used_date"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["lastUsedDate"]
         )
     if data.get("region") is not None:

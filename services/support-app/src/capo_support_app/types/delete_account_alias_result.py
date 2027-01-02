@@ -8,6 +8,6 @@ class DeleteAccountAliasResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccountAliasResult:
+def _deserialize_json(data: dict) -> DeleteAccountAliasResult:
     out: DeleteAccountAliasResult = {}  # type: ignore[typeddict-item]
     return out

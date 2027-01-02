@@ -11,7 +11,7 @@ SelectColumnList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SelectColumnList:
+def _deserialize_aws_json_1_0(data: list) -> SelectColumnList:
     import capo_timestream_query.types.select_column
 
     out: SelectColumnList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> SelectColumnList:
         if item is None:
             continue
         out.append(
-            capo_timestream_query.types.select_column.deserialize_aws_json_1_0(item)
+            capo_timestream_query.types.select_column._deserialize_aws_json_1_0(item)
         )
     return out

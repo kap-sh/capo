@@ -18,7 +18,7 @@ class UnshareApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnshareApplicationRequest) -> dict:
+def _serialize_json(value: UnshareApplicationRequest) -> dict:
     out: dict = {}
     if "organization_id" in value:
         out["organizationId"] = value["organization_id"]

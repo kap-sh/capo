@@ -14,6 +14,6 @@ class DeleteDomainNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDomainNameRequest) -> dict:
+def _serialize_json(value: DeleteDomainNameRequest) -> dict:
     out: dict = {}
     return out

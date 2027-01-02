@@ -32,7 +32,7 @@ class WarmPoolConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WarmPoolConfiguration:
+def _deserialize_query(el: Element) -> WarmPoolConfiguration:
     out: WarmPoolConfiguration = {}  # type: ignore[typeddict-item]
     child_max_group_prepared_capacity = el.find("MaxGroupPreparedCapacity")
     if child_max_group_prepared_capacity is not None:
@@ -46,14 +46,14 @@ def deserialize_query(el: Element) -> WarmPoolConfiguration:
     if child_pool_state is not None:
         import capo_auto_scaling.types.warm_pool_state
 
-        out["pool_state"] = capo_auto_scaling.types.warm_pool_state.deserialize_query(
+        out["pool_state"] = capo_auto_scaling.types.warm_pool_state._deserialize_query(
             child_pool_state
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_auto_scaling.types.warm_pool_status
 
-        out["status"] = capo_auto_scaling.types.warm_pool_status.deserialize_query(
+        out["status"] = capo_auto_scaling.types.warm_pool_status._deserialize_query(
             child_status
         )
     child_instance_reuse_policy = el.find("InstanceReusePolicy")
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> WarmPoolConfiguration:
         import capo_auto_scaling.types.instance_reuse_policy
 
         out["instance_reuse_policy"] = (
-            capo_auto_scaling.types.instance_reuse_policy.deserialize_query(
+            capo_auto_scaling.types.instance_reuse_policy._deserialize_query(
                 child_instance_reuse_policy
             )
         )

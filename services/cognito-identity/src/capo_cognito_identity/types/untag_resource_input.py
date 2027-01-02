@@ -17,13 +17,13 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: UntagResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_cognito_identity.types.identity_pool_tags_list_type
 
     out["TagKeys"] = (
-        capo_cognito_identity.types.identity_pool_tags_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity.types.identity_pool_tags_list_type._serialize_aws_json_1_1(
             value["tag_keys"]
         )
     )

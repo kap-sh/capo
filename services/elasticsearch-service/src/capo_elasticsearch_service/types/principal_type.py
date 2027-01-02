@@ -10,5 +10,5 @@ PrincipalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PrincipalType:
+def _deserialize_json(data: str) -> PrincipalType:
     return cast(PrincipalType, data)

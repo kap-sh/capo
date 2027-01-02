@@ -11,12 +11,12 @@ __listOfResourceShareError: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfResourceShareError:
+def _deserialize_json(data: list) -> __listOfResourceShareError:
     import capo_mq.types.resource_share_error
 
     out: __listOfResourceShareError = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.resource_share_error.deserialize_json(item))
+        out.append(capo_mq.types.resource_share_error._deserialize_json(item))
     return out

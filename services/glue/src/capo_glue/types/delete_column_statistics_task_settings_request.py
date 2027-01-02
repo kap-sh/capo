@@ -19,7 +19,7 @@ class DeleteColumnStatisticsTaskSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteColumnStatisticsTaskSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteColumnStatisticsTaskSettingsRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]

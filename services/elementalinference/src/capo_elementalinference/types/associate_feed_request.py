@@ -24,12 +24,12 @@ class AssociateFeedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateFeedRequest) -> dict:
+def _serialize_json(value: AssociateFeedRequest) -> dict:
     out: dict = {}
     out["associatedResourceName"] = value["associated_resource_name"]
     import capo_elementalinference.types.create_output_list
 
-    out["outputs"] = capo_elementalinference.types.create_output_list.serialize_json(
+    out["outputs"] = capo_elementalinference.types.create_output_list._serialize_json(
         value["outputs"]
     )
     if "dry_run" in value:

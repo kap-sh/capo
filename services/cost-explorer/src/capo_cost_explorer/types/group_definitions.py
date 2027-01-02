@@ -11,18 +11,18 @@ GroupDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupDefinitions) -> list:
+def _serialize_aws_json_1_1(value: GroupDefinitions) -> list:
     import capo_cost_explorer.types.group_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_explorer.types.group_definition.serialize_aws_json_1_1(item)
+            capo_cost_explorer.types.group_definition._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> GroupDefinitions:
+def _deserialize_aws_json_1_1(data: list) -> GroupDefinitions:
     import capo_cost_explorer.types.group_definition
 
     out: GroupDefinitions = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> GroupDefinitions:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.group_definition.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.group_definition._deserialize_aws_json_1_1(item)
         )
     return out

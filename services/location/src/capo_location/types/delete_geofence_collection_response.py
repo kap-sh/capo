@@ -8,6 +8,6 @@ class DeleteGeofenceCollectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGeofenceCollectionResponse:
+def _deserialize_json(data: dict) -> DeleteGeofenceCollectionResponse:
     out: DeleteGeofenceCollectionResponse = {}  # type: ignore[typeddict-item]
     return out

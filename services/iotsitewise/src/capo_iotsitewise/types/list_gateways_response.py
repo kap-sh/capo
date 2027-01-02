@@ -17,13 +17,13 @@ class ListGatewaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGatewaysResponse:
+def _deserialize_json(data: dict) -> ListGatewaysResponse:
     out: ListGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewaySummaries") is not None:
         import capo_iotsitewise.types.gateway_summaries
 
         out["gateway_summaries"] = (
-            capo_iotsitewise.types.gateway_summaries.deserialize_json(
+            capo_iotsitewise.types.gateway_summaries._deserialize_json(
                 data["gatewaySummaries"]
             )
         )

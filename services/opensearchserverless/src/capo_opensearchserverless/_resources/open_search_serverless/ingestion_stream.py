@@ -97,7 +97,7 @@ class IngestionStream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIngestionStream")
         )
         input_: capo_opensearchserverless.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
@@ -157,7 +157,7 @@ class IngestionStream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionStream")
         )
         input_: capo_opensearchserverless.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
@@ -212,7 +212,7 @@ class IngestionStream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIngestionStream")
         )
         input_: capo_opensearchserverless.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
@@ -267,7 +267,7 @@ class IngestionStream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionStreams")
         )
         input_: capo_opensearchserverless.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {
@@ -344,7 +344,7 @@ class AsyncIngestionStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIngestionStream")
         )
         input_: capo_opensearchserverless.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
@@ -405,7 +405,7 @@ class AsyncIngestionStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionStream")
         )
         input_: capo_opensearchserverless.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
@@ -461,7 +461,7 @@ class AsyncIngestionStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIngestionStream")
         )
         input_: capo_opensearchserverless.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
@@ -517,7 +517,7 @@ class AsyncIngestionStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionStreams")
         )
         input_: capo_opensearchserverless.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {

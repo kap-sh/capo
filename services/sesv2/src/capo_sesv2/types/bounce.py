@@ -20,12 +20,12 @@ class Bounce(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Bounce:
+def _deserialize_json(data: dict) -> Bounce:
     out: Bounce = {}  # type: ignore[typeddict-item]
     if data.get("BounceType") is not None:
         import capo_sesv2.types.bounce_type
 
-        out["bounce_type"] = capo_sesv2.types.bounce_type.deserialize_json(
+        out["bounce_type"] = capo_sesv2.types.bounce_type._deserialize_json(
             data["BounceType"]
         )
     if data.get("BounceSubType") is not None:

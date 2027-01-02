@@ -25,7 +25,7 @@ ContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBlock) -> dict:
+def _serialize_json(value: ContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_agent.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_agent.types.cache_point_block.serialize_json(
+            "cachePoint": capo_bedrock_agent.types.cache_point_block._serialize_json(
                 value["cachePoint"]
             )
         }
@@ -44,14 +44,14 @@ def serialize_json(value: ContentBlock) -> dict:
         raise SerializationError("ContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> ContentBlock:
+def _deserialize_json(data: dict) -> ContentBlock:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("cachePoint") is not None:
         import capo_bedrock_agent.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_agent.types.cache_point_block.deserialize_json(
+            "cachePoint": capo_bedrock_agent.types.cache_point_block._deserialize_json(
                 data["cachePoint"]
             )
         }

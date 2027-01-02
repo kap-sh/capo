@@ -344,7 +344,7 @@ class Macie2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[Macie2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -423,7 +423,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInvitation")
         )
         input_: capo_macie2.types.accept_invitation_request.AcceptInvitationRequest = {}
@@ -478,7 +478,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCustomDataIdentifiers")
         )
         input_: capo_macie2.types.batch_get_custom_data_identifiers_request.BatchGetCustomDataIdentifiersRequest = {}
@@ -529,7 +529,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateAutomatedDiscoveryAccounts")
         )
         input_: capo_macie2.types.batch_update_automated_discovery_accounts_request.BatchUpdateAutomatedDiscoveryAccountsRequest = {}
@@ -594,7 +594,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAllowList")
         )
         input_: capo_macie2.types.create_allow_list_request.CreateAllowListRequest = {}
@@ -690,7 +690,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClassificationJob")
         )
         input_: capo_macie2.types.create_classification_job_request.CreateClassificationJobRequest = {}
@@ -792,7 +792,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomDataIdentifier")
         )
         input_: capo_macie2.types.create_custom_data_identifier_request.CreateCustomDataIdentifierRequest = {}
@@ -878,7 +878,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFindingsFilter")
         )
         input_: capo_macie2.types.create_findings_filter_request.CreateFindingsFilterRequest = {}
@@ -950,7 +950,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvitations")
         )
         input_: capo_macie2.types.create_invitations_request.CreateInvitationsRequest = {}
@@ -1007,7 +1007,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMember")
         )
         input_: capo_macie2.types.create_member_request.CreateMemberRequest = {}
@@ -1064,7 +1064,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSampleFindings")
         )
         input_: capo_macie2.types.create_sample_findings_request.CreateSampleFindingsRequest = {}
@@ -1117,7 +1117,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeclineInvitations")
         )
         input_: capo_macie2.types.decline_invitations_request.DeclineInvitationsRequest = {}
@@ -1168,7 +1168,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAllowList")
         )
         input_: capo_macie2.types.delete_allow_list_request.DeleteAllowListRequest = {
@@ -1221,7 +1221,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomDataIdentifier")
         )
         input_: capo_macie2.types.delete_custom_data_identifier_request.DeleteCustomDataIdentifierRequest = {
@@ -1274,7 +1274,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFindingsFilter")
         )
         input_: capo_macie2.types.delete_findings_filter_request.DeleteFindingsFilterRequest = {
@@ -1327,7 +1327,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvitations")
         )
         input_: capo_macie2.types.delete_invitations_request.DeleteInvitationsRequest = {}
@@ -1378,7 +1378,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMember")
         )
         input_: capo_macie2.types.delete_member_request.DeleteMemberRequest = {"id": id}
@@ -1435,7 +1435,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBuckets")
         )
         input_: capo_macie2.types.describe_buckets_request.DescribeBucketsRequest = {}
@@ -1520,7 +1520,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClassificationJob")
         )
         input_: capo_macie2.types.describe_classification_job_request.DescribeClassificationJobRequest = {
@@ -1565,7 +1565,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfiguration")
         )
         input_: capo_macie2.types.describe_organization_configuration_request.DescribeOrganizationConfigurationRequest = {}
@@ -1608,7 +1608,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableMacie")
         )
         input_: capo_macie2.types.disable_macie_request.DisableMacieRequest = {}
@@ -1657,7 +1657,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationAdminAccount")
         )
         input_: capo_macie2.types.disable_organization_admin_account_request.DisableOrganizationAdminAccountRequest = {}
@@ -1702,7 +1702,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromAdministratorAccount")
         )
         input_: capo_macie2.types.disassociate_from_administrator_account_request.DisassociateFromAdministratorAccountRequest = {}
@@ -1745,7 +1745,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromMasterAccount")
         )
         input_: capo_macie2.types.disassociate_from_master_account_request.DisassociateFromMasterAccountRequest = {}
@@ -1794,7 +1794,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMember")
         )
         input_: capo_macie2.types.disassociate_member_request.DisassociateMemberRequest = {
@@ -1851,7 +1851,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableMacie")
         )
         input_: capo_macie2.types.enable_macie_request.EnableMacieRequest = {}
@@ -1909,7 +1909,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationAdminAccount")
         )
         input_: capo_macie2.types.enable_organization_admin_account_request.EnableOrganizationAdminAccountRequest = {}
@@ -1957,7 +1957,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdministratorAccount")
         )
         input_: capo_macie2.types.get_administrator_account_request.GetAdministratorAccountRequest = {}
@@ -2004,7 +2004,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAllowList")
         )
         input_: capo_macie2.types.get_allow_list_request.GetAllowListRequest = {
@@ -2046,7 +2046,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutomatedDiscoveryConfiguration")
         )
         input_: capo_macie2.types.get_automated_discovery_configuration_request.GetAutomatedDiscoveryConfigurationRequest = {}
@@ -2095,7 +2095,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketStatistics")
         )
         input_: capo_macie2.types.get_bucket_statistics_request.GetBucketStatisticsRequest = {}
@@ -2140,7 +2140,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClassificationExportConfiguration")
         )
         input_: capo_macie2.types.get_classification_export_configuration_request.GetClassificationExportConfigurationRequest = {}
@@ -2187,7 +2187,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClassificationScope")
         )
         input_: capo_macie2.types.get_classification_scope_request.GetClassificationScopeRequest = {
@@ -2238,7 +2238,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomDataIdentifier")
         )
         input_: capo_macie2.types.get_custom_data_identifier_request.GetCustomDataIdentifierRequest = {
@@ -2293,7 +2293,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindings")
         )
         input_: capo_macie2.types.get_findings_request.GetFindingsRequest = {}
@@ -2346,7 +2346,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsFilter")
         )
         input_: capo_macie2.types.get_findings_filter_request.GetFindingsFilterRequest = {
@@ -2391,7 +2391,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsPublicationConfiguration")
         )
         input_: capo_macie2.types.get_findings_publication_configuration_request.GetFindingsPublicationConfigurationRequest = {}
@@ -2452,7 +2452,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingStatistics")
         )
         input_: capo_macie2.types.get_finding_statistics_request.GetFindingStatisticsRequest = {}
@@ -2503,7 +2503,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvitationsCount")
         )
         input_: capo_macie2.types.get_invitations_count_request.GetInvitationsCountRequest = {}
@@ -2546,7 +2546,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMacieSession")
         )
         input_: capo_macie2.types.get_macie_session_request.GetMacieSessionRequest = {}
@@ -2589,7 +2589,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMasterAccount")
         )
         input_: capo_macie2.types.get_master_account_request.GetMasterAccountRequest = {}
@@ -2638,7 +2638,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMember")
         )
         input_: capo_macie2.types.get_member_request.GetMemberRequest = {"id": id}
@@ -2686,7 +2686,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceProfile")
         )
         input_: capo_macie2.types.get_resource_profile_request.GetResourceProfileRequest = {}
@@ -2728,7 +2728,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevealConfiguration")
         )
         input_: capo_macie2.types.get_reveal_configuration_request.GetRevealConfigurationRequest = {}
@@ -2776,7 +2776,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSensitiveDataOccurrences")
         )
         input_: capo_macie2.types.get_sensitive_data_occurrences_request.GetSensitiveDataOccurrencesRequest = {
@@ -2873,7 +2873,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSensitiveDataOccurrencesAvailability"),
         )
@@ -2923,7 +2923,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSensitivityInspectionTemplate")
         )
         input_: capo_macie2.types.get_sensitivity_inspection_template_request.GetSensitivityInspectionTemplateRequest = {
@@ -2986,7 +2986,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageStatistics")
         )
         input_: capo_macie2.types.get_usage_statistics_request.GetUsageStatisticsRequest = {}
@@ -3077,7 +3077,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageTotals")
         )
         input_: capo_macie2.types.get_usage_totals_request.GetUsageTotalsRequest = {}
@@ -3127,7 +3127,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAllowLists")
         )
         input_: capo_macie2.types.list_allow_lists_request.ListAllowListsRequest = {}
@@ -3206,7 +3206,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomatedDiscoveryAccounts")
         )
         input_: capo_macie2.types.list_automated_discovery_accounts_request.ListAutomatedDiscoveryAccountsRequest = {}
@@ -3297,7 +3297,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClassificationJobs")
         )
         input_: capo_macie2.types.list_classification_jobs_request.ListClassificationJobsRequest = {}
@@ -3383,7 +3383,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClassificationScopes")
         )
         input_: capo_macie2.types.list_classification_scopes_request.ListClassificationScopesRequest = {}
@@ -3460,7 +3460,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomDataIdentifiers")
         )
         input_: capo_macie2.types.list_custom_data_identifiers_request.ListCustomDataIdentifiersRequest = {}
@@ -3543,7 +3543,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindings")
         )
         input_: capo_macie2.types.list_findings_request.ListFindingsRequest = {}
@@ -3630,7 +3630,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingsFilters")
         )
         input_: capo_macie2.types.list_findings_filters_request.ListFindingsFiltersRequest = {}
@@ -3707,7 +3707,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvitations")
         )
         input_: capo_macie2.types.list_invitations_request.ListInvitationsRequest = {}
@@ -3775,7 +3775,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedDataIdentifiers")
         )
         input_: capo_macie2.types.list_managed_data_identifiers_request.ListManagedDataIdentifiersRequest = {}
@@ -3850,7 +3850,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_macie2.types.list_members_request.ListMembersRequest = {}
@@ -3931,7 +3931,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationAdminAccounts")
         )
         input_: capo_macie2.types.list_organization_admin_accounts_request.ListOrganizationAdminAccountsRequest = {}
@@ -4006,7 +4006,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceProfileArtifacts")
         )
         input_: capo_macie2.types.list_resource_profile_artifacts_request.ListResourceProfileArtifactsRequest = {}
@@ -4086,7 +4086,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceProfileDetections")
         )
         input_: capo_macie2.types.list_resource_profile_detections_request.ListResourceProfileDetectionsRequest = {}
@@ -4165,7 +4165,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSensitivityInspectionTemplates")
         )
         input_: capo_macie2.types.list_sensitivity_inspection_templates_request.ListSensitivityInspectionTemplatesRequest = {}
@@ -4235,7 +4235,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_macie2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4288,7 +4288,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutClassificationExportConfiguration")
         )
         input_: capo_macie2.types.put_classification_export_configuration_request.PutClassificationExportConfigurationRequest = {}
@@ -4343,7 +4343,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFindingsPublicationConfiguration")
         )
         input_: capo_macie2.types.put_findings_publication_configuration_request.PutFindingsPublicationConfigurationRequest = {}
@@ -4407,7 +4407,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchResources")
         )
         input_: capo_macie2.types.search_resources_request.SearchResourcesRequest = {}
@@ -4489,7 +4489,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_macie2.types.tag_resource_request.TagResourceRequest = {
@@ -4556,7 +4556,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestCustomDataIdentifier")
         )
         input_: capo_macie2.types.test_custom_data_identifier_request.TestCustomDataIdentifierRequest = {}
@@ -4612,7 +4612,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_macie2.types.untag_resource_request.UntagResourceRequest = {
@@ -4675,7 +4675,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAllowList")
         )
         input_: capo_macie2.types.update_allow_list_request.UpdateAllowListRequest = {
@@ -4735,7 +4735,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutomatedDiscoveryConfiguration")
         )
         input_: capo_macie2.types.update_automated_discovery_configuration_request.UpdateAutomatedDiscoveryConfigurationRequest = {}
@@ -4792,7 +4792,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClassificationJob")
         )
         input_: capo_macie2.types.update_classification_job_request.UpdateClassificationJobRequest = {
@@ -4847,7 +4847,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClassificationScope")
         )
         input_: capo_macie2.types.update_classification_scope_request.UpdateClassificationScopeRequest = {
@@ -4918,7 +4918,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFindingsFilter")
         )
         input_: capo_macie2.types.update_findings_filter_request.UpdateFindingsFilterRequest = {
@@ -4986,7 +4986,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMacieSession")
         )
         input_: capo_macie2.types.update_macie_session_request.UpdateMacieSessionRequest = {}
@@ -5041,7 +5041,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMemberSession")
         )
         input_: capo_macie2.types.update_member_session_request.UpdateMemberSessionRequest = {
@@ -5094,7 +5094,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationConfiguration")
         )
         input_: capo_macie2.types.update_organization_configuration_request.UpdateOrganizationConfigurationRequest = {}
@@ -5148,7 +5148,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceProfile")
         )
         input_: capo_macie2.types.update_resource_profile_request.UpdateResourceProfileRequest = {}
@@ -5204,7 +5204,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceProfileDetections")
         )
         input_: capo_macie2.types.update_resource_profile_detections_request.UpdateResourceProfileDetectionsRequest = {}
@@ -5260,7 +5260,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRevealConfiguration")
         )
         input_: capo_macie2.types.update_reveal_configuration_request.UpdateRevealConfigurationRequest = {}
@@ -5321,7 +5321,7 @@ class Macie2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSensitivityInspectionTemplate")
         )
         input_: capo_macie2.types.update_sensitivity_inspection_template_request.UpdateSensitivityInspectionTemplateRequest = {

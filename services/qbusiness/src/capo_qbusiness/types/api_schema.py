@@ -24,7 +24,7 @@ APISchema: TypeAlias = APISchemaPayloadMember | APISchemaS3Member | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APISchema) -> dict:
+def _serialize_json(value: APISchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"APISchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,18 +34,18 @@ def serialize_json(value: APISchema) -> dict:
     elif "s3" in value:
         import capo_qbusiness.types.s3
 
-        return {"s3": capo_qbusiness.types.s3.serialize_json(value["s3"])}
+        return {"s3": capo_qbusiness.types.s3._serialize_json(value["s3"])}
     else:
         raise SerializationError("APISchema: no variant present")
 
 
-def deserialize_json(data: dict) -> APISchema:
+def _deserialize_json(data: dict) -> APISchema:
     if data.get("payload") is not None:
         return {"payload": data["payload"]}
     elif data.get("s3") is not None:
         import capo_qbusiness.types.s3
 
-        return {"s3": capo_qbusiness.types.s3.deserialize_json(data["s3"])}
+        return {"s3": capo_qbusiness.types.s3._deserialize_json(data["s3"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> APISchema:
         raise DeserializationError("APISchema: no recognized variant key")
 
 
-def redact_sensitive(value: APISchema) -> dict[str, Any]:
+def _redact_sensitive(value: APISchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

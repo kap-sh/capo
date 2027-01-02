@@ -10,5 +10,5 @@ SubscriptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SubscriptionType:
+def _deserialize_json(data: str) -> SubscriptionType:
     return cast(SubscriptionType, data)

@@ -9,5 +9,5 @@ StringList: TypeAlias = list["capo_inspector2.types.non_empty_string.NonEmptyStr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StringList:
+def _deserialize_json(data: list) -> StringList:
     return [item for item in data if item is not None]

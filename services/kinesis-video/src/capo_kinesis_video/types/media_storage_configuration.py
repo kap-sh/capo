@@ -17,21 +17,21 @@ class MediaStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStorageConfiguration) -> dict:
+def _serialize_json(value: MediaStorageConfiguration) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]
     import capo_kinesis_video.types.media_storage_configuration_status
 
     out["Status"] = (
-        capo_kinesis_video.types.media_storage_configuration_status.serialize_json(
+        capo_kinesis_video.types.media_storage_configuration_status._serialize_json(
             value["status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaStorageConfiguration:
+def _deserialize_json(data: dict) -> MediaStorageConfiguration:
     out: MediaStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> MediaStorageConfiguration:
         import capo_kinesis_video.types.media_storage_configuration_status
 
         out["status"] = (
-            capo_kinesis_video.types.media_storage_configuration_status.deserialize_json(
+            capo_kinesis_video.types.media_storage_configuration_status._deserialize_json(
                 data["Status"]
             )
         )

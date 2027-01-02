@@ -11,21 +11,21 @@ ItemSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ItemSourceList:
+def _deserialize_json(data: list) -> ItemSourceList:
     import capo_sagemaker_geospatial.types.item_source
 
     out: ItemSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker_geospatial.types.item_source.deserialize_json(item))
+        out.append(capo_sagemaker_geospatial.types.item_source._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ItemSourceList) -> list[Any]:
+def _redact_sensitive(value: ItemSourceList) -> list[Any]:
     import capo_sagemaker_geospatial.types.item_source
 
     return [
-        capo_sagemaker_geospatial.types.item_source.redact_sensitive(item)
+        capo_sagemaker_geospatial.types.item_source._redact_sensitive(item)
         for item in value
     ]

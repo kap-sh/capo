@@ -21,12 +21,12 @@ class EnvironmentGitSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentGitSourceRequest) -> dict:
+def _serialize_json(value: EnvironmentGitSourceRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.branch_match_patterns
 
     out["BranchMatchPatterns"] = (
-        capo_amplifygen3.types.branch_match_patterns.serialize_json(
+        capo_amplifygen3.types.branch_match_patterns._serialize_json(
             value["branch_match_patterns"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: EnvironmentGitSourceRequest) -> dict:
         import capo_amplifygen3.types.deployment_trigger_events
 
         out["DeploymentTriggerEvents"] = (
-            capo_amplifygen3.types.deployment_trigger_events.serialize_json(
+            capo_amplifygen3.types.deployment_trigger_events._serialize_json(
                 value["deployment_trigger_events"]
             )
         )

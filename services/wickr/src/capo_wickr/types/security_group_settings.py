@@ -102,7 +102,7 @@ class SecurityGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupSettings) -> dict:
+def _serialize_json(value: SecurityGroupSettings) -> dict:
     out: dict = {}
     if "always_reauthenticate" in value:
         out["alwaysReauthenticate"] = value["always_reauthenticate"]
@@ -110,14 +110,14 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.security_group_string_list
 
         out["atakPackageValues"] = (
-            capo_wickr.types.security_group_string_list.serialize_json(
+            capo_wickr.types.security_group_string_list._serialize_json(
                 value["atak_package_values"]
             )
         )
     if "calling" in value:
         import capo_wickr.types.calling_settings
 
-        out["calling"] = capo_wickr.types.calling_settings.serialize_json(
+        out["calling"] = capo_wickr.types.calling_settings._serialize_json(
             value["calling"]
         )
     if "check_for_updates" in value:
@@ -168,7 +168,7 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.password_requirements
 
         out["passwordRequirements"] = (
-            capo_wickr.types.password_requirements.serialize_json(
+            capo_wickr.types.password_requirements._serialize_json(
                 value["password_requirements"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.security_group_string_list
 
         out["quickResponses"] = (
-            capo_wickr.types.security_group_string_list.serialize_json(
+            capo_wickr.types.security_group_string_list._serialize_json(
                 value["quick_responses"]
             )
         )
@@ -187,7 +187,7 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
     if "shredder" in value:
         import capo_wickr.types.shredder_settings
 
-        out["shredder"] = capo_wickr.types.shredder_settings.serialize_json(
+        out["shredder"] = capo_wickr.types.shredder_settings._serialize_json(
             value["shredder"]
         )
     if "sso_max_idle_minutes" in value:
@@ -202,7 +202,7 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.permitted_networks_list
 
         out["permittedNetworks"] = (
-            capo_wickr.types.permitted_networks_list.serialize_json(
+            capo_wickr.types.permitted_networks_list._serialize_json(
                 value["permitted_networks"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.wickr_aws_networks_list
 
         out["permittedWickrAwsNetworks"] = (
-            capo_wickr.types.wickr_aws_networks_list.serialize_json(
+            capo_wickr.types.wickr_aws_networks_list._serialize_json(
                 value["permitted_wickr_aws_networks"]
             )
         )
@@ -218,14 +218,14 @@ def serialize_json(value: SecurityGroupSettings) -> dict:
         import capo_wickr.types.permitted_wickr_enterprise_networks_list
 
         out["permittedWickrEnterpriseNetworks"] = (
-            capo_wickr.types.permitted_wickr_enterprise_networks_list.serialize_json(
+            capo_wickr.types.permitted_wickr_enterprise_networks_list._serialize_json(
                 value["permitted_wickr_enterprise_networks"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecurityGroupSettings:
+def _deserialize_json(data: dict) -> SecurityGroupSettings:
     out: SecurityGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("alwaysReauthenticate") is not None:
         out["always_reauthenticate"] = data["alwaysReauthenticate"]
@@ -233,14 +233,14 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.security_group_string_list
 
         out["atak_package_values"] = (
-            capo_wickr.types.security_group_string_list.deserialize_json(
+            capo_wickr.types.security_group_string_list._deserialize_json(
                 data["atakPackageValues"]
             )
         )
     if data.get("calling") is not None:
         import capo_wickr.types.calling_settings
 
-        out["calling"] = capo_wickr.types.calling_settings.deserialize_json(
+        out["calling"] = capo_wickr.types.calling_settings._deserialize_json(
             data["calling"]
         )
     if data.get("checkForUpdates") is not None:
@@ -291,7 +291,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.password_requirements
 
         out["password_requirements"] = (
-            capo_wickr.types.password_requirements.deserialize_json(
+            capo_wickr.types.password_requirements._deserialize_json(
                 data["passwordRequirements"]
             )
         )
@@ -301,7 +301,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.security_group_string_list
 
         out["quick_responses"] = (
-            capo_wickr.types.security_group_string_list.deserialize_json(
+            capo_wickr.types.security_group_string_list._deserialize_json(
                 data["quickResponses"]
             )
         )
@@ -310,7 +310,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
     if data.get("shredder") is not None:
         import capo_wickr.types.shredder_settings
 
-        out["shredder"] = capo_wickr.types.shredder_settings.deserialize_json(
+        out["shredder"] = capo_wickr.types.shredder_settings._deserialize_json(
             data["shredder"]
         )
     if data.get("ssoMaxIdleMinutes") is not None:
@@ -325,7 +325,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.permitted_networks_list
 
         out["permitted_networks"] = (
-            capo_wickr.types.permitted_networks_list.deserialize_json(
+            capo_wickr.types.permitted_networks_list._deserialize_json(
                 data["permittedNetworks"]
             )
         )
@@ -333,7 +333,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.wickr_aws_networks_list
 
         out["permitted_wickr_aws_networks"] = (
-            capo_wickr.types.wickr_aws_networks_list.deserialize_json(
+            capo_wickr.types.wickr_aws_networks_list._deserialize_json(
                 data["permittedWickrAwsNetworks"]
             )
         )
@@ -341,7 +341,7 @@ def deserialize_json(data: dict) -> SecurityGroupSettings:
         import capo_wickr.types.permitted_wickr_enterprise_networks_list
 
         out["permitted_wickr_enterprise_networks"] = (
-            capo_wickr.types.permitted_wickr_enterprise_networks_list.deserialize_json(
+            capo_wickr.types.permitted_wickr_enterprise_networks_list._deserialize_json(
                 data["permittedWickrEnterpriseNetworks"]
             )
         )

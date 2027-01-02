@@ -19,13 +19,13 @@ class ClusterOperationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterOperationStep:
+def _deserialize_json(data: dict) -> ClusterOperationStep:
     out: ClusterOperationStep = {}  # type: ignore[typeddict-item]
     if data.get("stepInfo") is not None:
         import capo_kafka.types.cluster_operation_step_info
 
         out["step_info"] = (
-            capo_kafka.types.cluster_operation_step_info.deserialize_json(
+            capo_kafka.types.cluster_operation_step_info._deserialize_json(
                 data["stepInfo"]
             )
         )

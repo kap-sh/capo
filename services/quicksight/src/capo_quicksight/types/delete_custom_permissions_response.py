@@ -20,7 +20,7 @@ class DeleteCustomPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomPermissionsResponse:
+def _deserialize_json(data: dict) -> DeleteCustomPermissionsResponse:
     out: DeleteCustomPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

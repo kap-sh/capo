@@ -11,9 +11,9 @@ VaultType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VaultType) -> str:
+def _serialize_json(value: VaultType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VaultType:
+def _deserialize_json(data: str) -> VaultType:
     return cast(VaultType, data)

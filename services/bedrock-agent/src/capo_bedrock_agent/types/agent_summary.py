@@ -34,7 +34,7 @@ class AgentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSummary:
+def _deserialize_json(data: dict) -> AgentSummary:
     out: AgentSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AgentSummary:
     if data.get("agentStatus") is not None:
         import capo_bedrock_agent.types.agent_status
 
-        out["agent_status"] = capo_bedrock_agent.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_bedrock_agent.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AgentSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AgentSummary:
         import capo_bedrock_agent.types.guardrail_configuration
 
         out["guardrail_configuration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.deserialize_json(
+            capo_bedrock_agent.types.guardrail_configuration._deserialize_json(
                 data["guardrailConfiguration"]
             )
         )

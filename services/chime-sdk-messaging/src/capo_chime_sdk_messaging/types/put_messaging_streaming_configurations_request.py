@@ -17,12 +17,12 @@ class PutMessagingStreamingConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMessagingStreamingConfigurationsRequest) -> dict:
+def _serialize_json(value: PutMessagingStreamingConfigurationsRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.streaming_configuration_list
 
     out["StreamingConfigurations"] = (
-        capo_chime_sdk_messaging.types.streaming_configuration_list.serialize_json(
+        capo_chime_sdk_messaging.types.streaming_configuration_list._serialize_json(
             value["streaming_configurations"]
         )
     )

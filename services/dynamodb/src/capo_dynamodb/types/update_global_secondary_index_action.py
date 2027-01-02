@@ -27,14 +27,14 @@ class UpdateGlobalSecondaryIndexAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateGlobalSecondaryIndexAction) -> dict:
+def _serialize_aws_json_1_0(value: UpdateGlobalSecondaryIndexAction) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     if "provisioned_throughput" in value:
         import capo_dynamodb.types.provisioned_throughput
 
         out["ProvisionedThroughput"] = (
-            capo_dynamodb.types.provisioned_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._serialize_aws_json_1_0(
                 value["provisioned_throughput"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: UpdateGlobalSecondaryIndexAction) -> dict:
         import capo_dynamodb.types.on_demand_throughput
 
         out["OnDemandThroughput"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._serialize_aws_json_1_0(
                 value["on_demand_throughput"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateGlobalSecondaryIndexAction) -> dict:
         import capo_dynamodb.types.warm_throughput
 
         out["WarmThroughput"] = (
-            capo_dynamodb.types.warm_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.warm_throughput._serialize_aws_json_1_0(
                 value["warm_throughput"]
             )
         )

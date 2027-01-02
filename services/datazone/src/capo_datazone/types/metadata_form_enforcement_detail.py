@@ -16,26 +16,26 @@ class MetadataFormEnforcementDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataFormEnforcementDetail) -> dict:
+def _serialize_json(value: MetadataFormEnforcementDetail) -> dict:
     out: dict = {}
     if "required_metadata_forms" in value:
         import capo_datazone.types.required_metadata_form_list
 
         out["requiredMetadataForms"] = (
-            capo_datazone.types.required_metadata_form_list.serialize_json(
+            capo_datazone.types.required_metadata_form_list._serialize_json(
                 value["required_metadata_forms"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataFormEnforcementDetail:
+def _deserialize_json(data: dict) -> MetadataFormEnforcementDetail:
     out: MetadataFormEnforcementDetail = {}  # type: ignore[typeddict-item]
     if data.get("requiredMetadataForms") is not None:
         import capo_datazone.types.required_metadata_form_list
 
         out["required_metadata_forms"] = (
-            capo_datazone.types.required_metadata_form_list.deserialize_json(
+            capo_datazone.types.required_metadata_form_list._deserialize_json(
                 data["requiredMetadataForms"]
             )
         )

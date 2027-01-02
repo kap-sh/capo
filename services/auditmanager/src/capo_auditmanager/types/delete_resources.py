@@ -9,9 +9,9 @@ DeleteResources: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResources) -> str:
+def _serialize_json(value: DeleteResources) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeleteResources:
+def _deserialize_json(data: str) -> DeleteResources:
     return cast(DeleteResources, data)

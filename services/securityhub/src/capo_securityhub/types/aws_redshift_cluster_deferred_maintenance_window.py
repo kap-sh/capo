@@ -24,7 +24,7 @@ class AwsRedshiftClusterDeferredMaintenanceWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterDeferredMaintenanceWindow) -> dict:
+def _serialize_json(value: AwsRedshiftClusterDeferredMaintenanceWindow) -> dict:
     out: dict = {}
     if "defer_maintenance_end_time" in value:
         out["DeferMaintenanceEndTime"] = value["defer_maintenance_end_time"]
@@ -35,7 +35,7 @@ def serialize_json(value: AwsRedshiftClusterDeferredMaintenanceWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterDeferredMaintenanceWindow:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterDeferredMaintenanceWindow:
     out: AwsRedshiftClusterDeferredMaintenanceWindow = {}  # type: ignore[typeddict-item]
     if data.get("DeferMaintenanceEndTime") is not None:
         out["defer_maintenance_end_time"] = data["DeferMaintenanceEndTime"]

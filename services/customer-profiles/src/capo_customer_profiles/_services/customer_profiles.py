@@ -487,7 +487,7 @@ class CustomerProfilesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CustomerProfilesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -564,7 +564,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddProfileKey")
         )
         input_: capo_customer_profiles.types.add_profile_key_request.AddProfileKeyRequest = {
@@ -620,7 +620,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateStreamForSegments")
         )
         input_: capo_customer_profiles.types.associate_stream_for_segments_request.AssociateStreamForSegmentsRequest = {
@@ -684,7 +684,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_request
 
-            return capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_request.redact_sensitive(
+            return capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_request._redact_sensitive(
                 input_
             )
 
@@ -693,11 +693,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_response
 
-            return capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_response.redact_sensitive(
+            return capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetCalculatedAttributeForProfile",
@@ -768,7 +768,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_get_intent_for_profile_request
 
-            return capo_customer_profiles.types.batch_get_intent_for_profile_request.redact_sensitive(
+            return capo_customer_profiles.types.batch_get_intent_for_profile_request._redact_sensitive(
                 input_
             )
 
@@ -777,11 +777,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_get_intent_for_profile_response
 
-            return capo_customer_profiles.types.batch_get_intent_for_profile_response.redact_sensitive(
+            return capo_customer_profiles.types.batch_get_intent_for_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetIntentForProfile",
@@ -846,11 +846,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_get_profile_response
 
-            return capo_customer_profiles.types.batch_get_profile_response.redact_sensitive(
+            return capo_customer_profiles.types.batch_get_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetProfile", redact_output=_redact_output),
         )
@@ -910,11 +910,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.batch_put_profile_object_request
 
-            return capo_customer_profiles.types.batch_put_profile_object_request.redact_sensitive(
+            return capo_customer_profiles.types.batch_put_profile_object_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchPutProfileObject", redact_input=_redact_input),
         )
@@ -997,7 +997,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_calculated_attribute_definition_request
 
-            return capo_customer_profiles.types.create_calculated_attribute_definition_request.redact_sensitive(
+            return capo_customer_profiles.types.create_calculated_attribute_definition_request._redact_sensitive(
                 input_
             )
 
@@ -1006,11 +1006,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_calculated_attribute_definition_response
 
-            return capo_customer_profiles.types.create_calculated_attribute_definition_response.redact_sensitive(
+            return capo_customer_profiles.types.create_calculated_attribute_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCalculatedAttributeDefinition",
@@ -1103,7 +1103,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_customer_profiles.types.create_domain_request.CreateDomainRequest = {
@@ -1184,7 +1184,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_domain_layout_request
 
-            return capo_customer_profiles.types.create_domain_layout_request.redact_sensitive(
+            return capo_customer_profiles.types.create_domain_layout_request._redact_sensitive(
                 input_
             )
 
@@ -1193,11 +1193,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_domain_layout_response
 
-            return capo_customer_profiles.types.create_domain_layout_response.redact_sensitive(
+            return capo_customer_profiles.types.create_domain_layout_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDomainLayout",
@@ -1269,7 +1269,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainReplicaDefinition")
         )
         input_: capo_customer_profiles.types.create_domain_replica_definition_request.CreateDomainReplicaDefinitionRequest = {
@@ -1328,7 +1328,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventStream")
         )
         input_: capo_customer_profiles.types.create_event_stream_request.CreateEventStreamRequest = {
@@ -1408,7 +1408,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_event_trigger_request
 
-            return capo_customer_profiles.types.create_event_trigger_request.redact_sensitive(
+            return capo_customer_profiles.types.create_event_trigger_request._redact_sensitive(
                 input_
             )
 
@@ -1417,11 +1417,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_event_trigger_response
 
-            return capo_customer_profiles.types.create_event_trigger_response.redact_sensitive(
+            return capo_customer_profiles.types.create_event_trigger_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEventTrigger",
@@ -1503,11 +1503,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_integration_workflow_request
 
-            return capo_customer_profiles.types.create_integration_workflow_request.redact_sensitive(
+            return capo_customer_profiles.types.create_integration_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIntegrationWorkflow", redact_input=_redact_input),
         )
@@ -1664,11 +1664,13 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_profile_request
 
-            return capo_customer_profiles.types.create_profile_request.redact_sensitive(
-                input_
+            return (
+                capo_customer_profiles.types.create_profile_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateProfile", redact_input=_redact_input),
         )
@@ -1791,11 +1793,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_recommender_request
 
-            return capo_customer_profiles.types.create_recommender_request.redact_sensitive(
+            return capo_customer_profiles.types.create_recommender_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRecommender", redact_input=_redact_input),
         )
@@ -1874,11 +1876,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_recommender_filter_request
 
-            return capo_customer_profiles.types.create_recommender_filter_request.redact_sensitive(
+            return capo_customer_profiles.types.create_recommender_filter_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRecommenderFilter", redact_input=_redact_input),
         )
@@ -1942,7 +1944,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecommenderSchema")
         )
         input_: capo_customer_profiles.types.create_recommender_schema_request.CreateRecommenderSchemaRequest = {
@@ -2022,7 +2024,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_segment_definition_request
 
-            return capo_customer_profiles.types.create_segment_definition_request.redact_sensitive(
+            return capo_customer_profiles.types.create_segment_definition_request._redact_sensitive(
                 input_
             )
 
@@ -2031,11 +2033,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_segment_definition_response
 
-            return capo_customer_profiles.types.create_segment_definition_response.redact_sensitive(
+            return capo_customer_profiles.types.create_segment_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSegmentDefinition",
@@ -2114,11 +2116,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_segment_estimate_request
 
-            return capo_customer_profiles.types.create_segment_estimate_request.redact_sensitive(
+            return capo_customer_profiles.types.create_segment_estimate_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSegmentEstimate", redact_input=_redact_input),
         )
@@ -2186,7 +2188,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSegmentSnapshot")
         )
         input_: capo_customer_profiles.types.create_segment_snapshot_request.CreateSegmentSnapshotRequest = {
@@ -2258,13 +2260,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.create_upload_job_request
 
-            return (
-                capo_customer_profiles.types.create_upload_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_customer_profiles.types.create_upload_job_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateUploadJob", redact_input=_redact_input),
         )
@@ -2321,7 +2321,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCalculatedAttributeDefinition")
         )
         input_: capo_customer_profiles.types.delete_calculated_attribute_definition_request.DeleteCalculatedAttributeDefinitionRequest = {
@@ -2371,7 +2371,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_customer_profiles.types.delete_domain_request.DeleteDomainRequest = {
@@ -2422,7 +2422,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainLayout")
         )
         input_: capo_customer_profiles.types.delete_domain_layout_request.DeleteDomainLayoutRequest = {
@@ -2474,7 +2474,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainObjectType")
         )
         input_: capo_customer_profiles.types.delete_domain_object_type_request.DeleteDomainObjectTypeRequest = {
@@ -2526,7 +2526,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventStream")
         )
         input_: capo_customer_profiles.types.delete_event_stream_request.DeleteEventStreamRequest = {
@@ -2578,7 +2578,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventTrigger")
         )
         input_: capo_customer_profiles.types.delete_event_trigger_request.DeleteEventTriggerRequest = {
@@ -2630,7 +2630,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_customer_profiles.types.delete_integration_request.DeleteIntegrationRequest = {
@@ -2682,7 +2682,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntentDefinition")
         )
         input_: capo_customer_profiles.types.delete_intent_definition_request.DeleteIntentDefinitionRequest = {
@@ -2734,7 +2734,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_customer_profiles.types.delete_profile_request.DeleteProfileRequest = {
@@ -2790,7 +2790,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfileKey")
         )
         input_: capo_customer_profiles.types.delete_profile_key_request.DeleteProfileKeyRequest = {
@@ -2848,7 +2848,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfileObject")
         )
         input_: capo_customer_profiles.types.delete_profile_object_request.DeleteProfileObjectRequest = {
@@ -2902,7 +2902,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfileObjectType")
         )
         input_: capo_customer_profiles.types.delete_profile_object_type_request.DeleteProfileObjectTypeRequest = {
@@ -2954,7 +2954,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommender")
         )
         input_: capo_customer_profiles.types.delete_recommender_request.DeleteRecommenderRequest = {
@@ -3006,7 +3006,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommenderFilter")
         )
         input_: capo_customer_profiles.types.delete_recommender_filter_request.DeleteRecommenderFilterRequest = {
@@ -3058,7 +3058,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommenderSchema")
         )
         input_: capo_customer_profiles.types.delete_recommender_schema_request.DeleteRecommenderSchemaRequest = {
@@ -3110,7 +3110,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSegmentDefinition")
         )
         input_: capo_customer_profiles.types.delete_segment_definition_request.DeleteSegmentDefinitionRequest = {
@@ -3162,7 +3162,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSegmentSubscription")
         )
         input_: capo_customer_profiles.types.delete_segment_subscription_request.DeleteSegmentSubscriptionRequest = {
@@ -3214,7 +3214,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_customer_profiles.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -3271,7 +3271,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.detect_profile_object_type_request
 
-            return capo_customer_profiles.types.detect_profile_object_type_request.redact_sensitive(
+            return capo_customer_profiles.types.detect_profile_object_type_request._redact_sensitive(
                 input_
             )
 
@@ -3280,11 +3280,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.detect_profile_object_type_response
 
-            return capo_customer_profiles.types.detect_profile_object_type_response.redact_sensitive(
+            return capo_customer_profiles.types.detect_profile_object_type_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DetectProfileObjectType",
@@ -3339,7 +3339,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateStreamForSegments")
         )
         input_: capo_customer_profiles.types.disassociate_stream_for_segments_request.DisassociateStreamForSegmentsRequest = {
@@ -3396,7 +3396,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutoMergingPreview")
         )
         input_: capo_customer_profiles.types.get_auto_merging_preview_request.GetAutoMergingPreviewRequest = {
@@ -3458,11 +3458,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_calculated_attribute_definition_response
 
-            return capo_customer_profiles.types.get_calculated_attribute_definition_response.redact_sensitive(
+            return capo_customer_profiles.types.get_calculated_attribute_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCalculatedAttributeDefinition", redact_output=_redact_output
@@ -3519,7 +3519,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCalculatedAttributeForProfile")
         )
         input_: capo_customer_profiles.types.get_calculated_attribute_for_profile_request.GetCalculatedAttributeForProfileRequest = {
@@ -3570,7 +3570,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_customer_profiles.types.get_domain_request.GetDomainRequest = {
@@ -3626,11 +3626,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_domain_layout_response
 
-            return capo_customer_profiles.types.get_domain_layout_response.redact_sensitive(
+            return capo_customer_profiles.types.get_domain_layout_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDomainLayout", redact_output=_redact_output),
         )
@@ -3688,11 +3688,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_domain_object_type_response
 
-            return capo_customer_profiles.types.get_domain_object_type_response.redact_sensitive(
+            return capo_customer_profiles.types.get_domain_object_type_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDomainObjectType", redact_output=_redact_output),
         )
@@ -3745,7 +3745,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainReplicaDefinition")
         )
         input_: capo_customer_profiles.types.get_domain_replica_definition_request.GetDomainReplicaDefinitionRequest = {
@@ -3799,7 +3799,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventStream")
         )
         input_: capo_customer_profiles.types.get_event_stream_request.GetEventStreamRequest = {
@@ -3856,11 +3856,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_event_trigger_response
 
-            return capo_customer_profiles.types.get_event_trigger_response.redact_sensitive(
+            return capo_customer_profiles.types.get_event_trigger_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEventTrigger", redact_output=_redact_output),
         )
@@ -3913,7 +3913,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityResolutionJob")
         )
         input_: capo_customer_profiles.types.get_identity_resolution_job_request.GetIdentityResolutionJobRequest = {
@@ -3965,7 +3965,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_customer_profiles.types.get_integration_request.GetIntegrationRequest = {
@@ -4017,7 +4017,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntentDefinition")
         )
         input_: capo_customer_profiles.types.get_intent_definition_request.GetIntentDefinitionRequest = {
@@ -4073,7 +4073,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMatches")
         )
         input_: capo_customer_profiles.types.get_matches_request.GetMatchesRequest = {
@@ -4130,7 +4130,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectTypeAttributeStatistics")
         )
         input_: capo_customer_profiles.types.get_object_type_attribute_statistics_request.GetObjectTypeAttributeStatisticsRequest = {
@@ -4190,11 +4190,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_profile_history_record_response
 
-            return capo_customer_profiles.types.get_profile_history_record_response.redact_sensitive(
+            return capo_customer_profiles.types.get_profile_history_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProfileHistoryRecord", redact_output=_redact_output),
         )
@@ -4253,11 +4253,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_profile_object_type_response
 
-            return capo_customer_profiles.types.get_profile_object_type_response.redact_sensitive(
+            return capo_customer_profiles.types.get_profile_object_type_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProfileObjectType", redact_output=_redact_output),
         )
@@ -4313,11 +4313,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_profile_object_type_template_response
 
-            return capo_customer_profiles.types.get_profile_object_type_template_response.redact_sensitive(
+            return capo_customer_profiles.types.get_profile_object_type_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetProfileObjectTypeTemplate", redact_output=_redact_output
@@ -4406,7 +4406,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_profile_recommendations_request
 
-            return capo_customer_profiles.types.get_profile_recommendations_request.redact_sensitive(
+            return capo_customer_profiles.types.get_profile_recommendations_request._redact_sensitive(
                 input_
             )
 
@@ -4415,11 +4415,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_profile_recommendations_response
 
-            return capo_customer_profiles.types.get_profile_recommendations_response.redact_sensitive(
+            return capo_customer_profiles.types.get_profile_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetProfileRecommendations",
@@ -4501,12 +4501,12 @@ class CustomerProfilesClient:
             import capo_customer_profiles.types.get_recommender_response
 
             return (
-                capo_customer_profiles.types.get_recommender_response.redact_sensitive(
+                capo_customer_profiles.types.get_recommender_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommender", redact_output=_redact_output),
         )
@@ -4566,11 +4566,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_recommender_filter_response
 
-            return capo_customer_profiles.types.get_recommender_filter_response.redact_sensitive(
+            return capo_customer_profiles.types.get_recommender_filter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommenderFilter", redact_output=_redact_output),
         )
@@ -4623,7 +4623,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommenderSchema")
         )
         input_: capo_customer_profiles.types.get_recommender_schema_request.GetRecommenderSchemaRequest = {
@@ -4680,11 +4680,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_segment_definition_response
 
-            return capo_customer_profiles.types.get_segment_definition_response.redact_sensitive(
+            return capo_customer_profiles.types.get_segment_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSegmentDefinition", redact_output=_redact_output),
         )
@@ -4737,7 +4737,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentEstimate")
         )
         input_: capo_customer_profiles.types.get_segment_estimate_request.GetSegmentEstimateRequest = {
@@ -4796,11 +4796,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.get_segment_membership_response
 
-            return capo_customer_profiles.types.get_segment_membership_response.redact_sensitive(
+            return capo_customer_profiles.types.get_segment_membership_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSegmentMembership", redact_output=_redact_output),
         )
@@ -4856,7 +4856,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentSnapshot")
         )
         input_: capo_customer_profiles.types.get_segment_snapshot_request.GetSegmentSnapshotRequest = {
@@ -4909,7 +4909,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentSubscription")
         )
         input_: capo_customer_profiles.types.get_segment_subscription_request.GetSegmentSubscriptionRequest = {
@@ -4971,7 +4971,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSimilarProfiles")
         )
         input_: capo_customer_profiles.types.get_similar_profiles_request.GetSimilarProfilesRequest = {
@@ -5059,7 +5059,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStreamForSegments")
         )
         input_: capo_customer_profiles.types.get_stream_for_segments_request.GetStreamForSegmentsRequest = {
@@ -5116,12 +5116,12 @@ class CustomerProfilesClient:
             import capo_customer_profiles.types.get_upload_job_response
 
             return (
-                capo_customer_profiles.types.get_upload_job_response.redact_sensitive(
+                capo_customer_profiles.types.get_upload_job_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetUploadJob", redact_output=_redact_output),
         )
@@ -5174,7 +5174,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUploadJobPath")
         )
         input_: capo_customer_profiles.types.get_upload_job_path_request.GetUploadJobPathRequest = {
@@ -5226,7 +5226,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_customer_profiles.types.get_workflow_request.GetWorkflowRequest = {
@@ -5284,7 +5284,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowSteps")
         )
         input_: capo_customer_profiles.types.get_workflow_steps_request.GetWorkflowStepsRequest = {
@@ -5348,7 +5348,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountIntegrations")
         )
         input_: capo_customer_profiles.types.list_account_integrations_request.ListAccountIntegrationsRequest = {
@@ -5414,11 +5414,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_calculated_attribute_definitions_response
 
-            return capo_customer_profiles.types.list_calculated_attribute_definitions_response.redact_sensitive(
+            return capo_customer_profiles.types.list_calculated_attribute_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCalculatedAttributeDefinitions", redact_output=_redact_output
@@ -5482,7 +5482,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCalculatedAttributesForProfile")
         )
         input_: capo_customer_profiles.types.list_calculated_attributes_for_profile_request.ListCalculatedAttributesForProfileRequest = {
@@ -5547,11 +5547,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_domain_layouts_response
 
-            return capo_customer_profiles.types.list_domain_layouts_response.redact_sensitive(
+            return capo_customer_profiles.types.list_domain_layouts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDomainLayouts", redact_output=_redact_output),
         )
@@ -5642,11 +5642,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_domain_object_types_response
 
-            return capo_customer_profiles.types.list_domain_object_types_response.redact_sensitive(
+            return capo_customer_profiles.types.list_domain_object_types_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDomainObjectTypes", redact_output=_redact_output),
         )
@@ -5732,7 +5732,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainReplicaDefinitions")
         )
         input_: capo_customer_profiles.types.list_domain_replica_definitions_request.ListDomainReplicaDefinitionsRequest = {
@@ -5815,7 +5815,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_customer_profiles.types.list_domains_request.ListDomainsRequest = {}
@@ -5872,7 +5872,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventStreams")
         )
         input_: capo_customer_profiles.types.list_event_streams_request.ListEventStreamsRequest = {
@@ -5964,11 +5964,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_event_triggers_response
 
-            return capo_customer_profiles.types.list_event_triggers_response.redact_sensitive(
+            return capo_customer_profiles.types.list_event_triggers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEventTriggers", redact_output=_redact_output),
         )
@@ -6054,7 +6054,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityResolutionJobs")
         )
         input_: capo_customer_profiles.types.list_identity_resolution_jobs_request.ListIdentityResolutionJobsRequest = {
@@ -6117,7 +6117,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_customer_profiles.types.list_integrations_request.ListIntegrationsRequest = {
@@ -6179,7 +6179,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntentTypes")
         )
         input_: capo_customer_profiles.types.list_intent_types_request.ListIntentTypesRequest = {}
@@ -6268,7 +6268,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectTypeAttributes")
         )
         input_: capo_customer_profiles.types.list_object_type_attributes_request.ListObjectTypeAttributesRequest = {
@@ -6365,11 +6365,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_object_type_attribute_values_response
 
-            return capo_customer_profiles.types.list_object_type_attribute_values_response.redact_sensitive(
+            return capo_customer_profiles.types.list_object_type_attribute_values_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListObjectTypeAttributeValues", redact_output=_redact_output
@@ -6429,7 +6429,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileAttributeValues")
         )
         input_: capo_customer_profiles.types.profile_attribute_values_request.ProfileAttributeValuesRequest = {
@@ -6499,7 +6499,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileHistoryRecords")
         )
         input_: capo_customer_profiles.types.list_profile_history_records_request.ListProfileHistoryRecordsRequest = {
@@ -6578,11 +6578,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_profile_objects_response
 
-            return capo_customer_profiles.types.list_profile_objects_response.redact_sensitive(
+            return capo_customer_profiles.types.list_profile_objects_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProfileObjects", redact_output=_redact_output),
         )
@@ -6651,11 +6651,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_profile_object_types_response
 
-            return capo_customer_profiles.types.list_profile_object_types_response.redact_sensitive(
+            return capo_customer_profiles.types.list_profile_object_types_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProfileObjectTypes", redact_output=_redact_output),
         )
@@ -6713,7 +6713,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileObjectTypeTemplates")
         )
         input_: capo_customer_profiles.types.list_profile_object_type_templates_request.ListProfileObjectTypeTemplatesRequest = {}
@@ -6775,11 +6775,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_recommender_filters_response
 
-            return capo_customer_profiles.types.list_recommender_filters_response.redact_sensitive(
+            return capo_customer_profiles.types.list_recommender_filters_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRecommenderFilters", redact_output=_redact_output),
         )
@@ -6862,7 +6862,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommenderRecipes")
         )
         input_: capo_customer_profiles.types.list_recommender_recipes_request.ListRecommenderRecipesRequest = {}
@@ -6948,11 +6948,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_recommenders_response
 
-            return capo_customer_profiles.types.list_recommenders_response.redact_sensitive(
+            return capo_customer_profiles.types.list_recommenders_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRecommenders", redact_output=_redact_output),
         )
@@ -7040,7 +7040,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommenderSchemas")
         )
         input_: capo_customer_profiles.types.list_recommender_schemas_request.ListRecommenderSchemasRequest = {
@@ -7125,7 +7125,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleBasedMatches")
         )
         input_: capo_customer_profiles.types.list_rule_based_matches_request.ListRuleBasedMatchesRequest = {
@@ -7215,11 +7215,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.list_segment_definitions_response
 
-            return capo_customer_profiles.types.list_segment_definitions_response.redact_sensitive(
+            return capo_customer_profiles.types.list_segment_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSegmentDefinitions", redact_output=_redact_output),
         )
@@ -7307,7 +7307,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSegmentSubscriptionEvents")
         )
         input_: capo_customer_profiles.types.list_segment_subscription_events_request.ListSegmentSubscriptionEventsRequest = {
@@ -7387,7 +7387,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_customer_profiles.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -7444,7 +7444,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUploadJobs")
         )
         input_: capo_customer_profiles.types.list_upload_jobs_request.ListUploadJobsRequest = {
@@ -7543,7 +7543,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_customer_profiles.types.list_workflows_request.ListWorkflowsRequest = {
@@ -7611,7 +7611,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeProfiles")
         )
         input_: capo_customer_profiles.types.merge_profiles_request.MergeProfilesRequest = {
@@ -7683,7 +7683,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.put_domain_object_type_request
 
-            return capo_customer_profiles.types.put_domain_object_type_request.redact_sensitive(
+            return capo_customer_profiles.types.put_domain_object_type_request._redact_sensitive(
                 input_
             )
 
@@ -7692,11 +7692,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.put_domain_object_type_response
 
-            return capo_customer_profiles.types.put_domain_object_type_response.redact_sensitive(
+            return capo_customer_profiles.types.put_domain_object_type_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutDomainObjectType",
@@ -7788,12 +7788,12 @@ class CustomerProfilesClient:
             import capo_customer_profiles.types.put_integration_request
 
             return (
-                capo_customer_profiles.types.put_integration_request.redact_sensitive(
+                capo_customer_profiles.types.put_integration_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutIntegration", redact_input=_redact_input),
         )
@@ -7865,7 +7865,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntentDefinition")
         )
         input_: capo_customer_profiles.types.put_intent_definition_request.PutIntentDefinitionRequest = {
@@ -7927,11 +7927,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.put_profile_object_request
 
-            return capo_customer_profiles.types.put_profile_object_request.redact_sensitive(
+            return capo_customer_profiles.types.put_profile_object_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutProfileObject", redact_input=_redact_input),
         )
@@ -8024,7 +8024,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.put_profile_object_type_request
 
-            return capo_customer_profiles.types.put_profile_object_type_request.redact_sensitive(
+            return capo_customer_profiles.types.put_profile_object_type_request._redact_sensitive(
                 input_
             )
 
@@ -8033,11 +8033,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.put_profile_object_type_response
 
-            return capo_customer_profiles.types.put_profile_object_type_response.redact_sensitive(
+            return capo_customer_profiles.types.put_profile_object_type_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutProfileObjectType",
@@ -8121,7 +8121,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSegmentSubscription")
         )
         input_: capo_customer_profiles.types.put_segment_subscription_request.PutSegmentSubscriptionRequest = {
@@ -8197,12 +8197,12 @@ class CustomerProfilesClient:
             import capo_customer_profiles.types.search_profiles_response
 
             return (
-                capo_customer_profiles.types.search_profiles_response.redact_sensitive(
+                capo_customer_profiles.types.search_profiles_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchProfiles", redact_output=_redact_output),
         )
@@ -8293,7 +8293,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.search_recommendations_request
 
-            return capo_customer_profiles.types.search_recommendations_request.redact_sensitive(
+            return capo_customer_profiles.types.search_recommendations_request._redact_sensitive(
                 input_
             )
 
@@ -8302,11 +8302,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.search_recommendations_response
 
-            return capo_customer_profiles.types.search_recommendations_response.redact_sensitive(
+            return capo_customer_profiles.types.search_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchRecommendations",
@@ -8375,7 +8375,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRecommender")
         )
         input_: capo_customer_profiles.types.start_recommender_request.StartRecommenderRequest = {
@@ -8429,7 +8429,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartUploadJob")
         )
         input_: capo_customer_profiles.types.start_upload_job_request.StartUploadJobRequest = {
@@ -8483,7 +8483,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRecommender")
         )
         input_: capo_customer_profiles.types.stop_recommender_request.StopRecommenderRequest = {
@@ -8535,7 +8535,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopUploadJob")
         )
         input_: capo_customer_profiles.types.stop_upload_job_request.StopUploadJobRequest = {
@@ -8585,7 +8585,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_customer_profiles.types.tag_resource_request.TagResourceRequest = {
@@ -8635,7 +8635,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_customer_profiles.types.untag_resource_request.UntagResourceRequest = {
@@ -8704,7 +8704,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_calculated_attribute_definition_request
 
-            return capo_customer_profiles.types.update_calculated_attribute_definition_request.redact_sensitive(
+            return capo_customer_profiles.types.update_calculated_attribute_definition_request._redact_sensitive(
                 input_
             )
 
@@ -8713,11 +8713,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_calculated_attribute_definition_response
 
-            return capo_customer_profiles.types.update_calculated_attribute_definition_response.redact_sensitive(
+            return capo_customer_profiles.types.update_calculated_attribute_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCalculatedAttributeDefinition",
@@ -8804,7 +8804,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_customer_profiles.types.update_domain_request.UpdateDomainRequest = {
@@ -8892,7 +8892,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_domain_layout_request
 
-            return capo_customer_profiles.types.update_domain_layout_request.redact_sensitive(
+            return capo_customer_profiles.types.update_domain_layout_request._redact_sensitive(
                 input_
             )
 
@@ -8901,11 +8901,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_domain_layout_response
 
-            return capo_customer_profiles.types.update_domain_layout_response.redact_sensitive(
+            return capo_customer_profiles.types.update_domain_layout_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDomainLayout",
@@ -8974,7 +8974,7 @@ class CustomerProfilesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainReplicaDefinition")
         )
         input_: capo_customer_profiles.types.update_domain_replica_definition_request.UpdateDomainReplicaDefinitionRequest = {
@@ -9054,7 +9054,7 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_event_trigger_request
 
-            return capo_customer_profiles.types.update_event_trigger_request.redact_sensitive(
+            return capo_customer_profiles.types.update_event_trigger_request._redact_sensitive(
                 input_
             )
 
@@ -9063,11 +9063,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_event_trigger_response
 
-            return capo_customer_profiles.types.update_event_trigger_response.redact_sensitive(
+            return capo_customer_profiles.types.update_event_trigger_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEventTrigger",
@@ -9239,11 +9239,13 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_profile_request
 
-            return capo_customer_profiles.types.update_profile_request.redact_sensitive(
-                input_
+            return (
+                capo_customer_profiles.types.update_profile_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProfile", redact_input=_redact_input),
         )
@@ -9363,11 +9365,11 @@ class CustomerProfilesClient:
         ) -> dict[str, Any]:
             import capo_customer_profiles.types.update_recommender_request
 
-            return capo_customer_profiles.types.update_recommender_request.redact_sensitive(
+            return capo_customer_profiles.types.update_recommender_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRecommender", redact_input=_redact_input),
         )

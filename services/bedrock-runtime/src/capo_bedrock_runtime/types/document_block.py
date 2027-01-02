@@ -26,17 +26,17 @@ class DocumentBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentBlock) -> dict:
+def _serialize_json(value: DocumentBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.document_format
 
-    out["format"] = capo_bedrock_runtime.types.document_format.serialize_json(
+    out["format"] = capo_bedrock_runtime.types.document_format._serialize_json(
         value.get("format", "txt")
     )
     out["name"] = value["name"]
     import capo_bedrock_runtime.types.document_source
 
-    out["source"] = capo_bedrock_runtime.types.document_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.document_source._serialize_json(
         value["source"]
     )
     if "context" in value:
@@ -44,18 +44,18 @@ def serialize_json(value: DocumentBlock) -> dict:
     if "citations" in value:
         import capo_bedrock_runtime.types.citations_config
 
-        out["citations"] = capo_bedrock_runtime.types.citations_config.serialize_json(
+        out["citations"] = capo_bedrock_runtime.types.citations_config._serialize_json(
             value["citations"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentBlock:
+def _deserialize_json(data: dict) -> DocumentBlock:
     out: DocumentBlock = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_runtime.types.document_format
 
-        out["format"] = capo_bedrock_runtime.types.document_format.deserialize_json(
+        out["format"] = capo_bedrock_runtime.types.document_format._deserialize_json(
             data["format"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DocumentBlock:
     if data.get("source") is not None:
         import capo_bedrock_runtime.types.document_source
 
-        out["source"] = capo_bedrock_runtime.types.document_source.deserialize_json(
+        out["source"] = capo_bedrock_runtime.types.document_source._deserialize_json(
             data["source"]
         )
     else:
@@ -77,7 +77,9 @@ def deserialize_json(data: dict) -> DocumentBlock:
     if data.get("citations") is not None:
         import capo_bedrock_runtime.types.citations_config
 
-        out["citations"] = capo_bedrock_runtime.types.citations_config.deserialize_json(
-            data["citations"]
+        out["citations"] = (
+            capo_bedrock_runtime.types.citations_config._deserialize_json(
+                data["citations"]
+            )
         )
     return out

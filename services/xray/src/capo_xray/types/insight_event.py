@@ -31,21 +31,21 @@ class InsightEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightEvent:
+def _deserialize_json(data: dict) -> InsightEvent:
     out: InsightEvent = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         out["summary"] = data["Summary"]
     if data.get("EventTime") is not None:
         import capo_xray.types.timestamp
 
-        out["event_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["event_time"] = capo_xray.types.timestamp._deserialize_json(
             data["EventTime"]
         )
     if data.get("ClientRequestImpactStatistics") is not None:
         import capo_xray.types.request_impact_statistics
 
         out["client_request_impact_statistics"] = (
-            capo_xray.types.request_impact_statistics.deserialize_json(
+            capo_xray.types.request_impact_statistics._deserialize_json(
                 data["ClientRequestImpactStatistics"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> InsightEvent:
         import capo_xray.types.request_impact_statistics
 
         out["root_cause_service_request_impact_statistics"] = (
-            capo_xray.types.request_impact_statistics.deserialize_json(
+            capo_xray.types.request_impact_statistics._deserialize_json(
                 data["RootCauseServiceRequestImpactStatistics"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> InsightEvent:
         import capo_xray.types.anomalous_service_list
 
         out["top_anomalous_services"] = (
-            capo_xray.types.anomalous_service_list.deserialize_json(
+            capo_xray.types.anomalous_service_list._deserialize_json(
                 data["TopAnomalousServices"]
             )
         )

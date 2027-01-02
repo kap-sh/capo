@@ -17,12 +17,12 @@ class ListPriceListsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPriceListsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPriceListsResponse:
     out: ListPriceListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PriceLists") is not None:
         import capo_pricing.types.price_lists
 
-        out["price_lists"] = capo_pricing.types.price_lists.deserialize_aws_json_1_1(
+        out["price_lists"] = capo_pricing.types.price_lists._deserialize_aws_json_1_1(
             data["PriceLists"]
         )
     if data.get("NextToken") is not None:

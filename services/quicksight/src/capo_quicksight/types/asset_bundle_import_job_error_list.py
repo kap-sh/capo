@@ -11,7 +11,7 @@ AssetBundleImportJobErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetBundleImportJobErrorList:
+def _deserialize_json(data: list) -> AssetBundleImportJobErrorList:
     import capo_quicksight.types.asset_bundle_import_job_error
 
     out: AssetBundleImportJobErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssetBundleImportJobErrorList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_error.deserialize_json(item)
+            capo_quicksight.types.asset_bundle_import_job_error._deserialize_json(item)
         )
     return out

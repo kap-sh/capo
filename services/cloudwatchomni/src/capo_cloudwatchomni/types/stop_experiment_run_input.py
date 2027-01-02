@@ -20,7 +20,7 @@ class StopExperimentRunInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopExperimentRunInput) -> dict:
+def _serialize_cbor(value: StopExperimentRunInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     out["runId"] = value["run_id"]
@@ -29,7 +29,7 @@ def serialize_cbor(value: StopExperimentRunInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StopExperimentRunInput) -> dict[str, Any]:
+def _redact_sensitive(value: StopExperimentRunInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "detail" in value:
         out["detail"] = "*** Sensitive Data Redacted ***"

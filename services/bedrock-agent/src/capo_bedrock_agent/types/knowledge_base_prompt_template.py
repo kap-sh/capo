@@ -16,21 +16,21 @@ class KnowledgeBasePromptTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBasePromptTemplate) -> dict:
+def _serialize_json(value: KnowledgeBasePromptTemplate) -> dict:
     out: dict = {}
     if "text_prompt_template" in value:
         out["textPromptTemplate"] = value["text_prompt_template"]
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBasePromptTemplate:
+def _deserialize_json(data: dict) -> KnowledgeBasePromptTemplate:
     out: KnowledgeBasePromptTemplate = {}  # type: ignore[typeddict-item]
     if data.get("textPromptTemplate") is not None:
         out["text_prompt_template"] = data["textPromptTemplate"]
     return out
 
 
-def redact_sensitive(value: KnowledgeBasePromptTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBasePromptTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_prompt_template" in value:
         out["text_prompt_template"] = "*** Sensitive Data Redacted ***"

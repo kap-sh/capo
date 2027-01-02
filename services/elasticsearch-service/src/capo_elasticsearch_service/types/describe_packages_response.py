@@ -18,13 +18,13 @@ class DescribePackagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePackagesResponse:
+def _deserialize_json(data: dict) -> DescribePackagesResponse:
     out: DescribePackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageDetailsList") is not None:
         import capo_elasticsearch_service.types.package_details_list
 
         out["package_details_list"] = (
-            capo_elasticsearch_service.types.package_details_list.deserialize_json(
+            capo_elasticsearch_service.types.package_details_list._deserialize_json(
                 data["PackageDetailsList"]
             )
         )

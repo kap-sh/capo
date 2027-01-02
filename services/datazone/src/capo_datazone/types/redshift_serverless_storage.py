@@ -9,13 +9,13 @@ class RedshiftServerlessStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftServerlessStorage) -> dict:
+def _serialize_json(value: RedshiftServerlessStorage) -> dict:
     out: dict = {}
     out["workgroupName"] = value["workgroup_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftServerlessStorage:
+def _deserialize_json(data: dict) -> RedshiftServerlessStorage:
     out: RedshiftServerlessStorage = {}  # type: ignore[typeddict-item]
     if data.get("workgroupName") is not None:
         out["workgroup_name"] = data["workgroupName"]

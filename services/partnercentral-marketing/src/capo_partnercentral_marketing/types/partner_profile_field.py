@@ -16,5 +16,5 @@ PartnerProfileField: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> PartnerProfileField:
+def _deserialize_cbor(data: str) -> PartnerProfileField:
     return cast(PartnerProfileField, data)

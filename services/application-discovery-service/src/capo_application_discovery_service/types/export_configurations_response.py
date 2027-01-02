@@ -16,7 +16,7 @@ class ExportConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExportConfigurationsResponse:
     out: ExportConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:
         out["export_id"] = data["exportId"]

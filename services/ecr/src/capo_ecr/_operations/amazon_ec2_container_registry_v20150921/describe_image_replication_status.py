@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ImageNotFoundException":
-            raise capo_ecr.errors.image_not_found_exception.ImageNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.image_not_found_exception.ImageNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNotFoundException":
-            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse:
-    out: capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse = capo_ecr.types.describe_image_replication_status_response.deserialize_aws_json_1_1(
+    out: capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse = capo_ecr.types.describe_image_replication_status_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse:
-    out: capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse = capo_ecr.types.describe_image_replication_status_response.deserialize_aws_json_1_1(
+    out: capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse = capo_ecr.types.describe_image_replication_status_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
         "AmazonEC2ContainerRegistry_V20150921.DescribeImageReplicationStatus"
     )
     body: bytes | None = json.dumps(
-        capo_ecr.types.describe_image_replication_status_request.serialize_aws_json_1_1(
+        capo_ecr.types.describe_image_replication_status_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

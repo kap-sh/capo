@@ -21,7 +21,7 @@ class DescribeDBClusterGroupAutomatedBackupMembersResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> DescribeDBClusterGroupAutomatedBackupMembersResponse:
     out: DescribeDBClusterGroupAutomatedBackupMembersResponse = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_query(
         import capo_rds.types.db_cluster_group_automated_backup_member_list
 
         out["db_cluster_group_automated_backup_members"] = (
-            capo_rds.types.db_cluster_group_automated_backup_member_list.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup_member_list._deserialize_query(
                 child_db_cluster_group_automated_backup_members
             )
         )

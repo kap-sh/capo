@@ -16,13 +16,13 @@ class GetBucketAbacOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketAbacOutput:
+def _deserialize_xml(el: Element) -> GetBucketAbacOutput:
     out: GetBucketAbacOutput = {}  # type: ignore[typeddict-item]
     child_abac_status = el.find("AbacStatus")
     if child_abac_status is not None:
         import capo_s3.types.abac_status
 
-        out["abac_status"] = capo_s3.types.abac_status.deserialize_xml(
+        out["abac_status"] = capo_s3.types.abac_status._deserialize_xml(
             child_abac_status
         )
     return out

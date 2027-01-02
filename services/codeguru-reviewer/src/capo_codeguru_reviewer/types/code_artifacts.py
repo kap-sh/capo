@@ -19,7 +19,7 @@ class CodeArtifacts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeArtifacts) -> dict:
+def _serialize_json(value: CodeArtifacts) -> dict:
     out: dict = {}
     out["SourceCodeArtifactsObjectKey"] = value["source_code_artifacts_object_key"]
     if "build_artifacts_object_key" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: CodeArtifacts) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeArtifacts:
+def _deserialize_json(data: dict) -> CodeArtifacts:
     out: CodeArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("SourceCodeArtifactsObjectKey") is not None:
         out["source_code_artifacts_object_key"] = data["SourceCodeArtifactsObjectKey"]

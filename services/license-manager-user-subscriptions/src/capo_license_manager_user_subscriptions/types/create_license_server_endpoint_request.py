@@ -20,26 +20,28 @@ class CreateLicenseServerEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLicenseServerEndpointRequest) -> dict:
+def _serialize_json(value: CreateLicenseServerEndpointRequest) -> dict:
     out: dict = {}
     out["IdentityProviderArn"] = value["identity_provider_arn"]
     import capo_license_manager_user_subscriptions.types.license_server_settings
 
     out["LicenseServerSettings"] = (
-        capo_license_manager_user_subscriptions.types.license_server_settings.serialize_json(
+        capo_license_manager_user_subscriptions.types.license_server_settings._serialize_json(
             value["license_server_settings"]
         )
     )
     if "tags" in value:
         import capo_license_manager_user_subscriptions.types.tags
 
-        out["Tags"] = capo_license_manager_user_subscriptions.types.tags.serialize_json(
-            value["tags"]
+        out["Tags"] = (
+            capo_license_manager_user_subscriptions.types.tags._serialize_json(
+                value["tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreateLicenseServerEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLicenseServerEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class AvailableCapacityPerAvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableCapacityPerAvailabilityZone:
+def _deserialize_query(el: Element) -> AvailableCapacityPerAvailabilityZone:
     out: AvailableCapacityPerAvailabilityZone = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("AvailabilityZone")
     if child_availability_zone is not None:

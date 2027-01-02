@@ -19,12 +19,12 @@ class MetadataConfigurationForReranking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfigurationForReranking) -> dict:
+def _serialize_json(value: MetadataConfigurationForReranking) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.reranking_metadata_selection_mode
 
     out["selectionMode"] = (
-        capo_bedrock_agent.types.reranking_metadata_selection_mode.serialize_json(
+        capo_bedrock_agent.types.reranking_metadata_selection_mode._serialize_json(
             value["selection_mode"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: MetadataConfigurationForReranking) -> dict:
         import capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration
 
         out["selectiveModeConfiguration"] = (
-            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration.serialize_json(
+            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration._serialize_json(
                 value["selective_mode_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataConfigurationForReranking:
+def _deserialize_json(data: dict) -> MetadataConfigurationForReranking:
     out: MetadataConfigurationForReranking = {}  # type: ignore[typeddict-item]
     if data.get("selectionMode") is not None:
         import capo_bedrock_agent.types.reranking_metadata_selection_mode
 
         out["selection_mode"] = (
-            capo_bedrock_agent.types.reranking_metadata_selection_mode.deserialize_json(
+            capo_bedrock_agent.types.reranking_metadata_selection_mode._deserialize_json(
                 data["selectionMode"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> MetadataConfigurationForReranking:
         import capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration
 
         out["selective_mode_configuration"] = (
-            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration.deserialize_json(
+            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration._deserialize_json(
                 data["selectiveModeConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MetadataConfigurationForReranking) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataConfigurationForReranking) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "selective_mode_configuration" in value:
         import capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration
 
         out["selective_mode_configuration"] = (
-            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration.redact_sensitive(
+            capo_bedrock_agent.types.reranking_metadata_selective_mode_configuration._redact_sensitive(
                 value["selective_mode_configuration"]
             )
         )

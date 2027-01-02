@@ -10,9 +10,9 @@ HlsRedundantManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsRedundantManifest) -> str:
+def _serialize_json(value: HlsRedundantManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsRedundantManifest:
+def _deserialize_json(data: str) -> HlsRedundantManifest:
     return cast(HlsRedundantManifest, data)

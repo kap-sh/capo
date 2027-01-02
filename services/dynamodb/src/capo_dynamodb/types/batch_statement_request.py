@@ -27,14 +27,14 @@ class BatchStatementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchStatementRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchStatementRequest) -> dict:
     out: dict = {}
     out["Statement"] = value["statement"]
     if "parameters" in value:
         import capo_dynamodb.types.prepared_statement_parameters
 
         out["Parameters"] = (
-            capo_dynamodb.types.prepared_statement_parameters.serialize_aws_json_1_0(
+            capo_dynamodb.types.prepared_statement_parameters._serialize_aws_json_1_0(
                 value["parameters"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: BatchStatementRequest) -> dict:
         import capo_dynamodb.types.return_values_on_condition_check_failure
 
         out["ReturnValuesOnConditionCheckFailure"] = (
-            capo_dynamodb.types.return_values_on_condition_check_failure.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_values_on_condition_check_failure._serialize_aws_json_1_0(
                 value["return_values_on_condition_check_failure"]
             )
         )

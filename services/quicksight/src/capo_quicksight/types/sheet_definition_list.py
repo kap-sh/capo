@@ -11,29 +11,29 @@ SheetDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetDefinitionList) -> list:
+def _serialize_json(value: SheetDefinitionList) -> list:
     import capo_quicksight.types.sheet_definition
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.sheet_definition.serialize_json(item))
+        out.append(capo_quicksight.types.sheet_definition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SheetDefinitionList:
+def _deserialize_json(data: list) -> SheetDefinitionList:
     import capo_quicksight.types.sheet_definition
 
     out: SheetDefinitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.sheet_definition.deserialize_json(item))
+        out.append(capo_quicksight.types.sheet_definition._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SheetDefinitionList) -> list[Any]:
+def _redact_sensitive(value: SheetDefinitionList) -> list[Any]:
     import capo_quicksight.types.sheet_definition
 
     return [
-        capo_quicksight.types.sheet_definition.redact_sensitive(item) for item in value
+        capo_quicksight.types.sheet_definition._redact_sensitive(item) for item in value
     ]

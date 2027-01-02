@@ -22,29 +22,31 @@ class BatchCreateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateUserResponse:
+def _deserialize_json(data: dict) -> BatchCreateUserResponse:
     out: BatchCreateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("successful") is not None:
         import capo_wickr.types.users
 
-        out["successful"] = capo_wickr.types.users.deserialize_json(data["successful"])
+        out["successful"] = capo_wickr.types.users._deserialize_json(data["successful"])
     if data.get("failed") is not None:
         import capo_wickr.types.batch_user_error_response_items
 
         out["failed"] = (
-            capo_wickr.types.batch_user_error_response_items.deserialize_json(
+            capo_wickr.types.batch_user_error_response_items._deserialize_json(
                 data["failed"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchCreateUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "successful" in value:
         import capo_wickr.types.users
 
-        out["successful"] = capo_wickr.types.users.redact_sensitive(value["successful"])
+        out["successful"] = capo_wickr.types.users._redact_sensitive(
+            value["successful"]
+        )
     return out

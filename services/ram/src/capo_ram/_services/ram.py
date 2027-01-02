@@ -219,7 +219,7 @@ class RAMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[RAMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -297,7 +297,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptResourceShareInvitation")
         )
         input_: capo_ram.types.accept_resource_share_invitation_request.AcceptResourceShareInvitationRequest = {
@@ -368,7 +368,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResourceShare")
         )
         input_: capo_ram.types.associate_resource_share_request.AssociateResourceShareRequest = {
@@ -439,7 +439,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResourceSharePermission")
         )
         input_: capo_ram.types.associate_resource_share_permission_request.AssociateResourceSharePermissionRequest = {
@@ -514,7 +514,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePermission")
         )
         input_: capo_ram.types.create_permission_request.CreatePermissionRequest = {
@@ -585,7 +585,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePermissionVersion")
         )
         input_: capo_ram.types.create_permission_version_request.CreatePermissionVersionRequest = {
@@ -677,7 +677,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceShare")
         )
         input_: capo_ram.types.create_resource_share_request.CreateResourceShareRequest = {
@@ -748,7 +748,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermission")
         )
         input_: capo_ram.types.delete_permission_request.DeletePermissionRequest = {
@@ -806,7 +806,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionVersion")
         )
         input_: capo_ram.types.delete_permission_version_request.DeletePermissionVersionRequest = {
@@ -865,7 +865,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceShare")
         )
         input_: capo_ram.types.delete_resource_share_request.DeleteResourceShareRequest = {
@@ -936,7 +936,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResourceShare")
         )
         input_: capo_ram.types.disassociate_resource_share_request.DisassociateResourceShareRequest = {
@@ -1000,7 +1000,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResourceSharePermission")
         )
         input_: capo_ram.types.disassociate_resource_share_permission_request.DisassociateResourceSharePermissionRequest = {
@@ -1044,7 +1044,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSharingWithAwsOrganization")
         )
         input_: capo_ram.types.enable_sharing_with_aws_organization_request.EnableSharingWithAwsOrganizationRequest = {}
@@ -1098,7 +1098,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPermission")
         )
         input_: capo_ram.types.get_permission_request.GetPermissionRequest = {
@@ -1158,7 +1158,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicies")
         )
         input_: capo_ram.types.get_resource_policies_request.GetResourcePoliciesRequest = {
@@ -1255,7 +1255,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceShareAssociations")
         )
         input_: capo_ram.types.get_resource_share_associations_request.GetResourceShareAssociationsRequest = {
@@ -1363,7 +1363,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceShareInvitations")
         )
         input_: capo_ram.types.get_resource_share_invitations_request.GetResourceShareInvitationsRequest = {}
@@ -1467,7 +1467,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceShares")
         )
         input_: capo_ram.types.get_resource_shares_request.GetResourceSharesRequest = {
@@ -1582,7 +1582,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPendingInvitationResources")
         )
         input_: capo_ram.types.list_pending_invitation_resources_request.ListPendingInvitationResourcesRequest = {
@@ -1685,7 +1685,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionAssociations")
         )
         input_: capo_ram.types.list_permission_associations_request.ListPermissionAssociationsRequest = {}
@@ -1806,7 +1806,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_ram.types.list_permissions_request.ListPermissionsRequest = {}
@@ -1903,7 +1903,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPermissionVersions")
         )
         input_: capo_ram.types.list_permission_versions_request.ListPermissionVersionsRequest = {
@@ -1995,7 +1995,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrincipals")
         )
         input_: capo_ram.types.list_principals_request.ListPrincipalsRequest = {
@@ -2099,7 +2099,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplacePermissionAssociationsWork")
         )
         input_: capo_ram.types.list_replace_permission_associations_work_request.ListReplacePermissionAssociationsWorkRequest = {}
@@ -2204,7 +2204,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResources")
         )
         input_: capo_ram.types.list_resources_request.ListResourcesRequest = {
@@ -2311,7 +2311,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceSharePermissions")
         )
         input_: capo_ram.types.list_resource_share_permissions_request.ListResourceSharePermissionsRequest = {
@@ -2391,7 +2391,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceTypes")
         )
         input_: capo_ram.types.list_resource_types_request.ListResourceTypesRequest = {}
@@ -2483,7 +2483,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceAssociations")
         )
         input_: capo_ram.types.list_source_associations_request.ListSourceAssociationsRequest = {}
@@ -2583,7 +2583,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PromotePermissionCreatedFromPolicy")
         )
         input_: capo_ram.types.promote_permission_created_from_policy_request.PromotePermissionCreatedFromPolicyRequest = {
@@ -2640,7 +2640,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PromoteResourceShareCreatedFromPolicy")
         )
         input_: capo_ram.types.promote_resource_share_created_from_policy_request.PromoteResourceShareCreatedFromPolicyRequest = {
@@ -2696,7 +2696,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectResourceShareInvitation")
         )
         input_: capo_ram.types.reject_resource_share_invitation_request.RejectResourceShareInvitationRequest = {
@@ -2760,7 +2760,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplacePermissionAssociations")
         )
         input_: capo_ram.types.replace_permission_associations_request.ReplacePermissionAssociationsRequest = {
@@ -2822,7 +2822,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDefaultPermissionVersion")
         )
         input_: capo_ram.types.set_default_permission_version_request.SetDefaultPermissionVersionRequest = {
@@ -2881,7 +2881,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ram.types.tag_resource_request.TagResourceRequest = {"tags": tags}
@@ -2936,7 +2936,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ram.types.untag_resource_request.UntagResourceRequest = {
@@ -3003,7 +3003,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePermission")
         )
         input_: capo_ram.types.update_permission_request.UpdatePermissionRequest = {
@@ -3065,7 +3065,7 @@ class RAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceShare")
         )
         input_: capo_ram.types.update_resource_share_request.UpdateResourceShareRequest = {

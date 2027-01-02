@@ -17,13 +17,13 @@ class ListNetworkScopePrincipalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkScopePrincipalsResponse:
+def _deserialize_json(data: dict) -> ListNetworkScopePrincipalsResponse:
     out: ListNetworkScopePrincipalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScopePrincipals") is not None:
         import capo_networkmanager.types.network_scope_principal_list
 
         out["network_scope_principals"] = (
-            capo_networkmanager.types.network_scope_principal_list.deserialize_json(
+            capo_networkmanager.types.network_scope_principal_list._deserialize_json(
                 data["NetworkScopePrincipals"]
             )
         )

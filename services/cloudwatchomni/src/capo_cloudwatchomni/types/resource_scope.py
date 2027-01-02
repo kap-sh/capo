@@ -33,41 +33,41 @@ class ResourceScope(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceScope) -> dict:
+def _serialize_cbor(value: ResourceScope) -> dict:
     out: dict = {}
     out["resourceType"] = value["resource_type"]
     if "resource_arns" in value:
         import capo_cloudwatchomni.types.resource_arn_list
 
         out["resourceArns"] = (
-            capo_cloudwatchomni.types.resource_arn_list.serialize_cbor(
+            capo_cloudwatchomni.types.resource_arn_list._serialize_cbor(
                 value["resource_arns"]
             )
         )
     if "tags" in value:
         import capo_cloudwatchomni.types.resource_scope_tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.resource_scope_tag_map.serialize_cbor(
+        out["tags"] = capo_cloudwatchomni.types.resource_scope_tag_map._serialize_cbor(
             value["tags"]
         )
     if "signal_types" in value:
         import capo_cloudwatchomni.types.signal_type_list
 
-        out["signalTypes"] = capo_cloudwatchomni.types.signal_type_list.serialize_cbor(
+        out["signalTypes"] = capo_cloudwatchomni.types.signal_type_list._serialize_cbor(
             value["signal_types"]
         )
     if "row_scope_groups" in value:
         import capo_cloudwatchomni.types.row_scope_group_list
 
         out["rowScopeGroups"] = (
-            capo_cloudwatchomni.types.row_scope_group_list.serialize_cbor(
+            capo_cloudwatchomni.types.row_scope_group_list._serialize_cbor(
                 value["row_scope_groups"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ResourceScope:
+def _deserialize_cbor(data: dict) -> ResourceScope:
     out: ResourceScope = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -77,21 +77,23 @@ def deserialize_cbor(data: dict) -> ResourceScope:
         import capo_cloudwatchomni.types.resource_arn_list
 
         out["resource_arns"] = (
-            capo_cloudwatchomni.types.resource_arn_list.deserialize_cbor(
+            capo_cloudwatchomni.types.resource_arn_list._deserialize_cbor(
                 data["resourceArns"]
             )
         )
     if data.get("tags") is not None:
         import capo_cloudwatchomni.types.resource_scope_tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.resource_scope_tag_map.deserialize_cbor(
-            data["tags"]
+        out["tags"] = (
+            capo_cloudwatchomni.types.resource_scope_tag_map._deserialize_cbor(
+                data["tags"]
+            )
         )
     if data.get("signalTypes") is not None:
         import capo_cloudwatchomni.types.signal_type_list
 
         out["signal_types"] = (
-            capo_cloudwatchomni.types.signal_type_list.deserialize_cbor(
+            capo_cloudwatchomni.types.signal_type_list._deserialize_cbor(
                 data["signalTypes"]
             )
         )
@@ -99,7 +101,7 @@ def deserialize_cbor(data: dict) -> ResourceScope:
         import capo_cloudwatchomni.types.row_scope_group_list
 
         out["row_scope_groups"] = (
-            capo_cloudwatchomni.types.row_scope_group_list.deserialize_cbor(
+            capo_cloudwatchomni.types.row_scope_group_list._deserialize_cbor(
                 data["rowScopeGroups"]
             )
         )

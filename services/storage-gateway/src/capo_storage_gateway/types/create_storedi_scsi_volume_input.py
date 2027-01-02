@@ -39,7 +39,7 @@ class CreateStorediSCSIVolumeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStorediSCSIVolumeInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateStorediSCSIVolumeInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["DiskId"] = value["disk_id"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreateStorediSCSIVolumeInput) -> dict:
     if "tags" in value:
         import capo_storage_gateway.types.tags
 
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_storage_gateway.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

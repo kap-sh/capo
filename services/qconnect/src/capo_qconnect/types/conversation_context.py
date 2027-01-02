@@ -14,25 +14,25 @@ class ConversationContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationContext) -> dict:
+def _serialize_json(value: ConversationContext) -> dict:
     out: dict = {}
     import capo_qconnect.types.self_service_conversation_history_list
 
     out["selfServiceConversationHistory"] = (
-        capo_qconnect.types.self_service_conversation_history_list.serialize_json(
+        capo_qconnect.types.self_service_conversation_history_list._serialize_json(
             value["self_service_conversation_history"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ConversationContext) -> dict[str, Any]:
+def _redact_sensitive(value: ConversationContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_service_conversation_history" in value:
         import capo_qconnect.types.self_service_conversation_history_list
 
         out["self_service_conversation_history"] = (
-            capo_qconnect.types.self_service_conversation_history_list.redact_sensitive(
+            capo_qconnect.types.self_service_conversation_history_list._redact_sensitive(
                 value["self_service_conversation_history"]
             )
         )

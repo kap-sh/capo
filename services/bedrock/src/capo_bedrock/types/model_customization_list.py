@@ -11,12 +11,12 @@ ModelCustomizationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelCustomizationList:
+def _deserialize_json(data: list) -> ModelCustomizationList:
     import capo_bedrock.types.model_customization
 
     out: ModelCustomizationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.model_customization.deserialize_json(item))
+        out.append(capo_bedrock.types.model_customization._deserialize_json(item))
     return out

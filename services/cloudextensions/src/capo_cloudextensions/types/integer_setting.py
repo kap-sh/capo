@@ -13,7 +13,7 @@ class IntegerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegerSetting:
+def _deserialize_json(data: dict) -> IntegerSetting:
     out: IntegerSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:
         out["default"] = data["default"]

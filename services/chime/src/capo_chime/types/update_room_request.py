@@ -19,14 +19,14 @@ class UpdateRoomRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoomRequest) -> dict:
+def _serialize_json(value: UpdateRoomRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def redact_sensitive(value: UpdateRoomRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRoomRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

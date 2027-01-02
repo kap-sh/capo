@@ -23,17 +23,17 @@ class SearchChannelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchChannelsRequest) -> dict:
+def _serialize_json(value: SearchChannelsRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.search_fields
 
-    out["Fields"] = capo_chime_sdk_messaging.types.search_fields.serialize_json(
+    out["Fields"] = capo_chime_sdk_messaging.types.search_fields._serialize_json(
         value["fields"]
     )
     return out
 
 
-def redact_sensitive(value: SearchChannelsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchChannelsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

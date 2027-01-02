@@ -21,14 +21,14 @@ class DescribeSecurityGroupRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSecurityGroupRulesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSecurityGroupRulesResult:
     out: DescribeSecurityGroupRulesResult = {}  # type: ignore[typeddict-item]
     child_security_group_rules = el.find("securityGroupRuleSet")
     if child_security_group_rules is not None:
         import capo_ec2.types.security_group_rule_list
 
         out["security_group_rules"] = (
-            capo_ec2.types.security_group_rule_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_rule_list._deserialize_ec2_query(
                 child_security_group_rules
             )
         )

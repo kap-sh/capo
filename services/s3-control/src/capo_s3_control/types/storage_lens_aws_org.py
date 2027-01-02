@@ -16,12 +16,12 @@ class StorageLensAwsOrg(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageLensAwsOrg, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageLensAwsOrg, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Arn").text = str(value["arn"])
 
 
-def deserialize_xml(el: Element) -> StorageLensAwsOrg:
+def _deserialize_xml(el: Element) -> StorageLensAwsOrg:
     out: StorageLensAwsOrg = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:

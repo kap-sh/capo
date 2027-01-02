@@ -16,13 +16,13 @@ class ListDomainNamesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListDomainNamesResponse:
+def _deserialize_query(el: Element) -> ListDomainNamesResponse:
     out: ListDomainNamesResponse = {}  # type: ignore[typeddict-item]
     child_domain_names = el.find("DomainNames")
     if child_domain_names is not None:
         import capo_cloudsearch.types.domain_name_map
 
-        out["domain_names"] = capo_cloudsearch.types.domain_name_map.deserialize_query(
+        out["domain_names"] = capo_cloudsearch.types.domain_name_map._deserialize_query(
             child_domain_names
         )
     return out

@@ -39,14 +39,14 @@ class DomainNodesStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainNodesStatus:
+def _deserialize_json(data: dict) -> DomainNodesStatus:
     out: DomainNodesStatus = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:
         out["node_id"] = data["NodeId"]
     if data.get("NodeType") is not None:
         import capo_opensearch.types.node_type
 
-        out["node_type"] = capo_opensearch.types.node_type.deserialize_json(
+        out["node_type"] = capo_opensearch.types.node_type._deserialize_json(
             data["NodeType"]
         )
     if data.get("AvailabilityZone") is not None:
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> DomainNodesStatus:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["instance_type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["InstanceType"]
             )
         )
     if data.get("NodeStatus") is not None:
         import capo_opensearch.types.node_status
 
-        out["node_status"] = capo_opensearch.types.node_status.deserialize_json(
+        out["node_status"] = capo_opensearch.types.node_status._deserialize_json(
             data["NodeStatus"]
         )
     if data.get("StorageType") is not None:
@@ -70,8 +70,10 @@ def deserialize_json(data: dict) -> DomainNodesStatus:
     if data.get("StorageVolumeType") is not None:
         import capo_opensearch.types.volume_type
 
-        out["storage_volume_type"] = capo_opensearch.types.volume_type.deserialize_json(
-            data["StorageVolumeType"]
+        out["storage_volume_type"] = (
+            capo_opensearch.types.volume_type._deserialize_json(
+                data["StorageVolumeType"]
+            )
         )
     if data.get("StorageSize") is not None:
         out["storage_size"] = data["StorageSize"]

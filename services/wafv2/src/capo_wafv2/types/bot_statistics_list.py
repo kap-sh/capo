@@ -9,12 +9,12 @@ BotStatisticsList: TypeAlias = list["capo_wafv2.types.bot_statistics.BotStatisti
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BotStatisticsList:
+def _deserialize_aws_json_1_1(data: list) -> BotStatisticsList:
     import capo_wafv2.types.bot_statistics
 
     out: BotStatisticsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.bot_statistics.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.bot_statistics._deserialize_aws_json_1_1(item))
     return out

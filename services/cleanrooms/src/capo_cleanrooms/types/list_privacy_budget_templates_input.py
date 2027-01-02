@@ -22,6 +22,6 @@ class ListPrivacyBudgetTemplatesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrivacyBudgetTemplatesInput) -> dict:
+def _serialize_json(value: ListPrivacyBudgetTemplatesInput) -> dict:
     out: dict = {}
     return out

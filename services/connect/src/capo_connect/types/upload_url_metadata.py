@@ -22,7 +22,7 @@ class UploadUrlMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadUrlMetadata:
+def _deserialize_json(data: dict) -> UploadUrlMetadata:
     out: UploadUrlMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UploadUrlMetadata:
         import capo_connect.types.url_metadata_signed_headers
 
         out["headers_to_include"] = (
-            capo_connect.types.url_metadata_signed_headers.deserialize_json(
+            capo_connect.types.url_metadata_signed_headers._deserialize_json(
                 data["HeadersToInclude"]
             )
         )

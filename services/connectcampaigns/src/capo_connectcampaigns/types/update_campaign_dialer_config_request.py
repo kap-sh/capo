@@ -15,11 +15,11 @@ class UpdateCampaignDialerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignDialerConfigRequest) -> dict:
+def _serialize_json(value: UpdateCampaignDialerConfigRequest) -> dict:
     out: dict = {}
     import capo_connectcampaigns.types.dialer_config
 
-    out["dialerConfig"] = capo_connectcampaigns.types.dialer_config.serialize_json(
+    out["dialerConfig"] = capo_connectcampaigns.types.dialer_config._serialize_json(
         value["dialer_config"]
     )
     return out

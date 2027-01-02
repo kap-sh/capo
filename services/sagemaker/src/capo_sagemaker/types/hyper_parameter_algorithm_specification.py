@@ -26,7 +26,7 @@ class HyperParameterAlgorithmSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterAlgorithmSpecification) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterAlgorithmSpecification) -> dict:
     out: dict = {}
     if "training_image" in value:
         out["TrainingImage"] = value["training_image"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: HyperParameterAlgorithmSpecification) -> dict:
         import capo_sagemaker.types.training_input_mode
 
         out["TrainingInputMode"] = (
-            capo_sagemaker.types.training_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._serialize_aws_json_1_1(
                 value["training_input_mode"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: HyperParameterAlgorithmSpecification) -> dict:
         import capo_sagemaker.types.metric_definition_list
 
         out["MetricDefinitions"] = (
-            capo_sagemaker.types.metric_definition_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._serialize_aws_json_1_1(
                 value["metric_definitions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterAlgorithmSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterAlgorithmSpecification:
     out: HyperParameterAlgorithmSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TrainingImage") is not None:
         out["training_image"] = data["TrainingImage"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterAlgorithmSpecification
         import capo_sagemaker.types.training_input_mode
 
         out["training_input_mode"] = (
-            capo_sagemaker.types.training_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._deserialize_aws_json_1_1(
                 data["TrainingInputMode"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterAlgorithmSpecification
         import capo_sagemaker.types.metric_definition_list
 
         out["metric_definitions"] = (
-            capo_sagemaker.types.metric_definition_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._deserialize_aws_json_1_1(
                 data["MetricDefinitions"]
             )
         )

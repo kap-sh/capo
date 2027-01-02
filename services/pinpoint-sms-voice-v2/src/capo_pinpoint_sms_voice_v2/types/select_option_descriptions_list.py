@@ -11,7 +11,7 @@ SelectOptionDescriptionsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SelectOptionDescriptionsList:
+def _deserialize_aws_json_1_0(data: list) -> SelectOptionDescriptionsList:
     import capo_pinpoint_sms_voice_v2.types.select_option_description
 
     out: SelectOptionDescriptionsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SelectOptionDescriptionsList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.select_option_description.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_option_description._deserialize_aws_json_1_0(
                 item
             )
         )

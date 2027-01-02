@@ -24,52 +24,52 @@ class ComparativeOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparativeOrder) -> dict:
+def _serialize_json(value: ComparativeOrder) -> dict:
     out: dict = {}
     if "use_ordering" in value:
         import capo_quicksight.types.column_ordering_type
 
-        out["UseOrdering"] = capo_quicksight.types.column_ordering_type.serialize_json(
+        out["UseOrdering"] = capo_quicksight.types.column_ordering_type._serialize_json(
             value["use_ordering"]
         )
     if "specifed_order" in value:
         import capo_quicksight.types.string_list
 
-        out["SpecifedOrder"] = capo_quicksight.types.string_list.serialize_json(
+        out["SpecifedOrder"] = capo_quicksight.types.string_list._serialize_json(
             value["specifed_order"]
         )
     if "treat_undefined_specified_values" in value:
         import capo_quicksight.types.undefined_specified_value_type
 
         out["TreatUndefinedSpecifiedValues"] = (
-            capo_quicksight.types.undefined_specified_value_type.serialize_json(
+            capo_quicksight.types.undefined_specified_value_type._serialize_json(
                 value["treat_undefined_specified_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComparativeOrder:
+def _deserialize_json(data: dict) -> ComparativeOrder:
     out: ComparativeOrder = {}  # type: ignore[typeddict-item]
     if data.get("UseOrdering") is not None:
         import capo_quicksight.types.column_ordering_type
 
         out["use_ordering"] = (
-            capo_quicksight.types.column_ordering_type.deserialize_json(
+            capo_quicksight.types.column_ordering_type._deserialize_json(
                 data["UseOrdering"]
             )
         )
     if data.get("SpecifedOrder") is not None:
         import capo_quicksight.types.string_list
 
-        out["specifed_order"] = capo_quicksight.types.string_list.deserialize_json(
+        out["specifed_order"] = capo_quicksight.types.string_list._deserialize_json(
             data["SpecifedOrder"]
         )
     if data.get("TreatUndefinedSpecifiedValues") is not None:
         import capo_quicksight.types.undefined_specified_value_type
 
         out["treat_undefined_specified_values"] = (
-            capo_quicksight.types.undefined_specified_value_type.deserialize_json(
+            capo_quicksight.types.undefined_specified_value_type._deserialize_json(
                 data["TreatUndefinedSpecifiedValues"]
             )
         )

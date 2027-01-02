@@ -11,12 +11,12 @@ __listOfAutomatedDiscoveryAccountUpdate: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAutomatedDiscoveryAccountUpdate) -> list:
+def _serialize_json(value: __listOfAutomatedDiscoveryAccountUpdate) -> list:
     import capo_macie2.types.automated_discovery_account_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_macie2.types.automated_discovery_account_update.serialize_json(item)
+            capo_macie2.types.automated_discovery_account_update._serialize_json(item)
         )
     return out

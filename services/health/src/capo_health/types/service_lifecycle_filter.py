@@ -14,7 +14,7 @@ class ServiceLifecycleFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceLifecycleFilter) -> dict:
+def _serialize_aws_json_1_1(value: ServiceLifecycleFilter) -> dict:
     out: dict = {}
     if "service" in value:
         out["service"] = value["service"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: ServiceLifecycleFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceLifecycleFilter) -> dict:
+def _serialize_cbor(value: ServiceLifecycleFilter) -> dict:
     out: dict = {}
     if "service" in value:
         out["service"] = value["service"]

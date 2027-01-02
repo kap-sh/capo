@@ -31,7 +31,7 @@ class ProxySummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxySummary:
+def _deserialize_cbor(data: dict) -> ProxySummary:
     out: ProxySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> ProxySummary:
     if data.get("type") is not None:
         import capo_elb_proxy.types.proxy_type
 
-        out["type"] = capo_elb_proxy.types.proxy_type.deserialize_cbor(data["type"])
+        out["type"] = capo_elb_proxy.types.proxy_type._deserialize_cbor(data["type"])
     if data.get("dnsName") is not None:
         out["dns_name"] = data["dnsName"]
     if data.get("vpcId") is not None:
@@ -48,13 +48,13 @@ def deserialize_cbor(data: dict) -> ProxySummary:
     if data.get("status") is not None:
         import capo_elb_proxy.types.proxy_status
 
-        out["status"] = capo_elb_proxy.types.proxy_status.deserialize_cbor(
+        out["status"] = capo_elb_proxy.types.proxy_status._deserialize_cbor(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["created_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     return out

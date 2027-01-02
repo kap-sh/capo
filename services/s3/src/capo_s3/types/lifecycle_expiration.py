@@ -24,12 +24,12 @@ class LifecycleExpiration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LifecycleExpiration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LifecycleExpiration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "date" in value:
         import capo_s3.types.date
 
-        capo_s3.types.date.serialize_xml(value["date"], el, "Date")
+        capo_s3.types.date._serialize_xml(value["date"], el, "Date")
     if "days" in value:
         SubElement(el, "Days").text = str(value["days"])
     if "expired_object_delete_marker" in value:
@@ -38,13 +38,13 @@ def serialize_xml(value: LifecycleExpiration, parent: Element, tag: str) -> None
         )
 
 
-def deserialize_xml(el: Element) -> LifecycleExpiration:
+def _deserialize_xml(el: Element) -> LifecycleExpiration:
     out: LifecycleExpiration = {}  # type: ignore[typeddict-item]
     child_date = el.find("Date")
     if child_date is not None:
         import capo_s3.types.date
 
-        out["date"] = capo_s3.types.date.deserialize_xml(child_date)
+        out["date"] = capo_s3.types.date._deserialize_xml(child_date)
     child_days = el.find("Days")
     if child_days is not None:
         out["days"] = int(child_days.text or "")

@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_lightsail.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_lightsail.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_lightsail.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_lightsail.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_lightsail.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_lightsail.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationFailureException":
-            raise capo_lightsail.errors.operation_failure_exception.OperationFailureException.from_aws_json_1_1(
+            raise capo_lightsail.errors.operation_failure_exception.OperationFailureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RegionSetupInProgressException":
-            raise capo_lightsail.errors.region_setup_in_progress_exception.RegionSetupInProgressException.from_aws_json_1_1(
+            raise capo_lightsail.errors.region_setup_in_progress_exception.RegionSetupInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lightsail.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_lightsail.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnauthenticatedException":
-            raise capo_lightsail.errors.unauthenticated_exception.UnauthenticatedException.from_aws_json_1_1(
+            raise capo_lightsail.errors.unauthenticated_exception.UnauthenticatedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_auto_snapshots_result.GetAutoSnapshotsResult:
     out: capo_lightsail.types.get_auto_snapshots_result.GetAutoSnapshotsResult = (
-        capo_lightsail.types.get_auto_snapshots_result.deserialize_aws_json_1_1(
+        capo_lightsail.types.get_auto_snapshots_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.get_auto_snapshots_result.GetAutoSnapshotsResult:
     out: capo_lightsail.types.get_auto_snapshots_result.GetAutoSnapshotsResult = (
-        capo_lightsail.types.get_auto_snapshots_result.deserialize_aws_json_1_1(
+        capo_lightsail.types.get_auto_snapshots_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -135,7 +135,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Lightsail_20161128.GetAutoSnapshots"
     body: bytes | None = json.dumps(
-        capo_lightsail.types.get_auto_snapshots_request.serialize_aws_json_1_1(input_),
+        capo_lightsail.types.get_auto_snapshots_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

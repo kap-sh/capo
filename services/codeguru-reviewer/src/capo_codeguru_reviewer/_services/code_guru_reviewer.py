@@ -180,7 +180,7 @@ class CodeGuruReviewerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -261,7 +261,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateRepository")
         )
         input_: capo_codeguru_reviewer.types.associate_repository_request.AssociateRepositoryRequest = {
@@ -326,7 +326,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeReview")
         )
         input_: capo_codeguru_reviewer.types.create_code_review_request.CreateCodeReviewRequest = {
@@ -380,7 +380,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCodeReview")
         )
         input_: capo_codeguru_reviewer.types.describe_code_review_request.DescribeCodeReviewRequest = {
@@ -495,7 +495,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecommendationFeedback")
         )
         input_: capo_codeguru_reviewer.types.describe_recommendation_feedback_request.DescribeRecommendationFeedbackRequest = {
@@ -547,7 +547,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRepositoryAssociation")
         )
         input_: capo_codeguru_reviewer.types.describe_repository_association_request.DescribeRepositoryAssociationRequest = {
@@ -661,7 +661,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRepository")
         )
         input_: capo_codeguru_reviewer.types.disassociate_repository_request.DisassociateRepositoryRequest = {
@@ -727,7 +727,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeReviews")
         )
         input_: capo_codeguru_reviewer.types.list_code_reviews_request.ListCodeReviewsRequest = {
@@ -836,7 +836,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendationFeedback")
         )
         input_: capo_codeguru_reviewer.types.list_recommendation_feedback_request.ListRecommendationFeedbackRequest = {
@@ -933,7 +933,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_codeguru_reviewer.types.list_recommendations_request.ListRecommendationsRequest = {
@@ -1028,7 +1028,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositoryAssociations")
         )
         input_: capo_codeguru_reviewer.types.list_repository_associations_request.ListRepositoryAssociationsRequest = {}
@@ -1123,7 +1123,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codeguru_reviewer.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1176,7 +1176,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecommendationFeedback")
         )
         input_: capo_codeguru_reviewer.types.put_recommendation_feedback_request.PutRecommendationFeedbackRequest = {
@@ -1227,7 +1227,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codeguru_reviewer.types.tag_resource_request.TagResourceRequest = {
@@ -1277,7 +1277,7 @@ class CodeGuruReviewerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codeguru_reviewer.types.untag_resource_request.UntagResourceRequest = {

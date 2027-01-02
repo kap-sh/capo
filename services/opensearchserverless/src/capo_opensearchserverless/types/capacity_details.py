@@ -18,7 +18,7 @@ class CapacityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapacityDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CapacityDetails:
     out: CapacityDetails = {}  # type: ignore[typeddict-item]
     if data.get("capacityInOcu") is not None:
         out["capacity_in_ocu"] = float(data["capacityInOcu"])

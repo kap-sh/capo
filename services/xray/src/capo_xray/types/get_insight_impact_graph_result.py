@@ -31,37 +31,37 @@ class GetInsightImpactGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInsightImpactGraphResult:
+def _deserialize_json(data: dict) -> GetInsightImpactGraphResult:
     out: GetInsightImpactGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_xray.types.timestamp._deserialize_json(data["EndTime"])
     if data.get("ServiceGraphStartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["service_graph_start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["service_graph_start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["ServiceGraphStartTime"]
         )
     if data.get("ServiceGraphEndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["service_graph_end_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["service_graph_end_time"] = capo_xray.types.timestamp._deserialize_json(
             data["ServiceGraphEndTime"]
         )
     if data.get("Services") is not None:
         import capo_xray.types.insight_impact_graph_service_list
 
         out["services"] = (
-            capo_xray.types.insight_impact_graph_service_list.deserialize_json(
+            capo_xray.types.insight_impact_graph_service_list._deserialize_json(
                 data["Services"]
             )
         )

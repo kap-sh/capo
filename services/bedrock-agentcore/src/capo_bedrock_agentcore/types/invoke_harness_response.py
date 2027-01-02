@@ -13,7 +13,7 @@ class InvokeHarnessResponse(TypedDict, closed=True):
     """<p>The streaming output from the harness invocation.</p>"""
 
 
-def redact_sensitive(value: InvokeHarnessResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeHarnessResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream" in value:
         out["stream"] = "*** Streaming Data Redacted ***"

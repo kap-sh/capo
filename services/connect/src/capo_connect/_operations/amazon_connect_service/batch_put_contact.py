@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connect.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connect.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "IdempotencyException":
-            raise capo_connect.errors.idempotency_exception.IdempotencyException.from_json(
+            raise capo_connect.errors.idempotency_exception.IdempotencyException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_connect.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_connect.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.batch_put_contact_response.BatchPutContactResponse:
     out: capo_connect.types.batch_put_contact_response.BatchPutContactResponse = (
-        capo_connect.types.batch_put_contact_response.deserialize_json(
+        capo_connect.types.batch_put_contact_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.batch_put_contact_response.BatchPutContactResponse:
     out: capo_connect.types.batch_put_contact_response.BatchPutContactResponse = (
-        capo_connect.types.batch_put_contact_response.deserialize_json(
+        capo_connect.types.batch_put_contact_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -132,7 +132,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_connect.types.batch_put_contact_request.serialize_json(input_),
+        capo_connect.types.batch_put_contact_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

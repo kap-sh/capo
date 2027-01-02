@@ -17,7 +17,7 @@ class StepDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StepDependency:
+def _deserialize_json(data: dict) -> StepDependency:
     out: StepDependency = {}  # type: ignore[typeddict-item]
     if data.get("stepId") is not None:
         out["step_id"] = data["stepId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> StepDependency:
         import capo_deadline.types.dependency_consumer_resolution_status
 
         out["status"] = (
-            capo_deadline.types.dependency_consumer_resolution_status.deserialize_json(
+            capo_deadline.types.dependency_consumer_resolution_status._deserialize_json(
                 data["status"]
             )
         )

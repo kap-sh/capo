@@ -17,14 +17,14 @@ class UpdateProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     if "certificate_ids" in value:
         import capo_transfer.types.certificate_ids
 
         out["CertificateIds"] = (
-            capo_transfer.types.certificate_ids.serialize_aws_json_1_1(
+            capo_transfer.types.certificate_ids._serialize_aws_json_1_1(
                 value["certificate_ids"]
             )
         )

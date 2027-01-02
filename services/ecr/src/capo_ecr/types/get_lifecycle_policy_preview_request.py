@@ -33,7 +33,7 @@ class GetLifecyclePolicyPreviewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewRequest) -> dict:
     if "image_ids" in value:
         import capo_ecr.types.image_identifier_list
 
-        out["imageIds"] = capo_ecr.types.image_identifier_list.serialize_aws_json_1_1(
+        out["imageIds"] = capo_ecr.types.image_identifier_list._serialize_aws_json_1_1(
             value["image_ids"]
         )
     if "next_token" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewRequest) -> dict:
         import capo_ecr.types.lifecycle_policy_preview_filter
 
         out["filter"] = (
-            capo_ecr.types.lifecycle_policy_preview_filter.serialize_aws_json_1_1(
+            capo_ecr.types.lifecycle_policy_preview_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

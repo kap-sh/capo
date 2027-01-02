@@ -18,7 +18,7 @@ class WindowMaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WindowMaintenanceSchedule:
+def _deserialize_json(data: dict) -> WindowMaintenanceSchedule:
     out: WindowMaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import datetime

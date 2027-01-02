@@ -13,19 +13,23 @@ ImageUsageReportEntryList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageUsageReportEntryList:
+def _deserialize_ec2_query(el: Element) -> ImageUsageReportEntryList:
     import capo_ec2.types.image_usage_report_entry
 
     out: ImageUsageReportEntryList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.image_usage_report_entry.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.image_usage_report_entry._deserialize_ec2_query(child)
+        )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageUsageReportEntryList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ImageUsageReportEntryList:
     import capo_ec2.types.image_usage_report_entry
 
     out: ImageUsageReportEntryList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.image_usage_report_entry.deserialize_ec2_query(child))
+        out.append(
+            capo_ec2.types.image_usage_report_entry._deserialize_ec2_query(child)
+        )
     return out

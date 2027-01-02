@@ -16,7 +16,7 @@ class DeleteCodeSecurityScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeSecurityScanConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteCodeSecurityScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     return out

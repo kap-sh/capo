@@ -17,12 +17,12 @@ class Deployments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployments:
+def _deserialize_json(data: dict) -> Deployments:
     out: Deployments = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_appconfig.types.deployment_list
 
-        out["items"] = capo_appconfig.types.deployment_list.deserialize_json(
+        out["items"] = capo_appconfig.types.deployment_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

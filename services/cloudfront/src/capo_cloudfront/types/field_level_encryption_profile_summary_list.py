@@ -13,20 +13,20 @@ FieldLevelEncryptionProfileSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummaryList:
+def _deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummaryList:
     import capo_cloudfront.types.field_level_encryption_profile_summary
 
     out: FieldLevelEncryptionProfileSummaryList = []
     for child in el.findall("FieldLevelEncryptionProfileSummary"):
         out.append(
-            capo_cloudfront.types.field_level_encryption_profile_summary.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption_profile_summary._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(
+def _deserialize_xml_flat(
     parent: Element, tag: str
 ) -> FieldLevelEncryptionProfileSummaryList:
     import capo_cloudfront.types.field_level_encryption_profile_summary
@@ -34,7 +34,7 @@ def deserialize_xml_flat(
     out: FieldLevelEncryptionProfileSummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.field_level_encryption_profile_summary.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption_profile_summary._deserialize_xml(
                 child
             )
         )

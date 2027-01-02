@@ -9,9 +9,9 @@ DataSetImportMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetImportMode) -> str:
+def _serialize_json(value: DataSetImportMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSetImportMode:
+def _deserialize_json(data: str) -> DataSetImportMode:
     return cast(DataSetImportMode, data)

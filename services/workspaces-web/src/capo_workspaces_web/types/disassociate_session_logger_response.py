@@ -8,6 +8,6 @@ class DisassociateSessionLoggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateSessionLoggerResponse:
+def _deserialize_json(data: dict) -> DisassociateSessionLoggerResponse:
     out: DisassociateSessionLoggerResponse = {}  # type: ignore[typeddict-item]
     return out

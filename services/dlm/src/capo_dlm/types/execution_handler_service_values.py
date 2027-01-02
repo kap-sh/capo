@@ -6,9 +6,9 @@ ExecutionHandlerServiceValues: TypeAlias = Literal["AWS_SYSTEMS_MANAGER",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionHandlerServiceValues) -> str:
+def _serialize_json(value: ExecutionHandlerServiceValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExecutionHandlerServiceValues:
+def _deserialize_json(data: str) -> ExecutionHandlerServiceValues:
     return cast(ExecutionHandlerServiceValues, data)

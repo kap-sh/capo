@@ -45,13 +45,13 @@ class InstrumentationConfigurationWithoutServiceEnv(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEnv:
+def _deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEnv:
     out: InstrumentationConfigurationWithoutServiceEnv = {}  # type: ignore[typeddict-item]
     if data.get("InstrumentationType") is not None:
         import capo_application_signals.types.instrumentation_type
 
         out["instrumentation_type"] = (
-            capo_application_signals.types.instrumentation_type.deserialize_json(
+            capo_application_signals.types.instrumentation_type._deserialize_json(
                 data["InstrumentationType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
         import capo_application_signals.types.dynamic_instrumentation_signal_type
 
         out["signal_type"] = (
-            capo_application_signals.types.dynamic_instrumentation_signal_type.deserialize_json(
+            capo_application_signals.types.dynamic_instrumentation_signal_type._deserialize_json(
                 data["SignalType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
     if data.get("Location") is not None:
         import capo_application_signals.types.location
 
-        out["location"] = capo_application_signals.types.location.deserialize_json(
+        out["location"] = capo_application_signals.types.location._deserialize_json(
             data["Location"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
         import capo_application_signals.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["ExpiresAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
         import capo_application_signals.types.dynamic_instrumentation_attribute_filters
 
         out["attribute_filters"] = (
-            capo_application_signals.types.dynamic_instrumentation_attribute_filters.deserialize_json(
+            capo_application_signals.types.dynamic_instrumentation_attribute_filters._deserialize_json(
                 data["AttributeFilters"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
         import capo_application_signals.types.capture_configuration
 
         out["capture_configuration"] = (
-            capo_application_signals.types.capture_configuration.deserialize_json(
+            capo_application_signals.types.capture_configuration._deserialize_json(
                 data["CaptureConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEn
         import capo_application_signals.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )

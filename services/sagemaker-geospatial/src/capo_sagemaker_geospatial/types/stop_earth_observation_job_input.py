@@ -14,7 +14,7 @@ class StopEarthObservationJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopEarthObservationJobInput) -> dict:
+def _serialize_json(value: StopEarthObservationJobInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out

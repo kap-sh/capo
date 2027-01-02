@@ -11,7 +11,7 @@ RetrievalInstructionVersionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetrievalInstructionVersionSummaries:
+def _deserialize_json(data: list) -> RetrievalInstructionVersionSummaries:
     import capo_bedrock_agent.types.retrieval_instruction_version_summary
 
     out: RetrievalInstructionVersionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RetrievalInstructionVersionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.retrieval_instruction_version_summary.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_version_summary._deserialize_json(
                 item
             )
         )

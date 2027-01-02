@@ -11,5 +11,5 @@ AmiProductEntityIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiProductEntityIdFilterValueList) -> list:
+def _serialize_json(value: AmiProductEntityIdFilterValueList) -> list:
     return list(value)

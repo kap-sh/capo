@@ -18,7 +18,7 @@ class FilterStringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterStringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FilterStringConfiguration) -> dict:
     out: dict = {}
     out["QueryParameterName"] = value["query_parameter_name"]
     if "quote_string_values" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: FilterStringConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterStringConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FilterStringConfiguration:
     out: FilterStringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("QueryParameterName") is not None:
         out["query_parameter_name"] = data["QueryParameterName"]

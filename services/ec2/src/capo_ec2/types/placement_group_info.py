@@ -18,14 +18,14 @@ class PlacementGroupInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PlacementGroupInfo:
+def _deserialize_ec2_query(el: Element) -> PlacementGroupInfo:
     out: PlacementGroupInfo = {}  # type: ignore[typeddict-item]
     child_supported_strategies = el.find("supportedStrategies")
     if child_supported_strategies is not None:
         import capo_ec2.types.placement_group_strategy_list
 
         out["supported_strategies"] = (
-            capo_ec2.types.placement_group_strategy_list.deserialize_ec2_query(
+            capo_ec2.types.placement_group_strategy_list._deserialize_ec2_query(
                 child_supported_strategies
             )
         )

@@ -16,7 +16,7 @@ class FailoverShardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailoverShardRequest) -> dict:
+def _serialize_aws_json_1_1(value: FailoverShardRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["ShardName"] = value["shard_name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: FailoverShardRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailoverShardRequest) -> dict:
+def _serialize_cbor(value: FailoverShardRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["ShardName"] = value["shard_name"]

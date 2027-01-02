@@ -10,9 +10,9 @@ RedshiftResultFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftResultFormat) -> str:
+def _serialize_aws_json_1_1(value: RedshiftResultFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RedshiftResultFormat:
+def _deserialize_aws_json_1_1(data: str) -> RedshiftResultFormat:
     return cast(RedshiftResultFormat, data)

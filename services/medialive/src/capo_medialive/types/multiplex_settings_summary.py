@@ -16,7 +16,7 @@ class MultiplexSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiplexSettingsSummary:
+def _deserialize_json(data: dict) -> MultiplexSettingsSummary:
     out: MultiplexSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("transportStreamBitrate") is not None:
         out["transport_stream_bitrate"] = data["transportStreamBitrate"]

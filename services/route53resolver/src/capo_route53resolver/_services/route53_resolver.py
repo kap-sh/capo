@@ -345,7 +345,7 @@ class Route53ResolverClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -434,7 +434,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.associate_firewall_rule_group_request.AssociateFirewallRuleGroupRequest = {
@@ -498,7 +498,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResolverEndpointIpAddress")
         )
         input_: capo_route53resolver.types.associate_resolver_endpoint_ip_address_request.AssociateResolverEndpointIpAddressRequest = {
@@ -553,7 +553,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResolverQueryLogConfig")
         )
         input_: capo_route53resolver.types.associate_resolver_query_log_config_request.AssociateResolverQueryLogConfigRequest = {
@@ -611,7 +611,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResolverRule")
         )
         input_: capo_route53resolver.types.associate_resolver_rule_request.AssociateResolverRuleRequest = {
@@ -663,7 +663,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateFirewallRule")
         )
         input_: capo_route53resolver.types.batch_create_firewall_rule_request.BatchCreateFirewallRuleRequest = {
@@ -712,7 +712,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteFirewallRule")
         )
         input_: capo_route53resolver.types.batch_delete_firewall_rule_request.BatchDeleteFirewallRuleRequest = {
@@ -761,7 +761,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateFirewallRule")
         )
         input_: capo_route53resolver.types.batch_update_firewall_rule_request.BatchUpdateFirewallRuleRequest = {
@@ -816,7 +816,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewallDomainList")
         )
         input_: capo_route53resolver.types.create_firewall_domain_list_request.CreateFirewallDomainListRequest = {
@@ -919,7 +919,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewallRule")
         )
         input_: capo_route53resolver.types.create_firewall_rule_request.CreateFirewallRuleRequest = {
@@ -1002,7 +1002,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.create_firewall_rule_group_request.CreateFirewallRuleGroupRequest = {
@@ -1069,7 +1069,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOutpostResolver")
         )
         input_: capo_route53resolver.types.create_outpost_resolver_request.CreateOutpostResolverRequest = {
@@ -1170,7 +1170,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResolverEndpoint")
         )
         input_: capo_route53resolver.types.create_resolver_endpoint_request.CreateResolverEndpointRequest = {
@@ -1255,7 +1255,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResolverQueryLogConfig")
         )
         input_: capo_route53resolver.types.create_resolver_query_log_config_request.CreateResolverQueryLogConfigRequest = {
@@ -1336,7 +1336,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResolverRule")
         )
         input_: capo_route53resolver.types.create_resolver_rule_request.CreateResolverRuleRequest = {
@@ -1398,7 +1398,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallDomainList")
         )
         input_: capo_route53resolver.types.delete_firewall_domain_list_request.DeleteFirewallDomainListRequest = {
@@ -1457,7 +1457,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallRule")
         )
         input_: capo_route53resolver.types.delete_firewall_rule_request.DeleteFirewallRuleRequest = {
@@ -1513,7 +1513,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.delete_firewall_rule_group_request.DeleteFirewallRuleGroupRequest = {
@@ -1563,7 +1563,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOutpostResolver")
         )
         input_: capo_route53resolver.types.delete_outpost_resolver_request.DeleteOutpostResolverRequest = {
@@ -1613,7 +1613,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResolverEndpoint")
         )
         input_: capo_route53resolver.types.delete_resolver_endpoint_request.DeleteResolverEndpointRequest = {
@@ -1663,7 +1663,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResolverQueryLogConfig")
         )
         input_: capo_route53resolver.types.delete_resolver_query_log_config_request.DeleteResolverQueryLogConfigRequest = {
@@ -1714,7 +1714,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResolverRule")
         )
         input_: capo_route53resolver.types.delete_resolver_rule_request.DeleteResolverRuleRequest = {
@@ -1764,7 +1764,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.disassociate_firewall_rule_group_request.DisassociateFirewallRuleGroupRequest = {
@@ -1817,7 +1817,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResolverEndpointIpAddress")
         )
         input_: capo_route53resolver.types.disassociate_resolver_endpoint_ip_address_request.DisassociateResolverEndpointIpAddressRequest = {
@@ -1870,7 +1870,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResolverQueryLogConfig")
         )
         input_: capo_route53resolver.types.disassociate_resolver_query_log_config_request.DisassociateResolverQueryLogConfigRequest = {
@@ -1923,7 +1923,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResolverRule")
         )
         input_: capo_route53resolver.types.disassociate_resolver_rule_request.DisassociateResolverRuleRequest = {
@@ -1973,7 +1973,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFirewallConfig")
         )
         input_: capo_route53resolver.types.get_firewall_config_request.GetFirewallConfigRequest = {
@@ -2021,7 +2021,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFirewallDomainList")
         )
         input_: capo_route53resolver.types.get_firewall_domain_list_request.GetFirewallDomainListRequest = {
@@ -2069,7 +2069,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFirewallRuleGroup")
         )
         input_: capo_route53resolver.types.get_firewall_rule_group_request.GetFirewallRuleGroupRequest = {
@@ -2117,7 +2117,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFirewallRuleGroupAssociation")
         )
         input_: capo_route53resolver.types.get_firewall_rule_group_association_request.GetFirewallRuleGroupAssociationRequest = {
@@ -2166,7 +2166,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFirewallRuleGroupPolicy")
         )
         input_: capo_route53resolver.types.get_firewall_rule_group_policy_request.GetFirewallRuleGroupPolicyRequest = {
@@ -2215,7 +2215,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOutpostResolver")
         )
         input_: capo_route53resolver.types.get_outpost_resolver_request.GetOutpostResolverRequest = {
@@ -2265,7 +2265,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverConfig")
         )
         input_: capo_route53resolver.types.get_resolver_config_request.GetResolverConfigRequest = {
@@ -2315,7 +2315,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverDnssecConfig")
         )
         input_: capo_route53resolver.types.get_resolver_dnssec_config_request.GetResolverDnssecConfigRequest = {
@@ -2364,7 +2364,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverEndpoint")
         )
         input_: capo_route53resolver.types.get_resolver_endpoint_request.GetResolverEndpointRequest = {
@@ -2414,7 +2414,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverQueryLogConfig")
         )
         input_: capo_route53resolver.types.get_resolver_query_log_config_request.GetResolverQueryLogConfigRequest = {
@@ -2464,7 +2464,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverQueryLogConfigAssociation")
         )
         input_: capo_route53resolver.types.get_resolver_query_log_config_association_request.GetResolverQueryLogConfigAssociationRequest = {
@@ -2513,7 +2513,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverQueryLogConfigPolicy")
         )
         input_: capo_route53resolver.types.get_resolver_query_log_config_policy_request.GetResolverQueryLogConfigPolicyRequest = {
@@ -2564,7 +2564,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverRule")
         )
         input_: capo_route53resolver.types.get_resolver_rule_request.GetResolverRuleRequest = {
@@ -2613,7 +2613,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverRuleAssociation")
         )
         input_: capo_route53resolver.types.get_resolver_rule_association_request.GetResolverRuleAssociationRequest = {
@@ -2661,7 +2661,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolverRulePolicy")
         )
         input_: capo_route53resolver.types.get_resolver_rule_policy_request.GetResolverRulePolicyRequest = {
@@ -2716,7 +2716,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportFirewallDomains")
         )
         input_: capo_route53resolver.types.import_firewall_domains_request.ImportFirewallDomainsRequest = {
@@ -2770,7 +2770,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallConfigs")
         )
         input_: capo_route53resolver.types.list_firewall_configs_request.ListFirewallConfigsRequest = {}
@@ -2848,7 +2848,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallDomainLists")
         )
         input_: capo_route53resolver.types.list_firewall_domain_lists_request.ListFirewallDomainListsRequest = {}
@@ -2929,7 +2929,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallDomains")
         )
         input_: capo_route53resolver.types.list_firewall_domains_request.ListFirewallDomainsRequest = {
@@ -3026,7 +3026,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallRuleDomains")
         )
         input_: capo_route53resolver.types.list_firewall_rule_domains_request.ListFirewallRuleDomainsRequest = {
@@ -3138,7 +3138,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallRuleGroupAssociations")
         )
         input_: capo_route53resolver.types.list_firewall_rule_group_associations_request.ListFirewallRuleGroupAssociationsRequest = {}
@@ -3236,7 +3236,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallRuleGroups")
         )
         input_: capo_route53resolver.types.list_firewall_rule_groups_request.ListFirewallRuleGroupsRequest = {}
@@ -3321,7 +3321,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallRules")
         )
         input_: capo_route53resolver.types.list_firewall_rules_request.ListFirewallRulesRequest = {
@@ -3415,7 +3415,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFirewallRuleTypes")
         )
         input_: capo_route53resolver.types.list_firewall_rule_types_request.ListFirewallRuleTypesRequest = {}
@@ -3504,7 +3504,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOutpostResolvers")
         )
         input_: capo_route53resolver.types.list_outpost_resolvers_request.ListOutpostResolversRequest = {}
@@ -3591,7 +3591,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverConfigs")
         )
         input_: capo_route53resolver.types.list_resolver_configs_request.ListResolverConfigsRequest = {}
@@ -3673,7 +3673,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverDnssecConfigs")
         )
         input_: capo_route53resolver.types.list_resolver_dnssec_configs_request.ListResolverDnssecConfigsRequest = {}
@@ -3759,7 +3759,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverEndpointIpAddresses")
         )
         input_: capo_route53resolver.types.list_resolver_endpoint_ip_addresses_request.ListResolverEndpointIpAddressesRequest = {
@@ -3845,7 +3845,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverEndpoints")
         )
         input_: capo_route53resolver.types.list_resolver_endpoints_request.ListResolverEndpointsRequest = {}
@@ -3935,7 +3935,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverQueryLogConfigAssociations")
         )
         input_: capo_route53resolver.types.list_resolver_query_log_config_associations_request.ListResolverQueryLogConfigAssociationsRequest = {}
@@ -4035,7 +4035,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverQueryLogConfigs")
         )
         input_: capo_route53resolver.types.list_resolver_query_log_configs_request.ListResolverQueryLogConfigsRequest = {}
@@ -4129,7 +4129,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverRuleAssociations")
         )
         input_: capo_route53resolver.types.list_resolver_rule_associations_request.ListResolverRuleAssociationsRequest = {}
@@ -4215,7 +4215,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolverRules")
         )
         input_: capo_route53resolver.types.list_resolver_rules_request.ListResolverRulesRequest = {}
@@ -4302,7 +4302,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_route53resolver.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4383,7 +4383,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFirewallRuleGroupPolicy")
         )
         input_: capo_route53resolver.types.put_firewall_rule_group_policy_request.PutFirewallRuleGroupPolicyRequest = {
@@ -4436,7 +4436,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResolverQueryLogConfigPolicy")
         )
         input_: capo_route53resolver.types.put_resolver_query_log_config_policy_request.PutResolverQueryLogConfigPolicyRequest = {
@@ -4488,7 +4488,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResolverRulePolicy")
         )
         input_: capo_route53resolver.types.put_resolver_rule_policy_request.PutResolverRulePolicyRequest = {
@@ -4543,7 +4543,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_route53resolver.types.tag_resource_request.TagResourceRequest = {
@@ -4596,7 +4596,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_route53resolver.types.untag_resource_request.UntagResourceRequest = {
@@ -4648,7 +4648,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallConfig")
         )
         input_: capo_route53resolver.types.update_firewall_config_request.UpdateFirewallConfigRequest = {
@@ -4704,7 +4704,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallDomains")
         )
         input_: capo_route53resolver.types.update_firewall_domains_request.UpdateFirewallDomainsRequest = {
@@ -4804,7 +4804,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallRule")
         )
         input_: capo_route53resolver.types.update_firewall_rule_request.UpdateFirewallRuleRequest = {
@@ -4892,7 +4892,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFirewallRuleGroupAssociation")
         )
         input_: capo_route53resolver.types.update_firewall_rule_group_association_request.UpdateFirewallRuleGroupAssociationRequest = {
@@ -4961,7 +4961,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOutpostResolver")
         )
         input_: capo_route53resolver.types.update_outpost_resolver_request.UpdateOutpostResolverRequest = {
@@ -5022,7 +5022,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResolverConfig")
         )
         input_: capo_route53resolver.types.update_resolver_config_request.UpdateResolverConfigRequest = {
@@ -5075,7 +5075,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResolverDnssecConfig")
         )
         input_: capo_route53resolver.types.update_resolver_dnssec_config_request.UpdateResolverDnssecConfigRequest = {
@@ -5156,7 +5156,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResolverEndpoint")
         )
         input_: capo_route53resolver.types.update_resolver_endpoint_request.UpdateResolverEndpointRequest = {
@@ -5228,7 +5228,7 @@ class Route53ResolverClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResolverRule")
         )
         input_: capo_route53resolver.types.update_resolver_rule_request.UpdateResolverRuleRequest = {

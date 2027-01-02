@@ -17,27 +17,27 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.include
 
-    out["Include"] = capo_customer_profiles.types.include.serialize_json(
+    out["Include"] = capo_customer_profiles.types.include._serialize_json(
         value["include"]
     )
     import capo_customer_profiles.types.group_list
 
-    out["Groups"] = capo_customer_profiles.types.group_list.serialize_json(
+    out["Groups"] = capo_customer_profiles.types.group_list._serialize_json(
         value["groups"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Filter:
+def _deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Include") is not None:
         import capo_customer_profiles.types.include
 
-        out["include"] = capo_customer_profiles.types.include.deserialize_json(
+        out["include"] = capo_customer_profiles.types.include._deserialize_json(
             data["Include"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Filter:
     if data.get("Groups") is not None:
         import capo_customer_profiles.types.group_list
 
-        out["groups"] = capo_customer_profiles.types.group_list.deserialize_json(
+        out["groups"] = capo_customer_profiles.types.group_list._deserialize_json(
             data["Groups"]
         )
     else:

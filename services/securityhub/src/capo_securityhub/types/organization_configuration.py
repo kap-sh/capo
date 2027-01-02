@@ -26,13 +26,13 @@ class OrganizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationConfiguration) -> dict:
+def _serialize_json(value: OrganizationConfiguration) -> dict:
     out: dict = {}
     if "configuration_type" in value:
         import capo_securityhub.types.organization_configuration_configuration_type
 
         out["ConfigurationType"] = (
-            capo_securityhub.types.organization_configuration_configuration_type.serialize_json(
+            capo_securityhub.types.organization_configuration_configuration_type._serialize_json(
                 value["configuration_type"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: OrganizationConfiguration) -> dict:
         import capo_securityhub.types.organization_configuration_status
 
         out["Status"] = (
-            capo_securityhub.types.organization_configuration_status.serialize_json(
+            capo_securityhub.types.organization_configuration_status._serialize_json(
                 value["status"]
             )
         )
@@ -49,13 +49,13 @@ def serialize_json(value: OrganizationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OrganizationConfiguration:
+def _deserialize_json(data: dict) -> OrganizationConfiguration:
     out: OrganizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:
         import capo_securityhub.types.organization_configuration_configuration_type
 
         out["configuration_type"] = (
-            capo_securityhub.types.organization_configuration_configuration_type.deserialize_json(
+            capo_securityhub.types.organization_configuration_configuration_type._deserialize_json(
                 data["ConfigurationType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> OrganizationConfiguration:
         import capo_securityhub.types.organization_configuration_status
 
         out["status"] = (
-            capo_securityhub.types.organization_configuration_status.deserialize_json(
+            capo_securityhub.types.organization_configuration_status._deserialize_json(
                 data["Status"]
             )
         )

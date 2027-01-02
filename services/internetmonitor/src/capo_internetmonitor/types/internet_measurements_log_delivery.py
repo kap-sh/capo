@@ -14,23 +14,23 @@ class InternetMeasurementsLogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternetMeasurementsLogDelivery) -> dict:
+def _serialize_json(value: InternetMeasurementsLogDelivery) -> dict:
     out: dict = {}
     if "s3_config" in value:
         import capo_internetmonitor.types.s3_config
 
-        out["S3Config"] = capo_internetmonitor.types.s3_config.serialize_json(
+        out["S3Config"] = capo_internetmonitor.types.s3_config._serialize_json(
             value["s3_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InternetMeasurementsLogDelivery:
+def _deserialize_json(data: dict) -> InternetMeasurementsLogDelivery:
     out: InternetMeasurementsLogDelivery = {}  # type: ignore[typeddict-item]
     if data.get("S3Config") is not None:
         import capo_internetmonitor.types.s3_config
 
-        out["s3_config"] = capo_internetmonitor.types.s3_config.deserialize_json(
+        out["s3_config"] = capo_internetmonitor.types.s3_config._deserialize_json(
             data["S3Config"]
         )
     return out

@@ -36,13 +36,13 @@ class VideoOverlayInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayInput) -> dict:
+def _serialize_json(value: VideoOverlayInput) -> dict:
     out: dict = {}
     if "audio_selectors" in value:
         import capo_mediaconvert.types.__map_of_audio_selector
 
         out["audioSelectors"] = (
-            capo_mediaconvert.types.__map_of_audio_selector.serialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector._serialize_json(
                 value["audio_selectors"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: VideoOverlayInput) -> dict:
         import capo_mediaconvert.types.__list_of_video_overlay_input_clipping
 
         out["inputClippings"] = (
-            capo_mediaconvert.types.__list_of_video_overlay_input_clipping.serialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay_input_clipping._serialize_json(
                 value["input_clippings"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: VideoOverlayInput) -> dict:
         import capo_mediaconvert.types.input_timecode_source
 
         out["timecodeSource"] = (
-            capo_mediaconvert.types.input_timecode_source.serialize_json(
+            capo_mediaconvert.types.input_timecode_source._serialize_json(
                 value["timecode_source"]
             )
         )
@@ -69,13 +69,13 @@ def serialize_json(value: VideoOverlayInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlayInput:
+def _deserialize_json(data: dict) -> VideoOverlayInput:
     out: VideoOverlayInput = {}  # type: ignore[typeddict-item]
     if data.get("audioSelectors") is not None:
         import capo_mediaconvert.types.__map_of_audio_selector
 
         out["audio_selectors"] = (
-            capo_mediaconvert.types.__map_of_audio_selector.deserialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector._deserialize_json(
                 data["audioSelectors"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> VideoOverlayInput:
         import capo_mediaconvert.types.__list_of_video_overlay_input_clipping
 
         out["input_clippings"] = (
-            capo_mediaconvert.types.__list_of_video_overlay_input_clipping.deserialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay_input_clipping._deserialize_json(
                 data["inputClippings"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> VideoOverlayInput:
         import capo_mediaconvert.types.input_timecode_source
 
         out["timecode_source"] = (
-            capo_mediaconvert.types.input_timecode_source.deserialize_json(
+            capo_mediaconvert.types.input_timecode_source._deserialize_json(
                 data["timecodeSource"]
             )
         )

@@ -11,7 +11,7 @@ class EksAddOnOperatingSystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EksAddOnOperatingSystem:
+def _deserialize_json(data: dict) -> EksAddOnOperatingSystem:
     out: EksAddOnOperatingSystem = {}  # type: ignore[typeddict-item]
     if data.get("operatingSystemFamilyName") is not None:
         out["operating_system_family_name"] = data["operatingSystemFamilyName"]

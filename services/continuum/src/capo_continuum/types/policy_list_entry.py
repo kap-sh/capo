@@ -28,12 +28,12 @@ PolicyListEntry: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyListEntry:
+def _deserialize_json(data: dict) -> PolicyListEntry:
     if data.get("policy") is not None:
         import capo_continuum.types.policy_summary
 
         return {
-            "policy": capo_continuum.types.policy_summary.deserialize_json(
+            "policy": capo_continuum.types.policy_summary._deserialize_json(
                 data["policy"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> PolicyListEntry:
         import capo_continuum.types.managed_policy_summary
 
         return {
-            "managedPolicy": capo_continuum.types.managed_policy_summary.deserialize_json(
+            "managedPolicy": capo_continuum.types.managed_policy_summary._deserialize_json(
                 data["managedPolicy"]
             )
         }

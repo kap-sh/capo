@@ -84,7 +84,7 @@ class BatchGetStepItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetStepItem:
+def _deserialize_json(data: dict) -> BatchGetStepItem:
     out: BatchGetStepItem = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
         import capo_deadline.types.step_lifecycle_status
 
         out["lifecycle_status"] = (
-            capo_deadline.types.step_lifecycle_status.deserialize_json(
+            capo_deadline.types.step_lifecycle_status._deserialize_json(
                 data["lifecycleStatus"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
     if data.get("taskRunStatus") is not None:
         import capo_deadline.types.task_run_status
 
-        out["task_run_status"] = capo_deadline.types.task_run_status.deserialize_json(
+        out["task_run_status"] = capo_deadline.types.task_run_status._deserialize_json(
             data["taskRunStatus"]
         )
     else:
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
         import capo_deadline.types.task_run_status_counts
 
         out["task_run_status_counts"] = (
-            capo_deadline.types.task_run_status_counts.deserialize_json(
+            capo_deadline.types.task_run_status_counts._deserialize_json(
                 data["taskRunStatusCounts"]
             )
         )
@@ -150,14 +150,14 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
         import capo_deadline.types.step_target_task_run_status
 
         out["target_task_run_status"] = (
-            capo_deadline.types.step_target_task_run_status.deserialize_json(
+            capo_deadline.types.step_target_task_run_status._deserialize_json(
                 data["targetTaskRunStatus"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -179,18 +179,20 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("dependencyCounts") is not None:
         import capo_deadline.types.dependency_counts
 
         out["dependency_counts"] = (
-            capo_deadline.types.dependency_counts.deserialize_json(
+            capo_deadline.types.dependency_counts._deserialize_json(
                 data["dependencyCounts"]
             )
         )
@@ -198,14 +200,14 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
         import capo_deadline.types.step_required_capabilities
 
         out["required_capabilities"] = (
-            capo_deadline.types.step_required_capabilities.deserialize_json(
+            capo_deadline.types.step_required_capabilities._deserialize_json(
                 data["requiredCapabilities"]
             )
         )
     if data.get("parameterSpace") is not None:
         import capo_deadline.types.parameter_space
 
-        out["parameter_space"] = capo_deadline.types.parameter_space.deserialize_json(
+        out["parameter_space"] = capo_deadline.types.parameter_space._deserialize_json(
             data["parameterSpace"]
         )
     if data.get("description") is not None:
@@ -213,7 +215,7 @@ def deserialize_json(data: dict) -> BatchGetStepItem:
     return out
 
 
-def redact_sensitive(value: BatchGetStepItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetStepItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

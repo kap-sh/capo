@@ -16,7 +16,7 @@ class ExportTransitGatewayRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportTransitGatewayRoutesResult:
+def _deserialize_ec2_query(el: Element) -> ExportTransitGatewayRoutesResult:
     out: ExportTransitGatewayRoutesResult = {}  # type: ignore[typeddict-item]
     child_s3_location = el.find("s3Location")
     if child_s3_location is not None:

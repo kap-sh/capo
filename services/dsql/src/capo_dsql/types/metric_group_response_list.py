@@ -11,12 +11,12 @@ MetricGroupResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricGroupResponseList:
+def _deserialize_json(data: list) -> MetricGroupResponseList:
     import capo_dsql.types.metric_group_response
 
     out: MetricGroupResponseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dsql.types.metric_group_response.deserialize_json(item))
+        out.append(capo_dsql.types.metric_group_response._deserialize_json(item))
     return out

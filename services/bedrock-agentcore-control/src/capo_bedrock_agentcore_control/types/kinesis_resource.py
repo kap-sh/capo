@@ -17,20 +17,20 @@ class KinesisResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisResource) -> dict:
+def _serialize_json(value: KinesisResource) -> dict:
     out: dict = {}
     out["dataStreamArn"] = value["data_stream_arn"]
     import capo_bedrock_agentcore_control.types.content_configuration_list
 
     out["contentConfigurations"] = (
-        capo_bedrock_agentcore_control.types.content_configuration_list.serialize_json(
+        capo_bedrock_agentcore_control.types.content_configuration_list._serialize_json(
             value["content_configurations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> KinesisResource:
+def _deserialize_json(data: dict) -> KinesisResource:
     out: KinesisResource = {}  # type: ignore[typeddict-item]
     if data.get("dataStreamArn") is not None:
         out["data_stream_arn"] = data["dataStreamArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> KinesisResource:
         import capo_bedrock_agentcore_control.types.content_configuration_list
 
         out["content_configurations"] = (
-            capo_bedrock_agentcore_control.types.content_configuration_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.content_configuration_list._deserialize_json(
                 data["contentConfigurations"]
             )
         )

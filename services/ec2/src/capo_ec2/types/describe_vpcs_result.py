@@ -19,7 +19,7 @@ class DescribeVpcsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcsResult:
     out: DescribeVpcsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcsResult:
     if child_vpcs is not None:
         import capo_ec2.types.vpc_list
 
-        out["vpcs"] = capo_ec2.types.vpc_list.deserialize_ec2_query(child_vpcs)
+        out["vpcs"] = capo_ec2.types.vpc_list._deserialize_ec2_query(child_vpcs)
     return out

@@ -26,13 +26,13 @@ class RadarChartAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RadarChartAggregatedFieldWells) -> dict:
+def _serialize_json(value: RadarChartAggregatedFieldWells) -> dict:
     out: dict = {}
     if "category" in value:
         import capo_quicksight.types.radar_chart_category_field_list
 
         out["Category"] = (
-            capo_quicksight.types.radar_chart_category_field_list.serialize_json(
+            capo_quicksight.types.radar_chart_category_field_list._serialize_json(
                 value["category"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: RadarChartAggregatedFieldWells) -> dict:
         import capo_quicksight.types.radar_chart_color_field_list
 
         out["Color"] = (
-            capo_quicksight.types.radar_chart_color_field_list.serialize_json(
+            capo_quicksight.types.radar_chart_color_field_list._serialize_json(
                 value["color"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: RadarChartAggregatedFieldWells) -> dict:
         import capo_quicksight.types.radar_chart_values_field_list
 
         out["Values"] = (
-            capo_quicksight.types.radar_chart_values_field_list.serialize_json(
+            capo_quicksight.types.radar_chart_values_field_list._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RadarChartAggregatedFieldWells:
+def _deserialize_json(data: dict) -> RadarChartAggregatedFieldWells:
     out: RadarChartAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_quicksight.types.radar_chart_category_field_list
 
         out["category"] = (
-            capo_quicksight.types.radar_chart_category_field_list.deserialize_json(
+            capo_quicksight.types.radar_chart_category_field_list._deserialize_json(
                 data["Category"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RadarChartAggregatedFieldWells:
         import capo_quicksight.types.radar_chart_color_field_list
 
         out["color"] = (
-            capo_quicksight.types.radar_chart_color_field_list.deserialize_json(
+            capo_quicksight.types.radar_chart_color_field_list._deserialize_json(
                 data["Color"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> RadarChartAggregatedFieldWells:
         import capo_quicksight.types.radar_chart_values_field_list
 
         out["values"] = (
-            capo_quicksight.types.radar_chart_values_field_list.deserialize_json(
+            capo_quicksight.types.radar_chart_values_field_list._deserialize_json(
                 data["Values"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RadarChartAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: RadarChartAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "category" in value:
         import capo_quicksight.types.radar_chart_category_field_list
 
         out["category"] = (
-            capo_quicksight.types.radar_chart_category_field_list.redact_sensitive(
+            capo_quicksight.types.radar_chart_category_field_list._redact_sensitive(
                 value["category"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: RadarChartAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.radar_chart_color_field_list
 
         out["color"] = (
-            capo_quicksight.types.radar_chart_color_field_list.redact_sensitive(
+            capo_quicksight.types.radar_chart_color_field_list._redact_sensitive(
                 value["color"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: RadarChartAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.radar_chart_values_field_list
 
         out["values"] = (
-            capo_quicksight.types.radar_chart_values_field_list.redact_sensitive(
+            capo_quicksight.types.radar_chart_values_field_list._redact_sensitive(
                 value["values"]
             )
         )

@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_translate.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_translate.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.list_terminologies_response.ListTerminologiesResponse:
     out: capo_translate.types.list_terminologies_response.ListTerminologiesResponse = (
-        capo_translate.types.list_terminologies_response.deserialize_cbor(
+        capo_translate.types.list_terminologies_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.list_terminologies_response.ListTerminologiesResponse:
     out: capo_translate.types.list_terminologies_response.ListTerminologiesResponse = (
-        capo_translate.types.list_terminologies_response.deserialize_cbor(
+        capo_translate.types.list_terminologies_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_translate.types.list_terminologies_request.serialize_cbor(input_)
+        capo_translate.types.list_terminologies_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

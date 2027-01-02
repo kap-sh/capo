@@ -23,6 +23,6 @@ class ListFleetMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFleetMembersRequest) -> dict:
+def _serialize_json(value: ListFleetMembersRequest) -> dict:
     out: dict = {}
     return out

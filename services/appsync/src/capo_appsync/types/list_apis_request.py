@@ -17,6 +17,6 @@ class ListApisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApisRequest) -> dict:
+def _serialize_json(value: ListApisRequest) -> dict:
     out: dict = {}
     return out

@@ -19,7 +19,7 @@ class JoinDomainOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JoinDomainOutput:
+def _deserialize_aws_json_1_1(data: dict) -> JoinDomainOutput:
     out: JoinDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> JoinDomainOutput:
         import capo_storage_gateway.types.active_directory_status
 
         out["active_directory_status"] = (
-            capo_storage_gateway.types.active_directory_status.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.active_directory_status._deserialize_aws_json_1_1(
                 data["ActiveDirectoryStatus"]
             )
         )

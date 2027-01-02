@@ -18,28 +18,30 @@ class OffsetConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OffsetConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OffsetConfiguration) -> dict:
     out: dict = {}
     import capo_glue.types.extracted_parameter
 
-    out["OffsetParameter"] = capo_glue.types.extracted_parameter.serialize_aws_json_1_1(
-        value["offset_parameter"]
+    out["OffsetParameter"] = (
+        capo_glue.types.extracted_parameter._serialize_aws_json_1_1(
+            value["offset_parameter"]
+        )
     )
     import capo_glue.types.extracted_parameter
 
-    out["LimitParameter"] = capo_glue.types.extracted_parameter.serialize_aws_json_1_1(
+    out["LimitParameter"] = capo_glue.types.extracted_parameter._serialize_aws_json_1_1(
         value["limit_parameter"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OffsetConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OffsetConfiguration:
     out: OffsetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OffsetParameter") is not None:
         import capo_glue.types.extracted_parameter
 
         out["offset_parameter"] = (
-            capo_glue.types.extracted_parameter.deserialize_aws_json_1_1(
+            capo_glue.types.extracted_parameter._deserialize_aws_json_1_1(
                 data["OffsetParameter"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> OffsetConfiguration:
         import capo_glue.types.extracted_parameter
 
         out["limit_parameter"] = (
-            capo_glue.types.extracted_parameter.deserialize_aws_json_1_1(
+            capo_glue.types.extracted_parameter._deserialize_aws_json_1_1(
                 data["LimitParameter"]
             )
         )

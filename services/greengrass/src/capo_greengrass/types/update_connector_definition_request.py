@@ -16,7 +16,7 @@ class UpdateConnectorDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateConnectorDefinitionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

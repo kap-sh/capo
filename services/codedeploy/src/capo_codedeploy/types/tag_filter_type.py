@@ -10,18 +10,18 @@ TagFilterType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilterType) -> str:
+def _serialize_aws_json_1_1(value: TagFilterType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TagFilterType:
+def _deserialize_aws_json_1_1(data: str) -> TagFilterType:
     return cast(TagFilterType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagFilterType) -> str:
+def _serialize_cbor(value: TagFilterType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> TagFilterType:
+def _deserialize_cbor(data: str) -> TagFilterType:
     return cast(TagFilterType, data)

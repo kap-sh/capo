@@ -11,12 +11,12 @@ ReviewInformationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReviewInformationList:
+def _deserialize_aws_json_1_1(data: list) -> ReviewInformationList:
     import capo_ssm.types.review_information
 
     out: ReviewInformationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.review_information.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.review_information._deserialize_aws_json_1_1(item))
     return out

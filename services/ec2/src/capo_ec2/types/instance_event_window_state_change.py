@@ -23,7 +23,7 @@ class InstanceEventWindowStateChange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceEventWindowStateChange:
+def _deserialize_ec2_query(el: Element) -> InstanceEventWindowStateChange:
     out: InstanceEventWindowStateChange = {}  # type: ignore[typeddict-item]
     child_instance_event_window_id = el.find("instanceEventWindowId")
     if child_instance_event_window_id is not None:
@@ -32,7 +32,9 @@ def deserialize_ec2_query(el: Element) -> InstanceEventWindowStateChange:
     if child_state is not None:
         import capo_ec2.types.instance_event_window_state
 
-        out["state"] = capo_ec2.types.instance_event_window_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.instance_event_window_state._deserialize_ec2_query(
+                child_state
+            )
         )
     return out

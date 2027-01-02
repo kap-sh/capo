@@ -22,35 +22,35 @@ class PutRawEventsRequestEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutRawEventsRequestEntry) -> dict:
+def _serialize_cbor(value: PutRawEventsRequestEntry) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.event_data
 
-    out["Data"] = capo_eventbridgev2.types.event_data.serialize_cbor(value["data"])
+    out["Data"] = capo_eventbridgev2.types.event_data._serialize_cbor(value["data"])
     if "metadata" in value:
         import capo_eventbridgev2.types.event_metadata_map
 
-        out["Metadata"] = capo_eventbridgev2.types.event_metadata_map.serialize_cbor(
+        out["Metadata"] = capo_eventbridgev2.types.event_metadata_map._serialize_cbor(
             value["metadata"]
         )
     import capo_eventbridgev2.types.put_raw_events_system_metadata
 
     out["SystemMetadata"] = (
-        capo_eventbridgev2.types.put_raw_events_system_metadata.serialize_cbor(
+        capo_eventbridgev2.types.put_raw_events_system_metadata._serialize_cbor(
             value["system_metadata"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutRawEventsRequestEntry) -> dict[str, Any]:
+def _redact_sensitive(value: PutRawEventsRequestEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"
     if "metadata" in value:
         import capo_eventbridgev2.types.event_metadata_map
 
-        out["metadata"] = capo_eventbridgev2.types.event_metadata_map.redact_sensitive(
+        out["metadata"] = capo_eventbridgev2.types.event_metadata_map._redact_sensitive(
             value["metadata"]
         )
     return out

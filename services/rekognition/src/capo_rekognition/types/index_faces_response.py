@@ -27,13 +27,13 @@ class IndexFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IndexFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> IndexFacesResponse:
     out: IndexFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FaceRecords") is not None:
         import capo_rekognition.types.face_record_list
 
         out["face_records"] = (
-            capo_rekognition.types.face_record_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_record_list._deserialize_aws_json_1_1(
                 data["FaceRecords"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexFacesResponse:
         import capo_rekognition.types.orientation_correction
 
         out["orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["OrientationCorrection"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexFacesResponse:
         import capo_rekognition.types.unindexed_faces
 
         out["unindexed_faces"] = (
-            capo_rekognition.types.unindexed_faces.deserialize_aws_json_1_1(
+            capo_rekognition.types.unindexed_faces._deserialize_aws_json_1_1(
                 data["UnindexedFaces"]
             )
         )

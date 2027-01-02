@@ -20,6 +20,6 @@ class DeleteSubscriptionTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSubscriptionTargetInput) -> dict:
+def _serialize_json(value: DeleteSubscriptionTargetInput) -> dict:
     out: dict = {}
     return out

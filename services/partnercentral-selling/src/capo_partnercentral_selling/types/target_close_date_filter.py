@@ -16,7 +16,7 @@ class TargetCloseDateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TargetCloseDateFilter) -> dict:
+def _serialize_aws_json_1_0(value: TargetCloseDateFilter) -> dict:
     out: dict = {}
     if "after_target_close_date" in value:
         out["AfterTargetCloseDate"] = value["after_target_close_date"]

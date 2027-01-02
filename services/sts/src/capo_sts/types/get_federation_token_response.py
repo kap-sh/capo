@@ -32,20 +32,20 @@ class GetFederationTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetFederationTokenResponse:
+def _deserialize_query(el: Element) -> GetFederationTokenResponse:
     out: GetFederationTokenResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_federated_user = el.find("FederatedUser")
     if child_federated_user is not None:
         import capo_sts.types.federated_user
 
-        out["federated_user"] = capo_sts.types.federated_user.deserialize_query(
+        out["federated_user"] = capo_sts.types.federated_user._deserialize_query(
             child_federated_user
         )
     child_packed_policy_size = el.find("PackedPolicySize")
@@ -62,12 +62,12 @@ def deserialize_query(el: Element) -> GetFederationTokenResponse:
     return out
 
 
-def redact_sensitive(value: GetFederationTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFederationTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

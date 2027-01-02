@@ -17,7 +17,7 @@ class GetAgentMemoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentMemoryResponse:
+def _deserialize_json(data: dict) -> GetAgentMemoryResponse:
     out: GetAgentMemoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> GetAgentMemoryResponse:
         import capo_bedrock_agent_runtime.types.memories
 
         out["memory_contents"] = (
-            capo_bedrock_agent_runtime.types.memories.deserialize_json(
+            capo_bedrock_agent_runtime.types.memories._deserialize_json(
                 data["memoryContents"]
             )
         )

@@ -24,9 +24,9 @@ StreamClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamClass) -> str:
+def _serialize_json(value: StreamClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StreamClass:
+def _deserialize_json(data: str) -> StreamClass:
     return cast(StreamClass, data)

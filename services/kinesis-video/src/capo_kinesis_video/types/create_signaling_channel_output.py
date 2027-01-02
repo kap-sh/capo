@@ -14,7 +14,7 @@ class CreateSignalingChannelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSignalingChannelOutput:
+def _deserialize_json(data: dict) -> CreateSignalingChannelOutput:
     out: CreateSignalingChannelOutput = {}  # type: ignore[typeddict-item]
     if data.get("ChannelARN") is not None:
         out["channel_arn"] = data["ChannelARN"]

@@ -17,7 +17,7 @@ class DisableWorkloadIdentityProviderOutboundSignerRequest(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DisableWorkloadIdentityProviderOutboundSignerRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -31,6 +31,6 @@ def serialize_query(
     )
     import capo_iam.types.workload_identity_outbound_signer_type_type
 
-    capo_iam.types.workload_identity_outbound_signer_type_type.serialize_query(
+    capo_iam.types.workload_identity_outbound_signer_type_type._serialize_query(
         value["signer_type"], pairs, f"{key_prefix}SignerType"
     )

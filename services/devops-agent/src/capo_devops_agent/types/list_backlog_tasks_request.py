@@ -30,12 +30,12 @@ class ListBacklogTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBacklogTasksRequest) -> dict:
+def _serialize_json(value: ListBacklogTasksRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_devops_agent.types.task_filter
 
-        out["filter"] = capo_devops_agent.types.task_filter.serialize_json(
+        out["filter"] = capo_devops_agent.types.task_filter._serialize_json(
             value["filter"]
         )
     if "limit" in value:
@@ -45,13 +45,13 @@ def serialize_json(value: ListBacklogTasksRequest) -> dict:
     if "sort_field" in value:
         import capo_devops_agent.types.task_sort_field
 
-        out["sortField"] = capo_devops_agent.types.task_sort_field.serialize_json(
+        out["sortField"] = capo_devops_agent.types.task_sort_field._serialize_json(
             value["sort_field"]
         )
     if "order" in value:
         import capo_devops_agent.types.task_sort_order
 
-        out["order"] = capo_devops_agent.types.task_sort_order.serialize_json(
+        out["order"] = capo_devops_agent.types.task_sort_order._serialize_json(
             value["order"]
         )
     return out

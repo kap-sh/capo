@@ -14,6 +14,6 @@ class GetResponderGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResponderGatewayRequest) -> dict:
+def _serialize_json(value: GetResponderGatewayRequest) -> dict:
     out: dict = {}
     return out

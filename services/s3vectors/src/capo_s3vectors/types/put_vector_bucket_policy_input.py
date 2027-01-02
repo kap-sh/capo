@@ -24,7 +24,7 @@ class PutVectorBucketPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVectorBucketPolicyInput) -> dict:
+def _serialize_json(value: PutVectorBucketPolicyInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]

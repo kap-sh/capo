@@ -11,21 +11,23 @@ YesNoPerOptionOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YesNoPerOptionOptionList) -> list:
+def _serialize_json(value: YesNoPerOptionOptionList) -> list:
     import capo_elementalinference.types.question_option
 
     out: list = []
     for item in value:
-        out.append(capo_elementalinference.types.question_option.serialize_json(item))
+        out.append(capo_elementalinference.types.question_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> YesNoPerOptionOptionList:
+def _deserialize_json(data: list) -> YesNoPerOptionOptionList:
     import capo_elementalinference.types.question_option
 
     out: YesNoPerOptionOptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.question_option.deserialize_json(item))
+        out.append(
+            capo_elementalinference.types.question_option._deserialize_json(item)
+        )
     return out

@@ -25,12 +25,12 @@ class DimensionKeyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DimensionKeyDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DimensionKeyDescription:
     out: DimensionKeyDescription = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_aws_json_1_1(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_aws_json_1_1(
             data["Dimensions"]
         )
     if data.get("Total") is not None:
@@ -39,26 +39,26 @@ def deserialize_aws_json_1_1(data: dict) -> DimensionKeyDescription:
         import capo_pi.types.additional_metrics_map
 
         out["additional_metrics"] = (
-            capo_pi.types.additional_metrics_map.deserialize_aws_json_1_1(
+            capo_pi.types.additional_metrics_map._deserialize_aws_json_1_1(
                 data["AdditionalMetrics"]
             )
         )
     if data.get("Partitions") is not None:
         import capo_pi.types.metric_values_list
 
-        out["partitions"] = capo_pi.types.metric_values_list.deserialize_aws_json_1_1(
+        out["partitions"] = capo_pi.types.metric_values_list._deserialize_aws_json_1_1(
             data["Partitions"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DimensionKeyDescription:
+def _deserialize_cbor(data: dict) -> DimensionKeyDescription:
     out: DimensionKeyDescription = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_cbor(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_cbor(
             data["Dimensions"]
         )
     if data.get("Total") is not None:
@@ -67,14 +67,14 @@ def deserialize_cbor(data: dict) -> DimensionKeyDescription:
         import capo_pi.types.additional_metrics_map
 
         out["additional_metrics"] = (
-            capo_pi.types.additional_metrics_map.deserialize_cbor(
+            capo_pi.types.additional_metrics_map._deserialize_cbor(
                 data["AdditionalMetrics"]
             )
         )
     if data.get("Partitions") is not None:
         import capo_pi.types.metric_values_list
 
-        out["partitions"] = capo_pi.types.metric_values_list.deserialize_cbor(
+        out["partitions"] = capo_pi.types.metric_values_list._deserialize_cbor(
             data["Partitions"]
         )
     return out

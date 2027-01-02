@@ -211,7 +211,7 @@ class AsyncAmplifyUIBuilderClient:
         self.form_resource = AsyncFormResource(self)
         self.theme_resource = AsyncThemeResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -286,7 +286,7 @@ class AsyncAmplifyUIBuilderClient:
         ) -> dict[str, Any]:
             import capo_amplifyuibuilder.types.exchange_code_for_token_request
 
-            return capo_amplifyuibuilder.types.exchange_code_for_token_request.redact_sensitive(
+            return capo_amplifyuibuilder.types.exchange_code_for_token_request._redact_sensitive(
                 input_
             )
 
@@ -295,11 +295,11 @@ class AsyncAmplifyUIBuilderClient:
         ) -> dict[str, Any]:
             import capo_amplifyuibuilder.types.exchange_code_for_token_response
 
-            return capo_amplifyuibuilder.types.exchange_code_for_token_response.redact_sensitive(
+            return capo_amplifyuibuilder.types.exchange_code_for_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExchangeCodeForToken",
@@ -354,7 +354,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetadata")
         )
         input_: capo_amplifyuibuilder.types.get_metadata_request.GetMetadataRequest = {
@@ -405,7 +405,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_amplifyuibuilder.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -456,7 +456,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMetadataFlag")
         )
         input_: capo_amplifyuibuilder.types.put_metadata_flag_request.PutMetadataFlagRequest = {
@@ -512,7 +512,7 @@ class AsyncAmplifyUIBuilderClient:
         ) -> dict[str, Any]:
             import capo_amplifyuibuilder.types.refresh_token_request
 
-            return capo_amplifyuibuilder.types.refresh_token_request.redact_sensitive(
+            return capo_amplifyuibuilder.types.refresh_token_request._redact_sensitive(
                 input_
             )
 
@@ -521,11 +521,11 @@ class AsyncAmplifyUIBuilderClient:
         ) -> dict[str, Any]:
             import capo_amplifyuibuilder.types.refresh_token_response
 
-            return capo_amplifyuibuilder.types.refresh_token_response.redact_sensitive(
+            return capo_amplifyuibuilder.types.refresh_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RefreshToken", redact_input=_redact_input, redact_output=_redact_output
@@ -581,7 +581,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_amplifyuibuilder.types.tag_resource_request.TagResourceRequest = {
@@ -634,7 +634,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_amplifyuibuilder.types.untag_resource_request.UntagResourceRequest = {
@@ -691,7 +691,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.start_codegen_job_request.StartCodegenJobRequest = {
@@ -749,7 +749,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.get_codegen_job_request.GetCodegenJobRequest = {
@@ -809,7 +809,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodegenJobs")
         )
         input_: capo_amplifyuibuilder.types.list_codegen_jobs_request.ListCodegenJobsRequest = {
@@ -899,7 +899,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponent")
         )
         input_: capo_amplifyuibuilder.types.create_component_request.CreateComponentRequest = {
@@ -956,7 +956,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_amplifyuibuilder.types.get_component_request.GetComponentRequest = {
@@ -1016,7 +1016,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComponent")
         )
         input_: capo_amplifyuibuilder.types.update_component_request.UpdateComponentRequest = {
@@ -1072,7 +1072,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_amplifyuibuilder.types.delete_component_request.DeleteComponentRequest = {
@@ -1129,7 +1129,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_amplifyuibuilder.types.list_components_request.ListComponentsRequest = {
@@ -1215,7 +1215,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportComponents")
         )
         input_: capo_amplifyuibuilder.types.export_components_request.ExportComponentsRequest = {
@@ -1297,7 +1297,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateForm")
         )
         input_: capo_amplifyuibuilder.types.create_form_request.CreateFormRequest = {
@@ -1354,7 +1354,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetForm")
         )
         input_: capo_amplifyuibuilder.types.get_form_request.GetFormRequest = {
@@ -1412,7 +1412,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateForm")
         )
         input_: capo_amplifyuibuilder.types.update_form_request.UpdateFormRequest = {
@@ -1468,7 +1468,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteForm")
         )
         input_: capo_amplifyuibuilder.types.delete_form_request.DeleteFormRequest = {
@@ -1525,7 +1525,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListForms")
         )
         input_: capo_amplifyuibuilder.types.list_forms_request.ListFormsRequest = {
@@ -1609,7 +1609,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportForms")
         )
         input_: capo_amplifyuibuilder.types.export_forms_request.ExportFormsRequest = {
@@ -1691,7 +1691,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTheme")
         )
         input_: capo_amplifyuibuilder.types.create_theme_request.CreateThemeRequest = {
@@ -1748,7 +1748,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTheme")
         )
         input_: capo_amplifyuibuilder.types.get_theme_request.GetThemeRequest = {
@@ -1806,7 +1806,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTheme")
         )
         input_: capo_amplifyuibuilder.types.update_theme_request.UpdateThemeRequest = {
@@ -1862,7 +1862,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTheme")
         )
         input_: capo_amplifyuibuilder.types.delete_theme_request.DeleteThemeRequest = {
@@ -1919,7 +1919,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThemes")
         )
         input_: capo_amplifyuibuilder.types.list_themes_request.ListThemesRequest = {
@@ -2003,7 +2003,7 @@ class AsyncAmplifyUIBuilderClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportThemes")
         )
         input_: capo_amplifyuibuilder.types.export_themes_request.ExportThemesRequest = {

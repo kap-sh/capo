@@ -11,7 +11,7 @@ HubContentDependencyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HubContentDependencyList:
+def _deserialize_aws_json_1_1(data: list) -> HubContentDependencyList:
     import capo_sagemaker.types.hub_content_dependency
 
     out: HubContentDependencyList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> HubContentDependencyList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.hub_content_dependency.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.hub_content_dependency._deserialize_aws_json_1_1(item)
         )
     return out

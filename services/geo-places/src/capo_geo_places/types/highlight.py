@@ -18,7 +18,7 @@ class Highlight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Highlight:
+def _deserialize_json(data: dict) -> Highlight:
     out: Highlight = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:
         out["start_index"] = data["StartIndex"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> Highlight:
     return out
 
 
-def redact_sensitive(value: Highlight) -> dict[str, Any]:
+def _redact_sensitive(value: Highlight) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

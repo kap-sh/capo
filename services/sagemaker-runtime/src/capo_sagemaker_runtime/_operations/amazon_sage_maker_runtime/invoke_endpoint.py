@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalDependencyException":
-            raise capo_sagemaker_runtime.errors.internal_dependency_exception.InternalDependencyException.from_json(
+            raise capo_sagemaker_runtime.errors.internal_dependency_exception.InternalDependencyException._from_json(
                 data, message, response=response
             )
         case "InternalFailure":
-            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "ModelError":
-            raise capo_sagemaker_runtime.errors.model_error.ModelError.from_json(
+            raise capo_sagemaker_runtime.errors.model_error.ModelError._from_json(
                 data, message, response=response
             )
         case "ModelNotReadyException":
-            raise capo_sagemaker_runtime.errors.model_not_ready_exception.ModelNotReadyException.from_json(
+            raise capo_sagemaker_runtime.errors.model_not_ready_exception.ModelNotReadyException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailable":
-            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable.from_json(
+            raise capo_sagemaker_runtime.errors.service_unavailable.ServiceUnavailable._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_sagemaker_runtime.errors.validation_error.ValidationError.from_json(
+            raise capo_sagemaker_runtime.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:

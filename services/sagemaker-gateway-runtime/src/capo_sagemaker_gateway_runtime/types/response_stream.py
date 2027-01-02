@@ -41,7 +41,7 @@ _ResponseStream: TypeAlias = (
 ResponseStream: TypeAlias = AnyIterator[_ResponseStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ResponseStream:
     headers = message.headers
@@ -52,7 +52,7 @@ def deserialize_event_json(
             case "ModelStreamError":
                 import capo_sagemaker_gateway_runtime.errors.model_stream_error
 
-                data = capo_sagemaker_gateway_runtime.errors.model_stream_error.deserialize_event_json(
+                data = capo_sagemaker_gateway_runtime.errors.model_stream_error._deserialize_event_json(
                     message
                 )
                 raise capo_sagemaker_gateway_runtime.errors.model_stream_error.ModelStreamError(
@@ -61,7 +61,7 @@ def deserialize_event_json(
             case "InternalStreamFailure":
                 import capo_sagemaker_gateway_runtime.errors.internal_stream_failure
 
-                data = capo_sagemaker_gateway_runtime.errors.internal_stream_failure.deserialize_event_json(
+                data = capo_sagemaker_gateway_runtime.errors.internal_stream_failure._deserialize_event_json(
                     message
                 )
                 raise capo_sagemaker_gateway_runtime.errors.internal_stream_failure.InternalStreamFailure(
@@ -84,7 +84,7 @@ def deserialize_event_json(
             import capo_sagemaker_gateway_runtime.types.payload_part
 
             return {
-                "PayloadPart": capo_sagemaker_gateway_runtime.types.payload_part.deserialize_event_json(
+                "PayloadPart": capo_sagemaker_gateway_runtime.types.payload_part._deserialize_event_json(
                     message
                 )
             }

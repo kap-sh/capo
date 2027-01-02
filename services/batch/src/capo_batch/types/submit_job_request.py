@@ -67,7 +67,7 @@ class SubmitJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitJobRequest) -> dict:
+def _serialize_json(value: SubmitJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["jobName"] = value["job_name"]
@@ -80,13 +80,13 @@ def serialize_json(value: SubmitJobRequest) -> dict:
     if "array_properties" in value:
         import capo_batch.types.array_properties
 
-        out["arrayProperties"] = capo_batch.types.array_properties.serialize_json(
+        out["arrayProperties"] = capo_batch.types.array_properties._serialize_json(
             value["array_properties"]
         )
     if "depends_on" in value:
         import capo_batch.types.job_dependency_list
 
-        out["dependsOn"] = capo_batch.types.job_dependency_list.serialize_json(
+        out["dependsOn"] = capo_batch.types.job_dependency_list._serialize_json(
             value["depends_on"]
         )
     if "job_definition" in value:
@@ -94,25 +94,27 @@ def serialize_json(value: SubmitJobRequest) -> dict:
     if "parameters" in value:
         import capo_batch.types.parameters_map
 
-        out["parameters"] = capo_batch.types.parameters_map.serialize_json(
+        out["parameters"] = capo_batch.types.parameters_map._serialize_json(
             value["parameters"]
         )
     if "container_overrides" in value:
         import capo_batch.types.container_overrides
 
-        out["containerOverrides"] = capo_batch.types.container_overrides.serialize_json(
-            value["container_overrides"]
+        out["containerOverrides"] = (
+            capo_batch.types.container_overrides._serialize_json(
+                value["container_overrides"]
+            )
         )
     if "node_overrides" in value:
         import capo_batch.types.node_overrides
 
-        out["nodeOverrides"] = capo_batch.types.node_overrides.serialize_json(
+        out["nodeOverrides"] = capo_batch.types.node_overrides._serialize_json(
             value["node_overrides"]
         )
     if "retry_strategy" in value:
         import capo_batch.types.retry_strategy
 
-        out["retryStrategy"] = capo_batch.types.retry_strategy.serialize_json(
+        out["retryStrategy"] = capo_batch.types.retry_strategy._serialize_json(
             value["retry_strategy"]
         )
     if "propagate_tags" in value:
@@ -120,16 +122,16 @@ def serialize_json(value: SubmitJobRequest) -> dict:
     if "timeout" in value:
         import capo_batch.types.job_timeout
 
-        out["timeout"] = capo_batch.types.job_timeout.serialize_json(value["timeout"])
+        out["timeout"] = capo_batch.types.job_timeout._serialize_json(value["timeout"])
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     if "eks_properties_override" in value:
         import capo_batch.types.eks_properties_override
 
         out["eksPropertiesOverride"] = (
-            capo_batch.types.eks_properties_override.serialize_json(
+            capo_batch.types.eks_properties_override._serialize_json(
                 value["eks_properties_override"]
             )
         )
@@ -137,7 +139,7 @@ def serialize_json(value: SubmitJobRequest) -> dict:
         import capo_batch.types.ecs_properties_override
 
         out["ecsPropertiesOverride"] = (
-            capo_batch.types.ecs_properties_override.serialize_json(
+            capo_batch.types.ecs_properties_override._serialize_json(
                 value["ecs_properties_override"]
             )
         )
@@ -145,7 +147,7 @@ def serialize_json(value: SubmitJobRequest) -> dict:
         import capo_batch.types.consumable_resource_properties
 
         out["consumableResourcePropertiesOverride"] = (
-            capo_batch.types.consumable_resource_properties.serialize_json(
+            capo_batch.types.consumable_resource_properties._serialize_json(
                 value["consumable_resource_properties_override"]
             )
         )

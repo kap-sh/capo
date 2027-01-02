@@ -20,7 +20,7 @@ class SavingsPlanOfferingRateProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SavingsPlanOfferingRateProperty:
+def _deserialize_json(data: dict) -> SavingsPlanOfferingRateProperty:
     out: SavingsPlanOfferingRateProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

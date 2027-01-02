@@ -14,12 +14,12 @@ class GetContractInformationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetContractInformationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetContractInformationResponse:
     out: GetContractInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("contract") is not None:
         import capo_billing.types.contract_details
 
-        out["contract"] = capo_billing.types.contract_details.deserialize_aws_json_1_0(
+        out["contract"] = capo_billing.types.contract_details._deserialize_aws_json_1_0(
             data["contract"]
         )
     else:
@@ -27,12 +27,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetContractInformationResponse:
     return out
 
 
-def redact_sensitive(value: GetContractInformationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetContractInformationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contract" in value:
         import capo_billing.types.contract_details
 
-        out["contract"] = capo_billing.types.contract_details.redact_sensitive(
+        out["contract"] = capo_billing.types.contract_details._redact_sensitive(
             value["contract"]
         )
     return out

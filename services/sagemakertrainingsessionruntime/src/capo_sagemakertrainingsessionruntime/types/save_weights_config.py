@@ -11,7 +11,7 @@ class SaveWeightsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaveWeightsConfig) -> dict:
+def _serialize_json(value: SaveWeightsConfig) -> dict:
     out: dict = {}
     if "merge_weights" in value:
         out["mergeWeights"] = value["merge_weights"]

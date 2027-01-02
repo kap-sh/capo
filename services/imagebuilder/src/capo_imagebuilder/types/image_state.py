@@ -22,12 +22,12 @@ class ImageState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageState:
+def _deserialize_json(data: dict) -> ImageState:
     out: ImageState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_imagebuilder.types.image_status
 
-        out["status"] = capo_imagebuilder.types.image_status.deserialize_json(
+        out["status"] = capo_imagebuilder.types.image_status._deserialize_json(
             data["status"]
         )
     if data.get("reason") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ImageState:
         import capo_imagebuilder.types.image_failure_context
 
         out["failure_context"] = (
-            capo_imagebuilder.types.image_failure_context.deserialize_json(
+            capo_imagebuilder.types.image_failure_context._deserialize_json(
                 data["failureContext"]
             )
         )

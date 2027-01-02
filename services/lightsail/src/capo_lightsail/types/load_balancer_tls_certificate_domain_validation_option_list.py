@@ -11,7 +11,7 @@ LoadBalancerTlsCertificateDomainValidationOptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> LoadBalancerTlsCertificateDomainValidationOptionList:
     import capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option._deserialize_aws_json_1_1(
                 item
             )
         )

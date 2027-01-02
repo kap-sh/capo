@@ -21,13 +21,13 @@ class BoxPlotSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BoxPlotSortConfiguration) -> dict:
+def _serialize_json(value: BoxPlotSortConfiguration) -> dict:
     out: dict = {}
     if "category_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["CategorySort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["category_sort"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BoxPlotSortConfiguration) -> dict:
         import capo_quicksight.types.pagination_configuration
 
         out["PaginationConfiguration"] = (
-            capo_quicksight.types.pagination_configuration.serialize_json(
+            capo_quicksight.types.pagination_configuration._serialize_json(
                 value["pagination_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BoxPlotSortConfiguration:
+def _deserialize_json(data: dict) -> BoxPlotSortConfiguration:
     out: BoxPlotSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CategorySort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["category_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["CategorySort"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BoxPlotSortConfiguration:
         import capo_quicksight.types.pagination_configuration
 
         out["pagination_configuration"] = (
-            capo_quicksight.types.pagination_configuration.deserialize_json(
+            capo_quicksight.types.pagination_configuration._deserialize_json(
                 data["PaginationConfiguration"]
             )
         )

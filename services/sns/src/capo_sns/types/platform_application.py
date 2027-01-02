@@ -19,7 +19,7 @@ class PlatformApplication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformApplication:
+def _deserialize_query(el: Element) -> PlatformApplication:
     out: PlatformApplication = {}  # type: ignore[typeddict-item]
     child_platform_application_arn = el.find("PlatformApplicationArn")
     if child_platform_application_arn is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> PlatformApplication:
     if child_attributes is not None:
         import capo_sns.types.map_string_to_string
 
-        out["attributes"] = capo_sns.types.map_string_to_string.deserialize_query(
+        out["attributes"] = capo_sns.types.map_string_to_string._deserialize_query(
             child_attributes
         )
     return out

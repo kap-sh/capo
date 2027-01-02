@@ -24,14 +24,16 @@ class CompleteRolloutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteRolloutRequest) -> dict:
+def _serialize_json(value: CompleteRolloutRequest) -> dict:
     out: dict = {}
     out["TrajectoryId"] = value["trajectory_id"]
     if "status" in value:
         import capo_sagemakerjobruntime.types.completion_status
 
-        out["Status"] = capo_sagemakerjobruntime.types.completion_status.serialize_json(
-            value["status"]
+        out["Status"] = (
+            capo_sagemakerjobruntime.types.completion_status._serialize_json(
+                value["status"]
+            )
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]

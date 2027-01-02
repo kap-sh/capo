@@ -32,7 +32,7 @@ class ListTableStorageOptimizersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTableStorageOptimizersRequest) -> dict:
+def _serialize_json(value: ListTableStorageOptimizersRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -42,7 +42,7 @@ def serialize_json(value: ListTableStorageOptimizersRequest) -> dict:
         import capo_lakeformation.types.optimizer_type
 
         out["StorageOptimizerType"] = (
-            capo_lakeformation.types.optimizer_type.serialize_json(
+            capo_lakeformation.types.optimizer_type._serialize_json(
                 value["storage_optimizer_type"]
             )
         )

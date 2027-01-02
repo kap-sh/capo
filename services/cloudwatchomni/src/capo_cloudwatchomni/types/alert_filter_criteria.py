@@ -31,12 +31,12 @@ class AlertFilterCriteria(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertFilterCriteria) -> dict:
+def _serialize_cbor(value: AlertFilterCriteria) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_cloudwatchomni.types.alert_name_filter_list
 
-        out["names"] = capo_cloudwatchomni.types.alert_name_filter_list.serialize_cbor(
+        out["names"] = capo_cloudwatchomni.types.alert_name_filter_list._serialize_cbor(
             value["names"]
         )
     if "name_prefix" in value:
@@ -44,13 +44,13 @@ def serialize_cbor(value: AlertFilterCriteria) -> dict:
     if "ids" in value:
         import capo_cloudwatchomni.types.alert_id_filter_list
 
-        out["ids"] = capo_cloudwatchomni.types.alert_id_filter_list.serialize_cbor(
+        out["ids"] = capo_cloudwatchomni.types.alert_id_filter_list._serialize_cbor(
             value["ids"]
         )
     if "state_value" in value:
         import capo_cloudwatchomni.types.alert_state_list
 
-        out["stateValue"] = capo_cloudwatchomni.types.alert_state_list.serialize_cbor(
+        out["stateValue"] = capo_cloudwatchomni.types.alert_state_list._serialize_cbor(
             value["state_value"]
         )
     if "notifications_enabled" in value:
@@ -58,7 +58,7 @@ def serialize_cbor(value: AlertFilterCriteria) -> dict:
     if "slo_ids" in value:
         import capo_cloudwatchomni.types.slo_id_filter_list
 
-        out["sloIds"] = capo_cloudwatchomni.types.slo_id_filter_list.serialize_cbor(
+        out["sloIds"] = capo_cloudwatchomni.types.slo_id_filter_list._serialize_cbor(
             value["slo_ids"]
         )
     return out

@@ -27,7 +27,7 @@ class RedshiftDataProviderSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDataProviderSettings) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDataProviderSettings) -> dict:
     out: dict = {}
     if "server_name" in value:
         out["ServerName"] = value["server_name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: RedshiftDataProviderSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDataProviderSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftDataProviderSettings:
     out: RedshiftDataProviderSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServerName") is not None:
         out["server_name"] = data["ServerName"]

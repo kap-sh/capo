@@ -14,6 +14,6 @@ class GetRouterOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRouterOutputRequest) -> dict:
+def _serialize_json(value: GetRouterOutputRequest) -> dict:
     out: dict = {}
     return out

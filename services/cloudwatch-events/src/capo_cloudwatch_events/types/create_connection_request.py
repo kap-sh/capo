@@ -25,7 +25,7 @@ class CreateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -33,27 +33,27 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
     import capo_cloudwatch_events.types.connection_authorization_type
 
     out["AuthorizationType"] = (
-        capo_cloudwatch_events.types.connection_authorization_type.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.connection_authorization_type._serialize_aws_json_1_1(
             value["authorization_type"]
         )
     )
     import capo_cloudwatch_events.types.create_connection_auth_request_parameters
 
     out["AuthParameters"] = (
-        capo_cloudwatch_events.types.create_connection_auth_request_parameters.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.create_connection_auth_request_parameters._serialize_aws_json_1_1(
             value["auth_parameters"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateConnectionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_parameters" in value:
         import capo_cloudwatch_events.types.create_connection_auth_request_parameters
 
         out["auth_parameters"] = (
-            capo_cloudwatch_events.types.create_connection_auth_request_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.create_connection_auth_request_parameters._redact_sensitive(
                 value["auth_parameters"]
             )
         )

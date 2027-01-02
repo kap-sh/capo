@@ -68,14 +68,14 @@ class DescribeHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHsmResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHsmResponse:
     out: DescribeHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("HsmArn") is not None:
         out["hsm_arn"] = data["HsmArn"]
     if data.get("Status") is not None:
         import capo_cloudhsm.types.hsm_status
 
-        out["status"] = capo_cloudhsm.types.hsm_status.deserialize_aws_json_1_1(
+        out["status"] = capo_cloudhsm.types.hsm_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusDetails") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHsmResponse:
         import capo_cloudhsm.types.subscription_type
 
         out["subscription_type"] = (
-            capo_cloudhsm.types.subscription_type.deserialize_aws_json_1_1(
+            capo_cloudhsm.types.subscription_type._deserialize_aws_json_1_1(
                 data["SubscriptionType"]
             )
         )
@@ -123,7 +123,9 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHsmResponse:
     if data.get("Partitions") is not None:
         import capo_cloudhsm.types.partition_list
 
-        out["partitions"] = capo_cloudhsm.types.partition_list.deserialize_aws_json_1_1(
-            data["Partitions"]
+        out["partitions"] = (
+            capo_cloudhsm.types.partition_list._deserialize_aws_json_1_1(
+                data["Partitions"]
+            )
         )
     return out

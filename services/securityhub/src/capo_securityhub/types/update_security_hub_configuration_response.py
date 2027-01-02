@@ -8,6 +8,6 @@ class UpdateSecurityHubConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSecurityHubConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateSecurityHubConfigurationResponse:
     out: UpdateSecurityHubConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

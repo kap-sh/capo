@@ -43,7 +43,7 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventDestination:
+def _deserialize_json(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EventDestination:
     if data.get("MatchingEventTypes") is not None:
         import capo_sesv2.types.event_types
 
-        out["matching_event_types"] = capo_sesv2.types.event_types.deserialize_json(
+        out["matching_event_types"] = capo_sesv2.types.event_types._deserialize_json(
             data["MatchingEventTypes"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_sesv2.types.kinesis_firehose_destination
 
         out["kinesis_firehose_destination"] = (
-            capo_sesv2.types.kinesis_firehose_destination.deserialize_json(
+            capo_sesv2.types.kinesis_firehose_destination._deserialize_json(
                 data["KinesisFirehoseDestination"]
             )
         )
@@ -73,21 +73,21 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_sesv2.types.cloud_watch_destination
 
         out["cloud_watch_destination"] = (
-            capo_sesv2.types.cloud_watch_destination.deserialize_json(
+            capo_sesv2.types.cloud_watch_destination._deserialize_json(
                 data["CloudWatchDestination"]
             )
         )
     if data.get("SnsDestination") is not None:
         import capo_sesv2.types.sns_destination
 
-        out["sns_destination"] = capo_sesv2.types.sns_destination.deserialize_json(
+        out["sns_destination"] = capo_sesv2.types.sns_destination._deserialize_json(
             data["SnsDestination"]
         )
     if data.get("EventBridgeDestination") is not None:
         import capo_sesv2.types.event_bridge_destination
 
         out["event_bridge_destination"] = (
-            capo_sesv2.types.event_bridge_destination.deserialize_json(
+            capo_sesv2.types.event_bridge_destination._deserialize_json(
                 data["EventBridgeDestination"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_sesv2.types.pinpoint_destination
 
         out["pinpoint_destination"] = (
-            capo_sesv2.types.pinpoint_destination.deserialize_json(
+            capo_sesv2.types.pinpoint_destination._deserialize_json(
                 data["PinpointDestination"]
             )
         )

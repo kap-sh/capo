@@ -74,12 +74,12 @@ SystemEventMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SystemEventMetadata:
+def _deserialize_json(data: dict) -> SystemEventMetadata:
     if data.get("systemCreated") is not None:
         import capo_resiliencehubv2.types.system_created_metadata
 
         return {
-            "systemCreated": capo_resiliencehubv2.types.system_created_metadata.deserialize_json(
+            "systemCreated": capo_resiliencehubv2.types.system_created_metadata._deserialize_json(
                 data["systemCreated"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_deleted_metadata
 
         return {
-            "systemDeleted": capo_resiliencehubv2.types.system_deleted_metadata.deserialize_json(
+            "systemDeleted": capo_resiliencehubv2.types.system_deleted_metadata._deserialize_json(
                 data["systemDeleted"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_user_journey_created_metadata
 
         return {
-            "systemUserJourneyCreated": capo_resiliencehubv2.types.system_user_journey_created_metadata.deserialize_json(
+            "systemUserJourneyCreated": capo_resiliencehubv2.types.system_user_journey_created_metadata._deserialize_json(
                 data["systemUserJourneyCreated"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_user_journey_updated_metadata
 
         return {
-            "systemUserJourneyUpdated": capo_resiliencehubv2.types.system_user_journey_updated_metadata.deserialize_json(
+            "systemUserJourneyUpdated": capo_resiliencehubv2.types.system_user_journey_updated_metadata._deserialize_json(
                 data["systemUserJourneyUpdated"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_user_journey_deleted_metadata
 
         return {
-            "systemUserJourneyDeleted": capo_resiliencehubv2.types.system_user_journey_deleted_metadata.deserialize_json(
+            "systemUserJourneyDeleted": capo_resiliencehubv2.types.system_user_journey_deleted_metadata._deserialize_json(
                 data["systemUserJourneyDeleted"]
             )
         }
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_service_associated_metadata
 
         return {
-            "systemServiceAssociated": capo_resiliencehubv2.types.system_service_associated_metadata.deserialize_json(
+            "systemServiceAssociated": capo_resiliencehubv2.types.system_service_associated_metadata._deserialize_json(
                 data["systemServiceAssociated"]
             )
         }
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_service_disassociated_metadata
 
         return {
-            "systemServiceDisassociated": capo_resiliencehubv2.types.system_service_disassociated_metadata.deserialize_json(
+            "systemServiceDisassociated": capo_resiliencehubv2.types.system_service_disassociated_metadata._deserialize_json(
                 data["systemServiceDisassociated"]
             )
         }
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_policy_associated_metadata
 
         return {
-            "systemPolicyAssociated": capo_resiliencehubv2.types.system_policy_associated_metadata.deserialize_json(
+            "systemPolicyAssociated": capo_resiliencehubv2.types.system_policy_associated_metadata._deserialize_json(
                 data["systemPolicyAssociated"]
             )
         }
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> SystemEventMetadata:
         import capo_resiliencehubv2.types.system_policy_disassociated_metadata
 
         return {
-            "systemPolicyDisassociated": capo_resiliencehubv2.types.system_policy_disassociated_metadata.deserialize_json(
+            "systemPolicyDisassociated": capo_resiliencehubv2.types.system_policy_disassociated_metadata._deserialize_json(
                 data["systemPolicyDisassociated"]
             )
         }

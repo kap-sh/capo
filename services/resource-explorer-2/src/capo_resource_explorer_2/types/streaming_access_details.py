@@ -16,7 +16,7 @@ class StreamingAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamingAccessDetails:
+def _deserialize_json(data: dict) -> StreamingAccessDetails:
     out: StreamingAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:
         out["service_principal"] = data["ServicePrincipal"]

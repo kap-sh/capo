@@ -28,12 +28,12 @@ class MacAlgorithmEmv(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MacAlgorithmEmv) -> dict:
+def _serialize_json(value: MacAlgorithmEmv) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -42,21 +42,21 @@ def serialize_json(value: MacAlgorithmEmv) -> dict:
     import capo_payment_cryptography_data.types.session_key_derivation_mode
 
     out["SessionKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.session_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.session_key_derivation_mode._serialize_json(
             value["session_key_derivation_mode"]
         )
     )
     import capo_payment_cryptography_data.types.session_key_derivation_value
 
     out["SessionKeyDerivationValue"] = (
-        capo_payment_cryptography_data.types.session_key_derivation_value.serialize_json(
+        capo_payment_cryptography_data.types.session_key_derivation_value._serialize_json(
             value["session_key_derivation_value"]
         )
     )
     return out
 
 
-def redact_sensitive(value: MacAlgorithmEmv) -> dict[str, Any]:
+def _redact_sensitive(value: MacAlgorithmEmv) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"
@@ -64,7 +64,7 @@ def redact_sensitive(value: MacAlgorithmEmv) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.session_key_derivation_value
 
         out["session_key_derivation_value"] = (
-            capo_payment_cryptography_data.types.session_key_derivation_value.redact_sensitive(
+            capo_payment_cryptography_data.types.session_key_derivation_value._redact_sensitive(
                 value["session_key_derivation_value"]
             )
         )

@@ -9,5 +9,5 @@ FileSystemIds: TypeAlias = list["capo_fsx.types.file_system_id.FileSystemId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemIds) -> list:
+def _serialize_aws_json_1_1(value: FileSystemIds) -> list:
     return list(value)

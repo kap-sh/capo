@@ -23,7 +23,7 @@ class HarnessAgentCoreMemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreMemoryConfiguration) -> dict:
+def _serialize_json(value: HarnessAgentCoreMemoryConfiguration) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "actor_id" in value:
@@ -34,14 +34,14 @@ def serialize_json(value: HarnessAgentCoreMemoryConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs
 
         out["retrievalConfig"] = (
-            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs._serialize_json(
                 value["retrieval_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessAgentCoreMemoryConfiguration:
+def _deserialize_json(data: dict) -> HarnessAgentCoreMemoryConfiguration:
     out: HarnessAgentCoreMemoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> HarnessAgentCoreMemoryConfiguration:
         import capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs
 
         out["retrieval_config"] = (
-            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_agent_core_memory_retrieval_configs._deserialize_json(
                 data["retrievalConfig"]
             )
         )

@@ -14,23 +14,23 @@ class ClassificationExportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClassificationExportConfiguration) -> dict:
+def _serialize_json(value: ClassificationExportConfiguration) -> dict:
     out: dict = {}
     if "s3_destination" in value:
         import capo_macie2.types.s3_destination
 
-        out["s3Destination"] = capo_macie2.types.s3_destination.serialize_json(
+        out["s3Destination"] = capo_macie2.types.s3_destination._serialize_json(
             value["s3_destination"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClassificationExportConfiguration:
+def _deserialize_json(data: dict) -> ClassificationExportConfiguration:
     out: ClassificationExportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Destination") is not None:
         import capo_macie2.types.s3_destination
 
-        out["s3_destination"] = capo_macie2.types.s3_destination.deserialize_json(
+        out["s3_destination"] = capo_macie2.types.s3_destination._deserialize_json(
             data["s3Destination"]
         )
     return out

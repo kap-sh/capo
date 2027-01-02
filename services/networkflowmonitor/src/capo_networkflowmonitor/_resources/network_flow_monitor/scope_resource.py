@@ -109,7 +109,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScope")
         )
         input_: capo_networkflowmonitor.types.create_scope_input.CreateScopeInput = {
@@ -164,7 +164,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScope")
         )
         input_: capo_networkflowmonitor.types.get_scope_input.GetScopeInput = {
@@ -223,7 +223,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScope")
         )
         input_: capo_networkflowmonitor.types.update_scope_input.UpdateScopeInput = {
@@ -278,7 +278,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScope")
         )
         input_: capo_networkflowmonitor.types.delete_scope_input.DeleteScopeInput = {
@@ -331,7 +331,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopes")
         )
         input_: capo_networkflowmonitor.types.list_scopes_input.ListScopesInput = {}
@@ -389,7 +389,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryResultsWorkloadInsightsTopContributors"),
         )
@@ -451,7 +451,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryResultsWorkloadInsightsTopContributorsData"),
         )
@@ -508,7 +508,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryStatusWorkloadInsightsTopContributors"),
         )
@@ -561,7 +561,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryStatusWorkloadInsightsTopContributorsData"),
         )
@@ -622,7 +622,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartQueryWorkloadInsightsTopContributors"),
         )
@@ -686,7 +686,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartQueryWorkloadInsightsTopContributorsData"),
         )
@@ -742,7 +742,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopQueryWorkloadInsightsTopContributors"),
         )
@@ -795,7 +795,7 @@ class ScopeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopQueryWorkloadInsightsTopContributorsData"),
         )
@@ -859,7 +859,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScope")
         )
         input_: capo_networkflowmonitor.types.create_scope_input.CreateScopeInput = {
@@ -915,7 +915,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScope")
         )
         input_: capo_networkflowmonitor.types.get_scope_input.GetScopeInput = {
@@ -975,7 +975,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScope")
         )
         input_: capo_networkflowmonitor.types.update_scope_input.UpdateScopeInput = {
@@ -1031,7 +1031,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScope")
         )
         input_: capo_networkflowmonitor.types.delete_scope_input.DeleteScopeInput = {
@@ -1085,7 +1085,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopes")
         )
         input_: capo_networkflowmonitor.types.list_scopes_input.ListScopesInput = {}
@@ -1144,7 +1144,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryResultsWorkloadInsightsTopContributors"),
         )
@@ -1207,7 +1207,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryResultsWorkloadInsightsTopContributorsData"),
         )
@@ -1265,7 +1265,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryStatusWorkloadInsightsTopContributors"),
         )
@@ -1319,7 +1319,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetQueryStatusWorkloadInsightsTopContributorsData"),
         )
@@ -1381,7 +1381,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartQueryWorkloadInsightsTopContributors"),
         )
@@ -1446,7 +1446,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartQueryWorkloadInsightsTopContributorsData"),
         )
@@ -1503,7 +1503,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopQueryWorkloadInsightsTopContributors"),
         )
@@ -1557,7 +1557,7 @@ class AsyncScopeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopQueryWorkloadInsightsTopContributorsData"),
         )

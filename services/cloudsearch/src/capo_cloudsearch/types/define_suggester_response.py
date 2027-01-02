@@ -16,13 +16,13 @@ class DefineSuggesterResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DefineSuggesterResponse:
+def _deserialize_query(el: Element) -> DefineSuggesterResponse:
     out: DefineSuggesterResponse = {}  # type: ignore[typeddict-item]
     child_suggester = el.find("Suggester")
     if child_suggester is not None:
         import capo_cloudsearch.types.suggester_status
 
-        out["suggester"] = capo_cloudsearch.types.suggester_status.deserialize_query(
+        out["suggester"] = capo_cloudsearch.types.suggester_status._deserialize_query(
             child_suggester
         )
     else:

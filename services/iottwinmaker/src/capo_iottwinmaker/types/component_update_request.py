@@ -34,7 +34,7 @@ class ComponentUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentUpdateRequest) -> dict:
+def _serialize_json(value: ComponentUpdateRequest) -> dict:
     out: dict = {}
     if "update_type" in value:
         out["updateType"] = value["update_type"]
@@ -46,7 +46,7 @@ def serialize_json(value: ComponentUpdateRequest) -> dict:
         import capo_iottwinmaker.types.property_requests
 
         out["propertyUpdates"] = (
-            capo_iottwinmaker.types.property_requests.serialize_json(
+            capo_iottwinmaker.types.property_requests._serialize_json(
                 value["property_updates"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: ComponentUpdateRequest) -> dict:
         import capo_iottwinmaker.types.component_property_group_requests
 
         out["propertyGroupUpdates"] = (
-            capo_iottwinmaker.types.component_property_group_requests.serialize_json(
+            capo_iottwinmaker.types.component_property_group_requests._serialize_json(
                 value["property_group_updates"]
             )
         )

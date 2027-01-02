@@ -13,9 +13,9 @@ MitigationActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MitigationActionType) -> str:
+def _serialize_json(value: MitigationActionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MitigationActionType:
+def _deserialize_json(data: str) -> MitigationActionType:
     return cast(MitigationActionType, data)

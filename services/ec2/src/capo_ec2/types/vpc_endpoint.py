@@ -95,7 +95,7 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEndpoint:
+def _deserialize_ec2_query(el: Element) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_id = el.find("vpcEndpointId")
     if child_vpc_endpoint_id is not None:
@@ -105,7 +105,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.vpc_endpoint_type
 
         out["vpc_endpoint_type"] = (
-            capo_ec2.types.vpc_endpoint_type.deserialize_ec2_query(
+            capo_ec2.types.vpc_endpoint_type._deserialize_ec2_query(
                 child_vpc_endpoint_type
             )
         )
@@ -119,7 +119,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
     if child_state is not None:
         import capo_ec2.types.state
 
-        out["state"] = capo_ec2.types.state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.state._deserialize_ec2_query(child_state)
     child_policy_document = el.find("policyDocument")
     if child_policy_document is not None:
         out["policy_document"] = str(child_policy_document.text or "")
@@ -127,35 +127,37 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
     if child_route_table_ids is not None:
         import capo_ec2.types.value_string_list
 
-        out["route_table_ids"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_route_table_ids
+        out["route_table_ids"] = (
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
+                child_route_table_ids
+            )
         )
     child_subnet_ids = el.find("subnetIdSet")
     if child_subnet_ids is not None:
         import capo_ec2.types.value_string_list
 
-        out["subnet_ids"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["subnet_ids"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_subnet_ids
         )
     child_groups = el.find("groupSet")
     if child_groups is not None:
         import capo_ec2.types.group_identifier_set
 
-        out["groups"] = capo_ec2.types.group_identifier_set.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_set._deserialize_ec2_query(
             child_groups
         )
     child_ip_address_type = el.find("ipAddressType")
     if child_ip_address_type is not None:
         import capo_ec2.types.ip_address_type
 
-        out["ip_address_type"] = capo_ec2.types.ip_address_type.deserialize_ec2_query(
+        out["ip_address_type"] = capo_ec2.types.ip_address_type._deserialize_ec2_query(
             child_ip_address_type
         )
     child_dns_options = el.find("dnsOptions")
     if child_dns_options is not None:
         import capo_ec2.types.dns_options
 
-        out["dns_options"] = capo_ec2.types.dns_options.deserialize_ec2_query(
+        out["dns_options"] = capo_ec2.types.dns_options._deserialize_ec2_query(
             child_dns_options
         )
     child_private_dns_enabled = el.find("privateDnsEnabled")
@@ -173,7 +175,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.value_string_list
 
         out["network_interface_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_network_interface_ids
             )
         )
@@ -181,7 +183,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
     if child_dns_entries is not None:
         import capo_ec2.types.dns_entry_set
 
-        out["dns_entries"] = capo_ec2.types.dns_entry_set.deserialize_ec2_query(
+        out["dns_entries"] = capo_ec2.types.dns_entry_set._deserialize_ec2_query(
             child_dns_entries
         )
     child_creation_timestamp = el.find("creationTimestamp")
@@ -189,7 +191,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_timestamp
             )
         )
@@ -197,7 +199,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
         out["owner_id"] = str(child_owner_id.text or "")
@@ -205,7 +207,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
     if child_last_error is not None:
         import capo_ec2.types.last_error
 
-        out["last_error"] = capo_ec2.types.last_error.deserialize_ec2_query(
+        out["last_error"] = capo_ec2.types.last_error._deserialize_ec2_query(
             child_last_error
         )
     child_ipv4_prefixes = el.find("ipv4PrefixSet")
@@ -213,7 +215,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.subnet_ip_prefixes_list
 
         out["ipv4_prefixes"] = (
-            capo_ec2.types.subnet_ip_prefixes_list.deserialize_ec2_query(
+            capo_ec2.types.subnet_ip_prefixes_list._deserialize_ec2_query(
                 child_ipv4_prefixes
             )
         )
@@ -222,7 +224,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.subnet_ip_prefixes_list
 
         out["ipv6_prefixes"] = (
-            capo_ec2.types.subnet_ip_prefixes_list.deserialize_ec2_query(
+            capo_ec2.types.subnet_ip_prefixes_list._deserialize_ec2_query(
                 child_ipv6_prefixes
             )
         )
@@ -245,7 +247,7 @@ def deserialize_ec2_query(el: Element) -> VpcEndpoint:
         import capo_ec2.types.payer_responsibility_set
 
         out["payer_responsibilities"] = (
-            capo_ec2.types.payer_responsibility_set.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility_set._deserialize_ec2_query(
                 child_payer_responsibilities
             )
         )

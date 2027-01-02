@@ -32,18 +32,18 @@ class CodeRepositoryAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRepositoryAggregation) -> dict:
+def _serialize_json(value: CodeRepositoryAggregation) -> dict:
     out: dict = {}
     if "project_names" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["projectNames"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["projectNames"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["project_names"]
         )
     if "provider_types" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["providerTypes"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["providerTypes"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["provider_types"]
         )
     if "sort_order" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: CodeRepositoryAggregation) -> dict:
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     return out

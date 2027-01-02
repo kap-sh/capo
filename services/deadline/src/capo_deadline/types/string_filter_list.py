@@ -9,5 +9,5 @@ StringFilterList: TypeAlias = list["capo_deadline.types.string_filter.StringFilt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringFilterList) -> list:
+def _serialize_json(value: StringFilterList) -> list:
     return list(value)

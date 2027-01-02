@@ -22,7 +22,7 @@ class CaseIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseIdentifier:
+def _deserialize_json(data: dict) -> CaseIdentifier:
     out: CaseIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]

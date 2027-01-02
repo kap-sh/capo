@@ -17,7 +17,7 @@ class DescribeLabelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeLabelRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeLabelRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     out["LabelId"] = value["label_id"]

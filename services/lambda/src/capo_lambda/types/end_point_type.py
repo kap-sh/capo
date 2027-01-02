@@ -6,9 +6,9 @@ EndPointType: TypeAlias = Literal["KAFKA_BOOTSTRAP_SERVERS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndPointType) -> str:
+def _serialize_json(value: EndPointType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndPointType:
+def _deserialize_json(data: str) -> EndPointType:
     return cast(EndPointType, data)

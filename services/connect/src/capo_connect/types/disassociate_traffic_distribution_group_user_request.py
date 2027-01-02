@@ -20,6 +20,6 @@ class DisassociateTrafficDistributionGroupUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateTrafficDistributionGroupUserRequest) -> dict:
+def _serialize_json(value: DisassociateTrafficDistributionGroupUserRequest) -> dict:
     out: dict = {}
     return out

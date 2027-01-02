@@ -22,13 +22,13 @@ class DescribeTopicRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTopicRefreshResponse:
+def _deserialize_json(data: dict) -> DescribeTopicRefreshResponse:
     out: DescribeTopicRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("RefreshDetails") is not None:
         import capo_quicksight.types.topic_refresh_details
 
         out["refresh_details"] = (
-            capo_quicksight.types.topic_refresh_details.deserialize_json(
+            capo_quicksight.types.topic_refresh_details._deserialize_json(
                 data["RefreshDetails"]
             )
         )

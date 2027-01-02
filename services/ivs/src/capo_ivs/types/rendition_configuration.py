@@ -21,7 +21,7 @@ class RenditionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenditionConfiguration) -> dict:
+def _serialize_json(value: RenditionConfiguration) -> dict:
     out: dict = {}
     if "rendition_selection" in value:
         out["renditionSelection"] = value["rendition_selection"]
@@ -29,14 +29,14 @@ def serialize_json(value: RenditionConfiguration) -> dict:
         import capo_ivs.types.rendition_configuration_rendition_list
 
         out["renditions"] = (
-            capo_ivs.types.rendition_configuration_rendition_list.serialize_json(
+            capo_ivs.types.rendition_configuration_rendition_list._serialize_json(
                 value["renditions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RenditionConfiguration:
+def _deserialize_json(data: dict) -> RenditionConfiguration:
     out: RenditionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("renditionSelection") is not None:
         out["rendition_selection"] = data["renditionSelection"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RenditionConfiguration:
         import capo_ivs.types.rendition_configuration_rendition_list
 
         out["renditions"] = (
-            capo_ivs.types.rendition_configuration_rendition_list.deserialize_json(
+            capo_ivs.types.rendition_configuration_rendition_list._deserialize_json(
                 data["renditions"]
             )
         )

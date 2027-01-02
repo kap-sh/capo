@@ -16,7 +16,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recommendation:
+def _deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationText") is not None:
         out["recommendation_text"] = data["recommendationText"]

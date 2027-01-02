@@ -11,7 +11,7 @@ ReportDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReportDefinitionList:
+def _deserialize_json(data: list) -> ReportDefinitionList:
     import capo_applicationcostprofiler.types.report_definition
 
     out: ReportDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReportDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_applicationcostprofiler.types.report_definition.deserialize_json(item)
+            capo_applicationcostprofiler.types.report_definition._deserialize_json(item)
         )
     return out

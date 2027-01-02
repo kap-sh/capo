@@ -27,7 +27,7 @@ class Progress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Progress:
+def _deserialize_aws_json_1_1(data: dict) -> Progress:
     out: Progress = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercent") is not None:
         out["progress_percent"] = float(data["ProgressPercent"])
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> Progress:
         import capo_database_migration_service.types.processed_object
 
         out["processed_object"] = (
-            capo_database_migration_service.types.processed_object.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.processed_object._deserialize_aws_json_1_1(
                 data["ProcessedObject"]
             )
         )

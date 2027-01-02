@@ -14,6 +14,6 @@ class CreateSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionInput) -> dict:
+def _serialize_json(value: CreateSubscriptionInput) -> dict:
     out: dict = {}
     return out

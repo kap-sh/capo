@@ -27,20 +27,20 @@ class RotationShift(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RotationShift:
+def _deserialize_aws_json_1_1(data: dict) -> RotationShift:
     out: RotationShift = {}  # type: ignore[typeddict-item]
     if data.get("ContactIds") is not None:
         import capo_ssm_contacts.types.ssm_contacts_arn_list
 
         out["contact_ids"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.ssm_contacts_arn_list._deserialize_aws_json_1_1(
                 data["ContactIds"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RotationShift:
     if data.get("EndTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["end_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     else:
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> RotationShift:
     if data.get("Type") is not None:
         import capo_ssm_contacts.types.shift_type
 
-        out["type"] = capo_ssm_contacts.types.shift_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm_contacts.types.shift_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("ShiftDetails") is not None:
         import capo_ssm_contacts.types.shift_details
 
         out["shift_details"] = (
-            capo_ssm_contacts.types.shift_details.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.shift_details._deserialize_aws_json_1_1(
                 data["ShiftDetails"]
             )
         )

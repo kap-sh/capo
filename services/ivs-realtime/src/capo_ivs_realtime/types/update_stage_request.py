@@ -22,7 +22,7 @@ class UpdateStageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStageRequest) -> dict:
+def _serialize_json(value: UpdateStageRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateStageRequest) -> dict:
         import capo_ivs_realtime.types.auto_participant_recording_configuration
 
         out["autoParticipantRecordingConfiguration"] = (
-            capo_ivs_realtime.types.auto_participant_recording_configuration.serialize_json(
+            capo_ivs_realtime.types.auto_participant_recording_configuration._serialize_json(
                 value["auto_participant_recording_configuration"]
             )
         )

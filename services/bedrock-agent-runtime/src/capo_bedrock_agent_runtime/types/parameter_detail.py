@@ -21,13 +21,13 @@ class ParameterDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterDetail) -> dict:
+def _serialize_json(value: ParameterDetail) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock_agent_runtime.types.parameter_type
 
-    out["type"] = capo_bedrock_agent_runtime.types.parameter_type.serialize_json(
+    out["type"] = capo_bedrock_agent_runtime.types.parameter_type._serialize_json(
         value["type"]
     )
     if "required" in value:

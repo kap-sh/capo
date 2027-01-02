@@ -10,9 +10,9 @@ H264TemporalAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264TemporalAdaptiveQuantization) -> str:
+def _serialize_json(value: H264TemporalAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264TemporalAdaptiveQuantization:
+def _deserialize_json(data: str) -> H264TemporalAdaptiveQuantization:
     return cast(H264TemporalAdaptiveQuantization, data)

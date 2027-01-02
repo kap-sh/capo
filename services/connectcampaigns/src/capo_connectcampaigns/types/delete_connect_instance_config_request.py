@@ -13,6 +13,6 @@ class DeleteConnectInstanceConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConnectInstanceConfigRequest) -> dict:
+def _serialize_json(value: DeleteConnectInstanceConfigRequest) -> dict:
     out: dict = {}
     return out

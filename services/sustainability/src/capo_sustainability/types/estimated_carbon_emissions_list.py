@@ -11,7 +11,7 @@ EstimatedCarbonEmissionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EstimatedCarbonEmissionsList:
+def _deserialize_json(data: list) -> EstimatedCarbonEmissionsList:
     import capo_sustainability.types.estimated_carbon_emissions
 
     out: EstimatedCarbonEmissionsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EstimatedCarbonEmissionsList:
         if item is None:
             continue
         out.append(
-            capo_sustainability.types.estimated_carbon_emissions.deserialize_json(item)
+            capo_sustainability.types.estimated_carbon_emissions._deserialize_json(item)
         )
     return out

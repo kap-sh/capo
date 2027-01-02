@@ -47,7 +47,7 @@ class UpdateBudgetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBudgetRequest) -> dict:
+def _serialize_json(value: UpdateBudgetRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateBudgetRequest) -> dict:
     if "status" in value:
         import capo_deadline.types.budget_status
 
-        out["status"] = capo_deadline.types.budget_status.serialize_json(
+        out["status"] = capo_deadline.types.budget_status._serialize_json(
             value["status"]
         )
     if "approximate_dollar_limit" in value:
@@ -72,27 +72,27 @@ def serialize_json(value: UpdateBudgetRequest) -> dict:
     if "actions_to_add" in value:
         import capo_deadline.types.budget_actions_to_add
 
-        out["actionsToAdd"] = capo_deadline.types.budget_actions_to_add.serialize_json(
+        out["actionsToAdd"] = capo_deadline.types.budget_actions_to_add._serialize_json(
             value["actions_to_add"]
         )
     if "actions_to_remove" in value:
         import capo_deadline.types.budget_actions_to_remove
 
         out["actionsToRemove"] = (
-            capo_deadline.types.budget_actions_to_remove.serialize_json(
+            capo_deadline.types.budget_actions_to_remove._serialize_json(
                 value["actions_to_remove"]
             )
         )
     if "schedule" in value:
         import capo_deadline.types.budget_schedule
 
-        out["schedule"] = capo_deadline.types.budget_schedule.serialize_json(
+        out["schedule"] = capo_deadline.types.budget_schedule._serialize_json(
             value["schedule"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -100,7 +100,7 @@ def redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
         import capo_deadline.types.budget_actions_to_add
 
         out["actions_to_add"] = (
-            capo_deadline.types.budget_actions_to_add.redact_sensitive(
+            capo_deadline.types.budget_actions_to_add._redact_sensitive(
                 value["actions_to_add"]
             )
         )

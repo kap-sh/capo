@@ -13,20 +13,20 @@ CacheNodeTypeSpecificParametersList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeTypeSpecificParametersList:
+def _deserialize_query(el: Element) -> CacheNodeTypeSpecificParametersList:
     import capo_elasticache.types.cache_node_type_specific_parameter
 
     out: CacheNodeTypeSpecificParametersList = []
     for child in el.findall("CacheNodeTypeSpecificParameter"):
         out.append(
-            capo_elasticache.types.cache_node_type_specific_parameter.deserialize_query(
+            capo_elasticache.types.cache_node_type_specific_parameter._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> CacheNodeTypeSpecificParametersList:
     import capo_elasticache.types.cache_node_type_specific_parameter
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: CacheNodeTypeSpecificParametersList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.cache_node_type_specific_parameter.deserialize_query(
+            capo_elasticache.types.cache_node_type_specific_parameter._deserialize_query(
                 child
             )
         )

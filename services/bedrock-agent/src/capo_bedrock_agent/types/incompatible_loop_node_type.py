@@ -11,5 +11,5 @@ IncompatibleLoopNodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IncompatibleLoopNodeType:
+def _deserialize_json(data: str) -> IncompatibleLoopNodeType:
     return cast(IncompatibleLoopNodeType, data)

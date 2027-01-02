@@ -32,7 +32,7 @@ class MariaDbDataProviderSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MariaDbDataProviderSettings) -> dict:
+def _serialize_aws_json_1_1(value: MariaDbDataProviderSettings) -> dict:
     out: dict = {}
     if "server_name" in value:
         out["ServerName"] = value["server_name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: MariaDbDataProviderSettings) -> dict:
         import capo_database_migration_service.types.dms_ssl_mode_value
 
         out["SslMode"] = (
-            capo_database_migration_service.types.dms_ssl_mode_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_ssl_mode_value._serialize_aws_json_1_1(
                 value["ssl_mode"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: MariaDbDataProviderSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MariaDbDataProviderSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MariaDbDataProviderSettings:
     out: MariaDbDataProviderSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServerName") is not None:
         out["server_name"] = data["ServerName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> MariaDbDataProviderSettings:
         import capo_database_migration_service.types.dms_ssl_mode_value
 
         out["ssl_mode"] = (
-            capo_database_migration_service.types.dms_ssl_mode_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_ssl_mode_value._deserialize_aws_json_1_1(
                 data["SslMode"]
             )
         )

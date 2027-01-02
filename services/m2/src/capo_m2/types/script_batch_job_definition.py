@@ -9,7 +9,7 @@ class ScriptBatchJobDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScriptBatchJobDefinition:
+def _deserialize_json(data: dict) -> ScriptBatchJobDefinition:
     out: ScriptBatchJobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("scriptName") is not None:
         out["script_name"] = data["scriptName"]

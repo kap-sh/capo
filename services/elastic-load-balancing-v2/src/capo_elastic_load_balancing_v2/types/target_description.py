@@ -29,7 +29,7 @@ class TargetDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TargetDescription, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}QuicServerId", str(value["quic_server_id"])))
 
 
-def deserialize_query(el: Element) -> TargetDescription:
+def _deserialize_query(el: Element) -> TargetDescription:
     out: TargetDescription = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

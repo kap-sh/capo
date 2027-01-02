@@ -26,13 +26,13 @@ class S3EncryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3EncryptionSettings) -> dict:
+def _serialize_json(value: S3EncryptionSettings) -> dict:
     out: dict = {}
     if "encryption_type" in value:
         import capo_mediaconvert.types.s3_server_side_encryption_type
 
         out["encryptionType"] = (
-            capo_mediaconvert.types.s3_server_side_encryption_type.serialize_json(
+            capo_mediaconvert.types.s3_server_side_encryption_type._serialize_json(
                 value["encryption_type"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_json(value: S3EncryptionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3EncryptionSettings:
+def _deserialize_json(data: dict) -> S3EncryptionSettings:
     out: S3EncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         import capo_mediaconvert.types.s3_server_side_encryption_type
 
         out["encryption_type"] = (
-            capo_mediaconvert.types.s3_server_side_encryption_type.deserialize_json(
+            capo_mediaconvert.types.s3_server_side_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )

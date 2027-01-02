@@ -43,7 +43,7 @@ class StreamingDistributionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StreamingDistributionSummary:
+def _deserialize_xml(el: Element) -> StreamingDistributionSummary:
     out: StreamingDistributionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -64,7 +64,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionSummary:
     if child_s3_origin is not None:
         import capo_cloudfront.types.s3_origin
 
-        out["s3_origin"] = capo_cloudfront.types.s3_origin.deserialize_xml(
+        out["s3_origin"] = capo_cloudfront.types.s3_origin._deserialize_xml(
             child_s3_origin
         )
     else:
@@ -91,14 +91,14 @@ def deserialize_xml(el: Element) -> StreamingDistributionSummary:
     if child_aliases is not None:
         import capo_cloudfront.types.aliases
 
-        out["aliases"] = capo_cloudfront.types.aliases.deserialize_xml(child_aliases)
+        out["aliases"] = capo_cloudfront.types.aliases._deserialize_xml(child_aliases)
     else:
         raise DeserializationError("StreamingDistributionSummary.aliases required")
     child_trusted_signers = el.find("TrustedSigners")
     if child_trusted_signers is not None:
         import capo_cloudfront.types.trusted_signers
 
-        out["trusted_signers"] = capo_cloudfront.types.trusted_signers.deserialize_xml(
+        out["trusted_signers"] = capo_cloudfront.types.trusted_signers._deserialize_xml(
             child_trusted_signers
         )
     else:
@@ -114,7 +114,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionSummary:
     if child_price_class is not None:
         import capo_cloudfront.types.price_class
 
-        out["price_class"] = capo_cloudfront.types.price_class.deserialize_xml(
+        out["price_class"] = capo_cloudfront.types.price_class._deserialize_xml(
             child_price_class
         )
     else:

@@ -19,12 +19,12 @@ class GetContextGraphOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetContextGraphOutput:
+def _deserialize_cbor(data: dict) -> GetContextGraphOutput:
     out: GetContextGraphOutput = {}  # type: ignore[typeddict-item]
     if data.get("nodes") is not None:
         import capo_cloudwatchomni.types.node_list
 
-        out["nodes"] = capo_cloudwatchomni.types.node_list.deserialize_cbor(
+        out["nodes"] = capo_cloudwatchomni.types.node_list._deserialize_cbor(
             data["nodes"]
         )
     else:

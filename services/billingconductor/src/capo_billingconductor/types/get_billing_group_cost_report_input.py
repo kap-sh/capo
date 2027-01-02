@@ -32,14 +32,14 @@ class GetBillingGroupCostReportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBillingGroupCostReportInput) -> dict:
+def _serialize_json(value: GetBillingGroupCostReportInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "billing_period_range" in value:
         import capo_billingconductor.types.billing_period_range
 
         out["BillingPeriodRange"] = (
-            capo_billingconductor.types.billing_period_range.serialize_json(
+            capo_billingconductor.types.billing_period_range._serialize_json(
                 value["billing_period_range"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: GetBillingGroupCostReportInput) -> dict:
         import capo_billingconductor.types.group_by_attributes_list
 
         out["GroupBy"] = (
-            capo_billingconductor.types.group_by_attributes_list.serialize_json(
+            capo_billingconductor.types.group_by_attributes_list._serialize_json(
                 value["group_by"]
             )
         )

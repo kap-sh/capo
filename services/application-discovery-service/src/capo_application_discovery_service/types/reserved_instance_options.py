@@ -24,26 +24,26 @@ class ReservedInstanceOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedInstanceOptions) -> dict:
+def _serialize_aws_json_1_1(value: ReservedInstanceOptions) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.purchasing_option
 
     out["purchasingOption"] = (
-        capo_application_discovery_service.types.purchasing_option.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.purchasing_option._serialize_aws_json_1_1(
             value["purchasing_option"]
         )
     )
     import capo_application_discovery_service.types.offering_class
 
     out["offeringClass"] = (
-        capo_application_discovery_service.types.offering_class.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.offering_class._serialize_aws_json_1_1(
             value["offering_class"]
         )
     )
     import capo_application_discovery_service.types.term_length
 
     out["termLength"] = (
-        capo_application_discovery_service.types.term_length.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.term_length._serialize_aws_json_1_1(
             value["term_length"]
         )
     )

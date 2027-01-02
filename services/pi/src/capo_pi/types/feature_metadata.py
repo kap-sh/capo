@@ -14,22 +14,22 @@ class FeatureMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeatureMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> FeatureMetadata:
     out: FeatureMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_pi.types.feature_status
 
-        out["status"] = capo_pi.types.feature_status.deserialize_aws_json_1_1(
+        out["status"] = capo_pi.types.feature_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FeatureMetadata:
+def _deserialize_cbor(data: dict) -> FeatureMetadata:
     out: FeatureMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_pi.types.feature_status
 
-        out["status"] = capo_pi.types.feature_status.deserialize_cbor(data["Status"])
+        out["status"] = capo_pi.types.feature_status._deserialize_cbor(data["Status"])
     return out

@@ -26,13 +26,13 @@ class DrillDownFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DrillDownFilter) -> dict:
+def _serialize_json(value: DrillDownFilter) -> dict:
     out: dict = {}
     if "numeric_equality_filter" in value:
         import capo_quicksight.types.numeric_equality_drill_down_filter
 
         out["NumericEqualityFilter"] = (
-            capo_quicksight.types.numeric_equality_drill_down_filter.serialize_json(
+            capo_quicksight.types.numeric_equality_drill_down_filter._serialize_json(
                 value["numeric_equality_filter"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DrillDownFilter) -> dict:
         import capo_quicksight.types.category_drill_down_filter
 
         out["CategoryFilter"] = (
-            capo_quicksight.types.category_drill_down_filter.serialize_json(
+            capo_quicksight.types.category_drill_down_filter._serialize_json(
                 value["category_filter"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DrillDownFilter) -> dict:
         import capo_quicksight.types.time_range_drill_down_filter
 
         out["TimeRangeFilter"] = (
-            capo_quicksight.types.time_range_drill_down_filter.serialize_json(
+            capo_quicksight.types.time_range_drill_down_filter._serialize_json(
                 value["time_range_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DrillDownFilter:
+def _deserialize_json(data: dict) -> DrillDownFilter:
     out: DrillDownFilter = {}  # type: ignore[typeddict-item]
     if data.get("NumericEqualityFilter") is not None:
         import capo_quicksight.types.numeric_equality_drill_down_filter
 
         out["numeric_equality_filter"] = (
-            capo_quicksight.types.numeric_equality_drill_down_filter.deserialize_json(
+            capo_quicksight.types.numeric_equality_drill_down_filter._deserialize_json(
                 data["NumericEqualityFilter"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DrillDownFilter:
         import capo_quicksight.types.category_drill_down_filter
 
         out["category_filter"] = (
-            capo_quicksight.types.category_drill_down_filter.deserialize_json(
+            capo_quicksight.types.category_drill_down_filter._deserialize_json(
                 data["CategoryFilter"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DrillDownFilter:
         import capo_quicksight.types.time_range_drill_down_filter
 
         out["time_range_filter"] = (
-            capo_quicksight.types.time_range_drill_down_filter.deserialize_json(
+            capo_quicksight.types.time_range_drill_down_filter._deserialize_json(
                 data["TimeRangeFilter"]
             )
         )

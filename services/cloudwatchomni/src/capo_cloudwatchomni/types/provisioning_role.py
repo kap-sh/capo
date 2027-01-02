@@ -14,7 +14,7 @@ class ProvisioningRole(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningRole:
+def _deserialize_cbor(data: dict) -> ProvisioningRole:
     out: ProvisioningRole = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

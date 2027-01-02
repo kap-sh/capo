@@ -22,5 +22,5 @@ OfferSortBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSortBy) -> str:
+def _serialize_json(value: OfferSortBy) -> str:
     return value

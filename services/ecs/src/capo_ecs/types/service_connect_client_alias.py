@@ -22,7 +22,7 @@ class ServiceConnectClientAlias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectClientAlias) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectClientAlias) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     if "dns_name" in value:
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: ServiceConnectClientAlias) -> dict:
         import capo_ecs.types.service_connect_test_traffic_rules
 
         out["testTrafficRules"] = (
-            capo_ecs.types.service_connect_test_traffic_rules.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_test_traffic_rules._serialize_aws_json_1_1(
                 value["test_traffic_rules"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectClientAlias:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectClientAlias:
     out: ServiceConnectClientAlias = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceConnectClientAlias:
         import capo_ecs.types.service_connect_test_traffic_rules
 
         out["test_traffic_rules"] = (
-            capo_ecs.types.service_connect_test_traffic_rules.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_test_traffic_rules._deserialize_aws_json_1_1(
                 data["testTrafficRules"]
             )
         )

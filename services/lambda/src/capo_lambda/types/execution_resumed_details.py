@@ -17,13 +17,13 @@ class ExecutionResumedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionResumedDetails:
+def _deserialize_json(data: dict) -> ExecutionResumedDetails:
     out: ExecutionResumedDetails = {}  # type: ignore[typeddict-item]
     if data.get("ResumeRequestTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
         out["resume_request_timestamp"] = (
-            capo_lambda.types.execution_timestamp.deserialize_json(
+            capo_lambda.types.execution_timestamp._deserialize_json(
                 data["ResumeRequestTimestamp"]
             )
         )
@@ -36,18 +36,18 @@ def deserialize_json(data: dict) -> ExecutionResumedDetails:
     if data.get("Reason") is not None:
         import capo_lambda.types.event_resume_reason
 
-        out["reason"] = capo_lambda.types.event_resume_reason.deserialize_json(
+        out["reason"] = capo_lambda.types.event_resume_reason._deserialize_json(
             data["Reason"]
         )
     return out
 
 
-def redact_sensitive(value: ExecutionResumedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionResumedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         import capo_lambda.types.event_resume_reason
 
-        out["reason"] = capo_lambda.types.event_resume_reason.redact_sensitive(
+        out["reason"] = capo_lambda.types.event_resume_reason._redact_sensitive(
             value["reason"]
         )
     return out

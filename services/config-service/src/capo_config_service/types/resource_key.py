@@ -17,12 +17,12 @@ class ResourceKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceKey) -> dict:
+def _serialize_aws_json_1_1(value: ResourceKey) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_type
 
     out["resourceType"] = (
-        capo_config_service.types.resource_type.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: ResourceKey) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceKey:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceKey:
     out: ResourceKey = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         import capo_config_service.types.resource_type
 
         out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )

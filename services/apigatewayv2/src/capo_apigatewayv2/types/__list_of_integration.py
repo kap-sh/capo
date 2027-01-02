@@ -9,12 +9,12 @@ __listOfIntegration: TypeAlias = list["capo_apigatewayv2.types.integration.Integ
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfIntegration:
+def _deserialize_json(data: list) -> __listOfIntegration:
     import capo_apigatewayv2.types.integration
 
     out: __listOfIntegration = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.integration.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.integration._deserialize_json(item))
     return out

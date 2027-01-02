@@ -22,19 +22,19 @@ class UpdatePackageScopeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageScopeRequest) -> dict:
+def _serialize_json(value: UpdatePackageScopeRequest) -> dict:
     out: dict = {}
     out["PackageID"] = value["package_id"]
     import capo_opensearch.types.package_scope_operation_enum
 
     out["Operation"] = (
-        capo_opensearch.types.package_scope_operation_enum.serialize_json(
+        capo_opensearch.types.package_scope_operation_enum._serialize_json(
             value["operation"]
         )
     )
     import capo_opensearch.types.package_user_list
 
-    out["PackageUserList"] = capo_opensearch.types.package_user_list.serialize_json(
+    out["PackageUserList"] = capo_opensearch.types.package_user_list._serialize_json(
         value["package_user_list"]
     )
     return out

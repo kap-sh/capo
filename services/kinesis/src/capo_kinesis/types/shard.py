@@ -28,7 +28,7 @@ class Shard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Shard:
+def _deserialize_aws_json_1_1(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("ShardId") is not None:
         out["shard_id"] = data["ShardId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> Shard:
         import capo_kinesis.types.hash_key_range
 
         out["hash_key_range"] = (
-            capo_kinesis.types.hash_key_range.deserialize_aws_json_1_1(
+            capo_kinesis.types.hash_key_range._deserialize_aws_json_1_1(
                 data["HashKeyRange"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> Shard:
         import capo_kinesis.types.sequence_number_range
 
         out["sequence_number_range"] = (
-            capo_kinesis.types.sequence_number_range.deserialize_aws_json_1_1(
+            capo_kinesis.types.sequence_number_range._deserialize_aws_json_1_1(
                 data["SequenceNumberRange"]
             )
         )

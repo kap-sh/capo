@@ -19,7 +19,7 @@ class SamlAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SamlAuthentication:
+def _deserialize_json(data: dict) -> SamlAuthentication:
     out: SamlAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -28,18 +28,18 @@ def deserialize_json(data: dict) -> SamlAuthentication:
     if data.get("configuration") is not None:
         import capo_grafana.types.saml_configuration
 
-        out["configuration"] = capo_grafana.types.saml_configuration.deserialize_json(
+        out["configuration"] = capo_grafana.types.saml_configuration._deserialize_json(
             data["configuration"]
         )
     return out
 
 
-def redact_sensitive(value: SamlAuthentication) -> dict[str, Any]:
+def _redact_sensitive(value: SamlAuthentication) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_grafana.types.saml_configuration
 
-        out["configuration"] = capo_grafana.types.saml_configuration.redact_sensitive(
+        out["configuration"] = capo_grafana.types.saml_configuration._redact_sensitive(
             value["configuration"]
         )
     return out

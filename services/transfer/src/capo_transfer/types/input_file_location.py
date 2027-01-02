@@ -21,13 +21,13 @@ class InputFileLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputFileLocation) -> dict:
+def _serialize_aws_json_1_1(value: InputFileLocation) -> dict:
     out: dict = {}
     if "s3_file_location" in value:
         import capo_transfer.types.s3_input_file_location
 
         out["S3FileLocation"] = (
-            capo_transfer.types.s3_input_file_location.serialize_aws_json_1_1(
+            capo_transfer.types.s3_input_file_location._serialize_aws_json_1_1(
                 value["s3_file_location"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: InputFileLocation) -> dict:
         import capo_transfer.types.efs_file_location
 
         out["EfsFileLocation"] = (
-            capo_transfer.types.efs_file_location.serialize_aws_json_1_1(
+            capo_transfer.types.efs_file_location._serialize_aws_json_1_1(
                 value["efs_file_location"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputFileLocation:
+def _deserialize_aws_json_1_1(data: dict) -> InputFileLocation:
     out: InputFileLocation = {}  # type: ignore[typeddict-item]
     if data.get("S3FileLocation") is not None:
         import capo_transfer.types.s3_input_file_location
 
         out["s3_file_location"] = (
-            capo_transfer.types.s3_input_file_location.deserialize_aws_json_1_1(
+            capo_transfer.types.s3_input_file_location._deserialize_aws_json_1_1(
                 data["S3FileLocation"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputFileLocation:
         import capo_transfer.types.efs_file_location
 
         out["efs_file_location"] = (
-            capo_transfer.types.efs_file_location.deserialize_aws_json_1_1(
+            capo_transfer.types.efs_file_location._deserialize_aws_json_1_1(
                 data["EfsFileLocation"]
             )
         )

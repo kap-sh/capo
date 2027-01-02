@@ -30,7 +30,7 @@ class SeverityTrendsCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SeverityTrendsCount:
+def _deserialize_json(data: dict) -> SeverityTrendsCount:
     out: SeverityTrendsCount = {}  # type: ignore[typeddict-item]
     if data.get("Unknown") is not None:
         out["unknown"] = data["Unknown"]

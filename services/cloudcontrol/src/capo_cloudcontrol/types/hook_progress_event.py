@@ -43,7 +43,7 @@ class HookProgressEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> HookProgressEvent:
+def _deserialize_aws_json_1_0(data: dict) -> HookProgressEvent:
     out: HookProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("HookTypeName") is not None:
         out["hook_type_name"] = data["HookTypeName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> HookProgressEvent:
         import capo_cloudcontrol.types.timestamp
 
         out["hook_event_time"] = (
-            capo_cloudcontrol.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudcontrol.types.timestamp._deserialize_aws_json_1_0(
                 data["HookEventTime"]
             )
         )

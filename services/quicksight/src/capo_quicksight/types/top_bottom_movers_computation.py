@@ -40,7 +40,7 @@ class TopBottomMoversComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopBottomMoversComputation) -> dict:
+def _serialize_json(value: TopBottomMoversComputation) -> dict:
     out: dict = {}
     out["ComputationId"] = value["computation_id"]
     if "name" in value:
@@ -48,19 +48,19 @@ def serialize_json(value: TopBottomMoversComputation) -> dict:
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["Time"] = capo_quicksight.types.dimension_field.serialize_json(
+        out["Time"] = capo_quicksight.types.dimension_field._serialize_json(
             value["time"]
         )
     if "category" in value:
         import capo_quicksight.types.dimension_field
 
-        out["Category"] = capo_quicksight.types.dimension_field.serialize_json(
+        out["Category"] = capo_quicksight.types.dimension_field._serialize_json(
             value["category"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["Value"] = capo_quicksight.types.measure_field.serialize_json(
+        out["Value"] = capo_quicksight.types.measure_field._serialize_json(
             value["value"]
         )
     if "mover_size" in value:
@@ -68,18 +68,18 @@ def serialize_json(value: TopBottomMoversComputation) -> dict:
     if "sort_order" in value:
         import capo_quicksight.types.top_bottom_sort_order
 
-        out["SortOrder"] = capo_quicksight.types.top_bottom_sort_order.serialize_json(
+        out["SortOrder"] = capo_quicksight.types.top_bottom_sort_order._serialize_json(
             value["sort_order"]
         )
     import capo_quicksight.types.top_bottom_computation_type
 
-    out["Type"] = capo_quicksight.types.top_bottom_computation_type.serialize_json(
+    out["Type"] = capo_quicksight.types.top_bottom_computation_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TopBottomMoversComputation:
+def _deserialize_json(data: dict) -> TopBottomMoversComputation:
     out: TopBottomMoversComputation = {}  # type: ignore[typeddict-item]
     if data.get("ComputationId") is not None:
         out["computation_id"] = data["ComputationId"]
@@ -90,19 +90,19 @@ def deserialize_json(data: dict) -> TopBottomMoversComputation:
     if data.get("Time") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["time"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["Time"]
         )
     if data.get("Category") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["category"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["category"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["Category"]
         )
     if data.get("Value") is not None:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.deserialize_json(
+        out["value"] = capo_quicksight.types.measure_field._deserialize_json(
             data["Value"]
         )
     if data.get("MoverSize") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> TopBottomMoversComputation:
         import capo_quicksight.types.top_bottom_sort_order
 
         out["sort_order"] = (
-            capo_quicksight.types.top_bottom_sort_order.deserialize_json(
+            capo_quicksight.types.top_bottom_sort_order._deserialize_json(
                 data["SortOrder"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> TopBottomMoversComputation:
         import capo_quicksight.types.top_bottom_computation_type
 
         out["type"] = (
-            capo_quicksight.types.top_bottom_computation_type.deserialize_json(
+            capo_quicksight.types.top_bottom_computation_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -133,24 +133,24 @@ def deserialize_json(data: dict) -> TopBottomMoversComputation:
     return out
 
 
-def redact_sensitive(value: TopBottomMoversComputation) -> dict[str, Any]:
+def _redact_sensitive(value: TopBottomMoversComputation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["time"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["time"]
         )
     if "category" in value:
         import capo_quicksight.types.dimension_field
 
-        out["category"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["category"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["category"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.redact_sensitive(
+        out["value"] = capo_quicksight.types.measure_field._redact_sensitive(
             value["value"]
         )
     return out

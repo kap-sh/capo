@@ -184,7 +184,7 @@ class AsyncsignerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncsignerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -272,7 +272,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddProfilePermission")
         )
         input_: capo_signer.types.add_profile_permission_request.AddProfilePermissionRequest = {
@@ -326,7 +326,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSigningProfile")
         )
         input_: capo_signer.types.cancel_signing_profile_request.CancelSigningProfileRequest = {
@@ -375,7 +375,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSigningJob")
         )
         input_: capo_signer.types.describe_signing_job_request.DescribeSigningJobRequest = {
@@ -489,7 +489,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevocationStatus")
         )
         input_: capo_signer.types.get_revocation_status_request.GetRevocationStatusRequest = {
@@ -542,7 +542,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSigningPlatform")
         )
         input_: capo_signer.types.get_signing_platform_request.GetSigningPlatformRequest = {
@@ -593,7 +593,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSigningProfile")
         )
         input_: capo_signer.types.get_signing_profile_request.GetSigningProfileRequest = {
@@ -647,7 +647,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfilePermissions")
         )
         input_: capo_signer.types.list_profile_permissions_request.ListProfilePermissionsRequest = {
@@ -718,7 +718,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSigningJobs")
         )
         input_: capo_signer.types.list_signing_jobs_request.ListSigningJobsRequest = {}
@@ -831,7 +831,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSigningPlatforms")
         )
         input_: capo_signer.types.list_signing_platforms_request.ListSigningPlatformsRequest = {}
@@ -921,7 +921,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSigningProfiles")
         )
         input_: capo_signer.types.list_signing_profiles_request.ListSigningProfilesRequest = {}
@@ -1006,7 +1006,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_signer.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1076,7 +1076,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSigningProfile")
         )
         input_: capo_signer.types.put_signing_profile_request.PutSigningProfileRequest = {
@@ -1142,7 +1142,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveProfilePermission")
         )
         input_: capo_signer.types.remove_profile_permission_request.RemoveProfilePermissionRequest = {
@@ -1196,7 +1196,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeSignature")
         )
         input_: capo_signer.types.revoke_signature_request.RevokeSignatureRequest = {
@@ -1253,7 +1253,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeSigningProfile")
         )
         input_: capo_signer.types.revoke_signing_profile_request.RevokeSigningProfileRequest = {
@@ -1312,7 +1312,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SignPayload")
         )
         input_: capo_signer.types.sign_payload_request.SignPayloadRequest = {
@@ -1377,7 +1377,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSigningJob")
         )
         input_: capo_signer.types.start_signing_job_request.StartSigningJobRequest = {
@@ -1435,7 +1435,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_signer.types.tag_resource_request.TagResourceRequest = {
@@ -1487,7 +1487,7 @@ class AsyncsignerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_signer.types.untag_resource_request.UntagResourceRequest = {

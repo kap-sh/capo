@@ -19,19 +19,19 @@ class ResponseHeadersPolicyFrameOptions(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyFrameOptions, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Override").text = "true" if value["override"] else "false"
     import capo_cloudfront.types.frame_options_list
 
-    capo_cloudfront.types.frame_options_list.serialize_xml(
+    capo_cloudfront.types.frame_options_list._serialize_xml(
         value["frame_option"], el, "FrameOption"
     )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyFrameOptions:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyFrameOptions:
     out: ResponseHeadersPolicyFrameOptions = {}  # type: ignore[typeddict-item]
     child_override = el.find("Override")
     if child_override is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyFrameOptions:
     if child_frame_option is not None:
         import capo_cloudfront.types.frame_options_list
 
-        out["frame_option"] = capo_cloudfront.types.frame_options_list.deserialize_xml(
+        out["frame_option"] = capo_cloudfront.types.frame_options_list._deserialize_xml(
             child_frame_option
         )
     else:

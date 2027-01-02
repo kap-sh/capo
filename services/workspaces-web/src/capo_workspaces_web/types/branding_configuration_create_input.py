@@ -30,36 +30,36 @@ class BrandingConfigurationCreateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandingConfigurationCreateInput) -> dict:
+def _serialize_json(value: BrandingConfigurationCreateInput) -> dict:
     out: dict = {}
     import capo_workspaces_web.types.icon_image_input
 
-    out["logo"] = capo_workspaces_web.types.icon_image_input.serialize_json(
+    out["logo"] = capo_workspaces_web.types.icon_image_input._serialize_json(
         value["logo"]
     )
     if "wallpaper" in value:
         import capo_workspaces_web.types.wallpaper_image_input
 
         out["wallpaper"] = (
-            capo_workspaces_web.types.wallpaper_image_input.serialize_json(
+            capo_workspaces_web.types.wallpaper_image_input._serialize_json(
                 value["wallpaper"]
             )
         )
     import capo_workspaces_web.types.icon_image_input
 
-    out["favicon"] = capo_workspaces_web.types.icon_image_input.serialize_json(
+    out["favicon"] = capo_workspaces_web.types.icon_image_input._serialize_json(
         value["favicon"]
     )
     import capo_workspaces_web.types.localized_branding_string_map
 
     out["localizedStrings"] = (
-        capo_workspaces_web.types.localized_branding_string_map.serialize_json(
+        capo_workspaces_web.types.localized_branding_string_map._serialize_json(
             value["localized_strings"]
         )
     )
     import capo_workspaces_web.types.color_theme
 
-    out["colorTheme"] = capo_workspaces_web.types.color_theme.serialize_json(
+    out["colorTheme"] = capo_workspaces_web.types.color_theme._serialize_json(
         value["color_theme"]
     )
     if "terms_of_service" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: BrandingConfigurationCreateInput) -> dict:
     return out
 
 
-def redact_sensitive(value: BrandingConfigurationCreateInput) -> dict[str, Any]:
+def _redact_sensitive(value: BrandingConfigurationCreateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "terms_of_service" in value:
         out["terms_of_service"] = "*** Sensitive Data Redacted ***"

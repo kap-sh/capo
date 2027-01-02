@@ -28,7 +28,7 @@ IntegrationFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationFilter) -> dict:
+def _serialize_json(value: IntegrationFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntegrationFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: IntegrationFilter) -> dict:
         import capo_securityagent.types.provider
 
         return {
-            "provider": capo_securityagent.types.provider.serialize_json(
+            "provider": capo_securityagent.types.provider._serialize_json(
                 value["provider"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: IntegrationFilter) -> dict:
         import capo_securityagent.types.provider_type
 
         return {
-            "providerType": capo_securityagent.types.provider_type.serialize_json(
+            "providerType": capo_securityagent.types.provider_type._serialize_json(
                 value["providerType"]
             )
         }

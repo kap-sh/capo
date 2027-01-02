@@ -47,12 +47,12 @@ class ListChannelHandshakesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_channel.types.handshake_type
 
     out["handshakeType"] = (
-        capo_partnercentral_channel.types.handshake_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.handshake_type._serialize_aws_json_1_0(
             value["handshake_type"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
     import capo_partnercentral_channel.types.participant_type
 
     out["participantType"] = (
-        capo_partnercentral_channel.types.participant_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.participant_type._serialize_aws_json_1_0(
             value["participant_type"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
         import capo_partnercentral_channel.types.handshake_status_list
 
         out["statuses"] = (
-            capo_partnercentral_channel.types.handshake_status_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.handshake_status_list._serialize_aws_json_1_0(
                 value["statuses"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
         import capo_partnercentral_channel.types.associated_resource_identifier_list
 
         out["associatedResourceIdentifiers"] = (
-            capo_partnercentral_channel.types.associated_resource_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.associated_resource_identifier_list._serialize_aws_json_1_0(
                 value["associated_resource_identifiers"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
         import capo_partnercentral_channel.types.list_channel_handshakes_type_filters
 
         out["handshakeTypeFilters"] = (
-            capo_partnercentral_channel.types.list_channel_handshakes_type_filters.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_channel_handshakes_type_filters._serialize_aws_json_1_0(
                 value["handshake_type_filters"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesRequest) -> dict:
         import capo_partnercentral_channel.types.list_channel_handshakes_type_sort
 
         out["handshakeTypeSort"] = (
-            capo_partnercentral_channel.types.list_channel_handshakes_type_sort.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_channel_handshakes_type_sort._serialize_aws_json_1_0(
                 value["handshake_type_sort"]
             )
         )

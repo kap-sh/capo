@@ -58,7 +58,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     if "description" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.security_group_ids_list
 
         out["SecurityGroupIds"] = (
-            capo_memorydb.types.security_group_ids_list.serialize_aws_json_1_1(
+            capo_memorydb.types.security_group_ids_list._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.replica_configuration_request
 
         out["ReplicaConfiguration"] = (
-            capo_memorydb.types.replica_configuration_request.serialize_aws_json_1_1(
+            capo_memorydb.types.replica_configuration_request._serialize_aws_json_1_1(
                 value["replica_configuration"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.shard_configuration_request
 
         out["ShardConfiguration"] = (
-            capo_memorydb.types.shard_configuration_request.serialize_aws_json_1_1(
+            capo_memorydb.types.shard_configuration_request._serialize_aws_json_1_1(
                 value["shard_configuration"]
             )
         )
@@ -110,14 +110,14 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     if "ip_discovery" in value:
         import capo_memorydb.types.ip_discovery
 
-        out["IpDiscovery"] = capo_memorydb.types.ip_discovery.serialize_aws_json_1_1(
+        out["IpDiscovery"] = capo_memorydb.types.ip_discovery._serialize_aws_json_1_1(
             value["ip_discovery"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateClusterRequest) -> dict:
+def _serialize_cbor(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     if "description" in value:
@@ -126,7 +126,7 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.security_group_ids_list
 
         out["SecurityGroupIds"] = (
-            capo_memorydb.types.security_group_ids_list.serialize_cbor(
+            capo_memorydb.types.security_group_ids_list._serialize_cbor(
                 value["security_group_ids"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.replica_configuration_request
 
         out["ReplicaConfiguration"] = (
-            capo_memorydb.types.replica_configuration_request.serialize_cbor(
+            capo_memorydb.types.replica_configuration_request._serialize_cbor(
                 value["replica_configuration"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
         import capo_memorydb.types.shard_configuration_request
 
         out["ShardConfiguration"] = (
-            capo_memorydb.types.shard_configuration_request.serialize_cbor(
+            capo_memorydb.types.shard_configuration_request._serialize_cbor(
                 value["shard_configuration"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
     if "ip_discovery" in value:
         import capo_memorydb.types.ip_discovery
 
-        out["IpDiscovery"] = capo_memorydb.types.ip_discovery.serialize_cbor(
+        out["IpDiscovery"] = capo_memorydb.types.ip_discovery._serialize_cbor(
             value["ip_discovery"]
         )
     return out

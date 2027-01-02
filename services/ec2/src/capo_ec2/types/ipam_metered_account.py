@@ -11,19 +11,19 @@ IpamMeteredAccount: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: IpamMeteredAccount) -> str:
+def _to_ec2_query_text(value: IpamMeteredAccount) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> IpamMeteredAccount:
+def _from_ec2_query_text(text: str) -> IpamMeteredAccount:
     return cast(IpamMeteredAccount, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpamMeteredAccount, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> IpamMeteredAccount:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpamMeteredAccount:
+    return _from_ec2_query_text(el.text or "")

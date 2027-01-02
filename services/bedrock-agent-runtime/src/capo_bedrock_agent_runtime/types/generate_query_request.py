@@ -19,26 +19,26 @@ class GenerateQueryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateQueryRequest) -> dict:
+def _serialize_json(value: GenerateQueryRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.query_generation_input
 
     out["queryGenerationInput"] = (
-        capo_bedrock_agent_runtime.types.query_generation_input.serialize_json(
+        capo_bedrock_agent_runtime.types.query_generation_input._serialize_json(
             value["query_generation_input"]
         )
     )
     import capo_bedrock_agent_runtime.types.transformation_configuration
 
     out["transformationConfiguration"] = (
-        capo_bedrock_agent_runtime.types.transformation_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.transformation_configuration._serialize_json(
             value["transformation_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GenerateQueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_generation_input" in value:
         out["query_generation_input"] = "*** Sensitive Data Redacted ***"

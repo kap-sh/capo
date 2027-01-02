@@ -31,12 +31,12 @@ class AssumeRoleForPodIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
+def _deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
     out: AssumeRoleForPodIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:
         import capo_eks_auth.types.subject
 
-        out["subject"] = capo_eks_auth.types.subject.deserialize_json(data["subject"])
+        out["subject"] = capo_eks_auth.types.subject._deserialize_json(data["subject"])
     else:
         raise DeserializationError("AssumeRoleForPodIdentityResponse.subject required")
     if data.get("audience") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
         import capo_eks_auth.types.pod_identity_association
 
         out["pod_identity_association"] = (
-            capo_eks_auth.types.pod_identity_association.deserialize_json(
+            capo_eks_auth.types.pod_identity_association._deserialize_json(
                 data["podIdentityAssociation"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
         import capo_eks_auth.types.assumed_role_user
 
         out["assumed_role_user"] = (
-            capo_eks_auth.types.assumed_role_user.deserialize_json(
+            capo_eks_auth.types.assumed_role_user._deserialize_json(
                 data["assumedRoleUser"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
     if data.get("credentials") is not None:
         import capo_eks_auth.types.credentials
 
-        out["credentials"] = capo_eks_auth.types.credentials.deserialize_json(
+        out["credentials"] = capo_eks_auth.types.credentials._deserialize_json(
             data["credentials"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
     return out
 
 
-def redact_sensitive(value: AssumeRoleForPodIdentityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRoleForPodIdentityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

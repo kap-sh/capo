@@ -11,16 +11,18 @@ ListOfOAuthScopesElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfOAuthScopesElement) -> list:
+def _serialize_json(value: ListOfOAuthScopesElement) -> list:
     import capo_amplifybackend.types.o_auth_scopes_element
 
     out: list = []
     for item in value:
-        out.append(capo_amplifybackend.types.o_auth_scopes_element.serialize_json(item))
+        out.append(
+            capo_amplifybackend.types.o_auth_scopes_element._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ListOfOAuthScopesElement:
+def _deserialize_json(data: list) -> ListOfOAuthScopesElement:
     import capo_amplifybackend.types.o_auth_scopes_element
 
     out: ListOfOAuthScopesElement = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ListOfOAuthScopesElement:
         if item is None:
             continue
         out.append(
-            capo_amplifybackend.types.o_auth_scopes_element.deserialize_json(item)
+            capo_amplifybackend.types.o_auth_scopes_element._deserialize_json(item)
         )
     return out

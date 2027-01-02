@@ -35,7 +35,7 @@ class UpdatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipelineRequest) -> dict:
+def _serialize_json(value: UpdatePipelineRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environmentVariables"] = (
-            capo_iotsitewise.types.environment_variables_map.serialize_json(
+            capo_iotsitewise.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -51,27 +51,29 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_iotsitewise.types.artifacts_persistence_configuration
 
         out["artifactsPersistenceConfiguration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+            capo_iotsitewise.types.artifacts_persistence_configuration._serialize_json(
                 value["artifacts_persistence_configuration"]
             )
         )
     if "computations" in value:
         import capo_iotsitewise.types.compute_node_list
 
-        out["computations"] = capo_iotsitewise.types.compute_node_list.serialize_json(
+        out["computations"] = capo_iotsitewise.types.compute_node_list._serialize_json(
             value["computations"]
         )
     return out
 
 
-def redact_sensitive(value: UpdatePipelineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"
     if "computations" in value:
         import capo_iotsitewise.types.compute_node_list
 
-        out["computations"] = capo_iotsitewise.types.compute_node_list.redact_sensitive(
-            value["computations"]
+        out["computations"] = (
+            capo_iotsitewise.types.compute_node_list._redact_sensitive(
+                value["computations"]
+            )
         )
     return out

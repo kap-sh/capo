@@ -23,7 +23,7 @@ class GetBackendStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackendStorageResponse:
+def _deserialize_json(data: dict) -> GetBackendStorageResponse:
     out: GetBackendStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetBackendStorageResponse:
         import capo_amplifybackend.types.get_backend_storage_resource_config
 
         out["resource_config"] = (
-            capo_amplifybackend.types.get_backend_storage_resource_config.deserialize_json(
+            capo_amplifybackend.types.get_backend_storage_resource_config._deserialize_json(
                 data["resourceConfig"]
             )
         )

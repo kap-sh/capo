@@ -40,11 +40,11 @@ class StartLabelDetectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.video
 
-    out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(value["video"])
+    out["Video"] = capo_rekognition.types.video._serialize_aws_json_1_1(value["video"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "min_confidence" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
         import capo_rekognition.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
         import capo_rekognition.types.label_detection_feature_list
 
         out["Features"] = (
-            capo_rekognition.types.label_detection_feature_list.serialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_feature_list._serialize_aws_json_1_1(
                 value["features"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
         import capo_rekognition.types.label_detection_settings
 
         out["Settings"] = (
-            capo_rekognition.types.label_detection_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )

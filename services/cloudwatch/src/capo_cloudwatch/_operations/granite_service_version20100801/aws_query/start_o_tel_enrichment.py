@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ValidationError":
-            raise capo_cloudwatch.errors.validation_exception.ValidationException.from_query(
+            raise capo_cloudwatch.errors.validation_exception.ValidationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput:
     root = fromstring(response.read())
     result = root.find("StartOTelEnrichmentResult")
-    out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output.deserialize_query(
+    out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput:
     root = fromstring(await response.aread())
     result = root.find("StartOTelEnrichmentResult")
-    out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output.deserialize_query(
+    out: capo_cloudwatch.types.start_o_tel_enrichment_output.StartOTelEnrichmentOutput = capo_cloudwatch.types.start_o_tel_enrichment_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "StartOTelEnrichment"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.start_o_tel_enrichment_input.serialize_query(
+    capo_cloudwatch.types.start_o_tel_enrichment_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

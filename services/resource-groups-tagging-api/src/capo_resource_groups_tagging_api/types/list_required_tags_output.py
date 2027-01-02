@@ -21,13 +21,13 @@ class ListRequiredTagsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRequiredTagsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListRequiredTagsOutput:
     out: ListRequiredTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RequiredTags") is not None:
         import capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags
 
         out["required_tags"] = (
-            capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags._deserialize_aws_json_1_1(
                 data["RequiredTags"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListRequiredTagsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRequiredTagsOutput:
+def _deserialize_cbor(data: dict) -> ListRequiredTagsOutput:
     out: ListRequiredTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RequiredTags") is not None:
         import capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags
 
         out["required_tags"] = (
-            capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.required_tags_for_list_required_tags._deserialize_cbor(
                 data["RequiredTags"]
             )
         )

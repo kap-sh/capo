@@ -19,7 +19,7 @@ class GetTagValuesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTagValuesInput) -> dict:
+def _serialize_aws_json_1_1(value: GetTagValuesInput) -> dict:
     out: dict = {}
     if "pagination_token" in value:
         out["PaginationToken"] = value["pagination_token"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: GetTagValuesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTagValuesInput) -> dict:
+def _serialize_cbor(value: GetTagValuesInput) -> dict:
     out: dict = {}
     if "pagination_token" in value:
         out["PaginationToken"] = value["pagination_token"]

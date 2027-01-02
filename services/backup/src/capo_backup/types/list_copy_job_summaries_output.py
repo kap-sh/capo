@@ -21,13 +21,13 @@ class ListCopyJobSummariesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCopyJobSummariesOutput:
+def _deserialize_json(data: dict) -> ListCopyJobSummariesOutput:
     out: ListCopyJobSummariesOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyJobSummaries") is not None:
         import capo_backup.types.copy_job_summary_list
 
         out["copy_job_summaries"] = (
-            capo_backup.types.copy_job_summary_list.deserialize_json(
+            capo_backup.types.copy_job_summary_list._deserialize_json(
                 data["CopyJobSummaries"]
             )
         )

@@ -26,12 +26,12 @@ class PutTableMaintenanceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableMaintenanceConfigurationRequest) -> dict:
+def _serialize_json(value: PutTableMaintenanceConfigurationRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.table_maintenance_configuration_value
 
     out["value"] = (
-        capo_s3tables.types.table_maintenance_configuration_value.serialize_json(
+        capo_s3tables.types.table_maintenance_configuration_value._serialize_json(
             value["value"]
         )
     )

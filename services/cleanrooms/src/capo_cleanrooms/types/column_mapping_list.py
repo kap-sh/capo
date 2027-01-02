@@ -11,18 +11,18 @@ ColumnMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnMappingList) -> list:
+def _serialize_json(value: ColumnMappingList) -> list:
     import capo_cleanrooms.types.synthetic_data_column_properties
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanrooms.types.synthetic_data_column_properties.serialize_json(item)
+            capo_cleanrooms.types.synthetic_data_column_properties._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ColumnMappingList:
+def _deserialize_json(data: list) -> ColumnMappingList:
     import capo_cleanrooms.types.synthetic_data_column_properties
 
     out: ColumnMappingList = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> ColumnMappingList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.synthetic_data_column_properties.deserialize_json(
+            capo_cleanrooms.types.synthetic_data_column_properties._deserialize_json(
                 item
             )
         )

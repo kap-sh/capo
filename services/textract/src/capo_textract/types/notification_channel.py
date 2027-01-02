@@ -17,7 +17,7 @@ class NotificationChannel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationChannel) -> dict:
+def _serialize_aws_json_1_1(value: NotificationChannel) -> dict:
     out: dict = {}
     out["SNSTopicArn"] = value["sns_topic_arn"]
     out["RoleArn"] = value["role_arn"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: NotificationChannel) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotificationChannel) -> dict:
+def _serialize_cbor(value: NotificationChannel) -> dict:
     out: dict = {}
     out["SNSTopicArn"] = value["sns_topic_arn"]
     out["RoleArn"] = value["role_arn"]

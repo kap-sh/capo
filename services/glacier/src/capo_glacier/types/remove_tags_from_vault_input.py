@@ -19,12 +19,12 @@ class RemoveTagsFromVaultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveTagsFromVaultInput) -> dict:
+def _serialize_json(value: RemoveTagsFromVaultInput) -> dict:
     out: dict = {}
     if "tag_keys" in value:
         import capo_glacier.types.tag_key_list
 
-        out["TagKeys"] = capo_glacier.types.tag_key_list.serialize_json(
+        out["TagKeys"] = capo_glacier.types.tag_key_list._serialize_json(
             value["tag_keys"]
         )
     return out

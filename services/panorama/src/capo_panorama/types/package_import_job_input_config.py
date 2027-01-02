@@ -16,26 +16,26 @@ class PackageImportJobInputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageImportJobInputConfig) -> dict:
+def _serialize_json(value: PackageImportJobInputConfig) -> dict:
     out: dict = {}
     if "package_version_input_config" in value:
         import capo_panorama.types.package_version_input_config
 
         out["PackageVersionInputConfig"] = (
-            capo_panorama.types.package_version_input_config.serialize_json(
+            capo_panorama.types.package_version_input_config._serialize_json(
                 value["package_version_input_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PackageImportJobInputConfig:
+def _deserialize_json(data: dict) -> PackageImportJobInputConfig:
     out: PackageImportJobInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("PackageVersionInputConfig") is not None:
         import capo_panorama.types.package_version_input_config
 
         out["package_version_input_config"] = (
-            capo_panorama.types.package_version_input_config.deserialize_json(
+            capo_panorama.types.package_version_input_config._deserialize_json(
                 data["PackageVersionInputConfig"]
             )
         )

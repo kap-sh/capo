@@ -11,9 +11,9 @@ WorkflowType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkflowType) -> str:
+def _serialize_cbor(value: WorkflowType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WorkflowType:
+def _deserialize_cbor(data: str) -> WorkflowType:
     return cast(WorkflowType, data)

@@ -14,6 +14,6 @@ class GetPipelineChangeProgressRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPipelineChangeProgressRequest) -> dict:
+def _serialize_json(value: GetPipelineChangeProgressRequest) -> dict:
     out: dict = {}
     return out

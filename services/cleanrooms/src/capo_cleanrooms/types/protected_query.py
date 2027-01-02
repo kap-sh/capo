@@ -66,7 +66,7 @@ class ProtectedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedQuery:
+def _deserialize_json(data: dict) -> ProtectedQuery:
     out: ProtectedQuery = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ProtectedQuery:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ProtectedQuery:
         import capo_cleanrooms.types.protected_query_sql_parameters
 
         out["sql_parameters"] = (
-            capo_cleanrooms.types.protected_query_sql_parameters.deserialize_json(
+            capo_cleanrooms.types.protected_query_sql_parameters._deserialize_json(
                 data["sqlParameters"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ProtectedQuery:
         import capo_cleanrooms.types.protected_query_result_configuration
 
         out["result_configuration"] = (
-            capo_cleanrooms.types.protected_query_result_configuration.deserialize_json(
+            capo_cleanrooms.types.protected_query_result_configuration._deserialize_json(
                 data["resultConfiguration"]
             )
         )
@@ -116,27 +116,27 @@ def deserialize_json(data: dict) -> ProtectedQuery:
         import capo_cleanrooms.types.protected_query_statistics
 
         out["statistics"] = (
-            capo_cleanrooms.types.protected_query_statistics.deserialize_json(
+            capo_cleanrooms.types.protected_query_statistics._deserialize_json(
                 data["statistics"]
             )
         )
     if data.get("result") is not None:
         import capo_cleanrooms.types.protected_query_result
 
-        out["result"] = capo_cleanrooms.types.protected_query_result.deserialize_json(
+        out["result"] = capo_cleanrooms.types.protected_query_result._deserialize_json(
             data["result"]
         )
     if data.get("error") is not None:
         import capo_cleanrooms.types.protected_query_error
 
-        out["error"] = capo_cleanrooms.types.protected_query_error.deserialize_json(
+        out["error"] = capo_cleanrooms.types.protected_query_error._deserialize_json(
             data["error"]
         )
     if data.get("differentialPrivacy") is not None:
         import capo_cleanrooms.types.differential_privacy_parameters
 
         out["differential_privacy"] = (
-            capo_cleanrooms.types.differential_privacy_parameters.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_parameters._deserialize_json(
                 data["differentialPrivacy"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> ProtectedQuery:
         import capo_cleanrooms.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_cleanrooms.types.compute_configuration.deserialize_json(
+            capo_cleanrooms.types.compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> ProtectedQuery:
     return out
 
 
-def redact_sensitive(value: ProtectedQuery) -> dict[str, Any]:
+def _redact_sensitive(value: ProtectedQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_parameters" in value:
         out["sql_parameters"] = "*** Sensitive Data Redacted ***"

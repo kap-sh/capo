@@ -30,7 +30,7 @@ class GetCapabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapabilityResponse:
+def _deserialize_json(data: dict) -> GetCapabilityResponse:
     out: GetCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:
         out["capability_name"] = data["capabilityName"]
@@ -39,21 +39,21 @@ def deserialize_json(data: dict) -> GetCapabilityResponse:
     if data.get("status") is not None:
         import capo_opensearch.types.capability_status
 
-        out["status"] = capo_opensearch.types.capability_status.deserialize_json(
+        out["status"] = capo_opensearch.types.capability_status._deserialize_json(
             data["status"]
         )
     if data.get("capabilityConfig") is not None:
         import capo_opensearch.types.capability_extended_response_config
 
         out["capability_config"] = (
-            capo_opensearch.types.capability_extended_response_config.deserialize_json(
+            capo_opensearch.types.capability_extended_response_config._deserialize_json(
                 data["capabilityConfig"]
             )
         )
     if data.get("failures") is not None:
         import capo_opensearch.types.capability_failures
 
-        out["failures"] = capo_opensearch.types.capability_failures.deserialize_json(
+        out["failures"] = capo_opensearch.types.capability_failures._deserialize_json(
             data["failures"]
         )
     return out

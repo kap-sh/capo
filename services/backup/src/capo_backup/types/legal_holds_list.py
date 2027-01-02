@@ -9,12 +9,12 @@ LegalHoldsList: TypeAlias = list["capo_backup.types.legal_hold.LegalHold"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LegalHoldsList:
+def _deserialize_json(data: list) -> LegalHoldsList:
     import capo_backup.types.legal_hold
 
     out: LegalHoldsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.legal_hold.deserialize_json(item))
+        out.append(capo_backup.types.legal_hold._deserialize_json(item))
     return out

@@ -9,18 +9,18 @@ Mtime: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Mtime) -> str:
+def _serialize_aws_json_1_1(value: Mtime) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Mtime:
+def _deserialize_aws_json_1_1(data: str) -> Mtime:
     return cast(Mtime, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Mtime) -> str:
+def _serialize_cbor(value: Mtime) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Mtime:
+def _deserialize_cbor(data: str) -> Mtime:
     return cast(Mtime, data)

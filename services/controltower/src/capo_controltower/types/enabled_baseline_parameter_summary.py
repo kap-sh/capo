@@ -16,7 +16,7 @@ class EnabledBaselineParameterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledBaselineParameterSummary:
+def _deserialize_json(data: dict) -> EnabledBaselineParameterSummary:
     out: EnabledBaselineParameterSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

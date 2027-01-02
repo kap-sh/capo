@@ -498,7 +498,7 @@ class CloudFrontClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudFrontClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -569,7 +569,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAlias")
         )
         input_: capo_cloudfront.types.associate_alias_request.AssociateAliasRequest = {
@@ -624,7 +624,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDistributionTenantWebACL")
         )
         input_: capo_cloudfront.types.associate_distribution_tenant_web_acl_request.AssociateDistributionTenantWebACLRequest = {
@@ -681,7 +681,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDistributionWebACL")
         )
         input_: capo_cloudfront.types.associate_distribution_web_acl_request.AssociateDistributionWebACLRequest = {
@@ -805,11 +805,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.copy_distribution_result
 
-            return capo_cloudfront.types.copy_distribution_result.redact_sensitive(
+            return capo_cloudfront.types.copy_distribution_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyDistribution", redact_output=_redact_output),
         )
@@ -880,7 +880,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnycastIpList")
         )
         input_: capo_cloudfront.types.create_anycast_ip_list_request.CreateAnycastIpListRequest = {
@@ -939,7 +939,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCachePolicy")
         )
         input_: capo_cloudfront.types.create_cache_policy_request.CreateCachePolicyRequest = {
@@ -988,7 +988,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudFrontOriginAccessIdentity")
         )
         input_: capo_cloudfront.types.create_cloud_front_origin_access_identity_request.CreateCloudFrontOriginAccessIdentityRequest = {
@@ -1048,11 +1048,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_connection_function_request
 
-            return capo_cloudfront.types.create_connection_function_request.redact_sensitive(
+            return capo_cloudfront.types.create_connection_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnectionFunction", redact_input=_redact_input),
         )
@@ -1118,7 +1118,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectionGroup")
         )
         input_: capo_cloudfront.types.create_connection_group_request.CreateConnectionGroupRequest = {
@@ -1178,7 +1178,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContinuousDeploymentPolicy")
         )
         input_: capo_cloudfront.types.create_continuous_deployment_policy_request.CreateContinuousDeploymentPolicyRequest = {
@@ -1300,7 +1300,7 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_distribution_request
 
-            return capo_cloudfront.types.create_distribution_request.redact_sensitive(
+            return capo_cloudfront.types.create_distribution_request._redact_sensitive(
                 input_
             )
 
@@ -1309,11 +1309,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_distribution_result
 
-            return capo_cloudfront.types.create_distribution_result.redact_sensitive(
+            return capo_cloudfront.types.create_distribution_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDistribution",
@@ -1393,7 +1393,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDistributionTenant")
         )
         input_: capo_cloudfront.types.create_distribution_tenant_request.CreateDistributionTenantRequest = {
@@ -1525,7 +1525,7 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_distribution_with_tags_request
 
-            return capo_cloudfront.types.create_distribution_with_tags_request.redact_sensitive(
+            return capo_cloudfront.types.create_distribution_with_tags_request._redact_sensitive(
                 input_
             )
 
@@ -1534,11 +1534,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_distribution_with_tags_result
 
-            return capo_cloudfront.types.create_distribution_with_tags_result.redact_sensitive(
+            return capo_cloudfront.types.create_distribution_with_tags_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDistributionWithTags",
@@ -1595,7 +1595,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFieldLevelEncryptionConfig")
         )
         input_: capo_cloudfront.types.create_field_level_encryption_config_request.CreateFieldLevelEncryptionConfigRequest = {
@@ -1647,7 +1647,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFieldLevelEncryptionProfile")
         )
         input_: capo_cloudfront.types.create_field_level_encryption_profile_request.CreateFieldLevelEncryptionProfileRequest = {
@@ -1712,11 +1712,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.create_function_request
 
-            return capo_cloudfront.types.create_function_request.redact_sensitive(
+            return capo_cloudfront.types.create_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateFunction", redact_input=_redact_input),
         )
@@ -1784,7 +1784,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvalidation")
         )
         input_: capo_cloudfront.types.create_invalidation_request.CreateInvalidationRequest = {
@@ -1837,7 +1837,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInvalidationForDistributionTenant"),
         )
@@ -1887,7 +1887,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKeyGroup")
         )
         input_: capo_cloudfront.types.create_key_group_request.CreateKeyGroupRequest = {
@@ -1954,7 +1954,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKeyValueStore")
         )
         input_: capo_cloudfront.types.create_key_value_store_request.CreateKeyValueStoreRequest = {
@@ -2010,7 +2010,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMonitoringSubscription")
         )
         input_: capo_cloudfront.types.create_monitoring_subscription_request.CreateMonitoringSubscriptionRequest = {
@@ -2058,7 +2058,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOriginAccessControl")
         )
         input_: capo_cloudfront.types.create_origin_access_control_request.CreateOriginAccessControlRequest = {
@@ -2110,7 +2110,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOriginRequestPolicy")
         )
         input_: capo_cloudfront.types.create_origin_request_policy_request.CreateOriginRequestPolicyRequest = {
@@ -2157,7 +2157,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePublicKey")
         )
         input_: capo_cloudfront.types.create_public_key_request.CreatePublicKeyRequest = {
@@ -2211,7 +2211,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRealtimeLogConfig")
         )
         input_: capo_cloudfront.types.create_realtime_log_config_request.CreateRealtimeLogConfigRequest = {
@@ -2266,7 +2266,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResponseHeadersPolicy")
         )
         input_: capo_cloudfront.types.create_response_headers_policy_request.CreateResponseHeadersPolicyRequest = {
@@ -2323,7 +2323,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStreamingDistribution")
         )
         input_: capo_cloudfront.types.create_streaming_distribution_request.CreateStreamingDistributionRequest = {
@@ -2381,7 +2381,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStreamingDistributionWithTags")
         )
         input_: capo_cloudfront.types.create_streaming_distribution_with_tags_request.CreateStreamingDistributionWithTagsRequest = {
@@ -2438,7 +2438,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrustStore")
         )
         input_: capo_cloudfront.types.create_trust_store_request.CreateTrustStoreRequest = {
@@ -2503,7 +2503,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcOrigin")
         )
         input_: capo_cloudfront.types.create_vpc_origin_request.CreateVpcOriginRequest = {
@@ -2557,7 +2557,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnycastIpList")
         )
         input_: capo_cloudfront.types.delete_anycast_ip_list_request.DeleteAnycastIpListRequest = {
@@ -2608,7 +2608,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCachePolicy")
         )
         input_: capo_cloudfront.types.delete_cache_policy_request.DeleteCachePolicyRequest = {
@@ -2659,7 +2659,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudFrontOriginAccessIdentity")
         )
         input_: capo_cloudfront.types.delete_cloud_front_origin_access_identity_request.DeleteCloudFrontOriginAccessIdentityRequest = {
@@ -2712,7 +2712,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectionFunction")
         )
         input_: capo_cloudfront.types.delete_connection_function_request.DeleteConnectionFunctionRequest = {
@@ -2763,7 +2763,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectionGroup")
         )
         input_: capo_cloudfront.types.delete_connection_group_request.DeleteConnectionGroupRequest = {
@@ -2814,7 +2814,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContinuousDeploymentPolicy")
         )
         input_: capo_cloudfront.types.delete_continuous_deployment_policy_request.DeleteContinuousDeploymentPolicyRequest = {
@@ -2866,7 +2866,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDistribution")
         )
         input_: capo_cloudfront.types.delete_distribution_request.DeleteDistributionRequest = {
@@ -2917,7 +2917,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDistributionTenant")
         )
         input_: capo_cloudfront.types.delete_distribution_tenant_request.DeleteDistributionTenantRequest = {
@@ -2967,7 +2967,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFieldLevelEncryptionConfig")
         )
         input_: capo_cloudfront.types.delete_field_level_encryption_config_request.DeleteFieldLevelEncryptionConfigRequest = {
@@ -3018,7 +3018,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFieldLevelEncryptionProfile")
         )
         input_: capo_cloudfront.types.delete_field_level_encryption_profile_request.DeleteFieldLevelEncryptionProfileRequest = {
@@ -3069,7 +3069,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_cloudfront.types.delete_function_request.DeleteFunctionRequest = {
@@ -3118,7 +3118,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyGroup")
         )
         input_: capo_cloudfront.types.delete_key_group_request.DeleteKeyGroupRequest = {
@@ -3176,7 +3176,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyValueStore")
         )
         input_: capo_cloudfront.types.delete_key_value_store_request.DeleteKeyValueStoreRequest = {
@@ -3225,7 +3225,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitoringSubscription")
         )
         input_: capo_cloudfront.types.delete_monitoring_subscription_request.DeleteMonitoringSubscriptionRequest = {
@@ -3274,7 +3274,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOriginAccessControl")
         )
         input_: capo_cloudfront.types.delete_origin_access_control_request.DeleteOriginAccessControlRequest = {
@@ -3326,7 +3326,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOriginRequestPolicy")
         )
         input_: capo_cloudfront.types.delete_origin_request_policy_request.DeleteOriginRequestPolicyRequest = {
@@ -3377,7 +3377,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublicKey")
         )
         input_: capo_cloudfront.types.delete_public_key_request.DeletePublicKeyRequest = {
@@ -3427,7 +3427,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRealtimeLogConfig")
         )
         input_: capo_cloudfront.types.delete_realtime_log_config_request.DeleteRealtimeLogConfigRequest = {}
@@ -3477,7 +3477,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_cloudfront.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -3527,7 +3527,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResponseHeadersPolicy")
         )
         input_: capo_cloudfront.types.delete_response_headers_policy_request.DeleteResponseHeadersPolicyRequest = {
@@ -3578,7 +3578,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStreamingDistribution")
         )
         input_: capo_cloudfront.types.delete_streaming_distribution_request.DeleteStreamingDistributionRequest = {
@@ -3630,7 +3630,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrustStore")
         )
         input_: capo_cloudfront.types.delete_trust_store_request.DeleteTrustStoreRequest = {
@@ -3691,7 +3691,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcOrigin")
         )
         input_: capo_cloudfront.types.delete_vpc_origin_request.DeleteVpcOriginRequest = {
@@ -3742,7 +3742,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionFunction")
         )
         input_: capo_cloudfront.types.describe_connection_function_request.DescribeConnectionFunctionRequest = {
@@ -3792,7 +3792,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFunction")
         )
         input_: capo_cloudfront.types.describe_function_request.DescribeFunctionRequest = {
@@ -3848,7 +3848,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeyValueStore")
         )
         input_: capo_cloudfront.types.describe_key_value_store_request.DescribeKeyValueStoreRequest = {
@@ -3899,7 +3899,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDistributionTenantWebACL")
         )
         input_: capo_cloudfront.types.disassociate_distribution_tenant_web_acl_request.DisassociateDistributionTenantWebACLRequest = {
@@ -3952,7 +3952,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDistributionWebACL")
         )
         input_: capo_cloudfront.types.disassociate_distribution_web_acl_request.DisassociateDistributionWebACLRequest = {
@@ -4002,7 +4002,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnycastIpList")
         )
         input_: capo_cloudfront.types.get_anycast_ip_list_request.GetAnycastIpListRequest = {
@@ -4048,7 +4048,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCachePolicy")
         )
         input_: capo_cloudfront.types.get_cache_policy_request.GetCachePolicyRequest = {
@@ -4094,7 +4094,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCachePolicyConfig")
         )
         input_: capo_cloudfront.types.get_cache_policy_config_request.GetCachePolicyConfigRequest = {
@@ -4140,7 +4140,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudFrontOriginAccessIdentity")
         )
         input_: capo_cloudfront.types.get_cloud_front_origin_access_identity_request.GetCloudFrontOriginAccessIdentityRequest = {
@@ -4186,7 +4186,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCloudFrontOriginAccessIdentityConfig"),
         )
@@ -4242,12 +4242,12 @@ class CloudFrontClient:
             import capo_cloudfront.types.get_connection_function_result
 
             return (
-                capo_cloudfront.types.get_connection_function_result.redact_sensitive(
+                capo_cloudfront.types.get_connection_function_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConnectionFunction", redact_output=_redact_output),
         )
@@ -4296,7 +4296,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectionGroup")
         )
         input_: capo_cloudfront.types.get_connection_group_request.GetConnectionGroupRequest = {
@@ -4342,7 +4342,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectionGroupByRoutingEndpoint")
         )
         input_: capo_cloudfront.types.get_connection_group_by_routing_endpoint_request.GetConnectionGroupByRoutingEndpointRequest = {
@@ -4388,7 +4388,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContinuousDeploymentPolicy")
         )
         input_: capo_cloudfront.types.get_continuous_deployment_policy_request.GetContinuousDeploymentPolicyRequest = {
@@ -4434,7 +4434,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContinuousDeploymentPolicyConfig")
         )
         input_: capo_cloudfront.types.get_continuous_deployment_policy_config_request.GetContinuousDeploymentPolicyConfigRequest = {
@@ -4485,11 +4485,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.get_distribution_result
 
-            return capo_cloudfront.types.get_distribution_result.redact_sensitive(
+            return capo_cloudfront.types.get_distribution_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDistribution", redact_output=_redact_output),
         )
@@ -4589,12 +4589,12 @@ class CloudFrontClient:
             import capo_cloudfront.types.get_distribution_config_result
 
             return (
-                capo_cloudfront.types.get_distribution_config_result.redact_sensitive(
+                capo_cloudfront.types.get_distribution_config_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDistributionConfig", redact_output=_redact_output),
         )
@@ -4641,7 +4641,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionTenant")
         )
         input_: capo_cloudfront.types.get_distribution_tenant_request.GetDistributionTenantRequest = {
@@ -4687,7 +4687,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionTenantByDomain")
         )
         input_: capo_cloudfront.types.get_distribution_tenant_by_domain_request.GetDistributionTenantByDomainRequest = {
@@ -4733,7 +4733,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFieldLevelEncryption")
         )
         input_: capo_cloudfront.types.get_field_level_encryption_request.GetFieldLevelEncryptionRequest = {
@@ -4779,7 +4779,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFieldLevelEncryptionConfig")
         )
         input_: capo_cloudfront.types.get_field_level_encryption_config_request.GetFieldLevelEncryptionConfigRequest = {
@@ -4825,7 +4825,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFieldLevelEncryptionProfile")
         )
         input_: capo_cloudfront.types.get_field_level_encryption_profile_request.GetFieldLevelEncryptionProfileRequest = {
@@ -4871,7 +4871,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFieldLevelEncryptionProfileConfig")
         )
         input_: capo_cloudfront.types.get_field_level_encryption_profile_config_request.GetFieldLevelEncryptionProfileConfigRequest = {
@@ -4924,9 +4924,9 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.get_function_result
 
-            return capo_cloudfront.types.get_function_result.redact_sensitive(output)
+            return capo_cloudfront.types.get_function_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -4978,7 +4978,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvalidation")
         )
         input_: capo_cloudfront.types.get_invalidation_request.GetInvalidationRequest = {
@@ -5079,7 +5079,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvalidationForDistributionTenant")
         )
         input_: capo_cloudfront.types.get_invalidation_for_distribution_tenant_request.GetInvalidationForDistributionTenantRequest = {
@@ -5178,7 +5178,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyGroup")
         )
         input_: capo_cloudfront.types.get_key_group_request.GetKeyGroupRequest = {
@@ -5223,7 +5223,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyGroupConfig")
         )
         input_: capo_cloudfront.types.get_key_group_config_request.GetKeyGroupConfigRequest = {
@@ -5269,7 +5269,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedCertificateDetails")
         )
         input_: capo_cloudfront.types.get_managed_certificate_details_request.GetManagedCertificateDetailsRequest = {
@@ -5317,7 +5317,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMonitoringSubscription")
         )
         input_: capo_cloudfront.types.get_monitoring_subscription_request.GetMonitoringSubscriptionRequest = {
@@ -5363,7 +5363,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginAccessControl")
         )
         input_: capo_cloudfront.types.get_origin_access_control_request.GetOriginAccessControlRequest = {
@@ -5409,7 +5409,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginAccessControlConfig")
         )
         input_: capo_cloudfront.types.get_origin_access_control_config_request.GetOriginAccessControlConfigRequest = {
@@ -5455,7 +5455,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginRequestPolicy")
         )
         input_: capo_cloudfront.types.get_origin_request_policy_request.GetOriginRequestPolicyRequest = {
@@ -5501,7 +5501,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOriginRequestPolicyConfig")
         )
         input_: capo_cloudfront.types.get_origin_request_policy_config_request.GetOriginRequestPolicyConfigRequest = {
@@ -5547,7 +5547,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicKey")
         )
         input_: capo_cloudfront.types.get_public_key_request.GetPublicKeyRequest = {
@@ -5593,7 +5593,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicKeyConfig")
         )
         input_: capo_cloudfront.types.get_public_key_config_request.GetPublicKeyConfigRequest = {
@@ -5642,7 +5642,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRealtimeLogConfig")
         )
         input_: capo_cloudfront.types.get_realtime_log_config_request.GetRealtimeLogConfigRequest = {}
@@ -5692,7 +5692,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_cloudfront.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -5738,7 +5738,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResponseHeadersPolicy")
         )
         input_: capo_cloudfront.types.get_response_headers_policy_request.GetResponseHeadersPolicyRequest = {
@@ -5784,7 +5784,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResponseHeadersPolicyConfig")
         )
         input_: capo_cloudfront.types.get_response_headers_policy_config_request.GetResponseHeadersPolicyConfigRequest = {
@@ -5830,7 +5830,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStreamingDistribution")
         )
         input_: capo_cloudfront.types.get_streaming_distribution_request.GetStreamingDistributionRequest = {
@@ -5925,7 +5925,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStreamingDistributionConfig")
         )
         input_: capo_cloudfront.types.get_streaming_distribution_config_request.GetStreamingDistributionConfigRequest = {
@@ -5972,7 +5972,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustStore")
         )
         input_: capo_cloudfront.types.get_trust_store_request.GetTrustStoreRequest = {
@@ -6026,7 +6026,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcOrigin")
         )
         input_: capo_cloudfront.types.get_vpc_origin_request.GetVpcOriginRequest = {
@@ -6076,7 +6076,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnycastIpLists")
         )
         input_: capo_cloudfront.types.list_anycast_ip_lists_request.ListAnycastIpListsRequest = {}
@@ -6131,7 +6131,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCachePolicies")
         )
         input_: capo_cloudfront.types.list_cache_policies_request.ListCachePoliciesRequest = {}
@@ -6182,7 +6182,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudFrontOriginAccessIdentities")
         )
         input_: capo_cloudfront.types.list_cloud_front_origin_access_identities_request.ListCloudFrontOriginAccessIdentitiesRequest = {}
@@ -6264,7 +6264,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConflictingAliases")
         )
         input_: capo_cloudfront.types.list_conflicting_aliases_request.ListConflictingAliasesRequest = {
@@ -6320,7 +6320,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectionFunctions")
         )
         input_: capo_cloudfront.types.list_connection_functions_request.ListConnectionFunctionsRequest = {}
@@ -6403,7 +6403,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectionGroups")
         )
         input_: capo_cloudfront.types.list_connection_groups_request.ListConnectionGroupsRequest = {}
@@ -6482,7 +6482,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContinuousDeploymentPolicies")
         )
         input_: capo_cloudfront.types.list_continuous_deployment_policies_request.ListContinuousDeploymentPoliciesRequest = {}
@@ -6536,11 +6536,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_result
 
-            return capo_cloudfront.types.list_distributions_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDistributions", redact_output=_redact_output),
         )
@@ -6622,11 +6622,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_anycast_ip_list_id_result
 
-            return capo_cloudfront.types.list_distributions_by_anycast_ip_list_id_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_anycast_ip_list_id_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByAnycastIpListId", redact_output=_redact_output
@@ -6684,7 +6684,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionsByCachePolicyId")
         )
         input_: capo_cloudfront.types.list_distributions_by_cache_policy_id_request.ListDistributionsByCachePolicyIdRequest = {
@@ -6744,11 +6744,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_connection_function_result
 
-            return capo_cloudfront.types.list_distributions_by_connection_function_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_connection_function_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByConnectionFunction", redact_output=_redact_output
@@ -6834,11 +6834,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_connection_mode_result
 
-            return capo_cloudfront.types.list_distributions_by_connection_mode_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_connection_mode_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByConnectionMode", redact_output=_redact_output
@@ -6919,7 +6919,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionsByKeyGroup")
         )
         input_: capo_cloudfront.types.list_distributions_by_key_group_request.ListDistributionsByKeyGroupRequest = {
@@ -6974,7 +6974,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDistributionsByOriginRequestPolicyId"),
         )
@@ -7031,7 +7031,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionsByOwnedResource")
         )
         input_: capo_cloudfront.types.list_distributions_by_owned_resource_request.ListDistributionsByOwnedResourceRequest = {
@@ -7093,11 +7093,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_realtime_log_config_result
 
-            return capo_cloudfront.types.list_distributions_by_realtime_log_config_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_realtime_log_config_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByRealtimeLogConfig", redact_output=_redact_output
@@ -7157,7 +7157,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDistributionsByResponseHeadersPolicyId"),
         )
@@ -7218,11 +7218,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_trust_store_result
 
-            return capo_cloudfront.types.list_distributions_by_trust_store_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_trust_store_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByTrustStore", redact_output=_redact_output
@@ -7311,7 +7311,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionsByVpcOriginId")
         )
         input_: capo_cloudfront.types.list_distributions_by_vpc_origin_id_request.ListDistributionsByVpcOriginIdRequest = {
@@ -7370,11 +7370,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.list_distributions_by_web_acl_id_result
 
-            return capo_cloudfront.types.list_distributions_by_web_acl_id_result.redact_sensitive(
+            return capo_cloudfront.types.list_distributions_by_web_acl_id_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDistributionsByWebACLId", redact_output=_redact_output
@@ -7433,7 +7433,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionTenants")
         )
         input_: capo_cloudfront.types.list_distribution_tenants_request.ListDistributionTenantsRequest = {}
@@ -7516,7 +7516,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionTenantsByCustomization")
         )
         input_: capo_cloudfront.types.list_distribution_tenants_by_customization_request.ListDistributionTenantsByCustomizationRequest = {}
@@ -7601,7 +7601,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainConflicts")
         )
         input_: capo_cloudfront.types.list_domain_conflicts_request.ListDomainConflictsRequest = {
@@ -7679,7 +7679,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFieldLevelEncryptionConfigs")
         )
         input_: capo_cloudfront.types.list_field_level_encryption_configs_request.ListFieldLevelEncryptionConfigsRequest = {}
@@ -7728,7 +7728,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFieldLevelEncryptionProfiles")
         )
         input_: capo_cloudfront.types.list_field_level_encryption_profiles_request.ListFieldLevelEncryptionProfilesRequest = {}
@@ -7780,7 +7780,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctions")
         )
         input_: capo_cloudfront.types.list_functions_request.ListFunctionsRequest = {}
@@ -7835,7 +7835,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvalidations")
         )
         input_: capo_cloudfront.types.list_invalidations_request.ListInvalidationsRequest = {
@@ -7914,7 +7914,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvalidationsForDistributionTenant")
         )
         input_: capo_cloudfront.types.list_invalidations_for_distribution_tenant_request.ListInvalidationsForDistributionTenantRequest = {
@@ -7989,7 +7989,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyGroups")
         )
         input_: capo_cloudfront.types.list_key_groups_request.ListKeyGroupsRequest = {}
@@ -8048,7 +8048,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyValueStores")
         )
         input_: capo_cloudfront.types.list_key_value_stores_request.ListKeyValueStoresRequest = {}
@@ -8125,7 +8125,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOriginAccessControls")
         )
         input_: capo_cloudfront.types.list_origin_access_controls_request.ListOriginAccessControlsRequest = {}
@@ -8204,7 +8204,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOriginRequestPolicies")
         )
         input_: capo_cloudfront.types.list_origin_request_policies_request.ListOriginRequestPoliciesRequest = {}
@@ -8255,7 +8255,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublicKeys")
         )
         input_: capo_cloudfront.types.list_public_keys_request.ListPublicKeysRequest = {}
@@ -8328,7 +8328,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRealtimeLogConfigs")
         )
         input_: capo_cloudfront.types.list_realtime_log_configs_request.ListRealtimeLogConfigsRequest = {}
@@ -8383,7 +8383,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResponseHeadersPolicies")
         )
         input_: capo_cloudfront.types.list_response_headers_policies_request.ListResponseHeadersPoliciesRequest = {}
@@ -8434,7 +8434,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamingDistributions")
         )
         input_: capo_cloudfront.types.list_streaming_distributions_request.ListStreamingDistributionsRequest = {}
@@ -8510,7 +8510,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudfront.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -8559,7 +8559,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrustStores")
         )
         input_: capo_cloudfront.types.list_trust_stores_request.ListTrustStoresRequest = {}
@@ -8639,7 +8639,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcOrigins")
         )
         input_: capo_cloudfront.types.list_vpc_origins_request.ListVpcOriginsRequest = {}
@@ -8693,7 +8693,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishConnectionFunction")
         )
         input_: capo_cloudfront.types.publish_connection_function_request.PublishConnectionFunctionRequest = {
@@ -8745,7 +8745,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishFunction")
         )
         input_: capo_cloudfront.types.publish_function_request.PublishFunctionRequest = {
@@ -8798,7 +8798,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_cloudfront.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -8847,7 +8847,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudfront.types.tag_resource_request.TagResourceRequest = {
@@ -8909,10 +8909,8 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.test_connection_function_request
 
-            return (
-                capo_cloudfront.types.test_connection_function_request.redact_sensitive(
-                    input_
-                )
+            return capo_cloudfront.types.test_connection_function_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -8921,12 +8919,12 @@ class CloudFrontClient:
             import capo_cloudfront.types.test_connection_function_result
 
             return (
-                capo_cloudfront.types.test_connection_function_result.redact_sensitive(
+                capo_cloudfront.types.test_connection_function_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TestConnectionFunction",
@@ -8995,16 +8993,16 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.test_function_request
 
-            return capo_cloudfront.types.test_function_request.redact_sensitive(input_)
+            return capo_cloudfront.types.test_function_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_cloudfront.types.test_function_result.TestFunctionResult",
         ) -> dict[str, Any]:
             import capo_cloudfront.types.test_function_result
 
-            return capo_cloudfront.types.test_function_result.redact_sensitive(output)
+            return capo_cloudfront.types.test_function_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TestFunction", redact_input=_redact_input, redact_output=_redact_output
@@ -9059,7 +9057,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudfront.types.untag_resource_request.UntagResourceRequest = {
@@ -9122,7 +9120,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnycastIpList")
         )
         input_: capo_cloudfront.types.update_anycast_ip_list_request.UpdateAnycastIpListRequest = {
@@ -9186,7 +9184,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCachePolicy")
         )
         input_: capo_cloudfront.types.update_cache_policy_request.UpdateCachePolicyRequest = {
@@ -9245,7 +9243,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudFrontOriginAccessIdentity")
         )
         input_: capo_cloudfront.types.update_cloud_front_origin_access_identity_request.UpdateCloudFrontOriginAccessIdentityRequest = {
@@ -9309,11 +9307,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.update_connection_function_request
 
-            return capo_cloudfront.types.update_connection_function_request.redact_sensitive(
+            return capo_cloudfront.types.update_connection_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnectionFunction", redact_input=_redact_input),
         )
@@ -9381,7 +9379,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectionGroup")
         )
         input_: capo_cloudfront.types.update_connection_group_request.UpdateConnectionGroupRequest = {
@@ -9445,7 +9443,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContinuousDeploymentPolicy")
         )
         input_: capo_cloudfront.types.update_continuous_deployment_policy_request.UpdateContinuousDeploymentPolicyRequest = {
@@ -9569,7 +9567,7 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.update_distribution_request
 
-            return capo_cloudfront.types.update_distribution_request.redact_sensitive(
+            return capo_cloudfront.types.update_distribution_request._redact_sensitive(
                 input_
             )
 
@@ -9578,11 +9576,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.update_distribution_result
 
-            return capo_cloudfront.types.update_distribution_result.redact_sensitive(
+            return capo_cloudfront.types.update_distribution_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDistribution",
@@ -9667,7 +9665,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDistributionTenant")
         )
         input_: capo_cloudfront.types.update_distribution_tenant_request.UpdateDistributionTenantRequest = {
@@ -9800,11 +9798,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.update_distribution_with_staging_config_result
 
-            return capo_cloudfront.types.update_distribution_with_staging_config_result.redact_sensitive(
+            return capo_cloudfront.types.update_distribution_with_staging_config_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDistributionWithStagingConfig", redact_output=_redact_output
@@ -9867,7 +9865,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainAssociation")
         )
         input_: capo_cloudfront.types.update_domain_association_request.UpdateDomainAssociationRequest = {
@@ -9929,7 +9927,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFieldLevelEncryptionConfig")
         )
         input_: capo_cloudfront.types.update_field_level_encryption_config_request.UpdateFieldLevelEncryptionConfigRequest = {
@@ -9992,7 +9990,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFieldLevelEncryptionProfile")
         )
         input_: capo_cloudfront.types.update_field_level_encryption_profile_request.UpdateFieldLevelEncryptionProfileRequest = {
@@ -10062,11 +10060,11 @@ class CloudFrontClient:
         ) -> dict[str, Any]:
             import capo_cloudfront.types.update_function_request
 
-            return capo_cloudfront.types.update_function_request.redact_sensitive(
+            return capo_cloudfront.types.update_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFunction", redact_input=_redact_input),
         )
@@ -10124,7 +10122,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeyGroup")
         )
         input_: capo_cloudfront.types.update_key_group_request.UpdateKeyGroupRequest = {
@@ -10189,7 +10187,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeyValueStore")
         )
         input_: capo_cloudfront.types.update_key_value_store_request.UpdateKeyValueStoreRequest = {
@@ -10246,7 +10244,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOriginAccessControl")
         )
         input_: capo_cloudfront.types.update_origin_access_control_request.UpdateOriginAccessControlRequest = {
@@ -10308,7 +10306,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOriginRequestPolicy")
         )
         input_: capo_cloudfront.types.update_origin_request_policy_request.UpdateOriginRequestPolicyRequest = {
@@ -10366,7 +10364,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePublicKey")
         )
         input_: capo_cloudfront.types.update_public_key_request.UpdatePublicKeyRequest = {
@@ -10426,7 +10424,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRealtimeLogConfig")
         )
         input_: capo_cloudfront.types.update_realtime_log_config_request.UpdateRealtimeLogConfigRequest = {}
@@ -10493,7 +10491,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResponseHeadersPolicy")
         )
         input_: capo_cloudfront.types.update_response_headers_policy_request.UpdateResponseHeadersPolicyRequest = {
@@ -10558,7 +10556,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamingDistribution")
         )
         input_: capo_cloudfront.types.update_streaming_distribution_request.UpdateStreamingDistributionRequest = {
@@ -10620,7 +10618,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrustStore")
         )
         input_: capo_cloudfront.types.update_trust_store_request.UpdateTrustStoreRequest = {
@@ -10692,7 +10690,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcOrigin")
         )
         input_: capo_cloudfront.types.update_vpc_origin_request.UpdateVpcOriginRequest = {
@@ -10743,7 +10741,7 @@ class CloudFrontClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyDnsConfiguration")
         )
         input_: capo_cloudfront.types.verify_dns_configuration_request.VerifyDnsConfigurationRequest = {

@@ -120,7 +120,7 @@ class ApiGatewayManagementApiClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ApiGatewayManagementApiClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -184,7 +184,7 @@ class ApiGatewayManagementApiClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_apigatewaymanagementapi.types.delete_connection_request.DeleteConnectionRequest = {
@@ -228,7 +228,7 @@ class ApiGatewayManagementApiClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_apigatewaymanagementapi.types.get_connection_request.GetConnectionRequest = {
@@ -276,7 +276,7 @@ class ApiGatewayManagementApiClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostToConnection")
         )
         input_: capo_apigatewaymanagementapi.types.post_to_connection_request.PostToConnectionRequest = {

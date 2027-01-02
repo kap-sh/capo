@@ -9,9 +9,9 @@ IdentitySourceList: TypeAlias = list["capo_apigatewayv2.types.__string.__string"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentitySourceList) -> list:
+def _serialize_json(value: IdentitySourceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IdentitySourceList:
+def _deserialize_json(data: list) -> IdentitySourceList:
     return [item for item in data if item is not None]

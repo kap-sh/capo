@@ -10,9 +10,9 @@ ModelApprovalStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelApprovalStatus) -> str:
+def _serialize_aws_json_1_1(value: ModelApprovalStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelApprovalStatus:
+def _deserialize_aws_json_1_1(data: str) -> ModelApprovalStatus:
     return cast(ModelApprovalStatus, data)

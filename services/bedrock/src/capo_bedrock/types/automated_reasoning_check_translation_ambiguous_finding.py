@@ -21,13 +21,13 @@ class AutomatedReasoningCheckTranslationAmbiguousFinding(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationAmbiguousFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationAmbiguousFinding:
     out: AutomatedReasoningCheckTranslationAmbiguousFinding = {}  # type: ignore[typeddict-item]
     if data.get("options") is not None:
         import capo_bedrock.types.automated_reasoning_check_translation_option_list
 
         out["options"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_option_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation_option_list._deserialize_json(
                 data["options"]
             )
         )
@@ -35,14 +35,14 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationAmbiguousF
         import capo_bedrock.types.automated_reasoning_check_difference_scenario_list
 
         out["difference_scenarios"] = (
-            capo_bedrock.types.automated_reasoning_check_difference_scenario_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_difference_scenario_list._deserialize_json(
                 data["differenceScenarios"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningCheckTranslationAmbiguousFinding,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -50,7 +50,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_translation_option_list
 
         out["options"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_option_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation_option_list._redact_sensitive(
                 value["options"]
             )
         )
@@ -58,7 +58,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_difference_scenario_list
 
         out["difference_scenarios"] = (
-            capo_bedrock.types.automated_reasoning_check_difference_scenario_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_difference_scenario_list._redact_sensitive(
                 value["difference_scenarios"]
             )
         )

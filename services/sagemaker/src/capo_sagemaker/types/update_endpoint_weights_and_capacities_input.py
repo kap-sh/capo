@@ -19,7 +19,7 @@ class UpdateEndpointWeightsAndCapacitiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEndpointWeightsAndCapacitiesInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEndpointWeightsAndCapacitiesInput) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointWeightsAndCapacitiesInput) -> di
         import capo_sagemaker.types.desired_weight_and_capacity_list
 
         out["DesiredWeightsAndCapacities"] = (
-            capo_sagemaker.types.desired_weight_and_capacity_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.desired_weight_and_capacity_list._serialize_aws_json_1_1(
                 value["desired_weights_and_capacities"]
             )
         )

@@ -28,11 +28,11 @@ class ListAttachedIndicesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttachedIndicesRequest) -> dict:
+def _serialize_json(value: ListAttachedIndicesRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["TargetReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["TargetReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["target_reference"]
     )
     if "next_token" in value:

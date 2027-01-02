@@ -24,13 +24,13 @@ class ListEntitiesDetectionJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntitiesDetectionJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEntitiesDetectionJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.entities_detection_job_filter
 
         out["Filter"] = (
-            capo_comprehend.types.entities_detection_job_filter.serialize_aws_json_1_1(
+            capo_comprehend.types.entities_detection_job_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: ListEntitiesDetectionJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntitiesDetectionJobsRequest) -> dict:
+def _serialize_cbor(value: ListEntitiesDetectionJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.entities_detection_job_filter
 
         out["Filter"] = (
-            capo_comprehend.types.entities_detection_job_filter.serialize_cbor(
+            capo_comprehend.types.entities_detection_job_filter._serialize_cbor(
                 value["filter"]
             )
         )

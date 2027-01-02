@@ -13,25 +13,25 @@ CodeGenConfigurationNodes: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: CodeGenConfigurationNodes) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: CodeGenConfigurationNodes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_glue.types.code_gen_configuration_node
 
-        out[key] = capo_glue.types.code_gen_configuration_node.serialize_aws_json_1_1(
+        out[key] = capo_glue.types.code_gen_configuration_node._serialize_aws_json_1_1(
             value
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNodes:
+def _deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNodes:
     out: CodeGenConfigurationNodes = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.code_gen_configuration_node
 
-        out[key] = capo_glue.types.code_gen_configuration_node.deserialize_aws_json_1_1(
-            value
+        out[key] = (
+            capo_glue.types.code_gen_configuration_node._deserialize_aws_json_1_1(value)
         )
     return out

@@ -11,10 +11,10 @@ ApprovalTeamRequestApprovers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalTeamRequestApprovers) -> list:
+def _serialize_json(value: ApprovalTeamRequestApprovers) -> list:
     import capo_mpa.types.approval_team_request_approver
 
     out: list = []
     for item in value:
-        out.append(capo_mpa.types.approval_team_request_approver.serialize_json(item))
+        out.append(capo_mpa.types.approval_team_request_approver._serialize_json(item))
     return out

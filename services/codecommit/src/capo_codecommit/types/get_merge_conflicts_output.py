@@ -29,7 +29,7 @@ class GetMergeConflictsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMergeConflictsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetMergeConflictsOutput:
     out: GetMergeConflictsOutput = {}  # type: ignore[typeddict-item]
     if data.get("mergeable") is not None:
         out["mergeable"] = data["mergeable"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMergeConflictsOutput:
         import capo_codecommit.types.conflict_metadata_list
 
         out["conflict_metadata_list"] = (
-            capo_codecommit.types.conflict_metadata_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.conflict_metadata_list._deserialize_aws_json_1_1(
                 data["conflictMetadataList"]
             )
         )

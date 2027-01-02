@@ -11,7 +11,7 @@ SseConnectAttachmentRegionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SseConnectAttachmentRegionList:
+def _deserialize_json(data: list) -> SseConnectAttachmentRegionList:
     import capo_networkmanager.types.sse_connect_attachment_region
 
     out: SseConnectAttachmentRegionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SseConnectAttachmentRegionList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.sse_connect_attachment_region.deserialize_json(
+            capo_networkmanager.types.sse_connect_attachment_region._deserialize_json(
                 item
             )
         )

@@ -11,9 +11,9 @@ AnalyticsUtteranceMetricName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceMetricName) -> str:
+def _serialize_json(value: AnalyticsUtteranceMetricName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsUtteranceMetricName:
+def _deserialize_json(data: str) -> AnalyticsUtteranceMetricName:
     return cast(AnalyticsUtteranceMetricName, data)

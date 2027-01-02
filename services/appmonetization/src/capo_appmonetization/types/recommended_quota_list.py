@@ -11,12 +11,12 @@ RecommendedQuotaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendedQuotaList:
+def _deserialize_json(data: list) -> RecommendedQuotaList:
     import capo_appmonetization.types.recommended_quota
 
     out: RecommendedQuotaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.recommended_quota.deserialize_json(item))
+        out.append(capo_appmonetization.types.recommended_quota._deserialize_json(item))
     return out

@@ -24,38 +24,38 @@ class FieldBasedTooltip(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldBasedTooltip) -> dict:
+def _serialize_json(value: FieldBasedTooltip) -> dict:
     out: dict = {}
     if "aggregation_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["AggregationVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["AggregationVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["aggregation_visibility"]
         )
     if "tooltip_title_type" in value:
         import capo_quicksight.types.tooltip_title_type
 
         out["TooltipTitleType"] = (
-            capo_quicksight.types.tooltip_title_type.serialize_json(
+            capo_quicksight.types.tooltip_title_type._serialize_json(
                 value["tooltip_title_type"]
             )
         )
     if "tooltip_fields" in value:
         import capo_quicksight.types.tooltip_item_list
 
-        out["TooltipFields"] = capo_quicksight.types.tooltip_item_list.serialize_json(
+        out["TooltipFields"] = capo_quicksight.types.tooltip_item_list._serialize_json(
             value["tooltip_fields"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldBasedTooltip:
+def _deserialize_json(data: dict) -> FieldBasedTooltip:
     out: FieldBasedTooltip = {}  # type: ignore[typeddict-item]
     if data.get("AggregationVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["aggregation_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["AggregationVisibility"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> FieldBasedTooltip:
         import capo_quicksight.types.tooltip_title_type
 
         out["tooltip_title_type"] = (
-            capo_quicksight.types.tooltip_title_type.deserialize_json(
+            capo_quicksight.types.tooltip_title_type._deserialize_json(
                 data["TooltipTitleType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> FieldBasedTooltip:
         import capo_quicksight.types.tooltip_item_list
 
         out["tooltip_fields"] = (
-            capo_quicksight.types.tooltip_item_list.deserialize_json(
+            capo_quicksight.types.tooltip_item_list._deserialize_json(
                 data["TooltipFields"]
             )
         )

@@ -70,7 +70,7 @@ class TextTranslationJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
+def _deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
     out: TextTranslationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
     if data.get("JobStatus") is not None:
         import capo_translate.types.job_status
 
-        out["job_status"] = capo_translate.types.job_status.deserialize_aws_json_1_1(
+        out["job_status"] = capo_translate.types.job_status._deserialize_aws_json_1_1(
             data["JobStatus"]
         )
     if data.get("JobDetails") is not None:
         import capo_translate.types.job_details
 
-        out["job_details"] = capo_translate.types.job_details.deserialize_aws_json_1_1(
+        out["job_details"] = capo_translate.types.job_details._deserialize_aws_json_1_1(
             data["JobDetails"]
         )
     if data.get("SourceLanguageCode") is not None:
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.target_language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.target_language_code_string_list.deserialize_aws_json_1_1(
+            capo_translate.types.target_language_code_string_list._deserialize_aws_json_1_1(
                 data["TargetLanguageCodes"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.resource_name_list
 
         out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
+            capo_translate.types.resource_name_list._deserialize_aws_json_1_1(
                 data["TerminologyNames"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.resource_name_list
 
         out["parallel_data_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
+            capo_translate.types.resource_name_list._deserialize_aws_json_1_1(
                 data["ParallelDataNames"]
             )
         )
@@ -119,20 +119,22 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
     if data.get("SubmittedTime") is not None:
         import capo_translate.types.timestamp
 
-        out["submitted_time"] = capo_translate.types.timestamp.deserialize_aws_json_1_1(
-            data["SubmittedTime"]
+        out["submitted_time"] = (
+            capo_translate.types.timestamp._deserialize_aws_json_1_1(
+                data["SubmittedTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_translate.types.timestamp
 
-        out["end_time"] = capo_translate.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_translate.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("InputDataConfig") is not None:
         import capo_translate.types.input_data_config
 
         out["input_data_config"] = (
-            capo_translate.types.input_data_config.deserialize_aws_json_1_1(
+            capo_translate.types.input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -140,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.output_data_config
 
         out["output_data_config"] = (
-            capo_translate.types.output_data_config.deserialize_aws_json_1_1(
+            capo_translate.types.output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.translation_settings
 
         out["settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
+            capo_translate.types.translation_settings._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )
@@ -158,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTranslationJobProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
+def _deserialize_cbor(data: dict) -> TextTranslationJobProperties:
     out: TextTranslationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -167,13 +169,13 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
     if data.get("JobStatus") is not None:
         import capo_translate.types.job_status
 
-        out["job_status"] = capo_translate.types.job_status.deserialize_cbor(
+        out["job_status"] = capo_translate.types.job_status._deserialize_cbor(
             data["JobStatus"]
         )
     if data.get("JobDetails") is not None:
         import capo_translate.types.job_details
 
-        out["job_details"] = capo_translate.types.job_details.deserialize_cbor(
+        out["job_details"] = capo_translate.types.job_details._deserialize_cbor(
             data["JobDetails"]
         )
     if data.get("SourceLanguageCode") is not None:
@@ -182,7 +184,7 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.target_language_code_string_list
 
         out["target_language_codes"] = (
-            capo_translate.types.target_language_code_string_list.deserialize_cbor(
+            capo_translate.types.target_language_code_string_list._deserialize_cbor(
                 data["TargetLanguageCodes"]
             )
         )
@@ -190,7 +192,7 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.resource_name_list
 
         out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
+            capo_translate.types.resource_name_list._deserialize_cbor(
                 data["TerminologyNames"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.resource_name_list
 
         out["parallel_data_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
+            capo_translate.types.resource_name_list._deserialize_cbor(
                 data["ParallelDataNames"]
             )
         )
@@ -207,20 +209,20 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
     if data.get("SubmittedTime") is not None:
         import capo_translate.types.timestamp
 
-        out["submitted_time"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["submitted_time"] = capo_translate.types.timestamp._deserialize_cbor(
             data["SubmittedTime"]
         )
     if data.get("EndTime") is not None:
         import capo_translate.types.timestamp
 
-        out["end_time"] = capo_translate.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_translate.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("InputDataConfig") is not None:
         import capo_translate.types.input_data_config
 
         out["input_data_config"] = (
-            capo_translate.types.input_data_config.deserialize_cbor(
+            capo_translate.types.input_data_config._deserialize_cbor(
                 data["InputDataConfig"]
             )
         )
@@ -228,7 +230,7 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
         import capo_translate.types.output_data_config
 
         out["output_data_config"] = (
-            capo_translate.types.output_data_config.deserialize_cbor(
+            capo_translate.types.output_data_config._deserialize_cbor(
                 data["OutputDataConfig"]
             )
         )
@@ -237,7 +239,7 @@ def deserialize_cbor(data: dict) -> TextTranslationJobProperties:
     if data.get("Settings") is not None:
         import capo_translate.types.translation_settings
 
-        out["settings"] = capo_translate.types.translation_settings.deserialize_cbor(
+        out["settings"] = capo_translate.types.translation_settings._deserialize_cbor(
             data["Settings"]
         )
     return out

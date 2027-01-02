@@ -419,7 +419,7 @@ class AsyncStorageGatewayClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncStorageGatewayClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -514,7 +514,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateGateway")
         )
         input_: capo_storage_gateway.types.activate_gateway_input.ActivateGatewayInput = {
@@ -579,7 +579,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddCache")
         )
         input_: capo_storage_gateway.types.add_cache_input.AddCacheInput = {
@@ -637,7 +637,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_storage_gateway.types.add_tags_to_resource_input.AddTagsToResourceInput = {
@@ -692,7 +692,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddUploadBuffer")
         )
         input_: capo_storage_gateway.types.add_upload_buffer_input.AddUploadBufferInput = {
@@ -749,7 +749,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddWorkingStorage")
         )
         input_: capo_storage_gateway.types.add_working_storage_input.AddWorkingStorageInput = {
@@ -803,7 +803,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssignTapePool")
         )
         input_: capo_storage_gateway.types.assign_tape_pool_input.AssignTapePoolInput = {
@@ -878,13 +878,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.associate_file_system_input
 
-            return (
-                capo_storage_gateway.types.associate_file_system_input.redact_sensitive(
-                    input_
-                )
+            return capo_storage_gateway.types.associate_file_system_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateFileSystem", redact_input=_redact_input),
         )
@@ -954,7 +952,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachVolume")
         )
         input_: capo_storage_gateway.types.attach_volume_input.AttachVolumeInput = {
@@ -1014,7 +1012,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelArchival")
         )
         input_: capo_storage_gateway.types.cancel_archival_input.CancelArchivalInput = {
@@ -1064,7 +1062,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCacheReport")
         )
         input_: capo_storage_gateway.types.cancel_cache_report_input.CancelCacheReportInput = {
@@ -1118,7 +1116,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelRetrieval")
         )
         input_: capo_storage_gateway.types.cancel_retrieval_input.CancelRetrievalInput = {
@@ -1193,7 +1191,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCachediSCSIVolume")
         )
         input_: capo_storage_gateway.types.create_cachedi_scsi_volume_input.CreateCachediSCSIVolumeInput = {
@@ -1316,7 +1314,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNFSFileShare")
         )
         input_: capo_storage_gateway.types.create_nfs_file_share_input.CreateNFSFileShareInput = {
@@ -1482,7 +1480,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSMBFileShare")
         )
         input_: capo_storage_gateway.types.create_smb_file_share_input.CreateSMBFileShareInput = {
@@ -1589,7 +1587,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_storage_gateway.types.create_snapshot_input.CreateSnapshotInput = {
@@ -1650,7 +1648,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshotFromVolumeRecoveryPoint")
         )
         input_: capo_storage_gateway.types.create_snapshot_from_volume_recovery_point_input.CreateSnapshotFromVolumeRecoveryPointInput = {
@@ -1723,7 +1721,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStorediSCSIVolume")
         )
         input_: capo_storage_gateway.types.create_storedi_scsi_volume_input.CreateStorediSCSIVolumeInput = {
@@ -1794,7 +1792,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTapePool")
         )
         input_: capo_storage_gateway.types.create_tape_pool_input.CreateTapePoolInput = {
@@ -1872,7 +1870,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTapes")
         )
         input_: capo_storage_gateway.types.create_tapes_input.CreateTapesInput = {
@@ -1953,7 +1951,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTapeWithBarcode")
         )
         input_: capo_storage_gateway.types.create_tape_with_barcode_input.CreateTapeWithBarcodeInput = {
@@ -2009,7 +2007,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutomaticTapeCreationPolicy")
         )
         input_: capo_storage_gateway.types.delete_automatic_tape_creation_policy_input.DeleteAutomaticTapeCreationPolicyInput = {
@@ -2063,7 +2061,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBandwidthRateLimit")
         )
         input_: capo_storage_gateway.types.delete_bandwidth_rate_limit_input.DeleteBandwidthRateLimitInput = {
@@ -2113,7 +2111,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCacheReport")
         )
         input_: capo_storage_gateway.types.delete_cache_report_input.DeleteCacheReportInput = {
@@ -2168,7 +2166,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChapCredentials")
         )
         input_: capo_storage_gateway.types.delete_chap_credentials_input.DeleteChapCredentialsInput = {
@@ -2218,7 +2216,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileShare")
         )
         input_: capo_storage_gateway.types.delete_file_share_input.DeleteFileShareInput = {
@@ -2270,7 +2268,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_storage_gateway.types.delete_gateway_input.DeleteGatewayInput = {
@@ -2323,7 +2321,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotSchedule")
         )
         input_: capo_storage_gateway.types.delete_snapshot_schedule_input.DeleteSnapshotScheduleInput = {
@@ -2382,7 +2380,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTape")
         )
         input_: capo_storage_gateway.types.delete_tape_input.DeleteTapeInput = {
@@ -2444,7 +2442,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTapeArchive")
         )
         input_: capo_storage_gateway.types.delete_tape_archive_input.DeleteTapeArchiveInput = {
@@ -2493,7 +2491,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTapePool")
         )
         input_: capo_storage_gateway.types.delete_tape_pool_input.DeleteTapePoolInput = {
@@ -2546,7 +2544,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVolume")
         )
         input_: capo_storage_gateway.types.delete_volume_input.DeleteVolumeInput = {
@@ -2590,7 +2588,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAvailabilityMonitorTest")
         )
         input_: capo_storage_gateway.types.describe_availability_monitor_test_input.DescribeAvailabilityMonitorTestInput = {
@@ -2640,7 +2638,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBandwidthRateLimit")
         )
         input_: capo_storage_gateway.types.describe_bandwidth_rate_limit_input.DescribeBandwidthRateLimitInput = {
@@ -2684,7 +2682,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBandwidthRateLimitSchedule")
         )
         input_: capo_storage_gateway.types.describe_bandwidth_rate_limit_schedule_input.DescribeBandwidthRateLimitScheduleInput = {
@@ -2734,7 +2732,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCache")
         )
         input_: capo_storage_gateway.types.describe_cache_input.DescribeCacheInput = {
@@ -2787,7 +2785,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCachediSCSIVolumes")
         )
         input_: capo_storage_gateway.types.describe_cachedi_scsi_volumes_input.DescribeCachediSCSIVolumesInput = {
@@ -2834,7 +2832,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheReport")
         )
         input_: capo_storage_gateway.types.describe_cache_report_input.DescribeCacheReportInput = {
@@ -2892,11 +2890,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.describe_chap_credentials_output
 
-            return capo_storage_gateway.types.describe_chap_credentials_output.redact_sensitive(
+            return capo_storage_gateway.types.describe_chap_credentials_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeChapCredentials", redact_output=_redact_output),
         )
@@ -2944,7 +2942,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFileSystemAssociations")
         )
         input_: capo_storage_gateway.types.describe_file_system_associations_input.DescribeFileSystemAssociationsInput = {
@@ -2999,11 +2997,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.describe_gateway_information_output
 
-            return capo_storage_gateway.types.describe_gateway_information_output.redact_sensitive(
+            return capo_storage_gateway.types.describe_gateway_information_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGatewayInformation", redact_output=_redact_output
@@ -3056,7 +3054,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMaintenanceStartTime")
         )
         input_: capo_storage_gateway.types.describe_maintenance_start_time_input.DescribeMaintenanceStartTimeInput = {
@@ -3103,7 +3101,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNFSFileShares")
         )
         input_: capo_storage_gateway.types.describe_nfs_file_shares_input.DescribeNFSFileSharesInput = {
@@ -3150,7 +3148,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSMBFileShares")
         )
         input_: capo_storage_gateway.types.describe_smb_file_shares_input.DescribeSMBFileSharesInput = {
@@ -3194,7 +3192,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSMBSettings")
         )
         input_: capo_storage_gateway.types.describe_smb_settings_input.DescribeSMBSettingsInput = {
@@ -3247,7 +3245,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotSchedule")
         )
         input_: capo_storage_gateway.types.describe_snapshot_schedule_input.DescribeSnapshotScheduleInput = {
@@ -3300,7 +3298,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStorediSCSIVolumes")
         )
         input_: capo_storage_gateway.types.describe_storedi_scsi_volumes_input.DescribeStorediSCSIVolumesInput = {
@@ -3353,7 +3351,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTapeArchives")
         )
         input_: capo_storage_gateway.types.describe_tape_archives_input.DescribeTapeArchivesInput = {}
@@ -3435,7 +3433,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTapeRecoveryPoints")
         )
         input_: capo_storage_gateway.types.describe_tape_recovery_points_input.DescribeTapeRecoveryPointsInput = {
@@ -3525,7 +3523,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTapes")
         )
         input_: capo_storage_gateway.types.describe_tapes_input.DescribeTapesInput = {
@@ -3613,7 +3611,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUploadBuffer")
         )
         input_: capo_storage_gateway.types.describe_upload_buffer_input.DescribeUploadBufferInput = {
@@ -3675,7 +3673,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVTLDevices")
         )
         input_: capo_storage_gateway.types.describe_vtl_devices_input.DescribeVTLDevicesInput = {
@@ -3761,7 +3759,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkingStorage")
         )
         input_: capo_storage_gateway.types.describe_working_storage_input.DescribeWorkingStorageInput = {
@@ -3810,7 +3808,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachVolume")
         )
         input_: capo_storage_gateway.types.detach_volume_input.DetachVolumeInput = {
@@ -3862,7 +3860,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableGateway")
         )
         input_: capo_storage_gateway.types.disable_gateway_input.DisableGatewayInput = {
@@ -3911,7 +3909,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFileSystem")
         )
         input_: capo_storage_gateway.types.disassociate_file_system_input.DisassociateFileSystemInput = {
@@ -3962,7 +3960,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvictFilesFailingUpload")
         )
         input_: capo_storage_gateway.types.evict_files_failing_upload_input.EvictFilesFailingUploadInput = {
@@ -4032,9 +4030,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.join_domain_input
 
-            return capo_storage_gateway.types.join_domain_input.redact_sensitive(input_)
+            return capo_storage_gateway.types.join_domain_input._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("JoinDomain", redact_input=_redact_input)
         )
         input_: capo_storage_gateway.types.join_domain_input.JoinDomainInput = {
@@ -4089,7 +4089,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomaticTapeCreationPolicies")
         )
         input_: capo_storage_gateway.types.list_automatic_tape_creation_policies_input.ListAutomaticTapeCreationPoliciesInput = {}
@@ -4136,7 +4136,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCacheReports")
         )
         input_: capo_storage_gateway.types.list_cache_reports_input.ListCacheReportsInput = {}
@@ -4211,7 +4211,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFileShares")
         )
         input_: capo_storage_gateway.types.list_file_shares_input.ListFileSharesInput = {}
@@ -4297,7 +4297,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFileSystemAssociations")
         )
         input_: capo_storage_gateway.types.list_file_system_associations_input.ListFileSystemAssociationsInput = {}
@@ -4386,7 +4386,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_storage_gateway.types.list_gateways_input.ListGatewaysInput = {}
@@ -4462,7 +4462,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLocalDisks")
         )
         input_: capo_storage_gateway.types.list_local_disks_input.ListLocalDisksInput = {
@@ -4521,7 +4521,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_storage_gateway.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -4604,7 +4604,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTapePools")
         )
         input_: capo_storage_gateway.types.list_tape_pools_input.ListTapePoolsInput = {}
@@ -4686,7 +4686,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTapes")
         )
         input_: capo_storage_gateway.types.list_tapes_input.ListTapesInput = {}
@@ -4763,7 +4763,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVolumeInitiators")
         )
         input_: capo_storage_gateway.types.list_volume_initiators_input.ListVolumeInitiatorsInput = {
@@ -4813,7 +4813,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVolumeRecoveryPoints")
         )
         input_: capo_storage_gateway.types.list_volume_recovery_points_input.ListVolumeRecoveryPointsInput = {
@@ -4873,7 +4873,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVolumes")
         )
         input_: capo_storage_gateway.types.list_volumes_input.ListVolumesInput = {}
@@ -4949,7 +4949,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyWhenUploaded")
         )
         input_: capo_storage_gateway.types.notify_when_uploaded_input.NotifyWhenUploadedInput = {
@@ -5002,7 +5002,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RefreshCache")
         )
         input_: capo_storage_gateway.types.refresh_cache_input.RefreshCacheInput = {
@@ -5061,7 +5061,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_storage_gateway.types.remove_tags_from_resource_input.RemoveTagsFromResourceInput = {
@@ -5112,7 +5112,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetCache")
         )
         input_: capo_storage_gateway.types.reset_cache_input.ResetCacheInput = {
@@ -5167,7 +5167,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetrieveTapeArchive")
         )
         input_: capo_storage_gateway.types.retrieve_tape_archive_input.RetrieveTapeArchiveInput = {
@@ -5222,7 +5222,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetrieveTapeRecoveryPoint")
         )
         input_: capo_storage_gateway.types.retrieve_tape_recovery_point_input.RetrieveTapeRecoveryPointInput = {
@@ -5282,11 +5282,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.set_local_console_password_input
 
-            return capo_storage_gateway.types.set_local_console_password_input.redact_sensitive(
+            return capo_storage_gateway.types.set_local_console_password_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetLocalConsolePassword", redact_input=_redact_input),
         )
@@ -5342,11 +5342,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.set_smb_guest_password_input
 
-            return capo_storage_gateway.types.set_smb_guest_password_input.redact_sensitive(
+            return capo_storage_gateway.types.set_smb_guest_password_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetSMBGuestPassword", redact_input=_redact_input),
         )
@@ -5398,7 +5398,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ShutdownGateway")
         )
         input_: capo_storage_gateway.types.shutdown_gateway_input.ShutdownGatewayInput = {
@@ -5442,7 +5442,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAvailabilityMonitorTest")
         )
         input_: capo_storage_gateway.types.start_availability_monitor_test_input.StartAvailabilityMonitorTestInput = {
@@ -5510,7 +5510,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCacheReport")
         )
         input_: capo_storage_gateway.types.start_cache_report_input.StartCacheReportInput = {
@@ -5572,7 +5572,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartGateway")
         )
         input_: capo_storage_gateway.types.start_gateway_input.StartGatewayInput = {
@@ -5620,7 +5620,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutomaticTapeCreationPolicy")
         )
         input_: capo_storage_gateway.types.update_automatic_tape_creation_policy_input.UpdateAutomaticTapeCreationPolicyInput = {
@@ -5681,7 +5681,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBandwidthRateLimit")
         )
         input_: capo_storage_gateway.types.update_bandwidth_rate_limit_input.UpdateBandwidthRateLimitInput = {
@@ -5737,7 +5737,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBandwidthRateLimitSchedule")
         )
         input_: capo_storage_gateway.types.update_bandwidth_rate_limit_schedule_input.UpdateBandwidthRateLimitScheduleInput = {
@@ -5804,11 +5804,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.update_chap_credentials_input
 
-            return capo_storage_gateway.types.update_chap_credentials_input.redact_sensitive(
+            return capo_storage_gateway.types.update_chap_credentials_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChapCredentials", redact_input=_redact_input),
         )
@@ -5880,11 +5880,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.update_file_system_association_input
 
-            return capo_storage_gateway.types.update_file_system_association_input.redact_sensitive(
+            return capo_storage_gateway.types.update_file_system_association_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFileSystemAssociation", redact_input=_redact_input),
         )
@@ -5960,7 +5960,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayInformation")
         )
         input_: capo_storage_gateway.types.update_gateway_information_input.UpdateGatewayInformationInput = {
@@ -6024,7 +6024,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewaySoftwareNow")
         )
         input_: capo_storage_gateway.types.update_gateway_software_now_input.UpdateGatewaySoftwareNowInput = {
@@ -6098,7 +6098,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMaintenanceStartTime")
         )
         input_: capo_storage_gateway.types.update_maintenance_start_time_input.UpdateMaintenanceStartTimeInput = {
@@ -6203,7 +6203,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNFSFileShare")
         )
         input_: capo_storage_gateway.types.update_nfs_file_share_input.UpdateNFSFileShareInput = {
@@ -6342,7 +6342,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSMBFileShare")
         )
         input_: capo_storage_gateway.types.update_smb_file_share_input.UpdateSMBFileShareInput = {
@@ -6428,7 +6428,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSMBFileShareVisibility")
         )
         input_: capo_storage_gateway.types.update_smb_file_share_visibility_input.UpdateSMBFileShareVisibilityInput = {
@@ -6497,11 +6497,11 @@ class AsyncStorageGatewayClient:
         ) -> dict[str, Any]:
             import capo_storage_gateway.types.update_smb_ldaps_settings_input
 
-            return capo_storage_gateway.types.update_smb_ldaps_settings_input.redact_sensitive(
+            return capo_storage_gateway.types.update_smb_ldaps_settings_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSMBLdapsSettings", redact_input=_redact_input),
         )
@@ -6553,7 +6553,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSMBLocalGroups")
         )
         input_: capo_storage_gateway.types.update_smb_local_groups_input.UpdateSMBLocalGroupsInput = {
@@ -6602,7 +6602,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSMBSecurityStrategy")
         )
         input_: capo_storage_gateway.types.update_smb_security_strategy_input.UpdateSMBSecurityStrategyInput = {
@@ -6666,7 +6666,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapshotSchedule")
         )
         input_: capo_storage_gateway.types.update_snapshot_schedule_input.UpdateSnapshotScheduleInput = {
@@ -6727,7 +6727,7 @@ class AsyncStorageGatewayClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVTLDeviceType")
         )
         input_: capo_storage_gateway.types.update_vtl_device_type_input.UpdateVTLDeviceTypeInput = {

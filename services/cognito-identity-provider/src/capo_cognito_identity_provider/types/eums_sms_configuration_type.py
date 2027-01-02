@@ -40,7 +40,7 @@ class EumsSmsConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EumsSmsConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: EumsSmsConfigurationType) -> dict:
     out: dict = {}
     out["CallerArn"] = value["caller_arn"]
     if "external_id" in value:
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: EumsSmsConfigurationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EumsSmsConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> EumsSmsConfigurationType:
     out: EumsSmsConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("CallerArn") is not None:
         out["caller_arn"] = data["CallerArn"]

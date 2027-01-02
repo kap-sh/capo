@@ -49,7 +49,7 @@ class GetConnectorDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectorDestinationResponse:
+def _deserialize_json(data: dict) -> GetConnectorDestinationResponse:
     out: GetConnectorDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetConnectorDestinationResponse:
         import capo_iot_managed_integrations.types.auth_type
 
         out["auth_type"] = (
-            capo_iot_managed_integrations.types.auth_type.deserialize_json(
+            capo_iot_managed_integrations.types.auth_type._deserialize_json(
                 data["AuthType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetConnectorDestinationResponse:
         import capo_iot_managed_integrations.types.auth_config
 
         out["auth_config"] = (
-            capo_iot_managed_integrations.types.auth_config.deserialize_json(
+            capo_iot_managed_integrations.types.auth_config._deserialize_json(
                 data["AuthConfig"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetConnectorDestinationResponse:
         import capo_iot_managed_integrations.types.secrets_manager
 
         out["secrets_manager"] = (
-            capo_iot_managed_integrations.types.secrets_manager.deserialize_json(
+            capo_iot_managed_integrations.types.secrets_manager._deserialize_json(
                 data["SecretsManager"]
             )
         )

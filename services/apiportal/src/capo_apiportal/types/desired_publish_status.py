@@ -10,5 +10,5 @@ DesiredPublishStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DesiredPublishStatus) -> str:
+def _serialize_json(value: DesiredPublishStatus) -> str:
     return value

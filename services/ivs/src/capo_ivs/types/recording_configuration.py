@@ -45,7 +45,7 @@ class RecordingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecordingConfiguration:
+def _deserialize_json(data: dict) -> RecordingConfiguration:
     out: RecordingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RecordingConfiguration:
         import capo_ivs.types.destination_configuration
 
         out["destination_configuration"] = (
-            capo_ivs.types.destination_configuration.deserialize_json(
+            capo_ivs.types.destination_configuration._deserialize_json(
                 data["destinationConfiguration"]
             )
         )
@@ -72,12 +72,12 @@ def deserialize_json(data: dict) -> RecordingConfiguration:
     if data.get("tags") is not None:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs.types.tags._deserialize_json(data["tags"])
     if data.get("thumbnailConfiguration") is not None:
         import capo_ivs.types.thumbnail_configuration
 
         out["thumbnail_configuration"] = (
-            capo_ivs.types.thumbnail_configuration.deserialize_json(
+            capo_ivs.types.thumbnail_configuration._deserialize_json(
                 data["thumbnailConfiguration"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RecordingConfiguration:
         import capo_ivs.types.rendition_configuration
 
         out["rendition_configuration"] = (
-            capo_ivs.types.rendition_configuration.deserialize_json(
+            capo_ivs.types.rendition_configuration._deserialize_json(
                 data["renditionConfiguration"]
             )
         )

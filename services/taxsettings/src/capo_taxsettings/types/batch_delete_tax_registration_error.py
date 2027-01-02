@@ -20,7 +20,7 @@ class BatchDeleteTaxRegistrationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteTaxRegistrationError:
+def _deserialize_json(data: dict) -> BatchDeleteTaxRegistrationError:
     out: BatchDeleteTaxRegistrationError = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchDeleteTaxRegistrationError:
     return out
 
 
-def redact_sensitive(value: BatchDeleteTaxRegistrationError) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteTaxRegistrationError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

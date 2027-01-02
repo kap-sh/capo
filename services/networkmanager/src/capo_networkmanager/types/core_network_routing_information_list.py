@@ -11,7 +11,7 @@ CoreNetworkRoutingInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkRoutingInformationList:
+def _deserialize_json(data: list) -> CoreNetworkRoutingInformationList:
     import capo_networkmanager.types.core_network_routing_information
 
     out: CoreNetworkRoutingInformationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CoreNetworkRoutingInformationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.core_network_routing_information.deserialize_json(
+            capo_networkmanager.types.core_network_routing_information._deserialize_json(
                 item
             )
         )

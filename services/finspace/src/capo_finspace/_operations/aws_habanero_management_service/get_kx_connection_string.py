@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_finspace.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_finspace.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_finspace.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_finspace.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_finspace.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_finspace.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_finspace.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_finspace.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_finspace.errors.validation_exception.ValidationException.from_json(
+            raise capo_finspace.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> (
     capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse
 ):
-    out: capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse = capo_finspace.types.get_kx_connection_string_response.deserialize_json(
+    out: capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse = capo_finspace.types.get_kx_connection_string_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> (
     capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse
 ):
-    out: capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse = capo_finspace.types.get_kx_connection_string_response.deserialize_json(
+    out: capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse = capo_finspace.types.get_kx_connection_string_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

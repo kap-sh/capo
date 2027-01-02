@@ -14,7 +14,7 @@ class PutScalingPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutScalingPolicyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutScalingPolicyOutput:
     out: PutScalingPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutScalingPolicyOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutScalingPolicyOutput:
+def _deserialize_cbor(data: dict) -> PutScalingPolicyOutput:
     out: PutScalingPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

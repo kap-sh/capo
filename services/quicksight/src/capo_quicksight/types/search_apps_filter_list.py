@@ -11,10 +11,10 @@ SearchAppsFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAppsFilterList) -> list:
+def _serialize_json(value: SearchAppsFilterList) -> list:
     import capo_quicksight.types.search_apps_filter
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.search_apps_filter.serialize_json(item))
+        out.append(capo_quicksight.types.search_apps_filter._serialize_json(item))
     return out

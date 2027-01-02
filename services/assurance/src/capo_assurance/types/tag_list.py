@@ -9,21 +9,21 @@ TagList: TypeAlias = list["capo_assurance.types.tag.Tag"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagList) -> list:
+def _serialize_cbor(value: TagList) -> list:
     import capo_assurance.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.tag.serialize_cbor(item))
+        out.append(capo_assurance.types.tag._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> TagList:
+def _deserialize_cbor(data: list) -> TagList:
     import capo_assurance.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.tag.deserialize_cbor(item))
+        out.append(capo_assurance.types.tag._deserialize_cbor(item))
     return out

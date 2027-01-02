@@ -19,14 +19,14 @@ class CuratedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CuratedQuery) -> dict:
+def _serialize_json(value: CuratedQuery) -> dict:
     out: dict = {}
     out["naturalLanguage"] = value["natural_language"]
     out["sql"] = value["sql"]
     return out
 
 
-def deserialize_json(data: dict) -> CuratedQuery:
+def _deserialize_json(data: dict) -> CuratedQuery:
     out: CuratedQuery = {}  # type: ignore[typeddict-item]
     if data.get("naturalLanguage") is not None:
         out["natural_language"] = data["naturalLanguage"]

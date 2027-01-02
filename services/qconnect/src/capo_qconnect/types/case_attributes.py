@@ -13,14 +13,14 @@ CaseAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CaseAttributes) -> dict:
+def _serialize_json(input_to_serialize: CaseAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> CaseAttributes:
+def _deserialize_json(data: dict) -> CaseAttributes:
     out: CaseAttributes = {}
     for key, value in data.items():
         if value is None:

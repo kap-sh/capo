@@ -16,26 +16,26 @@ class ImageClassificationJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageClassificationJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: ImageClassificationJobConfig) -> dict:
     out: dict = {}
     if "completion_criteria" in value:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImageClassificationJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ImageClassificationJobConfig:
     out: ImageClassificationJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("CompletionCriteria") is not None:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )

@@ -35,7 +35,7 @@ class CreateIAMPolicyAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIAMPolicyAssignmentResponse:
+def _deserialize_json(data: dict) -> CreateIAMPolicyAssignmentResponse:
     out: CreateIAMPolicyAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:
         out["assignment_name"] = data["AssignmentName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateIAMPolicyAssignmentResponse:
         import capo_quicksight.types.assignment_status
 
         out["assignment_status"] = (
-            capo_quicksight.types.assignment_status.deserialize_json(
+            capo_quicksight.types.assignment_status._deserialize_json(
                 data["AssignmentStatus"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateIAMPolicyAssignmentResponse:
     if data.get("Identities") is not None:
         import capo_quicksight.types.identity_map
 
-        out["identities"] = capo_quicksight.types.identity_map.deserialize_json(
+        out["identities"] = capo_quicksight.types.identity_map._deserialize_json(
             data["Identities"]
         )
     if data.get("RequestId") is not None:

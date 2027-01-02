@@ -17,12 +17,12 @@ class ListOutpostsWithS3Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOutpostsWithS3Result:
+def _deserialize_json(data: dict) -> ListOutpostsWithS3Result:
     out: ListOutpostsWithS3Result = {}  # type: ignore[typeddict-item]
     if data.get("Outposts") is not None:
         import capo_s3outposts.types.outposts
 
-        out["outposts"] = capo_s3outposts.types.outposts.deserialize_json(
+        out["outposts"] = capo_s3outposts.types.outposts._deserialize_json(
             data["Outposts"]
         )
     if data.get("NextToken") is not None:

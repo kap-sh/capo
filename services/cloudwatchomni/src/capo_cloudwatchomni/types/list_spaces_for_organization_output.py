@@ -17,12 +17,12 @@ class ListSpacesForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListSpacesForOrganizationOutput:
+def _deserialize_cbor(data: dict) -> ListSpacesForOrganizationOutput:
     out: ListSpacesForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.space_summary_list
 
-        out["items"] = capo_cloudwatchomni.types.space_summary_list.deserialize_cbor(
+        out["items"] = capo_cloudwatchomni.types.space_summary_list._deserialize_cbor(
             data["items"]
         )
     else:

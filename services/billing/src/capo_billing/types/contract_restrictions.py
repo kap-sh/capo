@@ -11,7 +11,7 @@ ContractRestrictions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ContractRestrictions:
+def _deserialize_aws_json_1_0(data: list) -> ContractRestrictions:
     import capo_billing.types.contract_restriction
 
     out: ContractRestrictions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ContractRestrictions:
         if item is None:
             continue
         out.append(
-            capo_billing.types.contract_restriction.deserialize_aws_json_1_0(item)
+            capo_billing.types.contract_restriction._deserialize_aws_json_1_0(item)
         )
     return out

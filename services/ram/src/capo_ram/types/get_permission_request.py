@@ -22,7 +22,7 @@ class GetPermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPermissionRequest) -> dict:
+def _serialize_json(value: GetPermissionRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     if "permission_version" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: GetPermissionRequest) -> dict:
         import capo_ram.types.permission_template_parameter_input_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.serialize_json(
+            capo_ram.types.permission_template_parameter_input_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )

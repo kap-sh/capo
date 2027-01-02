@@ -87,21 +87,21 @@ class CreateProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_codebuild.types.project_source
 
-    out["source"] = capo_codebuild.types.project_source.serialize_aws_json_1_1(
+    out["source"] = capo_codebuild.types.project_source._serialize_aws_json_1_1(
         value["source"]
     )
     if "secondary_sources" in value:
         import capo_codebuild.types.project_sources
 
         out["secondarySources"] = (
-            capo_codebuild.types.project_sources.serialize_aws_json_1_1(
+            capo_codebuild.types.project_sources._serialize_aws_json_1_1(
                 value["secondary_sources"]
             )
         )
@@ -111,33 +111,33 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondarySourceVersions"] = (
-            capo_codebuild.types.project_secondary_source_versions.serialize_aws_json_1_1(
+            capo_codebuild.types.project_secondary_source_versions._serialize_aws_json_1_1(
                 value["secondary_source_versions"]
             )
         )
     import capo_codebuild.types.project_artifacts
 
-    out["artifacts"] = capo_codebuild.types.project_artifacts.serialize_aws_json_1_1(
+    out["artifacts"] = capo_codebuild.types.project_artifacts._serialize_aws_json_1_1(
         value["artifacts"]
     )
     if "secondary_artifacts" in value:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondaryArtifacts"] = (
-            capo_codebuild.types.project_artifacts_list.serialize_aws_json_1_1(
+            capo_codebuild.types.project_artifacts_list._serialize_aws_json_1_1(
                 value["secondary_artifacts"]
             )
         )
     if "cache" in value:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.serialize_aws_json_1_1(
+        out["cache"] = capo_codebuild.types.project_cache._serialize_aws_json_1_1(
             value["cache"]
         )
     import capo_codebuild.types.project_environment
 
     out["environment"] = (
-        capo_codebuild.types.project_environment.serialize_aws_json_1_1(
+        capo_codebuild.types.project_environment._serialize_aws_json_1_1(
             value["environment"]
         )
     )
@@ -151,13 +151,13 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "vpc_config" in value:
         import capo_codebuild.types.vpc_config
 
-        out["vpcConfig"] = capo_codebuild.types.vpc_config.serialize_aws_json_1_1(
+        out["vpcConfig"] = capo_codebuild.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "badge_enabled" in value:
@@ -165,14 +165,14 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
     if "logs_config" in value:
         import capo_codebuild.types.logs_config
 
-        out["logsConfig"] = capo_codebuild.types.logs_config.serialize_aws_json_1_1(
+        out["logsConfig"] = capo_codebuild.types.logs_config._serialize_aws_json_1_1(
             value["logs_config"]
         )
     if "file_system_locations" in value:
         import capo_codebuild.types.project_file_system_locations
 
         out["fileSystemLocations"] = (
-            capo_codebuild.types.project_file_system_locations.serialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_locations._serialize_aws_json_1_1(
                 value["file_system_locations"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
         import capo_codebuild.types.project_build_batch_config
 
         out["buildBatchConfig"] = (
-            capo_codebuild.types.project_build_batch_config.serialize_aws_json_1_1(
+            capo_codebuild.types.project_build_batch_config._serialize_aws_json_1_1(
                 value["build_batch_config"]
             )
         )
@@ -192,18 +192,18 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProjectInput) -> dict:
+def _serialize_cbor(value: CreateProjectInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_codebuild.types.project_source
 
-    out["source"] = capo_codebuild.types.project_source.serialize_cbor(value["source"])
+    out["source"] = capo_codebuild.types.project_source._serialize_cbor(value["source"])
     if "secondary_sources" in value:
         import capo_codebuild.types.project_sources
 
-        out["secondarySources"] = capo_codebuild.types.project_sources.serialize_cbor(
+        out["secondarySources"] = capo_codebuild.types.project_sources._serialize_cbor(
             value["secondary_sources"]
         )
     if "source_version" in value:
@@ -212,30 +212,32 @@ def serialize_cbor(value: CreateProjectInput) -> dict:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondarySourceVersions"] = (
-            capo_codebuild.types.project_secondary_source_versions.serialize_cbor(
+            capo_codebuild.types.project_secondary_source_versions._serialize_cbor(
                 value["secondary_source_versions"]
             )
         )
     import capo_codebuild.types.project_artifacts
 
-    out["artifacts"] = capo_codebuild.types.project_artifacts.serialize_cbor(
+    out["artifacts"] = capo_codebuild.types.project_artifacts._serialize_cbor(
         value["artifacts"]
     )
     if "secondary_artifacts" in value:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondaryArtifacts"] = (
-            capo_codebuild.types.project_artifacts_list.serialize_cbor(
+            capo_codebuild.types.project_artifacts_list._serialize_cbor(
                 value["secondary_artifacts"]
             )
         )
     if "cache" in value:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.serialize_cbor(value["cache"])
+        out["cache"] = capo_codebuild.types.project_cache._serialize_cbor(
+            value["cache"]
+        )
     import capo_codebuild.types.project_environment
 
-    out["environment"] = capo_codebuild.types.project_environment.serialize_cbor(
+    out["environment"] = capo_codebuild.types.project_environment._serialize_cbor(
         value["environment"]
     )
     out["serviceRole"] = value["service_role"]
@@ -248,11 +250,11 @@ def serialize_cbor(value: CreateProjectInput) -> dict:
     if "tags" in value:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._serialize_cbor(value["tags"])
     if "vpc_config" in value:
         import capo_codebuild.types.vpc_config
 
-        out["vpcConfig"] = capo_codebuild.types.vpc_config.serialize_cbor(
+        out["vpcConfig"] = capo_codebuild.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "badge_enabled" in value:
@@ -260,14 +262,14 @@ def serialize_cbor(value: CreateProjectInput) -> dict:
     if "logs_config" in value:
         import capo_codebuild.types.logs_config
 
-        out["logsConfig"] = capo_codebuild.types.logs_config.serialize_cbor(
+        out["logsConfig"] = capo_codebuild.types.logs_config._serialize_cbor(
             value["logs_config"]
         )
     if "file_system_locations" in value:
         import capo_codebuild.types.project_file_system_locations
 
         out["fileSystemLocations"] = (
-            capo_codebuild.types.project_file_system_locations.serialize_cbor(
+            capo_codebuild.types.project_file_system_locations._serialize_cbor(
                 value["file_system_locations"]
             )
         )
@@ -275,7 +277,7 @@ def serialize_cbor(value: CreateProjectInput) -> dict:
         import capo_codebuild.types.project_build_batch_config
 
         out["buildBatchConfig"] = (
-            capo_codebuild.types.project_build_batch_config.serialize_cbor(
+            capo_codebuild.types.project_build_batch_config._serialize_cbor(
                 value["build_batch_config"]
             )
         )

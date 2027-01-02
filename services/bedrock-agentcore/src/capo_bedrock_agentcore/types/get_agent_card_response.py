@@ -22,7 +22,7 @@ class GetAgentCardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentCardResponse:
+def _deserialize_json(data: dict) -> GetAgentCardResponse:
     out: GetAgentCardResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentCard") is not None:
         out["agent_card"] = data["agentCard"]

@@ -17,40 +17,40 @@ class GroupingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingConfiguration) -> dict:
+def _serialize_json(value: GroupingConfiguration) -> dict:
     out: dict = {}
     if "criteria" in value:
         out["criteria"] = value["criteria"]
     if "values" in value:
         import capo_qconnect.types.grouping_values
 
-        out["values"] = capo_qconnect.types.grouping_values.serialize_json(
+        out["values"] = capo_qconnect.types.grouping_values._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GroupingConfiguration:
+def _deserialize_json(data: dict) -> GroupingConfiguration:
     out: GroupingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("criteria") is not None:
         out["criteria"] = data["criteria"]
     if data.get("values") is not None:
         import capo_qconnect.types.grouping_values
 
-        out["values"] = capo_qconnect.types.grouping_values.deserialize_json(
+        out["values"] = capo_qconnect.types.grouping_values._deserialize_json(
             data["values"]
         )
     return out
 
 
-def redact_sensitive(value: GroupingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GroupingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "criteria" in value:
         out["criteria"] = "*** Sensitive Data Redacted ***"
     if "values" in value:
         import capo_qconnect.types.grouping_values
 
-        out["values"] = capo_qconnect.types.grouping_values.redact_sensitive(
+        out["values"] = capo_qconnect.types.grouping_values._redact_sensitive(
             value["values"]
         )
     return out

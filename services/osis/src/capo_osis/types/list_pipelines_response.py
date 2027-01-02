@@ -17,14 +17,14 @@ class ListPipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipelinesResponse:
+def _deserialize_json(data: dict) -> ListPipelinesResponse:
     out: ListPipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Pipelines") is not None:
         import capo_osis.types.pipeline_summary_list
 
-        out["pipelines"] = capo_osis.types.pipeline_summary_list.deserialize_json(
+        out["pipelines"] = capo_osis.types.pipeline_summary_list._deserialize_json(
             data["Pipelines"]
         )
     return out

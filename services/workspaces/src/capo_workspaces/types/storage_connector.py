@@ -21,32 +21,32 @@ class StorageConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageConnector) -> dict:
+def _serialize_aws_json_1_1(value: StorageConnector) -> dict:
     out: dict = {}
     import capo_workspaces.types.storage_connector_type_enum
 
     out["ConnectorType"] = (
-        capo_workspaces.types.storage_connector_type_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.storage_connector_type_enum._serialize_aws_json_1_1(
             value["connector_type"]
         )
     )
     import capo_workspaces.types.storage_connector_status_enum
 
     out["Status"] = (
-        capo_workspaces.types.storage_connector_status_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.storage_connector_status_enum._serialize_aws_json_1_1(
             value["status"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
+def _deserialize_aws_json_1_1(data: dict) -> StorageConnector:
     out: StorageConnector = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorType") is not None:
         import capo_workspaces.types.storage_connector_type_enum
 
         out["connector_type"] = (
-            capo_workspaces.types.storage_connector_type_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.storage_connector_type_enum._deserialize_aws_json_1_1(
                 data["ConnectorType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
         import capo_workspaces.types.storage_connector_status_enum
 
         out["status"] = (
-            capo_workspaces.types.storage_connector_status_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.storage_connector_status_enum._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -76,30 +76,30 @@ def deserialize_aws_json_1_1(data: dict) -> StorageConnector:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StorageConnector) -> dict:
+def _serialize_cbor(value: StorageConnector) -> dict:
     out: dict = {}
     import capo_workspaces.types.storage_connector_type_enum
 
     out["ConnectorType"] = (
-        capo_workspaces.types.storage_connector_type_enum.serialize_cbor(
+        capo_workspaces.types.storage_connector_type_enum._serialize_cbor(
             value["connector_type"]
         )
     )
     import capo_workspaces.types.storage_connector_status_enum
 
-    out["Status"] = capo_workspaces.types.storage_connector_status_enum.serialize_cbor(
+    out["Status"] = capo_workspaces.types.storage_connector_status_enum._serialize_cbor(
         value["status"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> StorageConnector:
+def _deserialize_cbor(data: dict) -> StorageConnector:
     out: StorageConnector = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorType") is not None:
         import capo_workspaces.types.storage_connector_type_enum
 
         out["connector_type"] = (
-            capo_workspaces.types.storage_connector_type_enum.deserialize_cbor(
+            capo_workspaces.types.storage_connector_type_enum._deserialize_cbor(
                 data["ConnectorType"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> StorageConnector:
         import capo_workspaces.types.storage_connector_status_enum
 
         out["status"] = (
-            capo_workspaces.types.storage_connector_status_enum.deserialize_cbor(
+            capo_workspaces.types.storage_connector_status_enum._deserialize_cbor(
                 data["Status"]
             )
         )

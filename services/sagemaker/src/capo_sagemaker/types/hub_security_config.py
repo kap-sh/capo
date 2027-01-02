@@ -14,14 +14,14 @@ class HubSecurityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HubSecurityConfig) -> dict:
+def _serialize_aws_json_1_1(value: HubSecurityConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HubSecurityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HubSecurityConfig:
     out: HubSecurityConfig = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]

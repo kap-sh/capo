@@ -16,13 +16,13 @@ class GetCoverageStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCoverageStatisticsResponse:
+def _deserialize_json(data: dict) -> GetCoverageStatisticsResponse:
     out: GetCoverageStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("coverageStatistics") is not None:
         import capo_guardduty.types.coverage_statistics
 
         out["coverage_statistics"] = (
-            capo_guardduty.types.coverage_statistics.deserialize_json(
+            capo_guardduty.types.coverage_statistics._deserialize_json(
                 data["coverageStatistics"]
             )
         )

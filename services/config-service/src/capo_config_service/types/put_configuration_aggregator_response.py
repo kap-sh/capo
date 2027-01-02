@@ -16,13 +16,13 @@ class PutConfigurationAggregatorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutConfigurationAggregatorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutConfigurationAggregatorResponse:
     out: PutConfigurationAggregatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationAggregator") is not None:
         import capo_config_service.types.configuration_aggregator
 
         out["configuration_aggregator"] = (
-            capo_config_service.types.configuration_aggregator.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_aggregator._deserialize_aws_json_1_1(
                 data["ConfigurationAggregator"]
             )
         )

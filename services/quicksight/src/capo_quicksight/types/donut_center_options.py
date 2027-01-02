@@ -14,23 +14,23 @@ class DonutCenterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DonutCenterOptions) -> dict:
+def _serialize_json(value: DonutCenterOptions) -> dict:
     out: dict = {}
     if "label_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["LabelVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["LabelVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["label_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DonutCenterOptions:
+def _deserialize_json(data: dict) -> DonutCenterOptions:
     out: DonutCenterOptions = {}  # type: ignore[typeddict-item]
     if data.get("LabelVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["label_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["label_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["LabelVisibility"]
         )
     return out

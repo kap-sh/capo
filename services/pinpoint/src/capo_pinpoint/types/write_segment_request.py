@@ -25,12 +25,12 @@ class WriteSegmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteSegmentRequest) -> dict:
+def _serialize_json(value: WriteSegmentRequest) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_pinpoint.types.segment_dimensions
 
-        out["Dimensions"] = capo_pinpoint.types.segment_dimensions.serialize_json(
+        out["Dimensions"] = capo_pinpoint.types.segment_dimensions._serialize_json(
             value["dimensions"]
         )
     if "name" in value:
@@ -38,11 +38,11 @@ def serialize_json(value: WriteSegmentRequest) -> dict:
     if "segment_groups" in value:
         import capo_pinpoint.types.segment_group_list
 
-        out["SegmentGroups"] = capo_pinpoint.types.segment_group_list.serialize_json(
+        out["SegmentGroups"] = capo_pinpoint.types.segment_group_list._serialize_json(
             value["segment_groups"]
         )
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     return out

@@ -9,9 +9,9 @@ HttpEndpoint: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpEndpoint) -> str:
+def _serialize_aws_json_1_1(value: HttpEndpoint) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HttpEndpoint:
+def _deserialize_aws_json_1_1(data: str) -> HttpEndpoint:
     return cast(HttpEndpoint, data)

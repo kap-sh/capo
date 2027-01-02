@@ -34,7 +34,7 @@ class StartAgentRecommendationGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAgentRecommendationGenerationResponse:
+def _deserialize_json(data: dict) -> StartAgentRecommendationGenerationResponse:
     out: StartAgentRecommendationGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> StartAgentRecommendationGenerationResponse:
     if data.get("status") is not None:
         import capo_wellarchitected.types.generation_status
 
-        out["status"] = capo_wellarchitected.types.generation_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.generation_status._deserialize_json(
             data["status"]
         )
     else:

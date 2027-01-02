@@ -11,9 +11,9 @@ SelfManagedCaseStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedCaseStatus) -> str:
+def _serialize_json(value: SelfManagedCaseStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SelfManagedCaseStatus:
+def _deserialize_json(data: str) -> SelfManagedCaseStatus:
     return cast(SelfManagedCaseStatus, data)

@@ -12,14 +12,14 @@ NetworkResourceMetadataMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: NetworkResourceMetadataMap) -> dict:
+def _serialize_json(input_to_serialize: NetworkResourceMetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> NetworkResourceMetadataMap:
+def _deserialize_json(data: dict) -> NetworkResourceMetadataMap:
     out: NetworkResourceMetadataMap = {}
     for key, value in data.items():
         if value is None:

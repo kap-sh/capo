@@ -36,7 +36,7 @@ class GetFederationTokenRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetFederationTokenRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -46,7 +46,7 @@ def serialize_query(
     if "policy_arns" in value:
         import capo_sts.types.policy_descriptor_list_type
 
-        capo_sts.types.policy_descriptor_list_type.serialize_query(
+        capo_sts.types.policy_descriptor_list_type._serialize_query(
             value["policy_arns"], pairs, f"{key_prefix}PolicyArns"
         )
     if "duration_seconds" in value:
@@ -54,7 +54,7 @@ def serialize_query(
     if "tags" in value:
         import capo_sts.types.tag_list_type
 
-        capo_sts.types.tag_list_type.serialize_query(
+        capo_sts.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "minimum_session_token_size" in value:

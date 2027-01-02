@@ -9,21 +9,21 @@ Tasks: TypeAlias = list["capo_appflow.types.task.Task"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tasks) -> list:
+def _serialize_json(value: Tasks) -> list:
     import capo_appflow.types.task
 
     out: list = []
     for item in value:
-        out.append(capo_appflow.types.task.serialize_json(item))
+        out.append(capo_appflow.types.task._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Tasks:
+def _deserialize_json(data: list) -> Tasks:
     import capo_appflow.types.task
 
     out: Tasks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.task.deserialize_json(item))
+        out.append(capo_appflow.types.task._deserialize_json(item))
     return out

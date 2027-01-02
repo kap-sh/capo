@@ -45,7 +45,7 @@ ResourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfiguration) -> dict:
+def _serialize_json(value: ResourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -54,7 +54,7 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         import capo_resiliencehubv2.types.resource_tag_list
 
         return {
-            "resourceTags": capo_resiliencehubv2.types.resource_tag_list.serialize_json(
+            "resourceTags": capo_resiliencehubv2.types.resource_tag_list._serialize_json(
                 value["resourceTags"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         import capo_resiliencehubv2.types.eks_source
 
         return {
-            "eks": capo_resiliencehubv2.types.eks_source.serialize_json(value["eks"])
+            "eks": capo_resiliencehubv2.types.eks_source._serialize_json(value["eks"])
         }
     elif "designFileS3Url" in value:
         return {"designFileS3Url": value["designFileS3Url"]}
@@ -74,12 +74,12 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         raise SerializationError("ResourceConfiguration: no variant present")
 
 
-def redact_sensitive(value: ResourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "eks" in value:
         import capo_resiliencehubv2.types.eks_source
 
-        out["eks"] = capo_resiliencehubv2.types.eks_source.redact_sensitive(
+        out["eks"] = capo_resiliencehubv2.types.eks_source._redact_sensitive(
             value["eks"]
         )
     return out

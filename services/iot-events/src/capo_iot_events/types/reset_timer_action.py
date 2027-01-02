@@ -14,13 +14,13 @@ class ResetTimerAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetTimerAction) -> dict:
+def _serialize_json(value: ResetTimerAction) -> dict:
     out: dict = {}
     out["timerName"] = value["timer_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ResetTimerAction:
+def _deserialize_json(data: dict) -> ResetTimerAction:
     out: ResetTimerAction = {}  # type: ignore[typeddict-item]
     if data.get("timerName") is not None:
         out["timer_name"] = data["timerName"]

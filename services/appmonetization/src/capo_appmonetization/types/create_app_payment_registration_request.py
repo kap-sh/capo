@@ -62,7 +62,7 @@ class CreateAppPaymentRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
+def _serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
     out: dict = {}
     if "legal_name" in value:
         out["legalName"] = value["legal_name"]
@@ -70,7 +70,7 @@ def serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
         import capo_appmonetization.types.developer_address
 
         out["developerAddress"] = (
-            capo_appmonetization.types.developer_address.serialize_json(
+            capo_appmonetization.types.developer_address._serialize_json(
                 value["developer_address"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
     if "business_type" in value:
         import capo_appmonetization.types.business_type
 
-        out["businessType"] = capo_appmonetization.types.business_type.serialize_json(
+        out["businessType"] = capo_appmonetization.types.business_type._serialize_json(
             value["business_type"]
         )
     if "email" in value:
@@ -93,14 +93,14 @@ def serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
     if "invoice_logo" in value:
         import capo_appmonetization.types.invoice_logo
 
-        out["invoiceLogo"] = capo_appmonetization.types.invoice_logo.serialize_json(
+        out["invoiceLogo"] = capo_appmonetization.types.invoice_logo._serialize_json(
             value["invoice_logo"]
         )
     if "tax_registrations" in value:
         import capo_appmonetization.types.tax_registration_list
 
         out["taxRegistrations"] = (
-            capo_appmonetization.types.tax_registration_list.serialize_json(
+            capo_appmonetization.types.tax_registration_list._serialize_json(
                 value["tax_registrations"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: CreateAppPaymentRegistrationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAppPaymentRegistrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppPaymentRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"
@@ -119,7 +119,7 @@ def redact_sensitive(value: CreateAppPaymentRegistrationRequest) -> dict[str, An
         import capo_appmonetization.types.developer_address
 
         out["developer_address"] = (
-            capo_appmonetization.types.developer_address.redact_sensitive(
+            capo_appmonetization.types.developer_address._redact_sensitive(
                 value["developer_address"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: CreateAppPaymentRegistrationRequest) -> dict[str, An
         import capo_appmonetization.types.tax_registration_list
 
         out["tax_registrations"] = (
-            capo_appmonetization.types.tax_registration_list.redact_sensitive(
+            capo_appmonetization.types.tax_registration_list._redact_sensitive(
                 value["tax_registrations"]
             )
         )

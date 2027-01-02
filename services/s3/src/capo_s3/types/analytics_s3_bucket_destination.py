@@ -25,13 +25,13 @@ class AnalyticsS3BucketDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: AnalyticsS3BucketDestination, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.analytics_s3_export_file_format
 
-    capo_s3.types.analytics_s3_export_file_format.serialize_xml(
+    capo_s3.types.analytics_s3_export_file_format._serialize_xml(
         value["format"], el, "Format"
     )
     if "bucket_account_id" in value:
@@ -41,13 +41,13 @@ def serialize_xml(
         SubElement(el, "Prefix").text = str(value["prefix"])
 
 
-def deserialize_xml(el: Element) -> AnalyticsS3BucketDestination:
+def _deserialize_xml(el: Element) -> AnalyticsS3BucketDestination:
     out: AnalyticsS3BucketDestination = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_s3.types.analytics_s3_export_file_format
 
-        out["format"] = capo_s3.types.analytics_s3_export_file_format.deserialize_xml(
+        out["format"] = capo_s3.types.analytics_s3_export_file_format._deserialize_xml(
             child_format
         )
     else:

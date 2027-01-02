@@ -14,6 +14,6 @@ class DeleteTopicRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTopicRuleRequest) -> dict:
+def _serialize_json(value: DeleteTopicRuleRequest) -> dict:
     out: dict = {}
     return out

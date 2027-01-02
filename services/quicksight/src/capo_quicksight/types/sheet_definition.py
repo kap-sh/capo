@@ -64,7 +64,7 @@ class SheetDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetDefinition) -> dict:
+def _serialize_json(value: SheetDefinition) -> dict:
     out: dict = {}
     out["SheetId"] = value["sheet_id"]
     if "title" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: SheetDefinition) -> dict:
         import capo_quicksight.types.parameter_control_list
 
         out["ParameterControls"] = (
-            capo_quicksight.types.parameter_control_list.serialize_json(
+            capo_quicksight.types.parameter_control_list._serialize_json(
                 value["parameter_controls"]
             )
         )
@@ -85,60 +85,60 @@ def serialize_json(value: SheetDefinition) -> dict:
         import capo_quicksight.types.filter_control_list
 
         out["FilterControls"] = (
-            capo_quicksight.types.filter_control_list.serialize_json(
+            capo_quicksight.types.filter_control_list._serialize_json(
                 value["filter_controls"]
             )
         )
     if "visuals" in value:
         import capo_quicksight.types.visual_list
 
-        out["Visuals"] = capo_quicksight.types.visual_list.serialize_json(
+        out["Visuals"] = capo_quicksight.types.visual_list._serialize_json(
             value["visuals"]
         )
     if "text_boxes" in value:
         import capo_quicksight.types.sheet_text_box_list
 
-        out["TextBoxes"] = capo_quicksight.types.sheet_text_box_list.serialize_json(
+        out["TextBoxes"] = capo_quicksight.types.sheet_text_box_list._serialize_json(
             value["text_boxes"]
         )
     if "images" in value:
         import capo_quicksight.types.sheet_image_list
 
-        out["Images"] = capo_quicksight.types.sheet_image_list.serialize_json(
+        out["Images"] = capo_quicksight.types.sheet_image_list._serialize_json(
             value["images"]
         )
     if "layouts" in value:
         import capo_quicksight.types.layout_list
 
-        out["Layouts"] = capo_quicksight.types.layout_list.serialize_json(
+        out["Layouts"] = capo_quicksight.types.layout_list._serialize_json(
             value["layouts"]
         )
     if "sheet_control_layouts" in value:
         import capo_quicksight.types.sheet_control_layout_list
 
         out["SheetControlLayouts"] = (
-            capo_quicksight.types.sheet_control_layout_list.serialize_json(
+            capo_quicksight.types.sheet_control_layout_list._serialize_json(
                 value["sheet_control_layouts"]
             )
         )
     if "content_type" in value:
         import capo_quicksight.types.sheet_content_type
 
-        out["ContentType"] = capo_quicksight.types.sheet_content_type.serialize_json(
+        out["ContentType"] = capo_quicksight.types.sheet_content_type._serialize_json(
             value["content_type"]
         )
     if "custom_action_defaults" in value:
         import capo_quicksight.types.visual_custom_action_defaults
 
         out["CustomActionDefaults"] = (
-            capo_quicksight.types.visual_custom_action_defaults.serialize_json(
+            capo_quicksight.types.visual_custom_action_defaults._serialize_json(
                 value["custom_action_defaults"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetDefinition:
+def _deserialize_json(data: dict) -> SheetDefinition:
     out: SheetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> SheetDefinition:
         import capo_quicksight.types.parameter_control_list
 
         out["parameter_controls"] = (
-            capo_quicksight.types.parameter_control_list.deserialize_json(
+            capo_quicksight.types.parameter_control_list._deserialize_json(
                 data["ParameterControls"]
             )
         )
@@ -162,77 +162,79 @@ def deserialize_json(data: dict) -> SheetDefinition:
         import capo_quicksight.types.filter_control_list
 
         out["filter_controls"] = (
-            capo_quicksight.types.filter_control_list.deserialize_json(
+            capo_quicksight.types.filter_control_list._deserialize_json(
                 data["FilterControls"]
             )
         )
     if data.get("Visuals") is not None:
         import capo_quicksight.types.visual_list
 
-        out["visuals"] = capo_quicksight.types.visual_list.deserialize_json(
+        out["visuals"] = capo_quicksight.types.visual_list._deserialize_json(
             data["Visuals"]
         )
     if data.get("TextBoxes") is not None:
         import capo_quicksight.types.sheet_text_box_list
 
-        out["text_boxes"] = capo_quicksight.types.sheet_text_box_list.deserialize_json(
+        out["text_boxes"] = capo_quicksight.types.sheet_text_box_list._deserialize_json(
             data["TextBoxes"]
         )
     if data.get("Images") is not None:
         import capo_quicksight.types.sheet_image_list
 
-        out["images"] = capo_quicksight.types.sheet_image_list.deserialize_json(
+        out["images"] = capo_quicksight.types.sheet_image_list._deserialize_json(
             data["Images"]
         )
     if data.get("Layouts") is not None:
         import capo_quicksight.types.layout_list
 
-        out["layouts"] = capo_quicksight.types.layout_list.deserialize_json(
+        out["layouts"] = capo_quicksight.types.layout_list._deserialize_json(
             data["Layouts"]
         )
     if data.get("SheetControlLayouts") is not None:
         import capo_quicksight.types.sheet_control_layout_list
 
         out["sheet_control_layouts"] = (
-            capo_quicksight.types.sheet_control_layout_list.deserialize_json(
+            capo_quicksight.types.sheet_control_layout_list._deserialize_json(
                 data["SheetControlLayouts"]
             )
         )
     if data.get("ContentType") is not None:
         import capo_quicksight.types.sheet_content_type
 
-        out["content_type"] = capo_quicksight.types.sheet_content_type.deserialize_json(
-            data["ContentType"]
+        out["content_type"] = (
+            capo_quicksight.types.sheet_content_type._deserialize_json(
+                data["ContentType"]
+            )
         )
     if data.get("CustomActionDefaults") is not None:
         import capo_quicksight.types.visual_custom_action_defaults
 
         out["custom_action_defaults"] = (
-            capo_quicksight.types.visual_custom_action_defaults.deserialize_json(
+            capo_quicksight.types.visual_custom_action_defaults._deserialize_json(
                 data["CustomActionDefaults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SheetDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: SheetDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "visuals" in value:
         import capo_quicksight.types.visual_list
 
-        out["visuals"] = capo_quicksight.types.visual_list.redact_sensitive(
+        out["visuals"] = capo_quicksight.types.visual_list._redact_sensitive(
             value["visuals"]
         )
     if "images" in value:
         import capo_quicksight.types.sheet_image_list
 
-        out["images"] = capo_quicksight.types.sheet_image_list.redact_sensitive(
+        out["images"] = capo_quicksight.types.sheet_image_list._redact_sensitive(
             value["images"]
         )
     if "layouts" in value:
         import capo_quicksight.types.layout_list
 
-        out["layouts"] = capo_quicksight.types.layout_list.redact_sensitive(
+        out["layouts"] = capo_quicksight.types.layout_list._redact_sensitive(
             value["layouts"]
         )
     return out

@@ -29,7 +29,7 @@ class StartServicePeriodHandshakeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartServicePeriodHandshakeDetail:
+def _deserialize_aws_json_1_0(data: dict) -> StartServicePeriodHandshakeDetail:
     out: StartServicePeriodHandshakeDetail = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
         out["note"] = data["note"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartServicePeriodHandshakeDetail:
         import capo_partnercentral_channel.types.service_period_type
 
         out["service_period_type"] = (
-            capo_partnercentral_channel.types.service_period_type.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.service_period_type._deserialize_aws_json_1_0(
                 data["servicePeriodType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartServicePeriodHandshakeDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["start_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartServicePeriodHandshakeDetail:
         import capo_partnercentral_channel.types.date_time
 
         out["end_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )

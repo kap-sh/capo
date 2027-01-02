@@ -26,50 +26,52 @@ class S3OutputFormatConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3OutputFormatConfig) -> dict:
+def _serialize_json(value: S3OutputFormatConfig) -> dict:
     out: dict = {}
     if "file_type" in value:
         import capo_appflow.types.file_type
 
-        out["fileType"] = capo_appflow.types.file_type.serialize_json(
+        out["fileType"] = capo_appflow.types.file_type._serialize_json(
             value["file_type"]
         )
     if "prefix_config" in value:
         import capo_appflow.types.prefix_config
 
-        out["prefixConfig"] = capo_appflow.types.prefix_config.serialize_json(
+        out["prefixConfig"] = capo_appflow.types.prefix_config._serialize_json(
             value["prefix_config"]
         )
     if "aggregation_config" in value:
         import capo_appflow.types.aggregation_config
 
-        out["aggregationConfig"] = capo_appflow.types.aggregation_config.serialize_json(
-            value["aggregation_config"]
+        out["aggregationConfig"] = (
+            capo_appflow.types.aggregation_config._serialize_json(
+                value["aggregation_config"]
+            )
         )
     if "preserve_source_data_typing" in value:
         out["preserveSourceDataTyping"] = value["preserve_source_data_typing"]
     return out
 
 
-def deserialize_json(data: dict) -> S3OutputFormatConfig:
+def _deserialize_json(data: dict) -> S3OutputFormatConfig:
     out: S3OutputFormatConfig = {}  # type: ignore[typeddict-item]
     if data.get("fileType") is not None:
         import capo_appflow.types.file_type
 
-        out["file_type"] = capo_appflow.types.file_type.deserialize_json(
+        out["file_type"] = capo_appflow.types.file_type._deserialize_json(
             data["fileType"]
         )
     if data.get("prefixConfig") is not None:
         import capo_appflow.types.prefix_config
 
-        out["prefix_config"] = capo_appflow.types.prefix_config.deserialize_json(
+        out["prefix_config"] = capo_appflow.types.prefix_config._deserialize_json(
             data["prefixConfig"]
         )
     if data.get("aggregationConfig") is not None:
         import capo_appflow.types.aggregation_config
 
         out["aggregation_config"] = (
-            capo_appflow.types.aggregation_config.deserialize_json(
+            capo_appflow.types.aggregation_config._deserialize_json(
                 data["aggregationConfig"]
             )
         )

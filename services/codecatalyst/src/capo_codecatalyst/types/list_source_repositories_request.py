@@ -20,7 +20,7 @@ class ListSourceRepositoriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceRepositoriesRequest) -> dict:
+def _serialize_json(value: ListSourceRepositoriesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

@@ -24,7 +24,7 @@ class Parameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Parameters) -> dict:
+def _serialize_json(value: Parameters) -> dict:
     out: dict = {}
     if "exclude_boot_volume" in value:
         out["ExcludeBootVolume"] = value["exclude_boot_volume"]
@@ -34,14 +34,14 @@ def serialize_json(value: Parameters) -> dict:
         import capo_dlm.types.exclude_data_volume_tag_list
 
         out["ExcludeDataVolumeTags"] = (
-            capo_dlm.types.exclude_data_volume_tag_list.serialize_json(
+            capo_dlm.types.exclude_data_volume_tag_list._serialize_json(
                 value["exclude_data_volume_tags"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Parameters:
+def _deserialize_json(data: dict) -> Parameters:
     out: Parameters = {}  # type: ignore[typeddict-item]
     if data.get("ExcludeBootVolume") is not None:
         out["exclude_boot_volume"] = data["ExcludeBootVolume"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Parameters:
         import capo_dlm.types.exclude_data_volume_tag_list
 
         out["exclude_data_volume_tags"] = (
-            capo_dlm.types.exclude_data_volume_tag_list.deserialize_json(
+            capo_dlm.types.exclude_data_volume_tag_list._deserialize_json(
                 data["ExcludeDataVolumeTags"]
             )
         )

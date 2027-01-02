@@ -17,7 +17,7 @@ class DeleteTenantResourceAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTenantResourceAssociationRequest) -> dict:
+def _serialize_json(value: DeleteTenantResourceAssociationRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     out["ResourceArn"] = value["resource_arn"]

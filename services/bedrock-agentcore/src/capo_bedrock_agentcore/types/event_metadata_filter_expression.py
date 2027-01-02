@@ -20,22 +20,22 @@ class EventMetadataFilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventMetadataFilterExpression) -> dict:
+def _serialize_json(value: EventMetadataFilterExpression) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.left_expression
 
-    out["left"] = capo_bedrock_agentcore.types.left_expression.serialize_json(
+    out["left"] = capo_bedrock_agentcore.types.left_expression._serialize_json(
         value["left"]
     )
     import capo_bedrock_agentcore.types.operator_type
 
-    out["operator"] = capo_bedrock_agentcore.types.operator_type.serialize_json(
+    out["operator"] = capo_bedrock_agentcore.types.operator_type._serialize_json(
         value["operator"]
     )
     if "right" in value:
         import capo_bedrock_agentcore.types.right_expression
 
-        out["right"] = capo_bedrock_agentcore.types.right_expression.serialize_json(
+        out["right"] = capo_bedrock_agentcore.types.right_expression._serialize_json(
             value["right"]
         )
     return out

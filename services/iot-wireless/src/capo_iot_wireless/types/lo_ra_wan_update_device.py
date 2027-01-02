@@ -30,7 +30,7 @@ class LoRaWANUpdateDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANUpdateDevice) -> dict:
+def _serialize_json(value: LoRaWANUpdateDevice) -> dict:
     out: dict = {}
     if "device_profile_id" in value:
         out["DeviceProfileId"] = value["device_profile_id"]
@@ -39,19 +39,19 @@ def serialize_json(value: LoRaWANUpdateDevice) -> dict:
     if "abp_v1_1" in value:
         import capo_iot_wireless.types.update_abp_v1_1
 
-        out["AbpV1_1"] = capo_iot_wireless.types.update_abp_v1_1.serialize_json(
+        out["AbpV1_1"] = capo_iot_wireless.types.update_abp_v1_1._serialize_json(
             value["abp_v1_1"]
         )
     if "abp_v1_0_x" in value:
         import capo_iot_wireless.types.update_abp_v1_0_x
 
-        out["AbpV1_0_x"] = capo_iot_wireless.types.update_abp_v1_0_x.serialize_json(
+        out["AbpV1_0_x"] = capo_iot_wireless.types.update_abp_v1_0_x._serialize_json(
             value["abp_v1_0_x"]
         )
     if "f_ports" in value:
         import capo_iot_wireless.types.update_f_ports
 
-        out["FPorts"] = capo_iot_wireless.types.update_f_ports.serialize_json(
+        out["FPorts"] = capo_iot_wireless.types.update_f_ports._serialize_json(
             value["f_ports"]
         )
     return out

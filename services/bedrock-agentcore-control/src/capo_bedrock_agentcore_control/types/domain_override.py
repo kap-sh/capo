@@ -21,21 +21,21 @@ class DomainOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainOverride) -> dict:
+def _serialize_json(value: DomainOverride) -> dict:
     out: dict = {}
     out["default"] = value["default_domain"]
     if "alternate_domains" in value:
         import capo_bedrock_agentcore_control.types.public_domain_name_list
 
         out["alternateDomains"] = (
-            capo_bedrock_agentcore_control.types.public_domain_name_list.serialize_json(
+            capo_bedrock_agentcore_control.types.public_domain_name_list._serialize_json(
                 value["alternate_domains"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainOverride:
+def _deserialize_json(data: dict) -> DomainOverride:
     out: DomainOverride = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:
         out["default_domain"] = data["default"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DomainOverride:
         import capo_bedrock_agentcore_control.types.public_domain_name_list
 
         out["alternate_domains"] = (
-            capo_bedrock_agentcore_control.types.public_domain_name_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.public_domain_name_list._deserialize_json(
                 data["alternateDomains"]
             )
         )

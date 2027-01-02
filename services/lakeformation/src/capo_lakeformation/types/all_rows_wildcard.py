@@ -8,11 +8,11 @@ class AllRowsWildcard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllRowsWildcard) -> dict:
+def _serialize_json(value: AllRowsWildcard) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AllRowsWildcard:
+def _deserialize_json(data: dict) -> AllRowsWildcard:
     out: AllRowsWildcard = {}  # type: ignore[typeddict-item]
     return out

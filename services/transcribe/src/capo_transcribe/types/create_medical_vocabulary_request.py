@@ -23,36 +23,36 @@ class CreateMedicalVocabularyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMedicalVocabularyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMedicalVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     out["VocabularyFileUri"] = value["vocabulary_file_uri"]
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMedicalVocabularyRequest) -> dict:
+def _serialize_cbor(value: CreateMedicalVocabularyRequest) -> dict:
     out: dict = {}
     out["VocabularyName"] = value["vocabulary_name"]
     import capo_transcribe.types.language_code
 
-    out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_transcribe.types.language_code._serialize_cbor(
         value["language_code"]
     )
     out["VocabularyFileUri"] = value["vocabulary_file_uri"]
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     return out

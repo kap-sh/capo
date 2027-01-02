@@ -18,7 +18,7 @@ class AppflowIntegrationWorkflowMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppflowIntegrationWorkflowMetrics:
+def _deserialize_json(data: dict) -> AppflowIntegrationWorkflowMetrics:
     out: AppflowIntegrationWorkflowMetrics = {}  # type: ignore[typeddict-item]
     if data.get("RecordsProcessed") is not None:
         out["records_processed"] = data["RecordsProcessed"]

@@ -9,20 +9,20 @@ AgentSpaceList: TypeAlias = list["capo_devops_agent.types.agent_space.AgentSpace
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentSpaceList:
+def _deserialize_json(data: list) -> AgentSpaceList:
     import capo_devops_agent.types.agent_space
 
     out: AgentSpaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.agent_space.deserialize_json(item))
+        out.append(capo_devops_agent.types.agent_space._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AgentSpaceList) -> list[Any]:
+def _redact_sensitive(value: AgentSpaceList) -> list[Any]:
     import capo_devops_agent.types.agent_space
 
     return [
-        capo_devops_agent.types.agent_space.redact_sensitive(item) for item in value
+        capo_devops_agent.types.agent_space._redact_sensitive(item) for item in value
     ]

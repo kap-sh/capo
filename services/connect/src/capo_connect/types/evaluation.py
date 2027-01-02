@@ -62,7 +62,7 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Evaluation:
+def _deserialize_json(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("Metadata") is not None:
         import capo_connect.types.evaluation_metadata
 
-        out["metadata"] = capo_connect.types.evaluation_metadata.deserialize_json(
+        out["metadata"] = capo_connect.types.evaluation_metadata._deserialize_json(
             data["Metadata"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> Evaluation:
         import capo_connect.types.evaluation_answers_output_map
 
         out["answers"] = (
-            capo_connect.types.evaluation_answers_output_map.deserialize_json(
+            capo_connect.types.evaluation_answers_output_map._deserialize_json(
                 data["Answers"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("Notes") is not None:
         import capo_connect.types.evaluation_notes_map
 
-        out["notes"] = capo_connect.types.evaluation_notes_map.deserialize_json(
+        out["notes"] = capo_connect.types.evaluation_notes_map._deserialize_json(
             data["Notes"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_status
 
-        out["status"] = capo_connect.types.evaluation_status.deserialize_json(
+        out["status"] = capo_connect.types.evaluation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -113,13 +113,13 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("Scores") is not None:
         import capo_connect.types.evaluation_scores_map
 
-        out["scores"] = capo_connect.types.evaluation_scores_map.deserialize_json(
+        out["scores"] = capo_connect.types.evaluation_scores_map._deserialize_json(
             data["Scores"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:
@@ -143,18 +143,18 @@ def deserialize_json(data: dict) -> Evaluation:
     if data.get("EvaluationType") is not None:
         import capo_connect.types.evaluation_type
 
-        out["evaluation_type"] = capo_connect.types.evaluation_type.deserialize_json(
+        out["evaluation_type"] = capo_connect.types.evaluation_type._deserialize_json(
             data["EvaluationType"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("ItemEnablementStatus") is not None:
         import capo_connect.types.evaluation_enablement_status_map
 
         out["item_enablement_status"] = (
-            capo_connect.types.evaluation_enablement_status_map.deserialize_json(
+            capo_connect.types.evaluation_enablement_status_map._deserialize_json(
                 data["ItemEnablementStatus"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> Evaluation:
         import capo_connect.types.evaluation_item_resolution_status
 
         out["source_resolution_status"] = (
-            capo_connect.types.evaluation_item_resolution_status.deserialize_json(
+            capo_connect.types.evaluation_item_resolution_status._deserialize_json(
                 data["SourceResolutionStatus"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> Evaluation:
         import capo_connect.types.evaluation_resolved_source_list
 
         out["source_values"] = (
-            capo_connect.types.evaluation_resolved_source_list.deserialize_json(
+            capo_connect.types.evaluation_resolved_source_list._deserialize_json(
                 data["SourceValues"]
             )
         )

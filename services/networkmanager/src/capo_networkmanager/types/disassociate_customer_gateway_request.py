@@ -19,6 +19,6 @@ class DisassociateCustomerGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateCustomerGatewayRequest) -> dict:
+def _serialize_json(value: DisassociateCustomerGatewayRequest) -> dict:
     out: dict = {}
     return out

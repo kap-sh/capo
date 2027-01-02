@@ -20,6 +20,6 @@ class DeleteContactFlowAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteContactFlowAliasRequest) -> dict:
+def _serialize_json(value: DeleteContactFlowAliasRequest) -> dict:
     out: dict = {}
     return out

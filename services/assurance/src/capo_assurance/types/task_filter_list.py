@@ -9,10 +9,10 @@ TaskFilterList: TypeAlias = list["capo_assurance.types.task_filter.TaskFilter"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskFilterList) -> list:
+def _serialize_cbor(value: TaskFilterList) -> list:
     import capo_assurance.types.task_filter
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.task_filter.serialize_cbor(item))
+        out.append(capo_assurance.types.task_filter._serialize_cbor(item))
     return out

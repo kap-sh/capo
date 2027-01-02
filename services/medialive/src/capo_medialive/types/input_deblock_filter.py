@@ -10,9 +10,9 @@ InputDeblockFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeblockFilter) -> str:
+def _serialize_json(value: InputDeblockFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputDeblockFilter:
+def _deserialize_json(data: str) -> InputDeblockFilter:
     return cast(InputDeblockFilter, data)

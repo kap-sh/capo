@@ -8,6 +8,6 @@ class UpdateNotebookOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNotebookOutput:
+def _deserialize_json(data: dict) -> UpdateNotebookOutput:
     out: UpdateNotebookOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ SecurityConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecurityConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> SecurityConfigurationList:
     import capo_glue.types.security_configuration
 
     out: SecurityConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SecurityConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.security_configuration.deserialize_aws_json_1_1(item)
+            capo_glue.types.security_configuration._deserialize_aws_json_1_1(item)
         )
     return out

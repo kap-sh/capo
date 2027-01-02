@@ -19,7 +19,7 @@ class DataProcessing(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProcessing) -> dict:
+def _serialize_aws_json_1_1(value: DataProcessing) -> dict:
     out: dict = {}
     if "input_filter" in value:
         out["InputFilter"] = value["input_filter"]
@@ -28,13 +28,13 @@ def serialize_aws_json_1_1(value: DataProcessing) -> dict:
     if "join_source" in value:
         import capo_sagemaker.types.join_source
 
-        out["JoinSource"] = capo_sagemaker.types.join_source.serialize_aws_json_1_1(
+        out["JoinSource"] = capo_sagemaker.types.join_source._serialize_aws_json_1_1(
             value["join_source"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataProcessing:
+def _deserialize_aws_json_1_1(data: dict) -> DataProcessing:
     out: DataProcessing = {}  # type: ignore[typeddict-item]
     if data.get("InputFilter") is not None:
         out["input_filter"] = data["InputFilter"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProcessing:
     if data.get("JoinSource") is not None:
         import capo_sagemaker.types.join_source
 
-        out["join_source"] = capo_sagemaker.types.join_source.deserialize_aws_json_1_1(
+        out["join_source"] = capo_sagemaker.types.join_source._deserialize_aws_json_1_1(
             data["JoinSource"]
         )
     return out

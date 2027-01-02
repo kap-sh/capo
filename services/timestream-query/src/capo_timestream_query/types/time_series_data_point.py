@@ -19,7 +19,7 @@ class TimeSeriesDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TimeSeriesDataPoint:
+def _deserialize_aws_json_1_0(data: dict) -> TimeSeriesDataPoint:
     out: TimeSeriesDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Time") is not None:
         out["time"] = data["Time"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> TimeSeriesDataPoint:
     if data.get("Value") is not None:
         import capo_timestream_query.types.datum
 
-        out["value"] = capo_timestream_query.types.datum.deserialize_aws_json_1_0(
+        out["value"] = capo_timestream_query.types.datum._deserialize_aws_json_1_0(
             data["Value"]
         )
     else:

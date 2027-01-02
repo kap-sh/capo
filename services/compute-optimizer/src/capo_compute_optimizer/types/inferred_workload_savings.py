@@ -11,7 +11,7 @@ InferredWorkloadSavings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InferredWorkloadSavings:
+def _deserialize_aws_json_1_0(data: list) -> InferredWorkloadSavings:
     import capo_compute_optimizer.types.inferred_workload_saving
 
     out: InferredWorkloadSavings = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InferredWorkloadSavings:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.inferred_workload_saving.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_saving._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> InferredWorkloadSavings:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InferredWorkloadSavings:
+def _deserialize_cbor(data: list) -> InferredWorkloadSavings:
     import capo_compute_optimizer.types.inferred_workload_saving
 
     out: InferredWorkloadSavings = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> InferredWorkloadSavings:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.inferred_workload_saving.deserialize_cbor(item)
+            capo_compute_optimizer.types.inferred_workload_saving._deserialize_cbor(
+                item
+            )
         )
     return out

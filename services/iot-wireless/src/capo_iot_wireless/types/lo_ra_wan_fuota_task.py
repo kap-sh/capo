@@ -15,12 +15,12 @@ class LoRaWANFuotaTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANFuotaTask) -> dict:
+def _serialize_json(value: LoRaWANFuotaTask) -> dict:
     out: dict = {}
     if "rf_region" in value:
         import capo_iot_wireless.types.supported_rf_region
 
-        out["RfRegion"] = capo_iot_wireless.types.supported_rf_region.serialize_json(
+        out["RfRegion"] = capo_iot_wireless.types.supported_rf_region._serialize_json(
             value["rf_region"]
         )
     return out

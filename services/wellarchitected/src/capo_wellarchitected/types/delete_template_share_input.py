@@ -20,6 +20,6 @@ class DeleteTemplateShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTemplateShareInput) -> dict:
+def _serialize_json(value: DeleteTemplateShareInput) -> dict:
     out: dict = {}
     return out

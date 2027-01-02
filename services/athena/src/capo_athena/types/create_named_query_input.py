@@ -31,7 +31,7 @@ class CreateNamedQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNamedQueryInput) -> dict:
+def _serialize_json(value: CreateNamedQueryInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:

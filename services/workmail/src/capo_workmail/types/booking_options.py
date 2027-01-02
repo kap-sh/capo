@@ -18,7 +18,7 @@ class BookingOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BookingOptions) -> dict:
+def _serialize_aws_json_1_1(value: BookingOptions) -> dict:
     out: dict = {}
     out["AutoAcceptRequests"] = value.get("auto_accept_requests", False)
     out["AutoDeclineRecurringRequests"] = value.get(
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: BookingOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BookingOptions:
+def _deserialize_aws_json_1_1(data: dict) -> BookingOptions:
     out: BookingOptions = {}  # type: ignore[typeddict-item]
     if data.get("AutoAcceptRequests") is not None:
         out["auto_accept_requests"] = data["AutoAcceptRequests"]

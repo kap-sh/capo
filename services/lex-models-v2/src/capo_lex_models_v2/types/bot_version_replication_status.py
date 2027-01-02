@@ -12,5 +12,5 @@ BotVersionReplicationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BotVersionReplicationStatus:
+def _deserialize_json(data: str) -> BotVersionReplicationStatus:
     return cast(BotVersionReplicationStatus, data)

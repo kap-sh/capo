@@ -26,7 +26,7 @@ class View(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> View:
+def _deserialize_json(data: dict) -> View:
     out: View = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,20 +39,20 @@ def deserialize_json(data: dict) -> View:
     if data.get("Content") is not None:
         import capo_connectparticipant.types.view_content
 
-        out["content"] = capo_connectparticipant.types.view_content.deserialize_json(
+        out["content"] = capo_connectparticipant.types.view_content._deserialize_json(
             data["Content"]
         )
     return out
 
 
-def redact_sensitive(value: View) -> dict[str, Any]:
+def _redact_sensitive(value: View) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "content" in value:
         import capo_connectparticipant.types.view_content
 
-        out["content"] = capo_connectparticipant.types.view_content.redact_sensitive(
+        out["content"] = capo_connectparticipant.types.view_content._redact_sensitive(
             value["content"]
         )
     return out

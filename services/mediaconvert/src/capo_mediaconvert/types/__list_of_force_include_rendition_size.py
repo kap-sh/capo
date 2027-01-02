@@ -11,18 +11,18 @@ __listOfForceIncludeRenditionSize: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfForceIncludeRenditionSize) -> list:
+def _serialize_json(value: __listOfForceIncludeRenditionSize) -> list:
     import capo_mediaconvert.types.force_include_rendition_size
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.force_include_rendition_size.serialize_json(item)
+            capo_mediaconvert.types.force_include_rendition_size._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfForceIncludeRenditionSize:
+def _deserialize_json(data: list) -> __listOfForceIncludeRenditionSize:
     import capo_mediaconvert.types.force_include_rendition_size
 
     out: __listOfForceIncludeRenditionSize = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfForceIncludeRenditionSize:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.force_include_rendition_size.deserialize_json(item)
+            capo_mediaconvert.types.force_include_rendition_size._deserialize_json(item)
         )
     return out

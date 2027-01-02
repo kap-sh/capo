@@ -6,5 +6,5 @@ IngestionJobFilterOperator: TypeAlias = Literal["EQ",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobFilterOperator) -> str:
+def _serialize_json(value: IngestionJobFilterOperator) -> str:
     return value

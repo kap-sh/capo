@@ -13,25 +13,25 @@ RoleMappingMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: RoleMappingMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: RoleMappingMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_cognito_identity.types.role_mapping
 
-        out[key] = capo_cognito_identity.types.role_mapping.serialize_aws_json_1_1(
+        out[key] = capo_cognito_identity.types.role_mapping._serialize_aws_json_1_1(
             value
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoleMappingMap:
+def _deserialize_aws_json_1_1(data: dict) -> RoleMappingMap:
     out: RoleMappingMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_cognito_identity.types.role_mapping
 
-        out[key] = capo_cognito_identity.types.role_mapping.deserialize_aws_json_1_1(
+        out[key] = capo_cognito_identity.types.role_mapping._deserialize_aws_json_1_1(
             value
         )
     return out

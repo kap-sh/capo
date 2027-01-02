@@ -22,16 +22,16 @@ class DateStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DateStatistics:
+def _deserialize_json(data: dict) -> DateStatistics:
     out: DateStatistics = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:
         import capo_guardduty.types.timestamp
 
-        out["date"] = capo_guardduty.types.timestamp.deserialize_json(data["date"])
+        out["date"] = capo_guardduty.types.timestamp._deserialize_json(data["date"])
     if data.get("lastGeneratedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["last_generated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["last_generated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["lastGeneratedAt"]
         )
     if data.get("severity") is not None:

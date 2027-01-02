@@ -6,5 +6,5 @@ DesiredWorkerStatus: TypeAlias = Literal["STOPPED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DesiredWorkerStatus:
+def _deserialize_json(data: str) -> DesiredWorkerStatus:
     return cast(DesiredWorkerStatus, data)

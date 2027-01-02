@@ -16,21 +16,23 @@ class ExecutionSucceededDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionSucceededDetails:
+def _deserialize_json(data: dict) -> ExecutionSucceededDetails:
     out: ExecutionSucceededDetails = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:
         import capo_lambda.types.event_result
 
-        out["result"] = capo_lambda.types.event_result.deserialize_json(data["Result"])
+        out["result"] = capo_lambda.types.event_result._deserialize_json(data["Result"])
     else:
         raise DeserializationError("ExecutionSucceededDetails.result required")
     return out
 
 
-def redact_sensitive(value: ExecutionSucceededDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionSucceededDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         import capo_lambda.types.event_result
 
-        out["result"] = capo_lambda.types.event_result.redact_sensitive(value["result"])
+        out["result"] = capo_lambda.types.event_result._redact_sensitive(
+            value["result"]
+        )
     return out

@@ -11,7 +11,7 @@ PlatformDifferences: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PlatformDifferences:
+def _deserialize_aws_json_1_1(data: list) -> PlatformDifferences:
     import capo_cost_explorer.types.platform_difference
 
     out: PlatformDifferences = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PlatformDifferences:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.platform_difference.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.platform_difference._deserialize_aws_json_1_1(item)
         )
     return out

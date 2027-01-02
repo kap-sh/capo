@@ -16,9 +16,9 @@ MediaInsightsPipelineConfigurationElementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineConfigurationElementType) -> str:
+def _serialize_json(value: MediaInsightsPipelineConfigurationElementType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaInsightsPipelineConfigurationElementType:
+def _deserialize_json(data: str) -> MediaInsightsPipelineConfigurationElementType:
     return cast(MediaInsightsPipelineConfigurationElementType, data)

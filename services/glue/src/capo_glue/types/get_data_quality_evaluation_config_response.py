@@ -77,7 +77,7 @@ class GetDataQualityEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigResponse:
     out: GetDataQualityEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -85,27 +85,27 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_quality_evaluation_run_mode
 
         out["evaluation_run_mode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_run_mode._deserialize_aws_json_1_1(
                 data["EvaluationRunMode"]
             )
         )
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["created_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     if data.get("Level") is not None:
         import capo_glue.types.data_quality_evaluation_config_level
 
         out["level"] = (
-            capo_glue.types.data_quality_evaluation_config_level.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_level._deserialize_aws_json_1_1(
                 data["Level"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_quality_evaluation_config_data_source
 
         out["data_source"] = (
-            capo_glue.types.data_quality_evaluation_config_data_source.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_data_source._deserialize_aws_json_1_1(
                 data["DataSource"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_quality_evaluation_config_managed_ruleset
 
         out["managed_ruleset_name"] = (
-            capo_glue.types.data_quality_evaluation_config_managed_ruleset.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_managed_ruleset._deserialize_aws_json_1_1(
                 data["ManagedRulesetName"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_quality_evaluation_config_triggers
 
         out["triggers"] = (
-            capo_glue.types.data_quality_evaluation_config_triggers.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_triggers._deserialize_aws_json_1_1(
                 data["Triggers"]
             )
         )
@@ -140,13 +140,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
     if data.get("StartAt") is not None:
         import capo_glue.types.timestamp
 
-        out["start_at"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["start_at"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartAt"]
         )
     if data.get("EndAt") is not None:
         import capo_glue.types.timestamp
 
-        out["end_at"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["end_at"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["EndAt"]
         )
     if data.get("PauseRuns") is not None:
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_quality_evaluation_config_additional_run_options
 
         out["additional_run_options"] = (
-            capo_glue.types.data_quality_evaluation_config_additional_run_options.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_additional_run_options._deserialize_aws_json_1_1(
                 data["AdditionalRunOptions"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataQualityEvaluationConfigRespon
         import capo_glue.types.data_source_map
 
         out["additional_data_sources"] = (
-            capo_glue.types.data_source_map.deserialize_aws_json_1_1(
+            capo_glue.types.data_source_map._deserialize_aws_json_1_1(
                 data["AdditionalDataSources"]
             )
         )

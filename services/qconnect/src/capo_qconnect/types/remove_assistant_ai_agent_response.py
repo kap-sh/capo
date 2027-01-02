@@ -8,6 +8,6 @@ class RemoveAssistantAIAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveAssistantAIAgentResponse:
+def _deserialize_json(data: dict) -> RemoveAssistantAIAgentResponse:
     out: RemoveAssistantAIAgentResponse = {}  # type: ignore[typeddict-item]
     return out

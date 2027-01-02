@@ -10,9 +10,9 @@ CostType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostType) -> str:
+def _serialize_json(value: CostType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CostType:
+def _deserialize_json(data: str) -> CostType:
     return cast(CostType, data)

@@ -21,7 +21,7 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attribute) -> dict:
+def _serialize_aws_json_1_1(value: Attribute) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "value" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: Attribute) -> dict:
     if "target_type" in value:
         import capo_ecs.types.target_type
 
-        out["targetType"] = capo_ecs.types.target_type.serialize_aws_json_1_1(
+        out["targetType"] = capo_ecs.types.target_type._serialize_aws_json_1_1(
             value["target_type"]
         )
     if "target_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: Attribute) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Attribute:
+def _deserialize_aws_json_1_1(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attribute:
     if data.get("targetType") is not None:
         import capo_ecs.types.target_type
 
-        out["target_type"] = capo_ecs.types.target_type.deserialize_aws_json_1_1(
+        out["target_type"] = capo_ecs.types.target_type._deserialize_aws_json_1_1(
             data["targetType"]
         )
     if data.get("targetId") is not None:

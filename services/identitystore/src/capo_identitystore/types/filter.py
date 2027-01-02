@@ -19,14 +19,14 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     out["AttributePath"] = value["attribute_path"]
     out["AttributeValue"] = value["attribute_value"]
     return out
 
 
-def redact_sensitive(value: Filter) -> dict[str, Any]:
+def _redact_sensitive(value: Filter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_value" in value:
         out["attribute_value"] = "*** Sensitive Data Redacted ***"

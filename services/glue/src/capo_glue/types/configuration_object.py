@@ -23,7 +23,7 @@ class ConfigurationObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationObject) -> dict:
+def _serialize_aws_json_1_1(value: ConfigurationObject) -> dict:
     out: dict = {}
     if "default_value" in value:
         out["DefaultValue"] = value["default_value"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ConfigurationObject) -> dict:
         import capo_glue.types.allowed_values_string_list
 
         out["AllowedValues"] = (
-            capo_glue.types.allowed_values_string_list.serialize_aws_json_1_1(
+            capo_glue.types.allowed_values_string_list._serialize_aws_json_1_1(
                 value["allowed_values"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ConfigurationObject) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationObject:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationObject:
     out: ConfigurationObject = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         out["default_value"] = data["DefaultValue"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationObject:
         import capo_glue.types.allowed_values_string_list
 
         out["allowed_values"] = (
-            capo_glue.types.allowed_values_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.allowed_values_string_list._deserialize_aws_json_1_1(
                 data["AllowedValues"]
             )
         )

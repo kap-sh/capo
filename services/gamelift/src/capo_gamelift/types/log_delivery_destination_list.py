@@ -11,18 +11,18 @@ LogDeliveryDestinationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogDeliveryDestinationList) -> list:
+def _serialize_aws_json_1_1(value: LogDeliveryDestinationList) -> list:
     import capo_gamelift.types.log_delivery_destination
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.log_delivery_destination.serialize_aws_json_1_1(item)
+            capo_gamelift.types.log_delivery_destination._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> LogDeliveryDestinationList:
+def _deserialize_aws_json_1_1(data: list) -> LogDeliveryDestinationList:
     import capo_gamelift.types.log_delivery_destination
 
     out: LogDeliveryDestinationList = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> LogDeliveryDestinationList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.log_delivery_destination.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.log_delivery_destination._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogDeliveryDestinationList) -> list:
+def _serialize_cbor(value: LogDeliveryDestinationList) -> list:
     import capo_gamelift.types.log_delivery_destination
 
     out: list = []
     for item in value:
-        out.append(capo_gamelift.types.log_delivery_destination.serialize_cbor(item))
+        out.append(capo_gamelift.types.log_delivery_destination._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> LogDeliveryDestinationList:
+def _deserialize_cbor(data: list) -> LogDeliveryDestinationList:
     import capo_gamelift.types.log_delivery_destination
 
     out: LogDeliveryDestinationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.log_delivery_destination.deserialize_cbor(item))
+        out.append(capo_gamelift.types.log_delivery_destination._deserialize_cbor(item))
     return out

@@ -14,13 +14,13 @@ class SubmitFeedbackInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubmitFeedbackInput) -> dict:
+def _serialize_cbor(value: SubmitFeedbackInput) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def redact_sensitive(value: SubmitFeedbackInput) -> dict[str, Any]:
+def _redact_sensitive(value: SubmitFeedbackInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

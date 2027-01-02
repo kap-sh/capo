@@ -11,10 +11,10 @@ StringSearches: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringSearches) -> list:
+def _serialize_json(value: StringSearches) -> list:
     import capo_billingconductor.types.string_search
 
     out: list = []
     for item in value:
-        out.append(capo_billingconductor.types.string_search.serialize_json(item))
+        out.append(capo_billingconductor.types.string_search._serialize_json(item))
     return out

@@ -14,13 +14,13 @@ class FirewallAdvancedThreatCategoryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallAdvancedThreatCategoryConfig) -> dict:
+def _serialize_aws_json_1_1(value: FirewallAdvancedThreatCategoryConfig) -> dict:
     out: dict = {}
     out["Category"] = value["category"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FirewallAdvancedThreatCategoryConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallAdvancedThreatCategoryConfig:
     out: FirewallAdvancedThreatCategoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]

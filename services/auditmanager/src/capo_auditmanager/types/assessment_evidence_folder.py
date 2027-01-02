@@ -58,14 +58,14 @@ class AssessmentEvidenceFolder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentEvidenceFolder:
+def _deserialize_json(data: dict) -> AssessmentEvidenceFolder:
     out: AssessmentEvidenceFolder = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("date") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["date"] = capo_auditmanager.types.timestamp.deserialize_json(data["date"])
+        out["date"] = capo_auditmanager.types.timestamp._deserialize_json(data["date"])
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]
     if data.get("controlSetId") is not None:

@@ -47,7 +47,7 @@ class TaskTemplateSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskTemplateSearchSummary:
+def _deserialize_json(data: dict) -> TaskTemplateSearchSummary:
     out: TaskTemplateSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TaskTemplateSearchSummary:
     if data.get("Status") is not None:
         import capo_connect.types.task_template_status
 
-        out["status"] = capo_connect.types.task_template_status.deserialize_json(
+        out["status"] = capo_connect.types.task_template_status._deserialize_json(
             data["Status"]
         )
     if data.get("ContactFlowId") is not None:
@@ -78,23 +78,23 @@ def deserialize_json(data: dict) -> TaskTemplateSearchSummary:
     if data.get("Fields") is not None:
         import capo_connect.types.task_template_fields
 
-        out["fields"] = capo_connect.types.task_template_fields.deserialize_json(
+        out["fields"] = capo_connect.types.task_template_fields._deserialize_json(
             data["Fields"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     return out

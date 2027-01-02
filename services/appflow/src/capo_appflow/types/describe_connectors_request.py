@@ -22,12 +22,12 @@ class DescribeConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConnectorsRequest) -> dict:
+def _serialize_json(value: DescribeConnectorsRequest) -> dict:
     out: dict = {}
     if "connector_types" in value:
         import capo_appflow.types.connector_type_list
 
-        out["connectorTypes"] = capo_appflow.types.connector_type_list.serialize_json(
+        out["connectorTypes"] = capo_appflow.types.connector_type_list._serialize_json(
             value["connector_types"]
         )
     if "max_results" in value:

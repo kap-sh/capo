@@ -20,19 +20,19 @@ class CustomValuesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomValuesConfiguration) -> dict:
+def _serialize_json(value: CustomValuesConfiguration) -> dict:
     out: dict = {}
     if "include_null_value" in value:
         out["IncludeNullValue"] = value["include_null_value"]
     import capo_quicksight.types.custom_parameter_values
 
-    out["CustomValues"] = capo_quicksight.types.custom_parameter_values.serialize_json(
+    out["CustomValues"] = capo_quicksight.types.custom_parameter_values._serialize_json(
         value["custom_values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomValuesConfiguration:
+def _deserialize_json(data: dict) -> CustomValuesConfiguration:
     out: CustomValuesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IncludeNullValue") is not None:
         out["include_null_value"] = data["IncludeNullValue"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CustomValuesConfiguration:
         import capo_quicksight.types.custom_parameter_values
 
         out["custom_values"] = (
-            capo_quicksight.types.custom_parameter_values.deserialize_json(
+            capo_quicksight.types.custom_parameter_values._deserialize_json(
                 data["CustomValues"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> CustomValuesConfiguration:
     return out
 
 
-def redact_sensitive(value: CustomValuesConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomValuesConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_values" in value:
         import capo_quicksight.types.custom_parameter_values
 
         out["custom_values"] = (
-            capo_quicksight.types.custom_parameter_values.redact_sensitive(
+            capo_quicksight.types.custom_parameter_values._redact_sensitive(
                 value["custom_values"]
             )
         )

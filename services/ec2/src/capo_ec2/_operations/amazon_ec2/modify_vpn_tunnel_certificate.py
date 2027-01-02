@@ -40,7 +40,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult
 ):
-    out: capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult = capo_ec2.types.modify_vpn_tunnel_certificate_result.deserialize_ec2_query(
+    out: capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult = capo_ec2.types.modify_vpn_tunnel_certificate_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult
 ):
-    out: capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult = capo_ec2.types.modify_vpn_tunnel_certificate_result.deserialize_ec2_query(
+    out: capo_ec2.types.modify_vpn_tunnel_certificate_result.ModifyVpnTunnelCertificateResult = capo_ec2.types.modify_vpn_tunnel_certificate_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyVpnTunnelCertificate"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.modify_vpn_tunnel_certificate_request.serialize_ec2_query(
+    capo_ec2.types.modify_vpn_tunnel_certificate_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

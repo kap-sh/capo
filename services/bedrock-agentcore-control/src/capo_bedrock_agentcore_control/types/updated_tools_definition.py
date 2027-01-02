@@ -16,13 +16,13 @@ class UpdatedToolsDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedToolsDefinition) -> dict:
+def _serialize_json(value: UpdatedToolsDefinition) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.tools_definition
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.tools_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.tools_definition._serialize_json(
                 value["optional_value"]
             )
         )

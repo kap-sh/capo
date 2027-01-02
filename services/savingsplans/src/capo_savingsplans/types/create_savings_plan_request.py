@@ -30,7 +30,7 @@ class CreateSavingsPlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSavingsPlanRequest) -> dict:
+def _serialize_json(value: CreateSavingsPlanRequest) -> dict:
     out: dict = {}
     out["savingsPlanOfferingId"] = value["savings_plan_offering_id"]
     out["commitment"] = value["commitment"]
@@ -39,7 +39,7 @@ def serialize_json(value: CreateSavingsPlanRequest) -> dict:
     if "purchase_time" in value:
         import capo_savingsplans.types.date_time
 
-        out["purchaseTime"] = capo_savingsplans.types.date_time.serialize_json(
+        out["purchaseTime"] = capo_savingsplans.types.date_time._serialize_json(
             value["purchase_time"]
         )
     if "client_token" in value:
@@ -47,5 +47,5 @@ def serialize_json(value: CreateSavingsPlanRequest) -> dict:
     if "tags" in value:
         import capo_savingsplans.types.tag_map
 
-        out["tags"] = capo_savingsplans.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_savingsplans.types.tag_map._serialize_json(value["tags"])
     return out

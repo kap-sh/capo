@@ -9,9 +9,9 @@ Neq: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Neq) -> list:
+def _serialize_json(value: Neq) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Neq:
+def _deserialize_json(data: list) -> Neq:
     return [item for item in data if item is not None]

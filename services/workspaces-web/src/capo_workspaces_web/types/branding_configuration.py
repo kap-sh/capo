@@ -29,12 +29,12 @@ class BrandingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrandingConfiguration:
+def _deserialize_json(data: dict) -> BrandingConfiguration:
     out: BrandingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logo") is not None:
         import capo_workspaces_web.types.image_metadata
 
-        out["logo"] = capo_workspaces_web.types.image_metadata.deserialize_json(
+        out["logo"] = capo_workspaces_web.types.image_metadata._deserialize_json(
             data["logo"]
         )
     else:
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> BrandingConfiguration:
     if data.get("wallpaper") is not None:
         import capo_workspaces_web.types.image_metadata
 
-        out["wallpaper"] = capo_workspaces_web.types.image_metadata.deserialize_json(
+        out["wallpaper"] = capo_workspaces_web.types.image_metadata._deserialize_json(
             data["wallpaper"]
         )
     if data.get("favicon") is not None:
         import capo_workspaces_web.types.image_metadata
 
-        out["favicon"] = capo_workspaces_web.types.image_metadata.deserialize_json(
+        out["favicon"] = capo_workspaces_web.types.image_metadata._deserialize_json(
             data["favicon"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> BrandingConfiguration:
         import capo_workspaces_web.types.localized_branding_string_map
 
         out["localized_strings"] = (
-            capo_workspaces_web.types.localized_branding_string_map.deserialize_json(
+            capo_workspaces_web.types.localized_branding_string_map._deserialize_json(
                 data["localizedStrings"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> BrandingConfiguration:
     if data.get("colorTheme") is not None:
         import capo_workspaces_web.types.color_theme
 
-        out["color_theme"] = capo_workspaces_web.types.color_theme.deserialize_json(
+        out["color_theme"] = capo_workspaces_web.types.color_theme._deserialize_json(
             data["colorTheme"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> BrandingConfiguration:
     return out
 
 
-def redact_sensitive(value: BrandingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: BrandingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "terms_of_service" in value:
         out["terms_of_service"] = "*** Sensitive Data Redacted ***"

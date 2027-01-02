@@ -16,7 +16,7 @@ class GetDeliveryDestinationPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeliveryDestinationPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDeliveryDestinationPolicyRequest) -> dict:
     out: dict = {}
     out["deliveryDestinationName"] = value["delivery_destination_name"]
     return out

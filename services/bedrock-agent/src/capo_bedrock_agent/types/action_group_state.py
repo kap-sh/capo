@@ -9,9 +9,9 @@ ActionGroupState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupState) -> str:
+def _serialize_json(value: ActionGroupState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActionGroupState:
+def _deserialize_json(data: str) -> ActionGroupState:
     return cast(ActionGroupState, data)

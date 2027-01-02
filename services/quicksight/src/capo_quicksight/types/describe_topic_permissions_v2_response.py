@@ -28,7 +28,7 @@ class DescribeTopicPermissionsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTopicPermissionsV2Response:
+def _deserialize_json(data: dict) -> DescribeTopicPermissionsV2Response:
     out: DescribeTopicPermissionsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> DescribeTopicPermissionsV2Response:
         import capo_quicksight.types.resource_permission_list
 
         out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
+            capo_quicksight.types.resource_permission_list._deserialize_json(
                 data["Permissions"]
             )
         )

@@ -54,7 +54,7 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Listener:
+def _deserialize_query(el: Element) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     child_listener_arn = el.find("ListenerArn")
     if child_listener_arn is not None:
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> Listener:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
         out["protocol"] = (
-            capo_elastic_load_balancing_v2.types.protocol_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.protocol_enum._deserialize_query(
                 child_protocol
             )
         )
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> Listener:
         import capo_elastic_load_balancing_v2.types.certificate_list
 
         out["certificates"] = (
-            capo_elastic_load_balancing_v2.types.certificate_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.certificate_list._deserialize_query(
                 child_certificates
             )
         )
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> Listener:
         import capo_elastic_load_balancing_v2.types.actions
 
         out["default_actions"] = (
-            capo_elastic_load_balancing_v2.types.actions.deserialize_query(
+            capo_elastic_load_balancing_v2.types.actions._deserialize_query(
                 child_default_actions
             )
         )
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> Listener:
         import capo_elastic_load_balancing_v2.types.alpn_policy_name
 
         out["alpn_policy"] = (
-            capo_elastic_load_balancing_v2.types.alpn_policy_name.deserialize_query(
+            capo_elastic_load_balancing_v2.types.alpn_policy_name._deserialize_query(
                 child_alpn_policy
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> Listener:
         import capo_elastic_load_balancing_v2.types.mutual_authentication_attributes
 
         out["mutual_authentication"] = (
-            capo_elastic_load_balancing_v2.types.mutual_authentication_attributes.deserialize_query(
+            capo_elastic_load_balancing_v2.types.mutual_authentication_attributes._deserialize_query(
                 child_mutual_authentication
             )
         )

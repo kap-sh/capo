@@ -8,6 +8,6 @@ class DeleteContentAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteContentAssociationResponse:
+def _deserialize_json(data: dict) -> DeleteContentAssociationResponse:
     out: DeleteContentAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ TrafficDistributionGroupUserSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrafficDistributionGroupUserSummaryList:
+def _deserialize_json(data: list) -> TrafficDistributionGroupUserSummaryList:
     import capo_connect.types.traffic_distribution_group_user_summary
 
     out: TrafficDistributionGroupUserSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TrafficDistributionGroupUserSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.traffic_distribution_group_user_summary.deserialize_json(
+            capo_connect.types.traffic_distribution_group_user_summary._deserialize_json(
                 item
             )
         )

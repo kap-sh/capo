@@ -22,14 +22,14 @@ class CreateLFTagRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLFTagRequest) -> dict:
+def _serialize_json(value: CreateLFTagRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     out["TagKey"] = value["tag_key"]
     import capo_lakeformation.types.tag_value_list
 
-    out["TagValues"] = capo_lakeformation.types.tag_value_list.serialize_json(
+    out["TagValues"] = capo_lakeformation.types.tag_value_list._serialize_json(
         value["tag_values"]
     )
     return out

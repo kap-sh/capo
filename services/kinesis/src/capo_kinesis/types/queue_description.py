@@ -29,7 +29,7 @@ class QueueDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
+def _deserialize_aws_json_1_1(data: dict) -> QueueDescription:
     out: QueueDescription = {}  # type: ignore[typeddict-item]
     if data.get("QueueName") is not None:
         out["queue_name"] = data["QueueName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
     if data.get("QueueStatus") is not None:
         import capo_kinesis.types.queue_status
 
-        out["queue_status"] = capo_kinesis.types.queue_status.deserialize_aws_json_1_1(
+        out["queue_status"] = capo_kinesis.types.queue_status._deserialize_aws_json_1_1(
             data["QueueStatus"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
         import capo_kinesis.types.timestamp
 
         out["queue_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["QueueCreationTimestamp"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
         import capo_kinesis.types.queue_stream_configuration_list
 
         out["stream_configuration_list"] = (
-            capo_kinesis.types.queue_stream_configuration_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_stream_configuration_list._deserialize_aws_json_1_1(
                 data["StreamConfigurationList"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
         import capo_kinesis.types.queue_attributes
 
         out["queue_attributes"] = (
-            capo_kinesis.types.queue_attributes.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_attributes._deserialize_aws_json_1_1(
                 data["QueueAttributes"]
             )
         )

@@ -33,7 +33,7 @@ class RouteTransitIncident(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTransitIncident:
+def _deserialize_json(data: dict) -> RouteTransitIncident:
     out: RouteTransitIncident = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RouteTransitIncident:
         import capo_geo_routes.types.route_transit_incident_effect
 
         out["effect"] = (
-            capo_geo_routes.types.route_transit_incident_effect.deserialize_json(
+            capo_geo_routes.types.route_transit_incident_effect._deserialize_json(
                 data["Effect"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> RouteTransitIncident:
         import capo_geo_routes.types.route_transit_incident_type
 
         out["type"] = (
-            capo_geo_routes.types.route_transit_incident_type.deserialize_json(
+            capo_geo_routes.types.route_transit_incident_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> RouteTransitIncident:
     return out
 
 
-def redact_sensitive(value: RouteTransitIncident) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitIncident) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

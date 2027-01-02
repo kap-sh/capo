@@ -20,7 +20,7 @@ class ControlMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlMapping:
+def _deserialize_json(data: dict) -> ControlMapping:
     out: ControlMapping = {}  # type: ignore[typeddict-item]
     if data.get("ControlArn") is not None:
         out["control_arn"] = data["ControlArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ControlMapping:
     if data.get("MappingType") is not None:
         import capo_controlcatalog.types.mapping_type
 
-        out["mapping_type"] = capo_controlcatalog.types.mapping_type.deserialize_json(
+        out["mapping_type"] = capo_controlcatalog.types.mapping_type._deserialize_json(
             data["MappingType"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ControlMapping:
     if data.get("Mapping") is not None:
         import capo_controlcatalog.types.mapping
 
-        out["mapping"] = capo_controlcatalog.types.mapping.deserialize_json(
+        out["mapping"] = capo_controlcatalog.types.mapping._deserialize_json(
             data["Mapping"]
         )
     else:

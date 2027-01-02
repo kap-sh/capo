@@ -52,7 +52,7 @@ class PropertygraphSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertygraphSummary:
+def _deserialize_json(data: dict) -> PropertygraphSummary:
     out: PropertygraphSummary = {}  # type: ignore[typeddict-item]
     if data.get("numNodes") is not None:
         out["num_nodes"] = data["numNodes"]
@@ -65,13 +65,13 @@ def deserialize_json(data: dict) -> PropertygraphSummary:
     if data.get("nodeLabels") is not None:
         import capo_neptunedata.types.node_labels
 
-        out["node_labels"] = capo_neptunedata.types.node_labels.deserialize_json(
+        out["node_labels"] = capo_neptunedata.types.node_labels._deserialize_json(
             data["nodeLabels"]
         )
     if data.get("edgeLabels") is not None:
         import capo_neptunedata.types.edge_labels
 
-        out["edge_labels"] = capo_neptunedata.types.edge_labels.deserialize_json(
+        out["edge_labels"] = capo_neptunedata.types.edge_labels._deserialize_json(
             data["edgeLabels"]
         )
     if data.get("numNodeProperties") is not None:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> PropertygraphSummary:
         import capo_neptunedata.types.long_valued_map_list
 
         out["node_properties"] = (
-            capo_neptunedata.types.long_valued_map_list.deserialize_json(
+            capo_neptunedata.types.long_valued_map_list._deserialize_json(
                 data["nodeProperties"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PropertygraphSummary:
         import capo_neptunedata.types.long_valued_map_list
 
         out["edge_properties"] = (
-            capo_neptunedata.types.long_valued_map_list.deserialize_json(
+            capo_neptunedata.types.long_valued_map_list._deserialize_json(
                 data["edgeProperties"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> PropertygraphSummary:
         import capo_neptunedata.types.node_structures
 
         out["node_structures"] = (
-            capo_neptunedata.types.node_structures.deserialize_json(
+            capo_neptunedata.types.node_structures._deserialize_json(
                 data["nodeStructures"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> PropertygraphSummary:
         import capo_neptunedata.types.edge_structures
 
         out["edge_structures"] = (
-            capo_neptunedata.types.edge_structures.deserialize_json(
+            capo_neptunedata.types.edge_structures._deserialize_json(
                 data["edgeStructures"]
             )
         )

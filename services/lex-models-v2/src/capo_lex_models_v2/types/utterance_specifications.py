@@ -11,7 +11,7 @@ UtteranceSpecifications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UtteranceSpecifications:
+def _deserialize_json(data: list) -> UtteranceSpecifications:
     import capo_lex_models_v2.types.utterance_specification
 
     out: UtteranceSpecifications = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UtteranceSpecifications:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.utterance_specification.deserialize_json(item)
+            capo_lex_models_v2.types.utterance_specification._deserialize_json(item)
         )
     return out

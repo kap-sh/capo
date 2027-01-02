@@ -19,7 +19,7 @@ class AudioLanguageSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioLanguageSelection) -> dict:
+def _serialize_json(value: AudioLanguageSelection) -> dict:
     out: dict = {}
     if "language_code" in value:
         out["languageCode"] = value["language_code"]
@@ -27,14 +27,14 @@ def serialize_json(value: AudioLanguageSelection) -> dict:
         import capo_medialive.types.audio_language_selection_policy
 
         out["languageSelectionPolicy"] = (
-            capo_medialive.types.audio_language_selection_policy.serialize_json(
+            capo_medialive.types.audio_language_selection_policy._serialize_json(
                 value["language_selection_policy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioLanguageSelection:
+def _deserialize_json(data: dict) -> AudioLanguageSelection:
     out: AudioLanguageSelection = {}  # type: ignore[typeddict-item]
     if data.get("languageCode") is not None:
         out["language_code"] = data["languageCode"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AudioLanguageSelection:
         import capo_medialive.types.audio_language_selection_policy
 
         out["language_selection_policy"] = (
-            capo_medialive.types.audio_language_selection_policy.deserialize_json(
+            capo_medialive.types.audio_language_selection_policy._deserialize_json(
                 data["languageSelectionPolicy"]
             )
         )

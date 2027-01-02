@@ -22,13 +22,13 @@ class ScriptDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScriptDetails) -> dict:
+def _serialize_aws_json_1_1(value: ScriptDetails) -> dict:
     out: dict = {}
     if "script_s3_location" in value:
         import capo_appstream.types.s3_location
 
         out["ScriptS3Location"] = (
-            capo_appstream.types.s3_location.serialize_aws_json_1_1(
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
                 value["script_s3_location"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: ScriptDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScriptDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ScriptDetails:
     out: ScriptDetails = {}  # type: ignore[typeddict-item]
     if data.get("ScriptS3Location") is not None:
         import capo_appstream.types.s3_location
 
         out["script_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
+            capo_appstream.types.s3_location._deserialize_aws_json_1_1(
                 data["ScriptS3Location"]
             )
         )
@@ -61,12 +61,12 @@ def deserialize_aws_json_1_1(data: dict) -> ScriptDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScriptDetails) -> dict:
+def _serialize_cbor(value: ScriptDetails) -> dict:
     out: dict = {}
     if "script_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["ScriptS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
+        out["ScriptS3Location"] = capo_appstream.types.s3_location._serialize_cbor(
             value["script_s3_location"]
         )
     if "executable_path" in value:
@@ -78,12 +78,12 @@ def serialize_cbor(value: ScriptDetails) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ScriptDetails:
+def _deserialize_cbor(data: dict) -> ScriptDetails:
     out: ScriptDetails = {}  # type: ignore[typeddict-item]
     if data.get("ScriptS3Location") is not None:
         import capo_appstream.types.s3_location
 
-        out["script_s3_location"] = capo_appstream.types.s3_location.deserialize_cbor(
+        out["script_s3_location"] = capo_appstream.types.s3_location._deserialize_cbor(
             data["ScriptS3Location"]
         )
     if data.get("ExecutablePath") is not None:

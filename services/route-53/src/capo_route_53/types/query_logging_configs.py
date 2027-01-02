@@ -13,19 +13,19 @@ QueryLoggingConfigs: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> QueryLoggingConfigs:
+def _deserialize_xml(el: Element) -> QueryLoggingConfigs:
     import capo_route_53.types.query_logging_config
 
     out: QueryLoggingConfigs = []
     for child in el.findall("QueryLoggingConfig"):
-        out.append(capo_route_53.types.query_logging_config.deserialize_xml(child))
+        out.append(capo_route_53.types.query_logging_config._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> QueryLoggingConfigs:
+def _deserialize_xml_flat(parent: Element, tag: str) -> QueryLoggingConfigs:
     import capo_route_53.types.query_logging_config
 
     out: QueryLoggingConfigs = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.query_logging_config.deserialize_xml(child))
+        out.append(capo_route_53.types.query_logging_config._deserialize_xml(child))
     return out

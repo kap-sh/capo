@@ -20,13 +20,13 @@ class SourceRevisionOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceRevisionOverride) -> dict:
+def _serialize_aws_json_1_1(value: SourceRevisionOverride) -> dict:
     out: dict = {}
     out["actionName"] = value["action_name"]
     import capo_codepipeline.types.source_revision_type
 
     out["revisionType"] = (
-        capo_codepipeline.types.source_revision_type.serialize_aws_json_1_1(
+        capo_codepipeline.types.source_revision_type._serialize_aws_json_1_1(
             value["revision_type"]
         )
     )
@@ -35,12 +35,12 @@ def serialize_aws_json_1_1(value: SourceRevisionOverride) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceRevisionOverride) -> dict:
+def _serialize_cbor(value: SourceRevisionOverride) -> dict:
     out: dict = {}
     out["actionName"] = value["action_name"]
     import capo_codepipeline.types.source_revision_type
 
-    out["revisionType"] = capo_codepipeline.types.source_revision_type.serialize_cbor(
+    out["revisionType"] = capo_codepipeline.types.source_revision_type._serialize_cbor(
         value["revision_type"]
     )
     out["revisionValue"] = value["revision_value"]

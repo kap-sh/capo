@@ -22,7 +22,7 @@ class GlobalResiliencyMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GlobalResiliencyMetadata:
+def _deserialize_json(data: dict) -> GlobalResiliencyMetadata:
     out: GlobalResiliencyMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ActiveRegion") is not None:
         out["active_region"] = data["ActiveRegion"]

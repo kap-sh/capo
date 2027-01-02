@@ -54,7 +54,7 @@ class ExpressGatewayServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
     out: ExpressGatewayServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serviceRevisionArn") is not None:
         out["service_revision_arn"] = data["serviceRevisionArn"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
         import capo_ecs.types.express_cpu_architecture
 
         out["cpu_architecture"] = (
-            capo_ecs.types.express_cpu_architecture.deserialize_aws_json_1_1(
+            capo_ecs.types.express_cpu_architecture._deserialize_aws_json_1_1(
                 data["cpuArchitecture"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
         import capo_ecs.types.express_gateway_service_network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.express_gateway_service_network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
         import capo_ecs.types.express_gateway_container
 
         out["primary_container"] = (
-            capo_ecs.types.express_gateway_container.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_container._deserialize_aws_json_1_1(
                 data["primaryContainer"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
         import capo_ecs.types.express_gateway_scaling_target
 
         out["scaling_target"] = (
-            capo_ecs.types.express_gateway_scaling_target.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_scaling_target._deserialize_aws_json_1_1(
                 data["scalingTarget"]
             )
         )
@@ -106,26 +106,26 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceConfiguration:
         import capo_ecs.types.ingress_path_summaries
 
         out["ingress_paths"] = (
-            capo_ecs.types.ingress_path_summaries.deserialize_aws_json_1_1(
+            capo_ecs.types.ingress_path_summaries._deserialize_aws_json_1_1(
                 data["ingressPaths"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out
 
 
-def redact_sensitive(value: ExpressGatewayServiceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ExpressGatewayServiceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_container" in value:
         import capo_ecs.types.express_gateway_container
 
         out["primary_container"] = (
-            capo_ecs.types.express_gateway_container.redact_sensitive(
+            capo_ecs.types.express_gateway_container._redact_sensitive(
                 value["primary_container"]
             )
         )

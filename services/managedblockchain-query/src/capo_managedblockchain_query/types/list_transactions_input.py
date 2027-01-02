@@ -39,7 +39,7 @@ class ListTransactionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTransactionsInput) -> dict:
+def _serialize_json(value: ListTransactionsInput) -> dict:
     out: dict = {}
     out["address"] = value["address"]
     out["network"] = value["network"]
@@ -47,7 +47,7 @@ def serialize_json(value: ListTransactionsInput) -> dict:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["fromBlockchainInstant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._serialize_json(
                 value["from_blockchain_instant"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: ListTransactionsInput) -> dict:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["toBlockchainInstant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._serialize_json(
                 value["to_blockchain_instant"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: ListTransactionsInput) -> dict:
         import capo_managedblockchain_query.types.list_transactions_sort
 
         out["sort"] = (
-            capo_managedblockchain_query.types.list_transactions_sort.serialize_json(
+            capo_managedblockchain_query.types.list_transactions_sort._serialize_json(
                 value["sort"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: ListTransactionsInput) -> dict:
         import capo_managedblockchain_query.types.confirmation_status_filter
 
         out["confirmationStatusFilter"] = (
-            capo_managedblockchain_query.types.confirmation_status_filter.serialize_json(
+            capo_managedblockchain_query.types.confirmation_status_filter._serialize_json(
                 value["confirmation_status_filter"]
             )
         )

@@ -11,7 +11,7 @@ MediaCapturePipelineSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MediaCapturePipelineSummaryList:
+def _deserialize_json(data: list) -> MediaCapturePipelineSummaryList:
     import capo_chime_sdk_media_pipelines.types.media_capture_pipeline_summary
 
     out: MediaCapturePipelineSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MediaCapturePipelineSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_summary.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_summary._deserialize_json(
                 item
             )
         )

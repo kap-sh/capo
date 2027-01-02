@@ -55,7 +55,7 @@ class StageState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StageState:
+def _deserialize_aws_json_1_1(data: dict) -> StageState:
     out: StageState = {}  # type: ignore[typeddict-item]
     if data.get("stageName") is not None:
         out["stage_name"] = data["stageName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution
 
         out["inbound_execution"] = (
-            capo_codepipeline.types.stage_execution.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_execution._deserialize_aws_json_1_1(
                 data["inboundExecution"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution_list
 
         out["inbound_executions"] = (
-            capo_codepipeline.types.stage_execution_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_execution_list._deserialize_aws_json_1_1(
                 data["inboundExecutions"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.transition_state
 
         out["inbound_transition_state"] = (
-            capo_codepipeline.types.transition_state.deserialize_aws_json_1_1(
+            capo_codepipeline.types.transition_state._deserialize_aws_json_1_1(
                 data["inboundTransitionState"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.action_state_list
 
         out["action_states"] = (
-            capo_codepipeline.types.action_state_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_state_list._deserialize_aws_json_1_1(
                 data["actionStates"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.stage_execution.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_execution._deserialize_aws_json_1_1(
                 data["latestExecution"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["before_entry_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_condition_state._deserialize_aws_json_1_1(
                 data["beforeEntryConditionState"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["on_success_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_condition_state._deserialize_aws_json_1_1(
                 data["onSuccessConditionState"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["on_failure_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_condition_state._deserialize_aws_json_1_1(
                 data["onFailureConditionState"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
         import capo_codepipeline.types.retry_stage_metadata
 
         out["retry_stage_metadata"] = (
-            capo_codepipeline.types.retry_stage_metadata.deserialize_aws_json_1_1(
+            capo_codepipeline.types.retry_stage_metadata._deserialize_aws_json_1_1(
                 data["retryStageMetadata"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StageState:
+def _deserialize_cbor(data: dict) -> StageState:
     out: StageState = {}  # type: ignore[typeddict-item]
     if data.get("stageName") is not None:
         out["stage_name"] = data["stageName"]
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution
 
         out["inbound_execution"] = (
-            capo_codepipeline.types.stage_execution.deserialize_cbor(
+            capo_codepipeline.types.stage_execution._deserialize_cbor(
                 data["inboundExecution"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution_list
 
         out["inbound_executions"] = (
-            capo_codepipeline.types.stage_execution_list.deserialize_cbor(
+            capo_codepipeline.types.stage_execution_list._deserialize_cbor(
                 data["inboundExecutions"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.transition_state
 
         out["inbound_transition_state"] = (
-            capo_codepipeline.types.transition_state.deserialize_cbor(
+            capo_codepipeline.types.transition_state._deserialize_cbor(
                 data["inboundTransitionState"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.action_state_list
 
         out["action_states"] = (
-            capo_codepipeline.types.action_state_list.deserialize_cbor(
+            capo_codepipeline.types.action_state_list._deserialize_cbor(
                 data["actionStates"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.stage_execution.deserialize_cbor(
+            capo_codepipeline.types.stage_execution._deserialize_cbor(
                 data["latestExecution"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["before_entry_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_cbor(
+            capo_codepipeline.types.stage_condition_state._deserialize_cbor(
                 data["beforeEntryConditionState"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["on_success_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_cbor(
+            capo_codepipeline.types.stage_condition_state._deserialize_cbor(
                 data["onSuccessConditionState"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.stage_condition_state
 
         out["on_failure_condition_state"] = (
-            capo_codepipeline.types.stage_condition_state.deserialize_cbor(
+            capo_codepipeline.types.stage_condition_state._deserialize_cbor(
                 data["onFailureConditionState"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> StageState:
         import capo_codepipeline.types.retry_stage_metadata
 
         out["retry_stage_metadata"] = (
-            capo_codepipeline.types.retry_stage_metadata.deserialize_cbor(
+            capo_codepipeline.types.retry_stage_metadata._deserialize_cbor(
                 data["retryStageMetadata"]
             )
         )

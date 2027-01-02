@@ -11,7 +11,7 @@ ControlDomainInsightsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlDomainInsightsList:
+def _deserialize_json(data: list) -> ControlDomainInsightsList:
     import capo_auditmanager.types.control_domain_insights
 
     out: ControlDomainInsightsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ControlDomainInsightsList:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.control_domain_insights.deserialize_json(item)
+            capo_auditmanager.types.control_domain_insights._deserialize_json(item)
         )
     return out

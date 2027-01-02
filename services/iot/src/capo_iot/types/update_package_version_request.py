@@ -37,26 +37,26 @@ class UpdatePackageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageVersionRequest) -> dict:
+def _serialize_json(value: UpdatePackageVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "attributes" in value:
         import capo_iot.types.resource_attributes
 
-        out["attributes"] = capo_iot.types.resource_attributes.serialize_json(
+        out["attributes"] = capo_iot.types.resource_attributes._serialize_json(
             value["attributes"]
         )
     if "artifact" in value:
         import capo_iot.types.package_version_artifact
 
-        out["artifact"] = capo_iot.types.package_version_artifact.serialize_json(
+        out["artifact"] = capo_iot.types.package_version_artifact._serialize_json(
             value["artifact"]
         )
     if "action" in value:
         import capo_iot.types.package_version_action
 
-        out["action"] = capo_iot.types.package_version_action.serialize_json(
+        out["action"] = capo_iot.types.package_version_action._serialize_json(
             value["action"]
         )
     if "recipe" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: UpdatePackageVersionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePackageVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePackageVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

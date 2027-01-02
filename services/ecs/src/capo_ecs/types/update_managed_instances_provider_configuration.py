@@ -32,27 +32,27 @@ class UpdateManagedInstancesProviderConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateManagedInstancesProviderConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateManagedInstancesProviderConfiguration) -> dict:
     out: dict = {}
     out["infrastructureRoleArn"] = value["infrastructure_role_arn"]
     import capo_ecs.types.instance_launch_template_update
 
     out["instanceLaunchTemplate"] = (
-        capo_ecs.types.instance_launch_template_update.serialize_aws_json_1_1(
+        capo_ecs.types.instance_launch_template_update._serialize_aws_json_1_1(
             value["instance_launch_template"]
         )
     )
     if "propagate_tags" in value:
         import capo_ecs.types.propagate_mi_tags
 
-        out["propagateTags"] = capo_ecs.types.propagate_mi_tags.serialize_aws_json_1_1(
+        out["propagateTags"] = capo_ecs.types.propagate_mi_tags._serialize_aws_json_1_1(
             value["propagate_tags"]
         )
     if "infrastructure_optimization" in value:
         import capo_ecs.types.infrastructure_optimization
 
         out["infrastructureOptimization"] = (
-            capo_ecs.types.infrastructure_optimization.serialize_aws_json_1_1(
+            capo_ecs.types.infrastructure_optimization._serialize_aws_json_1_1(
                 value["infrastructure_optimization"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateManagedInstancesProviderConfiguration) -
         import capo_ecs.types.auto_repair_configuration
 
         out["autoRepairConfiguration"] = (
-            capo_ecs.types.auto_repair_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.auto_repair_configuration._serialize_aws_json_1_1(
                 value["auto_repair_configuration"]
             )
         )

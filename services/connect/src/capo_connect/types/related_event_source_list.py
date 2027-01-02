@@ -11,21 +11,21 @@ RelatedEventSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedEventSourceList) -> list:
+def _serialize_json(value: RelatedEventSourceList) -> list:
     import capo_connect.types.related_event_source
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.related_event_source.serialize_json(item))
+        out.append(capo_connect.types.related_event_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RelatedEventSourceList:
+def _deserialize_json(data: list) -> RelatedEventSourceList:
     import capo_connect.types.related_event_source
 
     out: RelatedEventSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.related_event_source.deserialize_json(item))
+        out.append(capo_connect.types.related_event_source._deserialize_json(item))
     return out

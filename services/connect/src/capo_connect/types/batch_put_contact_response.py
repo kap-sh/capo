@@ -21,13 +21,13 @@ class BatchPutContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutContactResponse:
+def _deserialize_json(data: dict) -> BatchPutContactResponse:
     out: BatchPutContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulRequestList") is not None:
         import capo_connect.types.successful_request_list
 
         out["successful_request_list"] = (
-            capo_connect.types.successful_request_list.deserialize_json(
+            capo_connect.types.successful_request_list._deserialize_json(
                 data["SuccessfulRequestList"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchPutContactResponse:
         import capo_connect.types.failed_request_list
 
         out["failed_request_list"] = (
-            capo_connect.types.failed_request_list.deserialize_json(
+            capo_connect.types.failed_request_list._deserialize_json(
                 data["FailedRequestList"]
             )
         )

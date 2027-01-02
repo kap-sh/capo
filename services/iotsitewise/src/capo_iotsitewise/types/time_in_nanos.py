@@ -17,7 +17,7 @@ class TimeInNanos(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeInNanos) -> dict:
+def _serialize_json(value: TimeInNanos) -> dict:
     out: dict = {}
     out["timeInSeconds"] = value["time_in_seconds"]
     if "offset_in_nanos" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: TimeInNanos) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimeInNanos:
+def _deserialize_json(data: dict) -> TimeInNanos:
     out: TimeInNanos = {}  # type: ignore[typeddict-item]
     if data.get("timeInSeconds") is not None:
         out["time_in_seconds"] = data["timeInSeconds"]

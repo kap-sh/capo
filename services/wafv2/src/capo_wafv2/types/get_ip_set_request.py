@@ -20,11 +20,11 @@ class GetIPSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIPSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetIPSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["Id"] = value["id"]
     return out

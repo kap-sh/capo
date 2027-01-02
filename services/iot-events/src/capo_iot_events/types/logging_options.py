@@ -25,25 +25,25 @@ class LoggingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingOptions) -> dict:
+def _serialize_json(value: LoggingOptions) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     import capo_iot_events.types.logging_level
 
-    out["level"] = capo_iot_events.types.logging_level.serialize_json(value["level"])
+    out["level"] = capo_iot_events.types.logging_level._serialize_json(value["level"])
     out["enabled"] = value.get("enabled", False)
     if "detector_debug_options" in value:
         import capo_iot_events.types.detector_debug_options
 
         out["detectorDebugOptions"] = (
-            capo_iot_events.types.detector_debug_options.serialize_json(
+            capo_iot_events.types.detector_debug_options._serialize_json(
                 value["detector_debug_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoggingOptions:
+def _deserialize_json(data: dict) -> LoggingOptions:
     out: LoggingOptions = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> LoggingOptions:
     if data.get("level") is not None:
         import capo_iot_events.types.logging_level
 
-        out["level"] = capo_iot_events.types.logging_level.deserialize_json(
+        out["level"] = capo_iot_events.types.logging_level._deserialize_json(
             data["level"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> LoggingOptions:
         import capo_iot_events.types.detector_debug_options
 
         out["detector_debug_options"] = (
-            capo_iot_events.types.detector_debug_options.deserialize_json(
+            capo_iot_events.types.detector_debug_options._deserialize_json(
                 data["detectorDebugOptions"]
             )
         )

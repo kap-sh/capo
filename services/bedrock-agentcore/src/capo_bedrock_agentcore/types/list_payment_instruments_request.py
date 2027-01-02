@@ -34,7 +34,7 @@ class ListPaymentInstrumentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPaymentInstrumentsRequest) -> dict:
+def _serialize_json(value: ListPaymentInstrumentsRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     if "payment_connector_id" in value:

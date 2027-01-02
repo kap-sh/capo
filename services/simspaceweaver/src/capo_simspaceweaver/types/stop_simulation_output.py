@@ -8,6 +8,6 @@ class StopSimulationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopSimulationOutput:
+def _deserialize_json(data: dict) -> StopSimulationOutput:
     out: StopSimulationOutput = {}  # type: ignore[typeddict-item]
     return out

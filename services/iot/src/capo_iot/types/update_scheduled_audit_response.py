@@ -16,7 +16,7 @@ class UpdateScheduledAuditResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateScheduledAuditResponse:
+def _deserialize_json(data: dict) -> UpdateScheduledAuditResponse:
     out: UpdateScheduledAuditResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAuditArn") is not None:
         out["scheduled_audit_arn"] = data["scheduledAuditArn"]

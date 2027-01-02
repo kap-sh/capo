@@ -17,13 +17,13 @@ class Policy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Policy:
+def _deserialize_aws_json_1_1(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummary") is not None:
         import capo_organizations.types.policy_summary
 
         out["policy_summary"] = (
-            capo_organizations.types.policy_summary.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_summary._deserialize_aws_json_1_1(
                 data["PolicySummary"]
             )
         )

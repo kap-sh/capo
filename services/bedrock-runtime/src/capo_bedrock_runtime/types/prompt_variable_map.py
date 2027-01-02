@@ -11,12 +11,12 @@ PromptVariableMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PromptVariableMap) -> dict:
+def _serialize_json(input_to_serialize: PromptVariableMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_runtime.types.prompt_variable_values
 
-        out[key] = capo_bedrock_runtime.types.prompt_variable_values.serialize_json(
+        out[key] = capo_bedrock_runtime.types.prompt_variable_values._serialize_json(
             value
         )
     return out

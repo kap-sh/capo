@@ -21,7 +21,7 @@ class PutResourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourceConfiguration) -> dict:
+def _serialize_json(value: PutResourceConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: PutResourceConfiguration) -> dict:
     import capo_datazone.types.resource_configuration_parameter_map
 
     out["parameters"] = (
-        capo_datazone.types.resource_configuration_parameter_map.serialize_json(
+        capo_datazone.types.resource_configuration_parameter_map._serialize_json(
             value["parameters"]
         )
     )

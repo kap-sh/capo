@@ -22,14 +22,14 @@ class CancelReplayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CancelReplayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CancelReplayResponse:
     out: CancelReplayResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplayArn") is not None:
         out["replay_arn"] = data["ReplayArn"]
     if data.get("State") is not None:
         import capo_eventbridge.types.replay_state
 
-        out["state"] = capo_eventbridge.types.replay_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.replay_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateReason") is not None:

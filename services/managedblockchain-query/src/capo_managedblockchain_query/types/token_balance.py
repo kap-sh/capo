@@ -34,13 +34,13 @@ class TokenBalance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenBalance:
+def _deserialize_json(data: dict) -> TokenBalance:
     out: TokenBalance = {}  # type: ignore[typeddict-item]
     if data.get("ownerIdentifier") is not None:
         import capo_managedblockchain_query.types.owner_identifier
 
         out["owner_identifier"] = (
-            capo_managedblockchain_query.types.owner_identifier.deserialize_json(
+            capo_managedblockchain_query.types.owner_identifier._deserialize_json(
                 data["ownerIdentifier"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_managedblockchain_query.types.token_identifier
 
         out["token_identifier"] = (
-            capo_managedblockchain_query.types.token_identifier.deserialize_json(
+            capo_managedblockchain_query.types.token_identifier._deserialize_json(
                 data["tokenIdentifier"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["at_blockchain_instant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._deserialize_json(
                 data["atBlockchainInstant"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["last_updated_time"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._deserialize_json(
                 data["lastUpdatedTime"]
             )
         )

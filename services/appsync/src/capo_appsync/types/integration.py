@@ -17,19 +17,19 @@ class Integration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Integration) -> dict:
+def _serialize_json(value: Integration) -> dict:
     out: dict = {}
     out["dataSourceName"] = value["data_source_name"]
     if "lambda_config" in value:
         import capo_appsync.types.lambda_config
 
-        out["lambdaConfig"] = capo_appsync.types.lambda_config.serialize_json(
+        out["lambdaConfig"] = capo_appsync.types.lambda_config._serialize_json(
             value["lambda_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Integration:
+def _deserialize_json(data: dict) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceName") is not None:
         out["data_source_name"] = data["dataSourceName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Integration:
     if data.get("lambdaConfig") is not None:
         import capo_appsync.types.lambda_config
 
-        out["lambda_config"] = capo_appsync.types.lambda_config.deserialize_json(
+        out["lambda_config"] = capo_appsync.types.lambda_config._deserialize_json(
             data["lambdaConfig"]
         )
     return out

@@ -112,7 +112,7 @@ FlowNodeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNodeConfiguration) -> dict:
+def _serialize_json(value: FlowNodeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FlowNodeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -121,7 +121,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.input_flow_node_configuration
 
         return {
-            "input": capo_bedrock_agent.types.input_flow_node_configuration.serialize_json(
+            "input": capo_bedrock_agent.types.input_flow_node_configuration._serialize_json(
                 value["input"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.output_flow_node_configuration
 
         return {
-            "output": capo_bedrock_agent.types.output_flow_node_configuration.serialize_json(
+            "output": capo_bedrock_agent.types.output_flow_node_configuration._serialize_json(
                 value["output"]
             )
         }
@@ -137,7 +137,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.knowledge_base_flow_node_configuration
 
         return {
-            "knowledgeBase": capo_bedrock_agent.types.knowledge_base_flow_node_configuration.serialize_json(
+            "knowledgeBase": capo_bedrock_agent.types.knowledge_base_flow_node_configuration._serialize_json(
                 value["knowledgeBase"]
             )
         }
@@ -145,7 +145,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.condition_flow_node_configuration
 
         return {
-            "condition": capo_bedrock_agent.types.condition_flow_node_configuration.serialize_json(
+            "condition": capo_bedrock_agent.types.condition_flow_node_configuration._serialize_json(
                 value["condition"]
             )
         }
@@ -153,7 +153,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.lex_flow_node_configuration
 
         return {
-            "lex": capo_bedrock_agent.types.lex_flow_node_configuration.serialize_json(
+            "lex": capo_bedrock_agent.types.lex_flow_node_configuration._serialize_json(
                 value["lex"]
             )
         }
@@ -161,7 +161,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_flow_node_configuration
 
         return {
-            "prompt": capo_bedrock_agent.types.prompt_flow_node_configuration.serialize_json(
+            "prompt": capo_bedrock_agent.types.prompt_flow_node_configuration._serialize_json(
                 value["prompt"]
             )
         }
@@ -169,7 +169,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.lambda_function_flow_node_configuration
 
         return {
-            "lambdaFunction": capo_bedrock_agent.types.lambda_function_flow_node_configuration.serialize_json(
+            "lambdaFunction": capo_bedrock_agent.types.lambda_function_flow_node_configuration._serialize_json(
                 value["lambdaFunction"]
             )
         }
@@ -177,7 +177,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.storage_flow_node_configuration
 
         return {
-            "storage": capo_bedrock_agent.types.storage_flow_node_configuration.serialize_json(
+            "storage": capo_bedrock_agent.types.storage_flow_node_configuration._serialize_json(
                 value["storage"]
             )
         }
@@ -185,7 +185,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.agent_flow_node_configuration
 
         return {
-            "agent": capo_bedrock_agent.types.agent_flow_node_configuration.serialize_json(
+            "agent": capo_bedrock_agent.types.agent_flow_node_configuration._serialize_json(
                 value["agent"]
             )
         }
@@ -193,7 +193,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.retrieval_flow_node_configuration
 
         return {
-            "retrieval": capo_bedrock_agent.types.retrieval_flow_node_configuration.serialize_json(
+            "retrieval": capo_bedrock_agent.types.retrieval_flow_node_configuration._serialize_json(
                 value["retrieval"]
             )
         }
@@ -201,7 +201,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.iterator_flow_node_configuration
 
         return {
-            "iterator": capo_bedrock_agent.types.iterator_flow_node_configuration.serialize_json(
+            "iterator": capo_bedrock_agent.types.iterator_flow_node_configuration._serialize_json(
                 value["iterator"]
             )
         }
@@ -209,7 +209,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.collector_flow_node_configuration
 
         return {
-            "collector": capo_bedrock_agent.types.collector_flow_node_configuration.serialize_json(
+            "collector": capo_bedrock_agent.types.collector_flow_node_configuration._serialize_json(
                 value["collector"]
             )
         }
@@ -217,7 +217,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.inline_code_flow_node_configuration
 
         return {
-            "inlineCode": capo_bedrock_agent.types.inline_code_flow_node_configuration.serialize_json(
+            "inlineCode": capo_bedrock_agent.types.inline_code_flow_node_configuration._serialize_json(
                 value["inlineCode"]
             )
         }
@@ -225,7 +225,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.loop_flow_node_configuration
 
         return {
-            "loop": capo_bedrock_agent.types.loop_flow_node_configuration.serialize_json(
+            "loop": capo_bedrock_agent.types.loop_flow_node_configuration._serialize_json(
                 value["loop"]
             )
         }
@@ -233,7 +233,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.loop_input_flow_node_configuration
 
         return {
-            "loopInput": capo_bedrock_agent.types.loop_input_flow_node_configuration.serialize_json(
+            "loopInput": capo_bedrock_agent.types.loop_input_flow_node_configuration._serialize_json(
                 value["loopInput"]
             )
         }
@@ -241,7 +241,7 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         import capo_bedrock_agent.types.loop_controller_flow_node_configuration
 
         return {
-            "loopController": capo_bedrock_agent.types.loop_controller_flow_node_configuration.serialize_json(
+            "loopController": capo_bedrock_agent.types.loop_controller_flow_node_configuration._serialize_json(
                 value["loopController"]
             )
         }
@@ -249,12 +249,12 @@ def serialize_json(value: FlowNodeConfiguration) -> dict:
         raise SerializationError("FlowNodeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> FlowNodeConfiguration:
+def _deserialize_json(data: dict) -> FlowNodeConfiguration:
     if data.get("input") is not None:
         import capo_bedrock_agent.types.input_flow_node_configuration
 
         return {
-            "input": capo_bedrock_agent.types.input_flow_node_configuration.deserialize_json(
+            "input": capo_bedrock_agent.types.input_flow_node_configuration._deserialize_json(
                 data["input"]
             )
         }
@@ -262,7 +262,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.output_flow_node_configuration
 
         return {
-            "output": capo_bedrock_agent.types.output_flow_node_configuration.deserialize_json(
+            "output": capo_bedrock_agent.types.output_flow_node_configuration._deserialize_json(
                 data["output"]
             )
         }
@@ -270,7 +270,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.knowledge_base_flow_node_configuration
 
         return {
-            "knowledgeBase": capo_bedrock_agent.types.knowledge_base_flow_node_configuration.deserialize_json(
+            "knowledgeBase": capo_bedrock_agent.types.knowledge_base_flow_node_configuration._deserialize_json(
                 data["knowledgeBase"]
             )
         }
@@ -278,7 +278,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.condition_flow_node_configuration
 
         return {
-            "condition": capo_bedrock_agent.types.condition_flow_node_configuration.deserialize_json(
+            "condition": capo_bedrock_agent.types.condition_flow_node_configuration._deserialize_json(
                 data["condition"]
             )
         }
@@ -286,7 +286,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.lex_flow_node_configuration
 
         return {
-            "lex": capo_bedrock_agent.types.lex_flow_node_configuration.deserialize_json(
+            "lex": capo_bedrock_agent.types.lex_flow_node_configuration._deserialize_json(
                 data["lex"]
             )
         }
@@ -294,7 +294,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.prompt_flow_node_configuration
 
         return {
-            "prompt": capo_bedrock_agent.types.prompt_flow_node_configuration.deserialize_json(
+            "prompt": capo_bedrock_agent.types.prompt_flow_node_configuration._deserialize_json(
                 data["prompt"]
             )
         }
@@ -302,7 +302,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.lambda_function_flow_node_configuration
 
         return {
-            "lambdaFunction": capo_bedrock_agent.types.lambda_function_flow_node_configuration.deserialize_json(
+            "lambdaFunction": capo_bedrock_agent.types.lambda_function_flow_node_configuration._deserialize_json(
                 data["lambdaFunction"]
             )
         }
@@ -310,7 +310,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.storage_flow_node_configuration
 
         return {
-            "storage": capo_bedrock_agent.types.storage_flow_node_configuration.deserialize_json(
+            "storage": capo_bedrock_agent.types.storage_flow_node_configuration._deserialize_json(
                 data["storage"]
             )
         }
@@ -318,7 +318,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.agent_flow_node_configuration
 
         return {
-            "agent": capo_bedrock_agent.types.agent_flow_node_configuration.deserialize_json(
+            "agent": capo_bedrock_agent.types.agent_flow_node_configuration._deserialize_json(
                 data["agent"]
             )
         }
@@ -326,7 +326,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.retrieval_flow_node_configuration
 
         return {
-            "retrieval": capo_bedrock_agent.types.retrieval_flow_node_configuration.deserialize_json(
+            "retrieval": capo_bedrock_agent.types.retrieval_flow_node_configuration._deserialize_json(
                 data["retrieval"]
             )
         }
@@ -334,7 +334,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.iterator_flow_node_configuration
 
         return {
-            "iterator": capo_bedrock_agent.types.iterator_flow_node_configuration.deserialize_json(
+            "iterator": capo_bedrock_agent.types.iterator_flow_node_configuration._deserialize_json(
                 data["iterator"]
             )
         }
@@ -342,7 +342,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.collector_flow_node_configuration
 
         return {
-            "collector": capo_bedrock_agent.types.collector_flow_node_configuration.deserialize_json(
+            "collector": capo_bedrock_agent.types.collector_flow_node_configuration._deserialize_json(
                 data["collector"]
             )
         }
@@ -350,7 +350,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.inline_code_flow_node_configuration
 
         return {
-            "inlineCode": capo_bedrock_agent.types.inline_code_flow_node_configuration.deserialize_json(
+            "inlineCode": capo_bedrock_agent.types.inline_code_flow_node_configuration._deserialize_json(
                 data["inlineCode"]
             )
         }
@@ -358,7 +358,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.loop_flow_node_configuration
 
         return {
-            "loop": capo_bedrock_agent.types.loop_flow_node_configuration.deserialize_json(
+            "loop": capo_bedrock_agent.types.loop_flow_node_configuration._deserialize_json(
                 data["loop"]
             )
         }
@@ -366,7 +366,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.loop_input_flow_node_configuration
 
         return {
-            "loopInput": capo_bedrock_agent.types.loop_input_flow_node_configuration.deserialize_json(
+            "loopInput": capo_bedrock_agent.types.loop_input_flow_node_configuration._deserialize_json(
                 data["loopInput"]
             )
         }
@@ -374,7 +374,7 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         import capo_bedrock_agent.types.loop_controller_flow_node_configuration
 
         return {
-            "loopController": capo_bedrock_agent.types.loop_controller_flow_node_configuration.deserialize_json(
+            "loopController": capo_bedrock_agent.types.loop_controller_flow_node_configuration._deserialize_json(
                 data["loopController"]
             )
         }
@@ -387,13 +387,13 @@ def deserialize_json(data: dict) -> FlowNodeConfiguration:
         raise DeserializationError("FlowNodeConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledgeBase" in value:
         import capo_bedrock_agent.types.knowledge_base_flow_node_configuration
 
         out["knowledgeBase"] = (
-            capo_bedrock_agent.types.knowledge_base_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_flow_node_configuration._redact_sensitive(
                 value["knowledgeBase"]
             )
         )
@@ -401,7 +401,7 @@ def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.condition_flow_node_configuration
 
         out["condition"] = (
-            capo_bedrock_agent.types.condition_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.condition_flow_node_configuration._redact_sensitive(
                 value["condition"]
             )
         )
@@ -409,7 +409,7 @@ def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.prompt_flow_node_configuration
 
         out["prompt"] = (
-            capo_bedrock_agent.types.prompt_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.prompt_flow_node_configuration._redact_sensitive(
                 value["prompt"]
             )
         )
@@ -417,7 +417,7 @@ def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.inline_code_flow_node_configuration
 
         out["inlineCode"] = (
-            capo_bedrock_agent.types.inline_code_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.inline_code_flow_node_configuration._redact_sensitive(
                 value["inlineCode"]
             )
         )
@@ -425,7 +425,7 @@ def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.loop_flow_node_configuration
 
         out["loop"] = (
-            capo_bedrock_agent.types.loop_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.loop_flow_node_configuration._redact_sensitive(
                 value["loop"]
             )
         )
@@ -433,7 +433,7 @@ def redact_sensitive(value: FlowNodeConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.loop_controller_flow_node_configuration
 
         out["loopController"] = (
-            capo_bedrock_agent.types.loop_controller_flow_node_configuration.redact_sensitive(
+            capo_bedrock_agent.types.loop_controller_flow_node_configuration._redact_sensitive(
                 value["loopController"]
             )
         )

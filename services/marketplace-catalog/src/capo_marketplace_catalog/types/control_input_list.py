@@ -11,10 +11,10 @@ ControlInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlInputList) -> list:
+def _serialize_json(value: ControlInputList) -> list:
     import capo_marketplace_catalog.types.control_input
 
     out: list = []
     for item in value:
-        out.append(capo_marketplace_catalog.types.control_input.serialize_json(item))
+        out.append(capo_marketplace_catalog.types.control_input._serialize_json(item))
     return out

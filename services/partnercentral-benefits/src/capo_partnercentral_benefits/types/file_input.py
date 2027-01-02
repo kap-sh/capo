@@ -16,7 +16,7 @@ class FileInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FileInput) -> dict:
+def _serialize_aws_json_1_0(value: FileInput) -> dict:
     out: dict = {}
     out["FileURI"] = value["file_uri"]
     if "business_use_case" in value:

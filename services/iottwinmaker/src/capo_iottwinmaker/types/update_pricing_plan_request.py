@@ -17,13 +17,13 @@ class UpdatePricingPlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePricingPlanRequest) -> dict:
+def _serialize_json(value: UpdatePricingPlanRequest) -> dict:
     out: dict = {}
     out["pricingMode"] = value["pricing_mode"]
     if "bundle_names" in value:
         import capo_iottwinmaker.types.pricing_bundles
 
-        out["bundleNames"] = capo_iottwinmaker.types.pricing_bundles.serialize_json(
+        out["bundleNames"] = capo_iottwinmaker.types.pricing_bundles._serialize_json(
             value["bundle_names"]
         )
     return out

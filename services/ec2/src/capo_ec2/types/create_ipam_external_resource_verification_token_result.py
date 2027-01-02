@@ -18,7 +18,7 @@ class CreateIpamExternalResourceVerificationTokenResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CreateIpamExternalResourceVerificationTokenResult:
     out: CreateIpamExternalResourceVerificationTokenResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.ipam_external_resource_verification_token
 
         out["ipam_external_resource_verification_token"] = (
-            capo_ec2.types.ipam_external_resource_verification_token.deserialize_ec2_query(
+            capo_ec2.types.ipam_external_resource_verification_token._deserialize_ec2_query(
                 child_ipam_external_resource_verification_token
             )
         )

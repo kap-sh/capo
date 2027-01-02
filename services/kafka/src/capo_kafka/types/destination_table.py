@@ -19,7 +19,7 @@ class DestinationTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTable) -> dict:
+def _serialize_json(value: DestinationTable) -> dict:
     out: dict = {}
     if "destination_database_name" in value:
         out["destinationDatabaseName"] = value["destination_database_name"]
@@ -28,13 +28,13 @@ def serialize_json(value: DestinationTable) -> dict:
     if "partition_spec" in value:
         import capo_kafka.types.partition_spec
 
-        out["partitionSpec"] = capo_kafka.types.partition_spec.serialize_json(
+        out["partitionSpec"] = capo_kafka.types.partition_spec._serialize_json(
             value["partition_spec"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationTable:
+def _deserialize_json(data: dict) -> DestinationTable:
     out: DestinationTable = {}  # type: ignore[typeddict-item]
     if data.get("destinationDatabaseName") is not None:
         out["destination_database_name"] = data["destinationDatabaseName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DestinationTable:
     if data.get("partitionSpec") is not None:
         import capo_kafka.types.partition_spec
 
-        out["partition_spec"] = capo_kafka.types.partition_spec.deserialize_json(
+        out["partition_spec"] = capo_kafka.types.partition_spec._deserialize_json(
             data["partitionSpec"]
         )
     return out

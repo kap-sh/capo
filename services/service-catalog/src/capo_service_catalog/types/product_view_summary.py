@@ -49,7 +49,7 @@ class ProductViewSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
     out: ProductViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
     if data.get("Type") is not None:
         import capo_service_catalog.types.product_type
 
-        out["type"] = capo_service_catalog.types.product_type.deserialize_aws_json_1_1(
+        out["type"] = capo_service_catalog.types.product_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Distributor") is not None:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProductViewSummary:
+def _deserialize_cbor(data: dict) -> ProductViewSummary:
     out: ProductViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> ProductViewSummary:
     if data.get("Type") is not None:
         import capo_service_catalog.types.product_type
 
-        out["type"] = capo_service_catalog.types.product_type.deserialize_cbor(
+        out["type"] = capo_service_catalog.types.product_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Distributor") is not None:

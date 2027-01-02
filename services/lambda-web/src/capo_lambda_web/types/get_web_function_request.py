@@ -14,6 +14,6 @@ class GetWebFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWebFunctionRequest) -> dict:
+def _serialize_json(value: GetWebFunctionRequest) -> dict:
     out: dict = {}
     return out

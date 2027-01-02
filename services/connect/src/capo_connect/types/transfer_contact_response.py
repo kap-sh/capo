@@ -17,7 +17,7 @@ class TransferContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransferContactResponse:
+def _deserialize_json(data: dict) -> TransferContactResponse:
     out: TransferContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]

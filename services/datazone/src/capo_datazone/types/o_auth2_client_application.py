@@ -11,7 +11,7 @@ class OAuth2ClientApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2ClientApplication) -> dict:
+def _serialize_json(value: OAuth2ClientApplication) -> dict:
     out: dict = {}
     if "user_managed_client_application_client_id" in value:
         out["userManagedClientApplicationClientId"] = value[
@@ -24,7 +24,7 @@ def serialize_json(value: OAuth2ClientApplication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuth2ClientApplication:
+def _deserialize_json(data: dict) -> OAuth2ClientApplication:
     out: OAuth2ClientApplication = {}  # type: ignore[typeddict-item]
     if data.get("userManagedClientApplicationClientId") is not None:
         out["user_managed_client_application_client_id"] = data[

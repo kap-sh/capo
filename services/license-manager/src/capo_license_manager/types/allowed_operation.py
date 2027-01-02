@@ -15,9 +15,9 @@ AllowedOperation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowedOperation) -> str:
+def _serialize_aws_json_1_1(value: AllowedOperation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AllowedOperation:
+def _deserialize_aws_json_1_1(data: str) -> AllowedOperation:
     return cast(AllowedOperation, data)

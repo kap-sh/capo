@@ -55,7 +55,7 @@ class CreateAgenticPersonaConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> d
     import capo_workspaces.types.agentic_model_id_list
 
     out["ModelIds"] = (
-        capo_workspaces.types.agentic_model_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.agentic_model_id_list._serialize_aws_json_1_1(
             value["model_ids"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> d
         import capo_workspaces.types.agentic_connector_id_list
 
         out["AgenticConnectorIds"] = (
-            capo_workspaces.types.agentic_connector_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_id_list._serialize_aws_json_1_1(
                 value["agentic_connector_ids"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> d
         import capo_workspaces.types.agentic_context_id_list
 
         out["AgenticContextIds"] = (
-            capo_workspaces.types.agentic_context_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_id_list._serialize_aws_json_1_1(
                 value["agentic_context_ids"]
             )
         )
@@ -93,21 +93,21 @@ def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> d
         import capo_workspaces.types.agentic_management_mode
 
         out["AgenticManagementMode"] = (
-            capo_workspaces.types.agentic_management_mode.serialize_aws_json_1_1(
+            capo_workspaces.types.agentic_management_mode._serialize_aws_json_1_1(
                 value["agentic_management_mode"]
             )
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -116,14 +116,14 @@ def serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
         out["Description"] = value["description"]
     import capo_workspaces.types.agentic_model_id_list
 
-    out["ModelIds"] = capo_workspaces.types.agentic_model_id_list.serialize_cbor(
+    out["ModelIds"] = capo_workspaces.types.agentic_model_id_list._serialize_cbor(
         value["model_ids"]
     )
     if "agentic_connector_ids" in value:
         import capo_workspaces.types.agentic_connector_id_list
 
         out["AgenticConnectorIds"] = (
-            capo_workspaces.types.agentic_connector_id_list.serialize_cbor(
+            capo_workspaces.types.agentic_connector_id_list._serialize_cbor(
                 value["agentic_connector_ids"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
         import capo_workspaces.types.agentic_context_id_list
 
         out["AgenticContextIds"] = (
-            capo_workspaces.types.agentic_context_id_list.serialize_cbor(
+            capo_workspaces.types.agentic_context_id_list._serialize_cbor(
                 value["agentic_context_ids"]
             )
         )
@@ -143,12 +143,12 @@ def serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
         import capo_workspaces.types.agentic_management_mode
 
         out["AgenticManagementMode"] = (
-            capo_workspaces.types.agentic_management_mode.serialize_cbor(
+            capo_workspaces.types.agentic_management_mode._serialize_cbor(
                 value["agentic_management_mode"]
             )
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     return out

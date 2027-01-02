@@ -22,13 +22,13 @@ class ListLocationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLocationsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListLocationsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_gamelift.types.location_filter_list
 
         out["Filters"] = (
-            capo_gamelift.types.location_filter_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: ListLocationsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLocationsInput) -> dict:
+def _serialize_cbor(value: ListLocationsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_gamelift.types.location_filter_list
 
-        out["Filters"] = capo_gamelift.types.location_filter_list.serialize_cbor(
+        out["Filters"] = capo_gamelift.types.location_filter_list._serialize_cbor(
             value["filters"]
         )
     if "limit" in value:

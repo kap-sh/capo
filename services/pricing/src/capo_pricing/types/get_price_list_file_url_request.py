@@ -17,7 +17,7 @@ class GetPriceListFileUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPriceListFileUrlRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPriceListFileUrlRequest) -> dict:
     out: dict = {}
     out["PriceListArn"] = value["price_list_arn"]
     out["FileFormat"] = value["file_format"]

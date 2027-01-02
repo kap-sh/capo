@@ -28,19 +28,19 @@ class CreateTrainingDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrainingDatasetRequest) -> dict:
+def _serialize_json(value: CreateTrainingDatasetRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["roleArn"] = value["role_arn"]
     import capo_cleanroomsml.types.dataset_list
 
-    out["trainingData"] = capo_cleanroomsml.types.dataset_list.serialize_json(
+    out["trainingData"] = capo_cleanroomsml.types.dataset_list._serialize_json(
         value["training_data"]
     )
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     if "description" in value:
         out["description"] = value["description"]
     return out

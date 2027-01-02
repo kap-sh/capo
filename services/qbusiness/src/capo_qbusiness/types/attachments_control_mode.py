@@ -9,9 +9,9 @@ AttachmentsControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentsControlMode) -> str:
+def _serialize_json(value: AttachmentsControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AttachmentsControlMode:
+def _deserialize_json(data: str) -> AttachmentsControlMode:
     return cast(AttachmentsControlMode, data)

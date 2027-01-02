@@ -8,9 +8,9 @@ NatGatewayApplianceType: TypeAlias = Literal["network-firewall-proxy",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> NatGatewayApplianceType:
+def _from_ec2_query_text(text: str) -> NatGatewayApplianceType:
     return cast(NatGatewayApplianceType, text)
 
 
-def deserialize_ec2_query(el: Element) -> NatGatewayApplianceType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> NatGatewayApplianceType:
+    return _from_ec2_query_text(el.text or "")

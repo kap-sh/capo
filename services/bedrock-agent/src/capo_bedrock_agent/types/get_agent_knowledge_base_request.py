@@ -19,6 +19,6 @@ class GetAgentKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: GetAgentKnowledgeBaseRequest) -> dict:
     out: dict = {}
     return out

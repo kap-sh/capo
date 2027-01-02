@@ -13,9 +13,9 @@ TargetAdministrativeOverrideStateEnum: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> TargetAdministrativeOverrideStateEnum:
+def _from_query_text(text: str) -> TargetAdministrativeOverrideStateEnum:
     return cast(TargetAdministrativeOverrideStateEnum, text)
 
 
-def deserialize_query(el: Element) -> TargetAdministrativeOverrideStateEnum:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> TargetAdministrativeOverrideStateEnum:
+    return _from_query_text(el.text or "")

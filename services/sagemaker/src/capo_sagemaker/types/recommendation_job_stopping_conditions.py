@@ -24,7 +24,7 @@ class RecommendationJobStoppingConditions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobStoppingConditions) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobStoppingConditions) -> dict:
     out: dict = {}
     if "max_invocations" in value:
         out["MaxInvocations"] = value["max_invocations"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: RecommendationJobStoppingConditions) -> dict:
         import capo_sagemaker.types.model_latency_thresholds
 
         out["ModelLatencyThresholds"] = (
-            capo_sagemaker.types.model_latency_thresholds.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_latency_thresholds._serialize_aws_json_1_1(
                 value["model_latency_thresholds"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: RecommendationJobStoppingConditions) -> dict:
         import capo_sagemaker.types.flat_invocations
 
         out["FlatInvocations"] = (
-            capo_sagemaker.types.flat_invocations.serialize_aws_json_1_1(
+            capo_sagemaker.types.flat_invocations._serialize_aws_json_1_1(
                 value["flat_invocations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobStoppingConditions:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobStoppingConditions:
     out: RecommendationJobStoppingConditions = {}  # type: ignore[typeddict-item]
     if data.get("MaxInvocations") is not None:
         out["max_invocations"] = data["MaxInvocations"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobStoppingConditions:
         import capo_sagemaker.types.model_latency_thresholds
 
         out["model_latency_thresholds"] = (
-            capo_sagemaker.types.model_latency_thresholds.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_latency_thresholds._deserialize_aws_json_1_1(
                 data["ModelLatencyThresholds"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobStoppingConditions:
         import capo_sagemaker.types.flat_invocations
 
         out["flat_invocations"] = (
-            capo_sagemaker.types.flat_invocations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.flat_invocations._deserialize_aws_json_1_1(
                 data["FlatInvocations"]
             )
         )

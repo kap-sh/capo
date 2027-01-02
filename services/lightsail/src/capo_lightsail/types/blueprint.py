@@ -45,7 +45,7 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Blueprint:
+def _deserialize_aws_json_1_1(data: dict) -> Blueprint:
     out: Blueprint = {}  # type: ignore[typeddict-item]
     if data.get("blueprintId") is not None:
         out["blueprint_id"] = data["blueprintId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
     if data.get("type") is not None:
         import capo_lightsail.types.blueprint_type
 
-        out["type"] = capo_lightsail.types.blueprint_type.deserialize_aws_json_1_1(
+        out["type"] = capo_lightsail.types.blueprint_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("description") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
         import capo_lightsail.types.instance_platform
 
         out["platform"] = (
-            capo_lightsail.types.instance_platform.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_platform._deserialize_aws_json_1_1(
                 data["platform"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> Blueprint:
         import capo_lightsail.types.app_category
 
         out["app_category"] = (
-            capo_lightsail.types.app_category.deserialize_aws_json_1_1(
+            capo_lightsail.types.app_category._deserialize_aws_json_1_1(
                 data["appCategory"]
             )
         )

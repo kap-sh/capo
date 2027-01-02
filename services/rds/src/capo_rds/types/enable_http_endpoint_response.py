@@ -19,7 +19,7 @@ class EnableHttpEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnableHttpEndpointResponse:
+def _deserialize_query(el: Element) -> EnableHttpEndpointResponse:
     out: EnableHttpEndpointResponse = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:

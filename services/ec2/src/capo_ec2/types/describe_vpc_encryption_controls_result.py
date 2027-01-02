@@ -21,14 +21,14 @@ class DescribeVpcEncryptionControlsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcEncryptionControlsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcEncryptionControlsResult:
     out: DescribeVpcEncryptionControlsResult = {}  # type: ignore[typeddict-item]
     child_vpc_encryption_controls = el.find("vpcEncryptionControlSet")
     if child_vpc_encryption_controls is not None:
         import capo_ec2.types.vpc_encryption_control_list
 
         out["vpc_encryption_controls"] = (
-            capo_ec2.types.vpc_encryption_control_list.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_list._deserialize_ec2_query(
                 child_vpc_encryption_controls
             )
         )

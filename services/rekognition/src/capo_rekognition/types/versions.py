@@ -16,7 +16,7 @@ class Versions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Versions) -> dict:
+def _serialize_aws_json_1_1(value: Versions) -> dict:
     out: dict = {}
     if "minimum" in value:
         out["Minimum"] = value["minimum"]

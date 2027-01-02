@@ -23,7 +23,7 @@ class OpportunitySearchTeamMember(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchTeamMember:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchTeamMember:
     out: OpportunitySearchTeamMember = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:
         out["first_name"] = data["FirstName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchTeamMember:
     return out
 
 
-def redact_sensitive(value: OpportunitySearchTeamMember) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchTeamMember) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

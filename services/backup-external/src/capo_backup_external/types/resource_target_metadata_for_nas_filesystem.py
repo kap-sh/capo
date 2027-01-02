@@ -8,6 +8,6 @@ class ResourceTargetMetadataForNasFilesystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetMetadataForNasFilesystem:
+def _deserialize_json(data: dict) -> ResourceTargetMetadataForNasFilesystem:
     out: ResourceTargetMetadataForNasFilesystem = {}  # type: ignore[typeddict-item]
     return out

@@ -46,26 +46,26 @@ class SparklinesOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparklinesOptions) -> dict:
+def _serialize_json(value: SparklinesOptions) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.dimension_field
 
-    out["XAxisField"] = capo_quicksight.types.dimension_field.serialize_json(
+    out["XAxisField"] = capo_quicksight.types.dimension_field._serialize_json(
         value["x_axis_field"]
     )
     if "y_axis_behavior" in value:
         import capo_quicksight.types.sparkline_axis_behavior
 
         out["YAxisBehavior"] = (
-            capo_quicksight.types.sparkline_axis_behavior.serialize_json(
+            capo_quicksight.types.sparkline_axis_behavior._serialize_json(
                 value["y_axis_behavior"]
             )
         )
     if "visual_type" in value:
         import capo_quicksight.types.sparkline_visual_type
 
-        out["VisualType"] = capo_quicksight.types.sparkline_visual_type.serialize_json(
+        out["VisualType"] = capo_quicksight.types.sparkline_visual_type._serialize_json(
             value["visual_type"]
         )
     if "line_color" in value:
@@ -74,7 +74,7 @@ def serialize_json(value: SparklinesOptions) -> dict:
         import capo_quicksight.types.line_interpolation
 
         out["LineInterpolation"] = (
-            capo_quicksight.types.line_interpolation.serialize_json(
+            capo_quicksight.types.line_interpolation._serialize_json(
                 value["line_interpolation"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: SparklinesOptions) -> dict:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["AllPointsMarker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.serialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._serialize_json(
                 value["all_points_marker"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: SparklinesOptions) -> dict:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["MaxValueMarker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.serialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._serialize_json(
                 value["max_value_marker"]
             )
         )
@@ -98,14 +98,14 @@ def serialize_json(value: SparklinesOptions) -> dict:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["MinValueMarker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.serialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._serialize_json(
                 value["min_value_marker"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SparklinesOptions:
+def _deserialize_json(data: dict) -> SparklinesOptions:
     out: SparklinesOptions = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
     if data.get("XAxisField") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["x_axis_field"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["x_axis_field"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["XAxisField"]
         )
     else:
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.sparkline_axis_behavior
 
         out["y_axis_behavior"] = (
-            capo_quicksight.types.sparkline_axis_behavior.deserialize_json(
+            capo_quicksight.types.sparkline_axis_behavior._deserialize_json(
                 data["YAxisBehavior"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.sparkline_visual_type
 
         out["visual_type"] = (
-            capo_quicksight.types.sparkline_visual_type.deserialize_json(
+            capo_quicksight.types.sparkline_visual_type._deserialize_json(
                 data["VisualType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.line_interpolation
 
         out["line_interpolation"] = (
-            capo_quicksight.types.line_interpolation.deserialize_json(
+            capo_quicksight.types.line_interpolation._deserialize_json(
                 data["LineInterpolation"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["all_points_marker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.deserialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._deserialize_json(
                 data["AllPointsMarker"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["max_value_marker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.deserialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._deserialize_json(
                 data["MaxValueMarker"]
             )
         )
@@ -165,19 +165,19 @@ def deserialize_json(data: dict) -> SparklinesOptions:
         import capo_quicksight.types.line_chart_marker_style_settings
 
         out["min_value_marker"] = (
-            capo_quicksight.types.line_chart_marker_style_settings.deserialize_json(
+            capo_quicksight.types.line_chart_marker_style_settings._deserialize_json(
                 data["MinValueMarker"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SparklinesOptions) -> dict[str, Any]:
+def _redact_sensitive(value: SparklinesOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "x_axis_field" in value:
         import capo_quicksight.types.dimension_field
 
-        out["x_axis_field"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["x_axis_field"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["x_axis_field"]
         )
     return out

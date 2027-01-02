@@ -27,7 +27,7 @@ class SubmitFeedbackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubmitFeedbackRequest) -> dict:
+def _serialize_aws_json_1_1(value: SubmitFeedbackRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["QueryId"] = value["query_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SubmitFeedbackRequest) -> dict:
         import capo_kendra.types.click_feedback_list
 
         out["ClickFeedbackItems"] = (
-            capo_kendra.types.click_feedback_list.serialize_aws_json_1_1(
+            capo_kendra.types.click_feedback_list._serialize_aws_json_1_1(
                 value["click_feedback_items"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: SubmitFeedbackRequest) -> dict:
         import capo_kendra.types.relevance_feedback_list
 
         out["RelevanceFeedbackItems"] = (
-            capo_kendra.types.relevance_feedback_list.serialize_aws_json_1_1(
+            capo_kendra.types.relevance_feedback_list._serialize_aws_json_1_1(
                 value["relevance_feedback_items"]
             )
         )

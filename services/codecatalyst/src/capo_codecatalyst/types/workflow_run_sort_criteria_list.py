@@ -11,12 +11,12 @@ WorkflowRunSortCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowRunSortCriteriaList) -> list:
+def _serialize_json(value: WorkflowRunSortCriteriaList) -> list:
     import capo_codecatalyst.types.workflow_run_sort_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_codecatalyst.types.workflow_run_sort_criteria.serialize_json(item)
+            capo_codecatalyst.types.workflow_run_sort_criteria._serialize_json(item)
         )
     return out

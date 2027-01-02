@@ -21,7 +21,7 @@ class SmsMfaConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SmsMfaConfigType) -> dict:
+def _serialize_aws_json_1_1(value: SmsMfaConfigType) -> dict:
     out: dict = {}
     if "sms_authentication_message" in value:
         out["SmsAuthenticationMessage"] = value["sms_authentication_message"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: SmsMfaConfigType) -> dict:
         import capo_cognito_identity_provider.types.sms_configuration_type
 
         out["SmsConfiguration"] = (
-            capo_cognito_identity_provider.types.sms_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_configuration_type._serialize_aws_json_1_1(
                 value["sms_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SmsMfaConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> SmsMfaConfigType:
     out: SmsMfaConfigType = {}  # type: ignore[typeddict-item]
     if data.get("SmsAuthenticationMessage") is not None:
         out["sms_authentication_message"] = data["SmsAuthenticationMessage"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SmsMfaConfigType:
         import capo_cognito_identity_provider.types.sms_configuration_type
 
         out["sms_configuration"] = (
-            capo_cognito_identity_provider.types.sms_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_configuration_type._deserialize_aws_json_1_1(
                 data["SmsConfiguration"]
             )
         )

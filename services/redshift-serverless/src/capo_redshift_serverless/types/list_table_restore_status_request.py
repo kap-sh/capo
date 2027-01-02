@@ -22,7 +22,7 @@ class ListTableRestoreStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTableRestoreStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTableRestoreStatusRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

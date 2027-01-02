@@ -116,7 +116,7 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -125,11 +125,11 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicyEngine",
@@ -201,11 +201,11 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.get_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPolicyEngine", redact_output=_redact_output),
         )
@@ -270,7 +270,7 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -279,11 +279,11 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePolicyEngine",
@@ -349,11 +349,11 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.delete_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeletePolicyEngine", redact_output=_redact_output),
         )
@@ -413,11 +413,11 @@ class PolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_policy_engines_response
 
-            return capo_bedrock_agentcore_control.types.list_policy_engines_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_policy_engines_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPolicyEngines", redact_output=_redact_output),
         )
@@ -469,7 +469,7 @@ class PolicyEngineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPolicyEngineSummary")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_engine_summary_request.GetPolicyEngineSummaryRequest = {
@@ -523,7 +523,7 @@ class PolicyEngineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicyEngineSummaries")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_engine_summaries_request.ListPolicyEngineSummariesRequest = {}
@@ -605,7 +605,7 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -614,11 +614,11 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.create_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicyEngine",
@@ -691,11 +691,11 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.get_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPolicyEngine", redact_output=_redact_output),
         )
@@ -761,7 +761,7 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_request
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_request._redact_sensitive(
                 input_
             )
 
@@ -770,11 +770,11 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.update_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePolicyEngine",
@@ -841,11 +841,11 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.delete_policy_engine_response
 
-            return capo_bedrock_agentcore_control.types.delete_policy_engine_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.delete_policy_engine_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeletePolicyEngine", redact_output=_redact_output),
         )
@@ -906,11 +906,11 @@ class AsyncPolicyEngineResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_policy_engines_response
 
-            return capo_bedrock_agentcore_control.types.list_policy_engines_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_policy_engines_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListPolicyEngines", redact_output=_redact_output),
         )
@@ -963,7 +963,7 @@ class AsyncPolicyEngineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPolicyEngineSummary")
         )
         input_: capo_bedrock_agentcore_control.types.get_policy_engine_summary_request.GetPolicyEngineSummaryRequest = {
@@ -1018,7 +1018,7 @@ class AsyncPolicyEngineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicyEngineSummaries")
         )
         input_: capo_bedrock_agentcore_control.types.list_policy_engine_summaries_request.ListPolicyEngineSummariesRequest = {}

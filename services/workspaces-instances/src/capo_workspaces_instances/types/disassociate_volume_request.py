@@ -27,7 +27,7 @@ class DisassociateVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateVolumeRequest) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateVolumeRequest) -> dict:
     out: dict = {}
     out["WorkspaceInstanceId"] = value["workspace_instance_id"]
     out["VolumeId"] = value["volume_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: DisassociateVolumeRequest) -> dict:
         import capo_workspaces_instances.types.disassociate_mode_enum
 
         out["DisassociateMode"] = (
-            capo_workspaces_instances.types.disassociate_mode_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.disassociate_mode_enum._serialize_aws_json_1_0(
                 value["disassociate_mode"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: DisassociateVolumeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateVolumeRequest) -> dict:
+def _serialize_cbor(value: DisassociateVolumeRequest) -> dict:
     out: dict = {}
     out["WorkspaceInstanceId"] = value["workspace_instance_id"]
     out["VolumeId"] = value["volume_id"]
@@ -55,7 +55,7 @@ def serialize_cbor(value: DisassociateVolumeRequest) -> dict:
         import capo_workspaces_instances.types.disassociate_mode_enum
 
         out["DisassociateMode"] = (
-            capo_workspaces_instances.types.disassociate_mode_enum.serialize_cbor(
+            capo_workspaces_instances.types.disassociate_mode_enum._serialize_cbor(
                 value["disassociate_mode"]
             )
         )

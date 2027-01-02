@@ -10,5 +10,5 @@ RetrievedContextEntityType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RetrievedContextEntityType:
+def _deserialize_cbor(data: str) -> RetrievedContextEntityType:
     return cast(RetrievedContextEntityType, data)

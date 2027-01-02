@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResultTokenException":
-            raise capo_config_service.errors.invalid_result_token_exception.InvalidResultTokenException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_result_token_exception.InvalidResultTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchConfigRuleException":
-            raise capo_config_service.errors.no_such_config_rule_exception.NoSuchConfigRuleException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_config_rule_exception.NoSuchConfigRuleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_evaluations_response.PutEvaluationsResponse:
     out: capo_config_service.types.put_evaluations_response.PutEvaluationsResponse = (
-        capo_config_service.types.put_evaluations_response.deserialize_aws_json_1_1(
+        capo_config_service.types.put_evaluations_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_evaluations_response.PutEvaluationsResponse:
     out: capo_config_service.types.put_evaluations_response.PutEvaluationsResponse = (
-        capo_config_service.types.put_evaluations_response.deserialize_aws_json_1_1(
+        capo_config_service.types.put_evaluations_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutEvaluations"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_evaluations_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_evaluations_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

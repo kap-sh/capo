@@ -14,6 +14,6 @@ class FlushApiCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlushApiCacheRequest) -> dict:
+def _serialize_json(value: FlushApiCacheRequest) -> dict:
     out: dict = {}
     return out

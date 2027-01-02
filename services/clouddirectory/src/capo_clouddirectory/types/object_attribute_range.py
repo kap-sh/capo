@@ -19,19 +19,19 @@ class ObjectAttributeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttributeRange) -> dict:
+def _serialize_json(value: ObjectAttributeRange) -> dict:
     out: dict = {}
     if "attribute_key" in value:
         import capo_clouddirectory.types.attribute_key
 
-        out["AttributeKey"] = capo_clouddirectory.types.attribute_key.serialize_json(
+        out["AttributeKey"] = capo_clouddirectory.types.attribute_key._serialize_json(
             value["attribute_key"]
         )
     if "range" in value:
         import capo_clouddirectory.types.typed_attribute_value_range
 
         out["Range"] = (
-            capo_clouddirectory.types.typed_attribute_value_range.serialize_json(
+            capo_clouddirectory.types.typed_attribute_value_range._serialize_json(
                 value["range"]
             )
         )

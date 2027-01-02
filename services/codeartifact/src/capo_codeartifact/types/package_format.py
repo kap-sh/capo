@@ -15,9 +15,9 @@ PackageFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageFormat) -> str:
+def _serialize_json(value: PackageFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageFormat:
+def _deserialize_json(data: str) -> PackageFormat:
     return cast(PackageFormat, data)

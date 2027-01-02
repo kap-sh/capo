@@ -14,14 +14,14 @@ class S3ExportDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3ExportDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: S3ExportDestinationConfiguration) -> dict:
     out: dict = {}
     if "s3_location" in value:
         out["S3Location"] = value["s3_location"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3ExportDestinationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> S3ExportDestinationConfiguration:
     out: S3ExportDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Location") is not None:
         out["s3_location"] = data["S3Location"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_0(data: dict) -> S3ExportDestinationConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ExportDestinationConfiguration) -> dict:
+def _serialize_cbor(value: S3ExportDestinationConfiguration) -> dict:
     out: dict = {}
     if "s3_location" in value:
         out["S3Location"] = value["s3_location"]
     return out
 
 
-def deserialize_cbor(data: dict) -> S3ExportDestinationConfiguration:
+def _deserialize_cbor(data: dict) -> S3ExportDestinationConfiguration:
     out: S3ExportDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Location") is not None:
         out["s3_location"] = data["S3Location"]

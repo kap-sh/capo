@@ -35,7 +35,7 @@ class BusinessSupportAccountCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
     out: BusinessSupportAccountCharge = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
         import capo_billing.types.business_support_tier_charge_list
 
         out["tier_charges"] = (
-            capo_billing.types.business_support_tier_charge_list.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_tier_charge_list._deserialize_aws_json_1_0(
                 data["tierCharges"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
         import capo_billing.types.business_support_discount
 
         out["support_discount"] = (
-            capo_billing.types.business_support_discount.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_discount._deserialize_aws_json_1_0(
                 data["supportDiscount"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
         import capo_billing.types.business_support_service_spend_list
 
         out["support_eligible_spend_by_service"] = (
-            capo_billing.types.business_support_service_spend_list.deserialize_aws_json_1_0(
+            capo_billing.types.business_support_service_spend_list._deserialize_aws_json_1_0(
                 data["supportEligibleSpendByService"]
             )
         )

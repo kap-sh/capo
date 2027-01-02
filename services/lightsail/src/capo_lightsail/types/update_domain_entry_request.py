@@ -17,12 +17,12 @@ class UpdateDomainEntryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDomainEntryRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDomainEntryRequest) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     import capo_lightsail.types.domain_entry
 
-    out["domainEntry"] = capo_lightsail.types.domain_entry.serialize_aws_json_1_1(
+    out["domainEntry"] = capo_lightsail.types.domain_entry._serialize_aws_json_1_1(
         value["domain_entry"]
     )
     return out

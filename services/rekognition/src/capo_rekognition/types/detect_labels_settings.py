@@ -21,13 +21,13 @@ class DetectLabelsSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsSettings) -> dict:
+def _serialize_aws_json_1_1(value: DetectLabelsSettings) -> dict:
     out: dict = {}
     if "general_labels" in value:
         import capo_rekognition.types.general_labels_settings
 
         out["GeneralLabels"] = (
-            capo_rekognition.types.general_labels_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.general_labels_settings._serialize_aws_json_1_1(
                 value["general_labels"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DetectLabelsSettings) -> dict:
         import capo_rekognition.types.detect_labels_image_properties_settings
 
         out["ImageProperties"] = (
-            capo_rekognition.types.detect_labels_image_properties_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_image_properties_settings._serialize_aws_json_1_1(
                 value["image_properties"]
             )
         )

@@ -14,13 +14,13 @@ class RootStorage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RootStorage) -> dict:
+def _serialize_aws_json_1_1(value: RootStorage) -> dict:
     out: dict = {}
     out["Capacity"] = value["capacity"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RootStorage:
+def _deserialize_aws_json_1_1(data: dict) -> RootStorage:
     out: RootStorage = {}  # type: ignore[typeddict-item]
     if data.get("Capacity") is not None:
         out["capacity"] = data["Capacity"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> RootStorage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RootStorage) -> dict:
+def _serialize_cbor(value: RootStorage) -> dict:
     out: dict = {}
     out["Capacity"] = value["capacity"]
     return out
 
 
-def deserialize_cbor(data: dict) -> RootStorage:
+def _deserialize_cbor(data: dict) -> RootStorage:
     out: RootStorage = {}  # type: ignore[typeddict-item]
     if data.get("Capacity") is not None:
         out["capacity"] = data["Capacity"]

@@ -24,13 +24,13 @@ class TextClassificationJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextClassificationJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: TextClassificationJobConfig) -> dict:
     out: dict = {}
     if "completion_criteria" in value:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: TextClassificationJobConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TextClassificationJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TextClassificationJobConfig:
     out: TextClassificationJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("CompletionCriteria") is not None:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )

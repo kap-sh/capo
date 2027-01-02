@@ -11,21 +11,21 @@ IsolineAvoidanceAreaGeometryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineAvoidanceAreaGeometryList) -> list:
+def _serialize_json(value: IsolineAvoidanceAreaGeometryList) -> list:
     import capo_geo_routes.types.isoline_avoidance_area_geometry
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.isoline_avoidance_area_geometry.serialize_json(item)
+            capo_geo_routes.types.isoline_avoidance_area_geometry._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: IsolineAvoidanceAreaGeometryList) -> list[Any]:
+def _redact_sensitive(value: IsolineAvoidanceAreaGeometryList) -> list[Any]:
     import capo_geo_routes.types.isoline_avoidance_area_geometry
 
     return [
-        capo_geo_routes.types.isoline_avoidance_area_geometry.redact_sensitive(item)
+        capo_geo_routes.types.isoline_avoidance_area_geometry._redact_sensitive(item)
         for item in value
     ]

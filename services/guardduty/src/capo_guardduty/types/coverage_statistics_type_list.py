@@ -11,10 +11,10 @@ CoverageStatisticsTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageStatisticsTypeList) -> list:
+def _serialize_json(value: CoverageStatisticsTypeList) -> list:
     import capo_guardduty.types.coverage_statistics_type
 
     out: list = []
     for item in value:
-        out.append(capo_guardduty.types.coverage_statistics_type.serialize_json(item))
+        out.append(capo_guardduty.types.coverage_statistics_type._serialize_json(item))
     return out

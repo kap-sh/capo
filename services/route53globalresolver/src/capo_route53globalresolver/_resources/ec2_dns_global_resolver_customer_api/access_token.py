@@ -102,11 +102,11 @@ class AccessToken:
         ) -> dict[str, Any]:
             import capo_route53globalresolver.types.create_access_token_output
 
-            return capo_route53globalresolver.types.create_access_token_output.redact_sensitive(
+            return capo_route53globalresolver.types.create_access_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAccessToken", redact_output=_redact_output),
         )
@@ -172,11 +172,11 @@ class AccessToken:
         ) -> dict[str, Any]:
             import capo_route53globalresolver.types.get_access_token_output
 
-            return capo_route53globalresolver.types.get_access_token_output.redact_sensitive(
+            return capo_route53globalresolver.types.get_access_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccessToken", redact_output=_redact_output),
         )
@@ -230,7 +230,7 @@ class AccessToken:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessToken")
         )
         input_: capo_route53globalresolver.types.update_access_token_input.UpdateAccessTokenInput = {
@@ -281,7 +281,7 @@ class AccessToken:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessToken")
         )
         input_: capo_route53globalresolver.types.delete_access_token_input.DeleteAccessTokenInput = {
@@ -336,7 +336,7 @@ class AccessToken:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessTokens")
         )
         input_: capo_route53globalresolver.types.list_access_tokens_input.ListAccessTokensInput = {
@@ -418,11 +418,11 @@ class AsyncAccessToken:
         ) -> dict[str, Any]:
             import capo_route53globalresolver.types.create_access_token_output
 
-            return capo_route53globalresolver.types.create_access_token_output.redact_sensitive(
+            return capo_route53globalresolver.types.create_access_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAccessToken", redact_output=_redact_output),
         )
@@ -489,11 +489,11 @@ class AsyncAccessToken:
         ) -> dict[str, Any]:
             import capo_route53globalresolver.types.get_access_token_output
 
-            return capo_route53globalresolver.types.get_access_token_output.redact_sensitive(
+            return capo_route53globalresolver.types.get_access_token_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAccessToken", redact_output=_redact_output),
         )
@@ -548,7 +548,7 @@ class AsyncAccessToken:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessToken")
         )
         input_: capo_route53globalresolver.types.update_access_token_input.UpdateAccessTokenInput = {
@@ -600,7 +600,7 @@ class AsyncAccessToken:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessToken")
         )
         input_: capo_route53globalresolver.types.delete_access_token_input.DeleteAccessTokenInput = {
@@ -656,7 +656,7 @@ class AsyncAccessToken:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessTokens")
         )
         input_: capo_route53globalresolver.types.list_access_tokens_input.ListAccessTokensInput = {

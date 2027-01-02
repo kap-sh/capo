@@ -32,13 +32,13 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
         import capo_glue.types.authentication_type
 
         out["authentication_type"] = (
-            capo_glue.types.authentication_type.deserialize_aws_json_1_1(
+            capo_glue.types.authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
         import capo_glue.types.credential_broker_properties
 
         out["credential_broker_properties"] = (
-            capo_glue.types.credential_broker_properties.deserialize_aws_json_1_1(
+            capo_glue.types.credential_broker_properties._deserialize_aws_json_1_1(
                 data["CredentialBrokerProperties"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
         import capo_glue.types.o_auth2_properties
 
         out["o_auth2_properties"] = (
-            capo_glue.types.o_auth2_properties.deserialize_aws_json_1_1(
+            capo_glue.types.o_auth2_properties._deserialize_aws_json_1_1(
                 data["OAuth2Properties"]
             )
         )

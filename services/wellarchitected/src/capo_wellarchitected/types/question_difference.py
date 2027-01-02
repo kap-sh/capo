@@ -22,7 +22,7 @@ class QuestionDifference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuestionDifference:
+def _deserialize_json(data: dict) -> QuestionDifference:
     out: QuestionDifference = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> QuestionDifference:
         import capo_wellarchitected.types.difference_status
 
         out["difference_status"] = (
-            capo_wellarchitected.types.difference_status.deserialize_json(
+            capo_wellarchitected.types.difference_status._deserialize_json(
                 data["DifferenceStatus"]
             )
         )

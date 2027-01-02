@@ -46,7 +46,7 @@ class UpdateAssetFilterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAssetFilterOutput:
+def _deserialize_json(data: dict) -> UpdateAssetFilterOutput:
     out: UpdateAssetFilterOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> UpdateAssetFilterOutput:
     if data.get("status") is not None:
         import capo_datazone.types.filter_status
 
-        out["status"] = capo_datazone.types.filter_status.deserialize_json(
+        out["status"] = capo_datazone.types.filter_status._deserialize_json(
             data["status"]
         )
     if data.get("configuration") is not None:
         import capo_datazone.types.asset_filter_configuration
 
         out["configuration"] = (
-            capo_datazone.types.asset_filter_configuration.deserialize_json(
+            capo_datazone.types.asset_filter_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> UpdateAssetFilterOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("errorMessage") is not None:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> UpdateAssetFilterOutput:
         import capo_datazone.types.column_name_list
 
         out["effective_column_names"] = (
-            capo_datazone.types.column_name_list.deserialize_json(
+            capo_datazone.types.column_name_list._deserialize_json(
                 data["effectiveColumnNames"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> UpdateAssetFilterOutput:
     return out
 
 
-def redact_sensitive(value: UpdateAssetFilterOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAssetFilterOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

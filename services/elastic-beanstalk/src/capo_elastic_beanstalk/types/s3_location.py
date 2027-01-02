@@ -19,7 +19,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: S3Location, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}S3Key", str(value["s3_key"])))
 
 
-def deserialize_query(el: Element) -> S3Location:
+def _deserialize_query(el: Element) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("S3Bucket")
     if child_s3_bucket is not None:

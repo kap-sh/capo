@@ -19,12 +19,12 @@ class UpdateExtensionAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExtensionAssociationRequest) -> dict:
+def _serialize_json(value: UpdateExtensionAssociationRequest) -> dict:
     out: dict = {}
     if "parameters" in value:
         import capo_appconfig.types.parameter_value_map
 
-        out["Parameters"] = capo_appconfig.types.parameter_value_map.serialize_json(
+        out["Parameters"] = capo_appconfig.types.parameter_value_map._serialize_json(
             value["parameters"]
         )
     return out

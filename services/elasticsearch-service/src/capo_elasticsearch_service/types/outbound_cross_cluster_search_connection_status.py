@@ -21,13 +21,13 @@ class OutboundCrossClusterSearchConnectionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutboundCrossClusterSearchConnectionStatus:
+def _deserialize_json(data: dict) -> OutboundCrossClusterSearchConnectionStatus:
     out: OutboundCrossClusterSearchConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         import capo_elasticsearch_service.types.outbound_cross_cluster_search_connection_status_code
 
         out["status_code"] = (
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection_status_code.deserialize_json(
+            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection_status_code._deserialize_json(
                 data["StatusCode"]
             )
         )

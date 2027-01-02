@@ -17,13 +17,13 @@ class ListDataQualityResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityResultsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDataQualityResultsResponse:
     out: ListDataQualityResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_glue.types.data_quality_result_description_list
 
         out["results"] = (
-            capo_glue.types.data_quality_result_description_list.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_result_description_list._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

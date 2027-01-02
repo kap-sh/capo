@@ -18,14 +18,14 @@ class ModifyIpamPolicyAllocationRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyIpamPolicyAllocationRulesResult:
+def _deserialize_ec2_query(el: Element) -> ModifyIpamPolicyAllocationRulesResult:
     out: ModifyIpamPolicyAllocationRulesResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy_document = el.find("ipamPolicyDocument")
     if child_ipam_policy_document is not None:
         import capo_ec2.types.ipam_policy_document
 
         out["ipam_policy_document"] = (
-            capo_ec2.types.ipam_policy_document.deserialize_ec2_query(
+            capo_ec2.types.ipam_policy_document._deserialize_ec2_query(
                 child_ipam_policy_document
             )
         )

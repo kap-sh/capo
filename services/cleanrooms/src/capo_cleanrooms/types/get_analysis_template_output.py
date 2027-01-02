@@ -16,13 +16,13 @@ class GetAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAnalysisTemplateOutput:
+def _deserialize_json(data: dict) -> GetAnalysisTemplateOutput:
     out: GetAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisTemplate") is not None:
         import capo_cleanrooms.types.analysis_template
 
         out["analysis_template"] = (
-            capo_cleanrooms.types.analysis_template.deserialize_json(
+            capo_cleanrooms.types.analysis_template._deserialize_json(
                 data["analysisTemplate"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> GetAnalysisTemplateOutput:
     return out
 
 
-def redact_sensitive(value: GetAnalysisTemplateOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAnalysisTemplateOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis_template" in value:
         import capo_cleanrooms.types.analysis_template
 
         out["analysis_template"] = (
-            capo_cleanrooms.types.analysis_template.redact_sensitive(
+            capo_cleanrooms.types.analysis_template._redact_sensitive(
                 value["analysis_template"]
             )
         )

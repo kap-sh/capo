@@ -13,20 +13,20 @@ UnsuccessfulSuppressionResponseSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseSet:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseSet:
     import capo_ec2.types.unsuccessful_suppression_response_object
 
     out: UnsuccessfulSuppressionResponseSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.unsuccessful_suppression_response_object.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_suppression_response_object._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> UnsuccessfulSuppressionResponseSet:
     import capo_ec2.types.unsuccessful_suppression_response_object
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: UnsuccessfulSuppressionResponseSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.unsuccessful_suppression_response_object.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_suppression_response_object._deserialize_ec2_query(
                 child
             )
         )

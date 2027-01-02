@@ -19,13 +19,13 @@ class TargetOnDeviceService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetOnDeviceService) -> dict:
+def _serialize_aws_json_1_1(value: TargetOnDeviceService) -> dict:
     out: dict = {}
     if "service_name" in value:
         import capo_snowball.types.device_service_name
 
         out["ServiceName"] = (
-            capo_snowball.types.device_service_name.serialize_aws_json_1_1(
+            capo_snowball.types.device_service_name._serialize_aws_json_1_1(
                 value["service_name"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: TargetOnDeviceService) -> dict:
         import capo_snowball.types.transfer_option
 
         out["TransferOption"] = (
-            capo_snowball.types.transfer_option.serialize_aws_json_1_1(
+            capo_snowball.types.transfer_option._serialize_aws_json_1_1(
                 value["transfer_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetOnDeviceService:
+def _deserialize_aws_json_1_1(data: dict) -> TargetOnDeviceService:
     out: TargetOnDeviceService = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         import capo_snowball.types.device_service_name
 
         out["service_name"] = (
-            capo_snowball.types.device_service_name.deserialize_aws_json_1_1(
+            capo_snowball.types.device_service_name._deserialize_aws_json_1_1(
                 data["ServiceName"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> TargetOnDeviceService:
         import capo_snowball.types.transfer_option
 
         out["transfer_option"] = (
-            capo_snowball.types.transfer_option.deserialize_aws_json_1_1(
+            capo_snowball.types.transfer_option._deserialize_aws_json_1_1(
                 data["TransferOption"]
             )
         )
@@ -62,35 +62,35 @@ def deserialize_aws_json_1_1(data: dict) -> TargetOnDeviceService:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetOnDeviceService) -> dict:
+def _serialize_cbor(value: TargetOnDeviceService) -> dict:
     out: dict = {}
     if "service_name" in value:
         import capo_snowball.types.device_service_name
 
-        out["ServiceName"] = capo_snowball.types.device_service_name.serialize_cbor(
+        out["ServiceName"] = capo_snowball.types.device_service_name._serialize_cbor(
             value["service_name"]
         )
     if "transfer_option" in value:
         import capo_snowball.types.transfer_option
 
-        out["TransferOption"] = capo_snowball.types.transfer_option.serialize_cbor(
+        out["TransferOption"] = capo_snowball.types.transfer_option._serialize_cbor(
             value["transfer_option"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetOnDeviceService:
+def _deserialize_cbor(data: dict) -> TargetOnDeviceService:
     out: TargetOnDeviceService = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         import capo_snowball.types.device_service_name
 
-        out["service_name"] = capo_snowball.types.device_service_name.deserialize_cbor(
+        out["service_name"] = capo_snowball.types.device_service_name._deserialize_cbor(
             data["ServiceName"]
         )
     if data.get("TransferOption") is not None:
         import capo_snowball.types.transfer_option
 
-        out["transfer_option"] = capo_snowball.types.transfer_option.deserialize_cbor(
+        out["transfer_option"] = capo_snowball.types.transfer_option._deserialize_cbor(
             data["TransferOption"]
         )
     return out

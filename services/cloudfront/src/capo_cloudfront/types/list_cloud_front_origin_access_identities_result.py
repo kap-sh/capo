@@ -18,7 +18,7 @@ class ListCloudFrontOriginAccessIdentitiesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListCloudFrontOriginAccessIdentitiesResult:
+def _deserialize_xml(el: Element) -> ListCloudFrontOriginAccessIdentitiesResult:
     out: ListCloudFrontOriginAccessIdentitiesResult = {}  # type: ignore[typeddict-item]
     child_cloud_front_origin_access_identity_list = el.find(
         "CloudFrontOriginAccessIdentityList"
@@ -27,7 +27,7 @@ def deserialize_xml(el: Element) -> ListCloudFrontOriginAccessIdentitiesResult:
         import capo_cloudfront.types.cloud_front_origin_access_identity_list
 
         out["cloud_front_origin_access_identity_list"] = (
-            capo_cloudfront.types.cloud_front_origin_access_identity_list.deserialize_xml(
+            capo_cloudfront.types.cloud_front_origin_access_identity_list._deserialize_xml(
                 child_cloud_front_origin_access_identity_list
             )
         )

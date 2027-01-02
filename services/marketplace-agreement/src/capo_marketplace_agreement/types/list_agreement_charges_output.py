@@ -17,13 +17,13 @@ class ListAgreementChargesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAgreementChargesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListAgreementChargesOutput:
     out: ListAgreementChargesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.charges
 
         out["items"] = (
-            capo_marketplace_agreement.types.charges.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.charges._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementChargesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgreementChargesOutput:
+def _deserialize_cbor(data: dict) -> ListAgreementChargesOutput:
     out: ListAgreementChargesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.charges
 
-        out["items"] = capo_marketplace_agreement.types.charges.deserialize_cbor(
+        out["items"] = capo_marketplace_agreement.types.charges._deserialize_cbor(
             data["items"]
         )
     if data.get("nextToken") is not None:

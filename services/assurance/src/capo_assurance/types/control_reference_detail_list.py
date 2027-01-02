@@ -11,12 +11,14 @@ ControlReferenceDetailList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ControlReferenceDetailList:
+def _deserialize_cbor(data: list) -> ControlReferenceDetailList:
     import capo_assurance.types.control_reference_detail
 
     out: ControlReferenceDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.control_reference_detail.deserialize_cbor(item))
+        out.append(
+            capo_assurance.types.control_reference_detail._deserialize_cbor(item)
+        )
     return out

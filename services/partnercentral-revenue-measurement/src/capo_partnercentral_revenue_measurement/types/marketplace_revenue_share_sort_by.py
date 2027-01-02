@@ -6,5 +6,5 @@ MarketplaceRevenueShareSortBy: TypeAlias = Literal["LastModifiedDate",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MarketplaceRevenueShareSortBy) -> str:
+def _serialize_cbor(value: MarketplaceRevenueShareSortBy) -> str:
     return value

@@ -34,7 +34,7 @@ class ServiceDeploymentBrief(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentBrief:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentBrief:
     out: ServiceDeploymentBrief = {}  # type: ignore[typeddict-item]
     if data.get("serviceDeploymentArn") is not None:
         out["service_deployment_arn"] = data["serviceDeploymentArn"]
@@ -45,19 +45,19 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentBrief:
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("finishedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["finished_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["finished_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["finishedAt"]
         )
     if data.get("targetServiceRevisionArn") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentBrief:
         import capo_ecs.types.service_deployment_status
 
         out["status"] = (
-            capo_ecs.types.service_deployment_status.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

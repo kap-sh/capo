@@ -28,12 +28,12 @@ class AttachmentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachmentError:
+def _deserialize_json(data: dict) -> AttachmentError:
     out: AttachmentError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_networkmanager.types.attachment_error_code
 
-        out["code"] = capo_networkmanager.types.attachment_error_code.deserialize_json(
+        out["code"] = capo_networkmanager.types.attachment_error_code._deserialize_json(
             data["Code"]
         )
     if data.get("Message") is not None:

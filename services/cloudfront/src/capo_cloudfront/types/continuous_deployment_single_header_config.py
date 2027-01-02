@@ -18,7 +18,7 @@ class ContinuousDeploymentSingleHeaderConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ContinuousDeploymentSingleHeaderConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -26,7 +26,7 @@ def serialize_xml(
     SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> ContinuousDeploymentSingleHeaderConfig:
+def _deserialize_xml(el: Element) -> ContinuousDeploymentSingleHeaderConfig:
     out: ContinuousDeploymentSingleHeaderConfig = {}  # type: ignore[typeddict-item]
     child_header = el.find("Header")
     if child_header is not None:

@@ -16,13 +16,13 @@ class CreateCoipCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateCoipCidrResult:
+def _deserialize_ec2_query(el: Element) -> CreateCoipCidrResult:
     out: CreateCoipCidrResult = {}  # type: ignore[typeddict-item]
     child_coip_cidr = el.find("coipCidr")
     if child_coip_cidr is not None:
         import capo_ec2.types.coip_cidr
 
-        out["coip_cidr"] = capo_ec2.types.coip_cidr.deserialize_ec2_query(
+        out["coip_cidr"] = capo_ec2.types.coip_cidr._deserialize_ec2_query(
             child_coip_cidr
         )
     return out

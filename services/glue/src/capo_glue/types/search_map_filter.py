@@ -20,13 +20,13 @@ class SearchMapFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchMapFilter) -> dict:
+def _serialize_aws_json_1_1(value: SearchMapFilter) -> dict:
     out: dict = {}
     out["Attribute"] = value["attribute"]
     out["Key"] = value["key"]
     import capo_glue.types.search_map_filter_value
 
-    out["Value"] = capo_glue.types.search_map_filter_value.serialize_aws_json_1_1(
+    out["Value"] = capo_glue.types.search_map_filter_value._serialize_aws_json_1_1(
         value["value"]
     )
     return out

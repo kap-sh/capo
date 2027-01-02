@@ -28,7 +28,7 @@ class PendingDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PendingDeploymentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PendingDeploymentSummary:
     out: PendingDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("EndpointConfigName") is not None:
         out["endpoint_config_name"] = data["EndpointConfigName"]
@@ -36,21 +36,21 @@ def deserialize_aws_json_1_1(data: dict) -> PendingDeploymentSummary:
         import capo_sagemaker.types.pending_production_variant_summary_list
 
         out["production_variants"] = (
-            capo_sagemaker.types.pending_production_variant_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pending_production_variant_summary_list._deserialize_aws_json_1_1(
                 data["ProductionVariants"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("ShadowProductionVariants") is not None:
         import capo_sagemaker.types.pending_production_variant_summary_list
 
         out["shadow_production_variants"] = (
-            capo_sagemaker.types.pending_production_variant_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pending_production_variant_summary_list._deserialize_aws_json_1_1(
                 data["ShadowProductionVariants"]
             )
         )

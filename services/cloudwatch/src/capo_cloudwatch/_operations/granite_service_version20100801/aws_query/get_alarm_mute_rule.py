@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetAlarmMuteRuleResult")
     out: capo_cloudwatch.types.get_alarm_mute_rule_output.GetAlarmMuteRuleOutput = (
-        capo_cloudwatch.types.get_alarm_mute_rule_output.deserialize_query(
+        capo_cloudwatch.types.get_alarm_mute_rule_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -64,7 +64,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetAlarmMuteRuleResult")
     out: capo_cloudwatch.types.get_alarm_mute_rule_output.GetAlarmMuteRuleOutput = (
-        capo_cloudwatch.types.get_alarm_mute_rule_output.deserialize_query(
+        capo_cloudwatch.types.get_alarm_mute_rule_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -117,7 +117,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetAlarmMuteRule"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.get_alarm_mute_rule_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.get_alarm_mute_rule_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

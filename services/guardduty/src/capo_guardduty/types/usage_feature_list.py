@@ -9,10 +9,10 @@ UsageFeatureList: TypeAlias = list["capo_guardduty.types.usage_feature.UsageFeat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageFeatureList) -> list:
+def _serialize_json(value: UsageFeatureList) -> list:
     import capo_guardduty.types.usage_feature
 
     out: list = []
     for item in value:
-        out.append(capo_guardduty.types.usage_feature.serialize_json(item))
+        out.append(capo_guardduty.types.usage_feature._serialize_json(item))
     return out

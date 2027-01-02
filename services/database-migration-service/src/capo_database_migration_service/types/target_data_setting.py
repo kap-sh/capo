@@ -16,26 +16,26 @@ class TargetDataSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetDataSetting) -> dict:
+def _serialize_aws_json_1_1(value: TargetDataSetting) -> dict:
     out: dict = {}
     if "table_preparation_mode" in value:
         import capo_database_migration_service.types.table_preparation_mode
 
         out["TablePreparationMode"] = (
-            capo_database_migration_service.types.table_preparation_mode.serialize_aws_json_1_1(
+            capo_database_migration_service.types.table_preparation_mode._serialize_aws_json_1_1(
                 value["table_preparation_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetDataSetting:
+def _deserialize_aws_json_1_1(data: dict) -> TargetDataSetting:
     out: TargetDataSetting = {}  # type: ignore[typeddict-item]
     if data.get("TablePreparationMode") is not None:
         import capo_database_migration_service.types.table_preparation_mode
 
         out["table_preparation_mode"] = (
-            capo_database_migration_service.types.table_preparation_mode.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.table_preparation_mode._deserialize_aws_json_1_1(
                 data["TablePreparationMode"]
             )
         )

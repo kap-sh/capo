@@ -25,7 +25,7 @@ class Outcome(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Outcome:
+def _deserialize_aws_json_1_1(data: dict) -> Outcome:
     out: Outcome = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

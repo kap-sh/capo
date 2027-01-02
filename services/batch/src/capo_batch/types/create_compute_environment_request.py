@@ -41,24 +41,24 @@ class CreateComputeEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComputeEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateComputeEnvironmentRequest) -> dict:
     out: dict = {}
     if "compute_environment_name" in value:
         out["computeEnvironmentName"] = value["compute_environment_name"]
     if "type" in value:
         import capo_batch.types.ce_type
 
-        out["type"] = capo_batch.types.ce_type.serialize_json(value["type"])
+        out["type"] = capo_batch.types.ce_type._serialize_json(value["type"])
     if "state" in value:
         import capo_batch.types.ce_state
 
-        out["state"] = capo_batch.types.ce_state.serialize_json(value["state"])
+        out["state"] = capo_batch.types.ce_state._serialize_json(value["state"])
     if "unmanagedv_cpus" in value:
         out["unmanagedvCpus"] = value["unmanagedv_cpus"]
     if "compute_resources" in value:
         import capo_batch.types.compute_resource
 
-        out["computeResources"] = capo_batch.types.compute_resource.serialize_json(
+        out["computeResources"] = capo_batch.types.compute_resource._serialize_json(
             value["compute_resources"]
         )
     if "service_role" in value:
@@ -66,11 +66,11 @@ def serialize_json(value: CreateComputeEnvironmentRequest) -> dict:
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     if "eks_configuration" in value:
         import capo_batch.types.eks_configuration
 
-        out["eksConfiguration"] = capo_batch.types.eks_configuration.serialize_json(
+        out["eksConfiguration"] = capo_batch.types.eks_configuration._serialize_json(
             value["eks_configuration"]
         )
     if "context" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: CreateComputeEnvironmentRequest) -> dict:
     if "ecs_settings" in value:
         import capo_batch.types.ecs_settings
 
-        out["ecsSettings"] = capo_batch.types.ecs_settings.serialize_json(
+        out["ecsSettings"] = capo_batch.types.ecs_settings._serialize_json(
             value["ecs_settings"]
         )
     return out

@@ -35,7 +35,7 @@ class CreateContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContentRequest) -> dict:
+def _serialize_json(value: CreateContentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "title" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateContentRequest) -> dict:
     if "metadata" in value:
         import capo_wisdom.types.content_metadata
 
-        out["metadata"] = capo_wisdom.types.content_metadata.serialize_json(
+        out["metadata"] = capo_wisdom.types.content_metadata._serialize_json(
             value["metadata"]
         )
     out["uploadId"] = value["upload_id"]
@@ -54,5 +54,5 @@ def serialize_json(value: CreateContentRequest) -> dict:
     if "tags" in value:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_wisdom.types.tags._serialize_json(value["tags"])
     return out

@@ -19,13 +19,13 @@ class DeleteFleetErrorItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteFleetErrorItem:
+def _deserialize_ec2_query(el: Element) -> DeleteFleetErrorItem:
     out: DeleteFleetErrorItem = {}  # type: ignore[typeddict-item]
     child_error = el.find("error")
     if child_error is not None:
         import capo_ec2.types.delete_fleet_error
 
-        out["error"] = capo_ec2.types.delete_fleet_error.deserialize_ec2_query(
+        out["error"] = capo_ec2.types.delete_fleet_error._deserialize_ec2_query(
             child_error
         )
     child_fleet_id = el.find("fleetId")

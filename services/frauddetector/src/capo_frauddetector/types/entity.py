@@ -19,14 +19,14 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entity) -> dict:
+def _serialize_aws_json_1_1(value: Entity) -> dict:
     out: dict = {}
     out["entityType"] = value["entity_type"]
     out["entityId"] = value["entity_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Entity:
+def _deserialize_aws_json_1_1(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("entityType") is not None:
         out["entity_type"] = data["entityType"]

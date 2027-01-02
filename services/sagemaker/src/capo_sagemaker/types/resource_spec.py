@@ -37,7 +37,7 @@ class ResourceSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceSpec) -> dict:
+def _serialize_aws_json_1_1(value: ResourceSpec) -> dict:
     out: dict = {}
     if "sage_maker_image_arn" in value:
         out["SageMakerImageArn"] = value["sage_maker_image_arn"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ResourceSpec) -> dict:
         import capo_sagemaker.types.app_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.app_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.app_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: ResourceSpec) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceSpec:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceSpec:
     out: ResourceSpec = {}  # type: ignore[typeddict-item]
     if data.get("SageMakerImageArn") is not None:
         out["sage_maker_image_arn"] = data["SageMakerImageArn"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSpec:
         import capo_sagemaker.types.app_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.app_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.app_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )

@@ -28,18 +28,18 @@ class ListCurationProposalsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCurationProposalsRequest) -> dict:
+def _serialize_cbor(value: ListCurationProposalsRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     import capo_context.types.curation_proposal_status
 
-    out["status"] = capo_context.types.curation_proposal_status.serialize_cbor(
+    out["status"] = capo_context.types.curation_proposal_status._serialize_cbor(
         value["status"]
     )
     if "access_control" in value:
         import capo_context.types.access_control
 
-        out["accessControl"] = capo_context.types.access_control.serialize_cbor(
+        out["accessControl"] = capo_context.types.access_control._serialize_cbor(
             value["access_control"]
         )
     if "max_results" in value:

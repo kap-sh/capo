@@ -11,7 +11,7 @@ InfrastructureAndCodeRecommendationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InfrastructureAndCodeRecommendationsList:
+def _deserialize_json(data: list) -> InfrastructureAndCodeRecommendationsList:
     import capo_resiliencehubv2.types.infrastructure_and_code_recommendation
 
     out: InfrastructureAndCodeRecommendationsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InfrastructureAndCodeRecommendationsList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.infrastructure_and_code_recommendation.deserialize_json(
+            capo_resiliencehubv2.types.infrastructure_and_code_recommendation._deserialize_json(
                 item
             )
         )

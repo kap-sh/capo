@@ -18,7 +18,7 @@ class NoSuchDelegationSet_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> NoSuchDelegationSet_:
+def _deserialize_xml(el: Element) -> NoSuchDelegationSet_:
     out: NoSuchDelegationSet_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -49,7 +49,7 @@ class NoSuchDelegationSet(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "NoSuchDelegationSet":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

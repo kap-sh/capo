@@ -9,5 +9,5 @@ TopicFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicFilterOperator) -> str:
+def _serialize_json(value: TopicFilterOperator) -> str:
     return value

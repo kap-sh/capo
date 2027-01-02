@@ -17,7 +17,7 @@ class ImportSecurityRequirementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportSecurityRequirementsOutput:
+def _deserialize_json(data: dict) -> ImportSecurityRequirementsOutput:
     out: ImportSecurityRequirementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:
         out["pack_id"] = data["packId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ImportSecurityRequirementsOutput:
         import capo_securityagent.types.security_requirement_pack_import_status
 
         out["import_status"] = (
-            capo_securityagent.types.security_requirement_pack_import_status.deserialize_json(
+            capo_securityagent.types.security_requirement_pack_import_status._deserialize_json(
                 data["importStatus"]
             )
         )

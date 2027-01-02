@@ -34,7 +34,7 @@ class ExperimentCaseResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentCaseResult) -> dict:
+def _serialize_cbor(value: ExperimentCaseResult) -> dict:
     out: dict = {}
     out["caseId"] = value["case_id"]
     if "session_id" in value:
@@ -42,7 +42,7 @@ def serialize_cbor(value: ExperimentCaseResult) -> dict:
     import capo_cloudwatchomni.types.case_execution_status
 
     out["executionStatus"] = (
-        capo_cloudwatchomni.types.case_execution_status.serialize_cbor(
+        capo_cloudwatchomni.types.case_execution_status._serialize_cbor(
             value["execution_status"]
         )
     )
@@ -50,40 +50,40 @@ def serialize_cbor(value: ExperimentCaseResult) -> dict:
         import capo_cloudwatchomni.types.case_status_reason
 
         out["statusReason"] = (
-            capo_cloudwatchomni.types.case_status_reason.serialize_cbor(
+            capo_cloudwatchomni.types.case_status_reason._serialize_cbor(
                 value["status_reason"]
             )
         )
     if "turns" in value:
         import capo_cloudwatchomni.types.case_turn_list
 
-        out["turns"] = capo_cloudwatchomni.types.case_turn_list.serialize_cbor(
+        out["turns"] = capo_cloudwatchomni.types.case_turn_list._serialize_cbor(
             value["turns"]
         )
     if "evaluators" in value:
         import capo_cloudwatchomni.types.case_evaluator_result_list
 
         out["evaluators"] = (
-            capo_cloudwatchomni.types.case_evaluator_result_list.serialize_cbor(
+            capo_cloudwatchomni.types.case_evaluator_result_list._serialize_cbor(
                 value["evaluators"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExperimentCaseResult) -> dict[str, Any]:
+def _redact_sensitive(value: ExperimentCaseResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "turns" in value:
         import capo_cloudwatchomni.types.case_turn_list
 
-        out["turns"] = capo_cloudwatchomni.types.case_turn_list.redact_sensitive(
+        out["turns"] = capo_cloudwatchomni.types.case_turn_list._redact_sensitive(
             value["turns"]
         )
     if "evaluators" in value:
         import capo_cloudwatchomni.types.case_evaluator_result_list
 
         out["evaluators"] = (
-            capo_cloudwatchomni.types.case_evaluator_result_list.redact_sensitive(
+            capo_cloudwatchomni.types.case_evaluator_result_list._redact_sensitive(
                 value["evaluators"]
             )
         )

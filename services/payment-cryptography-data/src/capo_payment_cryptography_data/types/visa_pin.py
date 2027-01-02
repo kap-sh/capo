@@ -14,7 +14,7 @@ class VisaPin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisaPin) -> dict:
+def _serialize_json(value: VisaPin) -> dict:
     out: dict = {}
     out["PinVerificationKeyIndex"] = value["pin_verification_key_index"]
     return out

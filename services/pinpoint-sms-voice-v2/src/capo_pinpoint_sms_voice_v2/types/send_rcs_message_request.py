@@ -59,7 +59,7 @@ class SendRcsMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendRcsMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendRcsMessageRequest) -> dict:
     out: dict = {}
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     out["OriginationIdentity"] = value["origination_identity"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: SendRcsMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_message_content
 
         out["RcsMessageContent"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_message_content.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_message_content._serialize_aws_json_1_0(
                 value["rcs_message_content"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: SendRcsMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_fallback_configuration
 
         out["FallbackConfiguration"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_fallback_configuration.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_fallback_configuration._serialize_aws_json_1_0(
                 value["fallback_configuration"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: SendRcsMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )

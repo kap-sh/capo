@@ -25,23 +25,23 @@ class InputSerialization(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InputSerialization, parent: Element, tag: str) -> None:
+def _serialize_xml(value: InputSerialization, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "csv" in value:
         import capo_s3.types.csv_input
 
-        capo_s3.types.csv_input.serialize_xml(value["csv"], el, "CSV")
+        capo_s3.types.csv_input._serialize_xml(value["csv"], el, "CSV")
     if "compression_type" in value:
         import capo_s3.types.compression_type
 
-        capo_s3.types.compression_type.serialize_xml(
+        capo_s3.types.compression_type._serialize_xml(
             value["compression_type"], el, "CompressionType"
         )
     if "json" in value:
         import capo_s3.types.json_input
 
-        capo_s3.types.json_input.serialize_xml(value["json"], el, "JSON")
+        capo_s3.types.json_input._serialize_xml(value["json"], el, "JSON")
     if "parquet" in value:
         import capo_s3.types.parquet_input
 
-        capo_s3.types.parquet_input.serialize_xml(value["parquet"], el, "Parquet")
+        capo_s3.types.parquet_input._serialize_xml(value["parquet"], el, "Parquet")

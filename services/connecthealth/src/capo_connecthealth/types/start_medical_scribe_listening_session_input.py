@@ -33,7 +33,7 @@ class StartMedicalScribeListeningSessionInput(TypedDict, closed=True):
     """<p/>"""
 
 
-def redact_sensitive(value: StartMedicalScribeListeningSessionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalScribeListeningSessionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_stream" in value:
         out["input_stream"] = "*** Streaming Data Redacted ***"

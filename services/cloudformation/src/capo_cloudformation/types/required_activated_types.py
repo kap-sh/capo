@@ -13,23 +13,23 @@ RequiredActivatedTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RequiredActivatedTypes:
+def _deserialize_query(el: Element) -> RequiredActivatedTypes:
     import capo_cloudformation.types.required_activated_type
 
     out: RequiredActivatedTypes = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.required_activated_type.deserialize_query(child)
+            capo_cloudformation.types.required_activated_type._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RequiredActivatedTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> RequiredActivatedTypes:
     import capo_cloudformation.types.required_activated_type
 
     out: RequiredActivatedTypes = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.required_activated_type.deserialize_query(child)
+            capo_cloudformation.types.required_activated_type._deserialize_query(child)
         )
     return out

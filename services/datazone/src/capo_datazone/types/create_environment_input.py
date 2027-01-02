@@ -49,7 +49,7 @@ class CreateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentInput) -> dict:
+def _serialize_json(value: CreateEnvironmentInput) -> dict:
     out: dict = {}
     out["projectIdentifier"] = value["project_identifier"]
     if "description" in value:
@@ -61,14 +61,14 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
         import capo_datazone.types.environment_parameters_list
 
         out["userParameters"] = (
-            capo_datazone.types.environment_parameters_list.serialize_json(
+            capo_datazone.types.environment_parameters_list._serialize_json(
                 value["user_parameters"]
             )
         )
     if "glossary_terms" in value:
         import capo_datazone.types.glossary_terms
 
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
+        out["glossaryTerms"] = capo_datazone.types.glossary_terms._serialize_json(
             value["glossary_terms"]
         )
     if "environment_account_identifier" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: CreateEnvironmentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_configuration_name" in value:
         out["environment_configuration_name"] = "*** Sensitive Data Redacted ***"

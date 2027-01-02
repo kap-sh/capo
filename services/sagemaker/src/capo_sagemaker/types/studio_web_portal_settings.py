@@ -41,13 +41,13 @@ class StudioWebPortalSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
+def _serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
     out: dict = {}
     if "hidden_ml_tools" in value:
         import capo_sagemaker.types.hidden_ml_tools_list
 
         out["HiddenMlTools"] = (
-            capo_sagemaker.types.hidden_ml_tools_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_ml_tools_list._serialize_aws_json_1_1(
                 value["hidden_ml_tools"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
         import capo_sagemaker.types.hidden_app_types_list
 
         out["HiddenAppTypes"] = (
-            capo_sagemaker.types.hidden_app_types_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_app_types_list._serialize_aws_json_1_1(
                 value["hidden_app_types"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
         import capo_sagemaker.types.hidden_instance_types_list
 
         out["HiddenInstanceTypes"] = (
-            capo_sagemaker.types.hidden_instance_types_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_instance_types_list._serialize_aws_json_1_1(
                 value["hidden_instance_types"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
         import capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list
 
         out["HiddenSageMakerImageVersionAliases"] = (
-            capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list._serialize_aws_json_1_1(
                 value["hidden_sage_maker_image_version_aliases"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
         import capo_sagemaker.types.execution_role_session_name_mode
 
         out["ExecutionRoleSessionNameMode"] = (
-            capo_sagemaker.types.execution_role_session_name_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_session_name_mode._serialize_aws_json_1_1(
                 value["execution_role_session_name_mode"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
         import capo_sagemaker.types.hidden_space_features_list
 
         out["HiddenSpaceFeatures"] = (
-            capo_sagemaker.types.hidden_space_features_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_space_features_list._serialize_aws_json_1_1(
                 value["hidden_space_features"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
+def _deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
     out: StudioWebPortalSettings = {}  # type: ignore[typeddict-item]
     if data.get("HiddenMlTools") is not None:
         import capo_sagemaker.types.hidden_ml_tools_list
 
         out["hidden_ml_tools"] = (
-            capo_sagemaker.types.hidden_ml_tools_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_ml_tools_list._deserialize_aws_json_1_1(
                 data["HiddenMlTools"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         import capo_sagemaker.types.hidden_app_types_list
 
         out["hidden_app_types"] = (
-            capo_sagemaker.types.hidden_app_types_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_app_types_list._deserialize_aws_json_1_1(
                 data["HiddenAppTypes"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         import capo_sagemaker.types.hidden_instance_types_list
 
         out["hidden_instance_types"] = (
-            capo_sagemaker.types.hidden_instance_types_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_instance_types_list._deserialize_aws_json_1_1(
                 data["HiddenInstanceTypes"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         import capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list
 
         out["hidden_sage_maker_image_version_aliases"] = (
-            capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list._deserialize_aws_json_1_1(
                 data["HiddenSageMakerImageVersionAliases"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         import capo_sagemaker.types.execution_role_session_name_mode
 
         out["execution_role_session_name_mode"] = (
-            capo_sagemaker.types.execution_role_session_name_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_session_name_mode._deserialize_aws_json_1_1(
                 data["ExecutionRoleSessionNameMode"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         import capo_sagemaker.types.hidden_space_features_list
 
         out["hidden_space_features"] = (
-            capo_sagemaker.types.hidden_space_features_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hidden_space_features_list._deserialize_aws_json_1_1(
                 data["HiddenSpaceFeatures"]
             )
         )

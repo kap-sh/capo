@@ -13,9 +13,9 @@ UserDesignation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDesignation) -> str:
+def _serialize_json(value: UserDesignation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UserDesignation:
+def _deserialize_json(data: str) -> UserDesignation:
     return cast(UserDesignation, data)

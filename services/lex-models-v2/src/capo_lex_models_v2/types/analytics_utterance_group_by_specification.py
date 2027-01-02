@@ -14,11 +14,11 @@ class AnalyticsUtteranceGroupBySpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceGroupBySpecification) -> dict:
+def _serialize_json(value: AnalyticsUtteranceGroupBySpecification) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analytics_utterance_field
 
-    out["name"] = capo_lex_models_v2.types.analytics_utterance_field.serialize_json(
+    out["name"] = capo_lex_models_v2.types.analytics_utterance_field._serialize_json(
         value["name"]
     )
     return out

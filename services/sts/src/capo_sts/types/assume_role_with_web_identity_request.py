@@ -44,7 +44,7 @@ class AssumeRoleWithWebIdentityRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AssumeRoleWithWebIdentityRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -57,7 +57,7 @@ def serialize_query(
     if "policy_arns" in value:
         import capo_sts.types.policy_descriptor_list_type
 
-        capo_sts.types.policy_descriptor_list_type.serialize_query(
+        capo_sts.types.policy_descriptor_list_type._serialize_query(
             value["policy_arns"], pairs, f"{key_prefix}PolicyArns"
         )
     if "policy" in value:
@@ -73,7 +73,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: AssumeRoleWithWebIdentityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssumeRoleWithWebIdentityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "web_identity_token" in value:
         out["web_identity_token"] = "*** Sensitive Data Redacted ***"

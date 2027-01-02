@@ -18,7 +18,7 @@ class InstanceIpv6Address(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceIpv6Address) -> dict:
+def _serialize_aws_json_1_0(value: InstanceIpv6Address) -> dict:
     out: dict = {}
     if "ipv6_address" in value:
         out["Ipv6Address"] = value["ipv6_address"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: InstanceIpv6Address) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceIpv6Address) -> dict:
+def _serialize_cbor(value: InstanceIpv6Address) -> dict:
     out: dict = {}
     if "ipv6_address" in value:
         out["Ipv6Address"] = value["ipv6_address"]
@@ -37,7 +37,7 @@ def serialize_cbor(value: InstanceIpv6Address) -> dict:
     return out
 
 
-def redact_sensitive(value: InstanceIpv6Address) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceIpv6Address) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ipv6_address" in value:
         out["ipv6_address"] = "*** Sensitive Data Redacted ***"

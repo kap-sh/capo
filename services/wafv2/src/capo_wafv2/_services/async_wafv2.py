@@ -306,7 +306,7 @@ class AsyncWAFV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWAFV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -382,7 +382,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWebACL")
         )
         input_: capo_wafv2.types.associate_web_acl_request.AssociateWebACLRequest = {
@@ -439,7 +439,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckCapacity")
         )
         input_: capo_wafv2.types.check_capacity_request.CheckCapacityRequest = {
@@ -491,7 +491,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAPIKey")
         )
         input_: capo_wafv2.types.create_api_key_request.CreateAPIKeyRequest = {
@@ -557,7 +557,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIPSet")
         )
         input_: capo_wafv2.types.create_ip_set_request.CreateIPSetRequest = {
@@ -627,7 +627,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegexPatternSet")
         )
         input_: capo_wafv2.types.create_regex_pattern_set_request.CreateRegexPatternSetRequest = {
@@ -711,7 +711,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleGroup")
         )
         input_: capo_wafv2.types.create_rule_group_request.CreateRuleGroupRequest = {
@@ -835,7 +835,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebACL")
         )
         input_: capo_wafv2.types.create_web_acl_request.CreateWebACLRequest = {
@@ -918,7 +918,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAPIKey")
         )
         input_: capo_wafv2.types.delete_api_key_request.DeleteAPIKeyRequest = {
@@ -971,7 +971,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFirewallManagerRuleGroups")
         )
         input_: capo_wafv2.types.delete_firewall_manager_rule_groups_request.DeleteFirewallManagerRuleGroupsRequest = {
@@ -1031,7 +1031,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIPSet")
         )
         input_: capo_wafv2.types.delete_ip_set_request.DeleteIPSetRequest = {
@@ -1088,7 +1088,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoggingConfiguration")
         )
         input_: capo_wafv2.types.delete_logging_configuration_request.DeleteLoggingConfigurationRequest = {
@@ -1140,7 +1140,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionPolicy")
         )
         input_: capo_wafv2.types.delete_permission_policy_request.DeletePermissionPolicyRequest = {
@@ -1199,7 +1199,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegexPatternSet")
         )
         input_: capo_wafv2.types.delete_regex_pattern_set_request.DeleteRegexPatternSetRequest = {
@@ -1261,7 +1261,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleGroup")
         )
         input_: capo_wafv2.types.delete_rule_group_request.DeleteRuleGroupRequest = {
@@ -1323,7 +1323,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebACL")
         )
         input_: capo_wafv2.types.delete_web_acl_request.DeleteWebACLRequest = {
@@ -1374,7 +1374,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAllManagedProducts")
         )
         input_: capo_wafv2.types.describe_all_managed_products_request.DescribeAllManagedProductsRequest = {
@@ -1424,7 +1424,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeManagedProductsByVendor")
         )
         input_: capo_wafv2.types.describe_managed_products_by_vendor_request.DescribeManagedProductsByVendorRequest = {
@@ -1484,7 +1484,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeManagedRuleGroup")
         )
         input_: capo_wafv2.types.describe_managed_rule_group_request.DescribeManagedRuleGroupRequest = {
@@ -1537,7 +1537,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWebACL")
         )
         input_: capo_wafv2.types.disassociate_web_acl_request.DisassociateWebACLRequest = {
@@ -1588,7 +1588,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateMobileSdkReleaseUrl")
         )
         input_: capo_wafv2.types.generate_mobile_sdk_release_url_request.GenerateMobileSdkReleaseUrlRequest = {
@@ -1641,7 +1641,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDecryptedAPIKey")
         )
         input_: capo_wafv2.types.get_decrypted_api_key_request.GetDecryptedAPIKeyRequest = {
@@ -1695,7 +1695,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvent")
         )
         input_: capo_wafv2.types.get_event_request.GetEventRequest = {
@@ -1748,7 +1748,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventActor")
         )
         input_: capo_wafv2.types.get_event_actor_request.GetEventActorRequest = {
@@ -1802,7 +1802,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIPSet")
         )
         input_: capo_wafv2.types.get_ip_set_request.GetIPSetRequest = {
@@ -1857,7 +1857,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoggingConfiguration")
         )
         input_: capo_wafv2.types.get_logging_configuration_request.GetLoggingConfigurationRequest = {
@@ -1914,7 +1914,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedRuleSet")
         )
         input_: capo_wafv2.types.get_managed_rule_set_request.GetManagedRuleSetRequest = {
@@ -1967,7 +1967,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMobileSdkRelease")
         )
         input_: capo_wafv2.types.get_mobile_sdk_release_request.GetMobileSdkReleaseRequest = {
@@ -2016,7 +2016,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPermissionPolicy")
         )
         input_: capo_wafv2.types.get_permission_policy_request.GetPermissionPolicyRequest = {
@@ -2076,7 +2076,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRateBasedStatementManagedKeys")
         )
         input_: capo_wafv2.types.get_rate_based_statement_managed_keys_request.GetRateBasedStatementManagedKeysRequest = {
@@ -2134,7 +2134,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegexPatternSet")
         )
         input_: capo_wafv2.types.get_regex_pattern_set_request.GetRegexPatternSetRequest = {
@@ -2209,7 +2209,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevenueStatistics")
         )
         input_: capo_wafv2.types.get_revenue_statistics_request.GetRevenueStatisticsRequest = {
@@ -2281,7 +2281,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevenueStatisticsSummary")
         )
         input_: capo_wafv2.types.get_revenue_statistics_summary_request.GetRevenueStatisticsSummaryRequest = {
@@ -2352,7 +2352,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevenueStatisticsTimeSeries")
         )
         input_: capo_wafv2.types.get_revenue_statistics_time_series_request.GetRevenueStatisticsTimeSeriesRequest = {
@@ -2419,7 +2419,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuleGroup")
         )
         input_: capo_wafv2.types.get_rule_group_request.GetRuleGroupRequest = {}
@@ -2481,7 +2481,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSampledRequests")
         )
         input_: capo_wafv2.types.get_sampled_requests_request.GetSampledRequestsRequest = {
@@ -2557,7 +2557,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTopPathStatisticsByTraffic")
         )
         input_: capo_wafv2.types.get_top_path_statistics_by_traffic_request.GetTopPathStatisticsByTrafficRequest = {
@@ -2626,7 +2626,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebACL")
         )
         input_: capo_wafv2.types.get_web_acl_request.GetWebACLRequest = {}
@@ -2682,7 +2682,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebACLForResource")
         )
         input_: capo_wafv2.types.get_web_acl_for_resource_request.GetWebACLForResourceRequest = {
@@ -2735,7 +2735,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAPIKeys")
         )
         input_: capo_wafv2.types.list_api_keys_request.ListAPIKeysRequest = {
@@ -2791,7 +2791,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableManagedRuleGroups")
         )
         input_: capo_wafv2.types.list_available_managed_rule_groups_request.ListAvailableManagedRuleGroupsRequest = {
@@ -2852,7 +2852,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableManagedRuleGroupVersions")
         )
         input_: capo_wafv2.types.list_available_managed_rule_group_versions_request.ListAvailableManagedRuleGroupVersionsRequest = {
@@ -2918,7 +2918,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventActors")
         )
         input_: capo_wafv2.types.list_event_actors_request.ListEventActorsRequest = {
@@ -2997,7 +2997,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvents")
         )
         input_: capo_wafv2.types.list_events_request.ListEventsRequest = {
@@ -3088,7 +3088,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventsByWebACL")
         )
         input_: capo_wafv2.types.list_events_by_web_acl_request.ListEventsByWebACLRequest = {
@@ -3157,7 +3157,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIPSets")
         )
         input_: capo_wafv2.types.list_ip_sets_request.ListIPSetsRequest = {
@@ -3215,7 +3215,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLoggingConfigurations")
         )
         input_: capo_wafv2.types.list_logging_configurations_request.ListLoggingConfigurationsRequest = {
@@ -3273,7 +3273,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedRuleSets")
         )
         input_: capo_wafv2.types.list_managed_rule_sets_request.ListManagedRuleSetsRequest = {
@@ -3329,7 +3329,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMobileSdkReleases")
         )
         input_: capo_wafv2.types.list_mobile_sdk_releases_request.ListMobileSdkReleasesRequest = {
@@ -3387,7 +3387,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegexPatternSets")
         )
         input_: capo_wafv2.types.list_regex_pattern_sets_request.ListRegexPatternSetsRequest = {
@@ -3442,7 +3442,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcesForWebACL")
         )
         input_: capo_wafv2.types.list_resources_for_web_acl_request.ListResourcesForWebACLRequest = {
@@ -3496,7 +3496,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleGroups")
         )
         input_: capo_wafv2.types.list_rule_groups_request.ListRuleGroupsRequest = {
@@ -3569,7 +3569,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSettlementRecords")
         )
         input_: capo_wafv2.types.list_settlement_records_request.ListSettlementRecordsRequest = {
@@ -3636,7 +3636,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_wafv2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3692,7 +3692,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebACLs")
         )
         input_: capo_wafv2.types.list_web_ac_ls_request.ListWebACLsRequest = {
@@ -3750,7 +3750,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLoggingConfiguration")
         )
         input_: capo_wafv2.types.put_logging_configuration_request.PutLoggingConfigurationRequest = {
@@ -3814,7 +3814,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutManagedRuleSetVersions")
         )
         input_: capo_wafv2.types.put_managed_rule_set_versions_request.PutManagedRuleSetVersionsRequest = {
@@ -3872,7 +3872,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermissionPolicy")
         )
         input_: capo_wafv2.types.put_permission_policy_request.PutPermissionPolicyRequest = {
@@ -3927,7 +3927,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_wafv2.types.tag_resource_request.TagResourceRequest = {
@@ -3981,7 +3981,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_wafv2.types.untag_resource_request.UntagResourceRequest = {
@@ -4046,7 +4046,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIPSet")
         )
         input_: capo_wafv2.types.update_ip_set_request.UpdateIPSetRequest = {
@@ -4112,7 +4112,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateManagedRuleSetVersionExpiryDate")
         )
         input_: capo_wafv2.types.update_managed_rule_set_version_expiry_date_request.UpdateManagedRuleSetVersionExpiryDateRequest = {
@@ -4181,7 +4181,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegexPatternSet")
         )
         input_: capo_wafv2.types.update_regex_pattern_set_request.UpdateRegexPatternSetRequest = {
@@ -4264,7 +4264,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuleGroup")
         )
         input_: capo_wafv2.types.update_rule_group_request.UpdateRuleGroupRequest = {
@@ -4388,7 +4388,7 @@ class AsyncWAFV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebACL")
         )
         input_: capo_wafv2.types.update_web_acl_request.UpdateWebACLRequest = {

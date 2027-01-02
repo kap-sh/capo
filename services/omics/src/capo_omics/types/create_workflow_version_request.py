@@ -86,13 +86,13 @@ class CreateWorkflowVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowVersionRequest) -> dict:
+def _serialize_json(value: CreateWorkflowVersionRequest) -> dict:
     out: dict = {}
     out["versionName"] = value["version_name"]
     if "definition_zip" in value:
         import capo_omics.types._prelude.blob
 
-        out["definitionZip"] = capo_omics.types._prelude.blob.serialize_json(
+        out["definitionZip"] = capo_omics.types._prelude.blob._serialize_json(
             value["definition_zip"]
         )
     if "definition_uri" in value:
@@ -109,7 +109,7 @@ def serialize_json(value: CreateWorkflowVersionRequest) -> dict:
         import capo_omics.types.workflow_parameter_template
 
         out["parameterTemplate"] = (
-            capo_omics.types.workflow_parameter_template.serialize_json(
+            capo_omics.types.workflow_parameter_template._serialize_json(
                 value["parameter_template"]
             )
         )
@@ -121,14 +121,14 @@ def serialize_json(value: CreateWorkflowVersionRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     if "workflow_bucket_owner_id" in value:
         out["workflowBucketOwnerId"] = value["workflow_bucket_owner_id"]
     if "container_registry_map" in value:
         import capo_omics.types.container_registry_map
 
         out["containerRegistryMap"] = (
-            capo_omics.types.container_registry_map.serialize_json(
+            capo_omics.types.container_registry_map._serialize_json(
                 value["container_registry_map"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_json(value: CreateWorkflowVersionRequest) -> dict:
         import capo_omics.types.definition_repository
 
         out["definitionRepository"] = (
-            capo_omics.types.definition_repository.serialize_json(
+            capo_omics.types.definition_repository._serialize_json(
                 value["definition_repository"]
             )
         )

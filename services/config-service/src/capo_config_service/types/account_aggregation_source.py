@@ -22,12 +22,12 @@ class AccountAggregationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountAggregationSource) -> dict:
+def _serialize_aws_json_1_1(value: AccountAggregationSource) -> dict:
     out: dict = {}
     import capo_config_service.types.account_aggregation_source_account_list
 
     out["AccountIds"] = (
-        capo_config_service.types.account_aggregation_source_account_list.serialize_aws_json_1_1(
+        capo_config_service.types.account_aggregation_source_account_list._serialize_aws_json_1_1(
             value["account_ids"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: AccountAggregationSource) -> dict:
         import capo_config_service.types.aggregator_region_list
 
         out["AwsRegions"] = (
-            capo_config_service.types.aggregator_region_list.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_region_list._serialize_aws_json_1_1(
                 value["aws_regions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountAggregationSource:
+def _deserialize_aws_json_1_1(data: dict) -> AccountAggregationSource:
     out: AccountAggregationSource = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:
         import capo_config_service.types.account_aggregation_source_account_list
 
         out["account_ids"] = (
-            capo_config_service.types.account_aggregation_source_account_list.deserialize_aws_json_1_1(
+            capo_config_service.types.account_aggregation_source_account_list._deserialize_aws_json_1_1(
                 data["AccountIds"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountAggregationSource:
         import capo_config_service.types.aggregator_region_list
 
         out["aws_regions"] = (
-            capo_config_service.types.aggregator_region_list.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_region_list._deserialize_aws_json_1_1(
                 data["AwsRegions"]
             )
         )

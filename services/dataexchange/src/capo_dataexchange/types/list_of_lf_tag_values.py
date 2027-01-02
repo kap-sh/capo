@@ -6,9 +6,9 @@ ListOfLFTagValues: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfLFTagValues) -> list:
+def _serialize_json(value: ListOfLFTagValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ListOfLFTagValues:
+def _deserialize_json(data: list) -> ListOfLFTagValues:
     return [item for item in data if item is not None]

@@ -43,12 +43,12 @@ class SegmentDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SegmentDetection:
+def _deserialize_aws_json_1_1(data: dict) -> SegmentDetection:
     out: SegmentDetection = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_rekognition.types.segment_type
 
-        out["type"] = capo_rekognition.types.segment_type.deserialize_aws_json_1_1(
+        out["type"] = capo_rekognition.types.segment_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("StartTimestampMillis") is not None:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> SegmentDetection:
         import capo_rekognition.types.technical_cue_segment
 
         out["technical_cue_segment"] = (
-            capo_rekognition.types.technical_cue_segment.deserialize_aws_json_1_1(
+            capo_rekognition.types.technical_cue_segment._deserialize_aws_json_1_1(
                 data["TechnicalCueSegment"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> SegmentDetection:
         import capo_rekognition.types.shot_segment
 
         out["shot_segment"] = (
-            capo_rekognition.types.shot_segment.deserialize_aws_json_1_1(
+            capo_rekognition.types.shot_segment._deserialize_aws_json_1_1(
                 data["ShotSegment"]
             )
         )

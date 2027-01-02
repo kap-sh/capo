@@ -32,7 +32,7 @@ GateBound: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GateBound) -> dict:
+def _serialize_cbor(value: GateBound) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GateBound: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_cbor(value: GateBound) -> dict:
         import capo_cloudwatchomni.types.control_bound
 
         return {
-            "vsControl": capo_cloudwatchomni.types.control_bound.serialize_cbor(
+            "vsControl": capo_cloudwatchomni.types.control_bound._serialize_cbor(
                 value["vsControl"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: GateBound) -> dict:
         raise SerializationError("GateBound: no variant present")
 
 
-def deserialize_cbor(data: dict) -> GateBound:
+def _deserialize_cbor(data: dict) -> GateBound:
     if data.get("min") is not None:
         return {"min": float(data["min"])}
     elif data.get("max") is not None:
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> GateBound:
         import capo_cloudwatchomni.types.control_bound
 
         return {
-            "vsControl": capo_cloudwatchomni.types.control_bound.deserialize_cbor(
+            "vsControl": capo_cloudwatchomni.types.control_bound._deserialize_cbor(
                 data["vsControl"]
             )
         }

@@ -9,9 +9,9 @@ PaymentConnectorProvisionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentConnectorProvisionMode) -> str:
+def _serialize_json(value: PaymentConnectorProvisionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentConnectorProvisionMode:
+def _deserialize_json(data: str) -> PaymentConnectorProvisionMode:
     return cast(PaymentConnectorProvisionMode, data)

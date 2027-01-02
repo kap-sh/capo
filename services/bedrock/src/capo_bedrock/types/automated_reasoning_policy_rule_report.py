@@ -34,7 +34,7 @@ class AutomatedReasoningPolicyRuleReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReport:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReport:
     out: AutomatedReasoningPolicyRuleReport = {}  # type: ignore[typeddict-item]
     if data.get("rule") is not None:
         out["rule"] = data["rule"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReport:
         import capo_bedrock.types.automated_reasoning_policy_statement_reference_list
 
         out["grounding_statements"] = (
-            capo_bedrock.types.automated_reasoning_policy_statement_reference_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_statement_reference_list._deserialize_json(
                 data["groundingStatements"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReport:
         import capo_bedrock.types.automated_reasoning_policy_justification_list
 
         out["grounding_justifications"] = (
-            capo_bedrock.types.automated_reasoning_policy_justification_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_justification_list._deserialize_json(
                 data["groundingJustifications"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReport:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyRuleReport) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyRuleReport) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "grounding_justifications" in value:
         import capo_bedrock.types.automated_reasoning_policy_justification_list
 
         out["grounding_justifications"] = (
-            capo_bedrock.types.automated_reasoning_policy_justification_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_justification_list._redact_sensitive(
                 value["grounding_justifications"]
             )
         )

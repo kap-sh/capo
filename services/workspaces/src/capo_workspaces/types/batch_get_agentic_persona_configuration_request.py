@@ -14,12 +14,12 @@ class BatchGetAgenticPersonaConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agentic_persona_configuration_lookup_id_list
 
     out["AgenticPersonaConfigurationIds"] = (
-        capo_workspaces.types.agentic_persona_configuration_lookup_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.agentic_persona_configuration_lookup_id_list._serialize_aws_json_1_1(
             value["agentic_persona_configuration_ids"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_1(value: BatchGetAgenticPersonaConfigurationRequest) ->
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_cbor(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agentic_persona_configuration_lookup_id_list
 
     out["AgenticPersonaConfigurationIds"] = (
-        capo_workspaces.types.agentic_persona_configuration_lookup_id_list.serialize_cbor(
+        capo_workspaces.types.agentic_persona_configuration_lookup_id_list._serialize_cbor(
             value["agentic_persona_configuration_ids"]
         )
     )

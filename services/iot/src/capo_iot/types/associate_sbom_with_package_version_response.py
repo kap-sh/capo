@@ -24,7 +24,7 @@ class AssociateSbomWithPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateSbomWithPackageVersionResponse:
+def _deserialize_json(data: dict) -> AssociateSbomWithPackageVersionResponse:
     out: AssociateSbomWithPackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:
         out["package_name"] = data["packageName"]
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> AssociateSbomWithPackageVersionResponse:
     if data.get("sbom") is not None:
         import capo_iot.types.sbom
 
-        out["sbom"] = capo_iot.types.sbom.deserialize_json(data["sbom"])
+        out["sbom"] = capo_iot.types.sbom._deserialize_json(data["sbom"])
     if data.get("sbomValidationStatus") is not None:
         import capo_iot.types.sbom_validation_status
 
         out["sbom_validation_status"] = (
-            capo_iot.types.sbom_validation_status.deserialize_json(
+            capo_iot.types.sbom_validation_status._deserialize_json(
                 data["sbomValidationStatus"]
             )
         )

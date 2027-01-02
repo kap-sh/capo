@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_entityresolution.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_entityresolution.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_entityresolution.errors.conflict_exception.ConflictException.from_json(
+            raise capo_entityresolution.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ExceedsLimitException":
-            raise capo_entityresolution.errors.exceeds_limit_exception.ExceedsLimitException.from_json(
+            raise capo_entityresolution.errors.exceeds_limit_exception.ExceedsLimitException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_entityresolution.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_entityresolution.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_entityresolution.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_entityresolution.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_entityresolution.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_entityresolution.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_entityresolution.errors.validation_exception.ValidationException.from_json(
+            raise capo_entityresolution.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput:
-    out: capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput = capo_entityresolution.types.start_matching_job_output.deserialize_json(
+    out: capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput = capo_entityresolution.types.start_matching_job_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput:
-    out: capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput = capo_entityresolution.types.start_matching_job_output.deserialize_json(
+    out: capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput = capo_entityresolution.types.start_matching_job_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

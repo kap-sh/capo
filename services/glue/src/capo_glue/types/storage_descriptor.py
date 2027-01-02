@@ -53,12 +53,12 @@ class StorageDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageDescriptor) -> dict:
+def _serialize_aws_json_1_1(value: StorageDescriptor) -> dict:
     out: dict = {}
     if "columns" in value:
         import capo_glue.types.column_list
 
-        out["Columns"] = capo_glue.types.column_list.serialize_aws_json_1_1(
+        out["Columns"] = capo_glue.types.column_list._serialize_aws_json_1_1(
             value["columns"]
         )
     if "location" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: StorageDescriptor) -> dict:
         import capo_glue.types.location_string_list
 
         out["AdditionalLocations"] = (
-            capo_glue.types.location_string_list.serialize_aws_json_1_1(
+            capo_glue.types.location_string_list._serialize_aws_json_1_1(
                 value["additional_locations"]
             )
         )
@@ -80,31 +80,31 @@ def serialize_aws_json_1_1(value: StorageDescriptor) -> dict:
     if "serde_info" in value:
         import capo_glue.types.ser_de_info
 
-        out["SerdeInfo"] = capo_glue.types.ser_de_info.serialize_aws_json_1_1(
+        out["SerdeInfo"] = capo_glue.types.ser_de_info._serialize_aws_json_1_1(
             value["serde_info"]
         )
     if "bucket_columns" in value:
         import capo_glue.types.name_string_list
 
-        out["BucketColumns"] = capo_glue.types.name_string_list.serialize_aws_json_1_1(
+        out["BucketColumns"] = capo_glue.types.name_string_list._serialize_aws_json_1_1(
             value["bucket_columns"]
         )
     if "sort_columns" in value:
         import capo_glue.types.order_list
 
-        out["SortColumns"] = capo_glue.types.order_list.serialize_aws_json_1_1(
+        out["SortColumns"] = capo_glue.types.order_list._serialize_aws_json_1_1(
             value["sort_columns"]
         )
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "skewed_info" in value:
         import capo_glue.types.skewed_info
 
-        out["SkewedInfo"] = capo_glue.types.skewed_info.serialize_aws_json_1_1(
+        out["SkewedInfo"] = capo_glue.types.skewed_info._serialize_aws_json_1_1(
             value["skewed_info"]
         )
     out["StoredAsSubDirectories"] = value.get("stored_as_sub_directories", False)
@@ -112,19 +112,19 @@ def serialize_aws_json_1_1(value: StorageDescriptor) -> dict:
         import capo_glue.types.schema_reference
 
         out["SchemaReference"] = (
-            capo_glue.types.schema_reference.serialize_aws_json_1_1(
+            capo_glue.types.schema_reference._serialize_aws_json_1_1(
                 value["schema_reference"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StorageDescriptor:
+def _deserialize_aws_json_1_1(data: dict) -> StorageDescriptor:
     out: StorageDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("Columns") is not None:
         import capo_glue.types.column_list
 
-        out["columns"] = capo_glue.types.column_list.deserialize_aws_json_1_1(
+        out["columns"] = capo_glue.types.column_list._deserialize_aws_json_1_1(
             data["Columns"]
         )
     if data.get("Location") is not None:
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageDescriptor:
         import capo_glue.types.location_string_list
 
         out["additional_locations"] = (
-            capo_glue.types.location_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.location_string_list._deserialize_aws_json_1_1(
                 data["AdditionalLocations"]
             )
         )
@@ -152,33 +152,33 @@ def deserialize_aws_json_1_1(data: dict) -> StorageDescriptor:
     if data.get("SerdeInfo") is not None:
         import capo_glue.types.ser_de_info
 
-        out["serde_info"] = capo_glue.types.ser_de_info.deserialize_aws_json_1_1(
+        out["serde_info"] = capo_glue.types.ser_de_info._deserialize_aws_json_1_1(
             data["SerdeInfo"]
         )
     if data.get("BucketColumns") is not None:
         import capo_glue.types.name_string_list
 
         out["bucket_columns"] = (
-            capo_glue.types.name_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.name_string_list._deserialize_aws_json_1_1(
                 data["BucketColumns"]
             )
         )
     if data.get("SortColumns") is not None:
         import capo_glue.types.order_list
 
-        out["sort_columns"] = capo_glue.types.order_list.deserialize_aws_json_1_1(
+        out["sort_columns"] = capo_glue.types.order_list._deserialize_aws_json_1_1(
             data["SortColumns"]
         )
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("SkewedInfo") is not None:
         import capo_glue.types.skewed_info
 
-        out["skewed_info"] = capo_glue.types.skewed_info.deserialize_aws_json_1_1(
+        out["skewed_info"] = capo_glue.types.skewed_info._deserialize_aws_json_1_1(
             data["SkewedInfo"]
         )
     if data.get("StoredAsSubDirectories") is not None:
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_1(data: dict) -> StorageDescriptor:
         import capo_glue.types.schema_reference
 
         out["schema_reference"] = (
-            capo_glue.types.schema_reference.deserialize_aws_json_1_1(
+            capo_glue.types.schema_reference._deserialize_aws_json_1_1(
                 data["SchemaReference"]
             )
         )

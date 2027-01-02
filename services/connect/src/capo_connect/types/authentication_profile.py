@@ -64,7 +64,7 @@ class AuthenticationProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthenticationProfile:
+def _deserialize_json(data: dict) -> AuthenticationProfile:
     out: AuthenticationProfile = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -77,13 +77,13 @@ def deserialize_json(data: dict) -> AuthenticationProfile:
     if data.get("AllowedIps") is not None:
         import capo_connect.types.ip_cidr_list
 
-        out["allowed_ips"] = capo_connect.types.ip_cidr_list.deserialize_json(
+        out["allowed_ips"] = capo_connect.types.ip_cidr_list._deserialize_json(
             data["AllowedIps"]
         )
     if data.get("BlockedIps") is not None:
         import capo_connect.types.ip_cidr_list
 
-        out["blocked_ips"] = capo_connect.types.ip_cidr_list.deserialize_json(
+        out["blocked_ips"] = capo_connect.types.ip_cidr_list._deserialize_json(
             data["BlockedIps"]
         )
     if data.get("IsDefault") is not None:
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> AuthenticationProfile:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

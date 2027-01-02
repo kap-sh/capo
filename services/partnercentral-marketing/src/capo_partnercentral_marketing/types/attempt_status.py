@@ -11,5 +11,5 @@ AttemptStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AttemptStatus:
+def _deserialize_cbor(data: str) -> AttemptStatus:
     return cast(AttemptStatus, data)

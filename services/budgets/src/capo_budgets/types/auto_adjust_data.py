@@ -24,18 +24,18 @@ class AutoAdjustData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoAdjustData) -> dict:
+def _serialize_aws_json_1_1(value: AutoAdjustData) -> dict:
     out: dict = {}
     import capo_budgets.types.auto_adjust_type
 
-    out["AutoAdjustType"] = capo_budgets.types.auto_adjust_type.serialize_aws_json_1_1(
+    out["AutoAdjustType"] = capo_budgets.types.auto_adjust_type._serialize_aws_json_1_1(
         value["auto_adjust_type"]
     )
     if "historical_options" in value:
         import capo_budgets.types.historical_options
 
         out["HistoricalOptions"] = (
-            capo_budgets.types.historical_options.serialize_aws_json_1_1(
+            capo_budgets.types.historical_options._serialize_aws_json_1_1(
                 value["historical_options"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_aws_json_1_1(value: AutoAdjustData) -> dict:
         import capo_budgets.types.generic_timestamp
 
         out["LastAutoAdjustTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._serialize_aws_json_1_1(
                 value["last_auto_adjust_time"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoAdjustData:
+def _deserialize_aws_json_1_1(data: dict) -> AutoAdjustData:
     out: AutoAdjustData = {}  # type: ignore[typeddict-item]
     if data.get("AutoAdjustType") is not None:
         import capo_budgets.types.auto_adjust_type
 
         out["auto_adjust_type"] = (
-            capo_budgets.types.auto_adjust_type.deserialize_aws_json_1_1(
+            capo_budgets.types.auto_adjust_type._deserialize_aws_json_1_1(
                 data["AutoAdjustType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoAdjustData:
         import capo_budgets.types.historical_options
 
         out["historical_options"] = (
-            capo_budgets.types.historical_options.deserialize_aws_json_1_1(
+            capo_budgets.types.historical_options._deserialize_aws_json_1_1(
                 data["HistoricalOptions"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoAdjustData:
         import capo_budgets.types.generic_timestamp
 
         out["last_auto_adjust_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastAutoAdjustTime"]
             )
         )

@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidPaginationToken":
-            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken.from_aws_json_1_1(
+            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedLocale":
-            raise capo_health.errors.unsupported_locale.UnsupportedLocale.from_aws_json_1_1(
+            raise capo_health.errors.unsupported_locale.UnsupportedLocale._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse:
-    out: capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse = capo_health.types.describe_affected_entities_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse = capo_health.types.describe_affected_entities_for_organization_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse:
-    out: capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse = capo_health.types.describe_affected_entities_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_affected_entities_for_organization_response.DescribeAffectedEntitiesForOrganizationResponse = capo_health.types.describe_affected_entities_for_organization_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
         "AWSHealth_20160804.DescribeAffectedEntitiesForOrganization"
     )
     body: bytes | None = json.dumps(
-        capo_health.types.describe_affected_entities_for_organization_request.serialize_aws_json_1_1(
+        capo_health.types.describe_affected_entities_for_organization_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

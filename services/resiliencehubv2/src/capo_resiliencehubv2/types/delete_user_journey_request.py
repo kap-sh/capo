@@ -16,7 +16,7 @@ class DeleteUserJourneyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUserJourneyRequest) -> dict:
+def _serialize_json(value: DeleteUserJourneyRequest) -> dict:
     out: dict = {}
     out["systemArn"] = value["system_arn"]
     out["userJourneyId"] = value["user_journey_id"]

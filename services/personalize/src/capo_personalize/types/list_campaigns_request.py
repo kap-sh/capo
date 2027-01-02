@@ -20,7 +20,7 @@ class ListCampaignsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCampaignsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCampaignsRequest) -> dict:
     out: dict = {}
     if "solution_arn" in value:
         out["solutionArn"] = value["solution_arn"]

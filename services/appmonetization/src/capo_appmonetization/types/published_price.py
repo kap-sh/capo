@@ -17,7 +17,7 @@ class PublishedPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishedPrice) -> dict:
+def _serialize_json(value: PublishedPrice) -> dict:
     out: dict = {}
     out["currencyCode"] = value["currency_code"]
     out["amount"] = value["amount"]

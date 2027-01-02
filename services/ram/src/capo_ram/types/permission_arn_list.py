@@ -9,5 +9,5 @@ PermissionArnList: TypeAlias = list["capo_ram.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionArnList) -> list:
+def _serialize_json(value: PermissionArnList) -> list:
     return list(value)

@@ -30,7 +30,7 @@ class AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails,
 ) -> dict:
     out: dict = {}
@@ -53,7 +53,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails:
     out: AwsEc2LaunchTemplateDataBlockDeviceMappingSetEbsDetails = {}  # type: ignore[typeddict-item]

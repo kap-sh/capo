@@ -9,9 +9,9 @@ ManagedScalingStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedScalingStatus) -> str:
+def _serialize_aws_json_1_1(value: ManagedScalingStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ManagedScalingStatus:
+def _deserialize_aws_json_1_1(data: str) -> ManagedScalingStatus:
     return cast(ManagedScalingStatus, data)

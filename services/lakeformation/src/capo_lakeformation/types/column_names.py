@@ -9,9 +9,9 @@ ColumnNames: TypeAlias = list["capo_lakeformation.types.name_string.NameString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnNames) -> list:
+def _serialize_json(value: ColumnNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ColumnNames:
+def _deserialize_json(data: list) -> ColumnNames:
     return [item for item in data if item is not None]

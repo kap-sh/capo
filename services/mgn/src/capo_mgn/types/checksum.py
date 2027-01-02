@@ -19,7 +19,7 @@ class Checksum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Checksum:
+def _deserialize_json(data: dict) -> Checksum:
     out: Checksum = {}  # type: ignore[typeddict-item]
     if data.get("encryptionAlgorithm") is not None:
         out["encryption_algorithm"] = data["encryptionAlgorithm"]

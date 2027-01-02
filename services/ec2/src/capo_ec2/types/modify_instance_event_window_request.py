@@ -32,7 +32,7 @@ class ModifyInstanceEventWindowRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyInstanceEventWindowRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -50,7 +50,7 @@ def serialize_ec2_query(
     if "time_ranges" in value:
         import capo_ec2.types.instance_event_window_time_range_request_set
 
-        capo_ec2.types.instance_event_window_time_range_request_set.serialize_ec2_query(
+        capo_ec2.types.instance_event_window_time_range_request_set._serialize_ec2_query(
             value["time_ranges"], pairs, f"{key_prefix}TimeRange"
         )
     if "cron_expression" in value:

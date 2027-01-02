@@ -11,7 +11,7 @@ class UsageQuantityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UsageQuantityResult:
+def _deserialize_aws_json_1_0(data: dict) -> UsageQuantityResult:
     out: UsageQuantityResult = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = float(data["amount"])

@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TLDInMaintenance":
-            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse:
-    out: capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse = capo_route_53_domains.types.check_domain_availability_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse = capo_route_53_domains.types.check_domain_availability_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse:
-    out: capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse = capo_route_53_domains.types.check_domain_availability_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.check_domain_availability_response.CheckDomainAvailabilityResponse = capo_route_53_domains.types.check_domain_availability_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53Domains_v20140515.CheckDomainAvailability"
     body: bytes | None = json.dumps(
-        capo_route_53_domains.types.check_domain_availability_request.serialize_aws_json_1_1(
+        capo_route_53_domains.types.check_domain_availability_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

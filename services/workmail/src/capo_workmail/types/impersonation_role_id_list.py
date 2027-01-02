@@ -11,9 +11,9 @@ ImpersonationRoleIdList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImpersonationRoleIdList) -> list:
+def _serialize_aws_json_1_1(value: ImpersonationRoleIdList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ImpersonationRoleIdList:
+def _deserialize_aws_json_1_1(data: list) -> ImpersonationRoleIdList:
     return [item for item in data if item is not None]

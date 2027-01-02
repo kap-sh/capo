@@ -18,14 +18,14 @@ class DescribeAuthenticationProfilesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAuthenticationProfilesResult:
+def _deserialize_query(el: Element) -> DescribeAuthenticationProfilesResult:
     out: DescribeAuthenticationProfilesResult = {}  # type: ignore[typeddict-item]
     child_authentication_profiles = el.find("AuthenticationProfiles")
     if child_authentication_profiles is not None:
         import capo_redshift.types.authentication_profile_list
 
         out["authentication_profiles"] = (
-            capo_redshift.types.authentication_profile_list.deserialize_query(
+            capo_redshift.types.authentication_profile_list._deserialize_query(
                 child_authentication_profiles
             )
         )

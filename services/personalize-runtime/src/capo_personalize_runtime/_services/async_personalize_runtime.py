@@ -129,7 +129,7 @@ class AsyncPersonalizeRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPersonalizeRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -215,11 +215,11 @@ class AsyncPersonalizeRuntimeClient:
         ) -> dict[str, Any]:
             import capo_personalize_runtime.types.get_action_recommendations_request
 
-            return capo_personalize_runtime.types.get_action_recommendations_request.redact_sensitive(
+            return capo_personalize_runtime.types.get_action_recommendations_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetActionRecommendations", redact_input=_redact_input),
         )
@@ -296,7 +296,7 @@ class AsyncPersonalizeRuntimeClient:
         ) -> dict[str, Any]:
             import capo_personalize_runtime.types.get_personalized_ranking_request
 
-            return capo_personalize_runtime.types.get_personalized_ranking_request.redact_sensitive(
+            return capo_personalize_runtime.types.get_personalized_ranking_request._redact_sensitive(
                 input_
             )
 
@@ -305,11 +305,11 @@ class AsyncPersonalizeRuntimeClient:
         ) -> dict[str, Any]:
             import capo_personalize_runtime.types.get_personalized_ranking_response
 
-            return capo_personalize_runtime.types.get_personalized_ranking_response.redact_sensitive(
+            return capo_personalize_runtime.types.get_personalized_ranking_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPersonalizedRanking",
@@ -402,7 +402,7 @@ class AsyncPersonalizeRuntimeClient:
         ) -> dict[str, Any]:
             import capo_personalize_runtime.types.get_recommendations_request
 
-            return capo_personalize_runtime.types.get_recommendations_request.redact_sensitive(
+            return capo_personalize_runtime.types.get_recommendations_request._redact_sensitive(
                 input_
             )
 
@@ -411,11 +411,11 @@ class AsyncPersonalizeRuntimeClient:
         ) -> dict[str, Any]:
             import capo_personalize_runtime.types.get_recommendations_response
 
-            return capo_personalize_runtime.types.get_recommendations_response.redact_sensitive(
+            return capo_personalize_runtime.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRecommendations",

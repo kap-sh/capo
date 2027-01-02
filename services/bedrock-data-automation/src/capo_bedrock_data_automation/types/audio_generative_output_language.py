@@ -10,9 +10,9 @@ AudioGenerativeOutputLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioGenerativeOutputLanguage) -> str:
+def _serialize_json(value: AudioGenerativeOutputLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioGenerativeOutputLanguage:
+def _deserialize_json(data: str) -> AudioGenerativeOutputLanguage:
     return cast(AudioGenerativeOutputLanguage, data)

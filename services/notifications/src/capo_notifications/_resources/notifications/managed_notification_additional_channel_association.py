@@ -75,7 +75,7 @@ class ManagedNotificationAdditionalChannelAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateManagedNotificationAdditionalChannel"),
         )
@@ -130,7 +130,7 @@ class ManagedNotificationAdditionalChannelAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateManagedNotificationAdditionalChannel"),
         )
@@ -193,7 +193,7 @@ class AsyncManagedNotificationAdditionalChannelAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateManagedNotificationAdditionalChannel"),
         )
@@ -249,7 +249,7 @@ class AsyncManagedNotificationAdditionalChannelAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateManagedNotificationAdditionalChannel"),
         )

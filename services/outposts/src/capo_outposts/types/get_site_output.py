@@ -13,10 +13,10 @@ class GetSiteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSiteOutput:
+def _deserialize_json(data: dict) -> GetSiteOutput:
     out: GetSiteOutput = {}  # type: ignore[typeddict-item]
     if data.get("Site") is not None:
         import capo_outposts.types.site
 
-        out["site"] = capo_outposts.types.site.deserialize_json(data["Site"])
+        out["site"] = capo_outposts.types.site._deserialize_json(data["Site"])
     return out

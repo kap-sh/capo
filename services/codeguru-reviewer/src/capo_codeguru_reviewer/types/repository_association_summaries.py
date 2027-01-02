@@ -11,7 +11,7 @@ RepositoryAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RepositoryAssociationSummaries:
+def _deserialize_json(data: list) -> RepositoryAssociationSummaries:
     import capo_codeguru_reviewer.types.repository_association_summary
 
     out: RepositoryAssociationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RepositoryAssociationSummaries:
         if item is None:
             continue
         out.append(
-            capo_codeguru_reviewer.types.repository_association_summary.deserialize_json(
+            capo_codeguru_reviewer.types.repository_association_summary._deserialize_json(
                 item
             )
         )

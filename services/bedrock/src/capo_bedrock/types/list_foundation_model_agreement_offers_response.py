@@ -17,7 +17,7 @@ class ListFoundationModelAgreementOffersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFoundationModelAgreementOffersResponse:
+def _deserialize_json(data: dict) -> ListFoundationModelAgreementOffersResponse:
     out: ListFoundationModelAgreementOffersResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListFoundationModelAgreementOffersResponse:
     if data.get("offers") is not None:
         import capo_bedrock.types.offers
 
-        out["offers"] = capo_bedrock.types.offers.deserialize_json(data["offers"])
+        out["offers"] = capo_bedrock.types.offers._deserialize_json(data["offers"])
     else:
         out["offers"] = []
     return out

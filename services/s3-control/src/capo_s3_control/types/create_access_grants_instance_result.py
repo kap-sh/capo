@@ -42,13 +42,13 @@ class CreateAccessGrantsInstanceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateAccessGrantsInstanceResult:
+def _deserialize_xml(el: Element) -> CreateAccessGrantsInstanceResult:
     out: CreateAccessGrantsInstanceResult = {}  # type: ignore[typeddict-item]
     child_created_at = el.find("CreatedAt")
     if child_created_at is not None:
         import capo_s3_control.types.creation_timestamp
 
-        out["created_at"] = capo_s3_control.types.creation_timestamp.deserialize_xml(
+        out["created_at"] = capo_s3_control.types.creation_timestamp._deserialize_xml(
             child_created_at
         )
     child_access_grants_instance_id = el.find("AccessGrantsInstanceId")

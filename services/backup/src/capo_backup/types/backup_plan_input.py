@@ -25,35 +25,35 @@ class BackupPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPlanInput) -> dict:
+def _serialize_json(value: BackupPlanInput) -> dict:
     out: dict = {}
     out["BackupPlanName"] = value["backup_plan_name"]
     import capo_backup.types.backup_rules_input
 
-    out["Rules"] = capo_backup.types.backup_rules_input.serialize_json(value["rules"])
+    out["Rules"] = capo_backup.types.backup_rules_input._serialize_json(value["rules"])
     if "advanced_backup_settings" in value:
         import capo_backup.types.advanced_backup_settings
 
         out["AdvancedBackupSettings"] = (
-            capo_backup.types.advanced_backup_settings.serialize_json(
+            capo_backup.types.advanced_backup_settings._serialize_json(
                 value["advanced_backup_settings"]
             )
         )
     if "scan_settings" in value:
         import capo_backup.types.scan_settings
 
-        out["ScanSettings"] = capo_backup.types.scan_settings.serialize_json(
+        out["ScanSettings"] = capo_backup.types.scan_settings._serialize_json(
             value["scan_settings"]
         )
     return out
 
 
-def redact_sensitive(value: BackupPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: BackupPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:
         import capo_backup.types.backup_rules_input
 
-        out["rules"] = capo_backup.types.backup_rules_input.redact_sensitive(
+        out["rules"] = capo_backup.types.backup_rules_input._redact_sensitive(
             value["rules"]
         )
     return out

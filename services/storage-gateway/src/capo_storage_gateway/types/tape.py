@@ -47,7 +47,7 @@ class Tape(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Tape:
+def _deserialize_aws_json_1_1(data: dict) -> Tape:
     out: Tape = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:
         out["tape_arn"] = data["TapeARN"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tape:
         import capo_storage_gateway.types.time
 
         out["tape_created_date"] = (
-            capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.time._deserialize_aws_json_1_1(
                 data["TapeCreatedDate"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tape:
         import capo_storage_gateway.types.time
 
         out["retention_start_date"] = (
-            capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.time._deserialize_aws_json_1_1(
                 data["RetentionStartDate"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> Tape:
         import capo_storage_gateway.types.time
 
         out["pool_entry_date"] = (
-            capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.time._deserialize_aws_json_1_1(
                 data["PoolEntryDate"]
             )
         )

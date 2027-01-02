@@ -14,12 +14,12 @@ class GetMpaTeamAssociationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMpaTeamAssociationInput) -> dict:
+def _serialize_aws_json_1_0(value: GetMpaTeamAssociationInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.mpa_operation
 
     out["Action"] = (
-        capo_payment_cryptography.types.mpa_operation.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.mpa_operation._serialize_aws_json_1_0(
             value["action"]
         )
     )

@@ -17,18 +17,20 @@ class BatchGetIterableFormsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetIterableFormsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetIterableFormsResponse:
     out: BatchGetIterableFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_glue.types.iterable_form_item_list
 
-        out["items"] = capo_glue.types.iterable_form_item_list.deserialize_aws_json_1_1(
-            data["Items"]
+        out["items"] = (
+            capo_glue.types.iterable_form_item_list._deserialize_aws_json_1_1(
+                data["Items"]
+            )
         )
     if data.get("Errors") is not None:
         import capo_glue.types.item_error_list
 
-        out["errors"] = capo_glue.types.item_error_list.deserialize_aws_json_1_1(
+        out["errors"] = capo_glue.types.item_error_list._deserialize_aws_json_1_1(
             data["Errors"]
         )
     return out

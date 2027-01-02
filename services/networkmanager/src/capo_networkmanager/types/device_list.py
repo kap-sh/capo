@@ -9,18 +9,18 @@ DeviceList: TypeAlias = list["capo_networkmanager.types.device.Device"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeviceList:
+def _deserialize_json(data: list) -> DeviceList:
     import capo_networkmanager.types.device
 
     out: DeviceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.device.deserialize_json(item))
+        out.append(capo_networkmanager.types.device._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: DeviceList) -> list[Any]:
+def _redact_sensitive(value: DeviceList) -> list[Any]:
     import capo_networkmanager.types.device
 
-    return [capo_networkmanager.types.device.redact_sensitive(item) for item in value]
+    return [capo_networkmanager.types.device._redact_sensitive(item) for item in value]

@@ -38,7 +38,7 @@ class RdsRequirements(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RdsRequirements:
+def _deserialize_aws_json_1_1(data: dict) -> RdsRequirements:
     out: RdsRequirements = {}  # type: ignore[typeddict-item]
     if data.get("EngineEdition") is not None:
         out["engine_edition"] = data["EngineEdition"]

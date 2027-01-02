@@ -679,7 +679,7 @@ class BedrockClient:
         self.training_resource = TrainingResource(self)
         self.trusted_access_program_resource = TrustedAccessProgramResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BedrockClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -752,7 +752,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeleteAdvancedPromptOptimizationJob"),
         )
@@ -823,7 +823,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAdvancedPromptOptimizationJob")
         )
         input_: capo_bedrock.types.create_advanced_prompt_optimization_job_request.CreateAdvancedPromptOptimizationJobRequest = {
@@ -884,7 +884,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdvancedPromptOptimizationJob")
         )
         input_: capo_bedrock.types.get_advanced_prompt_optimization_job_request.GetAdvancedPromptOptimizationJobRequest = {
@@ -940,7 +940,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdvancedPromptOptimizationJobs")
         )
         input_: capo_bedrock.types.list_advanced_prompt_optimization_jobs_request.ListAdvancedPromptOptimizationJobsRequest = {}
@@ -1024,7 +1024,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAdvancedPromptOptimizationJob")
         )
         input_: capo_bedrock.types.stop_advanced_prompt_optimization_job_request.StopAdvancedPromptOptimizationJobRequest = {
@@ -1066,7 +1066,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUseCaseForModelAccess")
         )
         input_: capo_bedrock.types.get_use_case_for_model_access_request.GetUseCaseForModelAccessRequest = {}
@@ -1112,7 +1112,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutUseCaseForModelAccess")
         )
         input_: capo_bedrock.types.put_use_case_for_model_access_request.PutUseCaseForModelAccessRequest = {
@@ -1185,7 +1185,7 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -1194,11 +1194,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicy",
@@ -1268,11 +1268,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicy", redact_output=_redact_output
@@ -1341,7 +1341,7 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_request._redact_sensitive(
                 input_
             )
 
@@ -1350,11 +1350,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_response
 
-            return capo_bedrock.types.update_automated_reasoning_policy_response.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicy",
@@ -1417,7 +1417,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicy")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_request.DeleteAutomatedReasoningPolicyRequest = {
@@ -1481,11 +1481,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policies_response
 
-            return capo_bedrock.types.list_automated_reasoning_policies_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicies", redact_output=_redact_output
@@ -1571,7 +1571,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -1645,11 +1645,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyTestCase", redact_input=_redact_input
@@ -1726,11 +1726,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.create_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.create_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -1794,7 +1794,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteAutomatedReasoningPolicyBuildWorkflow"),
         )
@@ -1852,7 +1852,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutomatedReasoningPolicyTestCase")
         )
         input_: capo_bedrock.types.delete_automated_reasoning_policy_test_case_request.DeleteAutomatedReasoningPolicyTestCaseRequest = {
@@ -1908,11 +1908,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.export_automated_reasoning_policy_version_response
 
-            return capo_bedrock.types.export_automated_reasoning_policy_version_response.redact_sensitive(
+            return capo_bedrock.types.export_automated_reasoning_policy_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportAutomatedReasoningPolicyVersion", redact_output=_redact_output
@@ -1971,11 +1971,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_annotations_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_annotations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyAnnotations", redact_output=_redact_output
@@ -2035,11 +2035,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflow", redact_output=_redact_output
@@ -2105,11 +2105,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_build_workflow_result_assets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyBuildWorkflowResultAssets",
@@ -2173,11 +2173,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_next_scenario_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyNextScenario", redact_output=_redact_output
@@ -2237,11 +2237,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_case_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_case_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestCase", redact_output=_redact_output
@@ -2303,11 +2303,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_automated_reasoning_policy_test_result_response
 
-            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response.redact_sensitive(
+            return capo_bedrock.types.get_automated_reasoning_policy_test_result_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAutomatedReasoningPolicyTestResult", redact_output=_redact_output
@@ -2367,7 +2367,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAutomatedReasoningPolicyBuildWorkflows"),
         )
@@ -2460,11 +2460,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_cases_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_cases_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestCases", redact_output=_redact_output
@@ -2560,11 +2560,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_automated_reasoning_policy_test_results_response
 
-            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response.redact_sensitive(
+            return capo_bedrock.types.list_automated_reasoning_policy_test_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutomatedReasoningPolicyTestResults", redact_output=_redact_output
@@ -2665,11 +2665,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request
 
-            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request.redact_sensitive(
+            return capo_bedrock.types.start_automated_reasoning_policy_build_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAutomatedReasoningPolicyBuildWorkflow", redact_input=_redact_input
@@ -2737,7 +2737,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAutomatedReasoningPolicyTestWorkflow"),
         )
@@ -2805,11 +2805,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_annotations_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_annotations_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyAnnotations", redact_input=_redact_input
@@ -2891,11 +2891,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_automated_reasoning_policy_test_case_request
 
-            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request.redact_sensitive(
+            return capo_bedrock.types.update_automated_reasoning_policy_test_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAutomatedReasoningPolicyTestCase", redact_input=_redact_input
@@ -2972,7 +2972,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.create_marketplace_model_endpoint_request.CreateMarketplaceModelEndpointRequest = {
@@ -3030,7 +3030,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.delete_marketplace_model_endpoint_request.DeleteMarketplaceModelEndpointRequest = {
@@ -3080,7 +3080,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.deregister_marketplace_model_endpoint_request.DeregisterMarketplaceModelEndpointRequest = {
@@ -3129,7 +3129,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.get_marketplace_model_endpoint_request.GetMarketplaceModelEndpointRequest = {
@@ -3186,7 +3186,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMarketplaceModelEndpoints")
         )
         input_: capo_bedrock.types.list_marketplace_model_endpoints_request.ListMarketplaceModelEndpointsRequest = {}
@@ -3270,7 +3270,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.register_marketplace_model_endpoint_request.RegisterMarketplaceModelEndpointRequest = {
@@ -3328,7 +3328,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMarketplaceModelEndpoint")
         )
         input_: capo_bedrock.types.update_marketplace_model_endpoint_request.UpdateMarketplaceModelEndpointRequest = {
@@ -3395,7 +3395,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomModelDeployment")
         )
         input_: capo_bedrock.types.create_custom_model_deployment_request.CreateCustomModelDeploymentRequest = {
@@ -3453,7 +3453,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomModelDeployment")
         )
         input_: capo_bedrock.types.delete_custom_model_deployment_request.DeleteCustomModelDeploymentRequest = {
@@ -3502,7 +3502,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomModelDeployment")
         )
         input_: capo_bedrock.types.get_custom_model_deployment_request.GetCustomModelDeploymentRequest = {
@@ -3574,7 +3574,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomModelDeployments")
         )
         input_: capo_bedrock.types.list_custom_model_deployments_request.ListCustomModelDeploymentsRequest = {}
@@ -3685,7 +3685,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomModelDeployment")
         )
         input_: capo_bedrock.types.update_custom_model_deployment_request.UpdateCustomModelDeploymentRequest = {
@@ -3761,7 +3761,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomModel")
         )
         input_: capo_bedrock.types.create_custom_model_request.CreateCustomModelRequest = {
@@ -3824,7 +3824,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomModel")
         )
         input_: capo_bedrock.types.delete_custom_model_request.DeleteCustomModelRequest = {
@@ -3878,9 +3878,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_custom_model_response
 
-            return capo_bedrock.types.get_custom_model_response.redact_sensitive(output)
+            return capo_bedrock.types.get_custom_model_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCustomModel", redact_output=_redact_output),
         )
@@ -3955,7 +3957,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomModels")
         )
         input_: capo_bedrock.types.list_custom_models_request.ListCustomModelsRequest = {}
@@ -4063,7 +4065,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetention")
         )
         input_: capo_bedrock.types.get_account_data_retention_request.GetAccountDataRetentionRequest = {}
@@ -4109,7 +4111,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetention")
         )
         input_: capo_bedrock.types.put_account_data_retention_request.PutAccountDataRetentionRequest = {
@@ -4157,7 +4159,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_account_data_retention_storage_request.DeleteAccountDataRetentionStorageRequest = {
@@ -4205,7 +4207,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_organization_data_retention_storage_request.DeleteOrganizationDataRetentionStorageRequest = {
@@ -4256,7 +4258,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_project_data_retention_storage_request.DeleteProjectDataRetentionStorageRequest = {
@@ -4306,7 +4308,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_account_data_retention_storage_request.GetAccountDataRetentionStorageRequest = {
@@ -4355,7 +4357,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_organization_data_retention_storage_request.GetOrganizationDataRetentionStorageRequest = {
@@ -4406,7 +4408,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_project_data_retention_storage_request.GetProjectDataRetentionStorageRequest = {
@@ -4462,7 +4464,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_account_data_retention_storage_request.PutAccountDataRetentionStorageRequest = {
@@ -4520,7 +4522,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_organization_data_retention_storage_request.PutOrganizationDataRetentionStorageRequest = {
@@ -4581,7 +4583,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_project_data_retention_storage_request.PutProjectDataRetentionStorageRequest = {
@@ -4634,7 +4636,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnforcedGuardrailConfiguration")
         )
         input_: capo_bedrock.types.delete_enforced_guardrail_configuration_request.DeleteEnforcedGuardrailConfigurationRequest = {
@@ -4685,7 +4687,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnforcedGuardrailsConfiguration")
         )
         input_: capo_bedrock.types.list_enforced_guardrails_configuration_request.ListEnforcedGuardrailsConfigurationRequest = {}
@@ -4761,7 +4763,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEnforcedGuardrailConfiguration")
         )
         input_: capo_bedrock.types.put_enforced_guardrail_configuration_request.PutEnforcedGuardrailConfigurationRequest = {
@@ -4824,10 +4826,8 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_request
 
-            return (
-                capo_bedrock.types.batch_delete_evaluation_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock.types.batch_delete_evaluation_job_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -4835,11 +4835,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_response
 
-            return capo_bedrock.types.batch_delete_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.batch_delete_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDeleteEvaluationJob",
@@ -4928,11 +4928,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_evaluation_job_request
 
-            return capo_bedrock.types.create_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.create_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluationJob", redact_input=_redact_input),
         )
@@ -5002,7 +5002,7 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_request
 
-            return capo_bedrock.types.get_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_request._redact_sensitive(
                 input_
             )
 
@@ -5011,11 +5011,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_response
 
-            return capo_bedrock.types.get_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEvaluationJob",
@@ -5092,7 +5092,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEvaluationJobs")
         )
         input_: capo_bedrock.types.list_evaluation_jobs_request.ListEvaluationJobsRequest = {}
@@ -5207,11 +5207,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.stop_evaluation_job_request
 
-            return capo_bedrock.types.stop_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.stop_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopEvaluationJob", redact_input=_redact_input),
         )
@@ -5313,9 +5313,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_request
 
-            return capo_bedrock.types.create_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.create_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrail", redact_input=_redact_input),
         )
@@ -5405,9 +5405,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_guardrail_response
 
-            return capo_bedrock.types.get_guardrail_response.redact_sensitive(output)
+            return capo_bedrock.types.get_guardrail_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetGuardrail", redact_output=_redact_output),
         )
@@ -5506,9 +5506,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_guardrail_request
 
-            return capo_bedrock.types.update_guardrail_request.redact_sensitive(input_)
+            return capo_bedrock.types.update_guardrail_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateGuardrail", redact_input=_redact_input),
         )
@@ -5591,7 +5591,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGuardrail")
         )
         input_: capo_bedrock.types.delete_guardrail_request.DeleteGuardrailRequest = {
@@ -5655,9 +5655,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_guardrails_response
 
-            return capo_bedrock.types.list_guardrails_response.redact_sensitive(output)
+            return capo_bedrock.types.list_guardrails_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGuardrails", redact_output=_redact_output),
         )
@@ -5754,11 +5754,13 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_guardrail_version_request
 
-            return capo_bedrock.types.create_guardrail_version_request.redact_sensitive(
-                input_
+            return (
+                capo_bedrock.types.create_guardrail_version_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateGuardrailVersion", redact_input=_redact_input),
         )
@@ -5833,11 +5835,13 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_inference_profile_request
 
-            return capo_bedrock.types.create_inference_profile_request.redact_sensitive(
-                input_
+            return (
+                capo_bedrock.types.create_inference_profile_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInferenceProfile", redact_input=_redact_input),
         )
@@ -5906,11 +5910,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_inference_profile_response
 
-            return capo_bedrock.types.get_inference_profile_response.redact_sensitive(
+            return capo_bedrock.types.get_inference_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInferenceProfile", redact_output=_redact_output),
         )
@@ -5963,7 +5967,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInferenceProfile")
         )
         input_: capo_bedrock.types.delete_inference_profile_request.DeleteInferenceProfileRequest = {
@@ -6028,11 +6032,13 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_inference_profiles_response
 
-            return capo_bedrock.types.list_inference_profiles_response.redact_sensitive(
-                output
+            return (
+                capo_bedrock.types.list_inference_profiles_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInferenceProfiles", redact_output=_redact_output),
         )
@@ -6114,7 +6120,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteModelInvocationLoggingConfiguration"),
         )
@@ -6154,7 +6160,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelInvocationLoggingConfiguration")
         )
         input_: capo_bedrock.types.get_model_invocation_logging_configuration_request.GetModelInvocationLoggingConfigurationRequest = {}
@@ -6200,7 +6206,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutModelInvocationLoggingConfiguration")
         )
         input_: capo_bedrock.types.put_model_invocation_logging_configuration_request.PutModelInvocationLoggingConfigurationRequest = {
@@ -6258,7 +6264,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelCopyJob")
         )
         input_: capo_bedrock.types.create_model_copy_job_request.CreateModelCopyJobRequest = {
@@ -6315,7 +6321,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelCopyJob")
         )
         input_: capo_bedrock.types.get_model_copy_job_request.GetModelCopyJobRequest = {
@@ -6392,7 +6398,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelCopyJobs")
         )
         input_: capo_bedrock.types.list_model_copy_jobs_request.ListModelCopyJobsRequest = {}
@@ -6530,7 +6536,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelImportJob")
         )
         input_: capo_bedrock.types.create_model_import_job_request.CreateModelImportJobRequest = {
@@ -6595,7 +6601,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImportedModel")
         )
         input_: capo_bedrock.types.delete_imported_model_request.DeleteImportedModelRequest = {
@@ -6644,7 +6650,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportedModel")
         )
         input_: capo_bedrock.types.get_imported_model_request.GetImportedModelRequest = {
@@ -6693,7 +6699,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelImportJob")
         )
         input_: capo_bedrock.types.get_model_import_job_request.GetModelImportJobRequest = {
@@ -6757,7 +6763,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportedModels")
         )
         input_: capo_bedrock.types.list_imported_models_request.ListImportedModelsRequest = {}
@@ -6873,7 +6879,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelImportJobs")
         )
         input_: capo_bedrock.types.list_model_import_jobs_request.ListModelImportJobsRequest = {}
@@ -7000,7 +7006,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelInvocationJob")
         )
         input_: capo_bedrock.types.create_model_invocation_job_request.CreateModelInvocationJobRequest = {
@@ -7070,12 +7076,12 @@ class BedrockClient:
             import capo_bedrock.types.get_model_invocation_job_response
 
             return (
-                capo_bedrock.types.get_model_invocation_job_response.redact_sensitive(
+                capo_bedrock.types.get_model_invocation_job_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetModelInvocationJob", redact_output=_redact_output),
         )
@@ -7149,13 +7155,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_model_invocation_jobs_response
 
-            return (
-                capo_bedrock.types.list_model_invocation_jobs_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock.types.list_model_invocation_jobs_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListModelInvocationJobs", redact_output=_redact_output),
         )
@@ -7260,7 +7264,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopModelInvocationJob")
         )
         input_: capo_bedrock.types.stop_model_invocation_job_request.StopModelInvocationJobRequest = {
@@ -7313,7 +7317,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFoundationModel")
         )
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
@@ -7379,7 +7383,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFoundationModels")
         )
         input_: capo_bedrock.types.list_foundation_models_request.ListFoundationModelsRequest = {}
@@ -7442,9 +7446,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.archive_project_response
 
-            return capo_bedrock.types.archive_project_response.redact_sensitive(output)
+            return capo_bedrock.types.archive_project_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ArchiveProject", redact_output=_redact_output),
         )
@@ -7507,16 +7511,16 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_project_request
 
-            return capo_bedrock.types.create_project_request.redact_sensitive(input_)
+            return capo_bedrock.types.create_project_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_bedrock.types.create_project_response.CreateProjectResponse",
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_project_response
 
-            return capo_bedrock.types.create_project_response.redact_sensitive(output)
+            return capo_bedrock.types.create_project_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProject",
@@ -7579,9 +7583,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_project_response
 
-            return capo_bedrock.types.get_project_response.redact_sensitive(output)
+            return capo_bedrock.types.get_project_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProject", redact_output=_redact_output),
         )
@@ -7645,9 +7649,9 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_projects_response
 
-            return capo_bedrock.types.list_projects_response.redact_sensitive(output)
+            return capo_bedrock.types.list_projects_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProjects", redact_output=_redact_output),
         )
@@ -7743,16 +7747,16 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_project_request
 
-            return capo_bedrock.types.update_project_request.redact_sensitive(input_)
+            return capo_bedrock.types.update_project_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_bedrock.types.update_project_response.UpdateProjectResponse",
         ) -> dict[str, Any]:
             import capo_bedrock.types.update_project_response
 
-            return capo_bedrock.types.update_project_response.redact_sensitive(output)
+            return capo_bedrock.types.update_project_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateProject",
@@ -7834,11 +7838,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_prompt_router_request
 
-            return capo_bedrock.types.create_prompt_router_request.redact_sensitive(
+            return capo_bedrock.types.create_prompt_router_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePromptRouter", redact_input=_redact_input),
         )
@@ -7903,11 +7907,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_prompt_router_response
 
-            return capo_bedrock.types.get_prompt_router_response.redact_sensitive(
+            return capo_bedrock.types.get_prompt_router_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPromptRouter", redact_output=_redact_output),
         )
@@ -7957,7 +7961,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePromptRouter")
         )
         input_: capo_bedrock.types.delete_prompt_router_request.DeletePromptRouterRequest = {
@@ -8016,11 +8020,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.list_prompt_routers_response
 
-            return capo_bedrock.types.list_prompt_routers_response.redact_sensitive(
+            return capo_bedrock.types.list_prompt_routers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPromptRouters", redact_output=_redact_output),
         )
@@ -8116,7 +8120,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProvisionedModelThroughput")
         )
         input_: capo_bedrock.types.create_provisioned_model_throughput_request.CreateProvisionedModelThroughputRequest = {
@@ -8175,7 +8179,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProvisionedModelThroughput")
         )
         input_: capo_bedrock.types.delete_provisioned_model_throughput_request.DeleteProvisionedModelThroughputRequest = {
@@ -8224,7 +8228,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProvisionedModelThroughput")
         )
         input_: capo_bedrock.types.get_provisioned_model_throughput_request.GetProvisionedModelThroughputRequest = {
@@ -8296,7 +8300,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisionedModelThroughputs")
         )
         input_: capo_bedrock.types.list_provisioned_model_throughputs_request.ListProvisionedModelThroughputsRequest = {}
@@ -8415,7 +8419,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProvisionedModelThroughput")
         )
         input_: capo_bedrock.types.update_provisioned_model_throughput_request.UpdateProvisionedModelThroughputRequest = {
@@ -8468,7 +8472,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_bedrock.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -8517,7 +8521,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_bedrock.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -8568,7 +8572,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_bedrock.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -8621,7 +8625,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFoundationModelAgreement")
         )
         input_: capo_bedrock.types.create_foundation_model_agreement_request.CreateFoundationModelAgreementRequest = {
@@ -8672,7 +8676,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFoundationModelAgreement")
         )
         input_: capo_bedrock.types.delete_foundation_model_agreement_request.DeleteFoundationModelAgreementRequest = {
@@ -8721,7 +8725,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFoundationModelAvailability")
         )
         input_: capo_bedrock.types.get_foundation_model_availability_request.GetFoundationModelAvailabilityRequest = {
@@ -8772,7 +8776,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFoundationModelAgreementOffers")
         )
         input_: capo_bedrock.types.list_foundation_model_agreement_offers_request.ListFoundationModelAgreementOffersRequest = {
@@ -8825,7 +8829,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -8877,7 +8881,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock.types.tag_resource_request.TagResourceRequest = {
@@ -8929,7 +8933,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock.types.untag_resource_request.UntagResourceRequest = {
@@ -9027,11 +9031,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_model_customization_job_request
 
-            return capo_bedrock.types.create_model_customization_job_request.redact_sensitive(
+            return capo_bedrock.types.create_model_customization_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateModelCustomizationJob", redact_input=_redact_input),
         )
@@ -9110,11 +9114,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_model_customization_job_response
 
-            return capo_bedrock.types.get_model_customization_job_response.redact_sensitive(
+            return capo_bedrock.types.get_model_customization_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetModelCustomizationJob", redact_output=_redact_output),
         )
@@ -9181,7 +9185,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelCustomizationJobs")
         )
         input_: capo_bedrock.types.list_model_customization_jobs_request.ListModelCustomizationJobsRequest = {}
@@ -9283,7 +9287,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopModelCustomizationJob")
         )
         input_: capo_bedrock.types.stop_model_customization_job_request.StopModelCustomizationJobRequest = {
@@ -9336,7 +9340,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustedAccessProgram")
         )
         input_: capo_bedrock.types.get_trusted_access_program_request.GetTrustedAccessProgramRequest = {
@@ -9387,7 +9391,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramAccountEnrollment"),
         )
@@ -9437,7 +9441,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -9489,7 +9493,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTrustedAccessProgramProjectEnrollment"),
         )
@@ -9548,7 +9552,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrustedAccessPrograms")
         )
         input_: capo_bedrock.types.list_trusted_access_programs_request.ListTrustedAccessProgramsRequest = {}
@@ -9632,7 +9636,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramAccountEnrollment"),
         )
@@ -9686,7 +9690,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramOrganizationEnrollment"),
         )
@@ -9742,7 +9746,7 @@ class BedrockClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutTrustedAccessProgramProjectEnrollment"),
         )
@@ -9799,11 +9803,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_account_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_account_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_account_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramAccountApplication",
@@ -9861,11 +9865,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_organization_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_organization_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_organization_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramOrganizationApplication",
@@ -9925,11 +9929,11 @@ class BedrockClient:
         ) -> dict[str, Any]:
             import capo_bedrock.types.start_trusted_access_program_project_application_response
 
-            return capo_bedrock.types.start_trusted_access_program_project_application_response.redact_sensitive(
+            return capo_bedrock.types.start_trusted_access_program_project_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTrustedAccessProgramProjectApplication",

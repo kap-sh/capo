@@ -73,7 +73,7 @@ class OptionGroupOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupOption:
+def _deserialize_query(el: Element) -> OptionGroupOption:
     out: OptionGroupOption = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -105,7 +105,7 @@ def deserialize_query(el: Element) -> OptionGroupOption:
         import capo_rds.types.options_depended_on
 
         out["options_depended_on"] = (
-            capo_rds.types.options_depended_on.deserialize_query(
+            capo_rds.types.options_depended_on._deserialize_query(
                 child_options_depended_on
             )
         )
@@ -114,7 +114,7 @@ def deserialize_query(el: Element) -> OptionGroupOption:
         import capo_rds.types.options_conflicts_with
 
         out["options_conflicts_with"] = (
-            capo_rds.types.options_conflicts_with.deserialize_query(
+            capo_rds.types.options_conflicts_with._deserialize_query(
                 child_options_conflicts_with
             )
         )
@@ -144,7 +144,7 @@ def deserialize_query(el: Element) -> OptionGroupOption:
         import capo_rds.types.option_group_option_settings_list
 
         out["option_group_option_settings"] = (
-            capo_rds.types.option_group_option_settings_list.deserialize_query(
+            capo_rds.types.option_group_option_settings_list._deserialize_query(
                 child_option_group_option_settings
             )
         )
@@ -153,7 +153,7 @@ def deserialize_query(el: Element) -> OptionGroupOption:
         import capo_rds.types.option_group_option_versions_list
 
         out["option_group_option_versions"] = (
-            capo_rds.types.option_group_option_versions_list.deserialize_query(
+            capo_rds.types.option_group_option_versions_list._deserialize_query(
                 child_option_group_option_versions
             )
         )

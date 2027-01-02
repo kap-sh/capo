@@ -13,9 +13,9 @@ Pillar: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Pillar) -> str:
+def _serialize_json(value: Pillar) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Pillar:
+def _deserialize_json(data: str) -> Pillar:
     return cast(Pillar, data)

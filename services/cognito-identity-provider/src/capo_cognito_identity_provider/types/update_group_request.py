@@ -32,7 +32,7 @@ class UpdateGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGroupRequest) -> dict:
     out: dict = {}
     out["GroupName"] = value["group_name"]
     out["UserPoolId"] = value["user_pool_id"]

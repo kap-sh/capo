@@ -20,14 +20,14 @@ class UpdateInstanceCustomHealthStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]
     import capo_servicediscovery.types.custom_health_status
 
     out["Status"] = (
-        capo_servicediscovery.types.custom_health_status.serialize_aws_json_1_1(
+        capo_servicediscovery.types.custom_health_status._serialize_aws_json_1_1(
             value["status"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: UpdateInstanceCustomHealthStatusRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
+def _serialize_cbor(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]
     import capo_servicediscovery.types.custom_health_status
 
-    out["Status"] = capo_servicediscovery.types.custom_health_status.serialize_cbor(
+    out["Status"] = capo_servicediscovery.types.custom_health_status._serialize_cbor(
         value["status"]
     )
     return out

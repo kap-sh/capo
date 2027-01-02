@@ -25,7 +25,7 @@ class Player(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Player) -> dict:
+def _serialize_aws_json_1_1(value: Player) -> dict:
     out: dict = {}
     if "player_id" in value:
         out["PlayerId"] = value["player_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: Player) -> dict:
         import capo_gamelift.types.player_attribute_map
 
         out["PlayerAttributes"] = (
-            capo_gamelift.types.player_attribute_map.serialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_map._serialize_aws_json_1_1(
                 value["player_attributes"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: Player) -> dict:
     if "latency_in_ms" in value:
         import capo_gamelift.types.latency_map
 
-        out["LatencyInMs"] = capo_gamelift.types.latency_map.serialize_aws_json_1_1(
+        out["LatencyInMs"] = capo_gamelift.types.latency_map._serialize_aws_json_1_1(
             value["latency_in_ms"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Player:
+def _deserialize_aws_json_1_1(data: dict) -> Player:
     out: Player = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Player:
         import capo_gamelift.types.player_attribute_map
 
         out["player_attributes"] = (
-            capo_gamelift.types.player_attribute_map.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_map._deserialize_aws_json_1_1(
                 data["PlayerAttributes"]
             )
         )
@@ -65,14 +65,16 @@ def deserialize_aws_json_1_1(data: dict) -> Player:
     if data.get("LatencyInMs") is not None:
         import capo_gamelift.types.latency_map
 
-        out["latency_in_ms"] = capo_gamelift.types.latency_map.deserialize_aws_json_1_1(
-            data["LatencyInMs"]
+        out["latency_in_ms"] = (
+            capo_gamelift.types.latency_map._deserialize_aws_json_1_1(
+                data["LatencyInMs"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Player) -> dict:
+def _serialize_cbor(value: Player) -> dict:
     out: dict = {}
     if "player_id" in value:
         out["PlayerId"] = value["player_id"]
@@ -80,7 +82,7 @@ def serialize_cbor(value: Player) -> dict:
         import capo_gamelift.types.player_attribute_map
 
         out["PlayerAttributes"] = (
-            capo_gamelift.types.player_attribute_map.serialize_cbor(
+            capo_gamelift.types.player_attribute_map._serialize_cbor(
                 value["player_attributes"]
             )
         )
@@ -89,13 +91,13 @@ def serialize_cbor(value: Player) -> dict:
     if "latency_in_ms" in value:
         import capo_gamelift.types.latency_map
 
-        out["LatencyInMs"] = capo_gamelift.types.latency_map.serialize_cbor(
+        out["LatencyInMs"] = capo_gamelift.types.latency_map._serialize_cbor(
             value["latency_in_ms"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Player:
+def _deserialize_cbor(data: dict) -> Player:
     out: Player = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -103,7 +105,7 @@ def deserialize_cbor(data: dict) -> Player:
         import capo_gamelift.types.player_attribute_map
 
         out["player_attributes"] = (
-            capo_gamelift.types.player_attribute_map.deserialize_cbor(
+            capo_gamelift.types.player_attribute_map._deserialize_cbor(
                 data["PlayerAttributes"]
             )
         )
@@ -112,13 +114,13 @@ def deserialize_cbor(data: dict) -> Player:
     if data.get("LatencyInMs") is not None:
         import capo_gamelift.types.latency_map
 
-        out["latency_in_ms"] = capo_gamelift.types.latency_map.deserialize_cbor(
+        out["latency_in_ms"] = capo_gamelift.types.latency_map._deserialize_cbor(
             data["LatencyInMs"]
         )
     return out
 
 
-def redact_sensitive(value: Player) -> dict[str, Any]:
+def _redact_sensitive(value: Player) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class DeleteSecurityConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteSecurityConfigRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteSecurityConfigRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "client_token" in value:

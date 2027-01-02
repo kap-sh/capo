@@ -14,7 +14,7 @@ class DeleteDistributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDistributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDistributionRequest) -> dict:
     out: dict = {}
     if "distribution_name" in value:
         out["distributionName"] = value["distribution_name"]

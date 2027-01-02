@@ -10,9 +10,9 @@ H264TemporalAq: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264TemporalAq) -> str:
+def _serialize_json(value: H264TemporalAq) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264TemporalAq:
+def _deserialize_json(data: str) -> H264TemporalAq:
     return cast(H264TemporalAq, data)

@@ -11,7 +11,7 @@ UserJourneySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserJourneySummaryList:
+def _deserialize_json(data: list) -> UserJourneySummaryList:
     import capo_resiliencehubv2.types.user_journey_summary
 
     out: UserJourneySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UserJourneySummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.user_journey_summary.deserialize_json(item)
+            capo_resiliencehubv2.types.user_journey_summary._deserialize_json(item)
         )
     return out

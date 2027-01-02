@@ -19,12 +19,12 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("itemList") is not None:
         import capo_personalize_runtime.types.item_list
 
-        out["item_list"] = capo_personalize_runtime.types.item_list.deserialize_json(
+        out["item_list"] = capo_personalize_runtime.types.item_list._deserialize_json(
             data["itemList"]
         )
     if data.get("recommendationId") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
     return out
 
 
-def redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "item_list" in value:
         import capo_personalize_runtime.types.item_list
 
-        out["item_list"] = capo_personalize_runtime.types.item_list.redact_sensitive(
+        out["item_list"] = capo_personalize_runtime.types.item_list._redact_sensitive(
             value["item_list"]
         )
     return out

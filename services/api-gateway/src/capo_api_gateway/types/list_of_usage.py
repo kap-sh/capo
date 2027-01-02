@@ -9,12 +9,12 @@ ListOfUsage: TypeAlias = list["capo_api_gateway.types.list_of_long.ListOfLong"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfUsage:
+def _deserialize_json(data: list) -> ListOfUsage:
     import capo_api_gateway.types.list_of_long
 
     out: ListOfUsage = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.list_of_long.deserialize_json(item))
+        out.append(capo_api_gateway.types.list_of_long._deserialize_json(item))
     return out

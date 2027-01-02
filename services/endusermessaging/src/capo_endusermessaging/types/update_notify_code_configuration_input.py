@@ -31,7 +31,7 @@ class UpdateNotifyCodeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
+def _serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
     out: dict = {}
     if "notify_code_configuration_name" in value:
         out["notifyCodeConfigurationName"] = value["notify_code_configuration_name"]
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
         import capo_endusermessaging.types.update_code_configuration_parameters
 
         out["codeConfigurationParameters"] = (
-            capo_endusermessaging.types.update_code_configuration_parameters.serialize_json(
+            capo_endusermessaging.types.update_code_configuration_parameters._serialize_json(
                 value["code_configuration_parameters"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
         import capo_endusermessaging.types.update_channel_parameters
 
         out["channelParameters"] = (
-            capo_endusermessaging.types.update_channel_parameters.serialize_json(
+            capo_endusermessaging.types.update_channel_parameters._serialize_json(
                 value["channel_parameters"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_json(value: UpdateNotifyCodeConfigurationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateNotifyCodeConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateNotifyCodeConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_parameters" in value:
         import capo_endusermessaging.types.update_channel_parameters
 
         out["channel_parameters"] = (
-            capo_endusermessaging.types.update_channel_parameters.redact_sensitive(
+            capo_endusermessaging.types.update_channel_parameters._redact_sensitive(
                 value["channel_parameters"]
             )
         )

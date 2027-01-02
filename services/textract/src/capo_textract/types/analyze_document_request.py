@@ -28,23 +28,23 @@ class AnalyzeDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document
 
-    out["Document"] = capo_textract.types.document.serialize_aws_json_1_1(
+    out["Document"] = capo_textract.types.document._serialize_aws_json_1_1(
         value["document"]
     )
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_aws_json_1_1(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_aws_json_1_1(
         value["feature_types"]
     )
     if "human_loop_config" in value:
         import capo_textract.types.human_loop_config
 
         out["HumanLoopConfig"] = (
-            capo_textract.types.human_loop_config.serialize_aws_json_1_1(
+            capo_textract.types.human_loop_config._serialize_aws_json_1_1(
                 value["human_loop_config"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
         import capo_textract.types.queries_config
 
         out["QueriesConfig"] = (
-            capo_textract.types.queries_config.serialize_aws_json_1_1(
+            capo_textract.types.queries_config._serialize_aws_json_1_1(
                 value["queries_config"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
         import capo_textract.types.adapters_config
 
         out["AdaptersConfig"] = (
-            capo_textract.types.adapters_config.serialize_aws_json_1_1(
+            capo_textract.types.adapters_config._serialize_aws_json_1_1(
                 value["adapters_config"]
             )
         )
@@ -68,32 +68,32 @@ def serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalyzeDocumentRequest) -> dict:
+def _serialize_cbor(value: AnalyzeDocumentRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document
 
-    out["Document"] = capo_textract.types.document.serialize_cbor(value["document"])
+    out["Document"] = capo_textract.types.document._serialize_cbor(value["document"])
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_cbor(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_cbor(
         value["feature_types"]
     )
     if "human_loop_config" in value:
         import capo_textract.types.human_loop_config
 
-        out["HumanLoopConfig"] = capo_textract.types.human_loop_config.serialize_cbor(
+        out["HumanLoopConfig"] = capo_textract.types.human_loop_config._serialize_cbor(
             value["human_loop_config"]
         )
     if "queries_config" in value:
         import capo_textract.types.queries_config
 
-        out["QueriesConfig"] = capo_textract.types.queries_config.serialize_cbor(
+        out["QueriesConfig"] = capo_textract.types.queries_config._serialize_cbor(
             value["queries_config"]
         )
     if "adapters_config" in value:
         import capo_textract.types.adapters_config
 
-        out["AdaptersConfig"] = capo_textract.types.adapters_config.serialize_cbor(
+        out["AdaptersConfig"] = capo_textract.types.adapters_config._serialize_cbor(
             value["adapters_config"]
         )
     return out

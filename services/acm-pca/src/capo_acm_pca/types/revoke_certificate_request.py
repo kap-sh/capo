@@ -20,14 +20,14 @@ class RevokeCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["CertificateSerial"] = value["certificate_serial"]
     import capo_acm_pca.types.revocation_reason
 
     out["RevocationReason"] = (
-        capo_acm_pca.types.revocation_reason.serialize_aws_json_1_1(
+        capo_acm_pca.types.revocation_reason._serialize_aws_json_1_1(
             value["revocation_reason"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: RevokeCertificateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevokeCertificateRequest) -> dict:
+def _serialize_cbor(value: RevokeCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["CertificateSerial"] = value["certificate_serial"]
     import capo_acm_pca.types.revocation_reason
 
-    out["RevocationReason"] = capo_acm_pca.types.revocation_reason.serialize_cbor(
+    out["RevocationReason"] = capo_acm_pca.types.revocation_reason._serialize_cbor(
         value["revocation_reason"]
     )
     return out

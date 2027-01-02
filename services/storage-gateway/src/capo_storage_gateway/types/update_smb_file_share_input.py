@@ -77,14 +77,14 @@ class UpdateSMBFileShareInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     if "encryption_type" in value:
         import capo_storage_gateway.types.encryption_type
 
         out["EncryptionType"] = (
-            capo_storage_gateway.types.encryption_type.serialize_aws_json_1_1(
+            capo_storage_gateway.types.encryption_type._serialize_aws_json_1_1(
                 value["encryption_type"]
             )
         )
@@ -97,8 +97,10 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
     if "object_acl" in value:
         import capo_storage_gateway.types.object_acl
 
-        out["ObjectACL"] = capo_storage_gateway.types.object_acl.serialize_aws_json_1_1(
-            value["object_acl"]
+        out["ObjectACL"] = (
+            capo_storage_gateway.types.object_acl._serialize_aws_json_1_1(
+                value["object_acl"]
+            )
         )
     if "read_only" in value:
         out["ReadOnly"] = value["read_only"]
@@ -114,7 +116,7 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
         import capo_storage_gateway.types.user_list
 
         out["AdminUserList"] = (
-            capo_storage_gateway.types.user_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._serialize_aws_json_1_1(
                 value["admin_user_list"]
             )
         )
@@ -122,7 +124,7 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
         import capo_storage_gateway.types.user_list
 
         out["ValidUserList"] = (
-            capo_storage_gateway.types.user_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._serialize_aws_json_1_1(
                 value["valid_user_list"]
             )
         )
@@ -130,7 +132,7 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
         import capo_storage_gateway.types.user_list
 
         out["InvalidUserList"] = (
-            capo_storage_gateway.types.user_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._serialize_aws_json_1_1(
                 value["invalid_user_list"]
             )
         )
@@ -140,7 +142,7 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
         import capo_storage_gateway.types.case_sensitivity
 
         out["CaseSensitivity"] = (
-            capo_storage_gateway.types.case_sensitivity.serialize_aws_json_1_1(
+            capo_storage_gateway.types.case_sensitivity._serialize_aws_json_1_1(
                 value["case_sensitivity"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareInput) -> dict:
         import capo_storage_gateway.types.cache_attributes
 
         out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._serialize_aws_json_1_1(
                 value["cache_attributes"]
             )
         )

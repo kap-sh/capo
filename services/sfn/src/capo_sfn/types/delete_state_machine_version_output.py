@@ -8,6 +8,6 @@ class DeleteStateMachineVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteStateMachineVersionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteStateMachineVersionOutput:
     out: DeleteStateMachineVersionOutput = {}  # type: ignore[typeddict-item]
     return out

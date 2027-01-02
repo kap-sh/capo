@@ -13,9 +13,9 @@ CompilationJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompilationJobStatus) -> str:
+def _serialize_aws_json_1_1(value: CompilationJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CompilationJobStatus:
+def _deserialize_aws_json_1_1(data: str) -> CompilationJobStatus:
     return cast(CompilationJobStatus, data)

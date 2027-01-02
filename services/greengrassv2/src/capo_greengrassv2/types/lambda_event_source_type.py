@@ -9,5 +9,5 @@ LambdaEventSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEventSourceType) -> str:
+def _serialize_json(value: LambdaEventSourceType) -> str:
     return value

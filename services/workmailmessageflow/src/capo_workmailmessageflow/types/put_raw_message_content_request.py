@@ -17,11 +17,11 @@ class PutRawMessageContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRawMessageContentRequest) -> dict:
+def _serialize_json(value: PutRawMessageContentRequest) -> dict:
     out: dict = {}
     import capo_workmailmessageflow.types.raw_message_content
 
-    out["content"] = capo_workmailmessageflow.types.raw_message_content.serialize_json(
+    out["content"] = capo_workmailmessageflow.types.raw_message_content._serialize_json(
         value["content"]
     )
     return out

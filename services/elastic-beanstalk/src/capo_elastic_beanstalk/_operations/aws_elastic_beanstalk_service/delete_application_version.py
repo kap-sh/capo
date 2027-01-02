@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InsufficientPrivilegesException":
-            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException.from_query(
+            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException._from_query(
                 error_el, message, response=response
             )
         case "OperationInProgressFailure":
-            raise capo_elastic_beanstalk.errors.operation_in_progress_exception.OperationInProgressException.from_query(
+            raise capo_elastic_beanstalk.errors.operation_in_progress_exception.OperationInProgressException._from_query(
                 error_el, message, response=response
             )
         case "S3LocationNotInServiceRegionException":
-            raise capo_elastic_beanstalk.errors.s3_location_not_in_service_region_exception.S3LocationNotInServiceRegionException.from_query(
+            raise capo_elastic_beanstalk.errors.s3_location_not_in_service_region_exception.S3LocationNotInServiceRegionException._from_query(
                 error_el, message, response=response
             )
         case "SourceBundleDeletionFailure":
-            raise capo_elastic_beanstalk.errors.source_bundle_deletion_exception.SourceBundleDeletionException.from_query(
+            raise capo_elastic_beanstalk.errors.source_bundle_deletion_exception.SourceBundleDeletionException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteApplicationVersion"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.delete_application_version_message.serialize_query(
+    capo_elastic_beanstalk.types.delete_application_version_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

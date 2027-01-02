@@ -11,7 +11,7 @@ GetResourcePoliciesResponseEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GetResourcePoliciesResponseEntries:
+def _deserialize_aws_json_1_1(data: list) -> GetResourcePoliciesResponseEntries:
     import capo_ssm.types.get_resource_policies_response_entry
 
     out: GetResourcePoliciesResponseEntries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GetResourcePoliciesResponseEntries:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.get_resource_policies_response_entry.deserialize_aws_json_1_1(
+            capo_ssm.types.get_resource_policies_response_entry._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -21,12 +21,12 @@ class UnusedPermissionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedPermissionDetails:
+def _deserialize_json(data: dict) -> UnusedPermissionDetails:
     out: UnusedPermissionDetails = {}  # type: ignore[typeddict-item]
     if data.get("actions") is not None:
         import capo_accessanalyzer.types.unused_action_list
 
-        out["actions"] = capo_accessanalyzer.types.unused_action_list.deserialize_json(
+        out["actions"] = capo_accessanalyzer.types.unused_action_list._deserialize_json(
             data["actions"]
         )
     if data.get("serviceNamespace") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> UnusedPermissionDetails:
     if data.get("lastAccessed") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["last_accessed"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["last_accessed"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["lastAccessed"]
         )
     return out

@@ -16,25 +16,25 @@ class RomaniaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RomaniaAdditionalInfo) -> dict:
+def _serialize_json(value: RomaniaAdditionalInfo) -> dict:
     out: dict = {}
     import capo_taxsettings.types.tax_registration_number_type
 
     out["taxRegistrationNumberType"] = (
-        capo_taxsettings.types.tax_registration_number_type.serialize_json(
+        capo_taxsettings.types.tax_registration_number_type._serialize_json(
             value["tax_registration_number_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RomaniaAdditionalInfo:
+def _deserialize_json(data: dict) -> RomaniaAdditionalInfo:
     out: RomaniaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistrationNumberType") is not None:
         import capo_taxsettings.types.tax_registration_number_type
 
         out["tax_registration_number_type"] = (
-            capo_taxsettings.types.tax_registration_number_type.deserialize_json(
+            capo_taxsettings.types.tax_registration_number_type._deserialize_json(
                 data["taxRegistrationNumberType"]
             )
         )

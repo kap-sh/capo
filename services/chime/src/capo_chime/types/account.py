@@ -40,7 +40,7 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Account:
+def _deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -57,38 +57,38 @@ def deserialize_json(data: dict) -> Account:
     if data.get("AccountType") is not None:
         import capo_chime.types.account_type
 
-        out["account_type"] = capo_chime.types.account_type.deserialize_json(
+        out["account_type"] = capo_chime.types.account_type._deserialize_json(
             data["AccountType"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["created_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["created_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("DefaultLicense") is not None:
         import capo_chime.types.license
 
-        out["default_license"] = capo_chime.types.license.deserialize_json(
+        out["default_license"] = capo_chime.types.license._deserialize_json(
             data["DefaultLicense"]
         )
     if data.get("SupportedLicenses") is not None:
         import capo_chime.types.license_list
 
-        out["supported_licenses"] = capo_chime.types.license_list.deserialize_json(
+        out["supported_licenses"] = capo_chime.types.license_list._deserialize_json(
             data["SupportedLicenses"]
         )
     if data.get("AccountStatus") is not None:
         import capo_chime.types.account_status
 
-        out["account_status"] = capo_chime.types.account_status.deserialize_json(
+        out["account_status"] = capo_chime.types.account_status._deserialize_json(
             data["AccountStatus"]
         )
     if data.get("SigninDelegateGroups") is not None:
         import capo_chime.types.signin_delegate_group_list
 
         out["signin_delegate_groups"] = (
-            capo_chime.types.signin_delegate_group_list.deserialize_json(
+            capo_chime.types.signin_delegate_group_list._deserialize_json(
                 data["SigninDelegateGroups"]
             )
         )

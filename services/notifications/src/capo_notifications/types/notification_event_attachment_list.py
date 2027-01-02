@@ -11,7 +11,7 @@ NotificationEventAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationEventAttachmentList:
+def _deserialize_json(data: list) -> NotificationEventAttachmentList:
     import capo_notifications.types.notification_event_attachment
 
     out: NotificationEventAttachmentList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> NotificationEventAttachmentList:
         if item is None:
             continue
         out.append(
-            capo_notifications.types.notification_event_attachment.deserialize_json(
+            capo_notifications.types.notification_event_attachment._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: NotificationEventAttachmentList) -> list[Any]:
+def _redact_sensitive(value: NotificationEventAttachmentList) -> list[Any]:
     import capo_notifications.types.notification_event_attachment
 
     return [
-        capo_notifications.types.notification_event_attachment.redact_sensitive(item)
+        capo_notifications.types.notification_event_attachment._redact_sensitive(item)
         for item in value
     ]

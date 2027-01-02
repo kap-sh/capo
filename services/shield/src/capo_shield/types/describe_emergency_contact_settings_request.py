@@ -8,12 +8,12 @@ class DescribeEmergencyContactSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEmergencyContactSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEmergencyContactSettingsRequest) -> dict:
     out: dict = {}
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEmergencyContactSettingsRequest) -> dict:
+def _serialize_cbor(value: DescribeEmergencyContactSettingsRequest) -> dict:
     out: dict = {}
     return out

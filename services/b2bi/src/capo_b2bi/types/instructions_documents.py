@@ -9,21 +9,21 @@ InstructionsDocuments: TypeAlias = list["capo_b2bi.types.s3_location.S3Location"
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstructionsDocuments) -> list:
+def _serialize_aws_json_1_0(value: InstructionsDocuments) -> list:
     import capo_b2bi.types.s3_location
 
     out: list = []
     for item in value:
-        out.append(capo_b2bi.types.s3_location.serialize_aws_json_1_0(item))
+        out.append(capo_b2bi.types.s3_location._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> InstructionsDocuments:
+def _deserialize_aws_json_1_0(data: list) -> InstructionsDocuments:
     import capo_b2bi.types.s3_location
 
     out: InstructionsDocuments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_b2bi.types.s3_location.deserialize_aws_json_1_0(item))
+        out.append(capo_b2bi.types.s3_location._deserialize_aws_json_1_0(item))
     return out

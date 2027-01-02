@@ -35,7 +35,7 @@ class CreateLowLatencyHlsManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLowLatencyHlsManifestConfiguration) -> dict:
+def _serialize_json(value: CreateLowLatencyHlsManifestConfiguration) -> dict:
     out: dict = {}
     out["ManifestName"] = value["manifest_name"]
     if "child_manifest_name" in value:
@@ -43,13 +43,13 @@ def serialize_json(value: CreateLowLatencyHlsManifestConfiguration) -> dict:
     if "scte_hls" in value:
         import capo_mediapackagev2.types.scte_hls
 
-        out["ScteHls"] = capo_mediapackagev2.types.scte_hls.serialize_json(
+        out["ScteHls"] = capo_mediapackagev2.types.scte_hls._serialize_json(
             value["scte_hls"]
         )
     if "start_tag" in value:
         import capo_mediapackagev2.types.start_tag
 
-        out["StartTag"] = capo_mediapackagev2.types.start_tag.serialize_json(
+        out["StartTag"] = capo_mediapackagev2.types.start_tag._serialize_json(
             value["start_tag"]
         )
     if "manifest_window_seconds" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: CreateLowLatencyHlsManifestConfiguration) -> dict:
         import capo_mediapackagev2.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_mediapackagev2.types.filter_configuration.serialize_json(
+            capo_mediapackagev2.types.filter_configuration._serialize_json(
                 value["filter_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateLowLatencyHlsManifestConfiguration) -> dict:
     if "uri_path_type" in value:
         import capo_mediapackagev2.types.uri_path_type
 
-        out["UriPathType"] = capo_mediapackagev2.types.uri_path_type.serialize_json(
+        out["UriPathType"] = capo_mediapackagev2.types.uri_path_type._serialize_json(
             value["uri_path_type"]
         )
     return out

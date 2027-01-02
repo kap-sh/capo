@@ -11,12 +11,12 @@ LifecycleExecutionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LifecycleExecutionsList:
+def _deserialize_json(data: list) -> LifecycleExecutionsList:
     import capo_imagebuilder.types.lifecycle_execution
 
     out: LifecycleExecutionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.lifecycle_execution.deserialize_json(item))
+        out.append(capo_imagebuilder.types.lifecycle_execution._deserialize_json(item))
     return out

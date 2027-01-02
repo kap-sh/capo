@@ -23,7 +23,7 @@ RestrictedPeriods: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestrictedPeriods) -> dict:
+def _serialize_json(value: RestrictedPeriods) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RestrictedPeriods: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: RestrictedPeriods) -> dict:
         import capo_connectcampaignsv2.types.restricted_period_list
 
         return {
-            "restrictedPeriodList": capo_connectcampaignsv2.types.restricted_period_list.serialize_json(
+            "restrictedPeriodList": capo_connectcampaignsv2.types.restricted_period_list._serialize_json(
                 value["restrictedPeriodList"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: RestrictedPeriods) -> dict:
         raise SerializationError("RestrictedPeriods: no variant present")
 
 
-def deserialize_json(data: dict) -> RestrictedPeriods:
+def _deserialize_json(data: dict) -> RestrictedPeriods:
     if data.get("restrictedPeriodList") is not None:
         import capo_connectcampaignsv2.types.restricted_period_list
 
         return {
-            "restrictedPeriodList": capo_connectcampaignsv2.types.restricted_period_list.deserialize_json(
+            "restrictedPeriodList": capo_connectcampaignsv2.types.restricted_period_list._deserialize_json(
                 data["restrictedPeriodList"]
             )
         }

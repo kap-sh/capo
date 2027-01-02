@@ -14,7 +14,7 @@ class DeleteServiceSyncConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteServiceSyncConfigInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteServiceSyncConfigInput) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     return out

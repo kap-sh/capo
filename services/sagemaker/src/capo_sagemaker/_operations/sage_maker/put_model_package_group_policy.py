@@ -29,7 +29,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_sagemaker.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_sagemaker.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput:
-    out: capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput = capo_sagemaker.types.put_model_package_group_policy_output.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput = capo_sagemaker.types.put_model_package_group_policy_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -48,7 +48,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput:
-    out: capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput = capo_sagemaker.types.put_model_package_group_policy_output.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.put_model_package_group_policy_output.PutModelPackageGroupPolicyOutput = capo_sagemaker.types.put_model_package_group_policy_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -99,7 +99,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.PutModelPackageGroupPolicy"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.put_model_package_group_policy_input.serialize_aws_json_1_1(
+        capo_sagemaker.types.put_model_package_group_policy_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

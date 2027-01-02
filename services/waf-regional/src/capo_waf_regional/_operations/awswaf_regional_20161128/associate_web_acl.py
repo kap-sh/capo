@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "WAFInternalErrorException":
-            raise capo_waf_regional.errors.waf_internal_error_exception.WAFInternalErrorException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_internal_error_exception.WAFInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidAccountException":
-            raise capo_waf_regional.errors.waf_invalid_account_exception.WAFInvalidAccountException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_invalid_account_exception.WAFInvalidAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidParameterException":
-            raise capo_waf_regional.errors.waf_invalid_parameter_exception.WAFInvalidParameterException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_invalid_parameter_exception.WAFInvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFNonexistentItemException":
-            raise capo_waf_regional.errors.waf_nonexistent_item_exception.WAFNonexistentItemException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_nonexistent_item_exception.WAFNonexistentItemException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFUnavailableEntityException":
-            raise capo_waf_regional.errors.waf_unavailable_entity_exception.WAFUnavailableEntityException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_unavailable_entity_exception.WAFUnavailableEntityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSWAF_Regional_20161128.AssociateWebACL"
     body: bytes | None = json.dumps(
-        capo_waf_regional.types.associate_web_acl_request.serialize_aws_json_1_1(
+        capo_waf_regional.types.associate_web_acl_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -19,12 +19,12 @@ class ListNotebookRunsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotebookRunsOutput:
+def _deserialize_json(data: dict) -> ListNotebookRunsOutput:
     out: ListNotebookRunsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.notebook_run_summary_list
 
-        out["items"] = capo_datazone.types.notebook_run_summary_list.deserialize_json(
+        out["items"] = capo_datazone.types.notebook_run_summary_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

@@ -19,7 +19,7 @@ class ChannelTargetInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelTargetInfo) -> dict:
+def _serialize_aws_json_1_1(value: ChannelTargetInfo) -> dict:
     out: dict = {}
     out["ContactChannelId"] = value["contact_channel_id"]
     if "retry_interval_in_minutes" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ChannelTargetInfo) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChannelTargetInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelTargetInfo:
     out: ChannelTargetInfo = {}  # type: ignore[typeddict-item]
     if data.get("ContactChannelId") is not None:
         out["contact_channel_id"] = data["ContactChannelId"]

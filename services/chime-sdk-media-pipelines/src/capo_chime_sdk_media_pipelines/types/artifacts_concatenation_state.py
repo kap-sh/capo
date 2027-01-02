@@ -9,9 +9,9 @@ ArtifactsConcatenationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactsConcatenationState) -> str:
+def _serialize_json(value: ArtifactsConcatenationState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ArtifactsConcatenationState:
+def _deserialize_json(data: str) -> ArtifactsConcatenationState:
     return cast(ArtifactsConcatenationState, data)

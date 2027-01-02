@@ -36,7 +36,7 @@ class GridConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridConfiguration) -> dict:
+def _serialize_json(value: GridConfiguration) -> dict:
     out: dict = {}
     if "featured_participant_attribute" in value:
         out["featuredParticipantAttribute"] = value["featured_participant_attribute"]
@@ -45,14 +45,14 @@ def serialize_json(value: GridConfiguration) -> dict:
         import capo_ivs_realtime.types.video_aspect_ratio
 
         out["videoAspectRatio"] = (
-            capo_ivs_realtime.types.video_aspect_ratio.serialize_json(
+            capo_ivs_realtime.types.video_aspect_ratio._serialize_json(
                 value["video_aspect_ratio"]
             )
         )
     if "video_fill_mode" in value:
         import capo_ivs_realtime.types.video_fill_mode
 
-        out["videoFillMode"] = capo_ivs_realtime.types.video_fill_mode.serialize_json(
+        out["videoFillMode"] = capo_ivs_realtime.types.video_fill_mode._serialize_json(
             value["video_fill_mode"]
         )
     out["gridGap"] = value.get("grid_gap", 0)
@@ -61,7 +61,7 @@ def serialize_json(value: GridConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GridConfiguration:
+def _deserialize_json(data: dict) -> GridConfiguration:
     out: GridConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("featuredParticipantAttribute") is not None:
         out["featured_participant_attribute"] = data["featuredParticipantAttribute"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GridConfiguration:
         import capo_ivs_realtime.types.video_aspect_ratio
 
         out["video_aspect_ratio"] = (
-            capo_ivs_realtime.types.video_aspect_ratio.deserialize_json(
+            capo_ivs_realtime.types.video_aspect_ratio._deserialize_json(
                 data["videoAspectRatio"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GridConfiguration:
         import capo_ivs_realtime.types.video_fill_mode
 
         out["video_fill_mode"] = (
-            capo_ivs_realtime.types.video_fill_mode.deserialize_json(
+            capo_ivs_realtime.types.video_fill_mode._deserialize_json(
                 data["videoFillMode"]
             )
         )

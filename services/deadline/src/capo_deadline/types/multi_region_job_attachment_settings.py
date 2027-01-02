@@ -14,25 +14,25 @@ class MultiRegionJobAttachmentSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiRegionJobAttachmentSettings) -> dict:
+def _serialize_json(value: MultiRegionJobAttachmentSettings) -> dict:
     out: dict = {}
     import capo_deadline.types.regional_job_attachment_settings
 
     out["regions"] = (
-        capo_deadline.types.regional_job_attachment_settings.serialize_json(
+        capo_deadline.types.regional_job_attachment_settings._serialize_json(
             value["regions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiRegionJobAttachmentSettings:
+def _deserialize_json(data: dict) -> MultiRegionJobAttachmentSettings:
     out: MultiRegionJobAttachmentSettings = {}  # type: ignore[typeddict-item]
     if data.get("regions") is not None:
         import capo_deadline.types.regional_job_attachment_settings
 
         out["regions"] = (
-            capo_deadline.types.regional_job_attachment_settings.deserialize_json(
+            capo_deadline.types.regional_job_attachment_settings._deserialize_json(
                 data["regions"]
             )
         )

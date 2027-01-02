@@ -30,18 +30,18 @@ class SearchRelevantContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRelevantContentRequest) -> dict:
+def _serialize_json(value: SearchRelevantContentRequest) -> dict:
     out: dict = {}
     out["queryText"] = value["query_text"]
     import capo_qbusiness.types.content_source
 
-    out["contentSource"] = capo_qbusiness.types.content_source.serialize_json(
+    out["contentSource"] = capo_qbusiness.types.content_source._serialize_json(
         value["content_source"]
     )
     if "attribute_filter" in value:
         import capo_qbusiness.types.attribute_filter
 
-        out["attributeFilter"] = capo_qbusiness.types.attribute_filter.serialize_json(
+        out["attributeFilter"] = capo_qbusiness.types.attribute_filter._serialize_json(
             value["attribute_filter"]
         )
     if "max_results" in value:

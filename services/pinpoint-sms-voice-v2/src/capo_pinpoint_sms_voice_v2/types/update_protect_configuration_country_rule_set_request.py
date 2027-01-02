@@ -22,7 +22,7 @@ class UpdateProtectConfigurationCountryRuleSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: UpdateProtectConfigurationCountryRuleSetRequest,
 ) -> dict:
     out: dict = {}
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set
 
     out["CountryRuleSetUpdates"] = (
-        capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set._serialize_aws_json_1_0(
             value["country_rule_set_updates"]
         )
     )

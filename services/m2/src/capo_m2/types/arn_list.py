@@ -9,5 +9,5 @@ ArnList: TypeAlias = list["capo_m2.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ArnList:
+def _deserialize_json(data: list) -> ArnList:
     return [item for item in data if item is not None]

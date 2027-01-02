@@ -11,12 +11,12 @@ FleetMetricNameAndArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FleetMetricNameAndArnList:
+def _deserialize_json(data: list) -> FleetMetricNameAndArnList:
     import capo_iot.types.fleet_metric_name_and_arn
 
     out: FleetMetricNameAndArnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.fleet_metric_name_and_arn.deserialize_json(item))
+        out.append(capo_iot.types.fleet_metric_name_and_arn._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class AdditionalResourcesAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalResourcesAlternative:
+def _deserialize_json(data: dict) -> AdditionalResourcesAlternative:
     out: AdditionalResourcesAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_marketplace_catalog.types.additional_resource_list
 
         out["value"] = (
-            capo_marketplace_catalog.types.additional_resource_list.deserialize_json(
+            capo_marketplace_catalog.types.additional_resource_list._deserialize_json(
                 data["Value"]
             )
         )

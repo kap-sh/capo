@@ -27,12 +27,12 @@ class UpdateCodeConfigurationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeConfigurationParameters) -> dict:
+def _serialize_json(value: UpdateCodeConfigurationParameters) -> dict:
     out: dict = {}
     if "code_type" in value:
         import capo_endusermessaging.types.code_type
 
-        out["codeType"] = capo_endusermessaging.types.code_type.serialize_json(
+        out["codeType"] = capo_endusermessaging.types.code_type._serialize_json(
             value["code_type"]
         )
     if "code_length" in value:

@@ -9,9 +9,9 @@ NamedShadowIndexingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedShadowIndexingMode) -> str:
+def _serialize_json(value: NamedShadowIndexingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NamedShadowIndexingMode:
+def _deserialize_json(data: str) -> NamedShadowIndexingMode:
     return cast(NamedShadowIndexingMode, data)

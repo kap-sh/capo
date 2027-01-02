@@ -26,7 +26,7 @@ class PerformanceInsightsMetricQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsMetricQuery:
+def _deserialize_json(data: dict) -> PerformanceInsightsMetricQuery:
     out: PerformanceInsightsMetricQuery = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricQuery:
         import capo_devops_guru.types.performance_insights_metric_dimension_group
 
         out["group_by"] = (
-            capo_devops_guru.types.performance_insights_metric_dimension_group.deserialize_json(
+            capo_devops_guru.types.performance_insights_metric_dimension_group._deserialize_json(
                 data["GroupBy"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PerformanceInsightsMetricQuery:
         import capo_devops_guru.types.performance_insights_metric_filter_map
 
         out["filter"] = (
-            capo_devops_guru.types.performance_insights_metric_filter_map.deserialize_json(
+            capo_devops_guru.types.performance_insights_metric_filter_map._deserialize_json(
                 data["Filter"]
             )
         )

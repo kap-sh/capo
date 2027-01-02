@@ -19,7 +19,7 @@ class StopParticipantReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopParticipantReplicationRequest) -> dict:
+def _serialize_json(value: StopParticipantReplicationRequest) -> dict:
     out: dict = {}
     out["sourceStageArn"] = value["source_stage_arn"]
     out["destinationStageArn"] = value["destination_stage_arn"]

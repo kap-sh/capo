@@ -19,14 +19,14 @@ class DisassociateBackupVaultMpaApprovalTeamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateBackupVaultMpaApprovalTeamInput) -> dict:
+def _serialize_json(value: DisassociateBackupVaultMpaApprovalTeamInput) -> dict:
     out: dict = {}
     if "requester_comment" in value:
         out["RequesterComment"] = value["requester_comment"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DisassociateBackupVaultMpaApprovalTeamInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

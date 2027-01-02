@@ -11,7 +11,7 @@ ResourceDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ResourceDescriptions:
+def _deserialize_aws_json_1_0(data: list) -> ResourceDescriptions:
     import capo_cloudcontrol.types.resource_description
 
     out: ResourceDescriptions = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_0(data: list) -> ResourceDescriptions:
         if item is None:
             continue
         out.append(
-            capo_cloudcontrol.types.resource_description.deserialize_aws_json_1_0(item)
+            capo_cloudcontrol.types.resource_description._deserialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: ResourceDescriptions) -> list[Any]:
+def _redact_sensitive(value: ResourceDescriptions) -> list[Any]:
     import capo_cloudcontrol.types.resource_description
 
     return [
-        capo_cloudcontrol.types.resource_description.redact_sensitive(item)
+        capo_cloudcontrol.types.resource_description._redact_sensitive(item)
         for item in value
     ]

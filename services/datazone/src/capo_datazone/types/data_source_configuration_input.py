@@ -40,7 +40,7 @@ DataSourceConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfigurationInput) -> dict:
+def _serialize_json(value: DataSourceConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: DataSourceConfigurationInput) -> dict:
         import capo_datazone.types.glue_run_configuration_input
 
         return {
-            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_input.serialize_json(
+            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_input._serialize_json(
                 value["glueRunConfiguration"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: DataSourceConfigurationInput) -> dict:
         import capo_datazone.types.redshift_run_configuration_input
 
         return {
-            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_input.serialize_json(
+            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_input._serialize_json(
                 value["redshiftRunConfiguration"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: DataSourceConfigurationInput) -> dict:
         import capo_datazone.types.sage_maker_run_configuration_input
 
         return {
-            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_input.serialize_json(
+            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_input._serialize_json(
                 value["sageMakerRunConfiguration"]
             )
         }

@@ -16,26 +16,26 @@ class BedrockDataAutomationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockDataAutomationConfiguration) -> dict:
+def _serialize_json(value: BedrockDataAutomationConfiguration) -> dict:
     out: dict = {}
     if "parsing_modality" in value:
         import capo_bedrock_agent.types.parsing_modality
 
         out["parsingModality"] = (
-            capo_bedrock_agent.types.parsing_modality.serialize_json(
+            capo_bedrock_agent.types.parsing_modality._serialize_json(
                 value["parsing_modality"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BedrockDataAutomationConfiguration:
+def _deserialize_json(data: dict) -> BedrockDataAutomationConfiguration:
     out: BedrockDataAutomationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("parsingModality") is not None:
         import capo_bedrock_agent.types.parsing_modality
 
         out["parsing_modality"] = (
-            capo_bedrock_agent.types.parsing_modality.deserialize_json(
+            capo_bedrock_agent.types.parsing_modality._deserialize_json(
                 data["parsingModality"]
             )
         )

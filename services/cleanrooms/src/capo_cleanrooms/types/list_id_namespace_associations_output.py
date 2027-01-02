@@ -17,7 +17,7 @@ class ListIdNamespaceAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIdNamespaceAssociationsOutput:
+def _deserialize_json(data: dict) -> ListIdNamespaceAssociationsOutput:
     out: ListIdNamespaceAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListIdNamespaceAssociationsOutput:
         import capo_cleanrooms.types.id_namespace_association_summary_list
 
         out["id_namespace_association_summaries"] = (
-            capo_cleanrooms.types.id_namespace_association_summary_list.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_summary_list._deserialize_json(
                 data["idNamespaceAssociationSummaries"]
             )
         )

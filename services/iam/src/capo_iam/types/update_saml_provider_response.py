@@ -16,7 +16,7 @@ class UpdateSAMLProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateSAMLProviderResponse:
+def _deserialize_query(el: Element) -> UpdateSAMLProviderResponse:
     out: UpdateSAMLProviderResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_arn = el.find("SAMLProviderArn")
     if child_saml_provider_arn is not None:

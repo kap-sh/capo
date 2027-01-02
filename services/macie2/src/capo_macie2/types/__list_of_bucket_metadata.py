@@ -11,12 +11,12 @@ __listOfBucketMetadata: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBucketMetadata:
+def _deserialize_json(data: list) -> __listOfBucketMetadata:
     import capo_macie2.types.bucket_metadata
 
     out: __listOfBucketMetadata = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.bucket_metadata.deserialize_json(item))
+        out.append(capo_macie2.types.bucket_metadata._deserialize_json(item))
     return out

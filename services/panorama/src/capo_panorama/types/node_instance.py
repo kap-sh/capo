@@ -36,7 +36,7 @@ class NodeInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeInstance:
+def _deserialize_json(data: dict) -> NodeInstance:
     out: NodeInstance = {}  # type: ignore[typeddict-item]
     if data.get("NodeInstanceId") is not None:
         out["node_instance_id"] = data["NodeInstanceId"]

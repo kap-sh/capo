@@ -19,12 +19,12 @@ class ActivitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActivitiesResponse:
+def _deserialize_json(data: dict) -> ActivitiesResponse:
     out: ActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:
         import capo_pinpoint.types.list_of_activity_response
 
-        out["item"] = capo_pinpoint.types.list_of_activity_response.deserialize_json(
+        out["item"] = capo_pinpoint.types.list_of_activity_response._deserialize_json(
             data["Item"]
         )
     if data.get("NextToken") is not None:

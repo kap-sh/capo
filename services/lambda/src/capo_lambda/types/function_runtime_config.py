@@ -17,14 +17,14 @@ class FunctionRuntimeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionRuntimeConfig) -> dict:
+def _serialize_json(value: FunctionRuntimeConfig) -> dict:
     out: dict = {}
     out["RuntimeArn"] = value["runtime_arn"]
     out["RuntimeAlias"] = value["runtime_alias"]
     return out
 
 
-def deserialize_json(data: dict) -> FunctionRuntimeConfig:
+def _deserialize_json(data: dict) -> FunctionRuntimeConfig:
     out: FunctionRuntimeConfig = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeArn") is not None:
         out["runtime_arn"] = data["RuntimeArn"]

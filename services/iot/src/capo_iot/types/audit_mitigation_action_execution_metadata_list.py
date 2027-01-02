@@ -11,7 +11,7 @@ AuditMitigationActionExecutionMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditMitigationActionExecutionMetadataList:
+def _deserialize_json(data: list) -> AuditMitigationActionExecutionMetadataList:
     import capo_iot.types.audit_mitigation_action_execution_metadata
 
     out: AuditMitigationActionExecutionMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AuditMitigationActionExecutionMetadataList:
         if item is None:
             continue
         out.append(
-            capo_iot.types.audit_mitigation_action_execution_metadata.deserialize_json(
+            capo_iot.types.audit_mitigation_action_execution_metadata._deserialize_json(
                 item
             )
         )

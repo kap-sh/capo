@@ -27,84 +27,84 @@ class KPIConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPIConfiguration) -> dict:
+def _serialize_json(value: KPIConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.kpi_field_wells
 
-        out["FieldWells"] = capo_quicksight.types.kpi_field_wells.serialize_json(
+        out["FieldWells"] = capo_quicksight.types.kpi_field_wells._serialize_json(
             value["field_wells"]
         )
     if "sort_configuration" in value:
         import capo_quicksight.types.kpi_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.kpi_sort_configuration.serialize_json(
+            capo_quicksight.types.kpi_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
     if "kpi_options" in value:
         import capo_quicksight.types.kpi_options
 
-        out["KPIOptions"] = capo_quicksight.types.kpi_options.serialize_json(
+        out["KPIOptions"] = capo_quicksight.types.kpi_options._serialize_json(
             value["kpi_options"]
         )
     if "interactions" in value:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPIConfiguration:
+def _deserialize_json(data: dict) -> KPIConfiguration:
     out: KPIConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.kpi_field_wells
 
-        out["field_wells"] = capo_quicksight.types.kpi_field_wells.deserialize_json(
+        out["field_wells"] = capo_quicksight.types.kpi_field_wells._deserialize_json(
             data["FieldWells"]
         )
     if data.get("SortConfiguration") is not None:
         import capo_quicksight.types.kpi_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.kpi_sort_configuration.deserialize_json(
+            capo_quicksight.types.kpi_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
     if data.get("KPIOptions") is not None:
         import capo_quicksight.types.kpi_options
 
-        out["kpi_options"] = capo_quicksight.types.kpi_options.deserialize_json(
+        out["kpi_options"] = capo_quicksight.types.kpi_options._deserialize_json(
             data["KPIOptions"]
         )
     if data.get("Interactions") is not None:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KPIConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KPIConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.kpi_field_wells
 
-        out["field_wells"] = capo_quicksight.types.kpi_field_wells.redact_sensitive(
+        out["field_wells"] = capo_quicksight.types.kpi_field_wells._redact_sensitive(
             value["field_wells"]
         )
     if "kpi_options" in value:
         import capo_quicksight.types.kpi_options
 
-        out["kpi_options"] = capo_quicksight.types.kpi_options.redact_sensitive(
+        out["kpi_options"] = capo_quicksight.types.kpi_options._redact_sensitive(
             value["kpi_options"]
         )
     return out

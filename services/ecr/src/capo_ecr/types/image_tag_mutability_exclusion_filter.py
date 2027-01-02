@@ -17,12 +17,12 @@ class ImageTagMutabilityExclusionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageTagMutabilityExclusionFilter) -> dict:
+def _serialize_aws_json_1_1(value: ImageTagMutabilityExclusionFilter) -> dict:
     out: dict = {}
     import capo_ecr.types.image_tag_mutability_exclusion_filter_type
 
     out["filterType"] = (
-        capo_ecr.types.image_tag_mutability_exclusion_filter_type.serialize_aws_json_1_1(
+        capo_ecr.types.image_tag_mutability_exclusion_filter_type._serialize_aws_json_1_1(
             value["filter_type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: ImageTagMutabilityExclusionFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImageTagMutabilityExclusionFilter:
+def _deserialize_aws_json_1_1(data: dict) -> ImageTagMutabilityExclusionFilter:
     out: ImageTagMutabilityExclusionFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterType") is not None:
         import capo_ecr.types.image_tag_mutability_exclusion_filter_type
 
         out["filter_type"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filter_type.deserialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability_exclusion_filter_type._deserialize_aws_json_1_1(
                 data["filterType"]
             )
         )

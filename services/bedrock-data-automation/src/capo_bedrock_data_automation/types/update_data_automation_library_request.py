@@ -22,7 +22,7 @@ class UpdateDataAutomationLibraryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataAutomationLibraryRequest) -> dict:
+def _serialize_json(value: UpdateDataAutomationLibraryRequest) -> dict:
     out: dict = {}
     if "library_description" in value:
         out["libraryDescription"] = value["library_description"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateDataAutomationLibraryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDataAutomationLibraryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataAutomationLibraryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library_description" in value:
         out["library_description"] = "*** Sensitive Data Redacted ***"

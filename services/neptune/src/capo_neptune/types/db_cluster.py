@@ -154,7 +154,7 @@ class DBCluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCluster:
+def _deserialize_query(el: Element) -> DBCluster:
     out: DBCluster = {}  # type: ignore[typeddict-item]
     child_allocated_storage = el.find("AllocatedStorage")
     if child_allocated_storage is not None:
@@ -164,7 +164,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.availability_zones
 
         out["availability_zones"] = (
-            capo_neptune.types.availability_zones.deserialize_query(
+            capo_neptune.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -198,7 +198,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_earliest_restorable_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["earliest_restorable_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["earliest_restorable_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_earliest_restorable_time
         )
     child_endpoint = el.find("Endpoint")
@@ -220,7 +220,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_latest_restorable_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["latest_restorable_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_port = el.find("Port")
@@ -236,7 +236,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.db_cluster_option_group_memberships
 
         out["db_cluster_option_group_memberships"] = (
-            capo_neptune.types.db_cluster_option_group_memberships.deserialize_query(
+            capo_neptune.types.db_cluster_option_group_memberships._deserialize_query(
                 child_db_cluster_option_group_memberships
             )
         )
@@ -258,7 +258,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.read_replica_identifier_list
 
         out["read_replica_identifiers"] = (
-            capo_neptune.types.read_replica_identifier_list.deserialize_query(
+            capo_neptune.types.read_replica_identifier_list._deserialize_query(
                 child_read_replica_identifiers
             )
         )
@@ -267,7 +267,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.db_cluster_member_list
 
         out["db_cluster_members"] = (
-            capo_neptune.types.db_cluster_member_list.deserialize_query(
+            capo_neptune.types.db_cluster_member_list._deserialize_query(
                 child_db_cluster_members
             )
         )
@@ -276,7 +276,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_neptune.types.vpc_security_group_membership_list.deserialize_query(
+            capo_neptune.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -301,8 +301,10 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_associated_roles is not None:
         import capo_neptune.types.db_cluster_roles
 
-        out["associated_roles"] = capo_neptune.types.db_cluster_roles.deserialize_query(
-            child_associated_roles
+        out["associated_roles"] = (
+            capo_neptune.types.db_cluster_roles._deserialize_query(
+                child_associated_roles
+            )
         )
     child_iam_database_authentication_enabled = el.find(
         "IAMDatabaseAuthenticationEnabled"
@@ -318,7 +320,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_cluster_create_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["cluster_create_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
@@ -331,7 +333,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_neptune.types.log_type_list.deserialize_query(
+            capo_neptune.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )
@@ -340,7 +342,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.cluster_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_neptune.types.cluster_pending_modified_values.deserialize_query(
+            capo_neptune.types.cluster_pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -358,7 +360,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_automatic_restart_time is not None:
         import capo_neptune.types.t_stamp
 
-        out["automatic_restart_time"] = capo_neptune.types.t_stamp.deserialize_query(
+        out["automatic_restart_time"] = capo_neptune.types.t_stamp._deserialize_query(
             child_automatic_restart_time
         )
     child_serverless_v2_scaling_configuration = el.find(
@@ -368,7 +370,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.serverless_v2_scaling_configuration_info
 
         out["serverless_v2_scaling_configuration"] = (
-            capo_neptune.types.serverless_v2_scaling_configuration_info.deserialize_query(
+            capo_neptune.types.serverless_v2_scaling_configuration_info._deserialize_query(
                 child_serverless_v2_scaling_configuration
             )
         )
@@ -389,7 +391,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_neptune.types.t_stamp
 
         out["io_optimized_next_allowed_modification_time"] = (
-            capo_neptune.types.t_stamp.deserialize_query(
+            capo_neptune.types.t_stamp._deserialize_query(
                 child_io_optimized_next_allowed_modification_time
             )
         )

@@ -19,14 +19,14 @@ class EffectiveOverrideHours(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectiveOverrideHours:
+def _deserialize_json(data: dict) -> EffectiveOverrideHours:
     out: EffectiveOverrideHours = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:
         out["date"] = data["Date"]
     if data.get("OverrideHours") is not None:
         import capo_connect.types.override_hours
 
-        out["override_hours"] = capo_connect.types.override_hours.deserialize_json(
+        out["override_hours"] = capo_connect.types.override_hours._deserialize_json(
             data["OverrideHours"]
         )
     return out

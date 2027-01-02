@@ -16,12 +16,12 @@ class GetEventOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEventOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetEventOutput:
     out: GetEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         import capo_opensearchmemory.types.event
 
-        out["event"] = capo_opensearchmemory.types.event.deserialize_aws_json_1_0(
+        out["event"] = capo_opensearchmemory.types.event._deserialize_aws_json_1_0(
             data["event"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetEventOutput:
     return out
 
 
-def redact_sensitive(value: GetEventOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetEventOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:
         import capo_opensearchmemory.types.event
 
-        out["event"] = capo_opensearchmemory.types.event.redact_sensitive(
+        out["event"] = capo_opensearchmemory.types.event._redact_sensitive(
             value["event"]
         )
     return out

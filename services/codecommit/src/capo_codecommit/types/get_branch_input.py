@@ -17,7 +17,7 @@ class GetBranchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBranchInput) -> dict:
+def _serialize_aws_json_1_1(value: GetBranchInput) -> dict:
     out: dict = {}
     if "repository_name" in value:
         out["repositoryName"] = value["repository_name"]

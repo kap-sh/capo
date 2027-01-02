@@ -131,7 +131,7 @@ class VirtualInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
+def _deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
     out: VirtualInterface = {}  # type: ignore[typeddict-item]
     if data.get("ownerAccount") is not None:
         out["owner_account"] = data["ownerAccount"]
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._deserialize_aws_json_1_1(
                 data["addressFamily"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.virtual_interface_state
 
         out["virtual_interface_state"] = (
-            capo_direct_connect.types.virtual_interface_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_interface_state._deserialize_aws_json_1_1(
                 data["virtualInterfaceState"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["route_filter_prefixes"] = (
-            capo_direct_connect.types.route_filter_prefix_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._deserialize_aws_json_1_1(
                 data["routeFilterPrefixes"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.bgp_peer_list
 
         out["bgp_peers"] = (
-            capo_direct_connect.types.bgp_peer_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_peer_list._deserialize_aws_json_1_1(
                 data["bgpPeers"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("siteLinkEnabled") is not None:
@@ -229,7 +229,7 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterface:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualInterface:
+def _deserialize_cbor(data: dict) -> VirtualInterface:
     out: VirtualInterface = {}  # type: ignore[typeddict-item]
     if data.get("ownerAccount") is not None:
         out["owner_account"] = data["ownerAccount"]
@@ -265,7 +265,7 @@ def deserialize_cbor(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_cbor(
+            capo_direct_connect.types.address_family._deserialize_cbor(
                 data["addressFamily"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_cbor(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.virtual_interface_state
 
         out["virtual_interface_state"] = (
-            capo_direct_connect.types.virtual_interface_state.deserialize_cbor(
+            capo_direct_connect.types.virtual_interface_state._deserialize_cbor(
                 data["virtualInterfaceState"]
             )
         )
@@ -291,14 +291,14 @@ def deserialize_cbor(data: dict) -> VirtualInterface:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["route_filter_prefixes"] = (
-            capo_direct_connect.types.route_filter_prefix_list.deserialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._deserialize_cbor(
                 data["routeFilterPrefixes"]
             )
         )
     if data.get("bgpPeers") is not None:
         import capo_direct_connect.types.bgp_peer_list
 
-        out["bgp_peers"] = capo_direct_connect.types.bgp_peer_list.deserialize_cbor(
+        out["bgp_peers"] = capo_direct_connect.types.bgp_peer_list._deserialize_cbor(
             data["bgpPeers"]
         )
     if data.get("region") is not None:
@@ -310,7 +310,7 @@ def deserialize_cbor(data: dict) -> VirtualInterface:
     if data.get("tags") is not None:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("siteLinkEnabled") is not None:
         out["site_link_enabled"] = data["siteLinkEnabled"]
     if data.get("prefixPoolAllocatedCountIpv4") is not None:

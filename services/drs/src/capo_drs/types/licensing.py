@@ -9,14 +9,14 @@ class Licensing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Licensing) -> dict:
+def _serialize_json(value: Licensing) -> dict:
     out: dict = {}
     if "os_byol" in value:
         out["osByol"] = value["os_byol"]
     return out
 
 
-def deserialize_json(data: dict) -> Licensing:
+def _deserialize_json(data: dict) -> Licensing:
     out: Licensing = {}  # type: ignore[typeddict-item]
     if data.get("osByol") is not None:
         out["os_byol"] = data["osByol"]

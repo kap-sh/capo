@@ -25,7 +25,7 @@ class ListingFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingFinding:
+def _deserialize_json(data: dict) -> ListingFinding:
     out: ListingFinding = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         out["action"] = data["Action"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ListingFinding:
         import capo_marketplace_catalog.types.recommendation_severity
 
         out["severity"] = (
-            capo_marketplace_catalog.types.recommendation_severity.deserialize_json(
+            capo_marketplace_catalog.types.recommendation_severity._deserialize_json(
                 data["Severity"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ListingFinding:
         import capo_marketplace_catalog.types.listing_finding_status
 
         out["status"] = (
-            capo_marketplace_catalog.types.listing_finding_status.deserialize_json(
+            capo_marketplace_catalog.types.listing_finding_status._deserialize_json(
                 data["Status"]
             )
         )

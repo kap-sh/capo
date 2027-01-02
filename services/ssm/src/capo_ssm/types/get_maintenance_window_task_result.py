@@ -77,7 +77,7 @@ class GetMaintenanceWindowTaskResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
     out: GetMaintenanceWindowTaskResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:
         out["window_id"] = data["WindowId"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("TaskArn") is not None:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
         import capo_ssm.types.maintenance_window_task_type
 
         out["task_type"] = (
-            capo_ssm.types.maintenance_window_task_type.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_type._deserialize_aws_json_1_1(
                 data["TaskType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
         import capo_ssm.types.maintenance_window_task_parameters
 
         out["task_parameters"] = (
-            capo_ssm.types.maintenance_window_task_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameters._deserialize_aws_json_1_1(
                 data["TaskParameters"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
         import capo_ssm.types.maintenance_window_task_invocation_parameters
 
         out["task_invocation_parameters"] = (
-            capo_ssm.types.maintenance_window_task_invocation_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_invocation_parameters._deserialize_aws_json_1_1(
                 data["TaskInvocationParameters"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
     if data.get("LoggingInfo") is not None:
         import capo_ssm.types.logging_info
 
-        out["logging_info"] = capo_ssm.types.logging_info.deserialize_aws_json_1_1(
+        out["logging_info"] = capo_ssm.types.logging_info._deserialize_aws_json_1_1(
             data["LoggingInfo"]
         )
     if data.get("Name") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
         import capo_ssm.types.maintenance_window_task_cutoff_behavior
 
         out["cutoff_behavior"] = (
-            capo_ssm.types.maintenance_window_task_cutoff_behavior.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_cutoff_behavior._deserialize_aws_json_1_1(
                 data["CutoffBehavior"]
             )
         )
@@ -147,14 +147,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowTaskResult:
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetMaintenanceWindowTaskResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetMaintenanceWindowTaskResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_parameters" in value:
         out["task_parameters"] = "*** Sensitive Data Redacted ***"
@@ -162,7 +162,7 @@ def redact_sensitive(value: GetMaintenanceWindowTaskResult) -> dict[str, Any]:
         import capo_ssm.types.maintenance_window_task_invocation_parameters
 
         out["task_invocation_parameters"] = (
-            capo_ssm.types.maintenance_window_task_invocation_parameters.redact_sensitive(
+            capo_ssm.types.maintenance_window_task_invocation_parameters._redact_sensitive(
                 value["task_invocation_parameters"]
             )
         )

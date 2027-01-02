@@ -14,7 +14,7 @@ class CreateScheduledQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateScheduledQueryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateScheduledQueryResponse:
     out: CreateScheduledQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

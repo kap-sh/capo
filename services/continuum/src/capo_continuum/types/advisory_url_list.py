@@ -9,5 +9,5 @@ AdvisoryUrlList: TypeAlias = list["capo_continuum.types.advisory_url.AdvisoryUrl
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdvisoryUrlList:
+def _deserialize_json(data: list) -> AdvisoryUrlList:
     return [item for item in data if item is not None]

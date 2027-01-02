@@ -11,20 +11,20 @@ SessionBorderControllerTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionBorderControllerTypeList) -> list:
+def _serialize_json(value: SessionBorderControllerTypeList) -> list:
     import capo_chime_sdk_voice.types.session_border_controller_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_voice.types.session_border_controller_type.serialize_json(
+            capo_chime_sdk_voice.types.session_border_controller_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> SessionBorderControllerTypeList:
+def _deserialize_json(data: list) -> SessionBorderControllerTypeList:
     import capo_chime_sdk_voice.types.session_border_controller_type
 
     out: SessionBorderControllerTypeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> SessionBorderControllerTypeList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.session_border_controller_type.deserialize_json(
+            capo_chime_sdk_voice.types.session_border_controller_type._deserialize_json(
                 item
             )
         )

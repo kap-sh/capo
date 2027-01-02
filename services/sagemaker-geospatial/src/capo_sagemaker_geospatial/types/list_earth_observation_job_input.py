@@ -26,7 +26,7 @@ class ListEarthObservationJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEarthObservationJobInput) -> dict:
+def _serialize_json(value: ListEarthObservationJobInput) -> dict:
     out: dict = {}
     if "status_equals" in value:
         out["StatusEquals"] = value["status_equals"]
@@ -41,7 +41,7 @@ def serialize_json(value: ListEarthObservationJobInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListEarthObservationJobInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEarthObservationJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

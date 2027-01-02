@@ -15,13 +15,13 @@ class PhoneNumberValidateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberValidateRequest) -> dict:
+def _serialize_json(value: PhoneNumberValidateRequest) -> dict:
     out: dict = {}
     if "number_validate_request" in value:
         import capo_pinpoint.types.number_validate_request
 
         out["NumberValidateRequest"] = (
-            capo_pinpoint.types.number_validate_request.serialize_json(
+            capo_pinpoint.types.number_validate_request._serialize_json(
                 value["number_validate_request"]
             )
         )

@@ -15,5 +15,5 @@ SavingsPlanRateFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanRateFilterName) -> str:
+def _serialize_json(value: SavingsPlanRateFilterName) -> str:
     return value

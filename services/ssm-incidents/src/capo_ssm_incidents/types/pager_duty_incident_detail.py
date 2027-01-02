@@ -13,7 +13,7 @@ class PagerDutyIncidentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyIncidentDetail) -> dict:
+def _serialize_json(value: PagerDutyIncidentDetail) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "auto_resolve" in value:
@@ -23,7 +23,7 @@ def serialize_json(value: PagerDutyIncidentDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PagerDutyIncidentDetail:
+def _deserialize_json(data: dict) -> PagerDutyIncidentDetail:
     out: PagerDutyIncidentDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

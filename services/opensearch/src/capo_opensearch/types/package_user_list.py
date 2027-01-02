@@ -9,9 +9,9 @@ PackageUserList: TypeAlias = list["capo_opensearch.types.package_user.PackageUse
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageUserList) -> list:
+def _serialize_json(value: PackageUserList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PackageUserList:
+def _deserialize_json(data: list) -> PackageUserList:
     return [item for item in data if item is not None]

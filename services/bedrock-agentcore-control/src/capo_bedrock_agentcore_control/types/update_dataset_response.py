@@ -21,7 +21,7 @@ class UpdateDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDatasetResponse:
+def _deserialize_json(data: dict) -> UpdateDatasetResponse:
     out: UpdateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> UpdateDatasetResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

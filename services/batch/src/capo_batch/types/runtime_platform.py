@@ -16,7 +16,7 @@ class RuntimePlatform(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimePlatform) -> dict:
+def _serialize_json(value: RuntimePlatform) -> dict:
     out: dict = {}
     if "operating_system_family" in value:
         out["operatingSystemFamily"] = value["operating_system_family"]
@@ -25,7 +25,7 @@ def serialize_json(value: RuntimePlatform) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuntimePlatform:
+def _deserialize_json(data: dict) -> RuntimePlatform:
     out: RuntimePlatform = {}  # type: ignore[typeddict-item]
     if data.get("operatingSystemFamily") is not None:
         out["operating_system_family"] = data["operatingSystemFamily"]

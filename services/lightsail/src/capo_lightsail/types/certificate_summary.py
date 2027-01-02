@@ -28,7 +28,7 @@ class CertificateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
     out: CertificateSummary = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         import capo_lightsail.types.certificate
 
         out["certificate_detail"] = (
-            capo_lightsail.types.certificate.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate._deserialize_aws_json_1_1(
                 data["certificateDetail"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

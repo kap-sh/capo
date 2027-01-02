@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_amplifyuibuilder.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_amplifyuibuilder.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     payload = response.read()
     out: capo_amplifyuibuilder.types.get_theme_response.GetThemeResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["theme"] = capo_amplifyuibuilder.types.theme.deserialize_json(
+        out["theme"] = capo_amplifyuibuilder.types.theme._deserialize_json(
             json.loads(payload)
         )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_amplifyuibuilder.types.get_theme_response.GetThemeResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["theme"] = capo_amplifyuibuilder.types.theme.deserialize_json(
+        out["theme"] = capo_amplifyuibuilder.types.theme._deserialize_json(
             json.loads(payload)
         )
     return out

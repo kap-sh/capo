@@ -56,13 +56,13 @@ class ApplicationConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
     out: dict = {}
     if "sql_application_configuration_update" in value:
         import capo_kinesis_analytics_v2.types.sql_application_configuration_update
 
         out["SqlApplicationConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.sql_application_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.sql_application_configuration_update._serialize_aws_json_1_1(
                 value["sql_application_configuration_update"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.application_code_configuration_update
 
         out["ApplicationCodeConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.application_code_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_code_configuration_update._serialize_aws_json_1_1(
                 value["application_code_configuration_update"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.flink_application_configuration_update
 
         out["FlinkApplicationConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.flink_application_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.flink_application_configuration_update._serialize_aws_json_1_1(
                 value["flink_application_configuration_update"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.environment_property_updates
 
         out["EnvironmentPropertyUpdates"] = (
-            capo_kinesis_analytics_v2.types.environment_property_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.environment_property_updates._serialize_aws_json_1_1(
                 value["environment_property_updates"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.application_snapshot_configuration_update
 
         out["ApplicationSnapshotConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.application_snapshot_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_snapshot_configuration_update._serialize_aws_json_1_1(
                 value["application_snapshot_configuration_update"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.application_system_rollback_configuration_update
 
         out["ApplicationSystemRollbackConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.application_system_rollback_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_system_rollback_configuration_update._serialize_aws_json_1_1(
                 value["application_system_rollback_configuration_update"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.vpc_configuration_updates
 
         out["VpcConfigurationUpdates"] = (
-            capo_kinesis_analytics_v2.types.vpc_configuration_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.vpc_configuration_updates._serialize_aws_json_1_1(
                 value["vpc_configuration_updates"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.zeppelin_application_configuration_update
 
         out["ZeppelinApplicationConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.zeppelin_application_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zeppelin_application_configuration_update._serialize_aws_json_1_1(
                 value["zeppelin_application_configuration_update"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_1(value: ApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.application_encryption_configuration_update
 
         out["ApplicationEncryptionConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.application_encryption_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_encryption_configuration_update._serialize_aws_json_1_1(
                 value["application_encryption_configuration_update"]
             )
         )

@@ -19,7 +19,7 @@ class ListCampaignsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCampaignsRequest) -> dict:
+def _serialize_json(value: ListCampaignsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -28,7 +28,7 @@ def serialize_json(value: ListCampaignsRequest) -> dict:
     if "filters" in value:
         import capo_connectcampaignsv2.types.campaign_filters
 
-        out["filters"] = capo_connectcampaignsv2.types.campaign_filters.serialize_json(
+        out["filters"] = capo_connectcampaignsv2.types.campaign_filters._serialize_json(
             value["filters"]
         )
     return out

@@ -32,7 +32,7 @@ RecordExpirySpecification: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordExpirySpecification) -> dict:
+def _serialize_json(value: RecordExpirySpecification) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RecordExpirySpecification: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: RecordExpirySpecification) -> dict:
         import capo_bedrock_agentcore_control.types.record_expiry_action
 
         return {
-            "action": capo_bedrock_agentcore_control.types.record_expiry_action.serialize_json(
+            "action": capo_bedrock_agentcore_control.types.record_expiry_action._serialize_json(
                 value["action"]
             )
         }

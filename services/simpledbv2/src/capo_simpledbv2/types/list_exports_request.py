@@ -20,7 +20,7 @@ class ListExportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportsRequest) -> dict:
+def _serialize_json(value: ListExportsRequest) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]

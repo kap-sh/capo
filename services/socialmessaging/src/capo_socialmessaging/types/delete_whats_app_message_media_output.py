@@ -9,7 +9,7 @@ class DeleteWhatsAppMessageMediaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWhatsAppMessageMediaOutput:
+def _deserialize_json(data: dict) -> DeleteWhatsAppMessageMediaOutput:
     out: DeleteWhatsAppMessageMediaOutput = {}  # type: ignore[typeddict-item]
     if data.get("success") is not None:
         out["success"] = data["success"]

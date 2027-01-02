@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_braket.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_braket.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "DeviceRetiredException":
-            raise capo_braket.errors.device_retired_exception.DeviceRetiredException.from_json(
+            raise capo_braket.errors.device_retired_exception.DeviceRetiredException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_braket.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_braket.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_braket.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_braket.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_braket.errors.validation_exception.ValidationException.from_json(
+            raise capo_braket.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse:
-    out: capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse = capo_braket.types.create_spending_limit_response.deserialize_json(
+    out: capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse = capo_braket.types.create_spending_limit_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse:
-    out: capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse = capo_braket.types.create_spending_limit_response.deserialize_json(
+    out: capo_braket.types.create_spending_limit_response.CreateSpendingLimitResponse = capo_braket.types.create_spending_limit_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_braket.types.create_spending_limit_request.serialize_json(input_),
+        capo_braket.types.create_spending_limit_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

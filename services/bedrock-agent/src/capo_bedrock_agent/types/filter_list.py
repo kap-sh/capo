@@ -9,9 +9,9 @@ FilterList: TypeAlias = list["capo_bedrock_agent.types.filter_pattern.FilterPatt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterList) -> list:
+def _serialize_json(value: FilterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FilterList:
+def _deserialize_json(data: list) -> FilterList:
     return [item for item in data if item is not None]

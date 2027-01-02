@@ -52,7 +52,7 @@ class SavingsPlansPurchaseRecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationSummary:
     out: SavingsPlansPurchaseRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedROI") is not None:
         out["estimated_roi"] = data["EstimatedROI"]

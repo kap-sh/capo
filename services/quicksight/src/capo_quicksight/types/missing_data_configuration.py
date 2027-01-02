@@ -16,26 +16,26 @@ class MissingDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingDataConfiguration) -> dict:
+def _serialize_json(value: MissingDataConfiguration) -> dict:
     out: dict = {}
     if "treatment_option" in value:
         import capo_quicksight.types.missing_data_treatment_option
 
         out["TreatmentOption"] = (
-            capo_quicksight.types.missing_data_treatment_option.serialize_json(
+            capo_quicksight.types.missing_data_treatment_option._serialize_json(
                 value["treatment_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MissingDataConfiguration:
+def _deserialize_json(data: dict) -> MissingDataConfiguration:
     out: MissingDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TreatmentOption") is not None:
         import capo_quicksight.types.missing_data_treatment_option
 
         out["treatment_option"] = (
-            capo_quicksight.types.missing_data_treatment_option.deserialize_json(
+            capo_quicksight.types.missing_data_treatment_option._deserialize_json(
                 data["TreatmentOption"]
             )
         )

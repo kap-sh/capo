@@ -31,11 +31,11 @@ class TaskTemplateField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateField) -> dict:
+def _serialize_json(value: TaskTemplateField) -> dict:
     out: dict = {}
     import capo_connect.types.task_template_field_identifier
 
-    out["Id"] = capo_connect.types.task_template_field_identifier.serialize_json(
+    out["Id"] = capo_connect.types.task_template_field_identifier._serialize_json(
         value["id"]
     )
     if "description" in value:
@@ -43,26 +43,26 @@ def serialize_json(value: TaskTemplateField) -> dict:
     if "type" in value:
         import capo_connect.types.task_template_field_type
 
-        out["Type"] = capo_connect.types.task_template_field_type.serialize_json(
+        out["Type"] = capo_connect.types.task_template_field_type._serialize_json(
             value["type"]
         )
     if "single_select_options" in value:
         import capo_connect.types.single_select_options
 
         out["SingleSelectOptions"] = (
-            capo_connect.types.single_select_options.serialize_json(
+            capo_connect.types.single_select_options._serialize_json(
                 value["single_select_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TaskTemplateField:
+def _deserialize_json(data: dict) -> TaskTemplateField:
     out: TaskTemplateField = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         import capo_connect.types.task_template_field_identifier
 
-        out["id"] = capo_connect.types.task_template_field_identifier.deserialize_json(
+        out["id"] = capo_connect.types.task_template_field_identifier._deserialize_json(
             data["Id"]
         )
     else:
@@ -72,14 +72,14 @@ def deserialize_json(data: dict) -> TaskTemplateField:
     if data.get("Type") is not None:
         import capo_connect.types.task_template_field_type
 
-        out["type"] = capo_connect.types.task_template_field_type.deserialize_json(
+        out["type"] = capo_connect.types.task_template_field_type._deserialize_json(
             data["Type"]
         )
     if data.get("SingleSelectOptions") is not None:
         import capo_connect.types.single_select_options
 
         out["single_select_options"] = (
-            capo_connect.types.single_select_options.deserialize_json(
+            capo_connect.types.single_select_options._deserialize_json(
                 data["SingleSelectOptions"]
             )
         )

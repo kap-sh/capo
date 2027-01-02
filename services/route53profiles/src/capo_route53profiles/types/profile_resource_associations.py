@@ -11,7 +11,7 @@ ProfileResourceAssociations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileResourceAssociations:
+def _deserialize_json(data: list) -> ProfileResourceAssociations:
     import capo_route53profiles.types.profile_resource_association
 
     out: ProfileResourceAssociations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProfileResourceAssociations:
         if item is None:
             continue
         out.append(
-            capo_route53profiles.types.profile_resource_association.deserialize_json(
+            capo_route53profiles.types.profile_resource_association._deserialize_json(
                 item
             )
         )

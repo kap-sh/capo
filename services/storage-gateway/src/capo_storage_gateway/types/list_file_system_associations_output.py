@@ -21,7 +21,7 @@ class ListFileSystemAssociationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFileSystemAssociationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListFileSystemAssociationsOutput:
     out: ListFileSystemAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListFileSystemAssociationsOutput:
         import capo_storage_gateway.types.file_system_association_summary_list
 
         out["file_system_association_summary_list"] = (
-            capo_storage_gateway.types.file_system_association_summary_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_system_association_summary_list._deserialize_aws_json_1_1(
                 data["FileSystemAssociationSummaryList"]
             )
         )

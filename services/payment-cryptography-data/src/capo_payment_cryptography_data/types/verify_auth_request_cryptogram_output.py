@@ -24,7 +24,7 @@ class VerifyAuthRequestCryptogramOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyAuthRequestCryptogramOutput:
+def _deserialize_json(data: dict) -> VerifyAuthRequestCryptogramOutput:
     out: VerifyAuthRequestCryptogramOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> VerifyAuthRequestCryptogramOutput:
     return out
 
 
-def redact_sensitive(value: VerifyAuthRequestCryptogramOutput) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyAuthRequestCryptogramOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_response_value" in value:
         out["auth_response_value"] = "*** Sensitive Data Redacted ***"

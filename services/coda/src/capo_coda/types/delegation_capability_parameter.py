@@ -20,26 +20,28 @@ class DelegationCapabilityParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationCapabilityParameter) -> dict:
+def _serialize_aws_json_1_0(value: DelegationCapabilityParameter) -> dict:
     out: dict = {}
     out["CapabilityArn"] = value["capability_arn"]
     if "parameters" in value:
         import capo_coda.types.parameter_value_list
 
-        out["Parameters"] = capo_coda.types.parameter_value_list.serialize_aws_json_1_0(
-            value["parameters"]
+        out["Parameters"] = (
+            capo_coda.types.parameter_value_list._serialize_aws_json_1_0(
+                value["parameters"]
+            )
         )
     if "role_name" in value:
         out["RoleName"] = value["role_name"]
     return out
 
 
-def redact_sensitive(value: DelegationCapabilityParameter) -> dict[str, Any]:
+def _redact_sensitive(value: DelegationCapabilityParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         import capo_coda.types.parameter_value_list
 
-        out["parameters"] = capo_coda.types.parameter_value_list.redact_sensitive(
+        out["parameters"] = capo_coda.types.parameter_value_list._redact_sensitive(
             value["parameters"]
         )
     return out

@@ -17,14 +17,14 @@ class GetQueueAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetQueueAttributesRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetQueueAttributesRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     if "attribute_names" in value:
         import capo_sqs.types.attribute_name_list
 
         out["AttributeNames"] = (
-            capo_sqs.types.attribute_name_list.serialize_aws_json_1_0(
+            capo_sqs.types.attribute_name_list._serialize_aws_json_1_0(
                 value["attribute_names"]
             )
         )

@@ -29,7 +29,7 @@ class CopySnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopySnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopySnapshotRequest) -> dict:
     out: dict = {}
     if "source_snapshot_name" in value:
         out["sourceSnapshotName"] = value["source_snapshot_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CopySnapshotRequest) -> dict:
     out["targetSnapshotName"] = value["target_snapshot_name"]
     import capo_lightsail.types.region_name
 
-    out["sourceRegion"] = capo_lightsail.types.region_name.serialize_aws_json_1_1(
+    out["sourceRegion"] = capo_lightsail.types.region_name._serialize_aws_json_1_1(
         value["source_region"]
     )
     return out

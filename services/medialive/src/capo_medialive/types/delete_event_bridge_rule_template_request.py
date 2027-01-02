@@ -14,6 +14,6 @@ class DeleteEventBridgeRuleTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventBridgeRuleTemplateRequest) -> dict:
+def _serialize_json(value: DeleteEventBridgeRuleTemplateRequest) -> dict:
     out: dict = {}
     return out

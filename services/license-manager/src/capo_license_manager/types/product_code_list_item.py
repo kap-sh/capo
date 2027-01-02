@@ -17,20 +17,20 @@ class ProductCodeListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductCodeListItem) -> dict:
+def _serialize_aws_json_1_1(value: ProductCodeListItem) -> dict:
     out: dict = {}
     out["ProductCodeId"] = value["product_code_id"]
     import capo_license_manager.types.product_code_type
 
     out["ProductCodeType"] = (
-        capo_license_manager.types.product_code_type.serialize_aws_json_1_1(
+        capo_license_manager.types.product_code_type._serialize_aws_json_1_1(
             value["product_code_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductCodeListItem:
+def _deserialize_aws_json_1_1(data: dict) -> ProductCodeListItem:
     out: ProductCodeListItem = {}  # type: ignore[typeddict-item]
     if data.get("ProductCodeId") is not None:
         out["product_code_id"] = data["ProductCodeId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductCodeListItem:
         import capo_license_manager.types.product_code_type
 
         out["product_code_type"] = (
-            capo_license_manager.types.product_code_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.product_code_type._deserialize_aws_json_1_1(
                 data["ProductCodeType"]
             )
         )

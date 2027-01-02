@@ -35,7 +35,7 @@ class AccountOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountOverview:
+def _deserialize_json(data: dict) -> AccountOverview:
     out: AccountOverview = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AccountOverview:
         import capo_guardduty.types.member_account_rankings
 
         out["account_rankings"] = (
-            capo_guardduty.types.member_account_rankings.deserialize_json(
+            capo_guardduty.types.member_account_rankings._deserialize_json(
                 data["accountRankings"]
             )
         )

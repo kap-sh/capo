@@ -9,5 +9,5 @@ InputTagKeys: TypeAlias = list["capo_service_quotas.types.tag_key.TagKey"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputTagKeys) -> list:
+def _serialize_aws_json_1_1(value: InputTagKeys) -> list:
     return list(value)

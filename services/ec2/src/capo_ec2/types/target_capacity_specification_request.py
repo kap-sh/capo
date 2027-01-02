@@ -28,7 +28,7 @@ class TargetCapacitySpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: TargetCapacitySpecificationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -50,7 +50,7 @@ def serialize_ec2_query(
     if "default_target_capacity_type" in value:
         import capo_ec2.types.default_target_capacity_type
 
-        capo_ec2.types.default_target_capacity_type.serialize_ec2_query(
+        capo_ec2.types.default_target_capacity_type._serialize_ec2_query(
             value["default_target_capacity_type"],
             pairs,
             f"{key_prefix}DefaultTargetCapacityType",
@@ -58,7 +58,7 @@ def serialize_ec2_query(
     if "target_capacity_unit_type" in value:
         import capo_ec2.types.target_capacity_unit_type
 
-        capo_ec2.types.target_capacity_unit_type.serialize_ec2_query(
+        capo_ec2.types.target_capacity_unit_type._serialize_ec2_query(
             value["target_capacity_unit_type"],
             pairs,
             f"{key_prefix}TargetCapacityUnitType",

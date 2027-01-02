@@ -39,12 +39,12 @@ class DescribeAlarmsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
     out: dict = {}
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        out["AlarmNames"] = capo_cloudwatch.types.alarm_names.serialize_aws_json_1_0(
+        out["AlarmNames"] = capo_cloudwatch.types.alarm_names._serialize_aws_json_1_0(
             value["alarm_names"]
         )
     if "alarm_name_prefix" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types.serialize_aws_json_1_0(
+        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types._serialize_aws_json_1_0(
             value["alarm_types"]
         )
     if "children_of_alarm_name" in value:
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        out["StateValue"] = capo_cloudwatch.types.state_value.serialize_aws_json_1_0(
+        out["StateValue"] = capo_cloudwatch.types.state_value._serialize_aws_json_1_0(
             value["state_value"]
         )
     if "action_prefix" in value:
@@ -75,14 +75,14 @@ def serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAlarmsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        capo_cloudwatch.types.alarm_names.serialize_query(
+        capo_cloudwatch.types.alarm_names._serialize_query(
             value["alarm_names"], pairs, f"{key_prefix}AlarmNames"
         )
     if "alarm_name_prefix" in value:
@@ -90,7 +90,7 @@ def serialize_query(
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        capo_cloudwatch.types.alarm_types.serialize_query(
+        capo_cloudwatch.types.alarm_types._serialize_query(
             value["alarm_types"], pairs, f"{key_prefix}AlarmTypes"
         )
     if "children_of_alarm_name" in value:
@@ -104,7 +104,7 @@ def serialize_query(
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        capo_cloudwatch.types.state_value.serialize_query(
+        capo_cloudwatch.types.state_value._serialize_query(
             value["state_value"], pairs, f"{key_prefix}StateValue"
         )
     if "action_prefix" in value:
@@ -116,12 +116,12 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmsInput) -> dict:
+def _serialize_cbor(value: DescribeAlarmsInput) -> dict:
     out: dict = {}
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        out["AlarmNames"] = capo_cloudwatch.types.alarm_names.serialize_cbor(
+        out["AlarmNames"] = capo_cloudwatch.types.alarm_names._serialize_cbor(
             value["alarm_names"]
         )
     if "alarm_name_prefix" in value:
@@ -129,7 +129,7 @@ def serialize_cbor(value: DescribeAlarmsInput) -> dict:
     if "alarm_types" in value:
         import capo_cloudwatch.types.alarm_types
 
-        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types.serialize_cbor(
+        out["AlarmTypes"] = capo_cloudwatch.types.alarm_types._serialize_cbor(
             value["alarm_types"]
         )
     if "children_of_alarm_name" in value:
@@ -139,7 +139,7 @@ def serialize_cbor(value: DescribeAlarmsInput) -> dict:
     if "state_value" in value:
         import capo_cloudwatch.types.state_value
 
-        out["StateValue"] = capo_cloudwatch.types.state_value.serialize_cbor(
+        out["StateValue"] = capo_cloudwatch.types.state_value._serialize_cbor(
             value["state_value"]
         )
     if "action_prefix" in value:

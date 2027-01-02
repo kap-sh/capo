@@ -14,12 +14,12 @@ class CreateMicrovmShellAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMicrovmShellAuthTokenResponse:
+def _deserialize_json(data: dict) -> CreateMicrovmShellAuthTokenResponse:
     out: CreateMicrovmShellAuthTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("authToken") is not None:
         import capo_lambda_microvms.types.token_parts
 
-        out["auth_token"] = capo_lambda_microvms.types.token_parts.deserialize_json(
+        out["auth_token"] = capo_lambda_microvms.types.token_parts._deserialize_json(
             data["authToken"]
         )
     else:
@@ -27,12 +27,12 @@ def deserialize_json(data: dict) -> CreateMicrovmShellAuthTokenResponse:
     return out
 
 
-def redact_sensitive(value: CreateMicrovmShellAuthTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMicrovmShellAuthTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         import capo_lambda_microvms.types.token_parts
 
-        out["auth_token"] = capo_lambda_microvms.types.token_parts.redact_sensitive(
+        out["auth_token"] = capo_lambda_microvms.types.token_parts._redact_sensitive(
             value["auth_token"]
         )
     return out

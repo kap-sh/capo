@@ -16,13 +16,13 @@ class StartServicePeriodTypeFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartServicePeriodTypeFilters) -> dict:
+def _serialize_aws_json_1_0(value: StartServicePeriodTypeFilters) -> dict:
     out: dict = {}
     if "service_period_types" in value:
         import capo_partnercentral_channel.types.service_period_type_list
 
         out["servicePeriodTypes"] = (
-            capo_partnercentral_channel.types.service_period_type_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.service_period_type_list._serialize_aws_json_1_0(
                 value["service_period_types"]
             )
         )

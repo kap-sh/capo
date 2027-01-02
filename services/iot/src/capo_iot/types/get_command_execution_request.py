@@ -22,6 +22,6 @@ class GetCommandExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCommandExecutionRequest) -> dict:
+def _serialize_json(value: GetCommandExecutionRequest) -> dict:
     out: dict = {}
     return out

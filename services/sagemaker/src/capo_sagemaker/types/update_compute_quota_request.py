@@ -39,7 +39,7 @@ class UpdateComputeQuotaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
     out: dict = {}
     if "compute_quota_id" in value:
         out["ComputeQuotaId"] = value["compute_quota_id"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
         import capo_sagemaker.types.compute_quota_config
 
         out["ComputeQuotaConfig"] = (
-            capo_sagemaker.types.compute_quota_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_config._serialize_aws_json_1_1(
                 value["compute_quota_config"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
         import capo_sagemaker.types.compute_quota_target
 
         out["ComputeQuotaTarget"] = (
-            capo_sagemaker.types.compute_quota_target.serialize_aws_json_1_1(
+            capo_sagemaker.types.compute_quota_target._serialize_aws_json_1_1(
                 value["compute_quota_target"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
         import capo_sagemaker.types.activation_state
 
         out["ActivationState"] = (
-            capo_sagemaker.types.activation_state.serialize_aws_json_1_1(
+            capo_sagemaker.types.activation_state._serialize_aws_json_1_1(
                 value["activation_state"]
             )
         )

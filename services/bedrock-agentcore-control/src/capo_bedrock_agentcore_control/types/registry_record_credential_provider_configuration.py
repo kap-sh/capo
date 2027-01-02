@@ -17,32 +17,32 @@ class RegistryRecordCredentialProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderConfiguration) -> dict:
+def _serialize_json(value: RegistryRecordCredentialProviderConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.registry_record_credential_provider_type
 
     out["credentialProviderType"] = (
-        capo_bedrock_agentcore_control.types.registry_record_credential_provider_type.serialize_json(
+        capo_bedrock_agentcore_control.types.registry_record_credential_provider_type._serialize_json(
             value["credential_provider_type"]
         )
     )
     import capo_bedrock_agentcore_control.types.registry_record_credential_provider_union
 
     out["credentialProvider"] = (
-        capo_bedrock_agentcore_control.types.registry_record_credential_provider_union.serialize_json(
+        capo_bedrock_agentcore_control.types.registry_record_credential_provider_union._serialize_json(
             value["credential_provider"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguration:
+def _deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguration:
     out: RegistryRecordCredentialProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderType") is not None:
         import capo_bedrock_agentcore_control.types.registry_record_credential_provider_type
 
         out["credential_provider_type"] = (
-            capo_bedrock_agentcore_control.types.registry_record_credential_provider_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_record_credential_provider_type._deserialize_json(
                 data["credentialProviderType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguratio
         import capo_bedrock_agentcore_control.types.registry_record_credential_provider_union
 
         out["credential_provider"] = (
-            capo_bedrock_agentcore_control.types.registry_record_credential_provider_union.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_record_credential_provider_union._deserialize_json(
                 data["credentialProvider"]
             )
         )

@@ -49,7 +49,7 @@ class GetDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDestinationResponse:
+def _deserialize_json(data: dict) -> GetDestinationResponse:
     out: GetDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetDestinationResponse:
         import capo_iot_managed_integrations.types.delivery_destination_type
 
         out["delivery_destination_type"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.deserialize_json(
+            capo_iot_managed_integrations.types.delivery_destination_type._deserialize_json(
                 data["DeliveryDestinationType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetDestinationResponse:
         import capo_iot_managed_integrations.types.destination_created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.destination_created_at.deserialize_json(
+            capo_iot_managed_integrations.types.destination_created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -79,20 +79,20 @@ def deserialize_json(data: dict) -> GetDestinationResponse:
         import capo_iot_managed_integrations.types.destination_updated_at
 
         out["updated_at"] = (
-            capo_iot_managed_integrations.types.destination_updated_at.deserialize_json(
+            capo_iot_managed_integrations.types.destination_updated_at._deserialize_json(
                 data["UpdatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetDestinationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDestinationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

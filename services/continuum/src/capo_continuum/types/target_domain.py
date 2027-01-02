@@ -34,7 +34,7 @@ class TargetDomain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetDomain:
+def _deserialize_json(data: dict) -> TargetDomain:
     out: TargetDomain = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:
         out["target_domain_id"] = data["targetDomainId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TargetDomain:
         import capo_continuum.types.target_domain_status
 
         out["verification_status"] = (
-            capo_continuum.types.target_domain_status.deserialize_json(
+            capo_continuum.types.target_domain_status._deserialize_json(
                 data["verificationStatus"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> TargetDomain:
         import capo_continuum.types.target_domain_verification_details
 
         out["verification_details"] = (
-            capo_continuum.types.target_domain_verification_details.deserialize_json(
+            capo_continuum.types.target_domain_verification_details._deserialize_json(
                 data["verificationDetails"]
             )
         )

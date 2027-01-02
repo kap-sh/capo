@@ -9,12 +9,12 @@ WarningList: TypeAlias = list["capo_kendra.types.warning.Warning"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WarningList:
+def _deserialize_aws_json_1_1(data: list) -> WarningList:
     import capo_kendra.types.warning
 
     out: WarningList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.warning.deserialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.warning._deserialize_aws_json_1_1(item))
     return out

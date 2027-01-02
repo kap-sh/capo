@@ -20,7 +20,7 @@ class TreatmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreatmentInput) -> dict:
+def _serialize_json(value: TreatmentInput) -> dict:
     out: dict = {}
     out["Weight"] = (
         "NaN"
@@ -35,7 +35,7 @@ def serialize_json(value: TreatmentInput) -> dict:
         out["Description"] = value["description"]
     import capo_appconfig.types.flag_value
 
-    out["FlagValue"] = capo_appconfig.types.flag_value.serialize_json(
+    out["FlagValue"] = capo_appconfig.types.flag_value._serialize_json(
         value["flag_value"]
     )
     return out

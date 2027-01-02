@@ -11,7 +11,7 @@ ObservabilityRecommendationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ObservabilityRecommendationsList:
+def _deserialize_json(data: list) -> ObservabilityRecommendationsList:
     import capo_resiliencehubv2.types.observability_recommendation
 
     out: ObservabilityRecommendationsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ObservabilityRecommendationsList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.observability_recommendation.deserialize_json(
+            capo_resiliencehubv2.types.observability_recommendation._deserialize_json(
                 item
             )
         )

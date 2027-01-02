@@ -10,5 +10,5 @@ RuleBasedMatchingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleBasedMatchingStatus:
+def _deserialize_json(data: str) -> RuleBasedMatchingStatus:
     return cast(RuleBasedMatchingStatus, data)

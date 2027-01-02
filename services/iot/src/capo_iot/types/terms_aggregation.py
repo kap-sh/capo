@@ -14,7 +14,7 @@ class TermsAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TermsAggregation) -> dict:
+def _serialize_json(value: TermsAggregation) -> dict:
     out: dict = {}
     if "max_buckets" in value:
         out["maxBuckets"] = value["max_buckets"]

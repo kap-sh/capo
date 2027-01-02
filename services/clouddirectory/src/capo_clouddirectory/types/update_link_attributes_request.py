@@ -24,19 +24,19 @@ class UpdateLinkAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkAttributesRequest) -> dict:
+def _serialize_json(value: UpdateLinkAttributesRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.typed_link_specifier
 
     out["TypedLinkSpecifier"] = (
-        capo_clouddirectory.types.typed_link_specifier.serialize_json(
+        capo_clouddirectory.types.typed_link_specifier._serialize_json(
             value["typed_link_specifier"]
         )
     )
     import capo_clouddirectory.types.link_attribute_update_list
 
     out["AttributeUpdates"] = (
-        capo_clouddirectory.types.link_attribute_update_list.serialize_json(
+        capo_clouddirectory.types.link_attribute_update_list._serialize_json(
             value["attribute_updates"]
         )
     )

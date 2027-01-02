@@ -22,9 +22,9 @@ ServiceNamespace: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceNamespace) -> str:
+def _serialize_aws_json_1_1(value: ServiceNamespace) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ServiceNamespace:
+def _deserialize_aws_json_1_1(data: str) -> ServiceNamespace:
     return cast(ServiceNamespace, data)

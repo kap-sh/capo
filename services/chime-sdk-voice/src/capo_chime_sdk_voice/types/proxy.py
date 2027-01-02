@@ -29,7 +29,7 @@ class Proxy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Proxy:
+def _deserialize_json(data: dict) -> Proxy:
     out: Proxy = {}  # type: ignore[typeddict-item]
     if data.get("DefaultSessionExpiryMinutes") is not None:
         out["default_session_expiry_minutes"] = data["DefaultSessionExpiryMinutes"]
@@ -41,14 +41,14 @@ def deserialize_json(data: dict) -> Proxy:
         import capo_chime_sdk_voice.types.string_list
 
         out["phone_number_countries"] = (
-            capo_chime_sdk_voice.types.string_list.deserialize_json(
+            capo_chime_sdk_voice.types.string_list._deserialize_json(
                 data["PhoneNumberCountries"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Proxy) -> dict[str, Any]:
+def _redact_sensitive(value: Proxy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fall_back_phone_number" in value:
         out["fall_back_phone_number"] = "*** Sensitive Data Redacted ***"

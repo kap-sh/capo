@@ -13,7 +13,7 @@ class UpdateConfigurationManagerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationManagerInput) -> dict:
+def _serialize_json(value: UpdateConfigurationManagerInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

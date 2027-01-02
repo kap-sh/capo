@@ -68,15 +68,17 @@ class ContainerRecipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerRecipe:
+def _deserialize_json(data: dict) -> ContainerRecipe:
     out: ContainerRecipe = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("containerType") is not None:
         import capo_imagebuilder.types.container_type
 
-        out["container_type"] = capo_imagebuilder.types.container_type.deserialize_json(
-            data["containerType"]
+        out["container_type"] = (
+            capo_imagebuilder.types.container_type._deserialize_json(
+                data["containerType"]
+            )
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> ContainerRecipe:
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("owner") is not None:
@@ -96,7 +98,7 @@ def deserialize_json(data: dict) -> ContainerRecipe:
         import capo_imagebuilder.types.component_configuration_list
 
         out["components"] = (
-            capo_imagebuilder.types.component_configuration_list.deserialize_json(
+            capo_imagebuilder.types.component_configuration_list._deserialize_json(
                 data["components"]
             )
         )
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> ContainerRecipe:
         import capo_imagebuilder.types.instance_configuration
 
         out["instance_configuration"] = (
-            capo_imagebuilder.types.instance_configuration.deserialize_json(
+            capo_imagebuilder.types.instance_configuration._deserialize_json(
                 data["instanceConfiguration"]
             )
         )
@@ -121,14 +123,14 @@ def deserialize_json(data: dict) -> ContainerRecipe:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("workingDirectory") is not None:
         out["working_directory"] = data["workingDirectory"]
     if data.get("targetRepository") is not None:
         import capo_imagebuilder.types.target_container_repository
 
         out["target_repository"] = (
-            capo_imagebuilder.types.target_container_repository.deserialize_json(
+            capo_imagebuilder.types.target_container_repository._deserialize_json(
                 data["targetRepository"]
             )
         )

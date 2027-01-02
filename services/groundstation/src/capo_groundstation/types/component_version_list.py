@@ -11,10 +11,10 @@ ComponentVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVersionList) -> list:
+def _serialize_json(value: ComponentVersionList) -> list:
     import capo_groundstation.types.component_version
 
     out: list = []
     for item in value:
-        out.append(capo_groundstation.types.component_version.serialize_json(item))
+        out.append(capo_groundstation.types.component_version._serialize_json(item))
     return out

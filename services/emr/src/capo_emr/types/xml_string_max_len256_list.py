@@ -11,9 +11,9 @@ XmlStringMaxLen256List: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XmlStringMaxLen256List) -> list:
+def _serialize_aws_json_1_1(value: XmlStringMaxLen256List) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> XmlStringMaxLen256List:
+def _deserialize_aws_json_1_1(data: list) -> XmlStringMaxLen256List:
     return [item for item in data if item is not None]

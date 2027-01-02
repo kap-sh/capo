@@ -16,7 +16,7 @@ DiffSource: TypeAlias = DiffSourceS3UriMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiffSource) -> dict:
+def _serialize_json(value: DiffSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DiffSource: cannot serialize unknown variant {value['$unknown']['name']!r}"

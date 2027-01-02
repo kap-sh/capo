@@ -26,7 +26,7 @@ class ComponentCandidate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentCandidate) -> dict:
+def _serialize_json(value: ComponentCandidate) -> dict:
     out: dict = {}
     if "component_name" in value:
         out["componentName"] = value["component_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: ComponentCandidate) -> dict:
         import capo_greengrassv2.types.component_version_requirement_map
 
         out["versionRequirements"] = (
-            capo_greengrassv2.types.component_version_requirement_map.serialize_json(
+            capo_greengrassv2.types.component_version_requirement_map._serialize_json(
                 value["version_requirements"]
             )
         )

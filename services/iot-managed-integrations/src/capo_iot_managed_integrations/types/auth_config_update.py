@@ -21,13 +21,13 @@ class AuthConfigUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthConfigUpdate) -> dict:
+def _serialize_json(value: AuthConfigUpdate) -> dict:
     out: dict = {}
     if "o_auth_update" in value:
         import capo_iot_managed_integrations.types.o_auth_update
 
         out["oAuthUpdate"] = (
-            capo_iot_managed_integrations.types.o_auth_update.serialize_json(
+            capo_iot_managed_integrations.types.o_auth_update._serialize_json(
                 value["o_auth_update"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: AuthConfigUpdate) -> dict:
         import capo_iot_managed_integrations.types.general_authorization_update
 
         out["GeneralAuthorizationUpdate"] = (
-            capo_iot_managed_integrations.types.general_authorization_update.serialize_json(
+            capo_iot_managed_integrations.types.general_authorization_update._serialize_json(
                 value["general_authorization_update"]
             )
         )

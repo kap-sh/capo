@@ -34,7 +34,7 @@ class ResourceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceStatistics:
+def _deserialize_json(data: dict) -> ResourceStatistics:
     out: ResourceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalBytesClassified") is not None:
         out["total_bytes_classified"] = data["totalBytesClassified"]

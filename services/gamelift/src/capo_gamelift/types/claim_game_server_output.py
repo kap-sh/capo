@@ -14,35 +14,35 @@ class ClaimGameServerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClaimGameServerOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ClaimGameServerOutput:
     out: ClaimGameServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServer") is not None:
         import capo_gamelift.types.game_server
 
-        out["game_server"] = capo_gamelift.types.game_server.deserialize_aws_json_1_1(
+        out["game_server"] = capo_gamelift.types.game_server._deserialize_aws_json_1_1(
             data["GameServer"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClaimGameServerOutput:
+def _deserialize_cbor(data: dict) -> ClaimGameServerOutput:
     out: ClaimGameServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServer") is not None:
         import capo_gamelift.types.game_server
 
-        out["game_server"] = capo_gamelift.types.game_server.deserialize_cbor(
+        out["game_server"] = capo_gamelift.types.game_server._deserialize_cbor(
             data["GameServer"]
         )
     return out
 
 
-def redact_sensitive(value: ClaimGameServerOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ClaimGameServerOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server" in value:
         import capo_gamelift.types.game_server
 
-        out["game_server"] = capo_gamelift.types.game_server.redact_sensitive(
+        out["game_server"] = capo_gamelift.types.game_server._redact_sensitive(
             value["game_server"]
         )
     return out

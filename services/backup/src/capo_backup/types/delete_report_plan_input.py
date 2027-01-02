@@ -14,6 +14,6 @@ class DeleteReportPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReportPlanInput) -> dict:
+def _serialize_json(value: DeleteReportPlanInput) -> dict:
     out: dict = {}
     return out

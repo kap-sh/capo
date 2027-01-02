@@ -19,7 +19,7 @@ class CustomRoutingDestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomRoutingDestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> CustomRoutingDestinationDescription:
     out: CustomRoutingDestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomRoutingDestinationDescription:
         import capo_global_accelerator.types.protocols
 
         out["protocols"] = (
-            capo_global_accelerator.types.protocols.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.protocols._deserialize_aws_json_1_1(
                 data["Protocols"]
             )
         )

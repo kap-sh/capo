@@ -17,13 +17,13 @@ class ListPullRequestsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPullRequestsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListPullRequestsOutput:
     out: ListPullRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestIds") is not None:
         import capo_codecommit.types.pull_request_id_list
 
         out["pull_request_ids"] = (
-            capo_codecommit.types.pull_request_id_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_id_list._deserialize_aws_json_1_1(
                 data["pullRequestIds"]
             )
         )

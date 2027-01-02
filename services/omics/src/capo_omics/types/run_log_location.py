@@ -22,7 +22,7 @@ class RunLogLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunLogLocation:
+def _deserialize_json(data: dict) -> RunLogLocation:
     out: RunLogLocation = {}  # type: ignore[typeddict-item]
     if data.get("engineLogStream") is not None:
         out["engine_log_stream"] = data["engineLogStream"]

@@ -14,12 +14,12 @@ class UpdateServiceIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceIntegrationRequest) -> dict:
+def _serialize_json(value: UpdateServiceIntegrationRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.update_service_integration_config
 
     out["ServiceIntegration"] = (
-        capo_devops_guru.types.update_service_integration_config.serialize_json(
+        capo_devops_guru.types.update_service_integration_config._serialize_json(
             value["service_integration"]
         )
     )

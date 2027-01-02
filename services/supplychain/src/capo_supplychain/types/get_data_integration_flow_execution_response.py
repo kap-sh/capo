@@ -16,13 +16,13 @@ class GetDataIntegrationFlowExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataIntegrationFlowExecutionResponse:
+def _deserialize_json(data: dict) -> GetDataIntegrationFlowExecutionResponse:
     out: GetDataIntegrationFlowExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecution") is not None:
         import capo_supplychain.types.data_integration_flow_execution
 
         out["flow_execution"] = (
-            capo_supplychain.types.data_integration_flow_execution.deserialize_json(
+            capo_supplychain.types.data_integration_flow_execution._deserialize_json(
                 data["flowExecution"]
             )
         )

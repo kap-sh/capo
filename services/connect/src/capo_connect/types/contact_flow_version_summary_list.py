@@ -11,7 +11,7 @@ ContactFlowVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactFlowVersionSummaryList:
+def _deserialize_json(data: list) -> ContactFlowVersionSummaryList:
     import capo_connect.types.contact_flow_version_summary
 
     out: ContactFlowVersionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ContactFlowVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.contact_flow_version_summary.deserialize_json(item)
+            capo_connect.types.contact_flow_version_summary._deserialize_json(item)
         )
     return out

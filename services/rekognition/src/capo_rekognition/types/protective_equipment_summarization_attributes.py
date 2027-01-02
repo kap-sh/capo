@@ -19,7 +19,7 @@ class ProtectiveEquipmentSummarizationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectiveEquipmentSummarizationAttributes) -> dict:
+def _serialize_aws_json_1_1(value: ProtectiveEquipmentSummarizationAttributes) -> dict:
     out: dict = {}
     out["MinConfidence"] = (
         "NaN"
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ProtectiveEquipmentSummarizationAttributes) ->
     import capo_rekognition.types.protective_equipment_types
 
     out["RequiredEquipmentTypes"] = (
-        capo_rekognition.types.protective_equipment_types.serialize_aws_json_1_1(
+        capo_rekognition.types.protective_equipment_types._serialize_aws_json_1_1(
             value["required_equipment_types"]
         )
     )

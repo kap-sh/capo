@@ -31,12 +31,12 @@ class DataPointEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataPointEntry:
+def _deserialize_aws_json_1_1(data: dict) -> DataPointEntry:
     out: DataPointEntry = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:
         import capo_wafv2.types.timestamp
 
-        out["date"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(data["Date"])
+        out["date"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(data["Date"])
     if data.get("MonetizeServedCount") is not None:
         out["monetize_served_count"] = data["MonetizeServedCount"]
     else:

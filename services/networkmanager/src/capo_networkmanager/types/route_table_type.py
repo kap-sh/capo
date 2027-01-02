@@ -10,5 +10,5 @@ RouteTableType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTableType:
+def _deserialize_json(data: str) -> RouteTableType:
     return cast(RouteTableType, data)

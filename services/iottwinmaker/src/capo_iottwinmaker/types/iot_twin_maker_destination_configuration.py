@@ -14,13 +14,13 @@ class IotTwinMakerDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotTwinMakerDestinationConfiguration) -> dict:
+def _serialize_json(value: IotTwinMakerDestinationConfiguration) -> dict:
     out: dict = {}
     out["workspace"] = value["workspace"]
     return out
 
 
-def deserialize_json(data: dict) -> IotTwinMakerDestinationConfiguration:
+def _deserialize_json(data: dict) -> IotTwinMakerDestinationConfiguration:
     out: IotTwinMakerDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workspace") is not None:
         out["workspace"] = data["workspace"]

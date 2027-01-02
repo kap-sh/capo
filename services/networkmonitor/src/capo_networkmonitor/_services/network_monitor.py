@@ -165,7 +165,7 @@ class NetworkMonitorClient:
         self.monitor_resource = MonitorResource(self)
         self.probe_resource = ProbeResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[NetworkMonitorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -237,7 +237,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_networkmonitor.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -289,7 +289,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_networkmonitor.types.tag_resource_input.TagResourceInput = {
@@ -342,7 +342,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_networkmonitor.types.untag_resource_input.UntagResourceInput = {
@@ -405,7 +405,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_networkmonitor.types.create_monitor_input.CreateMonitorInput = {
@@ -463,7 +463,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_networkmonitor.types.get_monitor_input.GetMonitorInput = {
@@ -515,7 +515,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_networkmonitor.types.update_monitor_input.UpdateMonitorInput = {
@@ -565,7 +565,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_networkmonitor.types.delete_monitor_input.DeleteMonitorInput = {
@@ -621,7 +621,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_networkmonitor.types.list_monitors_input.ListMonitorsInput = {}
@@ -709,7 +709,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProbe")
         )
         input_: capo_networkmonitor.types.create_probe_input.CreateProbeInput = {
@@ -766,7 +766,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProbe")
         )
         input_: capo_networkmonitor.types.get_probe_input.GetProbeInput = {
@@ -833,7 +833,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProbe")
         )
         input_: capo_networkmonitor.types.update_probe_input.UpdateProbeInput = {
@@ -896,7 +896,7 @@ class NetworkMonitorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProbe")
         )
         input_: capo_networkmonitor.types.delete_probe_input.DeleteProbeInput = {

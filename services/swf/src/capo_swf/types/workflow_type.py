@@ -17,14 +17,14 @@ class WorkflowType(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowType) -> dict:
+def _serialize_aws_json_1_0(value: WorkflowType) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["version"] = value["version"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WorkflowType:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowType:
     out: WorkflowType = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

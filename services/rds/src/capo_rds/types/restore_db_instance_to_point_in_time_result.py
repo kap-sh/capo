@@ -15,24 +15,24 @@ class RestoreDBInstanceToPointInTimeResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RestoreDBInstanceToPointInTimeResult:
+def _deserialize_query(el: Element) -> RestoreDBInstanceToPointInTimeResult:
     out: RestoreDBInstanceToPointInTimeResult = {}  # type: ignore[typeddict-item]
     child_db_instance = el.find("DBInstance")
     if child_db_instance is not None:
         import capo_rds.types.db_instance
 
-        out["db_instance"] = capo_rds.types.db_instance.deserialize_query(
+        out["db_instance"] = capo_rds.types.db_instance._deserialize_query(
             child_db_instance
         )
     return out
 
 
-def redact_sensitive(value: RestoreDBInstanceToPointInTimeResult) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreDBInstanceToPointInTimeResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_instance" in value:
         import capo_rds.types.db_instance
 
-        out["db_instance"] = capo_rds.types.db_instance.redact_sensitive(
+        out["db_instance"] = capo_rds.types.db_instance._redact_sensitive(
             value["db_instance"]
         )
     return out

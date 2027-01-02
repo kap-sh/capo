@@ -93,13 +93,13 @@ class AwsDynamoDbTableDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
+def _serialize_json(value: AwsDynamoDbTableDetails) -> dict:
     out: dict = {}
     if "attribute_definitions" in value:
         import capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list
 
         out["AttributeDefinitions"] = (
-            capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list._serialize_json(
                 value["attribute_definitions"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary
 
         out["BillingModeSummary"] = (
-            capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary._serialize_json(
                 value["billing_mode_summary"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list
 
         out["GlobalSecondaryIndexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list._serialize_json(
                 value["global_secondary_indexes"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["KeySchema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._serialize_json(
                 value["key_schema"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list
 
         out["LocalSecondaryIndexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list._serialize_json(
                 value["local_secondary_indexes"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput
 
         out["ProvisionedThroughput"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput._serialize_json(
                 value["provisioned_throughput"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_replica_list
 
         out["Replicas"] = (
-            capo_securityhub.types.aws_dynamo_db_table_replica_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_replica_list._serialize_json(
                 value["replicas"]
             )
         )
@@ -165,7 +165,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_restore_summary
 
         out["RestoreSummary"] = (
-            capo_securityhub.types.aws_dynamo_db_table_restore_summary.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_restore_summary._serialize_json(
                 value["restore_summary"]
             )
         )
@@ -173,7 +173,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_sse_description
 
         out["SseDescription"] = (
-            capo_securityhub.types.aws_dynamo_db_table_sse_description.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_sse_description._serialize_json(
                 value["sse_description"]
             )
         )
@@ -181,7 +181,7 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_stream_specification
 
         out["StreamSpecification"] = (
-            capo_securityhub.types.aws_dynamo_db_table_stream_specification.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_stream_specification._serialize_json(
                 value["stream_specification"]
             )
         )
@@ -198,13 +198,13 @@ def serialize_json(value: AwsDynamoDbTableDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
     out: AwsDynamoDbTableDetails = {}  # type: ignore[typeddict-item]
     if data.get("AttributeDefinitions") is not None:
         import capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list
 
         out["attribute_definitions"] = (
-            capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_attribute_definition_list._deserialize_json(
                 data["AttributeDefinitions"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary
 
         out["billing_mode_summary"] = (
-            capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_billing_mode_summary._deserialize_json(
                 data["BillingModeSummary"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list
 
         out["global_secondary_indexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_global_secondary_index_list._deserialize_json(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_key_schema_list
 
         out["key_schema"] = (
-            capo_securityhub.types.aws_dynamo_db_table_key_schema_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_key_schema_list._deserialize_json(
                 data["KeySchema"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list
 
         out["local_secondary_indexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_local_secondary_index_list._deserialize_json(
                 data["LocalSecondaryIndexes"]
             )
         )
@@ -254,7 +254,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput._deserialize_json(
                 data["ProvisionedThroughput"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_replica_list
 
         out["replicas"] = (
-            capo_securityhub.types.aws_dynamo_db_table_replica_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_replica_list._deserialize_json(
                 data["Replicas"]
             )
         )
@@ -270,7 +270,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_restore_summary
 
         out["restore_summary"] = (
-            capo_securityhub.types.aws_dynamo_db_table_restore_summary.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_restore_summary._deserialize_json(
                 data["RestoreSummary"]
             )
         )
@@ -278,7 +278,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_sse_description
 
         out["sse_description"] = (
-            capo_securityhub.types.aws_dynamo_db_table_sse_description.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_sse_description._deserialize_json(
                 data["SseDescription"]
             )
         )
@@ -286,7 +286,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableDetails:
         import capo_securityhub.types.aws_dynamo_db_table_stream_specification
 
         out["stream_specification"] = (
-            capo_securityhub.types.aws_dynamo_db_table_stream_specification.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_stream_specification._deserialize_json(
                 data["StreamSpecification"]
             )
         )

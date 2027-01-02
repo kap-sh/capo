@@ -16,12 +16,12 @@ class CreateTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTestResponse:
+def _deserialize_json(data: dict) -> CreateTestResponse:
     out: CreateTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("test") is not None:
         import capo_resiliencehubv2.types.test
 
-        out["test"] = capo_resiliencehubv2.types.test.deserialize_json(data["test"])
+        out["test"] = capo_resiliencehubv2.types.test._deserialize_json(data["test"])
     else:
         raise DeserializationError("CreateTestResponse.test required")
     return out

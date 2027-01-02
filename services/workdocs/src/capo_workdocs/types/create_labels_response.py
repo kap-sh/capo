@@ -8,6 +8,6 @@ class CreateLabelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLabelsResponse:
+def _deserialize_json(data: dict) -> CreateLabelsResponse:
     out: CreateLabelsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -46,7 +46,7 @@ class ListFlowOperationResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFlowOperationResultsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListFlowOperationResultsRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     out["FlowOperationId"] = value["flow_operation_id"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: ListFlowOperationResultsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlowOperationResultsRequest) -> dict:
+def _serialize_cbor(value: ListFlowOperationResultsRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     out["FlowOperationId"] = value["flow_operation_id"]

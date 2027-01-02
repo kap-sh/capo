@@ -28,7 +28,7 @@ DataSetImportConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetImportConfig) -> dict:
+def _serialize_json(value: DataSetImportConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSetImportConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: DataSetImportConfig) -> dict:
         import capo_m2.types.data_set_import_list
 
         return {
-            "dataSets": capo_m2.types.data_set_import_list.serialize_json(
+            "dataSets": capo_m2.types.data_set_import_list._serialize_json(
                 value["dataSets"]
             )
         }

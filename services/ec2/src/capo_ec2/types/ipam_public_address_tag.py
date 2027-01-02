@@ -18,7 +18,7 @@ class IpamPublicAddressTag(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPublicAddressTag:
+def _deserialize_ec2_query(el: Element) -> IpamPublicAddressTag:
     out: IpamPublicAddressTag = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:

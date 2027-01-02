@@ -14,13 +14,13 @@ class GetGatewayOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetGatewayOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetGatewayOutput:
     out: GetGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateway") is not None:
         import capo_backup_gateway.types.gateway_details
 
         out["gateway"] = (
-            capo_backup_gateway.types.gateway_details.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.gateway_details._deserialize_aws_json_1_0(
                 data["Gateway"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetGatewayOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetGatewayOutput:
+def _deserialize_cbor(data: dict) -> GetGatewayOutput:
     out: GetGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateway") is not None:
         import capo_backup_gateway.types.gateway_details
 
-        out["gateway"] = capo_backup_gateway.types.gateway_details.deserialize_cbor(
+        out["gateway"] = capo_backup_gateway.types.gateway_details._deserialize_cbor(
             data["Gateway"]
         )
     return out

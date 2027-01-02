@@ -22,13 +22,13 @@ class DescribeUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
     out: dict = {}
     if "authentication_type" in value:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: DescribeUsersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUsersRequest) -> dict:
+def _serialize_cbor(value: DescribeUsersRequest) -> dict:
     out: dict = {}
     if "authentication_type" in value:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_cbor(
+            capo_appstream.types.authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )

@@ -27,7 +27,7 @@ class ProcessingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingOutput) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingOutput) -> dict:
     out: dict = {}
     if "output_name" in value:
         out["OutputName"] = value["output_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ProcessingOutput) -> dict:
         import capo_sagemaker.types.processing_s3_output
 
         out["S3Output"] = (
-            capo_sagemaker.types.processing_s3_output.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_output._serialize_aws_json_1_1(
                 value["s3_output"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ProcessingOutput) -> dict:
         import capo_sagemaker.types.processing_feature_store_output
 
         out["FeatureStoreOutput"] = (
-            capo_sagemaker.types.processing_feature_store_output.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_feature_store_output._serialize_aws_json_1_1(
                 value["feature_store_output"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ProcessingOutput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingOutput:
     out: ProcessingOutput = {}  # type: ignore[typeddict-item]
     if data.get("OutputName") is not None:
         out["output_name"] = data["OutputName"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingOutput:
         import capo_sagemaker.types.processing_s3_output
 
         out["s3_output"] = (
-            capo_sagemaker.types.processing_s3_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_output._deserialize_aws_json_1_1(
                 data["S3Output"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingOutput:
         import capo_sagemaker.types.processing_feature_store_output
 
         out["feature_store_output"] = (
-            capo_sagemaker.types.processing_feature_store_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_feature_store_output._deserialize_aws_json_1_1(
                 data["FeatureStoreOutput"]
             )
         )

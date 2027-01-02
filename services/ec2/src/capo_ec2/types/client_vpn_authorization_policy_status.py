@@ -15,9 +15,9 @@ ClientVpnAuthorizationPolicyStatus: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> ClientVpnAuthorizationPolicyStatus:
+def _from_ec2_query_text(text: str) -> ClientVpnAuthorizationPolicyStatus:
     return cast(ClientVpnAuthorizationPolicyStatus, text)
 
 
-def deserialize_ec2_query(el: Element) -> ClientVpnAuthorizationPolicyStatus:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ClientVpnAuthorizationPolicyStatus:
+    return _from_ec2_query_text(el.text or "")

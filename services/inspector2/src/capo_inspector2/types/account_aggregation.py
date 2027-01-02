@@ -27,7 +27,7 @@ class AccountAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAggregation) -> dict:
+def _serialize_json(value: AccountAggregation) -> dict:
     out: dict = {}
     if "finding_type" in value:
         out["findingType"] = value["finding_type"]

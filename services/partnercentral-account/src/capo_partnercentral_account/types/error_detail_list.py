@@ -11,7 +11,7 @@ ErrorDetailList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ErrorDetailList:
+def _deserialize_aws_json_1_0(data: list) -> ErrorDetailList:
     import capo_partnercentral_account.types.error_detail
 
     out: ErrorDetailList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ErrorDetailList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.error_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.error_detail._deserialize_aws_json_1_0(
                 item
             )
         )

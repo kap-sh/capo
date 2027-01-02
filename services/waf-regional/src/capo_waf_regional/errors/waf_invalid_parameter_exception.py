@@ -26,13 +26,13 @@ class WAFInvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WAFInvalidParameterException_:
+def _deserialize_aws_json_1_1(data: dict) -> WAFInvalidParameterException_:
     out: WAFInvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         import capo_waf_regional.types.parameter_exception_field
 
         out["field"] = (
-            capo_waf_regional.types.parameter_exception_field.deserialize_aws_json_1_1(
+            capo_waf_regional.types.parameter_exception_field._deserialize_aws_json_1_1(
                 data["field"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> WAFInvalidParameterException_:
         import capo_waf_regional.types.parameter_exception_reason
 
         out["reason"] = (
-            capo_waf_regional.types.parameter_exception_reason.deserialize_aws_json_1_1(
+            capo_waf_regional.types.parameter_exception_reason._deserialize_aws_json_1_1(
                 data["reason"]
             )
         )
@@ -72,7 +72,7 @@ class WAFInvalidParameterException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "WAFInvalidParameterException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

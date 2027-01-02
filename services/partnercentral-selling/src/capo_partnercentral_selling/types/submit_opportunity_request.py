@@ -27,14 +27,14 @@ class SubmitOpportunityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SubmitOpportunityRequest) -> dict:
+def _serialize_aws_json_1_0(value: SubmitOpportunityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_selling.types.sales_involvement_type
 
     out["InvolvementType"] = (
-        capo_partnercentral_selling.types.sales_involvement_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.sales_involvement_type._serialize_aws_json_1_0(
             value["involvement_type"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: SubmitOpportunityRequest) -> dict:
         import capo_partnercentral_selling.types.visibility
 
         out["Visibility"] = (
-            capo_partnercentral_selling.types.visibility.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.visibility._serialize_aws_json_1_0(
                 value["visibility"]
             )
         )

@@ -22,7 +22,7 @@ class ListResourceSetResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceSetResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourceSetResourcesRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     if "max_results" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ListResourceSetResourcesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourceSetResourcesRequest) -> dict:
+def _serialize_cbor(value: ListResourceSetResourcesRequest) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     if "max_results" in value:

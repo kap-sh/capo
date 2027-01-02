@@ -14,12 +14,12 @@ class DescribeConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigurationsRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.configuration_id_list
 
     out["configurationIds"] = (
-        capo_application_discovery_service.types.configuration_id_list.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.configuration_id_list._serialize_aws_json_1_1(
             value["configuration_ids"]
         )
     )

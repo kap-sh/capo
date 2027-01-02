@@ -9,7 +9,7 @@ ImportsList: TypeAlias = list["capo_cloudtrail.types.imports_list_item.ImportsLi
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImportsList:
+def _deserialize_aws_json_1_1(data: list) -> ImportsList:
     import capo_cloudtrail.types.imports_list_item
 
     out: ImportsList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ImportsList:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.imports_list_item.deserialize_aws_json_1_1(item)
+            capo_cloudtrail.types.imports_list_item._deserialize_aws_json_1_1(item)
         )
     return out

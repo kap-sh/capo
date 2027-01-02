@@ -14,13 +14,13 @@ class AppleApp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppleApp) -> dict:
+def _serialize_json(value: AppleApp) -> dict:
     out: dict = {}
     out["BundleId"] = value["bundle_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AppleApp:
+def _deserialize_json(data: dict) -> AppleApp:
     out: AppleApp = {}  # type: ignore[typeddict-item]
     if data.get("BundleId") is not None:
         out["bundle_id"] = data["BundleId"]

@@ -9,9 +9,9 @@ WafPayloadTypeEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafPayloadTypeEnum) -> str:
+def _serialize_aws_json_1_1(value: WafPayloadTypeEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WafPayloadTypeEnum:
+def _deserialize_aws_json_1_1(data: str) -> WafPayloadTypeEnum:
     return cast(WafPayloadTypeEnum, data)

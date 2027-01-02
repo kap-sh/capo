@@ -55,7 +55,7 @@ class EvaluationResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationResultContent:
+def _deserialize_json(data: dict) -> EvaluationResultContent:
     out: EvaluationResultContent = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:
         out["evaluator_arn"] = data["evaluatorArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> EvaluationResultContent:
     if data.get("context") is not None:
         import capo_bedrock_agentcore.types.context
 
-        out["context"] = capo_bedrock_agentcore.types.context.deserialize_json(
+        out["context"] = capo_bedrock_agentcore.types.context._deserialize_json(
             data["context"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> EvaluationResultContent:
     if data.get("tokenUsage") is not None:
         import capo_bedrock_agentcore.types.token_usage
 
-        out["token_usage"] = capo_bedrock_agentcore.types.token_usage.deserialize_json(
+        out["token_usage"] = capo_bedrock_agentcore.types.token_usage._deserialize_json(
             data["tokenUsage"]
         )
     if data.get("errorMessage") is not None:
@@ -99,14 +99,14 @@ def deserialize_json(data: dict) -> EvaluationResultContent:
         import capo_bedrock_agentcore.types.ignored_reference_input_fields
 
         out["ignored_reference_input_fields"] = (
-            capo_bedrock_agentcore.types.ignored_reference_input_fields.deserialize_json(
+            capo_bedrock_agentcore.types.ignored_reference_input_fields._deserialize_json(
                 data["ignoredReferenceInputFields"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluationResultContent) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationResultContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "explanation" in value:
         out["explanation"] = "*** Sensitive Data Redacted ***"

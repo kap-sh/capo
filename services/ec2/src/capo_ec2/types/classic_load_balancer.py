@@ -16,7 +16,7 @@ class ClassicLoadBalancer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ClassicLoadBalancer, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Name", str(value["name"])))
 
 
-def deserialize_ec2_query(el: Element) -> ClassicLoadBalancer:
+def _deserialize_ec2_query(el: Element) -> ClassicLoadBalancer:
     out: ClassicLoadBalancer = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")
     if child_name is not None:

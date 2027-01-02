@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_opensearchserverless.errors.conflict_exception.ConflictException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.conflict_exception.ConflictException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_opensearchserverless.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_opensearchserverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_opensearchserverless.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_opensearchserverless.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse:
-    out: capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse = capo_opensearchserverless.types.update_collection_group_response.deserialize_aws_json_1_0(
+    out: capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse = capo_opensearchserverless.types.update_collection_group_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse:
-    out: capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse = capo_opensearchserverless.types.update_collection_group_response.deserialize_aws_json_1_0(
+    out: capo_opensearchserverless.types.update_collection_group_response.UpdateCollectionGroupResponse = capo_opensearchserverless.types.update_collection_group_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "OpenSearchServerless.UpdateCollectionGroup"
     body: bytes | None = json.dumps(
-        capo_opensearchserverless.types.update_collection_group_request.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.update_collection_group_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

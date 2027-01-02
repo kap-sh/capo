@@ -19,7 +19,7 @@ class DefaultMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultMessage) -> dict:
+def _serialize_json(value: DefaultMessage) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -27,7 +27,7 @@ def serialize_json(value: DefaultMessage) -> dict:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

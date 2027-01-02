@@ -52,35 +52,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "OriginRequestPolicyAlreadyExists":
-            raise capo_cloudfront.errors.origin_request_policy_already_exists.OriginRequestPolicyAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.origin_request_policy_already_exists.OriginRequestPolicyAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCookiesInOriginRequestPolicy":
-            raise capo_cloudfront.errors.too_many_cookies_in_origin_request_policy.TooManyCookiesInOriginRequestPolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_cookies_in_origin_request_policy.TooManyCookiesInOriginRequestPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHeadersInOriginRequestPolicy":
-            raise capo_cloudfront.errors.too_many_headers_in_origin_request_policy.TooManyHeadersInOriginRequestPolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_headers_in_origin_request_policy.TooManyHeadersInOriginRequestPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyOriginRequestPolicies":
-            raise capo_cloudfront.errors.too_many_origin_request_policies.TooManyOriginRequestPolicies.from_xml(
+            raise capo_cloudfront.errors.too_many_origin_request_policies.TooManyOriginRequestPolicies._from_xml(
                 error_el, message, response=response
             )
         case "TooManyQueryStringsInOriginRequestPolicy":
-            raise capo_cloudfront.errors.too_many_query_strings_in_origin_request_policy.TooManyQueryStringsInOriginRequestPolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_query_strings_in_origin_request_policy.TooManyQueryStringsInOriginRequestPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def handle_response(
     out: capo_cloudfront.types.create_origin_request_policy_result.CreateOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_request_policy"] = (
-            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -112,7 +112,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_origin_request_policy_result.CreateOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_request_policy"] = (
-            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -167,7 +167,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.origin_request_policy_config.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_config._serialize_xml(
         input_["origin_request_policy_config"],
         payload_root,
         "OriginRequestPolicyConfig",

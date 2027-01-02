@@ -11,7 +11,7 @@ AcknowledgeQueueRecordsErrorEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsErrorEntryList:
+def _deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsErrorEntryList:
     import capo_kinesis.types.acknowledge_queue_records_error_entry
 
     out: AcknowledgeQueueRecordsErrorEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsErrorEntryLis
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.acknowledge_queue_records_error_entry.deserialize_aws_json_1_1(
+            capo_kinesis.types.acknowledge_queue_records_error_entry._deserialize_aws_json_1_1(
                 item
             )
         )

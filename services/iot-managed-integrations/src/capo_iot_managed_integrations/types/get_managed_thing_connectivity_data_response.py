@@ -31,7 +31,7 @@ class GetManagedThingConnectivityDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingConnectivityDataResponse:
+def _deserialize_json(data: dict) -> GetManagedThingConnectivityDataResponse:
     out: GetManagedThingConnectivityDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:
         out["managed_thing_id"] = data["ManagedThingId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetManagedThingConnectivityDataResponse:
         import capo_iot_managed_integrations.types.connectivity_timestamp
 
         out["timestamp"] = (
-            capo_iot_managed_integrations.types.connectivity_timestamp.deserialize_json(
+            capo_iot_managed_integrations.types.connectivity_timestamp._deserialize_json(
                 data["Timestamp"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetManagedThingConnectivityDataResponse:
         import capo_iot_managed_integrations.types.disconnect_reason_value
 
         out["disconnect_reason"] = (
-            capo_iot_managed_integrations.types.disconnect_reason_value.deserialize_json(
+            capo_iot_managed_integrations.types.disconnect_reason_value._deserialize_json(
                 data["DisconnectReason"]
             )
         )

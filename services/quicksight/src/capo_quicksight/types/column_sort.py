@@ -23,35 +23,35 @@ class ColumnSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSort) -> dict:
+def _serialize_json(value: ColumnSort) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["SortBy"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["SortBy"] = capo_quicksight.types.column_identifier._serialize_json(
         value["sort_by"]
     )
     import capo_quicksight.types.sort_direction
 
-    out["Direction"] = capo_quicksight.types.sort_direction.serialize_json(
+    out["Direction"] = capo_quicksight.types.sort_direction._serialize_json(
         value["direction"]
     )
     if "aggregation_function" in value:
         import capo_quicksight.types.aggregation_function
 
         out["AggregationFunction"] = (
-            capo_quicksight.types.aggregation_function.serialize_json(
+            capo_quicksight.types.aggregation_function._serialize_json(
                 value["aggregation_function"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnSort:
+def _deserialize_json(data: dict) -> ColumnSort:
     out: ColumnSort = {}  # type: ignore[typeddict-item]
     if data.get("SortBy") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["sort_by"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["sort_by"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["SortBy"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ColumnSort:
     if data.get("Direction") is not None:
         import capo_quicksight.types.sort_direction
 
-        out["direction"] = capo_quicksight.types.sort_direction.deserialize_json(
+        out["direction"] = capo_quicksight.types.sort_direction._deserialize_json(
             data["Direction"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ColumnSort:
         import capo_quicksight.types.aggregation_function
 
         out["aggregation_function"] = (
-            capo_quicksight.types.aggregation_function.deserialize_json(
+            capo_quicksight.types.aggregation_function._deserialize_json(
                 data["AggregationFunction"]
             )
         )

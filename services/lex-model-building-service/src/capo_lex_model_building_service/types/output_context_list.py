@@ -11,18 +11,18 @@ OutputContextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputContextList) -> list:
+def _serialize_json(value: OutputContextList) -> list:
     import capo_lex_model_building_service.types.output_context
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_model_building_service.types.output_context.serialize_json(item)
+            capo_lex_model_building_service.types.output_context._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> OutputContextList:
+def _deserialize_json(data: list) -> OutputContextList:
     import capo_lex_model_building_service.types.output_context
 
     out: OutputContextList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> OutputContextList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.output_context.deserialize_json(item)
+            capo_lex_model_building_service.types.output_context._deserialize_json(item)
         )
     return out

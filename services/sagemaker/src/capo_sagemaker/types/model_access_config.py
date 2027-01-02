@@ -14,14 +14,14 @@ class ModelAccessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelAccessConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelAccessConfig) -> dict:
     out: dict = {}
     if "accept_eula" in value:
         out["AcceptEula"] = value["accept_eula"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelAccessConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelAccessConfig:
     out: ModelAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("AcceptEula") is not None:
         out["accept_eula"] = data["AcceptEula"]

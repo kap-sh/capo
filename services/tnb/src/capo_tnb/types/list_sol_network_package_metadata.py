@@ -16,7 +16,7 @@ class ListSolNetworkPackageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkPackageMetadata:
+def _deserialize_json(data: dict) -> ListSolNetworkPackageMetadata:
     out: ListSolNetworkPackageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import datetime

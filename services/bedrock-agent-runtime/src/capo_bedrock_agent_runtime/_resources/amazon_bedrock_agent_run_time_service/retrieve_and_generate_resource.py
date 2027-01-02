@@ -95,7 +95,7 @@ class RetrieveAndGenerateResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_request
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request._redact_sensitive(
                 input_
             )
 
@@ -104,11 +104,11 @@ class RetrieveAndGenerateResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_response
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RetrieveAndGenerate",
@@ -203,7 +203,7 @@ class AsyncRetrieveAndGenerateResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_request
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_request._redact_sensitive(
                 input_
             )
 
@@ -212,11 +212,11 @@ class AsyncRetrieveAndGenerateResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.retrieve_and_generate_response
 
-            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.retrieve_and_generate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RetrieveAndGenerate",

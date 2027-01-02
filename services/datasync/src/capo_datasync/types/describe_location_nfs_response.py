@@ -25,7 +25,7 @@ class DescribeLocationNfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationNfsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationNfsResponse:
     out: DescribeLocationNfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationNfsResponse:
         import capo_datasync.types.on_prem_config
 
         out["on_prem_config"] = (
-            capo_datasync.types.on_prem_config.deserialize_aws_json_1_1(
+            capo_datasync.types.on_prem_config._deserialize_aws_json_1_1(
                 data["OnPremConfig"]
             )
         )
@@ -43,21 +43,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationNfsResponse:
         import capo_datasync.types.nfs_mount_options
 
         out["mount_options"] = (
-            capo_datasync.types.nfs_mount_options.deserialize_aws_json_1_1(
+            capo_datasync.types.nfs_mount_options._deserialize_aws_json_1_1(
                 data["MountOptions"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationNfsResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationNfsResponse:
     out: DescribeLocationNfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -66,19 +66,19 @@ def deserialize_cbor(data: dict) -> DescribeLocationNfsResponse:
     if data.get("OnPremConfig") is not None:
         import capo_datasync.types.on_prem_config
 
-        out["on_prem_config"] = capo_datasync.types.on_prem_config.deserialize_cbor(
+        out["on_prem_config"] = capo_datasync.types.on_prem_config._deserialize_cbor(
             data["OnPremConfig"]
         )
     if data.get("MountOptions") is not None:
         import capo_datasync.types.nfs_mount_options
 
-        out["mount_options"] = capo_datasync.types.nfs_mount_options.deserialize_cbor(
+        out["mount_options"] = capo_datasync.types.nfs_mount_options._deserialize_cbor(
             data["MountOptions"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     return out

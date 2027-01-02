@@ -20,13 +20,15 @@ class ListVocabulariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVocabulariesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListVocabulariesResponse:
     out: ListVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.vocabulary_state
 
-        out["status"] = capo_transcribe.types.vocabulary_state.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_transcribe.types.vocabulary_state._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -34,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListVocabulariesResponse:
         import capo_transcribe.types.vocabularies
 
         out["vocabularies"] = (
-            capo_transcribe.types.vocabularies.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabularies._deserialize_aws_json_1_1(
                 data["Vocabularies"]
             )
         )
@@ -42,12 +44,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListVocabulariesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListVocabulariesResponse:
+def _deserialize_cbor(data: dict) -> ListVocabulariesResponse:
     out: ListVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.vocabulary_state
 
-        out["status"] = capo_transcribe.types.vocabulary_state.deserialize_cbor(
+        out["status"] = capo_transcribe.types.vocabulary_state._deserialize_cbor(
             data["Status"]
         )
     if data.get("NextToken") is not None:
@@ -55,7 +57,7 @@ def deserialize_cbor(data: dict) -> ListVocabulariesResponse:
     if data.get("Vocabularies") is not None:
         import capo_transcribe.types.vocabularies
 
-        out["vocabularies"] = capo_transcribe.types.vocabularies.deserialize_cbor(
+        out["vocabularies"] = capo_transcribe.types.vocabularies._deserialize_cbor(
             data["Vocabularies"]
         )
     return out

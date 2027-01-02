@@ -21,7 +21,7 @@ class StopPipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopPipelineExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopPipelineExecutionRequest) -> dict:
     out: dict = {}
     if "pipeline_execution_arn" in value:
         out["PipelineExecutionArn"] = value["pipeline_execution_arn"]

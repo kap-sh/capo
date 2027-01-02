@@ -9,9 +9,9 @@ AudienceSizeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceSizeType) -> str:
+def _serialize_json(value: AudienceSizeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudienceSizeType:
+def _deserialize_json(data: str) -> AudienceSizeType:
     return cast(AudienceSizeType, data)

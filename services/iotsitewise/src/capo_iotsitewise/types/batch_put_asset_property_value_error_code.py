@@ -16,5 +16,5 @@ BatchPutAssetPropertyValueErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchPutAssetPropertyValueErrorCode:
+def _deserialize_json(data: str) -> BatchPutAssetPropertyValueErrorCode:
     return cast(BatchPutAssetPropertyValueErrorCode, data)

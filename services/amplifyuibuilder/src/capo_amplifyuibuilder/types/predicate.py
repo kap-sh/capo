@@ -25,18 +25,18 @@ Predicate = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Predicate) -> dict:
+def _serialize_json(value: Predicate) -> dict:
     out: dict = {}
     if "or" in value:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["or"] = capo_amplifyuibuilder.types.predicate_list.serialize_json(
+        out["or"] = capo_amplifyuibuilder.types.predicate_list._serialize_json(
             value["or"]
         )
     if "and" in value:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["and"] = capo_amplifyuibuilder.types.predicate_list.serialize_json(
+        out["and"] = capo_amplifyuibuilder.types.predicate_list._serialize_json(
             value["and"]
         )
     if "field" in value:
@@ -50,18 +50,18 @@ def serialize_json(value: Predicate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Predicate:
+def _deserialize_json(data: dict) -> Predicate:
     out: Predicate = {}  # type: ignore[typeddict-item]
     if data.get("or") is not None:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["or"] = capo_amplifyuibuilder.types.predicate_list.deserialize_json(
+        out["or"] = capo_amplifyuibuilder.types.predicate_list._deserialize_json(
             data["or"]
         )
     if data.get("and") is not None:
         import capo_amplifyuibuilder.types.predicate_list
 
-        out["and"] = capo_amplifyuibuilder.types.predicate_list.deserialize_json(
+        out["and"] = capo_amplifyuibuilder.types.predicate_list._deserialize_json(
             data["and"]
         )
     if data.get("field") is not None:

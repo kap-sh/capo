@@ -14,13 +14,13 @@ class DataSetSemanticDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSemanticDescription) -> dict:
+def _serialize_json(value: DataSetSemanticDescription) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSetSemanticDescription:
+def _deserialize_json(data: dict) -> DataSetSemanticDescription:
     out: DataSetSemanticDescription = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DataSetSemanticDescription:
     return out
 
 
-def redact_sensitive(value: DataSetSemanticDescription) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetSemanticDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

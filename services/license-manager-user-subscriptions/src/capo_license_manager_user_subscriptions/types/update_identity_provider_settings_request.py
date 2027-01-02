@@ -27,13 +27,13 @@ class UpdateIdentityProviderSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdentityProviderSettingsRequest) -> dict:
+def _serialize_json(value: UpdateIdentityProviderSettingsRequest) -> dict:
     out: dict = {}
     if "identity_provider" in value:
         import capo_license_manager_user_subscriptions.types.identity_provider
 
         out["IdentityProvider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
+            capo_license_manager_user_subscriptions.types.identity_provider._serialize_json(
                 value["identity_provider"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateIdentityProviderSettingsRequest) -> dict:
     import capo_license_manager_user_subscriptions.types.update_settings
 
     out["UpdateSettings"] = (
-        capo_license_manager_user_subscriptions.types.update_settings.serialize_json(
+        capo_license_manager_user_subscriptions.types.update_settings._serialize_json(
             value["update_settings"]
         )
     )

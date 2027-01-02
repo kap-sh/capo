@@ -17,12 +17,12 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainsResponse:
+def _deserialize_json(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("domains") is not None:
         import capo_connectcases.types.domain_summary_list
 
-        out["domains"] = capo_connectcases.types.domain_summary_list.deserialize_json(
+        out["domains"] = capo_connectcases.types.domain_summary_list._deserialize_json(
             data["domains"]
         )
     else:

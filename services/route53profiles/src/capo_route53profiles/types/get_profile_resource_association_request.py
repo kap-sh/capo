@@ -14,6 +14,6 @@ class GetProfileResourceAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileResourceAssociationRequest) -> dict:
+def _serialize_json(value: GetProfileResourceAssociationRequest) -> dict:
     out: dict = {}
     return out

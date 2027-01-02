@@ -28,12 +28,12 @@ MetricSpecification: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> MetricSpecification:
     if data.get("Predefined") is not None:
         import capo_sagemaker.types.predefined_metric_specification
 
         return {
-            "Predefined": capo_sagemaker.types.predefined_metric_specification.deserialize_aws_json_1_1(
+            "Predefined": capo_sagemaker.types.predefined_metric_specification._deserialize_aws_json_1_1(
                 data["Predefined"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricSpecification:
         import capo_sagemaker.types.customized_metric_specification
 
         return {
-            "Customized": capo_sagemaker.types.customized_metric_specification.deserialize_aws_json_1_1(
+            "Customized": capo_sagemaker.types.customized_metric_specification._deserialize_aws_json_1_1(
                 data["Customized"]
             )
         }

@@ -9,9 +9,9 @@ DateRangeComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateRangeComparison) -> str:
+def _serialize_json(value: DateRangeComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DateRangeComparison:
+def _deserialize_json(data: str) -> DateRangeComparison:
     return cast(DateRangeComparison, data)

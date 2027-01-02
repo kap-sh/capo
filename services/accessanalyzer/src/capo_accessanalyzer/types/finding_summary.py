@@ -54,7 +54,7 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSummary:
+def _deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("principal") is not None:
         import capo_accessanalyzer.types.principal_map
 
-        out["principal"] = capo_accessanalyzer.types.principal_map.deserialize_json(
+        out["principal"] = capo_accessanalyzer.types.principal_map._deserialize_json(
             data["principal"]
         )
     if data.get("action") is not None:
         import capo_accessanalyzer.types.action_list
 
-        out["action"] = capo_accessanalyzer.types.action_list.deserialize_json(
+        out["action"] = capo_accessanalyzer.types.action_list._deserialize_json(
             data["action"]
         )
     if data.get("resource") is not None:
@@ -83,15 +83,17 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("condition") is not None:
         import capo_accessanalyzer.types.condition_key_map
 
-        out["condition"] = capo_accessanalyzer.types.condition_key_map.deserialize_json(
-            data["condition"]
+        out["condition"] = (
+            capo_accessanalyzer.types.condition_key_map._deserialize_json(
+                data["condition"]
+            )
         )
     else:
         out["condition"] = {}
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("analyzedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["analyzed_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["analyzed_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["analyzedAt"]
         )
     else:
@@ -113,7 +115,7 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("updatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -133,8 +135,10 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("sources") is not None:
         import capo_accessanalyzer.types.finding_source_list
 
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.deserialize_json(
-            data["sources"]
+        out["sources"] = (
+            capo_accessanalyzer.types.finding_source_list._deserialize_json(
+                data["sources"]
+            )
         )
     if data.get("resourceControlPolicyRestriction") is not None:
         out["resource_control_policy_restriction"] = data[

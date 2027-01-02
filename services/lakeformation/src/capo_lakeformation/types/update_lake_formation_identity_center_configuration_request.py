@@ -36,7 +36,7 @@ class UpdateLakeFormationIdentityCenterConfigurationRequest(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: UpdateLakeFormationIdentityCenterConfigurationRequest,
 ) -> dict:
     out: dict = {}
@@ -46,7 +46,7 @@ def serialize_json(
         import capo_lakeformation.types.data_lake_principal_list
 
         out["ShareRecipients"] = (
-            capo_lakeformation.types.data_lake_principal_list.serialize_json(
+            capo_lakeformation.types.data_lake_principal_list._serialize_json(
                 value["share_recipients"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(
         import capo_lakeformation.types.service_integration_list
 
         out["ServiceIntegrations"] = (
-            capo_lakeformation.types.service_integration_list.serialize_json(
+            capo_lakeformation.types.service_integration_list._serialize_json(
                 value["service_integrations"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(
         import capo_lakeformation.types.application_status
 
         out["ApplicationStatus"] = (
-            capo_lakeformation.types.application_status.serialize_json(
+            capo_lakeformation.types.application_status._serialize_json(
                 value["application_status"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(
         import capo_lakeformation.types.external_filtering_configuration
 
         out["ExternalFiltering"] = (
-            capo_lakeformation.types.external_filtering_configuration.serialize_json(
+            capo_lakeformation.types.external_filtering_configuration._serialize_json(
                 value["external_filtering"]
             )
         )

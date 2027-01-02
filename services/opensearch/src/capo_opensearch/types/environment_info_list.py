@@ -11,12 +11,12 @@ EnvironmentInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentInfoList:
+def _deserialize_json(data: list) -> EnvironmentInfoList:
     import capo_opensearch.types.environment_info
 
     out: EnvironmentInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.environment_info.deserialize_json(item))
+        out.append(capo_opensearch.types.environment_info._deserialize_json(item))
     return out

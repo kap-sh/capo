@@ -23,13 +23,13 @@ class ListSNOMEDCTInferenceJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSNOMEDCTInferenceJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSNOMEDCTInferenceJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehendmedical.types.comprehend_medical_async_job_filter
 
         out["Filter"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_filter.serialize_aws_json_1_1(
+            capo_comprehendmedical.types.comprehend_medical_async_job_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: ListSNOMEDCTInferenceJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSNOMEDCTInferenceJobsRequest) -> dict:
+def _serialize_cbor(value: ListSNOMEDCTInferenceJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehendmedical.types.comprehend_medical_async_job_filter
 
         out["Filter"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_filter.serialize_cbor(
+            capo_comprehendmedical.types.comprehend_medical_async_job_filter._serialize_cbor(
                 value["filter"]
             )
         )

@@ -114,7 +114,7 @@ class Branch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Branch:
+def _deserialize_json(data: dict) -> Branch:
     out: Branch = {}  # type: ignore[typeddict-item]
     if data.get("branchArn") is not None:
         out["branch_arn"] = data["branchArn"]
@@ -131,11 +131,11 @@ def deserialize_json(data: dict) -> Branch:
     if data.get("tags") is not None:
         import capo_amplify.types.tag_map
 
-        out["tags"] = capo_amplify.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amplify.types.tag_map._deserialize_json(data["tags"])
     if data.get("stage") is not None:
         import capo_amplify.types.stage
 
-        out["stage"] = capo_amplify.types.stage.deserialize_json(data["stage"])
+        out["stage"] = capo_amplify.types.stage._deserialize_json(data["stage"])
     else:
         import typing
 
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> Branch:
     if data.get("createTime") is not None:
         import capo_amplify.types.create_time
 
-        out["create_time"] = capo_amplify.types.create_time.deserialize_json(
+        out["create_time"] = capo_amplify.types.create_time._deserialize_json(
             data["createTime"]
         )
     else:
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> Branch:
     if data.get("updateTime") is not None:
         import capo_amplify.types.update_time
 
-        out["update_time"] = capo_amplify.types.update_time.deserialize_json(
+        out["update_time"] = capo_amplify.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> Branch:
         import capo_amplify.types.environment_variables
 
         out["environment_variables"] = (
-            capo_amplify.types.environment_variables.deserialize_json(
+            capo_amplify.types.environment_variables._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> Branch:
     if data.get("customDomains") is not None:
         import capo_amplify.types.custom_domains
 
-        out["custom_domains"] = capo_amplify.types.custom_domains.deserialize_json(
+        out["custom_domains"] = capo_amplify.types.custom_domains._deserialize_json(
             data["customDomains"]
         )
     else:
@@ -228,7 +228,7 @@ def deserialize_json(data: dict) -> Branch:
         import capo_amplify.types.associated_resources
 
         out["associated_resources"] = (
-            capo_amplify.types.associated_resources.deserialize_json(
+            capo_amplify.types.associated_resources._deserialize_json(
                 data["associatedResources"]
             )
         )
@@ -247,13 +247,13 @@ def deserialize_json(data: dict) -> Branch:
     if data.get("backend") is not None:
         import capo_amplify.types.backend
 
-        out["backend"] = capo_amplify.types.backend.deserialize_json(data["backend"])
+        out["backend"] = capo_amplify.types.backend._deserialize_json(data["backend"])
     if data.get("computeRoleArn") is not None:
         out["compute_role_arn"] = data["computeRoleArn"]
     return out
 
 
-def redact_sensitive(value: Branch) -> dict[str, Any]:
+def _redact_sensitive(value: Branch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         out["basic_auth_credentials"] = "*** Sensitive Data Redacted ***"

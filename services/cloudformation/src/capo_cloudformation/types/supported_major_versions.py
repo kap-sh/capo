@@ -13,14 +13,14 @@ SupportedMajorVersions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedMajorVersions:
+def _deserialize_query(el: Element) -> SupportedMajorVersions:
     out: SupportedMajorVersions = []
     for child in el.findall("member"):
         out.append(int(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedMajorVersions:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedMajorVersions:
     out: SupportedMajorVersions = []
     for child in parent.findall(tag):
         out.append(int(child.text or ""))

@@ -19,19 +19,19 @@ class DeregisterTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterTargetsResponse:
+def _deserialize_json(data: dict) -> DeregisterTargetsResponse:
     out: DeregisterTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:
         import capo_vpc_lattice.types.target_list
 
-        out["successful"] = capo_vpc_lattice.types.target_list.deserialize_json(
+        out["successful"] = capo_vpc_lattice.types.target_list._deserialize_json(
             data["successful"]
         )
     if data.get("unsuccessful") is not None:
         import capo_vpc_lattice.types.target_failure_list
 
         out["unsuccessful"] = (
-            capo_vpc_lattice.types.target_failure_list.deserialize_json(
+            capo_vpc_lattice.types.target_failure_list._deserialize_json(
                 data["unsuccessful"]
             )
         )

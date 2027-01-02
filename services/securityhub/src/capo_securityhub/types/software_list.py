@@ -9,12 +9,12 @@ SoftwareList: TypeAlias = list["capo_securityhub.types.software_result.SoftwareR
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SoftwareList:
+def _deserialize_json(data: list) -> SoftwareList:
     import capo_securityhub.types.software_result
 
     out: SoftwareList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.software_result.deserialize_json(item))
+        out.append(capo_securityhub.types.software_result._deserialize_json(item))
     return out

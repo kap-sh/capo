@@ -26,7 +26,7 @@ class ListIntegratedResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegratedResourcesInput) -> dict:
+def _serialize_json(value: ListIntegratedResourcesInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "integration_id" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: ListIntegratedResourcesInput) -> dict:
     if "resource_type" in value:
         import capo_securityagent.types.resource_type
 
-        out["resourceType"] = capo_securityagent.types.resource_type.serialize_json(
+        out["resourceType"] = capo_securityagent.types.resource_type._serialize_json(
             value["resource_type"]
         )
     if "next_token" in value:

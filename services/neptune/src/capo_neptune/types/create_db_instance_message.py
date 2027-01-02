@@ -133,7 +133,7 @@ class CreateDBInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBInstanceMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -158,13 +158,13 @@ def serialize_query(
     if "db_security_groups" in value:
         import capo_neptune.types.db_security_group_name_list
 
-        capo_neptune.types.db_security_group_name_list.serialize_query(
+        capo_neptune.types.db_security_group_name_list._serialize_query(
             value["db_security_groups"], pairs, f"{key_prefix}DBSecurityGroups"
         )
     if "vpc_security_group_ids" in value:
         import capo_neptune.types.vpc_security_group_id_list
 
-        capo_neptune.types.vpc_security_group_id_list.serialize_query(
+        capo_neptune.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "availability_zone" in value:
@@ -231,7 +231,7 @@ def serialize_query(
     if "tags" in value:
         import capo_neptune.types.tag_list
 
-        capo_neptune.types.tag_list.serialize_query(
+        capo_neptune.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "db_cluster_identifier" in value:
@@ -309,7 +309,7 @@ def serialize_query(
     if "enable_cloudwatch_logs_exports" in value:
         import capo_neptune.types.log_type_list
 
-        capo_neptune.types.log_type_list.serialize_query(
+        capo_neptune.types.log_type_list._serialize_query(
             value["enable_cloudwatch_logs_exports"],
             pairs,
             f"{key_prefix}EnableCloudwatchLogsExports",
@@ -323,7 +323,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: CreateDBInstanceMessage) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDBInstanceMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tde_credential_password" in value:
         out["tde_credential_password"] = "*** Sensitive Data Redacted ***"

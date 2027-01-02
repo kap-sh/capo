@@ -24,9 +24,9 @@ AttributeDimensionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeDimensionType) -> str:
+def _serialize_json(value: AttributeDimensionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AttributeDimensionType:
+def _deserialize_json(data: str) -> AttributeDimensionType:
     return cast(AttributeDimensionType, data)

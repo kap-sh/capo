@@ -28,7 +28,7 @@ class RecommendationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationEvent:
+def _deserialize_json(data: dict) -> RecommendationEvent:
     out: RecommendationEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RecommendationEvent:
     if data.get("Type") is not None:
         import capo_sesv2.types.recommendation_event_type
 
-        out["type"] = capo_sesv2.types.recommendation_event_type.deserialize_json(
+        out["type"] = capo_sesv2.types.recommendation_event_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RecommendationEvent:
     if data.get("Timestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     else:
@@ -64,20 +64,20 @@ def deserialize_json(data: dict) -> RecommendationEvent:
         import capo_sesv2.types.recommendation_event_metadata
 
         out["metadata"] = (
-            capo_sesv2.types.recommendation_event_metadata.deserialize_json(
+            capo_sesv2.types.recommendation_event_metadata._deserialize_json(
                 data["Metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommendationEvent) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_sesv2.types.recommendation_event_metadata
 
         out["metadata"] = (
-            capo_sesv2.types.recommendation_event_metadata.redact_sensitive(
+            capo_sesv2.types.recommendation_event_metadata._redact_sensitive(
                 value["metadata"]
             )
         )

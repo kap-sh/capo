@@ -8,6 +8,6 @@ class DisableSecurityHubResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableSecurityHubResponse:
+def _deserialize_json(data: dict) -> DisableSecurityHubResponse:
     out: DisableSecurityHubResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,7 +21,7 @@ class SnapshotCopyGrant(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SnapshotCopyGrant:
+def _deserialize_query(el: Element) -> SnapshotCopyGrant:
     out: SnapshotCopyGrant = {}  # type: ignore[typeddict-item]
     child_snapshot_copy_grant_name = el.find("SnapshotCopyGrantName")
     if child_snapshot_copy_grant_name is not None:
@@ -33,5 +33,5 @@ def deserialize_query(el: Element) -> SnapshotCopyGrant:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

@@ -31,13 +31,13 @@ class EmbeddedDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedDestinationSettings) -> dict:
+def _serialize_json(value: EmbeddedDestinationSettings) -> dict:
     out: dict = {}
     if "position" in value:
         import capo_medialive.types.embedded_caption_position_settings
 
         out["position"] = (
-            capo_medialive.types.embedded_caption_position_settings.serialize_json(
+            capo_medialive.types.embedded_caption_position_settings._serialize_json(
                 value["position"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: EmbeddedDestinationSettings) -> dict:
         import capo_medialive.types.embedded_destination_style_control
 
         out["styleControl"] = (
-            capo_medialive.types.embedded_destination_style_control.serialize_json(
+            capo_medialive.types.embedded_destination_style_control._serialize_json(
                 value["style_control"]
             )
         )
@@ -54,19 +54,19 @@ def serialize_json(value: EmbeddedDestinationSettings) -> dict:
     if "embedded_mode" in value:
         import capo_medialive.types.embedded_mode_type
 
-        out["embeddedMode"] = capo_medialive.types.embedded_mode_type.serialize_json(
+        out["embeddedMode"] = capo_medialive.types.embedded_mode_type._serialize_json(
             value["embedded_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedDestinationSettings:
+def _deserialize_json(data: dict) -> EmbeddedDestinationSettings:
     out: EmbeddedDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("position") is not None:
         import capo_medialive.types.embedded_caption_position_settings
 
         out["position"] = (
-            capo_medialive.types.embedded_caption_position_settings.deserialize_json(
+            capo_medialive.types.embedded_caption_position_settings._deserialize_json(
                 data["position"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> EmbeddedDestinationSettings:
         import capo_medialive.types.embedded_destination_style_control
 
         out["style_control"] = (
-            capo_medialive.types.embedded_destination_style_control.deserialize_json(
+            capo_medialive.types.embedded_destination_style_control._deserialize_json(
                 data["styleControl"]
             )
         )
@@ -83,7 +83,9 @@ def deserialize_json(data: dict) -> EmbeddedDestinationSettings:
     if data.get("embeddedMode") is not None:
         import capo_medialive.types.embedded_mode_type
 
-        out["embedded_mode"] = capo_medialive.types.embedded_mode_type.deserialize_json(
-            data["embeddedMode"]
+        out["embedded_mode"] = (
+            capo_medialive.types.embedded_mode_type._deserialize_json(
+                data["embeddedMode"]
+            )
         )
     return out

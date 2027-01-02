@@ -17,7 +17,7 @@ class DryRunResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DryRunResults:
+def _deserialize_json(data: dict) -> DryRunResults:
     out: DryRunResults = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentType") is not None:
         out["deployment_type"] = data["DeploymentType"]

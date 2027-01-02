@@ -11,13 +11,13 @@ GetTokenBalanceInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTokenBalanceInputList) -> list:
+def _serialize_json(value: GetTokenBalanceInputList) -> list:
     import capo_managedblockchain_query.types.batch_get_token_balance_input_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_managedblockchain_query.types.batch_get_token_balance_input_item.serialize_json(
+            capo_managedblockchain_query.types.batch_get_token_balance_input_item._serialize_json(
                 item
             )
         )

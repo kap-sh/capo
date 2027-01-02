@@ -13,7 +13,7 @@ TraceMetadata: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: TraceMetadata) -> dict:
+def _serialize_cbor(input_to_serialize: TraceMetadata) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

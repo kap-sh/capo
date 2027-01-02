@@ -30,7 +30,7 @@ class TestGridSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestGridSession:
+def _deserialize_aws_json_1_1(data: dict) -> TestGridSession:
     out: TestGridSession = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -38,20 +38,20 @@ def deserialize_aws_json_1_1(data: dict) -> TestGridSession:
         import capo_device_farm.types.test_grid_session_status
 
         out["status"] = (
-            capo_device_farm.types.test_grid_session_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("ended") is not None:
         import capo_device_farm.types.date_time
 
-        out["ended"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["ended"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["ended"]
         )
     if data.get("billingMinutes") is not None:

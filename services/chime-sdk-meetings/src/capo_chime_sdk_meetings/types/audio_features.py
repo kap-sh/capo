@@ -16,26 +16,26 @@ class AudioFeatures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioFeatures) -> dict:
+def _serialize_json(value: AudioFeatures) -> dict:
     out: dict = {}
     if "echo_reduction" in value:
         import capo_chime_sdk_meetings.types.meeting_feature_status
 
         out["EchoReduction"] = (
-            capo_chime_sdk_meetings.types.meeting_feature_status.serialize_json(
+            capo_chime_sdk_meetings.types.meeting_feature_status._serialize_json(
                 value["echo_reduction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioFeatures:
+def _deserialize_json(data: dict) -> AudioFeatures:
     out: AudioFeatures = {}  # type: ignore[typeddict-item]
     if data.get("EchoReduction") is not None:
         import capo_chime_sdk_meetings.types.meeting_feature_status
 
         out["echo_reduction"] = (
-            capo_chime_sdk_meetings.types.meeting_feature_status.deserialize_json(
+            capo_chime_sdk_meetings.types.meeting_feature_status._deserialize_json(
                 data["EchoReduction"]
             )
         )

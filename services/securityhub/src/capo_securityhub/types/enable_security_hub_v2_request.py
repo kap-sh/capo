@@ -19,17 +19,17 @@ class EnableSecurityHubV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSecurityHubV2Request) -> dict:
+def _serialize_json(value: EnableSecurityHubV2Request) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "security_hub_plan" in value:
         import capo_securityhub.types.security_hub_plan
 
         out["SecurityHubPlan"] = (
-            capo_securityhub.types.security_hub_plan.serialize_json(
+            capo_securityhub.types.security_hub_plan._serialize_json(
                 value["security_hub_plan"]
             )
         )

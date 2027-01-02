@@ -8,6 +8,6 @@ class InventoryKeyAlgorithmOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryKeyAlgorithmOptions) -> dict:
+def _serialize_aws_json_1_1(value: InventoryKeyAlgorithmOptions) -> dict:
     out: dict = {}
     return out

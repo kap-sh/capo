@@ -16,14 +16,14 @@ class ObjectReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectReference) -> dict:
+def _serialize_json(value: ObjectReference) -> dict:
     out: dict = {}
     if "selector" in value:
         out["Selector"] = value["selector"]
     return out
 
 
-def deserialize_json(data: dict) -> ObjectReference:
+def _deserialize_json(data: dict) -> ObjectReference:
     out: ObjectReference = {}  # type: ignore[typeddict-item]
     if data.get("Selector") is not None:
         out["selector"] = data["Selector"]

@@ -17,12 +17,12 @@ class ListDataSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSetsResponse:
+def _deserialize_json(data: dict) -> ListDataSetsResponse:
     out: ListDataSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSets") is not None:
         import capo_m2.types.data_sets_summary_list
 
-        out["data_sets"] = capo_m2.types.data_sets_summary_list.deserialize_json(
+        out["data_sets"] = capo_m2.types.data_sets_summary_list._deserialize_json(
             data["dataSets"]
         )
     else:

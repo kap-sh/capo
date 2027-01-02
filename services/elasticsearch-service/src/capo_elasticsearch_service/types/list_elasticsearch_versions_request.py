@@ -16,6 +16,6 @@ class ListElasticsearchVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListElasticsearchVersionsRequest) -> dict:
+def _serialize_json(value: ListElasticsearchVersionsRequest) -> dict:
     out: dict = {}
     return out

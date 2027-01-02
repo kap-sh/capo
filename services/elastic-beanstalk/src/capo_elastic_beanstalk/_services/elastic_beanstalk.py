@@ -256,7 +256,7 @@ class ElasticBeanstalkClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -333,7 +333,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AbortEnvironmentUpdate")
         )
         input_: capo_elastic_beanstalk.types.abort_environment_update_message.AbortEnvironmentUpdateMessage = {}
@@ -385,7 +385,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyEnvironmentManagedAction")
         )
         input_: capo_elastic_beanstalk.types.apply_environment_managed_action_request.ApplyEnvironmentManagedActionRequest = {
@@ -434,7 +434,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEnvironmentOperationsRole")
         )
         input_: capo_elastic_beanstalk.types.associate_environment_operations_role_message.AssociateEnvironmentOperationsRoleMessage = {
@@ -485,7 +485,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckDNSAvailability")
         )
         input_: capo_elastic_beanstalk.types.check_dns_availability_message.CheckDNSAvailabilityMessage = {
@@ -541,7 +541,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ComposeEnvironments")
         )
         input_: capo_elastic_beanstalk.types.compose_environments_message.ComposeEnvironmentsMessage = {}
@@ -606,7 +606,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_elastic_beanstalk.types.create_application_message.CreateApplicationMessage = {
@@ -699,7 +699,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationVersion")
         )
         input_: capo_elastic_beanstalk.types.create_application_version_message.CreateApplicationVersionMessage = {
@@ -797,7 +797,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationTemplate")
         )
         input_: capo_elastic_beanstalk.types.create_configuration_template_message.CreateConfigurationTemplateMessage = {
@@ -914,7 +914,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_elastic_beanstalk.types.create_environment_message.CreateEnvironmentMessage = {
@@ -1001,7 +1001,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlatformVersion")
         )
         input_: capo_elastic_beanstalk.types.create_platform_version_request.CreatePlatformVersionRequest = {
@@ -1056,7 +1056,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStorageLocation")
         )
 
@@ -1106,7 +1106,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_elastic_beanstalk.types.delete_application_message.DeleteApplicationMessage = {
@@ -1166,7 +1166,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationVersion")
         )
         input_: capo_elastic_beanstalk.types.delete_application_version_message.DeleteApplicationVersionMessage = {
@@ -1220,7 +1220,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationTemplate")
         )
         input_: capo_elastic_beanstalk.types.delete_configuration_template_message.DeleteConfigurationTemplateMessage = {
@@ -1271,7 +1271,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentConfiguration")
         )
         input_: capo_elastic_beanstalk.types.delete_environment_configuration_message.DeleteEnvironmentConfigurationMessage = {
@@ -1322,7 +1322,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlatformVersion")
         )
         input_: capo_elastic_beanstalk.types.delete_platform_version_request.DeletePlatformVersionRequest = {}
@@ -1361,7 +1361,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
 
@@ -1410,7 +1410,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplications")
         )
         input_: capo_elastic_beanstalk.types.describe_applications_message.DescribeApplicationsMessage = {}
@@ -1472,7 +1472,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationVersions")
         )
         input_: capo_elastic_beanstalk.types.describe_application_versions_message.DescribeApplicationVersionsMessage = {}
@@ -1551,7 +1551,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationOptions")
         )
         input_: capo_elastic_beanstalk.types.describe_configuration_options_message.DescribeConfigurationOptionsMessage = {}
@@ -1620,7 +1620,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationSettings")
         )
         input_: capo_elastic_beanstalk.types.describe_configuration_settings_message.DescribeConfigurationSettingsMessage = {
@@ -1686,7 +1686,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironmentHealth")
         )
         input_: capo_elastic_beanstalk.types.describe_environment_health_request.DescribeEnvironmentHealthRequest = {}
@@ -1747,7 +1747,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEnvironmentManagedActionHistory"),
         )
@@ -1837,7 +1837,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironmentManagedActions")
         )
         input_: capo_elastic_beanstalk.types.describe_environment_managed_actions_request.DescribeEnvironmentManagedActionsRequest = {}
@@ -1898,7 +1898,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironmentResources")
         )
         input_: capo_elastic_beanstalk.types.describe_environment_resources_message.DescribeEnvironmentResourcesMessage = {}
@@ -1978,7 +1978,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironments")
         )
         input_: capo_elastic_beanstalk.types.describe_environments_message.DescribeEnvironmentsMessage = {}
@@ -2353,7 +2353,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_elastic_beanstalk.types.describe_events_message.DescribeEventsMessage = {}
@@ -2505,7 +2505,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstancesHealth")
         )
         input_: capo_elastic_beanstalk.types.describe_instances_health_request.DescribeInstancesHealthRequest = {}
@@ -2559,7 +2559,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePlatformVersion")
         )
         input_: capo_elastic_beanstalk.types.describe_platform_version_request.DescribePlatformVersionRequest = {}
@@ -2602,7 +2602,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEnvironmentOperationsRole")
         )
         input_: capo_elastic_beanstalk.types.disassociate_environment_operations_role_message.DisassociateEnvironmentOperationsRoleMessage = {
@@ -2646,7 +2646,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableSolutionStacks")
         )
 
@@ -2695,7 +2695,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlatformBranches")
         )
         input_: capo_elastic_beanstalk.types.list_platform_branches_request.ListPlatformBranchesRequest = {}
@@ -2779,7 +2779,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlatformVersions")
         )
         input_: capo_elastic_beanstalk.types.list_platform_versions_request.ListPlatformVersionsRequest = {}
@@ -2858,7 +2858,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_elastic_beanstalk.types.list_tags_for_resource_message.ListTagsForResourceMessage = {
@@ -2913,7 +2913,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebuildEnvironment")
         )
         input_: capo_elastic_beanstalk.types.rebuild_environment_message.RebuildEnvironmentMessage = {}
@@ -2971,7 +2971,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RequestEnvironmentInfo")
         )
         input_: capo_elastic_beanstalk.types.request_environment_info_message.RequestEnvironmentInfoMessage = {
@@ -3029,7 +3029,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestartAppServer")
         )
         input_: capo_elastic_beanstalk.types.restart_app_server_message.RestartAppServerMessage = {}
@@ -3089,7 +3089,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetrieveEnvironmentInfo")
         )
         input_: capo_elastic_beanstalk.types.retrieve_environment_info_message.RetrieveEnvironmentInfoMessage = {
@@ -3155,7 +3155,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwapEnvironmentCNAMEs")
         )
         input_: capo_elastic_beanstalk.types.swap_environment_cnam_es_message.SwapEnvironmentCNAMEsMessage = {}
@@ -3226,7 +3226,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateEnvironment")
         )
         input_: capo_elastic_beanstalk.types.terminate_environment_message.TerminateEnvironmentMessage = {}
@@ -3286,7 +3286,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_elastic_beanstalk.types.update_application_message.UpdateApplicationMessage = {
@@ -3335,7 +3335,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplicationResourceLifecycle")
         )
         input_: capo_elastic_beanstalk.types.update_application_resource_lifecycle_message.UpdateApplicationResourceLifecycleMessage = {
@@ -3392,7 +3392,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplicationVersion")
         )
         input_: capo_elastic_beanstalk.types.update_application_version_message.UpdateApplicationVersionMessage = {
@@ -3461,7 +3461,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationTemplate")
         )
         input_: capo_elastic_beanstalk.types.update_configuration_template_message.UpdateConfigurationTemplateMessage = {
@@ -3570,7 +3570,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_elastic_beanstalk.types.update_environment_message.UpdateEnvironmentMessage = {}
@@ -3645,7 +3645,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTagsForResource")
         )
         input_: capo_elastic_beanstalk.types.update_tags_for_resource_message.UpdateTagsForResourceMessage = {
@@ -3711,7 +3711,7 @@ class ElasticBeanstalkClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateConfigurationSettings")
         )
         input_: capo_elastic_beanstalk.types.validate_configuration_settings_message.ValidateConfigurationSettingsMessage = {

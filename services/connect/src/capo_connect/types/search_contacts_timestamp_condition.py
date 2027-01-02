@@ -19,17 +19,17 @@ class SearchContactsTimestampCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsTimestampCondition) -> dict:
+def _serialize_json(value: SearchContactsTimestampCondition) -> dict:
     out: dict = {}
     import capo_connect.types.search_contacts_time_range_type
 
-    out["Type"] = capo_connect.types.search_contacts_time_range_type.serialize_json(
+    out["Type"] = capo_connect.types.search_contacts_time_range_type._serialize_json(
         value["type"]
     )
     import capo_connect.types.search_contacts_time_range_condition_type
 
     out["ConditionType"] = (
-        capo_connect.types.search_contacts_time_range_condition_type.serialize_json(
+        capo_connect.types.search_contacts_time_range_condition_type._serialize_json(
             value["condition_type"]
         )
     )

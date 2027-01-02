@@ -14,7 +14,7 @@ class AwsStepFunctionStateMachineTracingConfigurationDetails(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsStepFunctionStateMachineTracingConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -23,7 +23,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsStepFunctionStateMachineTracingConfigurationDetails:
     out: AwsStepFunctionStateMachineTracingConfigurationDetails = {}  # type: ignore[typeddict-item]

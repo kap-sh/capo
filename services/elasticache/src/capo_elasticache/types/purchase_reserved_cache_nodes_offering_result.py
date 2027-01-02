@@ -17,14 +17,14 @@ class PurchaseReservedCacheNodesOfferingResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PurchaseReservedCacheNodesOfferingResult:
+def _deserialize_query(el: Element) -> PurchaseReservedCacheNodesOfferingResult:
     out: PurchaseReservedCacheNodesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_cache_node = el.find("ReservedCacheNode")
     if child_reserved_cache_node is not None:
         import capo_elasticache.types.reserved_cache_node
 
         out["reserved_cache_node"] = (
-            capo_elasticache.types.reserved_cache_node.deserialize_query(
+            capo_elasticache.types.reserved_cache_node._deserialize_query(
                 child_reserved_cache_node
             )
         )

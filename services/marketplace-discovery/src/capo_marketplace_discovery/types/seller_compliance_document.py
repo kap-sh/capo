@@ -23,13 +23,13 @@ class SellerComplianceDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SellerComplianceDocument:
+def _deserialize_json(data: dict) -> SellerComplianceDocument:
     out: SellerComplianceDocument = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         import capo_marketplace_discovery.types.resource_content_type
 
         out["content_type"] = (
-            capo_marketplace_discovery.types.resource_content_type.deserialize_json(
+            capo_marketplace_discovery.types.resource_content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SellerComplianceDocument:
         import capo_marketplace_discovery.types.seller_compliance_document_type
 
         out["document_type"] = (
-            capo_marketplace_discovery.types.seller_compliance_document_type.deserialize_json(
+            capo_marketplace_discovery.types.seller_compliance_document_type._deserialize_json(
                 data["documentType"]
             )
         )

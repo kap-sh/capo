@@ -14,7 +14,7 @@ class OS(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OS:
+def _deserialize_json(data: dict) -> OS:
     out: OS = {}  # type: ignore[typeddict-item]
     if data.get("fullString") is not None:
         out["full_string"] = data["fullString"]

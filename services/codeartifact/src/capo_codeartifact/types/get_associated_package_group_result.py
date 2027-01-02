@@ -21,13 +21,13 @@ class GetAssociatedPackageGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssociatedPackageGroupResult:
+def _deserialize_json(data: dict) -> GetAssociatedPackageGroupResult:
     out: GetAssociatedPackageGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroup") is not None:
         import capo_codeartifact.types.package_group_description
 
         out["package_group"] = (
-            capo_codeartifact.types.package_group_description.deserialize_json(
+            capo_codeartifact.types.package_group_description._deserialize_json(
                 data["packageGroup"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetAssociatedPackageGroupResult:
         import capo_codeartifact.types.package_group_association_type
 
         out["association_type"] = (
-            capo_codeartifact.types.package_group_association_type.deserialize_json(
+            capo_codeartifact.types.package_group_association_type._deserialize_json(
                 data["associationType"]
             )
         )

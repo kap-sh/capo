@@ -35,7 +35,7 @@ class LockSnapshotRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LockSnapshotRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -46,7 +46,7 @@ def serialize_ec2_query(
     if "lock_mode" in value:
         import capo_ec2.types.lock_mode
 
-        capo_ec2.types.lock_mode.serialize_ec2_query(
+        capo_ec2.types.lock_mode._serialize_ec2_query(
             value["lock_mode"], pairs, f"{key_prefix}LockMode"
         )
     if "cool_off_period" in value:
@@ -56,6 +56,6 @@ def serialize_ec2_query(
     if "expiration_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["expiration_date"], pairs, f"{key_prefix}ExpirationDate"
         )

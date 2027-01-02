@@ -24,13 +24,13 @@ class StatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatusDetails:
+def _deserialize_json(data: dict) -> StatusDetails:
     out: StatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("validationDetails") is not None:
         import capo_bedrock.types.validation_details
 
         out["validation_details"] = (
-            capo_bedrock.types.validation_details.deserialize_json(
+            capo_bedrock.types.validation_details._deserialize_json(
                 data["validationDetails"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_json(data: dict) -> StatusDetails:
         import capo_bedrock.types.data_processing_details
 
         out["data_processing_details"] = (
-            capo_bedrock.types.data_processing_details.deserialize_json(
+            capo_bedrock.types.data_processing_details._deserialize_json(
                 data["dataProcessingDetails"]
             )
         )
     if data.get("trainingDetails") is not None:
         import capo_bedrock.types.training_details
 
-        out["training_details"] = capo_bedrock.types.training_details.deserialize_json(
+        out["training_details"] = capo_bedrock.types.training_details._deserialize_json(
             data["trainingDetails"]
         )
     return out

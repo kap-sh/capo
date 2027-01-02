@@ -27,7 +27,7 @@ class VsamDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VsamDetailAttributes:
+def _deserialize_json(data: dict) -> VsamDetailAttributes:
     out: VsamDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("encoding") is not None:
         out["encoding"] = data["encoding"]
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> VsamDetailAttributes:
     if data.get("primaryKey") is not None:
         import capo_m2.types.primary_key
 
-        out["primary_key"] = capo_m2.types.primary_key.deserialize_json(
+        out["primary_key"] = capo_m2.types.primary_key._deserialize_json(
             data["primaryKey"]
         )
     if data.get("alternateKeys") is not None:
         import capo_m2.types.alternate_key_list
 
-        out["alternate_keys"] = capo_m2.types.alternate_key_list.deserialize_json(
+        out["alternate_keys"] = capo_m2.types.alternate_key_list._deserialize_json(
             data["alternateKeys"]
         )
     return out

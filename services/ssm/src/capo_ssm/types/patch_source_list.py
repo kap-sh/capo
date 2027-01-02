@@ -9,27 +9,27 @@ PatchSourceList: TypeAlias = list["capo_ssm.types.patch_source.PatchSource"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchSourceList) -> list:
+def _serialize_aws_json_1_1(value: PatchSourceList) -> list:
     import capo_ssm.types.patch_source
 
     out: list = []
     for item in value:
-        out.append(capo_ssm.types.patch_source.serialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.patch_source._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PatchSourceList:
+def _deserialize_aws_json_1_1(data: list) -> PatchSourceList:
     import capo_ssm.types.patch_source
 
     out: PatchSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.patch_source.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.patch_source._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: PatchSourceList) -> list[Any]:
+def _redact_sensitive(value: PatchSourceList) -> list[Any]:
     import capo_ssm.types.patch_source
 
-    return [capo_ssm.types.patch_source.redact_sensitive(item) for item in value]
+    return [capo_ssm.types.patch_source._redact_sensitive(item) for item in value]

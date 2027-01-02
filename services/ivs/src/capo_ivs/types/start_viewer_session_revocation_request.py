@@ -22,7 +22,7 @@ class StartViewerSessionRevocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartViewerSessionRevocationRequest) -> dict:
+def _serialize_json(value: StartViewerSessionRevocationRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     out["viewerId"] = value["viewer_id"]

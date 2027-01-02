@@ -35,12 +35,12 @@ class UpdatePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageRequest) -> dict:
+def _serialize_json(value: UpdatePackageRequest) -> dict:
     out: dict = {}
     out["PackageID"] = value["package_id"]
     import capo_opensearch.types.package_source
 
-    out["PackageSource"] = capo_opensearch.types.package_source.serialize_json(
+    out["PackageSource"] = capo_opensearch.types.package_source._serialize_json(
         value["package_source"]
     )
     if "package_description" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: UpdatePackageRequest) -> dict:
         import capo_opensearch.types.package_configuration
 
         out["PackageConfiguration"] = (
-            capo_opensearch.types.package_configuration.serialize_json(
+            capo_opensearch.types.package_configuration._serialize_json(
                 value["package_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: UpdatePackageRequest) -> dict:
         import capo_opensearch.types.package_encryption_options
 
         out["PackageEncryptionOptions"] = (
-            capo_opensearch.types.package_encryption_options.serialize_json(
+            capo_opensearch.types.package_encryption_options._serialize_json(
                 value["package_encryption_options"]
             )
         )

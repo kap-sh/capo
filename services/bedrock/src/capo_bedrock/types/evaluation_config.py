@@ -28,7 +28,7 @@ EvaluationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationConfig) -> dict:
+def _serialize_json(value: EvaluationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: EvaluationConfig) -> dict:
         import capo_bedrock.types.automated_evaluation_config
 
         return {
-            "automated": capo_bedrock.types.automated_evaluation_config.serialize_json(
+            "automated": capo_bedrock.types.automated_evaluation_config._serialize_json(
                 value["automated"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: EvaluationConfig) -> dict:
         import capo_bedrock.types.human_evaluation_config
 
         return {
-            "human": capo_bedrock.types.human_evaluation_config.serialize_json(
+            "human": capo_bedrock.types.human_evaluation_config._serialize_json(
                 value["human"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: EvaluationConfig) -> dict:
         raise SerializationError("EvaluationConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationConfig:
+def _deserialize_json(data: dict) -> EvaluationConfig:
     if data.get("automated") is not None:
         import capo_bedrock.types.automated_evaluation_config
 
         return {
-            "automated": capo_bedrock.types.automated_evaluation_config.deserialize_json(
+            "automated": capo_bedrock.types.automated_evaluation_config._deserialize_json(
                 data["automated"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationConfig:
         import capo_bedrock.types.human_evaluation_config
 
         return {
-            "human": capo_bedrock.types.human_evaluation_config.deserialize_json(
+            "human": capo_bedrock.types.human_evaluation_config._deserialize_json(
                 data["human"]
             )
         }
@@ -79,20 +79,20 @@ def deserialize_json(data: dict) -> EvaluationConfig:
         raise DeserializationError("EvaluationConfig: no recognized variant key")
 
 
-def redact_sensitive(value: EvaluationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "automated" in value:
         import capo_bedrock.types.automated_evaluation_config
 
         out["automated"] = (
-            capo_bedrock.types.automated_evaluation_config.redact_sensitive(
+            capo_bedrock.types.automated_evaluation_config._redact_sensitive(
                 value["automated"]
             )
         )
     if "human" in value:
         import capo_bedrock.types.human_evaluation_config
 
-        out["human"] = capo_bedrock.types.human_evaluation_config.redact_sensitive(
+        out["human"] = capo_bedrock.types.human_evaluation_config._redact_sensitive(
             value["human"]
         )
     return out

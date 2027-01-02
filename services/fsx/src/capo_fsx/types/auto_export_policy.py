@@ -14,23 +14,23 @@ class AutoExportPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoExportPolicy) -> dict:
+def _serialize_aws_json_1_1(value: AutoExportPolicy) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_fsx.types.event_types
 
-        out["Events"] = capo_fsx.types.event_types.serialize_aws_json_1_1(
+        out["Events"] = capo_fsx.types.event_types._serialize_aws_json_1_1(
             value["events"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoExportPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> AutoExportPolicy:
     out: AutoExportPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_fsx.types.event_types
 
-        out["events"] = capo_fsx.types.event_types.deserialize_aws_json_1_1(
+        out["events"] = capo_fsx.types.event_types._deserialize_aws_json_1_1(
             data["Events"]
         )
     return out

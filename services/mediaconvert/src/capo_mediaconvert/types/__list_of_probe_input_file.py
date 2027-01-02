@@ -11,10 +11,10 @@ __listOfProbeInputFile: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfProbeInputFile) -> list:
+def _serialize_json(value: __listOfProbeInputFile) -> list:
     import capo_mediaconvert.types.probe_input_file
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.probe_input_file.serialize_json(item))
+        out.append(capo_mediaconvert.types.probe_input_file._serialize_json(item))
     return out

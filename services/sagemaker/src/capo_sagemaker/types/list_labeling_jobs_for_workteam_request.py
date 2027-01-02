@@ -38,7 +38,7 @@ class ListLabelingJobsForWorkteamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLabelingJobsForWorkteamRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLabelingJobsForWorkteamRequest) -> dict:
     out: dict = {}
     if "workteam_arn" in value:
         out["WorkteamArn"] = value["workteam_arn"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: ListLabelingJobsForWorkteamRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: ListLabelingJobsForWorkteamRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: ListLabelingJobsForWorkteamRequest) -> dict:
         import capo_sagemaker.types.list_labeling_jobs_for_workteam_sort_by_options
 
         out["SortBy"] = (
-            capo_sagemaker.types.list_labeling_jobs_for_workteam_sort_by_options.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_labeling_jobs_for_workteam_sort_by_options._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

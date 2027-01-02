@@ -14,14 +14,14 @@ class AwsEcsServiceDeploymentControllerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceDeploymentControllerDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceDeploymentControllerDetails) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceDeploymentControllerDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceDeploymentControllerDetails:
     out: AwsEcsServiceDeploymentControllerDetails = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

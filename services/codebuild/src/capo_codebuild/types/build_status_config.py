@@ -16,7 +16,7 @@ class BuildStatusConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildStatusConfig) -> dict:
+def _serialize_aws_json_1_1(value: BuildStatusConfig) -> dict:
     out: dict = {}
     if "context" in value:
         out["context"] = value["context"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: BuildStatusConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BuildStatusConfig:
+def _deserialize_aws_json_1_1(data: dict) -> BuildStatusConfig:
     out: BuildStatusConfig = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:
         out["context"] = data["context"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildStatusConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildStatusConfig) -> dict:
+def _serialize_cbor(value: BuildStatusConfig) -> dict:
     out: dict = {}
     if "context" in value:
         out["context"] = value["context"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: BuildStatusConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> BuildStatusConfig:
+def _deserialize_cbor(data: dict) -> BuildStatusConfig:
     out: BuildStatusConfig = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:
         out["context"] = data["context"]

@@ -24,7 +24,7 @@ class DescribeReleaseLabelOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReleaseLabelOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReleaseLabelOutput:
     out: DescribeReleaseLabelOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseLabel") is not None:
         out["release_label"] = data["ReleaseLabel"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReleaseLabelOutput:
         import capo_emr.types.simplified_application_list
 
         out["applications"] = (
-            capo_emr.types.simplified_application_list.deserialize_aws_json_1_1(
+            capo_emr.types.simplified_application_list._deserialize_aws_json_1_1(
                 data["Applications"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReleaseLabelOutput:
         import capo_emr.types.os_release_list
 
         out["available_os_releases"] = (
-            capo_emr.types.os_release_list.deserialize_aws_json_1_1(
+            capo_emr.types.os_release_list._deserialize_aws_json_1_1(
                 data["AvailableOSReleases"]
             )
         )

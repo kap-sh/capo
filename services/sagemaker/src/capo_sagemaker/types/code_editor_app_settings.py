@@ -33,27 +33,29 @@ class CodeEditorAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeEditorAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: CodeEditorAppSettings) -> dict:
     out: dict = {}
     if "default_resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
     if "custom_images" in value:
         import capo_sagemaker.types.custom_images
 
-        out["CustomImages"] = capo_sagemaker.types.custom_images.serialize_aws_json_1_1(
-            value["custom_images"]
+        out["CustomImages"] = (
+            capo_sagemaker.types.custom_images._serialize_aws_json_1_1(
+                value["custom_images"]
+            )
         )
     if "lifecycle_config_arns" in value:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["LifecycleConfigArns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._serialize_aws_json_1_1(
                 value["lifecycle_config_arns"]
             )
         )
@@ -61,7 +63,7 @@ def serialize_aws_json_1_1(value: CodeEditorAppSettings) -> dict:
         import capo_sagemaker.types.app_lifecycle_management
 
         out["AppLifecycleManagement"] = (
-            capo_sagemaker.types.app_lifecycle_management.serialize_aws_json_1_1(
+            capo_sagemaker.types.app_lifecycle_management._serialize_aws_json_1_1(
                 value["app_lifecycle_management"]
             )
         )
@@ -70,13 +72,13 @@ def serialize_aws_json_1_1(value: CodeEditorAppSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> CodeEditorAppSettings:
     out: CodeEditorAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultResourceSpec") is not None:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )
@@ -84,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppSettings:
         import capo_sagemaker.types.custom_images
 
         out["custom_images"] = (
-            capo_sagemaker.types.custom_images.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_images._deserialize_aws_json_1_1(
                 data["CustomImages"]
             )
         )
@@ -92,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppSettings:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["lifecycle_config_arns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._deserialize_aws_json_1_1(
                 data["LifecycleConfigArns"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppSettings:
         import capo_sagemaker.types.app_lifecycle_management
 
         out["app_lifecycle_management"] = (
-            capo_sagemaker.types.app_lifecycle_management.deserialize_aws_json_1_1(
+            capo_sagemaker.types.app_lifecycle_management._deserialize_aws_json_1_1(
                 data["AppLifecycleManagement"]
             )
         )

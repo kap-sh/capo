@@ -21,7 +21,7 @@ class NeuronDeviceCoreInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NeuronDeviceCoreInfo:
+def _deserialize_ec2_query(el: Element) -> NeuronDeviceCoreInfo:
     out: NeuronDeviceCoreInfo = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")
     if child_count is not None:

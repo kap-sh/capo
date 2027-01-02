@@ -60,7 +60,7 @@ class DocumentClassificationJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
     out: DocumentClassificationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
     if data.get("JobStatus") is not None:
         import capo_comprehend.types.job_status
 
-        out["job_status"] = capo_comprehend.types.job_status.deserialize_aws_json_1_1(
+        out["job_status"] = capo_comprehend.types.job_status._deserialize_aws_json_1_1(
             data["JobStatus"]
         )
     if data.get("Message") is not None:
@@ -79,13 +79,13 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("DocumentClassifierArn") is not None:
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
         import capo_comprehend.types.input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.input_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
         import capo_comprehend.types.output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.output_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("FlywheelArn") is not None:
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassificationJobProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
+def _deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
     out: DocumentClassificationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
     if data.get("JobStatus") is not None:
         import capo_comprehend.types.job_status
 
-        out["job_status"] = capo_comprehend.types.job_status.deserialize_cbor(
+        out["job_status"] = capo_comprehend.types.job_status._deserialize_cbor(
             data["JobStatus"]
         )
     if data.get("Message") is not None:
@@ -141,13 +141,13 @@ def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("DocumentClassifierArn") is not None:
@@ -156,7 +156,7 @@ def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
         import capo_comprehend.types.input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.input_data_config.deserialize_cbor(
+            capo_comprehend.types.input_data_config._deserialize_cbor(
                 data["InputDataConfig"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
         import capo_comprehend.types.output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.output_data_config.deserialize_cbor(
+            capo_comprehend.types.output_data_config._deserialize_cbor(
                 data["OutputDataConfig"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> DocumentClassificationJobProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("FlywheelArn") is not None:

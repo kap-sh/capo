@@ -11,7 +11,7 @@ StorageConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageConfigurationSummaryList:
+def _deserialize_json(data: list) -> StorageConfigurationSummaryList:
     import capo_ivs_realtime.types.storage_configuration_summary
 
     out: StorageConfigurationSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> StorageConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ivs_realtime.types.storage_configuration_summary.deserialize_json(item)
+            capo_ivs_realtime.types.storage_configuration_summary._deserialize_json(
+                item
+            )
         )
     return out

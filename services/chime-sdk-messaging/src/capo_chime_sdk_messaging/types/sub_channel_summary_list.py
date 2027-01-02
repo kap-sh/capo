@@ -11,7 +11,7 @@ SubChannelSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubChannelSummaryList:
+def _deserialize_json(data: list) -> SubChannelSummaryList:
     import capo_chime_sdk_messaging.types.sub_channel_summary
 
     out: SubChannelSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SubChannelSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_messaging.types.sub_channel_summary.deserialize_json(item)
+            capo_chime_sdk_messaging.types.sub_channel_summary._deserialize_json(item)
         )
     return out

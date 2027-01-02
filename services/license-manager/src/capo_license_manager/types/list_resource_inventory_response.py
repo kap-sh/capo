@@ -19,13 +19,13 @@ class ListResourceInventoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourceInventoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourceInventoryResponse:
     out: ListResourceInventoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceInventoryList") is not None:
         import capo_license_manager.types.resource_inventory_list
 
         out["resource_inventory_list"] = (
-            capo_license_manager.types.resource_inventory_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.resource_inventory_list._deserialize_aws_json_1_1(
                 data["ResourceInventoryList"]
             )
         )

@@ -21,7 +21,7 @@ class CoipCidr(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CoipCidr:
+def _deserialize_ec2_query(el: Element) -> CoipCidr:
     out: CoipCidr = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:

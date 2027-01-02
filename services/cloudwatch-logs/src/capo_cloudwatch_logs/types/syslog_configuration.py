@@ -27,7 +27,7 @@ class SyslogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SyslogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SyslogConfiguration:
     out: SyslogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroupArn") is not None:
         out["log_group_arn"] = data["logGroupArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SyslogConfiguration:
         import capo_cloudwatch_logs.types.syslog_source_type
 
         out["source_type"] = (
-            capo_cloudwatch_logs.types.syslog_source_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.syslog_source_type._deserialize_aws_json_1_1(
                 data["sourceType"]
             )
         )

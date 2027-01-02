@@ -17,14 +17,14 @@ class NotebookSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotebookSessionSummary:
+def _deserialize_json(data: dict) -> NotebookSessionSummary:
     out: NotebookSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_json(
+        out["creation_time"] = capo_athena.types.date._deserialize_json(
             data["CreationTime"]
         )
     return out

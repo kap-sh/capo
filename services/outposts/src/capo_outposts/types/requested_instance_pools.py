@@ -11,21 +11,21 @@ RequestedInstancePools: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestedInstancePools) -> list:
+def _serialize_json(value: RequestedInstancePools) -> list:
     import capo_outposts.types.instance_type_capacity
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.instance_type_capacity.serialize_json(item))
+        out.append(capo_outposts.types.instance_type_capacity._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RequestedInstancePools:
+def _deserialize_json(data: list) -> RequestedInstancePools:
     import capo_outposts.types.instance_type_capacity
 
     out: RequestedInstancePools = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.instance_type_capacity.deserialize_json(item))
+        out.append(capo_outposts.types.instance_type_capacity._deserialize_json(item))
     return out

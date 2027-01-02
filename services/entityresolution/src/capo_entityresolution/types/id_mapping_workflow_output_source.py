@@ -17,7 +17,7 @@ class IdMappingWorkflowOutputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowOutputSource) -> dict:
+def _serialize_json(value: IdMappingWorkflowOutputSource) -> dict:
     out: dict = {}
     if "kms_arn" in value:
         out["KMSArn"] = value["kms_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: IdMappingWorkflowOutputSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingWorkflowOutputSource:
+def _deserialize_json(data: dict) -> IdMappingWorkflowOutputSource:
     out: IdMappingWorkflowOutputSource = {}  # type: ignore[typeddict-item]
     if data.get("KMSArn") is not None:
         out["kms_arn"] = data["KMSArn"]

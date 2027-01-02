@@ -113,9 +113,9 @@ EvaluationFormLanguageCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormLanguageCode) -> str:
+def _serialize_json(value: EvaluationFormLanguageCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormLanguageCode:
+def _deserialize_json(data: str) -> EvaluationFormLanguageCode:
     return cast(EvaluationFormLanguageCode, data)

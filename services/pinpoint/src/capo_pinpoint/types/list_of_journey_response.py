@@ -11,12 +11,12 @@ ListOfJourneyResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfJourneyResponse:
+def _deserialize_json(data: list) -> ListOfJourneyResponse:
     import capo_pinpoint.types.journey_response
 
     out: ListOfJourneyResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.journey_response.deserialize_json(item))
+        out.append(capo_pinpoint.types.journey_response._deserialize_json(item))
     return out

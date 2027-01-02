@@ -9,9 +9,9 @@ CoreDeviceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreDeviceStatus) -> str:
+def _serialize_json(value: CoreDeviceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CoreDeviceStatus:
+def _deserialize_json(data: str) -> CoreDeviceStatus:
     return cast(CoreDeviceStatus, data)

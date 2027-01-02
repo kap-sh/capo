@@ -11,7 +11,7 @@ OperationIdentifierSets: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OperationIdentifierSets:
+def _deserialize_cbor(data: list) -> OperationIdentifierSets:
     import capo_cloudwatchomni.types.operation_identifier_set
 
     out: OperationIdentifierSets = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> OperationIdentifierSets:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.operation_identifier_set.deserialize_cbor(item)
+            capo_cloudwatchomni.types.operation_identifier_set._deserialize_cbor(item)
         )
     return out

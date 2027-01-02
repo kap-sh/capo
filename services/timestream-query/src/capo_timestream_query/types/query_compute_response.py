@@ -19,13 +19,13 @@ class QueryComputeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueryComputeResponse:
+def _deserialize_aws_json_1_0(data: dict) -> QueryComputeResponse:
     out: QueryComputeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComputeMode") is not None:
         import capo_timestream_query.types.compute_mode
 
         out["compute_mode"] = (
-            capo_timestream_query.types.compute_mode.deserialize_aws_json_1_0(
+            capo_timestream_query.types.compute_mode._deserialize_aws_json_1_0(
                 data["ComputeMode"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryComputeResponse:
         import capo_timestream_query.types.provisioned_capacity_response
 
         out["provisioned_capacity"] = (
-            capo_timestream_query.types.provisioned_capacity_response.deserialize_aws_json_1_0(
+            capo_timestream_query.types.provisioned_capacity_response._deserialize_aws_json_1_0(
                 data["ProvisionedCapacity"]
             )
         )

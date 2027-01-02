@@ -11,9 +11,9 @@ __listOf__integerMin32Max8182: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__integerMin32Max8182) -> list:
+def _serialize_json(value: __listOf__integerMin32Max8182) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> __listOf__integerMin32Max8182:
+def _deserialize_json(data: list) -> __listOf__integerMin32Max8182:
     return [item for item in data if item is not None]

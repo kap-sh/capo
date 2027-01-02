@@ -19,7 +19,7 @@ class CancelTaskRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelTaskRequest) -> dict:
+def _serialize_cbor(value: CancelTaskRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     out["taskId"] = value["task_id"]

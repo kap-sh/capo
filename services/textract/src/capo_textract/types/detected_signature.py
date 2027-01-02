@@ -14,7 +14,7 @@ class DetectedSignature(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectedSignature:
+def _deserialize_aws_json_1_1(data: dict) -> DetectedSignature:
     out: DetectedSignature = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectedSignature:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectedSignature:
+def _deserialize_cbor(data: dict) -> DetectedSignature:
     out: DetectedSignature = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]

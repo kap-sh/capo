@@ -25,13 +25,13 @@ class GrantConstraints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GrantConstraints) -> dict:
+def _serialize_aws_json_1_1(value: GrantConstraints) -> dict:
     out: dict = {}
     if "encryption_context_subset" in value:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContextSubset"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context_subset"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: GrantConstraints) -> dict:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContextEquals"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context_equals"]
             )
         )
@@ -48,13 +48,13 @@ def serialize_aws_json_1_1(value: GrantConstraints) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GrantConstraints:
+def _deserialize_aws_json_1_1(data: dict) -> GrantConstraints:
     out: GrantConstraints = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionContextSubset") is not None:
         import capo_kms.types.encryption_context_type
 
         out["encryption_context_subset"] = (
-            capo_kms.types.encryption_context_type.deserialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._deserialize_aws_json_1_1(
                 data["EncryptionContextSubset"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GrantConstraints:
         import capo_kms.types.encryption_context_type
 
         out["encryption_context_equals"] = (
-            capo_kms.types.encryption_context_type.deserialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._deserialize_aws_json_1_1(
                 data["EncryptionContextEquals"]
             )
         )

@@ -59,7 +59,7 @@ class LabelingJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
     out: LabelingJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobName") is not None:
         out["labeling_job_name"] = data["LabelingJobName"]
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
         import capo_sagemaker.types.labeling_job_status
 
         out["labeling_job_status"] = (
-            capo_sagemaker.types.labeling_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_status._deserialize_aws_json_1_1(
                 data["LabelingJobStatus"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
         import capo_sagemaker.types.label_counters
 
         out["label_counters"] = (
-            capo_sagemaker.types.label_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.label_counters._deserialize_aws_json_1_1(
                 data["LabelCounters"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
         import capo_sagemaker.types.labeling_job_output
 
         out["labeling_job_output"] = (
-            capo_sagemaker.types.labeling_job_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_output._deserialize_aws_json_1_1(
                 data["LabelingJobOutput"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
         import capo_sagemaker.types.labeling_job_input_config
 
         out["input_config"] = (
-            capo_sagemaker.types.labeling_job_input_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_input_config._deserialize_aws_json_1_1(
                 data["InputConfig"]
             )
         )

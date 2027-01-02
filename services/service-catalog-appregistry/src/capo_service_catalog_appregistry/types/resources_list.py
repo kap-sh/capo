@@ -11,7 +11,7 @@ ResourcesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourcesList:
+def _deserialize_json(data: list) -> ResourcesList:
     import capo_service_catalog_appregistry.types.resources_list_item
 
     out: ResourcesList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourcesList:
         if item is None:
             continue
         out.append(
-            capo_service_catalog_appregistry.types.resources_list_item.deserialize_json(
+            capo_service_catalog_appregistry.types.resources_list_item._deserialize_json(
                 item
             )
         )

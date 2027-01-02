@@ -43,7 +43,7 @@ class StartSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSnapshotResponse:
+def _deserialize_json(data: dict) -> StartSnapshotResponse:
     out: StartSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -54,11 +54,11 @@ def deserialize_json(data: dict) -> StartSnapshotResponse:
     if data.get("Status") is not None:
         import capo_ebs.types.status
 
-        out["status"] = capo_ebs.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_ebs.types.status._deserialize_json(data["Status"])
     if data.get("StartTime") is not None:
         import capo_ebs.types.time_stamp
 
-        out["start_time"] = capo_ebs.types.time_stamp.deserialize_json(
+        out["start_time"] = capo_ebs.types.time_stamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("VolumeSize") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> StartSnapshotResponse:
     if data.get("Tags") is not None:
         import capo_ebs.types.tags
 
-        out["tags"] = capo_ebs.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_ebs.types.tags._deserialize_json(data["Tags"])
     if data.get("ParentSnapshotId") is not None:
         out["parent_snapshot_id"] = data["ParentSnapshotId"]
     if data.get("KmsKeyArn") is not None:
@@ -76,11 +76,11 @@ def deserialize_json(data: dict) -> StartSnapshotResponse:
     if data.get("SseType") is not None:
         import capo_ebs.types.sse_type
 
-        out["sse_type"] = capo_ebs.types.sse_type.deserialize_json(data["SseType"])
+        out["sse_type"] = capo_ebs.types.sse_type._deserialize_json(data["SseType"])
     return out
 
 
-def redact_sensitive(value: StartSnapshotResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartSnapshotResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:
         out["kms_key_arn"] = "*** Sensitive Data Redacted ***"

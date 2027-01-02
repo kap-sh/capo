@@ -19,7 +19,7 @@ class CreateServiceFunctionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateServiceFunctionResourcesResponse:
+def _deserialize_json(data: dict) -> CreateServiceFunctionResourcesResponse:
     out: CreateServiceFunctionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CreateServiceFunctionResourcesResponse:
     if data.get("resources") is not None:
         import capo_resiliencehubv2.types.resource_list
 
-        out["resources"] = capo_resiliencehubv2.types.resource_list.deserialize_json(
+        out["resources"] = capo_resiliencehubv2.types.resource_list._deserialize_json(
             data["resources"]
         )
     return out

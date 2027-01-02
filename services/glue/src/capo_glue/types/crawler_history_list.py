@@ -9,12 +9,12 @@ CrawlerHistoryList: TypeAlias = list["capo_glue.types.crawler_history.CrawlerHis
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CrawlerHistoryList:
+def _deserialize_aws_json_1_1(data: list) -> CrawlerHistoryList:
     import capo_glue.types.crawler_history
 
     out: CrawlerHistoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.crawler_history.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.crawler_history._deserialize_aws_json_1_1(item))
     return out

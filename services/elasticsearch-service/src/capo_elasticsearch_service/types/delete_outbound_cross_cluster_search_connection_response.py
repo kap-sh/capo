@@ -16,13 +16,13 @@ class DeleteOutboundCrossClusterSearchConnectionResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOutboundCrossClusterSearchConnectionResponse:
+def _deserialize_json(data: dict) -> DeleteOutboundCrossClusterSearchConnectionResponse:
     out: DeleteOutboundCrossClusterSearchConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CrossClusterSearchConnection") is not None:
         import capo_elasticsearch_service.types.outbound_cross_cluster_search_connection
 
         out["cross_cluster_search_connection"] = (
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection.deserialize_json(
+            capo_elasticsearch_service.types.outbound_cross_cluster_search_connection._deserialize_json(
                 data["CrossClusterSearchConnection"]
             )
         )

@@ -193,7 +193,7 @@ class PollyClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PollyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -285,16 +285,16 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.create_voice_input
 
-            return capo_polly.types.create_voice_input.redact_sensitive(input_)
+            return capo_polly.types.create_voice_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_polly.types.create_voice_output.CreateVoiceOutput",
         ) -> dict[str, Any]:
             import capo_polly.types.create_voice_output
 
-            return capo_polly.types.create_voice_output.redact_sensitive(output)
+            return capo_polly.types.create_voice_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateVoice", redact_input=_redact_input, redact_output=_redact_output
@@ -359,7 +359,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLexicon")
         )
         input_: capo_polly.types.delete_lexicon_input.DeleteLexiconInput = {
@@ -408,7 +408,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoice")
         )
         input_: capo_polly.types.delete_voice_input.DeleteVoiceInput = {
@@ -473,9 +473,9 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.describe_voices_output
 
-            return capo_polly.types.describe_voices_output.redact_sensitive(output)
+            return capo_polly.types.describe_voices_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVoices", redact_output=_redact_output),
         )
@@ -533,9 +533,9 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.get_lexicon_output
 
-            return capo_polly.types.get_lexicon_output.redact_sensitive(output)
+            return capo_polly.types.get_lexicon_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLexicon", redact_output=_redact_output),
         )
@@ -583,7 +583,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpeechSynthesisTask")
         )
         input_: capo_polly.types.get_speech_synthesis_task_input.GetSpeechSynthesisTaskInput = {
@@ -634,9 +634,9 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.get_voice_output
 
-            return capo_polly.types.get_voice_output.redact_sensitive(output)
+            return capo_polly.types.get_voice_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoice", redact_output=_redact_output)
         )
         input_: capo_polly.types.get_voice_input.GetVoiceInput = {"voice_id": voice_id}
@@ -738,7 +738,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLexicons")
         )
         input_: capo_polly.types.list_lexicons_input.ListLexiconsInput = {}
@@ -788,7 +788,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpeechSynthesisTasks")
         )
         input_: capo_polly.types.list_speech_synthesis_tasks_input.ListSpeechSynthesisTasksInput = {}
@@ -869,7 +869,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_polly.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -936,9 +936,9 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.put_lexicon_input
 
-            return capo_polly.types.put_lexicon_input.redact_sensitive(input_)
+            return capo_polly.types.put_lexicon_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLexicon", redact_input=_redact_input)
         )
         input_: capo_polly.types.put_lexicon_input.PutLexiconInput = {
@@ -1015,7 +1015,7 @@ class PollyClient:
             import capo_polly.types.start_speech_synthesis_stream_input
 
             return (
-                capo_polly.types.start_speech_synthesis_stream_input.redact_sensitive(
+                capo_polly.types.start_speech_synthesis_stream_input._redact_sensitive(
                     input_
                 )
             )
@@ -1026,12 +1026,12 @@ class PollyClient:
             import capo_polly.types.start_speech_synthesis_stream_output
 
             return (
-                capo_polly.types.start_speech_synthesis_stream_output.redact_sensitive(
+                capo_polly.types.start_speech_synthesis_stream_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSpeechSynthesisStream",
@@ -1134,7 +1134,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSpeechSynthesisTask")
         )
         input_: capo_polly.types.start_speech_synthesis_task_input.StartSpeechSynthesisTaskInput = {
@@ -1240,9 +1240,9 @@ class PollyClient:
         ) -> dict[str, Any]:
             import capo_polly.types.synthesize_speech_output
 
-            return capo_polly.types.synthesize_speech_output.redact_sensitive(output)
+            return capo_polly.types.synthesize_speech_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SynthesizeSpeech", redact_output=_redact_output),
         )
@@ -1317,7 +1317,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_polly.types.tag_resource_input.TagResourceInput = {
@@ -1375,7 +1375,7 @@ class PollyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_polly.types.untag_resource_input.UntagResourceInput = {
@@ -1416,7 +1416,7 @@ class PollyClient:
             expire_in: How long the URL stays valid, in seconds.
             config_overrides: Client settings for this call only, such as another ``region``.
         """
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         input_: "capo_polly.types.synthesize_speech_input.SynthesizeSpeechInput" = {
             "output_format": output_format,
             "text": text,
@@ -1446,7 +1446,7 @@ class PollyClient:
         creds = signer.provider.resolve_identity()
         url = request.url
         # The members move from the JSON body to the query string, a list as a repeated parameter
-        for name, value in capo_polly.types.synthesize_speech_input.serialize_json(
+        for name, value in capo_polly.types.synthesize_speech_input._serialize_json(
             input_
         ).items():
             for item in value if isinstance(value, list) else [value]:

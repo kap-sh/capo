@@ -54,7 +54,7 @@ class GetHLSStreamingSessionURLInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
+def _serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -64,7 +64,7 @@ def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.hls_playback_mode
 
         out["PlaybackMode"] = (
-            capo_kinesis_video_archived_media.types.hls_playback_mode.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_playback_mode._serialize_json(
                 value["playback_mode"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.hls_fragment_selector
 
         out["HLSFragmentSelector"] = (
-            capo_kinesis_video_archived_media.types.hls_fragment_selector.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_fragment_selector._serialize_json(
                 value["hls_fragment_selector"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.container_format
 
         out["ContainerFormat"] = (
-            capo_kinesis_video_archived_media.types.container_format.serialize_json(
+            capo_kinesis_video_archived_media.types.container_format._serialize_json(
                 value["container_format"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.hls_discontinuity_mode
 
         out["DiscontinuityMode"] = (
-            capo_kinesis_video_archived_media.types.hls_discontinuity_mode.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_discontinuity_mode._serialize_json(
                 value["discontinuity_mode"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: GetHLSStreamingSessionURLInput) -> dict:
         import capo_kinesis_video_archived_media.types.hls_display_fragment_timestamp
 
         out["DisplayFragmentTimestamp"] = (
-            capo_kinesis_video_archived_media.types.hls_display_fragment_timestamp.serialize_json(
+            capo_kinesis_video_archived_media.types.hls_display_fragment_timestamp._serialize_json(
                 value["display_fragment_timestamp"]
             )
         )

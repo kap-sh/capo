@@ -17,24 +17,24 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         import capo_fms.types.policy
 
-        out["policy"] = capo_fms.types.policy.deserialize_aws_json_1_1(data["Policy"])
+        out["policy"] = capo_fms.types.policy._deserialize_aws_json_1_1(data["Policy"])
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPolicyResponse:
+def _deserialize_cbor(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         import capo_fms.types.policy
 
-        out["policy"] = capo_fms.types.policy.deserialize_cbor(data["Policy"])
+        out["policy"] = capo_fms.types.policy._deserialize_cbor(data["Policy"])
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
     return out

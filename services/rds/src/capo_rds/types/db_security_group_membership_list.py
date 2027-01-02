@@ -13,19 +13,23 @@ DBSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSecurityGroupMembershipList:
+def _deserialize_query(el: Element) -> DBSecurityGroupMembershipList:
     import capo_rds.types.db_security_group_membership
 
     out: DBSecurityGroupMembershipList = []
     for child in el.findall("DBSecurityGroup"):
-        out.append(capo_rds.types.db_security_group_membership.deserialize_query(child))
+        out.append(
+            capo_rds.types.db_security_group_membership._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBSecurityGroupMembershipList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBSecurityGroupMembershipList:
     import capo_rds.types.db_security_group_membership
 
     out: DBSecurityGroupMembershipList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_security_group_membership.deserialize_query(child))
+        out.append(
+            capo_rds.types.db_security_group_membership._deserialize_query(child)
+        )
     return out

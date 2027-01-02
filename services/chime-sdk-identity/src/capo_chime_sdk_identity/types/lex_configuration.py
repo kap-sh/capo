@@ -28,18 +28,18 @@ class LexConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexConfiguration) -> dict:
+def _serialize_json(value: LexConfiguration) -> dict:
     out: dict = {}
     if "responds_to" in value:
         import capo_chime_sdk_identity.types.responds_to
 
-        out["RespondsTo"] = capo_chime_sdk_identity.types.responds_to.serialize_json(
+        out["RespondsTo"] = capo_chime_sdk_identity.types.responds_to._serialize_json(
             value["responds_to"]
         )
     if "invoked_by" in value:
         import capo_chime_sdk_identity.types.invoked_by
 
-        out["InvokedBy"] = capo_chime_sdk_identity.types.invoked_by.serialize_json(
+        out["InvokedBy"] = capo_chime_sdk_identity.types.invoked_by._serialize_json(
             value["invoked_by"]
         )
     out["LexBotAliasArn"] = value["lex_bot_alias_arn"]
@@ -49,18 +49,20 @@ def serialize_json(value: LexConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LexConfiguration:
+def _deserialize_json(data: dict) -> LexConfiguration:
     out: LexConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RespondsTo") is not None:
         import capo_chime_sdk_identity.types.responds_to
 
-        out["responds_to"] = capo_chime_sdk_identity.types.responds_to.deserialize_json(
-            data["RespondsTo"]
+        out["responds_to"] = (
+            capo_chime_sdk_identity.types.responds_to._deserialize_json(
+                data["RespondsTo"]
+            )
         )
     if data.get("InvokedBy") is not None:
         import capo_chime_sdk_identity.types.invoked_by
 
-        out["invoked_by"] = capo_chime_sdk_identity.types.invoked_by.deserialize_json(
+        out["invoked_by"] = capo_chime_sdk_identity.types.invoked_by._deserialize_json(
             data["InvokedBy"]
         )
     if data.get("LexBotAliasArn") is not None:

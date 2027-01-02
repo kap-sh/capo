@@ -20,14 +20,14 @@ class Sample(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Sample:
+def _deserialize_aws_json_1_1(data: dict) -> Sample:
     out: Sample = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("type") is not None:
         import capo_device_farm.types.sample_type
 
-        out["type"] = capo_device_farm.types.sample_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.sample_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("url") is not None:

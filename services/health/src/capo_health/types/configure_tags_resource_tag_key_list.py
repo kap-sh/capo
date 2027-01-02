@@ -11,24 +11,24 @@ ConfigureTagsResourceTagKeyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigureTagsResourceTagKeyList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigureTagsResourceTagKeyList:
     import capo_health.types.resource_tag_key
 
     out: ConfigureTagsResourceTagKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.resource_tag_key.deserialize_aws_json_1_1(item))
+        out.append(capo_health.types.resource_tag_key._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConfigureTagsResourceTagKeyList:
+def _deserialize_cbor(data: list) -> ConfigureTagsResourceTagKeyList:
     import capo_health.types.resource_tag_key
 
     out: ConfigureTagsResourceTagKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.resource_tag_key.deserialize_cbor(item))
+        out.append(capo_health.types.resource_tag_key._deserialize_cbor(item))
     return out

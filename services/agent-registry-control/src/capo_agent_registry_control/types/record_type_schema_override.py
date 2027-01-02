@@ -17,24 +17,24 @@ class RecordTypeSchemaOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordTypeSchemaOverride) -> dict:
+def _serialize_json(value: RecordTypeSchemaOverride) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.record_type
 
-    out["recordType"] = capo_agent_registry_control.types.record_type.serialize_json(
+    out["recordType"] = capo_agent_registry_control.types.record_type._serialize_json(
         value["record_type"]
     )
     out["schema"] = value["schema"]
     return out
 
 
-def deserialize_json(data: dict) -> RecordTypeSchemaOverride:
+def _deserialize_json(data: dict) -> RecordTypeSchemaOverride:
     out: RecordTypeSchemaOverride = {}  # type: ignore[typeddict-item]
     if data.get("recordType") is not None:
         import capo_agent_registry_control.types.record_type
 
         out["record_type"] = (
-            capo_agent_registry_control.types.record_type.deserialize_json(
+            capo_agent_registry_control.types.record_type._deserialize_json(
                 data["recordType"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RecordTypeSchemaOverride:
     return out
 
 
-def redact_sensitive(value: RecordTypeSchemaOverride) -> dict[str, Any]:
+def _redact_sensitive(value: RecordTypeSchemaOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:
         out["schema"] = "*** Sensitive Data Redacted ***"

@@ -27,7 +27,7 @@ class UpdateAgentKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: UpdateAgentKnowledgeBaseRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateAgentKnowledgeBaseRequest) -> dict:
         import capo_bedrock_agent.types.knowledge_base_state
 
         out["knowledgeBaseState"] = (
-            capo_bedrock_agent.types.knowledge_base_state.serialize_json(
+            capo_bedrock_agent.types.knowledge_base_state._serialize_json(
                 value["knowledge_base_state"]
             )
         )

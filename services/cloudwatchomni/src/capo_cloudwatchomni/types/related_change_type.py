@@ -10,5 +10,5 @@ RelatedChangeType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RelatedChangeType:
+def _deserialize_cbor(data: str) -> RelatedChangeType:
     return cast(RelatedChangeType, data)

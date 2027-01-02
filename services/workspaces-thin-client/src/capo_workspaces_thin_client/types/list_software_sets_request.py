@@ -19,6 +19,6 @@ class ListSoftwareSetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSoftwareSetsRequest) -> dict:
+def _serialize_json(value: ListSoftwareSetsRequest) -> dict:
     out: dict = {}
     return out

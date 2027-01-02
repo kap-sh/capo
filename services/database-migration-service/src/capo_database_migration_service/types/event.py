@@ -31,7 +31,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceIdentifier") is not None:
         out["source_identifier"] = data["SourceIdentifier"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
         import capo_database_migration_service.types.source_type
 
         out["source_type"] = (
-            capo_database_migration_service.types.source_type.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.source_type._deserialize_aws_json_1_1(
                 data["SourceType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
         import capo_database_migration_service.types.event_categories_list
 
         out["event_categories"] = (
-            capo_database_migration_service.types.event_categories_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._deserialize_aws_json_1_1(
                 data["EventCategories"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
         import capo_database_migration_service.types.t_stamp
 
         out["date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["Date"]
             )
         )

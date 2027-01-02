@@ -17,13 +17,13 @@ class UploadSigningCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UploadSigningCertificateResponse:
+def _deserialize_query(el: Element) -> UploadSigningCertificateResponse:
     out: UploadSigningCertificateResponse = {}  # type: ignore[typeddict-item]
     child_certificate = el.find("Certificate")
     if child_certificate is not None:
         import capo_iam.types.signing_certificate
 
-        out["certificate"] = capo_iam.types.signing_certificate.deserialize_query(
+        out["certificate"] = capo_iam.types.signing_certificate._deserialize_query(
             child_certificate
         )
     else:

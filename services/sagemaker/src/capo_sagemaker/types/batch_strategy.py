@@ -9,9 +9,9 @@ BatchStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStrategy) -> str:
+def _serialize_aws_json_1_1(value: BatchStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> BatchStrategy:
+def _deserialize_aws_json_1_1(data: str) -> BatchStrategy:
     return cast(BatchStrategy, data)

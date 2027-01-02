@@ -22,7 +22,7 @@ class ListPricesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPricesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPricesRequest) -> dict:
     out: dict = {}
     if "tld" in value:
         out["Tld"] = value["tld"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListPricesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPricesRequest) -> dict:
+def _serialize_cbor(value: ListPricesRequest) -> dict:
     out: dict = {}
     if "tld" in value:
         out["Tld"] = value["tld"]

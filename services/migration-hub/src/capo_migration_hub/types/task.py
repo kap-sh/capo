@@ -22,11 +22,11 @@ class Task(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Task) -> dict:
+def _serialize_aws_json_1_1(value: Task) -> dict:
     out: dict = {}
     import capo_migration_hub.types.status
 
-    out["Status"] = capo_migration_hub.types.status.serialize_aws_json_1_1(
+    out["Status"] = capo_migration_hub.types.status._serialize_aws_json_1_1(
         value["status"]
     )
     if "status_detail" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: Task) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Task:
+def _deserialize_aws_json_1_1(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_migration_hub.types.status
 
-        out["status"] = capo_migration_hub.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_migration_hub.types.status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:

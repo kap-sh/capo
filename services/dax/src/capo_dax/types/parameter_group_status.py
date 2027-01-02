@@ -21,7 +21,7 @@ class ParameterGroupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParameterGroupStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterGroupStatus:
     out: ParameterGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("ParameterGroupName") is not None:
         out["parameter_group_name"] = data["ParameterGroupName"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterGroupStatus:
         import capo_dax.types.node_identifier_list
 
         out["node_ids_to_reboot"] = (
-            capo_dax.types.node_identifier_list.deserialize_aws_json_1_1(
+            capo_dax.types.node_identifier_list._deserialize_aws_json_1_1(
                 data["NodeIdsToReboot"]
             )
         )

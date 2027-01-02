@@ -27,7 +27,7 @@ ProgramNumberConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgramNumberConfiguration) -> dict:
+def _serialize_json(value: ProgramNumberConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProgramNumberConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: ProgramNumberConfiguration) -> dict:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "passthrough": capo_mediaconnect.types.passthrough.serialize_json(
+            "passthrough": capo_mediaconnect.types.passthrough._serialize_json(
                 value["Passthrough"]
             )
         }
@@ -46,12 +46,12 @@ def serialize_json(value: ProgramNumberConfiguration) -> dict:
         raise SerializationError("ProgramNumberConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ProgramNumberConfiguration:
+def _deserialize_json(data: dict) -> ProgramNumberConfiguration:
     if data.get("passthrough") is not None:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "Passthrough": capo_mediaconnect.types.passthrough.deserialize_json(
+            "Passthrough": capo_mediaconnect.types.passthrough._deserialize_json(
                 data["passthrough"]
             )
         }

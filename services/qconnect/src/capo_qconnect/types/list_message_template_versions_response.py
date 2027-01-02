@@ -17,13 +17,13 @@ class ListMessageTemplateVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMessageTemplateVersionsResponse:
+def _deserialize_json(data: dict) -> ListMessageTemplateVersionsResponse:
     out: ListMessageTemplateVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplateVersionSummaries") is not None:
         import capo_qconnect.types.message_template_version_summary_list
 
         out["message_template_version_summaries"] = (
-            capo_qconnect.types.message_template_version_summary_list.deserialize_json(
+            capo_qconnect.types.message_template_version_summary_list._deserialize_json(
                 data["messageTemplateVersionSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListMessageTemplateVersionsResponse:
     return out
 
 
-def redact_sensitive(value: ListMessageTemplateVersionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListMessageTemplateVersionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_template_version_summaries" in value:
         import capo_qconnect.types.message_template_version_summary_list
 
         out["message_template_version_summaries"] = (
-            capo_qconnect.types.message_template_version_summary_list.redact_sensitive(
+            capo_qconnect.types.message_template_version_summary_list._redact_sensitive(
                 value["message_template_version_summaries"]
             )
         )

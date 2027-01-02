@@ -15,7 +15,7 @@ class GetRawMessageContentResponse(TypedDict, closed=True):
     """<p>The raw content of the email message, in MIME format.</p>"""
 
 
-def redact_sensitive(value: GetRawMessageContentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRawMessageContentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_content" in value:
         out["message_content"] = "*** Streaming Data Redacted ***"

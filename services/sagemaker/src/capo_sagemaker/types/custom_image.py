@@ -24,7 +24,7 @@ class CustomImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomImage) -> dict:
+def _serialize_aws_json_1_1(value: CustomImage) -> dict:
     out: dict = {}
     if "image_name" in value:
         out["ImageName"] = value["image_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: CustomImage) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomImage:
+def _deserialize_aws_json_1_1(data: dict) -> CustomImage:
     out: CustomImage = {}  # type: ignore[typeddict-item]
     if data.get("ImageName") is not None:
         out["image_name"] = data["ImageName"]

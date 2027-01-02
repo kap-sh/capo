@@ -11,12 +11,14 @@ PolicyExceptionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyExceptionSummaryList:
+def _deserialize_json(data: list) -> PolicyExceptionSummaryList:
     import capo_continuum.types.policy_exception_summary
 
     out: PolicyExceptionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.policy_exception_summary.deserialize_json(item))
+        out.append(
+            capo_continuum.types.policy_exception_summary._deserialize_json(item)
+        )
     return out

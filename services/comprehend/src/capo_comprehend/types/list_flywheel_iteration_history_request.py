@@ -27,14 +27,14 @@ class ListFlywheelIterationHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFlywheelIterationHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFlywheelIterationHistoryRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     if "filter" in value:
         import capo_comprehend.types.flywheel_iteration_filter
 
         out["Filter"] = (
-            capo_comprehend.types.flywheel_iteration_filter.serialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_iteration_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: ListFlywheelIterationHistoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlywheelIterationHistoryRequest) -> dict:
+def _serialize_cbor(value: ListFlywheelIterationHistoryRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     if "filter" in value:
         import capo_comprehend.types.flywheel_iteration_filter
 
-        out["Filter"] = capo_comprehend.types.flywheel_iteration_filter.serialize_cbor(
+        out["Filter"] = capo_comprehend.types.flywheel_iteration_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

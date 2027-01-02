@@ -16,7 +16,7 @@ class TaskContainerDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskContainerDependency) -> dict:
+def _serialize_json(value: TaskContainerDependency) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["containerName"] = value["container_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: TaskContainerDependency) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaskContainerDependency:
+def _deserialize_json(data: dict) -> TaskContainerDependency:
     out: TaskContainerDependency = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
         out["container_name"] = data["containerName"]

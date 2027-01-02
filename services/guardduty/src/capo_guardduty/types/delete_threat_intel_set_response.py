@@ -8,6 +8,6 @@ class DeleteThreatIntelSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteThreatIntelSetResponse:
+def _deserialize_json(data: dict) -> DeleteThreatIntelSetResponse:
     out: DeleteThreatIntelSetResponse = {}  # type: ignore[typeddict-item]
     return out

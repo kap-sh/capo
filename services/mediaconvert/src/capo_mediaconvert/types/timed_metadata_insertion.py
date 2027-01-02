@@ -16,26 +16,26 @@ class TimedMetadataInsertion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimedMetadataInsertion) -> dict:
+def _serialize_json(value: TimedMetadataInsertion) -> dict:
     out: dict = {}
     if "id3_insertions" in value:
         import capo_mediaconvert.types.__list_of_id3_insertion
 
         out["id3Insertions"] = (
-            capo_mediaconvert.types.__list_of_id3_insertion.serialize_json(
+            capo_mediaconvert.types.__list_of_id3_insertion._serialize_json(
                 value["id3_insertions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimedMetadataInsertion:
+def _deserialize_json(data: dict) -> TimedMetadataInsertion:
     out: TimedMetadataInsertion = {}  # type: ignore[typeddict-item]
     if data.get("id3Insertions") is not None:
         import capo_mediaconvert.types.__list_of_id3_insertion
 
         out["id3_insertions"] = (
-            capo_mediaconvert.types.__list_of_id3_insertion.deserialize_json(
+            capo_mediaconvert.types.__list_of_id3_insertion._deserialize_json(
                 data["id3Insertions"]
             )
         )

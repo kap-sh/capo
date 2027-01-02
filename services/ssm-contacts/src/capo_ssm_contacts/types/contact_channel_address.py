@@ -14,14 +14,14 @@ class ContactChannelAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContactChannelAddress) -> dict:
+def _serialize_aws_json_1_1(value: ContactChannelAddress) -> dict:
     out: dict = {}
     if "simple_address" in value:
         out["SimpleAddress"] = value["simple_address"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContactChannelAddress:
+def _deserialize_aws_json_1_1(data: dict) -> ContactChannelAddress:
     out: ContactChannelAddress = {}  # type: ignore[typeddict-item]
     if data.get("SimpleAddress") is not None:
         out["simple_address"] = data["SimpleAddress"]

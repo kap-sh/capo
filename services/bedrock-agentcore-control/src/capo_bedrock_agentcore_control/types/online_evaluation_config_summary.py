@@ -49,7 +49,7 @@ class OnlineEvaluationConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
+def _deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
     out: OnlineEvaluationConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types.online_evaluation_config_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_config_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_status._deserialize_json(
                 data["status"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types.online_evaluation_execution_status
 
         out["execution_status"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_execution_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types.insight_list
 
         out["insights"] = (
-            capo_bedrock_agentcore_control.types.insight_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.insight_list._deserialize_json(
                 data["insights"]
             )
         )
@@ -133,14 +133,14 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSummary:
         import capo_bedrock_agentcore_control.types.clustering_config
 
         out["clustering_config"] = (
-            capo_bedrock_agentcore_control.types.clustering_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.clustering_config._deserialize_json(
                 data["clusteringConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OnlineEvaluationConfigSummary) -> dict[str, Any]:
+def _redact_sensitive(value: OnlineEvaluationConfigSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

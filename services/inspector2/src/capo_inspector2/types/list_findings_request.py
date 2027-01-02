@@ -25,7 +25,7 @@ class ListFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsRequest) -> dict:
+def _serialize_json(value: ListFindingsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -34,13 +34,13 @@ def serialize_json(value: ListFindingsRequest) -> dict:
     if "filter_criteria" in value:
         import capo_inspector2.types.filter_criteria
 
-        out["filterCriteria"] = capo_inspector2.types.filter_criteria.serialize_json(
+        out["filterCriteria"] = capo_inspector2.types.filter_criteria._serialize_json(
             value["filter_criteria"]
         )
     if "sort_criteria" in value:
         import capo_inspector2.types.sort_criteria
 
-        out["sortCriteria"] = capo_inspector2.types.sort_criteria.serialize_json(
+        out["sortCriteria"] = capo_inspector2.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     return out

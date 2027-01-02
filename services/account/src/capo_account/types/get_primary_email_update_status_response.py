@@ -23,7 +23,7 @@ class GetPrimaryEmailUpdateStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPrimaryEmailUpdateStatusResponse:
+def _deserialize_json(data: dict) -> GetPrimaryEmailUpdateStatusResponse:
     out: GetPrimaryEmailUpdateStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> GetPrimaryEmailUpdateStatusResponse:
     if data.get("UpdatedAt") is not None:
         import capo_account.types._prelude.timestamp
 
-        out["updated_at"] = capo_account.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_account.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("MpaStatus") is not None:
         import capo_account.types.primary_email_mpa_status
 
         out["mpa_status"] = (
-            capo_account.types.primary_email_mpa_status.deserialize_json(
+            capo_account.types.primary_email_mpa_status._deserialize_json(
                 data["MpaStatus"]
             )
         )

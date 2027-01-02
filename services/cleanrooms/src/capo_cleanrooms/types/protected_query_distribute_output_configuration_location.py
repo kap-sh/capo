@@ -32,7 +32,7 @@ ProtectedQueryDistributeOutputConfigurationLocation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryDistributeOutputConfigurationLocation) -> dict:
+def _serialize_json(value: ProtectedQueryDistributeOutputConfigurationLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProtectedQueryDistributeOutputConfigurationLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: ProtectedQueryDistributeOutputConfigurationLocation) -
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.serialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: ProtectedQueryDistributeOutputConfigurationLocation) -
         import capo_cleanrooms.types.protected_query_member_output_configuration
 
         return {
-            "member": capo_cleanrooms.types.protected_query_member_output_configuration.serialize_json(
+            "member": capo_cleanrooms.types.protected_query_member_output_configuration._serialize_json(
                 value["member"]
             )
         }
@@ -59,12 +59,14 @@ def serialize_json(value: ProtectedQueryDistributeOutputConfigurationLocation) -
         )
 
 
-def deserialize_json(data: dict) -> ProtectedQueryDistributeOutputConfigurationLocation:
+def _deserialize_json(
+    data: dict,
+) -> ProtectedQueryDistributeOutputConfigurationLocation:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -72,7 +74,7 @@ def deserialize_json(data: dict) -> ProtectedQueryDistributeOutputConfigurationL
         import capo_cleanrooms.types.protected_query_member_output_configuration
 
         return {
-            "member": capo_cleanrooms.types.protected_query_member_output_configuration.deserialize_json(
+            "member": capo_cleanrooms.types.protected_query_member_output_configuration._deserialize_json(
                 data["member"]
             )
         }

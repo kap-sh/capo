@@ -25,7 +25,7 @@ class ListPipelineExecutionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelineExecutionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListPipelineExecutionsInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     if "max_results" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListPipelineExecutionsInput) -> dict:
         import capo_codepipeline.types.pipeline_execution_filter
 
         out["filter"] = (
-            capo_codepipeline.types.pipeline_execution_filter.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_execution_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListPipelineExecutionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPipelineExecutionsInput) -> dict:
+def _serialize_cbor(value: ListPipelineExecutionsInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     if "max_results" in value:
@@ -53,7 +53,7 @@ def serialize_cbor(value: ListPipelineExecutionsInput) -> dict:
         import capo_codepipeline.types.pipeline_execution_filter
 
         out["filter"] = (
-            capo_codepipeline.types.pipeline_execution_filter.serialize_cbor(
+            capo_codepipeline.types.pipeline_execution_filter._serialize_cbor(
                 value["filter"]
             )
         )

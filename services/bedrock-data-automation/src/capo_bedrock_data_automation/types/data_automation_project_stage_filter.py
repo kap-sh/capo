@@ -11,5 +11,5 @@ DataAutomationProjectStageFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationProjectStageFilter) -> str:
+def _serialize_json(value: DataAutomationProjectStageFilter) -> str:
     return value

@@ -95,11 +95,11 @@ class WebFunction:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.create_web_function_request
 
-            return capo_lambda_web.types.create_web_function_request.redact_sensitive(
+            return capo_lambda_web.types.create_web_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWebFunction", redact_input=_redact_input),
         )
@@ -155,7 +155,7 @@ class WebFunction:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWebFunction")
         )
         input_: capo_lambda_web.types.get_web_function_request.GetWebFunctionRequest = {
@@ -203,7 +203,7 @@ class WebFunction:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebFunction")
         )
         input_: capo_lambda_web.types.delete_web_function_request.DeleteWebFunctionRequest = {
@@ -255,7 +255,7 @@ class WebFunction:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWebFunctions")
         )
         input_: capo_lambda_web.types.list_web_functions_request.ListWebFunctionsRequest = {}
@@ -331,11 +331,11 @@ class AsyncWebFunction:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.create_web_function_request
 
-            return capo_lambda_web.types.create_web_function_request.redact_sensitive(
+            return capo_lambda_web.types.create_web_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWebFunction", redact_input=_redact_input),
         )
@@ -392,7 +392,7 @@ class AsyncWebFunction:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWebFunction")
         )
         input_: capo_lambda_web.types.get_web_function_request.GetWebFunctionRequest = {
@@ -441,7 +441,7 @@ class AsyncWebFunction:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebFunction")
         )
         input_: capo_lambda_web.types.delete_web_function_request.DeleteWebFunctionRequest = {
@@ -494,7 +494,7 @@ class AsyncWebFunction:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWebFunctions")
         )
         input_: capo_lambda_web.types.list_web_functions_request.ListWebFunctionsRequest = {}

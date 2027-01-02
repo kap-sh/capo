@@ -9,12 +9,12 @@ StreamKeyList: TypeAlias = list["capo_ivs.types.stream_key_summary.StreamKeySumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StreamKeyList:
+def _deserialize_json(data: list) -> StreamKeyList:
     import capo_ivs.types.stream_key_summary
 
     out: StreamKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs.types.stream_key_summary.deserialize_json(item))
+        out.append(capo_ivs.types.stream_key_summary._deserialize_json(item))
     return out

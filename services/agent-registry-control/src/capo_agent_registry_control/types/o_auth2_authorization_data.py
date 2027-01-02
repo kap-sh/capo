@@ -27,7 +27,7 @@ class OAuth2AuthorizationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuth2AuthorizationData:
+def _deserialize_json(data: dict) -> OAuth2AuthorizationData:
     out: OAuth2AuthorizationData = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]
@@ -41,14 +41,14 @@ def deserialize_json(data: dict) -> OAuth2AuthorizationData:
         import capo_agent_registry_control.types.date_timestamp
 
         out["expires_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OAuth2AuthorizationData) -> dict[str, Any]:
+def _redact_sensitive(value: OAuth2AuthorizationData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"

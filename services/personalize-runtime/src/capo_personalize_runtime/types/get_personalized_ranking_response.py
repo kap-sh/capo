@@ -21,13 +21,13 @@ class GetPersonalizedRankingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPersonalizedRankingResponse:
+def _deserialize_json(data: dict) -> GetPersonalizedRankingResponse:
     out: GetPersonalizedRankingResponse = {}  # type: ignore[typeddict-item]
     if data.get("personalizedRanking") is not None:
         import capo_personalize_runtime.types.item_list
 
         out["personalized_ranking"] = (
-            capo_personalize_runtime.types.item_list.deserialize_json(
+            capo_personalize_runtime.types.item_list._deserialize_json(
                 data["personalizedRanking"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> GetPersonalizedRankingResponse:
     return out
 
 
-def redact_sensitive(value: GetPersonalizedRankingResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPersonalizedRankingResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "personalized_ranking" in value:
         import capo_personalize_runtime.types.item_list
 
         out["personalized_ranking"] = (
-            capo_personalize_runtime.types.item_list.redact_sensitive(
+            capo_personalize_runtime.types.item_list._redact_sensitive(
                 value["personalized_ranking"]
             )
         )

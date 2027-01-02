@@ -36,19 +36,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CustomCnameAssociationFault":
-            raise capo_redshift.errors.custom_cname_association_fault.CustomCnameAssociationFault.from_query(
+            raise capo_redshift.errors.custom_cname_association_fault.CustomCnameAssociationFault._from_query(
                 error_el, message, response=response
             )
         case "CustomDomainAssociationNotFoundFault":
-            raise capo_redshift.errors.custom_domain_association_not_found_fault.CustomDomainAssociationNotFoundFault.from_query(
+            raise capo_redshift.errors.custom_domain_association_not_found_fault.CustomDomainAssociationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteCustomDomainAssociation"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_custom_domain_association_message.serialize_query(
+    capo_redshift.types.delete_custom_domain_association_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

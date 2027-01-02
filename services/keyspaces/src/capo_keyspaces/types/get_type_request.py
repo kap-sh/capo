@@ -17,7 +17,7 @@ class GetTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTypeRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: GetTypeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTypeRequest) -> dict:
+def _serialize_cbor(value: GetTypeRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["typeName"] = value["type_name"]

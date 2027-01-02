@@ -12,7 +12,7 @@ TemplateVariablesMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TemplateVariablesMap:
+def _deserialize_aws_json_1_0(data: dict) -> TemplateVariablesMap:
     out: TemplateVariablesMap = {}
     for key, value in data.items():
         if value is None:
@@ -20,7 +20,7 @@ def deserialize_aws_json_1_0(data: dict) -> TemplateVariablesMap:
         import capo_pinpoint_sms_voice_v2.types.template_variable_metadata
 
         out[key] = (
-            capo_pinpoint_sms_voice_v2.types.template_variable_metadata.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.template_variable_metadata._deserialize_aws_json_1_0(
                 value
             )
         )

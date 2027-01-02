@@ -16,17 +16,17 @@ class ExecutionTimeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionTimeFilter) -> dict:
+def _serialize_aws_json_1_0(value: ExecutionTimeFilter) -> dict:
     out: dict = {}
     import capo_swf.types.timestamp
 
-    out["oldestDate"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
+    out["oldestDate"] = capo_swf.types.timestamp._serialize_aws_json_1_0(
         value["oldest_date"]
     )
     if "latest_date" in value:
         import capo_swf.types.timestamp
 
-        out["latestDate"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
+        out["latestDate"] = capo_swf.types.timestamp._serialize_aws_json_1_0(
             value["latest_date"]
         )
     return out

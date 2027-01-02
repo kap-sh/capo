@@ -17,34 +17,34 @@ class GetPlayerConnectionDetailsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPlayerConnectionDetailsInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPlayerConnectionDetailsInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
     if "player_ids" in value:
         import capo_gamelift.types.player_id_list
 
-        out["PlayerIds"] = capo_gamelift.types.player_id_list.serialize_aws_json_1_1(
+        out["PlayerIds"] = capo_gamelift.types.player_id_list._serialize_aws_json_1_1(
             value["player_ids"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPlayerConnectionDetailsInput) -> dict:
+def _serialize_cbor(value: GetPlayerConnectionDetailsInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
     if "player_ids" in value:
         import capo_gamelift.types.player_id_list
 
-        out["PlayerIds"] = capo_gamelift.types.player_id_list.serialize_cbor(
+        out["PlayerIds"] = capo_gamelift.types.player_id_list._serialize_cbor(
             value["player_ids"]
         )
     return out
 
 
-def redact_sensitive(value: GetPlayerConnectionDetailsInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlayerConnectionDetailsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_ids" in value:
         out["player_ids"] = "*** Sensitive Data Redacted ***"

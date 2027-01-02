@@ -11,12 +11,12 @@ AntennaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AntennaList:
+def _deserialize_json(data: list) -> AntennaList:
     import capo_groundstation.types.antenna_list_item
 
     out: AntennaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_groundstation.types.antenna_list_item.deserialize_json(item))
+        out.append(capo_groundstation.types.antenna_list_item._deserialize_json(item))
     return out

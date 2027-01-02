@@ -11,7 +11,7 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimension) -> dict:
+def _serialize_json(value: Dimension) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]

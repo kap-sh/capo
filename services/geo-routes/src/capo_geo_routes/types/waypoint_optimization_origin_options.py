@@ -14,7 +14,7 @@ class WaypointOptimizationOriginOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationOriginOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationOriginOptions) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]

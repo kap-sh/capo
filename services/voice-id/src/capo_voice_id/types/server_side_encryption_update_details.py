@@ -22,7 +22,7 @@ class ServerSideEncryptionUpdateDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServerSideEncryptionUpdateDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ServerSideEncryptionUpdateDetails:
     out: ServerSideEncryptionUpdateDetails = {}  # type: ignore[typeddict-item]
     if data.get("OldKmsKeyId") is not None:
         out["old_kms_key_id"] = data["OldKmsKeyId"]

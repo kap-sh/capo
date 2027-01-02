@@ -47,13 +47,13 @@ class DomainSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainSettings) -> dict:
+def _serialize_aws_json_1_1(value: DomainSettings) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_sagemaker.types.domain_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.domain_security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.domain_security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.r_studio_server_pro_domain_settings
 
         out["RStudioServerProDomainSettings"] = (
-            capo_sagemaker.types.r_studio_server_pro_domain_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_domain_settings._serialize_aws_json_1_1(
                 value["r_studio_server_pro_domain_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.execution_role_identity_config
 
         out["ExecutionRoleIdentityConfig"] = (
-            capo_sagemaker.types.execution_role_identity_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_identity_config._serialize_aws_json_1_1(
                 value["execution_role_identity_config"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.trusted_identity_propagation_settings
 
         out["TrustedIdentityPropagationSettings"] = (
-            capo_sagemaker.types.trusted_identity_propagation_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.trusted_identity_propagation_settings._serialize_aws_json_1_1(
                 value["trusted_identity_propagation_settings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.docker_settings
 
         out["DockerSettings"] = (
-            capo_sagemaker.types.docker_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.docker_settings._serialize_aws_json_1_1(
                 value["docker_settings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.amazon_q_settings
 
         out["AmazonQSettings"] = (
-            capo_sagemaker.types.amazon_q_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.amazon_q_settings._serialize_aws_json_1_1(
                 value["amazon_q_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.unified_studio_settings
 
         out["UnifiedStudioSettings"] = (
-            capo_sagemaker.types.unified_studio_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.unified_studio_settings._serialize_aws_json_1_1(
                 value["unified_studio_settings"]
             )
         )
@@ -109,20 +109,20 @@ def serialize_aws_json_1_1(value: DomainSettings) -> dict:
         import capo_sagemaker.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_sagemaker.types.ip_address_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DomainSettings:
     out: DomainSettings = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_sagemaker.types.domain_security_group_ids
 
         out["security_group_ids"] = (
-            capo_sagemaker.types.domain_security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.domain_security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.r_studio_server_pro_domain_settings
 
         out["r_studio_server_pro_domain_settings"] = (
-            capo_sagemaker.types.r_studio_server_pro_domain_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_domain_settings._deserialize_aws_json_1_1(
                 data["RStudioServerProDomainSettings"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.execution_role_identity_config
 
         out["execution_role_identity_config"] = (
-            capo_sagemaker.types.execution_role_identity_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_identity_config._deserialize_aws_json_1_1(
                 data["ExecutionRoleIdentityConfig"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.trusted_identity_propagation_settings
 
         out["trusted_identity_propagation_settings"] = (
-            capo_sagemaker.types.trusted_identity_propagation_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trusted_identity_propagation_settings._deserialize_aws_json_1_1(
                 data["TrustedIdentityPropagationSettings"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.docker_settings
 
         out["docker_settings"] = (
-            capo_sagemaker.types.docker_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.docker_settings._deserialize_aws_json_1_1(
                 data["DockerSettings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.amazon_q_settings
 
         out["amazon_q_settings"] = (
-            capo_sagemaker.types.amazon_q_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.amazon_q_settings._deserialize_aws_json_1_1(
                 data["AmazonQSettings"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.unified_studio_settings
 
         out["unified_studio_settings"] = (
-            capo_sagemaker.types.unified_studio_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.unified_studio_settings._deserialize_aws_json_1_1(
                 data["UnifiedStudioSettings"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSettings:
         import capo_sagemaker.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_sagemaker.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )

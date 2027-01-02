@@ -52,7 +52,7 @@ class GameServerContainerDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_dependency_list
 
         out["DependsOn"] = (
-            capo_gamelift.types.container_dependency_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_dependency_list._serialize_aws_json_1_1(
                 value["depends_on"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_mount_point_list
 
         out["MountPoints"] = (
-            capo_gamelift.types.container_mount_point_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_mount_point_list._serialize_aws_json_1_1(
                 value["mount_points"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_environment_list
 
         out["EnvironmentOverride"] = (
-            capo_gamelift.types.container_environment_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_environment_list._serialize_aws_json_1_1(
                 value["environment_override"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_port_configuration
 
         out["PortConfiguration"] = (
-            capo_gamelift.types.container_port_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.container_port_configuration._serialize_aws_json_1_1(
                 value["port_configuration"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.linux_capabilities
 
         out["LinuxCapabilities"] = (
-            capo_gamelift.types.linux_capabilities.serialize_aws_json_1_1(
+            capo_gamelift.types.linux_capabilities._serialize_aws_json_1_1(
                 value["linux_capabilities"]
             )
         )
@@ -114,21 +114,23 @@ def serialize_aws_json_1_1(value: GameServerContainerDefinitionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
+def _serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
     if "depends_on" in value:
         import capo_gamelift.types.container_dependency_list
 
-        out["DependsOn"] = capo_gamelift.types.container_dependency_list.serialize_cbor(
-            value["depends_on"]
+        out["DependsOn"] = (
+            capo_gamelift.types.container_dependency_list._serialize_cbor(
+                value["depends_on"]
+            )
         )
     if "mount_points" in value:
         import capo_gamelift.types.container_mount_point_list
 
         out["MountPoints"] = (
-            capo_gamelift.types.container_mount_point_list.serialize_cbor(
+            capo_gamelift.types.container_mount_point_list._serialize_cbor(
                 value["mount_points"]
             )
         )
@@ -136,7 +138,7 @@ def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_environment_list
 
         out["EnvironmentOverride"] = (
-            capo_gamelift.types.container_environment_list.serialize_cbor(
+            capo_gamelift.types.container_environment_list._serialize_cbor(
                 value["environment_override"]
             )
         )
@@ -146,7 +148,7 @@ def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.container_port_configuration
 
         out["PortConfiguration"] = (
-            capo_gamelift.types.container_port_configuration.serialize_cbor(
+            capo_gamelift.types.container_port_configuration._serialize_cbor(
                 value["port_configuration"]
             )
         )
@@ -156,7 +158,7 @@ def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
         import capo_gamelift.types.linux_capabilities
 
         out["LinuxCapabilities"] = (
-            capo_gamelift.types.linux_capabilities.serialize_cbor(
+            capo_gamelift.types.linux_capabilities._serialize_cbor(
                 value["linux_capabilities"]
             )
         )
@@ -165,13 +167,13 @@ def serialize_cbor(value: GameServerContainerDefinitionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GameServerContainerDefinitionInput) -> dict[str, Any]:
+def _redact_sensitive(value: GameServerContainerDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "port_configuration" in value:
         import capo_gamelift.types.container_port_configuration
 
         out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.redact_sensitive(
+            capo_gamelift.types.container_port_configuration._redact_sensitive(
                 value["port_configuration"]
             )
         )

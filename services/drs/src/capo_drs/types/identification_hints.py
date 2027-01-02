@@ -21,7 +21,7 @@ class IdentificationHints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentificationHints:
+def _deserialize_json(data: dict) -> IdentificationHints:
     out: IdentificationHints = {}  # type: ignore[typeddict-item]
     if data.get("fqdn") is not None:
         out["fqdn"] = data["fqdn"]

@@ -8,6 +8,6 @@ class UpdateSensitivityInspectionTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSensitivityInspectionTemplateResponse:
+def _deserialize_json(data: dict) -> UpdateSensitivityInspectionTemplateResponse:
     out: UpdateSensitivityInspectionTemplateResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,7 +17,7 @@ class PutS3AccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutS3AccessPolicyRequest) -> dict:
+def _serialize_json(value: PutS3AccessPolicyRequest) -> dict:
     out: dict = {}
     out["s3AccessPolicy"] = value["s3_access_policy"]
     return out

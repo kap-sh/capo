@@ -59,7 +59,7 @@ class GetModelMonitorConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
     out: GetModelMonitorConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigArn") is not None:
         out["model_monitor_config_arn"] = data["ModelMonitorConfigArn"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
         import capo_sagemaker.types.monitoring_source
 
         out["monitoring_source"] = (
-            capo_sagemaker.types.monitoring_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_source._deserialize_aws_json_1_1(
                 data["MonitoringSource"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
         import capo_sagemaker.types.evaluation_config
 
         out["evaluation_config"] = (
-            capo_sagemaker.types.evaluation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.evaluation_config._deserialize_aws_json_1_1(
                 data["EvaluationConfig"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
         import capo_sagemaker.types.model_monitor_schedule_config
 
         out["schedule_config"] = (
-            capo_sagemaker.types.model_monitor_schedule_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_schedule_config._deserialize_aws_json_1_1(
                 data["ScheduleConfig"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
         import capo_sagemaker.types.model_monitor_config_status
 
         out["status"] = (
-            capo_sagemaker.types.model_monitor_config_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_config_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -106,13 +106,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
     if data.get("CreatedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["created_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["updated_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

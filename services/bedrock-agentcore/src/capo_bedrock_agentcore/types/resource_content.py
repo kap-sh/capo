@@ -22,13 +22,13 @@ class ResourceContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceContent:
+def _deserialize_json(data: dict) -> ResourceContent:
     out: ResourceContent = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.resource_content_type
 
         out["type"] = (
-            capo_bedrock_agentcore.types.resource_content_type.deserialize_json(
+            capo_bedrock_agentcore.types.resource_content_type._deserialize_json(
                 data["type"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ResourceContent:
     if data.get("blob") is not None:
         import capo_bedrock_agentcore.types._prelude.blob
 
-        out["blob"] = capo_bedrock_agentcore.types._prelude.blob.deserialize_json(
+        out["blob"] = capo_bedrock_agentcore.types._prelude.blob._deserialize_json(
             data["blob"]
         )
     return out

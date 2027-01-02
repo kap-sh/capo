@@ -16,24 +16,26 @@ class RuleGroupVariablesPortSetsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupVariablesPortSetsDetails) -> dict:
+def _serialize_json(value: RuleGroupVariablesPortSetsDetails) -> dict:
     out: dict = {}
     if "definition" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Definition"] = capo_securityhub.types.non_empty_string_list.serialize_json(
-            value["definition"]
+        out["Definition"] = (
+            capo_securityhub.types.non_empty_string_list._serialize_json(
+                value["definition"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupVariablesPortSetsDetails:
+def _deserialize_json(data: dict) -> RuleGroupVariablesPortSetsDetails:
     out: RuleGroupVariablesPortSetsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Definition") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["definition"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Definition"]
             )
         )

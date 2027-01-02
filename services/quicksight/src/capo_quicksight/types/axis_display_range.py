@@ -21,32 +21,34 @@ class AxisDisplayRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisDisplayRange) -> dict:
+def _serialize_json(value: AxisDisplayRange) -> dict:
     out: dict = {}
     if "min_max" in value:
         import capo_quicksight.types.axis_display_min_max_range
 
-        out["MinMax"] = capo_quicksight.types.axis_display_min_max_range.serialize_json(
-            value["min_max"]
+        out["MinMax"] = (
+            capo_quicksight.types.axis_display_min_max_range._serialize_json(
+                value["min_max"]
+            )
         )
     if "data_driven" in value:
         import capo_quicksight.types.axis_display_data_driven_range
 
         out["DataDriven"] = (
-            capo_quicksight.types.axis_display_data_driven_range.serialize_json(
+            capo_quicksight.types.axis_display_data_driven_range._serialize_json(
                 value["data_driven"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AxisDisplayRange:
+def _deserialize_json(data: dict) -> AxisDisplayRange:
     out: AxisDisplayRange = {}  # type: ignore[typeddict-item]
     if data.get("MinMax") is not None:
         import capo_quicksight.types.axis_display_min_max_range
 
         out["min_max"] = (
-            capo_quicksight.types.axis_display_min_max_range.deserialize_json(
+            capo_quicksight.types.axis_display_min_max_range._deserialize_json(
                 data["MinMax"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> AxisDisplayRange:
         import capo_quicksight.types.axis_display_data_driven_range
 
         out["data_driven"] = (
-            capo_quicksight.types.axis_display_data_driven_range.deserialize_json(
+            capo_quicksight.types.axis_display_data_driven_range._deserialize_json(
                 data["DataDriven"]
             )
         )

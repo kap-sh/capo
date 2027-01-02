@@ -31,7 +31,7 @@ class CreateLookupTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLookupTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLookupTableRequest) -> dict:
     out: dict = {}
     out["lookupTableName"] = value["lookup_table_name"]
     if "description" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateLookupTableRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

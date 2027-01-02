@@ -48,7 +48,7 @@ class UpdateResolverEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResolverEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResolverEndpointRequest) -> dict:
     out: dict = {}
     out["ResolverEndpointId"] = value["resolver_endpoint_id"]
     if "name" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateResolverEndpointRequest) -> dict:
         import capo_route53resolver.types.resolver_endpoint_type
 
         out["ResolverEndpointType"] = (
-            capo_route53resolver.types.resolver_endpoint_type.serialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_endpoint_type._serialize_aws_json_1_1(
                 value["resolver_endpoint_type"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateResolverEndpointRequest) -> dict:
         import capo_route53resolver.types.update_ip_addresses
 
         out["UpdateIpAddresses"] = (
-            capo_route53resolver.types.update_ip_addresses.serialize_aws_json_1_1(
+            capo_route53resolver.types.update_ip_addresses._serialize_aws_json_1_1(
                 value["update_ip_addresses"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: UpdateResolverEndpointRequest) -> dict:
         import capo_route53resolver.types.protocol_list
 
         out["Protocols"] = (
-            capo_route53resolver.types.protocol_list.serialize_aws_json_1_1(
+            capo_route53resolver.types.protocol_list._serialize_aws_json_1_1(
                 value["protocols"]
             )
         )

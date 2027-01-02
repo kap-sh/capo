@@ -11,7 +11,7 @@ AssessmentReportsMetadata: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentReportsMetadata:
+def _deserialize_json(data: list) -> AssessmentReportsMetadata:
     import capo_auditmanager.types.assessment_report_metadata
 
     out: AssessmentReportsMetadata = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AssessmentReportsMetadata:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_report_metadata.deserialize_json(item)
+            capo_auditmanager.types.assessment_report_metadata._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AssessmentReportsMetadata) -> list[Any]:
+def _redact_sensitive(value: AssessmentReportsMetadata) -> list[Any]:
     import capo_auditmanager.types.assessment_report_metadata
 
     return [
-        capo_auditmanager.types.assessment_report_metadata.redact_sensitive(item)
+        capo_auditmanager.types.assessment_report_metadata._redact_sensitive(item)
         for item in value
     ]

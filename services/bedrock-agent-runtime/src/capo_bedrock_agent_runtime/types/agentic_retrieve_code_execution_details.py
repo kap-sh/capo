@@ -16,13 +16,13 @@ class AgenticRetrieveCodeExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveCodeExecutionDetails:
+def _deserialize_json(data: dict) -> AgenticRetrieveCodeExecutionDetails:
     out: AgenticRetrieveCodeExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("documents") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document_list
 
         out["documents"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document_list._deserialize_json(
                 data["documents"]
             )
         )

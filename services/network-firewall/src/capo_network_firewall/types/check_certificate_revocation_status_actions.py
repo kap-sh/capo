@@ -20,13 +20,13 @@ class CheckCertificateRevocationStatusActions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CheckCertificateRevocationStatusActions) -> dict:
+def _serialize_aws_json_1_0(value: CheckCertificateRevocationStatusActions) -> dict:
     out: dict = {}
     if "revoked_status_action" in value:
         import capo_network_firewall.types.revocation_check_action
 
         out["RevokedStatusAction"] = (
-            capo_network_firewall.types.revocation_check_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.revocation_check_action._serialize_aws_json_1_0(
                 value["revoked_status_action"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: CheckCertificateRevocationStatusActions) -> di
         import capo_network_firewall.types.revocation_check_action
 
         out["UnknownStatusAction"] = (
-            capo_network_firewall.types.revocation_check_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.revocation_check_action._serialize_aws_json_1_0(
                 value["unknown_status_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CheckCertificateRevocationStatusActions:
+def _deserialize_aws_json_1_0(data: dict) -> CheckCertificateRevocationStatusActions:
     out: CheckCertificateRevocationStatusActions = {}  # type: ignore[typeddict-item]
     if data.get("RevokedStatusAction") is not None:
         import capo_network_firewall.types.revocation_check_action
 
         out["revoked_status_action"] = (
-            capo_network_firewall.types.revocation_check_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.revocation_check_action._deserialize_aws_json_1_0(
                 data["RevokedStatusAction"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> CheckCertificateRevocationStatusActi
         import capo_network_firewall.types.revocation_check_action
 
         out["unknown_status_action"] = (
-            capo_network_firewall.types.revocation_check_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.revocation_check_action._deserialize_aws_json_1_0(
                 data["UnknownStatusAction"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_0(data: dict) -> CheckCertificateRevocationStatusActi
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CheckCertificateRevocationStatusActions) -> dict:
+def _serialize_cbor(value: CheckCertificateRevocationStatusActions) -> dict:
     out: dict = {}
     if "revoked_status_action" in value:
         import capo_network_firewall.types.revocation_check_action
 
         out["RevokedStatusAction"] = (
-            capo_network_firewall.types.revocation_check_action.serialize_cbor(
+            capo_network_firewall.types.revocation_check_action._serialize_cbor(
                 value["revoked_status_action"]
             )
         )
@@ -77,20 +77,20 @@ def serialize_cbor(value: CheckCertificateRevocationStatusActions) -> dict:
         import capo_network_firewall.types.revocation_check_action
 
         out["UnknownStatusAction"] = (
-            capo_network_firewall.types.revocation_check_action.serialize_cbor(
+            capo_network_firewall.types.revocation_check_action._serialize_cbor(
                 value["unknown_status_action"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CheckCertificateRevocationStatusActions:
+def _deserialize_cbor(data: dict) -> CheckCertificateRevocationStatusActions:
     out: CheckCertificateRevocationStatusActions = {}  # type: ignore[typeddict-item]
     if data.get("RevokedStatusAction") is not None:
         import capo_network_firewall.types.revocation_check_action
 
         out["revoked_status_action"] = (
-            capo_network_firewall.types.revocation_check_action.deserialize_cbor(
+            capo_network_firewall.types.revocation_check_action._deserialize_cbor(
                 data["RevokedStatusAction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_cbor(data: dict) -> CheckCertificateRevocationStatusActions:
         import capo_network_firewall.types.revocation_check_action
 
         out["unknown_status_action"] = (
-            capo_network_firewall.types.revocation_check_action.deserialize_cbor(
+            capo_network_firewall.types.revocation_check_action._deserialize_cbor(
                 data["UnknownStatusAction"]
             )
         )

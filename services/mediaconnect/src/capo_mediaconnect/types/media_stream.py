@@ -33,13 +33,13 @@ class MediaStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaStream:
+def _deserialize_json(data: dict) -> MediaStream:
     out: MediaStream = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_mediaconnect.types.media_stream_attributes
 
         out["attributes"] = (
-            capo_mediaconnect.types.media_stream_attributes.deserialize_json(
+            capo_mediaconnect.types.media_stream_attributes._deserialize_json(
                 data["attributes"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MediaStream:
         import capo_mediaconnect.types.media_stream_type
 
         out["media_stream_type"] = (
-            capo_mediaconnect.types.media_stream_type.deserialize_json(
+            capo_mediaconnect.types.media_stream_type._deserialize_json(
                 data["mediaStreamType"]
             )
         )

@@ -17,7 +17,7 @@ class DeleteDataAutomationProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataAutomationProjectResponse:
+def _deserialize_json(data: dict) -> DeleteDataAutomationProjectResponse:
     out: DeleteDataAutomationProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:
         out["project_arn"] = data["projectArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteDataAutomationProjectResponse:
         import capo_bedrock_data_automation.types.data_automation_project_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_project_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_status._deserialize_json(
                 data["status"]
             )
         )

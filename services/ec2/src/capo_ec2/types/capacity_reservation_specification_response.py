@@ -23,14 +23,14 @@ class CapacityReservationSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationSpecificationResponse:
     out: CapacityReservationSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_preference = el.find("capacityReservationPreference")
     if child_capacity_reservation_preference is not None:
         import capo_ec2.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_ec2.types.capacity_reservation_preference.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_preference._deserialize_ec2_query(
                 child_capacity_reservation_preference
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationSpecificationRespon
         import capo_ec2.types.capacity_reservation_target_response
 
         out["capacity_reservation_target"] = (
-            capo_ec2.types.capacity_reservation_target_response.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_target_response._deserialize_ec2_query(
                 child_capacity_reservation_target
             )
         )

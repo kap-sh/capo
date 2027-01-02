@@ -21,14 +21,14 @@ class OriginShield(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginShield, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginShield, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
     if "origin_shield_region" in value:
         SubElement(el, "OriginShieldRegion").text = str(value["origin_shield_region"])
 
 
-def deserialize_xml(el: Element) -> OriginShield:
+def _deserialize_xml(el: Element) -> OriginShield:
     out: OriginShield = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

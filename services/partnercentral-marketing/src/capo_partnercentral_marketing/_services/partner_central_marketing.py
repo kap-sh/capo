@@ -206,7 +206,7 @@ class PartnerCentralMarketingClient:
         # resources
         self.campaign_resource = CampaignResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -280,11 +280,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.create_social_connection_authorization_url_response
 
-            return capo_partnercentral_marketing.types.create_social_connection_authorization_url_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.create_social_connection_authorization_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSocialConnectionAuthorizationUrl", redact_output=_redact_output
@@ -340,7 +340,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSocialConnection")
         )
         input_: capo_partnercentral_marketing.types.delete_social_connection_request.DeleteSocialConnectionRequest = {
@@ -405,11 +405,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_template_response
 
-            return capo_partnercentral_marketing.types.get_campaign_template_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCampaignTemplate", redact_output=_redact_output),
         )
@@ -476,11 +476,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.list_social_connections_response
 
-            return capo_partnercentral_marketing.types.list_social_connections_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.list_social_connections_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSocialConnections", redact_output=_redact_output),
         )
@@ -568,7 +568,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_marketing.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -667,7 +667,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchCampaignTemplates")
         )
         input_: capo_partnercentral_marketing.types.search_campaign_templates_request.SearchCampaignTemplatesRequest = {
@@ -802,7 +802,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_marketing.types.tag_resource_request.TagResourceRequest = {
@@ -855,7 +855,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_marketing.types.untag_resource_request.UntagResourceRequest = {
@@ -969,11 +969,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.create_campaign_request
 
-            return capo_partnercentral_marketing.types.create_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -1068,11 +1068,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_response
 
-            return capo_partnercentral_marketing.types.get_campaign_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -1190,11 +1190,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_request
 
-            return capo_partnercentral_marketing.types.update_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -1282,7 +1282,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -1366,7 +1366,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_partnercentral_marketing.types.list_campaigns_request.ListCampaignsRequest = {
@@ -1486,7 +1486,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.batch_create_campaign_asset_request.BatchCreateCampaignAssetRequest = {
@@ -1542,7 +1542,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.deactivate_campaign_asset_request.DeactivateCampaignAssetRequest = {
@@ -1601,7 +1601,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_asset_request.DeleteCampaignAssetRequest = {
@@ -1666,11 +1666,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_asset_response
 
-            return capo_partnercentral_marketing.types.get_campaign_asset_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_asset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCampaignAsset", redact_output=_redact_output),
         )
@@ -1729,7 +1729,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_activation_task_request.GetCampaignAssetActivationTaskRequest = {
@@ -1783,7 +1783,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_export_task_request.GetCampaignAssetExportTaskRequest = {
@@ -1849,7 +1849,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaignAssets")
         )
         input_: capo_partnercentral_marketing.types.list_campaign_assets_request.ListCampaignAssetsRequest = {
@@ -1953,7 +1953,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_activation_task_request.StartCampaignAssetActivationTaskRequest = {
@@ -2013,7 +2013,7 @@ class PartnerCentralMarketingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_export_task_request.StartCampaignAssetExportTaskRequest = {
@@ -2122,11 +2122,11 @@ class PartnerCentralMarketingClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_asset_request
 
-            return capo_partnercentral_marketing.types.update_campaign_asset_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_asset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaignAsset", redact_input=_redact_input),
         )

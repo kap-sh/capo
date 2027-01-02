@@ -19,13 +19,13 @@ class RequestUploadCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RequestUploadCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RequestUploadCredentialsOutput:
     out: RequestUploadCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("UploadCredentials") is not None:
         import capo_gamelift.types.aws_credentials
 
         out["upload_credentials"] = (
-            capo_gamelift.types.aws_credentials.deserialize_aws_json_1_1(
+            capo_gamelift.types.aws_credentials._deserialize_aws_json_1_1(
                 data["UploadCredentials"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestUploadCredentialsOutput:
         import capo_gamelift.types.s3_location
 
         out["storage_location"] = (
-            capo_gamelift.types.s3_location.deserialize_aws_json_1_1(
+            capo_gamelift.types.s3_location._deserialize_aws_json_1_1(
                 data["StorageLocation"]
             )
         )
@@ -41,26 +41,26 @@ def deserialize_aws_json_1_1(data: dict) -> RequestUploadCredentialsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RequestUploadCredentialsOutput:
+def _deserialize_cbor(data: dict) -> RequestUploadCredentialsOutput:
     out: RequestUploadCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("UploadCredentials") is not None:
         import capo_gamelift.types.aws_credentials
 
         out["upload_credentials"] = (
-            capo_gamelift.types.aws_credentials.deserialize_cbor(
+            capo_gamelift.types.aws_credentials._deserialize_cbor(
                 data["UploadCredentials"]
             )
         )
     if data.get("StorageLocation") is not None:
         import capo_gamelift.types.s3_location
 
-        out["storage_location"] = capo_gamelift.types.s3_location.deserialize_cbor(
+        out["storage_location"] = capo_gamelift.types.s3_location._deserialize_cbor(
             data["StorageLocation"]
         )
     return out
 
 
-def redact_sensitive(value: RequestUploadCredentialsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: RequestUploadCredentialsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upload_credentials" in value:
         out["upload_credentials"] = "*** Sensitive Data Redacted ***"

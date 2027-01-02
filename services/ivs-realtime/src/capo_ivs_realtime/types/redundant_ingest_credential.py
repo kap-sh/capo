@@ -17,7 +17,7 @@ class RedundantIngestCredential(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedundantIngestCredential:
+def _deserialize_json(data: dict) -> RedundantIngestCredential:
     out: RedundantIngestCredential = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:
         out["participant_id"] = data["participantId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> RedundantIngestCredential:
     return out
 
 
-def redact_sensitive(value: RedundantIngestCredential) -> dict[str, Any]:
+def _redact_sensitive(value: RedundantIngestCredential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_key" in value:
         out["stream_key"] = "*** Sensitive Data Redacted ***"

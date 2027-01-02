@@ -16,7 +16,7 @@ class PutSipMediaApplicationAlexaSkillConfigurationResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> PutSipMediaApplicationAlexaSkillConfigurationResponse:
     out: PutSipMediaApplicationAlexaSkillConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -24,14 +24,14 @@ def deserialize_json(
         import capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration
 
         out["sip_media_application_alexa_skill_configuration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration._deserialize_json(
                 data["SipMediaApplicationAlexaSkillConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PutSipMediaApplicationAlexaSkillConfigurationResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -39,7 +39,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration
 
         out["sip_media_application_alexa_skill_configuration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.redact_sensitive(
+            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration._redact_sensitive(
                 value["sip_media_application_alexa_skill_configuration"]
             )
         )

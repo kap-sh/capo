@@ -24,7 +24,7 @@ class DomainDeliverabilityTrackingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
+def _serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -32,7 +32,7 @@ def serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
         import capo_pinpoint_email.types.timestamp
 
         out["SubscriptionStartDate"] = (
-            capo_pinpoint_email.types.timestamp.serialize_json(
+            capo_pinpoint_email.types.timestamp._serialize_json(
                 value["subscription_start_date"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: DomainDeliverabilityTrackingOption) -> dict:
         import capo_pinpoint_email.types.inbox_placement_tracking_option
 
         out["InboxPlacementTrackingOption"] = (
-            capo_pinpoint_email.types.inbox_placement_tracking_option.serialize_json(
+            capo_pinpoint_email.types.inbox_placement_tracking_option._serialize_json(
                 value["inbox_placement_tracking_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
+def _deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
     out: DomainDeliverabilityTrackingOption = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
         import capo_pinpoint_email.types.timestamp
 
         out["subscription_start_date"] = (
-            capo_pinpoint_email.types.timestamp.deserialize_json(
+            capo_pinpoint_email.types.timestamp._deserialize_json(
                 data["SubscriptionStartDate"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DomainDeliverabilityTrackingOption:
         import capo_pinpoint_email.types.inbox_placement_tracking_option
 
         out["inbox_placement_tracking_option"] = (
-            capo_pinpoint_email.types.inbox_placement_tracking_option.deserialize_json(
+            capo_pinpoint_email.types.inbox_placement_tracking_option._deserialize_json(
                 data["InboxPlacementTrackingOption"]
             )
         )

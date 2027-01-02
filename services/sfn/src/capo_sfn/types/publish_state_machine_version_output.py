@@ -17,12 +17,12 @@ class PublishStateMachineVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PublishStateMachineVersionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PublishStateMachineVersionOutput:
     out: PublishStateMachineVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("creationDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["creation_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     else:

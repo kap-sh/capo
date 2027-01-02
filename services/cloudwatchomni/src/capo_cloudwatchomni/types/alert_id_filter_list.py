@@ -9,5 +9,5 @@ AlertIdFilterList: TypeAlias = list["capo_cloudwatchomni.types.alert_id.AlertId"
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertIdFilterList) -> list:
+def _serialize_cbor(value: AlertIdFilterList) -> list:
     return list(value)

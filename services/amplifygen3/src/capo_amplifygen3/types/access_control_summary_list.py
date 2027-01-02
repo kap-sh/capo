@@ -11,12 +11,14 @@ AccessControlSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessControlSummaryList:
+def _deserialize_json(data: list) -> AccessControlSummaryList:
     import capo_amplifygen3.types.access_control_summary
 
     out: AccessControlSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.access_control_summary.deserialize_json(item))
+        out.append(
+            capo_amplifygen3.types.access_control_summary._deserialize_json(item)
+        )
     return out

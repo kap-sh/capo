@@ -27,23 +27,23 @@ class CreateBucketConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateBucketConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateBucketConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "location_constraint" in value:
         import capo_s3.types.bucket_location_constraint
 
-        capo_s3.types.bucket_location_constraint.serialize_xml(
+        capo_s3.types.bucket_location_constraint._serialize_xml(
             value["location_constraint"], el, "LocationConstraint"
         )
     if "location" in value:
         import capo_s3.types.location_info
 
-        capo_s3.types.location_info.serialize_xml(value["location"], el, "Location")
+        capo_s3.types.location_info._serialize_xml(value["location"], el, "Location")
     if "bucket" in value:
         import capo_s3.types.bucket_info
 
-        capo_s3.types.bucket_info.serialize_xml(value["bucket"], el, "Bucket")
+        capo_s3.types.bucket_info._serialize_xml(value["bucket"], el, "Bucket")
     if "tags" in value:
         import capo_s3.types.tag_set
 
-        capo_s3.types.tag_set.serialize_xml(value["tags"], el, "Tags")
+        capo_s3.types.tag_set._serialize_xml(value["tags"], el, "Tags")

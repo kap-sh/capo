@@ -29,19 +29,19 @@ class NielsenWatermarksSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenWatermarksSettings) -> dict:
+def _serialize_json(value: NielsenWatermarksSettings) -> dict:
     out: dict = {}
     if "nielsen_cbet_settings" in value:
         import capo_medialive.types.nielsen_cbet
 
-        out["nielsenCbetSettings"] = capo_medialive.types.nielsen_cbet.serialize_json(
+        out["nielsenCbetSettings"] = capo_medialive.types.nielsen_cbet._serialize_json(
             value["nielsen_cbet_settings"]
         )
     if "nielsen_distribution_type" in value:
         import capo_medialive.types.nielsen_watermarks_distribution_types
 
         out["nielsenDistributionType"] = (
-            capo_medialive.types.nielsen_watermarks_distribution_types.serialize_json(
+            capo_medialive.types.nielsen_watermarks_distribution_types._serialize_json(
                 value["nielsen_distribution_type"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: NielsenWatermarksSettings) -> dict:
         import capo_medialive.types.nielsen_naes_ii_nw
 
         out["nielsenNaesIiNwSettings"] = (
-            capo_medialive.types.nielsen_naes_ii_nw.serialize_json(
+            capo_medialive.types.nielsen_naes_ii_nw._serialize_json(
                 value["nielsen_naes_ii_nw_settings"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_json(value: NielsenWatermarksSettings) -> dict:
         import capo_medialive.types.nielsen_nw_only
 
         out["nielsenNwOnlySettings"] = (
-            capo_medialive.types.nielsen_nw_only.serialize_json(
+            capo_medialive.types.nielsen_nw_only._serialize_json(
                 value["nielsen_nw_only_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NielsenWatermarksSettings:
+def _deserialize_json(data: dict) -> NielsenWatermarksSettings:
     out: NielsenWatermarksSettings = {}  # type: ignore[typeddict-item]
     if data.get("nielsenCbetSettings") is not None:
         import capo_medialive.types.nielsen_cbet
 
         out["nielsen_cbet_settings"] = (
-            capo_medialive.types.nielsen_cbet.deserialize_json(
+            capo_medialive.types.nielsen_cbet._deserialize_json(
                 data["nielsenCbetSettings"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> NielsenWatermarksSettings:
         import capo_medialive.types.nielsen_watermarks_distribution_types
 
         out["nielsen_distribution_type"] = (
-            capo_medialive.types.nielsen_watermarks_distribution_types.deserialize_json(
+            capo_medialive.types.nielsen_watermarks_distribution_types._deserialize_json(
                 data["nielsenDistributionType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> NielsenWatermarksSettings:
         import capo_medialive.types.nielsen_naes_ii_nw
 
         out["nielsen_naes_ii_nw_settings"] = (
-            capo_medialive.types.nielsen_naes_ii_nw.deserialize_json(
+            capo_medialive.types.nielsen_naes_ii_nw._deserialize_json(
                 data["nielsenNaesIiNwSettings"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> NielsenWatermarksSettings:
         import capo_medialive.types.nielsen_nw_only
 
         out["nielsen_nw_only_settings"] = (
-            capo_medialive.types.nielsen_nw_only.deserialize_json(
+            capo_medialive.types.nielsen_nw_only._deserialize_json(
                 data["nielsenNwOnlySettings"]
             )
         )

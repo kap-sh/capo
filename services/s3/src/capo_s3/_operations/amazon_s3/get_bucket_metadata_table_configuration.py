@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_metadata_table_configuration_output.GetBucketMetadataTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["get_bucket_metadata_table_configuration_result"] = (
-            capo_s3.types.get_bucket_metadata_table_configuration_result.deserialize_xml(
+            capo_s3.types.get_bucket_metadata_table_configuration_result._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_metadata_table_configuration_output.GetBucketMetadataTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["get_bucket_metadata_table_configuration_result"] = (
-            capo_s3.types.get_bucket_metadata_table_configuration_result.deserialize_xml(
+            capo_s3.types.get_bucket_metadata_table_configuration_result._deserialize_xml(
                 fromstring(payload)
             )
         )

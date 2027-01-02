@@ -31,7 +31,7 @@ class ImportVolumeTaskDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportVolumeTaskDetails:
+def _deserialize_ec2_query(el: Element) -> ImportVolumeTaskDetails:
     out: ImportVolumeTaskDetails = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> ImportVolumeTaskDetails:
     if child_image is not None:
         import capo_ec2.types.disk_image_description
 
-        out["image"] = capo_ec2.types.disk_image_description.deserialize_ec2_query(
+        out["image"] = capo_ec2.types.disk_image_description._deserialize_ec2_query(
             child_image
         )
     child_volume = el.find("volume")
@@ -57,19 +57,19 @@ def deserialize_ec2_query(el: Element) -> ImportVolumeTaskDetails:
         import capo_ec2.types.disk_image_volume_description
 
         out["volume"] = (
-            capo_ec2.types.disk_image_volume_description.deserialize_ec2_query(
+            capo_ec2.types.disk_image_volume_description._deserialize_ec2_query(
                 child_volume
             )
         )
     return out
 
 
-def redact_sensitive(value: ImportVolumeTaskDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ImportVolumeTaskDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         import capo_ec2.types.disk_image_description
 
-        out["image"] = capo_ec2.types.disk_image_description.redact_sensitive(
+        out["image"] = capo_ec2.types.disk_image_description._redact_sensitive(
             value["image"]
         )
     return out

@@ -9,9 +9,9 @@ UnmatchedSourceFieldsPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnmatchedSourceFieldsPolicy) -> str:
+def _serialize_json(value: UnmatchedSourceFieldsPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UnmatchedSourceFieldsPolicy:
+def _deserialize_json(data: str) -> UnmatchedSourceFieldsPolicy:
     return cast(UnmatchedSourceFieldsPolicy, data)

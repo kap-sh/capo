@@ -56,7 +56,7 @@ class DescribeNodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeNodeResponse:
+def _deserialize_json(data: dict) -> DescribeNodeResponse:
     out: DescribeNodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:
         out["node_id"] = data["NodeId"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DescribeNodeResponse:
     if data.get("NodeInterface") is not None:
         import capo_panorama.types.node_interface
 
-        out["node_interface"] = capo_panorama.types.node_interface.deserialize_json(
+        out["node_interface"] = capo_panorama.types.node_interface._deserialize_json(
             data["NodeInterface"]
         )
     else:
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DescribeNodeResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> DescribeNodeResponse:
     if data.get("LastUpdatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["last_updated_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["last_updated_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:

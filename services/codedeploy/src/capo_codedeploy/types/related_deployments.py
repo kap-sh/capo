@@ -21,7 +21,7 @@ class RelatedDeployments(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelatedDeployments:
+def _deserialize_aws_json_1_1(data: dict) -> RelatedDeployments:
     out: RelatedDeployments = {}  # type: ignore[typeddict-item]
     if data.get("autoUpdateOutdatedInstancesRootDeploymentId") is not None:
         out["auto_update_outdated_instances_root_deployment_id"] = data[
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedDeployments:
         import capo_codedeploy.types.deployments_list
 
         out["auto_update_outdated_instances_deployment_ids"] = (
-            capo_codedeploy.types.deployments_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployments_list._deserialize_aws_json_1_1(
                 data["autoUpdateOutdatedInstancesDeploymentIds"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedDeployments:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RelatedDeployments:
+def _deserialize_cbor(data: dict) -> RelatedDeployments:
     out: RelatedDeployments = {}  # type: ignore[typeddict-item]
     if data.get("autoUpdateOutdatedInstancesRootDeploymentId") is not None:
         out["auto_update_outdated_instances_root_deployment_id"] = data[
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> RelatedDeployments:
         import capo_codedeploy.types.deployments_list
 
         out["auto_update_outdated_instances_deployment_ids"] = (
-            capo_codedeploy.types.deployments_list.deserialize_cbor(
+            capo_codedeploy.types.deployments_list._deserialize_cbor(
                 data["autoUpdateOutdatedInstancesDeploymentIds"]
             )
         )

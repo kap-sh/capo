@@ -19,7 +19,7 @@ class ChannelDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelDestinationConfiguration) -> dict:
+def _serialize_json(value: ChannelDestinationConfiguration) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     if "encoder_configuration_arn" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: ChannelDestinationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ChannelDestinationConfiguration:
+def _deserialize_json(data: dict) -> ChannelDestinationConfiguration:
     out: ChannelDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]

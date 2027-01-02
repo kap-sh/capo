@@ -19,7 +19,7 @@ class BlueprintDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BlueprintDetails:
+def _deserialize_aws_json_1_1(data: dict) -> BlueprintDetails:
     out: BlueprintDetails = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:
         out["blueprint_name"] = data["BlueprintName"]

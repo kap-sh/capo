@@ -17,17 +17,17 @@ class IotTopicPublishAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotTopicPublishAction) -> dict:
+def _serialize_json(value: IotTopicPublishAction) -> dict:
     out: dict = {}
     out["mqttTopic"] = value["mqtt_topic"]
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> IotTopicPublishAction:
+def _deserialize_json(data: dict) -> IotTopicPublishAction:
     out: IotTopicPublishAction = {}  # type: ignore[typeddict-item]
     if data.get("mqttTopic") is not None:
         out["mqtt_topic"] = data["mqttTopic"]
@@ -36,5 +36,7 @@ def deserialize_json(data: dict) -> IotTopicPublishAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

@@ -88,11 +88,11 @@ class PartnerAvailabilitySearchResource:
         ) -> dict[str, Any]:
             import capo_interconnect.types.get_partner_availability_search_response
 
-            return capo_interconnect.types.get_partner_availability_search_response.redact_sensitive(
+            return capo_interconnect.types.get_partner_availability_search_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPartnerAvailabilitySearch", redact_output=_redact_output
@@ -160,7 +160,7 @@ class PartnerAvailabilitySearchResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPartnerAvailabilitySearches")
         )
         input_: capo_interconnect.types.list_partner_availability_searches_request.ListPartnerAvailabilitySearchesRequest = {}
@@ -237,11 +237,11 @@ class AsyncPartnerAvailabilitySearchResource:
         ) -> dict[str, Any]:
             import capo_interconnect.types.get_partner_availability_search_response
 
-            return capo_interconnect.types.get_partner_availability_search_response.redact_sensitive(
+            return capo_interconnect.types.get_partner_availability_search_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPartnerAvailabilitySearch", redact_output=_redact_output
@@ -311,7 +311,7 @@ class AsyncPartnerAvailabilitySearchResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPartnerAvailabilitySearches")
         )
         input_: capo_interconnect.types.list_partner_availability_searches_request.ListPartnerAvailabilitySearchesRequest = {}

@@ -14,19 +14,19 @@ class ConfigurationPolicyAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationPolicyAssociation) -> dict:
+def _serialize_json(value: ConfigurationPolicyAssociation) -> dict:
     out: dict = {}
     if "target" in value:
         import capo_securityhub.types.target
 
-        out["Target"] = capo_securityhub.types.target.serialize_json(value["target"])
+        out["Target"] = capo_securityhub.types.target._serialize_json(value["target"])
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationPolicyAssociation:
+def _deserialize_json(data: dict) -> ConfigurationPolicyAssociation:
     out: ConfigurationPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_securityhub.types.target
 
-        out["target"] = capo_securityhub.types.target.deserialize_json(data["Target"])
+        out["target"] = capo_securityhub.types.target._deserialize_json(data["Target"])
     return out

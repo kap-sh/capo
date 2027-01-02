@@ -22,7 +22,7 @@ class DBParameterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBParameterGroup:
+def _deserialize_query(el: Element) -> DBParameterGroup:
     out: DBParameterGroup = {}  # type: ignore[typeddict-item]
     child_db_parameter_group_name = el.find("DBParameterGroupName")
     if child_db_parameter_group_name is not None:

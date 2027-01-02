@@ -9,21 +9,21 @@ ThreatList: TypeAlias = list["capo_securityhub.types.threat.Threat"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatList) -> list:
+def _serialize_json(value: ThreatList) -> list:
     import capo_securityhub.types.threat
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.threat.serialize_json(item))
+        out.append(capo_securityhub.types.threat._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ThreatList:
+def _deserialize_json(data: list) -> ThreatList:
     import capo_securityhub.types.threat
 
     out: ThreatList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.threat.deserialize_json(item))
+        out.append(capo_securityhub.types.threat._deserialize_json(item))
     return out

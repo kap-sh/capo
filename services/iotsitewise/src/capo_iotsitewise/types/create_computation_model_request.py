@@ -31,7 +31,7 @@ class CreateComputationModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComputationModelRequest) -> dict:
+def _serialize_json(value: CreateComputationModelRequest) -> dict:
     out: dict = {}
     out["computationModelName"] = value["computation_model_name"]
     if "computation_model_description" in value:
@@ -39,14 +39,14 @@ def serialize_json(value: CreateComputationModelRequest) -> dict:
     import capo_iotsitewise.types.computation_model_configuration
 
     out["computationModelConfiguration"] = (
-        capo_iotsitewise.types.computation_model_configuration.serialize_json(
+        capo_iotsitewise.types.computation_model_configuration._serialize_json(
             value["computation_model_configuration"]
         )
     )
     import capo_iotsitewise.types.computation_model_data_binding
 
     out["computationModelDataBinding"] = (
-        capo_iotsitewise.types.computation_model_data_binding.serialize_json(
+        capo_iotsitewise.types.computation_model_data_binding._serialize_json(
             value["computation_model_data_binding"]
         )
     )
@@ -55,5 +55,5 @@ def serialize_json(value: CreateComputationModelRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     return out

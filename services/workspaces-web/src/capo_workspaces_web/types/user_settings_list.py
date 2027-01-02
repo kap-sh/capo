@@ -11,7 +11,7 @@ UserSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserSettingsList:
+def _deserialize_json(data: list) -> UserSettingsList:
     import capo_workspaces_web.types.user_settings_summary
 
     out: UserSettingsList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> UserSettingsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.user_settings_summary.deserialize_json(item)
+            capo_workspaces_web.types.user_settings_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: UserSettingsList) -> list[Any]:
+def _redact_sensitive(value: UserSettingsList) -> list[Any]:
     import capo_workspaces_web.types.user_settings_summary
 
     return [
-        capo_workspaces_web.types.user_settings_summary.redact_sensitive(item)
+        capo_workspaces_web.types.user_settings_summary._redact_sensitive(item)
         for item in value
     ]

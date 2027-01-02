@@ -32,7 +32,7 @@ class PrivatePricingAddendum(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
+def _deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
     out: PrivatePricingAddendum = {}  # type: ignore[typeddict-item]
     if data.get("contractArn") is not None:
         out["contract_arn"] = data["contractArn"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
     if data.get("contractTerm") is not None:
         import capo_billing.types.interval
 
-        out["contract_term"] = capo_billing.types.interval.deserialize_aws_json_1_0(
+        out["contract_term"] = capo_billing.types.interval._deserialize_aws_json_1_0(
             data["contractTerm"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
         import capo_billing.types.account_list
 
         out["eligible_payer_accounts"] = (
-            capo_billing.types.account_list.deserialize_aws_json_1_0(
+            capo_billing.types.account_list._deserialize_aws_json_1_0(
                 data["eligiblePayerAccounts"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
         import capo_billing.types.account_list
 
         out["investment_accounts"] = (
-            capo_billing.types.account_list.deserialize_aws_json_1_0(
+            capo_billing.types.account_list._deserialize_aws_json_1_0(
                 data["investmentAccounts"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
         import capo_billing.types.legal_entities
 
         out["legal_entities"] = (
-            capo_billing.types.legal_entities.deserialize_aws_json_1_0(
+            capo_billing.types.legal_entities._deserialize_aws_json_1_0(
                 data["legalEntities"]
             )
         )
@@ -80,19 +80,19 @@ def deserialize_aws_json_1_0(data: dict) -> PrivatePricingAddendum:
         import capo_billing.types.contract_restrictions
 
         out["contract_restrictions"] = (
-            capo_billing.types.contract_restrictions.deserialize_aws_json_1_0(
+            capo_billing.types.contract_restrictions._deserialize_aws_json_1_0(
                 data["contractRestrictions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PrivatePricingAddendum) -> dict[str, Any]:
+def _redact_sensitive(value: PrivatePricingAddendum) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entities" in value:
         import capo_billing.types.legal_entities
 
-        out["legal_entities"] = capo_billing.types.legal_entities.redact_sensitive(
+        out["legal_entities"] = capo_billing.types.legal_entities._redact_sensitive(
             value["legal_entities"]
         )
     return out

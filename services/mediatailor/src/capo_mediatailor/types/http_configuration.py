@@ -14,13 +14,13 @@ class HttpConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpConfiguration) -> dict:
+def _serialize_json(value: HttpConfiguration) -> dict:
     out: dict = {}
     out["BaseUrl"] = value["base_url"]
     return out
 
 
-def deserialize_json(data: dict) -> HttpConfiguration:
+def _deserialize_json(data: dict) -> HttpConfiguration:
     out: HttpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BaseUrl") is not None:
         out["base_url"] = data["BaseUrl"]

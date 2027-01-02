@@ -71,7 +71,7 @@ class CreateImageBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "iam_role_arn" in value:
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
         import capo_appstream.types.domain_join_info
 
         out["DomainJoinInfo"] = (
-            capo_appstream.types.domain_join_info.serialize_aws_json_1_1(
+            capo_appstream.types.domain_join_info._serialize_aws_json_1_1(
                 value["domain_join_info"]
             )
         )
@@ -108,12 +108,12 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     if "access_endpoints" in value:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._serialize_aws_json_1_1(
                 value["access_endpoints"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
         import capo_appstream.types.volume_config
 
         out["RootVolumeConfig"] = (
-            capo_appstream.types.volume_config.serialize_aws_json_1_1(
+            capo_appstream.types.volume_config._serialize_aws_json_1_1(
                 value["root_volume_config"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
         import capo_appstream.types.string_list
 
         out["SoftwaresToInstall"] = (
-            capo_appstream.types.string_list.serialize_aws_json_1_1(
+            capo_appstream.types.string_list._serialize_aws_json_1_1(
                 value["softwares_to_install"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
         import capo_appstream.types.string_list
 
         out["SoftwaresToUninstall"] = (
-            capo_appstream.types.string_list.serialize_aws_json_1_1(
+            capo_appstream.types.string_list._serialize_aws_json_1_1(
                 value["softwares_to_uninstall"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
         import capo_appstream.types.image_builder_agent_access_config
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.image_builder_agent_access_config.serialize_aws_json_1_1(
+            capo_appstream.types.image_builder_agent_access_config._serialize_aws_json_1_1(
                 value["agent_access_config"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_aws_json_1_1(value: CreateImageBuilderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
+def _serialize_cbor(value: CreateImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -172,7 +172,7 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "iam_role_arn" in value:
@@ -182,7 +182,7 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
     if "domain_join_info" in value:
         import capo_appstream.types.domain_join_info
 
-        out["DomainJoinInfo"] = capo_appstream.types.domain_join_info.serialize_cbor(
+        out["DomainJoinInfo"] = capo_appstream.types.domain_join_info._serialize_cbor(
             value["domain_join_info"]
         )
     if "appstream_agent_version" in value:
@@ -190,19 +190,19 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     if "access_endpoints" in value:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_cbor(
+            capo_appstream.types.access_endpoint_list._serialize_cbor(
                 value["access_endpoints"]
             )
         )
     if "root_volume_config" in value:
         import capo_appstream.types.volume_config
 
-        out["RootVolumeConfig"] = capo_appstream.types.volume_config.serialize_cbor(
+        out["RootVolumeConfig"] = capo_appstream.types.volume_config._serialize_cbor(
             value["root_volume_config"]
         )
     if "disable_imdsv1" in value:
@@ -210,20 +210,20 @@ def serialize_cbor(value: CreateImageBuilderRequest) -> dict:
     if "softwares_to_install" in value:
         import capo_appstream.types.string_list
 
-        out["SoftwaresToInstall"] = capo_appstream.types.string_list.serialize_cbor(
+        out["SoftwaresToInstall"] = capo_appstream.types.string_list._serialize_cbor(
             value["softwares_to_install"]
         )
     if "softwares_to_uninstall" in value:
         import capo_appstream.types.string_list
 
-        out["SoftwaresToUninstall"] = capo_appstream.types.string_list.serialize_cbor(
+        out["SoftwaresToUninstall"] = capo_appstream.types.string_list._serialize_cbor(
             value["softwares_to_uninstall"]
         )
     if "agent_access_config" in value:
         import capo_appstream.types.image_builder_agent_access_config
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.image_builder_agent_access_config.serialize_cbor(
+            capo_appstream.types.image_builder_agent_access_config._serialize_cbor(
                 value["agent_access_config"]
             )
         )

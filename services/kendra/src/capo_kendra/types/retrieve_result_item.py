@@ -34,7 +34,7 @@ class RetrieveResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetrieveResultItem:
+def _deserialize_aws_json_1_1(data: dict) -> RetrieveResultItem:
     out: RetrieveResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RetrieveResultItem:
         import capo_kendra.types.document_attribute_list
 
         out["document_attributes"] = (
-            capo_kendra.types.document_attribute_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._deserialize_aws_json_1_1(
                 data["DocumentAttributes"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> RetrieveResultItem:
         import capo_kendra.types.score_attributes
 
         out["score_attributes"] = (
-            capo_kendra.types.score_attributes.deserialize_aws_json_1_1(
+            capo_kendra.types.score_attributes._deserialize_aws_json_1_1(
                 data["ScoreAttributes"]
             )
         )

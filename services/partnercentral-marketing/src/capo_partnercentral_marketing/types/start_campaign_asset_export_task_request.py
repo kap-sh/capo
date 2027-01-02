@@ -24,11 +24,11 @@ class StartCampaignAssetExportTaskRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartCampaignAssetExportTaskRequest) -> dict:
+def _serialize_cbor(value: StartCampaignAssetExportTaskRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     out["CampaignIdentifier"] = value["campaign_identifier"]

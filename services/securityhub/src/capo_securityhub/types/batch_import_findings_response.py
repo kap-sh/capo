@@ -21,7 +21,7 @@ class BatchImportFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchImportFindingsResponse:
+def _deserialize_json(data: dict) -> BatchImportFindingsResponse:
     out: BatchImportFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedCount") is not None:
         out["failed_count"] = data["FailedCount"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> BatchImportFindingsResponse:
         import capo_securityhub.types.import_findings_error_list
 
         out["failed_findings"] = (
-            capo_securityhub.types.import_findings_error_list.deserialize_json(
+            capo_securityhub.types.import_findings_error_list._deserialize_json(
                 data["FailedFindings"]
             )
         )

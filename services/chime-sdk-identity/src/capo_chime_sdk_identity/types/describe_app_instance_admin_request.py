@@ -16,6 +16,6 @@ class DescribeAppInstanceAdminRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppInstanceAdminRequest) -> dict:
+def _serialize_json(value: DescribeAppInstanceAdminRequest) -> dict:
     out: dict = {}
     return out

@@ -17,7 +17,7 @@ class HttpPostLifecycleHookAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpPostLifecycleHookAction) -> dict:
+def _serialize_json(value: HttpPostLifecycleHookAction) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "port" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: HttpPostLifecycleHookAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpPostLifecycleHookAction:
+def _deserialize_json(data: dict) -> HttpPostLifecycleHookAction:
     out: HttpPostLifecycleHookAction = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

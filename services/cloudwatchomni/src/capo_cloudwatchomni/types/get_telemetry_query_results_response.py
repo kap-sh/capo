@@ -24,12 +24,12 @@ class GetTelemetryQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTelemetryQueryResultsResponse:
+def _deserialize_cbor(data: dict) -> GetTelemetryQueryResultsResponse:
     out: GetTelemetryQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.query_status
 
-        out["status"] = capo_cloudwatchomni.types.query_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.query_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -41,13 +41,15 @@ def deserialize_cbor(data: dict) -> GetTelemetryQueryResultsResponse:
     if data.get("rows") is not None:
         import capo_cloudwatchomni.types.row_list
 
-        out["rows"] = capo_cloudwatchomni.types.row_list.deserialize_cbor(data["rows"])
+        out["rows"] = capo_cloudwatchomni.types.row_list._deserialize_cbor(data["rows"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("statistics") is not None:
         import capo_cloudwatchomni.types.query_statistics
 
-        out["statistics"] = capo_cloudwatchomni.types.query_statistics.deserialize_cbor(
-            data["statistics"]
+        out["statistics"] = (
+            capo_cloudwatchomni.types.query_statistics._deserialize_cbor(
+                data["statistics"]
+            )
         )
     return out

@@ -11,18 +11,18 @@ TelemetrySourceTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetrySourceTypes) -> list:
+def _serialize_json(value: TelemetrySourceTypes) -> list:
     import capo_observabilityadmin.types.telemetry_source_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.telemetry_source_type.serialize_json(item)
+            capo_observabilityadmin.types.telemetry_source_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TelemetrySourceTypes:
+def _deserialize_json(data: list) -> TelemetrySourceTypes:
     import capo_observabilityadmin.types.telemetry_source_type
 
     out: TelemetrySourceTypes = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> TelemetrySourceTypes:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.telemetry_source_type.deserialize_json(item)
+            capo_observabilityadmin.types.telemetry_source_type._deserialize_json(item)
         )
     return out

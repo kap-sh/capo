@@ -11,7 +11,7 @@ DeploymentSpecificationsData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentSpecificationsData:
+def _deserialize_json(data: list) -> DeploymentSpecificationsData:
     import capo_launch_wizard.types.deployment_specifications_field
 
     out: DeploymentSpecificationsData = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DeploymentSpecificationsData:
         if item is None:
             continue
         out.append(
-            capo_launch_wizard.types.deployment_specifications_field.deserialize_json(
+            capo_launch_wizard.types.deployment_specifications_field._deserialize_json(
                 item
             )
         )

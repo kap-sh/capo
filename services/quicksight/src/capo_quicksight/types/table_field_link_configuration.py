@@ -19,30 +19,32 @@ class TableFieldLinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldLinkConfiguration) -> dict:
+def _serialize_json(value: TableFieldLinkConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.url_target_configuration
 
-    out["Target"] = capo_quicksight.types.url_target_configuration.serialize_json(
+    out["Target"] = capo_quicksight.types.url_target_configuration._serialize_json(
         value["target"]
     )
     import capo_quicksight.types.table_field_link_content_configuration
 
     out["Content"] = (
-        capo_quicksight.types.table_field_link_content_configuration.serialize_json(
+        capo_quicksight.types.table_field_link_content_configuration._serialize_json(
             value["content"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldLinkConfiguration:
+def _deserialize_json(data: dict) -> TableFieldLinkConfiguration:
     out: TableFieldLinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
         import capo_quicksight.types.url_target_configuration
 
-        out["target"] = capo_quicksight.types.url_target_configuration.deserialize_json(
-            data["Target"]
+        out["target"] = (
+            capo_quicksight.types.url_target_configuration._deserialize_json(
+                data["Target"]
+            )
         )
     else:
         import typing
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> TableFieldLinkConfiguration:
         import capo_quicksight.types.table_field_link_content_configuration
 
         out["content"] = (
-            capo_quicksight.types.table_field_link_content_configuration.deserialize_json(
+            capo_quicksight.types.table_field_link_content_configuration._deserialize_json(
                 data["Content"]
             )
         )

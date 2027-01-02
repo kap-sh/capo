@@ -32,7 +32,7 @@ class WorkflowExecutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionConfiguration:
     out: WorkflowExecutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("taskStartToCloseTimeout") is not None:
         out["task_start_to_close_timeout"] = data["taskStartToCloseTimeout"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionConfiguration:
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionConfiguration:
     if data.get("childPolicy") is not None:
         import capo_swf.types.child_policy
 
-        out["child_policy"] = capo_swf.types.child_policy.deserialize_aws_json_1_0(
+        out["child_policy"] = capo_swf.types.child_policy._deserialize_aws_json_1_0(
             data["childPolicy"]
         )
     else:

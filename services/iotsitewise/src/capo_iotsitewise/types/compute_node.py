@@ -26,7 +26,7 @@ class ComputeNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeNode) -> dict:
+def _serialize_json(value: ComputeNode) -> dict:
     out: dict = {}
     out["computeNodeName"] = value["compute_node_name"]
     out["taskName"] = value["task_name"]
@@ -34,20 +34,22 @@ def serialize_json(value: ComputeNode) -> dict:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environmentVariables"] = (
-            capo_iotsitewise.types.environment_variables_map.serialize_json(
+            capo_iotsitewise.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )
     if "depends_on" in value:
         import capo_iotsitewise.types.compute_node_name_list
 
-        out["dependsOn"] = capo_iotsitewise.types.compute_node_name_list.serialize_json(
-            value["depends_on"]
+        out["dependsOn"] = (
+            capo_iotsitewise.types.compute_node_name_list._serialize_json(
+                value["depends_on"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComputeNode:
+def _deserialize_json(data: dict) -> ComputeNode:
     out: ComputeNode = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeName") is not None:
         out["compute_node_name"] = data["computeNodeName"]
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> ComputeNode:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_iotsitewise.types.environment_variables_map.deserialize_json(
+            capo_iotsitewise.types.environment_variables_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -69,14 +71,14 @@ def deserialize_json(data: dict) -> ComputeNode:
         import capo_iotsitewise.types.compute_node_name_list
 
         out["depends_on"] = (
-            capo_iotsitewise.types.compute_node_name_list.deserialize_json(
+            capo_iotsitewise.types.compute_node_name_list._deserialize_json(
                 data["dependsOn"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ComputeNode) -> dict[str, Any]:
+def _redact_sensitive(value: ComputeNode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"

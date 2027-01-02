@@ -96,7 +96,7 @@ class DescribePredictorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
     out: DescribePredictorResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorArn") is not None:
         out["predictor_arn"] = data["PredictorArn"]
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.arn_list
 
         out["auto_ml_algorithm_arns"] = (
-            capo_forecast.types.arn_list.deserialize_aws_json_1_1(
+            capo_forecast.types.arn_list._deserialize_aws_json_1_1(
                 data["AutoMLAlgorithmArns"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.forecast_types
 
         out["forecast_types"] = (
-            capo_forecast.types.forecast_types.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_types._deserialize_aws_json_1_1(
                 data["ForecastTypes"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.auto_ml_override_strategy
 
         out["auto_ml_override_strategy"] = (
-            capo_forecast.types.auto_ml_override_strategy.deserialize_aws_json_1_1(
+            capo_forecast.types.auto_ml_override_strategy._deserialize_aws_json_1_1(
                 data["AutoMLOverrideStrategy"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.training_parameters
 
         out["training_parameters"] = (
-            capo_forecast.types.training_parameters.deserialize_aws_json_1_1(
+            capo_forecast.types.training_parameters._deserialize_aws_json_1_1(
                 data["TrainingParameters"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.evaluation_parameters
 
         out["evaluation_parameters"] = (
-            capo_forecast.types.evaluation_parameters.deserialize_aws_json_1_1(
+            capo_forecast.types.evaluation_parameters._deserialize_aws_json_1_1(
                 data["EvaluationParameters"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.hyper_parameter_tuning_job_config
 
         out["hpo_config"] = (
-            capo_forecast.types.hyper_parameter_tuning_job_config.deserialize_aws_json_1_1(
+            capo_forecast.types.hyper_parameter_tuning_job_config._deserialize_aws_json_1_1(
                 data["HPOConfig"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.input_data_config
 
         out["input_data_config"] = (
-            capo_forecast.types.input_data_config.deserialize_aws_json_1_1(
+            capo_forecast.types.input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.featurization_config
 
         out["featurization_config"] = (
-            capo_forecast.types.featurization_config.deserialize_aws_json_1_1(
+            capo_forecast.types.featurization_config._deserialize_aws_json_1_1(
                 data["FeaturizationConfig"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.encryption_config
 
         out["encryption_config"] = (
-            capo_forecast.types.encryption_config.deserialize_aws_json_1_1(
+            capo_forecast.types.encryption_config._deserialize_aws_json_1_1(
                 data["EncryptionConfig"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.predictor_execution_details
 
         out["predictor_execution_details"] = (
-            capo_forecast.types.predictor_execution_details.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_execution_details._deserialize_aws_json_1_1(
                 data["PredictorExecutionDetails"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.arn_list
 
         out["dataset_import_job_arns"] = (
-            capo_forecast.types.arn_list.deserialize_aws_json_1_1(
+            capo_forecast.types.arn_list._deserialize_aws_json_1_1(
                 data["DatasetImportJobArns"]
             )
         )
@@ -211,14 +211,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorResponse:
         import capo_forecast.types.optimization_metric
 
         out["optimization_metric"] = (
-            capo_forecast.types.optimization_metric.deserialize_aws_json_1_1(
+            capo_forecast.types.optimization_metric._deserialize_aws_json_1_1(
                 data["OptimizationMetric"]
             )
         )

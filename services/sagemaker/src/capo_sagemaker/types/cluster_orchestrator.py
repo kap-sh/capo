@@ -21,13 +21,13 @@ class ClusterOrchestrator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOrchestrator) -> dict:
+def _serialize_aws_json_1_1(value: ClusterOrchestrator) -> dict:
     out: dict = {}
     if "eks" in value:
         import capo_sagemaker.types.cluster_orchestrator_eks_config
 
         out["Eks"] = (
-            capo_sagemaker.types.cluster_orchestrator_eks_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator_eks_config._serialize_aws_json_1_1(
                 value["eks"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ClusterOrchestrator) -> dict:
         import capo_sagemaker.types.cluster_orchestrator_slurm_config
 
         out["Slurm"] = (
-            capo_sagemaker.types.cluster_orchestrator_slurm_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator_slurm_config._serialize_aws_json_1_1(
                 value["slurm"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterOrchestrator:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterOrchestrator:
     out: ClusterOrchestrator = {}  # type: ignore[typeddict-item]
     if data.get("Eks") is not None:
         import capo_sagemaker.types.cluster_orchestrator_eks_config
 
         out["eks"] = (
-            capo_sagemaker.types.cluster_orchestrator_eks_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator_eks_config._deserialize_aws_json_1_1(
                 data["Eks"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterOrchestrator:
         import capo_sagemaker.types.cluster_orchestrator_slurm_config
 
         out["slurm"] = (
-            capo_sagemaker.types.cluster_orchestrator_slurm_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator_slurm_config._deserialize_aws_json_1_1(
                 data["Slurm"]
             )
         )

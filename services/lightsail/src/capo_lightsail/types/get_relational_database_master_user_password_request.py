@@ -19,7 +19,7 @@ class GetRelationalDatabaseMasterUserPasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: GetRelationalDatabaseMasterUserPasswordRequest,
 ) -> dict:
     out: dict = {}
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(
         import capo_lightsail.types.relational_database_password_version
 
         out["passwordVersion"] = (
-            capo_lightsail.types.relational_database_password_version.serialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_password_version._serialize_aws_json_1_1(
                 value["password_version"]
             )
         )

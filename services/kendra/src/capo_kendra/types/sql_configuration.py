@@ -16,26 +16,26 @@ class SqlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SqlConfiguration) -> dict:
     out: dict = {}
     if "query_identifiers_enclosing_option" in value:
         import capo_kendra.types.query_identifiers_enclosing_option
 
         out["QueryIdentifiersEnclosingOption"] = (
-            capo_kendra.types.query_identifiers_enclosing_option.serialize_aws_json_1_1(
+            capo_kendra.types.query_identifiers_enclosing_option._serialize_aws_json_1_1(
                 value["query_identifiers_enclosing_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqlConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SqlConfiguration:
     out: SqlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("QueryIdentifiersEnclosingOption") is not None:
         import capo_kendra.types.query_identifiers_enclosing_option
 
         out["query_identifiers_enclosing_option"] = (
-            capo_kendra.types.query_identifiers_enclosing_option.deserialize_aws_json_1_1(
+            capo_kendra.types.query_identifiers_enclosing_option._deserialize_aws_json_1_1(
                 data["QueryIdentifiersEnclosingOption"]
             )
         )

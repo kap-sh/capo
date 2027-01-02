@@ -13,23 +13,25 @@ DBClusterSnapshotAttributeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshotAttributeList:
+def _deserialize_query(el: Element) -> DBClusterSnapshotAttributeList:
     import capo_neptune.types.db_cluster_snapshot_attribute
 
     out: DBClusterSnapshotAttributeList = []
     for child in el.findall("DBClusterSnapshotAttribute"):
         out.append(
-            capo_neptune.types.db_cluster_snapshot_attribute.deserialize_query(child)
+            capo_neptune.types.db_cluster_snapshot_attribute._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterSnapshotAttributeList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> DBClusterSnapshotAttributeList:
     import capo_neptune.types.db_cluster_snapshot_attribute
 
     out: DBClusterSnapshotAttributeList = []
     for child in parent.findall(tag):
         out.append(
-            capo_neptune.types.db_cluster_snapshot_attribute.deserialize_query(child)
+            capo_neptune.types.db_cluster_snapshot_attribute._deserialize_query(child)
         )
     return out

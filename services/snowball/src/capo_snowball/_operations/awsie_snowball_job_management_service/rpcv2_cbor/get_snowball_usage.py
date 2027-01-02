@@ -33,7 +33,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.get_snowball_usage_result.GetSnowballUsageResult:
     out: capo_snowball.types.get_snowball_usage_result.GetSnowballUsageResult = (
-        capo_snowball.types.get_snowball_usage_result.deserialize_cbor(
+        capo_snowball.types.get_snowball_usage_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -44,7 +44,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.get_snowball_usage_result.GetSnowballUsageResult:
     out: capo_snowball.types.get_snowball_usage_result.GetSnowballUsageResult = (
-        capo_snowball.types.get_snowball_usage_result.deserialize_cbor(
+        capo_snowball.types.get_snowball_usage_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -100,7 +100,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_snowball.types.get_snowball_usage_request.serialize_cbor(input_)
+        capo_snowball.types.get_snowball_usage_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

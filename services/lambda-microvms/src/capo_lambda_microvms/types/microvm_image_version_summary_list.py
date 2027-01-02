@@ -11,7 +11,7 @@ MicrovmImageVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MicrovmImageVersionSummaryList:
+def _deserialize_json(data: list) -> MicrovmImageVersionSummaryList:
     import capo_lambda_microvms.types.microvm_image_version_summary
 
     out: MicrovmImageVersionSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> MicrovmImageVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lambda_microvms.types.microvm_image_version_summary.deserialize_json(
+            capo_lambda_microvms.types.microvm_image_version_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MicrovmImageVersionSummaryList) -> list[Any]:
+def _redact_sensitive(value: MicrovmImageVersionSummaryList) -> list[Any]:
     import capo_lambda_microvms.types.microvm_image_version_summary
 
     return [
-        capo_lambda_microvms.types.microvm_image_version_summary.redact_sensitive(item)
+        capo_lambda_microvms.types.microvm_image_version_summary._redact_sensitive(item)
         for item in value
     ]

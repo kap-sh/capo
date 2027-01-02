@@ -14,14 +14,14 @@ class GetServiceAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetServiceAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetServiceAttributesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetServiceAttributesRequest) -> dict:
+def _serialize_cbor(value: GetServiceAttributesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     return out

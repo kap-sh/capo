@@ -24,13 +24,13 @@ class GetRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
     out: GetRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("changeRecords") is not None:
         import capo_keyspacesstreams.types.record_list
 
         out["change_records"] = (
-            capo_keyspacesstreams.types.record_list.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.record_list._deserialize_aws_json_1_0(
                 data["changeRecords"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
         import capo_keyspacesstreams.types.iterator_description
 
         out["iterator_description"] = (
-            capo_keyspacesstreams.types.iterator_description.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.iterator_description._deserialize_aws_json_1_0(
                 data["iteratorDescription"]
             )
         )

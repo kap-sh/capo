@@ -17,12 +17,12 @@ class ListAssistantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssistantsResponse:
+def _deserialize_json(data: dict) -> ListAssistantsResponse:
     out: ListAssistantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistantSummaries") is not None:
         import capo_wisdom.types.assistant_list
 
-        out["assistant_summaries"] = capo_wisdom.types.assistant_list.deserialize_json(
+        out["assistant_summaries"] = capo_wisdom.types.assistant_list._deserialize_json(
             data["assistantSummaries"]
         )
     else:

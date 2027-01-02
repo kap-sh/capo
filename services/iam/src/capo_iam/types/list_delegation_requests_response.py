@@ -24,14 +24,14 @@ class ListDelegationRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListDelegationRequestsResponse:
+def _deserialize_query(el: Element) -> ListDelegationRequestsResponse:
     out: ListDelegationRequestsResponse = {}  # type: ignore[typeddict-item]
     child_delegation_requests = el.find("DelegationRequests")
     if child_delegation_requests is not None:
         import capo_iam.types.delegation_requests_list_type
 
         out["delegation_requests"] = (
-            capo_iam.types.delegation_requests_list_type.deserialize_query(
+            capo_iam.types.delegation_requests_list_type._deserialize_query(
                 child_delegation_requests
             )
         )

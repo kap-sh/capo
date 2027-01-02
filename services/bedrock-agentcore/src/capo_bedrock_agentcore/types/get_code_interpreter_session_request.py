@@ -16,6 +16,6 @@ class GetCodeInterpreterSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeInterpreterSessionRequest) -> dict:
+def _serialize_json(value: GetCodeInterpreterSessionRequest) -> dict:
     out: dict = {}
     return out

@@ -11,9 +11,9 @@ PassthroughBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PassthroughBehavior) -> str:
+def _serialize_json(value: PassthroughBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PassthroughBehavior:
+def _deserialize_json(data: str) -> PassthroughBehavior:
     return cast(PassthroughBehavior, data)

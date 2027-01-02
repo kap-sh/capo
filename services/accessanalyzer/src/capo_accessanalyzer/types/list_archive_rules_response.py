@@ -17,13 +17,13 @@ class ListArchiveRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListArchiveRulesResponse:
+def _deserialize_json(data: dict) -> ListArchiveRulesResponse:
     out: ListArchiveRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("archiveRules") is not None:
         import capo_accessanalyzer.types.archive_rules_list
 
         out["archive_rules"] = (
-            capo_accessanalyzer.types.archive_rules_list.deserialize_json(
+            capo_accessanalyzer.types.archive_rules_list._deserialize_json(
                 data["archiveRules"]
             )
         )

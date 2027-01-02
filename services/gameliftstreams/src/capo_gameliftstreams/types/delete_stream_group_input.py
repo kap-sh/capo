@@ -14,6 +14,6 @@ class DeleteStreamGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStreamGroupInput) -> dict:
+def _serialize_json(value: DeleteStreamGroupInput) -> dict:
     out: dict = {}
     return out

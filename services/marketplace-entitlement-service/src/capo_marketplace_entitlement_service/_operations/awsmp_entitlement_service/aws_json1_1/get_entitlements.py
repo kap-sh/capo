@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceErrorException":
-            raise capo_marketplace_entitlement_service.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_marketplace_entitlement_service.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_marketplace_entitlement_service.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_marketplace_entitlement_service.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_marketplace_entitlement_service.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_marketplace_entitlement_service.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult:
-    out: capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult = capo_marketplace_entitlement_service.types.get_entitlements_result.deserialize_aws_json_1_1(
+    out: capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult = capo_marketplace_entitlement_service.types.get_entitlements_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -67,7 +67,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult:
-    out: capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult = capo_marketplace_entitlement_service.types.get_entitlements_result.deserialize_aws_json_1_1(
+    out: capo_marketplace_entitlement_service.types.get_entitlements_result.GetEntitlementsResult = capo_marketplace_entitlement_service.types.get_entitlements_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSMPEntitlementService.GetEntitlements"
     body: bytes | None = json.dumps(
-        capo_marketplace_entitlement_service.types.get_entitlements_request.serialize_aws_json_1_1(
+        capo_marketplace_entitlement_service.types.get_entitlements_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

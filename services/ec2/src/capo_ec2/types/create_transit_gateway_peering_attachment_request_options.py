@@ -24,7 +24,7 @@ class CreateTransitGatewayPeeringAttachmentRequestOptions(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayPeeringAttachmentRequestOptions,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,7 +33,7 @@ def serialize_ec2_query(
     if "dynamic_routing" in value:
         import capo_ec2.types.dynamic_routing_value
 
-        capo_ec2.types.dynamic_routing_value.serialize_ec2_query(
+        capo_ec2.types.dynamic_routing_value._serialize_ec2_query(
             value["dynamic_routing"], pairs, f"{key_prefix}DynamicRouting"
         )
     if "allow_multipath_resilience" in value:
@@ -46,7 +46,7 @@ def serialize_ec2_query(
     if "multipath_resilience_mode" in value:
         import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
 
-        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode._serialize_ec2_query(
             value["multipath_resilience_mode"],
             pairs,
             f"{key_prefix}MultipathResilienceMode",

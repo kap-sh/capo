@@ -9,12 +9,12 @@ Emotions: TypeAlias = list["capo_rekognition.types.emotion.Emotion"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Emotions:
+def _deserialize_aws_json_1_1(data: list) -> Emotions:
     import capo_rekognition.types.emotion
 
     out: Emotions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.emotion.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.emotion._deserialize_aws_json_1_1(item))
     return out

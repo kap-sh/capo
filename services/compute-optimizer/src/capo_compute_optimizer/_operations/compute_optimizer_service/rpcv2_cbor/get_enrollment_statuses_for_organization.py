@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_compute_optimizer.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_compute_optimizer.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_compute_optimizer.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_compute_optimizer.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_compute_optimizer.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_compute_optimizer.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "MissingAuthenticationToken":
-            raise capo_compute_optimizer.errors.missing_authentication_token.MissingAuthenticationToken.from_cbor(
+            raise capo_compute_optimizer.errors.missing_authentication_token.MissingAuthenticationToken._from_cbor(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_compute_optimizer.errors.service_unavailable_exception.ServiceUnavailableException.from_cbor(
+            raise capo_compute_optimizer.errors.service_unavailable_exception.ServiceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_compute_optimizer.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_compute_optimizer.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse:
-    out: capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse = capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.deserialize_cbor(
+    out: capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse = capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -76,7 +76,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse:
-    out: capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse = capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.deserialize_cbor(
+    out: capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response.GetEnrollmentStatusesForOrganizationResponse = capo_compute_optimizer.types.get_enrollment_statuses_for_organization_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -131,7 +131,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_compute_optimizer.types.get_enrollment_statuses_for_organization_request.serialize_cbor(
+        capo_compute_optimizer.types.get_enrollment_statuses_for_organization_request._serialize_cbor(
             input_
         )
     )

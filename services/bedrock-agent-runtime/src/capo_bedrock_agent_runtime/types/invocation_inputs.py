@@ -11,7 +11,7 @@ InvocationInputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvocationInputs:
+def _deserialize_json(data: list) -> InvocationInputs:
     import capo_bedrock_agent_runtime.types.invocation_input_member
 
     out: InvocationInputs = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> InvocationInputs:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.invocation_input_member.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_input_member._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: InvocationInputs) -> list[Any]:
+def _redact_sensitive(value: InvocationInputs) -> list[Any]:
     import capo_bedrock_agent_runtime.types.invocation_input_member
 
     return [
-        capo_bedrock_agent_runtime.types.invocation_input_member.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.invocation_input_member._redact_sensitive(item)
         for item in value
     ]

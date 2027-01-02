@@ -16,7 +16,7 @@ class RouterDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterDestination:
+def _deserialize_json(data: dict) -> RouterDestination:
     out: RouterDestination = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneName") is not None:
         out["availability_zone_name"] = data["availabilityZoneName"]

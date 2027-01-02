@@ -27,7 +27,7 @@ class CreateResourceServerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResourceServerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResourceServerRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Identifier"] = value["identifier"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CreateResourceServerRequest) -> dict:
         import capo_cognito_identity_provider.types.resource_server_scope_list_type
 
         out["Scopes"] = (
-            capo_cognito_identity_provider.types.resource_server_scope_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_server_scope_list_type._serialize_aws_json_1_1(
                 value["scopes"]
             )
         )

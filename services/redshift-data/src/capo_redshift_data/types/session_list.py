@@ -9,12 +9,14 @@ SessionList: TypeAlias = list["capo_redshift_data.types.session_data.SessionData
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SessionList:
+def _deserialize_aws_json_1_1(data: list) -> SessionList:
     import capo_redshift_data.types.session_data
 
     out: SessionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_redshift_data.types.session_data.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_redshift_data.types.session_data._deserialize_aws_json_1_1(item)
+        )
     return out

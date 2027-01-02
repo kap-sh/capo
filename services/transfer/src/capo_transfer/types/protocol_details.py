@@ -31,7 +31,7 @@ class ProtocolDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtocolDetails) -> dict:
+def _serialize_aws_json_1_1(value: ProtocolDetails) -> dict:
     out: dict = {}
     if "passive_ip" in value:
         out["PassiveIp"] = value["passive_ip"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ProtocolDetails) -> dict:
         import capo_transfer.types.tls_session_resumption_mode
 
         out["TlsSessionResumptionMode"] = (
-            capo_transfer.types.tls_session_resumption_mode.serialize_aws_json_1_1(
+            capo_transfer.types.tls_session_resumption_mode._serialize_aws_json_1_1(
                 value["tls_session_resumption_mode"]
             )
         )
@@ -47,34 +47,34 @@ def serialize_aws_json_1_1(value: ProtocolDetails) -> dict:
         import capo_transfer.types.set_stat_option
 
         out["SetStatOption"] = (
-            capo_transfer.types.set_stat_option.serialize_aws_json_1_1(
+            capo_transfer.types.set_stat_option._serialize_aws_json_1_1(
                 value["set_stat_option"]
             )
         )
     if "sftp_ports" in value:
         import capo_transfer.types.sftp_ports
 
-        out["SftpPorts"] = capo_transfer.types.sftp_ports.serialize_aws_json_1_1(
+        out["SftpPorts"] = capo_transfer.types.sftp_ports._serialize_aws_json_1_1(
             value["sftp_ports"]
         )
     if "as2_transports" in value:
         import capo_transfer.types.as2_transports
 
         out["As2Transports"] = (
-            capo_transfer.types.as2_transports.serialize_aws_json_1_1(
+            capo_transfer.types.as2_transports._serialize_aws_json_1_1(
                 value["as2_transports"]
             )
         )
     if "proxy_config" in value:
         import capo_transfer.types.proxy_config
 
-        out["ProxyConfig"] = capo_transfer.types.proxy_config.serialize_aws_json_1_1(
+        out["ProxyConfig"] = capo_transfer.types.proxy_config._serialize_aws_json_1_1(
             value["proxy_config"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProtocolDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ProtocolDetails:
     out: ProtocolDetails = {}  # type: ignore[typeddict-item]
     if data.get("PassiveIp") is not None:
         out["passive_ip"] = data["PassiveIp"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolDetails:
         import capo_transfer.types.tls_session_resumption_mode
 
         out["tls_session_resumption_mode"] = (
-            capo_transfer.types.tls_session_resumption_mode.deserialize_aws_json_1_1(
+            capo_transfer.types.tls_session_resumption_mode._deserialize_aws_json_1_1(
                 data["TlsSessionResumptionMode"]
             )
         )
@@ -90,28 +90,30 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolDetails:
         import capo_transfer.types.set_stat_option
 
         out["set_stat_option"] = (
-            capo_transfer.types.set_stat_option.deserialize_aws_json_1_1(
+            capo_transfer.types.set_stat_option._deserialize_aws_json_1_1(
                 data["SetStatOption"]
             )
         )
     if data.get("SftpPorts") is not None:
         import capo_transfer.types.sftp_ports
 
-        out["sftp_ports"] = capo_transfer.types.sftp_ports.deserialize_aws_json_1_1(
+        out["sftp_ports"] = capo_transfer.types.sftp_ports._deserialize_aws_json_1_1(
             data["SftpPorts"]
         )
     if data.get("As2Transports") is not None:
         import capo_transfer.types.as2_transports
 
         out["as2_transports"] = (
-            capo_transfer.types.as2_transports.deserialize_aws_json_1_1(
+            capo_transfer.types.as2_transports._deserialize_aws_json_1_1(
                 data["As2Transports"]
             )
         )
     if data.get("ProxyConfig") is not None:
         import capo_transfer.types.proxy_config
 
-        out["proxy_config"] = capo_transfer.types.proxy_config.deserialize_aws_json_1_1(
-            data["ProxyConfig"]
+        out["proxy_config"] = (
+            capo_transfer.types.proxy_config._deserialize_aws_json_1_1(
+                data["ProxyConfig"]
+            )
         )
     return out

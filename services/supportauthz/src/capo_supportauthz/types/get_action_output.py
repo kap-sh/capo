@@ -20,7 +20,7 @@ class GetActionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetActionOutput:
+def _deserialize_json(data: dict) -> GetActionOutput:
     out: GetActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]

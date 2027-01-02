@@ -11,7 +11,7 @@ MigrationTaskSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MigrationTaskSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> MigrationTaskSummaryList:
     import capo_migration_hub.types.migration_task_summary
 
     out: MigrationTaskSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MigrationTaskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.migration_task_summary.deserialize_aws_json_1_1(
+            capo_migration_hub.types.migration_task_summary._deserialize_aws_json_1_1(
                 item
             )
         )

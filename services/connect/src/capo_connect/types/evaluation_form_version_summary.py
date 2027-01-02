@@ -37,7 +37,7 @@ class EvaluationFormVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormVersionSummary:
+def _deserialize_json(data: dict) -> EvaluationFormVersionSummary:
     out: EvaluationFormVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormArn") is not None:
         out["evaluation_form_arn"] = data["EvaluationFormArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EvaluationFormVersionSummary:
         import capo_connect.types.evaluation_form_version_status
 
         out["status"] = (
-            capo_connect.types.evaluation_form_version_status.deserialize_json(
+            capo_connect.types.evaluation_form_version_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> EvaluationFormVersionSummary:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> EvaluationFormVersionSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:

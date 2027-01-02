@@ -7,5 +7,5 @@ EmissionsUnit: TypeAlias = Literal["MTCO2e",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EmissionsUnit:
+def _deserialize_json(data: str) -> EmissionsUnit:
     return cast(EmissionsUnit, data)

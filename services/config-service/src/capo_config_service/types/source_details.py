@@ -9,16 +9,18 @@ SourceDetails: TypeAlias = list["capo_config_service.types.source_detail.SourceD
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDetails) -> list:
+def _serialize_aws_json_1_1(value: SourceDetails) -> list:
     import capo_config_service.types.source_detail
 
     out: list = []
     for item in value:
-        out.append(capo_config_service.types.source_detail.serialize_aws_json_1_1(item))
+        out.append(
+            capo_config_service.types.source_detail._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SourceDetails:
+def _deserialize_aws_json_1_1(data: list) -> SourceDetails:
     import capo_config_service.types.source_detail
 
     out: SourceDetails = []
@@ -26,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> SourceDetails:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.source_detail.deserialize_aws_json_1_1(item)
+            capo_config_service.types.source_detail._deserialize_aws_json_1_1(item)
         )
     return out

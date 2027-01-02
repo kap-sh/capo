@@ -20,14 +20,14 @@ class CreateQueryLoggingConfigResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateQueryLoggingConfigResponse:
+def _deserialize_xml(el: Element) -> CreateQueryLoggingConfigResponse:
     out: CreateQueryLoggingConfigResponse = {}  # type: ignore[typeddict-item]
     child_query_logging_config = el.find("QueryLoggingConfig")
     if child_query_logging_config is not None:
         import capo_route_53.types.query_logging_config
 
         out["query_logging_config"] = (
-            capo_route_53.types.query_logging_config.deserialize_xml(
+            capo_route_53.types.query_logging_config._deserialize_xml(
                 child_query_logging_config
             )
         )

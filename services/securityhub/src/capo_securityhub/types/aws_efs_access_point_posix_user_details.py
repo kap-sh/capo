@@ -21,7 +21,7 @@ class AwsEfsAccessPointPosixUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEfsAccessPointPosixUserDetails) -> dict:
+def _serialize_json(value: AwsEfsAccessPointPosixUserDetails) -> dict:
     out: dict = {}
     if "gid" in value:
         out["Gid"] = value["gid"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsEfsAccessPointPosixUserDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecondaryGids"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["secondary_gids"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: AwsEfsAccessPointPosixUserDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEfsAccessPointPosixUserDetails:
+def _deserialize_json(data: dict) -> AwsEfsAccessPointPosixUserDetails:
     out: AwsEfsAccessPointPosixUserDetails = {}  # type: ignore[typeddict-item]
     if data.get("Gid") is not None:
         out["gid"] = data["Gid"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AwsEfsAccessPointPosixUserDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["secondary_gids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecondaryGids"]
             )
         )

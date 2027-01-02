@@ -14,7 +14,7 @@ class DeleteKnownHostKeysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteKnownHostKeysRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteKnownHostKeysRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     return out

@@ -41,12 +41,12 @@ class VideoOverlay(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlay) -> dict:
+def _serialize_json(value: VideoOverlay) -> dict:
     out: dict = {}
     if "crop" in value:
         import capo_mediaconvert.types.video_overlay_crop
 
-        out["crop"] = capo_mediaconvert.types.video_overlay_crop.serialize_json(
+        out["crop"] = capo_mediaconvert.types.video_overlay_crop._serialize_json(
             value["crop"]
         )
     if "end_timecode" in value:
@@ -55,21 +55,21 @@ def serialize_json(value: VideoOverlay) -> dict:
         import capo_mediaconvert.types.video_overlay_position
 
         out["initialPosition"] = (
-            capo_mediaconvert.types.video_overlay_position.serialize_json(
+            capo_mediaconvert.types.video_overlay_position._serialize_json(
                 value["initial_position"]
             )
         )
     if "input" in value:
         import capo_mediaconvert.types.video_overlay_input
 
-        out["input"] = capo_mediaconvert.types.video_overlay_input.serialize_json(
+        out["input"] = capo_mediaconvert.types.video_overlay_input._serialize_json(
             value["input"]
         )
     if "playback" in value:
         import capo_mediaconvert.types.video_overlay_play_back_mode
 
         out["playback"] = (
-            capo_mediaconvert.types.video_overlay_play_back_mode.serialize_json(
+            capo_mediaconvert.types.video_overlay_play_back_mode._serialize_json(
                 value["playback"]
             )
         )
@@ -79,19 +79,19 @@ def serialize_json(value: VideoOverlay) -> dict:
         import capo_mediaconvert.types.__list_of_video_overlay_transition
 
         out["transitions"] = (
-            capo_mediaconvert.types.__list_of_video_overlay_transition.serialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay_transition._serialize_json(
                 value["transitions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlay:
+def _deserialize_json(data: dict) -> VideoOverlay:
     out: VideoOverlay = {}  # type: ignore[typeddict-item]
     if data.get("crop") is not None:
         import capo_mediaconvert.types.video_overlay_crop
 
-        out["crop"] = capo_mediaconvert.types.video_overlay_crop.deserialize_json(
+        out["crop"] = capo_mediaconvert.types.video_overlay_crop._deserialize_json(
             data["crop"]
         )
     if data.get("endTimecode") is not None:
@@ -100,21 +100,21 @@ def deserialize_json(data: dict) -> VideoOverlay:
         import capo_mediaconvert.types.video_overlay_position
 
         out["initial_position"] = (
-            capo_mediaconvert.types.video_overlay_position.deserialize_json(
+            capo_mediaconvert.types.video_overlay_position._deserialize_json(
                 data["initialPosition"]
             )
         )
     if data.get("input") is not None:
         import capo_mediaconvert.types.video_overlay_input
 
-        out["input"] = capo_mediaconvert.types.video_overlay_input.deserialize_json(
+        out["input"] = capo_mediaconvert.types.video_overlay_input._deserialize_json(
             data["input"]
         )
     if data.get("playback") is not None:
         import capo_mediaconvert.types.video_overlay_play_back_mode
 
         out["playback"] = (
-            capo_mediaconvert.types.video_overlay_play_back_mode.deserialize_json(
+            capo_mediaconvert.types.video_overlay_play_back_mode._deserialize_json(
                 data["playback"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> VideoOverlay:
         import capo_mediaconvert.types.__list_of_video_overlay_transition
 
         out["transitions"] = (
-            capo_mediaconvert.types.__list_of_video_overlay_transition.deserialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay_transition._deserialize_json(
                 data["transitions"]
             )
         )

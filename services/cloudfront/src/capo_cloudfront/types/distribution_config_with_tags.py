@@ -19,25 +19,27 @@ class DistributionConfigWithTags(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DistributionConfigWithTags, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: DistributionConfigWithTags, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.distribution_config
 
-    capo_cloudfront.types.distribution_config.serialize_xml(
+    capo_cloudfront.types.distribution_config._serialize_xml(
         value["distribution_config"], el, "DistributionConfig"
     )
     import capo_cloudfront.types.tags
 
-    capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+    capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")
 
 
-def redact_sensitive(value: DistributionConfigWithTags) -> dict[str, Any]:
+def _redact_sensitive(value: DistributionConfigWithTags) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution_config" in value:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.redact_sensitive(
+            capo_cloudfront.types.distribution_config._redact_sensitive(
                 value["distribution_config"]
             )
         )

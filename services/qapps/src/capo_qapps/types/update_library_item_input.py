@@ -23,19 +23,19 @@ class UpdateLibraryItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLibraryItemInput) -> dict:
+def _serialize_json(value: UpdateLibraryItemInput) -> dict:
     out: dict = {}
     out["libraryItemId"] = value["library_item_id"]
     if "status" in value:
         import capo_qapps.types.library_item_status
 
-        out["status"] = capo_qapps.types.library_item_status.serialize_json(
+        out["status"] = capo_qapps.types.library_item_status._serialize_json(
             value["status"]
         )
     if "categories" in value:
         import capo_qapps.types.category_id_list
 
-        out["categories"] = capo_qapps.types.category_id_list.serialize_json(
+        out["categories"] = capo_qapps.types.category_id_list._serialize_json(
             value["categories"]
         )
     return out

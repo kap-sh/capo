@@ -14,10 +14,10 @@ class GetDatabaseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDatabaseOutput:
+def _deserialize_json(data: dict) -> GetDatabaseOutput:
     out: GetDatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         import capo_athena.types.database
 
-        out["database"] = capo_athena.types.database.deserialize_json(data["Database"])
+        out["database"] = capo_athena.types.database._deserialize_json(data["Database"])
     return out

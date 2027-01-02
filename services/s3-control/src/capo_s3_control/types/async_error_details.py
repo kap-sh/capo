@@ -28,7 +28,7 @@ class AsyncErrorDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AsyncErrorDetails:
+def _deserialize_xml(el: Element) -> AsyncErrorDetails:
     out: AsyncErrorDetails = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
     if child_code is not None:

@@ -9,5 +9,5 @@ Traffic: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Traffic) -> str:
+def _serialize_json(value: Traffic) -> str:
     return value

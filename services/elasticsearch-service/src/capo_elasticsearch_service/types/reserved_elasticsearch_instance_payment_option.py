@@ -10,5 +10,5 @@ ReservedElasticsearchInstancePaymentOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReservedElasticsearchInstancePaymentOption:
+def _deserialize_json(data: str) -> ReservedElasticsearchInstancePaymentOption:
     return cast(ReservedElasticsearchInstancePaymentOption, data)

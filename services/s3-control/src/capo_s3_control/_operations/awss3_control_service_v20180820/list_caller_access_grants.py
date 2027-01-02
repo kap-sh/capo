@@ -44,7 +44,7 @@ def handle_response(
 ) -> (
     capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult
 ):
-    out: capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult = capo_s3_control.types.list_caller_access_grants_result.deserialize_xml(
+    out: capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult = capo_s3_control.types.list_caller_access_grants_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> (
     capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult
 ):
-    out: capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult = capo_s3_control.types.list_caller_access_grants_result.deserialize_xml(
+    out: capo_s3_control.types.list_caller_access_grants_result.ListCallerAccessGrantsResult = capo_s3_control.types.list_caller_access_grants_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
         params.append(
             (
                 "instanceScope",
-                capo_s3_control.types.instance_scope.to_xml_text(
+                capo_s3_control.types.instance_scope._to_xml_text(
                     input_["instance_scope"]
                 ),
             )

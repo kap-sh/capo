@@ -20,11 +20,11 @@ class CreateAbuseReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAbuseReportRequest) -> dict:
+def _serialize_json(value: CreateAbuseReportRequest) -> dict:
     out: dict = {}
     import capo_abuse_signal.types.report_data
 
-    out["report"] = capo_abuse_signal.types.report_data.serialize_json(value["report"])
+    out["report"] = capo_abuse_signal.types.report_data._serialize_json(value["report"])
     if "correlation_id" in value:
         out["correlationId"] = value["correlation_id"]
     if "client_token" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: CreateAbuseReportRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAbuseReportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAbuseReportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "report" in value:
         out["report"] = "*** Sensitive Data Redacted ***"

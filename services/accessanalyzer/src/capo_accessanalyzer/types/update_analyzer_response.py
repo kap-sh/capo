@@ -15,13 +15,13 @@ class UpdateAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAnalyzerResponse:
+def _deserialize_json(data: dict) -> UpdateAnalyzerResponse:
     out: UpdateAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_accessanalyzer.types.analyzer_configuration
 
         out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.deserialize_json(
+            capo_accessanalyzer.types.analyzer_configuration._deserialize_json(
                 data["configuration"]
             )
         )

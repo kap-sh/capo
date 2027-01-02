@@ -27,12 +27,12 @@ class EstimatedWaterAllocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EstimatedWaterAllocation:
+def _deserialize_json(data: dict) -> EstimatedWaterAllocation:
     out: EstimatedWaterAllocation = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:
         import capo_sustainability.types.time_period
 
-        out["time_period"] = capo_sustainability.types.time_period.deserialize_json(
+        out["time_period"] = capo_sustainability.types.time_period._deserialize_json(
             data["TimePeriod"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> EstimatedWaterAllocation:
         import capo_sustainability.types.dimensions_map
 
         out["dimensions_values"] = (
-            capo_sustainability.types.dimensions_map.deserialize_json(
+            capo_sustainability.types.dimensions_map._deserialize_json(
                 data["DimensionsValues"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EstimatedWaterAllocation:
         import capo_sustainability.types.water_allocation_map
 
         out["allocation_values"] = (
-            capo_sustainability.types.water_allocation_map.deserialize_json(
+            capo_sustainability.types.water_allocation_map._deserialize_json(
                 data["AllocationValues"]
             )
         )

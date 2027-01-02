@@ -18,25 +18,25 @@ class DefaultStorageClassConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DefaultStorageClassConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.bucket_default_storage_class
 
-    capo_s3.types.bucket_default_storage_class.serialize_xml(
+    capo_s3.types.bucket_default_storage_class._serialize_xml(
         value["default_storage_class"], el, "DefaultStorageClass"
     )
 
 
-def deserialize_xml(el: Element) -> DefaultStorageClassConfiguration:
+def _deserialize_xml(el: Element) -> DefaultStorageClassConfiguration:
     out: DefaultStorageClassConfiguration = {}  # type: ignore[typeddict-item]
     child_default_storage_class = el.find("DefaultStorageClass")
     if child_default_storage_class is not None:
         import capo_s3.types.bucket_default_storage_class
 
         out["default_storage_class"] = (
-            capo_s3.types.bucket_default_storage_class.deserialize_xml(
+            capo_s3.types.bucket_default_storage_class._deserialize_xml(
                 child_default_storage_class
             )
         )

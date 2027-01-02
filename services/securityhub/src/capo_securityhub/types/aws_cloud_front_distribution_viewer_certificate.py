@@ -39,7 +39,7 @@ class AwsCloudFrontDistributionViewerCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionViewerCertificate) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionViewerCertificate) -> dict:
     out: dict = {}
     if "acm_certificate_arn" in value:
         out["AcmCertificateArn"] = value["acm_certificate_arn"]
@@ -58,7 +58,7 @@ def serialize_json(value: AwsCloudFrontDistributionViewerCertificate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionViewerCertificate:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionViewerCertificate:
     out: AwsCloudFrontDistributionViewerCertificate = {}  # type: ignore[typeddict-item]
     if data.get("AcmCertificateArn") is not None:
         out["acm_certificate_arn"] = data["AcmCertificateArn"]

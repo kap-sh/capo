@@ -17,7 +17,7 @@ class CustomPosixUserConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomPosixUserConfig) -> dict:
+def _serialize_aws_json_1_1(value: CustomPosixUserConfig) -> dict:
     out: dict = {}
     if "uid" in value:
         out["Uid"] = value["uid"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: CustomPosixUserConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomPosixUserConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CustomPosixUserConfig:
     out: CustomPosixUserConfig = {}  # type: ignore[typeddict-item]
     if data.get("Uid") is not None:
         out["uid"] = data["Uid"]

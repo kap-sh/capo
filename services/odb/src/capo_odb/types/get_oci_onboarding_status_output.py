@@ -36,12 +36,12 @@ class GetOciOnboardingStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
     out: GetOciOnboardingStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_odb.types.oci_onboarding_status
 
-        out["status"] = capo_odb.types.oci_onboarding_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.oci_onboarding_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("existingTenancyActivationLink") is not None:
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
         import capo_odb.types.oci_identity_domain
 
         out["oci_identity_domain"] = (
-            capo_odb.types.oci_identity_domain.deserialize_aws_json_1_0(
+            capo_odb.types.oci_identity_domain._deserialize_aws_json_1_0(
                 data["ociIdentityDomain"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
         import capo_odb.types.oci_iam_role_list
 
         out["autonomous_database_oci_integration_iam_roles"] = (
-            capo_odb.types.oci_iam_role_list.deserialize_aws_json_1_0(
+            capo_odb.types.oci_iam_role_list._deserialize_aws_json_1_0(
                 data["autonomousDatabaseOciIntegrationIamRoles"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
         import capo_odb.types.subscription_errors
 
         out["subscription_errors"] = (
-            capo_odb.types.subscription_errors.deserialize_aws_json_1_0(
+            capo_odb.types.subscription_errors._deserialize_aws_json_1_0(
                 data["subscriptionErrors"]
             )
         )

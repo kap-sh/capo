@@ -13,9 +13,9 @@ ResultAggregation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultAggregation) -> str:
+def _serialize_json(value: ResultAggregation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResultAggregation:
+def _deserialize_json(data: str) -> ResultAggregation:
     return cast(ResultAggregation, data)

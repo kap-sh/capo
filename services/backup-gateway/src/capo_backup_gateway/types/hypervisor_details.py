@@ -44,7 +44,7 @@ class HypervisorDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
+def _deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
     out: HypervisorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
         import capo_backup_gateway.types.time
 
         out["last_successful_metadata_sync_time"] = (
-            capo_backup_gateway.types.time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
                 data["LastSuccessfulMetadataSyncTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HypervisorDetails:
+def _deserialize_cbor(data: dict) -> HypervisorDetails:
     out: HypervisorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> HypervisorDetails:
         import capo_backup_gateway.types.time
 
         out["last_successful_metadata_sync_time"] = (
-            capo_backup_gateway.types.time.deserialize_cbor(
+            capo_backup_gateway.types.time._deserialize_cbor(
                 data["LastSuccessfulMetadataSyncTime"]
             )
         )

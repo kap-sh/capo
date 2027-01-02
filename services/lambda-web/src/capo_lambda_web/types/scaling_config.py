@@ -9,14 +9,14 @@ class ScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalingConfig) -> dict:
+def _serialize_json(value: ScalingConfig) -> dict:
     out: dict = {}
     if "max_environments" in value:
         out["maxEnvironments"] = value["max_environments"]
     return out
 
 
-def deserialize_json(data: dict) -> ScalingConfig:
+def _deserialize_json(data: dict) -> ScalingConfig:
     out: ScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxEnvironments") is not None:
         out["max_environments"] = data["maxEnvironments"]

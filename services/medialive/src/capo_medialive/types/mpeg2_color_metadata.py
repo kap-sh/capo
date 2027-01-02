@@ -10,9 +10,9 @@ Mpeg2ColorMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2ColorMetadata) -> str:
+def _serialize_json(value: Mpeg2ColorMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2ColorMetadata:
+def _deserialize_json(data: str) -> Mpeg2ColorMetadata:
     return cast(Mpeg2ColorMetadata, data)

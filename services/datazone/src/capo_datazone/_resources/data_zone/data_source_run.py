@@ -81,7 +81,7 @@ class DataSourceRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDataSourceRun")
         )
         input_: capo_datazone.types.start_data_source_run_input.StartDataSourceRunInput = {
@@ -139,7 +139,7 @@ class DataSourceRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataSourceRun")
         )
         input_: capo_datazone.types.get_data_source_run_input.GetDataSourceRunInput = {
@@ -204,7 +204,7 @@ class DataSourceRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataSourceRuns")
         )
         input_: capo_datazone.types.list_data_source_runs_input.ListDataSourceRunsInput = {
@@ -273,7 +273,7 @@ class AsyncDataSourceRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDataSourceRun")
         )
         input_: capo_datazone.types.start_data_source_run_input.StartDataSourceRunInput = {
@@ -332,7 +332,7 @@ class AsyncDataSourceRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataSourceRun")
         )
         input_: capo_datazone.types.get_data_source_run_input.GetDataSourceRunInput = {
@@ -398,7 +398,7 @@ class AsyncDataSourceRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataSourceRuns")
         )
         input_: capo_datazone.types.list_data_source_runs_input.ListDataSourceRunsInput = {

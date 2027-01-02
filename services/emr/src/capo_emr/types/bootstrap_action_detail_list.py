@@ -11,7 +11,7 @@ BootstrapActionDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BootstrapActionDetailList:
+def _deserialize_aws_json_1_1(data: list) -> BootstrapActionDetailList:
     import capo_emr.types.bootstrap_action_detail
 
     out: BootstrapActionDetailList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> BootstrapActionDetailList:
         if item is None:
             continue
         out.append(
-            capo_emr.types.bootstrap_action_detail.deserialize_aws_json_1_1(item)
+            capo_emr.types.bootstrap_action_detail._deserialize_aws_json_1_1(item)
         )
     return out

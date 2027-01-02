@@ -26,12 +26,12 @@ class ConnectorAuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorAuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorAuthenticationConfiguration) -> dict:
     out: dict = {}
     import capo_glue.types.authentication_types
 
     out["AuthenticationTypes"] = (
-        capo_glue.types.authentication_types.serialize_aws_json_1_1(
+        capo_glue.types.authentication_types._serialize_aws_json_1_1(
             value["authentication_types"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ConnectorAuthenticationConfiguration) -> dict:
         import capo_glue.types.connector_o_auth2_properties
 
         out["OAuth2Properties"] = (
-            capo_glue.types.connector_o_auth2_properties.serialize_aws_json_1_1(
+            capo_glue.types.connector_o_auth2_properties._serialize_aws_json_1_1(
                 value["o_auth2_properties"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ConnectorAuthenticationConfiguration) -> dict:
         import capo_glue.types.basic_authentication_properties
 
         out["BasicAuthenticationProperties"] = (
-            capo_glue.types.basic_authentication_properties.serialize_aws_json_1_1(
+            capo_glue.types.basic_authentication_properties._serialize_aws_json_1_1(
                 value["basic_authentication_properties"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ConnectorAuthenticationConfiguration) -> dict:
         import capo_glue.types.custom_authentication_properties
 
         out["CustomAuthenticationProperties"] = (
-            capo_glue.types.custom_authentication_properties.serialize_aws_json_1_1(
+            capo_glue.types.custom_authentication_properties._serialize_aws_json_1_1(
                 value["custom_authentication_properties"]
             )
         )

@@ -14,6 +14,6 @@ class DeletePackagingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePackagingConfigurationRequest) -> dict:
+def _serialize_json(value: DeletePackagingConfigurationRequest) -> dict:
     out: dict = {}
     return out

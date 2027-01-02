@@ -55,7 +55,7 @@ class TemplateActionDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateActionDocument:
+def _deserialize_json(data: dict) -> TemplateActionDocument:
     out: TemplateActionDocument = {}  # type: ignore[typeddict-item]
     if data.get("actionID") is not None:
         out["action_id"] = data["actionID"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> TemplateActionDocument:
     if data.get("parameters") is not None:
         import capo_mgn.types.ssm_document_parameters
 
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.deserialize_json(
+        out["parameters"] = capo_mgn.types.ssm_document_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("operatingSystem") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> TemplateActionDocument:
         import capo_mgn.types.ssm_document_external_parameters
 
         out["external_parameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.deserialize_json(
+            capo_mgn.types.ssm_document_external_parameters._deserialize_json(
                 data["externalParameters"]
             )
         )

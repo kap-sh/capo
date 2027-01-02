@@ -36,46 +36,48 @@ class PipeTargetBatchJobParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetBatchJobParameters) -> dict:
+def _serialize_json(value: PipeTargetBatchJobParameters) -> dict:
     out: dict = {}
     out["JobDefinition"] = value["job_definition"]
     out["JobName"] = value["job_name"]
     if "array_properties" in value:
         import capo_pipes.types.batch_array_properties
 
-        out["ArrayProperties"] = capo_pipes.types.batch_array_properties.serialize_json(
-            value["array_properties"]
+        out["ArrayProperties"] = (
+            capo_pipes.types.batch_array_properties._serialize_json(
+                value["array_properties"]
+            )
         )
     if "retry_strategy" in value:
         import capo_pipes.types.batch_retry_strategy
 
-        out["RetryStrategy"] = capo_pipes.types.batch_retry_strategy.serialize_json(
+        out["RetryStrategy"] = capo_pipes.types.batch_retry_strategy._serialize_json(
             value["retry_strategy"]
         )
     if "container_overrides" in value:
         import capo_pipes.types.batch_container_overrides
 
         out["ContainerOverrides"] = (
-            capo_pipes.types.batch_container_overrides.serialize_json(
+            capo_pipes.types.batch_container_overrides._serialize_json(
                 value["container_overrides"]
             )
         )
     if "depends_on" in value:
         import capo_pipes.types.batch_depends_on
 
-        out["DependsOn"] = capo_pipes.types.batch_depends_on.serialize_json(
+        out["DependsOn"] = capo_pipes.types.batch_depends_on._serialize_json(
             value["depends_on"]
         )
     if "parameters" in value:
         import capo_pipes.types.batch_parameters_map
 
-        out["Parameters"] = capo_pipes.types.batch_parameters_map.serialize_json(
+        out["Parameters"] = capo_pipes.types.batch_parameters_map._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetBatchJobParameters:
+def _deserialize_json(data: dict) -> PipeTargetBatchJobParameters:
     out: PipeTargetBatchJobParameters = {}  # type: ignore[typeddict-item]
     if data.get("JobDefinition") is not None:
         out["job_definition"] = data["JobDefinition"]
@@ -89,34 +91,34 @@ def deserialize_json(data: dict) -> PipeTargetBatchJobParameters:
         import capo_pipes.types.batch_array_properties
 
         out["array_properties"] = (
-            capo_pipes.types.batch_array_properties.deserialize_json(
+            capo_pipes.types.batch_array_properties._deserialize_json(
                 data["ArrayProperties"]
             )
         )
     if data.get("RetryStrategy") is not None:
         import capo_pipes.types.batch_retry_strategy
 
-        out["retry_strategy"] = capo_pipes.types.batch_retry_strategy.deserialize_json(
+        out["retry_strategy"] = capo_pipes.types.batch_retry_strategy._deserialize_json(
             data["RetryStrategy"]
         )
     if data.get("ContainerOverrides") is not None:
         import capo_pipes.types.batch_container_overrides
 
         out["container_overrides"] = (
-            capo_pipes.types.batch_container_overrides.deserialize_json(
+            capo_pipes.types.batch_container_overrides._deserialize_json(
                 data["ContainerOverrides"]
             )
         )
     if data.get("DependsOn") is not None:
         import capo_pipes.types.batch_depends_on
 
-        out["depends_on"] = capo_pipes.types.batch_depends_on.deserialize_json(
+        out["depends_on"] = capo_pipes.types.batch_depends_on._deserialize_json(
             data["DependsOn"]
         )
     if data.get("Parameters") is not None:
         import capo_pipes.types.batch_parameters_map
 
-        out["parameters"] = capo_pipes.types.batch_parameters_map.deserialize_json(
+        out["parameters"] = capo_pipes.types.batch_parameters_map._deserialize_json(
             data["Parameters"]
         )
     return out

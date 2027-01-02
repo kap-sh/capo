@@ -52,7 +52,7 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Evidence:
+def _deserialize_json(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         out["data_source"] = data["dataSource"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Evidence:
     if data.get("time") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["time"] = capo_auditmanager.types.timestamp.deserialize_json(data["time"])
+        out["time"] = capo_auditmanager.types.timestamp._deserialize_json(data["time"])
     if data.get("eventSource") is not None:
         out["event_source"] = data["eventSource"]
     if data.get("eventName") is not None:
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> Evidence:
     if data.get("resourcesIncluded") is not None:
         import capo_auditmanager.types.resources
 
-        out["resources_included"] = capo_auditmanager.types.resources.deserialize_json(
+        out["resources_included"] = capo_auditmanager.types.resources._deserialize_json(
             data["resourcesIncluded"]
         )
     if data.get("attributes") is not None:
         import capo_auditmanager.types.evidence_attributes
 
         out["attributes"] = (
-            capo_auditmanager.types.evidence_attributes.deserialize_json(
+            capo_auditmanager.types.evidence_attributes._deserialize_json(
                 data["attributes"]
             )
         )

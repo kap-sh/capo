@@ -29,18 +29,18 @@ class ActionTypeExecutor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeExecutor) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeExecutor) -> dict:
     out: dict = {}
     import capo_codepipeline.types.executor_configuration
 
     out["configuration"] = (
-        capo_codepipeline.types.executor_configuration.serialize_aws_json_1_1(
+        capo_codepipeline.types.executor_configuration._serialize_aws_json_1_1(
             value["configuration"]
         )
     )
     import capo_codepipeline.types.executor_type
 
-    out["type"] = capo_codepipeline.types.executor_type.serialize_aws_json_1_1(
+    out["type"] = capo_codepipeline.types.executor_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "policy_statements_template" in value:
@@ -50,13 +50,13 @@ def serialize_aws_json_1_1(value: ActionTypeExecutor) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeExecutor:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeExecutor:
     out: ActionTypeExecutor = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_codepipeline.types.executor_configuration
 
         out["configuration"] = (
-            capo_codepipeline.types.executor_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.executor_configuration._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeExecutor:
     if data.get("type") is not None:
         import capo_codepipeline.types.executor_type
 
-        out["type"] = capo_codepipeline.types.executor_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codepipeline.types.executor_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -82,18 +82,18 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeExecutor:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeExecutor) -> dict:
+def _serialize_cbor(value: ActionTypeExecutor) -> dict:
     out: dict = {}
     import capo_codepipeline.types.executor_configuration
 
     out["configuration"] = (
-        capo_codepipeline.types.executor_configuration.serialize_cbor(
+        capo_codepipeline.types.executor_configuration._serialize_cbor(
             value["configuration"]
         )
     )
     import capo_codepipeline.types.executor_type
 
-    out["type"] = capo_codepipeline.types.executor_type.serialize_cbor(value["type"])
+    out["type"] = capo_codepipeline.types.executor_type._serialize_cbor(value["type"])
     if "policy_statements_template" in value:
         out["policyStatementsTemplate"] = value["policy_statements_template"]
     if "job_timeout" in value:
@@ -101,13 +101,13 @@ def serialize_cbor(value: ActionTypeExecutor) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeExecutor:
+def _deserialize_cbor(data: dict) -> ActionTypeExecutor:
     out: ActionTypeExecutor = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_codepipeline.types.executor_configuration
 
         out["configuration"] = (
-            capo_codepipeline.types.executor_configuration.deserialize_cbor(
+            capo_codepipeline.types.executor_configuration._deserialize_cbor(
                 data["configuration"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> ActionTypeExecutor:
     if data.get("type") is not None:
         import capo_codepipeline.types.executor_type
 
-        out["type"] = capo_codepipeline.types.executor_type.deserialize_cbor(
+        out["type"] = capo_codepipeline.types.executor_type._deserialize_cbor(
             data["type"]
         )
     else:

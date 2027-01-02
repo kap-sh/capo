@@ -43,33 +43,33 @@ class InvokeDataAutomationLibraryIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeDataAutomationLibraryIngestionJobRequest) -> dict:
+def _serialize_json(value: InvokeDataAutomationLibraryIngestionJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_data_automation.types.input_configuration
 
     out["inputConfiguration"] = (
-        capo_bedrock_data_automation.types.input_configuration.serialize_json(
+        capo_bedrock_data_automation.types.input_configuration._serialize_json(
             value["input_configuration"]
         )
     )
     import capo_bedrock_data_automation.types.entity_type
 
-    out["entityType"] = capo_bedrock_data_automation.types.entity_type.serialize_json(
+    out["entityType"] = capo_bedrock_data_automation.types.entity_type._serialize_json(
         value["entity_type"]
     )
     import capo_bedrock_data_automation.types.library_ingestion_job_operation_type
 
     out["operationType"] = (
-        capo_bedrock_data_automation.types.library_ingestion_job_operation_type.serialize_json(
+        capo_bedrock_data_automation.types.library_ingestion_job_operation_type._serialize_json(
             value["operation_type"]
         )
     )
     import capo_bedrock_data_automation.types.output_configuration
 
     out["outputConfiguration"] = (
-        capo_bedrock_data_automation.types.output_configuration.serialize_json(
+        capo_bedrock_data_automation.types.output_configuration._serialize_json(
             value["output_configuration"]
         )
     )
@@ -77,20 +77,20 @@ def serialize_json(value: InvokeDataAutomationLibraryIngestionJobRequest) -> dic
         import capo_bedrock_data_automation.types.notification_configuration
 
         out["notificationConfiguration"] = (
-            capo_bedrock_data_automation.types.notification_configuration.serialize_json(
+            capo_bedrock_data_automation.types.notification_configuration._serialize_json(
                 value["notification_configuration"]
             )
         )
     if "tags" in value:
         import capo_bedrock_data_automation.types.tag_list
 
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.serialize_json(
+        out["tags"] = capo_bedrock_data_automation.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeDataAutomationLibraryIngestionJobRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -98,7 +98,7 @@ def redact_sensitive(
         import capo_bedrock_data_automation.types.input_configuration
 
         out["input_configuration"] = (
-            capo_bedrock_data_automation.types.input_configuration.redact_sensitive(
+            capo_bedrock_data_automation.types.input_configuration._redact_sensitive(
                 value["input_configuration"]
             )
         )

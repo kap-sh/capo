@@ -14,7 +14,7 @@ class DeleteStateMachineAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteStateMachineAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteStateMachineAliasInput) -> dict:
     out: dict = {}
     out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
     return out

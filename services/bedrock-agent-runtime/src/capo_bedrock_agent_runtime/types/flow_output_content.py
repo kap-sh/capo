@@ -16,7 +16,7 @@ FlowOutputContent: TypeAlias = FlowOutputContentDocumentMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowOutputContent:
+def _deserialize_json(data: dict) -> FlowOutputContent:
     if data.get("document") is not None:
         return {"document": data["document"]}
     else:

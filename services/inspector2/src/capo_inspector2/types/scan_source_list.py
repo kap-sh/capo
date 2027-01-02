@@ -9,5 +9,5 @@ ScanSourceList: TypeAlias = list["capo_inspector2.types.scan_source.ScanSource"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSourceList) -> list:
+def _serialize_json(value: ScanSourceList) -> list:
     return list(value)

@@ -84,7 +84,7 @@ class VerifiedAccessEndpoint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
     out: VerifiedAccessEndpoint = {}  # type: ignore[typeddict-item]
     child_verified_access_instance_id = el.find("verifiedAccessInstanceId")
     if child_verified_access_instance_id is not None:
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_type
 
         out["endpoint_type"] = (
-            capo_ec2.types.verified_access_endpoint_type.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_type._deserialize_ec2_query(
                 child_endpoint_type
             )
         )
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_attachment_type
 
         out["attachment_type"] = (
-            capo_ec2.types.verified_access_endpoint_attachment_type.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_attachment_type._deserialize_ec2_query(
                 child_attachment_type
             )
         )
@@ -134,7 +134,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_ec2.types.security_group_id_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_id_list._deserialize_ec2_query(
                 child_security_group_ids
             )
         )
@@ -143,7 +143,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_load_balancer_options
 
         out["load_balancer_options"] = (
-            capo_ec2.types.verified_access_endpoint_load_balancer_options.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_load_balancer_options._deserialize_ec2_query(
                 child_load_balancer_options
             )
         )
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_eni_options
 
         out["network_interface_options"] = (
-            capo_ec2.types.verified_access_endpoint_eni_options.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_eni_options._deserialize_ec2_query(
                 child_network_interface_options
             )
         )
@@ -161,7 +161,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_status
 
         out["status"] = (
-            capo_ec2.types.verified_access_endpoint_status.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -181,13 +181,13 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_sse_specification = el.find("sseSpecification")
     if child_sse_specification is not None:
         import capo_ec2.types.verified_access_sse_specification_response
 
         out["sse_specification"] = (
-            capo_ec2.types.verified_access_sse_specification_response.deserialize_ec2_query(
+            capo_ec2.types.verified_access_sse_specification_response._deserialize_ec2_query(
                 child_sse_specification
             )
         )
@@ -196,7 +196,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_rds_options
 
         out["rds_options"] = (
-            capo_ec2.types.verified_access_endpoint_rds_options.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_rds_options._deserialize_ec2_query(
                 child_rds_options
             )
         )
@@ -205,7 +205,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpoint:
         import capo_ec2.types.verified_access_endpoint_cidr_options
 
         out["cidr_options"] = (
-            capo_ec2.types.verified_access_endpoint_cidr_options.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_cidr_options._deserialize_ec2_query(
                 child_cidr_options
             )
         )

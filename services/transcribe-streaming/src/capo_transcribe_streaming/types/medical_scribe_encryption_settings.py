@@ -19,13 +19,13 @@ class MedicalScribeEncryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeEncryptionSettings) -> dict:
+def _serialize_json(value: MedicalScribeEncryptionSettings) -> dict:
     out: dict = {}
     if "kms_encryption_context" in value:
         import capo_transcribe_streaming.types.kms_encryption_context_map
 
         out["KmsEncryptionContext"] = (
-            capo_transcribe_streaming.types.kms_encryption_context_map.serialize_json(
+            capo_transcribe_streaming.types.kms_encryption_context_map._serialize_json(
                 value["kms_encryption_context"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: MedicalScribeEncryptionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribeEncryptionSettings:
+def _deserialize_json(data: dict) -> MedicalScribeEncryptionSettings:
     out: MedicalScribeEncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("KmsEncryptionContext") is not None:
         import capo_transcribe_streaming.types.kms_encryption_context_map
 
         out["kms_encryption_context"] = (
-            capo_transcribe_streaming.types.kms_encryption_context_map.deserialize_json(
+            capo_transcribe_streaming.types.kms_encryption_context_map._deserialize_json(
                 data["KmsEncryptionContext"]
             )
         )

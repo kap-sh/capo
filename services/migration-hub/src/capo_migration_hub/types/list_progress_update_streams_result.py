@@ -19,13 +19,13 @@ class ListProgressUpdateStreamsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProgressUpdateStreamsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListProgressUpdateStreamsResult:
     out: ListProgressUpdateStreamsResult = {}  # type: ignore[typeddict-item]
     if data.get("ProgressUpdateStreamSummaryList") is not None:
         import capo_migration_hub.types.progress_update_stream_summary_list
 
         out["progress_update_stream_summary_list"] = (
-            capo_migration_hub.types.progress_update_stream_summary_list.deserialize_aws_json_1_1(
+            capo_migration_hub.types.progress_update_stream_summary_list._deserialize_aws_json_1_1(
                 data["ProgressUpdateStreamSummaryList"]
             )
         )

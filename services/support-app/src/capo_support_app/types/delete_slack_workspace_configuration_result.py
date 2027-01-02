@@ -8,6 +8,6 @@ class DeleteSlackWorkspaceConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSlackWorkspaceConfigurationResult:
+def _deserialize_json(data: dict) -> DeleteSlackWorkspaceConfigurationResult:
     out: DeleteSlackWorkspaceConfigurationResult = {}  # type: ignore[typeddict-item]
     return out

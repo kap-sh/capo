@@ -14,19 +14,19 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Source) -> dict:
+def _serialize_json(value: Source) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_signer.types.s3_source
 
-        out["s3"] = capo_signer.types.s3_source.serialize_json(value["s3"])
+        out["s3"] = capo_signer.types.s3_source._serialize_json(value["s3"])
     return out
 
 
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_signer.types.s3_source
 
-        out["s3"] = capo_signer.types.s3_source.deserialize_json(data["s3"])
+        out["s3"] = capo_signer.types.s3_source._deserialize_json(data["s3"])
     return out

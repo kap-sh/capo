@@ -16,21 +16,21 @@ class AppSyncParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppSyncParameters) -> dict:
+def _serialize_aws_json_1_1(value: AppSyncParameters) -> dict:
     out: dict = {}
     if "graph_ql_operation" in value:
         out["GraphQLOperation"] = value["graph_ql_operation"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AppSyncParameters:
+def _deserialize_aws_json_1_1(data: dict) -> AppSyncParameters:
     out: AppSyncParameters = {}  # type: ignore[typeddict-item]
     if data.get("GraphQLOperation") is not None:
         out["graph_ql_operation"] = data["GraphQLOperation"]
     return out
 
 
-def redact_sensitive(value: AppSyncParameters) -> dict[str, Any]:
+def _redact_sensitive(value: AppSyncParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "graph_ql_operation" in value:
         out["graph_ql_operation"] = "*** Sensitive Data Redacted ***"

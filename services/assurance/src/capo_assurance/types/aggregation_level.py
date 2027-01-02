@@ -10,5 +10,5 @@ AggregationLevel: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AggregationLevel) -> str:
+def _serialize_cbor(value: AggregationLevel) -> str:
     return value

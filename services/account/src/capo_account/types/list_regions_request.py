@@ -23,7 +23,7 @@ class ListRegionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegionsRequest) -> dict:
+def _serialize_json(value: ListRegionsRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: ListRegionsRequest) -> dict:
         import capo_account.types.region_opt_status_list
 
         out["RegionOptStatusContains"] = (
-            capo_account.types.region_opt_status_list.serialize_json(
+            capo_account.types.region_opt_status_list._serialize_json(
                 value["region_opt_status_contains"]
             )
         )

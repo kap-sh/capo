@@ -59,13 +59,13 @@ class CreateRelationshipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     import capo_partnercentral_channel.types.association_type
 
     out["associationType"] = (
-        capo_partnercentral_channel.types.association_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.association_type._serialize_aws_json_1_0(
             value["association_type"]
         )
     )
@@ -79,13 +79,13 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
         import capo_partnercentral_channel.types.resale_account_model
 
         out["resaleAccountModel"] = (
-            capo_partnercentral_channel.types.resale_account_model.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.resale_account_model._serialize_aws_json_1_0(
                 value["resale_account_model"]
             )
         )
     import capo_partnercentral_channel.types.sector
 
-    out["sector"] = capo_partnercentral_channel.types.sector.serialize_aws_json_1_0(
+    out["sector"] = capo_partnercentral_channel.types.sector._serialize_aws_json_1_0(
         value["sector"]
     )
     if "client_token" in value:
@@ -93,14 +93,16 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_channel.types.tag_list
 
-        out["tags"] = capo_partnercentral_channel.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["tags"] = (
+            capo_partnercentral_channel.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     if "requested_support_plan" in value:
         import capo_partnercentral_channel.types.support_plan
 
         out["requestedSupportPlan"] = (
-            capo_partnercentral_channel.types.support_plan.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.support_plan._serialize_aws_json_1_0(
                 value["requested_support_plan"]
             )
         )
@@ -108,7 +110,7 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
         import capo_partnercentral_channel.types.account_scope
 
         out["accountScope"] = (
-            capo_partnercentral_channel.types.account_scope.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.account_scope._serialize_aws_json_1_0(
                 value["account_scope"]
             )
         )
@@ -116,7 +118,7 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
         import capo_partnercentral_channel.types.date_time
 
         out["startDate"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._serialize_aws_json_1_0(
                 value["start_date"]
             )
         )

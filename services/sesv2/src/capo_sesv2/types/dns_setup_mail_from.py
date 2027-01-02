@@ -8,6 +8,6 @@ class DnsSetupMailFrom(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupMailFrom) -> dict:
+def _serialize_json(value: DnsSetupMailFrom) -> dict:
     out: dict = {}
     return out

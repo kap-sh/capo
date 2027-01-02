@@ -10,9 +10,9 @@ DirectS3Read: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectS3Read) -> str:
+def _serialize_json(value: DirectS3Read) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DirectS3Read:
+def _deserialize_json(data: str) -> DirectS3Read:
     return cast(DirectS3Read, data)

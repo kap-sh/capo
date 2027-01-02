@@ -11,12 +11,12 @@ DocumentAclUsers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentAclUsers:
+def _deserialize_json(data: list) -> DocumentAclUsers:
     import capo_qbusiness.types.document_acl_user
 
     out: DocumentAclUsers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.document_acl_user.deserialize_json(item))
+        out.append(capo_qbusiness.types.document_acl_user._deserialize_json(item))
     return out

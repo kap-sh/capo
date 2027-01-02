@@ -47,13 +47,13 @@ class CreateBackendAuthUserPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
+def _serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
     out: dict = {}
     if "forgot_password" in value:
         import capo_amplifybackend.types.create_backend_auth_forgot_password_config
 
         out["forgotPassword"] = (
-            capo_amplifybackend.types.create_backend_auth_forgot_password_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_forgot_password_config._serialize_json(
                 value["forgot_password"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.create_backend_auth_mfa_config
 
         out["mfa"] = (
-            capo_amplifybackend.types.create_backend_auth_mfa_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_mfa_config._serialize_json(
                 value["mfa"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.create_backend_auth_o_auth_config
 
         out["oAuth"] = (
-            capo_amplifybackend.types.create_backend_auth_o_auth_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_o_auth_config._serialize_json(
                 value["o_auth"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.create_backend_auth_password_policy_config
 
         out["passwordPolicy"] = (
-            capo_amplifybackend.types.create_backend_auth_password_policy_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_password_policy_config._serialize_json(
                 value["password_policy"]
             )
         )
@@ -85,14 +85,14 @@ def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.list_of_required_sign_up_attributes_element
 
         out["requiredSignUpAttributes"] = (
-            capo_amplifybackend.types.list_of_required_sign_up_attributes_element.serialize_json(
+            capo_amplifybackend.types.list_of_required_sign_up_attributes_element._serialize_json(
                 value["required_sign_up_attributes"]
             )
         )
     if "sign_in_method" in value:
         import capo_amplifybackend.types.sign_in_method
 
-        out["signInMethod"] = capo_amplifybackend.types.sign_in_method.serialize_json(
+        out["signInMethod"] = capo_amplifybackend.types.sign_in_method._serialize_json(
             value["sign_in_method"]
         )
     if "user_pool_name" in value:
@@ -101,20 +101,20 @@ def serialize_json(value: CreateBackendAuthUserPoolConfig) -> dict:
         import capo_amplifybackend.types.create_backend_auth_verification_message_config
 
         out["verificationMessage"] = (
-            capo_amplifybackend.types.create_backend_auth_verification_message_config.serialize_json(
+            capo_amplifybackend.types.create_backend_auth_verification_message_config._serialize_json(
                 value["verification_message"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
+def _deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
     out: CreateBackendAuthUserPoolConfig = {}  # type: ignore[typeddict-item]
     if data.get("forgotPassword") is not None:
         import capo_amplifybackend.types.create_backend_auth_forgot_password_config
 
         out["forgot_password"] = (
-            capo_amplifybackend.types.create_backend_auth_forgot_password_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_forgot_password_config._deserialize_json(
                 data["forgotPassword"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.create_backend_auth_mfa_config
 
         out["mfa"] = (
-            capo_amplifybackend.types.create_backend_auth_mfa_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_mfa_config._deserialize_json(
                 data["mfa"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.create_backend_auth_o_auth_config
 
         out["o_auth"] = (
-            capo_amplifybackend.types.create_backend_auth_o_auth_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_o_auth_config._deserialize_json(
                 data["oAuth"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.create_backend_auth_password_policy_config
 
         out["password_policy"] = (
-            capo_amplifybackend.types.create_backend_auth_password_policy_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_password_policy_config._deserialize_json(
                 data["passwordPolicy"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.list_of_required_sign_up_attributes_element
 
         out["required_sign_up_attributes"] = (
-            capo_amplifybackend.types.list_of_required_sign_up_attributes_element.deserialize_json(
+            capo_amplifybackend.types.list_of_required_sign_up_attributes_element._deserialize_json(
                 data["requiredSignUpAttributes"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.sign_in_method
 
         out["sign_in_method"] = (
-            capo_amplifybackend.types.sign_in_method.deserialize_json(
+            capo_amplifybackend.types.sign_in_method._deserialize_json(
                 data["signInMethod"]
             )
         )
@@ -164,20 +164,20 @@ def deserialize_json(data: dict) -> CreateBackendAuthUserPoolConfig:
         import capo_amplifybackend.types.create_backend_auth_verification_message_config
 
         out["verification_message"] = (
-            capo_amplifybackend.types.create_backend_auth_verification_message_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_verification_message_config._deserialize_json(
                 data["verificationMessage"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBackendAuthUserPoolConfig) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBackendAuthUserPoolConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forgot_password" in value:
         import capo_amplifybackend.types.create_backend_auth_forgot_password_config
 
         out["forgot_password"] = (
-            capo_amplifybackend.types.create_backend_auth_forgot_password_config.redact_sensitive(
+            capo_amplifybackend.types.create_backend_auth_forgot_password_config._redact_sensitive(
                 value["forgot_password"]
             )
         )
@@ -185,7 +185,7 @@ def redact_sensitive(value: CreateBackendAuthUserPoolConfig) -> dict[str, Any]:
         import capo_amplifybackend.types.create_backend_auth_o_auth_config
 
         out["o_auth"] = (
-            capo_amplifybackend.types.create_backend_auth_o_auth_config.redact_sensitive(
+            capo_amplifybackend.types.create_backend_auth_o_auth_config._redact_sensitive(
                 value["o_auth"]
             )
         )
@@ -193,7 +193,7 @@ def redact_sensitive(value: CreateBackendAuthUserPoolConfig) -> dict[str, Any]:
         import capo_amplifybackend.types.create_backend_auth_verification_message_config
 
         out["verification_message"] = (
-            capo_amplifybackend.types.create_backend_auth_verification_message_config.redact_sensitive(
+            capo_amplifybackend.types.create_backend_auth_verification_message_config._redact_sensitive(
                 value["verification_message"]
             )
         )

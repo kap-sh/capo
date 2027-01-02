@@ -25,12 +25,12 @@ class AssociatedPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedPackage:
+def _deserialize_json(data: dict) -> AssociatedPackage:
     out: AssociatedPackage = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_codeartifact.types.package_format
 
-        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+        out["format"] = capo_codeartifact.types.package_format._deserialize_json(
             data["format"]
         )
     if data.get("namespace") is not None:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AssociatedPackage:
         import capo_codeartifact.types.package_group_association_type
 
         out["association_type"] = (
-            capo_codeartifact.types.package_group_association_type.deserialize_json(
+            capo_codeartifact.types.package_group_association_type._deserialize_json(
                 data["associationType"]
             )
         )

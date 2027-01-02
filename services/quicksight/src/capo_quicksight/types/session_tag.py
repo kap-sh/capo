@@ -17,14 +17,14 @@ class SessionTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionTag) -> dict:
+def _serialize_json(value: SessionTag) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def redact_sensitive(value: SessionTag) -> dict[str, Any]:
+def _redact_sensitive(value: SessionTag) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

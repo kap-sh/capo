@@ -11,20 +11,20 @@ WhatsAppBusinessAccountEventDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppBusinessAccountEventDestinations) -> list:
+def _serialize_json(value: WhatsAppBusinessAccountEventDestinations) -> list:
     import capo_socialmessaging.types.whats_app_business_account_event_destination
 
     out: list = []
     for item in value:
         out.append(
-            capo_socialmessaging.types.whats_app_business_account_event_destination.serialize_json(
+            capo_socialmessaging.types.whats_app_business_account_event_destination._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> WhatsAppBusinessAccountEventDestinations:
+def _deserialize_json(data: list) -> WhatsAppBusinessAccountEventDestinations:
     import capo_socialmessaging.types.whats_app_business_account_event_destination
 
     out: WhatsAppBusinessAccountEventDestinations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> WhatsAppBusinessAccountEventDestinations:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_business_account_event_destination.deserialize_json(
+            capo_socialmessaging.types.whats_app_business_account_event_destination._deserialize_json(
                 item
             )
         )

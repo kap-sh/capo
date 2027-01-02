@@ -14,14 +14,14 @@ class MarginStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarginStyle) -> dict:
+def _serialize_json(value: MarginStyle) -> dict:
     out: dict = {}
     if "show" in value:
         out["Show"] = value["show"]
     return out
 
 
-def deserialize_json(data: dict) -> MarginStyle:
+def _deserialize_json(data: dict) -> MarginStyle:
     out: MarginStyle = {}  # type: ignore[typeddict-item]
     if data.get("Show") is not None:
         out["show"] = data["Show"]

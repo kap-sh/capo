@@ -24,7 +24,7 @@ class UpdateParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
     out: UpdateParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
         import capo_translate.types.parallel_data_status
 
         out["status"] = (
-            capo_translate.types.parallel_data_status.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
         import capo_translate.types.parallel_data_status
 
         out["latest_update_attempt_status"] = (
-            capo_translate.types.parallel_data_status.deserialize_aws_json_1_1(
+            capo_translate.types.parallel_data_status._deserialize_aws_json_1_1(
                 data["LatestUpdateAttemptStatus"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
         import capo_translate.types.timestamp
 
         out["latest_update_attempt_at"] = (
-            capo_translate.types.timestamp.deserialize_aws_json_1_1(
+            capo_translate.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestUpdateAttemptAt"]
             )
         )
@@ -56,21 +56,21 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateParallelDataResponse:
+def _deserialize_cbor(data: dict) -> UpdateParallelDataResponse:
     out: UpdateParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Status") is not None:
         import capo_translate.types.parallel_data_status
 
-        out["status"] = capo_translate.types.parallel_data_status.deserialize_cbor(
+        out["status"] = capo_translate.types.parallel_data_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("LatestUpdateAttemptStatus") is not None:
         import capo_translate.types.parallel_data_status
 
         out["latest_update_attempt_status"] = (
-            capo_translate.types.parallel_data_status.deserialize_cbor(
+            capo_translate.types.parallel_data_status._deserialize_cbor(
                 data["LatestUpdateAttemptStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> UpdateParallelDataResponse:
         import capo_translate.types.timestamp
 
         out["latest_update_attempt_at"] = (
-            capo_translate.types.timestamp.deserialize_cbor(
+            capo_translate.types.timestamp._deserialize_cbor(
                 data["LatestUpdateAttemptAt"]
             )
         )

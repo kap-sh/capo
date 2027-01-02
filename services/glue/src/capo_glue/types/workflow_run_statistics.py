@@ -28,7 +28,7 @@ class WorkflowRunStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkflowRunStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowRunStatistics:
     out: WorkflowRunStatistics = {}  # type: ignore[typeddict-item]
     if data.get("TotalActions") is not None:
         out["total_actions"] = data["TotalActions"]

@@ -11,12 +11,12 @@ AttachmentsOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachmentsOutput:
+def _deserialize_json(data: list) -> AttachmentsOutput:
     import capo_qbusiness.types.attachment_output
 
     out: AttachmentsOutput = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.attachment_output.deserialize_json(item))
+        out.append(capo_qbusiness.types.attachment_output._deserialize_json(item))
     return out

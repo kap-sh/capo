@@ -19,25 +19,25 @@ class DataSourceReference(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataSourceReference) -> dict:
+def _serialize_cbor(value: DataSourceReference) -> dict:
     out: dict = {}
     import capo_context.types.connection_type
 
-    out["type"] = capo_context.types.connection_type.serialize_cbor(value["type"])
+    out["type"] = capo_context.types.connection_type._serialize_cbor(value["type"])
     import capo_context.types.data_source_location
 
-    out["location"] = capo_context.types.data_source_location.serialize_cbor(
+    out["location"] = capo_context.types.data_source_location._serialize_cbor(
         value["location"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> DataSourceReference:
+def _deserialize_cbor(data: dict) -> DataSourceReference:
     out: DataSourceReference = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_context.types.connection_type
 
-        out["type"] = capo_context.types.connection_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.connection_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> DataSourceReference:
     if data.get("location") is not None:
         import capo_context.types.data_source_location
 
-        out["location"] = capo_context.types.data_source_location.deserialize_cbor(
+        out["location"] = capo_context.types.data_source_location._deserialize_cbor(
             data["location"]
         )
     else:

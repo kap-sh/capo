@@ -22,12 +22,12 @@ class SearchPromptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchPromptsResponse:
+def _deserialize_json(data: dict) -> SearchPromptsResponse:
     out: SearchPromptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Prompts") is not None:
         import capo_connect.types.prompt_list
 
-        out["prompts"] = capo_connect.types.prompt_list.deserialize_json(
+        out["prompts"] = capo_connect.types.prompt_list._deserialize_json(
             data["Prompts"]
         )
     if data.get("NextToken") is not None:

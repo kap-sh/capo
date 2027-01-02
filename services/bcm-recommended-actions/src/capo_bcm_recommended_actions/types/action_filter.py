@@ -20,24 +20,24 @@ class ActionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActionFilter) -> dict:
+def _serialize_aws_json_1_0(value: ActionFilter) -> dict:
     out: dict = {}
     import capo_bcm_recommended_actions.types.filter_name
 
-    out["key"] = capo_bcm_recommended_actions.types.filter_name.serialize_aws_json_1_0(
+    out["key"] = capo_bcm_recommended_actions.types.filter_name._serialize_aws_json_1_0(
         value["key"]
     )
     import capo_bcm_recommended_actions.types.match_option
 
     out["matchOption"] = (
-        capo_bcm_recommended_actions.types.match_option.serialize_aws_json_1_0(
+        capo_bcm_recommended_actions.types.match_option._serialize_aws_json_1_0(
             value["match_option"]
         )
     )
     import capo_bcm_recommended_actions.types.filter_values
 
     out["values"] = (
-        capo_bcm_recommended_actions.types.filter_values.serialize_aws_json_1_0(
+        capo_bcm_recommended_actions.types.filter_values._serialize_aws_json_1_0(
             value["values"]
         )
     )

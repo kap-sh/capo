@@ -17,12 +17,12 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_endusermessaging.types.filter_value_list
 
-    out["values"] = capo_endusermessaging.types.filter_value_list.serialize_json(
+    out["values"] = capo_endusermessaging.types.filter_value_list._serialize_json(
         value["values"]
     )
     return out

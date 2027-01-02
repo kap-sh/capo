@@ -25,27 +25,27 @@ class PutIdentityProviderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutIdentityProviderConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutIdentityProviderConfigurationRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     import capo_workmail.types.identity_provider_authentication_mode
 
     out["AuthenticationMode"] = (
-        capo_workmail.types.identity_provider_authentication_mode.serialize_aws_json_1_1(
+        capo_workmail.types.identity_provider_authentication_mode._serialize_aws_json_1_1(
             value["authentication_mode"]
         )
     )
     import capo_workmail.types.identity_center_configuration
 
     out["IdentityCenterConfiguration"] = (
-        capo_workmail.types.identity_center_configuration.serialize_aws_json_1_1(
+        capo_workmail.types.identity_center_configuration._serialize_aws_json_1_1(
             value["identity_center_configuration"]
         )
     )
     import capo_workmail.types.personal_access_token_configuration
 
     out["PersonalAccessTokenConfiguration"] = (
-        capo_workmail.types.personal_access_token_configuration.serialize_aws_json_1_1(
+        capo_workmail.types.personal_access_token_configuration._serialize_aws_json_1_1(
             value["personal_access_token_configuration"]
         )
     )

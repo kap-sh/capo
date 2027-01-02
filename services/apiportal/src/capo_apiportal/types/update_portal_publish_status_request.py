@@ -21,11 +21,11 @@ class UpdatePortalPublishStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePortalPublishStatusRequest) -> dict:
+def _serialize_json(value: UpdatePortalPublishStatusRequest) -> dict:
     out: dict = {}
     import capo_apiportal.types.desired_publish_status
 
-    out["status"] = capo_apiportal.types.desired_publish_status.serialize_json(
+    out["status"] = capo_apiportal.types.desired_publish_status._serialize_json(
         value["status"]
     )
     if "description" in value:

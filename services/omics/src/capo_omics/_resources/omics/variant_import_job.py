@@ -90,7 +90,7 @@ class VariantImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVariantImportJob")
         )
         input_: capo_omics.types.start_variant_import_request.StartVariantImportRequest = {
@@ -145,7 +145,7 @@ class VariantImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVariantImportJob")
         )
         input_: capo_omics.types.get_variant_import_request.GetVariantImportRequest = {
@@ -194,7 +194,7 @@ class VariantImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelVariantImportJob")
         )
         input_: capo_omics.types.cancel_variant_import_request.CancelVariantImportRequest = {
@@ -251,7 +251,7 @@ class VariantImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVariantImportJobs")
         )
         input_: capo_omics.types.list_variant_import_jobs_request.ListVariantImportJobsRequest = {}
@@ -325,7 +325,7 @@ class AsyncVariantImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVariantImportJob")
         )
         input_: capo_omics.types.start_variant_import_request.StartVariantImportRequest = {
@@ -381,7 +381,7 @@ class AsyncVariantImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVariantImportJob")
         )
         input_: capo_omics.types.get_variant_import_request.GetVariantImportRequest = {
@@ -431,7 +431,7 @@ class AsyncVariantImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelVariantImportJob")
         )
         input_: capo_omics.types.cancel_variant_import_request.CancelVariantImportRequest = {
@@ -489,7 +489,7 @@ class AsyncVariantImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVariantImportJobs")
         )
         input_: capo_omics.types.list_variant_import_jobs_request.ListVariantImportJobsRequest = {}

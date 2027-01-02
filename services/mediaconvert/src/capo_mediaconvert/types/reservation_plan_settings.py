@@ -20,18 +20,18 @@ class ReservationPlanSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationPlanSettings) -> dict:
+def _serialize_json(value: ReservationPlanSettings) -> dict:
     out: dict = {}
     if "commitment" in value:
         import capo_mediaconvert.types.commitment
 
-        out["commitment"] = capo_mediaconvert.types.commitment.serialize_json(
+        out["commitment"] = capo_mediaconvert.types.commitment._serialize_json(
             value["commitment"]
         )
     if "renewal_type" in value:
         import capo_mediaconvert.types.renewal_type
 
-        out["renewalType"] = capo_mediaconvert.types.renewal_type.serialize_json(
+        out["renewalType"] = capo_mediaconvert.types.renewal_type._serialize_json(
             value["renewal_type"]
         )
     if "reserved_slots" in value:

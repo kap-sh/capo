@@ -9,29 +9,31 @@ PhoneNumbers: TypeAlias = list["capo_identitystore.types.phone_number.PhoneNumbe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PhoneNumbers) -> list:
+def _serialize_aws_json_1_1(value: PhoneNumbers) -> list:
     import capo_identitystore.types.phone_number
 
     out: list = []
     for item in value:
-        out.append(capo_identitystore.types.phone_number.serialize_aws_json_1_1(item))
+        out.append(capo_identitystore.types.phone_number._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PhoneNumbers:
+def _deserialize_aws_json_1_1(data: list) -> PhoneNumbers:
     import capo_identitystore.types.phone_number
 
     out: PhoneNumbers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_identitystore.types.phone_number.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_identitystore.types.phone_number._deserialize_aws_json_1_1(item)
+        )
     return out
 
 
-def redact_sensitive(value: PhoneNumbers) -> list[Any]:
+def _redact_sensitive(value: PhoneNumbers) -> list[Any]:
     import capo_identitystore.types.phone_number
 
     return [
-        capo_identitystore.types.phone_number.redact_sensitive(item) for item in value
+        capo_identitystore.types.phone_number._redact_sensitive(item) for item in value
     ]

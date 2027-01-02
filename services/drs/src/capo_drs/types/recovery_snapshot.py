@@ -27,7 +27,7 @@ class RecoverySnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoverySnapshot:
+def _deserialize_json(data: dict) -> RecoverySnapshot:
     out: RecoverySnapshot = {}  # type: ignore[typeddict-item]
     if data.get("snapshotID") is not None:
         out["snapshot_id"] = data["snapshotID"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RecoverySnapshot:
     if data.get("ebsSnapshots") is not None:
         import capo_drs.types.ebs_snapshots_list
 
-        out["ebs_snapshots"] = capo_drs.types.ebs_snapshots_list.deserialize_json(
+        out["ebs_snapshots"] = capo_drs.types.ebs_snapshots_list._deserialize_json(
             data["ebsSnapshots"]
         )
     return out

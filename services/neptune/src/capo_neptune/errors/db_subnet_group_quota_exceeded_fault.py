@@ -18,7 +18,7 @@ class DBSubnetGroupQuotaExceededFault_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSubnetGroupQuotaExceededFault_:
+def _deserialize_query(el: Element) -> DBSubnetGroupQuotaExceededFault_:
     out: DBSubnetGroupQuotaExceededFault_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -49,7 +49,7 @@ class DBSubnetGroupQuotaExceededFault(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "DBSubnetGroupQuotaExceededFault":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

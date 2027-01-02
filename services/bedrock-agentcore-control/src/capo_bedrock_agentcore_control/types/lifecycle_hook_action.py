@@ -22,7 +22,7 @@ LifecycleHookAction: TypeAlias = LifecycleHookActionHttpPostMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleHookAction) -> dict:
+def _serialize_json(value: LifecycleHookAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LifecycleHookAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -31,7 +31,7 @@ def serialize_json(value: LifecycleHookAction) -> dict:
         import capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action
 
         return {
-            "httpPost": capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action.serialize_json(
+            "httpPost": capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action._serialize_json(
                 value["httpPost"]
             )
         }
@@ -39,12 +39,12 @@ def serialize_json(value: LifecycleHookAction) -> dict:
         raise SerializationError("LifecycleHookAction: no variant present")
 
 
-def deserialize_json(data: dict) -> LifecycleHookAction:
+def _deserialize_json(data: dict) -> LifecycleHookAction:
     if data.get("httpPost") is not None:
         import capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action
 
         return {
-            "httpPost": capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action.deserialize_json(
+            "httpPost": capo_bedrock_agentcore_control.types.http_post_lifecycle_hook_action._deserialize_json(
                 data["httpPost"]
             )
         }

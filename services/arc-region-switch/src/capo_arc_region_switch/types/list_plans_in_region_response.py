@@ -17,12 +17,12 @@ class ListPlansInRegionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPlansInRegionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListPlansInRegionResponse:
     out: ListPlansInRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("plans") is not None:
         import capo_arc_region_switch.types.plan_list
 
-        out["plans"] = capo_arc_region_switch.types.plan_list.deserialize_aws_json_1_0(
+        out["plans"] = capo_arc_region_switch.types.plan_list._deserialize_aws_json_1_0(
             data["plans"]
         )
     if data.get("nextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListPlansInRegionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPlansInRegionResponse:
+def _deserialize_cbor(data: dict) -> ListPlansInRegionResponse:
     out: ListPlansInRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("plans") is not None:
         import capo_arc_region_switch.types.plan_list
 
-        out["plans"] = capo_arc_region_switch.types.plan_list.deserialize_cbor(
+        out["plans"] = capo_arc_region_switch.types.plan_list._deserialize_cbor(
             data["plans"]
         )
     if data.get("nextToken") is not None:

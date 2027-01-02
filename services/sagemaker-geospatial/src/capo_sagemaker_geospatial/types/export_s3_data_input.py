@@ -17,7 +17,7 @@ class ExportS3DataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportS3DataInput) -> dict:
+def _serialize_json(value: ExportS3DataInput) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "kms_key_id" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ExportS3DataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExportS3DataInput:
+def _deserialize_json(data: dict) -> ExportS3DataInput:
     out: ExportS3DataInput = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

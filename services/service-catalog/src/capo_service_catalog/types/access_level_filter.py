@@ -21,13 +21,13 @@ class AccessLevelFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessLevelFilter) -> dict:
+def _serialize_aws_json_1_1(value: AccessLevelFilter) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_service_catalog.types.access_level_filter_key
 
         out["Key"] = (
-            capo_service_catalog.types.access_level_filter_key.serialize_aws_json_1_1(
+            capo_service_catalog.types.access_level_filter_key._serialize_aws_json_1_1(
                 value["key"]
             )
         )
@@ -37,12 +37,12 @@ def serialize_aws_json_1_1(value: AccessLevelFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessLevelFilter) -> dict:
+def _serialize_cbor(value: AccessLevelFilter) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_service_catalog.types.access_level_filter_key
 
-        out["Key"] = capo_service_catalog.types.access_level_filter_key.serialize_cbor(
+        out["Key"] = capo_service_catalog.types.access_level_filter_key._serialize_cbor(
             value["key"]
         )
     if "value" in value:

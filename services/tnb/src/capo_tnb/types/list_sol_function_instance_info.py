@@ -37,7 +37,7 @@ class ListSolFunctionInstanceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
+def _deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
     out: ListSolFunctionInstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
         import capo_tnb.types.vnf_instantiation_state
 
         out["instantiation_state"] = (
-            capo_tnb.types.vnf_instantiation_state.deserialize_json(
+            capo_tnb.types.vnf_instantiation_state._deserialize_json(
                 data["instantiationState"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
         import capo_tnb.types.get_sol_instantiated_vnf_info
 
         out["instantiated_vnf_info"] = (
-            capo_tnb.types.get_sol_instantiated_vnf_info.deserialize_json(
+            capo_tnb.types.get_sol_instantiated_vnf_info._deserialize_json(
                 data["instantiatedVnfInfo"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
         import capo_tnb.types.list_sol_function_instance_metadata
 
         out["metadata"] = (
-            capo_tnb.types.list_sol_function_instance_metadata.deserialize_json(
+            capo_tnb.types.list_sol_function_instance_metadata._deserialize_json(
                 data["metadata"]
             )
         )

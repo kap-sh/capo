@@ -11,14 +11,14 @@ OutsideOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutsideOptionList) -> list:
+def _serialize_json(value: OutsideOptionList) -> list:
     import capo_appmonetization.types.outside_option
 
     out: list = []
     for item in value:
-        out.append(capo_appmonetization.types.outside_option.serialize_json(item))
+        out.append(capo_appmonetization.types.outside_option._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: OutsideOptionList) -> list[Any]:
+def _redact_sensitive(value: OutsideOptionList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

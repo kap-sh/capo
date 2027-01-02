@@ -35,7 +35,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -48,26 +48,26 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("status") is not None:
         import capo_ram.types.resource_status
 
-        out["status"] = capo_ram.types.resource_status.deserialize_json(data["status"])
+        out["status"] = capo_ram.types.resource_status._deserialize_json(data["status"])
     if data.get("statusMessage") is not None:
         out["status_message"] = data["statusMessage"]
     if data.get("creationTime") is not None:
         import capo_ram.types.date_time
 
-        out["creation_time"] = capo_ram.types.date_time.deserialize_json(
+        out["creation_time"] = capo_ram.types.date_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("resourceRegionScope") is not None:
         import capo_ram.types.resource_region_scope
 
         out["resource_region_scope"] = (
-            capo_ram.types.resource_region_scope.deserialize_json(
+            capo_ram.types.resource_region_scope._deserialize_json(
                 data["resourceRegionScope"]
             )
         )

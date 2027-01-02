@@ -32,18 +32,18 @@ class CreateNetworkConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkConnectorRequest) -> dict:
+def _serialize_json(value: CreateNetworkConnectorRequest) -> dict:
     out: dict = {}
     out["NetworkConnectorName"] = value["network_connector_name"]
     import capo_amplifygen3.types.subnet_id_list
 
-    out["SubnetIds"] = capo_amplifygen3.types.subnet_id_list.serialize_json(
+    out["SubnetIds"] = capo_amplifygen3.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_amplifygen3.types.security_group_id_list
 
     out["SecurityGroupIds"] = (
-        capo_amplifygen3.types.security_group_id_list.serialize_json(
+        capo_amplifygen3.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
@@ -51,5 +51,5 @@ def serialize_json(value: CreateNetworkConnectorRequest) -> dict:
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     return out

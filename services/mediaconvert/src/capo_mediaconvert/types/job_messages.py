@@ -16,18 +16,18 @@ class JobMessages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobMessages:
+def _deserialize_json(data: dict) -> JobMessages:
     out: JobMessages = {}  # type: ignore[typeddict-item]
     if data.get("info") is not None:
         import capo_mediaconvert.types.__list_of__string
 
-        out["info"] = capo_mediaconvert.types.__list_of__string.deserialize_json(
+        out["info"] = capo_mediaconvert.types.__list_of__string._deserialize_json(
             data["info"]
         )
     if data.get("warning") is not None:
         import capo_mediaconvert.types.__list_of__string
 
-        out["warning"] = capo_mediaconvert.types.__list_of__string.deserialize_json(
+        out["warning"] = capo_mediaconvert.types.__list_of__string._deserialize_json(
             data["warning"]
         )
     return out

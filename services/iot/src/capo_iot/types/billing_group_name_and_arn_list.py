@@ -11,12 +11,12 @@ BillingGroupNameAndArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BillingGroupNameAndArnList:
+def _deserialize_json(data: list) -> BillingGroupNameAndArnList:
     import capo_iot.types.group_name_and_arn
 
     out: BillingGroupNameAndArnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.group_name_and_arn.deserialize_json(item))
+        out.append(capo_iot.types.group_name_and_arn._deserialize_json(item))
     return out

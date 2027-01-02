@@ -9,7 +9,7 @@ BundleList: TypeAlias = list["capo_workspaces.types.workspace_bundle.WorkspaceBu
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BundleList:
+def _deserialize_aws_json_1_1(data: list) -> BundleList:
     import capo_workspaces.types.workspace_bundle
 
     out: BundleList = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> BundleList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_bundle.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.workspace_bundle._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BundleList:
+def _deserialize_cbor(data: list) -> BundleList:
     import capo_workspaces.types.workspace_bundle
 
     out: BundleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.workspace_bundle.deserialize_cbor(item))
+        out.append(capo_workspaces.types.workspace_bundle._deserialize_cbor(item))
     return out

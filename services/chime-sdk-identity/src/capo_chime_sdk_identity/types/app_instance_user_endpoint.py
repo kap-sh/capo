@@ -53,7 +53,7 @@ class AppInstanceUserEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
+def _deserialize_json(data: dict) -> AppInstanceUserEndpoint:
     out: AppInstanceUserEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:
         out["app_instance_user_arn"] = data["AppInstanceUserArn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
 
         out["type"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_type.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_user_endpoint_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.endpoint_attributes
 
         out["endpoint_attributes"] = (
-            capo_chime_sdk_identity.types.endpoint_attributes.deserialize_json(
+            capo_chime_sdk_identity.types.endpoint_attributes._deserialize_json(
                 data["EndpointAttributes"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.allow_messages
 
         out["allow_messages"] = (
-            capo_chime_sdk_identity.types.allow_messages.deserialize_json(
+            capo_chime_sdk_identity.types.allow_messages._deserialize_json(
                 data["AllowMessages"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
         import capo_chime_sdk_identity.types.endpoint_state
 
         out["endpoint_state"] = (
-            capo_chime_sdk_identity.types.endpoint_state.deserialize_json(
+            capo_chime_sdk_identity.types.endpoint_state._deserialize_json(
                 data["EndpointState"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AppInstanceUserEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstanceUserEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -122,7 +122,7 @@ def redact_sensitive(value: AppInstanceUserEndpoint) -> dict[str, Any]:
         import capo_chime_sdk_identity.types.endpoint_attributes
 
         out["endpoint_attributes"] = (
-            capo_chime_sdk_identity.types.endpoint_attributes.redact_sensitive(
+            capo_chime_sdk_identity.types.endpoint_attributes._redact_sensitive(
                 value["endpoint_attributes"]
             )
         )

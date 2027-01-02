@@ -23,12 +23,12 @@ class HttpConnectorTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpConnectorTargetConfiguration) -> dict:
+def _serialize_json(value: HttpConnectorTargetConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.http_connector_source
 
     out["source"] = (
-        capo_bedrock_agentcore_control.types.http_connector_source.serialize_json(
+        capo_bedrock_agentcore_control.types.http_connector_source._serialize_json(
             value["source"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_json(value: HttpConnectorTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.http_connector_parameters
 
         out["parameters"] = (
-            capo_bedrock_agentcore_control.types.http_connector_parameters.serialize_json(
+            capo_bedrock_agentcore_control.types.http_connector_parameters._serialize_json(
                 value["parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpConnectorTargetConfiguration:
+def _deserialize_json(data: dict) -> HttpConnectorTargetConfiguration:
     out: HttpConnectorTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_bedrock_agentcore_control.types.http_connector_source
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.http_connector_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.http_connector_source._deserialize_json(
                 data["source"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> HttpConnectorTargetConfiguration:
         import capo_bedrock_agentcore_control.types.http_connector_parameters
 
         out["parameters"] = (
-            capo_bedrock_agentcore_control.types.http_connector_parameters.deserialize_json(
+            capo_bedrock_agentcore_control.types.http_connector_parameters._deserialize_json(
                 data["parameters"]
             )
         )

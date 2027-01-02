@@ -14,7 +14,7 @@ class CreateBucketAccessKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBucketAccessKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBucketAccessKeyRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     return out

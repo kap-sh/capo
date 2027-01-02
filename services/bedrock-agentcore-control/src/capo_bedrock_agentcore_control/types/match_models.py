@@ -14,25 +14,25 @@ class MatchModels(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchModels) -> dict:
+def _serialize_json(value: MatchModels) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.match_model_entries
 
     out["anyOf"] = (
-        capo_bedrock_agentcore_control.types.match_model_entries.serialize_json(
+        capo_bedrock_agentcore_control.types.match_model_entries._serialize_json(
             value["any_of"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MatchModels:
+def _deserialize_json(data: dict) -> MatchModels:
     out: MatchModels = {}  # type: ignore[typeddict-item]
     if data.get("anyOf") is not None:
         import capo_bedrock_agentcore_control.types.match_model_entries
 
         out["any_of"] = (
-            capo_bedrock_agentcore_control.types.match_model_entries.deserialize_json(
+            capo_bedrock_agentcore_control.types.match_model_entries._deserialize_json(
                 data["anyOf"]
             )
         )

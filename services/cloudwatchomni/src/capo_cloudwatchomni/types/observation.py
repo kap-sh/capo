@@ -53,7 +53,7 @@ class Observation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Observation:
+def _deserialize_cbor(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("observationId") is not None:
         out["observation_id"] = data["observationId"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types.observation_severity
 
         out["severity"] = (
-            capo_cloudwatchomni.types.observation_severity.deserialize_cbor(
+            capo_cloudwatchomni.types.observation_severity._deserialize_cbor(
                 data["severity"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> Observation:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.observation_status
 
-        out["status"] = capo_cloudwatchomni.types.observation_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.observation_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types.observation_anomaly_list
 
         out["anomalies"] = (
-            capo_cloudwatchomni.types.observation_anomaly_list.deserialize_cbor(
+            capo_cloudwatchomni.types.observation_anomaly_list._deserialize_cbor(
                 data["anomalies"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types.observation_node_list
 
         out["affected_nodes"] = (
-            capo_cloudwatchomni.types.observation_node_list.deserialize_cbor(
+            capo_cloudwatchomni.types.observation_node_list._deserialize_cbor(
                 data["affectedNodes"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types.related_change_list
 
         out["related_changes"] = (
-            capo_cloudwatchomni.types.related_change_list.deserialize_cbor(
+            capo_cloudwatchomni.types.related_change_list._deserialize_cbor(
                 data["relatedChanges"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> Observation:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_cbor(data: dict) -> Observation:
     return out
 
 
-def redact_sensitive(value: Observation) -> dict[str, Any]:
+def _redact_sensitive(value: Observation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

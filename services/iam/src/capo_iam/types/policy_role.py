@@ -19,7 +19,7 @@ class PolicyRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyRole:
+def _deserialize_query(el: Element) -> PolicyRole:
     out: PolicyRole = {}  # type: ignore[typeddict-item]
     child_role_name = el.find("RoleName")
     if child_role_name is not None:

@@ -17,7 +17,7 @@ class DeleteImportedKeyMaterialRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteImportedKeyMaterialRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteImportedKeyMaterialRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "key_material_id" in value:

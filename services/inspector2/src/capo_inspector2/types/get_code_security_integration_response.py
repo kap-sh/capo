@@ -49,7 +49,7 @@ class GetCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
+def _deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     out: GetCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:
         out["integration_arn"] = data["integrationArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     if data.get("type") is not None:
         import capo_inspector2.types.integration_type
 
-        out["type"] = capo_inspector2.types.integration_type.deserialize_json(
+        out["type"] = capo_inspector2.types.integration_type._deserialize_json(
             data["type"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     if data.get("status") is not None:
         import capo_inspector2.types.integration_status
 
-        out["status"] = capo_inspector2.types.integration_status.deserialize_json(
+        out["status"] = capo_inspector2.types.integration_status._deserialize_json(
             data["status"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     if data.get("createdOn") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["created_on"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["created_on"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["createdOn"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
         import capo_inspector2.types._prelude.timestamp
 
         out["last_update_on"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["lastUpdateOn"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
         import capo_inspector2.types.code_security_integration_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.deserialize_json(
+            capo_inspector2.types.code_security_integration_vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
@@ -126,11 +126,11 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetCodeSecurityIntegrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCodeSecurityIntegrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"
@@ -138,7 +138,7 @@ def redact_sensitive(value: GetCodeSecurityIntegrationResponse) -> dict[str, Any
         import capo_inspector2.types.code_security_integration_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.redact_sensitive(
+            capo_inspector2.types.code_security_integration_vpc_configuration._redact_sensitive(
                 value["vpc_configuration"]
             )
         )

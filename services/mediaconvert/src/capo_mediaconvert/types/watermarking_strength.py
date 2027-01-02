@@ -13,9 +13,9 @@ WatermarkingStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WatermarkingStrength) -> str:
+def _serialize_json(value: WatermarkingStrength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WatermarkingStrength:
+def _deserialize_json(data: str) -> WatermarkingStrength:
     return cast(WatermarkingStrength, data)

@@ -20,11 +20,11 @@ class StartingPosition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartingPosition) -> dict:
+def _serialize_aws_json_1_1(value: StartingPosition) -> dict:
     out: dict = {}
     import capo_kinesis.types.shard_iterator_type
 
-    out["Type"] = capo_kinesis.types.shard_iterator_type.serialize_aws_json_1_1(
+    out["Type"] = capo_kinesis.types.shard_iterator_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "sequence_number" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: StartingPosition) -> dict:
     if "timestamp" in value:
         import capo_kinesis.types.timestamp
 
-        out["Timestamp"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+        out["Timestamp"] = capo_kinesis.types.timestamp._serialize_aws_json_1_1(
             value["timestamp"]
         )
     return out

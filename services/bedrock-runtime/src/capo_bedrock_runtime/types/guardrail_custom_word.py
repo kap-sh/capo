@@ -18,7 +18,7 @@ class GuardrailCustomWord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailCustomWord:
+def _deserialize_json(data: dict) -> GuardrailCustomWord:
     out: GuardrailCustomWord = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:
         out["match"] = data["match"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> GuardrailCustomWord:
         import capo_bedrock_runtime.types.guardrail_word_policy_action
 
         out["action"] = (
-            capo_bedrock_runtime.types.guardrail_word_policy_action.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_word_policy_action._deserialize_json(
                 data["action"]
             )
         )

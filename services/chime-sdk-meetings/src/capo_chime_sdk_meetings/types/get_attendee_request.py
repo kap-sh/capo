@@ -16,6 +16,6 @@ class GetAttendeeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAttendeeRequest) -> dict:
+def _serialize_json(value: GetAttendeeRequest) -> dict:
     out: dict = {}
     return out

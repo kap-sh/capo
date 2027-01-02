@@ -17,6 +17,6 @@ class DisassociatePhoneNumberContactFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociatePhoneNumberContactFlowRequest) -> dict:
+def _serialize_json(value: DisassociatePhoneNumberContactFlowRequest) -> dict:
     out: dict = {}
     return out

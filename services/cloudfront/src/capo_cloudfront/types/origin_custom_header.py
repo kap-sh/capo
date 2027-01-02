@@ -19,13 +19,13 @@ class OriginCustomHeader(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginCustomHeader, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginCustomHeader, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "HeaderName").text = str(value["header_name"])
     SubElement(el, "HeaderValue").text = str(value["header_value"])
 
 
-def deserialize_xml(el: Element) -> OriginCustomHeader:
+def _deserialize_xml(el: Element) -> OriginCustomHeader:
     out: OriginCustomHeader = {}  # type: ignore[typeddict-item]
     child_header_name = el.find("HeaderName")
     if child_header_name is not None:
@@ -40,7 +40,7 @@ def deserialize_xml(el: Element) -> OriginCustomHeader:
     return out
 
 
-def redact_sensitive(value: OriginCustomHeader) -> dict[str, Any]:
+def _redact_sensitive(value: OriginCustomHeader) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "header_value" in value:
         out["header_value"] = "*** Sensitive Data Redacted ***"

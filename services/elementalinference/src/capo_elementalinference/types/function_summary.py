@@ -36,7 +36,7 @@ class FunctionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionSummary:
+def _deserialize_json(data: dict) -> FunctionSummary:
     out: FunctionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FunctionSummary:
     if data.get("status") is not None:
         import capo_elementalinference.types.function_status
 
-        out["status"] = capo_elementalinference.types.function_status.deserialize_json(
+        out["status"] = capo_elementalinference.types.function_status._deserialize_json(
             data["status"]
         )
     else:
@@ -67,21 +67,21 @@ def deserialize_json(data: dict) -> FunctionSummary:
     if data.get("target") is not None:
         import capo_elementalinference.types.function_target
 
-        out["target"] = capo_elementalinference.types.function_target.deserialize_json(
+        out["target"] = capo_elementalinference.types.function_target._deserialize_json(
             data["target"]
         )
     if data.get("contextTypes") is not None:
         import capo_elementalinference.types.context_type_list
 
         out["context_types"] = (
-            capo_elementalinference.types.context_type_list.deserialize_json(
+            capo_elementalinference.types.context_type_list._deserialize_json(
                 data["contextTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FunctionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

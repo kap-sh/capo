@@ -19,7 +19,7 @@ class AwsAutoScalingLaunchConfigurationMetadataOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAutoScalingLaunchConfigurationMetadataOptions) -> dict:
+def _serialize_json(value: AwsAutoScalingLaunchConfigurationMetadataOptions) -> dict:
     out: dict = {}
     if "http_endpoint" in value:
         out["HttpEndpoint"] = value["http_endpoint"]
@@ -30,7 +30,7 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationMetadataOptions) -> d
     return out
 
 
-def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationMetadataOptions:
+def _deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationMetadataOptions:
     out: AwsAutoScalingLaunchConfigurationMetadataOptions = {}  # type: ignore[typeddict-item]
     if data.get("HttpEndpoint") is not None:
         out["http_endpoint"] = data["HttpEndpoint"]

@@ -20,20 +20,20 @@ class ListRepositoriesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRepositoriesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListRepositoriesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     if "sort_by" in value:
         import capo_codecommit.types.sort_by_enum
 
-        out["sortBy"] = capo_codecommit.types.sort_by_enum.serialize_aws_json_1_1(
+        out["sortBy"] = capo_codecommit.types.sort_by_enum._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "order" in value:
         import capo_codecommit.types.order_enum
 
-        out["order"] = capo_codecommit.types.order_enum.serialize_aws_json_1_1(
+        out["order"] = capo_codecommit.types.order_enum._serialize_aws_json_1_1(
             value["order"]
         )
     return out

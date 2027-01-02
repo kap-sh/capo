@@ -11,13 +11,13 @@ DescribeImportTasksFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImportTasksFilterList) -> list:
+def _serialize_aws_json_1_1(value: DescribeImportTasksFilterList) -> list:
     import capo_application_discovery_service.types.import_task_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_discovery_service.types.import_task_filter.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.import_task_filter._serialize_aws_json_1_1(
                 item
             )
         )

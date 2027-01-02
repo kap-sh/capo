@@ -29,7 +29,7 @@ class DetectStackSetDriftInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DetectStackSetDriftInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_query(
     if "operation_preferences" in value:
         import capo_cloudformation.types.stack_set_operation_preferences
 
-        capo_cloudformation.types.stack_set_operation_preferences.serialize_query(
+        capo_cloudformation.types.stack_set_operation_preferences._serialize_query(
             value["operation_preferences"], pairs, f"{key_prefix}OperationPreferences"
         )
     if "operation_id" in value:
@@ -46,6 +46,6 @@ def serialize_query(
     if "call_as" in value:
         import capo_cloudformation.types.call_as
 
-        capo_cloudformation.types.call_as.serialize_query(
+        capo_cloudformation.types.call_as._serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )

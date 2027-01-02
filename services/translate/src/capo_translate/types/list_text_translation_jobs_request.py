@@ -24,13 +24,13 @@ class ListTextTranslationJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTextTranslationJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTextTranslationJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_translate.types.text_translation_job_filter
 
         out["Filter"] = (
-            capo_translate.types.text_translation_job_filter.serialize_aws_json_1_1(
+            capo_translate.types.text_translation_job_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,13 +42,15 @@ def serialize_aws_json_1_1(value: ListTextTranslationJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTextTranslationJobsRequest) -> dict:
+def _serialize_cbor(value: ListTextTranslationJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_translate.types.text_translation_job_filter
 
-        out["Filter"] = capo_translate.types.text_translation_job_filter.serialize_cbor(
-            value["filter"]
+        out["Filter"] = (
+            capo_translate.types.text_translation_job_filter._serialize_cbor(
+                value["filter"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

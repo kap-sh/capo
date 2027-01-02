@@ -19,12 +19,12 @@ Credentials: TypeAlias = CredentialsUsernamePasswordMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Credentials:
+def _deserialize_aws_json_1_1(data: dict) -> Credentials:
     if data.get("UsernamePassword") is not None:
         import capo_emr.types.username_password
 
         return {
-            "UsernamePassword": capo_emr.types.username_password.deserialize_aws_json_1_1(
+            "UsernamePassword": capo_emr.types.username_password._deserialize_aws_json_1_1(
                 data["UsernamePassword"]
             )
         }
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> Credentials:
         raise DeserializationError("Credentials: no recognized variant key")
 
 
-def redact_sensitive(value: Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "UsernamePassword" in value:
         out["UsernamePassword"] = "*** Sensitive Data Redacted ***"

@@ -14,14 +14,14 @@ class EventTriggerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTriggerDefinition) -> dict:
+def _serialize_aws_json_1_1(value: EventTriggerDefinition) -> dict:
     out: dict = {}
     if "event_resource_arn" in value:
         out["EventResourceARN"] = value["event_resource_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventTriggerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> EventTriggerDefinition:
     out: EventTriggerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("EventResourceARN") is not None:
         out["event_resource_arn"] = data["EventResourceARN"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> EventTriggerDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventTriggerDefinition) -> dict:
+def _serialize_cbor(value: EventTriggerDefinition) -> dict:
     out: dict = {}
     if "event_resource_arn" in value:
         out["EventResourceARN"] = value["event_resource_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EventTriggerDefinition:
+def _deserialize_cbor(data: dict) -> EventTriggerDefinition:
     out: EventTriggerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("EventResourceARN") is not None:
         out["event_resource_arn"] = data["EventResourceARN"]

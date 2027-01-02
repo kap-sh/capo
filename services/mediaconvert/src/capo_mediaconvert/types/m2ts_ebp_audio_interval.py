@@ -10,9 +10,9 @@ M2tsEbpAudioInterval: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsEbpAudioInterval) -> str:
+def _serialize_json(value: M2tsEbpAudioInterval) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsEbpAudioInterval:
+def _deserialize_json(data: str) -> M2tsEbpAudioInterval:
     return cast(M2tsEbpAudioInterval, data)

@@ -70,7 +70,7 @@ class ServiceRevisionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeServiceRevisions")
         )
         input_: capo_ecs.types.describe_service_revisions_request.DescribeServiceRevisionsRequest = {
@@ -137,7 +137,7 @@ class AsyncServiceRevisionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeServiceRevisions")
         )
         input_: capo_ecs.types.describe_service_revisions_request.DescribeServiceRevisionsRequest = {

@@ -11,7 +11,7 @@ ContainerIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerIdentifierList:
     import capo_gamelift.types.container_identifier
 
     out: ContainerIdentifierList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ContainerIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_identifier.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.container_identifier._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerIdentifierList:
+def _deserialize_cbor(data: list) -> ContainerIdentifierList:
     import capo_gamelift.types.container_identifier
 
     out: ContainerIdentifierList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.container_identifier.deserialize_cbor(item))
+        out.append(capo_gamelift.types.container_identifier._deserialize_cbor(item))
     return out

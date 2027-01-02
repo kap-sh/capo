@@ -32,7 +32,7 @@ class CreatePortfolioShareInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePortfolioShareInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePortfolioShareInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreatePortfolioShareInput) -> dict:
         import capo_service_catalog.types.organization_node
 
         out["OrganizationNode"] = (
-            capo_service_catalog.types.organization_node.serialize_aws_json_1_1(
+            capo_service_catalog.types.organization_node._serialize_aws_json_1_1(
                 value["organization_node"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreatePortfolioShareInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePortfolioShareInput) -> dict:
+def _serialize_cbor(value: CreatePortfolioShareInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -66,7 +66,7 @@ def serialize_cbor(value: CreatePortfolioShareInput) -> dict:
         import capo_service_catalog.types.organization_node
 
         out["OrganizationNode"] = (
-            capo_service_catalog.types.organization_node.serialize_cbor(
+            capo_service_catalog.types.organization_node._serialize_cbor(
                 value["organization_node"]
             )
         )

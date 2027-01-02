@@ -11,14 +11,14 @@ UnprocessedEndTimeMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedEndTimeMap:
+def _deserialize_json(data: dict) -> UnprocessedEndTimeMap:
     out: UnprocessedEndTimeMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_codeguruprofiler.types.list_of_timestamps
 
-        out[key] = capo_codeguruprofiler.types.list_of_timestamps.deserialize_json(
+        out[key] = capo_codeguruprofiler.types.list_of_timestamps._deserialize_json(
             value
         )
     return out

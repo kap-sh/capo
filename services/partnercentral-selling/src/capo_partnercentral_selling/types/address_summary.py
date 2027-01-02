@@ -27,7 +27,7 @@ class AddressSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AddressSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AddressSummary:
     out: AddressSummary = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_0(data: dict) -> AddressSummary:
         import capo_partnercentral_selling.types.country_code
 
         out["country_code"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["CountryCode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AddressSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AddressSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "city" in value:
         out["city"] = "*** Sensitive Data Redacted ***"

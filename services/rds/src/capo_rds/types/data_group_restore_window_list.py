@@ -13,19 +13,19 @@ DataGroupRestoreWindowList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataGroupRestoreWindowList:
+def _deserialize_query(el: Element) -> DataGroupRestoreWindowList:
     import capo_rds.types.data_group_restore_window
 
     out: DataGroupRestoreWindowList = []
     for child in el.findall("DataGroupRestoreWindow"):
-        out.append(capo_rds.types.data_group_restore_window.deserialize_query(child))
+        out.append(capo_rds.types.data_group_restore_window._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DataGroupRestoreWindowList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DataGroupRestoreWindowList:
     import capo_rds.types.data_group_restore_window
 
     out: DataGroupRestoreWindowList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.data_group_restore_window.deserialize_query(child))
+        out.append(capo_rds.types.data_group_restore_window._deserialize_query(child))
     return out

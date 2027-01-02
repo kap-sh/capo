@@ -46,20 +46,20 @@ class TableVisual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableVisual) -> dict:
+def _serialize_json(value: TableVisual) -> dict:
     out: dict = {}
     out["VisualId"] = value["visual_id"]
     if "title" in value:
         import capo_quicksight.types.visual_title_label_options
 
-        out["Title"] = capo_quicksight.types.visual_title_label_options.serialize_json(
+        out["Title"] = capo_quicksight.types.visual_title_label_options._serialize_json(
             value["title"]
         )
     if "subtitle" in value:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["Subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.serialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._serialize_json(
                 value["subtitle"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: TableVisual) -> dict:
         import capo_quicksight.types.table_configuration
 
         out["ChartConfiguration"] = (
-            capo_quicksight.types.table_configuration.serialize_json(
+            capo_quicksight.types.table_configuration._serialize_json(
                 value["chart_configuration"]
             )
         )
@@ -75,22 +75,24 @@ def serialize_json(value: TableVisual) -> dict:
         import capo_quicksight.types.table_conditional_formatting
 
         out["ConditionalFormatting"] = (
-            capo_quicksight.types.table_conditional_formatting.serialize_json(
+            capo_quicksight.types.table_conditional_formatting._serialize_json(
                 value["conditional_formatting"]
             )
         )
     if "actions" in value:
         import capo_quicksight.types.visual_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.visual_custom_action_list.serialize_json(
-            value["actions"]
+        out["Actions"] = (
+            capo_quicksight.types.visual_custom_action_list._serialize_json(
+                value["actions"]
+            )
         )
     if "visual_content_alt_text" in value:
         out["VisualContentAltText"] = value["visual_content_alt_text"]
     return out
 
 
-def deserialize_json(data: dict) -> TableVisual:
+def _deserialize_json(data: dict) -> TableVisual:
     out: TableVisual = {}  # type: ignore[typeddict-item]
     if data.get("VisualId") is not None:
         out["visual_id"] = data["VisualId"]
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> TableVisual:
         import capo_quicksight.types.visual_title_label_options
 
         out["title"] = (
-            capo_quicksight.types.visual_title_label_options.deserialize_json(
+            capo_quicksight.types.visual_title_label_options._deserialize_json(
                 data["Title"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> TableVisual:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.deserialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._deserialize_json(
                 data["Subtitle"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> TableVisual:
         import capo_quicksight.types.table_configuration
 
         out["chart_configuration"] = (
-            capo_quicksight.types.table_configuration.deserialize_json(
+            capo_quicksight.types.table_configuration._deserialize_json(
                 data["ChartConfiguration"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_json(data: dict) -> TableVisual:
         import capo_quicksight.types.table_conditional_formatting
 
         out["conditional_formatting"] = (
-            capo_quicksight.types.table_conditional_formatting.deserialize_json(
+            capo_quicksight.types.table_conditional_formatting._deserialize_json(
                 data["ConditionalFormatting"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> TableVisual:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.deserialize_json(
+            capo_quicksight.types.visual_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
@@ -141,13 +143,13 @@ def deserialize_json(data: dict) -> TableVisual:
     return out
 
 
-def redact_sensitive(value: TableVisual) -> dict[str, Any]:
+def _redact_sensitive(value: TableVisual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "chart_configuration" in value:
         import capo_quicksight.types.table_configuration
 
         out["chart_configuration"] = (
-            capo_quicksight.types.table_configuration.redact_sensitive(
+            capo_quicksight.types.table_configuration._redact_sensitive(
                 value["chart_configuration"]
             )
         )
@@ -155,7 +157,7 @@ def redact_sensitive(value: TableVisual) -> dict[str, Any]:
         import capo_quicksight.types.table_conditional_formatting
 
         out["conditional_formatting"] = (
-            capo_quicksight.types.table_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.table_conditional_formatting._redact_sensitive(
                 value["conditional_formatting"]
             )
         )
@@ -163,7 +165,7 @@ def redact_sensitive(value: TableVisual) -> dict[str, Any]:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.redact_sensitive(
+            capo_quicksight.types.visual_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

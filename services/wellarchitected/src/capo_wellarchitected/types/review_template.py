@@ -53,7 +53,7 @@ class ReviewTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewTemplate:
+def _deserialize_json(data: dict) -> ReviewTemplate:
     out: ReviewTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ReviewTemplate:
         import capo_wellarchitected.types.review_template_lenses
 
         out["lenses"] = (
-            capo_wellarchitected.types.review_template_lenses.deserialize_json(
+            capo_wellarchitected.types.review_template_lenses._deserialize_json(
                 data["Lenses"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ReviewTemplate:
         import capo_wellarchitected.types.question_counts
 
         out["question_counts"] = (
-            capo_wellarchitected.types.question_counts.deserialize_json(
+            capo_wellarchitected.types.question_counts._deserialize_json(
                 data["QuestionCounts"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ReviewTemplate:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -92,12 +92,12 @@ def deserialize_json(data: dict) -> ReviewTemplate:
     if data.get("Tags") is not None:
         import capo_wellarchitected.types.tag_map
 
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_wellarchitected.types.tag_map._deserialize_json(data["Tags"])
     if data.get("UpdateStatus") is not None:
         import capo_wellarchitected.types.review_template_update_status
 
         out["update_status"] = (
-            capo_wellarchitected.types.review_template_update_status.deserialize_json(
+            capo_wellarchitected.types.review_template_update_status._deserialize_json(
                 data["UpdateStatus"]
             )
         )

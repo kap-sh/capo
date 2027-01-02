@@ -22,12 +22,12 @@ class UpdateRoutingProfileAgentAvailabilityTimerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingProfileAgentAvailabilityTimerRequest) -> dict:
+def _serialize_json(value: UpdateRoutingProfileAgentAvailabilityTimerRequest) -> dict:
     out: dict = {}
     import capo_connect.types.agent_availability_timer
 
     out["AgentAvailabilityTimer"] = (
-        capo_connect.types.agent_availability_timer.serialize_json(
+        capo_connect.types.agent_availability_timer._serialize_json(
             value["agent_availability_timer"]
         )
     )

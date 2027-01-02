@@ -27,12 +27,12 @@ class ViewRepresentationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewRepresentationInput) -> dict:
+def _serialize_aws_json_1_1(value: ViewRepresentationInput) -> dict:
     out: dict = {}
     if "dialect" in value:
         import capo_glue.types.view_dialect
 
-        out["Dialect"] = capo_glue.types.view_dialect.serialize_aws_json_1_1(
+        out["Dialect"] = capo_glue.types.view_dialect._serialize_aws_json_1_1(
             value["dialect"]
         )
     if "dialect_version" in value:

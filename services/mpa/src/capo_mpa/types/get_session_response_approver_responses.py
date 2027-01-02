@@ -11,7 +11,7 @@ GetSessionResponseApproverResponses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GetSessionResponseApproverResponses:
+def _deserialize_json(data: list) -> GetSessionResponseApproverResponses:
     import capo_mpa.types.get_session_response_approver_response
 
     out: GetSessionResponseApproverResponses = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> GetSessionResponseApproverResponses:
         if item is None:
             continue
         out.append(
-            capo_mpa.types.get_session_response_approver_response.deserialize_json(item)
+            capo_mpa.types.get_session_response_approver_response._deserialize_json(
+                item
+            )
         )
     return out

@@ -16,13 +16,13 @@ class RequestFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RequestFilter) -> dict:
+def _serialize_aws_json_1_0(value: RequestFilter) -> dict:
     out: dict = {}
     if "actions" in value:
         import capo_bcm_recommended_actions.types.action_filter_list
 
         out["actions"] = (
-            capo_bcm_recommended_actions.types.action_filter_list.serialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.action_filter_list._serialize_aws_json_1_0(
                 value["actions"]
             )
         )

@@ -16,13 +16,13 @@ class InstanceLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceLimits:
+def _deserialize_json(data: dict) -> InstanceLimits:
     out: InstanceLimits = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCountLimits") is not None:
         import capo_opensearch.types.instance_count_limits
 
         out["instance_count_limits"] = (
-            capo_opensearch.types.instance_count_limits.deserialize_json(
+            capo_opensearch.types.instance_count_limits._deserialize_json(
                 data["InstanceCountLimits"]
             )
         )

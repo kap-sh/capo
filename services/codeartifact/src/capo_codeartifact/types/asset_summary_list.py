@@ -9,12 +9,12 @@ AssetSummaryList: TypeAlias = list["capo_codeartifact.types.asset_summary.AssetS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetSummaryList:
+def _deserialize_json(data: list) -> AssetSummaryList:
     import capo_codeartifact.types.asset_summary
 
     out: AssetSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeartifact.types.asset_summary.deserialize_json(item))
+        out.append(capo_codeartifact.types.asset_summary._deserialize_json(item))
     return out

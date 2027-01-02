@@ -36,13 +36,13 @@ class X12OutboundEdiHeaders(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12OutboundEdiHeaders) -> dict:
+def _serialize_aws_json_1_0(value: X12OutboundEdiHeaders) -> dict:
     out: dict = {}
     if "interchange_control_headers" in value:
         import capo_b2bi.types.x12_interchange_control_headers
 
         out["interchangeControlHeaders"] = (
-            capo_b2bi.types.x12_interchange_control_headers.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_interchange_control_headers._serialize_aws_json_1_0(
                 value["interchange_control_headers"]
             )
         )
@@ -50,14 +50,14 @@ def serialize_aws_json_1_0(value: X12OutboundEdiHeaders) -> dict:
         import capo_b2bi.types.x12_functional_group_headers
 
         out["functionalGroupHeaders"] = (
-            capo_b2bi.types.x12_functional_group_headers.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_functional_group_headers._serialize_aws_json_1_0(
                 value["functional_group_headers"]
             )
         )
     if "delimiters" in value:
         import capo_b2bi.types.x12_delimiters
 
-        out["delimiters"] = capo_b2bi.types.x12_delimiters.serialize_aws_json_1_0(
+        out["delimiters"] = capo_b2bi.types.x12_delimiters._serialize_aws_json_1_0(
             value["delimiters"]
         )
     if "validate_edi" in value:
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: X12OutboundEdiHeaders) -> dict:
         import capo_b2bi.types.x12_control_numbers
 
         out["controlNumbers"] = (
-            capo_b2bi.types.x12_control_numbers.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_control_numbers._serialize_aws_json_1_0(
                 value["control_numbers"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_0(value: X12OutboundEdiHeaders) -> dict:
         import capo_b2bi.types.x12_gs05_time_format
 
         out["gs05TimeFormat"] = (
-            capo_b2bi.types.x12_gs05_time_format.serialize_aws_json_1_0(
+            capo_b2bi.types.x12_gs05_time_format._serialize_aws_json_1_0(
                 value["gs05_time_format"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12OutboundEdiHeaders:
+def _deserialize_aws_json_1_0(data: dict) -> X12OutboundEdiHeaders:
     out: X12OutboundEdiHeaders = {}  # type: ignore[typeddict-item]
     if data.get("interchangeControlHeaders") is not None:
         import capo_b2bi.types.x12_interchange_control_headers
 
         out["interchange_control_headers"] = (
-            capo_b2bi.types.x12_interchange_control_headers.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_interchange_control_headers._deserialize_aws_json_1_0(
                 data["interchangeControlHeaders"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_aws_json_1_0(data: dict) -> X12OutboundEdiHeaders:
         import capo_b2bi.types.x12_functional_group_headers
 
         out["functional_group_headers"] = (
-            capo_b2bi.types.x12_functional_group_headers.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_functional_group_headers._deserialize_aws_json_1_0(
                 data["functionalGroupHeaders"]
             )
         )
     if data.get("delimiters") is not None:
         import capo_b2bi.types.x12_delimiters
 
-        out["delimiters"] = capo_b2bi.types.x12_delimiters.deserialize_aws_json_1_0(
+        out["delimiters"] = capo_b2bi.types.x12_delimiters._deserialize_aws_json_1_0(
             data["delimiters"]
         )
     if data.get("validateEdi") is not None:
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12OutboundEdiHeaders:
         import capo_b2bi.types.x12_control_numbers
 
         out["control_numbers"] = (
-            capo_b2bi.types.x12_control_numbers.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_control_numbers._deserialize_aws_json_1_0(
                 data["controlNumbers"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12OutboundEdiHeaders:
         import capo_b2bi.types.x12_gs05_time_format
 
         out["gs05_time_format"] = (
-            capo_b2bi.types.x12_gs05_time_format.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_gs05_time_format._deserialize_aws_json_1_0(
                 data["gs05TimeFormat"]
             )
         )

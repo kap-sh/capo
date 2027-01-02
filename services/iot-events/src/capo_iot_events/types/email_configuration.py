@@ -23,24 +23,24 @@ EmailConfiguration = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailConfiguration) -> dict:
+def _serialize_json(value: EmailConfiguration) -> dict:
     out: dict = {}
     out["from"] = value["from"]
     if "content" in value:
         import capo_iot_events.types.email_content
 
-        out["content"] = capo_iot_events.types.email_content.serialize_json(
+        out["content"] = capo_iot_events.types.email_content._serialize_json(
             value["content"]
         )
     import capo_iot_events.types.email_recipients
 
-    out["recipients"] = capo_iot_events.types.email_recipients.serialize_json(
+    out["recipients"] = capo_iot_events.types.email_recipients._serialize_json(
         value["recipients"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> EmailConfiguration:
+def _deserialize_json(data: dict) -> EmailConfiguration:
     out: EmailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("from") is not None:
         out["from"] = data["from"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> EmailConfiguration:
     if data.get("content") is not None:
         import capo_iot_events.types.email_content
 
-        out["content"] = capo_iot_events.types.email_content.deserialize_json(
+        out["content"] = capo_iot_events.types.email_content._deserialize_json(
             data["content"]
         )
     if data.get("recipients") is not None:
         import capo_iot_events.types.email_recipients
 
-        out["recipients"] = capo_iot_events.types.email_recipients.deserialize_json(
+        out["recipients"] = capo_iot_events.types.email_recipients._deserialize_json(
             data["recipients"]
         )
     else:

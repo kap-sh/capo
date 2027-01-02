@@ -11,5 +11,5 @@ AttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeType) -> str:
+def _serialize_json(value: AttributeType) -> str:
     return value

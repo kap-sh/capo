@@ -19,13 +19,13 @@ class DescribeFleetAdvisorCollectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetAdvisorCollectorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetAdvisorCollectorsResponse:
     out: DescribeFleetAdvisorCollectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Collectors") is not None:
         import capo_database_migration_service.types.collector_responses
 
         out["collectors"] = (
-            capo_database_migration_service.types.collector_responses.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.collector_responses._deserialize_aws_json_1_1(
                 data["Collectors"]
             )
         )

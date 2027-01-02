@@ -26,19 +26,19 @@ class Scte(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte) -> dict:
+def _serialize_json(value: Scte) -> dict:
     out: dict = {}
     if "scte_filter" in value:
         import capo_mediapackagev2.types.scte_filter_list
 
-        out["ScteFilter"] = capo_mediapackagev2.types.scte_filter_list.serialize_json(
+        out["ScteFilter"] = capo_mediapackagev2.types.scte_filter_list._serialize_json(
             value["scte_filter"]
         )
     if "scte_in_segments" in value:
         import capo_mediapackagev2.types.scte_in_segments
 
         out["ScteInSegments"] = (
-            capo_mediapackagev2.types.scte_in_segments.serialize_json(
+            capo_mediapackagev2.types.scte_in_segments._serialize_json(
                 value["scte_in_segments"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_json(value: Scte) -> dict:
         import capo_mediapackagev2.types.custom_ad_type_list
 
         out["CustomAdTypes"] = (
-            capo_mediapackagev2.types.custom_ad_type_list.serialize_json(
+            capo_mediapackagev2.types.custom_ad_type_list._serialize_json(
                 value["custom_ad_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scte:
+def _deserialize_json(data: dict) -> Scte:
     out: Scte = {}  # type: ignore[typeddict-item]
     if data.get("ScteFilter") is not None:
         import capo_mediapackagev2.types.scte_filter_list
 
         out["scte_filter"] = (
-            capo_mediapackagev2.types.scte_filter_list.deserialize_json(
+            capo_mediapackagev2.types.scte_filter_list._deserialize_json(
                 data["ScteFilter"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Scte:
         import capo_mediapackagev2.types.scte_in_segments
 
         out["scte_in_segments"] = (
-            capo_mediapackagev2.types.scte_in_segments.deserialize_json(
+            capo_mediapackagev2.types.scte_in_segments._deserialize_json(
                 data["ScteInSegments"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Scte:
         import capo_mediapackagev2.types.custom_ad_type_list
 
         out["custom_ad_types"] = (
-            capo_mediapackagev2.types.custom_ad_type_list.deserialize_json(
+            capo_mediapackagev2.types.custom_ad_type_list._deserialize_json(
                 data["CustomAdTypes"]
             )
         )

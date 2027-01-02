@@ -11,7 +11,7 @@ FirewallConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallConfigList:
+def _deserialize_aws_json_1_1(data: list) -> FirewallConfigList:
     import capo_route53resolver.types.firewall_config
 
     out: FirewallConfigList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FirewallConfigList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.firewall_config.deserialize_aws_json_1_1(item)
+            capo_route53resolver.types.firewall_config._deserialize_aws_json_1_1(item)
         )
     return out

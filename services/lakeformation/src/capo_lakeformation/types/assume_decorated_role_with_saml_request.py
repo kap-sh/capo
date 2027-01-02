@@ -25,7 +25,7 @@ class AssumeDecoratedRoleWithSAMLRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssumeDecoratedRoleWithSAMLRequest) -> dict:
+def _serialize_json(value: AssumeDecoratedRoleWithSAMLRequest) -> dict:
     out: dict = {}
     out["SAMLAssertion"] = value["saml_assertion"]
     out["RoleArn"] = value["role_arn"]

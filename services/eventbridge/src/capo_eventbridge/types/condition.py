@@ -18,7 +18,7 @@ class Condition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Condition) -> dict:
+def _serialize_aws_json_1_1(value: Condition) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     out["Key"] = value["key"]

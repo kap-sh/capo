@@ -19,25 +19,27 @@ class RedshiftServerlessAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftServerlessAuthConfiguration) -> dict:
+def _serialize_json(value: RedshiftServerlessAuthConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.redshift_serverless_auth_type
 
-    out["type"] = capo_bedrock_agent.types.redshift_serverless_auth_type.serialize_json(
-        value["type"]
+    out["type"] = (
+        capo_bedrock_agent.types.redshift_serverless_auth_type._serialize_json(
+            value["type"]
+        )
     )
     if "username_password_secret_arn" in value:
         out["usernamePasswordSecretArn"] = value["username_password_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftServerlessAuthConfiguration:
+def _deserialize_json(data: dict) -> RedshiftServerlessAuthConfiguration:
     out: RedshiftServerlessAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.redshift_serverless_auth_type
 
         out["type"] = (
-            capo_bedrock_agent.types.redshift_serverless_auth_type.deserialize_json(
+            capo_bedrock_agent.types.redshift_serverless_auth_type._deserialize_json(
                 data["type"]
             )
         )

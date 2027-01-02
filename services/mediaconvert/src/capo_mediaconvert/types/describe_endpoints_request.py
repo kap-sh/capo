@@ -22,14 +22,14 @@ class DescribeEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEndpointsRequest) -> dict:
+def _serialize_json(value: DescribeEndpointsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     if "mode" in value:
         import capo_mediaconvert.types.describe_endpoints_mode
 
-        out["mode"] = capo_mediaconvert.types.describe_endpoints_mode.serialize_json(
+        out["mode"] = capo_mediaconvert.types.describe_endpoints_mode._serialize_json(
             value["mode"]
         )
     if "next_token" in value:

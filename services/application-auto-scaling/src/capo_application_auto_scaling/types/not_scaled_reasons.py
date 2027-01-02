@@ -11,7 +11,7 @@ NotScaledReasons: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NotScaledReasons:
+def _deserialize_aws_json_1_1(data: list) -> NotScaledReasons:
     import capo_application_auto_scaling.types.not_scaled_reason
 
     out: NotScaledReasons = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NotScaledReasons:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.not_scaled_reason.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.not_scaled_reason._deserialize_aws_json_1_1(
                 item
             )
         )

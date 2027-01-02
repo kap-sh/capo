@@ -44,7 +44,7 @@ class InstanceEventWindow(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceEventWindow:
+def _deserialize_ec2_query(el: Element) -> InstanceEventWindow:
     out: InstanceEventWindow = {}  # type: ignore[typeddict-item]
     child_instance_event_window_id = el.find("instanceEventWindowId")
     if child_instance_event_window_id is not None:
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> InstanceEventWindow:
         import capo_ec2.types.instance_event_window_time_range_list
 
         out["time_ranges"] = (
-            capo_ec2.types.instance_event_window_time_range_list.deserialize_ec2_query(
+            capo_ec2.types.instance_event_window_time_range_list._deserialize_ec2_query(
                 child_time_ranges
             )
         )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> InstanceEventWindow:
         import capo_ec2.types.instance_event_window_association_target
 
         out["association_target"] = (
-            capo_ec2.types.instance_event_window_association_target.deserialize_ec2_query(
+            capo_ec2.types.instance_event_window_association_target._deserialize_ec2_query(
                 child_association_target
             )
         )
@@ -77,12 +77,14 @@ def deserialize_ec2_query(el: Element) -> InstanceEventWindow:
     if child_state is not None:
         import capo_ec2.types.instance_event_window_state
 
-        out["state"] = capo_ec2.types.instance_event_window_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.instance_event_window_state._deserialize_ec2_query(
+                child_state
+            )
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

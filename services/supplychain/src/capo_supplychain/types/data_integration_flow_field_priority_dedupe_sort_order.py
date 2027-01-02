@@ -9,9 +9,9 @@ DataIntegrationFlowFieldPriorityDedupeSortOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowFieldPriorityDedupeSortOrder) -> str:
+def _serialize_json(value: DataIntegrationFlowFieldPriorityDedupeSortOrder) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataIntegrationFlowFieldPriorityDedupeSortOrder:
+def _deserialize_json(data: str) -> DataIntegrationFlowFieldPriorityDedupeSortOrder:
     return cast(DataIntegrationFlowFieldPriorityDedupeSortOrder, data)

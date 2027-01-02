@@ -26,7 +26,7 @@ class CreateFunctionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFunctionDefinitionResponse:
+def _deserialize_json(data: dict) -> CreateFunctionDefinitionResponse:
     out: CreateFunctionDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

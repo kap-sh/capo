@@ -94,7 +94,7 @@ class IngestionJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIngestionJob")
         )
         input_: capo_opensearchserverless.types.create_ingestion_job_request.CreateIngestionJobRequest = {
@@ -153,7 +153,7 @@ class IngestionJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_opensearchserverless.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -205,7 +205,7 @@ class IngestionJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_opensearchserverless.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -263,7 +263,7 @@ class IngestionJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelIngestionJob")
         )
         input_: capo_opensearchserverless.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {
@@ -338,7 +338,7 @@ class AsyncIngestionJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIngestionJob")
         )
         input_: capo_opensearchserverless.types.create_ingestion_job_request.CreateIngestionJobRequest = {
@@ -398,7 +398,7 @@ class AsyncIngestionJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_opensearchserverless.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -451,7 +451,7 @@ class AsyncIngestionJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_opensearchserverless.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -510,7 +510,7 @@ class AsyncIngestionJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelIngestionJob")
         )
         input_: capo_opensearchserverless.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {

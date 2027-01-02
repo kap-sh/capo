@@ -26,7 +26,7 @@ class PushNotificationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushNotificationConfiguration) -> dict:
+def _serialize_json(value: PushNotificationConfiguration) -> dict:
     out: dict = {}
     if "title" in value:
         out["Title"] = value["title"]
@@ -36,14 +36,14 @@ def serialize_json(value: PushNotificationConfiguration) -> dict:
         import capo_chime_sdk_messaging.types.push_notification_type
 
         out["Type"] = (
-            capo_chime_sdk_messaging.types.push_notification_type.serialize_json(
+            capo_chime_sdk_messaging.types.push_notification_type._serialize_json(
                 value["type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PushNotificationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PushNotificationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

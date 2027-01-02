@@ -29,7 +29,7 @@ class RealTimeContactAnalysisSegmentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentEvent:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentEvent:
     out: RealTimeContactAnalysisSegmentEvent = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentEvent:
     if data.get("ParticipantRole") is not None:
         import capo_connect.types.participant_role
 
-        out["participant_role"] = capo_connect.types.participant_role.deserialize_json(
+        out["participant_role"] = capo_connect.types.participant_role._deserialize_json(
             data["ParticipantRole"]
         )
     if data.get("DisplayName") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentEvent:
         import capo_connect.types.real_time_contact_analysis_time_data
 
         out["time"] = (
-            capo_connect.types.real_time_contact_analysis_time_data.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_time_data._deserialize_json(
                 data["Time"]
             )
         )

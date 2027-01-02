@@ -32,26 +32,26 @@ class UpdateKnowledgeBaseRefreshScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKnowledgeBaseRefreshScheduleRequest) -> dict:
+def _serialize_json(value: UpdateKnowledgeBaseRefreshScheduleRequest) -> dict:
     out: dict = {}
     if "schedule_frequency" in value:
         import capo_quicksight.types.knowledge_base_refresh_frequency
 
         out["ScheduleFrequency"] = (
-            capo_quicksight.types.knowledge_base_refresh_frequency.serialize_json(
+            capo_quicksight.types.knowledge_base_refresh_frequency._serialize_json(
                 value["schedule_frequency"]
             )
         )
     if "start_time" in value:
         import capo_quicksight.types._prelude.timestamp
 
-        out["StartTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
+        out["StartTime"] = capo_quicksight.types._prelude.timestamp._serialize_json(
             value["start_time"]
         )
     if "state" in value:
         import capo_quicksight.types.schedule_state
 
-        out["State"] = capo_quicksight.types.schedule_state.serialize_json(
+        out["State"] = capo_quicksight.types.schedule_state._serialize_json(
             value["state"]
         )
     return out

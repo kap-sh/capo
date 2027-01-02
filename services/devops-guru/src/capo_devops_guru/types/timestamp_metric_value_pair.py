@@ -17,12 +17,12 @@ class TimestampMetricValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimestampMetricValuePair:
+def _deserialize_json(data: dict) -> TimestampMetricValuePair:
     out: TimestampMetricValuePair = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["timestamp"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     if data.get("MetricValue") is not None:

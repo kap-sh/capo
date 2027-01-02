@@ -78,7 +78,7 @@ class DaemonTaskDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDaemonTaskDefinition")
         )
         input_: capo_ecs.types.delete_daemon_task_definition_request.DeleteDaemonTaskDefinitionRequest = {
@@ -137,11 +137,11 @@ class DaemonTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_daemon_task_definition_response
 
-            return capo_ecs.types.describe_daemon_task_definition_response.redact_sensitive(
+            return capo_ecs.types.describe_daemon_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDaemonTaskDefinition", redact_output=_redact_output
@@ -214,7 +214,7 @@ class DaemonTaskDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemonTaskDefinitions")
         )
         input_: capo_ecs.types.list_daemon_task_definitions_request.ListDaemonTaskDefinitionsRequest = {}
@@ -304,13 +304,11 @@ class DaemonTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_daemon_task_definition_request
 
-            return (
-                capo_ecs.types.register_daemon_task_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_ecs.types.register_daemon_task_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterDaemonTaskDefinition", redact_input=_redact_input
@@ -390,7 +388,7 @@ class AsyncDaemonTaskDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDaemonTaskDefinition")
         )
         input_: capo_ecs.types.delete_daemon_task_definition_request.DeleteDaemonTaskDefinitionRequest = {
@@ -450,11 +448,11 @@ class AsyncDaemonTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_daemon_task_definition_response
 
-            return capo_ecs.types.describe_daemon_task_definition_response.redact_sensitive(
+            return capo_ecs.types.describe_daemon_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDaemonTaskDefinition", redact_output=_redact_output
@@ -528,7 +526,7 @@ class AsyncDaemonTaskDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemonTaskDefinitions")
         )
         input_: capo_ecs.types.list_daemon_task_definitions_request.ListDaemonTaskDefinitionsRequest = {}
@@ -619,13 +617,11 @@ class AsyncDaemonTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_daemon_task_definition_request
 
-            return (
-                capo_ecs.types.register_daemon_task_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_ecs.types.register_daemon_task_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterDaemonTaskDefinition", redact_input=_redact_input

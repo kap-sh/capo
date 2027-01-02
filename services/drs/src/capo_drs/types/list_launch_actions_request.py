@@ -24,13 +24,13 @@ class ListLaunchActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLaunchActionsRequest) -> dict:
+def _serialize_json(value: ListLaunchActionsRequest) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     if "filters" in value:
         import capo_drs.types.launch_actions_request_filters
 
-        out["filters"] = capo_drs.types.launch_actions_request_filters.serialize_json(
+        out["filters"] = capo_drs.types.launch_actions_request_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

@@ -21,13 +21,13 @@ class ListAutomationRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAutomationRulesResponse:
     out: ListAutomationRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationRules") is not None:
         import capo_compute_optimizer_automation.types.automation_rules
 
         out["automation_rules"] = (
-            capo_compute_optimizer_automation.types.automation_rules.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.automation_rules._deserialize_aws_json_1_0(
                 data["automationRules"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAutomationRulesResponse:
+def _deserialize_cbor(data: dict) -> ListAutomationRulesResponse:
     out: ListAutomationRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationRules") is not None:
         import capo_compute_optimizer_automation.types.automation_rules
 
         out["automation_rules"] = (
-            capo_compute_optimizer_automation.types.automation_rules.deserialize_cbor(
+            capo_compute_optimizer_automation.types.automation_rules._deserialize_cbor(
                 data["automationRules"]
             )
         )

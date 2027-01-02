@@ -38,39 +38,39 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["clusterName"] = value["cluster_name"]
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "settings" in value:
         import capo_ecs.types.cluster_settings
 
-        out["settings"] = capo_ecs.types.cluster_settings.serialize_aws_json_1_1(
+        out["settings"] = capo_ecs.types.cluster_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     if "configuration" in value:
         import capo_ecs.types.cluster_configuration
 
         out["configuration"] = (
-            capo_ecs.types.cluster_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.cluster_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
     if "capacity_providers" in value:
         import capo_ecs.types.string_list
 
-        out["capacityProviders"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["capacityProviders"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["capacity_providers"]
         )
     if "default_capacity_provider_strategy" in value:
         import capo_ecs.types.capacity_provider_strategy
 
         out["defaultCapacityProviderStrategy"] = (
-            capo_ecs.types.capacity_provider_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._serialize_aws_json_1_1(
                 value["default_capacity_provider_strategy"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_ecs.types.cluster_service_connect_defaults_request
 
         out["serviceConnectDefaults"] = (
-            capo_ecs.types.cluster_service_connect_defaults_request.serialize_aws_json_1_1(
+            capo_ecs.types.cluster_service_connect_defaults_request._serialize_aws_json_1_1(
                 value["service_connect_defaults"]
             )
         )

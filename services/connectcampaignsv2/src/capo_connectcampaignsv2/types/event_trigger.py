@@ -13,14 +13,14 @@ class EventTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTrigger) -> dict:
+def _serialize_json(value: EventTrigger) -> dict:
     out: dict = {}
     if "customer_profiles_domain_arn" in value:
         out["customerProfilesDomainArn"] = value["customer_profiles_domain_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EventTrigger:
+def _deserialize_json(data: dict) -> EventTrigger:
     out: EventTrigger = {}  # type: ignore[typeddict-item]
     if data.get("customerProfilesDomainArn") is not None:
         out["customer_profiles_domain_arn"] = data["customerProfilesDomainArn"]

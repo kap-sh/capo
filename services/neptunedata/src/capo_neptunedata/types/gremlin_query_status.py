@@ -20,7 +20,7 @@ class GremlinQueryStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GremlinQueryStatus:
+def _deserialize_json(data: dict) -> GremlinQueryStatus:
     out: GremlinQueryStatus = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:
         out["query_id"] = data["queryId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GremlinQueryStatus:
         import capo_neptunedata.types.query_eval_stats
 
         out["query_eval_stats"] = (
-            capo_neptunedata.types.query_eval_stats.deserialize_json(
+            capo_neptunedata.types.query_eval_stats._deserialize_json(
                 data["queryEvalStats"]
             )
         )

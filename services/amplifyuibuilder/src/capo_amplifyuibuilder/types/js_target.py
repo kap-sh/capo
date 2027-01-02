@@ -9,9 +9,9 @@ JSTarget: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JSTarget) -> str:
+def _serialize_json(value: JSTarget) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JSTarget:
+def _deserialize_json(data: str) -> JSTarget:
     return cast(JSTarget, data)

@@ -19,7 +19,7 @@ class SSMLMessageType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SSMLMessageType) -> dict:
+def _serialize_json(value: SSMLMessageType) -> dict:
     out: dict = {}
     if "language_code" in value:
         out["LanguageCode"] = value["language_code"]

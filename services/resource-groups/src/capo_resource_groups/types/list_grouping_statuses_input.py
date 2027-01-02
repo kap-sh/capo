@@ -25,7 +25,7 @@ class ListGroupingStatusesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingStatusesInput) -> dict:
+def _serialize_json(value: ListGroupingStatusesInput) -> dict:
     out: dict = {}
     out["Group"] = value["group"]
     if "max_results" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: ListGroupingStatusesInput) -> dict:
         import capo_resource_groups.types.list_grouping_statuses_filter_list
 
         out["Filters"] = (
-            capo_resource_groups.types.list_grouping_statuses_filter_list.serialize_json(
+            capo_resource_groups.types.list_grouping_statuses_filter_list._serialize_json(
                 value["filters"]
             )
         )

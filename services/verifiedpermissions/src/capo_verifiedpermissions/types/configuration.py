@@ -28,7 +28,7 @@ Configuration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Configuration) -> dict:
+def _serialize_aws_json_1_0(value: Configuration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Configuration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: Configuration) -> dict:
         import capo_verifiedpermissions.types.cognito_user_pool_configuration
 
         return {
-            "cognitoUserPoolConfiguration": capo_verifiedpermissions.types.cognito_user_pool_configuration.serialize_aws_json_1_0(
+            "cognitoUserPoolConfiguration": capo_verifiedpermissions.types.cognito_user_pool_configuration._serialize_aws_json_1_0(
                 value["cognitoUserPoolConfiguration"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: Configuration) -> dict:
         import capo_verifiedpermissions.types.open_id_connect_configuration
 
         return {
-            "openIdConnectConfiguration": capo_verifiedpermissions.types.open_id_connect_configuration.serialize_aws_json_1_0(
+            "openIdConnectConfiguration": capo_verifiedpermissions.types.open_id_connect_configuration._serialize_aws_json_1_0(
                 value["openIdConnectConfiguration"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_aws_json_1_0(value: Configuration) -> dict:
         raise SerializationError("Configuration: no variant present")
 
 
-def redact_sensitive(value: Configuration) -> dict[str, Any]:
+def _redact_sensitive(value: Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cognitoUserPoolConfiguration" in value:
         import capo_verifiedpermissions.types.cognito_user_pool_configuration
 
         out["cognitoUserPoolConfiguration"] = (
-            capo_verifiedpermissions.types.cognito_user_pool_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.cognito_user_pool_configuration._redact_sensitive(
                 value["cognitoUserPoolConfiguration"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: Configuration) -> dict[str, Any]:
         import capo_verifiedpermissions.types.open_id_connect_configuration
 
         out["openIdConnectConfiguration"] = (
-            capo_verifiedpermissions.types.open_id_connect_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.open_id_connect_configuration._redact_sensitive(
                 value["openIdConnectConfiguration"]
             )
         )

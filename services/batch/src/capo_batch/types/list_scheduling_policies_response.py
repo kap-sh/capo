@@ -19,13 +19,13 @@ class ListSchedulingPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchedulingPoliciesResponse:
+def _deserialize_json(data: dict) -> ListSchedulingPoliciesResponse:
     out: ListSchedulingPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("schedulingPolicies") is not None:
         import capo_batch.types.scheduling_policy_listing_detail_list
 
         out["scheduling_policies"] = (
-            capo_batch.types.scheduling_policy_listing_detail_list.deserialize_json(
+            capo_batch.types.scheduling_policy_listing_detail_list._deserialize_json(
                 data["schedulingPolicies"]
             )
         )

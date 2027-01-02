@@ -20,26 +20,26 @@ class PaymentNetwork(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PaymentNetwork) -> dict:
+def _serialize_aws_json_1_1(value: PaymentNetwork) -> dict:
     out: dict = {}
     import capo_wafv2.types.blockchain_chain
 
-    out["Chain"] = capo_wafv2.types.blockchain_chain.serialize_aws_json_1_1(
+    out["Chain"] = capo_wafv2.types.blockchain_chain._serialize_aws_json_1_1(
         value["chain"]
     )
     out["WalletAddress"] = value["wallet_address"]
     import capo_wafv2.types.prices
 
-    out["Prices"] = capo_wafv2.types.prices.serialize_aws_json_1_1(value["prices"])
+    out["Prices"] = capo_wafv2.types.prices._serialize_aws_json_1_1(value["prices"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PaymentNetwork:
+def _deserialize_aws_json_1_1(data: dict) -> PaymentNetwork:
     out: PaymentNetwork = {}  # type: ignore[typeddict-item]
     if data.get("Chain") is not None:
         import capo_wafv2.types.blockchain_chain
 
-        out["chain"] = capo_wafv2.types.blockchain_chain.deserialize_aws_json_1_1(
+        out["chain"] = capo_wafv2.types.blockchain_chain._deserialize_aws_json_1_1(
             data["Chain"]
         )
     else:
@@ -55,7 +55,9 @@ def deserialize_aws_json_1_1(data: dict) -> PaymentNetwork:
     if data.get("Prices") is not None:
         import capo_wafv2.types.prices
 
-        out["prices"] = capo_wafv2.types.prices.deserialize_aws_json_1_1(data["Prices"])
+        out["prices"] = capo_wafv2.types.prices._deserialize_aws_json_1_1(
+            data["Prices"]
+        )
     else:
         out["prices"] = []
     return out

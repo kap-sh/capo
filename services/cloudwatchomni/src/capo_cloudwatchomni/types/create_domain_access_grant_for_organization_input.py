@@ -28,28 +28,28 @@ class CreateDomainAccessGrantForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDomainAccessGrantForOrganizationInput) -> dict:
+def _serialize_cbor(value: CreateDomainAccessGrantForOrganizationInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     out["name"] = value["name"]
     import capo_cloudwatchomni.types.organization_access_grant_principal
 
     out["principal"] = (
-        capo_cloudwatchomni.types.organization_access_grant_principal.serialize_cbor(
+        capo_cloudwatchomni.types.organization_access_grant_principal._serialize_cbor(
             value["principal"]
         )
     )
     import capo_cloudwatchomni.types.organization_grant_permission
 
     out["permission"] = (
-        capo_cloudwatchomni.types.organization_grant_permission.serialize_cbor(
+        capo_cloudwatchomni.types.organization_grant_permission._serialize_cbor(
             value["permission"]
         )
     )
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

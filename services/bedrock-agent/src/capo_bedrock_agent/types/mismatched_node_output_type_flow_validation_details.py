@@ -20,7 +20,7 @@ class MismatchedNodeOutputTypeFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MismatchedNodeOutputTypeFlowValidationDetails:
+def _deserialize_json(data: dict) -> MismatchedNodeOutputTypeFlowValidationDetails:
     out: MismatchedNodeOutputTypeFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:
         out["node"] = data["node"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> MismatchedNodeOutputTypeFlowValidationDetail
         import capo_bedrock_agent.types.flow_node_io_data_type
 
         out["expected_type"] = (
-            capo_bedrock_agent.types.flow_node_io_data_type.deserialize_json(
+            capo_bedrock_agent.types.flow_node_io_data_type._deserialize_json(
                 data["expectedType"]
             )
         )

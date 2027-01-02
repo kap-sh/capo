@@ -22,13 +22,13 @@ class ListAgenticConnectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgenticConnectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAgenticConnectorsRequest) -> dict:
     out: dict = {}
     if "activation_status" in value:
         import capo_workspaces.types.agentic_connector_activation_status
 
         out["ActivationStatus"] = (
-            capo_workspaces.types.agentic_connector_activation_status.serialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_activation_status._serialize_aws_json_1_1(
                 value["activation_status"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: ListAgenticConnectorsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgenticConnectorsRequest) -> dict:
+def _serialize_cbor(value: ListAgenticConnectorsRequest) -> dict:
     out: dict = {}
     if "activation_status" in value:
         import capo_workspaces.types.agentic_connector_activation_status
 
         out["ActivationStatus"] = (
-            capo_workspaces.types.agentic_connector_activation_status.serialize_cbor(
+            capo_workspaces.types.agentic_connector_activation_status._serialize_cbor(
                 value["activation_status"]
             )
         )

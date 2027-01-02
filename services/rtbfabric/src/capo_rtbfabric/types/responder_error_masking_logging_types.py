@@ -11,20 +11,20 @@ ResponderErrorMaskingLoggingTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponderErrorMaskingLoggingTypes) -> list:
+def _serialize_json(value: ResponderErrorMaskingLoggingTypes) -> list:
     import capo_rtbfabric.types.responder_error_masking_logging_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_rtbfabric.types.responder_error_masking_logging_type.serialize_json(
+            capo_rtbfabric.types.responder_error_masking_logging_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ResponderErrorMaskingLoggingTypes:
+def _deserialize_json(data: list) -> ResponderErrorMaskingLoggingTypes:
     import capo_rtbfabric.types.responder_error_masking_logging_type
 
     out: ResponderErrorMaskingLoggingTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ResponderErrorMaskingLoggingTypes:
         if item is None:
             continue
         out.append(
-            capo_rtbfabric.types.responder_error_masking_logging_type.deserialize_json(
+            capo_rtbfabric.types.responder_error_masking_logging_type._deserialize_json(
                 item
             )
         )

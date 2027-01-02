@@ -39,7 +39,7 @@ class Sequence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Sequence:
+def _deserialize_json(data: dict) -> Sequence:
     out: Sequence = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
@@ -48,46 +48,46 @@ def deserialize_json(data: dict) -> Sequence:
     if data.get("actors") is not None:
         import capo_guardduty.types.actors
 
-        out["actors"] = capo_guardduty.types.actors.deserialize_json(data["actors"])
+        out["actors"] = capo_guardduty.types.actors._deserialize_json(data["actors"])
     if data.get("resources") is not None:
         import capo_guardduty.types.resources
 
-        out["resources"] = capo_guardduty.types.resources.deserialize_json(
+        out["resources"] = capo_guardduty.types.resources._deserialize_json(
             data["resources"]
         )
     if data.get("endpoints") is not None:
         import capo_guardduty.types.network_endpoints
 
-        out["endpoints"] = capo_guardduty.types.network_endpoints.deserialize_json(
+        out["endpoints"] = capo_guardduty.types.network_endpoints._deserialize_json(
             data["endpoints"]
         )
     if data.get("signals") is not None:
         import capo_guardduty.types.signals
 
-        out["signals"] = capo_guardduty.types.signals.deserialize_json(data["signals"])
+        out["signals"] = capo_guardduty.types.signals._deserialize_json(data["signals"])
     if data.get("sequenceIndicators") is not None:
         import capo_guardduty.types.indicators
 
-        out["sequence_indicators"] = capo_guardduty.types.indicators.deserialize_json(
+        out["sequence_indicators"] = capo_guardduty.types.indicators._deserialize_json(
             data["sequenceIndicators"]
         )
     if data.get("additionalSequenceTypes") is not None:
         import capo_guardduty.types.additional_sequence_types
 
         out["additional_sequence_types"] = (
-            capo_guardduty.types.additional_sequence_types.deserialize_json(
+            capo_guardduty.types.additional_sequence_types._deserialize_json(
                 data["additionalSequenceTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Sequence) -> dict[str, Any]:
+def _redact_sensitive(value: Sequence) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resources" in value:
         import capo_guardduty.types.resources
 
-        out["resources"] = capo_guardduty.types.resources.redact_sensitive(
+        out["resources"] = capo_guardduty.types.resources._redact_sensitive(
             value["resources"]
         )
     return out

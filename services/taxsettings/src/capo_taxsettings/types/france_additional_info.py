@@ -16,7 +16,7 @@ class FranceAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FranceAdditionalInfo) -> dict:
+def _serialize_json(value: FranceAdditionalInfo) -> dict:
     out: dict = {}
     out["sirenNumber"] = value["siren_number"]
     if "e_invoice_routing_code" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: FranceAdditionalInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FranceAdditionalInfo:
+def _deserialize_json(data: dict) -> FranceAdditionalInfo:
     out: FranceAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("sirenNumber") is not None:
         out["siren_number"] = data["sirenNumber"]

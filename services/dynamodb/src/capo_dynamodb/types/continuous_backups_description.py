@@ -21,13 +21,13 @@ class ContinuousBackupsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContinuousBackupsDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ContinuousBackupsDescription:
     out: ContinuousBackupsDescription = {}  # type: ignore[typeddict-item]
     if data.get("ContinuousBackupsStatus") is not None:
         import capo_dynamodb.types.continuous_backups_status
 
         out["continuous_backups_status"] = (
-            capo_dynamodb.types.continuous_backups_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.continuous_backups_status._deserialize_aws_json_1_0(
                 data["ContinuousBackupsStatus"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContinuousBackupsDescription:
         import capo_dynamodb.types.point_in_time_recovery_description
 
         out["point_in_time_recovery_description"] = (
-            capo_dynamodb.types.point_in_time_recovery_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.point_in_time_recovery_description._deserialize_aws_json_1_0(
                 data["PointInTimeRecoveryDescription"]
             )
         )

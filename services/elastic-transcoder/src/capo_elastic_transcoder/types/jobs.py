@@ -9,12 +9,12 @@ Jobs: TypeAlias = list["capo_elastic_transcoder.types.job.Job"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Jobs:
+def _deserialize_json(data: list) -> Jobs:
     import capo_elastic_transcoder.types.job
 
     out: Jobs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.job.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.job._deserialize_json(item))
     return out

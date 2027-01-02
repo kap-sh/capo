@@ -19,7 +19,7 @@ class Logo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Logo:
+def _deserialize_json(data: dict) -> Logo:
     out: Logo = {}  # type: ignore[typeddict-item]
     if data.get("AltText") is not None:
         out["alt_text"] = data["AltText"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> Logo:
     if data.get("LogoSet") is not None:
         import capo_quicksight.types.logo_set
 
-        out["logo_set"] = capo_quicksight.types.logo_set.deserialize_json(
+        out["logo_set"] = capo_quicksight.types.logo_set._deserialize_json(
             data["LogoSet"]
         )
     else:

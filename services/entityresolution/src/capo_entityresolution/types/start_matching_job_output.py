@@ -14,7 +14,7 @@ class StartMatchingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMatchingJobOutput:
+def _deserialize_json(data: dict) -> StartMatchingJobOutput:
     out: StartMatchingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]

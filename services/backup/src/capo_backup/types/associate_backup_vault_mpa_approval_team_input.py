@@ -22,7 +22,7 @@ class AssociateBackupVaultMpaApprovalTeamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateBackupVaultMpaApprovalTeamInput) -> dict:
+def _serialize_json(value: AssociateBackupVaultMpaApprovalTeamInput) -> dict:
     out: dict = {}
     out["MpaApprovalTeamArn"] = value["mpa_approval_team_arn"]
     if "requester_comment" in value:
@@ -30,7 +30,9 @@ def serialize_json(value: AssociateBackupVaultMpaApprovalTeamInput) -> dict:
     return out
 
 
-def redact_sensitive(value: AssociateBackupVaultMpaApprovalTeamInput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AssociateBackupVaultMpaApprovalTeamInput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:
         out["requester_comment"] = "*** Sensitive Data Redacted ***"

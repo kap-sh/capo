@@ -18,14 +18,14 @@ class ModifyTrustStoreOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyTrustStoreOutput:
+def _deserialize_query(el: Element) -> ModifyTrustStoreOutput:
     out: ModifyTrustStoreOutput = {}  # type: ignore[typeddict-item]
     child_trust_stores = el.find("TrustStores")
     if child_trust_stores is not None:
         import capo_elastic_load_balancing_v2.types.trust_stores
 
         out["trust_stores"] = (
-            capo_elastic_load_balancing_v2.types.trust_stores.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_stores._deserialize_query(
                 child_trust_stores
             )
         )

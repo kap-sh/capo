@@ -19,7 +19,7 @@ class RepositoryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryInput) -> dict:
+def _serialize_json(value: RepositoryInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "branch_name" in value:

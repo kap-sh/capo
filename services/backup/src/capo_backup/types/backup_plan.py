@@ -25,7 +25,7 @@ class BackupPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupPlan:
+def _deserialize_json(data: dict) -> BackupPlan:
     out: BackupPlan = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanName") is not None:
         out["backup_plan_name"] = data["BackupPlanName"]
@@ -34,30 +34,30 @@ def deserialize_json(data: dict) -> BackupPlan:
     if data.get("Rules") is not None:
         import capo_backup.types.backup_rules
 
-        out["rules"] = capo_backup.types.backup_rules.deserialize_json(data["Rules"])
+        out["rules"] = capo_backup.types.backup_rules._deserialize_json(data["Rules"])
     else:
         out["rules"] = []
     if data.get("AdvancedBackupSettings") is not None:
         import capo_backup.types.advanced_backup_settings
 
         out["advanced_backup_settings"] = (
-            capo_backup.types.advanced_backup_settings.deserialize_json(
+            capo_backup.types.advanced_backup_settings._deserialize_json(
                 data["AdvancedBackupSettings"]
             )
         )
     if data.get("ScanSettings") is not None:
         import capo_backup.types.scan_settings
 
-        out["scan_settings"] = capo_backup.types.scan_settings.deserialize_json(
+        out["scan_settings"] = capo_backup.types.scan_settings._deserialize_json(
             data["ScanSettings"]
         )
     return out
 
 
-def redact_sensitive(value: BackupPlan) -> dict[str, Any]:
+def _redact_sensitive(value: BackupPlan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:
         import capo_backup.types.backup_rules
 
-        out["rules"] = capo_backup.types.backup_rules.redact_sensitive(value["rules"])
+        out["rules"] = capo_backup.types.backup_rules._redact_sensitive(value["rules"])
     return out

@@ -42,7 +42,7 @@ class RedshiftConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftConnectorProfileProperties) -> dict:
+def _serialize_json(value: RedshiftConnectorProfileProperties) -> dict:
     out: dict = {}
     if "database_url" in value:
         out["databaseUrl"] = value["database_url"]
@@ -62,7 +62,7 @@ def serialize_json(value: RedshiftConnectorProfileProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftConnectorProfileProperties:
+def _deserialize_json(data: dict) -> RedshiftConnectorProfileProperties:
     out: RedshiftConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("databaseUrl") is not None:
         out["database_url"] = data["databaseUrl"]

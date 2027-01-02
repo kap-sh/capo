@@ -21,13 +21,13 @@ class CreateAssociationBatchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchResult:
     out: CreateAssociationBatchResult = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_ssm.types.association_description_list
 
         out["successful"] = (
-            capo_ssm.types.association_description_list.deserialize_aws_json_1_1(
+            capo_ssm.types.association_description_list._deserialize_aws_json_1_1(
                 data["Successful"]
             )
         )
@@ -35,27 +35,27 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchResult:
         import capo_ssm.types.failed_create_association_list
 
         out["failed"] = (
-            capo_ssm.types.failed_create_association_list.deserialize_aws_json_1_1(
+            capo_ssm.types.failed_create_association_list._deserialize_aws_json_1_1(
                 data["Failed"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAssociationBatchResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssociationBatchResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "successful" in value:
         import capo_ssm.types.association_description_list
 
         out["successful"] = (
-            capo_ssm.types.association_description_list.redact_sensitive(
+            capo_ssm.types.association_description_list._redact_sensitive(
                 value["successful"]
             )
         )
     if "failed" in value:
         import capo_ssm.types.failed_create_association_list
 
-        out["failed"] = capo_ssm.types.failed_create_association_list.redact_sensitive(
+        out["failed"] = capo_ssm.types.failed_create_association_list._redact_sensitive(
             value["failed"]
         )
     return out

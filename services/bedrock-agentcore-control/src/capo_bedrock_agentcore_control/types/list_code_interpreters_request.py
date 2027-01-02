@@ -22,6 +22,6 @@ class ListCodeInterpretersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeInterpretersRequest) -> dict:
+def _serialize_json(value: ListCodeInterpretersRequest) -> dict:
     out: dict = {}
     return out

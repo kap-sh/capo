@@ -9,5 +9,5 @@ FetchItemIds: TypeAlias = list["capo_guardduty.types.fetch_item_id.FetchItemId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FetchItemIds:
+def _deserialize_json(data: list) -> FetchItemIds:
     return [item for item in data if item is not None]

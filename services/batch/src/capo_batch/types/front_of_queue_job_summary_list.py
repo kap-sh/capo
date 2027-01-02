@@ -11,12 +11,12 @@ FrontOfQueueJobSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FrontOfQueueJobSummaryList:
+def _deserialize_json(data: list) -> FrontOfQueueJobSummaryList:
     import capo_batch.types.front_of_queue_job_summary
 
     out: FrontOfQueueJobSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.front_of_queue_job_summary.deserialize_json(item))
+        out.append(capo_batch.types.front_of_queue_job_summary._deserialize_json(item))
     return out

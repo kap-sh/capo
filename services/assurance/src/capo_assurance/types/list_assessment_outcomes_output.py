@@ -17,13 +17,13 @@ class ListAssessmentOutcomesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAssessmentOutcomesOutput:
+def _deserialize_cbor(data: dict) -> ListAssessmentOutcomesOutput:
     out: ListAssessmentOutcomesOutput = {}  # type: ignore[typeddict-item]
     if data.get("assessmentOutcomes") is not None:
         import capo_assurance.types.assessment_outcome_data_point_list
 
         out["assessment_outcomes"] = (
-            capo_assurance.types.assessment_outcome_data_point_list.deserialize_cbor(
+            capo_assurance.types.assessment_outcome_data_point_list._deserialize_cbor(
                 data["assessmentOutcomes"]
             )
         )

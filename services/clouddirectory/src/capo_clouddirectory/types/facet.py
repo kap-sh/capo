@@ -20,20 +20,20 @@ class Facet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Facet:
+def _deserialize_json(data: dict) -> Facet:
     out: Facet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("ObjectType") is not None:
         import capo_clouddirectory.types.object_type
 
-        out["object_type"] = capo_clouddirectory.types.object_type.deserialize_json(
+        out["object_type"] = capo_clouddirectory.types.object_type._deserialize_json(
             data["ObjectType"]
         )
     if data.get("FacetStyle") is not None:
         import capo_clouddirectory.types.facet_style
 
-        out["facet_style"] = capo_clouddirectory.types.facet_style.deserialize_json(
+        out["facet_style"] = capo_clouddirectory.types.facet_style._deserialize_json(
             data["FacetStyle"]
         )
     return out

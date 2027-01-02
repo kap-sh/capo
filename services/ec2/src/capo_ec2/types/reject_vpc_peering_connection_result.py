@@ -19,7 +19,7 @@ RejectVpcPeeringConnectionResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RejectVpcPeeringConnectionResult:
+def _deserialize_ec2_query(el: Element) -> RejectVpcPeeringConnectionResult:
     out: RejectVpcPeeringConnectionResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

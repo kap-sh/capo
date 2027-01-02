@@ -16,7 +16,7 @@ class GetSolFunctionInstanceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolFunctionInstanceMetadata:
+def _deserialize_json(data: dict) -> GetSolFunctionInstanceMetadata:
     out: GetSolFunctionInstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import datetime

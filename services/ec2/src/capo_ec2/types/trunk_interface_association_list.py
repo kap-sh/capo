@@ -13,18 +13,18 @@ TrunkInterfaceAssociationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociationList:
+def _deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociationList:
     import capo_ec2.types.trunk_interface_association
 
     out: TrunkInterfaceAssociationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.trunk_interface_association.deserialize_ec2_query(child)
+            capo_ec2.types.trunk_interface_association._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TrunkInterfaceAssociationList:
     import capo_ec2.types.trunk_interface_association
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: TrunkInterfaceAssociationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.trunk_interface_association.deserialize_ec2_query(child)
+            capo_ec2.types.trunk_interface_association._deserialize_ec2_query(child)
         )
     return out

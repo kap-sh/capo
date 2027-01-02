@@ -261,7 +261,7 @@ class GlobalAcceleratorClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -336,7 +336,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddCustomRoutingEndpoints")
         )
         input_: capo_global_accelerator.types.add_custom_routing_endpoints_request.AddCustomRoutingEndpointsRequest = {
@@ -389,7 +389,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddEndpoints")
         )
         input_: capo_global_accelerator.types.add_endpoints_request.AddEndpointsRequest = {
@@ -439,7 +439,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AdvertiseByoipCidr")
         )
         input_: capo_global_accelerator.types.advertise_byoip_cidr_request.AdvertiseByoipCidrRequest = {
@@ -498,7 +498,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllowCustomRoutingTraffic")
         )
         input_: capo_global_accelerator.types.allow_custom_routing_traffic_request.AllowCustomRoutingTrafficRequest = {
@@ -572,7 +572,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccelerator")
         )
         input_: capo_global_accelerator.types.create_accelerator_request.CreateAcceleratorRequest = {
@@ -644,7 +644,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCrossAccountAttachment")
         )
         input_: capo_global_accelerator.types.create_cross_account_attachment_request.CreateCrossAccountAttachmentRequest = {
@@ -720,7 +720,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomRoutingAccelerator")
         )
         input_: capo_global_accelerator.types.create_custom_routing_accelerator_request.CreateCustomRoutingAcceleratorRequest = {
@@ -791,7 +791,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomRoutingEndpointGroup")
         )
         input_: capo_global_accelerator.types.create_custom_routing_endpoint_group_request.CreateCustomRoutingEndpointGroupRequest = {
@@ -851,7 +851,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomRoutingListener")
         )
         input_: capo_global_accelerator.types.create_custom_routing_listener_request.CreateCustomRoutingListenerRequest = {
@@ -944,7 +944,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpointGroup")
         )
         input_: capo_global_accelerator.types.create_endpoint_group_request.CreateEndpointGroupRequest = {
@@ -1027,7 +1027,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateListener")
         )
         input_: capo_global_accelerator.types.create_listener_request.CreateListenerRequest = {
@@ -1082,7 +1082,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccelerator")
         )
         input_: capo_global_accelerator.types.delete_accelerator_request.DeleteAcceleratorRequest = {
@@ -1129,7 +1129,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCrossAccountAttachment")
         )
         input_: capo_global_accelerator.types.delete_cross_account_attachment_request.DeleteCrossAccountAttachmentRequest = {
@@ -1177,7 +1177,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomRoutingAccelerator")
         )
         input_: capo_global_accelerator.types.delete_custom_routing_accelerator_request.DeleteCustomRoutingAcceleratorRequest = {
@@ -1222,7 +1222,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomRoutingEndpointGroup")
         )
         input_: capo_global_accelerator.types.delete_custom_routing_endpoint_group_request.DeleteCustomRoutingEndpointGroupRequest = {
@@ -1268,7 +1268,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomRoutingListener")
         )
         input_: capo_global_accelerator.types.delete_custom_routing_listener_request.DeleteCustomRoutingListenerRequest = {
@@ -1313,7 +1313,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpointGroup")
         )
         input_: capo_global_accelerator.types.delete_endpoint_group_request.DeleteEndpointGroupRequest = {
@@ -1359,7 +1359,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteListener")
         )
         input_: capo_global_accelerator.types.delete_listener_request.DeleteListenerRequest = {
@@ -1418,7 +1418,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DenyCustomRoutingTraffic")
         )
         input_: capo_global_accelerator.types.deny_custom_routing_traffic_request.DenyCustomRoutingTrafficRequest = {
@@ -1474,7 +1474,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprovisionByoipCidr")
         )
         input_: capo_global_accelerator.types.deprovision_byoip_cidr_request.DeprovisionByoipCidrRequest = {
@@ -1521,7 +1521,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccelerator")
         )
         input_: capo_global_accelerator.types.describe_accelerator_request.DescribeAcceleratorRequest = {
@@ -1568,7 +1568,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAcceleratorAttributes")
         )
         input_: capo_global_accelerator.types.describe_accelerator_attributes_request.DescribeAcceleratorAttributesRequest = {
@@ -1616,7 +1616,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCrossAccountAttachment")
         )
         input_: capo_global_accelerator.types.describe_cross_account_attachment_request.DescribeCrossAccountAttachmentRequest = {
@@ -1663,7 +1663,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomRoutingAccelerator")
         )
         input_: capo_global_accelerator.types.describe_custom_routing_accelerator_request.DescribeCustomRoutingAcceleratorRequest = {
@@ -1710,7 +1710,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCustomRoutingAcceleratorAttributes"),
         )
@@ -1758,7 +1758,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomRoutingEndpointGroup")
         )
         input_: capo_global_accelerator.types.describe_custom_routing_endpoint_group_request.DescribeCustomRoutingEndpointGroupRequest = {
@@ -1805,7 +1805,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomRoutingListener")
         )
         input_: capo_global_accelerator.types.describe_custom_routing_listener_request.DescribeCustomRoutingListenerRequest = {
@@ -1852,7 +1852,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointGroup")
         )
         input_: capo_global_accelerator.types.describe_endpoint_group_request.DescribeEndpointGroupRequest = {
@@ -1899,7 +1899,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeListener")
         )
         input_: capo_global_accelerator.types.describe_listener_request.DescribeListenerRequest = {
@@ -1952,7 +1952,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccelerators")
         )
         input_: capo_global_accelerator.types.list_accelerators_request.ListAcceleratorsRequest = {}
@@ -2036,7 +2036,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListByoipCidrs")
         )
         input_: capo_global_accelerator.types.list_byoip_cidrs_request.ListByoipCidrsRequest = {}
@@ -2118,7 +2118,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrossAccountAttachments")
         )
         input_: capo_global_accelerator.types.list_cross_account_attachments_request.ListCrossAccountAttachmentsRequest = {}
@@ -2186,7 +2186,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrossAccountResourceAccounts")
         )
         input_: capo_global_accelerator.types.list_cross_account_resource_accounts_request.ListCrossAccountResourceAccountsRequest = {}
@@ -2245,7 +2245,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrossAccountResources")
         )
         input_: capo_global_accelerator.types.list_cross_account_resources_request.ListCrossAccountResourcesRequest = {
@@ -2336,7 +2336,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomRoutingAccelerators")
         )
         input_: capo_global_accelerator.types.list_custom_routing_accelerators_request.ListCustomRoutingAcceleratorsRequest = {}
@@ -2420,7 +2420,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomRoutingEndpointGroups")
         )
         input_: capo_global_accelerator.types.list_custom_routing_endpoint_groups_request.ListCustomRoutingEndpointGroupsRequest = {
@@ -2508,7 +2508,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomRoutingListeners")
         )
         input_: capo_global_accelerator.types.list_custom_routing_listeners_request.ListCustomRoutingListenersRequest = {
@@ -2601,7 +2601,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomRoutingPortMappings")
         )
         input_: capo_global_accelerator.types.list_custom_routing_port_mappings_request.ListCustomRoutingPortMappingsRequest = {
@@ -2697,7 +2697,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCustomRoutingPortMappingsByDestination"),
         )
@@ -2789,7 +2789,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpointGroups")
         )
         input_: capo_global_accelerator.types.list_endpoint_groups_request.ListEndpointGroupsRequest = {
@@ -2877,7 +2877,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListListeners")
         )
         input_: capo_global_accelerator.types.list_listeners_request.ListListenersRequest = {
@@ -2959,7 +2959,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_global_accelerator.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3010,7 +3010,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionByoipCidr")
         )
         input_: capo_global_accelerator.types.provision_byoip_cidr_request.ProvisionByoipCidrRequest = {
@@ -3061,7 +3061,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveCustomRoutingEndpoints")
         )
         input_: capo_global_accelerator.types.remove_custom_routing_endpoints_request.RemoveCustomRoutingEndpointsRequest = {
@@ -3111,7 +3111,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveEndpoints")
         )
         input_: capo_global_accelerator.types.remove_endpoints_request.RemoveEndpointsRequest = {
@@ -3161,7 +3161,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_global_accelerator.types.tag_resource_request.TagResourceRequest = {
@@ -3211,7 +3211,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_global_accelerator.types.untag_resource_request.UntagResourceRequest = {
@@ -3278,7 +3278,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccelerator")
         )
         input_: capo_global_accelerator.types.update_accelerator_request.UpdateAcceleratorRequest = {
@@ -3347,7 +3347,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAcceleratorAttributes")
         )
         input_: capo_global_accelerator.types.update_accelerator_attributes_request.UpdateAcceleratorAttributesRequest = {
@@ -3423,7 +3423,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCrossAccountAttachment")
         )
         input_: capo_global_accelerator.types.update_cross_account_attachment_request.UpdateCrossAccountAttachmentRequest = {
@@ -3498,7 +3498,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomRoutingAccelerator")
         )
         input_: capo_global_accelerator.types.update_custom_routing_accelerator_request.UpdateCustomRoutingAcceleratorRequest = {
@@ -3567,7 +3567,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCustomRoutingAcceleratorAttributes"),
         )
@@ -3625,7 +3625,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomRoutingListener")
         )
         input_: capo_global_accelerator.types.update_custom_routing_listener_request.UpdateCustomRoutingListenerRequest = {
@@ -3707,7 +3707,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpointGroup")
         )
         input_: capo_global_accelerator.types.update_endpoint_group_request.UpdateEndpointGroupRequest = {
@@ -3784,7 +3784,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateListener")
         )
         input_: capo_global_accelerator.types.update_listener_request.UpdateListenerRequest = {
@@ -3839,7 +3839,7 @@ class GlobalAcceleratorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("WithdrawByoipCidr")
         )
         input_: capo_global_accelerator.types.withdraw_byoip_cidr_request.WithdrawByoipCidrRequest = {

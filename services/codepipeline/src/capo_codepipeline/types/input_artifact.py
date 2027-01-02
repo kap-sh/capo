@@ -14,13 +14,13 @@ class InputArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputArtifact) -> dict:
+def _serialize_aws_json_1_1(value: InputArtifact) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputArtifact:
+def _deserialize_aws_json_1_1(data: dict) -> InputArtifact:
     out: InputArtifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> InputArtifact:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InputArtifact) -> dict:
+def _serialize_cbor(value: InputArtifact) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_cbor(data: dict) -> InputArtifact:
+def _deserialize_cbor(data: dict) -> InputArtifact:
     out: InputArtifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

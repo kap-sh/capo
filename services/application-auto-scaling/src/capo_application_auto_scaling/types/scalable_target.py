@@ -52,13 +52,13 @@ class ScalableTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
     out: ScalableTarget = {}  # type: ignore[typeddict-item]
     if data.get("ServiceNamespace") is not None:
         import capo_application_auto_scaling.types.service_namespace
 
         out["service_namespace"] = (
-            capo_application_auto_scaling.types.service_namespace.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.service_namespace._deserialize_aws_json_1_1(
                 data["ServiceNamespace"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
         import capo_application_auto_scaling.types.scalable_dimension
 
         out["scalable_dimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_dimension._deserialize_aws_json_1_1(
                 data["ScalableDimension"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["creation_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalableTarget:
         import capo_application_auto_scaling.types.suspended_state
 
         out["suspended_state"] = (
-            capo_application_auto_scaling.types.suspended_state.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.suspended_state._deserialize_aws_json_1_1(
                 data["SuspendedState"]
             )
         )

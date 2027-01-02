@@ -17,7 +17,7 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Template) -> dict:
+def _serialize_json(value: Template) -> dict:
     out: dict = {}
     if "template_arn" in value:
         out["TemplateArn"] = value["template_arn"]

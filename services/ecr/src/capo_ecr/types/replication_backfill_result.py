@@ -30,7 +30,7 @@ class ReplicationBackfillResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
     out: ReplicationBackfillResult = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
     if data.get("imageId") is not None:
         import capo_ecr.types.image_identifier
 
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
+        out["image_id"] = capo_ecr.types.image_identifier._deserialize_aws_json_1_1(
             data["imageId"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
         import capo_ecr.types.replication_backfill_result_status
 
         out["status"] = (
-            capo_ecr.types.replication_backfill_result_status.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_result_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
         import capo_ecr.types.replication_error_list
 
         out["sub_image_failure_codes"] = (
-            capo_ecr.types.replication_error_list.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_error_list._deserialize_aws_json_1_1(
                 data["subImageFailureCodes"]
             )
         )

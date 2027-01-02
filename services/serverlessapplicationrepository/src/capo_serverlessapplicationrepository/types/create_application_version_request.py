@@ -32,7 +32,7 @@ class CreateApplicationVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationVersionRequest) -> dict:
+def _serialize_json(value: CreateApplicationVersionRequest) -> dict:
     out: dict = {}
     if "source_code_archive_url" in value:
         out["sourceCodeArchiveUrl"] = value["source_code_archive_url"]

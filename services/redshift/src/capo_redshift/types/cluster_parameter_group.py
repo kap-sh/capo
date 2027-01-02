@@ -23,7 +23,7 @@ class ClusterParameterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterParameterGroup:
+def _deserialize_query(el: Element) -> ClusterParameterGroup:
     out: ClusterParameterGroup = {}  # type: ignore[typeddict-item]
     child_parameter_group_name = el.find("ParameterGroupName")
     if child_parameter_group_name is not None:
@@ -38,5 +38,5 @@ def deserialize_query(el: Element) -> ClusterParameterGroup:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

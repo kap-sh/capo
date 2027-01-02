@@ -25,17 +25,17 @@ class UpdateUserProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserProfileInput) -> dict:
+def _serialize_json(value: UpdateUserProfileInput) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_datazone.types.user_profile_type
 
-        out["type"] = capo_datazone.types.user_profile_type.serialize_json(
+        out["type"] = capo_datazone.types.user_profile_type._serialize_json(
             value["type"]
         )
     import capo_datazone.types.user_profile_status
 
-    out["status"] = capo_datazone.types.user_profile_status.serialize_json(
+    out["status"] = capo_datazone.types.user_profile_status._serialize_json(
         value["status"]
     )
     if "session_name" in value:

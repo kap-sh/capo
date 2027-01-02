@@ -11,10 +11,10 @@ AttributeNameList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeNameList) -> list:
+def _serialize_aws_json_1_0(value: AttributeNameList) -> list:
     import capo_sqs.types.queue_attribute_name
 
     out: list = []
     for item in value:
-        out.append(capo_sqs.types.queue_attribute_name.serialize_aws_json_1_0(item))
+        out.append(capo_sqs.types.queue_attribute_name._serialize_aws_json_1_0(item))
     return out

@@ -17,12 +17,12 @@ class LookupAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupAttribute) -> dict:
+def _serialize_aws_json_1_1(value: LookupAttribute) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.lookup_attribute_key
 
     out["AttributeKey"] = (
-        capo_cloudtrail.types.lookup_attribute_key.serialize_aws_json_1_1(
+        capo_cloudtrail.types.lookup_attribute_key._serialize_aws_json_1_1(
             value["attribute_key"]
         )
     )

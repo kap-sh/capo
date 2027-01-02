@@ -9,12 +9,12 @@ Offerings: TypeAlias = list["capo_device_farm.types.offering.Offering"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Offerings:
+def _deserialize_aws_json_1_1(data: list) -> Offerings:
     import capo_device_farm.types.offering
 
     out: Offerings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.offering.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.offering._deserialize_aws_json_1_1(item))
     return out

@@ -23,7 +23,7 @@ class KeyspaceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspaceSummary:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspaceSummary:
     out: KeyspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspaceSummary:
         import capo_keyspaces.types.region_list
 
         out["replication_regions"] = (
-            capo_keyspaces.types.region_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.region_list._deserialize_aws_json_1_0(
                 data["replicationRegions"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspaceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> KeyspaceSummary:
+def _deserialize_cbor(data: dict) -> KeyspaceSummary:
     out: KeyspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> KeyspaceSummary:
     if data.get("replicationRegions") is not None:
         import capo_keyspaces.types.region_list
 
-        out["replication_regions"] = capo_keyspaces.types.region_list.deserialize_cbor(
+        out["replication_regions"] = capo_keyspaces.types.region_list._deserialize_cbor(
             data["replicationRegions"]
         )
     return out

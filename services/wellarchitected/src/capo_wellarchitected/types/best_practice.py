@@ -15,7 +15,7 @@ class BestPractice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BestPractice:
+def _deserialize_json(data: dict) -> BestPractice:
     out: BestPractice = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:
         out["choice_id"] = data["ChoiceId"]

@@ -50,7 +50,7 @@ class UpdateSyncConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
     out: dict = {}
     if "branch" in value:
         out["Branch"] = value["branch"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
     import capo_codeconnections.types.sync_configuration_type
 
     out["SyncType"] = (
-        capo_codeconnections.types.sync_configuration_type.serialize_aws_json_1_0(
+        capo_codeconnections.types.sync_configuration_type._serialize_aws_json_1_0(
             value["sync_type"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codeconnections.types.publish_deployment_status
 
         out["PublishDeploymentStatus"] = (
-            capo_codeconnections.types.publish_deployment_status.serialize_aws_json_1_0(
+            capo_codeconnections.types.publish_deployment_status._serialize_aws_json_1_0(
                 value["publish_deployment_status"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codeconnections.types.trigger_resource_update_on
 
         out["TriggerResourceUpdateOn"] = (
-            capo_codeconnections.types.trigger_resource_update_on.serialize_aws_json_1_0(
+            capo_codeconnections.types.trigger_resource_update_on._serialize_aws_json_1_0(
                 value["trigger_resource_update_on"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codeconnections.types.pull_request_comment
 
         out["PullRequestComment"] = (
-            capo_codeconnections.types.pull_request_comment.serialize_aws_json_1_0(
+            capo_codeconnections.types.pull_request_comment._serialize_aws_json_1_0(
                 value["pull_request_comment"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSyncConfigurationInput) -> dict:
+def _serialize_cbor(value: UpdateSyncConfigurationInput) -> dict:
     out: dict = {}
     if "branch" in value:
         out["Branch"] = value["branch"]
@@ -109,14 +109,16 @@ def serialize_cbor(value: UpdateSyncConfigurationInput) -> dict:
         out["RoleArn"] = value["role_arn"]
     import capo_codeconnections.types.sync_configuration_type
 
-    out["SyncType"] = capo_codeconnections.types.sync_configuration_type.serialize_cbor(
-        value["sync_type"]
+    out["SyncType"] = (
+        capo_codeconnections.types.sync_configuration_type._serialize_cbor(
+            value["sync_type"]
+        )
     )
     if "publish_deployment_status" in value:
         import capo_codeconnections.types.publish_deployment_status
 
         out["PublishDeploymentStatus"] = (
-            capo_codeconnections.types.publish_deployment_status.serialize_cbor(
+            capo_codeconnections.types.publish_deployment_status._serialize_cbor(
                 value["publish_deployment_status"]
             )
         )
@@ -124,7 +126,7 @@ def serialize_cbor(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codeconnections.types.trigger_resource_update_on
 
         out["TriggerResourceUpdateOn"] = (
-            capo_codeconnections.types.trigger_resource_update_on.serialize_cbor(
+            capo_codeconnections.types.trigger_resource_update_on._serialize_cbor(
                 value["trigger_resource_update_on"]
             )
         )
@@ -132,7 +134,7 @@ def serialize_cbor(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codeconnections.types.pull_request_comment
 
         out["PullRequestComment"] = (
-            capo_codeconnections.types.pull_request_comment.serialize_cbor(
+            capo_codeconnections.types.pull_request_comment._serialize_cbor(
                 value["pull_request_comment"]
             )
         )

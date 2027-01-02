@@ -26,7 +26,7 @@ class CreateDatasetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "role_arn" in value:
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
     if "domain" in value:
         import capo_personalize.types.domain
 
-        out["domain"] = capo_personalize.types.domain.serialize_aws_json_1_1(
+        out["domain"] = capo_personalize.types.domain._serialize_aws_json_1_1(
             value["domain"]
         )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

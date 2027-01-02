@@ -31,7 +31,7 @@ class MqttHeaders(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MqttHeaders) -> dict:
+def _serialize_json(value: MqttHeaders) -> dict:
     out: dict = {}
     if "payload_format_indicator" in value:
         out["payloadFormatIndicator"] = value["payload_format_indicator"]
@@ -46,13 +46,13 @@ def serialize_json(value: MqttHeaders) -> dict:
     if "user_properties" in value:
         import capo_iot.types.user_properties
 
-        out["userProperties"] = capo_iot.types.user_properties.serialize_json(
+        out["userProperties"] = capo_iot.types.user_properties._serialize_json(
             value["user_properties"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MqttHeaders:
+def _deserialize_json(data: dict) -> MqttHeaders:
     out: MqttHeaders = {}  # type: ignore[typeddict-item]
     if data.get("payloadFormatIndicator") is not None:
         out["payload_format_indicator"] = data["payloadFormatIndicator"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> MqttHeaders:
     if data.get("userProperties") is not None:
         import capo_iot.types.user_properties
 
-        out["user_properties"] = capo_iot.types.user_properties.deserialize_json(
+        out["user_properties"] = capo_iot.types.user_properties._deserialize_json(
             data["userProperties"]
         )
     return out

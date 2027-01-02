@@ -420,7 +420,7 @@ class CloudWatchOmniClient:
         self.experiment = Experiment(self)
         self.space_resource = SpaceResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -500,7 +500,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetOmniSloReport")
         )
         input_: capo_cloudwatchomni.types.batch_get_omni_slo_report_input.BatchGetOmniSloReportInput = {
@@ -578,7 +578,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessGrant")
         )
         input_: capo_cloudwatchomni.types.create_access_grant_input.CreateAccessGrantInput = {
@@ -656,7 +656,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessProfile")
         )
         input_: capo_cloudwatchomni.types.create_access_profile_input.CreateAccessProfileInput = {
@@ -747,7 +747,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlert")
         )
         input_: capo_cloudwatchomni.types.create_alert_input.CreateAlertInput = {
@@ -829,7 +829,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_cloudwatchomni.types.create_domain_input.CreateDomainInput = {
@@ -906,7 +906,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainAccessGrantForOrganization")
         )
         input_: capo_cloudwatchomni.types.create_domain_access_grant_for_organization_input.CreateDomainAccessGrantForOrganizationInput = {
@@ -983,7 +983,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainForOrganization")
         )
         input_: capo_cloudwatchomni.types.create_domain_for_organization_input.CreateDomainForOrganizationInput = {
@@ -1069,11 +1069,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_integration_input
 
-            return capo_cloudwatchomni.types.create_integration_input.redact_sensitive(
+            return capo_cloudwatchomni.types.create_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIntegration", redact_input=_redact_input),
         )
@@ -1165,11 +1165,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_lookup_request
 
-            return capo_cloudwatchomni.types.create_lookup_request.redact_sensitive(
+            return capo_cloudwatchomni.types.create_lookup_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLookup", redact_input=_redact_input),
         )
@@ -1252,7 +1252,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOmniDashboard")
         )
         input_: capo_cloudwatchomni.types.create_omni_dashboard_input.CreateOmniDashboardInput = {
@@ -1340,7 +1340,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOmniSlo")
         )
         input_: capo_cloudwatchomni.types.create_omni_slo_input.CreateOmniSloInput = {
@@ -1415,11 +1415,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_one_time_deep_link_code_output
 
-            return capo_cloudwatchomni.types.create_one_time_deep_link_code_output.redact_sensitive(
+            return capo_cloudwatchomni.types.create_one_time_deep_link_code_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOneTimeDeepLinkCode", redact_output=_redact_output),
         )
@@ -1495,7 +1495,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProvisioningRolesForOrganization")
         )
         input_: capo_cloudwatchomni.types.create_provisioning_roles_for_organization_input.CreateProvisioningRolesForOrganizationInput = {
@@ -1586,7 +1586,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSpace")
         )
         input_: capo_cloudwatchomni.types.create_space_input.CreateSpaceInput = {
@@ -1664,7 +1664,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateView")
         )
         input_: capo_cloudwatchomni.types.create_view_request.CreateViewRequest = {
@@ -1727,7 +1727,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessGrant")
         )
         input_: capo_cloudwatchomni.types.delete_access_grant_input.DeleteAccessGrantInput = {
@@ -1784,7 +1784,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessProfile")
         )
         input_: capo_cloudwatchomni.types.delete_access_profile_input.DeleteAccessProfileInput = {
@@ -1841,7 +1841,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlert")
         )
         input_: capo_cloudwatchomni.types.delete_alert_input.DeleteAlertInput = {
@@ -1897,7 +1897,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_cloudwatchomni.types.delete_domain_input.DeleteDomainInput = {
@@ -1952,7 +1952,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainAccessGrantForOrganization")
         )
         input_: capo_cloudwatchomni.types.delete_domain_access_grant_for_organization_input.DeleteDomainAccessGrantForOrganizationInput = {
@@ -2007,7 +2007,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainForOrganization")
         )
         input_: capo_cloudwatchomni.types.delete_domain_for_organization_input.DeleteDomainForOrganizationInput = {
@@ -2061,7 +2061,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_cloudwatchomni.types.delete_integration_input.DeleteIntegrationInput = {
@@ -2116,7 +2116,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLookup")
         )
         input_: capo_cloudwatchomni.types.delete_lookup_request.DeleteLookupRequest = {
@@ -2173,7 +2173,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOmniDashboard")
         )
         input_: capo_cloudwatchomni.types.delete_omni_dashboard_input.DeleteOmniDashboardInput = {
@@ -2237,7 +2237,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOmniSlo")
         )
         input_: capo_cloudwatchomni.types.delete_omni_slo_input.DeleteOmniSloInput = {
@@ -2295,7 +2295,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_cloudwatchomni.types.delete_space_input.DeleteSpaceInput = {
@@ -2350,7 +2350,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteView")
         )
         input_: capo_cloudwatchomni.types.delete_view_request.DeleteViewRequest = {
@@ -2405,7 +2405,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrant")
         )
         input_: capo_cloudwatchomni.types.get_access_grant_input.GetAccessGrantInput = {
@@ -2462,7 +2462,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessProfile")
         )
         input_: capo_cloudwatchomni.types.get_access_profile_input.GetAccessProfileInput = {
@@ -2520,7 +2520,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlert")
         )
         input_: capo_cloudwatchomni.types.get_alert_input.GetAlertInput = {
@@ -2601,7 +2601,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextGraph")
         )
         input_: capo_cloudwatchomni.types.get_context_graph_input.GetContextGraphInput = {
@@ -2713,7 +2713,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_cloudwatchomni.types.get_domain_input.GetDomainInput = {
@@ -2768,7 +2768,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainAccessGrantForOrganization")
         )
         input_: capo_cloudwatchomni.types.get_domain_access_grant_for_organization_input.GetDomainAccessGrantForOrganizationInput = {
@@ -2823,7 +2823,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainForOrganization")
         )
         input_: capo_cloudwatchomni.types.get_domain_for_organization_input.GetDomainForOrganizationInput = {
@@ -2878,7 +2878,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_cloudwatchomni.types.get_integration_input.GetIntegrationInput = {
@@ -2926,7 +2926,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntelligenceConfiguration")
         )
         input_: capo_cloudwatchomni.types.get_intelligence_configuration_input.GetIntelligenceConfigurationInput = {}
@@ -2979,7 +2979,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLookup")
         )
         input_: capo_cloudwatchomni.types.get_lookup_request.GetLookupRequest = {
@@ -3039,11 +3039,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_lookup_data_response
 
-            return capo_cloudwatchomni.types.get_lookup_data_response.redact_sensitive(
+            return capo_cloudwatchomni.types.get_lookup_data_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLookupData", redact_output=_redact_output),
         )
@@ -3101,7 +3101,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOmniDashboard")
         )
         input_: capo_cloudwatchomni.types.get_omni_dashboard_input.GetOmniDashboardInput = {
@@ -3159,7 +3159,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOmniSlo")
         )
         input_: capo_cloudwatchomni.types.get_omni_slo_input.GetOmniSloInput = {
@@ -3215,7 +3215,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpace")
         )
         input_: capo_cloudwatchomni.types.get_space_input.GetSpaceInput = {
@@ -3277,11 +3277,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_space_credentials_for_organization_output
 
-            return capo_cloudwatchomni.types.get_space_credentials_for_organization_output.redact_sensitive(
+            return capo_cloudwatchomni.types.get_space_credentials_for_organization_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetSpaceCredentialsForOrganization", redact_output=_redact_output
@@ -3354,13 +3354,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_space_data_access_output
 
-            return (
-                capo_cloudwatchomni.types.get_space_data_access_output.redact_sensitive(
-                    output
-                )
+            return capo_cloudwatchomni.types.get_space_data_access_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSpaceDataAccess", redact_output=_redact_output),
         )
@@ -3425,7 +3423,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTelemetryQueryResults")
         )
         input_: capo_cloudwatchomni.types.get_telemetry_query_results_request.GetTelemetryQueryResultsRequest = {
@@ -3507,7 +3505,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetView")
         )
         input_: capo_cloudwatchomni.types.get_view_request.GetViewRequest = {
@@ -3580,7 +3578,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessGrants")
         )
         input_: capo_cloudwatchomni.types.list_access_grants_input.ListAccessGrantsInput = {}
@@ -3691,7 +3689,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessProfiles")
         )
         input_: capo_cloudwatchomni.types.list_access_profiles_input.ListAccessProfilesInput = {
@@ -3790,7 +3788,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlerts")
         )
         input_: capo_cloudwatchomni.types.list_alerts_input.ListAlertsInput = {
@@ -3933,11 +3931,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.list_anomalies_output
 
-            return capo_cloudwatchomni.types.list_anomalies_output.redact_sensitive(
+            return capo_cloudwatchomni.types.list_anomalies_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAnomalies", redact_output=_redact_output),
         )
@@ -4069,7 +4067,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainAccessGrantsForOrganization")
         )
         input_: capo_cloudwatchomni.types.list_domain_access_grants_for_organization_input.ListDomainAccessGrantsForOrganizationInput = {}
@@ -4171,7 +4169,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_cloudwatchomni.types.list_domains_input.ListDomainsInput = {}
@@ -4261,7 +4259,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrations")
         )
         input_: capo_cloudwatchomni.types.list_integrations_input.ListIntegrationsInput = {}
@@ -4356,7 +4354,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLookups")
         )
         input_: capo_cloudwatchomni.types.list_lookups_request.ListLookupsRequest = {}
@@ -4451,11 +4449,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.list_observations_output
 
-            return capo_cloudwatchomni.types.list_observations_output.redact_sensitive(
+            return capo_cloudwatchomni.types.list_observations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListObservations", redact_output=_redact_output),
         )
@@ -4557,7 +4555,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOmniDashboards")
         )
         input_: capo_cloudwatchomni.types.list_omni_dashboards_input.ListOmniDashboardsInput = {
@@ -4660,7 +4658,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOmniSlos")
         )
         input_: capo_cloudwatchomni.types.list_omni_slos_input.ListOmniSlosInput = {
@@ -4765,7 +4763,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_cloudwatchomni.types.list_spaces_input.ListSpacesInput = {}
@@ -4850,7 +4848,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpacesForOrganization")
         )
         input_: capo_cloudwatchomni.types.list_spaces_for_organization_input.ListSpacesForOrganizationInput = {}
@@ -4938,7 +4936,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryFields")
         )
         input_: capo_cloudwatchomni.types.list_telemetry_fields_request.ListTelemetryFieldsRequest = {
@@ -5031,7 +5029,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTelemetryQuerySessions")
         )
         input_: capo_cloudwatchomni.types.list_telemetry_query_sessions_request.ListTelemetryQuerySessionsRequest = {}
@@ -5112,7 +5110,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListViews")
         )
         input_: capo_cloudwatchomni.types.list_views_request.ListViewsRequest = {}
@@ -5217,7 +5215,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntelligenceConfiguration")
         )
         input_: capo_cloudwatchomni.types.put_intelligence_configuration_input.PutIntelligenceConfigurationInput = {}
@@ -5291,7 +5289,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchPrincipals")
         )
         input_: capo_cloudwatchomni.types.search_principals_input.SearchPrincipalsInput = {
@@ -5380,7 +5378,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryQuery")
         )
         input_: capo_cloudwatchomni.types.start_telemetry_query_request.StartTelemetryQueryRequest = {
@@ -5436,7 +5434,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTelemetryQuerySession")
         )
         input_: capo_cloudwatchomni.types.start_telemetry_query_session_request.StartTelemetryQuerySessionRequest = {}
@@ -5491,7 +5489,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryQuery")
         )
         input_: capo_cloudwatchomni.types.stop_telemetry_query_request.StopTelemetryQueryRequest = {
@@ -5545,7 +5543,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTelemetryQuerySession")
         )
         input_: capo_cloudwatchomni.types.stop_telemetry_query_session_request.StopTelemetryQuerySessionRequest = {
@@ -5604,11 +5602,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.submit_feedback_input
 
-            return capo_cloudwatchomni.types.submit_feedback_input.redact_sensitive(
+            return capo_cloudwatchomni.types.submit_feedback_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SubmitFeedback", redact_input=_redact_input),
         )
@@ -5674,7 +5672,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessProfile")
         )
         input_: capo_cloudwatchomni.types.update_access_profile_input.UpdateAccessProfileInput = {
@@ -5751,7 +5749,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlert")
         )
         input_: capo_cloudwatchomni.types.update_alert_input.UpdateAlertInput = {
@@ -5831,7 +5829,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_cloudwatchomni.types.update_domain_input.UpdateDomainInput = {
@@ -5903,7 +5901,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainForOrganization")
         )
         input_: capo_cloudwatchomni.types.update_domain_for_organization_input.UpdateDomainForOrganizationInput = {
@@ -5979,11 +5977,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_integration_input
 
-            return capo_cloudwatchomni.types.update_integration_input.redact_sensitive(
+            return capo_cloudwatchomni.types.update_integration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIntegration", redact_input=_redact_input),
         )
@@ -6063,11 +6061,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_lookup_request
 
-            return capo_cloudwatchomni.types.update_lookup_request.redact_sensitive(
+            return capo_cloudwatchomni.types.update_lookup_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLookup", redact_input=_redact_input),
         )
@@ -6141,7 +6139,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOmniDashboard")
         )
         input_: capo_cloudwatchomni.types.update_omni_dashboard_input.UpdateOmniDashboardInput = {
@@ -6226,7 +6224,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOmniSlo")
         )
         input_: capo_cloudwatchomni.types.update_omni_slo_input.UpdateOmniSloInput = {
@@ -6308,7 +6306,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpace")
         )
         input_: capo_cloudwatchomni.types.update_space_input.UpdateSpaceInput = {
@@ -6380,7 +6378,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateView")
         )
         input_: capo_cloudwatchomni.types.update_view_request.UpdateViewRequest = {
@@ -6463,7 +6461,7 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_input
 
-            return capo_cloudwatchomni.types.create_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -6472,11 +6470,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.create_experiment_output
 
-            return capo_cloudwatchomni.types.create_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.create_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExperiment",
@@ -6552,11 +6550,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_output
 
-            return capo_cloudwatchomni.types.get_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.get_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetExperiment", redact_output=_redact_output),
         )
@@ -6634,7 +6632,7 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_input
 
-            return capo_cloudwatchomni.types.update_experiment_input.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_input._redact_sensitive(
                 input_
             )
 
@@ -6643,11 +6641,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.update_experiment_output
 
-            return capo_cloudwatchomni.types.update_experiment_output.redact_sensitive(
+            return capo_cloudwatchomni.types.update_experiment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExperiment",
@@ -6715,7 +6713,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperiment")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_input.DeleteExperimentInput = {
@@ -6786,11 +6784,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.list_experiments_output
 
-            return capo_cloudwatchomni.types.list_experiments_output.redact_sensitive(
+            return capo_cloudwatchomni.types.list_experiments_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListExperiments", redact_output=_redact_output),
         )
@@ -6896,11 +6894,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.complete_experiment_run_output
 
-            return capo_cloudwatchomni.types.complete_experiment_run_output.redact_sensitive(
+            return capo_cloudwatchomni.types.complete_experiment_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CompleteExperimentRun", redact_output=_redact_output),
         )
@@ -6960,7 +6958,7 @@ class CloudWatchOmniClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperimentRun")
         )
         input_: capo_cloudwatchomni.types.delete_experiment_run_input.DeleteExperimentRunInput = {
@@ -7023,11 +7021,13 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.get_experiment_run_output
 
-            return capo_cloudwatchomni.types.get_experiment_run_output.redact_sensitive(
-                output
+            return (
+                capo_cloudwatchomni.types.get_experiment_run_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetExperimentRun", redact_output=_redact_output),
         )
@@ -7096,12 +7096,12 @@ class CloudWatchOmniClient:
             import capo_cloudwatchomni.types.list_experiment_runs_output
 
             return (
-                capo_cloudwatchomni.types.list_experiment_runs_output.redact_sensitive(
+                capo_cloudwatchomni.types.list_experiment_runs_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListExperimentRuns", redact_output=_redact_output),
         )
@@ -7204,11 +7204,11 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.put_experiment_run_results_input
 
-            return capo_cloudwatchomni.types.put_experiment_run_results_input.redact_sensitive(
+            return capo_cloudwatchomni.types.put_experiment_run_results_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutExperimentRunResults", redact_input=_redact_input),
         )
@@ -7307,7 +7307,7 @@ class CloudWatchOmniClient:
             import capo_cloudwatchomni.types.start_experiment_run_input
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_input.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_input._redact_sensitive(
                     input_
                 )
             )
@@ -7318,12 +7318,12 @@ class CloudWatchOmniClient:
             import capo_cloudwatchomni.types.start_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.start_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.start_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExperimentRun",
@@ -7407,8 +7407,10 @@ class CloudWatchOmniClient:
         ) -> dict[str, Any]:
             import capo_cloudwatchomni.types.stop_experiment_run_input
 
-            return capo_cloudwatchomni.types.stop_experiment_run_input.redact_sensitive(
-                input_
+            return (
+                capo_cloudwatchomni.types.stop_experiment_run_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -7417,12 +7419,12 @@ class CloudWatchOmniClient:
             import capo_cloudwatchomni.types.stop_experiment_run_output
 
             return (
-                capo_cloudwatchomni.types.stop_experiment_run_output.redact_sensitive(
+                capo_cloudwatchomni.types.stop_experiment_run_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StopExperimentRun",

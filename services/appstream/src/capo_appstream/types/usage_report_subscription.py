@@ -27,7 +27,7 @@ class UsageReportSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
+def _deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
     out: UsageReportSubscription = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
         import capo_appstream.types.usage_report_schedule
 
         out["schedule"] = (
-            capo_appstream.types.usage_report_schedule.deserialize_aws_json_1_1(
+            capo_appstream.types.usage_report_schedule._deserialize_aws_json_1_1(
                 data["Schedule"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
         import capo_appstream.types.timestamp
 
         out["last_generated_report_date"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["LastGeneratedReportDate"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
         import capo_appstream.types.last_report_generation_execution_errors
 
         out["subscription_errors"] = (
-            capo_appstream.types.last_report_generation_execution_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.last_report_generation_execution_errors._deserialize_aws_json_1_1(
                 data["SubscriptionErrors"]
             )
         )
@@ -59,21 +59,21 @@ def deserialize_aws_json_1_1(data: dict) -> UsageReportSubscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UsageReportSubscription:
+def _deserialize_cbor(data: dict) -> UsageReportSubscription:
     out: UsageReportSubscription = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]
     if data.get("Schedule") is not None:
         import capo_appstream.types.usage_report_schedule
 
-        out["schedule"] = capo_appstream.types.usage_report_schedule.deserialize_cbor(
+        out["schedule"] = capo_appstream.types.usage_report_schedule._deserialize_cbor(
             data["Schedule"]
         )
     if data.get("LastGeneratedReportDate") is not None:
         import capo_appstream.types.timestamp
 
         out["last_generated_report_date"] = (
-            capo_appstream.types.timestamp.deserialize_cbor(
+            capo_appstream.types.timestamp._deserialize_cbor(
                 data["LastGeneratedReportDate"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> UsageReportSubscription:
         import capo_appstream.types.last_report_generation_execution_errors
 
         out["subscription_errors"] = (
-            capo_appstream.types.last_report_generation_execution_errors.deserialize_cbor(
+            capo_appstream.types.last_report_generation_execution_errors._deserialize_cbor(
                 data["SubscriptionErrors"]
             )
         )

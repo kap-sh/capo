@@ -73,7 +73,7 @@ class NotebookExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
+def _deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
     out: NotebookExecution = {}  # type: ignore[typeddict-item]
     if data.get("NotebookExecutionId") is not None:
         out["notebook_execution_id"] = data["NotebookExecutionId"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
         import capo_emr.types.execution_engine_config
 
         out["execution_engine"] = (
-            capo_emr.types.execution_engine_config.deserialize_aws_json_1_1(
+            capo_emr.types.execution_engine_config._deserialize_aws_json_1_1(
                 data["ExecutionEngine"]
             )
         )
@@ -95,20 +95,20 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
         import capo_emr.types.notebook_execution_status
 
         out["status"] = (
-            capo_emr.types.notebook_execution_status.deserialize_aws_json_1_1(
+            capo_emr.types.notebook_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_emr.types.date
 
-        out["start_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["start_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_emr.types.date
 
-        out["end_time"] = capo_emr.types.date.deserialize_aws_json_1_1(data["EndTime"])
+        out["end_time"] = capo_emr.types.date._deserialize_aws_json_1_1(data["EndTime"])
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("OutputNotebookURI") is not None:
@@ -122,12 +122,12 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
     if data.get("Tags") is not None:
         import capo_emr.types.tag_list
 
-        out["tags"] = capo_emr.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_emr.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     if data.get("NotebookS3Location") is not None:
         import capo_emr.types.notebook_s3_location_for_output
 
         out["notebook_s3_location"] = (
-            capo_emr.types.notebook_s3_location_for_output.deserialize_aws_json_1_1(
+            capo_emr.types.notebook_s3_location_for_output._deserialize_aws_json_1_1(
                 data["NotebookS3Location"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
         import capo_emr.types.output_notebook_s3_location_for_output
 
         out["output_notebook_s3_location"] = (
-            capo_emr.types.output_notebook_s3_location_for_output.deserialize_aws_json_1_1(
+            capo_emr.types.output_notebook_s3_location_for_output._deserialize_aws_json_1_1(
                 data["OutputNotebookS3Location"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
         import capo_emr.types.output_notebook_format
 
         out["output_notebook_format"] = (
-            capo_emr.types.output_notebook_format.deserialize_aws_json_1_1(
+            capo_emr.types.output_notebook_format._deserialize_aws_json_1_1(
                 data["OutputNotebookFormat"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookExecution:
         import capo_emr.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_emr.types.environment_variables_map.deserialize_aws_json_1_1(
+            capo_emr.types.environment_variables_map._deserialize_aws_json_1_1(
                 data["EnvironmentVariables"]
             )
         )

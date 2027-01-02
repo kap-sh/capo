@@ -17,13 +17,13 @@ class ListDomainDeliverabilityCampaignsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainDeliverabilityCampaignsResponse:
+def _deserialize_json(data: dict) -> ListDomainDeliverabilityCampaignsResponse:
     out: ListDomainDeliverabilityCampaignsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainDeliverabilityCampaigns") is not None:
         import capo_sesv2.types.domain_deliverability_campaign_list
 
         out["domain_deliverability_campaigns"] = (
-            capo_sesv2.types.domain_deliverability_campaign_list.deserialize_json(
+            capo_sesv2.types.domain_deliverability_campaign_list._deserialize_json(
                 data["DomainDeliverabilityCampaigns"]
             )
         )

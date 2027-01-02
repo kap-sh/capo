@@ -32,7 +32,7 @@ class TypeConfigurationIdentifier(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TypeConfigurationIdentifier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -52,14 +52,14 @@ def serialize_query(
     if "type" in value:
         import capo_cloudformation.types.third_party_type
 
-        capo_cloudformation.types.third_party_type.serialize_query(
+        capo_cloudformation.types.third_party_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "type_name" in value:
         pairs.append((f"{key_prefix}TypeName", str(value["type_name"])))
 
 
-def deserialize_query(el: Element) -> TypeConfigurationIdentifier:
+def _deserialize_query(el: Element) -> TypeConfigurationIdentifier:
     out: TypeConfigurationIdentifier = {}  # type: ignore[typeddict-item]
     child_type_arn = el.find("TypeArn")
     if child_type_arn is not None:
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> TypeConfigurationIdentifier:
     if child_type is not None:
         import capo_cloudformation.types.third_party_type
 
-        out["type"] = capo_cloudformation.types.third_party_type.deserialize_query(
+        out["type"] = capo_cloudformation.types.third_party_type._deserialize_query(
             child_type
         )
     child_type_name = el.find("TypeName")

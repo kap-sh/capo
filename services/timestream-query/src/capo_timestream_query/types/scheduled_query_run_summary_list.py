@@ -11,7 +11,7 @@ ScheduledQueryRunSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ScheduledQueryRunSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ScheduledQueryRunSummaryList:
     import capo_timestream_query.types.scheduled_query_run_summary
 
     out: ScheduledQueryRunSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ScheduledQueryRunSummaryList:
         if item is None:
             continue
         out.append(
-            capo_timestream_query.types.scheduled_query_run_summary.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_run_summary._deserialize_aws_json_1_0(
                 item
             )
         )

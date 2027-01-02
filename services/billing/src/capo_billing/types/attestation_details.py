@@ -19,12 +19,12 @@ class AttestationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttestationDetails) -> dict:
+def _serialize_aws_json_1_0(value: AttestationDetails) -> dict:
     out: dict = {}
     import capo_billing.types.attestation_value
 
     out["attestationValue"] = (
-        capo_billing.types.attestation_value.serialize_aws_json_1_0(
+        capo_billing.types.attestation_value._serialize_aws_json_1_0(
             value["attestation_value"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: AttestationDetails) -> dict:
         import capo_billing.types.investment_distributions
 
         out["investmentDistributions"] = (
-            capo_billing.types.investment_distributions.serialize_aws_json_1_0(
+            capo_billing.types.investment_distributions._serialize_aws_json_1_0(
                 value["investment_distributions"]
             )
         )

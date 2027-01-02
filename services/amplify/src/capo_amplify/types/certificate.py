@@ -24,12 +24,14 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Certificate:
+def _deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_amplify.types.certificate_type
 
-        out["type"] = capo_amplify.types.certificate_type.deserialize_json(data["type"])
+        out["type"] = capo_amplify.types.certificate_type._deserialize_json(
+            data["type"]
+        )
     else:
         import typing
 

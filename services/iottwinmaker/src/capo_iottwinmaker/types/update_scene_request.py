@@ -32,7 +32,7 @@ class UpdateSceneRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSceneRequest) -> dict:
+def _serialize_json(value: UpdateSceneRequest) -> dict:
     out: dict = {}
     if "content_location" in value:
         out["contentLocation"] = value["content_location"]
@@ -41,14 +41,16 @@ def serialize_json(value: UpdateSceneRequest) -> dict:
     if "capabilities" in value:
         import capo_iottwinmaker.types.scene_capabilities
 
-        out["capabilities"] = capo_iottwinmaker.types.scene_capabilities.serialize_json(
-            value["capabilities"]
+        out["capabilities"] = (
+            capo_iottwinmaker.types.scene_capabilities._serialize_json(
+                value["capabilities"]
+            )
         )
     if "scene_metadata" in value:
         import capo_iottwinmaker.types.scene_metadata_map
 
         out["sceneMetadata"] = (
-            capo_iottwinmaker.types.scene_metadata_map.serialize_json(
+            capo_iottwinmaker.types.scene_metadata_map._serialize_json(
                 value["scene_metadata"]
             )
         )

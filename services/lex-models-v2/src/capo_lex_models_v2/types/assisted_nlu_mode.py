@@ -11,9 +11,9 @@ AssistedNluMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistedNluMode) -> str:
+def _serialize_json(value: AssistedNluMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssistedNluMode:
+def _deserialize_json(data: str) -> AssistedNluMode:
     return cast(AssistedNluMode, data)

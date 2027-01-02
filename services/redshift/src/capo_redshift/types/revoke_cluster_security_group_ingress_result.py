@@ -17,14 +17,14 @@ class RevokeClusterSecurityGroupIngressResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RevokeClusterSecurityGroupIngressResult:
+def _deserialize_query(el: Element) -> RevokeClusterSecurityGroupIngressResult:
     out: RevokeClusterSecurityGroupIngressResult = {}  # type: ignore[typeddict-item]
     child_cluster_security_group = el.find("ClusterSecurityGroup")
     if child_cluster_security_group is not None:
         import capo_redshift.types.cluster_security_group
 
         out["cluster_security_group"] = (
-            capo_redshift.types.cluster_security_group.deserialize_query(
+            capo_redshift.types.cluster_security_group._deserialize_query(
                 child_cluster_security_group
             )
         )

@@ -11,12 +11,12 @@ ProfileQuestionUpdates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileQuestionUpdates) -> list:
+def _serialize_json(value: ProfileQuestionUpdates) -> list:
     import capo_wellarchitected.types.profile_question_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_wellarchitected.types.profile_question_update.serialize_json(item)
+            capo_wellarchitected.types.profile_question_update._serialize_json(item)
         )
     return out

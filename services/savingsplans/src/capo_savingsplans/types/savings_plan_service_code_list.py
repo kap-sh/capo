@@ -11,5 +11,5 @@ SavingsPlanServiceCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanServiceCodeList) -> list:
+def _serialize_json(value: SavingsPlanServiceCodeList) -> list:
     return list(value)

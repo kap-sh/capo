@@ -34,7 +34,7 @@ class RuleGroupsNamespaceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
+def _deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     out: RuleGroupsNamespaceDescription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     if data.get("status") is not None:
         import capo_amp.types.rule_groups_namespace_status
 
-        out["status"] = capo_amp.types.rule_groups_namespace_status.deserialize_json(
+        out["status"] = capo_amp.types.rule_groups_namespace_status._deserialize_json(
             data["status"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     if data.get("data") is not None:
         import capo_amp.types.rule_groups_namespace_data
 
-        out["data"] = capo_amp.types.rule_groups_namespace_data.deserialize_json(
+        out["data"] = capo_amp.types.rule_groups_namespace_data._deserialize_json(
             data["data"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     if data.get("createdAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["created_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     if data.get("modifiedAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["modified_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["modified_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     else:
@@ -85,5 +85,5 @@ def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     return out

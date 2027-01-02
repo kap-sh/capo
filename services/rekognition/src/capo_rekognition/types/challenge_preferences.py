@@ -11,12 +11,12 @@ ChallengePreferences: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChallengePreferences) -> list:
+def _serialize_aws_json_1_1(value: ChallengePreferences) -> list:
     import capo_rekognition.types.challenge_preference
 
     out: list = []
     for item in value:
         out.append(
-            capo_rekognition.types.challenge_preference.serialize_aws_json_1_1(item)
+            capo_rekognition.types.challenge_preference._serialize_aws_json_1_1(item)
         )
     return out

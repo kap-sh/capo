@@ -23,20 +23,20 @@ class CodeGenNode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeGenNode) -> dict:
+def _serialize_aws_json_1_1(value: CodeGenNode) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["NodeType"] = value["node_type"]
     import capo_glue.types.code_gen_node_args
 
-    out["Args"] = capo_glue.types.code_gen_node_args.serialize_aws_json_1_1(
+    out["Args"] = capo_glue.types.code_gen_node_args._serialize_aws_json_1_1(
         value["args"]
     )
     out["LineNumber"] = value.get("line_number", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeGenNode:
+def _deserialize_aws_json_1_1(data: dict) -> CodeGenNode:
     out: CodeGenNode = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenNode:
     if data.get("Args") is not None:
         import capo_glue.types.code_gen_node_args
 
-        out["args"] = capo_glue.types.code_gen_node_args.deserialize_aws_json_1_1(
+        out["args"] = capo_glue.types.code_gen_node_args._deserialize_aws_json_1_1(
             data["Args"]
         )
     else:

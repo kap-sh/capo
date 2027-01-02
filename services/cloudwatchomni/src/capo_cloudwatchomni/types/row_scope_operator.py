@@ -7,9 +7,9 @@ RowScopeOperator: TypeAlias = Literal["IN",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RowScopeOperator) -> str:
+def _serialize_cbor(value: RowScopeOperator) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RowScopeOperator:
+def _deserialize_cbor(data: str) -> RowScopeOperator:
     return cast(RowScopeOperator, data)

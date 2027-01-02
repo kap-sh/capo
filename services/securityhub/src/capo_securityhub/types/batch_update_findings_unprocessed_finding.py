@@ -21,13 +21,13 @@ class BatchUpdateFindingsUnprocessedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFindingsUnprocessedFinding:
+def _deserialize_json(data: dict) -> BatchUpdateFindingsUnprocessedFinding:
     out: BatchUpdateFindingsUnprocessedFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:
         import capo_securityhub.types.aws_security_finding_identifier
 
         out["finding_identifier"] = (
-            capo_securityhub.types.aws_security_finding_identifier.deserialize_json(
+            capo_securityhub.types.aws_security_finding_identifier._deserialize_json(
                 data["FindingIdentifier"]
             )
         )

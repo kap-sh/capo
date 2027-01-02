@@ -14,7 +14,7 @@ class CreateSbomExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSbomExportResponse:
+def _deserialize_json(data: dict) -> CreateSbomExportResponse:
     out: CreateSbomExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]

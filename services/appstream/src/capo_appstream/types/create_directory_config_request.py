@@ -29,7 +29,7 @@ class CreateDirectoryConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.organizational_unit_distinguished_names_list
 
         out["OrganizationalUnitDistinguishedNames"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.serialize_aws_json_1_1(
+            capo_appstream.types.organizational_unit_distinguished_names_list._serialize_aws_json_1_1(
                 value["organizational_unit_distinguished_names"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.service_account_credentials
 
         out["ServiceAccountCredentials"] = (
-            capo_appstream.types.service_account_credentials.serialize_aws_json_1_1(
+            capo_appstream.types.service_account_credentials._serialize_aws_json_1_1(
                 value["service_account_credentials"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.certificate_based_auth_properties
 
         out["CertificateBasedAuthProperties"] = (
-            capo_appstream.types.certificate_based_auth_properties.serialize_aws_json_1_1(
+            capo_appstream.types.certificate_based_auth_properties._serialize_aws_json_1_1(
                 value["certificate_based_auth_properties"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateDirectoryConfigRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDirectoryConfigRequest) -> dict:
+def _serialize_cbor(value: CreateDirectoryConfigRequest) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]
@@ -69,7 +69,7 @@ def serialize_cbor(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.organizational_unit_distinguished_names_list
 
         out["OrganizationalUnitDistinguishedNames"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.serialize_cbor(
+            capo_appstream.types.organizational_unit_distinguished_names_list._serialize_cbor(
                 value["organizational_unit_distinguished_names"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_cbor(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.service_account_credentials
 
         out["ServiceAccountCredentials"] = (
-            capo_appstream.types.service_account_credentials.serialize_cbor(
+            capo_appstream.types.service_account_credentials._serialize_cbor(
                 value["service_account_credentials"]
             )
         )
@@ -85,20 +85,20 @@ def serialize_cbor(value: CreateDirectoryConfigRequest) -> dict:
         import capo_appstream.types.certificate_based_auth_properties
 
         out["CertificateBasedAuthProperties"] = (
-            capo_appstream.types.certificate_based_auth_properties.serialize_cbor(
+            capo_appstream.types.certificate_based_auth_properties._serialize_cbor(
                 value["certificate_based_auth_properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateDirectoryConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDirectoryConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_account_credentials" in value:
         import capo_appstream.types.service_account_credentials
 
         out["service_account_credentials"] = (
-            capo_appstream.types.service_account_credentials.redact_sensitive(
+            capo_appstream.types.service_account_credentials._redact_sensitive(
                 value["service_account_credentials"]
             )
         )

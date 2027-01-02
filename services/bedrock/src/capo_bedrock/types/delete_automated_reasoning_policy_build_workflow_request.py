@@ -22,6 +22,6 @@ class DeleteAutomatedReasoningPolicyBuildWorkflowRequest(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAutomatedReasoningPolicyBuildWorkflowRequest) -> dict:
+def _serialize_json(value: DeleteAutomatedReasoningPolicyBuildWorkflowRequest) -> dict:
     out: dict = {}
     return out

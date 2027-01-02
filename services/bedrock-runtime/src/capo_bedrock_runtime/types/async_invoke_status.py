@@ -10,9 +10,9 @@ AsyncInvokeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AsyncInvokeStatus) -> str:
+def _serialize_json(value: AsyncInvokeStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AsyncInvokeStatus:
+def _deserialize_json(data: str) -> AsyncInvokeStatus:
     return cast(AsyncInvokeStatus, data)

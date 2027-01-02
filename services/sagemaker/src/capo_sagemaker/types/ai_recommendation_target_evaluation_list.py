@@ -11,7 +11,7 @@ AIRecommendationTargetEvaluationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationTargetEvaluationList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationTargetEvaluationList:
     import capo_sagemaker.types.ai_recommendation_target_evaluation
 
     out: AIRecommendationTargetEvaluationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationTargetEvaluationList
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_target_evaluation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_target_evaluation._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,12 +11,12 @@ NetworkInterfaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkInterfaceList:
+def _deserialize_json(data: list) -> NetworkInterfaceList:
     import capo_quicksight.types.network_interface
 
     out: NetworkInterfaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.network_interface.deserialize_json(item))
+        out.append(capo_quicksight.types.network_interface._deserialize_json(item))
     return out

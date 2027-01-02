@@ -9,9 +9,9 @@ CodeSigningPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningPolicy) -> str:
+def _serialize_json(value: CodeSigningPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CodeSigningPolicy:
+def _deserialize_json(data: str) -> CodeSigningPolicy:
     return cast(CodeSigningPolicy, data)

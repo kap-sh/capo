@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.illegal_argument_exception.IllegalArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchResourceException":
-            raise capo_service_quotas.errors.no_such_resource_exception.NoSuchResourceException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.no_such_resource_exception.NoSuchResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_service_quotas.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_service_quotas.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse:
-    out: capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse = capo_service_quotas.types.get_auto_management_configuration_response.deserialize_aws_json_1_1(
+    out: capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse = capo_service_quotas.types.get_auto_management_configuration_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse:
-    out: capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse = capo_service_quotas.types.get_auto_management_configuration_response.deserialize_aws_json_1_1(
+    out: capo_service_quotas.types.get_auto_management_configuration_response.GetAutoManagementConfigurationResponse = capo_service_quotas.types.get_auto_management_configuration_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ServiceQuotasV20190624.GetAutoManagementConfiguration"
     body: bytes | None = json.dumps(
-        capo_service_quotas.types.get_auto_management_configuration_request.serialize_aws_json_1_1(
+        capo_service_quotas.types.get_auto_management_configuration_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

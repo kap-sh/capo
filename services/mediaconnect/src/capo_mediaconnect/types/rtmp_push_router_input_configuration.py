@@ -21,28 +21,28 @@ class RtmpPushRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushRouterInputConfiguration) -> dict:
+def _serialize_json(value: RtmpPushRouterInputConfiguration) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     if "naming_type" in value:
         import capo_mediaconnect.types.rtmp_push_naming_type
 
         out["namingType"] = (
-            capo_mediaconnect.types.rtmp_push_naming_type.serialize_json(
+            capo_mediaconnect.types.rtmp_push_naming_type._serialize_json(
                 value["naming_type"]
             )
         )
     import capo_mediaconnect.types.rtmp_push_naming_configuration
 
     out["namingConfiguration"] = (
-        capo_mediaconnect.types.rtmp_push_naming_configuration.serialize_json(
+        capo_mediaconnect.types.rtmp_push_naming_configuration._serialize_json(
             value["naming_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RtmpPushRouterInputConfiguration:
+def _deserialize_json(data: dict) -> RtmpPushRouterInputConfiguration:
     out: RtmpPushRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> RtmpPushRouterInputConfiguration:
         import capo_mediaconnect.types.rtmp_push_naming_type
 
         out["naming_type"] = (
-            capo_mediaconnect.types.rtmp_push_naming_type.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_naming_type._deserialize_json(
                 data["namingType"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> RtmpPushRouterInputConfiguration:
         import capo_mediaconnect.types.rtmp_push_naming_configuration
 
         out["naming_configuration"] = (
-            capo_mediaconnect.types.rtmp_push_naming_configuration.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_naming_configuration._deserialize_json(
                 data["namingConfiguration"]
             )
         )

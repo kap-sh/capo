@@ -23,18 +23,18 @@ class CreateScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleRequest) -> dict:
+def _serialize_json(value: CreateScheduleRequest) -> dict:
     out: dict = {}
     if "job_names" in value:
         import capo_databrew.types.job_name_list
 
-        out["JobNames"] = capo_databrew.types.job_name_list.serialize_json(
+        out["JobNames"] = capo_databrew.types.job_name_list._serialize_json(
             value["job_names"]
         )
     out["CronExpression"] = value["cron_expression"]
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     out["Name"] = value["name"]
     return out

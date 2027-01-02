@@ -21,13 +21,13 @@ class ImportDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportDestination) -> dict:
+def _serialize_json(value: ImportDestination) -> dict:
     out: dict = {}
     if "suppression_list_destination" in value:
         import capo_sesv2.types.suppression_list_destination
 
         out["SuppressionListDestination"] = (
-            capo_sesv2.types.suppression_list_destination.serialize_json(
+            capo_sesv2.types.suppression_list_destination._serialize_json(
                 value["suppression_list_destination"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ImportDestination) -> dict:
         import capo_sesv2.types.contact_list_destination
 
         out["ContactListDestination"] = (
-            capo_sesv2.types.contact_list_destination.serialize_json(
+            capo_sesv2.types.contact_list_destination._serialize_json(
                 value["contact_list_destination"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImportDestination:
+def _deserialize_json(data: dict) -> ImportDestination:
     out: ImportDestination = {}  # type: ignore[typeddict-item]
     if data.get("SuppressionListDestination") is not None:
         import capo_sesv2.types.suppression_list_destination
 
         out["suppression_list_destination"] = (
-            capo_sesv2.types.suppression_list_destination.deserialize_json(
+            capo_sesv2.types.suppression_list_destination._deserialize_json(
                 data["SuppressionListDestination"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ImportDestination:
         import capo_sesv2.types.contact_list_destination
 
         out["contact_list_destination"] = (
-            capo_sesv2.types.contact_list_destination.deserialize_json(
+            capo_sesv2.types.contact_list_destination._deserialize_json(
                 data["ContactListDestination"]
             )
         )

@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EntityNotFoundException":
-            raise capo_workmail.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_workmail.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationNotFoundException":
-            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationStateException":
-            raise capo_workmail.errors.organization_state_exception.OrganizationStateException.from_aws_json_1_1(
+            raise capo_workmail.errors.organization_state_exception.OrganizationStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.describe_entity_response.DescribeEntityResponse:
     out: capo_workmail.types.describe_entity_response.DescribeEntityResponse = (
-        capo_workmail.types.describe_entity_response.deserialize_aws_json_1_1(
+        capo_workmail.types.describe_entity_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.describe_entity_response.DescribeEntityResponse:
     out: capo_workmail.types.describe_entity_response.DescribeEntityResponse = (
-        capo_workmail.types.describe_entity_response.deserialize_aws_json_1_1(
+        capo_workmail.types.describe_entity_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkMailService.DescribeEntity"
     body: bytes | None = json.dumps(
-        capo_workmail.types.describe_entity_request.serialize_aws_json_1_1(input_),
+        capo_workmail.types.describe_entity_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

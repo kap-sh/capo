@@ -7,9 +7,9 @@ FuotaTaskEvent: TypeAlias = Literal["Fuota",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FuotaTaskEvent) -> str:
+def _serialize_json(value: FuotaTaskEvent) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FuotaTaskEvent:
+def _deserialize_json(data: str) -> FuotaTaskEvent:
     return cast(FuotaTaskEvent, data)

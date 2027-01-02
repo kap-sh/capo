@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServiceException":
-            raise capo_gamelift.errors.internal_service_exception.InternalServiceException.from_cbor(
+            raise capo_gamelift.errors.internal_service_exception.InternalServiceException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_gamelift.errors.not_found_exception.NotFoundException.from_cbor(
+            raise capo_gamelift.errors.not_found_exception.NotFoundException._from_cbor(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException.from_cbor(
+            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.update_game_server_output.UpdateGameServerOutput:
     out: capo_gamelift.types.update_game_server_output.UpdateGameServerOutput = (
-        capo_gamelift.types.update_game_server_output.deserialize_cbor(
+        capo_gamelift.types.update_game_server_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.update_game_server_output.UpdateGameServerOutput:
     out: capo_gamelift.types.update_game_server_output.UpdateGameServerOutput = (
-        capo_gamelift.types.update_game_server_output.deserialize_cbor(
+        capo_gamelift.types.update_game_server_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_gamelift.types.update_game_server_input.serialize_cbor(input_)
+        capo_gamelift.types.update_game_server_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

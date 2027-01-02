@@ -20,12 +20,12 @@ class DescribeNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeNamespaceResponse:
+def _deserialize_json(data: dict) -> DescribeNamespaceResponse:
     out: DescribeNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         import capo_quicksight.types.namespace_info_v2
 
-        out["namespace"] = capo_quicksight.types.namespace_info_v2.deserialize_json(
+        out["namespace"] = capo_quicksight.types.namespace_info_v2._deserialize_json(
             data["Namespace"]
         )
     if data.get("RequestId") is not None:

@@ -44,7 +44,7 @@ class Database(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Database:
+def _deserialize_aws_json_1_1(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,20 +57,20 @@ def deserialize_aws_json_1_1(data: dict) -> Database:
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("CreateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["create_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("CreateTableDefaultPermissions") is not None:
         import capo_glue.types.principal_permissions_list
 
         out["create_table_default_permissions"] = (
-            capo_glue.types.principal_permissions_list.deserialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._deserialize_aws_json_1_1(
                 data["CreateTableDefaultPermissions"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> Database:
         import capo_glue.types.database_identifier
 
         out["target_database"] = (
-            capo_glue.types.database_identifier.deserialize_aws_json_1_1(
+            capo_glue.types.database_identifier._deserialize_aws_json_1_1(
                 data["TargetDatabase"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> Database:
         import capo_glue.types.federated_database
 
         out["federated_database"] = (
-            capo_glue.types.federated_database.deserialize_aws_json_1_1(
+            capo_glue.types.federated_database._deserialize_aws_json_1_1(
                 data["FederatedDatabase"]
             )
         )

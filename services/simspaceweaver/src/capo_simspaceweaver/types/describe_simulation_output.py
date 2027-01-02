@@ -67,7 +67,7 @@ class DescribeSimulationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSimulationOutput:
+def _deserialize_json(data: dict) -> DescribeSimulationOutput:
     out: DescribeSimulationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DescribeSimulationOutput:
     if data.get("CreationTime") is not None:
         import capo_simspaceweaver.types.timestamp
 
-        out["creation_time"] = capo_simspaceweaver.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_simspaceweaver.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("Status") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DescribeSimulationOutput:
         import capo_simspaceweaver.types.s3_location
 
         out["schema_s3_location"] = (
-            capo_simspaceweaver.types.s3_location.deserialize_json(
+            capo_simspaceweaver.types.s3_location._deserialize_json(
                 data["SchemaS3Location"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> DescribeSimulationOutput:
         import capo_simspaceweaver.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_simspaceweaver.types.logging_configuration.deserialize_json(
+            capo_simspaceweaver.types.logging_configuration._deserialize_json(
                 data["LoggingConfiguration"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> DescribeSimulationOutput:
         import capo_simspaceweaver.types.live_simulation_state
 
         out["live_simulation_state"] = (
-            capo_simspaceweaver.types.live_simulation_state.deserialize_json(
+            capo_simspaceweaver.types.live_simulation_state._deserialize_json(
                 data["LiveSimulationState"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> DescribeSimulationOutput:
         import capo_simspaceweaver.types.s3_location
 
         out["snapshot_s3_location"] = (
-            capo_simspaceweaver.types.s3_location.deserialize_json(
+            capo_simspaceweaver.types.s3_location._deserialize_json(
                 data["SnapshotS3Location"]
             )
         )

@@ -16,7 +16,7 @@ class GetPermissionsBoundaryForPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetPermissionsBoundaryForPermissionSetResponse:
     out: GetPermissionsBoundaryForPermissionSetResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_sso_admin.types.permissions_boundary.deserialize_aws_json_1_1(
+            capo_sso_admin.types.permissions_boundary._deserialize_aws_json_1_1(
                 data["PermissionsBoundary"]
             )
         )

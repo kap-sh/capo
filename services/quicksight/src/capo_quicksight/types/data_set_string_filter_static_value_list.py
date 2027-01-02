@@ -11,13 +11,13 @@ DataSetStringFilterStaticValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetStringFilterStaticValueList) -> list:
+def _serialize_json(value: DataSetStringFilterStaticValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DataSetStringFilterStaticValueList:
+def _deserialize_json(data: list) -> DataSetStringFilterStaticValueList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: DataSetStringFilterStaticValueList) -> list[Any]:
+def _redact_sensitive(value: DataSetStringFilterStaticValueList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -38,7 +38,7 @@ class DescribeBotAnalyzerRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBotAnalyzerRecommendationResponse:
+def _deserialize_json(data: dict) -> DescribeBotAnalyzerRecommendationResponse:
     out: DescribeBotAnalyzerRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -50,21 +50,23 @@ def deserialize_json(data: dict) -> DescribeBotAnalyzerRecommendationResponse:
         import capo_lex_models_v2.types.bot_analyzer_status
 
         out["bot_analyzer_status"] = (
-            capo_lex_models_v2.types.bot_analyzer_status.deserialize_json(
+            capo_lex_models_v2.types.bot_analyzer_status._deserialize_json(
                 data["botAnalyzerStatus"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("botAnalyzerRecommendationList") is not None:
         import capo_lex_models_v2.types.bot_analyzer_recommendation_list
 
         out["bot_analyzer_recommendation_list"] = (
-            capo_lex_models_v2.types.bot_analyzer_recommendation_list.deserialize_json(
+            capo_lex_models_v2.types.bot_analyzer_recommendation_list._deserialize_json(
                 data["botAnalyzerRecommendationList"]
             )
         )

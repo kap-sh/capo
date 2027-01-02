@@ -56,7 +56,7 @@ class DescribeApiDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
     out: DescribeApiDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApiDestinationArn") is not None:
         out["api_destination_arn"] = data["ApiDestinationArn"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
         import capo_cloudwatch_events.types.api_destination_state
 
         out["api_destination_state"] = (
-            capo_cloudwatch_events.types.api_destination_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.api_destination_state._deserialize_aws_json_1_1(
                 data["ApiDestinationState"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
         import capo_cloudwatch_events.types.api_destination_http_method
 
         out["http_method"] = (
-            capo_cloudwatch_events.types.api_destination_http_method.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.api_destination_http_method._deserialize_aws_json_1_1(
                 data["HttpMethod"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["last_modified_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

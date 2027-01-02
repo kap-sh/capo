@@ -17,23 +17,23 @@ class RetryCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryCriteria) -> dict:
+def _serialize_json(value: RetryCriteria) -> dict:
     out: dict = {}
     import capo_iot.types.retryable_failure_type
 
-    out["failureType"] = capo_iot.types.retryable_failure_type.serialize_json(
+    out["failureType"] = capo_iot.types.retryable_failure_type._serialize_json(
         value["failure_type"]
     )
     out["numberOfRetries"] = value["number_of_retries"]
     return out
 
 
-def deserialize_json(data: dict) -> RetryCriteria:
+def _deserialize_json(data: dict) -> RetryCriteria:
     out: RetryCriteria = {}  # type: ignore[typeddict-item]
     if data.get("failureType") is not None:
         import capo_iot.types.retryable_failure_type
 
-        out["failure_type"] = capo_iot.types.retryable_failure_type.deserialize_json(
+        out["failure_type"] = capo_iot.types.retryable_failure_type._deserialize_json(
             data["failureType"]
         )
     else:

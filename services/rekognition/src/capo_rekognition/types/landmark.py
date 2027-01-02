@@ -19,12 +19,12 @@ class Landmark(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Landmark:
+def _deserialize_aws_json_1_1(data: dict) -> Landmark:
     out: Landmark = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_rekognition.types.landmark_type
 
-        out["type"] = capo_rekognition.types.landmark_type.deserialize_aws_json_1_1(
+        out["type"] = capo_rekognition.types.landmark_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("X") is not None:

@@ -24,13 +24,13 @@ class MonitoringConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationDescription:
     out: MonitoringConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:
         import capo_kinesis_analytics_v2.types.configuration_type
 
         out["configuration_type"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.configuration_type._deserialize_aws_json_1_1(
                 data["ConfigurationType"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationDescription:
         import capo_kinesis_analytics_v2.types.metrics_level
 
         out["metrics_level"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.metrics_level._deserialize_aws_json_1_1(
                 data["MetricsLevel"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationDescription:
         import capo_kinesis_analytics_v2.types.log_level
 
         out["log_level"] = (
-            capo_kinesis_analytics_v2.types.log_level.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.log_level._deserialize_aws_json_1_1(
                 data["LogLevel"]
             )
         )

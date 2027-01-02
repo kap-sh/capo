@@ -14,7 +14,7 @@ class GetRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRunRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

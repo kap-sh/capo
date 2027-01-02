@@ -23,13 +23,13 @@ class ListOrganizationalUnitsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOrganizationalUnitsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListOrganizationalUnitsRequest) -> dict:
     out: dict = {}
     if "organizational_unit_ids" in value:
         import capo_compute_optimizer_automation.types.organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organizational_unit_ids._serialize_aws_json_1_0(
                 value["organizational_unit_ids"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_0(value: ListOrganizationalUnitsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOrganizationalUnitsRequest) -> dict:
+def _serialize_cbor(value: ListOrganizationalUnitsRequest) -> dict:
     out: dict = {}
     if "organizational_unit_ids" in value:
         import capo_compute_optimizer_automation.types.organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organizational_unit_ids._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )

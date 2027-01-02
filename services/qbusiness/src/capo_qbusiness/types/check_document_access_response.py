@@ -22,18 +22,18 @@ class CheckDocumentAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckDocumentAccessResponse:
+def _deserialize_json(data: dict) -> CheckDocumentAccessResponse:
     out: CheckDocumentAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("userGroups") is not None:
         import capo_qbusiness.types.associated_groups
 
-        out["user_groups"] = capo_qbusiness.types.associated_groups.deserialize_json(
+        out["user_groups"] = capo_qbusiness.types.associated_groups._deserialize_json(
             data["userGroups"]
         )
     if data.get("userAliases") is not None:
         import capo_qbusiness.types.associated_users
 
-        out["user_aliases"] = capo_qbusiness.types.associated_users.deserialize_json(
+        out["user_aliases"] = capo_qbusiness.types.associated_users._deserialize_json(
             data["userAliases"]
         )
     if data.get("hasAccess") is not None:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CheckDocumentAccessResponse:
     if data.get("documentAcl") is not None:
         import capo_qbusiness.types.document_acl
 
-        out["document_acl"] = capo_qbusiness.types.document_acl.deserialize_json(
+        out["document_acl"] = capo_qbusiness.types.document_acl._deserialize_json(
             data["documentAcl"]
         )
     return out

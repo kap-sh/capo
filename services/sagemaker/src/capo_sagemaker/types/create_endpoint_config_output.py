@@ -16,7 +16,7 @@ class CreateEndpointConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointConfigOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEndpointConfigOutput:
     out: CreateEndpointConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointConfigArn") is not None:
         out["endpoint_config_arn"] = data["EndpointConfigArn"]

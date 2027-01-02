@@ -27,13 +27,13 @@ class ImageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImageConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ImageConfiguration) -> dict:
     out: dict = {}
     if "runtime_environment_variables" in value:
         import capo_apprunner.types.runtime_environment_variables
 
         out["RuntimeEnvironmentVariables"] = (
-            capo_apprunner.types.runtime_environment_variables.serialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_variables._serialize_aws_json_1_0(
                 value["runtime_environment_variables"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_aws_json_1_0(value: ImageConfiguration) -> dict:
         import capo_apprunner.types.runtime_environment_secrets
 
         out["RuntimeEnvironmentSecrets"] = (
-            capo_apprunner.types.runtime_environment_secrets.serialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_secrets._serialize_aws_json_1_0(
                 value["runtime_environment_secrets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImageConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ImageConfiguration:
     out: ImageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeEnvironmentVariables") is not None:
         import capo_apprunner.types.runtime_environment_variables
 
         out["runtime_environment_variables"] = (
-            capo_apprunner.types.runtime_environment_variables.deserialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_variables._deserialize_aws_json_1_0(
                 data["RuntimeEnvironmentVariables"]
             )
         )
@@ -70,14 +70,14 @@ def deserialize_aws_json_1_0(data: dict) -> ImageConfiguration:
         import capo_apprunner.types.runtime_environment_secrets
 
         out["runtime_environment_secrets"] = (
-            capo_apprunner.types.runtime_environment_secrets.deserialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_secrets._deserialize_aws_json_1_0(
                 data["RuntimeEnvironmentSecrets"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ImageConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ImageConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runtime_environment_variables" in value:
         out["runtime_environment_variables"] = "*** Sensitive Data Redacted ***"

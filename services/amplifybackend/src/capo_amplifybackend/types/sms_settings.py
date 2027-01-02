@@ -14,14 +14,14 @@ class SmsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmsSettings) -> dict:
+def _serialize_json(value: SmsSettings) -> dict:
     out: dict = {}
     if "sms_message" in value:
         out["smsMessage"] = value["sms_message"]
     return out
 
 
-def deserialize_json(data: dict) -> SmsSettings:
+def _deserialize_json(data: dict) -> SmsSettings:
     out: SmsSettings = {}  # type: ignore[typeddict-item]
     if data.get("smsMessage") is not None:
         out["sms_message"] = data["smsMessage"]

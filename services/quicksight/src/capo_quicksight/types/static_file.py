@@ -21,32 +21,34 @@ class StaticFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticFile) -> dict:
+def _serialize_json(value: StaticFile) -> dict:
     out: dict = {}
     if "image_static_file" in value:
         import capo_quicksight.types.image_static_file
 
-        out["ImageStaticFile"] = capo_quicksight.types.image_static_file.serialize_json(
-            value["image_static_file"]
+        out["ImageStaticFile"] = (
+            capo_quicksight.types.image_static_file._serialize_json(
+                value["image_static_file"]
+            )
         )
     if "spatial_static_file" in value:
         import capo_quicksight.types.spatial_static_file
 
         out["SpatialStaticFile"] = (
-            capo_quicksight.types.spatial_static_file.serialize_json(
+            capo_quicksight.types.spatial_static_file._serialize_json(
                 value["spatial_static_file"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StaticFile:
+def _deserialize_json(data: dict) -> StaticFile:
     out: StaticFile = {}  # type: ignore[typeddict-item]
     if data.get("ImageStaticFile") is not None:
         import capo_quicksight.types.image_static_file
 
         out["image_static_file"] = (
-            capo_quicksight.types.image_static_file.deserialize_json(
+            capo_quicksight.types.image_static_file._deserialize_json(
                 data["ImageStaticFile"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> StaticFile:
         import capo_quicksight.types.spatial_static_file
 
         out["spatial_static_file"] = (
-            capo_quicksight.types.spatial_static_file.deserialize_json(
+            capo_quicksight.types.spatial_static_file._deserialize_json(
                 data["SpatialStaticFile"]
             )
         )

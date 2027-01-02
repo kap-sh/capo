@@ -21,13 +21,13 @@ class DescribeFleetCapacityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityOutput:
     out: DescribeFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetCapacity") is not None:
         import capo_gamelift.types.fleet_capacity_list
 
         out["fleet_capacity"] = (
-            capo_gamelift.types.fleet_capacity_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_capacity_list._deserialize_aws_json_1_1(
                 data["FleetCapacity"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFleetCapacityOutput:
+def _deserialize_cbor(data: dict) -> DescribeFleetCapacityOutput:
     out: DescribeFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetCapacity") is not None:
         import capo_gamelift.types.fleet_capacity_list
 
         out["fleet_capacity"] = (
-            capo_gamelift.types.fleet_capacity_list.deserialize_cbor(
+            capo_gamelift.types.fleet_capacity_list._deserialize_cbor(
                 data["FleetCapacity"]
             )
         )

@@ -30,13 +30,13 @@ class CreateExperimentTemplateReportConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExperimentTemplateReportConfigurationInput) -> dict:
+def _serialize_json(value: CreateExperimentTemplateReportConfigurationInput) -> dict:
     out: dict = {}
     if "outputs" in value:
         import capo_fis.types.experiment_template_report_configuration_outputs_input
 
         out["outputs"] = (
-            capo_fis.types.experiment_template_report_configuration_outputs_input.serialize_json(
+            capo_fis.types.experiment_template_report_configuration_outputs_input._serialize_json(
                 value["outputs"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: CreateExperimentTemplateReportConfigurationInput) -> d
         import capo_fis.types.experiment_template_report_configuration_data_sources_input
 
         out["dataSources"] = (
-            capo_fis.types.experiment_template_report_configuration_data_sources_input.serialize_json(
+            capo_fis.types.experiment_template_report_configuration_data_sources_input._serialize_json(
                 value["data_sources"]
             )
         )

@@ -17,13 +17,13 @@ class ListHubsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHubsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHubsResponse:
     out: ListHubsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubSummaries") is not None:
         import capo_sagemaker.types.hub_info_list
 
         out["hub_summaries"] = (
-            capo_sagemaker.types.hub_info_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_info_list._deserialize_aws_json_1_1(
                 data["HubSummaries"]
             )
         )

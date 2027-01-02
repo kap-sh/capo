@@ -11,12 +11,12 @@ BatchPutGeofenceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutGeofenceErrorList:
+def _deserialize_json(data: list) -> BatchPutGeofenceErrorList:
     import capo_location.types.batch_put_geofence_error
 
     out: BatchPutGeofenceErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_location.types.batch_put_geofence_error.deserialize_json(item))
+        out.append(capo_location.types.batch_put_geofence_error._deserialize_json(item))
     return out

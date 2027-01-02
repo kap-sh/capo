@@ -11,12 +11,12 @@ SoftwareCompositeFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareCompositeFilterList) -> list:
+def _serialize_json(value: SoftwareCompositeFilterList) -> list:
     import capo_securityhub.types.software_composite_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.software_composite_filter.serialize_json(item)
+            capo_securityhub.types.software_composite_filter._serialize_json(item)
         )
     return out

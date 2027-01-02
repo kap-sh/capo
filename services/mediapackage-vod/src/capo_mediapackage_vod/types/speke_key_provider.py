@@ -25,13 +25,13 @@ class SpekeKeyProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpekeKeyProvider) -> dict:
+def _serialize_json(value: SpekeKeyProvider) -> dict:
     out: dict = {}
     if "encryption_contract_configuration" in value:
         import capo_mediapackage_vod.types.encryption_contract_configuration
 
         out["encryptionContractConfiguration"] = (
-            capo_mediapackage_vod.types.encryption_contract_configuration.serialize_json(
+            capo_mediapackage_vod.types.encryption_contract_configuration._serialize_json(
                 value["encryption_contract_configuration"]
             )
         )
@@ -40,21 +40,23 @@ def serialize_json(value: SpekeKeyProvider) -> dict:
     if "system_ids" in value:
         import capo_mediapackage_vod.types.__list_of__string
 
-        out["systemIds"] = capo_mediapackage_vod.types.__list_of__string.serialize_json(
-            value["system_ids"]
+        out["systemIds"] = (
+            capo_mediapackage_vod.types.__list_of__string._serialize_json(
+                value["system_ids"]
+            )
         )
     if "url" in value:
         out["url"] = value["url"]
     return out
 
 
-def deserialize_json(data: dict) -> SpekeKeyProvider:
+def _deserialize_json(data: dict) -> SpekeKeyProvider:
     out: SpekeKeyProvider = {}  # type: ignore[typeddict-item]
     if data.get("encryptionContractConfiguration") is not None:
         import capo_mediapackage_vod.types.encryption_contract_configuration
 
         out["encryption_contract_configuration"] = (
-            capo_mediapackage_vod.types.encryption_contract_configuration.deserialize_json(
+            capo_mediapackage_vod.types.encryption_contract_configuration._deserialize_json(
                 data["encryptionContractConfiguration"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> SpekeKeyProvider:
         import capo_mediapackage_vod.types.__list_of__string
 
         out["system_ids"] = (
-            capo_mediapackage_vod.types.__list_of__string.deserialize_json(
+            capo_mediapackage_vod.types.__list_of__string._deserialize_json(
                 data["systemIds"]
             )
         )

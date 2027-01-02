@@ -11,9 +11,9 @@ StandardMessages: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardMessages) -> str:
+def _serialize_json(value: StandardMessages) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StandardMessages:
+def _deserialize_json(data: str) -> StandardMessages:
     return cast(StandardMessages, data)

@@ -17,6 +17,6 @@ class DeleteCoreNetworkPrefixListAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCoreNetworkPrefixListAssociationRequest) -> dict:
+def _serialize_json(value: DeleteCoreNetworkPrefixListAssociationRequest) -> dict:
     out: dict = {}
     return out

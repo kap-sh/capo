@@ -43,13 +43,13 @@ class PutSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSessionRequest) -> dict:
+def _serialize_json(value: PutSessionRequest) -> dict:
     out: dict = {}
     if "session_attributes" in value:
         import capo_lex_runtime_service.types.string_map
 
         out["sessionAttributes"] = (
-            capo_lex_runtime_service.types.string_map.serialize_json(
+            capo_lex_runtime_service.types.string_map._serialize_json(
                 value["session_attributes"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: PutSessionRequest) -> dict:
         import capo_lex_runtime_service.types.dialog_action
 
         out["dialogAction"] = (
-            capo_lex_runtime_service.types.dialog_action.serialize_json(
+            capo_lex_runtime_service.types.dialog_action._serialize_json(
                 value["dialog_action"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: PutSessionRequest) -> dict:
         import capo_lex_runtime_service.types.intent_summary_list
 
         out["recentIntentSummaryView"] = (
-            capo_lex_runtime_service.types.intent_summary_list.serialize_json(
+            capo_lex_runtime_service.types.intent_summary_list._serialize_json(
                 value["recent_intent_summary_view"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_json(value: PutSessionRequest) -> dict:
         import capo_lex_runtime_service.types.active_contexts_list
 
         out["activeContexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.serialize_json(
+            capo_lex_runtime_service.types.active_contexts_list._serialize_json(
                 value["active_contexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_attributes" in value:
         out["session_attributes"] = "*** Sensitive Data Redacted ***"
@@ -88,7 +88,7 @@ def redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
         import capo_lex_runtime_service.types.dialog_action
 
         out["dialog_action"] = (
-            capo_lex_runtime_service.types.dialog_action.redact_sensitive(
+            capo_lex_runtime_service.types.dialog_action._redact_sensitive(
                 value["dialog_action"]
             )
         )
@@ -96,7 +96,7 @@ def redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
         import capo_lex_runtime_service.types.intent_summary_list
 
         out["recent_intent_summary_view"] = (
-            capo_lex_runtime_service.types.intent_summary_list.redact_sensitive(
+            capo_lex_runtime_service.types.intent_summary_list._redact_sensitive(
                 value["recent_intent_summary_view"]
             )
         )

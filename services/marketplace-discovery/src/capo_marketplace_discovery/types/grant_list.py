@@ -9,12 +9,12 @@ GrantList: TypeAlias = list["capo_marketplace_discovery.types.grant_item.GrantIt
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GrantList:
+def _deserialize_json(data: list) -> GrantList:
     import capo_marketplace_discovery.types.grant_item
 
     out: GrantList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_discovery.types.grant_item.deserialize_json(item))
+        out.append(capo_marketplace_discovery.types.grant_item._deserialize_json(item))
     return out

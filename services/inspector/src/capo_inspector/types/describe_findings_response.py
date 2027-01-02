@@ -17,12 +17,12 @@ class DescribeFindingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFindingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFindingsResponse:
     out: DescribeFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_inspector.types.finding_list
 
-        out["findings"] = capo_inspector.types.finding_list.deserialize_aws_json_1_1(
+        out["findings"] = capo_inspector.types.finding_list._deserialize_aws_json_1_1(
             data["findings"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFindingsResponse:
         import capo_inspector.types.failed_items
 
         out["failed_items"] = (
-            capo_inspector.types.failed_items.deserialize_aws_json_1_1(
+            capo_inspector.types.failed_items._deserialize_aws_json_1_1(
                 data["failedItems"]
             )
         )

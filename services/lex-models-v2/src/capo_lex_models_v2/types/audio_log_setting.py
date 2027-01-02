@@ -23,12 +23,12 @@ class AudioLogSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioLogSetting) -> dict:
+def _serialize_json(value: AudioLogSetting) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     import capo_lex_models_v2.types.audio_log_destination
 
-    out["destination"] = capo_lex_models_v2.types.audio_log_destination.serialize_json(
+    out["destination"] = capo_lex_models_v2.types.audio_log_destination._serialize_json(
         value["destination"]
     )
     if "selective_logging_enabled" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: AudioLogSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioLogSetting:
+def _deserialize_json(data: dict) -> AudioLogSetting:
     out: AudioLogSetting = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AudioLogSetting:
         import capo_lex_models_v2.types.audio_log_destination
 
         out["destination"] = (
-            capo_lex_models_v2.types.audio_log_destination.deserialize_json(
+            capo_lex_models_v2.types.audio_log_destination._deserialize_json(
                 data["destination"]
             )
         )

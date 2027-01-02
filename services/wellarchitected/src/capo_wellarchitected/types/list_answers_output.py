@@ -28,7 +28,7 @@ class ListAnswersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnswersOutput:
+def _deserialize_json(data: dict) -> ListAnswersOutput:
     out: ListAnswersOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ListAnswersOutput:
         import capo_wellarchitected.types.answer_summaries
 
         out["answer_summaries"] = (
-            capo_wellarchitected.types.answer_summaries.deserialize_json(
+            capo_wellarchitected.types.answer_summaries._deserialize_json(
                 data["AnswerSummaries"]
             )
         )

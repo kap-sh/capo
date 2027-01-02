@@ -17,7 +17,7 @@ class ResetEncryptionKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetEncryptionKeyRequest) -> dict:
+def _serialize_json(value: ResetEncryptionKeyRequest) -> dict:
     out: dict = {}
     out["scanType"] = value["scan_type"]
     out["resourceType"] = value["resource_type"]

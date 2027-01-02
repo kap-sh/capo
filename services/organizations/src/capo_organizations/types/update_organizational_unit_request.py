@@ -21,7 +21,7 @@ class UpdateOrganizationalUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOrganizationalUnitRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateOrganizationalUnitRequest) -> dict:
     out: dict = {}
     out["OrganizationalUnitId"] = value["organizational_unit_id"]
     if "name" in value:

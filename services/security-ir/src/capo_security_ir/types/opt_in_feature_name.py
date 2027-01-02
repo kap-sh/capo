@@ -6,9 +6,9 @@ OptInFeatureName: TypeAlias = Literal["Triage",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptInFeatureName) -> str:
+def _serialize_json(value: OptInFeatureName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OptInFeatureName:
+def _deserialize_json(data: str) -> OptInFeatureName:
     return cast(OptInFeatureName, data)

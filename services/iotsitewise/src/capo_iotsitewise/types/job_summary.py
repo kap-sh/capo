@@ -20,7 +20,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("status") is not None:
         import capo_iotsitewise.types.job_status
 
-        out["status"] = capo_iotsitewise.types.job_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.job_status._deserialize_json(
             data["status"]
         )
     else:

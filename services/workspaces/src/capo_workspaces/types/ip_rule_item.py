@@ -17,7 +17,7 @@ class IpRuleItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpRuleItem) -> dict:
+def _serialize_aws_json_1_1(value: IpRuleItem) -> dict:
     out: dict = {}
     if "ip_rule" in value:
         out["ipRule"] = value["ip_rule"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: IpRuleItem) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IpRuleItem:
+def _deserialize_aws_json_1_1(data: dict) -> IpRuleItem:
     out: IpRuleItem = {}  # type: ignore[typeddict-item]
     if data.get("ipRule") is not None:
         out["ip_rule"] = data["ipRule"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpRuleItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IpRuleItem) -> dict:
+def _serialize_cbor(value: IpRuleItem) -> dict:
     out: dict = {}
     if "ip_rule" in value:
         out["ipRule"] = value["ip_rule"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: IpRuleItem) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> IpRuleItem:
+def _deserialize_cbor(data: dict) -> IpRuleItem:
     out: IpRuleItem = {}  # type: ignore[typeddict-item]
     if data.get("ipRule") is not None:
         out["ip_rule"] = data["ipRule"]

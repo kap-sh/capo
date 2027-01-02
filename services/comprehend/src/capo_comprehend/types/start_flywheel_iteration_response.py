@@ -21,7 +21,7 @@ class StartFlywheelIterationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartFlywheelIterationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartFlywheelIterationResponse:
     out: StartFlywheelIterationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartFlywheelIterationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartFlywheelIterationResponse:
+def _deserialize_cbor(data: dict) -> StartFlywheelIterationResponse:
     out: StartFlywheelIterationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
         out["flywheel_arn"] = data["FlywheelArn"]

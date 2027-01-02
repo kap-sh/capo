@@ -20,7 +20,7 @@ class CreationPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreationPermissions) -> dict:
+def _serialize_json(value: CreationPermissions) -> dict:
     out: dict = {}
     out["ownerUid"] = value["owner_uid"]
     out["ownerGid"] = value["owner_gid"]
@@ -28,7 +28,7 @@ def serialize_json(value: CreationPermissions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreationPermissions:
+def _deserialize_json(data: dict) -> CreationPermissions:
     out: CreationPermissions = {}  # type: ignore[typeddict-item]
     if data.get("ownerUid") is not None:
         out["owner_uid"] = data["ownerUid"]

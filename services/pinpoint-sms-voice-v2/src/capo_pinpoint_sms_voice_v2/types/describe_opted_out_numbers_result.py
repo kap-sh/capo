@@ -26,7 +26,7 @@ class DescribeOptedOutNumbersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeOptedOutNumbersResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeOptedOutNumbersResult:
     out: DescribeOptedOutNumbersResult = {}  # type: ignore[typeddict-item]
     if data.get("OptOutListArn") is not None:
         out["opt_out_list_arn"] = data["OptOutListArn"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeOptedOutNumbersResult:
         import capo_pinpoint_sms_voice_v2.types.opted_out_number_information_list
 
         out["opted_out_numbers"] = (
-            capo_pinpoint_sms_voice_v2.types.opted_out_number_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.opted_out_number_information_list._deserialize_aws_json_1_0(
                 data["OptedOutNumbers"]
             )
         )

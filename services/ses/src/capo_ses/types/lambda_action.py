@@ -21,7 +21,7 @@ class LambdaAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LambdaAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,12 +31,12 @@ def serialize_query(
     if "invocation_type" in value:
         import capo_ses.types.invocation_type
 
-        capo_ses.types.invocation_type.serialize_query(
+        capo_ses.types.invocation_type._serialize_query(
             value["invocation_type"], pairs, f"{key_prefix}InvocationType"
         )
 
 
-def deserialize_query(el: Element) -> LambdaAction:
+def _deserialize_query(el: Element) -> LambdaAction:
     out: LambdaAction = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")
     if child_topic_arn is not None:
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> LambdaAction:
     if child_invocation_type is not None:
         import capo_ses.types.invocation_type
 
-        out["invocation_type"] = capo_ses.types.invocation_type.deserialize_query(
+        out["invocation_type"] = capo_ses.types.invocation_type._deserialize_query(
             child_invocation_type
         )
     return out

@@ -19,14 +19,16 @@ class ListEvaluationJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEvaluationJobsResponse:
+def _deserialize_json(data: dict) -> ListEvaluationJobsResponse:
     out: ListEvaluationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("jobSummaries") is not None:
         import capo_bedrock.types.evaluation_summaries
 
-        out["job_summaries"] = capo_bedrock.types.evaluation_summaries.deserialize_json(
-            data["jobSummaries"]
+        out["job_summaries"] = (
+            capo_bedrock.types.evaluation_summaries._deserialize_json(
+                data["jobSummaries"]
+            )
         )
     return out

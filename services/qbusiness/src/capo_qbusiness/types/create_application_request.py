@@ -69,7 +69,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "role_arn" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "identity_type" in value:
         import capo_qbusiness.types.identity_type
 
-        out["identityType"] = capo_qbusiness.types.identity_type.serialize_json(
+        out["identityType"] = capo_qbusiness.types.identity_type._serialize_json(
             value["identity_type"]
         )
     if "iam_identity_provider_arn" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_qbusiness.types.client_ids_for_oidc
 
         out["clientIdsForOIDC"] = (
-            capo_qbusiness.types.client_ids_for_oidc.serialize_json(
+            capo_qbusiness.types.client_ids_for_oidc._serialize_json(
                 value["client_ids_for_oidc"]
             )
         )
@@ -98,21 +98,21 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_qbusiness.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_qbusiness.types.encryption_configuration.serialize_json(
+            capo_qbusiness.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "attachments_configuration" in value:
         import capo_qbusiness.types.attachments_configuration
 
         out["attachmentsConfiguration"] = (
-            capo_qbusiness.types.attachments_configuration.serialize_json(
+            capo_qbusiness.types.attachments_configuration._serialize_json(
                 value["attachments_configuration"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_qbusiness.types.q_apps_configuration
 
         out["qAppsConfiguration"] = (
-            capo_qbusiness.types.q_apps_configuration.serialize_json(
+            capo_qbusiness.types.q_apps_configuration._serialize_json(
                 value["q_apps_configuration"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_qbusiness.types.personalization_configuration
 
         out["personalizationConfiguration"] = (
-            capo_qbusiness.types.personalization_configuration.serialize_json(
+            capo_qbusiness.types.personalization_configuration._serialize_json(
                 value["personalization_configuration"]
             )
         )
@@ -136,20 +136,20 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         import capo_qbusiness.types.quick_sight_configuration
 
         out["quickSightConfiguration"] = (
-            capo_qbusiness.types.quick_sight_configuration.serialize_json(
+            capo_qbusiness.types.quick_sight_configuration._serialize_json(
                 value["quick_sight_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateApplicationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption_configuration" in value:
         import capo_qbusiness.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_qbusiness.types.encryption_configuration.redact_sensitive(
+            capo_qbusiness.types.encryption_configuration._redact_sensitive(
                 value["encryption_configuration"]
             )
         )

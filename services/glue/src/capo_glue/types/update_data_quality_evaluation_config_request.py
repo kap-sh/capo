@@ -63,14 +63,14 @@ class UpdateDataQualityEvaluationConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "data_source" in value:
         import capo_glue.types.data_quality_evaluation_config_data_source
 
         out["DataSource"] = (
-            capo_glue.types.data_quality_evaluation_config_data_source.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_data_source._serialize_aws_json_1_1(
                 value["data_source"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> d
         import capo_glue.types.data_quality_evaluation_config_managed_ruleset
 
         out["ManagedRulesetName"] = (
-            capo_glue.types.data_quality_evaluation_config_managed_ruleset.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_managed_ruleset._serialize_aws_json_1_1(
                 value["managed_ruleset_name"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> d
         import capo_glue.types.data_quality_evaluation_config_triggers
 
         out["Triggers"] = (
-            capo_glue.types.data_quality_evaluation_config_triggers.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_triggers._serialize_aws_json_1_1(
                 value["triggers"]
             )
         )
@@ -97,13 +97,15 @@ def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> d
     if "start_at" in value:
         import capo_glue.types.timestamp
 
-        out["StartAt"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["StartAt"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["start_at"]
         )
     if "end_at" in value:
         import capo_glue.types.timestamp
 
-        out["EndAt"] = capo_glue.types.timestamp.serialize_aws_json_1_1(value["end_at"])
+        out["EndAt"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
+            value["end_at"]
+        )
     if "pause_runs" in value:
         out["PauseRuns"] = value["pause_runs"]
     if "role" in value:
@@ -116,7 +118,7 @@ def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> d
         import capo_glue.types.data_quality_evaluation_config_additional_run_options
 
         out["AdditionalRunOptions"] = (
-            capo_glue.types.data_quality_evaluation_config_additional_run_options.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_additional_run_options._serialize_aws_json_1_1(
                 value["additional_run_options"]
             )
         )
@@ -124,7 +126,7 @@ def serialize_aws_json_1_1(value: UpdateDataQualityEvaluationConfigRequest) -> d
         import capo_glue.types.data_source_map
 
         out["AdditionalDataSources"] = (
-            capo_glue.types.data_source_map.serialize_aws_json_1_1(
+            capo_glue.types.data_source_map._serialize_aws_json_1_1(
                 value["additional_data_sources"]
             )
         )

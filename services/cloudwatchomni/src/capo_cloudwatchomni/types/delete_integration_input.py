@@ -14,11 +14,13 @@ class DeleteIntegrationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteIntegrationInput) -> dict:
+def _serialize_cbor(value: DeleteIntegrationInput) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.integration_identifier
 
-    out["identifier"] = capo_cloudwatchomni.types.integration_identifier.serialize_cbor(
-        value["identifier"]
+    out["identifier"] = (
+        capo_cloudwatchomni.types.integration_identifier._serialize_cbor(
+            value["identifier"]
+        )
     )
     return out

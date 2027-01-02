@@ -72,7 +72,7 @@ class Studio(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Studio:
+def _deserialize_aws_json_1_1(data: dict) -> Studio:
     out: Studio = {}  # type: ignore[typeddict-item]
     if data.get("StudioId") is not None:
         out["studio_id"] = data["StudioId"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> Studio:
     if data.get("AuthMode") is not None:
         import capo_emr.types.auth_mode
 
-        out["auth_mode"] = capo_emr.types.auth_mode.deserialize_aws_json_1_1(
+        out["auth_mode"] = capo_emr.types.auth_mode._deserialize_aws_json_1_1(
             data["AuthMode"]
         )
     if data.get("VpcId") is not None:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Studio:
     if data.get("SubnetIds") is not None:
         import capo_emr.types.subnet_id_list
 
-        out["subnet_ids"] = capo_emr.types.subnet_id_list.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_emr.types.subnet_id_list._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("ServiceRole") is not None:
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Studio:
     if data.get("CreationTime") is not None:
         import capo_emr.types.date
 
-        out["creation_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("DefaultS3Location") is not None:
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> Studio:
     if data.get("Tags") is not None:
         import capo_emr.types.tag_list
 
-        out["tags"] = capo_emr.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_emr.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     if data.get("IdcInstanceArn") is not None:
         out["idc_instance_arn"] = data["IdcInstanceArn"]
     if data.get("TrustedIdentityPropagationEnabled") is not None:
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> Studio:
         import capo_emr.types.idc_user_assignment
 
         out["idc_user_assignment"] = (
-            capo_emr.types.idc_user_assignment.deserialize_aws_json_1_1(
+            capo_emr.types.idc_user_assignment._deserialize_aws_json_1_1(
                 data["IdcUserAssignment"]
             )
         )

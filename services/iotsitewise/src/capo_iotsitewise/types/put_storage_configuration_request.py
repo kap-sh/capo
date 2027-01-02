@@ -41,18 +41,18 @@ class PutStorageConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutStorageConfigurationRequest) -> dict:
+def _serialize_json(value: PutStorageConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.storage_type
 
-    out["storageType"] = capo_iotsitewise.types.storage_type.serialize_json(
+    out["storageType"] = capo_iotsitewise.types.storage_type._serialize_json(
         value["storage_type"]
     )
     if "multi_layer_storage" in value:
         import capo_iotsitewise.types.multi_layer_storage
 
         out["multiLayerStorage"] = (
-            capo_iotsitewise.types.multi_layer_storage.serialize_json(
+            capo_iotsitewise.types.multi_layer_storage._serialize_json(
                 value["multi_layer_storage"]
             )
         )
@@ -60,27 +60,29 @@ def serialize_json(value: PutStorageConfigurationRequest) -> dict:
         import capo_iotsitewise.types.disassociated_data_storage_state
 
         out["disassociatedDataStorage"] = (
-            capo_iotsitewise.types.disassociated_data_storage_state.serialize_json(
+            capo_iotsitewise.types.disassociated_data_storage_state._serialize_json(
                 value["disassociated_data_storage"]
             )
         )
     if "retention_period" in value:
         import capo_iotsitewise.types.retention_period
 
-        out["retentionPeriod"] = capo_iotsitewise.types.retention_period.serialize_json(
-            value["retention_period"]
+        out["retentionPeriod"] = (
+            capo_iotsitewise.types.retention_period._serialize_json(
+                value["retention_period"]
+            )
         )
     if "warm_tier" in value:
         import capo_iotsitewise.types.warm_tier_state
 
-        out["warmTier"] = capo_iotsitewise.types.warm_tier_state.serialize_json(
+        out["warmTier"] = capo_iotsitewise.types.warm_tier_state._serialize_json(
             value["warm_tier"]
         )
     if "warm_tier_retention_period" in value:
         import capo_iotsitewise.types.warm_tier_retention_period
 
         out["warmTierRetentionPeriod"] = (
-            capo_iotsitewise.types.warm_tier_retention_period.serialize_json(
+            capo_iotsitewise.types.warm_tier_retention_period._serialize_json(
                 value["warm_tier_retention_period"]
             )
         )

@@ -19,12 +19,12 @@ PrincipalOutput: TypeAlias = PrincipalOutputIamMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PrincipalOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PrincipalOutput:
     if data.get("iam") is not None:
         import capo_redshift_serverless.types.iam_principal_output
 
         return {
-            "iam": capo_redshift_serverless.types.iam_principal_output.deserialize_aws_json_1_1(
+            "iam": capo_redshift_serverless.types.iam_principal_output._deserialize_aws_json_1_1(
                 data["iam"]
             )
         }

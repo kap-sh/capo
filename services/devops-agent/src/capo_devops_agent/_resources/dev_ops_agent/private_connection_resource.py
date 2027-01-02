@@ -85,7 +85,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePrivateConnection")
         )
         input_: capo_devops_agent.types.create_private_connection_input.CreatePrivateConnectionInput = {
@@ -141,7 +141,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_devops_agent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -194,7 +194,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_devops_agent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -241,7 +241,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_devops_agent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -294,7 +294,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePrivateConnectionCertificate")
         )
         input_: capo_devops_agent.types.update_private_connection_certificate_input.UpdatePrivateConnectionCertificateInput = {
@@ -358,7 +358,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePrivateConnection")
         )
         input_: capo_devops_agent.types.create_private_connection_input.CreatePrivateConnectionInput = {
@@ -415,7 +415,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_devops_agent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -469,7 +469,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_devops_agent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -517,7 +517,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_devops_agent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -571,7 +571,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePrivateConnectionCertificate")
         )
         input_: capo_devops_agent.types.update_private_connection_certificate_input.UpdatePrivateConnectionCertificateInput = {

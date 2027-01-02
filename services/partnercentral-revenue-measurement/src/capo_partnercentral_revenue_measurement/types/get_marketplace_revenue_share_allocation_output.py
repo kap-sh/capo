@@ -47,7 +47,7 @@ class GetMarketplaceRevenueShareAllocationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationOutput:
+def _deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationOutput:
     out: GetMarketplaceRevenueShareAllocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceRevenueShareAllocationId") is not None:
         out["marketplace_revenue_share_allocation_id"] = data[
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationOutput:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["status"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedDate"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["last_modified_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedDate"]
             )
         )

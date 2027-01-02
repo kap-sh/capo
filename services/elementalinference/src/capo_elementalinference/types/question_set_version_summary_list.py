@@ -11,7 +11,7 @@ QuestionSetVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuestionSetVersionSummaryList:
+def _deserialize_json(data: list) -> QuestionSetVersionSummaryList:
     import capo_elementalinference.types.question_set_version_summary
 
     out: QuestionSetVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> QuestionSetVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_elementalinference.types.question_set_version_summary.deserialize_json(
+            capo_elementalinference.types.question_set_version_summary._deserialize_json(
                 item
             )
         )

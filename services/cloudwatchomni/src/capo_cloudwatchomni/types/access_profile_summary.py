@@ -26,7 +26,7 @@ class AccessProfileSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccessProfileSummary:
+def _deserialize_cbor(data: dict) -> AccessProfileSummary:
     out: AccessProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> AccessProfileSummary:
         import capo_cloudwatchomni.types.access_profile_type
 
         out["profile_type"] = (
-            capo_cloudwatchomni.types.access_profile_type.deserialize_cbor(
+            capo_cloudwatchomni.types.access_profile_type._deserialize_cbor(
                 data["profileType"]
             )
         )

@@ -16,12 +16,12 @@ class ExportFormsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportFormsResponse:
+def _deserialize_json(data: dict) -> ExportFormsResponse:
     out: ExportFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_amplifyuibuilder.types.form_list
 
-        out["entities"] = capo_amplifyuibuilder.types.form_list.deserialize_json(
+        out["entities"] = capo_amplifyuibuilder.types.form_list._deserialize_json(
             data["entities"]
         )
     else:

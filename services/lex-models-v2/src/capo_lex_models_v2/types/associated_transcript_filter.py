@@ -17,18 +17,18 @@ class AssociatedTranscriptFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedTranscriptFilter) -> dict:
+def _serialize_json(value: AssociatedTranscriptFilter) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.associated_transcript_filter_name
 
     out["name"] = (
-        capo_lex_models_v2.types.associated_transcript_filter_name.serialize_json(
+        capo_lex_models_v2.types.associated_transcript_filter_name._serialize_json(
             value["name"]
         )
     )
     import capo_lex_models_v2.types.filter_values
 
-    out["values"] = capo_lex_models_v2.types.filter_values.serialize_json(
+    out["values"] = capo_lex_models_v2.types.filter_values._serialize_json(
         value["values"]
     )
     return out

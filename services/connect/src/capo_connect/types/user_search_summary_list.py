@@ -11,20 +11,20 @@ UserSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserSearchSummaryList:
+def _deserialize_json(data: list) -> UserSearchSummaryList:
     import capo_connect.types.user_search_summary
 
     out: UserSearchSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.user_search_summary.deserialize_json(item))
+        out.append(capo_connect.types.user_search_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: UserSearchSummaryList) -> list[Any]:
+def _redact_sensitive(value: UserSearchSummaryList) -> list[Any]:
     import capo_connect.types.user_search_summary
 
     return [
-        capo_connect.types.user_search_summary.redact_sensitive(item) for item in value
+        capo_connect.types.user_search_summary._redact_sensitive(item) for item in value
     ]

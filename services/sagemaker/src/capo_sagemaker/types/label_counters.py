@@ -24,7 +24,7 @@ class LabelCounters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LabelCounters:
+def _deserialize_aws_json_1_1(data: dict) -> LabelCounters:
     out: LabelCounters = {}  # type: ignore[typeddict-item]
     if data.get("TotalLabeled") is not None:
         out["total_labeled"] = data["TotalLabeled"]

@@ -20,21 +20,21 @@ class CreatePlayerSessionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePlayerSessionsInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePlayerSessionsInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
     if "player_ids" in value:
         import capo_gamelift.types.player_id_list
 
-        out["PlayerIds"] = capo_gamelift.types.player_id_list.serialize_aws_json_1_1(
+        out["PlayerIds"] = capo_gamelift.types.player_id_list._serialize_aws_json_1_1(
             value["player_ids"]
         )
     if "player_data_map" in value:
         import capo_gamelift.types.player_data_map
 
         out["PlayerDataMap"] = (
-            capo_gamelift.types.player_data_map.serialize_aws_json_1_1(
+            capo_gamelift.types.player_data_map._serialize_aws_json_1_1(
                 value["player_data_map"]
             )
         )
@@ -42,33 +42,33 @@ def serialize_aws_json_1_1(value: CreatePlayerSessionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePlayerSessionsInput) -> dict:
+def _serialize_cbor(value: CreatePlayerSessionsInput) -> dict:
     out: dict = {}
     if "game_session_id" in value:
         out["GameSessionId"] = value["game_session_id"]
     if "player_ids" in value:
         import capo_gamelift.types.player_id_list
 
-        out["PlayerIds"] = capo_gamelift.types.player_id_list.serialize_cbor(
+        out["PlayerIds"] = capo_gamelift.types.player_id_list._serialize_cbor(
             value["player_ids"]
         )
     if "player_data_map" in value:
         import capo_gamelift.types.player_data_map
 
-        out["PlayerDataMap"] = capo_gamelift.types.player_data_map.serialize_cbor(
+        out["PlayerDataMap"] = capo_gamelift.types.player_data_map._serialize_cbor(
             value["player_data_map"]
         )
     return out
 
 
-def redact_sensitive(value: CreatePlayerSessionsInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePlayerSessionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_ids" in value:
         out["player_ids"] = "*** Sensitive Data Redacted ***"
     if "player_data_map" in value:
         import capo_gamelift.types.player_data_map
 
-        out["player_data_map"] = capo_gamelift.types.player_data_map.redact_sensitive(
+        out["player_data_map"] = capo_gamelift.types.player_data_map._redact_sensitive(
             value["player_data_map"]
         )
     return out

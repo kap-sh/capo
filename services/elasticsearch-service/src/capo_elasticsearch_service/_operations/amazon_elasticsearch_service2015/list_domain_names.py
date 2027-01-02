@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BaseException":
-            raise capo_elasticsearch_service.errors.base_exception.BaseException.from_json(
+            raise capo_elasticsearch_service.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_elasticsearch_service.errors.validation_exception.ValidationException.from_json(
+            raise capo_elasticsearch_service.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ) -> (
     capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse
 ):
-    out: capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse = capo_elasticsearch_service.types.list_domain_names_response.deserialize_json(
+    out: capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse = capo_elasticsearch_service.types.list_domain_names_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> (
     capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse
 ):
-    out: capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse = capo_elasticsearch_service.types.list_domain_names_response.deserialize_json(
+    out: capo_elasticsearch_service.types.list_domain_names_response.ListDomainNamesResponse = capo_elasticsearch_service.types.list_domain_names_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
         params.append(
             (
                 "engineType",
-                capo_elasticsearch_service.types.engine_type.serialize_json(
+                capo_elasticsearch_service.types.engine_type._serialize_json(
                     input_["engine_type"]
                 ),
             )

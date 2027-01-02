@@ -9,9 +9,9 @@ RuleProjectIdentifierList: TypeAlias = list["capo_datazone.types.project_id.Proj
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleProjectIdentifierList) -> list:
+def _serialize_json(value: RuleProjectIdentifierList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RuleProjectIdentifierList:
+def _deserialize_json(data: list) -> RuleProjectIdentifierList:
     return [item for item in data if item is not None]

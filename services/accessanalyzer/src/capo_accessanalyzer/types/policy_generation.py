@@ -25,7 +25,7 @@ class PolicyGeneration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyGeneration:
+def _deserialize_json(data: dict) -> PolicyGeneration:
     out: PolicyGeneration = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PolicyGeneration:
     if data.get("startedOn") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["started_on"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["started_on"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["startedOn"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PolicyGeneration:
     if data.get("completedOn") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["completed_on"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["completed_on"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["completedOn"]
         )
     return out

@@ -36,25 +36,25 @@ class BatchUpdateCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCaseRequest) -> dict:
+def _serialize_json(value: BatchUpdateCaseRequest) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     import capo_connectcases.types.batch_update_case_identifier_list
 
     out["cases"] = (
-        capo_connectcases.types.batch_update_case_identifier_list.serialize_json(
+        capo_connectcases.types.batch_update_case_identifier_list._serialize_json(
             value["cases"]
         )
     )
     import capo_connectcases.types.field_value_input_list
 
-    out["fields"] = capo_connectcases.types.field_value_input_list.serialize_json(
+    out["fields"] = capo_connectcases.types.field_value_input_list._serialize_json(
         value["fields"]
     )
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
+        out["performedBy"] = capo_connectcases.types.user_union._serialize_json(
             value["performed_by"]
         )
     if "title" in value:
@@ -68,12 +68,12 @@ def serialize_json(value: BatchUpdateCaseRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: BatchUpdateCaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:
         import capo_connectcases.types.user_union
 
-        out["performed_by"] = capo_connectcases.types.user_union.redact_sensitive(
+        out["performed_by"] = capo_connectcases.types.user_union._redact_sensitive(
             value["performed_by"]
         )
     if "title" in value:

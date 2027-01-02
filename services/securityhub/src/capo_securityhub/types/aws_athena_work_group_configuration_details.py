@@ -16,26 +16,26 @@ class AwsAthenaWorkGroupConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAthenaWorkGroupConfigurationDetails) -> dict:
+def _serialize_json(value: AwsAthenaWorkGroupConfigurationDetails) -> dict:
     out: dict = {}
     if "result_configuration" in value:
         import capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details
 
         out["ResultConfiguration"] = (
-            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details.serialize_json(
+            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details._serialize_json(
                 value["result_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsAthenaWorkGroupConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsAthenaWorkGroupConfigurationDetails:
     out: AwsAthenaWorkGroupConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("ResultConfiguration") is not None:
         import capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details
 
         out["result_configuration"] = (
-            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_details._deserialize_json(
                 data["ResultConfiguration"]
             )
         )

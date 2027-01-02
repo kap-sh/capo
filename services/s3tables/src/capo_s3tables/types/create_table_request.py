@@ -39,25 +39,25 @@ class CreateTableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTableRequest) -> dict:
+def _serialize_json(value: CreateTableRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_s3tables.types.open_table_format
 
-    out["format"] = capo_s3tables.types.open_table_format.serialize_json(
+    out["format"] = capo_s3tables.types.open_table_format._serialize_json(
         value["format"]
     )
     if "metadata" in value:
         import capo_s3tables.types.table_metadata
 
-        out["metadata"] = capo_s3tables.types.table_metadata.serialize_json(
+        out["metadata"] = capo_s3tables.types.table_metadata._serialize_json(
             value["metadata"]
         )
     if "encryption_configuration" in value:
         import capo_s3tables.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_s3tables.types.encryption_configuration.serialize_json(
+            capo_s3tables.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -65,12 +65,12 @@ def serialize_json(value: CreateTableRequest) -> dict:
         import capo_s3tables.types.storage_class_configuration
 
         out["storageClassConfiguration"] = (
-            capo_s3tables.types.storage_class_configuration.serialize_json(
+            capo_s3tables.types.storage_class_configuration._serialize_json(
                 value["storage_class_configuration"]
             )
         )
     if "tags" in value:
         import capo_s3tables.types.tags
 
-        out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_s3tables.types.tags._serialize_json(value["tags"])
     return out

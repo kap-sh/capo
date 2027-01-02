@@ -62,7 +62,7 @@ class DescribeConnectorOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
+def _deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
     out: DescribeConnectorOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
         import capo_kafkaconnect.types.__list_of_connector_operation_step
 
         out["operation_steps"] = (
-            capo_kafkaconnect.types.__list_of_connector_operation_step.deserialize_json(
+            capo_kafkaconnect.types.__list_of_connector_operation_step._deserialize_json(
                 data["operationSteps"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
         import capo_kafkaconnect.types.worker_setting
 
         out["origin_worker_setting"] = (
-            capo_kafkaconnect.types.worker_setting.deserialize_json(
+            capo_kafkaconnect.types.worker_setting._deserialize_json(
                 data["originWorkerSetting"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
         import capo_kafkaconnect.types.connector_configuration
 
         out["origin_connector_configuration"] = (
-            capo_kafkaconnect.types.connector_configuration.deserialize_json(
+            capo_kafkaconnect.types.connector_configuration._deserialize_json(
                 data["originConnectorConfiguration"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
         import capo_kafkaconnect.types.worker_setting
 
         out["target_worker_setting"] = (
-            capo_kafkaconnect.types.worker_setting.deserialize_json(
+            capo_kafkaconnect.types.worker_setting._deserialize_json(
                 data["targetWorkerSetting"]
             )
         )
@@ -108,34 +108,34 @@ def deserialize_json(data: dict) -> DescribeConnectorOperationResponse:
         import capo_kafkaconnect.types.connector_configuration
 
         out["target_connector_configuration"] = (
-            capo_kafkaconnect.types.connector_configuration.deserialize_json(
+            capo_kafkaconnect.types.connector_configuration._deserialize_json(
                 data["targetConnectorConfiguration"]
             )
         )
     if data.get("errorInfo") is not None:
         import capo_kafkaconnect.types.state_description
 
-        out["error_info"] = capo_kafkaconnect.types.state_description.deserialize_json(
+        out["error_info"] = capo_kafkaconnect.types.state_description._deserialize_json(
             data["errorInfo"]
         )
     if data.get("creationTime") is not None:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
-        out["end_time"] = capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+        out["end_time"] = capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
             data["endTime"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeConnectorOperationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeConnectorOperationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "origin_connector_configuration" in value:
         out["origin_connector_configuration"] = "*** Sensitive Data Redacted ***"

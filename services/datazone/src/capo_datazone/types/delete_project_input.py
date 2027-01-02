@@ -19,6 +19,6 @@ class DeleteProjectInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProjectInput) -> dict:
+def _serialize_json(value: DeleteProjectInput) -> dict:
     out: dict = {}
     return out

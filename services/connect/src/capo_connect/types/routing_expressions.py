@@ -11,5 +11,5 @@ RoutingExpressions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingExpressions) -> list:
+def _serialize_json(value: RoutingExpressions) -> list:
     return list(value)

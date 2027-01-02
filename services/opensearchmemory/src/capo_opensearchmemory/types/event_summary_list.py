@@ -11,7 +11,7 @@ EventSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EventSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EventSummaryList:
     import capo_opensearchmemory.types.event_summary
 
     out: EventSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> EventSummaryList:
         if item is None:
             continue
         out.append(
-            capo_opensearchmemory.types.event_summary.deserialize_aws_json_1_0(item)
+            capo_opensearchmemory.types.event_summary._deserialize_aws_json_1_0(item)
         )
     return out

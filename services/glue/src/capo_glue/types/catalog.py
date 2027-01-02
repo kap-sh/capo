@@ -58,7 +58,7 @@ class Catalog(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Catalog:
+def _deserialize_aws_json_1_1(data: dict) -> Catalog:
     out: Catalog = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -73,26 +73,26 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
     if data.get("Parameters") is not None:
         import capo_glue.types.parameters_map
 
-        out["parameters"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("CreateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["create_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_glue.types.timestamp
 
-        out["update_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["update_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["UpdateTime"]
         )
     if data.get("TargetRedshiftCatalog") is not None:
         import capo_glue.types.target_redshift_catalog
 
         out["target_redshift_catalog"] = (
-            capo_glue.types.target_redshift_catalog.deserialize_aws_json_1_1(
+            capo_glue.types.target_redshift_catalog._deserialize_aws_json_1_1(
                 data["TargetRedshiftCatalog"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
         import capo_glue.types.federated_catalog
 
         out["federated_catalog"] = (
-            capo_glue.types.federated_catalog.deserialize_aws_json_1_1(
+            capo_glue.types.federated_catalog._deserialize_aws_json_1_1(
                 data["FederatedCatalog"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
         import capo_glue.types.catalog_properties_output
 
         out["catalog_properties"] = (
-            capo_glue.types.catalog_properties_output.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_properties_output._deserialize_aws_json_1_1(
                 data["CatalogProperties"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
         import capo_glue.types.principal_permissions_list
 
         out["create_table_default_permissions"] = (
-            capo_glue.types.principal_permissions_list.deserialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._deserialize_aws_json_1_1(
                 data["CreateTableDefaultPermissions"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
         import capo_glue.types.principal_permissions_list
 
         out["create_database_default_permissions"] = (
-            capo_glue.types.principal_permissions_list.deserialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._deserialize_aws_json_1_1(
                 data["CreateDatabaseDefaultPermissions"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> Catalog:
         import capo_glue.types.allow_full_table_external_data_access_enum
 
         out["allow_full_table_external_data_access"] = (
-            capo_glue.types.allow_full_table_external_data_access_enum.deserialize_aws_json_1_1(
+            capo_glue.types.allow_full_table_external_data_access_enum._deserialize_aws_json_1_1(
                 data["AllowFullTableExternalDataAccess"]
             )
         )

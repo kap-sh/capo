@@ -12,9 +12,9 @@ TtlDurationUnit: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TtlDurationUnit) -> str:
+def _serialize_aws_json_1_1(value: TtlDurationUnit) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TtlDurationUnit:
+def _deserialize_aws_json_1_1(data: str) -> TtlDurationUnit:
     return cast(TtlDurationUnit, data)

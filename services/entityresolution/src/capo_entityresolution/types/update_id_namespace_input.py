@@ -30,7 +30,7 @@ class UpdateIdNamespaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdNamespaceInput) -> dict:
+def _serialize_json(value: UpdateIdNamespaceInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateIdNamespaceInput) -> dict:
         import capo_entityresolution.types.id_namespace_input_source_config
 
         out["inputSourceConfig"] = (
-            capo_entityresolution.types.id_namespace_input_source_config.serialize_json(
+            capo_entityresolution.types.id_namespace_input_source_config._serialize_json(
                 value["input_source_config"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateIdNamespaceInput) -> dict:
         import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list
 
         out["idMappingWorkflowProperties"] = (
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list.serialize_json(
+            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list._serialize_json(
                 value["id_mapping_workflow_properties"]
             )
         )

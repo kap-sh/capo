@@ -28,13 +28,13 @@ class QueueSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueSearchCriteria) -> dict:
+def _serialize_json(value: QueueSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.queue_search_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.queue_search_condition_list.serialize_json(
+            capo_connect.types.queue_search_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -42,21 +42,21 @@ def serialize_json(value: QueueSearchCriteria) -> dict:
         import capo_connect.types.queue_search_condition_list
 
         out["AndConditions"] = (
-            capo_connect.types.queue_search_condition_list.serialize_json(
+            capo_connect.types.queue_search_condition_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "queue_type_condition" in value:
         import capo_connect.types.searchable_queue_type
 
         out["QueueTypeCondition"] = (
-            capo_connect.types.searchable_queue_type.serialize_json(
+            capo_connect.types.searchable_queue_type._serialize_json(
                 value["queue_type_condition"]
             )
         )

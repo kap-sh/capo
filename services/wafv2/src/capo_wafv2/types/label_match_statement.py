@@ -17,23 +17,23 @@ class LabelMatchStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelMatchStatement) -> dict:
+def _serialize_aws_json_1_1(value: LabelMatchStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.label_match_scope
 
-    out["Scope"] = capo_wafv2.types.label_match_scope.serialize_aws_json_1_1(
+    out["Scope"] = capo_wafv2.types.label_match_scope._serialize_aws_json_1_1(
         value["scope"]
     )
     out["Key"] = value["key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelMatchStatement:
+def _deserialize_aws_json_1_1(data: dict) -> LabelMatchStatement:
     out: LabelMatchStatement = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:
         import capo_wafv2.types.label_match_scope
 
-        out["scope"] = capo_wafv2.types.label_match_scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_wafv2.types.label_match_scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     else:

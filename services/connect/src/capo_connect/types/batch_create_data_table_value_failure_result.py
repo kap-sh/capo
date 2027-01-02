@@ -20,12 +20,12 @@ class BatchCreateDataTableValueFailureResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateDataTableValueFailureResult:
+def _deserialize_json(data: dict) -> BatchCreateDataTableValueFailureResult:
     out: BatchCreateDataTableValueFailureResult = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValues") is not None:
         import capo_connect.types.primary_values_set
 
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
+        out["primary_values"] = capo_connect.types.primary_values_set._deserialize_json(
             data["PrimaryValues"]
         )
     else:

@@ -11,12 +11,12 @@ InterfaceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InterfaceSummaries:
+def _deserialize_json(data: list) -> InterfaceSummaries:
     import capo_iotsitewise.types.interface_summary
 
     out: InterfaceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.interface_summary.deserialize_json(item))
+        out.append(capo_iotsitewise.types.interface_summary._deserialize_json(item))
     return out

@@ -42,12 +42,14 @@ class AwsAmazonMqBrokerLdapServerMetadataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerLdapServerMetadataDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerLdapServerMetadataDetails) -> dict:
     out: dict = {}
     if "hosts" in value:
         import capo_securityhub.types.string_list
 
-        out["Hosts"] = capo_securityhub.types.string_list.serialize_json(value["hosts"])
+        out["Hosts"] = capo_securityhub.types.string_list._serialize_json(
+            value["hosts"]
+        )
     if "role_base" in value:
         out["RoleBase"] = value["role_base"]
     if "role_name" in value:
@@ -69,12 +71,12 @@ def serialize_json(value: AwsAmazonMqBrokerLdapServerMetadataDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerLdapServerMetadataDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerLdapServerMetadataDetails:
     out: AwsAmazonMqBrokerLdapServerMetadataDetails = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:
         import capo_securityhub.types.string_list
 
-        out["hosts"] = capo_securityhub.types.string_list.deserialize_json(
+        out["hosts"] = capo_securityhub.types.string_list._deserialize_json(
             data["Hosts"]
         )
     if data.get("RoleBase") is not None:

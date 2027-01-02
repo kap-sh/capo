@@ -25,7 +25,7 @@ class ResourceTenantMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTenantMetadata:
+def _deserialize_json(data: dict) -> ResourceTenantMetadata:
     out: ResourceTenantMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TenantName") is not None:
         out["tenant_name"] = data["TenantName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourceTenantMetadata:
     if data.get("AssociatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["associated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["associated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["AssociatedTimestamp"]
         )
     return out

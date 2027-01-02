@@ -16,26 +16,26 @@ class ContentKeyPeriodConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentKeyPeriodConfiguration) -> dict:
+def _serialize_json(value: ContentKeyPeriodConfiguration) -> dict:
     out: dict = {}
     if "content_key_period_timing" in value:
         import capo_mediapackagev2.types.content_key_period_timing
 
         out["ContentKeyPeriodTiming"] = (
-            capo_mediapackagev2.types.content_key_period_timing.serialize_json(
+            capo_mediapackagev2.types.content_key_period_timing._serialize_json(
                 value["content_key_period_timing"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentKeyPeriodConfiguration:
+def _deserialize_json(data: dict) -> ContentKeyPeriodConfiguration:
     out: ContentKeyPeriodConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContentKeyPeriodTiming") is not None:
         import capo_mediapackagev2.types.content_key_period_timing
 
         out["content_key_period_timing"] = (
-            capo_mediapackagev2.types.content_key_period_timing.deserialize_json(
+            capo_mediapackagev2.types.content_key_period_timing._deserialize_json(
                 data["ContentKeyPeriodTiming"]
             )
         )

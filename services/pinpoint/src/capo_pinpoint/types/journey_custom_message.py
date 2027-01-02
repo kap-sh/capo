@@ -14,14 +14,14 @@ class JourneyCustomMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyCustomMessage) -> dict:
+def _serialize_json(value: JourneyCustomMessage) -> dict:
     out: dict = {}
     if "data" in value:
         out["Data"] = value["data"]
     return out
 
 
-def deserialize_json(data: dict) -> JourneyCustomMessage:
+def _deserialize_json(data: dict) -> JourneyCustomMessage:
     out: JourneyCustomMessage = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:
         out["data"] = data["Data"]

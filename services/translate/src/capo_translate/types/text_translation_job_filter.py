@@ -22,21 +22,21 @@ class TextTranslationJobFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextTranslationJobFilter) -> dict:
+def _serialize_aws_json_1_1(value: TextTranslationJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "job_status" in value:
         import capo_translate.types.job_status
 
-        out["JobStatus"] = capo_translate.types.job_status.serialize_aws_json_1_1(
+        out["JobStatus"] = capo_translate.types.job_status._serialize_aws_json_1_1(
             value["job_status"]
         )
     if "submitted_before_time" in value:
         import capo_translate.types.timestamp
 
         out["SubmittedBeforeTime"] = (
-            capo_translate.types.timestamp.serialize_aws_json_1_1(
+            capo_translate.types.timestamp._serialize_aws_json_1_1(
                 value["submitted_before_time"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: TextTranslationJobFilter) -> dict:
         import capo_translate.types.timestamp
 
         out["SubmittedAfterTime"] = (
-            capo_translate.types.timestamp.serialize_aws_json_1_1(
+            capo_translate.types.timestamp._serialize_aws_json_1_1(
                 value["submitted_after_time"]
             )
         )
@@ -52,26 +52,26 @@ def serialize_aws_json_1_1(value: TextTranslationJobFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TextTranslationJobFilter) -> dict:
+def _serialize_cbor(value: TextTranslationJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "job_status" in value:
         import capo_translate.types.job_status
 
-        out["JobStatus"] = capo_translate.types.job_status.serialize_cbor(
+        out["JobStatus"] = capo_translate.types.job_status._serialize_cbor(
             value["job_status"]
         )
     if "submitted_before_time" in value:
         import capo_translate.types.timestamp
 
-        out["SubmittedBeforeTime"] = capo_translate.types.timestamp.serialize_cbor(
+        out["SubmittedBeforeTime"] = capo_translate.types.timestamp._serialize_cbor(
             value["submitted_before_time"]
         )
     if "submitted_after_time" in value:
         import capo_translate.types.timestamp
 
-        out["SubmittedAfterTime"] = capo_translate.types.timestamp.serialize_cbor(
+        out["SubmittedAfterTime"] = capo_translate.types.timestamp._serialize_cbor(
             value["submitted_after_time"]
         )
     return out

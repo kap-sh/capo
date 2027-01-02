@@ -19,14 +19,16 @@ class AccountHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountHealth:
+def _deserialize_json(data: dict) -> AccountHealth:
     out: AccountHealth = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
     if data.get("Insight") is not None:
         import capo_devops_guru.types.account_insight_health
 
-        out["insight"] = capo_devops_guru.types.account_insight_health.deserialize_json(
-            data["Insight"]
+        out["insight"] = (
+            capo_devops_guru.types.account_insight_health._deserialize_json(
+                data["Insight"]
+            )
         )
     return out

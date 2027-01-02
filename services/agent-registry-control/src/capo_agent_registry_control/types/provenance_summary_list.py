@@ -11,7 +11,7 @@ ProvenanceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvenanceSummaryList:
+def _deserialize_json(data: list) -> ProvenanceSummaryList:
     import capo_agent_registry_control.types.provenance_summary
 
     out: ProvenanceSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProvenanceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.provenance_summary.deserialize_json(item)
+            capo_agent_registry_control.types.provenance_summary._deserialize_json(item)
         )
     return out

@@ -24,7 +24,7 @@ FormStyleConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormStyleConfig) -> dict:
+def _serialize_json(value: FormStyleConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FormStyleConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: FormStyleConfig) -> dict:
         raise SerializationError("FormStyleConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> FormStyleConfig:
+def _deserialize_json(data: dict) -> FormStyleConfig:
     if data.get("tokenReference") is not None:
         return {"tokenReference": data["tokenReference"]}
     elif data.get("value") is not None:

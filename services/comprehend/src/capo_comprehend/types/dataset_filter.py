@@ -22,25 +22,25 @@ class DatasetFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetFilter) -> dict:
+def _serialize_aws_json_1_1(value: DatasetFilter) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_comprehend.types.dataset_status
 
-        out["Status"] = capo_comprehend.types.dataset_status.serialize_aws_json_1_1(
+        out["Status"] = capo_comprehend.types.dataset_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "dataset_type" in value:
         import capo_comprehend.types.dataset_type
 
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_aws_json_1_1(
+        out["DatasetType"] = capo_comprehend.types.dataset_type._serialize_aws_json_1_1(
             value["dataset_type"]
         )
     if "creation_time_after" in value:
         import capo_comprehend.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: DatasetFilter) -> dict:
         import capo_comprehend.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -56,30 +56,30 @@ def serialize_aws_json_1_1(value: DatasetFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetFilter) -> dict:
+def _serialize_cbor(value: DatasetFilter) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_comprehend.types.dataset_status
 
-        out["Status"] = capo_comprehend.types.dataset_status.serialize_cbor(
+        out["Status"] = capo_comprehend.types.dataset_status._serialize_cbor(
             value["status"]
         )
     if "dataset_type" in value:
         import capo_comprehend.types.dataset_type
 
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_cbor(
+        out["DatasetType"] = capo_comprehend.types.dataset_type._serialize_cbor(
             value["dataset_type"]
         )
     if "creation_time_after" in value:
         import capo_comprehend.types.timestamp
 
-        out["CreationTimeAfter"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["CreationTimeAfter"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["creation_time_after"]
         )
     if "creation_time_before" in value:
         import capo_comprehend.types.timestamp
 
-        out["CreationTimeBefore"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["CreationTimeBefore"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["creation_time_before"]
         )
     return out

@@ -45,7 +45,7 @@ class FlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowSummary:
+def _deserialize_json(data: dict) -> FlowSummary:
     out: FlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("LastUpdatedBy") is not None:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> FlowSummary:
         import capo_quicksight.types.flow_publish_state
 
         out["publish_state"] = (
-            capo_quicksight.types.flow_publish_state.deserialize_json(
+            capo_quicksight.types.flow_publish_state._deserialize_json(
                 data["PublishState"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> FlowSummary:
     if data.get("LastPublishedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_published_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_published_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastPublishedAt"]
         )
     return out

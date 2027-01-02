@@ -11,12 +11,12 @@ TraceMetricStatsList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TraceMetricStatsList:
+def _deserialize_cbor(data: list) -> TraceMetricStatsList:
     import capo_cloudwatchomni.types.trace_metric_stats
 
     out: TraceMetricStatsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.trace_metric_stats.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.trace_metric_stats._deserialize_cbor(item))
     return out

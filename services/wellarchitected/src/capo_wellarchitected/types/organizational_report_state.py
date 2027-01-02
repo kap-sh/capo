@@ -15,9 +15,9 @@ OrganizationalReportState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalReportState) -> str:
+def _serialize_json(value: OrganizationalReportState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OrganizationalReportState:
+def _deserialize_json(data: str) -> OrganizationalReportState:
     return cast(OrganizationalReportState, data)

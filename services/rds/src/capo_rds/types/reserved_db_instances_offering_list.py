@@ -13,18 +13,18 @@ ReservedDBInstancesOfferingList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedDBInstancesOfferingList:
+def _deserialize_query(el: Element) -> ReservedDBInstancesOfferingList:
     import capo_rds.types.reserved_db_instances_offering
 
     out: ReservedDBInstancesOfferingList = []
     for child in el.findall("ReservedDBInstancesOffering"):
         out.append(
-            capo_rds.types.reserved_db_instances_offering.deserialize_query(child)
+            capo_rds.types.reserved_db_instances_offering._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ReservedDBInstancesOfferingList:
     import capo_rds.types.reserved_db_instances_offering
@@ -32,6 +32,6 @@ def deserialize_query_flat(
     out: ReservedDBInstancesOfferingList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.reserved_db_instances_offering.deserialize_query(child)
+            capo_rds.types.reserved_db_instances_offering._deserialize_query(child)
         )
     return out

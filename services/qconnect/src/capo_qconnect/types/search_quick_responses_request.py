@@ -26,25 +26,25 @@ class SearchQuickResponsesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchQuickResponsesRequest) -> dict:
+def _serialize_json(value: SearchQuickResponsesRequest) -> dict:
     out: dict = {}
     import capo_qconnect.types.quick_response_search_expression
 
     out["searchExpression"] = (
-        capo_qconnect.types.quick_response_search_expression.serialize_json(
+        capo_qconnect.types.quick_response_search_expression._serialize_json(
             value["search_expression"]
         )
     )
     if "attributes" in value:
         import capo_qconnect.types.contact_attributes
 
-        out["attributes"] = capo_qconnect.types.contact_attributes.serialize_json(
+        out["attributes"] = capo_qconnect.types.contact_attributes._serialize_json(
             value["attributes"]
         )
     return out
 
 
-def redact_sensitive(value: SearchQuickResponsesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchQuickResponsesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         out["attributes"] = "*** Sensitive Data Redacted ***"

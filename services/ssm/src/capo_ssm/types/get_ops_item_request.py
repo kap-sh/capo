@@ -17,7 +17,7 @@ class GetOpsItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOpsItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetOpsItemRequest) -> dict:
     out: dict = {}
     out["OpsItemId"] = value["ops_item_id"]
     if "ops_item_arn" in value:

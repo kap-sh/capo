@@ -15,9 +15,9 @@ EmissionsType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmissionsType) -> str:
+def _serialize_json(value: EmissionsType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmissionsType:
+def _deserialize_json(data: str) -> EmissionsType:
     return cast(EmissionsType, data)

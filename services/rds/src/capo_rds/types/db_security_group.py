@@ -32,7 +32,7 @@ class DBSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSecurityGroup:
+def _deserialize_query(el: Element) -> DBSecurityGroup:
     out: DBSecurityGroup = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("OwnerId")
     if child_owner_id is not None:
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> DBSecurityGroup:
         import capo_rds.types.ec2_security_group_list
 
         out["ec2_security_groups"] = (
-            capo_rds.types.ec2_security_group_list.deserialize_query(
+            capo_rds.types.ec2_security_group_list._deserialize_query(
                 child_ec2_security_groups
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> DBSecurityGroup:
     if child_ip_ranges is not None:
         import capo_rds.types.ip_range_list
 
-        out["ip_ranges"] = capo_rds.types.ip_range_list.deserialize_query(
+        out["ip_ranges"] = capo_rds.types.ip_range_list._deserialize_query(
             child_ip_ranges
         )
     child_db_security_group_arn = el.find("DBSecurityGroupArn")

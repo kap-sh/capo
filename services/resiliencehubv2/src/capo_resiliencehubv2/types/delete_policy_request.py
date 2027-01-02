@@ -13,7 +13,7 @@ class DeletePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePolicyRequest) -> dict:
+def _serialize_json(value: DeletePolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     return out

@@ -14,7 +14,7 @@ class StartTrainedModelInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTrainedModelInferenceJobResponse:
+def _deserialize_json(data: dict) -> StartTrainedModelInferenceJobResponse:
     out: StartTrainedModelInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("trainedModelInferenceJobArn") is not None:
         out["trained_model_inference_job_arn"] = data["trainedModelInferenceJobArn"]

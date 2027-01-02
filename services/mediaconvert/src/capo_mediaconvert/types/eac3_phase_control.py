@@ -10,9 +10,9 @@ Eac3PhaseControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3PhaseControl) -> str:
+def _serialize_json(value: Eac3PhaseControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3PhaseControl:
+def _deserialize_json(data: str) -> Eac3PhaseControl:
     return cast(Eac3PhaseControl, data)

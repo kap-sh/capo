@@ -69,7 +69,7 @@ class UpdateGuardrailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGuardrailRequest) -> dict:
+def _serialize_json(value: UpdateGuardrailRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_topic_policy_config
 
         out["topicPolicyConfig"] = (
-            capo_bedrock.types.guardrail_topic_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_topic_policy_config._serialize_json(
                 value["topic_policy_config"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_content_policy_config
 
         out["contentPolicyConfig"] = (
-            capo_bedrock.types.guardrail_content_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_content_policy_config._serialize_json(
                 value["content_policy_config"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_word_policy_config
 
         out["wordPolicyConfig"] = (
-            capo_bedrock.types.guardrail_word_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_word_policy_config._serialize_json(
                 value["word_policy_config"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_sensitive_information_policy_config
 
         out["sensitiveInformationPolicyConfig"] = (
-            capo_bedrock.types.guardrail_sensitive_information_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_policy_config._serialize_json(
                 value["sensitive_information_policy_config"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_contextual_grounding_policy_config
 
         out["contextualGroundingPolicyConfig"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_policy_config._serialize_json(
                 value["contextual_grounding_policy_config"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_automated_reasoning_policy_config
 
         out["automatedReasoningPolicyConfig"] = (
-            capo_bedrock.types.guardrail_automated_reasoning_policy_config.serialize_json(
+            capo_bedrock.types.guardrail_automated_reasoning_policy_config._serialize_json(
                 value["automated_reasoning_policy_config"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
         import capo_bedrock.types.guardrail_cross_region_config
 
         out["crossRegionConfig"] = (
-            capo_bedrock.types.guardrail_cross_region_config.serialize_json(
+            capo_bedrock.types.guardrail_cross_region_config._serialize_json(
                 value["cross_region_config"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_json(value: UpdateGuardrailRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -147,7 +147,7 @@ def redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_topic_policy_config
 
         out["topic_policy_config"] = (
-            capo_bedrock.types.guardrail_topic_policy_config.redact_sensitive(
+            capo_bedrock.types.guardrail_topic_policy_config._redact_sensitive(
                 value["topic_policy_config"]
             )
         )
@@ -155,7 +155,7 @@ def redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_content_policy_config
 
         out["content_policy_config"] = (
-            capo_bedrock.types.guardrail_content_policy_config.redact_sensitive(
+            capo_bedrock.types.guardrail_content_policy_config._redact_sensitive(
                 value["content_policy_config"]
             )
         )
@@ -163,7 +163,7 @@ def redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_word_policy_config
 
         out["word_policy_config"] = (
-            capo_bedrock.types.guardrail_word_policy_config.redact_sensitive(
+            capo_bedrock.types.guardrail_word_policy_config._redact_sensitive(
                 value["word_policy_config"]
             )
         )
@@ -171,7 +171,7 @@ def redact_sensitive(value: UpdateGuardrailRequest) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_contextual_grounding_policy_config
 
         out["contextual_grounding_policy_config"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_policy_config.redact_sensitive(
+            capo_bedrock.types.guardrail_contextual_grounding_policy_config._redact_sensitive(
                 value["contextual_grounding_policy_config"]
             )
         )

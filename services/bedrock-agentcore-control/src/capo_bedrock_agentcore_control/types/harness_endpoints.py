@@ -11,7 +11,7 @@ HarnessEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HarnessEndpoints:
+def _deserialize_json(data: list) -> HarnessEndpoints:
     import capo_bedrock_agentcore_control.types.harness_endpoint
 
     out: HarnessEndpoints = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> HarnessEndpoints:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.harness_endpoint.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.harness_endpoint._deserialize_json(
+                item
+            )
         )
     return out

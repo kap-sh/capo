@@ -21,14 +21,14 @@ class DescribeSnapshotSchedulesOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeSnapshotSchedulesOutputMessage:
+def _deserialize_query(el: Element) -> DescribeSnapshotSchedulesOutputMessage:
     out: DescribeSnapshotSchedulesOutputMessage = {}  # type: ignore[typeddict-item]
     child_snapshot_schedules = el.find("SnapshotSchedules")
     if child_snapshot_schedules is not None:
         import capo_redshift.types.snapshot_schedule_list
 
         out["snapshot_schedules"] = (
-            capo_redshift.types.snapshot_schedule_list.deserialize_query(
+            capo_redshift.types.snapshot_schedule_list._deserialize_query(
                 child_snapshot_schedules
             )
         )

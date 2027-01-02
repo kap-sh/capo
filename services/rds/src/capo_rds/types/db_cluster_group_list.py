@@ -11,19 +11,19 @@ DBClusterGroupList: TypeAlias = list["capo_rds.types.db_cluster_group.DBClusterG
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupList:
+def _deserialize_query(el: Element) -> DBClusterGroupList:
     import capo_rds.types.db_cluster_group
 
     out: DBClusterGroupList = []
     for child in el.findall("DBClusterGroup"):
-        out.append(capo_rds.types.db_cluster_group.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterGroupList:
     import capo_rds.types.db_cluster_group
 
     out: DBClusterGroupList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_cluster_group.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_group._deserialize_query(child))
     return out

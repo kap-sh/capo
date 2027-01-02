@@ -11,18 +11,18 @@ RegionToRunIn: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegionToRunIn) -> str:
+def _serialize_aws_json_1_0(value: RegionToRunIn) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RegionToRunIn:
+def _deserialize_aws_json_1_0(data: str) -> RegionToRunIn:
     return cast(RegionToRunIn, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionToRunIn) -> str:
+def _serialize_cbor(value: RegionToRunIn) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RegionToRunIn:
+def _deserialize_cbor(data: str) -> RegionToRunIn:
     return cast(RegionToRunIn, data)

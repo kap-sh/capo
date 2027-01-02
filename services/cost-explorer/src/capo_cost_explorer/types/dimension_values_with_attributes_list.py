@@ -11,7 +11,7 @@ DimensionValuesWithAttributesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DimensionValuesWithAttributesList:
+def _deserialize_aws_json_1_1(data: list) -> DimensionValuesWithAttributesList:
     import capo_cost_explorer.types.dimension_values_with_attributes
 
     out: DimensionValuesWithAttributesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DimensionValuesWithAttributesList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.dimension_values_with_attributes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.dimension_values_with_attributes._deserialize_aws_json_1_1(
                 item
             )
         )

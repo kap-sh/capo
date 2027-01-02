@@ -11,7 +11,7 @@ ApplianceListMemberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplianceListMemberList:
+def _deserialize_json(data: list) -> ApplianceListMemberList:
     import capo_backup_external.types.appliance_list_member
 
     out: ApplianceListMemberList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ApplianceListMemberList:
         if item is None:
             continue
         out.append(
-            capo_backup_external.types.appliance_list_member.deserialize_json(item)
+            capo_backup_external.types.appliance_list_member._deserialize_json(item)
         )
     return out

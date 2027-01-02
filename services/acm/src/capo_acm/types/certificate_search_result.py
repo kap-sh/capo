@@ -22,7 +22,7 @@ class CertificateSearchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CertificateSearchResult:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateSearchResult:
     out: CertificateSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSearchResult:
         import capo_acm.types.x509_attributes
 
         out["x509_attributes"] = (
-            capo_acm.types.x509_attributes.deserialize_aws_json_1_1(
+            capo_acm.types.x509_attributes._deserialize_aws_json_1_1(
                 data["X509Attributes"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSearchResult:
         import capo_acm.types.certificate_metadata
 
         out["certificate_metadata"] = (
-            capo_acm.types.certificate_metadata.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_metadata._deserialize_aws_json_1_1(
                 data["CertificateMetadata"]
             )
         )

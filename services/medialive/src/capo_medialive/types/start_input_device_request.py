@@ -14,6 +14,6 @@ class StartInputDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInputDeviceRequest) -> dict:
+def _serialize_json(value: StartInputDeviceRequest) -> dict:
     out: dict = {}
     return out

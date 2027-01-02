@@ -8,6 +8,6 @@ class StopClockOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopClockOutput:
+def _deserialize_json(data: dict) -> StopClockOutput:
     out: StopClockOutput = {}  # type: ignore[typeddict-item]
     return out

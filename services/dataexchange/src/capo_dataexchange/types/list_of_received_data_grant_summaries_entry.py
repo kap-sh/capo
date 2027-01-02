@@ -11,7 +11,7 @@ ListOfReceivedDataGrantSummariesEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfReceivedDataGrantSummariesEntry:
+def _deserialize_json(data: list) -> ListOfReceivedDataGrantSummariesEntry:
     import capo_dataexchange.types.received_data_grant_summaries_entry
 
     out: ListOfReceivedDataGrantSummariesEntry = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListOfReceivedDataGrantSummariesEntry:
         if item is None:
             continue
         out.append(
-            capo_dataexchange.types.received_data_grant_summaries_entry.deserialize_json(
+            capo_dataexchange.types.received_data_grant_summaries_entry._deserialize_json(
                 item
             )
         )

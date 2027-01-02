@@ -26,7 +26,7 @@ class DescribeEnvironmentHealthRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEnvironmentHealthRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,6 +37,6 @@ def serialize_query(
     if "attribute_names" in value:
         import capo_elastic_beanstalk.types.environment_health_attributes
 
-        capo_elastic_beanstalk.types.environment_health_attributes.serialize_query(
+        capo_elastic_beanstalk.types.environment_health_attributes._serialize_query(
             value["attribute_names"], pairs, f"{key_prefix}AttributeNames"
         )

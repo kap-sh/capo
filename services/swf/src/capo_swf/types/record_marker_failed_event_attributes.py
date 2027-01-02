@@ -20,7 +20,7 @@ class RecordMarkerFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecordMarkerFailedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> RecordMarkerFailedEventAttributes:
     out: RecordMarkerFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("markerName") is not None:
         out["marker_name"] = data["markerName"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecordMarkerFailedEventAttributes:
         import capo_swf.types.record_marker_failed_cause
 
         out["cause"] = (
-            capo_swf.types.record_marker_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.record_marker_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

@@ -19,13 +19,13 @@ class ListSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubscriptionsResponse:
+def _deserialize_json(data: dict) -> ListSubscriptionsResponse:
     out: ListSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptions") is not None:
         import capo_iot_data_plane.types.subscription_list
 
         out["subscriptions"] = (
-            capo_iot_data_plane.types.subscription_list.deserialize_json(
+            capo_iot_data_plane.types.subscription_list._deserialize_json(
                 data["subscriptions"]
             )
         )

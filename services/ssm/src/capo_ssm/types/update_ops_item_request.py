@@ -62,7 +62,7 @@ class UpdateOpsItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
         import capo_ssm.types.ops_item_operational_data
 
         out["OperationalData"] = (
-            capo_ssm.types.ops_item_operational_data.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_operational_data._serialize_aws_json_1_1(
                 value["operational_data"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
         import capo_ssm.types.ops_item_ops_data_keys_list
 
         out["OperationalDataToDelete"] = (
-            capo_ssm.types.ops_item_ops_data_keys_list.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_ops_data_keys_list._serialize_aws_json_1_1(
                 value["operational_data_to_delete"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
         import capo_ssm.types.ops_item_notifications
 
         out["Notifications"] = (
-            capo_ssm.types.ops_item_notifications.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_notifications._serialize_aws_json_1_1(
                 value["notifications"]
             )
         )
@@ -96,14 +96,14 @@ def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
         import capo_ssm.types.related_ops_items
 
         out["RelatedOpsItems"] = (
-            capo_ssm.types.related_ops_items.serialize_aws_json_1_1(
+            capo_ssm.types.related_ops_items._serialize_aws_json_1_1(
                 value["related_ops_items"]
             )
         )
     if "status" in value:
         import capo_ssm.types.ops_item_status
 
-        out["Status"] = capo_ssm.types.ops_item_status.serialize_aws_json_1_1(
+        out["Status"] = capo_ssm.types.ops_item_status._serialize_aws_json_1_1(
             value["status"]
         )
     out["OpsItemId"] = value["ops_item_id"]
@@ -116,25 +116,25 @@ def serialize_aws_json_1_1(value: UpdateOpsItemRequest) -> dict:
     if "actual_start_time" in value:
         import capo_ssm.types.date_time
 
-        out["ActualStartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ActualStartTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["actual_start_time"]
         )
     if "actual_end_time" in value:
         import capo_ssm.types.date_time
 
-        out["ActualEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ActualEndTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["actual_end_time"]
         )
     if "planned_start_time" in value:
         import capo_ssm.types.date_time
 
-        out["PlannedStartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["PlannedStartTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["planned_start_time"]
         )
     if "planned_end_time" in value:
         import capo_ssm.types.date_time
 
-        out["PlannedEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["PlannedEndTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["planned_end_time"]
         )
     if "ops_item_arn" in value:

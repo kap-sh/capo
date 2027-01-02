@@ -11,14 +11,14 @@ MacOSVersionStringList: TypeAlias = list["capo_ec2.types.string.String"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MacOSVersionStringList:
+def _deserialize_ec2_query(el: Element) -> MacOSVersionStringList:
     out: MacOSVersionStringList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> MacOSVersionStringList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> MacOSVersionStringList:
     out: MacOSVersionStringList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

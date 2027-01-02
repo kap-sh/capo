@@ -26,7 +26,7 @@ class ImportSnapshotTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportSnapshotTask:
+def _deserialize_ec2_query(el: Element) -> ImportSnapshotTask:
     out: ImportSnapshotTask = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> ImportSnapshotTask:
         import capo_ec2.types.snapshot_task_detail
 
         out["snapshot_task_detail"] = (
-            capo_ec2.types.snapshot_task_detail.deserialize_ec2_query(
+            capo_ec2.types.snapshot_task_detail._deserialize_ec2_query(
                 child_snapshot_task_detail
             )
         )
@@ -47,17 +47,17 @@ def deserialize_ec2_query(el: Element) -> ImportSnapshotTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out
 
 
-def redact_sensitive(value: ImportSnapshotTask) -> dict[str, Any]:
+def _redact_sensitive(value: ImportSnapshotTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "snapshot_task_detail" in value:
         import capo_ec2.types.snapshot_task_detail
 
         out["snapshot_task_detail"] = (
-            capo_ec2.types.snapshot_task_detail.redact_sensitive(
+            capo_ec2.types.snapshot_task_detail._redact_sensitive(
                 value["snapshot_task_detail"]
             )
         )

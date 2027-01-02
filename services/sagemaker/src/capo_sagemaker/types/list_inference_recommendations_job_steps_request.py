@@ -32,7 +32,7 @@ class ListInferenceRecommendationsJobStepsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsRequest) -
         import capo_sagemaker.types.recommendation_job_status
 
         out["Status"] = (
-            capo_sagemaker.types.recommendation_job_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsRequest) -
         import capo_sagemaker.types.recommendation_step_type
 
         out["StepType"] = (
-            capo_sagemaker.types.recommendation_step_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_step_type._serialize_aws_json_1_1(
                 value["step_type"]
             )
         )

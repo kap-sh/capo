@@ -73,7 +73,7 @@ class TableReplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableReplication")
         )
         input_: capo_s3tables.types.delete_table_replication_request.DeleteTableReplicationRequest = {
@@ -125,7 +125,7 @@ class TableReplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateTableReplication")
         )
         input_: capo_s3tables.types.disassociate_table_replication_request.DisassociateTableReplicationRequest = {
@@ -178,7 +178,7 @@ class TableReplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableReplication")
         )
         input_: capo_s3tables.types.get_table_replication_request.GetTableReplicationRequest = {
@@ -228,7 +228,7 @@ class TableReplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableReplicationStatus")
         )
         input_: capo_s3tables.types.get_table_replication_status_request.GetTableReplicationStatusRequest = {
@@ -285,7 +285,7 @@ class TableReplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableReplication")
         )
         input_: capo_s3tables.types.put_table_replication_request.PutTableReplicationRequest = {
@@ -345,7 +345,7 @@ class AsyncTableReplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTableReplication")
         )
         input_: capo_s3tables.types.delete_table_replication_request.DeleteTableReplicationRequest = {
@@ -398,7 +398,7 @@ class AsyncTableReplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateTableReplication")
         )
         input_: capo_s3tables.types.disassociate_table_replication_request.DisassociateTableReplicationRequest = {
@@ -452,7 +452,7 @@ class AsyncTableReplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableReplication")
         )
         input_: capo_s3tables.types.get_table_replication_request.GetTableReplicationRequest = {
@@ -503,7 +503,7 @@ class AsyncTableReplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableReplicationStatus")
         )
         input_: capo_s3tables.types.get_table_replication_status_request.GetTableReplicationStatusRequest = {
@@ -561,7 +561,7 @@ class AsyncTableReplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableReplication")
         )
         input_: capo_s3tables.types.put_table_replication_request.PutTableReplicationRequest = {

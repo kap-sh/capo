@@ -32,7 +32,7 @@ class PutSolNetworkPackageContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSolNetworkPackageContentOutput:
+def _deserialize_json(data: dict) -> PutSolNetworkPackageContentOutput:
     out: PutSolNetworkPackageContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> PutSolNetworkPackageContentOutput:
     if data.get("vnfPkgIds") is not None:
         import capo_tnb.types.vnf_pkg_id_list
 
-        out["vnf_pkg_ids"] = capo_tnb.types.vnf_pkg_id_list.deserialize_json(
+        out["vnf_pkg_ids"] = capo_tnb.types.vnf_pkg_id_list._deserialize_json(
             data["vnfPkgIds"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PutSolNetworkPackageContentOutput:
         import capo_tnb.types.put_sol_network_package_content_metadata
 
         out["metadata"] = (
-            capo_tnb.types.put_sol_network_package_content_metadata.deserialize_json(
+            capo_tnb.types.put_sol_network_package_content_metadata._deserialize_json(
                 data["metadata"]
             )
         )

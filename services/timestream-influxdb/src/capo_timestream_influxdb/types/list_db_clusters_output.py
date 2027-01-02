@@ -17,13 +17,13 @@ class ListDbClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDbClustersOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListDbClustersOutput:
     out: ListDbClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_timestream_influxdb.types.db_cluster_summary_list
 
         out["items"] = (
-            capo_timestream_influxdb.types.db_cluster_summary_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_cluster_summary_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

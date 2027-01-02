@@ -28,14 +28,14 @@ class UpdateLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLayoutRequest) -> dict:
+def _serialize_json(value: UpdateLayoutRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "content" in value:
         import capo_connectcases.types.layout_content
 
-        out["content"] = capo_connectcases.types.layout_content.serialize_json(
+        out["content"] = capo_connectcases.types.layout_content._serialize_json(
             value["content"]
         )
     return out

@@ -31,7 +31,7 @@ class ReviewActionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReviewActionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ReviewActionDetail:
     out: ReviewActionDetail = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:
         out["action_id"] = data["ActionId"]
@@ -44,13 +44,13 @@ def deserialize_aws_json_1_1(data: dict) -> ReviewActionDetail:
     if data.get("Status") is not None:
         import capo_mturk.types.review_action_status
 
-        out["status"] = capo_mturk.types.review_action_status.deserialize_aws_json_1_1(
+        out["status"] = capo_mturk.types.review_action_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CompleteTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["complete_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["complete_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["CompleteTime"]
         )
     if data.get("Result") is not None:

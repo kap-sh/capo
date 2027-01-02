@@ -19,13 +19,13 @@ class ListAllowedRepositoriesForGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAllowedRepositoriesForGroupResult:
+def _deserialize_json(data: dict) -> ListAllowedRepositoriesForGroupResult:
     out: ListAllowedRepositoriesForGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("allowedRepositories") is not None:
         import capo_codeartifact.types.repository_name_list
 
         out["allowed_repositories"] = (
-            capo_codeartifact.types.repository_name_list.deserialize_json(
+            capo_codeartifact.types.repository_name_list._deserialize_json(
                 data["allowedRepositories"]
             )
         )

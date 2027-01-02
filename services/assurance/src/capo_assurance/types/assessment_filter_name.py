@@ -13,5 +13,5 @@ AssessmentFilterName: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentFilterName) -> str:
+def _serialize_cbor(value: AssessmentFilterName) -> str:
     return value

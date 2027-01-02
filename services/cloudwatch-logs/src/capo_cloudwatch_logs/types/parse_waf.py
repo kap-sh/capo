@@ -14,14 +14,14 @@ class ParseWAF(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParseWAF) -> dict:
+def _serialize_aws_json_1_1(value: ParseWAF) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParseWAF:
+def _deserialize_aws_json_1_1(data: dict) -> ParseWAF:
     out: ParseWAF = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

@@ -30,7 +30,7 @@ class AwsEc2NetworkInterfaceAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfaceAttachment) -> dict:
+def _serialize_json(value: AwsEc2NetworkInterfaceAttachment) -> dict:
     out: dict = {}
     if "attach_time" in value:
         out["AttachTime"] = value["attach_time"]
@@ -49,7 +49,7 @@ def serialize_json(value: AwsEc2NetworkInterfaceAttachment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceAttachment:
+def _deserialize_json(data: dict) -> AwsEc2NetworkInterfaceAttachment:
     out: AwsEc2NetworkInterfaceAttachment = {}  # type: ignore[typeddict-item]
     if data.get("AttachTime") is not None:
         out["attach_time"] = data["AttachTime"]

@@ -27,11 +27,11 @@ class AcceptConnectionProposalRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptConnectionProposalRequest) -> dict:
+def _serialize_aws_json_1_0(value: AcceptConnectionProposalRequest) -> dict:
     out: dict = {}
     import capo_interconnect.types.attach_point
 
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_aws_json_1_0(
+    out["attachPoint"] = capo_interconnect.types.attach_point._serialize_aws_json_1_0(
         value["attach_point"]
     )
     out["activationKey"] = value["activation_key"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: AcceptConnectionProposalRequest) -> dict:
     if "tags" in value:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_interconnect.types.tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:
@@ -49,11 +49,11 @@ def serialize_aws_json_1_0(value: AcceptConnectionProposalRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptConnectionProposalRequest) -> dict:
+def _serialize_cbor(value: AcceptConnectionProposalRequest) -> dict:
     out: dict = {}
     import capo_interconnect.types.attach_point
 
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_cbor(
+    out["attachPoint"] = capo_interconnect.types.attach_point._serialize_cbor(
         value["attach_point"]
     )
     out["activationKey"] = value["activation_key"]
@@ -62,13 +62,13 @@ def serialize_cbor(value: AcceptConnectionProposalRequest) -> dict:
     if "tags" in value:
         import capo_interconnect.types.tag_map
 
-        out["tags"] = capo_interconnect.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_interconnect.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: AcceptConnectionProposalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptConnectionProposalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "activation_key" in value:
         out["activation_key"] = "*** Sensitive Data Redacted ***"

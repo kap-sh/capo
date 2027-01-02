@@ -29,25 +29,25 @@ class UpdateImageSetMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateImageSetMetadataRequest) -> dict:
+def _serialize_json(value: UpdateImageSetMetadataRequest) -> dict:
     out: dict = {}
     import capo_medical_imaging.types.metadata_updates
 
     out["updateImageSetMetadataUpdates"] = (
-        capo_medical_imaging.types.metadata_updates.serialize_json(
+        capo_medical_imaging.types.metadata_updates._serialize_json(
             value["update_image_set_metadata_updates"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateImageSetMetadataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateImageSetMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_image_set_metadata_updates" in value:
         import capo_medical_imaging.types.metadata_updates
 
         out["update_image_set_metadata_updates"] = (
-            capo_medical_imaging.types.metadata_updates.redact_sensitive(
+            capo_medical_imaging.types.metadata_updates._redact_sensitive(
                 value["update_image_set_metadata_updates"]
             )
         )

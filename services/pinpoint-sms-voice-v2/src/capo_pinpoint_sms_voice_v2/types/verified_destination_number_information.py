@@ -29,7 +29,7 @@ class VerifiedDestinationNumberInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VerifiedDestinationNumberInformation:
+def _deserialize_aws_json_1_0(data: dict) -> VerifiedDestinationNumberInformation:
     out: VerifiedDestinationNumberInformation = {}  # type: ignore[typeddict-item]
     if data.get("VerifiedDestinationNumberArn") is not None:
         out["verified_destination_number_arn"] = data["VerifiedDestinationNumberArn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> VerifiedDestinationNumberInformation
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

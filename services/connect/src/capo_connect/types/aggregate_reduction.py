@@ -14,22 +14,22 @@ class AggregateReduction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregateReduction) -> dict:
+def _serialize_json(value: AggregateReduction) -> dict:
     out: dict = {}
     import capo_connect.types.event_aggregate_list
 
-    out["Aggregates"] = capo_connect.types.event_aggregate_list.serialize_json(
+    out["Aggregates"] = capo_connect.types.event_aggregate_list._serialize_json(
         value["aggregates"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AggregateReduction:
+def _deserialize_json(data: dict) -> AggregateReduction:
     out: AggregateReduction = {}  # type: ignore[typeddict-item]
     if data.get("Aggregates") is not None:
         import capo_connect.types.event_aggregate_list
 
-        out["aggregates"] = capo_connect.types.event_aggregate_list.deserialize_json(
+        out["aggregates"] = capo_connect.types.event_aggregate_list._deserialize_json(
             data["Aggregates"]
         )
     else:

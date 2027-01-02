@@ -55,7 +55,7 @@ class DisableDNSViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableDNSViewOutput:
+def _deserialize_json(data: dict) -> DisableDNSViewOutput:
     out: DisableDNSViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.dns_sec_validation_type
 
         out["dnssec_validation"] = (
-            capo_route53globalresolver.types.dns_sec_validation_type.deserialize_json(
+            capo_route53globalresolver.types.dns_sec_validation_type._deserialize_json(
                 data["dnssecValidation"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.edns_client_subnet_type
 
         out["edns_client_subnet"] = (
-            capo_route53globalresolver.types.edns_client_subnet_type.deserialize_json(
+            capo_route53globalresolver.types.edns_client_subnet_type._deserialize_json(
                 data["ednsClientSubnet"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.firewall_rules_fail_open_type
 
         out["firewall_rules_fail_open"] = (
-            capo_route53globalresolver.types.firewall_rules_fail_open_type.deserialize_json(
+            capo_route53globalresolver.types.firewall_rules_fail_open_type._deserialize_json(
                 data["firewallRulesFailOpen"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> DisableDNSViewOutput:
         import capo_route53globalresolver.types.profile_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.profile_resource_status.deserialize_json(
+            capo_route53globalresolver.types.profile_resource_status._deserialize_json(
                 data["status"]
             )
         )

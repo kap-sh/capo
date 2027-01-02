@@ -21,13 +21,13 @@ class PutRetentionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutRetentionSettingsResponse:
+def _deserialize_json(data: dict) -> PutRetentionSettingsResponse:
     out: PutRetentionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RetentionSettings") is not None:
         import capo_chime.types.retention_settings
 
         out["retention_settings"] = (
-            capo_chime.types.retention_settings.deserialize_json(
+            capo_chime.types.retention_settings._deserialize_json(
                 data["RetentionSettings"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> PutRetentionSettingsResponse:
         import capo_chime.types.iso8601_timestamp
 
         out["initiate_deletion_timestamp"] = (
-            capo_chime.types.iso8601_timestamp.deserialize_json(
+            capo_chime.types.iso8601_timestamp._deserialize_json(
                 data["InitiateDeletionTimestamp"]
             )
         )

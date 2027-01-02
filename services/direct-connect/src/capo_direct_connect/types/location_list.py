@@ -9,24 +9,24 @@ LocationList: TypeAlias = list["capo_direct_connect.types.location.Location"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LocationList:
+def _deserialize_aws_json_1_1(data: list) -> LocationList:
     import capo_direct_connect.types.location
 
     out: LocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.location.deserialize_aws_json_1_1(item))
+        out.append(capo_direct_connect.types.location._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LocationList:
+def _deserialize_cbor(data: list) -> LocationList:
     import capo_direct_connect.types.location
 
     out: LocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.location.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.location._deserialize_cbor(item))
     return out

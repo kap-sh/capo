@@ -364,7 +364,7 @@ class S3ControlClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[S3ControlClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -433,7 +433,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAccessGrantsIdentityCenter")
         )
         input_: capo_s3_control.types.associate_access_grants_identity_center_request.AssociateAccessGrantsIdentityCenterRequest = {
@@ -498,7 +498,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessGrant")
         )
         input_: capo_s3_control.types.create_access_grant_request.CreateAccessGrantRequest = {
@@ -561,7 +561,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessGrantsInstance")
         )
         input_: capo_s3_control.types.create_access_grants_instance_request.CreateAccessGrantsInstanceRequest = {
@@ -615,7 +615,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessGrantsLocation")
         )
         input_: capo_s3_control.types.create_access_grants_location_request.CreateAccessGrantsLocationRequest = {
@@ -683,7 +683,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPoint")
         )
         input_: capo_s3_control.types.create_access_point_request.CreateAccessPointRequest = {
@@ -745,7 +745,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPointForObjectLambda")
         )
         input_: capo_s3_control.types.create_access_point_for_object_lambda_request.CreateAccessPointForObjectLambdaRequest = {
@@ -823,7 +823,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBucket")
         )
         input_: capo_s3_control.types.create_bucket_request.CreateBucketRequest = {
@@ -917,7 +917,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_s3_control.types.create_job_request.CreateJobRequest = {
@@ -984,7 +984,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultiRegionAccessPoint")
         )
         input_: capo_s3_control.types.create_multi_region_access_point_request.CreateMultiRegionAccessPointRequest = {
@@ -1034,7 +1034,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStorageLensGroup")
         )
         input_: capo_s3_control.types.create_storage_lens_group_request.CreateStorageLensGroupRequest = {
@@ -1081,7 +1081,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessGrant")
         )
         input_: capo_s3_control.types.delete_access_grant_request.DeleteAccessGrantRequest = {
@@ -1124,7 +1124,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessGrantsInstance")
         )
         input_: capo_s3_control.types.delete_access_grants_instance_request.DeleteAccessGrantsInstanceRequest = {
@@ -1166,7 +1166,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteAccessGrantsInstanceResourcePolicy"),
         )
@@ -1211,7 +1211,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessGrantsLocation")
         )
         input_: capo_s3_control.types.delete_access_grants_location_request.DeleteAccessGrantsLocationRequest = {
@@ -1256,7 +1256,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPoint")
         )
         input_: capo_s3_control.types.delete_access_point_request.DeleteAccessPointRequest = {
@@ -1301,7 +1301,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPointForObjectLambda")
         )
         input_: capo_s3_control.types.delete_access_point_for_object_lambda_request.DeleteAccessPointForObjectLambdaRequest = {
@@ -1346,7 +1346,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPointPolicy")
         )
         input_: capo_s3_control.types.delete_access_point_policy_request.DeleteAccessPointPolicyRequest = {
@@ -1391,7 +1391,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPointPolicyForObjectLambda")
         )
         input_: capo_s3_control.types.delete_access_point_policy_for_object_lambda_request.DeleteAccessPointPolicyForObjectLambdaRequest = {
@@ -1436,7 +1436,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPointScope")
         )
         input_: capo_s3_control.types.delete_access_point_scope_request.DeleteAccessPointScopeRequest = {
@@ -1481,7 +1481,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucket")
         )
         input_: capo_s3_control.types.delete_bucket_request.DeleteBucketRequest = {
@@ -1526,7 +1526,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketLifecycleConfiguration")
         )
         input_: capo_s3_control.types.delete_bucket_lifecycle_configuration_request.DeleteBucketLifecycleConfigurationRequest = {
@@ -1571,7 +1571,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketPolicy")
         )
         input_: capo_s3_control.types.delete_bucket_policy_request.DeleteBucketPolicyRequest = {
@@ -1616,7 +1616,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketReplication")
         )
         input_: capo_s3_control.types.delete_bucket_replication_request.DeleteBucketReplicationRequest = {
@@ -1661,7 +1661,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBucketTagging")
         )
         input_: capo_s3_control.types.delete_bucket_tagging_request.DeleteBucketTaggingRequest = {
@@ -1711,7 +1711,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJobTagging")
         )
         input_: capo_s3_control.types.delete_job_tagging_request.DeleteJobTaggingRequest = {
@@ -1762,7 +1762,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMultiRegionAccessPoint")
         )
         input_: capo_s3_control.types.delete_multi_region_access_point_request.DeleteMultiRegionAccessPointRequest = {
@@ -1808,7 +1808,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublicAccessBlock")
         )
         input_: capo_s3_control.types.delete_public_access_block_request.DeletePublicAccessBlockRequest = {
@@ -1852,7 +1852,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageLensConfiguration")
         )
         input_: capo_s3_control.types.delete_storage_lens_configuration_request.DeleteStorageLensConfigurationRequest = {
@@ -1899,7 +1899,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageLensConfigurationTagging")
         )
         input_: capo_s3_control.types.delete_storage_lens_configuration_tagging_request.DeleteStorageLensConfigurationTaggingRequest = {
@@ -1944,7 +1944,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageLensGroup")
         )
         input_: capo_s3_control.types.delete_storage_lens_group_request.DeleteStorageLensGroupRequest = {
@@ -1995,7 +1995,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJob")
         )
         input_: capo_s3_control.types.describe_job_request.DescribeJobRequest = {
@@ -2042,7 +2042,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeMultiRegionAccessPointOperation"),
         )
@@ -2086,7 +2086,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DissociateAccessGrantsIdentityCenter")
         )
         input_: capo_s3_control.types.dissociate_access_grants_identity_center_request.DissociateAccessGrantsIdentityCenterRequest = {
@@ -2132,7 +2132,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrant")
         )
         input_: capo_s3_control.types.get_access_grant_request.GetAccessGrantRequest = {
@@ -2177,7 +2177,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrantsInstance")
         )
         input_: capo_s3_control.types.get_access_grants_instance_request.GetAccessGrantsInstanceRequest = {
@@ -2223,7 +2223,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrantsInstanceForPrefix")
         )
         input_: capo_s3_control.types.get_access_grants_instance_for_prefix_request.GetAccessGrantsInstanceForPrefixRequest = {
@@ -2268,7 +2268,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrantsInstanceResourcePolicy")
         )
         input_: capo_s3_control.types.get_access_grants_instance_resource_policy_request.GetAccessGrantsInstanceResourcePolicyRequest = {
@@ -2314,7 +2314,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGrantsLocation")
         )
         input_: capo_s3_control.types.get_access_grants_location_request.GetAccessGrantsLocationRequest = {
@@ -2361,7 +2361,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPoint")
         )
         input_: capo_s3_control.types.get_access_point_request.GetAccessPointRequest = {
@@ -2408,7 +2408,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccessPointConfigurationForObjectLambda"),
         )
@@ -2456,7 +2456,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPointForObjectLambda")
         )
         input_: capo_s3_control.types.get_access_point_for_object_lambda_request.GetAccessPointForObjectLambdaRequest = {
@@ -2503,7 +2503,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPointPolicy")
         )
         input_: capo_s3_control.types.get_access_point_policy_request.GetAccessPointPolicyRequest = {
@@ -2550,7 +2550,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPointPolicyForObjectLambda")
         )
         input_: capo_s3_control.types.get_access_point_policy_for_object_lambda_request.GetAccessPointPolicyForObjectLambdaRequest = {
@@ -2597,7 +2597,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPointPolicyStatus")
         )
         input_: capo_s3_control.types.get_access_point_policy_status_request.GetAccessPointPolicyStatusRequest = {
@@ -2644,7 +2644,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccessPointPolicyStatusForObjectLambda"),
         )
@@ -2694,7 +2694,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPointScope")
         )
         input_: capo_s3_control.types.get_access_point_scope_request.GetAccessPointScopeRequest = {
@@ -2741,7 +2741,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucket")
         )
         input_: capo_s3_control.types.get_bucket_request.GetBucketRequest = {
@@ -2788,7 +2788,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketLifecycleConfiguration")
         )
         input_: capo_s3_control.types.get_bucket_lifecycle_configuration_request.GetBucketLifecycleConfigurationRequest = {
@@ -2835,7 +2835,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketPolicy")
         )
         input_: capo_s3_control.types.get_bucket_policy_request.GetBucketPolicyRequest = {
@@ -2884,7 +2884,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketReplication")
         )
         input_: capo_s3_control.types.get_bucket_replication_request.GetBucketReplicationRequest = {
@@ -2931,7 +2931,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketTagging")
         )
         input_: capo_s3_control.types.get_bucket_tagging_request.GetBucketTaggingRequest = {
@@ -2978,7 +2978,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBucketVersioning")
         )
         input_: capo_s3_control.types.get_bucket_versioning_request.GetBucketVersioningRequest = {
@@ -3050,9 +3050,11 @@ class S3ControlClient:
         ) -> dict[str, Any]:
             import capo_s3_control.types.get_data_access_result
 
-            return capo_s3_control.types.get_data_access_result.redact_sensitive(output)
+            return capo_s3_control.types.get_data_access_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataAccess", redact_output=_redact_output),
         )
@@ -3114,7 +3116,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobTagging")
         )
         input_: capo_s3_control.types.get_job_tagging_request.GetJobTaggingRequest = {
@@ -3161,7 +3163,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMultiRegionAccessPoint")
         )
         input_: capo_s3_control.types.get_multi_region_access_point_request.GetMultiRegionAccessPointRequest = {
@@ -3208,7 +3210,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMultiRegionAccessPointPolicy")
         )
         input_: capo_s3_control.types.get_multi_region_access_point_policy_request.GetMultiRegionAccessPointPolicyRequest = {
@@ -3255,7 +3257,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMultiRegionAccessPointPolicyStatus")
         )
         input_: capo_s3_control.types.get_multi_region_access_point_policy_status_request.GetMultiRegionAccessPointPolicyStatusRequest = {
@@ -3302,7 +3304,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMultiRegionAccessPointRoutes")
         )
         input_: capo_s3_control.types.get_multi_region_access_point_routes_request.GetMultiRegionAccessPointRoutesRequest = {
@@ -3348,7 +3350,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicAccessBlock")
         )
         input_: capo_s3_control.types.get_public_access_block_request.GetPublicAccessBlockRequest = {
@@ -3394,7 +3396,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageLensConfiguration")
         )
         input_: capo_s3_control.types.get_storage_lens_configuration_request.GetStorageLensConfigurationRequest = {
@@ -3441,7 +3443,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageLensConfigurationTagging")
         )
         input_: capo_s3_control.types.get_storage_lens_configuration_tagging_request.GetStorageLensConfigurationTaggingRequest = {
@@ -3490,7 +3492,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageLensGroup")
         )
         input_: capo_s3_control.types.get_storage_lens_group_request.GetStorageLensGroupRequest = {
@@ -3555,7 +3557,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessGrants")
         )
         input_: capo_s3_control.types.list_access_grants_request.ListAccessGrantsRequest = {
@@ -3657,7 +3659,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessGrantsInstances")
         )
         input_: capo_s3_control.types.list_access_grants_instances_request.ListAccessGrantsInstancesRequest = {
@@ -3737,7 +3739,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessGrantsLocations")
         )
         input_: capo_s3_control.types.list_access_grants_locations_request.ListAccessGrantsLocationsRequest = {
@@ -3829,7 +3831,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPoints")
         )
         input_: capo_s3_control.types.list_access_points_request.ListAccessPointsRequest = {
@@ -3927,7 +3929,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPointsForDirectoryBuckets")
         )
         input_: capo_s3_control.types.list_access_points_for_directory_buckets_request.ListAccessPointsForDirectoryBucketsRequest = {
@@ -4013,7 +4015,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPointsForObjectLambda")
         )
         input_: capo_s3_control.types.list_access_points_for_object_lambda_request.ListAccessPointsForObjectLambdaRequest = {
@@ -4103,7 +4105,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCallerAccessGrants")
         )
         input_: capo_s3_control.types.list_caller_access_grants_request.ListCallerAccessGrantsRequest = {
@@ -4204,7 +4206,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_s3_control.types.list_jobs_request.ListJobsRequest = {
@@ -4288,7 +4290,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultiRegionAccessPoints")
         )
         input_: capo_s3_control.types.list_multi_region_access_points_request.ListMultiRegionAccessPointsRequest = {
@@ -4370,7 +4372,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegionalBuckets")
         )
         input_: capo_s3_control.types.list_regional_buckets_request.ListRegionalBucketsRequest = {
@@ -4452,7 +4454,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStorageLensConfigurations")
         )
         input_: capo_s3_control.types.list_storage_lens_configurations_request.ListStorageLensConfigurationsRequest = {
@@ -4524,7 +4526,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStorageLensGroups")
         )
         input_: capo_s3_control.types.list_storage_lens_groups_request.ListStorageLensGroupsRequest = {
@@ -4596,7 +4598,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_s3_control.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4647,7 +4649,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessGrantsInstanceResourcePolicy")
         )
         input_: capo_s3_control.types.put_access_grants_instance_resource_policy_request.PutAccessGrantsInstanceResourcePolicyRequest = {
@@ -4696,7 +4698,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutAccessPointConfigurationForObjectLambda"),
         )
@@ -4745,7 +4747,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessPointPolicy")
         )
         input_: capo_s3_control.types.put_access_point_policy_request.PutAccessPointPolicyRequest = {
@@ -4793,7 +4795,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessPointPolicyForObjectLambda")
         )
         input_: capo_s3_control.types.put_access_point_policy_for_object_lambda_request.PutAccessPointPolicyForObjectLambdaRequest = {
@@ -4841,7 +4843,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessPointScope")
         )
         input_: capo_s3_control.types.put_access_point_scope_request.PutAccessPointScopeRequest = {
@@ -4891,7 +4893,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketLifecycleConfiguration")
         )
         input_: capo_s3_control.types.put_bucket_lifecycle_configuration_request.PutBucketLifecycleConfigurationRequest = {
@@ -4944,7 +4946,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketPolicy")
         )
         input_: capo_s3_control.types.put_bucket_policy_request.PutBucketPolicyRequest = {
@@ -4996,7 +4998,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketReplication")
         )
         input_: capo_s3_control.types.put_bucket_replication_request.PutBucketReplicationRequest = {
@@ -5044,7 +5046,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketTagging")
         )
         input_: capo_s3_control.types.put_bucket_tagging_request.PutBucketTaggingRequest = {
@@ -5094,7 +5096,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBucketVersioning")
         )
         input_: capo_s3_control.types.put_bucket_versioning_request.PutBucketVersioningRequest = {
@@ -5150,7 +5152,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutJobTagging")
         )
         input_: capo_s3_control.types.put_job_tagging_request.PutJobTaggingRequest = {
@@ -5202,7 +5204,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMultiRegionAccessPointPolicy")
         )
         input_: capo_s3_control.types.put_multi_region_access_point_policy_request.PutMultiRegionAccessPointPolicyRequest = {
@@ -5250,7 +5252,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPublicAccessBlock")
         )
         input_: capo_s3_control.types.put_public_access_block_request.PutPublicAccessBlockRequest = {
@@ -5301,7 +5303,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutStorageLensConfiguration")
         )
         input_: capo_s3_control.types.put_storage_lens_configuration_request.PutStorageLensConfigurationRequest = {
@@ -5353,7 +5355,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutStorageLensConfigurationTagging")
         )
         input_: capo_s3_control.types.put_storage_lens_configuration_tagging_request.PutStorageLensConfigurationTaggingRequest = {
@@ -5403,7 +5405,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitMultiRegionAccessPointRoutes")
         )
         input_: capo_s3_control.types.submit_multi_region_access_point_routes_request.SubmitMultiRegionAccessPointRoutesRequest = {
@@ -5453,7 +5455,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_s3_control.types.tag_resource_request.TagResourceRequest = {
@@ -5503,7 +5505,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_s3_control.types.untag_resource_request.UntagResourceRequest = {
@@ -5553,7 +5555,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessGrantsLocation")
         )
         input_: capo_s3_control.types.update_access_grants_location_request.UpdateAccessGrantsLocationRequest = {
@@ -5607,7 +5609,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobPriority")
         )
         input_: capo_s3_control.types.update_job_priority_request.UpdateJobPriorityRequest = {
@@ -5666,7 +5668,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobStatus")
         )
         input_: capo_s3_control.types.update_job_status_request.UpdateJobStatusRequest = {
@@ -5716,7 +5718,7 @@ class S3ControlClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStorageLensGroup")
         )
         input_: capo_s3_control.types.update_storage_lens_group_request.UpdateStorageLensGroupRequest = {

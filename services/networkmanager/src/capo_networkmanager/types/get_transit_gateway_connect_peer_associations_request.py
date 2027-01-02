@@ -25,6 +25,6 @@ class GetTransitGatewayConnectPeerAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransitGatewayConnectPeerAssociationsRequest) -> dict:
+def _serialize_json(value: GetTransitGatewayConnectPeerAssociationsRequest) -> dict:
     out: dict = {}
     return out

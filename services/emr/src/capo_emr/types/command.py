@@ -19,7 +19,7 @@ class Command(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Command:
+def _deserialize_aws_json_1_1(data: dict) -> Command:
     out: Command = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -28,5 +28,5 @@ def deserialize_aws_json_1_1(data: dict) -> Command:
     if data.get("Args") is not None:
         import capo_emr.types.string_list
 
-        out["args"] = capo_emr.types.string_list.deserialize_aws_json_1_1(data["Args"])
+        out["args"] = capo_emr.types.string_list._deserialize_aws_json_1_1(data["Args"])
     return out

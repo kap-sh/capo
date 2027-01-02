@@ -10,9 +10,9 @@ DvbSubDestinationTeletextGridControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationTeletextGridControl) -> str:
+def _serialize_json(value: DvbSubDestinationTeletextGridControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubDestinationTeletextGridControl:
+def _deserialize_json(data: str) -> DvbSubDestinationTeletextGridControl:
     return cast(DvbSubDestinationTeletextGridControl, data)

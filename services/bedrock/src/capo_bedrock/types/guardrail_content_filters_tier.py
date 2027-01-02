@@ -14,13 +14,13 @@ class GuardrailContentFiltersTier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailContentFiltersTier:
+def _deserialize_json(data: dict) -> GuardrailContentFiltersTier:
     out: GuardrailContentFiltersTier = {}  # type: ignore[typeddict-item]
     if data.get("tierName") is not None:
         import capo_bedrock.types.guardrail_content_filters_tier_name
 
         out["tier_name"] = (
-            capo_bedrock.types.guardrail_content_filters_tier_name.deserialize_json(
+            capo_bedrock.types.guardrail_content_filters_tier_name._deserialize_json(
                 data["tierName"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GuardrailContentFiltersTier:
     return out
 
 
-def redact_sensitive(value: GuardrailContentFiltersTier) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContentFiltersTier) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tier_name" in value:
         out["tier_name"] = "*** Sensitive Data Redacted ***"

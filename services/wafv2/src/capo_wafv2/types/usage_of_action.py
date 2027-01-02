@@ -9,9 +9,9 @@ UsageOfAction: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageOfAction) -> str:
+def _serialize_aws_json_1_1(value: UsageOfAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UsageOfAction:
+def _deserialize_aws_json_1_1(data: str) -> UsageOfAction:
     return cast(UsageOfAction, data)

@@ -12,18 +12,18 @@ EndpointStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointStatus) -> str:
+def _serialize_aws_json_1_1(value: EndpointStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EndpointStatus:
+def _deserialize_aws_json_1_1(data: str) -> EndpointStatus:
     return cast(EndpointStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EndpointStatus) -> str:
+def _serialize_cbor(value: EndpointStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EndpointStatus:
+def _deserialize_cbor(data: str) -> EndpointStatus:
     return cast(EndpointStatus, data)

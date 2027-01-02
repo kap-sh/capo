@@ -18,7 +18,7 @@ class SupportedRegionDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SupportedRegionDetail:
+def _deserialize_ec2_query(el: Element) -> SupportedRegionDetail:
     out: SupportedRegionDetail = {}  # type: ignore[typeddict-item]
     child_region = el.find("region")
     if child_region is not None:

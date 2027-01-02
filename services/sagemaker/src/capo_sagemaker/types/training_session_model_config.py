@@ -17,7 +17,7 @@ class TrainingSessionModelConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingSessionModelConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrainingSessionModelConfig) -> dict:
     out: dict = {}
     if "base_model_arn" in value:
         out["BaseModelArn"] = value["base_model_arn"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: TrainingSessionModelConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingSessionModelConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingSessionModelConfig:
     out: TrainingSessionModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("BaseModelArn") is not None:
         out["base_model_arn"] = data["BaseModelArn"]

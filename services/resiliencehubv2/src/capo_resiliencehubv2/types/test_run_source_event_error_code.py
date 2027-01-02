@@ -10,5 +10,5 @@ TestRunSourceEventErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestRunSourceEventErrorCode:
+def _deserialize_json(data: str) -> TestRunSourceEventErrorCode:
     return cast(TestRunSourceEventErrorCode, data)

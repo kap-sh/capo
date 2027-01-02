@@ -27,7 +27,7 @@ class GlobalReplicationGroupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalReplicationGroupMember:
+def _deserialize_query(el: Element) -> GlobalReplicationGroupMember:
     out: GlobalReplicationGroupMember = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")
     if child_replication_group_id is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> GlobalReplicationGroupMember:
         import capo_elasticache.types.automatic_failover_status
 
         out["automatic_failover"] = (
-            capo_elasticache.types.automatic_failover_status.deserialize_query(
+            capo_elasticache.types.automatic_failover_status._deserialize_query(
                 child_automatic_failover
             )
         )

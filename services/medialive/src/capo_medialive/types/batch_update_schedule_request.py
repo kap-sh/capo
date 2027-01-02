@@ -24,13 +24,13 @@ class BatchUpdateScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateScheduleRequest) -> dict:
+def _serialize_json(value: BatchUpdateScheduleRequest) -> dict:
     out: dict = {}
     if "creates" in value:
         import capo_medialive.types.batch_schedule_action_create_request
 
         out["creates"] = (
-            capo_medialive.types.batch_schedule_action_create_request.serialize_json(
+            capo_medialive.types.batch_schedule_action_create_request._serialize_json(
                 value["creates"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_json(value: BatchUpdateScheduleRequest) -> dict:
         import capo_medialive.types.batch_schedule_action_delete_request
 
         out["deletes"] = (
-            capo_medialive.types.batch_schedule_action_delete_request.serialize_json(
+            capo_medialive.types.batch_schedule_action_delete_request._serialize_json(
                 value["deletes"]
             )
         )

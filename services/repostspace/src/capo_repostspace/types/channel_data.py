@@ -40,7 +40,7 @@ class ChannelData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelData:
+def _deserialize_json(data: dict) -> ChannelData:
     out: ChannelData = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ChannelData:
     if data.get("channelStatus") is not None:
         import capo_repostspace.types.channel_status
 
-        out["channel_status"] = capo_repostspace.types.channel_status.deserialize_json(
+        out["channel_status"] = capo_repostspace.types.channel_status._deserialize_json(
             data["channelStatus"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ChannelData:
     return out
 
 
-def redact_sensitive(value: ChannelData) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_name" in value:
         out["channel_name"] = "*** Sensitive Data Redacted ***"

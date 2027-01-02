@@ -75,7 +75,7 @@ class LoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
+def _deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
     out: LoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("dnsName") is not None:
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.load_balancer_state
 
         out["state"] = (
-            capo_lightsail.types.load_balancer_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
@@ -125,14 +125,14 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.load_balancer_protocol
 
         out["protocol"] = (
-            capo_lightsail.types.load_balancer_protocol.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_protocol._deserialize_aws_json_1_1(
                 data["protocol"]
             )
         )
     if data.get("publicPorts") is not None:
         import capo_lightsail.types.port_list
 
-        out["public_ports"] = capo_lightsail.types.port_list.deserialize_aws_json_1_1(
+        out["public_ports"] = capo_lightsail.types.port_list._deserialize_aws_json_1_1(
             data["publicPorts"]
         )
     if data.get("healthCheckPath") is not None:
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.instance_health_summary_list
 
         out["instance_health_summary"] = (
-            capo_lightsail.types.instance_health_summary_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_health_summary_list._deserialize_aws_json_1_1(
                 data["instanceHealthSummary"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.load_balancer_tls_certificate_summary_list
 
         out["tls_certificate_summaries"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_summary_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_summary_list._deserialize_aws_json_1_1(
                 data["tlsCertificateSummaries"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.load_balancer_configuration_options
 
         out["configuration_options"] = (
-            capo_lightsail.types.load_balancer_configuration_options.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_configuration_options._deserialize_aws_json_1_1(
                 data["configurationOptions"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancer:
         import capo_lightsail.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_lightsail.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.ip_address_type._deserialize_aws_json_1_1(
                 data["ipAddressType"]
             )
         )

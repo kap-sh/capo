@@ -48,7 +48,7 @@ class CreatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePortalRequest) -> dict:
+def _serialize_json(value: CreatePortalRequest) -> dict:
     out: dict = {}
     out["portalName"] = value["portal_name"]
     if "portal_description" in value:
@@ -59,18 +59,18 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     if "portal_logo_image_file" in value:
         import capo_iotsitewise.types.image_file
 
-        out["portalLogoImageFile"] = capo_iotsitewise.types.image_file.serialize_json(
+        out["portalLogoImageFile"] = capo_iotsitewise.types.image_file._serialize_json(
             value["portal_logo_image_file"]
         )
     out["roleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     if "portal_auth_mode" in value:
         import capo_iotsitewise.types.auth_mode
 
-        out["portalAuthMode"] = capo_iotsitewise.types.auth_mode.serialize_json(
+        out["portalAuthMode"] = capo_iotsitewise.types.auth_mode._serialize_json(
             value["portal_auth_mode"]
         )
     if "notification_sender_email" in value:
@@ -78,25 +78,25 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     if "alarms" in value:
         import capo_iotsitewise.types.alarms
 
-        out["alarms"] = capo_iotsitewise.types.alarms.serialize_json(value["alarms"])
+        out["alarms"] = capo_iotsitewise.types.alarms._serialize_json(value["alarms"])
     if "portal_type" in value:
         import capo_iotsitewise.types.portal_type
 
-        out["portalType"] = capo_iotsitewise.types.portal_type.serialize_json(
+        out["portalType"] = capo_iotsitewise.types.portal_type._serialize_json(
             value["portal_type"]
         )
     if "portal_type_configuration" in value:
         import capo_iotsitewise.types.portal_type_configuration
 
         out["portalTypeConfiguration"] = (
-            capo_iotsitewise.types.portal_type_configuration.serialize_json(
+            capo_iotsitewise.types.portal_type_configuration._serialize_json(
                 value["portal_type_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal_contact_email" in value:
         out["portal_contact_email"] = "*** Sensitive Data Redacted ***"

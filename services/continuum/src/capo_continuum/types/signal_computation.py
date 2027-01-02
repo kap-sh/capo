@@ -18,18 +18,18 @@ class SignalComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalComputation:
+def _deserialize_json(data: dict) -> SignalComputation:
     out: SignalComputation = {}  # type: ignore[typeddict-item]
     if data.get("likelihoodBand") is not None:
         import capo_continuum.types.signal_band
 
-        out["likelihood_band"] = capo_continuum.types.signal_band.deserialize_json(
+        out["likelihood_band"] = capo_continuum.types.signal_band._deserialize_json(
             data["likelihoodBand"]
         )
     if data.get("impactBand") is not None:
         import capo_continuum.types.signal_band
 
-        out["impact_band"] = capo_continuum.types.signal_band.deserialize_json(
+        out["impact_band"] = capo_continuum.types.signal_band._deserialize_json(
             data["impactBand"]
         )
     if data.get("barriers") is not None:

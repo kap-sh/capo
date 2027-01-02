@@ -11,7 +11,7 @@ DataQualityRuleRecommendationRunList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataQualityRuleRecommendationRunList:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityRuleRecommendationRunList:
     import capo_glue.types.data_quality_rule_recommendation_run_description
 
     out: DataQualityRuleRecommendationRunList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DataQualityRuleRecommendationRunList
         if item is None:
             continue
         out.append(
-            capo_glue.types.data_quality_rule_recommendation_run_description.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_recommendation_run_description._deserialize_aws_json_1_1(
                 item
             )
         )

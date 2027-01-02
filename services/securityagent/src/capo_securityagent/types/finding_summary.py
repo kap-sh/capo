@@ -47,7 +47,7 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSummary:
+def _deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("status") is not None:
         import capo_securityagent.types.finding_status
 
-        out["status"] = capo_securityagent.types.finding_status.deserialize_json(
+        out["status"] = capo_securityagent.types.finding_status._deserialize_json(
             data["status"]
         )
     if data.get("riskType") is not None:
@@ -78,20 +78,20 @@ def deserialize_json(data: dict) -> FindingSummary:
     if data.get("riskLevel") is not None:
         import capo_securityagent.types.risk_level
 
-        out["risk_level"] = capo_securityagent.types.risk_level.deserialize_json(
+        out["risk_level"] = capo_securityagent.types.risk_level._deserialize_json(
             data["riskLevel"]
         )
     if data.get("confidence") is not None:
         import capo_securityagent.types.confidence_level
 
-        out["confidence"] = capo_securityagent.types.confidence_level.deserialize_json(
+        out["confidence"] = capo_securityagent.types.confidence_level._deserialize_json(
             data["confidence"]
         )
     if data.get("validationStatus") is not None:
         import capo_securityagent.types.validation_status
 
         out["validation_status"] = (
-            capo_securityagent.types.validation_status.deserialize_json(
+            capo_securityagent.types.validation_status._deserialize_json(
                 data["validationStatus"]
             )
         )

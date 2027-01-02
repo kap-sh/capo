@@ -11,21 +11,21 @@ PublicKeyAlgorithmList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicKeyAlgorithmList) -> list:
+def _serialize_aws_json_1_1(value: PublicKeyAlgorithmList) -> list:
     import capo_acm.types.public_key_algorithm
 
     out: list = []
     for item in value:
-        out.append(capo_acm.types.public_key_algorithm.serialize_aws_json_1_1(item))
+        out.append(capo_acm.types.public_key_algorithm._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PublicKeyAlgorithmList:
+def _deserialize_aws_json_1_1(data: list) -> PublicKeyAlgorithmList:
     import capo_acm.types.public_key_algorithm
 
     out: PublicKeyAlgorithmList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.public_key_algorithm.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.public_key_algorithm._deserialize_aws_json_1_1(item))
     return out

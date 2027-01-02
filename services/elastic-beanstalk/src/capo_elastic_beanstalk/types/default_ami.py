@@ -21,14 +21,14 @@ class DefaultAmi(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DefaultAmi:
+def _deserialize_query(el: Element) -> DefaultAmi:
     out: DefaultAmi = {}  # type: ignore[typeddict-item]
     child_architecture = el.find("Architecture")
     if child_architecture is not None:
         import capo_elastic_beanstalk.types.ami_architecture
 
         out["architecture"] = (
-            capo_elastic_beanstalk.types.ami_architecture.deserialize_query(
+            capo_elastic_beanstalk.types.ami_architecture._deserialize_query(
                 child_architecture
             )
         )

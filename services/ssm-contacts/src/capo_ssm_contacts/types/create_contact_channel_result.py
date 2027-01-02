@@ -14,7 +14,7 @@ class CreateContactChannelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateContactChannelResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateContactChannelResult:
     out: CreateContactChannelResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactChannelArn") is not None:
         out["contact_channel_arn"] = data["ContactChannelArn"]

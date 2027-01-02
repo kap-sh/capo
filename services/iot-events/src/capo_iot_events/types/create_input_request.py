@@ -25,18 +25,18 @@ class CreateInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInputRequest) -> dict:
+def _serialize_json(value: CreateInputRequest) -> dict:
     out: dict = {}
     out["inputName"] = value["input_name"]
     if "input_description" in value:
         out["inputDescription"] = value["input_description"]
     import capo_iot_events.types.input_definition
 
-    out["inputDefinition"] = capo_iot_events.types.input_definition.serialize_json(
+    out["inputDefinition"] = capo_iot_events.types.input_definition._serialize_json(
         value["input_definition"]
     )
     if "tags" in value:
         import capo_iot_events.types.tags
 
-        out["tags"] = capo_iot_events.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_iot_events.types.tags._serialize_json(value["tags"])
     return out

@@ -14,7 +14,7 @@ class TestRenderEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRenderEmailTemplateResponse:
+def _deserialize_json(data: dict) -> TestRenderEmailTemplateResponse:
     out: TestRenderEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("RenderedTemplate") is not None:
         out["rendered_template"] = data["RenderedTemplate"]

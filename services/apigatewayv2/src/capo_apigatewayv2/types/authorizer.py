@@ -60,7 +60,7 @@ class Authorizer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Authorizer:
+def _deserialize_json(data: dict) -> Authorizer:
     out: Authorizer = {}  # type: ignore[typeddict-item]
     if data.get("authorizerCredentialsArn") is not None:
         out["authorizer_credentials_arn"] = data["authorizerCredentialsArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> Authorizer:
         import capo_apigatewayv2.types.authorizer_type
 
         out["authorizer_type"] = (
-            capo_apigatewayv2.types.authorizer_type.deserialize_json(
+            capo_apigatewayv2.types.authorizer_type._deserialize_json(
                 data["authorizerType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Authorizer:
         import capo_apigatewayv2.types.identity_source_list
 
         out["identity_source"] = (
-            capo_apigatewayv2.types.identity_source_list.deserialize_json(
+            capo_apigatewayv2.types.identity_source_list._deserialize_json(
                 data["identitySource"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> Authorizer:
         import capo_apigatewayv2.types.jwt_configuration
 
         out["jwt_configuration"] = (
-            capo_apigatewayv2.types.jwt_configuration.deserialize_json(
+            capo_apigatewayv2.types.jwt_configuration._deserialize_json(
                 data["jwtConfiguration"]
             )
         )

@@ -14,23 +14,23 @@ class StorageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageInfo) -> dict:
+def _serialize_json(value: StorageInfo) -> dict:
     out: dict = {}
     if "ebs_storage_info" in value:
         import capo_kafka.types.ebs_storage_info
 
-        out["ebsStorageInfo"] = capo_kafka.types.ebs_storage_info.serialize_json(
+        out["ebsStorageInfo"] = capo_kafka.types.ebs_storage_info._serialize_json(
             value["ebs_storage_info"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageInfo:
+def _deserialize_json(data: dict) -> StorageInfo:
     out: StorageInfo = {}  # type: ignore[typeddict-item]
     if data.get("ebsStorageInfo") is not None:
         import capo_kafka.types.ebs_storage_info
 
-        out["ebs_storage_info"] = capo_kafka.types.ebs_storage_info.deserialize_json(
+        out["ebs_storage_info"] = capo_kafka.types.ebs_storage_info._deserialize_json(
             data["ebsStorageInfo"]
         )
     return out

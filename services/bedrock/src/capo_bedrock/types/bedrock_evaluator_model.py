@@ -16,13 +16,13 @@ class BedrockEvaluatorModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockEvaluatorModel) -> dict:
+def _serialize_json(value: BedrockEvaluatorModel) -> dict:
     out: dict = {}
     out["modelIdentifier"] = value["model_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> BedrockEvaluatorModel:
+def _deserialize_json(data: dict) -> BedrockEvaluatorModel:
     out: BedrockEvaluatorModel = {}  # type: ignore[typeddict-item]
     if data.get("modelIdentifier") is not None:
         out["model_identifier"] = data["modelIdentifier"]

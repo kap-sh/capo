@@ -14,7 +14,7 @@ class GitHubConnectionDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GitHubConnectionDetails:
+def _deserialize_cbor(data: dict) -> GitHubConnectionDetails:
     out: GitHubConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:
         out["account"] = data["account"]

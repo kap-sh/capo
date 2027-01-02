@@ -32,7 +32,7 @@ class CreateThemeForStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
         import capo_appstream.types.theme_footer_links
 
         out["FooterLinks"] = (
-            capo_appstream.types.theme_footer_links.serialize_aws_json_1_1(
+            capo_appstream.types.theme_footer_links._serialize_aws_json_1_1(
                 value["footer_links"]
             )
         )
@@ -49,14 +49,16 @@ def serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
     if "theme_styling" in value:
         import capo_appstream.types.theme_styling
 
-        out["ThemeStyling"] = capo_appstream.types.theme_styling.serialize_aws_json_1_1(
-            value["theme_styling"]
+        out["ThemeStyling"] = (
+            capo_appstream.types.theme_styling._serialize_aws_json_1_1(
+                value["theme_styling"]
+            )
         )
     if "organization_logo_s3_location" in value:
         import capo_appstream.types.s3_location
 
         out["OrganizationLogoS3Location"] = (
-            capo_appstream.types.s3_location.serialize_aws_json_1_1(
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
                 value["organization_logo_s3_location"]
             )
         )
@@ -64,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
         import capo_appstream.types.s3_location
 
         out["FaviconS3Location"] = (
-            capo_appstream.types.s3_location.serialize_aws_json_1_1(
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
                 value["favicon_s3_location"]
             )
         )
@@ -72,14 +74,14 @@ def serialize_aws_json_1_1(value: CreateThemeForStackRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateThemeForStackRequest) -> dict:
+def _serialize_cbor(value: CreateThemeForStackRequest) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
     if "footer_links" in value:
         import capo_appstream.types.theme_footer_links
 
-        out["FooterLinks"] = capo_appstream.types.theme_footer_links.serialize_cbor(
+        out["FooterLinks"] = capo_appstream.types.theme_footer_links._serialize_cbor(
             value["footer_links"]
         )
     if "title_text" in value:
@@ -87,21 +89,21 @@ def serialize_cbor(value: CreateThemeForStackRequest) -> dict:
     if "theme_styling" in value:
         import capo_appstream.types.theme_styling
 
-        out["ThemeStyling"] = capo_appstream.types.theme_styling.serialize_cbor(
+        out["ThemeStyling"] = capo_appstream.types.theme_styling._serialize_cbor(
             value["theme_styling"]
         )
     if "organization_logo_s3_location" in value:
         import capo_appstream.types.s3_location
 
         out["OrganizationLogoS3Location"] = (
-            capo_appstream.types.s3_location.serialize_cbor(
+            capo_appstream.types.s3_location._serialize_cbor(
                 value["organization_logo_s3_location"]
             )
         )
     if "favicon_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["FaviconS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
+        out["FaviconS3Location"] = capo_appstream.types.s3_location._serialize_cbor(
             value["favicon_s3_location"]
         )
     return out

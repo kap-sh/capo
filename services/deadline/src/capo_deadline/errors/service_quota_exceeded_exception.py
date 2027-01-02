@@ -30,7 +30,7 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
+def _deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
         import capo_deadline.types.service_quota_exceeded_exception_reason
 
         out["reason"] = (
-            capo_deadline.types.service_quota_exceeded_exception_reason.deserialize_json(
+            capo_deadline.types.service_quota_exceeded_exception_reason._deserialize_json(
                 data["reason"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     if data.get("context") is not None:
         import capo_deadline.types.exception_context
 
-        out["context"] = capo_deadline.types.exception_context.deserialize_json(
+        out["context"] = capo_deadline.types.exception_context._deserialize_json(
             data["context"]
         )
     return out
@@ -97,7 +97,7 @@ class ServiceQuotaExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceQuotaExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

@@ -14,12 +14,12 @@ class GetXssMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetXssMatchSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetXssMatchSetResponse:
     out: GetXssMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("XssMatchSet") is not None:
         import capo_waf.types.xss_match_set
 
-        out["xss_match_set"] = capo_waf.types.xss_match_set.deserialize_aws_json_1_1(
+        out["xss_match_set"] = capo_waf.types.xss_match_set._deserialize_aws_json_1_1(
             data["XssMatchSet"]
         )
     return out

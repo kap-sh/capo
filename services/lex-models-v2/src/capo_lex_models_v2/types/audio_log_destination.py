@@ -18,23 +18,25 @@ class AudioLogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioLogDestination) -> dict:
+def _serialize_json(value: AudioLogDestination) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.s3_bucket_log_destination
 
-    out["s3Bucket"] = capo_lex_models_v2.types.s3_bucket_log_destination.serialize_json(
-        value["s3_bucket"]
+    out["s3Bucket"] = (
+        capo_lex_models_v2.types.s3_bucket_log_destination._serialize_json(
+            value["s3_bucket"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudioLogDestination:
+def _deserialize_json(data: dict) -> AudioLogDestination:
     out: AudioLogDestination = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         import capo_lex_models_v2.types.s3_bucket_log_destination
 
         out["s3_bucket"] = (
-            capo_lex_models_v2.types.s3_bucket_log_destination.deserialize_json(
+            capo_lex_models_v2.types.s3_bucket_log_destination._deserialize_json(
                 data["s3Bucket"]
             )
         )

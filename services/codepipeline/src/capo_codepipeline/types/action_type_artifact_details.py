@@ -17,14 +17,14 @@ class ActionTypeArtifactDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeArtifactDetails) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeArtifactDetails) -> dict:
     out: dict = {}
     out["minimumCount"] = value.get("minimum_count", 0)
     out["maximumCount"] = value.get("maximum_count", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeArtifactDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeArtifactDetails:
     out: ActionTypeArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("minimumCount") is not None:
         out["minimum_count"] = data["minimumCount"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeArtifactDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeArtifactDetails) -> dict:
+def _serialize_cbor(value: ActionTypeArtifactDetails) -> dict:
     out: dict = {}
     out["minimumCount"] = value.get("minimum_count", 0)
     out["maximumCount"] = value.get("maximum_count", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeArtifactDetails:
+def _deserialize_cbor(data: dict) -> ActionTypeArtifactDetails:
     out: ActionTypeArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("minimumCount") is not None:
         out["minimum_count"] = data["minimumCount"]

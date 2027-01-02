@@ -17,7 +17,7 @@ class Consent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Consent) -> dict:
+def _serialize_aws_json_1_1(value: Consent) -> dict:
     out: dict = {}
     out["MaxPrice"] = (
         "NaN"
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: Consent) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Consent) -> dict:
+def _serialize_cbor(value: Consent) -> dict:
     out: dict = {}
     out["MaxPrice"] = value.get("max_price", 0)
     out["Currency"] = value["currency"]

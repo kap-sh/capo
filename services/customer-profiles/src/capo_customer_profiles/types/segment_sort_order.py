@@ -9,9 +9,9 @@ SegmentSortOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentSortOrder) -> str:
+def _serialize_json(value: SegmentSortOrder) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SegmentSortOrder:
+def _deserialize_json(data: str) -> SegmentSortOrder:
     return cast(SegmentSortOrder, data)

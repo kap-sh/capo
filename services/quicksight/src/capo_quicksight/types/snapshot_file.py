@@ -19,30 +19,30 @@ class SnapshotFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFile) -> dict:
+def _serialize_json(value: SnapshotFile) -> dict:
     out: dict = {}
     import capo_quicksight.types.snapshot_file_sheet_selection_list
 
     out["SheetSelections"] = (
-        capo_quicksight.types.snapshot_file_sheet_selection_list.serialize_json(
+        capo_quicksight.types.snapshot_file_sheet_selection_list._serialize_json(
             value["sheet_selections"]
         )
     )
     import capo_quicksight.types.snapshot_file_format_type
 
-    out["FormatType"] = capo_quicksight.types.snapshot_file_format_type.serialize_json(
+    out["FormatType"] = capo_quicksight.types.snapshot_file_format_type._serialize_json(
         value["format_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotFile:
+def _deserialize_json(data: dict) -> SnapshotFile:
     out: SnapshotFile = {}  # type: ignore[typeddict-item]
     if data.get("SheetSelections") is not None:
         import capo_quicksight.types.snapshot_file_sheet_selection_list
 
         out["sheet_selections"] = (
-            capo_quicksight.types.snapshot_file_sheet_selection_list.deserialize_json(
+            capo_quicksight.types.snapshot_file_sheet_selection_list._deserialize_json(
                 data["SheetSelections"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> SnapshotFile:
         import capo_quicksight.types.snapshot_file_format_type
 
         out["format_type"] = (
-            capo_quicksight.types.snapshot_file_format_type.deserialize_json(
+            capo_quicksight.types.snapshot_file_format_type._deserialize_json(
                 data["FormatType"]
             )
         )

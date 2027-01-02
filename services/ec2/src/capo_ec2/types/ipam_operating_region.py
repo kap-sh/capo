@@ -16,7 +16,7 @@ class IpamOperatingRegion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamOperatingRegion:
+def _deserialize_ec2_query(el: Element) -> IpamOperatingRegion:
     out: IpamOperatingRegion = {}  # type: ignore[typeddict-item]
     child_region_name = el.find("regionName")
     if child_region_name is not None:

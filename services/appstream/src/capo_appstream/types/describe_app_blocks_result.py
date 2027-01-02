@@ -17,12 +17,12 @@ class DescribeAppBlocksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAppBlocksResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAppBlocksResult:
     out: DescribeAppBlocksResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlocks") is not None:
         import capo_appstream.types.app_blocks
 
-        out["app_blocks"] = capo_appstream.types.app_blocks.deserialize_aws_json_1_1(
+        out["app_blocks"] = capo_appstream.types.app_blocks._deserialize_aws_json_1_1(
             data["AppBlocks"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppBlocksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAppBlocksResult:
+def _deserialize_cbor(data: dict) -> DescribeAppBlocksResult:
     out: DescribeAppBlocksResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlocks") is not None:
         import capo_appstream.types.app_blocks
 
-        out["app_blocks"] = capo_appstream.types.app_blocks.deserialize_cbor(
+        out["app_blocks"] = capo_appstream.types.app_blocks._deserialize_cbor(
             data["AppBlocks"]
         )
     if data.get("NextToken") is not None:

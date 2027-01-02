@@ -11,20 +11,20 @@ BindingValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BindingValueList) -> list:
+def _serialize_json(value: BindingValueList) -> list:
     import capo_iotsitewise.types.computation_model_data_binding_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.computation_model_data_binding_value.serialize_json(
+            capo_iotsitewise.types.computation_model_data_binding_value._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> BindingValueList:
+def _deserialize_json(data: list) -> BindingValueList:
     import capo_iotsitewise.types.computation_model_data_binding_value
 
     out: BindingValueList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> BindingValueList:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.computation_model_data_binding_value.deserialize_json(
+            capo_iotsitewise.types.computation_model_data_binding_value._deserialize_json(
                 item
             )
         )

@@ -17,12 +17,12 @@ class ListQueueMembersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueueMembersResponse:
+def _deserialize_json(data: dict) -> ListQueueMembersResponse:
     out: ListQueueMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("members") is not None:
         import capo_deadline.types.queue_member_list
 
-        out["members"] = capo_deadline.types.queue_member_list.deserialize_json(
+        out["members"] = capo_deadline.types.queue_member_list._deserialize_json(
             data["members"]
         )
     else:

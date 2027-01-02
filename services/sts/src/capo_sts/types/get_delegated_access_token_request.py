@@ -14,14 +14,14 @@ class GetDelegatedAccessTokenRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetDelegatedAccessTokenRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TradeInToken", str(value["trade_in_token"])))
 
 
-def redact_sensitive(value: GetDelegatedAccessTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetDelegatedAccessTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trade_in_token" in value:
         out["trade_in_token"] = "*** Sensitive Data Redacted ***"

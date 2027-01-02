@@ -11,16 +11,18 @@ ListOfAuthenticatedElement: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfAuthenticatedElement) -> list:
+def _serialize_json(value: ListOfAuthenticatedElement) -> list:
     import capo_amplifybackend.types.authenticated_element
 
     out: list = []
     for item in value:
-        out.append(capo_amplifybackend.types.authenticated_element.serialize_json(item))
+        out.append(
+            capo_amplifybackend.types.authenticated_element._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ListOfAuthenticatedElement:
+def _deserialize_json(data: list) -> ListOfAuthenticatedElement:
     import capo_amplifybackend.types.authenticated_element
 
     out: ListOfAuthenticatedElement = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> ListOfAuthenticatedElement:
         if item is None:
             continue
         out.append(
-            capo_amplifybackend.types.authenticated_element.deserialize_json(item)
+            capo_amplifybackend.types.authenticated_element._deserialize_json(item)
         )
     return out

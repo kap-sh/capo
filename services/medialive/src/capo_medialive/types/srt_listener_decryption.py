@@ -17,12 +17,12 @@ class SrtListenerDecryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SrtListenerDecryption:
+def _deserialize_json(data: dict) -> SrtListenerDecryption:
     out: SrtListenerDecryption = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:
         import capo_medialive.types.algorithm
 
-        out["algorithm"] = capo_medialive.types.algorithm.deserialize_json(
+        out["algorithm"] = capo_medialive.types.algorithm._deserialize_json(
             data["algorithm"]
         )
     if data.get("passphraseSecretArn") is not None:

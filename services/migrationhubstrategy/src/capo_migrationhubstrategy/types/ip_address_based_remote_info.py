@@ -22,7 +22,7 @@ class IPAddressBasedRemoteInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IPAddressBasedRemoteInfo:
+def _deserialize_json(data: dict) -> IPAddressBasedRemoteInfo:
     out: IPAddressBasedRemoteInfo = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressConfigurationTimeStamp") is not None:
         out["ip_address_configuration_time_stamp"] = data[

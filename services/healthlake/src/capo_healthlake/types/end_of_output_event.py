@@ -29,7 +29,7 @@ class EndOfOutputEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
+def _deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
     out: EndOfOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("FinalResponseMessage") is not None:
         out["final_response_message"] = data["FinalResponseMessage"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
         import capo_healthlake.types.data_transformation_chat_options_list
 
         out["options"] = (
-            capo_healthlake.types.data_transformation_chat_options_list.deserialize_aws_json_1_0(
+            capo_healthlake.types.data_transformation_chat_options_list._deserialize_aws_json_1_0(
                 data["Options"]
             )
         )
@@ -48,16 +48,16 @@ def deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
     return out
 
 
-def deserialize_event_aws_json_1_0(message: Message) -> EndOfOutputEvent:
+def _deserialize_event_aws_json_1_0(message: Message) -> EndOfOutputEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: EndOfOutputEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_0(json.loads(payload))
+        out = _deserialize_aws_json_1_0(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: EndOfOutputEvent) -> dict[str, Any]:
+def _redact_sensitive(value: EndOfOutputEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "final_response_message" in value:
         out["final_response_message"] = "*** Sensitive Data Redacted ***"
@@ -65,7 +65,7 @@ def redact_sensitive(value: EndOfOutputEvent) -> dict[str, Any]:
         import capo_healthlake.types.data_transformation_chat_options_list
 
         out["options"] = (
-            capo_healthlake.types.data_transformation_chat_options_list.redact_sensitive(
+            capo_healthlake.types.data_transformation_chat_options_list._redact_sensitive(
                 value["options"]
             )
         )

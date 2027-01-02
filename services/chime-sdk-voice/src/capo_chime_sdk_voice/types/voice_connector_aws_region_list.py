@@ -11,7 +11,7 @@ VoiceConnectorAwsRegionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VoiceConnectorAwsRegionList:
+def _deserialize_json(data: list) -> VoiceConnectorAwsRegionList:
     import capo_chime_sdk_voice.types.voice_connector_aws_region
 
     out: VoiceConnectorAwsRegionList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> VoiceConnectorAwsRegionList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.voice_connector_aws_region.deserialize_json(item)
+            capo_chime_sdk_voice.types.voice_connector_aws_region._deserialize_json(
+                item
+            )
         )
     return out

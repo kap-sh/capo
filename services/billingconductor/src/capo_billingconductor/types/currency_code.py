@@ -9,5 +9,5 @@ CurrencyCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CurrencyCode:
+def _deserialize_json(data: str) -> CurrencyCode:
     return cast(CurrencyCode, data)

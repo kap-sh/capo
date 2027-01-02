@@ -17,7 +17,7 @@ class RejectResourceGroupingRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RejectResourceGroupingRecommendationsResponse:
+def _deserialize_json(data: dict) -> RejectResourceGroupingRecommendationsResponse:
     out: RejectResourceGroupingRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> RejectResourceGroupingRecommendationsRespons
         import capo_resiliencehub.types.failed_grouping_recommendation_entries
 
         out["failed_entries"] = (
-            capo_resiliencehub.types.failed_grouping_recommendation_entries.deserialize_json(
+            capo_resiliencehub.types.failed_grouping_recommendation_entries._deserialize_json(
                 data["failedEntries"]
             )
         )

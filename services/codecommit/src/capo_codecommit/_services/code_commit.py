@@ -324,7 +324,7 @@ class CodeCommitClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeCommitClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -402,7 +402,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateApprovalRuleTemplateWithRepository"),
         )
@@ -460,7 +460,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateApprovalRuleTemplateWithRepositories"),
         )
@@ -553,7 +553,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeMergeConflicts")
         )
         input_: capo_codecommit.types.batch_describe_merge_conflicts_input.BatchDescribeMergeConflictsInput = {
@@ -624,7 +624,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateApprovalRuleTemplateFromRepositories"),
         )
@@ -682,7 +682,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCommits")
         )
         input_: capo_codecommit.types.batch_get_commits_input.BatchGetCommitsInput = {
@@ -737,7 +737,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetRepositories")
         )
         input_: capo_codecommit.types.batch_get_repositories_input.BatchGetRepositoriesInput = {
@@ -794,7 +794,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApprovalRuleTemplate")
         )
         input_: capo_codecommit.types.create_approval_rule_template_input.CreateApprovalRuleTemplateInput = {
@@ -859,7 +859,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBranch")
         )
         input_: capo_codecommit.types.create_branch_input.CreateBranchInput = {
@@ -969,7 +969,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCommit")
         )
         input_: capo_codecommit.types.create_commit_input.CreateCommitInput = {
@@ -1063,7 +1063,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePullRequest")
         )
         input_: capo_codecommit.types.create_pull_request_input.CreatePullRequestInput = {
@@ -1132,7 +1132,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePullRequestApprovalRule")
         )
         input_: capo_codecommit.types.create_pull_request_approval_rule_input.CreatePullRequestApprovalRuleInput = {
@@ -1203,7 +1203,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_codecommit.types.create_repository_input.CreateRepositoryInput = {
@@ -1317,7 +1317,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUnreferencedMergeCommit")
         )
         input_: capo_codecommit.types.create_unreferenced_merge_commit_input.CreateUnreferencedMergeCommitInput = {
@@ -1381,7 +1381,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApprovalRuleTemplate")
         )
         input_: capo_codecommit.types.delete_approval_rule_template_input.DeleteApprovalRuleTemplateInput = {
@@ -1438,7 +1438,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBranch")
         )
         input_: capo_codecommit.types.delete_branch_input.DeleteBranchInput = {
@@ -1489,7 +1489,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCommentContent")
         )
         input_: capo_codecommit.types.delete_comment_content_input.DeleteCommentContentInput = {
@@ -1571,7 +1571,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFile")
         )
         input_: capo_codecommit.types.delete_file_input.DeleteFileInput = {
@@ -1640,7 +1640,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePullRequestApprovalRule")
         )
         input_: capo_codecommit.types.delete_pull_request_approval_rule_input.DeletePullRequestApprovalRuleInput = {
@@ -1692,7 +1692,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_codecommit.types.delete_repository_input.DeleteRepositoryInput = {
@@ -1781,7 +1781,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMergeConflicts")
         )
         input_: capo_codecommit.types.describe_merge_conflicts_input.DescribeMergeConflictsInput = {
@@ -1900,7 +1900,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePullRequestEvents")
         )
         input_: capo_codecommit.types.describe_pull_request_events_input.DescribePullRequestEventsInput = {
@@ -1991,7 +1991,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateApprovalRuleTemplateFromRepository"),
         )
@@ -2050,7 +2050,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvaluatePullRequestApprovalRules")
         )
         input_: capo_codecommit.types.evaluate_pull_request_approval_rules_input.EvaluatePullRequestApprovalRulesInput = {
@@ -2098,7 +2098,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApprovalRuleTemplate")
         )
         input_: capo_codecommit.types.get_approval_rule_template_input.GetApprovalRuleTemplateInput = {
@@ -2154,7 +2154,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlob")
         )
         input_: capo_codecommit.types.get_blob_input.GetBlobInput = {
@@ -2230,7 +2230,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlobDifferences")
         )
         input_: capo_codecommit.types.get_blob_differences_input.GetBlobDifferencesInput = {
@@ -2336,7 +2336,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBranch")
         )
         input_: capo_codecommit.types.get_branch_input.GetBranchInput = {}
@@ -2391,7 +2391,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComment")
         )
         input_: capo_codecommit.types.get_comment_input.GetCommentInput = {
@@ -2448,7 +2448,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCommentReactions")
         )
         input_: capo_codecommit.types.get_comment_reactions_input.GetCommentReactionsInput = {
@@ -2543,7 +2543,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCommentsForComparedCommit")
         )
         input_: capo_codecommit.types.get_comments_for_compared_commit_input.GetCommentsForComparedCommitInput = {
@@ -2649,7 +2649,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCommentsForPullRequest")
         )
         input_: capo_codecommit.types.get_comments_for_pull_request_input.GetCommentsForPullRequestInput = {
@@ -2746,7 +2746,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCommit")
         )
         input_: capo_codecommit.types.get_commit_input.GetCommitInput = {
@@ -2821,7 +2821,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDifferences")
         )
         input_: capo_codecommit.types.get_differences_input.GetDifferencesInput = {
@@ -2926,7 +2926,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFile")
         )
         input_: capo_codecommit.types.get_file_input.GetFileInput = {
@@ -2992,7 +2992,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFolder")
         )
         input_: capo_codecommit.types.get_folder_input.GetFolderInput = {
@@ -3064,7 +3064,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMergeCommit")
         )
         input_: capo_codecommit.types.get_merge_commit_input.GetMergeCommitInput = {
@@ -3156,7 +3156,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMergeConflicts")
         )
         input_: capo_codecommit.types.get_merge_conflicts_input.GetMergeConflictsInput = {
@@ -3277,7 +3277,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMergeOptions")
         )
         input_: capo_codecommit.types.get_merge_options_input.GetMergeOptionsInput = {
@@ -3335,7 +3335,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPullRequest")
         )
         input_: capo_codecommit.types.get_pull_request_input.GetPullRequestInput = {
@@ -3391,7 +3391,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPullRequestApprovalStates")
         )
         input_: capo_codecommit.types.get_pull_request_approval_states_input.GetPullRequestApprovalStatesInput = {
@@ -3448,7 +3448,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPullRequestOverrideState")
         )
         input_: capo_codecommit.types.get_pull_request_override_state_input.GetPullRequestOverrideStateInput = {
@@ -3501,7 +3501,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepository")
         )
         input_: capo_codecommit.types.get_repository_input.GetRepositoryInput = {
@@ -3553,7 +3553,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryTriggers")
         )
         input_: capo_codecommit.types.get_repository_triggers_input.GetRepositoryTriggersInput = {
@@ -3601,7 +3601,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApprovalRuleTemplates")
         )
         input_: capo_codecommit.types.list_approval_rule_templates_input.ListApprovalRuleTemplatesInput = {}
@@ -3681,7 +3681,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssociatedApprovalRuleTemplatesForRepository"),
         )
@@ -3763,7 +3763,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBranches")
         )
         input_: capo_codecommit.types.list_branches_input.ListBranchesInput = {
@@ -3855,7 +3855,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFileCommitHistory")
         )
         input_: capo_codecommit.types.list_file_commit_history_request.ListFileCommitHistoryRequest = {
@@ -3957,7 +3957,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPullRequests")
         )
         input_: capo_codecommit.types.list_pull_requests_input.ListPullRequestsInput = {
@@ -4044,7 +4044,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_codecommit.types.list_repositories_input.ListRepositoriesInput = {}
@@ -4130,7 +4130,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRepositoriesForApprovalRuleTemplate"),
         )
@@ -4209,7 +4209,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codecommit.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -4280,7 +4280,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeBranchesByFastForward")
         )
         input_: capo_codecommit.types.merge_branches_by_fast_forward_input.MergeBranchesByFastForwardInput = {
@@ -4395,7 +4395,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeBranchesBySquash")
         )
         input_: capo_codecommit.types.merge_branches_by_squash_input.MergeBranchesBySquashInput = {
@@ -4524,7 +4524,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeBranchesByThreeWay")
         )
         input_: capo_codecommit.types.merge_branches_by_three_way_input.MergeBranchesByThreeWayInput = {
@@ -4609,7 +4609,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergePullRequestByFastForward")
         )
         input_: capo_codecommit.types.merge_pull_request_by_fast_forward_input.MergePullRequestByFastForwardInput = {
@@ -4720,7 +4720,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergePullRequestBySquash")
         )
         input_: capo_codecommit.types.merge_pull_request_by_squash_input.MergePullRequestBySquashInput = {
@@ -4845,7 +4845,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergePullRequestByThreeWay")
         )
         input_: capo_codecommit.types.merge_pull_request_by_three_way_input.MergePullRequestByThreeWayInput = {
@@ -4923,7 +4923,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("OverridePullRequestApprovalRules")
         )
         input_: capo_codecommit.types.override_pull_request_approval_rules_input.OverridePullRequestApprovalRulesInput = {
@@ -5004,7 +5004,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostCommentForComparedCommit")
         )
         input_: capo_codecommit.types.post_comment_for_compared_commit_input.PostCommentForComparedCommitInput = {
@@ -5098,7 +5098,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostCommentForPullRequest")
         )
         input_: capo_codecommit.types.post_comment_for_pull_request_input.PostCommentForPullRequestInput = {
@@ -5165,7 +5165,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostCommentReply")
         )
         input_: capo_codecommit.types.post_comment_reply_input.PostCommentReplyInput = {
@@ -5220,7 +5220,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCommentReaction")
         )
         input_: capo_codecommit.types.put_comment_reaction_input.PutCommentReactionInput = {
@@ -5311,7 +5311,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFile")
         )
         input_: capo_codecommit.types.put_file_input.PutFileInput = {
@@ -5391,7 +5391,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRepositoryTriggers")
         )
         input_: capo_codecommit.types.put_repository_triggers_input.PutRepositoryTriggersInput = {
@@ -5445,7 +5445,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codecommit.types.tag_resource_input.TagResourceInput = {
@@ -5513,7 +5513,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestRepositoryTriggers")
         )
         input_: capo_codecommit.types.test_repository_triggers_input.TestRepositoryTriggersInput = {
@@ -5567,7 +5567,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codecommit.types.untag_resource_input.UntagResourceInput = {
@@ -5624,7 +5624,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApprovalRuleTemplateContent")
         )
         input_: capo_codecommit.types.update_approval_rule_template_content_input.UpdateApprovalRuleTemplateContentInput = {
@@ -5677,7 +5677,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApprovalRuleTemplateDescription")
         )
         input_: capo_codecommit.types.update_approval_rule_template_description_input.UpdateApprovalRuleTemplateDescriptionInput = {
@@ -5728,7 +5728,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApprovalRuleTemplateName")
         )
         input_: capo_codecommit.types.update_approval_rule_template_name_input.UpdateApprovalRuleTemplateNameInput = {
@@ -5782,7 +5782,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComment")
         )
         input_: capo_codecommit.types.update_comment_input.UpdateCommentInput = {
@@ -5838,7 +5838,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDefaultBranch")
         )
         input_: capo_codecommit.types.update_default_branch_input.UpdateDefaultBranchInput = {
@@ -5907,7 +5907,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullRequestApprovalRuleContent")
         )
         input_: capo_codecommit.types.update_pull_request_approval_rule_content_input.UpdatePullRequestApprovalRuleContentInput = {
@@ -5973,7 +5973,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullRequestApprovalState")
         )
         input_: capo_codecommit.types.update_pull_request_approval_state_input.UpdatePullRequestApprovalStateInput = {
@@ -6026,7 +6026,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullRequestDescription")
         )
         input_: capo_codecommit.types.update_pull_request_description_input.UpdatePullRequestDescriptionInput = {
@@ -6084,7 +6084,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullRequestStatus")
         )
         input_: capo_codecommit.types.update_pull_request_status_input.UpdatePullRequestStatusInput = {
@@ -6137,7 +6137,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePullRequestTitle")
         )
         input_: capo_codecommit.types.update_pull_request_title_input.UpdatePullRequestTitleInput = {
@@ -6193,7 +6193,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryDescription")
         )
         input_: capo_codecommit.types.update_repository_description_input.UpdateRepositoryDescriptionInput = {
@@ -6252,7 +6252,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryEncryptionKey")
         )
         input_: capo_codecommit.types.update_repository_encryption_key_input.UpdateRepositoryEncryptionKeyInput = {
@@ -6301,7 +6301,7 @@ class CodeCommitClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryName")
         )
         input_: capo_codecommit.types.update_repository_name_input.UpdateRepositoryNameInput = {

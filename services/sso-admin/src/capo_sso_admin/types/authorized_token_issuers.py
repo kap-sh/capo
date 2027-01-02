@@ -11,18 +11,18 @@ AuthorizedTokenIssuers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthorizedTokenIssuers) -> list:
+def _serialize_aws_json_1_1(value: AuthorizedTokenIssuers) -> list:
     import capo_sso_admin.types.authorized_token_issuer
 
     out: list = []
     for item in value:
         out.append(
-            capo_sso_admin.types.authorized_token_issuer.serialize_aws_json_1_1(item)
+            capo_sso_admin.types.authorized_token_issuer._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AuthorizedTokenIssuers:
+def _deserialize_aws_json_1_1(data: list) -> AuthorizedTokenIssuers:
     import capo_sso_admin.types.authorized_token_issuer
 
     out: AuthorizedTokenIssuers = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> AuthorizedTokenIssuers:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.authorized_token_issuer.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.authorized_token_issuer._deserialize_aws_json_1_1(item)
         )
     return out

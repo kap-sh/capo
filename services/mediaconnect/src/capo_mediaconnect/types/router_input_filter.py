@@ -45,7 +45,7 @@ RouterInputFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputFilter) -> dict:
+def _serialize_json(value: RouterInputFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterInputFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -54,7 +54,7 @@ def serialize_json(value: RouterInputFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "nameContains": capo_mediaconnect.types.string_list.serialize_json(
+            "nameContains": capo_mediaconnect.types.string_list._serialize_json(
                 value["NameContains"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: RouterInputFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "regionNames": capo_mediaconnect.types.string_list.serialize_json(
+            "regionNames": capo_mediaconnect.types.string_list._serialize_json(
                 value["RegionNames"]
             )
         }
@@ -70,7 +70,7 @@ def serialize_json(value: RouterInputFilter) -> dict:
         import capo_mediaconnect.types.router_network_interface_arn_list
 
         return {
-            "networkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list.serialize_json(
+            "networkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list._serialize_json(
                 value["NetworkInterfaceArns"]
             )
         }
@@ -78,7 +78,7 @@ def serialize_json(value: RouterInputFilter) -> dict:
         import capo_mediaconnect.types.routing_scope_list
 
         return {
-            "routingScopes": capo_mediaconnect.types.routing_scope_list.serialize_json(
+            "routingScopes": capo_mediaconnect.types.routing_scope_list._serialize_json(
                 value["RoutingScopes"]
             )
         }
@@ -86,7 +86,7 @@ def serialize_json(value: RouterInputFilter) -> dict:
         import capo_mediaconnect.types.router_input_type_list
 
         return {
-            "inputTypes": capo_mediaconnect.types.router_input_type_list.serialize_json(
+            "inputTypes": capo_mediaconnect.types.router_input_type_list._serialize_json(
                 value["InputTypes"]
             )
         }

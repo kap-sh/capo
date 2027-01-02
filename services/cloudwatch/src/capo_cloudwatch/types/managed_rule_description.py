@@ -24,7 +24,7 @@ class ManagedRuleDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
         import capo_cloudwatch.types.managed_rule_state
 
         out["rule_state"] = (
-            capo_cloudwatch.types.managed_rule_state.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.managed_rule_state._deserialize_aws_json_1_0(
                 data["RuleState"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedRuleDescription:
+def _deserialize_query(el: Element) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")
     if child_template_name is not None:
@@ -54,14 +54,14 @@ def deserialize_query(el: Element) -> ManagedRuleDescription:
     if child_rule_state is not None:
         import capo_cloudwatch.types.managed_rule_state
 
-        out["rule_state"] = capo_cloudwatch.types.managed_rule_state.deserialize_query(
+        out["rule_state"] = capo_cloudwatch.types.managed_rule_state._deserialize_query(
             child_rule_state
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ManagedRuleDescription:
+def _deserialize_cbor(data: dict) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ManagedRuleDescription:
     if data.get("RuleState") is not None:
         import capo_cloudwatch.types.managed_rule_state
 
-        out["rule_state"] = capo_cloudwatch.types.managed_rule_state.deserialize_cbor(
+        out["rule_state"] = capo_cloudwatch.types.managed_rule_state._deserialize_cbor(
             data["RuleState"]
         )
     return out

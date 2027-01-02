@@ -17,7 +17,7 @@ class EnableDelegatedAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableDelegatedAdminAccountRequest) -> dict:
+def _serialize_json(value: EnableDelegatedAdminAccountRequest) -> dict:
     out: dict = {}
     out["delegatedAdminAccountId"] = value["delegated_admin_account_id"]
     if "client_token" in value:

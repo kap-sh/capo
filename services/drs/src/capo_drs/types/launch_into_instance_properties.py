@@ -16,14 +16,14 @@ class LaunchIntoInstanceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchIntoInstanceProperties) -> dict:
+def _serialize_json(value: LaunchIntoInstanceProperties) -> dict:
     out: dict = {}
     if "launch_into_ec2_instance_id" in value:
         out["launchIntoEC2InstanceID"] = value["launch_into_ec2_instance_id"]
     return out
 
 
-def deserialize_json(data: dict) -> LaunchIntoInstanceProperties:
+def _deserialize_json(data: dict) -> LaunchIntoInstanceProperties:
     out: LaunchIntoInstanceProperties = {}  # type: ignore[typeddict-item]
     if data.get("launchIntoEC2InstanceID") is not None:
         out["launch_into_ec2_instance_id"] = data["launchIntoEC2InstanceID"]

@@ -28,7 +28,7 @@ RelayAuthentication: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RelayAuthentication) -> dict:
+def _serialize_aws_json_1_0(value: RelayAuthentication) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelayAuthentication: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: RelayAuthentication) -> dict:
         import capo_mailmanager.types.no_authentication
 
         return {
-            "NoAuthentication": capo_mailmanager.types.no_authentication.serialize_aws_json_1_0(
+            "NoAuthentication": capo_mailmanager.types.no_authentication._serialize_aws_json_1_0(
                 value["NoAuthentication"]
             )
         }
@@ -47,14 +47,14 @@ def serialize_aws_json_1_0(value: RelayAuthentication) -> dict:
         raise SerializationError("RelayAuthentication: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> RelayAuthentication:
+def _deserialize_aws_json_1_0(data: dict) -> RelayAuthentication:
     if data.get("SecretArn") is not None:
         return {"SecretArn": data["SecretArn"]}
     elif data.get("NoAuthentication") is not None:
         import capo_mailmanager.types.no_authentication
 
         return {
-            "NoAuthentication": capo_mailmanager.types.no_authentication.deserialize_aws_json_1_0(
+            "NoAuthentication": capo_mailmanager.types.no_authentication._deserialize_aws_json_1_0(
                 data["NoAuthentication"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelayAuthentication:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelayAuthentication) -> dict:
+def _serialize_cbor(value: RelayAuthentication) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelayAuthentication: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -79,7 +79,7 @@ def serialize_cbor(value: RelayAuthentication) -> dict:
         import capo_mailmanager.types.no_authentication
 
         return {
-            "NoAuthentication": capo_mailmanager.types.no_authentication.serialize_cbor(
+            "NoAuthentication": capo_mailmanager.types.no_authentication._serialize_cbor(
                 value["NoAuthentication"]
             )
         }
@@ -87,14 +87,14 @@ def serialize_cbor(value: RelayAuthentication) -> dict:
         raise SerializationError("RelayAuthentication: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RelayAuthentication:
+def _deserialize_cbor(data: dict) -> RelayAuthentication:
     if data.get("SecretArn") is not None:
         return {"SecretArn": data["SecretArn"]}
     elif data.get("NoAuthentication") is not None:
         import capo_mailmanager.types.no_authentication
 
         return {
-            "NoAuthentication": capo_mailmanager.types.no_authentication.deserialize_cbor(
+            "NoAuthentication": capo_mailmanager.types.no_authentication._deserialize_cbor(
                 data["NoAuthentication"]
             )
         }

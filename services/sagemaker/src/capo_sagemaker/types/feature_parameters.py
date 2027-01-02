@@ -11,7 +11,7 @@ FeatureParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FeatureParameters:
+def _deserialize_aws_json_1_1(data: list) -> FeatureParameters:
     import capo_sagemaker.types.feature_parameter
 
     out: FeatureParameters = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FeatureParameters:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.feature_parameter.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.feature_parameter._deserialize_aws_json_1_1(item)
         )
     return out

@@ -26,7 +26,7 @@ class CapacityProviderScalingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderScalingConfig) -> dict:
+def _serialize_json(value: CapacityProviderScalingConfig) -> dict:
     out: dict = {}
     if "max_v_cpu_count" in value:
         out["MaxVCpuCount"] = value["max_v_cpu_count"]
@@ -34,7 +34,7 @@ def serialize_json(value: CapacityProviderScalingConfig) -> dict:
         import capo_lambda.types.capacity_provider_scaling_mode
 
         out["ScalingMode"] = (
-            capo_lambda.types.capacity_provider_scaling_mode.serialize_json(
+            capo_lambda.types.capacity_provider_scaling_mode._serialize_json(
                 value["scaling_mode"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: CapacityProviderScalingConfig) -> dict:
         import capo_lambda.types.capacity_provider_scaling_policies_list
 
         out["ScalingPolicies"] = (
-            capo_lambda.types.capacity_provider_scaling_policies_list.serialize_json(
+            capo_lambda.types.capacity_provider_scaling_policies_list._serialize_json(
                 value["scaling_policies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderScalingConfig:
+def _deserialize_json(data: dict) -> CapacityProviderScalingConfig:
     out: CapacityProviderScalingConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxVCpuCount") is not None:
         out["max_v_cpu_count"] = data["MaxVCpuCount"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CapacityProviderScalingConfig:
         import capo_lambda.types.capacity_provider_scaling_mode
 
         out["scaling_mode"] = (
-            capo_lambda.types.capacity_provider_scaling_mode.deserialize_json(
+            capo_lambda.types.capacity_provider_scaling_mode._deserialize_json(
                 data["ScalingMode"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CapacityProviderScalingConfig:
         import capo_lambda.types.capacity_provider_scaling_policies_list
 
         out["scaling_policies"] = (
-            capo_lambda.types.capacity_provider_scaling_policies_list.deserialize_json(
+            capo_lambda.types.capacity_provider_scaling_policies_list._deserialize_json(
                 data["ScalingPolicies"]
             )
         )

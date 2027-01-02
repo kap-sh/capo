@@ -14,7 +14,7 @@ class DynatraceConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynatraceConnectorProfileCredentials) -> dict:
+def _serialize_json(value: DynatraceConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["apiToken"] = value["api_token"]
     return out

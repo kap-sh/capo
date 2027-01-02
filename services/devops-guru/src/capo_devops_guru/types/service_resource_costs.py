@@ -11,12 +11,12 @@ ServiceResourceCosts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceResourceCosts:
+def _deserialize_json(data: list) -> ServiceResourceCosts:
     import capo_devops_guru.types.service_resource_cost
 
     out: ServiceResourceCosts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.service_resource_cost.deserialize_json(item))
+        out.append(capo_devops_guru.types.service_resource_cost._deserialize_json(item))
     return out

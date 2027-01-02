@@ -10,9 +10,9 @@ DlpAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DlpAction) -> str:
+def _serialize_json(value: DlpAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DlpAction:
+def _deserialize_json(data: str) -> DlpAction:
     return cast(DlpAction, data)

@@ -83,7 +83,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Device:
+def _deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.device_status
 
         out["status"] = (
-            capo_workspaces_thin_client.types.device_status.deserialize_json(
+            capo_workspaces_thin_client.types.device_status._deserialize_json(
                 data["status"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.software_set_update_schedule
 
         out["software_set_update_schedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_schedule._deserialize_json(
                 data["softwareSetUpdateSchedule"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.device_software_set_compliance_status
 
         out["software_set_compliance_status"] = (
-            capo_workspaces_thin_client.types.device_software_set_compliance_status.deserialize_json(
+            capo_workspaces_thin_client.types.device_software_set_compliance_status._deserialize_json(
                 data["softwareSetComplianceStatus"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.software_set_update_status
 
         out["software_set_update_status"] = (
-            capo_workspaces_thin_client.types.software_set_update_status.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_update_status._deserialize_json(
                 data["softwareSetUpdateStatus"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.timestamp
 
         out["last_connected_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["lastConnectedAt"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.timestamp
 
         out["last_posture_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["lastPostureAt"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.timestamp
 
         out["created_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_workspaces_thin_client.types.timestamp
 
         out["updated_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> Device:
     return out
 
 
-def redact_sensitive(value: Device) -> dict[str, Any]:
+def _redact_sensitive(value: Device) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

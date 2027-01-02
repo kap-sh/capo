@@ -19,14 +19,14 @@ class EnvironmentPermissionsConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentPermissionsConfigRequest) -> dict:
+def _serialize_json(value: EnvironmentPermissionsConfigRequest) -> dict:
     out: dict = {}
     out["ExecutionRoleArn"] = value["execution_role_arn"]
     if "permission_mode" in value:
         import capo_amplifygen3.types.environment_role_permission_mode
 
         out["PermissionMode"] = (
-            capo_amplifygen3.types.environment_role_permission_mode.serialize_json(
+            capo_amplifygen3.types.environment_role_permission_mode._serialize_json(
                 value["permission_mode"]
             )
         )

@@ -14,7 +14,7 @@ class CreateNodeFromTemplateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNodeFromTemplateJobResponse:
+def _deserialize_json(data: dict) -> CreateNodeFromTemplateJobResponse:
     out: CreateNodeFromTemplateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

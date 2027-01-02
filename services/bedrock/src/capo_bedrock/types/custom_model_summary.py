@@ -37,7 +37,7 @@ class CustomModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomModelSummary:
+def _deserialize_json(data: dict) -> CustomModelSummary:
     out: CustomModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CustomModelSummary:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CustomModelSummary:
         import capo_bedrock.types.customization_type
 
         out["customization_type"] = (
-            capo_bedrock.types.customization_type.deserialize_json(
+            capo_bedrock.types.customization_type._deserialize_json(
                 data["customizationType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> CustomModelSummary:
     if data.get("modelStatus") is not None:
         import capo_bedrock.types.model_status
 
-        out["model_status"] = capo_bedrock.types.model_status.deserialize_json(
+        out["model_status"] = capo_bedrock.types.model_status._deserialize_json(
             data["modelStatus"]
         )
     return out

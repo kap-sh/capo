@@ -19,12 +19,12 @@ class ConflictResolution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictResolution) -> dict:
+def _serialize_json(value: ConflictResolution) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.conflict_resolving_model
 
     out["ConflictResolvingModel"] = (
-        capo_customer_profiles.types.conflict_resolving_model.serialize_json(
+        capo_customer_profiles.types.conflict_resolving_model._serialize_json(
             value["conflict_resolving_model"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: ConflictResolution) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConflictResolution:
+def _deserialize_json(data: dict) -> ConflictResolution:
     out: ConflictResolution = {}  # type: ignore[typeddict-item]
     if data.get("ConflictResolvingModel") is not None:
         import capo_customer_profiles.types.conflict_resolving_model
 
         out["conflict_resolving_model"] = (
-            capo_customer_profiles.types.conflict_resolving_model.deserialize_json(
+            capo_customer_profiles.types.conflict_resolving_model._deserialize_json(
                 data["ConflictResolvingModel"]
             )
         )

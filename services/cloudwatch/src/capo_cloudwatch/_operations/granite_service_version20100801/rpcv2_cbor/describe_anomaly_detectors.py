@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServiceFault":
-            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault.from_cbor(
+            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidNextToken":
-            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken.from_cbor(
+            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_cloudwatch.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_cloudwatch.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput:
-    out: capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput = capo_cloudwatch.types.describe_anomaly_detectors_output.deserialize_cbor(
+    out: capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput = capo_cloudwatch.types.describe_anomaly_detectors_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput:
-    out: capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput = capo_cloudwatch.types.describe_anomaly_detectors_output.deserialize_cbor(
+    out: capo_cloudwatch.types.describe_anomaly_detectors_output.DescribeAnomalyDetectorsOutput = capo_cloudwatch.types.describe_anomaly_detectors_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.describe_anomaly_detectors_input.serialize_cbor(input_)
+        capo_cloudwatch.types.describe_anomaly_detectors_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -11,7 +11,7 @@ AgreementCancellationRequestSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AgreementCancellationRequestSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> AgreementCancellationRequestSummaryList:
     import capo_marketplace_agreement.types.agreement_cancellation_request_summary
 
     out: AgreementCancellationRequestSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementCancellationRequestSummaryL
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_cancellation_request_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_cancellation_request_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AgreementCancellationRequestSummaryL
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgreementCancellationRequestSummaryList:
+def _deserialize_cbor(data: list) -> AgreementCancellationRequestSummaryList:
     import capo_marketplace_agreement.types.agreement_cancellation_request_summary
 
     out: AgreementCancellationRequestSummaryList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AgreementCancellationRequestSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.agreement_cancellation_request_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_cancellation_request_summary._deserialize_cbor(
                 item
             )
         )

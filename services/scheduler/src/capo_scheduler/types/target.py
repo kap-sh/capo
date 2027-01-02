@@ -59,7 +59,7 @@ class Target(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Target) -> dict:
+def _serialize_json(value: Target) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     out["RoleArn"] = value["role_arn"]
@@ -67,14 +67,14 @@ def serialize_json(value: Target) -> dict:
         import capo_scheduler.types.dead_letter_config
 
         out["DeadLetterConfig"] = (
-            capo_scheduler.types.dead_letter_config.serialize_json(
+            capo_scheduler.types.dead_letter_config._serialize_json(
                 value["dead_letter_config"]
             )
         )
     if "retry_policy" in value:
         import capo_scheduler.types.retry_policy
 
-        out["RetryPolicy"] = capo_scheduler.types.retry_policy.serialize_json(
+        out["RetryPolicy"] = capo_scheduler.types.retry_policy._serialize_json(
             value["retry_policy"]
         )
     if "input" in value:
@@ -82,14 +82,14 @@ def serialize_json(value: Target) -> dict:
     if "ecs_parameters" in value:
         import capo_scheduler.types.ecs_parameters
 
-        out["EcsParameters"] = capo_scheduler.types.ecs_parameters.serialize_json(
+        out["EcsParameters"] = capo_scheduler.types.ecs_parameters._serialize_json(
             value["ecs_parameters"]
         )
     if "event_bridge_parameters" in value:
         import capo_scheduler.types.event_bridge_parameters
 
         out["EventBridgeParameters"] = (
-            capo_scheduler.types.event_bridge_parameters.serialize_json(
+            capo_scheduler.types.event_bridge_parameters._serialize_json(
                 value["event_bridge_parameters"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: Target) -> dict:
         import capo_scheduler.types.event_bridge_put_events_v2_parameters
 
         out["EventBridgePutEventsV2Parameters"] = (
-            capo_scheduler.types.event_bridge_put_events_v2_parameters.serialize_json(
+            capo_scheduler.types.event_bridge_put_events_v2_parameters._serialize_json(
                 value["event_bridge_put_events_v2_parameters"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: Target) -> dict:
         import capo_scheduler.types.event_bridge_put_raw_events_parameters
 
         out["EventBridgePutRawEventsParameters"] = (
-            capo_scheduler.types.event_bridge_put_raw_events_parameters.serialize_json(
+            capo_scheduler.types.event_bridge_put_raw_events_parameters._serialize_json(
                 value["event_bridge_put_raw_events_parameters"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: Target) -> dict:
         import capo_scheduler.types.kinesis_parameters
 
         out["KinesisParameters"] = (
-            capo_scheduler.types.kinesis_parameters.serialize_json(
+            capo_scheduler.types.kinesis_parameters._serialize_json(
                 value["kinesis_parameters"]
             )
         )
@@ -121,20 +121,20 @@ def serialize_json(value: Target) -> dict:
         import capo_scheduler.types.sage_maker_pipeline_parameters
 
         out["SageMakerPipelineParameters"] = (
-            capo_scheduler.types.sage_maker_pipeline_parameters.serialize_json(
+            capo_scheduler.types.sage_maker_pipeline_parameters._serialize_json(
                 value["sage_maker_pipeline_parameters"]
             )
         )
     if "sqs_parameters" in value:
         import capo_scheduler.types.sqs_parameters
 
-        out["SqsParameters"] = capo_scheduler.types.sqs_parameters.serialize_json(
+        out["SqsParameters"] = capo_scheduler.types.sqs_parameters._serialize_json(
             value["sqs_parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Target:
+def _deserialize_json(data: dict) -> Target:
     out: Target = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -148,14 +148,14 @@ def deserialize_json(data: dict) -> Target:
         import capo_scheduler.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_scheduler.types.dead_letter_config.deserialize_json(
+            capo_scheduler.types.dead_letter_config._deserialize_json(
                 data["DeadLetterConfig"]
             )
         )
     if data.get("RetryPolicy") is not None:
         import capo_scheduler.types.retry_policy
 
-        out["retry_policy"] = capo_scheduler.types.retry_policy.deserialize_json(
+        out["retry_policy"] = capo_scheduler.types.retry_policy._deserialize_json(
             data["RetryPolicy"]
         )
     if data.get("Input") is not None:
@@ -163,14 +163,14 @@ def deserialize_json(data: dict) -> Target:
     if data.get("EcsParameters") is not None:
         import capo_scheduler.types.ecs_parameters
 
-        out["ecs_parameters"] = capo_scheduler.types.ecs_parameters.deserialize_json(
+        out["ecs_parameters"] = capo_scheduler.types.ecs_parameters._deserialize_json(
             data["EcsParameters"]
         )
     if data.get("EventBridgeParameters") is not None:
         import capo_scheduler.types.event_bridge_parameters
 
         out["event_bridge_parameters"] = (
-            capo_scheduler.types.event_bridge_parameters.deserialize_json(
+            capo_scheduler.types.event_bridge_parameters._deserialize_json(
                 data["EventBridgeParameters"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> Target:
         import capo_scheduler.types.event_bridge_put_events_v2_parameters
 
         out["event_bridge_put_events_v2_parameters"] = (
-            capo_scheduler.types.event_bridge_put_events_v2_parameters.deserialize_json(
+            capo_scheduler.types.event_bridge_put_events_v2_parameters._deserialize_json(
                 data["EventBridgePutEventsV2Parameters"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> Target:
         import capo_scheduler.types.event_bridge_put_raw_events_parameters
 
         out["event_bridge_put_raw_events_parameters"] = (
-            capo_scheduler.types.event_bridge_put_raw_events_parameters.deserialize_json(
+            capo_scheduler.types.event_bridge_put_raw_events_parameters._deserialize_json(
                 data["EventBridgePutRawEventsParameters"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> Target:
         import capo_scheduler.types.kinesis_parameters
 
         out["kinesis_parameters"] = (
-            capo_scheduler.types.kinesis_parameters.deserialize_json(
+            capo_scheduler.types.kinesis_parameters._deserialize_json(
                 data["KinesisParameters"]
             )
         )
@@ -202,14 +202,14 @@ def deserialize_json(data: dict) -> Target:
         import capo_scheduler.types.sage_maker_pipeline_parameters
 
         out["sage_maker_pipeline_parameters"] = (
-            capo_scheduler.types.sage_maker_pipeline_parameters.deserialize_json(
+            capo_scheduler.types.sage_maker_pipeline_parameters._deserialize_json(
                 data["SageMakerPipelineParameters"]
             )
         )
     if data.get("SqsParameters") is not None:
         import capo_scheduler.types.sqs_parameters
 
-        out["sqs_parameters"] = capo_scheduler.types.sqs_parameters.deserialize_json(
+        out["sqs_parameters"] = capo_scheduler.types.sqs_parameters._deserialize_json(
             data["SqsParameters"]
         )
     return out

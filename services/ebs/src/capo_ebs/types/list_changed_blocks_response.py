@@ -26,18 +26,18 @@ class ListChangedBlocksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChangedBlocksResponse:
+def _deserialize_json(data: dict) -> ListChangedBlocksResponse:
     out: ListChangedBlocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangedBlocks") is not None:
         import capo_ebs.types.changed_blocks
 
-        out["changed_blocks"] = capo_ebs.types.changed_blocks.deserialize_json(
+        out["changed_blocks"] = capo_ebs.types.changed_blocks._deserialize_json(
             data["ChangedBlocks"]
         )
     if data.get("ExpiryTime") is not None:
         import capo_ebs.types.time_stamp
 
-        out["expiry_time"] = capo_ebs.types.time_stamp.deserialize_json(
+        out["expiry_time"] = capo_ebs.types.time_stamp._deserialize_json(
             data["ExpiryTime"]
         )
     if data.get("VolumeSize") is not None:
@@ -49,12 +49,12 @@ def deserialize_json(data: dict) -> ListChangedBlocksResponse:
     return out
 
 
-def redact_sensitive(value: ListChangedBlocksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChangedBlocksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "changed_blocks" in value:
         import capo_ebs.types.changed_blocks
 
-        out["changed_blocks"] = capo_ebs.types.changed_blocks.redact_sensitive(
+        out["changed_blocks"] = capo_ebs.types.changed_blocks._redact_sensitive(
             value["changed_blocks"]
         )
     return out

@@ -28,7 +28,7 @@ class ThemeVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThemeVersionSummary:
+def _deserialize_json(data: dict) -> ThemeVersionSummary:
     out: ThemeVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:
         out["version_number"] = data["VersionNumber"]
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ThemeVersionSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     return out

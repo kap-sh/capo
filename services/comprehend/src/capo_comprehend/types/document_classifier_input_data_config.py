@@ -43,13 +43,13 @@ class DocumentClassifierInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
     out: dict = {}
     if "data_format" in value:
         import capo_comprehend.types.document_classifier_data_format
 
         out["DataFormat"] = (
-            capo_comprehend.types.document_classifier_data_format.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_data_format._serialize_aws_json_1_1(
                 value["data_format"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.document_classifier_augmented_manifests_list.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_augmented_manifests_list._serialize_aws_json_1_1(
                 value["augmented_manifests"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.document_classifier_document_type_format.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_document_type_format._serialize_aws_json_1_1(
                 value["document_type"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_documents
 
         out["Documents"] = (
-            capo_comprehend.types.document_classifier_documents.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_documents._serialize_aws_json_1_1(
                 value["documents"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_aws_json_1_1(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._serialize_aws_json_1_1(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
     out: DocumentClassifierInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataFormat") is not None:
         import capo_comprehend.types.document_classifier_data_format
 
         out["data_format"] = (
-            capo_comprehend.types.document_classifier_data_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_data_format._deserialize_aws_json_1_1(
                 data["DataFormat"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_augmented_manifests_list
 
         out["augmented_manifests"] = (
-            capo_comprehend.types.document_classifier_augmented_manifests_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_augmented_manifests_list._deserialize_aws_json_1_1(
                 data["AugmentedManifests"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_document_type_format
 
         out["document_type"] = (
-            capo_comprehend.types.document_classifier_document_type_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_document_type_format._deserialize_aws_json_1_1(
                 data["DocumentType"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_documents
 
         out["documents"] = (
-            capo_comprehend.types.document_classifier_documents.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_documents._deserialize_aws_json_1_1(
                 data["Documents"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_reader_config
 
         out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._deserialize_aws_json_1_1(
                 data["DocumentReaderConfig"]
             )
         )
@@ -146,13 +146,13 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierInputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
+def _serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
     out: dict = {}
     if "data_format" in value:
         import capo_comprehend.types.document_classifier_data_format
 
         out["DataFormat"] = (
-            capo_comprehend.types.document_classifier_data_format.serialize_cbor(
+            capo_comprehend.types.document_classifier_data_format._serialize_cbor(
                 value["data_format"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.document_classifier_augmented_manifests_list.serialize_cbor(
+            capo_comprehend.types.document_classifier_augmented_manifests_list._serialize_cbor(
                 value["augmented_manifests"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.document_classifier_document_type_format.serialize_cbor(
+            capo_comprehend.types.document_classifier_document_type_format._serialize_cbor(
                 value["document_type"]
             )
         )
@@ -182,7 +182,7 @@ def serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_classifier_documents
 
         out["Documents"] = (
-            capo_comprehend.types.document_classifier_documents.serialize_cbor(
+            capo_comprehend.types.document_classifier_documents._serialize_cbor(
                 value["documents"]
             )
         )
@@ -190,20 +190,20 @@ def serialize_cbor(value: DocumentClassifierInputDataConfig) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_cbor(
+            capo_comprehend.types.document_reader_config._serialize_cbor(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
+def _deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
     out: DocumentClassifierInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataFormat") is not None:
         import capo_comprehend.types.document_classifier_data_format
 
         out["data_format"] = (
-            capo_comprehend.types.document_classifier_data_format.deserialize_cbor(
+            capo_comprehend.types.document_classifier_data_format._deserialize_cbor(
                 data["DataFormat"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_augmented_manifests_list
 
         out["augmented_manifests"] = (
-            capo_comprehend.types.document_classifier_augmented_manifests_list.deserialize_cbor(
+            capo_comprehend.types.document_classifier_augmented_manifests_list._deserialize_cbor(
                 data["AugmentedManifests"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_document_type_format
 
         out["document_type"] = (
-            capo_comprehend.types.document_classifier_document_type_format.deserialize_cbor(
+            capo_comprehend.types.document_classifier_document_type_format._deserialize_cbor(
                 data["DocumentType"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_classifier_documents
 
         out["documents"] = (
-            capo_comprehend.types.document_classifier_documents.deserialize_cbor(
+            capo_comprehend.types.document_classifier_documents._deserialize_cbor(
                 data["Documents"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_cbor(data: dict) -> DocumentClassifierInputDataConfig:
         import capo_comprehend.types.document_reader_config
 
         out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_cbor(
+            capo_comprehend.types.document_reader_config._deserialize_cbor(
                 data["DocumentReaderConfig"]
             )
         )

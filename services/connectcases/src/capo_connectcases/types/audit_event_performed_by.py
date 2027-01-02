@@ -16,12 +16,12 @@ class AuditEventPerformedBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditEventPerformedBy:
+def _deserialize_json(data: dict) -> AuditEventPerformedBy:
     out: AuditEventPerformedBy = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         import capo_connectcases.types.user_union
 
-        out["user"] = capo_connectcases.types.user_union.deserialize_json(data["user"])
+        out["user"] = capo_connectcases.types.user_union._deserialize_json(data["user"])
     if data.get("iamPrincipalArn") is not None:
         out["iam_principal_arn"] = data["iamPrincipalArn"]
     else:
@@ -29,10 +29,12 @@ def deserialize_json(data: dict) -> AuditEventPerformedBy:
     return out
 
 
-def redact_sensitive(value: AuditEventPerformedBy) -> dict[str, Any]:
+def _redact_sensitive(value: AuditEventPerformedBy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user" in value:
         import capo_connectcases.types.user_union
 
-        out["user"] = capo_connectcases.types.user_union.redact_sensitive(value["user"])
+        out["user"] = capo_connectcases.types.user_union._redact_sensitive(
+            value["user"]
+        )
     return out

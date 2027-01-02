@@ -27,12 +27,12 @@ class ExecuteScheduledQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecuteScheduledQueryRequest) -> dict:
+def _serialize_aws_json_1_0(value: ExecuteScheduledQueryRequest) -> dict:
     out: dict = {}
     out["ScheduledQueryArn"] = value["scheduled_query_arn"]
     import capo_timestream_query.types.time
 
-    out["InvocationTime"] = capo_timestream_query.types.time.serialize_aws_json_1_0(
+    out["InvocationTime"] = capo_timestream_query.types.time._serialize_aws_json_1_0(
         value["invocation_time"]
     )
     if "client_token" in value:
@@ -41,14 +41,14 @@ def serialize_aws_json_1_0(value: ExecuteScheduledQueryRequest) -> dict:
         import capo_timestream_query.types.scheduled_query_insights
 
         out["QueryInsights"] = (
-            capo_timestream_query.types.scheduled_query_insights.serialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_insights._serialize_aws_json_1_0(
                 value["query_insights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExecuteScheduledQueryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteScheduledQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

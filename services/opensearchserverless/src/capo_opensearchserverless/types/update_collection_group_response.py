@@ -16,13 +16,13 @@ class UpdateCollectionGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupResponse:
     out: UpdateCollectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateCollectionGroupDetail") is not None:
         import capo_opensearchserverless.types.update_collection_group_detail
 
         out["update_collection_group_detail"] = (
-            capo_opensearchserverless.types.update_collection_group_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.update_collection_group_detail._deserialize_aws_json_1_0(
                 data["updateCollectionGroupDetail"]
             )
         )

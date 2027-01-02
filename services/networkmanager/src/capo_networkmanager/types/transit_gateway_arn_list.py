@@ -11,5 +11,5 @@ TransitGatewayArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayArnList) -> list:
+def _serialize_json(value: TransitGatewayArnList) -> list:
     return list(value)

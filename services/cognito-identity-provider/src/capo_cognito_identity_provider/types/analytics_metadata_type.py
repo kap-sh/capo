@@ -16,7 +16,7 @@ class AnalyticsMetadataType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyticsMetadataType) -> dict:
+def _serialize_aws_json_1_1(value: AnalyticsMetadataType) -> dict:
     out: dict = {}
     if "analytics_endpoint_id" in value:
         out["AnalyticsEndpointId"] = value["analytics_endpoint_id"]

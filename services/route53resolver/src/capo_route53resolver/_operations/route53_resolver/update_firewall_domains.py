@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_route53resolver.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_route53resolver.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_route53resolver.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_route53resolver.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_route53resolver.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_route53resolver.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_route53resolver.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse:
-    out: capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse = capo_route53resolver.types.update_firewall_domains_response.deserialize_aws_json_1_1(
+    out: capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse = capo_route53resolver.types.update_firewall_domains_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -81,7 +81,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse:
-    out: capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse = capo_route53resolver.types.update_firewall_domains_response.deserialize_aws_json_1_1(
+    out: capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse = capo_route53resolver.types.update_firewall_domains_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -132,7 +132,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53Resolver.UpdateFirewallDomains"
     body: bytes | None = json.dumps(
-        capo_route53resolver.types.update_firewall_domains_request.serialize_aws_json_1_1(
+        capo_route53resolver.types.update_firewall_domains_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

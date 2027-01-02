@@ -19,12 +19,12 @@ ActivityReward: TypeAlias = ActivityRewardCreditMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityReward:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityReward:
     if data.get("credit") is not None:
         import capo_freetier.types.monetary_amount
 
         return {
-            "credit": capo_freetier.types.monetary_amount.deserialize_aws_json_1_0(
+            "credit": capo_freetier.types.monetary_amount._deserialize_aws_json_1_0(
                 data["credit"]
             )
         }

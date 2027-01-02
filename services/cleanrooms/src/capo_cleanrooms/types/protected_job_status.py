@@ -13,9 +13,9 @@ ProtectedJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobStatus) -> str:
+def _serialize_json(value: ProtectedJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProtectedJobStatus:
+def _deserialize_json(data: str) -> ProtectedJobStatus:
     return cast(ProtectedJobStatus, data)

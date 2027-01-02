@@ -17,13 +17,13 @@ class GetVariablesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetVariablesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetVariablesResult:
     out: GetVariablesResult = {}  # type: ignore[typeddict-item]
     if data.get("variables") is not None:
         import capo_frauddetector.types.variable_list
 
         out["variables"] = (
-            capo_frauddetector.types.variable_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.variable_list._deserialize_aws_json_1_1(
                 data["variables"]
             )
         )

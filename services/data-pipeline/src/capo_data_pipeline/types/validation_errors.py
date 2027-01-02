@@ -11,7 +11,7 @@ ValidationErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ValidationErrors:
+def _deserialize_aws_json_1_1(data: list) -> ValidationErrors:
     import capo_data_pipeline.types.validation_error
 
     out: ValidationErrors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ValidationErrors:
         if item is None:
             continue
         out.append(
-            capo_data_pipeline.types.validation_error.deserialize_aws_json_1_1(item)
+            capo_data_pipeline.types.validation_error._deserialize_aws_json_1_1(item)
         )
     return out

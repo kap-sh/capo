@@ -8,6 +8,6 @@ class DeleteSecurityPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteSecurityPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteSecurityPolicyResponse:
     out: DeleteSecurityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

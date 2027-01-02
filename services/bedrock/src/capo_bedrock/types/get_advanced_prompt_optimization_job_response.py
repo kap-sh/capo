@@ -47,7 +47,7 @@ class GetAdvancedPromptOptimizationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
+def _deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
     out: GetAdvancedPromptOptimizationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
         import capo_bedrock.types.advanced_prompt_optimization_job_status
 
         out["job_status"] = (
-            capo_bedrock.types.advanced_prompt_optimization_job_status.deserialize_json(
+            capo_bedrock.types.advanced_prompt_optimization_job_status._deserialize_json(
                 data["jobStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
         import capo_bedrock.types.advanced_prompt_optimization_input_config
 
         out["input_config"] = (
-            capo_bedrock.types.advanced_prompt_optimization_input_config.deserialize_json(
+            capo_bedrock.types.advanced_prompt_optimization_input_config._deserialize_json(
                 data["inputConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
         import capo_bedrock.types.advanced_prompt_optimization_output_config
 
         out["output_config"] = (
-            capo_bedrock.types.advanced_prompt_optimization_output_config.deserialize_json(
+            capo_bedrock.types.advanced_prompt_optimization_output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     if data.get("failureMessage") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetAdvancedPromptOptimizationJobResponse:
         import capo_bedrock.types.model_configurations
 
         out["model_configurations"] = (
-            capo_bedrock.types.model_configurations.deserialize_json(
+            capo_bedrock.types.model_configurations._deserialize_json(
                 data["modelConfigurations"]
             )
         )

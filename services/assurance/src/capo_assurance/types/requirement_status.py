@@ -33,7 +33,7 @@ class RequirementStatus(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RequirementStatus:
+def _deserialize_cbor(data: dict) -> RequirementStatus:
     out: RequirementStatus = {}  # type: ignore[typeddict-item]
     if data.get("requirementId") is not None:
         out["requirement_id"] = data["requirementId"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> RequirementStatus:
         import capo_assurance.types.requirement_compliance_status
 
         out["status"] = (
-            capo_assurance.types.requirement_compliance_status.deserialize_cbor(
+            capo_assurance.types.requirement_compliance_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> RequirementStatus:
     if data.get("statusOverride") is not None:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.deserialize_cbor(
+        out["status_override"] = capo_assurance.types.status_override._deserialize_cbor(
             data["statusOverride"]
         )
     if data.get("rationale") is not None:
@@ -71,12 +71,12 @@ def deserialize_cbor(data: dict) -> RequirementStatus:
     return out
 
 
-def redact_sensitive(value: RequirementStatus) -> dict[str, Any]:
+def _redact_sensitive(value: RequirementStatus) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_override" in value:
         import capo_assurance.types.status_override
 
-        out["status_override"] = capo_assurance.types.status_override.redact_sensitive(
+        out["status_override"] = capo_assurance.types.status_override._redact_sensitive(
             value["status_override"]
         )
     if "rationale" in value:

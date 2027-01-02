@@ -16,7 +16,7 @@ class PutAwsServiceEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAwsServiceEventResponse:
+def _deserialize_json(data: dict) -> PutAwsServiceEventResponse:
     out: PutAwsServiceEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> PutAwsServiceEventResponse:
         import capo_appmonetization.types.service_event_status
 
         out["status"] = (
-            capo_appmonetization.types.service_event_status.deserialize_json(
+            capo_appmonetization.types.service_event_status._deserialize_json(
                 data["status"]
             )
         )

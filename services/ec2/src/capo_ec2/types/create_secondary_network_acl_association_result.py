@@ -21,14 +21,14 @@ class CreateSecondaryNetworkAclAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateSecondaryNetworkAclAssociationResult:
+def _deserialize_ec2_query(el: Element) -> CreateSecondaryNetworkAclAssociationResult:
     out: CreateSecondaryNetworkAclAssociationResult = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_association = el.find("secondaryNetworkAclAssociation")
     if child_secondary_network_acl_association is not None:
         import capo_ec2.types.secondary_network_acl_association
 
         out["secondary_network_acl_association"] = (
-            capo_ec2.types.secondary_network_acl_association.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_acl_association._deserialize_ec2_query(
                 child_secondary_network_acl_association
             )
         )

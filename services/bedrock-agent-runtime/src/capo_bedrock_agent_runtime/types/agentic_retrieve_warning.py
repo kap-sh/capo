@@ -28,12 +28,12 @@ AgenticRetrieveWarning: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveWarning:
+def _deserialize_json(data: dict) -> AgenticRetrieveWarning:
     if data.get("message") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message
 
         return {
-            "message": capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message.deserialize_json(
+            "message": capo_bedrock_agent_runtime.types.agentic_retrieve_warning_message._deserialize_json(
                 data["message"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveWarning:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_guardrail_warning
 
         return {
-            "guardrail": capo_bedrock_agent_runtime.types.agentic_retrieve_guardrail_warning.deserialize_json(
+            "guardrail": capo_bedrock_agent_runtime.types.agentic_retrieve_guardrail_warning._deserialize_json(
                 data["guardrail"]
             )
         }

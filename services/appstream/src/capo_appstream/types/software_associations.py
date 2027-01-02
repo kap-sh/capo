@@ -24,7 +24,7 @@ class SoftwareAssociations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
+def _deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
     out: SoftwareAssociations = {}  # type: ignore[typeddict-item]
     if data.get("SoftwareName") is not None:
         out["software_name"] = data["SoftwareName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
         import capo_appstream.types.software_deployment_status
 
         out["status"] = (
-            capo_appstream.types.software_deployment_status.deserialize_aws_json_1_1(
+            capo_appstream.types.software_deployment_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
         import capo_appstream.types.error_details_list
 
         out["deployment_error"] = (
-            capo_appstream.types.error_details_list.deserialize_aws_json_1_1(
+            capo_appstream.types.error_details_list._deserialize_aws_json_1_1(
                 data["DeploymentError"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> SoftwareAssociations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SoftwareAssociations:
+def _deserialize_cbor(data: dict) -> SoftwareAssociations:
     out: SoftwareAssociations = {}  # type: ignore[typeddict-item]
     if data.get("SoftwareName") is not None:
         out["software_name"] = data["SoftwareName"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> SoftwareAssociations:
         import capo_appstream.types.software_deployment_status
 
         out["status"] = (
-            capo_appstream.types.software_deployment_status.deserialize_cbor(
+            capo_appstream.types.software_deployment_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> SoftwareAssociations:
         import capo_appstream.types.error_details_list
 
         out["deployment_error"] = (
-            capo_appstream.types.error_details_list.deserialize_cbor(
+            capo_appstream.types.error_details_list._deserialize_cbor(
                 data["DeploymentError"]
             )
         )

@@ -42,7 +42,7 @@ class DirectoryLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectoryLimits:
+def _deserialize_aws_json_1_1(data: dict) -> DirectoryLimits:
     out: DirectoryLimits = {}  # type: ignore[typeddict-item]
     if data.get("CloudOnlyDirectoriesLimit") is not None:
         out["cloud_only_directories_limit"] = data["CloudOnlyDirectoriesLimit"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectoryLimits:
+def _deserialize_cbor(data: dict) -> DirectoryLimits:
     out: DirectoryLimits = {}  # type: ignore[typeddict-item]
     if data.get("CloudOnlyDirectoriesLimit") is not None:
         out["cloud_only_directories_limit"] = data["CloudOnlyDirectoriesLimit"]

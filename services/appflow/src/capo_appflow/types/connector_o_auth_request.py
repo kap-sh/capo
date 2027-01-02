@@ -20,7 +20,7 @@ class ConnectorOAuthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorOAuthRequest) -> dict:
+def _serialize_json(value: ConnectorOAuthRequest) -> dict:
     out: dict = {}
     if "auth_code" in value:
         out["authCode"] = value["auth_code"]
@@ -31,7 +31,7 @@ def serialize_json(value: ConnectorOAuthRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ConnectorOAuthRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectorOAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_verifier" in value:
         out["code_verifier"] = "*** Sensitive Data Redacted ***"

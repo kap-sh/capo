@@ -13,9 +13,9 @@ class DeleteRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRuleRequest) -> dict:
     out: dict = {}
     import capo_frauddetector.types.rule
 
-    out["rule"] = capo_frauddetector.types.rule.serialize_aws_json_1_1(value["rule"])
+    out["rule"] = capo_frauddetector.types.rule._serialize_aws_json_1_1(value["rule"])
     return out

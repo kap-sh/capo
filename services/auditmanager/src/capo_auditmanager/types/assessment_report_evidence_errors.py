@@ -11,7 +11,7 @@ AssessmentReportEvidenceErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentReportEvidenceErrors:
+def _deserialize_json(data: list) -> AssessmentReportEvidenceErrors:
     import capo_auditmanager.types.assessment_report_evidence_error
 
     out: AssessmentReportEvidenceErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssessmentReportEvidenceErrors:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_report_evidence_error.deserialize_json(
+            capo_auditmanager.types.assessment_report_evidence_error._deserialize_json(
                 item
             )
         )

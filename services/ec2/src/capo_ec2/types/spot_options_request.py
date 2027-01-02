@@ -39,26 +39,26 @@ class SpotOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "allocation_strategy" in value:
         import capo_ec2.types.spot_allocation_strategy
 
-        capo_ec2.types.spot_allocation_strategy.serialize_ec2_query(
+        capo_ec2.types.spot_allocation_strategy._serialize_ec2_query(
             value["allocation_strategy"], pairs, f"{key_prefix}AllocationStrategy"
         )
     if "maintenance_strategies" in value:
         import capo_ec2.types.fleet_spot_maintenance_strategies_request
 
-        capo_ec2.types.fleet_spot_maintenance_strategies_request.serialize_ec2_query(
+        capo_ec2.types.fleet_spot_maintenance_strategies_request._serialize_ec2_query(
             value["maintenance_strategies"], pairs, f"{key_prefix}MaintenanceStrategies"
         )
     if "instance_interruption_behavior" in value:
         import capo_ec2.types.spot_instance_interruption_behavior
 
-        capo_ec2.types.spot_instance_interruption_behavior.serialize_ec2_query(
+        capo_ec2.types.spot_instance_interruption_behavior._serialize_ec2_query(
             value["instance_interruption_behavior"],
             pairs,
             f"{key_prefix}InstanceInterruptionBehavior",

@@ -11,7 +11,7 @@ ECSServiceRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendations:
+def _deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendations:
     import capo_compute_optimizer.types.ecs_service_recommendation
 
     out: ECSServiceRecommendations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_recommendation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_service_recommendation._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceRecommendations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ECSServiceRecommendations:
+def _deserialize_cbor(data: list) -> ECSServiceRecommendations:
     import capo_compute_optimizer.types.ecs_service_recommendation
 
     out: ECSServiceRecommendations = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ECSServiceRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_recommendation.deserialize_cbor(
+            capo_compute_optimizer.types.ecs_service_recommendation._deserialize_cbor(
                 item
             )
         )

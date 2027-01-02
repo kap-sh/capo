@@ -23,13 +23,13 @@ class DifferentialPrivacySensitivityParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DifferentialPrivacySensitivityParameters:
+def _deserialize_json(data: dict) -> DifferentialPrivacySensitivityParameters:
     out: DifferentialPrivacySensitivityParameters = {}  # type: ignore[typeddict-item]
     if data.get("aggregationType") is not None:
         import capo_cleanrooms.types.differential_privacy_aggregation_type
 
         out["aggregation_type"] = (
-            capo_cleanrooms.types.differential_privacy_aggregation_type.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_aggregation_type._deserialize_json(
                 data["aggregationType"]
             )
         )

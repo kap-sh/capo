@@ -254,7 +254,7 @@ class MarketplaceAgreementClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -352,11 +352,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.accept_agreement_approval_input
 
-            return capo_marketplace_agreement.types.accept_agreement_approval_input.redact_sensitive(
+            return capo_marketplace_agreement.types.accept_agreement_approval_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptAgreementApproval", redact_input=_redact_input),
         )
@@ -427,11 +427,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.accept_agreement_cancellation_request_output
 
-            return capo_marketplace_agreement.types.accept_agreement_cancellation_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.accept_agreement_cancellation_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptAgreementCancellationRequest", redact_output=_redact_output
@@ -507,11 +507,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.accept_agreement_payment_request_output
 
-            return capo_marketplace_agreement.types.accept_agreement_payment_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.accept_agreement_payment_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptAgreementPaymentRequest", redact_output=_redact_output
@@ -583,7 +583,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAgreementRequest")
         )
         input_: capo_marketplace_agreement.types.accept_agreement_request_input.AcceptAgreementRequestInput = {
@@ -655,11 +655,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.batch_create_billing_adjustment_request_input
 
-            return capo_marketplace_agreement.types.batch_create_billing_adjustment_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.batch_create_billing_adjustment_request_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateBillingAdjustmentRequest", redact_input=_redact_input
@@ -725,7 +725,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelAgreement")
         )
         input_: capo_marketplace_agreement.types.cancel_agreement_input.CancelAgreementInput = {
@@ -800,7 +800,7 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.cancel_agreement_cancellation_request_input
 
-            return capo_marketplace_agreement.types.cancel_agreement_cancellation_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.cancel_agreement_cancellation_request_input._redact_sensitive(
                 input_
             )
 
@@ -809,11 +809,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.cancel_agreement_cancellation_request_output
 
-            return capo_marketplace_agreement.types.cancel_agreement_cancellation_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.cancel_agreement_cancellation_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelAgreementCancellationRequest",
@@ -888,11 +888,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.cancel_agreement_payment_request_output
 
-            return capo_marketplace_agreement.types.cancel_agreement_payment_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.cancel_agreement_payment_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelAgreementPaymentRequest", redact_output=_redact_output
@@ -962,7 +962,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelAgreementRequest")
         )
         input_: capo_marketplace_agreement.types.cancel_agreement_request_input.CancelAgreementRequestInput = {
@@ -1051,11 +1051,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.create_agreement_request_input
 
-            return capo_marketplace_agreement.types.create_agreement_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.create_agreement_request_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgreementRequest", redact_input=_redact_input),
         )
@@ -1128,7 +1128,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAgreement")
         )
         input_: capo_marketplace_agreement.types.describe_agreement_input.DescribeAgreementInput = {
@@ -1198,11 +1198,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_approval_output
 
-            return capo_marketplace_agreement.types.get_agreement_approval_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_approval_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgreementApproval", redact_output=_redact_output),
         )
@@ -1275,11 +1275,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_cancellation_request_output
 
-            return capo_marketplace_agreement.types.get_agreement_cancellation_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_cancellation_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgreementCancellationRequest", redact_output=_redact_output
@@ -1353,11 +1353,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_contacts_output
 
-            return capo_marketplace_agreement.types.get_agreement_contacts_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_contacts_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgreementContacts", redact_output=_redact_output),
         )
@@ -1431,11 +1431,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_entitlements_output
 
-            return capo_marketplace_agreement.types.get_agreement_entitlements_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_entitlements_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgreementEntitlements", redact_output=_redact_output),
         )
@@ -1535,11 +1535,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_payment_request_output
 
-            return capo_marketplace_agreement.types.get_agreement_payment_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_payment_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgreementPaymentRequest", redact_output=_redact_output
@@ -1608,7 +1608,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgreementRequest")
         )
         input_: capo_marketplace_agreement.types.get_agreement_request_input.GetAgreementRequestInput = {
@@ -1686,11 +1686,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.get_agreement_request_approval_plans_output
 
-            return capo_marketplace_agreement.types.get_agreement_request_approval_plans_output.redact_sensitive(
+            return capo_marketplace_agreement.types.get_agreement_request_approval_plans_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetAgreementRequestApprovalPlans", redact_output=_redact_output
@@ -1798,7 +1798,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgreementRequestTerms")
         )
         input_: capo_marketplace_agreement.types.get_agreement_request_terms_input.GetAgreementRequestTermsInput = {
@@ -1898,7 +1898,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgreementTerms")
         )
         input_: capo_marketplace_agreement.types.get_agreement_terms_input.GetAgreementTermsInput = {
@@ -1997,7 +1997,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillingAdjustmentRequest")
         )
         input_: capo_marketplace_agreement.types.get_billing_adjustment_request_input.GetBillingAdjustmentRequestInput = {
@@ -2084,7 +2084,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementApprovals")
         )
         input_: capo_marketplace_agreement.types.list_agreement_approvals_input.ListAgreementApprovalsInput = {
@@ -2224,7 +2224,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementCancellationRequests")
         )
         input_: capo_marketplace_agreement.types.list_agreement_cancellation_requests_input.ListAgreementCancellationRequestsInput = {
@@ -2353,7 +2353,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementCharges")
         )
         input_: capo_marketplace_agreement.types.list_agreement_charges_input.ListAgreementChargesInput = {}
@@ -2492,7 +2492,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementInvoiceLineItems")
         )
         input_: capo_marketplace_agreement.types.list_agreement_invoice_line_items_input.ListAgreementInvoiceLineItemsInput = {
@@ -2640,7 +2640,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementPaymentRequests")
         )
         input_: capo_marketplace_agreement.types.list_agreement_payment_requests_input.ListAgreementPaymentRequestsInput = {
@@ -2774,7 +2774,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgreementRequests")
         )
         input_: capo_marketplace_agreement.types.list_agreement_requests_input.ListAgreementRequestsInput = {}
@@ -2910,7 +2910,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillingAdjustmentRequests")
         )
         input_: capo_marketplace_agreement.types.list_billing_adjustment_requests_input.ListBillingAdjustmentRequestsInput = {}
@@ -3045,11 +3045,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.reject_agreement_approval_input
 
-            return capo_marketplace_agreement.types.reject_agreement_approval_input.redact_sensitive(
+            return capo_marketplace_agreement.types.reject_agreement_approval_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectAgreementApproval", redact_input=_redact_input),
         )
@@ -3122,7 +3122,7 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.reject_agreement_cancellation_request_input
 
-            return capo_marketplace_agreement.types.reject_agreement_cancellation_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.reject_agreement_cancellation_request_input._redact_sensitive(
                 input_
             )
 
@@ -3131,11 +3131,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.reject_agreement_cancellation_request_output
 
-            return capo_marketplace_agreement.types.reject_agreement_cancellation_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.reject_agreement_cancellation_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectAgreementCancellationRequest",
@@ -3214,11 +3214,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.reject_agreement_payment_request_output
 
-            return capo_marketplace_agreement.types.reject_agreement_payment_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.reject_agreement_payment_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RejectAgreementPaymentRequest", redact_output=_redact_output
@@ -3297,7 +3297,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAgreements")
         )
         input_: capo_marketplace_agreement.types.search_agreements_input.SearchAgreementsInput = {}
@@ -3420,7 +3420,7 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.send_agreement_cancellation_request_input
 
-            return capo_marketplace_agreement.types.send_agreement_cancellation_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.send_agreement_cancellation_request_input._redact_sensitive(
                 input_
             )
 
@@ -3429,11 +3429,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.send_agreement_cancellation_request_output
 
-            return capo_marketplace_agreement.types.send_agreement_cancellation_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.send_agreement_cancellation_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SendAgreementCancellationRequest",
@@ -3528,7 +3528,7 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.send_agreement_payment_request_input
 
-            return capo_marketplace_agreement.types.send_agreement_payment_request_input.redact_sensitive(
+            return capo_marketplace_agreement.types.send_agreement_payment_request_input._redact_sensitive(
                 input_
             )
 
@@ -3537,11 +3537,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.send_agreement_payment_request_output
 
-            return capo_marketplace_agreement.types.send_agreement_payment_request_output.redact_sensitive(
+            return capo_marketplace_agreement.types.send_agreement_payment_request_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SendAgreementPaymentRequest",
@@ -3633,11 +3633,11 @@ class MarketplaceAgreementClient:
         ) -> dict[str, Any]:
             import capo_marketplace_agreement.types.start_agreement_approvals_input
 
-            return capo_marketplace_agreement.types.start_agreement_approvals_input.redact_sensitive(
+            return capo_marketplace_agreement.types.start_agreement_approvals_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAgreementApprovals", redact_input=_redact_input),
         )
@@ -3702,7 +3702,7 @@ class MarketplaceAgreementClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePurchaseOrders")
         )
         input_: capo_marketplace_agreement.types.update_purchase_orders_input.UpdatePurchaseOrdersInput = {

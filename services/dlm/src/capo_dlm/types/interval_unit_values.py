@@ -6,9 +6,9 @@ IntervalUnitValues: TypeAlias = Literal["HOURS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntervalUnitValues) -> str:
+def _serialize_json(value: IntervalUnitValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IntervalUnitValues:
+def _deserialize_json(data: str) -> IntervalUnitValues:
     return cast(IntervalUnitValues, data)

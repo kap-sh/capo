@@ -21,12 +21,12 @@ DataAutomationLibraryEntitySummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationLibraryEntitySummary:
+def _deserialize_json(data: dict) -> DataAutomationLibraryEntitySummary:
     if data.get("vocabulary") is not None:
         import capo_bedrock_data_automation.types.vocabulary_entity_summary
 
         return {
-            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity_summary.deserialize_json(
+            "vocabulary": capo_bedrock_data_automation.types.vocabulary_entity_summary._deserialize_json(
                 data["vocabulary"]
             )
         }
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> DataAutomationLibraryEntitySummary:
         )
 
 
-def redact_sensitive(value: DataAutomationLibraryEntitySummary) -> dict[str, Any]:
+def _redact_sensitive(value: DataAutomationLibraryEntitySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vocabulary" in value:
         import capo_bedrock_data_automation.types.vocabulary_entity_summary
 
         out["vocabulary"] = (
-            capo_bedrock_data_automation.types.vocabulary_entity_summary.redact_sensitive(
+            capo_bedrock_data_automation.types.vocabulary_entity_summary._redact_sensitive(
                 value["vocabulary"]
             )
         )

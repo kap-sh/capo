@@ -25,7 +25,7 @@ class TerminateConnectionStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TerminateConnectionStatus:
+def _deserialize_ec2_query(el: Element) -> TerminateConnectionStatus:
     out: TerminateConnectionStatus = {}  # type: ignore[typeddict-item]
     child_connection_id = el.find("connectionId")
     if child_connection_id is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> TerminateConnectionStatus:
         import capo_ec2.types.client_vpn_connection_status
 
         out["previous_status"] = (
-            capo_ec2.types.client_vpn_connection_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_connection_status._deserialize_ec2_query(
                 child_previous_status
             )
         )
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> TerminateConnectionStatus:
         import capo_ec2.types.client_vpn_connection_status
 
         out["current_status"] = (
-            capo_ec2.types.client_vpn_connection_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_connection_status._deserialize_ec2_query(
                 child_current_status
             )
         )

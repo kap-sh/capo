@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_grant_result.CreateAccessGrantResult:
     out: capo_s3_control.types.create_access_grant_result.CreateAccessGrantResult = (
-        capo_s3_control.types.create_access_grant_result.deserialize_xml(
+        capo_s3_control.types.create_access_grant_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_grant_result.CreateAccessGrantResult:
     out: capo_s3_control.types.create_access_grant_result.CreateAccessGrantResult = (
-        capo_s3_control.types.create_access_grant_result.deserialize_xml(
+        capo_s3_control.types.create_access_grant_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -133,25 +133,25 @@ def build_request(
             "access_grants_location_id"
         ]
     if "access_grants_location_configuration" in input_:
-        capo_s3_control.types.access_grants_location_configuration.serialize_xml(
+        capo_s3_control.types.access_grants_location_configuration._serialize_xml(
             input_["access_grants_location_configuration"],
             root,
             "AccessGrantsLocationConfiguration",
         )
     if "grantee" in input_:
-        capo_s3_control.types.grantee.serialize_xml(input_["grantee"], root, "Grantee")
+        capo_s3_control.types.grantee._serialize_xml(input_["grantee"], root, "Grantee")
     if "permission" in input_:
-        capo_s3_control.types.permission.serialize_xml(
+        capo_s3_control.types.permission._serialize_xml(
             input_["permission"], root, "Permission"
         )
     if "application_arn" in input_:
         SubElement(root, "ApplicationArn").text = input_["application_arn"]
     if "s3_prefix_type" in input_:
-        capo_s3_control.types.s3_prefix_type.serialize_xml(
+        capo_s3_control.types.s3_prefix_type._serialize_xml(
             input_["s3_prefix_type"], root, "S3PrefixType"
         )
     if "tags" in input_:
-        capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     capo_s3_control._content_md5.set_content_md5(headers, body)

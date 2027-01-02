@@ -16,12 +16,12 @@ class SchemaStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaStatusReason:
+def _deserialize_json(data: dict) -> SchemaStatusReason:
     out: SchemaStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_cleanrooms.types.schema_status_reason_code
 
-        out["code"] = capo_cleanrooms.types.schema_status_reason_code.deserialize_json(
+        out["code"] = capo_cleanrooms.types.schema_status_reason_code._deserialize_json(
             data["code"]
         )
     else:

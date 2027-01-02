@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "RuleSetDoesNotExist":
-            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException.from_query(
+            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse:
     root = fromstring(response.read())
     result = root.find("DescribeReceiptRuleSetResult")
-    out: capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse = capo_ses.types.describe_receipt_rule_set_response.deserialize_query(
+    out: capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse = capo_ses.types.describe_receipt_rule_set_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeReceiptRuleSetResult")
-    out: capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse = capo_ses.types.describe_receipt_rule_set_response.deserialize_query(
+    out: capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse = capo_ses.types.describe_receipt_rule_set_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeReceiptRuleSet"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.describe_receipt_rule_set_request.serialize_query(input_, pairs, "")
+    capo_ses.types.describe_receipt_rule_set_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

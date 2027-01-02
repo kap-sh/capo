@@ -28,7 +28,7 @@ class AssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssociationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AssociationSummary:
     out: AssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociationSummary:
         import capo_partnercentral_account.types.date_time
 
         out["associated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["AssociatedAt"]
             )
         )

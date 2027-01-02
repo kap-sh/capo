@@ -23,34 +23,34 @@ class AccountIdentityConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AccountIdentityConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "identity_federation" in value:
         import capo_redshift.types.account_identity_federation
 
-        capo_redshift.types.account_identity_federation.serialize_query(
+        capo_redshift.types.account_identity_federation._serialize_query(
             value["identity_federation"], pairs, f"{key_prefix}IdentityFederation"
         )
     if "system_roles_federation" in value:
         import capo_redshift.types.account_system_roles_federation
 
-        capo_redshift.types.account_system_roles_federation.serialize_query(
+        capo_redshift.types.account_system_roles_federation._serialize_query(
             value["system_roles_federation"],
             pairs,
             f"{key_prefix}SystemRolesFederation",
         )
 
 
-def deserialize_query(el: Element) -> AccountIdentityConfiguration:
+def _deserialize_query(el: Element) -> AccountIdentityConfiguration:
     out: AccountIdentityConfiguration = {}  # type: ignore[typeddict-item]
     child_identity_federation = el.find("IdentityFederation")
     if child_identity_federation is not None:
         import capo_redshift.types.account_identity_federation
 
         out["identity_federation"] = (
-            capo_redshift.types.account_identity_federation.deserialize_query(
+            capo_redshift.types.account_identity_federation._deserialize_query(
                 child_identity_federation
             )
         )
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> AccountIdentityConfiguration:
         import capo_redshift.types.account_system_roles_federation
 
         out["system_roles_federation"] = (
-            capo_redshift.types.account_system_roles_federation.deserialize_query(
+            capo_redshift.types.account_system_roles_federation._deserialize_query(
                 child_system_roles_federation
             )
         )

@@ -14,10 +14,10 @@ class JourneyStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyStateRequest) -> dict:
+def _serialize_json(value: JourneyStateRequest) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_pinpoint.types.state
 
-        out["State"] = capo_pinpoint.types.state.serialize_json(value["state"])
+        out["State"] = capo_pinpoint.types.state._serialize_json(value["state"])
     return out

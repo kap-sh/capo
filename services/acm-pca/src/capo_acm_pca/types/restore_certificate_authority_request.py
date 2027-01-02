@@ -14,14 +14,14 @@ class RestoreCertificateAuthorityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreCertificateAuthorityRequest) -> dict:
+def _serialize_aws_json_1_1(value: RestoreCertificateAuthorityRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RestoreCertificateAuthorityRequest) -> dict:
+def _serialize_cbor(value: RestoreCertificateAuthorityRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     return out

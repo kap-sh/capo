@@ -9,9 +9,9 @@ AgentLifecycle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentLifecycle) -> str:
+def _serialize_json(value: AgentLifecycle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentLifecycle:
+def _deserialize_json(data: str) -> AgentLifecycle:
     return cast(AgentLifecycle, data)

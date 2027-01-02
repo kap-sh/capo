@@ -21,12 +21,14 @@ class GetChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChannelResponse:
+def _deserialize_json(data: dict) -> GetChannelResponse:
     out: GetChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_s3tables.types.channel_state
 
-        out["state"] = capo_s3tables.types.channel_state.deserialize_json(data["state"])
+        out["state"] = capo_s3tables.types.channel_state._deserialize_json(
+            data["state"]
+        )
     else:
         import typing
 
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> GetChannelResponse:
     if data.get("errorCode") is not None:
         import capo_s3tables.types.channel_error_code
 
-        out["error_code"] = capo_s3tables.types.channel_error_code.deserialize_json(
+        out["error_code"] = capo_s3tables.types.channel_error_code._deserialize_json(
             data["errorCode"]
         )
     if data.get("errorMessage") is not None:

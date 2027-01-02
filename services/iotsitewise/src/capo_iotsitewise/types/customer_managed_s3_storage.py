@@ -16,14 +16,14 @@ class CustomerManagedS3Storage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedS3Storage) -> dict:
+def _serialize_json(value: CustomerManagedS3Storage) -> dict:
     out: dict = {}
     out["s3ResourceArn"] = value["s3_resource_arn"]
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomerManagedS3Storage:
+def _deserialize_json(data: dict) -> CustomerManagedS3Storage:
     out: CustomerManagedS3Storage = {}  # type: ignore[typeddict-item]
     if data.get("s3ResourceArn") is not None:
         out["s3_resource_arn"] = data["s3ResourceArn"]

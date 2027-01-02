@@ -42,47 +42,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentGroupDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_group_does_not_exist_exception.DeploymentGroupDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DeploymentGroupNameRequiredException":
-            raise capo_codedeploy.errors.deployment_group_name_required_exception.DeploymentGroupNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.deployment_group_name_required_exception.DeploymentGroupNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeploymentGroupNameException":
-            raise capo_codedeploy.errors.invalid_deployment_group_name_exception.InvalidDeploymentGroupNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_deployment_group_name_exception.InvalidDeploymentGroupNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeploymentStatusException":
-            raise capo_codedeploy.errors.invalid_deployment_status_exception.InvalidDeploymentStatusException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_deployment_status_exception.InvalidDeploymentStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidExternalIdException":
-            raise capo_codedeploy.errors.invalid_external_id_exception.InvalidExternalIdException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_external_id_exception.InvalidExternalIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_codedeploy.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTimeRangeException":
-            raise capo_codedeploy.errors.invalid_time_range_exception.InvalidTimeRangeException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_time_range_exception.InvalidTimeRangeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -93,7 +93,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput:
     out: capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput = (
-        capo_codedeploy.types.list_deployments_output.deserialize_aws_json_1_1(
+        capo_codedeploy.types.list_deployments_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -104,7 +104,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput:
     out: capo_codedeploy.types.list_deployments_output.ListDeploymentsOutput = (
-        capo_codedeploy.types.list_deployments_output.deserialize_aws_json_1_1(
+        capo_codedeploy.types.list_deployments_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -156,7 +156,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.ListDeployments"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.list_deployments_input.serialize_aws_json_1_1(input_),
+        capo_codedeploy.types.list_deployments_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

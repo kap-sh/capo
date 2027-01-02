@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidPullRequestIdException":
-            raise capo_codecommit.errors.invalid_pull_request_id_exception.InvalidPullRequestIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_pull_request_id_exception.InvalidPullRequestIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTitleException":
-            raise capo_codecommit.errors.invalid_title_exception.InvalidTitleException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_title_exception.InvalidTitleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestAlreadyClosedException":
-            raise capo_codecommit.errors.pull_request_already_closed_exception.PullRequestAlreadyClosedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_already_closed_exception.PullRequestAlreadyClosedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestDoesNotExistException":
-            raise capo_codecommit.errors.pull_request_does_not_exist_exception.PullRequestDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_does_not_exist_exception.PullRequestDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PullRequestIdRequiredException":
-            raise capo_codecommit.errors.pull_request_id_required_exception.PullRequestIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.pull_request_id_required_exception.PullRequestIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TitleRequiredException":
-            raise capo_codecommit.errors.title_required_exception.TitleRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.title_required_exception.TitleRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> (
     capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput
 ):
-    out: capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput = capo_codecommit.types.update_pull_request_title_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput = capo_codecommit.types.update_pull_request_title_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> (
     capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput
 ):
-    out: capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput = capo_codecommit.types.update_pull_request_title_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput = capo_codecommit.types.update_pull_request_title_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.UpdatePullRequestTitle"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.update_pull_request_title_input.serialize_aws_json_1_1(
+        capo_codecommit.types.update_pull_request_title_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

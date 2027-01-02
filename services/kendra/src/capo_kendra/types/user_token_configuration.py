@@ -21,13 +21,13 @@ class UserTokenConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserTokenConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UserTokenConfiguration) -> dict:
     out: dict = {}
     if "jwt_token_type_configuration" in value:
         import capo_kendra.types.jwt_token_type_configuration
 
         out["JwtTokenTypeConfiguration"] = (
-            capo_kendra.types.jwt_token_type_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.jwt_token_type_configuration._serialize_aws_json_1_1(
                 value["jwt_token_type_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: UserTokenConfiguration) -> dict:
         import capo_kendra.types.json_token_type_configuration
 
         out["JsonTokenTypeConfiguration"] = (
-            capo_kendra.types.json_token_type_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.json_token_type_configuration._serialize_aws_json_1_1(
                 value["json_token_type_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserTokenConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> UserTokenConfiguration:
     out: UserTokenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("JwtTokenTypeConfiguration") is not None:
         import capo_kendra.types.jwt_token_type_configuration
 
         out["jwt_token_type_configuration"] = (
-            capo_kendra.types.jwt_token_type_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.jwt_token_type_configuration._deserialize_aws_json_1_1(
                 data["JwtTokenTypeConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserTokenConfiguration:
         import capo_kendra.types.json_token_type_configuration
 
         out["json_token_type_configuration"] = (
-            capo_kendra.types.json_token_type_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.json_token_type_configuration._deserialize_aws_json_1_1(
                 data["JsonTokenTypeConfiguration"]
             )
         )

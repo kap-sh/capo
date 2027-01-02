@@ -21,12 +21,12 @@ DescribedWebAppEndpointDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppEndpointDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWebAppEndpointDetails:
     if data.get("Vpc") is not None:
         import capo_transfer.types.described_web_app_vpc_config
 
         return {
-            "Vpc": capo_transfer.types.described_web_app_vpc_config.deserialize_aws_json_1_1(
+            "Vpc": capo_transfer.types.described_web_app_vpc_config._deserialize_aws_json_1_1(
                 data["Vpc"]
             )
         }

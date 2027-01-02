@@ -14,7 +14,7 @@ class DeleteConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteConfigurationResponse:
     out: DeleteConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationId") is not None:
         out["configuration_id"] = data["configurationId"]

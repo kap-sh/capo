@@ -21,13 +21,13 @@ class PutSipMediaApplicationLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSipMediaApplicationLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: PutSipMediaApplicationLoggingConfigurationRequest) -> dict:
     out: dict = {}
     if "sip_media_application_logging_configuration" in value:
         import capo_chime_sdk_voice.types.sip_media_application_logging_configuration
 
         out["SipMediaApplicationLoggingConfiguration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_logging_configuration.serialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_logging_configuration._serialize_json(
                 value["sip_media_application_logging_configuration"]
             )
         )

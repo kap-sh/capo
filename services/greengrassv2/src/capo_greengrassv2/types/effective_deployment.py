@@ -45,7 +45,7 @@ class EffectiveDeployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectiveDeployment:
+def _deserialize_json(data: dict) -> EffectiveDeployment:
     out: EffectiveDeployment = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> EffectiveDeployment:
         import capo_greengrassv2.types.effective_deployment_execution_status
 
         out["core_device_execution_status"] = (
-            capo_greengrassv2.types.effective_deployment_execution_status.deserialize_json(
+            capo_greengrassv2.types.effective_deployment_execution_status._deserialize_json(
                 data["coreDeviceExecutionStatus"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> EffectiveDeployment:
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> EffectiveDeployment:
     if data.get("modifiedTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["modified_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["modified_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["modifiedTimestamp"]
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> EffectiveDeployment:
         import capo_greengrassv2.types.effective_deployment_status_details
 
         out["status_details"] = (
-            capo_greengrassv2.types.effective_deployment_status_details.deserialize_json(
+            capo_greengrassv2.types.effective_deployment_status_details._deserialize_json(
                 data["statusDetails"]
             )
         )

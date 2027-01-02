@@ -20,7 +20,7 @@ class ListVirtualMachinesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVirtualMachinesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListVirtualMachinesInput) -> dict:
     out: dict = {}
     if "hypervisor_arn" in value:
         out["HypervisorArn"] = value["hypervisor_arn"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListVirtualMachinesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVirtualMachinesInput) -> dict:
+def _serialize_cbor(value: ListVirtualMachinesInput) -> dict:
     out: dict = {}
     if "hypervisor_arn" in value:
         out["HypervisorArn"] = value["hypervisor_arn"]

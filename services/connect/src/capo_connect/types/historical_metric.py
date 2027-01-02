@@ -23,55 +23,55 @@ class HistoricalMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistoricalMetric) -> dict:
+def _serialize_json(value: HistoricalMetric) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_connect.types.historical_metric_name
 
-        out["Name"] = capo_connect.types.historical_metric_name.serialize_json(
+        out["Name"] = capo_connect.types.historical_metric_name._serialize_json(
             value["name"]
         )
     if "threshold" in value:
         import capo_connect.types.threshold
 
-        out["Threshold"] = capo_connect.types.threshold.serialize_json(
+        out["Threshold"] = capo_connect.types.threshold._serialize_json(
             value["threshold"]
         )
     if "statistic" in value:
         import capo_connect.types.statistic
 
-        out["Statistic"] = capo_connect.types.statistic.serialize_json(
+        out["Statistic"] = capo_connect.types.statistic._serialize_json(
             value["statistic"]
         )
     if "unit" in value:
         import capo_connect.types.unit
 
-        out["Unit"] = capo_connect.types.unit.serialize_json(value["unit"])
+        out["Unit"] = capo_connect.types.unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> HistoricalMetric:
+def _deserialize_json(data: dict) -> HistoricalMetric:
     out: HistoricalMetric = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_connect.types.historical_metric_name
 
-        out["name"] = capo_connect.types.historical_metric_name.deserialize_json(
+        out["name"] = capo_connect.types.historical_metric_name._deserialize_json(
             data["Name"]
         )
     if data.get("Threshold") is not None:
         import capo_connect.types.threshold
 
-        out["threshold"] = capo_connect.types.threshold.deserialize_json(
+        out["threshold"] = capo_connect.types.threshold._deserialize_json(
             data["Threshold"]
         )
     if data.get("Statistic") is not None:
         import capo_connect.types.statistic
 
-        out["statistic"] = capo_connect.types.statistic.deserialize_json(
+        out["statistic"] = capo_connect.types.statistic._deserialize_json(
             data["Statistic"]
         )
     if data.get("Unit") is not None:
         import capo_connect.types.unit
 
-        out["unit"] = capo_connect.types.unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_connect.types.unit._deserialize_json(data["Unit"])
     return out

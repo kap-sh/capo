@@ -16,7 +16,7 @@ class AppBundle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppBundle:
+def _deserialize_json(data: dict) -> AppBundle:
     out: AppBundle = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

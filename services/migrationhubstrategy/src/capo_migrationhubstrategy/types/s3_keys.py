@@ -9,5 +9,5 @@ S3Keys: TypeAlias = list["capo_migrationhubstrategy.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> S3Keys:
+def _deserialize_json(data: list) -> S3Keys:
     return [item for item in data if item is not None]

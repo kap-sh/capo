@@ -11,12 +11,12 @@ SamplingBoostStatisticsDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingBoostStatisticsDocumentList) -> list:
+def _serialize_json(value: SamplingBoostStatisticsDocumentList) -> list:
     import capo_xray.types.sampling_boost_statistics_document
 
     out: list = []
     for item in value:
         out.append(
-            capo_xray.types.sampling_boost_statistics_document.serialize_json(item)
+            capo_xray.types.sampling_boost_statistics_document._serialize_json(item)
         )
     return out

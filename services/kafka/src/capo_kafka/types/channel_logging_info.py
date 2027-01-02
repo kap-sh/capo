@@ -20,39 +20,39 @@ class ChannelLoggingInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelLoggingInfo) -> dict:
+def _serialize_json(value: ChannelLoggingInfo) -> dict:
     out: dict = {}
     if "cloud_watch_logs" in value:
         import capo_kafka.types.cloud_watch_logs
 
-        out["cloudWatchLogs"] = capo_kafka.types.cloud_watch_logs.serialize_json(
+        out["cloudWatchLogs"] = capo_kafka.types.cloud_watch_logs._serialize_json(
             value["cloud_watch_logs"]
         )
     if "firehose" in value:
         import capo_kafka.types.firehose
 
-        out["firehose"] = capo_kafka.types.firehose.serialize_json(value["firehose"])
+        out["firehose"] = capo_kafka.types.firehose._serialize_json(value["firehose"])
     if "s3" in value:
         import capo_kafka.types.s3
 
-        out["s3"] = capo_kafka.types.s3.serialize_json(value["s3"])
+        out["s3"] = capo_kafka.types.s3._serialize_json(value["s3"])
     return out
 
 
-def deserialize_json(data: dict) -> ChannelLoggingInfo:
+def _deserialize_json(data: dict) -> ChannelLoggingInfo:
     out: ChannelLoggingInfo = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogs") is not None:
         import capo_kafka.types.cloud_watch_logs
 
-        out["cloud_watch_logs"] = capo_kafka.types.cloud_watch_logs.deserialize_json(
+        out["cloud_watch_logs"] = capo_kafka.types.cloud_watch_logs._deserialize_json(
             data["cloudWatchLogs"]
         )
     if data.get("firehose") is not None:
         import capo_kafka.types.firehose
 
-        out["firehose"] = capo_kafka.types.firehose.deserialize_json(data["firehose"])
+        out["firehose"] = capo_kafka.types.firehose._deserialize_json(data["firehose"])
     if data.get("s3") is not None:
         import capo_kafka.types.s3
 
-        out["s3"] = capo_kafka.types.s3.deserialize_json(data["s3"])
+        out["s3"] = capo_kafka.types.s3._deserialize_json(data["s3"])
     return out

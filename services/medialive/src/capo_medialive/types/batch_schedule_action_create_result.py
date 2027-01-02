@@ -16,13 +16,13 @@ class BatchScheduleActionCreateResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchScheduleActionCreateResult:
+def _deserialize_json(data: dict) -> BatchScheduleActionCreateResult:
     out: BatchScheduleActionCreateResult = {}  # type: ignore[typeddict-item]
     if data.get("scheduleActions") is not None:
         import capo_medialive.types.__list_of_schedule_action
 
         out["schedule_actions"] = (
-            capo_medialive.types.__list_of_schedule_action.deserialize_json(
+            capo_medialive.types.__list_of_schedule_action._deserialize_json(
                 data["scheduleActions"]
             )
         )

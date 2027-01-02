@@ -9,12 +9,12 @@ BestPractices: TypeAlias = list["capo_wellarchitected.types.best_practice.BestPr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BestPractices:
+def _deserialize_json(data: list) -> BestPractices:
     import capo_wellarchitected.types.best_practice
 
     out: BestPractices = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.best_practice.deserialize_json(item))
+        out.append(capo_wellarchitected.types.best_practice._deserialize_json(item))
     return out

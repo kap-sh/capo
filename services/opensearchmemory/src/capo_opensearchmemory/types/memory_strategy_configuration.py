@@ -42,7 +42,7 @@ class MemoryStrategyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemoryStrategyConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: MemoryStrategyConfiguration) -> dict:
     out: dict = {}
     if "extraction_prompt" in value:
         out["extractionPrompt"] = value["extraction_prompt"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: MemoryStrategyConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MemoryStrategyConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> MemoryStrategyConfiguration:
     out: MemoryStrategyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("extractionPrompt") is not None:
         out["extraction_prompt"] = data["extractionPrompt"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> MemoryStrategyConfiguration:
     return out
 
 
-def redact_sensitive(value: MemoryStrategyConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryStrategyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction_prompt" in value:
         out["extraction_prompt"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class GameServerContainerGroupCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameServerContainerGroupCounts:
+def _deserialize_aws_json_1_1(data: dict) -> GameServerContainerGroupCounts:
     out: GameServerContainerGroupCounts = {}  # type: ignore[typeddict-item]
     if data.get("PENDING") is not None:
         out["pending"] = data["PENDING"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerContainerGroupCounts:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameServerContainerGroupCounts:
+def _deserialize_cbor(data: dict) -> GameServerContainerGroupCounts:
     out: GameServerContainerGroupCounts = {}  # type: ignore[typeddict-item]
     if data.get("PENDING") is not None:
         out["pending"] = data["PENDING"]

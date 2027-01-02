@@ -35,7 +35,7 @@ class ReportInstanceStatusRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReportInstanceStatusRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,38 +44,38 @@ def serialize_ec2_query(
     if "instances" in value:
         import capo_ec2.types.instance_id_string_list
 
-        capo_ec2.types.instance_id_string_list.serialize_ec2_query(
+        capo_ec2.types.instance_id_string_list._serialize_ec2_query(
             value["instances"], pairs, f"{key_prefix}InstanceId"
         )
     if "status" in value:
         import capo_ec2.types.report_status_type
 
-        capo_ec2.types.report_status_type.serialize_ec2_query(
+        capo_ec2.types.report_status_type._serialize_ec2_query(
             value["status"], pairs, f"{key_prefix}Status"
         )
     if "start_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "reason_codes" in value:
         import capo_ec2.types.reason_codes_list
 
-        capo_ec2.types.reason_codes_list.serialize_ec2_query(
+        capo_ec2.types.reason_codes_list._serialize_ec2_query(
             value["reason_codes"], pairs, f"{key_prefix}ReasonCode"
         )
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
 
 
-def redact_sensitive(value: ReportInstanceStatusRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ReportInstanceStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

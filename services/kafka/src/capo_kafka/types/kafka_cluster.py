@@ -36,19 +36,19 @@ class KafkaCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaCluster) -> dict:
+def _serialize_json(value: KafkaCluster) -> dict:
     out: dict = {}
     if "amazon_msk_cluster" in value:
         import capo_kafka.types.amazon_msk_cluster
 
-        out["amazonMskCluster"] = capo_kafka.types.amazon_msk_cluster.serialize_json(
+        out["amazonMskCluster"] = capo_kafka.types.amazon_msk_cluster._serialize_json(
             value["amazon_msk_cluster"]
         )
     if "apache_kafka_cluster" in value:
         import capo_kafka.types.apache_kafka_cluster
 
         out["apacheKafkaCluster"] = (
-            capo_kafka.types.apache_kafka_cluster.serialize_json(
+            capo_kafka.types.apache_kafka_cluster._serialize_json(
                 value["apache_kafka_cluster"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: KafkaCluster) -> dict:
         import capo_kafka.types.kafka_cluster_client_vpc_config
 
         out["vpcConfig"] = (
-            capo_kafka.types.kafka_cluster_client_vpc_config.serialize_json(
+            capo_kafka.types.kafka_cluster_client_vpc_config._serialize_json(
                 value["vpc_config"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: KafkaCluster) -> dict:
         import capo_kafka.types.kafka_cluster_client_authentication
 
         out["clientAuthentication"] = (
-            capo_kafka.types.kafka_cluster_client_authentication.serialize_json(
+            capo_kafka.types.kafka_cluster_client_authentication._serialize_json(
                 value["client_authentication"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: KafkaCluster) -> dict:
         import capo_kafka.types.kafka_cluster_encryption_in_transit
 
         out["encryptionInTransit"] = (
-            capo_kafka.types.kafka_cluster_encryption_in_transit.serialize_json(
+            capo_kafka.types.kafka_cluster_encryption_in_transit._serialize_json(
                 value["encryption_in_transit"]
             )
         )

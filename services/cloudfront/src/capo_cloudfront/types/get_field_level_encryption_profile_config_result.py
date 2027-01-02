@@ -21,7 +21,7 @@ class GetFieldLevelEncryptionProfileConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetFieldLevelEncryptionProfileConfigResult:
+def _deserialize_xml(el: Element) -> GetFieldLevelEncryptionProfileConfigResult:
     out: GetFieldLevelEncryptionProfileConfigResult = {}  # type: ignore[typeddict-item]
     child_field_level_encryption_profile_config = el.find(
         "FieldLevelEncryptionProfileConfig"
@@ -30,7 +30,7 @@ def deserialize_xml(el: Element) -> GetFieldLevelEncryptionProfileConfigResult:
         import capo_cloudfront.types.field_level_encryption_profile_config
 
         out["field_level_encryption_profile_config"] = (
-            capo_cloudfront.types.field_level_encryption_profile_config.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption_profile_config._deserialize_xml(
                 child_field_level_encryption_profile_config
             )
         )

@@ -10,9 +10,9 @@ SaudiArabiaTaxRegistrationNumberType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaudiArabiaTaxRegistrationNumberType) -> str:
+def _serialize_json(value: SaudiArabiaTaxRegistrationNumberType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SaudiArabiaTaxRegistrationNumberType:
+def _deserialize_json(data: str) -> SaudiArabiaTaxRegistrationNumberType:
     return cast(SaudiArabiaTaxRegistrationNumberType, data)

@@ -32,21 +32,21 @@ class CreateRouteResponseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRouteResponseResponse:
+def _deserialize_json(data: dict) -> CreateRouteResponseResponse:
     out: CreateRouteResponseResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelSelectionExpression") is not None:
         out["model_selection_expression"] = data["modelSelectionExpression"]
     if data.get("responseModels") is not None:
         import capo_apigatewayv2.types.route_models
 
-        out["response_models"] = capo_apigatewayv2.types.route_models.deserialize_json(
+        out["response_models"] = capo_apigatewayv2.types.route_models._deserialize_json(
             data["responseModels"]
         )
     if data.get("responseParameters") is not None:
         import capo_apigatewayv2.types.route_parameters
 
         out["response_parameters"] = (
-            capo_apigatewayv2.types.route_parameters.deserialize_json(
+            capo_apigatewayv2.types.route_parameters._deserialize_json(
                 data["responseParameters"]
             )
         )

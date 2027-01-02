@@ -24,7 +24,7 @@ class ClientConnectResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientConnectResponseOptions:
+def _deserialize_ec2_query(el: Element) -> ClientConnectResponseOptions:
     out: ClientConnectResponseOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> ClientConnectResponseOptions:
         import capo_ec2.types.client_vpn_endpoint_attribute_status
 
         out["status"] = (
-            capo_ec2.types.client_vpn_endpoint_attribute_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_endpoint_attribute_status._deserialize_ec2_query(
                 child_status
             )
         )

@@ -31,13 +31,13 @@ class GetPortfolioPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPortfolioPreferencesResponse:
+def _deserialize_json(data: dict) -> GetPortfolioPreferencesResponse:
     out: GetPortfolioPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("prioritizeBusinessGoals") is not None:
         import capo_migrationhubstrategy.types.prioritize_business_goals
 
         out["prioritize_business_goals"] = (
-            capo_migrationhubstrategy.types.prioritize_business_goals.deserialize_json(
+            capo_migrationhubstrategy.types.prioritize_business_goals._deserialize_json(
                 data["prioritizeBusinessGoals"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetPortfolioPreferencesResponse:
         import capo_migrationhubstrategy.types.application_preferences
 
         out["application_preferences"] = (
-            capo_migrationhubstrategy.types.application_preferences.deserialize_json(
+            capo_migrationhubstrategy.types.application_preferences._deserialize_json(
                 data["applicationPreferences"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetPortfolioPreferencesResponse:
         import capo_migrationhubstrategy.types.database_preferences
 
         out["database_preferences"] = (
-            capo_migrationhubstrategy.types.database_preferences.deserialize_json(
+            capo_migrationhubstrategy.types.database_preferences._deserialize_json(
                 data["databasePreferences"]
             )
         )

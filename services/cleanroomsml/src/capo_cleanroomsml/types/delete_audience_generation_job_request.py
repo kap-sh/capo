@@ -16,6 +16,6 @@ class DeleteAudienceGenerationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAudienceGenerationJobRequest) -> dict:
+def _serialize_json(value: DeleteAudienceGenerationJobRequest) -> dict:
     out: dict = {}
     return out

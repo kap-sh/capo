@@ -18,13 +18,13 @@ class GetProcurementPortalPreferenceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetProcurementPortalPreferenceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetProcurementPortalPreferenceResponse:
     out: GetProcurementPortalPreferenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcurementPortalPreference") is not None:
         import capo_invoicing.types.procurement_portal_preference
 
         out["procurement_portal_preference"] = (
-            capo_invoicing.types.procurement_portal_preference.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference._deserialize_aws_json_1_0(
                 data["ProcurementPortalPreference"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetProcurementPortalPreferenceRespon
     return out
 
 
-def redact_sensitive(value: GetProcurementPortalPreferenceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProcurementPortalPreferenceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "procurement_portal_preference" in value:
         import capo_invoicing.types.procurement_portal_preference
 
         out["procurement_portal_preference"] = (
-            capo_invoicing.types.procurement_portal_preference.redact_sensitive(
+            capo_invoicing.types.procurement_portal_preference._redact_sensitive(
                 value["procurement_portal_preference"]
             )
         )

@@ -22,13 +22,13 @@ class ListCreateAccountStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCreateAccountStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCreateAccountStatusRequest) -> dict:
     out: dict = {}
     if "states" in value:
         import capo_organizations.types.create_account_states
 
         out["States"] = (
-            capo_organizations.types.create_account_states.serialize_aws_json_1_1(
+            capo_organizations.types.create_account_states._serialize_aws_json_1_1(
                 value["states"]
             )
         )

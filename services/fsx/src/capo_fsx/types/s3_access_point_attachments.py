@@ -11,7 +11,7 @@ S3AccessPointAttachments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> S3AccessPointAttachments:
+def _deserialize_aws_json_1_1(data: list) -> S3AccessPointAttachments:
     import capo_fsx.types.s3_access_point_attachment
 
     out: S3AccessPointAttachments = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> S3AccessPointAttachments:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.s3_access_point_attachment.deserialize_aws_json_1_1(item)
+            capo_fsx.types.s3_access_point_attachment._deserialize_aws_json_1_1(item)
         )
     return out

@@ -33,7 +33,7 @@ class MetricDataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
+def _deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,26 +42,30 @@ def deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
     if data.get("Timestamps") is not None:
         import capo_cloudwatch.types.timestamps
 
-        out["timestamps"] = capo_cloudwatch.types.timestamps.deserialize_aws_json_1_0(
+        out["timestamps"] = capo_cloudwatch.types.timestamps._deserialize_aws_json_1_0(
             data["Timestamps"]
         )
     if data.get("Values") is not None:
         import capo_cloudwatch.types.datapoint_values
 
-        out["values"] = capo_cloudwatch.types.datapoint_values.deserialize_aws_json_1_0(
-            data["Values"]
+        out["values"] = (
+            capo_cloudwatch.types.datapoint_values._deserialize_aws_json_1_0(
+                data["Values"]
+            )
         )
     if data.get("StatusCode") is not None:
         import capo_cloudwatch.types.status_code
 
-        out["status_code"] = capo_cloudwatch.types.status_code.deserialize_aws_json_1_0(
-            data["StatusCode"]
+        out["status_code"] = (
+            capo_cloudwatch.types.status_code._deserialize_aws_json_1_0(
+                data["StatusCode"]
+            )
         )
     if data.get("Messages") is not None:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_aws_json_1_0(
                 data["Messages"]
             )
         )
@@ -69,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricDataResult:
+def _deserialize_query(el: Element) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -81,21 +85,21 @@ def deserialize_query(el: Element) -> MetricDataResult:
     if child_timestamps is not None:
         import capo_cloudwatch.types.timestamps
 
-        out["timestamps"] = capo_cloudwatch.types.timestamps.deserialize_query(
+        out["timestamps"] = capo_cloudwatch.types.timestamps._deserialize_query(
             child_timestamps
         )
     child_values = el.find("Values")
     if child_values is not None:
         import capo_cloudwatch.types.datapoint_values
 
-        out["values"] = capo_cloudwatch.types.datapoint_values.deserialize_query(
+        out["values"] = capo_cloudwatch.types.datapoint_values._deserialize_query(
             child_values
         )
     child_status_code = el.find("StatusCode")
     if child_status_code is not None:
         import capo_cloudwatch.types.status_code
 
-        out["status_code"] = capo_cloudwatch.types.status_code.deserialize_query(
+        out["status_code"] = capo_cloudwatch.types.status_code._deserialize_query(
             child_status_code
         )
     child_messages = el.find("Messages")
@@ -103,7 +107,7 @@ def deserialize_query(el: Element) -> MetricDataResult:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_query(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_query(
                 child_messages
             )
         )
@@ -111,7 +115,7 @@ def deserialize_query(el: Element) -> MetricDataResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricDataResult:
+def _deserialize_cbor(data: dict) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -120,26 +124,26 @@ def deserialize_cbor(data: dict) -> MetricDataResult:
     if data.get("Timestamps") is not None:
         import capo_cloudwatch.types.timestamps
 
-        out["timestamps"] = capo_cloudwatch.types.timestamps.deserialize_cbor(
+        out["timestamps"] = capo_cloudwatch.types.timestamps._deserialize_cbor(
             data["Timestamps"]
         )
     if data.get("Values") is not None:
         import capo_cloudwatch.types.datapoint_values
 
-        out["values"] = capo_cloudwatch.types.datapoint_values.deserialize_cbor(
+        out["values"] = capo_cloudwatch.types.datapoint_values._deserialize_cbor(
             data["Values"]
         )
     if data.get("StatusCode") is not None:
         import capo_cloudwatch.types.status_code
 
-        out["status_code"] = capo_cloudwatch.types.status_code.deserialize_cbor(
+        out["status_code"] = capo_cloudwatch.types.status_code._deserialize_cbor(
             data["StatusCode"]
         )
     if data.get("Messages") is not None:
         import capo_cloudwatch.types.metric_data_result_messages
 
         out["messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.deserialize_cbor(
+            capo_cloudwatch.types.metric_data_result_messages._deserialize_cbor(
                 data["Messages"]
             )
         )

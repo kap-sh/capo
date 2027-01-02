@@ -20,13 +20,13 @@ class InventoryNotificationDeliveryStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryNotificationDeliveryStatus:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryNotificationDeliveryStatus:
     out: InventoryNotificationDeliveryStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_acm.types.inventory_notification_delivery_status_code
 
         out["status"] = (
-            capo_acm.types.inventory_notification_delivery_status_code.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_notification_delivery_status_code._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryNotificationDeliveryStatus:
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Message") is not None:

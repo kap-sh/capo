@@ -11,10 +11,10 @@ DatasourcePackageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasourcePackageList) -> list:
+def _serialize_json(value: DatasourcePackageList) -> list:
     import capo_detective.types.datasource_package
 
     out: list = []
     for item in value:
-        out.append(capo_detective.types.datasource_package.serialize_json(item))
+        out.append(capo_detective.types.datasource_package._serialize_json(item))
     return out

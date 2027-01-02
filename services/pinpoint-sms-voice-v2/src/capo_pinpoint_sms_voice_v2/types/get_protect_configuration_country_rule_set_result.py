@@ -25,7 +25,9 @@ class GetProtectConfigurationCountryRuleSetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetProtectConfigurationCountryRuleSetResult:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> GetProtectConfigurationCountryRuleSetResult:
     out: GetProtectConfigurationCountryRuleSetResult = {}  # type: ignore[typeddict-item]
     if data.get("ProtectConfigurationArn") is not None:
         out["protect_configuration_arn"] = data["ProtectConfigurationArn"]
@@ -43,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetProtectConfigurationCountryRuleSe
         import capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set
 
         out["country_rule_set"] = (
-            capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set._deserialize_aws_json_1_0(
                 data["CountryRuleSet"]
             )
         )

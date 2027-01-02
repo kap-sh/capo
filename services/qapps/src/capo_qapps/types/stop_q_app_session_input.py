@@ -17,7 +17,7 @@ class StopQAppSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopQAppSessionInput) -> dict:
+def _serialize_json(value: StopQAppSessionInput) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     return out

@@ -19,20 +19,20 @@ class LFResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LFResourceDetails:
+def _deserialize_json(data: dict) -> LFResourceDetails:
     out: LFResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         import capo_dataexchange.types.database_lf_tag_policy
 
         out["database"] = (
-            capo_dataexchange.types.database_lf_tag_policy.deserialize_json(
+            capo_dataexchange.types.database_lf_tag_policy._deserialize_json(
                 data["Database"]
             )
         )
     if data.get("Table") is not None:
         import capo_dataexchange.types.table_lf_tag_policy
 
-        out["table"] = capo_dataexchange.types.table_lf_tag_policy.deserialize_json(
+        out["table"] = capo_dataexchange.types.table_lf_tag_policy._deserialize_json(
             data["Table"]
         )
     return out

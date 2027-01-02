@@ -9,9 +9,9 @@ DeploymentLifecycleHookAction: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentLifecycleHookAction) -> str:
+def _serialize_aws_json_1_1(value: DeploymentLifecycleHookAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentLifecycleHookAction:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentLifecycleHookAction:
     return cast(DeploymentLifecycleHookAction, data)

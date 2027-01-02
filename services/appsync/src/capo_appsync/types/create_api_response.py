@@ -14,10 +14,10 @@ class CreateApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApiResponse:
+def _deserialize_json(data: dict) -> CreateApiResponse:
     out: CreateApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         import capo_appsync.types.api
 
-        out["api"] = capo_appsync.types.api.deserialize_json(data["api"])
+        out["api"] = capo_appsync.types.api._deserialize_json(data["api"])
     return out

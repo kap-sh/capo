@@ -25,7 +25,7 @@ class RegistryRecordPublisherAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistryRecordPublisherAssociation:
+def _deserialize_json(data: dict) -> RegistryRecordPublisherAssociation:
     out: RegistryRecordPublisherAssociation = {}  # type: ignore[typeddict-item]
     if data.get("publicIdentifier") is not None:
         out["public_identifier"] = data["publicIdentifier"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RegistryRecordPublisherAssociation:
         import capo_agent_registry_control.types.association_status
 
         out["status"] = (
-            capo_agent_registry_control.types.association_status.deserialize_json(
+            capo_agent_registry_control.types.association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> RegistryRecordPublisherAssociation:
     return out
 
 
-def redact_sensitive(value: RegistryRecordPublisherAssociation) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordPublisherAssociation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_reason" in value:
         out["status_reason"] = "*** Sensitive Data Redacted ***"

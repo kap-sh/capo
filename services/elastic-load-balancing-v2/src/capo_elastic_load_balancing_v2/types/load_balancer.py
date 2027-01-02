@@ -87,7 +87,7 @@ class LoadBalancer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancer:
+def _deserialize_query(el: Element) -> LoadBalancer:
     out: LoadBalancer = {}  # type: ignore[typeddict-item]
     child_load_balancer_arn = el.find("LoadBalancerArn")
     if child_load_balancer_arn is not None:
@@ -103,7 +103,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.created_time
 
         out["created_time"] = (
-            capo_elastic_load_balancing_v2.types.created_time.deserialize_query(
+            capo_elastic_load_balancing_v2.types.created_time._deserialize_query(
                 child_created_time
             )
         )
@@ -115,7 +115,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.load_balancer_scheme_enum
 
         out["scheme"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_scheme_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_scheme_enum._deserialize_query(
                 child_scheme
             )
         )
@@ -127,7 +127,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.load_balancer_state
 
         out["state"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_state.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_state._deserialize_query(
                 child_state
             )
         )
@@ -136,7 +136,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.load_balancer_type_enum
 
         out["type"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_type_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_type_enum._deserialize_query(
                 child_type
             )
         )
@@ -145,7 +145,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.availability_zones
 
         out["availability_zones"] = (
-            capo_elastic_load_balancing_v2.types.availability_zones.deserialize_query(
+            capo_elastic_load_balancing_v2.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -154,7 +154,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.security_groups
 
         out["security_groups"] = (
-            capo_elastic_load_balancing_v2.types.security_groups.deserialize_query(
+            capo_elastic_load_balancing_v2.types.security_groups._deserialize_query(
                 child_security_groups
             )
         )
@@ -163,7 +163,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ip_address_type._deserialize_query(
                 child_ip_address_type
             )
         )
@@ -183,7 +183,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
 
         out["enable_prefix_for_ipv6_source_nat"] = (
-            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum._deserialize_query(
                 child_enable_prefix_for_ipv6_source_nat
             )
         )
@@ -192,7 +192,7 @@ def deserialize_query(el: Element) -> LoadBalancer:
         import capo_elastic_load_balancing_v2.types.ipam_pools
 
         out["ipam_pools"] = (
-            capo_elastic_load_balancing_v2.types.ipam_pools.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ipam_pools._deserialize_query(
                 child_ipam_pools
             )
         )

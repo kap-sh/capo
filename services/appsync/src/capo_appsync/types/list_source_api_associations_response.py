@@ -19,13 +19,13 @@ class ListSourceApiAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceApiAssociationsResponse:
+def _deserialize_json(data: dict) -> ListSourceApiAssociationsResponse:
     out: ListSourceApiAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceApiAssociationSummaries") is not None:
         import capo_appsync.types.source_api_association_summary_list
 
         out["source_api_association_summaries"] = (
-            capo_appsync.types.source_api_association_summary_list.deserialize_json(
+            capo_appsync.types.source_api_association_summary_list._deserialize_json(
                 data["sourceApiAssociationSummaries"]
             )
         )

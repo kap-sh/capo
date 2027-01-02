@@ -19,7 +19,7 @@ class ShotSegment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShotSegment:
+def _deserialize_aws_json_1_1(data: dict) -> ShotSegment:
     out: ShotSegment = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]

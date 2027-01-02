@@ -25,13 +25,13 @@ class ProvisionedBandwidth(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ProvisionedBandwidth:
+def _deserialize_ec2_query(el: Element) -> ProvisionedBandwidth:
     out: ProvisionedBandwidth = {}  # type: ignore[typeddict-item]
     child_provision_time = el.find("provisionTime")
     if child_provision_time is not None:
         import capo_ec2.types.date_time
 
-        out["provision_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["provision_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_provision_time
         )
     child_provisioned = el.find("provisioned")
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> ProvisionedBandwidth:
     if child_request_time is not None:
         import capo_ec2.types.date_time
 
-        out["request_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["request_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_request_time
         )
     child_requested = el.find("requested")

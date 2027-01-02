@@ -16,7 +16,7 @@ class UnsupportedTimestamps(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UnsupportedTimestamps:
+def _deserialize_aws_json_1_0(data: dict) -> UnsupportedTimestamps:
     out: UnsupportedTimestamps = {}  # type: ignore[typeddict-item]
     if data.get("TotalNumberOfUnsupportedTimestamps") is not None:
         out["total_number_of_unsupported_timestamps"] = data[

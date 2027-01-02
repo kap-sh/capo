@@ -21,13 +21,13 @@ class DescribeEventDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventDetailsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventDetailsResponse:
     out: DescribeEventDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulSet") is not None:
         import capo_health.types.describe_event_details_successful_set
 
         out["successful_set"] = (
-            capo_health.types.describe_event_details_successful_set.deserialize_aws_json_1_1(
+            capo_health.types.describe_event_details_successful_set._deserialize_aws_json_1_1(
                 data["successfulSet"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventDetailsResponse:
         import capo_health.types.describe_event_details_failed_set
 
         out["failed_set"] = (
-            capo_health.types.describe_event_details_failed_set.deserialize_aws_json_1_1(
+            capo_health.types.describe_event_details_failed_set._deserialize_aws_json_1_1(
                 data["failedSet"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventDetailsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventDetailsResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventDetailsResponse:
     out: DescribeEventDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulSet") is not None:
         import capo_health.types.describe_event_details_successful_set
 
         out["successful_set"] = (
-            capo_health.types.describe_event_details_successful_set.deserialize_cbor(
+            capo_health.types.describe_event_details_successful_set._deserialize_cbor(
                 data["successfulSet"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> DescribeEventDetailsResponse:
         import capo_health.types.describe_event_details_failed_set
 
         out["failed_set"] = (
-            capo_health.types.describe_event_details_failed_set.deserialize_cbor(
+            capo_health.types.describe_event_details_failed_set._deserialize_cbor(
                 data["failedSet"]
             )
         )

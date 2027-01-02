@@ -9,9 +9,9 @@ CapacityProviderSubnetIds: TypeAlias = list["capo_lambda.types.subnet_id.SubnetI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderSubnetIds) -> list:
+def _serialize_json(value: CapacityProviderSubnetIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CapacityProviderSubnetIds:
+def _deserialize_json(data: list) -> CapacityProviderSubnetIds:
     return [item for item in data if item is not None]

@@ -26,12 +26,12 @@ class DocumentReaderConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReaderConfig) -> dict:
+def _serialize_aws_json_1_1(value: DocumentReaderConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.document_read_action
 
     out["DocumentReadAction"] = (
-        capo_comprehend.types.document_read_action.serialize_aws_json_1_1(
+        capo_comprehend.types.document_read_action._serialize_aws_json_1_1(
             value["document_read_action"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DocumentReaderConfig) -> dict:
         import capo_comprehend.types.document_read_mode
 
         out["DocumentReadMode"] = (
-            capo_comprehend.types.document_read_mode.serialize_aws_json_1_1(
+            capo_comprehend.types.document_read_mode._serialize_aws_json_1_1(
                 value["document_read_mode"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_aws_json_1_1(value: DocumentReaderConfig) -> dict:
         import capo_comprehend.types.list_of_document_read_feature_types
 
         out["FeatureTypes"] = (
-            capo_comprehend.types.list_of_document_read_feature_types.serialize_aws_json_1_1(
+            capo_comprehend.types.list_of_document_read_feature_types._serialize_aws_json_1_1(
                 value["feature_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentReaderConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentReaderConfig:
     out: DocumentReaderConfig = {}  # type: ignore[typeddict-item]
     if data.get("DocumentReadAction") is not None:
         import capo_comprehend.types.document_read_action
 
         out["document_read_action"] = (
-            capo_comprehend.types.document_read_action.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_read_action._deserialize_aws_json_1_1(
                 data["DocumentReadAction"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentReaderConfig:
         import capo_comprehend.types.document_read_mode
 
         out["document_read_mode"] = (
-            capo_comprehend.types.document_read_mode.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_read_mode._deserialize_aws_json_1_1(
                 data["DocumentReadMode"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentReaderConfig:
         import capo_comprehend.types.list_of_document_read_feature_types
 
         out["feature_types"] = (
-            capo_comprehend.types.list_of_document_read_feature_types.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_document_read_feature_types._deserialize_aws_json_1_1(
                 data["FeatureTypes"]
             )
         )
@@ -90,12 +90,12 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentReaderConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentReaderConfig) -> dict:
+def _serialize_cbor(value: DocumentReaderConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.document_read_action
 
     out["DocumentReadAction"] = (
-        capo_comprehend.types.document_read_action.serialize_cbor(
+        capo_comprehend.types.document_read_action._serialize_cbor(
             value["document_read_action"]
         )
     )
@@ -103,7 +103,7 @@ def serialize_cbor(value: DocumentReaderConfig) -> dict:
         import capo_comprehend.types.document_read_mode
 
         out["DocumentReadMode"] = (
-            capo_comprehend.types.document_read_mode.serialize_cbor(
+            capo_comprehend.types.document_read_mode._serialize_cbor(
                 value["document_read_mode"]
             )
         )
@@ -111,20 +111,20 @@ def serialize_cbor(value: DocumentReaderConfig) -> dict:
         import capo_comprehend.types.list_of_document_read_feature_types
 
         out["FeatureTypes"] = (
-            capo_comprehend.types.list_of_document_read_feature_types.serialize_cbor(
+            capo_comprehend.types.list_of_document_read_feature_types._serialize_cbor(
                 value["feature_types"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DocumentReaderConfig:
+def _deserialize_cbor(data: dict) -> DocumentReaderConfig:
     out: DocumentReaderConfig = {}  # type: ignore[typeddict-item]
     if data.get("DocumentReadAction") is not None:
         import capo_comprehend.types.document_read_action
 
         out["document_read_action"] = (
-            capo_comprehend.types.document_read_action.deserialize_cbor(
+            capo_comprehend.types.document_read_action._deserialize_cbor(
                 data["DocumentReadAction"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_cbor(data: dict) -> DocumentReaderConfig:
         import capo_comprehend.types.document_read_mode
 
         out["document_read_mode"] = (
-            capo_comprehend.types.document_read_mode.deserialize_cbor(
+            capo_comprehend.types.document_read_mode._deserialize_cbor(
                 data["DocumentReadMode"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_cbor(data: dict) -> DocumentReaderConfig:
         import capo_comprehend.types.list_of_document_read_feature_types
 
         out["feature_types"] = (
-            capo_comprehend.types.list_of_document_read_feature_types.deserialize_cbor(
+            capo_comprehend.types.list_of_document_read_feature_types._deserialize_cbor(
                 data["FeatureTypes"]
             )
         )

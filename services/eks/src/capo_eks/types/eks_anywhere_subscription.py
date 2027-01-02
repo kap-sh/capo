@@ -50,7 +50,7 @@ class EksAnywhereSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EksAnywhereSubscription:
+def _deserialize_json(data: dict) -> EksAnywhereSubscription:
     out: EksAnywhereSubscription = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -59,17 +59,19 @@ def deserialize_json(data: dict) -> EksAnywhereSubscription:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("effectiveDate") is not None:
         import capo_eks.types.timestamp
 
-        out["effective_date"] = capo_eks.types.timestamp.deserialize_json(
+        out["effective_date"] = capo_eks.types.timestamp._deserialize_json(
             data["effectiveDate"]
         )
     if data.get("expirationDate") is not None:
         import capo_eks.types.timestamp
 
-        out["expiration_date"] = capo_eks.types.timestamp.deserialize_json(
+        out["expiration_date"] = capo_eks.types.timestamp._deserialize_json(
             data["expirationDate"]
         )
     if data.get("licenseQuantity") is not None:
@@ -80,14 +82,14 @@ def deserialize_json(data: dict) -> EksAnywhereSubscription:
         import capo_eks.types.eks_anywhere_subscription_license_type
 
         out["license_type"] = (
-            capo_eks.types.eks_anywhere_subscription_license_type.deserialize_json(
+            capo_eks.types.eks_anywhere_subscription_license_type._deserialize_json(
                 data["licenseType"]
             )
         )
     if data.get("term") is not None:
         import capo_eks.types.eks_anywhere_subscription_term
 
-        out["term"] = capo_eks.types.eks_anywhere_subscription_term.deserialize_json(
+        out["term"] = capo_eks.types.eks_anywhere_subscription_term._deserialize_json(
             data["term"]
         )
     if data.get("status") is not None:
@@ -99,15 +101,17 @@ def deserialize_json(data: dict) -> EksAnywhereSubscription:
     if data.get("licenseArns") is not None:
         import capo_eks.types.string_list
 
-        out["license_arns"] = capo_eks.types.string_list.deserialize_json(
+        out["license_arns"] = capo_eks.types.string_list._deserialize_json(
             data["licenseArns"]
         )
     if data.get("licenses") is not None:
         import capo_eks.types.license_list
 
-        out["licenses"] = capo_eks.types.license_list.deserialize_json(data["licenses"])
+        out["licenses"] = capo_eks.types.license_list._deserialize_json(
+            data["licenses"]
+        )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     return out

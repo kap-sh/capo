@@ -11,7 +11,7 @@ PermissionGroupByUserList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PermissionGroupByUserList:
+def _deserialize_json(data: list) -> PermissionGroupByUserList:
     import capo_finspace_data.types.permission_group_by_user
 
     out: PermissionGroupByUserList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> PermissionGroupByUserList:
         if item is None:
             continue
         out.append(
-            capo_finspace_data.types.permission_group_by_user.deserialize_json(item)
+            capo_finspace_data.types.permission_group_by_user._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: PermissionGroupByUserList) -> list[Any]:
+def _redact_sensitive(value: PermissionGroupByUserList) -> list[Any]:
     import capo_finspace_data.types.permission_group_by_user
 
     return [
-        capo_finspace_data.types.permission_group_by_user.redact_sensitive(item)
+        capo_finspace_data.types.permission_group_by_user._redact_sensitive(item)
         for item in value
     ]

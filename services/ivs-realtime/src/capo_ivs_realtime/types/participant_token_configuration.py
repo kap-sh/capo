@@ -31,7 +31,7 @@ class ParticipantTokenConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTokenConfiguration) -> dict:
+def _serialize_json(value: ParticipantTokenConfiguration) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -41,7 +41,7 @@ def serialize_json(value: ParticipantTokenConfiguration) -> dict:
         import capo_ivs_realtime.types.participant_token_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.serialize_json(
+            capo_ivs_realtime.types.participant_token_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ParticipantTokenConfiguration) -> dict:
         import capo_ivs_realtime.types.participant_token_capabilities
 
         out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.serialize_json(
+            capo_ivs_realtime.types.participant_token_capabilities._serialize_json(
                 value["capabilities"]
             )
         )

@@ -18,24 +18,24 @@ class ConfiguredAudienceModelOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredAudienceModelOutputConfig) -> dict:
+def _serialize_json(value: ConfiguredAudienceModelOutputConfig) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.audience_destination
 
-    out["destination"] = capo_cleanroomsml.types.audience_destination.serialize_json(
+    out["destination"] = capo_cleanroomsml.types.audience_destination._serialize_json(
         value["destination"]
     )
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ConfiguredAudienceModelOutputConfig:
+def _deserialize_json(data: dict) -> ConfiguredAudienceModelOutputConfig:
     out: ConfiguredAudienceModelOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_cleanroomsml.types.audience_destination
 
         out["destination"] = (
-            capo_cleanroomsml.types.audience_destination.deserialize_json(
+            capo_cleanroomsml.types.audience_destination._deserialize_json(
                 data["destination"]
             )
         )

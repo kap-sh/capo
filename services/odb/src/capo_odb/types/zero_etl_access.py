@@ -16,13 +16,15 @@ class ZeroEtlAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ZeroEtlAccess:
+def _deserialize_aws_json_1_0(data: dict) -> ZeroEtlAccess:
     out: ZeroEtlAccess = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_odb.types.managed_resource_status
 
-        out["status"] = capo_odb.types.managed_resource_status.deserialize_aws_json_1_0(
-            data["status"]
+        out["status"] = (
+            capo_odb.types.managed_resource_status._deserialize_aws_json_1_0(
+                data["status"]
+            )
         )
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]

@@ -16,7 +16,7 @@ class AnswerMachineDetectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnswerMachineDetectionConfig) -> dict:
+def _serialize_json(value: AnswerMachineDetectionConfig) -> dict:
     out: dict = {}
     out["EnableAnswerMachineDetection"] = value.get(
         "enable_answer_machine_detection", False

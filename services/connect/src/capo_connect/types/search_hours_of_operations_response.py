@@ -24,13 +24,13 @@ class SearchHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchHoursOfOperationsResponse:
+def _deserialize_json(data: dict) -> SearchHoursOfOperationsResponse:
     out: SearchHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperations") is not None:
         import capo_connect.types.hours_of_operation_list
 
         out["hours_of_operations"] = (
-            capo_connect.types.hours_of_operation_list.deserialize_json(
+            capo_connect.types.hours_of_operation_list._deserialize_json(
                 data["HoursOfOperations"]
             )
         )

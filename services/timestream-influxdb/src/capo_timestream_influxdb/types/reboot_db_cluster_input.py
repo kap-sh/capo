@@ -19,14 +19,14 @@ class RebootDbClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RebootDbClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: RebootDbClusterInput) -> dict:
     out: dict = {}
     out["dbClusterId"] = value["db_cluster_id"]
     if "instance_ids" in value:
         import capo_timestream_influxdb.types.db_instance_id_list
 
         out["instanceIds"] = (
-            capo_timestream_influxdb.types.db_instance_id_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_id_list._serialize_aws_json_1_0(
                 value["instance_ids"]
             )
         )

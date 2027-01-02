@@ -72,7 +72,7 @@ ConfigTypeData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigTypeData) -> dict:
+def _serialize_json(value: ConfigTypeData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConfigTypeData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -81,7 +81,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.antenna_downlink_config
 
         return {
-            "antennaDownlinkConfig": capo_groundstation.types.antenna_downlink_config.serialize_json(
+            "antennaDownlinkConfig": capo_groundstation.types.antenna_downlink_config._serialize_json(
                 value["antennaDownlinkConfig"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.tracking_config
 
         return {
-            "trackingConfig": capo_groundstation.types.tracking_config.serialize_json(
+            "trackingConfig": capo_groundstation.types.tracking_config._serialize_json(
                 value["trackingConfig"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.dataflow_endpoint_config
 
         return {
-            "dataflowEndpointConfig": capo_groundstation.types.dataflow_endpoint_config.serialize_json(
+            "dataflowEndpointConfig": capo_groundstation.types.dataflow_endpoint_config._serialize_json(
                 value["dataflowEndpointConfig"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.antenna_downlink_demod_decode_config
 
         return {
-            "antennaDownlinkDemodDecodeConfig": capo_groundstation.types.antenna_downlink_demod_decode_config.serialize_json(
+            "antennaDownlinkDemodDecodeConfig": capo_groundstation.types.antenna_downlink_demod_decode_config._serialize_json(
                 value["antennaDownlinkDemodDecodeConfig"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.antenna_uplink_config
 
         return {
-            "antennaUplinkConfig": capo_groundstation.types.antenna_uplink_config.serialize_json(
+            "antennaUplinkConfig": capo_groundstation.types.antenna_uplink_config._serialize_json(
                 value["antennaUplinkConfig"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.uplink_echo_config
 
         return {
-            "uplinkEchoConfig": capo_groundstation.types.uplink_echo_config.serialize_json(
+            "uplinkEchoConfig": capo_groundstation.types.uplink_echo_config._serialize_json(
                 value["uplinkEchoConfig"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.s3_recording_config
 
         return {
-            "s3RecordingConfig": capo_groundstation.types.s3_recording_config.serialize_json(
+            "s3RecordingConfig": capo_groundstation.types.s3_recording_config._serialize_json(
                 value["s3RecordingConfig"]
             )
         }
@@ -137,7 +137,7 @@ def serialize_json(value: ConfigTypeData) -> dict:
         import capo_groundstation.types.telemetry_sink_config
 
         return {
-            "telemetrySinkConfig": capo_groundstation.types.telemetry_sink_config.serialize_json(
+            "telemetrySinkConfig": capo_groundstation.types.telemetry_sink_config._serialize_json(
                 value["telemetrySinkConfig"]
             )
         }
@@ -145,12 +145,12 @@ def serialize_json(value: ConfigTypeData) -> dict:
         raise SerializationError("ConfigTypeData: no variant present")
 
 
-def deserialize_json(data: dict) -> ConfigTypeData:
+def _deserialize_json(data: dict) -> ConfigTypeData:
     if data.get("antennaDownlinkConfig") is not None:
         import capo_groundstation.types.antenna_downlink_config
 
         return {
-            "antennaDownlinkConfig": capo_groundstation.types.antenna_downlink_config.deserialize_json(
+            "antennaDownlinkConfig": capo_groundstation.types.antenna_downlink_config._deserialize_json(
                 data["antennaDownlinkConfig"]
             )
         }
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.tracking_config
 
         return {
-            "trackingConfig": capo_groundstation.types.tracking_config.deserialize_json(
+            "trackingConfig": capo_groundstation.types.tracking_config._deserialize_json(
                 data["trackingConfig"]
             )
         }
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.dataflow_endpoint_config
 
         return {
-            "dataflowEndpointConfig": capo_groundstation.types.dataflow_endpoint_config.deserialize_json(
+            "dataflowEndpointConfig": capo_groundstation.types.dataflow_endpoint_config._deserialize_json(
                 data["dataflowEndpointConfig"]
             )
         }
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.antenna_downlink_demod_decode_config
 
         return {
-            "antennaDownlinkDemodDecodeConfig": capo_groundstation.types.antenna_downlink_demod_decode_config.deserialize_json(
+            "antennaDownlinkDemodDecodeConfig": capo_groundstation.types.antenna_downlink_demod_decode_config._deserialize_json(
                 data["antennaDownlinkDemodDecodeConfig"]
             )
         }
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.antenna_uplink_config
 
         return {
-            "antennaUplinkConfig": capo_groundstation.types.antenna_uplink_config.deserialize_json(
+            "antennaUplinkConfig": capo_groundstation.types.antenna_uplink_config._deserialize_json(
                 data["antennaUplinkConfig"]
             )
         }
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.uplink_echo_config
 
         return {
-            "uplinkEchoConfig": capo_groundstation.types.uplink_echo_config.deserialize_json(
+            "uplinkEchoConfig": capo_groundstation.types.uplink_echo_config._deserialize_json(
                 data["uplinkEchoConfig"]
             )
         }
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.s3_recording_config
 
         return {
-            "s3RecordingConfig": capo_groundstation.types.s3_recording_config.deserialize_json(
+            "s3RecordingConfig": capo_groundstation.types.s3_recording_config._deserialize_json(
                 data["s3RecordingConfig"]
             )
         }
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> ConfigTypeData:
         import capo_groundstation.types.telemetry_sink_config
 
         return {
-            "telemetrySinkConfig": capo_groundstation.types.telemetry_sink_config.deserialize_json(
+            "telemetrySinkConfig": capo_groundstation.types.telemetry_sink_config._deserialize_json(
                 data["telemetrySinkConfig"]
             )
         }

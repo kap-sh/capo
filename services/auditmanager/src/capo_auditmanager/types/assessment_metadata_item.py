@@ -36,7 +36,7 @@ class AssessmentMetadataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentMetadataItem:
+def _deserialize_json(data: dict) -> AssessmentMetadataItem:
     out: AssessmentMetadataItem = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,35 +47,35 @@ def deserialize_json(data: dict) -> AssessmentMetadataItem:
     if data.get("status") is not None:
         import capo_auditmanager.types.assessment_status
 
-        out["status"] = capo_auditmanager.types.assessment_status.deserialize_json(
+        out["status"] = capo_auditmanager.types.assessment_status._deserialize_json(
             data["status"]
         )
     if data.get("roles") is not None:
         import capo_auditmanager.types.roles
 
-        out["roles"] = capo_auditmanager.types.roles.deserialize_json(data["roles"])
+        out["roles"] = capo_auditmanager.types.roles._deserialize_json(data["roles"])
     if data.get("delegations") is not None:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.deserialize_json(
+        out["delegations"] = capo_auditmanager.types.delegations._deserialize_json(
             data["delegations"]
         )
     if data.get("creationTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["creation_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     return out
 
 
-def redact_sensitive(value: AssessmentMetadataItem) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentMetadataItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -86,7 +86,7 @@ def redact_sensitive(value: AssessmentMetadataItem) -> dict[str, Any]:
     if "delegations" in value:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.redact_sensitive(
+        out["delegations"] = capo_auditmanager.types.delegations._redact_sensitive(
             value["delegations"]
         )
     return out

@@ -17,6 +17,6 @@ class CancelQueryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelQueryRequest) -> dict:
+def _serialize_json(value: CancelQueryRequest) -> dict:
     out: dict = {}
     return out

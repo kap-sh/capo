@@ -21,14 +21,14 @@ class DescribeLoadBalancerTargetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeLoadBalancerTargetGroupsResponse:
+def _deserialize_query(el: Element) -> DescribeLoadBalancerTargetGroupsResponse:
     out: DescribeLoadBalancerTargetGroupsResponse = {}  # type: ignore[typeddict-item]
     child_load_balancer_target_groups = el.find("LoadBalancerTargetGroups")
     if child_load_balancer_target_groups is not None:
         import capo_auto_scaling.types.load_balancer_target_group_states
 
         out["load_balancer_target_groups"] = (
-            capo_auto_scaling.types.load_balancer_target_group_states.deserialize_query(
+            capo_auto_scaling.types.load_balancer_target_group_states._deserialize_query(
                 child_load_balancer_target_groups
             )
         )

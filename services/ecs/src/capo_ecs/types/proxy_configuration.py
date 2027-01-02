@@ -22,12 +22,12 @@ class ProxyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_ecs.types.proxy_configuration_type
 
-        out["type"] = capo_ecs.types.proxy_configuration_type.serialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.proxy_configuration_type._serialize_aws_json_1_1(
             value["type"]
         )
     out["containerName"] = value["container_name"]
@@ -35,19 +35,19 @@ def serialize_aws_json_1_1(value: ProxyConfiguration) -> dict:
         import capo_ecs.types.proxy_configuration_properties
 
         out["properties"] = (
-            capo_ecs.types.proxy_configuration_properties.serialize_aws_json_1_1(
+            capo_ecs.types.proxy_configuration_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProxyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ProxyConfiguration:
     out: ProxyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.proxy_configuration_type
 
-        out["type"] = capo_ecs.types.proxy_configuration_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.proxy_configuration_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("containerName") is not None:
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProxyConfiguration:
         import capo_ecs.types.proxy_configuration_properties
 
         out["properties"] = (
-            capo_ecs.types.proxy_configuration_properties.deserialize_aws_json_1_1(
+            capo_ecs.types.proxy_configuration_properties._deserialize_aws_json_1_1(
                 data["properties"]
             )
         )

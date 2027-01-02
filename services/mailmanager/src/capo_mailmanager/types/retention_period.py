@@ -23,18 +23,18 @@ RetentionPeriod: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RetentionPeriod) -> str:
+def _serialize_aws_json_1_0(value: RetentionPeriod) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RetentionPeriod:
+def _deserialize_aws_json_1_0(data: str) -> RetentionPeriod:
     return cast(RetentionPeriod, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetentionPeriod) -> str:
+def _serialize_cbor(value: RetentionPeriod) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RetentionPeriod:
+def _deserialize_cbor(data: str) -> RetentionPeriod:
     return cast(RetentionPeriod, data)

@@ -23,7 +23,7 @@ class TaskChannelSubtypeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskChannelSubtypeConfig) -> dict:
+def _serialize_json(value: TaskChannelSubtypeConfig) -> dict:
     out: dict = {}
     if "capacity" in value:
         out["capacity"] = (
@@ -40,21 +40,21 @@ def serialize_json(value: TaskChannelSubtypeConfig) -> dict:
     import capo_connectcampaignsv2.types.task_outbound_mode
 
     out["outboundMode"] = (
-        capo_connectcampaignsv2.types.task_outbound_mode.serialize_json(
+        capo_connectcampaignsv2.types.task_outbound_mode._serialize_json(
             value["outbound_mode"]
         )
     )
     import capo_connectcampaignsv2.types.task_outbound_config
 
     out["defaultOutboundConfig"] = (
-        capo_connectcampaignsv2.types.task_outbound_config.serialize_json(
+        capo_connectcampaignsv2.types.task_outbound_config._serialize_json(
             value["default_outbound_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TaskChannelSubtypeConfig:
+def _deserialize_json(data: dict) -> TaskChannelSubtypeConfig:
     out: TaskChannelSubtypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("capacity") is not None:
         out["capacity"] = float(data["capacity"])
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> TaskChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.task_outbound_mode
 
         out["outbound_mode"] = (
-            capo_connectcampaignsv2.types.task_outbound_mode.deserialize_json(
+            capo_connectcampaignsv2.types.task_outbound_mode._deserialize_json(
                 data["outboundMode"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> TaskChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.task_outbound_config
 
         out["default_outbound_config"] = (
-            capo_connectcampaignsv2.types.task_outbound_config.deserialize_json(
+            capo_connectcampaignsv2.types.task_outbound_config._deserialize_json(
                 data["defaultOutboundConfig"]
             )
         )

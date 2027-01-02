@@ -24,7 +24,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Subscription:
+def _deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionId") is not None:
         out["subscription_id"] = data["SubscriptionId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_workdocs.types.subscription_protocol_type
 
         out["protocol"] = (
-            capo_workdocs.types.subscription_protocol_type.deserialize_json(
+            capo_workdocs.types.subscription_protocol_type._deserialize_json(
                 data["Protocol"]
             )
         )

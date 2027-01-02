@@ -17,20 +17,20 @@ class GetTaskProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTaskProtectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTaskProtectionResponse:
     out: GetTaskProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("protectedTasks") is not None:
         import capo_ecs.types.protected_tasks
 
         out["protected_tasks"] = (
-            capo_ecs.types.protected_tasks.deserialize_aws_json_1_1(
+            capo_ecs.types.protected_tasks._deserialize_aws_json_1_1(
                 data["protectedTasks"]
             )
         )
     if data.get("failures") is not None:
         import capo_ecs.types.failures
 
-        out["failures"] = capo_ecs.types.failures.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecs.types.failures._deserialize_aws_json_1_1(
             data["failures"]
         )
     return out

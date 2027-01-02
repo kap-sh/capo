@@ -16,14 +16,14 @@ class PrometheusMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrometheusMonitoringConfiguration) -> dict:
+def _serialize_json(value: PrometheusMonitoringConfiguration) -> dict:
     out: dict = {}
     if "remote_write_url" in value:
         out["remoteWriteUrl"] = value["remote_write_url"]
     return out
 
 
-def deserialize_json(data: dict) -> PrometheusMonitoringConfiguration:
+def _deserialize_json(data: dict) -> PrometheusMonitoringConfiguration:
     out: PrometheusMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("remoteWriteUrl") is not None:
         out["remote_write_url"] = data["remoteWriteUrl"]

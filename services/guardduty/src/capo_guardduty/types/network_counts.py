@@ -20,7 +20,7 @@ class NetworkCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkCounts:
+def _deserialize_json(data: dict) -> NetworkCounts:
     out: NetworkCounts = {}  # type: ignore[typeddict-item]
     if data.get("requestCount") is not None:
         out["request_count"] = data["requestCount"]

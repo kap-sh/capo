@@ -20,7 +20,7 @@ class InventoryRetrievalJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InventoryRetrievalJobInput) -> dict:
+def _serialize_json(value: InventoryRetrievalJobInput) -> dict:
     out: dict = {}
     if "start_date" in value:
         out["StartDate"] = value["start_date"]

@@ -13,19 +13,19 @@ ConnectionNotificationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ConnectionNotificationSet:
+def _deserialize_ec2_query(el: Element) -> ConnectionNotificationSet:
     import capo_ec2.types.connection_notification
 
     out: ConnectionNotificationSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.connection_notification.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.connection_notification._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ConnectionNotificationSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ConnectionNotificationSet:
     import capo_ec2.types.connection_notification
 
     out: ConnectionNotificationSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.connection_notification.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.connection_notification._deserialize_ec2_query(child))
     return out

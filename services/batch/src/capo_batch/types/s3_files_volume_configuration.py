@@ -21,7 +21,7 @@ class S3FilesVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3FilesVolumeConfiguration) -> dict:
+def _serialize_json(value: S3FilesVolumeConfiguration) -> dict:
     out: dict = {}
     if "file_system_arn" in value:
         out["fileSystemArn"] = value["file_system_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: S3FilesVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3FilesVolumeConfiguration:
+def _deserialize_json(data: dict) -> S3FilesVolumeConfiguration:
     out: S3FilesVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemArn") is not None:
         out["file_system_arn"] = data["fileSystemArn"]

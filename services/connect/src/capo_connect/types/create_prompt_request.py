@@ -26,7 +26,7 @@ class CreatePromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePromptRequest) -> dict:
+def _serialize_json(value: CreatePromptRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -35,5 +35,5 @@ def serialize_json(value: CreatePromptRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

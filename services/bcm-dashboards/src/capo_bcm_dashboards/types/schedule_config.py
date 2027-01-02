@@ -28,7 +28,7 @@ class ScheduleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduleConfig) -> dict:
+def _serialize_aws_json_1_0(value: ScheduleConfig) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["scheduleExpression"] = value["schedule_expression"]
@@ -38,20 +38,20 @@ def serialize_aws_json_1_0(value: ScheduleConfig) -> dict:
         import capo_bcm_dashboards.types.schedule_period
 
         out["schedulePeriod"] = (
-            capo_bcm_dashboards.types.schedule_period.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.schedule_period._serialize_aws_json_1_0(
                 value["schedule_period"]
             )
         )
     if "state" in value:
         import capo_bcm_dashboards.types.schedule_state
 
-        out["state"] = capo_bcm_dashboards.types.schedule_state.serialize_aws_json_1_0(
+        out["state"] = capo_bcm_dashboards.types.schedule_state._serialize_aws_json_1_0(
             value["state"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ScheduleConfig:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduleConfig:
     out: ScheduleConfig = {}  # type: ignore[typeddict-item]
     if data.get("scheduleExpression") is not None:
         out["schedule_expression"] = data["scheduleExpression"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduleConfig:
         import capo_bcm_dashboards.types.schedule_period
 
         out["schedule_period"] = (
-            capo_bcm_dashboards.types.schedule_period.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.schedule_period._deserialize_aws_json_1_0(
                 data["schedulePeriod"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduleConfig:
         import capo_bcm_dashboards.types.schedule_state
 
         out["state"] = (
-            capo_bcm_dashboards.types.schedule_state.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.schedule_state._deserialize_aws_json_1_0(
                 data["state"]
             )
         )

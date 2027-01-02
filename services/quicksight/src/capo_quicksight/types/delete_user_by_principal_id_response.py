@@ -17,7 +17,7 @@ class DeleteUserByPrincipalIdResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteUserByPrincipalIdResponse:
+def _deserialize_json(data: dict) -> DeleteUserByPrincipalIdResponse:
     out: DeleteUserByPrincipalIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

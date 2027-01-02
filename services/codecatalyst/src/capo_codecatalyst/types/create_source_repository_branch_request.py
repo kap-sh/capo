@@ -24,7 +24,7 @@ class CreateSourceRepositoryBranchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceRepositoryBranchRequest) -> dict:
+def _serialize_json(value: CreateSourceRepositoryBranchRequest) -> dict:
     out: dict = {}
     if "head_commit_id" in value:
         out["headCommitId"] = value["head_commit_id"]

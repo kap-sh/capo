@@ -16,10 +16,12 @@ class S3PresignedUrl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3PresignedUrl) -> dict:
+def _serialize_json(value: S3PresignedUrl) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     import capo_socialmessaging.types.headers
 
-    out["headers"] = capo_socialmessaging.types.headers.serialize_json(value["headers"])
+    out["headers"] = capo_socialmessaging.types.headers._serialize_json(
+        value["headers"]
+    )
     return out

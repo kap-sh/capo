@@ -17,7 +17,7 @@ class CustomerProfilesDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerProfilesDestinationProperties) -> dict:
+def _serialize_json(value: CustomerProfilesDestinationProperties) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     if "object_type_name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: CustomerProfilesDestinationProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomerProfilesDestinationProperties:
+def _deserialize_json(data: dict) -> CustomerProfilesDestinationProperties:
     out: CustomerProfilesDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]

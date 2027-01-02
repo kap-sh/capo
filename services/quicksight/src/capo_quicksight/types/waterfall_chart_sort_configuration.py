@@ -21,13 +21,13 @@ class WaterfallChartSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterfallChartSortConfiguration) -> dict:
+def _serialize_json(value: WaterfallChartSortConfiguration) -> dict:
     out: dict = {}
     if "category_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["CategorySort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["category_sort"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: WaterfallChartSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["BreakdownItemsLimit"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["breakdown_items_limit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WaterfallChartSortConfiguration:
+def _deserialize_json(data: dict) -> WaterfallChartSortConfiguration:
     out: WaterfallChartSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CategorySort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["category_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["CategorySort"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> WaterfallChartSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["breakdown_items_limit"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["BreakdownItemsLimit"]
             )
         )

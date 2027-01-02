@@ -24,12 +24,12 @@ class PutConfigurationSetDeliveryOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
     out: dict = {}
     if "tls_policy" in value:
         import capo_pinpoint_email.types.tls_policy
 
-        out["TlsPolicy"] = capo_pinpoint_email.types.tls_policy.serialize_json(
+        out["TlsPolicy"] = capo_pinpoint_email.types.tls_policy._serialize_json(
             value["tls_policy"]
         )
     if "sending_pool_name" in value:

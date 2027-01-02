@@ -24,7 +24,7 @@ class ParentStepDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParentStepDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ParentStepDetails:
     out: ParentStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("StepExecutionId") is not None:
         out["step_execution_id"] = data["StepExecutionId"]

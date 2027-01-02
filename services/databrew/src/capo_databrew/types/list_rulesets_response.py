@@ -17,12 +17,12 @@ class ListRulesetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRulesetsResponse:
+def _deserialize_json(data: dict) -> ListRulesetsResponse:
     out: ListRulesetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rulesets") is not None:
         import capo_databrew.types.ruleset_item_list
 
-        out["rulesets"] = capo_databrew.types.ruleset_item_list.deserialize_json(
+        out["rulesets"] = capo_databrew.types.ruleset_item_list._deserialize_json(
             data["Rulesets"]
         )
     else:

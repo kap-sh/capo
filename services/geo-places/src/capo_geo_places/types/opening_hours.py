@@ -27,13 +27,13 @@ class OpeningHours(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OpeningHours:
+def _deserialize_json(data: dict) -> OpeningHours:
     out: OpeningHours = {}  # type: ignore[typeddict-item]
     if data.get("Display") is not None:
         import capo_geo_places.types.opening_hours_display_list
 
         out["display"] = (
-            capo_geo_places.types.opening_hours_display_list.deserialize_json(
+            capo_geo_places.types.opening_hours_display_list._deserialize_json(
                 data["Display"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_json(data: dict) -> OpeningHours:
         import capo_geo_places.types.opening_hours_components_list
 
         out["components"] = (
-            capo_geo_places.types.opening_hours_components_list.deserialize_json(
+            capo_geo_places.types.opening_hours_components_list._deserialize_json(
                 data["Components"]
             )
         )
     if data.get("Categories") is not None:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.deserialize_json(
+        out["categories"] = capo_geo_places.types.category_list._deserialize_json(
             data["Categories"]
         )
     return out
 
 
-def redact_sensitive(value: OpeningHours) -> dict[str, Any]:
+def _redact_sensitive(value: OpeningHours) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display" in value:
         import capo_geo_places.types.opening_hours_display_list
 
         out["display"] = (
-            capo_geo_places.types.opening_hours_display_list.redact_sensitive(
+            capo_geo_places.types.opening_hours_display_list._redact_sensitive(
                 value["display"]
             )
         )
@@ -72,14 +72,14 @@ def redact_sensitive(value: OpeningHours) -> dict[str, Any]:
         import capo_geo_places.types.opening_hours_components_list
 
         out["components"] = (
-            capo_geo_places.types.opening_hours_components_list.redact_sensitive(
+            capo_geo_places.types.opening_hours_components_list._redact_sensitive(
                 value["components"]
             )
         )
     if "categories" in value:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.redact_sensitive(
+        out["categories"] = capo_geo_places.types.category_list._redact_sensitive(
             value["categories"]
         )
     return out

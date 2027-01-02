@@ -18,7 +18,7 @@ class DBClusterRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterRole:
+def _deserialize_query(el: Element) -> DBClusterRole:
     out: DBClusterRole = {}  # type: ignore[typeddict-item]
     child_role_arn = el.find("RoleArn")
     if child_role_arn is not None:

@@ -29,7 +29,7 @@ class GetWirelessGatewayTaskDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWirelessGatewayTaskDefinitionResponse:
+def _deserialize_json(data: dict) -> GetWirelessGatewayTaskDefinitionResponse:
     out: GetWirelessGatewayTaskDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoCreateTasks") is not None:
         out["auto_create_tasks"] = data["AutoCreateTasks"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetWirelessGatewayTaskDefinitionResponse:
         import capo_iot_wireless.types.update_wireless_gateway_task_create
 
         out["update"] = (
-            capo_iot_wireless.types.update_wireless_gateway_task_create.deserialize_json(
+            capo_iot_wireless.types.update_wireless_gateway_task_create._deserialize_json(
                 data["Update"]
             )
         )

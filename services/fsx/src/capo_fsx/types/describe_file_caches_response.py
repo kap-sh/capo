@@ -16,12 +16,12 @@ class DescribeFileCachesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFileCachesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFileCachesResponse:
     out: DescribeFileCachesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileCaches") is not None:
         import capo_fsx.types.file_caches
 
-        out["file_caches"] = capo_fsx.types.file_caches.deserialize_aws_json_1_1(
+        out["file_caches"] = capo_fsx.types.file_caches._deserialize_aws_json_1_1(
             data["FileCaches"]
         )
     if data.get("NextToken") is not None:

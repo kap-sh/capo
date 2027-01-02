@@ -132,13 +132,13 @@ class TableDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TableDescription:
+def _deserialize_aws_json_1_0(data: dict) -> TableDescription:
     out: TableDescription = {}  # type: ignore[typeddict-item]
     if data.get("AttributeDefinitions") is not None:
         import capo_dynamodb.types.attribute_definitions
 
         out["attribute_definitions"] = (
-            capo_dynamodb.types.attribute_definitions.deserialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_definitions._deserialize_aws_json_1_0(
                 data["AttributeDefinitions"]
             )
         )
@@ -147,26 +147,28 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
     if data.get("KeySchema") is not None:
         import capo_dynamodb.types.key_schema
 
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
+        out["key_schema"] = capo_dynamodb.types.key_schema._deserialize_aws_json_1_0(
             data["KeySchema"]
         )
     if data.get("TableStatus") is not None:
         import capo_dynamodb.types.table_status
 
-        out["table_status"] = capo_dynamodb.types.table_status.deserialize_aws_json_1_0(
-            data["TableStatus"]
+        out["table_status"] = (
+            capo_dynamodb.types.table_status._deserialize_aws_json_1_0(
+                data["TableStatus"]
+            )
         )
     if data.get("CreationDateTime") is not None:
         import capo_dynamodb.types.date
 
-        out["creation_date_time"] = capo_dynamodb.types.date.deserialize_aws_json_1_0(
+        out["creation_date_time"] = capo_dynamodb.types.date._deserialize_aws_json_1_0(
             data["CreationDateTime"]
         )
     if data.get("ProvisionedThroughput") is not None:
         import capo_dynamodb.types.provisioned_throughput_description
 
         out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_description._deserialize_aws_json_1_0(
                 data["ProvisionedThroughput"]
             )
         )
@@ -182,7 +184,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.billing_mode_summary
 
         out["billing_mode_summary"] = (
-            capo_dynamodb.types.billing_mode_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.billing_mode_summary._deserialize_aws_json_1_0(
                 data["BillingModeSummary"]
             )
         )
@@ -190,7 +192,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.local_secondary_index_description_list
 
         out["local_secondary_indexes"] = (
-            capo_dynamodb.types.local_secondary_index_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.local_secondary_index_description_list._deserialize_aws_json_1_0(
                 data["LocalSecondaryIndexes"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.global_secondary_index_description_list
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.global_secondary_index_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_description_list._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -206,7 +208,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.stream_specification
 
         out["stream_specification"] = (
-            capo_dynamodb.types.stream_specification.deserialize_aws_json_1_0(
+            capo_dynamodb.types.stream_specification._deserialize_aws_json_1_0(
                 data["StreamSpecification"]
             )
         )
@@ -220,7 +222,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.replica_description_list
 
         out["replicas"] = (
-            capo_dynamodb.types.replica_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_description_list._deserialize_aws_json_1_0(
                 data["Replicas"]
             )
         )
@@ -228,7 +230,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.global_table_witness_description_list
 
         out["global_table_witnesses"] = (
-            capo_dynamodb.types.global_table_witness_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_witness_description_list._deserialize_aws_json_1_0(
                 data["GlobalTableWitnesses"]
             )
         )
@@ -236,7 +238,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.global_table_settings_replication_mode
 
         out["global_table_settings_replication_mode"] = (
-            capo_dynamodb.types.global_table_settings_replication_mode.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_settings_replication_mode._deserialize_aws_json_1_0(
                 data["GlobalTableSettingsReplicationMode"]
             )
         )
@@ -244,7 +246,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.restore_summary
 
         out["restore_summary"] = (
-            capo_dynamodb.types.restore_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.restore_summary._deserialize_aws_json_1_0(
                 data["RestoreSummary"]
             )
         )
@@ -252,7 +254,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.sse_description
 
         out["sse_description"] = (
-            capo_dynamodb.types.sse_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.sse_description._deserialize_aws_json_1_0(
                 data["SSEDescription"]
             )
         )
@@ -260,7 +262,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.archival_summary
 
         out["archival_summary"] = (
-            capo_dynamodb.types.archival_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.archival_summary._deserialize_aws_json_1_0(
                 data["ArchivalSummary"]
             )
         )
@@ -268,7 +270,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.table_class_summary
 
         out["table_class_summary"] = (
-            capo_dynamodb.types.table_class_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_class_summary._deserialize_aws_json_1_0(
                 data["TableClassSummary"]
             )
         )
@@ -282,7 +284,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.on_demand_throughput
 
         out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._deserialize_aws_json_1_0(
                 data["OnDemandThroughput"]
             )
         )
@@ -290,7 +292,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.table_warm_throughput_description
 
         out["warm_throughput"] = (
-            capo_dynamodb.types.table_warm_throughput_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_warm_throughput_description._deserialize_aws_json_1_0(
                 data["WarmThroughput"]
             )
         )
@@ -298,7 +300,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.multi_region_consistency
 
         out["multi_region_consistency"] = (
-            capo_dynamodb.types.multi_region_consistency.deserialize_aws_json_1_0(
+            capo_dynamodb.types.multi_region_consistency._deserialize_aws_json_1_0(
                 data["MultiRegionConsistency"]
             )
         )
@@ -306,7 +308,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableDescription:
         import capo_dynamodb.types.vector_index_description_list
 
         out["vector_indexes"] = (
-            capo_dynamodb.types.vector_index_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_index_description_list._deserialize_aws_json_1_0(
                 data["VectorIndexes"]
             )
         )

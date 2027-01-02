@@ -14,11 +14,11 @@ class PartitionValueList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartitionValueList) -> dict:
+def _serialize_json(value: PartitionValueList) -> dict:
     out: dict = {}
     import capo_lakeformation.types.value_string_list
 
-    out["Values"] = capo_lakeformation.types.value_string_list.serialize_json(
+    out["Values"] = capo_lakeformation.types.value_string_list._serialize_json(
         value["values"]
     )
     return out

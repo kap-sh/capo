@@ -11,12 +11,12 @@ SequenceStoreDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SequenceStoreDetailList:
+def _deserialize_json(data: list) -> SequenceStoreDetailList:
     import capo_omics.types.sequence_store_detail
 
     out: SequenceStoreDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.sequence_store_detail.deserialize_json(item))
+        out.append(capo_omics.types.sequence_store_detail._deserialize_json(item))
     return out

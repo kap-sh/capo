@@ -11,18 +11,18 @@ PermittedWickrEnterpriseNetworksList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermittedWickrEnterpriseNetworksList) -> list:
+def _serialize_json(value: PermittedWickrEnterpriseNetworksList) -> list:
     import capo_wickr.types.permitted_wickr_enterprise_network
 
     out: list = []
     for item in value:
         out.append(
-            capo_wickr.types.permitted_wickr_enterprise_network.serialize_json(item)
+            capo_wickr.types.permitted_wickr_enterprise_network._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> PermittedWickrEnterpriseNetworksList:
+def _deserialize_json(data: list) -> PermittedWickrEnterpriseNetworksList:
     import capo_wickr.types.permitted_wickr_enterprise_network
 
     out: PermittedWickrEnterpriseNetworksList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> PermittedWickrEnterpriseNetworksList:
         if item is None:
             continue
         out.append(
-            capo_wickr.types.permitted_wickr_enterprise_network.deserialize_json(item)
+            capo_wickr.types.permitted_wickr_enterprise_network._deserialize_json(item)
         )
     return out

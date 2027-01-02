@@ -26,14 +26,14 @@ class UpdateModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateModelRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     if "labels_input_configuration" in value:
         import capo_lookoutequipment.types.labels_input_configuration
 
         out["LabelsInputConfiguration"] = (
-            capo_lookoutequipment.types.labels_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_input_configuration._serialize_aws_json_1_0(
                 value["labels_input_configuration"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: UpdateModelRequest) -> dict:
         import capo_lookoutequipment.types.model_diagnostics_output_configuration
 
         out["ModelDiagnosticsOutputConfiguration"] = (
-            capo_lookoutequipment.types.model_diagnostics_output_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_diagnostics_output_configuration._serialize_aws_json_1_0(
                 value["model_diagnostics_output_configuration"]
             )
         )

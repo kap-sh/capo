@@ -64,7 +64,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceArn") is not None:
         out["data_source_arn"] = data["dataSourceArn"]
@@ -75,14 +75,16 @@ def deserialize_json(data: dict) -> DataSource:
     if data.get("type") is not None:
         import capo_appsync.types.data_source_type
 
-        out["type"] = capo_appsync.types.data_source_type.deserialize_json(data["type"])
+        out["type"] = capo_appsync.types.data_source_type._deserialize_json(
+            data["type"]
+        )
     if data.get("serviceRoleArn") is not None:
         out["service_role_arn"] = data["serviceRoleArn"]
     if data.get("dynamodbConfig") is not None:
         import capo_appsync.types.dynamodb_data_source_config
 
         out["dynamodb_config"] = (
-            capo_appsync.types.dynamodb_data_source_config.deserialize_json(
+            capo_appsync.types.dynamodb_data_source_config._deserialize_json(
                 data["dynamodbConfig"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.lambda_data_source_config
 
         out["lambda_config"] = (
-            capo_appsync.types.lambda_data_source_config.deserialize_json(
+            capo_appsync.types.lambda_data_source_config._deserialize_json(
                 data["lambdaConfig"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.elasticsearch_data_source_config
 
         out["elasticsearch_config"] = (
-            capo_appsync.types.elasticsearch_data_source_config.deserialize_json(
+            capo_appsync.types.elasticsearch_data_source_config._deserialize_json(
                 data["elasticsearchConfig"]
             )
         )
@@ -106,7 +108,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.open_search_service_data_source_config
 
         out["open_search_service_config"] = (
-            capo_appsync.types.open_search_service_data_source_config.deserialize_json(
+            capo_appsync.types.open_search_service_data_source_config._deserialize_json(
                 data["openSearchServiceConfig"]
             )
         )
@@ -114,7 +116,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.http_data_source_config
 
         out["http_config"] = (
-            capo_appsync.types.http_data_source_config.deserialize_json(
+            capo_appsync.types.http_data_source_config._deserialize_json(
                 data["httpConfig"]
             )
         )
@@ -122,7 +124,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.relational_database_data_source_config
 
         out["relational_database_config"] = (
-            capo_appsync.types.relational_database_data_source_config.deserialize_json(
+            capo_appsync.types.relational_database_data_source_config._deserialize_json(
                 data["relationalDatabaseConfig"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.event_bridge_data_source_config
 
         out["event_bridge_config"] = (
-            capo_appsync.types.event_bridge_data_source_config.deserialize_json(
+            capo_appsync.types.event_bridge_data_source_config._deserialize_json(
                 data["eventBridgeConfig"]
             )
         )
@@ -138,7 +140,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_appsync.types.data_source_level_metrics_config
 
         out["metrics_config"] = (
-            capo_appsync.types.data_source_level_metrics_config.deserialize_json(
+            capo_appsync.types.data_source_level_metrics_config._deserialize_json(
                 data["metricsConfig"]
             )
         )

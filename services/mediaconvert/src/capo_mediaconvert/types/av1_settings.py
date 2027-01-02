@@ -112,20 +112,20 @@ class Av1Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1Settings) -> dict:
+def _serialize_json(value: Av1Settings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_mediaconvert.types.av1_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_mediaconvert.types.av1_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.av1_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
     if "bit_depth" in value:
         import capo_mediaconvert.types.av1_bit_depth
 
-        out["bitDepth"] = capo_mediaconvert.types.av1_bit_depth.serialize_json(
+        out["bitDepth"] = capo_mediaconvert.types.av1_bit_depth._serialize_json(
             value["bit_depth"]
         )
     if "bitrate" in value:
@@ -133,14 +133,14 @@ def serialize_json(value: Av1Settings) -> dict:
     if "fast_decode" in value:
         import capo_mediaconvert.types.av1_fast_decode
 
-        out["fastDecode"] = capo_mediaconvert.types.av1_fast_decode.serialize_json(
+        out["fastDecode"] = capo_mediaconvert.types.av1_fast_decode._serialize_json(
             value["fast_decode"]
         )
     if "film_grain_synthesis" in value:
         import capo_mediaconvert.types.av1_film_grain_synthesis
 
         out["filmGrainSynthesis"] = (
-            capo_mediaconvert.types.av1_film_grain_synthesis.serialize_json(
+            capo_mediaconvert.types.av1_film_grain_synthesis._serialize_json(
                 value["film_grain_synthesis"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.av1_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.av1_framerate_control.serialize_json(
+            capo_mediaconvert.types.av1_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.av1_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.av1_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.av1_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -177,8 +177,10 @@ def serialize_json(value: Av1Settings) -> dict:
     if "gop_size_units" in value:
         import capo_mediaconvert.types.av1_gop_size_units
 
-        out["gopSizeUnits"] = capo_mediaconvert.types.av1_gop_size_units.serialize_json(
-            value["gop_size_units"]
+        out["gopSizeUnits"] = (
+            capo_mediaconvert.types.av1_gop_size_units._serialize_json(
+                value["gop_size_units"]
+            )
         )
     if "max_bitrate" in value:
         out["maxBitrate"] = value["max_bitrate"]
@@ -190,21 +192,21 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
     if "qvbr_settings" in value:
         import capo_mediaconvert.types.av1_qvbr_settings
 
-        out["qvbrSettings"] = capo_mediaconvert.types.av1_qvbr_settings.serialize_json(
+        out["qvbrSettings"] = capo_mediaconvert.types.av1_qvbr_settings._serialize_json(
             value["qvbr_settings"]
         )
     if "rate_control_mode" in value:
         import capo_mediaconvert.types.av1_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_mediaconvert.types.av1_rate_control_mode.serialize_json(
+            capo_mediaconvert.types.av1_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
@@ -212,7 +214,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.av1_scene_change_detect
 
         out["sceneChangeDetect"] = (
-            capo_mediaconvert.types.av1_scene_change_detect.serialize_json(
+            capo_mediaconvert.types.av1_scene_change_detect._serialize_json(
                 value["scene_change_detect"]
             )
         )
@@ -226,7 +228,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.av1_spatial_adaptive_quantization
 
         out["spatialAdaptiveQuantization"] = (
-            capo_mediaconvert.types.av1_spatial_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.av1_spatial_adaptive_quantization._serialize_json(
                 value["spatial_adaptive_quantization"]
             )
         )
@@ -234,27 +236,27 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_mediaconvert.types.av1_temporal_adaptive_quantization
 
         out["temporalAdaptiveQuantization"] = (
-            capo_mediaconvert.types.av1_temporal_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.av1_temporal_adaptive_quantization._serialize_json(
                 value["temporal_adaptive_quantization"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Av1Settings:
+def _deserialize_json(data: dict) -> Av1Settings:
     out: Av1Settings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_mediaconvert.types.av1_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_mediaconvert.types.av1_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.av1_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
     if data.get("bitDepth") is not None:
         import capo_mediaconvert.types.av1_bit_depth
 
-        out["bit_depth"] = capo_mediaconvert.types.av1_bit_depth.deserialize_json(
+        out["bit_depth"] = capo_mediaconvert.types.av1_bit_depth._deserialize_json(
             data["bitDepth"]
         )
     if data.get("bitrate") is not None:
@@ -262,14 +264,14 @@ def deserialize_json(data: dict) -> Av1Settings:
     if data.get("fastDecode") is not None:
         import capo_mediaconvert.types.av1_fast_decode
 
-        out["fast_decode"] = capo_mediaconvert.types.av1_fast_decode.deserialize_json(
+        out["fast_decode"] = capo_mediaconvert.types.av1_fast_decode._deserialize_json(
             data["fastDecode"]
         )
     if data.get("filmGrainSynthesis") is not None:
         import capo_mediaconvert.types.av1_film_grain_synthesis
 
         out["film_grain_synthesis"] = (
-            capo_mediaconvert.types.av1_film_grain_synthesis.deserialize_json(
+            capo_mediaconvert.types.av1_film_grain_synthesis._deserialize_json(
                 data["filmGrainSynthesis"]
             )
         )
@@ -277,7 +279,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.av1_framerate_control.deserialize_json(
+            capo_mediaconvert.types.av1_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -285,7 +287,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.av1_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.av1_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -299,7 +301,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_gop_size_units
 
         out["gop_size_units"] = (
-            capo_mediaconvert.types.av1_gop_size_units.deserialize_json(
+            capo_mediaconvert.types.av1_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
@@ -313,7 +315,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
@@ -321,7 +323,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_qvbr_settings
 
         out["qvbr_settings"] = (
-            capo_mediaconvert.types.av1_qvbr_settings.deserialize_json(
+            capo_mediaconvert.types.av1_qvbr_settings._deserialize_json(
                 data["qvbrSettings"]
             )
         )
@@ -329,7 +331,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_mediaconvert.types.av1_rate_control_mode.deserialize_json(
+            capo_mediaconvert.types.av1_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
@@ -337,7 +339,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_scene_change_detect
 
         out["scene_change_detect"] = (
-            capo_mediaconvert.types.av1_scene_change_detect.deserialize_json(
+            capo_mediaconvert.types.av1_scene_change_detect._deserialize_json(
                 data["sceneChangeDetect"]
             )
         )
@@ -351,7 +353,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_spatial_adaptive_quantization
 
         out["spatial_adaptive_quantization"] = (
-            capo_mediaconvert.types.av1_spatial_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.av1_spatial_adaptive_quantization._deserialize_json(
                 data["spatialAdaptiveQuantization"]
             )
         )
@@ -359,7 +361,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_mediaconvert.types.av1_temporal_adaptive_quantization
 
         out["temporal_adaptive_quantization"] = (
-            capo_mediaconvert.types.av1_temporal_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.av1_temporal_adaptive_quantization._deserialize_json(
                 data["temporalAdaptiveQuantization"]
             )
         )

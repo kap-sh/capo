@@ -31,13 +31,13 @@ class ToolDescriptionRecommendationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ToolDescriptionRecommendationResult:
+def _deserialize_json(data: dict) -> ToolDescriptionRecommendationResult:
     out: ToolDescriptionRecommendationResult = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:
         import capo_bedrock_agentcore.types.tool_description_result_list
 
         out["tools"] = (
-            capo_bedrock_agentcore.types.tool_description_result_list.deserialize_json(
+            capo_bedrock_agentcore.types.tool_description_result_list._deserialize_json(
                 data["tools"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ToolDescriptionRecommendationResult:
         import capo_bedrock_agentcore.types.recommendation_result_configuration_bundle
 
         out["configuration_bundle"] = (
-            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle._deserialize_json(
                 data["configurationBundle"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> ToolDescriptionRecommendationResult:
     return out
 
 
-def redact_sensitive(value: ToolDescriptionRecommendationResult) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionRecommendationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tools" in value:
         import capo_bedrock_agentcore.types.tool_description_result_list
 
         out["tools"] = (
-            capo_bedrock_agentcore.types.tool_description_result_list.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_result_list._redact_sensitive(
                 value["tools"]
             )
         )

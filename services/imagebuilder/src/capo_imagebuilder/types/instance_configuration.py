@@ -19,7 +19,7 @@ class InstanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceConfiguration) -> dict:
+def _serialize_json(value: InstanceConfiguration) -> dict:
     out: dict = {}
     if "image" in value:
         out["image"] = value["image"]
@@ -27,14 +27,14 @@ def serialize_json(value: InstanceConfiguration) -> dict:
         import capo_imagebuilder.types.instance_block_device_mappings
 
         out["blockDeviceMappings"] = (
-            capo_imagebuilder.types.instance_block_device_mappings.serialize_json(
+            capo_imagebuilder.types.instance_block_device_mappings._serialize_json(
                 value["block_device_mappings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceConfiguration:
+def _deserialize_json(data: dict) -> InstanceConfiguration:
     out: InstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         out["image"] = data["image"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> InstanceConfiguration:
         import capo_imagebuilder.types.instance_block_device_mappings
 
         out["block_device_mappings"] = (
-            capo_imagebuilder.types.instance_block_device_mappings.deserialize_json(
+            capo_imagebuilder.types.instance_block_device_mappings._deserialize_json(
                 data["blockDeviceMappings"]
             )
         )

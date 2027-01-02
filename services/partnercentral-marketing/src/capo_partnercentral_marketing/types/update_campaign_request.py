@@ -76,11 +76,11 @@ class UpdateCampaignRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCampaignRequest) -> dict:
+def _serialize_cbor(value: UpdateCampaignRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     out["CampaignIdentifier"] = value["campaign_identifier"]
@@ -96,7 +96,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.file_ref
 
         out["PartnerBadge"] = (
-            capo_partnercentral_marketing.types.file_ref.serialize_cbor(
+            capo_partnercentral_marketing.types.file_ref._serialize_cbor(
                 value["partner_badge"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.file_ref
 
         out["EmailTarget"] = (
-            capo_partnercentral_marketing.types.file_ref.serialize_cbor(
+            capo_partnercentral_marketing.types.file_ref._serialize_cbor(
                 value["email_target"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.engagement_group_id_list
 
         out["EmailTargetEngagementGroupIds"] = (
-            capo_partnercentral_marketing.types.engagement_group_id_list.serialize_cbor(
+            capo_partnercentral_marketing.types.engagement_group_id_list._serialize_cbor(
                 value["email_target_engagement_group_ids"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.campaign_social_connections
 
         out["SocialConnections"] = (
-            capo_partnercentral_marketing.types.campaign_social_connections.serialize_cbor(
+            capo_partnercentral_marketing.types.campaign_social_connections._serialize_cbor(
                 value["social_connections"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.monetary_value
 
         out["EstimatedBudget"] = (
-            capo_partnercentral_marketing.types.monetary_value.serialize_cbor(
+            capo_partnercentral_marketing.types.monetary_value._serialize_cbor(
                 value["estimated_budget"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.monetary_value
 
         out["TotalBudget"] = (
-            capo_partnercentral_marketing.types.monetary_value.serialize_cbor(
+            capo_partnercentral_marketing.types.monetary_value._serialize_cbor(
                 value["total_budget"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
         import capo_partnercentral_marketing.types.target_audience
 
         out["TargetAudience"] = (
-            capo_partnercentral_marketing.types.target_audience.serialize_cbor(
+            capo_partnercentral_marketing.types.target_audience._serialize_cbor(
                 value["target_audience"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_cbor(value: UpdateCampaignRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateCampaignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_email" in value:
         out["sender_email"] = "*** Sensitive Data Redacted ***"

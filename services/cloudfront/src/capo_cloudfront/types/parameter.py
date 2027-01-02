@@ -19,13 +19,13 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Parameter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Parameter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> Parameter:
+def _deserialize_xml(el: Element) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

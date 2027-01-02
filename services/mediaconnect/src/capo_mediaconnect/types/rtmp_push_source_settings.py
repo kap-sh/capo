@@ -20,7 +20,7 @@ class RtmpPushSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RtmpPushSourceSettings:
+def _deserialize_json(data: dict) -> RtmpPushSourceSettings:
     out: RtmpPushSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
         out["application_name"] = data["applicationName"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> RtmpPushSourceSettings:
         import capo_mediaconnect.types.rtmp_push_naming_type
 
         out["naming_type"] = (
-            capo_mediaconnect.types.rtmp_push_naming_type.deserialize_json(
+            capo_mediaconnect.types.rtmp_push_naming_type._deserialize_json(
                 data["namingType"]
             )
         )

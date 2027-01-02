@@ -25,7 +25,7 @@ class KubernetesAnomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesAnomaly:
+def _deserialize_json(data: dict) -> KubernetesAnomaly:
     out: KubernetesAnomaly = {}  # type: ignore[typeddict-item]
     if data.get("unusualBehavior") is not None:
         out["unusual_behavior"] = data["unusualBehavior"]

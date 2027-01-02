@@ -28,7 +28,7 @@ class UpdateSecretVersionStageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSecretVersionStageRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSecretVersionStageRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     out["VersionStage"] = value["version_stage"]

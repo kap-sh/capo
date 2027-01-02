@@ -34,13 +34,13 @@ class LogSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogSettingsResponse:
+def _deserialize_json(data: dict) -> LogSettingsResponse:
     out: LogSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logType") is not None:
         import capo_lex_model_building_service.types.log_type
 
         out["log_type"] = (
-            capo_lex_model_building_service.types.log_type.deserialize_json(
+            capo_lex_model_building_service.types.log_type._deserialize_json(
                 data["logType"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> LogSettingsResponse:
         import capo_lex_model_building_service.types.destination
 
         out["destination"] = (
-            capo_lex_model_building_service.types.destination.deserialize_json(
+            capo_lex_model_building_service.types.destination._deserialize_json(
                 data["destination"]
             )
         )

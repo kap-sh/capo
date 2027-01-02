@@ -11,7 +11,7 @@ EndpointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointList:
+def _deserialize_aws_json_1_1(data: list) -> EndpointList:
     import capo_database_migration_service.types.endpoint
 
     out: EndpointList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> EndpointList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.endpoint.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EndpointList) -> list[Any]:
+def _redact_sensitive(value: EndpointList) -> list[Any]:
     import capo_database_migration_service.types.endpoint
 
     return [
-        capo_database_migration_service.types.endpoint.redact_sensitive(item)
+        capo_database_migration_service.types.endpoint._redact_sensitive(item)
         for item in value
     ]

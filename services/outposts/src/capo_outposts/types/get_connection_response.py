@@ -19,7 +19,7 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectionResponse:
+def _deserialize_json(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionId") is not None:
         out["connection_id"] = data["ConnectionId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetConnectionResponse:
         import capo_outposts.types.connection_details
 
         out["connection_details"] = (
-            capo_outposts.types.connection_details.deserialize_json(
+            capo_outposts.types.connection_details._deserialize_json(
                 data["ConnectionDetails"]
             )
         )

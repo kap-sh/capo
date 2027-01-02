@@ -21,13 +21,13 @@ class WorkloadDiscoveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadDiscoveryConfig) -> dict:
+def _serialize_json(value: WorkloadDiscoveryConfig) -> dict:
     out: dict = {}
     if "trusted_advisor_integration_status" in value:
         import capo_wellarchitected.types.trusted_advisor_integration_status
 
         out["TrustedAdvisorIntegrationStatus"] = (
-            capo_wellarchitected.types.trusted_advisor_integration_status.serialize_json(
+            capo_wellarchitected.types.trusted_advisor_integration_status._serialize_json(
                 value["trusted_advisor_integration_status"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: WorkloadDiscoveryConfig) -> dict:
         import capo_wellarchitected.types.workload_resource_definition
 
         out["WorkloadResourceDefinition"] = (
-            capo_wellarchitected.types.workload_resource_definition.serialize_json(
+            capo_wellarchitected.types.workload_resource_definition._serialize_json(
                 value["workload_resource_definition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkloadDiscoveryConfig:
+def _deserialize_json(data: dict) -> WorkloadDiscoveryConfig:
     out: WorkloadDiscoveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("TrustedAdvisorIntegrationStatus") is not None:
         import capo_wellarchitected.types.trusted_advisor_integration_status
 
         out["trusted_advisor_integration_status"] = (
-            capo_wellarchitected.types.trusted_advisor_integration_status.deserialize_json(
+            capo_wellarchitected.types.trusted_advisor_integration_status._deserialize_json(
                 data["TrustedAdvisorIntegrationStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> WorkloadDiscoveryConfig:
         import capo_wellarchitected.types.workload_resource_definition
 
         out["workload_resource_definition"] = (
-            capo_wellarchitected.types.workload_resource_definition.deserialize_json(
+            capo_wellarchitected.types.workload_resource_definition._deserialize_json(
                 data["WorkloadResourceDefinition"]
             )
         )

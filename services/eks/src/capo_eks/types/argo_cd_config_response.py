@@ -36,7 +36,7 @@ class ArgoCdConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArgoCdConfigResponse:
+def _deserialize_json(data: dict) -> ArgoCdConfigResponse:
     out: ArgoCdConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ArgoCdConfigResponse:
         import capo_eks.types.argo_cd_aws_idc_config_response
 
         out["aws_idc"] = (
-            capo_eks.types.argo_cd_aws_idc_config_response.deserialize_json(
+            capo_eks.types.argo_cd_aws_idc_config_response._deserialize_json(
                 data["awsIdc"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ArgoCdConfigResponse:
         import capo_eks.types.argo_cd_role_mapping_list
 
         out["rbac_role_mappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.deserialize_json(
+            capo_eks.types.argo_cd_role_mapping_list._deserialize_json(
                 data["rbacRoleMappings"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ArgoCdConfigResponse:
         import capo_eks.types.argo_cd_network_access_config_response
 
         out["network_access"] = (
-            capo_eks.types.argo_cd_network_access_config_response.deserialize_json(
+            capo_eks.types.argo_cd_network_access_config_response._deserialize_json(
                 data["networkAccess"]
             )
         )

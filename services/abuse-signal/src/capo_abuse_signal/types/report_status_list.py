@@ -11,7 +11,7 @@ ReportStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReportStatusList:
+def _deserialize_json(data: list) -> ReportStatusList:
     import capo_abuse_signal.types.report_status_list_item
 
     out: ReportStatusList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReportStatusList:
         if item is None:
             continue
         out.append(
-            capo_abuse_signal.types.report_status_list_item.deserialize_json(item)
+            capo_abuse_signal.types.report_status_list_item._deserialize_json(item)
         )
     return out

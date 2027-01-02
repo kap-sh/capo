@@ -20,12 +20,12 @@ class CreateRLSPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRLSPolicyRequest) -> dict:
+def _serialize_json(value: CreateRLSPolicyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_lakeformation.types.column_list
 
-    out["AttachmentColumns"] = capo_lakeformation.types.column_list.serialize_json(
+    out["AttachmentColumns"] = capo_lakeformation.types.column_list._serialize_json(
         value["attachment_columns"]
     )
     out["FilterExpression"] = value["filter_expression"]

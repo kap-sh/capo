@@ -57,7 +57,7 @@ class BillingGroupListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BillingGroupListElement:
+def _deserialize_json(data: dict) -> BillingGroupListElement:
     out: BillingGroupListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> BillingGroupListElement:
         import capo_billingconductor.types.computation_preference
 
         out["computation_preference"] = (
-            capo_billingconductor.types.computation_preference.deserialize_json(
+            capo_billingconductor.types.computation_preference._deserialize_json(
                 data["ComputationPreference"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> BillingGroupListElement:
         import capo_billingconductor.types.billing_group_status
 
         out["status"] = (
-            capo_billingconductor.types.billing_group_status.deserialize_json(
+            capo_billingconductor.types.billing_group_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> BillingGroupListElement:
         import capo_billingconductor.types.list_billing_group_account_grouping
 
         out["account_grouping"] = (
-            capo_billingconductor.types.list_billing_group_account_grouping.deserialize_json(
+            capo_billingconductor.types.list_billing_group_account_grouping._deserialize_json(
                 data["AccountGrouping"]
             )
         )
@@ -109,14 +109,14 @@ def deserialize_json(data: dict) -> BillingGroupListElement:
         import capo_billingconductor.types.billing_group_type
 
         out["billing_group_type"] = (
-            capo_billingconductor.types.billing_group_type.deserialize_json(
+            capo_billingconductor.types.billing_group_type._deserialize_json(
                 data["BillingGroupType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BillingGroupListElement) -> dict[str, Any]:
+def _redact_sensitive(value: BillingGroupListElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

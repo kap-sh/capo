@@ -13,13 +13,13 @@ ListInsightsDataDimensions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ListInsightsDataDimensions) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ListInsightsDataDimensions) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_cloudtrail.types.list_insights_data_dimension_key
 
         out[
-            capo_cloudtrail.types.list_insights_data_dimension_key.serialize_aws_json_1_1(
+            capo_cloudtrail.types.list_insights_data_dimension_key._serialize_aws_json_1_1(
                 key
             )
         ] = value

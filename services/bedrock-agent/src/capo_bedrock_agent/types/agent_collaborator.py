@@ -45,7 +45,7 @@ class AgentCollaborator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentCollaborator:
+def _deserialize_json(data: dict) -> AgentCollaborator:
     out: AgentCollaborator = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AgentCollaborator:
         import capo_bedrock_agent.types.agent_descriptor
 
         out["agent_descriptor"] = (
-            capo_bedrock_agent.types.agent_descriptor.deserialize_json(
+            capo_bedrock_agent.types.agent_descriptor._deserialize_json(
                 data["agentDescriptor"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AgentCollaborator:
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AgentCollaborator:
         import capo_bedrock_agent.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agent.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AgentCollaborator:
         import capo_bedrock_agent.types.relay_conversation_history
 
         out["relay_conversation_history"] = (
-            capo_bedrock_agent.types.relay_conversation_history.deserialize_json(
+            capo_bedrock_agent.types.relay_conversation_history._deserialize_json(
                 data["relayConversationHistory"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> AgentCollaborator:
     return out
 
 
-def redact_sensitive(value: AgentCollaborator) -> dict[str, Any]:
+def _redact_sensitive(value: AgentCollaborator) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "collaboration_instruction" in value:
         out["collaboration_instruction"] = "*** Sensitive Data Redacted ***"

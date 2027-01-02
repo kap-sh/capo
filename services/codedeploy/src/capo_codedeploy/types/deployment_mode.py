@@ -9,18 +9,18 @@ DeploymentMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentMode) -> str:
+def _serialize_aws_json_1_1(value: DeploymentMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentMode:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentMode:
     return cast(DeploymentMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentMode) -> str:
+def _serialize_cbor(value: DeploymentMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DeploymentMode:
+def _deserialize_cbor(data: str) -> DeploymentMode:
     return cast(DeploymentMode, data)

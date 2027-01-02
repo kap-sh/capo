@@ -9,5 +9,5 @@ TestExecutionSortAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestExecutionSortAttribute) -> str:
+def _serialize_json(value: TestExecutionSortAttribute) -> str:
     return value

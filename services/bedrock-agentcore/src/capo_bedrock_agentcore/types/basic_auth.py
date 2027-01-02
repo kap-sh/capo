@@ -14,13 +14,13 @@ class BasicAuth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BasicAuth) -> dict:
+def _serialize_json(value: BasicAuth) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> BasicAuth:
+def _deserialize_json(data: dict) -> BasicAuth:
     out: BasicAuth = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

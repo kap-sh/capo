@@ -16,18 +16,18 @@ class DateRangeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateRangeType) -> dict:
+def _serialize_json(value: DateRangeType) -> dict:
     out: dict = {}
     if "start_value" in value:
         import capo_workdocs.types.timestamp_type
 
-        out["StartValue"] = capo_workdocs.types.timestamp_type.serialize_json(
+        out["StartValue"] = capo_workdocs.types.timestamp_type._serialize_json(
             value["start_value"]
         )
     if "end_value" in value:
         import capo_workdocs.types.timestamp_type
 
-        out["EndValue"] = capo_workdocs.types.timestamp_type.serialize_json(
+        out["EndValue"] = capo_workdocs.types.timestamp_type._serialize_json(
             value["end_value"]
         )
     return out

@@ -10,9 +10,9 @@ NotebookType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookType) -> str:
+def _serialize_json(value: NotebookType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotebookType:
+def _deserialize_json(data: str) -> NotebookType:
     return cast(NotebookType, data)

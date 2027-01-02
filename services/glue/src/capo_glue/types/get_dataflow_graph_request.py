@@ -14,7 +14,7 @@ class GetDataflowGraphRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataflowGraphRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataflowGraphRequest) -> dict:
     out: dict = {}
     if "python_script" in value:
         out["PythonScript"] = value["python_script"]

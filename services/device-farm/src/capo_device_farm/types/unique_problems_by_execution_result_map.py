@@ -13,7 +13,7 @@ UniqueProblemsByExecutionResultMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UniqueProblemsByExecutionResultMap:
+def _deserialize_aws_json_1_1(data: dict) -> UniqueProblemsByExecutionResultMap:
     out: UniqueProblemsByExecutionResultMap = {}
     for key, value in data.items():
         import capo_device_farm.types.execution_result
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> UniqueProblemsByExecutionResultMap:
             continue
         import capo_device_farm.types.unique_problems
 
-        out[capo_device_farm.types.execution_result.deserialize_aws_json_1_1(key)] = (
-            capo_device_farm.types.unique_problems.deserialize_aws_json_1_1(value)
+        out[capo_device_farm.types.execution_result._deserialize_aws_json_1_1(key)] = (
+            capo_device_farm.types.unique_problems._deserialize_aws_json_1_1(value)
         )
     return out

@@ -28,7 +28,7 @@ class WafAtpConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafAtpConfig) -> dict:
+def _serialize_aws_json_1_1(value: WafAtpConfig) -> dict:
     out: dict = {}
     if "login_path" in value:
         out["loginPath"] = value["login_path"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: WafAtpConfig) -> dict:
         import capo_lightsail.types.waf_payload_type_enum
 
         out["payloadType"] = (
-            capo_lightsail.types.waf_payload_type_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_payload_type_enum._serialize_aws_json_1_1(
                 value["payload_type"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: WafAtpConfig) -> dict:
         import capo_lightsail.types.waf_response_inspection
 
         out["responseInspection"] = (
-            capo_lightsail.types.waf_response_inspection.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_response_inspection._serialize_aws_json_1_1(
                 value["response_inspection"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafAtpConfig:
+def _deserialize_aws_json_1_1(data: dict) -> WafAtpConfig:
     out: WafAtpConfig = {}  # type: ignore[typeddict-item]
     if data.get("loginPath") is not None:
         out["login_path"] = data["loginPath"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafAtpConfig:
         import capo_lightsail.types.waf_payload_type_enum
 
         out["payload_type"] = (
-            capo_lightsail.types.waf_payload_type_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_payload_type_enum._deserialize_aws_json_1_1(
                 data["payloadType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafAtpConfig:
         import capo_lightsail.types.waf_response_inspection
 
         out["response_inspection"] = (
-            capo_lightsail.types.waf_response_inspection.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_response_inspection._deserialize_aws_json_1_1(
                 data["responseInspection"]
             )
         )

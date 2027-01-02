@@ -22,21 +22,21 @@ class ToolDescriptionConfigurationBundle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionConfigurationBundle) -> dict:
+def _serialize_json(value: ToolDescriptionConfigurationBundle) -> dict:
     out: dict = {}
     out["bundleArn"] = value["bundle_arn"]
     out["versionId"] = value["version_id"]
     import capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list
 
     out["tools"] = (
-        capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list.serialize_json(
+        capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list._serialize_json(
             value["tools"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolDescriptionConfigurationBundle:
+def _deserialize_json(data: dict) -> ToolDescriptionConfigurationBundle:
     out: ToolDescriptionConfigurationBundle = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ToolDescriptionConfigurationBundle:
         import capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list
 
         out["tools"] = (
-            capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list.deserialize_json(
+            capo_bedrock_agentcore.types.configuration_bundle_tool_entry_list._deserialize_json(
                 data["tools"]
             )
         )

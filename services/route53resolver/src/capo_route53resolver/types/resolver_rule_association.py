@@ -31,7 +31,7 @@ class ResolverRuleAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverRuleAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverRuleAssociation:
     out: ResolverRuleAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverRuleAssociation:
         import capo_route53resolver.types.resolver_rule_association_status
 
         out["status"] = (
-            capo_route53resolver.types.resolver_rule_association_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_rule_association_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

@@ -26,7 +26,7 @@ class ListCodeReviewJobTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeReviewJobTasksInput) -> dict:
+def _serialize_json(value: ListCodeReviewJobTasksInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     if "max_results" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: ListCodeReviewJobTasksInput) -> dict:
     if "step_name" in value:
         import capo_securityagent.types.step_name
 
-        out["stepName"] = capo_securityagent.types.step_name.serialize_json(
+        out["stepName"] = capo_securityagent.types.step_name._serialize_json(
             value["step_name"]
         )
     if "category_name" in value:

@@ -30,7 +30,7 @@ class CreateAssetFilterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetFilterInput) -> dict:
+def _serialize_json(value: CreateAssetFilterInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: CreateAssetFilterInput) -> dict:
     import capo_datazone.types.asset_filter_configuration
 
     out["configuration"] = (
-        capo_datazone.types.asset_filter_configuration.serialize_json(
+        capo_datazone.types.asset_filter_configuration._serialize_json(
             value["configuration"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: CreateAssetFilterInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAssetFilterInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssetFilterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

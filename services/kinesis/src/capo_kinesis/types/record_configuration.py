@@ -17,12 +17,12 @@ class RecordConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RecordConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis.types.record_format_type
 
     out["RecordFormatType"] = (
-        capo_kinesis.types.record_format_type.serialize_aws_json_1_1(
+        capo_kinesis.types.record_format_type._serialize_aws_json_1_1(
             value["record_format_type"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: RecordConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RecordConfiguration:
     out: RecordConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RecordFormatType") is not None:
         import capo_kinesis.types.record_format_type
 
         out["record_format_type"] = (
-            capo_kinesis.types.record_format_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.record_format_type._deserialize_aws_json_1_1(
                 data["RecordFormatType"]
             )
         )

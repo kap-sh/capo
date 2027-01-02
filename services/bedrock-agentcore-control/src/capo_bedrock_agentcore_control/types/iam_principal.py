@@ -19,21 +19,21 @@ class IamPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamPrincipal) -> dict:
+def _serialize_json(value: IamPrincipal) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "operator" in value:
         import capo_bedrock_agentcore_control.types.principal_match_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore_control.types.principal_match_operator.serialize_json(
+            capo_bedrock_agentcore_control.types.principal_match_operator._serialize_json(
                 value["operator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IamPrincipal:
+def _deserialize_json(data: dict) -> IamPrincipal:
     out: IamPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> IamPrincipal:
         import capo_bedrock_agentcore_control.types.principal_match_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore_control.types.principal_match_operator.deserialize_json(
+            capo_bedrock_agentcore_control.types.principal_match_operator._deserialize_json(
                 data["operator"]
             )
         )

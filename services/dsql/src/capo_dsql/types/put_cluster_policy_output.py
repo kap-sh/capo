@@ -14,7 +14,7 @@ class PutClusterPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutClusterPolicyOutput:
+def _deserialize_json(data: dict) -> PutClusterPolicyOutput:
     out: PutClusterPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyVersion") is not None:
         out["policy_version"] = data["policyVersion"]

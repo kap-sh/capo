@@ -10,9 +10,9 @@ M3u8DataPtsControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8DataPtsControl) -> str:
+def _serialize_json(value: M3u8DataPtsControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8DataPtsControl:
+def _deserialize_json(data: str) -> M3u8DataPtsControl:
     return cast(M3u8DataPtsControl, data)

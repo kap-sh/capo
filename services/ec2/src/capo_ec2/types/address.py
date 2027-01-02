@@ -49,7 +49,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Address:
+def _deserialize_ec2_query(el: Element) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")
     if child_allocation_id is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> Address:
     if child_domain is not None:
         import capo_ec2.types.domain_type
 
-        out["domain"] = capo_ec2.types.domain_type.deserialize_ec2_query(child_domain)
+        out["domain"] = capo_ec2.types.domain_type._deserialize_ec2_query(child_domain)
     child_network_interface_id = el.find("networkInterfaceId")
     if child_network_interface_id is not None:
         out["network_interface_id"] = str(child_network_interface_id.text or "")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> Address:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_public_ipv4_pool = el.find("publicIpv4Pool")
     if child_public_ipv4_pool is not None:
         out["public_ipv4_pool"] = str(child_public_ipv4_pool.text or "")
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> Address:
     if child_service_managed is not None:
         import capo_ec2.types.service_managed
 
-        out["service_managed"] = capo_ec2.types.service_managed.deserialize_ec2_query(
+        out["service_managed"] = capo_ec2.types.service_managed._deserialize_ec2_query(
             child_service_managed
         )
     child_instance_id = el.find("instanceId")

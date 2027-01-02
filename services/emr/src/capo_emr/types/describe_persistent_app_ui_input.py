@@ -16,7 +16,7 @@ class DescribePersistentAppUIInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePersistentAppUIInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribePersistentAppUIInput) -> dict:
     out: dict = {}
     if "persistent_app_ui_id" in value:
         out["PersistentAppUIId"] = value["persistent_app_ui_id"]

@@ -19,35 +19,35 @@ class VdmOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VdmOptions) -> dict:
+def _serialize_json(value: VdmOptions) -> dict:
     out: dict = {}
     if "dashboard_options" in value:
         import capo_sesv2.types.dashboard_options
 
-        out["DashboardOptions"] = capo_sesv2.types.dashboard_options.serialize_json(
+        out["DashboardOptions"] = capo_sesv2.types.dashboard_options._serialize_json(
             value["dashboard_options"]
         )
     if "guardian_options" in value:
         import capo_sesv2.types.guardian_options
 
-        out["GuardianOptions"] = capo_sesv2.types.guardian_options.serialize_json(
+        out["GuardianOptions"] = capo_sesv2.types.guardian_options._serialize_json(
             value["guardian_options"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VdmOptions:
+def _deserialize_json(data: dict) -> VdmOptions:
     out: VdmOptions = {}  # type: ignore[typeddict-item]
     if data.get("DashboardOptions") is not None:
         import capo_sesv2.types.dashboard_options
 
-        out["dashboard_options"] = capo_sesv2.types.dashboard_options.deserialize_json(
+        out["dashboard_options"] = capo_sesv2.types.dashboard_options._deserialize_json(
             data["DashboardOptions"]
         )
     if data.get("GuardianOptions") is not None:
         import capo_sesv2.types.guardian_options
 
-        out["guardian_options"] = capo_sesv2.types.guardian_options.deserialize_json(
+        out["guardian_options"] = capo_sesv2.types.guardian_options._deserialize_json(
             data["GuardianOptions"]
         )
     return out

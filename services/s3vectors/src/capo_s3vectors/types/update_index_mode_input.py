@@ -25,7 +25,7 @@ class UpdateIndexModeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexModeInput) -> dict:
+def _serialize_json(value: UpdateIndexModeInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateIndexModeInput) -> dict:
         out["indexArn"] = value["index_arn"]
     import capo_s3vectors.types.index_mode
 
-    out["indexMode"] = capo_s3vectors.types.index_mode.serialize_json(
+    out["indexMode"] = capo_s3vectors.types.index_mode._serialize_json(
         value["index_mode"]
     )
     return out

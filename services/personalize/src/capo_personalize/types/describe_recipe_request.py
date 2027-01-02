@@ -14,7 +14,7 @@ class DescribeRecipeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRecipeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRecipeRequest) -> dict:
     out: dict = {}
     out["recipeArn"] = value["recipe_arn"]
     return out

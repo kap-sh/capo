@@ -17,7 +17,9 @@ class SetAccountDefaultProtectConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SetAccountDefaultProtectConfigurationResult:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> SetAccountDefaultProtectConfigurationResult:
     out: SetAccountDefaultProtectConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("DefaultProtectConfigurationArn") is not None:
         out["default_protect_configuration_arn"] = data[

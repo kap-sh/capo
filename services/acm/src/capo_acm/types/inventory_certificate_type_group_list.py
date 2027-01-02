@@ -11,7 +11,7 @@ InventoryCertificateTypeGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryCertificateTypeGroupList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryCertificateTypeGroupList:
     import capo_acm.types.inventory_certificate_type_group
 
     out: InventoryCertificateTypeGroupList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InventoryCertificateTypeGroupList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.inventory_certificate_type_group.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_certificate_type_group._deserialize_aws_json_1_1(
                 item
             )
         )

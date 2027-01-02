@@ -21,11 +21,11 @@ class ProtectedQueryS3OutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryS3OutputConfiguration) -> dict:
+def _serialize_json(value: ProtectedQueryS3OutputConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.result_format
 
-    out["resultFormat"] = capo_cleanrooms.types.result_format.serialize_json(
+    out["resultFormat"] = capo_cleanrooms.types.result_format._serialize_json(
         value["result_format"]
     )
     out["bucket"] = value["bucket"]
@@ -36,12 +36,12 @@ def serialize_json(value: ProtectedQueryS3OutputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedQueryS3OutputConfiguration:
+def _deserialize_json(data: dict) -> ProtectedQueryS3OutputConfiguration:
     out: ProtectedQueryS3OutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("resultFormat") is not None:
         import capo_cleanrooms.types.result_format
 
-        out["result_format"] = capo_cleanrooms.types.result_format.deserialize_json(
+        out["result_format"] = capo_cleanrooms.types.result_format._deserialize_json(
             data["resultFormat"]
         )
     else:

@@ -39,7 +39,7 @@ class DescribeModelPackageGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelPackageGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeModelPackageGroupOutput:
     out: DescribeModelPackageGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupName") is not None:
         out["model_package_group_name"] = data["ModelPackageGroupName"]
@@ -51,21 +51,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelPackageGroupOutput:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("ModelPackageGroupStatus") is not None:
         import capo_sagemaker.types.model_package_group_status
 
         out["model_package_group_status"] = (
-            capo_sagemaker.types.model_package_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_group_status._deserialize_aws_json_1_1(
                 data["ModelPackageGroupStatus"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelPackageGroupOutput:
         import capo_sagemaker.types.managed_configuration
 
         out["managed_configuration"] = (
-            capo_sagemaker.types.managed_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.managed_configuration._deserialize_aws_json_1_1(
                 data["ManagedConfiguration"]
             )
         )

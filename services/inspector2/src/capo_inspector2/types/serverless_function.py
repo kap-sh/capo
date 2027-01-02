@@ -54,7 +54,7 @@ class ServerlessFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerlessFunction:
+def _deserialize_json(data: dict) -> ServerlessFunction:
     out: ServerlessFunction = {}  # type: ignore[typeddict-item]
     if data.get("serverlessFunctionName") is not None:
         out["serverless_function_name"] = data["serverlessFunctionName"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ServerlessFunction:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_modified_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastModifiedAt"]
             )
         )
@@ -77,14 +77,16 @@ def deserialize_json(data: dict) -> ServerlessFunction:
     if data.get("subnetIds") is not None:
         import capo_inspector2.types.cloud_subnet_id_list
 
-        out["subnet_ids"] = capo_inspector2.types.cloud_subnet_id_list.deserialize_json(
-            data["subnetIds"]
+        out["subnet_ids"] = (
+            capo_inspector2.types.cloud_subnet_id_list._deserialize_json(
+                data["subnetIds"]
+            )
         )
     if data.get("securityGroupIds") is not None:
         import capo_inspector2.types.cloud_security_group_id_list
 
         out["security_group_ids"] = (
-            capo_inspector2.types.cloud_security_group_id_list.deserialize_json(
+            capo_inspector2.types.cloud_security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -95,14 +97,16 @@ def deserialize_json(data: dict) -> ServerlessFunction:
     if data.get("architectures") is not None:
         import capo_inspector2.types.architecture_list
 
-        out["architectures"] = capo_inspector2.types.architecture_list.deserialize_json(
-            data["architectures"]
+        out["architectures"] = (
+            capo_inspector2.types.architecture_list._deserialize_json(
+                data["architectures"]
+            )
         )
     if data.get("layers") is not None:
         import capo_inspector2.types.serverless_function_layer_list
 
         out["layers"] = (
-            capo_inspector2.types.serverless_function_layer_list.deserialize_json(
+            capo_inspector2.types.serverless_function_layer_list._deserialize_json(
                 data["layers"]
             )
         )

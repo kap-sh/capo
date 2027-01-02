@@ -9,9 +9,9 @@ JSModule: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JSModule) -> str:
+def _serialize_json(value: JSModule) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JSModule:
+def _deserialize_json(data: str) -> JSModule:
     return cast(JSModule, data)

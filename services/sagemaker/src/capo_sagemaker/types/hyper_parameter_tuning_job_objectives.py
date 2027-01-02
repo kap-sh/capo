@@ -11,20 +11,20 @@ HyperParameterTuningJobObjectives: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningJobObjectives) -> list:
+def _serialize_aws_json_1_1(value: HyperParameterTuningJobObjectives) -> list:
     import capo_sagemaker.types.hyper_parameter_tuning_job_objective
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objective._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HyperParameterTuningJobObjectives:
+def _deserialize_aws_json_1_1(data: list) -> HyperParameterTuningJobObjectives:
     import capo_sagemaker.types.hyper_parameter_tuning_job_objective
 
     out: HyperParameterTuningJobObjectives = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> HyperParameterTuningJobObjectives:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objective._deserialize_aws_json_1_1(
                 item
             )
         )

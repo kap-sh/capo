@@ -14,6 +14,6 @@ class StopMigrationWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopMigrationWorkflowRequest) -> dict:
+def _serialize_json(value: StopMigrationWorkflowRequest) -> dict:
     out: dict = {}
     return out

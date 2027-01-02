@@ -30,7 +30,7 @@ class EndpointOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointOutputConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointOutputConfiguration:
     out: EndpointOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointOutputConfiguration:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointOutputConfiguration:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["serverless_config"] = (
-            capo_sagemaker.types.production_variant_serverless_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._deserialize_aws_json_1_1(
                 data["ServerlessConfig"]
             )
         )

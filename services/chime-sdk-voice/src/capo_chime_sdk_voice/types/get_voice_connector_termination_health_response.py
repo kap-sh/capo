@@ -16,13 +16,13 @@ class GetVoiceConnectorTerminationHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceConnectorTerminationHealthResponse:
+def _deserialize_json(data: dict) -> GetVoiceConnectorTerminationHealthResponse:
     out: GetVoiceConnectorTerminationHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("TerminationHealth") is not None:
         import capo_chime_sdk_voice.types.termination_health
 
         out["termination_health"] = (
-            capo_chime_sdk_voice.types.termination_health.deserialize_json(
+            capo_chime_sdk_voice.types.termination_health._deserialize_json(
                 data["TerminationHealth"]
             )
         )

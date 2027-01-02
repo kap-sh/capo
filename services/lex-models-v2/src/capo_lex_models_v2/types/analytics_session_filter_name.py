@@ -17,5 +17,5 @@ AnalyticsSessionFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionFilterName) -> str:
+def _serialize_json(value: AnalyticsSessionFilterName) -> str:
     return value

@@ -16,7 +16,7 @@ class CompositeComponentTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeComponentTypeRequest) -> dict:
+def _serialize_json(value: CompositeComponentTypeRequest) -> dict:
     out: dict = {}
     if "component_type_id" in value:
         out["componentTypeId"] = value["component_type_id"]

@@ -32,7 +32,7 @@ class DirectoryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
     out: DirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:
         out["directory_name"] = data["DirectoryName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
         import capo_appstream.types.organizational_unit_distinguished_names_list
 
         out["organizational_unit_distinguished_names"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.deserialize_aws_json_1_1(
+            capo_appstream.types.organizational_unit_distinguished_names_list._deserialize_aws_json_1_1(
                 data["OrganizationalUnitDistinguishedNames"]
             )
         )
@@ -48,21 +48,21 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
         import capo_appstream.types.service_account_credentials
 
         out["service_account_credentials"] = (
-            capo_appstream.types.service_account_credentials.deserialize_aws_json_1_1(
+            capo_appstream.types.service_account_credentials._deserialize_aws_json_1_1(
                 data["ServiceAccountCredentials"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("CertificateBasedAuthProperties") is not None:
         import capo_appstream.types.certificate_based_auth_properties
 
         out["certificate_based_auth_properties"] = (
-            capo_appstream.types.certificate_based_auth_properties.deserialize_aws_json_1_1(
+            capo_appstream.types.certificate_based_auth_properties._deserialize_aws_json_1_1(
                 data["CertificateBasedAuthProperties"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectoryConfig:
+def _deserialize_cbor(data: dict) -> DirectoryConfig:
     out: DirectoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:
         out["directory_name"] = data["DirectoryName"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> DirectoryConfig:
         import capo_appstream.types.organizational_unit_distinguished_names_list
 
         out["organizational_unit_distinguished_names"] = (
-            capo_appstream.types.organizational_unit_distinguished_names_list.deserialize_cbor(
+            capo_appstream.types.organizational_unit_distinguished_names_list._deserialize_cbor(
                 data["OrganizationalUnitDistinguishedNames"]
             )
         )
@@ -86,34 +86,34 @@ def deserialize_cbor(data: dict) -> DirectoryConfig:
         import capo_appstream.types.service_account_credentials
 
         out["service_account_credentials"] = (
-            capo_appstream.types.service_account_credentials.deserialize_cbor(
+            capo_appstream.types.service_account_credentials._deserialize_cbor(
                 data["ServiceAccountCredentials"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("CertificateBasedAuthProperties") is not None:
         import capo_appstream.types.certificate_based_auth_properties
 
         out["certificate_based_auth_properties"] = (
-            capo_appstream.types.certificate_based_auth_properties.deserialize_cbor(
+            capo_appstream.types.certificate_based_auth_properties._deserialize_cbor(
                 data["CertificateBasedAuthProperties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DirectoryConfig) -> dict[str, Any]:
+def _redact_sensitive(value: DirectoryConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_account_credentials" in value:
         import capo_appstream.types.service_account_credentials
 
         out["service_account_credentials"] = (
-            capo_appstream.types.service_account_credentials.redact_sensitive(
+            capo_appstream.types.service_account_credentials._redact_sensitive(
                 value["service_account_credentials"]
             )
         )

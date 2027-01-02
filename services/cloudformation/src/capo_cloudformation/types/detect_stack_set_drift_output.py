@@ -18,7 +18,7 @@ class DetectStackSetDriftOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetectStackSetDriftOutput:
+def _deserialize_query(el: Element) -> DetectStackSetDriftOutput:
     out: DetectStackSetDriftOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:

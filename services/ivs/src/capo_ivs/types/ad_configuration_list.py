@@ -11,12 +11,12 @@ AdConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdConfigurationList:
+def _deserialize_json(data: list) -> AdConfigurationList:
     import capo_ivs.types.ad_configuration_summary
 
     out: AdConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs.types.ad_configuration_summary.deserialize_json(item))
+        out.append(capo_ivs.types.ad_configuration_summary._deserialize_json(item))
     return out

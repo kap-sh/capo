@@ -19,13 +19,13 @@ class ListAnalyzableServersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnalyzableServersResponse:
+def _deserialize_json(data: dict) -> ListAnalyzableServersResponse:
     out: ListAnalyzableServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("analyzableServers") is not None:
         import capo_migrationhubstrategy.types.analyzable_server_summary_list
 
         out["analyzable_servers"] = (
-            capo_migrationhubstrategy.types.analyzable_server_summary_list.deserialize_json(
+            capo_migrationhubstrategy.types.analyzable_server_summary_list._deserialize_json(
                 data["analyzableServers"]
             )
         )

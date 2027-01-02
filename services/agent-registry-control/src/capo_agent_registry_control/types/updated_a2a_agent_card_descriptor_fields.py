@@ -26,13 +26,13 @@ class UpdatedA2aAgentCardDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedA2aAgentCardDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedA2aAgentCardDescriptorFields) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.serialize_json(
+            capo_agent_registry_control.types.updated_descriptor_data._serialize_json(
                 value["data"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdatedA2aAgentCardDescriptorFields) -> dict:
         import capo_agent_registry_control.types.updated_data_schema_version
 
         out["dataSchemaVersion"] = (
-            capo_agent_registry_control.types.updated_data_schema_version.serialize_json(
+            capo_agent_registry_control.types.updated_data_schema_version._serialize_json(
                 value["data_schema_version"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: UpdatedA2aAgentCardDescriptorFields) -> dict:
         import capo_agent_registry_control.types.updated_descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.serialize_json(
+            capo_agent_registry_control.types.updated_descriptor_source._serialize_json(
                 value["source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedA2aAgentCardDescriptorFields) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedA2aAgentCardDescriptorFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptor_data._redact_sensitive(
                 value["data"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: UpdatedA2aAgentCardDescriptorFields) -> dict[str, An
         import capo_agent_registry_control.types.updated_descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptor_source._redact_sensitive(
                 value["source"]
             )
         )

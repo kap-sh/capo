@@ -11,7 +11,7 @@ ListOfDataGrantSummaryEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfDataGrantSummaryEntry:
+def _deserialize_json(data: list) -> ListOfDataGrantSummaryEntry:
     import capo_dataexchange.types.data_grant_summary_entry
 
     out: ListOfDataGrantSummaryEntry = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListOfDataGrantSummaryEntry:
         if item is None:
             continue
         out.append(
-            capo_dataexchange.types.data_grant_summary_entry.deserialize_json(item)
+            capo_dataexchange.types.data_grant_summary_entry._deserialize_json(item)
         )
     return out

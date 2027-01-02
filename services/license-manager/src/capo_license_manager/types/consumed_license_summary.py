@@ -17,13 +17,13 @@ class ConsumedLicenseSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConsumedLicenseSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ConsumedLicenseSummary:
     out: ConsumedLicenseSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_license_manager.types.resource_type
 
         out["resource_type"] = (
-            capo_license_manager.types.resource_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )

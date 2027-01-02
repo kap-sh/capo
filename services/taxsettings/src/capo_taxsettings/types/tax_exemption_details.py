@@ -25,12 +25,12 @@ class TaxExemptionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaxExemptionDetails:
+def _deserialize_json(data: dict) -> TaxExemptionDetails:
     out: TaxExemptionDetails = {}  # type: ignore[typeddict-item]
     if data.get("taxExemptions") is not None:
         import capo_taxsettings.types.tax_exemptions
 
-        out["tax_exemptions"] = capo_taxsettings.types.tax_exemptions.deserialize_json(
+        out["tax_exemptions"] = capo_taxsettings.types.tax_exemptions._deserialize_json(
             data["taxExemptions"]
         )
     if data.get("heritageObtainedDetails") is not None:

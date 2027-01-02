@@ -26,13 +26,13 @@ class MonitoringDatasetFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringDatasetFormat) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringDatasetFormat) -> dict:
     out: dict = {}
     if "csv" in value:
         import capo_sagemaker.types.monitoring_csv_dataset_format
 
         out["Csv"] = (
-            capo_sagemaker.types.monitoring_csv_dataset_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_csv_dataset_format._serialize_aws_json_1_1(
                 value["csv"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: MonitoringDatasetFormat) -> dict:
         import capo_sagemaker.types.monitoring_json_dataset_format
 
         out["Json"] = (
-            capo_sagemaker.types.monitoring_json_dataset_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_json_dataset_format._serialize_aws_json_1_1(
                 value["json"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: MonitoringDatasetFormat) -> dict:
         import capo_sagemaker.types.monitoring_parquet_dataset_format
 
         out["Parquet"] = (
-            capo_sagemaker.types.monitoring_parquet_dataset_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_parquet_dataset_format._serialize_aws_json_1_1(
                 value["parquet"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringDatasetFormat:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringDatasetFormat:
     out: MonitoringDatasetFormat = {}  # type: ignore[typeddict-item]
     if data.get("Csv") is not None:
         import capo_sagemaker.types.monitoring_csv_dataset_format
 
         out["csv"] = (
-            capo_sagemaker.types.monitoring_csv_dataset_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_csv_dataset_format._deserialize_aws_json_1_1(
                 data["Csv"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringDatasetFormat:
         import capo_sagemaker.types.monitoring_json_dataset_format
 
         out["json"] = (
-            capo_sagemaker.types.monitoring_json_dataset_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_json_dataset_format._deserialize_aws_json_1_1(
                 data["Json"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringDatasetFormat:
         import capo_sagemaker.types.monitoring_parquet_dataset_format
 
         out["parquet"] = (
-            capo_sagemaker.types.monitoring_parquet_dataset_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_parquet_dataset_format._deserialize_aws_json_1_1(
                 data["Parquet"]
             )
         )

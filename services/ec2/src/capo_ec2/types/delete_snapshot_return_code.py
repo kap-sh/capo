@@ -19,7 +19,7 @@ class DeleteSnapshotReturnCode(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteSnapshotReturnCode:
+def _deserialize_ec2_query(el: Element) -> DeleteSnapshotReturnCode:
     out: DeleteSnapshotReturnCode = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -28,7 +28,9 @@ def deserialize_ec2_query(el: Element) -> DeleteSnapshotReturnCode:
     if child_return_code is not None:
         import capo_ec2.types.snapshot_return_codes
 
-        out["return_code"] = capo_ec2.types.snapshot_return_codes.deserialize_ec2_query(
-            child_return_code
+        out["return_code"] = (
+            capo_ec2.types.snapshot_return_codes._deserialize_ec2_query(
+                child_return_code
+            )
         )
     return out

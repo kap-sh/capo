@@ -18,7 +18,7 @@ class KGKeyPairIds(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KGKeyPairIds:
+def _deserialize_xml(el: Element) -> KGKeyPairIds:
     out: KGKeyPairIds = {}  # type: ignore[typeddict-item]
     child_key_group_id = el.find("KeyGroupId")
     if child_key_group_id is not None:
@@ -27,7 +27,7 @@ def deserialize_xml(el: Element) -> KGKeyPairIds:
     if child_key_pair_ids is not None:
         import capo_cloudfront.types.key_pair_ids
 
-        out["key_pair_ids"] = capo_cloudfront.types.key_pair_ids.deserialize_xml(
+        out["key_pair_ids"] = capo_cloudfront.types.key_pair_ids._deserialize_xml(
             child_key_pair_ids
         )
     return out

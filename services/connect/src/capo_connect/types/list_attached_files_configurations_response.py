@@ -19,13 +19,13 @@ class ListAttachedFilesConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachedFilesConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListAttachedFilesConfigurationsResponse:
     out: ListAttachedFilesConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedFilesConfigurations") is not None:
         import capo_connect.types.attached_files_configuration_summary_list
 
         out["attached_files_configurations"] = (
-            capo_connect.types.attached_files_configuration_summary_list.deserialize_json(
+            capo_connect.types.attached_files_configuration_summary_list._deserialize_json(
                 data["AttachedFilesConfigurations"]
             )
         )

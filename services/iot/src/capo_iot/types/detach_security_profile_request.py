@@ -19,6 +19,6 @@ class DetachSecurityProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachSecurityProfileRequest) -> dict:
+def _serialize_json(value: DetachSecurityProfileRequest) -> dict:
     out: dict = {}
     return out

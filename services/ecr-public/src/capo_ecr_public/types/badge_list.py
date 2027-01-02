@@ -9,7 +9,7 @@ BadgeList: TypeAlias = list["capo_ecr_public.types.repository_badge.RepositoryBa
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BadgeList:
+def _deserialize_aws_json_1_1(data: list) -> BadgeList:
     import capo_ecr_public.types.repository_badge
 
     out: BadgeList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> BadgeList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.repository_badge.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.repository_badge._deserialize_aws_json_1_1(item)
         )
     return out

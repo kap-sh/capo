@@ -10,9 +10,9 @@ JobType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobType) -> str:
+def _serialize_aws_json_1_1(value: JobType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> JobType:
+def _deserialize_aws_json_1_1(data: str) -> JobType:
     return cast(JobType, data)

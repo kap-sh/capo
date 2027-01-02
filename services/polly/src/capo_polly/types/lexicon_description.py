@@ -17,14 +17,14 @@ class LexiconDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LexiconDescription:
+def _deserialize_json(data: dict) -> LexiconDescription:
     out: LexiconDescription = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Attributes") is not None:
         import capo_polly.types.lexicon_attributes
 
-        out["attributes"] = capo_polly.types.lexicon_attributes.deserialize_json(
+        out["attributes"] = capo_polly.types.lexicon_attributes._deserialize_json(
             data["Attributes"]
         )
     return out

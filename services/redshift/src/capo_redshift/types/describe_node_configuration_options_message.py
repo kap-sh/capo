@@ -33,7 +33,7 @@ class DescribeNodeConfigurationOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeNodeConfigurationOptionsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,7 +42,7 @@ def serialize_query(
     if "action_type" in value:
         import capo_redshift.types.action_type
 
-        capo_redshift.types.action_type.serialize_query(
+        capo_redshift.types.action_type._serialize_query(
             value["action_type"], pairs, f"{key_prefix}ActionType"
         )
     if "cluster_identifier" in value:
@@ -60,7 +60,7 @@ def serialize_query(
     if "filters" in value:
         import capo_redshift.types.node_configuration_options_filter_list
 
-        capo_redshift.types.node_configuration_options_filter_list.serialize_query(
+        capo_redshift.types.node_configuration_options_filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "marker" in value:

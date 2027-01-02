@@ -17,12 +17,12 @@ class ListAccountPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountPermissionsResponse:
+def _deserialize_json(data: dict) -> ListAccountPermissionsResponse:
     out: ListAccountPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissions") is not None:
         import capo_inspector2.types.permissions
 
-        out["permissions"] = capo_inspector2.types.permissions.deserialize_json(
+        out["permissions"] = capo_inspector2.types.permissions._deserialize_json(
             data["permissions"]
         )
     else:

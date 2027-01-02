@@ -9,9 +9,9 @@ LogExportList: TypeAlias = list["capo_redshift_serverless.types.log_export.LogEx
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogExportList) -> list:
+def _serialize_aws_json_1_1(value: LogExportList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> LogExportList:
+def _deserialize_aws_json_1_1(data: list) -> LogExportList:
     return [item for item in data if item is not None]

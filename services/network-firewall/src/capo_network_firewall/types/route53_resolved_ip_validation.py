@@ -31,12 +31,12 @@ class Route53ResolvedIPValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Route53ResolvedIPValidation) -> dict:
+def _serialize_aws_json_1_0(value: Route53ResolvedIPValidation) -> dict:
     out: dict = {}
     import capo_network_firewall.types.route53_resolved_ip_validation_action
 
     out["Action"] = (
-        capo_network_firewall.types.route53_resolved_ip_validation_action.serialize_aws_json_1_0(
+        capo_network_firewall.types.route53_resolved_ip_validation_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: Route53ResolvedIPValidation) -> dict:
     import capo_network_firewall.types.dns_expiry_exception_policy
 
     out["DNSExpiryExceptionPolicy"] = (
-        capo_network_firewall.types.dns_expiry_exception_policy.serialize_aws_json_1_0(
+        capo_network_firewall.types.dns_expiry_exception_policy._serialize_aws_json_1_0(
             value["dns_expiry_exception_policy"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: Route53ResolvedIPValidation) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["BypassDestinationValidationIPRanges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.serialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._serialize_aws_json_1_0(
                 value["bypass_destination_validation_ip_ranges"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_aws_json_1_0(value: Route53ResolvedIPValidation) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["SourceIPRanges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.serialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._serialize_aws_json_1_0(
                 value["source_ip_ranges"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
+def _deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
     out: Route53ResolvedIPValidation = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.route53_resolved_ip_validation_action
 
         out["action"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation_action._deserialize_aws_json_1_0(
                 data["Action"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.dns_expiry_exception_policy
 
         out["dns_expiry_exception_policy"] = (
-            capo_network_firewall.types.dns_expiry_exception_policy.deserialize_aws_json_1_0(
+            capo_network_firewall.types.dns_expiry_exception_policy._deserialize_aws_json_1_0(
                 data["DNSExpiryExceptionPolicy"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["bypass_destination_validation_ip_ranges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.deserialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._deserialize_aws_json_1_0(
                 data["BypassDestinationValidationIPRanges"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["source_ip_ranges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.deserialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._deserialize_aws_json_1_0(
                 data["SourceIPRanges"]
             )
         )
@@ -123,12 +123,12 @@ def deserialize_aws_json_1_0(data: dict) -> Route53ResolvedIPValidation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route53ResolvedIPValidation) -> dict:
+def _serialize_cbor(value: Route53ResolvedIPValidation) -> dict:
     out: dict = {}
     import capo_network_firewall.types.route53_resolved_ip_validation_action
 
     out["Action"] = (
-        capo_network_firewall.types.route53_resolved_ip_validation_action.serialize_cbor(
+        capo_network_firewall.types.route53_resolved_ip_validation_action._serialize_cbor(
             value["action"]
         )
     )
@@ -136,7 +136,7 @@ def serialize_cbor(value: Route53ResolvedIPValidation) -> dict:
     import capo_network_firewall.types.dns_expiry_exception_policy
 
     out["DNSExpiryExceptionPolicy"] = (
-        capo_network_firewall.types.dns_expiry_exception_policy.serialize_cbor(
+        capo_network_firewall.types.dns_expiry_exception_policy._serialize_cbor(
             value["dns_expiry_exception_policy"]
         )
     )
@@ -144,7 +144,7 @@ def serialize_cbor(value: Route53ResolvedIPValidation) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["BypassDestinationValidationIPRanges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.serialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._serialize_cbor(
                 value["bypass_destination_validation_ip_ranges"]
             )
         )
@@ -152,20 +152,20 @@ def serialize_cbor(value: Route53ResolvedIPValidation) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["SourceIPRanges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.serialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._serialize_cbor(
                 value["source_ip_ranges"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Route53ResolvedIPValidation:
+def _deserialize_cbor(data: dict) -> Route53ResolvedIPValidation:
     out: Route53ResolvedIPValidation = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_network_firewall.types.route53_resolved_ip_validation_action
 
         out["action"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_action.deserialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation_action._deserialize_cbor(
                 data["Action"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_cbor(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.dns_expiry_exception_policy
 
         out["dns_expiry_exception_policy"] = (
-            capo_network_firewall.types.dns_expiry_exception_policy.deserialize_cbor(
+            capo_network_firewall.types.dns_expiry_exception_policy._deserialize_cbor(
                 data["DNSExpiryExceptionPolicy"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["bypass_destination_validation_ip_ranges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.deserialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._deserialize_cbor(
                 data["BypassDestinationValidationIPRanges"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> Route53ResolvedIPValidation:
         import capo_network_firewall.types.route53_resolved_ip_validation_addresses
 
         out["source_ip_ranges"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation_addresses.deserialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation_addresses._deserialize_cbor(
                 data["SourceIPRanges"]
             )
         )

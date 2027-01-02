@@ -13,19 +13,23 @@ DBInstanceAutomatedBackupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceAutomatedBackupList:
+def _deserialize_query(el: Element) -> DBInstanceAutomatedBackupList:
     import capo_rds.types.db_instance_automated_backup
 
     out: DBInstanceAutomatedBackupList = []
     for child in el.findall("DBInstanceAutomatedBackup"):
-        out.append(capo_rds.types.db_instance_automated_backup.deserialize_query(child))
+        out.append(
+            capo_rds.types.db_instance_automated_backup._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBInstanceAutomatedBackupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBInstanceAutomatedBackupList:
     import capo_rds.types.db_instance_automated_backup
 
     out: DBInstanceAutomatedBackupList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_instance_automated_backup.deserialize_query(child))
+        out.append(
+            capo_rds.types.db_instance_automated_backup._deserialize_query(child)
+        )
     return out

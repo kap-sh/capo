@@ -19,40 +19,40 @@ class TagSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagSpecification) -> dict:
+def _serialize_aws_json_1_0(value: TagSpecification) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_workspaces_instances.types.resource_type_enum
 
         out["ResourceType"] = (
-            capo_workspaces_instances.types.resource_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.resource_type_enum._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )
     if "tags" in value:
         import capo_workspaces_instances.types.tag_list
 
-        out["Tags"] = capo_workspaces_instances.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_workspaces_instances.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagSpecification) -> dict:
+def _serialize_cbor(value: TagSpecification) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_workspaces_instances.types.resource_type_enum
 
         out["ResourceType"] = (
-            capo_workspaces_instances.types.resource_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.resource_type_enum._serialize_cbor(
                 value["resource_type"]
             )
         )
     if "tags" in value:
         import capo_workspaces_instances.types.tag_list
 
-        out["Tags"] = capo_workspaces_instances.types.tag_list.serialize_cbor(
+        out["Tags"] = capo_workspaces_instances.types.tag_list._serialize_cbor(
             value["tags"]
         )
     return out

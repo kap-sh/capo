@@ -31,7 +31,7 @@ class UpdateApplianceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplianceInput) -> dict:
+def _serialize_json(value: UpdateApplianceInput) -> dict:
     out: dict = {}
     if "appliance_name" in value:
         out["ApplianceName"] = value["appliance_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateApplianceInput) -> dict:
         import capo_backup_external.types.appliance_network_configuration_for_update
 
         out["NetworkConfiguration"] = (
-            capo_backup_external.types.appliance_network_configuration_for_update.serialize_json(
+            capo_backup_external.types.appliance_network_configuration_for_update._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateApplianceInput) -> dict:
         import capo_backup_external.types.appliance_operation_mode_for_update
 
         out["ApplianceOperationMode"] = (
-            capo_backup_external.types.appliance_operation_mode_for_update.serialize_json(
+            capo_backup_external.types.appliance_operation_mode_for_update._serialize_json(
                 value["appliance_operation_mode"]
             )
         )

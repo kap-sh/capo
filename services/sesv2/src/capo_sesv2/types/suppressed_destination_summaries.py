@@ -11,7 +11,7 @@ SuppressedDestinationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuppressedDestinationSummaries:
+def _deserialize_json(data: list) -> SuppressedDestinationSummaries:
     import capo_sesv2.types.suppressed_destination_summary
 
     out: SuppressedDestinationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SuppressedDestinationSummaries:
         if item is None:
             continue
         out.append(
-            capo_sesv2.types.suppressed_destination_summary.deserialize_json(item)
+            capo_sesv2.types.suppressed_destination_summary._deserialize_json(item)
         )
     return out

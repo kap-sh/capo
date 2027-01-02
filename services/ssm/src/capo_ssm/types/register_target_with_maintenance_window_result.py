@@ -16,7 +16,7 @@ class RegisterTargetWithMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterTargetWithMaintenanceWindowResult:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterTargetWithMaintenanceWindowResult:
     out: RegisterTargetWithMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowTargetId") is not None:
         out["window_target_id"] = data["WindowTargetId"]

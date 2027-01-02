@@ -10,9 +10,9 @@ DataIntegrationFlowFileType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowFileType) -> str:
+def _serialize_json(value: DataIntegrationFlowFileType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataIntegrationFlowFileType:
+def _deserialize_json(data: str) -> DataIntegrationFlowFileType:
     return cast(DataIntegrationFlowFileType, data)

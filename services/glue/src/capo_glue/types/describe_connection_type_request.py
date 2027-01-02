@@ -14,7 +14,7 @@ class DescribeConnectionTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConnectionTypeRequest) -> dict:
     out: dict = {}
     out["ConnectionType"] = value["connection_type"]
     return out

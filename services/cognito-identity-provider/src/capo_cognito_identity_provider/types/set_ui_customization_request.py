@@ -29,7 +29,7 @@ class SetUICustomizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUICustomizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetUICustomizationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "client_id" in value:
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: SetUICustomizationRequest) -> dict:
         import capo_cognito_identity_provider.types.image_file_type
 
         out["ImageFile"] = (
-            capo_cognito_identity_provider.types.image_file_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.image_file_type._serialize_aws_json_1_1(
                 value["image_file"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SetUICustomizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SetUICustomizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

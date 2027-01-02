@@ -13,19 +13,19 @@ ListOfPlatformApplications: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListOfPlatformApplications:
+def _deserialize_query(el: Element) -> ListOfPlatformApplications:
     import capo_sns.types.platform_application
 
     out: ListOfPlatformApplications = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.platform_application.deserialize_query(child))
+        out.append(capo_sns.types.platform_application._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ListOfPlatformApplications:
+def _deserialize_query_flat(parent: Element, tag: str) -> ListOfPlatformApplications:
     import capo_sns.types.platform_application
 
     out: ListOfPlatformApplications = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.platform_application.deserialize_query(child))
+        out.append(capo_sns.types.platform_application._deserialize_query(child))
     return out

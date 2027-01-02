@@ -17,13 +17,13 @@ class PutBandwidthRateLimitScheduleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutBandwidthRateLimitScheduleInput) -> dict:
+def _serialize_aws_json_1_0(value: PutBandwidthRateLimitScheduleInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     import capo_backup_gateway.types.bandwidth_rate_limit_intervals
 
     out["BandwidthRateLimitIntervals"] = (
-        capo_backup_gateway.types.bandwidth_rate_limit_intervals.serialize_aws_json_1_0(
+        capo_backup_gateway.types.bandwidth_rate_limit_intervals._serialize_aws_json_1_0(
             value["bandwidth_rate_limit_intervals"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_0(value: PutBandwidthRateLimitScheduleInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutBandwidthRateLimitScheduleInput) -> dict:
+def _serialize_cbor(value: PutBandwidthRateLimitScheduleInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     import capo_backup_gateway.types.bandwidth_rate_limit_intervals
 
     out["BandwidthRateLimitIntervals"] = (
-        capo_backup_gateway.types.bandwidth_rate_limit_intervals.serialize_cbor(
+        capo_backup_gateway.types.bandwidth_rate_limit_intervals._serialize_cbor(
             value["bandwidth_rate_limit_intervals"]
         )
     )

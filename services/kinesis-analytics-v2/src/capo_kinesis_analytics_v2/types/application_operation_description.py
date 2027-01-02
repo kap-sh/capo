@@ -19,7 +19,7 @@ class ApplicationOperationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationOperationDescription:
     out: ApplicationOperationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationOperationId") is not None:
         out["application_operation_id"] = data["ApplicationOperationId"]

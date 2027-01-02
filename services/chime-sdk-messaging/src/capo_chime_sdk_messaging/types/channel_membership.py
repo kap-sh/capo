@@ -36,26 +36,26 @@ class ChannelMembership(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelMembership:
+def _deserialize_json(data: dict) -> ChannelMembership:
     out: ChannelMembership = {}  # type: ignore[typeddict-item]
     if data.get("InvitedBy") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["invited_by"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["invited_by"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["InvitedBy"]
         )
     if data.get("Type") is not None:
         import capo_chime_sdk_messaging.types.channel_membership_type
 
         out["type"] = (
-            capo_chime_sdk_messaging.types.channel_membership_type.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_type._deserialize_json(
                 data["Type"]
             )
         )
     if data.get("Member") is not None:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.deserialize_json(
+        out["member"] = capo_chime_sdk_messaging.types.identity._deserialize_json(
             data["Member"]
         )
     if data.get("ChannelArn") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ChannelMembership:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ChannelMembership:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -81,18 +81,18 @@ def deserialize_json(data: dict) -> ChannelMembership:
     return out
 
 
-def redact_sensitive(value: ChannelMembership) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelMembership) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invited_by" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["invited_by"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["invited_by"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["invited_by"]
         )
     if "member" in value:
         import capo_chime_sdk_messaging.types.identity
 
-        out["member"] = capo_chime_sdk_messaging.types.identity.redact_sensitive(
+        out["member"] = capo_chime_sdk_messaging.types.identity._redact_sensitive(
             value["member"]
         )
     return out

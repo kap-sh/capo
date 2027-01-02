@@ -17,13 +17,13 @@ class OpsMetadataFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsMetadataFilter) -> dict:
+def _serialize_aws_json_1_1(value: OpsMetadataFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_ssm.types.ops_metadata_filter_value_list
 
     out["Values"] = (
-        capo_ssm.types.ops_metadata_filter_value_list.serialize_aws_json_1_1(
+        capo_ssm.types.ops_metadata_filter_value_list._serialize_aws_json_1_1(
             value["values"]
         )
     )

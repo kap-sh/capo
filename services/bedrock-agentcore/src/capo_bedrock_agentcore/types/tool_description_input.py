@@ -21,20 +21,20 @@ class ToolDescriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionInput) -> dict:
+def _serialize_json(value: ToolDescriptionInput) -> dict:
     out: dict = {}
     out["toolName"] = value["tool_name"]
     import capo_bedrock_agentcore.types.tool_description_config
 
     out["toolDescription"] = (
-        capo_bedrock_agentcore.types.tool_description_config.serialize_json(
+        capo_bedrock_agentcore.types.tool_description_config._serialize_json(
             value["tool_description"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ToolDescriptionInput:
+def _deserialize_json(data: dict) -> ToolDescriptionInput:
     out: ToolDescriptionInput = {}  # type: ignore[typeddict-item]
     if data.get("toolName") is not None:
         out["tool_name"] = data["toolName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ToolDescriptionInput:
         import capo_bedrock_agentcore.types.tool_description_config
 
         out["tool_description"] = (
-            capo_bedrock_agentcore.types.tool_description_config.deserialize_json(
+            capo_bedrock_agentcore.types.tool_description_config._deserialize_json(
                 data["toolDescription"]
             )
         )
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> ToolDescriptionInput:
     return out
 
 
-def redact_sensitive(value: ToolDescriptionInput) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tool_description" in value:
         import capo_bedrock_agentcore.types.tool_description_config
 
         out["tool_description"] = (
-            capo_bedrock_agentcore.types.tool_description_config.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_config._redact_sensitive(
                 value["tool_description"]
             )
         )

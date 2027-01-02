@@ -14,7 +14,7 @@ class GetCapabilityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCapabilityInput) -> dict:
+def _serialize_aws_json_1_0(value: GetCapabilityInput) -> dict:
     out: dict = {}
     out["CapabilityArn"] = value["capability_arn"]
     return out

@@ -15,13 +15,13 @@ class GetApnsVoipSandboxChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApnsVoipSandboxChannelResponse:
+def _deserialize_json(data: dict) -> GetApnsVoipSandboxChannelResponse:
     out: GetApnsVoipSandboxChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSVoipSandboxChannelResponse") is not None:
         import capo_pinpoint.types.apns_voip_sandbox_channel_response
 
         out["apns_voip_sandbox_channel_response"] = (
-            capo_pinpoint.types.apns_voip_sandbox_channel_response.deserialize_json(
+            capo_pinpoint.types.apns_voip_sandbox_channel_response._deserialize_json(
                 data["APNSVoipSandboxChannelResponse"]
             )
         )

@@ -9,5 +9,5 @@ Values: TypeAlias = list["capo_freetier.types.value.Value"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Values) -> list:
+def _serialize_aws_json_1_0(value: Values) -> list:
     return list(value)

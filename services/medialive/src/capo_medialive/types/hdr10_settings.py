@@ -20,7 +20,7 @@ class Hdr10Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hdr10Settings) -> dict:
+def _serialize_json(value: Hdr10Settings) -> dict:
     out: dict = {}
     if "max_cll" in value:
         out["maxCll"] = value["max_cll"]
@@ -29,7 +29,7 @@ def serialize_json(value: Hdr10Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Hdr10Settings:
+def _deserialize_json(data: dict) -> Hdr10Settings:
     out: Hdr10Settings = {}  # type: ignore[typeddict-item]
     if data.get("maxCll") is not None:
         out["max_cll"] = data["maxCll"]

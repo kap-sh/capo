@@ -14,7 +14,7 @@ class DeleteBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteBackupInput) -> dict:
     out: dict = {}
     out["BackupArn"] = value["backup_arn"]
     return out

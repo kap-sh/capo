@@ -21,7 +21,7 @@ class InstanceGroupScalingMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroupScalingMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroupScalingMetadata:
     out: InstanceGroupScalingMetadata = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCount") is not None:
         out["instance_count"] = data["InstanceCount"]

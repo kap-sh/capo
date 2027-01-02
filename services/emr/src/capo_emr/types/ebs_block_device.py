@@ -19,13 +19,13 @@ class EbsBlockDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EbsBlockDevice:
+def _deserialize_aws_json_1_1(data: dict) -> EbsBlockDevice:
     out: EbsBlockDevice = {}  # type: ignore[typeddict-item]
     if data.get("VolumeSpecification") is not None:
         import capo_emr.types.volume_specification
 
         out["volume_specification"] = (
-            capo_emr.types.volume_specification.deserialize_aws_json_1_1(
+            capo_emr.types.volume_specification._deserialize_aws_json_1_1(
                 data["VolumeSpecification"]
             )
         )

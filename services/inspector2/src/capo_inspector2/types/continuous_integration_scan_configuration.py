@@ -14,25 +14,25 @@ class ContinuousIntegrationScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContinuousIntegrationScanConfiguration) -> dict:
+def _serialize_json(value: ContinuousIntegrationScanConfiguration) -> dict:
     out: dict = {}
     import capo_inspector2.types.continuous_integration_scan_supported_events
 
     out["supportedEvents"] = (
-        capo_inspector2.types.continuous_integration_scan_supported_events.serialize_json(
+        capo_inspector2.types.continuous_integration_scan_supported_events._serialize_json(
             value["supported_events"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ContinuousIntegrationScanConfiguration:
+def _deserialize_json(data: dict) -> ContinuousIntegrationScanConfiguration:
     out: ContinuousIntegrationScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("supportedEvents") is not None:
         import capo_inspector2.types.continuous_integration_scan_supported_events
 
         out["supported_events"] = (
-            capo_inspector2.types.continuous_integration_scan_supported_events.deserialize_json(
+            capo_inspector2.types.continuous_integration_scan_supported_events._deserialize_json(
                 data["supportedEvents"]
             )
         )

@@ -24,27 +24,27 @@ class GetImpersonationRoleEffectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetImpersonationRoleEffectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetImpersonationRoleEffectResponse:
     out: GetImpersonationRoleEffectResponse = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_workmail.types.impersonation_role_type
 
         out["type"] = (
-            capo_workmail.types.impersonation_role_type.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_role_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
     if data.get("Effect") is not None:
         import capo_workmail.types.access_effect
 
-        out["effect"] = capo_workmail.types.access_effect.deserialize_aws_json_1_1(
+        out["effect"] = capo_workmail.types.access_effect._deserialize_aws_json_1_1(
             data["Effect"]
         )
     if data.get("MatchedRules") is not None:
         import capo_workmail.types.impersonation_matched_rule_list
 
         out["matched_rules"] = (
-            capo_workmail.types.impersonation_matched_rule_list.deserialize_aws_json_1_1(
+            capo_workmail.types.impersonation_matched_rule_list._deserialize_aws_json_1_1(
                 data["MatchedRules"]
             )
         )

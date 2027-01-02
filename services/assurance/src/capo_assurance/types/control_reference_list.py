@@ -11,10 +11,10 @@ ControlReferenceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlReferenceList) -> list:
+def _serialize_cbor(value: ControlReferenceList) -> list:
     import capo_assurance.types.control_reference
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.control_reference.serialize_cbor(item))
+        out.append(capo_assurance.types.control_reference._serialize_cbor(item))
     return out

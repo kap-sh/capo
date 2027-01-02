@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_cbor(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_cbor(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse:
-    out: capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse = capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.deserialize_cbor(
+    out: capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse = capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse:
-    out: capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse = capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.deserialize_cbor(
+    out: capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse = capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_request.serialize_cbor(
+        capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_request._serialize_cbor(
             input_
         )
     )

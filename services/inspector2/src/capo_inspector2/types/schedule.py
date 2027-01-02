@@ -40,7 +40,7 @@ Schedule: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schedule) -> dict:
+def _serialize_json(value: Schedule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Schedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: Schedule) -> dict:
         import capo_inspector2.types.one_time_schedule
 
         return {
-            "oneTime": capo_inspector2.types.one_time_schedule.serialize_json(
+            "oneTime": capo_inspector2.types.one_time_schedule._serialize_json(
                 value["oneTime"]
             )
         }
@@ -57,13 +57,15 @@ def serialize_json(value: Schedule) -> dict:
         import capo_inspector2.types.daily_schedule
 
         return {
-            "daily": capo_inspector2.types.daily_schedule.serialize_json(value["daily"])
+            "daily": capo_inspector2.types.daily_schedule._serialize_json(
+                value["daily"]
+            )
         }
     elif "weekly" in value:
         import capo_inspector2.types.weekly_schedule
 
         return {
-            "weekly": capo_inspector2.types.weekly_schedule.serialize_json(
+            "weekly": capo_inspector2.types.weekly_schedule._serialize_json(
                 value["weekly"]
             )
         }
@@ -71,7 +73,7 @@ def serialize_json(value: Schedule) -> dict:
         import capo_inspector2.types.monthly_schedule
 
         return {
-            "monthly": capo_inspector2.types.monthly_schedule.serialize_json(
+            "monthly": capo_inspector2.types.monthly_schedule._serialize_json(
                 value["monthly"]
             )
         }
@@ -79,12 +81,12 @@ def serialize_json(value: Schedule) -> dict:
         raise SerializationError("Schedule: no variant present")
 
 
-def deserialize_json(data: dict) -> Schedule:
+def _deserialize_json(data: dict) -> Schedule:
     if data.get("oneTime") is not None:
         import capo_inspector2.types.one_time_schedule
 
         return {
-            "oneTime": capo_inspector2.types.one_time_schedule.deserialize_json(
+            "oneTime": capo_inspector2.types.one_time_schedule._deserialize_json(
                 data["oneTime"]
             )
         }
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_inspector2.types.daily_schedule
 
         return {
-            "daily": capo_inspector2.types.daily_schedule.deserialize_json(
+            "daily": capo_inspector2.types.daily_schedule._deserialize_json(
                 data["daily"]
             )
         }
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_inspector2.types.weekly_schedule
 
         return {
-            "weekly": capo_inspector2.types.weekly_schedule.deserialize_json(
+            "weekly": capo_inspector2.types.weekly_schedule._deserialize_json(
                 data["weekly"]
             )
         }
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_inspector2.types.monthly_schedule
 
         return {
-            "monthly": capo_inspector2.types.monthly_schedule.deserialize_json(
+            "monthly": capo_inspector2.types.monthly_schedule._deserialize_json(
                 data["monthly"]
             )
         }

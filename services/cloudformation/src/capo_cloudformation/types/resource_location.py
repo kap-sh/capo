@@ -21,7 +21,7 @@ class ResourceLocation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResourceLocation, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ResourceLocation:
+def _deserialize_query(el: Element) -> ResourceLocation:
     out: ResourceLocation = {}  # type: ignore[typeddict-item]
     child_stack_name = el.find("StackName")
     if child_stack_name is not None:

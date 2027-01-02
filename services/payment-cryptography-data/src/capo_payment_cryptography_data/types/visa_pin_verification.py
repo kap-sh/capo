@@ -17,14 +17,14 @@ class VisaPinVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisaPinVerification) -> dict:
+def _serialize_json(value: VisaPinVerification) -> dict:
     out: dict = {}
     out["PinVerificationKeyIndex"] = value["pin_verification_key_index"]
     out["VerificationValue"] = value["verification_value"]
     return out
 
 
-def redact_sensitive(value: VisaPinVerification) -> dict[str, Any]:
+def _redact_sensitive(value: VisaPinVerification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verification_value" in value:
         out["verification_value"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class AttachTypedLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachTypedLinkResponse:
+def _deserialize_json(data: dict) -> AttachTypedLinkResponse:
     out: AttachTypedLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("TypedLinkSpecifier") is not None:
         import capo_clouddirectory.types.typed_link_specifier
 
         out["typed_link_specifier"] = (
-            capo_clouddirectory.types.typed_link_specifier.deserialize_json(
+            capo_clouddirectory.types.typed_link_specifier._deserialize_json(
                 data["TypedLinkSpecifier"]
             )
         )

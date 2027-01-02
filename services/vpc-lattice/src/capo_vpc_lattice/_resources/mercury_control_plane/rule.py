@@ -104,7 +104,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_vpc_lattice.types.create_rule_request.CreateRuleRequest = {
@@ -167,7 +167,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_vpc_lattice.types.get_rule_request.GetRuleRequest = {
@@ -230,7 +230,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_vpc_lattice.types.update_rule_request.UpdateRuleRequest = {
@@ -292,7 +292,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_vpc_lattice.types.delete_rule_request.DeleteRuleRequest = {
@@ -349,7 +349,7 @@ class Rule:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_vpc_lattice.types.list_rules_request.ListRulesRequest = {
@@ -427,7 +427,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_vpc_lattice.types.create_rule_request.CreateRuleRequest = {
@@ -491,7 +491,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_vpc_lattice.types.get_rule_request.GetRuleRequest = {
@@ -555,7 +555,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_vpc_lattice.types.update_rule_request.UpdateRuleRequest = {
@@ -618,7 +618,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_vpc_lattice.types.delete_rule_request.DeleteRuleRequest = {
@@ -676,7 +676,7 @@ class AsyncRule:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_vpc_lattice.types.list_rules_request.ListRulesRequest = {

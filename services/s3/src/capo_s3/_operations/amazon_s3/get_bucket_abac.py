@@ -44,7 +44,7 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.get_bucket_abac_output.GetBucketAbacOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["abac_status"] = capo_s3.types.abac_status.deserialize_xml(
+        out["abac_status"] = capo_s3.types.abac_status._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -56,7 +56,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.get_bucket_abac_output.GetBucketAbacOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["abac_status"] = capo_s3.types.abac_status.deserialize_xml(
+        out["abac_status"] = capo_s3.types.abac_status._deserialize_xml(
             fromstring(payload)
         )
     return out

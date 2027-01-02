@@ -23,13 +23,13 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserRequest) -> dict:
+def _serialize_json(value: CreateUserRequest) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     if "user_aliases" in value:
         import capo_qbusiness.types.user_aliases
 
-        out["userAliases"] = capo_qbusiness.types.user_aliases.serialize_json(
+        out["userAliases"] = capo_qbusiness.types.user_aliases._serialize_json(
             value["user_aliases"]
         )
     if "client_token" in value:

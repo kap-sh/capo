@@ -36,7 +36,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
@@ -45,29 +45,31 @@ def deserialize_json(data: dict) -> Insight:
     if data.get("Type") is not None:
         import capo_opensearch.types.insight_type
 
-        out["type"] = capo_opensearch.types.insight_type.deserialize_json(data["Type"])
+        out["type"] = capo_opensearch.types.insight_type._deserialize_json(data["Type"])
     if data.get("Priority") is not None:
         import capo_opensearch.types.insight_priority_level
 
-        out["priority"] = capo_opensearch.types.insight_priority_level.deserialize_json(
-            data["Priority"]
+        out["priority"] = (
+            capo_opensearch.types.insight_priority_level._deserialize_json(
+                data["Priority"]
+            )
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.insight_status
 
-        out["status"] = capo_opensearch.types.insight_status.deserialize_json(
+        out["status"] = capo_opensearch.types.insight_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["creation_time"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["creation_time"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("UpdateTime") is not None:
         import capo_opensearch.types.update_timestamp
 
-        out["update_time"] = capo_opensearch.types.update_timestamp.deserialize_json(
+        out["update_time"] = capo_opensearch.types.update_timestamp._deserialize_json(
             data["UpdateTime"]
         )
     if data.get("IsExperimental") is not None:

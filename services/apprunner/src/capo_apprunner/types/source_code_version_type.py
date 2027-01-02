@@ -6,9 +6,9 @@ SourceCodeVersionType: TypeAlias = Literal["BRANCH",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceCodeVersionType) -> str:
+def _serialize_aws_json_1_0(value: SourceCodeVersionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SourceCodeVersionType:
+def _deserialize_aws_json_1_0(data: str) -> SourceCodeVersionType:
     return cast(SourceCodeVersionType, data)

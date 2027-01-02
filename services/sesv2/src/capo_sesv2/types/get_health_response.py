@@ -23,14 +23,14 @@ class GetHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetHealthResponse:
+def _deserialize_json(data: dict) -> GetHealthResponse:
     out: GetHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
         out["score"] = data["Score"]
     if data.get("Status") is not None:
         import capo_sesv2.types.health_status
 
-        out["status"] = capo_sesv2.types.health_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.health_status._deserialize_json(data["Status"])
     else:
         import typing
 
@@ -38,13 +38,13 @@ def deserialize_json(data: dict) -> GetHealthResponse:
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     if data.get("Vitals") is not None:
         import capo_sesv2.types.health_vital_list
 
-        out["vitals"] = capo_sesv2.types.health_vital_list.deserialize_json(
+        out["vitals"] = capo_sesv2.types.health_vital_list._deserialize_json(
             data["Vitals"]
         )
     else:

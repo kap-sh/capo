@@ -34,13 +34,13 @@ class ClarifyShapConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyShapConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClarifyShapConfig) -> dict:
     out: dict = {}
     if "shap_baseline_config" in value:
         import capo_sagemaker.types.clarify_shap_baseline_config
 
         out["ShapBaselineConfig"] = (
-            capo_sagemaker.types.clarify_shap_baseline_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_shap_baseline_config._serialize_aws_json_1_1(
                 value["shap_baseline_config"]
             )
         )
@@ -54,20 +54,20 @@ def serialize_aws_json_1_1(value: ClarifyShapConfig) -> dict:
         import capo_sagemaker.types.clarify_text_config
 
         out["TextConfig"] = (
-            capo_sagemaker.types.clarify_text_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_config._serialize_aws_json_1_1(
                 value["text_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClarifyShapConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClarifyShapConfig:
     out: ClarifyShapConfig = {}  # type: ignore[typeddict-item]
     if data.get("ShapBaselineConfig") is not None:
         import capo_sagemaker.types.clarify_shap_baseline_config
 
         out["shap_baseline_config"] = (
-            capo_sagemaker.types.clarify_shap_baseline_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_shap_baseline_config._deserialize_aws_json_1_1(
                 data["ShapBaselineConfig"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyShapConfig:
         import capo_sagemaker.types.clarify_text_config
 
         out["text_config"] = (
-            capo_sagemaker.types.clarify_text_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_text_config._deserialize_aws_json_1_1(
                 data["TextConfig"]
             )
         )

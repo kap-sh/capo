@@ -13,7 +13,7 @@ class ShutdownGatewayInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShutdownGatewayInput) -> dict:
+def _serialize_aws_json_1_1(value: ShutdownGatewayInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     return out

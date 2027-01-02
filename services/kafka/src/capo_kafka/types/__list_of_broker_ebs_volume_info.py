@@ -11,21 +11,21 @@ __listOfBrokerEBSVolumeInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfBrokerEBSVolumeInfo) -> list:
+def _serialize_json(value: __listOfBrokerEBSVolumeInfo) -> list:
     import capo_kafka.types.broker_ebs_volume_info
 
     out: list = []
     for item in value:
-        out.append(capo_kafka.types.broker_ebs_volume_info.serialize_json(item))
+        out.append(capo_kafka.types.broker_ebs_volume_info._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfBrokerEBSVolumeInfo:
+def _deserialize_json(data: list) -> __listOfBrokerEBSVolumeInfo:
     import capo_kafka.types.broker_ebs_volume_info
 
     out: __listOfBrokerEBSVolumeInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.broker_ebs_volume_info.deserialize_json(item))
+        out.append(capo_kafka.types.broker_ebs_volume_info._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class BatchGetBuildBatchesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
     out: BatchGetBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatches") is not None:
         import capo_codebuild.types.build_batches
 
         out["build_batches"] = (
-            capo_codebuild.types.build_batches.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_batches._deserialize_aws_json_1_1(
                 data["buildBatches"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
         import capo_codebuild.types.build_batch_ids
 
         out["build_batches_not_found"] = (
-            capo_codebuild.types.build_batch_ids.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_batch_ids._deserialize_aws_json_1_1(
                 data["buildBatchesNotFound"]
             )
         )
@@ -41,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetBuildBatchesOutput:
+def _deserialize_cbor(data: dict) -> BatchGetBuildBatchesOutput:
     out: BatchGetBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatches") is not None:
         import capo_codebuild.types.build_batches
 
-        out["build_batches"] = capo_codebuild.types.build_batches.deserialize_cbor(
+        out["build_batches"] = capo_codebuild.types.build_batches._deserialize_cbor(
             data["buildBatches"]
         )
     if data.get("buildBatchesNotFound") is not None:
         import capo_codebuild.types.build_batch_ids
 
         out["build_batches_not_found"] = (
-            capo_codebuild.types.build_batch_ids.deserialize_cbor(
+            capo_codebuild.types.build_batch_ids._deserialize_cbor(
                 data["buildBatchesNotFound"]
             )
         )

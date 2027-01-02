@@ -20,11 +20,11 @@ class UpdateResourcePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourcePermissionsRequest) -> dict:
+def _serialize_json(value: UpdateResourcePermissionsRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.service_role_type
 
-    out["RoleType"] = capo_quicksight.types.service_role_type.serialize_json(
+    out["RoleType"] = capo_quicksight.types.service_role_type._serialize_json(
         value["role_type"]
     )
     out["CustomerManagedRoleArn"] = value["customer_managed_role_arn"]

@@ -15,7 +15,7 @@ class Firehose(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Firehose) -> dict:
+def _serialize_json(value: Firehose) -> dict:
     out: dict = {}
     if "delivery_stream" in value:
         out["deliveryStream"] = value["delivery_stream"]
@@ -24,7 +24,7 @@ def serialize_json(value: Firehose) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Firehose:
+def _deserialize_json(data: dict) -> Firehose:
     out: Firehose = {}  # type: ignore[typeddict-item]
     if data.get("deliveryStream") is not None:
         out["delivery_stream"] = data["deliveryStream"]

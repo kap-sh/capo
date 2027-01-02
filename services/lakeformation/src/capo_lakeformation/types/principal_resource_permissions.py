@@ -40,39 +40,39 @@ class PrincipalResourcePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalResourcePermissions:
+def _deserialize_json(data: dict) -> PrincipalResourcePermissions:
     out: PrincipalResourcePermissions = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:
         import capo_lakeformation.types.data_lake_principal
 
         out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
+            capo_lakeformation.types.data_lake_principal._deserialize_json(
                 data["Principal"]
             )
         )
     if data.get("Resource") is not None:
         import capo_lakeformation.types.resource
 
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
+        out["resource"] = capo_lakeformation.types.resource._deserialize_json(
             data["Resource"]
         )
     if data.get("Condition") is not None:
         import capo_lakeformation.types.condition
 
-        out["condition"] = capo_lakeformation.types.condition.deserialize_json(
+        out["condition"] = capo_lakeformation.types.condition._deserialize_json(
             data["Condition"]
         )
     if data.get("Permissions") is not None:
         import capo_lakeformation.types.permission_list
 
-        out["permissions"] = capo_lakeformation.types.permission_list.deserialize_json(
+        out["permissions"] = capo_lakeformation.types.permission_list._deserialize_json(
             data["Permissions"]
         )
     if data.get("PermissionsWithGrantOption") is not None:
         import capo_lakeformation.types.permission_list
 
         out["permissions_with_grant_option"] = (
-            capo_lakeformation.types.permission_list.deserialize_json(
+            capo_lakeformation.types.permission_list._deserialize_json(
                 data["PermissionsWithGrantOption"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PrincipalResourcePermissions:
         import capo_lakeformation.types.details_map
 
         out["additional_details"] = (
-            capo_lakeformation.types.details_map.deserialize_json(
+            capo_lakeformation.types.details_map._deserialize_json(
                 data["AdditionalDetails"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PrincipalResourcePermissions:
         import capo_lakeformation.types.last_modified_timestamp
 
         out["last_updated"] = (
-            capo_lakeformation.types.last_modified_timestamp.deserialize_json(
+            capo_lakeformation.types.last_modified_timestamp._deserialize_json(
                 data["LastUpdated"]
             )
         )

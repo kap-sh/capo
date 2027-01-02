@@ -42,7 +42,7 @@ class UpdateRemoteSourceActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRemoteSourceActionRequest) -> dict:
+def _serialize_json(value: UpdateRemoteSourceActionRequest) -> dict:
     out: dict = {}
     out["remoteSourceActionID"] = value["remote_source_action_id"]
     if "name" in value:

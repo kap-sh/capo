@@ -27,7 +27,7 @@ class DeactivateCampaignAssetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
+def _deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
     out: DeactivateCampaignAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
         import capo_partnercentral_marketing.types.campaign_asset_state
 
         out["state"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
         import capo_partnercentral_marketing.types.attempt_status
 
         out["last_activation_status"] = (
-            capo_partnercentral_marketing.types.attempt_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.attempt_status._deserialize_cbor(
                 data["LastActivationStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
         import capo_partnercentral_marketing.types.campaign_asset_state_reason
 
         out["state_reason"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state_reason.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_state_reason._deserialize_cbor(
                 data["StateReason"]
             )
         )

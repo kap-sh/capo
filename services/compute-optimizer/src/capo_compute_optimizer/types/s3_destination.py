@@ -22,7 +22,7 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> S3Destination:
+def _deserialize_aws_json_1_0(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3Destination:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> S3Destination:
+def _deserialize_cbor(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

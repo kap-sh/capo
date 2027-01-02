@@ -19,7 +19,7 @@ class DescribeMultiRegionParametersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionParametersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionParametersResponse:
     out: DescribeMultiRegionParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionParametersRespons
         import capo_memorydb.types.multi_region_parameters_list
 
         out["multi_region_parameters"] = (
-            capo_memorydb.types.multi_region_parameters_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.multi_region_parameters_list._deserialize_aws_json_1_1(
                 data["MultiRegionParameters"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMultiRegionParametersRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeMultiRegionParametersResponse:
+def _deserialize_cbor(data: dict) -> DescribeMultiRegionParametersResponse:
     out: DescribeMultiRegionParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DescribeMultiRegionParametersResponse:
         import capo_memorydb.types.multi_region_parameters_list
 
         out["multi_region_parameters"] = (
-            capo_memorydb.types.multi_region_parameters_list.deserialize_cbor(
+            capo_memorydb.types.multi_region_parameters_list._deserialize_cbor(
                 data["MultiRegionParameters"]
             )
         )

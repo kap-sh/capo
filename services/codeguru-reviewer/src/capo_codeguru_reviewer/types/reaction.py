@@ -9,9 +9,9 @@ Reaction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Reaction) -> str:
+def _serialize_json(value: Reaction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Reaction:
+def _deserialize_json(data: str) -> Reaction:
     return cast(Reaction, data)

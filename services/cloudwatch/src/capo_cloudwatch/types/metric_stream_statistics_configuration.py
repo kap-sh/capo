@@ -23,13 +23,13 @@ class MetricStreamStatisticsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamStatisticsConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: MetricStreamStatisticsConfiguration) -> dict:
     out: dict = {}
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
         out["IncludeMetrics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_include_metrics.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_include_metrics._serialize_aws_json_1_0(
                 value["include_metrics"]
             )
         )
@@ -37,20 +37,20 @@ def serialize_aws_json_1_0(value: MetricStreamStatisticsConfiguration) -> dict:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
         out["AdditionalStatistics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_additional_statistics.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_additional_statistics._serialize_aws_json_1_0(
                 value["additional_statistics"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsConfiguration:
     out: MetricStreamStatisticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IncludeMetrics") is not None:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_include_metrics.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_include_metrics._deserialize_aws_json_1_0(
                 data["IncludeMetrics"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsConfiguration:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
         out["additional_statistics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_additional_statistics.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_additional_statistics._deserialize_aws_json_1_0(
                 data["AdditionalStatistics"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamStatisticsConfiguration:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStreamStatisticsConfiguration,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -75,25 +75,25 @@ def serialize_query(
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
-        capo_cloudwatch.types.metric_stream_statistics_include_metrics.serialize_query(
+        capo_cloudwatch.types.metric_stream_statistics_include_metrics._serialize_query(
             value["include_metrics"], pairs, f"{key_prefix}IncludeMetrics"
         )
     if "additional_statistics" in value:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
-        capo_cloudwatch.types.metric_stream_statistics_additional_statistics.serialize_query(
+        capo_cloudwatch.types.metric_stream_statistics_additional_statistics._serialize_query(
             value["additional_statistics"], pairs, f"{key_prefix}AdditionalStatistics"
         )
 
 
-def deserialize_query(el: Element) -> MetricStreamStatisticsConfiguration:
+def _deserialize_query(el: Element) -> MetricStreamStatisticsConfiguration:
     out: MetricStreamStatisticsConfiguration = {}  # type: ignore[typeddict-item]
     child_include_metrics = el.find("IncludeMetrics")
     if child_include_metrics is not None:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_include_metrics.deserialize_query(
+            capo_cloudwatch.types.metric_stream_statistics_include_metrics._deserialize_query(
                 child_include_metrics
             )
         )
@@ -102,7 +102,7 @@ def deserialize_query(el: Element) -> MetricStreamStatisticsConfiguration:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
         out["additional_statistics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_additional_statistics.deserialize_query(
+            capo_cloudwatch.types.metric_stream_statistics_additional_statistics._deserialize_query(
                 child_additional_statistics
             )
         )
@@ -110,13 +110,13 @@ def deserialize_query(el: Element) -> MetricStreamStatisticsConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStreamStatisticsConfiguration) -> dict:
+def _serialize_cbor(value: MetricStreamStatisticsConfiguration) -> dict:
     out: dict = {}
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
         out["IncludeMetrics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_include_metrics.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_include_metrics._serialize_cbor(
                 value["include_metrics"]
             )
         )
@@ -124,20 +124,20 @@ def serialize_cbor(value: MetricStreamStatisticsConfiguration) -> dict:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
         out["AdditionalStatistics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_additional_statistics.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_additional_statistics._serialize_cbor(
                 value["additional_statistics"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricStreamStatisticsConfiguration:
+def _deserialize_cbor(data: dict) -> MetricStreamStatisticsConfiguration:
     out: MetricStreamStatisticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IncludeMetrics") is not None:
         import capo_cloudwatch.types.metric_stream_statistics_include_metrics
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_include_metrics.deserialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_include_metrics._deserialize_cbor(
                 data["IncludeMetrics"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> MetricStreamStatisticsConfiguration:
         import capo_cloudwatch.types.metric_stream_statistics_additional_statistics
 
         out["additional_statistics"] = (
-            capo_cloudwatch.types.metric_stream_statistics_additional_statistics.deserialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_additional_statistics._deserialize_cbor(
                 data["AdditionalStatistics"]
             )
         )

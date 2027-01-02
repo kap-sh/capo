@@ -30,7 +30,7 @@ class StartQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartQueryRequest) -> dict:
     out: dict = {}
     if "query_statement" in value:
         out["QueryStatement"] = value["query_statement"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: StartQueryRequest) -> dict:
         import capo_cloudtrail.types.query_parameters
 
         out["QueryParameters"] = (
-            capo_cloudtrail.types.query_parameters.serialize_aws_json_1_1(
+            capo_cloudtrail.types.query_parameters._serialize_aws_json_1_1(
                 value["query_parameters"]
             )
         )

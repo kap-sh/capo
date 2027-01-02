@@ -11,12 +11,12 @@ AuthorizationDataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AuthorizationDataList:
+def _deserialize_aws_json_1_1(data: list) -> AuthorizationDataList:
     import capo_ecr.types.authorization_data
 
     out: AuthorizationDataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr.types.authorization_data.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr.types.authorization_data._deserialize_aws_json_1_1(item))
     return out

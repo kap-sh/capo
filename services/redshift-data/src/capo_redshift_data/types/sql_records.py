@@ -9,12 +9,12 @@ SqlRecords: TypeAlias = list["capo_redshift_data.types.field_list.FieldList"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SqlRecords:
+def _deserialize_aws_json_1_1(data: list) -> SqlRecords:
     import capo_redshift_data.types.field_list
 
     out: SqlRecords = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_redshift_data.types.field_list.deserialize_aws_json_1_1(item))
+        out.append(capo_redshift_data.types.field_list._deserialize_aws_json_1_1(item))
     return out

@@ -8,6 +8,6 @@ class DeleteExadbVmClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteExadbVmClusterOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteExadbVmClusterOutput:
     out: DeleteExadbVmClusterOutput = {}  # type: ignore[typeddict-item]
     return out

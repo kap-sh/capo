@@ -16,13 +16,13 @@ class DescribeWorkspaceSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceSnapshotsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceSnapshotsResult:
     out: DescribeWorkspaceSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("RebuildSnapshots") is not None:
         import capo_workspaces.types.snapshot_list
 
         out["rebuild_snapshots"] = (
-            capo_workspaces.types.snapshot_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_list._deserialize_aws_json_1_1(
                 data["RebuildSnapshots"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceSnapshotsResult:
         import capo_workspaces.types.snapshot_list
 
         out["restore_snapshots"] = (
-            capo_workspaces.types.snapshot_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.snapshot_list._deserialize_aws_json_1_1(
                 data["RestoreSnapshots"]
             )
         )
@@ -38,18 +38,22 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceSnapshotsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspaceSnapshotsResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspaceSnapshotsResult:
     out: DescribeWorkspaceSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("RebuildSnapshots") is not None:
         import capo_workspaces.types.snapshot_list
 
-        out["rebuild_snapshots"] = capo_workspaces.types.snapshot_list.deserialize_cbor(
-            data["RebuildSnapshots"]
+        out["rebuild_snapshots"] = (
+            capo_workspaces.types.snapshot_list._deserialize_cbor(
+                data["RebuildSnapshots"]
+            )
         )
     if data.get("RestoreSnapshots") is not None:
         import capo_workspaces.types.snapshot_list
 
-        out["restore_snapshots"] = capo_workspaces.types.snapshot_list.deserialize_cbor(
-            data["RestoreSnapshots"]
+        out["restore_snapshots"] = (
+            capo_workspaces.types.snapshot_list._deserialize_cbor(
+                data["RestoreSnapshots"]
+            )
         )
     return out

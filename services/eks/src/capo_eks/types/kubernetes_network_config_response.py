@@ -24,7 +24,7 @@ class KubernetesNetworkConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesNetworkConfigResponse:
+def _deserialize_json(data: dict) -> KubernetesNetworkConfigResponse:
     out: KubernetesNetworkConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceIpv4Cidr") is not None:
         out["service_ipv4_cidr"] = data["serviceIpv4Cidr"]
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> KubernetesNetworkConfigResponse:
     if data.get("ipFamily") is not None:
         import capo_eks.types.ip_family
 
-        out["ip_family"] = capo_eks.types.ip_family.deserialize_json(data["ipFamily"])
+        out["ip_family"] = capo_eks.types.ip_family._deserialize_json(data["ipFamily"])
     if data.get("elasticLoadBalancing") is not None:
         import capo_eks.types.elastic_load_balancing
 
         out["elastic_load_balancing"] = (
-            capo_eks.types.elastic_load_balancing.deserialize_json(
+            capo_eks.types.elastic_load_balancing._deserialize_json(
                 data["elasticLoadBalancing"]
             )
         )

@@ -27,21 +27,21 @@ class GuardrailTopicConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicConfig) -> dict:
+def _serialize_json(value: GuardrailTopicConfig) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["definition"] = value["definition"]
     if "examples" in value:
         import capo_qconnect.types.guardrail_topic_examples
 
-        out["examples"] = capo_qconnect.types.guardrail_topic_examples.serialize_json(
+        out["examples"] = capo_qconnect.types.guardrail_topic_examples._serialize_json(
             value["examples"]
         )
     out["type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailTopicConfig:
+def _deserialize_json(data: dict) -> GuardrailTopicConfig:
     out: GuardrailTopicConfig = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -54,8 +54,10 @@ def deserialize_json(data: dict) -> GuardrailTopicConfig:
     if data.get("examples") is not None:
         import capo_qconnect.types.guardrail_topic_examples
 
-        out["examples"] = capo_qconnect.types.guardrail_topic_examples.deserialize_json(
-            data["examples"]
+        out["examples"] = (
+            capo_qconnect.types.guardrail_topic_examples._deserialize_json(
+                data["examples"]
+            )
         )
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> GuardrailTopicConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -73,8 +75,10 @@ def redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
     if "examples" in value:
         import capo_qconnect.types.guardrail_topic_examples
 
-        out["examples"] = capo_qconnect.types.guardrail_topic_examples.redact_sensitive(
-            value["examples"]
+        out["examples"] = (
+            capo_qconnect.types.guardrail_topic_examples._redact_sensitive(
+                value["examples"]
+            )
         )
     if "type" in value:
         out["type"] = "*** Sensitive Data Redacted ***"

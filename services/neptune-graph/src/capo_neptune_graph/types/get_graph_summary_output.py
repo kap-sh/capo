@@ -22,7 +22,7 @@ class GetGraphSummaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGraphSummaryOutput:
+def _deserialize_json(data: dict) -> GetGraphSummaryOutput:
     out: GetGraphSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GetGraphSummaryOutput:
         import capo_neptune_graph.types.graph_data_summary
 
         out["graph_summary"] = (
-            capo_neptune_graph.types.graph_data_summary.deserialize_json(
+            capo_neptune_graph.types.graph_data_summary._deserialize_json(
                 data["graphSummary"]
             )
         )

@@ -14,23 +14,23 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnvironmentOutput:
+def _deserialize_json(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Environment") is not None:
         import capo_mwaa.types.environment
 
-        out["environment"] = capo_mwaa.types.environment.deserialize_json(
+        out["environment"] = capo_mwaa.types.environment._deserialize_json(
             data["Environment"]
         )
     return out
 
 
-def redact_sensitive(value: GetEnvironmentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetEnvironmentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_mwaa.types.environment
 
-        out["environment"] = capo_mwaa.types.environment.redact_sensitive(
+        out["environment"] = capo_mwaa.types.environment._redact_sensitive(
             value["environment"]
         )
     return out

@@ -19,7 +19,7 @@ class ListInferenceRecommendationsJobStepsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListInferenceRecommendationsJobStepsResponse:
     out: ListInferenceRecommendationsJobStepsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.inference_recommendations_job_steps
 
         out["steps"] = (
-            capo_sagemaker.types.inference_recommendations_job_steps.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_recommendations_job_steps._deserialize_aws_json_1_1(
                 data["Steps"]
             )
         )

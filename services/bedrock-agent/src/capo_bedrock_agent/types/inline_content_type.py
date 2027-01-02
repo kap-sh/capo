@@ -9,5 +9,5 @@ InlineContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineContentType) -> str:
+def _serialize_json(value: InlineContentType) -> str:
     return value

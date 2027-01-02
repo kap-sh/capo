@@ -21,13 +21,13 @@ class ListBillEstimateLineItemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBillEstimateLineItemsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBillEstimateLineItemsResponse:
     out: ListBillEstimateLineItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bcm_pricing_calculator.types.bill_estimate_line_item_summaries
 
         out["items"] = (
-            capo_bcm_pricing_calculator.types.bill_estimate_line_item_summaries.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_estimate_line_item_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

@@ -21,13 +21,13 @@ class BatchUpdateAutomationRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateAutomationRulesResponse:
+def _deserialize_json(data: dict) -> BatchUpdateAutomationRulesResponse:
     out: BatchUpdateAutomationRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedAutomationRules") is not None:
         import capo_securityhub.types.automation_rules_arns_list
 
         out["processed_automation_rules"] = (
-            capo_securityhub.types.automation_rules_arns_list.deserialize_json(
+            capo_securityhub.types.automation_rules_arns_list._deserialize_json(
                 data["ProcessedAutomationRules"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchUpdateAutomationRulesResponse:
         import capo_securityhub.types.unprocessed_automation_rules_list
 
         out["unprocessed_automation_rules"] = (
-            capo_securityhub.types.unprocessed_automation_rules_list.deserialize_json(
+            capo_securityhub.types.unprocessed_automation_rules_list._deserialize_json(
                 data["UnprocessedAutomationRules"]
             )
         )

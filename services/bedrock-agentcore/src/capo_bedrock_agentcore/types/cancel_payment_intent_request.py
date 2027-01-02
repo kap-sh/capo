@@ -30,7 +30,7 @@ class CancelPaymentIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelPaymentIntentRequest) -> dict:
+def _serialize_json(value: CancelPaymentIntentRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentIntentId"] = value["payment_intent_id"]

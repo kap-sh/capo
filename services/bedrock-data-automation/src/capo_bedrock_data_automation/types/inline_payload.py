@@ -32,7 +32,7 @@ InlinePayload: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlinePayload) -> dict:
+def _serialize_json(value: InlinePayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InlinePayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: InlinePayload) -> dict:
         import capo_bedrock_data_automation.types.upsert_entities_info
 
         return {
-            "upsertEntitiesInfo": capo_bedrock_data_automation.types.upsert_entities_info.serialize_json(
+            "upsertEntitiesInfo": capo_bedrock_data_automation.types.upsert_entities_info._serialize_json(
                 value["upsertEntitiesInfo"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: InlinePayload) -> dict:
         import capo_bedrock_data_automation.types.delete_entities_info
 
         return {
-            "deleteEntitiesInfo": capo_bedrock_data_automation.types.delete_entities_info.serialize_json(
+            "deleteEntitiesInfo": capo_bedrock_data_automation.types.delete_entities_info._serialize_json(
                 value["deleteEntitiesInfo"]
             )
         }
@@ -57,13 +57,13 @@ def serialize_json(value: InlinePayload) -> dict:
         raise SerializationError("InlinePayload: no variant present")
 
 
-def redact_sensitive(value: InlinePayload) -> dict[str, Any]:
+def _redact_sensitive(value: InlinePayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upsertEntitiesInfo" in value:
         import capo_bedrock_data_automation.types.upsert_entities_info
 
         out["upsertEntitiesInfo"] = (
-            capo_bedrock_data_automation.types.upsert_entities_info.redact_sensitive(
+            capo_bedrock_data_automation.types.upsert_entities_info._redact_sensitive(
                 value["upsertEntitiesInfo"]
             )
         )

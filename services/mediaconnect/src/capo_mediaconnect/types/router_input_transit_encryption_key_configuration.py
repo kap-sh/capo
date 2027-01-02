@@ -32,7 +32,7 @@ RouterInputTransitEncryptionKeyConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputTransitEncryptionKeyConfiguration) -> dict:
+def _serialize_json(value: RouterInputTransitEncryptionKeyConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterInputTransitEncryptionKeyConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RouterInputTransitEncryptionKeyConfiguration) -> dict:
         import capo_mediaconnect.types.secrets_manager_encryption_key_configuration
 
         return {
-            "secretsManager": capo_mediaconnect.types.secrets_manager_encryption_key_configuration.serialize_json(
+            "secretsManager": capo_mediaconnect.types.secrets_manager_encryption_key_configuration._serialize_json(
                 value["SecretsManager"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RouterInputTransitEncryptionKeyConfiguration) -> dict:
         import capo_mediaconnect.types.automatic_encryption_key_configuration
 
         return {
-            "automatic": capo_mediaconnect.types.automatic_encryption_key_configuration.serialize_json(
+            "automatic": capo_mediaconnect.types.automatic_encryption_key_configuration._serialize_json(
                 value["Automatic"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: RouterInputTransitEncryptionKeyConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RouterInputTransitEncryptionKeyConfiguration:
+def _deserialize_json(data: dict) -> RouterInputTransitEncryptionKeyConfiguration:
     if data.get("secretsManager") is not None:
         import capo_mediaconnect.types.secrets_manager_encryption_key_configuration
 
         return {
-            "SecretsManager": capo_mediaconnect.types.secrets_manager_encryption_key_configuration.deserialize_json(
+            "SecretsManager": capo_mediaconnect.types.secrets_manager_encryption_key_configuration._deserialize_json(
                 data["secretsManager"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RouterInputTransitEncryptionKeyConfiguration
         import capo_mediaconnect.types.automatic_encryption_key_configuration
 
         return {
-            "Automatic": capo_mediaconnect.types.automatic_encryption_key_configuration.deserialize_json(
+            "Automatic": capo_mediaconnect.types.automatic_encryption_key_configuration._deserialize_json(
                 data["automatic"]
             )
         }

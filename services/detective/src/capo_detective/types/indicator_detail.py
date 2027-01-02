@@ -49,13 +49,13 @@ class IndicatorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IndicatorDetail:
+def _deserialize_json(data: dict) -> IndicatorDetail:
     out: IndicatorDetail = {}  # type: ignore[typeddict-item]
     if data.get("TTPsObservedDetail") is not None:
         import capo_detective.types.tt_ps_observed_detail
 
         out["tt_ps_observed_detail"] = (
-            capo_detective.types.tt_ps_observed_detail.deserialize_json(
+            capo_detective.types.tt_ps_observed_detail._deserialize_json(
                 data["TTPsObservedDetail"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> IndicatorDetail:
         import capo_detective.types.impossible_travel_detail
 
         out["impossible_travel_detail"] = (
-            capo_detective.types.impossible_travel_detail.deserialize_json(
+            capo_detective.types.impossible_travel_detail._deserialize_json(
                 data["ImpossibleTravelDetail"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> IndicatorDetail:
         import capo_detective.types.flagged_ip_address_detail
 
         out["flagged_ip_address_detail"] = (
-            capo_detective.types.flagged_ip_address_detail.deserialize_json(
+            capo_detective.types.flagged_ip_address_detail._deserialize_json(
                 data["FlaggedIpAddressDetail"]
             )
         )
@@ -79,21 +79,21 @@ def deserialize_json(data: dict) -> IndicatorDetail:
         import capo_detective.types.new_geolocation_detail
 
         out["new_geolocation_detail"] = (
-            capo_detective.types.new_geolocation_detail.deserialize_json(
+            capo_detective.types.new_geolocation_detail._deserialize_json(
                 data["NewGeolocationDetail"]
             )
         )
     if data.get("NewAsoDetail") is not None:
         import capo_detective.types.new_aso_detail
 
-        out["new_aso_detail"] = capo_detective.types.new_aso_detail.deserialize_json(
+        out["new_aso_detail"] = capo_detective.types.new_aso_detail._deserialize_json(
             data["NewAsoDetail"]
         )
     if data.get("NewUserAgentDetail") is not None:
         import capo_detective.types.new_user_agent_detail
 
         out["new_user_agent_detail"] = (
-            capo_detective.types.new_user_agent_detail.deserialize_json(
+            capo_detective.types.new_user_agent_detail._deserialize_json(
                 data["NewUserAgentDetail"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> IndicatorDetail:
         import capo_detective.types.related_finding_detail
 
         out["related_finding_detail"] = (
-            capo_detective.types.related_finding_detail.deserialize_json(
+            capo_detective.types.related_finding_detail._deserialize_json(
                 data["RelatedFindingDetail"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> IndicatorDetail:
         import capo_detective.types.related_finding_group_detail
 
         out["related_finding_group_detail"] = (
-            capo_detective.types.related_finding_group_detail.deserialize_json(
+            capo_detective.types.related_finding_group_detail._deserialize_json(
                 data["RelatedFindingGroupDetail"]
             )
         )

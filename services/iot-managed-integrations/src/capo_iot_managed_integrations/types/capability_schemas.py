@@ -11,13 +11,13 @@ CapabilitySchemas: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilitySchemas) -> list:
+def _serialize_json(value: CapabilitySchemas) -> list:
     import capo_iot_managed_integrations.types.capability_schema_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.capability_schema_item.serialize_json(
+            capo_iot_managed_integrations.types.capability_schema_item._serialize_json(
                 item
             )
         )

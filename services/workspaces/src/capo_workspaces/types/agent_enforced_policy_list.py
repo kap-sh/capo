@@ -11,7 +11,7 @@ AgentEnforcedPolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgentEnforcedPolicyList:
+def _deserialize_aws_json_1_1(data: list) -> AgentEnforcedPolicyList:
     import capo_workspaces.types.agent_enforced_policy
 
     out: AgentEnforcedPolicyList = []
@@ -19,27 +19,27 @@ def deserialize_aws_json_1_1(data: list) -> AgentEnforcedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.agent_enforced_policy.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.agent_enforced_policy._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgentEnforcedPolicyList:
+def _deserialize_cbor(data: list) -> AgentEnforcedPolicyList:
     import capo_workspaces.types.agent_enforced_policy
 
     out: AgentEnforcedPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.agent_enforced_policy.deserialize_cbor(item))
+        out.append(capo_workspaces.types.agent_enforced_policy._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AgentEnforcedPolicyList) -> list[Any]:
+def _redact_sensitive(value: AgentEnforcedPolicyList) -> list[Any]:
     import capo_workspaces.types.agent_enforced_policy
 
     return [
-        capo_workspaces.types.agent_enforced_policy.redact_sensitive(item)
+        capo_workspaces.types.agent_enforced_policy._redact_sensitive(item)
         for item in value
     ]

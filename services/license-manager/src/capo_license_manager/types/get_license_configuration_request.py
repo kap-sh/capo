@@ -14,7 +14,7 @@ class GetLicenseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLicenseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLicenseConfigurationRequest) -> dict:
     out: dict = {}
     out["LicenseConfigurationArn"] = value["license_configuration_arn"]
     return out

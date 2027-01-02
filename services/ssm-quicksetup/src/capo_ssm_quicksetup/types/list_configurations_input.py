@@ -22,7 +22,7 @@ class ListConfigurationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationsInput) -> dict:
+def _serialize_json(value: ListConfigurationsInput) -> dict:
     out: dict = {}
     if "starting_token" in value:
         out["StartingToken"] = value["starting_token"]
@@ -31,7 +31,7 @@ def serialize_json(value: ListConfigurationsInput) -> dict:
     if "filters" in value:
         import capo_ssm_quicksetup.types.filters_list
 
-        out["Filters"] = capo_ssm_quicksetup.types.filters_list.serialize_json(
+        out["Filters"] = capo_ssm_quicksetup.types.filters_list._serialize_json(
             value["filters"]
         )
     if "manager_arn" in value:

@@ -37,14 +37,14 @@ class ListEngagementGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementGroupsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEngagementGroupsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "readiness_level" in value:
         import capo_partnercentral_selling.types.readiness_level
 
         out["ReadinessLevel"] = (
-            capo_partnercentral_selling.types.readiness_level.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.readiness_level._serialize_aws_json_1_0(
                 value["readiness_level"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: ListEngagementGroupsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_group_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.engagement_group_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_group_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListEngagementGroupsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_group_identifiers
 
         out["EngagementGroupIdentifiers"] = (
-            capo_partnercentral_selling.types.engagement_group_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_group_identifiers._serialize_aws_json_1_0(
                 value["engagement_group_identifiers"]
             )
         )

@@ -19,13 +19,13 @@ class ListControlDomainInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListControlDomainInsightsResponse:
+def _deserialize_json(data: dict) -> ListControlDomainInsightsResponse:
     out: ListControlDomainInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("controlDomainInsights") is not None:
         import capo_auditmanager.types.control_domain_insights_list
 
         out["control_domain_insights"] = (
-            capo_auditmanager.types.control_domain_insights_list.deserialize_json(
+            capo_auditmanager.types.control_domain_insights_list._deserialize_json(
                 data["controlDomainInsights"]
             )
         )

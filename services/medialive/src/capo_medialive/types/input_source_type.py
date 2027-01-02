@@ -10,5 +10,5 @@ InputSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputSourceType:
+def _deserialize_json(data: str) -> InputSourceType:
     return cast(InputSourceType, data)

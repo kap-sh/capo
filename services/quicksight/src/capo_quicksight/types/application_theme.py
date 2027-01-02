@@ -26,13 +26,13 @@ class ApplicationTheme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationTheme) -> dict:
+def _serialize_json(value: ApplicationTheme) -> dict:
     out: dict = {}
     if "brand_color_palette" in value:
         import capo_quicksight.types.brand_color_palette
 
         out["BrandColorPalette"] = (
-            capo_quicksight.types.brand_color_palette.serialize_json(
+            capo_quicksight.types.brand_color_palette._serialize_json(
                 value["brand_color_palette"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ApplicationTheme) -> dict:
         import capo_quicksight.types.contextual_accent_palette
 
         out["ContextualAccentPalette"] = (
-            capo_quicksight.types.contextual_accent_palette.serialize_json(
+            capo_quicksight.types.contextual_accent_palette._serialize_json(
                 value["contextual_accent_palette"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ApplicationTheme) -> dict:
         import capo_quicksight.types.brand_element_style
 
         out["BrandElementStyle"] = (
-            capo_quicksight.types.brand_element_style.serialize_json(
+            capo_quicksight.types.brand_element_style._serialize_json(
                 value["brand_element_style"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicationTheme:
+def _deserialize_json(data: dict) -> ApplicationTheme:
     out: ApplicationTheme = {}  # type: ignore[typeddict-item]
     if data.get("BrandColorPalette") is not None:
         import capo_quicksight.types.brand_color_palette
 
         out["brand_color_palette"] = (
-            capo_quicksight.types.brand_color_palette.deserialize_json(
+            capo_quicksight.types.brand_color_palette._deserialize_json(
                 data["BrandColorPalette"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ApplicationTheme:
         import capo_quicksight.types.contextual_accent_palette
 
         out["contextual_accent_palette"] = (
-            capo_quicksight.types.contextual_accent_palette.deserialize_json(
+            capo_quicksight.types.contextual_accent_palette._deserialize_json(
                 data["ContextualAccentPalette"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ApplicationTheme:
         import capo_quicksight.types.brand_element_style
 
         out["brand_element_style"] = (
-            capo_quicksight.types.brand_element_style.deserialize_json(
+            capo_quicksight.types.brand_element_style._deserialize_json(
                 data["BrandElementStyle"]
             )
         )

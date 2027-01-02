@@ -14,7 +14,7 @@ class SubmitContainerStateChangeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubmitContainerStateChangeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SubmitContainerStateChangeResponse:
     out: SubmitContainerStateChangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("acknowledgment") is not None:
         out["acknowledgment"] = data["acknowledgment"]

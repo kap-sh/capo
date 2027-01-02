@@ -14,7 +14,7 @@ class DeleteStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteStackRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: DeleteStackRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteStackRequest) -> dict:
+def _serialize_cbor(value: DeleteStackRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

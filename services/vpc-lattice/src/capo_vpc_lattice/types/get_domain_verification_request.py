@@ -14,6 +14,6 @@ class GetDomainVerificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainVerificationRequest) -> dict:
+def _serialize_json(value: GetDomainVerificationRequest) -> dict:
     out: dict = {}
     return out

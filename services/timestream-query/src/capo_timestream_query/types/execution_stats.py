@@ -24,7 +24,7 @@ class ExecutionStats(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecutionStats:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionStats:
     out: ExecutionStats = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionTimeInMillis") is not None:
         out["execution_time_in_millis"] = data["ExecutionTimeInMillis"]

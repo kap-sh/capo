@@ -14,7 +14,7 @@ class ProbeInputFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbeInputFile) -> dict:
+def _serialize_json(value: ProbeInputFile) -> dict:
     out: dict = {}
     if "file_url" in value:
         out["fileUrl"] = value["file_url"]

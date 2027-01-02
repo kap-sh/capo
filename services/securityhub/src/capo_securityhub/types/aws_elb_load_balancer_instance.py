@@ -14,14 +14,14 @@ class AwsElbLoadBalancerInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerInstance) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerInstance) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerInstance:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerInstance:
     out: AwsElbLoadBalancerInstance = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]

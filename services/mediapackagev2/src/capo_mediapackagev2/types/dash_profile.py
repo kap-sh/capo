@@ -6,9 +6,9 @@ DashProfile: TypeAlias = Literal["DVB_DASH",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashProfile) -> str:
+def _serialize_json(value: DashProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashProfile:
+def _deserialize_json(data: str) -> DashProfile:
     return cast(DashProfile, data)

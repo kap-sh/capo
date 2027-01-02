@@ -82,7 +82,7 @@ class ProvisionedProductAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
     out: ProvisionedProductAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
         import capo_service_catalog.types.provisioned_product_status
 
         out["status"] = (
-            capo_service_catalog.types.provisioned_product_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
         import capo_service_catalog.types.created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("PhysicalId") is not None:
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisionedProductAttribute:
+def _deserialize_cbor(data: dict) -> ProvisionedProductAttribute:
     out: ProvisionedProductAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> ProvisionedProductAttribute:
         import capo_service_catalog.types.provisioned_product_status
 
         out["status"] = (
-            capo_service_catalog.types.provisioned_product_status.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_cbor(data: dict) -> ProvisionedProductAttribute:
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.created_time
 
-        out["created_time"] = capo_service_catalog.types.created_time.deserialize_cbor(
+        out["created_time"] = capo_service_catalog.types.created_time._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("IdempotencyToken") is not None:
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> ProvisionedProductAttribute:
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     if data.get("PhysicalId") is not None:
         out["physical_id"] = data["PhysicalId"]
     if data.get("ProductId") is not None:

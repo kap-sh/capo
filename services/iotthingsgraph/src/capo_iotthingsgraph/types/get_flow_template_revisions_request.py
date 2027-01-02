@@ -20,7 +20,7 @@ class GetFlowTemplateRevisionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFlowTemplateRevisionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFlowTemplateRevisionsRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "next_token" in value:

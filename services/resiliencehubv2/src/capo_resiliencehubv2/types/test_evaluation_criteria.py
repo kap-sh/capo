@@ -10,5 +10,5 @@ TestEvaluationCriteria: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestEvaluationCriteria:
+def _deserialize_json(data: str) -> TestEvaluationCriteria:
     return cast(TestEvaluationCriteria, data)

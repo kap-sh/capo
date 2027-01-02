@@ -17,27 +17,27 @@ class VideoBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoBlock) -> dict:
+def _serialize_json(value: VideoBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.video_format
 
-    out["format"] = capo_bedrock_runtime.types.video_format.serialize_json(
+    out["format"] = capo_bedrock_runtime.types.video_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_runtime.types.video_source
 
-    out["source"] = capo_bedrock_runtime.types.video_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.video_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> VideoBlock:
+def _deserialize_json(data: dict) -> VideoBlock:
     out: VideoBlock = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_runtime.types.video_format
 
-        out["format"] = capo_bedrock_runtime.types.video_format.deserialize_json(
+        out["format"] = capo_bedrock_runtime.types.video_format._deserialize_json(
             data["format"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> VideoBlock:
     if data.get("source") is not None:
         import capo_bedrock_runtime.types.video_source
 
-        out["source"] = capo_bedrock_runtime.types.video_source.deserialize_json(
+        out["source"] = capo_bedrock_runtime.types.video_source._deserialize_json(
             data["source"]
         )
     else:

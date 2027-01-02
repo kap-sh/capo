@@ -18,14 +18,14 @@ class CreateInstanceEventWindowResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateInstanceEventWindowResult:
+def _deserialize_ec2_query(el: Element) -> CreateInstanceEventWindowResult:
     out: CreateInstanceEventWindowResult = {}  # type: ignore[typeddict-item]
     child_instance_event_window = el.find("instanceEventWindow")
     if child_instance_event_window is not None:
         import capo_ec2.types.instance_event_window
 
         out["instance_event_window"] = (
-            capo_ec2.types.instance_event_window.deserialize_ec2_query(
+            capo_ec2.types.instance_event_window._deserialize_ec2_query(
                 child_instance_event_window
             )
         )

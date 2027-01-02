@@ -10,9 +10,9 @@ Fmp4TimedMetadataBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fmp4TimedMetadataBehavior) -> str:
+def _serialize_json(value: Fmp4TimedMetadataBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Fmp4TimedMetadataBehavior:
+def _deserialize_json(data: str) -> Fmp4TimedMetadataBehavior:
     return cast(Fmp4TimedMetadataBehavior, data)

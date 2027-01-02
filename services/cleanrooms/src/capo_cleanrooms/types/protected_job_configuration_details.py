@@ -24,12 +24,12 @@ ProtectedJobConfigurationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobConfigurationDetails:
+def _deserialize_json(data: dict) -> ProtectedJobConfigurationDetails:
     if data.get("directAnalysisConfigurationDetails") is not None:
         import capo_cleanrooms.types.protected_job_direct_analysis_configuration_details
 
         return {
-            "directAnalysisConfigurationDetails": capo_cleanrooms.types.protected_job_direct_analysis_configuration_details.deserialize_json(
+            "directAnalysisConfigurationDetails": capo_cleanrooms.types.protected_job_direct_analysis_configuration_details._deserialize_json(
                 data["directAnalysisConfigurationDetails"]
             )
         }

@@ -30,18 +30,20 @@ class DeploymentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentEvent:
+def _deserialize_json(data: dict) -> DeploymentEvent:
     out: DeploymentEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:
         import capo_appconfig.types.deployment_event_type
 
-        out["event_type"] = capo_appconfig.types.deployment_event_type.deserialize_json(
-            data["EventType"]
+        out["event_type"] = (
+            capo_appconfig.types.deployment_event_type._deserialize_json(
+                data["EventType"]
+            )
         )
     if data.get("TriggeredBy") is not None:
         import capo_appconfig.types.triggered_by
 
-        out["triggered_by"] = capo_appconfig.types.triggered_by.deserialize_json(
+        out["triggered_by"] = capo_appconfig.types.triggered_by._deserialize_json(
             data["TriggeredBy"]
         )
     if data.get("Description") is not None:
@@ -50,14 +52,14 @@ def deserialize_json(data: dict) -> DeploymentEvent:
         import capo_appconfig.types.action_invocations
 
         out["action_invocations"] = (
-            capo_appconfig.types.action_invocations.deserialize_json(
+            capo_appconfig.types.action_invocations._deserialize_json(
                 data["ActionInvocations"]
             )
         )
     if data.get("OccurredAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["occurred_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["occurred_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["OccurredAt"]
         )
     return out

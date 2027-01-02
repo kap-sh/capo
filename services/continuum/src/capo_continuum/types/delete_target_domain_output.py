@@ -16,7 +16,7 @@ class DeleteTargetDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTargetDomainOutput:
+def _deserialize_json(data: dict) -> DeleteTargetDomainOutput:
     out: DeleteTargetDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:
         out["target_domain_id"] = data["targetDomainId"]

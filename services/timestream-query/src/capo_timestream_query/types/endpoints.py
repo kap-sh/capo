@@ -9,12 +9,12 @@ Endpoints: TypeAlias = list["capo_timestream_query.types.endpoint.Endpoint"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> Endpoints:
+def _deserialize_aws_json_1_0(data: list) -> Endpoints:
     import capo_timestream_query.types.endpoint
 
     out: Endpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_timestream_query.types.endpoint.deserialize_aws_json_1_0(item))
+        out.append(capo_timestream_query.types.endpoint._deserialize_aws_json_1_0(item))
     return out

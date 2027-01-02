@@ -11,7 +11,7 @@ ProvisioningArtifactDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProvisioningArtifactDetails:
+def _deserialize_aws_json_1_1(data: list) -> ProvisioningArtifactDetails:
     import capo_service_catalog.types.provisioning_artifact_detail
 
     out: ProvisioningArtifactDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProvisioningArtifactDetails:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ProvisioningArtifactDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProvisioningArtifactDetails:
+def _deserialize_cbor(data: list) -> ProvisioningArtifactDetails:
     import capo_service_catalog.types.provisioning_artifact_detail
 
     out: ProvisioningArtifactDetails = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ProvisioningArtifactDetails:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_cbor(
                 item
             )
         )

@@ -11,12 +11,12 @@ MemberAccounts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberAccounts:
+def _deserialize_json(data: list) -> MemberAccounts:
     import capo_notifications.types.member_account
 
     out: MemberAccounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_notifications.types.member_account.deserialize_json(item))
+        out.append(capo_notifications.types.member_account._deserialize_json(item))
     return out

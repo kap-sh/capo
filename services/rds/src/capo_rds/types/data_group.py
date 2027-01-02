@@ -62,7 +62,7 @@ class DataGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataGroup:
+def _deserialize_query(el: Element) -> DataGroup:
     out: DataGroup = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")
     if child_db_cluster_identifier is not None:
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> DataGroup:
         import capo_rds.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
+            capo_rds.types.encryption_context_map._deserialize_query(
                 child_additional_encryption_context
             )
         )
@@ -97,7 +97,9 @@ def deserialize_query(el: Element) -> DataGroup:
     if child_status is not None:
         import capo_rds.types.data_group_status
 
-        out["status"] = capo_rds.types.data_group_status.deserialize_query(child_status)
+        out["status"] = capo_rds.types.data_group_status._deserialize_query(
+            child_status
+        )
     child_endpoint = el.find("Endpoint")
     if child_endpoint is not None:
         out["endpoint"] = str(child_endpoint.text or "")
@@ -111,12 +113,12 @@ def deserialize_query(el: Element) -> DataGroup:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_data_group_create_time = el.find("DataGroupCreateTime")
     if child_data_group_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["data_group_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["data_group_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_data_group_create_time
         )
     child_storage_encryption_type = el.find("StorageEncryptionType")
@@ -124,7 +126,7 @@ def deserialize_query(el: Element) -> DataGroup:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )

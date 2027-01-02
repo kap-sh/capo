@@ -31,12 +31,12 @@ class StartCodegenJobData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodegenJobData) -> dict:
+def _serialize_json(value: StartCodegenJobData) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_job_render_config
 
     out["renderConfig"] = (
-        capo_amplifyuibuilder.types.codegen_job_render_config.serialize_json(
+        capo_amplifyuibuilder.types.codegen_job_render_config._serialize_json(
             value["render_config"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: StartCodegenJobData) -> dict:
         import capo_amplifyuibuilder.types.codegen_job_generic_data_schema
 
         out["genericDataSchema"] = (
-            capo_amplifyuibuilder.types.codegen_job_generic_data_schema.serialize_json(
+            capo_amplifyuibuilder.types.codegen_job_generic_data_schema._serialize_json(
                 value["generic_data_schema"]
             )
         )
@@ -54,12 +54,12 @@ def serialize_json(value: StartCodegenJobData) -> dict:
         import capo_amplifyuibuilder.types.codegen_feature_flags
 
         out["features"] = (
-            capo_amplifyuibuilder.types.codegen_feature_flags.serialize_json(
+            capo_amplifyuibuilder.types.codegen_feature_flags._serialize_json(
                 value["features"]
             )
         )
     if "tags" in value:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._serialize_json(value["tags"])
     return out

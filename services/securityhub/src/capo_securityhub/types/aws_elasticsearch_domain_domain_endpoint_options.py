@@ -19,7 +19,7 @@ class AwsElasticsearchDomainDomainEndpointOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainDomainEndpointOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainDomainEndpointOptions) -> dict:
     out: dict = {}
     if "enforce_https" in value:
         out["EnforceHTTPS"] = value["enforce_https"]
@@ -28,7 +28,7 @@ def serialize_json(value: AwsElasticsearchDomainDomainEndpointOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainDomainEndpointOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainDomainEndpointOptions:
     out: AwsElasticsearchDomainDomainEndpointOptions = {}  # type: ignore[typeddict-item]
     if data.get("EnforceHTTPS") is not None:
         out["enforce_https"] = data["EnforceHTTPS"]

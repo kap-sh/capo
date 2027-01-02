@@ -31,13 +31,13 @@ class GetProxyConfigurationContentsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
+def _deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
     out: GetProxyConfigurationContentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationFileContents") is not None:
         import capo_elb_proxy.types.configuration_file_bytes
 
         out["configuration_file_contents"] = (
-            capo_elb_proxy.types.configuration_file_bytes.deserialize_cbor(
+            capo_elb_proxy.types.configuration_file_bytes._deserialize_cbor(
                 data["configurationFileContents"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
         import capo_elb_proxy.types.configuration_archive_bytes
 
         out["configuration_archive_contents"] = (
-            capo_elb_proxy.types.configuration_archive_bytes.deserialize_cbor(
+            capo_elb_proxy.types.configuration_archive_bytes._deserialize_cbor(
                 data["configurationArchiveContents"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
         import capo_elb_proxy.types.configuration_metadata
 
         out["configuration_metadata"] = (
-            capo_elb_proxy.types.configuration_metadata.deserialize_cbor(
+            capo_elb_proxy.types.configuration_metadata._deserialize_cbor(
                 data["configurationMetadata"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
     return out
 
 
-def redact_sensitive(value: GetProxyConfigurationContentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProxyConfigurationContentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_file_contents" in value:
         out["configuration_file_contents"] = "*** Sensitive Data Redacted ***"

@@ -63,13 +63,13 @@ class UpdateCloudWatchAlarmTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCloudWatchAlarmTemplateRequest) -> dict:
+def _serialize_json(value: UpdateCloudWatchAlarmTemplateRequest) -> dict:
     out: dict = {}
     if "comparison_operator" in value:
         import capo_medialive.types.cloud_watch_alarm_template_comparison_operator
 
         out["comparisonOperator"] = (
-            capo_medialive.types.cloud_watch_alarm_template_comparison_operator.serialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_comparison_operator._serialize_json(
                 value["comparison_operator"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: UpdateCloudWatchAlarmTemplateRequest) -> dict:
         import capo_medialive.types.cloud_watch_alarm_template_statistic
 
         out["statistic"] = (
-            capo_medialive.types.cloud_watch_alarm_template_statistic.serialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_statistic._serialize_json(
                 value["statistic"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: UpdateCloudWatchAlarmTemplateRequest) -> dict:
         import capo_medialive.types.cloud_watch_alarm_template_target_resource_type
 
         out["targetResourceType"] = (
-            capo_medialive.types.cloud_watch_alarm_template_target_resource_type.serialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_target_resource_type._serialize_json(
                 value["target_resource_type"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: UpdateCloudWatchAlarmTemplateRequest) -> dict:
         import capo_medialive.types.cloud_watch_alarm_template_treat_missing_data
 
         out["treatMissingData"] = (
-            capo_medialive.types.cloud_watch_alarm_template_treat_missing_data.serialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_treat_missing_data._serialize_json(
                 value["treat_missing_data"]
             )
         )

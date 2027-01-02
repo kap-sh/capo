@@ -22,13 +22,13 @@ class BatchImportEvidenceToAssessmentControlError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlError:
+def _deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlError:
     out: BatchImportEvidenceToAssessmentControlError = {}  # type: ignore[typeddict-item]
     if data.get("manualEvidence") is not None:
         import capo_auditmanager.types.manual_evidence
 
         out["manual_evidence"] = (
-            capo_auditmanager.types.manual_evidence.deserialize_json(
+            capo_auditmanager.types.manual_evidence._deserialize_json(
                 data["manualEvidence"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlError:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchImportEvidenceToAssessmentControlError,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -47,7 +47,7 @@ def redact_sensitive(
         import capo_auditmanager.types.manual_evidence
 
         out["manual_evidence"] = (
-            capo_auditmanager.types.manual_evidence.redact_sensitive(
+            capo_auditmanager.types.manual_evidence._redact_sensitive(
                 value["manual_evidence"]
             )
         )

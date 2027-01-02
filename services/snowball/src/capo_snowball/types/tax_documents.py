@@ -13,42 +13,44 @@ class TaxDocuments(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaxDocuments) -> dict:
+def _serialize_aws_json_1_1(value: TaxDocuments) -> dict:
     out: dict = {}
     if "ind" in value:
         import capo_snowball.types.ind_tax_documents
 
-        out["IND"] = capo_snowball.types.ind_tax_documents.serialize_aws_json_1_1(
+        out["IND"] = capo_snowball.types.ind_tax_documents._serialize_aws_json_1_1(
             value["ind"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaxDocuments:
+def _deserialize_aws_json_1_1(data: dict) -> TaxDocuments:
     out: TaxDocuments = {}  # type: ignore[typeddict-item]
     if data.get("IND") is not None:
         import capo_snowball.types.ind_tax_documents
 
-        out["ind"] = capo_snowball.types.ind_tax_documents.deserialize_aws_json_1_1(
+        out["ind"] = capo_snowball.types.ind_tax_documents._deserialize_aws_json_1_1(
             data["IND"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaxDocuments) -> dict:
+def _serialize_cbor(value: TaxDocuments) -> dict:
     out: dict = {}
     if "ind" in value:
         import capo_snowball.types.ind_tax_documents
 
-        out["IND"] = capo_snowball.types.ind_tax_documents.serialize_cbor(value["ind"])
+        out["IND"] = capo_snowball.types.ind_tax_documents._serialize_cbor(value["ind"])
     return out
 
 
-def deserialize_cbor(data: dict) -> TaxDocuments:
+def _deserialize_cbor(data: dict) -> TaxDocuments:
     out: TaxDocuments = {}  # type: ignore[typeddict-item]
     if data.get("IND") is not None:
         import capo_snowball.types.ind_tax_documents
 
-        out["ind"] = capo_snowball.types.ind_tax_documents.deserialize_cbor(data["IND"])
+        out["ind"] = capo_snowball.types.ind_tax_documents._deserialize_cbor(
+            data["IND"]
+        )
     return out

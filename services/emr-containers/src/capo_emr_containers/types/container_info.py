@@ -19,7 +19,7 @@ ContainerInfo: TypeAlias = ContainerInfoEksInfoMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerInfo) -> dict:
+def _serialize_json(value: ContainerInfo) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContainerInfo: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ContainerInfo) -> dict:
         import capo_emr_containers.types.eks_info
 
         return {
-            "eksInfo": capo_emr_containers.types.eks_info.serialize_json(
+            "eksInfo": capo_emr_containers.types.eks_info._serialize_json(
                 value["eksInfo"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ContainerInfo) -> dict:
         raise SerializationError("ContainerInfo: no variant present")
 
 
-def deserialize_json(data: dict) -> ContainerInfo:
+def _deserialize_json(data: dict) -> ContainerInfo:
     if data.get("eksInfo") is not None:
         import capo_emr_containers.types.eks_info
 
         return {
-            "eksInfo": capo_emr_containers.types.eks_info.deserialize_json(
+            "eksInfo": capo_emr_containers.types.eks_info._deserialize_json(
                 data["eksInfo"]
             )
         }

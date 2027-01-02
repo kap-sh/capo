@@ -16,13 +16,13 @@ class CreateGameSessionQueueOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGameSessionQueueOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGameSessionQueueOutput:
     out: CreateGameSessionQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueue") is not None:
         import capo_gamelift.types.game_session_queue
 
         out["game_session_queue"] = (
-            capo_gamelift.types.game_session_queue.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_queue._deserialize_aws_json_1_1(
                 data["GameSessionQueue"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGameSessionQueueOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateGameSessionQueueOutput:
+def _deserialize_cbor(data: dict) -> CreateGameSessionQueueOutput:
     out: CreateGameSessionQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueue") is not None:
         import capo_gamelift.types.game_session_queue
 
         out["game_session_queue"] = (
-            capo_gamelift.types.game_session_queue.deserialize_cbor(
+            capo_gamelift.types.game_session_queue._deserialize_cbor(
                 data["GameSessionQueue"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGameSessionQueueOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGameSessionQueueOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_session_queue" in value:
         import capo_gamelift.types.game_session_queue
 
         out["game_session_queue"] = (
-            capo_gamelift.types.game_session_queue.redact_sensitive(
+            capo_gamelift.types.game_session_queue._redact_sensitive(
                 value["game_session_queue"]
             )
         )

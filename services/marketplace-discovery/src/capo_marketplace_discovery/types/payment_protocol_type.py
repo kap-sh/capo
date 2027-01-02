@@ -7,5 +7,5 @@ PaymentProtocolType: TypeAlias = Literal["X402",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PaymentProtocolType:
+def _deserialize_json(data: str) -> PaymentProtocolType:
     return cast(PaymentProtocolType, data)

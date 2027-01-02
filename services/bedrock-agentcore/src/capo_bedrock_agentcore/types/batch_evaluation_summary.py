@@ -59,7 +59,7 @@ class BatchEvaluationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchEvaluationSummary:
+def _deserialize_json(data: dict) -> BatchEvaluationSummary:
     out: BatchEvaluationSummary = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:
         out["batch_evaluation_id"] = data["batchEvaluationId"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> BatchEvaluationSummary:
         import capo_bedrock_agentcore.types.batch_evaluation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.batch_evaluation_status.deserialize_json(
+            capo_bedrock_agentcore.types.batch_evaluation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -104,21 +104,21 @@ def deserialize_json(data: dict) -> BatchEvaluationSummary:
         import capo_bedrock_agentcore.types.evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore.types.evaluator_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_list._deserialize_json(
                 data["evaluators"]
             )
         )
     if data.get("insights") is not None:
         import capo_bedrock_agentcore.types.insight_list
 
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.deserialize_json(
+        out["insights"] = capo_bedrock_agentcore.types.insight_list._deserialize_json(
             data["insights"]
         )
     if data.get("evaluationResults") is not None:
         import capo_bedrock_agentcore.types.evaluation_job_results
 
         out["evaluation_results"] = (
-            capo_bedrock_agentcore.types.evaluation_job_results.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_job_results._deserialize_json(
                 data["evaluationResults"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> BatchEvaluationSummary:
         import capo_bedrock_agentcore.types.error_details_list
 
         out["error_details"] = (
-            capo_bedrock_agentcore.types.error_details_list.deserialize_json(
+            capo_bedrock_agentcore.types.error_details_list._deserialize_json(
                 data["errorDetails"]
             )
         )

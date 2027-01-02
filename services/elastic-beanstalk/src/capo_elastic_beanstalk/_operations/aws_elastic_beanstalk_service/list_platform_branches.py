@@ -44,7 +44,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult:
     root = fromstring(response.read())
     result = root.find("ListPlatformBranchesResult")
-    out: capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult = capo_elastic_beanstalk.types.list_platform_branches_result.deserialize_query(
+    out: capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult = capo_elastic_beanstalk.types.list_platform_branches_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult:
     root = fromstring(await response.aread())
     result = root.find("ListPlatformBranchesResult")
-    out: capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult = capo_elastic_beanstalk.types.list_platform_branches_result.deserialize_query(
+    out: capo_elastic_beanstalk.types.list_platform_branches_result.ListPlatformBranchesResult = capo_elastic_beanstalk.types.list_platform_branches_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListPlatformBranches"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.list_platform_branches_request.serialize_query(
+    capo_elastic_beanstalk.types.list_platform_branches_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -14,13 +14,13 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfiguration) -> dict:
+def _serialize_json(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     out["fixtureId"] = value["fixture_id"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSourceConfiguration:
+def _deserialize_json(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fixtureId") is not None:
         out["fixture_id"] = data["fixtureId"]

@@ -11,19 +11,19 @@ ActiveInstanceSet: TypeAlias = list["capo_ec2.types.active_instance.ActiveInstan
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ActiveInstanceSet:
+def _deserialize_ec2_query(el: Element) -> ActiveInstanceSet:
     import capo_ec2.types.active_instance
 
     out: ActiveInstanceSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.active_instance.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.active_instance._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ActiveInstanceSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ActiveInstanceSet:
     import capo_ec2.types.active_instance
 
     out: ActiveInstanceSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.active_instance.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.active_instance._deserialize_ec2_query(child))
     return out

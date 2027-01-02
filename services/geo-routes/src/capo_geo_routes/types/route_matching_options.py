@@ -22,7 +22,7 @@ class RouteMatchingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatchingOptions) -> dict:
+def _serialize_json(value: RouteMatchingOptions) -> dict:
     out: dict = {}
     if "name_hint" in value:
         out["NameHint"] = value["name_hint"]
@@ -31,13 +31,13 @@ def serialize_json(value: RouteMatchingOptions) -> dict:
     if "strategy" in value:
         import capo_geo_routes.types.matching_strategy
 
-        out["Strategy"] = capo_geo_routes.types.matching_strategy.serialize_json(
+        out["Strategy"] = capo_geo_routes.types.matching_strategy._serialize_json(
             value["strategy"]
         )
     return out
 
 
-def redact_sensitive(value: RouteMatchingOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatchingOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name_hint" in value:
         out["name_hint"] = "*** Sensitive Data Redacted ***"

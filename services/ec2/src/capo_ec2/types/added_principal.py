@@ -26,13 +26,13 @@ class AddedPrincipal(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AddedPrincipal:
+def _deserialize_ec2_query(el: Element) -> AddedPrincipal:
     out: AddedPrincipal = {}  # type: ignore[typeddict-item]
     child_principal_type = el.find("principalType")
     if child_principal_type is not None:
         import capo_ec2.types.principal_type
 
-        out["principal_type"] = capo_ec2.types.principal_type.deserialize_ec2_query(
+        out["principal_type"] = capo_ec2.types.principal_type._deserialize_ec2_query(
             child_principal_type
         )
     child_principal = el.find("principal")
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> AddedPrincipal:
     if child_permission_type is not None:
         import capo_ec2.types.permission_type
 
-        out["permission_type"] = capo_ec2.types.permission_type.deserialize_ec2_query(
+        out["permission_type"] = capo_ec2.types.permission_type._deserialize_ec2_query(
             child_permission_type
         )
     return out

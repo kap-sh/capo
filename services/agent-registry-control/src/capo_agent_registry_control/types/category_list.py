@@ -9,5 +9,5 @@ CategoryList: TypeAlias = list["capo_agent_registry_control.types.category.Categ
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryList) -> list:
+def _serialize_json(value: CategoryList) -> list:
     return list(value)

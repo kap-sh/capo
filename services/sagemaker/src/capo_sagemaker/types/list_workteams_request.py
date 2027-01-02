@@ -28,20 +28,20 @@ class ListWorkteamsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWorkteamsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListWorkteamsRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_sagemaker.types.list_workteams_sort_by_options
 
         out["SortBy"] = (
-            capo_sagemaker.types.list_workteams_sort_by_options.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_workteams_sort_by_options._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "name_contains" in value:

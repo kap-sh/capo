@@ -17,9 +17,9 @@ DashRoleAudio: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashRoleAudio) -> str:
+def _serialize_json(value: DashRoleAudio) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashRoleAudio:
+def _deserialize_json(data: str) -> DashRoleAudio:
     return cast(DashRoleAudio, data)

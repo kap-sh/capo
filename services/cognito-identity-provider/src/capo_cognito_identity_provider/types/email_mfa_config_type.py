@@ -21,7 +21,7 @@ class EmailMfaConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmailMfaConfigType) -> dict:
+def _serialize_aws_json_1_1(value: EmailMfaConfigType) -> dict:
     out: dict = {}
     if "message" in value:
         out["Message"] = value["message"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: EmailMfaConfigType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EmailMfaConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> EmailMfaConfigType:
     out: EmailMfaConfigType = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

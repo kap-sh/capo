@@ -19,7 +19,7 @@ class ListPhoneNumbersV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPhoneNumbersV2Response:
+def _deserialize_json(data: dict) -> ListPhoneNumbersV2Response:
     out: ListPhoneNumbersV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListPhoneNumbersV2Response:
         import capo_connect.types.list_phone_numbers_summary_list
 
         out["list_phone_numbers_summary_list"] = (
-            capo_connect.types.list_phone_numbers_summary_list.deserialize_json(
+            capo_connect.types.list_phone_numbers_summary_list._deserialize_json(
                 data["ListPhoneNumbersSummaryList"]
             )
         )

@@ -27,7 +27,7 @@ ModifyCapacityReservationResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyCapacityReservationResult:
+def _deserialize_ec2_query(el: Element) -> ModifyCapacityReservationResult:
     out: ModifyCapacityReservationResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> ModifyCapacityReservationResult:
         import capo_ec2.types.capacity_reservation_adjustment_status
 
         out["adjustment_status"] = (
-            capo_ec2.types.capacity_reservation_adjustment_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_adjustment_status._deserialize_ec2_query(
                 child_adjustment_status
             )
         )
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> ModifyCapacityReservationResult:
         import capo_ec2.types.capacity_reservation_adjustment_details
 
         out["adjustment_details"] = (
-            capo_ec2.types.capacity_reservation_adjustment_details.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_adjustment_details._deserialize_ec2_query(
                 child_adjustment_details
             )
         )

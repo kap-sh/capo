@@ -26,12 +26,12 @@ class ServerSideEncryptionRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ServerSideEncryptionRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ServerSideEncryptionRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "apply_server_side_encryption_by_default" in value:
         import capo_s3.types.server_side_encryption_by_default
 
-        capo_s3.types.server_side_encryption_by_default.serialize_xml(
+        capo_s3.types.server_side_encryption_by_default._serialize_xml(
             value["apply_server_side_encryption_by_default"],
             el,
             "ApplyServerSideEncryptionByDefault",
@@ -43,12 +43,12 @@ def serialize_xml(value: ServerSideEncryptionRule, parent: Element, tag: str) ->
     if "blocked_encryption_types" in value:
         import capo_s3.types.blocked_encryption_types
 
-        capo_s3.types.blocked_encryption_types.serialize_xml(
+        capo_s3.types.blocked_encryption_types._serialize_xml(
             value["blocked_encryption_types"], el, "BlockedEncryptionTypes"
         )
 
 
-def deserialize_xml(el: Element) -> ServerSideEncryptionRule:
+def _deserialize_xml(el: Element) -> ServerSideEncryptionRule:
     out: ServerSideEncryptionRule = {}  # type: ignore[typeddict-item]
     child_apply_server_side_encryption_by_default = el.find(
         "ApplyServerSideEncryptionByDefault"
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> ServerSideEncryptionRule:
         import capo_s3.types.server_side_encryption_by_default
 
         out["apply_server_side_encryption_by_default"] = (
-            capo_s3.types.server_side_encryption_by_default.deserialize_xml(
+            capo_s3.types.server_side_encryption_by_default._deserialize_xml(
                 child_apply_server_side_encryption_by_default
             )
         )
@@ -71,20 +71,20 @@ def deserialize_xml(el: Element) -> ServerSideEncryptionRule:
         import capo_s3.types.blocked_encryption_types
 
         out["blocked_encryption_types"] = (
-            capo_s3.types.blocked_encryption_types.deserialize_xml(
+            capo_s3.types.blocked_encryption_types._deserialize_xml(
                 child_blocked_encryption_types
             )
         )
     return out
 
 
-def redact_sensitive(value: ServerSideEncryptionRule) -> dict[str, Any]:
+def _redact_sensitive(value: ServerSideEncryptionRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apply_server_side_encryption_by_default" in value:
         import capo_s3.types.server_side_encryption_by_default
 
         out["apply_server_side_encryption_by_default"] = (
-            capo_s3.types.server_side_encryption_by_default.redact_sensitive(
+            capo_s3.types.server_side_encryption_by_default._redact_sensitive(
                 value["apply_server_side_encryption_by_default"]
             )
         )

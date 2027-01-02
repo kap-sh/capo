@@ -9,9 +9,9 @@ SharedLabels: TypeAlias = list["capo_workdocs.types.shared_label.SharedLabel"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedLabels) -> list:
+def _serialize_json(value: SharedLabels) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SharedLabels:
+def _deserialize_json(data: list) -> SharedLabels:
     return [item for item in data if item is not None]

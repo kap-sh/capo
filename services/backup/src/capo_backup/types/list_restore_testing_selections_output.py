@@ -18,7 +18,7 @@ class ListRestoreTestingSelectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRestoreTestingSelectionsOutput:
+def _deserialize_json(data: dict) -> ListRestoreTestingSelectionsOutput:
     out: ListRestoreTestingSelectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListRestoreTestingSelectionsOutput:
         import capo_backup.types.restore_testing_selections
 
         out["restore_testing_selections"] = (
-            capo_backup.types.restore_testing_selections.deserialize_json(
+            capo_backup.types.restore_testing_selections._deserialize_json(
                 data["RestoreTestingSelections"]
             )
         )

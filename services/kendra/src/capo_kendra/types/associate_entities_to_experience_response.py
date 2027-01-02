@@ -16,13 +16,13 @@ class AssociateEntitiesToExperienceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateEntitiesToExperienceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateEntitiesToExperienceResponse:
     out: AssociateEntitiesToExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntityList") is not None:
         import capo_kendra.types.associate_entities_to_experience_failed_entity_list
 
         out["failed_entity_list"] = (
-            capo_kendra.types.associate_entities_to_experience_failed_entity_list.deserialize_aws_json_1_1(
+            capo_kendra.types.associate_entities_to_experience_failed_entity_list._deserialize_aws_json_1_1(
                 data["FailedEntityList"]
             )
         )

@@ -19,13 +19,13 @@ class ListAppComponentCompliancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppComponentCompliancesResponse:
+def _deserialize_json(data: dict) -> ListAppComponentCompliancesResponse:
     out: ListAppComponentCompliancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentCompliances") is not None:
         import capo_resiliencehub.types.component_compliances_list
 
         out["component_compliances"] = (
-            capo_resiliencehub.types.component_compliances_list.deserialize_json(
+            capo_resiliencehub.types.component_compliances_list._deserialize_json(
                 data["componentCompliances"]
             )
         )

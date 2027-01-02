@@ -11,7 +11,7 @@ class Roi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Roi:
+def _deserialize_json(data: dict) -> Roi:
     out: Roi = {}  # type: ignore[typeddict-item]
     if data.get("estimate") is not None:
         out["estimate"] = data["estimate"]

@@ -14,7 +14,7 @@ class DeleteAlarmMuteRuleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAlarmMuteRuleInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAlarmMuteRuleInput) -> dict:
     out: dict = {}
     if "alarm_mute_rule_name" in value:
         out["AlarmMuteRuleName"] = value["alarm_mute_rule_name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_0(value: DeleteAlarmMuteRuleInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteAlarmMuteRuleInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAlarmMuteRuleInput) -> dict:
+def _serialize_cbor(value: DeleteAlarmMuteRuleInput) -> dict:
     out: dict = {}
     if "alarm_mute_rule_name" in value:
         out["AlarmMuteRuleName"] = value["alarm_mute_rule_name"]

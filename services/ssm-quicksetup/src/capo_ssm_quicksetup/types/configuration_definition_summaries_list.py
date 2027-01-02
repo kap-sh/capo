@@ -11,7 +11,7 @@ ConfigurationDefinitionSummariesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationDefinitionSummariesList:
+def _deserialize_json(data: list) -> ConfigurationDefinitionSummariesList:
     import capo_ssm_quicksetup.types.configuration_definition_summary
 
     out: ConfigurationDefinitionSummariesList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfigurationDefinitionSummariesList:
         if item is None:
             continue
         out.append(
-            capo_ssm_quicksetup.types.configuration_definition_summary.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_definition_summary._deserialize_json(
                 item
             )
         )

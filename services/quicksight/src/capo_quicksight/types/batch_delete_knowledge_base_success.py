@@ -17,7 +17,7 @@ class BatchDeleteKnowledgeBaseSuccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseSuccess:
+def _deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseSuccess:
     out: BatchDeleteKnowledgeBaseSuccess = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["KnowledgeBaseId"]

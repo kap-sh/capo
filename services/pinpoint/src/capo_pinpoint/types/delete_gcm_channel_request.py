@@ -14,6 +14,6 @@ class DeleteGcmChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGcmChannelRequest) -> dict:
+def _serialize_json(value: DeleteGcmChannelRequest) -> dict:
     out: dict = {}
     return out

@@ -11,20 +11,20 @@ EdgeDeploymentModelConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeDeploymentModelConfigs) -> list:
+def _serialize_aws_json_1_1(value: EdgeDeploymentModelConfigs) -> list:
     import capo_sagemaker.types.edge_deployment_model_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.edge_deployment_model_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_model_config._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EdgeDeploymentModelConfigs:
+def _deserialize_aws_json_1_1(data: list) -> EdgeDeploymentModelConfigs:
     import capo_sagemaker.types.edge_deployment_model_config
 
     out: EdgeDeploymentModelConfigs = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> EdgeDeploymentModelConfigs:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.edge_deployment_model_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_model_config._deserialize_aws_json_1_1(
                 item
             )
         )

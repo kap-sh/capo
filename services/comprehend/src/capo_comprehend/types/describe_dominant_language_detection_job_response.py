@@ -16,7 +16,7 @@ class DescribeDominantLanguageDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeDominantLanguageDetectionJobResponse:
     out: DescribeDominantLanguageDetectionJobResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_comprehend.types.dominant_language_detection_job_properties
 
         out["dominant_language_detection_job_properties"] = (
-            capo_comprehend.types.dominant_language_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.dominant_language_detection_job_properties._deserialize_aws_json_1_1(
                 data["DominantLanguageDetectionJobProperties"]
             )
         )
@@ -32,13 +32,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDominantLanguageDetectionJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeDominantLanguageDetectionJobResponse:
     out: DescribeDominantLanguageDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DominantLanguageDetectionJobProperties") is not None:
         import capo_comprehend.types.dominant_language_detection_job_properties
 
         out["dominant_language_detection_job_properties"] = (
-            capo_comprehend.types.dominant_language_detection_job_properties.deserialize_cbor(
+            capo_comprehend.types.dominant_language_detection_job_properties._deserialize_cbor(
                 data["DominantLanguageDetectionJobProperties"]
             )
         )

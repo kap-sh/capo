@@ -28,11 +28,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_mailmanager.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_mailmanager.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mailmanager.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_mailmanager.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_mailmanager.types.delete_addon_subscription_request.serialize_cbor(input_)
+        capo_mailmanager.types.delete_addon_subscription_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

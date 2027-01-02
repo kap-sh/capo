@@ -10,9 +10,9 @@ Ec2MarketType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2MarketType) -> str:
+def _serialize_json(value: Ec2MarketType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ec2MarketType:
+def _deserialize_json(data: str) -> Ec2MarketType:
     return cast(Ec2MarketType, data)

@@ -15,13 +15,13 @@ class GetMulticastGroupSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMulticastGroupSessionResponse:
+def _deserialize_json(data: dict) -> GetMulticastGroupSessionResponse:
     out: GetMulticastGroupSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoRaWAN") is not None:
         import capo_iot_wireless.types.lo_ra_wan_multicast_session
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_multicast_session.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_multicast_session._deserialize_json(
                 data["LoRaWAN"]
             )
         )

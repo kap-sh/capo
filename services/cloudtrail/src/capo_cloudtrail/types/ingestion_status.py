@@ -26,13 +26,13 @@ class IngestionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IngestionStatus:
+def _deserialize_aws_json_1_1(data: dict) -> IngestionStatus:
     out: IngestionStatus = {}  # type: ignore[typeddict-item]
     if data.get("LatestIngestionSuccessTime") is not None:
         import capo_cloudtrail.types.date
 
         out["latest_ingestion_success_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestIngestionSuccessTime"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> IngestionStatus:
         import capo_cloudtrail.types.date
 
         out["latest_ingestion_attempt_time"] = (
-            capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.date._deserialize_aws_json_1_1(
                 data["LatestIngestionAttemptTime"]
             )
         )

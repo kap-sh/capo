@@ -28,11 +28,11 @@ class InvokeActStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeActStepRequest) -> dict:
+def _serialize_json(value: InvokeActStepRequest) -> dict:
     out: dict = {}
     import capo_nova_act.types.call_results
 
-    out["callResults"] = capo_nova_act.types.call_results.serialize_json(
+    out["callResults"] = capo_nova_act.types.call_results._serialize_json(
         value["call_results"]
     )
     if "previous_step_id" in value:
@@ -40,12 +40,12 @@ def serialize_json(value: InvokeActStepRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InvokeActStepRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeActStepRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "call_results" in value:
         import capo_nova_act.types.call_results
 
-        out["call_results"] = capo_nova_act.types.call_results.redact_sensitive(
+        out["call_results"] = capo_nova_act.types.call_results._redact_sensitive(
             value["call_results"]
         )
     return out

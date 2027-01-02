@@ -38,7 +38,7 @@ class RecoveryInstanceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceProperties:
+def _deserialize_json(data: dict) -> RecoveryInstanceProperties:
     out: RecoveryInstanceProperties = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdatedDateTime") is not None:
         out["last_updated_date_time"] = data["lastUpdatedDateTime"]
@@ -46,26 +46,26 @@ def deserialize_json(data: dict) -> RecoveryInstanceProperties:
         import capo_drs.types.identification_hints
 
         out["identification_hints"] = (
-            capo_drs.types.identification_hints.deserialize_json(
+            capo_drs.types.identification_hints._deserialize_json(
                 data["identificationHints"]
             )
         )
     if data.get("networkInterfaces") is not None:
         import capo_drs.types.network_interfaces
 
-        out["network_interfaces"] = capo_drs.types.network_interfaces.deserialize_json(
+        out["network_interfaces"] = capo_drs.types.network_interfaces._deserialize_json(
             data["networkInterfaces"]
         )
     if data.get("disks") is not None:
         import capo_drs.types.recovery_instance_disks
 
-        out["disks"] = capo_drs.types.recovery_instance_disks.deserialize_json(
+        out["disks"] = capo_drs.types.recovery_instance_disks._deserialize_json(
             data["disks"]
         )
     if data.get("cpus") is not None:
         import capo_drs.types.cpus
 
-        out["cpus"] = capo_drs.types.cpus.deserialize_json(data["cpus"])
+        out["cpus"] = capo_drs.types.cpus._deserialize_json(data["cpus"])
     if data.get("ramBytes") is not None:
         out["ram_bytes"] = data["ramBytes"]
     else:
@@ -73,5 +73,5 @@ def deserialize_json(data: dict) -> RecoveryInstanceProperties:
     if data.get("os") is not None:
         import capo_drs.types.os
 
-        out["os"] = capo_drs.types.os.deserialize_json(data["os"])
+        out["os"] = capo_drs.types.os._deserialize_json(data["os"])
     return out

@@ -19,13 +19,13 @@ class ListThirdPartyCostsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListThirdPartyCostsResponse:
+def _deserialize_json(data: dict) -> ListThirdPartyCostsResponse:
     out: ListThirdPartyCostsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_appmonetization.types.third_party_cost_item_list
 
         out["items"] = (
-            capo_appmonetization.types.third_party_cost_item_list.deserialize_json(
+            capo_appmonetization.types.third_party_cost_item_list._deserialize_json(
                 data["items"]
             )
         )

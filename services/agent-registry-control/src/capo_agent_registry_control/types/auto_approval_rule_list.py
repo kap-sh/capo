@@ -11,18 +11,18 @@ AutoApprovalRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoApprovalRuleList) -> list:
+def _serialize_json(value: AutoApprovalRuleList) -> list:
     import capo_agent_registry_control.types.auto_approval_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_agent_registry_control.types.auto_approval_rule.serialize_json(item)
+            capo_agent_registry_control.types.auto_approval_rule._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AutoApprovalRuleList:
+def _deserialize_json(data: list) -> AutoApprovalRuleList:
     import capo_agent_registry_control.types.auto_approval_rule
 
     out: AutoApprovalRuleList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AutoApprovalRuleList:
         if item is None:
             continue
         out.append(
-            capo_agent_registry_control.types.auto_approval_rule.deserialize_json(item)
+            capo_agent_registry_control.types.auto_approval_rule._deserialize_json(item)
         )
     return out

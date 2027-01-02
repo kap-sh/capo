@@ -14,25 +14,25 @@ class DomainMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DomainMatch) -> dict:
+def _serialize_aws_json_1_0(value: DomainMatch) -> dict:
     out: dict = {}
     import capo_network_firewall.types.tls_inspection_domains
 
     out["Domains"] = (
-        capo_network_firewall.types.tls_inspection_domains.serialize_aws_json_1_0(
+        capo_network_firewall.types.tls_inspection_domains._serialize_aws_json_1_0(
             value["domains"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DomainMatch:
+def _deserialize_aws_json_1_0(data: dict) -> DomainMatch:
     out: DomainMatch = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_network_firewall.types.tls_inspection_domains
 
         out["domains"] = (
-            capo_network_firewall.types.tls_inspection_domains.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_domains._deserialize_aws_json_1_0(
                 data["Domains"]
             )
         )
@@ -42,23 +42,23 @@ def deserialize_aws_json_1_0(data: dict) -> DomainMatch:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainMatch) -> dict:
+def _serialize_cbor(value: DomainMatch) -> dict:
     out: dict = {}
     import capo_network_firewall.types.tls_inspection_domains
 
-    out["Domains"] = capo_network_firewall.types.tls_inspection_domains.serialize_cbor(
+    out["Domains"] = capo_network_firewall.types.tls_inspection_domains._serialize_cbor(
         value["domains"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> DomainMatch:
+def _deserialize_cbor(data: dict) -> DomainMatch:
     out: DomainMatch = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_network_firewall.types.tls_inspection_domains
 
         out["domains"] = (
-            capo_network_firewall.types.tls_inspection_domains.deserialize_cbor(
+            capo_network_firewall.types.tls_inspection_domains._deserialize_cbor(
                 data["Domains"]
             )
         )

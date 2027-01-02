@@ -38,13 +38,13 @@ class EksResourceScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.kubernetes_resource_type
 
     out["kubernetesResourceType"] = (
-        capo_arc_region_switch.types.kubernetes_resource_type.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.kubernetes_resource_type._serialize_aws_json_1_0(
             value["kubernetes_resource_type"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
         import capo_arc_region_switch.types.kubernetes_scaling_apps
 
         out["scalingResources"] = (
-            capo_arc_region_switch.types.kubernetes_scaling_apps.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_apps._serialize_aws_json_1_0(
                 value["scaling_resources"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
         import capo_arc_region_switch.types.eks_clusters
 
         out["eksClusters"] = (
-            capo_arc_region_switch.types.eks_clusters.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.eks_clusters._serialize_aws_json_1_0(
                 value["eks_clusters"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
         import capo_arc_region_switch.types.eks_resource_scaling_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.eks_resource_scaling_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.eks_resource_scaling_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
@@ -76,14 +76,14 @@ def serialize_aws_json_1_0(value: EksResourceScalingConfiguration) -> dict:
     import capo_arc_region_switch.types.eks_capacity_monitoring_approach
 
     out["capacityMonitoringApproach"] = (
-        capo_arc_region_switch.types.eks_capacity_monitoring_approach.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.eks_capacity_monitoring_approach._serialize_aws_json_1_0(
             value.get("capacity_monitoring_approach", "sampledMaxInLast24Hours")
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
     out: EksResourceScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.kubernetes_resource_type
 
         out["kubernetes_resource_type"] = (
-            capo_arc_region_switch.types.kubernetes_resource_type.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_resource_type._deserialize_aws_json_1_0(
                 data["kubernetesResourceType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.kubernetes_scaling_apps
 
         out["scaling_resources"] = (
-            capo_arc_region_switch.types.kubernetes_scaling_apps.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_apps._deserialize_aws_json_1_0(
                 data["scalingResources"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_clusters
 
         out["eks_clusters"] = (
-            capo_arc_region_switch.types.eks_clusters.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.eks_clusters._deserialize_aws_json_1_0(
                 data["eksClusters"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_resource_scaling_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.eks_resource_scaling_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.eks_resource_scaling_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_capacity_monitoring_approach
 
         out["capacity_monitoring_approach"] = (
-            capo_arc_region_switch.types.eks_capacity_monitoring_approach.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.eks_capacity_monitoring_approach._deserialize_aws_json_1_0(
                 data["capacityMonitoringApproach"]
             )
         )
@@ -143,13 +143,13 @@ def deserialize_aws_json_1_0(data: dict) -> EksResourceScalingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EksResourceScalingConfiguration) -> dict:
+def _serialize_cbor(value: EksResourceScalingConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.kubernetes_resource_type
 
     out["kubernetesResourceType"] = (
-        capo_arc_region_switch.types.kubernetes_resource_type.serialize_cbor(
+        capo_arc_region_switch.types.kubernetes_resource_type._serialize_cbor(
             value["kubernetes_resource_type"]
         )
     )
@@ -157,21 +157,21 @@ def serialize_cbor(value: EksResourceScalingConfiguration) -> dict:
         import capo_arc_region_switch.types.kubernetes_scaling_apps
 
         out["scalingResources"] = (
-            capo_arc_region_switch.types.kubernetes_scaling_apps.serialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_apps._serialize_cbor(
                 value["scaling_resources"]
             )
         )
     if "eks_clusters" in value:
         import capo_arc_region_switch.types.eks_clusters
 
-        out["eksClusters"] = capo_arc_region_switch.types.eks_clusters.serialize_cbor(
+        out["eksClusters"] = capo_arc_region_switch.types.eks_clusters._serialize_cbor(
             value["eks_clusters"]
         )
     if "ungraceful" in value:
         import capo_arc_region_switch.types.eks_resource_scaling_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.eks_resource_scaling_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.eks_resource_scaling_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
@@ -179,14 +179,14 @@ def serialize_cbor(value: EksResourceScalingConfiguration) -> dict:
     import capo_arc_region_switch.types.eks_capacity_monitoring_approach
 
     out["capacityMonitoringApproach"] = (
-        capo_arc_region_switch.types.eks_capacity_monitoring_approach.serialize_cbor(
+        capo_arc_region_switch.types.eks_capacity_monitoring_approach._serialize_cbor(
             value.get("capacity_monitoring_approach", "sampledMaxInLast24Hours")
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
+def _deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
     out: EksResourceScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -196,7 +196,7 @@ def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.kubernetes_resource_type
 
         out["kubernetes_resource_type"] = (
-            capo_arc_region_switch.types.kubernetes_resource_type.deserialize_cbor(
+            capo_arc_region_switch.types.kubernetes_resource_type._deserialize_cbor(
                 data["kubernetesResourceType"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.kubernetes_scaling_apps
 
         out["scaling_resources"] = (
-            capo_arc_region_switch.types.kubernetes_scaling_apps.deserialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_apps._deserialize_cbor(
                 data["scalingResources"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_clusters
 
         out["eks_clusters"] = (
-            capo_arc_region_switch.types.eks_clusters.deserialize_cbor(
+            capo_arc_region_switch.types.eks_clusters._deserialize_cbor(
                 data["eksClusters"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_resource_scaling_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.eks_resource_scaling_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.eks_resource_scaling_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_cbor(data: dict) -> EksResourceScalingConfiguration:
         import capo_arc_region_switch.types.eks_capacity_monitoring_approach
 
         out["capacity_monitoring_approach"] = (
-            capo_arc_region_switch.types.eks_capacity_monitoring_approach.deserialize_cbor(
+            capo_arc_region_switch.types.eks_capacity_monitoring_approach._deserialize_cbor(
                 data["capacityMonitoringApproach"]
             )
         )

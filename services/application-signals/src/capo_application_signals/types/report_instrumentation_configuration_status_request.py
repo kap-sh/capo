@@ -18,14 +18,14 @@ class ReportInstrumentationConfigurationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportInstrumentationConfigurationStatusRequest) -> dict:
+def _serialize_json(value: ReportInstrumentationConfigurationStatusRequest) -> dict:
     out: dict = {}
     out["Service"] = value["service"]
     out["Environment"] = value["environment"]
     import capo_application_signals.types.instrumentation_configuration_status_list
 
     out["Configurations"] = (
-        capo_application_signals.types.instrumentation_configuration_status_list.serialize_json(
+        capo_application_signals.types.instrumentation_configuration_status_list._serialize_json(
             value["configurations"]
         )
     )

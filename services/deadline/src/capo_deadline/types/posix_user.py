@@ -16,14 +16,14 @@ class PosixUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PosixUser) -> dict:
+def _serialize_json(value: PosixUser) -> dict:
     out: dict = {}
     out["user"] = value["user"]
     out["group"] = value["group"]
     return out
 
 
-def deserialize_json(data: dict) -> PosixUser:
+def _deserialize_json(data: dict) -> PosixUser:
     out: PosixUser = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         out["user"] = data["user"]

@@ -18,14 +18,14 @@ class AssociateSecurityGroupVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateSecurityGroupVpcResult:
+def _deserialize_ec2_query(el: Element) -> AssociateSecurityGroupVpcResult:
     out: AssociateSecurityGroupVpcResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.security_group_vpc_association_state
 
         out["state"] = (
-            capo_ec2.types.security_group_vpc_association_state.deserialize_ec2_query(
+            capo_ec2.types.security_group_vpc_association_state._deserialize_ec2_query(
                 child_state
             )
         )

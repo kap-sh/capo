@@ -6,5 +6,5 @@ IntegerList: TypeAlias = list["int"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerList) -> list:
+def _serialize_json(value: IntegerList) -> list:
     return list(value)

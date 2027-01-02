@@ -11,20 +11,20 @@ AwsRdsDbInstanceAssociatedRoles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbInstanceAssociatedRoles) -> list:
+def _serialize_json(value: AwsRdsDbInstanceAssociatedRoles) -> list:
     import capo_securityhub.types.aws_rds_db_instance_associated_role
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_rds_db_instance_associated_role.serialize_json(
+            capo_securityhub.types.aws_rds_db_instance_associated_role._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsRdsDbInstanceAssociatedRoles:
+def _deserialize_json(data: list) -> AwsRdsDbInstanceAssociatedRoles:
     import capo_securityhub.types.aws_rds_db_instance_associated_role
 
     out: AwsRdsDbInstanceAssociatedRoles = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsRdsDbInstanceAssociatedRoles:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_rds_db_instance_associated_role.deserialize_json(
+            capo_securityhub.types.aws_rds_db_instance_associated_role._deserialize_json(
                 item
             )
         )

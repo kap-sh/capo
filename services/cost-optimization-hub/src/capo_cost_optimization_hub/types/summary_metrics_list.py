@@ -11,13 +11,13 @@ SummaryMetricsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SummaryMetricsList) -> list:
+def _serialize_aws_json_1_0(value: SummaryMetricsList) -> list:
     import capo_cost_optimization_hub.types.summary_metrics
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_optimization_hub.types.summary_metrics.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.summary_metrics._serialize_aws_json_1_0(
                 item
             )
         )

@@ -14,12 +14,12 @@ class ListIndexRebuildsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIndexRebuildsOutput:
+def _deserialize_json(data: dict) -> ListIndexRebuildsOutput:
     out: ListIndexRebuildsOutput = {}  # type: ignore[typeddict-item]
     if data.get("rebuildIds") is not None:
         import capo_neptunedata.types.rebuild_id_list
 
-        out["rebuild_ids"] = capo_neptunedata.types.rebuild_id_list.deserialize_json(
+        out["rebuild_ids"] = capo_neptunedata.types.rebuild_id_list._deserialize_json(
             data["rebuildIds"]
         )
     else:

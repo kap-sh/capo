@@ -36,13 +36,13 @@ class CreateDataAccessorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataAccessorRequest) -> dict:
+def _serialize_json(value: CreateDataAccessorRequest) -> dict:
     out: dict = {}
     out["principal"] = value["principal"]
     import capo_qbusiness.types.action_configuration_list
 
     out["actionConfigurations"] = (
-        capo_qbusiness.types.action_configuration_list.serialize_json(
+        capo_qbusiness.types.action_configuration_list._serialize_json(
             value["action_configurations"]
         )
     )
@@ -53,18 +53,18 @@ def serialize_json(value: CreateDataAccessorRequest) -> dict:
         import capo_qbusiness.types.data_accessor_authentication_detail
 
         out["authenticationDetail"] = (
-            capo_qbusiness.types.data_accessor_authentication_detail.serialize_json(
+            capo_qbusiness.types.data_accessor_authentication_detail._serialize_json(
                 value["authentication_detail"]
             )
         )
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDataAccessorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataAccessorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

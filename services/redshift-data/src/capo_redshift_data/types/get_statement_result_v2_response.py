@@ -30,13 +30,13 @@ class GetStatementResultV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetStatementResultV2Response:
+def _deserialize_aws_json_1_1(data: dict) -> GetStatementResultV2Response:
     out: GetStatementResultV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_redshift_data.types.formatted_sql_records
 
         out["records"] = (
-            capo_redshift_data.types.formatted_sql_records.deserialize_aws_json_1_1(
+            capo_redshift_data.types.formatted_sql_records._deserialize_aws_json_1_1(
                 data["Records"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetStatementResultV2Response:
         import capo_redshift_data.types.column_metadata_list
 
         out["column_metadata"] = (
-            capo_redshift_data.types.column_metadata_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.column_metadata_list._deserialize_aws_json_1_1(
                 data["ColumnMetadata"]
             )
         )

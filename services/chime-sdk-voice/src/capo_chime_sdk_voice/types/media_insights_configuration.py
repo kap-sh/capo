@@ -17,7 +17,7 @@ class MediaInsightsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsConfiguration) -> dict:
+def _serialize_json(value: MediaInsightsConfiguration) -> dict:
     out: dict = {}
     if "disabled" in value:
         out["Disabled"] = value["disabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: MediaInsightsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MediaInsightsConfiguration:
+def _deserialize_json(data: dict) -> MediaInsightsConfiguration:
     out: MediaInsightsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Disabled") is not None:
         out["disabled"] = data["Disabled"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> MediaInsightsConfiguration:
     return out
 
 
-def redact_sensitive(value: MediaInsightsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MediaInsightsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_arn" in value:
         out["configuration_arn"] = "*** Sensitive Data Redacted ***"

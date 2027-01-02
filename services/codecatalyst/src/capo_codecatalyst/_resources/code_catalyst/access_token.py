@@ -83,12 +83,12 @@ class AccessToken:
             import capo_codecatalyst.types.create_access_token_response
 
             return (
-                capo_codecatalyst.types.create_access_token_response.redact_sensitive(
+                capo_codecatalyst.types.create_access_token_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAccessToken", redact_output=_redact_output),
         )
@@ -143,7 +143,7 @@ class AccessToken:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessToken")
         )
         input_: capo_codecatalyst.types.delete_access_token_request.DeleteAccessTokenRequest = {
@@ -195,7 +195,7 @@ class AccessToken:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessTokens")
         )
         input_: capo_codecatalyst.types.list_access_tokens_request.ListAccessTokensRequest = {}
@@ -263,12 +263,12 @@ class AsyncAccessToken:
             import capo_codecatalyst.types.create_access_token_response
 
             return (
-                capo_codecatalyst.types.create_access_token_response.redact_sensitive(
+                capo_codecatalyst.types.create_access_token_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateAccessToken", redact_output=_redact_output),
         )
@@ -324,7 +324,7 @@ class AsyncAccessToken:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessToken")
         )
         input_: capo_codecatalyst.types.delete_access_token_request.DeleteAccessTokenRequest = {
@@ -377,7 +377,7 @@ class AsyncAccessToken:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessTokens")
         )
         input_: capo_codecatalyst.types.list_access_tokens_request.ListAccessTokensRequest = {}

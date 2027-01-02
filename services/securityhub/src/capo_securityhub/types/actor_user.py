@@ -25,7 +25,7 @@ class ActorUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorUser) -> dict:
+def _serialize_json(value: ActorUser) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -38,13 +38,13 @@ def serialize_json(value: ActorUser) -> dict:
     if "account" in value:
         import capo_securityhub.types.user_account
 
-        out["Account"] = capo_securityhub.types.user_account.serialize_json(
+        out["Account"] = capo_securityhub.types.user_account._serialize_json(
             value["account"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActorUser:
+def _deserialize_json(data: dict) -> ActorUser:
     out: ActorUser = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ActorUser:
     if data.get("Account") is not None:
         import capo_securityhub.types.user_account
 
-        out["account"] = capo_securityhub.types.user_account.deserialize_json(
+        out["account"] = capo_securityhub.types.user_account._deserialize_json(
             data["Account"]
         )
     return out

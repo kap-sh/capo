@@ -21,7 +21,7 @@ class BlueprintItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintItem) -> dict:
+def _serialize_json(value: BlueprintItem) -> dict:
     out: dict = {}
     out["blueprintArn"] = value["blueprint_arn"]
     if "blueprint_version" in value:
@@ -30,14 +30,14 @@ def serialize_json(value: BlueprintItem) -> dict:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprintStage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
                 value["blueprint_stage"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BlueprintItem:
+def _deserialize_json(data: dict) -> BlueprintItem:
     out: BlueprintItem = {}  # type: ignore[typeddict-item]
     if data.get("blueprintArn") is not None:
         out["blueprint_arn"] = data["blueprintArn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> BlueprintItem:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprint_stage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._deserialize_json(
                 data["blueprintStage"]
             )
         )

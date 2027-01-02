@@ -11,7 +11,7 @@ EntitlementList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EntitlementList:
+def _deserialize_aws_json_1_0(data: list) -> EntitlementList:
     import capo_marketplace_agreement.types.entitlement
 
     out: EntitlementList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> EntitlementList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.entitlement.deserialize_aws_json_1_0(item)
+            capo_marketplace_agreement.types.entitlement._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EntitlementList:
+def _deserialize_cbor(data: list) -> EntitlementList:
     import capo_marketplace_agreement.types.entitlement
 
     out: EntitlementList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_agreement.types.entitlement.deserialize_cbor(item))
+        out.append(capo_marketplace_agreement.types.entitlement._deserialize_cbor(item))
     return out

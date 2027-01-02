@@ -11,7 +11,7 @@ Profiles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Profiles:
+def _deserialize_json(data: list) -> Profiles:
     import capo_customer_profiles.types.profile_query_result
 
     out: Profiles = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> Profiles:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.profile_query_result.deserialize_json(item)
+            capo_customer_profiles.types.profile_query_result._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: Profiles) -> list[Any]:
+def _redact_sensitive(value: Profiles) -> list[Any]:
     import capo_customer_profiles.types.profile_query_result
 
     return [
-        capo_customer_profiles.types.profile_query_result.redact_sensitive(item)
+        capo_customer_profiles.types.profile_query_result._redact_sensitive(item)
         for item in value
     ]

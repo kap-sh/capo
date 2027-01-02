@@ -28,7 +28,7 @@ CreateIntegrationDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationDetail) -> dict:
+def _serialize_json(value: CreateIntegrationDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CreateIntegrationDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: CreateIntegrationDetail) -> dict:
         import capo_inspector2.types.create_git_lab_self_managed_integration_detail
 
         return {
-            "gitlabSelfManaged": capo_inspector2.types.create_git_lab_self_managed_integration_detail.serialize_json(
+            "gitlabSelfManaged": capo_inspector2.types.create_git_lab_self_managed_integration_detail._serialize_json(
                 value["gitlabSelfManaged"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: CreateIntegrationDetail) -> dict:
         import capo_inspector2.types.create_git_hub_enterprise_integration_detail
 
         return {
-            "githubEnterprise": capo_inspector2.types.create_git_hub_enterprise_integration_detail.serialize_json(
+            "githubEnterprise": capo_inspector2.types.create_git_hub_enterprise_integration_detail._serialize_json(
                 value["githubEnterprise"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: CreateIntegrationDetail) -> dict:
         raise SerializationError("CreateIntegrationDetail: no variant present")
 
 
-def redact_sensitive(value: CreateIntegrationDetail) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gitlabSelfManaged" in value:
         import capo_inspector2.types.create_git_lab_self_managed_integration_detail
 
         out["gitlabSelfManaged"] = (
-            capo_inspector2.types.create_git_lab_self_managed_integration_detail.redact_sensitive(
+            capo_inspector2.types.create_git_lab_self_managed_integration_detail._redact_sensitive(
                 value["gitlabSelfManaged"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: CreateIntegrationDetail) -> dict[str, Any]:
         import capo_inspector2.types.create_git_hub_enterprise_integration_detail
 
         out["githubEnterprise"] = (
-            capo_inspector2.types.create_git_hub_enterprise_integration_detail.redact_sensitive(
+            capo_inspector2.types.create_git_hub_enterprise_integration_detail._redact_sensitive(
                 value["githubEnterprise"]
             )
         )

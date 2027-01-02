@@ -11,7 +11,7 @@ IdNamespaceAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IdNamespaceAssociationSummaryList:
+def _deserialize_json(data: list) -> IdNamespaceAssociationSummaryList:
     import capo_cleanrooms.types.id_namespace_association_summary
 
     out: IdNamespaceAssociationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IdNamespaceAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.id_namespace_association_summary.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_summary._deserialize_json(
                 item
             )
         )

@@ -28,22 +28,22 @@ class UpdateApiCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApiCacheRequest) -> dict:
+def _serialize_json(value: UpdateApiCacheRequest) -> dict:
     out: dict = {}
     out["ttl"] = value["ttl"]
     import capo_appsync.types.api_caching_behavior
 
-    out["apiCachingBehavior"] = capo_appsync.types.api_caching_behavior.serialize_json(
+    out["apiCachingBehavior"] = capo_appsync.types.api_caching_behavior._serialize_json(
         value["api_caching_behavior"]
     )
     import capo_appsync.types.api_cache_type
 
-    out["type"] = capo_appsync.types.api_cache_type.serialize_json(value["type"])
+    out["type"] = capo_appsync.types.api_cache_type._serialize_json(value["type"])
     if "health_metrics_config" in value:
         import capo_appsync.types.cache_health_metrics_config
 
         out["healthMetricsConfig"] = (
-            capo_appsync.types.cache_health_metrics_config.serialize_json(
+            capo_appsync.types.cache_health_metrics_config._serialize_json(
                 value["health_metrics_config"]
             )
         )

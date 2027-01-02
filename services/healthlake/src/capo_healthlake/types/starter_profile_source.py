@@ -9,7 +9,7 @@ class StarterProfileSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StarterProfileSource) -> dict:
+def _serialize_aws_json_1_0(value: StarterProfileSource) -> dict:
     out: dict = {}
     out["StarterProfileName"] = value["starter_profile_name"]
     return out

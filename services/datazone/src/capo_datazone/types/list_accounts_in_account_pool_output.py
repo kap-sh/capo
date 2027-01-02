@@ -17,12 +17,12 @@ class ListAccountsInAccountPoolOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountsInAccountPoolOutput:
+def _deserialize_json(data: dict) -> ListAccountsInAccountPoolOutput:
     out: ListAccountsInAccountPoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.account_info_list
 
-        out["items"] = capo_datazone.types.account_info_list.deserialize_json(
+        out["items"] = capo_datazone.types.account_info_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListAccountsInAccountPoolOutput:
     return out
 
 
-def redact_sensitive(value: ListAccountsInAccountPoolOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAccountsInAccountPoolOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.account_info_list
 
-        out["items"] = capo_datazone.types.account_info_list.redact_sensitive(
+        out["items"] = capo_datazone.types.account_info_list._redact_sensitive(
             value["items"]
         )
     return out

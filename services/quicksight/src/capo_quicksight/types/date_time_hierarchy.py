@@ -19,21 +19,21 @@ class DateTimeHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeHierarchy) -> dict:
+def _serialize_json(value: DateTimeHierarchy) -> dict:
     out: dict = {}
     out["HierarchyId"] = value["hierarchy_id"]
     if "drill_down_filters" in value:
         import capo_quicksight.types.drill_down_filter_list
 
         out["DrillDownFilters"] = (
-            capo_quicksight.types.drill_down_filter_list.serialize_json(
+            capo_quicksight.types.drill_down_filter_list._serialize_json(
                 value["drill_down_filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeHierarchy:
+def _deserialize_json(data: dict) -> DateTimeHierarchy:
     out: DateTimeHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("HierarchyId") is not None:
         out["hierarchy_id"] = data["HierarchyId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DateTimeHierarchy:
         import capo_quicksight.types.drill_down_filter_list
 
         out["drill_down_filters"] = (
-            capo_quicksight.types.drill_down_filter_list.deserialize_json(
+            capo_quicksight.types.drill_down_filter_list._deserialize_json(
                 data["DrillDownFilters"]
             )
         )

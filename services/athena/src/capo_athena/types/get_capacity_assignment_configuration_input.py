@@ -16,6 +16,6 @@ class GetCapacityAssignmentConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCapacityAssignmentConfigurationInput) -> dict:
+def _serialize_json(value: GetCapacityAssignmentConfigurationInput) -> dict:
     out: dict = {}
     return out

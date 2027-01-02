@@ -21,12 +21,12 @@ class GetDelegationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDelegationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDelegationOutput:
     out: GetDelegationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Delegation") is not None:
         import capo_coda.types.delegation_detail
 
-        out["delegation"] = capo_coda.types.delegation_detail.deserialize_aws_json_1_0(
+        out["delegation"] = capo_coda.types.delegation_detail._deserialize_aws_json_1_0(
             data["Delegation"]
         )
     else:
@@ -35,26 +35,26 @@ def deserialize_aws_json_1_0(data: dict) -> GetDelegationOutput:
         import capo_coda.types.delegation_capability_list
 
         out["capabilities"] = (
-            capo_coda.types.delegation_capability_list.deserialize_aws_json_1_0(
+            capo_coda.types.delegation_capability_list._deserialize_aws_json_1_0(
                 data["Capabilities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDelegationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDelegationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegation" in value:
         import capo_coda.types.delegation_detail
 
-        out["delegation"] = capo_coda.types.delegation_detail.redact_sensitive(
+        out["delegation"] = capo_coda.types.delegation_detail._redact_sensitive(
             value["delegation"]
         )
     if "capabilities" in value:
         import capo_coda.types.delegation_capability_list
 
         out["capabilities"] = (
-            capo_coda.types.delegation_capability_list.redact_sensitive(
+            capo_coda.types.delegation_capability_list._redact_sensitive(
                 value["capabilities"]
             )
         )

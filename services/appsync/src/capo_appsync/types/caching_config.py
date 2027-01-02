@@ -17,19 +17,19 @@ class CachingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CachingConfig) -> dict:
+def _serialize_json(value: CachingConfig) -> dict:
     out: dict = {}
     out["ttl"] = value.get("ttl", 0)
     if "caching_keys" in value:
         import capo_appsync.types.caching_keys
 
-        out["cachingKeys"] = capo_appsync.types.caching_keys.serialize_json(
+        out["cachingKeys"] = capo_appsync.types.caching_keys._serialize_json(
             value["caching_keys"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CachingConfig:
+def _deserialize_json(data: dict) -> CachingConfig:
     out: CachingConfig = {}  # type: ignore[typeddict-item]
     if data.get("ttl") is not None:
         out["ttl"] = data["ttl"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CachingConfig:
     if data.get("cachingKeys") is not None:
         import capo_appsync.types.caching_keys
 
-        out["caching_keys"] = capo_appsync.types.caching_keys.deserialize_json(
+        out["caching_keys"] = capo_appsync.types.caching_keys._deserialize_json(
             data["cachingKeys"]
         )
     return out

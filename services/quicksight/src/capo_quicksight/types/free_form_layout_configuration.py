@@ -25,12 +25,12 @@ class FreeFormLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFormLayoutConfiguration) -> dict:
+def _serialize_json(value: FreeFormLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.free_from_layout_element_list
 
     out["Elements"] = (
-        capo_quicksight.types.free_from_layout_element_list.serialize_json(
+        capo_quicksight.types.free_from_layout_element_list._serialize_json(
             value["elements"]
         )
     )
@@ -38,26 +38,26 @@ def serialize_json(value: FreeFormLayoutConfiguration) -> dict:
         import capo_quicksight.types.free_form_layout_canvas_size_options
 
         out["CanvasSizeOptions"] = (
-            capo_quicksight.types.free_form_layout_canvas_size_options.serialize_json(
+            capo_quicksight.types.free_form_layout_canvas_size_options._serialize_json(
                 value["canvas_size_options"]
             )
         )
     if "groups" in value:
         import capo_quicksight.types.sheet_layout_group_list
 
-        out["Groups"] = capo_quicksight.types.sheet_layout_group_list.serialize_json(
+        out["Groups"] = capo_quicksight.types.sheet_layout_group_list._serialize_json(
             value["groups"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FreeFormLayoutConfiguration:
+def _deserialize_json(data: dict) -> FreeFormLayoutConfiguration:
     out: FreeFormLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Elements") is not None:
         import capo_quicksight.types.free_from_layout_element_list
 
         out["elements"] = (
-            capo_quicksight.types.free_from_layout_element_list.deserialize_json(
+            capo_quicksight.types.free_from_layout_element_list._deserialize_json(
                 data["Elements"]
             )
         )
@@ -67,26 +67,26 @@ def deserialize_json(data: dict) -> FreeFormLayoutConfiguration:
         import capo_quicksight.types.free_form_layout_canvas_size_options
 
         out["canvas_size_options"] = (
-            capo_quicksight.types.free_form_layout_canvas_size_options.deserialize_json(
+            capo_quicksight.types.free_form_layout_canvas_size_options._deserialize_json(
                 data["CanvasSizeOptions"]
             )
         )
     if data.get("Groups") is not None:
         import capo_quicksight.types.sheet_layout_group_list
 
-        out["groups"] = capo_quicksight.types.sheet_layout_group_list.deserialize_json(
+        out["groups"] = capo_quicksight.types.sheet_layout_group_list._deserialize_json(
             data["Groups"]
         )
     return out
 
 
-def redact_sensitive(value: FreeFormLayoutConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FreeFormLayoutConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:
         import capo_quicksight.types.free_from_layout_element_list
 
         out["elements"] = (
-            capo_quicksight.types.free_from_layout_element_list.redact_sensitive(
+            capo_quicksight.types.free_from_layout_element_list._redact_sensitive(
                 value["elements"]
             )
         )

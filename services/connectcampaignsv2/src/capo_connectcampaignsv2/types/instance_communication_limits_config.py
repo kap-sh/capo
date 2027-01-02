@@ -15,26 +15,26 @@ class InstanceCommunicationLimitsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceCommunicationLimitsConfig) -> dict:
+def _serialize_json(value: InstanceCommunicationLimitsConfig) -> dict:
     out: dict = {}
     if "all_channel_subtypes" in value:
         import capo_connectcampaignsv2.types.communication_limits
 
         out["allChannelSubtypes"] = (
-            capo_connectcampaignsv2.types.communication_limits.serialize_json(
+            capo_connectcampaignsv2.types.communication_limits._serialize_json(
                 value["all_channel_subtypes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceCommunicationLimitsConfig:
+def _deserialize_json(data: dict) -> InstanceCommunicationLimitsConfig:
     out: InstanceCommunicationLimitsConfig = {}  # type: ignore[typeddict-item]
     if data.get("allChannelSubtypes") is not None:
         import capo_connectcampaignsv2.types.communication_limits
 
         out["all_channel_subtypes"] = (
-            capo_connectcampaignsv2.types.communication_limits.deserialize_json(
+            capo_connectcampaignsv2.types.communication_limits._deserialize_json(
                 data["allChannelSubtypes"]
             )
         )

@@ -9,7 +9,7 @@ class RetrievalResultGoogleDriveLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultGoogleDriveLocation:
+def _deserialize_json(data: dict) -> RetrievalResultGoogleDriveLocation:
     out: RetrievalResultGoogleDriveLocation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

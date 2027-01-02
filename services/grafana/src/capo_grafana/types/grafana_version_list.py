@@ -11,5 +11,5 @@ GrafanaVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GrafanaVersionList:
+def _deserialize_json(data: list) -> GrafanaVersionList:
     return [item for item in data if item is not None]

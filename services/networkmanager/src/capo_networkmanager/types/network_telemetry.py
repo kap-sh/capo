@@ -47,7 +47,7 @@ class NetworkTelemetry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkTelemetry:
+def _deserialize_json(data: dict) -> NetworkTelemetry:
     out: NetworkTelemetry = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:
         out["registered_gateway_arn"] = data["RegisteredGatewayArn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> NetworkTelemetry:
     if data.get("Health") is not None:
         import capo_networkmanager.types.connection_health
 
-        out["health"] = capo_networkmanager.types.connection_health.deserialize_json(
+        out["health"] = capo_networkmanager.types.connection_health._deserialize_json(
             data["Health"]
         )
     return out

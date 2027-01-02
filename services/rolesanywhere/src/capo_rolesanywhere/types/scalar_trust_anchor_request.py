@@ -16,6 +16,6 @@ class ScalarTrustAnchorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalarTrustAnchorRequest) -> dict:
+def _serialize_json(value: ScalarTrustAnchorRequest) -> dict:
     out: dict = {}
     return out

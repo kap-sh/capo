@@ -20,18 +20,18 @@ class SqlParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqlParameter) -> dict:
+def _serialize_json(value: SqlParameter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "value" in value:
         import capo_rds_data.types.field
 
-        out["value"] = capo_rds_data.types.field.serialize_json(value["value"])
+        out["value"] = capo_rds_data.types.field._serialize_json(value["value"])
     if "type_hint" in value:
         import capo_rds_data.types.type_hint
 
-        out["typeHint"] = capo_rds_data.types.type_hint.serialize_json(
+        out["typeHint"] = capo_rds_data.types.type_hint._serialize_json(
             value["type_hint"]
         )
     return out

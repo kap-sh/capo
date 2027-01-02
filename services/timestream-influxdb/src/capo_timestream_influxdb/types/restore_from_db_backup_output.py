@@ -34,7 +34,7 @@ class RestoreFromDbBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
     out: RestoreFromDbBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("restoredDbResourceId") is not None:
         out["restored_db_resource_id"] = data["restoredDbResourceId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
         import capo_timestream_influxdb.types.restore_status
 
         out["restore_status"] = (
-            capo_timestream_influxdb.types.restore_status.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.restore_status._deserialize_aws_json_1_0(
                 data["restoreStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
         import capo_timestream_influxdb.types.resource_type
 
         out["resource_type"] = (
-            capo_timestream_influxdb.types.resource_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
         import capo_timestream_influxdb.types.engine_type
 
         out["engine_type"] = (
-            capo_timestream_influxdb.types.engine_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.engine_type._deserialize_aws_json_1_0(
                 data["engineType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
         import capo_timestream_influxdb.types.resource_deployment_type
 
         out["deployment_type"] = (
-            capo_timestream_influxdb.types.resource_deployment_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.resource_deployment_type._deserialize_aws_json_1_0(
                 data["deploymentType"]
             )
         )

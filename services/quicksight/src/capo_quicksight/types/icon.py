@@ -33,9 +33,9 @@ Icon: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Icon) -> str:
+def _serialize_json(value: Icon) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Icon:
+def _deserialize_json(data: str) -> Icon:
     return cast(Icon, data)

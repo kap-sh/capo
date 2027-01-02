@@ -21,7 +21,7 @@ class GetAutomatedReasoningPolicyNextScenarioResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyNextScenarioResponse:
+def _deserialize_json(data: dict) -> GetAutomatedReasoningPolicyNextScenarioResponse:
     out: GetAutomatedReasoningPolicyNextScenarioResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -31,14 +31,14 @@ def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyNextScenarioRespo
         import capo_bedrock.types.automated_reasoning_policy_scenario
 
         out["scenario"] = (
-            capo_bedrock.types.automated_reasoning_policy_scenario.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_scenario._deserialize_json(
                 data["scenario"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetAutomatedReasoningPolicyNextScenarioResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -46,7 +46,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_scenario
 
         out["scenario"] = (
-            capo_bedrock.types.automated_reasoning_policy_scenario.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_scenario._redact_sensitive(
                 value["scenario"]
             )
         )

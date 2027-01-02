@@ -21,7 +21,7 @@ class ChildShard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChildShard:
+def _deserialize_aws_json_1_1(data: dict) -> ChildShard:
     out: ChildShard = {}  # type: ignore[typeddict-item]
     if data.get("ShardId") is not None:
         out["shard_id"] = data["ShardId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChildShard:
         import capo_kinesis.types.shard_id_list
 
         out["parent_shards"] = (
-            capo_kinesis.types.shard_id_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.shard_id_list._deserialize_aws_json_1_1(
                 data["ParentShards"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChildShard:
         import capo_kinesis.types.hash_key_range
 
         out["hash_key_range"] = (
-            capo_kinesis.types.hash_key_range.deserialize_aws_json_1_1(
+            capo_kinesis.types.hash_key_range._deserialize_aws_json_1_1(
                 data["HashKeyRange"]
             )
         )

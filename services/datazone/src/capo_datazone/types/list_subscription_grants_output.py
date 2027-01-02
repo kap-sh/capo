@@ -17,12 +17,12 @@ class ListSubscriptionGrantsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubscriptionGrantsOutput:
+def _deserialize_json(data: dict) -> ListSubscriptionGrantsOutput:
     out: ListSubscriptionGrantsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.subscription_grants
 
-        out["items"] = capo_datazone.types.subscription_grants.deserialize_json(
+        out["items"] = capo_datazone.types.subscription_grants._deserialize_json(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListSubscriptionGrantsOutput:
     return out
 
 
-def redact_sensitive(value: ListSubscriptionGrantsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListSubscriptionGrantsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.subscription_grants
 
-        out["items"] = capo_datazone.types.subscription_grants.redact_sensitive(
+        out["items"] = capo_datazone.types.subscription_grants._redact_sensitive(
             value["items"]
         )
     return out

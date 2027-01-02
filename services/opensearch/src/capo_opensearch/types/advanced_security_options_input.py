@@ -36,7 +36,7 @@ class AdvancedSecurityOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
+def _serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -46,27 +46,27 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
         import capo_opensearch.types.master_user_options
 
         out["MasterUserOptions"] = (
-            capo_opensearch.types.master_user_options.serialize_json(
+            capo_opensearch.types.master_user_options._serialize_json(
                 value["master_user_options"]
             )
         )
     if "saml_options" in value:
         import capo_opensearch.types.saml_options_input
 
-        out["SAMLOptions"] = capo_opensearch.types.saml_options_input.serialize_json(
+        out["SAMLOptions"] = capo_opensearch.types.saml_options_input._serialize_json(
             value["saml_options"]
         )
     if "jwt_options" in value:
         import capo_opensearch.types.jwt_options_input
 
-        out["JWTOptions"] = capo_opensearch.types.jwt_options_input.serialize_json(
+        out["JWTOptions"] = capo_opensearch.types.jwt_options_input._serialize_json(
             value["jwt_options"]
         )
     if "iam_federation_options" in value:
         import capo_opensearch.types.iam_federation_options_input
 
         out["IAMFederationOptions"] = (
-            capo_opensearch.types.iam_federation_options_input.serialize_json(
+            capo_opensearch.types.iam_federation_options_input._serialize_json(
                 value["iam_federation_options"]
             )
         )
@@ -75,20 +75,22 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
+def _redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_options" in value:
         import capo_opensearch.types.master_user_options
 
         out["master_user_options"] = (
-            capo_opensearch.types.master_user_options.redact_sensitive(
+            capo_opensearch.types.master_user_options._redact_sensitive(
                 value["master_user_options"]
             )
         )
     if "saml_options" in value:
         import capo_opensearch.types.saml_options_input
 
-        out["saml_options"] = capo_opensearch.types.saml_options_input.redact_sensitive(
-            value["saml_options"]
+        out["saml_options"] = (
+            capo_opensearch.types.saml_options_input._redact_sensitive(
+                value["saml_options"]
+            )
         )
     return out

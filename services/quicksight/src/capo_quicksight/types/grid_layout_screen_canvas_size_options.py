@@ -19,11 +19,11 @@ class GridLayoutScreenCanvasSizeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridLayoutScreenCanvasSizeOptions) -> dict:
+def _serialize_json(value: GridLayoutScreenCanvasSizeOptions) -> dict:
     out: dict = {}
     import capo_quicksight.types.resize_option
 
-    out["ResizeOption"] = capo_quicksight.types.resize_option.serialize_json(
+    out["ResizeOption"] = capo_quicksight.types.resize_option._serialize_json(
         value["resize_option"]
     )
     if "optimized_view_port_width" in value:
@@ -31,12 +31,12 @@ def serialize_json(value: GridLayoutScreenCanvasSizeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GridLayoutScreenCanvasSizeOptions:
+def _deserialize_json(data: dict) -> GridLayoutScreenCanvasSizeOptions:
     out: GridLayoutScreenCanvasSizeOptions = {}  # type: ignore[typeddict-item]
     if data.get("ResizeOption") is not None:
         import capo_quicksight.types.resize_option
 
-        out["resize_option"] = capo_quicksight.types.resize_option.deserialize_json(
+        out["resize_option"] = capo_quicksight.types.resize_option._deserialize_json(
             data["ResizeOption"]
         )
     else:

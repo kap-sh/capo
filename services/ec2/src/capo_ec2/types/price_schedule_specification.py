@@ -20,7 +20,7 @@ class PriceScheduleSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PriceScheduleSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,6 +44,6 @@ def serialize_ec2_query(
     if "currency_code" in value:
         import capo_ec2.types.currency_code_values
 
-        capo_ec2.types.currency_code_values.serialize_ec2_query(
+        capo_ec2.types.currency_code_values._serialize_ec2_query(
             value["currency_code"], pairs, f"{key_prefix}CurrencyCode"
         )

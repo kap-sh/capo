@@ -17,14 +17,14 @@ class PortMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortMapping) -> dict:
+def _serialize_json(value: PortMapping) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     out["protocol"] = value["protocol"]
     return out
 
 
-def deserialize_json(data: dict) -> PortMapping:
+def _deserialize_json(data: dict) -> PortMapping:
     out: PortMapping = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]

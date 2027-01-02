@@ -14,10 +14,10 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_elb_proxy.types.tag_map
 
-        out["tags"] = capo_elb_proxy.types.tag_map.deserialize_cbor(data["tags"])
+        out["tags"] = capo_elb_proxy.types.tag_map._deserialize_cbor(data["tags"])
     return out

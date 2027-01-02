@@ -9,24 +9,24 @@ EvaluationResults: TypeAlias = list["capo_fms.types.evaluation_result.Evaluation
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EvaluationResults:
+def _deserialize_aws_json_1_1(data: list) -> EvaluationResults:
     import capo_fms.types.evaluation_result
 
     out: EvaluationResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.evaluation_result.deserialize_aws_json_1_1(item))
+        out.append(capo_fms.types.evaluation_result._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EvaluationResults:
+def _deserialize_cbor(data: list) -> EvaluationResults:
     import capo_fms.types.evaluation_result
 
     out: EvaluationResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fms.types.evaluation_result.deserialize_cbor(item))
+        out.append(capo_fms.types.evaluation_result._deserialize_cbor(item))
     return out

@@ -24,7 +24,7 @@ class LogSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogSubscription:
+def _deserialize_aws_json_1_1(data: dict) -> LogSubscription:
     out: LogSubscription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogSubscription:
         import capo_directory_service.types.subscription_created_date_time
 
         out["subscription_created_date_time"] = (
-            capo_directory_service.types.subscription_created_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.subscription_created_date_time._deserialize_aws_json_1_1(
                 data["SubscriptionCreatedDateTime"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogSubscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LogSubscription:
+def _deserialize_cbor(data: dict) -> LogSubscription:
     out: LogSubscription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> LogSubscription:
         import capo_directory_service.types.subscription_created_date_time
 
         out["subscription_created_date_time"] = (
-            capo_directory_service.types.subscription_created_date_time.deserialize_cbor(
+            capo_directory_service.types.subscription_created_date_time._deserialize_cbor(
                 data["SubscriptionCreatedDateTime"]
             )
         )

@@ -34,14 +34,14 @@ class ListTypeVersionsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListTypeVersionsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "type" in value:
         import capo_cloudformation.types.registry_type
 
-        capo_cloudformation.types.registry_type.serialize_query(
+        capo_cloudformation.types.registry_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "type_name" in value:
@@ -55,7 +55,7 @@ def serialize_query(
     if "deprecated_status" in value:
         import capo_cloudformation.types.deprecated_status
 
-        capo_cloudformation.types.deprecated_status.serialize_query(
+        capo_cloudformation.types.deprecated_status._serialize_query(
             value["deprecated_status"], pairs, f"{key_prefix}DeprecatedStatus"
         )
     if "publisher_id" in value:

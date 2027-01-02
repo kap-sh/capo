@@ -19,7 +19,7 @@ class DashConfigurationForPut(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashConfigurationForPut) -> dict:
+def _serialize_json(value: DashConfigurationForPut) -> dict:
     out: dict = {}
     if "mpd_location" in value:
         out["MpdLocation"] = value["mpd_location"]
@@ -27,7 +27,7 @@ def serialize_json(value: DashConfigurationForPut) -> dict:
         import capo_mediatailor.types.origin_manifest_type
 
         out["OriginManifestType"] = (
-            capo_mediatailor.types.origin_manifest_type.serialize_json(
+            capo_mediatailor.types.origin_manifest_type._serialize_json(
                 value["origin_manifest_type"]
             )
         )

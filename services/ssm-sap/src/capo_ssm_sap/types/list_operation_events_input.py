@@ -23,7 +23,7 @@ class ListOperationEventsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOperationEventsInput) -> dict:
+def _serialize_json(value: ListOperationEventsInput) -> dict:
     out: dict = {}
     out["OperationId"] = value["operation_id"]
     if "max_results" in value:
@@ -33,5 +33,7 @@ def serialize_json(value: ListOperationEventsInput) -> dict:
     if "filters" in value:
         import capo_ssm_sap.types.filter_list
 
-        out["Filters"] = capo_ssm_sap.types.filter_list.serialize_json(value["filters"])
+        out["Filters"] = capo_ssm_sap.types.filter_list._serialize_json(
+            value["filters"]
+        )
     return out

@@ -9,9 +9,9 @@ CurrencyMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CurrencyMode) -> str:
+def _serialize_aws_json_1_1(value: CurrencyMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CurrencyMode:
+def _deserialize_aws_json_1_1(data: str) -> CurrencyMode:
     return cast(CurrencyMode, data)

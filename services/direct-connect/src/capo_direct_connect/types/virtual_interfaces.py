@@ -21,13 +21,13 @@ class VirtualInterfaces(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaces:
+def _deserialize_aws_json_1_1(data: dict) -> VirtualInterfaces:
     out: VirtualInterfaces = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaces") is not None:
         import capo_direct_connect.types.virtual_interface_list
 
         out["virtual_interfaces"] = (
-            capo_direct_connect.types.virtual_interface_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_interface_list._deserialize_aws_json_1_1(
                 data["virtualInterfaces"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaces:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualInterfaces:
+def _deserialize_cbor(data: dict) -> VirtualInterfaces:
     out: VirtualInterfaces = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaces") is not None:
         import capo_direct_connect.types.virtual_interface_list
 
         out["virtual_interfaces"] = (
-            capo_direct_connect.types.virtual_interface_list.deserialize_cbor(
+            capo_direct_connect.types.virtual_interface_list._deserialize_cbor(
                 data["virtualInterfaces"]
             )
         )

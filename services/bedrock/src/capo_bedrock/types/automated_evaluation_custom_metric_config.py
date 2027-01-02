@@ -19,32 +19,32 @@ class AutomatedEvaluationCustomMetricConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedEvaluationCustomMetricConfig) -> dict:
+def _serialize_json(value: AutomatedEvaluationCustomMetricConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_evaluation_custom_metrics
 
     out["customMetrics"] = (
-        capo_bedrock.types.automated_evaluation_custom_metrics.serialize_json(
+        capo_bedrock.types.automated_evaluation_custom_metrics._serialize_json(
             value["custom_metrics"]
         )
     )
     import capo_bedrock.types.custom_metric_evaluator_model_config
 
     out["evaluatorModelConfig"] = (
-        capo_bedrock.types.custom_metric_evaluator_model_config.serialize_json(
+        capo_bedrock.types.custom_metric_evaluator_model_config._serialize_json(
             value["evaluator_model_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricConfig:
+def _deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricConfig:
     out: AutomatedEvaluationCustomMetricConfig = {}  # type: ignore[typeddict-item]
     if data.get("customMetrics") is not None:
         import capo_bedrock.types.automated_evaluation_custom_metrics
 
         out["custom_metrics"] = (
-            capo_bedrock.types.automated_evaluation_custom_metrics.deserialize_json(
+            capo_bedrock.types.automated_evaluation_custom_metrics._deserialize_json(
                 data["customMetrics"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricConfig:
         import capo_bedrock.types.custom_metric_evaluator_model_config
 
         out["evaluator_model_config"] = (
-            capo_bedrock.types.custom_metric_evaluator_model_config.deserialize_json(
+            capo_bedrock.types.custom_metric_evaluator_model_config._deserialize_json(
                 data["evaluatorModelConfig"]
             )
         )
@@ -65,13 +65,13 @@ def deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricConfig:
     return out
 
 
-def redact_sensitive(value: AutomatedEvaluationCustomMetricConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedEvaluationCustomMetricConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_metrics" in value:
         import capo_bedrock.types.automated_evaluation_custom_metrics
 
         out["custom_metrics"] = (
-            capo_bedrock.types.automated_evaluation_custom_metrics.redact_sensitive(
+            capo_bedrock.types.automated_evaluation_custom_metrics._redact_sensitive(
                 value["custom_metrics"]
             )
         )

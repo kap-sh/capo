@@ -17,13 +17,13 @@ class GetPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPublicKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPublicKeyRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     return out

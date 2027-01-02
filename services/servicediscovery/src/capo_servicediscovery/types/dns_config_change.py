@@ -14,12 +14,12 @@ class DnsConfigChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsConfigChange) -> dict:
+def _serialize_aws_json_1_1(value: DnsConfigChange) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.dns_record_list
 
     out["DnsRecords"] = (
-        capo_servicediscovery.types.dns_record_list.serialize_aws_json_1_1(
+        capo_servicediscovery.types.dns_record_list._serialize_aws_json_1_1(
             value["dns_records"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: DnsConfigChange) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsConfigChange) -> dict:
+def _serialize_cbor(value: DnsConfigChange) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.dns_record_list
 
-    out["DnsRecords"] = capo_servicediscovery.types.dns_record_list.serialize_cbor(
+    out["DnsRecords"] = capo_servicediscovery.types.dns_record_list._serialize_cbor(
         value["dns_records"]
     )
     return out

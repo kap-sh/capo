@@ -11,7 +11,7 @@ class GiMinorVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GiMinorVersionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> GiMinorVersionSummary:
     out: GiMinorVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]

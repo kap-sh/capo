@@ -11,7 +11,7 @@ AsyncInvokeSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AsyncInvokeSummaries:
+def _deserialize_json(data: list) -> AsyncInvokeSummaries:
     import capo_bedrock_runtime.types.async_invoke_summary
 
     out: AsyncInvokeSummaries = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AsyncInvokeSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.async_invoke_summary.deserialize_json(item)
+            capo_bedrock_runtime.types.async_invoke_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AsyncInvokeSummaries) -> list[Any]:
+def _redact_sensitive(value: AsyncInvokeSummaries) -> list[Any]:
     import capo_bedrock_runtime.types.async_invoke_summary
 
     return [
-        capo_bedrock_runtime.types.async_invoke_summary.redact_sensitive(item)
+        capo_bedrock_runtime.types.async_invoke_summary._redact_sensitive(item)
         for item in value
     ]

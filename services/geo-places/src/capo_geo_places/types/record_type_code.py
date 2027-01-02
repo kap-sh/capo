@@ -13,5 +13,5 @@ RecordTypeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecordTypeCode:
+def _deserialize_json(data: str) -> RecordTypeCode:
     return cast(RecordTypeCode, data)

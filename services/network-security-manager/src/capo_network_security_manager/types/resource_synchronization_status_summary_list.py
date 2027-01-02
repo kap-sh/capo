@@ -11,7 +11,7 @@ ResourceSynchronizationStatusSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceSynchronizationStatusSummaryList:
+def _deserialize_json(data: list) -> ResourceSynchronizationStatusSummaryList:
     import capo_network_security_manager.types.resource_synchronization_status_summary
 
     out: ResourceSynchronizationStatusSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourceSynchronizationStatusSummaryList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.resource_synchronization_status_summary.deserialize_json(
+            capo_network_security_manager.types.resource_synchronization_status_summary._deserialize_json(
                 item
             )
         )

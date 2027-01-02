@@ -45,7 +45,7 @@ class FilterSliderControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterSliderControl) -> dict:
+def _serialize_json(value: FilterSliderControl) -> dict:
     out: dict = {}
     out["FilterControlId"] = value["filter_control_id"]
     out["Title"] = value.get("title", "")
@@ -54,14 +54,14 @@ def serialize_json(value: FilterSliderControl) -> dict:
         import capo_quicksight.types.slider_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.slider_control_display_options.serialize_json(
+            capo_quicksight.types.slider_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
     if "type" in value:
         import capo_quicksight.types.sheet_control_slider_type
 
-        out["Type"] = capo_quicksight.types.sheet_control_slider_type.serialize_json(
+        out["Type"] = capo_quicksight.types.sheet_control_slider_type._serialize_json(
             value["type"]
         )
     out["MaximumValue"] = (
@@ -95,14 +95,14 @@ def serialize_json(value: FilterSliderControl) -> dict:
         import capo_quicksight.types.control_title_format_text
 
         out["ControlTitleFormatText"] = (
-            capo_quicksight.types.control_title_format_text.serialize_json(
+            capo_quicksight.types.control_title_format_text._serialize_json(
                 value["control_title_format_text"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterSliderControl:
+def _deserialize_json(data: dict) -> FilterSliderControl:
     out: FilterSliderControl = {}  # type: ignore[typeddict-item]
     if data.get("FilterControlId") is not None:
         out["filter_control_id"] = data["FilterControlId"]
@@ -120,14 +120,14 @@ def deserialize_json(data: dict) -> FilterSliderControl:
         import capo_quicksight.types.slider_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.slider_control_display_options.deserialize_json(
+            capo_quicksight.types.slider_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )
     if data.get("Type") is not None:
         import capo_quicksight.types.sheet_control_slider_type
 
-        out["type"] = capo_quicksight.types.sheet_control_slider_type.deserialize_json(
+        out["type"] = capo_quicksight.types.sheet_control_slider_type._deserialize_json(
             data["Type"]
         )
     if data.get("MaximumValue") is not None:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> FilterSliderControl:
         import capo_quicksight.types.control_title_format_text
 
         out["control_title_format_text"] = (
-            capo_quicksight.types.control_title_format_text.deserialize_json(
+            capo_quicksight.types.control_title_format_text._deserialize_json(
                 data["ControlTitleFormatText"]
             )
         )

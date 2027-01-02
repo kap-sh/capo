@@ -64,7 +64,7 @@ class GameServerGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
+def _deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
     out: GameServerGroup = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
         import capo_gamelift.types.instance_definitions
 
         out["instance_definitions"] = (
-            capo_gamelift.types.instance_definitions.deserialize_aws_json_1_1(
+            capo_gamelift.types.instance_definitions._deserialize_aws_json_1_1(
                 data["InstanceDefinitions"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
         import capo_gamelift.types.balancing_strategy
 
         out["balancing_strategy"] = (
-            capo_gamelift.types.balancing_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.balancing_strategy._deserialize_aws_json_1_1(
                 data["BalancingStrategy"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
         import capo_gamelift.types.game_server_protection_policy
 
         out["game_server_protection_policy"] = (
-            capo_gamelift.types.game_server_protection_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_protection_policy._deserialize_aws_json_1_1(
                 data["GameServerProtectionPolicy"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
         import capo_gamelift.types.game_server_group_status
 
         out["status"] = (
-            capo_gamelift.types.game_server_group_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -112,21 +112,21 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
         import capo_gamelift.types.game_server_group_actions
 
         out["suspended_actions"] = (
-            capo_gamelift.types.game_server_group_actions.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_actions._deserialize_aws_json_1_1(
                 data["SuspendedActions"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["last_updated_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameServerGroup:
+def _deserialize_cbor(data: dict) -> GameServerGroup:
     out: GameServerGroup = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
         out["game_server_group_name"] = data["GameServerGroupName"]
@@ -146,7 +146,7 @@ def deserialize_cbor(data: dict) -> GameServerGroup:
         import capo_gamelift.types.instance_definitions
 
         out["instance_definitions"] = (
-            capo_gamelift.types.instance_definitions.deserialize_cbor(
+            capo_gamelift.types.instance_definitions._deserialize_cbor(
                 data["InstanceDefinitions"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_cbor(data: dict) -> GameServerGroup:
         import capo_gamelift.types.balancing_strategy
 
         out["balancing_strategy"] = (
-            capo_gamelift.types.balancing_strategy.deserialize_cbor(
+            capo_gamelift.types.balancing_strategy._deserialize_cbor(
                 data["BalancingStrategy"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_cbor(data: dict) -> GameServerGroup:
         import capo_gamelift.types.game_server_protection_policy
 
         out["game_server_protection_policy"] = (
-            capo_gamelift.types.game_server_protection_policy.deserialize_cbor(
+            capo_gamelift.types.game_server_protection_policy._deserialize_cbor(
                 data["GameServerProtectionPolicy"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_cbor(data: dict) -> GameServerGroup:
     if data.get("Status") is not None:
         import capo_gamelift.types.game_server_group_status
 
-        out["status"] = capo_gamelift.types.game_server_group_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.game_server_group_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
@@ -180,20 +180,20 @@ def deserialize_cbor(data: dict) -> GameServerGroup:
         import capo_gamelift.types.game_server_group_actions
 
         out["suspended_actions"] = (
-            capo_gamelift.types.game_server_group_actions.deserialize_cbor(
+            capo_gamelift.types.game_server_group_actions._deserialize_cbor(
                 data["SuspendedActions"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["last_updated_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["LastUpdatedTime"]
         )
     return out

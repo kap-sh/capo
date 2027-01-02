@@ -41,35 +41,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_pca_connector_scep.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_pca_connector_scep.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_pca_connector_scep.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pca_connector_scep.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_pca_connector_scep.errors.conflict_exception.ConflictException.from_json(
+            raise capo_pca_connector_scep.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_pca_connector_scep.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_pca_connector_scep.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_pca_connector_scep.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_pca_connector_scep.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_pca_connector_scep.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_pca_connector_scep.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_pca_connector_scep.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_pca_connector_scep.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_pca_connector_scep.errors.validation_exception.ValidationException.from_json(
+            raise capo_pca_connector_scep.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse:
-    out: capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse = capo_pca_connector_scep.types.create_challenge_response.deserialize_json(
+    out: capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse = capo_pca_connector_scep.types.create_challenge_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -88,7 +88,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse:
-    out: capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse = capo_pca_connector_scep.types.create_challenge_response.deserialize_json(
+    out: capo_pca_connector_scep.types.create_challenge_response.CreateChallengeResponse = capo_pca_connector_scep.types.create_challenge_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_pca_connector_scep.types.create_challenge_request.serialize_json(input_),
+        capo_pca_connector_scep.types.create_challenge_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

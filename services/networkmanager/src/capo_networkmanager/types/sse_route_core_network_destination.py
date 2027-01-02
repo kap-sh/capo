@@ -16,7 +16,7 @@ class SseRouteCoreNetworkDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseRouteCoreNetworkDestination:
+def _deserialize_json(data: dict) -> SseRouteCoreNetworkDestination:
     out: SseRouteCoreNetworkDestination = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectCoreNetworkAttachmentId") is not None:
         out["sse_connect_core_network_attachment_id"] = data[

@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_evs.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_evs.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_evs.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_evs.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_evs.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_evs.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse:
-    out: capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse = capo_evs.types.delete_environment_connector_response.deserialize_aws_json_1_0(
+    out: capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse = capo_evs.types.delete_environment_connector_response._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse:
-    out: capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse = capo_evs.types.delete_environment_connector_response.deserialize_aws_json_1_0(
+    out: capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse = capo_evs.types.delete_environment_connector_response._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonElasticVMwareService.DeleteEnvironmentConnector"
     body: bytes | None = json.dumps(
-        capo_evs.types.delete_environment_connector_request.serialize_aws_json_1_0(
+        capo_evs.types.delete_environment_connector_request._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

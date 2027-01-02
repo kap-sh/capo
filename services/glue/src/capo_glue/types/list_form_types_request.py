@@ -17,7 +17,7 @@ class ListFormTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFormTypesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFormTypesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

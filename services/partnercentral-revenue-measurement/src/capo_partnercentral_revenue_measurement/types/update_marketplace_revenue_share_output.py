@@ -29,7 +29,7 @@ class UpdateMarketplaceRevenueShareOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateMarketplaceRevenueShareOutput:
+def _deserialize_cbor(data: dict) -> UpdateMarketplaceRevenueShareOutput:
     out: UpdateMarketplaceRevenueShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> UpdateMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list
 
         out["products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list._deserialize_cbor(
                 data["Products"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> UpdateMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["last_modified_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedDate"]
             )
         )

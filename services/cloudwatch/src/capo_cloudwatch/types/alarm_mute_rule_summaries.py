@@ -13,7 +13,7 @@ AlarmMuteRuleSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AlarmMuteRuleSummaries:
+def _deserialize_aws_json_1_0(data: list) -> AlarmMuteRuleSummaries:
     import capo_cloudwatch.types.alarm_mute_rule_summary
 
     out: AlarmMuteRuleSummaries = []
@@ -21,41 +21,45 @@ def deserialize_aws_json_1_0(data: list) -> AlarmMuteRuleSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.alarm_mute_rule_summary.deserialize_aws_json_1_0(item)
+            capo_cloudwatch.types.alarm_mute_rule_summary._deserialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AlarmMuteRuleSummaries:
+def _deserialize_query(el: Element) -> AlarmMuteRuleSummaries:
     import capo_cloudwatch.types.alarm_mute_rule_summary
 
     out: AlarmMuteRuleSummaries = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.alarm_mute_rule_summary.deserialize_query(child)
+            capo_cloudwatch.types.alarm_mute_rule_summary._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AlarmMuteRuleSummaries:
+def _deserialize_query_flat(parent: Element, tag: str) -> AlarmMuteRuleSummaries:
     import capo_cloudwatch.types.alarm_mute_rule_summary
 
     out: AlarmMuteRuleSummaries = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.alarm_mute_rule_summary.deserialize_query(child)
+            capo_cloudwatch.types.alarm_mute_rule_summary._deserialize_query(child)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AlarmMuteRuleSummaries:
+def _deserialize_cbor(data: list) -> AlarmMuteRuleSummaries:
     import capo_cloudwatch.types.alarm_mute_rule_summary
 
     out: AlarmMuteRuleSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.alarm_mute_rule_summary.deserialize_cbor(item))
+        out.append(
+            capo_cloudwatch.types.alarm_mute_rule_summary._deserialize_cbor(item)
+        )
     return out

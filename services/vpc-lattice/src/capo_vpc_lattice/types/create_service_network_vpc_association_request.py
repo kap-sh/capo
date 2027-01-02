@@ -34,7 +34,7 @@ class CreateServiceNetworkVpcAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceNetworkVpcAssociationRequest) -> dict:
+def _serialize_json(value: CreateServiceNetworkVpcAssociationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -46,18 +46,18 @@ def serialize_json(value: CreateServiceNetworkVpcAssociationRequest) -> dict:
         import capo_vpc_lattice.types.security_group_list
 
         out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
+            capo_vpc_lattice.types.security_group_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "tags" in value:
         import capo_vpc_lattice.types.tag_map
 
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_vpc_lattice.types.tag_map._serialize_json(value["tags"])
     if "dns_options" in value:
         import capo_vpc_lattice.types.dns_options
 
-        out["dnsOptions"] = capo_vpc_lattice.types.dns_options.serialize_json(
+        out["dnsOptions"] = capo_vpc_lattice.types.dns_options._serialize_json(
             value["dns_options"]
         )
     return out

@@ -29,19 +29,21 @@ class WorkerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkerSetting:
+def _deserialize_json(data: dict) -> WorkerSetting:
     out: WorkerSetting = {}  # type: ignore[typeddict-item]
     if data.get("capacity") is not None:
         import capo_kafkaconnect.types.capacity_description
 
-        out["capacity"] = capo_kafkaconnect.types.capacity_description.deserialize_json(
-            data["capacity"]
+        out["capacity"] = (
+            capo_kafkaconnect.types.capacity_description._deserialize_json(
+                data["capacity"]
+            )
         )
     if data.get("plugins") is not None:
         import capo_kafkaconnect.types.__list_of_plugin_description
 
         out["plugins"] = (
-            capo_kafkaconnect.types.__list_of_plugin_description.deserialize_json(
+            capo_kafkaconnect.types.__list_of_plugin_description._deserialize_json(
                 data["plugins"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> WorkerSetting:
         import capo_kafkaconnect.types.worker_configuration_description
 
         out["worker_configuration"] = (
-            capo_kafkaconnect.types.worker_configuration_description.deserialize_json(
+            capo_kafkaconnect.types.worker_configuration_description._deserialize_json(
                 data["workerConfiguration"]
             )
         )

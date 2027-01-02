@@ -23,14 +23,14 @@ class ResetCacheInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetCacheInput) -> dict:
+def _serialize_json(value: ResetCacheInput) -> dict:
     out: dict = {}
     out["AppName"] = value["app_name"]
     out["EnvironmentName"] = value["environment_name"]
     out["DeploymentId"] = value["deployment_id"]
     import capo_amplifygen3.types.cache_tag_list
 
-    out["CacheTags"] = capo_amplifygen3.types.cache_tag_list.serialize_json(
+    out["CacheTags"] = capo_amplifygen3.types.cache_tag_list._serialize_json(
         value["cache_tags"]
     )
     return out

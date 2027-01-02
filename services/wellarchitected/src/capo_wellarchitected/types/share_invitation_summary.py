@@ -50,7 +50,7 @@ class ShareInvitationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ShareInvitationSummary:
+def _deserialize_json(data: dict) -> ShareInvitationSummary:
     out: ShareInvitationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ShareInvitationId") is not None:
         out["share_invitation_id"] = data["ShareInvitationId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ShareInvitationSummary:
         import capo_wellarchitected.types.permission_type
 
         out["permission_type"] = (
-            capo_wellarchitected.types.permission_type.deserialize_json(
+            capo_wellarchitected.types.permission_type._deserialize_json(
                 data["PermissionType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ShareInvitationSummary:
         import capo_wellarchitected.types.share_resource_type
 
         out["share_resource_type"] = (
-            capo_wellarchitected.types.share_resource_type.deserialize_json(
+            capo_wellarchitected.types.share_resource_type._deserialize_json(
                 data["ShareResourceType"]
             )
         )

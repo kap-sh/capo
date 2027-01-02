@@ -22,7 +22,7 @@ class PutEventSelectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutEventSelectorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutEventSelectorsResponse:
     out: PutEventSelectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:
         out["trail_arn"] = data["TrailARN"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventSelectorsResponse:
         import capo_cloudtrail.types.event_selectors
 
         out["event_selectors"] = (
-            capo_cloudtrail.types.event_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.event_selectors._deserialize_aws_json_1_1(
                 data["EventSelectors"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventSelectorsResponse:
         import capo_cloudtrail.types.advanced_event_selectors
 
         out["advanced_event_selectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_event_selectors._deserialize_aws_json_1_1(
                 data["AdvancedEventSelectors"]
             )
         )

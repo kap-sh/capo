@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "BatchLimitExceededException":
-            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException.from_cbor(
+            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InstanceIdRequiredException":
-            raise capo_codedeploy.errors.instance_id_required_exception.InstanceIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.instance_id_required_exception.InstanceIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidComputePlatformException":
-            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException.from_cbor(
+            raise capo_codedeploy.errors.invalid_compute_platform_exception.InvalidComputePlatformException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput:
-    out: capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput = capo_codedeploy.types.batch_get_deployment_instances_output.deserialize_cbor(
+    out: capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput = capo_codedeploy.types.batch_get_deployment_instances_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -78,7 +78,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput:
-    out: capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput = capo_codedeploy.types.batch_get_deployment_instances_output.deserialize_cbor(
+    out: capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput = capo_codedeploy.types.batch_get_deployment_instances_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -133,7 +133,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.batch_get_deployment_instances_input.serialize_cbor(
+        capo_codedeploy.types.batch_get_deployment_instances_input._serialize_cbor(
             input_
         )
     )

@@ -116,7 +116,7 @@ class GetAgentRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
+def _deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     out: GetAgentRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationArn") is not None:
         out["recommendation_arn"] = data["recommendationArn"]
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("type") is not None:
         import capo_wellarchitected.types.recommendation_type
 
-        out["type"] = capo_wellarchitected.types.recommendation_type.deserialize_json(
+        out["type"] = capo_wellarchitected.types.recommendation_type._deserialize_json(
             data["type"]
         )
     else:
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("pillar") is not None:
         import capo_wellarchitected.types.pillar
 
-        out["pillar"] = capo_wellarchitected.types.pillar.deserialize_json(
+        out["pillar"] = capo_wellarchitected.types.pillar._deserialize_json(
             data["pillar"]
         )
     else:
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("priority") is not None:
         import capo_wellarchitected.types.priority
 
-        out["priority"] = capo_wellarchitected.types.priority.deserialize_json(
+        out["priority"] = capo_wellarchitected.types.priority._deserialize_json(
             data["priority"]
         )
     else:
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("effort") is not None:
         import capo_wellarchitected.types.effort
 
-        out["effort"] = capo_wellarchitected.types.effort.deserialize_json(
+        out["effort"] = capo_wellarchitected.types.effort._deserialize_json(
             data["effort"]
         )
     else:
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
         import capo_wellarchitected.types.recommendation_status
 
         out["status"] = (
-            capo_wellarchitected.types.recommendation_status.deserialize_json(
+            capo_wellarchitected.types.recommendation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -197,8 +197,10 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("state") is not None:
         import capo_wellarchitected.types.recommendation_state
 
-        out["state"] = capo_wellarchitected.types.recommendation_state.deserialize_json(
-            data["state"]
+        out["state"] = (
+            capo_wellarchitected.types.recommendation_state._deserialize_json(
+                data["state"]
+            )
         )
     else:
         import typing
@@ -211,7 +213,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("impact") is not None:
         import capo_wellarchitected.types.impact_category
 
-        out["impact"] = capo_wellarchitected.types.impact_category.deserialize_json(
+        out["impact"] = capo_wellarchitected.types.impact_category._deserialize_json(
             data["impact"]
         )
     else:
@@ -223,7 +225,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("roi") is not None:
         import capo_wellarchitected.types.roi
 
-        out["roi"] = capo_wellarchitected.types.roi.deserialize_json(data["roi"])
+        out["roi"] = capo_wellarchitected.types.roi._deserialize_json(data["roi"])
     else:
         raise DeserializationError("GetAgentRecommendationResponse.roi required")
     if data.get("numberOfResources") is not None:
@@ -231,26 +233,28 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("awsServices") is not None:
         import capo_wellarchitected.types.string_list
 
-        out["aws_services"] = capo_wellarchitected.types.string_list.deserialize_json(
+        out["aws_services"] = capo_wellarchitected.types.string_list._deserialize_json(
             data["awsServices"]
         )
     if data.get("businessUnits") is not None:
         import capo_wellarchitected.types.string_list
 
-        out["business_units"] = capo_wellarchitected.types.string_list.deserialize_json(
-            data["businessUnits"]
+        out["business_units"] = (
+            capo_wellarchitected.types.string_list._deserialize_json(
+                data["businessUnits"]
+            )
         )
     if data.get("applications") is not None:
         import capo_wellarchitected.types.string_list
 
-        out["applications"] = capo_wellarchitected.types.string_list.deserialize_json(
+        out["applications"] = capo_wellarchitected.types.string_list._deserialize_json(
             data["applications"]
         )
     if data.get("impactDetails") is not None:
         import capo_wellarchitected.types.impact_details
 
         out["impact_details"] = (
-            capo_wellarchitected.types.impact_details.deserialize_json(
+            capo_wellarchitected.types.impact_details._deserialize_json(
                 data["impactDetails"]
             )
         )
@@ -259,7 +263,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("insights") is not None:
         import capo_wellarchitected.types.insight_list
 
-        out["insights"] = capo_wellarchitected.types.insight_list.deserialize_json(
+        out["insights"] = capo_wellarchitected.types.insight_list._deserialize_json(
             data["insights"]
         )
     else:
@@ -267,7 +271,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
     if data.get("highlights") is not None:
         import capo_wellarchitected.types.highlights
 
-        out["highlights"] = capo_wellarchitected.types.highlights.deserialize_json(
+        out["highlights"] = capo_wellarchitected.types.highlights._deserialize_json(
             data["highlights"]
         )
     else:
@@ -276,7 +280,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
         import capo_wellarchitected.types.remediation_summary
 
         out["remediation_summary"] = (
-            capo_wellarchitected.types.remediation_summary.deserialize_json(
+            capo_wellarchitected.types.remediation_summary._deserialize_json(
                 data["remediationSummary"]
             )
         )
@@ -288,34 +292,36 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
         import capo_wellarchitected.types.cross_pillar_benefits
 
         out["cross_pillar_benefits"] = (
-            capo_wellarchitected.types.cross_pillar_benefits.deserialize_json(
+            capo_wellarchitected.types.cross_pillar_benefits._deserialize_json(
                 data["crossPillarBenefits"]
             )
         )
     if data.get("tradeOffs") is not None:
         import capo_wellarchitected.types.trade_offs
 
-        out["trade_offs"] = capo_wellarchitected.types.trade_offs.deserialize_json(
+        out["trade_offs"] = capo_wellarchitected.types.trade_offs._deserialize_json(
             data["tradeOffs"]
         )
     if data.get("sources") is not None:
         import capo_wellarchitected.types.recommendation_source_list
 
         out["sources"] = (
-            capo_wellarchitected.types.recommendation_source_list.deserialize_json(
+            capo_wellarchitected.types.recommendation_source_list._deserialize_json(
                 data["sources"]
             )
         )
     if data.get("goals") is not None:
         import capo_wellarchitected.types.recommendation_goals
 
-        out["goals"] = capo_wellarchitected.types.recommendation_goals.deserialize_json(
-            data["goals"]
+        out["goals"] = (
+            capo_wellarchitected.types.recommendation_goals._deserialize_json(
+                data["goals"]
+            )
         )
     if data.get("tags") is not None:
         import capo_wellarchitected.types.tags
 
-        out["tags"] = capo_wellarchitected.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wellarchitected.types.tags._deserialize_json(data["tags"])
     if data.get("createdBy") is not None:
         out["created_by"] = data["createdBy"]
     else:
@@ -342,14 +348,14 @@ def deserialize_json(data: dict) -> GetAgentRecommendationResponse:
         import capo_wellarchitected.types.agent_recommendation_remediations
 
         out["remediations"] = (
-            capo_wellarchitected.types.agent_recommendation_remediations.deserialize_json(
+            capo_wellarchitected.types.agent_recommendation_remediations._deserialize_json(
                 data["remediations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAgentRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -361,7 +367,7 @@ def redact_sensitive(value: GetAgentRecommendationResponse) -> dict[str, Any]:
         import capo_wellarchitected.types.agent_recommendation_remediations
 
         out["remediations"] = (
-            capo_wellarchitected.types.agent_recommendation_remediations.redact_sensitive(
+            capo_wellarchitected.types.agent_recommendation_remediations._redact_sensitive(
                 value["remediations"]
             )
         )

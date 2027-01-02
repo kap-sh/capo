@@ -16,13 +16,13 @@ class DeleteTableOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteTableOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteTableOutput:
     out: DeleteTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableDescription") is not None:
         import capo_dynamodb.types.table_description
 
         out["table_description"] = (
-            capo_dynamodb.types.table_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_description._deserialize_aws_json_1_0(
                 data["TableDescription"]
             )
         )

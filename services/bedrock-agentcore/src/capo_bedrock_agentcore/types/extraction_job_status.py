@@ -6,9 +6,9 @@ ExtractionJobStatus: TypeAlias = Literal["FAILED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionJobStatus) -> str:
+def _serialize_json(value: ExtractionJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExtractionJobStatus:
+def _deserialize_json(data: str) -> ExtractionJobStatus:
     return cast(ExtractionJobStatus, data)

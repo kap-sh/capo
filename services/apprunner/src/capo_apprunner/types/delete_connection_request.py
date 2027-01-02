@@ -14,7 +14,7 @@ class DeleteConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["ConnectionArn"] = value["connection_arn"]
     return out

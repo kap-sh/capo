@@ -16,7 +16,7 @@ class CreateStorageLocationResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateStorageLocationResultMessage:
+def _deserialize_query(el: Element) -> CreateStorageLocationResultMessage:
     out: CreateStorageLocationResultMessage = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("S3Bucket")
     if child_s3_bucket is not None:

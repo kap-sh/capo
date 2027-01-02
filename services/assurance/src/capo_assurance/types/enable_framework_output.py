@@ -31,7 +31,7 @@ class EnableFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EnableFrameworkOutput:
+def _deserialize_cbor(data: dict) -> EnableFrameworkOutput:
     out: EnableFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]
@@ -50,7 +50,9 @@ def deserialize_cbor(data: dict) -> EnableFrameworkOutput:
     if data.get("type") is not None:
         import capo_assurance.types.framework_type
 
-        out["type"] = capo_assurance.types.framework_type.deserialize_cbor(data["type"])
+        out["type"] = capo_assurance.types.framework_type._deserialize_cbor(
+            data["type"]
+        )
     else:
         import typing
 
@@ -60,7 +62,7 @@ def deserialize_cbor(data: dict) -> EnableFrameworkOutput:
     if data.get("assessmentMode") is not None:
         import capo_assurance.types.assessment_mode
 
-        out["assessment_mode"] = capo_assurance.types.assessment_mode.deserialize_cbor(
+        out["assessment_mode"] = capo_assurance.types.assessment_mode._deserialize_cbor(
             data["assessmentMode"]
         )
     return out

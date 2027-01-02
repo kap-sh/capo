@@ -19,30 +19,30 @@ class StorageLensDataExportEncryption(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensDataExportEncryption, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "sses3" in value:
         import capo_s3_control.types.sses3
 
-        capo_s3_control.types.sses3.serialize_xml(value["sses3"], el, "SSE-S3")
+        capo_s3_control.types.sses3._serialize_xml(value["sses3"], el, "SSE-S3")
     if "ssekms" in value:
         import capo_s3_control.types.ssekms
 
-        capo_s3_control.types.ssekms.serialize_xml(value["ssekms"], el, "SSE-KMS")
+        capo_s3_control.types.ssekms._serialize_xml(value["ssekms"], el, "SSE-KMS")
 
 
-def deserialize_xml(el: Element) -> StorageLensDataExportEncryption:
+def _deserialize_xml(el: Element) -> StorageLensDataExportEncryption:
     out: StorageLensDataExportEncryption = {}  # type: ignore[typeddict-item]
     child_sses3 = el.find("SSE-S3")
     if child_sses3 is not None:
         import capo_s3_control.types.sses3
 
-        out["sses3"] = capo_s3_control.types.sses3.deserialize_xml(child_sses3)
+        out["sses3"] = capo_s3_control.types.sses3._deserialize_xml(child_sses3)
     child_ssekms = el.find("SSE-KMS")
     if child_ssekms is not None:
         import capo_s3_control.types.ssekms
 
-        out["ssekms"] = capo_s3_control.types.ssekms.deserialize_xml(child_ssekms)
+        out["ssekms"] = capo_s3_control.types.ssekms._deserialize_xml(child_ssekms)
     return out

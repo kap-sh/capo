@@ -26,7 +26,7 @@ class PrivateConnectivityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivateConnectivityConfig:
+def _deserialize_json(data: dict) -> PrivateConnectivityConfig:
     out: PrivateConnectivityConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PrivateConnectivityConfig:
         import capo_outposts.types.private_connectivity_status
 
         out["private_connectivity_status"] = (
-            capo_outposts.types.private_connectivity_status.deserialize_json(
+            capo_outposts.types.private_connectivity_status._deserialize_json(
                 data["PrivateConnectivityStatus"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PrivateConnectivityConfig:
         import capo_outposts.types.vpc_information_list
 
         out["vpc_information_list"] = (
-            capo_outposts.types.vpc_information_list.deserialize_json(
+            capo_outposts.types.vpc_information_list._deserialize_json(
                 data["VpcInformationList"]
             )
         )

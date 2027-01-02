@@ -22,49 +22,49 @@ class CommunicationTimeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommunicationTimeConfig) -> dict:
+def _serialize_json(value: CommunicationTimeConfig) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.local_time_zone_config
 
     out["localTimeZoneConfig"] = (
-        capo_connectcampaignsv2.types.local_time_zone_config.serialize_json(
+        capo_connectcampaignsv2.types.local_time_zone_config._serialize_json(
             value["local_time_zone_config"]
         )
     )
     if "telephony" in value:
         import capo_connectcampaignsv2.types.time_window
 
-        out["telephony"] = capo_connectcampaignsv2.types.time_window.serialize_json(
+        out["telephony"] = capo_connectcampaignsv2.types.time_window._serialize_json(
             value["telephony"]
         )
     if "sms" in value:
         import capo_connectcampaignsv2.types.time_window
 
-        out["sms"] = capo_connectcampaignsv2.types.time_window.serialize_json(
+        out["sms"] = capo_connectcampaignsv2.types.time_window._serialize_json(
             value["sms"]
         )
     if "email" in value:
         import capo_connectcampaignsv2.types.time_window
 
-        out["email"] = capo_connectcampaignsv2.types.time_window.serialize_json(
+        out["email"] = capo_connectcampaignsv2.types.time_window._serialize_json(
             value["email"]
         )
     if "whats_app" in value:
         import capo_connectcampaignsv2.types.time_window
 
-        out["whatsApp"] = capo_connectcampaignsv2.types.time_window.serialize_json(
+        out["whatsApp"] = capo_connectcampaignsv2.types.time_window._serialize_json(
             value["whats_app"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CommunicationTimeConfig:
+def _deserialize_json(data: dict) -> CommunicationTimeConfig:
     out: CommunicationTimeConfig = {}  # type: ignore[typeddict-item]
     if data.get("localTimeZoneConfig") is not None:
         import capo_connectcampaignsv2.types.local_time_zone_config
 
         out["local_time_zone_config"] = (
-            capo_connectcampaignsv2.types.local_time_zone_config.deserialize_json(
+            capo_connectcampaignsv2.types.local_time_zone_config._deserialize_json(
                 data["localTimeZoneConfig"]
             )
         )
@@ -75,25 +75,25 @@ def deserialize_json(data: dict) -> CommunicationTimeConfig:
     if data.get("telephony") is not None:
         import capo_connectcampaignsv2.types.time_window
 
-        out["telephony"] = capo_connectcampaignsv2.types.time_window.deserialize_json(
+        out["telephony"] = capo_connectcampaignsv2.types.time_window._deserialize_json(
             data["telephony"]
         )
     if data.get("sms") is not None:
         import capo_connectcampaignsv2.types.time_window
 
-        out["sms"] = capo_connectcampaignsv2.types.time_window.deserialize_json(
+        out["sms"] = capo_connectcampaignsv2.types.time_window._deserialize_json(
             data["sms"]
         )
     if data.get("email") is not None:
         import capo_connectcampaignsv2.types.time_window
 
-        out["email"] = capo_connectcampaignsv2.types.time_window.deserialize_json(
+        out["email"] = capo_connectcampaignsv2.types.time_window._deserialize_json(
             data["email"]
         )
     if data.get("whatsApp") is not None:
         import capo_connectcampaignsv2.types.time_window
 
-        out["whats_app"] = capo_connectcampaignsv2.types.time_window.deserialize_json(
+        out["whats_app"] = capo_connectcampaignsv2.types.time_window._deserialize_json(
             data["whatsApp"]
         )
     return out

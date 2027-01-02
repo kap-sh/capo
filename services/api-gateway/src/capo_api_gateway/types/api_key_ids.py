@@ -16,16 +16,18 @@ class ApiKeyIds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKeyIds:
+def _deserialize_json(data: dict) -> ApiKeyIds:
     out: ApiKeyIds = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["ids"] = capo_api_gateway.types.list_of_string.deserialize_json(data["ids"])
+        out["ids"] = capo_api_gateway.types.list_of_string._deserialize_json(
+            data["ids"]
+        )
     if data.get("warnings") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["warnings"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["warnings"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["warnings"]
         )
     return out

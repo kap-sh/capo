@@ -145,7 +145,7 @@ class EventSourceMappingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
+def _deserialize_json(data: dict) -> EventSourceMappingConfiguration:
     out: EventSourceMappingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UUID") is not None:
         out["uuid"] = data["UUID"]
@@ -153,14 +153,14 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.event_source_position
 
         out["starting_position"] = (
-            capo_lambda.types.event_source_position.deserialize_json(
+            capo_lambda.types.event_source_position._deserialize_json(
                 data["StartingPosition"]
             )
         )
     if data.get("StartingPositionTimestamp") is not None:
         import capo_lambda.types.date
 
-        out["starting_position_timestamp"] = capo_lambda.types.date.deserialize_json(
+        out["starting_position_timestamp"] = capo_lambda.types.date._deserialize_json(
             data["StartingPositionTimestamp"]
         )
     if data.get("BatchSize") is not None:
@@ -176,14 +176,14 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
     if data.get("FilterCriteria") is not None:
         import capo_lambda.types.filter_criteria
 
-        out["filter_criteria"] = capo_lambda.types.filter_criteria.deserialize_json(
+        out["filter_criteria"] = capo_lambda.types.filter_criteria._deserialize_json(
             data["FilterCriteria"]
         )
     if data.get("FilterCriteriaError") is not None:
         import capo_lambda.types.filter_criteria_error
 
         out["filter_criteria_error"] = (
-            capo_lambda.types.filter_criteria_error.deserialize_json(
+            capo_lambda.types.filter_criteria_error._deserialize_json(
                 data["FilterCriteriaError"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.event_source_mapping_metrics_config
 
         out["metrics_config"] = (
-            capo_lambda.types.event_source_mapping_metrics_config.deserialize_json(
+            capo_lambda.types.event_source_mapping_metrics_config._deserialize_json(
                 data["MetricsConfig"]
             )
         )
@@ -201,14 +201,14 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.event_source_mapping_logging_config
 
         out["logging_config"] = (
-            capo_lambda.types.event_source_mapping_logging_config.deserialize_json(
+            capo_lambda.types.event_source_mapping_logging_config._deserialize_json(
                 data["LoggingConfig"]
             )
         )
     if data.get("ScalingConfig") is not None:
         import capo_lambda.types.scaling_config
 
-        out["scaling_config"] = capo_lambda.types.scaling_config.deserialize_json(
+        out["scaling_config"] = capo_lambda.types.scaling_config._deserialize_json(
             data["ScalingConfig"]
         )
     if data.get("FunctionArn") is not None:
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
     if data.get("LastModified") is not None:
         import capo_lambda.types.date
 
-        out["last_modified"] = capo_lambda.types.date.deserialize_json(
+        out["last_modified"] = capo_lambda.types.date._deserialize_json(
             data["LastModified"]
         )
     if data.get("LastProcessingResult") is not None:
@@ -229,23 +229,23 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.destination_config
 
         out["destination_config"] = (
-            capo_lambda.types.destination_config.deserialize_json(
+            capo_lambda.types.destination_config._deserialize_json(
                 data["DestinationConfig"]
             )
         )
     if data.get("Topics") is not None:
         import capo_lambda.types.topics
 
-        out["topics"] = capo_lambda.types.topics.deserialize_json(data["Topics"])
+        out["topics"] = capo_lambda.types.topics._deserialize_json(data["Topics"])
     if data.get("Queues") is not None:
         import capo_lambda.types.queues
 
-        out["queues"] = capo_lambda.types.queues.deserialize_json(data["Queues"])
+        out["queues"] = capo_lambda.types.queues._deserialize_json(data["Queues"])
     if data.get("SourceAccessConfigurations") is not None:
         import capo_lambda.types.source_access_configurations
 
         out["source_access_configurations"] = (
-            capo_lambda.types.source_access_configurations.deserialize_json(
+            capo_lambda.types.source_access_configurations._deserialize_json(
                 data["SourceAccessConfigurations"]
             )
         )
@@ -253,7 +253,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.self_managed_event_source
 
         out["self_managed_event_source"] = (
-            capo_lambda.types.self_managed_event_source.deserialize_json(
+            capo_lambda.types.self_managed_event_source._deserialize_json(
                 data["SelfManagedEventSource"]
             )
         )
@@ -269,7 +269,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.function_response_type_list
 
         out["function_response_types"] = (
-            capo_lambda.types.function_response_type_list.deserialize_json(
+            capo_lambda.types.function_response_type_list._deserialize_json(
                 data["FunctionResponseTypes"]
             )
         )
@@ -277,7 +277,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.amazon_managed_kafka_event_source_config
 
         out["amazon_managed_kafka_event_source_config"] = (
-            capo_lambda.types.amazon_managed_kafka_event_source_config.deserialize_json(
+            capo_lambda.types.amazon_managed_kafka_event_source_config._deserialize_json(
                 data["AmazonManagedKafkaEventSourceConfig"]
             )
         )
@@ -285,7 +285,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.self_managed_kafka_event_source_config
 
         out["self_managed_kafka_event_source_config"] = (
-            capo_lambda.types.self_managed_kafka_event_source_config.deserialize_json(
+            capo_lambda.types.self_managed_kafka_event_source_config._deserialize_json(
                 data["SelfManagedKafkaEventSourceConfig"]
             )
         )
@@ -293,7 +293,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.document_db_event_source_config
 
         out["document_db_event_source_config"] = (
-            capo_lambda.types.document_db_event_source_config.deserialize_json(
+            capo_lambda.types.document_db_event_source_config._deserialize_json(
                 data["DocumentDBEventSourceConfig"]
             )
         )
@@ -303,7 +303,7 @@ def deserialize_json(data: dict) -> EventSourceMappingConfiguration:
         import capo_lambda.types.provisioned_poller_config
 
         out["provisioned_poller_config"] = (
-            capo_lambda.types.provisioned_poller_config.deserialize_json(
+            capo_lambda.types.provisioned_poller_config._deserialize_json(
                 data["ProvisionedPollerConfig"]
             )
         )

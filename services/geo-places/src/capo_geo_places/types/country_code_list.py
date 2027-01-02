@@ -9,9 +9,9 @@ CountryCodeList: TypeAlias = list["capo_geo_places.types.country_code.CountryCod
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountryCodeList) -> list:
+def _serialize_json(value: CountryCodeList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: CountryCodeList) -> list[Any]:
+def _redact_sensitive(value: CountryCodeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

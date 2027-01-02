@@ -16,14 +16,14 @@ class OrderedOrganizationPolicyType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OrderedOrganizationPolicyType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "service_control_policy_input_list" in value:
         import capo_iam.types.simulation_policy_list_type
 
-        capo_iam.types.simulation_policy_list_type.serialize_query(
+        capo_iam.types.simulation_policy_list_type._serialize_query(
             value["service_control_policy_input_list"],
             pairs,
             f"{key_prefix}ServiceControlPolicyInputList",

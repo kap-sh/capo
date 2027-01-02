@@ -11,7 +11,7 @@ ListOfBackendJobRespObj: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfBackendJobRespObj:
+def _deserialize_json(data: list) -> ListOfBackendJobRespObj:
     import capo_amplifybackend.types.backend_job_resp_obj
 
     out: ListOfBackendJobRespObj = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListOfBackendJobRespObj:
         if item is None:
             continue
         out.append(
-            capo_amplifybackend.types.backend_job_resp_obj.deserialize_json(item)
+            capo_amplifybackend.types.backend_job_resp_obj._deserialize_json(item)
         )
     return out

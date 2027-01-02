@@ -24,13 +24,13 @@ class MonitoringConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringConfigurationUpdate) -> dict:
     out: dict = {}
     if "configuration_type_update" in value:
         import capo_kinesis_analytics_v2.types.configuration_type
 
         out["ConfigurationTypeUpdate"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.configuration_type._serialize_aws_json_1_1(
                 value["configuration_type_update"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: MonitoringConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.metrics_level
 
         out["MetricsLevelUpdate"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.metrics_level._serialize_aws_json_1_1(
                 value["metrics_level_update"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: MonitoringConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.log_level
 
         out["LogLevelUpdate"] = (
-            capo_kinesis_analytics_v2.types.log_level.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.log_level._serialize_aws_json_1_1(
                 value["log_level_update"]
             )
         )

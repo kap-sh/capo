@@ -9,5 +9,5 @@ FleetIds: TypeAlias = list["capo_deadline.types.fleet_id.FleetId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FleetIds) -> list:
+def _serialize_json(value: FleetIds) -> list:
     return list(value)

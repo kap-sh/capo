@@ -11,20 +11,20 @@ HarvestedLowLatencyHlsManifestsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestedLowLatencyHlsManifestsList) -> list:
+def _serialize_json(value: HarvestedLowLatencyHlsManifestsList) -> list:
     import capo_mediapackagev2.types.harvested_low_latency_hls_manifest
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackagev2.types.harvested_low_latency_hls_manifest.serialize_json(
+            capo_mediapackagev2.types.harvested_low_latency_hls_manifest._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> HarvestedLowLatencyHlsManifestsList:
+def _deserialize_json(data: list) -> HarvestedLowLatencyHlsManifestsList:
     import capo_mediapackagev2.types.harvested_low_latency_hls_manifest
 
     out: HarvestedLowLatencyHlsManifestsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> HarvestedLowLatencyHlsManifestsList:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.harvested_low_latency_hls_manifest.deserialize_json(
+            capo_mediapackagev2.types.harvested_low_latency_hls_manifest._deserialize_json(
                 item
             )
         )

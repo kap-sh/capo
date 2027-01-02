@@ -11,5 +11,5 @@ EntityIdentifierFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityIdentifierFilterList) -> list:
+def _serialize_cbor(value: EntityIdentifierFilterList) -> list:
     return list(value)

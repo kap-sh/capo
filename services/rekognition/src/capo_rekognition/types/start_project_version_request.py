@@ -21,7 +21,7 @@ class StartProjectVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartProjectVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartProjectVersionRequest) -> dict:
     out: dict = {}
     out["ProjectVersionArn"] = value["project_version_arn"]
     out["MinInferenceUnits"] = value["min_inference_units"]

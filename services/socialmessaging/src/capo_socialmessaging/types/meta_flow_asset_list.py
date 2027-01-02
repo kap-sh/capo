@@ -11,12 +11,12 @@ MetaFlowAssetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetaFlowAssetList:
+def _deserialize_json(data: list) -> MetaFlowAssetList:
     import capo_socialmessaging.types.meta_flow_asset
 
     out: MetaFlowAssetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_socialmessaging.types.meta_flow_asset.deserialize_json(item))
+        out.append(capo_socialmessaging.types.meta_flow_asset._deserialize_json(item))
     return out

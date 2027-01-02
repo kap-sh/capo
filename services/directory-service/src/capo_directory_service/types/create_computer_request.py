@@ -30,7 +30,7 @@ class CreateComputerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateComputerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateComputerRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["ComputerName"] = value["computer_name"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateComputerRequest) -> dict:
         import capo_directory_service.types.attributes
 
         out["ComputerAttributes"] = (
-            capo_directory_service.types.attributes.serialize_aws_json_1_1(
+            capo_directory_service.types.attributes._serialize_aws_json_1_1(
                 value["computer_attributes"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateComputerRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateComputerRequest) -> dict:
+def _serialize_cbor(value: CreateComputerRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["ComputerName"] = value["computer_name"]
@@ -64,14 +64,14 @@ def serialize_cbor(value: CreateComputerRequest) -> dict:
         import capo_directory_service.types.attributes
 
         out["ComputerAttributes"] = (
-            capo_directory_service.types.attributes.serialize_cbor(
+            capo_directory_service.types.attributes._serialize_cbor(
                 value["computer_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateComputerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateComputerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

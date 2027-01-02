@@ -17,7 +17,7 @@ class ProgressEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
+def _deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -26,16 +26,16 @@ def deserialize_aws_json_1_0(data: dict) -> ProgressEvent:
     return out
 
 
-def deserialize_event_aws_json_1_0(message: Message) -> ProgressEvent:
+def _deserialize_event_aws_json_1_0(message: Message) -> ProgressEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_0(json.loads(payload))
+        out = _deserialize_aws_json_1_0(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: ProgressEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ProgressEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

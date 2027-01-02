@@ -33,7 +33,9 @@ class ListEffectivePolicyValidationErrorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEffectivePolicyValidationErrorsResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListEffectivePolicyValidationErrorsResponse:
     out: ListEffectivePolicyValidationErrorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -41,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListEffectivePolicyValidationErrorsR
         import capo_organizations.types.effective_policy_type
 
         out["policy_type"] = (
-            capo_organizations.types.effective_policy_type.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy_type._deserialize_aws_json_1_1(
                 data["PolicyType"]
             )
         )
@@ -51,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListEffectivePolicyValidationErrorsR
         import capo_organizations.types.timestamp
 
         out["evaluation_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["EvaluationTimestamp"]
             )
         )
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListEffectivePolicyValidationErrorsR
         import capo_organizations.types.effective_policy_validation_errors
 
         out["effective_policy_validation_errors"] = (
-            capo_organizations.types.effective_policy_validation_errors.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy_validation_errors._deserialize_aws_json_1_1(
                 data["EffectivePolicyValidationErrors"]
             )
         )

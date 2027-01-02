@@ -16,26 +16,26 @@ class GetBrowserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBrowserSettingsResponse:
+def _deserialize_json(data: dict) -> GetBrowserSettingsResponse:
     out: GetBrowserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserSettings") is not None:
         import capo_workspaces_web.types.browser_settings
 
         out["browser_settings"] = (
-            capo_workspaces_web.types.browser_settings.deserialize_json(
+            capo_workspaces_web.types.browser_settings._deserialize_json(
                 data["browserSettings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBrowserSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBrowserSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "browser_settings" in value:
         import capo_workspaces_web.types.browser_settings
 
         out["browser_settings"] = (
-            capo_workspaces_web.types.browser_settings.redact_sensitive(
+            capo_workspaces_web.types.browser_settings._redact_sensitive(
                 value["browser_settings"]
             )
         )

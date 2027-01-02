@@ -23,13 +23,13 @@ class ExportStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportStatus:
+def _deserialize_aws_json_1_0(data: dict) -> ExportStatus:
     out: ExportStatus = {}  # type: ignore[typeddict-item]
     if data.get("SubmissionTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["submission_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["SubmissionTimestamp"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExportStatus:
         import capo_mailmanager.types._prelude.timestamp
 
         out["completion_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CompletionTimestamp"]
             )
         )
     if data.get("State") is not None:
         import capo_mailmanager.types.export_state
 
-        out["state"] = capo_mailmanager.types.export_state.deserialize_aws_json_1_0(
+        out["state"] = capo_mailmanager.types.export_state._deserialize_aws_json_1_0(
             data["State"]
         )
     if data.get("ErrorMessage") is not None:
@@ -53,13 +53,13 @@ def deserialize_aws_json_1_0(data: dict) -> ExportStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExportStatus:
+def _deserialize_cbor(data: dict) -> ExportStatus:
     out: ExportStatus = {}  # type: ignore[typeddict-item]
     if data.get("SubmissionTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["submission_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["SubmissionTimestamp"]
             )
         )
@@ -67,14 +67,14 @@ def deserialize_cbor(data: dict) -> ExportStatus:
         import capo_mailmanager.types._prelude.timestamp
 
         out["completion_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CompletionTimestamp"]
             )
         )
     if data.get("State") is not None:
         import capo_mailmanager.types.export_state
 
-        out["state"] = capo_mailmanager.types.export_state.deserialize_cbor(
+        out["state"] = capo_mailmanager.types.export_state._deserialize_cbor(
             data["State"]
         )
     if data.get("ErrorMessage") is not None:

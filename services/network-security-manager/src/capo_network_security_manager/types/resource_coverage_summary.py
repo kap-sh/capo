@@ -51,7 +51,7 @@ class ResourceCoverageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceCoverageSummary:
+def _deserialize_json(data: dict) -> ResourceCoverageSummary:
     out: ResourceCoverageSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.service_resource_type
 
         out["entity_type"] = (
-            capo_network_security_manager.types.service_resource_type.deserialize_json(
+            capo_network_security_manager.types.service_resource_type._deserialize_json(
                 data["entityType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.scope_resource_type
 
         out["resource_type"] = (
-            capo_network_security_manager.types.scope_resource_type.deserialize_json(
+            capo_network_security_manager.types.scope_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.policy_firewall_type
 
         out["firewall_type"] = (
-            capo_network_security_manager.types.policy_firewall_type.deserialize_json(
+            capo_network_security_manager.types.policy_firewall_type._deserialize_json(
                 data["firewallType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.coverage_status
 
         out["coverage_status"] = (
-            capo_network_security_manager.types.coverage_status.deserialize_json(
+            capo_network_security_manager.types.coverage_status._deserialize_json(
                 data["coverageStatus"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.deployment_arn_set
 
         out["deployment_arns"] = (
-            capo_network_security_manager.types.deployment_arn_set.deserialize_json(
+            capo_network_security_manager.types.deployment_arn_set._deserialize_json(
                 data["deploymentArns"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ResourceCoverageSummary:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -11,10 +11,10 @@ NatRuleRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatRuleRequestList) -> list:
+def _serialize_json(value: NatRuleRequestList) -> list:
     import capo_networkmanager.types.nat_rule_request
 
     out: list = []
     for item in value:
-        out.append(capo_networkmanager.types.nat_rule_request.serialize_json(item))
+        out.append(capo_networkmanager.types.nat_rule_request._serialize_json(item))
     return out

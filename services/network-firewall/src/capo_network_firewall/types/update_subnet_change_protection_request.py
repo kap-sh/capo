@@ -23,7 +23,7 @@ class UpdateSubnetChangeProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSubnetChangeProtectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSubnetChangeProtectionRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdateSubnetChangeProtectionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubnetChangeProtectionRequest) -> dict:
+def _serialize_cbor(value: UpdateSubnetChangeProtectionRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]

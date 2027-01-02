@@ -14,23 +14,23 @@ class DescribeTestCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTestCaseResponse:
+def _deserialize_json(data: dict) -> DescribeTestCaseResponse:
     out: DescribeTestCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCase") is not None:
         import capo_connect.types.test_case
 
-        out["test_case"] = capo_connect.types.test_case.deserialize_json(
+        out["test_case"] = capo_connect.types.test_case._deserialize_json(
             data["TestCase"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeTestCaseResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeTestCaseResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "test_case" in value:
         import capo_connect.types.test_case
 
-        out["test_case"] = capo_connect.types.test_case.redact_sensitive(
+        out["test_case"] = capo_connect.types.test_case._redact_sensitive(
             value["test_case"]
         )
     return out

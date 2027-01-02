@@ -6,7 +6,7 @@ MetadataMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataMap:
+def _deserialize_json(data: dict) -> MetadataMap:
     out: MetadataMap = {}
     for key, value in data.items():
         if value is None:

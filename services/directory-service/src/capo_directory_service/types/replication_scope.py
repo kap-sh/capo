@@ -6,10 +6,10 @@ ReplicationScope: TypeAlias = Literal["Domain",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ReplicationScope:
+def _deserialize_aws_json_1_1(data: str) -> ReplicationScope:
     return cast(ReplicationScope, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ReplicationScope:
+def _deserialize_cbor(data: str) -> ReplicationScope:
     return cast(ReplicationScope, data)

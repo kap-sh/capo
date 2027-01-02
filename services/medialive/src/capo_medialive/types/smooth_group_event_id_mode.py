@@ -11,9 +11,9 @@ SmoothGroupEventIdMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupEventIdMode) -> str:
+def _serialize_json(value: SmoothGroupEventIdMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupEventIdMode:
+def _deserialize_json(data: str) -> SmoothGroupEventIdMode:
     return cast(SmoothGroupEventIdMode, data)

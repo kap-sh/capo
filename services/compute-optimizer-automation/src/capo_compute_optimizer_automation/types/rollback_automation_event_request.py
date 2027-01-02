@@ -19,7 +19,7 @@ class RollbackAutomationEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RollbackAutomationEventRequest) -> dict:
+def _serialize_aws_json_1_0(value: RollbackAutomationEventRequest) -> dict:
     out: dict = {}
     out["eventId"] = value["event_id"]
     if "client_token" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: RollbackAutomationEventRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RollbackAutomationEventRequest) -> dict:
+def _serialize_cbor(value: RollbackAutomationEventRequest) -> dict:
     out: dict = {}
     out["eventId"] = value["event_id"]
     if "client_token" in value:

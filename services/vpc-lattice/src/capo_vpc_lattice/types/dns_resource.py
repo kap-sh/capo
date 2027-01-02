@@ -19,7 +19,7 @@ class DnsResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsResource) -> dict:
+def _serialize_json(value: DnsResource) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: DnsResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DnsResource:
+def _deserialize_json(data: dict) -> DnsResource:
     out: DnsResource = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]

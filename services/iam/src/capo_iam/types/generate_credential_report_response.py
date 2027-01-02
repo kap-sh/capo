@@ -21,13 +21,13 @@ class GenerateCredentialReportResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GenerateCredentialReportResponse:
+def _deserialize_query(el: Element) -> GenerateCredentialReportResponse:
     out: GenerateCredentialReportResponse = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")
     if child_state is not None:
         import capo_iam.types.report_state_type
 
-        out["state"] = capo_iam.types.report_state_type.deserialize_query(child_state)
+        out["state"] = capo_iam.types.report_state_type._deserialize_query(child_state)
     child_description = el.find("Description")
     if child_description is not None:
         out["description"] = str(child_description.text or "")

@@ -31,7 +31,7 @@ class VpcPeeringConnectionOptionsDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionOptionsDescription:
+def _deserialize_ec2_query(el: Element) -> VpcPeeringConnectionOptionsDescription:
     out: VpcPeeringConnectionOptionsDescription = {}  # type: ignore[typeddict-item]
     child_allow_dns_resolution_from_remote_vpc = el.find(
         "allowDnsResolutionFromRemoteVpc"
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionOptionsDescription
         import capo_ec2.types.multipath_resilience_mode
 
         out["multipath_resilience_mode"] = (
-            capo_ec2.types.multipath_resilience_mode.deserialize_ec2_query(
+            capo_ec2.types.multipath_resilience_mode._deserialize_ec2_query(
                 child_multipath_resilience_mode
             )
         )

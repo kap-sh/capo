@@ -17,12 +17,12 @@ class ListCommandsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCommandsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListCommandsResult:
     out: ListCommandsResult = {}  # type: ignore[typeddict-item]
     if data.get("Commands") is not None:
         import capo_ssm.types.command_list
 
-        out["commands"] = capo_ssm.types.command_list.deserialize_aws_json_1_1(
+        out["commands"] = capo_ssm.types.command_list._deserialize_aws_json_1_1(
             data["Commands"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListCommandsResult:
     return out
 
 
-def redact_sensitive(value: ListCommandsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListCommandsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "commands" in value:
         import capo_ssm.types.command_list
 
-        out["commands"] = capo_ssm.types.command_list.redact_sensitive(
+        out["commands"] = capo_ssm.types.command_list._redact_sensitive(
             value["commands"]
         )
     return out

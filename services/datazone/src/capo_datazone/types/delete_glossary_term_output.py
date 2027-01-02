@@ -8,6 +8,6 @@ class DeleteGlossaryTermOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGlossaryTermOutput:
+def _deserialize_json(data: dict) -> DeleteGlossaryTermOutput:
     out: DeleteGlossaryTermOutput = {}  # type: ignore[typeddict-item]
     return out

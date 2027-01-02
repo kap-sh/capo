@@ -20,11 +20,11 @@ class PutResourceLogLevelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourceLogLevelRequest) -> dict:
+def _serialize_json(value: PutResourceLogLevelRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.log_level
 
-    out["LogLevel"] = capo_iot_wireless.types.log_level.serialize_json(
+    out["LogLevel"] = capo_iot_wireless.types.log_level._serialize_json(
         value["log_level"]
     )
     return out

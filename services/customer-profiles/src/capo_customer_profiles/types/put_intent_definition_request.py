@@ -23,15 +23,17 @@ class PutIntentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntentDefinitionRequest) -> dict:
+def _serialize_json(value: PutIntentDefinitionRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.intent_config_list
 
-    out["Intents"] = capo_customer_profiles.types.intent_config_list.serialize_json(
+    out["Intents"] = capo_customer_profiles.types.intent_config_list._serialize_json(
         value["intents"]
     )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out

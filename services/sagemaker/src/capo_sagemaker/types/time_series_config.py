@@ -31,7 +31,7 @@ class TimeSeriesConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesConfig) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesConfig) -> dict:
     out: dict = {}
     if "target_attribute_name" in value:
         out["TargetAttributeName"] = value["target_attribute_name"]
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: TimeSeriesConfig) -> dict:
         import capo_sagemaker.types.grouping_attribute_names
 
         out["GroupingAttributeNames"] = (
-            capo_sagemaker.types.grouping_attribute_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.grouping_attribute_names._serialize_aws_json_1_1(
                 value["grouping_attribute_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesConfig:
     out: TimeSeriesConfig = {}  # type: ignore[typeddict-item]
     if data.get("TargetAttributeName") is not None:
         out["target_attribute_name"] = data["TargetAttributeName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesConfig:
         import capo_sagemaker.types.grouping_attribute_names
 
         out["grouping_attribute_names"] = (
-            capo_sagemaker.types.grouping_attribute_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.grouping_attribute_names._deserialize_aws_json_1_1(
                 data["GroupingAttributeNames"]
             )
         )

@@ -42,7 +42,7 @@ class WorkflowSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
     out: WorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["modified_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
         import capo_mwaa_serverless.types.workflow_status
 
         out["workflow_status"] = (
-            capo_mwaa_serverless.types.workflow_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_status._deserialize_aws_json_1_0(
                 data["WorkflowStatus"]
             )
         )

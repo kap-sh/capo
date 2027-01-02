@@ -22,14 +22,14 @@ class SSESpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SSESpecification) -> dict:
+def _serialize_aws_json_1_0(value: SSESpecification) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     if "sse_type" in value:
         import capo_dynamodb.types.sse_type
 
-        out["SSEType"] = capo_dynamodb.types.sse_type.serialize_aws_json_1_0(
+        out["SSEType"] = capo_dynamodb.types.sse_type._serialize_aws_json_1_0(
             value["sse_type"]
         )
     if "kms_master_key_id" in value:
@@ -37,14 +37,14 @@ def serialize_aws_json_1_0(value: SSESpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SSESpecification:
+def _deserialize_aws_json_1_0(data: dict) -> SSESpecification:
     out: SSESpecification = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("SSEType") is not None:
         import capo_dynamodb.types.sse_type
 
-        out["sse_type"] = capo_dynamodb.types.sse_type.deserialize_aws_json_1_0(
+        out["sse_type"] = capo_dynamodb.types.sse_type._deserialize_aws_json_1_0(
             data["SSEType"]
         )
     if data.get("KMSMasterKeyId") is not None:

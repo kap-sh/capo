@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_eventbridge.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_eventbridge.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_eventbridge.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationDisabledException":
-            raise capo_eventbridge.errors.operation_disabled_exception.OperationDisabledException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.operation_disabled_exception.OperationDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_eventbridge.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_1(
+            raise capo_eventbridge.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse:
-    out: capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse = capo_eventbridge.types.create_partner_event_source_response.deserialize_aws_json_1_1(
+    out: capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse = capo_eventbridge.types.create_partner_event_source_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse:
-    out: capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse = capo_eventbridge.types.create_partner_event_source_response.deserialize_aws_json_1_1(
+    out: capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse = capo_eventbridge.types.create_partner_event_source_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSEvents.CreatePartnerEventSource"
     body: bytes | None = json.dumps(
-        capo_eventbridge.types.create_partner_event_source_request.serialize_aws_json_1_1(
+        capo_eventbridge.types.create_partner_event_source_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

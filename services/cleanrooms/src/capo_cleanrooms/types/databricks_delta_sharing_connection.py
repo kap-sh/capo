@@ -19,14 +19,14 @@ class DatabricksDeltaSharingConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabricksDeltaSharingConnection) -> dict:
+def _serialize_json(value: DatabricksDeltaSharingConnection) -> dict:
     out: dict = {}
     out["deltaShareEndpoint"] = value["delta_share_endpoint"]
     out["shareName"] = value["share_name"]
     return out
 
 
-def deserialize_json(data: dict) -> DatabricksDeltaSharingConnection:
+def _deserialize_json(data: dict) -> DatabricksDeltaSharingConnection:
     out: DatabricksDeltaSharingConnection = {}  # type: ignore[typeddict-item]
     if data.get("deltaShareEndpoint") is not None:
         out["delta_share_endpoint"] = data["deltaShareEndpoint"]

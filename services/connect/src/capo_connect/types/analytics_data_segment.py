@@ -24,7 +24,7 @@ class AnalyticsDataSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDataSegment) -> dict:
+def _serialize_json(value: AnalyticsDataSegment) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -32,7 +32,7 @@ def serialize_json(value: AnalyticsDataSegment) -> dict:
         import capo_connect.types.analytics_time_range_segment
 
         out["TimeRange"] = (
-            capo_connect.types.analytics_time_range_segment.serialize_json(
+            capo_connect.types.analytics_time_range_segment._serialize_json(
                 value["time_range"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: AnalyticsDataSegment) -> dict:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["Filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsDataSegment:
+def _deserialize_json(data: dict) -> AnalyticsDataSegment:
     out: AnalyticsDataSegment = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AnalyticsDataSegment:
         import capo_connect.types.analytics_time_range_segment
 
         out["time_range"] = (
-            capo_connect.types.analytics_time_range_segment.deserialize_json(
+            capo_connect.types.analytics_time_range_segment._deserialize_json(
                 data["TimeRange"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AnalyticsDataSegment:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.deserialize_json(
+            capo_connect.types.analytics_filter_search_criteria._deserialize_json(
                 data["Filters"]
             )
         )

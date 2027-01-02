@@ -16,12 +16,14 @@ class PutTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTaxRegistrationResponse:
+def _deserialize_json(data: dict) -> PutTaxRegistrationResponse:
     out: PutTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_taxsettings.types.tax_registration_status
 
-        out["status"] = capo_taxsettings.types.tax_registration_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_taxsettings.types.tax_registration_status._deserialize_json(
+                data["status"]
+            )
         )
     return out

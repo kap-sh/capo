@@ -11,18 +11,18 @@ ActionTypeProperties: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeProperties) -> list:
+def _serialize_aws_json_1_1(value: ActionTypeProperties) -> list:
     import capo_codepipeline.types.action_type_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.action_type_property.serialize_aws_json_1_1(item)
+            capo_codepipeline.types.action_type_property._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ActionTypeProperties:
+def _deserialize_aws_json_1_1(data: list) -> ActionTypeProperties:
     import capo_codepipeline.types.action_type_property
 
     out: ActionTypeProperties = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> ActionTypeProperties:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.action_type_property.deserialize_aws_json_1_1(item)
+            capo_codepipeline.types.action_type_property._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeProperties) -> list:
+def _serialize_cbor(value: ActionTypeProperties) -> list:
     import capo_codepipeline.types.action_type_property
 
     out: list = []
     for item in value:
-        out.append(capo_codepipeline.types.action_type_property.serialize_cbor(item))
+        out.append(capo_codepipeline.types.action_type_property._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ActionTypeProperties:
+def _deserialize_cbor(data: list) -> ActionTypeProperties:
     import capo_codepipeline.types.action_type_property
 
     out: ActionTypeProperties = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.action_type_property.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.action_type_property._deserialize_cbor(item))
     return out

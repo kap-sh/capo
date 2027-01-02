@@ -8,6 +8,6 @@ class DeleteTrafficDistributionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTrafficDistributionGroupResponse:
+def _deserialize_json(data: dict) -> DeleteTrafficDistributionGroupResponse:
     out: DeleteTrafficDistributionGroupResponse = {}  # type: ignore[typeddict-item]
     return out

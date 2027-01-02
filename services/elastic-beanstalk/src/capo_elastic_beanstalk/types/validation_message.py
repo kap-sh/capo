@@ -33,7 +33,7 @@ class ValidationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidationMessage:
+def _deserialize_query(el: Element) -> ValidationMessage:
     out: ValidationMessage = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> ValidationMessage:
         import capo_elastic_beanstalk.types.validation_severity
 
         out["severity"] = (
-            capo_elastic_beanstalk.types.validation_severity.deserialize_query(
+            capo_elastic_beanstalk.types.validation_severity._deserialize_query(
                 child_severity
             )
         )

@@ -97,7 +97,7 @@ class AnnotationStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStore")
         )
         input_: capo_omics.types.create_annotation_store_request.CreateAnnotationStoreRequest = {
@@ -157,7 +157,7 @@ class AnnotationStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationStore")
         )
         input_: capo_omics.types.get_annotation_store_request.GetAnnotationStoreRequest = {
@@ -208,7 +208,7 @@ class AnnotationStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStore")
         )
         input_: capo_omics.types.update_annotation_store_request.UpdateAnnotationStoreRequest = {
@@ -262,7 +262,7 @@ class AnnotationStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStore")
         )
         input_: capo_omics.types.delete_annotation_store_request.DeleteAnnotationStoreRequest = {
@@ -323,7 +323,7 @@ class AnnotationStore:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationStores")
         )
         input_: capo_omics.types.list_annotation_stores_request.ListAnnotationStoresRequest = {}
@@ -400,7 +400,7 @@ class AsyncAnnotationStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAnnotationStore")
         )
         input_: capo_omics.types.create_annotation_store_request.CreateAnnotationStoreRequest = {
@@ -461,7 +461,7 @@ class AsyncAnnotationStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationStore")
         )
         input_: capo_omics.types.get_annotation_store_request.GetAnnotationStoreRequest = {
@@ -513,7 +513,7 @@ class AsyncAnnotationStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAnnotationStore")
         )
         input_: capo_omics.types.update_annotation_store_request.UpdateAnnotationStoreRequest = {
@@ -568,7 +568,7 @@ class AsyncAnnotationStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAnnotationStore")
         )
         input_: capo_omics.types.delete_annotation_store_request.DeleteAnnotationStoreRequest = {
@@ -630,7 +630,7 @@ class AsyncAnnotationStore:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationStores")
         )
         input_: capo_omics.types.list_annotation_stores_request.ListAnnotationStoresRequest = {}

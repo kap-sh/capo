@@ -14,7 +14,7 @@ class QueueInfoInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueInfoInput) -> dict:
+def _serialize_json(value: QueueInfoInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]

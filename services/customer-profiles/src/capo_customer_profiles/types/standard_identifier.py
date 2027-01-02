@@ -27,9 +27,9 @@ StandardIdentifier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardIdentifier) -> str:
+def _serialize_json(value: StandardIdentifier) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StandardIdentifier:
+def _deserialize_json(data: str) -> StandardIdentifier:
     return cast(StandardIdentifier, data)

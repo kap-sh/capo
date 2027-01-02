@@ -11,7 +11,7 @@ QueueLimitAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueueLimitAssociationSummaries:
+def _deserialize_json(data: list) -> QueueLimitAssociationSummaries:
     import capo_deadline.types.queue_limit_association_summary
 
     out: QueueLimitAssociationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> QueueLimitAssociationSummaries:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.queue_limit_association_summary.deserialize_json(item)
+            capo_deadline.types.queue_limit_association_summary._deserialize_json(item)
         )
     return out

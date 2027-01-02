@@ -19,13 +19,13 @@ class UpdateRoutingControlStateEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRoutingControlStateEntry) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRoutingControlStateEntry) -> dict:
     out: dict = {}
     out["RoutingControlArn"] = value["routing_control_arn"]
     import capo_route53_recovery_cluster.types.routing_control_state
 
     out["RoutingControlState"] = (
-        capo_route53_recovery_cluster.types.routing_control_state.serialize_aws_json_1_0(
+        capo_route53_recovery_cluster.types.routing_control_state._serialize_aws_json_1_0(
             value["routing_control_state"]
         )
     )

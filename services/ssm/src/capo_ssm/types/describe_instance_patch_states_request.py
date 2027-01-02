@@ -22,11 +22,11 @@ class DescribeInstancePatchStatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstancePatchStatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInstancePatchStatesRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.instance_id_list
 
-    out["InstanceIds"] = capo_ssm.types.instance_id_list.serialize_aws_json_1_1(
+    out["InstanceIds"] = capo_ssm.types.instance_id_list._serialize_aws_json_1_1(
         value["instance_ids"]
     )
     if "next_token" in value:

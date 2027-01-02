@@ -38,7 +38,7 @@ class CreateCommentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCommentRequest) -> dict:
+def _serialize_json(value: CreateCommentRequest) -> dict:
     out: dict = {}
     if "parent_id" in value:
         out["ParentId"] = value["parent_id"]
@@ -48,7 +48,7 @@ def serialize_json(value: CreateCommentRequest) -> dict:
     if "visibility" in value:
         import capo_workdocs.types.comment_visibility_type
 
-        out["Visibility"] = capo_workdocs.types.comment_visibility_type.serialize_json(
+        out["Visibility"] = capo_workdocs.types.comment_visibility_type._serialize_json(
             value["visibility"]
         )
     if "notify_collaborators" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateCommentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateCommentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

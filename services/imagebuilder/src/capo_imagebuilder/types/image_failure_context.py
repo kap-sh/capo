@@ -44,12 +44,12 @@ class ImageFailureContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageFailureContext:
+def _deserialize_json(data: dict) -> ImageFailureContext:
     out: ImageFailureContext = {}  # type: ignore[typeddict-item]
     if data.get("imageStatus") is not None:
         import capo_imagebuilder.types.image_status
 
-        out["image_status"] = capo_imagebuilder.types.image_status.deserialize_json(
+        out["image_status"] = capo_imagebuilder.types.image_status._deserialize_json(
             data["imageStatus"]
         )
     if data.get("workflowExecutionId") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ImageFailureContext:
         import capo_imagebuilder.types.component_failure_context
 
         out["component_failure"] = (
-            capo_imagebuilder.types.component_failure_context.deserialize_json(
+            capo_imagebuilder.types.component_failure_context._deserialize_json(
                 data["componentFailure"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ImageFailureContext:
         import capo_imagebuilder.types.distribution_failure_context
 
         out["distribution_failure"] = (
-            capo_imagebuilder.types.distribution_failure_context.deserialize_json(
+            capo_imagebuilder.types.distribution_failure_context._deserialize_json(
                 data["distributionFailure"]
             )
         )

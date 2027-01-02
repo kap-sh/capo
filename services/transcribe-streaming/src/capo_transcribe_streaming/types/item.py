@@ -33,7 +33,7 @@ class Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Item:
+def _deserialize_json(data: dict) -> Item:
     out: Item = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = float(data["StartTime"])
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Item:
     if data.get("Type") is not None:
         import capo_transcribe_streaming.types.item_type
 
-        out["type"] = capo_transcribe_streaming.types.item_type.deserialize_json(
+        out["type"] = capo_transcribe_streaming.types.item_type._deserialize_json(
             data["Type"]
         )
     if data.get("Content") is not None:

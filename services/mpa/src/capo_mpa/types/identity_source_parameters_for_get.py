@@ -23,12 +23,12 @@ IdentitySourceParametersForGet: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentitySourceParametersForGet:
+def _deserialize_json(data: dict) -> IdentitySourceParametersForGet:
     if data.get("IamIdentityCenter") is not None:
         import capo_mpa.types.iam_identity_center_for_get
 
         return {
-            "IamIdentityCenter": capo_mpa.types.iam_identity_center_for_get.deserialize_json(
+            "IamIdentityCenter": capo_mpa.types.iam_identity_center_for_get._deserialize_json(
                 data["IamIdentityCenter"]
             )
         }

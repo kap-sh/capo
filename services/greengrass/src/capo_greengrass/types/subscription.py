@@ -20,7 +20,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subscription) -> dict:
+def _serialize_json(value: Subscription) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -33,7 +33,7 @@ def serialize_json(value: Subscription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Subscription:
+def _deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

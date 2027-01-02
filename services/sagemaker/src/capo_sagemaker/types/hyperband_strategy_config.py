@@ -21,7 +21,7 @@ class HyperbandStrategyConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperbandStrategyConfig) -> dict:
+def _serialize_aws_json_1_1(value: HyperbandStrategyConfig) -> dict:
     out: dict = {}
     if "min_resource" in value:
         out["MinResource"] = value["min_resource"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: HyperbandStrategyConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperbandStrategyConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HyperbandStrategyConfig:
     out: HyperbandStrategyConfig = {}  # type: ignore[typeddict-item]
     if data.get("MinResource") is not None:
         out["min_resource"] = data["MinResource"]

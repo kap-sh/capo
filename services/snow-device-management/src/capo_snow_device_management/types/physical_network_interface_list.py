@@ -11,7 +11,7 @@ PhysicalNetworkInterfaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhysicalNetworkInterfaceList:
+def _deserialize_json(data: list) -> PhysicalNetworkInterfaceList:
     import capo_snow_device_management.types.physical_network_interface
 
     out: PhysicalNetworkInterfaceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PhysicalNetworkInterfaceList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.physical_network_interface.deserialize_json(
+            capo_snow_device_management.types.physical_network_interface._deserialize_json(
                 item
             )
         )

@@ -17,13 +17,15 @@ class ListScansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScansResponse:
+def _deserialize_json(data: dict) -> ListScansResponse:
     out: ListScansResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_codeguru_security.types.scan_summaries
 
-        out["summaries"] = capo_codeguru_security.types.scan_summaries.deserialize_json(
-            data["summaries"]
+        out["summaries"] = (
+            capo_codeguru_security.types.scan_summaries._deserialize_json(
+                data["summaries"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

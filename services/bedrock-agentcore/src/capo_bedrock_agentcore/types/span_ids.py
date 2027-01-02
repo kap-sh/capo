@@ -9,5 +9,5 @@ SpanIds: TypeAlias = list["capo_bedrock_agentcore.types.span_id.SpanId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanIds) -> list:
+def _serialize_json(value: SpanIds) -> list:
     return list(value)

@@ -18,20 +18,20 @@ class ThemeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeValue) -> dict:
+def _serialize_json(value: ThemeValue) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
     if "children" in value:
         import capo_amplifyuibuilder.types.theme_values_list
 
-        out["children"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
+        out["children"] = capo_amplifyuibuilder.types.theme_values_list._serialize_json(
             value["children"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThemeValue:
+def _deserialize_json(data: dict) -> ThemeValue:
     out: ThemeValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ThemeValue:
         import capo_amplifyuibuilder.types.theme_values_list
 
         out["children"] = (
-            capo_amplifyuibuilder.types.theme_values_list.deserialize_json(
+            capo_amplifyuibuilder.types.theme_values_list._deserialize_json(
                 data["children"]
             )
         )

@@ -30,13 +30,13 @@ class SearchResourceTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourceTagsRequest) -> dict:
+def _serialize_json(value: SearchResourceTagsRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "resource_types" in value:
         import capo_connect.types.resource_type_list
 
-        out["ResourceTypes"] = capo_connect.types.resource_type_list.serialize_json(
+        out["ResourceTypes"] = capo_connect.types.resource_type_list._serialize_json(
             value["resource_types"]
         )
     if "next_token" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: SearchResourceTagsRequest) -> dict:
         import capo_connect.types.resource_tags_search_criteria
 
         out["SearchCriteria"] = (
-            capo_connect.types.resource_tags_search_criteria.serialize_json(
+            capo_connect.types.resource_tags_search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )

@@ -26,13 +26,13 @@ class WorkloadJiraConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadJiraConfigurationInput) -> dict:
+def _serialize_json(value: WorkloadJiraConfigurationInput) -> dict:
     out: dict = {}
     if "issue_management_status" in value:
         import capo_wellarchitected.types.workload_issue_management_status
 
         out["IssueManagementStatus"] = (
-            capo_wellarchitected.types.workload_issue_management_status.serialize_json(
+            capo_wellarchitected.types.workload_issue_management_status._serialize_json(
                 value["issue_management_status"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: WorkloadJiraConfigurationInput) -> dict:
         import capo_wellarchitected.types.issue_management_type
 
         out["IssueManagementType"] = (
-            capo_wellarchitected.types.issue_management_type.serialize_json(
+            capo_wellarchitected.types.issue_management_type._serialize_json(
                 value["issue_management_type"]
             )
         )

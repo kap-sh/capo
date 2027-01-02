@@ -18,7 +18,7 @@ class StopRelationalDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopRelationalDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopRelationalDatabaseRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "relational_database_snapshot_name" in value:

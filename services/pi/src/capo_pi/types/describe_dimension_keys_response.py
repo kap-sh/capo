@@ -29,27 +29,27 @@ class DescribeDimensionKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDimensionKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDimensionKeysResponse:
     out: DescribeDimensionKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("AlignedStartTime") is not None:
         import capo_pi.types.iso_timestamp
 
         out["aligned_start_time"] = (
-            capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+            capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
                 data["AlignedStartTime"]
             )
         )
     if data.get("AlignedEndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["aligned_end_time"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["aligned_end_time"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["AlignedEndTime"]
         )
     if data.get("PartitionKeys") is not None:
         import capo_pi.types.response_partition_key_list
 
         out["partition_keys"] = (
-            capo_pi.types.response_partition_key_list.deserialize_aws_json_1_1(
+            capo_pi.types.response_partition_key_list._deserialize_aws_json_1_1(
                 data["PartitionKeys"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDimensionKeysResponse:
         import capo_pi.types.dimension_key_description_list
 
         out["keys"] = (
-            capo_pi.types.dimension_key_description_list.deserialize_aws_json_1_1(
+            capo_pi.types.dimension_key_description_list._deserialize_aws_json_1_1(
                 data["Keys"]
             )
         )
@@ -67,32 +67,32 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDimensionKeysResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDimensionKeysResponse:
+def _deserialize_cbor(data: dict) -> DescribeDimensionKeysResponse:
     out: DescribeDimensionKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("AlignedStartTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["aligned_start_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["aligned_start_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["AlignedStartTime"]
         )
     if data.get("AlignedEndTime") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["aligned_end_time"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["aligned_end_time"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["AlignedEndTime"]
         )
     if data.get("PartitionKeys") is not None:
         import capo_pi.types.response_partition_key_list
 
         out["partition_keys"] = (
-            capo_pi.types.response_partition_key_list.deserialize_cbor(
+            capo_pi.types.response_partition_key_list._deserialize_cbor(
                 data["PartitionKeys"]
             )
         )
     if data.get("Keys") is not None:
         import capo_pi.types.dimension_key_description_list
 
-        out["keys"] = capo_pi.types.dimension_key_description_list.deserialize_cbor(
+        out["keys"] = capo_pi.types.dimension_key_description_list._deserialize_cbor(
             data["Keys"]
         )
     if data.get("NextToken") is not None:

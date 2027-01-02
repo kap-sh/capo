@@ -35,7 +35,7 @@ class IntermediateTableActiveVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableActiveVersion:
+def _deserialize_json(data: dict) -> IntermediateTableActiveVersion:
     out: IntermediateTableActiveVersion = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:
         out["version_id"] = data["versionId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> IntermediateTableActiveVersion:
         import capo_cleanrooms.types.populate_intermediate_table_analysis_type
 
         out["analysis_type"] = (
-            capo_cleanrooms.types.populate_intermediate_table_analysis_type.deserialize_json(
+            capo_cleanrooms.types.populate_intermediate_table_analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> IntermediateTableActiveVersion:
     if data.get("parameters") is not None:
         import capo_cleanrooms.types.parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_cleanrooms.types.parameter_map._deserialize_json(
             data["parameters"]
         )
     if data.get("inheritedConstraints") is not None:
         import capo_cleanrooms.types.intermediate_table_inherited_constraints
 
         out["inherited_constraints"] = (
-            capo_cleanrooms.types.intermediate_table_inherited_constraints.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_inherited_constraints._deserialize_json(
                 data["inheritedConstraints"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> IntermediateTableActiveVersion:
         import capo_cleanrooms.types._prelude.timestamp
 
         out["expiration_time"] = (
-            capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+            capo_cleanrooms.types._prelude.timestamp._deserialize_json(
                 data["expirationTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IntermediateTableActiveVersion) -> dict[str, Any]:
+def _redact_sensitive(value: IntermediateTableActiveVersion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

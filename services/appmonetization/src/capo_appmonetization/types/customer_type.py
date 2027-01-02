@@ -32,7 +32,7 @@ class CustomerType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerType) -> dict:
+def _serialize_json(value: CustomerType) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["share"] = (
@@ -65,14 +65,14 @@ def serialize_json(value: CustomerType) -> dict:
     if "usage_spread" in value:
         import capo_appmonetization.types.usage_spread
 
-        out["usageSpread"] = capo_appmonetization.types.usage_spread.serialize_json(
+        out["usageSpread"] = capo_appmonetization.types.usage_spread._serialize_json(
             value["usage_spread"]
         )
     if "feature_weights" in value:
         import capo_appmonetization.types.feature_weight_map
 
         out["featureWeights"] = (
-            capo_appmonetization.types.feature_weight_map.serialize_json(
+            capo_appmonetization.types.feature_weight_map._serialize_json(
                 value["feature_weights"]
             )
         )

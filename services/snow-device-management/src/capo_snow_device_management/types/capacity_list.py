@@ -9,12 +9,12 @@ CapacityList: TypeAlias = list["capo_snow_device_management.types.capacity.Capac
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapacityList:
+def _deserialize_json(data: list) -> CapacityList:
     import capo_snow_device_management.types.capacity
 
     out: CapacityList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_snow_device_management.types.capacity.deserialize_json(item))
+        out.append(capo_snow_device_management.types.capacity._deserialize_json(item))
     return out

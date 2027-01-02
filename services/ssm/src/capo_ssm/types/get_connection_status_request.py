@@ -14,7 +14,7 @@ class GetConnectionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConnectionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetConnectionStatusRequest) -> dict:
     out: dict = {}
     out["Target"] = value["target"]
     return out

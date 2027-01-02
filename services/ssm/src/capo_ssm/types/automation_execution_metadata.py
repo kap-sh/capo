@@ -116,7 +116,7 @@ class AutomationExecutionMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
     out: AutomationExecutionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("AutomationExecutionId") is not None:
         out["automation_execution_id"] = data["AutomationExecutionId"]
@@ -128,20 +128,22 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.automation_execution_status
 
         out["automation_execution_status"] = (
-            capo_ssm.types.automation_execution_status.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_execution_status._deserialize_aws_json_1_1(
                 data["AutomationExecutionStatus"]
             )
         )
     if data.get("ExecutionStartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
-            data["ExecutionStartTime"]
+        out["execution_start_time"] = (
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
+                data["ExecutionStartTime"]
+            )
         )
     if data.get("ExecutionEndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["execution_end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ExecutionEndTime"]
         )
     if data.get("ExecutedBy") is not None:
@@ -152,14 +154,14 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.automation_parameter_map
 
         out["outputs"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["Outputs"]
             )
         )
     if data.get("Mode") is not None:
         import capo_ssm.types.execution_mode
 
-        out["mode"] = capo_ssm.types.execution_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_ssm.types.execution_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     if data.get("ParentAutomationExecutionId") is not None:
@@ -177,20 +179,20 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("TargetMaps") is not None:
         import capo_ssm.types.target_maps
 
-        out["target_maps"] = capo_ssm.types.target_maps.deserialize_aws_json_1_1(
+        out["target_maps"] = capo_ssm.types.target_maps._deserialize_aws_json_1_1(
             data["TargetMaps"]
         )
     if data.get("ResolvedTargets") is not None:
         import capo_ssm.types.resolved_targets
 
         out["resolved_targets"] = (
-            capo_ssm.types.resolved_targets.deserialize_aws_json_1_1(
+            capo_ssm.types.resolved_targets._deserialize_aws_json_1_1(
                 data["ResolvedTargets"]
             )
         )
@@ -204,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.automation_type
 
         out["automation_type"] = (
-            capo_ssm.types.automation_type.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_type._deserialize_aws_json_1_1(
                 data["AutomationType"]
             )
         )
@@ -212,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
@@ -220,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.alarm_state_information_list
 
         out["triggered_alarms"] = (
-            capo_ssm.types.alarm_state_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_state_information_list._deserialize_aws_json_1_1(
                 data["TriggeredAlarms"]
             )
         )
@@ -230,20 +232,20 @@ def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionMetadata:
         import capo_ssm.types.automation_subtype
 
         out["automation_subtype"] = (
-            capo_ssm.types.automation_subtype.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_subtype._deserialize_aws_json_1_1(
                 data["AutomationSubtype"]
             )
         )
     if data.get("ScheduledTime") is not None:
         import capo_ssm.types.date_time
 
-        out["scheduled_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["scheduled_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ScheduledTime"]
         )
     if data.get("Runbooks") is not None:
         import capo_ssm.types.runbooks
 
-        out["runbooks"] = capo_ssm.types.runbooks.deserialize_aws_json_1_1(
+        out["runbooks"] = capo_ssm.types.runbooks._deserialize_aws_json_1_1(
             data["Runbooks"]
         )
     if data.get("OpsItemId") is not None:

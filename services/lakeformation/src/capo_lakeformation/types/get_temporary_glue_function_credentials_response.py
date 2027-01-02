@@ -31,7 +31,7 @@ class GetTemporaryGlueFunctionCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTemporaryGlueFunctionCredentialsResponse:
+def _deserialize_json(data: dict) -> GetTemporaryGlueFunctionCredentialsResponse:
     out: GetTemporaryGlueFunctionCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessKeyId") is not None:
         out["access_key_id"] = data["AccessKeyId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetTemporaryGlueFunctionCredentialsResponse:
         import capo_lakeformation.types.expiration_timestamp
 
         out["expiration"] = (
-            capo_lakeformation.types.expiration_timestamp.deserialize_json(
+            capo_lakeformation.types.expiration_timestamp._deserialize_json(
                 data["Expiration"]
             )
         )

@@ -28,7 +28,7 @@ class CreateEventRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventRuleRequest) -> dict:
+def _serialize_json(value: CreateEventRuleRequest) -> dict:
     out: dict = {}
     out["notificationConfigurationArn"] = value["notification_configuration_arn"]
     out["source"] = value["source"]
@@ -37,5 +37,5 @@ def serialize_json(value: CreateEventRuleRequest) -> dict:
         out["eventPattern"] = value["event_pattern"]
     import capo_notifications.types.regions
 
-    out["regions"] = capo_notifications.types.regions.serialize_json(value["regions"])
+    out["regions"] = capo_notifications.types.regions._serialize_json(value["regions"])
     return out

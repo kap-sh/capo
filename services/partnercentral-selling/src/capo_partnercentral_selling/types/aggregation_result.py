@@ -19,13 +19,13 @@ class AggregationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AggregationResult:
+def _deserialize_aws_json_1_0(data: dict) -> AggregationResult:
     out: AggregationResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupBy") is not None:
         import capo_partnercentral_selling.types.aggregatable_field_list
 
         out["group_by"] = (
-            capo_partnercentral_selling.types.aggregatable_field_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregatable_field_list._deserialize_aws_json_1_0(
                 data["GroupBy"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> AggregationResult:
         import capo_partnercentral_selling.types.bucket_list
 
         out["buckets"] = (
-            capo_partnercentral_selling.types.bucket_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bucket_list._deserialize_aws_json_1_0(
                 data["Buckets"]
             )
         )

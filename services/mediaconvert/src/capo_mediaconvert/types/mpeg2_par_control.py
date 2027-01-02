@@ -10,9 +10,9 @@ Mpeg2ParControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2ParControl) -> str:
+def _serialize_json(value: Mpeg2ParControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2ParControl:
+def _deserialize_json(data: str) -> Mpeg2ParControl:
     return cast(Mpeg2ParControl, data)

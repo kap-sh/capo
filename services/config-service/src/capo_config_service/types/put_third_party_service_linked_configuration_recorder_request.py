@@ -25,7 +25,7 @@ class PutThirdPartyServiceLinkedConfigurationRecorderRequest(TypedDict, closed=T
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: PutThirdPartyServiceLinkedConfigurationRecorderRequest,
 ) -> dict:
     out: dict = {}
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(
     import capo_config_service.types.scope_configuration
 
     out["ScopeConfiguration"] = (
-        capo_config_service.types.scope_configuration.serialize_aws_json_1_1(
+        capo_config_service.types.scope_configuration._serialize_aws_json_1_1(
             value["scope_configuration"]
         )
     )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

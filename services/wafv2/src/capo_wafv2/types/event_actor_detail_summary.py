@@ -41,7 +41,7 @@ class EventActorDetailSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventActorDetailSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EventActorDetailSummary:
     out: EventActorDetailSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventActorId") is not None:
         out["event_actor_id"] = data["EventActorId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventActorDetailSummary:
     if data.get("CreatedAt") is not None:
         import capo_wafv2.types.timestamp
 
-        out["created_at"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     return out

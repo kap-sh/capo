@@ -10,6 +10,6 @@ class CreateAppCookieStickinessPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateAppCookieStickinessPolicyOutput:
+def _deserialize_query(el: Element) -> CreateAppCookieStickinessPolicyOutput:
     out: CreateAppCookieStickinessPolicyOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -14,11 +14,11 @@ class DeleteTaskDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTaskDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTaskDefinitionsRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.string_list
 
-    out["taskDefinitions"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["taskDefinitions"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["task_definitions"]
     )
     return out

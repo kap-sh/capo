@@ -28,14 +28,14 @@ class MSTeamsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MSTeamsConfiguration) -> dict:
+def _serialize_json(value: MSTeamsConfiguration) -> dict:
     out: dict = {}
     out["teamId"] = value["team_id"]
     out["teamName"] = value["team_name"]
     import capo_devops_agent.types.ms_teams_transmission_target
 
     out["transmissionTarget"] = (
-        capo_devops_agent.types.ms_teams_transmission_target.serialize_json(
+        capo_devops_agent.types.ms_teams_transmission_target._serialize_json(
             value["transmission_target"]
         )
     )
@@ -43,14 +43,14 @@ def serialize_json(value: MSTeamsConfiguration) -> dict:
         import capo_devops_agent.types.ms_teams_bidirectional_configuration
 
         out["bidirectional"] = (
-            capo_devops_agent.types.ms_teams_bidirectional_configuration.serialize_json(
+            capo_devops_agent.types.ms_teams_bidirectional_configuration._serialize_json(
                 value["bidirectional"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MSTeamsConfiguration:
+def _deserialize_json(data: dict) -> MSTeamsConfiguration:
     out: MSTeamsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("teamId") is not None:
         out["team_id"] = data["teamId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> MSTeamsConfiguration:
         import capo_devops_agent.types.ms_teams_transmission_target
 
         out["transmission_target"] = (
-            capo_devops_agent.types.ms_teams_transmission_target.deserialize_json(
+            capo_devops_agent.types.ms_teams_transmission_target._deserialize_json(
                 data["transmissionTarget"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> MSTeamsConfiguration:
         import capo_devops_agent.types.ms_teams_bidirectional_configuration
 
         out["bidirectional"] = (
-            capo_devops_agent.types.ms_teams_bidirectional_configuration.deserialize_json(
+            capo_devops_agent.types.ms_teams_bidirectional_configuration._deserialize_json(
                 data["bidirectional"]
             )
         )

@@ -9,10 +9,10 @@ PermissionsList: TypeAlias = list["capo_cloud9.types.permissions.Permissions"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PermissionsList) -> list:
+def _serialize_aws_json_1_1(value: PermissionsList) -> list:
     import capo_cloud9.types.permissions
 
     out: list = []
     for item in value:
-        out.append(capo_cloud9.types.permissions.serialize_aws_json_1_1(item))
+        out.append(capo_cloud9.types.permissions._serialize_aws_json_1_1(item))
     return out

@@ -43,12 +43,12 @@ class UpdatedSessionActionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedSessionActionInfo) -> dict:
+def _serialize_json(value: UpdatedSessionActionInfo) -> dict:
     out: dict = {}
     if "completed_status" in value:
         import capo_deadline.types.completed_status
 
-        out["completedStatus"] = capo_deadline.types.completed_status.serialize_json(
+        out["completedStatus"] = capo_deadline.types.completed_status._serialize_json(
             value["completed_status"]
         )
     if "process_exit_code" in value:
@@ -87,14 +87,14 @@ def serialize_json(value: UpdatedSessionActionInfo) -> dict:
         import capo_deadline.types.task_run_manifest_properties_list_request
 
         out["manifests"] = (
-            capo_deadline.types.task_run_manifest_properties_list_request.serialize_json(
+            capo_deadline.types.task_run_manifest_properties_list_request._serialize_json(
                 value["manifests"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedSessionActionInfo) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedSessionActionInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "progress_message" in value:
         out["progress_message"] = "*** Sensitive Data Redacted ***"

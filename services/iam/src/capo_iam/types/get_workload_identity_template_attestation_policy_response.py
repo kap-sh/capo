@@ -19,7 +19,7 @@ class GetWorkloadIdentityTemplateAttestationPolicyResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> GetWorkloadIdentityTemplateAttestationPolicyResponse:
     out: GetWorkloadIdentityTemplateAttestationPolicyResponse = {}  # type: ignore[typeddict-item]

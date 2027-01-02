@@ -16,12 +16,12 @@ class ListViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListViewsOutput:
+def _deserialize_json(data: dict) -> ListViewsOutput:
     out: ListViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Views") is not None:
         import capo_resource_explorer_2.types.view_arn_list
 
-        out["views"] = capo_resource_explorer_2.types.view_arn_list.deserialize_json(
+        out["views"] = capo_resource_explorer_2.types.view_arn_list._deserialize_json(
             data["Views"]
         )
     if data.get("NextToken") is not None:

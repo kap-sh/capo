@@ -33,19 +33,19 @@ class StartRemoteSourceActionJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRemoteSourceActionJobRequest) -> dict:
+def _serialize_json(value: StartRemoteSourceActionJobRequest) -> dict:
     out: dict = {}
     import capo_mgn.types.remote_source_action_arns
 
     out["remoteSourceActionArns"] = (
-        capo_mgn.types.remote_source_action_arns.serialize_json(
+        capo_mgn.types.remote_source_action_arns._serialize_json(
             value["remote_source_action_arns"]
         )
     )
     out["connectorArn"] = value["connector_arn"]
     import capo_mgn.types.source_server_arns
 
-    out["sourceServerArns"] = capo_mgn.types.source_server_arns.serialize_json(
+    out["sourceServerArns"] = capo_mgn.types.source_server_arns._serialize_json(
         value["source_server_arns"]
     )
     if "client_token" in value:
@@ -53,13 +53,13 @@ def serialize_json(value: StartRemoteSourceActionJobRequest) -> dict:
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
 
 
-def redact_sensitive(value: StartRemoteSourceActionJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartRemoteSourceActionJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

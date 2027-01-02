@@ -16,7 +16,7 @@ class DeleteLocationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLocationInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLocationInput) -> dict:
     out: dict = {}
     if "location_name" in value:
         out["LocationName"] = value["location_name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: DeleteLocationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteLocationInput) -> dict:
+def _serialize_cbor(value: DeleteLocationInput) -> dict:
     out: dict = {}
     if "location_name" in value:
         out["LocationName"] = value["location_name"]

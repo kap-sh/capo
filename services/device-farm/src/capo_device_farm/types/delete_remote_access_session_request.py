@@ -14,7 +14,7 @@ class DeleteRemoteAccessSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRemoteAccessSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRemoteAccessSessionRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

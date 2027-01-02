@@ -11,14 +11,14 @@ class NotLikeExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotLikeExpression) -> dict:
+def _serialize_json(value: NotLikeExpression) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> NotLikeExpression:
+def _deserialize_json(data: dict) -> NotLikeExpression:
     out: NotLikeExpression = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]

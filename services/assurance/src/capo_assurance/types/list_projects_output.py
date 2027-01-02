@@ -19,12 +19,12 @@ class ListProjectsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProjectsOutput:
+def _deserialize_cbor(data: dict) -> ListProjectsOutput:
     out: ListProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("projects") is not None:
         import capo_assurance.types.project_summary_list
 
-        out["projects"] = capo_assurance.types.project_summary_list.deserialize_cbor(
+        out["projects"] = capo_assurance.types.project_summary_list._deserialize_cbor(
             data["projects"]
         )
     if data.get("nextToken") is not None:

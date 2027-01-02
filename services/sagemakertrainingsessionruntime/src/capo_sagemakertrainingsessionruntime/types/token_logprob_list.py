@@ -11,7 +11,7 @@ TokenLogprobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TokenLogprobList:
+def _deserialize_json(data: list) -> TokenLogprobList:
     import capo_sagemakertrainingsessionruntime.types.token_logprob
 
     out: TokenLogprobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TokenLogprobList:
         if item is None:
             continue
         out.append(
-            capo_sagemakertrainingsessionruntime.types.token_logprob.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.token_logprob._deserialize_json(
                 item
             )
         )

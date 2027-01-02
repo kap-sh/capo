@@ -14,6 +14,6 @@ class DeleteVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVpcEndpointRequest) -> dict:
+def _serialize_json(value: DeleteVpcEndpointRequest) -> dict:
     out: dict = {}
     return out

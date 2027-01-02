@@ -26,7 +26,7 @@ class DefaultButtonConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultButtonConfiguration) -> dict:
+def _serialize_json(value: DefaultButtonConfiguration) -> dict:
     out: dict = {}
     if "background_color" in value:
         out["BackgroundColor"] = value["background_color"]
@@ -35,7 +35,7 @@ def serialize_json(value: DefaultButtonConfiguration) -> dict:
     if "button_action" in value:
         import capo_pinpoint.types.button_action
 
-        out["ButtonAction"] = capo_pinpoint.types.button_action.serialize_json(
+        out["ButtonAction"] = capo_pinpoint.types.button_action._serialize_json(
             value["button_action"]
         )
     if "link" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: DefaultButtonConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DefaultButtonConfiguration:
+def _deserialize_json(data: dict) -> DefaultButtonConfiguration:
     out: DefaultButtonConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BackgroundColor") is not None:
         out["background_color"] = data["BackgroundColor"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DefaultButtonConfiguration:
     if data.get("ButtonAction") is not None:
         import capo_pinpoint.types.button_action
 
-        out["button_action"] = capo_pinpoint.types.button_action.deserialize_json(
+        out["button_action"] = capo_pinpoint.types.button_action._deserialize_json(
             data["ButtonAction"]
         )
     if data.get("Link") is not None:

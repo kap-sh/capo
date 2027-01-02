@@ -19,39 +19,39 @@ class ExtendedDataServices(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtendedDataServices) -> dict:
+def _serialize_json(value: ExtendedDataServices) -> dict:
     out: dict = {}
     if "copy_protection_action" in value:
         import capo_mediaconvert.types.copy_protection_action
 
         out["copyProtectionAction"] = (
-            capo_mediaconvert.types.copy_protection_action.serialize_json(
+            capo_mediaconvert.types.copy_protection_action._serialize_json(
                 value["copy_protection_action"]
             )
         )
     if "vchip_action" in value:
         import capo_mediaconvert.types.vchip_action
 
-        out["vchipAction"] = capo_mediaconvert.types.vchip_action.serialize_json(
+        out["vchipAction"] = capo_mediaconvert.types.vchip_action._serialize_json(
             value["vchip_action"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExtendedDataServices:
+def _deserialize_json(data: dict) -> ExtendedDataServices:
     out: ExtendedDataServices = {}  # type: ignore[typeddict-item]
     if data.get("copyProtectionAction") is not None:
         import capo_mediaconvert.types.copy_protection_action
 
         out["copy_protection_action"] = (
-            capo_mediaconvert.types.copy_protection_action.deserialize_json(
+            capo_mediaconvert.types.copy_protection_action._deserialize_json(
                 data["copyProtectionAction"]
             )
         )
     if data.get("vchipAction") is not None:
         import capo_mediaconvert.types.vchip_action
 
-        out["vchip_action"] = capo_mediaconvert.types.vchip_action.deserialize_json(
+        out["vchip_action"] = capo_mediaconvert.types.vchip_action._deserialize_json(
             data["vchipAction"]
         )
     return out

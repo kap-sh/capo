@@ -8,6 +8,6 @@ class DeletePlaybackKeyPairResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePlaybackKeyPairResponse:
+def _deserialize_json(data: dict) -> DeletePlaybackKeyPairResponse:
     out: DeletePlaybackKeyPairResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,7 +16,7 @@ class PortRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortRange:
+def _deserialize_json(data: dict) -> PortRange:
     out: PortRange = {}  # type: ignore[typeddict-item]
     if data.get("begin") is not None:
         out["begin"] = data["begin"]

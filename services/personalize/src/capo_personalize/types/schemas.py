@@ -11,7 +11,7 @@ Schemas: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Schemas:
+def _deserialize_aws_json_1_1(data: list) -> Schemas:
     import capo_personalize.types.dataset_schema_summary
 
     out: Schemas = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> Schemas:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.dataset_schema_summary.deserialize_aws_json_1_1(item)
+            capo_personalize.types.dataset_schema_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -19,13 +19,13 @@ class DescribePullRequestEventsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePullRequestEventsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePullRequestEventsOutput:
     out: DescribePullRequestEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestEvents") is not None:
         import capo_codecommit.types.pull_request_event_list
 
         out["pull_request_events"] = (
-            capo_codecommit.types.pull_request_event_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_event_list._deserialize_aws_json_1_1(
                 data["pullRequestEvents"]
             )
         )

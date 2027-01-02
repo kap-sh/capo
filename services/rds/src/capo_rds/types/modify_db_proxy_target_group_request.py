@@ -27,7 +27,7 @@ class ModifyDBProxyTargetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBProxyTargetGroupRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,20 +38,20 @@ def serialize_query(
     if "connection_pool_config" in value:
         import capo_rds.types.connection_pool_configuration
 
-        capo_rds.types.connection_pool_configuration.serialize_query(
+        capo_rds.types.connection_pool_configuration._serialize_query(
             value["connection_pool_config"], pairs, f"{key_prefix}ConnectionPoolConfig"
         )
     if "new_name" in value:
         pairs.append((f"{key_prefix}NewName", str(value["new_name"])))
 
 
-def redact_sensitive(value: ModifyDBProxyTargetGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyDBProxyTargetGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_pool_config" in value:
         import capo_rds.types.connection_pool_configuration
 
         out["connection_pool_config"] = (
-            capo_rds.types.connection_pool_configuration.redact_sensitive(
+            capo_rds.types.connection_pool_configuration._redact_sensitive(
                 value["connection_pool_config"]
             )
         )

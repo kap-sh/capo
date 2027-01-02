@@ -49,7 +49,9 @@ class GetEnterpriseSupportContractDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsResponse:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> GetEnterpriseSupportContractDetailsResponse:
     out: GetEnterpriseSupportContractDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("isContractActive") is not None:
         out["is_contract_active"] = data["isContractActive"]
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types._prelude.timestamp
 
         out["support_reserved_instance_amortization_start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["supportReservedInstanceAmortizationStartDate"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types._prelude.timestamp
 
         out["support_savings_plans_amortization_start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["supportSavingsPlansAmortizationStartDate"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types._prelude.timestamp
 
         out["support_prorate_start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["supportProrateStartDate"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types.contract_account_list
 
         out["contract_payer_account_ids"] = (
-            capo_billing.types.contract_account_list.deserialize_aws_json_1_0(
+            capo_billing.types.contract_account_list._deserialize_aws_json_1_0(
                 data["contractPayerAccountIds"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types.charge_account_list
 
         out["charged_payer_account_ids"] = (
-            capo_billing.types.charge_account_list.deserialize_aws_json_1_0(
+            capo_billing.types.charge_account_list._deserialize_aws_json_1_0(
                 data["chargedPayerAccountIds"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types.additional_charge_list
 
         out["additional_support_charge"] = (
-            capo_billing.types.additional_charge_list.deserialize_aws_json_1_0(
+            capo_billing.types.additional_charge_list._deserialize_aws_json_1_0(
                 data["additionalSupportCharge"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types.additional_charge_list
 
         out["additional_support_eligible_usage_spend"] = (
-            capo_billing.types.additional_charge_list.deserialize_aws_json_1_0(
+            capo_billing.types.additional_charge_list._deserialize_aws_json_1_0(
                 data["additionalSupportEligibleUsageSpend"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsR
         import capo_billing.types.pricing_plan_list
 
         out["pricing_plans"] = (
-            capo_billing.types.pricing_plan_list.deserialize_aws_json_1_0(
+            capo_billing.types.pricing_plan_list._deserialize_aws_json_1_0(
                 data["pricingPlans"]
             )
         )

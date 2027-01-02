@@ -35,7 +35,7 @@ class BrowserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrowserSummary:
+def _deserialize_json(data: dict) -> BrowserSummary:
     out: BrowserSummary = {}  # type: ignore[typeddict-item]
     if data.get("browserId") is not None:
         out["browser_id"] = data["browserId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> BrowserSummary:
         import capo_bedrock_agentcore_control.types.browser_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.browser_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_status._deserialize_json(
                 data["status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> BrowserSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> BrowserSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BrowserSummary) -> dict[str, Any]:
+def _redact_sensitive(value: BrowserSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

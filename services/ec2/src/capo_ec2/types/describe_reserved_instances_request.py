@@ -28,20 +28,20 @@ class DescribeReservedInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeReservedInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "offering_class" in value:
         import capo_ec2.types.offering_class_type
 
-        capo_ec2.types.offering_class_type.serialize_ec2_query(
+        capo_ec2.types.offering_class_type._serialize_ec2_query(
             value["offering_class"], pairs, f"{key_prefix}OfferingClass"
         )
     if "reserved_instances_ids" in value:
         import capo_ec2.types.reserved_instances_id_string_list
 
-        capo_ec2.types.reserved_instances_id_string_list.serialize_ec2_query(
+        capo_ec2.types.reserved_instances_id_string_list._serialize_ec2_query(
             value["reserved_instances_ids"], pairs, f"{key_prefix}ReservedInstancesId"
         )
     if "dry_run" in value:
@@ -49,12 +49,12 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "offering_type" in value:
         import capo_ec2.types.offering_type_values
 
-        capo_ec2.types.offering_type_values.serialize_ec2_query(
+        capo_ec2.types.offering_type_values._serialize_ec2_query(
             value["offering_type"], pairs, f"{key_prefix}OfferingType"
         )

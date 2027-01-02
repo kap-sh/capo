@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CallerIsNotManagementAccountException":
-            raise capo_iam.errors.caller_is_not_management_account_exception.CallerIsNotManagementAccountException.from_query(
+            raise capo_iam.errors.caller_is_not_management_account_exception.CallerIsNotManagementAccountException._from_query(
                 error_el, message, response=response
             )
         case "OrganizationNotFoundException":
-            raise capo_iam.errors.organization_not_found_exception.OrganizationNotFoundException.from_query(
+            raise capo_iam.errors.organization_not_found_exception.OrganizationNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "OrganizationNotInAllFeaturesModeException":
-            raise capo_iam.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException.from_query(
+            raise capo_iam.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException._from_query(
                 error_el, message, response=response
             )
         case "ServiceAccessNotEnabledException":
-            raise capo_iam.errors.service_access_not_enabled_exception.ServiceAccessNotEnabledException.from_query(
+            raise capo_iam.errors.service_access_not_enabled_exception.ServiceAccessNotEnabledException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse:
     root = fromstring(response.read())
     result = root.find("EnableOrganizationLevelResourcesResult")
-    out: capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse = capo_iam.types.enable_organization_level_resources_response.deserialize_query(
+    out: capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse = capo_iam.types.enable_organization_level_resources_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse:
     root = fromstring(await response.aread())
     result = root.find("EnableOrganizationLevelResourcesResult")
-    out: capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse = capo_iam.types.enable_organization_level_resources_response.deserialize_query(
+    out: capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse = capo_iam.types.enable_organization_level_resources_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EnableOrganizationLevelResources"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.enable_organization_level_resources_request.serialize_query(
+    capo_iam.types.enable_organization_level_resources_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

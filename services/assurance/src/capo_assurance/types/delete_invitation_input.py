@@ -17,7 +17,7 @@ class DeleteInvitationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteInvitationInput) -> dict:
+def _serialize_cbor(value: DeleteInvitationInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["inviteeAccountId"] = value["invitee_account_id"]

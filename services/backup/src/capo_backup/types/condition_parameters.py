@@ -11,21 +11,21 @@ ConditionParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionParameters) -> list:
+def _serialize_json(value: ConditionParameters) -> list:
     import capo_backup.types.condition_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_backup.types.condition_parameter.serialize_json(item))
+        out.append(capo_backup.types.condition_parameter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ConditionParameters:
+def _deserialize_json(data: list) -> ConditionParameters:
     import capo_backup.types.condition_parameter
 
     out: ConditionParameters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.condition_parameter.deserialize_json(item))
+        out.append(capo_backup.types.condition_parameter._deserialize_json(item))
     return out

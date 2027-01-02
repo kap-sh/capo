@@ -6,9 +6,9 @@ ValueList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueList) -> list:
+def _serialize_json(value: ValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ValueList:
+def _deserialize_json(data: list) -> ValueList:
     return [item for item in data if item is not None]

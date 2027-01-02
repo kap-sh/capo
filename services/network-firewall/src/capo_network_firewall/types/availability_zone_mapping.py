@@ -14,13 +14,13 @@ class AvailabilityZoneMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AvailabilityZoneMapping) -> dict:
+def _serialize_aws_json_1_0(value: AvailabilityZoneMapping) -> dict:
     out: dict = {}
     out["AvailabilityZone"] = value["availability_zone"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMapping:
+def _deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMapping:
     out: AvailabilityZoneMapping = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> AvailabilityZoneMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AvailabilityZoneMapping) -> dict:
+def _serialize_cbor(value: AvailabilityZoneMapping) -> dict:
     out: dict = {}
     out["AvailabilityZone"] = value["availability_zone"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AvailabilityZoneMapping:
+def _deserialize_cbor(data: dict) -> AvailabilityZoneMapping:
     out: AvailabilityZoneMapping = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]

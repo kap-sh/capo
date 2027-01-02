@@ -23,13 +23,13 @@ class DescribeLDAPSSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLDAPSSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeLDAPSSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "type" in value:
         import capo_directory_service.types.ldaps_type
 
-        out["Type"] = capo_directory_service.types.ldaps_type.serialize_aws_json_1_1(
+        out["Type"] = capo_directory_service.types.ldaps_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "next_token" in value:
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: DescribeLDAPSSettingsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLDAPSSettingsRequest) -> dict:
+def _serialize_cbor(value: DescribeLDAPSSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "type" in value:
         import capo_directory_service.types.ldaps_type
 
-        out["Type"] = capo_directory_service.types.ldaps_type.serialize_cbor(
+        out["Type"] = capo_directory_service.types.ldaps_type._serialize_cbor(
             value["type"]
         )
     if "next_token" in value:

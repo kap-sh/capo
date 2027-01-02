@@ -18,6 +18,6 @@ class DescribeChannelMembershipForAppInstanceUserRequest(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChannelMembershipForAppInstanceUserRequest) -> dict:
+def _serialize_json(value: DescribeChannelMembershipForAppInstanceUserRequest) -> dict:
     out: dict = {}
     return out

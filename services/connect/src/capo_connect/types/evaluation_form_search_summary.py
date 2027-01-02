@@ -74,7 +74,7 @@ class EvaluationFormSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
+def _deserialize_json(data: dict) -> EvaluationFormSearchSummary:
     out: EvaluationFormSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormId") is not None:
         out["evaluation_form_id"] = data["EvaluationFormId"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
         import capo_connect.types.evaluation_form_version_status
 
         out["status"] = (
-            capo_connect.types.evaluation_form_version_status.deserialize_json(
+            capo_connect.types.evaluation_form_version_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
     if data.get("LastActivatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_activated_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_activated_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastActivatedTime"]
         )
     if data.get("LastActivatedBy") is not None:
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
         import capo_connect.types.evaluation_form_language_code
 
         out["evaluation_form_language"] = (
-            capo_connect.types.evaluation_form_language_code.deserialize_json(
+            capo_connect.types.evaluation_form_language_code._deserialize_json(
                 data["EvaluationFormLanguage"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
         import capo_connect.types.contact_interaction_type
 
         out["contact_interaction_type"] = (
-            capo_connect.types.contact_interaction_type.deserialize_json(
+            capo_connect.types.contact_interaction_type._deserialize_json(
                 data["ContactInteractionType"]
             )
         )
@@ -175,14 +175,14 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
         import capo_connect.types.evaluation_form_automated_participant_role
 
         out["automated_participant_role"] = (
-            capo_connect.types.evaluation_form_automated_participant_role.deserialize_json(
+            capo_connect.types.evaluation_form_automated_participant_role._deserialize_json(
                 data["AutomatedParticipantRole"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("AIVersion") is not None:
         out["ai_version"] = data["AIVersion"]
     return out

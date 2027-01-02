@@ -20,26 +20,26 @@ class SelectActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SelectActionDetails:
+def _deserialize_json(data: dict) -> SelectActionDetails:
     out: SelectActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedColumns") is not None:
         import capo_lakeformation.types.column_names
 
         out["authorized_columns"] = (
-            capo_lakeformation.types.column_names.deserialize_json(
+            capo_lakeformation.types.column_names._deserialize_json(
                 data["AuthorizedColumns"]
             )
         )
     if data.get("RowFilter") is not None:
         import capo_lakeformation.types.row_filter
 
-        out["row_filter"] = capo_lakeformation.types.row_filter.deserialize_json(
+        out["row_filter"] = capo_lakeformation.types.row_filter._deserialize_json(
             data["RowFilter"]
         )
     if data.get("CellFilters") is not None:
         import capo_lakeformation.types.cell_filters
 
-        out["cell_filters"] = capo_lakeformation.types.cell_filters.deserialize_json(
+        out["cell_filters"] = capo_lakeformation.types.cell_filters._deserialize_json(
             data["CellFilters"]
         )
     return out

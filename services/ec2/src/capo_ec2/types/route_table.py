@@ -36,14 +36,14 @@ class RouteTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteTable:
+def _deserialize_ec2_query(el: Element) -> RouteTable:
     out: RouteTable = {}  # type: ignore[typeddict-item]
     child_associations = el.find("associationSet")
     if child_associations is not None:
         import capo_ec2.types.route_table_association_list
 
         out["associations"] = (
-            capo_ec2.types.route_table_association_list.deserialize_ec2_query(
+            capo_ec2.types.route_table_association_list._deserialize_ec2_query(
                 child_associations
             )
         )
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> RouteTable:
         import capo_ec2.types.propagating_vgw_list
 
         out["propagating_vgws"] = (
-            capo_ec2.types.propagating_vgw_list.deserialize_ec2_query(
+            capo_ec2.types.propagating_vgw_list._deserialize_ec2_query(
                 child_propagating_vgws
             )
         )
@@ -63,12 +63,12 @@ def deserialize_ec2_query(el: Element) -> RouteTable:
     if child_routes is not None:
         import capo_ec2.types.route_list
 
-        out["routes"] = capo_ec2.types.route_list.deserialize_ec2_query(child_routes)
+        out["routes"] = capo_ec2.types.route_list._deserialize_ec2_query(child_routes)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")

@@ -244,7 +244,7 @@ class AsyncBCMPricingCalculatorClient:
         self.bill_scenario = AsyncBillScenario(self)
         self.workload_estimate = AsyncWorkloadEstimate(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -309,7 +309,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPreferences")
         )
         input_: capo_bcm_pricing_calculator.types.get_preferences_request.GetPreferencesRequest = {}
@@ -359,7 +359,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageLinesEstimatedCost")
         )
         input_: capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_request.GetUsageLinesEstimatedCostRequest = {
@@ -410,7 +410,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bcm_pricing_calculator.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -463,7 +463,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bcm_pricing_calculator.types.tag_resource_request.TagResourceRequest = {
@@ -516,7 +516,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bcm_pricing_calculator.types.untag_resource_request.UntagResourceRequest = {
@@ -578,7 +578,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePreferences")
         )
         input_: capo_bcm_pricing_calculator.types.update_preferences_request.UpdatePreferencesRequest = {}
@@ -648,7 +648,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBillEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.create_bill_estimate_request.CreateBillEstimateRequest = {
@@ -705,7 +705,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.get_bill_estimate_request.GetBillEstimateRequest = {
@@ -763,7 +763,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBillEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.update_bill_estimate_request.UpdateBillEstimateRequest = {
@@ -818,7 +818,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBillEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.delete_bill_estimate_request.DeleteBillEstimateRequest = {
@@ -886,7 +886,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillEstimates")
         )
         input_: capo_bcm_pricing_calculator.types.list_bill_estimates_request.ListBillEstimatesRequest = {}
@@ -991,7 +991,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillEstimateCommitments")
         )
         input_: capo_bcm_pricing_calculator.types.list_bill_estimate_commitments_request.ListBillEstimateCommitmentsRequest = {
@@ -1082,7 +1082,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBillEstimateInputCommitmentModifications"),
         )
@@ -1178,7 +1178,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBillEstimateInputUsageModifications"),
         )
@@ -1280,7 +1280,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillEstimateLineItems")
         )
         input_: capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_request.ListBillEstimateLineItemsRequest = {
@@ -1384,7 +1384,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBillScenario")
         )
         input_: capo_bcm_pricing_calculator.types.create_bill_scenario_request.CreateBillScenarioRequest = {
@@ -1446,7 +1446,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBillScenario")
         )
         input_: capo_bcm_pricing_calculator.types.get_bill_scenario_request.GetBillScenarioRequest = {
@@ -1512,7 +1512,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBillScenario")
         )
         input_: capo_bcm_pricing_calculator.types.update_bill_scenario_request.UpdateBillScenarioRequest = {
@@ -1573,7 +1573,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBillScenario")
         )
         input_: capo_bcm_pricing_calculator.types.delete_bill_scenario_request.DeleteBillScenarioRequest = {
@@ -1641,7 +1641,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillScenarios")
         )
         input_: capo_bcm_pricing_calculator.types.list_bill_scenarios_request.ListBillScenariosRequest = {}
@@ -1746,7 +1746,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBillScenarioCommitmentModifications"),
         )
@@ -1837,7 +1837,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchCreateBillScenarioCommitmentModification"),
         )
@@ -1896,7 +1896,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeleteBillScenarioCommitmentModification"),
         )
@@ -1952,7 +1952,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateBillScenarioCommitmentModification"),
         )
@@ -2017,7 +2017,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBillScenarioUsageModifications")
         )
         input_: capo_bcm_pricing_calculator.types.list_bill_scenario_usage_modifications_request.ListBillScenarioUsageModificationsRequest = {
@@ -2114,7 +2114,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchCreateBillScenarioUsageModification"),
         )
@@ -2174,7 +2174,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeleteBillScenarioUsageModification"),
         )
@@ -2231,7 +2231,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateBillScenarioUsageModification"),
         )
@@ -2295,7 +2295,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkloadEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.create_workload_estimate_request.CreateWorkloadEstimateRequest = {
@@ -2353,7 +2353,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkloadEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.get_workload_estimate_request.GetWorkloadEstimateRequest = {
@@ -2411,7 +2411,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkloadEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.update_workload_estimate_request.UpdateWorkloadEstimateRequest = {
@@ -2465,7 +2465,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkloadEstimate")
         )
         input_: capo_bcm_pricing_calculator.types.delete_workload_estimate_request.DeleteWorkloadEstimateRequest = {
@@ -2533,7 +2533,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadEstimates")
         )
         input_: capo_bcm_pricing_calculator.types.list_workload_estimates_request.ListWorkloadEstimatesRequest = {}
@@ -2642,7 +2642,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadEstimateUsage")
         )
         input_: capo_bcm_pricing_calculator.types.list_workload_estimate_usage_request.ListWorkloadEstimateUsageRequest = {
@@ -2739,7 +2739,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateWorkloadEstimateUsage")
         )
         input_: capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_request.BatchCreateWorkloadEstimateUsageRequest = {
@@ -2797,7 +2797,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteWorkloadEstimateUsage")
         )
         input_: capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_request.BatchDeleteWorkloadEstimateUsageRequest = {
@@ -2852,7 +2852,7 @@ class AsyncBCMPricingCalculatorClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateWorkloadEstimateUsage")
         )
         input_: capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_request.BatchUpdateWorkloadEstimateUsageRequest = {

@@ -11,7 +11,7 @@ TaxesBreakdownAmountList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TaxesBreakdownAmountList:
+def _deserialize_aws_json_1_0(data: list) -> TaxesBreakdownAmountList:
     import capo_invoicing.types.taxes_breakdown_amount
 
     out: TaxesBreakdownAmountList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> TaxesBreakdownAmountList:
         if item is None:
             continue
         out.append(
-            capo_invoicing.types.taxes_breakdown_amount.deserialize_aws_json_1_0(item)
+            capo_invoicing.types.taxes_breakdown_amount._deserialize_aws_json_1_0(item)
         )
     return out

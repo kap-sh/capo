@@ -26,7 +26,7 @@ class X12Delimiters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12Delimiters) -> dict:
+def _serialize_aws_json_1_0(value: X12Delimiters) -> dict:
     out: dict = {}
     if "component_separator" in value:
         out["componentSeparator"] = value["component_separator"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: X12Delimiters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12Delimiters:
+def _deserialize_aws_json_1_0(data: dict) -> X12Delimiters:
     out: X12Delimiters = {}  # type: ignore[typeddict-item]
     if data.get("componentSeparator") is not None:
         out["component_separator"] = data["componentSeparator"]

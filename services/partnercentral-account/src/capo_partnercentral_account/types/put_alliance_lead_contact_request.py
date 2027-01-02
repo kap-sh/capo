@@ -27,14 +27,14 @@ class PutAllianceLeadContactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAllianceLeadContactRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutAllianceLeadContactRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_account.types.alliance_lead_contact
 
     out["AllianceLeadContact"] = (
-        capo_partnercentral_account.types.alliance_lead_contact.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.alliance_lead_contact._serialize_aws_json_1_0(
             value["alliance_lead_contact"]
         )
     )
@@ -43,13 +43,13 @@ def serialize_aws_json_1_0(value: PutAllianceLeadContactRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutAllianceLeadContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutAllianceLeadContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alliance_lead_contact" in value:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.redact_sensitive(
+            capo_partnercentral_account.types.alliance_lead_contact._redact_sensitive(
                 value["alliance_lead_contact"]
             )
         )

@@ -17,12 +17,12 @@ class ListStagingAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStagingAccountsResponse:
+def _deserialize_json(data: dict) -> ListStagingAccountsResponse:
     out: ListStagingAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_drs.types.accounts
 
-        out["accounts"] = capo_drs.types.accounts.deserialize_json(data["accounts"])
+        out["accounts"] = capo_drs.types.accounts._deserialize_json(data["accounts"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

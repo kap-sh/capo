@@ -13,19 +13,19 @@ DBClusterBacktrackList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterBacktrackList:
+def _deserialize_query(el: Element) -> DBClusterBacktrackList:
     import capo_rds.types.db_cluster_backtrack
 
     out: DBClusterBacktrackList = []
     for child in el.findall("DBClusterBacktrack"):
-        out.append(capo_rds.types.db_cluster_backtrack.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_backtrack._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterBacktrackList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterBacktrackList:
     import capo_rds.types.db_cluster_backtrack
 
     out: DBClusterBacktrackList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_cluster_backtrack.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_backtrack._deserialize_query(child))
     return out

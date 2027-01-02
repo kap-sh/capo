@@ -8,6 +8,6 @@ class PutExternalEvaluationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutExternalEvaluationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutExternalEvaluationResponse:
     out: PutExternalEvaluationResponse = {}  # type: ignore[typeddict-item]
     return out

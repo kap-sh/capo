@@ -18,7 +18,7 @@ class CharacterSet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CharacterSet:
+def _deserialize_query(el: Element) -> CharacterSet:
     out: CharacterSet = {}  # type: ignore[typeddict-item]
     child_character_set_name = el.find("CharacterSetName")
     if child_character_set_name is not None:

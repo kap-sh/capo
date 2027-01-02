@@ -22,7 +22,7 @@ class DeleteNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNodeOutput:
+def _deserialize_json(data: dict) -> DeleteNodeOutput:
     out: DeleteNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DeleteNodeOutput:
         import capo_backup_external.types.node_management_status
 
         out["node_management_status"] = (
-            capo_backup_external.types.node_management_status.deserialize_json(
+            capo_backup_external.types.node_management_status._deserialize_json(
                 data["NodeManagementStatus"]
             )
         )

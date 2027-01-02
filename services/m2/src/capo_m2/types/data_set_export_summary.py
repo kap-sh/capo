@@ -22,7 +22,7 @@ class DataSetExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSetExportSummary:
+def _deserialize_json(data: dict) -> DataSetExportSummary:
     out: DataSetExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = data["total"]

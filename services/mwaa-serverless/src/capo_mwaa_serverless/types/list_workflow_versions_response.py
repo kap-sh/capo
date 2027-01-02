@@ -18,13 +18,13 @@ class ListWorkflowVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListWorkflowVersionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListWorkflowVersionsResponse:
     out: ListWorkflowVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowVersions") is not None:
         import capo_mwaa_serverless.types.workflow_version_summaries
 
         out["workflow_versions"] = (
-            capo_mwaa_serverless.types.workflow_version_summaries.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_version_summaries._deserialize_aws_json_1_0(
                 data["WorkflowVersions"]
             )
         )

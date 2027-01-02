@@ -11,19 +11,19 @@ DefaultAmiList: TypeAlias = list["capo_elastic_beanstalk.types.default_ami.Defau
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DefaultAmiList:
+def _deserialize_query(el: Element) -> DefaultAmiList:
     import capo_elastic_beanstalk.types.default_ami
 
     out: DefaultAmiList = []
     for child in el.findall("member"):
-        out.append(capo_elastic_beanstalk.types.default_ami.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.default_ami._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DefaultAmiList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DefaultAmiList:
     import capo_elastic_beanstalk.types.default_ami
 
     out: DefaultAmiList = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_beanstalk.types.default_ami.deserialize_query(child))
+        out.append(capo_elastic_beanstalk.types.default_ami._deserialize_query(child))
     return out

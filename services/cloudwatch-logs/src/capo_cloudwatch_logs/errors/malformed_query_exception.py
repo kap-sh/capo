@@ -20,13 +20,13 @@ class MalformedQueryException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MalformedQueryException_:
+def _deserialize_aws_json_1_1(data: dict) -> MalformedQueryException_:
     out: MalformedQueryException_ = {}  # type: ignore[typeddict-item]
     if data.get("queryCompileError") is not None:
         import capo_cloudwatch_logs.types.query_compile_error
 
         out["query_compile_error"] = (
-            capo_cloudwatch_logs.types.query_compile_error.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_compile_error._deserialize_aws_json_1_1(
                 data["queryCompileError"]
             )
         )
@@ -58,7 +58,7 @@ class MalformedQueryException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "MalformedQueryException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

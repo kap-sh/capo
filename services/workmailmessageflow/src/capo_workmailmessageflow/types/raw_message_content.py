@@ -14,11 +14,11 @@ class RawMessageContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawMessageContent) -> dict:
+def _serialize_json(value: RawMessageContent) -> dict:
     out: dict = {}
     import capo_workmailmessageflow.types.s3_reference
 
-    out["s3Reference"] = capo_workmailmessageflow.types.s3_reference.serialize_json(
+    out["s3Reference"] = capo_workmailmessageflow.types.s3_reference._serialize_json(
         value["s3_reference"]
     )
     return out

@@ -14,12 +14,12 @@ class LogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogDelivery) -> dict:
+def _serialize_json(value: LogDelivery) -> dict:
     out: dict = {}
     import capo_kafkaconnect.types.worker_log_delivery
 
     out["workerLogDelivery"] = (
-        capo_kafkaconnect.types.worker_log_delivery.serialize_json(
+        capo_kafkaconnect.types.worker_log_delivery._serialize_json(
             value["worker_log_delivery"]
         )
     )

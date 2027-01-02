@@ -17,25 +17,27 @@ class ConnectionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectionData:
+def _deserialize_json(data: dict) -> ConnectionData:
     out: ConnectionData = {}  # type: ignore[typeddict-item]
     if data.get("Attendee") is not None:
         import capo_connect.types.attendee
 
-        out["attendee"] = capo_connect.types.attendee.deserialize_json(data["Attendee"])
+        out["attendee"] = capo_connect.types.attendee._deserialize_json(
+            data["Attendee"]
+        )
     if data.get("Meeting") is not None:
         import capo_connect.types.meeting
 
-        out["meeting"] = capo_connect.types.meeting.deserialize_json(data["Meeting"])
+        out["meeting"] = capo_connect.types.meeting._deserialize_json(data["Meeting"])
     return out
 
 
-def redact_sensitive(value: ConnectionData) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attendee" in value:
         import capo_connect.types.attendee
 
-        out["attendee"] = capo_connect.types.attendee.redact_sensitive(
+        out["attendee"] = capo_connect.types.attendee._redact_sensitive(
             value["attendee"]
         )
     return out

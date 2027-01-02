@@ -22,7 +22,7 @@ class MemoryGiBPerVCpuRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MemoryGiBPerVCpuRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -58,7 +58,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> MemoryGiBPerVCpuRequest:
+def _deserialize_query(el: Element) -> MemoryGiBPerVCpuRequest:
     out: MemoryGiBPerVCpuRequest = {}  # type: ignore[typeddict-item]
     child_min = el.find("Min")
     if child_min is not None:

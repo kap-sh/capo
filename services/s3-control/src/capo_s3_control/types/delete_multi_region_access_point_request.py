@@ -22,13 +22,13 @@ class DeleteMultiRegionAccessPointRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteMultiRegionAccessPointRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ClientToken").text = str(value["client_token"])
     import capo_s3_control.types.delete_multi_region_access_point_input
 
-    capo_s3_control.types.delete_multi_region_access_point_input.serialize_xml(
+    capo_s3_control.types.delete_multi_region_access_point_input._serialize_xml(
         value["details"], el, "Details"
     )

@@ -6,9 +6,9 @@ KxVolumeType: TypeAlias = Literal["NAS_1",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxVolumeType) -> str:
+def _serialize_json(value: KxVolumeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KxVolumeType:
+def _deserialize_json(data: str) -> KxVolumeType:
     return cast(KxVolumeType, data)

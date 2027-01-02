@@ -11,5 +11,5 @@ MetricOperationList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricOperationList:
+def _deserialize_cbor(data: list) -> MetricOperationList:
     return [item for item in data if item is not None]

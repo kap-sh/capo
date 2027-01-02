@@ -17,18 +17,18 @@ class X12ElementRequirementValidationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12ElementRequirementValidationRule) -> dict:
+def _serialize_aws_json_1_0(value: X12ElementRequirementValidationRule) -> dict:
     out: dict = {}
     out["elementPosition"] = value["element_position"]
     import capo_b2bi.types.element_requirement
 
-    out["requirement"] = capo_b2bi.types.element_requirement.serialize_aws_json_1_0(
+    out["requirement"] = capo_b2bi.types.element_requirement._serialize_aws_json_1_0(
         value["requirement"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12ElementRequirementValidationRule:
+def _deserialize_aws_json_1_0(data: dict) -> X12ElementRequirementValidationRule:
     out: X12ElementRequirementValidationRule = {}  # type: ignore[typeddict-item]
     if data.get("elementPosition") is not None:
         out["element_position"] = data["elementPosition"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12ElementRequirementValidationRule:
         import capo_b2bi.types.element_requirement
 
         out["requirement"] = (
-            capo_b2bi.types.element_requirement.deserialize_aws_json_1_0(
+            capo_b2bi.types.element_requirement._deserialize_aws_json_1_0(
                 data["requirement"]
             )
         )

@@ -20,7 +20,7 @@ class TrustStore(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TrustStore) -> dict:
+def _serialize_aws_json_1_0(value: TrustStore) -> dict:
     out: dict = {}
     out["CAContent"] = value["ca_content"]
     if "crl_content" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: TrustStore) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TrustStore:
+def _deserialize_aws_json_1_0(data: dict) -> TrustStore:
     out: TrustStore = {}  # type: ignore[typeddict-item]
     if data.get("CAContent") is not None:
         out["ca_content"] = data["CAContent"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> TrustStore:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrustStore) -> dict:
+def _serialize_cbor(value: TrustStore) -> dict:
     out: dict = {}
     out["CAContent"] = value["ca_content"]
     if "crl_content" in value:
@@ -54,7 +54,7 @@ def serialize_cbor(value: TrustStore) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TrustStore:
+def _deserialize_cbor(data: dict) -> TrustStore:
     out: TrustStore = {}  # type: ignore[typeddict-item]
     if data.get("CAContent") is not None:
         out["ca_content"] = data["CAContent"]
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> TrustStore:
     return out
 
 
-def redact_sensitive(value: TrustStore) -> dict[str, Any]:
+def _redact_sensitive(value: TrustStore) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ca_content" in value:
         out["ca_content"] = "*** Sensitive Data Redacted ***"

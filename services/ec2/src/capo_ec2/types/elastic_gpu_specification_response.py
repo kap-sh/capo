@@ -16,7 +16,7 @@ class ElasticGpuSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpuSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> ElasticGpuSpecificationResponse:
     out: ElasticGpuSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_type = el.find("type")
     if child_type is not None:

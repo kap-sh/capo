@@ -16,14 +16,14 @@ class InferenceAccelerator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceAccelerator) -> dict:
+def _serialize_aws_json_1_1(value: InferenceAccelerator) -> dict:
     out: dict = {}
     out["deviceName"] = value["device_name"]
     out["deviceType"] = value["device_type"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceAccelerator:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceAccelerator:
     out: InferenceAccelerator = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]

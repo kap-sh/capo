@@ -32,7 +32,7 @@ class UpdateIntermediateTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntermediateTableInput) -> dict:
+def _serialize_json(value: UpdateIntermediateTableInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateIntermediateTableInput) -> dict:
         import capo_cleanrooms.types.intermediate_table_column_list
 
         out["columns"] = (
-            capo_cleanrooms.types.intermediate_table_column_list.serialize_json(
+            capo_cleanrooms.types.intermediate_table_column_list._serialize_json(
                 value["columns"]
             )
         )

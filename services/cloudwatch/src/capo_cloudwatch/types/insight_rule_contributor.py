@@ -28,13 +28,13 @@ class InsightRuleContributor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
+def _deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_cloudwatch.types.insight_rule_contributor_keys
 
         out["keys"] = (
-            capo_cloudwatch.types.insight_rule_contributor_keys.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_contributor_keys._deserialize_aws_json_1_0(
                 data["Keys"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
         import capo_cloudwatch.types.insight_rule_contributor_datapoints
 
         out["datapoints"] = (
-            capo_cloudwatch.types.insight_rule_contributor_datapoints.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_contributor_datapoints._deserialize_aws_json_1_0(
                 data["Datapoints"]
             )
         )
@@ -52,14 +52,14 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributor:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRuleContributor:
+def _deserialize_query(el: Element) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     child_keys = el.find("Keys")
     if child_keys is not None:
         import capo_cloudwatch.types.insight_rule_contributor_keys
 
         out["keys"] = (
-            capo_cloudwatch.types.insight_rule_contributor_keys.deserialize_query(
+            capo_cloudwatch.types.insight_rule_contributor_keys._deserialize_query(
                 child_keys
             )
         )
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> InsightRuleContributor:
         import capo_cloudwatch.types.insight_rule_contributor_datapoints
 
         out["datapoints"] = (
-            capo_cloudwatch.types.insight_rule_contributor_datapoints.deserialize_query(
+            capo_cloudwatch.types.insight_rule_contributor_datapoints._deserialize_query(
                 child_datapoints
             )
         )
@@ -81,13 +81,13 @@ def deserialize_query(el: Element) -> InsightRuleContributor:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InsightRuleContributor:
+def _deserialize_cbor(data: dict) -> InsightRuleContributor:
     out: InsightRuleContributor = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_cloudwatch.types.insight_rule_contributor_keys
 
         out["keys"] = (
-            capo_cloudwatch.types.insight_rule_contributor_keys.deserialize_cbor(
+            capo_cloudwatch.types.insight_rule_contributor_keys._deserialize_cbor(
                 data["Keys"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> InsightRuleContributor:
         import capo_cloudwatch.types.insight_rule_contributor_datapoints
 
         out["datapoints"] = (
-            capo_cloudwatch.types.insight_rule_contributor_datapoints.deserialize_cbor(
+            capo_cloudwatch.types.insight_rule_contributor_datapoints._deserialize_cbor(
                 data["Datapoints"]
             )
         )

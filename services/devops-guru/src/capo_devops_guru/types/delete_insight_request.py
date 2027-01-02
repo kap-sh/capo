@@ -14,6 +14,6 @@ class DeleteInsightRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInsightRequest) -> dict:
+def _serialize_json(value: DeleteInsightRequest) -> dict:
     out: dict = {}
     return out

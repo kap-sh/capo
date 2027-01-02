@@ -70,7 +70,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Connection:
+def _deserialize_aws_json_1_1(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -80,35 +80,39 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.connection_type
 
         out["connection_type"] = (
-            capo_glue.types.connection_type.deserialize_aws_json_1_1(
+            capo_glue.types.connection_type._deserialize_aws_json_1_1(
                 data["ConnectionType"]
             )
         )
     if data.get("MatchCriteria") is not None:
         import capo_glue.types.match_criteria
 
-        out["match_criteria"] = capo_glue.types.match_criteria.deserialize_aws_json_1_1(
-            data["MatchCriteria"]
+        out["match_criteria"] = (
+            capo_glue.types.match_criteria._deserialize_aws_json_1_1(
+                data["MatchCriteria"]
+            )
         )
     if data.get("ConnectionProperties") is not None:
         import capo_glue.types.connection_properties
 
         out["connection_properties"] = (
-            capo_glue.types.connection_properties.deserialize_aws_json_1_1(
+            capo_glue.types.connection_properties._deserialize_aws_json_1_1(
                 data["ConnectionProperties"]
             )
         )
     if data.get("SparkProperties") is not None:
         import capo_glue.types.property_map
 
-        out["spark_properties"] = capo_glue.types.property_map.deserialize_aws_json_1_1(
-            data["SparkProperties"]
+        out["spark_properties"] = (
+            capo_glue.types.property_map._deserialize_aws_json_1_1(
+                data["SparkProperties"]
+            )
         )
     if data.get("AthenaProperties") is not None:
         import capo_glue.types.property_map
 
         out["athena_properties"] = (
-            capo_glue.types.property_map.deserialize_aws_json_1_1(
+            capo_glue.types.property_map._deserialize_aws_json_1_1(
                 data["AthenaProperties"]
             )
         )
@@ -116,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.property_map
 
         out["python_properties"] = (
-            capo_glue.types.property_map.deserialize_aws_json_1_1(
+            capo_glue.types.property_map._deserialize_aws_json_1_1(
                 data["PythonProperties"]
             )
         )
@@ -124,20 +128,20 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.physical_connection_requirements
 
         out["physical_connection_requirements"] = (
-            capo_glue.types.physical_connection_requirements.deserialize_aws_json_1_1(
+            capo_glue.types.physical_connection_requirements._deserialize_aws_json_1_1(
                 data["PhysicalConnectionRequirements"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdatedTime"]
         )
     if data.get("LastUpdatedBy") is not None:
@@ -145,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
     if data.get("Status") is not None:
         import capo_glue.types.connection_status
 
-        out["status"] = capo_glue.types.connection_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.connection_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
@@ -154,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.timestamp
 
         out["last_connection_validation_time"] = (
-            capo_glue.types.timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp._deserialize_aws_json_1_1(
                 data["LastConnectionValidationTime"]
             )
         )
@@ -162,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_glue.types.authentication_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.authentication_configuration._deserialize_aws_json_1_1(
                 data["AuthenticationConfiguration"]
             )
         )
@@ -172,7 +176,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_glue.types.compute_environment_list
 
         out["compatible_compute_environments"] = (
-            capo_glue.types.compute_environment_list.deserialize_aws_json_1_1(
+            capo_glue.types.compute_environment_list._deserialize_aws_json_1_1(
                 data["CompatibleComputeEnvironments"]
             )
         )

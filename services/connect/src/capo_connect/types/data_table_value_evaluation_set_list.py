@@ -11,12 +11,12 @@ DataTableValueEvaluationSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValueEvaluationSetList) -> list:
+def _serialize_json(value: DataTableValueEvaluationSetList) -> list:
     import capo_connect.types.data_table_value_evaluation_set
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.data_table_value_evaluation_set.serialize_json(item)
+            capo_connect.types.data_table_value_evaluation_set._serialize_json(item)
         )
     return out

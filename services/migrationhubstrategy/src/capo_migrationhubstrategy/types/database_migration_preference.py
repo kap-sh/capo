@@ -34,7 +34,7 @@ DatabaseMigrationPreference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseMigrationPreference) -> dict:
+def _serialize_json(value: DatabaseMigrationPreference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DatabaseMigrationPreference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: DatabaseMigrationPreference) -> dict:
         import capo_migrationhubstrategy.types.heterogeneous
 
         return {
-            "heterogeneous": capo_migrationhubstrategy.types.heterogeneous.serialize_json(
+            "heterogeneous": capo_migrationhubstrategy.types.heterogeneous._serialize_json(
                 value["heterogeneous"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: DatabaseMigrationPreference) -> dict:
         import capo_migrationhubstrategy.types.homogeneous
 
         return {
-            "homogeneous": capo_migrationhubstrategy.types.homogeneous.serialize_json(
+            "homogeneous": capo_migrationhubstrategy.types.homogeneous._serialize_json(
                 value["homogeneous"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: DatabaseMigrationPreference) -> dict:
         import capo_migrationhubstrategy.types.no_database_migration_preference
 
         return {
-            "noPreference": capo_migrationhubstrategy.types.no_database_migration_preference.serialize_json(
+            "noPreference": capo_migrationhubstrategy.types.no_database_migration_preference._serialize_json(
                 value["noPreference"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: DatabaseMigrationPreference) -> dict:
         raise SerializationError("DatabaseMigrationPreference: no variant present")
 
 
-def deserialize_json(data: dict) -> DatabaseMigrationPreference:
+def _deserialize_json(data: dict) -> DatabaseMigrationPreference:
     if data.get("heterogeneous") is not None:
         import capo_migrationhubstrategy.types.heterogeneous
 
         return {
-            "heterogeneous": capo_migrationhubstrategy.types.heterogeneous.deserialize_json(
+            "heterogeneous": capo_migrationhubstrategy.types.heterogeneous._deserialize_json(
                 data["heterogeneous"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DatabaseMigrationPreference:
         import capo_migrationhubstrategy.types.homogeneous
 
         return {
-            "homogeneous": capo_migrationhubstrategy.types.homogeneous.deserialize_json(
+            "homogeneous": capo_migrationhubstrategy.types.homogeneous._deserialize_json(
                 data["homogeneous"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DatabaseMigrationPreference:
         import capo_migrationhubstrategy.types.no_database_migration_preference
 
         return {
-            "noPreference": capo_migrationhubstrategy.types.no_database_migration_preference.deserialize_json(
+            "noPreference": capo_migrationhubstrategy.types.no_database_migration_preference._deserialize_json(
                 data["noPreference"]
             )
         }

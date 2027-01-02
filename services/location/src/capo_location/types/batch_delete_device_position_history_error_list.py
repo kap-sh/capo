@@ -11,7 +11,7 @@ BatchDeleteDevicePositionHistoryErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteDevicePositionHistoryErrorList:
+def _deserialize_json(data: list) -> BatchDeleteDevicePositionHistoryErrorList:
     import capo_location.types.batch_delete_device_position_history_error
 
     out: BatchDeleteDevicePositionHistoryErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteDevicePositionHistoryErrorList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_delete_device_position_history_error.deserialize_json(
+            capo_location.types.batch_delete_device_position_history_error._deserialize_json(
                 item
             )
         )

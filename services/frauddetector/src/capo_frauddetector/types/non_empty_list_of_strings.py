@@ -9,9 +9,9 @@ NonEmptyListOfStrings: TypeAlias = list["capo_frauddetector.types.string.string"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NonEmptyListOfStrings) -> list:
+def _serialize_aws_json_1_1(value: NonEmptyListOfStrings) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> NonEmptyListOfStrings:
+def _deserialize_aws_json_1_1(data: list) -> NonEmptyListOfStrings:
     return [item for item in data if item is not None]

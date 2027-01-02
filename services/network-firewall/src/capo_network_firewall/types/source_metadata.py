@@ -19,7 +19,7 @@ class SourceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceMetadata) -> dict:
+def _serialize_aws_json_1_0(value: SourceMetadata) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["SourceArn"] = value["source_arn"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: SourceMetadata) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SourceMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> SourceMetadata:
     out: SourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceMetadata) -> dict:
+def _serialize_cbor(value: SourceMetadata) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["SourceArn"] = value["source_arn"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: SourceMetadata) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SourceMetadata:
+def _deserialize_cbor(data: dict) -> SourceMetadata:
     out: SourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]

@@ -20,6 +20,6 @@ class ListExtractionDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExtractionDefinitionsRequest) -> dict:
+def _serialize_json(value: ListExtractionDefinitionsRequest) -> dict:
     out: dict = {}
     return out

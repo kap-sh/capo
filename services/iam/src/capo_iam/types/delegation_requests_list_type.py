@@ -13,19 +13,19 @@ delegationRequestsListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> delegationRequestsListType:
+def _deserialize_query(el: Element) -> delegationRequestsListType:
     import capo_iam.types.delegation_request
 
     out: delegationRequestsListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.delegation_request.deserialize_query(child))
+        out.append(capo_iam.types.delegation_request._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> delegationRequestsListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> delegationRequestsListType:
     import capo_iam.types.delegation_request
 
     out: delegationRequestsListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.delegation_request.deserialize_query(child))
+        out.append(capo_iam.types.delegation_request._deserialize_query(child))
     return out

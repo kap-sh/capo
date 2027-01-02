@@ -16,7 +16,7 @@ class CreateLabelingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLabelingJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLabelingJobResponse:
     out: CreateLabelingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobArn") is not None:
         out["labeling_job_arn"] = data["LabelingJobArn"]

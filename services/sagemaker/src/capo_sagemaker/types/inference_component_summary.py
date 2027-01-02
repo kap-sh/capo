@@ -40,12 +40,12 @@ class InferenceComponentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentSummary:
     out: InferenceComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("InferenceComponentArn") is not None:
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSummary:
         import capo_sagemaker.types.inference_component_status
 
         out["inference_component_status"] = (
-            capo_sagemaker.types.inference_component_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_status._deserialize_aws_json_1_1(
                 data["InferenceComponentStatus"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceComponentSummary:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

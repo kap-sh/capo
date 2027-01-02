@@ -19,19 +19,19 @@ class KnowledgeBaseSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSearchFilter) -> dict:
+def _serialize_json(value: KnowledgeBaseSearchFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.knowledge_base_search_filter_name
 
     out["name"] = (
-        capo_quicksight.types.knowledge_base_search_filter_name.serialize_json(
+        capo_quicksight.types.knowledge_base_search_filter_name._serialize_json(
             value["name"]
         )
     )
     import capo_quicksight.types.knowledge_base_search_operator
 
     out["operator"] = (
-        capo_quicksight.types.knowledge_base_search_operator.serialize_json(
+        capo_quicksight.types.knowledge_base_search_operator._serialize_json(
             value["operator"]
         )
     )

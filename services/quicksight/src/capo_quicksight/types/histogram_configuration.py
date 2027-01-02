@@ -51,19 +51,19 @@ class HistogramConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistogramConfiguration) -> dict:
+def _serialize_json(value: HistogramConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.histogram_field_wells
 
-        out["FieldWells"] = capo_quicksight.types.histogram_field_wells.serialize_json(
+        out["FieldWells"] = capo_quicksight.types.histogram_field_wells._serialize_json(
             value["field_wells"]
         )
     if "x_axis_display_options" in value:
         import capo_quicksight.types.axis_display_options
 
         out["XAxisDisplayOptions"] = (
-            capo_quicksight.types.axis_display_options.serialize_json(
+            capo_quicksight.types.axis_display_options._serialize_json(
                 value["x_axis_display_options"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: HistogramConfiguration) -> dict:
         import capo_quicksight.types.chart_axis_label_options
 
         out["XAxisLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["x_axis_label_options"]
             )
         )
@@ -79,52 +79,52 @@ def serialize_json(value: HistogramConfiguration) -> dict:
         import capo_quicksight.types.axis_display_options
 
         out["YAxisDisplayOptions"] = (
-            capo_quicksight.types.axis_display_options.serialize_json(
+            capo_quicksight.types.axis_display_options._serialize_json(
                 value["y_axis_display_options"]
             )
         )
     if "bin_options" in value:
         import capo_quicksight.types.histogram_bin_options
 
-        out["BinOptions"] = capo_quicksight.types.histogram_bin_options.serialize_json(
+        out["BinOptions"] = capo_quicksight.types.histogram_bin_options._serialize_json(
             value["bin_options"]
         )
     if "data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["DataLabels"] = capo_quicksight.types.data_label_options.serialize_json(
+        out["DataLabels"] = capo_quicksight.types.data_label_options._serialize_json(
             value["data_labels"]
         )
     if "tooltip" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["Tooltip"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["Tooltip"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip"]
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["VisualPalette"] = capo_quicksight.types.visual_palette.serialize_json(
+        out["VisualPalette"] = capo_quicksight.types.visual_palette._serialize_json(
             value["visual_palette"]
         )
     if "interactions" in value:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HistogramConfiguration:
+def _deserialize_json(data: dict) -> HistogramConfiguration:
     out: HistogramConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.histogram_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.histogram_field_wells.deserialize_json(
+            capo_quicksight.types.histogram_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> HistogramConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["x_axis_display_options"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["XAxisDisplayOptions"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> HistogramConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["x_axis_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["XAxisLabelOptions"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> HistogramConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["y_axis_display_options"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["YAxisDisplayOptions"]
             )
         )
@@ -156,59 +156,59 @@ def deserialize_json(data: dict) -> HistogramConfiguration:
         import capo_quicksight.types.histogram_bin_options
 
         out["bin_options"] = (
-            capo_quicksight.types.histogram_bin_options.deserialize_json(
+            capo_quicksight.types.histogram_bin_options._deserialize_json(
                 data["BinOptions"]
             )
         )
     if data.get("DataLabels") is not None:
         import capo_quicksight.types.data_label_options
 
-        out["data_labels"] = capo_quicksight.types.data_label_options.deserialize_json(
+        out["data_labels"] = capo_quicksight.types.data_label_options._deserialize_json(
             data["DataLabels"]
         )
     if data.get("Tooltip") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip"] = capo_quicksight.types.tooltip_options.deserialize_json(
+        out["tooltip"] = capo_quicksight.types.tooltip_options._deserialize_json(
             data["Tooltip"]
         )
     if data.get("VisualPalette") is not None:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.deserialize_json(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._deserialize_json(
             data["VisualPalette"]
         )
     if data.get("Interactions") is not None:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HistogramConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HistogramConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.histogram_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.histogram_field_wells.redact_sensitive(
+            capo_quicksight.types.histogram_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )
     if "data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["data_labels"] = capo_quicksight.types.data_label_options.redact_sensitive(
+        out["data_labels"] = capo_quicksight.types.data_label_options._redact_sensitive(
             value["data_labels"]
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.redact_sensitive(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._redact_sensitive(
             value["visual_palette"]
         )
     return out

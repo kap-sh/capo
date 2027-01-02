@@ -43,7 +43,7 @@ class UserGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserGroup:
+def _deserialize_query(el: Element) -> UserGroup:
     out: UserGroup = {}  # type: ignore[typeddict-item]
     child_user_group_id = el.find("UserGroupId")
     if child_user_group_id is not None:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> UserGroup:
     if child_user_ids is not None:
         import capo_elasticache.types.user_id_list
 
-        out["user_ids"] = capo_elasticache.types.user_id_list.deserialize_query(
+        out["user_ids"] = capo_elasticache.types.user_id_list._deserialize_query(
             child_user_ids
         )
     child_minimum_engine_version = el.find("MinimumEngineVersion")
@@ -69,7 +69,7 @@ def deserialize_query(el: Element) -> UserGroup:
         import capo_elasticache.types.user_group_pending_changes
 
         out["pending_changes"] = (
-            capo_elasticache.types.user_group_pending_changes.deserialize_query(
+            capo_elasticache.types.user_group_pending_changes._deserialize_query(
                 child_pending_changes
             )
         )
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> UserGroup:
         import capo_elasticache.types.ug_replication_group_id_list
 
         out["replication_groups"] = (
-            capo_elasticache.types.ug_replication_group_id_list.deserialize_query(
+            capo_elasticache.types.ug_replication_group_id_list._deserialize_query(
                 child_replication_groups
             )
         )
@@ -87,7 +87,7 @@ def deserialize_query(el: Element) -> UserGroup:
         import capo_elasticache.types.ug_serverless_cache_id_list
 
         out["serverless_caches"] = (
-            capo_elasticache.types.ug_serverless_cache_id_list.deserialize_query(
+            capo_elasticache.types.ug_serverless_cache_id_list._deserialize_query(
                 child_serverless_caches
             )
         )

@@ -36,7 +36,7 @@ HttpAuthentication: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
+def _serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HttpAuthentication: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
         import capo_cloudwatch_logs.types.api_key_authentication
 
         return {
-            "apiKey": capo_cloudwatch_logs.types.api_key_authentication.serialize_aws_json_1_1(
+            "apiKey": capo_cloudwatch_logs.types.api_key_authentication._serialize_aws_json_1_1(
                 value["apiKey"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
         import capo_cloudwatch_logs.types.bearer_token_authentication
 
         return {
-            "bearerToken": capo_cloudwatch_logs.types.bearer_token_authentication.serialize_aws_json_1_1(
+            "bearerToken": capo_cloudwatch_logs.types.bearer_token_authentication._serialize_aws_json_1_1(
                 value["bearerToken"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
         import capo_cloudwatch_logs.types.http_basic_authentication
 
         return {
-            "httpBasic": capo_cloudwatch_logs.types.http_basic_authentication.serialize_aws_json_1_1(
+            "httpBasic": capo_cloudwatch_logs.types.http_basic_authentication._serialize_aws_json_1_1(
                 value["httpBasic"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_aws_json_1_1(value: HttpAuthentication) -> dict:
         raise SerializationError("HttpAuthentication: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpAuthentication:
+def _deserialize_aws_json_1_1(data: dict) -> HttpAuthentication:
     if data.get("apiKey") is not None:
         import capo_cloudwatch_logs.types.api_key_authentication
 
         return {
-            "apiKey": capo_cloudwatch_logs.types.api_key_authentication.deserialize_aws_json_1_1(
+            "apiKey": capo_cloudwatch_logs.types.api_key_authentication._deserialize_aws_json_1_1(
                 data["apiKey"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpAuthentication:
         import capo_cloudwatch_logs.types.bearer_token_authentication
 
         return {
-            "bearerToken": capo_cloudwatch_logs.types.bearer_token_authentication.deserialize_aws_json_1_1(
+            "bearerToken": capo_cloudwatch_logs.types.bearer_token_authentication._deserialize_aws_json_1_1(
                 data["bearerToken"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpAuthentication:
         import capo_cloudwatch_logs.types.http_basic_authentication
 
         return {
-            "httpBasic": capo_cloudwatch_logs.types.http_basic_authentication.deserialize_aws_json_1_1(
+            "httpBasic": capo_cloudwatch_logs.types.http_basic_authentication._deserialize_aws_json_1_1(
                 data["httpBasic"]
             )
         }

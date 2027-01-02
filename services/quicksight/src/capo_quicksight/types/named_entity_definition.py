@@ -37,7 +37,7 @@ class NamedEntityDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntityDefinition) -> dict:
+def _serialize_json(value: NamedEntityDefinition) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
@@ -46,20 +46,20 @@ def serialize_json(value: NamedEntityDefinition) -> dict:
     if "property_role" in value:
         import capo_quicksight.types.property_role
 
-        out["PropertyRole"] = capo_quicksight.types.property_role.serialize_json(
+        out["PropertyRole"] = capo_quicksight.types.property_role._serialize_json(
             value["property_role"]
         )
     if "property_usage" in value:
         import capo_quicksight.types.property_usage
 
-        out["PropertyUsage"] = capo_quicksight.types.property_usage.serialize_json(
+        out["PropertyUsage"] = capo_quicksight.types.property_usage._serialize_json(
             value["property_usage"]
         )
     if "metric" in value:
         import capo_quicksight.types.named_entity_definition_metric
 
         out["Metric"] = (
-            capo_quicksight.types.named_entity_definition_metric.serialize_json(
+            capo_quicksight.types.named_entity_definition_metric._serialize_json(
                 value["metric"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: NamedEntityDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NamedEntityDefinition:
+def _deserialize_json(data: dict) -> NamedEntityDefinition:
     out: NamedEntityDefinition = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]
@@ -81,20 +81,20 @@ def deserialize_json(data: dict) -> NamedEntityDefinition:
     if data.get("PropertyRole") is not None:
         import capo_quicksight.types.property_role
 
-        out["property_role"] = capo_quicksight.types.property_role.deserialize_json(
+        out["property_role"] = capo_quicksight.types.property_role._deserialize_json(
             data["PropertyRole"]
         )
     if data.get("PropertyUsage") is not None:
         import capo_quicksight.types.property_usage
 
-        out["property_usage"] = capo_quicksight.types.property_usage.deserialize_json(
+        out["property_usage"] = capo_quicksight.types.property_usage._deserialize_json(
             data["PropertyUsage"]
         )
     if data.get("Metric") is not None:
         import capo_quicksight.types.named_entity_definition_metric
 
         out["metric"] = (
-            capo_quicksight.types.named_entity_definition_metric.deserialize_json(
+            capo_quicksight.types.named_entity_definition_metric._deserialize_json(
                 data["Metric"]
             )
         )

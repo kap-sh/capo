@@ -18,7 +18,7 @@ class NotificationsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationsConfiguration) -> dict:
+def _serialize_json(value: NotificationsConfiguration) -> dict:
     out: dict = {}
     if "lambda_function_arn" in value:
         out["LambdaFunctionArn"] = value["lambda_function_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: NotificationsConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: NotificationsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NotificationsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lambda_function_arn" in value:
         out["lambda_function_arn"] = "*** Sensitive Data Redacted ***"

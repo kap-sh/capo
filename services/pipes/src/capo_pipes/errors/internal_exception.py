@@ -13,7 +13,7 @@ class InternalException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternalException_:
+def _deserialize_json(data: dict) -> InternalException_:
     out: InternalException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -45,10 +45,10 @@ class InternalException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "Retry-After" in response.headers:
             try:
                 out["retry_after_seconds"] = int(response.headers["Retry-After"])

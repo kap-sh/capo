@@ -24,14 +24,14 @@ class StartAutomationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAutomationJobRequest) -> dict:
+def _serialize_json(value: StartAutomationJobRequest) -> dict:
     out: dict = {}
     if "input_payload" in value:
         out["InputPayload"] = value["input_payload"]
     return out
 
 
-def redact_sensitive(value: StartAutomationJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartAutomationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_payload" in value:
         out["input_payload"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class GetFunctionCodeSigningConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFunctionCodeSigningConfigResponse:
+def _deserialize_json(data: dict) -> GetFunctionCodeSigningConfigResponse:
     out: GetFunctionCodeSigningConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeSigningConfigArn") is not None:
         out["code_signing_config_arn"] = data["CodeSigningConfigArn"]

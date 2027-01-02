@@ -19,7 +19,7 @@ class FieldOptionsCaseRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldOptionsCaseRule) -> dict:
+def _serialize_json(value: FieldOptionsCaseRule) -> dict:
     out: dict = {}
     if "parent_field_id" in value:
         out["parentFieldId"] = value["parent_field_id"]
@@ -28,14 +28,14 @@ def serialize_json(value: FieldOptionsCaseRule) -> dict:
     import capo_connectcases.types.parent_child_field_options_mapping_list
 
     out["parentChildFieldOptionsMappings"] = (
-        capo_connectcases.types.parent_child_field_options_mapping_list.serialize_json(
+        capo_connectcases.types.parent_child_field_options_mapping_list._serialize_json(
             value["parent_child_field_options_mappings"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FieldOptionsCaseRule:
+def _deserialize_json(data: dict) -> FieldOptionsCaseRule:
     out: FieldOptionsCaseRule = {}  # type: ignore[typeddict-item]
     if data.get("parentFieldId") is not None:
         out["parent_field_id"] = data["parentFieldId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FieldOptionsCaseRule:
         import capo_connectcases.types.parent_child_field_options_mapping_list
 
         out["parent_child_field_options_mappings"] = (
-            capo_connectcases.types.parent_child_field_options_mapping_list.deserialize_json(
+            capo_connectcases.types.parent_child_field_options_mapping_list._deserialize_json(
                 data["parentChildFieldOptionsMappings"]
             )
         )

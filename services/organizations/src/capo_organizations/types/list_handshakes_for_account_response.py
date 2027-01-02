@@ -17,13 +17,13 @@ class ListHandshakesForAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListHandshakesForAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListHandshakesForAccountResponse:
     out: ListHandshakesForAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Handshakes") is not None:
         import capo_organizations.types.handshakes
 
         out["handshakes"] = (
-            capo_organizations.types.handshakes.deserialize_aws_json_1_1(
+            capo_organizations.types.handshakes._deserialize_aws_json_1_1(
                 data["Handshakes"]
             )
         )
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListHandshakesForAccountResponse:
     return out
 
 
-def redact_sensitive(value: ListHandshakesForAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListHandshakesForAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "handshakes" in value:
         import capo_organizations.types.handshakes
 
-        out["handshakes"] = capo_organizations.types.handshakes.redact_sensitive(
+        out["handshakes"] = capo_organizations.types.handshakes._redact_sensitive(
             value["handshakes"]
         )
     return out

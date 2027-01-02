@@ -19,13 +19,13 @@ class ListComplianceStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListComplianceStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListComplianceStatusResponse:
     out: ListComplianceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceStatusList") is not None:
         import capo_fms.types.policy_compliance_status_list
 
         out["policy_compliance_status_list"] = (
-            capo_fms.types.policy_compliance_status_list.deserialize_aws_json_1_1(
+            capo_fms.types.policy_compliance_status_list._deserialize_aws_json_1_1(
                 data["PolicyComplianceStatusList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListComplianceStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListComplianceStatusResponse:
+def _deserialize_cbor(data: dict) -> ListComplianceStatusResponse:
     out: ListComplianceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceStatusList") is not None:
         import capo_fms.types.policy_compliance_status_list
 
         out["policy_compliance_status_list"] = (
-            capo_fms.types.policy_compliance_status_list.deserialize_cbor(
+            capo_fms.types.policy_compliance_status_list._deserialize_cbor(
                 data["PolicyComplianceStatusList"]
             )
         )

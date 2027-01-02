@@ -31,18 +31,18 @@ class CreateFargateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFargateProfileRequest) -> dict:
+def _serialize_json(value: CreateFargateProfileRequest) -> dict:
     out: dict = {}
     out["fargateProfileName"] = value["fargate_profile_name"]
     out["podExecutionRoleArn"] = value["pod_execution_role_arn"]
     if "subnets" in value:
         import capo_eks.types.string_list
 
-        out["subnets"] = capo_eks.types.string_list.serialize_json(value["subnets"])
+        out["subnets"] = capo_eks.types.string_list._serialize_json(value["subnets"])
     if "selectors" in value:
         import capo_eks.types.fargate_profile_selectors
 
-        out["selectors"] = capo_eks.types.fargate_profile_selectors.serialize_json(
+        out["selectors"] = capo_eks.types.fargate_profile_selectors._serialize_json(
             value["selectors"]
         )
     if "client_request_token" in value:
@@ -50,5 +50,5 @@ def serialize_json(value: CreateFargateProfileRequest) -> dict:
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     return out

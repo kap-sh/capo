@@ -6,5 +6,5 @@ ConfigurationRecorderFilterName: TypeAlias = Literal["recordingScope",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationRecorderFilterName) -> str:
+def _serialize_aws_json_1_1(value: ConfigurationRecorderFilterName) -> str:
     return value

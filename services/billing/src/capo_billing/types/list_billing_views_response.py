@@ -17,13 +17,13 @@ class ListBillingViewsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBillingViewsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBillingViewsResponse:
     out: ListBillingViewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingViews") is not None:
         import capo_billing.types.billing_view_list
 
         out["billing_views"] = (
-            capo_billing.types.billing_view_list.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_list._deserialize_aws_json_1_0(
                 data["billingViews"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListBillingViewsResponse:
     return out
 
 
-def redact_sensitive(value: ListBillingViewsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBillingViewsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "billing_views" in value:
         import capo_billing.types.billing_view_list
 
-        out["billing_views"] = capo_billing.types.billing_view_list.redact_sensitive(
+        out["billing_views"] = capo_billing.types.billing_view_list._redact_sensitive(
             value["billing_views"]
         )
     return out

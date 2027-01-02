@@ -20,7 +20,7 @@ class HPOObjective(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HPOObjective) -> dict:
+def _serialize_aws_json_1_1(value: HPOObjective) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: HPOObjective) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HPOObjective:
+def _deserialize_aws_json_1_1(data: dict) -> HPOObjective:
     out: HPOObjective = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

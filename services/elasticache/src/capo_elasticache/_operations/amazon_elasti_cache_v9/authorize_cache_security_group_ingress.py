@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationAlreadyExists":
-            raise capo_elasticache.errors.authorization_already_exists_fault.AuthorizationAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.authorization_already_exists_fault.AuthorizationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSecurityGroupNotFound":
-            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCacheSecurityGroupState":
-            raise capo_elasticache.errors.invalid_cache_security_group_state_fault.InvalidCacheSecurityGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_cache_security_group_state_fault.InvalidCacheSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult:
     root = fromstring(response.read())
     result = root.find("AuthorizeCacheSecurityGroupIngressResult")
-    out: capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult = capo_elasticache.types.authorize_cache_security_group_ingress_result.deserialize_query(
+    out: capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult = capo_elasticache.types.authorize_cache_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult:
     root = fromstring(await response.aread())
     result = root.find("AuthorizeCacheSecurityGroupIngressResult")
-    out: capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult = capo_elasticache.types.authorize_cache_security_group_ingress_result.deserialize_query(
+    out: capo_elasticache.types.authorize_cache_security_group_ingress_result.AuthorizeCacheSecurityGroupIngressResult = capo_elasticache.types.authorize_cache_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AuthorizeCacheSecurityGroupIngress"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.authorize_cache_security_group_ingress_message.serialize_query(
+    capo_elasticache.types.authorize_cache_security_group_ingress_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

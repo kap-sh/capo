@@ -19,7 +19,7 @@ class MetricDimensionGroups(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricDimensionGroups:
+def _deserialize_aws_json_1_1(data: dict) -> MetricDimensionGroups:
     out: MetricDimensionGroups = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricDimensionGroups:
         import capo_pi.types.dimension_group_detail_list
 
         out["groups"] = (
-            capo_pi.types.dimension_group_detail_list.deserialize_aws_json_1_1(
+            capo_pi.types.dimension_group_detail_list._deserialize_aws_json_1_1(
                 data["Groups"]
             )
         )
@@ -35,14 +35,14 @@ def deserialize_aws_json_1_1(data: dict) -> MetricDimensionGroups:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricDimensionGroups:
+def _deserialize_cbor(data: dict) -> MetricDimensionGroups:
     out: MetricDimensionGroups = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
     if data.get("Groups") is not None:
         import capo_pi.types.dimension_group_detail_list
 
-        out["groups"] = capo_pi.types.dimension_group_detail_list.deserialize_cbor(
+        out["groups"] = capo_pi.types.dimension_group_detail_list._deserialize_cbor(
             data["Groups"]
         )
     return out

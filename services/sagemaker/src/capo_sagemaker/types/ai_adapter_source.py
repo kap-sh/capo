@@ -28,7 +28,7 @@ AIAdapterSource: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIAdapterSource) -> dict:
+def _serialize_aws_json_1_1(value: AIAdapterSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AIAdapterSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AIAdapterSource) -> dict:
         import capo_sagemaker.types.ai_adapter_model_package_entry_list
 
         return {
-            "ModelPackageArns": capo_sagemaker.types.ai_adapter_model_package_entry_list.serialize_aws_json_1_1(
+            "ModelPackageArns": capo_sagemaker.types.ai_adapter_model_package_entry_list._serialize_aws_json_1_1(
                 value["ModelPackageArns"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AIAdapterSource) -> dict:
         import capo_sagemaker.types.ai_adapter_s3_entry_list
 
         return {
-            "S3Uris": capo_sagemaker.types.ai_adapter_s3_entry_list.serialize_aws_json_1_1(
+            "S3Uris": capo_sagemaker.types.ai_adapter_s3_entry_list._serialize_aws_json_1_1(
                 value["S3Uris"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_1(value: AIAdapterSource) -> dict:
         raise SerializationError("AIAdapterSource: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIAdapterSource:
+def _deserialize_aws_json_1_1(data: dict) -> AIAdapterSource:
     if data.get("ModelPackageArns") is not None:
         import capo_sagemaker.types.ai_adapter_model_package_entry_list
 
         return {
-            "ModelPackageArns": capo_sagemaker.types.ai_adapter_model_package_entry_list.deserialize_aws_json_1_1(
+            "ModelPackageArns": capo_sagemaker.types.ai_adapter_model_package_entry_list._deserialize_aws_json_1_1(
                 data["ModelPackageArns"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIAdapterSource:
         import capo_sagemaker.types.ai_adapter_s3_entry_list
 
         return {
-            "S3Uris": capo_sagemaker.types.ai_adapter_s3_entry_list.deserialize_aws_json_1_1(
+            "S3Uris": capo_sagemaker.types.ai_adapter_s3_entry_list._deserialize_aws_json_1_1(
                 data["S3Uris"]
             )
         }

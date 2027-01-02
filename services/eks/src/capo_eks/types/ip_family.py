@@ -9,9 +9,9 @@ IpFamily: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpFamily) -> str:
+def _serialize_json(value: IpFamily) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IpFamily:
+def _deserialize_json(data: str) -> IpFamily:
     return cast(IpFamily, data)

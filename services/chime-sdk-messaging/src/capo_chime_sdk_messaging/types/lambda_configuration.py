@@ -17,20 +17,20 @@ class LambdaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaConfiguration) -> dict:
+def _serialize_json(value: LambdaConfiguration) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_chime_sdk_messaging.types.invocation_type
 
     out["InvocationType"] = (
-        capo_chime_sdk_messaging.types.invocation_type.serialize_json(
+        capo_chime_sdk_messaging.types.invocation_type._serialize_json(
             value["invocation_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> LambdaConfiguration:
+def _deserialize_json(data: dict) -> LambdaConfiguration:
     out: LambdaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> LambdaConfiguration:
         import capo_chime_sdk_messaging.types.invocation_type
 
         out["invocation_type"] = (
-            capo_chime_sdk_messaging.types.invocation_type.deserialize_json(
+            capo_chime_sdk_messaging.types.invocation_type._deserialize_json(
                 data["InvocationType"]
             )
         )

@@ -38,7 +38,7 @@ class AdditionalStorageVolumeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AdditionalStorageVolumeOutput:
+def _deserialize_query(el: Element) -> AdditionalStorageVolumeOutput:
     out: AdditionalStorageVolumeOutput = {}  # type: ignore[typeddict-item]
     child_volume_name = el.find("VolumeName")
     if child_volume_name is not None:

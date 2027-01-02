@@ -19,7 +19,7 @@ class MatterEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterEndpoint) -> dict:
+def _serialize_json(value: MatterEndpoint) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -27,20 +27,20 @@ def serialize_json(value: MatterEndpoint) -> dict:
         import capo_iot_managed_integrations.types.matter_clusters
 
         out["clusters"] = (
-            capo_iot_managed_integrations.types.matter_clusters.serialize_json(
+            capo_iot_managed_integrations.types.matter_clusters._serialize_json(
                 value["clusters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MatterEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: MatterEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "clusters" in value:
         import capo_iot_managed_integrations.types.matter_clusters
 
         out["clusters"] = (
-            capo_iot_managed_integrations.types.matter_clusters.redact_sensitive(
+            capo_iot_managed_integrations.types.matter_clusters._redact_sensitive(
                 value["clusters"]
             )
         )

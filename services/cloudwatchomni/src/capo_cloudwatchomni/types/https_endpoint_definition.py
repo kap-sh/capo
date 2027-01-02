@@ -9,13 +9,13 @@ class HttpsEndpointDefinition(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HttpsEndpointDefinition) -> dict:
+def _serialize_cbor(value: HttpsEndpointDefinition) -> dict:
     out: dict = {}
     out["baseUrl"] = value["base_url"]
     return out
 
 
-def deserialize_cbor(data: dict) -> HttpsEndpointDefinition:
+def _deserialize_cbor(data: dict) -> HttpsEndpointDefinition:
     out: HttpsEndpointDefinition = {}  # type: ignore[typeddict-item]
     if data.get("baseUrl") is not None:
         out["base_url"] = data["baseUrl"]

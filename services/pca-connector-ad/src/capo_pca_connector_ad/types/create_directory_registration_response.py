@@ -16,7 +16,7 @@ class CreateDirectoryRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDirectoryRegistrationResponse:
+def _deserialize_json(data: dict) -> CreateDirectoryRegistrationResponse:
     out: CreateDirectoryRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryRegistrationArn") is not None:
         out["directory_registration_arn"] = data["DirectoryRegistrationArn"]

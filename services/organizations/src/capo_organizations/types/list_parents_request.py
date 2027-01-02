@@ -20,7 +20,7 @@ class ListParentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListParentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListParentsRequest) -> dict:
     out: dict = {}
     out["ChildId"] = value["child_id"]
     if "next_token" in value:

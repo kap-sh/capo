@@ -14,6 +14,6 @@ class DeleteMediaPipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMediaPipelineRequest) -> dict:
+def _serialize_json(value: DeleteMediaPipelineRequest) -> dict:
     out: dict = {}
     return out

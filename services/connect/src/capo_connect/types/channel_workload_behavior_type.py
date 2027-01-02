@@ -10,9 +10,9 @@ ChannelWorkloadBehaviorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelWorkloadBehaviorType) -> str:
+def _serialize_json(value: ChannelWorkloadBehaviorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChannelWorkloadBehaviorType:
+def _deserialize_json(data: str) -> ChannelWorkloadBehaviorType:
     return cast(ChannelWorkloadBehaviorType, data)

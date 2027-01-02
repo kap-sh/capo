@@ -63,27 +63,27 @@ class Provisioned(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Provisioned:
+def _deserialize_json(data: dict) -> Provisioned:
     out: Provisioned = {}  # type: ignore[typeddict-item]
     if data.get("brokerNodeGroupInfo") is not None:
         import capo_kafka.types.broker_node_group_info
 
         out["broker_node_group_info"] = (
-            capo_kafka.types.broker_node_group_info.deserialize_json(
+            capo_kafka.types.broker_node_group_info._deserialize_json(
                 data["brokerNodeGroupInfo"]
             )
         )
     if data.get("rebalancing") is not None:
         import capo_kafka.types.rebalancing
 
-        out["rebalancing"] = capo_kafka.types.rebalancing.deserialize_json(
+        out["rebalancing"] = capo_kafka.types.rebalancing._deserialize_json(
             data["rebalancing"]
         )
     if data.get("currentBrokerSoftwareInfo") is not None:
         import capo_kafka.types.broker_software_info
 
         out["current_broker_software_info"] = (
-            capo_kafka.types.broker_software_info.deserialize_json(
+            capo_kafka.types.broker_software_info._deserialize_json(
                 data["currentBrokerSoftwareInfo"]
             )
         )
@@ -91,34 +91,36 @@ def deserialize_json(data: dict) -> Provisioned:
         import capo_kafka.types.client_authentication
 
         out["client_authentication"] = (
-            capo_kafka.types.client_authentication.deserialize_json(
+            capo_kafka.types.client_authentication._deserialize_json(
                 data["clientAuthentication"]
             )
         )
     if data.get("encryptionInfo") is not None:
         import capo_kafka.types.encryption_info
 
-        out["encryption_info"] = capo_kafka.types.encryption_info.deserialize_json(
+        out["encryption_info"] = capo_kafka.types.encryption_info._deserialize_json(
             data["encryptionInfo"]
         )
     if data.get("enhancedMonitoring") is not None:
         import capo_kafka.types.enhanced_monitoring
 
         out["enhanced_monitoring"] = (
-            capo_kafka.types.enhanced_monitoring.deserialize_json(
+            capo_kafka.types.enhanced_monitoring._deserialize_json(
                 data["enhancedMonitoring"]
             )
         )
     if data.get("openMonitoring") is not None:
         import capo_kafka.types.open_monitoring_info
 
-        out["open_monitoring"] = capo_kafka.types.open_monitoring_info.deserialize_json(
-            data["openMonitoring"]
+        out["open_monitoring"] = (
+            capo_kafka.types.open_monitoring_info._deserialize_json(
+                data["openMonitoring"]
+            )
         )
     if data.get("loggingInfo") is not None:
         import capo_kafka.types.logging_info
 
-        out["logging_info"] = capo_kafka.types.logging_info.deserialize_json(
+        out["logging_info"] = capo_kafka.types.logging_info._deserialize_json(
             data["loggingInfo"]
         )
     if data.get("numberOfBrokerNodes") is not None:
@@ -130,14 +132,14 @@ def deserialize_json(data: dict) -> Provisioned:
     if data.get("storageMode") is not None:
         import capo_kafka.types.storage_mode
 
-        out["storage_mode"] = capo_kafka.types.storage_mode.deserialize_json(
+        out["storage_mode"] = capo_kafka.types.storage_mode._deserialize_json(
             data["storageMode"]
         )
     if data.get("customerActionStatus") is not None:
         import capo_kafka.types.customer_action_status
 
         out["customer_action_status"] = (
-            capo_kafka.types.customer_action_status.deserialize_json(
+            capo_kafka.types.customer_action_status._deserialize_json(
                 data["customerActionStatus"]
             )
         )

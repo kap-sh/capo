@@ -30,7 +30,9 @@ class CreateKeySigningKeyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateKeySigningKeyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: CreateKeySigningKeyRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])

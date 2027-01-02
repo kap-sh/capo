@@ -36,7 +36,7 @@ class Playlist(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Playlist:
+def _deserialize_json(data: dict) -> Playlist:
     out: Playlist = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -45,14 +45,16 @@ def deserialize_json(data: dict) -> Playlist:
     if data.get("OutputKeys") is not None:
         import capo_elastic_transcoder.types.output_keys
 
-        out["output_keys"] = capo_elastic_transcoder.types.output_keys.deserialize_json(
-            data["OutputKeys"]
+        out["output_keys"] = (
+            capo_elastic_transcoder.types.output_keys._deserialize_json(
+                data["OutputKeys"]
+            )
         )
     if data.get("HlsContentProtection") is not None:
         import capo_elastic_transcoder.types.hls_content_protection
 
         out["hls_content_protection"] = (
-            capo_elastic_transcoder.types.hls_content_protection.deserialize_json(
+            capo_elastic_transcoder.types.hls_content_protection._deserialize_json(
                 data["HlsContentProtection"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_json(data: dict) -> Playlist:
         import capo_elastic_transcoder.types.play_ready_drm
 
         out["play_ready_drm"] = (
-            capo_elastic_transcoder.types.play_ready_drm.deserialize_json(
+            capo_elastic_transcoder.types.play_ready_drm._deserialize_json(
                 data["PlayReadyDrm"]
             )
         )

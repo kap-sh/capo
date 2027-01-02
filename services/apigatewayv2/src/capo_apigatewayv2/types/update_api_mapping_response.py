@@ -24,7 +24,7 @@ class UpdateApiMappingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApiMappingResponse:
+def _deserialize_json(data: dict) -> UpdateApiMappingResponse:
     out: UpdateApiMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]

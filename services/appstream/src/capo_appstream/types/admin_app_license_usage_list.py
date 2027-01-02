@@ -11,7 +11,7 @@ AdminAppLicenseUsageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AdminAppLicenseUsageList:
+def _deserialize_aws_json_1_1(data: list) -> AdminAppLicenseUsageList:
     import capo_appstream.types.admin_app_license_usage_record
 
     out: AdminAppLicenseUsageList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AdminAppLicenseUsageList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.admin_app_license_usage_record.deserialize_aws_json_1_1(
+            capo_appstream.types.admin_app_license_usage_record._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> AdminAppLicenseUsageList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AdminAppLicenseUsageList:
+def _deserialize_cbor(data: list) -> AdminAppLicenseUsageList:
     import capo_appstream.types.admin_app_license_usage_record
 
     out: AdminAppLicenseUsageList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> AdminAppLicenseUsageList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.admin_app_license_usage_record.deserialize_cbor(item)
+            capo_appstream.types.admin_app_license_usage_record._deserialize_cbor(item)
         )
     return out

@@ -243,7 +243,7 @@ class AsyncLexModelBuildingServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -320,7 +320,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBotVersion")
         )
         input_: capo_lex_model_building_service.types.create_bot_version_request.CreateBotVersionRequest = {
@@ -377,7 +377,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntentVersion")
         )
         input_: capo_lex_model_building_service.types.create_intent_version_request.CreateIntentVersionRequest = {
@@ -434,7 +434,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSlotTypeVersion")
         )
         input_: capo_lex_model_building_service.types.create_slot_type_version_request.CreateSlotTypeVersionRequest = {
@@ -485,7 +485,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBot")
         )
         input_: capo_lex_model_building_service.types.delete_bot_request.DeleteBotRequest = {
@@ -536,7 +536,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotAlias")
         )
         input_: capo_lex_model_building_service.types.delete_bot_alias_request.DeleteBotAliasRequest = {
@@ -589,7 +589,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotChannelAssociation")
         )
         input_: capo_lex_model_building_service.types.delete_bot_channel_association_request.DeleteBotChannelAssociationRequest = {
@@ -642,7 +642,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBotVersion")
         )
         input_: capo_lex_model_building_service.types.delete_bot_version_request.DeleteBotVersionRequest = {
@@ -692,7 +692,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntent")
         )
         input_: capo_lex_model_building_service.types.delete_intent_request.DeleteIntentRequest = {
@@ -743,7 +743,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntentVersion")
         )
         input_: capo_lex_model_building_service.types.delete_intent_version_request.DeleteIntentVersionRequest = {
@@ -793,7 +793,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlotType")
         )
         input_: capo_lex_model_building_service.types.delete_slot_type_request.DeleteSlotTypeRequest = {
@@ -844,7 +844,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlotTypeVersion")
         )
         input_: capo_lex_model_building_service.types.delete_slot_type_version_request.DeleteSlotTypeVersionRequest = {
@@ -894,7 +894,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUtterances")
         )
         input_: capo_lex_model_building_service.types.delete_utterances_request.DeleteUtterancesRequest = {
@@ -952,7 +952,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBot")
         )
         input_: capo_lex_model_building_service.types.get_bot_request.GetBotRequest = {
@@ -1004,7 +1004,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBotAlias")
         )
         input_: capo_lex_model_building_service.types.get_bot_alias_request.GetBotAliasRequest = {
@@ -1065,7 +1065,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBotAliases")
         )
         input_: capo_lex_model_building_service.types.get_bot_aliases_request.GetBotAliasesRequest = {
@@ -1159,11 +1159,11 @@ class AsyncLexModelBuildingServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_model_building_service.types.get_bot_channel_association_response
 
-            return capo_lex_model_building_service.types.get_bot_channel_association_response.redact_sensitive(
+            return capo_lex_model_building_service.types.get_bot_channel_association_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBotChannelAssociation", redact_output=_redact_output),
         )
@@ -1233,11 +1233,11 @@ class AsyncLexModelBuildingServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_model_building_service.types.get_bot_channel_associations_response
 
-            return capo_lex_model_building_service.types.get_bot_channel_associations_response.redact_sensitive(
+            return capo_lex_model_building_service.types.get_bot_channel_associations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBotChannelAssociations", redact_output=_redact_output),
         )
@@ -1342,7 +1342,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBots")
         )
         input_: capo_lex_model_building_service.types.get_bots_request.GetBotsRequest = {}
@@ -1431,7 +1431,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBotVersions")
         )
         input_: capo_lex_model_building_service.types.get_bot_versions_request.GetBotVersionsRequest = {
@@ -1510,7 +1510,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuiltinIntent")
         )
         input_: capo_lex_model_building_service.types.get_builtin_intent_request.GetBuiltinIntentRequest = {
@@ -1570,7 +1570,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuiltinIntents")
         )
         input_: capo_lex_model_building_service.types.get_builtin_intents_request.GetBuiltinIntentsRequest = {}
@@ -1666,7 +1666,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuiltinSlotTypes")
         )
         input_: capo_lex_model_building_service.types.get_builtin_slot_types_request.GetBuiltinSlotTypesRequest = {}
@@ -1757,7 +1757,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExport")
         )
         input_: capo_lex_model_building_service.types.get_export_request.GetExportRequest = {
@@ -1809,7 +1809,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImport")
         )
         input_: capo_lex_model_building_service.types.get_import_request.GetImportRequest = {
@@ -1866,7 +1866,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntent")
         )
         input_: capo_lex_model_building_service.types.get_intent_request.GetIntentRequest = {
@@ -1934,7 +1934,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntents")
         )
         input_: capo_lex_model_building_service.types.get_intents_request.GetIntentsRequest = {}
@@ -2023,7 +2023,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntentVersions")
         )
         input_: capo_lex_model_building_service.types.get_intent_versions_request.GetIntentVersionsRequest = {
@@ -2102,7 +2102,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMigration")
         )
         input_: capo_lex_model_building_service.types.get_migration_request.GetMigrationRequest = {
@@ -2172,7 +2172,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMigrations")
         )
         input_: capo_lex_model_building_service.types.get_migrations_request.GetMigrationsRequest = {}
@@ -2279,7 +2279,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSlotType")
         )
         input_: capo_lex_model_building_service.types.get_slot_type_request.GetSlotTypeRequest = {
@@ -2345,7 +2345,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSlotTypes")
         )
         input_: capo_lex_model_building_service.types.get_slot_types_request.GetSlotTypesRequest = {}
@@ -2434,7 +2434,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSlotTypeVersions")
         )
         input_: capo_lex_model_building_service.types.get_slot_type_versions_request.GetSlotTypeVersionsRequest = {
@@ -2516,7 +2516,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUtterancesView")
         )
         input_: capo_lex_model_building_service.types.get_utterances_view_request.GetUtterancesViewRequest = {
@@ -2567,7 +2567,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_lex_model_building_service.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2677,7 +2677,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBot")
         )
         input_: capo_lex_model_building_service.types.put_bot_request.PutBotRequest = {
@@ -2773,7 +2773,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBotAlias")
         )
         input_: capo_lex_model_building_service.types.put_bot_alias_request.PutBotAliasRequest = {
@@ -2899,7 +2899,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutIntent")
         )
         input_: capo_lex_model_building_service.types.put_intent_request.PutIntentRequest = {
@@ -3013,7 +3013,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSlotType")
         )
         input_: capo_lex_model_building_service.types.put_slot_type_request.PutSlotTypeRequest = {
@@ -3081,7 +3081,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImport")
         )
         input_: capo_lex_model_building_service.types.start_import_request.StartImportRequest = {
@@ -3143,7 +3143,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMigration")
         )
         input_: capo_lex_model_building_service.types.start_migration_request.StartMigrationRequest = {
@@ -3199,7 +3199,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lex_model_building_service.types.tag_resource_request.TagResourceRequest = {
@@ -3252,7 +3252,7 @@ class AsyncLexModelBuildingServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lex_model_building_service.types.untag_resource_request.UntagResourceRequest = {

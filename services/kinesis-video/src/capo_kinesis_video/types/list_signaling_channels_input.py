@@ -24,7 +24,7 @@ class ListSignalingChannelsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSignalingChannelsInput) -> dict:
+def _serialize_json(value: ListSignalingChannelsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_json(value: ListSignalingChannelsInput) -> dict:
         import capo_kinesis_video.types.channel_name_condition
 
         out["ChannelNameCondition"] = (
-            capo_kinesis_video.types.channel_name_condition.serialize_json(
+            capo_kinesis_video.types.channel_name_condition._serialize_json(
                 value["channel_name_condition"]
             )
         )

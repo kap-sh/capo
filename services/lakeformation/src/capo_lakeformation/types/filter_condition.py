@@ -24,19 +24,19 @@ class FilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCondition) -> dict:
+def _serialize_json(value: FilterCondition) -> dict:
     out: dict = {}
     if "field" in value:
         import capo_lakeformation.types.field_name_string
 
-        out["Field"] = capo_lakeformation.types.field_name_string.serialize_json(
+        out["Field"] = capo_lakeformation.types.field_name_string._serialize_json(
             value["field"]
         )
     if "comparison_operator" in value:
         import capo_lakeformation.types.comparison_operator
 
         out["ComparisonOperator"] = (
-            capo_lakeformation.types.comparison_operator.serialize_json(
+            capo_lakeformation.types.comparison_operator._serialize_json(
                 value["comparison_operator"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: FilterCondition) -> dict:
         import capo_lakeformation.types.string_value_list
 
         out["StringValueList"] = (
-            capo_lakeformation.types.string_value_list.serialize_json(
+            capo_lakeformation.types.string_value_list._serialize_json(
                 value["string_value_list"]
             )
         )

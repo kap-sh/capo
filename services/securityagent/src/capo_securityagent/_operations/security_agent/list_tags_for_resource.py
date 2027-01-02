@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput:
-    out: capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_securityagent.types.list_tags_for_resource_output.deserialize_json(
+    out: capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_securityagent.types.list_tags_for_resource_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -45,7 +45,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput:
-    out: capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_securityagent.types.list_tags_for_resource_output.deserialize_json(
+    out: capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput = capo_securityagent.types.list_tags_for_resource_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

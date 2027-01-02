@@ -110,11 +110,11 @@ class CapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.create_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCapacityProvider", redact_input=_redact_input),
         )
@@ -178,11 +178,11 @@ class CapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_capacity_provider_output
 
-            return capo_bedrock_agentcore_control.types.get_capacity_provider_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_capacity_provider_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCapacityProvider", redact_output=_redact_output),
         )
@@ -247,11 +247,11 @@ class CapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.update_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCapacityProvider", redact_input=_redact_input),
         )
@@ -312,7 +312,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_capacity_provider_input.DeleteCapacityProviderInput = {
@@ -369,7 +369,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCapacityProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_capacity_providers_input.ListCapacityProvidersInput = {}
@@ -427,7 +427,7 @@ class CapacityProviderResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeVersionsByCapacityProvider"),
         )
@@ -509,11 +509,11 @@ class AsyncCapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.create_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCapacityProvider", redact_input=_redact_input),
         )
@@ -578,11 +578,11 @@ class AsyncCapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_capacity_provider_output
 
-            return capo_bedrock_agentcore_control.types.get_capacity_provider_output.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_capacity_provider_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCapacityProvider", redact_output=_redact_output),
         )
@@ -648,11 +648,11 @@ class AsyncCapacityProviderResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_capacity_provider_input
 
-            return capo_bedrock_agentcore_control.types.update_capacity_provider_input.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_capacity_provider_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCapacityProvider", redact_input=_redact_input),
         )
@@ -714,7 +714,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_capacity_provider_input.DeleteCapacityProviderInput = {
@@ -772,7 +772,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCapacityProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_capacity_providers_input.ListCapacityProvidersInput = {}
@@ -831,7 +831,7 @@ class AsyncCapacityProviderResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListAgentRuntimeVersionsByCapacityProvider"),
         )

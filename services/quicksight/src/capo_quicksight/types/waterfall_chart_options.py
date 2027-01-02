@@ -14,14 +14,14 @@ class WaterfallChartOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterfallChartOptions) -> dict:
+def _serialize_json(value: WaterfallChartOptions) -> dict:
     out: dict = {}
     if "total_bar_label" in value:
         out["TotalBarLabel"] = value["total_bar_label"]
     return out
 
 
-def deserialize_json(data: dict) -> WaterfallChartOptions:
+def _deserialize_json(data: dict) -> WaterfallChartOptions:
     out: WaterfallChartOptions = {}  # type: ignore[typeddict-item]
     if data.get("TotalBarLabel") is not None:
         out["total_bar_label"] = data["TotalBarLabel"]

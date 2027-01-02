@@ -18,7 +18,7 @@ class DeleteNetworkInsightsPathResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsPathResult:
+def _deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsPathResult:
     out: DeleteNetworkInsightsPathResult = {}  # type: ignore[typeddict-item]
     child_network_insights_path_id = el.find("networkInsightsPathId")
     if child_network_insights_path_id is not None:

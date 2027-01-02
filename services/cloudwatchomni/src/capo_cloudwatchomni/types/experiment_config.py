@@ -21,7 +21,7 @@ ExperimentConfig: TypeAlias = ExperimentConfigDatasetMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentConfig) -> dict:
+def _serialize_cbor(value: ExperimentConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExperimentConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_cbor(value: ExperimentConfig) -> dict:
         import capo_cloudwatchomni.types.dataset_experiment_config
 
         return {
-            "dataset": capo_cloudwatchomni.types.dataset_experiment_config.serialize_cbor(
+            "dataset": capo_cloudwatchomni.types.dataset_experiment_config._serialize_cbor(
                 value["dataset"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_cbor(value: ExperimentConfig) -> dict:
         raise SerializationError("ExperimentConfig: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ExperimentConfig:
+def _deserialize_cbor(data: dict) -> ExperimentConfig:
     if data.get("dataset") is not None:
         import capo_cloudwatchomni.types.dataset_experiment_config
 
         return {
-            "dataset": capo_cloudwatchomni.types.dataset_experiment_config.deserialize_cbor(
+            "dataset": capo_cloudwatchomni.types.dataset_experiment_config._deserialize_cbor(
                 data["dataset"]
             )
         }

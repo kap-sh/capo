@@ -23,19 +23,19 @@ class TransitionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitionEvent) -> dict:
+def _serialize_json(value: TransitionEvent) -> dict:
     out: dict = {}
     out["eventName"] = value["event_name"]
     out["condition"] = value["condition"]
     if "actions" in value:
         import capo_iot_events.types.actions
 
-        out["actions"] = capo_iot_events.types.actions.serialize_json(value["actions"])
+        out["actions"] = capo_iot_events.types.actions._serialize_json(value["actions"])
     out["nextState"] = value["next_state"]
     return out
 
 
-def deserialize_json(data: dict) -> TransitionEvent:
+def _deserialize_json(data: dict) -> TransitionEvent:
     out: TransitionEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventName") is not None:
         out["event_name"] = data["eventName"]
@@ -48,7 +48,9 @@ def deserialize_json(data: dict) -> TransitionEvent:
     if data.get("actions") is not None:
         import capo_iot_events.types.actions
 
-        out["actions"] = capo_iot_events.types.actions.deserialize_json(data["actions"])
+        out["actions"] = capo_iot_events.types.actions._deserialize_json(
+            data["actions"]
+        )
     if data.get("nextState") is not None:
         out["next_state"] = data["nextState"]
     else:

@@ -26,7 +26,7 @@ class CreateCoreNetworkPrefixListAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCoreNetworkPrefixListAssociationResponse:
+def _deserialize_json(data: dict) -> CreateCoreNetworkPrefixListAssociationResponse:
     out: CreateCoreNetworkPrefixListAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]

@@ -11,20 +11,20 @@ DocumentExtractionGranularityTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentExtractionGranularityTypes) -> list:
+def _serialize_json(value: DocumentExtractionGranularityTypes) -> list:
     import capo_bedrock_data_automation.types.document_extraction_granularity_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.document_extraction_granularity_type.serialize_json(
+            capo_bedrock_data_automation.types.document_extraction_granularity_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DocumentExtractionGranularityTypes:
+def _deserialize_json(data: list) -> DocumentExtractionGranularityTypes:
     import capo_bedrock_data_automation.types.document_extraction_granularity_type
 
     out: DocumentExtractionGranularityTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DocumentExtractionGranularityTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.document_extraction_granularity_type.deserialize_json(
+            capo_bedrock_data_automation.types.document_extraction_granularity_type._deserialize_json(
                 item
             )
         )

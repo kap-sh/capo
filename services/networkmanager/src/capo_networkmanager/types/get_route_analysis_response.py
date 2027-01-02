@@ -16,13 +16,13 @@ class GetRouteAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRouteAnalysisResponse:
+def _deserialize_json(data: dict) -> GetRouteAnalysisResponse:
     out: GetRouteAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteAnalysis") is not None:
         import capo_networkmanager.types.route_analysis
 
         out["route_analysis"] = (
-            capo_networkmanager.types.route_analysis.deserialize_json(
+            capo_networkmanager.types.route_analysis._deserialize_json(
                 data["RouteAnalysis"]
             )
         )

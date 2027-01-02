@@ -14,22 +14,22 @@ class X12SplitOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12SplitOptions) -> dict:
+def _serialize_aws_json_1_0(value: X12SplitOptions) -> dict:
     out: dict = {}
     import capo_b2bi.types.x12_split_by
 
-    out["splitBy"] = capo_b2bi.types.x12_split_by.serialize_aws_json_1_0(
+    out["splitBy"] = capo_b2bi.types.x12_split_by._serialize_aws_json_1_0(
         value["split_by"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12SplitOptions:
+def _deserialize_aws_json_1_0(data: dict) -> X12SplitOptions:
     out: X12SplitOptions = {}  # type: ignore[typeddict-item]
     if data.get("splitBy") is not None:
         import capo_b2bi.types.x12_split_by
 
-        out["split_by"] = capo_b2bi.types.x12_split_by.deserialize_aws_json_1_0(
+        out["split_by"] = capo_b2bi.types.x12_split_by._deserialize_aws_json_1_0(
             data["splitBy"]
         )
     else:

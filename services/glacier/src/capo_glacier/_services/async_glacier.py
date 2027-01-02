@@ -187,7 +187,7 @@ class AsyncGlacierClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGlacierClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -267,7 +267,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AbortMultipartUpload")
         )
         input_: capo_glacier.types.abort_multipart_upload_input.AbortMultipartUploadInput = {
@@ -325,7 +325,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AbortVaultLock")
         )
         input_: capo_glacier.types.abort_vault_lock_input.AbortVaultLockInput = {
@@ -385,7 +385,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToVault")
         )
         input_: capo_glacier.types.add_tags_to_vault_input.AddTagsToVaultInput = {
@@ -452,7 +452,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteMultipartUpload")
         )
         input_: capo_glacier.types.complete_multipart_upload_input.CompleteMultipartUploadInput = {
@@ -516,7 +516,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteVaultLock")
         )
         input_: capo_glacier.types.complete_vault_lock_input.CompleteVaultLockInput = {
@@ -576,7 +576,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVault")
         )
         input_: capo_glacier.types.create_vault_input.CreateVaultInput = {
@@ -635,7 +635,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_glacier.types.delete_archive_input.DeleteArchiveInput = {
@@ -693,7 +693,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVault")
         )
         input_: capo_glacier.types.delete_vault_input.DeleteVaultInput = {
@@ -750,7 +750,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVaultAccessPolicy")
         )
         input_: capo_glacier.types.delete_vault_access_policy_input.DeleteVaultAccessPolicyInput = {
@@ -807,7 +807,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVaultNotifications")
         )
         input_: capo_glacier.types.delete_vault_notifications_input.DeleteVaultNotificationsInput = {
@@ -868,7 +868,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJob")
         )
         input_: capo_glacier.types.describe_job_input.DescribeJobInput = {
@@ -928,7 +928,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVault")
         )
         input_: capo_glacier.types.describe_vault_input.DescribeVaultInput = {
@@ -1082,7 +1082,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataRetrievalPolicy")
         )
         input_: capo_glacier.types.get_data_retrieval_policy_input.GetDataRetrievalPolicyInput = {
@@ -1150,9 +1150,9 @@ class AsyncGlacierClient:
         ) -> dict[str, Any]:
             import capo_glacier.types.get_job_output_output
 
-            return capo_glacier.types.get_job_output_output.redact_sensitive(output)
+            return capo_glacier.types.get_job_output_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetJobOutput", redact_output=_redact_output),
         )
@@ -1217,7 +1217,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVaultAccessPolicy")
         )
         input_: capo_glacier.types.get_vault_access_policy_input.GetVaultAccessPolicyInput = {
@@ -1276,7 +1276,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVaultLock")
         )
         input_: capo_glacier.types.get_vault_lock_input.GetVaultLockInput = {
@@ -1337,7 +1337,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVaultNotifications")
         )
         input_: capo_glacier.types.get_vault_notifications_input.GetVaultNotificationsInput = {
@@ -1402,7 +1402,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitiateJob")
         )
         input_: capo_glacier.types.initiate_job_input.InitiateJobInput = {
@@ -1467,7 +1467,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitiateMultipartUpload")
         )
         input_: capo_glacier.types.initiate_multipart_upload_input.InitiateMultipartUploadInput = {
@@ -1532,7 +1532,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitiateVaultLock")
         )
         input_: capo_glacier.types.initiate_vault_lock_input.InitiateVaultLockInput = {
@@ -1601,7 +1601,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_glacier.types.list_jobs_input.ListJobsInput = {
@@ -1702,7 +1702,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultipartUploads")
         )
         input_: capo_glacier.types.list_multipart_uploads_input.ListMultipartUploadsInput = {
@@ -1797,7 +1797,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParts")
         )
         input_: capo_glacier.types.list_parts_input.ListPartsInput = {
@@ -1886,7 +1886,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisionedCapacity")
         )
         input_: capo_glacier.types.list_provisioned_capacity_input.ListProvisionedCapacityInput = {
@@ -1944,7 +1944,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForVault")
         )
         input_: capo_glacier.types.list_tags_for_vault_input.ListTagsForVaultInput = {
@@ -2005,7 +2005,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVaults")
         )
         input_: capo_glacier.types.list_vaults_input.ListVaultsInput = {
@@ -2089,7 +2089,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseProvisionedCapacity")
         )
         input_: capo_glacier.types.purchase_provisioned_capacity_input.PurchaseProvisionedCapacityInput = {
@@ -2147,7 +2147,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromVault")
         )
         input_: capo_glacier.types.remove_tags_from_vault_input.RemoveTagsFromVaultInput = {
@@ -2207,7 +2207,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDataRetrievalPolicy")
         )
         input_: capo_glacier.types.set_data_retrieval_policy_input.SetDataRetrievalPolicyInput = {
@@ -2269,7 +2269,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetVaultAccessPolicy")
         )
         input_: capo_glacier.types.set_vault_access_policy_input.SetVaultAccessPolicyInput = {
@@ -2332,7 +2332,7 @@ class AsyncGlacierClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetVaultNotifications")
         )
         input_: capo_glacier.types.set_vault_notifications_input.SetVaultNotificationsInput = {
@@ -2407,9 +2407,9 @@ class AsyncGlacierClient:
         ) -> dict[str, Any]:
             import capo_glacier.types.upload_archive_input
 
-            return capo_glacier.types.upload_archive_input.redact_sensitive(input_)
+            return capo_glacier.types.upload_archive_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UploadArchive", redact_input=_redact_input),
         )
@@ -2492,11 +2492,11 @@ class AsyncGlacierClient:
         ) -> dict[str, Any]:
             import capo_glacier.types.upload_multipart_part_input
 
-            return capo_glacier.types.upload_multipart_part_input.redact_sensitive(
+            return capo_glacier.types.upload_multipart_part_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UploadMultipartPart", redact_input=_redact_input),
         )

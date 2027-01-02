@@ -22,14 +22,14 @@ class UpdateApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApiRequest) -> dict:
+def _serialize_json(value: UpdateApiRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "owner_contact" in value:
         out["ownerContact"] = value["owner_contact"]
     import capo_appsync.types.event_config
 
-    out["eventConfig"] = capo_appsync.types.event_config.serialize_json(
+    out["eventConfig"] = capo_appsync.types.event_config._serialize_json(
         value["event_config"]
     )
     return out

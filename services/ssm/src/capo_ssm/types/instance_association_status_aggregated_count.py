@@ -13,7 +13,7 @@ InstanceAssociationStatusAggregatedCount: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusAggregatedCount:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusAggregatedCount:
     out: InstanceAssociationStatusAggregatedCount = {}
     for key, value in data.items():
         if value is None:

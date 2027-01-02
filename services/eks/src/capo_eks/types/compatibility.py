@@ -20,14 +20,14 @@ class Compatibility(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Compatibility:
+def _deserialize_json(data: dict) -> Compatibility:
     out: Compatibility = {}  # type: ignore[typeddict-item]
     if data.get("clusterVersion") is not None:
         out["cluster_version"] = data["clusterVersion"]
     if data.get("platformVersions") is not None:
         import capo_eks.types.string_list
 
-        out["platform_versions"] = capo_eks.types.string_list.deserialize_json(
+        out["platform_versions"] = capo_eks.types.string_list._deserialize_json(
             data["platformVersions"]
         )
     if data.get("defaultVersion") is not None:

@@ -11,16 +11,18 @@ PolicyConditions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyConditions) -> list:
+def _serialize_aws_json_1_0(value: PolicyConditions) -> list:
     import capo_mailmanager.types.policy_condition
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.policy_condition.serialize_aws_json_1_0(item))
+        out.append(
+            capo_mailmanager.types.policy_condition._serialize_aws_json_1_0(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> PolicyConditions:
+def _deserialize_aws_json_1_0(data: list) -> PolicyConditions:
     import capo_mailmanager.types.policy_condition
 
     out: PolicyConditions = []
@@ -28,27 +30,27 @@ def deserialize_aws_json_1_0(data: list) -> PolicyConditions:
         if item is None:
             continue
         out.append(
-            capo_mailmanager.types.policy_condition.deserialize_aws_json_1_0(item)
+            capo_mailmanager.types.policy_condition._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyConditions) -> list:
+def _serialize_cbor(value: PolicyConditions) -> list:
     import capo_mailmanager.types.policy_condition
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.policy_condition.serialize_cbor(item))
+        out.append(capo_mailmanager.types.policy_condition._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> PolicyConditions:
+def _deserialize_cbor(data: list) -> PolicyConditions:
     import capo_mailmanager.types.policy_condition
 
     out: PolicyConditions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.policy_condition.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.policy_condition._deserialize_cbor(item))
     return out

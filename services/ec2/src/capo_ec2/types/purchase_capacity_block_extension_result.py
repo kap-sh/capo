@@ -18,14 +18,14 @@ class PurchaseCapacityBlockExtensionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockExtensionResult:
+def _deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockExtensionResult:
     out: PurchaseCapacityBlockExtensionResult = {}  # type: ignore[typeddict-item]
     child_capacity_block_extensions = el.find("capacityBlockExtensionSet")
     if child_capacity_block_extensions is not None:
         import capo_ec2.types.capacity_block_extension_set
 
         out["capacity_block_extensions"] = (
-            capo_ec2.types.capacity_block_extension_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_extension_set._deserialize_ec2_query(
                 child_capacity_block_extensions
             )
         )

@@ -6,9 +6,9 @@ LayoutType: TypeAlias = Literal["PROFILE_EXPLORER",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutType) -> str:
+def _serialize_json(value: LayoutType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LayoutType:
+def _deserialize_json(data: str) -> LayoutType:
     return cast(LayoutType, data)

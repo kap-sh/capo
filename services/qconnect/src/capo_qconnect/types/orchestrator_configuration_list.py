@@ -11,18 +11,18 @@ OrchestratorConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestratorConfigurationList) -> list:
+def _serialize_json(value: OrchestratorConfigurationList) -> list:
     import capo_qconnect.types.orchestrator_configuration_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.orchestrator_configuration_entry.serialize_json(item)
+            capo_qconnect.types.orchestrator_configuration_entry._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> OrchestratorConfigurationList:
+def _deserialize_json(data: list) -> OrchestratorConfigurationList:
     import capo_qconnect.types.orchestrator_configuration_entry
 
     out: OrchestratorConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> OrchestratorConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.orchestrator_configuration_entry.deserialize_json(item)
+            capo_qconnect.types.orchestrator_configuration_entry._deserialize_json(item)
         )
     return out

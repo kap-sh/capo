@@ -28,7 +28,7 @@ class FunctionRevisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionRevisionSummary:
+def _deserialize_json(data: dict) -> FunctionRevisionSummary:
     out: FunctionRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("revisionArn") is not None:
         out["revision_arn"] = data["revisionArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> FunctionRevisionSummary:
     if data.get("state") is not None:
         import capo_lambda_web.types.revision_state
 
-        out["state"] = capo_lambda_web.types.revision_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.revision_state._deserialize_json(
             data["state"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> FunctionRevisionSummary:
     if data.get("createdAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["created_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["created_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:

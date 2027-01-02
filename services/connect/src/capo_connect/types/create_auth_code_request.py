@@ -25,11 +25,11 @@ class CreateAuthCodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAuthCodeRequest) -> dict:
+def _serialize_json(value: CreateAuthCodeRequest) -> dict:
     out: dict = {}
     import capo_connect.types.auth_scope
 
-    out["Scope"] = capo_connect.types.auth_scope.serialize_json(value["scope"])
+    out["Scope"] = capo_connect.types.auth_scope._serialize_json(value["scope"])
     if "max_session_duration_minutes" in value:
         out["MaxSessionDurationMinutes"] = value["max_session_duration_minutes"]
     out["SessionInactivityDurationMinutes"] = value[

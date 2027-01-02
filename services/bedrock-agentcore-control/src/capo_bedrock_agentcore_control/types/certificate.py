@@ -16,25 +16,25 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificate) -> dict:
+def _serialize_json(value: Certificate) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.certificate_location
 
     out["location"] = (
-        capo_bedrock_agentcore_control.types.certificate_location.serialize_json(
+        capo_bedrock_agentcore_control.types.certificate_location._serialize_json(
             value["location"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Certificate:
+def _deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         import capo_bedrock_agentcore_control.types.certificate_location
 
         out["location"] = (
-            capo_bedrock_agentcore_control.types.certificate_location.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificate_location._deserialize_json(
                 data["location"]
             )
         )

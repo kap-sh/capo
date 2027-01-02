@@ -8,6 +8,6 @@ class DeleteAgentMemoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgentMemoryResponse:
+def _deserialize_json(data: dict) -> DeleteAgentMemoryResponse:
     out: DeleteAgentMemoryResponse = {}  # type: ignore[typeddict-item]
     return out

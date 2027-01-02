@@ -17,25 +17,25 @@ class ListVersionsByFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVersionsByFunctionResponse:
+def _deserialize_json(data: dict) -> ListVersionsByFunctionResponse:
     out: ListVersionsByFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
     if data.get("Versions") is not None:
         import capo_lambda.types.function_list
 
-        out["versions"] = capo_lambda.types.function_list.deserialize_json(
+        out["versions"] = capo_lambda.types.function_list._deserialize_json(
             data["Versions"]
         )
     return out
 
 
-def redact_sensitive(value: ListVersionsByFunctionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListVersionsByFunctionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "versions" in value:
         import capo_lambda.types.function_list
 
-        out["versions"] = capo_lambda.types.function_list.redact_sensitive(
+        out["versions"] = capo_lambda.types.function_list._redact_sensitive(
             value["versions"]
         )
     return out

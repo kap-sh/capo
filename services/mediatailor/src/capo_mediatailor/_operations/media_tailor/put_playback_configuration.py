@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse:
-    out: capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse = capo_mediatailor.types.put_playback_configuration_response.deserialize_json(
+    out: capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse = capo_mediatailor.types.put_playback_configuration_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse:
-    out: capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse = capo_mediatailor.types.put_playback_configuration_response.deserialize_json(
+    out: capo_mediatailor.types.put_playback_configuration_response.PutPlaybackConfigurationResponse = capo_mediatailor.types.put_playback_configuration_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mediatailor.types.put_playback_configuration_request.serialize_json(
+        capo_mediatailor.types.put_playback_configuration_request._serialize_json(
             input_
         ),
         allow_nan=False,

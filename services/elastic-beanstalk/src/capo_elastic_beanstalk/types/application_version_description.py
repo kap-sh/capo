@@ -66,7 +66,7 @@ class ApplicationVersionDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationVersionDescription:
+def _deserialize_query(el: Element) -> ApplicationVersionDescription:
     out: ApplicationVersionDescription = {}  # type: ignore[typeddict-item]
     child_application_version_arn = el.find("ApplicationVersionArn")
     if child_application_version_arn is not None:
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.source_build_information
 
         out["source_build_information"] = (
-            capo_elastic_beanstalk.types.source_build_information.deserialize_query(
+            capo_elastic_beanstalk.types.source_build_information._deserialize_query(
                 child_source_build_information
             )
         )
@@ -97,7 +97,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.s3_location
 
         out["source_bundle"] = (
-            capo_elastic_beanstalk.types.s3_location.deserialize_query(
+            capo_elastic_beanstalk.types.s3_location._deserialize_query(
                 child_source_bundle
             )
         )
@@ -106,7 +106,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.image_source
 
         out["image_source"] = (
-            capo_elastic_beanstalk.types.image_source.deserialize_query(
+            capo_elastic_beanstalk.types.image_source._deserialize_query(
                 child_image_source
             )
         )
@@ -115,7 +115,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.image_build_configuration
 
         out["image_build_configuration"] = (
-            capo_elastic_beanstalk.types.image_build_configuration.deserialize_query(
+            capo_elastic_beanstalk.types.image_build_configuration._deserialize_query(
                 child_image_build_configuration
             )
         )
@@ -127,7 +127,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.creation_date
 
         out["date_created"] = (
-            capo_elastic_beanstalk.types.creation_date.deserialize_query(
+            capo_elastic_beanstalk.types.creation_date._deserialize_query(
                 child_date_created
             )
         )
@@ -136,7 +136,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.update_date
 
         out["date_updated"] = (
-            capo_elastic_beanstalk.types.update_date.deserialize_query(
+            capo_elastic_beanstalk.types.update_date._deserialize_query(
                 child_date_updated
             )
         )
@@ -145,7 +145,7 @@ def deserialize_query(el: Element) -> ApplicationVersionDescription:
         import capo_elastic_beanstalk.types.application_version_status
 
         out["status"] = (
-            capo_elastic_beanstalk.types.application_version_status.deserialize_query(
+            capo_elastic_beanstalk.types.application_version_status._deserialize_query(
                 child_status
             )
         )

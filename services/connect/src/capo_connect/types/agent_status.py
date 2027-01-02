@@ -45,7 +45,7 @@ class AgentStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentStatus:
+def _deserialize_json(data: dict) -> AgentStatus:
     out: AgentStatus = {}  # type: ignore[typeddict-item]
     if data.get("AgentStatusARN") is not None:
         out["agent_status_arn"] = data["AgentStatusARN"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AgentStatus:
     if data.get("Type") is not None:
         import capo_connect.types.agent_status_type
 
-        out["type"] = capo_connect.types.agent_status_type.deserialize_json(
+        out["type"] = capo_connect.types.agent_status_type._deserialize_json(
             data["Type"]
         )
     if data.get("DisplayOrder") is not None:
@@ -66,17 +66,17 @@ def deserialize_json(data: dict) -> AgentStatus:
     if data.get("State") is not None:
         import capo_connect.types.agent_status_state
 
-        out["state"] = capo_connect.types.agent_status_state.deserialize_json(
+        out["state"] = capo_connect.types.agent_status_state._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

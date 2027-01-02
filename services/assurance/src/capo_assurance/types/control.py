@@ -55,12 +55,12 @@ class Control(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Control:
+def _deserialize_cbor(data: dict) -> Control:
     out: Control = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_assurance.types.control_type
 
-        out["type"] = capo_assurance.types.control_type.deserialize_cbor(data["type"])
+        out["type"] = capo_assurance.types.control_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -80,39 +80,39 @@ def deserialize_cbor(data: dict) -> Control:
     if data.get("requirements") is not None:
         import capo_assurance.types.requirement_list
 
-        out["requirements"] = capo_assurance.types.requirement_list.deserialize_cbor(
+        out["requirements"] = capo_assurance.types.requirement_list._deserialize_cbor(
             data["requirements"]
         )
     if data.get("controlIntents") is not None:
         import capo_assurance.types.control_intent_list
 
         out["control_intents"] = (
-            capo_assurance.types.control_intent_list.deserialize_cbor(
+            capo_assurance.types.control_intent_list._deserialize_cbor(
                 data["controlIntents"]
             )
         )
     if data.get("workflowType") is not None:
         import capo_assurance.types.workflow_type
 
-        out["workflow_type"] = capo_assurance.types.workflow_type.deserialize_cbor(
+        out["workflow_type"] = capo_assurance.types.workflow_type._deserialize_cbor(
             data["workflowType"]
         )
     if data.get("status") is not None:
         import capo_assurance.types.release_status
 
-        out["status"] = capo_assurance.types.release_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.release_status._deserialize_cbor(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out

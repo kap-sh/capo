@@ -19,38 +19,38 @@ class TableSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableSortConfiguration) -> dict:
+def _serialize_json(value: TableSortConfiguration) -> dict:
     out: dict = {}
     if "row_sort" in value:
         import capo_quicksight.types.row_sort_list
 
-        out["RowSort"] = capo_quicksight.types.row_sort_list.serialize_json(
+        out["RowSort"] = capo_quicksight.types.row_sort_list._serialize_json(
             value["row_sort"]
         )
     if "pagination_configuration" in value:
         import capo_quicksight.types.pagination_configuration
 
         out["PaginationConfiguration"] = (
-            capo_quicksight.types.pagination_configuration.serialize_json(
+            capo_quicksight.types.pagination_configuration._serialize_json(
                 value["pagination_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableSortConfiguration:
+def _deserialize_json(data: dict) -> TableSortConfiguration:
     out: TableSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RowSort") is not None:
         import capo_quicksight.types.row_sort_list
 
-        out["row_sort"] = capo_quicksight.types.row_sort_list.deserialize_json(
+        out["row_sort"] = capo_quicksight.types.row_sort_list._deserialize_json(
             data["RowSort"]
         )
     if data.get("PaginationConfiguration") is not None:
         import capo_quicksight.types.pagination_configuration
 
         out["pagination_configuration"] = (
-            capo_quicksight.types.pagination_configuration.deserialize_json(
+            capo_quicksight.types.pagination_configuration._deserialize_json(
                 data["PaginationConfiguration"]
             )
         )

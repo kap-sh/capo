@@ -14,7 +14,7 @@ class StartAccountAssociationRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAccountAssociationRefreshResponse:
+def _deserialize_json(data: dict) -> StartAccountAssociationRefreshResponse:
     out: StartAccountAssociationRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthAuthorizationUrl") is not None:
         out["o_auth_authorization_url"] = data["OAuthAuthorizationUrl"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> StartAccountAssociationRefreshResponse:
     return out
 
 
-def redact_sensitive(value: StartAccountAssociationRefreshResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartAccountAssociationRefreshResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth_authorization_url" in value:
         out["o_auth_authorization_url"] = "*** Sensitive Data Redacted ***"

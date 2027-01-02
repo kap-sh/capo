@@ -50,7 +50,7 @@ class UpdateBotAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBotAliasResponse:
+def _deserialize_json(data: dict) -> UpdateBotAliasResponse:
     out: UpdateBotAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:
         out["bot_alias_id"] = data["botAliasId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> UpdateBotAliasResponse:
         import capo_lex_models_v2.types.bot_alias_locale_settings_map
 
         out["bot_alias_locale_settings"] = (
-            capo_lex_models_v2.types.bot_alias_locale_settings_map.deserialize_json(
+            capo_lex_models_v2.types.bot_alias_locale_settings_map._deserialize_json(
                 data["botAliasLocaleSettings"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> UpdateBotAliasResponse:
         import capo_lex_models_v2.types.conversation_log_settings
 
         out["conversation_log_settings"] = (
-            capo_lex_models_v2.types.conversation_log_settings.deserialize_json(
+            capo_lex_models_v2.types.conversation_log_settings._deserialize_json(
                 data["conversationLogSettings"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> UpdateBotAliasResponse:
         import capo_lex_models_v2.types.sentiment_analysis_settings
 
         out["sentiment_analysis_settings"] = (
-            capo_lex_models_v2.types.sentiment_analysis_settings.deserialize_json(
+            capo_lex_models_v2.types.sentiment_analysis_settings._deserialize_json(
                 data["sentimentAnalysisSettings"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> UpdateBotAliasResponse:
         import capo_lex_models_v2.types.bot_alias_status
 
         out["bot_alias_status"] = (
-            capo_lex_models_v2.types.bot_alias_status.deserialize_json(
+            capo_lex_models_v2.types.bot_alias_status._deserialize_json(
                 data["botAliasStatus"]
             )
         )
@@ -97,14 +97,16 @@ def deserialize_json(data: dict) -> UpdateBotAliasResponse:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

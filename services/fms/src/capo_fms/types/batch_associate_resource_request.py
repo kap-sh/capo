@@ -17,20 +17,22 @@ class BatchAssociateResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchAssociateResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchAssociateResourceRequest) -> dict:
     out: dict = {}
     out["ResourceSetIdentifier"] = value["resource_set_identifier"]
     import capo_fms.types.identifier_list
 
-    out["Items"] = capo_fms.types.identifier_list.serialize_aws_json_1_1(value["items"])
+    out["Items"] = capo_fms.types.identifier_list._serialize_aws_json_1_1(
+        value["items"]
+    )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchAssociateResourceRequest) -> dict:
+def _serialize_cbor(value: BatchAssociateResourceRequest) -> dict:
     out: dict = {}
     out["ResourceSetIdentifier"] = value["resource_set_identifier"]
     import capo_fms.types.identifier_list
 
-    out["Items"] = capo_fms.types.identifier_list.serialize_cbor(value["items"])
+    out["Items"] = capo_fms.types.identifier_list._serialize_cbor(value["items"])
     return out

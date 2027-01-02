@@ -16,26 +16,26 @@ class SnapshotUserConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotUserConfiguration) -> dict:
+def _serialize_json(value: SnapshotUserConfiguration) -> dict:
     out: dict = {}
     if "anonymous_users" in value:
         import capo_quicksight.types.snapshot_anonymous_user_list
 
         out["AnonymousUsers"] = (
-            capo_quicksight.types.snapshot_anonymous_user_list.serialize_json(
+            capo_quicksight.types.snapshot_anonymous_user_list._serialize_json(
                 value["anonymous_users"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapshotUserConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotUserConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "anonymous_users" in value:
         import capo_quicksight.types.snapshot_anonymous_user_list
 
         out["anonymous_users"] = (
-            capo_quicksight.types.snapshot_anonymous_user_list.redact_sensitive(
+            capo_quicksight.types.snapshot_anonymous_user_list._redact_sensitive(
                 value["anonymous_users"]
             )
         )

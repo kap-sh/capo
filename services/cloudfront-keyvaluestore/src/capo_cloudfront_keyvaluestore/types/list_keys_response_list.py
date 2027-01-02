@@ -11,7 +11,7 @@ ListKeysResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListKeysResponseList:
+def _deserialize_json(data: list) -> ListKeysResponseList:
     import capo_cloudfront_keyvaluestore.types.list_keys_response_list_item
 
     out: ListKeysResponseList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ListKeysResponseList:
         if item is None:
             continue
         out.append(
-            capo_cloudfront_keyvaluestore.types.list_keys_response_list_item.deserialize_json(
+            capo_cloudfront_keyvaluestore.types.list_keys_response_list_item._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListKeysResponseList) -> list[Any]:
+def _redact_sensitive(value: ListKeysResponseList) -> list[Any]:
     import capo_cloudfront_keyvaluestore.types.list_keys_response_list_item
 
     return [
-        capo_cloudfront_keyvaluestore.types.list_keys_response_list_item.redact_sensitive(
+        capo_cloudfront_keyvaluestore.types.list_keys_response_list_item._redact_sensitive(
             item
         )
         for item in value

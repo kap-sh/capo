@@ -11,12 +11,12 @@ DocumentDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentDetailList:
+def _deserialize_json(data: list) -> DocumentDetailList:
     import capo_qbusiness.types.document_details
 
     out: DocumentDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.document_details.deserialize_json(item))
+        out.append(capo_qbusiness.types.document_details._deserialize_json(item))
     return out

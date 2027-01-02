@@ -14,7 +14,7 @@ class GetDelegationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDelegationInput) -> dict:
+def _serialize_aws_json_1_0(value: GetDelegationInput) -> dict:
     out: dict = {}
     out["DelegationArn"] = value["delegation_arn"]
     return out

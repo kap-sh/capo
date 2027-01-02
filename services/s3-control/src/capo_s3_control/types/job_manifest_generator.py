@@ -24,7 +24,7 @@ JobManifestGenerator: TypeAlias = (
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobManifestGenerator, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobManifestGenerator, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "$unknown" in value:
         raise SerializationError(
@@ -33,20 +33,20 @@ def serialize_xml(value: JobManifestGenerator, parent: Element, tag: str) -> Non
     elif "S3JobManifestGenerator" in value:
         import capo_s3_control.types.s3_job_manifest_generator
 
-        capo_s3_control.types.s3_job_manifest_generator.serialize_xml(
+        capo_s3_control.types.s3_job_manifest_generator._serialize_xml(
             value["S3JobManifestGenerator"], el, "S3JobManifestGenerator"
         )
     else:
         raise SerializationError("JobManifestGenerator: no variant present")
 
 
-def deserialize_xml(el: Element) -> JobManifestGenerator:
+def _deserialize_xml(el: Element) -> JobManifestGenerator:
     for child in el:
         if child.tag == "S3JobManifestGenerator":
             import capo_s3_control.types.s3_job_manifest_generator
 
             return {
-                "S3JobManifestGenerator": capo_s3_control.types.s3_job_manifest_generator.deserialize_xml(
+                "S3JobManifestGenerator": capo_s3_control.types.s3_job_manifest_generator._deserialize_xml(
                     child
                 )
             }

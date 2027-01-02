@@ -31,7 +31,7 @@ class GetDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDestinationResponse:
+def _deserialize_json(data: dict) -> GetDestinationResponse:
     out: GetDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetDestinationResponse:
         import capo_iot_wireless.types.expression_type
 
         out["expression_type"] = (
-            capo_iot_wireless.types.expression_type.deserialize_json(
+            capo_iot_wireless.types.expression_type._deserialize_json(
                 data["ExpressionType"]
             )
         )

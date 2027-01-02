@@ -27,7 +27,7 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entitlement) -> dict:
+def _serialize_aws_json_1_1(value: Entitlement) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "value" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: Entitlement) -> dict:
         out["Overage"] = value["overage"]
     import capo_license_manager.types.entitlement_unit
 
-    out["Unit"] = capo_license_manager.types.entitlement_unit.serialize_aws_json_1_1(
+    out["Unit"] = capo_license_manager.types.entitlement_unit._serialize_aws_json_1_1(
         value["unit"]
     )
     if "allow_check_in" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: Entitlement) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Entitlement:
+def _deserialize_aws_json_1_1(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
         import capo_license_manager.types.entitlement_unit
 
         out["unit"] = (
-            capo_license_manager.types.entitlement_unit.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_unit._deserialize_aws_json_1_1(
                 data["Unit"]
             )
         )

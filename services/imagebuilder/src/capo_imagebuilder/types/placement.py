@@ -25,14 +25,14 @@ class Placement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Placement) -> dict:
+def _serialize_json(value: Placement) -> dict:
     out: dict = {}
     if "availability_zone" in value:
         out["availabilityZone"] = value["availability_zone"]
     if "tenancy" in value:
         import capo_imagebuilder.types.tenancy_type
 
-        out["tenancy"] = capo_imagebuilder.types.tenancy_type.serialize_json(
+        out["tenancy"] = capo_imagebuilder.types.tenancy_type._serialize_json(
             value["tenancy"]
         )
     if "host_id" in value:
@@ -42,14 +42,14 @@ def serialize_json(value: Placement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Placement:
+def _deserialize_json(data: dict) -> Placement:
     out: Placement = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
     if data.get("tenancy") is not None:
         import capo_imagebuilder.types.tenancy_type
 
-        out["tenancy"] = capo_imagebuilder.types.tenancy_type.deserialize_json(
+        out["tenancy"] = capo_imagebuilder.types.tenancy_type._deserialize_json(
             data["tenancy"]
         )
     if data.get("hostId") is not None:

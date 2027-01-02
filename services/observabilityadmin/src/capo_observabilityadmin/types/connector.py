@@ -30,7 +30,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Connector:
+def _deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_observabilityadmin.types.connector_provider
 
         out["provider"] = (
-            capo_observabilityadmin.types.connector_provider.deserialize_json(
+            capo_observabilityadmin.types.connector_provider._deserialize_json(
                 data["Provider"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_observabilityadmin.types.connector_configuration
 
         out["connector_configuration"] = (
-            capo_observabilityadmin.types.connector_configuration.deserialize_json(
+            capo_observabilityadmin.types.connector_configuration._deserialize_json(
                 data["ConnectorConfiguration"]
             )
         )

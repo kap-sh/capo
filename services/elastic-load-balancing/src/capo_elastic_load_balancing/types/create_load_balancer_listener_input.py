@@ -19,13 +19,13 @@ class CreateLoadBalancerListenerInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateLoadBalancerListenerInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.listeners
 
-    capo_elastic_load_balancing.types.listeners.serialize_query(
+    capo_elastic_load_balancing.types.listeners._serialize_query(
         value["listeners"], pairs, f"{key_prefix}Listeners"
     )

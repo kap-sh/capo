@@ -19,7 +19,7 @@ class ExportTasksMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ExportTasksMessage:
+def _deserialize_query(el: Element) -> ExportTasksMessage:
     out: ExportTasksMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> ExportTasksMessage:
     if child_export_tasks is not None:
         import capo_rds.types.export_tasks_list
 
-        out["export_tasks"] = capo_rds.types.export_tasks_list.deserialize_query(
+        out["export_tasks"] = capo_rds.types.export_tasks_list._deserialize_query(
             child_export_tasks
         )
     return out

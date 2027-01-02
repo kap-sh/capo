@@ -14,7 +14,7 @@ class LabelingSetGenerationTaskRunProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LabelingSetGenerationTaskRunProperties:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingSetGenerationTaskRunProperties:
     out: LabelingSetGenerationTaskRunProperties = {}  # type: ignore[typeddict-item]
     if data.get("OutputS3Path") is not None:
         out["output_s3_path"] = data["OutputS3Path"]

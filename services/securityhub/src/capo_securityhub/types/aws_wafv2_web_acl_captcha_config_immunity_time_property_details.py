@@ -14,7 +14,7 @@ class AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails,
 ) -> dict:
     out: dict = {}
@@ -23,7 +23,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails:
     out: AwsWafv2WebAclCaptchaConfigImmunityTimePropertyDetails = {}  # type: ignore[typeddict-item]

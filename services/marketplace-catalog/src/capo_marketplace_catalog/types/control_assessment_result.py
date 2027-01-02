@@ -11,5 +11,5 @@ ControlAssessmentResult: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ControlAssessmentResult:
+def _deserialize_json(data: str) -> ControlAssessmentResult:
     return cast(ControlAssessmentResult, data)

@@ -16,13 +16,13 @@ class CreateVirtualRouterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVirtualRouterOutput:
+def _deserialize_json(data: dict) -> CreateVirtualRouterOutput:
     out: CreateVirtualRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualRouter") is not None:
         import capo_app_mesh.types.virtual_router_data
 
         out["virtual_router"] = (
-            capo_app_mesh.types.virtual_router_data.deserialize_json(
+            capo_app_mesh.types.virtual_router_data._deserialize_json(
                 data["virtualRouter"]
             )
         )

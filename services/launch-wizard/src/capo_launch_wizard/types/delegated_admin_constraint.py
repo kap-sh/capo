@@ -16,7 +16,7 @@ class DelegatedAdminConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DelegatedAdminConstraint:
+def _deserialize_json(data: dict) -> DelegatedAdminConstraint:
     out: DelegatedAdminConstraint = {}  # type: ignore[typeddict-item]
     if data.get("servicePrincipal") is not None:
         out["service_principal"] = data["servicePrincipal"]

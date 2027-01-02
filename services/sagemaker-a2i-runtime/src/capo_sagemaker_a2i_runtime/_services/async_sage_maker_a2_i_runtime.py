@@ -135,7 +135,7 @@ class AsyncSageMakerA2IRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSageMakerA2IRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -206,7 +206,7 @@ class AsyncSageMakerA2IRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHumanLoop")
         )
         input_: capo_sagemaker_a2i_runtime.types.delete_human_loop_request.DeleteHumanLoopRequest = {
@@ -255,7 +255,7 @@ class AsyncSageMakerA2IRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHumanLoop")
         )
         input_: capo_sagemaker_a2i_runtime.types.describe_human_loop_request.DescribeHumanLoopRequest = {
@@ -326,7 +326,7 @@ class AsyncSageMakerA2IRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHumanLoops")
         )
         input_: capo_sagemaker_a2i_runtime.types.list_human_loops_request.ListHumanLoopsRequest = {}
@@ -442,7 +442,7 @@ class AsyncSageMakerA2IRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartHumanLoop")
         )
         input_: capo_sagemaker_a2i_runtime.types.start_human_loop_request.StartHumanLoopRequest = {}
@@ -499,7 +499,7 @@ class AsyncSageMakerA2IRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopHumanLoop")
         )
         input_: capo_sagemaker_a2i_runtime.types.stop_human_loop_request.StopHumanLoopRequest = {}

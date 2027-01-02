@@ -21,13 +21,13 @@ class GetBuyerDashboardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuyerDashboardInput) -> dict:
+def _serialize_json(value: GetBuyerDashboardInput) -> dict:
     out: dict = {}
     out["dashboardIdentifier"] = value["dashboard_identifier"]
     import capo_marketplace_reporting.types.embedding_domains
 
     out["embeddingDomains"] = (
-        capo_marketplace_reporting.types.embedding_domains.serialize_json(
+        capo_marketplace_reporting.types.embedding_domains._serialize_json(
             value["embedding_domains"]
         )
     )

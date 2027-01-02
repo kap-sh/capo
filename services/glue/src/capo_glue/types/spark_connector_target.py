@@ -38,12 +38,12 @@ class SparkConnectorTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SparkConnectorTarget) -> dict:
+def _serialize_aws_json_1_1(value: SparkConnectorTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["ConnectionName"] = value["connection_name"]
     out["ConnectorName"] = value["connector_name"]
     out["ConnectionType"] = value["connection_type"]
@@ -51,20 +51,20 @@ def serialize_aws_json_1_1(value: SparkConnectorTarget) -> dict:
         import capo_glue.types.additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.additional_options.serialize_aws_json_1_1(
+            capo_glue.types.additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SparkConnectorTarget:
+def _deserialize_aws_json_1_1(data: dict) -> SparkConnectorTarget:
     out: SparkConnectorTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> SparkConnectorTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -94,14 +94,14 @@ def deserialize_aws_json_1_1(data: dict) -> SparkConnectorTarget:
         import capo_glue.types.additional_options
 
         out["additional_options"] = (
-            capo_glue.types.additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

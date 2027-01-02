@@ -11,18 +11,18 @@ DomainNameConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNameConfigurations) -> list:
+def _serialize_json(value: DomainNameConfigurations) -> list:
     import capo_apigatewayv2.types.domain_name_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_apigatewayv2.types.domain_name_configuration.serialize_json(item)
+            capo_apigatewayv2.types.domain_name_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DomainNameConfigurations:
+def _deserialize_json(data: list) -> DomainNameConfigurations:
     import capo_apigatewayv2.types.domain_name_configuration
 
     out: DomainNameConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DomainNameConfigurations:
         if item is None:
             continue
         out.append(
-            capo_apigatewayv2.types.domain_name_configuration.deserialize_json(item)
+            capo_apigatewayv2.types.domain_name_configuration._deserialize_json(item)
         )
     return out

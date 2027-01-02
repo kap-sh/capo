@@ -10,9 +10,9 @@ StatusOverrideType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatusOverrideType) -> str:
+def _serialize_cbor(value: StatusOverrideType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> StatusOverrideType:
+def _deserialize_cbor(data: str) -> StatusOverrideType:
     return cast(StatusOverrideType, data)

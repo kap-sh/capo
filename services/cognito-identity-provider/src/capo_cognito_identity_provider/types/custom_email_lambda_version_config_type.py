@@ -17,12 +17,12 @@ class CustomEmailLambdaVersionConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomEmailLambdaVersionConfigType) -> dict:
+def _serialize_aws_json_1_1(value: CustomEmailLambdaVersionConfigType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type
 
     out["LambdaVersion"] = (
-        capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type._serialize_aws_json_1_1(
             value["lambda_version"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: CustomEmailLambdaVersionConfigType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomEmailLambdaVersionConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> CustomEmailLambdaVersionConfigType:
     out: CustomEmailLambdaVersionConfigType = {}  # type: ignore[typeddict-item]
     if data.get("LambdaVersion") is not None:
         import capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type
 
         out["lambda_version"] = (
-            capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_email_sender_lambda_version_type._deserialize_aws_json_1_1(
                 data["LambdaVersion"]
             )
         )

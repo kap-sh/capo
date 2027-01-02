@@ -11,7 +11,7 @@ DefaultIntegerHyperParameterRanges: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DefaultIntegerHyperParameterRanges:
+def _deserialize_aws_json_1_1(data: list) -> DefaultIntegerHyperParameterRanges:
     import capo_personalize.types.default_integer_hyper_parameter_range
 
     out: DefaultIntegerHyperParameterRanges = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DefaultIntegerHyperParameterRanges:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.default_integer_hyper_parameter_range.deserialize_aws_json_1_1(
+            capo_personalize.types.default_integer_hyper_parameter_range._deserialize_aws_json_1_1(
                 item
             )
         )

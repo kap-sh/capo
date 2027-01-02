@@ -28,7 +28,7 @@ class NativeApplicationOidcOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NativeApplicationOidcOptions:
+def _deserialize_ec2_query(el: Element) -> NativeApplicationOidcOptions:
     out: NativeApplicationOidcOptions = {}  # type: ignore[typeddict-item]
     child_public_signing_key_endpoint = el.find("publicSigningKeyEndpoint")
     if child_public_signing_key_endpoint is not None:

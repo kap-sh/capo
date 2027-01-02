@@ -21,7 +21,7 @@ ConfigurationTargets: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationTargets) -> dict:
+def _serialize_aws_json_1_1(value: ConfigurationTargets) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConfigurationTargets: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ConfigurationTargets) -> dict:
         import capo_ssm.types.azure_subscription_list
 
         return {
-            "Subscriptions": capo_ssm.types.azure_subscription_list.serialize_aws_json_1_1(
+            "Subscriptions": capo_ssm.types.azure_subscription_list._serialize_aws_json_1_1(
                 value["Subscriptions"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: ConfigurationTargets) -> dict:
         raise SerializationError("ConfigurationTargets: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationTargets:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationTargets:
     if data.get("Subscriptions") is not None:
         import capo_ssm.types.azure_subscription_list
 
         return {
-            "Subscriptions": capo_ssm.types.azure_subscription_list.deserialize_aws_json_1_1(
+            "Subscriptions": capo_ssm.types.azure_subscription_list._deserialize_aws_json_1_1(
                 data["Subscriptions"]
             )
         }

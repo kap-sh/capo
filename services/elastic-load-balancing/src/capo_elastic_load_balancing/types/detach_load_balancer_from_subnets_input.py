@@ -19,13 +19,13 @@ class DetachLoadBalancerFromSubnetsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DetachLoadBalancerFromSubnetsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.subnets
 
-    capo_elastic_load_balancing.types.subnets.serialize_query(
+    capo_elastic_load_balancing.types.subnets._serialize_query(
         value["subnets"], pairs, f"{key_prefix}Subnets"
     )

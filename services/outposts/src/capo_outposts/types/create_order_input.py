@@ -35,7 +35,7 @@ class CreateOrderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOrderInput) -> dict:
+def _serialize_json(value: CreateOrderInput) -> dict:
     out: dict = {}
     out["OutpostIdentifier"] = value["outpost_identifier"]
     if "quote_identifier" in value:
@@ -46,19 +46,19 @@ def serialize_json(value: CreateOrderInput) -> dict:
         import capo_outposts.types.line_item_request_list_definition
 
         out["LineItems"] = (
-            capo_outposts.types.line_item_request_list_definition.serialize_json(
+            capo_outposts.types.line_item_request_list_definition._serialize_json(
                 value["line_items"]
             )
         )
     import capo_outposts.types.payment_option
 
-    out["PaymentOption"] = capo_outposts.types.payment_option.serialize_json(
+    out["PaymentOption"] = capo_outposts.types.payment_option._serialize_json(
         value["payment_option"]
     )
     if "payment_term" in value:
         import capo_outposts.types.payment_term
 
-        out["PaymentTerm"] = capo_outposts.types.payment_term.serialize_json(
+        out["PaymentTerm"] = capo_outposts.types.payment_term._serialize_json(
             value["payment_term"]
         )
     return out

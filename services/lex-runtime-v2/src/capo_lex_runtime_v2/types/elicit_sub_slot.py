@@ -19,21 +19,21 @@ class ElicitSubSlot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElicitSubSlot) -> dict:
+def _serialize_json(value: ElicitSubSlot) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "sub_slot_to_elicit" in value:
         import capo_lex_runtime_v2.types.elicit_sub_slot
 
         out["subSlotToElicit"] = (
-            capo_lex_runtime_v2.types.elicit_sub_slot.serialize_json(
+            capo_lex_runtime_v2.types.elicit_sub_slot._serialize_json(
                 value["sub_slot_to_elicit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ElicitSubSlot:
+def _deserialize_json(data: dict) -> ElicitSubSlot:
     out: ElicitSubSlot = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ElicitSubSlot:
         import capo_lex_runtime_v2.types.elicit_sub_slot
 
         out["sub_slot_to_elicit"] = (
-            capo_lex_runtime_v2.types.elicit_sub_slot.deserialize_json(
+            capo_lex_runtime_v2.types.elicit_sub_slot._deserialize_json(
                 data["subSlotToElicit"]
             )
         )

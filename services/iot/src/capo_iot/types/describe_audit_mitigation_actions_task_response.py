@@ -41,29 +41,31 @@ class DescribeAuditMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
+def _deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
     out: DescribeAuditMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskStatus") is not None:
         import capo_iot.types.audit_mitigation_actions_task_status
 
         out["task_status"] = (
-            capo_iot.types.audit_mitigation_actions_task_status.deserialize_json(
+            capo_iot.types.audit_mitigation_actions_task_status._deserialize_json(
                 data["taskStatus"]
             )
         )
     if data.get("startTime") is not None:
         import capo_iot.types.timestamp
 
-        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
+        out["start_time"] = capo_iot.types.timestamp._deserialize_json(
+            data["startTime"]
+        )
     if data.get("endTime") is not None:
         import capo_iot.types.timestamp
 
-        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
+        out["end_time"] = capo_iot.types.timestamp._deserialize_json(data["endTime"])
     if data.get("taskStatistics") is not None:
         import capo_iot.types.audit_mitigation_actions_task_statistics
 
         out["task_statistics"] = (
-            capo_iot.types.audit_mitigation_actions_task_statistics.deserialize_json(
+            capo_iot.types.audit_mitigation_actions_task_statistics._deserialize_json(
                 data["taskStatistics"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
         import capo_iot.types.audit_mitigation_actions_task_target
 
         out["target"] = (
-            capo_iot.types.audit_mitigation_actions_task_target.deserialize_json(
+            capo_iot.types.audit_mitigation_actions_task_target._deserialize_json(
                 data["target"]
             )
         )
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
         import capo_iot.types.audit_check_to_actions_mapping
 
         out["audit_check_to_actions_mapping"] = (
-            capo_iot.types.audit_check_to_actions_mapping.deserialize_json(
+            capo_iot.types.audit_check_to_actions_mapping._deserialize_json(
                 data["auditCheckToActionsMapping"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
         import capo_iot.types.mitigation_action_list
 
         out["actions_definition"] = (
-            capo_iot.types.mitigation_action_list.deserialize_json(
+            capo_iot.types.mitigation_action_list._deserialize_json(
                 data["actionsDefinition"]
             )
         )

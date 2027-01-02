@@ -44,7 +44,7 @@ class GetSolFunctionInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolFunctionInstanceOutput:
+def _deserialize_json(data: dict) -> GetSolFunctionInstanceOutput:
     out: GetSolFunctionInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetSolFunctionInstanceOutput:
         import capo_tnb.types.vnf_instantiation_state
 
         out["instantiation_state"] = (
-            capo_tnb.types.vnf_instantiation_state.deserialize_json(
+            capo_tnb.types.vnf_instantiation_state._deserialize_json(
                 data["instantiationState"]
             )
         )
@@ -89,14 +89,16 @@ def deserialize_json(data: dict) -> GetSolFunctionInstanceOutput:
     if data.get("instantiatedVnfInfo") is not None:
         import capo_tnb.types.get_sol_vnf_info
 
-        out["instantiated_vnf_info"] = capo_tnb.types.get_sol_vnf_info.deserialize_json(
-            data["instantiatedVnfInfo"]
+        out["instantiated_vnf_info"] = (
+            capo_tnb.types.get_sol_vnf_info._deserialize_json(
+                data["instantiatedVnfInfo"]
+            )
         )
     if data.get("metadata") is not None:
         import capo_tnb.types.get_sol_function_instance_metadata
 
         out["metadata"] = (
-            capo_tnb.types.get_sol_function_instance_metadata.deserialize_json(
+            capo_tnb.types.get_sol_function_instance_metadata._deserialize_json(
                 data["metadata"]
             )
         )
@@ -105,11 +107,11 @@ def deserialize_json(data: dict) -> GetSolFunctionInstanceOutput:
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetSolFunctionInstanceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSolFunctionInstanceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class ListColumnStatisticsTaskRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListColumnStatisticsTaskRunsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListColumnStatisticsTaskRunsResponse:
     out: ListColumnStatisticsTaskRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatisticsTaskRunIds") is not None:
         import capo_glue.types.column_statistics_task_run_id_list
 
         out["column_statistics_task_run_ids"] = (
-            capo_glue.types.column_statistics_task_run_id_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_statistics_task_run_id_list._deserialize_aws_json_1_1(
                 data["ColumnStatisticsTaskRunIds"]
             )
         )

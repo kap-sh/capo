@@ -23,12 +23,12 @@ class ProductionBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductionBranch:
+def _deserialize_json(data: dict) -> ProductionBranch:
     out: ProductionBranch = {}  # type: ignore[typeddict-item]
     if data.get("lastDeployTime") is not None:
         import capo_amplify.types.last_deploy_time
 
-        out["last_deploy_time"] = capo_amplify.types.last_deploy_time.deserialize_json(
+        out["last_deploy_time"] = capo_amplify.types.last_deploy_time._deserialize_json(
             data["lastDeployTime"]
         )
     if data.get("status") is not None:

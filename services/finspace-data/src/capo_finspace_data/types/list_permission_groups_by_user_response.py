@@ -19,13 +19,13 @@ class ListPermissionGroupsByUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPermissionGroupsByUserResponse:
+def _deserialize_json(data: dict) -> ListPermissionGroupsByUserResponse:
     out: ListPermissionGroupsByUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("permissionGroups") is not None:
         import capo_finspace_data.types.permission_group_by_user_list
 
         out["permission_groups"] = (
-            capo_finspace_data.types.permission_group_by_user_list.deserialize_json(
+            capo_finspace_data.types.permission_group_by_user_list._deserialize_json(
                 data["permissionGroups"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPermissionGroupsByUserResponse:
     return out
 
 
-def redact_sensitive(value: ListPermissionGroupsByUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPermissionGroupsByUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "permission_groups" in value:
         import capo_finspace_data.types.permission_group_by_user_list
 
         out["permission_groups"] = (
-            capo_finspace_data.types.permission_group_by_user_list.redact_sensitive(
+            capo_finspace_data.types.permission_group_by_user_list._redact_sensitive(
                 value["permission_groups"]
             )
         )

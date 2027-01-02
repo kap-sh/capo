@@ -19,13 +19,13 @@ class GetRelationalDatabaseSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseSnapshotsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseSnapshotsResult:
     out: GetRelationalDatabaseSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("relationalDatabaseSnapshots") is not None:
         import capo_lightsail.types.relational_database_snapshot_list
 
         out["relational_database_snapshots"] = (
-            capo_lightsail.types.relational_database_snapshot_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_snapshot_list._deserialize_aws_json_1_1(
                 data["relationalDatabaseSnapshots"]
             )
         )

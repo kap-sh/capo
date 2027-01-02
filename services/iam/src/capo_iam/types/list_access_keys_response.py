@@ -24,14 +24,14 @@ class ListAccessKeysResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListAccessKeysResponse:
+def _deserialize_query(el: Element) -> ListAccessKeysResponse:
     out: ListAccessKeysResponse = {}  # type: ignore[typeddict-item]
     child_access_key_metadata = el.find("AccessKeyMetadata")
     if child_access_key_metadata is not None:
         import capo_iam.types.access_key_metadata_list_type
 
         out["access_key_metadata"] = (
-            capo_iam.types.access_key_metadata_list_type.deserialize_query(
+            capo_iam.types.access_key_metadata_list_type._deserialize_query(
                 child_access_key_metadata
             )
         )

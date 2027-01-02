@@ -16,13 +16,13 @@ class DeleteIpamPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteIpamPolicyResult:
+def _deserialize_ec2_query(el: Element) -> DeleteIpamPolicyResult:
     out: DeleteIpamPolicyResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy = el.find("ipamPolicy")
     if child_ipam_policy is not None:
         import capo_ec2.types.ipam_policy
 
-        out["ipam_policy"] = capo_ec2.types.ipam_policy.deserialize_ec2_query(
+        out["ipam_policy"] = capo_ec2.types.ipam_policy._deserialize_ec2_query(
             child_ipam_policy
         )
     return out

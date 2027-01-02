@@ -27,7 +27,7 @@ class TagHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagHealth:
+def _deserialize_json(data: dict) -> TagHealth:
     out: TagHealth = {}  # type: ignore[typeddict-item]
     if data.get("AppBoundaryKey") is not None:
         out["app_boundary_key"] = data["AppBoundaryKey"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> TagHealth:
     if data.get("Insight") is not None:
         import capo_devops_guru.types.insight_health
 
-        out["insight"] = capo_devops_guru.types.insight_health.deserialize_json(
+        out["insight"] = capo_devops_guru.types.insight_health._deserialize_json(
             data["Insight"]
         )
     if data.get("AnalyzedResourceCount") is not None:

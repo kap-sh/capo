@@ -11,7 +11,7 @@ IpAddressDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IpAddressDetails:
+def _deserialize_aws_json_1_1(data: list) -> IpAddressDetails:
     import capo_global_accelerator.types.ip_address_detail
 
     out: IpAddressDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> IpAddressDetails:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.ip_address_detail.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_detail._deserialize_aws_json_1_1(
                 item
             )
         )

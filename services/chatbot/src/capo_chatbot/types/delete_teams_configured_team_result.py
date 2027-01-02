@@ -8,6 +8,6 @@ class DeleteTeamsConfiguredTeamResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTeamsConfiguredTeamResult:
+def _deserialize_json(data: dict) -> DeleteTeamsConfiguredTeamResult:
     out: DeleteTeamsConfiguredTeamResult = {}  # type: ignore[typeddict-item]
     return out

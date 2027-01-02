@@ -29,7 +29,7 @@ ResourceCriteria: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCriteria) -> dict:
+def _serialize_json(value: ResourceCriteria) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceCriteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: ResourceCriteria) -> dict:
         import capo_network_security_manager.types.string_map
 
         return {
-            "tags": capo_network_security_manager.types.string_map.serialize_json(
+            "tags": capo_network_security_manager.types.string_map._serialize_json(
                 value["tags"]
             )
         }
@@ -46,7 +46,7 @@ def serialize_json(value: ResourceCriteria) -> dict:
         import capo_network_security_manager.types.alb_configuration
 
         return {
-            "albConfig": capo_network_security_manager.types.alb_configuration.serialize_json(
+            "albConfig": capo_network_security_manager.types.alb_configuration._serialize_json(
                 value["albConfig"]
             )
         }
@@ -54,12 +54,12 @@ def serialize_json(value: ResourceCriteria) -> dict:
         raise SerializationError("ResourceCriteria: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceCriteria:
+def _deserialize_json(data: dict) -> ResourceCriteria:
     if data.get("tags") is not None:
         import capo_network_security_manager.types.string_map
 
         return {
-            "tags": capo_network_security_manager.types.string_map.deserialize_json(
+            "tags": capo_network_security_manager.types.string_map._deserialize_json(
                 data["tags"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ResourceCriteria:
         import capo_network_security_manager.types.alb_configuration
 
         return {
-            "albConfig": capo_network_security_manager.types.alb_configuration.deserialize_json(
+            "albConfig": capo_network_security_manager.types.alb_configuration._deserialize_json(
                 data["albConfig"]
             )
         }

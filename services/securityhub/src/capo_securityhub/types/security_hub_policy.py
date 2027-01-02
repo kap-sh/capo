@@ -24,7 +24,7 @@ class SecurityHubPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityHubPolicy) -> dict:
+def _serialize_json(value: SecurityHubPolicy) -> dict:
     out: dict = {}
     if "service_enabled" in value:
         out["ServiceEnabled"] = value["service_enabled"]
@@ -32,7 +32,7 @@ def serialize_json(value: SecurityHubPolicy) -> dict:
         import capo_securityhub.types.enabled_standard_identifier_list
 
         out["EnabledStandardIdentifiers"] = (
-            capo_securityhub.types.enabled_standard_identifier_list.serialize_json(
+            capo_securityhub.types.enabled_standard_identifier_list._serialize_json(
                 value["enabled_standard_identifiers"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: SecurityHubPolicy) -> dict:
         import capo_securityhub.types.security_controls_configuration
 
         out["SecurityControlsConfiguration"] = (
-            capo_securityhub.types.security_controls_configuration.serialize_json(
+            capo_securityhub.types.security_controls_configuration._serialize_json(
                 value["security_controls_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecurityHubPolicy:
+def _deserialize_json(data: dict) -> SecurityHubPolicy:
     out: SecurityHubPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ServiceEnabled") is not None:
         out["service_enabled"] = data["ServiceEnabled"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SecurityHubPolicy:
         import capo_securityhub.types.enabled_standard_identifier_list
 
         out["enabled_standard_identifiers"] = (
-            capo_securityhub.types.enabled_standard_identifier_list.deserialize_json(
+            capo_securityhub.types.enabled_standard_identifier_list._deserialize_json(
                 data["EnabledStandardIdentifiers"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SecurityHubPolicy:
         import capo_securityhub.types.security_controls_configuration
 
         out["security_controls_configuration"] = (
-            capo_securityhub.types.security_controls_configuration.deserialize_json(
+            capo_securityhub.types.security_controls_configuration._deserialize_json(
                 data["SecurityControlsConfiguration"]
             )
         )

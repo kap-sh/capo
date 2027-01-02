@@ -36,7 +36,7 @@ class Property(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Property:
+def _deserialize_aws_json_1_1(data: dict) -> Property:
     out: Property = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,22 +55,26 @@ def deserialize_aws_json_1_1(data: dict) -> Property:
     if data.get("PropertyTypes") is not None:
         import capo_glue.types.property_types
 
-        out["property_types"] = capo_glue.types.property_types.deserialize_aws_json_1_1(
-            data["PropertyTypes"]
+        out["property_types"] = (
+            capo_glue.types.property_types._deserialize_aws_json_1_1(
+                data["PropertyTypes"]
+            )
         )
     else:
         out["property_types"] = []
     if data.get("AllowedValues") is not None:
         import capo_glue.types.allowed_values
 
-        out["allowed_values"] = capo_glue.types.allowed_values.deserialize_aws_json_1_1(
-            data["AllowedValues"]
+        out["allowed_values"] = (
+            capo_glue.types.allowed_values._deserialize_aws_json_1_1(
+                data["AllowedValues"]
+            )
         )
     if data.get("DataOperationScopes") is not None:
         import capo_glue.types.data_operations
 
         out["data_operation_scopes"] = (
-            capo_glue.types.data_operations.deserialize_aws_json_1_1(
+            capo_glue.types.data_operations._deserialize_aws_json_1_1(
                 data["DataOperationScopes"]
             )
         )
@@ -80,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Property:
         import capo_glue.types.property_location
 
         out["property_location"] = (
-            capo_glue.types.property_location.deserialize_aws_json_1_1(
+            capo_glue.types.property_location._deserialize_aws_json_1_1(
                 data["PropertyLocation"]
             )
         )

@@ -9,9 +9,9 @@ IncludedProductArns: TypeAlias = list["capo_apiportal.types.product_arn.ProductA
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludedProductArns) -> list:
+def _serialize_json(value: IncludedProductArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IncludedProductArns:
+def _deserialize_json(data: list) -> IncludedProductArns:
     return [item for item in data if item is not None]

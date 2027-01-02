@@ -9,9 +9,9 @@ PolicyArnList: TypeAlias = list["capo_emr_serverless.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyArnList) -> list:
+def _serialize_json(value: PolicyArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PolicyArnList:
+def _deserialize_json(data: list) -> PolicyArnList:
     return [item for item in data if item is not None]

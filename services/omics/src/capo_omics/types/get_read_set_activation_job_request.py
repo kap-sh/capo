@@ -17,6 +17,6 @@ class GetReadSetActivationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReadSetActivationJobRequest) -> dict:
+def _serialize_json(value: GetReadSetActivationJobRequest) -> dict:
     out: dict = {}
     return out

@@ -34,7 +34,7 @@ class UpdateHarnessEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateHarnessEndpointRequest) -> dict:
+def _serialize_json(value: UpdateHarnessEndpointRequest) -> dict:
     out: dict = {}
     if "target_version" in value:
         out["targetVersion"] = value["target_version"]

@@ -38,7 +38,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput:
     out: capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput = (
-        capo_cloudwatch.types.get_o_tel_enrichment_output.deserialize_aws_json_1_0(
+        capo_cloudwatch.types.get_o_tel_enrichment_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -49,7 +49,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput:
     out: capo_cloudwatch.types.get_o_tel_enrichment_output.GetOTelEnrichmentOutput = (
-        capo_cloudwatch.types.get_o_tel_enrichment_output.deserialize_aws_json_1_0(
+        capo_cloudwatch.types.get_o_tel_enrichment_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -101,7 +101,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.GetOTelEnrichment"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.get_o_tel_enrichment_input.serialize_aws_json_1_0(input_),
+        capo_cloudwatch.types.get_o_tel_enrichment_input._serialize_aws_json_1_0(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

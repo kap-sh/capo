@@ -31,7 +31,7 @@ class DataSourceIntrospectionModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceIntrospectionModel:
+def _deserialize_json(data: dict) -> DataSourceIntrospectionModel:
     out: DataSourceIntrospectionModel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModel:
         import capo_appsync.types.data_source_introspection_model_fields
 
         out["fields"] = (
-            capo_appsync.types.data_source_introspection_model_fields.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_fields._deserialize_json(
                 data["fields"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModel:
         import capo_appsync.types.data_source_introspection_model_index
 
         out["primary_key"] = (
-            capo_appsync.types.data_source_introspection_model_index.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_index._deserialize_json(
                 data["primaryKey"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModel:
         import capo_appsync.types.data_source_introspection_model_indexes
 
         out["indexes"] = (
-            capo_appsync.types.data_source_introspection_model_indexes.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_indexes._deserialize_json(
                 data["indexes"]
             )
         )

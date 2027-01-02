@@ -24,14 +24,14 @@ class ConfigureAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigureAgentRequest) -> dict:
+def _serialize_json(value: ConfigureAgentRequest) -> dict:
     out: dict = {}
     if "fleet_instance_id" in value:
         out["fleetInstanceId"] = value["fleet_instance_id"]
     if "metadata" in value:
         import capo_codeguruprofiler.types.metadata
 
-        out["metadata"] = capo_codeguruprofiler.types.metadata.serialize_json(
+        out["metadata"] = capo_codeguruprofiler.types.metadata._serialize_json(
             value["metadata"]
         )
     return out

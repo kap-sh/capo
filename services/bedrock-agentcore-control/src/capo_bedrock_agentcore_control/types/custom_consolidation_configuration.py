@@ -50,12 +50,12 @@ CustomConsolidationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomConsolidationConfiguration:
+def _deserialize_json(data: dict) -> CustomConsolidationConfiguration:
     if data.get("semanticConsolidationOverride") is not None:
         import capo_bedrock_agentcore_control.types.semantic_consolidation_override
 
         return {
-            "semanticConsolidationOverride": capo_bedrock_agentcore_control.types.semantic_consolidation_override.deserialize_json(
+            "semanticConsolidationOverride": capo_bedrock_agentcore_control.types.semantic_consolidation_override._deserialize_json(
                 data["semanticConsolidationOverride"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CustomConsolidationConfiguration:
         import capo_bedrock_agentcore_control.types.summary_consolidation_override
 
         return {
-            "summaryConsolidationOverride": capo_bedrock_agentcore_control.types.summary_consolidation_override.deserialize_json(
+            "summaryConsolidationOverride": capo_bedrock_agentcore_control.types.summary_consolidation_override._deserialize_json(
                 data["summaryConsolidationOverride"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CustomConsolidationConfiguration:
         import capo_bedrock_agentcore_control.types.user_preference_consolidation_override
 
         return {
-            "userPreferenceConsolidationOverride": capo_bedrock_agentcore_control.types.user_preference_consolidation_override.deserialize_json(
+            "userPreferenceConsolidationOverride": capo_bedrock_agentcore_control.types.user_preference_consolidation_override._deserialize_json(
                 data["userPreferenceConsolidationOverride"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CustomConsolidationConfiguration:
         import capo_bedrock_agentcore_control.types.episodic_consolidation_override
 
         return {
-            "episodicConsolidationOverride": capo_bedrock_agentcore_control.types.episodic_consolidation_override.deserialize_json(
+            "episodicConsolidationOverride": capo_bedrock_agentcore_control.types.episodic_consolidation_override._deserialize_json(
                 data["episodicConsolidationOverride"]
             )
         }
@@ -94,13 +94,13 @@ def deserialize_json(data: dict) -> CustomConsolidationConfiguration:
         )
 
 
-def redact_sensitive(value: CustomConsolidationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomConsolidationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticConsolidationOverride" in value:
         import capo_bedrock_agentcore_control.types.semantic_consolidation_override
 
         out["semanticConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.semantic_consolidation_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_consolidation_override._redact_sensitive(
                 value["semanticConsolidationOverride"]
             )
         )
@@ -108,7 +108,7 @@ def redact_sensitive(value: CustomConsolidationConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.summary_consolidation_override
 
         out["summaryConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.summary_consolidation_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.summary_consolidation_override._redact_sensitive(
                 value["summaryConsolidationOverride"]
             )
         )
@@ -116,7 +116,7 @@ def redact_sensitive(value: CustomConsolidationConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.user_preference_consolidation_override
 
         out["userPreferenceConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.user_preference_consolidation_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_consolidation_override._redact_sensitive(
                 value["userPreferenceConsolidationOverride"]
             )
         )
@@ -124,7 +124,7 @@ def redact_sensitive(value: CustomConsolidationConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.episodic_consolidation_override
 
         out["episodicConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_consolidation_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_consolidation_override._redact_sensitive(
                 value["episodicConsolidationOverride"]
             )
         )

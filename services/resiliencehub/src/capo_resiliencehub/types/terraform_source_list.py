@@ -11,21 +11,21 @@ TerraformSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerraformSourceList) -> list:
+def _serialize_json(value: TerraformSourceList) -> list:
     import capo_resiliencehub.types.terraform_source
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.terraform_source.serialize_json(item))
+        out.append(capo_resiliencehub.types.terraform_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TerraformSourceList:
+def _deserialize_json(data: list) -> TerraformSourceList:
     import capo_resiliencehub.types.terraform_source
 
     out: TerraformSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.terraform_source.deserialize_json(item))
+        out.append(capo_resiliencehub.types.terraform_source._deserialize_json(item))
     return out

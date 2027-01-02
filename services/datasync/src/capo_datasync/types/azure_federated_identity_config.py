@@ -17,20 +17,22 @@ class AzureFederatedIdentityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureFederatedIdentityConfig) -> dict:
+def _serialize_aws_json_1_1(value: AzureFederatedIdentityConfig) -> dict:
     out: dict = {}
     if "aws_iam_role" in value:
         out["AwsIamRole"] = value["aws_iam_role"]
     if "azure_oidc" in value:
         import capo_datasync.types.azure_oidc_config
 
-        out["AzureOidc"] = capo_datasync.types.azure_oidc_config.serialize_aws_json_1_1(
-            value["azure_oidc"]
+        out["AzureOidc"] = (
+            capo_datasync.types.azure_oidc_config._serialize_aws_json_1_1(
+                value["azure_oidc"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AzureFederatedIdentityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AzureFederatedIdentityConfig:
     out: AzureFederatedIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("AwsIamRole") is not None:
         out["aws_iam_role"] = data["AwsIamRole"]
@@ -38,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AzureFederatedIdentityConfig:
         import capo_datasync.types.azure_oidc_config
 
         out["azure_oidc"] = (
-            capo_datasync.types.azure_oidc_config.deserialize_aws_json_1_1(
+            capo_datasync.types.azure_oidc_config._deserialize_aws_json_1_1(
                 data["AzureOidc"]
             )
         )
@@ -46,27 +48,27 @@ def deserialize_aws_json_1_1(data: dict) -> AzureFederatedIdentityConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AzureFederatedIdentityConfig) -> dict:
+def _serialize_cbor(value: AzureFederatedIdentityConfig) -> dict:
     out: dict = {}
     if "aws_iam_role" in value:
         out["AwsIamRole"] = value["aws_iam_role"]
     if "azure_oidc" in value:
         import capo_datasync.types.azure_oidc_config
 
-        out["AzureOidc"] = capo_datasync.types.azure_oidc_config.serialize_cbor(
+        out["AzureOidc"] = capo_datasync.types.azure_oidc_config._serialize_cbor(
             value["azure_oidc"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AzureFederatedIdentityConfig:
+def _deserialize_cbor(data: dict) -> AzureFederatedIdentityConfig:
     out: AzureFederatedIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("AwsIamRole") is not None:
         out["aws_iam_role"] = data["AwsIamRole"]
     if data.get("AzureOidc") is not None:
         import capo_datasync.types.azure_oidc_config
 
-        out["azure_oidc"] = capo_datasync.types.azure_oidc_config.deserialize_cbor(
+        out["azure_oidc"] = capo_datasync.types.azure_oidc_config._deserialize_cbor(
             data["AzureOidc"]
         )
     return out

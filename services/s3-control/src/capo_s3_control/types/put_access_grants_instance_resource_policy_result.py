@@ -24,7 +24,7 @@ class PutAccessGrantsInstanceResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutAccessGrantsInstanceResourcePolicyResult:
+def _deserialize_xml(el: Element) -> PutAccessGrantsInstanceResourcePolicyResult:
     out: PutAccessGrantsInstanceResourcePolicyResult = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> PutAccessGrantsInstanceResourcePolicyResult:
     if child_created_at is not None:
         import capo_s3_control.types.creation_timestamp
 
-        out["created_at"] = capo_s3_control.types.creation_timestamp.deserialize_xml(
+        out["created_at"] = capo_s3_control.types.creation_timestamp._deserialize_xml(
             child_created_at
         )
     return out

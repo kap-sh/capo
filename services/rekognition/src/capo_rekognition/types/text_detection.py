@@ -28,14 +28,14 @@ class TextDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextDetection:
+def _deserialize_aws_json_1_1(data: dict) -> TextDetection:
     out: TextDetection = {}  # type: ignore[typeddict-item]
     if data.get("DetectedText") is not None:
         out["detected_text"] = data["DetectedText"]
     if data.get("Type") is not None:
         import capo_rekognition.types.text_types
 
-        out["type"] = capo_rekognition.types.text_types.deserialize_aws_json_1_1(
+        out["type"] = capo_rekognition.types.text_types._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Id") is not None:
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextDetection:
     if data.get("Geometry") is not None:
         import capo_rekognition.types.geometry
 
-        out["geometry"] = capo_rekognition.types.geometry.deserialize_aws_json_1_1(
+        out["geometry"] = capo_rekognition.types.geometry._deserialize_aws_json_1_1(
             data["Geometry"]
         )
     return out

@@ -21,7 +21,7 @@ class UpdateAgentInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentInsightResponse:
+def _deserialize_json(data: dict) -> UpdateAgentInsightResponse:
     out: UpdateAgentInsightResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentInsightId") is not None:
         out["agent_insight_id"] = data["agentInsightId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UpdateAgentInsightResponse:
         import capo_bedrock_agentcore.types.agent_insight_archive_status
 
         out["archive_status"] = (
-            capo_bedrock_agentcore.types.agent_insight_archive_status.deserialize_json(
+            capo_bedrock_agentcore.types.agent_insight_archive_status._deserialize_json(
                 data["archiveStatus"]
             )
         )

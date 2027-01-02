@@ -19,13 +19,13 @@ class UplinkAwsGroundStationAgentEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UplinkAwsGroundStationAgentEndpoint) -> dict:
+def _serialize_json(value: UplinkAwsGroundStationAgentEndpoint) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_groundstation.types.uplink_dataflow_details
 
     out["dataflowDetails"] = (
-        capo_groundstation.types.uplink_dataflow_details.serialize_json(
+        capo_groundstation.types.uplink_dataflow_details._serialize_json(
             value["dataflow_details"]
         )
     )

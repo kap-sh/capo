@@ -11,12 +11,12 @@ AnalysisErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisErrorList:
+def _deserialize_json(data: list) -> AnalysisErrorList:
     import capo_quicksight.types.analysis_error
 
     out: AnalysisErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.analysis_error.deserialize_json(item))
+        out.append(capo_quicksight.types.analysis_error._deserialize_json(item))
     return out

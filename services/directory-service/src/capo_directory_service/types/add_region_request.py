@@ -21,14 +21,14 @@ class AddRegionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddRegionRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddRegionRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RegionName"] = value["region_name"]
     import capo_directory_service.types.directory_vpc_settings
 
     out["VPCSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_aws_json_1_1(
+        capo_directory_service.types.directory_vpc_settings._serialize_aws_json_1_1(
             value["vpc_settings"]
         )
     )
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: AddRegionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddRegionRequest) -> dict:
+def _serialize_cbor(value: AddRegionRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RegionName"] = value["region_name"]
     import capo_directory_service.types.directory_vpc_settings
 
     out["VPCSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_cbor(
+        capo_directory_service.types.directory_vpc_settings._serialize_cbor(
             value["vpc_settings"]
         )
     )

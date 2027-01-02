@@ -54,14 +54,14 @@ class CreateDevEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDevEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDevEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     out["RoleArn"] = value["role_arn"]
     if "security_group_ids" in value:
         import capo_glue.types.string_list
 
-        out["SecurityGroupIds"] = capo_glue.types.string_list.serialize_aws_json_1_1(
+        out["SecurityGroupIds"] = capo_glue.types.string_list._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     if "subnet_id" in value:
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateDevEndpointRequest) -> dict:
     if "public_keys" in value:
         import capo_glue.types.public_keys_list
 
-        out["PublicKeys"] = capo_glue.types.public_keys_list.serialize_aws_json_1_1(
+        out["PublicKeys"] = capo_glue.types.public_keys_list._serialize_aws_json_1_1(
             value["public_keys"]
         )
     if "number_of_nodes" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateDevEndpointRequest) -> dict:
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "glue_version" in value:
@@ -95,11 +95,11 @@ def serialize_aws_json_1_1(value: CreateDevEndpointRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "arguments" in value:
         import capo_glue.types.map_value
 
-        out["Arguments"] = capo_glue.types.map_value.serialize_aws_json_1_1(
+        out["Arguments"] = capo_glue.types.map_value._serialize_aws_json_1_1(
             value["arguments"]
         )
     return out

@@ -19,7 +19,7 @@ class EnableBaselineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnableBaselineOutput:
+def _deserialize_json(data: dict) -> EnableBaselineOutput:
     out: EnableBaselineOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:
         out["operation_identifier"] = data["operationIdentifier"]

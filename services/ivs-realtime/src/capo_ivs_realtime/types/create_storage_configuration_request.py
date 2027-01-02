@@ -22,17 +22,17 @@ class CreateStorageConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStorageConfigurationRequest) -> dict:
+def _serialize_json(value: CreateStorageConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_ivs_realtime.types.s3_storage_configuration
 
-    out["s3"] = capo_ivs_realtime.types.s3_storage_configuration.serialize_json(
+    out["s3"] = capo_ivs_realtime.types.s3_storage_configuration._serialize_json(
         value["s3"]
     )
     if "tags" in value:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._serialize_json(value["tags"])
     return out

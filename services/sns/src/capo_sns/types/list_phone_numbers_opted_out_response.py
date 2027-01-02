@@ -19,13 +19,13 @@ class ListPhoneNumbersOptedOutResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPhoneNumbersOptedOutResponse:
+def _deserialize_query(el: Element) -> ListPhoneNumbersOptedOutResponse:
     out: ListPhoneNumbersOptedOutResponse = {}  # type: ignore[typeddict-item]
     child_phone_numbers = el.find("phoneNumbers")
     if child_phone_numbers is not None:
         import capo_sns.types.phone_number_list
 
-        out["phone_numbers"] = capo_sns.types.phone_number_list.deserialize_query(
+        out["phone_numbers"] = capo_sns.types.phone_number_list._deserialize_query(
             child_phone_numbers
         )
     child_next_token = el.find("nextToken")
@@ -34,12 +34,12 @@ def deserialize_query(el: Element) -> ListPhoneNumbersOptedOutResponse:
     return out
 
 
-def redact_sensitive(value: ListPhoneNumbersOptedOutResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPhoneNumbersOptedOutResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_numbers" in value:
         import capo_sns.types.phone_number_list
 
-        out["phone_numbers"] = capo_sns.types.phone_number_list.redact_sensitive(
+        out["phone_numbers"] = capo_sns.types.phone_number_list._redact_sensitive(
             value["phone_numbers"]
         )
     return out

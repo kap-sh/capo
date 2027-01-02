@@ -27,7 +27,7 @@ class AttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeValue) -> dict:
+def _serialize_aws_json_1_1(value: AttributeValue) -> dict:
     out: dict = {}
     if "s" in value:
         out["S"] = value["s"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AttributeValue) -> dict:
         import capo_gamelift.types.player_attribute_string_list
 
         out["SL"] = (
-            capo_gamelift.types.player_attribute_string_list.serialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_string_list._serialize_aws_json_1_1(
                 value["sl"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_aws_json_1_1(value: AttributeValue) -> dict:
         import capo_gamelift.types.player_attribute_string_double_map
 
         out["SDM"] = (
-            capo_gamelift.types.player_attribute_string_double_map.serialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_string_double_map._serialize_aws_json_1_1(
                 value["sdm"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AttributeValue:
+def _deserialize_aws_json_1_1(data: dict) -> AttributeValue:
     out: AttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("S") is not None:
         out["s"] = data["S"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeValue:
         import capo_gamelift.types.player_attribute_string_list
 
         out["sl"] = (
-            capo_gamelift.types.player_attribute_string_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_string_list._deserialize_aws_json_1_1(
                 data["SL"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeValue:
         import capo_gamelift.types.player_attribute_string_double_map
 
         out["sdm"] = (
-            capo_gamelift.types.player_attribute_string_double_map.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_attribute_string_double_map._deserialize_aws_json_1_1(
                 data["SDM"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttributeValue) -> dict:
+def _serialize_cbor(value: AttributeValue) -> dict:
     out: dict = {}
     if "s" in value:
         out["S"] = value["s"]
@@ -95,21 +95,21 @@ def serialize_cbor(value: AttributeValue) -> dict:
     if "sl" in value:
         import capo_gamelift.types.player_attribute_string_list
 
-        out["SL"] = capo_gamelift.types.player_attribute_string_list.serialize_cbor(
+        out["SL"] = capo_gamelift.types.player_attribute_string_list._serialize_cbor(
             value["sl"]
         )
     if "sdm" in value:
         import capo_gamelift.types.player_attribute_string_double_map
 
         out["SDM"] = (
-            capo_gamelift.types.player_attribute_string_double_map.serialize_cbor(
+            capo_gamelift.types.player_attribute_string_double_map._serialize_cbor(
                 value["sdm"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AttributeValue:
+def _deserialize_cbor(data: dict) -> AttributeValue:
     out: AttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("S") is not None:
         out["s"] = data["S"]
@@ -118,14 +118,14 @@ def deserialize_cbor(data: dict) -> AttributeValue:
     if data.get("SL") is not None:
         import capo_gamelift.types.player_attribute_string_list
 
-        out["sl"] = capo_gamelift.types.player_attribute_string_list.deserialize_cbor(
+        out["sl"] = capo_gamelift.types.player_attribute_string_list._deserialize_cbor(
             data["SL"]
         )
     if data.get("SDM") is not None:
         import capo_gamelift.types.player_attribute_string_double_map
 
         out["sdm"] = (
-            capo_gamelift.types.player_attribute_string_double_map.deserialize_cbor(
+            capo_gamelift.types.player_attribute_string_double_map._deserialize_cbor(
                 data["SDM"]
             )
         )

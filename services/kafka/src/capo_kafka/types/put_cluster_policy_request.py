@@ -18,7 +18,7 @@ class PutClusterPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutClusterPolicyRequest) -> dict:
+def _serialize_json(value: PutClusterPolicyRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]

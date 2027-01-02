@@ -32,7 +32,7 @@ class GetSystemTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSystemTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSystemTableResponse:
     out: GetSystemTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("SystemTableType") is not None:
         out["system_table_type"] = data["SystemTableType"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSystemTableResponse:
         import capo_glue.types.system_table_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_glue.types.system_table_encryption_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.system_table_encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSystemTableResponse:
         import capo_glue.types.system_tables_configuration_map
 
         out["additional_configuration"] = (
-            capo_glue.types.system_tables_configuration_map.deserialize_aws_json_1_1(
+            capo_glue.types.system_tables_configuration_map._deserialize_aws_json_1_1(
                 data["AdditionalConfiguration"]
             )
         )

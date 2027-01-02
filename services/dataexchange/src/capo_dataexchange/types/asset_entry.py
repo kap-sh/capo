@@ -39,7 +39,7 @@ class AssetEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetEntry:
+def _deserialize_json(data: dict) -> AssetEntry:
     out: AssetEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AssetEntry:
     if data.get("AssetDetails") is not None:
         import capo_dataexchange.types.asset_details
 
-        out["asset_details"] = capo_dataexchange.types.asset_details.deserialize_json(
+        out["asset_details"] = capo_dataexchange.types.asset_details._deserialize_json(
             data["AssetDetails"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AssetEntry:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> AssetEntry:
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

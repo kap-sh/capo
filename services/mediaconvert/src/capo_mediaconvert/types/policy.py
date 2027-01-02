@@ -18,47 +18,47 @@ class Policy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Policy) -> dict:
+def _serialize_json(value: Policy) -> dict:
     out: dict = {}
     if "http_inputs" in value:
         import capo_mediaconvert.types.input_policy
 
-        out["httpInputs"] = capo_mediaconvert.types.input_policy.serialize_json(
+        out["httpInputs"] = capo_mediaconvert.types.input_policy._serialize_json(
             value["http_inputs"]
         )
     if "https_inputs" in value:
         import capo_mediaconvert.types.input_policy
 
-        out["httpsInputs"] = capo_mediaconvert.types.input_policy.serialize_json(
+        out["httpsInputs"] = capo_mediaconvert.types.input_policy._serialize_json(
             value["https_inputs"]
         )
     if "s3_inputs" in value:
         import capo_mediaconvert.types.input_policy
 
-        out["s3Inputs"] = capo_mediaconvert.types.input_policy.serialize_json(
+        out["s3Inputs"] = capo_mediaconvert.types.input_policy._serialize_json(
             value["s3_inputs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Policy:
+def _deserialize_json(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("httpInputs") is not None:
         import capo_mediaconvert.types.input_policy
 
-        out["http_inputs"] = capo_mediaconvert.types.input_policy.deserialize_json(
+        out["http_inputs"] = capo_mediaconvert.types.input_policy._deserialize_json(
             data["httpInputs"]
         )
     if data.get("httpsInputs") is not None:
         import capo_mediaconvert.types.input_policy
 
-        out["https_inputs"] = capo_mediaconvert.types.input_policy.deserialize_json(
+        out["https_inputs"] = capo_mediaconvert.types.input_policy._deserialize_json(
             data["httpsInputs"]
         )
     if data.get("s3Inputs") is not None:
         import capo_mediaconvert.types.input_policy
 
-        out["s3_inputs"] = capo_mediaconvert.types.input_policy.deserialize_json(
+        out["s3_inputs"] = capo_mediaconvert.types.input_policy._deserialize_json(
             data["s3Inputs"]
         )
     return out

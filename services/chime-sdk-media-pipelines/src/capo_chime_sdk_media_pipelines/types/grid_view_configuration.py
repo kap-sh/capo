@@ -44,12 +44,12 @@ class GridViewConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridViewConfiguration) -> dict:
+def _serialize_json(value: GridViewConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.content_share_layout_option
 
     out["ContentShareLayout"] = (
-        capo_chime_sdk_media_pipelines.types.content_share_layout_option.serialize_json(
+        capo_chime_sdk_media_pipelines.types.content_share_layout_option._serialize_json(
             value["content_share_layout"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.presenter_only_configuration
 
         out["PresenterOnlyConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.presenter_only_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.presenter_only_configuration._serialize_json(
                 value["presenter_only_configuration"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration
 
         out["ActiveSpeakerOnlyConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration._serialize_json(
                 value["active_speaker_only_configuration"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration
 
         out["HorizontalLayoutConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration._serialize_json(
                 value["horizontal_layout_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.vertical_layout_configuration
 
         out["VerticalLayoutConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.vertical_layout_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.vertical_layout_configuration._serialize_json(
                 value["vertical_layout_configuration"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.video_attribute
 
         out["VideoAttribute"] = (
-            capo_chime_sdk_media_pipelines.types.video_attribute.serialize_json(
+            capo_chime_sdk_media_pipelines.types.video_attribute._serialize_json(
                 value["video_attribute"]
             )
         )
@@ -97,20 +97,20 @@ def serialize_json(value: GridViewConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.canvas_orientation
 
         out["CanvasOrientation"] = (
-            capo_chime_sdk_media_pipelines.types.canvas_orientation.serialize_json(
+            capo_chime_sdk_media_pipelines.types.canvas_orientation._serialize_json(
                 value["canvas_orientation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GridViewConfiguration:
+def _deserialize_json(data: dict) -> GridViewConfiguration:
     out: GridViewConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContentShareLayout") is not None:
         import capo_chime_sdk_media_pipelines.types.content_share_layout_option
 
         out["content_share_layout"] = (
-            capo_chime_sdk_media_pipelines.types.content_share_layout_option.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_share_layout_option._deserialize_json(
                 data["ContentShareLayout"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.presenter_only_configuration
 
         out["presenter_only_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.presenter_only_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.presenter_only_configuration._deserialize_json(
                 data["PresenterOnlyConfiguration"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration
 
         out["active_speaker_only_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.active_speaker_only_configuration._deserialize_json(
                 data["ActiveSpeakerOnlyConfiguration"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration
 
         out["horizontal_layout_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.horizontal_layout_configuration._deserialize_json(
                 data["HorizontalLayoutConfiguration"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.vertical_layout_configuration
 
         out["vertical_layout_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.vertical_layout_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.vertical_layout_configuration._deserialize_json(
                 data["VerticalLayoutConfiguration"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.video_attribute
 
         out["video_attribute"] = (
-            capo_chime_sdk_media_pipelines.types.video_attribute.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.video_attribute._deserialize_json(
                 data["VideoAttribute"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> GridViewConfiguration:
         import capo_chime_sdk_media_pipelines.types.canvas_orientation
 
         out["canvas_orientation"] = (
-            capo_chime_sdk_media_pipelines.types.canvas_orientation.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.canvas_orientation._deserialize_json(
                 data["CanvasOrientation"]
             )
         )

@@ -13,7 +13,9 @@ TemplateVariableSubstitutionMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: TemplateVariableSubstitutionMap) -> dict:
+def _serialize_aws_json_1_0(
+    input_to_serialize: TemplateVariableSubstitutionMap,
+) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

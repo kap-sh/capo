@@ -14,7 +14,7 @@ class GetResolverRuleAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverRuleAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResolverRuleAssociationRequest) -> dict:
     out: dict = {}
     out["ResolverRuleAssociationId"] = value["resolver_rule_association_id"]
     return out

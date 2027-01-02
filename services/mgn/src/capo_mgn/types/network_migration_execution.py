@@ -41,7 +41,7 @@ class NetworkMigrationExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationExecution:
+def _deserialize_json(data: dict) -> NetworkMigrationExecution:
     out: NetworkMigrationExecution = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:
         out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
@@ -56,23 +56,23 @@ def deserialize_json(data: dict) -> NetworkMigrationExecution:
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["updated_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: NetworkMigrationExecution) -> dict[str, Any]:
+def _redact_sensitive(value: NetworkMigrationExecution) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

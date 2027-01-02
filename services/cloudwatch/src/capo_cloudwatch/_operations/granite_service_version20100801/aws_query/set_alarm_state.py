@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidFormat":
-            raise capo_cloudwatch.errors.invalid_format_fault.InvalidFormatFault.from_query(
+            raise capo_cloudwatch.errors.invalid_format_fault.InvalidFormatFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound.from_query(
+            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetAlarmState"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.set_alarm_state_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.set_alarm_state_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

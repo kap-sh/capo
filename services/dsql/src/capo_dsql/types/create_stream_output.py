@@ -32,7 +32,7 @@ class CreateStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStreamOutput:
+def _deserialize_json(data: dict) -> CreateStreamOutput:
     out: CreateStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("clusterIdentifier") is not None:
         out["cluster_identifier"] = data["clusterIdentifier"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CreateStreamOutput:
     if data.get("status") is not None:
         import capo_dsql.types.stream_status
 
-        out["status"] = capo_dsql.types.stream_status.deserialize_json(data["status"])
+        out["status"] = capo_dsql.types.stream_status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CreateStreamOutput:
     if data.get("creationTime") is not None:
         import capo_dsql.types.stream_creation_time
 
-        out["creation_time"] = capo_dsql.types.stream_creation_time.deserialize_json(
+        out["creation_time"] = capo_dsql.types.stream_creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CreateStreamOutput:
     if data.get("ordering") is not None:
         import capo_dsql.types.stream_ordering
 
-        out["ordering"] = capo_dsql.types.stream_ordering.deserialize_json(
+        out["ordering"] = capo_dsql.types.stream_ordering._deserialize_json(
             data["ordering"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CreateStreamOutput:
     if data.get("format") is not None:
         import capo_dsql.types.stream_format
 
-        out["format"] = capo_dsql.types.stream_format.deserialize_json(data["format"])
+        out["format"] = capo_dsql.types.stream_format._deserialize_json(data["format"])
     else:
         import typing
 

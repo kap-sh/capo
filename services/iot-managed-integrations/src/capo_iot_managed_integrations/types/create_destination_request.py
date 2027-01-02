@@ -36,13 +36,13 @@ class CreateDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDestinationRequest) -> dict:
+def _serialize_json(value: CreateDestinationRequest) -> dict:
     out: dict = {}
     out["DeliveryDestinationArn"] = value["delivery_destination_arn"]
     import capo_iot_managed_integrations.types.delivery_destination_type
 
     out["DeliveryDestinationType"] = (
-        capo_iot_managed_integrations.types.delivery_destination_type.serialize_json(
+        capo_iot_managed_integrations.types.delivery_destination_type._serialize_json(
             value["delivery_destination_type"]
         )
     )
@@ -55,13 +55,13 @@ def serialize_json(value: CreateDestinationRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDestinationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDestinationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

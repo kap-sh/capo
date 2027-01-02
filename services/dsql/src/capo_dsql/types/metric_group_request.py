@@ -14,11 +14,11 @@ class MetricGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricGroupRequest) -> dict:
+def _serialize_json(value: MetricGroupRequest) -> dict:
     out: dict = {}
     import capo_dsql.types.metric_group
 
-    out["metricGroup"] = capo_dsql.types.metric_group.serialize_json(
+    out["metricGroup"] = capo_dsql.types.metric_group._serialize_json(
         value["metric_group"]
     )
     return out

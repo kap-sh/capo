@@ -11,7 +11,7 @@ FlowTraceNodeInputExecutionChain: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowTraceNodeInputExecutionChain:
+def _deserialize_json(data: list) -> FlowTraceNodeInputExecutionChain:
     import capo_bedrock_agent_runtime.types.flow_trace_node_input_execution_chain_item
 
     out: FlowTraceNodeInputExecutionChain = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FlowTraceNodeInputExecutionChain:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_trace_node_input_execution_chain_item.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_trace_node_input_execution_chain_item._deserialize_json(
                 item
             )
         )

@@ -18,7 +18,7 @@ class AnalysisLoadBalancerListener(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisLoadBalancerListener:
+def _deserialize_ec2_query(el: Element) -> AnalysisLoadBalancerListener:
     out: AnalysisLoadBalancerListener = {}  # type: ignore[typeddict-item]
     child_load_balancer_port = el.find("loadBalancerPort")
     if child_load_balancer_port is not None:

@@ -9,21 +9,21 @@ fieldList: TypeAlias = list["capo_data_pipeline.types.field.Field"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: fieldList) -> list:
+def _serialize_aws_json_1_1(value: fieldList) -> list:
     import capo_data_pipeline.types.field
 
     out: list = []
     for item in value:
-        out.append(capo_data_pipeline.types.field.serialize_aws_json_1_1(item))
+        out.append(capo_data_pipeline.types.field._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> fieldList:
+def _deserialize_aws_json_1_1(data: list) -> fieldList:
     import capo_data_pipeline.types.field
 
     out: fieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_data_pipeline.types.field.deserialize_aws_json_1_1(item))
+        out.append(capo_data_pipeline.types.field._deserialize_aws_json_1_1(item))
     return out

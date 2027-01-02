@@ -20,7 +20,7 @@ class ContinuousDeploymentSingleWeightConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ContinuousDeploymentSingleWeightConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -36,12 +36,12 @@ def serialize_xml(
     if "session_stickiness_config" in value:
         import capo_cloudfront.types.session_stickiness_config
 
-        capo_cloudfront.types.session_stickiness_config.serialize_xml(
+        capo_cloudfront.types.session_stickiness_config._serialize_xml(
             value["session_stickiness_config"], el, "SessionStickinessConfig"
         )
 
 
-def deserialize_xml(el: Element) -> ContinuousDeploymentSingleWeightConfig:
+def _deserialize_xml(el: Element) -> ContinuousDeploymentSingleWeightConfig:
     out: ContinuousDeploymentSingleWeightConfig = {}  # type: ignore[typeddict-item]
     child_weight = el.find("Weight")
     if child_weight is not None:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> ContinuousDeploymentSingleWeightConfig:
         import capo_cloudfront.types.session_stickiness_config
 
         out["session_stickiness_config"] = (
-            capo_cloudfront.types.session_stickiness_config.deserialize_xml(
+            capo_cloudfront.types.session_stickiness_config._deserialize_xml(
                 child_session_stickiness_config
             )
         )

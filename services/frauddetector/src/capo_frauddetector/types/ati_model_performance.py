@@ -14,7 +14,7 @@ class ATIModelPerformance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ATIModelPerformance:
+def _deserialize_aws_json_1_1(data: dict) -> ATIModelPerformance:
     out: ATIModelPerformance = {}  # type: ignore[typeddict-item]
     if data.get("asi") is not None:
         out["asi"] = float(data["asi"])

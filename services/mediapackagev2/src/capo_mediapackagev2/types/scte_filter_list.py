@@ -9,21 +9,21 @@ ScteFilterList: TypeAlias = list["capo_mediapackagev2.types.scte_filter.ScteFilt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScteFilterList) -> list:
+def _serialize_json(value: ScteFilterList) -> list:
     import capo_mediapackagev2.types.scte_filter
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackagev2.types.scte_filter.serialize_json(item))
+        out.append(capo_mediapackagev2.types.scte_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ScteFilterList:
+def _deserialize_json(data: list) -> ScteFilterList:
     import capo_mediapackagev2.types.scte_filter
 
     out: ScteFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackagev2.types.scte_filter.deserialize_json(item))
+        out.append(capo_mediapackagev2.types.scte_filter._deserialize_json(item))
     return out

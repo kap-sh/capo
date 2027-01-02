@@ -81,7 +81,7 @@ class GetEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnvironmentResponse:
+def _deserialize_json(data: dict) -> GetEnvironmentResponse:
     out: GetEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> GetEnvironmentResponse:
     if data.get("subnetIds") is not None:
         import capo_m2.types.string50_list
 
-        out["subnet_ids"] = capo_m2.types.string50_list.deserialize_json(
+        out["subnet_ids"] = capo_m2.types.string50_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> GetEnvironmentResponse:
     if data.get("securityGroupIds") is not None:
         import capo_m2.types.string50_list
 
-        out["security_group_ids"] = capo_m2.types.string50_list.deserialize_json(
+        out["security_group_ids"] = capo_m2.types.string50_list._deserialize_json(
             data["securityGroupIds"]
         )
     else:
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> GetEnvironmentResponse:
     if data.get("creationTime") is not None:
         import capo_m2.types.timestamp
 
-        out["creation_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_m2.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -149,19 +149,19 @@ def deserialize_json(data: dict) -> GetEnvironmentResponse:
         import capo_m2.types.storage_configuration_list
 
         out["storage_configurations"] = (
-            capo_m2.types.storage_configuration_list.deserialize_json(
+            capo_m2.types.storage_configuration_list._deserialize_json(
                 data["storageConfigurations"]
             )
         )
     if data.get("tags") is not None:
         import capo_m2.types.tag_map
 
-        out["tags"] = capo_m2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_m2.types.tag_map._deserialize_json(data["tags"])
     if data.get("highAvailabilityConfig") is not None:
         import capo_m2.types.high_availability_config
 
         out["high_availability_config"] = (
-            capo_m2.types.high_availability_config.deserialize_json(
+            capo_m2.types.high_availability_config._deserialize_json(
                 data["highAvailabilityConfig"]
             )
         )
@@ -180,8 +180,10 @@ def deserialize_json(data: dict) -> GetEnvironmentResponse:
     if data.get("pendingMaintenance") is not None:
         import capo_m2.types.pending_maintenance
 
-        out["pending_maintenance"] = capo_m2.types.pending_maintenance.deserialize_json(
-            data["pendingMaintenance"]
+        out["pending_maintenance"] = (
+            capo_m2.types.pending_maintenance._deserialize_json(
+                data["pendingMaintenance"]
+            )
         )
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

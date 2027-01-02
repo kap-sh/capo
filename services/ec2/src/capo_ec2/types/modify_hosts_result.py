@@ -21,13 +21,13 @@ class ModifyHostsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyHostsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyHostsResult:
     out: ModifyHostsResult = {}  # type: ignore[typeddict-item]
     child_successful = el.find("successful")
     if child_successful is not None:
         import capo_ec2.types.response_host_id_list
 
-        out["successful"] = capo_ec2.types.response_host_id_list.deserialize_ec2_query(
+        out["successful"] = capo_ec2.types.response_host_id_list._deserialize_ec2_query(
             child_successful
         )
     child_unsuccessful = el.find("unsuccessful")
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> ModifyHostsResult:
         import capo_ec2.types.unsuccessful_item_list
 
         out["unsuccessful"] = (
-            capo_ec2.types.unsuccessful_item_list.deserialize_ec2_query(
+            capo_ec2.types.unsuccessful_item_list._deserialize_ec2_query(
                 child_unsuccessful
             )
         )

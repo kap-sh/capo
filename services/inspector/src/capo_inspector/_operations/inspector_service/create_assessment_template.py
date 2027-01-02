@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_inspector.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_inspector.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_inspector.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_inspector.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_inspector.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_inspector.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_inspector.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_inspector.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchEntityException":
-            raise capo_inspector.errors.no_such_entity_exception.NoSuchEntityException.from_aws_json_1_1(
+            raise capo_inspector.errors.no_such_entity_exception.NoSuchEntityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceTemporarilyUnavailableException":
-            raise capo_inspector.errors.service_temporarily_unavailable_exception.ServiceTemporarilyUnavailableException.from_aws_json_1_1(
+            raise capo_inspector.errors.service_temporarily_unavailable_exception.ServiceTemporarilyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse:
-    out: capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse = capo_inspector.types.create_assessment_template_response.deserialize_aws_json_1_1(
+    out: capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse = capo_inspector.types.create_assessment_template_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -75,7 +75,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse:
-    out: capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse = capo_inspector.types.create_assessment_template_response.deserialize_aws_json_1_1(
+    out: capo_inspector.types.create_assessment_template_response.CreateAssessmentTemplateResponse = capo_inspector.types.create_assessment_template_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "InspectorService.CreateAssessmentTemplate"
     body: bytes | None = json.dumps(
-        capo_inspector.types.create_assessment_template_request.serialize_aws_json_1_1(
+        capo_inspector.types.create_assessment_template_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -18,13 +18,13 @@ class DifferentialPrivacyPrivacyBudgetAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DifferentialPrivacyPrivacyBudgetAggregation:
+def _deserialize_json(data: dict) -> DifferentialPrivacyPrivacyBudgetAggregation:
     out: DifferentialPrivacyPrivacyBudgetAggregation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cleanrooms.types.differential_privacy_aggregation_type
 
         out["type"] = (
-            capo_cleanrooms.types.differential_privacy_aggregation_type.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_aggregation_type._deserialize_json(
                 data["type"]
             )
         )

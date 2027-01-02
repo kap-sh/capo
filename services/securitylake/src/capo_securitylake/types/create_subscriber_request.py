@@ -30,11 +30,11 @@ class CreateSubscriberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriberRequest) -> dict:
+def _serialize_json(value: CreateSubscriberRequest) -> dict:
     out: dict = {}
     import capo_securitylake.types.aws_identity
 
-    out["subscriberIdentity"] = capo_securitylake.types.aws_identity.serialize_json(
+    out["subscriberIdentity"] = capo_securitylake.types.aws_identity._serialize_json(
         value["subscriber_identity"]
     )
     out["subscriberName"] = value["subscriber_name"]
@@ -42,17 +42,17 @@ def serialize_json(value: CreateSubscriberRequest) -> dict:
         out["subscriberDescription"] = value["subscriber_description"]
     import capo_securitylake.types.log_source_resource_list
 
-    out["sources"] = capo_securitylake.types.log_source_resource_list.serialize_json(
+    out["sources"] = capo_securitylake.types.log_source_resource_list._serialize_json(
         value["sources"]
     )
     if "access_types" in value:
         import capo_securitylake.types.access_type_list
 
-        out["accessTypes"] = capo_securitylake.types.access_type_list.serialize_json(
+        out["accessTypes"] = capo_securitylake.types.access_type_list._serialize_json(
             value["access_types"]
         )
     if "tags" in value:
         import capo_securitylake.types.tag_list
 
-        out["tags"] = capo_securitylake.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_securitylake.types.tag_list._serialize_json(value["tags"])
     return out

@@ -38,13 +38,13 @@ class UpdateDataTableAttributeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataTableAttributeRequest) -> dict:
+def _serialize_json(value: UpdateDataTableAttributeRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_connect.types.data_table_attribute_value_type
 
     out["ValueType"] = (
-        capo_connect.types.data_table_attribute_value_type.serialize_json(
+        capo_connect.types.data_table_attribute_value_type._serialize_json(
             value["value_type"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateDataTableAttributeRequest) -> dict:
     if "validation" in value:
         import capo_connect.types.validation
 
-        out["Validation"] = capo_connect.types.validation.serialize_json(
+        out["Validation"] = capo_connect.types.validation._serialize_json(
             value["validation"]
         )
     return out

@@ -12,7 +12,7 @@ GenericMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GenericMap:
+def _deserialize_aws_json_1_0(data: dict) -> GenericMap:
     out: GenericMap = {}
     for key, value in data.items():
         if value is None:

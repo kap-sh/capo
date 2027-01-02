@@ -16,13 +16,13 @@ class GetFoundationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFoundationModelResponse:
+def _deserialize_json(data: dict) -> GetFoundationModelResponse:
     out: GetFoundationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelDetails") is not None:
         import capo_bedrock.types.foundation_model_details
 
         out["model_details"] = (
-            capo_bedrock.types.foundation_model_details.deserialize_json(
+            capo_bedrock.types.foundation_model_details._deserialize_json(
                 data["modelDetails"]
             )
         )

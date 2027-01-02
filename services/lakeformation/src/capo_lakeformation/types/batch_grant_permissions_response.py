@@ -16,13 +16,13 @@ class BatchGrantPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGrantPermissionsResponse:
+def _deserialize_json(data: dict) -> BatchGrantPermissionsResponse:
     out: BatchGrantPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:
         import capo_lakeformation.types.batch_permissions_failure_list
 
         out["failures"] = (
-            capo_lakeformation.types.batch_permissions_failure_list.deserialize_json(
+            capo_lakeformation.types.batch_permissions_failure_list._deserialize_json(
                 data["Failures"]
             )
         )

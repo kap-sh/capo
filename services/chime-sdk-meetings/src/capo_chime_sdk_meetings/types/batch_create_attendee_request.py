@@ -17,25 +17,25 @@ class BatchCreateAttendeeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateAttendeeRequest) -> dict:
+def _serialize_json(value: BatchCreateAttendeeRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.create_attendee_request_item_list
 
     out["Attendees"] = (
-        capo_chime_sdk_meetings.types.create_attendee_request_item_list.serialize_json(
+        capo_chime_sdk_meetings.types.create_attendee_request_item_list._serialize_json(
             value["attendees"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchCreateAttendeeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateAttendeeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attendees" in value:
         import capo_chime_sdk_meetings.types.create_attendee_request_item_list
 
         out["attendees"] = (
-            capo_chime_sdk_meetings.types.create_attendee_request_item_list.redact_sensitive(
+            capo_chime_sdk_meetings.types.create_attendee_request_item_list._redact_sensitive(
                 value["attendees"]
             )
         )

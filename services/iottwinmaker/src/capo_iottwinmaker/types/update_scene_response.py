@@ -14,12 +14,12 @@ class UpdateSceneResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSceneResponse:
+def _deserialize_json(data: dict) -> UpdateSceneResponse:
     out: UpdateSceneResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:

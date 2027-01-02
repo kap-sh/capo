@@ -16,26 +16,26 @@ class GetChannelContractResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetChannelContractResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetChannelContractResponse:
     out: GetChannelContractResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelContractDetail") is not None:
         import capo_partnercentral_channel.types.channel_contract_detail
 
         out["channel_contract_detail"] = (
-            capo_partnercentral_channel.types.channel_contract_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_detail._deserialize_aws_json_1_0(
                 data["channelContractDetail"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetChannelContractResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetChannelContractResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_contract_detail" in value:
         import capo_partnercentral_channel.types.channel_contract_detail
 
         out["channel_contract_detail"] = (
-            capo_partnercentral_channel.types.channel_contract_detail.redact_sensitive(
+            capo_partnercentral_channel.types.channel_contract_detail._redact_sensitive(
                 value["channel_contract_detail"]
             )
         )

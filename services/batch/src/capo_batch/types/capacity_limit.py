@@ -17,7 +17,7 @@ class CapacityLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityLimit) -> dict:
+def _serialize_json(value: CapacityLimit) -> dict:
     out: dict = {}
     if "max_capacity" in value:
         out["maxCapacity"] = value["max_capacity"]
@@ -26,7 +26,7 @@ def serialize_json(value: CapacityLimit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityLimit:
+def _deserialize_json(data: dict) -> CapacityLimit:
     out: CapacityLimit = {}  # type: ignore[typeddict-item]
     if data.get("maxCapacity") is not None:
         out["max_capacity"] = data["maxCapacity"]

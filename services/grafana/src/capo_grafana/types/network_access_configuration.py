@@ -17,25 +17,25 @@ class NetworkAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkAccessConfiguration) -> dict:
+def _serialize_json(value: NetworkAccessConfiguration) -> dict:
     out: dict = {}
     import capo_grafana.types.prefix_list_ids
 
-    out["prefixListIds"] = capo_grafana.types.prefix_list_ids.serialize_json(
+    out["prefixListIds"] = capo_grafana.types.prefix_list_ids._serialize_json(
         value["prefix_list_ids"]
     )
     import capo_grafana.types.vpce_ids
 
-    out["vpceIds"] = capo_grafana.types.vpce_ids.serialize_json(value["vpce_ids"])
+    out["vpceIds"] = capo_grafana.types.vpce_ids._serialize_json(value["vpce_ids"])
     return out
 
 
-def deserialize_json(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_json(data: dict) -> NetworkAccessConfiguration:
     out: NetworkAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("prefixListIds") is not None:
         import capo_grafana.types.prefix_list_ids
 
-        out["prefix_list_ids"] = capo_grafana.types.prefix_list_ids.deserialize_json(
+        out["prefix_list_ids"] = capo_grafana.types.prefix_list_ids._deserialize_json(
             data["prefixListIds"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> NetworkAccessConfiguration:
     if data.get("vpceIds") is not None:
         import capo_grafana.types.vpce_ids
 
-        out["vpce_ids"] = capo_grafana.types.vpce_ids.deserialize_json(data["vpceIds"])
+        out["vpce_ids"] = capo_grafana.types.vpce_ids._deserialize_json(data["vpceIds"])
     else:
         out["vpce_ids"] = []
     return out

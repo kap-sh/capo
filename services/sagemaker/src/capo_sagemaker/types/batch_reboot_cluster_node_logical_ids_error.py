@@ -24,7 +24,7 @@ class BatchRebootClusterNodeLogicalIdsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchRebootClusterNodeLogicalIdsError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchRebootClusterNodeLogicalIdsError:
     out: BatchRebootClusterNodeLogicalIdsError = {}  # type: ignore[typeddict-item]
     if data.get("NodeLogicalId") is not None:
         out["node_logical_id"] = data["NodeLogicalId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchRebootClusterNodeLogicalIdsErro
         import capo_sagemaker.types.batch_reboot_cluster_nodes_error_code
 
         out["error_code"] = (
-            capo_sagemaker.types.batch_reboot_cluster_nodes_error_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_reboot_cluster_nodes_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )

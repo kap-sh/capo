@@ -27,7 +27,7 @@ class KinesisDataStreamDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KinesisDataStreamDestination:
+def _deserialize_aws_json_1_0(data: dict) -> KinesisDataStreamDestination:
     out: KinesisDataStreamDestination = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> KinesisDataStreamDestination:
         import capo_dynamodb.types.destination_status
 
         out["destination_status"] = (
-            capo_dynamodb.types.destination_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.destination_status._deserialize_aws_json_1_0(
                 data["DestinationStatus"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> KinesisDataStreamDestination:
         import capo_dynamodb.types.approximate_creation_date_time_precision
 
         out["approximate_creation_date_time_precision"] = (
-            capo_dynamodb.types.approximate_creation_date_time_precision.deserialize_aws_json_1_0(
+            capo_dynamodb.types.approximate_creation_date_time_precision._deserialize_aws_json_1_0(
                 data["ApproximateCreationDateTimePrecision"]
             )
         )

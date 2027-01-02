@@ -157,12 +157,12 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Event:
+def _deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:
         import capo_lambda.types.event_type
 
-        out["event_type"] = capo_lambda.types.event_type.deserialize_json(
+        out["event_type"] = capo_lambda.types.event_type._deserialize_json(
             data["EventType"]
         )
     if data.get("SubType") is not None:
@@ -178,8 +178,10 @@ def deserialize_json(data: dict) -> Event:
     if data.get("EventTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["event_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["EventTimestamp"]
+        out["event_timestamp"] = (
+            capo_lambda.types.execution_timestamp._deserialize_json(
+                data["EventTimestamp"]
+            )
         )
     if data.get("ParentId") is not None:
         out["parent_id"] = data["ParentId"]
@@ -187,7 +189,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_started_details
 
         out["execution_started_details"] = (
-            capo_lambda.types.execution_started_details.deserialize_json(
+            capo_lambda.types.execution_started_details._deserialize_json(
                 data["ExecutionStartedDetails"]
             )
         )
@@ -195,7 +197,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_succeeded_details
 
         out["execution_succeeded_details"] = (
-            capo_lambda.types.execution_succeeded_details.deserialize_json(
+            capo_lambda.types.execution_succeeded_details._deserialize_json(
                 data["ExecutionSucceededDetails"]
             )
         )
@@ -203,7 +205,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_failed_details
 
         out["execution_failed_details"] = (
-            capo_lambda.types.execution_failed_details.deserialize_json(
+            capo_lambda.types.execution_failed_details._deserialize_json(
                 data["ExecutionFailedDetails"]
             )
         )
@@ -211,7 +213,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_timed_out_details
 
         out["execution_timed_out_details"] = (
-            capo_lambda.types.execution_timed_out_details.deserialize_json(
+            capo_lambda.types.execution_timed_out_details._deserialize_json(
                 data["ExecutionTimedOutDetails"]
             )
         )
@@ -219,7 +221,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_stopped_details
 
         out["execution_stopped_details"] = (
-            capo_lambda.types.execution_stopped_details.deserialize_json(
+            capo_lambda.types.execution_stopped_details._deserialize_json(
                 data["ExecutionStoppedDetails"]
             )
         )
@@ -227,7 +229,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.context_started_details
 
         out["context_started_details"] = (
-            capo_lambda.types.context_started_details.deserialize_json(
+            capo_lambda.types.context_started_details._deserialize_json(
                 data["ContextStartedDetails"]
             )
         )
@@ -235,7 +237,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.context_succeeded_details
 
         out["context_succeeded_details"] = (
-            capo_lambda.types.context_succeeded_details.deserialize_json(
+            capo_lambda.types.context_succeeded_details._deserialize_json(
                 data["ContextSucceededDetails"]
             )
         )
@@ -243,7 +245,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.context_failed_details
 
         out["context_failed_details"] = (
-            capo_lambda.types.context_failed_details.deserialize_json(
+            capo_lambda.types.context_failed_details._deserialize_json(
                 data["ContextFailedDetails"]
             )
         )
@@ -251,7 +253,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.wait_started_details
 
         out["wait_started_details"] = (
-            capo_lambda.types.wait_started_details.deserialize_json(
+            capo_lambda.types.wait_started_details._deserialize_json(
                 data["WaitStartedDetails"]
             )
         )
@@ -259,7 +261,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.wait_succeeded_details
 
         out["wait_succeeded_details"] = (
-            capo_lambda.types.wait_succeeded_details.deserialize_json(
+            capo_lambda.types.wait_succeeded_details._deserialize_json(
                 data["WaitSucceededDetails"]
             )
         )
@@ -267,7 +269,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.wait_cancelled_details
 
         out["wait_cancelled_details"] = (
-            capo_lambda.types.wait_cancelled_details.deserialize_json(
+            capo_lambda.types.wait_cancelled_details._deserialize_json(
                 data["WaitCancelledDetails"]
             )
         )
@@ -275,7 +277,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.step_started_details
 
         out["step_started_details"] = (
-            capo_lambda.types.step_started_details.deserialize_json(
+            capo_lambda.types.step_started_details._deserialize_json(
                 data["StepStartedDetails"]
             )
         )
@@ -283,7 +285,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.step_succeeded_details
 
         out["step_succeeded_details"] = (
-            capo_lambda.types.step_succeeded_details.deserialize_json(
+            capo_lambda.types.step_succeeded_details._deserialize_json(
                 data["StepSucceededDetails"]
             )
         )
@@ -291,7 +293,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.step_failed_details
 
         out["step_failed_details"] = (
-            capo_lambda.types.step_failed_details.deserialize_json(
+            capo_lambda.types.step_failed_details._deserialize_json(
                 data["StepFailedDetails"]
             )
         )
@@ -299,7 +301,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.chained_invoke_started_details
 
         out["chained_invoke_started_details"] = (
-            capo_lambda.types.chained_invoke_started_details.deserialize_json(
+            capo_lambda.types.chained_invoke_started_details._deserialize_json(
                 data["ChainedInvokeStartedDetails"]
             )
         )
@@ -307,7 +309,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.chained_invoke_succeeded_details
 
         out["chained_invoke_succeeded_details"] = (
-            capo_lambda.types.chained_invoke_succeeded_details.deserialize_json(
+            capo_lambda.types.chained_invoke_succeeded_details._deserialize_json(
                 data["ChainedInvokeSucceededDetails"]
             )
         )
@@ -315,7 +317,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.chained_invoke_failed_details
 
         out["chained_invoke_failed_details"] = (
-            capo_lambda.types.chained_invoke_failed_details.deserialize_json(
+            capo_lambda.types.chained_invoke_failed_details._deserialize_json(
                 data["ChainedInvokeFailedDetails"]
             )
         )
@@ -323,7 +325,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.chained_invoke_timed_out_details
 
         out["chained_invoke_timed_out_details"] = (
-            capo_lambda.types.chained_invoke_timed_out_details.deserialize_json(
+            capo_lambda.types.chained_invoke_timed_out_details._deserialize_json(
                 data["ChainedInvokeTimedOutDetails"]
             )
         )
@@ -331,7 +333,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.chained_invoke_stopped_details
 
         out["chained_invoke_stopped_details"] = (
-            capo_lambda.types.chained_invoke_stopped_details.deserialize_json(
+            capo_lambda.types.chained_invoke_stopped_details._deserialize_json(
                 data["ChainedInvokeStoppedDetails"]
             )
         )
@@ -339,7 +341,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.callback_started_details
 
         out["callback_started_details"] = (
-            capo_lambda.types.callback_started_details.deserialize_json(
+            capo_lambda.types.callback_started_details._deserialize_json(
                 data["CallbackStartedDetails"]
             )
         )
@@ -347,7 +349,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.callback_succeeded_details
 
         out["callback_succeeded_details"] = (
-            capo_lambda.types.callback_succeeded_details.deserialize_json(
+            capo_lambda.types.callback_succeeded_details._deserialize_json(
                 data["CallbackSucceededDetails"]
             )
         )
@@ -355,7 +357,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.callback_failed_details
 
         out["callback_failed_details"] = (
-            capo_lambda.types.callback_failed_details.deserialize_json(
+            capo_lambda.types.callback_failed_details._deserialize_json(
                 data["CallbackFailedDetails"]
             )
         )
@@ -363,7 +365,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.callback_timed_out_details
 
         out["callback_timed_out_details"] = (
-            capo_lambda.types.callback_timed_out_details.deserialize_json(
+            capo_lambda.types.callback_timed_out_details._deserialize_json(
                 data["CallbackTimedOutDetails"]
             )
         )
@@ -371,7 +373,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.invocation_completed_details
 
         out["invocation_completed_details"] = (
-            capo_lambda.types.invocation_completed_details.deserialize_json(
+            capo_lambda.types.invocation_completed_details._deserialize_json(
                 data["InvocationCompletedDetails"]
             )
         )
@@ -379,7 +381,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_paused_details
 
         out["execution_paused_details"] = (
-            capo_lambda.types.execution_paused_details.deserialize_json(
+            capo_lambda.types.execution_paused_details._deserialize_json(
                 data["ExecutionPausedDetails"]
             )
         )
@@ -387,20 +389,20 @@ def deserialize_json(data: dict) -> Event:
         import capo_lambda.types.execution_resumed_details
 
         out["execution_resumed_details"] = (
-            capo_lambda.types.execution_resumed_details.deserialize_json(
+            capo_lambda.types.execution_resumed_details._deserialize_json(
                 data["ExecutionResumedDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Event) -> dict[str, Any]:
+def _redact_sensitive(value: Event) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_started_details" in value:
         import capo_lambda.types.execution_started_details
 
         out["execution_started_details"] = (
-            capo_lambda.types.execution_started_details.redact_sensitive(
+            capo_lambda.types.execution_started_details._redact_sensitive(
                 value["execution_started_details"]
             )
         )
@@ -408,7 +410,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_succeeded_details
 
         out["execution_succeeded_details"] = (
-            capo_lambda.types.execution_succeeded_details.redact_sensitive(
+            capo_lambda.types.execution_succeeded_details._redact_sensitive(
                 value["execution_succeeded_details"]
             )
         )
@@ -416,7 +418,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_failed_details
 
         out["execution_failed_details"] = (
-            capo_lambda.types.execution_failed_details.redact_sensitive(
+            capo_lambda.types.execution_failed_details._redact_sensitive(
                 value["execution_failed_details"]
             )
         )
@@ -424,7 +426,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_timed_out_details
 
         out["execution_timed_out_details"] = (
-            capo_lambda.types.execution_timed_out_details.redact_sensitive(
+            capo_lambda.types.execution_timed_out_details._redact_sensitive(
                 value["execution_timed_out_details"]
             )
         )
@@ -432,7 +434,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_stopped_details
 
         out["execution_stopped_details"] = (
-            capo_lambda.types.execution_stopped_details.redact_sensitive(
+            capo_lambda.types.execution_stopped_details._redact_sensitive(
                 value["execution_stopped_details"]
             )
         )
@@ -440,7 +442,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.context_succeeded_details
 
         out["context_succeeded_details"] = (
-            capo_lambda.types.context_succeeded_details.redact_sensitive(
+            capo_lambda.types.context_succeeded_details._redact_sensitive(
                 value["context_succeeded_details"]
             )
         )
@@ -448,7 +450,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.context_failed_details
 
         out["context_failed_details"] = (
-            capo_lambda.types.context_failed_details.redact_sensitive(
+            capo_lambda.types.context_failed_details._redact_sensitive(
                 value["context_failed_details"]
             )
         )
@@ -456,7 +458,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.wait_cancelled_details
 
         out["wait_cancelled_details"] = (
-            capo_lambda.types.wait_cancelled_details.redact_sensitive(
+            capo_lambda.types.wait_cancelled_details._redact_sensitive(
                 value["wait_cancelled_details"]
             )
         )
@@ -464,7 +466,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.step_succeeded_details
 
         out["step_succeeded_details"] = (
-            capo_lambda.types.step_succeeded_details.redact_sensitive(
+            capo_lambda.types.step_succeeded_details._redact_sensitive(
                 value["step_succeeded_details"]
             )
         )
@@ -472,7 +474,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.step_failed_details
 
         out["step_failed_details"] = (
-            capo_lambda.types.step_failed_details.redact_sensitive(
+            capo_lambda.types.step_failed_details._redact_sensitive(
                 value["step_failed_details"]
             )
         )
@@ -480,7 +482,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.chained_invoke_started_details
 
         out["chained_invoke_started_details"] = (
-            capo_lambda.types.chained_invoke_started_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_started_details._redact_sensitive(
                 value["chained_invoke_started_details"]
             )
         )
@@ -488,7 +490,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.chained_invoke_succeeded_details
 
         out["chained_invoke_succeeded_details"] = (
-            capo_lambda.types.chained_invoke_succeeded_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_succeeded_details._redact_sensitive(
                 value["chained_invoke_succeeded_details"]
             )
         )
@@ -496,7 +498,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.chained_invoke_failed_details
 
         out["chained_invoke_failed_details"] = (
-            capo_lambda.types.chained_invoke_failed_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_failed_details._redact_sensitive(
                 value["chained_invoke_failed_details"]
             )
         )
@@ -504,7 +506,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.chained_invoke_timed_out_details
 
         out["chained_invoke_timed_out_details"] = (
-            capo_lambda.types.chained_invoke_timed_out_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_timed_out_details._redact_sensitive(
                 value["chained_invoke_timed_out_details"]
             )
         )
@@ -512,7 +514,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.chained_invoke_stopped_details
 
         out["chained_invoke_stopped_details"] = (
-            capo_lambda.types.chained_invoke_stopped_details.redact_sensitive(
+            capo_lambda.types.chained_invoke_stopped_details._redact_sensitive(
                 value["chained_invoke_stopped_details"]
             )
         )
@@ -520,7 +522,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.callback_succeeded_details
 
         out["callback_succeeded_details"] = (
-            capo_lambda.types.callback_succeeded_details.redact_sensitive(
+            capo_lambda.types.callback_succeeded_details._redact_sensitive(
                 value["callback_succeeded_details"]
             )
         )
@@ -528,7 +530,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.callback_failed_details
 
         out["callback_failed_details"] = (
-            capo_lambda.types.callback_failed_details.redact_sensitive(
+            capo_lambda.types.callback_failed_details._redact_sensitive(
                 value["callback_failed_details"]
             )
         )
@@ -536,7 +538,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.callback_timed_out_details
 
         out["callback_timed_out_details"] = (
-            capo_lambda.types.callback_timed_out_details.redact_sensitive(
+            capo_lambda.types.callback_timed_out_details._redact_sensitive(
                 value["callback_timed_out_details"]
             )
         )
@@ -544,7 +546,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.invocation_completed_details
 
         out["invocation_completed_details"] = (
-            capo_lambda.types.invocation_completed_details.redact_sensitive(
+            capo_lambda.types.invocation_completed_details._redact_sensitive(
                 value["invocation_completed_details"]
             )
         )
@@ -552,7 +554,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_paused_details
 
         out["execution_paused_details"] = (
-            capo_lambda.types.execution_paused_details.redact_sensitive(
+            capo_lambda.types.execution_paused_details._redact_sensitive(
                 value["execution_paused_details"]
             )
         )
@@ -560,7 +562,7 @@ def redact_sensitive(value: Event) -> dict[str, Any]:
         import capo_lambda.types.execution_resumed_details
 
         out["execution_resumed_details"] = (
-            capo_lambda.types.execution_resumed_details.redact_sensitive(
+            capo_lambda.types.execution_resumed_details._redact_sensitive(
                 value["execution_resumed_details"]
             )
         )

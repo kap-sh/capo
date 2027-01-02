@@ -29,13 +29,13 @@ class ExportStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ExportStatus:
     out: ExportStatus = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         import capo_bcm_data_exports.types.export_status_code
 
         out["status_code"] = (
-            capo_bcm_data_exports.types.export_status_code.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.export_status_code._deserialize_aws_json_1_1(
                 data["StatusCode"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportStatus:
         import capo_bcm_data_exports.types.execution_status_reason
 
         out["status_reason"] = (
-            capo_bcm_data_exports.types.execution_status_reason.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.execution_status_reason._deserialize_aws_json_1_1(
                 data["StatusReason"]
             )
         )

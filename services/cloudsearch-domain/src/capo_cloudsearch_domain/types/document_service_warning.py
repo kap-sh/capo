@@ -14,7 +14,7 @@ class DocumentServiceWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentServiceWarning:
+def _deserialize_json(data: dict) -> DocumentServiceWarning:
     out: DocumentServiceWarning = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

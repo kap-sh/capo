@@ -9,9 +9,9 @@ OtherCategories: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtherCategories) -> str:
+def _serialize_json(value: OtherCategories) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OtherCategories:
+def _deserialize_json(data: str) -> OtherCategories:
     return cast(OtherCategories, data)

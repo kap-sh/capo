@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidPaginationToken":
-            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken.from_cbor(
+            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -42,7 +42,7 @@ def handle_response(
 ) -> (
     capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse
 ):
-    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response.deserialize_cbor(
+    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> (
     capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse
 ):
-    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response.deserialize_cbor(
+    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -108,7 +108,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_health.types.describe_event_aggregates_request.serialize_cbor(input_)
+        capo_health.types.describe_event_aggregates_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

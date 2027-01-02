@@ -24,37 +24,37 @@ class ReferenceLineDynamicDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineDynamicDataConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineDynamicDataConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "measure_aggregation_function" in value:
         import capo_quicksight.types.aggregation_function
 
         out["MeasureAggregationFunction"] = (
-            capo_quicksight.types.aggregation_function.serialize_json(
+            capo_quicksight.types.aggregation_function._serialize_json(
                 value["measure_aggregation_function"]
             )
         )
     import capo_quicksight.types.numerical_aggregation_function
 
     out["Calculation"] = (
-        capo_quicksight.types.numerical_aggregation_function.serialize_json(
+        capo_quicksight.types.numerical_aggregation_function._serialize_json(
             value["calculation"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineDynamicDataConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineDynamicDataConfiguration:
     out: ReferenceLineDynamicDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ReferenceLineDynamicDataConfiguration:
         import capo_quicksight.types.aggregation_function
 
         out["measure_aggregation_function"] = (
-            capo_quicksight.types.aggregation_function.deserialize_json(
+            capo_quicksight.types.aggregation_function._deserialize_json(
                 data["MeasureAggregationFunction"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ReferenceLineDynamicDataConfiguration:
         import capo_quicksight.types.numerical_aggregation_function
 
         out["calculation"] = (
-            capo_quicksight.types.numerical_aggregation_function.deserialize_json(
+            capo_quicksight.types.numerical_aggregation_function._deserialize_json(
                 data["Calculation"]
             )
         )

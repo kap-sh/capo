@@ -7,9 +7,9 @@ SignatureFormat: TypeAlias = Literal["DETACHED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignatureFormat) -> str:
+def _serialize_json(value: SignatureFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SignatureFormat:
+def _deserialize_json(data: str) -> SignatureFormat:
     return cast(SignatureFormat, data)

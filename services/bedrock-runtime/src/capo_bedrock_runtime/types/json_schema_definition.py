@@ -13,7 +13,7 @@ class JsonSchemaDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JsonSchemaDefinition) -> dict:
+def _serialize_json(value: JsonSchemaDefinition) -> dict:
     out: dict = {}
     out["schema"] = value["schema"]
     if "name" in value:

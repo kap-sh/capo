@@ -14,10 +14,10 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     return out

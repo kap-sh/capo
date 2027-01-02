@@ -16,26 +16,26 @@ class AlarmNotification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmNotification) -> dict:
+def _serialize_json(value: AlarmNotification) -> dict:
     out: dict = {}
     if "notification_actions" in value:
         import capo_iot_events.types.notification_actions
 
         out["notificationActions"] = (
-            capo_iot_events.types.notification_actions.serialize_json(
+            capo_iot_events.types.notification_actions._serialize_json(
                 value["notification_actions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlarmNotification:
+def _deserialize_json(data: dict) -> AlarmNotification:
     out: AlarmNotification = {}  # type: ignore[typeddict-item]
     if data.get("notificationActions") is not None:
         import capo_iot_events.types.notification_actions
 
         out["notification_actions"] = (
-            capo_iot_events.types.notification_actions.deserialize_json(
+            capo_iot_events.types.notification_actions._deserialize_json(
                 data["notificationActions"]
             )
         )

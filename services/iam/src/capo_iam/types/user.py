@@ -38,7 +38,7 @@ class User(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> User:
+def _deserialize_query(el: Element) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> User:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> User:
     if child_password_last_used is not None:
         import capo_iam.types.date_type
 
-        out["password_last_used"] = capo_iam.types.date_type.deserialize_query(
+        out["password_last_used"] = capo_iam.types.date_type._deserialize_query(
             child_password_last_used
         )
     child_permissions_boundary = el.find("PermissionsBoundary")
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> User:
         import capo_iam.types.attached_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_iam.types.attached_permissions_boundary.deserialize_query(
+            capo_iam.types.attached_permissions_boundary._deserialize_query(
                 child_permissions_boundary
             )
         )
@@ -93,5 +93,5 @@ def deserialize_query(el: Element) -> User:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

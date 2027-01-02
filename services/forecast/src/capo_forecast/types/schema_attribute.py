@@ -17,7 +17,7 @@ class SchemaAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaAttribute) -> dict:
+def _serialize_aws_json_1_1(value: SchemaAttribute) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         out["AttributeName"] = value["attribute_name"]
@@ -25,14 +25,14 @@ def serialize_aws_json_1_1(value: SchemaAttribute) -> dict:
         import capo_forecast.types.attribute_type
 
         out["AttributeType"] = (
-            capo_forecast.types.attribute_type.serialize_aws_json_1_1(
+            capo_forecast.types.attribute_type._serialize_aws_json_1_1(
                 value["attribute_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaAttribute:
     out: SchemaAttribute = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaAttribute:
         import capo_forecast.types.attribute_type
 
         out["attribute_type"] = (
-            capo_forecast.types.attribute_type.deserialize_aws_json_1_1(
+            capo_forecast.types.attribute_type._deserialize_aws_json_1_1(
                 data["AttributeType"]
             )
         )

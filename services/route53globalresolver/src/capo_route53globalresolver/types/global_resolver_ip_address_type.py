@@ -9,9 +9,9 @@ GlobalResolverIpAddressType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalResolverIpAddressType) -> str:
+def _serialize_json(value: GlobalResolverIpAddressType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlobalResolverIpAddressType:
+def _deserialize_json(data: str) -> GlobalResolverIpAddressType:
     return cast(GlobalResolverIpAddressType, data)

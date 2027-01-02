@@ -17,7 +17,7 @@ class RouteFerryOverviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteFerryOverviewSummary:
+def _deserialize_json(data: dict) -> RouteFerryOverviewSummary:
     out: RouteFerryOverviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:
         out["distance"] = data["Distance"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> RouteFerryOverviewSummary:
     return out
 
 
-def redact_sensitive(value: RouteFerryOverviewSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteFerryOverviewSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distance" in value:
         out["distance"] = "*** Sensitive Data Redacted ***"

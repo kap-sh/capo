@@ -21,7 +21,7 @@ class BatchGetEventError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetEventError:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetEventError:
     out: BatchGetEventError = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetEventError:
         import capo_opensearchmemory.types.batch_get_event_error_code
 
         out["error_code"] = (
-            capo_opensearchmemory.types.batch_get_event_error_code.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.batch_get_event_error_code._deserialize_aws_json_1_0(
                 data["errorCode"]
             )
         )

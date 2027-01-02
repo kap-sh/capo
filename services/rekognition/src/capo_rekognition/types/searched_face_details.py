@@ -13,13 +13,13 @@ class SearchedFaceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchedFaceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SearchedFaceDetails:
     out: SearchedFaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("FaceDetail") is not None:
         import capo_rekognition.types.face_detail
 
         out["face_detail"] = (
-            capo_rekognition.types.face_detail.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_detail._deserialize_aws_json_1_1(
                 data["FaceDetail"]
             )
         )

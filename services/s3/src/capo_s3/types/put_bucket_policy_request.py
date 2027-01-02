@@ -35,6 +35,6 @@ class PutBucketPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketPolicyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutBucketPolicyRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Policy").text = str(value["policy"])

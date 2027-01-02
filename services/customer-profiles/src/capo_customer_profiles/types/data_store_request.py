@@ -16,7 +16,7 @@ class DataStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataStoreRequest) -> dict:
+def _serialize_json(value: DataStoreRequest) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]

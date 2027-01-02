@@ -94,7 +94,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_pca_connector_ad.types.create_connector_request.CreateConnectorRequest = {
@@ -150,7 +150,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_pca_connector_ad.types.get_connector_request.GetConnectorRequest = {
@@ -198,7 +198,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_pca_connector_ad.types.delete_connector_request.DeleteConnectorRequest = {
@@ -250,7 +250,7 @@ class ConnectorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_pca_connector_ad.types.list_connectors_request.ListConnectorsRequest = {}
@@ -321,7 +321,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_pca_connector_ad.types.create_connector_request.CreateConnectorRequest = {
@@ -378,7 +378,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_pca_connector_ad.types.get_connector_request.GetConnectorRequest = {
@@ -427,7 +427,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_pca_connector_ad.types.delete_connector_request.DeleteConnectorRequest = {
@@ -480,7 +480,7 @@ class AsyncConnectorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_pca_connector_ad.types.list_connectors_request.ListConnectorsRequest = {}

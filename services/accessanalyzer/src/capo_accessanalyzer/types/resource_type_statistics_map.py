@@ -13,14 +13,14 @@ ResourceTypeStatisticsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTypeStatisticsMap:
+def _deserialize_json(data: dict) -> ResourceTypeStatisticsMap:
     out: ResourceTypeStatisticsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_accessanalyzer.types.resource_type_details
 
-        out[key] = capo_accessanalyzer.types.resource_type_details.deserialize_json(
+        out[key] = capo_accessanalyzer.types.resource_type_details._deserialize_json(
             value
         )
     return out

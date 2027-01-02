@@ -13,7 +13,7 @@ class NotifyWhenUploadedInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyWhenUploadedInput) -> dict:
+def _serialize_aws_json_1_1(value: NotifyWhenUploadedInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     return out

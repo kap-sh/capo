@@ -14,12 +14,12 @@ class GetDevEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDevEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDevEndpointResponse:
     out: GetDevEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevEndpoint") is not None:
         import capo_glue.types.dev_endpoint
 
-        out["dev_endpoint"] = capo_glue.types.dev_endpoint.deserialize_aws_json_1_1(
+        out["dev_endpoint"] = capo_glue.types.dev_endpoint._deserialize_aws_json_1_1(
             data["DevEndpoint"]
         )
     return out

@@ -19,7 +19,7 @@ class OpenZFSClientConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSClientConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OpenZFSClientConfiguration) -> dict:
     out: dict = {}
     if "clients" in value:
         out["Clients"] = value["clients"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: OpenZFSClientConfiguration) -> dict:
         import capo_fsx.types.open_zfs_nfs_export_options
 
         out["Options"] = (
-            capo_fsx.types.open_zfs_nfs_export_options.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_nfs_export_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSClientConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OpenZFSClientConfiguration:
     out: OpenZFSClientConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Clients") is not None:
         out["clients"] = data["Clients"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSClientConfiguration:
         import capo_fsx.types.open_zfs_nfs_export_options
 
         out["options"] = (
-            capo_fsx.types.open_zfs_nfs_export_options.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_nfs_export_options._deserialize_aws_json_1_1(
                 data["Options"]
             )
         )

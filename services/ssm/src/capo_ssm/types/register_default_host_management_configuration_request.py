@@ -20,14 +20,14 @@ class RegisterDefaultHostManagementConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: RegisterDefaultHostManagementConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_ssm.types.dhmc_permission_model
 
     out["PermissionModel"] = (
-        capo_ssm.types.dhmc_permission_model.serialize_aws_json_1_1(
+        capo_ssm.types.dhmc_permission_model._serialize_aws_json_1_1(
             value["permission_model"]
         )
     )

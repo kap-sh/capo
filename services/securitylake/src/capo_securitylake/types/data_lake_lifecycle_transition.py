@@ -18,7 +18,7 @@ class DataLakeLifecycleTransition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeLifecycleTransition) -> dict:
+def _serialize_json(value: DataLakeLifecycleTransition) -> dict:
     out: dict = {}
     if "storage_class" in value:
         out["storageClass"] = value["storage_class"]
@@ -27,7 +27,7 @@ def serialize_json(value: DataLakeLifecycleTransition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeLifecycleTransition:
+def _deserialize_json(data: dict) -> DataLakeLifecycleTransition:
     out: DataLakeLifecycleTransition = {}  # type: ignore[typeddict-item]
     if data.get("storageClass") is not None:
         out["storage_class"] = data["storageClass"]

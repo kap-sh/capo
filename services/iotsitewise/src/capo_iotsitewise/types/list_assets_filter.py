@@ -9,5 +9,5 @@ ListAssetsFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssetsFilter) -> str:
+def _serialize_json(value: ListAssetsFilter) -> str:
     return value

@@ -14,7 +14,7 @@ class DescribeBulkOperationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeBulkOperationInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeBulkOperationInput) -> dict:
     out: dict = {}
     out["BulkOperationArn"] = value["bulk_operation_arn"]
     return out

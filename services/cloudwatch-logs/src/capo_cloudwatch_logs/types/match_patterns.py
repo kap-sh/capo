@@ -9,9 +9,9 @@ MatchPatterns: TypeAlias = list["capo_cloudwatch_logs.types.match_pattern.MatchP
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchPatterns) -> list:
+def _serialize_aws_json_1_1(value: MatchPatterns) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> MatchPatterns:
+def _deserialize_aws_json_1_1(data: list) -> MatchPatterns:
     return [item for item in data if item is not None]

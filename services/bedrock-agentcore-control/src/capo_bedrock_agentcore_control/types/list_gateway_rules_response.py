@@ -19,13 +19,13 @@ class ListGatewayRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGatewayRulesResponse:
+def _deserialize_json(data: dict) -> ListGatewayRulesResponse:
     out: ListGatewayRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayRules") is not None:
         import capo_bedrock_agentcore_control.types.gateway_rules
 
         out["gateway_rules"] = (
-            capo_bedrock_agentcore_control.types.gateway_rules.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rules._deserialize_json(
                 data["gatewayRules"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListGatewayRulesResponse:
     return out
 
 
-def redact_sensitive(value: ListGatewayRulesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListGatewayRulesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gateway_rules" in value:
         import capo_bedrock_agentcore_control.types.gateway_rules
 
         out["gateway_rules"] = (
-            capo_bedrock_agentcore_control.types.gateway_rules.redact_sensitive(
+            capo_bedrock_agentcore_control.types.gateway_rules._redact_sensitive(
                 value["gateway_rules"]
             )
         )

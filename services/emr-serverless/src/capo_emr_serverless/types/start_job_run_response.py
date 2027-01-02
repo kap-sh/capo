@@ -20,7 +20,7 @@ class StartJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartJobRunResponse:
+def _deserialize_json(data: dict) -> StartJobRunResponse:
     out: StartJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]

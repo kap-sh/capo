@@ -16,26 +16,26 @@ class RuntimeHooksConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeHooksConfiguration) -> dict:
+def _serialize_json(value: RuntimeHooksConfiguration) -> dict:
     out: dict = {}
     if "build" in value:
         import capo_bedrock_agentcore_control.types.build_lifecycle_hooks
 
         out["build"] = (
-            capo_bedrock_agentcore_control.types.build_lifecycle_hooks.serialize_json(
+            capo_bedrock_agentcore_control.types.build_lifecycle_hooks._serialize_json(
                 value["build"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeHooksConfiguration:
+def _deserialize_json(data: dict) -> RuntimeHooksConfiguration:
     out: RuntimeHooksConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("build") is not None:
         import capo_bedrock_agentcore_control.types.build_lifecycle_hooks
 
         out["build"] = (
-            capo_bedrock_agentcore_control.types.build_lifecycle_hooks.deserialize_json(
+            capo_bedrock_agentcore_control.types.build_lifecycle_hooks._deserialize_json(
                 data["build"]
             )
         )

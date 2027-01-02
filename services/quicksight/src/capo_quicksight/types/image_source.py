@@ -25,7 +25,7 @@ ImageSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSource) -> dict:
+def _serialize_json(value: ImageSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImageSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: ImageSource) -> dict:
         raise SerializationError("ImageSource: no variant present")
 
 
-def deserialize_json(data: dict) -> ImageSource:
+def _deserialize_json(data: dict) -> ImageSource:
     if data.get("PublicUrl") is not None:
         return {"PublicUrl": data["PublicUrl"]}
     elif data.get("S3Uri") is not None:

@@ -11,18 +11,18 @@ EnvironmentVariables: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentVariables) -> list:
+def _serialize_aws_json_1_1(value: EnvironmentVariables) -> list:
     import capo_device_farm.types.environment_variable
 
     out: list = []
     for item in value:
         out.append(
-            capo_device_farm.types.environment_variable.serialize_aws_json_1_1(item)
+            capo_device_farm.types.environment_variable._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EnvironmentVariables:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentVariables:
     import capo_device_farm.types.environment_variable
 
     out: EnvironmentVariables = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> EnvironmentVariables:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.environment_variable.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.environment_variable._deserialize_aws_json_1_1(item)
         )
     return out

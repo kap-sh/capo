@@ -9,5 +9,5 @@ SystemMessageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SystemMessageType:
+def _deserialize_json(data: str) -> SystemMessageType:
     return cast(SystemMessageType, data)

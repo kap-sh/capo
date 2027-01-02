@@ -16,25 +16,25 @@ class SuppressionListDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionListDestination) -> dict:
+def _serialize_json(value: SuppressionListDestination) -> dict:
     out: dict = {}
     import capo_sesv2.types.suppression_list_import_action
 
     out["SuppressionListImportAction"] = (
-        capo_sesv2.types.suppression_list_import_action.serialize_json(
+        capo_sesv2.types.suppression_list_import_action._serialize_json(
             value["suppression_list_import_action"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SuppressionListDestination:
+def _deserialize_json(data: dict) -> SuppressionListDestination:
     out: SuppressionListDestination = {}  # type: ignore[typeddict-item]
     if data.get("SuppressionListImportAction") is not None:
         import capo_sesv2.types.suppression_list_import_action
 
         out["suppression_list_import_action"] = (
-            capo_sesv2.types.suppression_list_import_action.deserialize_json(
+            capo_sesv2.types.suppression_list_import_action._deserialize_json(
                 data["SuppressionListImportAction"]
             )
         )

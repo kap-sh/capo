@@ -35,7 +35,7 @@ class SendOTPMessageRequestParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOTPMessageRequestParameters) -> dict:
+def _serialize_json(value: SendOTPMessageRequestParameters) -> dict:
     out: dict = {}
     if "allowed_attempts" in value:
         out["AllowedAttempts"] = value["allowed_attempts"]

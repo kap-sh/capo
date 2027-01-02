@@ -21,13 +21,13 @@ class RdsDbSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbSnapshotConfiguration) -> dict:
+def _serialize_json(value: RdsDbSnapshotConfiguration) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_accessanalyzer.types.rds_db_snapshot_attributes_map
 
         out["attributes"] = (
-            capo_accessanalyzer.types.rds_db_snapshot_attributes_map.serialize_json(
+            capo_accessanalyzer.types.rds_db_snapshot_attributes_map._serialize_json(
                 value["attributes"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: RdsDbSnapshotConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RdsDbSnapshotConfiguration:
+def _deserialize_json(data: dict) -> RdsDbSnapshotConfiguration:
     out: RdsDbSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_accessanalyzer.types.rds_db_snapshot_attributes_map
 
         out["attributes"] = (
-            capo_accessanalyzer.types.rds_db_snapshot_attributes_map.deserialize_json(
+            capo_accessanalyzer.types.rds_db_snapshot_attributes_map._deserialize_json(
                 data["attributes"]
             )
         )

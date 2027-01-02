@@ -19,14 +19,14 @@ class Headquarters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Headquarters) -> dict:
+def _serialize_aws_json_1_0(value: Headquarters) -> dict:
     out: dict = {}
     out["CountryCode"] = value["country_code"]
     out["SubdivisionCode"] = value["subdivision_code"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Headquarters:
+def _deserialize_aws_json_1_0(data: dict) -> Headquarters:
     out: Headquarters = {}  # type: ignore[typeddict-item]
     if data.get("CountryCode") is not None:
         out["country_code"] = data["CountryCode"]

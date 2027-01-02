@@ -121,42 +121,42 @@ class UpdateDomainConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainConfigRequest) -> dict:
+def _serialize_json(value: UpdateDomainConfigRequest) -> dict:
     out: dict = {}
     if "cluster_config" in value:
         import capo_opensearch.types.cluster_config
 
-        out["ClusterConfig"] = capo_opensearch.types.cluster_config.serialize_json(
+        out["ClusterConfig"] = capo_opensearch.types.cluster_config._serialize_json(
             value["cluster_config"]
         )
     if "ebs_options" in value:
         import capo_opensearch.types.ebs_options
 
-        out["EBSOptions"] = capo_opensearch.types.ebs_options.serialize_json(
+        out["EBSOptions"] = capo_opensearch.types.ebs_options._serialize_json(
             value["ebs_options"]
         )
     if "snapshot_options" in value:
         import capo_opensearch.types.snapshot_options
 
-        out["SnapshotOptions"] = capo_opensearch.types.snapshot_options.serialize_json(
+        out["SnapshotOptions"] = capo_opensearch.types.snapshot_options._serialize_json(
             value["snapshot_options"]
         )
     if "vpc_options" in value:
         import capo_opensearch.types.vpc_options
 
-        out["VPCOptions"] = capo_opensearch.types.vpc_options.serialize_json(
+        out["VPCOptions"] = capo_opensearch.types.vpc_options._serialize_json(
             value["vpc_options"]
         )
     if "cognito_options" in value:
         import capo_opensearch.types.cognito_options
 
-        out["CognitoOptions"] = capo_opensearch.types.cognito_options.serialize_json(
+        out["CognitoOptions"] = capo_opensearch.types.cognito_options._serialize_json(
             value["cognito_options"]
         )
     if "advanced_options" in value:
         import capo_opensearch.types.advanced_options
 
-        out["AdvancedOptions"] = capo_opensearch.types.advanced_options.serialize_json(
+        out["AdvancedOptions"] = capo_opensearch.types.advanced_options._serialize_json(
             value["advanced_options"]
         )
     if "access_policies" in value:
@@ -164,28 +164,28 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
     if "ip_address_type" in value:
         import capo_opensearch.types.ip_address_type
 
-        out["IPAddressType"] = capo_opensearch.types.ip_address_type.serialize_json(
+        out["IPAddressType"] = capo_opensearch.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "log_publishing_options" in value:
         import capo_opensearch.types.log_publishing_options
 
         out["LogPublishingOptions"] = (
-            capo_opensearch.types.log_publishing_options.serialize_json(
+            capo_opensearch.types.log_publishing_options._serialize_json(
                 value["log_publishing_options"]
             )
         )
     if "catalog_options" in value:
         import capo_opensearch.types.catalog_options
 
-        out["CatalogOptions"] = capo_opensearch.types.catalog_options.serialize_json(
+        out["CatalogOptions"] = capo_opensearch.types.catalog_options._serialize_json(
             value["catalog_options"]
         )
     if "encryption_at_rest_options" in value:
         import capo_opensearch.types.encryption_at_rest_options
 
         out["EncryptionAtRestOptions"] = (
-            capo_opensearch.types.encryption_at_rest_options.serialize_json(
+            capo_opensearch.types.encryption_at_rest_options._serialize_json(
                 value["encryption_at_rest_options"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.domain_endpoint_options
 
         out["DomainEndpointOptions"] = (
-            capo_opensearch.types.domain_endpoint_options.serialize_json(
+            capo_opensearch.types.domain_endpoint_options._serialize_json(
                 value["domain_endpoint_options"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.node_to_node_encryption_options
 
         out["NodeToNodeEncryptionOptions"] = (
-            capo_opensearch.types.node_to_node_encryption_options.serialize_json(
+            capo_opensearch.types.node_to_node_encryption_options._serialize_json(
                 value["node_to_node_encryption_options"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.advanced_security_options_input
 
         out["AdvancedSecurityOptions"] = (
-            capo_opensearch.types.advanced_security_options_input.serialize_json(
+            capo_opensearch.types.advanced_security_options_input._serialize_json(
                 value["advanced_security_options"]
             )
         )
@@ -217,29 +217,31 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.identity_center_options_input
 
         out["IdentityCenterOptions"] = (
-            capo_opensearch.types.identity_center_options_input.serialize_json(
+            capo_opensearch.types.identity_center_options_input._serialize_json(
                 value["identity_center_options"]
             )
         )
     if "auto_tune_options" in value:
         import capo_opensearch.types.auto_tune_options
 
-        out["AutoTuneOptions"] = capo_opensearch.types.auto_tune_options.serialize_json(
-            value["auto_tune_options"]
+        out["AutoTuneOptions"] = (
+            capo_opensearch.types.auto_tune_options._serialize_json(
+                value["auto_tune_options"]
+            )
         )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     if "dry_run_mode" in value:
         import capo_opensearch.types.dry_run_mode
 
-        out["DryRunMode"] = capo_opensearch.types.dry_run_mode.serialize_json(
+        out["DryRunMode"] = capo_opensearch.types.dry_run_mode._serialize_json(
             value["dry_run_mode"]
         )
     if "off_peak_window_options" in value:
         import capo_opensearch.types.off_peak_window_options
 
         out["OffPeakWindowOptions"] = (
-            capo_opensearch.types.off_peak_window_options.serialize_json(
+            capo_opensearch.types.off_peak_window_options._serialize_json(
                 value["off_peak_window_options"]
             )
         )
@@ -247,21 +249,21 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.software_update_options
 
         out["SoftwareUpdateOptions"] = (
-            capo_opensearch.types.software_update_options.serialize_json(
+            capo_opensearch.types.software_update_options._serialize_json(
                 value["software_update_options"]
             )
         )
     if "aiml_options" in value:
         import capo_opensearch.types.aiml_options_input
 
-        out["AIMLOptions"] = capo_opensearch.types.aiml_options_input.serialize_json(
+        out["AIMLOptions"] = capo_opensearch.types.aiml_options_input._serialize_json(
             value["aiml_options"]
         )
     if "deployment_strategy_options" in value:
         import capo_opensearch.types.deployment_strategy_options
 
         out["DeploymentStrategyOptions"] = (
-            capo_opensearch.types.deployment_strategy_options.serialize_json(
+            capo_opensearch.types.deployment_strategy_options._serialize_json(
                 value["deployment_strategy_options"]
             )
         )
@@ -269,40 +271,40 @@ def serialize_json(value: UpdateDomainConfigRequest) -> dict:
         import capo_opensearch.types.automated_snapshot_pause_request_options
 
         out["AutomatedSnapshotPauseOptions"] = (
-            capo_opensearch.types.automated_snapshot_pause_request_options.serialize_json(
+            capo_opensearch.types.automated_snapshot_pause_request_options._serialize_json(
                 value["automated_snapshot_pause_options"]
             )
         )
     if "use_case" in value:
         import capo_opensearch.types.domain_use_case
 
-        out["UseCase"] = capo_opensearch.types.domain_use_case.serialize_json(
+        out["UseCase"] = capo_opensearch.types.domain_use_case._serialize_json(
             value["use_case"]
         )
     if "engine_mode" in value:
         import capo_opensearch.types.engine_mode
 
-        out["EngineMode"] = capo_opensearch.types.engine_mode.serialize_json(
+        out["EngineMode"] = capo_opensearch.types.engine_mode._serialize_json(
             value["engine_mode"]
         )
     if "accepted_warnings" in value:
         import capo_opensearch.types.accepted_warnings_list
 
         out["AcceptedWarnings"] = (
-            capo_opensearch.types.accepted_warnings_list.serialize_json(
+            capo_opensearch.types.accepted_warnings_list._serialize_json(
                 value["accepted_warnings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDomainConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDomainConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "advanced_security_options" in value:
         import capo_opensearch.types.advanced_security_options_input
 
         out["advanced_security_options"] = (
-            capo_opensearch.types.advanced_security_options_input.redact_sensitive(
+            capo_opensearch.types.advanced_security_options_input._redact_sensitive(
                 value["advanced_security_options"]
             )
         )

@@ -17,12 +17,12 @@ class ListWorkGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkGroupsOutput:
+def _deserialize_json(data: dict) -> ListWorkGroupsOutput:
     out: ListWorkGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroups") is not None:
         import capo_athena.types.work_groups_list
 
-        out["work_groups"] = capo_athena.types.work_groups_list.deserialize_json(
+        out["work_groups"] = capo_athena.types.work_groups_list._deserialize_json(
             data["WorkGroups"]
         )
     if data.get("NextToken") is not None:

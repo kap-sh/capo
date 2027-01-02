@@ -11,20 +11,20 @@ StorageVirtualMachinePeerApplications: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageVirtualMachinePeerApplications) -> list:
+def _serialize_aws_json_1_1(value: StorageVirtualMachinePeerApplications) -> list:
     import capo_fsx.types.storage_virtual_machine_peer_application
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.storage_virtual_machine_peer_application.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_application._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeerApplications:
+def _deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeerApplications:
     import capo_fsx.types.storage_virtual_machine_peer_application
 
     out: StorageVirtualMachinePeerApplications = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> StorageVirtualMachinePeerApplication
         if item is None:
             continue
         out.append(
-            capo_fsx.types.storage_virtual_machine_peer_application.deserialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_application._deserialize_aws_json_1_1(
                 item
             )
         )

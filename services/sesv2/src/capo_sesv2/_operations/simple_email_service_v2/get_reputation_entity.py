@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_sesv2.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_sesv2.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_sesv2.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_sesv2.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_reputation_entity_response.GetReputationEntityResponse:
     out: capo_sesv2.types.get_reputation_entity_response.GetReputationEntityResponse = (
-        capo_sesv2.types.get_reputation_entity_response.deserialize_json(
+        capo_sesv2.types.get_reputation_entity_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_reputation_entity_response.GetReputationEntityResponse:
     out: capo_sesv2.types.get_reputation_entity_response.GetReputationEntityResponse = (
-        capo_sesv2.types.get_reputation_entity_response.deserialize_json(
+        capo_sesv2.types.get_reputation_entity_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     url = url.replace(
         "{ReputationEntityType}",
         quote(
-            capo_sesv2.types.reputation_entity_type.serialize_json(
+            capo_sesv2.types.reputation_entity_type._serialize_json(
                 input_["reputation_entity_type"]
             ),
             safe="",

@@ -9,14 +9,14 @@ class SecretsManagerCredentialsProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretsManagerCredentialsProvider) -> dict:
+def _serialize_json(value: SecretsManagerCredentialsProvider) -> dict:
     out: dict = {}
     if "secret_id" in value:
         out["SecretId"] = value["secret_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SecretsManagerCredentialsProvider:
+def _deserialize_json(data: dict) -> SecretsManagerCredentialsProvider:
     out: SecretsManagerCredentialsProvider = {}  # type: ignore[typeddict-item]
     if data.get("SecretId") is not None:
         out["secret_id"] = data["SecretId"]

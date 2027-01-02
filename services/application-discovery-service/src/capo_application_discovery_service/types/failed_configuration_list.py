@@ -11,7 +11,7 @@ FailedConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FailedConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> FailedConfigurationList:
     import capo_application_discovery_service.types.failed_configuration
 
     out: FailedConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FailedConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.failed_configuration.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.failed_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

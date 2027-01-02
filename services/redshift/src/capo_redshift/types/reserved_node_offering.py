@@ -40,7 +40,7 @@ class ReservedNodeOffering(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeOffering:
+def _deserialize_query(el: Element) -> ReservedNodeOffering:
     out: ReservedNodeOffering = {}  # type: ignore[typeddict-item]
     child_reserved_node_offering_id = el.find("ReservedNodeOfferingId")
     if child_reserved_node_offering_id is not None:
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> ReservedNodeOffering:
         import capo_redshift.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_redshift.types.recurring_charge_list.deserialize_query(
+            capo_redshift.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> ReservedNodeOffering:
         import capo_redshift.types.reserved_node_offering_type
 
         out["reserved_node_offering_type"] = (
-            capo_redshift.types.reserved_node_offering_type.deserialize_query(
+            capo_redshift.types.reserved_node_offering_type._deserialize_query(
                 child_reserved_node_offering_type
             )
         )

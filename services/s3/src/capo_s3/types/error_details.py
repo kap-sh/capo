@@ -19,7 +19,7 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ErrorDetails:
+def _deserialize_xml(el: Element) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")
     if child_error_code is not None:

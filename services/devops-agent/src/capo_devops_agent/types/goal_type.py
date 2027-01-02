@@ -10,9 +10,9 @@ GoalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoalType) -> str:
+def _serialize_json(value: GoalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GoalType:
+def _deserialize_json(data: str) -> GoalType:
     return cast(GoalType, data)

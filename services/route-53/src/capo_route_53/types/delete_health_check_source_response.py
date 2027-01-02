@@ -23,7 +23,7 @@ class DeleteHealthCheckSourceResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteHealthCheckSourceResponse:
+def _deserialize_xml(el: Element) -> DeleteHealthCheckSourceResponse:
     out: DeleteHealthCheckSourceResponse = {}  # type: ignore[typeddict-item]
     child_health_check_source_id = el.find("HealthCheckSourceId")
     if child_health_check_source_id is not None:
@@ -35,7 +35,7 @@ def deserialize_xml(el: Element) -> DeleteHealthCheckSourceResponse:
         import capo_route_53.types.health_check_source_status
 
         out["health_check_source_status"] = (
-            capo_route_53.types.health_check_source_status.deserialize_xml(
+            capo_route_53.types.health_check_source_status._deserialize_xml(
                 child_health_check_source_status
             )
         )

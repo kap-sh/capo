@@ -28,12 +28,14 @@ class Celebrity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Celebrity:
+def _deserialize_aws_json_1_1(data: dict) -> Celebrity:
     out: Celebrity = {}  # type: ignore[typeddict-item]
     if data.get("Urls") is not None:
         import capo_rekognition.types.urls
 
-        out["urls"] = capo_rekognition.types.urls.deserialize_aws_json_1_1(data["Urls"])
+        out["urls"] = capo_rekognition.types.urls._deserialize_aws_json_1_1(
+            data["Urls"]
+        )
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Id") is not None:
@@ -41,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Celebrity:
     if data.get("Face") is not None:
         import capo_rekognition.types.compared_face
 
-        out["face"] = capo_rekognition.types.compared_face.deserialize_aws_json_1_1(
+        out["face"] = capo_rekognition.types.compared_face._deserialize_aws_json_1_1(
             data["Face"]
         )
     if data.get("MatchConfidence") is not None:
@@ -50,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> Celebrity:
         import capo_rekognition.types.known_gender
 
         out["known_gender"] = (
-            capo_rekognition.types.known_gender.deserialize_aws_json_1_1(
+            capo_rekognition.types.known_gender._deserialize_aws_json_1_1(
                 data["KnownGender"]
             )
         )

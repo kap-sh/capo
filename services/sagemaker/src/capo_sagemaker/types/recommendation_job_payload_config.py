@@ -19,7 +19,7 @@ class RecommendationJobPayloadConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobPayloadConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobPayloadConfig) -> dict:
     out: dict = {}
     if "sample_payload_url" in value:
         out["SamplePayloadUrl"] = value["sample_payload_url"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: RecommendationJobPayloadConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_supported_content_types
 
         out["SupportedContentTypes"] = (
-            capo_sagemaker.types.recommendation_job_supported_content_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_content_types._serialize_aws_json_1_1(
                 value["supported_content_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobPayloadConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobPayloadConfig:
     out: RecommendationJobPayloadConfig = {}  # type: ignore[typeddict-item]
     if data.get("SamplePayloadUrl") is not None:
         out["sample_payload_url"] = data["SamplePayloadUrl"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobPayloadConfig:
         import capo_sagemaker.types.recommendation_job_supported_content_types
 
         out["supported_content_types"] = (
-            capo_sagemaker.types.recommendation_job_supported_content_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_supported_content_types._deserialize_aws_json_1_1(
                 data["SupportedContentTypes"]
             )
         )

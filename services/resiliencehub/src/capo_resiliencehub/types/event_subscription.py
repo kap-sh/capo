@@ -20,12 +20,12 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSubscription) -> dict:
+def _serialize_json(value: EventSubscription) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_resiliencehub.types.event_type
 
-    out["eventType"] = capo_resiliencehub.types.event_type.serialize_json(
+    out["eventType"] = capo_resiliencehub.types.event_type._serialize_json(
         value["event_type"]
     )
     if "sns_topic_arn" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: EventSubscription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventSubscription:
+def _deserialize_json(data: dict) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> EventSubscription:
     if data.get("eventType") is not None:
         import capo_resiliencehub.types.event_type
 
-        out["event_type"] = capo_resiliencehub.types.event_type.deserialize_json(
+        out["event_type"] = capo_resiliencehub.types.event_type._deserialize_json(
             data["eventType"]
         )
     else:

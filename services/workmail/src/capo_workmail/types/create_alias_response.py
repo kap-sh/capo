@@ -8,6 +8,6 @@ class CreateAliasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAliasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAliasResponse:
     out: CreateAliasResponse = {}  # type: ignore[typeddict-item]
     return out

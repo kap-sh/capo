@@ -22,6 +22,6 @@ class DeleteAssetFileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssetFileRequest) -> dict:
+def _serialize_json(value: DeleteAssetFileRequest) -> dict:
     out: dict = {}
     return out

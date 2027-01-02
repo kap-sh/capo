@@ -14,7 +14,7 @@ class CreateAgentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAgentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAgentResponse:
     out: CreateAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:
         out["agent_arn"] = data["AgentArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAgentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAgentResponse:
+def _deserialize_cbor(data: dict) -> CreateAgentResponse:
     out: CreateAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentArn") is not None:
         out["agent_arn"] = data["AgentArn"]

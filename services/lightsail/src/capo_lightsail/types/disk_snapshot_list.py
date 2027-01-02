@@ -9,12 +9,12 @@ DiskSnapshotList: TypeAlias = list["capo_lightsail.types.disk_snapshot.DiskSnaps
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DiskSnapshotList:
+def _deserialize_aws_json_1_1(data: list) -> DiskSnapshotList:
     import capo_lightsail.types.disk_snapshot
 
     out: DiskSnapshotList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.disk_snapshot.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.disk_snapshot._deserialize_aws_json_1_1(item))
     return out

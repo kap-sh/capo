@@ -24,14 +24,14 @@ class MetricStat(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStat, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "metric" in value:
         import capo_auto_scaling.types.metric
 
-        capo_auto_scaling.types.metric.serialize_query(
+        capo_auto_scaling.types.metric._serialize_query(
             value["metric"], pairs, f"{key_prefix}Metric"
         )
     if "stat" in value:
@@ -40,13 +40,13 @@ def serialize_query(
         pairs.append((f"{key_prefix}Unit", str(value["unit"])))
 
 
-def deserialize_query(el: Element) -> MetricStat:
+def _deserialize_query(el: Element) -> MetricStat:
     out: MetricStat = {}  # type: ignore[typeddict-item]
     child_metric = el.find("Metric")
     if child_metric is not None:
         import capo_auto_scaling.types.metric
 
-        out["metric"] = capo_auto_scaling.types.metric.deserialize_query(child_metric)
+        out["metric"] = capo_auto_scaling.types.metric._deserialize_query(child_metric)
     child_stat = el.find("Stat")
     if child_stat is not None:
         out["stat"] = str(child_stat.text or "")

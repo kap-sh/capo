@@ -17,5 +17,5 @@ ActionStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ActionStatus:
+def _deserialize_aws_json_1_1(data: str) -> ActionStatus:
     return cast(ActionStatus, data)

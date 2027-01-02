@@ -11,7 +11,7 @@ FlowTemplateSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FlowTemplateSummaries:
+def _deserialize_aws_json_1_1(data: list) -> FlowTemplateSummaries:
     import capo_iotthingsgraph.types.flow_template_summary
 
     out: FlowTemplateSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FlowTemplateSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotthingsgraph.types.flow_template_summary.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_template_summary._deserialize_aws_json_1_1(
                 item
             )
         )

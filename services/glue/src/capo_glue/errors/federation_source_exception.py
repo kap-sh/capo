@@ -22,13 +22,13 @@ class FederationSourceException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FederationSourceException_:
+def _deserialize_aws_json_1_1(data: dict) -> FederationSourceException_:
     out: FederationSourceException_ = {}  # type: ignore[typeddict-item]
     if data.get("FederationSourceErrorCode") is not None:
         import capo_glue.types.federation_source_error_code
 
         out["federation_source_error_code"] = (
-            capo_glue.types.federation_source_error_code.deserialize_aws_json_1_1(
+            capo_glue.types.federation_source_error_code._deserialize_aws_json_1_1(
                 data["FederationSourceErrorCode"]
             )
         )
@@ -60,7 +60,7 @@ class FederationSourceException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "FederationSourceException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

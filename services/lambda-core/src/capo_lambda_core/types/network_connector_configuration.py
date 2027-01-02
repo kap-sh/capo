@@ -21,7 +21,7 @@ NetworkConnectorConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorConfiguration) -> dict:
+def _serialize_json(value: NetworkConnectorConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkConnectorConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: NetworkConnectorConfiguration) -> dict:
         import capo_lambda_core.types.network_connector_vpc_egress_configuration
 
         return {
-            "VpcEgressConfiguration": capo_lambda_core.types.network_connector_vpc_egress_configuration.serialize_json(
+            "VpcEgressConfiguration": capo_lambda_core.types.network_connector_vpc_egress_configuration._serialize_json(
                 value["VpcEgressConfiguration"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: NetworkConnectorConfiguration) -> dict:
         raise SerializationError("NetworkConnectorConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> NetworkConnectorConfiguration:
+def _deserialize_json(data: dict) -> NetworkConnectorConfiguration:
     if data.get("VpcEgressConfiguration") is not None:
         import capo_lambda_core.types.network_connector_vpc_egress_configuration
 
         return {
-            "VpcEgressConfiguration": capo_lambda_core.types.network_connector_vpc_egress_configuration.deserialize_json(
+            "VpcEgressConfiguration": capo_lambda_core.types.network_connector_vpc_egress_configuration._deserialize_json(
                 data["VpcEgressConfiguration"]
             )
         }

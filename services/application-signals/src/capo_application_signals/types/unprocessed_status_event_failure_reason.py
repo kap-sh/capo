@@ -11,5 +11,5 @@ UnprocessedStatusEventFailureReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> UnprocessedStatusEventFailureReason:
+def _deserialize_json(data: str) -> UnprocessedStatusEventFailureReason:
     return cast(UnprocessedStatusEventFailureReason, data)

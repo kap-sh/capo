@@ -17,12 +17,12 @@ class EnableAddOnRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableAddOnRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableAddOnRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     import capo_lightsail.types.add_on_request
 
-    out["addOnRequest"] = capo_lightsail.types.add_on_request.serialize_aws_json_1_1(
+    out["addOnRequest"] = capo_lightsail.types.add_on_request._serialize_aws_json_1_1(
         value["add_on_request"]
     )
     return out

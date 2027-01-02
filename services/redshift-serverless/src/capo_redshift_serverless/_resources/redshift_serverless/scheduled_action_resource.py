@@ -93,7 +93,7 @@ class ScheduledActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduledAction")
         )
         input_: capo_redshift_serverless.types.create_scheduled_action_request.CreateScheduledActionRequest = {
@@ -152,7 +152,7 @@ class ScheduledActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_redshift_serverless.types.delete_scheduled_action_request.DeleteScheduledActionRequest = {
@@ -199,7 +199,7 @@ class ScheduledActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScheduledAction")
         )
         input_: capo_redshift_serverless.types.get_scheduled_action_request.GetScheduledActionRequest = {
@@ -255,7 +255,7 @@ class ScheduledActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduledActions")
         )
         input_: capo_redshift_serverless.types.list_scheduled_actions_request.ListScheduledActionsRequest = {}
@@ -324,7 +324,7 @@ class ScheduledActionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScheduledAction")
         )
         input_: capo_redshift_serverless.types.update_scheduled_action_request.UpdateScheduledActionRequest = {
@@ -407,7 +407,7 @@ class AsyncScheduledActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduledAction")
         )
         input_: capo_redshift_serverless.types.create_scheduled_action_request.CreateScheduledActionRequest = {
@@ -467,7 +467,7 @@ class AsyncScheduledActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_redshift_serverless.types.delete_scheduled_action_request.DeleteScheduledActionRequest = {
@@ -515,7 +515,7 @@ class AsyncScheduledActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScheduledAction")
         )
         input_: capo_redshift_serverless.types.get_scheduled_action_request.GetScheduledActionRequest = {
@@ -572,7 +572,7 @@ class AsyncScheduledActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduledActions")
         )
         input_: capo_redshift_serverless.types.list_scheduled_actions_request.ListScheduledActionsRequest = {}
@@ -642,7 +642,7 @@ class AsyncScheduledActionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScheduledAction")
         )
         input_: capo_redshift_serverless.types.update_scheduled_action_request.UpdateScheduledActionRequest = {

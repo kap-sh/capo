@@ -45,7 +45,7 @@ class FormTypeData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FormTypeData:
+def _deserialize_json(data: dict) -> FormTypeData:
     out: FormTypeData = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -62,11 +62,11 @@ def deserialize_json(data: dict) -> FormTypeData:
     if data.get("model") is not None:
         import capo_datazone.types.model
 
-        out["model"] = capo_datazone.types.model.deserialize_json(data["model"])
+        out["model"] = capo_datazone.types.model._deserialize_json(data["model"])
     if data.get("status") is not None:
         import capo_datazone.types.form_type_status
 
-        out["status"] = capo_datazone.types.form_type_status.deserialize_json(
+        out["status"] = capo_datazone.types.form_type_status._deserialize_json(
             data["status"]
         )
     if data.get("owningProjectId") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> FormTypeData:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -88,13 +88,13 @@ def deserialize_json(data: dict) -> FormTypeData:
     if data.get("imports") is not None:
         import capo_datazone.types.import_list
 
-        out["imports"] = capo_datazone.types.import_list.deserialize_json(
+        out["imports"] = capo_datazone.types.import_list._deserialize_json(
             data["imports"]
         )
     return out
 
 
-def redact_sensitive(value: FormTypeData) -> dict[str, Any]:
+def _redact_sensitive(value: FormTypeData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -105,7 +105,7 @@ def redact_sensitive(value: FormTypeData) -> dict[str, Any]:
     if "imports" in value:
         import capo_datazone.types.import_list
 
-        out["imports"] = capo_datazone.types.import_list.redact_sensitive(
+        out["imports"] = capo_datazone.types.import_list._redact_sensitive(
             value["imports"]
         )
     return out

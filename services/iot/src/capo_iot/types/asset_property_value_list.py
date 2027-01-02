@@ -11,21 +11,21 @@ AssetPropertyValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyValueList) -> list:
+def _serialize_json(value: AssetPropertyValueList) -> list:
     import capo_iot.types.asset_property_value
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.asset_property_value.serialize_json(item))
+        out.append(capo_iot.types.asset_property_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AssetPropertyValueList:
+def _deserialize_json(data: list) -> AssetPropertyValueList:
     import capo_iot.types.asset_property_value
 
     out: AssetPropertyValueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.asset_property_value.deserialize_json(item))
+        out.append(capo_iot.types.asset_property_value._deserialize_json(item))
     return out

@@ -10,9 +10,9 @@ M2tsEbifControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsEbifControl) -> str:
+def _serialize_json(value: M2tsEbifControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsEbifControl:
+def _deserialize_json(data: str) -> M2tsEbifControl:
     return cast(M2tsEbifControl, data)

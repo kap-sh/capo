@@ -19,28 +19,28 @@ class AccessDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessDescription) -> dict:
+def _serialize_aws_json_1_1(value: AccessDescription) -> dict:
     out: dict = {}
     import capo_acm_pca.types.access_method
 
-    out["AccessMethod"] = capo_acm_pca.types.access_method.serialize_aws_json_1_1(
+    out["AccessMethod"] = capo_acm_pca.types.access_method._serialize_aws_json_1_1(
         value["access_method"]
     )
     import capo_acm_pca.types.general_name
 
-    out["AccessLocation"] = capo_acm_pca.types.general_name.serialize_aws_json_1_1(
+    out["AccessLocation"] = capo_acm_pca.types.general_name._serialize_aws_json_1_1(
         value["access_location"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessDescription:
+def _deserialize_aws_json_1_1(data: dict) -> AccessDescription:
     out: AccessDescription = {}  # type: ignore[typeddict-item]
     if data.get("AccessMethod") is not None:
         import capo_acm_pca.types.access_method
 
         out["access_method"] = (
-            capo_acm_pca.types.access_method.deserialize_aws_json_1_1(
+            capo_acm_pca.types.access_method._deserialize_aws_json_1_1(
                 data["AccessMethod"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessDescription:
         import capo_acm_pca.types.general_name
 
         out["access_location"] = (
-            capo_acm_pca.types.general_name.deserialize_aws_json_1_1(
+            capo_acm_pca.types.general_name._deserialize_aws_json_1_1(
                 data["AccessLocation"]
             )
         )
@@ -60,27 +60,27 @@ def deserialize_aws_json_1_1(data: dict) -> AccessDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessDescription) -> dict:
+def _serialize_cbor(value: AccessDescription) -> dict:
     out: dict = {}
     import capo_acm_pca.types.access_method
 
-    out["AccessMethod"] = capo_acm_pca.types.access_method.serialize_cbor(
+    out["AccessMethod"] = capo_acm_pca.types.access_method._serialize_cbor(
         value["access_method"]
     )
     import capo_acm_pca.types.general_name
 
-    out["AccessLocation"] = capo_acm_pca.types.general_name.serialize_cbor(
+    out["AccessLocation"] = capo_acm_pca.types.general_name._serialize_cbor(
         value["access_location"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessDescription:
+def _deserialize_cbor(data: dict) -> AccessDescription:
     out: AccessDescription = {}  # type: ignore[typeddict-item]
     if data.get("AccessMethod") is not None:
         import capo_acm_pca.types.access_method
 
-        out["access_method"] = capo_acm_pca.types.access_method.deserialize_cbor(
+        out["access_method"] = capo_acm_pca.types.access_method._deserialize_cbor(
             data["AccessMethod"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> AccessDescription:
     if data.get("AccessLocation") is not None:
         import capo_acm_pca.types.general_name
 
-        out["access_location"] = capo_acm_pca.types.general_name.deserialize_cbor(
+        out["access_location"] = capo_acm_pca.types.general_name._deserialize_cbor(
             data["AccessLocation"]
         )
     else:

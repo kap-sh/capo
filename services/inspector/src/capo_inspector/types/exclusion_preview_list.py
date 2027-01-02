@@ -11,7 +11,7 @@ ExclusionPreviewList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExclusionPreviewList:
+def _deserialize_aws_json_1_1(data: list) -> ExclusionPreviewList:
     import capo_inspector.types.exclusion_preview
 
     out: ExclusionPreviewList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExclusionPreviewList:
         if item is None:
             continue
         out.append(
-            capo_inspector.types.exclusion_preview.deserialize_aws_json_1_1(item)
+            capo_inspector.types.exclusion_preview._deserialize_aws_json_1_1(item)
         )
     return out

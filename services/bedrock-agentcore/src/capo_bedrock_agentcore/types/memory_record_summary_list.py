@@ -11,7 +11,7 @@ MemoryRecordSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemoryRecordSummaryList:
+def _deserialize_json(data: list) -> MemoryRecordSummaryList:
     import capo_bedrock_agentcore.types.memory_record_summary
 
     out: MemoryRecordSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> MemoryRecordSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.memory_record_summary.deserialize_json(item)
+            capo_bedrock_agentcore.types.memory_record_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: MemoryRecordSummaryList) -> list[Any]:
+def _redact_sensitive(value: MemoryRecordSummaryList) -> list[Any]:
     import capo_bedrock_agentcore.types.memory_record_summary
 
     return [
-        capo_bedrock_agentcore.types.memory_record_summary.redact_sensitive(item)
+        capo_bedrock_agentcore.types.memory_record_summary._redact_sensitive(item)
         for item in value
     ]

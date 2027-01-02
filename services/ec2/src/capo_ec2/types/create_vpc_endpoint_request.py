@@ -74,7 +74,7 @@ class CreateVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVpcEndpointRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -83,7 +83,7 @@ def serialize_ec2_query(
     if "vpc_endpoint_type" in value:
         import capo_ec2.types.vpc_endpoint_type
 
-        capo_ec2.types.vpc_endpoint_type.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_type._serialize_ec2_query(
             value["vpc_endpoint_type"], pairs, f"{key_prefix}VpcEndpointType"
         )
     if "vpc_id" in value:
@@ -95,31 +95,31 @@ def serialize_ec2_query(
     if "route_table_ids" in value:
         import capo_ec2.types.vpc_endpoint_route_table_id_list
 
-        capo_ec2.types.vpc_endpoint_route_table_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_route_table_id_list._serialize_ec2_query(
             value["route_table_ids"], pairs, f"{key_prefix}RouteTableId"
         )
     if "subnet_ids" in value:
         import capo_ec2.types.vpc_endpoint_subnet_id_list
 
-        capo_ec2.types.vpc_endpoint_subnet_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_subnet_id_list._serialize_ec2_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetId"
         )
     if "security_group_ids" in value:
         import capo_ec2.types.vpc_endpoint_security_group_id_list
 
-        capo_ec2.types.vpc_endpoint_security_group_id_list.serialize_ec2_query(
+        capo_ec2.types.vpc_endpoint_security_group_id_list._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "ip_address_type" in value:
         import capo_ec2.types.ip_address_type
 
-        capo_ec2.types.ip_address_type.serialize_ec2_query(
+        capo_ec2.types.ip_address_type._serialize_ec2_query(
             value["ip_address_type"], pairs, f"{key_prefix}IpAddressType"
         )
     if "dns_options" in value:
         import capo_ec2.types.dns_options_specification
 
-        capo_ec2.types.dns_options_specification.serialize_ec2_query(
+        capo_ec2.types.dns_options_specification._serialize_ec2_query(
             value["dns_options"], pairs, f"{key_prefix}DnsOptions"
         )
     if "client_token" in value:
@@ -134,13 +134,13 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "subnet_configurations" in value:
         import capo_ec2.types.subnet_configurations_list
 
-        capo_ec2.types.subnet_configurations_list.serialize_ec2_query(
+        capo_ec2.types.subnet_configurations_list._serialize_ec2_query(
             value["subnet_configurations"], pairs, f"{key_prefix}SubnetConfiguration"
         )
     if "service_network_arn" in value:

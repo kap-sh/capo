@@ -16,14 +16,14 @@ class OnFailureConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OnFailureConfiguration) -> dict:
+def _serialize_cbor(value: OnFailureConfiguration) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> OnFailureConfiguration:
+def _deserialize_cbor(data: dict) -> OnFailureConfiguration:
     out: OnFailureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

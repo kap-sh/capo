@@ -22,17 +22,17 @@ class AssociateIdentityProviderConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateIdentityProviderConfigRequest) -> dict:
+def _serialize_json(value: AssociateIdentityProviderConfigRequest) -> dict:
     out: dict = {}
     import capo_eks.types.oidc_identity_provider_config_request
 
-    out["oidc"] = capo_eks.types.oidc_identity_provider_config_request.serialize_json(
+    out["oidc"] = capo_eks.types.oidc_identity_provider_config_request._serialize_json(
         value["oidc"]
     )
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out

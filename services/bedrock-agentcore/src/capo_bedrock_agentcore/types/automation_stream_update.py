@@ -16,13 +16,13 @@ class AutomationStreamUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationStreamUpdate) -> dict:
+def _serialize_json(value: AutomationStreamUpdate) -> dict:
     out: dict = {}
     if "stream_status" in value:
         import capo_bedrock_agentcore.types.automation_stream_status
 
         out["streamStatus"] = (
-            capo_bedrock_agentcore.types.automation_stream_status.serialize_json(
+            capo_bedrock_agentcore.types.automation_stream_status._serialize_json(
                 value["stream_status"]
             )
         )

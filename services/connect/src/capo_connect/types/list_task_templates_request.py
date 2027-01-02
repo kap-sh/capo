@@ -26,6 +26,6 @@ class ListTaskTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTaskTemplatesRequest) -> dict:
+def _serialize_json(value: ListTaskTemplatesRequest) -> dict:
     out: dict = {}
     return out

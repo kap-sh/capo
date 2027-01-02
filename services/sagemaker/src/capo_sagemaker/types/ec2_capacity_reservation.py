@@ -23,7 +23,7 @@ class Ec2CapacityReservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Ec2CapacityReservation:
+def _deserialize_aws_json_1_1(data: dict) -> Ec2CapacityReservation:
     out: Ec2CapacityReservation = {}  # type: ignore[typeddict-item]
     if data.get("Ec2CapacityReservationId") is not None:
         out["ec2_capacity_reservation_id"] = data["Ec2CapacityReservationId"]

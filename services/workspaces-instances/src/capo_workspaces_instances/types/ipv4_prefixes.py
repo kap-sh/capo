@@ -11,13 +11,13 @@ Ipv4Prefixes: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ipv4Prefixes) -> list:
+def _serialize_aws_json_1_0(value: Ipv4Prefixes) -> list:
     import capo_workspaces_instances.types.ipv4_prefix_specification_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.ipv4_prefix_specification_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.ipv4_prefix_specification_request._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_0(value: Ipv4Prefixes) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ipv4Prefixes) -> list:
+def _serialize_cbor(value: Ipv4Prefixes) -> list:
     import capo_workspaces_instances.types.ipv4_prefix_specification_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.ipv4_prefix_specification_request.serialize_cbor(
+            capo_workspaces_instances.types.ipv4_prefix_specification_request._serialize_cbor(
                 item
             )
         )

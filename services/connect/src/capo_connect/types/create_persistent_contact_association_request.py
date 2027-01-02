@@ -25,11 +25,11 @@ class CreatePersistentContactAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePersistentContactAssociationRequest) -> dict:
+def _serialize_json(value: CreatePersistentContactAssociationRequest) -> dict:
     out: dict = {}
     import capo_connect.types.rehydration_type
 
-    out["RehydrationType"] = capo_connect.types.rehydration_type.serialize_json(
+    out["RehydrationType"] = capo_connect.types.rehydration_type._serialize_json(
         value["rehydration_type"]
     )
     out["SourceContactId"] = value["source_contact_id"]

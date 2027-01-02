@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_neptune.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotNotFound":
-            raise capo_neptune.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault.from_query(
+            raise capo_neptune.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListTagsForResourceResult")
     out: capo_neptune.types.tag_list_message.TagListMessage = (
-        capo_neptune.types.tag_list_message.deserialize_query(
+        capo_neptune.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListTagsForResourceResult")
     out: capo_neptune.types.tag_list_message.TagListMessage = (
-        capo_neptune.types.tag_list_message.deserialize_query(
+        capo_neptune.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -125,7 +125,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListTagsForResource"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.list_tags_for_resource_message.serialize_query(input_, pairs, "")
+    capo_neptune.types.list_tags_for_resource_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

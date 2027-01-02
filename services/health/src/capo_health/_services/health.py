@@ -191,7 +191,7 @@ class HealthClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[HealthClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -271,7 +271,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureTags")
         )
         input_: capo_health.types.configure_tags_request.ConfigureTagsRequest = {
@@ -326,7 +326,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureTagsForOrganization")
         )
         input_: capo_health.types.configure_tags_for_organization_request.ConfigureTagsForOrganizationRequest = {
@@ -390,7 +390,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAffectedAccountsForOrganization"),
         )
@@ -490,7 +490,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAffectedEntities")
         )
         input_: capo_health.types.describe_affected_entities_request.DescribeAffectedEntitiesRequest = {
@@ -595,7 +595,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAffectedEntitiesForOrganization"),
         )
@@ -699,7 +699,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntityAggregates")
         )
         input_: capo_health.types.describe_entity_aggregates_request.DescribeEntityAggregatesRequest = {}
@@ -764,7 +764,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEntityAggregatesForOrganization"),
         )
@@ -831,7 +831,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventAggregates")
         )
         input_: capo_health.types.describe_event_aggregates_request.DescribeEventAggregatesRequest = {
@@ -923,7 +923,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventDetails")
         )
         input_: capo_health.types.describe_event_details_request.DescribeEventDetailsRequest = {
@@ -983,7 +983,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventDetailsForOrganization")
         )
         input_: capo_health.types.describe_event_details_for_organization_request.DescribeEventDetailsForOrganizationRequest = {
@@ -1050,7 +1050,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_health.types.describe_events_request.DescribeEventsRequest = {}
@@ -1151,7 +1151,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventsForOrganization")
         )
         input_: capo_health.types.describe_events_for_organization_request.DescribeEventsForOrganizationRequest = {}
@@ -1250,7 +1250,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventTypes")
         )
         input_: capo_health.types.describe_event_types_request.DescribeEventTypesRequest = {}
@@ -1331,7 +1331,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeHealthServiceStatusForOrganization"),
         )
@@ -1399,7 +1399,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceLifecycle")
         )
         input_: capo_health.types.describe_service_lifecycle_request.DescribeServiceLifecycleRequest = {}
@@ -1480,7 +1480,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTagKeys")
         )
 
@@ -1526,7 +1526,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTagKeysForOrganization")
         )
 
@@ -1583,7 +1583,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_health.types.describe_tags_request.DescribeTagsRequest = {}
@@ -1673,7 +1673,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTagsForOrganization")
         )
         input_: capo_health.types.describe_tags_for_organization_request.DescribeTagsForOrganizationRequest = {}
@@ -1754,7 +1754,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTagsOnboardingStatus")
         )
 
@@ -1800,7 +1800,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTagsOnboardingStatusForOrganization"),
         )
@@ -1844,7 +1844,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableHealthServiceAccessForOrganization"),
         )
@@ -1887,7 +1887,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableTags")
         )
 
@@ -1929,7 +1929,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableTagsForOrganization")
         )
 
@@ -1972,7 +1972,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableHealthServiceAccessForOrganization"),
         )
@@ -2015,7 +2015,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableTags")
         )
 
@@ -2057,7 +2057,7 @@ class HealthClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableTagsForOrganization")
         )
 

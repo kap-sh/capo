@@ -47,7 +47,7 @@ class ListClusterOperationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
         import capo_sagemaker.types.cluster_operation_status
 
         out["Status"] = (
-            capo_sagemaker.types.cluster_operation_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
         import capo_sagemaker.types.cluster_operation_type
 
         out["Type"] = (
-            capo_sagemaker.types.cluster_operation_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_aws_json_1_1(value: ListClusterOperationsRequest) -> dict:
         import capo_sagemaker.types.cluster_operation_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.cluster_operation_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_operation_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "max_results" in value:

@@ -34,7 +34,7 @@ class DataProductListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProductListing:
+def _deserialize_json(data: dict) -> DataProductListing:
     out: DataProductListing = {}  # type: ignore[typeddict-item]
     if data.get("dataProductId") is not None:
         out["data_product_id"] = data["dataProductId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DataProductListing:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("forms") is not None:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> DataProductListing:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.deserialize_json(
+            capo_datazone.types.detailed_glossary_terms._deserialize_json(
                 data["glossaryTerms"]
             )
         )
@@ -61,26 +61,26 @@ def deserialize_json(data: dict) -> DataProductListing:
     if data.get("items") is not None:
         import capo_datazone.types.listing_summaries
 
-        out["items"] = capo_datazone.types.listing_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.listing_summaries._deserialize_json(
             data["items"]
         )
     return out
 
 
-def redact_sensitive(value: DataProductListing) -> dict[str, Any]:
+def _redact_sensitive(value: DataProductListing) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glossary_terms" in value:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.redact_sensitive(
+            capo_datazone.types.detailed_glossary_terms._redact_sensitive(
                 value["glossary_terms"]
             )
         )
     if "items" in value:
         import capo_datazone.types.listing_summaries
 
-        out["items"] = capo_datazone.types.listing_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.listing_summaries._redact_sensitive(
             value["items"]
         )
     return out

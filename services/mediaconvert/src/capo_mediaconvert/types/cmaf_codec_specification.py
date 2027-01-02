@@ -10,9 +10,9 @@ CmafCodecSpecification: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafCodecSpecification) -> str:
+def _serialize_json(value: CmafCodecSpecification) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafCodecSpecification:
+def _deserialize_json(data: str) -> CmafCodecSpecification:
     return cast(CmafCodecSpecification, data)

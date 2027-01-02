@@ -22,7 +22,7 @@ class ListCertificateAuthorityAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCertificateAuthorityAssociationsResponse:
     out: ListCertificateAuthorityAssociationsResponse = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(
         import capo_acm_pca.types.association_list
 
         out["associations"] = (
-            capo_acm_pca.types.association_list.deserialize_aws_json_1_1(
+            capo_acm_pca.types.association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(
         import capo_acm_pca.types.service_affiliation
 
         out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_aws_json_1_1(
+            capo_acm_pca.types.service_affiliation._deserialize_aws_json_1_1(
                 data["ServiceAffiliation"]
             )
         )
@@ -48,21 +48,21 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCertificateAuthorityAssociationsResponse:
+def _deserialize_cbor(data: dict) -> ListCertificateAuthorityAssociationsResponse:
     out: ListCertificateAuthorityAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Associations") is not None:
         import capo_acm_pca.types.association_list
 
-        out["associations"] = capo_acm_pca.types.association_list.deserialize_cbor(
+        out["associations"] = capo_acm_pca.types.association_list._deserialize_cbor(
             data["Associations"]
         )
     if data.get("ServiceAffiliation") is not None:
         import capo_acm_pca.types.service_affiliation
 
         out["service_affiliation"] = (
-            capo_acm_pca.types.service_affiliation.deserialize_cbor(
+            capo_acm_pca.types.service_affiliation._deserialize_cbor(
                 data["ServiceAffiliation"]
             )
         )

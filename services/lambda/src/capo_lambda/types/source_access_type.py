@@ -22,9 +22,9 @@ SourceAccessType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAccessType) -> str:
+def _serialize_json(value: SourceAccessType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SourceAccessType:
+def _deserialize_json(data: str) -> SourceAccessType:
     return cast(SourceAccessType, data)

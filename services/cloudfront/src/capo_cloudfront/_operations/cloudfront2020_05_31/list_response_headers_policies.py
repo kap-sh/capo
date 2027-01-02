@@ -50,15 +50,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchResponseHeadersPolicy":
-            raise capo_cloudfront.errors.no_such_response_headers_policy.NoSuchResponseHeadersPolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_response_headers_policy.NoSuchResponseHeadersPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["response_headers_policy_list"] = (
-            capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_list._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -86,7 +86,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.list_response_headers_policies_result.ListResponseHeadersPoliciesResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["response_headers_policy_list"] = (
-            capo_cloudfront.types.response_headers_policy_list.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_list._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -141,7 +141,7 @@ def build_request(
         params.append(
             (
                 "Type",
-                capo_cloudfront.types.response_headers_policy_type.to_xml_text(
+                capo_cloudfront.types.response_headers_policy_type._to_xml_text(
                     input_["type"]
                 ),
             )

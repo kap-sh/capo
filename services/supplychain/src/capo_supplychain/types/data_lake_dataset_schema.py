@@ -24,13 +24,13 @@ class DataLakeDatasetSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetSchema) -> dict:
+def _serialize_json(value: DataLakeDatasetSchema) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_supplychain.types.data_lake_dataset_schema_field_list
 
     out["fields"] = (
-        capo_supplychain.types.data_lake_dataset_schema_field_list.serialize_json(
+        capo_supplychain.types.data_lake_dataset_schema_field_list._serialize_json(
             value["fields"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: DataLakeDatasetSchema) -> dict:
         import capo_supplychain.types.data_lake_dataset_primary_key_field_list
 
         out["primaryKeys"] = (
-            capo_supplychain.types.data_lake_dataset_primary_key_field_list.serialize_json(
+            capo_supplychain.types.data_lake_dataset_primary_key_field_list._serialize_json(
                 value["primary_keys"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeDatasetSchema:
+def _deserialize_json(data: dict) -> DataLakeDatasetSchema:
     out: DataLakeDatasetSchema = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataLakeDatasetSchema:
         import capo_supplychain.types.data_lake_dataset_schema_field_list
 
         out["fields"] = (
-            capo_supplychain.types.data_lake_dataset_schema_field_list.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_schema_field_list._deserialize_json(
                 data["fields"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DataLakeDatasetSchema:
         import capo_supplychain.types.data_lake_dataset_primary_key_field_list
 
         out["primary_keys"] = (
-            capo_supplychain.types.data_lake_dataset_primary_key_field_list.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_primary_key_field_list._deserialize_json(
                 data["primaryKeys"]
             )
         )

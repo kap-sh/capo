@@ -10,9 +10,9 @@ AliasInvocationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasInvocationState) -> str:
+def _serialize_json(value: AliasInvocationState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AliasInvocationState:
+def _deserialize_json(data: str) -> AliasInvocationState:
     return cast(AliasInvocationState, data)

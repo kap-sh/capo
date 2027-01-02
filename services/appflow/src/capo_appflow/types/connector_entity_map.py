@@ -13,12 +13,12 @@ ConnectorEntityMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorEntityMap:
+def _deserialize_json(data: dict) -> ConnectorEntityMap:
     out: ConnectorEntityMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_appflow.types.connector_entity_list
 
-        out[key] = capo_appflow.types.connector_entity_list.deserialize_json(value)
+        out[key] = capo_appflow.types.connector_entity_list._deserialize_json(value)
     return out

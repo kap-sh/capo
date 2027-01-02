@@ -42,7 +42,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult
 ):
-    out: capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult = capo_ec2.types.describe_client_vpn_endpoints_result.deserialize_ec2_query(
+    out: capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult = capo_ec2.types.describe_client_vpn_endpoints_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult
 ):
-    out: capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult = capo_ec2.types.describe_client_vpn_endpoints_result.deserialize_ec2_query(
+    out: capo_ec2.types.describe_client_vpn_endpoints_result.DescribeClientVpnEndpointsResult = capo_ec2.types.describe_client_vpn_endpoints_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeClientVpnEndpoints"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.describe_client_vpn_endpoints_request.serialize_ec2_query(
+    capo_ec2.types.describe_client_vpn_endpoints_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

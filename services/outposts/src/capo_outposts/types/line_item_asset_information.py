@@ -17,14 +17,16 @@ class LineItemAssetInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineItemAssetInformation:
+def _deserialize_json(data: dict) -> LineItemAssetInformation:
     out: LineItemAssetInformation = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]
     if data.get("MacAddressList") is not None:
         import capo_outposts.types.mac_address_list
 
-        out["mac_address_list"] = capo_outposts.types.mac_address_list.deserialize_json(
-            data["MacAddressList"]
+        out["mac_address_list"] = (
+            capo_outposts.types.mac_address_list._deserialize_json(
+                data["MacAddressList"]
+            )
         )
     return out

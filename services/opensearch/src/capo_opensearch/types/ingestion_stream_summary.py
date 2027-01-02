@@ -39,7 +39,7 @@ class IngestionStreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionStreamSummary:
+def _deserialize_json(data: dict) -> IngestionStreamSummary:
     out: IngestionStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamId") is not None:
         out["ingestion_stream_id"] = data["IngestionStreamId"]
@@ -52,19 +52,19 @@ def deserialize_json(data: dict) -> IngestionStreamSummary:
     if data.get("Status") is not None:
         import capo_opensearch.types.ingestion_stream_status
 
-        out["status"] = capo_opensearch.types.ingestion_stream_status.deserialize_json(
+        out["status"] = capo_opensearch.types.ingestion_stream_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["created_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["updated_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

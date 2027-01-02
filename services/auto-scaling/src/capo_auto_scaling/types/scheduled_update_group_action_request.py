@@ -44,7 +44,7 @@ class ScheduledUpdateGroupActionRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScheduledUpdateGroupActionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -55,13 +55,13 @@ def serialize_query(
     if "start_time" in value:
         import capo_auto_scaling.types.timestamp_type
 
-        capo_auto_scaling.types.timestamp_type.serialize_query(
+        capo_auto_scaling.types.timestamp_type._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_auto_scaling.types.timestamp_type
 
-        capo_auto_scaling.types.timestamp_type.serialize_query(
+        capo_auto_scaling.types.timestamp_type._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "recurrence" in value:

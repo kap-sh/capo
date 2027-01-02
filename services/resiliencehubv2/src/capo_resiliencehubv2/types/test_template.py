@@ -63,7 +63,7 @@ class TestTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestTemplate:
+def _deserialize_json(data: dict) -> TestTemplate:
     out: TestTemplate = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateArn") is not None:
         out["test_template_arn"] = data["testTemplateArn"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types.test_template_test_boundary
 
         out["test_boundary"] = (
-            capo_resiliencehubv2.types.test_template_test_boundary.deserialize_json(
+            capo_resiliencehubv2.types.test_template_test_boundary._deserialize_json(
                 data["testBoundary"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types.test_template_evaluation_criteria
 
         out["evaluation_criteria"] = (
-            capo_resiliencehubv2.types.test_template_evaluation_criteria.deserialize_json(
+            capo_resiliencehubv2.types.test_template_evaluation_criteria._deserialize_json(
                 data["evaluationCriteria"]
             )
         )
@@ -97,14 +97,14 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types.test_template_parameter_list
 
         out["parameters"] = (
-            capo_resiliencehubv2.types.test_template_parameter_list.deserialize_json(
+            capo_resiliencehubv2.types.test_template_parameter_list._deserialize_json(
                 data["parameters"]
             )
         )
     if data.get("actions") is not None:
         import capo_resiliencehubv2.types.test_action_list
 
-        out["actions"] = capo_resiliencehubv2.types.test_action_list.deserialize_json(
+        out["actions"] = capo_resiliencehubv2.types.test_action_list._deserialize_json(
             data["actions"]
         )
     if data.get("maxDurationInMinutes") is not None:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -131,14 +131,14 @@ def deserialize_json(data: dict) -> TestTemplate:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["version_created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["versionCreatedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._deserialize_json(data["tags"])
     if data.get("sharingEnabled") is not None:
         out["sharing_enabled"] = data["sharingEnabled"]
     if data.get("organizationId") is not None:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> TestTemplate:
     return out
 
 
-def redact_sensitive(value: TestTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: TestTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

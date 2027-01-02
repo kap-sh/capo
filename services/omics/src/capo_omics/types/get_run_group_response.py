@@ -34,7 +34,7 @@ class GetRunGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRunGroupResponse:
+def _deserialize_json(data: dict) -> GetRunGroupResponse:
     out: GetRunGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> GetRunGroupResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.run_group_timestamp
 
-        out["creation_time"] = capo_omics.types.run_group_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.run_group_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("maxGpus") is not None:
         out["max_gpus"] = data["maxGpus"]
     return out

@@ -16,12 +16,12 @@ class ValidityWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidityWindow:
+def _deserialize_aws_json_1_1(data: dict) -> ValidityWindow:
     out: ValidityWindow = {}  # type: ignore[typeddict-item]
     if data.get("NotBefore") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_before"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_before"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotBefore"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidityWindow:
     if data.get("NotAfter") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["not_after"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["not_after"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["NotAfter"]
         )
     else:

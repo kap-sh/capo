@@ -14,12 +14,12 @@ class GetInstanceStateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceStateResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstanceStateResult:
     out: GetInstanceStateResult = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_lightsail.types.instance_state
 
-        out["state"] = capo_lightsail.types.instance_state.deserialize_aws_json_1_1(
+        out["state"] = capo_lightsail.types.instance_state._deserialize_aws_json_1_1(
             data["state"]
         )
     return out

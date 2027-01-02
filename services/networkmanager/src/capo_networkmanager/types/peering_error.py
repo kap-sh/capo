@@ -31,12 +31,12 @@ class PeeringError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PeeringError:
+def _deserialize_json(data: dict) -> PeeringError:
     out: PeeringError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_networkmanager.types.peering_error_code
 
-        out["code"] = capo_networkmanager.types.peering_error_code.deserialize_json(
+        out["code"] = capo_networkmanager.types.peering_error_code._deserialize_json(
             data["Code"]
         )
     if data.get("Message") is not None:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> PeeringError:
         import capo_networkmanager.types.permissions_error_context
 
         out["missing_permissions_context"] = (
-            capo_networkmanager.types.permissions_error_context.deserialize_json(
+            capo_networkmanager.types.permissions_error_context._deserialize_json(
                 data["MissingPermissionsContext"]
             )
         )

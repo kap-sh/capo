@@ -17,14 +17,14 @@ class SAMLIdp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAMLIdp) -> dict:
+def _serialize_json(value: SAMLIdp) -> dict:
     out: dict = {}
     out["MetadataContent"] = value["metadata_content"]
     out["EntityId"] = value["entity_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SAMLIdp:
+def _deserialize_json(data: dict) -> SAMLIdp:
     out: SAMLIdp = {}  # type: ignore[typeddict-item]
     if data.get("MetadataContent") is not None:
         out["metadata_content"] = data["MetadataContent"]

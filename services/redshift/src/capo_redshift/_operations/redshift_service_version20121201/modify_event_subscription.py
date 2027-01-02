@@ -45,39 +45,39 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidSubscriptionStateFault":
-            raise capo_redshift.errors.invalid_subscription_state_fault.InvalidSubscriptionStateFault.from_query(
+            raise capo_redshift.errors.invalid_subscription_state_fault.InvalidSubscriptionStateFault._from_query(
                 error_el, message, response=response
             )
         case "SNSInvalidTopic":
-            raise capo_redshift.errors.sns_invalid_topic_fault.SNSInvalidTopicFault.from_query(
+            raise capo_redshift.errors.sns_invalid_topic_fault.SNSInvalidTopicFault._from_query(
                 error_el, message, response=response
             )
         case "SNSNoAuthorization":
-            raise capo_redshift.errors.sns_no_authorization_fault.SNSNoAuthorizationFault.from_query(
+            raise capo_redshift.errors.sns_no_authorization_fault.SNSNoAuthorizationFault._from_query(
                 error_el, message, response=response
             )
         case "SNSTopicArnNotFound":
-            raise capo_redshift.errors.sns_topic_arn_not_found_fault.SNSTopicArnNotFoundFault.from_query(
+            raise capo_redshift.errors.sns_topic_arn_not_found_fault.SNSTopicArnNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SourceNotFound":
-            raise capo_redshift.errors.source_not_found_fault.SourceNotFoundFault.from_query(
+            raise capo_redshift.errors.source_not_found_fault.SourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionCategoryNotFound":
-            raise capo_redshift.errors.subscription_category_not_found_fault.SubscriptionCategoryNotFoundFault.from_query(
+            raise capo_redshift.errors.subscription_category_not_found_fault.SubscriptionCategoryNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionEventIdNotFound":
-            raise capo_redshift.errors.subscription_event_id_not_found_fault.SubscriptionEventIdNotFoundFault.from_query(
+            raise capo_redshift.errors.subscription_event_id_not_found_fault.SubscriptionEventIdNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionNotFound":
-            raise capo_redshift.errors.subscription_not_found_fault.SubscriptionNotFoundFault.from_query(
+            raise capo_redshift.errors.subscription_not_found_fault.SubscriptionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionSeverityNotFound":
-            raise capo_redshift.errors.subscription_severity_not_found_fault.SubscriptionSeverityNotFoundFault.from_query(
+            raise capo_redshift.errors.subscription_severity_not_found_fault.SubscriptionSeverityNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
 ) -> capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult:
     root = fromstring(response.read())
     result = root.find("ModifyEventSubscriptionResult")
-    out: capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_redshift.types.modify_event_subscription_result.deserialize_query(
+    out: capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_redshift.types.modify_event_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -100,7 +100,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult:
     root = fromstring(await response.aread())
     result = root.find("ModifyEventSubscriptionResult")
-    out: capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_redshift.types.modify_event_subscription_result.deserialize_query(
+    out: capo_redshift.types.modify_event_subscription_result.ModifyEventSubscriptionResult = capo_redshift.types.modify_event_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -152,7 +152,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyEventSubscription"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.modify_event_subscription_message.serialize_query(
+    capo_redshift.types.modify_event_subscription_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

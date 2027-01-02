@@ -19,7 +19,7 @@ class MetaFlowHealthEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetaFlowHealthEntity:
+def _deserialize_json(data: dict) -> MetaFlowHealthEntity:
     out: MetaFlowHealthEntity = {}  # type: ignore[typeddict-item]
     if data.get("entityType") is not None:
         out["entity_type"] = data["entityType"]

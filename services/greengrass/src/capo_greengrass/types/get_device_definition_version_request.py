@@ -18,6 +18,6 @@ class GetDeviceDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeviceDefinitionVersionRequest) -> dict:
+def _serialize_json(value: GetDeviceDefinitionVersionRequest) -> dict:
     out: dict = {}
     return out

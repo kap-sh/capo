@@ -9,7 +9,7 @@ class GroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupDetails:
+def _deserialize_json(data: dict) -> GroupDetails:
     out: GroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:
         out["group_id"] = data["groupId"]

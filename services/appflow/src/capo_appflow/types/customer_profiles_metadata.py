@@ -8,6 +8,6 @@ class CustomerProfilesMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerProfilesMetadata:
+def _deserialize_json(data: dict) -> CustomerProfilesMetadata:
     out: CustomerProfilesMetadata = {}  # type: ignore[typeddict-item]
     return out

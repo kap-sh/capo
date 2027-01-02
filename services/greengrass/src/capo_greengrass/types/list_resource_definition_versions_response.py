@@ -19,7 +19,7 @@ class ListResourceDefinitionVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceDefinitionVersionsResponse:
+def _deserialize_json(data: dict) -> ListResourceDefinitionVersionsResponse:
     out: ListResourceDefinitionVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListResourceDefinitionVersionsResponse:
         import capo_greengrass.types.__list_of_version_information
 
         out["versions"] = (
-            capo_greengrass.types.__list_of_version_information.deserialize_json(
+            capo_greengrass.types.__list_of_version_information._deserialize_json(
                 data["Versions"]
             )
         )

@@ -19,12 +19,12 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_verifiedpermissions.types.tag_map
 
-    out["tags"] = capo_verifiedpermissions.types.tag_map.serialize_aws_json_1_0(
+    out["tags"] = capo_verifiedpermissions.types.tag_map._serialize_aws_json_1_0(
         value["tags"]
     )
     return out

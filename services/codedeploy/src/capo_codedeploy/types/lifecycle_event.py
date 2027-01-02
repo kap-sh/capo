@@ -29,33 +29,35 @@ class LifecycleEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
+def _deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventName") is not None:
         out["lifecycle_event_name"] = data["lifecycleEventName"]
     if data.get("diagnostics") is not None:
         import capo_codedeploy.types.diagnostics
 
-        out["diagnostics"] = capo_codedeploy.types.diagnostics.deserialize_aws_json_1_1(
-            data["diagnostics"]
+        out["diagnostics"] = (
+            capo_codedeploy.types.diagnostics._deserialize_aws_json_1_1(
+                data["diagnostics"]
+            )
         )
     if data.get("startTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["start_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["end_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("status") is not None:
         import capo_codedeploy.types.lifecycle_event_status
 
         out["status"] = (
-            capo_codedeploy.types.lifecycle_event_status.deserialize_aws_json_1_1(
+            capo_codedeploy.types.lifecycle_event_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -63,32 +65,32 @@ def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LifecycleEvent:
+def _deserialize_cbor(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventName") is not None:
         out["lifecycle_event_name"] = data["lifecycleEventName"]
     if data.get("diagnostics") is not None:
         import capo_codedeploy.types.diagnostics
 
-        out["diagnostics"] = capo_codedeploy.types.diagnostics.deserialize_cbor(
+        out["diagnostics"] = capo_codedeploy.types.diagnostics._deserialize_cbor(
             data["diagnostics"]
         )
     if data.get("startTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["start_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["end_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("status") is not None:
         import capo_codedeploy.types.lifecycle_event_status
 
-        out["status"] = capo_codedeploy.types.lifecycle_event_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.lifecycle_event_status._deserialize_cbor(
             data["status"]
         )
     return out

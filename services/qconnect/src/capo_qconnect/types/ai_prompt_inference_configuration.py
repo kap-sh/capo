@@ -24,7 +24,7 @@ class AIPromptInferenceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIPromptInferenceConfiguration) -> dict:
+def _serialize_json(value: AIPromptInferenceConfiguration) -> dict:
     out: dict = {}
     if "temperature" in value:
         out["temperature"] = (
@@ -53,7 +53,7 @@ def serialize_json(value: AIPromptInferenceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AIPromptInferenceConfiguration:
+def _deserialize_json(data: dict) -> AIPromptInferenceConfiguration:
     out: AIPromptInferenceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("temperature") is not None:
         out["temperature"] = float(data["temperature"])
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AIPromptInferenceConfiguration:
     return out
 
 
-def redact_sensitive(value: AIPromptInferenceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AIPromptInferenceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "temperature" in value:
         out["temperature"] = "*** Sensitive Data Redacted ***"

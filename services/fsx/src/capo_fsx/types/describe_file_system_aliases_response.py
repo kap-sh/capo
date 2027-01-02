@@ -17,12 +17,12 @@ class DescribeFileSystemAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemAliasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemAliasesResponse:
     out: DescribeFileSystemAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:
         import capo_fsx.types.aliases
 
-        out["aliases"] = capo_fsx.types.aliases.deserialize_aws_json_1_1(
+        out["aliases"] = capo_fsx.types.aliases._deserialize_aws_json_1_1(
             data["Aliases"]
         )
     if data.get("NextToken") is not None:

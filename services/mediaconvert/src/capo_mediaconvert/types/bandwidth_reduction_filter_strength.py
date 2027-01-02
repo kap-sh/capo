@@ -13,9 +13,9 @@ BandwidthReductionFilterStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandwidthReductionFilterStrength) -> str:
+def _serialize_json(value: BandwidthReductionFilterStrength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BandwidthReductionFilterStrength:
+def _deserialize_json(data: str) -> BandwidthReductionFilterStrength:
     return cast(BandwidthReductionFilterStrength, data)

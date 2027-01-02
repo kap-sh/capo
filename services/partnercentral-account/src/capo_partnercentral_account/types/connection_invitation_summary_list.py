@@ -11,7 +11,7 @@ ConnectionInvitationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ConnectionInvitationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ConnectionInvitationSummaryList:
     import capo_partnercentral_account.types.connection_invitation_summary
 
     out: ConnectionInvitationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ConnectionInvitationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.connection_invitation_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.connection_invitation_summary._deserialize_aws_json_1_0(
                 item
             )
         )

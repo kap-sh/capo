@@ -27,7 +27,7 @@ class UnlinkDeveloperIdentityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnlinkDeveloperIdentityInput) -> dict:
+def _serialize_aws_json_1_1(value: UnlinkDeveloperIdentityInput) -> dict:
     out: dict = {}
     out["IdentityId"] = value["identity_id"]
     out["IdentityPoolId"] = value["identity_pool_id"]

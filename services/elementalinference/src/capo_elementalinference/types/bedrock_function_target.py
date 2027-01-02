@@ -16,21 +16,21 @@ class BedrockFunctionTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockFunctionTarget) -> dict:
+def _serialize_json(value: BedrockFunctionTarget) -> dict:
     out: dict = {}
     import capo_elementalinference.types.bedrock_api
 
-    out["api"] = capo_elementalinference.types.bedrock_api.serialize_json(value["api"])
+    out["api"] = capo_elementalinference.types.bedrock_api._serialize_json(value["api"])
     out["model"] = value["model"]
     return out
 
 
-def deserialize_json(data: dict) -> BedrockFunctionTarget:
+def _deserialize_json(data: dict) -> BedrockFunctionTarget:
     out: BedrockFunctionTarget = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         import capo_elementalinference.types.bedrock_api
 
-        out["api"] = capo_elementalinference.types.bedrock_api.deserialize_json(
+        out["api"] = capo_elementalinference.types.bedrock_api._deserialize_json(
             data["api"]
         )
     else:

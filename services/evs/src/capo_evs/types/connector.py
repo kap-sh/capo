@@ -44,7 +44,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Connector:
+def _deserialize_aws_json_1_0(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connector:
     if data.get("type") is not None:
         import capo_evs.types.connector_type
 
-        out["type"] = capo_evs.types.connector_type.deserialize_aws_json_1_0(
+        out["type"] = capo_evs.types.connector_type._deserialize_aws_json_1_0(
             data["type"]
         )
     if data.get("applianceFqdn") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connector:
     if data.get("state") is not None:
         import capo_evs.types.connector_state
 
-        out["state"] = capo_evs.types.connector_state.deserialize_aws_json_1_0(
+        out["state"] = capo_evs.types.connector_state._deserialize_aws_json_1_0(
             data["state"]
         )
     if data.get("stateDetails") is not None:
@@ -71,25 +71,27 @@ def deserialize_aws_json_1_0(data: dict) -> Connector:
     if data.get("status") is not None:
         import capo_evs.types.check_result
 
-        out["status"] = capo_evs.types.check_result.deserialize_aws_json_1_0(
+        out["status"] = capo_evs.types.check_result._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("checks") is not None:
         import capo_evs.types.connectors_checks_list
 
-        out["checks"] = capo_evs.types.connectors_checks_list.deserialize_aws_json_1_0(
+        out["checks"] = capo_evs.types.connectors_checks_list._deserialize_aws_json_1_0(
             data["checks"]
         )
     if data.get("createdAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["created_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["modified_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
-            data["modifiedAt"]
+        out["modified_at"] = (
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
+                data["modifiedAt"]
+            )
         )
     return out

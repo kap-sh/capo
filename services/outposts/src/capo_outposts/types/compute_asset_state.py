@@ -11,5 +11,5 @@ ComputeAssetState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ComputeAssetState:
+def _deserialize_json(data: str) -> ComputeAssetState:
     return cast(ComputeAssetState, data)

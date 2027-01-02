@@ -19,13 +19,13 @@ class DescribeDocumentVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDocumentVersionsResponse:
+def _deserialize_json(data: dict) -> DescribeDocumentVersionsResponse:
     out: DescribeDocumentVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentVersions") is not None:
         import capo_workdocs.types.document_version_metadata_list
 
         out["document_versions"] = (
-            capo_workdocs.types.document_version_metadata_list.deserialize_json(
+            capo_workdocs.types.document_version_metadata_list._deserialize_json(
                 data["DocumentVersions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> DescribeDocumentVersionsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDocumentVersionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDocumentVersionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document_versions" in value:
         import capo_workdocs.types.document_version_metadata_list
 
         out["document_versions"] = (
-            capo_workdocs.types.document_version_metadata_list.redact_sensitive(
+            capo_workdocs.types.document_version_metadata_list._redact_sensitive(
                 value["document_versions"]
             )
         )

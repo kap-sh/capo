@@ -23,13 +23,13 @@ class DescribeManagedRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeManagedRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeManagedRuleGroupRequest) -> dict:
     out: dict = {}
     out["VendorName"] = value["vendor_name"]
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "version_name" in value:
         out["VersionName"] = value["version_name"]
     return out

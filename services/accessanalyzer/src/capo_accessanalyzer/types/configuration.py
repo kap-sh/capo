@@ -102,7 +102,7 @@ Configuration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Configuration) -> dict:
+def _serialize_json(value: Configuration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Configuration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -111,7 +111,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.ebs_snapshot_configuration
 
         return {
-            "ebsSnapshot": capo_accessanalyzer.types.ebs_snapshot_configuration.serialize_json(
+            "ebsSnapshot": capo_accessanalyzer.types.ebs_snapshot_configuration._serialize_json(
                 value["ebsSnapshot"]
             )
         }
@@ -119,7 +119,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.ecr_repository_configuration
 
         return {
-            "ecrRepository": capo_accessanalyzer.types.ecr_repository_configuration.serialize_json(
+            "ecrRepository": capo_accessanalyzer.types.ecr_repository_configuration._serialize_json(
                 value["ecrRepository"]
             )
         }
@@ -127,7 +127,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.iam_role_configuration
 
         return {
-            "iamRole": capo_accessanalyzer.types.iam_role_configuration.serialize_json(
+            "iamRole": capo_accessanalyzer.types.iam_role_configuration._serialize_json(
                 value["iamRole"]
             )
         }
@@ -135,7 +135,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.efs_file_system_configuration
 
         return {
-            "efsFileSystem": capo_accessanalyzer.types.efs_file_system_configuration.serialize_json(
+            "efsFileSystem": capo_accessanalyzer.types.efs_file_system_configuration._serialize_json(
                 value["efsFileSystem"]
             )
         }
@@ -143,7 +143,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.kms_key_configuration
 
         return {
-            "kmsKey": capo_accessanalyzer.types.kms_key_configuration.serialize_json(
+            "kmsKey": capo_accessanalyzer.types.kms_key_configuration._serialize_json(
                 value["kmsKey"]
             )
         }
@@ -151,7 +151,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration
 
         return {
-            "rdsDbClusterSnapshot": capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration.serialize_json(
+            "rdsDbClusterSnapshot": capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration._serialize_json(
                 value["rdsDbClusterSnapshot"]
             )
         }
@@ -159,7 +159,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.rds_db_snapshot_configuration
 
         return {
-            "rdsDbSnapshot": capo_accessanalyzer.types.rds_db_snapshot_configuration.serialize_json(
+            "rdsDbSnapshot": capo_accessanalyzer.types.rds_db_snapshot_configuration._serialize_json(
                 value["rdsDbSnapshot"]
             )
         }
@@ -167,7 +167,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.secrets_manager_secret_configuration
 
         return {
-            "secretsManagerSecret": capo_accessanalyzer.types.secrets_manager_secret_configuration.serialize_json(
+            "secretsManagerSecret": capo_accessanalyzer.types.secrets_manager_secret_configuration._serialize_json(
                 value["secretsManagerSecret"]
             )
         }
@@ -175,7 +175,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.s3_bucket_configuration
 
         return {
-            "s3Bucket": capo_accessanalyzer.types.s3_bucket_configuration.serialize_json(
+            "s3Bucket": capo_accessanalyzer.types.s3_bucket_configuration._serialize_json(
                 value["s3Bucket"]
             )
         }
@@ -183,7 +183,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.sns_topic_configuration
 
         return {
-            "snsTopic": capo_accessanalyzer.types.sns_topic_configuration.serialize_json(
+            "snsTopic": capo_accessanalyzer.types.sns_topic_configuration._serialize_json(
                 value["snsTopic"]
             )
         }
@@ -191,7 +191,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.sqs_queue_configuration
 
         return {
-            "sqsQueue": capo_accessanalyzer.types.sqs_queue_configuration.serialize_json(
+            "sqsQueue": capo_accessanalyzer.types.sqs_queue_configuration._serialize_json(
                 value["sqsQueue"]
             )
         }
@@ -199,7 +199,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.s3_express_directory_bucket_configuration
 
         return {
-            "s3ExpressDirectoryBucket": capo_accessanalyzer.types.s3_express_directory_bucket_configuration.serialize_json(
+            "s3ExpressDirectoryBucket": capo_accessanalyzer.types.s3_express_directory_bucket_configuration._serialize_json(
                 value["s3ExpressDirectoryBucket"]
             )
         }
@@ -207,7 +207,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.dynamodb_stream_configuration
 
         return {
-            "dynamodbStream": capo_accessanalyzer.types.dynamodb_stream_configuration.serialize_json(
+            "dynamodbStream": capo_accessanalyzer.types.dynamodb_stream_configuration._serialize_json(
                 value["dynamodbStream"]
             )
         }
@@ -215,7 +215,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_accessanalyzer.types.dynamodb_table_configuration
 
         return {
-            "dynamodbTable": capo_accessanalyzer.types.dynamodb_table_configuration.serialize_json(
+            "dynamodbTable": capo_accessanalyzer.types.dynamodb_table_configuration._serialize_json(
                 value["dynamodbTable"]
             )
         }
@@ -223,12 +223,12 @@ def serialize_json(value: Configuration) -> dict:
         raise SerializationError("Configuration: no variant present")
 
 
-def deserialize_json(data: dict) -> Configuration:
+def _deserialize_json(data: dict) -> Configuration:
     if data.get("ebsSnapshot") is not None:
         import capo_accessanalyzer.types.ebs_snapshot_configuration
 
         return {
-            "ebsSnapshot": capo_accessanalyzer.types.ebs_snapshot_configuration.deserialize_json(
+            "ebsSnapshot": capo_accessanalyzer.types.ebs_snapshot_configuration._deserialize_json(
                 data["ebsSnapshot"]
             )
         }
@@ -236,7 +236,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.ecr_repository_configuration
 
         return {
-            "ecrRepository": capo_accessanalyzer.types.ecr_repository_configuration.deserialize_json(
+            "ecrRepository": capo_accessanalyzer.types.ecr_repository_configuration._deserialize_json(
                 data["ecrRepository"]
             )
         }
@@ -244,7 +244,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.iam_role_configuration
 
         return {
-            "iamRole": capo_accessanalyzer.types.iam_role_configuration.deserialize_json(
+            "iamRole": capo_accessanalyzer.types.iam_role_configuration._deserialize_json(
                 data["iamRole"]
             )
         }
@@ -252,7 +252,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.efs_file_system_configuration
 
         return {
-            "efsFileSystem": capo_accessanalyzer.types.efs_file_system_configuration.deserialize_json(
+            "efsFileSystem": capo_accessanalyzer.types.efs_file_system_configuration._deserialize_json(
                 data["efsFileSystem"]
             )
         }
@@ -260,7 +260,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.kms_key_configuration
 
         return {
-            "kmsKey": capo_accessanalyzer.types.kms_key_configuration.deserialize_json(
+            "kmsKey": capo_accessanalyzer.types.kms_key_configuration._deserialize_json(
                 data["kmsKey"]
             )
         }
@@ -268,7 +268,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration
 
         return {
-            "rdsDbClusterSnapshot": capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration.deserialize_json(
+            "rdsDbClusterSnapshot": capo_accessanalyzer.types.rds_db_cluster_snapshot_configuration._deserialize_json(
                 data["rdsDbClusterSnapshot"]
             )
         }
@@ -276,7 +276,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.rds_db_snapshot_configuration
 
         return {
-            "rdsDbSnapshot": capo_accessanalyzer.types.rds_db_snapshot_configuration.deserialize_json(
+            "rdsDbSnapshot": capo_accessanalyzer.types.rds_db_snapshot_configuration._deserialize_json(
                 data["rdsDbSnapshot"]
             )
         }
@@ -284,7 +284,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.secrets_manager_secret_configuration
 
         return {
-            "secretsManagerSecret": capo_accessanalyzer.types.secrets_manager_secret_configuration.deserialize_json(
+            "secretsManagerSecret": capo_accessanalyzer.types.secrets_manager_secret_configuration._deserialize_json(
                 data["secretsManagerSecret"]
             )
         }
@@ -292,7 +292,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.s3_bucket_configuration
 
         return {
-            "s3Bucket": capo_accessanalyzer.types.s3_bucket_configuration.deserialize_json(
+            "s3Bucket": capo_accessanalyzer.types.s3_bucket_configuration._deserialize_json(
                 data["s3Bucket"]
             )
         }
@@ -300,7 +300,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.sns_topic_configuration
 
         return {
-            "snsTopic": capo_accessanalyzer.types.sns_topic_configuration.deserialize_json(
+            "snsTopic": capo_accessanalyzer.types.sns_topic_configuration._deserialize_json(
                 data["snsTopic"]
             )
         }
@@ -308,7 +308,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.sqs_queue_configuration
 
         return {
-            "sqsQueue": capo_accessanalyzer.types.sqs_queue_configuration.deserialize_json(
+            "sqsQueue": capo_accessanalyzer.types.sqs_queue_configuration._deserialize_json(
                 data["sqsQueue"]
             )
         }
@@ -316,7 +316,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.s3_express_directory_bucket_configuration
 
         return {
-            "s3ExpressDirectoryBucket": capo_accessanalyzer.types.s3_express_directory_bucket_configuration.deserialize_json(
+            "s3ExpressDirectoryBucket": capo_accessanalyzer.types.s3_express_directory_bucket_configuration._deserialize_json(
                 data["s3ExpressDirectoryBucket"]
             )
         }
@@ -324,7 +324,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.dynamodb_stream_configuration
 
         return {
-            "dynamodbStream": capo_accessanalyzer.types.dynamodb_stream_configuration.deserialize_json(
+            "dynamodbStream": capo_accessanalyzer.types.dynamodb_stream_configuration._deserialize_json(
                 data["dynamodbStream"]
             )
         }
@@ -332,7 +332,7 @@ def deserialize_json(data: dict) -> Configuration:
         import capo_accessanalyzer.types.dynamodb_table_configuration
 
         return {
-            "dynamodbTable": capo_accessanalyzer.types.dynamodb_table_configuration.deserialize_json(
+            "dynamodbTable": capo_accessanalyzer.types.dynamodb_table_configuration._deserialize_json(
                 data["dynamodbTable"]
             )
         }

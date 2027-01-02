@@ -24,13 +24,13 @@ class AttackVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttackVolume:
+def _deserialize_aws_json_1_1(data: dict) -> AttackVolume:
     out: AttackVolume = {}  # type: ignore[typeddict-item]
     if data.get("BitsPerSecond") is not None:
         import capo_shield.types.attack_volume_statistics
 
         out["bits_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_aws_json_1_1(
+            capo_shield.types.attack_volume_statistics._deserialize_aws_json_1_1(
                 data["BitsPerSecond"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttackVolume:
         import capo_shield.types.attack_volume_statistics
 
         out["packets_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_aws_json_1_1(
+            capo_shield.types.attack_volume_statistics._deserialize_aws_json_1_1(
                 data["PacketsPerSecond"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttackVolume:
         import capo_shield.types.attack_volume_statistics
 
         out["requests_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_aws_json_1_1(
+            capo_shield.types.attack_volume_statistics._deserialize_aws_json_1_1(
                 data["RequestsPerSecond"]
             )
         )
@@ -54,13 +54,13 @@ def deserialize_aws_json_1_1(data: dict) -> AttackVolume:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttackVolume:
+def _deserialize_cbor(data: dict) -> AttackVolume:
     out: AttackVolume = {}  # type: ignore[typeddict-item]
     if data.get("BitsPerSecond") is not None:
         import capo_shield.types.attack_volume_statistics
 
         out["bits_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_cbor(
+            capo_shield.types.attack_volume_statistics._deserialize_cbor(
                 data["BitsPerSecond"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> AttackVolume:
         import capo_shield.types.attack_volume_statistics
 
         out["packets_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_cbor(
+            capo_shield.types.attack_volume_statistics._deserialize_cbor(
                 data["PacketsPerSecond"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> AttackVolume:
         import capo_shield.types.attack_volume_statistics
 
         out["requests_per_second"] = (
-            capo_shield.types.attack_volume_statistics.deserialize_cbor(
+            capo_shield.types.attack_volume_statistics._deserialize_cbor(
                 data["RequestsPerSecond"]
             )
         )

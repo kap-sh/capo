@@ -9,16 +9,16 @@ OutputFiles: TypeAlias = list["capo_bedrock_agent_runtime.types.output_file.Outp
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OutputFiles:
+def _deserialize_json(data: list) -> OutputFiles:
     import capo_bedrock_agent_runtime.types.output_file
 
     out: OutputFiles = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent_runtime.types.output_file.deserialize_json(item))
+        out.append(capo_bedrock_agent_runtime.types.output_file._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: OutputFiles) -> list[Any]:
+def _redact_sensitive(value: OutputFiles) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

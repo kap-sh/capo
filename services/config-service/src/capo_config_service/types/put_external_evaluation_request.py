@@ -19,13 +19,13 @@ class PutExternalEvaluationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutExternalEvaluationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutExternalEvaluationRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     import capo_config_service.types.external_evaluation
 
     out["ExternalEvaluation"] = (
-        capo_config_service.types.external_evaluation.serialize_aws_json_1_1(
+        capo_config_service.types.external_evaluation._serialize_aws_json_1_1(
             value["external_evaluation"]
         )
     )

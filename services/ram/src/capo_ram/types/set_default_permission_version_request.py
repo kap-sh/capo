@@ -19,7 +19,7 @@ class SetDefaultPermissionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetDefaultPermissionVersionRequest) -> dict:
+def _serialize_json(value: SetDefaultPermissionVersionRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     out["permissionVersion"] = value["permission_version"]

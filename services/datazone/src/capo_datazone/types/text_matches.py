@@ -9,12 +9,12 @@ TextMatches: TypeAlias = list["capo_datazone.types.text_match_item.TextMatchItem
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TextMatches:
+def _deserialize_json(data: list) -> TextMatches:
     import capo_datazone.types.text_match_item
 
     out: TextMatches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.text_match_item.deserialize_json(item))
+        out.append(capo_datazone.types.text_match_item._deserialize_json(item))
     return out

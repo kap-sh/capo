@@ -9,10 +9,10 @@ AccessControls: TypeAlias = list["capo_qbusiness.types.access_control.AccessCont
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControls) -> list:
+def _serialize_json(value: AccessControls) -> list:
     import capo_qbusiness.types.access_control
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.access_control.serialize_json(item))
+        out.append(capo_qbusiness.types.access_control._serialize_json(item))
     return out

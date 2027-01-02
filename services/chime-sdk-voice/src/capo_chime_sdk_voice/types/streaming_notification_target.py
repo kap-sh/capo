@@ -16,26 +16,26 @@ class StreamingNotificationTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingNotificationTarget) -> dict:
+def _serialize_json(value: StreamingNotificationTarget) -> dict:
     out: dict = {}
     if "notification_target" in value:
         import capo_chime_sdk_voice.types.notification_target
 
         out["NotificationTarget"] = (
-            capo_chime_sdk_voice.types.notification_target.serialize_json(
+            capo_chime_sdk_voice.types.notification_target._serialize_json(
                 value["notification_target"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StreamingNotificationTarget:
+def _deserialize_json(data: dict) -> StreamingNotificationTarget:
     out: StreamingNotificationTarget = {}  # type: ignore[typeddict-item]
     if data.get("NotificationTarget") is not None:
         import capo_chime_sdk_voice.types.notification_target
 
         out["notification_target"] = (
-            capo_chime_sdk_voice.types.notification_target.deserialize_json(
+            capo_chime_sdk_voice.types.notification_target._deserialize_json(
                 data["NotificationTarget"]
             )
         )

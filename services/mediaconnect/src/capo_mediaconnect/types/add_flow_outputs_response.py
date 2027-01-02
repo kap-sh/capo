@@ -16,14 +16,14 @@ class AddFlowOutputsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddFlowOutputsResponse:
+def _deserialize_json(data: dict) -> AddFlowOutputsResponse:
     out: AddFlowOutputsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
     if data.get("outputs") is not None:
         import capo_mediaconnect.types.__list_of_output
 
-        out["outputs"] = capo_mediaconnect.types.__list_of_output.deserialize_json(
+        out["outputs"] = capo_mediaconnect.types.__list_of_output._deserialize_json(
             data["outputs"]
         )
     return out

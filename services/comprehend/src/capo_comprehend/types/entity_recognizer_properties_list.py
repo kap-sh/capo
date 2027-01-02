@@ -11,7 +11,7 @@ EntityRecognizerPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntityRecognizerPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> EntityRecognizerPropertiesList:
     import capo_comprehend.types.entity_recognizer_properties
 
     out: EntityRecognizerPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> EntityRecognizerPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EntityRecognizerPropertiesList:
+def _deserialize_cbor(data: list) -> EntityRecognizerPropertiesList:
     import capo_comprehend.types.entity_recognizer_properties
 
     out: EntityRecognizerPropertiesList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> EntityRecognizerPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entity_recognizer_properties.deserialize_cbor(item)
+            capo_comprehend.types.entity_recognizer_properties._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: EntityRecognizerPropertiesList) -> list[Any]:
+def _redact_sensitive(value: EntityRecognizerPropertiesList) -> list[Any]:
     import capo_comprehend.types.entity_recognizer_properties
 
     return [
-        capo_comprehend.types.entity_recognizer_properties.redact_sensitive(item)
+        capo_comprehend.types.entity_recognizer_properties._redact_sensitive(item)
         for item in value
     ]

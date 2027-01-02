@@ -25,14 +25,14 @@ class UpdatePlanExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePlanExecutionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
     import capo_arc_region_switch.types.update_plan_execution_action
 
     out["action"] = (
-        capo_arc_region_switch.types.update_plan_execution_action.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.update_plan_execution_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_0(value: UpdatePlanExecutionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdatePlanExecutionRequest) -> dict:
+def _serialize_cbor(value: UpdatePlanExecutionRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     out["executionId"] = value["execution_id"]
     import capo_arc_region_switch.types.update_plan_execution_action
 
     out["action"] = (
-        capo_arc_region_switch.types.update_plan_execution_action.serialize_cbor(
+        capo_arc_region_switch.types.update_plan_execution_action._serialize_cbor(
             value["action"]
         )
     )

@@ -11,7 +11,7 @@ __listOfElementalInferenceFeed: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfElementalInferenceFeed:
+def _deserialize_json(data: list) -> __listOfElementalInferenceFeed:
     import capo_mediaconvert.types.elemental_inference_feed
 
     out: __listOfElementalInferenceFeed = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfElementalInferenceFeed:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.elemental_inference_feed.deserialize_json(item)
+            capo_mediaconvert.types.elemental_inference_feed._deserialize_json(item)
         )
     return out

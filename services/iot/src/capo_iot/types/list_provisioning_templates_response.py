@@ -19,13 +19,13 @@ class ListProvisioningTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProvisioningTemplatesResponse:
+def _deserialize_json(data: dict) -> ListProvisioningTemplatesResponse:
     out: ListProvisioningTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("templates") is not None:
         import capo_iot.types.provisioning_template_listing
 
         out["templates"] = (
-            capo_iot.types.provisioning_template_listing.deserialize_json(
+            capo_iot.types.provisioning_template_listing._deserialize_json(
                 data["templates"]
             )
         )

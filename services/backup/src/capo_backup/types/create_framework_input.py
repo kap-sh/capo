@@ -28,14 +28,14 @@ class CreateFrameworkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFrameworkInput) -> dict:
+def _serialize_json(value: CreateFrameworkInput) -> dict:
     out: dict = {}
     out["FrameworkName"] = value["framework_name"]
     if "framework_description" in value:
         out["FrameworkDescription"] = value["framework_description"]
     import capo_backup.types.framework_controls
 
-    out["FrameworkControls"] = capo_backup.types.framework_controls.serialize_json(
+    out["FrameworkControls"] = capo_backup.types.framework_controls._serialize_json(
         value["framework_controls"]
     )
     if "idempotency_token" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateFrameworkInput) -> dict:
     if "framework_tags" in value:
         import capo_backup.types.string_map
 
-        out["FrameworkTags"] = capo_backup.types.string_map.serialize_json(
+        out["FrameworkTags"] = capo_backup.types.string_map._serialize_json(
             value["framework_tags"]
         )
     return out

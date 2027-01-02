@@ -57,7 +57,7 @@ class UpdateWorkflowStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkflowStepRequest) -> dict:
+def _serialize_json(value: UpdateWorkflowStepRequest) -> dict:
     out: dict = {}
     out["stepGroupId"] = value["step_group_id"]
     out["workflowId"] = value["workflow_id"]
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateWorkflowStepRequest) -> dict:
         import capo_migrationhuborchestrator.types.workflow_step_automation_configuration
 
         out["workflowStepAutomationConfiguration"] = (
-            capo_migrationhuborchestrator.types.workflow_step_automation_configuration.serialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_automation_configuration._serialize_json(
                 value["workflow_step_automation_configuration"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateWorkflowStepRequest) -> dict:
         import capo_migrationhuborchestrator.types.string_list
 
         out["stepTarget"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
+            capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["step_target"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: UpdateWorkflowStepRequest) -> dict:
         import capo_migrationhuborchestrator.types.workflow_step_output_list
 
         out["outputs"] = (
-            capo_migrationhuborchestrator.types.workflow_step_output_list.serialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output_list._serialize_json(
                 value["outputs"]
             )
         )
@@ -95,14 +95,14 @@ def serialize_json(value: UpdateWorkflowStepRequest) -> dict:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
+            capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["previous"]
             )
         )
     if "next" in value:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._serialize_json(
             value["next"]
         )
     if "status" in value:

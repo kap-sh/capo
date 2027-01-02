@@ -13,7 +13,7 @@ UserIdGroupPairList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: UserIdGroupPairList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,24 +21,24 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.user_id_group_pair
 
-        capo_ec2.types.user_id_group_pair.serialize_ec2_query(
+        capo_ec2.types.user_id_group_pair._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> UserIdGroupPairList:
+def _deserialize_ec2_query(el: Element) -> UserIdGroupPairList:
     import capo_ec2.types.user_id_group_pair
 
     out: UserIdGroupPairList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.user_id_group_pair.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.user_id_group_pair._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdGroupPairList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdGroupPairList:
     import capo_ec2.types.user_id_group_pair
 
     out: UserIdGroupPairList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.user_id_group_pair.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.user_id_group_pair._deserialize_ec2_query(child))
     return out

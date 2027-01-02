@@ -51,7 +51,7 @@ class DescribeMapRunOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     out: DescribeMapRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("mapRunArn") is not None:
         out["map_run_arn"] = data["mapRunArn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     if data.get("status") is not None:
         import capo_sfn.types.map_run_status
 
-        out["status"] = capo_sfn.types.map_run_status.deserialize_aws_json_1_0(
+        out["status"] = capo_sfn.types.map_run_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     if data.get("startDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["start_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["start_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["startDate"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     if data.get("stopDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["stop_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["stop_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["stopDate"]
         )
     if data.get("maxConcurrency") is not None:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
         import capo_sfn.types.map_run_item_counts
 
         out["item_counts"] = (
-            capo_sfn.types.map_run_item_counts.deserialize_aws_json_1_0(
+            capo_sfn.types.map_run_item_counts._deserialize_aws_json_1_0(
                 data["itemCounts"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
         import capo_sfn.types.map_run_execution_counts
 
         out["execution_counts"] = (
-            capo_sfn.types.map_run_execution_counts.deserialize_aws_json_1_0(
+            capo_sfn.types.map_run_execution_counts._deserialize_aws_json_1_0(
                 data["executionCounts"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     if data.get("redriveDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["redrive_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["redrive_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["redriveDate"]
         )
     return out

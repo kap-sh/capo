@@ -19,24 +19,24 @@ class UpdateCodeSecurityIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeSecurityIntegrationRequest) -> dict:
+def _serialize_json(value: UpdateCodeSecurityIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     import capo_inspector2.types.update_integration_details
 
-    out["details"] = capo_inspector2.types.update_integration_details.serialize_json(
+    out["details"] = capo_inspector2.types.update_integration_details._serialize_json(
         value["details"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateCodeSecurityIntegrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCodeSecurityIntegrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_inspector2.types.update_integration_details
 
         out["details"] = (
-            capo_inspector2.types.update_integration_details.redact_sensitive(
+            capo_inspector2.types.update_integration_details._redact_sensitive(
                 value["details"]
             )
         )

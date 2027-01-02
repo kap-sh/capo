@@ -17,14 +17,14 @@ class ResourceTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTags:
+def _deserialize_json(data: dict) -> ResourceTags:
     out: ResourceTags = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("tags") is not None:
         import capo_mediaconvert.types.__map_of__string
 
-        out["tags"] = capo_mediaconvert.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediaconvert.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     return out

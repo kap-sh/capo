@@ -35,7 +35,7 @@ class FlexComponentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FlexComponentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> FlexComponentSummary:
     out: FlexComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("availableCoreCount") is not None:
         out["available_core_count"] = data["availableCoreCount"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlexComponentSummary:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("descriptionSummary") is not None:
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> FlexComponentSummary:
     if data.get("hardwareType") is not None:
         import capo_odb.types.hardware_type
 
-        out["hardware_type"] = capo_odb.types.hardware_type.deserialize_aws_json_1_0(
+        out["hardware_type"] = capo_odb.types.hardware_type._deserialize_aws_json_1_0(
             data["hardwareType"]
         )
     if data.get("minimumCoreCount") is not None:

@@ -24,35 +24,35 @@ class EvaluationFormScoringStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormScoringStrategy) -> dict:
+def _serialize_json(value: EvaluationFormScoringStrategy) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_scoring_mode
 
-    out["Mode"] = capo_connect.types.evaluation_form_scoring_mode.serialize_json(
+    out["Mode"] = capo_connect.types.evaluation_form_scoring_mode._serialize_json(
         value["mode"]
     )
     import capo_connect.types.evaluation_form_scoring_status
 
-    out["Status"] = capo_connect.types.evaluation_form_scoring_status.serialize_json(
+    out["Status"] = capo_connect.types.evaluation_form_scoring_status._serialize_json(
         value["status"]
     )
     if "score_thresholds" in value:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["ScoreThresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.serialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._serialize_json(
                 value["score_thresholds"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormScoringStrategy:
+def _deserialize_json(data: dict) -> EvaluationFormScoringStrategy:
     out: EvaluationFormScoringStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_connect.types.evaluation_form_scoring_mode
 
-        out["mode"] = capo_connect.types.evaluation_form_scoring_mode.deserialize_json(
+        out["mode"] = capo_connect.types.evaluation_form_scoring_mode._deserialize_json(
             data["Mode"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EvaluationFormScoringStrategy:
         import capo_connect.types.evaluation_form_scoring_status
 
         out["status"] = (
-            capo_connect.types.evaluation_form_scoring_status.deserialize_json(
+            capo_connect.types.evaluation_form_scoring_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> EvaluationFormScoringStrategy:
         import capo_connect.types.evaluation_form_score_threshold_list
 
         out["score_thresholds"] = (
-            capo_connect.types.evaluation_form_score_threshold_list.deserialize_json(
+            capo_connect.types.evaluation_form_score_threshold_list._deserialize_json(
                 data["ScoreThresholds"]
             )
         )

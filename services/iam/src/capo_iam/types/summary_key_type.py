@@ -43,9 +43,9 @@ summaryKeyType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> summaryKeyType:
+def _from_query_text(text: str) -> summaryKeyType:
     return cast(summaryKeyType, text)
 
 
-def deserialize_query(el: Element) -> summaryKeyType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> summaryKeyType:
+    return _from_query_text(el.text or "")

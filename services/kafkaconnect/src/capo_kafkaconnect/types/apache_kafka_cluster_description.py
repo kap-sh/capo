@@ -17,14 +17,14 @@ class ApacheKafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApacheKafkaClusterDescription:
+def _deserialize_json(data: dict) -> ApacheKafkaClusterDescription:
     out: ApacheKafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("bootstrapServers") is not None:
         out["bootstrap_servers"] = data["bootstrapServers"]
     if data.get("vpc") is not None:
         import capo_kafkaconnect.types.vpc_description
 
-        out["vpc"] = capo_kafkaconnect.types.vpc_description.deserialize_json(
+        out["vpc"] = capo_kafkaconnect.types.vpc_description._deserialize_json(
             data["vpc"]
         )
     return out

@@ -13,7 +13,7 @@ class GetDefaultApplicationSettingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDefaultApplicationSettingResponse:
+def _deserialize_json(data: dict) -> GetDefaultApplicationSettingResponse:
     out: GetDefaultApplicationSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]

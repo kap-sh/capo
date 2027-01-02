@@ -29,7 +29,7 @@ class GitLabTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitLabTarget:
+def _deserialize_json(data: dict) -> GitLabTarget:
     out: GitLabTarget = {}  # type: ignore[typeddict-item]
     if data.get("projectPath") is not None:
         out["project_path"] = data["projectPath"]

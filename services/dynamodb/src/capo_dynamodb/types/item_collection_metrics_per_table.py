@@ -13,7 +13,7 @@ ItemCollectionMetricsPerTable: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetricsPerTable:
+def _deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetricsPerTable:
     out: ItemCollectionMetricsPerTable = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> ItemCollectionMetricsPerTable:
         import capo_dynamodb.types.item_collection_metrics_multiple
 
         out[key] = (
-            capo_dynamodb.types.item_collection_metrics_multiple.deserialize_aws_json_1_0(
+            capo_dynamodb.types.item_collection_metrics_multiple._deserialize_aws_json_1_0(
                 value
             )
         )

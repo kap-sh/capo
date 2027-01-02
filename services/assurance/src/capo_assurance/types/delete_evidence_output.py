@@ -8,6 +8,6 @@ class DeleteEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteEvidenceOutput:
+def _deserialize_cbor(data: dict) -> DeleteEvidenceOutput:
     out: DeleteEvidenceOutput = {}  # type: ignore[typeddict-item]
     return out

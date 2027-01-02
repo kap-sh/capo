@@ -95,7 +95,7 @@ class ResolverEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
     out: ResolverEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
         import capo_route53resolver.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_route53resolver.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_route53resolver.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
         import capo_route53resolver.types.resolver_endpoint_direction
 
         out["direction"] = (
-            capo_route53resolver.types.resolver_endpoint_direction.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_endpoint_direction._deserialize_aws_json_1_1(
                 data["Direction"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
         import capo_route53resolver.types.resolver_endpoint_status
 
         out["status"] = (
-            capo_route53resolver.types.resolver_endpoint_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_endpoint_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
         import capo_route53resolver.types.resolver_endpoint_type
 
         out["resolver_endpoint_type"] = (
-            capo_route53resolver.types.resolver_endpoint_type.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_endpoint_type._deserialize_aws_json_1_1(
                 data["ResolverEndpointType"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverEndpoint:
         import capo_route53resolver.types.protocol_list
 
         out["protocols"] = (
-            capo_route53resolver.types.protocol_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.protocol_list._deserialize_aws_json_1_1(
                 data["Protocols"]
             )
         )

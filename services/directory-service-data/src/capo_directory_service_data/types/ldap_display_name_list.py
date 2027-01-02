@@ -11,5 +11,5 @@ LdapDisplayNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LdapDisplayNameList) -> list:
+def _serialize_json(value: LdapDisplayNameList) -> list:
     return list(value)

@@ -22,7 +22,7 @@ class RenameKeyEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenameKeyEntry) -> dict:
+def _serialize_aws_json_1_1(value: RenameKeyEntry) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["renameTo"] = value["rename_to"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: RenameKeyEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RenameKeyEntry:
+def _deserialize_aws_json_1_1(data: dict) -> RenameKeyEntry:
     out: RenameKeyEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

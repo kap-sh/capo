@@ -14,18 +14,20 @@ class MessageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageInput) -> dict:
+def _serialize_json(value: MessageInput) -> dict:
     out: dict = {}
     import capo_qconnect.types.message_data
 
-    out["value"] = capo_qconnect.types.message_data.serialize_json(value["value"])
+    out["value"] = capo_qconnect.types.message_data._serialize_json(value["value"])
     return out
 
 
-def redact_sensitive(value: MessageInput) -> dict[str, Any]:
+def _redact_sensitive(value: MessageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_qconnect.types.message_data
 
-        out["value"] = capo_qconnect.types.message_data.redact_sensitive(value["value"])
+        out["value"] = capo_qconnect.types.message_data._redact_sensitive(
+            value["value"]
+        )
     return out

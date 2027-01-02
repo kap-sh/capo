@@ -67,7 +67,7 @@ class GetBenefitAllocationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
     out: GetBenefitAllocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.benefit_allocation_status
 
         out["status"] = (
-            capo_partnercentral_benefits.types.benefit_allocation_status.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_allocation_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.fulfillment_type
 
         out["fulfillment_type"] = (
-            capo_partnercentral_benefits.types.fulfillment_type.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_type._deserialize_aws_json_1_0(
                 data["FulfillmentType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.benefit_identifiers
 
         out["applicable_benefit_ids"] = (
-            capo_partnercentral_benefits.types.benefit_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_identifiers._deserialize_aws_json_1_0(
                 data["ApplicableBenefitIds"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.fulfillment_details
 
         out["fulfillment_detail"] = (
-            capo_partnercentral_benefits.types.fulfillment_details.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_details._deserialize_aws_json_1_0(
                 data["FulfillmentDetail"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["starts_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["StartsAt"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitAllocationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["expires_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["ExpiresAt"]
             )
         )

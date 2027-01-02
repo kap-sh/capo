@@ -14,7 +14,7 @@ class ApiKeyCredential(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApiKeyCredential) -> dict:
+def _serialize_cbor(value: ApiKeyCredential) -> dict:
     out: dict = {}
     out["apiKeyValue"] = value["api_key_value"]
     return out

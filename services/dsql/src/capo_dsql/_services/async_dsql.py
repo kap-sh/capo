@@ -183,7 +183,7 @@ class AsyncDSQLClient:
         self.cluster = AsyncCluster(self)
         self.stream = AsyncStream(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -257,7 +257,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_dsql.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -313,7 +313,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_dsql.types.tag_resource_input.TagResourceInput = {
@@ -369,7 +369,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_dsql.types.untag_resource_input.UntagResourceInput = {
@@ -467,7 +467,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_dsql.types.create_cluster_input.CreateClusterInput = {}
@@ -553,7 +553,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_dsql.types.get_cluster_input.GetClusterInput = {
@@ -741,7 +741,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_dsql.types.update_cluster_input.UpdateClusterInput = {
@@ -814,7 +814,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_dsql.types.delete_cluster_input.DeleteClusterInput = {
@@ -878,7 +878,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_dsql.types.list_clusters_input.ListClustersInput = {}
@@ -963,7 +963,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterPolicy")
         )
         input_: capo_dsql.types.delete_cluster_policy_input.DeleteClusterPolicyInput = {
@@ -1018,7 +1018,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClusterPolicy")
         )
         input_: capo_dsql.types.get_cluster_policy_input.GetClusterPolicyInput = {
@@ -1073,7 +1073,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcEndpointServiceName")
         )
         input_: capo_dsql.types.get_vpc_endpoint_service_name_input.GetVpcEndpointServiceNameInput = {
@@ -1134,7 +1134,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutClusterPolicy")
         )
         input_: capo_dsql.types.put_cluster_policy_input.PutClusterPolicyInput = {
@@ -1206,7 +1206,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStream")
         )
         input_: capo_dsql.types.create_stream_input.CreateStreamInput = {
@@ -1266,7 +1266,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStream")
         )
         input_: capo_dsql.types.get_stream_input.GetStreamInput = {
@@ -1418,7 +1418,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStream")
         )
         input_: capo_dsql.types.delete_stream_input.DeleteStreamInput = {
@@ -1476,7 +1476,7 @@ class AsyncDSQLClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_dsql.types.list_streams_input.ListStreamsInput = {
@@ -1533,7 +1533,7 @@ class AsyncDSQLClient:
             expires_in: How long the token stays valid, in seconds; at most 604800, a week.
             config_overrides: Client settings for this call only, such as another ``region`` or ``credentials_provider``.
         """
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         # Where an API call would take the region from: the client, else AWS_REGION or the profile
         region = options_.region or load_aws_settings().region
         if region is None:
@@ -1565,7 +1565,7 @@ class AsyncDSQLClient:
             expires_in: How long the token stays valid, in seconds; at most 604800, a week.
             config_overrides: Client settings for this call only, such as another ``region`` or ``credentials_provider``.
         """
-        _, options_ = self.operation_options(config_overrides)
+        _, options_ = self._operation_options(config_overrides)
         # Where an API call would take the region from: the client, else AWS_REGION or the profile
         region = options_.region or load_aws_settings().region
         if region is None:

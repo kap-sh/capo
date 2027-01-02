@@ -16,13 +16,13 @@ class LambdaFunctionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionConfiguration:
     out: LambdaFunctionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("compute") is not None:
         import capo_cost_optimization_hub.types.compute_configuration
 
         out["compute"] = (
-            capo_cost_optimization_hub.types.compute_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.compute_configuration._deserialize_aws_json_1_0(
                 data["compute"]
             )
         )

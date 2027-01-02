@@ -29,7 +29,7 @@ class CapabilityReportCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityReportCapability) -> dict:
+def _serialize_json(value: CapabilityReportCapability) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["name"] = value["name"]
@@ -37,28 +37,28 @@ def serialize_json(value: CapabilityReportCapability) -> dict:
     import capo_iot_managed_integrations.types.capability_report_properties
 
     out["properties"] = (
-        capo_iot_managed_integrations.types.capability_report_properties.serialize_json(
+        capo_iot_managed_integrations.types.capability_report_properties._serialize_json(
             value["properties"]
         )
     )
     import capo_iot_managed_integrations.types.capability_report_actions
 
     out["actions"] = (
-        capo_iot_managed_integrations.types.capability_report_actions.serialize_json(
+        capo_iot_managed_integrations.types.capability_report_actions._serialize_json(
             value["actions"]
         )
     )
     import capo_iot_managed_integrations.types.capability_report_events
 
     out["events"] = (
-        capo_iot_managed_integrations.types.capability_report_events.serialize_json(
+        capo_iot_managed_integrations.types.capability_report_events._serialize_json(
             value["events"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CapabilityReportCapability:
+def _deserialize_json(data: dict) -> CapabilityReportCapability:
     out: CapabilityReportCapability = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> CapabilityReportCapability:
         import capo_iot_managed_integrations.types.capability_report_properties
 
         out["properties"] = (
-            capo_iot_managed_integrations.types.capability_report_properties.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_properties._deserialize_json(
                 data["properties"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CapabilityReportCapability:
         import capo_iot_managed_integrations.types.capability_report_actions
 
         out["actions"] = (
-            capo_iot_managed_integrations.types.capability_report_actions.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_actions._deserialize_json(
                 data["actions"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> CapabilityReportCapability:
         import capo_iot_managed_integrations.types.capability_report_events
 
         out["events"] = (
-            capo_iot_managed_integrations.types.capability_report_events.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_events._deserialize_json(
                 data["events"]
             )
         )

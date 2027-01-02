@@ -38,7 +38,7 @@ class StartDICOMImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDICOMImportJobRequest) -> dict:
+def _serialize_json(value: StartDICOMImportJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["jobName"] = value["job_name"]
@@ -52,20 +52,20 @@ def serialize_json(value: StartDICOMImportJobRequest) -> dict:
         import capo_medical_imaging.types.import_configuration
 
         out["importConfiguration"] = (
-            capo_medical_imaging.types.import_configuration.serialize_json(
+            capo_medical_imaging.types.import_configuration._serialize_json(
                 value["import_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartDICOMImportJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartDICOMImportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_configuration" in value:
         import capo_medical_imaging.types.import_configuration
 
         out["import_configuration"] = (
-            capo_medical_imaging.types.import_configuration.redact_sensitive(
+            capo_medical_imaging.types.import_configuration._redact_sensitive(
                 value["import_configuration"]
             )
         )

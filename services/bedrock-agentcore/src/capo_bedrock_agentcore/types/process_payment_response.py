@@ -45,7 +45,7 @@ class ProcessPaymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProcessPaymentResponse:
+def _deserialize_json(data: dict) -> ProcessPaymentResponse:
     out: ProcessPaymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("processPaymentId") is not None:
         out["process_payment_id"] = data["processPaymentId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
         import capo_bedrock_agentcore.types.payment_type
 
         out["payment_type"] = (
-            capo_bedrock_agentcore.types.payment_type.deserialize_json(
+            capo_bedrock_agentcore.types.payment_type._deserialize_json(
                 data["paymentType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.payment_status
 
-        out["status"] = capo_bedrock_agentcore.types.payment_status.deserialize_json(
+        out["status"] = capo_bedrock_agentcore.types.payment_status._deserialize_json(
             data["status"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
         import capo_bedrock_agentcore.types.payment_output
 
         out["payment_output"] = (
-            capo_bedrock_agentcore.types.payment_output.deserialize_json(
+            capo_bedrock_agentcore.types.payment_output._deserialize_json(
                 data["paymentOutput"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -126,13 +126,13 @@ def deserialize_json(data: dict) -> ProcessPaymentResponse:
     return out
 
 
-def redact_sensitive(value: ProcessPaymentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ProcessPaymentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_output" in value:
         import capo_bedrock_agentcore.types.payment_output
 
         out["payment_output"] = (
-            capo_bedrock_agentcore.types.payment_output.redact_sensitive(
+            capo_bedrock_agentcore.types.payment_output._redact_sensitive(
                 value["payment_output"]
             )
         )

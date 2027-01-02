@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyException":
-            raise capo_groundstation.errors.dependency_exception.DependencyException.from_json(
+            raise capo_groundstation.errors.dependency_exception.DependencyException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.list_antennas_response.ListAntennasResponse:
     out: capo_groundstation.types.list_antennas_response.ListAntennasResponse = (
-        capo_groundstation.types.list_antennas_response.deserialize_json(
+        capo_groundstation.types.list_antennas_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_groundstation.types.list_antennas_response.ListAntennasResponse:
     out: capo_groundstation.types.list_antennas_response.ListAntennasResponse = (
-        capo_groundstation.types.list_antennas_response.deserialize_json(
+        capo_groundstation.types.list_antennas_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

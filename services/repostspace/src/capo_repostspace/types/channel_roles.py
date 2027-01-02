@@ -13,12 +13,12 @@ ChannelRoles: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelRoles:
+def _deserialize_json(data: dict) -> ChannelRoles:
     out: ChannelRoles = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_repostspace.types.channel_role_list
 
-        out[key] = capo_repostspace.types.channel_role_list.deserialize_json(value)
+        out[key] = capo_repostspace.types.channel_role_list._deserialize_json(value)
     return out

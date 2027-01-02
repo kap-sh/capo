@@ -18,7 +18,7 @@ class GetTableReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableReplicationResponse:
+def _deserialize_json(data: dict) -> GetTableReplicationResponse:
     out: GetTableReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionToken") is not None:
         out["version_token"] = data["versionToken"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> GetTableReplicationResponse:
         import capo_s3tables.types.table_replication_configuration
 
         out["configuration"] = (
-            capo_s3tables.types.table_replication_configuration.deserialize_json(
+            capo_s3tables.types.table_replication_configuration._deserialize_json(
                 data["configuration"]
             )
         )

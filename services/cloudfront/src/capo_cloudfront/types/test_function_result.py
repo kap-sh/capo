@@ -16,24 +16,24 @@ class TestFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TestFunctionResult:
+def _deserialize_xml(el: Element) -> TestFunctionResult:
     out: TestFunctionResult = {}  # type: ignore[typeddict-item]
     child_test_result = el.find("TestResult")
     if child_test_result is not None:
         import capo_cloudfront.types.test_result
 
-        out["test_result"] = capo_cloudfront.types.test_result.deserialize_xml(
+        out["test_result"] = capo_cloudfront.types.test_result._deserialize_xml(
             child_test_result
         )
     return out
 
 
-def redact_sensitive(value: TestFunctionResult) -> dict[str, Any]:
+def _redact_sensitive(value: TestFunctionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "test_result" in value:
         import capo_cloudfront.types.test_result
 
-        out["test_result"] = capo_cloudfront.types.test_result.redact_sensitive(
+        out["test_result"] = capo_cloudfront.types.test_result._redact_sensitive(
             value["test_result"]
         )
     return out

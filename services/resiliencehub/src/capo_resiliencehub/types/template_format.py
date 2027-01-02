@@ -9,9 +9,9 @@ TemplateFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateFormat) -> str:
+def _serialize_json(value: TemplateFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TemplateFormat:
+def _deserialize_json(data: str) -> TemplateFormat:
     return cast(TemplateFormat, data)

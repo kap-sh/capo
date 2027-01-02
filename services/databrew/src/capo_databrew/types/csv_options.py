@@ -17,7 +17,7 @@ class CsvOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CsvOptions) -> dict:
+def _serialize_json(value: CsvOptions) -> dict:
     out: dict = {}
     if "delimiter" in value:
         out["Delimiter"] = value["delimiter"]
@@ -26,7 +26,7 @@ def serialize_json(value: CsvOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CsvOptions:
+def _deserialize_json(data: dict) -> CsvOptions:
     out: CsvOptions = {}  # type: ignore[typeddict-item]
     if data.get("Delimiter") is not None:
         out["delimiter"] = data["Delimiter"]

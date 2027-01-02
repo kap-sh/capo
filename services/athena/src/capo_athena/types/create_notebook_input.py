@@ -22,7 +22,7 @@ class CreateNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotebookInput) -> dict:
+def _serialize_json(value: CreateNotebookInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_request_token" in value:

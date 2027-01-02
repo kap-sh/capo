@@ -19,20 +19,20 @@ class BatchGetTaxExemptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetTaxExemptionsResponse:
+def _deserialize_json(data: dict) -> BatchGetTaxExemptionsResponse:
     out: BatchGetTaxExemptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taxExemptionDetailsMap") is not None:
         import capo_taxsettings.types.tax_exemption_details_map
 
         out["tax_exemption_details_map"] = (
-            capo_taxsettings.types.tax_exemption_details_map.deserialize_json(
+            capo_taxsettings.types.tax_exemption_details_map._deserialize_json(
                 data["taxExemptionDetailsMap"]
             )
         )
     if data.get("failedAccounts") is not None:
         import capo_taxsettings.types.account_ids
 
-        out["failed_accounts"] = capo_taxsettings.types.account_ids.deserialize_json(
+        out["failed_accounts"] = capo_taxsettings.types.account_ids._deserialize_json(
             data["failedAccounts"]
         )
     return out

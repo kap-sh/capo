@@ -16,13 +16,13 @@ class ListCustomActionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomActionsResult:
+def _deserialize_json(data: dict) -> ListCustomActionsResult:
     out: ListCustomActionsResult = {}  # type: ignore[typeddict-item]
     if data.get("CustomActions") is not None:
         import capo_chatbot.types.custom_action_arn_list
 
         out["custom_actions"] = (
-            capo_chatbot.types.custom_action_arn_list.deserialize_json(
+            capo_chatbot.types.custom_action_arn_list._deserialize_json(
                 data["CustomActions"]
             )
         )

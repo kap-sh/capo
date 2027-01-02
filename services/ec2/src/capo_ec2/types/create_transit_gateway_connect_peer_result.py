@@ -18,14 +18,14 @@ class CreateTransitGatewayConnectPeerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateTransitGatewayConnectPeerResult:
+def _deserialize_ec2_query(el: Element) -> CreateTransitGatewayConnectPeerResult:
     out: CreateTransitGatewayConnectPeerResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_connect_peer = el.find("transitGatewayConnectPeer")
     if child_transit_gateway_connect_peer is not None:
         import capo_ec2.types.transit_gateway_connect_peer
 
         out["transit_gateway_connect_peer"] = (
-            capo_ec2.types.transit_gateway_connect_peer.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_connect_peer._deserialize_ec2_query(
                 child_transit_gateway_connect_peer
             )
         )

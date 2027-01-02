@@ -25,7 +25,7 @@ class OrganizationalUnitInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
     out: OrganizationalUnitInfo = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:
         out["organizational_unit_id"] = data["organizationalUnitId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.auto_enroll_member_accounts
 
         out["auto_enroll_member_accounts"] = (
-            capo_compute_optimizer_automation.types.auto_enroll_member_accounts.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.auto_enroll_member_accounts._deserialize_aws_json_1_0(
                 data["autoEnrollMemberAccounts"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_aws_json_1_0(
                 data["organizationRuleMode"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source
 
         out["organization_rule_mode_source"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source._deserialize_aws_json_1_0(
                 data["organizationRuleModeSource"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
+def _deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
     out: OrganizationalUnitInfo = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:
         out["organizational_unit_id"] = data["organizationalUnitId"]
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.auto_enroll_member_accounts
 
         out["auto_enroll_member_accounts"] = (
-            capo_compute_optimizer_automation.types.auto_enroll_member_accounts.deserialize_cbor(
+            capo_compute_optimizer_automation.types.auto_enroll_member_accounts._deserialize_cbor(
                 data["autoEnrollMemberAccounts"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_cbor(
                 data["organizationRuleMode"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source
 
         out["organization_rule_mode_source"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source._deserialize_cbor(
                 data["organizationRuleModeSource"]
             )
         )

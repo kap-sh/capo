@@ -17,14 +17,14 @@ class ContactSearchSummaryQueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactSearchSummaryQueueInfo:
+def _deserialize_json(data: dict) -> ContactSearchSummaryQueueInfo:
     out: ContactSearchSummaryQueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("EnqueueTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["enqueue_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["enqueue_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["EnqueueTimestamp"]
         )
     return out

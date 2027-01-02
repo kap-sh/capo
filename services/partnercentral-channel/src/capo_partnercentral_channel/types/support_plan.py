@@ -38,7 +38,7 @@ SupportPlan: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SupportPlan) -> dict:
+def _serialize_aws_json_1_0(value: SupportPlan) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SupportPlan: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: SupportPlan) -> dict:
         import capo_partnercentral_channel.types.resold_enterprise
 
         return {
-            "resoldEnterprise": capo_partnercentral_channel.types.resold_enterprise.serialize_aws_json_1_0(
+            "resoldEnterprise": capo_partnercentral_channel.types.resold_enterprise._serialize_aws_json_1_0(
                 value["resoldEnterprise"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: SupportPlan) -> dict:
         import capo_partnercentral_channel.types.partner_led_support
 
         return {
-            "partnerLedSupport": capo_partnercentral_channel.types.partner_led_support.serialize_aws_json_1_0(
+            "partnerLedSupport": capo_partnercentral_channel.types.partner_led_support._serialize_aws_json_1_0(
                 value["partnerLedSupport"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: SupportPlan) -> dict:
         import capo_partnercentral_channel.types.resold_unified_operations
 
         return {
-            "resoldUnifiedOperations": capo_partnercentral_channel.types.resold_unified_operations.serialize_aws_json_1_0(
+            "resoldUnifiedOperations": capo_partnercentral_channel.types.resold_unified_operations._serialize_aws_json_1_0(
                 value["resoldUnifiedOperations"]
             )
         }

@@ -21,7 +21,7 @@ class VocabularyEntityInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VocabularyEntityInfo) -> dict:
+def _serialize_json(value: VocabularyEntityInfo) -> dict:
     out: dict = {}
     if "entity_id" in value:
         out["entityId"] = value["entity_id"]
@@ -29,18 +29,18 @@ def serialize_json(value: VocabularyEntityInfo) -> dict:
         out["description"] = value["description"]
     import capo_bedrock_data_automation.types.language
 
-    out["language"] = capo_bedrock_data_automation.types.language.serialize_json(
+    out["language"] = capo_bedrock_data_automation.types.language._serialize_json(
         value["language"]
     )
     import capo_bedrock_data_automation.types.phrase_list
 
-    out["phrases"] = capo_bedrock_data_automation.types.phrase_list.serialize_json(
+    out["phrases"] = capo_bedrock_data_automation.types.phrase_list._serialize_json(
         value["phrases"]
     )
     return out
 
 
-def redact_sensitive(value: VocabularyEntityInfo) -> dict[str, Any]:
+def _redact_sensitive(value: VocabularyEntityInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -48,7 +48,7 @@ def redact_sensitive(value: VocabularyEntityInfo) -> dict[str, Any]:
         import capo_bedrock_data_automation.types.phrase_list
 
         out["phrases"] = (
-            capo_bedrock_data_automation.types.phrase_list.redact_sensitive(
+            capo_bedrock_data_automation.types.phrase_list._redact_sensitive(
                 value["phrases"]
             )
         )

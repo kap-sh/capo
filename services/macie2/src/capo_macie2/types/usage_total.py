@@ -20,16 +20,16 @@ class UsageTotal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageTotal:
+def _deserialize_json(data: dict) -> UsageTotal:
     out: UsageTotal = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:
         import capo_macie2.types.currency
 
-        out["currency"] = capo_macie2.types.currency.deserialize_json(data["currency"])
+        out["currency"] = capo_macie2.types.currency._deserialize_json(data["currency"])
     if data.get("estimatedCost") is not None:
         out["estimated_cost"] = data["estimatedCost"]
     if data.get("type") is not None:
         import capo_macie2.types.usage_type
 
-        out["type"] = capo_macie2.types.usage_type.deserialize_json(data["type"])
+        out["type"] = capo_macie2.types.usage_type._deserialize_json(data["type"])
     return out

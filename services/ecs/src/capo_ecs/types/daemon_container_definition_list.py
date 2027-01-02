@@ -11,18 +11,18 @@ DaemonContainerDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonContainerDefinitionList) -> list:
+def _serialize_aws_json_1_1(value: DaemonContainerDefinitionList) -> list:
     import capo_ecs.types.daemon_container_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.daemon_container_definition.serialize_aws_json_1_1(item)
+            capo_ecs.types.daemon_container_definition._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DaemonContainerDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> DaemonContainerDefinitionList:
     import capo_ecs.types.daemon_container_definition
 
     out: DaemonContainerDefinitionList = []
@@ -30,15 +30,15 @@ def deserialize_aws_json_1_1(data: list) -> DaemonContainerDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.daemon_container_definition.deserialize_aws_json_1_1(item)
+            capo_ecs.types.daemon_container_definition._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: DaemonContainerDefinitionList) -> list[Any]:
+def _redact_sensitive(value: DaemonContainerDefinitionList) -> list[Any]:
     import capo_ecs.types.daemon_container_definition
 
     return [
-        capo_ecs.types.daemon_container_definition.redact_sensitive(item)
+        capo_ecs.types.daemon_container_definition._redact_sensitive(item)
         for item in value
     ]

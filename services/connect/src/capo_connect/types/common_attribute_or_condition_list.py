@@ -11,12 +11,12 @@ CommonAttributeOrConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommonAttributeOrConditionList) -> list:
+def _serialize_json(value: CommonAttributeOrConditionList) -> list:
     import capo_connect.types.common_attribute_and_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.common_attribute_and_condition.serialize_json(item)
+            capo_connect.types.common_attribute_and_condition._serialize_json(item)
         )
     return out

@@ -48,7 +48,7 @@ class ComputeNodeExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
+def _deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
     out: ComputeNodeExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeName") is not None:
         out["compute_node_name"] = data["computeNodeName"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
         import capo_iotsitewise.types.compute_node_name_list
 
         out["depends_on"] = (
-            capo_iotsitewise.types.compute_node_name_list.deserialize_json(
+            capo_iotsitewise.types.compute_node_name_list._deserialize_json(
                 data["dependsOn"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
         import capo_iotsitewise.types.compute_node_execution_status
 
         out["status"] = (
-            capo_iotsitewise.types.compute_node_execution_status.deserialize_json(
+            capo_iotsitewise.types.compute_node_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -91,33 +91,33 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["start_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["start_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["end_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["end_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("executionEnvironmentVariables") is not None:
         import capo_iotsitewise.types.execution_environment_variables_map
 
         out["execution_environment_variables"] = (
-            capo_iotsitewise.types.execution_environment_variables_map.deserialize_json(
+            capo_iotsitewise.types.execution_environment_variables_map._deserialize_json(
                 data["executionEnvironmentVariables"]
             )
         )
     if data.get("executionMounts") is not None:
         import capo_iotsitewise.types.mount_list
 
-        out["execution_mounts"] = capo_iotsitewise.types.mount_list.deserialize_json(
+        out["execution_mounts"] = capo_iotsitewise.types.mount_list._deserialize_json(
             data["executionMounts"]
         )
     return out
 
 
-def redact_sensitive(value: ComputeNodeExecutionDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ComputeNodeExecutionDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_environment_variables" in value:
         out["execution_environment_variables"] = "*** Sensitive Data Redacted ***"

@@ -16,14 +16,14 @@ class ListMountTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMountTargetsResponse:
+def _deserialize_json(data: dict) -> ListMountTargetsResponse:
     out: ListMountTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("mountTargets") is not None:
         import capo_s3files.types.mount_targets
 
-        out["mount_targets"] = capo_s3files.types.mount_targets.deserialize_json(
+        out["mount_targets"] = capo_s3files.types.mount_targets._deserialize_json(
             data["mountTargets"]
         )
     else:

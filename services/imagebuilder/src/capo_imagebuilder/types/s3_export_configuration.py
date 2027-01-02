@@ -21,12 +21,12 @@ class S3ExportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ExportConfiguration) -> dict:
+def _serialize_json(value: S3ExportConfiguration) -> dict:
     out: dict = {}
     out["roleName"] = value["role_name"]
     import capo_imagebuilder.types.disk_image_format
 
-    out["diskImageFormat"] = capo_imagebuilder.types.disk_image_format.serialize_json(
+    out["diskImageFormat"] = capo_imagebuilder.types.disk_image_format._serialize_json(
         value["disk_image_format"]
     )
     out["s3Bucket"] = value["s3_bucket"]
@@ -35,7 +35,7 @@ def serialize_json(value: S3ExportConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3ExportConfiguration:
+def _deserialize_json(data: dict) -> S3ExportConfiguration:
     out: S3ExportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleName") is not None:
         out["role_name"] = data["roleName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> S3ExportConfiguration:
         import capo_imagebuilder.types.disk_image_format
 
         out["disk_image_format"] = (
-            capo_imagebuilder.types.disk_image_format.deserialize_json(
+            capo_imagebuilder.types.disk_image_format._deserialize_json(
                 data["diskImageFormat"]
             )
         )

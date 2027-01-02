@@ -22,7 +22,7 @@ class StringConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StringConfigurationOptions:
+def _deserialize_json(data: dict) -> StringConfigurationOptions:
     out: StringConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         out["default_value"] = data["DefaultValue"]

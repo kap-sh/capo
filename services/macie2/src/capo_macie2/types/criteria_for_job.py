@@ -21,39 +21,41 @@ class CriteriaForJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriteriaForJob) -> dict:
+def _serialize_json(value: CriteriaForJob) -> dict:
     out: dict = {}
     if "simple_criterion" in value:
         import capo_macie2.types.simple_criterion_for_job
 
         out["simpleCriterion"] = (
-            capo_macie2.types.simple_criterion_for_job.serialize_json(
+            capo_macie2.types.simple_criterion_for_job._serialize_json(
                 value["simple_criterion"]
             )
         )
     if "tag_criterion" in value:
         import capo_macie2.types.tag_criterion_for_job
 
-        out["tagCriterion"] = capo_macie2.types.tag_criterion_for_job.serialize_json(
+        out["tagCriterion"] = capo_macie2.types.tag_criterion_for_job._serialize_json(
             value["tag_criterion"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CriteriaForJob:
+def _deserialize_json(data: dict) -> CriteriaForJob:
     out: CriteriaForJob = {}  # type: ignore[typeddict-item]
     if data.get("simpleCriterion") is not None:
         import capo_macie2.types.simple_criterion_for_job
 
         out["simple_criterion"] = (
-            capo_macie2.types.simple_criterion_for_job.deserialize_json(
+            capo_macie2.types.simple_criterion_for_job._deserialize_json(
                 data["simpleCriterion"]
             )
         )
     if data.get("tagCriterion") is not None:
         import capo_macie2.types.tag_criterion_for_job
 
-        out["tag_criterion"] = capo_macie2.types.tag_criterion_for_job.deserialize_json(
-            data["tagCriterion"]
+        out["tag_criterion"] = (
+            capo_macie2.types.tag_criterion_for_job._deserialize_json(
+                data["tagCriterion"]
+            )
         )
     return out

@@ -14,7 +14,7 @@ class CancelBatchPredictionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelBatchPredictionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelBatchPredictionJobRequest) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     return out

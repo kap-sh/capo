@@ -6,9 +6,9 @@ Unit: TypeAlias = Literal["DAYS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Unit) -> str:
+def _serialize_aws_json_1_1(value: Unit) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> Unit:
+def _deserialize_aws_json_1_1(data: str) -> Unit:
     return cast(Unit, data)

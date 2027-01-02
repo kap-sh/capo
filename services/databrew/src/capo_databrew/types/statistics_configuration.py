@@ -19,37 +19,39 @@ class StatisticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatisticsConfiguration) -> dict:
+def _serialize_json(value: StatisticsConfiguration) -> dict:
     out: dict = {}
     if "included_statistics" in value:
         import capo_databrew.types.statistic_list
 
-        out["IncludedStatistics"] = capo_databrew.types.statistic_list.serialize_json(
+        out["IncludedStatistics"] = capo_databrew.types.statistic_list._serialize_json(
             value["included_statistics"]
         )
     if "overrides" in value:
         import capo_databrew.types.statistic_override_list
 
-        out["Overrides"] = capo_databrew.types.statistic_override_list.serialize_json(
+        out["Overrides"] = capo_databrew.types.statistic_override_list._serialize_json(
             value["overrides"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StatisticsConfiguration:
+def _deserialize_json(data: dict) -> StatisticsConfiguration:
     out: StatisticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IncludedStatistics") is not None:
         import capo_databrew.types.statistic_list
 
         out["included_statistics"] = (
-            capo_databrew.types.statistic_list.deserialize_json(
+            capo_databrew.types.statistic_list._deserialize_json(
                 data["IncludedStatistics"]
             )
         )
     if data.get("Overrides") is not None:
         import capo_databrew.types.statistic_override_list
 
-        out["overrides"] = capo_databrew.types.statistic_override_list.deserialize_json(
-            data["Overrides"]
+        out["overrides"] = (
+            capo_databrew.types.statistic_override_list._deserialize_json(
+                data["Overrides"]
+            )
         )
     return out

@@ -27,7 +27,7 @@ class SignatureAgentCardDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignatureAgentCardDescriptor:
+def _deserialize_json(data: dict) -> SignatureAgentCardDescriptor:
     out: SignatureAgentCardDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -36,21 +36,21 @@ def deserialize_json(data: dict) -> SignatureAgentCardDescriptor:
     if data.get("source") is not None:
         import capo_agent_registry.types.descriptor_source
 
-        out["source"] = capo_agent_registry.types.descriptor_source.deserialize_json(
+        out["source"] = capo_agent_registry.types.descriptor_source._deserialize_json(
             data["source"]
         )
     if data.get("additionalData") is not None:
         import capo_agent_registry.types.signature_agent_card_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry.types.signature_agent_card_additional_data.deserialize_json(
+            capo_agent_registry.types.signature_agent_card_additional_data._deserialize_json(
                 data["additionalData"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SignatureAgentCardDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: SignatureAgentCardDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

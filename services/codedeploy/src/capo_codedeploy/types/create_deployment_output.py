@@ -14,7 +14,7 @@ class CreateDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDeploymentOutput:
     out: CreateDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateDeploymentOutput:
+def _deserialize_cbor(data: dict) -> CreateDeploymentOutput:
     out: CreateDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]

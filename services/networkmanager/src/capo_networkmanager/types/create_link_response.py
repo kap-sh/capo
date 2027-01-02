@@ -14,10 +14,10 @@ class CreateLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLinkResponse:
+def _deserialize_json(data: dict) -> CreateLinkResponse:
     out: CreateLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("Link") is not None:
         import capo_networkmanager.types.link
 
-        out["link"] = capo_networkmanager.types.link.deserialize_json(data["Link"])
+        out["link"] = capo_networkmanager.types.link._deserialize_json(data["Link"])
     return out

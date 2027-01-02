@@ -11,10 +11,10 @@ AssessmentFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentFilterList) -> list:
+def _serialize_cbor(value: AssessmentFilterList) -> list:
     import capo_assurance.types.assessment_filter
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.assessment_filter.serialize_cbor(item))
+        out.append(capo_assurance.types.assessment_filter._serialize_cbor(item))
     return out

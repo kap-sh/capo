@@ -17,7 +17,7 @@ class GetApplicationAccessScopeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationAccessScopeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetApplicationAccessScopeResponse:
     out: GetApplicationAccessScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:
         out["scope"] = data["Scope"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetApplicationAccessScopeResponse:
         import capo_sso_admin.types.scope_targets
 
         out["authorized_targets"] = (
-            capo_sso_admin.types.scope_targets.deserialize_aws_json_1_1(
+            capo_sso_admin.types.scope_targets._deserialize_aws_json_1_1(
                 data["AuthorizedTargets"]
             )
         )

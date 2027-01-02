@@ -19,13 +19,13 @@ class ListPartnerAppsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPartnerAppsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPartnerAppsResponse:
     out: ListPartnerAppsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summaries") is not None:
         import capo_sagemaker.types.partner_app_summaries
 
         out["summaries"] = (
-            capo_sagemaker.types.partner_app_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_summaries._deserialize_aws_json_1_1(
                 data["Summaries"]
             )
         )

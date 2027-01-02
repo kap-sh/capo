@@ -13,19 +13,19 @@ IKEVersionsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IKEVersionsList:
+def _deserialize_ec2_query(el: Element) -> IKEVersionsList:
     import capo_ec2.types.ike_versions_list_value
 
     out: IKEVersionsList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ike_versions_list_value.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ike_versions_list_value._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IKEVersionsList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IKEVersionsList:
     import capo_ec2.types.ike_versions_list_value
 
     out: IKEVersionsList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ike_versions_list_value.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ike_versions_list_value._deserialize_ec2_query(child))
     return out

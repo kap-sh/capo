@@ -16,26 +16,28 @@ class ChannelModeratedByAppInstanceUserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelModeratedByAppInstanceUserSummary:
+def _deserialize_json(data: dict) -> ChannelModeratedByAppInstanceUserSummary:
     out: ChannelModeratedByAppInstanceUserSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelSummary") is not None:
         import capo_chime_sdk_messaging.types.channel_summary
 
         out["channel_summary"] = (
-            capo_chime_sdk_messaging.types.channel_summary.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_summary._deserialize_json(
                 data["ChannelSummary"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ChannelModeratedByAppInstanceUserSummary) -> dict[str, Any]:
+def _redact_sensitive(
+    value: ChannelModeratedByAppInstanceUserSummary,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_summary" in value:
         import capo_chime_sdk_messaging.types.channel_summary
 
         out["channel_summary"] = (
-            capo_chime_sdk_messaging.types.channel_summary.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_summary._redact_sensitive(
                 value["channel_summary"]
             )
         )

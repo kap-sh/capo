@@ -17,12 +17,12 @@ class ListDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDeploymentsResponse:
+def _deserialize_json(data: dict) -> ListDeploymentsResponse:
     out: ListDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("deployments") is not None:
         import capo_greengrassv2.types.deployment_list
 
-        out["deployments"] = capo_greengrassv2.types.deployment_list.deserialize_json(
+        out["deployments"] = capo_greengrassv2.types.deployment_list._deserialize_json(
             data["deployments"]
         )
     if data.get("nextToken") is not None:

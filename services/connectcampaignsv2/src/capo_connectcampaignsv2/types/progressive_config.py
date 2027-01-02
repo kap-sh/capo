@@ -15,7 +15,7 @@ class ProgressiveConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgressiveConfig) -> dict:
+def _serialize_json(value: ProgressiveConfig) -> dict:
     out: dict = {}
     out["bandwidthAllocation"] = (
         "NaN"
@@ -29,7 +29,7 @@ def serialize_json(value: ProgressiveConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProgressiveConfig:
+def _deserialize_json(data: dict) -> ProgressiveConfig:
     out: ProgressiveConfig = {}  # type: ignore[typeddict-item]
     if data.get("bandwidthAllocation") is not None:
         out["bandwidth_allocation"] = float(data["bandwidthAllocation"])

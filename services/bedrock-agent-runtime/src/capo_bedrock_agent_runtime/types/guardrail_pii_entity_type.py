@@ -38,5 +38,5 @@ GuardrailPiiEntityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailPiiEntityType:
+def _deserialize_json(data: str) -> GuardrailPiiEntityType:
     return cast(GuardrailPiiEntityType, data)

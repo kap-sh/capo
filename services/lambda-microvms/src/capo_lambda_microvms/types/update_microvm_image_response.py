@@ -82,7 +82,7 @@ class UpdateMicrovmImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
+def _deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
     out: UpdateMicrovmImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:
         out["image_arn"] = data["imageArn"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
     if data.get("state") is not None:
         import capo_lambda_microvms.types.microvm_image_state
 
-        out["state"] = capo_lambda_microvms.types.microvm_image_state.deserialize_json(
+        out["state"] = capo_lambda_microvms.types.microvm_image_state._deserialize_json(
             data["state"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
         import capo_lambda_microvms.types.code_artifact
 
         out["code_artifact"] = (
-            capo_lambda_microvms.types.code_artifact.deserialize_json(
+            capo_lambda_microvms.types.code_artifact._deserialize_json(
                 data["codeArtifact"]
             )
         )
@@ -145,14 +145,14 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
     if data.get("logging") is not None:
         import capo_lambda_microvms.types.logging
 
-        out["logging"] = capo_lambda_microvms.types.logging.deserialize_json(
+        out["logging"] = capo_lambda_microvms.types.logging._deserialize_json(
             data["logging"]
         )
     if data.get("egressNetworkConnectors") is not None:
         import capo_lambda_microvms.types.network_connector_list
 
         out["egress_network_connectors"] = (
-            capo_lambda_microvms.types.network_connector_list.deserialize_json(
+            capo_lambda_microvms.types.network_connector_list._deserialize_json(
                 data["egressNetworkConnectors"]
             )
         )
@@ -160,33 +160,33 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
         import capo_lambda_microvms.types.cpu_configuration_list
 
         out["cpu_configurations"] = (
-            capo_lambda_microvms.types.cpu_configuration_list.deserialize_json(
+            capo_lambda_microvms.types.cpu_configuration_list._deserialize_json(
                 data["cpuConfigurations"]
             )
         )
     if data.get("resources") is not None:
         import capo_lambda_microvms.types.resources_list
 
-        out["resources"] = capo_lambda_microvms.types.resources_list.deserialize_json(
+        out["resources"] = capo_lambda_microvms.types.resources_list._deserialize_json(
             data["resources"]
         )
     if data.get("additionalOsCapabilities") is not None:
         import capo_lambda_microvms.types.capability_list
 
         out["additional_os_capabilities"] = (
-            capo_lambda_microvms.types.capability_list.deserialize_json(
+            capo_lambda_microvms.types.capability_list._deserialize_json(
                 data["additionalOsCapabilities"]
             )
         )
     if data.get("hooks") is not None:
         import capo_lambda_microvms.types.hooks
 
-        out["hooks"] = capo_lambda_microvms.types.hooks.deserialize_json(data["hooks"])
+        out["hooks"] = capo_lambda_microvms.types.hooks._deserialize_json(data["hooks"])
     if data.get("environmentVariables") is not None:
         import capo_lambda_microvms.types.environment_variable_map
 
         out["environment_variables"] = (
-            capo_lambda_microvms.types.environment_variable_map.deserialize_json(
+            capo_lambda_microvms.types.environment_variable_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
         import capo_lambda_microvms.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_lambda_microvms.types._prelude.timestamp.deserialize_json(
+            capo_lambda_microvms.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -211,13 +211,13 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageResponse:
     return out
 
 
-def redact_sensitive(value: UpdateMicrovmImageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMicrovmImageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_lambda_microvms.types.environment_variable_map
 
         out["environment_variables"] = (
-            capo_lambda_microvms.types.environment_variable_map.redact_sensitive(
+            capo_lambda_microvms.types.environment_variable_map._redact_sensitive(
                 value["environment_variables"]
             )
         )

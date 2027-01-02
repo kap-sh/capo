@@ -37,54 +37,54 @@ class InitialVlans(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InitialVlans) -> dict:
+def _serialize_aws_json_1_0(value: InitialVlans) -> dict:
     out: dict = {}
     import capo_evs.types.initial_vlan_info
 
-    out["vmkManagement"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["vmkManagement"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["vmk_management"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["vmManagement"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["vmManagement"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["vm_management"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["vMotion"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["vMotion"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["v_motion"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["vSan"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["vSan"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["v_san"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["vTep"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["vTep"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["v_tep"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["edgeVTep"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["edgeVTep"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["edge_v_tep"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["nsxUplink"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["nsxUplink"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["nsx_uplink"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["hcx"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(value["hcx"])
+    out["hcx"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(value["hcx"])
     import capo_evs.types.initial_vlan_info
 
-    out["expansionVlan1"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["expansionVlan1"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["expansion_vlan1"]
     )
     import capo_evs.types.initial_vlan_info
 
-    out["expansionVlan2"] = capo_evs.types.initial_vlan_info.serialize_aws_json_1_0(
+    out["expansionVlan2"] = capo_evs.types.initial_vlan_info._serialize_aws_json_1_0(
         value["expansion_vlan2"]
     )
     out["isHcxPublic"] = value.get("is_hcx_public", False)

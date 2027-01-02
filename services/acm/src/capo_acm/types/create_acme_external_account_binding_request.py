@@ -25,7 +25,7 @@ class CreateAcmeExternalAccountBindingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAcmeExternalAccountBindingRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAcmeExternalAccountBindingRequest) -> dict:
     out: dict = {}
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
@@ -34,11 +34,11 @@ def serialize_aws_json_1_1(value: CreateAcmeExternalAccountBindingRequest) -> di
     if "expiration" in value:
         import capo_acm.types.expiration
 
-        out["Expiration"] = capo_acm.types.expiration.serialize_aws_json_1_1(
+        out["Expiration"] = capo_acm.types.expiration._serialize_aws_json_1_1(
             value["expiration"]
         )
     if "tags" in value:
         import capo_acm.types.tag_list
 
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

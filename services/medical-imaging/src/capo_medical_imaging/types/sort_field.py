@@ -10,9 +10,9 @@ SortField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortField) -> str:
+def _serialize_json(value: SortField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SortField:
+def _deserialize_json(data: str) -> SortField:
     return cast(SortField, data)

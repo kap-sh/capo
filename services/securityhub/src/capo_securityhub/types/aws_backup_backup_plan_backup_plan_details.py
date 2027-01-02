@@ -26,7 +26,7 @@ class AwsBackupBackupPlanBackupPlanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanBackupPlanDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupPlanBackupPlanDetails) -> dict:
     out: dict = {}
     if "backup_plan_name" in value:
         out["BackupPlanName"] = value["backup_plan_name"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsBackupBackupPlanBackupPlanDetails) -> dict:
         import capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list
 
         out["AdvancedBackupSettings"] = (
-            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list._serialize_json(
                 value["advanced_backup_settings"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: AwsBackupBackupPlanBackupPlanDetails) -> dict:
         import capo_securityhub.types.aws_backup_backup_plan_rule_list
 
         out["BackupPlanRule"] = (
-            capo_securityhub.types.aws_backup_backup_plan_rule_list.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_list._serialize_json(
                 value["backup_plan_rule"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupPlanBackupPlanDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupPlanBackupPlanDetails:
     out: AwsBackupBackupPlanBackupPlanDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanName") is not None:
         out["backup_plan_name"] = data["BackupPlanName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AwsBackupBackupPlanBackupPlanDetails:
         import capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list
 
         out["advanced_backup_settings"] = (
-            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_list._deserialize_json(
                 data["AdvancedBackupSettings"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AwsBackupBackupPlanBackupPlanDetails:
         import capo_securityhub.types.aws_backup_backup_plan_rule_list
 
         out["backup_plan_rule"] = (
-            capo_securityhub.types.aws_backup_backup_plan_rule_list.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_list._deserialize_json(
                 data["BackupPlanRule"]
             )
         )

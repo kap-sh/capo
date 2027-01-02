@@ -20,7 +20,7 @@ class UpdateQueueHoursOfOperationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueHoursOfOperationRequest) -> dict:
+def _serialize_json(value: UpdateQueueHoursOfOperationRequest) -> dict:
     out: dict = {}
     out["HoursOfOperationId"] = value["hours_of_operation_id"]
     return out

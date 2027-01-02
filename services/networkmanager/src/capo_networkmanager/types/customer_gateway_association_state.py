@@ -11,5 +11,5 @@ CustomerGatewayAssociationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CustomerGatewayAssociationState:
+def _deserialize_json(data: str) -> CustomerGatewayAssociationState:
     return cast(CustomerGatewayAssociationState, data)

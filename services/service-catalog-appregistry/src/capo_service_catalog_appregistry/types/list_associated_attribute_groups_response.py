@@ -21,13 +21,13 @@ class ListAssociatedAttributeGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssociatedAttributeGroupsResponse:
+def _deserialize_json(data: dict) -> ListAssociatedAttributeGroupsResponse:
     out: ListAssociatedAttributeGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributeGroups") is not None:
         import capo_service_catalog_appregistry.types.attribute_group_ids
 
         out["attribute_groups"] = (
-            capo_service_catalog_appregistry.types.attribute_group_ids.deserialize_json(
+            capo_service_catalog_appregistry.types.attribute_group_ids._deserialize_json(
                 data["attributeGroups"]
             )
         )

@@ -55,39 +55,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_gamelift.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_gamelift.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_gamelift.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_gamelift.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_gamelift.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_gamelift.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotReadyException":
-            raise capo_gamelift.errors.not_ready_exception.NotReadyException.from_aws_json_1_1(
+            raise capo_gamelift.errors.not_ready_exception.NotReadyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TaggingFailedException":
-            raise capo_gamelift.errors.tagging_failed_exception.TaggingFailedException.from_aws_json_1_1(
+            raise capo_gamelift.errors.tagging_failed_exception.TaggingFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException.from_aws_json_1_1(
+            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedRegionException":
-            raise capo_gamelift.errors.unsupported_region_exception.UnsupportedRegionException.from_aws_json_1_1(
+            raise capo_gamelift.errors.unsupported_region_exception.UnsupportedRegionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_fleet_output.CreateFleetOutput:
     out: capo_gamelift.types.create_fleet_output.CreateFleetOutput = (
-        capo_gamelift.types.create_fleet_output.deserialize_aws_json_1_1(
+        capo_gamelift.types.create_fleet_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_fleet_output.CreateFleetOutput:
     out: capo_gamelift.types.create_fleet_output.CreateFleetOutput = (
-        capo_gamelift.types.create_fleet_output.deserialize_aws_json_1_1(
+        capo_gamelift.types.create_fleet_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -161,7 +161,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GameLift.CreateFleet"
     body: bytes | None = json.dumps(
-        capo_gamelift.types.create_fleet_input.serialize_aws_json_1_1(input_),
+        capo_gamelift.types.create_fleet_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

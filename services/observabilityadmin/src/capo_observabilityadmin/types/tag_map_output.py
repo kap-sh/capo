@@ -6,7 +6,7 @@ TagMapOutput: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagMapOutput:
+def _deserialize_json(data: dict) -> TagMapOutput:
     out: TagMapOutput = {}
     for key, value in data.items():
         if value is None:

@@ -34,7 +34,7 @@ class UpdateEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointArn"] = value["endpoint_arn"]
     if "desired_model_arn" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEndpointRequest) -> dict:
+def _serialize_cbor(value: UpdateEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointArn"] = value["endpoint_arn"]
     if "desired_model_arn" in value:

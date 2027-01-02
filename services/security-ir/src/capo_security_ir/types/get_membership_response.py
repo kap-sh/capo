@@ -57,7 +57,7 @@ class GetMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMembershipResponse:
+def _deserialize_json(data: dict) -> GetMembershipResponse:
     out: GetMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:
         out["membership_id"] = data["membershipId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
     if data.get("region") is not None:
         import capo_security_ir.types.aws_region
 
-        out["region"] = capo_security_ir.types.aws_region.deserialize_json(
+        out["region"] = capo_security_ir.types.aws_region._deserialize_json(
             data["region"]
         )
     if data.get("membershipName") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types.membership_status
 
         out["membership_status"] = (
-            capo_security_ir.types.membership_status.deserialize_json(
+            capo_security_ir.types.membership_status._deserialize_json(
                 data["membershipStatus"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types._prelude.timestamp
 
         out["membership_activation_timestamp"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["membershipActivationTimestamp"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types._prelude.timestamp
 
         out["membership_deactivation_timestamp"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["membershipDeactivationTimestamp"]
             )
         )
     if data.get("customerType") is not None:
         import capo_security_ir.types.customer_type
 
-        out["customer_type"] = capo_security_ir.types.customer_type.deserialize_json(
+        out["customer_type"] = capo_security_ir.types.customer_type._deserialize_json(
             data["customerType"]
         )
     if data.get("numberOfAccountsCovered") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types.incident_response_team
 
         out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.deserialize_json(
+            capo_security_ir.types.incident_response_team._deserialize_json(
                 data["incidentResponseTeam"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types.opt_in_features
 
         out["opt_in_features"] = (
-            capo_security_ir.types.opt_in_features.deserialize_json(
+            capo_security_ir.types.opt_in_features._deserialize_json(
                 data["optInFeatures"]
             )
         )
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> GetMembershipResponse:
         import capo_security_ir.types.membership_accounts_configurations
 
         out["membership_accounts_configurations"] = (
-            capo_security_ir.types.membership_accounts_configurations.deserialize_json(
+            capo_security_ir.types.membership_accounts_configurations._deserialize_json(
                 data["membershipAccountsConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetMembershipResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMembershipResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "membership_name" in value:
         out["membership_name"] = "*** Sensitive Data Redacted ***"
@@ -142,7 +142,7 @@ def redact_sensitive(value: GetMembershipResponse) -> dict[str, Any]:
         import capo_security_ir.types.incident_response_team
 
         out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.redact_sensitive(
+            capo_security_ir.types.incident_response_team._redact_sensitive(
                 value["incident_response_team"]
             )
         )

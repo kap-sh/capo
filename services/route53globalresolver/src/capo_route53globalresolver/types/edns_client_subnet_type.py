@@ -9,9 +9,9 @@ EdnsClientSubnetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdnsClientSubnetType) -> str:
+def _serialize_json(value: EdnsClientSubnetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EdnsClientSubnetType:
+def _deserialize_json(data: str) -> EdnsClientSubnetType:
     return cast(EdnsClientSubnetType, data)

@@ -9,9 +9,9 @@ SparklineVisualType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparklineVisualType) -> str:
+def _serialize_json(value: SparklineVisualType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SparklineVisualType:
+def _deserialize_json(data: str) -> SparklineVisualType:
     return cast(SparklineVisualType, data)

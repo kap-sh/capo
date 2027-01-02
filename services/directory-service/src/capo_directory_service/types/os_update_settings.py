@@ -14,26 +14,26 @@ class OSUpdateSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OSUpdateSettings) -> dict:
+def _serialize_aws_json_1_1(value: OSUpdateSettings) -> dict:
     out: dict = {}
     if "os_version" in value:
         import capo_directory_service.types.os_version
 
         out["OSVersion"] = (
-            capo_directory_service.types.os_version.serialize_aws_json_1_1(
+            capo_directory_service.types.os_version._serialize_aws_json_1_1(
                 value["os_version"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OSUpdateSettings:
+def _deserialize_aws_json_1_1(data: dict) -> OSUpdateSettings:
     out: OSUpdateSettings = {}  # type: ignore[typeddict-item]
     if data.get("OSVersion") is not None:
         import capo_directory_service.types.os_version
 
         out["os_version"] = (
-            capo_directory_service.types.os_version.deserialize_aws_json_1_1(
+            capo_directory_service.types.os_version._deserialize_aws_json_1_1(
                 data["OSVersion"]
             )
         )
@@ -41,23 +41,23 @@ def deserialize_aws_json_1_1(data: dict) -> OSUpdateSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OSUpdateSettings) -> dict:
+def _serialize_cbor(value: OSUpdateSettings) -> dict:
     out: dict = {}
     if "os_version" in value:
         import capo_directory_service.types.os_version
 
-        out["OSVersion"] = capo_directory_service.types.os_version.serialize_cbor(
+        out["OSVersion"] = capo_directory_service.types.os_version._serialize_cbor(
             value["os_version"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OSUpdateSettings:
+def _deserialize_cbor(data: dict) -> OSUpdateSettings:
     out: OSUpdateSettings = {}  # type: ignore[typeddict-item]
     if data.get("OSVersion") is not None:
         import capo_directory_service.types.os_version
 
-        out["os_version"] = capo_directory_service.types.os_version.deserialize_cbor(
+        out["os_version"] = capo_directory_service.types.os_version._deserialize_cbor(
             data["OSVersion"]
         )
     return out

@@ -46,14 +46,14 @@ class StackSetOperationPreferences(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StackSetOperationPreferences, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "region_concurrency_type" in value:
         import capo_cloudformation.types.region_concurrency_type
 
-        capo_cloudformation.types.region_concurrency_type.serialize_query(
+        capo_cloudformation.types.region_concurrency_type._serialize_query(
             value["region_concurrency_type"],
             pairs,
             f"{key_prefix}RegionConcurrencyType",
@@ -61,7 +61,7 @@ def serialize_query(
     if "region_order" in value:
         import capo_cloudformation.types.region_list
 
-        capo_cloudformation.types.region_list.serialize_query(
+        capo_cloudformation.types.region_list._serialize_query(
             value["region_order"], pairs, f"{key_prefix}RegionOrder"
         )
     if "failure_tolerance_count" in value:
@@ -92,19 +92,19 @@ def serialize_query(
     if "concurrency_mode" in value:
         import capo_cloudformation.types.concurrency_mode
 
-        capo_cloudformation.types.concurrency_mode.serialize_query(
+        capo_cloudformation.types.concurrency_mode._serialize_query(
             value["concurrency_mode"], pairs, f"{key_prefix}ConcurrencyMode"
         )
 
 
-def deserialize_query(el: Element) -> StackSetOperationPreferences:
+def _deserialize_query(el: Element) -> StackSetOperationPreferences:
     out: StackSetOperationPreferences = {}  # type: ignore[typeddict-item]
     child_region_concurrency_type = el.find("RegionConcurrencyType")
     if child_region_concurrency_type is not None:
         import capo_cloudformation.types.region_concurrency_type
 
         out["region_concurrency_type"] = (
-            capo_cloudformation.types.region_concurrency_type.deserialize_query(
+            capo_cloudformation.types.region_concurrency_type._deserialize_query(
                 child_region_concurrency_type
             )
         )
@@ -112,7 +112,7 @@ def deserialize_query(el: Element) -> StackSetOperationPreferences:
     if child_region_order is not None:
         import capo_cloudformation.types.region_list
 
-        out["region_order"] = capo_cloudformation.types.region_list.deserialize_query(
+        out["region_order"] = capo_cloudformation.types.region_list._deserialize_query(
             child_region_order
         )
     child_failure_tolerance_count = el.find("FailureToleranceCount")
@@ -136,7 +136,7 @@ def deserialize_query(el: Element) -> StackSetOperationPreferences:
         import capo_cloudformation.types.concurrency_mode
 
         out["concurrency_mode"] = (
-            capo_cloudformation.types.concurrency_mode.deserialize_query(
+            capo_cloudformation.types.concurrency_mode._deserialize_query(
                 child_concurrency_mode
             )
         )

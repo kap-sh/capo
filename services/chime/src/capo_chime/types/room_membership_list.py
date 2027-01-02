@@ -9,18 +9,18 @@ RoomMembershipList: TypeAlias = list["capo_chime.types.room_membership.RoomMembe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoomMembershipList:
+def _deserialize_json(data: list) -> RoomMembershipList:
     import capo_chime.types.room_membership
 
     out: RoomMembershipList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.room_membership.deserialize_json(item))
+        out.append(capo_chime.types.room_membership._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RoomMembershipList) -> list[Any]:
+def _redact_sensitive(value: RoomMembershipList) -> list[Any]:
     import capo_chime.types.room_membership
 
-    return [capo_chime.types.room_membership.redact_sensitive(item) for item in value]
+    return [capo_chime.types.room_membership._redact_sensitive(item) for item in value]

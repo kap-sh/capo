@@ -54,7 +54,7 @@ class DomainController(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainController:
+def _deserialize_aws_json_1_1(data: dict) -> DomainController:
     out: DomainController = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainController:
         import capo_directory_service.types.domain_controller_status
 
         out["status"] = (
-            capo_directory_service.types.domain_controller_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.domain_controller_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainController:
         import capo_directory_service.types.launch_time
 
         out["launch_time"] = (
-            capo_directory_service.types.launch_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.launch_time._deserialize_aws_json_1_1(
                 data["LaunchTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainController:
         import capo_directory_service.types.last_updated_date_time
 
         out["status_last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["StatusLastUpdatedDateTime"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainController:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DomainController:
+def _deserialize_cbor(data: dict) -> DomainController:
     out: DomainController = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> DomainController:
         import capo_directory_service.types.domain_controller_status
 
         out["status"] = (
-            capo_directory_service.types.domain_controller_status.deserialize_cbor(
+            capo_directory_service.types.domain_controller_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -129,14 +129,14 @@ def deserialize_cbor(data: dict) -> DomainController:
     if data.get("LaunchTime") is not None:
         import capo_directory_service.types.launch_time
 
-        out["launch_time"] = capo_directory_service.types.launch_time.deserialize_cbor(
+        out["launch_time"] = capo_directory_service.types.launch_time._deserialize_cbor(
             data["LaunchTime"]
         )
     if data.get("StatusLastUpdatedDateTime") is not None:
         import capo_directory_service.types.last_updated_date_time
 
         out["status_last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["StatusLastUpdatedDateTime"]
             )
         )

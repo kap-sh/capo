@@ -9,18 +9,18 @@ StreamKeys: TypeAlias = list["capo_ivs.types.stream_key.StreamKey"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StreamKeys:
+def _deserialize_json(data: list) -> StreamKeys:
     import capo_ivs.types.stream_key
 
     out: StreamKeys = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs.types.stream_key.deserialize_json(item))
+        out.append(capo_ivs.types.stream_key._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: StreamKeys) -> list[Any]:
+def _redact_sensitive(value: StreamKeys) -> list[Any]:
     import capo_ivs.types.stream_key
 
-    return [capo_ivs.types.stream_key.redact_sensitive(item) for item in value]
+    return [capo_ivs.types.stream_key._redact_sensitive(item) for item in value]

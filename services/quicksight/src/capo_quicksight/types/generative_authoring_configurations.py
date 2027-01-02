@@ -14,7 +14,7 @@ class GenerativeAuthoringConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerativeAuthoringConfigurations) -> dict:
+def _serialize_json(value: GenerativeAuthoringConfigurations) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

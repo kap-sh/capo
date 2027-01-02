@@ -82,7 +82,7 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationConfiguration:
+def _deserialize_json(data: dict) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ReplicationConfiguration:
         import capo_mgn.types.replication_servers_security_groups_i_ds
 
         out["replication_servers_security_groups_i_ds"] = (
-            capo_mgn.types.replication_servers_security_groups_i_ds.deserialize_json(
+            capo_mgn.types.replication_servers_security_groups_i_ds._deserialize_json(
                 data["replicationServersSecurityGroupsIDs"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ReplicationConfiguration:
         import capo_mgn.types.replication_configuration_replicated_disks
 
         out["replicated_disks"] = (
-            capo_mgn.types.replication_configuration_replicated_disks.deserialize_json(
+            capo_mgn.types.replication_configuration_replicated_disks._deserialize_json(
                 data["replicatedDisks"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> ReplicationConfiguration:
     if data.get("stagingAreaTags") is not None:
         import capo_mgn.types.tags_map
 
-        out["staging_area_tags"] = capo_mgn.types.tags_map.deserialize_json(
+        out["staging_area_tags"] = capo_mgn.types.tags_map._deserialize_json(
             data["stagingAreaTags"]
         )
     if data.get("useFipsEndpoint") is not None:
@@ -144,14 +144,14 @@ def deserialize_json(data: dict) -> ReplicationConfiguration:
         import capo_mgn.types.storage_configuration
 
         out["storage_configuration"] = (
-            capo_mgn.types.storage_configuration.deserialize_json(
+            capo_mgn.types.storage_configuration._deserialize_json(
                 data["storageConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReplicationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ReplicationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "staging_area_tags" in value:
         out["staging_area_tags"] = "*** Sensitive Data Redacted ***"

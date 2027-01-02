@@ -15,7 +15,7 @@ class ResourceProviderMetadataForMssqlServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceProviderMetadataForMssqlServer:
+def _deserialize_json(data: dict) -> ResourceProviderMetadataForMssqlServer:
     out: ResourceProviderMetadataForMssqlServer = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseCount") is not None:
         out["database_count"] = data["DatabaseCount"]

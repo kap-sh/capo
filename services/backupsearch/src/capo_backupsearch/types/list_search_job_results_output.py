@@ -16,12 +16,12 @@ class ListSearchJobResultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSearchJobResultsOutput:
+def _deserialize_json(data: dict) -> ListSearchJobResultsOutput:
     out: ListSearchJobResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_backupsearch.types.results
 
-        out["results"] = capo_backupsearch.types.results.deserialize_json(
+        out["results"] = capo_backupsearch.types.results._deserialize_json(
             data["Results"]
         )
     else:
@@ -31,12 +31,12 @@ def deserialize_json(data: dict) -> ListSearchJobResultsOutput:
     return out
 
 
-def redact_sensitive(value: ListSearchJobResultsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListSearchJobResultsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_backupsearch.types.results
 
-        out["results"] = capo_backupsearch.types.results.redact_sensitive(
+        out["results"] = capo_backupsearch.types.results._redact_sensitive(
             value["results"]
         )
     return out

@@ -14,19 +14,19 @@ class GuardrailContextualGroundingTierConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingTierConfig) -> dict:
+def _serialize_json(value: GuardrailContextualGroundingTierConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.guardrail_contextual_grounding_tier_name
 
     out["tierName"] = (
-        capo_bedrock.types.guardrail_contextual_grounding_tier_name.serialize_json(
+        capo_bedrock.types.guardrail_contextual_grounding_tier_name._serialize_json(
             value["tier_name"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingTierConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContextualGroundingTierConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tier_name" in value:
         out["tier_name"] = "*** Sensitive Data Redacted ***"

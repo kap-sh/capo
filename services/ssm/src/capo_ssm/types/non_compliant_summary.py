@@ -19,7 +19,7 @@ class NonCompliantSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NonCompliantSummary:
+def _deserialize_aws_json_1_1(data: dict) -> NonCompliantSummary:
     out: NonCompliantSummary = {}  # type: ignore[typeddict-item]
     if data.get("NonCompliantCount") is not None:
         out["non_compliant_count"] = data["NonCompliantCount"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> NonCompliantSummary:
         import capo_ssm.types.severity_summary
 
         out["severity_summary"] = (
-            capo_ssm.types.severity_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.severity_summary._deserialize_aws_json_1_1(
                 data["SeveritySummary"]
             )
         )

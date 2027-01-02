@@ -17,6 +17,6 @@ class DeleteCoreNetworkPolicyVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCoreNetworkPolicyVersionRequest) -> dict:
+def _serialize_json(value: DeleteCoreNetworkPolicyVersionRequest) -> dict:
     out: dict = {}
     return out

@@ -46,7 +46,7 @@ class GetTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTimeOffResponse:
+def _deserialize_json(data: dict) -> GetTimeOffResponse:
     out: GetTimeOffResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeOffId") is not None:
         out["time_off_id"] = data["TimeOffId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
         import capo_connectscheduling.types._prelude.timestamp
 
         out["start_at"] = (
-            capo_connectscheduling.types._prelude.timestamp.deserialize_json(
+            capo_connectscheduling.types._prelude.timestamp._deserialize_json(
                 data["StartAt"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
         import capo_connectscheduling.types._prelude.timestamp
 
         out["end_at"] = (
-            capo_connectscheduling.types._prelude.timestamp.deserialize_json(
+            capo_connectscheduling.types._prelude.timestamp._deserialize_json(
                 data["EndAt"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
     if data.get("Status") is not None:
         import capo_connectscheduling.types.time_off_status
 
-        out["status"] = capo_connectscheduling.types.time_off_status.deserialize_json(
+        out["status"] = capo_connectscheduling.types.time_off_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -102,14 +102,14 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
         import capo_connectscheduling.types.time_off_validation_results
 
         out["validation_results"] = (
-            capo_connectscheduling.types.time_off_validation_results.deserialize_json(
+            capo_connectscheduling.types.time_off_validation_results._deserialize_json(
                 data["ValidationResults"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_connectscheduling.types.actor_info
 
-        out["created_by"] = capo_connectscheduling.types.actor_info.deserialize_json(
+        out["created_by"] = capo_connectscheduling.types.actor_info._deserialize_json(
             data["CreatedBy"]
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
         import capo_connectscheduling.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_connectscheduling.types._prelude.timestamp.deserialize_json(
+            capo_connectscheduling.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -129,14 +129,14 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
     if data.get("UpdatedBy") is not None:
         import capo_connectscheduling.types.actor_info
 
-        out["updated_by"] = capo_connectscheduling.types.actor_info.deserialize_json(
+        out["updated_by"] = capo_connectscheduling.types.actor_info._deserialize_json(
             data["UpdatedBy"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_connectscheduling.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_connectscheduling.types._prelude.timestamp.deserialize_json(
+            capo_connectscheduling.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GetTimeOffResponse:
     return out
 
 
-def redact_sensitive(value: GetTimeOffResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetTimeOffResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

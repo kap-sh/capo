@@ -18,6 +18,6 @@ class DeleteRouteResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRouteResponseRequest) -> dict:
+def _serialize_json(value: DeleteRouteResponseRequest) -> dict:
     out: dict = {}
     return out

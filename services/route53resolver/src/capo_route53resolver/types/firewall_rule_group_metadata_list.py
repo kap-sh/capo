@@ -11,7 +11,7 @@ FirewallRuleGroupMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallRuleGroupMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> FirewallRuleGroupMetadataList:
     import capo_route53resolver.types.firewall_rule_group_metadata
 
     out: FirewallRuleGroupMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FirewallRuleGroupMetadataList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.firewall_rule_group_metadata.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

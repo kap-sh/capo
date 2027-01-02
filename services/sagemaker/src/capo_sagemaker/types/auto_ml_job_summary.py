@@ -44,7 +44,7 @@ class AutoMLJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
     out: AutoMLJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobName") is not None:
         out["auto_ml_job_name"] = data["AutoMLJobName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
         import capo_sagemaker.types.auto_ml_job_status
 
         out["auto_ml_job_status"] = (
-            capo_sagemaker.types.auto_ml_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_status._deserialize_aws_json_1_1(
                 data["AutoMLJobStatus"]
             )
         )
@@ -62,27 +62,27 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
         import capo_sagemaker.types.auto_ml_job_secondary_status
 
         out["auto_ml_job_secondary_status"] = (
-            capo_sagemaker.types.auto_ml_job_secondary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_secondary_status._deserialize_aws_json_1_1(
                 data["AutoMLJobSecondaryStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
         import capo_sagemaker.types.auto_ml_partial_failure_reasons
 
         out["partial_failure_reasons"] = (
-            capo_sagemaker.types.auto_ml_partial_failure_reasons.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_partial_failure_reasons._deserialize_aws_json_1_1(
                 data["PartialFailureReasons"]
             )
         )

@@ -33,13 +33,13 @@ class RDSDBStorageRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
+def _deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
     out: RDSDBStorageRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("storageConfiguration") is not None:
         import capo_compute_optimizer.types.db_storage_configuration
 
         out["storage_configuration"] = (
-            capo_compute_optimizer.types.db_storage_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.db_storage_configuration._deserialize_aws_json_1_0(
                 data["storageConfiguration"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts._deserialize_aws_json_1_0(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation
 
         out["estimated_monthly_volume_io_ps_cost_variation"] = (
-            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation._deserialize_aws_json_1_0(
                 data["estimatedMonthlyVolumeIOPsCostVariation"]
             )
         )
@@ -75,13 +75,13 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBStorageRecommendationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RDSDBStorageRecommendationOption:
+def _deserialize_cbor(data: dict) -> RDSDBStorageRecommendationOption:
     out: RDSDBStorageRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("storageConfiguration") is not None:
         import capo_compute_optimizer.types.db_storage_configuration
 
         out["storage_configuration"] = (
-            capo_compute_optimizer.types.db_storage_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.db_storage_configuration._deserialize_cbor(
                 data["storageConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts.deserialize_cbor(
+            capo_compute_optimizer.types.rds_storage_savings_opportunity_after_discounts._deserialize_cbor(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> RDSDBStorageRecommendationOption:
         import capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation
 
         out["estimated_monthly_volume_io_ps_cost_variation"] = (
-            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation.deserialize_cbor(
+            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation._deserialize_cbor(
                 data["estimatedMonthlyVolumeIOPsCostVariation"]
             )
         )

@@ -22,7 +22,7 @@ class NativeIndexConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NativeIndexConfiguration) -> dict:
+def _serialize_json(value: NativeIndexConfiguration) -> dict:
     out: dict = {}
     out["indexId"] = value["index_id"]
     if "version" in value:
@@ -31,14 +31,14 @@ def serialize_json(value: NativeIndexConfiguration) -> dict:
         import capo_qbusiness.types.document_attribute_boosting_override_map
 
         out["boostingOverride"] = (
-            capo_qbusiness.types.document_attribute_boosting_override_map.serialize_json(
+            capo_qbusiness.types.document_attribute_boosting_override_map._serialize_json(
                 value["boosting_override"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NativeIndexConfiguration:
+def _deserialize_json(data: dict) -> NativeIndexConfiguration:
     out: NativeIndexConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("indexId") is not None:
         out["index_id"] = data["indexId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> NativeIndexConfiguration:
         import capo_qbusiness.types.document_attribute_boosting_override_map
 
         out["boosting_override"] = (
-            capo_qbusiness.types.document_attribute_boosting_override_map.deserialize_json(
+            capo_qbusiness.types.document_attribute_boosting_override_map._deserialize_json(
                 data["boostingOverride"]
             )
         )

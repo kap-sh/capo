@@ -45,7 +45,7 @@ class RegistrationFieldDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
     out: RegistrationFieldDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SectionPath") is not None:
         out["section_path"] = data["SectionPath"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
         import capo_pinpoint_sms_voice_v2.types.select_validation
 
         out["select_validation"] = (
-            capo_pinpoint_sms_voice_v2.types.select_validation.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_validation._deserialize_aws_json_1_0(
                 data["SelectValidation"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
         import capo_pinpoint_sms_voice_v2.types.text_validation
 
         out["text_validation"] = (
-            capo_pinpoint_sms_voice_v2.types.text_validation.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.text_validation._deserialize_aws_json_1_0(
                 data["TextValidation"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
         import capo_pinpoint_sms_voice_v2.types.registration_field_display_hints
 
         out["display_hints"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_field_display_hints.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_field_display_hints._deserialize_aws_json_1_0(
                 data["DisplayHints"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDefinition:
         import capo_pinpoint_sms_voice_v2.types.conditional_behavior
 
         out["conditional_behavior"] = (
-            capo_pinpoint_sms_voice_v2.types.conditional_behavior.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.conditional_behavior._deserialize_aws_json_1_0(
                 data["ConditionalBehavior"]
             )
         )

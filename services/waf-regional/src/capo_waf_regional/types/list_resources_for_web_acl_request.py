@@ -17,14 +17,14 @@ class ListResourcesForWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesForWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourcesForWebACLRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     if "resource_type" in value:
         import capo_waf_regional.types.resource_type
 
         out["ResourceType"] = (
-            capo_waf_regional.types.resource_type.serialize_aws_json_1_1(
+            capo_waf_regional.types.resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )

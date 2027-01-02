@@ -31,7 +31,7 @@ class DlpSettingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DlpSettingSummary:
+def _deserialize_json(data: dict) -> DlpSettingSummary:
     out: DlpSettingSummary = {}  # type: ignore[typeddict-item]
     if data.get("DlpSettingId") is not None:
         out["dlp_setting_id"] = data["DlpSettingId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DlpSettingSummary:
     if data.get("Status") is not None:
         import capo_quicksight.types.dlp_setting_status
 
-        out["status"] = capo_quicksight.types.dlp_setting_status.deserialize_json(
+        out["status"] = capo_quicksight.types.dlp_setting_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -60,8 +60,10 @@ def deserialize_json(data: dict) -> DlpSettingSummary:
     if data.get("ProviderType") is not None:
         import capo_quicksight.types.dlp_provider_type
 
-        out["provider_type"] = capo_quicksight.types.dlp_provider_type.deserialize_json(
-            data["ProviderType"]
+        out["provider_type"] = (
+            capo_quicksight.types.dlp_provider_type._deserialize_json(
+                data["ProviderType"]
+            )
         )
     else:
         import typing
@@ -72,7 +74,7 @@ def deserialize_json(data: dict) -> DlpSettingSummary:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> DlpSettingSummary:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["updated_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

@@ -18,7 +18,7 @@ class MembershipAccountsConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipAccountsConfigurations:
+def _deserialize_json(data: dict) -> MembershipAccountsConfigurations:
     out: MembershipAccountsConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("coverEntireOrganization") is not None:
         out["cover_entire_organization"] = data["coverEntireOrganization"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> MembershipAccountsConfigurations:
         import capo_security_ir.types.organizational_units
 
         out["organizational_units"] = (
-            capo_security_ir.types.organizational_units.deserialize_json(
+            capo_security_ir.types.organizational_units._deserialize_json(
                 data["organizationalUnits"]
             )
         )

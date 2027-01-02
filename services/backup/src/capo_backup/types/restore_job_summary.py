@@ -31,7 +31,7 @@ class RestoreJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreJobSummary:
+def _deserialize_json(data: dict) -> RestoreJobSummary:
     out: RestoreJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RestoreJobSummary:
     if data.get("State") is not None:
         import capo_backup.types.restore_job_state
 
-        out["state"] = capo_backup.types.restore_job_state.deserialize_json(
+        out["state"] = capo_backup.types.restore_job_state._deserialize_json(
             data["State"]
         )
     if data.get("ResourceType") is not None:
@@ -52,11 +52,11 @@ def deserialize_json(data: dict) -> RestoreJobSummary:
     if data.get("StartTime") is not None:
         import capo_backup.types.timestamp
 
-        out["start_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["start_time"] = capo_backup.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_backup.types.timestamp
 
-        out["end_time"] = capo_backup.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_backup.types.timestamp._deserialize_json(data["EndTime"])
     return out

@@ -11,7 +11,7 @@ DomainReplicaDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainReplicaDefinitionList:
+def _deserialize_json(data: list) -> DomainReplicaDefinitionList:
     import capo_customer_profiles.types.domain_replica_definition
 
     out: DomainReplicaDefinitionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DomainReplicaDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.domain_replica_definition.deserialize_json(
+            capo_customer_profiles.types.domain_replica_definition._deserialize_json(
                 item
             )
         )

@@ -17,7 +17,7 @@ class DescribeCostCategoryDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCostCategoryDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCostCategoryDefinitionRequest) -> dict:
     out: dict = {}
     out["CostCategoryArn"] = value["cost_category_arn"]
     if "effective_on" in value:

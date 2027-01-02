@@ -11,10 +11,10 @@ PolicyOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyOverrideList) -> list:
+def _serialize_json(value: PolicyOverrideList) -> list:
     import capo_iam_toolbox.types.policy_override
 
     out: list = []
     for item in value:
-        out.append(capo_iam_toolbox.types.policy_override.serialize_json(item))
+        out.append(capo_iam_toolbox.types.policy_override._serialize_json(item))
     return out

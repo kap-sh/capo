@@ -16,7 +16,7 @@ class WorkerAmountCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerAmountCapability) -> dict:
+def _serialize_json(value: WorkerAmountCapability) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = (

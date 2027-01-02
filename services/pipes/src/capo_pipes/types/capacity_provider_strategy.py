@@ -11,18 +11,18 @@ CapacityProviderStrategy: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderStrategy) -> list:
+def _serialize_json(value: CapacityProviderStrategy) -> list:
     import capo_pipes.types.capacity_provider_strategy_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_pipes.types.capacity_provider_strategy_item.serialize_json(item)
+            capo_pipes.types.capacity_provider_strategy_item._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CapacityProviderStrategy:
+def _deserialize_json(data: list) -> CapacityProviderStrategy:
     import capo_pipes.types.capacity_provider_strategy_item
 
     out: CapacityProviderStrategy = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> CapacityProviderStrategy:
         if item is None:
             continue
         out.append(
-            capo_pipes.types.capacity_provider_strategy_item.deserialize_json(item)
+            capo_pipes.types.capacity_provider_strategy_item._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: CapacityProviderStrategy) -> list[Any]:
+def _redact_sensitive(value: CapacityProviderStrategy) -> list[Any]:
     import capo_pipes.types.capacity_provider_strategy_item
 
     return [
-        capo_pipes.types.capacity_provider_strategy_item.redact_sensitive(item)
+        capo_pipes.types.capacity_provider_strategy_item._redact_sensitive(item)
         for item in value
     ]

@@ -10,9 +10,9 @@ SecurityPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityPolicy) -> str:
+def _serialize_json(value: SecurityPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SecurityPolicy:
+def _deserialize_json(data: str) -> SecurityPolicy:
     return cast(SecurityPolicy, data)

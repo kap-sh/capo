@@ -16,7 +16,7 @@ class DescribeVpcIngressConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeVpcIngressConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeVpcIngressConnectionRequest) -> dict:
     out: dict = {}
     out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
     return out

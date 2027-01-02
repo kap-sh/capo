@@ -9,7 +9,7 @@ class AppGitHubSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppGitHubSource:
+def _deserialize_json(data: dict) -> AppGitHubSource:
     out: AppGitHubSource = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryUrl") is not None:
         out["repository_url"] = data["RepositoryUrl"]

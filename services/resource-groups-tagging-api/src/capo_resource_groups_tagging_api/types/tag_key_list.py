@@ -9,10 +9,10 @@ TagKeyList: TypeAlias = list["capo_resource_groups_tagging_api.types.tag_key.Tag
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TagKeyList:
+def _deserialize_aws_json_1_1(data: list) -> TagKeyList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TagKeyList:
+def _deserialize_cbor(data: list) -> TagKeyList:
     return [item for item in data if item is not None]

@@ -29,7 +29,7 @@ class MetricQueryValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricQueryValue:
+def _deserialize_json(data: dict) -> MetricQueryValue:
     out: MetricQueryValue = {}  # type: ignore[typeddict-item]
     if data.get("Min") is not None:
         out["min"] = float(data["Min"])

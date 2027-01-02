@@ -17,13 +17,13 @@ class GetSearchResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSearchResultsResponse:
+def _deserialize_json(data: dict) -> GetSearchResultsResponse:
     out: GetSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("searchResults") is not None:
         import capo_iotsitewise.types.search_result_list
 
         out["search_results"] = (
-            capo_iotsitewise.types.search_result_list.deserialize_json(
+            capo_iotsitewise.types.search_result_list._deserialize_json(
                 data["searchResults"]
             )
         )

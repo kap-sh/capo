@@ -24,21 +24,23 @@ class ExportToS3Task(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportToS3Task:
+def _deserialize_ec2_query(el: Element) -> ExportToS3Task:
     out: ExportToS3Task = {}  # type: ignore[typeddict-item]
     child_container_format = el.find("containerFormat")
     if child_container_format is not None:
         import capo_ec2.types.container_format
 
-        out["container_format"] = capo_ec2.types.container_format.deserialize_ec2_query(
-            child_container_format
+        out["container_format"] = (
+            capo_ec2.types.container_format._deserialize_ec2_query(
+                child_container_format
+            )
         )
     child_disk_image_format = el.find("diskImageFormat")
     if child_disk_image_format is not None:
         import capo_ec2.types.disk_image_format
 
         out["disk_image_format"] = (
-            capo_ec2.types.disk_image_format.deserialize_ec2_query(
+            capo_ec2.types.disk_image_format._deserialize_ec2_query(
                 child_disk_image_format
             )
         )

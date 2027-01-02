@@ -6,5 +6,5 @@ SortAsyncInvocationBy: TypeAlias = Literal["SubmissionTime",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortAsyncInvocationBy) -> str:
+def _serialize_json(value: SortAsyncInvocationBy) -> str:
     return value

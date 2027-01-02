@@ -12,9 +12,9 @@ AacCodecProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacCodecProfile) -> str:
+def _serialize_json(value: AacCodecProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacCodecProfile:
+def _deserialize_json(data: str) -> AacCodecProfile:
     return cast(AacCodecProfile, data)

@@ -16,12 +16,12 @@ class ListHarvestJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListHarvestJobsResponse:
+def _deserialize_json(data: dict) -> ListHarvestJobsResponse:
     out: ListHarvestJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediapackagev2.types.harvest_jobs_list
 
-        out["items"] = capo_mediapackagev2.types.harvest_jobs_list.deserialize_json(
+        out["items"] = capo_mediapackagev2.types.harvest_jobs_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

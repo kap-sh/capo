@@ -25,7 +25,7 @@ class GetAccountInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountInformationResponse:
+def _deserialize_json(data: dict) -> GetAccountInformationResponse:
     out: GetAccountInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetAccountInformationResponse:
         import capo_account.types.account_created_date
 
         out["account_created_date"] = (
-            capo_account.types.account_created_date.deserialize_json(
+            capo_account.types.account_created_date._deserialize_json(
                 data["AccountCreatedDate"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetAccountInformationResponse:
     return out
 
 
-def redact_sensitive(value: GetAccountInformationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAccountInformationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

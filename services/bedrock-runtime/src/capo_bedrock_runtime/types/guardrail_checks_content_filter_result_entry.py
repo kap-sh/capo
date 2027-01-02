@@ -16,13 +16,13 @@ class GuardrailChecksContentFilterResultEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailChecksContentFilterResultEntry:
+def _deserialize_json(data: dict) -> GuardrailChecksContentFilterResultEntry:
     out: GuardrailChecksContentFilterResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_bedrock_runtime.types.guardrail_checks_content_filter_category
 
         out["category"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_filter_category.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_content_filter_category._deserialize_json(
                 data["category"]
             )
         )

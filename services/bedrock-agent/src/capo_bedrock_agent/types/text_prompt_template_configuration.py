@@ -24,27 +24,27 @@ class TextPromptTemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextPromptTemplateConfiguration) -> dict:
+def _serialize_json(value: TextPromptTemplateConfiguration) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "cache_point" in value:
         import capo_bedrock_agent.types.cache_point_block
 
-        out["cachePoint"] = capo_bedrock_agent.types.cache_point_block.serialize_json(
+        out["cachePoint"] = capo_bedrock_agent.types.cache_point_block._serialize_json(
             value["cache_point"]
         )
     if "input_variables" in value:
         import capo_bedrock_agent.types.prompt_input_variables_list
 
         out["inputVariables"] = (
-            capo_bedrock_agent.types.prompt_input_variables_list.serialize_json(
+            capo_bedrock_agent.types.prompt_input_variables_list._serialize_json(
                 value["input_variables"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextPromptTemplateConfiguration:
+def _deserialize_json(data: dict) -> TextPromptTemplateConfiguration:
     out: TextPromptTemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> TextPromptTemplateConfiguration:
         import capo_bedrock_agent.types.cache_point_block
 
         out["cache_point"] = (
-            capo_bedrock_agent.types.cache_point_block.deserialize_json(
+            capo_bedrock_agent.types.cache_point_block._deserialize_json(
                 data["cachePoint"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TextPromptTemplateConfiguration:
         import capo_bedrock_agent.types.prompt_input_variables_list
 
         out["input_variables"] = (
-            capo_bedrock_agent.types.prompt_input_variables_list.deserialize_json(
+            capo_bedrock_agent.types.prompt_input_variables_list._deserialize_json(
                 data["inputVariables"]
             )
         )

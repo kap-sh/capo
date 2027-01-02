@@ -11,18 +11,18 @@ __listOfVideoOverlayInputClipping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVideoOverlayInputClipping) -> list:
+def _serialize_json(value: __listOfVideoOverlayInputClipping) -> list:
     import capo_mediaconvert.types.video_overlay_input_clipping
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.video_overlay_input_clipping.serialize_json(item)
+            capo_mediaconvert.types.video_overlay_input_clipping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfVideoOverlayInputClipping:
+def _deserialize_json(data: list) -> __listOfVideoOverlayInputClipping:
     import capo_mediaconvert.types.video_overlay_input_clipping
 
     out: __listOfVideoOverlayInputClipping = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfVideoOverlayInputClipping:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.video_overlay_input_clipping.deserialize_json(item)
+            capo_mediaconvert.types.video_overlay_input_clipping._deserialize_json(item)
         )
     return out

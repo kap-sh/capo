@@ -22,9 +22,9 @@ DatadogConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatadogConnectorOperator) -> str:
+def _serialize_json(value: DatadogConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatadogConnectorOperator:
+def _deserialize_json(data: str) -> DatadogConnectorOperator:
     return cast(DatadogConnectorOperator, data)

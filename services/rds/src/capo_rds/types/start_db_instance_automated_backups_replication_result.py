@@ -17,14 +17,14 @@ class StartDBInstanceAutomatedBackupsReplicationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StartDBInstanceAutomatedBackupsReplicationResult:
+def _deserialize_query(el: Element) -> StartDBInstanceAutomatedBackupsReplicationResult:
     out: StartDBInstanceAutomatedBackupsReplicationResult = {}  # type: ignore[typeddict-item]
     child_db_instance_automated_backup = el.find("DBInstanceAutomatedBackup")
     if child_db_instance_automated_backup is not None:
         import capo_rds.types.db_instance_automated_backup
 
         out["db_instance_automated_backup"] = (
-            capo_rds.types.db_instance_automated_backup.deserialize_query(
+            capo_rds.types.db_instance_automated_backup._deserialize_query(
                 child_db_instance_automated_backup
             )
         )

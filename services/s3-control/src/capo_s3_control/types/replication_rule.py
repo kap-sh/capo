@@ -52,7 +52,7 @@ class ReplicationRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "id" in value:
         SubElement(el, "ID").text = str(value["id"])
@@ -63,41 +63,41 @@ def serialize_xml(value: ReplicationRule, parent: Element, tag: str) -> None:
     if "filter" in value:
         import capo_s3_control.types.replication_rule_filter
 
-        capo_s3_control.types.replication_rule_filter.serialize_xml(
+        capo_s3_control.types.replication_rule_filter._serialize_xml(
             value["filter"], el, "Filter"
         )
     import capo_s3_control.types.replication_rule_status
 
-    capo_s3_control.types.replication_rule_status.serialize_xml(
+    capo_s3_control.types.replication_rule_status._serialize_xml(
         value["status"], el, "Status"
     )
     if "source_selection_criteria" in value:
         import capo_s3_control.types.source_selection_criteria
 
-        capo_s3_control.types.source_selection_criteria.serialize_xml(
+        capo_s3_control.types.source_selection_criteria._serialize_xml(
             value["source_selection_criteria"], el, "SourceSelectionCriteria"
         )
     if "existing_object_replication" in value:
         import capo_s3_control.types.existing_object_replication
 
-        capo_s3_control.types.existing_object_replication.serialize_xml(
+        capo_s3_control.types.existing_object_replication._serialize_xml(
             value["existing_object_replication"], el, "ExistingObjectReplication"
         )
     import capo_s3_control.types.destination
 
-    capo_s3_control.types.destination.serialize_xml(
+    capo_s3_control.types.destination._serialize_xml(
         value["destination"], el, "Destination"
     )
     if "delete_marker_replication" in value:
         import capo_s3_control.types.delete_marker_replication
 
-        capo_s3_control.types.delete_marker_replication.serialize_xml(
+        capo_s3_control.types.delete_marker_replication._serialize_xml(
             value["delete_marker_replication"], el, "DeleteMarkerReplication"
         )
     SubElement(el, "Bucket").text = str(value["bucket"])
 
 
-def deserialize_xml(el: Element) -> ReplicationRule:
+def _deserialize_xml(el: Element) -> ReplicationRule:
     out: ReplicationRule = {}  # type: ignore[typeddict-item]
     child_id = el.find("ID")
     if child_id is not None:
@@ -112,14 +112,14 @@ def deserialize_xml(el: Element) -> ReplicationRule:
     if child_filter is not None:
         import capo_s3_control.types.replication_rule_filter
 
-        out["filter"] = capo_s3_control.types.replication_rule_filter.deserialize_xml(
+        out["filter"] = capo_s3_control.types.replication_rule_filter._deserialize_xml(
             child_filter
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3_control.types.replication_rule_status
 
-        out["status"] = capo_s3_control.types.replication_rule_status.deserialize_xml(
+        out["status"] = capo_s3_control.types.replication_rule_status._deserialize_xml(
             child_status
         )
     else:
@@ -133,7 +133,7 @@ def deserialize_xml(el: Element) -> ReplicationRule:
         import capo_s3_control.types.source_selection_criteria
 
         out["source_selection_criteria"] = (
-            capo_s3_control.types.source_selection_criteria.deserialize_xml(
+            capo_s3_control.types.source_selection_criteria._deserialize_xml(
                 child_source_selection_criteria
             )
         )
@@ -142,7 +142,7 @@ def deserialize_xml(el: Element) -> ReplicationRule:
         import capo_s3_control.types.existing_object_replication
 
         out["existing_object_replication"] = (
-            capo_s3_control.types.existing_object_replication.deserialize_xml(
+            capo_s3_control.types.existing_object_replication._deserialize_xml(
                 child_existing_object_replication
             )
         )
@@ -150,7 +150,7 @@ def deserialize_xml(el: Element) -> ReplicationRule:
     if child_destination is not None:
         import capo_s3_control.types.destination
 
-        out["destination"] = capo_s3_control.types.destination.deserialize_xml(
+        out["destination"] = capo_s3_control.types.destination._deserialize_xml(
             child_destination
         )
     else:
@@ -160,7 +160,7 @@ def deserialize_xml(el: Element) -> ReplicationRule:
         import capo_s3_control.types.delete_marker_replication
 
         out["delete_marker_replication"] = (
-            capo_s3_control.types.delete_marker_replication.deserialize_xml(
+            capo_s3_control.types.delete_marker_replication._deserialize_xml(
                 child_delete_marker_replication
             )
         )

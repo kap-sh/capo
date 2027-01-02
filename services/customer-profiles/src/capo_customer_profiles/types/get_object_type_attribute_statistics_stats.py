@@ -25,7 +25,7 @@ class GetObjectTypeAttributeStatisticsStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsStats:
+def _deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsStats:
     out: GetObjectTypeAttributeStatisticsStats = {}  # type: ignore[typeddict-item]
     if data.get("Maximum") is not None:
         out["maximum"] = float(data["Maximum"])
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsStats:
         import capo_customer_profiles.types.get_object_type_attribute_statistics_percentiles
 
         out["percentiles"] = (
-            capo_customer_profiles.types.get_object_type_attribute_statistics_percentiles.deserialize_json(
+            capo_customer_profiles.types.get_object_type_attribute_statistics_percentiles._deserialize_json(
                 data["Percentiles"]
             )
         )

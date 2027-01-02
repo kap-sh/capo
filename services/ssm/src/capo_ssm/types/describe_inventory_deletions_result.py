@@ -19,13 +19,13 @@ class DescribeInventoryDeletionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInventoryDeletionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInventoryDeletionsResult:
     out: DescribeInventoryDeletionsResult = {}  # type: ignore[typeddict-item]
     if data.get("InventoryDeletions") is not None:
         import capo_ssm.types.inventory_deletions_list
 
         out["inventory_deletions"] = (
-            capo_ssm.types.inventory_deletions_list.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletions_list._deserialize_aws_json_1_1(
                 data["InventoryDeletions"]
             )
         )

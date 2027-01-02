@@ -16,13 +16,13 @@ class BillingPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingPeriod:
+def _deserialize_aws_json_1_0(data: dict) -> BillingPeriod:
     out: BillingPeriod = {}  # type: ignore[typeddict-item]
     if data.get("startDate") is not None:
         import capo_payments.types._prelude.timestamp
 
         out["start_date"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingPeriod:
         import capo_payments.types._prelude.timestamp
 
         out["end_date"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )

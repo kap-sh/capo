@@ -26,7 +26,7 @@ ProcessingInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessingInput) -> dict:
+def _serialize_json(value: ProcessingInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProcessingInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ProcessingInput) -> dict:
         import capo_iotsitewise.types.timeseries_list
 
         return {
-            "timeseries": capo_iotsitewise.types.timeseries_list.serialize_json(
+            "timeseries": capo_iotsitewise.types.timeseries_list._serialize_json(
                 value["timeseries"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: ProcessingInput) -> dict:
         import capo_iotsitewise.types.dataset_item
 
         return {
-            "dataset": capo_iotsitewise.types.dataset_item.serialize_json(
+            "dataset": capo_iotsitewise.types.dataset_item._serialize_json(
                 value["dataset"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: ProcessingInput) -> dict:
         raise SerializationError("ProcessingInput: no variant present")
 
 
-def deserialize_json(data: dict) -> ProcessingInput:
+def _deserialize_json(data: dict) -> ProcessingInput:
     if data.get("timeseries") is not None:
         import capo_iotsitewise.types.timeseries_list
 
         return {
-            "timeseries": capo_iotsitewise.types.timeseries_list.deserialize_json(
+            "timeseries": capo_iotsitewise.types.timeseries_list._deserialize_json(
                 data["timeseries"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ProcessingInput:
         import capo_iotsitewise.types.dataset_item
 
         return {
-            "dataset": capo_iotsitewise.types.dataset_item.deserialize_json(
+            "dataset": capo_iotsitewise.types.dataset_item._deserialize_json(
                 data["dataset"]
             )
         }

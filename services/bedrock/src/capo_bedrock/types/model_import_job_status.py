@@ -10,9 +10,9 @@ ModelImportJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelImportJobStatus) -> str:
+def _serialize_json(value: ModelImportJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ModelImportJobStatus:
+def _deserialize_json(data: str) -> ModelImportJobStatus:
     return cast(ModelImportJobStatus, data)

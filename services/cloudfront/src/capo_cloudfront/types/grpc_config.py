@@ -16,12 +16,12 @@ class GrpcConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GrpcConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GrpcConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
 
 
-def deserialize_xml(el: Element) -> GrpcConfig:
+def _deserialize_xml(el: Element) -> GrpcConfig:
     out: GrpcConfig = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

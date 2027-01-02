@@ -28,14 +28,14 @@ class TargetHealth(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetHealth:
+def _deserialize_query(el: Element) -> TargetHealth:
     out: TargetHealth = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")
     if child_state is not None:
         import capo_elastic_load_balancing_v2.types.target_health_state_enum
 
         out["state"] = (
-            capo_elastic_load_balancing_v2.types.target_health_state_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health_state_enum._deserialize_query(
                 child_state
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> TargetHealth:
         import capo_elastic_load_balancing_v2.types.target_health_reason_enum
 
         out["reason"] = (
-            capo_elastic_load_balancing_v2.types.target_health_reason_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health_reason_enum._deserialize_query(
                 child_reason
             )
         )

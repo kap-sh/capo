@@ -16,13 +16,13 @@ class BatchUpdateFirewallRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFirewallRuleOutput:
+def _deserialize_json(data: dict) -> BatchUpdateFirewallRuleOutput:
     out: BatchUpdateFirewallRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("failures") is not None:
         import capo_route53globalresolver.types.batch_update_firewall_rule_output_items
 
         out["failures"] = (
-            capo_route53globalresolver.types.batch_update_firewall_rule_output_items.deserialize_json(
+            capo_route53globalresolver.types.batch_update_firewall_rule_output_items._deserialize_json(
                 data["failures"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleOutput:
         import capo_route53globalresolver.types.batch_update_firewall_rule_output_items
 
         out["successes"] = (
-            capo_route53globalresolver.types.batch_update_firewall_rule_output_items.deserialize_json(
+            capo_route53globalresolver.types.batch_update_firewall_rule_output_items._deserialize_json(
                 data["successes"]
             )
         )

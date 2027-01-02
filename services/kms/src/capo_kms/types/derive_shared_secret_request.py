@@ -31,25 +31,25 @@ class DeriveSharedSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeriveSharedSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeriveSharedSecretRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.key_agreement_algorithm_spec
 
     out["KeyAgreementAlgorithm"] = (
-        capo_kms.types.key_agreement_algorithm_spec.serialize_aws_json_1_1(
+        capo_kms.types.key_agreement_algorithm_spec._serialize_aws_json_1_1(
             value["key_agreement_algorithm"]
         )
     )
     import capo_kms.types.public_key_type
 
-    out["PublicKey"] = capo_kms.types.public_key_type.serialize_aws_json_1_1(
+    out["PublicKey"] = capo_kms.types.public_key_type._serialize_aws_json_1_1(
         value["public_key"]
     )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "dry_run" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: DeriveSharedSecretRequest) -> dict:
     if "recipient" in value:
         import capo_kms.types.recipient_info
 
-        out["Recipient"] = capo_kms.types.recipient_info.serialize_aws_json_1_1(
+        out["Recipient"] = capo_kms.types.recipient_info._serialize_aws_json_1_1(
             value["recipient"]
         )
     return out

@@ -25,12 +25,12 @@ class SchemaInputAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaInputAttribute) -> dict:
+def _serialize_json(value: SchemaInputAttribute) -> dict:
     out: dict = {}
     out["fieldName"] = value["field_name"]
     import capo_entityresolution.types.schema_attribute_type
 
-    out["type"] = capo_entityresolution.types.schema_attribute_type.serialize_json(
+    out["type"] = capo_entityresolution.types.schema_attribute_type._serialize_json(
         value["type"]
     )
     if "group_name" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: SchemaInputAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SchemaInputAttribute:
+def _deserialize_json(data: dict) -> SchemaInputAttribute:
     out: SchemaInputAttribute = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         out["field_name"] = data["fieldName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SchemaInputAttribute:
         import capo_entityresolution.types.schema_attribute_type
 
         out["type"] = (
-            capo_entityresolution.types.schema_attribute_type.deserialize_json(
+            capo_entityresolution.types.schema_attribute_type._deserialize_json(
                 data["type"]
             )
         )

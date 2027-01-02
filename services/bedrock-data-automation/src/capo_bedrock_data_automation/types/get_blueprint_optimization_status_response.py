@@ -25,13 +25,13 @@ class GetBlueprintOptimizationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBlueprintOptimizationStatusResponse:
+def _deserialize_json(data: dict) -> GetBlueprintOptimizationStatusResponse:
     out: GetBlueprintOptimizationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock_data_automation.types.blueprint_optimization_job_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.blueprint_optimization_job_status.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_optimization_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetBlueprintOptimizationStatusResponse:
         import capo_bedrock_data_automation.types.blueprint_optimization_output_configuration
 
         out["output_configuration"] = (
-            capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_optimization_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )

@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BaseException":
-            raise capo_elasticsearch_service.errors.base_exception.BaseException.from_json(
+            raise capo_elasticsearch_service.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_elasticsearch_service.errors.internal_exception.InternalException.from_json(
+            raise capo_elasticsearch_service.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_elasticsearch_service.errors.validation_exception.ValidationException.from_json(
+            raise capo_elasticsearch_service.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

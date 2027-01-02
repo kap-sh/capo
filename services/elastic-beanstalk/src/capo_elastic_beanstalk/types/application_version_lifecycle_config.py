@@ -21,32 +21,32 @@ class ApplicationVersionLifecycleConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ApplicationVersionLifecycleConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "max_count_rule" in value:
         import capo_elastic_beanstalk.types.max_count_rule
 
-        capo_elastic_beanstalk.types.max_count_rule.serialize_query(
+        capo_elastic_beanstalk.types.max_count_rule._serialize_query(
             value["max_count_rule"], pairs, f"{key_prefix}MaxCountRule"
         )
     if "max_age_rule" in value:
         import capo_elastic_beanstalk.types.max_age_rule
 
-        capo_elastic_beanstalk.types.max_age_rule.serialize_query(
+        capo_elastic_beanstalk.types.max_age_rule._serialize_query(
             value["max_age_rule"], pairs, f"{key_prefix}MaxAgeRule"
         )
 
 
-def deserialize_query(el: Element) -> ApplicationVersionLifecycleConfig:
+def _deserialize_query(el: Element) -> ApplicationVersionLifecycleConfig:
     out: ApplicationVersionLifecycleConfig = {}  # type: ignore[typeddict-item]
     child_max_count_rule = el.find("MaxCountRule")
     if child_max_count_rule is not None:
         import capo_elastic_beanstalk.types.max_count_rule
 
         out["max_count_rule"] = (
-            capo_elastic_beanstalk.types.max_count_rule.deserialize_query(
+            capo_elastic_beanstalk.types.max_count_rule._deserialize_query(
                 child_max_count_rule
             )
         )
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> ApplicationVersionLifecycleConfig:
         import capo_elastic_beanstalk.types.max_age_rule
 
         out["max_age_rule"] = (
-            capo_elastic_beanstalk.types.max_age_rule.deserialize_query(
+            capo_elastic_beanstalk.types.max_age_rule._deserialize_query(
                 child_max_age_rule
             )
         )

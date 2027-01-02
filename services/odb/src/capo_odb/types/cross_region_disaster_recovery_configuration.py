@@ -21,13 +21,13 @@ class CrossRegionDisasterRecoveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CrossRegionDisasterRecoveryConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CrossRegionDisasterRecoveryConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseArn"] = value["source_autonomous_database_arn"]
     import capo_odb.types.disaster_recovery_type
 
     out["remoteDisasterRecoveryType"] = (
-        capo_odb.types.disaster_recovery_type.serialize_aws_json_1_0(
+        capo_odb.types.disaster_recovery_type._serialize_aws_json_1_0(
             value["remote_disaster_recovery_type"]
         )
     )

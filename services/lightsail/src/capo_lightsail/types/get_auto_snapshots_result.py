@@ -22,7 +22,7 @@ class GetAutoSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAutoSnapshotsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetAutoSnapshotsResult:
     out: GetAutoSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAutoSnapshotsResult:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAutoSnapshotsResult:
         import capo_lightsail.types.auto_snapshot_details_list
 
         out["auto_snapshots"] = (
-            capo_lightsail.types.auto_snapshot_details_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.auto_snapshot_details_list._deserialize_aws_json_1_1(
                 data["autoSnapshots"]
             )
         )

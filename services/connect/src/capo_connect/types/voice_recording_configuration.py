@@ -21,13 +21,13 @@ class VoiceRecordingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceRecordingConfiguration) -> dict:
+def _serialize_json(value: VoiceRecordingConfiguration) -> dict:
     out: dict = {}
     if "voice_recording_track" in value:
         import capo_connect.types.voice_recording_track
 
         out["VoiceRecordingTrack"] = (
-            capo_connect.types.voice_recording_track.serialize_json(
+            capo_connect.types.voice_recording_track._serialize_json(
                 value["voice_recording_track"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: VoiceRecordingConfiguration) -> dict:
         import capo_connect.types.ivr_recording_track
 
         out["IvrRecordingTrack"] = (
-            capo_connect.types.ivr_recording_track.serialize_json(
+            capo_connect.types.ivr_recording_track._serialize_json(
                 value["ivr_recording_track"]
             )
         )

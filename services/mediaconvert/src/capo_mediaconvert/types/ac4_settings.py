@@ -69,7 +69,7 @@ class Ac4Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4Settings) -> dict:
+def _serialize_json(value: Ac4Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -77,21 +77,21 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_mediaconvert.types.ac4_bitstream_mode
 
         out["bitstreamMode"] = (
-            capo_mediaconvert.types.ac4_bitstream_mode.serialize_json(
+            capo_mediaconvert.types.ac4_bitstream_mode._serialize_json(
                 value["bitstream_mode"]
             )
         )
     if "coding_mode" in value:
         import capo_mediaconvert.types.ac4_coding_mode
 
-        out["codingMode"] = capo_mediaconvert.types.ac4_coding_mode.serialize_json(
+        out["codingMode"] = capo_mediaconvert.types.ac4_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "dynamic_range_compression_flat_panel_tv" in value:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamicRangeCompressionFlatPanelTv"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.serialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._serialize_json(
                 value["dynamic_range_compression_flat_panel_tv"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamicRangeCompressionHomeTheater"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.serialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._serialize_json(
                 value["dynamic_range_compression_home_theater"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamicRangeCompressionPortableHeadphones"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.serialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._serialize_json(
                 value["dynamic_range_compression_portable_headphones"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamicRangeCompressionPortableSpeakers"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.serialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._serialize_json(
                 value["dynamic_range_compression_portable_speakers"]
             )
         )
@@ -165,14 +165,14 @@ def serialize_json(value: Ac4Settings) -> dict:
         import capo_mediaconvert.types.ac4_stereo_downmix
 
         out["stereoDownmix"] = (
-            capo_mediaconvert.types.ac4_stereo_downmix.serialize_json(
+            capo_mediaconvert.types.ac4_stereo_downmix._serialize_json(
                 value["stereo_downmix"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Ac4Settings:
+def _deserialize_json(data: dict) -> Ac4Settings:
     out: Ac4Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]
@@ -180,21 +180,21 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_mediaconvert.types.ac4_bitstream_mode
 
         out["bitstream_mode"] = (
-            capo_mediaconvert.types.ac4_bitstream_mode.deserialize_json(
+            capo_mediaconvert.types.ac4_bitstream_mode._deserialize_json(
                 data["bitstreamMode"]
             )
         )
     if data.get("codingMode") is not None:
         import capo_mediaconvert.types.ac4_coding_mode
 
-        out["coding_mode"] = capo_mediaconvert.types.ac4_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_mediaconvert.types.ac4_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("dynamicRangeCompressionFlatPanelTv") is not None:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamic_range_compression_flat_panel_tv"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.deserialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionFlatPanelTv"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamic_range_compression_home_theater"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.deserialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionHomeTheater"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamic_range_compression_portable_headphones"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.deserialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionPortableHeadphones"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile
 
         out["dynamic_range_compression_portable_speakers"] = (
-            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile.deserialize_json(
+            capo_mediaconvert.types.ac4_dynamic_range_compression_drc_profile._deserialize_json(
                 data["dynamicRangeCompressionPortableSpeakers"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_json(data: dict) -> Ac4Settings:
         import capo_mediaconvert.types.ac4_stereo_downmix
 
         out["stereo_downmix"] = (
-            capo_mediaconvert.types.ac4_stereo_downmix.deserialize_json(
+            capo_mediaconvert.types.ac4_stereo_downmix._deserialize_json(
                 data["stereoDownmix"]
             )
         )

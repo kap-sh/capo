@@ -17,12 +17,12 @@ class MembershipProtectedJobResultConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipProtectedJobResultConfiguration) -> dict:
+def _serialize_json(value: MembershipProtectedJobResultConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.membership_protected_job_output_configuration
 
     out["outputConfiguration"] = (
-        capo_cleanrooms.types.membership_protected_job_output_configuration.serialize_json(
+        capo_cleanrooms.types.membership_protected_job_output_configuration._serialize_json(
             value["output_configuration"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: MembershipProtectedJobResultConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MembershipProtectedJobResultConfiguration:
+def _deserialize_json(data: dict) -> MembershipProtectedJobResultConfiguration:
     out: MembershipProtectedJobResultConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputConfiguration") is not None:
         import capo_cleanrooms.types.membership_protected_job_output_configuration
 
         out["output_configuration"] = (
-            capo_cleanrooms.types.membership_protected_job_output_configuration.deserialize_json(
+            capo_cleanrooms.types.membership_protected_job_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )

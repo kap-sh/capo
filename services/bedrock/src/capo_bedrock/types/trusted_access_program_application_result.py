@@ -23,12 +23,12 @@ TrustedAccessProgramApplicationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustedAccessProgramApplicationResult:
+def _deserialize_json(data: dict) -> TrustedAccessProgramApplicationResult:
     if data.get("providerHandoff") is not None:
         import capo_bedrock.types.trusted_access_program_provider_handoff
 
         return {
-            "providerHandoff": capo_bedrock.types.trusted_access_program_provider_handoff.deserialize_json(
+            "providerHandoff": capo_bedrock.types.trusted_access_program_provider_handoff._deserialize_json(
                 data["providerHandoff"]
             )
         }
@@ -43,13 +43,13 @@ def deserialize_json(data: dict) -> TrustedAccessProgramApplicationResult:
         )
 
 
-def redact_sensitive(value: TrustedAccessProgramApplicationResult) -> dict[str, Any]:
+def _redact_sensitive(value: TrustedAccessProgramApplicationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "providerHandoff" in value:
         import capo_bedrock.types.trusted_access_program_provider_handoff
 
         out["providerHandoff"] = (
-            capo_bedrock.types.trusted_access_program_provider_handoff.redact_sensitive(
+            capo_bedrock.types.trusted_access_program_provider_handoff._redact_sensitive(
                 value["providerHandoff"]
             )
         )

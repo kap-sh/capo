@@ -13,7 +13,7 @@ class NoBidModuleParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoBidModuleParameters) -> dict:
+def _serialize_json(value: NoBidModuleParameters) -> dict:
     out: dict = {}
     if "reason" in value:
         out["reason"] = value["reason"]
@@ -32,7 +32,7 @@ def serialize_json(value: NoBidModuleParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NoBidModuleParameters:
+def _deserialize_json(data: dict) -> NoBidModuleParameters:
     out: NoBidModuleParameters = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]

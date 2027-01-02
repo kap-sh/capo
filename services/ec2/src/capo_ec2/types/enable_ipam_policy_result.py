@@ -16,7 +16,7 @@ class EnableIpamPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableIpamPolicyResult:
+def _deserialize_ec2_query(el: Element) -> EnableIpamPolicyResult:
     out: EnableIpamPolicyResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy_id = el.find("ipamPolicyId")
     if child_ipam_policy_id is not None:

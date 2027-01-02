@@ -8,6 +8,6 @@ class UpdateEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEvidenceOutput:
+def _deserialize_cbor(data: dict) -> UpdateEvidenceOutput:
     out: UpdateEvidenceOutput = {}  # type: ignore[typeddict-item]
     return out

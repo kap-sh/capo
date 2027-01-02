@@ -55,7 +55,7 @@ class SecurityGroupRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupRule:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupRule:
     out: SecurityGroupRule = {}  # type: ignore[typeddict-item]
     child_security_group_rule_id = el.find("securityGroupRuleId")
     if child_security_group_rule_id is not None:
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroupRule:
         import capo_ec2.types.referenced_security_group
 
         out["referenced_group_info"] = (
-            capo_ec2.types.referenced_security_group.deserialize_ec2_query(
+            capo_ec2.types.referenced_security_group._deserialize_ec2_query(
                 child_referenced_group_info
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> SecurityGroupRule:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_security_group_rule_arn = el.find("securityGroupRuleArn")
     if child_security_group_rule_arn is not None:
         out["security_group_rule_arn"] = str(child_security_group_rule_arn.text or "")

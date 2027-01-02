@@ -17,14 +17,14 @@ class ListReadSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReadSetsResponse:
+def _deserialize_json(data: dict) -> ListReadSetsResponse:
     out: ListReadSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("readSets") is not None:
         import capo_omics.types.read_set_list
 
-        out["read_sets"] = capo_omics.types.read_set_list.deserialize_json(
+        out["read_sets"] = capo_omics.types.read_set_list._deserialize_json(
             data["readSets"]
         )
     else:

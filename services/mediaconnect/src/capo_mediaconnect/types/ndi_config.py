@@ -21,12 +21,12 @@ class NdiConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiConfig) -> dict:
+def _serialize_json(value: NdiConfig) -> dict:
     out: dict = {}
     if "ndi_state" in value:
         import capo_mediaconnect.types.ndi_state
 
-        out["ndiState"] = capo_mediaconnect.types.ndi_state.serialize_json(
+        out["ndiState"] = capo_mediaconnect.types.ndi_state._serialize_json(
             value["ndi_state"]
         )
     if "machine_name" in value:
@@ -35,19 +35,19 @@ def serialize_json(value: NdiConfig) -> dict:
         import capo_mediaconnect.types.__list_of_ndi_discovery_server_config
 
         out["ndiDiscoveryServers"] = (
-            capo_mediaconnect.types.__list_of_ndi_discovery_server_config.serialize_json(
+            capo_mediaconnect.types.__list_of_ndi_discovery_server_config._serialize_json(
                 value["ndi_discovery_servers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NdiConfig:
+def _deserialize_json(data: dict) -> NdiConfig:
     out: NdiConfig = {}  # type: ignore[typeddict-item]
     if data.get("ndiState") is not None:
         import capo_mediaconnect.types.ndi_state
 
-        out["ndi_state"] = capo_mediaconnect.types.ndi_state.deserialize_json(
+        out["ndi_state"] = capo_mediaconnect.types.ndi_state._deserialize_json(
             data["ndiState"]
         )
     if data.get("machineName") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> NdiConfig:
         import capo_mediaconnect.types.__list_of_ndi_discovery_server_config
 
         out["ndi_discovery_servers"] = (
-            capo_mediaconnect.types.__list_of_ndi_discovery_server_config.deserialize_json(
+            capo_mediaconnect.types.__list_of_ndi_discovery_server_config._deserialize_json(
                 data["ndiDiscoveryServers"]
             )
         )

@@ -9,9 +9,9 @@ SupportedStorageEnum: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedStorageEnum) -> str:
+def _serialize_json(value: SupportedStorageEnum) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupportedStorageEnum:
+def _deserialize_json(data: str) -> SupportedStorageEnum:
     return cast(SupportedStorageEnum, data)

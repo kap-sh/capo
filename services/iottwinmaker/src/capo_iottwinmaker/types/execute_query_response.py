@@ -22,20 +22,20 @@ class ExecuteQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteQueryResponse:
+def _deserialize_json(data: dict) -> ExecuteQueryResponse:
     out: ExecuteQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("columnDescriptions") is not None:
         import capo_iottwinmaker.types.column_descriptions
 
         out["column_descriptions"] = (
-            capo_iottwinmaker.types.column_descriptions.deserialize_json(
+            capo_iottwinmaker.types.column_descriptions._deserialize_json(
                 data["columnDescriptions"]
             )
         )
     if data.get("rows") is not None:
         import capo_iottwinmaker.types.rows
 
-        out["rows"] = capo_iottwinmaker.types.rows.deserialize_json(data["rows"])
+        out["rows"] = capo_iottwinmaker.types.rows._deserialize_json(data["rows"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

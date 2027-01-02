@@ -9,10 +9,10 @@ AccountIds: TypeAlias = list["capo_service_catalog.types.account_id.AccountId"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccountIds:
+def _deserialize_aws_json_1_1(data: list) -> AccountIds:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AccountIds:
+def _deserialize_cbor(data: list) -> AccountIds:
     return [item for item in data if item is not None]

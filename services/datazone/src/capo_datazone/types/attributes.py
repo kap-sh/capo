@@ -9,18 +9,18 @@ Attributes: TypeAlias = list["capo_datazone.types.attribute_input.AttributeInput
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attributes) -> list:
+def _serialize_json(value: Attributes) -> list:
     import capo_datazone.types.attribute_input
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.attribute_input.serialize_json(item))
+        out.append(capo_datazone.types.attribute_input._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: Attributes) -> list[Any]:
+def _redact_sensitive(value: Attributes) -> list[Any]:
     import capo_datazone.types.attribute_input
 
     return [
-        capo_datazone.types.attribute_input.redact_sensitive(item) for item in value
+        capo_datazone.types.attribute_input._redact_sensitive(item) for item in value
     ]

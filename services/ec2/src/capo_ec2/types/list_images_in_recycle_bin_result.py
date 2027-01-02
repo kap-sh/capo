@@ -21,14 +21,14 @@ class ListImagesInRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ListImagesInRecycleBinResult:
+def _deserialize_ec2_query(el: Element) -> ListImagesInRecycleBinResult:
     out: ListImagesInRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_images = el.find("imageSet")
     if child_images is not None:
         import capo_ec2.types.image_recycle_bin_info_list
 
         out["images"] = (
-            capo_ec2.types.image_recycle_bin_info_list.deserialize_ec2_query(
+            capo_ec2.types.image_recycle_bin_info_list._deserialize_ec2_query(
                 child_images
             )
         )

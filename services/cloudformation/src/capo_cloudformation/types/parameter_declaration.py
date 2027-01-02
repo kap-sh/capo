@@ -37,7 +37,7 @@ class ParameterDeclaration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ParameterDeclaration:
+def _deserialize_query(el: Element) -> ParameterDeclaration:
     out: ParameterDeclaration = {}  # type: ignore[typeddict-item]
     child_parameter_key = el.find("ParameterKey")
     if child_parameter_key is not None:
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> ParameterDeclaration:
         import capo_cloudformation.types.parameter_constraints
 
         out["parameter_constraints"] = (
-            capo_cloudformation.types.parameter_constraints.deserialize_query(
+            capo_cloudformation.types.parameter_constraints._deserialize_query(
                 child_parameter_constraints
             )
         )

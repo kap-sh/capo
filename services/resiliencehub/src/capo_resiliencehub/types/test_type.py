@@ -11,5 +11,5 @@ TestType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestType:
+def _deserialize_json(data: str) -> TestType:
     return cast(TestType, data)

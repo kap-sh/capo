@@ -19,7 +19,7 @@ class DeleteTapeArchiveInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTapeArchiveInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTapeArchiveInput) -> dict:
     out: dict = {}
     out["TapeARN"] = value["tape_arn"]
     if "bypass_governance_retention" in value:

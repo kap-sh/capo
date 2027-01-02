@@ -11,5 +11,5 @@ IdentitySourceStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IdentitySourceStatusCode:
+def _deserialize_json(data: str) -> IdentitySourceStatusCode:
     return cast(IdentitySourceStatusCode, data)

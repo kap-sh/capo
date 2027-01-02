@@ -13,7 +13,7 @@ class AssetInDataProductListingItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetInDataProductListingItem:
+def _deserialize_json(data: dict) -> AssetInDataProductListingItem:
     out: AssetInDataProductListingItem = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]

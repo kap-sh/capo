@@ -17,13 +17,13 @@ class ListSchemasOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchemasOutput:
+def _deserialize_json(data: dict) -> ListSchemasOutput:
     out: ListSchemasOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaSummaries") is not None:
         import capo_cleanrooms.types.schema_summary_list
 
         out["schema_summaries"] = (
-            capo_cleanrooms.types.schema_summary_list.deserialize_json(
+            capo_cleanrooms.types.schema_summary_list._deserialize_json(
                 data["schemaSummaries"]
             )
         )

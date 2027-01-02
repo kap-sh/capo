@@ -17,6 +17,6 @@ class DescribeFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFolderRequest) -> dict:
+def _serialize_json(value: DescribeFolderRequest) -> dict:
     out: dict = {}
     return out

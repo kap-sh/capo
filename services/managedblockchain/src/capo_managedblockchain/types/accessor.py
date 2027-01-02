@@ -39,14 +39,14 @@ class Accessor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Accessor:
+def _deserialize_json(data: dict) -> Accessor:
     out: Accessor = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_managedblockchain.types.accessor_type
 
-        out["type"] = capo_managedblockchain.types.accessor_type.deserialize_json(
+        out["type"] = capo_managedblockchain.types.accessor_type._deserialize_json(
             data["Type"]
         )
     if data.get("BillingToken") is not None:
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> Accessor:
     if data.get("Status") is not None:
         import capo_managedblockchain.types.accessor_status
 
-        out["status"] = capo_managedblockchain.types.accessor_status.deserialize_json(
+        out["status"] = capo_managedblockchain.types.accessor_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationDate") is not None:
         import capo_managedblockchain.types.timestamp
 
-        out["creation_date"] = capo_managedblockchain.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_managedblockchain.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("Arn") is not None:
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> Accessor:
     if data.get("Tags") is not None:
         import capo_managedblockchain.types.output_tag_map
 
-        out["tags"] = capo_managedblockchain.types.output_tag_map.deserialize_json(
+        out["tags"] = capo_managedblockchain.types.output_tag_map._deserialize_json(
             data["Tags"]
         )
     if data.get("NetworkType") is not None:
         import capo_managedblockchain.types.accessor_network_type
 
         out["network_type"] = (
-            capo_managedblockchain.types.accessor_network_type.deserialize_json(
+            capo_managedblockchain.types.accessor_network_type._deserialize_json(
                 data["NetworkType"]
             )
         )

@@ -25,7 +25,7 @@ class BatchGetTableOptimizerEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetTableOptimizerEntry) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetTableOptimizerEntry) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["catalogId"] = value["catalog_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: BatchGetTableOptimizerEntry) -> dict:
     if "type" in value:
         import capo_glue.types.table_optimizer_type
 
-        out["type"] = capo_glue.types.table_optimizer_type.serialize_aws_json_1_1(
+        out["type"] = capo_glue.types.table_optimizer_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out

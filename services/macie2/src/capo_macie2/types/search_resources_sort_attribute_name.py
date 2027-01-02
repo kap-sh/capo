@@ -12,5 +12,5 @@ SearchResourcesSortAttributeName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesSortAttributeName) -> str:
+def _serialize_json(value: SearchResourcesSortAttributeName) -> str:
     return value

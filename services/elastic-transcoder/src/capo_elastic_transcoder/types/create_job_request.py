@@ -43,32 +43,32 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobRequest) -> dict:
+def _serialize_json(value: CreateJobRequest) -> dict:
     out: dict = {}
     out["PipelineId"] = value["pipeline_id"]
     if "input" in value:
         import capo_elastic_transcoder.types.job_input
 
-        out["Input"] = capo_elastic_transcoder.types.job_input.serialize_json(
+        out["Input"] = capo_elastic_transcoder.types.job_input._serialize_json(
             value["input"]
         )
     if "inputs" in value:
         import capo_elastic_transcoder.types.job_inputs
 
-        out["Inputs"] = capo_elastic_transcoder.types.job_inputs.serialize_json(
+        out["Inputs"] = capo_elastic_transcoder.types.job_inputs._serialize_json(
             value["inputs"]
         )
     if "output" in value:
         import capo_elastic_transcoder.types.create_job_output
 
-        out["Output"] = capo_elastic_transcoder.types.create_job_output.serialize_json(
+        out["Output"] = capo_elastic_transcoder.types.create_job_output._serialize_json(
             value["output"]
         )
     if "outputs" in value:
         import capo_elastic_transcoder.types.create_job_outputs
 
         out["Outputs"] = (
-            capo_elastic_transcoder.types.create_job_outputs.serialize_json(
+            capo_elastic_transcoder.types.create_job_outputs._serialize_json(
                 value["outputs"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: CreateJobRequest) -> dict:
         import capo_elastic_transcoder.types.create_job_playlists
 
         out["Playlists"] = (
-            capo_elastic_transcoder.types.create_job_playlists.serialize_json(
+            capo_elastic_transcoder.types.create_job_playlists._serialize_json(
                 value["playlists"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: CreateJobRequest) -> dict:
         import capo_elastic_transcoder.types.user_metadata
 
         out["UserMetadata"] = (
-            capo_elastic_transcoder.types.user_metadata.serialize_json(
+            capo_elastic_transcoder.types.user_metadata._serialize_json(
                 value["user_metadata"]
             )
         )

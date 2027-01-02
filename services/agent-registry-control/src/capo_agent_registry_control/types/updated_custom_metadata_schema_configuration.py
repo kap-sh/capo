@@ -16,20 +16,22 @@ class UpdatedCustomMetadataSchemaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedCustomMetadataSchemaConfiguration) -> dict:
+def _serialize_json(value: UpdatedCustomMetadataSchemaConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.custom_metadata_schema_configuration
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.custom_metadata_schema_configuration.serialize_json(
+            capo_agent_registry_control.types.custom_metadata_schema_configuration._serialize_json(
                 value["optional_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedCustomMetadataSchemaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UpdatedCustomMetadataSchemaConfiguration,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         out["optional_value"] = "*** Sensitive Data Redacted ***"

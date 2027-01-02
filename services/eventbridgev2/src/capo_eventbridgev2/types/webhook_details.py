@@ -19,7 +19,7 @@ class WebhookDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WebhookDetails:
+def _deserialize_cbor(data: dict) -> WebhookDetails:
     out: WebhookDetails = {}  # type: ignore[typeddict-item]
     if data.get("WebhookUrl") is not None:
         out["webhook_url"] = data["WebhookUrl"]
@@ -28,7 +28,7 @@ def deserialize_cbor(data: dict) -> WebhookDetails:
     return out
 
 
-def redact_sensitive(value: WebhookDetails) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_url" in value:
         out["webhook_url"] = "*** Sensitive Data Redacted ***"

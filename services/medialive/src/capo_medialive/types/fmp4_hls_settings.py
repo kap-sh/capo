@@ -24,7 +24,7 @@ class Fmp4HlsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fmp4HlsSettings) -> dict:
+def _serialize_json(value: Fmp4HlsSettings) -> dict:
     out: dict = {}
     if "audio_rendition_sets" in value:
         out["audioRenditionSets"] = value["audio_rendition_sets"]
@@ -32,7 +32,7 @@ def serialize_json(value: Fmp4HlsSettings) -> dict:
         import capo_medialive.types.fmp4_nielsen_id3_behavior
 
         out["nielsenId3Behavior"] = (
-            capo_medialive.types.fmp4_nielsen_id3_behavior.serialize_json(
+            capo_medialive.types.fmp4_nielsen_id3_behavior._serialize_json(
                 value["nielsen_id3_behavior"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: Fmp4HlsSettings) -> dict:
         import capo_medialive.types.fmp4_timed_metadata_behavior
 
         out["timedMetadataBehavior"] = (
-            capo_medialive.types.fmp4_timed_metadata_behavior.serialize_json(
+            capo_medialive.types.fmp4_timed_metadata_behavior._serialize_json(
                 value["timed_metadata_behavior"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Fmp4HlsSettings:
+def _deserialize_json(data: dict) -> Fmp4HlsSettings:
     out: Fmp4HlsSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioRenditionSets") is not None:
         out["audio_rendition_sets"] = data["audioRenditionSets"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Fmp4HlsSettings:
         import capo_medialive.types.fmp4_nielsen_id3_behavior
 
         out["nielsen_id3_behavior"] = (
-            capo_medialive.types.fmp4_nielsen_id3_behavior.deserialize_json(
+            capo_medialive.types.fmp4_nielsen_id3_behavior._deserialize_json(
                 data["nielsenId3Behavior"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Fmp4HlsSettings:
         import capo_medialive.types.fmp4_timed_metadata_behavior
 
         out["timed_metadata_behavior"] = (
-            capo_medialive.types.fmp4_timed_metadata_behavior.deserialize_json(
+            capo_medialive.types.fmp4_timed_metadata_behavior._deserialize_json(
                 data["timedMetadataBehavior"]
             )
         )

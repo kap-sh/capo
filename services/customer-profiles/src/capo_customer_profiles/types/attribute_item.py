@@ -14,13 +14,13 @@ class AttributeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeItem) -> dict:
+def _serialize_json(value: AttributeItem) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> AttributeItem:
+def _deserialize_json(data: dict) -> AttributeItem:
     out: AttributeItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

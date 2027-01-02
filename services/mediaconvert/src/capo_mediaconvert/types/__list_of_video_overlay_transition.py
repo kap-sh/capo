@@ -11,18 +11,18 @@ __listOfVideoOverlayTransition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVideoOverlayTransition) -> list:
+def _serialize_json(value: __listOfVideoOverlayTransition) -> list:
     import capo_mediaconvert.types.video_overlay_transition
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.video_overlay_transition.serialize_json(item)
+            capo_mediaconvert.types.video_overlay_transition._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfVideoOverlayTransition:
+def _deserialize_json(data: list) -> __listOfVideoOverlayTransition:
     import capo_mediaconvert.types.video_overlay_transition
 
     out: __listOfVideoOverlayTransition = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfVideoOverlayTransition:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.video_overlay_transition.deserialize_json(item)
+            capo_mediaconvert.types.video_overlay_transition._deserialize_json(item)
         )
     return out

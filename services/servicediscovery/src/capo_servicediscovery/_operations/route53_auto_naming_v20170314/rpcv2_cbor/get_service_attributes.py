@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse:
-    out: capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse = capo_servicediscovery.types.get_service_attributes_response.deserialize_cbor(
+    out: capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse = capo_servicediscovery.types.get_service_attributes_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -55,7 +55,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse:
-    out: capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse = capo_servicediscovery.types.get_service_attributes_response.deserialize_cbor(
+    out: capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse = capo_servicediscovery.types.get_service_attributes_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.get_service_attributes_request.serialize_cbor(
+        capo_servicediscovery.types.get_service_attributes_request._serialize_cbor(
             input_
         )
     )

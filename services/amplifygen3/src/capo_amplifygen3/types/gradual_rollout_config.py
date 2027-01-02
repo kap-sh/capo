@@ -21,7 +21,7 @@ GradualRolloutConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GradualRolloutConfig) -> dict:
+def _serialize_json(value: GradualRolloutConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GradualRolloutConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: GradualRolloutConfig) -> dict:
         import capo_amplifygen3.types.preset_config
 
         return {
-            "PresetConfig": capo_amplifygen3.types.preset_config.serialize_json(
+            "PresetConfig": capo_amplifygen3.types.preset_config._serialize_json(
                 value["PresetConfig"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: GradualRolloutConfig) -> dict:
         raise SerializationError("GradualRolloutConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> GradualRolloutConfig:
+def _deserialize_json(data: dict) -> GradualRolloutConfig:
     if data.get("PresetConfig") is not None:
         import capo_amplifygen3.types.preset_config
 
         return {
-            "PresetConfig": capo_amplifygen3.types.preset_config.deserialize_json(
+            "PresetConfig": capo_amplifygen3.types.preset_config._deserialize_json(
                 data["PresetConfig"]
             )
         }

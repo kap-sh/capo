@@ -21,13 +21,13 @@ class TrainingImageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingImageConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrainingImageConfig) -> dict:
     out: dict = {}
     if "training_repository_access_mode" in value:
         import capo_sagemaker.types.training_repository_access_mode
 
         out["TrainingRepositoryAccessMode"] = (
-            capo_sagemaker.types.training_repository_access_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_repository_access_mode._serialize_aws_json_1_1(
                 value["training_repository_access_mode"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: TrainingImageConfig) -> dict:
         import capo_sagemaker.types.training_repository_auth_config
 
         out["TrainingRepositoryAuthConfig"] = (
-            capo_sagemaker.types.training_repository_auth_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_repository_auth_config._serialize_aws_json_1_1(
                 value["training_repository_auth_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingImageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingImageConfig:
     out: TrainingImageConfig = {}  # type: ignore[typeddict-item]
     if data.get("TrainingRepositoryAccessMode") is not None:
         import capo_sagemaker.types.training_repository_access_mode
 
         out["training_repository_access_mode"] = (
-            capo_sagemaker.types.training_repository_access_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_repository_access_mode._deserialize_aws_json_1_1(
                 data["TrainingRepositoryAccessMode"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingImageConfig:
         import capo_sagemaker.types.training_repository_auth_config
 
         out["training_repository_auth_config"] = (
-            capo_sagemaker.types.training_repository_auth_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_repository_auth_config._deserialize_aws_json_1_1(
                 data["TrainingRepositoryAuthConfig"]
             )
         )

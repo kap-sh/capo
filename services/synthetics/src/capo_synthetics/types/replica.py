@@ -28,7 +28,7 @@ class Replica(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Replica:
+def _deserialize_json(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]
@@ -36,26 +36,26 @@ def deserialize_json(data: dict) -> Replica:
         import capo_synthetics.types.replication_status
 
         out["replication_status"] = (
-            capo_synthetics.types.replication_status.deserialize_json(
+            capo_synthetics.types.replication_status._deserialize_json(
                 data["ReplicationStatus"]
             )
         )
     if data.get("CanaryState") is not None:
         import capo_synthetics.types.canary_state
 
-        out["canary_state"] = capo_synthetics.types.canary_state.deserialize_json(
+        out["canary_state"] = capo_synthetics.types.canary_state._deserialize_json(
             data["CanaryState"]
         )
     if data.get("LastModified") is not None:
         import capo_synthetics.types.timestamp
 
-        out["last_modified"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["last_modified"] = capo_synthetics.types.timestamp._deserialize_json(
             data["LastModified"]
         )
     if data.get("VpcConfig") is not None:
         import capo_synthetics.types.vpc_config_output
 
-        out["vpc_config"] = capo_synthetics.types.vpc_config_output.deserialize_json(
+        out["vpc_config"] = capo_synthetics.types.vpc_config_output._deserialize_json(
             data["VpcConfig"]
         )
     return out

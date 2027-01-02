@@ -15,7 +15,7 @@ class WebNotificationContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebNotificationContext) -> dict:
+def _serialize_json(value: WebNotificationContext) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["sessionId"] = value["session_id"]

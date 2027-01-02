@@ -25,7 +25,7 @@ class SchemaMappingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaMappingSummary:
+def _deserialize_json(data: dict) -> SchemaMappingSummary:
     out: SchemaMappingSummary = {}  # type: ignore[typeddict-item]
     if data.get("schemaName") is not None:
         out["schema_name"] = data["schemaName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> SchemaMappingSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> SchemaMappingSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

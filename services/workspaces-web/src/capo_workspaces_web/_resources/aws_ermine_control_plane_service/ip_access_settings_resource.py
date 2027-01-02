@@ -112,11 +112,11 @@ class IpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_ip_access_settings_request
 
-            return capo_workspaces_web.types.create_ip_access_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.create_ip_access_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIpAccessSettings", redact_input=_redact_input),
         )
@@ -184,11 +184,11 @@ class IpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.get_ip_access_settings_response
 
-            return capo_workspaces_web.types.get_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.get_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIpAccessSettings", redact_output=_redact_output),
         )
@@ -257,7 +257,7 @@ class IpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_ip_access_settings_request
 
-            return capo_workspaces_web.types.update_ip_access_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.update_ip_access_settings_request._redact_sensitive(
                 input_
             )
 
@@ -266,11 +266,11 @@ class IpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_ip_access_settings_response
 
-            return capo_workspaces_web.types.update_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateIpAccessSettings",
@@ -333,7 +333,7 @@ class IpAccessSettingsResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIpAccessSettings")
         )
         input_: capo_workspaces_web.types.delete_ip_access_settings_request.DeleteIpAccessSettingsRequest = {
@@ -392,11 +392,11 @@ class IpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.list_ip_access_settings_response
 
-            return capo_workspaces_web.types.list_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.list_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListIpAccessSettings", redact_output=_redact_output),
         )
@@ -482,11 +482,11 @@ class AsyncIpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_ip_access_settings_request
 
-            return capo_workspaces_web.types.create_ip_access_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.create_ip_access_settings_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIpAccessSettings", redact_input=_redact_input),
         )
@@ -555,11 +555,11 @@ class AsyncIpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.get_ip_access_settings_response
 
-            return capo_workspaces_web.types.get_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.get_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIpAccessSettings", redact_output=_redact_output),
         )
@@ -629,7 +629,7 @@ class AsyncIpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_ip_access_settings_request
 
-            return capo_workspaces_web.types.update_ip_access_settings_request.redact_sensitive(
+            return capo_workspaces_web.types.update_ip_access_settings_request._redact_sensitive(
                 input_
             )
 
@@ -638,11 +638,11 @@ class AsyncIpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_ip_access_settings_response
 
-            return capo_workspaces_web.types.update_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.update_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateIpAccessSettings",
@@ -706,7 +706,7 @@ class AsyncIpAccessSettingsResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIpAccessSettings")
         )
         input_: capo_workspaces_web.types.delete_ip_access_settings_request.DeleteIpAccessSettingsRequest = {
@@ -766,11 +766,11 @@ class AsyncIpAccessSettingsResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.list_ip_access_settings_response
 
-            return capo_workspaces_web.types.list_ip_access_settings_response.redact_sensitive(
+            return capo_workspaces_web.types.list_ip_access_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListIpAccessSettings", redact_output=_redact_output),
         )

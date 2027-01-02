@@ -16,7 +16,7 @@ class UserAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccount) -> dict:
+def _serialize_json(value: UserAccount) -> dict:
     out: dict = {}
     if "uid" in value:
         out["Uid"] = value["uid"]
@@ -25,7 +25,7 @@ def serialize_json(value: UserAccount) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserAccount:
+def _deserialize_json(data: dict) -> UserAccount:
     out: UserAccount = {}  # type: ignore[typeddict-item]
     if data.get("Uid") is not None:
         out["uid"] = data["Uid"]

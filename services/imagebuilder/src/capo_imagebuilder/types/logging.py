@@ -14,21 +14,23 @@ class Logging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logging) -> dict:
+def _serialize_json(value: Logging) -> dict:
     out: dict = {}
     if "s3_logs" in value:
         import capo_imagebuilder.types.s3_logs
 
-        out["s3Logs"] = capo_imagebuilder.types.s3_logs.serialize_json(value["s3_logs"])
+        out["s3Logs"] = capo_imagebuilder.types.s3_logs._serialize_json(
+            value["s3_logs"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> Logging:
+def _deserialize_json(data: dict) -> Logging:
     out: Logging = {}  # type: ignore[typeddict-item]
     if data.get("s3Logs") is not None:
         import capo_imagebuilder.types.s3_logs
 
-        out["s3_logs"] = capo_imagebuilder.types.s3_logs.deserialize_json(
+        out["s3_logs"] = capo_imagebuilder.types.s3_logs._deserialize_json(
             data["s3Logs"]
         )
     return out

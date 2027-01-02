@@ -11,7 +11,7 @@ InstanceTypeSpecificationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceTypeSpecificationList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceTypeSpecificationList:
     import capo_emr.types.instance_type_specification
 
     out: InstanceTypeSpecificationList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstanceTypeSpecificationList:
         if item is None:
             continue
         out.append(
-            capo_emr.types.instance_type_specification.deserialize_aws_json_1_1(item)
+            capo_emr.types.instance_type_specification._deserialize_aws_json_1_1(item)
         )
     return out

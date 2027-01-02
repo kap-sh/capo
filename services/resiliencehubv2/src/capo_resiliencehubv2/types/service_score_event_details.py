@@ -11,7 +11,7 @@ class ServiceScoreEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceScoreEventDetails:
+def _deserialize_json(data: dict) -> ServiceScoreEventDetails:
     out: ServiceScoreEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]

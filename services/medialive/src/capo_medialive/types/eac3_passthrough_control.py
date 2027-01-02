@@ -10,9 +10,9 @@ Eac3PassthroughControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3PassthroughControl) -> str:
+def _serialize_json(value: Eac3PassthroughControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3PassthroughControl:
+def _deserialize_json(data: str) -> Eac3PassthroughControl:
     return cast(Eac3PassthroughControl, data)

@@ -19,13 +19,13 @@ class DescribeComputeEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeComputeEnvironmentsResponse:
+def _deserialize_json(data: dict) -> DescribeComputeEnvironmentsResponse:
     out: DescribeComputeEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeEnvironments") is not None:
         import capo_batch.types.compute_environment_detail_list
 
         out["compute_environments"] = (
-            capo_batch.types.compute_environment_detail_list.deserialize_json(
+            capo_batch.types.compute_environment_detail_list._deserialize_json(
                 data["computeEnvironments"]
             )
         )

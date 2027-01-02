@@ -51,7 +51,7 @@ class GetRandomPasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRandomPasswordRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRandomPasswordRequest) -> dict:
     out: dict = {}
     if "password_length" in value:
         out["PasswordLength"] = value["password_length"]

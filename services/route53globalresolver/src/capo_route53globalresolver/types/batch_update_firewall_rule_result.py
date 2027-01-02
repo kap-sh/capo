@@ -90,13 +90,13 @@ class BatchUpdateFirewallRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
+def _deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
     out: BatchUpdateFirewallRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_route53globalresolver.types.firewall_rule_action
 
         out["action"] = (
-            capo_route53globalresolver.types.firewall_rule_action.deserialize_json(
+            capo_route53globalresolver.types.firewall_rule_action._deserialize_json(
                 data["action"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.block_override_dns_query_type
 
         out["block_override_dns_type"] = (
-            capo_route53globalresolver.types.block_override_dns_query_type.deserialize_json(
+            capo_route53globalresolver.types.block_override_dns_query_type._deserialize_json(
                 data["blockOverrideDnsType"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.firewall_block_response
 
         out["block_response"] = (
-            capo_route53globalresolver.types.firewall_block_response.deserialize_json(
+            capo_route53globalresolver.types.firewall_block_response._deserialize_json(
                 data["blockResponse"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.confidence_threshold
 
         out["confidence_threshold"] = (
-            capo_route53globalresolver.types.confidence_threshold.deserialize_json(
+            capo_route53globalresolver.types.confidence_threshold._deserialize_json(
                 data["confidenceThreshold"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.dns_advanced_protection
 
         out["dns_advanced_protection"] = (
-            capo_route53globalresolver.types.dns_advanced_protection.deserialize_json(
+            capo_route53globalresolver.types.dns_advanced_protection._deserialize_json(
                 data["dnsAdvancedProtection"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> BatchUpdateFirewallRuleResult:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -19,7 +19,7 @@ class NodeOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeOverrides) -> dict:
+def _serialize_json(value: NodeOverrides) -> dict:
     out: dict = {}
     if "num_nodes" in value:
         out["numNodes"] = value["num_nodes"]
@@ -27,7 +27,7 @@ def serialize_json(value: NodeOverrides) -> dict:
         import capo_batch.types.node_property_overrides
 
         out["nodePropertyOverrides"] = (
-            capo_batch.types.node_property_overrides.serialize_json(
+            capo_batch.types.node_property_overrides._serialize_json(
                 value["node_property_overrides"]
             )
         )

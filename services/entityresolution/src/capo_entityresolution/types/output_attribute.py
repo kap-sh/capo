@@ -16,7 +16,7 @@ class OutputAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputAttribute) -> dict:
+def _serialize_json(value: OutputAttribute) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "hashed" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: OutputAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutputAttribute:
+def _deserialize_json(data: dict) -> OutputAttribute:
     out: OutputAttribute = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

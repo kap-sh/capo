@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult:
-    out: capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult = capo_s3_control.types.create_access_point_for_object_lambda_result.deserialize_xml(
+    out: capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult = capo_s3_control.types.create_access_point_for_object_lambda_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -53,7 +53,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult:
-    out: capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult = capo_s3_control.types.create_access_point_for_object_lambda_result.deserialize_xml(
+    out: capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult = capo_s3_control.types.create_access_point_for_object_lambda_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
 
     root = Element("CreateAccessPointForObjectLambdaRequest")
     if "configuration" in input_:
-        capo_s3_control.types.object_lambda_configuration.serialize_xml(
+        capo_s3_control.types.object_lambda_configuration._serialize_xml(
             input_["configuration"], root, "Configuration"
         )
     body: bytes | None = tostring(root)

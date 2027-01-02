@@ -45,7 +45,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Address) -> dict:
+def _serialize_aws_json_1_1(value: Address) -> dict:
     out: dict = {}
     if "address_id" in value:
         out["AddressId"] = value["address_id"]
@@ -77,13 +77,13 @@ def serialize_aws_json_1_1(value: Address) -> dict:
     if "type" in value:
         import capo_snowball.types.address_type
 
-        out["Type"] = capo_snowball.types.address_type.serialize_aws_json_1_1(
+        out["Type"] = capo_snowball.types.address_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Address:
+def _deserialize_aws_json_1_1(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("AddressId") is not None:
         out["address_id"] = data["AddressId"]
@@ -118,14 +118,14 @@ def deserialize_aws_json_1_1(data: dict) -> Address:
     if data.get("Type") is not None:
         import capo_snowball.types.address_type
 
-        out["type"] = capo_snowball.types.address_type.deserialize_aws_json_1_1(
+        out["type"] = capo_snowball.types.address_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Address) -> dict:
+def _serialize_cbor(value: Address) -> dict:
     out: dict = {}
     if "address_id" in value:
         out["AddressId"] = value["address_id"]
@@ -157,11 +157,11 @@ def serialize_cbor(value: Address) -> dict:
     if "type" in value:
         import capo_snowball.types.address_type
 
-        out["Type"] = capo_snowball.types.address_type.serialize_cbor(value["type"])
+        out["Type"] = capo_snowball.types.address_type._serialize_cbor(value["type"])
     return out
 
 
-def deserialize_cbor(data: dict) -> Address:
+def _deserialize_cbor(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("AddressId") is not None:
         out["address_id"] = data["AddressId"]
@@ -196,5 +196,5 @@ def deserialize_cbor(data: dict) -> Address:
     if data.get("Type") is not None:
         import capo_snowball.types.address_type
 
-        out["type"] = capo_snowball.types.address_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_snowball.types.address_type._deserialize_cbor(data["Type"])
     return out

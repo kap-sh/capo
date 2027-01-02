@@ -11,9 +11,9 @@ StorageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageType) -> str:
+def _serialize_json(value: StorageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageType:
+def _deserialize_json(data: str) -> StorageType:
     return cast(StorageType, data)

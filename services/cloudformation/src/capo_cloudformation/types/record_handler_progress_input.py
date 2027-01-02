@@ -43,7 +43,7 @@ class RecordHandlerProgressInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RecordHandlerProgressInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -52,13 +52,13 @@ def serialize_query(
     if "operation_status" in value:
         import capo_cloudformation.types.operation_status
 
-        capo_cloudformation.types.operation_status.serialize_query(
+        capo_cloudformation.types.operation_status._serialize_query(
             value["operation_status"], pairs, f"{key_prefix}OperationStatus"
         )
     if "current_operation_status" in value:
         import capo_cloudformation.types.operation_status
 
-        capo_cloudformation.types.operation_status.serialize_query(
+        capo_cloudformation.types.operation_status._serialize_query(
             value["current_operation_status"],
             pairs,
             f"{key_prefix}CurrentOperationStatus",
@@ -68,7 +68,7 @@ def serialize_query(
     if "error_code" in value:
         import capo_cloudformation.types.handler_error_code
 
-        capo_cloudformation.types.handler_error_code.serialize_query(
+        capo_cloudformation.types.handler_error_code._serialize_query(
             value["error_code"], pairs, f"{key_prefix}ErrorCode"
         )
     if "resource_model" in value:

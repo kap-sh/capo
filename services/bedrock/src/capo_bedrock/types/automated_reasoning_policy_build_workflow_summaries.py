@@ -11,7 +11,7 @@ AutomatedReasoningPolicyBuildWorkflowSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyBuildWorkflowSummaries:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyBuildWorkflowSummaries:
     import capo_bedrock.types.automated_reasoning_policy_build_workflow_summary
 
     out: AutomatedReasoningPolicyBuildWorkflowSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyBuildWorkflowSummari
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_summary.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_summary._deserialize_json(
                 item
             )
         )

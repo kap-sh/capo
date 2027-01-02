@@ -49,7 +49,7 @@ class VectorIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VectorIndexDescription:
+def _deserialize_aws_json_1_0(data: dict) -> VectorIndexDescription:
     out: VectorIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -57,21 +57,21 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndexDescription:
         import capo_dynamodb.types.search_schema
 
         out["search_schema"] = (
-            capo_dynamodb.types.search_schema.deserialize_aws_json_1_0(
+            capo_dynamodb.types.search_schema._deserialize_aws_json_1_0(
                 data["SearchSchema"]
             )
         )
     if data.get("Projection") is not None:
         import capo_dynamodb.types.projection
 
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
+        out["projection"] = capo_dynamodb.types.projection._deserialize_aws_json_1_0(
             data["Projection"]
         )
     if data.get("VectorAttribute") is not None:
         import capo_dynamodb.types.vector_attribute_definition
 
         out["vector_attribute"] = (
-            capo_dynamodb.types.vector_attribute_definition.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_attribute_definition._deserialize_aws_json_1_0(
                 data["VectorAttribute"]
             )
         )
@@ -81,15 +81,17 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndexDescription:
         import capo_dynamodb.types.vector_distance_function
 
         out["distance_function"] = (
-            capo_dynamodb.types.vector_distance_function.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_distance_function._deserialize_aws_json_1_0(
                 data["DistanceFunction"]
             )
         )
     if data.get("IndexStatus") is not None:
         import capo_dynamodb.types.index_status
 
-        out["index_status"] = capo_dynamodb.types.index_status.deserialize_aws_json_1_0(
-            data["IndexStatus"]
+        out["index_status"] = (
+            capo_dynamodb.types.index_status._deserialize_aws_json_1_0(
+                data["IndexStatus"]
+            )
         )
     if data.get("Backfilling") is not None:
         out["backfilling"] = data["Backfilling"]

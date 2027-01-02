@@ -27,14 +27,14 @@ class UpdateTemplateGroupAccessControlEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateGroupAccessControlEntryRequest) -> dict:
+def _serialize_json(value: UpdateTemplateGroupAccessControlEntryRequest) -> dict:
     out: dict = {}
     if "group_display_name" in value:
         out["GroupDisplayName"] = value["group_display_name"]
     if "access_rights" in value:
         import capo_pca_connector_ad.types.access_rights
 
-        out["AccessRights"] = capo_pca_connector_ad.types.access_rights.serialize_json(
+        out["AccessRights"] = capo_pca_connector_ad.types.access_rights._serialize_json(
             value["access_rights"]
         )
     return out

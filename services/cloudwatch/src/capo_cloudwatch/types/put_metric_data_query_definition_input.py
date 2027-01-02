@@ -28,7 +28,7 @@ class PutMetricDataQueryDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMetricDataQueryDefinitionInput) -> dict:
+def _serialize_aws_json_1_0(value: PutMetricDataQueryDefinitionInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -39,20 +39,20 @@ def serialize_aws_json_1_0(value: PutMetricDataQueryDefinitionInput) -> dict:
     if "type" in value:
         import capo_cloudwatch.types.query_type
 
-        out["Type"] = capo_cloudwatch.types.query_type.serialize_aws_json_1_0(
+        out["Type"] = capo_cloudwatch.types.query_type._serialize_aws_json_1_0(
             value["type"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutMetricDataQueryDefinitionInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -65,19 +65,19 @@ def serialize_query(
     if "type" in value:
         import capo_cloudwatch.types.query_type
 
-        capo_cloudwatch.types.query_type.serialize_query(
+        capo_cloudwatch.types.query_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutMetricDataQueryDefinitionInput) -> dict:
+def _serialize_cbor(value: PutMetricDataQueryDefinitionInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -88,15 +88,15 @@ def serialize_cbor(value: PutMetricDataQueryDefinitionInput) -> dict:
     if "type" in value:
         import capo_cloudwatch.types.query_type
 
-        out["Type"] = capo_cloudwatch.types.query_type.serialize_cbor(value["type"])
+        out["Type"] = capo_cloudwatch.types.query_type._serialize_cbor(value["type"])
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: PutMetricDataQueryDefinitionInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutMetricDataQueryDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

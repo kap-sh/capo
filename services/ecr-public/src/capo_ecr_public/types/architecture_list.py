@@ -9,9 +9,9 @@ ArchitectureList: TypeAlias = list["capo_ecr_public.types.architecture.Architect
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArchitectureList) -> list:
+def _serialize_aws_json_1_1(value: ArchitectureList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ArchitectureList:
+def _deserialize_aws_json_1_1(data: list) -> ArchitectureList:
     return [item for item in data if item is not None]

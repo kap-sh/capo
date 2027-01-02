@@ -6,5 +6,5 @@ TargetListType: TypeAlias = Literal["PROFICIENCIES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetListType) -> str:
+def _serialize_json(value: TargetListType) -> str:
     return value

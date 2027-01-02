@@ -17,34 +17,34 @@ class CreateImageBuilderStreamingURLResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateImageBuilderStreamingURLResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateImageBuilderStreamingURLResult:
     out: CreateImageBuilderStreamingURLResult = {}  # type: ignore[typeddict-item]
     if data.get("StreamingURL") is not None:
         out["streaming_url"] = data["StreamingURL"]
     if data.get("Expires") is not None:
         import capo_appstream.types.timestamp
 
-        out["expires"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["expires"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["Expires"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateImageBuilderStreamingURLResult:
+def _deserialize_cbor(data: dict) -> CreateImageBuilderStreamingURLResult:
     out: CreateImageBuilderStreamingURLResult = {}  # type: ignore[typeddict-item]
     if data.get("StreamingURL") is not None:
         out["streaming_url"] = data["StreamingURL"]
     if data.get("Expires") is not None:
         import capo_appstream.types.timestamp
 
-        out["expires"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["expires"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["Expires"]
         )
     return out
 
 
-def redact_sensitive(value: CreateImageBuilderStreamingURLResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateImageBuilderStreamingURLResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "streaming_url" in value:
         out["streaming_url"] = "*** Sensitive Data Redacted ***"

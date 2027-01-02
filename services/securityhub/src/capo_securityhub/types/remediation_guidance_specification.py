@@ -31,20 +31,20 @@ class RemediationGuidanceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationGuidanceSpecification:
+def _deserialize_json(data: dict) -> RemediationGuidanceSpecification:
     out: RemediationGuidanceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:
         import capo_securityhub.types.remediation_parameter_list
 
         out["parameters"] = (
-            capo_securityhub.types.remediation_parameter_list.deserialize_json(
+            capo_securityhub.types.remediation_parameter_list._deserialize_json(
                 data["Parameters"]
             )
         )
     if data.get("Steps") is not None:
         import capo_securityhub.types.remediation_step_list
 
-        out["steps"] = capo_securityhub.types.remediation_step_list.deserialize_json(
+        out["steps"] = capo_securityhub.types.remediation_step_list._deserialize_json(
             data["Steps"]
         )
     if data.get("ExpectedEndState") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RemediationGuidanceSpecification:
         import capo_securityhub.types.remediation_string_list
 
         out["required_permissions"] = (
-            capo_securityhub.types.remediation_string_list.deserialize_json(
+            capo_securityhub.types.remediation_string_list._deserialize_json(
                 data["RequiredPermissions"]
             )
         )

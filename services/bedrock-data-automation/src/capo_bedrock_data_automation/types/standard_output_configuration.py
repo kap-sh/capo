@@ -27,13 +27,13 @@ class StandardOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardOutputConfiguration) -> dict:
+def _serialize_json(value: StandardOutputConfiguration) -> dict:
     out: dict = {}
     if "document" in value:
         import capo_bedrock_data_automation.types.document_standard_output_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_standard_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.document_standard_output_configuration._serialize_json(
                 value["document"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: StandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.image_standard_output_configuration
 
         out["image"] = (
-            capo_bedrock_data_automation.types.image_standard_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.image_standard_output_configuration._serialize_json(
                 value["image"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: StandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.video_standard_output_configuration
 
         out["video"] = (
-            capo_bedrock_data_automation.types.video_standard_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.video_standard_output_configuration._serialize_json(
                 value["video"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_json(value: StandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.audio_standard_output_configuration
 
         out["audio"] = (
-            capo_bedrock_data_automation.types.audio_standard_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.audio_standard_output_configuration._serialize_json(
                 value["audio"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StandardOutputConfiguration:
+def _deserialize_json(data: dict) -> StandardOutputConfiguration:
     out: StandardOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:
         import capo_bedrock_data_automation.types.document_standard_output_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_standard_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.document_standard_output_configuration._deserialize_json(
                 data["document"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> StandardOutputConfiguration:
         import capo_bedrock_data_automation.types.image_standard_output_configuration
 
         out["image"] = (
-            capo_bedrock_data_automation.types.image_standard_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.image_standard_output_configuration._deserialize_json(
                 data["image"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> StandardOutputConfiguration:
         import capo_bedrock_data_automation.types.video_standard_output_configuration
 
         out["video"] = (
-            capo_bedrock_data_automation.types.video_standard_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.video_standard_output_configuration._deserialize_json(
                 data["video"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> StandardOutputConfiguration:
         import capo_bedrock_data_automation.types.audio_standard_output_configuration
 
         out["audio"] = (
-            capo_bedrock_data_automation.types.audio_standard_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.audio_standard_output_configuration._deserialize_json(
                 data["audio"]
             )
         )

@@ -24,7 +24,7 @@ class DescribeLookupTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLookupTablesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeLookupTablesRequest) -> dict:
     out: dict = {}
     if "lookup_table_name_prefix" in value:
         out["lookupTableNamePrefix"] = value["lookup_table_name_prefix"]

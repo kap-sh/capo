@@ -11,7 +11,7 @@ ScansWithMostOpenFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScansWithMostOpenFindings:
+def _deserialize_json(data: list) -> ScansWithMostOpenFindings:
     import capo_codeguru_security.types.scan_name_with_finding_num
 
     out: ScansWithMostOpenFindings = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ScansWithMostOpenFindings:
         if item is None:
             continue
         out.append(
-            capo_codeguru_security.types.scan_name_with_finding_num.deserialize_json(
+            capo_codeguru_security.types.scan_name_with_finding_num._deserialize_json(
                 item
             )
         )

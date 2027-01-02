@@ -14,21 +14,21 @@ class UpdateUploadResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateUploadResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateUploadResult:
     out: UpdateUploadResult = {}  # type: ignore[typeddict-item]
     if data.get("upload") is not None:
         import capo_device_farm.types.upload
 
-        out["upload"] = capo_device_farm.types.upload.deserialize_aws_json_1_1(
+        out["upload"] = capo_device_farm.types.upload._deserialize_aws_json_1_1(
             data["upload"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateUploadResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUploadResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upload" in value:
         import capo_device_farm.types.upload
 
-        out["upload"] = capo_device_farm.types.upload.redact_sensitive(value["upload"])
+        out["upload"] = capo_device_farm.types.upload._redact_sensitive(value["upload"])
     return out

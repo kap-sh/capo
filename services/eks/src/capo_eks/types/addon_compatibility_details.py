@@ -11,12 +11,12 @@ AddonCompatibilityDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AddonCompatibilityDetails:
+def _deserialize_json(data: list) -> AddonCompatibilityDetails:
     import capo_eks.types.addon_compatibility_detail
 
     out: AddonCompatibilityDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.addon_compatibility_detail.deserialize_json(item))
+        out.append(capo_eks.types.addon_compatibility_detail._deserialize_json(item))
     return out

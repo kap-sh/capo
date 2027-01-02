@@ -25,7 +25,7 @@ class RedshiftDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftDestinationProperties) -> dict:
+def _serialize_json(value: RedshiftDestinationProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     out["intermediateBucketName"] = value["intermediate_bucket_name"]
@@ -35,14 +35,14 @@ def serialize_json(value: RedshiftDestinationProperties) -> dict:
         import capo_appflow.types.error_handling_config
 
         out["errorHandlingConfig"] = (
-            capo_appflow.types.error_handling_config.serialize_json(
+            capo_appflow.types.error_handling_config._serialize_json(
                 value["error_handling_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftDestinationProperties:
+def _deserialize_json(data: dict) -> RedshiftDestinationProperties:
     out: RedshiftDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> RedshiftDestinationProperties:
         import capo_appflow.types.error_handling_config
 
         out["error_handling_config"] = (
-            capo_appflow.types.error_handling_config.deserialize_json(
+            capo_appflow.types.error_handling_config._deserialize_json(
                 data["errorHandlingConfig"]
             )
         )

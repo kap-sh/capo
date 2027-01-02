@@ -13,19 +13,19 @@ LanguageIdSettingsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: LanguageIdSettingsMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: LanguageIdSettingsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_transcribe.types.language_code
         import capo_transcribe.types.language_id_settings
 
-        out[capo_transcribe.types.language_code.serialize_aws_json_1_1(key)] = (
-            capo_transcribe.types.language_id_settings.serialize_aws_json_1_1(value)
+        out[capo_transcribe.types.language_code._serialize_aws_json_1_1(key)] = (
+            capo_transcribe.types.language_id_settings._serialize_aws_json_1_1(value)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LanguageIdSettingsMap:
+def _deserialize_aws_json_1_1(data: dict) -> LanguageIdSettingsMap:
     out: LanguageIdSettingsMap = {}
     for key, value in data.items():
         import capo_transcribe.types.language_code
@@ -34,26 +34,26 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageIdSettingsMap:
             continue
         import capo_transcribe.types.language_id_settings
 
-        out[capo_transcribe.types.language_code.deserialize_aws_json_1_1(key)] = (
-            capo_transcribe.types.language_id_settings.deserialize_aws_json_1_1(value)
+        out[capo_transcribe.types.language_code._deserialize_aws_json_1_1(key)] = (
+            capo_transcribe.types.language_id_settings._deserialize_aws_json_1_1(value)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: LanguageIdSettingsMap) -> dict:
+def _serialize_cbor(input_to_serialize: LanguageIdSettingsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_transcribe.types.language_code
         import capo_transcribe.types.language_id_settings
 
-        out[capo_transcribe.types.language_code.serialize_cbor(key)] = (
-            capo_transcribe.types.language_id_settings.serialize_cbor(value)
+        out[capo_transcribe.types.language_code._serialize_cbor(key)] = (
+            capo_transcribe.types.language_id_settings._serialize_cbor(value)
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> LanguageIdSettingsMap:
+def _deserialize_cbor(data: dict) -> LanguageIdSettingsMap:
     out: LanguageIdSettingsMap = {}
     for key, value in data.items():
         import capo_transcribe.types.language_code
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> LanguageIdSettingsMap:
             continue
         import capo_transcribe.types.language_id_settings
 
-        out[capo_transcribe.types.language_code.deserialize_cbor(key)] = (
-            capo_transcribe.types.language_id_settings.deserialize_cbor(value)
+        out[capo_transcribe.types.language_code._deserialize_cbor(key)] = (
+            capo_transcribe.types.language_id_settings._deserialize_cbor(value)
         )
     return out

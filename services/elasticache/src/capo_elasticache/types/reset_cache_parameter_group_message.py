@@ -22,7 +22,7 @@ class ResetCacheParameterGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResetCacheParameterGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,6 +43,6 @@ def serialize_query(
     if "parameter_name_values" in value:
         import capo_elasticache.types.parameter_name_value_list
 
-        capo_elasticache.types.parameter_name_value_list.serialize_query(
+        capo_elasticache.types.parameter_name_value_list._serialize_query(
             value["parameter_name_values"], pairs, f"{key_prefix}ParameterNameValues"
         )

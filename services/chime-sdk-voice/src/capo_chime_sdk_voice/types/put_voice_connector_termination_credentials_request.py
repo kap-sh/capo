@@ -19,18 +19,18 @@ class PutVoiceConnectorTerminationCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorTerminationCredentialsRequest) -> dict:
+def _serialize_json(value: PutVoiceConnectorTerminationCredentialsRequest) -> dict:
     out: dict = {}
     if "credentials" in value:
         import capo_chime_sdk_voice.types.credential_list
 
-        out["Credentials"] = capo_chime_sdk_voice.types.credential_list.serialize_json(
+        out["Credentials"] = capo_chime_sdk_voice.types.credential_list._serialize_json(
             value["credentials"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PutVoiceConnectorTerminationCredentialsRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -38,7 +38,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.credential_list
 
         out["credentials"] = (
-            capo_chime_sdk_voice.types.credential_list.redact_sensitive(
+            capo_chime_sdk_voice.types.credential_list._redact_sensitive(
                 value["credentials"]
             )
         )

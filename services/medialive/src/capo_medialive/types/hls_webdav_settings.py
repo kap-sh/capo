@@ -33,7 +33,7 @@ class HlsWebdavSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsWebdavSettings) -> dict:
+def _serialize_json(value: HlsWebdavSettings) -> dict:
     out: dict = {}
     if "connection_retry_interval" in value:
         out["connectionRetryInterval"] = value["connection_retry_interval"]
@@ -43,7 +43,7 @@ def serialize_json(value: HlsWebdavSettings) -> dict:
         import capo_medialive.types.hls_webdav_http_transfer_mode
 
         out["httpTransferMode"] = (
-            capo_medialive.types.hls_webdav_http_transfer_mode.serialize_json(
+            capo_medialive.types.hls_webdav_http_transfer_mode._serialize_json(
                 value["http_transfer_mode"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: HlsWebdavSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsWebdavSettings:
+def _deserialize_json(data: dict) -> HlsWebdavSettings:
     out: HlsWebdavSettings = {}  # type: ignore[typeddict-item]
     if data.get("connectionRetryInterval") is not None:
         out["connection_retry_interval"] = data["connectionRetryInterval"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> HlsWebdavSettings:
         import capo_medialive.types.hls_webdav_http_transfer_mode
 
         out["http_transfer_mode"] = (
-            capo_medialive.types.hls_webdav_http_transfer_mode.deserialize_json(
+            capo_medialive.types.hls_webdav_http_transfer_mode._deserialize_json(
                 data["httpTransferMode"]
             )
         )

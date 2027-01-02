@@ -14,24 +14,24 @@ class DescribeSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSubscriptionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSubscriptionResponse:
     out: DescribeSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Subscription") is not None:
         import capo_shield.types.subscription
 
-        out["subscription"] = capo_shield.types.subscription.deserialize_aws_json_1_1(
+        out["subscription"] = capo_shield.types.subscription._deserialize_aws_json_1_1(
             data["Subscription"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSubscriptionResponse:
+def _deserialize_cbor(data: dict) -> DescribeSubscriptionResponse:
     out: DescribeSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Subscription") is not None:
         import capo_shield.types.subscription
 
-        out["subscription"] = capo_shield.types.subscription.deserialize_cbor(
+        out["subscription"] = capo_shield.types.subscription._deserialize_cbor(
             data["Subscription"]
         )
     return out

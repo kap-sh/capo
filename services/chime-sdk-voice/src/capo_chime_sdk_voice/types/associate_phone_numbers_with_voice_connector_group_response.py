@@ -16,7 +16,7 @@ class AssociatePhoneNumbersWithVoiceConnectorGroupResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AssociatePhoneNumbersWithVoiceConnectorGroupResponse:
     out: AssociatePhoneNumbersWithVoiceConnectorGroupResponse = {}  # type: ignore[typeddict-item]
@@ -24,14 +24,14 @@ def deserialize_json(
         import capo_chime_sdk_voice.types.phone_number_error_list
 
         out["phone_number_errors"] = (
-            capo_chime_sdk_voice.types.phone_number_error_list.deserialize_json(
+            capo_chime_sdk_voice.types.phone_number_error_list._deserialize_json(
                 data["PhoneNumberErrors"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssociatePhoneNumbersWithVoiceConnectorGroupResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -39,7 +39,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.phone_number_error_list
 
         out["phone_number_errors"] = (
-            capo_chime_sdk_voice.types.phone_number_error_list.redact_sensitive(
+            capo_chime_sdk_voice.types.phone_number_error_list._redact_sensitive(
                 value["phone_number_errors"]
             )
         )

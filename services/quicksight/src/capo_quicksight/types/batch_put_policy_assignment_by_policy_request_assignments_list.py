@@ -11,12 +11,12 @@ BatchPutPolicyAssignmentByPolicyRequestAssignmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: BatchPutPolicyAssignmentByPolicyRequestAssignmentsList,
 ) -> list:
     import capo_quicksight.types.put_assignment_entry
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.put_assignment_entry.serialize_json(item))
+        out.append(capo_quicksight.types.put_assignment_entry._serialize_json(item))
     return out

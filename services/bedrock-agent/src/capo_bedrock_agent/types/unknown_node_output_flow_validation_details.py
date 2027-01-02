@@ -17,7 +17,7 @@ class UnknownNodeOutputFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnknownNodeOutputFlowValidationDetails:
+def _deserialize_json(data: dict) -> UnknownNodeOutputFlowValidationDetails:
     out: UnknownNodeOutputFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:
         out["node"] = data["node"]

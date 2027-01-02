@@ -52,7 +52,7 @@ class DescribeDashboardSnapshotJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
+def _deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
     out: DescribeDashboardSnapshotJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
         import capo_quicksight.types.snapshot_user_configuration_redacted
 
         out["user_configuration"] = (
-            capo_quicksight.types.snapshot_user_configuration_redacted.deserialize_json(
+            capo_quicksight.types.snapshot_user_configuration_redacted._deserialize_json(
                 data["UserConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
         import capo_quicksight.types.snapshot_configuration
 
         out["snapshot_configuration"] = (
-            capo_quicksight.types.snapshot_configuration.deserialize_json(
+            capo_quicksight.types.snapshot_configuration._deserialize_json(
                 data["SnapshotConfiguration"]
             )
         )
@@ -81,19 +81,19 @@ def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.snapshot_job_status
 
-        out["job_status"] = capo_quicksight.types.snapshot_job_status.deserialize_json(
+        out["job_status"] = capo_quicksight.types.snapshot_job_status._deserialize_json(
             data["JobStatus"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("RequestId") is not None:
@@ -105,13 +105,13 @@ def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDashboardSnapshotJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDashboardSnapshotJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "snapshot_configuration" in value:
         import capo_quicksight.types.snapshot_configuration
 
         out["snapshot_configuration"] = (
-            capo_quicksight.types.snapshot_configuration.redact_sensitive(
+            capo_quicksight.types.snapshot_configuration._redact_sensitive(
                 value["snapshot_configuration"]
             )
         )

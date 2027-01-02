@@ -27,7 +27,7 @@ class AwsEc2InstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2InstanceMetadataOptions) -> dict:
+def _serialize_json(value: AwsEc2InstanceMetadataOptions) -> dict:
     out: dict = {}
     if "http_endpoint" in value:
         out["HttpEndpoint"] = value["http_endpoint"]
@@ -42,7 +42,7 @@ def serialize_json(value: AwsEc2InstanceMetadataOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2InstanceMetadataOptions:
+def _deserialize_json(data: dict) -> AwsEc2InstanceMetadataOptions:
     out: AwsEc2InstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     if data.get("HttpEndpoint") is not None:
         out["http_endpoint"] = data["HttpEndpoint"]

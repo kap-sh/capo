@@ -11,19 +11,19 @@ entityDetailsListType: TypeAlias = list["capo_iam.types.entity_details.EntityDet
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> entityDetailsListType:
+def _deserialize_query(el: Element) -> entityDetailsListType:
     import capo_iam.types.entity_details
 
     out: entityDetailsListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.entity_details.deserialize_query(child))
+        out.append(capo_iam.types.entity_details._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> entityDetailsListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> entityDetailsListType:
     import capo_iam.types.entity_details
 
     out: entityDetailsListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.entity_details.deserialize_query(child))
+        out.append(capo_iam.types.entity_details._deserialize_query(child))
     return out

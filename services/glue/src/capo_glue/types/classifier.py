@@ -23,34 +23,38 @@ class Classifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Classifier:
+def _deserialize_aws_json_1_1(data: dict) -> Classifier:
     out: Classifier = {}  # type: ignore[typeddict-item]
     if data.get("GrokClassifier") is not None:
         import capo_glue.types.grok_classifier
 
         out["grok_classifier"] = (
-            capo_glue.types.grok_classifier.deserialize_aws_json_1_1(
+            capo_glue.types.grok_classifier._deserialize_aws_json_1_1(
                 data["GrokClassifier"]
             )
         )
     if data.get("XMLClassifier") is not None:
         import capo_glue.types.xml_classifier
 
-        out["xml_classifier"] = capo_glue.types.xml_classifier.deserialize_aws_json_1_1(
-            data["XMLClassifier"]
+        out["xml_classifier"] = (
+            capo_glue.types.xml_classifier._deserialize_aws_json_1_1(
+                data["XMLClassifier"]
+            )
         )
     if data.get("JsonClassifier") is not None:
         import capo_glue.types.json_classifier
 
         out["json_classifier"] = (
-            capo_glue.types.json_classifier.deserialize_aws_json_1_1(
+            capo_glue.types.json_classifier._deserialize_aws_json_1_1(
                 data["JsonClassifier"]
             )
         )
     if data.get("CsvClassifier") is not None:
         import capo_glue.types.csv_classifier
 
-        out["csv_classifier"] = capo_glue.types.csv_classifier.deserialize_aws_json_1_1(
-            data["CsvClassifier"]
+        out["csv_classifier"] = (
+            capo_glue.types.csv_classifier._deserialize_aws_json_1_1(
+                data["CsvClassifier"]
+            )
         )
     return out

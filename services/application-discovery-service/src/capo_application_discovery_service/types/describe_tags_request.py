@@ -24,13 +24,13 @@ class DescribeTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTagsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_application_discovery_service.types.tag_filters
 
         out["filters"] = (
-            capo_application_discovery_service.types.tag_filters.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.tag_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

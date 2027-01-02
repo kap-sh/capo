@@ -49,7 +49,7 @@ class CreateAppBlockBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -60,12 +60,12 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     if "platform" in value:
         import capo_appstream.types.app_block_builder_platform_type
 
         out["Platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.serialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_platform_type._serialize_aws_json_1_1(
                 value["platform"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "enable_default_internet_access" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._serialize_aws_json_1_1(
                 value["access_endpoints"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
+def _serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -106,12 +106,12 @@ def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     if "platform" in value:
         import capo_appstream.types.app_block_builder_platform_type
 
         out["Platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.serialize_cbor(
+            capo_appstream.types.app_block_builder_platform_type._serialize_cbor(
                 value["platform"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "enable_default_internet_access" in value:
@@ -131,7 +131,7 @@ def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_cbor(
+            capo_appstream.types.access_endpoint_list._serialize_cbor(
                 value["access_endpoints"]
             )
         )

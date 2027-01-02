@@ -11,12 +11,12 @@ ThingGroupDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThingGroupDocumentList:
+def _deserialize_json(data: list) -> ThingGroupDocumentList:
     import capo_iot.types.thing_group_document
 
     out: ThingGroupDocumentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.thing_group_document.deserialize_json(item))
+        out.append(capo_iot.types.thing_group_document._deserialize_json(item))
     return out

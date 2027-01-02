@@ -25,12 +25,12 @@ class EvaluationFormScoreThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormScoreThreshold) -> dict:
+def _serialize_json(value: EvaluationFormScoreThreshold) -> dict:
     out: dict = {}
     import capo_connect.types.performance_category_name
 
     out["PerformanceCategory"] = (
-        capo_connect.types.performance_category_name.serialize_json(
+        capo_connect.types.performance_category_name._serialize_json(
             value["performance_category"]
         )
     )
@@ -55,13 +55,13 @@ def serialize_json(value: EvaluationFormScoreThreshold) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormScoreThreshold:
+def _deserialize_json(data: dict) -> EvaluationFormScoreThreshold:
     out: EvaluationFormScoreThreshold = {}  # type: ignore[typeddict-item]
     if data.get("PerformanceCategory") is not None:
         import capo_connect.types.performance_category_name
 
         out["performance_category"] = (
-            capo_connect.types.performance_category_name.deserialize_json(
+            capo_connect.types.performance_category_name._deserialize_json(
                 data["PerformanceCategory"]
             )
         )

@@ -17,7 +17,7 @@ class FaceSearchSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaceSearchSettings) -> dict:
+def _serialize_aws_json_1_1(value: FaceSearchSettings) -> dict:
     out: dict = {}
     if "collection_id" in value:
         out["CollectionId"] = value["collection_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: FaceSearchSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FaceSearchSettings:
+def _deserialize_aws_json_1_1(data: dict) -> FaceSearchSettings:
     out: FaceSearchSettings = {}  # type: ignore[typeddict-item]
     if data.get("CollectionId") is not None:
         out["collection_id"] = data["CollectionId"]

@@ -11,9 +11,9 @@ BurninSubtitleTeletextSpacing: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurninSubtitleTeletextSpacing) -> str:
+def _serialize_json(value: BurninSubtitleTeletextSpacing) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurninSubtitleTeletextSpacing:
+def _deserialize_json(data: str) -> BurninSubtitleTeletextSpacing:
     return cast(BurninSubtitleTeletextSpacing, data)

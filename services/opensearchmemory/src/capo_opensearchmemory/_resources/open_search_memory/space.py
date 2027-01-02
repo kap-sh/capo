@@ -164,11 +164,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_space_request
 
-            return capo_opensearchmemory.types.create_space_request.redact_sensitive(
+            return capo_opensearchmemory.types.create_space_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSpace", redact_input=_redact_input),
         )
@@ -238,11 +238,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_space_response
 
-            return capo_opensearchmemory.types.get_space_response.redact_sensitive(
+            return capo_opensearchmemory.types.get_space_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSpace", redact_output=_redact_output)
         )
         input_: capo_opensearchmemory.types.get_space_request.GetSpaceRequest = {
@@ -314,11 +314,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_space_request
 
-            return capo_opensearchmemory.types.update_space_request.redact_sensitive(
+            return capo_opensearchmemory.types.update_space_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateSpace", redact_input=_redact_input),
         )
@@ -377,7 +377,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_opensearchmemory.types.delete_space_request.DeleteSpaceRequest = {
@@ -429,7 +429,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_opensearchmemory.types.list_spaces_request.ListSpacesRequest = {}
@@ -491,11 +491,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.batch_get_event_output
 
-            return capo_opensearchmemory.types.batch_get_event_output.redact_sensitive(
+            return capo_opensearchmemory.types.batch_get_event_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchGetEvent", redact_output=_redact_output),
         )
@@ -576,11 +576,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_event_input
 
-            return capo_opensearchmemory.types.create_event_input.redact_sensitive(
+            return capo_opensearchmemory.types.create_event_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvent", redact_input=_redact_input),
         )
@@ -665,11 +665,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_memory_input
 
-            return capo_opensearchmemory.types.create_memory_input.redact_sensitive(
+            return capo_opensearchmemory.types.create_memory_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMemory", redact_input=_redact_input),
         )
@@ -735,7 +735,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEvent")
         )
         input_: capo_opensearchmemory.types.delete_event_input.DeleteEventInput = {
@@ -797,7 +797,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMemory")
         )
         input_: capo_opensearchmemory.types.delete_memory_input.DeleteMemoryInput = {
@@ -862,9 +862,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_event_output
 
-            return capo_opensearchmemory.types.get_event_output.redact_sensitive(output)
+            return capo_opensearchmemory.types.get_event_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEvent", redact_output=_redact_output)
         )
         input_: capo_opensearchmemory.types.get_event_input.GetEventInput = {
@@ -931,11 +933,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_memory_output
 
-            return capo_opensearchmemory.types.get_memory_output.redact_sensitive(
+            return capo_opensearchmemory.types.get_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMemory", redact_output=_redact_output),
         )
@@ -1016,7 +1018,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEvents")
         )
         input_: capo_opensearchmemory.types.list_events_input.ListEventsInput = {
@@ -1105,7 +1107,7 @@ class Space:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemories")
         )
         input_: capo_opensearchmemory.types.list_memories_input.ListMemoriesInput = {
@@ -1191,7 +1193,7 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_events_input
 
-            return capo_opensearchmemory.types.search_events_input.redact_sensitive(
+            return capo_opensearchmemory.types.search_events_input._redact_sensitive(
                 input_
             )
 
@@ -1200,11 +1202,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_events_output
 
-            return capo_opensearchmemory.types.search_events_output.redact_sensitive(
+            return capo_opensearchmemory.types.search_events_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchEvents", redact_input=_redact_input, redact_output=_redact_output
@@ -1289,7 +1291,7 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_memories_input
 
-            return capo_opensearchmemory.types.search_memories_input.redact_sensitive(
+            return capo_opensearchmemory.types.search_memories_input._redact_sensitive(
                 input_
             )
 
@@ -1298,11 +1300,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_memories_output
 
-            return capo_opensearchmemory.types.search_memories_output.redact_sensitive(
+            return capo_opensearchmemory.types.search_memories_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchMemories",
@@ -1392,7 +1394,7 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_memory_input
 
-            return capo_opensearchmemory.types.update_memory_input.redact_sensitive(
+            return capo_opensearchmemory.types.update_memory_input._redact_sensitive(
                 input_
             )
 
@@ -1401,11 +1403,11 @@ class Space:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_memory_output
 
-            return capo_opensearchmemory.types.update_memory_output.redact_sensitive(
+            return capo_opensearchmemory.types.update_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMemory", redact_input=_redact_input, redact_output=_redact_output
@@ -1506,11 +1508,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_space_request
 
-            return capo_opensearchmemory.types.create_space_request.redact_sensitive(
+            return capo_opensearchmemory.types.create_space_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSpace", redact_input=_redact_input),
         )
@@ -1581,11 +1583,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_space_response
 
-            return capo_opensearchmemory.types.get_space_response.redact_sensitive(
+            return capo_opensearchmemory.types.get_space_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSpace", redact_output=_redact_output)
         )
         input_: capo_opensearchmemory.types.get_space_request.GetSpaceRequest = {
@@ -1658,11 +1660,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_space_request
 
-            return capo_opensearchmemory.types.update_space_request.redact_sensitive(
+            return capo_opensearchmemory.types.update_space_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateSpace", redact_input=_redact_input),
         )
@@ -1722,7 +1724,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_opensearchmemory.types.delete_space_request.DeleteSpaceRequest = {
@@ -1775,7 +1777,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_opensearchmemory.types.list_spaces_request.ListSpacesRequest = {}
@@ -1838,11 +1840,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.batch_get_event_output
 
-            return capo_opensearchmemory.types.batch_get_event_output.redact_sensitive(
+            return capo_opensearchmemory.types.batch_get_event_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("BatchGetEvent", redact_output=_redact_output),
         )
@@ -1924,11 +1926,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_event_input
 
-            return capo_opensearchmemory.types.create_event_input.redact_sensitive(
+            return capo_opensearchmemory.types.create_event_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvent", redact_input=_redact_input),
         )
@@ -2014,11 +2016,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.create_memory_input
 
-            return capo_opensearchmemory.types.create_memory_input.redact_sensitive(
+            return capo_opensearchmemory.types.create_memory_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateMemory", redact_input=_redact_input),
         )
@@ -2085,7 +2087,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEvent")
         )
         input_: capo_opensearchmemory.types.delete_event_input.DeleteEventInput = {
@@ -2148,7 +2150,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMemory")
         )
         input_: capo_opensearchmemory.types.delete_memory_input.DeleteMemoryInput = {
@@ -2214,9 +2216,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_event_output
 
-            return capo_opensearchmemory.types.get_event_output.redact_sensitive(output)
+            return capo_opensearchmemory.types.get_event_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEvent", redact_output=_redact_output)
         )
         input_: capo_opensearchmemory.types.get_event_input.GetEventInput = {
@@ -2284,11 +2288,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.get_memory_output
 
-            return capo_opensearchmemory.types.get_memory_output.redact_sensitive(
+            return capo_opensearchmemory.types.get_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMemory", redact_output=_redact_output),
         )
@@ -2370,7 +2374,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEvents")
         )
         input_: capo_opensearchmemory.types.list_events_input.ListEventsInput = {
@@ -2460,7 +2464,7 @@ class AsyncSpace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMemories")
         )
         input_: capo_opensearchmemory.types.list_memories_input.ListMemoriesInput = {
@@ -2547,7 +2551,7 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_events_input
 
-            return capo_opensearchmemory.types.search_events_input.redact_sensitive(
+            return capo_opensearchmemory.types.search_events_input._redact_sensitive(
                 input_
             )
 
@@ -2556,11 +2560,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_events_output
 
-            return capo_opensearchmemory.types.search_events_output.redact_sensitive(
+            return capo_opensearchmemory.types.search_events_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchEvents", redact_input=_redact_input, redact_output=_redact_output
@@ -2646,7 +2650,7 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_memories_input
 
-            return capo_opensearchmemory.types.search_memories_input.redact_sensitive(
+            return capo_opensearchmemory.types.search_memories_input._redact_sensitive(
                 input_
             )
 
@@ -2655,11 +2659,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.search_memories_output
 
-            return capo_opensearchmemory.types.search_memories_output.redact_sensitive(
+            return capo_opensearchmemory.types.search_memories_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchMemories",
@@ -2750,7 +2754,7 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_memory_input
 
-            return capo_opensearchmemory.types.update_memory_input.redact_sensitive(
+            return capo_opensearchmemory.types.update_memory_input._redact_sensitive(
                 input_
             )
 
@@ -2759,11 +2763,11 @@ class AsyncSpace:
         ) -> dict[str, Any]:
             import capo_opensearchmemory.types.update_memory_output
 
-            return capo_opensearchmemory.types.update_memory_output.redact_sensitive(
+            return capo_opensearchmemory.types.update_memory_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMemory", redact_input=_redact_input, redact_output=_redact_output

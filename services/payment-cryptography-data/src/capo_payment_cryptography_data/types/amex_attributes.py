@@ -35,12 +35,12 @@ class AmexAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmexAttributes) -> dict:
+def _serialize_json(value: AmexAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -54,14 +54,14 @@ def serialize_json(value: AmexAttributes) -> dict:
         import capo_payment_cryptography_data.types.current_pin_attributes
 
         out["CurrentPinAttributes"] = (
-            capo_payment_cryptography_data.types.current_pin_attributes.serialize_json(
+            capo_payment_cryptography_data.types.current_pin_attributes._serialize_json(
                 value["current_pin_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AmexAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: AmexAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"
@@ -69,7 +69,7 @@ def redact_sensitive(value: AmexAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.current_pin_attributes
 
         out["current_pin_attributes"] = (
-            capo_payment_cryptography_data.types.current_pin_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.current_pin_attributes._redact_sensitive(
                 value["current_pin_attributes"]
             )
         )

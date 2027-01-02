@@ -24,13 +24,13 @@ class UpdateKeyRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKeyRegistrationResponse:
+def _deserialize_json(data: dict) -> UpdateKeyRegistrationResponse:
     out: UpdateKeyRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedKeyRegistration") is not None:
         import capo_quicksight.types.failed_key_registration_entries
 
         out["failed_key_registration"] = (
-            capo_quicksight.types.failed_key_registration_entries.deserialize_json(
+            capo_quicksight.types.failed_key_registration_entries._deserialize_json(
                 data["FailedKeyRegistration"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> UpdateKeyRegistrationResponse:
         import capo_quicksight.types.successful_key_registration_entries
 
         out["successful_key_registration"] = (
-            capo_quicksight.types.successful_key_registration_entries.deserialize_json(
+            capo_quicksight.types.successful_key_registration_entries._deserialize_json(
                 data["SuccessfulKeyRegistration"]
             )
         )

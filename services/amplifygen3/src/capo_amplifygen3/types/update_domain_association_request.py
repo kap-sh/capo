@@ -20,10 +20,12 @@ class UpdateDomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainAssociationRequest) -> dict:
+def _serialize_json(value: UpdateDomainAssociationRequest) -> dict:
     out: dict = {}
     if "routing" in value:
         import capo_amplifygen3.types.routing
 
-        out["Routing"] = capo_amplifygen3.types.routing.serialize_json(value["routing"])
+        out["Routing"] = capo_amplifygen3.types.routing._serialize_json(
+            value["routing"]
+        )
     return out

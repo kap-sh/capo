@@ -16,21 +16,21 @@ class PromptTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptTemplate) -> dict:
+def _serialize_json(value: PromptTemplate) -> dict:
     out: dict = {}
     if "text_prompt_template" in value:
         out["textPromptTemplate"] = value["text_prompt_template"]
     return out
 
 
-def deserialize_json(data: dict) -> PromptTemplate:
+def _deserialize_json(data: dict) -> PromptTemplate:
     out: PromptTemplate = {}  # type: ignore[typeddict-item]
     if data.get("textPromptTemplate") is not None:
         out["text_prompt_template"] = data["textPromptTemplate"]
     return out
 
 
-def redact_sensitive(value: PromptTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: PromptTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_prompt_template" in value:
         out["text_prompt_template"] = "*** Sensitive Data Redacted ***"

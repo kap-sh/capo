@@ -29,7 +29,7 @@ class ConfigureShard(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConfigureShard, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
     if "preferred_availability_zones" in value:
         import capo_elasticache.types.preferred_availability_zone_list
 
-        capo_elasticache.types.preferred_availability_zone_list.serialize_query(
+        capo_elasticache.types.preferred_availability_zone_list._serialize_query(
             value["preferred_availability_zones"],
             pairs,
             f"{key_prefix}PreferredAvailabilityZones",
@@ -48,6 +48,6 @@ def serialize_query(
     if "preferred_outpost_arns" in value:
         import capo_elasticache.types.preferred_outpost_arn_list
 
-        capo_elasticache.types.preferred_outpost_arn_list.serialize_query(
+        capo_elasticache.types.preferred_outpost_arn_list._serialize_query(
             value["preferred_outpost_arns"], pairs, f"{key_prefix}PreferredOutpostArns"
         )

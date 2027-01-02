@@ -20,20 +20,20 @@ class FileSystemConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemConfig) -> dict:
+def _serialize_json(value: FileSystemConfig) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     out["LocalMountPath"] = value["local_mount_path"]
     if "s3_files_config" in value:
         import capo_lambda.types.s3_files_config
 
-        out["S3FilesConfig"] = capo_lambda.types.s3_files_config.serialize_json(
+        out["S3FilesConfig"] = capo_lambda.types.s3_files_config._serialize_json(
             value["s3_files_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FileSystemConfig:
+def _deserialize_json(data: dict) -> FileSystemConfig:
     out: FileSystemConfig = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> FileSystemConfig:
     if data.get("S3FilesConfig") is not None:
         import capo_lambda.types.s3_files_config
 
-        out["s3_files_config"] = capo_lambda.types.s3_files_config.deserialize_json(
+        out["s3_files_config"] = capo_lambda.types.s3_files_config._deserialize_json(
             data["S3FilesConfig"]
         )
     return out

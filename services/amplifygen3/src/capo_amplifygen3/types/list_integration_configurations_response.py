@@ -17,13 +17,13 @@ class ListIntegrationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntegrationConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListIntegrationConfigurationsResponse:
     out: ListIntegrationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationConfigurations") is not None:
         import capo_amplifygen3.types.integration_configuration_summary_list
 
         out["integration_configurations"] = (
-            capo_amplifygen3.types.integration_configuration_summary_list.deserialize_json(
+            capo_amplifygen3.types.integration_configuration_summary_list._deserialize_json(
                 data["IntegrationConfigurations"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListIntegrationConfigurationsResponse:
     return out
 
 
-def redact_sensitive(value: ListIntegrationConfigurationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListIntegrationConfigurationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "integration_configurations" in value:
         import capo_amplifygen3.types.integration_configuration_summary_list
 
         out["integration_configurations"] = (
-            capo_amplifygen3.types.integration_configuration_summary_list.redact_sensitive(
+            capo_amplifygen3.types.integration_configuration_summary_list._redact_sensitive(
                 value["integration_configurations"]
             )
         )

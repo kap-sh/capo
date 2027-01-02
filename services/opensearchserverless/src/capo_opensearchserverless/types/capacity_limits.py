@@ -21,7 +21,7 @@ class CapacityLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacityLimits) -> dict:
+def _serialize_aws_json_1_0(value: CapacityLimits) -> dict:
     out: dict = {}
     if "max_indexing_capacity_in_ocu" in value:
         out["maxIndexingCapacityInOCU"] = value["max_indexing_capacity_in_ocu"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: CapacityLimits) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapacityLimits:
+def _deserialize_aws_json_1_0(data: dict) -> CapacityLimits:
     out: CapacityLimits = {}  # type: ignore[typeddict-item]
     if data.get("maxIndexingCapacityInOCU") is not None:
         out["max_indexing_capacity_in_ocu"] = data["maxIndexingCapacityInOCU"]

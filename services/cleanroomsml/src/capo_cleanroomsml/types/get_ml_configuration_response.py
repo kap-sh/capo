@@ -27,7 +27,7 @@ class GetMLConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMLConfigurationResponse:
+def _deserialize_json(data: dict) -> GetMLConfigurationResponse:
     out: GetMLConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:
         out["membership_identifier"] = data["membershipIdentifier"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetMLConfigurationResponse:
         import capo_cleanroomsml.types.ml_output_configuration
 
         out["default_output_location"] = (
-            capo_cleanroomsml.types.ml_output_configuration.deserialize_json(
+            capo_cleanroomsml.types.ml_output_configuration._deserialize_json(
                 data["defaultOutputLocation"]
             )
         )

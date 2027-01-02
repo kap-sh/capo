@@ -92,7 +92,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.delete_metric_data_query_definition_input.serialize_cbor(
+        capo_cloudwatch.types.delete_metric_data_query_definition_input._serialize_cbor(
             input_
         )
     )

@@ -11,12 +11,14 @@ DomainList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainList:
+def _deserialize_json(data: list) -> DomainList:
     import capo_customer_profiles.types.list_domain_item
 
     out: DomainList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.list_domain_item.deserialize_json(item))
+        out.append(
+            capo_customer_profiles.types.list_domain_item._deserialize_json(item)
+        )
     return out

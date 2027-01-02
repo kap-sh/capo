@@ -11,12 +11,12 @@ BillingPreferencesPerKey: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingPreferencesPerKey) -> list:
+def _serialize_aws_json_1_0(value: BillingPreferencesPerKey) -> list:
     import capo_billing.types.billing_preference_for_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_billing.types.billing_preference_for_key.serialize_aws_json_1_0(item)
+            capo_billing.types.billing_preference_for_key._serialize_aws_json_1_0(item)
         )
     return out

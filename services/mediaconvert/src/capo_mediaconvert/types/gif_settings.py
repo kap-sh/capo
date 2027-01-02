@@ -30,13 +30,13 @@ class GifSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GifSettings) -> dict:
+def _serialize_json(value: GifSettings) -> dict:
     out: dict = {}
     if "framerate_control" in value:
         import capo_mediaconvert.types.gif_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.gif_framerate_control.serialize_json(
+            capo_mediaconvert.types.gif_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: GifSettings) -> dict:
         import capo_mediaconvert.types.gif_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.gif_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.gif_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_json(value: GifSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GifSettings:
+def _deserialize_json(data: dict) -> GifSettings:
     out: GifSettings = {}  # type: ignore[typeddict-item]
     if data.get("framerateControl") is not None:
         import capo_mediaconvert.types.gif_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.gif_framerate_control.deserialize_json(
+            capo_mediaconvert.types.gif_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GifSettings:
         import capo_mediaconvert.types.gif_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.gif_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.gif_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )

@@ -22,9 +22,9 @@ DataKeyPairSpec: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataKeyPairSpec) -> str:
+def _serialize_aws_json_1_1(value: DataKeyPairSpec) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DataKeyPairSpec:
+def _deserialize_aws_json_1_1(data: str) -> DataKeyPairSpec:
     return cast(DataKeyPairSpec, data)

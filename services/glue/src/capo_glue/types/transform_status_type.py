@@ -10,9 +10,9 @@ TransformStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformStatusType) -> str:
+def _serialize_aws_json_1_1(value: TransformStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TransformStatusType:
+def _deserialize_aws_json_1_1(data: str) -> TransformStatusType:
     return cast(TransformStatusType, data)

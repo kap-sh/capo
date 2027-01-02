@@ -10,5 +10,5 @@ UsageSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageSource) -> str:
+def _serialize_json(value: UsageSource) -> str:
     return value

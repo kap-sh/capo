@@ -16,7 +16,7 @@ class TrainingRepositoryAuthConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingRepositoryAuthConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrainingRepositoryAuthConfig) -> dict:
     out: dict = {}
     if "training_repository_credentials_provider_arn" in value:
         out["TrainingRepositoryCredentialsProviderArn"] = value[
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: TrainingRepositoryAuthConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingRepositoryAuthConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingRepositoryAuthConfig:
     out: TrainingRepositoryAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("TrainingRepositoryCredentialsProviderArn") is not None:
         out["training_repository_credentials_provider_arn"] = data[

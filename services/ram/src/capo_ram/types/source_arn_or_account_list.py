@@ -9,5 +9,5 @@ SourceArnOrAccountList: TypeAlias = list["capo_ram.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceArnOrAccountList) -> list:
+def _serialize_json(value: SourceArnOrAccountList) -> list:
     return list(value)

@@ -39,7 +39,7 @@ class AwsEc2SecurityGroupIpPermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
+def _serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
     out: dict = {}
     if "ip_protocol" in value:
         out["IpProtocol"] = value["ip_protocol"]
@@ -51,7 +51,7 @@ def serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list
 
         out["UserIdGroupPairs"] = (
-            capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list._serialize_json(
                 value["user_id_group_pairs"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_ip_range_list
 
         out["IpRanges"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_range_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_range_list._serialize_json(
                 value["ip_ranges"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_ipv6_range_list
 
         out["Ipv6Ranges"] = (
-            capo_securityhub.types.aws_ec2_security_group_ipv6_range_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ipv6_range_list._serialize_json(
                 value["ipv6_ranges"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_json(value: AwsEc2SecurityGroupIpPermission) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list
 
         out["PrefixListIds"] = (
-            capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list._serialize_json(
                 value["prefix_list_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
+def _deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
     out: AwsEc2SecurityGroupIpPermission = {}  # type: ignore[typeddict-item]
     if data.get("IpProtocol") is not None:
         out["ip_protocol"] = data["IpProtocol"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
         import capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list
 
         out["user_id_group_pairs"] = (
-            capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_user_id_group_pair_list._deserialize_json(
                 data["UserIdGroupPairs"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
         import capo_securityhub.types.aws_ec2_security_group_ip_range_list
 
         out["ip_ranges"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_range_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_range_list._deserialize_json(
                 data["IpRanges"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
         import capo_securityhub.types.aws_ec2_security_group_ipv6_range_list
 
         out["ipv6_ranges"] = (
-            capo_securityhub.types.aws_ec2_security_group_ipv6_range_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ipv6_range_list._deserialize_json(
                 data["Ipv6Ranges"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupIpPermission:
         import capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list
 
         out["prefix_list_ids"] = (
-            capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_prefix_list_id_list._deserialize_json(
                 data["PrefixListIds"]
             )
         )

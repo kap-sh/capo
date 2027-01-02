@@ -31,7 +31,7 @@ class ListToMap(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListToMap) -> dict:
+def _serialize_aws_json_1_1(value: ListToMap) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["key"] = value["key"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: ListToMap) -> dict:
         import capo_cloudwatch_logs.types.flattened_element
 
         out["flattenedElement"] = (
-            capo_cloudwatch_logs.types.flattened_element.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.flattened_element._serialize_aws_json_1_1(
                 value["flattened_element"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListToMap:
+def _deserialize_aws_json_1_1(data: dict) -> ListToMap:
     out: ListToMap = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListToMap:
         import capo_cloudwatch_logs.types.flattened_element
 
         out["flattened_element"] = (
-            capo_cloudwatch_logs.types.flattened_element.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.flattened_element._deserialize_aws_json_1_1(
                 data["flattenedElement"]
             )
         )

@@ -17,23 +17,23 @@ class StartFailbackLaunchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFailbackLaunchRequest) -> dict:
+def _serialize_json(value: StartFailbackLaunchRequest) -> dict:
     out: dict = {}
     import capo_drs.types.start_failback_request_recovery_instance_i_ds
 
     out["recoveryInstanceIDs"] = (
-        capo_drs.types.start_failback_request_recovery_instance_i_ds.serialize_json(
+        capo_drs.types.start_failback_request_recovery_instance_i_ds._serialize_json(
             value["recovery_instance_i_ds"]
         )
     )
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartFailbackLaunchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartFailbackLaunchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -26,14 +26,14 @@ class CreateEnvironmentConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentConnectorRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentConnectorRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["environmentId"] = value["environment_id"]
     import capo_evs.types.connector_type
 
-    out["type"] = capo_evs.types.connector_type.serialize_aws_json_1_0(value["type"])
+    out["type"] = capo_evs.types.connector_type._serialize_aws_json_1_0(value["type"])
     out["applianceFqdn"] = value["appliance_fqdn"]
     out["secretIdentifier"] = value["secret_identifier"]
     return out

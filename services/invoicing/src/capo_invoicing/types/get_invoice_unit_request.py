@@ -19,13 +19,13 @@ class GetInvoiceUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetInvoiceUnitRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetInvoiceUnitRequest) -> dict:
     out: dict = {}
     out["InvoiceUnitArn"] = value["invoice_unit_arn"]
     if "as_of" in value:
         import capo_invoicing.types.as_of_timestamp
 
-        out["AsOf"] = capo_invoicing.types.as_of_timestamp.serialize_aws_json_1_0(
+        out["AsOf"] = capo_invoicing.types.as_of_timestamp._serialize_aws_json_1_0(
             value["as_of"]
         )
     return out

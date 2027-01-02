@@ -19,7 +19,7 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: Action) -> dict:
         import capo_dlm.types.cross_region_copy_action_list
 
         out["CrossRegionCopy"] = (
-            capo_dlm.types.cross_region_copy_action_list.serialize_json(
+            capo_dlm.types.cross_region_copy_action_list._serialize_json(
                 value["cross_region_copy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Action:
         import capo_dlm.types.cross_region_copy_action_list
 
         out["cross_region_copy"] = (
-            capo_dlm.types.cross_region_copy_action_list.deserialize_json(
+            capo_dlm.types.cross_region_copy_action_list._deserialize_json(
                 data["CrossRegionCopy"]
             )
         )

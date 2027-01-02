@@ -9,20 +9,20 @@ AssociationsList: TypeAlias = list["capo_devops_agent.types.association.Associat
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociationsList:
+def _deserialize_json(data: list) -> AssociationsList:
     import capo_devops_agent.types.association
 
     out: AssociationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.association.deserialize_json(item))
+        out.append(capo_devops_agent.types.association._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AssociationsList) -> list[Any]:
+def _redact_sensitive(value: AssociationsList) -> list[Any]:
     import capo_devops_agent.types.association
 
     return [
-        capo_devops_agent.types.association.redact_sensitive(item) for item in value
+        capo_devops_agent.types.association._redact_sensitive(item) for item in value
     ]

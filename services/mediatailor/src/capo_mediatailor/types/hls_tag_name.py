@@ -7,9 +7,9 @@ HlsTagName: TypeAlias = Literal["EXT-X-DATERANGE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsTagName) -> str:
+def _serialize_json(value: HlsTagName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsTagName:
+def _deserialize_json(data: str) -> HlsTagName:
     return cast(HlsTagName, data)

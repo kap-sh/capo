@@ -17,13 +17,13 @@ class TestRequestAuthorizationPoliciesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRequestAuthorizationPoliciesOutput:
+def _deserialize_json(data: dict) -> TestRequestAuthorizationPoliciesOutput:
     out: TestRequestAuthorizationPoliciesOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestContext") is not None:
         import capo_iam_toolbox.types.authorization_context
 
         out["request_context"] = (
-            capo_iam_toolbox.types.authorization_context.deserialize_json(
+            capo_iam_toolbox.types.authorization_context._deserialize_json(
                 data["requestContext"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> TestRequestAuthorizationPoliciesOutput:
     if data.get("evaluations") is not None:
         import capo_iam_toolbox.types.evaluations
 
-        out["evaluations"] = capo_iam_toolbox.types.evaluations.deserialize_json(
+        out["evaluations"] = capo_iam_toolbox.types.evaluations._deserialize_json(
             data["evaluations"]
         )
     else:

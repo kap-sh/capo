@@ -8,6 +8,6 @@ class DisassociateMemberFromFarmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateMemberFromFarmResponse:
+def _deserialize_json(data: dict) -> DisassociateMemberFromFarmResponse:
     out: DisassociateMemberFromFarmResponse = {}  # type: ignore[typeddict-item]
     return out

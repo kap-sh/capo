@@ -9,12 +9,12 @@ FuotaTaskList: TypeAlias = list["capo_iot_wireless.types.fuota_task.FuotaTask"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FuotaTaskList:
+def _deserialize_json(data: list) -> FuotaTaskList:
     import capo_iot_wireless.types.fuota_task
 
     out: FuotaTaskList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.fuota_task.deserialize_json(item))
+        out.append(capo_iot_wireless.types.fuota_task._deserialize_json(item))
     return out

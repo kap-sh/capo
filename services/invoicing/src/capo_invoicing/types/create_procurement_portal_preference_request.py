@@ -80,18 +80,18 @@ class CreateProcurementPortalPreferenceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> dict:
     out: dict = {}
     import capo_invoicing.types.procurement_portal_name
 
     out["ProcurementPortalName"] = (
-        capo_invoicing.types.procurement_portal_name.serialize_aws_json_1_0(
+        capo_invoicing.types.procurement_portal_name._serialize_aws_json_1_0(
             value["procurement_portal_name"]
         )
     )
     import capo_invoicing.types.buyer_domain
 
-    out["BuyerDomain"] = capo_invoicing.types.buyer_domain.serialize_aws_json_1_0(
+    out["BuyerDomain"] = capo_invoicing.types.buyer_domain._serialize_aws_json_1_0(
         value["buyer_domain"]
     )
     out["BuyerIdentifier"] = value["buyer_identifier"]
@@ -99,15 +99,17 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
         out["EinvoiceDeliveryEmail"] = value["einvoice_delivery_email"]
     import capo_invoicing.types.supplier_domain
 
-    out["SupplierDomain"] = capo_invoicing.types.supplier_domain.serialize_aws_json_1_0(
-        value["supplier_domain"]
+    out["SupplierDomain"] = (
+        capo_invoicing.types.supplier_domain._serialize_aws_json_1_0(
+            value["supplier_domain"]
+        )
     )
     out["SupplierIdentifier"] = value["supplier_identifier"]
     if "selector" in value:
         import capo_invoicing.types.procurement_portal_preference_selector
 
         out["Selector"] = (
-            capo_invoicing.types.procurement_portal_preference_selector.serialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_selector._serialize_aws_json_1_0(
                 value["selector"]
             )
         )
@@ -121,7 +123,7 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
         import capo_invoicing.types.test_env_preference_input
 
         out["TestEnvPreference"] = (
-            capo_invoicing.types.test_env_preference_input.serialize_aws_json_1_0(
+            capo_invoicing.types.test_env_preference_input._serialize_aws_json_1_0(
                 value["test_env_preference"]
             )
         )
@@ -130,7 +132,7 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
         import capo_invoicing.types.einvoice_delivery_preference
 
         out["EinvoiceDeliveryPreference"] = (
-            capo_invoicing.types.einvoice_delivery_preference.serialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_preference._serialize_aws_json_1_0(
                 value["einvoice_delivery_preference"]
             )
         )
@@ -141,21 +143,21 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
         import capo_invoicing.types.marketplace_punch_out_preference
 
         out["MarketplacePunchOutPreference"] = (
-            capo_invoicing.types.marketplace_punch_out_preference.serialize_aws_json_1_0(
+            capo_invoicing.types.marketplace_punch_out_preference._serialize_aws_json_1_0(
                 value["marketplace_punch_out_preference"]
             )
         )
     if "contacts" in value:
         import capo_invoicing.types.contacts
 
-        out["Contacts"] = capo_invoicing.types.contacts.serialize_aws_json_1_0(
+        out["Contacts"] = capo_invoicing.types.contacts._serialize_aws_json_1_0(
             value["contacts"]
         )
     if "resource_tags" in value:
         import capo_invoicing.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_invoicing.types.resource_tag_list.serialize_aws_json_1_0(
+            capo_invoicing.types.resource_tag_list._serialize_aws_json_1_0(
                 value["resource_tags"]
             )
         )
@@ -164,7 +166,9 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
     return out
 
 
-def redact_sensitive(value: CreateProcurementPortalPreferenceRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateProcurementPortalPreferenceRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "einvoice_delivery_email" in value:
         out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"
@@ -174,14 +178,14 @@ def redact_sensitive(value: CreateProcurementPortalPreferenceRequest) -> dict[st
         import capo_invoicing.types.test_env_preference_input
 
         out["test_env_preference"] = (
-            capo_invoicing.types.test_env_preference_input.redact_sensitive(
+            capo_invoicing.types.test_env_preference_input._redact_sensitive(
                 value["test_env_preference"]
             )
         )
     if "contacts" in value:
         import capo_invoicing.types.contacts
 
-        out["contacts"] = capo_invoicing.types.contacts.redact_sensitive(
+        out["contacts"] = capo_invoicing.types.contacts._redact_sensitive(
             value["contacts"]
         )
     return out

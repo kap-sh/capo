@@ -18,14 +18,14 @@ class GetPublicAccessBlockOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetPublicAccessBlockOutput:
+def _deserialize_xml(el: Element) -> GetPublicAccessBlockOutput:
     out: GetPublicAccessBlockOutput = {}  # type: ignore[typeddict-item]
     child_public_access_block_configuration = el.find("PublicAccessBlockConfiguration")
     if child_public_access_block_configuration is not None:
         import capo_s3_control.types.public_access_block_configuration
 
         out["public_access_block_configuration"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 child_public_access_block_configuration
             )
         )

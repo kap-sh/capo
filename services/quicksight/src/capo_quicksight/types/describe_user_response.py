@@ -20,12 +20,12 @@ class DescribeUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeUserResponse:
+def _deserialize_json(data: dict) -> DescribeUserResponse:
     out: DescribeUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_quicksight.types.user
 
-        out["user"] = capo_quicksight.types.user.deserialize_json(data["User"])
+        out["user"] = capo_quicksight.types.user._deserialize_json(data["User"])
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
     return out

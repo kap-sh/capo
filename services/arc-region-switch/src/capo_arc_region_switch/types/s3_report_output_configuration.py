@@ -16,7 +16,7 @@ class S3ReportOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3ReportOutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: S3ReportOutputConfiguration) -> dict:
     out: dict = {}
     if "bucket_path" in value:
         out["bucketPath"] = value["bucket_path"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: S3ReportOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3ReportOutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> S3ReportOutputConfiguration:
     out: S3ReportOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketPath") is not None:
         out["bucket_path"] = data["bucketPath"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3ReportOutputConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ReportOutputConfiguration) -> dict:
+def _serialize_cbor(value: S3ReportOutputConfiguration) -> dict:
     out: dict = {}
     if "bucket_path" in value:
         out["bucketPath"] = value["bucket_path"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: S3ReportOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3ReportOutputConfiguration:
+def _deserialize_cbor(data: dict) -> S3ReportOutputConfiguration:
     out: S3ReportOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketPath") is not None:
         out["bucket_path"] = data["bucketPath"]

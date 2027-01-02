@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ArgumentException":
-            raise capo_device_farm.errors.argument_exception.ArgumentException.from_aws_json_1_1(
+            raise capo_device_farm.errors.argument_exception.ArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CannotDeleteException":
-            raise capo_device_farm.errors.cannot_delete_exception.CannotDeleteException.from_aws_json_1_1(
+            raise capo_device_farm.errors.cannot_delete_exception.CannotDeleteException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_device_farm.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_device_farm.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_device_farm.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_device_farm.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DeviceFarm_20150623.DeleteTestGridProject"
     body: bytes | None = json.dumps(
-        capo_device_farm.types.delete_test_grid_project_request.serialize_aws_json_1_1(
+        capo_device_farm.types.delete_test_grid_project_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

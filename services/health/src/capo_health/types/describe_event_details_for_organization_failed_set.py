@@ -11,7 +11,7 @@ DescribeEventDetailsForOrganizationFailedSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> DescribeEventDetailsForOrganizationFailedSet:
     import capo_health.types.organization_event_details_error_item
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_health.types.organization_event_details_error_item.deserialize_aws_json_1_1(
+            capo_health.types.organization_event_details_error_item._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DescribeEventDetailsForOrganizationFailedSet:
+def _deserialize_cbor(data: list) -> DescribeEventDetailsForOrganizationFailedSet:
     import capo_health.types.organization_event_details_error_item
 
     out: DescribeEventDetailsForOrganizationFailedSet = []
@@ -37,7 +37,7 @@ def deserialize_cbor(data: list) -> DescribeEventDetailsForOrganizationFailedSet
         if item is None:
             continue
         out.append(
-            capo_health.types.organization_event_details_error_item.deserialize_cbor(
+            capo_health.types.organization_event_details_error_item._deserialize_cbor(
                 item
             )
         )

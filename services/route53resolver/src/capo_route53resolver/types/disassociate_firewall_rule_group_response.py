@@ -16,13 +16,13 @@ class DisassociateFirewallRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateFirewallRuleGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateFirewallRuleGroupResponse:
     out: DisassociateFirewallRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupAssociation") is not None:
         import capo_route53resolver.types.firewall_rule_group_association
 
         out["firewall_rule_group_association"] = (
-            capo_route53resolver.types.firewall_rule_group_association.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_group_association._deserialize_aws_json_1_1(
                 data["FirewallRuleGroupAssociation"]
             )
         )

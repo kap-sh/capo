@@ -35,7 +35,7 @@ class AnnotationEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnnotationEntry:
+def _deserialize_xml(el: Element) -> AnnotationEntry:
     out: AnnotationEntry = {}  # type: ignore[typeddict-item]
     child_annotation_name = el.find("AnnotationName")
     if child_annotation_name is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> AnnotationEntry:
     if child_last_modified is not None:
         import capo_s3.types.last_modified
 
-        out["last_modified"] = capo_s3.types.last_modified.deserialize_xml(
+        out["last_modified"] = capo_s3.types.last_modified._deserialize_xml(
             child_last_modified
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_xml(el: Element) -> AnnotationEntry:
         import capo_s3.types.checksum_algorithm_list
 
         out["checksum_algorithm"] = (
-            capo_s3.types.checksum_algorithm_list.deserialize_xml_flat(
+            capo_s3.types.checksum_algorithm_list._deserialize_xml_flat(
                 el, "ChecksumAlgorithm"
             )
         )
@@ -75,7 +75,7 @@ def deserialize_xml(el: Element) -> AnnotationEntry:
     if child_replication_status is not None:
         import capo_s3.types.replication_status
 
-        out["replication_status"] = capo_s3.types.replication_status.deserialize_xml(
+        out["replication_status"] = capo_s3.types.replication_status._deserialize_xml(
             child_replication_status
         )
     return out

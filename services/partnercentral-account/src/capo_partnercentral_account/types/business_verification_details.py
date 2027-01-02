@@ -25,7 +25,7 @@ class BusinessVerificationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessVerificationDetails) -> dict:
+def _serialize_aws_json_1_0(value: BusinessVerificationDetails) -> dict:
     out: dict = {}
     out["LegalName"] = value["legal_name"]
     out["RegistrationId"] = value["registration_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: BusinessVerificationDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BusinessVerificationDetails:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessVerificationDetails:
     out: BusinessVerificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("LegalName") is not None:
         out["legal_name"] = data["LegalName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessVerificationDetails:
     return out
 
 
-def redact_sensitive(value: BusinessVerificationDetails) -> dict[str, Any]:
+def _redact_sensitive(value: BusinessVerificationDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"

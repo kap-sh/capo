@@ -38,7 +38,7 @@ class Bot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Bot:
+def _deserialize_json(data: dict) -> Bot:
     out: Bot = {}  # type: ignore[typeddict-item]
     if data.get("BotId") is not None:
         out["bot_id"] = data["BotId"]
@@ -49,19 +49,19 @@ def deserialize_json(data: dict) -> Bot:
     if data.get("BotType") is not None:
         import capo_chime.types.bot_type
 
-        out["bot_type"] = capo_chime.types.bot_type.deserialize_json(data["BotType"])
+        out["bot_type"] = capo_chime.types.bot_type._deserialize_json(data["BotType"])
     if data.get("Disabled") is not None:
         out["disabled"] = data["Disabled"]
     if data.get("CreatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["created_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["created_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["UpdatedTimestamp"]
         )
     if data.get("BotEmail") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Bot:
     return out
 
 
-def redact_sensitive(value: Bot) -> dict[str, Any]:
+def _redact_sensitive(value: Bot) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

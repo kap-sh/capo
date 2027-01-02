@@ -32,7 +32,7 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Entitlement:
+def _deserialize_aws_json_1_1(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
         import capo_appstream.types.app_visibility
 
         out["app_visibility"] = (
-            capo_appstream.types.app_visibility.deserialize_aws_json_1_1(
+            capo_appstream.types.app_visibility._deserialize_aws_json_1_1(
                 data["AppVisibility"]
             )
         )
@@ -52,21 +52,21 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
         import capo_appstream.types.entitlement_attribute_list
 
         out["attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.deserialize_aws_json_1_1(
+            capo_appstream.types.entitlement_attribute_list._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_appstream.types.timestamp
 
         out["last_modified_time"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Entitlement:
+def _deserialize_cbor(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -85,27 +85,27 @@ def deserialize_cbor(data: dict) -> Entitlement:
     if data.get("AppVisibility") is not None:
         import capo_appstream.types.app_visibility
 
-        out["app_visibility"] = capo_appstream.types.app_visibility.deserialize_cbor(
+        out["app_visibility"] = capo_appstream.types.app_visibility._deserialize_cbor(
             data["AppVisibility"]
         )
     if data.get("Attributes") is not None:
         import capo_appstream.types.entitlement_attribute_list
 
         out["attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.deserialize_cbor(
+            capo_appstream.types.entitlement_attribute_list._deserialize_cbor(
                 data["Attributes"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["last_modified_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["last_modified_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["LastModifiedTime"]
         )
     return out

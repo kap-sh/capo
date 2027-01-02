@@ -21,13 +21,13 @@ class PropertyFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyFilters) -> dict:
+def _serialize_json(value: PropertyFilters) -> dict:
     out: dict = {}
     if "properties" in value:
         import capo_sagemaker_geospatial.types.property_filters_list
 
         out["Properties"] = (
-            capo_sagemaker_geospatial.types.property_filters_list.serialize_json(
+            capo_sagemaker_geospatial.types.property_filters_list._serialize_json(
                 value["properties"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: PropertyFilters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PropertyFilters:
+def _deserialize_json(data: dict) -> PropertyFilters:
     out: PropertyFilters = {}  # type: ignore[typeddict-item]
     if data.get("Properties") is not None:
         import capo_sagemaker_geospatial.types.property_filters_list
 
         out["properties"] = (
-            capo_sagemaker_geospatial.types.property_filters_list.deserialize_json(
+            capo_sagemaker_geospatial.types.property_filters_list._deserialize_json(
                 data["Properties"]
             )
         )

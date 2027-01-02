@@ -14,7 +14,7 @@ class GetCardinalityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCardinalityResponse:
+def _deserialize_json(data: dict) -> GetCardinalityResponse:
     out: GetCardinalityResponse = {}  # type: ignore[typeddict-item]
     if data.get("cardinality") is not None:
         out["cardinality"] = data["cardinality"]

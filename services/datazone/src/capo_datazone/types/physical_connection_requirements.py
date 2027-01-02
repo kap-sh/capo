@@ -24,21 +24,21 @@ class PhysicalConnectionRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalConnectionRequirements) -> dict:
+def _serialize_json(value: PhysicalConnectionRequirements) -> dict:
     out: dict = {}
     if "subnet_id" in value:
         out["subnetId"] = value["subnet_id"]
     if "subnet_id_list" in value:
         import capo_datazone.types.subnet_id_list
 
-        out["subnetIdList"] = capo_datazone.types.subnet_id_list.serialize_json(
+        out["subnetIdList"] = capo_datazone.types.subnet_id_list._serialize_json(
             value["subnet_id_list"]
         )
     if "security_group_id_list" in value:
         import capo_datazone.types.security_group_id_list
 
         out["securityGroupIdList"] = (
-            capo_datazone.types.security_group_id_list.serialize_json(
+            capo_datazone.types.security_group_id_list._serialize_json(
                 value["security_group_id_list"]
             )
         )
@@ -47,21 +47,21 @@ def serialize_json(value: PhysicalConnectionRequirements) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PhysicalConnectionRequirements:
+def _deserialize_json(data: dict) -> PhysicalConnectionRequirements:
     out: PhysicalConnectionRequirements = {}  # type: ignore[typeddict-item]
     if data.get("subnetId") is not None:
         out["subnet_id"] = data["subnetId"]
     if data.get("subnetIdList") is not None:
         import capo_datazone.types.subnet_id_list
 
-        out["subnet_id_list"] = capo_datazone.types.subnet_id_list.deserialize_json(
+        out["subnet_id_list"] = capo_datazone.types.subnet_id_list._deserialize_json(
             data["subnetIdList"]
         )
     if data.get("securityGroupIdList") is not None:
         import capo_datazone.types.security_group_id_list
 
         out["security_group_id_list"] = (
-            capo_datazone.types.security_group_id_list.deserialize_json(
+            capo_datazone.types.security_group_id_list._deserialize_json(
                 data["securityGroupIdList"]
             )
         )

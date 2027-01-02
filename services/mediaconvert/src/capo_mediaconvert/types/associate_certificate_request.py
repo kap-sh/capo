@@ -14,7 +14,7 @@ class AssociateCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateCertificateRequest) -> dict:
+def _serialize_json(value: AssociateCertificateRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]

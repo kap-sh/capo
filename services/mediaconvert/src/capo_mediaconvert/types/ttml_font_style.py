@@ -10,9 +10,9 @@ TtmlFontStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TtmlFontStyle) -> str:
+def _serialize_json(value: TtmlFontStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TtmlFontStyle:
+def _deserialize_json(data: str) -> TtmlFontStyle:
     return cast(TtmlFontStyle, data)

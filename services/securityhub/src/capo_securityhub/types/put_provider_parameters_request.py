@@ -35,7 +35,7 @@ class PutProviderParametersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProviderParametersRequest) -> dict:
+def _serialize_json(value: PutProviderParametersRequest) -> dict:
     out: dict = {}
     if "customer_account_id" in value:
         out["CustomerAccountId"] = value["customer_account_id"]
@@ -43,7 +43,7 @@ def serialize_json(value: PutProviderParametersRequest) -> dict:
         import capo_securityhub.types.provisioning_status
 
         out["ProvisioningStatus"] = (
-            capo_securityhub.types.provisioning_status.serialize_json(
+            capo_securityhub.types.provisioning_status._serialize_json(
                 value["provisioning_status"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PutProviderParametersRequest) -> dict:
         import capo_securityhub.types.provider_parameter_list
 
         out["ProviderParameters"] = (
-            capo_securityhub.types.provider_parameter_list.serialize_json(
+            capo_securityhub.types.provider_parameter_list._serialize_json(
                 value["provider_parameters"]
             )
         )
@@ -62,13 +62,13 @@ def serialize_json(value: PutProviderParametersRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutProviderParametersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutProviderParametersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_parameters" in value:
         import capo_securityhub.types.provider_parameter_list
 
         out["provider_parameters"] = (
-            capo_securityhub.types.provider_parameter_list.redact_sensitive(
+            capo_securityhub.types.provider_parameter_list._redact_sensitive(
                 value["provider_parameters"]
             )
         )

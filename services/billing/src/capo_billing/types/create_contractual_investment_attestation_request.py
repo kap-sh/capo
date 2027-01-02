@@ -42,7 +42,7 @@ class CreateContractualInvestmentAttestationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: CreateContractualInvestmentAttestationRequest,
 ) -> dict:
     out: dict = {}
@@ -52,21 +52,23 @@ def serialize_aws_json_1_0(
     out["contractDocumentId"] = value["contract_document_id"]
     import capo_billing.types.approver_details
 
-    out["approverDetails"] = capo_billing.types.approver_details.serialize_aws_json_1_0(
-        value["approver_details"]
+    out["approverDetails"] = (
+        capo_billing.types.approver_details._serialize_aws_json_1_0(
+            value["approver_details"]
+        )
     )
     if "investment_disbursed_at" in value:
         import capo_billing.types._prelude.timestamp
 
         out["investmentDisbursedAt"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["investment_disbursed_at"]
             )
         )
     import capo_billing.types.attestation_details
 
     out["attestationDetails"] = (
-        capo_billing.types.attestation_details.serialize_aws_json_1_0(
+        capo_billing.types.attestation_details._serialize_aws_json_1_0(
             value["attestation_details"]
         )
     )
@@ -74,7 +76,7 @@ def serialize_aws_json_1_0(
         import capo_billing.types.additional_recipients
 
         out["additionalRecipients"] = (
-            capo_billing.types.additional_recipients.serialize_aws_json_1_0(
+            capo_billing.types.additional_recipients._serialize_aws_json_1_0(
                 value["additional_recipients"]
             )
         )
@@ -83,7 +85,7 @@ def serialize_aws_json_1_0(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateContractualInvestmentAttestationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -92,14 +94,14 @@ def redact_sensitive(
     if "approver_details" in value:
         import capo_billing.types.approver_details
 
-        out["approver_details"] = capo_billing.types.approver_details.redact_sensitive(
+        out["approver_details"] = capo_billing.types.approver_details._redact_sensitive(
             value["approver_details"]
         )
     if "additional_recipients" in value:
         import capo_billing.types.additional_recipients
 
         out["additional_recipients"] = (
-            capo_billing.types.additional_recipients.redact_sensitive(
+            capo_billing.types.additional_recipients._redact_sensitive(
                 value["additional_recipients"]
             )
         )

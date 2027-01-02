@@ -25,7 +25,7 @@ class ValidatePolicyFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidatePolicyFinding:
+def _deserialize_json(data: dict) -> ValidatePolicyFinding:
     out: ValidatePolicyFinding = {}  # type: ignore[typeddict-item]
     if data.get("findingDetails") is not None:
         out["finding_details"] = data["findingDetails"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ValidatePolicyFinding:
     if data.get("locations") is not None:
         import capo_accessanalyzer.types.location_list
 
-        out["locations"] = capo_accessanalyzer.types.location_list.deserialize_json(
+        out["locations"] = capo_accessanalyzer.types.location_list._deserialize_json(
             data["locations"]
         )
     else:

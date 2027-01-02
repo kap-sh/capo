@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyScenarios(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenarios:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyScenarios:
     out: AutomatedReasoningPolicyScenarios = {}  # type: ignore[typeddict-item]
     if data.get("policyScenarios") is not None:
         import capo_bedrock.types.automated_reasoning_policy_scenario_list
 
         out["policy_scenarios"] = (
-            capo_bedrock.types.automated_reasoning_policy_scenario_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_scenario_list._deserialize_json(
                 data["policyScenarios"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenarios:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyScenarios) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyScenarios) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_scenarios" in value:
         import capo_bedrock.types.automated_reasoning_policy_scenario_list
 
         out["policy_scenarios"] = (
-            capo_bedrock.types.automated_reasoning_policy_scenario_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_scenario_list._redact_sensitive(
                 value["policy_scenarios"]
             )
         )

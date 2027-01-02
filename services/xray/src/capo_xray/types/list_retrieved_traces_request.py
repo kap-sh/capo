@@ -20,13 +20,13 @@ class ListRetrievedTracesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRetrievedTracesRequest) -> dict:
+def _serialize_json(value: ListRetrievedTracesRequest) -> dict:
     out: dict = {}
     out["RetrievalToken"] = value["retrieval_token"]
     if "trace_format" in value:
         import capo_xray.types.trace_format_type
 
-        out["TraceFormat"] = capo_xray.types.trace_format_type.serialize_json(
+        out["TraceFormat"] = capo_xray.types.trace_format_type._serialize_json(
             value["trace_format"]
         )
     if "next_token" in value:

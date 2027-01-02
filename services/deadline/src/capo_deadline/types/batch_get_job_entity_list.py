@@ -9,18 +9,18 @@ BatchGetJobEntityList: TypeAlias = list["capo_deadline.types.job_entity.JobEntit
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetJobEntityList:
+def _deserialize_json(data: list) -> BatchGetJobEntityList:
     import capo_deadline.types.job_entity
 
     out: BatchGetJobEntityList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.job_entity.deserialize_json(item))
+        out.append(capo_deadline.types.job_entity._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: BatchGetJobEntityList) -> list[Any]:
+def _redact_sensitive(value: BatchGetJobEntityList) -> list[Any]:
     import capo_deadline.types.job_entity
 
-    return [capo_deadline.types.job_entity.redact_sensitive(item) for item in value]
+    return [capo_deadline.types.job_entity._redact_sensitive(item) for item in value]

@@ -35,7 +35,7 @@ class ImageUsageReportEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageUsageReportEntry:
+def _deserialize_ec2_query(el: Element) -> ImageUsageReportEntry:
     out: ImageUsageReportEntry = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("resourceType")
     if child_resource_type is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReportEntry:
         import capo_ec2.types.millisecond_date_time
 
         out["report_creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_report_creation_time
             )
         )

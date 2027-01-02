@@ -27,13 +27,13 @@ class AgentSpaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpaceConfiguration) -> dict:
+def _serialize_json(value: AgentSpaceConfiguration) -> dict:
     out: dict = {}
     out["targetAgentSpaceArn"] = value["target_agent_space_arn"]
     import capo_devops_agent.types.agent_space_relationship_type
 
     out["relationshipType"] = (
-        capo_devops_agent.types.agent_space_relationship_type.serialize_json(
+        capo_devops_agent.types.agent_space_relationship_type._serialize_json(
             value["relationship_type"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: AgentSpaceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentSpaceConfiguration:
+def _deserialize_json(data: dict) -> AgentSpaceConfiguration:
     out: AgentSpaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetAgentSpaceArn") is not None:
         out["target_agent_space_arn"] = data["targetAgentSpaceArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AgentSpaceConfiguration:
         import capo_devops_agent.types.agent_space_relationship_type
 
         out["relationship_type"] = (
-            capo_devops_agent.types.agent_space_relationship_type.deserialize_json(
+            capo_devops_agent.types.agent_space_relationship_type._deserialize_json(
                 data["relationshipType"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AgentSpaceConfiguration:
     return out
 
 
-def redact_sensitive(value: AgentSpaceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AgentSpaceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_agent_space_description" in value:
         out["target_agent_space_description"] = "*** Sensitive Data Redacted ***"

@@ -19,12 +19,12 @@ class CreateProductPageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProductPageRequest) -> dict:
+def _serialize_json(value: CreateProductPageRequest) -> dict:
     out: dict = {}
     if "display_content" in value:
         import capo_apigatewayv2.types.display_content
 
-        out["displayContent"] = capo_apigatewayv2.types.display_content.serialize_json(
+        out["displayContent"] = capo_apigatewayv2.types.display_content._serialize_json(
             value["display_content"]
         )
     return out

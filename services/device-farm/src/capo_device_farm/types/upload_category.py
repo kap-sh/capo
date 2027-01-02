@@ -9,5 +9,5 @@ UploadCategory: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> UploadCategory:
+def _deserialize_aws_json_1_1(data: str) -> UploadCategory:
     return cast(UploadCategory, data)

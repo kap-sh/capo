@@ -11,10 +11,12 @@ NewSupportedProductsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NewSupportedProductsList) -> list:
+def _serialize_aws_json_1_1(value: NewSupportedProductsList) -> list:
     import capo_emr.types.supported_product_config
 
     out: list = []
     for item in value:
-        out.append(capo_emr.types.supported_product_config.serialize_aws_json_1_1(item))
+        out.append(
+            capo_emr.types.supported_product_config._serialize_aws_json_1_1(item)
+        )
     return out

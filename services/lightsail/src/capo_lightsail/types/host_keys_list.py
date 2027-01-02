@@ -11,7 +11,7 @@ HostKeysList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HostKeysList:
+def _deserialize_aws_json_1_1(data: list) -> HostKeysList:
     import capo_lightsail.types.host_key_attributes
 
     out: HostKeysList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> HostKeysList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.host_key_attributes.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.host_key_attributes._deserialize_aws_json_1_1(item)
         )
     return out

@@ -19,32 +19,32 @@ class CustomActionFilterOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionFilterOperation) -> dict:
+def _serialize_json(value: CustomActionFilterOperation) -> dict:
     out: dict = {}
     import capo_quicksight.types.filter_operation_selected_fields_configuration
 
     out["SelectedFieldsConfiguration"] = (
-        capo_quicksight.types.filter_operation_selected_fields_configuration.serialize_json(
+        capo_quicksight.types.filter_operation_selected_fields_configuration._serialize_json(
             value["selected_fields_configuration"]
         )
     )
     import capo_quicksight.types.filter_operation_target_visuals_configuration
 
     out["TargetVisualsConfiguration"] = (
-        capo_quicksight.types.filter_operation_target_visuals_configuration.serialize_json(
+        capo_quicksight.types.filter_operation_target_visuals_configuration._serialize_json(
             value["target_visuals_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionFilterOperation:
+def _deserialize_json(data: dict) -> CustomActionFilterOperation:
     out: CustomActionFilterOperation = {}  # type: ignore[typeddict-item]
     if data.get("SelectedFieldsConfiguration") is not None:
         import capo_quicksight.types.filter_operation_selected_fields_configuration
 
         out["selected_fields_configuration"] = (
-            capo_quicksight.types.filter_operation_selected_fields_configuration.deserialize_json(
+            capo_quicksight.types.filter_operation_selected_fields_configuration._deserialize_json(
                 data["SelectedFieldsConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CustomActionFilterOperation:
         import capo_quicksight.types.filter_operation_target_visuals_configuration
 
         out["target_visuals_configuration"] = (
-            capo_quicksight.types.filter_operation_target_visuals_configuration.deserialize_json(
+            capo_quicksight.types.filter_operation_target_visuals_configuration._deserialize_json(
                 data["TargetVisualsConfiguration"]
             )
         )

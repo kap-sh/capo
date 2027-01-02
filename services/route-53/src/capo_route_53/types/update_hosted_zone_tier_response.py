@@ -10,6 +10,6 @@ class UpdateHostedZoneTierResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateHostedZoneTierResponse:
+def _deserialize_xml(el: Element) -> UpdateHostedZoneTierResponse:
     out: UpdateHostedZoneTierResponse = {}  # type: ignore[typeddict-item]
     return out

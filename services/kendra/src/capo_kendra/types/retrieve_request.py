@@ -38,7 +38,7 @@ class RetrieveRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
+def _serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["QueryText"] = value["query_text"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
         import capo_kendra.types.attribute_filter
 
         out["AttributeFilter"] = (
-            capo_kendra.types.attribute_filter.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_filter._serialize_aws_json_1_1(
                 value["attribute_filter"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
         import capo_kendra.types.document_attribute_key_list
 
         out["RequestedDocumentAttributes"] = (
-            capo_kendra.types.document_attribute_key_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_key_list._serialize_aws_json_1_1(
                 value["requested_document_attributes"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
         import capo_kendra.types.document_relevance_override_configuration_list
 
         out["DocumentRelevanceOverrideConfigurations"] = (
-            capo_kendra.types.document_relevance_override_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_relevance_override_configuration_list._serialize_aws_json_1_1(
                 value["document_relevance_override_configurations"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: RetrieveRequest) -> dict:
     if "user_context" in value:
         import capo_kendra.types.user_context
 
-        out["UserContext"] = capo_kendra.types.user_context.serialize_aws_json_1_1(
+        out["UserContext"] = capo_kendra.types.user_context._serialize_aws_json_1_1(
             value["user_context"]
         )
     return out

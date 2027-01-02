@@ -41,7 +41,7 @@ class DescribeSMBSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
     out: DescribeSMBSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
         import capo_storage_gateway.types.active_directory_status
 
         out["active_directory_status"] = (
-            capo_storage_gateway.types.active_directory_status.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.active_directory_status._deserialize_aws_json_1_1(
                 data["ActiveDirectoryStatus"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
         import capo_storage_gateway.types.smb_security_strategy
 
         out["smb_security_strategy"] = (
-            capo_storage_gateway.types.smb_security_strategy.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.smb_security_strategy._deserialize_aws_json_1_1(
                 data["SMBSecurityStrategy"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
         import capo_storage_gateway.types.smb_local_groups
 
         out["smb_local_groups"] = (
-            capo_storage_gateway.types.smb_local_groups.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.smb_local_groups._deserialize_aws_json_1_1(
                 data["SMBLocalGroups"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
         import capo_storage_gateway.types.smb_ldaps_settings
 
         out["smb_ldaps_settings"] = (
-            capo_storage_gateway.types.smb_ldaps_settings.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.smb_ldaps_settings._deserialize_aws_json_1_1(
                 data["SMBLdapsSettings"]
             )
         )

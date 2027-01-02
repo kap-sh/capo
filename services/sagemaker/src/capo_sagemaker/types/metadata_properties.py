@@ -28,7 +28,7 @@ class MetadataProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataProperties) -> dict:
+def _serialize_aws_json_1_1(value: MetadataProperties) -> dict:
     out: dict = {}
     if "commit_id" in value:
         out["CommitId"] = value["commit_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: MetadataProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetadataProperties:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataProperties:
     out: MetadataProperties = {}  # type: ignore[typeddict-item]
     if data.get("CommitId") is not None:
         out["commit_id"] = data["CommitId"]

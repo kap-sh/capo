@@ -21,7 +21,7 @@ class InstanceEventWindowTimeRangeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceEventWindowTimeRangeRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -30,7 +30,7 @@ def serialize_ec2_query(
     if "start_week_day" in value:
         import capo_ec2.types.week_day
 
-        capo_ec2.types.week_day.serialize_ec2_query(
+        capo_ec2.types.week_day._serialize_ec2_query(
             value["start_week_day"], pairs, f"{key_prefix}StartWeekDay"
         )
     if "start_hour" in value:
@@ -38,7 +38,7 @@ def serialize_ec2_query(
     if "end_week_day" in value:
         import capo_ec2.types.week_day
 
-        capo_ec2.types.week_day.serialize_ec2_query(
+        capo_ec2.types.week_day._serialize_ec2_query(
             value["end_week_day"], pairs, f"{key_prefix}EndWeekDay"
         )
     if "end_hour" in value:

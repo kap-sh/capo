@@ -17,7 +17,7 @@ class OkvEncryptionKeyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OkvEncryptionKeyConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> OkvEncryptionKeyConfiguration:
     out: OkvEncryptionKeyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("certificateDirectoryName") is not None:
         out["certificate_directory_name"] = data["certificateDirectoryName"]

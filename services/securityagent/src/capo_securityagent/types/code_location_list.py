@@ -11,12 +11,12 @@ CodeLocationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeLocationList:
+def _deserialize_json(data: list) -> CodeLocationList:
     import capo_securityagent.types.code_location
 
     out: CodeLocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.code_location.deserialize_json(item))
+        out.append(capo_securityagent.types.code_location._deserialize_json(item))
     return out

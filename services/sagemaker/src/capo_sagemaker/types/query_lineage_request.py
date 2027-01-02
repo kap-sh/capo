@@ -40,20 +40,20 @@ class QueryLineageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryLineageRequest) -> dict:
+def _serialize_aws_json_1_1(value: QueryLineageRequest) -> dict:
     out: dict = {}
     if "start_arns" in value:
         import capo_sagemaker.types.query_lineage_start_arns
 
         out["StartArns"] = (
-            capo_sagemaker.types.query_lineage_start_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.query_lineage_start_arns._serialize_aws_json_1_1(
                 value["start_arns"]
             )
         )
     if "direction" in value:
         import capo_sagemaker.types.direction
 
-        out["Direction"] = capo_sagemaker.types.direction.serialize_aws_json_1_1(
+        out["Direction"] = capo_sagemaker.types.direction._serialize_aws_json_1_1(
             value["direction"]
         )
     if "include_edges" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: QueryLineageRequest) -> dict:
     if "filters" in value:
         import capo_sagemaker.types.query_filters
 
-        out["Filters"] = capo_sagemaker.types.query_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_sagemaker.types.query_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_depth" in value:

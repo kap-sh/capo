@@ -11,12 +11,12 @@ ApiKeySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiKeySummaryList:
+def _deserialize_json(data: list) -> ApiKeySummaryList:
     import capo_amplifygen3.types.api_key_summary
 
     out: ApiKeySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.api_key_summary.deserialize_json(item))
+        out.append(capo_amplifygen3.types.api_key_summary._deserialize_json(item))
     return out

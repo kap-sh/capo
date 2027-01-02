@@ -24,36 +24,36 @@ class CalculatedAttributeDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedAttributeDimension) -> dict:
+def _serialize_json(value: CalculatedAttributeDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.attribute_dimension_type
 
     out["DimensionType"] = (
-        capo_customer_profiles.types.attribute_dimension_type.serialize_json(
+        capo_customer_profiles.types.attribute_dimension_type._serialize_json(
             value["dimension_type"]
         )
     )
     import capo_customer_profiles.types.values
 
-    out["Values"] = capo_customer_profiles.types.values.serialize_json(value["values"])
+    out["Values"] = capo_customer_profiles.types.values._serialize_json(value["values"])
     if "condition_overrides" in value:
         import capo_customer_profiles.types.condition_overrides
 
         out["ConditionOverrides"] = (
-            capo_customer_profiles.types.condition_overrides.serialize_json(
+            capo_customer_profiles.types.condition_overrides._serialize_json(
                 value["condition_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CalculatedAttributeDimension:
+def _deserialize_json(data: dict) -> CalculatedAttributeDimension:
     out: CalculatedAttributeDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_customer_profiles.types.attribute_dimension_type
 
         out["dimension_type"] = (
-            capo_customer_profiles.types.attribute_dimension_type.deserialize_json(
+            capo_customer_profiles.types.attribute_dimension_type._deserialize_json(
                 data["DimensionType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CalculatedAttributeDimension:
     if data.get("Values") is not None:
         import capo_customer_profiles.types.values
 
-        out["values"] = capo_customer_profiles.types.values.deserialize_json(
+        out["values"] = capo_customer_profiles.types.values._deserialize_json(
             data["Values"]
         )
     else:
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> CalculatedAttributeDimension:
         import capo_customer_profiles.types.condition_overrides
 
         out["condition_overrides"] = (
-            capo_customer_profiles.types.condition_overrides.deserialize_json(
+            capo_customer_profiles.types.condition_overrides._deserialize_json(
                 data["ConditionOverrides"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CalculatedAttributeDimension) -> dict[str, Any]:
+def _redact_sensitive(value: CalculatedAttributeDimension) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "condition_overrides" in value:
         out["condition_overrides"] = "*** Sensitive Data Redacted ***"

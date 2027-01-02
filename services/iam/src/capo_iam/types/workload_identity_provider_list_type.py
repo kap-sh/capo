@@ -13,20 +13,20 @@ workloadIdentityProviderListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> workloadIdentityProviderListType:
+def _deserialize_query(el: Element) -> workloadIdentityProviderListType:
     import capo_iam.types.workload_identity_provider_list_entry
 
     out: workloadIdentityProviderListType = []
     for child in el.findall("member"):
         out.append(
-            capo_iam.types.workload_identity_provider_list_entry.deserialize_query(
+            capo_iam.types.workload_identity_provider_list_entry._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> workloadIdentityProviderListType:
     import capo_iam.types.workload_identity_provider_list_entry
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: workloadIdentityProviderListType = []
     for child in parent.findall(tag):
         out.append(
-            capo_iam.types.workload_identity_provider_list_entry.deserialize_query(
+            capo_iam.types.workload_identity_provider_list_entry._deserialize_query(
                 child
             )
         )

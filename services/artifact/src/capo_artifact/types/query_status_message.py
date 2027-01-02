@@ -12,5 +12,5 @@ QueryStatusMessage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QueryStatusMessage:
+def _deserialize_json(data: str) -> QueryStatusMessage:
     return cast(QueryStatusMessage, data)

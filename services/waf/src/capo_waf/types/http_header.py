@@ -17,7 +17,7 @@ class HTTPHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HTTPHeader:
+def _deserialize_aws_json_1_1(data: dict) -> HTTPHeader:
     out: HTTPHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

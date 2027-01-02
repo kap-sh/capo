@@ -11,7 +11,7 @@ FeaturedDocumentMissingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FeaturedDocumentMissingList:
+def _deserialize_aws_json_1_1(data: list) -> FeaturedDocumentMissingList:
     import capo_kendra.types.featured_document_missing
 
     out: FeaturedDocumentMissingList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FeaturedDocumentMissingList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.featured_document_missing.deserialize_aws_json_1_1(item)
+            capo_kendra.types.featured_document_missing._deserialize_aws_json_1_1(item)
         )
     return out

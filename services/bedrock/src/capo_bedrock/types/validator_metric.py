@@ -14,7 +14,7 @@ class ValidatorMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidatorMetric:
+def _deserialize_json(data: dict) -> ValidatorMetric:
     out: ValidatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("validationLoss") is not None:
         out["validation_loss"] = float(data["validationLoss"])

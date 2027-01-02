@@ -11,20 +11,20 @@ RuleGroupSourceStatefulRulesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatefulRulesList) -> list:
+def _serialize_json(value: RuleGroupSourceStatefulRulesList) -> list:
     import capo_securityhub.types.rule_group_source_stateful_rules_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.rule_group_source_stateful_rules_details.serialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RuleGroupSourceStatefulRulesList:
+def _deserialize_json(data: list) -> RuleGroupSourceStatefulRulesList:
     import capo_securityhub.types.rule_group_source_stateful_rules_details
 
     out: RuleGroupSourceStatefulRulesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> RuleGroupSourceStatefulRulesList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.rule_group_source_stateful_rules_details.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_details._deserialize_json(
                 item
             )
         )

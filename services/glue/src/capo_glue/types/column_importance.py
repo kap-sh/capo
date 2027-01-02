@@ -19,7 +19,7 @@ class ColumnImportance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnImportance:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnImportance:
     out: ColumnImportance = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

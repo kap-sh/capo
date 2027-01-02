@@ -9,9 +9,9 @@ MemberRelation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberRelation) -> str:
+def _serialize_json(value: MemberRelation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MemberRelation:
+def _deserialize_json(data: str) -> MemberRelation:
     return cast(MemberRelation, data)

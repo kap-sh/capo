@@ -14,13 +14,13 @@ class OpenSearchExporterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchExporterConfiguration) -> dict:
+def _serialize_json(value: OpenSearchExporterConfiguration) -> dict:
     out: dict = {}
     out["domainArn"] = value["domain_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> OpenSearchExporterConfiguration:
+def _deserialize_json(data: dict) -> OpenSearchExporterConfiguration:
     out: OpenSearchExporterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("domainArn") is not None:
         out["domain_arn"] = data["domainArn"]

@@ -22,6 +22,6 @@ class DescribeTemplateAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTemplateAliasRequest) -> dict:
+def _serialize_json(value: DescribeTemplateAliasRequest) -> dict:
     out: dict = {}
     return out

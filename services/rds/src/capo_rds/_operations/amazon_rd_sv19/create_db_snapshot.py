@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotAlreadyExists":
-            raise capo_rds.errors.db_snapshot_already_exists_fault.DBSnapshotAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_snapshot_already_exists_fault.DBSnapshotAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotQuotaExceeded":
-            raise capo_rds.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault.from_query(
+            raise capo_rds.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDBSnapshotResult")
     out: capo_rds.types.create_db_snapshot_result.CreateDBSnapshotResult = (
-        capo_rds.types.create_db_snapshot_result.deserialize_query(
+        capo_rds.types.create_db_snapshot_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDBSnapshotResult")
     out: capo_rds.types.create_db_snapshot_result.CreateDBSnapshotResult = (
-        capo_rds.types.create_db_snapshot_result.deserialize_query(
+        capo_rds.types.create_db_snapshot_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBSnapshot"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_db_snapshot_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_db_snapshot_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

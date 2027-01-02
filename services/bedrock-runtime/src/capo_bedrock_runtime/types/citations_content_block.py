@@ -19,39 +19,39 @@ class CitationsContentBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationsContentBlock) -> dict:
+def _serialize_json(value: CitationsContentBlock) -> dict:
     out: dict = {}
     if "content" in value:
         import capo_bedrock_runtime.types.citation_generated_content_list
 
         out["content"] = (
-            capo_bedrock_runtime.types.citation_generated_content_list.serialize_json(
+            capo_bedrock_runtime.types.citation_generated_content_list._serialize_json(
                 value["content"]
             )
         )
     if "citations" in value:
         import capo_bedrock_runtime.types.citations
 
-        out["citations"] = capo_bedrock_runtime.types.citations.serialize_json(
+        out["citations"] = capo_bedrock_runtime.types.citations._serialize_json(
             value["citations"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CitationsContentBlock:
+def _deserialize_json(data: dict) -> CitationsContentBlock:
     out: CitationsContentBlock = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_runtime.types.citation_generated_content_list
 
         out["content"] = (
-            capo_bedrock_runtime.types.citation_generated_content_list.deserialize_json(
+            capo_bedrock_runtime.types.citation_generated_content_list._deserialize_json(
                 data["content"]
             )
         )
     if data.get("citations") is not None:
         import capo_bedrock_runtime.types.citations
 
-        out["citations"] = capo_bedrock_runtime.types.citations.deserialize_json(
+        out["citations"] = capo_bedrock_runtime.types.citations._deserialize_json(
             data["citations"]
         )
     return out

@@ -86,7 +86,7 @@ class DefaultRunSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultRunSetting) -> dict:
+def _serialize_json(value: DefaultRunSetting) -> dict:
     out: dict = {}
     out["workflowId"] = value["workflow_id"]
     if "workflow_type" in value:
@@ -113,7 +113,7 @@ def serialize_json(value: DefaultRunSetting) -> dict:
     if "run_tags" in value:
         import capo_omics.types.tag_map
 
-        out["runTags"] = capo_omics.types.tag_map.serialize_json(value["run_tags"])
+        out["runTags"] = capo_omics.types.tag_map._serialize_json(value["run_tags"])
     if "retention_mode" in value:
         out["retentionMode"] = value["retention_mode"]
     if "storage_type" in value:
@@ -139,7 +139,7 @@ def serialize_json(value: DefaultRunSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DefaultRunSetting:
+def _deserialize_json(data: dict) -> DefaultRunSetting:
     out: DefaultRunSetting = {}  # type: ignore[typeddict-item]
     if data.get("workflowId") is not None:
         out["workflow_id"] = data["workflowId"]
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> DefaultRunSetting:
     if data.get("runTags") is not None:
         import capo_omics.types.tag_map
 
-        out["run_tags"] = capo_omics.types.tag_map.deserialize_json(data["runTags"])
+        out["run_tags"] = capo_omics.types.tag_map._deserialize_json(data["runTags"])
     if data.get("retentionMode") is not None:
         out["retention_mode"] = data["retentionMode"]
     if data.get("storageType") is not None:

@@ -37,7 +37,7 @@ class BillingViewListElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingViewListElement:
+def _deserialize_aws_json_1_0(data: dict) -> BillingViewListElement:
     out: BillingViewListElement = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewListElement:
         import capo_billing.types.billing_view_type
 
         out["billing_view_type"] = (
-            capo_billing.types.billing_view_type.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_type._deserialize_aws_json_1_0(
                 data["billingViewType"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewListElement:
         import capo_billing.types.billing_view_health_status
 
         out["health_status"] = (
-            capo_billing.types.billing_view_health_status.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_health_status._deserialize_aws_json_1_0(
                 data["healthStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BillingViewListElement) -> dict[str, Any]:
+def _redact_sensitive(value: BillingViewListElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

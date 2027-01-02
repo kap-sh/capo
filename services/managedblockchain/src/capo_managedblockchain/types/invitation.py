@@ -33,35 +33,37 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Invitation:
+def _deserialize_json(data: dict) -> Invitation:
     out: Invitation = {}  # type: ignore[typeddict-item]
     if data.get("InvitationId") is not None:
         out["invitation_id"] = data["InvitationId"]
     if data.get("CreationDate") is not None:
         import capo_managedblockchain.types.timestamp
 
-        out["creation_date"] = capo_managedblockchain.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_managedblockchain.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("ExpirationDate") is not None:
         import capo_managedblockchain.types.timestamp
 
         out["expiration_date"] = (
-            capo_managedblockchain.types.timestamp.deserialize_json(
+            capo_managedblockchain.types.timestamp._deserialize_json(
                 data["ExpirationDate"]
             )
         )
     if data.get("Status") is not None:
         import capo_managedblockchain.types.invitation_status
 
-        out["status"] = capo_managedblockchain.types.invitation_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_managedblockchain.types.invitation_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("NetworkSummary") is not None:
         import capo_managedblockchain.types.network_summary
 
         out["network_summary"] = (
-            capo_managedblockchain.types.network_summary.deserialize_json(
+            capo_managedblockchain.types.network_summary._deserialize_json(
                 data["NetworkSummary"]
             )
         )

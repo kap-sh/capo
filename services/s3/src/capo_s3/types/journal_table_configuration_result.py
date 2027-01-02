@@ -28,7 +28,7 @@ class JournalTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JournalTableConfigurationResult:
+def _deserialize_xml(el: Element) -> JournalTableConfigurationResult:
     out: JournalTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_table_status = el.find("TableStatus")
     if child_table_status is not None:
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> JournalTableConfigurationResult:
     if child_error is not None:
         import capo_s3.types.error_details
 
-        out["error"] = capo_s3.types.error_details.deserialize_xml(child_error)
+        out["error"] = capo_s3.types.error_details._deserialize_xml(child_error)
     child_table_name = el.find("TableName")
     if child_table_name is not None:
         out["table_name"] = str(child_table_name.text or "")
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> JournalTableConfigurationResult:
     if child_record_expiration is not None:
         import capo_s3.types.record_expiration
 
-        out["record_expiration"] = capo_s3.types.record_expiration.deserialize_xml(
+        out["record_expiration"] = capo_s3.types.record_expiration._deserialize_xml(
             child_record_expiration
         )
     else:

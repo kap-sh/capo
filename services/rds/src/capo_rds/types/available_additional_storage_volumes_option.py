@@ -45,7 +45,7 @@ class AvailableAdditionalStorageVolumesOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableAdditionalStorageVolumesOption:
+def _deserialize_query(el: Element) -> AvailableAdditionalStorageVolumesOption:
     out: AvailableAdditionalStorageVolumesOption = {}  # type: ignore[typeddict-item]
     child_supports_storage_autoscaling = el.find("SupportsStorageAutoscaling")
     if child_supports_storage_autoscaling is not None:

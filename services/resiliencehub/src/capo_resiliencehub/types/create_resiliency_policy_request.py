@@ -36,7 +36,7 @@ class CreateResiliencyPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResiliencyPolicyRequest) -> dict:
+def _serialize_json(value: CreateResiliencyPolicyRequest) -> dict:
     out: dict = {}
     out["policyName"] = value["policy_name"]
     if "policy_description" in value:
@@ -45,18 +45,18 @@ def serialize_json(value: CreateResiliencyPolicyRequest) -> dict:
         import capo_resiliencehub.types.data_location_constraint
 
         out["dataLocationConstraint"] = (
-            capo_resiliencehub.types.data_location_constraint.serialize_json(
+            capo_resiliencehub.types.data_location_constraint._serialize_json(
                 value["data_location_constraint"]
             )
         )
     import capo_resiliencehub.types.resiliency_policy_tier
 
-    out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.serialize_json(
+    out["tier"] = capo_resiliencehub.types.resiliency_policy_tier._serialize_json(
         value["tier"]
     )
     import capo_resiliencehub.types.disruption_policy
 
-    out["policy"] = capo_resiliencehub.types.disruption_policy.serialize_json(
+    out["policy"] = capo_resiliencehub.types.disruption_policy._serialize_json(
         value["policy"]
     )
     if "client_token" in value:
@@ -64,11 +64,11 @@ def serialize_json(value: CreateResiliencyPolicyRequest) -> dict:
     if "tags" in value:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateResiliencyPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateResiliencyPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

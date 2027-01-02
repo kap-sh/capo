@@ -24,13 +24,13 @@ class ClientAuthenticationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientAuthenticationConfigurationInput) -> dict:
+def _serialize_json(value: ClientAuthenticationConfigurationInput) -> dict:
     out: dict = {}
     if "client_authentication_method" in value:
         import capo_credentialbroker_control.types.client_authentication_method
 
         out["clientAuthenticationMethod"] = (
-            capo_credentialbroker_control.types.client_authentication_method.serialize_json(
+            capo_credentialbroker_control.types.client_authentication_method._serialize_json(
                 value["client_authentication_method"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: ClientAuthenticationConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.client_secret_input
 
         out["clientSecret"] = (
-            capo_credentialbroker_control.types.client_secret_input.serialize_json(
+            capo_credentialbroker_control.types.client_secret_input._serialize_json(
                 value["client_secret"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ClientAuthenticationConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ClientAuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         import capo_credentialbroker_control.types.client_secret_input
 
         out["client_secret"] = (
-            capo_credentialbroker_control.types.client_secret_input.redact_sensitive(
+            capo_credentialbroker_control.types.client_secret_input._redact_sensitive(
                 value["client_secret"]
             )
         )

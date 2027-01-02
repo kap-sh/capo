@@ -24,7 +24,7 @@ class ComplianceSummaryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryItem:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryItem:
     out: ComplianceSummaryItem = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:
         out["compliance_type"] = data["ComplianceType"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryItem:
         import capo_ssm.types.compliant_summary
 
         out["compliant_summary"] = (
-            capo_ssm.types.compliant_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.compliant_summary._deserialize_aws_json_1_1(
                 data["CompliantSummary"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryItem:
         import capo_ssm.types.non_compliant_summary
 
         out["non_compliant_summary"] = (
-            capo_ssm.types.non_compliant_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.non_compliant_summary._deserialize_aws_json_1_1(
                 data["NonCompliantSummary"]
             )
         )

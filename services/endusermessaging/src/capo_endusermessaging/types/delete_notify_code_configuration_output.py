@@ -8,6 +8,6 @@ class DeleteNotifyCodeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNotifyCodeConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteNotifyCodeConfigurationOutput:
     out: DeleteNotifyCodeConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

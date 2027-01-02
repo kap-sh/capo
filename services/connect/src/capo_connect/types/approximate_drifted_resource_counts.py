@@ -11,7 +11,7 @@ ApproximateDriftedResourceCounts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApproximateDriftedResourceCounts:
+def _deserialize_json(data: list) -> ApproximateDriftedResourceCounts:
     import capo_connect.types.approximate_drifted_resource_count
 
     out: ApproximateDriftedResourceCounts = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ApproximateDriftedResourceCounts:
         if item is None:
             continue
         out.append(
-            capo_connect.types.approximate_drifted_resource_count.deserialize_json(item)
+            capo_connect.types.approximate_drifted_resource_count._deserialize_json(
+                item
+            )
         )
     return out

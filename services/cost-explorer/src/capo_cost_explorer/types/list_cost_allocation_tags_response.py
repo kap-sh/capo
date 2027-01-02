@@ -19,13 +19,13 @@ class ListCostAllocationTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCostAllocationTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCostAllocationTagsResponse:
     out: ListCostAllocationTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostAllocationTags") is not None:
         import capo_cost_explorer.types.cost_allocation_tag_list
 
         out["cost_allocation_tags"] = (
-            capo_cost_explorer.types.cost_allocation_tag_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_list._deserialize_aws_json_1_1(
                 data["CostAllocationTags"]
             )
         )

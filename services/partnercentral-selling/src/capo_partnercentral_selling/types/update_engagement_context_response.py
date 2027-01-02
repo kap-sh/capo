@@ -25,7 +25,7 @@ class UpdateEngagementContextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateEngagementContextResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateEngagementContextResponse:
     out: UpdateEngagementContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("EngagementId") is not None:
         out["engagement_id"] = data["EngagementId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEngagementContextResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["engagement_last_modified_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["EngagementLastModifiedAt"]
             )
         )

@@ -11,7 +11,7 @@ EncoderConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EncoderConfigurationSummaryList:
+def _deserialize_json(data: list) -> EncoderConfigurationSummaryList:
     import capo_ivs_realtime.types.encoder_configuration_summary
 
     out: EncoderConfigurationSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> EncoderConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ivs_realtime.types.encoder_configuration_summary.deserialize_json(item)
+            capo_ivs_realtime.types.encoder_configuration_summary._deserialize_json(
+                item
+            )
         )
     return out

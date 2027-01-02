@@ -19,13 +19,13 @@ class PaymentProtocol(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentProtocol:
+def _deserialize_json(data: dict) -> PaymentProtocol:
     out: PaymentProtocol = {}  # type: ignore[typeddict-item]
     if data.get("paymentProtocolType") is not None:
         import capo_marketplace_discovery.types.payment_protocol_type
 
         out["payment_protocol_type"] = (
-            capo_marketplace_discovery.types.payment_protocol_type.deserialize_json(
+            capo_marketplace_discovery.types.payment_protocol_type._deserialize_json(
                 data["paymentProtocolType"]
             )
         )

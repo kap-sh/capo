@@ -36,7 +36,7 @@ class SystemPromptRecommendationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SystemPromptRecommendationResult:
+def _deserialize_json(data: dict) -> SystemPromptRecommendationResult:
     out: SystemPromptRecommendationResult = {}  # type: ignore[typeddict-item]
     if data.get("recommendedSystemPrompt") is not None:
         out["recommended_system_prompt"] = data["recommendedSystemPrompt"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SystemPromptRecommendationResult:
         import capo_bedrock_agentcore.types.recommendation_result_configuration_bundle
 
         out["configuration_bundle"] = (
-            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle._deserialize_json(
                 data["configurationBundle"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SystemPromptRecommendationResult:
     return out
 
 
-def redact_sensitive(value: SystemPromptRecommendationResult) -> dict[str, Any]:
+def _redact_sensitive(value: SystemPromptRecommendationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommended_system_prompt" in value:
         out["recommended_system_prompt"] = "*** Sensitive Data Redacted ***"

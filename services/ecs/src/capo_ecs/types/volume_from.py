@@ -17,7 +17,7 @@ class VolumeFrom(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeFrom) -> dict:
+def _serialize_aws_json_1_1(value: VolumeFrom) -> dict:
     out: dict = {}
     if "source_container" in value:
         out["sourceContainer"] = value["source_container"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: VolumeFrom) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VolumeFrom:
+def _deserialize_aws_json_1_1(data: dict) -> VolumeFrom:
     out: VolumeFrom = {}  # type: ignore[typeddict-item]
     if data.get("sourceContainer") is not None:
         out["source_container"] = data["sourceContainer"]

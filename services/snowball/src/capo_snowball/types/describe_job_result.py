@@ -19,19 +19,21 @@ class DescribeJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeJobResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeJobResult:
     out: DescribeJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobMetadata") is not None:
         import capo_snowball.types.job_metadata
 
-        out["job_metadata"] = capo_snowball.types.job_metadata.deserialize_aws_json_1_1(
-            data["JobMetadata"]
+        out["job_metadata"] = (
+            capo_snowball.types.job_metadata._deserialize_aws_json_1_1(
+                data["JobMetadata"]
+            )
         )
     if data.get("SubJobMetadata") is not None:
         import capo_snowball.types.job_metadata_list
 
         out["sub_job_metadata"] = (
-            capo_snowball.types.job_metadata_list.deserialize_aws_json_1_1(
+            capo_snowball.types.job_metadata_list._deserialize_aws_json_1_1(
                 data["SubJobMetadata"]
             )
         )
@@ -39,38 +41,38 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeJobResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeJobResult:
+def _deserialize_cbor(data: dict) -> DescribeJobResult:
     out: DescribeJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobMetadata") is not None:
         import capo_snowball.types.job_metadata
 
-        out["job_metadata"] = capo_snowball.types.job_metadata.deserialize_cbor(
+        out["job_metadata"] = capo_snowball.types.job_metadata._deserialize_cbor(
             data["JobMetadata"]
         )
     if data.get("SubJobMetadata") is not None:
         import capo_snowball.types.job_metadata_list
 
         out["sub_job_metadata"] = (
-            capo_snowball.types.job_metadata_list.deserialize_cbor(
+            capo_snowball.types.job_metadata_list._deserialize_cbor(
                 data["SubJobMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeJobResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeJobResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_metadata" in value:
         import capo_snowball.types.job_metadata
 
-        out["job_metadata"] = capo_snowball.types.job_metadata.redact_sensitive(
+        out["job_metadata"] = capo_snowball.types.job_metadata._redact_sensitive(
             value["job_metadata"]
         )
     if "sub_job_metadata" in value:
         import capo_snowball.types.job_metadata_list
 
         out["sub_job_metadata"] = (
-            capo_snowball.types.job_metadata_list.redact_sensitive(
+            capo_snowball.types.job_metadata_list._redact_sensitive(
                 value["sub_job_metadata"]
             )
         )

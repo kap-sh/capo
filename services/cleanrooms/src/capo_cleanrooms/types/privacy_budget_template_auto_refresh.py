@@ -9,9 +9,9 @@ PrivacyBudgetTemplateAutoRefresh: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgetTemplateAutoRefresh) -> str:
+def _serialize_json(value: PrivacyBudgetTemplateAutoRefresh) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrivacyBudgetTemplateAutoRefresh:
+def _deserialize_json(data: str) -> PrivacyBudgetTemplateAutoRefresh:
     return cast(PrivacyBudgetTemplateAutoRefresh, data)

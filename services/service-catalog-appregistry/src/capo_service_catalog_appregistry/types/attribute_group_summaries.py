@@ -11,7 +11,7 @@ AttributeGroupSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttributeGroupSummaries:
+def _deserialize_json(data: list) -> AttributeGroupSummaries:
     import capo_service_catalog_appregistry.types.attribute_group_summary
 
     out: AttributeGroupSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AttributeGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_service_catalog_appregistry.types.attribute_group_summary.deserialize_json(
+            capo_service_catalog_appregistry.types.attribute_group_summary._deserialize_json(
                 item
             )
         )

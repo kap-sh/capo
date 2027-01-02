@@ -22,6 +22,8 @@ class UpdateKeyValueStoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateKeyValueStoreRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: UpdateKeyValueStoreRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Comment").text = str(value["comment"])

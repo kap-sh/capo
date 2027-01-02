@@ -21,7 +21,7 @@ class Coordinate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Coordinate) -> dict:
+def _serialize_json(value: Coordinate) -> dict:
     out: dict = {}
     out["Latitude"] = (
         "NaN"
@@ -44,7 +44,7 @@ def serialize_json(value: Coordinate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Coordinate:
+def _deserialize_json(data: dict) -> Coordinate:
     out: Coordinate = {}  # type: ignore[typeddict-item]
     if data.get("Latitude") is not None:
         out["latitude"] = float(data["Latitude"])

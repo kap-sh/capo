@@ -19,7 +19,7 @@ class UiTemplateInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UiTemplateInfo:
+def _deserialize_aws_json_1_1(data: dict) -> UiTemplateInfo:
     out: UiTemplateInfo = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

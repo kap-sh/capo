@@ -11,7 +11,7 @@ __listOfMultiplexProgramPipelineDetail: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMultiplexProgramPipelineDetail:
+def _deserialize_json(data: list) -> __listOfMultiplexProgramPipelineDetail:
     import capo_medialive.types.multiplex_program_pipeline_detail
 
     out: __listOfMultiplexProgramPipelineDetail = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfMultiplexProgramPipelineDetail:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.multiplex_program_pipeline_detail.deserialize_json(
+            capo_medialive.types.multiplex_program_pipeline_detail._deserialize_json(
                 item
             )
         )

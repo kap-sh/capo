@@ -49,7 +49,7 @@ class ReplicaSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
     out: ReplicaSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.replica_status
 
         out["replica_status"] = (
-            capo_dynamodb.types.replica_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_status._deserialize_aws_json_1_0(
                 data["ReplicaStatus"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.billing_mode_summary
 
         out["replica_billing_mode_summary"] = (
-            capo_dynamodb.types.billing_mode_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.billing_mode_summary._deserialize_aws_json_1_0(
                 data["ReplicaBillingModeSummary"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["replica_provisioned_read_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ReplicaProvisionedReadCapacityAutoScalingSettings"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.auto_scaling_settings_description
 
         out["replica_provisioned_write_capacity_auto_scaling_settings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_description._deserialize_aws_json_1_0(
                 data["ReplicaProvisionedWriteCapacityAutoScalingSettings"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.replica_global_secondary_index_settings_description_list
 
         out["replica_global_secondary_index_settings"] = (
-            capo_dynamodb.types.replica_global_secondary_index_settings_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index_settings_description_list._deserialize_aws_json_1_0(
                 data["ReplicaGlobalSecondaryIndexSettings"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSettingsDescription:
         import capo_dynamodb.types.table_class_summary
 
         out["replica_table_class_summary"] = (
-            capo_dynamodb.types.table_class_summary.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_class_summary._deserialize_aws_json_1_0(
                 data["ReplicaTableClassSummary"]
             )
         )

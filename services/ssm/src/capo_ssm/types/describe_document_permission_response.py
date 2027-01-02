@@ -22,19 +22,19 @@ class DescribeDocumentPermissionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentPermissionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDocumentPermissionResponse:
     out: DescribeDocumentPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:
         import capo_ssm.types.account_id_list
 
-        out["account_ids"] = capo_ssm.types.account_id_list.deserialize_aws_json_1_1(
+        out["account_ids"] = capo_ssm.types.account_id_list._deserialize_aws_json_1_1(
             data["AccountIds"]
         )
     if data.get("AccountSharingInfoList") is not None:
         import capo_ssm.types.account_sharing_info_list
 
         out["account_sharing_info_list"] = (
-            capo_ssm.types.account_sharing_info_list.deserialize_aws_json_1_1(
+            capo_ssm.types.account_sharing_info_list._deserialize_aws_json_1_1(
                 data["AccountSharingInfoList"]
             )
         )

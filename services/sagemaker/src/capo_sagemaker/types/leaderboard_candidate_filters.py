@@ -21,7 +21,7 @@ class LeaderboardCandidateFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardCandidateFilters) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardCandidateFilters) -> dict:
     out: dict = {}
     if "dataset_arn" in value:
         out["DatasetArn"] = value["dataset_arn"]

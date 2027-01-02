@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyIngestContentAnnotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyIngestContentAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyIngestContentAnnotation) -> dict:
     out: dict = {}
     out["content"] = value["content"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyIngestContentAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyIngestContentAnnotation:
     out: AutomatedReasoningPolicyIngestContentAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyIngestContentAnnotat
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyIngestContentAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

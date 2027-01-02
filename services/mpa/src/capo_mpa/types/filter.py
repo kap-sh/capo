@@ -20,18 +20,18 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_mpa.types.filter_field
 
-        out["FieldName"] = capo_mpa.types.filter_field.serialize_json(
+        out["FieldName"] = capo_mpa.types.filter_field._serialize_json(
             value["field_name"]
         )
     if "operator" in value:
         import capo_mpa.types.operator
 
-        out["Operator"] = capo_mpa.types.operator.serialize_json(value["operator"])
+        out["Operator"] = capo_mpa.types.operator._serialize_json(value["operator"])
     if "value" in value:
         out["Value"] = value["value"]
     return out

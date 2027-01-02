@@ -6,5 +6,5 @@ FilterV2StringConditionComparisonOperator: TypeAlias = Literal["NOT_EXISTS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterV2StringConditionComparisonOperator) -> str:
+def _serialize_json(value: FilterV2StringConditionComparisonOperator) -> str:
     return value

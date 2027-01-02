@@ -17,14 +17,14 @@ class PreferenceUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferenceUpdate) -> dict:
+def _serialize_json(value: PreferenceUpdate) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.preference_key
 
-    out["key"] = capo_wellarchitected.types.preference_key.serialize_json(value["key"])
+    out["key"] = capo_wellarchitected.types.preference_key._serialize_json(value["key"])
     import capo_wellarchitected.types.preference_state
 
-    out["state"] = capo_wellarchitected.types.preference_state.serialize_json(
+    out["state"] = capo_wellarchitected.types.preference_state._serialize_json(
         value["state"]
     )
     return out

@@ -24,7 +24,7 @@ class UpgradeElasticsearchDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeElasticsearchDomainRequest) -> dict:
+def _serialize_json(value: UpgradeElasticsearchDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["TargetVersion"] = value["target_version"]
@@ -34,7 +34,7 @@ def serialize_json(value: UpgradeElasticsearchDomainRequest) -> dict:
         import capo_elasticsearch_service.types.deployment_strategy_override_options
 
         out["DeploymentStrategyOptions"] = (
-            capo_elasticsearch_service.types.deployment_strategy_override_options.serialize_json(
+            capo_elasticsearch_service.types.deployment_strategy_override_options._serialize_json(
                 value["deployment_strategy_options"]
             )
         )

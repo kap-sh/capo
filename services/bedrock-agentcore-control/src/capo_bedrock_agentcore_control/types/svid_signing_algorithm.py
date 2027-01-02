@@ -9,9 +9,9 @@ SvidSigningAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SvidSigningAlgorithm) -> str:
+def _serialize_json(value: SvidSigningAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SvidSigningAlgorithm:
+def _deserialize_json(data: str) -> SvidSigningAlgorithm:
     return cast(SvidSigningAlgorithm, data)

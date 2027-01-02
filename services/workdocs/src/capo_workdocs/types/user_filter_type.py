@@ -9,5 +9,5 @@ UserFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserFilterType) -> str:
+def _serialize_json(value: UserFilterType) -> str:
     return value

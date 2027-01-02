@@ -9,12 +9,12 @@ NodeList: TypeAlias = list["capo_dax.types.node.Node"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NodeList:
+def _deserialize_aws_json_1_1(data: list) -> NodeList:
     import capo_dax.types.node
 
     out: NodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dax.types.node.deserialize_aws_json_1_1(item))
+        out.append(capo_dax.types.node._deserialize_aws_json_1_1(item))
     return out

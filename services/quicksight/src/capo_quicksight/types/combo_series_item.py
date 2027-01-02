@@ -21,13 +21,13 @@ class ComboSeriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComboSeriesItem) -> dict:
+def _serialize_json(value: ComboSeriesItem) -> dict:
     out: dict = {}
     if "field_combo_series_item" in value:
         import capo_quicksight.types.field_combo_series_item
 
         out["FieldComboSeriesItem"] = (
-            capo_quicksight.types.field_combo_series_item.serialize_json(
+            capo_quicksight.types.field_combo_series_item._serialize_json(
                 value["field_combo_series_item"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ComboSeriesItem) -> dict:
         import capo_quicksight.types.data_field_combo_series_item
 
         out["DataFieldComboSeriesItem"] = (
-            capo_quicksight.types.data_field_combo_series_item.serialize_json(
+            capo_quicksight.types.data_field_combo_series_item._serialize_json(
                 value["data_field_combo_series_item"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComboSeriesItem:
+def _deserialize_json(data: dict) -> ComboSeriesItem:
     out: ComboSeriesItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldComboSeriesItem") is not None:
         import capo_quicksight.types.field_combo_series_item
 
         out["field_combo_series_item"] = (
-            capo_quicksight.types.field_combo_series_item.deserialize_json(
+            capo_quicksight.types.field_combo_series_item._deserialize_json(
                 data["FieldComboSeriesItem"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ComboSeriesItem:
         import capo_quicksight.types.data_field_combo_series_item
 
         out["data_field_combo_series_item"] = (
-            capo_quicksight.types.data_field_combo_series_item.deserialize_json(
+            capo_quicksight.types.data_field_combo_series_item._deserialize_json(
                 data["DataFieldComboSeriesItem"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ComboSeriesItem) -> dict[str, Any]:
+def _redact_sensitive(value: ComboSeriesItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_field_combo_series_item" in value:
         import capo_quicksight.types.data_field_combo_series_item
 
         out["data_field_combo_series_item"] = (
-            capo_quicksight.types.data_field_combo_series_item.redact_sensitive(
+            capo_quicksight.types.data_field_combo_series_item._redact_sensitive(
                 value["data_field_combo_series_item"]
             )
         )

@@ -26,7 +26,7 @@ class StoppingCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StoppingCondition) -> dict:
+def _serialize_aws_json_1_1(value: StoppingCondition) -> dict:
     out: dict = {}
     if "max_runtime_in_seconds" in value:
         out["MaxRuntimeInSeconds"] = value["max_runtime_in_seconds"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: StoppingCondition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StoppingCondition:
+def _deserialize_aws_json_1_1(data: dict) -> StoppingCondition:
     out: StoppingCondition = {}  # type: ignore[typeddict-item]
     if data.get("MaxRuntimeInSeconds") is not None:
         out["max_runtime_in_seconds"] = data["MaxRuntimeInSeconds"]

@@ -17,38 +17,38 @@ class CookieObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CookieObject) -> dict:
+def _serialize_aws_json_1_1(value: CookieObject) -> dict:
     out: dict = {}
     if "option" in value:
         import capo_lightsail.types.forward_values
 
-        out["option"] = capo_lightsail.types.forward_values.serialize_aws_json_1_1(
+        out["option"] = capo_lightsail.types.forward_values._serialize_aws_json_1_1(
             value["option"]
         )
     if "cookies_allow_list" in value:
         import capo_lightsail.types.string_list
 
         out["cookiesAllowList"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
+            capo_lightsail.types.string_list._serialize_aws_json_1_1(
                 value["cookies_allow_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CookieObject:
+def _deserialize_aws_json_1_1(data: dict) -> CookieObject:
     out: CookieObject = {}  # type: ignore[typeddict-item]
     if data.get("option") is not None:
         import capo_lightsail.types.forward_values
 
-        out["option"] = capo_lightsail.types.forward_values.deserialize_aws_json_1_1(
+        out["option"] = capo_lightsail.types.forward_values._deserialize_aws_json_1_1(
             data["option"]
         )
     if data.get("cookiesAllowList") is not None:
         import capo_lightsail.types.string_list
 
         out["cookies_allow_list"] = (
-            capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
                 data["cookiesAllowList"]
             )
         )

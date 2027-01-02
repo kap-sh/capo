@@ -48,19 +48,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "FeatureNotEnabled":
-            raise capo_route_53.errors.feature_not_enabled.FeatureNotEnabled.from_xml(
+            raise capo_route_53.errors.feature_not_enabled.FeatureNotEnabled._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchChange":
-            raise capo_route_53.errors.no_such_change.NoSuchChange.from_xml(
+            raise capo_route_53.errors.no_such_change.NoSuchChange._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse:
-    out: capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse = capo_route_53.types.get_hosted_zone_change_batch_response.deserialize_xml(
+    out: capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse = capo_route_53.types.get_hosted_zone_change_batch_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -79,7 +79,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse:
-    out: capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse = capo_route_53.types.get_hosted_zone_change_batch_response.deserialize_xml(
+    out: capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse = capo_route_53.types.get_hosted_zone_change_batch_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

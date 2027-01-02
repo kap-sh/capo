@@ -24,14 +24,14 @@ class ListVirtualInterfaceRoutesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceRoutesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceRoutesResponse:
     out: ListVirtualInterfaceRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceId") is not None:
         out["virtual_interface_id"] = data["virtualInterfaceId"]
     if data.get("routes") is not None:
         import capo_direct_connect.types.route_list
 
-        out["routes"] = capo_direct_connect.types.route_list.deserialize_aws_json_1_1(
+        out["routes"] = capo_direct_connect.types.route_list._deserialize_aws_json_1_1(
             data["routes"]
         )
     if data.get("nextToken") is not None:
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListVirtualInterfaceRoutesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListVirtualInterfaceRoutesResponse:
+def _deserialize_cbor(data: dict) -> ListVirtualInterfaceRoutesResponse:
     out: ListVirtualInterfaceRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceId") is not None:
         out["virtual_interface_id"] = data["virtualInterfaceId"]
     if data.get("routes") is not None:
         import capo_direct_connect.types.route_list
 
-        out["routes"] = capo_direct_connect.types.route_list.deserialize_cbor(
+        out["routes"] = capo_direct_connect.types.route_list._deserialize_cbor(
             data["routes"]
         )
     if data.get("nextToken") is not None:

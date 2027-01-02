@@ -11,13 +11,13 @@ RecommendationPreferenceNames: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecommendationPreferenceNames) -> list:
+def _serialize_aws_json_1_0(value: RecommendationPreferenceNames) -> list:
     import capo_compute_optimizer.types.recommendation_preference_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.recommendation_preference_name.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preference_name._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_0(value: RecommendationPreferenceNames) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecommendationPreferenceNames) -> list:
+def _serialize_cbor(value: RecommendationPreferenceNames) -> list:
     import capo_compute_optimizer.types.recommendation_preference_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.recommendation_preference_name.serialize_cbor(
+            capo_compute_optimizer.types.recommendation_preference_name._serialize_cbor(
                 item
             )
         )

@@ -11,7 +11,7 @@ BatchGetRecordResultDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetRecordResultDetails:
+def _deserialize_json(data: list) -> BatchGetRecordResultDetails:
     import capo_sagemaker_featurestore_runtime.types.batch_get_record_result_detail
 
     out: BatchGetRecordResultDetails = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetRecordResultDetails:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_result_detail.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_get_record_result_detail._deserialize_json(
                 item
             )
         )

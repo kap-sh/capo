@@ -81,7 +81,7 @@ class VodSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVodSource")
         )
         input_: capo_mediatailor.types.create_vod_source_request.CreateVodSourceRequest = {
@@ -133,7 +133,7 @@ class VodSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeVodSource")
         )
         input_: capo_mediatailor.types.describe_vod_source_request.DescribeVodSourceRequest = {
@@ -182,7 +182,7 @@ class VodSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateVodSource")
         )
         input_: capo_mediatailor.types.update_vod_source_request.UpdateVodSourceRequest = {
@@ -230,7 +230,7 @@ class VodSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVodSource")
         )
         input_: capo_mediatailor.types.delete_vod_source_request.DeleteVodSourceRequest = {
@@ -279,7 +279,7 @@ class VodSourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVodSources")
         )
         input_: capo_mediatailor.types.list_vod_sources_request.ListVodSourcesRequest = {
@@ -341,7 +341,7 @@ class AsyncVodSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVodSource")
         )
         input_: capo_mediatailor.types.create_vod_source_request.CreateVodSourceRequest = {
@@ -394,7 +394,7 @@ class AsyncVodSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeVodSource")
         )
         input_: capo_mediatailor.types.describe_vod_source_request.DescribeVodSourceRequest = {
@@ -444,7 +444,7 @@ class AsyncVodSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateVodSource")
         )
         input_: capo_mediatailor.types.update_vod_source_request.UpdateVodSourceRequest = {
@@ -493,7 +493,7 @@ class AsyncVodSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVodSource")
         )
         input_: capo_mediatailor.types.delete_vod_source_request.DeleteVodSourceRequest = {
@@ -543,7 +543,7 @@ class AsyncVodSourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVodSources")
         )
         input_: capo_mediatailor.types.list_vod_sources_request.ListVodSourcesRequest = {

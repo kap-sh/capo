@@ -17,12 +17,12 @@ class EntityLabel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityLabel:
+def _deserialize_aws_json_1_1(data: dict) -> EntityLabel:
     out: EntityLabel = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehend.types.pii_entity_type
 
-        out["name"] = capo_comprehend.types.pii_entity_type.deserialize_aws_json_1_1(
+        out["name"] = capo_comprehend.types.pii_entity_type._deserialize_aws_json_1_1(
             data["Name"]
         )
     if data.get("Score") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> EntityLabel:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityLabel:
+def _deserialize_cbor(data: dict) -> EntityLabel:
     out: EntityLabel = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehend.types.pii_entity_type
 
-        out["name"] = capo_comprehend.types.pii_entity_type.deserialize_cbor(
+        out["name"] = capo_comprehend.types.pii_entity_type._deserialize_cbor(
             data["Name"]
         )
     if data.get("Score") is not None:

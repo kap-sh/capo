@@ -20,7 +20,7 @@ class UpdateCostAllocationTagsStatusError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCostAllocationTagsStatusError:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCostAllocationTagsStatusError:
     out: UpdateCostAllocationTagsStatusError = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]

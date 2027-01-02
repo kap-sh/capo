@@ -14,7 +14,7 @@ class DescribePatchGroupStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchGroupStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePatchGroupStateRequest) -> dict:
     out: dict = {}
     out["PatchGroup"] = value["patch_group"]
     return out

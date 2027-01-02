@@ -21,13 +21,13 @@ class ListUserPoolClientsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUserPoolClientsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUserPoolClientsResponse:
     out: ListUserPoolClientsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolClients") is not None:
         import capo_cognito_identity_provider.types.user_pool_client_list_type
 
         out["user_pool_clients"] = (
-            capo_cognito_identity_provider.types.user_pool_client_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_client_list_type._deserialize_aws_json_1_1(
                 data["UserPoolClients"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListUserPoolClientsResponse:
     return out
 
 
-def redact_sensitive(value: ListUserPoolClientsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListUserPoolClientsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_pool_clients" in value:
         import capo_cognito_identity_provider.types.user_pool_client_list_type
 
         out["user_pool_clients"] = (
-            capo_cognito_identity_provider.types.user_pool_client_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.user_pool_client_list_type._redact_sensitive(
                 value["user_pool_clients"]
             )
         )

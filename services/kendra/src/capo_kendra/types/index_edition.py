@@ -10,9 +10,9 @@ IndexEdition: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexEdition) -> str:
+def _serialize_aws_json_1_1(value: IndexEdition) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IndexEdition:
+def _deserialize_aws_json_1_1(data: str) -> IndexEdition:
     return cast(IndexEdition, data)

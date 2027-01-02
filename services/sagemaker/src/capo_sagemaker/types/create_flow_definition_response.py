@@ -16,7 +16,7 @@ class CreateFlowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFlowDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFlowDefinitionResponse:
     out: CreateFlowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowDefinitionArn") is not None:
         out["flow_definition_arn"] = data["FlowDefinitionArn"]

@@ -16,13 +16,13 @@ class PutBlockPublicAccessConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutBlockPublicAccessConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: PutBlockPublicAccessConfigurationInput) -> dict:
     out: dict = {}
     if "block_public_access_configuration" in value:
         import capo_emr.types.block_public_access_configuration
 
         out["BlockPublicAccessConfiguration"] = (
-            capo_emr.types.block_public_access_configuration.serialize_aws_json_1_1(
+            capo_emr.types.block_public_access_configuration._serialize_aws_json_1_1(
                 value["block_public_access_configuration"]
             )
         )

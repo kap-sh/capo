@@ -19,14 +19,14 @@ class BatchPutDataQualityStatisticAnnotationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchPutDataQualityStatisticAnnotationRequest,
 ) -> dict:
     out: dict = {}
     import capo_glue.types.inclusion_annotation_list
 
     out["InclusionAnnotations"] = (
-        capo_glue.types.inclusion_annotation_list.serialize_aws_json_1_1(
+        capo_glue.types.inclusion_annotation_list._serialize_aws_json_1_1(
             value["inclusion_annotations"]
         )
     )

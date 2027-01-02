@@ -13,7 +13,7 @@ class GitPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitPropertiesInput) -> dict:
+def _serialize_json(value: GitPropertiesInput) -> dict:
     out: dict = {}
     out["codeConnectionArn"] = value["code_connection_arn"]
     out["repositoryId"] = value["repository_id"]

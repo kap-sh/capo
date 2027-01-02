@@ -19,7 +19,7 @@ class InstanceMonitoring(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceMonitoring:
+def _deserialize_ec2_query(el: Element) -> InstanceMonitoring:
     out: InstanceMonitoring = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> InstanceMonitoring:
     if child_monitoring is not None:
         import capo_ec2.types.monitoring
 
-        out["monitoring"] = capo_ec2.types.monitoring.deserialize_ec2_query(
+        out["monitoring"] = capo_ec2.types.monitoring._deserialize_ec2_query(
             child_monitoring
         )
     return out

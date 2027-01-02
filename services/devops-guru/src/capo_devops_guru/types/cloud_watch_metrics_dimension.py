@@ -21,7 +21,7 @@ class CloudWatchMetricsDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudWatchMetricsDimension:
+def _deserialize_json(data: dict) -> CloudWatchMetricsDimension:
     out: CloudWatchMetricsDimension = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

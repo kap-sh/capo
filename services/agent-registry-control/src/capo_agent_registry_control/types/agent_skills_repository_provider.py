@@ -7,9 +7,9 @@ AgentSkillsRepositoryProvider: TypeAlias = Literal["GITHUB",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsRepositoryProvider) -> str:
+def _serialize_json(value: AgentSkillsRepositoryProvider) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentSkillsRepositoryProvider:
+def _deserialize_json(data: str) -> AgentSkillsRepositoryProvider:
     return cast(AgentSkillsRepositoryProvider, data)

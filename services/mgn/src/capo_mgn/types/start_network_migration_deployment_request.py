@@ -21,7 +21,7 @@ class StartNetworkMigrationDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationDeploymentRequest) -> dict:
+def _serialize_json(value: StartNetworkMigrationDeploymentRequest) -> dict:
     out: dict = {}
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]

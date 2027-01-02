@@ -20,6 +20,6 @@ class GetAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAliasRequest) -> dict:
+def _serialize_json(value: GetAliasRequest) -> dict:
     out: dict = {}
     return out

@@ -20,11 +20,11 @@ class PutTrustedAccessProgramProjectEnrollmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTrustedAccessProgramProjectEnrollmentRequest) -> dict:
+def _serialize_json(value: PutTrustedAccessProgramProjectEnrollmentRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.trusted_access_program_opt_in
 
-    out["optIn"] = capo_bedrock.types.trusted_access_program_opt_in.serialize_json(
+    out["optIn"] = capo_bedrock.types.trusted_access_program_opt_in._serialize_json(
         value["opt_in"]
     )
     return out

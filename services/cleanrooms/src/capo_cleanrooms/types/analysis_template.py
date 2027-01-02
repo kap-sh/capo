@@ -78,7 +78,7 @@ class AnalysisTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisTemplate:
+def _deserialize_json(data: dict) -> AnalysisTemplate:
     out: AnalysisTemplate = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
     if data.get("schema") is not None:
         import capo_cleanrooms.types.analysis_schema
 
-        out["schema"] = capo_cleanrooms.types.analysis_schema.deserialize_json(
+        out["schema"] = capo_cleanrooms.types.analysis_schema._deserialize_json(
             data["schema"]
         )
     else:
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
     if data.get("format") is not None:
         import capo_cleanrooms.types.analysis_format
 
-        out["format"] = capo_cleanrooms.types.analysis_format.deserialize_json(
+        out["format"] = capo_cleanrooms.types.analysis_format._deserialize_json(
             data["format"]
         )
     else:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
     if data.get("source") is not None:
         import capo_cleanrooms.types.analysis_source
 
-        out["source"] = capo_cleanrooms.types.analysis_source.deserialize_json(
+        out["source"] = capo_cleanrooms.types.analysis_source._deserialize_json(
             data["source"]
         )
     else:
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
         import capo_cleanrooms.types.analysis_source_metadata
 
         out["source_metadata"] = (
-            capo_cleanrooms.types.analysis_source_metadata.deserialize_json(
+            capo_cleanrooms.types.analysis_source_metadata._deserialize_json(
                 data["sourceMetadata"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
         import capo_cleanrooms.types.analysis_parameter_list
 
         out["analysis_parameters"] = (
-            capo_cleanrooms.types.analysis_parameter_list.deserialize_json(
+            capo_cleanrooms.types.analysis_parameter_list._deserialize_json(
                 data["analysisParameters"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
         import capo_cleanrooms.types.analysis_template_validation_status_detail_list
 
         out["validations"] = (
-            capo_cleanrooms.types.analysis_template_validation_status_detail_list.deserialize_json(
+            capo_cleanrooms.types.analysis_template_validation_status_detail_list._deserialize_json(
                 data["validations"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
         import capo_cleanrooms.types.error_message_configuration
 
         out["error_message_configuration"] = (
-            capo_cleanrooms.types.error_message_configuration.deserialize_json(
+            capo_cleanrooms.types.error_message_configuration._deserialize_json(
                 data["errorMessageConfiguration"]
             )
         )
@@ -198,26 +198,26 @@ def deserialize_json(data: dict) -> AnalysisTemplate:
         import capo_cleanrooms.types.synthetic_data_parameters
 
         out["synthetic_data_parameters"] = (
-            capo_cleanrooms.types.synthetic_data_parameters.deserialize_json(
+            capo_cleanrooms.types.synthetic_data_parameters._deserialize_json(
                 data["syntheticDataParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AnalysisTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: AnalysisTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_cleanrooms.types.analysis_source
 
-        out["source"] = capo_cleanrooms.types.analysis_source.redact_sensitive(
+        out["source"] = capo_cleanrooms.types.analysis_source._redact_sensitive(
             value["source"]
         )
     if "analysis_parameters" in value:
         import capo_cleanrooms.types.analysis_parameter_list
 
         out["analysis_parameters"] = (
-            capo_cleanrooms.types.analysis_parameter_list.redact_sensitive(
+            capo_cleanrooms.types.analysis_parameter_list._redact_sensitive(
                 value["analysis_parameters"]
             )
         )

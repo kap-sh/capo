@@ -23,6 +23,6 @@ class DeleteEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventInput) -> dict:
+def _serialize_json(value: DeleteEventInput) -> dict:
     out: dict = {}
     return out

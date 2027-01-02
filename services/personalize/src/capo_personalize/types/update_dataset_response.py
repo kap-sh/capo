@@ -14,7 +14,7 @@ class UpdateDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDatasetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDatasetResponse:
     out: UpdateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]

@@ -8,6 +8,6 @@ class CreateSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSnapshotOutput:
+def _deserialize_json(data: dict) -> CreateSnapshotOutput:
     out: CreateSnapshotOutput = {}  # type: ignore[typeddict-item]
     return out

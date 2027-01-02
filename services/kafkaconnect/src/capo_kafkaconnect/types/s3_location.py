@@ -18,7 +18,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Location) -> dict:
+def _serialize_json(value: S3Location) -> dict:
     out: dict = {}
     out["bucketArn"] = value["bucket_arn"]
     out["fileKey"] = value["file_key"]

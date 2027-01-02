@@ -19,7 +19,7 @@ class DisassociateConfigurationItemsFromApplicationRequest(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DisassociateConfigurationItemsFromApplicationRequest,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
     import capo_application_discovery_service.types.configuration_id_list
 
     out["configurationIds"] = (
-        capo_application_discovery_service.types.configuration_id_list.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.configuration_id_list._serialize_aws_json_1_1(
             value["configuration_ids"]
         )
     )

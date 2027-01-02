@@ -22,6 +22,6 @@ class ListIngestionStreamsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestionStreamsRequest) -> dict:
+def _serialize_json(value: ListIngestionStreamsRequest) -> dict:
     out: dict = {}
     return out

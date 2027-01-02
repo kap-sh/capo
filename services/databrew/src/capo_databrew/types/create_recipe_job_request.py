@@ -65,7 +65,7 @@ class CreateRecipeJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecipeJobRequest) -> dict:
+def _serialize_json(value: CreateRecipeJobRequest) -> dict:
     out: dict = {}
     if "dataset_name" in value:
         out["DatasetName"] = value["dataset_name"]
@@ -74,14 +74,14 @@ def serialize_json(value: CreateRecipeJobRequest) -> dict:
     if "encryption_mode" in value:
         import capo_databrew.types.encryption_mode
 
-        out["EncryptionMode"] = capo_databrew.types.encryption_mode.serialize_json(
+        out["EncryptionMode"] = capo_databrew.types.encryption_mode._serialize_json(
             value["encryption_mode"]
         )
     out["Name"] = value["name"]
     if "log_subscription" in value:
         import capo_databrew.types.log_subscription
 
-        out["LogSubscription"] = capo_databrew.types.log_subscription.serialize_json(
+        out["LogSubscription"] = capo_databrew.types.log_subscription._serialize_json(
             value["log_subscription"]
         )
     if "max_capacity" in value:
@@ -91,14 +91,14 @@ def serialize_json(value: CreateRecipeJobRequest) -> dict:
     if "outputs" in value:
         import capo_databrew.types.output_list
 
-        out["Outputs"] = capo_databrew.types.output_list.serialize_json(
+        out["Outputs"] = capo_databrew.types.output_list._serialize_json(
             value["outputs"]
         )
     if "data_catalog_outputs" in value:
         import capo_databrew.types.data_catalog_output_list
 
         out["DataCatalogOutputs"] = (
-            capo_databrew.types.data_catalog_output_list.serialize_json(
+            capo_databrew.types.data_catalog_output_list._serialize_json(
                 value["data_catalog_outputs"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: CreateRecipeJobRequest) -> dict:
         import capo_databrew.types.database_output_list
 
         out["DatabaseOutputs"] = (
-            capo_databrew.types.database_output_list.serialize_json(
+            capo_databrew.types.database_output_list._serialize_json(
                 value["database_outputs"]
             )
         )
@@ -115,14 +115,14 @@ def serialize_json(value: CreateRecipeJobRequest) -> dict:
     if "recipe_reference" in value:
         import capo_databrew.types.recipe_reference
 
-        out["RecipeReference"] = capo_databrew.types.recipe_reference.serialize_json(
+        out["RecipeReference"] = capo_databrew.types.recipe_reference._serialize_json(
             value["recipe_reference"]
         )
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     if "timeout" in value:
         out["Timeout"] = value["timeout"]
     return out

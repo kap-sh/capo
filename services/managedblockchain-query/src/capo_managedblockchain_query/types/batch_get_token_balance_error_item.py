@@ -30,13 +30,13 @@ class BatchGetTokenBalanceErrorItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetTokenBalanceErrorItem:
+def _deserialize_json(data: dict) -> BatchGetTokenBalanceErrorItem:
     out: BatchGetTokenBalanceErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("tokenIdentifier") is not None:
         import capo_managedblockchain_query.types.token_identifier
 
         out["token_identifier"] = (
-            capo_managedblockchain_query.types.token_identifier.deserialize_json(
+            capo_managedblockchain_query.types.token_identifier._deserialize_json(
                 data["tokenIdentifier"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> BatchGetTokenBalanceErrorItem:
         import capo_managedblockchain_query.types.owner_identifier
 
         out["owner_identifier"] = (
-            capo_managedblockchain_query.types.owner_identifier.deserialize_json(
+            capo_managedblockchain_query.types.owner_identifier._deserialize_json(
                 data["ownerIdentifier"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> BatchGetTokenBalanceErrorItem:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["at_blockchain_instant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._deserialize_json(
                 data["atBlockchainInstant"]
             )
         )

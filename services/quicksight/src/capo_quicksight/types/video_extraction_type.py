@@ -9,9 +9,9 @@ VideoExtractionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoExtractionType) -> str:
+def _serialize_json(value: VideoExtractionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoExtractionType:
+def _deserialize_json(data: str) -> VideoExtractionType:
     return cast(VideoExtractionType, data)

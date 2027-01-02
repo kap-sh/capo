@@ -42,13 +42,13 @@ class CreateMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorInput) -> dict:
+def _serialize_json(value: CreateMonitorInput) -> dict:
     out: dict = {}
     out["MonitorName"] = value["monitor_name"]
     if "resources" in value:
         import capo_internetmonitor.types.set_of_ar_ns
 
-        out["Resources"] = capo_internetmonitor.types.set_of_ar_ns.serialize_json(
+        out["Resources"] = capo_internetmonitor.types.set_of_ar_ns._serialize_json(
             value["resources"]
         )
     if "client_token" in value:
@@ -56,14 +56,14 @@ def serialize_json(value: CreateMonitorInput) -> dict:
     if "tags" in value:
         import capo_internetmonitor.types.tag_map
 
-        out["Tags"] = capo_internetmonitor.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_internetmonitor.types.tag_map._serialize_json(value["tags"])
     if "max_city_networks_to_monitor" in value:
         out["MaxCityNetworksToMonitor"] = value["max_city_networks_to_monitor"]
     if "internet_measurements_log_delivery" in value:
         import capo_internetmonitor.types.internet_measurements_log_delivery
 
         out["InternetMeasurementsLogDelivery"] = (
-            capo_internetmonitor.types.internet_measurements_log_delivery.serialize_json(
+            capo_internetmonitor.types.internet_measurements_log_delivery._serialize_json(
                 value["internet_measurements_log_delivery"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: CreateMonitorInput) -> dict:
         import capo_internetmonitor.types.health_events_config
 
         out["HealthEventsConfig"] = (
-            capo_internetmonitor.types.health_events_config.serialize_json(
+            capo_internetmonitor.types.health_events_config._serialize_json(
                 value["health_events_config"]
             )
         )

@@ -17,5 +17,5 @@ NetworkInterfaceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NetworkInterfaceStatus:
+def _deserialize_json(data: str) -> NetworkInterfaceStatus:
     return cast(NetworkInterfaceStatus, data)

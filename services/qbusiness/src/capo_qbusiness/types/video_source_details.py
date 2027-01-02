@@ -27,7 +27,7 @@ class VideoSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VideoSourceDetails:
+def _deserialize_json(data: dict) -> VideoSourceDetails:
     out: VideoSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:
         out["media_id"] = data["mediaId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> VideoSourceDetails:
         import capo_qbusiness.types.video_extraction_type
 
         out["video_extraction_type"] = (
-            capo_qbusiness.types.video_extraction_type.deserialize_json(
+            capo_qbusiness.types.video_extraction_type._deserialize_json(
                 data["videoExtractionType"]
             )
         )

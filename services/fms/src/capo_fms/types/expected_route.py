@@ -29,7 +29,7 @@ class ExpectedRoute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
+def _deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
     out: ExpectedRoute = {}  # type: ignore[typeddict-item]
     if data.get("IpV4Cidr") is not None:
         out["ip_v4_cidr"] = data["IpV4Cidr"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
         import capo_fms.types.resource_id_list
 
         out["contributing_subnets"] = (
-            capo_fms.types.resource_id_list.deserialize_aws_json_1_1(
+            capo_fms.types.resource_id_list._deserialize_aws_json_1_1(
                 data["ContributingSubnets"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
         import capo_fms.types.length_bounded_string_list
 
         out["allowed_targets"] = (
-            capo_fms.types.length_bounded_string_list.deserialize_aws_json_1_1(
+            capo_fms.types.length_bounded_string_list._deserialize_aws_json_1_1(
                 data["AllowedTargets"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpectedRoute:
+def _deserialize_cbor(data: dict) -> ExpectedRoute:
     out: ExpectedRoute = {}  # type: ignore[typeddict-item]
     if data.get("IpV4Cidr") is not None:
         out["ip_v4_cidr"] = data["IpV4Cidr"]
@@ -70,14 +70,14 @@ def deserialize_cbor(data: dict) -> ExpectedRoute:
     if data.get("ContributingSubnets") is not None:
         import capo_fms.types.resource_id_list
 
-        out["contributing_subnets"] = capo_fms.types.resource_id_list.deserialize_cbor(
+        out["contributing_subnets"] = capo_fms.types.resource_id_list._deserialize_cbor(
             data["ContributingSubnets"]
         )
     if data.get("AllowedTargets") is not None:
         import capo_fms.types.length_bounded_string_list
 
         out["allowed_targets"] = (
-            capo_fms.types.length_bounded_string_list.deserialize_cbor(
+            capo_fms.types.length_bounded_string_list._deserialize_cbor(
                 data["AllowedTargets"]
             )
         )

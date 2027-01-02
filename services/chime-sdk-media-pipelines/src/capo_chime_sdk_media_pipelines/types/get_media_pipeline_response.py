@@ -16,26 +16,26 @@ class GetMediaPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMediaPipelineResponse:
+def _deserialize_json(data: dict) -> GetMediaPipelineResponse:
     out: GetMediaPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipeline") is not None:
         import capo_chime_sdk_media_pipelines.types.media_pipeline
 
         out["media_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline._deserialize_json(
                 data["MediaPipeline"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetMediaPipelineResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMediaPipelineResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_pipeline" in value:
         import capo_chime_sdk_media_pipelines.types.media_pipeline
 
         out["media_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_pipeline._redact_sensitive(
                 value["media_pipeline"]
             )
         )

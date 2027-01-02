@@ -33,7 +33,7 @@ class VpnGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnGateway:
+def _deserialize_ec2_query(el: Element) -> VpnGateway:
     out: VpnGateway = {}  # type: ignore[typeddict-item]
     child_amazon_side_asn = el.find("amazonSideAsn")
     if child_amazon_side_asn is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> VpnGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpn_gateway_id = el.find("vpnGatewayId")
     if child_vpn_gateway_id is not None:
         out["vpn_gateway_id"] = str(child_vpn_gateway_id.text or "")
@@ -50,12 +50,12 @@ def deserialize_ec2_query(el: Element) -> VpnGateway:
     if child_state is not None:
         import capo_ec2.types.vpn_state
 
-        out["state"] = capo_ec2.types.vpn_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.vpn_state._deserialize_ec2_query(child_state)
     child_type = el.find("type")
     if child_type is not None:
         import capo_ec2.types.gateway_type
 
-        out["type"] = capo_ec2.types.gateway_type.deserialize_ec2_query(child_type)
+        out["type"] = capo_ec2.types.gateway_type._deserialize_ec2_query(child_type)
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
         out["availability_zone"] = str(child_availability_zone.text or "")
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpnGateway:
         import capo_ec2.types.vpc_attachment_list
 
         out["vpc_attachments"] = (
-            capo_ec2.types.vpc_attachment_list.deserialize_ec2_query(
+            capo_ec2.types.vpc_attachment_list._deserialize_ec2_query(
                 child_vpc_attachments
             )
         )

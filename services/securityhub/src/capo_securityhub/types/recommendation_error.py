@@ -16,7 +16,7 @@ class RecommendationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationError:
+def _deserialize_json(data: dict) -> RecommendationError:
     out: RecommendationError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

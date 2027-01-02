@@ -9,9 +9,9 @@ ResolutionOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolutionOption) -> str:
+def _serialize_json(value: ResolutionOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResolutionOption:
+def _deserialize_json(data: str) -> ResolutionOption:
     return cast(ResolutionOption, data)

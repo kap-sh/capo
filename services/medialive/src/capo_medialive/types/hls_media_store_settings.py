@@ -33,7 +33,7 @@ class HlsMediaStoreSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsMediaStoreSettings) -> dict:
+def _serialize_json(value: HlsMediaStoreSettings) -> dict:
     out: dict = {}
     if "connection_retry_interval" in value:
         out["connectionRetryInterval"] = value["connection_retry_interval"]
@@ -43,7 +43,7 @@ def serialize_json(value: HlsMediaStoreSettings) -> dict:
         import capo_medialive.types.hls_media_store_storage_class
 
         out["mediaStoreStorageClass"] = (
-            capo_medialive.types.hls_media_store_storage_class.serialize_json(
+            capo_medialive.types.hls_media_store_storage_class._serialize_json(
                 value["media_store_storage_class"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: HlsMediaStoreSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsMediaStoreSettings:
+def _deserialize_json(data: dict) -> HlsMediaStoreSettings:
     out: HlsMediaStoreSettings = {}  # type: ignore[typeddict-item]
     if data.get("connectionRetryInterval") is not None:
         out["connection_retry_interval"] = data["connectionRetryInterval"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> HlsMediaStoreSettings:
         import capo_medialive.types.hls_media_store_storage_class
 
         out["media_store_storage_class"] = (
-            capo_medialive.types.hls_media_store_storage_class.deserialize_json(
+            capo_medialive.types.hls_media_store_storage_class._deserialize_json(
                 data["mediaStoreStorageClass"]
             )
         )

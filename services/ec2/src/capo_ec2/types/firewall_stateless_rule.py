@@ -35,7 +35,7 @@ class FirewallStatelessRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FirewallStatelessRule:
+def _deserialize_ec2_query(el: Element) -> FirewallStatelessRule:
     out: FirewallStatelessRule = {}  # type: ignore[typeddict-item]
     child_rule_group_arn = el.find("ruleGroupArn")
     if child_rule_group_arn is not None:
@@ -44,35 +44,37 @@ def deserialize_ec2_query(el: Element) -> FirewallStatelessRule:
     if child_sources is not None:
         import capo_ec2.types.value_string_list
 
-        out["sources"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["sources"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_sources
         )
     child_destinations = el.find("destinationSet")
     if child_destinations is not None:
         import capo_ec2.types.value_string_list
 
-        out["destinations"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["destinations"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_destinations
         )
     child_source_ports = el.find("sourcePortSet")
     if child_source_ports is not None:
         import capo_ec2.types.port_range_list
 
-        out["source_ports"] = capo_ec2.types.port_range_list.deserialize_ec2_query(
+        out["source_ports"] = capo_ec2.types.port_range_list._deserialize_ec2_query(
             child_source_ports
         )
     child_destination_ports = el.find("destinationPortSet")
     if child_destination_ports is not None:
         import capo_ec2.types.port_range_list
 
-        out["destination_ports"] = capo_ec2.types.port_range_list.deserialize_ec2_query(
-            child_destination_ports
+        out["destination_ports"] = (
+            capo_ec2.types.port_range_list._deserialize_ec2_query(
+                child_destination_ports
+            )
         )
     child_protocols = el.find("protocolSet")
     if child_protocols is not None:
         import capo_ec2.types.protocol_int_list
 
-        out["protocols"] = capo_ec2.types.protocol_int_list.deserialize_ec2_query(
+        out["protocols"] = capo_ec2.types.protocol_int_list._deserialize_ec2_query(
             child_protocols
         )
     child_rule_action = el.find("ruleAction")

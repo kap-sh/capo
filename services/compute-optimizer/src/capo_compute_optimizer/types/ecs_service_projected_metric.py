@@ -28,13 +28,13 @@ class ECSServiceProjectedMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
+def _deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
     out: ECSServiceProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.ecs_service_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.ecs_service_metric_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_service_metric_name._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
         import capo_compute_optimizer.types.timestamps
 
         out["timestamps"] = (
-            capo_compute_optimizer.types.timestamps.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.timestamps._deserialize_aws_json_1_0(
                 data["timestamps"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
         import capo_compute_optimizer.types.metric_values
 
         out["upper_bound_values"] = (
-            capo_compute_optimizer.types.metric_values.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.metric_values._deserialize_aws_json_1_0(
                 data["upperBoundValues"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
         import capo_compute_optimizer.types.metric_values
 
         out["lower_bound_values"] = (
-            capo_compute_optimizer.types.metric_values.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.metric_values._deserialize_aws_json_1_0(
                 data["lowerBoundValues"]
             )
         )
@@ -66,27 +66,27 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ECSServiceProjectedMetric:
+def _deserialize_cbor(data: dict) -> ECSServiceProjectedMetric:
     out: ECSServiceProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.ecs_service_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.ecs_service_metric_name.deserialize_cbor(
+            capo_compute_optimizer.types.ecs_service_metric_name._deserialize_cbor(
                 data["name"]
             )
         )
     if data.get("timestamps") is not None:
         import capo_compute_optimizer.types.timestamps
 
-        out["timestamps"] = capo_compute_optimizer.types.timestamps.deserialize_cbor(
+        out["timestamps"] = capo_compute_optimizer.types.timestamps._deserialize_cbor(
             data["timestamps"]
         )
     if data.get("upperBoundValues") is not None:
         import capo_compute_optimizer.types.metric_values
 
         out["upper_bound_values"] = (
-            capo_compute_optimizer.types.metric_values.deserialize_cbor(
+            capo_compute_optimizer.types.metric_values._deserialize_cbor(
                 data["upperBoundValues"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> ECSServiceProjectedMetric:
         import capo_compute_optimizer.types.metric_values
 
         out["lower_bound_values"] = (
-            capo_compute_optimizer.types.metric_values.deserialize_cbor(
+            capo_compute_optimizer.types.metric_values._deserialize_cbor(
                 data["lowerBoundValues"]
             )
         )

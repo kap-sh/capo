@@ -20,7 +20,7 @@ class ListLocationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLocationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLocationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ListLocationsRequest) -> dict:
     if "filters" in value:
         import capo_datasync.types.location_filters
 
-        out["Filters"] = capo_datasync.types.location_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_datasync.types.location_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLocationsRequest) -> dict:
+def _serialize_cbor(value: ListLocationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: ListLocationsRequest) -> dict:
     if "filters" in value:
         import capo_datasync.types.location_filters
 
-        out["Filters"] = capo_datasync.types.location_filters.serialize_cbor(
+        out["Filters"] = capo_datasync.types.location_filters._serialize_cbor(
             value["filters"]
         )
     return out

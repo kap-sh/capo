@@ -24,7 +24,7 @@ class AutomatedReasoningPolicyBuildResultAssetManifestEntry(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AutomatedReasoningPolicyBuildResultAssetManifestEntry:
     out: AutomatedReasoningPolicyBuildResultAssetManifestEntry = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_json(
         import capo_bedrock.types.automated_reasoning_policy_build_result_asset_type
 
         out["asset_type"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_type._deserialize_json(
                 data["assetType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildResultAssetManifestEntry,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

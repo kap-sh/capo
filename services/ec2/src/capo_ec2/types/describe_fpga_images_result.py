@@ -19,13 +19,13 @@ class DescribeFpgaImagesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFpgaImagesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeFpgaImagesResult:
     out: DescribeFpgaImagesResult = {}  # type: ignore[typeddict-item]
     child_fpga_images = el.find("fpgaImageSet")
     if child_fpga_images is not None:
         import capo_ec2.types.fpga_image_list
 
-        out["fpga_images"] = capo_ec2.types.fpga_image_list.deserialize_ec2_query(
+        out["fpga_images"] = capo_ec2.types.fpga_image_list._deserialize_ec2_query(
             child_fpga_images
         )
     child_next_token = el.find("nextToken")

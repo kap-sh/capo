@@ -10,5 +10,5 @@ ProvisionedConcurrencyStatusEnum: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProvisionedConcurrencyStatusEnum:
+def _deserialize_json(data: str) -> ProvisionedConcurrencyStatusEnum:
     return cast(ProvisionedConcurrencyStatusEnum, data)

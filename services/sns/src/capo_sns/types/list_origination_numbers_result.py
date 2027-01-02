@@ -21,7 +21,7 @@ class ListOriginationNumbersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListOriginationNumbersResult:
+def _deserialize_query(el: Element) -> ListOriginationNumbersResult:
     out: ListOriginationNumbersResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -31,20 +31,20 @@ def deserialize_query(el: Element) -> ListOriginationNumbersResult:
         import capo_sns.types.phone_number_information_list
 
         out["phone_numbers"] = (
-            capo_sns.types.phone_number_information_list.deserialize_query(
+            capo_sns.types.phone_number_information_list._deserialize_query(
                 child_phone_numbers
             )
         )
     return out
 
 
-def redact_sensitive(value: ListOriginationNumbersResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListOriginationNumbersResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_numbers" in value:
         import capo_sns.types.phone_number_information_list
 
         out["phone_numbers"] = (
-            capo_sns.types.phone_number_information_list.redact_sensitive(
+            capo_sns.types.phone_number_information_list._redact_sensitive(
                 value["phone_numbers"]
             )
         )

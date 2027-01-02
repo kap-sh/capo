@@ -17,12 +17,14 @@ class ListBranchesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBranchesResult:
+def _deserialize_json(data: dict) -> ListBranchesResult:
     out: ListBranchesResult = {}  # type: ignore[typeddict-item]
     if data.get("branches") is not None:
         import capo_amplify.types.branches
 
-        out["branches"] = capo_amplify.types.branches.deserialize_json(data["branches"])
+        out["branches"] = capo_amplify.types.branches._deserialize_json(
+            data["branches"]
+        )
     else:
         out["branches"] = []
     if data.get("nextToken") is not None:
@@ -30,12 +32,12 @@ def deserialize_json(data: dict) -> ListBranchesResult:
     return out
 
 
-def redact_sensitive(value: ListBranchesResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListBranchesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "branches" in value:
         import capo_amplify.types.branches
 
-        out["branches"] = capo_amplify.types.branches.redact_sensitive(
+        out["branches"] = capo_amplify.types.branches._redact_sensitive(
             value["branches"]
         )
     return out

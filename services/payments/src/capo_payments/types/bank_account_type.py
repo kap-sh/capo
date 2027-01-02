@@ -9,5 +9,5 @@ BankAccountType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> BankAccountType:
+def _deserialize_aws_json_1_0(data: str) -> BankAccountType:
     return cast(BankAccountType, data)

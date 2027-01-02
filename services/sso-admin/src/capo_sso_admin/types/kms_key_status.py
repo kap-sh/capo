@@ -10,5 +10,5 @@ KmsKeyStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> KmsKeyStatus:
+def _deserialize_aws_json_1_1(data: str) -> KmsKeyStatus:
     return cast(KmsKeyStatus, data)

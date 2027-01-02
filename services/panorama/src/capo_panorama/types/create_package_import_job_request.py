@@ -26,20 +26,20 @@ class CreatePackageImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageImportJobRequest) -> dict:
+def _serialize_json(value: CreatePackageImportJobRequest) -> dict:
     out: dict = {}
     out["JobType"] = value["job_type"]
     import capo_panorama.types.package_import_job_input_config
 
     out["InputConfig"] = (
-        capo_panorama.types.package_import_job_input_config.serialize_json(
+        capo_panorama.types.package_import_job_input_config._serialize_json(
             value["input_config"]
         )
     )
     import capo_panorama.types.package_import_job_output_config
 
     out["OutputConfig"] = (
-        capo_panorama.types.package_import_job_output_config.serialize_json(
+        capo_panorama.types.package_import_job_output_config._serialize_json(
             value["output_config"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: CreatePackageImportJobRequest) -> dict:
     if "job_tags" in value:
         import capo_panorama.types.job_tags_list
 
-        out["JobTags"] = capo_panorama.types.job_tags_list.serialize_json(
+        out["JobTags"] = capo_panorama.types.job_tags_list._serialize_json(
             value["job_tags"]
         )
     return out

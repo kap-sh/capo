@@ -11,7 +11,7 @@ AuditEventFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditEventFieldList:
+def _deserialize_json(data: list) -> AuditEventFieldList:
     import capo_connectcases.types.audit_event_field
 
     out: AuditEventFieldList = []
@@ -19,5 +19,5 @@ def deserialize_json(data: list) -> AuditEventFieldList:
         if item is None:
             out.append(None)
             continue
-        out.append(capo_connectcases.types.audit_event_field.deserialize_json(item))
+        out.append(capo_connectcases.types.audit_event_field._deserialize_json(item))
     return out

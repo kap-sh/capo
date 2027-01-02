@@ -13,47 +13,47 @@ NoncurrentVersionTransitionList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: NoncurrentVersionTransitionList, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_s3_control.types.noncurrent_version_transition
 
-        capo_s3_control.types.noncurrent_version_transition.serialize_xml(
+        capo_s3_control.types.noncurrent_version_transition._serialize_xml(
             item, el, "NoncurrentVersionTransition"
         )
 
 
-def deserialize_xml(el: Element) -> NoncurrentVersionTransitionList:
+def _deserialize_xml(el: Element) -> NoncurrentVersionTransitionList:
     import capo_s3_control.types.noncurrent_version_transition
 
     out: NoncurrentVersionTransitionList = []
     for child in el.findall("NoncurrentVersionTransition"):
         out.append(
-            capo_s3_control.types.noncurrent_version_transition.deserialize_xml(child)
+            capo_s3_control.types.noncurrent_version_transition._deserialize_xml(child)
         )
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: NoncurrentVersionTransitionList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3_control.types.noncurrent_version_transition
 
-        capo_s3_control.types.noncurrent_version_transition.serialize_xml(
+        capo_s3_control.types.noncurrent_version_transition._serialize_xml(
             item, parent, tag
         )
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> NoncurrentVersionTransitionList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> NoncurrentVersionTransitionList:
     import capo_s3_control.types.noncurrent_version_transition
 
     out: NoncurrentVersionTransitionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.noncurrent_version_transition.deserialize_xml(child)
+            capo_s3_control.types.noncurrent_version_transition._deserialize_xml(child)
         )
     return out

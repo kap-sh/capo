@@ -24,7 +24,7 @@ class UpdateClusterPeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterPeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterPeerRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateClusterPeerRequest) -> dict:
     if "peer_addresses" in value:
         import capo_fsx.types.peer_addresses
 
-        out["PeerAddresses"] = capo_fsx.types.peer_addresses.serialize_aws_json_1_1(
+        out["PeerAddresses"] = capo_fsx.types.peer_addresses._serialize_aws_json_1_1(
             value["peer_addresses"]
         )
     return out

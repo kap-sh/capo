@@ -10,5 +10,5 @@ AssociationApprovalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationApprovalStatus) -> str:
+def _serialize_json(value: AssociationApprovalStatus) -> str:
     return value

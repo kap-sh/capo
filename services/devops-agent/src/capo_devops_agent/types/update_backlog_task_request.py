@@ -24,12 +24,12 @@ class UpdateBacklogTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBacklogTaskRequest) -> dict:
+def _serialize_json(value: UpdateBacklogTaskRequest) -> dict:
     out: dict = {}
     if "task_status" in value:
         import capo_devops_agent.types.task_status
 
-        out["taskStatus"] = capo_devops_agent.types.task_status.serialize_json(
+        out["taskStatus"] = capo_devops_agent.types.task_status._serialize_json(
             value["task_status"]
         )
     if "client_token" in value:

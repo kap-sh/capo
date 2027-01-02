@@ -16,7 +16,7 @@ class BatchDescribeTypeConfigurationsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BatchDescribeTypeConfigurationsInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -25,7 +25,7 @@ def serialize_query(
     if "type_configuration_identifiers" in value:
         import capo_cloudformation.types.type_configuration_identifiers
 
-        capo_cloudformation.types.type_configuration_identifiers.serialize_query(
+        capo_cloudformation.types.type_configuration_identifiers._serialize_query(
             value["type_configuration_identifiers"],
             pairs,
             f"{key_prefix}TypeConfigurationIdentifiers",

@@ -23,14 +23,14 @@ class AllowedRenditionSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedRenditionSize) -> dict:
+def _serialize_json(value: AllowedRenditionSize) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
     if "required" in value:
         import capo_mediaconvert.types.required_flag
 
-        out["required"] = capo_mediaconvert.types.required_flag.serialize_json(
+        out["required"] = capo_mediaconvert.types.required_flag._serialize_json(
             value["required"]
         )
     if "width" in value:
@@ -38,14 +38,14 @@ def serialize_json(value: AllowedRenditionSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AllowedRenditionSize:
+def _deserialize_json(data: dict) -> AllowedRenditionSize:
     out: AllowedRenditionSize = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]
     if data.get("required") is not None:
         import capo_mediaconvert.types.required_flag
 
-        out["required"] = capo_mediaconvert.types.required_flag.deserialize_json(
+        out["required"] = capo_mediaconvert.types.required_flag._deserialize_json(
             data["required"]
         )
     if data.get("width") is not None:

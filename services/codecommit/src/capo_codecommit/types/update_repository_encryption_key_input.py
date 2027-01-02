@@ -17,7 +17,7 @@ class UpdateRepositoryEncryptionKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRepositoryEncryptionKeyInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRepositoryEncryptionKeyInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["kmsKeyId"] = value["kms_key_id"]

@@ -33,7 +33,7 @@ class TargetTrafficSplitEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetTrafficSplitEntry) -> dict:
+def _serialize_json(value: TargetTrafficSplitEntry) -> dict:
     out: dict = {}
     out["targetName"] = value["target_name"]
     if "model" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: TargetTrafficSplitEntry) -> dict:
     if "fallback" in value:
         import capo_bedrock_agentcore_control.types.fallback
 
-        out["fallback"] = capo_bedrock_agentcore_control.types.fallback.serialize_json(
+        out["fallback"] = capo_bedrock_agentcore_control.types.fallback._serialize_json(
             value["fallback"]
         )
     out["name"] = value["name"]
@@ -52,14 +52,14 @@ def serialize_json(value: TargetTrafficSplitEntry) -> dict:
         import capo_bedrock_agentcore_control.types.traffic_split_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore_control.types.traffic_split_metadata_map.serialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_metadata_map._serialize_json(
                 value["metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TargetTrafficSplitEntry:
+def _deserialize_json(data: dict) -> TargetTrafficSplitEntry:
     out: TargetTrafficSplitEntry = {}  # type: ignore[typeddict-item]
     if data.get("targetName") is not None:
         out["target_name"] = data["targetName"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> TargetTrafficSplitEntry:
         import capo_bedrock_agentcore_control.types.fallback
 
         out["fallback"] = (
-            capo_bedrock_agentcore_control.types.fallback.deserialize_json(
+            capo_bedrock_agentcore_control.types.fallback._deserialize_json(
                 data["fallback"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> TargetTrafficSplitEntry:
         import capo_bedrock_agentcore_control.types.traffic_split_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore_control.types.traffic_split_metadata_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_metadata_map._deserialize_json(
                 data["metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TargetTrafficSplitEntry) -> dict[str, Any]:
+def _redact_sensitive(value: TargetTrafficSplitEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:
         out["target_name"] = "*** Sensitive Data Redacted ***"
@@ -104,7 +104,7 @@ def redact_sensitive(value: TargetTrafficSplitEntry) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.fallback
 
         out["fallback"] = (
-            capo_bedrock_agentcore_control.types.fallback.redact_sensitive(
+            capo_bedrock_agentcore_control.types.fallback._redact_sensitive(
                 value["fallback"]
             )
         )

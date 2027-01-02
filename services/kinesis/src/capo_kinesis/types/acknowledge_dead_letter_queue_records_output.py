@@ -17,13 +17,13 @@ class AcknowledgeDeadLetterQueueRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcknowledgeDeadLetterQueueRecordsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> AcknowledgeDeadLetterQueueRecordsOutput:
     out: AcknowledgeDeadLetterQueueRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_kinesis.types.acknowledge_dead_letter_queue_records_result_entry_list
 
         out["successful"] = (
-            capo_kinesis.types.acknowledge_dead_letter_queue_records_result_entry_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.acknowledge_dead_letter_queue_records_result_entry_list._deserialize_aws_json_1_1(
                 data["Successful"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcknowledgeDeadLetterQueueRecordsOut
         import capo_kinesis.types.acknowledge_dead_letter_queue_records_error_entry_list
 
         out["failed"] = (
-            capo_kinesis.types.acknowledge_dead_letter_queue_records_error_entry_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.acknowledge_dead_letter_queue_records_error_entry_list._deserialize_aws_json_1_1(
                 data["Failed"]
             )
         )

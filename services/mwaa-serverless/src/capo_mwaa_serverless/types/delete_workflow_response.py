@@ -19,7 +19,7 @@ class DeleteWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteWorkflowResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteWorkflowResponse:
     out: DeleteWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]

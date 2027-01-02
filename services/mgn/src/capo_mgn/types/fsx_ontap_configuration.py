@@ -19,14 +19,14 @@ class FsxOntapConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FsxOntapConfiguration) -> dict:
+def _serialize_json(value: FsxOntapConfiguration) -> dict:
     out: dict = {}
     out["storageVirtualMachineId"] = value["storage_virtual_machine_id"]
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> FsxOntapConfiguration:
+def _deserialize_json(data: dict) -> FsxOntapConfiguration:
     out: FsxOntapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageVirtualMachineId") is not None:
         out["storage_virtual_machine_id"] = data["storageVirtualMachineId"]

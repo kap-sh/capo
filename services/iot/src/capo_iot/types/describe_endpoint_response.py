@@ -14,7 +14,7 @@ class DescribeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEndpointResponse:
+def _deserialize_json(data: dict) -> DescribeEndpointResponse:
     out: DescribeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpointAddress") is not None:
         out["endpoint_address"] = data["endpointAddress"]

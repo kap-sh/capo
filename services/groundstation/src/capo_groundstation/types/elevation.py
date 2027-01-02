@@ -16,7 +16,7 @@ class Elevation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Elevation:
+def _deserialize_json(data: dict) -> Elevation:
     out: Elevation = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = float(data["value"])
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> Elevation:
     if data.get("unit") is not None:
         import capo_groundstation.types.angle_units
 
-        out["unit"] = capo_groundstation.types.angle_units.deserialize_json(
+        out["unit"] = capo_groundstation.types.angle_units._deserialize_json(
             data["unit"]
         )
     else:

@@ -18,7 +18,7 @@ class AutoTransferBillingGroupCreationPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTransferBillingGroupCreationPreference) -> dict:
+def _serialize_json(value: AutoTransferBillingGroupCreationPreference) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "pricing_plan_arn" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: AutoTransferBillingGroupCreationPreference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoTransferBillingGroupCreationPreference:
+def _deserialize_json(data: dict) -> AutoTransferBillingGroupCreationPreference:
     out: AutoTransferBillingGroupCreationPreference = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

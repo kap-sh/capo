@@ -6,9 +6,9 @@ EksAnywhereSubscriptionTermUnit: TypeAlias = Literal["MONTHS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAnywhereSubscriptionTermUnit) -> str:
+def _serialize_json(value: EksAnywhereSubscriptionTermUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EksAnywhereSubscriptionTermUnit:
+def _deserialize_json(data: str) -> EksAnywhereSubscriptionTermUnit:
     return cast(EksAnywhereSubscriptionTermUnit, data)

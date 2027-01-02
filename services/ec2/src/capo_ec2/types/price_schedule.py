@@ -25,7 +25,7 @@ class PriceSchedule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PriceSchedule:
+def _deserialize_ec2_query(el: Element) -> PriceSchedule:
     out: PriceSchedule = {}  # type: ignore[typeddict-item]
     child_active = el.find("active")
     if child_active is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> PriceSchedule:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )

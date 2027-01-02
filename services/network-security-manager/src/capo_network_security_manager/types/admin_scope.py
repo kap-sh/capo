@@ -21,13 +21,13 @@ class AdminScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminScope:
+def _deserialize_json(data: dict) -> AdminScope:
     out: AdminScope = {}  # type: ignore[typeddict-item]
     if data.get("scopeFilter") is not None:
         import capo_network_security_manager.types.admin_scope_filter
 
         out["scope_filter"] = (
-            capo_network_security_manager.types.admin_scope_filter.deserialize_json(
+            capo_network_security_manager.types.admin_scope_filter._deserialize_json(
                 data["scopeFilter"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> AdminScope:
         import capo_network_security_manager.types.admin_firewall_type_scope
 
         out["firewall_type_scope"] = (
-            capo_network_security_manager.types.admin_firewall_type_scope.deserialize_json(
+            capo_network_security_manager.types.admin_firewall_type_scope._deserialize_json(
                 data["firewallTypeScope"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminScope) -> dict[str, Any]:
+def _redact_sensitive(value: AdminScope) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scope_filter" in value:
         import capo_network_security_manager.types.admin_scope_filter
 
         out["scope_filter"] = (
-            capo_network_security_manager.types.admin_scope_filter.redact_sensitive(
+            capo_network_security_manager.types.admin_scope_filter._redact_sensitive(
                 value["scope_filter"]
             )
         )

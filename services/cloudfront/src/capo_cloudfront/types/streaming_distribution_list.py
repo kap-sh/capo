@@ -31,7 +31,7 @@ class StreamingDistributionList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StreamingDistributionList:
+def _deserialize_xml(el: Element) -> StreamingDistributionList:
     out: StreamingDistributionList = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> StreamingDistributionList:
         import capo_cloudfront.types.streaming_distribution_summary_list
 
         out["items"] = (
-            capo_cloudfront.types.streaming_distribution_summary_list.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_summary_list._deserialize_xml(
                 child_items
             )
         )

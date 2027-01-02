@@ -17,6 +17,6 @@ class DeleteSubscriptionGrantInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSubscriptionGrantInput) -> dict:
+def _serialize_json(value: DeleteSubscriptionGrantInput) -> dict:
     out: dict = {}
     return out

@@ -20,7 +20,7 @@ class AnalysisComponent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisComponent:
+def _deserialize_ec2_query(el: Element) -> AnalysisComponent:
     out: AnalysisComponent = {}  # type: ignore[typeddict-item]
     child_id = el.find("id")
     if child_id is not None:

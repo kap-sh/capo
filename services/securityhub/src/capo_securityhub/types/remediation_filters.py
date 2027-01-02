@@ -16,13 +16,13 @@ class RemediationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationFilters) -> dict:
+def _serialize_json(value: RemediationFilters) -> dict:
     out: dict = {}
     if "composite_filters" in value:
         import capo_securityhub.types.remediation_composite_filter_list
 
         out["CompositeFilters"] = (
-            capo_securityhub.types.remediation_composite_filter_list.serialize_json(
+            capo_securityhub.types.remediation_composite_filter_list._serialize_json(
                 value["composite_filters"]
             )
         )

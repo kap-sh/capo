@@ -21,13 +21,13 @@ class AwsS3BucketWebsiteConfigurationRoutingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRule) -> dict:
+def _serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRule) -> dict:
     out: dict = {}
     if "condition" in value:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition
 
         out["Condition"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition._serialize_json(
                 value["condition"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRule) -> dict:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect
 
         out["Redirect"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect._serialize_json(
                 value["redirect"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRule:
+def _deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRule:
     out: AwsS3BucketWebsiteConfigurationRoutingRule = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition
 
         out["condition"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_condition._deserialize_json(
                 data["Condition"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRule:
         import capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect
 
         out["redirect"] = (
-            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_website_configuration_routing_rule_redirect._deserialize_json(
                 data["Redirect"]
             )
         )

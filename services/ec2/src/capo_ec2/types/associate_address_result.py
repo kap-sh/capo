@@ -16,7 +16,7 @@ class AssociateAddressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateAddressResult:
+def _deserialize_ec2_query(el: Element) -> AssociateAddressResult:
     out: AssociateAddressResult = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:

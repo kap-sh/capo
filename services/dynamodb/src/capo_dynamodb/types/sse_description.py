@@ -25,18 +25,18 @@ class SSEDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SSEDescription:
+def _deserialize_aws_json_1_0(data: dict) -> SSEDescription:
     out: SSEDescription = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_dynamodb.types.sse_status
 
-        out["status"] = capo_dynamodb.types.sse_status.deserialize_aws_json_1_0(
+        out["status"] = capo_dynamodb.types.sse_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     if data.get("SSEType") is not None:
         import capo_dynamodb.types.sse_type
 
-        out["sse_type"] = capo_dynamodb.types.sse_type.deserialize_aws_json_1_0(
+        out["sse_type"] = capo_dynamodb.types.sse_type._deserialize_aws_json_1_0(
             data["SSEType"]
         )
     if data.get("KMSMasterKeyArn") is not None:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> SSEDescription:
         import capo_dynamodb.types.date
 
         out["inaccessible_encryption_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["InaccessibleEncryptionDateTime"]
             )
         )

@@ -28,7 +28,7 @@ class DescribeIpamInternetRegistryAssociationsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeIpamInternetRegistryAssociationsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -39,7 +39,7 @@ def serialize_ec2_query(
     if "ipam_internet_registry_association_ids" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["ipam_internet_registry_association_ids"],
             pairs,
             f"{key_prefix}IpamInternetRegistryAssociationId",
@@ -51,6 +51,6 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )

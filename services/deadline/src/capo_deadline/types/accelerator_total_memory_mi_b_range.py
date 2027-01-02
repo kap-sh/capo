@@ -16,7 +16,7 @@ class AcceleratorTotalMemoryMiBRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorTotalMemoryMiBRange) -> dict:
+def _serialize_json(value: AcceleratorTotalMemoryMiBRange) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     if "max" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: AcceleratorTotalMemoryMiBRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AcceleratorTotalMemoryMiBRange:
+def _deserialize_json(data: dict) -> AcceleratorTotalMemoryMiBRange:
     out: AcceleratorTotalMemoryMiBRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

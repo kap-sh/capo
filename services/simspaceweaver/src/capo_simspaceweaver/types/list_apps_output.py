@@ -17,12 +17,12 @@ class ListAppsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppsOutput:
+def _deserialize_json(data: dict) -> ListAppsOutput:
     out: ListAppsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Apps") is not None:
         import capo_simspaceweaver.types.simulation_app_list
 
-        out["apps"] = capo_simspaceweaver.types.simulation_app_list.deserialize_json(
+        out["apps"] = capo_simspaceweaver.types.simulation_app_list._deserialize_json(
             data["Apps"]
         )
     if data.get("NextToken") is not None:

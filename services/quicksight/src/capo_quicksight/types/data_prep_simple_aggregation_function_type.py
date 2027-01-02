@@ -13,9 +13,9 @@ DataPrepSimpleAggregationFunctionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrepSimpleAggregationFunctionType) -> str:
+def _serialize_json(value: DataPrepSimpleAggregationFunctionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataPrepSimpleAggregationFunctionType:
+def _deserialize_json(data: str) -> DataPrepSimpleAggregationFunctionType:
     return cast(DataPrepSimpleAggregationFunctionType, data)

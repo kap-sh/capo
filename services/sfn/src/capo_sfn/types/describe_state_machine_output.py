@@ -59,7 +59,7 @@ class DescribeStateMachineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
     out: DescribeStateMachineOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineArn") is not None:
         out["state_machine_arn"] = data["stateMachineArn"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
     if data.get("status") is not None:
         import capo_sfn.types.state_machine_status
 
-        out["status"] = capo_sfn.types.state_machine_status.deserialize_aws_json_1_0(
+        out["status"] = capo_sfn.types.state_machine_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("definition") is not None:
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
     if data.get("type") is not None:
         import capo_sfn.types.state_machine_type
 
-        out["type"] = capo_sfn.types.state_machine_type.deserialize_aws_json_1_0(
+        out["type"] = capo_sfn.types.state_machine_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
     if data.get("creationDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["creation_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     else:
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
         import capo_sfn.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_sfn.types.logging_configuration.deserialize_aws_json_1_0(
+            capo_sfn.types.logging_configuration._deserialize_aws_json_1_0(
                 data["loggingConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
         import capo_sfn.types.tracing_configuration
 
         out["tracing_configuration"] = (
-            capo_sfn.types.tracing_configuration.deserialize_aws_json_1_0(
+            capo_sfn.types.tracing_configuration._deserialize_aws_json_1_0(
                 data["tracingConfiguration"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
         import capo_sfn.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_sfn.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_sfn.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["encryptionConfiguration"]
             )
         )
@@ -141,14 +141,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineOutput:
         import capo_sfn.types.variable_references
 
         out["variable_references"] = (
-            capo_sfn.types.variable_references.deserialize_aws_json_1_0(
+            capo_sfn.types.variable_references._deserialize_aws_json_1_0(
                 data["variableReferences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeStateMachineOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeStateMachineOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

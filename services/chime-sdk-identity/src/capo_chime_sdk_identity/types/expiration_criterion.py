@@ -6,9 +6,9 @@ ExpirationCriterion: TypeAlias = Literal["CREATED_TIMESTAMP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpirationCriterion) -> str:
+def _serialize_json(value: ExpirationCriterion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExpirationCriterion:
+def _deserialize_json(data: str) -> ExpirationCriterion:
     return cast(ExpirationCriterion, data)

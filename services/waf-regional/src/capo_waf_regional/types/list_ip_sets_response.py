@@ -17,7 +17,7 @@ class ListIPSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIPSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIPSetsResponse:
     out: ListIPSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListIPSetsResponse:
         import capo_waf_regional.types.ip_set_summaries
 
         out["ip_sets"] = (
-            capo_waf_regional.types.ip_set_summaries.deserialize_aws_json_1_1(
+            capo_waf_regional.types.ip_set_summaries._deserialize_aws_json_1_1(
                 data["IPSets"]
             )
         )

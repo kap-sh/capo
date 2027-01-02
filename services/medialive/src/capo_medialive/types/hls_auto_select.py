@@ -11,9 +11,9 @@ HlsAutoSelect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsAutoSelect) -> str:
+def _serialize_json(value: HlsAutoSelect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsAutoSelect:
+def _deserialize_json(data: str) -> HlsAutoSelect:
     return cast(HlsAutoSelect, data)

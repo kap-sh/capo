@@ -14,9 +14,9 @@ EventType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> EventType:
+def _from_query_text(text: str) -> EventType:
     return cast(EventType, text)
 
 
-def deserialize_query(el: Element) -> EventType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> EventType:
+    return _from_query_text(el.text or "")

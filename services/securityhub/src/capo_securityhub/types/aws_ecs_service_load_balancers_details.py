@@ -27,7 +27,7 @@ class AwsEcsServiceLoadBalancersDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceLoadBalancersDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceLoadBalancersDetails) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsEcsServiceLoadBalancersDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceLoadBalancersDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceLoadBalancersDetails:
     out: AwsEcsServiceLoadBalancersDetails = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]

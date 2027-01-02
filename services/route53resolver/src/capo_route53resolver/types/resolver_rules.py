@@ -9,7 +9,7 @@ ResolverRules: TypeAlias = list["capo_route53resolver.types.resolver_rule.Resolv
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolverRules:
+def _deserialize_aws_json_1_1(data: list) -> ResolverRules:
     import capo_route53resolver.types.resolver_rule
 
     out: ResolverRules = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ResolverRules:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.resolver_rule.deserialize_aws_json_1_1(item)
+            capo_route53resolver.types.resolver_rule._deserialize_aws_json_1_1(item)
         )
     return out

@@ -14,7 +14,7 @@ class DescribeSecretRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSecretRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSecretRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     return out

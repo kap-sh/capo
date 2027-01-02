@@ -24,12 +24,12 @@ class AzureEventHubsQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureEventHubsQuery) -> dict:
+def _serialize_json(value: AzureEventHubsQuery) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_observabilityadmin.types.azure_query_scope
 
-        out["Scope"] = capo_observabilityadmin.types.azure_query_scope.serialize_json(
+        out["Scope"] = capo_observabilityadmin.types.azure_query_scope._serialize_json(
             value["scope"]
         )
     if "namespace_name" in value:

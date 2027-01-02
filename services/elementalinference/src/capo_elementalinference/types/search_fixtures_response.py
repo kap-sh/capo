@@ -16,13 +16,13 @@ class SearchFixturesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchFixturesResponse:
+def _deserialize_json(data: dict) -> SearchFixturesResponse:
     out: SearchFixturesResponse = {}  # type: ignore[typeddict-item]
     if data.get("fixtures") is not None:
         import capo_elementalinference.types.fixture_summary_list
 
         out["fixtures"] = (
-            capo_elementalinference.types.fixture_summary_list.deserialize_json(
+            capo_elementalinference.types.fixture_summary_list._deserialize_json(
                 data["fixtures"]
             )
         )

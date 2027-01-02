@@ -18,14 +18,14 @@ class ModifyFpgaImageAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyFpgaImageAttributeResult:
+def _deserialize_ec2_query(el: Element) -> ModifyFpgaImageAttributeResult:
     out: ModifyFpgaImageAttributeResult = {}  # type: ignore[typeddict-item]
     child_fpga_image_attribute = el.find("fpgaImageAttribute")
     if child_fpga_image_attribute is not None:
         import capo_ec2.types.fpga_image_attribute
 
         out["fpga_image_attribute"] = (
-            capo_ec2.types.fpga_image_attribute.deserialize_ec2_query(
+            capo_ec2.types.fpga_image_attribute._deserialize_ec2_query(
                 child_fpga_image_attribute
             )
         )

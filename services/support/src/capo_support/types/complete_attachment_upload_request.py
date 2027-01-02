@@ -20,13 +20,13 @@ class CompleteAttachmentUploadRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompleteAttachmentUploadRequest) -> dict:
+def _serialize_aws_json_1_1(value: CompleteAttachmentUploadRequest) -> dict:
     out: dict = {}
     out["uploadId"] = value["upload_id"]
     import capo_support.types.completed_upload_list
 
     out["completedUploads"] = (
-        capo_support.types.completed_upload_list.serialize_aws_json_1_1(
+        capo_support.types.completed_upload_list._serialize_aws_json_1_1(
             value["completed_uploads"]
         )
     )

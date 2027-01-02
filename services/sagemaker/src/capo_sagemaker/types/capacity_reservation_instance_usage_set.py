@@ -11,7 +11,7 @@ CapacityReservationInstanceUsageSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CapacityReservationInstanceUsageSet:
+def _deserialize_aws_json_1_1(data: list) -> CapacityReservationInstanceUsageSet:
     import capo_sagemaker.types.capacity_reservation_instance_usage
 
     out: CapacityReservationInstanceUsageSet = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CapacityReservationInstanceUsageSet:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.capacity_reservation_instance_usage.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_instance_usage._deserialize_aws_json_1_1(
                 item
             )
         )

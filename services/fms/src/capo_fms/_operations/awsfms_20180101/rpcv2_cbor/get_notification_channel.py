@@ -29,15 +29,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalErrorException":
-            raise capo_fms.errors.internal_error_exception.InternalErrorException.from_cbor(
+            raise capo_fms.errors.internal_error_exception.InternalErrorException._from_cbor(
                 data, message, response=response
             )
         case "InvalidOperationException":
-            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException.from_cbor(
+            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse:
-    out: capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse = capo_fms.types.get_notification_channel_response.deserialize_cbor(
+    out: capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse = capo_fms.types.get_notification_channel_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -56,7 +56,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse:
-    out: capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse = capo_fms.types.get_notification_channel_response.deserialize_cbor(
+    out: capo_fms.types.get_notification_channel_response.GetNotificationChannelResponse = capo_fms.types.get_notification_channel_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_fms.types.get_notification_channel_request.serialize_cbor(input_)
+        capo_fms.types.get_notification_channel_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

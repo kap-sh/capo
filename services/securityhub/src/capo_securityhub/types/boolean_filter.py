@@ -14,14 +14,14 @@ class BooleanFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanFilter) -> dict:
+def _serialize_json(value: BooleanFilter) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> BooleanFilter:
+def _deserialize_json(data: dict) -> BooleanFilter:
     out: BooleanFilter = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

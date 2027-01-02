@@ -17,12 +17,12 @@ class ListPublicKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPublicKeysResponse:
+def _deserialize_json(data: dict) -> ListPublicKeysResponse:
     out: ListPublicKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("publicKeys") is not None:
         import capo_ivs_realtime.types.public_key_list
 
-        out["public_keys"] = capo_ivs_realtime.types.public_key_list.deserialize_json(
+        out["public_keys"] = capo_ivs_realtime.types.public_key_list._deserialize_json(
             data["publicKeys"]
         )
     else:

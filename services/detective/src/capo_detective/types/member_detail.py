@@ -64,7 +64,7 @@ class MemberDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberDetail:
+def _deserialize_json(data: dict) -> MemberDetail:
     out: MemberDetail = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -79,27 +79,27 @@ def deserialize_json(data: dict) -> MemberDetail:
     if data.get("Status") is not None:
         import capo_detective.types.member_status
 
-        out["status"] = capo_detective.types.member_status.deserialize_json(
+        out["status"] = capo_detective.types.member_status._deserialize_json(
             data["Status"]
         )
     if data.get("DisabledReason") is not None:
         import capo_detective.types.member_disabled_reason
 
         out["disabled_reason"] = (
-            capo_detective.types.member_disabled_reason.deserialize_json(
+            capo_detective.types.member_disabled_reason._deserialize_json(
                 data["DisabledReason"]
             )
         )
     if data.get("InvitedTime") is not None:
         import capo_detective.types.timestamp
 
-        out["invited_time"] = capo_detective.types.timestamp.deserialize_json(
+        out["invited_time"] = capo_detective.types.timestamp._deserialize_json(
             data["InvitedTime"]
         )
     if data.get("UpdatedTime") is not None:
         import capo_detective.types.timestamp
 
-        out["updated_time"] = capo_detective.types.timestamp.deserialize_json(
+        out["updated_time"] = capo_detective.types.timestamp._deserialize_json(
             data["UpdatedTime"]
         )
     if data.get("VolumeUsageInBytes") is not None:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> MemberDetail:
         import capo_detective.types.timestamp
 
         out["volume_usage_updated_time"] = (
-            capo_detective.types.timestamp.deserialize_json(
+            capo_detective.types.timestamp._deserialize_json(
                 data["VolumeUsageUpdatedTime"]
             )
         )
@@ -118,21 +118,21 @@ def deserialize_json(data: dict) -> MemberDetail:
         import capo_detective.types.timestamp
 
         out["percent_of_graph_utilization_updated_time"] = (
-            capo_detective.types.timestamp.deserialize_json(
+            capo_detective.types.timestamp._deserialize_json(
                 data["PercentOfGraphUtilizationUpdatedTime"]
             )
         )
     if data.get("InvitationType") is not None:
         import capo_detective.types.invitation_type
 
-        out["invitation_type"] = capo_detective.types.invitation_type.deserialize_json(
+        out["invitation_type"] = capo_detective.types.invitation_type._deserialize_json(
             data["InvitationType"]
         )
     if data.get("VolumeUsageByDatasourcePackage") is not None:
         import capo_detective.types.volume_usage_by_datasource_package
 
         out["volume_usage_by_datasource_package"] = (
-            capo_detective.types.volume_usage_by_datasource_package.deserialize_json(
+            capo_detective.types.volume_usage_by_datasource_package._deserialize_json(
                 data["VolumeUsageByDatasourcePackage"]
             )
         )
@@ -140,14 +140,14 @@ def deserialize_json(data: dict) -> MemberDetail:
         import capo_detective.types.datasource_package_ingest_states
 
         out["datasource_package_ingest_states"] = (
-            capo_detective.types.datasource_package_ingest_states.deserialize_json(
+            capo_detective.types.datasource_package_ingest_states._deserialize_json(
                 data["DatasourcePackageIngestStates"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemberDetail) -> dict[str, Any]:
+def _redact_sensitive(value: MemberDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

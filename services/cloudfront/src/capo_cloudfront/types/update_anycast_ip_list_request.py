@@ -26,17 +26,19 @@ class UpdateAnycastIpListRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateAnycastIpListRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: UpdateAnycastIpListRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     if "ip_address_type" in value:
         import capo_cloudfront.types.ip_address_type
 
-        capo_cloudfront.types.ip_address_type.serialize_xml(
+        capo_cloudfront.types.ip_address_type._serialize_xml(
             value["ip_address_type"], el, "IpAddressType"
         )
     if "ipam_cidr_configs" in value:
         import capo_cloudfront.types.ipam_cidr_config_list
 
-        capo_cloudfront.types.ipam_cidr_config_list.serialize_xml(
+        capo_cloudfront.types.ipam_cidr_config_list._serialize_xml(
             value["ipam_cidr_configs"], el, "IpamCidrConfigs"
         )

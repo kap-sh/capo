@@ -36,14 +36,14 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     out["DatasetName"] = value["dataset_name"]
     if "dataset_type" in value:
         import capo_comprehend.types.dataset_type
 
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_aws_json_1_1(
+        out["DatasetType"] = capo_comprehend.types.dataset_type._serialize_aws_json_1_1(
             value["dataset_type"]
         )
     if "description" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     import capo_comprehend.types.dataset_input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehend.types.dataset_input_data_config.serialize_aws_json_1_1(
+        capo_comprehend.types.dataset_input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
@@ -60,21 +60,21 @@ def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDatasetRequest) -> dict:
+def _serialize_cbor(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     out["DatasetName"] = value["dataset_name"]
     if "dataset_type" in value:
         import capo_comprehend.types.dataset_type
 
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_cbor(
+        out["DatasetType"] = capo_comprehend.types.dataset_type._serialize_cbor(
             value["dataset_type"]
         )
     if "description" in value:
@@ -82,7 +82,7 @@ def serialize_cbor(value: CreateDatasetRequest) -> dict:
     import capo_comprehend.types.dataset_input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehend.types.dataset_input_data_config.serialize_cbor(
+        capo_comprehend.types.dataset_input_data_config._serialize_cbor(
             value["input_data_config"]
         )
     )
@@ -91,5 +91,5 @@ def serialize_cbor(value: CreateDatasetRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     return out

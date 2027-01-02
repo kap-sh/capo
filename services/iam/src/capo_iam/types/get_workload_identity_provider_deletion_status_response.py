@@ -19,7 +19,9 @@ class GetWorkloadIdentityProviderDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetWorkloadIdentityProviderDeletionStatusResponse:
+def _deserialize_query(
+    el: Element,
+) -> GetWorkloadIdentityProviderDeletionStatusResponse:
     out: GetWorkloadIdentityProviderDeletionStatusResponse = {}  # type: ignore[typeddict-item]
     child_workload_identity_provider_arn = el.find("WorkloadIdentityProviderArn")
     if child_workload_identity_provider_arn is not None:
@@ -32,7 +34,7 @@ def deserialize_query(el: Element) -> GetWorkloadIdentityProviderDeletionStatusR
     if child_status is not None:
         import capo_iam.types.deletion_task_status_type
 
-        out["status"] = capo_iam.types.deletion_task_status_type.deserialize_query(
+        out["status"] = capo_iam.types.deletion_task_status_type._deserialize_query(
             child_status
         )
     else:

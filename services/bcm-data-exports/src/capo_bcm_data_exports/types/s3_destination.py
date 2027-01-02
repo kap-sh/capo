@@ -28,7 +28,7 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Destination) -> dict:
+def _serialize_aws_json_1_1(value: S3Destination) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     if "s3_bucket_owner" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: S3Destination) -> dict:
     import capo_bcm_data_exports.types.s3_output_configurations
 
     out["S3OutputConfigurations"] = (
-        capo_bcm_data_exports.types.s3_output_configurations.serialize_aws_json_1_1(
+        capo_bcm_data_exports.types.s3_output_configurations._serialize_aws_json_1_1(
             value["s3_output_configurations"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Destination:
+def _deserialize_aws_json_1_1(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Destination:
         import capo_bcm_data_exports.types.s3_output_configurations
 
         out["s3_output_configurations"] = (
-            capo_bcm_data_exports.types.s3_output_configurations.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.s3_output_configurations._deserialize_aws_json_1_1(
                 data["S3OutputConfigurations"]
             )
         )

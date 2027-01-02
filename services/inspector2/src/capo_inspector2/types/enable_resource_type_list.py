@@ -11,5 +11,5 @@ EnableResourceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableResourceTypeList) -> list:
+def _serialize_json(value: EnableResourceTypeList) -> list:
     return list(value)

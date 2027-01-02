@@ -11,21 +11,21 @@ RegionStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegionStatusList:
+def _deserialize_json(data: list) -> RegionStatusList:
     import capo_resource_explorer_2.types.region_status
 
     out: RegionStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_explorer_2.types.region_status.deserialize_json(item))
+        out.append(capo_resource_explorer_2.types.region_status._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RegionStatusList) -> list[Any]:
+def _redact_sensitive(value: RegionStatusList) -> list[Any]:
     import capo_resource_explorer_2.types.region_status
 
     return [
-        capo_resource_explorer_2.types.region_status.redact_sensitive(item)
+        capo_resource_explorer_2.types.region_status._redact_sensitive(item)
         for item in value
     ]

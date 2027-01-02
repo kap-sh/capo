@@ -18,7 +18,7 @@ class UnsuccessfulItemError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulItemError:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulItemError:
     out: UnsuccessfulItemError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

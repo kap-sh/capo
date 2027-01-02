@@ -32,7 +32,7 @@ class ListModelMonitorExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelMonitorExecutionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListModelMonitorExecutionsRequest) -> dict:
     out: dict = {}
     if "model_monitor_config_name_or_arn" in value:
         out["ModelMonitorConfigNameOrArn"] = value["model_monitor_config_name_or_arn"]
@@ -40,20 +40,20 @@ def serialize_aws_json_1_1(value: ListModelMonitorExecutionsRequest) -> dict:
         import capo_sagemaker.types.model_monitor_execution_status
 
         out["StatusEquals"] = (
-            capo_sagemaker.types.model_monitor_execution_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_execution_status._serialize_aws_json_1_1(
                 value["status_equals"]
             )
         )
     if "scheduled_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["ScheduledAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["ScheduledAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["scheduled_after"]
         )
     if "scheduled_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["ScheduledBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["ScheduledBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["scheduled_before"]
         )
     if "next_token" in value:

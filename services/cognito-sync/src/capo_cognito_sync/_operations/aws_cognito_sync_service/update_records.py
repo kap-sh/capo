@@ -40,39 +40,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException.from_json(
+            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidLambdaFunctionOutputException":
-            raise capo_cognito_sync.errors.invalid_lambda_function_output_exception.InvalidLambdaFunctionOutputException.from_json(
+            raise capo_cognito_sync.errors.invalid_lambda_function_output_exception.InvalidLambdaFunctionOutputException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "LambdaThrottledException":
-            raise capo_cognito_sync.errors.lambda_throttled_exception.LambdaThrottledException.from_json(
+            raise capo_cognito_sync.errors.lambda_throttled_exception.LambdaThrottledException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cognito_sync.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_cognito_sync.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_cognito_sync.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_cognito_sync.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -83,7 +83,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.update_records_response.UpdateRecordsResponse:
     out: capo_cognito_sync.types.update_records_response.UpdateRecordsResponse = (
-        capo_cognito_sync.types.update_records_response.deserialize_json(
+        capo_cognito_sync.types.update_records_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -94,7 +94,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.update_records_response.UpdateRecordsResponse:
     out: capo_cognito_sync.types.update_records_response.UpdateRecordsResponse = (
-        capo_cognito_sync.types.update_records_response.deserialize_json(
+        capo_cognito_sync.types.update_records_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -153,7 +153,7 @@ def build_request(
     if "client_context" in input_:
         headers["x-amz-Client-Context"] = input_["client_context"]
     body: bytes | None = json.dumps(
-        capo_cognito_sync.types.update_records_request.serialize_json(input_),
+        capo_cognito_sync.types.update_records_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -11,18 +11,18 @@ MalaysiaServiceTaxCodesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MalaysiaServiceTaxCodesList) -> list:
+def _serialize_json(value: MalaysiaServiceTaxCodesList) -> list:
     import capo_taxsettings.types.malaysia_service_tax_code
 
     out: list = []
     for item in value:
         out.append(
-            capo_taxsettings.types.malaysia_service_tax_code.serialize_json(item)
+            capo_taxsettings.types.malaysia_service_tax_code._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MalaysiaServiceTaxCodesList:
+def _deserialize_json(data: list) -> MalaysiaServiceTaxCodesList:
     import capo_taxsettings.types.malaysia_service_tax_code
 
     out: MalaysiaServiceTaxCodesList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MalaysiaServiceTaxCodesList:
         if item is None:
             continue
         out.append(
-            capo_taxsettings.types.malaysia_service_tax_code.deserialize_json(item)
+            capo_taxsettings.types.malaysia_service_tax_code._deserialize_json(item)
         )
     return out

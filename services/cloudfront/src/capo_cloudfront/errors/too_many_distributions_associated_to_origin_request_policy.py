@@ -17,7 +17,7 @@ class TooManyDistributionsAssociatedToOriginRequestPolicy_(TypedDict, closed=Tru
 
 
 # --- restXml ser/de ---
-def deserialize_xml(
+def _deserialize_xml(
     el: Element,
 ) -> TooManyDistributionsAssociatedToOriginRequestPolicy_:
     out: TooManyDistributionsAssociatedToOriginRequestPolicy_ = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,7 @@ class TooManyDistributionsAssociatedToOriginRequestPolicy(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyDistributionsAssociatedToOriginRequestPolicy":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

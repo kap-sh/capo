@@ -16,14 +16,14 @@ class ListRegionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRegionsResponse:
+def _deserialize_json(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Regions") is not None:
         import capo_account.types.region_opt_list
 
-        out["regions"] = capo_account.types.region_opt_list.deserialize_json(
+        out["regions"] = capo_account.types.region_opt_list._deserialize_json(
             data["Regions"]
         )
     return out

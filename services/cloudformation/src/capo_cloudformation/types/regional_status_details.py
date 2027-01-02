@@ -15,7 +15,7 @@ RegionalStatusDetails: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegionalStatusDetails:
+def _deserialize_query(el: Element) -> RegionalStatusDetails:
     out: RegionalStatusDetails = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,14 +25,14 @@ def deserialize_query(el: Element) -> RegionalStatusDetails:
         key = str(key_element.text or "")
         import capo_cloudformation.types.regional_status_detail
 
-        value = capo_cloudformation.types.regional_status_detail.deserialize_query(
+        value = capo_cloudformation.types.regional_status_detail._deserialize_query(
             value_element
         )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RegionalStatusDetails:
+def _deserialize_query_flat(parent: Element, tag: str) -> RegionalStatusDetails:
     out: RegionalStatusDetails = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -42,7 +42,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> RegionalStatusDetails:
         key = str(key_element.text or "")
         import capo_cloudformation.types.regional_status_detail
 
-        value = capo_cloudformation.types.regional_status_detail.deserialize_query(
+        value = capo_cloudformation.types.regional_status_detail._deserialize_query(
             value_element
         )
         out[key] = value

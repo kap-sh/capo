@@ -16,22 +16,22 @@ class NotStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotStatement) -> dict:
+def _serialize_aws_json_1_1(value: NotStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.statement
 
-    out["Statement"] = capo_wafv2.types.statement.serialize_aws_json_1_1(
+    out["Statement"] = capo_wafv2.types.statement._serialize_aws_json_1_1(
         value["statement"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotStatement:
+def _deserialize_aws_json_1_1(data: dict) -> NotStatement:
     out: NotStatement = {}  # type: ignore[typeddict-item]
     if data.get("Statement") is not None:
         import capo_wafv2.types.statement
 
-        out["statement"] = capo_wafv2.types.statement.deserialize_aws_json_1_1(
+        out["statement"] = capo_wafv2.types.statement._deserialize_aws_json_1_1(
             data["Statement"]
         )
     else:

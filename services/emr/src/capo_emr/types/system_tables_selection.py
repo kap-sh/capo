@@ -14,23 +14,23 @@ class SystemTablesSelection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTablesSelection) -> dict:
+def _serialize_aws_json_1_1(value: SystemTablesSelection) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_emr.types.system_tables_mode
 
-        out["Mode"] = capo_emr.types.system_tables_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_emr.types.system_tables_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SystemTablesSelection:
+def _deserialize_aws_json_1_1(data: dict) -> SystemTablesSelection:
     out: SystemTablesSelection = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_emr.types.system_tables_mode
 
-        out["mode"] = capo_emr.types.system_tables_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_emr.types.system_tables_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     return out

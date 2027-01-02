@@ -18,7 +18,7 @@ class RegionalStages(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegionalStages:
+def _deserialize_query(el: Element) -> RegionalStages:
     out: RegionalStages = {}  # type: ignore[typeddict-item]
     child_regional_stack_instances_deployment = el.find(
         "RegionalStackInstancesDeployment"
@@ -27,7 +27,7 @@ def deserialize_query(el: Element) -> RegionalStages:
         import capo_cloudformation.types.regional_stack_instances_deployment
 
         out["regional_stack_instances_deployment"] = (
-            capo_cloudformation.types.regional_stack_instances_deployment.deserialize_query(
+            capo_cloudformation.types.regional_stack_instances_deployment._deserialize_query(
                 child_regional_stack_instances_deployment
             )
         )

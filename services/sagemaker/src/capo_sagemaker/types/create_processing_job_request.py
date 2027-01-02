@@ -59,13 +59,13 @@ class CreateProcessingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
     out: dict = {}
     if "processing_inputs" in value:
         import capo_sagemaker.types.processing_inputs
 
         out["ProcessingInputs"] = (
-            capo_sagemaker.types.processing_inputs.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_inputs._serialize_aws_json_1_1(
                 value["processing_inputs"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.processing_output_config
 
         out["ProcessingOutputConfig"] = (
-            capo_sagemaker.types.processing_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_output_config._serialize_aws_json_1_1(
                 value["processing_output_config"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.processing_resources
 
         out["ProcessingResources"] = (
-            capo_sagemaker.types.processing_resources.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_resources._serialize_aws_json_1_1(
                 value["processing_resources"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.processing_stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.processing_stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.app_specification
 
         out["AppSpecification"] = (
-            capo_sagemaker.types.app_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.app_specification._serialize_aws_json_1_1(
                 value["app_specification"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.processing_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.processing_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
         import capo_sagemaker.types.network_config
 
         out["NetworkConfig"] = (
-            capo_sagemaker.types.network_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.network_config._serialize_aws_json_1_1(
                 value["network_config"]
             )
         )
@@ -124,14 +124,14 @@ def serialize_aws_json_1_1(value: CreateProcessingJobRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "experiment_config" in value:
         import capo_sagemaker.types.experiment_config
 
         out["ExperimentConfig"] = (
-            capo_sagemaker.types.experiment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_config._serialize_aws_json_1_1(
                 value["experiment_config"]
             )
         )

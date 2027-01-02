@@ -20,7 +20,7 @@ class ApiCall(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiCall:
+def _deserialize_json(data: dict) -> ApiCall:
     out: ApiCall = {}  # type: ignore[typeddict-item]
     if data.get("operation") is not None:
         out["operation"] = data["operation"]

@@ -45,7 +45,7 @@ class AssociationExecutionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationExecutionTarget:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationExecutionTarget:
     out: AssociationExecutionTarget = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationExecutionTarget:
     if data.get("LastExecutionDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_execution_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_execution_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastExecutionDate"]
         )
     if data.get("OutputSource") is not None:
         import capo_ssm.types.output_source
 
-        out["output_source"] = capo_ssm.types.output_source.deserialize_aws_json_1_1(
+        out["output_source"] = capo_ssm.types.output_source._deserialize_aws_json_1_1(
             data["OutputSource"]
         )
     return out

@@ -73,7 +73,7 @@ class GetCommandInvocationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationResult:
     out: GetCommandInvocationResult = {}  # type: ignore[typeddict-item]
     if data.get("CommandId") is not None:
         out["command_id"] = data["CommandId"]
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationResult:
         import capo_ssm.types.command_invocation_status
 
         out["status"] = (
-            capo_ssm.types.command_invocation_status.deserialize_aws_json_1_1(
+            capo_ssm.types.command_invocation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationResult:
         import capo_ssm.types.cloud_watch_output_config
 
         out["cloud_watch_output_config"] = (
-            capo_ssm.types.cloud_watch_output_config.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._deserialize_aws_json_1_1(
                 data["CloudWatchOutputConfig"]
             )
         )

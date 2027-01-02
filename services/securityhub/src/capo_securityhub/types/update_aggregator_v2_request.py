@@ -21,14 +21,14 @@ class UpdateAggregatorV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAggregatorV2Request) -> dict:
+def _serialize_json(value: UpdateAggregatorV2Request) -> dict:
     out: dict = {}
     if "region_linking_mode" in value:
         out["RegionLinkingMode"] = value["region_linking_mode"]
     if "linked_regions" in value:
         import capo_securityhub.types.string_list
 
-        out["LinkedRegions"] = capo_securityhub.types.string_list.serialize_json(
+        out["LinkedRegions"] = capo_securityhub.types.string_list._serialize_json(
             value["linked_regions"]
         )
     return out

@@ -43,7 +43,7 @@ class S3DestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
     out: S3DestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("RoleARN") is not None:
         out["role_arn"] = data["RoleARN"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
         import capo_firehose.types.buffering_hints
 
         out["buffering_hints"] = (
-            capo_firehose.types.buffering_hints.deserialize_aws_json_1_1(
+            capo_firehose.types.buffering_hints._deserialize_aws_json_1_1(
                 data["BufferingHints"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
         import capo_firehose.types.compression_format
 
         out["compression_format"] = (
-            capo_firehose.types.compression_format.deserialize_aws_json_1_1(
+            capo_firehose.types.compression_format._deserialize_aws_json_1_1(
                 data["CompressionFormat"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
         import capo_firehose.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_firehose.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptions"]
             )
         )

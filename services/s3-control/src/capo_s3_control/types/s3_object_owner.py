@@ -22,7 +22,7 @@ class S3ObjectOwner(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3ObjectOwner, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3ObjectOwner, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "id" in value:
         SubElement(el, "ID").text = str(value["id"])
@@ -30,7 +30,7 @@ def serialize_xml(value: S3ObjectOwner, parent: Element, tag: str) -> None:
         SubElement(el, "DisplayName").text = str(value["display_name"])
 
 
-def deserialize_xml(el: Element) -> S3ObjectOwner:
+def _deserialize_xml(el: Element) -> S3ObjectOwner:
     out: S3ObjectOwner = {}  # type: ignore[typeddict-item]
     child_id = el.find("ID")
     if child_id is not None:

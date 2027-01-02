@@ -14,24 +14,24 @@ class ServiceAccessSecurityGroups(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceAccessSecurityGroups) -> dict:
+def _serialize_aws_json_1_0(value: ServiceAccessSecurityGroups) -> dict:
     out: dict = {}
     if "security_groups" in value:
         import capo_evs.types.security_groups
 
-        out["securityGroups"] = capo_evs.types.security_groups.serialize_aws_json_1_0(
+        out["securityGroups"] = capo_evs.types.security_groups._serialize_aws_json_1_0(
             value["security_groups"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServiceAccessSecurityGroups:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceAccessSecurityGroups:
     out: ServiceAccessSecurityGroups = {}  # type: ignore[typeddict-item]
     if data.get("securityGroups") is not None:
         import capo_evs.types.security_groups
 
         out["security_groups"] = (
-            capo_evs.types.security_groups.deserialize_aws_json_1_0(
+            capo_evs.types.security_groups._deserialize_aws_json_1_0(
                 data["securityGroups"]
             )
         )

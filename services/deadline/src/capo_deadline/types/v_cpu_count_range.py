@@ -18,7 +18,7 @@ class VCpuCountRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VCpuCountRange) -> dict:
+def _serialize_json(value: VCpuCountRange) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     if "max" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: VCpuCountRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VCpuCountRange:
+def _deserialize_json(data: dict) -> VCpuCountRange:
     out: VCpuCountRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

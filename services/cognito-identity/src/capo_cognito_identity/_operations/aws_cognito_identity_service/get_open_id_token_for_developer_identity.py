@@ -40,31 +40,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DeveloperUserAlreadyRegisteredException":
-            raise capo_cognito_identity.errors.developer_user_already_registered_exception.DeveloperUserAlreadyRegisteredException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.developer_user_already_registered_exception.DeveloperUserAlreadyRegisteredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_cognito_identity.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_identity.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_identity.errors.not_authorized_exception.NotAuthorizedException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.not_authorized_exception.NotAuthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_cognito_identity.errors.resource_conflict_exception.ResourceConflictException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.resource_conflict_exception.ResourceConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_identity.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_identity.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_cognito_identity.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -74,7 +74,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse:
-    out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.deserialize_aws_json_1_1(
+    out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -83,7 +83,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse:
-    out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.deserialize_aws_json_1_1(
+    out: capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.GetOpenIdTokenForDeveloperIdentityResponse = capo_cognito_identity.types.get_open_id_token_for_developer_identity_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
         "AWSCognitoIdentityService.GetOpenIdTokenForDeveloperIdentity"
     )
     body: bytes | None = json.dumps(
-        capo_cognito_identity.types.get_open_id_token_for_developer_identity_input.serialize_aws_json_1_1(
+        capo_cognito_identity.types.get_open_id_token_for_developer_identity_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

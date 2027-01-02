@@ -21,13 +21,13 @@ class CreditDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CreditDetails:
     out: CreditDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedAmount") is not None:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["allocated_amount"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["AllocatedAmount"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditDetails:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["issued_amount"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["IssuedAmount"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditDetails:
         import capo_partnercentral_benefits.types.credit_codes
 
         out["codes"] = (
-            capo_partnercentral_benefits.types.credit_codes.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.credit_codes._deserialize_aws_json_1_0(
                 data["Codes"]
             )
         )

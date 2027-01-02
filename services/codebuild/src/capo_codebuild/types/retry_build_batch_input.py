@@ -22,7 +22,7 @@ class RetryBuildBatchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetryBuildBatchInput) -> dict:
+def _serialize_aws_json_1_1(value: RetryBuildBatchInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: RetryBuildBatchInput) -> dict:
         import capo_codebuild.types.retry_build_batch_type
 
         out["retryType"] = (
-            capo_codebuild.types.retry_build_batch_type.serialize_aws_json_1_1(
+            capo_codebuild.types.retry_build_batch_type._serialize_aws_json_1_1(
                 value["retry_type"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: RetryBuildBatchInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryBuildBatchInput) -> dict:
+def _serialize_cbor(value: RetryBuildBatchInput) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -49,7 +49,7 @@ def serialize_cbor(value: RetryBuildBatchInput) -> dict:
     if "retry_type" in value:
         import capo_codebuild.types.retry_build_batch_type
 
-        out["retryType"] = capo_codebuild.types.retry_build_batch_type.serialize_cbor(
+        out["retryType"] = capo_codebuild.types.retry_build_batch_type._serialize_cbor(
             value["retry_type"]
         )
     return out

@@ -7,5 +7,5 @@ TestRunSourceEventType: TypeAlias = Literal["ALARM",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestRunSourceEventType:
+def _deserialize_json(data: str) -> TestRunSourceEventType:
     return cast(TestRunSourceEventType, data)

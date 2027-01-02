@@ -23,7 +23,7 @@ class CreateAccessGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAccessGroupInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateAccessGroupInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -33,5 +33,5 @@ def serialize_aws_json_1_0(value: CreateAccessGroupInput) -> dict:
     if "tags" in value:
         import capo_coda.types.tag_map
 
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
+        out["Tags"] = capo_coda.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out

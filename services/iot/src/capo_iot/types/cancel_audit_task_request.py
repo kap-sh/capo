@@ -14,6 +14,6 @@ class CancelAuditTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelAuditTaskRequest) -> dict:
+def _serialize_json(value: CancelAuditTaskRequest) -> dict:
     out: dict = {}
     return out

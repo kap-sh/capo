@@ -16,13 +16,13 @@ class LocalNavigationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalNavigationConfiguration) -> dict:
+def _serialize_json(value: LocalNavigationConfiguration) -> dict:
     out: dict = {}
     out["TargetSheetId"] = value["target_sheet_id"]
     return out
 
 
-def deserialize_json(data: dict) -> LocalNavigationConfiguration:
+def _deserialize_json(data: dict) -> LocalNavigationConfiguration:
     out: LocalNavigationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetSheetId") is not None:
         out["target_sheet_id"] = data["TargetSheetId"]

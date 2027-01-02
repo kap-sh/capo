@@ -17,7 +17,7 @@ class UrlReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UrlReference:
+def _deserialize_json(data: dict) -> UrlReference:
     out: UrlReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

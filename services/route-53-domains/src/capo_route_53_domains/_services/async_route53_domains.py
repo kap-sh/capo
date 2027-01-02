@@ -224,7 +224,7 @@ class AsyncRoute53DomainsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRoute53DomainsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -317,11 +317,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_request
 
-            return capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_request.redact_sensitive(
+            return capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptDomainTransferFromAnotherAwsAccount", redact_input=_redact_input
@@ -390,7 +390,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDelegationSignerToDomain")
         )
         input_: capo_route_53_domains.types.associate_delegation_signer_to_domain_request.AssociateDelegationSignerToDomainRequest = {
@@ -451,7 +451,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelDomainTransferToAnotherAwsAccount"),
         )
@@ -516,7 +516,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckDomainAvailability")
         )
         input_: capo_route_53_domains.types.check_domain_availability_request.CheckDomainAvailabilityRequest = {
@@ -587,11 +587,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.check_domain_transferability_request
 
-            return capo_route_53_domains.types.check_domain_transferability_request.redact_sensitive(
+            return capo_route_53_domains.types.check_domain_transferability_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CheckDomainTransferability", redact_input=_redact_input),
         )
@@ -655,7 +655,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_route_53_domains.types.delete_domain_request.DeleteDomainRequest = {
@@ -717,7 +717,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTagsForDomain")
         )
         input_: capo_route_53_domains.types.delete_tags_for_domain_request.DeleteTagsForDomainRequest = {
@@ -777,7 +777,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDomainAutoRenew")
         )
         input_: capo_route_53_domains.types.disable_domain_auto_renew_request.DisableDomainAutoRenewRequest = {
@@ -839,7 +839,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDomainTransferLock")
         )
         input_: capo_route_53_domains.types.disable_domain_transfer_lock_request.DisableDomainTransferLockRequest = {
@@ -903,7 +903,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateDelegationSignerFromDomain")
         )
         input_: capo_route_53_domains.types.disassociate_delegation_signer_from_domain_request.DisassociateDelegationSignerFromDomainRequest = {
@@ -964,7 +964,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDomainAutoRenew")
         )
         input_: capo_route_53_domains.types.enable_domain_auto_renew_request.EnableDomainAutoRenewRequest = {
@@ -1026,7 +1026,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDomainTransferLock")
         )
         input_: capo_route_53_domains.types.enable_domain_transfer_lock_request.EnableDomainTransferLockRequest = {
@@ -1088,7 +1088,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContactReachabilityStatus")
         )
         input_: capo_route_53_domains.types.get_contact_reachability_status_request.GetContactReachabilityStatusRequest = {}
@@ -1154,13 +1154,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.get_domain_detail_response
 
-            return (
-                capo_route_53_domains.types.get_domain_detail_response.redact_sensitive(
-                    output
-                )
+            return capo_route_53_domains.types.get_domain_detail_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDomainDetail", redact_output=_redact_output),
         )
@@ -1223,7 +1221,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainPrices")
         )
         input_: capo_route_53_domains.types.get_domain_prices_request.GetDomainPricesRequest = {
@@ -1291,7 +1289,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainSuggestions")
         )
         input_: capo_route_53_domains.types.get_domain_suggestions_request.GetDomainSuggestionsRequest = {
@@ -1353,7 +1351,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperationDetail")
         )
         input_: capo_route_53_domains.types.get_operation_detail_request.GetOperationDetailRequest = {
@@ -1423,7 +1421,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_route_53_domains.types.list_domains_request.ListDomainsRequest = {}
@@ -1541,7 +1539,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOperations")
         )
         input_: capo_route_53_domains.types.list_operations_request.ListOperationsRequest = {}
@@ -1662,7 +1660,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrices")
         )
         input_: capo_route_53_domains.types.list_prices_request.ListPricesRequest = {}
@@ -1752,7 +1750,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForDomain")
         )
         input_: capo_route_53_domains.types.list_tags_for_domain_request.ListTagsForDomainRequest = {
@@ -1813,7 +1811,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PushDomain")
         )
         input_: capo_route_53_domains.types.push_domain_request.PushDomainRequest = {
@@ -1918,11 +1916,13 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.register_domain_request
 
-            return capo_route_53_domains.types.register_domain_request.redact_sensitive(
-                input_
+            return (
+                capo_route_53_domains.types.register_domain_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterDomain", redact_input=_redact_input),
         )
@@ -2005,7 +2005,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectDomainTransferFromAnotherAwsAccount"),
         )
@@ -2076,7 +2076,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RenewDomain")
         )
         input_: capo_route_53_domains.types.renew_domain_request.RenewDomainRequest = {
@@ -2149,11 +2149,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.resend_contact_reachability_email_response
 
-            return capo_route_53_domains.types.resend_contact_reachability_email_response.redact_sensitive(
+            return capo_route_53_domains.types.resend_contact_reachability_email_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ResendContactReachabilityEmail", redact_output=_redact_output
@@ -2213,7 +2213,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResendOperationAuthorization")
         )
         input_: capo_route_53_domains.types.resend_operation_authorization_request.ResendOperationAuthorizationRequest = {
@@ -2276,7 +2276,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDomain")
         )
         input_: capo_route_53_domains.types.restore_domain_request.RestoreDomainRequest = {
@@ -2343,11 +2343,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.retrieve_domain_auth_code_response
 
-            return capo_route_53_domains.types.retrieve_domain_auth_code_response.redact_sensitive(
+            return capo_route_53_domains.types.retrieve_domain_auth_code_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RetrieveDomainAuthCode", redact_output=_redact_output),
         )
@@ -2462,11 +2462,13 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.transfer_domain_request
 
-            return capo_route_53_domains.types.transfer_domain_request.redact_sensitive(
-                input_
+            return (
+                capo_route_53_domains.types.transfer_domain_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TransferDomain", redact_input=_redact_input),
         )
@@ -2562,11 +2564,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.transfer_domain_to_another_aws_account_response
 
-            return capo_route_53_domains.types.transfer_domain_to_another_aws_account_response.redact_sensitive(
+            return capo_route_53_domains.types.transfer_domain_to_another_aws_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TransferDomainToAnotherAwsAccount", redact_output=_redact_output
@@ -2655,11 +2657,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.update_domain_contact_request
 
-            return capo_route_53_domains.types.update_domain_contact_request.redact_sensitive(
+            return capo_route_53_domains.types.update_domain_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDomainContact", redact_input=_redact_input),
         )
@@ -2742,7 +2744,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainContactPrivacy")
         )
         input_: capo_route_53_domains.types.update_domain_contact_privacy_request.UpdateDomainContactPrivacyRequest = {
@@ -2823,11 +2825,11 @@ class AsyncRoute53DomainsClient:
         ) -> dict[str, Any]:
             import capo_route_53_domains.types.update_domain_nameservers_request
 
-            return capo_route_53_domains.types.update_domain_nameservers_request.redact_sensitive(
+            return capo_route_53_domains.types.update_domain_nameservers_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDomainNameservers", redact_input=_redact_input),
         )
@@ -2893,7 +2895,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTagsForDomain")
         )
         input_: capo_route_53_domains.types.update_tags_for_domain_request.UpdateTagsForDomainRequest = {
@@ -2961,7 +2963,7 @@ class AsyncRoute53DomainsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ViewBilling")
         )
         input_: capo_route_53_domains.types.view_billing_request.ViewBillingRequest = {}

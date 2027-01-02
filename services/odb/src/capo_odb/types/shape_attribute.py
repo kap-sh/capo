@@ -9,9 +9,9 @@ ShapeAttribute: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ShapeAttribute) -> str:
+def _serialize_aws_json_1_0(value: ShapeAttribute) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ShapeAttribute:
+def _deserialize_aws_json_1_0(data: str) -> ShapeAttribute:
     return cast(ShapeAttribute, data)

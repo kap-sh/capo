@@ -9,9 +9,9 @@ BridgePlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgePlacement) -> str:
+def _serialize_json(value: BridgePlacement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BridgePlacement:
+def _deserialize_json(data: str) -> BridgePlacement:
     return cast(BridgePlacement, data)

@@ -26,7 +26,7 @@ class DescribeFlowLogsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeFlowLogsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,13 +35,13 @@ def serialize_ec2_query(
     if "filter" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filter"], pairs, f"{key_prefix}Filter"
         )
     if "flow_log_ids" in value:
         import capo_ec2.types.flow_log_id_list
 
-        capo_ec2.types.flow_log_id_list.serialize_ec2_query(
+        capo_ec2.types.flow_log_id_list._serialize_ec2_query(
             value["flow_log_ids"], pairs, f"{key_prefix}FlowLogId"
         )
     if "max_results" in value:

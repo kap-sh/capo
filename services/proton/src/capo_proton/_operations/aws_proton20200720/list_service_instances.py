@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_proton.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_proton.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_proton.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_proton.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_proton.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_proton.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_proton.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_proton.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_proton.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_proton.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_service_instances_output.ListServiceInstancesOutput:
     out: capo_proton.types.list_service_instances_output.ListServiceInstancesOutput = (
-        capo_proton.types.list_service_instances_output.deserialize_aws_json_1_0(
+        capo_proton.types.list_service_instances_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_service_instances_output.ListServiceInstancesOutput:
     out: capo_proton.types.list_service_instances_output.ListServiceInstancesOutput = (
-        capo_proton.types.list_service_instances_output.deserialize_aws_json_1_0(
+        capo_proton.types.list_service_instances_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AwsProton20200720.ListServiceInstances"
     body: bytes | None = json.dumps(
-        capo_proton.types.list_service_instances_input.serialize_aws_json_1_0(input_),
+        capo_proton.types.list_service_instances_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

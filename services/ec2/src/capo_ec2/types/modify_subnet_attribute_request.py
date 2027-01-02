@@ -54,14 +54,14 @@ class ModifySubnetAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifySubnetAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "assign_ipv6_address_on_creation" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["assign_ipv6_address_on_creation"],
             pairs,
             f"{key_prefix}AssignIpv6AddressOnCreation",
@@ -69,7 +69,7 @@ def serialize_ec2_query(
     if "map_public_ip_on_launch" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["map_public_ip_on_launch"], pairs, f"{key_prefix}MapPublicIpOnLaunch"
         )
     if "subnet_id" in value:
@@ -77,7 +77,7 @@ def serialize_ec2_query(
     if "map_customer_owned_ip_on_launch" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["map_customer_owned_ip_on_launch"],
             pairs,
             f"{key_prefix}MapCustomerOwnedIpOnLaunch",
@@ -92,13 +92,13 @@ def serialize_ec2_query(
     if "enable_dns64" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_dns64"], pairs, f"{key_prefix}EnableDns64"
         )
     if "private_dns_hostname_type_on_launch" in value:
         import capo_ec2.types.hostname_type
 
-        capo_ec2.types.hostname_type.serialize_ec2_query(
+        capo_ec2.types.hostname_type._serialize_ec2_query(
             value["private_dns_hostname_type_on_launch"],
             pairs,
             f"{key_prefix}PrivateDnsHostnameTypeOnLaunch",
@@ -106,7 +106,7 @@ def serialize_ec2_query(
     if "enable_resource_name_dns_a_record_on_launch" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_resource_name_dns_a_record_on_launch"],
             pairs,
             f"{key_prefix}EnableResourceNameDnsARecordOnLaunch",
@@ -114,7 +114,7 @@ def serialize_ec2_query(
     if "enable_resource_name_dns_aaaa_record_on_launch" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_resource_name_dns_aaaa_record_on_launch"],
             pairs,
             f"{key_prefix}EnableResourceNameDnsAAAARecordOnLaunch",
@@ -129,7 +129,7 @@ def serialize_ec2_query(
     if "disable_lni_at_device_index" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["disable_lni_at_device_index"],
             pairs,
             f"{key_prefix}DisableLniAtDeviceIndex",

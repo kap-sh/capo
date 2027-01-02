@@ -410,7 +410,7 @@ class resiliencehubv2Client:
         self.iam_service_resource = IamServiceResource(self)
         self.iam_system_resource = IamSystemResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[resiliencehubv2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -486,7 +486,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssertion")
         )
         input_: capo_resiliencehubv2.types.create_assertion_request.CreateAssertionRequest = {
@@ -546,13 +546,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_input_source_request
 
-            return (
-                capo_resiliencehubv2.types.create_input_source_request.redact_sensitive(
-                    input_
-                )
+            return capo_resiliencehubv2.types.create_input_source_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInputSource", redact_input=_redact_input),
         )
@@ -637,7 +635,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_policy_request
 
-            return capo_resiliencehubv2.types.create_policy_request.redact_sensitive(
+            return capo_resiliencehubv2.types.create_policy_request._redact_sensitive(
                 input_
             )
 
@@ -646,11 +644,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_policy_response
 
-            return capo_resiliencehubv2.types.create_policy_response.redact_sensitive(
+            return capo_resiliencehubv2.types.create_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -730,7 +728,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReport")
         )
         input_: capo_resiliencehubv2.types.create_report_request.CreateReportRequest = {
@@ -817,7 +815,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_service_request
 
-            return capo_resiliencehubv2.types.create_service_request.redact_sensitive(
+            return capo_resiliencehubv2.types.create_service_request._redact_sensitive(
                 input_
             )
 
@@ -826,11 +824,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_service_response
 
-            return capo_resiliencehubv2.types.create_service_response.redact_sensitive(
+            return capo_resiliencehubv2.types.create_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -914,7 +912,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceFunction")
         )
         input_: capo_resiliencehubv2.types.create_service_function_request.CreateServiceFunctionRequest = {
@@ -973,7 +971,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceFunctionResources")
         )
         input_: capo_resiliencehubv2.types.create_service_function_resources_request.CreateServiceFunctionResourcesRequest = {
@@ -1039,7 +1037,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_system_request
 
-            return capo_resiliencehubv2.types.create_system_request.redact_sensitive(
+            return capo_resiliencehubv2.types.create_system_request._redact_sensitive(
                 input_
             )
 
@@ -1048,11 +1046,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_system_response
 
-            return capo_resiliencehubv2.types.create_system_response.redact_sensitive(
+            return capo_resiliencehubv2.types.create_system_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSystem", redact_input=_redact_input, redact_output=_redact_output
@@ -1137,7 +1135,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTest")
         )
         input_: capo_resiliencehubv2.types.create_test_request.CreateTestRequest = {
@@ -1219,7 +1217,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_test_template_request
 
-            return capo_resiliencehubv2.types.create_test_template_request.redact_sensitive(
+            return capo_resiliencehubv2.types.create_test_template_request._redact_sensitive(
                 input_
             )
 
@@ -1228,11 +1226,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_test_template_response
 
-            return capo_resiliencehubv2.types.create_test_template_response.redact_sensitive(
+            return capo_resiliencehubv2.types.create_test_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateTestTemplate",
@@ -1319,11 +1317,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.create_test_template_version_response
 
-            return capo_resiliencehubv2.types.create_test_template_version_response.redact_sensitive(
+            return capo_resiliencehubv2.types.create_test_template_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTestTemplateVersion", redact_output=_redact_output),
         )
@@ -1388,7 +1386,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserJourney")
         )
         input_: capo_resiliencehubv2.types.create_user_journey_request.CreateUserJourneyRequest = {
@@ -1445,7 +1443,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssertion")
         )
         input_: capo_resiliencehubv2.types.delete_assertion_request.DeleteAssertionRequest = {
@@ -1495,7 +1493,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInputSource")
         )
         input_: capo_resiliencehubv2.types.delete_input_source_request.DeleteInputSourceRequest = {
@@ -1542,7 +1540,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_resiliencehubv2.types.delete_policy_request.DeletePolicyRequest = {
@@ -1588,7 +1586,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_resiliencehubv2.types.delete_service_request.DeleteServiceRequest = {
@@ -1638,7 +1636,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceFunction")
         )
         input_: capo_resiliencehubv2.types.delete_service_function_request.DeleteServiceFunctionRequest = {
@@ -1691,7 +1689,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceFunctionResources")
         )
         input_: capo_resiliencehubv2.types.delete_service_function_resources_request.DeleteServiceFunctionResourcesRequest = {
@@ -1739,7 +1737,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSystem")
         )
         input_: capo_resiliencehubv2.types.delete_system_request.DeleteSystemRequest = {
@@ -1790,7 +1788,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTest")
         )
         input_: capo_resiliencehubv2.types.delete_test_request.DeleteTestRequest = {
@@ -1844,7 +1842,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTestSources")
         )
         input_: capo_resiliencehubv2.types.delete_test_sources_request.DeleteTestSourcesRequest = {
@@ -1896,7 +1894,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTestTemplate")
         )
         input_: capo_resiliencehubv2.types.delete_test_template_request.DeleteTestTemplateRequest = {
@@ -1946,7 +1944,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserJourney")
         )
         input_: capo_resiliencehubv2.types.delete_user_journey_request.DeleteUserJourneyRequest = {
@@ -1993,7 +1991,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDependencyInsights")
         )
         input_: capo_resiliencehubv2.types.get_dependency_insights_request.GetDependencyInsightsRequest = {
@@ -2042,7 +2040,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFailureModeFinding")
         )
         input_: capo_resiliencehubv2.types.get_failure_mode_finding_request.GetFailureModeFindingRequest = {
@@ -2093,11 +2091,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.get_policy_response
 
-            return capo_resiliencehubv2.types.get_policy_response.redact_sensitive(
+            return capo_resiliencehubv2.types.get_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPolicy", redact_output=_redact_output),
         )
@@ -2155,7 +2153,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResilienceScore")
         )
         input_: capo_resiliencehubv2.types.get_resilience_score_request.GetResilienceScoreRequest = {
@@ -2200,7 +2198,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScoringConfiguration")
         )
         input_: capo_resiliencehubv2.types.get_scoring_configuration_request.GetScoringConfigurationRequest = {}
@@ -2248,11 +2246,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.get_service_response
 
-            return capo_resiliencehubv2.types.get_service_response.redact_sensitive(
+            return capo_resiliencehubv2.types.get_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -2421,11 +2419,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.get_system_response
 
-            return capo_resiliencehubv2.types.get_system_response.redact_sensitive(
+            return capo_resiliencehubv2.types.get_system_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSystem", redact_output=_redact_output),
         )
@@ -2476,7 +2474,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTest")
         )
         input_: capo_resiliencehubv2.types.get_test_request.GetTestRequest = {
@@ -2527,7 +2525,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTestRun")
         )
         input_: capo_resiliencehubv2.types.get_test_run_request.GetTestRunRequest = {
@@ -2589,12 +2587,12 @@ class resiliencehubv2Client:
             import capo_resiliencehubv2.types.get_test_template_response
 
             return (
-                capo_resiliencehubv2.types.get_test_template_response.redact_sensitive(
+                capo_resiliencehubv2.types.get_test_template_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTestTemplate", redact_output=_redact_output),
         )
@@ -2646,7 +2644,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserJourney")
         )
         input_: capo_resiliencehubv2.types.get_user_journey_request.GetUserJourneyRequest = {
@@ -2713,7 +2711,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.import_app_request
 
-            return capo_resiliencehubv2.types.import_app_request.redact_sensitive(
+            return capo_resiliencehubv2.types.import_app_request._redact_sensitive(
                 input_
             )
 
@@ -2722,11 +2720,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.import_app_response
 
-            return capo_resiliencehubv2.types.import_app_response.redact_sensitive(
+            return capo_resiliencehubv2.types.import_app_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportApp", redact_input=_redact_input, redact_output=_redact_output
@@ -2813,7 +2811,7 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.import_policy_request
 
-            return capo_resiliencehubv2.types.import_policy_request.redact_sensitive(
+            return capo_resiliencehubv2.types.import_policy_request._redact_sensitive(
                 input_
             )
 
@@ -2822,11 +2820,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.import_policy_response
 
-            return capo_resiliencehubv2.types.import_policy_response.redact_sensitive(
+            return capo_resiliencehubv2.types.import_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportPolicy", redact_input=_redact_input, redact_output=_redact_output
@@ -2901,7 +2899,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssertions")
         )
         input_: capo_resiliencehubv2.types.list_assertions_request.ListAssertionsRequest = {
@@ -2998,7 +2996,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDependencies")
         )
         input_: capo_resiliencehubv2.types.list_dependencies_request.ListDependenciesRequest = {}
@@ -3107,7 +3105,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFailureModeAssessments")
         )
         input_: capo_resiliencehubv2.types.list_failure_mode_assessments_request.ListFailureModeAssessmentsRequest = {
@@ -3313,7 +3311,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFailureModeFindings")
         )
         input_: capo_resiliencehubv2.types.list_failure_mode_findings_request.ListFailureModeFindingsRequest = {
@@ -3421,13 +3419,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.list_input_sources_response
 
-            return (
-                capo_resiliencehubv2.types.list_input_sources_response.redact_sensitive(
-                    output
-                )
+            return capo_resiliencehubv2.types.list_input_sources_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInputSources", redact_output=_redact_output),
         )
@@ -3515,7 +3511,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_resiliencehubv2.types.list_policies_request.ListPoliciesRequest = {}
@@ -3604,7 +3600,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyEvents")
         )
         input_: capo_resiliencehubv2.types.list_policy_events_request.ListPolicyEventsRequest = {
@@ -3708,7 +3704,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReports")
         )
         input_: capo_resiliencehubv2.types.list_reports_request.ListReportsRequest = {}
@@ -3884,7 +3880,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolvedTestRunTargetResources")
         )
         input_: capo_resiliencehubv2.types.list_resolved_test_run_target_resources_request.ListResolvedTestRunTargetResourcesRequest = {
@@ -3980,7 +3976,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResources")
         )
         input_: capo_resiliencehubv2.types.list_resources_request.ListResourcesRequest = {
@@ -4089,7 +4085,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceEvents")
         )
         input_: capo_resiliencehubv2.types.list_service_events_request.ListServiceEventsRequest = {
@@ -4182,7 +4178,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceFunctions")
         )
         input_: capo_resiliencehubv2.types.list_service_functions_request.ListServiceFunctionsRequest = {
@@ -4275,7 +4271,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_resiliencehubv2.types.list_services_request.ListServicesRequest = {}
@@ -4387,7 +4383,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceScoreEvents")
         )
         input_: capo_resiliencehubv2.types.list_service_score_events_request.ListServiceScoreEventsRequest = {
@@ -4473,7 +4469,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceTopologyEdges")
         )
         input_: capo_resiliencehubv2.types.list_service_topology_edges_request.ListServiceTopologyEdgesRequest = {
@@ -4562,7 +4558,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSystemEvents")
         )
         input_: capo_resiliencehubv2.types.list_system_events_request.ListSystemEventsRequest = {
@@ -4657,7 +4653,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSystems")
         )
         input_: capo_resiliencehubv2.types.list_systems_request.ListSystemsRequest = {}
@@ -4738,11 +4734,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.list_tags_for_resource_response
 
-            return capo_resiliencehubv2.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_resiliencehubv2.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -4797,7 +4793,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRunDependencies")
         )
         input_: capo_resiliencehubv2.types.list_test_run_dependencies_request.ListTestRunDependenciesRequest = {
@@ -4888,7 +4884,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRunEvents")
         )
         input_: capo_resiliencehubv2.types.list_test_run_events_request.ListTestRunEventsRequest = {
@@ -4983,7 +4979,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRuns")
         )
         input_: capo_resiliencehubv2.types.list_test_runs_request.ListTestRunsRequest = {
@@ -5073,7 +5069,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRunSourceEvents")
         )
         input_: capo_resiliencehubv2.types.list_test_run_source_events_request.ListTestRunSourceEventsRequest = {
@@ -5169,7 +5165,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRunSources")
         )
         input_: capo_resiliencehubv2.types.list_test_run_sources_request.ListTestRunSourcesRequest = {
@@ -5260,7 +5256,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTests")
         )
         input_: capo_resiliencehubv2.types.list_tests_request.ListTestsRequest = {
@@ -5350,7 +5346,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestSources")
         )
         input_: capo_resiliencehubv2.types.list_test_sources_request.ListTestSourcesRequest = {
@@ -5443,7 +5439,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestTemplates")
         )
         input_: capo_resiliencehubv2.types.list_test_templates_request.ListTestTemplatesRequest = {}
@@ -5532,7 +5528,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestTemplateVersions")
         )
         input_: capo_resiliencehubv2.types.list_test_template_versions_request.ListTestTemplateVersionsRequest = {
@@ -5611,7 +5607,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserJourneys")
         )
         input_: capo_resiliencehubv2.types.list_user_journeys_request.ListUserJourneysRequest = {
@@ -5698,7 +5694,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScoringConfiguration")
         )
         input_: capo_resiliencehubv2.types.put_scoring_configuration_request.PutScoringConfigurationRequest = {
@@ -5757,7 +5753,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTestSources")
         )
         input_: capo_resiliencehubv2.types.put_test_sources_request.PutTestSourcesRequest = {
@@ -5809,7 +5805,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDependencyInsights")
         )
         input_: capo_resiliencehubv2.types.start_dependency_insights_request.StartDependencyInsightsRequest = {
@@ -5862,7 +5858,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFailureModeAssessment")
         )
         input_: capo_resiliencehubv2.types.start_failure_mode_assessment_request.StartFailureModeAssessmentRequest = {
@@ -5916,7 +5912,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTestRun")
         )
         input_: capo_resiliencehubv2.types.start_test_run_request.StartTestRunRequest = {
@@ -5968,7 +5964,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTestRun")
         )
         input_: capo_resiliencehubv2.types.stop_test_run_request.StopTestRunRequest = {
@@ -6021,11 +6017,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.tag_resource_request
 
-            return capo_resiliencehubv2.types.tag_resource_request.redact_sensitive(
+            return capo_resiliencehubv2.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -6082,11 +6078,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.untag_resource_request
 
-            return capo_resiliencehubv2.types.untag_resource_request.redact_sensitive(
+            return capo_resiliencehubv2.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -6142,7 +6138,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssertion")
         )
         input_: capo_resiliencehubv2.types.update_assertion_request.UpdateAssertionRequest = {
@@ -6203,7 +6199,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDependency")
         )
         input_: capo_resiliencehubv2.types.update_dependency_request.UpdateDependencyRequest = {
@@ -6262,7 +6258,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFailureModeFinding")
         )
         input_: capo_resiliencehubv2.types.update_failure_mode_finding_request.UpdateFailureModeFindingRequest = {
@@ -6340,11 +6336,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.update_policy_response
 
-            return capo_resiliencehubv2.types.update_policy_response.redact_sensitive(
+            return capo_resiliencehubv2.types.update_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePolicy", redact_output=_redact_output),
         )
@@ -6435,11 +6431,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.update_service_response
 
-            return capo_resiliencehubv2.types.update_service_response.redact_sensitive(
+            return capo_resiliencehubv2.types.update_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateService", redact_output=_redact_output),
         )
@@ -6514,7 +6510,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceFunction")
         )
         input_: capo_resiliencehubv2.types.update_service_function_request.UpdateServiceFunctionRequest = {
@@ -6579,11 +6575,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.update_system_response
 
-            return capo_resiliencehubv2.types.update_system_response.redact_sensitive(
+            return capo_resiliencehubv2.types.update_system_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSystem", redact_output=_redact_output),
         )
@@ -6659,7 +6655,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTest")
         )
         input_: capo_resiliencehubv2.types.update_test_request.UpdateTestRequest = {
@@ -6731,11 +6727,11 @@ class resiliencehubv2Client:
         ) -> dict[str, Any]:
             import capo_resiliencehubv2.types.update_test_template_response
 
-            return capo_resiliencehubv2.types.update_test_template_response.redact_sensitive(
+            return capo_resiliencehubv2.types.update_test_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTestTemplate", redact_output=_redact_output),
         )
@@ -6795,7 +6791,7 @@ class resiliencehubv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserJourney")
         )
         input_: capo_resiliencehubv2.types.update_user_journey_request.UpdateUserJourneyRequest = {

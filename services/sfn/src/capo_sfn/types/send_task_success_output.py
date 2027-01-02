@@ -8,6 +8,6 @@ class SendTaskSuccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SendTaskSuccessOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SendTaskSuccessOutput:
     out: SendTaskSuccessOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -11,7 +11,7 @@ InferenceRouterSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InferenceRouterSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> InferenceRouterSummaryList:
     import capo_sagemaker.types.inference_router_summary
 
     out: InferenceRouterSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> InferenceRouterSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.inference_router_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.inference_router_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

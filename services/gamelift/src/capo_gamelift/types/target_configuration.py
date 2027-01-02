@@ -14,7 +14,7 @@ class TargetConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TargetConfiguration) -> dict:
     out: dict = {}
     if "target_value" in value:
         out["TargetValue"] = (
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: TargetConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TargetConfiguration:
     out: TargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetValue") is not None:
         out["target_value"] = float(data["TargetValue"])
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> TargetConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetConfiguration) -> dict:
+def _serialize_cbor(value: TargetConfiguration) -> dict:
     out: dict = {}
     if "target_value" in value:
         out["TargetValue"] = value["target_value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetConfiguration:
+def _deserialize_cbor(data: dict) -> TargetConfiguration:
     out: TargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetValue") is not None:
         out["target_value"] = float(data["TargetValue"])

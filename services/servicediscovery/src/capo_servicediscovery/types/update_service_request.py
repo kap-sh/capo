@@ -17,24 +17,24 @@ class UpdateServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServiceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_servicediscovery.types.service_change
 
-    out["Service"] = capo_servicediscovery.types.service_change.serialize_aws_json_1_1(
+    out["Service"] = capo_servicediscovery.types.service_change._serialize_aws_json_1_1(
         value["service"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateServiceRequest) -> dict:
+def _serialize_cbor(value: UpdateServiceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_servicediscovery.types.service_change
 
-    out["Service"] = capo_servicediscovery.types.service_change.serialize_cbor(
+    out["Service"] = capo_servicediscovery.types.service_change._serialize_cbor(
         value["service"]
     )
     return out

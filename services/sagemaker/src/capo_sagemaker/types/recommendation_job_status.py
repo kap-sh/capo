@@ -15,9 +15,9 @@ RecommendationJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobStatus) -> str:
+def _serialize_aws_json_1_1(value: RecommendationJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RecommendationJobStatus:
+def _deserialize_aws_json_1_1(data: str) -> RecommendationJobStatus:
     return cast(RecommendationJobStatus, data)

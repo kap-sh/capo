@@ -19,7 +19,7 @@ class ListLicenseSpecificationsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListLicenseSpecificationsForResourceResponse:
     out: ListLicenseSpecificationsForResourceResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_license_manager.types.license_specifications
 
         out["license_specifications"] = (
-            capo_license_manager.types.license_specifications.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_specifications._deserialize_aws_json_1_1(
                 data["LicenseSpecifications"]
             )
         )

@@ -22,7 +22,7 @@ class AwsRedshiftClusterHsmStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterHsmStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterHsmStatus) -> dict:
     out: dict = {}
     if "hsm_client_certificate_identifier" in value:
         out["HsmClientCertificateIdentifier"] = value[
@@ -35,7 +35,7 @@ def serialize_json(value: AwsRedshiftClusterHsmStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterHsmStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterHsmStatus:
     out: AwsRedshiftClusterHsmStatus = {}  # type: ignore[typeddict-item]
     if data.get("HsmClientCertificateIdentifier") is not None:
         out["hsm_client_certificate_identifier"] = data[

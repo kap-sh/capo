@@ -32,32 +32,32 @@ class WebCrawlerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebCrawlerConfiguration) -> dict:
+def _serialize_json(value: WebCrawlerConfiguration) -> dict:
     out: dict = {}
     if "crawler_limits" in value:
         import capo_bedrock_agent.types.web_crawler_limits
 
         out["crawlerLimits"] = (
-            capo_bedrock_agent.types.web_crawler_limits.serialize_json(
+            capo_bedrock_agent.types.web_crawler_limits._serialize_json(
                 value["crawler_limits"]
             )
         )
     if "inclusion_filters" in value:
         import capo_bedrock_agent.types.filter_list
 
-        out["inclusionFilters"] = capo_bedrock_agent.types.filter_list.serialize_json(
+        out["inclusionFilters"] = capo_bedrock_agent.types.filter_list._serialize_json(
             value["inclusion_filters"]
         )
     if "exclusion_filters" in value:
         import capo_bedrock_agent.types.filter_list
 
-        out["exclusionFilters"] = capo_bedrock_agent.types.filter_list.serialize_json(
+        out["exclusionFilters"] = capo_bedrock_agent.types.filter_list._serialize_json(
             value["exclusion_filters"]
         )
     if "scope" in value:
         import capo_bedrock_agent.types.web_scope_type
 
-        out["scope"] = capo_bedrock_agent.types.web_scope_type.serialize_json(
+        out["scope"] = capo_bedrock_agent.types.web_scope_type._serialize_json(
             value["scope"]
         )
     if "user_agent" in value:
@@ -67,13 +67,13 @@ def serialize_json(value: WebCrawlerConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebCrawlerConfiguration:
+def _deserialize_json(data: dict) -> WebCrawlerConfiguration:
     out: WebCrawlerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("crawlerLimits") is not None:
         import capo_bedrock_agent.types.web_crawler_limits
 
         out["crawler_limits"] = (
-            capo_bedrock_agent.types.web_crawler_limits.deserialize_json(
+            capo_bedrock_agent.types.web_crawler_limits._deserialize_json(
                 data["crawlerLimits"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> WebCrawlerConfiguration:
         import capo_bedrock_agent.types.filter_list
 
         out["inclusion_filters"] = (
-            capo_bedrock_agent.types.filter_list.deserialize_json(
+            capo_bedrock_agent.types.filter_list._deserialize_json(
                 data["inclusionFilters"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> WebCrawlerConfiguration:
         import capo_bedrock_agent.types.filter_list
 
         out["exclusion_filters"] = (
-            capo_bedrock_agent.types.filter_list.deserialize_json(
+            capo_bedrock_agent.types.filter_list._deserialize_json(
                 data["exclusionFilters"]
             )
         )
     if data.get("scope") is not None:
         import capo_bedrock_agent.types.web_scope_type
 
-        out["scope"] = capo_bedrock_agent.types.web_scope_type.deserialize_json(
+        out["scope"] = capo_bedrock_agent.types.web_scope_type._deserialize_json(
             data["scope"]
         )
     if data.get("userAgent") is not None:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> WebCrawlerConfiguration:
     return out
 
 
-def redact_sensitive(value: WebCrawlerConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebCrawlerConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inclusion_filters" in value:
         out["inclusion_filters"] = "*** Sensitive Data Redacted ***"

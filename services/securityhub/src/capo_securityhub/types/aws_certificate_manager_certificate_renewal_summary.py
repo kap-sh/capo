@@ -27,13 +27,13 @@ class AwsCertificateManagerCertificateRenewalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateRenewalSummary) -> dict:
+def _serialize_json(value: AwsCertificateManagerCertificateRenewalSummary) -> dict:
     out: dict = {}
     if "domain_validation_options" in value:
         import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options
 
         out["DomainValidationOptions"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options._serialize_json(
                 value["domain_validation_options"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_json(value: AwsCertificateManagerCertificateRenewalSummary) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsCertificateManagerCertificateRenewalSummary:
+def _deserialize_json(data: dict) -> AwsCertificateManagerCertificateRenewalSummary:
     out: AwsCertificateManagerCertificateRenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainValidationOptions") is not None:
         import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options
 
         out["domain_validation_options"] = (
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_options._deserialize_json(
                 data["DomainValidationOptions"]
             )
         )

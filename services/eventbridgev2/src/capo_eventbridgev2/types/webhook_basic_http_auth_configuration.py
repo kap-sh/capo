@@ -19,7 +19,7 @@ class WebhookBasicHttpAuthConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookBasicHttpAuthConfiguration) -> dict:
+def _serialize_cbor(value: WebhookBasicHttpAuthConfiguration) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -28,7 +28,7 @@ def serialize_cbor(value: WebhookBasicHttpAuthConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookBasicHttpAuthConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookBasicHttpAuthConfiguration:
     out: WebhookBasicHttpAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> WebhookBasicHttpAuthConfiguration:
     return out
 
 
-def redact_sensitive(value: WebhookBasicHttpAuthConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookBasicHttpAuthConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

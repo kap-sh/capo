@@ -11,12 +11,12 @@ PendingResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PendingResourceList:
+def _deserialize_json(data: list) -> PendingResourceList:
     import capo_resource_groups.types.pending_resource
 
     out: PendingResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_groups.types.pending_resource.deserialize_json(item))
+        out.append(capo_resource_groups.types.pending_resource._deserialize_json(item))
     return out

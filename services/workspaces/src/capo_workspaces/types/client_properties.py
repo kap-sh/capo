@@ -24,13 +24,13 @@ class ClientProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientProperties) -> dict:
+def _serialize_aws_json_1_1(value: ClientProperties) -> dict:
     out: dict = {}
     if "reconnect_enabled" in value:
         import capo_workspaces.types.reconnect_enum
 
         out["ReconnectEnabled"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["reconnect_enabled"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ClientProperties) -> dict:
         import capo_workspaces.types.log_upload_enum
 
         out["LogUploadEnabled"] = (
-            capo_workspaces.types.log_upload_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.log_upload_enum._serialize_aws_json_1_1(
                 value["log_upload_enabled"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: ClientProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClientProperties:
+def _deserialize_aws_json_1_1(data: dict) -> ClientProperties:
     out: ClientProperties = {}  # type: ignore[typeddict-item]
     if data.get("ReconnectEnabled") is not None:
         import capo_workspaces.types.reconnect_enum
 
         out["reconnect_enabled"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["ReconnectEnabled"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientProperties:
         import capo_workspaces.types.log_upload_enum
 
         out["log_upload_enabled"] = (
-            capo_workspaces.types.log_upload_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.log_upload_enum._deserialize_aws_json_1_1(
                 data["LogUploadEnabled"]
             )
         )
@@ -71,18 +71,18 @@ def deserialize_aws_json_1_1(data: dict) -> ClientProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClientProperties) -> dict:
+def _serialize_cbor(value: ClientProperties) -> dict:
     out: dict = {}
     if "reconnect_enabled" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["ReconnectEnabled"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
+        out["ReconnectEnabled"] = capo_workspaces.types.reconnect_enum._serialize_cbor(
             value["reconnect_enabled"]
         )
     if "log_upload_enabled" in value:
         import capo_workspaces.types.log_upload_enum
 
-        out["LogUploadEnabled"] = capo_workspaces.types.log_upload_enum.serialize_cbor(
+        out["LogUploadEnabled"] = capo_workspaces.types.log_upload_enum._serialize_cbor(
             value["log_upload_enabled"]
         )
     if "client_experience_policy" in value:
@@ -90,13 +90,13 @@ def serialize_cbor(value: ClientProperties) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ClientProperties:
+def _deserialize_cbor(data: dict) -> ClientProperties:
     out: ClientProperties = {}  # type: ignore[typeddict-item]
     if data.get("ReconnectEnabled") is not None:
         import capo_workspaces.types.reconnect_enum
 
         out["reconnect_enabled"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["ReconnectEnabled"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> ClientProperties:
         import capo_workspaces.types.log_upload_enum
 
         out["log_upload_enabled"] = (
-            capo_workspaces.types.log_upload_enum.deserialize_cbor(
+            capo_workspaces.types.log_upload_enum._deserialize_cbor(
                 data["LogUploadEnabled"]
             )
         )

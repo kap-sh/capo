@@ -19,7 +19,7 @@ class AutomatedReasoningLogicStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningLogicStatement:
+def _deserialize_json(data: dict) -> AutomatedReasoningLogicStatement:
     out: AutomatedReasoningLogicStatement = {}  # type: ignore[typeddict-item]
     if data.get("logic") is not None:
         out["logic"] = data["logic"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningLogicStatement:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningLogicStatement) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningLogicStatement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logic" in value:
         out["logic"] = "*** Sensitive Data Redacted ***"

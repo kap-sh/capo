@@ -50,7 +50,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Session:
+def _deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -59,19 +59,19 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("Status") is not None:
         import capo_ssm.types.session_status
 
-        out["status"] = capo_ssm.types.session_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.session_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StartDate") is not None:
         import capo_ssm.types.date_time
 
-        out["start_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["start_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["StartDate"]
         )
     if data.get("EndDate") is not None:
         import capo_ssm.types.date_time
 
-        out["end_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["end_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["EndDate"]
         )
     if data.get("DocumentName") is not None:
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
         import capo_ssm.types.session_manager_output_url
 
         out["output_url"] = (
-            capo_ssm.types.session_manager_output_url.deserialize_aws_json_1_1(
+            capo_ssm.types.session_manager_output_url._deserialize_aws_json_1_1(
                 data["OutputUrl"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("AccessType") is not None:
         import capo_ssm.types.access_type
 
-        out["access_type"] = capo_ssm.types.access_type.deserialize_aws_json_1_1(
+        out["access_type"] = capo_ssm.types.access_type._deserialize_aws_json_1_1(
             data["AccessType"]
         )
     return out

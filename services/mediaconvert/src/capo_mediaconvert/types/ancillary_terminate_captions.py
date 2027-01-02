@@ -10,9 +10,9 @@ AncillaryTerminateCaptions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AncillaryTerminateCaptions) -> str:
+def _serialize_json(value: AncillaryTerminateCaptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AncillaryTerminateCaptions:
+def _deserialize_json(data: str) -> AncillaryTerminateCaptions:
     return cast(AncillaryTerminateCaptions, data)

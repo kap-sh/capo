@@ -35,19 +35,21 @@ class DescribeMaintenanceWindowScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMaintenanceWindowScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMaintenanceWindowScheduleRequest) -> dict:
     out: dict = {}
     if "window_id" in value:
         out["WindowId"] = value["window_id"]
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     if "resource_type" in value:
         import capo_ssm.types.maintenance_window_resource_type
 
         out["ResourceType"] = (
-            capo_ssm.types.maintenance_window_resource_type.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )
@@ -55,7 +57,7 @@ def serialize_aws_json_1_1(value: DescribeMaintenanceWindowScheduleRequest) -> d
         import capo_ssm.types.patch_orchestrator_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.patch_orchestrator_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.patch_orchestrator_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

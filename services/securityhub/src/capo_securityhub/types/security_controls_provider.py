@@ -10,9 +10,9 @@ SecurityControlsProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityControlsProvider) -> str:
+def _serialize_json(value: SecurityControlsProvider) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SecurityControlsProvider:
+def _deserialize_json(data: str) -> SecurityControlsProvider:
     return cast(SecurityControlsProvider, data)

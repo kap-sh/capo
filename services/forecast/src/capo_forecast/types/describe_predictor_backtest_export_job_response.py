@@ -35,7 +35,7 @@ class DescribePredictorBacktestExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePredictorBacktestExportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePredictorBacktestExportJobResponse:
     out: DescribePredictorBacktestExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorBacktestExportJobArn") is not None:
         out["predictor_backtest_export_job_arn"] = data["PredictorBacktestExportJobArn"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorBacktestExportJobRe
         import capo_forecast.types.data_destination
 
         out["destination"] = (
-            capo_forecast.types.data_destination.deserialize_aws_json_1_1(
+            capo_forecast.types.data_destination._deserialize_aws_json_1_1(
                 data["Destination"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePredictorBacktestExportJobRe
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

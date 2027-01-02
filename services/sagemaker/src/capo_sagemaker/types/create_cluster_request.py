@@ -63,7 +63,7 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_instance_group_specifications
 
         out["InstanceGroups"] = (
-            capo_sagemaker.types.cluster_instance_group_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_group_specifications._serialize_aws_json_1_1(
                 value["instance_groups"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_restricted_instance_group_specifications
 
         out["RestrictedInstanceGroups"] = (
-            capo_sagemaker.types.cluster_restricted_instance_group_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_restricted_instance_group_specifications._serialize_aws_json_1_1(
                 value["restricted_instance_groups"]
             )
         )
@@ -87,27 +87,27 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_restricted_instance_groups_config
 
         out["RestrictedInstanceGroupsConfig"] = (
-            capo_sagemaker.types.cluster_restricted_instance_groups_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_restricted_instance_groups_config._serialize_aws_json_1_1(
                 value["restricted_instance_groups_config"]
             )
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "orchestrator" in value:
         import capo_sagemaker.types.cluster_orchestrator
 
         out["Orchestrator"] = (
-            capo_sagemaker.types.cluster_orchestrator.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_orchestrator._serialize_aws_json_1_1(
                 value["orchestrator"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_node_recovery
 
         out["NodeRecovery"] = (
-            capo_sagemaker.types.cluster_node_recovery.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_recovery._serialize_aws_json_1_1(
                 value["node_recovery"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_tiered_storage_config
 
         out["TieredStorageConfig"] = (
-            capo_sagemaker.types.cluster_tiered_storage_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_tiered_storage_config._serialize_aws_json_1_1(
                 value["tiered_storage_config"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_node_provisioning_mode
 
         out["NodeProvisioningMode"] = (
-            capo_sagemaker.types.cluster_node_provisioning_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_provisioning_mode._serialize_aws_json_1_1(
                 value["node_provisioning_mode"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_sagemaker.types.cluster_auto_scaling_config
 
         out["AutoScaling"] = (
-            capo_sagemaker.types.cluster_auto_scaling_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaling_config._serialize_aws_json_1_1(
                 value["auto_scaling"]
             )
         )

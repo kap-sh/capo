@@ -26,13 +26,13 @@ class DatabaseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseOutput) -> dict:
+def _serialize_json(value: DatabaseOutput) -> dict:
     out: dict = {}
     out["GlueConnectionName"] = value["glue_connection_name"]
     import capo_databrew.types.database_table_output_options
 
     out["DatabaseOptions"] = (
-        capo_databrew.types.database_table_output_options.serialize_json(
+        capo_databrew.types.database_table_output_options._serialize_json(
             value["database_options"]
         )
     )
@@ -40,14 +40,14 @@ def serialize_json(value: DatabaseOutput) -> dict:
         import capo_databrew.types.database_output_mode
 
         out["DatabaseOutputMode"] = (
-            capo_databrew.types.database_output_mode.serialize_json(
+            capo_databrew.types.database_output_mode._serialize_json(
                 value["database_output_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatabaseOutput:
+def _deserialize_json(data: dict) -> DatabaseOutput:
     out: DatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlueConnectionName") is not None:
         out["glue_connection_name"] = data["GlueConnectionName"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DatabaseOutput:
         import capo_databrew.types.database_table_output_options
 
         out["database_options"] = (
-            capo_databrew.types.database_table_output_options.deserialize_json(
+            capo_databrew.types.database_table_output_options._deserialize_json(
                 data["DatabaseOptions"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DatabaseOutput:
         import capo_databrew.types.database_output_mode
 
         out["database_output_mode"] = (
-            capo_databrew.types.database_output_mode.deserialize_json(
+            capo_databrew.types.database_output_mode._deserialize_json(
                 data["DatabaseOutputMode"]
             )
         )

@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -41,7 +41,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_applications_output.ListApplicationsOutput:
     out: capo_codedeploy.types.list_applications_output.ListApplicationsOutput = (
-        capo_codedeploy.types.list_applications_output.deserialize_aws_json_1_1(
+        capo_codedeploy.types.list_applications_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_applications_output.ListApplicationsOutput:
     out: capo_codedeploy.types.list_applications_output.ListApplicationsOutput = (
-        capo_codedeploy.types.list_applications_output.deserialize_aws_json_1_1(
+        capo_codedeploy.types.list_applications_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -104,7 +104,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.ListApplications"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.list_applications_input.serialize_aws_json_1_1(input_),
+        capo_codedeploy.types.list_applications_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

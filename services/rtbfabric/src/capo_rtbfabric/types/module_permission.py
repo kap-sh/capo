@@ -14,5 +14,5 @@ ModulePermission: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ModulePermission:
+def _deserialize_json(data: str) -> ModulePermission:
     return cast(ModulePermission, data)

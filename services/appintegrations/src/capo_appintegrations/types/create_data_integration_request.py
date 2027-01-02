@@ -46,7 +46,7 @@ class CreateDataIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataIntegrationRequest) -> dict:
+def _serialize_json(value: CreateDataIntegrationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -58,21 +58,21 @@ def serialize_json(value: CreateDataIntegrationRequest) -> dict:
         import capo_appintegrations.types.schedule_configuration
 
         out["ScheduleConfig"] = (
-            capo_appintegrations.types.schedule_configuration.serialize_json(
+            capo_appintegrations.types.schedule_configuration._serialize_json(
                 value["schedule_config"]
             )
         )
     if "tags" in value:
         import capo_appintegrations.types.tag_map
 
-        out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appintegrations.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "file_configuration" in value:
         import capo_appintegrations.types.file_configuration
 
         out["FileConfiguration"] = (
-            capo_appintegrations.types.file_configuration.serialize_json(
+            capo_appintegrations.types.file_configuration._serialize_json(
                 value["file_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateDataIntegrationRequest) -> dict:
         import capo_appintegrations.types.object_configuration
 
         out["ObjectConfiguration"] = (
-            capo_appintegrations.types.object_configuration.serialize_json(
+            capo_appintegrations.types.object_configuration._serialize_json(
                 value["object_configuration"]
             )
         )

@@ -19,7 +19,7 @@ class JiraProjectResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraProjectResource) -> dict:
+def _serialize_json(value: JiraProjectResource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["projectKey"] = value["project_key"]

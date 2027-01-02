@@ -14,12 +14,12 @@ class GetInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInsightsResponse:
+def _deserialize_json(data: dict) -> GetInsightsResponse:
     out: GetInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("insights") is not None:
         import capo_auditmanager.types.insights
 
-        out["insights"] = capo_auditmanager.types.insights.deserialize_json(
+        out["insights"] = capo_auditmanager.types.insights._deserialize_json(
             data["insights"]
         )
     return out

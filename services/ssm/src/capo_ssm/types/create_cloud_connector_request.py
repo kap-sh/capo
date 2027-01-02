@@ -35,7 +35,7 @@ class CreateCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCloudConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCloudConnectorRequest) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     out["RoleArn"] = value["role_arn"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateCloudConnectorRequest) -> dict:
     import capo_ssm.types.cloud_connector_configuration
 
     out["Configuration"] = (
-        capo_ssm.types.cloud_connector_configuration.serialize_aws_json_1_1(
+        capo_ssm.types.cloud_connector_configuration._serialize_aws_json_1_1(
             value["configuration"]
         )
     )
@@ -53,5 +53,5 @@ def serialize_aws_json_1_1(value: CreateCloudConnectorRequest) -> dict:
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

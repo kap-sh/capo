@@ -9,7 +9,7 @@ class FastResetToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FastResetToken:
+def _deserialize_json(data: dict) -> FastResetToken:
     out: FastResetToken = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:
         out["token"] = data["token"]

@@ -13,7 +13,7 @@ VerifiedAccessInstanceOpenVpnClientConfigurationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceOpenVpnClientConfigurationList:
     import capo_ec2.types.verified_access_instance_open_vpn_client_configuration
@@ -21,14 +21,14 @@ def deserialize_ec2_query(
     out: VerifiedAccessInstanceOpenVpnClientConfigurationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.verified_access_instance_open_vpn_client_configuration.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_open_vpn_client_configuration._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VerifiedAccessInstanceOpenVpnClientConfigurationList:
     import capo_ec2.types.verified_access_instance_open_vpn_client_configuration
@@ -36,7 +36,7 @@ def deserialize_ec2_query_flat(
     out: VerifiedAccessInstanceOpenVpnClientConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.verified_access_instance_open_vpn_client_configuration.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_open_vpn_client_configuration._deserialize_ec2_query(
                 child
             )
         )

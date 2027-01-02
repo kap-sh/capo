@@ -41,7 +41,7 @@ class DescribeExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeExperimentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeExperimentResponse:
     out: DescribeExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentName") is not None:
         out["experiment_name"] = data["ExperimentName"]
@@ -52,28 +52,30 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExperimentResponse:
     if data.get("Source") is not None:
         import capo_sagemaker.types.experiment_source
 
-        out["source"] = capo_sagemaker.types.experiment_source.deserialize_aws_json_1_1(
-            data["Source"]
+        out["source"] = (
+            capo_sagemaker.types.experiment_source._deserialize_aws_json_1_1(
+                data["Source"]
+            )
         )
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -81,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExperimentResponse:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )

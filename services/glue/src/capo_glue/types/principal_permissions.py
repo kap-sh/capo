@@ -17,35 +17,37 @@ class PrincipalPermissions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrincipalPermissions) -> dict:
+def _serialize_aws_json_1_1(value: PrincipalPermissions) -> dict:
     out: dict = {}
     if "principal" in value:
         import capo_glue.types.data_lake_principal
 
-        out["Principal"] = capo_glue.types.data_lake_principal.serialize_aws_json_1_1(
+        out["Principal"] = capo_glue.types.data_lake_principal._serialize_aws_json_1_1(
             value["principal"]
         )
     if "permissions" in value:
         import capo_glue.types.permission_list
 
-        out["Permissions"] = capo_glue.types.permission_list.serialize_aws_json_1_1(
+        out["Permissions"] = capo_glue.types.permission_list._serialize_aws_json_1_1(
             value["permissions"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PrincipalPermissions:
+def _deserialize_aws_json_1_1(data: dict) -> PrincipalPermissions:
     out: PrincipalPermissions = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:
         import capo_glue.types.data_lake_principal
 
-        out["principal"] = capo_glue.types.data_lake_principal.deserialize_aws_json_1_1(
-            data["Principal"]
+        out["principal"] = (
+            capo_glue.types.data_lake_principal._deserialize_aws_json_1_1(
+                data["Principal"]
+            )
         )
     if data.get("Permissions") is not None:
         import capo_glue.types.permission_list
 
-        out["permissions"] = capo_glue.types.permission_list.deserialize_aws_json_1_1(
+        out["permissions"] = capo_glue.types.permission_list._deserialize_aws_json_1_1(
             data["Permissions"]
         )
     return out

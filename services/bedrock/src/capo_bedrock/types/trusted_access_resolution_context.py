@@ -17,7 +17,7 @@ class TrustedAccessResolutionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustedAccessResolutionContext:
+def _deserialize_json(data: dict) -> TrustedAccessResolutionContext:
     out: TrustedAccessResolutionContext = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

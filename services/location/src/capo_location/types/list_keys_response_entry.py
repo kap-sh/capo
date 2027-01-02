@@ -30,7 +30,7 @@ class ListKeysResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKeysResponseEntry:
+def _deserialize_json(data: dict) -> ListKeysResponseEntry:
     out: ListKeysResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyName") is not None:
         out["key_name"] = data["KeyName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ListKeysResponseEntry:
     if data.get("ExpireTime") is not None:
         import capo_location.types.timestamp
 
-        out["expire_time"] = capo_location.types.timestamp.deserialize_json(
+        out["expire_time"] = capo_location.types.timestamp._deserialize_json(
             data["ExpireTime"]
         )
     else:
@@ -53,15 +53,17 @@ def deserialize_json(data: dict) -> ListKeysResponseEntry:
     if data.get("Restrictions") is not None:
         import capo_location.types.api_key_restrictions
 
-        out["restrictions"] = capo_location.types.api_key_restrictions.deserialize_json(
-            data["Restrictions"]
+        out["restrictions"] = (
+            capo_location.types.api_key_restrictions._deserialize_json(
+                data["Restrictions"]
+            )
         )
     else:
         raise DeserializationError("ListKeysResponseEntry.restrictions required")
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> ListKeysResponseEntry:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -85,15 +87,17 @@ def deserialize_json(data: dict) -> ListKeysResponseEntry:
     return out
 
 
-def redact_sensitive(value: ListKeysResponseEntry) -> dict[str, Any]:
+def _redact_sensitive(value: ListKeysResponseEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expire_time" in value:
         out["expire_time"] = "*** Sensitive Data Redacted ***"
     if "restrictions" in value:
         import capo_location.types.api_key_restrictions
 
-        out["restrictions"] = capo_location.types.api_key_restrictions.redact_sensitive(
-            value["restrictions"]
+        out["restrictions"] = (
+            capo_location.types.api_key_restrictions._redact_sensitive(
+                value["restrictions"]
+            )
         )
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

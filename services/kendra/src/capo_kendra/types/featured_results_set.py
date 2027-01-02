@@ -44,7 +44,7 @@ class FeaturedResultsSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSet:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSet:
     out: FeaturedResultsSet = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetId") is not None:
         out["featured_results_set_id"] = data["FeaturedResultsSetId"]
@@ -56,21 +56,23 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSet:
         import capo_kendra.types.featured_results_set_status
 
         out["status"] = (
-            capo_kendra.types.featured_results_set_status.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("QueryTexts") is not None:
         import capo_kendra.types.query_text_list
 
-        out["query_texts"] = capo_kendra.types.query_text_list.deserialize_aws_json_1_1(
-            data["QueryTexts"]
+        out["query_texts"] = (
+            capo_kendra.types.query_text_list._deserialize_aws_json_1_1(
+                data["QueryTexts"]
+            )
         )
     if data.get("FeaturedDocuments") is not None:
         import capo_kendra.types.featured_document_list
 
         out["featured_documents"] = (
-            capo_kendra.types.featured_document_list.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_document_list._deserialize_aws_json_1_1(
                 data["FeaturedDocuments"]
             )
         )

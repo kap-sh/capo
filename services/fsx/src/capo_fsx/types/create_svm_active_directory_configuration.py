@@ -18,7 +18,7 @@ class CreateSvmActiveDirectoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSvmActiveDirectoryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateSvmActiveDirectoryConfiguration) -> dict:
     out: dict = {}
     if "net_bios_name" in value:
         out["NetBiosName"] = value["net_bios_name"]
@@ -26,20 +26,20 @@ def serialize_aws_json_1_1(value: CreateSvmActiveDirectoryConfiguration) -> dict
         import capo_fsx.types.self_managed_active_directory_configuration
 
         out["SelfManagedActiveDirectoryConfiguration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.self_managed_active_directory_configuration._serialize_aws_json_1_1(
                 value["self_managed_active_directory_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSvmActiveDirectoryConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSvmActiveDirectoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_managed_active_directory_configuration" in value:
         import capo_fsx.types.self_managed_active_directory_configuration
 
         out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration.redact_sensitive(
+            capo_fsx.types.self_managed_active_directory_configuration._redact_sensitive(
                 value["self_managed_active_directory_configuration"]
             )
         )

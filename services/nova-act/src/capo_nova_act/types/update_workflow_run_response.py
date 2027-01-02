@@ -8,6 +8,6 @@ class UpdateWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkflowRunResponse:
+def _deserialize_json(data: dict) -> UpdateWorkflowRunResponse:
     out: UpdateWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     return out

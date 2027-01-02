@@ -14,14 +14,14 @@ class AmazonMskCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMskCluster) -> dict:
+def _serialize_json(value: AmazonMskCluster) -> dict:
     out: dict = {}
     if "msk_cluster_arn" in value:
         out["mskClusterArn"] = value["msk_cluster_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AmazonMskCluster:
+def _deserialize_json(data: dict) -> AmazonMskCluster:
     out: AmazonMskCluster = {}  # type: ignore[typeddict-item]
     if data.get("mskClusterArn") is not None:
         out["msk_cluster_arn"] = data["mskClusterArn"]

@@ -21,13 +21,13 @@ class ListNetworkMigrationExecutionRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationExecutionRequestFilters) -> dict:
+def _serialize_json(value: ListNetworkMigrationExecutionRequestFilters) -> dict:
     out: dict = {}
     if "network_migration_execution_i_ds" in value:
         import capo_mgn.types.network_migration_execution_i_ds_filter
 
         out["networkMigrationExecutionIDs"] = (
-            capo_mgn.types.network_migration_execution_i_ds_filter.serialize_json(
+            capo_mgn.types.network_migration_execution_i_ds_filter._serialize_json(
                 value["network_migration_execution_i_ds"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: ListNetworkMigrationExecutionRequestFilters) -> dict:
         import capo_mgn.types.network_migration_execution_statuses_filter
 
         out["networkMigrationExecutionStatuses"] = (
-            capo_mgn.types.network_migration_execution_statuses_filter.serialize_json(
+            capo_mgn.types.network_migration_execution_statuses_filter._serialize_json(
                 value["network_migration_execution_statuses"]
             )
         )

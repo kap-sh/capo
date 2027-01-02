@@ -14,10 +14,10 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_eventbridgev2.types.tag_map
 
-        out["tags"] = capo_eventbridgev2.types.tag_map.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_eventbridgev2.types.tag_map._deserialize_cbor(data["Tags"])
     return out

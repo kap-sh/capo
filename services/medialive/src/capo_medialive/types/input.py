@@ -93,7 +93,7 @@ class Input(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Input:
+def _deserialize_json(data: dict) -> Input:
     out: Input = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.__list_of__string
 
         out["attached_channels"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["attachedChannels"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.__list_of_input_destination
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_input_destination.deserialize_json(
+            capo_medialive.types.__list_of_input_destination._deserialize_json(
                 data["destinations"]
             )
         )
@@ -118,14 +118,14 @@ def deserialize_json(data: dict) -> Input:
     if data.get("inputClass") is not None:
         import capo_medialive.types.input_class
 
-        out["input_class"] = capo_medialive.types.input_class.deserialize_json(
+        out["input_class"] = capo_medialive.types.input_class._deserialize_json(
             data["inputClass"]
         )
     if data.get("inputDevices") is not None:
         import capo_medialive.types.__list_of_input_device_settings
 
         out["input_devices"] = (
-            capo_medialive.types.__list_of_input_device_settings.deserialize_json(
+            capo_medialive.types.__list_of_input_device_settings._deserialize_json(
                 data["inputDevices"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.__list_of__string
 
         out["input_partner_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["inputPartnerIds"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.input_source_type
 
         out["input_source_type"] = (
-            capo_medialive.types.input_source_type.deserialize_json(
+            capo_medialive.types.input_source_type._deserialize_json(
                 data["inputSourceType"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.__list_of_media_connect_flow
 
         out["media_connect_flows"] = (
-            capo_medialive.types.__list_of_media_connect_flow.deserialize_json(
+            capo_medialive.types.__list_of_media_connect_flow._deserialize_json(
                 data["mediaConnectFlows"]
             )
         )
@@ -161,39 +161,39 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.__list_of__string
 
         out["security_groups"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["securityGroups"]
             )
         )
     if data.get("sources") is not None:
         import capo_medialive.types.__list_of_input_source
 
-        out["sources"] = capo_medialive.types.__list_of_input_source.deserialize_json(
+        out["sources"] = capo_medialive.types.__list_of_input_source._deserialize_json(
             data["sources"]
         )
     if data.get("state") is not None:
         import capo_medialive.types.input_state
 
-        out["state"] = capo_medialive.types.input_state.deserialize_json(data["state"])
+        out["state"] = capo_medialive.types.input_state._deserialize_json(data["state"])
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     if data.get("type") is not None:
         import capo_medialive.types.input_type
 
-        out["type"] = capo_medialive.types.input_type.deserialize_json(data["type"])
+        out["type"] = capo_medialive.types.input_type._deserialize_json(data["type"])
     if data.get("srtSettings") is not None:
         import capo_medialive.types.srt_settings
 
-        out["srt_settings"] = capo_medialive.types.srt_settings.deserialize_json(
+        out["srt_settings"] = capo_medialive.types.srt_settings._deserialize_json(
             data["srtSettings"]
         )
     if data.get("inputNetworkLocation") is not None:
         import capo_medialive.types.input_network_location
 
         out["input_network_location"] = (
-            capo_medialive.types.input_network_location.deserialize_json(
+            capo_medialive.types.input_network_location._deserialize_json(
                 data["inputNetworkLocation"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.multicast_settings
 
         out["multicast_settings"] = (
-            capo_medialive.types.multicast_settings.deserialize_json(
+            capo_medialive.types.multicast_settings._deserialize_json(
                 data["multicastSettings"]
             )
         )
@@ -209,21 +209,21 @@ def deserialize_json(data: dict) -> Input:
         import capo_medialive.types.smpte2110_receiver_group_settings
 
         out["smpte2110_receiver_group_settings"] = (
-            capo_medialive.types.smpte2110_receiver_group_settings.deserialize_json(
+            capo_medialive.types.smpte2110_receiver_group_settings._deserialize_json(
                 data["smpte2110ReceiverGroupSettings"]
             )
         )
     if data.get("sdiSources") is not None:
         import capo_medialive.types.input_sdi_sources
 
-        out["sdi_sources"] = capo_medialive.types.input_sdi_sources.deserialize_json(
+        out["sdi_sources"] = capo_medialive.types.input_sdi_sources._deserialize_json(
             data["sdiSources"]
         )
     if data.get("routerSettings") is not None:
         import capo_medialive.types.router_input_settings
 
         out["router_settings"] = (
-            capo_medialive.types.router_input_settings.deserialize_json(
+            capo_medialive.types.router_input_settings._deserialize_json(
                 data["routerSettings"]
             )
         )

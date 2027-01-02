@@ -29,20 +29,20 @@ class SearchAgentContextResultEntity(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchAgentContextResultEntity:
+def _deserialize_cbor(data: dict) -> SearchAgentContextResultEntity:
     out: SearchAgentContextResultEntity = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:
         out["node_id"] = data["nodeId"]
     if data.get("edgeId") is not None:
         import capo_context.types.edge_identifier
 
-        out["edge_id"] = capo_context.types.edge_identifier.deserialize_cbor(
+        out["edge_id"] = capo_context.types.edge_identifier._deserialize_cbor(
             data["edgeId"]
         )
     if data.get("entityType") is not None:
         import capo_context.types.entity_type
 
-        out["entity_type"] = capo_context.types.entity_type.deserialize_cbor(
+        out["entity_type"] = capo_context.types.entity_type._deserialize_cbor(
             data["entityType"]
         )
     else:
@@ -60,20 +60,20 @@ def deserialize_cbor(data: dict) -> SearchAgentContextResultEntity:
     if data.get("properties") is not None:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.deserialize_cbor(
+        out["properties"] = capo_context.types.metadata._deserialize_cbor(
             data["properties"]
         )
     return out
 
 
-def redact_sensitive(value: SearchAgentContextResultEntity) -> dict[str, Any]:
+def _redact_sensitive(value: SearchAgentContextResultEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary" in value:
         out["summary"] = "*** Sensitive Data Redacted ***"
     if "properties" in value:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.redact_sensitive(
+        out["properties"] = capo_context.types.metadata._redact_sensitive(
             value["properties"]
         )
     return out

@@ -17,7 +17,7 @@ class ResourceCountsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceCountsSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceCountsSummary:
     out: ResourceCountsSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = data["total"]

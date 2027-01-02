@@ -53,14 +53,14 @@ class RequestCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "validation_method" in value:
         import capo_acm.types.validation_method
 
         out["ValidationMethod"] = (
-            capo_acm.types.validation_method.serialize_aws_json_1_1(
+            capo_acm.types.validation_method._serialize_aws_json_1_1(
                 value["validation_method"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
         import capo_acm.types.domain_list
 
         out["SubjectAlternativeNames"] = (
-            capo_acm.types.domain_list.serialize_aws_json_1_1(
+            capo_acm.types.domain_list._serialize_aws_json_1_1(
                 value["subject_alternative_names"]
             )
         )
@@ -78,14 +78,14 @@ def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
         import capo_acm.types.domain_validation_option_list
 
         out["DomainValidationOptions"] = (
-            capo_acm.types.domain_validation_option_list.serialize_aws_json_1_1(
+            capo_acm.types.domain_validation_option_list._serialize_aws_json_1_1(
                 value["domain_validation_options"]
             )
         )
     if "options" in value:
         import capo_acm.types.certificate_options
 
-        out["Options"] = capo_acm.types.certificate_options.serialize_aws_json_1_1(
+        out["Options"] = capo_acm.types.certificate_options._serialize_aws_json_1_1(
             value["options"]
         )
     if "certificate_authority_arn" in value:
@@ -93,24 +93,26 @@ def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
     if "tags" in value:
         import capo_acm.types.tag_list
 
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "key_algorithm" in value:
         import capo_acm.types.key_algorithm
 
-        out["KeyAlgorithm"] = capo_acm.types.key_algorithm.serialize_aws_json_1_1(
+        out["KeyAlgorithm"] = capo_acm.types.key_algorithm._serialize_aws_json_1_1(
             value["key_algorithm"]
         )
     if "managed_by" in value:
         import capo_acm.types.certificate_managed_by
 
-        out["ManagedBy"] = capo_acm.types.certificate_managed_by.serialize_aws_json_1_1(
-            value["managed_by"]
+        out["ManagedBy"] = (
+            capo_acm.types.certificate_managed_by._serialize_aws_json_1_1(
+                value["managed_by"]
+            )
         )
     if "certificate_usage" in value:
         import capo_acm.types.certificate_usage
 
         out["CertificateUsage"] = (
-            capo_acm.types.certificate_usage.serialize_aws_json_1_1(
+            capo_acm.types.certificate_usage._serialize_aws_json_1_1(
                 value["certificate_usage"]
             )
         )
@@ -118,7 +120,7 @@ def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
         import capo_acm.types.root_hierarchy_type
 
         out["RootHierarchyType"] = (
-            capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(
+            capo_acm.types.root_hierarchy_type._serialize_aws_json_1_1(
                 value["root_hierarchy_type"]
             )
         )

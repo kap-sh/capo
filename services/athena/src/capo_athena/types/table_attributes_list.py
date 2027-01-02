@@ -11,10 +11,10 @@ TableAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableAttributesList) -> list:
+def _serialize_json(value: TableAttributesList) -> list:
     import capo_athena.types.table_attributes
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.table_attributes.serialize_json(item))
+        out.append(capo_athena.types.table_attributes._serialize_json(item))
     return out

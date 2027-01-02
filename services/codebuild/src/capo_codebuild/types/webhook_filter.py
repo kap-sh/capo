@@ -22,11 +22,11 @@ class WebhookFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebhookFilter) -> dict:
+def _serialize_aws_json_1_1(value: WebhookFilter) -> dict:
     out: dict = {}
     import capo_codebuild.types.webhook_filter_type
 
-    out["type"] = capo_codebuild.types.webhook_filter_type.serialize_aws_json_1_1(
+    out["type"] = capo_codebuild.types.webhook_filter_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["pattern"] = value["pattern"]
@@ -35,13 +35,15 @@ def serialize_aws_json_1_1(value: WebhookFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebhookFilter:
+def _deserialize_aws_json_1_1(data: dict) -> WebhookFilter:
     out: WebhookFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.webhook_filter_type
 
-        out["type"] = capo_codebuild.types.webhook_filter_type.deserialize_aws_json_1_1(
-            data["type"]
+        out["type"] = (
+            capo_codebuild.types.webhook_filter_type._deserialize_aws_json_1_1(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -59,23 +61,25 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookFilter) -> dict:
+def _serialize_cbor(value: WebhookFilter) -> dict:
     out: dict = {}
     import capo_codebuild.types.webhook_filter_type
 
-    out["type"] = capo_codebuild.types.webhook_filter_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.webhook_filter_type._serialize_cbor(
+        value["type"]
+    )
     out["pattern"] = value["pattern"]
     if "exclude_matched_pattern" in value:
         out["excludeMatchedPattern"] = value["exclude_matched_pattern"]
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookFilter:
+def _deserialize_cbor(data: dict) -> WebhookFilter:
     out: WebhookFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.webhook_filter_type
 
-        out["type"] = capo_codebuild.types.webhook_filter_type.deserialize_cbor(
+        out["type"] = capo_codebuild.types.webhook_filter_type._deserialize_cbor(
             data["type"]
         )
     else:

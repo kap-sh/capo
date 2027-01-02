@@ -21,7 +21,7 @@ class GuardrailAutomatedReasoningRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningRule:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningRule:
     out: GuardrailAutomatedReasoningRule = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

@@ -14,13 +14,13 @@ class DeviceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceConfig) -> dict:
+def _serialize_json(value: DeviceConfig) -> dict:
     out: dict = {}
     out["device"] = value["device"]
     return out
 
 
-def deserialize_json(data: dict) -> DeviceConfig:
+def _deserialize_json(data: dict) -> DeviceConfig:
     out: DeviceConfig = {}  # type: ignore[typeddict-item]
     if data.get("device") is not None:
         out["device"] = data["device"]

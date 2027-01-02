@@ -11,12 +11,12 @@ CalculationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CalculationsList:
+def _deserialize_json(data: list) -> CalculationsList:
     import capo_athena.types.calculation_summary
 
     out: CalculationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.calculation_summary.deserialize_json(item))
+        out.append(capo_athena.types.calculation_summary._deserialize_json(item))
     return out

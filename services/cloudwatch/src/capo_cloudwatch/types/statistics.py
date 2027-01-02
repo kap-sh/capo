@@ -9,17 +9,17 @@ Statistics: TypeAlias = list["capo_cloudwatch.types.statistic.Statistic"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Statistics) -> list:
+def _serialize_aws_json_1_0(value: Statistics) -> list:
     import capo_cloudwatch.types.statistic
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch.types.statistic.serialize_aws_json_1_0(item))
+        out.append(capo_cloudwatch.types.statistic._serialize_aws_json_1_0(item))
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Statistics, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.statistic
@@ -28,12 +28,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.statistic.serialize_query(
+        capo_cloudwatch.types.statistic._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: Statistics, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_cloudwatch.types.statistic
@@ -42,14 +42,14 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.statistic.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_cloudwatch.types.statistic._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Statistics) -> list:
+def _serialize_cbor(value: Statistics) -> list:
     import capo_cloudwatch.types.statistic
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch.types.statistic.serialize_cbor(item))
+        out.append(capo_cloudwatch.types.statistic._serialize_cbor(item))
     return out

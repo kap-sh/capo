@@ -14,14 +14,14 @@ class ProjectFleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectFleet) -> dict:
+def _serialize_aws_json_1_1(value: ProjectFleet) -> dict:
     out: dict = {}
     if "fleet_arn" in value:
         out["fleetArn"] = value["fleet_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectFleet:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectFleet:
     out: ProjectFleet = {}  # type: ignore[typeddict-item]
     if data.get("fleetArn") is not None:
         out["fleet_arn"] = data["fleetArn"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectFleet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectFleet) -> dict:
+def _serialize_cbor(value: ProjectFleet) -> dict:
     out: dict = {}
     if "fleet_arn" in value:
         out["fleetArn"] = value["fleet_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectFleet:
+def _deserialize_cbor(data: dict) -> ProjectFleet:
     out: ProjectFleet = {}  # type: ignore[typeddict-item]
     if data.get("fleetArn") is not None:
         out["fleet_arn"] = data["fleetArn"]

@@ -14,12 +14,12 @@ class Reference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Reference:
+def _deserialize_json(data: dict) -> Reference:
     out: Reference = {}  # type: ignore[typeddict-item]
     if data.get("dataset") is not None:
         import capo_iotsitewise.types.data_set_reference
 
-        out["dataset"] = capo_iotsitewise.types.data_set_reference.deserialize_json(
+        out["dataset"] = capo_iotsitewise.types.data_set_reference._deserialize_json(
             data["dataset"]
         )
     return out

@@ -13,7 +13,7 @@ DeleteLaunchTemplateVersionsResponseSuccessSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DeleteLaunchTemplateVersionsResponseSuccessSet:
     import capo_ec2.types.delete_launch_template_versions_response_success_item
@@ -21,14 +21,14 @@ def deserialize_ec2_query(
     out: DeleteLaunchTemplateVersionsResponseSuccessSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.delete_launch_template_versions_response_success_item.deserialize_ec2_query(
+            capo_ec2.types.delete_launch_template_versions_response_success_item._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> DeleteLaunchTemplateVersionsResponseSuccessSet:
     import capo_ec2.types.delete_launch_template_versions_response_success_item
@@ -36,7 +36,7 @@ def deserialize_ec2_query_flat(
     out: DeleteLaunchTemplateVersionsResponseSuccessSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.delete_launch_template_versions_response_success_item.deserialize_ec2_query(
+            capo_ec2.types.delete_launch_template_versions_response_success_item._deserialize_ec2_query(
                 child
             )
         )

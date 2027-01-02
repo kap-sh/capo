@@ -18,7 +18,7 @@ class IcmpTypeCode(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IcmpTypeCode, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Type", str(value["type"])))
 
 
-def deserialize_ec2_query(el: Element) -> IcmpTypeCode:
+def _deserialize_ec2_query(el: Element) -> IcmpTypeCode:
     out: IcmpTypeCode = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

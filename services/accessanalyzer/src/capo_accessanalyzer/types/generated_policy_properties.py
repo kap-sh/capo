@@ -21,7 +21,7 @@ class GeneratedPolicyProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratedPolicyProperties:
+def _deserialize_json(data: dict) -> GeneratedPolicyProperties:
     out: GeneratedPolicyProperties = {}  # type: ignore[typeddict-item]
     if data.get("isComplete") is not None:
         out["is_complete"] = data["isComplete"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GeneratedPolicyProperties:
         import capo_accessanalyzer.types.cloud_trail_properties
 
         out["cloud_trail_properties"] = (
-            capo_accessanalyzer.types.cloud_trail_properties.deserialize_json(
+            capo_accessanalyzer.types.cloud_trail_properties._deserialize_json(
                 data["cloudTrailProperties"]
             )
         )

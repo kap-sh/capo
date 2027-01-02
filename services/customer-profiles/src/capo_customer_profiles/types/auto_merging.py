@@ -29,14 +29,14 @@ class AutoMerging(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoMerging) -> dict:
+def _serialize_json(value: AutoMerging) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "consolidation" in value:
         import capo_customer_profiles.types.consolidation
 
         out["Consolidation"] = (
-            capo_customer_profiles.types.consolidation.serialize_json(
+            capo_customer_profiles.types.consolidation._serialize_json(
                 value["consolidation"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: AutoMerging) -> dict:
         import capo_customer_profiles.types.conflict_resolution
 
         out["ConflictResolution"] = (
-            capo_customer_profiles.types.conflict_resolution.serialize_json(
+            capo_customer_profiles.types.conflict_resolution._serialize_json(
                 value["conflict_resolution"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: AutoMerging) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoMerging:
+def _deserialize_json(data: dict) -> AutoMerging:
     out: AutoMerging = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AutoMerging:
         import capo_customer_profiles.types.consolidation
 
         out["consolidation"] = (
-            capo_customer_profiles.types.consolidation.deserialize_json(
+            capo_customer_profiles.types.consolidation._deserialize_json(
                 data["Consolidation"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AutoMerging:
         import capo_customer_profiles.types.conflict_resolution
 
         out["conflict_resolution"] = (
-            capo_customer_profiles.types.conflict_resolution.deserialize_json(
+            capo_customer_profiles.types.conflict_resolution._deserialize_json(
                 data["ConflictResolution"]
             )
         )

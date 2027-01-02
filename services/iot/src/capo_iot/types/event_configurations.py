@@ -12,19 +12,19 @@ EventConfigurations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EventConfigurations) -> dict:
+def _serialize_json(input_to_serialize: EventConfigurations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iot.types.configuration
         import capo_iot.types.event_type
 
-        out[capo_iot.types.event_type.serialize_json(key)] = (
-            capo_iot.types.configuration.serialize_json(value)
+        out[capo_iot.types.event_type._serialize_json(key)] = (
+            capo_iot.types.configuration._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventConfigurations:
+def _deserialize_json(data: dict) -> EventConfigurations:
     out: EventConfigurations = {}
     for key, value in data.items():
         import capo_iot.types.event_type
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> EventConfigurations:
             continue
         import capo_iot.types.configuration
 
-        out[capo_iot.types.event_type.deserialize_json(key)] = (
-            capo_iot.types.configuration.deserialize_json(value)
+        out[capo_iot.types.event_type._deserialize_json(key)] = (
+            capo_iot.types.configuration._deserialize_json(value)
         )
     return out

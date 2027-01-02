@@ -17,18 +17,18 @@ class ListTagsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsOutput:
+def _deserialize_json(data: dict) -> ListTagsOutput:
     out: ListTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Tags") is not None:
         import capo_backup.types.tags
 
-        out["tags"] = capo_backup.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_backup.types.tags._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: ListTagsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListTagsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

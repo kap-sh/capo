@@ -23,7 +23,7 @@ class AwsEcsTaskDefinitionProxyConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionProxyConfigurationDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionProxyConfigurationDetails) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -31,7 +31,7 @@ def serialize_json(value: AwsEcsTaskDefinitionProxyConfigurationDetails) -> dict
         import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list
 
         out["ProxyConfigurationProperties"] = (
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list._serialize_json(
                 value["proxy_configuration_properties"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: AwsEcsTaskDefinitionProxyConfigurationDetails) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionProxyConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionProxyConfigurationDetails:
     out: AwsEcsTaskDefinitionProxyConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionProxyConfigurationDetail
         import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list
 
         out["proxy_configuration_properties"] = (
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_list._deserialize_json(
                 data["ProxyConfigurationProperties"]
             )
         )

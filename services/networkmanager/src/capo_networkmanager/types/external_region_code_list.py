@@ -11,9 +11,9 @@ ExternalRegionCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalRegionCodeList) -> list:
+def _serialize_json(value: ExternalRegionCodeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExternalRegionCodeList:
+def _deserialize_json(data: list) -> ExternalRegionCodeList:
     return [item for item in data if item is not None]

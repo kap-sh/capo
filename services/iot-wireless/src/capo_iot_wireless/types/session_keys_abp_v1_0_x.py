@@ -17,7 +17,7 @@ class SessionKeysAbpV1_0_x(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionKeysAbpV1_0_x) -> dict:
+def _serialize_json(value: SessionKeysAbpV1_0_x) -> dict:
     out: dict = {}
     if "nwk_s_key" in value:
         out["NwkSKey"] = value["nwk_s_key"]
@@ -26,7 +26,7 @@ def serialize_json(value: SessionKeysAbpV1_0_x) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionKeysAbpV1_0_x:
+def _deserialize_json(data: dict) -> SessionKeysAbpV1_0_x:
     out: SessionKeysAbpV1_0_x = {}  # type: ignore[typeddict-item]
     if data.get("NwkSKey") is not None:
         out["nwk_s_key"] = data["NwkSKey"]

@@ -33,22 +33,22 @@ class AddPolicyStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddPolicyStatementInput) -> dict:
+def _serialize_json(value: AddPolicyStatementInput) -> dict:
     out: dict = {}
     import capo_entityresolution.types.statement_effect
 
-    out["effect"] = capo_entityresolution.types.statement_effect.serialize_json(
+    out["effect"] = capo_entityresolution.types.statement_effect._serialize_json(
         value["effect"]
     )
     import capo_entityresolution.types.statement_action_list
 
-    out["action"] = capo_entityresolution.types.statement_action_list.serialize_json(
+    out["action"] = capo_entityresolution.types.statement_action_list._serialize_json(
         value["action"]
     )
     import capo_entityresolution.types.statement_principal_list
 
     out["principal"] = (
-        capo_entityresolution.types.statement_principal_list.serialize_json(
+        capo_entityresolution.types.statement_principal_list._serialize_json(
             value["principal"]
         )
     )

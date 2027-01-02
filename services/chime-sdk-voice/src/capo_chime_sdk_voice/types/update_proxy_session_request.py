@@ -25,11 +25,11 @@ class UpdateProxySessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProxySessionRequest) -> dict:
+def _serialize_json(value: UpdateProxySessionRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.capability_list
 
-    out["Capabilities"] = capo_chime_sdk_voice.types.capability_list.serialize_json(
+    out["Capabilities"] = capo_chime_sdk_voice.types.capability_list._serialize_json(
         value["capabilities"]
     )
     if "expiry_minutes" in value:

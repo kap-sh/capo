@@ -20,7 +20,7 @@ class ListingCaseStudy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingCaseStudy:
+def _deserialize_json(data: dict) -> ListingCaseStudy:
     out: ListingCaseStudy = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

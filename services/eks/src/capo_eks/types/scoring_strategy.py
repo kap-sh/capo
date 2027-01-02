@@ -17,33 +17,35 @@ class ScoringStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringStrategy) -> dict:
+def _serialize_json(value: ScoringStrategy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_eks.types.scoring_strategy_type
 
-        out["type"] = capo_eks.types.scoring_strategy_type.serialize_json(value["type"])
+        out["type"] = capo_eks.types.scoring_strategy_type._serialize_json(
+            value["type"]
+        )
     if "resources" in value:
         import capo_eks.types.resource_weight_list
 
-        out["resources"] = capo_eks.types.resource_weight_list.serialize_json(
+        out["resources"] = capo_eks.types.resource_weight_list._serialize_json(
             value["resources"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScoringStrategy:
+def _deserialize_json(data: dict) -> ScoringStrategy:
     out: ScoringStrategy = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_eks.types.scoring_strategy_type
 
-        out["type"] = capo_eks.types.scoring_strategy_type.deserialize_json(
+        out["type"] = capo_eks.types.scoring_strategy_type._deserialize_json(
             data["type"]
         )
     if data.get("resources") is not None:
         import capo_eks.types.resource_weight_list
 
-        out["resources"] = capo_eks.types.resource_weight_list.deserialize_json(
+        out["resources"] = capo_eks.types.resource_weight_list._deserialize_json(
             data["resources"]
         )
     return out

@@ -10,9 +10,9 @@ DataReplicationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReplicationMode) -> str:
+def _serialize_json(value: DataReplicationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataReplicationMode:
+def _deserialize_json(data: str) -> DataReplicationMode:
     return cast(DataReplicationMode, data)

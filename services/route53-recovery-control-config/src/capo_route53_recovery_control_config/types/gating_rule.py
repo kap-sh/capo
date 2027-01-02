@@ -52,7 +52,7 @@ class GatingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GatingRule:
+def _deserialize_json(data: dict) -> GatingRule:
     out: GatingRule = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanelArn") is not None:
         out["control_panel_arn"] = data["ControlPanelArn"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GatingRule:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["gating_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._deserialize_json(
                 data["GatingControls"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GatingRule:
         import capo_route53_recovery_control_config.types.rule_config
 
         out["rule_config"] = (
-            capo_route53_recovery_control_config.types.rule_config.deserialize_json(
+            capo_route53_recovery_control_config.types.rule_config._deserialize_json(
                 data["RuleConfig"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GatingRule:
         import capo_route53_recovery_control_config.types.status
 
         out["status"] = (
-            capo_route53_recovery_control_config.types.status.deserialize_json(
+            capo_route53_recovery_control_config.types.status._deserialize_json(
                 data["Status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GatingRule:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["target_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._deserialize_json(
                 data["TargetControls"]
             )
         )

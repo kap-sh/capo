@@ -15,5 +15,5 @@ PeriodontalReviewReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PeriodontalReviewReason:
+def _deserialize_json(data: str) -> PeriodontalReviewReason:
     return cast(PeriodontalReviewReason, data)

@@ -14,14 +14,14 @@ class ExternalIntegrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalIntegrationConfiguration) -> dict:
+def _serialize_json(value: ExternalIntegrationConfiguration) -> dict:
     out: dict = {}
     if "connector_arn" in value:
         out["ConnectorArn"] = value["connector_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ExternalIntegrationConfiguration:
+def _deserialize_json(data: dict) -> ExternalIntegrationConfiguration:
     out: ExternalIntegrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]

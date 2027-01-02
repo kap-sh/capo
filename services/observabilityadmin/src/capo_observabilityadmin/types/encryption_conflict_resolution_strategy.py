@@ -9,9 +9,9 @@ EncryptionConflictResolutionStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConflictResolutionStrategy) -> str:
+def _serialize_json(value: EncryptionConflictResolutionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncryptionConflictResolutionStrategy:
+def _deserialize_json(data: str) -> EncryptionConflictResolutionStrategy:
     return cast(EncryptionConflictResolutionStrategy, data)

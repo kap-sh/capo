@@ -11,5 +11,5 @@ BoundedEnvironmentIdList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BoundedEnvironmentIdList) -> list:
+def _serialize_aws_json_1_1(value: BoundedEnvironmentIdList) -> list:
     return list(value)

@@ -21,13 +21,13 @@ class QuickAuthenticationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickAuthenticationConfig:
+def _deserialize_json(data: dict) -> QuickAuthenticationConfig:
     out: QuickAuthenticationConfig = {}  # type: ignore[typeddict-item]
     if data.get("QuickAuthenticationType") is not None:
         import capo_quicksight.types.quick_authentication_type
 
         out["quick_authentication_type"] = (
-            capo_quicksight.types.quick_authentication_type.deserialize_json(
+            capo_quicksight.types.quick_authentication_type._deserialize_json(
                 data["QuickAuthenticationType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> QuickAuthenticationConfig:
         import capo_quicksight.types.quick_authentication_configuration_detail
 
         out["quick_authentication_configuration_detail"] = (
-            capo_quicksight.types.quick_authentication_configuration_detail.deserialize_json(
+            capo_quicksight.types.quick_authentication_configuration_detail._deserialize_json(
                 data["QuickAuthenticationConfigurationDetail"]
             )
         )

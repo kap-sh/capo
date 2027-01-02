@@ -43,13 +43,13 @@ class MCPGatewayConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPGatewayConfiguration) -> dict:
+def _serialize_json(value: MCPGatewayConfiguration) -> dict:
     out: dict = {}
     if "supported_versions" in value:
         import capo_bedrock_agentcore_control.types.mcp_supported_versions
 
         out["supportedVersions"] = (
-            capo_bedrock_agentcore_control.types.mcp_supported_versions.serialize_json(
+            capo_bedrock_agentcore_control.types.mcp_supported_versions._serialize_json(
                 value["supported_versions"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: MCPGatewayConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.search_type
 
         out["searchType"] = (
-            capo_bedrock_agentcore_control.types.search_type.serialize_json(
+            capo_bedrock_agentcore_control.types.search_type._serialize_json(
                 value["search_type"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: MCPGatewayConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.session_configuration
 
         out["sessionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.session_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.session_configuration._serialize_json(
                 value["session_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: MCPGatewayConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.streaming_configuration
 
         out["streamingConfiguration"] = (
-            capo_bedrock_agentcore_control.types.streaming_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.streaming_configuration._serialize_json(
                 value["streaming_configuration"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_json(value: MCPGatewayConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.listing_failure_mode
 
         out["listingFailureMode"] = (
-            capo_bedrock_agentcore_control.types.listing_failure_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.listing_failure_mode._serialize_json(
                 value["listing_failure_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MCPGatewayConfiguration:
+def _deserialize_json(data: dict) -> MCPGatewayConfiguration:
     out: MCPGatewayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("supportedVersions") is not None:
         import capo_bedrock_agentcore_control.types.mcp_supported_versions
 
         out["supported_versions"] = (
-            capo_bedrock_agentcore_control.types.mcp_supported_versions.deserialize_json(
+            capo_bedrock_agentcore_control.types.mcp_supported_versions._deserialize_json(
                 data["supportedVersions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> MCPGatewayConfiguration:
         import capo_bedrock_agentcore_control.types.search_type
 
         out["search_type"] = (
-            capo_bedrock_agentcore_control.types.search_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.search_type._deserialize_json(
                 data["searchType"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> MCPGatewayConfiguration:
         import capo_bedrock_agentcore_control.types.session_configuration
 
         out["session_configuration"] = (
-            capo_bedrock_agentcore_control.types.session_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.session_configuration._deserialize_json(
                 data["sessionConfiguration"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> MCPGatewayConfiguration:
         import capo_bedrock_agentcore_control.types.streaming_configuration
 
         out["streaming_configuration"] = (
-            capo_bedrock_agentcore_control.types.streaming_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.streaming_configuration._deserialize_json(
                 data["streamingConfiguration"]
             )
         )
@@ -136,14 +136,14 @@ def deserialize_json(data: dict) -> MCPGatewayConfiguration:
         import capo_bedrock_agentcore_control.types.listing_failure_mode
 
         out["listing_failure_mode"] = (
-            capo_bedrock_agentcore_control.types.listing_failure_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.listing_failure_mode._deserialize_json(
                 data["listingFailureMode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MCPGatewayConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MCPGatewayConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instructions" in value:
         out["instructions"] = "*** Sensitive Data Redacted ***"

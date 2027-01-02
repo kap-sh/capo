@@ -19,7 +19,7 @@ class Route53ResourceRecordSet(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Route53ResourceRecordSet) -> dict:
+def _serialize_aws_json_1_0(value: Route53ResourceRecordSet) -> dict:
     out: dict = {}
     if "record_set_identifier" in value:
         out["recordSetIdentifier"] = value["record_set_identifier"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: Route53ResourceRecordSet) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Route53ResourceRecordSet:
+def _deserialize_aws_json_1_0(data: dict) -> Route53ResourceRecordSet:
     out: Route53ResourceRecordSet = {}  # type: ignore[typeddict-item]
     if data.get("recordSetIdentifier") is not None:
         out["record_set_identifier"] = data["recordSetIdentifier"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53ResourceRecordSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route53ResourceRecordSet) -> dict:
+def _serialize_cbor(value: Route53ResourceRecordSet) -> dict:
     out: dict = {}
     if "record_set_identifier" in value:
         out["recordSetIdentifier"] = value["record_set_identifier"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: Route53ResourceRecordSet) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Route53ResourceRecordSet:
+def _deserialize_cbor(data: dict) -> Route53ResourceRecordSet:
     out: Route53ResourceRecordSet = {}  # type: ignore[typeddict-item]
     if data.get("recordSetIdentifier") is not None:
         out["record_set_identifier"] = data["recordSetIdentifier"]

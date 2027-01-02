@@ -10,9 +10,9 @@ RenewalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenewalType) -> str:
+def _serialize_json(value: RenewalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RenewalType:
+def _deserialize_json(data: str) -> RenewalType:
     return cast(RenewalType, data)

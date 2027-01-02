@@ -19,13 +19,13 @@ class ToxicLabels(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ToxicLabels:
+def _deserialize_aws_json_1_1(data: dict) -> ToxicLabels:
     out: ToxicLabels = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_toxic_content
 
         out["labels"] = (
-            capo_comprehend.types.list_of_toxic_content.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_toxic_content._deserialize_aws_json_1_1(
                 data["Labels"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ToxicLabels:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ToxicLabels:
+def _deserialize_cbor(data: dict) -> ToxicLabels:
     out: ToxicLabels = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_comprehend.types.list_of_toxic_content
 
-        out["labels"] = capo_comprehend.types.list_of_toxic_content.deserialize_cbor(
+        out["labels"] = capo_comprehend.types.list_of_toxic_content._deserialize_cbor(
             data["Labels"]
         )
     if data.get("Toxicity") is not None:

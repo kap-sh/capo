@@ -19,13 +19,13 @@ class ListAssociationVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssociationVersionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssociationVersionsResult:
     out: ListAssociationVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociationVersions") is not None:
         import capo_ssm.types.association_version_list
 
         out["association_versions"] = (
-            capo_ssm.types.association_version_list.deserialize_aws_json_1_1(
+            capo_ssm.types.association_version_list._deserialize_aws_json_1_1(
                 data["AssociationVersions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAssociationVersionsResult:
     return out
 
 
-def redact_sensitive(value: ListAssociationVersionsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListAssociationVersionsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "association_versions" in value:
         import capo_ssm.types.association_version_list
 
         out["association_versions"] = (
-            capo_ssm.types.association_version_list.redact_sensitive(
+            capo_ssm.types.association_version_list._redact_sensitive(
                 value["association_versions"]
             )
         )

@@ -26,7 +26,7 @@ class DhcpOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DhcpOptions:
+def _deserialize_ec2_query(el: Element) -> DhcpOptions:
     out: DhcpOptions = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> DhcpOptions:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_dhcp_options_id = el.find("dhcpOptionsId")
     if child_dhcp_options_id is not None:
         out["dhcp_options_id"] = str(child_dhcp_options_id.text or "")
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> DhcpOptions:
         import capo_ec2.types.dhcp_configuration_list
 
         out["dhcp_configurations"] = (
-            capo_ec2.types.dhcp_configuration_list.deserialize_ec2_query(
+            capo_ec2.types.dhcp_configuration_list._deserialize_ec2_query(
                 child_dhcp_configurations
             )
         )

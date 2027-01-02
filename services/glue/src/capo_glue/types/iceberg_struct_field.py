@@ -30,7 +30,7 @@ class IcebergStructField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergStructField) -> dict:
+def _serialize_aws_json_1_1(value: IcebergStructField) -> dict:
     out: dict = {}
     out["Id"] = value.get("id", 0)
     out["Name"] = value["name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: IcebergStructField) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergStructField:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergStructField:
     out: IcebergStructField = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

@@ -13,19 +13,19 @@ ActionsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ActionsMap) -> dict:
+def _serialize_json(input_to_serialize: ActionsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_appconfig.types.action_list
         import capo_appconfig.types.action_point
 
-        out[capo_appconfig.types.action_point.serialize_json(key)] = (
-            capo_appconfig.types.action_list.serialize_json(value)
+        out[capo_appconfig.types.action_point._serialize_json(key)] = (
+            capo_appconfig.types.action_list._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActionsMap:
+def _deserialize_json(data: dict) -> ActionsMap:
     out: ActionsMap = {}
     for key, value in data.items():
         import capo_appconfig.types.action_point
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ActionsMap:
             continue
         import capo_appconfig.types.action_list
 
-        out[capo_appconfig.types.action_point.deserialize_json(key)] = (
-            capo_appconfig.types.action_list.deserialize_json(value)
+        out[capo_appconfig.types.action_point._deserialize_json(key)] = (
+            capo_appconfig.types.action_list._deserialize_json(value)
         )
     return out

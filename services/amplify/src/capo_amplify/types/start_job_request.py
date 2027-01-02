@@ -35,13 +35,13 @@ class StartJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRequest) -> dict:
+def _serialize_json(value: StartJobRequest) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]
     import capo_amplify.types.job_type
 
-    out["jobType"] = capo_amplify.types.job_type.serialize_json(value["job_type"])
+    out["jobType"] = capo_amplify.types.job_type._serialize_json(value["job_type"])
     if "job_reason" in value:
         out["jobReason"] = value["job_reason"]
     if "commit_id" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: StartJobRequest) -> dict:
     if "commit_time" in value:
         import capo_amplify.types.commit_time
 
-        out["commitTime"] = capo_amplify.types.commit_time.serialize_json(
+        out["commitTime"] = capo_amplify.types.commit_time._serialize_json(
             value["commit_time"]
         )
     return out

@@ -14,7 +14,7 @@ class PutAccountSendingAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountSendingAttributesRequest) -> dict:
+def _serialize_json(value: PutAccountSendingAttributesRequest) -> dict:
     out: dict = {}
     if "sending_enabled" in value:
         out["SendingEnabled"] = value["sending_enabled"]

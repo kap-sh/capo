@@ -17,18 +17,18 @@ class StringParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringParameter) -> dict:
+def _serialize_json(value: StringParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.sensitive_string_list
 
-    out["Values"] = capo_quicksight.types.sensitive_string_list.serialize_json(
+    out["Values"] = capo_quicksight.types.sensitive_string_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> StringParameter:
+def _deserialize_json(data: dict) -> StringParameter:
     out: StringParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> StringParameter:
     if data.get("Values") is not None:
         import capo_quicksight.types.sensitive_string_list
 
-        out["values"] = capo_quicksight.types.sensitive_string_list.deserialize_json(
+        out["values"] = capo_quicksight.types.sensitive_string_list._deserialize_json(
             data["Values"]
         )
     else:
@@ -45,12 +45,12 @@ def deserialize_json(data: dict) -> StringParameter:
     return out
 
 
-def redact_sensitive(value: StringParameter) -> dict[str, Any]:
+def _redact_sensitive(value: StringParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_quicksight.types.sensitive_string_list
 
-        out["values"] = capo_quicksight.types.sensitive_string_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.sensitive_string_list._redact_sensitive(
             value["values"]
         )
     return out

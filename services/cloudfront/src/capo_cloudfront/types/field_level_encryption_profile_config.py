@@ -24,7 +24,7 @@ class FieldLevelEncryptionProfileConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: FieldLevelEncryptionProfileConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -34,12 +34,12 @@ def serialize_xml(
         SubElement(el, "Comment").text = str(value["comment"])
     import capo_cloudfront.types.encryption_entities
 
-    capo_cloudfront.types.encryption_entities.serialize_xml(
+    capo_cloudfront.types.encryption_entities._serialize_xml(
         value["encryption_entities"], el, "EncryptionEntities"
     )
 
 
-def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileConfig:
+def _deserialize_xml(el: Element) -> FieldLevelEncryptionProfileConfig:
     out: FieldLevelEncryptionProfileConfig = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -59,7 +59,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileConfig:
         import capo_cloudfront.types.encryption_entities
 
         out["encryption_entities"] = (
-            capo_cloudfront.types.encryption_entities.deserialize_xml(
+            capo_cloudfront.types.encryption_entities._deserialize_xml(
                 child_encryption_entities
             )
         )

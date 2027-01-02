@@ -44,9 +44,9 @@ BackupVaultEvent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupVaultEvent) -> str:
+def _serialize_json(value: BackupVaultEvent) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BackupVaultEvent:
+def _deserialize_json(data: str) -> BackupVaultEvent:
     return cast(BackupVaultEvent, data)

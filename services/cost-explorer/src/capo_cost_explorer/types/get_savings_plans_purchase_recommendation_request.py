@@ -41,24 +41,26 @@ class GetSavingsPlansPurchaseRecommendationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansPurchaseRecommendationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: GetSavingsPlansPurchaseRecommendationRequest,
+) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.supported_savings_plans_type
 
     out["SavingsPlansType"] = (
-        capo_cost_explorer.types.supported_savings_plans_type.serialize_aws_json_1_1(
+        capo_cost_explorer.types.supported_savings_plans_type._serialize_aws_json_1_1(
             value["savings_plans_type"]
         )
     )
     import capo_cost_explorer.types.term_in_years
 
-    out["TermInYears"] = capo_cost_explorer.types.term_in_years.serialize_aws_json_1_1(
+    out["TermInYears"] = capo_cost_explorer.types.term_in_years._serialize_aws_json_1_1(
         value["term_in_years"]
     )
     import capo_cost_explorer.types.payment_option
 
     out["PaymentOption"] = (
-        capo_cost_explorer.types.payment_option.serialize_aws_json_1_1(
+        capo_cost_explorer.types.payment_option._serialize_aws_json_1_1(
             value["payment_option"]
         )
     )
@@ -66,7 +68,7 @@ def serialize_aws_json_1_1(value: GetSavingsPlansPurchaseRecommendationRequest) 
         import capo_cost_explorer.types.account_scope
 
         out["AccountScope"] = (
-            capo_cost_explorer.types.account_scope.serialize_aws_json_1_1(
+            capo_cost_explorer.types.account_scope._serialize_aws_json_1_1(
                 value["account_scope"]
             )
         )
@@ -77,14 +79,14 @@ def serialize_aws_json_1_1(value: GetSavingsPlansPurchaseRecommendationRequest) 
     import capo_cost_explorer.types.lookback_period_in_days
 
     out["LookbackPeriodInDays"] = (
-        capo_cost_explorer.types.lookback_period_in_days.serialize_aws_json_1_1(
+        capo_cost_explorer.types.lookback_period_in_days._serialize_aws_json_1_1(
             value["lookback_period_in_days"]
         )
     )
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     return out

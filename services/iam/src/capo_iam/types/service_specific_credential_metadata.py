@@ -40,7 +40,7 @@ class ServiceSpecificCredentialMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
+def _deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
     out: ServiceSpecificCredentialMetadata = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
     if child_status is not None:
         import capo_iam.types.status_type
 
-        out["status"] = capo_iam.types.status_type.deserialize_query(child_status)
+        out["status"] = capo_iam.types.status_type._deserialize_query(child_status)
     else:
         import typing
 
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> ServiceSpecificCredentialMetadata:
     if child_expiration_date is not None:
         import capo_iam.types.date_type
 
-        out["expiration_date"] = capo_iam.types.date_type.deserialize_query(
+        out["expiration_date"] = capo_iam.types.date_type._deserialize_query(
             child_expiration_date
         )
     child_service_specific_credential_id = el.find("ServiceSpecificCredentialId")

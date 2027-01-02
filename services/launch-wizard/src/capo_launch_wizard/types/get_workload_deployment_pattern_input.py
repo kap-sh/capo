@@ -19,7 +19,7 @@ class GetWorkloadDeploymentPatternInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadDeploymentPatternInput) -> dict:
+def _serialize_json(value: GetWorkloadDeploymentPatternInput) -> dict:
     out: dict = {}
     out["workloadName"] = value["workload_name"]
     out["deploymentPatternName"] = value["deployment_pattern_name"]

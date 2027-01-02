@@ -21,7 +21,7 @@ AsyncInvokeOutputDataConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AsyncInvokeOutputDataConfig) -> dict:
+def _serialize_json(value: AsyncInvokeOutputDataConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AsyncInvokeOutputDataConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: AsyncInvokeOutputDataConfig) -> dict:
         import capo_bedrock_runtime.types.async_invoke_s3_output_data_config
 
         return {
-            "s3OutputDataConfig": capo_bedrock_runtime.types.async_invoke_s3_output_data_config.serialize_json(
+            "s3OutputDataConfig": capo_bedrock_runtime.types.async_invoke_s3_output_data_config._serialize_json(
                 value["s3OutputDataConfig"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: AsyncInvokeOutputDataConfig) -> dict:
         raise SerializationError("AsyncInvokeOutputDataConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> AsyncInvokeOutputDataConfig:
+def _deserialize_json(data: dict) -> AsyncInvokeOutputDataConfig:
     if data.get("s3OutputDataConfig") is not None:
         import capo_bedrock_runtime.types.async_invoke_s3_output_data_config
 
         return {
-            "s3OutputDataConfig": capo_bedrock_runtime.types.async_invoke_s3_output_data_config.deserialize_json(
+            "s3OutputDataConfig": capo_bedrock_runtime.types.async_invoke_s3_output_data_config._deserialize_json(
                 data["s3OutputDataConfig"]
             )
         }

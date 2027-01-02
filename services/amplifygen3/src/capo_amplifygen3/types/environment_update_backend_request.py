@@ -24,21 +24,23 @@ class EnvironmentUpdateBackendRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentUpdateBackendRequest) -> dict:
+def _serialize_json(value: EnvironmentUpdateBackendRequest) -> dict:
     out: dict = {}
     if "auth" in value:
         out["Auth"] = value["auth"]
     if "database" in value:
         import capo_amplifygen3.types.database_config_request
 
-        out["Database"] = capo_amplifygen3.types.database_config_request.serialize_json(
-            value["database"]
+        out["Database"] = (
+            capo_amplifygen3.types.database_config_request._serialize_json(
+                value["database"]
+            )
         )
     if "database_log_config" in value:
         import capo_amplifygen3.types.database_log_config_request
 
         out["DatabaseLogConfig"] = (
-            capo_amplifygen3.types.database_log_config_request.serialize_json(
+            capo_amplifygen3.types.database_log_config_request._serialize_json(
                 value["database_log_config"]
             )
         )

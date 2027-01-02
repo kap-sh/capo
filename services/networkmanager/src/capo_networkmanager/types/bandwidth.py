@@ -16,7 +16,7 @@ class Bandwidth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Bandwidth) -> dict:
+def _serialize_json(value: Bandwidth) -> dict:
     out: dict = {}
     if "upload_speed" in value:
         out["UploadSpeed"] = value["upload_speed"]
@@ -25,7 +25,7 @@ def serialize_json(value: Bandwidth) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Bandwidth:
+def _deserialize_json(data: dict) -> Bandwidth:
     out: Bandwidth = {}  # type: ignore[typeddict-item]
     if data.get("UploadSpeed") is not None:
         out["upload_speed"] = data["UploadSpeed"]

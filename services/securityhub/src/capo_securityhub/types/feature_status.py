@@ -10,5 +10,5 @@ FeatureStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FeatureStatus:
+def _deserialize_json(data: str) -> FeatureStatus:
     return cast(FeatureStatus, data)

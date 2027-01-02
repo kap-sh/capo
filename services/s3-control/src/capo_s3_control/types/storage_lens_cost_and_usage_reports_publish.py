@@ -18,26 +18,26 @@ class StorageLensCostAndUsageReportsPublish(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: StorageLensCostAndUsageReportsPublish, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "prefix_level" in value:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level
 
-        capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level.serialize_xml(
+        capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level._serialize_xml(
             value["prefix_level"], el, "PrefixLevel"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsPublish:
+def _deserialize_xml(el: Element) -> StorageLensCostAndUsageReportsPublish:
     out: StorageLensCostAndUsageReportsPublish = {}  # type: ignore[typeddict-item]
     child_prefix_level = el.find("PrefixLevel")
     if child_prefix_level is not None:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level
 
         out["prefix_level"] = (
-            capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level.deserialize_xml(
+            capo_s3_control.types.storage_lens_cost_and_usage_reports_prefix_level._deserialize_xml(
                 child_prefix_level
             )
         )

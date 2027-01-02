@@ -6,5 +6,5 @@ VoiceAnalyticsLanguageCode: TypeAlias = Literal["en-US",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceAnalyticsLanguageCode) -> str:
+def _serialize_json(value: VoiceAnalyticsLanguageCode) -> str:
     return value

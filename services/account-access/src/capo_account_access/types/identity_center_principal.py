@@ -28,7 +28,7 @@ IdentityCenterPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterPrincipal) -> dict:
+def _serialize_json(value: IdentityCenterPrincipal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityCenterPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: IdentityCenterPrincipal) -> dict:
         raise SerializationError("IdentityCenterPrincipal: no variant present")
 
 
-def deserialize_json(data: dict) -> IdentityCenterPrincipal:
+def _deserialize_json(data: dict) -> IdentityCenterPrincipal:
     if data.get("userId") is not None:
         return {"userId": data["userId"]}
     elif data.get("groupId") is not None:

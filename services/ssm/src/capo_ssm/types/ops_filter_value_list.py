@@ -9,5 +9,5 @@ OpsFilterValueList: TypeAlias = list["capo_ssm.types.ops_filter_value.OpsFilterV
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsFilterValueList) -> list:
+def _serialize_aws_json_1_1(value: OpsFilterValueList) -> list:
     return list(value)

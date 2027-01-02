@@ -14,14 +14,14 @@ class BusinessCallingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BusinessCallingSettings) -> dict:
+def _serialize_json(value: BusinessCallingSettings) -> dict:
     out: dict = {}
     if "cdr_bucket" in value:
         out["CdrBucket"] = value["cdr_bucket"]
     return out
 
 
-def deserialize_json(data: dict) -> BusinessCallingSettings:
+def _deserialize_json(data: dict) -> BusinessCallingSettings:
     out: BusinessCallingSettings = {}  # type: ignore[typeddict-item]
     if data.get("CdrBucket") is not None:
         out["cdr_bucket"] = data["CdrBucket"]

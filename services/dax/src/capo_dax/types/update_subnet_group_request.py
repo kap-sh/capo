@@ -21,7 +21,7 @@ class UpdateSubnetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubnetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSubnetGroupRequest) -> dict:
     out: dict = {}
     out["SubnetGroupName"] = value["subnet_group_name"]
     if "description" in value:
@@ -29,7 +29,9 @@ def serialize_aws_json_1_1(value: UpdateSubnetGroupRequest) -> dict:
     if "subnet_ids" in value:
         import capo_dax.types.subnet_identifier_list
 
-        out["SubnetIds"] = capo_dax.types.subnet_identifier_list.serialize_aws_json_1_1(
-            value["subnet_ids"]
+        out["SubnetIds"] = (
+            capo_dax.types.subnet_identifier_list._serialize_aws_json_1_1(
+                value["subnet_ids"]
+            )
         )
     return out

@@ -54,12 +54,12 @@ class CreateQuickResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuickResponseRequest) -> dict:
+def _serialize_json(value: CreateQuickResponseRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_qconnect.types.quick_response_data_provider
 
-    out["content"] = capo_qconnect.types.quick_response_data_provider.serialize_json(
+    out["content"] = capo_qconnect.types.quick_response_data_provider._serialize_json(
         value["content"]
     )
     if "content_type" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: CreateQuickResponseRequest) -> dict:
         import capo_qconnect.types.grouping_configuration
 
         out["groupingConfiguration"] = (
-            capo_qconnect.types.grouping_configuration.serialize_json(
+            capo_qconnect.types.grouping_configuration._serialize_json(
                 value["grouping_configuration"]
             )
         )
@@ -81,7 +81,9 @@ def serialize_json(value: CreateQuickResponseRequest) -> dict:
     if "channels" in value:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.serialize_json(value["channels"])
+        out["channels"] = capo_qconnect.types.channels._serialize_json(
+            value["channels"]
+        )
     if "language" in value:
         out["language"] = value["language"]
     if "client_token" in value:
@@ -89,17 +91,17 @@ def serialize_json(value: CreateQuickResponseRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateQuickResponseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateQuickResponseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_qconnect.types.quick_response_data_provider
 
         out["content"] = (
-            capo_qconnect.types.quick_response_data_provider.redact_sensitive(
+            capo_qconnect.types.quick_response_data_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -107,14 +109,14 @@ def redact_sensitive(value: CreateQuickResponseRequest) -> dict[str, Any]:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.redact_sensitive(
+            capo_qconnect.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )
     if "channels" in value:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.redact_sensitive(
+        out["channels"] = capo_qconnect.types.channels._redact_sensitive(
             value["channels"]
         )
     return out

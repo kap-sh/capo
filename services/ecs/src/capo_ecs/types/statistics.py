@@ -9,12 +9,12 @@ Statistics: TypeAlias = list["capo_ecs.types.key_value_pair.KeyValuePair"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Statistics:
+def _deserialize_aws_json_1_1(data: list) -> Statistics:
     import capo_ecs.types.key_value_pair
 
     out: Statistics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.key_value_pair.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.key_value_pair._deserialize_aws_json_1_1(item))
     return out

@@ -70,7 +70,7 @@ class MongoDbSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
+def _serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
         import capo_database_migration_service.types.auth_type_value
 
         out["AuthType"] = (
-            capo_database_migration_service.types.auth_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_type_value._serialize_aws_json_1_1(
                 value["auth_type"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
         import capo_database_migration_service.types.auth_mechanism_value
 
         out["AuthMechanism"] = (
-            capo_database_migration_service.types.auth_mechanism_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_mechanism_value._serialize_aws_json_1_1(
                 value["auth_mechanism"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
         import capo_database_migration_service.types.nesting_level_value
 
         out["NestingLevel"] = (
-            capo_database_migration_service.types.nesting_level_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.nesting_level_value._serialize_aws_json_1_1(
                 value["nesting_level"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_aws_json_1_1(value: MongoDbSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
     out: MongoDbSettings = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
         import capo_database_migration_service.types.auth_type_value
 
         out["auth_type"] = (
-            capo_database_migration_service.types.auth_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_type_value._deserialize_aws_json_1_1(
                 data["AuthType"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
         import capo_database_migration_service.types.auth_mechanism_value
 
         out["auth_mechanism"] = (
-            capo_database_migration_service.types.auth_mechanism_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_mechanism_value._deserialize_aws_json_1_1(
                 data["AuthMechanism"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
         import capo_database_migration_service.types.nesting_level_value
 
         out["nesting_level"] = (
-            capo_database_migration_service.types.nesting_level_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.nesting_level_value._deserialize_aws_json_1_1(
                 data["NestingLevel"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbSettings:
     return out
 
 
-def redact_sensitive(value: MongoDbSettings) -> dict[str, Any]:
+def _redact_sensitive(value: MongoDbSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

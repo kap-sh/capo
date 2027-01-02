@@ -13,21 +13,21 @@ MapOfListOf__string: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfListOf__string) -> dict:
+def _serialize_json(input_to_serialize: MapOfListOf__string) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_pinpoint.types.list_of__string
 
-        out[key] = capo_pinpoint.types.list_of__string.serialize_json(value)
+        out[key] = capo_pinpoint.types.list_of__string._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> MapOfListOf__string:
+def _deserialize_json(data: dict) -> MapOfListOf__string:
     out: MapOfListOf__string = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pinpoint.types.list_of__string
 
-        out[key] = capo_pinpoint.types.list_of__string.deserialize_json(value)
+        out[key] = capo_pinpoint.types.list_of__string._deserialize_json(value)
     return out

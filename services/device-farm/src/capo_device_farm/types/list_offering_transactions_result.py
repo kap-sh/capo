@@ -19,13 +19,13 @@ class ListOfferingTransactionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOfferingTransactionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListOfferingTransactionsResult:
     out: ListOfferingTransactionsResult = {}  # type: ignore[typeddict-item]
     if data.get("offeringTransactions") is not None:
         import capo_device_farm.types.offering_transactions
 
         out["offering_transactions"] = (
-            capo_device_farm.types.offering_transactions.deserialize_aws_json_1_1(
+            capo_device_farm.types.offering_transactions._deserialize_aws_json_1_1(
                 data["offeringTransactions"]
             )
         )

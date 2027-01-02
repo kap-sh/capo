@@ -22,7 +22,7 @@ class GetRecoveryGroupReadinessSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecoveryGroupReadinessSummaryResponse:
+def _deserialize_json(data: dict) -> GetRecoveryGroupReadinessSummaryResponse:
     out: GetRecoveryGroupReadinessSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GetRecoveryGroupReadinessSummaryResponse:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> GetRecoveryGroupReadinessSummaryResponse:
         import capo_route53_recovery_readiness.types.__list_of_readiness_check_summary
 
         out["readiness_checks"] = (
-            capo_route53_recovery_readiness.types.__list_of_readiness_check_summary.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_readiness_check_summary._deserialize_json(
                 data["readinessChecks"]
             )
         )

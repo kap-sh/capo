@@ -23,11 +23,11 @@ class AssociateTargetsWithJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTargetsWithJobRequest) -> dict:
+def _serialize_json(value: AssociateTargetsWithJobRequest) -> dict:
     out: dict = {}
     import capo_iot.types.job_targets
 
-    out["targets"] = capo_iot.types.job_targets.serialize_json(value["targets"])
+    out["targets"] = capo_iot.types.job_targets._serialize_json(value["targets"])
     if "comment" in value:
         out["comment"] = value["comment"]
     return out

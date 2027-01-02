@@ -22,20 +22,20 @@ class DescribeContainerInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContainerInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeContainerInstancesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["containerInstances"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["containerInstances"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["container_instances"]
     )
     if "include" in value:
         import capo_ecs.types.container_instance_field_list
 
         out["include"] = (
-            capo_ecs.types.container_instance_field_list.serialize_aws_json_1_1(
+            capo_ecs.types.container_instance_field_list._serialize_aws_json_1_1(
                 value["include"]
             )
         )

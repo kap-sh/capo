@@ -22,13 +22,13 @@ class PerformanceInsightsMetricDimensionGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PerformanceInsightsMetricDimensionGroup:
+def _deserialize_query(el: Element) -> PerformanceInsightsMetricDimensionGroup:
     out: PerformanceInsightsMetricDimensionGroup = {}  # type: ignore[typeddict-item]
     child_dimensions = el.find("Dimensions")
     if child_dimensions is not None:
         import capo_rds.types.string_list
 
-        out["dimensions"] = capo_rds.types.string_list.deserialize_query(
+        out["dimensions"] = capo_rds.types.string_list._deserialize_query(
             child_dimensions
         )
     child_group = el.find("Group")

@@ -69,7 +69,7 @@ class FlexCostAllocationPolicyDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
     out: FlexCostAllocationPolicyDescription = {}  # type: ignore[typeddict-item]
     child_fca_policy_id = el.find("fcaPolicyId")
     if child_fca_policy_id is not None:
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
         import capo_ec2.types.flex_cost_allocation_network_resource_type
 
         out["network_resource_type"] = (
-            capo_ec2.types.flex_cost_allocation_network_resource_type.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_network_resource_type._deserialize_ec2_query(
                 child_network_resource_type
             )
         )
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
         import capo_ec2.types.nat_flex_cost_allocation_policy_document
 
         out["nat_fca_policy_document"] = (
-            capo_ec2.types.nat_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.nat_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_nat_fca_policy_document
             )
         )
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
         import capo_ec2.types.instance_flex_cost_allocation_policy_document
 
         out["instance_fca_policy_document"] = (
-            capo_ec2.types.instance_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.instance_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_instance_fca_policy_document
             )
         )
@@ -109,7 +109,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
         import capo_ec2.types.pcx_flex_cost_allocation_policy_document
 
         out["pcx_fca_policy_document"] = (
-            capo_ec2.types.pcx_flex_cost_allocation_policy_document.deserialize_ec2_query(
+            capo_ec2.types.pcx_flex_cost_allocation_policy_document._deserialize_ec2_query(
                 child_pcx_fca_policy_document
             )
         )
@@ -132,7 +132,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
         import capo_ec2.types.date_time
 
         out["version_expected_effective_at"] = (
-            capo_ec2.types.date_time.deserialize_ec2_query(
+            capo_ec2.types.date_time._deserialize_ec2_query(
                 child_version_expected_effective_at
             )
         )
@@ -140,26 +140,26 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyDescription:
     if child_policy_created_at is not None:
         import capo_ec2.types.date_time
 
-        out["policy_created_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["policy_created_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_policy_created_at
         )
     child_updated_at = el.find("updatedAt")
     if child_updated_at is not None:
         import capo_ec2.types.date_time
 
-        out["updated_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["updated_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_updated_at
         )
     child_managed_by = el.find("managedBy")
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     child_tags = el.find("tags")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

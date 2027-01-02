@@ -14,6 +14,6 @@ class DeleteConfiguredAudienceModelPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfiguredAudienceModelPolicyRequest) -> dict:
+def _serialize_json(value: DeleteConfiguredAudienceModelPolicyRequest) -> dict:
     out: dict = {}
     return out

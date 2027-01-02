@@ -14,12 +14,12 @@ class PutCatalogDiscoveryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutCatalogDiscoveryInput) -> dict:
+def _serialize_aws_json_1_1(value: PutCatalogDiscoveryInput) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_glue.types.catalog_discovery_mode
 
-        out["Mode"] = capo_glue.types.catalog_discovery_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_glue.types.catalog_discovery_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out

@@ -10,9 +10,9 @@ StaticQueryParameterConflictResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticQueryParameterConflictResolution) -> str:
+def _serialize_json(value: StaticQueryParameterConflictResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StaticQueryParameterConflictResolution:
+def _deserialize_json(data: str) -> StaticQueryParameterConflictResolution:
     return cast(StaticQueryParameterConflictResolution, data)

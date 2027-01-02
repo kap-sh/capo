@@ -20,6 +20,6 @@ class ListComputationModelResolveToResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComputationModelResolveToResourcesRequest) -> dict:
+def _serialize_json(value: ListComputationModelResolveToResourcesRequest) -> dict:
     out: dict = {}
     return out

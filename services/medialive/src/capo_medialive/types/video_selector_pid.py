@@ -14,14 +14,14 @@ class VideoSelectorPid(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelectorPid) -> dict:
+def _serialize_json(value: VideoSelectorPid) -> dict:
     out: dict = {}
     if "pid" in value:
         out["pid"] = value["pid"]
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelectorPid:
+def _deserialize_json(data: dict) -> VideoSelectorPid:
     out: VideoSelectorPid = {}  # type: ignore[typeddict-item]
     if data.get("pid") is not None:
         out["pid"] = data["pid"]

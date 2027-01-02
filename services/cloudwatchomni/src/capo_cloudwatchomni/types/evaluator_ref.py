@@ -14,13 +14,13 @@ class EvaluatorRef(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluatorRef) -> dict:
+def _serialize_cbor(value: EvaluatorRef) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EvaluatorRef:
+def _deserialize_cbor(data: dict) -> EvaluatorRef:
     out: EvaluatorRef = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]

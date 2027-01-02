@@ -25,7 +25,7 @@ class ComplianceViolator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
     out: ComplianceViolator = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
         import capo_fms.types.violation_reason
 
         out["violation_reason"] = (
-            capo_fms.types.violation_reason.deserialize_aws_json_1_1(
+            capo_fms.types.violation_reason._deserialize_aws_json_1_1(
                 data["ViolationReason"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
         import capo_fms.types.compliance_violator_metadata
 
         out["metadata"] = (
-            capo_fms.types.compliance_violator_metadata.deserialize_aws_json_1_1(
+            capo_fms.types.compliance_violator_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -51,14 +51,14 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceViolator:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ComplianceViolator:
+def _deserialize_cbor(data: dict) -> ComplianceViolator:
     out: ComplianceViolator = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
     if data.get("ViolationReason") is not None:
         import capo_fms.types.violation_reason
 
-        out["violation_reason"] = capo_fms.types.violation_reason.deserialize_cbor(
+        out["violation_reason"] = capo_fms.types.violation_reason._deserialize_cbor(
             data["ViolationReason"]
         )
     if data.get("ResourceType") is not None:
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> ComplianceViolator:
     if data.get("Metadata") is not None:
         import capo_fms.types.compliance_violator_metadata
 
-        out["metadata"] = capo_fms.types.compliance_violator_metadata.deserialize_cbor(
+        out["metadata"] = capo_fms.types.compliance_violator_metadata._deserialize_cbor(
             data["Metadata"]
         )
     return out

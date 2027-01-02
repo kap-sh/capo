@@ -20,13 +20,13 @@ class DICOMUpdates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DICOMUpdates) -> dict:
+def _serialize_json(value: DICOMUpdates) -> dict:
     out: dict = {}
     if "removable_attributes" in value:
         import capo_medical_imaging.types.dicom_attribute
 
         out["removableAttributes"] = (
-            capo_medical_imaging.types.dicom_attribute.serialize_json(
+            capo_medical_imaging.types.dicom_attribute._serialize_json(
                 value["removable_attributes"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_json(value: DICOMUpdates) -> dict:
         import capo_medical_imaging.types.dicom_attribute
 
         out["updatableAttributes"] = (
-            capo_medical_imaging.types.dicom_attribute.serialize_json(
+            capo_medical_imaging.types.dicom_attribute._serialize_json(
                 value["updatable_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DICOMUpdates) -> dict[str, Any]:
+def _redact_sensitive(value: DICOMUpdates) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "removable_attributes" in value:
         out["removable_attributes"] = "*** Sensitive Data Redacted ***"

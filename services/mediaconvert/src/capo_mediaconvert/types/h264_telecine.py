@@ -11,9 +11,9 @@ H264Telecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264Telecine) -> str:
+def _serialize_json(value: H264Telecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264Telecine:
+def _deserialize_json(data: str) -> H264Telecine:
     return cast(H264Telecine, data)

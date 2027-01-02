@@ -31,14 +31,14 @@ class ImportNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportNotebookInput) -> dict:
+def _serialize_json(value: ImportNotebookInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "payload" in value:
         out["Payload"] = value["payload"]
     import capo_athena.types.notebook_type
 
-    out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
+    out["Type"] = capo_athena.types.notebook_type._serialize_json(value["type"])
     if "notebook_s3_location_uri" in value:
         out["NotebookS3LocationUri"] = value["notebook_s3_location_uri"]
     if "client_request_token" in value:

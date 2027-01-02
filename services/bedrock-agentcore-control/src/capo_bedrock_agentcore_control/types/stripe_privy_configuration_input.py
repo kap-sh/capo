@@ -41,7 +41,7 @@ class StripePrivyConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripePrivyConfigurationInput) -> dict:
+def _serialize_json(value: StripePrivyConfigurationInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     out["appSecret"] = value.get("app_secret", "")
@@ -49,7 +49,7 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["appSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["app_secret_source"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["appSecretConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["app_secret_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["authorizationPrivateKeySource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["authorization_private_key_source"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["authorizationPrivateKeyConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["authorization_private_key_config"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: StripePrivyConfigurationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StripePrivyConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: StripePrivyConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_secret" in value:
         out["app_secret"] = "*** Sensitive Data Redacted ***"

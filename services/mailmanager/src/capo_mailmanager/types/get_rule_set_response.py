@@ -29,7 +29,7 @@ class GetRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
     out: GetRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modification_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastModificationDate"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
     if data.get("Rules") is not None:
         import capo_mailmanager.types.rules
 
-        out["rules"] = capo_mailmanager.types.rules.deserialize_aws_json_1_0(
+        out["rules"] = capo_mailmanager.types.rules._deserialize_aws_json_1_0(
             data["Rules"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRuleSetResponse:
+def _deserialize_cbor(data: dict) -> GetRuleSetResponse:
     out: GetRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> GetRuleSetResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedDate"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> GetRuleSetResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modification_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastModificationDate"]
             )
         )
@@ -128,16 +128,16 @@ def deserialize_cbor(data: dict) -> GetRuleSetResponse:
     if data.get("Rules") is not None:
         import capo_mailmanager.types.rules
 
-        out["rules"] = capo_mailmanager.types.rules.deserialize_cbor(data["Rules"])
+        out["rules"] = capo_mailmanager.types.rules._deserialize_cbor(data["Rules"])
     else:
         out["rules"] = []
     return out
 
 
-def redact_sensitive(value: GetRuleSetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRuleSetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:
         import capo_mailmanager.types.rules
 
-        out["rules"] = capo_mailmanager.types.rules.redact_sensitive(value["rules"])
+        out["rules"] = capo_mailmanager.types.rules._redact_sensitive(value["rules"])
     return out

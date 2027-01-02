@@ -16,26 +16,26 @@ class ContainerMetricsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerMetricsConfig) -> dict:
+def _serialize_aws_json_1_1(value: ContainerMetricsConfig) -> dict:
     out: dict = {}
     if "metrics_endpoints" in value:
         import capo_sagemaker.types.metrics_endpoint_list
 
         out["MetricsEndpoints"] = (
-            capo_sagemaker.types.metrics_endpoint_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_endpoint_list._serialize_aws_json_1_1(
                 value["metrics_endpoints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerMetricsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerMetricsConfig:
     out: ContainerMetricsConfig = {}  # type: ignore[typeddict-item]
     if data.get("MetricsEndpoints") is not None:
         import capo_sagemaker.types.metrics_endpoint_list
 
         out["metrics_endpoints"] = (
-            capo_sagemaker.types.metrics_endpoint_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_endpoint_list._deserialize_aws_json_1_1(
                 data["MetricsEndpoints"]
             )
         )

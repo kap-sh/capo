@@ -32,7 +32,7 @@ class EmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailTemplateRequest) -> dict:
+def _serialize_json(value: EmailTemplateRequest) -> dict:
     out: dict = {}
     if "default_substitutions" in value:
         out["DefaultSubstitutions"] = value["default_substitutions"]
@@ -45,13 +45,13 @@ def serialize_json(value: EmailTemplateRequest) -> dict:
     if "headers" in value:
         import capo_pinpoint.types.list_of_message_header
 
-        out["Headers"] = capo_pinpoint.types.list_of_message_header.serialize_json(
+        out["Headers"] = capo_pinpoint.types.list_of_message_header._serialize_json(
             value["headers"]
         )
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     if "text_part" in value:

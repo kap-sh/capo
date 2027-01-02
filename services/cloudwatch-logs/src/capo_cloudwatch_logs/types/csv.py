@@ -30,7 +30,7 @@ class CSV(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CSV) -> dict:
+def _serialize_aws_json_1_1(value: CSV) -> dict:
     out: dict = {}
     if "quote_character" in value:
         out["quoteCharacter"] = value["quote_character"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: CSV) -> dict:
     if "columns" in value:
         import capo_cloudwatch_logs.types.columns
 
-        out["columns"] = capo_cloudwatch_logs.types.columns.serialize_aws_json_1_1(
+        out["columns"] = capo_cloudwatch_logs.types.columns._serialize_aws_json_1_1(
             value["columns"]
         )
     if "source" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CSV) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CSV:
+def _deserialize_aws_json_1_1(data: dict) -> CSV:
     out: CSV = {}  # type: ignore[typeddict-item]
     if data.get("quoteCharacter") is not None:
         out["quote_character"] = data["quoteCharacter"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CSV:
     if data.get("columns") is not None:
         import capo_cloudwatch_logs.types.columns
 
-        out["columns"] = capo_cloudwatch_logs.types.columns.deserialize_aws_json_1_1(
+        out["columns"] = capo_cloudwatch_logs.types.columns._deserialize_aws_json_1_1(
             data["columns"]
         )
     if data.get("source") is not None:

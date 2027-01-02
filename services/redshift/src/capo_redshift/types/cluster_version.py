@@ -20,7 +20,7 @@ class ClusterVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterVersion:
+def _deserialize_query(el: Element) -> ClusterVersion:
     out: ClusterVersion = {}  # type: ignore[typeddict-item]
     child_cluster_version = el.find("ClusterVersion")
     if child_cluster_version is not None:

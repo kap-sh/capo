@@ -23,13 +23,13 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthenticationConfiguration:
+def _deserialize_json(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("authenticationType") is not None:
         import capo_datazone.types.authentication_type
 
         out["authentication_type"] = (
-            capo_datazone.types.authentication_type.deserialize_json(
+            capo_datazone.types.authentication_type._deserialize_json(
                 data["authenticationType"]
             )
         )
@@ -39,20 +39,20 @@ def deserialize_json(data: dict) -> AuthenticationConfiguration:
         import capo_datazone.types.o_auth2_properties
 
         out["o_auth2_properties"] = (
-            capo_datazone.types.o_auth2_properties.deserialize_json(
+            capo_datazone.types.o_auth2_properties._deserialize_json(
                 data["oAuth2Properties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_properties" in value:
         import capo_datazone.types.o_auth2_properties
 
         out["o_auth2_properties"] = (
-            capo_datazone.types.o_auth2_properties.redact_sensitive(
+            capo_datazone.types.o_auth2_properties._redact_sensitive(
                 value["o_auth2_properties"]
             )
         )

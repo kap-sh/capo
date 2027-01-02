@@ -6,9 +6,9 @@ CostCategorySplitChargeRuleParameterType: TypeAlias = Literal["ALLOCATION_PERCEN
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParameterType) -> str:
+def _serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParameterType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CostCategorySplitChargeRuleParameterType:
+def _deserialize_aws_json_1_1(data: str) -> CostCategorySplitChargeRuleParameterType:
     return cast(CostCategorySplitChargeRuleParameterType, data)

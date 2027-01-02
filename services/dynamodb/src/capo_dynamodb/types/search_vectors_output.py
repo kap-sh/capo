@@ -19,13 +19,13 @@ class SearchVectorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SearchVectorsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SearchVectorsOutput:
     out: SearchVectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConsumedCapacity") is not None:
         import capo_dynamodb.types.vector_capacity
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.vector_capacity.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_capacity._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> SearchVectorsOutput:
         import capo_dynamodb.types.search_result_list
 
         out["search_results"] = (
-            capo_dynamodb.types.search_result_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.search_result_list._deserialize_aws_json_1_0(
                 data["SearchResults"]
             )
         )

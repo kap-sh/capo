@@ -30,7 +30,7 @@ Dimension: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimension) -> dict:
+def _serialize_json(value: Dimension) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Dimension: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: Dimension) -> dict:
         import capo_customer_profiles.types.profile_attributes
 
         return {
-            "ProfileAttributes": capo_customer_profiles.types.profile_attributes.serialize_json(
+            "ProfileAttributes": capo_customer_profiles.types.profile_attributes._serialize_json(
                 value["ProfileAttributes"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: Dimension) -> dict:
         import capo_customer_profiles.types.calculated_custom_attributes
 
         return {
-            "CalculatedAttributes": capo_customer_profiles.types.calculated_custom_attributes.serialize_json(
+            "CalculatedAttributes": capo_customer_profiles.types.calculated_custom_attributes._serialize_json(
                 value["CalculatedAttributes"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: Dimension) -> dict:
         raise SerializationError("Dimension: no variant present")
 
 
-def deserialize_json(data: dict) -> Dimension:
+def _deserialize_json(data: dict) -> Dimension:
     if data.get("ProfileAttributes") is not None:
         import capo_customer_profiles.types.profile_attributes
 
         return {
-            "ProfileAttributes": capo_customer_profiles.types.profile_attributes.deserialize_json(
+            "ProfileAttributes": capo_customer_profiles.types.profile_attributes._deserialize_json(
                 data["ProfileAttributes"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Dimension:
         import capo_customer_profiles.types.calculated_custom_attributes
 
         return {
-            "CalculatedAttributes": capo_customer_profiles.types.calculated_custom_attributes.deserialize_json(
+            "CalculatedAttributes": capo_customer_profiles.types.calculated_custom_attributes._deserialize_json(
                 data["CalculatedAttributes"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Dimension:
         raise DeserializationError("Dimension: no recognized variant key")
 
 
-def redact_sensitive(value: Dimension) -> dict[str, Any]:
+def _redact_sensitive(value: Dimension) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ProfileAttributes" in value:
         out["ProfileAttributes"] = "*** Sensitive Data Redacted ***"
@@ -89,7 +89,7 @@ def redact_sensitive(value: Dimension) -> dict[str, Any]:
         import capo_customer_profiles.types.calculated_custom_attributes
 
         out["CalculatedAttributes"] = (
-            capo_customer_profiles.types.calculated_custom_attributes.redact_sensitive(
+            capo_customer_profiles.types.calculated_custom_attributes._redact_sensitive(
                 value["CalculatedAttributes"]
             )
         )

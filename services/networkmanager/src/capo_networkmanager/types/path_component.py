@@ -24,7 +24,7 @@ class PathComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PathComponent:
+def _deserialize_json(data: dict) -> PathComponent:
     out: PathComponent = {}  # type: ignore[typeddict-item]
     if data.get("Sequence") is not None:
         out["sequence"] = data["Sequence"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> PathComponent:
         import capo_networkmanager.types.network_resource_summary
 
         out["resource"] = (
-            capo_networkmanager.types.network_resource_summary.deserialize_json(
+            capo_networkmanager.types.network_resource_summary._deserialize_json(
                 data["Resource"]
             )
         )

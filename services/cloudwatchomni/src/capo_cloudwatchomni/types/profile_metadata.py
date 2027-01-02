@@ -15,13 +15,13 @@ class ProfileMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProfileMetadata:
+def _deserialize_cbor(data: dict) -> ProfileMetadata:
     out: ProfileMetadata = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_cloudwatchomni.types.profile_metadata_attribute_map
 
         out["attributes"] = (
-            capo_cloudwatchomni.types.profile_metadata_attribute_map.deserialize_cbor(
+            capo_cloudwatchomni.types.profile_metadata_attribute_map._deserialize_cbor(
                 data["attributes"]
             )
         )

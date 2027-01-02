@@ -11,7 +11,7 @@ ServiceAccountTokenList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceAccountTokenList:
+def _deserialize_json(data: list) -> ServiceAccountTokenList:
     import capo_grafana.types.service_account_token_summary
 
     out: ServiceAccountTokenList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceAccountTokenList:
         if item is None:
             continue
         out.append(
-            capo_grafana.types.service_account_token_summary.deserialize_json(item)
+            capo_grafana.types.service_account_token_summary._deserialize_json(item)
         )
     return out

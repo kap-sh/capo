@@ -20,6 +20,6 @@ class GetBotChannelAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotChannelAssociationRequest) -> dict:
+def _serialize_json(value: GetBotChannelAssociationRequest) -> dict:
     out: dict = {}
     return out

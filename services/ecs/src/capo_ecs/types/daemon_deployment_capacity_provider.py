@@ -23,7 +23,7 @@ class DaemonDeploymentCapacityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentCapacityProvider:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentCapacityProvider:
     out: DaemonDeploymentCapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

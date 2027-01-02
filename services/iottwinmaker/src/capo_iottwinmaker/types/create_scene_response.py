@@ -17,7 +17,7 @@ class CreateSceneResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSceneResponse:
+def _deserialize_json(data: dict) -> CreateSceneResponse:
     out: CreateSceneResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateSceneResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:

@@ -19,13 +19,15 @@ class ListPackagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackagesResponse:
+def _deserialize_json(data: dict) -> ListPackagesResponse:
     out: ListPackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageSummaries") is not None:
         import capo_iot.types.package_summary_list
 
-        out["package_summaries"] = capo_iot.types.package_summary_list.deserialize_json(
-            data["packageSummaries"]
+        out["package_summaries"] = (
+            capo_iot.types.package_summary_list._deserialize_json(
+                data["packageSummaries"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

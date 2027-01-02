@@ -11,19 +11,19 @@ ListOfEndpoints: TypeAlias = list["capo_sns.types.endpoint.Endpoint"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListOfEndpoints:
+def _deserialize_query(el: Element) -> ListOfEndpoints:
     import capo_sns.types.endpoint
 
     out: ListOfEndpoints = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.endpoint.deserialize_query(child))
+        out.append(capo_sns.types.endpoint._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ListOfEndpoints:
+def _deserialize_query_flat(parent: Element, tag: str) -> ListOfEndpoints:
     import capo_sns.types.endpoint
 
     out: ListOfEndpoints = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.endpoint.deserialize_query(child))
+        out.append(capo_sns.types.endpoint._deserialize_query(child))
     return out

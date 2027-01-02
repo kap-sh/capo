@@ -10,9 +10,9 @@ H265WriteMp4PackagingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265WriteMp4PackagingType) -> str:
+def _serialize_json(value: H265WriteMp4PackagingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265WriteMp4PackagingType:
+def _deserialize_json(data: str) -> H265WriteMp4PackagingType:
     return cast(H265WriteMp4PackagingType, data)

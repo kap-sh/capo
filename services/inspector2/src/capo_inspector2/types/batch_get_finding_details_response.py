@@ -19,19 +19,21 @@ class BatchGetFindingDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetFindingDetailsResponse:
+def _deserialize_json(data: dict) -> BatchGetFindingDetailsResponse:
     out: BatchGetFindingDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingDetails") is not None:
         import capo_inspector2.types.finding_details
 
-        out["finding_details"] = capo_inspector2.types.finding_details.deserialize_json(
-            data["findingDetails"]
+        out["finding_details"] = (
+            capo_inspector2.types.finding_details._deserialize_json(
+                data["findingDetails"]
+            )
         )
     if data.get("errors") is not None:
         import capo_inspector2.types.finding_details_error_list
 
         out["errors"] = (
-            capo_inspector2.types.finding_details_error_list.deserialize_json(
+            capo_inspector2.types.finding_details_error_list._deserialize_json(
                 data["errors"]
             )
         )

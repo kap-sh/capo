@@ -34,7 +34,7 @@ class SsmDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsmDocument) -> dict:
+def _serialize_json(value: SsmDocument) -> dict:
     out: dict = {}
     out["actionName"] = value["action_name"]
     out["ssmDocumentName"] = value["ssm_document_name"]
@@ -45,21 +45,21 @@ def serialize_json(value: SsmDocument) -> dict:
     if "parameters" in value:
         import capo_mgn.types.ssm_document_parameters
 
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.serialize_json(
+        out["parameters"] = capo_mgn.types.ssm_document_parameters._serialize_json(
             value["parameters"]
         )
     if "external_parameters" in value:
         import capo_mgn.types.ssm_document_external_parameters
 
         out["externalParameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.serialize_json(
+            capo_mgn.types.ssm_document_external_parameters._serialize_json(
                 value["external_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SsmDocument:
+def _deserialize_json(data: dict) -> SsmDocument:
     out: SsmDocument = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> SsmDocument:
     if data.get("parameters") is not None:
         import capo_mgn.types.ssm_document_parameters
 
-        out["parameters"] = capo_mgn.types.ssm_document_parameters.deserialize_json(
+        out["parameters"] = capo_mgn.types.ssm_document_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("externalParameters") is not None:
         import capo_mgn.types.ssm_document_external_parameters
 
         out["external_parameters"] = (
-            capo_mgn.types.ssm_document_external_parameters.deserialize_json(
+            capo_mgn.types.ssm_document_external_parameters._deserialize_json(
                 data["externalParameters"]
             )
         )

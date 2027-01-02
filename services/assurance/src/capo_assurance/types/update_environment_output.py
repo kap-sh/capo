@@ -8,6 +8,6 @@ class UpdateEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEnvironmentOutput:
+def _deserialize_cbor(data: dict) -> UpdateEnvironmentOutput:
     out: UpdateEnvironmentOutput = {}  # type: ignore[typeddict-item]
     return out

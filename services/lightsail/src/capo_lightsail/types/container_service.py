@@ -82,7 +82,7 @@ class ContainerService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerService:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerService:
     out: ContainerService = {}  # type: ignore[typeddict-item]
     if data.get("containerServiceName") is not None:
         out["container_service_name"] = data["containerServiceName"]
@@ -91,14 +91,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -106,21 +106,21 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("power") is not None:
         import capo_lightsail.types.container_service_power_name
 
         out["power"] = (
-            capo_lightsail.types.container_service_power_name.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_power_name._deserialize_aws_json_1_1(
                 data["power"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.container_service_state
 
         out["state"] = (
-            capo_lightsail.types.container_service_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.container_service_state_detail
 
         out["state_detail"] = (
-            capo_lightsail.types.container_service_state_detail.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_state_detail._deserialize_aws_json_1_1(
                 data["stateDetail"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.container_service_deployment
 
         out["current_deployment"] = (
-            capo_lightsail.types.container_service_deployment.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_deployment._deserialize_aws_json_1_1(
                 data["currentDeployment"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.container_service_deployment
 
         out["next_deployment"] = (
-            capo_lightsail.types.container_service_deployment.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_deployment._deserialize_aws_json_1_1(
                 data["nextDeployment"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.container_service_public_domains
 
         out["public_domain_names"] = (
-            capo_lightsail.types.container_service_public_domains.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_public_domains._deserialize_aws_json_1_1(
                 data["publicDomainNames"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerService:
         import capo_lightsail.types.private_registry_access
 
         out["private_registry_access"] = (
-            capo_lightsail.types.private_registry_access.deserialize_aws_json_1_1(
+            capo_lightsail.types.private_registry_access._deserialize_aws_json_1_1(
                 data["privateRegistryAccess"]
             )
         )

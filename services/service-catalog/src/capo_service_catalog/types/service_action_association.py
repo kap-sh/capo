@@ -18,7 +18,7 @@ class ServiceActionAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceActionAssociation) -> dict:
+def _serialize_aws_json_1_1(value: ServiceActionAssociation) -> dict:
     out: dict = {}
     out["ServiceActionId"] = value["service_action_id"]
     out["ProductId"] = value["product_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ServiceActionAssociation) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceActionAssociation) -> dict:
+def _serialize_cbor(value: ServiceActionAssociation) -> dict:
     out: dict = {}
     out["ServiceActionId"] = value["service_action_id"]
     out["ProductId"] = value["product_id"]

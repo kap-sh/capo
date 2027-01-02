@@ -86,13 +86,13 @@ class BatchWriteOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchWriteOperation) -> dict:
+def _serialize_json(value: BatchWriteOperation) -> dict:
     out: dict = {}
     if "create_object" in value:
         import capo_clouddirectory.types.batch_create_object
 
         out["CreateObject"] = (
-            capo_clouddirectory.types.batch_create_object.serialize_json(
+            capo_clouddirectory.types.batch_create_object._serialize_json(
                 value["create_object"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_attach_object
 
         out["AttachObject"] = (
-            capo_clouddirectory.types.batch_attach_object.serialize_json(
+            capo_clouddirectory.types.batch_attach_object._serialize_json(
                 value["attach_object"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_detach_object
 
         out["DetachObject"] = (
-            capo_clouddirectory.types.batch_detach_object.serialize_json(
+            capo_clouddirectory.types.batch_detach_object._serialize_json(
                 value["detach_object"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_update_object_attributes
 
         out["UpdateObjectAttributes"] = (
-            capo_clouddirectory.types.batch_update_object_attributes.serialize_json(
+            capo_clouddirectory.types.batch_update_object_attributes._serialize_json(
                 value["update_object_attributes"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_delete_object
 
         out["DeleteObject"] = (
-            capo_clouddirectory.types.batch_delete_object.serialize_json(
+            capo_clouddirectory.types.batch_delete_object._serialize_json(
                 value["delete_object"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_add_facet_to_object
 
         out["AddFacetToObject"] = (
-            capo_clouddirectory.types.batch_add_facet_to_object.serialize_json(
+            capo_clouddirectory.types.batch_add_facet_to_object._serialize_json(
                 value["add_facet_to_object"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_remove_facet_from_object
 
         out["RemoveFacetFromObject"] = (
-            capo_clouddirectory.types.batch_remove_facet_from_object.serialize_json(
+            capo_clouddirectory.types.batch_remove_facet_from_object._serialize_json(
                 value["remove_facet_from_object"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_attach_policy
 
         out["AttachPolicy"] = (
-            capo_clouddirectory.types.batch_attach_policy.serialize_json(
+            capo_clouddirectory.types.batch_attach_policy._serialize_json(
                 value["attach_policy"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_detach_policy
 
         out["DetachPolicy"] = (
-            capo_clouddirectory.types.batch_detach_policy.serialize_json(
+            capo_clouddirectory.types.batch_detach_policy._serialize_json(
                 value["detach_policy"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_create_index
 
         out["CreateIndex"] = (
-            capo_clouddirectory.types.batch_create_index.serialize_json(
+            capo_clouddirectory.types.batch_create_index._serialize_json(
                 value["create_index"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_attach_to_index
 
         out["AttachToIndex"] = (
-            capo_clouddirectory.types.batch_attach_to_index.serialize_json(
+            capo_clouddirectory.types.batch_attach_to_index._serialize_json(
                 value["attach_to_index"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_detach_from_index
 
         out["DetachFromIndex"] = (
-            capo_clouddirectory.types.batch_detach_from_index.serialize_json(
+            capo_clouddirectory.types.batch_detach_from_index._serialize_json(
                 value["detach_from_index"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_attach_typed_link
 
         out["AttachTypedLink"] = (
-            capo_clouddirectory.types.batch_attach_typed_link.serialize_json(
+            capo_clouddirectory.types.batch_attach_typed_link._serialize_json(
                 value["attach_typed_link"]
             )
         )
@@ -196,7 +196,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_detach_typed_link
 
         out["DetachTypedLink"] = (
-            capo_clouddirectory.types.batch_detach_typed_link.serialize_json(
+            capo_clouddirectory.types.batch_detach_typed_link._serialize_json(
                 value["detach_typed_link"]
             )
         )
@@ -204,7 +204,7 @@ def serialize_json(value: BatchWriteOperation) -> dict:
         import capo_clouddirectory.types.batch_update_link_attributes
 
         out["UpdateLinkAttributes"] = (
-            capo_clouddirectory.types.batch_update_link_attributes.serialize_json(
+            capo_clouddirectory.types.batch_update_link_attributes._serialize_json(
                 value["update_link_attributes"]
             )
         )

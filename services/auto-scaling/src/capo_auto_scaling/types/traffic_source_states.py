@@ -13,23 +13,23 @@ TrafficSourceStates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrafficSourceStates:
+def _deserialize_query(el: Element) -> TrafficSourceStates:
     import capo_auto_scaling.types.traffic_source_state
 
     out: TrafficSourceStates = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.traffic_source_state.deserialize_query(child)
+            capo_auto_scaling.types.traffic_source_state._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TrafficSourceStates:
+def _deserialize_query_flat(parent: Element, tag: str) -> TrafficSourceStates:
     import capo_auto_scaling.types.traffic_source_state
 
     out: TrafficSourceStates = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.traffic_source_state.deserialize_query(child)
+            capo_auto_scaling.types.traffic_source_state._deserialize_query(child)
         )
     return out

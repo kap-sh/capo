@@ -28,55 +28,55 @@ class GetFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFunctionResponse:
+def _deserialize_json(data: dict) -> GetFunctionResponse:
     out: GetFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_lambda.types.function_configuration
 
         out["configuration"] = (
-            capo_lambda.types.function_configuration.deserialize_json(
+            capo_lambda.types.function_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
     if data.get("Code") is not None:
         import capo_lambda.types.function_code_location
 
-        out["code"] = capo_lambda.types.function_code_location.deserialize_json(
+        out["code"] = capo_lambda.types.function_code_location._deserialize_json(
             data["Code"]
         )
     if data.get("Tags") is not None:
         import capo_lambda.types.tags
 
-        out["tags"] = capo_lambda.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_lambda.types.tags._deserialize_json(data["Tags"])
     if data.get("TagsError") is not None:
         import capo_lambda.types.tags_error
 
-        out["tags_error"] = capo_lambda.types.tags_error.deserialize_json(
+        out["tags_error"] = capo_lambda.types.tags_error._deserialize_json(
             data["TagsError"]
         )
     if data.get("Concurrency") is not None:
         import capo_lambda.types.concurrency
 
-        out["concurrency"] = capo_lambda.types.concurrency.deserialize_json(
+        out["concurrency"] = capo_lambda.types.concurrency._deserialize_json(
             data["Concurrency"]
         )
     return out
 
 
-def redact_sensitive(value: GetFunctionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFunctionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_lambda.types.function_configuration
 
         out["configuration"] = (
-            capo_lambda.types.function_configuration.redact_sensitive(
+            capo_lambda.types.function_configuration._redact_sensitive(
                 value["configuration"]
             )
         )
     if "code" in value:
         import capo_lambda.types.function_code_location
 
-        out["code"] = capo_lambda.types.function_code_location.redact_sensitive(
+        out["code"] = capo_lambda.types.function_code_location._redact_sensitive(
             value["code"]
         )
     return out

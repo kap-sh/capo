@@ -20,7 +20,7 @@ class GetDataEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataEndpointInput) -> dict:
+def _serialize_json(value: GetDataEndpointInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -28,5 +28,7 @@ def serialize_json(value: GetDataEndpointInput) -> dict:
         out["StreamARN"] = value["stream_arn"]
     import capo_kinesis_video.types.api_name
 
-    out["APIName"] = capo_kinesis_video.types.api_name.serialize_json(value["api_name"])
+    out["APIName"] = capo_kinesis_video.types.api_name._serialize_json(
+        value["api_name"]
+    )
     return out

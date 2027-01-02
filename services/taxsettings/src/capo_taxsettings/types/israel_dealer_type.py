@@ -9,9 +9,9 @@ IsraelDealerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsraelDealerType) -> str:
+def _serialize_json(value: IsraelDealerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IsraelDealerType:
+def _deserialize_json(data: str) -> IsraelDealerType:
     return cast(IsraelDealerType, data)

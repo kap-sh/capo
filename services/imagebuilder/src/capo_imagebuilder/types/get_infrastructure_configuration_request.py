@@ -14,6 +14,6 @@ class GetInfrastructureConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInfrastructureConfigurationRequest) -> dict:
+def _serialize_json(value: GetInfrastructureConfigurationRequest) -> dict:
     out: dict = {}
     return out

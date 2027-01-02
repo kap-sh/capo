@@ -64,7 +64,7 @@ class Function(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Function:
+def _deserialize_json(data: dict) -> Function:
     out: Function = {}  # type: ignore[typeddict-item]
     if data.get("FunctionId") is not None:
         out["function_id"] = data["FunctionId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Function:
     if data.get("FunctionType") is not None:
         import capo_mediatailor.types.function_type
 
-        out["function_type"] = capo_mediatailor.types.function_type.deserialize_json(
+        out["function_type"] = capo_mediatailor.types.function_type._deserialize_json(
             data["FunctionType"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.http_request_configuration
 
         out["http_request_configuration"] = (
-            capo_mediatailor.types.http_request_configuration.deserialize_json(
+            capo_mediatailor.types.http_request_configuration._deserialize_json(
                 data["HttpRequestConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.aws_service_request_configuration
 
         out["aws_service_request_configuration"] = (
-            capo_mediatailor.types.aws_service_request_configuration.deserialize_json(
+            capo_mediatailor.types.aws_service_request_configuration._deserialize_json(
                 data["AwsServiceRequestConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.custom_output_configuration
 
         out["custom_output_configuration"] = (
-            capo_mediatailor.types.custom_output_configuration.deserialize_json(
+            capo_mediatailor.types.custom_output_configuration._deserialize_json(
                 data["CustomOutputConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.concurrent_executor_configuration
 
         out["concurrent_executor_configuration"] = (
-            capo_mediatailor.types.concurrent_executor_configuration.deserialize_json(
+            capo_mediatailor.types.concurrent_executor_configuration._deserialize_json(
                 data["ConcurrentExecutorConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.sequential_executor_configuration
 
         out["sequential_executor_configuration"] = (
-            capo_mediatailor.types.sequential_executor_configuration.deserialize_json(
+            capo_mediatailor.types.sequential_executor_configuration._deserialize_json(
                 data["SequentialExecutorConfiguration"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.vast_request_configuration
 
         out["vast_request_configuration"] = (
-            capo_mediatailor.types.vast_request_configuration.deserialize_json(
+            capo_mediatailor.types.vast_request_configuration._deserialize_json(
                 data["VastRequestConfiguration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.hls_tag_processor_configuration
 
         out["hls_tag_processor_configuration"] = (
-            capo_mediatailor.types.hls_tag_processor_configuration.deserialize_json(
+            capo_mediatailor.types.hls_tag_processor_configuration._deserialize_json(
                 data["HlsTagProcessorConfiguration"]
             )
         )
@@ -144,14 +144,14 @@ def deserialize_json(data: dict) -> Function:
         import capo_mediatailor.types.dash_node_processor_configuration
 
         out["dash_node_processor_configuration"] = (
-            capo_mediatailor.types.dash_node_processor_configuration.deserialize_json(
+            capo_mediatailor.types.dash_node_processor_configuration._deserialize_json(
                 data["DashNodeProcessorConfiguration"]
             )
         )
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     if data.get("Arn") is not None:

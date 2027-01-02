@@ -27,11 +27,11 @@ class PutRuntimeManagementConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRuntimeManagementConfigRequest) -> dict:
+def _serialize_json(value: PutRuntimeManagementConfigRequest) -> dict:
     out: dict = {}
     import capo_lambda.types.update_runtime_on
 
-    out["UpdateRuntimeOn"] = capo_lambda.types.update_runtime_on.serialize_json(
+    out["UpdateRuntimeOn"] = capo_lambda.types.update_runtime_on._serialize_json(
         value["update_runtime_on"]
     )
     if "runtime_version_arn" in value:

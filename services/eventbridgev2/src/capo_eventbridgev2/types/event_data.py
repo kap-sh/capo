@@ -7,5 +7,5 @@ EventData: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventData) -> EventData:
+def _serialize_cbor(value: EventData) -> EventData:
     return value

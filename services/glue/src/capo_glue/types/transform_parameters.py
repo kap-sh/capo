@@ -19,31 +19,33 @@ class TransformParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformParameters) -> dict:
+def _serialize_aws_json_1_1(value: TransformParameters) -> dict:
     out: dict = {}
     import capo_glue.types.transform_type
 
-    out["TransformType"] = capo_glue.types.transform_type.serialize_aws_json_1_1(
+    out["TransformType"] = capo_glue.types.transform_type._serialize_aws_json_1_1(
         value["transform_type"]
     )
     if "find_matches_parameters" in value:
         import capo_glue.types.find_matches_parameters
 
         out["FindMatchesParameters"] = (
-            capo_glue.types.find_matches_parameters.serialize_aws_json_1_1(
+            capo_glue.types.find_matches_parameters._serialize_aws_json_1_1(
                 value["find_matches_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransformParameters:
+def _deserialize_aws_json_1_1(data: dict) -> TransformParameters:
     out: TransformParameters = {}  # type: ignore[typeddict-item]
     if data.get("TransformType") is not None:
         import capo_glue.types.transform_type
 
-        out["transform_type"] = capo_glue.types.transform_type.deserialize_aws_json_1_1(
-            data["TransformType"]
+        out["transform_type"] = (
+            capo_glue.types.transform_type._deserialize_aws_json_1_1(
+                data["TransformType"]
+            )
         )
     else:
         import typing
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> TransformParameters:
         import capo_glue.types.find_matches_parameters
 
         out["find_matches_parameters"] = (
-            capo_glue.types.find_matches_parameters.deserialize_aws_json_1_1(
+            capo_glue.types.find_matches_parameters._deserialize_aws_json_1_1(
                 data["FindMatchesParameters"]
             )
         )

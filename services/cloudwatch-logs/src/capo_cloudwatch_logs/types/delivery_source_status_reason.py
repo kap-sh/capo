@@ -6,5 +6,5 @@ DeliverySourceStatusReason: TypeAlias = Literal["RESOURCE_DELETED",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> DeliverySourceStatusReason:
+def _deserialize_aws_json_1_1(data: str) -> DeliverySourceStatusReason:
     return cast(DeliverySourceStatusReason, data)

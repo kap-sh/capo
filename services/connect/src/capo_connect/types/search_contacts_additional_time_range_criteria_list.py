@@ -11,13 +11,13 @@ SearchContactsAdditionalTimeRangeCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsAdditionalTimeRangeCriteriaList) -> list:
+def _serialize_json(value: SearchContactsAdditionalTimeRangeCriteriaList) -> list:
     import capo_connect.types.search_contacts_additional_time_range_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.search_contacts_additional_time_range_criteria.serialize_json(
+            capo_connect.types.search_contacts_additional_time_range_criteria._serialize_json(
                 item
             )
         )

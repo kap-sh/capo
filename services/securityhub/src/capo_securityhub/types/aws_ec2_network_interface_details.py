@@ -45,13 +45,13 @@ class AwsEc2NetworkInterfaceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
+def _serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
     out: dict = {}
     if "attachment" in value:
         import capo_securityhub.types.aws_ec2_network_interface_attachment
 
         out["Attachment"] = (
-            capo_securityhub.types.aws_ec2_network_interface_attachment.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_attachment._serialize_json(
                 value["attachment"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_network_interface_security_group_list
 
         out["SecurityGroups"] = (
-            capo_securityhub.types.aws_ec2_network_interface_security_group_list.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_security_group_list._serialize_json(
                 value["security_groups"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list
 
         out["IpV6Addresses"] = (
-            capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list._serialize_json(
                 value["ip_v6_addresses"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list
 
         out["PrivateIpAddresses"] = (
-            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list.serialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list._serialize_json(
                 value["private_ip_addresses"]
             )
         )
@@ -90,13 +90,13 @@ def serialize_json(value: AwsEc2NetworkInterfaceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceDetails:
+def _deserialize_json(data: dict) -> AwsEc2NetworkInterfaceDetails:
     out: AwsEc2NetworkInterfaceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
         import capo_securityhub.types.aws_ec2_network_interface_attachment
 
         out["attachment"] = (
-            capo_securityhub.types.aws_ec2_network_interface_attachment.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_attachment._deserialize_json(
                 data["Attachment"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceDetails:
         import capo_securityhub.types.aws_ec2_network_interface_security_group_list
 
         out["security_groups"] = (
-            capo_securityhub.types.aws_ec2_network_interface_security_group_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_security_group_list._deserialize_json(
                 data["SecurityGroups"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceDetails:
         import capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list
 
         out["ip_v6_addresses"] = (
-            capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_ip_v6_address_list._deserialize_json(
                 data["IpV6Addresses"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceDetails:
         import capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list
 
         out["private_ip_addresses"] = (
-            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_network_interface_private_ip_address_list._deserialize_json(
                 data["PrivateIpAddresses"]
             )
         )

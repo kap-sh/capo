@@ -26,14 +26,14 @@ class ListAuditSuppressionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditSuppressionsRequest) -> dict:
+def _serialize_json(value: ListAuditSuppressionsRequest) -> dict:
     out: dict = {}
     if "check_name" in value:
         out["checkName"] = value["check_name"]
     if "resource_identifier" in value:
         import capo_iot.types.resource_identifier
 
-        out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
+        out["resourceIdentifier"] = capo_iot.types.resource_identifier._serialize_json(
             value["resource_identifier"]
         )
     if "ascending_order" in value:

@@ -27,13 +27,13 @@ class HorizontalLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HorizontalLayoutConfiguration) -> dict:
+def _serialize_json(value: HorizontalLayoutConfiguration) -> dict:
     out: dict = {}
     if "tile_order" in value:
         import capo_chime_sdk_media_pipelines.types.tile_order
 
         out["TileOrder"] = (
-            capo_chime_sdk_media_pipelines.types.tile_order.serialize_json(
+            capo_chime_sdk_media_pipelines.types.tile_order._serialize_json(
                 value["tile_order"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: HorizontalLayoutConfiguration) -> dict:
         import capo_chime_sdk_media_pipelines.types.horizontal_tile_position
 
         out["TilePosition"] = (
-            capo_chime_sdk_media_pipelines.types.horizontal_tile_position.serialize_json(
+            capo_chime_sdk_media_pipelines.types.horizontal_tile_position._serialize_json(
                 value["tile_position"]
             )
         )
@@ -52,13 +52,13 @@ def serialize_json(value: HorizontalLayoutConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HorizontalLayoutConfiguration:
+def _deserialize_json(data: dict) -> HorizontalLayoutConfiguration:
     out: HorizontalLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TileOrder") is not None:
         import capo_chime_sdk_media_pipelines.types.tile_order
 
         out["tile_order"] = (
-            capo_chime_sdk_media_pipelines.types.tile_order.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.tile_order._deserialize_json(
                 data["TileOrder"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> HorizontalLayoutConfiguration:
         import capo_chime_sdk_media_pipelines.types.horizontal_tile_position
 
         out["tile_position"] = (
-            capo_chime_sdk_media_pipelines.types.horizontal_tile_position.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.horizontal_tile_position._deserialize_json(
                 data["TilePosition"]
             )
         )

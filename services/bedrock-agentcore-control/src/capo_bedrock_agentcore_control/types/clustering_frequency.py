@@ -10,9 +10,9 @@ ClusteringFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusteringFrequency) -> str:
+def _serialize_json(value: ClusteringFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClusteringFrequency:
+def _deserialize_json(data: str) -> ClusteringFrequency:
     return cast(ClusteringFrequency, data)

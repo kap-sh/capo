@@ -19,7 +19,7 @@ class PipeEnrichmentParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeEnrichmentParameters) -> dict:
+def _serialize_json(value: PipeEnrichmentParameters) -> dict:
     out: dict = {}
     if "input_template" in value:
         out["InputTemplate"] = value["input_template"]
@@ -27,14 +27,14 @@ def serialize_json(value: PipeEnrichmentParameters) -> dict:
         import capo_pipes.types.pipe_enrichment_http_parameters
 
         out["HttpParameters"] = (
-            capo_pipes.types.pipe_enrichment_http_parameters.serialize_json(
+            capo_pipes.types.pipe_enrichment_http_parameters._serialize_json(
                 value["http_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeEnrichmentParameters:
+def _deserialize_json(data: dict) -> PipeEnrichmentParameters:
     out: PipeEnrichmentParameters = {}  # type: ignore[typeddict-item]
     if data.get("InputTemplate") is not None:
         out["input_template"] = data["InputTemplate"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> PipeEnrichmentParameters:
         import capo_pipes.types.pipe_enrichment_http_parameters
 
         out["http_parameters"] = (
-            capo_pipes.types.pipe_enrichment_http_parameters.deserialize_json(
+            capo_pipes.types.pipe_enrichment_http_parameters._deserialize_json(
                 data["HttpParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PipeEnrichmentParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeEnrichmentParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_template" in value:
         out["input_template"] = "*** Sensitive Data Redacted ***"
@@ -57,7 +57,7 @@ def redact_sensitive(value: PipeEnrichmentParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_enrichment_http_parameters
 
         out["http_parameters"] = (
-            capo_pipes.types.pipe_enrichment_http_parameters.redact_sensitive(
+            capo_pipes.types.pipe_enrichment_http_parameters._redact_sensitive(
                 value["http_parameters"]
             )
         )

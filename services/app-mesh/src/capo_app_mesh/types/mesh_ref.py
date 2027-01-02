@@ -30,7 +30,7 @@ class MeshRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MeshRef:
+def _deserialize_json(data: dict) -> MeshRef:
     out: MeshRef = {}  # type: ignore[typeddict-item]
     if data.get("meshName") is not None:
         out["mesh_name"] = data["meshName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> MeshRef:
     if data.get("createdAt") is not None:
         import capo_app_mesh.types._prelude.timestamp
 
-        out["created_at"] = capo_app_mesh.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_app_mesh.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MeshRef:
         import capo_app_mesh.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_app_mesh.types._prelude.timestamp.deserialize_json(
+            capo_app_mesh.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

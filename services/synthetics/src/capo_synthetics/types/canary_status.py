@@ -22,12 +22,12 @@ class CanaryStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryStatus:
+def _deserialize_json(data: dict) -> CanaryStatus:
     out: CanaryStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_synthetics.types.canary_state
 
-        out["state"] = capo_synthetics.types.canary_state.deserialize_json(
+        out["state"] = capo_synthetics.types.canary_state._deserialize_json(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CanaryStatus:
         import capo_synthetics.types.canary_state_reason_code
 
         out["state_reason_code"] = (
-            capo_synthetics.types.canary_state_reason_code.deserialize_json(
+            capo_synthetics.types.canary_state_reason_code._deserialize_json(
                 data["StateReasonCode"]
             )
         )

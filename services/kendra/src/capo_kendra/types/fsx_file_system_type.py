@@ -6,9 +6,9 @@ FsxFileSystemType: TypeAlias = Literal["WINDOWS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FsxFileSystemType) -> str:
+def _serialize_aws_json_1_1(value: FsxFileSystemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FsxFileSystemType:
+def _deserialize_aws_json_1_1(data: str) -> FsxFileSystemType:
     return cast(FsxFileSystemType, data)

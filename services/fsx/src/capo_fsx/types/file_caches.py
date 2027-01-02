@@ -9,12 +9,12 @@ FileCaches: TypeAlias = list["capo_fsx.types.file_cache.FileCache"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FileCaches:
+def _deserialize_aws_json_1_1(data: list) -> FileCaches:
     import capo_fsx.types.file_cache
 
     out: FileCaches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fsx.types.file_cache.deserialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.file_cache._deserialize_aws_json_1_1(item))
     return out

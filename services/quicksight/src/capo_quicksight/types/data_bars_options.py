@@ -19,7 +19,7 @@ class DataBarsOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataBarsOptions) -> dict:
+def _serialize_json(value: DataBarsOptions) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "positive_color" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: DataBarsOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataBarsOptions:
+def _deserialize_json(data: dict) -> DataBarsOptions:
     out: DataBarsOptions = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]

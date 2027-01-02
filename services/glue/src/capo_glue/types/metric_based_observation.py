@@ -25,7 +25,7 @@ class MetricBasedObservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricBasedObservation) -> dict:
+def _serialize_aws_json_1_1(value: MetricBasedObservation) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: MetricBasedObservation) -> dict:
         import capo_glue.types.data_quality_metric_values
 
         out["MetricValues"] = (
-            capo_glue.types.data_quality_metric_values.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_metric_values._serialize_aws_json_1_1(
                 value["metric_values"]
             )
         )
     if "new_rules" in value:
         import capo_glue.types.new_rules
 
-        out["NewRules"] = capo_glue.types.new_rules.serialize_aws_json_1_1(
+        out["NewRules"] = capo_glue.types.new_rules._serialize_aws_json_1_1(
             value["new_rules"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricBasedObservation:
+def _deserialize_aws_json_1_1(data: dict) -> MetricBasedObservation:
     out: MetricBasedObservation = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         out["metric_name"] = data["MetricName"]
@@ -58,14 +58,14 @@ def deserialize_aws_json_1_1(data: dict) -> MetricBasedObservation:
         import capo_glue.types.data_quality_metric_values
 
         out["metric_values"] = (
-            capo_glue.types.data_quality_metric_values.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_metric_values._deserialize_aws_json_1_1(
                 data["MetricValues"]
             )
         )
     if data.get("NewRules") is not None:
         import capo_glue.types.new_rules
 
-        out["new_rules"] = capo_glue.types.new_rules.deserialize_aws_json_1_1(
+        out["new_rules"] = capo_glue.types.new_rules._deserialize_aws_json_1_1(
             data["NewRules"]
         )
     return out

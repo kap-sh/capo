@@ -11,21 +11,21 @@ ColumnHierarchyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnHierarchyList) -> list:
+def _serialize_json(value: ColumnHierarchyList) -> list:
     import capo_quicksight.types.column_hierarchy
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_hierarchy.serialize_json(item))
+        out.append(capo_quicksight.types.column_hierarchy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnHierarchyList:
+def _deserialize_json(data: list) -> ColumnHierarchyList:
     import capo_quicksight.types.column_hierarchy
 
     out: ColumnHierarchyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.column_hierarchy.deserialize_json(item))
+        out.append(capo_quicksight.types.column_hierarchy._deserialize_json(item))
     return out

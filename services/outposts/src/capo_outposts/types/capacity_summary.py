@@ -24,13 +24,13 @@ class CapacitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacitySummary:
+def _deserialize_json(data: dict) -> CapacitySummary:
     out: CapacitySummary = {}  # type: ignore[typeddict-item]
     if data.get("ExistingCapacities") is not None:
         import capo_outposts.types.quote_capacity_list
 
         out["existing_capacities"] = (
-            capo_outposts.types.quote_capacity_list.deserialize_json(
+            capo_outposts.types.quote_capacity_list._deserialize_json(
                 data["ExistingCapacities"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CapacitySummary:
         import capo_outposts.types.quote_capacity_list
 
         out["final_capacities"] = (
-            capo_outposts.types.quote_capacity_list.deserialize_json(
+            capo_outposts.types.quote_capacity_list._deserialize_json(
                 data["FinalCapacities"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CapacitySummary:
         import capo_outposts.types.quote_capacity_list
 
         out["capacity_change"] = (
-            capo_outposts.types.quote_capacity_list.deserialize_json(
+            capo_outposts.types.quote_capacity_list._deserialize_json(
                 data["CapacityChange"]
             )
         )

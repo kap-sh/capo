@@ -29,7 +29,7 @@ OrganizationalUnitIdsUpdate: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationalUnitIdsUpdate) -> dict:
+def _serialize_cbor(value: OrganizationalUnitIdsUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OrganizationalUnitIdsUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_cbor(value: OrganizationalUnitIdsUpdate) -> dict:
         import capo_assurance.types.organizational_unit_id_list
 
         return {
-            "organizationalUnitIds": capo_assurance.types.organizational_unit_id_list.serialize_cbor(
+            "organizationalUnitIds": capo_assurance.types.organizational_unit_id_list._serialize_cbor(
                 value["organizationalUnitIds"]
             )
         }

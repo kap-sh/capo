@@ -13,16 +13,16 @@ DocumentSourceUrlMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentSourceUrlMap:
+def _deserialize_json(data: dict) -> DocumentSourceUrlMap:
     out: DocumentSourceUrlMap = {}
     for key, value in data.items():
         import capo_workdocs.types.document_source_type
 
         if value is None:
             continue
-        out[capo_workdocs.types.document_source_type.deserialize_json(key)] = value
+        out[capo_workdocs.types.document_source_type._deserialize_json(key)] = value
     return out
 
 
-def redact_sensitive(value: DocumentSourceUrlMap) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentSourceUrlMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

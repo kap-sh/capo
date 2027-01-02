@@ -17,12 +17,12 @@ class ListKxDatabasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKxDatabasesResponse:
+def _deserialize_json(data: dict) -> ListKxDatabasesResponse:
     out: ListKxDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("kxDatabases") is not None:
         import capo_finspace.types.kx_databases
 
-        out["kx_databases"] = capo_finspace.types.kx_databases.deserialize_json(
+        out["kx_databases"] = capo_finspace.types.kx_databases._deserialize_json(
             data["kxDatabases"]
         )
     if data.get("nextToken") is not None:

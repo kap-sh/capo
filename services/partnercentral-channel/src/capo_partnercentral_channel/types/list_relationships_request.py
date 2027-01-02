@@ -44,7 +44,7 @@ class ListRelationshipsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     if "max_results" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
         import capo_partnercentral_channel.types.account_id_list
 
         out["associatedAccountIds"] = (
-            capo_partnercentral_channel.types.account_id_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.account_id_list._serialize_aws_json_1_0(
                 value["associated_account_ids"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
         import capo_partnercentral_channel.types.association_type_list
 
         out["associationTypes"] = (
-            capo_partnercentral_channel.types.association_type_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.association_type_list._serialize_aws_json_1_0(
                 value["association_types"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
         import capo_partnercentral_channel.types.relationship_display_name_list
 
         out["displayNames"] = (
-            capo_partnercentral_channel.types.relationship_display_name_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.relationship_display_name_list._serialize_aws_json_1_0(
                 value["display_names"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
         import capo_partnercentral_channel.types.program_management_account_identifier_list
 
         out["programManagementAccountIdentifiers"] = (
-            capo_partnercentral_channel.types.program_management_account_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program_management_account_identifier_list._serialize_aws_json_1_0(
                 value["program_management_account_identifiers"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: ListRelationshipsRequest) -> dict:
         import capo_partnercentral_channel.types.list_relationships_sort_base
 
         out["sort"] = (
-            capo_partnercentral_channel.types.list_relationships_sort_base.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_relationships_sort_base._serialize_aws_json_1_0(
                 value["sort"]
             )
         )

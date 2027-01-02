@@ -22,6 +22,6 @@ class GetJourneyExecutionActivityMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJourneyExecutionActivityMetricsRequest) -> dict:
+def _serialize_json(value: GetJourneyExecutionActivityMetricsRequest) -> dict:
     out: dict = {}
     return out

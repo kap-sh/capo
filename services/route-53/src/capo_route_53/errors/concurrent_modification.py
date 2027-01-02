@@ -18,7 +18,7 @@ class ConcurrentModification_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConcurrentModification_:
+def _deserialize_xml(el: Element) -> ConcurrentModification_:
     out: ConcurrentModification_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -49,7 +49,7 @@ class ConcurrentModification(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "ConcurrentModification":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

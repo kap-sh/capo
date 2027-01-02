@@ -11,21 +11,21 @@ AttributeFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeFilters) -> list:
+def _serialize_json(value: AttributeFilters) -> list:
     import capo_qbusiness.types.attribute_filter
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.attribute_filter.serialize_json(item))
+        out.append(capo_qbusiness.types.attribute_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AttributeFilters:
+def _deserialize_json(data: list) -> AttributeFilters:
     import capo_qbusiness.types.attribute_filter
 
     out: AttributeFilters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.attribute_filter.deserialize_json(item))
+        out.append(capo_qbusiness.types.attribute_filter._deserialize_json(item))
     return out

@@ -18,7 +18,7 @@ class WorkflowParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowParameter) -> dict:
+def _serialize_json(value: WorkflowParameter) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -27,7 +27,7 @@ def serialize_json(value: WorkflowParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowParameter:
+def _deserialize_json(data: dict) -> WorkflowParameter:
     out: WorkflowParameter = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]

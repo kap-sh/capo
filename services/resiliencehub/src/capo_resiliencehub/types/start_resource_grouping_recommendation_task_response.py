@@ -23,7 +23,7 @@ class StartResourceGroupingRecommendationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartResourceGroupingRecommendationTaskResponse:
+def _deserialize_json(data: dict) -> StartResourceGroupingRecommendationTaskResponse:
     out: StartResourceGroupingRecommendationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> StartResourceGroupingRecommendationTaskRespo
         import capo_resiliencehub.types.resources_grouping_rec_gen_status_type
 
         out["status"] = (
-            capo_resiliencehub.types.resources_grouping_rec_gen_status_type.deserialize_json(
+            capo_resiliencehub.types.resources_grouping_rec_gen_status_type._deserialize_json(
                 data["status"]
             )
         )

@@ -19,12 +19,12 @@ class UpdateConnectivityInfoRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectivityInfoRequest) -> dict:
+def _serialize_json(value: UpdateConnectivityInfoRequest) -> dict:
     out: dict = {}
     import capo_greengrassv2.types.connectivity_info_list
 
     out["ConnectivityInfo"] = (
-        capo_greengrassv2.types.connectivity_info_list.serialize_json(
+        capo_greengrassv2.types.connectivity_info_list._serialize_json(
             value["connectivity_info"]
         )
     )

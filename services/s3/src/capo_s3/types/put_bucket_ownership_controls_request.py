@@ -30,12 +30,12 @@ class PutBucketOwnershipControlsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketOwnershipControlsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.ownership_controls
 
-    capo_s3.types.ownership_controls.serialize_xml(
+    capo_s3.types.ownership_controls._serialize_xml(
         value["ownership_controls"], el, "OwnershipControls"
     )

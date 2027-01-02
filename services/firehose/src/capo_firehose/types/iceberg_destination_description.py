@@ -58,13 +58,13 @@ class IcebergDestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
     out: IcebergDestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("DestinationTableConfigurationList") is not None:
         import capo_firehose.types.destination_table_configuration_list
 
         out["destination_table_configuration_list"] = (
-            capo_firehose.types.destination_table_configuration_list.deserialize_aws_json_1_1(
+            capo_firehose.types.destination_table_configuration_list._deserialize_aws_json_1_1(
                 data["DestinationTableConfigurationList"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.schema_evolution_configuration
 
         out["schema_evolution_configuration"] = (
-            capo_firehose.types.schema_evolution_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.schema_evolution_configuration._deserialize_aws_json_1_1(
                 data["SchemaEvolutionConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.table_creation_configuration
 
         out["table_creation_configuration"] = (
-            capo_firehose.types.table_creation_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.table_creation_configuration._deserialize_aws_json_1_1(
                 data["TableCreationConfiguration"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.buffering_hints
 
         out["buffering_hints"] = (
-            capo_firehose.types.buffering_hints.deserialize_aws_json_1_1(
+            capo_firehose.types.buffering_hints._deserialize_aws_json_1_1(
                 data["BufferingHints"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptions"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.processing_configuration
 
         out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._deserialize_aws_json_1_1(
                 data["ProcessingConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.iceberg_s3_backup_mode
 
         out["s3_backup_mode"] = (
-            capo_firehose.types.iceberg_s3_backup_mode.deserialize_aws_json_1_1(
+            capo_firehose.types.iceberg_s3_backup_mode._deserialize_aws_json_1_1(
                 data["S3BackupMode"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.retry_options
 
         out["retry_options"] = (
-            capo_firehose.types.retry_options.deserialize_aws_json_1_1(
+            capo_firehose.types.retry_options._deserialize_aws_json_1_1(
                 data["RetryOptions"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.catalog_configuration
 
         out["catalog_configuration"] = (
-            capo_firehose.types.catalog_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.catalog_configuration._deserialize_aws_json_1_1(
                 data["CatalogConfiguration"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergDestinationDescription:
         import capo_firehose.types.s3_destination_description
 
         out["s3_destination_description"] = (
-            capo_firehose.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3DestinationDescription"]
             )
         )

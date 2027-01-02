@@ -9,7 +9,7 @@ class ConsumedResourceShareDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsumedResourceShareDetails:
+def _deserialize_json(data: dict) -> ConsumedResourceShareDetails:
     out: ConsumedResourceShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("ownerAccountId") is not None:
         out["owner_account_id"] = data["ownerAccountId"]

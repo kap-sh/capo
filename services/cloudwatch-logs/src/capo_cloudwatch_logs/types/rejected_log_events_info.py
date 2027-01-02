@@ -24,7 +24,7 @@ class RejectedLogEventsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RejectedLogEventsInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RejectedLogEventsInfo:
     out: RejectedLogEventsInfo = {}  # type: ignore[typeddict-item]
     if data.get("tooNewLogEventStartIndex") is not None:
         out["too_new_log_event_start_index"] = data["tooNewLogEventStartIndex"]

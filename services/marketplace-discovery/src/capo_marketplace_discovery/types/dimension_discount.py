@@ -19,7 +19,7 @@ class DimensionDiscount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DimensionDiscount:
+def _deserialize_json(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
         out["dimension_key"] = data["dimensionKey"]

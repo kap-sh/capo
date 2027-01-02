@@ -30,7 +30,7 @@ class MixedMeasureMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MixedMeasureMapping) -> dict:
+def _serialize_aws_json_1_0(value: MixedMeasureMapping) -> dict:
     out: dict = {}
     if "measure_name" in value:
         out["MeasureName"] = value["measure_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: MixedMeasureMapping) -> dict:
     import capo_timestream_write.types.measure_value_type
 
     out["MeasureValueType"] = (
-        capo_timestream_write.types.measure_value_type.serialize_aws_json_1_0(
+        capo_timestream_write.types.measure_value_type._serialize_aws_json_1_0(
             value["measure_value_type"]
         )
     )
@@ -49,14 +49,14 @@ def serialize_aws_json_1_0(value: MixedMeasureMapping) -> dict:
         import capo_timestream_write.types.multi_measure_attribute_mapping_list
 
         out["MultiMeasureAttributeMappings"] = (
-            capo_timestream_write.types.multi_measure_attribute_mapping_list.serialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_attribute_mapping_list._serialize_aws_json_1_0(
                 value["multi_measure_attribute_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MixedMeasureMapping:
+def _deserialize_aws_json_1_0(data: dict) -> MixedMeasureMapping:
     out: MixedMeasureMapping = {}  # type: ignore[typeddict-item]
     if data.get("MeasureName") is not None:
         out["measure_name"] = data["MeasureName"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> MixedMeasureMapping:
         import capo_timestream_write.types.measure_value_type
 
         out["measure_value_type"] = (
-            capo_timestream_write.types.measure_value_type.deserialize_aws_json_1_0(
+            capo_timestream_write.types.measure_value_type._deserialize_aws_json_1_0(
                 data["MeasureValueType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> MixedMeasureMapping:
         import capo_timestream_write.types.multi_measure_attribute_mapping_list
 
         out["multi_measure_attribute_mappings"] = (
-            capo_timestream_write.types.multi_measure_attribute_mapping_list.deserialize_aws_json_1_0(
+            capo_timestream_write.types.multi_measure_attribute_mapping_list._deserialize_aws_json_1_0(
                 data["MultiMeasureAttributeMappings"]
             )
         )

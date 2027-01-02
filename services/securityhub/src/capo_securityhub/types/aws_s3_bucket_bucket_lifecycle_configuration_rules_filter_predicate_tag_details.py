@@ -18,7 +18,7 @@ class AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails:
     out: AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateTagDetails = {}  # type: ignore[typeddict-item]

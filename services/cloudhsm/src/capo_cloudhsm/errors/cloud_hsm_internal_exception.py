@@ -20,7 +20,7 @@ class CloudHsmInternalException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CloudHsmInternalException_:
+def _deserialize_aws_json_1_1(data: dict) -> CloudHsmInternalException_:
     out: CloudHsmInternalException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -54,7 +54,7 @@ class CloudHsmInternalException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "CloudHsmInternalException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

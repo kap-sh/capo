@@ -14,6 +14,6 @@ class GetRunCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRunCacheRequest) -> dict:
+def _serialize_json(value: GetRunCacheRequest) -> dict:
     out: dict = {}
     return out

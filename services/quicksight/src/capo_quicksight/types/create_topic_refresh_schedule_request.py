@@ -28,7 +28,7 @@ class CreateTopicRefreshScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicRefreshScheduleRequest) -> dict:
+def _serialize_json(value: CreateTopicRefreshScheduleRequest) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     if "dataset_name" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateTopicRefreshScheduleRequest) -> dict:
     import capo_quicksight.types.topic_refresh_schedule
 
     out["RefreshSchedule"] = (
-        capo_quicksight.types.topic_refresh_schedule.serialize_json(
+        capo_quicksight.types.topic_refresh_schedule._serialize_json(
             value["refresh_schedule"]
         )
     )

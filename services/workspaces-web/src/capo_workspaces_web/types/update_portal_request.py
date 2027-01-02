@@ -35,7 +35,7 @@ class UpdatePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePortalRequest) -> dict:
+def _serialize_json(value: UpdatePortalRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -50,7 +50,7 @@ def serialize_json(value: UpdatePortalRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

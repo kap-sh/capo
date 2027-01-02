@@ -11,7 +11,7 @@ OriginEndpointsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OriginEndpointsList:
+def _deserialize_json(data: list) -> OriginEndpointsList:
     import capo_mediapackagev2.types.origin_endpoint_list_configuration
 
     out: OriginEndpointsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OriginEndpointsList:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.origin_endpoint_list_configuration.deserialize_json(
+            capo_mediapackagev2.types.origin_endpoint_list_configuration._deserialize_json(
                 item
             )
         )

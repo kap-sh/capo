@@ -22,7 +22,7 @@ class ListVPCAssociationAuthorizationsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListVPCAssociationAuthorizationsResponse:
+def _deserialize_xml(el: Element) -> ListVPCAssociationAuthorizationsResponse:
     out: ListVPCAssociationAuthorizationsResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone_id = el.find("HostedZoneId")
     if child_hosted_zone_id is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> ListVPCAssociationAuthorizationsResponse:
     if child_vp_cs is not None:
         import capo_route_53.types.vp_cs
 
-        out["vp_cs"] = capo_route_53.types.vp_cs.deserialize_xml(child_vp_cs)
+        out["vp_cs"] = capo_route_53.types.vp_cs._deserialize_xml(child_vp_cs)
     else:
         out["vp_cs"] = []
     return out

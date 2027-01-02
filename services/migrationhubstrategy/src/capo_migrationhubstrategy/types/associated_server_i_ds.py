@@ -9,5 +9,5 @@ AssociatedServerIDs: TypeAlias = list["capo_migrationhubstrategy.types.string.St
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedServerIDs:
+def _deserialize_json(data: list) -> AssociatedServerIDs:
     return [item for item in data if item is not None]

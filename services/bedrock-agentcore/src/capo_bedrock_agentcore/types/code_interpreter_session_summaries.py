@@ -11,7 +11,7 @@ CodeInterpreterSessionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeInterpreterSessionSummaries:
+def _deserialize_json(data: list) -> CodeInterpreterSessionSummaries:
     import capo_bedrock_agentcore.types.code_interpreter_session_summary
 
     out: CodeInterpreterSessionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CodeInterpreterSessionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.code_interpreter_session_summary.deserialize_json(
+            capo_bedrock_agentcore.types.code_interpreter_session_summary._deserialize_json(
                 item
             )
         )

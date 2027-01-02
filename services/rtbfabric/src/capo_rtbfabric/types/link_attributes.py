@@ -21,13 +21,13 @@ class LinkAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkAttributes) -> dict:
+def _serialize_json(value: LinkAttributes) -> dict:
     out: dict = {}
     if "responder_error_masking" in value:
         import capo_rtbfabric.types.responder_error_masking
 
         out["responderErrorMasking"] = (
-            capo_rtbfabric.types.responder_error_masking.serialize_json(
+            capo_rtbfabric.types.responder_error_masking._serialize_json(
                 value["responder_error_masking"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: LinkAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LinkAttributes:
+def _deserialize_json(data: dict) -> LinkAttributes:
     out: LinkAttributes = {}  # type: ignore[typeddict-item]
     if data.get("responderErrorMasking") is not None:
         import capo_rtbfabric.types.responder_error_masking
 
         out["responder_error_masking"] = (
-            capo_rtbfabric.types.responder_error_masking.deserialize_json(
+            capo_rtbfabric.types.responder_error_masking._deserialize_json(
                 data["responderErrorMasking"]
             )
         )

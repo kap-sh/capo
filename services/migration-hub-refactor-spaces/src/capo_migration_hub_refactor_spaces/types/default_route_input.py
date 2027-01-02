@@ -16,7 +16,7 @@ class DefaultRouteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultRouteInput) -> dict:
+def _serialize_json(value: DefaultRouteInput) -> dict:
     out: dict = {}
     if "activation_state" in value:
         out["ActivationState"] = value["activation_state"]

@@ -13,7 +13,7 @@ class DocumentPageLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentPageLocation) -> dict:
+def _serialize_json(value: DocumentPageLocation) -> dict:
     out: dict = {}
     if "document_index" in value:
         out["documentIndex"] = value["document_index"]
@@ -24,7 +24,7 @@ def serialize_json(value: DocumentPageLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DocumentPageLocation:
+def _deserialize_json(data: dict) -> DocumentPageLocation:
     out: DocumentPageLocation = {}  # type: ignore[typeddict-item]
     if data.get("documentIndex") is not None:
         out["document_index"] = data["documentIndex"]

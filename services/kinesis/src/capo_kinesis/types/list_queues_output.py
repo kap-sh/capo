@@ -17,13 +17,13 @@ class ListQueuesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListQueuesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListQueuesOutput:
     out: ListQueuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueueSummaries") is not None:
         import capo_kinesis.types.queue_summary_list
 
         out["queue_summaries"] = (
-            capo_kinesis.types.queue_summary_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_summary_list._deserialize_aws_json_1_1(
                 data["QueueSummaries"]
             )
         )

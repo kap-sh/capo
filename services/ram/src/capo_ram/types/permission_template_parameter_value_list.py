@@ -9,9 +9,9 @@ PermissionTemplateParameterValueList: TypeAlias = list["capo_ram.types.string.St
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterValueList) -> list:
+def _serialize_json(value: PermissionTemplateParameterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PermissionTemplateParameterValueList:
+def _deserialize_json(data: list) -> PermissionTemplateParameterValueList:
     return [item for item in data if item is not None]

@@ -40,7 +40,7 @@ class ChannelMessageCallback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelMessageCallback) -> dict:
+def _serialize_json(value: ChannelMessageCallback) -> dict:
     out: dict = {}
     out["MessageId"] = value["message_id"]
     if "content" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: ChannelMessageCallback) -> dict:
         import capo_chime_sdk_messaging.types.push_notification_configuration
 
         out["PushNotification"] = (
-            capo_chime_sdk_messaging.types.push_notification_configuration.serialize_json(
+            capo_chime_sdk_messaging.types.push_notification_configuration._serialize_json(
                 value["push_notification"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: ChannelMessageCallback) -> dict:
         import capo_chime_sdk_messaging.types.message_attribute_map
 
         out["MessageAttributes"] = (
-            capo_chime_sdk_messaging.types.message_attribute_map.serialize_json(
+            capo_chime_sdk_messaging.types.message_attribute_map._serialize_json(
                 value["message_attributes"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: ChannelMessageCallback) -> dict:
     return out
 
 
-def redact_sensitive(value: ChannelMessageCallback) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelMessageCallback) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"
@@ -80,7 +80,7 @@ def redact_sensitive(value: ChannelMessageCallback) -> dict[str, Any]:
         import capo_chime_sdk_messaging.types.push_notification_configuration
 
         out["push_notification"] = (
-            capo_chime_sdk_messaging.types.push_notification_configuration.redact_sensitive(
+            capo_chime_sdk_messaging.types.push_notification_configuration._redact_sensitive(
                 value["push_notification"]
             )
         )

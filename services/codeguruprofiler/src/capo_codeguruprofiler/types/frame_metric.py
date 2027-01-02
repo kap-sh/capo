@@ -19,19 +19,19 @@ class FrameMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameMetric) -> dict:
+def _serialize_json(value: FrameMetric) -> dict:
     out: dict = {}
     out["frameName"] = value["frame_name"]
     out["type"] = value["type"]
     import capo_codeguruprofiler.types.thread_states
 
-    out["threadStates"] = capo_codeguruprofiler.types.thread_states.serialize_json(
+    out["threadStates"] = capo_codeguruprofiler.types.thread_states._serialize_json(
         value["thread_states"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FrameMetric:
+def _deserialize_json(data: dict) -> FrameMetric:
     out: FrameMetric = {}  # type: ignore[typeddict-item]
     if data.get("frameName") is not None:
         out["frame_name"] = data["frameName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FrameMetric:
         import capo_codeguruprofiler.types.thread_states
 
         out["thread_states"] = (
-            capo_codeguruprofiler.types.thread_states.deserialize_json(
+            capo_codeguruprofiler.types.thread_states._deserialize_json(
                 data["threadStates"]
             )
         )

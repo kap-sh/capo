@@ -23,13 +23,13 @@ class StartProspectingFromEngagementTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartProspectingFromEngagementTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartProspectingFromEngagementTaskRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     import capo_partnercentral_selling.types.engagement_identifier_list
 
     out["Identifiers"] = (
-        capo_partnercentral_selling.types.engagement_identifier_list.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_identifier_list._serialize_aws_json_1_0(
             value["identifiers"]
         )
     )

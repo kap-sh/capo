@@ -16,13 +16,13 @@ class RtmpMediaInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RtmpMediaInfo:
+def _deserialize_json(data: dict) -> RtmpMediaInfo:
     out: RtmpMediaInfo = {}  # type: ignore[typeddict-item]
     if data.get("streams") is not None:
         import capo_mediaconnect.types.rtmp_media_stream_info_list
 
         out["streams"] = (
-            capo_mediaconnect.types.rtmp_media_stream_info_list.deserialize_json(
+            capo_mediaconnect.types.rtmp_media_stream_info_list._deserialize_json(
                 data["streams"]
             )
         )

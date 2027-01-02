@@ -16,7 +16,7 @@ class AccountCustomization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountCustomization) -> dict:
+def _serialize_json(value: AccountCustomization) -> dict:
     out: dict = {}
     if "default_theme" in value:
         out["DefaultTheme"] = value["default_theme"]
@@ -27,7 +27,7 @@ def serialize_json(value: AccountCustomization) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AccountCustomization:
+def _deserialize_json(data: dict) -> AccountCustomization:
     out: AccountCustomization = {}  # type: ignore[typeddict-item]
     if data.get("DefaultTheme") is not None:
         out["default_theme"] = data["DefaultTheme"]

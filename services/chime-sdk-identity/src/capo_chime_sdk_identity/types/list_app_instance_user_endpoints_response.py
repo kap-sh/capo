@@ -19,13 +19,13 @@ class ListAppInstanceUserEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppInstanceUserEndpointsResponse:
+def _deserialize_json(data: dict) -> ListAppInstanceUserEndpointsResponse:
     out: ListAppInstanceUserEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserEndpoints") is not None:
         import capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list
 
         out["app_instance_user_endpoints"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list._deserialize_json(
                 data["AppInstanceUserEndpoints"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAppInstanceUserEndpointsResponse:
     return out
 
 
-def redact_sensitive(value: ListAppInstanceUserEndpointsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAppInstanceUserEndpointsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_user_endpoints" in value:
         import capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list
 
         out["app_instance_user_endpoints"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list.redact_sensitive(
+            capo_chime_sdk_identity.types.app_instance_user_endpoint_summary_list._redact_sensitive(
                 value["app_instance_user_endpoints"]
             )
         )

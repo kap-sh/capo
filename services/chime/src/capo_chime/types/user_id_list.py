@@ -9,5 +9,5 @@ UserIdList: TypeAlias = list["capo_chime.types.non_empty_string.NonEmptyString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIdList) -> list:
+def _serialize_json(value: UserIdList) -> list:
     return list(value)

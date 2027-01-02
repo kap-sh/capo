@@ -94,21 +94,21 @@ class UpdateIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationRequest) -> dict:
+def _serialize_json(value: UpdateIntegrationRequest) -> dict:
     out: dict = {}
     if "connection_id" in value:
         out["connectionId"] = value["connection_id"]
     if "connection_type" in value:
         import capo_apigatewayv2.types.connection_type
 
-        out["connectionType"] = capo_apigatewayv2.types.connection_type.serialize_json(
+        out["connectionType"] = capo_apigatewayv2.types.connection_type._serialize_json(
             value["connection_type"]
         )
     if "content_handling_strategy" in value:
         import capo_apigatewayv2.types.content_handling_strategy
 
         out["contentHandlingStrategy"] = (
-            capo_apigatewayv2.types.content_handling_strategy.serialize_json(
+            capo_apigatewayv2.types.content_handling_strategy._serialize_json(
                 value["content_handling_strategy"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: UpdateIntegrationRequest) -> dict:
         import capo_apigatewayv2.types.integration_type
 
         out["integrationType"] = (
-            capo_apigatewayv2.types.integration_type.serialize_json(
+            capo_apigatewayv2.types.integration_type._serialize_json(
                 value["integration_type"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_json(value: UpdateIntegrationRequest) -> dict:
         import capo_apigatewayv2.types.passthrough_behavior
 
         out["passthroughBehavior"] = (
-            capo_apigatewayv2.types.passthrough_behavior.serialize_json(
+            capo_apigatewayv2.types.passthrough_behavior._serialize_json(
                 value["passthrough_behavior"]
             )
         )
@@ -144,21 +144,21 @@ def serialize_json(value: UpdateIntegrationRequest) -> dict:
         import capo_apigatewayv2.types.integration_parameters
 
         out["requestParameters"] = (
-            capo_apigatewayv2.types.integration_parameters.serialize_json(
+            capo_apigatewayv2.types.integration_parameters._serialize_json(
                 value["request_parameters"]
             )
         )
     if "request_templates" in value:
         import capo_apigatewayv2.types.template_map
 
-        out["requestTemplates"] = capo_apigatewayv2.types.template_map.serialize_json(
+        out["requestTemplates"] = capo_apigatewayv2.types.template_map._serialize_json(
             value["request_templates"]
         )
     if "response_parameters" in value:
         import capo_apigatewayv2.types.response_parameters
 
         out["responseParameters"] = (
-            capo_apigatewayv2.types.response_parameters.serialize_json(
+            capo_apigatewayv2.types.response_parameters._serialize_json(
                 value["response_parameters"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: UpdateIntegrationRequest) -> dict:
     if "tls_config" in value:
         import capo_apigatewayv2.types.tls_config_input
 
-        out["tlsConfig"] = capo_apigatewayv2.types.tls_config_input.serialize_json(
+        out["tlsConfig"] = capo_apigatewayv2.types.tls_config_input._serialize_json(
             value["tls_config"]
         )
     return out

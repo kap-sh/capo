@@ -30,7 +30,7 @@ class AssistantAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantAssociationSummary:
+def _deserialize_json(data: dict) -> AssistantAssociationSummary:
     out: AssistantAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("assistantAssociationId") is not None:
         out["assistant_association_id"] = data["assistantAssociationId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AssistantAssociationSummary:
         import capo_wisdom.types.assistant_association_output_data
 
         out["association_data"] = (
-            capo_wisdom.types.assistant_association_output_data.deserialize_json(
+            capo_wisdom.types.assistant_association_output_data._deserialize_json(
                 data["associationData"]
             )
         )
@@ -65,5 +65,5 @@ def deserialize_json(data: dict) -> AssistantAssociationSummary:
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     return out

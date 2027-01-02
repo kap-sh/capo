@@ -17,14 +17,14 @@ class CreateReturnShippingLabelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReturnShippingLabelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateReturnShippingLabelRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "shipping_option" in value:
         import capo_snowball.types.shipping_option
 
         out["ShippingOption"] = (
-            capo_snowball.types.shipping_option.serialize_aws_json_1_1(
+            capo_snowball.types.shipping_option._serialize_aws_json_1_1(
                 value["shipping_option"]
             )
         )
@@ -32,13 +32,13 @@ def serialize_aws_json_1_1(value: CreateReturnShippingLabelRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateReturnShippingLabelRequest) -> dict:
+def _serialize_cbor(value: CreateReturnShippingLabelRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "shipping_option" in value:
         import capo_snowball.types.shipping_option
 
-        out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_cbor(
+        out["ShippingOption"] = capo_snowball.types.shipping_option._serialize_cbor(
             value["shipping_option"]
         )
     return out

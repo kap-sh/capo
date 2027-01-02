@@ -28,7 +28,7 @@ class StudioSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StudioSummary:
+def _deserialize_aws_json_1_1(data: dict) -> StudioSummary:
     out: StudioSummary = {}  # type: ignore[typeddict-item]
     if data.get("StudioId") is not None:
         out["studio_id"] = data["StudioId"]
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> StudioSummary:
     if data.get("AuthMode") is not None:
         import capo_emr.types.auth_mode
 
-        out["auth_mode"] = capo_emr.types.auth_mode.deserialize_aws_json_1_1(
+        out["auth_mode"] = capo_emr.types.auth_mode._deserialize_aws_json_1_1(
             data["AuthMode"]
         )
     if data.get("CreationTime") is not None:
         import capo_emr.types.date
 
-        out["creation_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

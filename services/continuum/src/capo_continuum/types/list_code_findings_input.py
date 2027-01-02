@@ -20,6 +20,6 @@ class ListCodeFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeFindingsInput) -> dict:
+def _serialize_json(value: ListCodeFindingsInput) -> dict:
     out: dict = {}
     return out

@@ -22,7 +22,7 @@ class PutEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventsRequest) -> dict:
+def _serialize_json(value: PutEventsRequest) -> dict:
     out: dict = {}
     out["trackingId"] = value["tracking_id"]
     if "user_id" in value:
@@ -30,20 +30,20 @@ def serialize_json(value: PutEventsRequest) -> dict:
     out["sessionId"] = value["session_id"]
     import capo_personalize_events.types.event_list
 
-    out["eventList"] = capo_personalize_events.types.event_list.serialize_json(
+    out["eventList"] = capo_personalize_events.types.event_list._serialize_json(
         value["event_list"]
     )
     return out
 
 
-def redact_sensitive(value: PutEventsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:
         out["user_id"] = "*** Sensitive Data Redacted ***"
     if "event_list" in value:
         import capo_personalize_events.types.event_list
 
-        out["event_list"] = capo_personalize_events.types.event_list.redact_sensitive(
+        out["event_list"] = capo_personalize_events.types.event_list._redact_sensitive(
             value["event_list"]
         )
     return out

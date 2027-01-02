@@ -20,13 +20,13 @@ class GetPendingJobExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPendingJobExecutionsResponse:
+def _deserialize_json(data: dict) -> GetPendingJobExecutionsResponse:
     out: GetPendingJobExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("inProgressJobs") is not None:
         import capo_iot_jobs_data_plane.types.job_execution_summary_list
 
         out["in_progress_jobs"] = (
-            capo_iot_jobs_data_plane.types.job_execution_summary_list.deserialize_json(
+            capo_iot_jobs_data_plane.types.job_execution_summary_list._deserialize_json(
                 data["inProgressJobs"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetPendingJobExecutionsResponse:
         import capo_iot_jobs_data_plane.types.job_execution_summary_list
 
         out["queued_jobs"] = (
-            capo_iot_jobs_data_plane.types.job_execution_summary_list.deserialize_json(
+            capo_iot_jobs_data_plane.types.job_execution_summary_list._deserialize_json(
                 data["queuedJobs"]
             )
         )

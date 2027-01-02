@@ -30,7 +30,7 @@ class RegistryMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryMapping) -> dict:
+def _serialize_json(value: RegistryMapping) -> dict:
     out: dict = {}
     if "upstream_registry_url" in value:
         out["upstreamRegistryUrl"] = value["upstream_registry_url"]
@@ -45,7 +45,7 @@ def serialize_json(value: RegistryMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegistryMapping:
+def _deserialize_json(data: dict) -> RegistryMapping:
     out: RegistryMapping = {}  # type: ignore[typeddict-item]
     if data.get("upstreamRegistryUrl") is not None:
         out["upstream_registry_url"] = data["upstreamRegistryUrl"]

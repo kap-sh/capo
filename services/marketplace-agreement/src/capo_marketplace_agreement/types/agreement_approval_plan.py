@@ -21,12 +21,12 @@ AgreementApprovalPlan: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPlan:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPlan:
     if data.get("buyerAgreementApprovalPlan") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan
 
         return {
-            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan.deserialize_aws_json_1_0(
+            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan._deserialize_aws_json_1_0(
                 data["buyerAgreementApprovalPlan"]
             )
         }
@@ -40,12 +40,12 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPlan:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementApprovalPlan:
+def _deserialize_cbor(data: dict) -> AgreementApprovalPlan:
     if data.get("buyerAgreementApprovalPlan") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan
 
         return {
-            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan.deserialize_cbor(
+            "buyerAgreementApprovalPlan": capo_marketplace_agreement.types.buyer_agreement_approval_plan._deserialize_cbor(
                 data["buyerAgreementApprovalPlan"]
             )
         }
@@ -58,13 +58,13 @@ def deserialize_cbor(data: dict) -> AgreementApprovalPlan:
         raise DeserializationError("AgreementApprovalPlan: no recognized variant key")
 
 
-def redact_sensitive(value: AgreementApprovalPlan) -> dict[str, Any]:
+def _redact_sensitive(value: AgreementApprovalPlan) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "buyerAgreementApprovalPlan" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_plan
 
         out["buyerAgreementApprovalPlan"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval_plan._redact_sensitive(
                 value["buyerAgreementApprovalPlan"]
             )
         )

@@ -31,7 +31,7 @@ RouteToTargetAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteToTargetAction) -> dict:
+def _serialize_json(value: RouteToTargetAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouteToTargetAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: RouteToTargetAction) -> dict:
         import capo_bedrock_agentcore_control.types.static_route
 
         return {
-            "staticRoute": capo_bedrock_agentcore_control.types.static_route.serialize_json(
+            "staticRoute": capo_bedrock_agentcore_control.types.static_route._serialize_json(
                 value["staticRoute"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: RouteToTargetAction) -> dict:
         import capo_bedrock_agentcore_control.types.weighted_route
 
         return {
-            "weightedRoute": capo_bedrock_agentcore_control.types.weighted_route.serialize_json(
+            "weightedRoute": capo_bedrock_agentcore_control.types.weighted_route._serialize_json(
                 value["weightedRoute"]
             )
         }
@@ -56,12 +56,12 @@ def serialize_json(value: RouteToTargetAction) -> dict:
         raise SerializationError("RouteToTargetAction: no variant present")
 
 
-def deserialize_json(data: dict) -> RouteToTargetAction:
+def _deserialize_json(data: dict) -> RouteToTargetAction:
     if data.get("staticRoute") is not None:
         import capo_bedrock_agentcore_control.types.static_route
 
         return {
-            "staticRoute": capo_bedrock_agentcore_control.types.static_route.deserialize_json(
+            "staticRoute": capo_bedrock_agentcore_control.types.static_route._deserialize_json(
                 data["staticRoute"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RouteToTargetAction:
         import capo_bedrock_agentcore_control.types.weighted_route
 
         return {
-            "weightedRoute": capo_bedrock_agentcore_control.types.weighted_route.deserialize_json(
+            "weightedRoute": capo_bedrock_agentcore_control.types.weighted_route._deserialize_json(
                 data["weightedRoute"]
             )
         }
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> RouteToTargetAction:
         raise DeserializationError("RouteToTargetAction: no recognized variant key")
 
 
-def redact_sensitive(value: RouteToTargetAction) -> dict[str, Any]:
+def _redact_sensitive(value: RouteToTargetAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "staticRoute" in value:
         import capo_bedrock_agentcore_control.types.static_route
 
         out["staticRoute"] = (
-            capo_bedrock_agentcore_control.types.static_route.redact_sensitive(
+            capo_bedrock_agentcore_control.types.static_route._redact_sensitive(
                 value["staticRoute"]
             )
         )
@@ -96,7 +96,7 @@ def redact_sensitive(value: RouteToTargetAction) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.weighted_route
 
         out["weightedRoute"] = (
-            capo_bedrock_agentcore_control.types.weighted_route.redact_sensitive(
+            capo_bedrock_agentcore_control.types.weighted_route._redact_sensitive(
                 value["weightedRoute"]
             )
         )

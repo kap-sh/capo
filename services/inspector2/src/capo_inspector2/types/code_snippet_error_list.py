@@ -11,12 +11,12 @@ CodeSnippetErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeSnippetErrorList:
+def _deserialize_json(data: list) -> CodeSnippetErrorList:
     import capo_inspector2.types.code_snippet_error
 
     out: CodeSnippetErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.code_snippet_error.deserialize_json(item))
+        out.append(capo_inspector2.types.code_snippet_error._deserialize_json(item))
     return out

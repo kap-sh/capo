@@ -31,7 +31,7 @@ class ListConnectionItemsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConnectionItemsInput) -> dict:
+def _serialize_cbor(value: ListConnectionItemsInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "connection_id" in value:
@@ -40,7 +40,7 @@ def serialize_cbor(value: ListConnectionItemsInput) -> dict:
         import capo_assurance.types.connection_provider_key
 
         out["providerConfig"] = (
-            capo_assurance.types.connection_provider_key.serialize_cbor(
+            capo_assurance.types.connection_provider_key._serialize_cbor(
                 value["provider_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_cbor(value: ListConnectionItemsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListConnectionItemsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectionItemsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parent_id" in value:
         out["parent_id"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class UpdatePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePhoneNumberResponse:
+def _deserialize_json(data: dict) -> UpdatePhoneNumberResponse:
     out: UpdatePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:
         out["phone_number_id"] = data["PhoneNumberId"]

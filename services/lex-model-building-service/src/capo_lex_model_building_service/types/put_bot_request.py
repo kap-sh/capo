@@ -71,7 +71,7 @@ class PutBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBotRequest) -> dict:
+def _serialize_json(value: PutBotRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -79,7 +79,7 @@ def serialize_json(value: PutBotRequest) -> dict:
         import capo_lex_model_building_service.types.intent_list
 
         out["intents"] = (
-            capo_lex_model_building_service.types.intent_list.serialize_json(
+            capo_lex_model_building_service.types.intent_list._serialize_json(
                 value["intents"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: PutBotRequest) -> dict:
         import capo_lex_model_building_service.types.prompt
 
         out["clarificationPrompt"] = (
-            capo_lex_model_building_service.types.prompt.serialize_json(
+            capo_lex_model_building_service.types.prompt._serialize_json(
                 value["clarification_prompt"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: PutBotRequest) -> dict:
         import capo_lex_model_building_service.types.statement
 
         out["abortStatement"] = (
-            capo_lex_model_building_service.types.statement.serialize_json(
+            capo_lex_model_building_service.types.statement._serialize_json(
                 value["abort_statement"]
             )
         )
@@ -122,13 +122,13 @@ def serialize_json(value: PutBotRequest) -> dict:
         import capo_lex_model_building_service.types.process_behavior
 
         out["processBehavior"] = (
-            capo_lex_model_building_service.types.process_behavior.serialize_json(
+            capo_lex_model_building_service.types.process_behavior._serialize_json(
                 value["process_behavior"]
             )
         )
     import capo_lex_model_building_service.types.locale
 
-    out["locale"] = capo_lex_model_building_service.types.locale.serialize_json(
+    out["locale"] = capo_lex_model_building_service.types.locale._serialize_json(
         value["locale"]
     )
     out["childDirected"] = value["child_directed"]
@@ -139,7 +139,7 @@ def serialize_json(value: PutBotRequest) -> dict:
     if "tags" in value:
         import capo_lex_model_building_service.types.tag_list
 
-        out["tags"] = capo_lex_model_building_service.types.tag_list.serialize_json(
+        out["tags"] = capo_lex_model_building_service.types.tag_list._serialize_json(
             value["tags"]
         )
     return out

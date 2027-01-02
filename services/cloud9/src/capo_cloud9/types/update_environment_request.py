@@ -27,7 +27,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     if "name" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: UpdateEnvironmentRequest) -> dict:
         import capo_cloud9.types.managed_credentials_action
 
         out["managedCredentialsAction"] = (
-            capo_cloud9.types.managed_credentials_action.serialize_aws_json_1_1(
+            capo_cloud9.types.managed_credentials_action._serialize_aws_json_1_1(
                 value["managed_credentials_action"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

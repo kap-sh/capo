@@ -14,13 +14,13 @@ class InforNexusConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InforNexusConnectorProfileProperties) -> dict:
+def _serialize_json(value: InforNexusConnectorProfileProperties) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     return out
 
 
-def deserialize_json(data: dict) -> InforNexusConnectorProfileProperties:
+def _deserialize_json(data: dict) -> InforNexusConnectorProfileProperties:
     out: InforNexusConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

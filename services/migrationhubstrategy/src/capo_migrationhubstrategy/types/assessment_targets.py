@@ -11,18 +11,18 @@ AssessmentTargets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentTargets) -> list:
+def _serialize_json(value: AssessmentTargets) -> list:
     import capo_migrationhubstrategy.types.assessment_target
 
     out: list = []
     for item in value:
         out.append(
-            capo_migrationhubstrategy.types.assessment_target.serialize_json(item)
+            capo_migrationhubstrategy.types.assessment_target._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AssessmentTargets:
+def _deserialize_json(data: list) -> AssessmentTargets:
     import capo_migrationhubstrategy.types.assessment_target
 
     out: AssessmentTargets = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AssessmentTargets:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.assessment_target.deserialize_json(item)
+            capo_migrationhubstrategy.types.assessment_target._deserialize_json(item)
         )
     return out

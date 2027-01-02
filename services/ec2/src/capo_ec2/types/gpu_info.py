@@ -21,13 +21,13 @@ class GpuInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GpuInfo:
+def _deserialize_ec2_query(el: Element) -> GpuInfo:
     out: GpuInfo = {}  # type: ignore[typeddict-item]
     child_gpus = el.find("gpus")
     if child_gpus is not None:
         import capo_ec2.types.gpu_device_info_list
 
-        out["gpus"] = capo_ec2.types.gpu_device_info_list.deserialize_ec2_query(
+        out["gpus"] = capo_ec2.types.gpu_device_info_list._deserialize_ec2_query(
             child_gpus
         )
     child_total_gpu_memory_in_mi_b = el.find("totalGpuMemoryInMiB")

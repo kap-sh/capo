@@ -14,7 +14,7 @@ class UpdateGatewayNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayNetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewayNetworkConfiguration) -> dict:
     out: dict = {}
     if "inbound_security_group" in value:
         out["inboundSecurityGroup"] = value["inbound_security_group"]

@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage:
     root = fromstring(response.read())
     result = root.find("DescribeSnapshotSchedulesResult")
-    out: capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage = capo_redshift.types.describe_snapshot_schedules_output_message.deserialize_query(
+    out: capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage = capo_redshift.types.describe_snapshot_schedules_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeSnapshotSchedulesResult")
-    out: capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage = capo_redshift.types.describe_snapshot_schedules_output_message.deserialize_query(
+    out: capo_redshift.types.describe_snapshot_schedules_output_message.DescribeSnapshotSchedulesOutputMessage = capo_redshift.types.describe_snapshot_schedules_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeSnapshotSchedules"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_snapshot_schedules_message.serialize_query(
+    capo_redshift.types.describe_snapshot_schedules_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

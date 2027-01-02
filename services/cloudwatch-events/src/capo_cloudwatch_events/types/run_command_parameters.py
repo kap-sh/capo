@@ -16,25 +16,25 @@ class RunCommandParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunCommandParameters) -> dict:
+def _serialize_aws_json_1_1(value: RunCommandParameters) -> dict:
     out: dict = {}
     import capo_cloudwatch_events.types.run_command_targets
 
     out["RunCommandTargets"] = (
-        capo_cloudwatch_events.types.run_command_targets.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.run_command_targets._serialize_aws_json_1_1(
             value["run_command_targets"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RunCommandParameters:
+def _deserialize_aws_json_1_1(data: dict) -> RunCommandParameters:
     out: RunCommandParameters = {}  # type: ignore[typeddict-item]
     if data.get("RunCommandTargets") is not None:
         import capo_cloudwatch_events.types.run_command_targets
 
         out["run_command_targets"] = (
-            capo_cloudwatch_events.types.run_command_targets.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.run_command_targets._deserialize_aws_json_1_1(
                 data["RunCommandTargets"]
             )
         )

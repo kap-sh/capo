@@ -11,7 +11,7 @@ SizeConstraintSetSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SizeConstraintSetSummaries:
+def _deserialize_aws_json_1_1(data: list) -> SizeConstraintSetSummaries:
     import capo_waf.types.size_constraint_set_summary
 
     out: SizeConstraintSetSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SizeConstraintSetSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf.types.size_constraint_set_summary.deserialize_aws_json_1_1(item)
+            capo_waf.types.size_constraint_set_summary._deserialize_aws_json_1_1(item)
         )
     return out

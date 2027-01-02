@@ -17,13 +17,13 @@ class ChannelStreamConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelStreamConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ChannelStreamConfiguration) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     import capo_kinesis.types.record_configuration
 
     out["RecordConfiguration"] = (
-        capo_kinesis.types.record_configuration.serialize_aws_json_1_1(
+        capo_kinesis.types.record_configuration._serialize_aws_json_1_1(
             value["record_configuration"]
         )
     )

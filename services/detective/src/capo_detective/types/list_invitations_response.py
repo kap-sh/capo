@@ -17,12 +17,12 @@ class ListInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInvitationsResponse:
+def _deserialize_json(data: dict) -> ListInvitationsResponse:
     out: ListInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Invitations") is not None:
         import capo_detective.types.member_detail_list
 
-        out["invitations"] = capo_detective.types.member_detail_list.deserialize_json(
+        out["invitations"] = capo_detective.types.member_detail_list._deserialize_json(
             data["Invitations"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListInvitationsResponse:
     return out
 
 
-def redact_sensitive(value: ListInvitationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInvitationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invitations" in value:
         import capo_detective.types.member_detail_list
 
-        out["invitations"] = capo_detective.types.member_detail_list.redact_sensitive(
+        out["invitations"] = capo_detective.types.member_detail_list._redact_sensitive(
             value["invitations"]
         )
     return out

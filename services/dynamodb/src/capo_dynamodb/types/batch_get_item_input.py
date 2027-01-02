@@ -18,12 +18,12 @@ class BatchGetItemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetItemInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetItemInput) -> dict:
     out: dict = {}
     import capo_dynamodb.types.batch_get_request_map
 
     out["RequestItems"] = (
-        capo_dynamodb.types.batch_get_request_map.serialize_aws_json_1_0(
+        capo_dynamodb.types.batch_get_request_map._serialize_aws_json_1_0(
             value["request_items"]
         )
     )
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: BatchGetItemInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )

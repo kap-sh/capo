@@ -25,7 +25,7 @@ class BotRecommendationResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotRecommendationResults:
+def _deserialize_json(data: dict) -> BotRecommendationResults:
     out: BotRecommendationResults = {}  # type: ignore[typeddict-item]
     if data.get("botLocaleExportUrl") is not None:
         out["bot_locale_export_url"] = data["botLocaleExportUrl"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BotRecommendationResults:
         import capo_lex_models_v2.types.bot_recommendation_result_statistics
 
         out["statistics"] = (
-            capo_lex_models_v2.types.bot_recommendation_result_statistics.deserialize_json(
+            capo_lex_models_v2.types.bot_recommendation_result_statistics._deserialize_json(
                 data["statistics"]
             )
         )

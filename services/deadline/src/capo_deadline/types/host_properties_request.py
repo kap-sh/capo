@@ -17,12 +17,12 @@ class HostPropertiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostPropertiesRequest) -> dict:
+def _serialize_json(value: HostPropertiesRequest) -> dict:
     out: dict = {}
     if "ip_addresses" in value:
         import capo_deadline.types.ip_addresses
 
-        out["ipAddresses"] = capo_deadline.types.ip_addresses.serialize_json(
+        out["ipAddresses"] = capo_deadline.types.ip_addresses._serialize_json(
             value["ip_addresses"]
         )
     if "host_name" in value:

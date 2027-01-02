@@ -17,14 +17,14 @@ class LexBot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexBot) -> dict:
+def _serialize_json(value: LexBot) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["LexRegion"] = value["lex_region"]
     return out
 
 
-def deserialize_json(data: dict) -> LexBot:
+def _deserialize_json(data: dict) -> LexBot:
     out: LexBot = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

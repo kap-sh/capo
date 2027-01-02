@@ -26,13 +26,13 @@ class TaskTemplateConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateConstraints) -> dict:
+def _serialize_json(value: TaskTemplateConstraints) -> dict:
     out: dict = {}
     if "required_fields" in value:
         import capo_connect.types.required_task_template_fields
 
         out["RequiredFields"] = (
-            capo_connect.types.required_task_template_fields.serialize_json(
+            capo_connect.types.required_task_template_fields._serialize_json(
                 value["required_fields"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: TaskTemplateConstraints) -> dict:
         import capo_connect.types.read_only_task_template_fields
 
         out["ReadOnlyFields"] = (
-            capo_connect.types.read_only_task_template_fields.serialize_json(
+            capo_connect.types.read_only_task_template_fields._serialize_json(
                 value["read_only_fields"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: TaskTemplateConstraints) -> dict:
         import capo_connect.types.invisible_task_template_fields
 
         out["InvisibleFields"] = (
-            capo_connect.types.invisible_task_template_fields.serialize_json(
+            capo_connect.types.invisible_task_template_fields._serialize_json(
                 value["invisible_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TaskTemplateConstraints:
+def _deserialize_json(data: dict) -> TaskTemplateConstraints:
     out: TaskTemplateConstraints = {}  # type: ignore[typeddict-item]
     if data.get("RequiredFields") is not None:
         import capo_connect.types.required_task_template_fields
 
         out["required_fields"] = (
-            capo_connect.types.required_task_template_fields.deserialize_json(
+            capo_connect.types.required_task_template_fields._deserialize_json(
                 data["RequiredFields"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> TaskTemplateConstraints:
         import capo_connect.types.read_only_task_template_fields
 
         out["read_only_fields"] = (
-            capo_connect.types.read_only_task_template_fields.deserialize_json(
+            capo_connect.types.read_only_task_template_fields._deserialize_json(
                 data["ReadOnlyFields"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> TaskTemplateConstraints:
         import capo_connect.types.invisible_task_template_fields
 
         out["invisible_fields"] = (
-            capo_connect.types.invisible_task_template_fields.deserialize_json(
+            capo_connect.types.invisible_task_template_fields._deserialize_json(
                 data["InvisibleFields"]
             )
         )

@@ -61,7 +61,7 @@ class FieldSourceProfileIds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSourceProfileIds) -> dict:
+def _serialize_json(value: FieldSourceProfileIds) -> dict:
     out: dict = {}
     if "account_number" in value:
         out["AccountNumber"] = value["account_number"]
@@ -107,7 +107,7 @@ def serialize_json(value: FieldSourceProfileIds) -> dict:
         import capo_customer_profiles.types.attribute_source_id_map
 
         out["Attributes"] = (
-            capo_customer_profiles.types.attribute_source_id_map.serialize_json(
+            capo_customer_profiles.types.attribute_source_id_map._serialize_json(
                 value["attributes"]
             )
         )

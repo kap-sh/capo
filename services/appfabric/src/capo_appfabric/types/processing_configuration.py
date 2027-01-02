@@ -21,7 +21,7 @@ ProcessingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessingConfiguration) -> dict:
+def _serialize_json(value: ProcessingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProcessingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ProcessingConfiguration) -> dict:
         import capo_appfabric.types.audit_log_processing_configuration
 
         return {
-            "auditLog": capo_appfabric.types.audit_log_processing_configuration.serialize_json(
+            "auditLog": capo_appfabric.types.audit_log_processing_configuration._serialize_json(
                 value["auditLog"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ProcessingConfiguration) -> dict:
         raise SerializationError("ProcessingConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ProcessingConfiguration:
+def _deserialize_json(data: dict) -> ProcessingConfiguration:
     if data.get("auditLog") is not None:
         import capo_appfabric.types.audit_log_processing_configuration
 
         return {
-            "auditLog": capo_appfabric.types.audit_log_processing_configuration.deserialize_json(
+            "auditLog": capo_appfabric.types.audit_log_processing_configuration._deserialize_json(
                 data["auditLog"]
             )
         }

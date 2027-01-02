@@ -24,20 +24,20 @@ class PutApplicationAuthenticationMethodRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutApplicationAuthenticationMethodRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutApplicationAuthenticationMethodRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     import capo_sso_admin.types.authentication_method_type
 
     out["AuthenticationMethodType"] = (
-        capo_sso_admin.types.authentication_method_type.serialize_aws_json_1_1(
+        capo_sso_admin.types.authentication_method_type._serialize_aws_json_1_1(
             value["authentication_method_type"]
         )
     )
     import capo_sso_admin.types.authentication_method
 
     out["AuthenticationMethod"] = (
-        capo_sso_admin.types.authentication_method.serialize_aws_json_1_1(
+        capo_sso_admin.types.authentication_method._serialize_aws_json_1_1(
             value["authentication_method"]
         )
     )

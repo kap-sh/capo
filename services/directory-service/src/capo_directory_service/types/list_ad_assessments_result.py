@@ -17,13 +17,13 @@ class ListADAssessmentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsResult:
     out: ListADAssessmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessments") is not None:
         import capo_directory_service.types.assessments
 
         out["assessments"] = (
-            capo_directory_service.types.assessments.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessments._deserialize_aws_json_1_1(
                 data["Assessments"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListADAssessmentsResult:
+def _deserialize_cbor(data: dict) -> ListADAssessmentsResult:
     out: ListADAssessmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessments") is not None:
         import capo_directory_service.types.assessments
 
-        out["assessments"] = capo_directory_service.types.assessments.deserialize_cbor(
+        out["assessments"] = capo_directory_service.types.assessments._deserialize_cbor(
             data["Assessments"]
         )
     if data.get("NextToken") is not None:

@@ -19,7 +19,7 @@ class ChildBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChildBlock:
+def _deserialize_aws_json_1_1(data: dict) -> ChildBlock:
     out: ChildBlock = {}  # type: ignore[typeddict-item]
     if data.get("ChildBlockId") is not None:
         out["child_block_id"] = data["ChildBlockId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChildBlock:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ChildBlock:
+def _deserialize_cbor(data: dict) -> ChildBlock:
     out: ChildBlock = {}  # type: ignore[typeddict-item]
     if data.get("ChildBlockId") is not None:
         out["child_block_id"] = data["ChildBlockId"]

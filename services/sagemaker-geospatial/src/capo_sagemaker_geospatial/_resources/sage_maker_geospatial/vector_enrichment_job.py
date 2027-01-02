@@ -100,7 +100,7 @@ class VectorEnrichmentJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.start_vector_enrichment_job_input.StartVectorEnrichmentJobInput = {
@@ -159,7 +159,7 @@ class VectorEnrichmentJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.get_vector_enrichment_job_input.GetVectorEnrichmentJobInput = {
@@ -209,7 +209,7 @@ class VectorEnrichmentJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_vector_enrichment_job_input.DeleteVectorEnrichmentJobInput = {
@@ -275,7 +275,7 @@ class VectorEnrichmentJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_input
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input._redact_sensitive(
                 input_
             )
 
@@ -284,11 +284,11 @@ class VectorEnrichmentJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_output
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListVectorEnrichmentJobs",
@@ -358,7 +358,7 @@ class VectorEnrichmentJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.export_vector_enrichment_job_input.ExportVectorEnrichmentJobInput = {
@@ -413,7 +413,7 @@ class VectorEnrichmentJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_vector_enrichment_job_input.StopVectorEnrichmentJobInput = {
@@ -482,7 +482,7 @@ class AsyncVectorEnrichmentJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.start_vector_enrichment_job_input.StartVectorEnrichmentJobInput = {
@@ -542,7 +542,7 @@ class AsyncVectorEnrichmentJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.get_vector_enrichment_job_input.GetVectorEnrichmentJobInput = {
@@ -593,7 +593,7 @@ class AsyncVectorEnrichmentJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.delete_vector_enrichment_job_input.DeleteVectorEnrichmentJobInput = {
@@ -660,7 +660,7 @@ class AsyncVectorEnrichmentJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_input
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_input._redact_sensitive(
                 input_
             )
 
@@ -669,11 +669,11 @@ class AsyncVectorEnrichmentJob:
         ) -> dict[str, Any]:
             import capo_sagemaker_geospatial.types.list_vector_enrichment_job_output
 
-            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output.redact_sensitive(
+            return capo_sagemaker_geospatial.types.list_vector_enrichment_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListVectorEnrichmentJobs",
@@ -744,7 +744,7 @@ class AsyncVectorEnrichmentJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.export_vector_enrichment_job_input.ExportVectorEnrichmentJobInput = {
@@ -800,7 +800,7 @@ class AsyncVectorEnrichmentJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopVectorEnrichmentJob")
         )
         input_: capo_sagemaker_geospatial.types.stop_vector_enrichment_job_input.StopVectorEnrichmentJobInput = {

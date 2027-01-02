@@ -37,19 +37,19 @@ class FunctionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionConfig) -> dict:
+def _serialize_json(value: FunctionConfig) -> dict:
     out: dict = {}
     out["functionArn"] = value["function_arn"]
     import capo_elementalinference.types.trigger
 
-    out["trigger"] = capo_elementalinference.types.trigger.serialize_json(
+    out["trigger"] = capo_elementalinference.types.trigger._serialize_json(
         value["trigger"]
     )
     if "frame_settings" in value:
         import capo_elementalinference.types.frame_settings
 
         out["frameSettings"] = (
-            capo_elementalinference.types.frame_settings.serialize_json(
+            capo_elementalinference.types.frame_settings._serialize_json(
                 value["frame_settings"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: FunctionConfig) -> dict:
         import capo_elementalinference.types.subtitling_settings
 
         out["subtitlingSettings"] = (
-            capo_elementalinference.types.subtitling_settings.serialize_json(
+            capo_elementalinference.types.subtitling_settings._serialize_json(
                 value["subtitling_settings"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: FunctionConfig) -> dict:
         import capo_elementalinference.types.contextual_metadata_settings
 
         out["contextualMetadataSettings"] = (
-            capo_elementalinference.types.contextual_metadata_settings.serialize_json(
+            capo_elementalinference.types.contextual_metadata_settings._serialize_json(
                 value["contextual_metadata_settings"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_json(value: FunctionConfig) -> dict:
         import capo_elementalinference.types.clipping_settings
 
         out["clippingSettings"] = (
-            capo_elementalinference.types.clipping_settings.serialize_json(
+            capo_elementalinference.types.clipping_settings._serialize_json(
                 value["clipping_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FunctionConfig:
+def _deserialize_json(data: dict) -> FunctionConfig:
     out: FunctionConfig = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:
         out["function_arn"] = data["functionArn"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> FunctionConfig:
     if data.get("trigger") is not None:
         import capo_elementalinference.types.trigger
 
-        out["trigger"] = capo_elementalinference.types.trigger.deserialize_json(
+        out["trigger"] = capo_elementalinference.types.trigger._deserialize_json(
             data["trigger"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> FunctionConfig:
         import capo_elementalinference.types.frame_settings
 
         out["frame_settings"] = (
-            capo_elementalinference.types.frame_settings.deserialize_json(
+            capo_elementalinference.types.frame_settings._deserialize_json(
                 data["frameSettings"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> FunctionConfig:
         import capo_elementalinference.types.subtitling_settings
 
         out["subtitling_settings"] = (
-            capo_elementalinference.types.subtitling_settings.deserialize_json(
+            capo_elementalinference.types.subtitling_settings._deserialize_json(
                 data["subtitlingSettings"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> FunctionConfig:
         import capo_elementalinference.types.contextual_metadata_settings
 
         out["contextual_metadata_settings"] = (
-            capo_elementalinference.types.contextual_metadata_settings.deserialize_json(
+            capo_elementalinference.types.contextual_metadata_settings._deserialize_json(
                 data["contextualMetadataSettings"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> FunctionConfig:
         import capo_elementalinference.types.clipping_settings
 
         out["clipping_settings"] = (
-            capo_elementalinference.types.clipping_settings.deserialize_json(
+            capo_elementalinference.types.clipping_settings._deserialize_json(
                 data["clippingSettings"]
             )
         )

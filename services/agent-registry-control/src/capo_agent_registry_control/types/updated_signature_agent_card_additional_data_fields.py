@@ -16,13 +16,13 @@ class UpdatedSignatureAgentCardAdditionalDataFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedSignatureAgentCardAdditionalDataFields) -> dict:
+def _serialize_json(value: UpdatedSignatureAgentCardAdditionalDataFields) -> dict:
     out: dict = {}
     if "category" in value:
         import capo_agent_registry_control.types.updated_bot_category
 
         out["category"] = (
-            capo_agent_registry_control.types.updated_bot_category.serialize_json(
+            capo_agent_registry_control.types.updated_bot_category._serialize_json(
                 value["category"]
             )
         )

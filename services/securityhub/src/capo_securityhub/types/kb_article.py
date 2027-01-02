@@ -16,7 +16,7 @@ class KbArticle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KbArticle:
+def _deserialize_json(data: dict) -> KbArticle:
     out: KbArticle = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]

@@ -20,12 +20,12 @@ class SlotNotAvailableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotNotAvailableException_:
+def _deserialize_json(data: dict) -> SlotNotAvailableException_:
     out: SlotNotAvailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("SlotSuggestions") is not None:
         import capo_opensearch.types.slot_list
 
-        out["slot_suggestions"] = capo_opensearch.types.slot_list.deserialize_json(
+        out["slot_suggestions"] = capo_opensearch.types.slot_list._deserialize_json(
             data["SlotSuggestions"]
         )
     if data.get("message") is not None:
@@ -56,7 +56,7 @@ class SlotNotAvailableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "SlotNotAvailableException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

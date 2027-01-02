@@ -11,9 +11,9 @@ CodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeType) -> str:
+def _serialize_json(value: CodeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CodeType:
+def _deserialize_json(data: str) -> CodeType:
     return cast(CodeType, data)

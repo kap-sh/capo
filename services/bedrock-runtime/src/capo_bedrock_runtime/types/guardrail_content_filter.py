@@ -27,13 +27,13 @@ class GuardrailContentFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailContentFilter:
+def _deserialize_json(data: dict) -> GuardrailContentFilter:
     out: GuardrailContentFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.guardrail_content_filter_type
 
         out["type"] = (
-            capo_bedrock_runtime.types.guardrail_content_filter_type.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_filter_type._deserialize_json(
                 data["type"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock_runtime.types.guardrail_content_filter_confidence
 
         out["confidence"] = (
-            capo_bedrock_runtime.types.guardrail_content_filter_confidence.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_filter_confidence._deserialize_json(
                 data["confidence"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock_runtime.types.guardrail_content_filter_strength
 
         out["filter_strength"] = (
-            capo_bedrock_runtime.types.guardrail_content_filter_strength.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_filter_strength._deserialize_json(
                 data["filterStrength"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock_runtime.types.guardrail_content_policy_action
 
         out["action"] = (
-            capo_bedrock_runtime.types.guardrail_content_policy_action.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_content_policy_action._deserialize_json(
                 data["action"]
             )
         )

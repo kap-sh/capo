@@ -24,7 +24,7 @@ class AlgorithmValidationProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlgorithmValidationProfile) -> dict:
+def _serialize_aws_json_1_1(value: AlgorithmValidationProfile) -> dict:
     out: dict = {}
     if "profile_name" in value:
         out["ProfileName"] = value["profile_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: AlgorithmValidationProfile) -> dict:
         import capo_sagemaker.types.training_job_definition
 
         out["TrainingJobDefinition"] = (
-            capo_sagemaker.types.training_job_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_definition._serialize_aws_json_1_1(
                 value["training_job_definition"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_aws_json_1_1(value: AlgorithmValidationProfile) -> dict:
         import capo_sagemaker.types.transform_job_definition
 
         out["TransformJobDefinition"] = (
-            capo_sagemaker.types.transform_job_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_job_definition._serialize_aws_json_1_1(
                 value["transform_job_definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlgorithmValidationProfile:
+def _deserialize_aws_json_1_1(data: dict) -> AlgorithmValidationProfile:
     out: AlgorithmValidationProfile = {}  # type: ignore[typeddict-item]
     if data.get("ProfileName") is not None:
         out["profile_name"] = data["ProfileName"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmValidationProfile:
         import capo_sagemaker.types.training_job_definition
 
         out["training_job_definition"] = (
-            capo_sagemaker.types.training_job_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_definition._deserialize_aws_json_1_1(
                 data["TrainingJobDefinition"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmValidationProfile:
         import capo_sagemaker.types.transform_job_definition
 
         out["transform_job_definition"] = (
-            capo_sagemaker.types.transform_job_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_job_definition._deserialize_aws_json_1_1(
                 data["TransformJobDefinition"]
             )
         )

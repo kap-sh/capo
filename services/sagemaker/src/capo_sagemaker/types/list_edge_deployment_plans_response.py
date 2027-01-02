@@ -19,13 +19,13 @@ class ListEdgeDeploymentPlansResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEdgeDeploymentPlansResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEdgeDeploymentPlansResponse:
     out: ListEdgeDeploymentPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanSummaries") is not None:
         import capo_sagemaker.types.edge_deployment_plan_summaries
 
         out["edge_deployment_plan_summaries"] = (
-            capo_sagemaker.types.edge_deployment_plan_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_plan_summaries._deserialize_aws_json_1_1(
                 data["EdgeDeploymentPlanSummaries"]
             )
         )

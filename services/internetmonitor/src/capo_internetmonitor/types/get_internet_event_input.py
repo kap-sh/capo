@@ -14,6 +14,6 @@ class GetInternetEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInternetEventInput) -> dict:
+def _serialize_json(value: GetInternetEventInput) -> dict:
     out: dict = {}
     return out

@@ -18,7 +18,7 @@ class TerminateServiceJobsErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TerminateServiceJobsErrorDetail:
+def _deserialize_json(data: dict) -> TerminateServiceJobsErrorDetail:
     out: TerminateServiceJobsErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         out["job"] = data["job"]

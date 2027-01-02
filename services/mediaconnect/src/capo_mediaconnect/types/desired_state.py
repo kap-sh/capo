@@ -10,9 +10,9 @@ DesiredState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DesiredState) -> str:
+def _serialize_json(value: DesiredState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DesiredState:
+def _deserialize_json(data: str) -> DesiredState:
     return cast(DesiredState, data)

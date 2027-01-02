@@ -20,7 +20,7 @@ class BatchDetectSentimentItemResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDetectSentimentItemResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDetectSentimentItemResult:
     out: BatchDetectSentimentItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectSentimentItemResult:
         import capo_comprehend.types.sentiment_type
 
         out["sentiment"] = (
-            capo_comprehend.types.sentiment_type.deserialize_aws_json_1_1(
+            capo_comprehend.types.sentiment_type._deserialize_aws_json_1_1(
                 data["Sentiment"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectSentimentItemResult:
         import capo_comprehend.types.sentiment_score
 
         out["sentiment_score"] = (
-            capo_comprehend.types.sentiment_score.deserialize_aws_json_1_1(
+            capo_comprehend.types.sentiment_score._deserialize_aws_json_1_1(
                 data["SentimentScore"]
             )
         )
@@ -44,20 +44,22 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectSentimentItemResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDetectSentimentItemResult:
+def _deserialize_cbor(data: dict) -> BatchDetectSentimentItemResult:
     out: BatchDetectSentimentItemResult = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
     if data.get("Sentiment") is not None:
         import capo_comprehend.types.sentiment_type
 
-        out["sentiment"] = capo_comprehend.types.sentiment_type.deserialize_cbor(
+        out["sentiment"] = capo_comprehend.types.sentiment_type._deserialize_cbor(
             data["Sentiment"]
         )
     if data.get("SentimentScore") is not None:
         import capo_comprehend.types.sentiment_score
 
-        out["sentiment_score"] = capo_comprehend.types.sentiment_score.deserialize_cbor(
-            data["SentimentScore"]
+        out["sentiment_score"] = (
+            capo_comprehend.types.sentiment_score._deserialize_cbor(
+                data["SentimentScore"]
+            )
         )
     return out

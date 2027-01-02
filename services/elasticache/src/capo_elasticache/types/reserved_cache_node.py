@@ -48,7 +48,7 @@ class ReservedCacheNode(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedCacheNode:
+def _deserialize_query(el: Element) -> ReservedCacheNode:
     out: ReservedCacheNode = {}  # type: ignore[typeddict-item]
     child_reserved_cache_node_id = el.find("ReservedCacheNodeId")
     if child_reserved_cache_node_id is not None:
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> ReservedCacheNode:
     if child_start_time is not None:
         import capo_elasticache.types.t_stamp
 
-        out["start_time"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["start_time"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_start_time
         )
     child_duration = el.find("Duration")
@@ -94,7 +94,7 @@ def deserialize_query(el: Element) -> ReservedCacheNode:
         import capo_elasticache.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_elasticache.types.recurring_charge_list.deserialize_query(
+            capo_elasticache.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )

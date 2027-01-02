@@ -72,7 +72,7 @@ class DatastoreProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
+def _deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
     out: DatastoreProperties = {}  # type: ignore[typeddict-item]
     if data.get("DatastoreId") is not None:
         out["datastore_id"] = data["DatastoreId"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.datastore_status
 
         out["datastore_status"] = (
-            capo_healthlake.types.datastore_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.datastore_status._deserialize_aws_json_1_0(
                 data["DatastoreStatus"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.health_lake_timestamp
 
         out["created_at"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.fhir_version
 
         out["datastore_type_version"] = (
-            capo_healthlake.types.fhir_version.deserialize_aws_json_1_0(
+            capo_healthlake.types.fhir_version._deserialize_aws_json_1_0(
                 data["DatastoreTypeVersion"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.sse_configuration
 
         out["sse_configuration"] = (
-            capo_healthlake.types.sse_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.sse_configuration._deserialize_aws_json_1_0(
                 data["SseConfiguration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.preload_data_config
 
         out["preload_data_config"] = (
-            capo_healthlake.types.preload_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.preload_data_config._deserialize_aws_json_1_0(
                 data["PreloadDataConfig"]
             )
         )
@@ -144,21 +144,23 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.identity_provider_configuration
 
         out["identity_provider_configuration"] = (
-            capo_healthlake.types.identity_provider_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.identity_provider_configuration._deserialize_aws_json_1_0(
                 data["IdentityProviderConfiguration"]
             )
         )
     if data.get("ErrorCause") is not None:
         import capo_healthlake.types.error_cause
 
-        out["error_cause"] = capo_healthlake.types.error_cause.deserialize_aws_json_1_0(
-            data["ErrorCause"]
+        out["error_cause"] = (
+            capo_healthlake.types.error_cause._deserialize_aws_json_1_0(
+                data["ErrorCause"]
+            )
         )
     if data.get("NlpConfiguration") is not None:
         import capo_healthlake.types.nlp_configuration
 
         out["nlp_configuration"] = (
-            capo_healthlake.types.nlp_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.nlp_configuration._deserialize_aws_json_1_0(
                 data["NlpConfiguration"]
             )
         )
@@ -166,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.analytics_configuration
 
         out["analytics_configuration"] = (
-            capo_healthlake.types.analytics_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.analytics_configuration._deserialize_aws_json_1_0(
                 data["AnalyticsConfiguration"]
             )
         )
@@ -174,7 +176,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.profile_configuration
 
         out["profile_configuration"] = (
-            capo_healthlake.types.profile_configuration.deserialize_aws_json_1_0(
+            capo_healthlake.types.profile_configuration._deserialize_aws_json_1_0(
                 data["ProfileConfiguration"]
             )
         )
@@ -182,7 +184,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatastoreProperties:
         import capo_healthlake.types.datastore_backup_status
 
         out["backup_status_info"] = (
-            capo_healthlake.types.datastore_backup_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.datastore_backup_status._deserialize_aws_json_1_0(
                 data["BackupStatusInfo"]
             )
         )

@@ -19,6 +19,6 @@ class GetIdNamespaceAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdNamespaceAssociationInput) -> dict:
+def _serialize_json(value: GetIdNamespaceAssociationInput) -> dict:
     out: dict = {}
     return out

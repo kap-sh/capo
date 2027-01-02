@@ -8,6 +8,6 @@ class EventBridgeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventBridgeMetadata:
+def _deserialize_json(data: dict) -> EventBridgeMetadata:
     out: EventBridgeMetadata = {}  # type: ignore[typeddict-item]
     return out

@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchPublicAccessBlockConfiguration":
-            raise capo_s3_control.errors.no_such_public_access_block_configuration.NoSuchPublicAccessBlockConfiguration.from_xml(
+            raise capo_s3_control.errors.no_such_public_access_block_configuration.NoSuchPublicAccessBlockConfiguration._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     out: capo_s3_control.types.get_public_access_block_output.GetPublicAccessBlockOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["public_access_block_configuration"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -71,7 +71,7 @@ async def async_handle_response(
     out: capo_s3_control.types.get_public_access_block_output.GetPublicAccessBlockOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["public_access_block_configuration"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )

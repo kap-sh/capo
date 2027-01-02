@@ -14,12 +14,12 @@ class BaseKpiResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BaseKpiResult:
+def _deserialize_json(data: dict) -> BaseKpiResult:
     out: BaseKpiResult = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_pinpoint.types.list_of_result_row
 
-        out["rows"] = capo_pinpoint.types.list_of_result_row.deserialize_json(
+        out["rows"] = capo_pinpoint.types.list_of_result_row._deserialize_json(
             data["Rows"]
         )
     return out

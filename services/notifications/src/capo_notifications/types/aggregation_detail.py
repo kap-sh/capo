@@ -16,13 +16,13 @@ class AggregationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregationDetail:
+def _deserialize_json(data: dict) -> AggregationDetail:
     out: AggregationDetail = {}  # type: ignore[typeddict-item]
     if data.get("summarizationDimensions") is not None:
         import capo_notifications.types.summarization_dimension_details
 
         out["summarization_dimensions"] = (
-            capo_notifications.types.summarization_dimension_details.deserialize_json(
+            capo_notifications.types.summarization_dimension_details._deserialize_json(
                 data["summarizationDimensions"]
             )
         )

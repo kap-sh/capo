@@ -10,9 +10,9 @@ HlsSegmentControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsSegmentControl) -> str:
+def _serialize_json(value: HlsSegmentControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsSegmentControl:
+def _deserialize_json(data: str) -> HlsSegmentControl:
     return cast(HlsSegmentControl, data)

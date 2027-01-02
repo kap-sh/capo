@@ -11,7 +11,7 @@ class DnsEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DnsEntry:
+def _deserialize_json(data: dict) -> DnsEntry:
     out: DnsEntry = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]

@@ -10,5 +10,5 @@ ExecutorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExecutorType:
+def _deserialize_json(data: str) -> ExecutorType:
     return cast(ExecutorType, data)

@@ -19,12 +19,12 @@ class DescribeVpcEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeVpcEndpointsResponse:
+def _deserialize_json(data: dict) -> DescribeVpcEndpointsResponse:
     out: DescribeVpcEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpoints") is not None:
         import capo_opensearch.types.vpc_endpoints
 
-        out["vpc_endpoints"] = capo_opensearch.types.vpc_endpoints.deserialize_json(
+        out["vpc_endpoints"] = capo_opensearch.types.vpc_endpoints._deserialize_json(
             data["VpcEndpoints"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> DescribeVpcEndpointsResponse:
         import capo_opensearch.types.vpc_endpoint_error_list
 
         out["vpc_endpoint_errors"] = (
-            capo_opensearch.types.vpc_endpoint_error_list.deserialize_json(
+            capo_opensearch.types.vpc_endpoint_error_list._deserialize_json(
                 data["VpcEndpointErrors"]
             )
         )

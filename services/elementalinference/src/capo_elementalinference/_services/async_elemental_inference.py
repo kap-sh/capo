@@ -254,7 +254,7 @@ class AsyncElementalInferenceClient:
         self.function_resource = AsyncFunctionResource(self)
         self.question_set_resource = AsyncQuestionSetResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -328,7 +328,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFixture")
         )
         input_: capo_elementalinference.types.get_fixture_request.GetFixtureRequest = {
@@ -378,7 +378,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_elementalinference.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -445,7 +445,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFixtures")
         )
         input_: capo_elementalinference.types.search_fixtures_request.SearchFixturesRequest = {
@@ -539,7 +539,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_elementalinference.types.tag_resource_request.TagResourceRequest = {
@@ -591,7 +591,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_elementalinference.types.untag_resource_request.UntagResourceRequest = {
@@ -651,7 +651,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDictionary")
         )
         input_: capo_elementalinference.types.create_dictionary_request.CreateDictionaryRequest = {
@@ -706,7 +706,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDictionary")
         )
         input_: capo_elementalinference.types.get_dictionary_request.GetDictionaryRequest = {
@@ -769,7 +769,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDictionary")
         )
         input_: capo_elementalinference.types.update_dictionary_request.UpdateDictionaryRequest = {
@@ -826,7 +826,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDictionary")
         )
         input_: capo_elementalinference.types.delete_dictionary_request.DeleteDictionaryRequest = {
@@ -877,7 +877,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDictionaries")
         )
         input_: capo_elementalinference.types.list_dictionaries_request.ListDictionariesRequest = {}
@@ -951,7 +951,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportDictionaryEntries")
         )
         input_: capo_elementalinference.types.export_dictionary_entries_request.ExportDictionaryEntriesRequest = {
@@ -1010,7 +1010,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFeed")
         )
         input_: capo_elementalinference.types.create_feed_request.CreateFeedRequest = {
@@ -1064,7 +1064,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFeed")
         )
         input_: capo_elementalinference.types.get_feed_request.GetFeedRequest = {
@@ -1183,7 +1183,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFeed")
         )
         input_: capo_elementalinference.types.update_feed_request.UpdateFeedRequest = {
@@ -1238,7 +1238,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFeed")
         )
         input_: capo_elementalinference.types.delete_feed_request.DeleteFeedRequest = {
@@ -1290,7 +1290,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFeeds")
         )
         input_: capo_elementalinference.types.list_feeds_request.ListFeedsRequest = {}
@@ -1374,7 +1374,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFeed")
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
@@ -1438,7 +1438,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduleAction")
         )
         input_: capo_elementalinference.types.create_schedule_action_request.CreateScheduleActionRequest = {
@@ -1490,7 +1490,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFeedPolicy")
         )
         input_: capo_elementalinference.types.delete_feed_policy_request.DeleteFeedPolicyRequest = {
@@ -1543,7 +1543,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduleAction")
         )
         input_: capo_elementalinference.types.delete_schedule_action_request.DeleteScheduleActionRequest = {
@@ -1601,7 +1601,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFeed")
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
@@ -1656,7 +1656,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFeedPolicy")
         )
         input_: capo_elementalinference.types.get_feed_policy_request.GetFeedPolicyRequest = {
@@ -1710,7 +1710,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduleActions")
         )
         input_: capo_elementalinference.types.list_schedule_actions_request.ListScheduleActionsRequest = {
@@ -1791,7 +1791,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFeedPolicy")
         )
         input_: capo_elementalinference.types.put_feed_policy_request.PutFeedPolicyRequest = {
@@ -1869,7 +1869,7 @@ class AsyncElementalInferenceClient:
             import capo_elementalinference.types.create_function_request
 
             return (
-                capo_elementalinference.types.create_function_request.redact_sensitive(
+                capo_elementalinference.types.create_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -1879,13 +1879,11 @@ class AsyncElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.create_function_response
 
-            return (
-                capo_elementalinference.types.create_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.create_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFunction",
@@ -1955,11 +1953,13 @@ class AsyncElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.get_function_response
 
-            return capo_elementalinference.types.get_function_response.redact_sensitive(
-                output
+            return (
+                capo_elementalinference.types.get_function_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -2043,7 +2043,7 @@ class AsyncElementalInferenceClient:
             import capo_elementalinference.types.update_function_request
 
             return (
-                capo_elementalinference.types.update_function_request.redact_sensitive(
+                capo_elementalinference.types.update_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -2053,13 +2053,11 @@ class AsyncElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.update_function_response
 
-            return (
-                capo_elementalinference.types.update_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.update_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunction",
@@ -2129,7 +2127,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_elementalinference.types.delete_function_request.DeleteFunctionRequest = {
@@ -2186,12 +2184,12 @@ class AsyncElementalInferenceClient:
             import capo_elementalinference.types.list_functions_response
 
             return (
-                capo_elementalinference.types.list_functions_response.redact_sensitive(
+                capo_elementalinference.types.list_functions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFunctions", redact_output=_redact_output),
         )
@@ -2283,7 +2281,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuestionSet")
         )
         input_: capo_elementalinference.types.create_question_set_request.CreateQuestionSetRequest = {
@@ -2347,7 +2345,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuestionSet")
         )
         input_: capo_elementalinference.types.get_question_set_request.GetQuestionSetRequest = {
@@ -2416,7 +2414,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuestionSet")
         )
         input_: capo_elementalinference.types.update_question_set_request.UpdateQuestionSetRequest = {
@@ -2475,7 +2473,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSet")
         )
         input_: capo_elementalinference.types.delete_question_set_request.DeleteQuestionSetRequest = {
@@ -2526,7 +2524,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuestionSets")
         )
         input_: capo_elementalinference.types.list_question_sets_request.ListQuestionSetsRequest = {}
@@ -2610,7 +2608,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuestionSetVersion")
         )
         input_: capo_elementalinference.types.create_question_set_version_request.CreateQuestionSetVersionRequest = {
@@ -2667,7 +2665,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSetVersion")
         )
         input_: capo_elementalinference.types.delete_question_set_version_request.DeleteQuestionSetVersionRequest = {
@@ -2722,7 +2720,7 @@ class AsyncElementalInferenceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuestionSetVersions")
         )
         input_: capo_elementalinference.types.list_question_set_versions_request.ListQuestionSetVersionsRequest = {

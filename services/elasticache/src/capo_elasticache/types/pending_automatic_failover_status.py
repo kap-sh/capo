@@ -11,9 +11,9 @@ PendingAutomaticFailoverStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> PendingAutomaticFailoverStatus:
+def _from_query_text(text: str) -> PendingAutomaticFailoverStatus:
     return cast(PendingAutomaticFailoverStatus, text)
 
 
-def deserialize_query(el: Element) -> PendingAutomaticFailoverStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PendingAutomaticFailoverStatus:
+    return _from_query_text(el.text or "")

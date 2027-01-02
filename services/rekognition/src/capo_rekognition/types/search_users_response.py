@@ -23,13 +23,13 @@ class SearchUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchUsersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchUsersResponse:
     out: SearchUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserMatches") is not None:
         import capo_rekognition.types.user_match_list
 
         out["user_matches"] = (
-            capo_rekognition.types.user_match_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.user_match_list._deserialize_aws_json_1_1(
                 data["UserMatches"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchUsersResponse:
         import capo_rekognition.types.searched_face
 
         out["searched_face"] = (
-            capo_rekognition.types.searched_face.deserialize_aws_json_1_1(
+            capo_rekognition.types.searched_face._deserialize_aws_json_1_1(
                 data["SearchedFace"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchUsersResponse:
         import capo_rekognition.types.searched_user
 
         out["searched_user"] = (
-            capo_rekognition.types.searched_user.deserialize_aws_json_1_1(
+            capo_rekognition.types.searched_user._deserialize_aws_json_1_1(
                 data["SearchedUser"]
             )
         )

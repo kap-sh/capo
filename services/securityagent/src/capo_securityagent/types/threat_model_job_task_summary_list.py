@@ -11,7 +11,7 @@ ThreatModelJobTaskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThreatModelJobTaskSummaryList:
+def _deserialize_json(data: list) -> ThreatModelJobTaskSummaryList:
     import capo_securityagent.types.threat_model_job_task_summary
 
     out: ThreatModelJobTaskSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ThreatModelJobTaskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.threat_model_job_task_summary.deserialize_json(
+            capo_securityagent.types.threat_model_job_task_summary._deserialize_json(
                 item
             )
         )

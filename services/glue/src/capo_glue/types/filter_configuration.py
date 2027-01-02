@@ -34,18 +34,18 @@ class FilterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
     out: dict = {}
     import capo_glue.types.filter_mode
 
-    out["FilterMode"] = capo_glue.types.filter_mode.serialize_aws_json_1_1(
+    out["FilterMode"] = capo_glue.types.filter_mode._serialize_aws_json_1_1(
         value["filter_mode"]
     )
     if "operator_mappings" in value:
         import capo_glue.types.connection_string_to_string_map
 
         out["OperatorMappings"] = (
-            capo_glue.types.connection_string_to_string_map.serialize_aws_json_1_1(
+            capo_glue.types.connection_string_to_string_map._serialize_aws_json_1_1(
                 value["operator_mappings"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
         import capo_glue.types.between_configuration
 
         out["BetweenConfiguration"] = (
-            capo_glue.types.between_configuration.serialize_aws_json_1_1(
+            capo_glue.types.between_configuration._serialize_aws_json_1_1(
                 value["between_configuration"]
             )
         )
@@ -65,19 +65,19 @@ def serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
         import capo_glue.types.filter_string_configuration
 
         out["FilterStringConfiguration"] = (
-            capo_glue.types.filter_string_configuration.serialize_aws_json_1_1(
+            capo_glue.types.filter_string_configuration._serialize_aws_json_1_1(
                 value["filter_string_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
     out: FilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FilterMode") is not None:
         import capo_glue.types.filter_mode
 
-        out["filter_mode"] = capo_glue.types.filter_mode.deserialize_aws_json_1_1(
+        out["filter_mode"] = capo_glue.types.filter_mode._deserialize_aws_json_1_1(
             data["FilterMode"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
         import capo_glue.types.connection_string_to_string_map
 
         out["operator_mappings"] = (
-            capo_glue.types.connection_string_to_string_map.deserialize_aws_json_1_1(
+            capo_glue.types.connection_string_to_string_map._deserialize_aws_json_1_1(
                 data["OperatorMappings"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
         import capo_glue.types.between_configuration
 
         out["between_configuration"] = (
-            capo_glue.types.between_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.between_configuration._deserialize_aws_json_1_1(
                 data["BetweenConfiguration"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
         import capo_glue.types.filter_string_configuration
 
         out["filter_string_configuration"] = (
-            capo_glue.types.filter_string_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.filter_string_configuration._deserialize_aws_json_1_1(
                 data["FilterStringConfiguration"]
             )
         )

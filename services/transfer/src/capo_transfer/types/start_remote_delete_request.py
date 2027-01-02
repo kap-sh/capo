@@ -17,7 +17,7 @@ class StartRemoteDeleteRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartRemoteDeleteRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartRemoteDeleteRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     out["DeletePath"] = value["delete_path"]

@@ -21,14 +21,14 @@ class DescribeMacModificationTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeMacModificationTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeMacModificationTasksResult:
     out: DescribeMacModificationTasksResult = {}  # type: ignore[typeddict-item]
     child_mac_modification_tasks = el.find("macModificationTaskSet")
     if child_mac_modification_tasks is not None:
         import capo_ec2.types.mac_modification_task_list
 
         out["mac_modification_tasks"] = (
-            capo_ec2.types.mac_modification_task_list.deserialize_ec2_query(
+            capo_ec2.types.mac_modification_task_list._deserialize_ec2_query(
                 child_mac_modification_tasks
             )
         )

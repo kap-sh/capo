@@ -18,7 +18,7 @@ class LoRaWANSendDataToDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANSendDataToDevice) -> dict:
+def _serialize_json(value: LoRaWANSendDataToDevice) -> dict:
     out: dict = {}
     if "f_port" in value:
         out["FPort"] = value["f_port"]
@@ -26,14 +26,14 @@ def serialize_json(value: LoRaWANSendDataToDevice) -> dict:
         import capo_iot_wireless.types.participating_gateways
 
         out["ParticipatingGateways"] = (
-            capo_iot_wireless.types.participating_gateways.serialize_json(
+            capo_iot_wireless.types.participating_gateways._serialize_json(
                 value["participating_gateways"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANSendDataToDevice:
+def _deserialize_json(data: dict) -> LoRaWANSendDataToDevice:
     out: LoRaWANSendDataToDevice = {}  # type: ignore[typeddict-item]
     if data.get("FPort") is not None:
         out["f_port"] = data["FPort"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> LoRaWANSendDataToDevice:
         import capo_iot_wireless.types.participating_gateways
 
         out["participating_gateways"] = (
-            capo_iot_wireless.types.participating_gateways.deserialize_json(
+            capo_iot_wireless.types.participating_gateways._deserialize_json(
                 data["ParticipatingGateways"]
             )
         )

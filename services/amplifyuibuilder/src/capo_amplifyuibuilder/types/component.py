@@ -62,7 +62,7 @@ class Component(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Component:
+def _deserialize_json(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_properties
 
         out["properties"] = (
-            capo_amplifyuibuilder.types.component_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_properties._deserialize_json(
                 data["properties"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_child_list
 
         out["children"] = (
-            capo_amplifyuibuilder.types.component_child_list.deserialize_json(
+            capo_amplifyuibuilder.types.component_child_list._deserialize_json(
                 data["children"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_variants
 
         out["variants"] = (
-            capo_amplifyuibuilder.types.component_variants.deserialize_json(
+            capo_amplifyuibuilder.types.component_variants._deserialize_json(
                 data["variants"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_overrides
 
         out["overrides"] = (
-            capo_amplifyuibuilder.types.component_overrides.deserialize_json(
+            capo_amplifyuibuilder.types.component_overrides._deserialize_json(
                 data["overrides"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_binding_properties
 
         out["binding_properties"] = (
-            capo_amplifyuibuilder.types.component_binding_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties._deserialize_json(
                 data["bindingProperties"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_amplifyuibuilder.types.component_collection_properties
 
         out["collection_properties"] = (
-            capo_amplifyuibuilder.types.component_collection_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_collection_properties._deserialize_json(
                 data["collectionProperties"]
             )
         )
@@ -161,11 +161,11 @@ def deserialize_json(data: dict) -> Component:
     if data.get("tags") is not None:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._deserialize_json(data["tags"])
     if data.get("events") is not None:
         import capo_amplifyuibuilder.types.component_events
 
-        out["events"] = capo_amplifyuibuilder.types.component_events.deserialize_json(
+        out["events"] = capo_amplifyuibuilder.types.component_events._deserialize_json(
             data["events"]
         )
     if data.get("schemaVersion") is not None:

@@ -22,7 +22,7 @@ class ModifyHapgRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyHapgRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyHapgRequest) -> dict:
     out: dict = {}
     out["HapgArn"] = value["hapg_arn"]
     if "label" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ModifyHapgRequest) -> dict:
         import capo_cloudhsm.types.partition_serial_list
 
         out["PartitionSerialList"] = (
-            capo_cloudhsm.types.partition_serial_list.serialize_aws_json_1_1(
+            capo_cloudhsm.types.partition_serial_list._serialize_aws_json_1_1(
                 value["partition_serial_list"]
             )
         )

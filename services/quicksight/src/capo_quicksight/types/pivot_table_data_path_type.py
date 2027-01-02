@@ -11,9 +11,9 @@ PivotTableDataPathType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableDataPathType) -> str:
+def _serialize_json(value: PivotTableDataPathType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableDataPathType:
+def _deserialize_json(data: str) -> PivotTableDataPathType:
     return cast(PivotTableDataPathType, data)

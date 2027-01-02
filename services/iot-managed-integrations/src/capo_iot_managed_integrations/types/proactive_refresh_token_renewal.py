@@ -11,7 +11,7 @@ class ProactiveRefreshTokenRenewal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProactiveRefreshTokenRenewal) -> dict:
+def _serialize_json(value: ProactiveRefreshTokenRenewal) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -20,7 +20,7 @@ def serialize_json(value: ProactiveRefreshTokenRenewal) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProactiveRefreshTokenRenewal:
+def _deserialize_json(data: dict) -> ProactiveRefreshTokenRenewal:
     out: ProactiveRefreshTokenRenewal = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

@@ -21,5 +21,5 @@ ZendeskConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZendeskConnectorOperator) -> str:
+def _serialize_json(value: ZendeskConnectorOperator) -> str:
     return value

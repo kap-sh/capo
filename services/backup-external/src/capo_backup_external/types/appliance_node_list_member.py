@@ -47,7 +47,7 @@ class ApplianceNodeListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplianceNodeListMember:
+def _deserialize_json(data: dict) -> ApplianceNodeListMember:
     out: ApplianceNodeListMember = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types.appliance_environment_type
 
         out["environment_type"] = (
-            capo_backup_external.types.appliance_environment_type.deserialize_json(
+            capo_backup_external.types.appliance_environment_type._deserialize_json(
                 data["EnvironmentType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types.node_management_status
 
         out["node_management_status"] = (
-            capo_backup_external.types.node_management_status.deserialize_json(
+            capo_backup_external.types.node_management_status._deserialize_json(
                 data["NodeManagementStatus"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types.node_health_status
 
         out["health_status"] = (
-            capo_backup_external.types.node_health_status.deserialize_json(
+            capo_backup_external.types.node_health_status._deserialize_json(
                 data["HealthStatus"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types.notification_list
 
         out["notifications"] = (
-            capo_backup_external.types.notification_list.deserialize_json(
+            capo_backup_external.types.notification_list._deserialize_json(
                 data["Notifications"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ApplianceNodeListMember:
         import capo_backup_external.types._prelude.timestamp
 
         out["deleted_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["DeletedAt"]
             )
         )

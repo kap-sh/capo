@@ -30,12 +30,12 @@ class SalesforceStandardObjectConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceStandardObjectConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SalesforceStandardObjectConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.salesforce_standard_object_name
 
     out["Name"] = (
-        capo_kendra.types.salesforce_standard_object_name.serialize_aws_json_1_1(
+        capo_kendra.types.salesforce_standard_object_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: SalesforceStandardObjectConfiguration) -> dict
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SalesforceStandardObjectConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SalesforceStandardObjectConfiguration:
     out: SalesforceStandardObjectConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_kendra.types.salesforce_standard_object_name
 
         out["name"] = (
-            capo_kendra.types.salesforce_standard_object_name.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_name._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceStandardObjectConfiguratio
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

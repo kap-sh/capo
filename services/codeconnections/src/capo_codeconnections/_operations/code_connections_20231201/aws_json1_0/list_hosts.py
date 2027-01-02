@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.list_hosts_output.ListHostsOutput:
     out: capo_codeconnections.types.list_hosts_output.ListHostsOutput = (
-        capo_codeconnections.types.list_hosts_output.deserialize_aws_json_1_0(
+        capo_codeconnections.types.list_hosts_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.list_hosts_output.ListHostsOutput:
     out: capo_codeconnections.types.list_hosts_output.ListHostsOutput = (
-        capo_codeconnections.types.list_hosts_output.deserialize_aws_json_1_0(
+        capo_codeconnections.types.list_hosts_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -99,7 +99,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeConnections_20231201.ListHosts"
     body: bytes | None = json.dumps(
-        capo_codeconnections.types.list_hosts_input.serialize_aws_json_1_0(input_),
+        capo_codeconnections.types.list_hosts_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

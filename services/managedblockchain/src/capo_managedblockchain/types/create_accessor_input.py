@@ -25,25 +25,25 @@ class CreateAccessorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessorInput) -> dict:
+def _serialize_json(value: CreateAccessorInput) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     import capo_managedblockchain.types.accessor_type
 
-    out["AccessorType"] = capo_managedblockchain.types.accessor_type.serialize_json(
+    out["AccessorType"] = capo_managedblockchain.types.accessor_type._serialize_json(
         value["accessor_type"]
     )
     if "tags" in value:
         import capo_managedblockchain.types.input_tag_map
 
-        out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
+        out["Tags"] = capo_managedblockchain.types.input_tag_map._serialize_json(
             value["tags"]
         )
     if "network_type" in value:
         import capo_managedblockchain.types.accessor_network_type
 
         out["NetworkType"] = (
-            capo_managedblockchain.types.accessor_network_type.serialize_json(
+            capo_managedblockchain.types.accessor_network_type._serialize_json(
                 value["network_type"]
             )
         )

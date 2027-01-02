@@ -19,7 +19,7 @@ ResourceId: TypeAlias = ResourceIdCodeArtifactIdMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceId) -> dict:
+def _serialize_json(value: ResourceId) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceId: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ResourceId) -> dict:
         raise SerializationError("ResourceId: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceId:
+def _deserialize_json(data: dict) -> ResourceId:
     if data.get("codeArtifactId") is not None:
         return {"codeArtifactId": data["codeArtifactId"]}
     else:

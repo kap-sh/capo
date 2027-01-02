@@ -32,12 +32,12 @@ class PutBucketRequestPaymentRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketRequestPaymentRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.request_payment_configuration
 
-    capo_s3.types.request_payment_configuration.serialize_xml(
+    capo_s3.types.request_payment_configuration._serialize_xml(
         value["request_payment_configuration"], el, "RequestPaymentConfiguration"
     )

@@ -21,13 +21,13 @@ class BillingFeatureFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingFeatureFilter) -> dict:
+def _serialize_aws_json_1_0(value: BillingFeatureFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_billing.types.billing_feature_filter_name
 
         out["name"] = (
-            capo_billing.types.billing_feature_filter_name.serialize_aws_json_1_0(
+            capo_billing.types.billing_feature_filter_name._serialize_aws_json_1_0(
                 value["name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: BillingFeatureFilter) -> dict:
         import capo_billing.types.billing_feature_filter_values
 
         out["value"] = (
-            capo_billing.types.billing_feature_filter_values.serialize_aws_json_1_0(
+            capo_billing.types.billing_feature_filter_values._serialize_aws_json_1_0(
                 value["value"]
             )
         )

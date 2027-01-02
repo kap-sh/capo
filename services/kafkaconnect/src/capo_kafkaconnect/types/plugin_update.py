@@ -14,11 +14,11 @@ class PluginUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginUpdate) -> dict:
+def _serialize_json(value: PluginUpdate) -> dict:
     out: dict = {}
     import capo_kafkaconnect.types.custom_plugin_update
 
-    out["customPlugin"] = capo_kafkaconnect.types.custom_plugin_update.serialize_json(
+    out["customPlugin"] = capo_kafkaconnect.types.custom_plugin_update._serialize_json(
         value["custom_plugin"]
     )
     return out

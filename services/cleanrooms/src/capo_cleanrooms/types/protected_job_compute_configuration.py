@@ -21,7 +21,7 @@ ProtectedJobComputeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobComputeConfiguration) -> dict:
+def _serialize_json(value: ProtectedJobComputeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProtectedJobComputeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ProtectedJobComputeConfiguration) -> dict:
         import capo_cleanrooms.types.protected_job_worker_compute_configuration
 
         return {
-            "worker": capo_cleanrooms.types.protected_job_worker_compute_configuration.serialize_json(
+            "worker": capo_cleanrooms.types.protected_job_worker_compute_configuration._serialize_json(
                 value["worker"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ProtectedJobComputeConfiguration) -> dict:
         raise SerializationError("ProtectedJobComputeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ProtectedJobComputeConfiguration:
+def _deserialize_json(data: dict) -> ProtectedJobComputeConfiguration:
     if data.get("worker") is not None:
         import capo_cleanrooms.types.protected_job_worker_compute_configuration
 
         return {
-            "worker": capo_cleanrooms.types.protected_job_worker_compute_configuration.deserialize_json(
+            "worker": capo_cleanrooms.types.protected_job_worker_compute_configuration._deserialize_json(
                 data["worker"]
             )
         }

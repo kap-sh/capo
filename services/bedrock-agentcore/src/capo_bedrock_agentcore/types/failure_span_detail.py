@@ -18,7 +18,7 @@ class FailureSpanDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureSpanDetail:
+def _deserialize_json(data: dict) -> FailureSpanDetail:
     out: FailureSpanDetail = {}  # type: ignore[typeddict-item]
     if data.get("spanId") is not None:
         out["span_id"] = data["spanId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FailureSpanDetail:
         import capo_bedrock_agentcore.types.insights_failure_signal_list
 
         out["signals"] = (
-            capo_bedrock_agentcore.types.insights_failure_signal_list.deserialize_json(
+            capo_bedrock_agentcore.types.insights_failure_signal_list._deserialize_json(
                 data["signals"]
             )
         )

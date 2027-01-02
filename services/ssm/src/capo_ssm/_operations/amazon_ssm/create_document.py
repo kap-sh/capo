@@ -43,35 +43,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DocumentAlreadyExists":
-            raise capo_ssm.errors.document_already_exists.DocumentAlreadyExists.from_aws_json_1_1(
+            raise capo_ssm.errors.document_already_exists.DocumentAlreadyExists._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DocumentLimitExceeded":
-            raise capo_ssm.errors.document_limit_exceeded.DocumentLimitExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.document_limit_exceeded.DocumentLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocumentContent":
-            raise capo_ssm.errors.invalid_document_content.InvalidDocumentContent.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document_content.InvalidDocumentContent._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocumentSchemaVersion":
-            raise capo_ssm.errors.invalid_document_schema_version.InvalidDocumentSchemaVersion.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document_schema_version.InvalidDocumentSchemaVersion._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxDocumentSizeExceeded":
-            raise capo_ssm.errors.max_document_size_exceeded.MaxDocumentSizeExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.max_document_size_exceeded.MaxDocumentSizeExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoLongerSupportedException":
-            raise capo_ssm.errors.no_longer_supported_exception.NoLongerSupportedException.from_aws_json_1_1(
+            raise capo_ssm.errors.no_longer_supported_exception.NoLongerSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyUpdates":
-            raise capo_ssm.errors.too_many_updates.TooManyUpdates.from_aws_json_1_1(
+            raise capo_ssm.errors.too_many_updates.TooManyUpdates._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_document_result.CreateDocumentResult:
     out: capo_ssm.types.create_document_result.CreateDocumentResult = (
-        capo_ssm.types.create_document_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_document_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -93,7 +93,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.create_document_result.CreateDocumentResult:
     out: capo_ssm.types.create_document_result.CreateDocumentResult = (
-        capo_ssm.types.create_document_result.deserialize_aws_json_1_1(
+        capo_ssm.types.create_document_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -145,7 +145,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.CreateDocument"
     body: bytes | None = json.dumps(
-        capo_ssm.types.create_document_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.create_document_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

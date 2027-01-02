@@ -19,7 +19,7 @@ class RestoreAddressToClassicResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RestoreAddressToClassicResult:
+def _deserialize_ec2_query(el: Element) -> RestoreAddressToClassicResult:
     out: RestoreAddressToClassicResult = {}  # type: ignore[typeddict-item]
     child_public_ip = el.find("publicIp")
     if child_public_ip is not None:
@@ -28,5 +28,5 @@ def deserialize_ec2_query(el: Element) -> RestoreAddressToClassicResult:
     if child_status is not None:
         import capo_ec2.types.status
 
-        out["status"] = capo_ec2.types.status.deserialize_ec2_query(child_status)
+        out["status"] = capo_ec2.types.status._deserialize_ec2_query(child_status)
     return out

@@ -122,7 +122,7 @@ class App(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> App:
+def _deserialize_json(data: dict) -> App:
     out: App = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("tags") is not None:
         import capo_amplify.types.tag_map
 
-        out["tags"] = capo_amplify.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amplify.types.tag_map._deserialize_json(data["tags"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     else:
@@ -151,7 +151,9 @@ def deserialize_json(data: dict) -> App:
     if data.get("platform") is not None:
         import capo_amplify.types.platform
 
-        out["platform"] = capo_amplify.types.platform.deserialize_json(data["platform"])
+        out["platform"] = capo_amplify.types.platform._deserialize_json(
+            data["platform"]
+        )
     else:
         import typing
 
@@ -159,7 +161,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("createTime") is not None:
         import capo_amplify.types.create_time
 
-        out["create_time"] = capo_amplify.types.create_time.deserialize_json(
+        out["create_time"] = capo_amplify.types.create_time._deserialize_json(
             data["createTime"]
         )
     else:
@@ -171,7 +173,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("updateTime") is not None:
         import capo_amplify.types.update_time
 
-        out["update_time"] = capo_amplify.types.update_time.deserialize_json(
+        out["update_time"] = capo_amplify.types.update_time._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -188,7 +190,7 @@ def deserialize_json(data: dict) -> App:
         import capo_amplify.types.environment_variables
 
         out["environment_variables"] = (
-            capo_amplify.types.environment_variables.deserialize_json(
+            capo_amplify.types.environment_variables._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -213,14 +215,14 @@ def deserialize_json(data: dict) -> App:
     if data.get("customRules") is not None:
         import capo_amplify.types.custom_rules
 
-        out["custom_rules"] = capo_amplify.types.custom_rules.deserialize_json(
+        out["custom_rules"] = capo_amplify.types.custom_rules._deserialize_json(
             data["customRules"]
         )
     if data.get("productionBranch") is not None:
         import capo_amplify.types.production_branch
 
         out["production_branch"] = (
-            capo_amplify.types.production_branch.deserialize_json(
+            capo_amplify.types.production_branch._deserialize_json(
                 data["productionBranch"]
             )
         )
@@ -234,7 +236,7 @@ def deserialize_json(data: dict) -> App:
         import capo_amplify.types.auto_branch_creation_patterns
 
         out["auto_branch_creation_patterns"] = (
-            capo_amplify.types.auto_branch_creation_patterns.deserialize_json(
+            capo_amplify.types.auto_branch_creation_patterns._deserialize_json(
                 data["autoBranchCreationPatterns"]
             )
         )
@@ -242,7 +244,7 @@ def deserialize_json(data: dict) -> App:
         import capo_amplify.types.auto_branch_creation_config
 
         out["auto_branch_creation_config"] = (
-            capo_amplify.types.auto_branch_creation_config.deserialize_json(
+            capo_amplify.types.auto_branch_creation_config._deserialize_json(
                 data["autoBranchCreationConfig"]
             )
         )
@@ -250,21 +252,21 @@ def deserialize_json(data: dict) -> App:
         import capo_amplify.types.repository_clone_method
 
         out["repository_clone_method"] = (
-            capo_amplify.types.repository_clone_method.deserialize_json(
+            capo_amplify.types.repository_clone_method._deserialize_json(
                 data["repositoryCloneMethod"]
             )
         )
     if data.get("cacheConfig") is not None:
         import capo_amplify.types.cache_config
 
-        out["cache_config"] = capo_amplify.types.cache_config.deserialize_json(
+        out["cache_config"] = capo_amplify.types.cache_config._deserialize_json(
             data["cacheConfig"]
         )
     if data.get("webhookCreateTime") is not None:
         import capo_amplify.types.webhook_create_time
 
         out["webhook_create_time"] = (
-            capo_amplify.types.webhook_create_time.deserialize_json(
+            capo_amplify.types.webhook_create_time._deserialize_json(
                 data["webhookCreateTime"]
             )
         )
@@ -272,20 +274,20 @@ def deserialize_json(data: dict) -> App:
         import capo_amplify.types.waf_configuration
 
         out["waf_configuration"] = (
-            capo_amplify.types.waf_configuration.deserialize_json(
+            capo_amplify.types.waf_configuration._deserialize_json(
                 data["wafConfiguration"]
             )
         )
     if data.get("jobConfig") is not None:
         import capo_amplify.types.job_config
 
-        out["job_config"] = capo_amplify.types.job_config.deserialize_json(
+        out["job_config"] = capo_amplify.types.job_config._deserialize_json(
             data["jobConfig"]
         )
     return out
 
 
-def redact_sensitive(value: App) -> dict[str, Any]:
+def _redact_sensitive(value: App) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         out["basic_auth_credentials"] = "*** Sensitive Data Redacted ***"
@@ -295,7 +297,7 @@ def redact_sensitive(value: App) -> dict[str, Any]:
         import capo_amplify.types.auto_branch_creation_config
 
         out["auto_branch_creation_config"] = (
-            capo_amplify.types.auto_branch_creation_config.redact_sensitive(
+            capo_amplify.types.auto_branch_creation_config._redact_sensitive(
                 value["auto_branch_creation_config"]
             )
         )

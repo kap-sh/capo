@@ -9,24 +9,24 @@ BuildSummaries: TypeAlias = list["capo_codebuild.types.build_summary.BuildSummar
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BuildSummaries:
+def _deserialize_aws_json_1_1(data: list) -> BuildSummaries:
     import capo_codebuild.types.build_summary
 
     out: BuildSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.build_summary._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuildSummaries:
+def _deserialize_cbor(data: list) -> BuildSummaries:
     import capo_codebuild.types.build_summary
 
     out: BuildSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_summary.deserialize_cbor(item))
+        out.append(capo_codebuild.types.build_summary._deserialize_cbor(item))
     return out

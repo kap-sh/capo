@@ -8,6 +8,6 @@ class DeleteChannelNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteChannelNamespaceResponse:
+def _deserialize_json(data: dict) -> DeleteChannelNamespaceResponse:
     out: DeleteChannelNamespaceResponse = {}  # type: ignore[typeddict-item]
     return out

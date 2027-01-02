@@ -21,7 +21,7 @@ class UpdateBrokerStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrokerStorageRequest) -> dict:
+def _serialize_json(value: UpdateBrokerStorageRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]
@@ -29,7 +29,7 @@ def serialize_json(value: UpdateBrokerStorageRequest) -> dict:
         import capo_kafka.types.__list_of_broker_ebs_volume_info
 
         out["targetBrokerEBSVolumeInfo"] = (
-            capo_kafka.types.__list_of_broker_ebs_volume_info.serialize_json(
+            capo_kafka.types.__list_of_broker_ebs_volume_info._serialize_json(
                 value["target_broker_ebs_volume_info"]
             )
         )

@@ -21,7 +21,7 @@ class PlacementStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlacementStrategy) -> dict:
+def _serialize_json(value: PlacementStrategy) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
@@ -30,7 +30,7 @@ def serialize_json(value: PlacementStrategy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlacementStrategy:
+def _deserialize_json(data: dict) -> PlacementStrategy:
     out: PlacementStrategy = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

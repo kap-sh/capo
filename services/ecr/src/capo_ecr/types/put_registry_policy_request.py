@@ -14,7 +14,7 @@ class PutRegistryPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRegistryPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRegistryPolicyRequest) -> dict:
     out: dict = {}
     out["policyText"] = value["policy_text"]
     return out

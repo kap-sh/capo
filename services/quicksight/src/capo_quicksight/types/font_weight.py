@@ -14,23 +14,23 @@ class FontWeight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FontWeight) -> dict:
+def _serialize_json(value: FontWeight) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_quicksight.types.font_weight_name
 
-        out["Name"] = capo_quicksight.types.font_weight_name.serialize_json(
+        out["Name"] = capo_quicksight.types.font_weight_name._serialize_json(
             value["name"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FontWeight:
+def _deserialize_json(data: dict) -> FontWeight:
     out: FontWeight = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_quicksight.types.font_weight_name
 
-        out["name"] = capo_quicksight.types.font_weight_name.deserialize_json(
+        out["name"] = capo_quicksight.types.font_weight_name._deserialize_json(
             data["Name"]
         )
     return out

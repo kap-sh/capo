@@ -26,7 +26,7 @@ ServiceDiscovery: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceDiscovery) -> dict:
+def _serialize_json(value: ServiceDiscovery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ServiceDiscovery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ServiceDiscovery) -> dict:
         import capo_app_mesh.types.dns_service_discovery
 
         return {
-            "dns": capo_app_mesh.types.dns_service_discovery.serialize_json(
+            "dns": capo_app_mesh.types.dns_service_discovery._serialize_json(
                 value["dns"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: ServiceDiscovery) -> dict:
         import capo_app_mesh.types.aws_cloud_map_service_discovery
 
         return {
-            "awsCloudMap": capo_app_mesh.types.aws_cloud_map_service_discovery.serialize_json(
+            "awsCloudMap": capo_app_mesh.types.aws_cloud_map_service_discovery._serialize_json(
                 value["awsCloudMap"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: ServiceDiscovery) -> dict:
         raise SerializationError("ServiceDiscovery: no variant present")
 
 
-def deserialize_json(data: dict) -> ServiceDiscovery:
+def _deserialize_json(data: dict) -> ServiceDiscovery:
     if data.get("dns") is not None:
         import capo_app_mesh.types.dns_service_discovery
 
         return {
-            "dns": capo_app_mesh.types.dns_service_discovery.deserialize_json(
+            "dns": capo_app_mesh.types.dns_service_discovery._deserialize_json(
                 data["dns"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ServiceDiscovery:
         import capo_app_mesh.types.aws_cloud_map_service_discovery
 
         return {
-            "awsCloudMap": capo_app_mesh.types.aws_cloud_map_service_discovery.deserialize_json(
+            "awsCloudMap": capo_app_mesh.types.aws_cloud_map_service_discovery._deserialize_json(
                 data["awsCloudMap"]
             )
         }

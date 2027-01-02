@@ -18,14 +18,14 @@ class ListCommentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCommentsResponse:
+def _deserialize_json(data: dict) -> ListCommentsResponse:
     out: ListCommentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_security_ir.types.list_comments_items
 
-        out["items"] = capo_security_ir.types.list_comments_items.deserialize_json(
+        out["items"] = capo_security_ir.types.list_comments_items._deserialize_json(
             data["items"]
         )
     if data.get("total") is not None:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> ListCommentsResponse:
     return out
 
 
-def redact_sensitive(value: ListCommentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListCommentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_security_ir.types.list_comments_items
 
-        out["items"] = capo_security_ir.types.list_comments_items.redact_sensitive(
+        out["items"] = capo_security_ir.types.list_comments_items._redact_sensitive(
             value["items"]
         )
     return out

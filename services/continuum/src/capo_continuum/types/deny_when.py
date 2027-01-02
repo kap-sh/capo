@@ -14,20 +14,20 @@ class DenyWhen(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DenyWhen) -> dict:
+def _serialize_json(value: DenyWhen) -> dict:
     out: dict = {}
     import capo_continuum.types.condition_list
 
-    out["allOf"] = capo_continuum.types.condition_list.serialize_json(value["all_of"])
+    out["allOf"] = capo_continuum.types.condition_list._serialize_json(value["all_of"])
     return out
 
 
-def deserialize_json(data: dict) -> DenyWhen:
+def _deserialize_json(data: dict) -> DenyWhen:
     out: DenyWhen = {}  # type: ignore[typeddict-item]
     if data.get("allOf") is not None:
         import capo_continuum.types.condition_list
 
-        out["all_of"] = capo_continuum.types.condition_list.deserialize_json(
+        out["all_of"] = capo_continuum.types.condition_list._deserialize_json(
             data["allOf"]
         )
     else:

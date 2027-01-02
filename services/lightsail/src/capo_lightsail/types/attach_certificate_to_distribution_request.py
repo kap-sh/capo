@@ -16,7 +16,7 @@ class AttachCertificateToDistributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachCertificateToDistributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachCertificateToDistributionRequest) -> dict:
     out: dict = {}
     out["distributionName"] = value["distribution_name"]
     out["certificateName"] = value["certificate_name"]

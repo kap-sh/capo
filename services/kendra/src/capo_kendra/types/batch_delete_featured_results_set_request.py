@@ -19,13 +19,13 @@ class BatchDeleteFeaturedResultsSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteFeaturedResultsSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteFeaturedResultsSetRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.featured_results_set_id_list
 
     out["FeaturedResultsSetIds"] = (
-        capo_kendra.types.featured_results_set_id_list.serialize_aws_json_1_1(
+        capo_kendra.types.featured_results_set_id_list._serialize_aws_json_1_1(
             value["featured_results_set_ids"]
         )
     )

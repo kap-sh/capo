@@ -14,6 +14,6 @@ class DeleteOutboundConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteOutboundConnectionRequest) -> dict:
+def _serialize_json(value: DeleteOutboundConnectionRequest) -> dict:
     out: dict = {}
     return out

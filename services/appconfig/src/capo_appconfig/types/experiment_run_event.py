@@ -38,7 +38,7 @@ class ExperimentRunEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentRunEvent:
+def _deserialize_json(data: dict) -> ExperimentRunEvent:
     out: ExperimentRunEvent = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -48,20 +48,20 @@ def deserialize_json(data: dict) -> ExperimentRunEvent:
         import capo_appconfig.types.experiment_run_event_type
 
         out["event_type"] = (
-            capo_appconfig.types.experiment_run_event_type.deserialize_json(
+            capo_appconfig.types.experiment_run_event_type._deserialize_json(
                 data["EventType"]
             )
         )
     if data.get("OccurredAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["occurred_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["occurred_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["OccurredAt"]
         )
     if data.get("TriggeredBy") is not None:
         import capo_appconfig.types.triggered_by
 
-        out["triggered_by"] = capo_appconfig.types.triggered_by.deserialize_json(
+        out["triggered_by"] = capo_appconfig.types.triggered_by._deserialize_json(
             data["TriggeredBy"]
         )
     if data.get("ExposurePercentage") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ExperimentRunEvent:
         import capo_appconfig.types.treatment_overrides
 
         out["treatment_overrides"] = (
-            capo_appconfig.types.treatment_overrides.deserialize_json(
+            capo_appconfig.types.treatment_overrides._deserialize_json(
                 data["TreatmentOverrides"]
             )
         )

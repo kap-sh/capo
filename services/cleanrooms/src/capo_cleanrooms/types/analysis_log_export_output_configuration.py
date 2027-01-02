@@ -16,25 +16,25 @@ class AnalysisLogExportOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisLogExportOutputConfiguration) -> dict:
+def _serialize_json(value: AnalysisLogExportOutputConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_log_export_s3_output_configuration
 
     out["s3"] = (
-        capo_cleanrooms.types.analysis_log_export_s3_output_configuration.serialize_json(
+        capo_cleanrooms.types.analysis_log_export_s3_output_configuration._serialize_json(
             value["s3"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisLogExportOutputConfiguration:
+def _deserialize_json(data: dict) -> AnalysisLogExportOutputConfiguration:
     out: AnalysisLogExportOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_cleanrooms.types.analysis_log_export_s3_output_configuration
 
         out["s3"] = (
-            capo_cleanrooms.types.analysis_log_export_s3_output_configuration.deserialize_json(
+            capo_cleanrooms.types.analysis_log_export_s3_output_configuration._deserialize_json(
                 data["s3"]
             )
         )

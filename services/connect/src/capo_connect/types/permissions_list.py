@@ -11,9 +11,9 @@ PermissionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionsList) -> list:
+def _serialize_json(value: PermissionsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PermissionsList:
+def _deserialize_json(data: list) -> PermissionsList:
     return [item for item in data if item is not None]

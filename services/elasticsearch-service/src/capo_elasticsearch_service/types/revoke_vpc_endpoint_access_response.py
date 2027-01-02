@@ -8,6 +8,6 @@ class RevokeVpcEndpointAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RevokeVpcEndpointAccessResponse:
+def _deserialize_json(data: dict) -> RevokeVpcEndpointAccessResponse:
     out: RevokeVpcEndpointAccessResponse = {}  # type: ignore[typeddict-item]
     return out

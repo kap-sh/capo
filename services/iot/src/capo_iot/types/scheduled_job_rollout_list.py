@@ -11,12 +11,12 @@ ScheduledJobRolloutList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduledJobRolloutList:
+def _deserialize_json(data: list) -> ScheduledJobRolloutList:
     import capo_iot.types.scheduled_job_rollout
 
     out: ScheduledJobRolloutList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.scheduled_job_rollout.deserialize_json(item))
+        out.append(capo_iot.types.scheduled_job_rollout._deserialize_json(item))
     return out

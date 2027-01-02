@@ -149,7 +149,7 @@ KeyspacesCellValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
     if data.get("asciiT") is not None:
         return {"asciiT": data["asciiT"]}
     elif data.get("bigintT") is not None:
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types._prelude.blob
 
         return {
-            "blobT": capo_keyspacesstreams.types._prelude.blob.deserialize_aws_json_1_0(
+            "blobT": capo_keyspacesstreams.types._prelude.blob._deserialize_aws_json_1_0(
                 data["blobT"]
             )
         }
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types.keyspaces_cell_list
 
         return {
-            "listT": capo_keyspacesstreams.types.keyspaces_cell_list.deserialize_aws_json_1_0(
+            "listT": capo_keyspacesstreams.types.keyspaces_cell_list._deserialize_aws_json_1_0(
                 data["listT"]
             )
         }
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types.keyspaces_cell_map
 
         return {
-            "mapT": capo_keyspacesstreams.types.keyspaces_cell_map.deserialize_aws_json_1_0(
+            "mapT": capo_keyspacesstreams.types.keyspaces_cell_map._deserialize_aws_json_1_0(
                 data["mapT"]
             )
         }
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types.keyspaces_cell_list
 
         return {
-            "setT": capo_keyspacesstreams.types.keyspaces_cell_list.deserialize_aws_json_1_0(
+            "setT": capo_keyspacesstreams.types.keyspaces_cell_list._deserialize_aws_json_1_0(
                 data["setT"]
             )
         }
@@ -220,7 +220,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types.keyspaces_cell_list
 
         return {
-            "tupleT": capo_keyspacesstreams.types.keyspaces_cell_list.deserialize_aws_json_1_0(
+            "tupleT": capo_keyspacesstreams.types.keyspaces_cell_list._deserialize_aws_json_1_0(
                 data["tupleT"]
             )
         }
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellValue:
         import capo_keyspacesstreams.types.keyspaces_udt_map
 
         return {
-            "udtT": capo_keyspacesstreams.types.keyspaces_udt_map.deserialize_aws_json_1_0(
+            "udtT": capo_keyspacesstreams.types.keyspaces_udt_map._deserialize_aws_json_1_0(
                 data["udtT"]
             )
         }

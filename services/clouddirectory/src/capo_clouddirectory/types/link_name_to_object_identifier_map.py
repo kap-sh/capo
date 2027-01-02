@@ -13,7 +13,7 @@ LinkNameToObjectIdentifierMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkNameToObjectIdentifierMap:
+def _deserialize_json(data: dict) -> LinkNameToObjectIdentifierMap:
     out: LinkNameToObjectIdentifierMap = {}
     for key, value in data.items():
         if value is None:

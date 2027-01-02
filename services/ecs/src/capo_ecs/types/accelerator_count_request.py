@@ -16,7 +16,7 @@ class AcceleratorCountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorCountRequest) -> dict:
+def _serialize_aws_json_1_1(value: AcceleratorCountRequest) -> dict:
     out: dict = {}
     if "min" in value:
         out["min"] = value["min"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AcceleratorCountRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcceleratorCountRequest:
+def _deserialize_aws_json_1_1(data: dict) -> AcceleratorCountRequest:
     out: AcceleratorCountRequest = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

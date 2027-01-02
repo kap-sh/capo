@@ -28,7 +28,7 @@ class RecoveryPlanExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPlanExecutionSummary:
+def _deserialize_json(data: dict) -> RecoveryPlanExecutionSummary:
     out: RecoveryPlanExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutionArn") is not None:
         out["recovery_plan_execution_arn"] = data["recoveryPlanExecutionArn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RecoveryPlanExecutionSummary:
     if data.get("errorDetail") is not None:
         import capo_drs.types.error_detail
 
-        out["error_detail"] = capo_drs.types.error_detail.deserialize_json(
+        out["error_detail"] = capo_drs.types.error_detail._deserialize_json(
             data["errorDetail"]
         )
     return out

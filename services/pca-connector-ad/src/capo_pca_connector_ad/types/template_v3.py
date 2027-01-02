@@ -52,12 +52,12 @@ class TemplateV3(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateV3) -> dict:
+def _serialize_json(value: TemplateV3) -> dict:
     out: dict = {}
     import capo_pca_connector_ad.types.certificate_validity
 
     out["CertificateValidity"] = (
-        capo_pca_connector_ad.types.certificate_validity.serialize_json(
+        capo_pca_connector_ad.types.certificate_validity._serialize_json(
             value["certificate_validity"]
         )
     )
@@ -65,63 +65,63 @@ def serialize_json(value: TemplateV3) -> dict:
         import capo_pca_connector_ad.types.template_name_list
 
         out["SupersededTemplates"] = (
-            capo_pca_connector_ad.types.template_name_list.serialize_json(
+            capo_pca_connector_ad.types.template_name_list._serialize_json(
                 value["superseded_templates"]
             )
         )
     import capo_pca_connector_ad.types.private_key_attributes_v3
 
     out["PrivateKeyAttributes"] = (
-        capo_pca_connector_ad.types.private_key_attributes_v3.serialize_json(
+        capo_pca_connector_ad.types.private_key_attributes_v3._serialize_json(
             value["private_key_attributes"]
         )
     )
     import capo_pca_connector_ad.types.private_key_flags_v3
 
     out["PrivateKeyFlags"] = (
-        capo_pca_connector_ad.types.private_key_flags_v3.serialize_json(
+        capo_pca_connector_ad.types.private_key_flags_v3._serialize_json(
             value["private_key_flags"]
         )
     )
     import capo_pca_connector_ad.types.enrollment_flags_v3
 
     out["EnrollmentFlags"] = (
-        capo_pca_connector_ad.types.enrollment_flags_v3.serialize_json(
+        capo_pca_connector_ad.types.enrollment_flags_v3._serialize_json(
             value["enrollment_flags"]
         )
     )
     import capo_pca_connector_ad.types.subject_name_flags_v3
 
     out["SubjectNameFlags"] = (
-        capo_pca_connector_ad.types.subject_name_flags_v3.serialize_json(
+        capo_pca_connector_ad.types.subject_name_flags_v3._serialize_json(
             value["subject_name_flags"]
         )
     )
     import capo_pca_connector_ad.types.general_flags_v3
 
-    out["GeneralFlags"] = capo_pca_connector_ad.types.general_flags_v3.serialize_json(
+    out["GeneralFlags"] = capo_pca_connector_ad.types.general_flags_v3._serialize_json(
         value["general_flags"]
     )
     import capo_pca_connector_ad.types.hash_algorithm
 
-    out["HashAlgorithm"] = capo_pca_connector_ad.types.hash_algorithm.serialize_json(
+    out["HashAlgorithm"] = capo_pca_connector_ad.types.hash_algorithm._serialize_json(
         value["hash_algorithm"]
     )
     import capo_pca_connector_ad.types.extensions_v3
 
-    out["Extensions"] = capo_pca_connector_ad.types.extensions_v3.serialize_json(
+    out["Extensions"] = capo_pca_connector_ad.types.extensions_v3._serialize_json(
         value["extensions"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TemplateV3:
+def _deserialize_json(data: dict) -> TemplateV3:
     out: TemplateV3 = {}  # type: ignore[typeddict-item]
     if data.get("CertificateValidity") is not None:
         import capo_pca_connector_ad.types.certificate_validity
 
         out["certificate_validity"] = (
-            capo_pca_connector_ad.types.certificate_validity.deserialize_json(
+            capo_pca_connector_ad.types.certificate_validity._deserialize_json(
                 data["CertificateValidity"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.template_name_list
 
         out["superseded_templates"] = (
-            capo_pca_connector_ad.types.template_name_list.deserialize_json(
+            capo_pca_connector_ad.types.template_name_list._deserialize_json(
                 data["SupersededTemplates"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.private_key_attributes_v3
 
         out["private_key_attributes"] = (
-            capo_pca_connector_ad.types.private_key_attributes_v3.deserialize_json(
+            capo_pca_connector_ad.types.private_key_attributes_v3._deserialize_json(
                 data["PrivateKeyAttributes"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.private_key_flags_v3
 
         out["private_key_flags"] = (
-            capo_pca_connector_ad.types.private_key_flags_v3.deserialize_json(
+            capo_pca_connector_ad.types.private_key_flags_v3._deserialize_json(
                 data["PrivateKeyFlags"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.enrollment_flags_v3
 
         out["enrollment_flags"] = (
-            capo_pca_connector_ad.types.enrollment_flags_v3.deserialize_json(
+            capo_pca_connector_ad.types.enrollment_flags_v3._deserialize_json(
                 data["EnrollmentFlags"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.subject_name_flags_v3
 
         out["subject_name_flags"] = (
-            capo_pca_connector_ad.types.subject_name_flags_v3.deserialize_json(
+            capo_pca_connector_ad.types.subject_name_flags_v3._deserialize_json(
                 data["SubjectNameFlags"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.general_flags_v3
 
         out["general_flags"] = (
-            capo_pca_connector_ad.types.general_flags_v3.deserialize_json(
+            capo_pca_connector_ad.types.general_flags_v3._deserialize_json(
                 data["GeneralFlags"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_json(data: dict) -> TemplateV3:
         import capo_pca_connector_ad.types.hash_algorithm
 
         out["hash_algorithm"] = (
-            capo_pca_connector_ad.types.hash_algorithm.deserialize_json(
+            capo_pca_connector_ad.types.hash_algorithm._deserialize_json(
                 data["HashAlgorithm"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> TemplateV3:
     if data.get("Extensions") is not None:
         import capo_pca_connector_ad.types.extensions_v3
 
-        out["extensions"] = capo_pca_connector_ad.types.extensions_v3.deserialize_json(
+        out["extensions"] = capo_pca_connector_ad.types.extensions_v3._deserialize_json(
             data["Extensions"]
         )
     else:

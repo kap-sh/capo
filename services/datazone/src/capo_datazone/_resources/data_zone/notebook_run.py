@@ -129,18 +129,20 @@ class NotebookRun:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_input
 
-            return capo_datazone.types.start_notebook_run_input.redact_sensitive(input_)
+            return capo_datazone.types.start_notebook_run_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.start_notebook_run_output.StartNotebookRunOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_output
 
-            return capo_datazone.types.start_notebook_run_output.redact_sensitive(
+            return capo_datazone.types.start_notebook_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNotebookRun",
@@ -223,9 +225,9 @@ class NotebookRun:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_run_output
 
-            return capo_datazone.types.get_notebook_run_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_run_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebookRun", redact_output=_redact_output),
         )
@@ -298,7 +300,7 @@ class NotebookRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotebookRuns")
         )
         input_: capo_datazone.types.list_notebook_runs_input.ListNotebookRunsInput = {
@@ -366,7 +368,7 @@ class NotebookRun:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopNotebookRun")
         )
         input_: capo_datazone.types.stop_notebook_run_input.StopNotebookRunInput = {
@@ -467,18 +469,20 @@ class AsyncNotebookRun:
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_input
 
-            return capo_datazone.types.start_notebook_run_input.redact_sensitive(input_)
+            return capo_datazone.types.start_notebook_run_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.start_notebook_run_output.StartNotebookRunOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.start_notebook_run_output
 
-            return capo_datazone.types.start_notebook_run_output.redact_sensitive(
+            return capo_datazone.types.start_notebook_run_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNotebookRun",
@@ -562,9 +566,9 @@ class AsyncNotebookRun:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_run_output
 
-            return capo_datazone.types.get_notebook_run_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_run_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebookRun", redact_output=_redact_output),
         )
@@ -638,7 +642,7 @@ class AsyncNotebookRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotebookRuns")
         )
         input_: capo_datazone.types.list_notebook_runs_input.ListNotebookRunsInput = {
@@ -707,7 +711,7 @@ class AsyncNotebookRun:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopNotebookRun")
         )
         input_: capo_datazone.types.stop_notebook_run_input.StopNotebookRunInput = {

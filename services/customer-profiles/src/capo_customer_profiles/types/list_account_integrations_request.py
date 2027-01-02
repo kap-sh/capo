@@ -25,7 +25,7 @@ class ListAccountIntegrationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountIntegrationsRequest) -> dict:
+def _serialize_json(value: ListAccountIntegrationsRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out

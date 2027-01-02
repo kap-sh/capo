@@ -19,13 +19,13 @@ class CertificateMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificateMessage:
+def _deserialize_query(el: Element) -> CertificateMessage:
     out: CertificateMessage = {}  # type: ignore[typeddict-item]
     child_certificates = el.find("Certificates")
     if child_certificates is not None:
         import capo_docdb.types.certificate_list
 
-        out["certificates"] = capo_docdb.types.certificate_list.deserialize_query(
+        out["certificates"] = capo_docdb.types.certificate_list._deserialize_query(
             child_certificates
         )
     child_marker = el.find("Marker")

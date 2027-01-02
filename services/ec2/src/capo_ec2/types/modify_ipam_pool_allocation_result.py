@@ -18,14 +18,14 @@ class ModifyIpamPoolAllocationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyIpamPoolAllocationResult:
+def _deserialize_ec2_query(el: Element) -> ModifyIpamPoolAllocationResult:
     out: ModifyIpamPoolAllocationResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool_allocation = el.find("ipamPoolAllocation")
     if child_ipam_pool_allocation is not None:
         import capo_ec2.types.ipam_pool_allocation
 
         out["ipam_pool_allocation"] = (
-            capo_ec2.types.ipam_pool_allocation.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_allocation._deserialize_ec2_query(
                 child_ipam_pool_allocation
             )
         )

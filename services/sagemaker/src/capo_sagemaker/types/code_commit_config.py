@@ -16,14 +16,14 @@ class CodeCommitConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeCommitConfig) -> dict:
+def _serialize_aws_json_1_1(value: CodeCommitConfig) -> dict:
     out: dict = {}
     if "repository_name" in value:
         out["RepositoryName"] = value["repository_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeCommitConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CodeCommitConfig:
     out: CodeCommitConfig = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryName") is not None:
         out["repository_name"] = data["RepositoryName"]

@@ -17,32 +17,32 @@ class AuthInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthInfo) -> dict:
+def _serialize_json(value: AuthInfo) -> dict:
     out: dict = {}
     if "action_type" in value:
         import capo_iot.types.action_type
 
-        out["actionType"] = capo_iot.types.action_type.serialize_json(
+        out["actionType"] = capo_iot.types.action_type._serialize_json(
             value["action_type"]
         )
     import capo_iot.types.resources
 
-    out["resources"] = capo_iot.types.resources.serialize_json(value["resources"])
+    out["resources"] = capo_iot.types.resources._serialize_json(value["resources"])
     return out
 
 
-def deserialize_json(data: dict) -> AuthInfo:
+def _deserialize_json(data: dict) -> AuthInfo:
     out: AuthInfo = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_iot.types.action_type
 
-        out["action_type"] = capo_iot.types.action_type.deserialize_json(
+        out["action_type"] = capo_iot.types.action_type._deserialize_json(
             data["actionType"]
         )
     if data.get("resources") is not None:
         import capo_iot.types.resources
 
-        out["resources"] = capo_iot.types.resources.deserialize_json(data["resources"])
+        out["resources"] = capo_iot.types.resources._deserialize_json(data["resources"])
     else:
         out["resources"] = []
     return out

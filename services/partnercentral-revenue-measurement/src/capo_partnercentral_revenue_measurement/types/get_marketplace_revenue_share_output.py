@@ -60,7 +60,7 @@ class GetMarketplaceRevenueShareOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
+def _deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
     out: GetMarketplaceRevenueShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types.catalog_name
 
         out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.catalog_name._deserialize_cbor(
                 data["Catalog"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list
 
         out["products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list._deserialize_cbor(
                 data["Products"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedDate"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["last_modified_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedDate"]
             )
         )
@@ -125,13 +125,13 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
     return out
 
 
-def redact_sensitive(value: GetMarketplaceRevenueShareOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetMarketplaceRevenueShareOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "products" in value:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list
 
         out["products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list._redact_sensitive(
                 value["products"]
             )
         )

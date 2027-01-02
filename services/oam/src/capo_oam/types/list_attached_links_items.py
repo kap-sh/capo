@@ -11,12 +11,12 @@ ListAttachedLinksItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListAttachedLinksItems:
+def _deserialize_json(data: list) -> ListAttachedLinksItems:
     import capo_oam.types.list_attached_links_item
 
     out: ListAttachedLinksItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_oam.types.list_attached_links_item.deserialize_json(item))
+        out.append(capo_oam.types.list_attached_links_item._deserialize_json(item))
     return out

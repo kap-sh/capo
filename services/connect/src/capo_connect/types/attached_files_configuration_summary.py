@@ -26,7 +26,7 @@ class AttachedFilesConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachedFilesConfigurationSummary:
+def _deserialize_json(data: dict) -> AttachedFilesConfigurationSummary:
     out: AttachedFilesConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AttachedFilesConfigurationSummary:
     if data.get("AttachmentScope") is not None:
         import capo_connect.types.attachment_scope
 
-        out["attachment_scope"] = capo_connect.types.attachment_scope.deserialize_json(
+        out["attachment_scope"] = capo_connect.types.attachment_scope._deserialize_json(
             data["AttachmentScope"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AttachedFilesConfigurationSummary:
         import capo_connect.types.extension_configuration
 
         out["extension_configuration"] = (
-            capo_connect.types.extension_configuration.deserialize_json(
+            capo_connect.types.extension_configuration._deserialize_json(
                 data["ExtensionConfiguration"]
             )
         )

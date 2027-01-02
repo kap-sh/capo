@@ -18,19 +18,19 @@ class MonitoringSubscription(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MonitoringSubscription, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MonitoringSubscription, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "realtime_metrics_subscription_config" in value:
         import capo_cloudfront.types.realtime_metrics_subscription_config
 
-        capo_cloudfront.types.realtime_metrics_subscription_config.serialize_xml(
+        capo_cloudfront.types.realtime_metrics_subscription_config._serialize_xml(
             value["realtime_metrics_subscription_config"],
             el,
             "RealtimeMetricsSubscriptionConfig",
         )
 
 
-def deserialize_xml(el: Element) -> MonitoringSubscription:
+def _deserialize_xml(el: Element) -> MonitoringSubscription:
     out: MonitoringSubscription = {}  # type: ignore[typeddict-item]
     child_realtime_metrics_subscription_config = el.find(
         "RealtimeMetricsSubscriptionConfig"
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> MonitoringSubscription:
         import capo_cloudfront.types.realtime_metrics_subscription_config
 
         out["realtime_metrics_subscription_config"] = (
-            capo_cloudfront.types.realtime_metrics_subscription_config.deserialize_xml(
+            capo_cloudfront.types.realtime_metrics_subscription_config._deserialize_xml(
                 child_realtime_metrics_subscription_config
             )
         )

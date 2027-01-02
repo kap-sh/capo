@@ -49,20 +49,20 @@ class InsightVisual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightVisual) -> dict:
+def _serialize_json(value: InsightVisual) -> dict:
     out: dict = {}
     out["VisualId"] = value["visual_id"]
     if "title" in value:
         import capo_quicksight.types.visual_title_label_options
 
-        out["Title"] = capo_quicksight.types.visual_title_label_options.serialize_json(
+        out["Title"] = capo_quicksight.types.visual_title_label_options._serialize_json(
             value["title"]
         )
     if "subtitle" in value:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["Subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.serialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._serialize_json(
                 value["subtitle"]
             )
         )
@@ -70,15 +70,17 @@ def serialize_json(value: InsightVisual) -> dict:
         import capo_quicksight.types.insight_configuration
 
         out["InsightConfiguration"] = (
-            capo_quicksight.types.insight_configuration.serialize_json(
+            capo_quicksight.types.insight_configuration._serialize_json(
                 value["insight_configuration"]
             )
         )
     if "actions" in value:
         import capo_quicksight.types.visual_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.visual_custom_action_list.serialize_json(
-            value["actions"]
+        out["Actions"] = (
+            capo_quicksight.types.visual_custom_action_list._serialize_json(
+                value["actions"]
+            )
         )
     out["DataSetIdentifier"] = value.get("data_set_identifier", "")
     if "topic_identifier" in value:
@@ -88,7 +90,7 @@ def serialize_json(value: InsightVisual) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InsightVisual:
+def _deserialize_json(data: dict) -> InsightVisual:
     out: InsightVisual = {}  # type: ignore[typeddict-item]
     if data.get("VisualId") is not None:
         out["visual_id"] = data["VisualId"]
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> InsightVisual:
         import capo_quicksight.types.visual_title_label_options
 
         out["title"] = (
-            capo_quicksight.types.visual_title_label_options.deserialize_json(
+            capo_quicksight.types.visual_title_label_options._deserialize_json(
                 data["Title"]
             )
         )
@@ -106,7 +108,7 @@ def deserialize_json(data: dict) -> InsightVisual:
         import capo_quicksight.types.visual_subtitle_label_options
 
         out["subtitle"] = (
-            capo_quicksight.types.visual_subtitle_label_options.deserialize_json(
+            capo_quicksight.types.visual_subtitle_label_options._deserialize_json(
                 data["Subtitle"]
             )
         )
@@ -114,7 +116,7 @@ def deserialize_json(data: dict) -> InsightVisual:
         import capo_quicksight.types.insight_configuration
 
         out["insight_configuration"] = (
-            capo_quicksight.types.insight_configuration.deserialize_json(
+            capo_quicksight.types.insight_configuration._deserialize_json(
                 data["InsightConfiguration"]
             )
         )
@@ -122,7 +124,7 @@ def deserialize_json(data: dict) -> InsightVisual:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.deserialize_json(
+            capo_quicksight.types.visual_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
@@ -137,13 +139,13 @@ def deserialize_json(data: dict) -> InsightVisual:
     return out
 
 
-def redact_sensitive(value: InsightVisual) -> dict[str, Any]:
+def _redact_sensitive(value: InsightVisual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insight_configuration" in value:
         import capo_quicksight.types.insight_configuration
 
         out["insight_configuration"] = (
-            capo_quicksight.types.insight_configuration.redact_sensitive(
+            capo_quicksight.types.insight_configuration._redact_sensitive(
                 value["insight_configuration"]
             )
         )
@@ -151,7 +153,7 @@ def redact_sensitive(value: InsightVisual) -> dict[str, Any]:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.redact_sensitive(
+            capo_quicksight.types.visual_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

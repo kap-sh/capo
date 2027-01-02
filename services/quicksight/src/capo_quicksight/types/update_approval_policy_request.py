@@ -38,7 +38,7 @@ class UpdateApprovalPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApprovalPolicyRequest) -> dict:
+def _serialize_json(value: UpdateApprovalPolicyRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -47,26 +47,26 @@ def serialize_json(value: UpdateApprovalPolicyRequest) -> dict:
     if "actions" in value:
         import capo_quicksight.types.governed_action_list
 
-        out["Actions"] = capo_quicksight.types.governed_action_list.serialize_json(
+        out["Actions"] = capo_quicksight.types.governed_action_list._serialize_json(
             value["actions"]
         )
     if "asset_types" in value:
         import capo_quicksight.types.asset_type_list
 
-        out["AssetTypes"] = capo_quicksight.types.asset_type_list.serialize_json(
+        out["AssetTypes"] = capo_quicksight.types.asset_type_list._serialize_json(
             value["asset_types"]
         )
     if "applicable_to" in value:
         import capo_quicksight.types.applicable_to
 
-        out["ApplicableTo"] = capo_quicksight.types.applicable_to.serialize_json(
+        out["ApplicableTo"] = capo_quicksight.types.applicable_to._serialize_json(
             value["applicable_to"]
         )
     if "approval_groups" in value:
         import capo_quicksight.types.approval_group_list
 
         out["ApprovalGroups"] = (
-            capo_quicksight.types.approval_group_list.serialize_json(
+            capo_quicksight.types.approval_group_list._serialize_json(
                 value["approval_groups"]
             )
         )

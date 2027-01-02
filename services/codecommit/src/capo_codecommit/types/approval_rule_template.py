@@ -47,7 +47,7 @@ class ApprovalRuleTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleTemplate:
+def _deserialize_aws_json_1_1(data: dict) -> ApprovalRuleTemplate:
     out: ApprovalRuleTemplate = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplateId") is not None:
         out["approval_rule_template_id"] = data["approvalRuleTemplateId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleTemplate:
         import capo_codecommit.types.last_modified_date
 
         out["last_modified_date"] = (
-            capo_codecommit.types.last_modified_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.last_modified_date._deserialize_aws_json_1_1(
                 data["lastModifiedDate"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleTemplate:
         import capo_codecommit.types.creation_date
 
         out["creation_date"] = (
-            capo_codecommit.types.creation_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.creation_date._deserialize_aws_json_1_1(
                 data["creationDate"]
             )
         )

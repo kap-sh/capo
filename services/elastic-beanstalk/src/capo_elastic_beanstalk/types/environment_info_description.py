@@ -31,14 +31,14 @@ class EnvironmentInfoDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentInfoDescription:
+def _deserialize_query(el: Element) -> EnvironmentInfoDescription:
     out: EnvironmentInfoDescription = {}  # type: ignore[typeddict-item]
     child_info_type = el.find("InfoType")
     if child_info_type is not None:
         import capo_elastic_beanstalk.types.environment_info_type
 
         out["info_type"] = (
-            capo_elastic_beanstalk.types.environment_info_type.deserialize_query(
+            capo_elastic_beanstalk.types.environment_info_type._deserialize_query(
                 child_info_type
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> EnvironmentInfoDescription:
         import capo_elastic_beanstalk.types.sample_timestamp
 
         out["sample_timestamp"] = (
-            capo_elastic_beanstalk.types.sample_timestamp.deserialize_query(
+            capo_elastic_beanstalk.types.sample_timestamp._deserialize_query(
                 child_sample_timestamp
             )
         )

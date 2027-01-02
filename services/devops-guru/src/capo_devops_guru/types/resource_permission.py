@@ -9,9 +9,9 @@ ResourcePermission: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePermission) -> str:
+def _serialize_json(value: ResourcePermission) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourcePermission:
+def _deserialize_json(data: str) -> ResourcePermission:
     return cast(ResourcePermission, data)

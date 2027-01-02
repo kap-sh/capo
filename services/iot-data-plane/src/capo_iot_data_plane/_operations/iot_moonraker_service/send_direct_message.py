@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ForbiddenException":
-            raise capo_iot_data_plane.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_iot_data_plane.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "GatewayTimeoutException":
-            raise capo_iot_data_plane.errors.gateway_timeout_exception.GatewayTimeoutException.from_json(
+            raise capo_iot_data_plane.errors.gateway_timeout_exception.GatewayTimeoutException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_iot_data_plane.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot_data_plane.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot_data_plane.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot_data_plane.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "RequestEntityTooLargeException":
-            raise capo_iot_data_plane.errors.request_entity_too_large_exception.RequestEntityTooLargeException.from_json(
+            raise capo_iot_data_plane.errors.request_entity_too_large_exception.RequestEntityTooLargeException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot_data_plane.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot_data_plane.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_data_plane.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_data_plane.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_iot_data_plane.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_iot_data_plane.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse:
-    out: capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse = capo_iot_data_plane.types.send_direct_message_response.deserialize_json(
+    out: capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse = capo_iot_data_plane.types.send_direct_message_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -86,7 +86,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse:
-    out: capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse = capo_iot_data_plane.types.send_direct_message_response.deserialize_json(
+    out: capo_iot_data_plane.types.send_direct_message_response.SendDirectMessageResponse = capo_iot_data_plane.types.send_direct_message_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -157,7 +157,7 @@ def build_request(
         )
     if "payload_format_indicator" in input_:
         headers["x-amz-mqtt5-payload-format-indicator"] = (
-            capo_iot_data_plane.types.payload_format_indicator.serialize_json(
+            capo_iot_data_plane.types.payload_format_indicator._serialize_json(
                 input_["payload_format_indicator"]
             )
         )

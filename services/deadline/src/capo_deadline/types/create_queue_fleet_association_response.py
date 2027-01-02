@@ -8,6 +8,6 @@ class CreateQueueFleetAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateQueueFleetAssociationResponse:
+def _deserialize_json(data: dict) -> CreateQueueFleetAssociationResponse:
     out: CreateQueueFleetAssociationResponse = {}  # type: ignore[typeddict-item]
     return out

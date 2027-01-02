@@ -9,7 +9,7 @@ ResultsByTime: TypeAlias = list["capo_cost_explorer.types.result_by_time.ResultB
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResultsByTime:
+def _deserialize_aws_json_1_1(data: list) -> ResultsByTime:
     import capo_cost_explorer.types.result_by_time
 
     out: ResultsByTime = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ResultsByTime:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.result_by_time.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.result_by_time._deserialize_aws_json_1_1(item)
         )
     return out

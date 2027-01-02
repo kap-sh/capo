@@ -52,7 +52,7 @@ ModifyAccountVpcEncryptionControlRequest = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyAccountVpcEncryptionControlRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -63,19 +63,19 @@ def serialize_ec2_query(
     if "mode" in value:
         import capo_ec2.types.account_vpc_encryption_control_mode
 
-        capo_ec2.types.account_vpc_encryption_control_mode.serialize_ec2_query(
+        capo_ec2.types.account_vpc_encryption_control_mode._serialize_ec2_query(
             value["mode"], pairs, f"{key_prefix}Mode"
         )
     if "internet_gateway" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["internet_gateway"], pairs, f"{key_prefix}InternetGateway"
         )
     if "egress_only_internet_gateway" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["egress_only_internet_gateway"],
             pairs,
             f"{key_prefix}EgressOnlyInternetGateway",
@@ -83,13 +83,13 @@ def serialize_ec2_query(
     if "nat_gateway" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["nat_gateway"], pairs, f"{key_prefix}NatGateway"
         )
     if "virtual_private_gateway" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["virtual_private_gateway"],
             pairs,
             f"{key_prefix}VirtualPrivateGateway",
@@ -97,36 +97,36 @@ def serialize_ec2_query(
     if "vpc_peering" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["vpc_peering"], pairs, f"{key_prefix}VpcPeering"
         )
     if "lambda" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["lambda"], pairs, f"{key_prefix}Lambda"
         )
     if "vpc_lattice" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["vpc_lattice"], pairs, f"{key_prefix}VpcLattice"
         )
     if "elastic_file_system" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["elastic_file_system"], pairs, f"{key_prefix}ElasticFileSystem"
         )
     if "global_accelerator" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["global_accelerator"], pairs, f"{key_prefix}GlobalAccelerator"
         )
     if "api_gateway_v2" in value:
         import capo_ec2.types.vpc_encryption_control_exclusion_state_input
 
-        capo_ec2.types.vpc_encryption_control_exclusion_state_input.serialize_ec2_query(
+        capo_ec2.types.vpc_encryption_control_exclusion_state_input._serialize_ec2_query(
             value["api_gateway_v2"], pairs, f"{key_prefix}ApiGatewayV2"
         )

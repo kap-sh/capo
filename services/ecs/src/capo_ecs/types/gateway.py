@@ -52,7 +52,7 @@ class Gateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Gateway:
+def _deserialize_aws_json_1_1(data: dict) -> Gateway:
     out: Gateway = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> Gateway:
     if data.get("status") is not None:
         import capo_ecs.types.gateway_status
 
-        out["status"] = capo_ecs.types.gateway_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Gateway:
         import capo_ecs.types.gateway_resource_failure_list
 
         out["failures"] = (
-            capo_ecs.types.gateway_resource_failure_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_resource_failure_list._deserialize_aws_json_1_1(
                 data["failures"]
             )
         )
@@ -82,38 +82,38 @@ def deserialize_aws_json_1_1(data: dict) -> Gateway:
         import capo_ecs.types.describe_gateway_configuration
 
         out["configuration"] = (
-            capo_ecs.types.describe_gateway_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.describe_gateway_configuration._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
     if data.get("accessType") is not None:
         import capo_ecs.types.access_type
 
-        out["access_type"] = capo_ecs.types.access_type.deserialize_aws_json_1_1(
+        out["access_type"] = capo_ecs.types.access_type._deserialize_aws_json_1_1(
             data["accessType"]
         )
     if data.get("propagateTags") is not None:
         import capo_ecs.types.propagate_gateway_tags
 
         out["propagate_tags"] = (
-            capo_ecs.types.propagate_gateway_tags.deserialize_aws_json_1_1(
+            capo_ecs.types.propagate_gateway_tags._deserialize_aws_json_1_1(
                 data["propagateTags"]
             )
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out

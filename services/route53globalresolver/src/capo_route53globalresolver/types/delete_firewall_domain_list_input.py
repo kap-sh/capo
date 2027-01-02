@@ -14,6 +14,6 @@ class DeleteFirewallDomainListInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFirewallDomainListInput) -> dict:
+def _serialize_json(value: DeleteFirewallDomainListInput) -> dict:
     out: dict = {}
     return out

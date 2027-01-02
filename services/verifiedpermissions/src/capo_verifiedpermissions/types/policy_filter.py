@@ -28,13 +28,13 @@ class PolicyFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyFilter) -> dict:
+def _serialize_aws_json_1_0(value: PolicyFilter) -> dict:
     out: dict = {}
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_reference
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_reference.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_reference._serialize_aws_json_1_0(
                 value["principal"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: PolicyFilter) -> dict:
         import capo_verifiedpermissions.types.entity_reference
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_reference.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_reference._serialize_aws_json_1_0(
                 value["resource"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: PolicyFilter) -> dict:
         import capo_verifiedpermissions.types.policy_type
 
         out["policyType"] = (
-            capo_verifiedpermissions.types.policy_type.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_type._serialize_aws_json_1_0(
                 value["policy_type"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_aws_json_1_0(value: PolicyFilter) -> dict:
     return out
 
 
-def redact_sensitive(value: PolicyFilter) -> dict[str, Any]:
+def _redact_sensitive(value: PolicyFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_reference
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_reference.redact_sensitive(
+            capo_verifiedpermissions.types.entity_reference._redact_sensitive(
                 value["principal"]
             )
         )
@@ -73,7 +73,7 @@ def redact_sensitive(value: PolicyFilter) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_reference
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_reference.redact_sensitive(
+            capo_verifiedpermissions.types.entity_reference._redact_sensitive(
                 value["resource"]
             )
         )

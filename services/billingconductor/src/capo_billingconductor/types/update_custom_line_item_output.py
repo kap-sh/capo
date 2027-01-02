@@ -44,7 +44,7 @@ class UpdateCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomLineItemOutput:
+def _deserialize_json(data: dict) -> UpdateCustomLineItemOutput:
     out: UpdateCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> UpdateCustomLineItemOutput:
         import capo_billingconductor.types.list_custom_line_item_charge_details
 
         out["charge_details"] = (
-            capo_billingconductor.types.list_custom_line_item_charge_details.deserialize_json(
+            capo_billingconductor.types.list_custom_line_item_charge_details._deserialize_json(
                 data["ChargeDetails"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> UpdateCustomLineItemOutput:
     return out
 
 
-def redact_sensitive(value: UpdateCustomLineItemOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCustomLineItemOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

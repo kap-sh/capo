@@ -9,9 +9,9 @@ ColumnNameList: TypeAlias = list["capo_glue.types.name_string.NameString"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnNameList) -> list:
+def _serialize_aws_json_1_1(value: ColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ColumnNameList:
+def _deserialize_aws_json_1_1(data: list) -> ColumnNameList:
     return [item for item in data if item is not None]

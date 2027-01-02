@@ -17,13 +17,13 @@ class ListCodeInterpretersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeInterpretersResponse:
+def _deserialize_json(data: dict) -> ListCodeInterpretersResponse:
     out: ListCodeInterpretersResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterSummaries") is not None:
         import capo_bedrock_agentcore_control.types.code_interpreter_summaries
 
         out["code_interpreter_summaries"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_summaries.deserialize_json(
+            capo_bedrock_agentcore_control.types.code_interpreter_summaries._deserialize_json(
                 data["codeInterpreterSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListCodeInterpretersResponse:
     return out
 
 
-def redact_sensitive(value: ListCodeInterpretersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListCodeInterpretersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_interpreter_summaries" in value:
         import capo_bedrock_agentcore_control.types.code_interpreter_summaries
 
         out["code_interpreter_summaries"] = (
-            capo_bedrock_agentcore_control.types.code_interpreter_summaries.redact_sensitive(
+            capo_bedrock_agentcore_control.types.code_interpreter_summaries._redact_sensitive(
                 value["code_interpreter_summaries"]
             )
         )

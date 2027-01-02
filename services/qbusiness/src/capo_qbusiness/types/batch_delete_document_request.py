@@ -23,11 +23,11 @@ class BatchDeleteDocumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDocumentRequest) -> dict:
+def _serialize_json(value: BatchDeleteDocumentRequest) -> dict:
     out: dict = {}
     import capo_qbusiness.types.delete_documents
 
-    out["documents"] = capo_qbusiness.types.delete_documents.serialize_json(
+    out["documents"] = capo_qbusiness.types.delete_documents._serialize_json(
         value["documents"]
     )
     if "data_source_sync_id" in value:

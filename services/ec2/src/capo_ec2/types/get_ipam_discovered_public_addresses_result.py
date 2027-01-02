@@ -26,14 +26,14 @@ class GetIpamDiscoveredPublicAddressesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamDiscoveredPublicAddressesResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamDiscoveredPublicAddressesResult:
     out: GetIpamDiscoveredPublicAddressesResult = {}  # type: ignore[typeddict-item]
     child_ipam_discovered_public_addresses = el.find("ipamDiscoveredPublicAddressSet")
     if child_ipam_discovered_public_addresses is not None:
         import capo_ec2.types.ipam_discovered_public_address_set
 
         out["ipam_discovered_public_addresses"] = (
-            capo_ec2.types.ipam_discovered_public_address_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_discovered_public_address_set._deserialize_ec2_query(
                 child_ipam_discovered_public_addresses
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamDiscoveredPublicAddressesResult
         import capo_ec2.types.millisecond_date_time
 
         out["oldest_sample_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_oldest_sample_time
             )
         )

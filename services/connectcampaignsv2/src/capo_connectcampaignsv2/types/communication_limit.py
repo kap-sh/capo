@@ -17,7 +17,7 @@ class CommunicationLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommunicationLimit) -> dict:
+def _serialize_json(value: CommunicationLimit) -> dict:
     out: dict = {}
     out["maxCountPerRecipient"] = value["max_count_per_recipient"]
     out["frequency"] = value["frequency"]
@@ -25,7 +25,7 @@ def serialize_json(value: CommunicationLimit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommunicationLimit:
+def _deserialize_json(data: dict) -> CommunicationLimit:
     out: CommunicationLimit = {}  # type: ignore[typeddict-item]
     if data.get("maxCountPerRecipient") is not None:
         out["max_count_per_recipient"] = data["maxCountPerRecipient"]

@@ -19,13 +19,13 @@ class DBClusterParameterGroupDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterParameterGroupDetails:
+def _deserialize_query(el: Element) -> DBClusterParameterGroupDetails:
     out: DBClusterParameterGroupDetails = {}  # type: ignore[typeddict-item]
     child_parameters = el.find("Parameters")
     if child_parameters is not None:
         import capo_neptune.types.parameters_list
 
-        out["parameters"] = capo_neptune.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_neptune.types.parameters_list._deserialize_query(
             child_parameters
         )
     child_marker = el.find("Marker")

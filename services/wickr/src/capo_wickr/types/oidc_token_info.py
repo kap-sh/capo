@@ -26,7 +26,7 @@ class OidcTokenInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OidcTokenInfo:
+def _deserialize_json(data: dict) -> OidcTokenInfo:
     out: OidcTokenInfo = {}  # type: ignore[typeddict-item]
     if data.get("codeVerifier") is not None:
         out["code_verifier"] = data["codeVerifier"]

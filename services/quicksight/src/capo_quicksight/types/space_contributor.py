@@ -19,7 +19,7 @@ class SpaceContributor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpaceContributor:
+def _deserialize_json(data: dict) -> SpaceContributor:
     out: SpaceContributor = {}  # type: ignore[typeddict-item]
     if data.get("userName") is not None:
         out["user_name"] = data["userName"]

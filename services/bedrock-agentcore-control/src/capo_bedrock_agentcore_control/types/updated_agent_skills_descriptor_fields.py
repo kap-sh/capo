@@ -21,13 +21,13 @@ class UpdatedAgentSkillsDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgentSkillsDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedAgentSkillsDescriptorFields) -> dict:
     out: dict = {}
     if "skill_md" in value:
         import capo_bedrock_agentcore_control.types.updated_skill_md_definition
 
         out["skillMd"] = (
-            capo_bedrock_agentcore_control.types.updated_skill_md_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_skill_md_definition._serialize_json(
                 value["skill_md"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdatedAgentSkillsDescriptorFields) -> dict:
         import capo_bedrock_agentcore_control.types.updated_skill_definition
 
         out["skillDefinition"] = (
-            capo_bedrock_agentcore_control.types.updated_skill_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_skill_definition._serialize_json(
                 value["skill_definition"]
             )
         )

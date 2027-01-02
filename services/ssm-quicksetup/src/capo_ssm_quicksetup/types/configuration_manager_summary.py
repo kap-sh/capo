@@ -27,7 +27,7 @@ class ConfigurationManagerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationManagerSummary:
+def _deserialize_json(data: dict) -> ConfigurationManagerSummary:
     out: ConfigurationManagerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ManagerArn") is not None:
         out["manager_arn"] = data["ManagerArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ConfigurationManagerSummary:
         import capo_ssm_quicksetup.types.status_summaries_list
 
         out["status_summaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.deserialize_json(
+            capo_ssm_quicksetup.types.status_summaries_list._deserialize_json(
                 data["StatusSummaries"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ConfigurationManagerSummary:
         import capo_ssm_quicksetup.types.configuration_definition_summaries_list
 
         out["configuration_definition_summaries"] = (
-            capo_ssm_quicksetup.types.configuration_definition_summaries_list.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_definition_summaries_list._deserialize_json(
                 data["ConfigurationDefinitionSummaries"]
             )
         )

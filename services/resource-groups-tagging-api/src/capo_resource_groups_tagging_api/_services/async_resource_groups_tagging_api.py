@@ -161,7 +161,7 @@ class AsyncResourceGroupsTaggingAPIClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncResourceGroupsTaggingAPIClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -243,7 +243,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReportCreation")
         )
         input_: capo_resource_groups_tagging_api.types.describe_report_creation_input.DescribeReportCreationInput = {}
@@ -328,7 +328,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceSummary")
         )
         input_: capo_resource_groups_tagging_api.types.get_compliance_summary_input.GetComplianceSummaryInput = {}
@@ -479,7 +479,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResources")
         )
         input_: capo_resource_groups_tagging_api.types.get_resources_input.GetResourcesInput = {}
@@ -606,7 +606,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTagKeys")
         )
         input_: capo_resource_groups_tagging_api.types.get_tag_keys_input.GetTagKeysInput = {}
@@ -693,7 +693,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTagValues")
         )
         input_: capo_resource_groups_tagging_api.types.get_tag_values_input.GetTagValuesInput = {
@@ -786,7 +786,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRequiredTags")
         )
         input_: capo_resource_groups_tagging_api.types.list_required_tags_input.ListRequiredTagsInput = {}
@@ -878,7 +878,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReportCreation")
         )
         input_: capo_resource_groups_tagging_api.types.start_report_creation_input.StartReportCreationInput = {
@@ -942,7 +942,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResources")
         )
         input_: capo_resource_groups_tagging_api.types.tag_resources_input.TagResourcesInput = {
@@ -1005,7 +1005,7 @@ class AsyncResourceGroupsTaggingAPIClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResources")
         )
         input_: capo_resource_groups_tagging_api.types.untag_resources_input.UntagResourcesInput = {

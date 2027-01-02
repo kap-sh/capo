@@ -9,5 +9,5 @@ PinBlockPaddingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PinBlockPaddingType) -> str:
+def _serialize_json(value: PinBlockPaddingType) -> str:
     return value

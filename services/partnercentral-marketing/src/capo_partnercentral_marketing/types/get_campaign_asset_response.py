@@ -16,13 +16,13 @@ class GetCampaignAssetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCampaignAssetResponse:
+def _deserialize_cbor(data: dict) -> GetCampaignAssetResponse:
     out: GetCampaignAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Asset") is not None:
         import capo_partnercentral_marketing.types.campaign_asset
 
         out["asset"] = (
-            capo_partnercentral_marketing.types.campaign_asset.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset._deserialize_cbor(
                 data["Asset"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_cbor(data: dict) -> GetCampaignAssetResponse:
     return out
 
 
-def redact_sensitive(value: GetCampaignAssetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCampaignAssetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset" in value:
         import capo_partnercentral_marketing.types.campaign_asset
 
         out["asset"] = (
-            capo_partnercentral_marketing.types.campaign_asset.redact_sensitive(
+            capo_partnercentral_marketing.types.campaign_asset._redact_sensitive(
                 value["asset"]
             )
         )

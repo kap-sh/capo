@@ -19,7 +19,7 @@ class GetTaskRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTaskRequest) -> dict:
+def _serialize_cbor(value: GetTaskRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     out["taskId"] = value["task_id"]

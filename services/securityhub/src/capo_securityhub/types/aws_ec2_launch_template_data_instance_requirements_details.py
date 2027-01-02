@@ -101,13 +101,13 @@ class AwsEc2LaunchTemplateDataInstanceRequirementsDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -> dict:
     out: dict = {}
     if "accelerator_count" in value:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details
 
         out["AcceleratorCount"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details._serialize_json(
                 value["accelerator_count"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["AcceleratorManufacturers"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["accelerator_manufacturers"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["AcceleratorNames"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["accelerator_names"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details
 
         out["AcceleratorTotalMemoryMiB"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details._serialize_json(
                 value["accelerator_total_memory_mi_b"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["AcceleratorTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["accelerator_types"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details
 
         out["BaselineEbsBandwidthMbps"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details._serialize_json(
                 value["baseline_ebs_bandwidth_mbps"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["CpuManufacturers"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["cpu_manufacturers"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["ExcludedInstanceTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["excluded_instance_types"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["InstanceGenerations"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["instance_generations"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.non_empty_string_list
 
         out["LocalStorageTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["local_storage_types"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details
 
         out["MemoryGiBPerVCpu"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details._serialize_json(
                 value["memory_gi_b_per_v_cpu"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details
 
         out["MemoryMiB"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details._serialize_json(
                 value["memory_mi_b"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details
 
         out["NetworkInterfaceCount"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details._serialize_json(
                 value["network_interface_count"]
             )
         )
@@ -227,7 +227,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details
 
         out["TotalLocalStorageGB"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details._serialize_json(
                 value["total_local_storage_gb"]
             )
         )
@@ -235,20 +235,22 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceRequirementsDetails) -
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details
 
         out["VCpuCount"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details._serialize_json(
                 value["v_cpu_count"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirementsDetails:
+def _deserialize_json(
+    data: dict,
+) -> AwsEc2LaunchTemplateDataInstanceRequirementsDetails:
     out: AwsEc2LaunchTemplateDataInstanceRequirementsDetails = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorCount") is not None:
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details
 
         out["accelerator_count"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_count_details._deserialize_json(
                 data["AcceleratorCount"]
             )
         )
@@ -256,7 +258,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["accelerator_manufacturers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AcceleratorManufacturers"]
             )
         )
@@ -264,7 +266,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["accelerator_names"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AcceleratorNames"]
             )
         )
@@ -272,7 +274,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details
 
         out["accelerator_total_memory_mi_b"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_accelerator_total_memory_mi_b_details._deserialize_json(
                 data["AcceleratorTotalMemoryMiB"]
             )
         )
@@ -280,7 +282,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["accelerator_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AcceleratorTypes"]
             )
         )
@@ -290,7 +292,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details
 
         out["baseline_ebs_bandwidth_mbps"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_baseline_ebs_bandwidth_mbps_details._deserialize_json(
                 data["BaselineEbsBandwidthMbps"]
             )
         )
@@ -300,7 +302,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["cpu_manufacturers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["CpuManufacturers"]
             )
         )
@@ -308,7 +310,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["excluded_instance_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ExcludedInstanceTypes"]
             )
         )
@@ -316,7 +318,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["instance_generations"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["InstanceGenerations"]
             )
         )
@@ -326,7 +328,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.non_empty_string_list
 
         out["local_storage_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["LocalStorageTypes"]
             )
         )
@@ -334,7 +336,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details
 
         out["memory_gi_b_per_v_cpu"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_gi_b_per_v_cpu_details._deserialize_json(
                 data["MemoryGiBPerVCpu"]
             )
         )
@@ -342,7 +344,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details
 
         out["memory_mi_b"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_memory_mi_b_details._deserialize_json(
                 data["MemoryMiB"]
             )
         )
@@ -350,7 +352,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details
 
         out["network_interface_count"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_network_interface_count_details._deserialize_json(
                 data["NetworkInterfaceCount"]
             )
         )
@@ -368,7 +370,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details
 
         out["total_local_storage_gb"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_total_local_storage_gb_details._deserialize_json(
                 data["TotalLocalStorageGB"]
             )
         )
@@ -376,7 +378,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataInstanceRequirements
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details
 
         out["v_cpu_count"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_requirements_v_cpu_count_details._deserialize_json(
                 data["VCpuCount"]
             )
         )

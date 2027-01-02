@@ -17,7 +17,7 @@ class StartSingleWirelessDeviceImportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSingleWirelessDeviceImportTaskResponse:
+def _deserialize_json(data: dict) -> StartSingleWirelessDeviceImportTaskResponse:
     out: StartSingleWirelessDeviceImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

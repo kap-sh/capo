@@ -39,7 +39,7 @@ class CreateBrandProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBrandProfileOutput:
+def _deserialize_json(data: dict) -> CreateBrandProfileOutput:
     out: CreateBrandProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("brandProfileId") is not None:
         out["brand_profile_id"] = data["brandProfileId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CreateBrandProfileOutput:
     if data.get("status") is not None:
         import capo_endusermessaging.types.status
 
-        out["status"] = capo_endusermessaging.types.status.deserialize_json(
+        out["status"] = capo_endusermessaging.types.status._deserialize_json(
             data["status"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CreateBrandProfileOutput:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CreateBrandProfileOutput:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

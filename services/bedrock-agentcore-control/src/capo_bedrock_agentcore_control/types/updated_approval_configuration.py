@@ -16,13 +16,13 @@ class UpdatedApprovalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedApprovalConfiguration) -> dict:
+def _serialize_json(value: UpdatedApprovalConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.approval_configuration
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.approval_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.approval_configuration._serialize_json(
                 value["optional_value"]
             )
         )

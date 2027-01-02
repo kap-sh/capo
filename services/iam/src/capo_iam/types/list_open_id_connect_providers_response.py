@@ -18,14 +18,14 @@ class ListOpenIDConnectProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListOpenIDConnectProvidersResponse:
+def _deserialize_query(el: Element) -> ListOpenIDConnectProvidersResponse:
     out: ListOpenIDConnectProvidersResponse = {}  # type: ignore[typeddict-item]
     child_open_id_connect_provider_list = el.find("OpenIDConnectProviderList")
     if child_open_id_connect_provider_list is not None:
         import capo_iam.types.open_id_connect_provider_list_type
 
         out["open_id_connect_provider_list"] = (
-            capo_iam.types.open_id_connect_provider_list_type.deserialize_query(
+            capo_iam.types.open_id_connect_provider_list_type._deserialize_query(
                 child_open_id_connect_provider_list
             )
         )

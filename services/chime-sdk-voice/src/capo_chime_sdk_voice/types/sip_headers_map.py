@@ -12,7 +12,7 @@ SipHeadersMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SipHeadersMap) -> dict:
+def _serialize_json(input_to_serialize: SipHeadersMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

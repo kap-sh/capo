@@ -12,9 +12,9 @@ ICPRecordalStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ICPRecordalStatus:
+def _from_xml_text(text: str) -> ICPRecordalStatus:
     return cast(ICPRecordalStatus, text)
 
 
-def deserialize_xml(el: Element) -> ICPRecordalStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ICPRecordalStatus:
+    return _from_xml_text(el.text or "")

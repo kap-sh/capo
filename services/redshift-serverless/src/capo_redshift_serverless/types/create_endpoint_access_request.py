@@ -28,13 +28,13 @@ class CreateEndpointAccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointAccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEndpointAccessRequest) -> dict:
     out: dict = {}
     out["endpointName"] = value["endpoint_name"]
     import capo_redshift_serverless.types.subnet_id_list
 
     out["subnetIds"] = (
-        capo_redshift_serverless.types.subnet_id_list.serialize_aws_json_1_1(
+        capo_redshift_serverless.types.subnet_id_list._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateEndpointAccessRequest) -> dict:
         import capo_redshift_serverless.types.vpc_security_group_id_list
 
         out["vpcSecurityGroupIds"] = (
-            capo_redshift_serverless.types.vpc_security_group_id_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.vpc_security_group_id_list._serialize_aws_json_1_1(
                 value["vpc_security_group_ids"]
             )
         )

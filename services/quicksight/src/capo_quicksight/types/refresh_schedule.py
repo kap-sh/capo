@@ -28,23 +28,23 @@ class RefreshSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshSchedule) -> dict:
+def _serialize_json(value: RefreshSchedule) -> dict:
     out: dict = {}
     out["ScheduleId"] = value["schedule_id"]
     import capo_quicksight.types.refresh_frequency
 
-    out["ScheduleFrequency"] = capo_quicksight.types.refresh_frequency.serialize_json(
+    out["ScheduleFrequency"] = capo_quicksight.types.refresh_frequency._serialize_json(
         value["schedule_frequency"]
     )
     if "start_after_date_time" in value:
         import capo_quicksight.types.timestamp
 
-        out["StartAfterDateTime"] = capo_quicksight.types.timestamp.serialize_json(
+        out["StartAfterDateTime"] = capo_quicksight.types.timestamp._serialize_json(
             value["start_after_date_time"]
         )
     import capo_quicksight.types.ingestion_type
 
-    out["RefreshType"] = capo_quicksight.types.ingestion_type.serialize_json(
+    out["RefreshType"] = capo_quicksight.types.ingestion_type._serialize_json(
         value["refresh_type"]
     )
     if "arn" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: RefreshSchedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RefreshSchedule:
+def _deserialize_json(data: dict) -> RefreshSchedule:
     out: RefreshSchedule = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleId") is not None:
         out["schedule_id"] = data["ScheduleId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> RefreshSchedule:
         import capo_quicksight.types.refresh_frequency
 
         out["schedule_frequency"] = (
-            capo_quicksight.types.refresh_frequency.deserialize_json(
+            capo_quicksight.types.refresh_frequency._deserialize_json(
                 data["ScheduleFrequency"]
             )
         )
@@ -71,13 +71,15 @@ def deserialize_json(data: dict) -> RefreshSchedule:
     if data.get("StartAfterDateTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["start_after_date_time"] = capo_quicksight.types.timestamp.deserialize_json(
-            data["StartAfterDateTime"]
+        out["start_after_date_time"] = (
+            capo_quicksight.types.timestamp._deserialize_json(
+                data["StartAfterDateTime"]
+            )
         )
     if data.get("RefreshType") is not None:
         import capo_quicksight.types.ingestion_type
 
-        out["refresh_type"] = capo_quicksight.types.ingestion_type.deserialize_json(
+        out["refresh_type"] = capo_quicksight.types.ingestion_type._deserialize_json(
             data["RefreshType"]
         )
     else:

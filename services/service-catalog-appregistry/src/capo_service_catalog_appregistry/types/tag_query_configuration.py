@@ -16,14 +16,14 @@ class TagQueryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagQueryConfiguration) -> dict:
+def _serialize_json(value: TagQueryConfiguration) -> dict:
     out: dict = {}
     if "tag_key" in value:
         out["tagKey"] = value["tag_key"]
     return out
 
 
-def deserialize_json(data: dict) -> TagQueryConfiguration:
+def _deserialize_json(data: dict) -> TagQueryConfiguration:
     out: TagQueryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tagKey") is not None:
         out["tag_key"] = data["tagKey"]

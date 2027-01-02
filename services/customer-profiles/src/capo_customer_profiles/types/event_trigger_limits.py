@@ -19,27 +19,27 @@ class EventTriggerLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTriggerLimits) -> dict:
+def _serialize_json(value: EventTriggerLimits) -> dict:
     out: dict = {}
     if "event_expiration" in value:
         out["EventExpiration"] = value["event_expiration"]
     if "periods" in value:
         import capo_customer_profiles.types.periods
 
-        out["Periods"] = capo_customer_profiles.types.periods.serialize_json(
+        out["Periods"] = capo_customer_profiles.types.periods._serialize_json(
             value["periods"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventTriggerLimits:
+def _deserialize_json(data: dict) -> EventTriggerLimits:
     out: EventTriggerLimits = {}  # type: ignore[typeddict-item]
     if data.get("EventExpiration") is not None:
         out["event_expiration"] = data["EventExpiration"]
     if data.get("Periods") is not None:
         import capo_customer_profiles.types.periods
 
-        out["periods"] = capo_customer_profiles.types.periods.deserialize_json(
+        out["periods"] = capo_customer_profiles.types.periods._deserialize_json(
             data["Periods"]
         )
     return out

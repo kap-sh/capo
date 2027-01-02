@@ -18,7 +18,7 @@ class ContentStopEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentStopEvent:
+def _deserialize_json(data: dict) -> ContentStopEvent:
     out: ContentStopEvent = {}  # type: ignore[typeddict-item]
     if data.get("exitCode") is not None:
         out["exit_code"] = data["exitCode"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> ContentStopEvent:
         import capo_bedrock_agentcore.types.command_execution_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.command_execution_status.deserialize_json(
+            capo_bedrock_agentcore.types.command_execution_status._deserialize_json(
                 data["status"]
             )
         )

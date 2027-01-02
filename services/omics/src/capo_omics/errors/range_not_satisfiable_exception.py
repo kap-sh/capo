@@ -11,7 +11,7 @@ class RangeNotSatisfiableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RangeNotSatisfiableException_:
+def _deserialize_json(data: dict) -> RangeNotSatisfiableException_:
     out: RangeNotSatisfiableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -43,7 +43,7 @@ class RangeNotSatisfiableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "RangeNotSatisfiableException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

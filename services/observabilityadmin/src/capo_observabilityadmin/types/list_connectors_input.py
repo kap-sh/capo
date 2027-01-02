@@ -21,7 +21,7 @@ class ListConnectorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorsInput) -> dict:
+def _serialize_json(value: ListConnectorsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -30,7 +30,7 @@ def serialize_json(value: ListConnectorsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListConnectorsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectorsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

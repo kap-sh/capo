@@ -14,22 +14,22 @@ class AwsJsonSubstitutionCommandPreprocessorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJsonSubstitutionCommandPreprocessorConfig) -> dict:
+def _serialize_json(value: AwsJsonSubstitutionCommandPreprocessorConfig) -> dict:
     out: dict = {}
     import capo_iot.types.output_format
 
-    out["outputFormat"] = capo_iot.types.output_format.serialize_json(
+    out["outputFormat"] = capo_iot.types.output_format._serialize_json(
         value["output_format"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AwsJsonSubstitutionCommandPreprocessorConfig:
+def _deserialize_json(data: dict) -> AwsJsonSubstitutionCommandPreprocessorConfig:
     out: AwsJsonSubstitutionCommandPreprocessorConfig = {}  # type: ignore[typeddict-item]
     if data.get("outputFormat") is not None:
         import capo_iot.types.output_format
 
-        out["output_format"] = capo_iot.types.output_format.deserialize_json(
+        out["output_format"] = capo_iot.types.output_format._deserialize_json(
             data["outputFormat"]
         )
     else:

@@ -32,14 +32,14 @@ class CreateTimelineEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTimelineEventInput) -> dict:
+def _serialize_json(value: CreateTimelineEventInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["incidentRecordArn"] = value["incident_record_arn"]
     import capo_ssm_incidents.types._prelude.timestamp
 
-    out["eventTime"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
+    out["eventTime"] = capo_ssm_incidents.types._prelude.timestamp._serialize_json(
         value["event_time"]
     )
     out["eventType"] = value["event_type"]
@@ -48,7 +48,7 @@ def serialize_json(value: CreateTimelineEventInput) -> dict:
         import capo_ssm_incidents.types.event_reference_list
 
         out["eventReferences"] = (
-            capo_ssm_incidents.types.event_reference_list.serialize_json(
+            capo_ssm_incidents.types.event_reference_list._serialize_json(
                 value["event_references"]
             )
         )

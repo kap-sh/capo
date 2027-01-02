@@ -52,13 +52,13 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelRequest) -> dict:
+def _serialize_json(value: CreateChannelRequest) -> dict:
     out: dict = {}
     out["ChannelName"] = value["channel_name"]
     if "input_type" in value:
         import capo_mediapackagev2.types.input_type
 
-        out["InputType"] = capo_mediapackagev2.types.input_type.serialize_json(
+        out["InputType"] = capo_mediapackagev2.types.input_type._serialize_json(
             value["input_type"]
         )
     if "description" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_mediapackagev2.types.input_switch_configuration
 
         out["InputSwitchConfiguration"] = (
-            capo_mediapackagev2.types.input_switch_configuration.serialize_json(
+            capo_mediapackagev2.types.input_switch_configuration._serialize_json(
                 value["input_switch_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_mediapackagev2.types.output_header_configuration
 
         out["OutputHeaderConfiguration"] = (
-            capo_mediapackagev2.types.output_header_configuration.serialize_json(
+            capo_mediapackagev2.types.output_header_configuration._serialize_json(
                 value["output_header_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_mediapackagev2.types.multiview_configuration
 
         out["MultiviewConfiguration"] = (
-            capo_mediapackagev2.types.multiview_configuration.serialize_json(
+            capo_mediapackagev2.types.multiview_configuration._serialize_json(
                 value["multiview_configuration"]
             )
         )
@@ -91,12 +91,12 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         import capo_mediapackagev2.types.output_locking_mode
 
         out["OutputLockingMode"] = (
-            capo_mediapackagev2.types.output_locking_mode.serialize_json(
+            capo_mediapackagev2.types.output_locking_mode._serialize_json(
                 value["output_locking_mode"]
             )
         )
     if "tags" in value:
         import capo_mediapackagev2.types.tag_map
 
-        out["tags"] = capo_mediapackagev2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_mediapackagev2.types.tag_map._serialize_json(value["tags"])
     return out

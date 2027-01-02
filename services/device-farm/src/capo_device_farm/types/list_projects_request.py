@@ -17,7 +17,7 @@ class ListProjectsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]

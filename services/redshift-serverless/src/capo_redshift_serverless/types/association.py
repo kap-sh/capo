@@ -30,7 +30,7 @@ class Association(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Association:
+def _deserialize_aws_json_1_1(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("customDomainCertificateArn") is not None:
         out["custom_domain_certificate_arn"] = data["customDomainCertificateArn"]

@@ -16,13 +16,13 @@ class UpdatedAgentSkillsSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgentSkillsSourceConfiguration) -> dict:
+def _serialize_json(value: UpdatedAgentSkillsSourceConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.agent_skills_source_configuration
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.agent_skills_source_configuration.serialize_json(
+            capo_agent_registry_control.types.agent_skills_source_configuration._serialize_json(
                 value["optional_value"]
             )
         )

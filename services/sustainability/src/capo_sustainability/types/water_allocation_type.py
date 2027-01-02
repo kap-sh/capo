@@ -7,9 +7,9 @@ WaterAllocationType: TypeAlias = Literal["TOTAL_WATER_WITHDRAWALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterAllocationType) -> str:
+def _serialize_json(value: WaterAllocationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WaterAllocationType:
+def _deserialize_json(data: str) -> WaterAllocationType:
     return cast(WaterAllocationType, data)

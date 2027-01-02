@@ -17,13 +17,13 @@ class GetManagedRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetManagedRuleSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetManagedRuleSetResponse:
     out: GetManagedRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRuleSet") is not None:
         import capo_wafv2.types.managed_rule_set
 
         out["managed_rule_set"] = (
-            capo_wafv2.types.managed_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_set._deserialize_aws_json_1_1(
                 data["ManagedRuleSet"]
             )
         )

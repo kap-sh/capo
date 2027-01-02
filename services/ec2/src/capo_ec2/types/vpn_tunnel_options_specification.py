@@ -88,7 +88,7 @@ class VpnTunnelOptionsSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VpnTunnelOptionsSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -142,7 +142,7 @@ def serialize_ec2_query(
     if "phase1_encryption_algorithms" in value:
         import capo_ec2.types.phase1_encryption_algorithms_request_list
 
-        capo_ec2.types.phase1_encryption_algorithms_request_list.serialize_ec2_query(
+        capo_ec2.types.phase1_encryption_algorithms_request_list._serialize_ec2_query(
             value["phase1_encryption_algorithms"],
             pairs,
             f"{key_prefix}Phase1EncryptionAlgorithm",
@@ -150,7 +150,7 @@ def serialize_ec2_query(
     if "phase2_encryption_algorithms" in value:
         import capo_ec2.types.phase2_encryption_algorithms_request_list
 
-        capo_ec2.types.phase2_encryption_algorithms_request_list.serialize_ec2_query(
+        capo_ec2.types.phase2_encryption_algorithms_request_list._serialize_ec2_query(
             value["phase2_encryption_algorithms"],
             pairs,
             f"{key_prefix}Phase2EncryptionAlgorithm",
@@ -158,7 +158,7 @@ def serialize_ec2_query(
     if "phase1_integrity_algorithms" in value:
         import capo_ec2.types.phase1_integrity_algorithms_request_list
 
-        capo_ec2.types.phase1_integrity_algorithms_request_list.serialize_ec2_query(
+        capo_ec2.types.phase1_integrity_algorithms_request_list._serialize_ec2_query(
             value["phase1_integrity_algorithms"],
             pairs,
             f"{key_prefix}Phase1IntegrityAlgorithm",
@@ -166,7 +166,7 @@ def serialize_ec2_query(
     if "phase2_integrity_algorithms" in value:
         import capo_ec2.types.phase2_integrity_algorithms_request_list
 
-        capo_ec2.types.phase2_integrity_algorithms_request_list.serialize_ec2_query(
+        capo_ec2.types.phase2_integrity_algorithms_request_list._serialize_ec2_query(
             value["phase2_integrity_algorithms"],
             pairs,
             f"{key_prefix}Phase2IntegrityAlgorithm",
@@ -174,19 +174,19 @@ def serialize_ec2_query(
     if "phase1_dh_group_numbers" in value:
         import capo_ec2.types.phase1_dh_group_numbers_request_list
 
-        capo_ec2.types.phase1_dh_group_numbers_request_list.serialize_ec2_query(
+        capo_ec2.types.phase1_dh_group_numbers_request_list._serialize_ec2_query(
             value["phase1_dh_group_numbers"], pairs, f"{key_prefix}Phase1DHGroupNumber"
         )
     if "phase2_dh_group_numbers" in value:
         import capo_ec2.types.phase2_dh_group_numbers_request_list
 
-        capo_ec2.types.phase2_dh_group_numbers_request_list.serialize_ec2_query(
+        capo_ec2.types.phase2_dh_group_numbers_request_list._serialize_ec2_query(
             value["phase2_dh_group_numbers"], pairs, f"{key_prefix}Phase2DHGroupNumber"
         )
     if "ike_versions" in value:
         import capo_ec2.types.ike_versions_request_list
 
-        capo_ec2.types.ike_versions_request_list.serialize_ec2_query(
+        capo_ec2.types.ike_versions_request_list._serialize_ec2_query(
             value["ike_versions"], pairs, f"{key_prefix}IKEVersion"
         )
     if "startup_action" in value:
@@ -194,7 +194,7 @@ def serialize_ec2_query(
     if "log_options" in value:
         import capo_ec2.types.vpn_tunnel_log_options_specification
 
-        capo_ec2.types.vpn_tunnel_log_options_specification.serialize_ec2_query(
+        capo_ec2.types.vpn_tunnel_log_options_specification._serialize_ec2_query(
             value["log_options"], pairs, f"{key_prefix}LogOptions"
         )
     if "enable_tunnel_lifecycle_control" in value:
@@ -207,7 +207,7 @@ def serialize_ec2_query(
     if "phase1_additional_key_exchanges" in value:
         import capo_ec2.types.additional_key_exchanges_request_specification
 
-        capo_ec2.types.additional_key_exchanges_request_specification.serialize_ec2_query(
+        capo_ec2.types.additional_key_exchanges_request_specification._serialize_ec2_query(
             value["phase1_additional_key_exchanges"],
             pairs,
             f"{key_prefix}Phase1AdditionalKeyExchange",
@@ -215,14 +215,14 @@ def serialize_ec2_query(
     if "phase2_additional_key_exchanges" in value:
         import capo_ec2.types.additional_key_exchanges_request_specification
 
-        capo_ec2.types.additional_key_exchanges_request_specification.serialize_ec2_query(
+        capo_ec2.types.additional_key_exchanges_request_specification._serialize_ec2_query(
             value["phase2_additional_key_exchanges"],
             pairs,
             f"{key_prefix}Phase2AdditionalKeyExchange",
         )
 
 
-def redact_sensitive(value: VpnTunnelOptionsSpecification) -> dict[str, Any]:
+def _redact_sensitive(value: VpnTunnelOptionsSpecification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pre_shared_key" in value:
         out["pre_shared_key"] = "*** Sensitive Data Redacted ***"

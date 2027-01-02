@@ -23,7 +23,7 @@ class SearchThingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchThingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchThingsRequest) -> dict:
     out: dict = {}
     out["entityId"] = value["entity_id"]
     if "next_token" in value:

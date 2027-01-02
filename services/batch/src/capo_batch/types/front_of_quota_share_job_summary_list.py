@@ -11,7 +11,7 @@ FrontOfQuotaShareJobSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FrontOfQuotaShareJobSummaryList:
+def _deserialize_json(data: list) -> FrontOfQuotaShareJobSummaryList:
     import capo_batch.types.front_of_quota_share_job_summary
 
     out: FrontOfQuotaShareJobSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FrontOfQuotaShareJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.front_of_quota_share_job_summary.deserialize_json(item)
+            capo_batch.types.front_of_quota_share_job_summary._deserialize_json(item)
         )
     return out

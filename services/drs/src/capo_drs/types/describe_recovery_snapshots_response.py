@@ -17,12 +17,12 @@ class DescribeRecoverySnapshotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRecoverySnapshotsResponse:
+def _deserialize_json(data: dict) -> DescribeRecoverySnapshotsResponse:
     out: DescribeRecoverySnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_drs.types.recovery_snapshots_list
 
-        out["items"] = capo_drs.types.recovery_snapshots_list.deserialize_json(
+        out["items"] = capo_drs.types.recovery_snapshots_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

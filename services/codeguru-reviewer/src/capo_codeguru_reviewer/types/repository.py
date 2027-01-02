@@ -27,13 +27,13 @@ class Repository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Repository) -> dict:
+def _serialize_json(value: Repository) -> dict:
     out: dict = {}
     if "code_commit" in value:
         import capo_codeguru_reviewer.types.code_commit_repository
 
         out["CodeCommit"] = (
-            capo_codeguru_reviewer.types.code_commit_repository.serialize_json(
+            capo_codeguru_reviewer.types.code_commit_repository._serialize_json(
                 value["code_commit"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: Repository) -> dict:
         import capo_codeguru_reviewer.types.third_party_source_repository
 
         out["Bitbucket"] = (
-            capo_codeguru_reviewer.types.third_party_source_repository.serialize_json(
+            capo_codeguru_reviewer.types.third_party_source_repository._serialize_json(
                 value["bitbucket"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: Repository) -> dict:
         import capo_codeguru_reviewer.types.third_party_source_repository
 
         out["GitHubEnterpriseServer"] = (
-            capo_codeguru_reviewer.types.third_party_source_repository.serialize_json(
+            capo_codeguru_reviewer.types.third_party_source_repository._serialize_json(
                 value["git_hub_enterprise_server"]
             )
         )
     if "s3_bucket" in value:
         import capo_codeguru_reviewer.types.s3_repository
 
-        out["S3Bucket"] = capo_codeguru_reviewer.types.s3_repository.serialize_json(
+        out["S3Bucket"] = capo_codeguru_reviewer.types.s3_repository._serialize_json(
             value["s3_bucket"]
         )
     return out

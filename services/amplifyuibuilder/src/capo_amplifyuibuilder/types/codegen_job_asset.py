@@ -9,7 +9,7 @@ class CodegenJobAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodegenJobAsset:
+def _deserialize_json(data: dict) -> CodegenJobAsset:
     out: CodegenJobAsset = {}  # type: ignore[typeddict-item]
     if data.get("downloadUrl") is not None:
         out["download_url"] = data["downloadUrl"]

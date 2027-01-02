@@ -9,18 +9,18 @@ ParameterList: TypeAlias = list["capo_ssm.types.parameter.Parameter"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ParameterList:
+def _deserialize_aws_json_1_1(data: list) -> ParameterList:
     import capo_ssm.types.parameter
 
     out: ParameterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.parameter.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.parameter._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: ParameterList) -> list[Any]:
+def _redact_sensitive(value: ParameterList) -> list[Any]:
     import capo_ssm.types.parameter
 
-    return [capo_ssm.types.parameter.redact_sensitive(item) for item in value]
+    return [capo_ssm.types.parameter._redact_sensitive(item) for item in value]

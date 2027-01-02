@@ -19,32 +19,32 @@ class AssetBundleImportJobAnalysisOverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobAnalysisOverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobAnalysisOverridePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["AnalysisIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["analysis_ids"]
         )
     )
     import capo_quicksight.types.asset_bundle_resource_permissions
 
     out["Permissions"] = (
-        capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+        capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
             value["permissions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobAnalysisOverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobAnalysisOverridePermissions:
     out: AssetBundleImportJobAnalysisOverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["analysis_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["AnalysisIds"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobAnalysisOverridePermissi
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

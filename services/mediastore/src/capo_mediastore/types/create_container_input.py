@@ -17,13 +17,13 @@ class CreateContainerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateContainerInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     if "tags" in value:
         import capo_mediastore.types.tag_list
 
-        out["Tags"] = capo_mediastore.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_mediastore.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -21,13 +21,13 @@ class ListAutomationEventSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventSummariesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAutomationEventSummariesResponse:
     out: ListAutomationEventSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEventSummaries") is not None:
         import capo_compute_optimizer_automation.types.automation_event_summary_list
 
         out["automation_event_summaries"] = (
-            capo_compute_optimizer_automation.types.automation_event_summary_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.automation_event_summary_list._deserialize_aws_json_1_0(
                 data["automationEventSummaries"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventSummariesResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAutomationEventSummariesResponse:
+def _deserialize_cbor(data: dict) -> ListAutomationEventSummariesResponse:
     out: ListAutomationEventSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEventSummaries") is not None:
         import capo_compute_optimizer_automation.types.automation_event_summary_list
 
         out["automation_event_summaries"] = (
-            capo_compute_optimizer_automation.types.automation_event_summary_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.automation_event_summary_list._deserialize_cbor(
                 data["automationEventSummaries"]
             )
         )

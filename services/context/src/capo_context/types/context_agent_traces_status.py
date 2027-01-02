@@ -9,9 +9,9 @@ ContextAgentTracesStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContextAgentTracesStatus) -> str:
+def _serialize_cbor(value: ContextAgentTracesStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ContextAgentTracesStatus:
+def _deserialize_cbor(data: str) -> ContextAgentTracesStatus:
     return cast(ContextAgentTracesStatus, data)

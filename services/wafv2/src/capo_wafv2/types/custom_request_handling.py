@@ -14,23 +14,23 @@ class CustomRequestHandling(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRequestHandling) -> dict:
+def _serialize_aws_json_1_1(value: CustomRequestHandling) -> dict:
     out: dict = {}
     import capo_wafv2.types.custom_http_headers
 
-    out["InsertHeaders"] = capo_wafv2.types.custom_http_headers.serialize_aws_json_1_1(
+    out["InsertHeaders"] = capo_wafv2.types.custom_http_headers._serialize_aws_json_1_1(
         value["insert_headers"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomRequestHandling:
+def _deserialize_aws_json_1_1(data: dict) -> CustomRequestHandling:
     out: CustomRequestHandling = {}  # type: ignore[typeddict-item]
     if data.get("InsertHeaders") is not None:
         import capo_wafv2.types.custom_http_headers
 
         out["insert_headers"] = (
-            capo_wafv2.types.custom_http_headers.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_http_headers._deserialize_aws_json_1_1(
                 data["InsertHeaders"]
             )
         )

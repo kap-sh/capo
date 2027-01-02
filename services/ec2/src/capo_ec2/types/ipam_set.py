@@ -11,19 +11,19 @@ IpamSet: TypeAlias = list["capo_ec2.types.ipam.Ipam"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamSet:
+def _deserialize_ec2_query(el: Element) -> IpamSet:
     import capo_ec2.types.ipam
 
     out: IpamSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipam.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamSet:
     import capo_ec2.types.ipam
 
     out: IpamSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipam.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam._deserialize_ec2_query(child))
     return out

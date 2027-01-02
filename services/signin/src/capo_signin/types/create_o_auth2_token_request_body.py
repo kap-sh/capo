@@ -29,7 +29,7 @@ class CreateOAuth2TokenRequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenRequestBody) -> dict:
+def _serialize_json(value: CreateOAuth2TokenRequestBody) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["grantType"] = value["grant_type"]
@@ -44,7 +44,7 @@ def serialize_json(value: CreateOAuth2TokenRequestBody) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateOAuth2TokenRequestBody) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOAuth2TokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refresh_token" in value:
         out["refresh_token"] = "*** Sensitive Data Redacted ***"

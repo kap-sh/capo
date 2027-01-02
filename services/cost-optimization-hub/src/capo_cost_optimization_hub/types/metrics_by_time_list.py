@@ -11,7 +11,7 @@ MetricsByTimeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricsByTimeList:
+def _deserialize_aws_json_1_0(data: list) -> MetricsByTimeList:
     import capo_cost_optimization_hub.types.metrics_by_time
 
     out: MetricsByTimeList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> MetricsByTimeList:
         if item is None:
             continue
         out.append(
-            capo_cost_optimization_hub.types.metrics_by_time.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.metrics_by_time._deserialize_aws_json_1_0(
                 item
             )
         )

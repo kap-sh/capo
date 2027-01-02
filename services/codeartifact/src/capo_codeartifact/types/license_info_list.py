@@ -9,12 +9,12 @@ LicenseInfoList: TypeAlias = list["capo_codeartifact.types.license_info.LicenseI
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LicenseInfoList:
+def _deserialize_json(data: list) -> LicenseInfoList:
     import capo_codeartifact.types.license_info
 
     out: LicenseInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeartifact.types.license_info.deserialize_json(item))
+        out.append(capo_codeartifact.types.license_info._deserialize_json(item))
     return out

@@ -9,5 +9,5 @@ TimeOrdering: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeOrdering) -> str:
+def _serialize_json(value: TimeOrdering) -> str:
     return value

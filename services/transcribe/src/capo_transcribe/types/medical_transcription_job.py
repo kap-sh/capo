@@ -68,7 +68,7 @@ class MedicalTranscriptionJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
+def _deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
     out: MedicalTranscriptionJob = {}  # type: ignore[typeddict-item]
     if data.get("MedicalTranscriptionJobName") is not None:
         out["medical_transcription_job_name"] = data["MedicalTranscriptionJobName"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.transcription_job_status
 
         out["transcription_job_status"] = (
-            capo_transcribe.types.transcription_job_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcription_job_status._deserialize_aws_json_1_1(
                 data["TranscriptionJobStatus"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -94,41 +94,43 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.media_format
 
         out["media_format"] = (
-            capo_transcribe.types.media_format.deserialize_aws_json_1_1(
+            capo_transcribe.types.media_format._deserialize_aws_json_1_1(
                 data["MediaFormat"]
             )
         )
     if data.get("Media") is not None:
         import capo_transcribe.types.media
 
-        out["media"] = capo_transcribe.types.media.deserialize_aws_json_1_1(
+        out["media"] = capo_transcribe.types.media._deserialize_aws_json_1_1(
             data["Media"]
         )
     if data.get("Transcript") is not None:
         import capo_transcribe.types.medical_transcript
 
         out["transcript"] = (
-            capo_transcribe.types.medical_transcript.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_transcript._deserialize_aws_json_1_1(
                 data["Transcript"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
         out["completion_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -138,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.medical_transcription_setting
 
         out["settings"] = (
-            capo_transcribe.types.medical_transcription_setting.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_transcription_setting._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )
@@ -146,31 +148,31 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.medical_content_identification_type
 
         out["content_identification_type"] = (
-            capo_transcribe.types.medical_content_identification_type.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_content_identification_type._deserialize_aws_json_1_1(
                 data["ContentIdentificationType"]
             )
         )
     if data.get("Specialty") is not None:
         import capo_transcribe.types.specialty
 
-        out["specialty"] = capo_transcribe.types.specialty.deserialize_aws_json_1_1(
+        out["specialty"] = capo_transcribe.types.specialty._deserialize_aws_json_1_1(
             data["Specialty"]
         )
     if data.get("Type") is not None:
         import capo_transcribe.types.type
 
-        out["type"] = capo_transcribe.types.type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_transcribe.types.type._deserialize_aws_json_1_1(data["Type"])
     if data.get("Tags") is not None:
         import capo_transcribe.types.tag_list
 
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_transcribe.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
+def _deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
     out: MedicalTranscriptionJob = {}  # type: ignore[typeddict-item]
     if data.get("MedicalTranscriptionJobName") is not None:
         out["medical_transcription_job_name"] = data["MedicalTranscriptionJobName"]
@@ -178,14 +180,14 @@ def deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.transcription_job_status
 
         out["transcription_job_status"] = (
-            capo_transcribe.types.transcription_job_status.deserialize_cbor(
+            capo_transcribe.types.transcription_job_status._deserialize_cbor(
                 data["TranscriptionJobStatus"]
             )
         )
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("MediaSampleRateHertz") is not None:
@@ -193,35 +195,35 @@ def deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
     if data.get("MediaFormat") is not None:
         import capo_transcribe.types.media_format
 
-        out["media_format"] = capo_transcribe.types.media_format.deserialize_cbor(
+        out["media_format"] = capo_transcribe.types.media_format._deserialize_cbor(
             data["MediaFormat"]
         )
     if data.get("Media") is not None:
         import capo_transcribe.types.media
 
-        out["media"] = capo_transcribe.types.media.deserialize_cbor(data["Media"])
+        out["media"] = capo_transcribe.types.media._deserialize_cbor(data["Media"])
     if data.get("Transcript") is not None:
         import capo_transcribe.types.medical_transcript
 
-        out["transcript"] = capo_transcribe.types.medical_transcript.deserialize_cbor(
+        out["transcript"] = capo_transcribe.types.medical_transcript._deserialize_cbor(
             data["Transcript"]
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["completion_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["completion_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CompletionTime"]
         )
     if data.get("FailureReason") is not None:
@@ -230,7 +232,7 @@ def deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.medical_transcription_setting
 
         out["settings"] = (
-            capo_transcribe.types.medical_transcription_setting.deserialize_cbor(
+            capo_transcribe.types.medical_transcription_setting._deserialize_cbor(
                 data["Settings"]
             )
         )
@@ -238,22 +240,22 @@ def deserialize_cbor(data: dict) -> MedicalTranscriptionJob:
         import capo_transcribe.types.medical_content_identification_type
 
         out["content_identification_type"] = (
-            capo_transcribe.types.medical_content_identification_type.deserialize_cbor(
+            capo_transcribe.types.medical_content_identification_type._deserialize_cbor(
                 data["ContentIdentificationType"]
             )
         )
     if data.get("Specialty") is not None:
         import capo_transcribe.types.specialty
 
-        out["specialty"] = capo_transcribe.types.specialty.deserialize_cbor(
+        out["specialty"] = capo_transcribe.types.specialty._deserialize_cbor(
             data["Specialty"]
         )
     if data.get("Type") is not None:
         import capo_transcribe.types.type
 
-        out["type"] = capo_transcribe.types.type.deserialize_cbor(data["Type"])
+        out["type"] = capo_transcribe.types.type._deserialize_cbor(data["Type"])
     if data.get("Tags") is not None:
         import capo_transcribe.types.tag_list
 
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_transcribe.types.tag_list._deserialize_cbor(data["Tags"])
     return out

@@ -26,7 +26,7 @@ class PredictedItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictedItem:
+def _deserialize_json(data: dict) -> PredictedItem:
     out: PredictedItem = {}  # type: ignore[typeddict-item]
     if data.get("itemId") is not None:
         out["item_id"] = data["itemId"]
@@ -37,19 +37,19 @@ def deserialize_json(data: dict) -> PredictedItem:
     if data.get("metadata") is not None:
         import capo_personalize_runtime.types.metadata
 
-        out["metadata"] = capo_personalize_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_personalize_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("reason") is not None:
         import capo_personalize_runtime.types.reason_list
 
-        out["reason"] = capo_personalize_runtime.types.reason_list.deserialize_json(
+        out["reason"] = capo_personalize_runtime.types.reason_list._deserialize_json(
             data["reason"]
         )
     return out
 
 
-def redact_sensitive(value: PredictedItem) -> dict[str, Any]:
+def _redact_sensitive(value: PredictedItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

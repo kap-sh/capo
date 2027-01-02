@@ -28,7 +28,7 @@ class IndexConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IndexConfigurationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> IndexConfigurationSummary:
     out: IndexConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> IndexConfigurationSummary:
     if data.get("Edition") is not None:
         import capo_kendra.types.index_edition
 
-        out["edition"] = capo_kendra.types.index_edition.deserialize_aws_json_1_1(
+        out["edition"] = capo_kendra.types.index_edition._deserialize_aws_json_1_1(
             data["Edition"]
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexConfigurationSummary:
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexConfigurationSummary:
     if data.get("Status") is not None:
         import capo_kendra.types.index_status
 
-        out["status"] = capo_kendra.types.index_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.index_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:

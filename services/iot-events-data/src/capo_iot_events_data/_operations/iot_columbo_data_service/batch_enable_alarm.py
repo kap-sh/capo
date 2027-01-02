@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot_events_data.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot_events_data.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot_events_data.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot_events_data.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot_events_data.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot_events_data.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_events_data.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_events_data.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse:
-    out: capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse = capo_iot_events_data.types.batch_enable_alarm_response.deserialize_json(
+    out: capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse = capo_iot_events_data.types.batch_enable_alarm_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse:
-    out: capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse = capo_iot_events_data.types.batch_enable_alarm_response.deserialize_json(
+    out: capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse = capo_iot_events_data.types.batch_enable_alarm_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot_events_data.types.batch_enable_alarm_request.serialize_json(input_),
+        capo_iot_events_data.types.batch_enable_alarm_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

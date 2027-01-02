@@ -21,14 +21,14 @@ class PutEnforcedGuardrailConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutEnforcedGuardrailConfigurationResponse:
+def _deserialize_json(data: dict) -> PutEnforcedGuardrailConfigurationResponse:
     out: PutEnforcedGuardrailConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:
         out["config_id"] = data["configId"]
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:

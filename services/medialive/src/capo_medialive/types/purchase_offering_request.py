@@ -31,7 +31,7 @@ class PurchaseOfferingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOfferingRequest) -> dict:
+def _serialize_json(value: PurchaseOfferingRequest) -> dict:
     out: dict = {}
     if "count" in value:
         out["count"] = value["count"]
@@ -40,7 +40,7 @@ def serialize_json(value: PurchaseOfferingRequest) -> dict:
     if "renewal_settings" in value:
         import capo_medialive.types.renewal_settings
 
-        out["renewalSettings"] = capo_medialive.types.renewal_settings.serialize_json(
+        out["renewalSettings"] = capo_medialive.types.renewal_settings._serialize_json(
             value["renewal_settings"]
         )
     if "request_id" in value:
@@ -50,5 +50,5 @@ def serialize_json(value: PurchaseOfferingRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

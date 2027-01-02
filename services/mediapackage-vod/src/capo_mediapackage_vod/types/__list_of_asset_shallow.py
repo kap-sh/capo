@@ -11,12 +11,12 @@ __listOfAssetShallow: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAssetShallow:
+def _deserialize_json(data: list) -> __listOfAssetShallow:
     import capo_mediapackage_vod.types.asset_shallow
 
     out: __listOfAssetShallow = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage_vod.types.asset_shallow.deserialize_json(item))
+        out.append(capo_mediapackage_vod.types.asset_shallow._deserialize_json(item))
     return out

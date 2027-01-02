@@ -17,13 +17,13 @@ class CreateGroupResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateGroupResponse:
+def _deserialize_query(el: Element) -> CreateGroupResponse:
     out: CreateGroupResponse = {}  # type: ignore[typeddict-item]
     child_group = el.find("Group")
     if child_group is not None:
         import capo_iam.types.group
 
-        out["group"] = capo_iam.types.group.deserialize_query(child_group)
+        out["group"] = capo_iam.types.group._deserialize_query(child_group)
     else:
         raise DeserializationError("CreateGroupResponse.group required")
     return out

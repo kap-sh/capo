@@ -16,23 +16,23 @@ class EntityResolutionConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityResolutionConfig) -> dict:
+def _serialize_cbor(value: EntityResolutionConfig) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_context.types.entity_resolution_status
 
-        out["status"] = capo_context.types.entity_resolution_status.serialize_cbor(
+        out["status"] = capo_context.types.entity_resolution_status._serialize_cbor(
             value["status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityResolutionConfig:
+def _deserialize_cbor(data: dict) -> EntityResolutionConfig:
     out: EntityResolutionConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_context.types.entity_resolution_status
 
-        out["status"] = capo_context.types.entity_resolution_status.deserialize_cbor(
+        out["status"] = capo_context.types.entity_resolution_status._deserialize_cbor(
             data["status"]
         )
     return out

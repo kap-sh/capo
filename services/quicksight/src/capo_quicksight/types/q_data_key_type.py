@@ -9,5 +9,5 @@ QDataKeyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QDataKeyType:
+def _deserialize_json(data: str) -> QDataKeyType:
     return cast(QDataKeyType, data)

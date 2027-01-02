@@ -14,13 +14,13 @@ class PollForTaskOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PollForTaskOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PollForTaskOutput:
     out: PollForTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskObject") is not None:
         import capo_data_pipeline.types.task_object
 
         out["task_object"] = (
-            capo_data_pipeline.types.task_object.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.task_object._deserialize_aws_json_1_1(
                 data["taskObject"]
             )
         )

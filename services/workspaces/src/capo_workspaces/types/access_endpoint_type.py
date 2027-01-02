@@ -6,18 +6,18 @@ AccessEndpointType: TypeAlias = Literal["STREAMING_WSP",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessEndpointType) -> str:
+def _serialize_aws_json_1_1(value: AccessEndpointType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AccessEndpointType:
+def _deserialize_aws_json_1_1(data: str) -> AccessEndpointType:
     return cast(AccessEndpointType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessEndpointType) -> str:
+def _serialize_cbor(value: AccessEndpointType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AccessEndpointType:
+def _deserialize_cbor(data: str) -> AccessEndpointType:
     return cast(AccessEndpointType, data)

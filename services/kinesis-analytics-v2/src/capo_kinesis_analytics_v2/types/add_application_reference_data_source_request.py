@@ -24,14 +24,14 @@ class AddApplicationReferenceDataSourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddApplicationReferenceDataSourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddApplicationReferenceDataSourceRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]
     import capo_kinesis_analytics_v2.types.reference_data_source
 
     out["ReferenceDataSource"] = (
-        capo_kinesis_analytics_v2.types.reference_data_source.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.reference_data_source._serialize_aws_json_1_1(
             value["reference_data_source"]
         )
     )

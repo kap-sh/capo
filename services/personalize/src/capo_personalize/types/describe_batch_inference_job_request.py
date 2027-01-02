@@ -14,7 +14,7 @@ class DescribeBatchInferenceJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBatchInferenceJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBatchInferenceJobRequest) -> dict:
     out: dict = {}
     out["batchInferenceJobArn"] = value["batch_inference_job_arn"]
     return out

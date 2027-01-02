@@ -21,7 +21,7 @@ class DescribeScheduledInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeScheduledInstancesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeScheduledInstancesResult:
     out: DescribeScheduledInstancesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeScheduledInstancesResult:
         import capo_ec2.types.scheduled_instance_set
 
         out["scheduled_instance_set"] = (
-            capo_ec2.types.scheduled_instance_set.deserialize_ec2_query(
+            capo_ec2.types.scheduled_instance_set._deserialize_ec2_query(
                 child_scheduled_instance_set
             )
         )

@@ -134,7 +134,7 @@ class OrderableDBInstanceOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableDBInstanceOption:
+def _deserialize_query(el: Element) -> OrderableDBInstanceOption:
     out: OrderableDBInstanceOption = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -156,7 +156,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_rds.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_rds.types.availability_zone_list.deserialize_query(
+            capo_rds.types.availability_zone_list._deserialize_query(
                 child_availability_zones
             )
         )
@@ -251,7 +251,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_rds.types.available_processor_feature_list
 
         out["available_processor_features"] = (
-            capo_rds.types.available_processor_feature_list.deserialize_query(
+            capo_rds.types.available_processor_feature_list._deserialize_query(
                 child_available_processor_features
             )
         )
@@ -260,7 +260,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_rds.types.engine_mode_list
 
         out["supported_engine_modes"] = (
-            capo_rds.types.engine_mode_list.deserialize_query(
+            capo_rds.types.engine_mode_list._deserialize_query(
                 child_supported_engine_modes
             )
         )
@@ -282,7 +282,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_rds.types.activity_stream_mode_list
 
         out["supported_activity_stream_modes"] = (
-            capo_rds.types.activity_stream_mode_list.deserialize_query(
+            capo_rds.types.activity_stream_mode_list._deserialize_query(
                 child_supported_activity_stream_modes
             )
         )
@@ -295,7 +295,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
     if child_supported_network_types is not None:
         import capo_rds.types.string_list
 
-        out["supported_network_types"] = capo_rds.types.string_list.deserialize_query(
+        out["supported_network_types"] = capo_rds.types.string_list._deserialize_query(
             child_supported_network_types
         )
     child_supports_clusters = el.find("SupportsClusters")
@@ -327,7 +327,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_rds.types.available_additional_storage_volumes_option_list
 
         out["available_additional_storage_volumes_options"] = (
-            capo_rds.types.available_additional_storage_volumes_option_list.deserialize_query(
+            capo_rds.types.available_additional_storage_volumes_option_list._deserialize_query(
                 child_available_additional_storage_volumes_options
             )
         )

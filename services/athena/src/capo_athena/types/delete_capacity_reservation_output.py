@@ -8,6 +8,6 @@ class DeleteCapacityReservationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCapacityReservationOutput:
+def _deserialize_json(data: dict) -> DeleteCapacityReservationOutput:
     out: DeleteCapacityReservationOutput = {}  # type: ignore[typeddict-item]
     return out

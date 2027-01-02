@@ -20,12 +20,12 @@ class HeaderMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeaderMatch) -> dict:
+def _serialize_json(value: HeaderMatch) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_vpc_lattice.types.header_match_type
 
-    out["match"] = capo_vpc_lattice.types.header_match_type.serialize_json(
+    out["match"] = capo_vpc_lattice.types.header_match_type._serialize_json(
         value["match"]
     )
     if "case_sensitive" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: HeaderMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HeaderMatch:
+def _deserialize_json(data: dict) -> HeaderMatch:
     out: HeaderMatch = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> HeaderMatch:
     if data.get("match") is not None:
         import capo_vpc_lattice.types.header_match_type
 
-        out["match"] = capo_vpc_lattice.types.header_match_type.deserialize_json(
+        out["match"] = capo_vpc_lattice.types.header_match_type._deserialize_json(
             data["match"]
         )
     else:

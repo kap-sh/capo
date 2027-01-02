@@ -28,7 +28,7 @@ class ListCrossAccountResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCrossAccountResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCrossAccountResourcesRequest) -> dict:
     out: dict = {}
     if "accelerator_arn" in value:
         out["AcceleratorArn"] = value["accelerator_arn"]

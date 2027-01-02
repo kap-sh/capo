@@ -17,7 +17,7 @@ class SSOIdentitySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SSOIdentitySource) -> dict:
+def _serialize_aws_json_1_0(value: SSOIdentitySource) -> dict:
     out: dict = {}
     out["instanceArn"] = value["instance_arn"]
     if "sso_region" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: SSOIdentitySource) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SSOIdentitySource) -> dict:
+def _serialize_cbor(value: SSOIdentitySource) -> dict:
     out: dict = {}
     out["instanceArn"] = value["instance_arn"]
     if "sso_region" in value:

@@ -9,9 +9,9 @@ ClusterNodeRecovery: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterNodeRecovery) -> str:
+def _serialize_aws_json_1_1(value: ClusterNodeRecovery) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClusterNodeRecovery:
+def _deserialize_aws_json_1_1(data: str) -> ClusterNodeRecovery:
     return cast(ClusterNodeRecovery, data)

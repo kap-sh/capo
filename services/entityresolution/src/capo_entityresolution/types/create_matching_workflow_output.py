@@ -46,7 +46,7 @@ class CreateMatchingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
+def _deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
     out: CreateMatchingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:
         out["workflow_name"] = data["workflowName"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
         import capo_entityresolution.types.input_source_config
 
         out["input_source_config"] = (
-            capo_entityresolution.types.input_source_config.deserialize_json(
+            capo_entityresolution.types.input_source_config._deserialize_json(
                 data["inputSourceConfig"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
         import capo_entityresolution.types.output_source_config
 
         out["output_source_config"] = (
-            capo_entityresolution.types.output_source_config.deserialize_json(
+            capo_entityresolution.types.output_source_config._deserialize_json(
                 data["outputSourceConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
         import capo_entityresolution.types.resolution_techniques
 
         out["resolution_techniques"] = (
-            capo_entityresolution.types.resolution_techniques.deserialize_json(
+            capo_entityresolution.types.resolution_techniques._deserialize_json(
                 data["resolutionTechniques"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CreateMatchingWorkflowOutput:
         import capo_entityresolution.types.incremental_run_config
 
         out["incremental_run_config"] = (
-            capo_entityresolution.types.incremental_run_config.deserialize_json(
+            capo_entityresolution.types.incremental_run_config._deserialize_json(
                 data["incrementalRunConfig"]
             )
         )

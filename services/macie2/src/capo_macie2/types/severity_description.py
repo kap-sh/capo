@@ -11,5 +11,5 @@ SeverityDescription: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SeverityDescription:
+def _deserialize_json(data: str) -> SeverityDescription:
     return cast(SeverityDescription, data)

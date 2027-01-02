@@ -11,7 +11,7 @@ CrossAccountResources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CrossAccountResources:
+def _deserialize_aws_json_1_1(data: list) -> CrossAccountResources:
     import capo_global_accelerator.types.cross_account_resource
 
     out: CrossAccountResources = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CrossAccountResources:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.cross_account_resource.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.cross_account_resource._deserialize_aws_json_1_1(
                 item
             )
         )

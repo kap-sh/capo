@@ -57,13 +57,15 @@ class ServiceLevelIndicatorMetricConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
+def _serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
     out: dict = {}
     if "key_attributes" in value:
         import capo_application_signals.types.attributes
 
-        out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-            value["key_attributes"]
+        out["KeyAttributes"] = (
+            capo_application_signals.types.attributes._serialize_json(
+                value["key_attributes"]
+            )
         )
     if "operation_name" in value:
         out["OperationName"] = value["operation_name"]
@@ -71,7 +73,7 @@ def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
         import capo_application_signals.types.service_level_indicator_metric_type
 
         out["MetricType"] = (
-            capo_application_signals.types.service_level_indicator_metric_type.serialize_json(
+            capo_application_signals.types.service_level_indicator_metric_type._serialize_json(
                 value["metric_type"]
             )
         )
@@ -85,7 +87,7 @@ def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
         import capo_application_signals.types.metric_source
 
         out["MetricSource"] = (
-            capo_application_signals.types.metric_source.serialize_json(
+            capo_application_signals.types.metric_source._serialize_json(
                 value["metric_source"]
             )
         )
@@ -93,7 +95,7 @@ def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
         import capo_application_signals.types.metric_data_queries
 
         out["MetricDataQueries"] = (
-            capo_application_signals.types.metric_data_queries.serialize_json(
+            capo_application_signals.types.metric_data_queries._serialize_json(
                 value["metric_data_queries"]
             )
         )
@@ -101,7 +103,7 @@ def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
         import capo_application_signals.types.dependency_config
 
         out["DependencyConfig"] = (
-            capo_application_signals.types.dependency_config.serialize_json(
+            capo_application_signals.types.dependency_config._serialize_json(
                 value["dependency_config"]
             )
         )
@@ -109,7 +111,7 @@ def serialize_json(value: ServiceLevelIndicatorMetricConfig) -> dict:
         import capo_application_signals.types.composite_sli_config
 
         out["CompositeSliConfig"] = (
-            capo_application_signals.types.composite_sli_config.serialize_json(
+            capo_application_signals.types.composite_sli_config._serialize_json(
                 value["composite_sli_config"]
             )
         )

@@ -56,7 +56,7 @@ class MaintenanceWindowExecutionTaskIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdentity:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdentity:
     out: MaintenanceWindowExecutionTaskIdentity = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutionId") is not None:
         out["window_execution_id"] = data["WindowExecutionId"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdenti
         import capo_ssm.types.maintenance_window_execution_status
 
         out["status"] = (
-            capo_ssm.types.maintenance_window_execution_status.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -75,13 +75,13 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdenti
     if data.get("StartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("TaskArn") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdenti
         import capo_ssm.types.maintenance_window_task_type
 
         out["task_type"] = (
-            capo_ssm.types.maintenance_window_task_type.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_type._deserialize_aws_json_1_1(
                 data["TaskType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdenti
         import capo_ssm.types.alarm_configuration
 
         out["alarm_configuration"] = (
-            capo_ssm.types.alarm_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._deserialize_aws_json_1_1(
                 data["AlarmConfiguration"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdenti
         import capo_ssm.types.alarm_state_information_list
 
         out["triggered_alarms"] = (
-            capo_ssm.types.alarm_state_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_state_information_list._deserialize_aws_json_1_1(
                 data["TriggeredAlarms"]
             )
         )

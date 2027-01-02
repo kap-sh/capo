@@ -22,7 +22,7 @@ class WarningsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WarningsListItem:
+def _deserialize_aws_json_1_1(data: dict) -> WarningsListItem:
     out: WarningsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> WarningsListItem:
         import capo_comprehend.types.page_based_warning_code
 
         out["warn_code"] = (
-            capo_comprehend.types.page_based_warning_code.deserialize_aws_json_1_1(
+            capo_comprehend.types.page_based_warning_code._deserialize_aws_json_1_1(
                 data["WarnCode"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> WarningsListItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WarningsListItem:
+def _deserialize_cbor(data: dict) -> WarningsListItem:
     out: WarningsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> WarningsListItem:
         import capo_comprehend.types.page_based_warning_code
 
         out["warn_code"] = (
-            capo_comprehend.types.page_based_warning_code.deserialize_cbor(
+            capo_comprehend.types.page_based_warning_code._deserialize_cbor(
                 data["WarnCode"]
             )
         )

@@ -34,7 +34,7 @@ class ModifyLakehouseConfigurationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyLakehouseConfigurationMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -47,7 +47,7 @@ def serialize_query(
     if "lakehouse_registration" in value:
         import capo_redshift.types.lakehouse_registration
 
-        capo_redshift.types.lakehouse_registration.serialize_query(
+        capo_redshift.types.lakehouse_registration._serialize_query(
             value["lakehouse_registration"], pairs, f"{key_prefix}LakehouseRegistration"
         )
     if "catalog_name" in value:
@@ -55,7 +55,7 @@ def serialize_query(
     if "lakehouse_idc_registration" in value:
         import capo_redshift.types.lakehouse_idc_registration
 
-        capo_redshift.types.lakehouse_idc_registration.serialize_query(
+        capo_redshift.types.lakehouse_idc_registration._serialize_query(
             value["lakehouse_idc_registration"],
             pairs,
             f"{key_prefix}LakehouseIdcRegistration",

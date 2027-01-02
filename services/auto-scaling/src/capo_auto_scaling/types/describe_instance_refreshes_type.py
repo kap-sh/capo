@@ -27,7 +27,7 @@ class DescribeInstanceRefreshesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeInstanceRefreshesType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_query(
     if "instance_refresh_ids" in value:
         import capo_auto_scaling.types.instance_refresh_ids
 
-        capo_auto_scaling.types.instance_refresh_ids.serialize_query(
+        capo_auto_scaling.types.instance_refresh_ids._serialize_query(
             value["instance_refresh_ids"], pairs, f"{key_prefix}InstanceRefreshIds"
         )
     if "next_token" in value:

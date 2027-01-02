@@ -29,38 +29,38 @@ class CreateAcmeEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAcmeEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAcmeEndpointRequest) -> dict:
     out: dict = {}
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     import capo_acm.types.acme_authorization_behavior
 
     out["AuthorizationBehavior"] = (
-        capo_acm.types.acme_authorization_behavior.serialize_aws_json_1_1(
+        capo_acm.types.acme_authorization_behavior._serialize_aws_json_1_1(
             value["authorization_behavior"]
         )
     )
     if "contact" in value:
         import capo_acm.types.acme_contact
 
-        out["Contact"] = capo_acm.types.acme_contact.serialize_aws_json_1_1(
+        out["Contact"] = capo_acm.types.acme_contact._serialize_aws_json_1_1(
             value["contact"]
         )
     import capo_acm.types.certificate_authority
 
     out["CertificateAuthority"] = (
-        capo_acm.types.certificate_authority.serialize_aws_json_1_1(
+        capo_acm.types.certificate_authority._serialize_aws_json_1_1(
             value["certificate_authority"]
         )
     )
     if "tags" in value:
         import capo_acm.types.tag_list
 
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "certificate_tags" in value:
         import capo_acm.types.tag_list
 
-        out["CertificateTags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(
+        out["CertificateTags"] = capo_acm.types.tag_list._serialize_aws_json_1_1(
             value["certificate_tags"]
         )
     return out

@@ -19,20 +19,22 @@ class LogPublishingOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogPublishingOptionsStatus:
+def _deserialize_json(data: dict) -> LogPublishingOptionsStatus:
     out: LogPublishingOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_elasticsearch_service.types.log_publishing_options
 
         out["options"] = (
-            capo_elasticsearch_service.types.log_publishing_options.deserialize_json(
+            capo_elasticsearch_service.types.log_publishing_options._deserialize_json(
                 data["Options"]
             )
         )
     if data.get("Status") is not None:
         import capo_elasticsearch_service.types.option_status
 
-        out["status"] = capo_elasticsearch_service.types.option_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_elasticsearch_service.types.option_status._deserialize_json(
+                data["Status"]
+            )
         )
     return out

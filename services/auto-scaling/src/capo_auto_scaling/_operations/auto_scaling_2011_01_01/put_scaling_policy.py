@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LimitExceeded":
-            raise capo_auto_scaling.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_auto_scaling.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleFailure":
-            raise capo_auto_scaling.errors.service_linked_role_failure.ServiceLinkedRoleFailure.from_query(
+            raise capo_auto_scaling.errors.service_linked_role_failure.ServiceLinkedRoleFailure._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("PutScalingPolicyResult")
     out: capo_auto_scaling.types.policy_arn_type.PolicyARNType = (
-        capo_auto_scaling.types.policy_arn_type.deserialize_query(
+        capo_auto_scaling.types.policy_arn_type._deserialize_query(
             result if result is not None else root
         )
     )
@@ -74,7 +74,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("PutScalingPolicyResult")
     out: capo_auto_scaling.types.policy_arn_type.PolicyARNType = (
-        capo_auto_scaling.types.policy_arn_type.deserialize_query(
+        capo_auto_scaling.types.policy_arn_type._deserialize_query(
             result if result is not None else root
         )
     )
@@ -127,7 +127,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutScalingPolicy"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.put_scaling_policy_type.serialize_query(input_, pairs, "")
+    capo_auto_scaling.types.put_scaling_policy_type._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

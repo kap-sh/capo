@@ -17,7 +17,7 @@ class GetLicenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLicenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLicenseRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     if "version" in value:

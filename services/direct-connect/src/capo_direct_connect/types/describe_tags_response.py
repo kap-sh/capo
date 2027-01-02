@@ -16,13 +16,13 @@ class DescribeTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
     out: DescribeTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceTags") is not None:
         import capo_direct_connect.types.resource_tag_list
 
         out["resource_tags"] = (
-            capo_direct_connect.types.resource_tag_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resource_tag_list._deserialize_aws_json_1_1(
                 data["resourceTags"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTagsResponse:
+def _deserialize_cbor(data: dict) -> DescribeTagsResponse:
     out: DescribeTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceTags") is not None:
         import capo_direct_connect.types.resource_tag_list
 
         out["resource_tags"] = (
-            capo_direct_connect.types.resource_tag_list.deserialize_cbor(
+            capo_direct_connect.types.resource_tag_list._deserialize_cbor(
                 data["resourceTags"]
             )
         )

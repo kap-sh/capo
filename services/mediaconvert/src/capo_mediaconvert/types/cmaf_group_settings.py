@@ -161,13 +161,13 @@ class CmafGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafGroupSettings) -> dict:
+def _serialize_json(value: CmafGroupSettings) -> dict:
     out: dict = {}
     if "additional_manifests" in value:
         import capo_mediaconvert.types.__list_of_cmaf_additional_manifest
 
         out["additionalManifests"] = (
-            capo_mediaconvert.types.__list_of_cmaf_additional_manifest.serialize_json(
+            capo_mediaconvert.types.__list_of_cmaf_additional_manifest._serialize_json(
                 value["additional_manifests"]
             )
         )
@@ -176,14 +176,14 @@ def serialize_json(value: CmafGroupSettings) -> dict:
     if "client_cache" in value:
         import capo_mediaconvert.types.cmaf_client_cache
 
-        out["clientCache"] = capo_mediaconvert.types.cmaf_client_cache.serialize_json(
+        out["clientCache"] = capo_mediaconvert.types.cmaf_client_cache._serialize_json(
             value["client_cache"]
         )
     if "codec_specification" in value:
         import capo_mediaconvert.types.cmaf_codec_specification
 
         out["codecSpecification"] = (
-            capo_mediaconvert.types.cmaf_codec_specification.serialize_json(
+            capo_mediaconvert.types.cmaf_codec_specification._serialize_json(
                 value["codec_specification"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping
 
         out["dashAdaptationSetGrouping"] = (
-            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping.serialize_json(
+            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping._serialize_json(
                 value["dash_adaptation_set_grouping"]
             )
         )
@@ -203,7 +203,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_manifest_style
 
         out["dashManifestStyle"] = (
-            capo_mediaconvert.types.dash_manifest_style.serialize_json(
+            capo_mediaconvert.types.dash_manifest_style._serialize_json(
                 value["dash_manifest_style"]
             )
         )
@@ -213,7 +213,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.destination_settings.serialize_json(
+            capo_mediaconvert.types.destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
@@ -221,7 +221,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.cmaf_encryption_settings.serialize_json(
+            capo_mediaconvert.types.cmaf_encryption_settings._serialize_json(
                 value["encryption"]
             )
         )
@@ -229,7 +229,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_final_segment_fill
 
         out["finalSegmentFill"] = (
-            capo_mediaconvert.types.cmaf_final_segment_fill.serialize_json(
+            capo_mediaconvert.types.cmaf_final_segment_fill._serialize_json(
                 value["final_segment_fill"]
             )
         )
@@ -239,7 +239,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_image_based_trick_play
 
         out["imageBasedTrickPlay"] = (
-            capo_mediaconvert.types.cmaf_image_based_trick_play.serialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play._serialize_json(
                 value["image_based_trick_play"]
             )
         )
@@ -247,7 +247,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_image_based_trick_play_settings
 
         out["imageBasedTrickPlaySettings"] = (
-            capo_mediaconvert.types.cmaf_image_based_trick_play_settings.serialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play_settings._serialize_json(
                 value["image_based_trick_play_settings"]
             )
         )
@@ -255,7 +255,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant
 
         out["imageBasedTrickPlayVariants"] = (
-            capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant._serialize_json(
                 value["image_based_trick_play_variants"]
             )
         )
@@ -263,7 +263,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_manifest_compression
 
         out["manifestCompression"] = (
-            capo_mediaconvert.types.cmaf_manifest_compression.serialize_json(
+            capo_mediaconvert.types.cmaf_manifest_compression._serialize_json(
                 value["manifest_compression"]
             )
         )
@@ -271,7 +271,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_manifest_duration_format
 
         out["manifestDurationFormat"] = (
-            capo_mediaconvert.types.cmaf_manifest_duration_format.serialize_json(
+            capo_mediaconvert.types.cmaf_manifest_duration_format._serialize_json(
                 value["manifest_duration_format"]
             )
         )
@@ -291,21 +291,21 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type
 
         out["mpdManifestBandwidthType"] = (
-            capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type.serialize_json(
+            capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type._serialize_json(
                 value["mpd_manifest_bandwidth_type"]
             )
         )
     if "mpd_profile" in value:
         import capo_mediaconvert.types.cmaf_mpd_profile
 
-        out["mpdProfile"] = capo_mediaconvert.types.cmaf_mpd_profile.serialize_json(
+        out["mpdProfile"] = capo_mediaconvert.types.cmaf_mpd_profile._serialize_json(
             value["mpd_profile"]
         )
     if "pts_offset_handling_for_b_frames" in value:
         import capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames
 
         out["ptsOffsetHandlingForBFrames"] = (
-            capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames.serialize_json(
+            capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames._serialize_json(
                 value["pts_offset_handling_for_b_frames"]
             )
         )
@@ -313,7 +313,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_segment_control
 
         out["segmentControl"] = (
-            capo_mediaconvert.types.cmaf_segment_control.serialize_json(
+            capo_mediaconvert.types.cmaf_segment_control._serialize_json(
                 value["segment_control"]
             )
         )
@@ -323,7 +323,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_segment_length_control
 
         out["segmentLengthControl"] = (
-            capo_mediaconvert.types.cmaf_segment_length_control.serialize_json(
+            capo_mediaconvert.types.cmaf_segment_length_control._serialize_json(
                 value["segment_length_control"]
             )
         )
@@ -331,7 +331,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_stream_inf_resolution
 
         out["streamInfResolution"] = (
-            capo_mediaconvert.types.cmaf_stream_inf_resolution.serialize_json(
+            capo_mediaconvert.types.cmaf_stream_inf_resolution._serialize_json(
                 value["stream_inf_resolution"]
             )
         )
@@ -339,7 +339,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_target_duration_compatibility_mode
 
         out["targetDurationCompatibilityMode"] = (
-            capo_mediaconvert.types.cmaf_target_duration_compatibility_mode.serialize_json(
+            capo_mediaconvert.types.cmaf_target_duration_compatibility_mode._serialize_json(
                 value["target_duration_compatibility_mode"]
             )
         )
@@ -347,7 +347,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_video_composition_offsets
 
         out["videoCompositionOffsets"] = (
-            capo_mediaconvert.types.cmaf_video_composition_offsets.serialize_json(
+            capo_mediaconvert.types.cmaf_video_composition_offsets._serialize_json(
                 value["video_composition_offsets"]
             )
         )
@@ -355,7 +355,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_write_dash_manifest
 
         out["writeDashManifest"] = (
-            capo_mediaconvert.types.cmaf_write_dash_manifest.serialize_json(
+            capo_mediaconvert.types.cmaf_write_dash_manifest._serialize_json(
                 value["write_dash_manifest"]
             )
         )
@@ -363,7 +363,7 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_write_hls_manifest
 
         out["writeHlsManifest"] = (
-            capo_mediaconvert.types.cmaf_write_hls_manifest.serialize_json(
+            capo_mediaconvert.types.cmaf_write_hls_manifest._serialize_json(
                 value["write_hls_manifest"]
             )
         )
@@ -371,20 +371,20 @@ def serialize_json(value: CmafGroupSettings) -> dict:
         import capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation
 
         out["writeSegmentTimelineInRepresentation"] = (
-            capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation.serialize_json(
+            capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation._serialize_json(
                 value["write_segment_timeline_in_representation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CmafGroupSettings:
+def _deserialize_json(data: dict) -> CmafGroupSettings:
     out: CmafGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("additionalManifests") is not None:
         import capo_mediaconvert.types.__list_of_cmaf_additional_manifest
 
         out["additional_manifests"] = (
-            capo_mediaconvert.types.__list_of_cmaf_additional_manifest.deserialize_json(
+            capo_mediaconvert.types.__list_of_cmaf_additional_manifest._deserialize_json(
                 data["additionalManifests"]
             )
         )
@@ -394,7 +394,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_client_cache
 
         out["client_cache"] = (
-            capo_mediaconvert.types.cmaf_client_cache.deserialize_json(
+            capo_mediaconvert.types.cmaf_client_cache._deserialize_json(
                 data["clientCache"]
             )
         )
@@ -402,7 +402,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_codec_specification
 
         out["codec_specification"] = (
-            capo_mediaconvert.types.cmaf_codec_specification.deserialize_json(
+            capo_mediaconvert.types.cmaf_codec_specification._deserialize_json(
                 data["codecSpecification"]
             )
         )
@@ -410,7 +410,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping
 
         out["dash_adaptation_set_grouping"] = (
-            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping.deserialize_json(
+            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping._deserialize_json(
                 data["dashAdaptationSetGrouping"]
             )
         )
@@ -422,7 +422,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.dash_manifest_style
 
         out["dash_manifest_style"] = (
-            capo_mediaconvert.types.dash_manifest_style.deserialize_json(
+            capo_mediaconvert.types.dash_manifest_style._deserialize_json(
                 data["dashManifestStyle"]
             )
         )
@@ -432,7 +432,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.destination_settings.deserialize_json(
+            capo_mediaconvert.types.destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
@@ -440,7 +440,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.cmaf_encryption_settings.deserialize_json(
+            capo_mediaconvert.types.cmaf_encryption_settings._deserialize_json(
                 data["encryption"]
             )
         )
@@ -448,7 +448,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_final_segment_fill
 
         out["final_segment_fill"] = (
-            capo_mediaconvert.types.cmaf_final_segment_fill.deserialize_json(
+            capo_mediaconvert.types.cmaf_final_segment_fill._deserialize_json(
                 data["finalSegmentFill"]
             )
         )
@@ -458,7 +458,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_image_based_trick_play
 
         out["image_based_trick_play"] = (
-            capo_mediaconvert.types.cmaf_image_based_trick_play.deserialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play._deserialize_json(
                 data["imageBasedTrickPlay"]
             )
         )
@@ -466,7 +466,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_image_based_trick_play_settings
 
         out["image_based_trick_play_settings"] = (
-            capo_mediaconvert.types.cmaf_image_based_trick_play_settings.deserialize_json(
+            capo_mediaconvert.types.cmaf_image_based_trick_play_settings._deserialize_json(
                 data["imageBasedTrickPlaySettings"]
             )
         )
@@ -474,7 +474,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant
 
         out["image_based_trick_play_variants"] = (
-            capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.__list_of_cmaf_image_based_trick_play_variant._deserialize_json(
                 data["imageBasedTrickPlayVariants"]
             )
         )
@@ -482,7 +482,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_manifest_compression
 
         out["manifest_compression"] = (
-            capo_mediaconvert.types.cmaf_manifest_compression.deserialize_json(
+            capo_mediaconvert.types.cmaf_manifest_compression._deserialize_json(
                 data["manifestCompression"]
             )
         )
@@ -490,7 +490,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_manifest_duration_format
 
         out["manifest_duration_format"] = (
-            capo_mediaconvert.types.cmaf_manifest_duration_format.deserialize_json(
+            capo_mediaconvert.types.cmaf_manifest_duration_format._deserialize_json(
                 data["manifestDurationFormat"]
             )
         )
@@ -502,21 +502,21 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type
 
         out["mpd_manifest_bandwidth_type"] = (
-            capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type.deserialize_json(
+            capo_mediaconvert.types.cmaf_mpd_manifest_bandwidth_type._deserialize_json(
                 data["mpdManifestBandwidthType"]
             )
         )
     if data.get("mpdProfile") is not None:
         import capo_mediaconvert.types.cmaf_mpd_profile
 
-        out["mpd_profile"] = capo_mediaconvert.types.cmaf_mpd_profile.deserialize_json(
+        out["mpd_profile"] = capo_mediaconvert.types.cmaf_mpd_profile._deserialize_json(
             data["mpdProfile"]
         )
     if data.get("ptsOffsetHandlingForBFrames") is not None:
         import capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames
 
         out["pts_offset_handling_for_b_frames"] = (
-            capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames.deserialize_json(
+            capo_mediaconvert.types.cmaf_pts_offset_handling_for_b_frames._deserialize_json(
                 data["ptsOffsetHandlingForBFrames"]
             )
         )
@@ -524,7 +524,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_segment_control
 
         out["segment_control"] = (
-            capo_mediaconvert.types.cmaf_segment_control.deserialize_json(
+            capo_mediaconvert.types.cmaf_segment_control._deserialize_json(
                 data["segmentControl"]
             )
         )
@@ -534,7 +534,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_segment_length_control
 
         out["segment_length_control"] = (
-            capo_mediaconvert.types.cmaf_segment_length_control.deserialize_json(
+            capo_mediaconvert.types.cmaf_segment_length_control._deserialize_json(
                 data["segmentLengthControl"]
             )
         )
@@ -542,7 +542,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_stream_inf_resolution
 
         out["stream_inf_resolution"] = (
-            capo_mediaconvert.types.cmaf_stream_inf_resolution.deserialize_json(
+            capo_mediaconvert.types.cmaf_stream_inf_resolution._deserialize_json(
                 data["streamInfResolution"]
             )
         )
@@ -550,7 +550,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_target_duration_compatibility_mode
 
         out["target_duration_compatibility_mode"] = (
-            capo_mediaconvert.types.cmaf_target_duration_compatibility_mode.deserialize_json(
+            capo_mediaconvert.types.cmaf_target_duration_compatibility_mode._deserialize_json(
                 data["targetDurationCompatibilityMode"]
             )
         )
@@ -558,7 +558,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_video_composition_offsets
 
         out["video_composition_offsets"] = (
-            capo_mediaconvert.types.cmaf_video_composition_offsets.deserialize_json(
+            capo_mediaconvert.types.cmaf_video_composition_offsets._deserialize_json(
                 data["videoCompositionOffsets"]
             )
         )
@@ -566,7 +566,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_write_dash_manifest
 
         out["write_dash_manifest"] = (
-            capo_mediaconvert.types.cmaf_write_dash_manifest.deserialize_json(
+            capo_mediaconvert.types.cmaf_write_dash_manifest._deserialize_json(
                 data["writeDashManifest"]
             )
         )
@@ -574,7 +574,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_write_hls_manifest
 
         out["write_hls_manifest"] = (
-            capo_mediaconvert.types.cmaf_write_hls_manifest.deserialize_json(
+            capo_mediaconvert.types.cmaf_write_hls_manifest._deserialize_json(
                 data["writeHlsManifest"]
             )
         )
@@ -582,7 +582,7 @@ def deserialize_json(data: dict) -> CmafGroupSettings:
         import capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation
 
         out["write_segment_timeline_in_representation"] = (
-            capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation.deserialize_json(
+            capo_mediaconvert.types.cmaf_write_segment_timeline_in_representation._deserialize_json(
                 data["writeSegmentTimelineInRepresentation"]
             )
         )

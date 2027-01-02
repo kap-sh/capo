@@ -21,7 +21,7 @@ class ListUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListUsersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListUsersRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     if "max_results" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListUsersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListUsersRequest) -> dict:
+def _serialize_cbor(value: ListUsersRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     if "max_results" in value:

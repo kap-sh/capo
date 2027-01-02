@@ -19,7 +19,7 @@ class DescribeInstanceProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceProfilesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstanceProfilesResponse:
     out: DescribeInstanceProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceProfilesResponse:
         import capo_database_migration_service.types.instance_profile_list
 
         out["instance_profiles"] = (
-            capo_database_migration_service.types.instance_profile_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.instance_profile_list._deserialize_aws_json_1_1(
                 data["InstanceProfiles"]
             )
         )

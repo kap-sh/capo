@@ -11,9 +11,9 @@ DolbyVisionLevel6Mode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionLevel6Mode) -> str:
+def _serialize_json(value: DolbyVisionLevel6Mode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DolbyVisionLevel6Mode:
+def _deserialize_json(data: str) -> DolbyVisionLevel6Mode:
     return cast(DolbyVisionLevel6Mode, data)

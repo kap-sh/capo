@@ -8,6 +8,6 @@ class UpdateParticipantAuthenticationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateParticipantAuthenticationResponse:
+def _deserialize_json(data: dict) -> UpdateParticipantAuthenticationResponse:
     out: UpdateParticipantAuthenticationResponse = {}  # type: ignore[typeddict-item]
     return out

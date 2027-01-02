@@ -16,7 +16,7 @@ class CreateLongTermPricingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLongTermPricingResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLongTermPricingResult:
     out: CreateLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:
         out["long_term_pricing_id"] = data["LongTermPricingId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLongTermPricingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLongTermPricingResult:
+def _deserialize_cbor(data: dict) -> CreateLongTermPricingResult:
     out: CreateLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:
         out["long_term_pricing_id"] = data["LongTermPricingId"]

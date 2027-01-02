@@ -18,7 +18,7 @@ class DnsEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DnsEntry:
+def _deserialize_ec2_query(el: Element) -> DnsEntry:
     out: DnsEntry = {}  # type: ignore[typeddict-item]
     child_dns_name = el.find("dnsName")
     if child_dns_name is not None:

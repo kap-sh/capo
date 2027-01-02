@@ -23,7 +23,7 @@ class BatchResultErrorEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchResultErrorEntry:
+def _deserialize_query(el: Element) -> BatchResultErrorEntry:
     out: BatchResultErrorEntry = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

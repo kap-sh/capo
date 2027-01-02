@@ -29,14 +29,14 @@ class ListHookResultsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListHookResultsOutput:
+def _deserialize_query(el: Element) -> ListHookResultsOutput:
     out: ListHookResultsOutput = {}  # type: ignore[typeddict-item]
     child_target_type = el.find("TargetType")
     if child_target_type is not None:
         import capo_cloudformation.types.list_hook_results_target_type
 
         out["target_type"] = (
-            capo_cloudformation.types.list_hook_results_target_type.deserialize_query(
+            capo_cloudformation.types.list_hook_results_target_type._deserialize_query(
                 child_target_type
             )
         )
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> ListHookResultsOutput:
         import capo_cloudformation.types.hook_result_summaries
 
         out["hook_results"] = (
-            capo_cloudformation.types.hook_result_summaries.deserialize_query(
+            capo_cloudformation.types.hook_result_summaries._deserialize_query(
                 child_hook_results
             )
         )

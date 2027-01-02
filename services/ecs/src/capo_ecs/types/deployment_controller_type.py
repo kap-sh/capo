@@ -10,9 +10,9 @@ DeploymentControllerType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentControllerType) -> str:
+def _serialize_aws_json_1_1(value: DeploymentControllerType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentControllerType:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentControllerType:
     return cast(DeploymentControllerType, data)

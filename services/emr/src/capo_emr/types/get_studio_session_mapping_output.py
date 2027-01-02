@@ -16,13 +16,13 @@ class GetStudioSessionMappingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetStudioSessionMappingOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetStudioSessionMappingOutput:
     out: GetStudioSessionMappingOutput = {}  # type: ignore[typeddict-item]
     if data.get("SessionMapping") is not None:
         import capo_emr.types.session_mapping_detail
 
         out["session_mapping"] = (
-            capo_emr.types.session_mapping_detail.deserialize_aws_json_1_1(
+            capo_emr.types.session_mapping_detail._deserialize_aws_json_1_1(
                 data["SessionMapping"]
             )
         )

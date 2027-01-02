@@ -14,13 +14,13 @@ class OwnerIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnerIdentifier) -> dict:
+def _serialize_json(value: OwnerIdentifier) -> dict:
     out: dict = {}
     out["address"] = value["address"]
     return out
 
 
-def deserialize_json(data: dict) -> OwnerIdentifier:
+def _deserialize_json(data: dict) -> OwnerIdentifier:
     out: OwnerIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("address") is not None:
         out["address"] = data["address"]

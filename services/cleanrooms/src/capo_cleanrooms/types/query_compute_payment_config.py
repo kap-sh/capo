@@ -9,13 +9,13 @@ class QueryComputePaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryComputePaymentConfig) -> dict:
+def _serialize_json(value: QueryComputePaymentConfig) -> dict:
     out: dict = {}
     out["isResponsible"] = value["is_responsible"]
     return out
 
 
-def deserialize_json(data: dict) -> QueryComputePaymentConfig:
+def _deserialize_json(data: dict) -> QueryComputePaymentConfig:
     out: QueryComputePaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("isResponsible") is not None:
         out["is_responsible"] = data["isResponsible"]

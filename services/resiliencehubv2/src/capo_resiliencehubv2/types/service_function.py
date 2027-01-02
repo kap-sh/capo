@@ -38,7 +38,7 @@ class ServiceFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceFunction:
+def _deserialize_json(data: dict) -> ServiceFunction:
     out: ServiceFunction = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ServiceFunction:
         import capo_resiliencehubv2.types.service_function_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.service_function_criticality.deserialize_json(
+            capo_resiliencehubv2.types.service_function_criticality._deserialize_json(
                 data["criticality"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ServiceFunction:
         import capo_resiliencehubv2.types.service_function_source
 
         out["source"] = (
-            capo_resiliencehubv2.types.service_function_source.deserialize_json(
+            capo_resiliencehubv2.types.service_function_source._deserialize_json(
                 data["source"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ServiceFunction:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ServiceFunction:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

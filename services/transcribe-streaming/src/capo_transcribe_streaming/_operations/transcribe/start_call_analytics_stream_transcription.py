@@ -51,23 +51,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_transcribe_streaming.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_transcribe_streaming.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_transcribe_streaming.errors.conflict_exception.ConflictException.from_json(
+            raise capo_transcribe_streaming.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_transcribe_streaming.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_transcribe_streaming.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_transcribe_streaming.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_transcribe_streaming.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_transcribe_streaming.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_transcribe_streaming.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
 ) -> capo_transcribe_streaming.types.start_call_analytics_stream_transcription_response.StartCallAnalyticsStreamTranscriptionResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_transcribe_streaming.types.call_analytics_transcript_result_stream.deserialize_event_json,
+        capo_transcribe_streaming.types.call_analytics_transcript_result_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -92,7 +92,7 @@ def handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-transcribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-language-code"]
             )
         )
@@ -102,7 +102,7 @@ def handle_response(
         )
     if "x-amzn-transcribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.deserialize_json(
+            capo_transcribe_streaming.types.media_encoding._deserialize_json(
                 response.headers["x-amzn-transcribe-media-encoding"]
             )
         )
@@ -116,7 +116,7 @@ def handle_response(
         ]
     if "x-amzn-transcribe-vocabulary-filter-method" in response.headers:
         out["vocabulary_filter_method"] = (
-            capo_transcribe_streaming.types.vocabulary_filter_method.deserialize_json(
+            capo_transcribe_streaming.types.vocabulary_filter_method._deserialize_json(
                 response.headers["x-amzn-transcribe-vocabulary-filter-method"]
             )
         )
@@ -134,7 +134,7 @@ def handle_response(
         out["language_options"] = response.headers["x-amzn-transcribe-language-options"]
     if "x-amzn-transcribe-preferred-language" in response.headers:
         out["preferred_language"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-preferred-language"]
             )
         )
@@ -155,19 +155,19 @@ def handle_response(
         out["enable_partial_results_stabilization"] = False
     if "x-amzn-transcribe-partial-results-stability" in response.headers:
         out["partial_results_stability"] = (
-            capo_transcribe_streaming.types.partial_results_stability.deserialize_json(
+            capo_transcribe_streaming.types.partial_results_stability._deserialize_json(
                 response.headers["x-amzn-transcribe-partial-results-stability"]
             )
         )
     if "x-amzn-transcribe-content-identification-type" in response.headers:
         out["content_identification_type"] = (
-            capo_transcribe_streaming.types.content_identification_type.deserialize_json(
+            capo_transcribe_streaming.types.content_identification_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-identification-type"]
             )
         )
     if "x-amzn-transcribe-content-redaction-type" in response.headers:
         out["content_redaction_type"] = (
-            capo_transcribe_streaming.types.content_redaction_type.deserialize_json(
+            capo_transcribe_streaming.types.content_redaction_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-redaction-type"]
             )
         )
@@ -181,7 +181,7 @@ async def async_handle_response(
 ) -> capo_transcribe_streaming.types.start_call_analytics_stream_transcription_response.StartCallAnalyticsStreamTranscriptionResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_transcribe_streaming.types.call_analytics_transcript_result_stream.deserialize_event_json,
+        capo_transcribe_streaming.types.call_analytics_transcript_result_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -194,7 +194,7 @@ async def async_handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-transcribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-language-code"]
             )
         )
@@ -204,7 +204,7 @@ async def async_handle_response(
         )
     if "x-amzn-transcribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.deserialize_json(
+            capo_transcribe_streaming.types.media_encoding._deserialize_json(
                 response.headers["x-amzn-transcribe-media-encoding"]
             )
         )
@@ -218,7 +218,7 @@ async def async_handle_response(
         ]
     if "x-amzn-transcribe-vocabulary-filter-method" in response.headers:
         out["vocabulary_filter_method"] = (
-            capo_transcribe_streaming.types.vocabulary_filter_method.deserialize_json(
+            capo_transcribe_streaming.types.vocabulary_filter_method._deserialize_json(
                 response.headers["x-amzn-transcribe-vocabulary-filter-method"]
             )
         )
@@ -236,7 +236,7 @@ async def async_handle_response(
         out["language_options"] = response.headers["x-amzn-transcribe-language-options"]
     if "x-amzn-transcribe-preferred-language" in response.headers:
         out["preferred_language"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-preferred-language"]
             )
         )
@@ -257,19 +257,19 @@ async def async_handle_response(
         out["enable_partial_results_stabilization"] = False
     if "x-amzn-transcribe-partial-results-stability" in response.headers:
         out["partial_results_stability"] = (
-            capo_transcribe_streaming.types.partial_results_stability.deserialize_json(
+            capo_transcribe_streaming.types.partial_results_stability._deserialize_json(
                 response.headers["x-amzn-transcribe-partial-results-stability"]
             )
         )
     if "x-amzn-transcribe-content-identification-type" in response.headers:
         out["content_identification_type"] = (
-            capo_transcribe_streaming.types.content_identification_type.deserialize_json(
+            capo_transcribe_streaming.types.content_identification_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-identification-type"]
             )
         )
     if "x-amzn-transcribe-content-redaction-type" in response.headers:
         out["content_redaction_type"] = (
-            capo_transcribe_streaming.types.content_redaction_type.deserialize_json(
+            capo_transcribe_streaming.types.content_redaction_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-redaction-type"]
             )
         )
@@ -334,7 +334,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "language_code" in input_:
         headers["x-amzn-transcribe-language-code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -344,7 +344,7 @@ def build_request(
         )
     if "media_encoding" in input_:
         headers["x-amzn-transcribe-media-encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.serialize_json(
+            capo_transcribe_streaming.types.media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
@@ -358,7 +358,7 @@ def build_request(
         ]
     if "vocabulary_filter_method" in input_:
         headers["x-amzn-transcribe-vocabulary-filter-method"] = (
-            capo_transcribe_streaming.types.vocabulary_filter_method.serialize_json(
+            capo_transcribe_streaming.types.vocabulary_filter_method._serialize_json(
                 input_["vocabulary_filter_method"]
             )
         )
@@ -372,7 +372,7 @@ def build_request(
         headers["x-amzn-transcribe-language-options"] = input_["language_options"]
     if "preferred_language" in input_:
         headers["x-amzn-transcribe-preferred-language"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._serialize_json(
                 input_["preferred_language"]
             )
         )
@@ -388,19 +388,19 @@ def build_request(
         )
     if "partial_results_stability" in input_:
         headers["x-amzn-transcribe-partial-results-stability"] = (
-            capo_transcribe_streaming.types.partial_results_stability.serialize_json(
+            capo_transcribe_streaming.types.partial_results_stability._serialize_json(
                 input_["partial_results_stability"]
             )
         )
     if "content_identification_type" in input_:
         headers["x-amzn-transcribe-content-identification-type"] = (
-            capo_transcribe_streaming.types.content_identification_type.serialize_json(
+            capo_transcribe_streaming.types.content_identification_type._serialize_json(
                 input_["content_identification_type"]
             )
         )
     if "content_redaction_type" in input_:
         headers["x-amzn-transcribe-content-redaction-type"] = (
-            capo_transcribe_streaming.types.content_redaction_type.serialize_json(
+            capo_transcribe_streaming.types.content_redaction_type._serialize_json(
                 input_["content_redaction_type"]
             )
         )
@@ -409,7 +409,7 @@ def build_request(
 
     body = capo_transcribe_streaming._iter.map_sync_iterator(
         input_["audio_stream"],
-        capo_transcribe_streaming.types.audio_stream.serialize_event_json,
+        capo_transcribe_streaming.types.audio_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -463,7 +463,7 @@ def async_build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "language_code" in input_:
         headers["x-amzn-transcribe-language-code"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -473,7 +473,7 @@ def async_build_request(
         )
     if "media_encoding" in input_:
         headers["x-amzn-transcribe-media-encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.serialize_json(
+            capo_transcribe_streaming.types.media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
@@ -487,7 +487,7 @@ def async_build_request(
         ]
     if "vocabulary_filter_method" in input_:
         headers["x-amzn-transcribe-vocabulary-filter-method"] = (
-            capo_transcribe_streaming.types.vocabulary_filter_method.serialize_json(
+            capo_transcribe_streaming.types.vocabulary_filter_method._serialize_json(
                 input_["vocabulary_filter_method"]
             )
         )
@@ -501,7 +501,7 @@ def async_build_request(
         headers["x-amzn-transcribe-language-options"] = input_["language_options"]
     if "preferred_language" in input_:
         headers["x-amzn-transcribe-preferred-language"] = (
-            capo_transcribe_streaming.types.call_analytics_language_code.serialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_code._serialize_json(
                 input_["preferred_language"]
             )
         )
@@ -517,19 +517,19 @@ def async_build_request(
         )
     if "partial_results_stability" in input_:
         headers["x-amzn-transcribe-partial-results-stability"] = (
-            capo_transcribe_streaming.types.partial_results_stability.serialize_json(
+            capo_transcribe_streaming.types.partial_results_stability._serialize_json(
                 input_["partial_results_stability"]
             )
         )
     if "content_identification_type" in input_:
         headers["x-amzn-transcribe-content-identification-type"] = (
-            capo_transcribe_streaming.types.content_identification_type.serialize_json(
+            capo_transcribe_streaming.types.content_identification_type._serialize_json(
                 input_["content_identification_type"]
             )
         )
     if "content_redaction_type" in input_:
         headers["x-amzn-transcribe-content-redaction-type"] = (
-            capo_transcribe_streaming.types.content_redaction_type.serialize_json(
+            capo_transcribe_streaming.types.content_redaction_type._serialize_json(
                 input_["content_redaction_type"]
             )
         )
@@ -538,7 +538,7 @@ def async_build_request(
 
     body = capo_transcribe_streaming._iter.map_async_iterator(
         input_["audio_stream"],
-        capo_transcribe_streaming.types.audio_stream.serialize_event_json,
+        capo_transcribe_streaming.types.audio_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

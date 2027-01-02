@@ -10,5 +10,5 @@ ApproverLastActivity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApproverLastActivity:
+def _deserialize_json(data: str) -> ApproverLastActivity:
     return cast(ApproverLastActivity, data)

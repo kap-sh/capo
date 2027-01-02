@@ -11,7 +11,7 @@ InstanceHealthSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceHealthSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceHealthSummaryList:
     import capo_lightsail.types.instance_health_summary
 
     out: InstanceHealthSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstanceHealthSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.instance_health_summary.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.instance_health_summary._deserialize_aws_json_1_1(item)
         )
     return out

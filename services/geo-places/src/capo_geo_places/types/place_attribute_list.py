@@ -11,16 +11,16 @@ PlaceAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlaceAttributeList:
+def _deserialize_json(data: list) -> PlaceAttributeList:
     import capo_geo_places.types.place_attribute
 
     out: PlaceAttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.place_attribute.deserialize_json(item))
+        out.append(capo_geo_places.types.place_attribute._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PlaceAttributeList) -> list[Any]:
+def _redact_sensitive(value: PlaceAttributeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

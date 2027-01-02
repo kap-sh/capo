@@ -11,18 +11,18 @@ ParameterAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterAttributeList) -> list:
+def _serialize_aws_json_1_1(value: ParameterAttributeList) -> list:
     import capo_data_pipeline.types.parameter_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_data_pipeline.types.parameter_attribute.serialize_aws_json_1_1(item)
+            capo_data_pipeline.types.parameter_attribute._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ParameterAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> ParameterAttributeList:
     import capo_data_pipeline.types.parameter_attribute
 
     out: ParameterAttributeList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ParameterAttributeList:
         if item is None:
             continue
         out.append(
-            capo_data_pipeline.types.parameter_attribute.deserialize_aws_json_1_1(item)
+            capo_data_pipeline.types.parameter_attribute._deserialize_aws_json_1_1(item)
         )
     return out

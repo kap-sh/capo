@@ -11,12 +11,14 @@ SyncResourceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SyncResourceSummaries:
+def _deserialize_json(data: list) -> SyncResourceSummaries:
     import capo_iottwinmaker.types.sync_resource_summary
 
     out: SyncResourceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iottwinmaker.types.sync_resource_summary.deserialize_json(item))
+        out.append(
+            capo_iottwinmaker.types.sync_resource_summary._deserialize_json(item)
+        )
     return out

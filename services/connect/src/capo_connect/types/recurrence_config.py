@@ -16,23 +16,23 @@ class RecurrenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurrenceConfig) -> dict:
+def _serialize_json(value: RecurrenceConfig) -> dict:
     out: dict = {}
     import capo_connect.types.recurrence_pattern
 
-    out["RecurrencePattern"] = capo_connect.types.recurrence_pattern.serialize_json(
+    out["RecurrencePattern"] = capo_connect.types.recurrence_pattern._serialize_json(
         value["recurrence_pattern"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RecurrenceConfig:
+def _deserialize_json(data: dict) -> RecurrenceConfig:
     out: RecurrenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("RecurrencePattern") is not None:
         import capo_connect.types.recurrence_pattern
 
         out["recurrence_pattern"] = (
-            capo_connect.types.recurrence_pattern.deserialize_json(
+            capo_connect.types.recurrence_pattern._deserialize_json(
                 data["RecurrencePattern"]
             )
         )

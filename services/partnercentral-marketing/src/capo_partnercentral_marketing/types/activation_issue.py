@@ -36,13 +36,13 @@ class ActivationIssue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActivationIssue:
+def _deserialize_cbor(data: dict) -> ActivationIssue:
     out: ActivationIssue = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_partnercentral_marketing.types.campaign_asset_state_reason
 
         out["code"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state_reason.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_state_reason._deserialize_cbor(
                 data["Code"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> ActivationIssue:
         import capo_partnercentral_marketing.types.campaign_setting
 
         out["campaign_setting"] = (
-            capo_partnercentral_marketing.types.campaign_setting.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_setting._deserialize_cbor(
                 data["CampaignSetting"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> ActivationIssue:
         import capo_partnercentral_marketing.types.partner_profile_field
 
         out["partner_profile_field"] = (
-            capo_partnercentral_marketing.types.partner_profile_field.deserialize_cbor(
+            capo_partnercentral_marketing.types.partner_profile_field._deserialize_cbor(
                 data["PartnerProfileField"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> ActivationIssue:
         import capo_partnercentral_marketing.types.campaign_asset_id_list
 
         out["affected_asset_ids"] = (
-            capo_partnercentral_marketing.types.campaign_asset_id_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_id_list._deserialize_cbor(
                 data["AffectedAssetIds"]
             )
         )

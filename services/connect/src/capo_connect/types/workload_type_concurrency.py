@@ -24,7 +24,7 @@ class WorkloadTypeConcurrency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadTypeConcurrency) -> dict:
+def _serialize_json(value: WorkloadTypeConcurrency) -> dict:
     out: dict = {}
     out["WorkloadType"] = value["workload_type"]
     out["Concurrency"] = value["concurrency"]
@@ -32,14 +32,14 @@ def serialize_json(value: WorkloadTypeConcurrency) -> dict:
         import capo_connect.types.cross_channel_workload_behavior
 
         out["CrossChannelWorkloadBehavior"] = (
-            capo_connect.types.cross_channel_workload_behavior.serialize_json(
+            capo_connect.types.cross_channel_workload_behavior._serialize_json(
                 value["cross_channel_workload_behavior"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkloadTypeConcurrency:
+def _deserialize_json(data: dict) -> WorkloadTypeConcurrency:
     out: WorkloadTypeConcurrency = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadType") is not None:
         out["workload_type"] = data["WorkloadType"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> WorkloadTypeConcurrency:
         import capo_connect.types.cross_channel_workload_behavior
 
         out["cross_channel_workload_behavior"] = (
-            capo_connect.types.cross_channel_workload_behavior.deserialize_json(
+            capo_connect.types.cross_channel_workload_behavior._deserialize_json(
                 data["CrossChannelWorkloadBehavior"]
             )
         )

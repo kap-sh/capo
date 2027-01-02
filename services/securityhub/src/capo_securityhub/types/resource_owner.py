@@ -19,35 +19,37 @@ class ResourceOwner(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceOwner) -> dict:
+def _serialize_json(value: ResourceOwner) -> dict:
     out: dict = {}
     if "account" in value:
         import capo_securityhub.types.resource_owner_account
 
-        out["Account"] = capo_securityhub.types.resource_owner_account.serialize_json(
+        out["Account"] = capo_securityhub.types.resource_owner_account._serialize_json(
             value["account"]
         )
     if "org" in value:
         import capo_securityhub.types.resource_owner_org
 
-        out["Org"] = capo_securityhub.types.resource_owner_org.serialize_json(
+        out["Org"] = capo_securityhub.types.resource_owner_org._serialize_json(
             value["org"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceOwner:
+def _deserialize_json(data: dict) -> ResourceOwner:
     out: ResourceOwner = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_securityhub.types.resource_owner_account
 
-        out["account"] = capo_securityhub.types.resource_owner_account.deserialize_json(
-            data["Account"]
+        out["account"] = (
+            capo_securityhub.types.resource_owner_account._deserialize_json(
+                data["Account"]
+            )
         )
     if data.get("Org") is not None:
         import capo_securityhub.types.resource_owner_org
 
-        out["org"] = capo_securityhub.types.resource_owner_org.deserialize_json(
+        out["org"] = capo_securityhub.types.resource_owner_org._deserialize_json(
             data["Org"]
         )
     return out

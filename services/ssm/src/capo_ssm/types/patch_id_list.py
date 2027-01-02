@@ -9,9 +9,9 @@ PatchIdList: TypeAlias = list["capo_ssm.types.patch_id.PatchId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchIdList) -> list:
+def _serialize_aws_json_1_1(value: PatchIdList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> PatchIdList:
+def _deserialize_aws_json_1_1(data: list) -> PatchIdList:
     return [item for item in data if item is not None]

@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "GraphQLSchemaException":
-            raise capo_appsync.errors.graph_ql_schema_exception.GraphQLSchemaException.from_json(
+            raise capo_appsync.errors.graph_ql_schema_exception.GraphQLSchemaException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_appsync.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_appsync.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_appsync.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_appsync.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -125,7 +125,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     if "format" in input_:
         params.append(
-            ("format", capo_appsync.types.output_type.serialize_json(input_["format"]))
+            ("format", capo_appsync.types.output_type._serialize_json(input_["format"]))
         )
     if "include_directives" in input_:
         params.append(
